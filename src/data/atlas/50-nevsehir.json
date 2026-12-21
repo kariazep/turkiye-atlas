@@ -1,0 +1,484 @@
+{
+  "schemaVersion": 1,
+  "province": 50,
+  "updatedOn": "2026-12-21",
+  "places": [
+    {
+      "id": "50-goreme-acik-hava-muzesi",
+      "name": "Göreme Açık Hava Müzesi",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 38.63908,
+      "lon": 34.84559,
+      "why": "Göreme'nin 2 km doğusunda, 4-13. yüzyıllarda manastır yaşamının yoğun olduğu kaya yerleşimi. Elmalı, Yılanlı, Çarıklı ve Karanlık kiliseler gibi kayaya oyulmuş kilise ve yemekhanelerde İncil sahneleri boyalı. 1967'de ziyarete açıldı; 1985'ten beri UNESCO mirası alanında.",
+      "sources": [
+        "T.C. Kültür ve Turizm Bakanlığı (Türkiye Müzeleri)",
+        "UNESCO Dünya Mirası Merkezi",
+        "goturkiye.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "50-uchisar-kalesi",
+      "name": "Uçhisar Kalesi",
+      "district": "Merkez",
+      "kind": "kale",
+      "lat": 38.63044,
+      "lon": 34.80532,
+      "why": "Uçhisar beldesinin tepesinde yükselen, içi oda ve geçitlerle oyulmuş doğal tüf kaya; örülmüş bir kale değil. Zirvesi ziyarete açık; çevredeki vadileri her yönden gören bir seyir noktası.",
+      "sources": [
+        "Wikipedia (en)",
+        "Küre Ansiklopedi",
+        "goturkiye.com",
+        "YouTube: Atakan & Cemile",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "50-guvercinlik-vadisi",
+      "name": "Güvercinlik Vadisi",
+      "district": "Merkez",
+      "kind": "doga",
+      "lat": 38.62963,
+      "lon": 34.81408,
+      "why": "Uçhisar ile Göreme arasında, yürüyerek yaklaşık iki saatte geçilen vadi. Yamaçlara oyulmuş güvercinliklerden toplanan gübre 1970'lere dek bağ ve bahçelerde kullanıldı. Gitmeden bakılmalı.",
+      "sources": [
+        "Wikipedia (en)",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "50-kaymakli-yeralti-sehri",
+      "name": "Kaymaklı Yeraltı Şehri",
+      "district": "Merkez",
+      "kind": "tarihi-alan",
+      "lat": 38.45993,
+      "lon": 34.75249,
+      "why": "Kaymaklı beldesinde tüfe oyulmuş, sekiz katlı yeraltı şehri; ışıklandırılmış dört katı geziliyor. Dar koridorlarla bağlı odalar, ahır, kilise, şarap ve erzak bölümleri, havalandırma bacaları ve kapıyı içeriden kapatan sürgü taşları var. 1964'te ziyarete açıldı.",
+      "sources": [
+        "T.C. Kültür ve Turizm Bakanlığı (Türkiye Müzeleri)",
+        "Wikipedia (en)",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "50-kayasehir",
+      "name": "Kayaşehir",
+      "district": "Merkez",
+      "kind": "tarihi-alan",
+      "lat": 38.61987,
+      "lon": 34.71437,
+      "why": "Nevşehir Kalesi'nin bulunduğu tepenin yamacına oyulmuş eski yerleşim; 2010'larda kentsel dönüşüm yıkımları sırasında ortaya çıktı, Temmuz 2020'de ziyarete açıldı. Kaya kilisesi, tüneller, su kanalları, kaya mezarları ve sığınma odaları geziliyor.",
+      "sources": [
+        "Haber7 (Anadolu Ajansı)",
+        "CNN Türk",
+        "Wikipedia (en)",
+        "YouTube: İlker Ayrık",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "50-damat-ibrahim-pasa-kulliyesi",
+      "name": "Damat İbrahim Paşa Külliyesi (Kurşunlu Camii)",
+      "district": "Merkez",
+      "kind": "cami",
+      "lat": 38.62209,
+      "lon": 34.71426,
+      "why": "Sadrazam Damat İbrahim Paşa'nın doğduğu Muşkara köyünde yaptırdığı, 1726-1727'de tamamlanan külliye: cami, medrese, sıbyan mektebi, imaret, kervansaray, hamam ve çeşmeler. Köy bu yapılarla Nevşehir, yani 'yeni şehir' adını aldı.",
+      "sources": [
+        "TDV İslâm Ansiklopedisi",
+        "Wikipedia (en)",
+        "Boğaziçi Üniversitesi Dijital Arşivi",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "50-ortahisar-kalesi",
+      "name": "Ortahisar Kalesi",
+      "district": "Ürgüp",
+      "kind": "kale",
+      "lat": 38.61981,
+      "lon": 34.86443,
+      "why": "Ortahisar beldesinin ortasında yükselen, içi katlar halinde oda, tünel ve merdivenlerle oyulmuş büyük tüf kaya; sığınak ve depo olarak kullanıldı. Göçme tehlikesiyle yıllarca kapalı kaldı, onarımdan sonra 2013'te yeniden açıldı. Gitmeden bakılmalı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Hürriyet Daily News",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "50-uc-guzeller",
+      "name": "Üç Güzeller",
+      "district": "Ürgüp",
+      "kind": "doga",
+      "lat": 38.63547,
+      "lon": 34.89036,
+      "why": "Ürgüp merkezine birkaç dakika uzaklıkta, biri küçük ikisi büyük üç bitişik peribacası; halk arasında anne, baba ve çocuk diye anılır. Kapadokya'nın en tanınan görüntülerinden; çevresi bir seyir ve fotoğraf alanı olarak düzenlendi.",
+      "sources": [
+        "Milliyet",
+        "Haber7",
+        "YouTube: İlker Ayrık",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "50-mustafapasa-sinasos",
+      "name": "Mustafapaşa (Sinasos)",
+      "district": "Ürgüp",
+      "kind": "tarihi-alan",
+      "lat": 38.58365,
+      "lon": 34.89722,
+      "why": "Ürgüp'e 5 km uzaklıktaki, eski adı Sinasos olan kasaba; Rum halkı 1924 mübadelesiyle Yunanistan'a gitti. İstanbul'da ticaretle zenginleşen ailelerin taş konakları ve girişi asma kabartmalı 19. yüzyıl Konstantinos ve Eleni Kilisesi görülebilir.",
+      "sources": [
+        "Wikipedia (en)",
+        "Milliyet",
+        "goturkiye.com",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "50-urgup-muzesi",
+      "name": "Ürgüp Müzesi",
+      "district": "Ürgüp",
+      "kind": "muze",
+      "lat": 38.63211,
+      "lon": 34.91283,
+      "why": "Ürgüp merkezinde; 1965'ten sonra toplanan eserler için yapılan bugünkü bina Temmuz 1971'de açıldı. Mamut dişi gibi fosiller, Neolitik'ten Bizans'a arkeolojik buluntular, sikkeler ve yöresel etnografya eşyası sergileniyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Nevşehir İl Kültür ve Turizm Müdürlüğü",
+        "Milliyet",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "50-zelve-oren-yeri",
+      "name": "Zelve Ören Yeri",
+      "district": "Avanos",
+      "kind": "tarihi-alan",
+      "lat": 38.66559,
+      "lon": 34.86591,
+      "why": "Çavuşin yakınında üç vadiye yayılan kaya yerleşimi; 9-13. yüzyıllarda önemli bir Hristiyan merkeziydi. Kilise, manastır, değirmen, tünel ve bir cami var; Balıklı, Üzümlü ve Geyikli kiliseler öne çıkar. Kaya düşmesi tehlikesiyle 1952'de boşaltıldı.",
+      "sources": [
+        "T.C. Kültür ve Turizm Bakanlığı (Türkiye Müzeleri)",
+        "Küre Ansiklopedi",
+        "Gazete Vatan",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "50-pasabaglari",
+      "name": "Paşabağları",
+      "district": "Avanos",
+      "kind": "doga",
+      "lat": 38.67701,
+      "lon": 34.85491,
+      "why": "Göreme ile Avanos arasında, Çavuşin'e bağlı, iki ve üç başlı peribacalarının en yoğun olduğu vadi; Rahipler Vadisi diye de bilinir. Üç başlı bir peribacasına Aziz Simeon adına bir şapel ve inziva odası oyulmuş.",
+      "sources": [
+        "T.C. Kültür ve Turizm Bakanlığı (Türkiye Müzeleri)",
+        "Gazete Vatan",
+        "YouTube: Atakan & Cemile",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "50-ozkonak-yeralti-sehri",
+      "name": "Özkonak Yeraltı Şehri",
+      "district": "Avanos",
+      "kind": "tarihi-alan",
+      "lat": 38.80687,
+      "lon": 34.84073,
+      "why": "Avanos'un yaklaşık 14 km kuzeyinde, Özkonak'ta İdiş Dağı yamacındaki yeraltı şehri; 1972'de ortaya çıktı. Katlar arasında haberleşme ve havalandırma delikleri, girişleri kapatan sürgü taşları ve bir şaraphane var; gezilen bölüm dört kat.",
+      "sources": [
+        "Wikipedia (en)",
+        "Küre Ansiklopedi",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "50-sarihan-kervansarayi",
+      "name": "Sarıhan Kervansarayı",
+      "district": "Avanos",
+      "kind": "tarihi-alan",
+      "lat": 38.71181,
+      "lon": 34.90939,
+      "why": "Avanos'a 6-7 km uzaklıkta, Ürgüp yolu üzerindeki 13. yüzyıl Selçuklu kervansarayı; avlulu yazlık bölüm ve kapalı kışlık salondan oluşan sultan hanı planında. Yapım yılı kaynaklara göre 1238 ya da 1249.",
+      "sources": [
+        "T.C. Kültür ve Turizm Bakanlığı",
+        "Turkish Archaeological News",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "50-derinkuyu-yeralti-sehri",
+      "name": "Derinkuyu Yeraltı Şehri",
+      "district": "Derinkuyu",
+      "kind": "tarihi-alan",
+      "lat": 38.37358,
+      "lon": 34.73512,
+      "why": "Derinkuyu'nun altında yaklaşık 85 m derine inen yeraltı şehri. Ahır, mahzen, mutfak, kilise ve beşik tonozlu bir salon içeriyor; 55 m'lik bir baca hem havalandırma hem kuyu işi görüyor. Kazıldığı dönem kaynaklara göre değişiyor; yalnızca bir bölümü geziliyor.",
+      "sources": [
+        "T.C. Kültür ve Turizm Bakanlığı (Türkiye Müzeleri)",
+        "Wikipedia (en)",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "50-karsi-kilise",
+      "name": "Karşı Kilise (Aziz Jean Kilisesi)",
+      "district": "Gülşehir",
+      "kind": "kilise",
+      "lat": 38.74071,
+      "lon": 34.63474,
+      "why": "Gülşehir'in kenarında bir peribacasına iki kat olarak oyulmuş kilise. Alttaki eski kilisede kırmızı aşı boyasıyla geometrik ve hayvan motifleri, üst katta İsa'nın vaftizi ve Son Akşam Yemeği gibi sahneleri gösteren duvar resimleri var.",
+      "sources": [
+        "T.C. Kültür ve Turizm Bakanlığı (Türkiye Müzeleri)",
+        "Wikipedia (en)",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "50-aciksaray",
+      "name": "Açıksaray Ören Yeri",
+      "district": "Gülşehir",
+      "kind": "tarihi-alan",
+      "lat": 38.73798,
+      "lon": 34.66241,
+      "why": "Gülşehir'e bağlı, tüf kayalara oyulmuş kilise, şapel ve geniş odalardan oluşan ören yeri; 10-11. yüzyıllara tarihlendiği düşünülüyor, Roma dönemi kaya mezarları da var. Az bilinen, yürüyüş rotası üzerinde bir alan. Gitmeden bakılmalı.",
+      "sources": [
+        "Posta",
+        "T.C. Kültür ve Turizm Bakanlığı (Türkiye Müzeleri)",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "50-haci-bektas-veli-muzesi",
+      "name": "Hacı Bektaş-ı Velî Külliyesi ve Müzesi",
+      "district": "Hacıbektaş",
+      "kind": "turbe",
+      "lat": 38.94278,
+      "lon": 34.56222,
+      "why": "Hacı Bektaş-ı Velî'nin 13. yüzyıldaki dergâhı ve türbesi; Osmanlı döneminde eklerle büyüdü. 1925'te tekkeler kapanınca kapandı, onarımdan sonra 16 Ağustos 1964'te müze oldu. Avlular, Balım Sultan Türbesi ve aşevi geziliyor.",
+      "sources": [
+        "T.C. Kültür ve Turizm Bakanlığı (Türkiye Müzeleri)",
+        "Wikipedia (en)",
+        "goturkiye.com",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "50-tatlarin-yeralti-sehri",
+      "name": "Tatlarin Yeraltı Şehri",
+      "district": "Acıgöl",
+      "kind": "tarihi-alan",
+      "lat": 38.63704,
+      "lon": 34.48223,
+      "why": "Acıgöl'e bağlı Tatlarin'de köylülerin 'Kale' dediği tepenin altındaki yeraltı şehri; 1975'te bulundu, 1991'de bir bölümü açıldı. Asıl giriş çöktüğü için yaklaşık 15 m'lik bir tünelden girilir; iki katı gezilebiliyor.",
+      "sources": [
+        "T.C. Kültür ve Turizm Bakanlığı (Türkiye Müzeleri)",
+        "Küre Ansiklopedi",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    }
+  ],
+  "foods": [
+    {
+      "id": "50-nevsehir-testi-kebabi",
+      "name": "Nevşehir Testi Kebabı",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Et, sebze ve baharat Kızılırmak'ın eski yatağından alınan topraklarla yapılmış testilere konur; ağzı hamurla kapatılıp kara fırında yaklaşık iki buçuk saat pişirilir. Sofrada testinin ağzı kırılıp yemek tabağa dökülür. 2021'de tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "NTV",
+        "Küre Ansiklopedi",
+        "YouTube: Atakan & Cemile"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "50-nevsehir-tava",
+      "name": "Nevşehir Tava",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Kuşbaşı et, biber ve domatesle fırında, sofraya geldiği kapta pişirilen etli yemek; şehirde 'tavacı' adını taşıyan lokantalarda bulunur. Etin türü ve pişirme düzeni anlatıma göre değişiyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Yemek.com",
+        "Hürriyet Daily News",
+        "YouTube: Ayaküstü Lezzetler",
+        "YouTube: Atakan & Cemile"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "50-nevsehir-simidi",
+      "name": "Nevşehir Simidi",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Halka değil, kenarları yuvarlatılmış dikdörtgene yakın biçimli simit; un, su ve fırıncıların her gün hazırladığı nohut mayasıyla, tuz ve şeker katılmadan yapılır, yaklaşık on gün bayatlamaz. 2020'de tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Habertürk",
+        "Slow Food Vakfı (Lezzet Arşivi)",
+        "Küre Ansiklopedi",
+        "YouTube: Atakan & Cemile"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "50-nevsehir-tahinli-simidi",
+      "name": "Nevşehir Tahinli Simidi",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Nohut mayalı hamura tahin ve şeker katılarak yapılan, yaklaşık 15 cm çaplı, hafif oval yuvarlak simit; yüzüne un, su ve yumurta ya da pekmez karışımı sürülüp iki yüzü de fırında pişirilir. 2024'te tescillendi. Gitmeden bakılmalı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "50-kaymakli-coregi",
+      "name": "Kaymaklı Çöreği",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kaymaklı'da kadınların mahalle fırınlarında birlikte pişirdiği, hamuruna patates unu ya da patates püresi katılan, yaklaşık 400 gramlık çörek; patates sayesinde 15-20 gün bayatlamadan kalıyor. 2022'de tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "İstiklal"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "50-kaymakli-kuru-kaymagi",
+      "name": "Kaymaklı Kuru Kaymağı",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "İnek sütü bakır kazanda kaynatılıp közdeki bakır tepsiye yüksekten dökülerek köpürtülür, 6-7 saat közde bekletilir; kaymak rulo yapılıp yarım ay biçiminde, serin ve gölgede 24 saat kurutulur. Gözenekli, hafif ve tereyağı kıvamında; 2022'de tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Wow Cappadocia"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "50-nevsehir-kabak-cekirdegi",
+      "name": "Nevşehir Kabak Çekirdeği",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Nevşehir tarlalarında yetişen, kokusu ve ince kabuğuyla bilinen çerezlik kabak çekirdeği; hasattan sonra bölgedeki tesislerde boyuna göre ayrılır. Türkiye'deki kabak çekirdeği üretiminin yaklaşık yarısı Nevşehir'den çıkıyor; 2019'da tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Gazete Vatan"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "50-nevsehir-parmak-uzumu",
+      "name": "Nevşehir Parmak Üzümü",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Volkanların bıraktığı geçirgen tüf topraklarda genellikle sulanmadan yetiştirilen, uzun silindir taneli, yeşil-sarı kabuklu sofralık üzüm; ilin üzüm turşusu da bu üzümle kurulur. 2024'te tescillendi. Gitmeden bakılmalı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Gazete Vatan (Anadolu Ajansı)"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "50-nevsehir-uzum-tursusu",
+      "name": "Nevşehir Üzüm Turşusu",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Saplarından ayrılıp yıkanan parmak üzümü kavanoza konur, turşu suyuyla kapatılıp yaklaşık üç ay bekletilir; kışın hem taneleri yenir hem suyu içilir. Eskiden bol üzüm yıllarında büyük toprak küplerde yapılırdı; 2026'da tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Gazete Vatan (Anadolu Ajansı)",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "50-urgup-tik-tik-mantisi",
+      "name": "Ürgüp Tık Tık Mantısı",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Ürgüp'te bir kadın kooperatifinin yaşattığı, hamuru küçük parçalara kesilip damda güneşte kurutulan mantı; kesimin çıkardığı 'tık tık' sesi lokantaya adını verdi. Yöresel peynir ve domates sosuyla sunulduğu yazılıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Tellerrand Stories",
+        "MICHELIN Rehberi",
+        "Hürriyet Daily News",
+        "YouTube: Atakan & Cemile"
+      ],
+      "verifiedOn": "2026-12-21"
+    }
+  ],
+  "venues": [
+    {
+      "id": "50-tik-tik-kadin-emegi",
+      "name": "Tık Tık Kadın Emeği",
+      "district": "Ürgüp",
+      "address": "Yeni Cami Mahallesi, İstiklal Caddesi, Ürgüp",
+      "lat": null,
+      "lon": null,
+      "foods": [
+        "50-urgup-tik-tik-mantisi"
+      ],
+      "why": "2018'de kurulan bir kadın kooperatifinin işlettiği lokanta; mantı ve Ürgüp köftesi gibi ev usulü yemekler göz önünde hazırlanıyor. Kazancıyla Ürgüplü kız öğrencilere burs veriliyor; MICHELIN Rehberi'nde yer alıyor.",
+      "sources": [
+        "MICHELIN Rehberi",
+        "Hürriyet Daily News",
+        "Tellerrand Stories",
+        "YouTube: Ayaküstü Lezzetler",
+        "YouTube: Atakan & Cemile"
+      ],
+      "verifiedOn": "2026-12-21"
+    }
+  ]
+}

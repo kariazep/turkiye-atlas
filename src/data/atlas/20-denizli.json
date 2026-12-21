@@ -1,0 +1,370 @@
+{
+  "schemaVersion": 1,
+  "province": 20,
+  "updatedOn": "2026-12-14",
+  "places": [
+    {
+      "id": "20-pamukkale-travertenleri",
+      "name": "Pamukkale Travertenleri",
+      "district": "Pamukkale",
+      "kind": "doga",
+      "lat": 37.9245,
+      "lon": 29.12237,
+      "why": "Sıcak kaynak sularındaki kirecin çökelmesiyle oluşan bembeyaz basamaklı havuzlar yaklaşık 2,7 km boyunca yamaçtan iner. Hierapolis ile birlikte 1988'den beri UNESCO Dünya Mirası Listesi'ndedir; bazı bölümler yenilenmesi için dönüşümlü kapatılır.",
+      "sources": [
+        "Wikipedia (en)",
+        "NTV",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "20-hierapolis",
+      "name": "Hierapolis Antik Kenti",
+      "district": "Pamukkale",
+      "kind": "tarihi-alan",
+      "lat": 37.93108,
+      "lon": 29.1256,
+      "why": "Travertenlerin üstüne Seleukoslar döneminde kurulan kaplıca kentinde yaklaşık 15.000 kişilik Roma tiyatrosu, Plutonion (Cehennem Kapısı), 1.200 kadar mezarlı nekropol ve Roma hamamındaki arkeoloji müzesi gezilir. 2024'te gece ziyareti de başlatıldı.",
+      "sources": [
+        "Wikipedia (en)",
+        "NTV",
+        "goturkiye.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "20-laodikeia",
+      "name": "Laodikeia Antik Kenti",
+      "district": "Pamukkale",
+      "kind": "tarihi-alan",
+      "lat": 37.83686,
+      "lon": 29.10797,
+      "why": "MÖ 3. yüzyılda kurulan, Vahiy Kitabı'ndaki yedi kiliseden birinin bulunduğu kent. Pamukkale Üniversitesi'nin 2000'lerin başından beri süren kazılarıyla sütunlu caddeler, iki tiyatro ve agoralar ayağa kalktı; 2025'te meclis binası ortaya çıkarıldı.",
+      "sources": [
+        "Wikipedia (en)",
+        "Daily Sabah",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "20-karahayit-kirmizi-su",
+      "name": "Karahayıt Kırmızı Su",
+      "district": "Pamukkale",
+      "kind": "kaplica",
+      "lat": 37.96743,
+      "lon": 29.1028,
+      "why": "Pamukkale'nin birkaç kilometre kuzeyindeki kaplıca beldesinde demir oksitçe zengin sıcak su, çevresinde kırmızı, yeşil ve beyaz katmanlı küçük travertenler oluşturur. Su banyo ve içme kürü için kullanılır; çevrede çok sayıda termal otel vardır.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Kültür ve Turizm Bakanlığı",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "20-akhan-kervansarayi",
+      "name": "Akhan Kervansarayı",
+      "district": "Pamukkale",
+      "kind": "tarihi-alan",
+      "lat": 37.8182,
+      "lon": 29.13539,
+      "why": "Denizli-Afyon yolu üzerinde, kitabesine göre 1253'te Seyfeddin Karasungur'un yaptırdığı Selçuklu hanı. Taç kapısındaki geyik, sfenks ve aslan kabartmalarıyla bilinir; 2009-2011 onarımından sonra etkinlik ve yemek mekânı olarak kullanılıyor.",
+      "sources": [
+        "Denizli İl Kültür ve Turizm Müdürlüğü",
+        "DergiPark (Akhan makalesi)",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "20-denizli-teleferik-bagbasi",
+      "name": "Denizli Teleferik ve Bağbaşı Yaylası",
+      "district": "Pamukkale",
+      "kind": "doga",
+      "lat": 37.72083,
+      "lon": 29.13972,
+      "why": "2015'te açılan yaklaşık 1,5 km'lik teleferik, birkaç dakikada 1.400 metredeki Bağbaşı Yaylası'na çıkar. Yaylada piknik ve çadır alanları, kafeterya ve ahşap bungalovlar bulunur; şehir yukarıdan izlenir. Gitmeden çalışıp çalışmadığına bakılmalı.",
+      "sources": [
+        "Wikipedia (en)",
+        "Denizli İl Kültür ve Turizm Müdürlüğü",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "20-ataturk-etnografya-muzesi",
+      "name": "Atatürk Evi ve Etnografya Müzesi",
+      "district": "Merkezefendi",
+      "kind": "muze",
+      "lat": 37.78301,
+      "lon": 29.08506,
+      "why": "Atatürk'ün 4 Şubat 1931'de bir gece kaldığı 19. yüzyıl sonu iki katlı ev, 1984'te müze oldu. Alt katta yöresel eşya ve silahlar, üst katta Denizli ev yaşamını canlandıran odalar ile Atatürk'e ayrılmış iki oda vardır. Pazartesi kapalıdır.",
+      "sources": [
+        "Wikipedia (en)",
+        "turkishmuseums.com (Kültür ve Turizm Bakanlığı)",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "20-kaklik-magarasi",
+      "name": "Kaklık Mağarası",
+      "district": "Honaz",
+      "kind": "magara",
+      "lat": 37.85587,
+      "lon": 29.38574,
+      "why": "Tavanı çökerek açığa çıkmış, içinde termal suyun basamaklı traverten havuzları ördüğü mağara; bu yüzden yer altındaki Pamukkale diye anılır. 2002'de turizme açıldı, 2024'te 134 bin kişi ziyaret etti. Mağaranın dışında kükürtlü bir kaynak çıkar.",
+      "sources": [
+        "NTV",
+        "Denizli İl Kültür ve Turizm Müdürlüğü",
+        "Sözcü",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "20-honaz-dagi-milli-parki",
+      "name": "Honaz Dağı Millî Parkı",
+      "district": "Honaz",
+      "kind": "doga",
+      "lat": 37.72111,
+      "lon": 29.28667,
+      "why": "Ege Bölgesi'nin en yüksek noktası olan 2.571 metrelik Honaz Dağı'nı kapsayan, 1995'te kurulan yaklaşık 9.600 hektarlık park. Yalnızca bu dağda yetişen bitkiler, yaban keçisi ve 64 kuş türü barındırır; Honaz ve Cankurtaran'da günübirlik alanları vardır.",
+      "sources": [
+        "Wikipedia (en)",
+        "Doğa Koruma ve Millî Parklar 5. Bölge Müdürlüğü",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "20-tripolis",
+      "name": "Tripolis Antik Kenti",
+      "district": "Buldan",
+      "kind": "tarihi-alan",
+      "lat": 38.03837,
+      "lon": 28.95121,
+      "why": "Büyük Menderes kıyısında, Yenicekent'teki Lidya, Karya ve Frigya sınırındaki antik kent. 2012'den beri süren kazılarda tiyatro, hamamlar, 1.500 yıllık kilise, freskli villalar ve anıtsal çeşme ortaya çıkarıldı; 2025'te balık havuzlu bir villa bulundu.",
+      "sources": [
+        "Wikipedia (en)",
+        "Küre Ansiklopedi",
+        "Daily Sabah",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "20-buldan-tarihi-evleri",
+      "name": "Buldan Tarihi Evleri ve Çarşısı",
+      "district": "Buldan",
+      "kind": "diger",
+      "lat": 38.045,
+      "lon": 28.83056,
+      "why": "Yüzyıllardır el dokumasıyla, özellikle ince Buldan beziyle tanınan ilçede renkli boyalı tescilli evler ve hanlarla dolu eski çarşı sokakları gezilir. Belediye 2002'den beri 30'u aşkın sokakta yaklaşık 250 tescilli yapıyı onarıyor.",
+      "sources": [
+        "goturkiye.com",
+        "Wikipedia (en)",
+        "Türkgün",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "20-guney-selalesi",
+      "name": "Güney Şelalesi",
+      "district": "Güney",
+      "kind": "doga",
+      "lat": 38.11963,
+      "lon": 29.06103,
+      "why": "Güney ilçesine yaklaşık 4 km uzaklıkta, Cindere yakınında kireçli suyun yatağında basamaklar ördüğü şelale. Tabiat anıtı olarak tescillidir ve birinci derece doğal sit alanında kalır; suyu Cindere Barajı'na akar.",
+      "sources": [
+        "Denizli İl Kültür ve Turizm Müdürlüğü",
+        "Gazete Vatan",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "20-isikli-golu",
+      "name": "Işıklı Gölü",
+      "district": "Çivril",
+      "kind": "gol",
+      "lat": 38.2316,
+      "lon": 29.9003,
+      "why": "Büyük Menderes'in başladığı, sulama için de kullanılan göl; mayıstan temmuz sonuna kadar yüzeyi nilüferlerle kaplanır. Bu mevsimde kooperatif tekneleriyle bir saatlik turlar yapılır; pelikan, balıkçıl ve kaz gibi pek çok kuş türü barınır.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Gazete Vatan",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "20-keloglan-magarasi",
+      "name": "Keloğlan Mağarası",
+      "district": "Acıpayam",
+      "kind": "magara",
+      "lat": 37.38756,
+      "lon": 29.49983,
+      "why": "Dodurgalar'da, 1.110 metre yükseklikteki yaklaşık 145 metrelik mağara 2003'te turizme açıldı. Aydınlatılmış yolları boyunca sarkıt, dikit, sütun ve ince makarna sarkıtlar görülür; sıcak ve nemli havası nedeniyle astımlı ziyaretçiler de gelir.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Sözcü",
+        "Denizli İl Kültür ve Turizm Müdürlüğü",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "foods": [
+    {
+      "id": "20-denizli-kebabi",
+      "name": "Denizli Kebabı (Tandır Kebabı)",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Yalnızca tuzlanan kuzu parçalarının fırında ya da kuyu tandırda odun ateşinde saatlerce pişirilmesiyle yapılır. Satırla doğranıp pide üstünde soğan ve domatesle verilir, kiloyla satılır ve geleneksel olarak çatal bıçaksız yenir.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "CNN Türk",
+        "Haber20 Denizli",
+        "Turkish Airlines Blog",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "20-tavas-baklavasi",
+      "name": "Tavas Baklavası",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Buğday, kepekli un ve arpa unu karışımı urga unuyla açılan 40 kat yufkadan yapılan cevizli baklava. Meşe odunuyla yakılan kara fırında pişirilir, şerbeti bakır kazanda kaynatılır ve servisten önce bir gün dinlendirilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Turkish Airlines Blog",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "20-denizli-leblebisi",
+      "name": "Denizli Leblebisi",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "İri taneli nohudun haftalarca aralıklı ısıtılıp dinlendirilmesi, nemlendirilip yeniden kavrulması ve kabuğunun ayrılmasıyla yapılan leblebi. Üretim Serinhisar'da yoğunlaşır; Kaleiçi Çarşısı'ndaki kuruyemişçilerde satılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Turkish Airlines Blog",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "20-kale-biberi",
+      "name": "Kale Biberi",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Kale ilçesine özgü, üç loblu, etli, hafif acıdan tatlıya uzanan biber. Yazın toplanıp ipe dizilerek kurutulur; pul ve toz biber yapılır, kızartılıp sarımsaklı yoğurtla biber tatarı olarak da yenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "CNN Türk",
+        "Turkish Airlines Blog",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "20-cameli-fasulyesi",
+      "name": "Çameli Fasulyesi",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Çameli'de 1.350 metreye kadar yetiştirilen yerli horoz, gıcık ve çalıbasan tiplerinden kuru fasulye. Hasattan sonra güneşte kurutulur; kabuğu dağılmadan çabuk pişmesiyle bilinir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "20-denizli-calkarasi",
+      "name": "Denizli Çalkarası Üzümü",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Çal ilçesinde 800-900 metrelik platolarda yetişen, mor-siyah, iri ve sulu taneli üzüm; ağustos ortasında hasat edilir. Daha çok açık renkli kırmızı, roze ve köpüklü şaraplarda kullanılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Wikipedia (en)",
+        "Turkish Airlines Blog"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "20-honaz-kirazi",
+      "name": "Honaz Kirazı",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Honaz'daki bahçelerde yetişen kiraz; erkenci çeşitler mayısta, ihracata giden Ziraat 0900 (Napolyon) çeşidi birkaç hafta sonra toplanır. İlçe Türkiye'nin önemli kiraz merkezlerinden biridir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Cumhuriyet",
+        "NTV"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "20-tavas-yanik-koyun-yogurdu",
+      "name": "Tavas Yanık Koyun Yoğurdu",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Koyun sütü odun ateşinde bakır kazanda kaynatılırken dibi hafifçe tutturulur; yoğurda bu yüzden yanık kokusu ve tadı geçer. Önceki günün mayasıyla mayalanır, katkısız ve koyu kıvamlıdır; süzme olarak da yapılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "DHA"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "20-buldan-kestanesi",
+      "name": "Buldan Kestanesi",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Buldan'ın 780-1.175 metre arasındaki ormanlık köylerinde sulama ve gübre olmadan kendiliğinden yetişen yerli kestane. Kabuğu açık kahverengi, içi krem renkli ve sıkıdır; ekim-kasımda toplanır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "venues": []
+}

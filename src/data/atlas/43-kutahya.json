@@ -1,0 +1,438 @@
+{
+  "schemaVersion": 1,
+  "province": 43,
+  "updatedOn": "2026-12-14",
+  "places": [
+    {
+      "id": "43-aizanoi",
+      "name": "Aizanoi Antik Kenti",
+      "district": "Çavdarhisar",
+      "kind": "tarihi-alan",
+      "lat": 39.20388,
+      "lon": 29.61127,
+      "why": "Çavdarhisar'daki Frig ve Roma kentinin simgesi Anadolu'nun en iyi korunmuş Zeus tapınaklarından biri sayılan tapınaktır. Birbirine bitişik tiyatro ve stadyum, Diocletianus'un fiyat fermanının duvarına yazıldığı yuvarlak pazar binası ve Penkalas üzerindeki Roma köprüleri gezilir.",
+      "sources": [
+        "Kütahya İl Kültür ve Turizm Müdürlüğü",
+        "Wikipedia (en)",
+        "goturkiye.com",
+        "Lonely Planet",
+        "Aydınlık",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "43-kutahya-kalesi",
+      "name": "Kütahya Kalesi",
+      "district": "Merkez",
+      "kind": "kale",
+      "lat": 39.4191,
+      "lon": 29.97106,
+      "why": "Şehre tepeden bakan kalenin temeli Bizans dönemine uzanır; Selçuklu, Germiyan ve Osmanlı dönemlerinde onarıldı. Yukarı, iç ve aşağı kale bölümlerinden oluşur, Evliya Çelebi 72 burç saydığını yazar. İçinde Germiyan dönemi Kale-i Bala Mescidi var; gün batımı manzarası önerilir.",
+      "sources": [
+        "Kütahya İl Kültür ve Turizm Müdürlüğü",
+        "Küre Ansiklopedi",
+        "Aydınlık",
+        "goturkiye.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "43-kutahya-ulu-camii",
+      "name": "Kütahya Ulu Camii",
+      "district": "Merkez",
+      "kind": "cami",
+      "lat": 39.41715,
+      "lon": 29.97573,
+      "why": "1381'de başlanıp 1410'da tamamlanan cami, şehrin en geniş iç mekânlı camisidir. Mimar Sinan'ın onardığı, 1893'te yeniden elden geçirilen yapının iç sütunlarının Aizanoi'den getirildiği belirtilir. Hemen yanında Vacidiye Medresesi ve Yakup Çelebi İmareti bulunur.",
+      "sources": [
+        "Kütahya İl Kültür ve Turizm Müdürlüğü",
+        "Lonely Planet",
+        "Aydınlık",
+        "goturkiye.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "43-germiyan-sokagi",
+      "name": "Germiyan Sokağı",
+      "district": "Merkez",
+      "kind": "tarihi-alan",
+      "lat": 39.42218,
+      "lon": 29.97953,
+      "why": "Merkeze birkaç dakika yürüme uzaklığındaki arnavut kaldırımlı sokakta 19. yüzyıldan kalma, ahşap çıkmalı iki ve üç katlı konaklar sıralanır. Onarılan konakların bir kısmı Kent Tarihi Müzesi, Sıtkı Olçar Çini Müzesi, kafe ve yöresel ürün dükkânı olarak kullanılıyor.",
+      "sources": [
+        "Kütahya İl Kültür ve Turizm Müdürlüğü",
+        "Küre Ansiklopedi",
+        "Wikipedia (en)",
+        "Lonely Planet",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "43-arkeoloji-ve-maden-muzesi",
+      "name": "Kütahya Arkeoloji ve Maden Müzesi",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 39.4437,
+      "lon": 30.0038,
+      "why": "Eylül 2026'da açılan yaklaşık 16.000 m²'lik yeni müzede 62 bini aşan eserin 3.300 kadarı sergilenir. MS 160 dolaylarına tarihlenen, Aizanoi'de bulunan Amazon lahdi ve Seyitömer kazısı buluntuları öne çıkar; 1999'da kurulan çini müzesinin koleksiyonu da buraya taşındı.",
+      "sources": [
+        "Hürriyet Daily News",
+        "Daily Sabah",
+        "turkishmuseums.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "43-kossuth-evi",
+      "name": "Kossuth Evi Müzesi",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 39.41657,
+      "lon": 29.9737,
+      "why": "Macar bağımsızlık önderi Lajos Kossuth'un 1850-1851'de sürgünde kaldığı bahçeli, iki katlı 18. yüzyıl Türk evi 1982'den beri müzedir. Kossuth'un eşyaları ve klasik bir ev döşemesi sergilenir; Macar anayasa taslağını bu evde hazırladığı anlatılır.",
+      "sources": [
+        "Kütahya İl Kültür ve Turizm Müdürlüğü",
+        "Wikipedia (en)",
+        "Aydınlık",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "43-evliya-celebi-evi",
+      "name": "Evliya Çelebi Kültür Sanat Evi",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 39.41616,
+      "lon": 29.98847,
+      "why": "Seyyah Evliya Çelebi'nin doğduğu evin yerinde yeniden yapılan konak, dedesi Kara Ahmet Bey'in türbesinin hemen yanındadır. Yakınında bir el sanatları merkezi bulunur; şehrin Eskişehir girişinde de seyyah için 2002'de dikilen bir anıt vardır.",
+      "sources": [
+        "Kütahya İl Kültür ve Turizm Müdürlüğü",
+        "Aydınlık",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "43-donenler-mevlevihanesi",
+      "name": "Dönenler Camii (Mevlevihane)",
+      "district": "Merkez",
+      "kind": "cami",
+      "lat": 39.41711,
+      "lon": 29.97672,
+      "why": "14. yüzyılda Mevlevi semahanesi olarak yapılıp sonradan camiye çevrilen yapıda Mevlana'nın torunu Ergun Çelebi'nin kabri bulunur. Ulu Camii'ye yakındır; önündeki kavşakta dönen bir semazen heykeli durur.",
+      "sources": [
+        "Kütahya İl Kültür ve Turizm Müdürlüğü",
+        "Aydınlık",
+        "Lonely Planet",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "43-dumlupinar-sehitligi",
+      "name": "Dumlupınar Şehitliği",
+      "district": "Dumlupınar",
+      "kind": "tarihi-alan",
+      "lat": 38.84319,
+      "lon": 29.95859,
+      "why": "Kurtuluş Savaşı'nın bütün cephelerinde ölen askerler anısına yapılan şehitlik, Büyük Taarruz'un 70. yılında, 30 Ağustos 1992'de açıldı. Üç Komutan, Baba-Oğul ve Mehmetçik anıtları ile yaklaşık 500 sembolik mezar bulunur.",
+      "sources": [
+        "Kütahya İl Kültür ve Turizm Müdürlüğü",
+        "Aydınlık",
+        "goturkiye.com",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "43-ataturk-karargah-evi",
+      "name": "Dumlupınar Atatürk Karargâh Evi",
+      "district": "Dumlupınar",
+      "kind": "muze",
+      "lat": 38.85353,
+      "lon": 29.97912,
+      "why": "Mustafa Kemal'in Kurtuluş Savaşı'nda karargâh olarak kullandığı ev aslına uygun biçimde yeniden yapılıp 30 Ağustos 2003'te ziyarete açıldı. Kütahya-Uşak yolu üzerindeki Dumlupınar'da, şehitliğe yaklaşık 2 km uzaklıktadır.",
+      "sources": [
+        "Kütahya İl Kültür ve Turizm Müdürlüğü",
+        "Aydınlık",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "43-zafertepe",
+      "name": "Zafertepe Zafer Anıtı",
+      "district": "Altıntaş",
+      "kind": "tarihi-alan",
+      "lat": 38.91291,
+      "lon": 30.0627,
+      "why": "Büyük Taarruz'un yönetildiği 1.181 metrelik tepedeki Zafer Anıtı 1968'de açıldı; 30 Ağustos törenleri her yıl burada yapılır. Çevrede Şehit Sancaktar Mehmetçik Anıtı, Kırık Kağnı ve Üç Komutan Anıtı ile Yüzbaşı Şekip Efendi Şehitliği bulunur.",
+      "sources": [
+        "Kütahya İl Kültür ve Turizm Müdürlüğü",
+        "Kütahya Aile ve Sosyal Hizmetler İl Müdürlüğü",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "43-yoncali-kaplicalari",
+      "name": "Yoncalı Kaplıcaları",
+      "district": "Merkez",
+      "kind": "kaplica",
+      "lat": 39.48872,
+      "lon": 29.84005,
+      "why": "Şehir merkezinin yaklaşık 16 km batısındaki 40 derece kadar sıcak su romatizma ve eklem rahatsızlıkları için kullanılır. Söylenceye göre I. Alaaddin Keykubat kızı burada iyileşince 1233'te hamam ve cami yaptırdı. Bugün oteller, havuzlar ve bir fizik tedavi hastanesi var.",
+      "sources": [
+        "Kütahya İl Kültür ve Turizm Müdürlüğü",
+        "Türk Hava Yolları blogu",
+        "Aydınlık",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "43-eynal-kaplicalari",
+      "name": "Eynal Kaplıcaları",
+      "district": "Simav",
+      "kind": "kaplica",
+      "lat": 39.12656,
+      "lon": 28.99494,
+      "why": "Simav merkezine yaklaşık 4 km uzaklıktaki kaynakların suyu 70-80 derecedir ve Evliya Çelebi'nin Seyahatname'sinde övülür. 2009'da Çitgöl ve Naşa ile birlikte termal turizm merkezi ilan edildi; aynı sıcak su çevredeki seraları da ısıtır.",
+      "sources": [
+        "Kütahya İl Kültür ve Turizm Müdürlüğü",
+        "Türk Hava Yolları blogu",
+        "Wikipedia (en)",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "43-hayme-ana-turbesi",
+      "name": "Hayme Ana Türbesi",
+      "district": "Domaniç",
+      "kind": "turbe",
+      "lat": 39.74995,
+      "lon": 29.50011,
+      "why": "Ertuğrul Gazi'nin annesi, Osman Gazi'nin babaannesi Hayme Ana'nın Domaniç'e bağlı Çarşamba köyündeki türbesi II. Abdülhamid döneminde yaptırıldı. Her yıl düzenlenen anma törenlerinde mehter, kılıç kalkan ve atlı gösteriler yapılır.",
+      "sources": [
+        "Kütahya İl Kültür ve Turizm Müdürlüğü",
+        "Wikipedia (en)",
+        "Kütahya Aile ve Sosyal Hizmetler İl Müdürlüğü",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "43-golcuk-yaylasi",
+      "name": "Simav Gölcük Yaylası",
+      "district": "Simav",
+      "kind": "doga",
+      "lat": 39.16841,
+      "lon": 29.08378,
+      "why": "Simav'ın Söğüt köyü yakınında, yaklaşık 1.450 metre yükseklikte karaçam ormanıyla çevrili bir krater gölü. Gölün çevresinde 3 km'lik yürüyüş ve bisiklet yolu, lavanta bahçesi ve taş konak evleri bulunur; bayramlarda kalabalıklaşır.",
+      "sources": [
+        "Aydınlık",
+        "haberler.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "foods": [
+    {
+      "id": "43-tavsanli-leblebisi",
+      "name": "Tavşanlı Leblebisi",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Nohudun üç ayrı günde tavlanıp bir ay dinlendirildikten sonra kavak ağacından bir aletle kabuğundan ayrılmasıyla yapılan leblebi. Sade, çifte kavrulmuş, şekerli, tuzlu, ballı gibi 40'ı aşkın çeşidi üretilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "goturkiye.com",
+        "Kütahya İl Kültür ve Turizm Müdürlüğü"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "43-kutahya-cimcik",
+      "name": "Kütahya Cimcik",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Un, yumurta, tuz ve suyla yoğrulan hamurun küçük parçalar hâlinde koparılıp kıstırılmasıyla yapılan içsiz mantı. Haşlanıp sarımsaklı yoğurt ve tereyağıyla sunulur.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Sabah",
+        "tatilbudur",
+        "turna.com",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "43-dolamber-boregi",
+      "name": "Kütahya Dolamber Böreği",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Haşlanmış patatesle doldurulup rulo yapıldıktan sonra kendi üstüne dolanarak pişirilen börek; adını bu sarılış biçiminden alır. Çoğunlukla kahvaltıda çayla yenir, misafire de ikram edilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Sabah",
+        "tatilbudur",
+        "turna.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "43-kutahya-tosunumu",
+      "name": "Kütahya Tosunumu",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Yufka yerine katlanıp dinlendirilen hamurla yapılan, yeşil mercimek, soğan ve baharat harçlı, üstüne haşhaş serpilerek fırınlanan kabarık börek. Bazı yerlerde bükme diye de anılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "tatilbudur",
+        "turna.com",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "43-kizilcik-tarhanasi",
+      "name": "Kızılcık Tarhanası",
+      "category": "corba",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kızılcıkla yapılan, kırmızı rengiyle tanınan tarhana. Soğan ve sarımsak yağda kavrulduktan sonra su ve tarhana eklenerek pişirilir; özellikle kışın içilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "yemek.com",
+        "turna.com",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "43-gediz-tarhanasi",
+      "name": "Gediz Tarhanası",
+      "category": "corba",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Soğan, otlar, biber, yoğurt ve sütle hazırlanan, köy mutfağından kente geçmiş bir kış çorbası. Gediz'de adına tarhana festivali düzenlenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Sabah",
+        "Kütahya İl Kültür ve Turizm Müdürlüğü"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "43-gediz-guveci",
+      "name": "Gediz Güveci",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Yaylada beslenen erkeç etinin yalnızca salça ve tuzla toprak güvece konup çam odunuyla ısıtılan taş fırında yaklaşık altı saat kendi suyunda pişirilmesiyle yapılır; güvecin dibine kemikli kaburga yerleştirilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "NTV"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "43-pasa-helvasi",
+      "name": "Paşa Helvası",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Bakır kazanda kaynatılan şeker şurubuna tahin ve beyaz susam katılarak yoğrulan, tepside dinlendirilip küp kesilen ve susama bulanan helva. Adının Vali Fuat Paşa için yapılmasından geldiği anlatılır; bayramlarda ikram edilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "43-kutahya-kopuk-helvasi",
+      "name": "Kütahya Köpük Helvası",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Bakır kazanda koyulaştırılan şeker şurubunun çöven otu suyuyla bir saate yakın çırpılıp köpürtülmesiyle yapılan beyaz, hafif helva. Çoğunlukla tahinle yenir; en çok sonbahar ve kışın tüketilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "43-kutahya-bitli-helva",
+      "name": "Kütahya Bitli Helva",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Susamlı bir helva. Tavşanlı'da Ramazan'ın ortasında damatların kayınvalidelerine süslü sepetlerle bu helvayı götürmesi yüzyıllardır süren bir gelenektir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Türkiye Gazetesi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "43-simav-kestanesi",
+      "name": "Simav Kestanesi",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Simav Dağı'nın kuzey eteklerinde, ilçe merkezinden Yeniköy'e uzanan 25-30 km'lik kuşakta kendiliğinden yetişen ve 1960'lardan beri aşılanan ağaçların kestanesi. Yılda 1.500 ton kadar üretilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Wikipedia (en)"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "43-simav-eynal-domatesi",
+      "name": "Simav Eynal Domatesi",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Eynal kaplıcaları çevresinde yerden çıkan sıcak suyla ısıtılan seralarda toprakta yetiştirilen, ince kabuklu, koyu kırmızı ve parlak domates. Jeotermal ısı sayesinde yıl boyu üretilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "NTV",
+        "Wikipedia (en)"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "43-hashasli-gozleme",
+      "name": "Haşhaşlı Gözleme",
+      "category": "ekmek",
+      "registered": false,
+      "registrationType": null,
+      "description": "İnce açılan hamurun haşhaşla doldurulup sacda pişirilmesiyle yapılan, hafif acımsı tadı olan gözleme. Kütahya'da gözleme denince ilk akla gelen çeşittir; çay ve peynirle yenir.",
+      "sources": [
+        "Sabah",
+        "tatilbudur",
+        "turna.com",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "venues": []
+}

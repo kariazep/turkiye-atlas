@@ -1,0 +1,1574 @@
+{
+  "attribution": "Wikidata, CC0 1.0",
+  "fetchedOn": "2026-12-21",
+  "iso": "TR-77",
+  "count": 156,
+  "items": [
+    {
+      "qid": "Q32299771",
+      "label": "Ağıl Deresi",
+      "description": "Yalova, Türkiye'de nehir",
+      "lat": 40.670555555,
+      "lon": 29.328888888,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q6956566",
+      "label": "Ahmediye",
+      "description": "Altınova, Yalova, Türkiye'de köy",
+      "lat": 40.638888888,
+      "lon": 29.450833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10731334",
+      "label": "Akköy",
+      "description": "Termal, Yalova, Türkiye'de köy",
+      "lat": 40.626944444,
+      "lon": 29.191944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10731418",
+      "label": "Aktoprak",
+      "description": "Altınova, Yalova, Türkiye'de köy",
+      "lat": 40.579444444,
+      "lon": 29.476944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1922420",
+      "label": "Altınova",
+      "description": "Yalova'nın ilçesi",
+      "lat": 40.6975,
+      "lon": 29.511388888,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q49100567",
+      "label": "Altınova (ilçe)",
+      "description": "district of Yalova, northwestern Turkey",
+      "lat": 40.683333333,
+      "lon": 29.516666666,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q32234904",
+      "label": "Ardıçlı Dere",
+      "description": "Türkiye'de bir nehir",
+      "lat": 41.211944444,
+      "lon": 29.3825,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q689620",
+      "label": "Armutlu",
+      "description": "Yalova'nın ilçesi",
+      "lat": 40.51944,
+      "lon": 28.82806,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q2019343",
+      "label": "Armutlu (ilçe)",
+      "description": "district of Yalova, northwestern Turkey",
+      "lat": 40.516666666,
+      "lon": 28.833333333,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q133493247",
+      "label": "Armutlu Bozburun Feneri",
+      "description": "Armutlu'da deniz feneri",
+      "lat": 40.5342956,
+      "lon": 28.7818462,
+      "instanceOf": [
+        "deniz feneri"
+      ]
+    },
+    {
+      "qid": "Q32237963",
+      "label": "Arpalı Dere",
+      "description": "Türkiye'de bir nehir",
+      "lat": 40.65,
+      "lon": 29.233333333,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q132682131",
+      "label": "Atatürk ve Çocuk Müzesi",
+      "description": "Yalova merkezde müze",
+      "lat": 40.658073414,
+      "lon": 29.247816906,
+      "instanceOf": [
+        "mimari yapı",
+        "müze"
+      ]
+    },
+    {
+      "qid": "Q131527588",
+      "label": "Azize Paraskevi Kilisesi",
+      "description": "Çınarcık'ta kilise",
+      "lat": 40.6165314,
+      "lon": 28.9555244,
+      "instanceOf": [
+        "kilise"
+      ]
+    },
+    {
+      "qid": "Q32432418",
+      "label": "Balaban Deresi",
+      "description": "Yalova, Türkiye'de nehir",
+      "lat": 40.663055555,
+      "lon": 29.291111111,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q139420761",
+      "label": "Balaban Deresi Köprüsü",
+      "description": "Yalova merkezde köprü",
+      "lat": 40.651703705,
+      "lon": 29.290227447,
+      "instanceOf": [
+        "köprü"
+      ]
+    },
+    {
+      "qid": "Q31389140",
+      "label": "Bedestan Tepesi",
+      "description": "Yalova, Türkiye'de tepe",
+      "lat": 40.561,
+      "lon": 29.1569,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q106070953",
+      "label": "Beșiktaș Tersanesi",
+      "description": "shipyard in Yalova, Turkey",
+      "lat": 40.7107,
+      "lon": 29.4737,
+      "instanceOf": [
+        "tersane"
+      ]
+    },
+    {
+      "qid": "Q106345895",
+      "label": "Boğaziçi Tersanesi",
+      "description": "shipyard in Turkey",
+      "lat": 40.7221,
+      "lon": 29.4895,
+      "instanceOf": [
+        "tersane"
+      ]
+    },
+    {
+      "qid": "Q34814683",
+      "label": "Boz Burun",
+      "lat": 40.528888888,
+      "lon": 28.779444444,
+      "instanceOf": [
+        "burun (coğrafya)"
+      ]
+    },
+    {
+      "qid": "Q126618084",
+      "label": "Bozburun",
+      "lat": 40.51852,
+      "lon": 28.78113,
+      "instanceOf": [
+        "burun"
+      ]
+    },
+    {
+      "qid": "Q85969061",
+      "label": "Bozburun Feneri",
+      "lat": 40.534166666,
+      "lon": 28.781944444,
+      "instanceOf": [
+        "deniz feneri"
+      ]
+    },
+    {
+      "qid": "Q49333081",
+      "label": "Bozburun Yarımadası",
+      "lat": 40.545555555,
+      "lon": 28.889444444,
+      "instanceOf": [
+        "yarımada"
+      ]
+    },
+    {
+      "qid": "Q10741713",
+      "label": "Burhaniye",
+      "description": "Çiftlikköy, Yalova, Türkiye'de köy",
+      "lat": 40.570357,
+      "lon": 29.411714,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q126629303",
+      "label": "Cape Sivrykaya",
+      "lat": 40.64622,
+      "lon": 29.0071,
+      "instanceOf": [
+        "burun"
+      ]
+    },
+    {
+      "qid": "Q5073952",
+      "label": "Charax (Bitinya)",
+      "description": "Roman and Byzantine town in Bithynia",
+      "lat": 40.788976,
+      "lon": 29.613672,
+      "instanceOf": [
+        "arkeolojik sit"
+      ]
+    },
+    {
+      "qid": "Q10838894",
+      "label": "Çalıca",
+      "description": "Çınarcık, Yalova, Türkiye'de köy",
+      "lat": 40.636666666,
+      "lon": 29.155,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10839146",
+      "label": "Çavuşçiftliği",
+      "description": "Altınova, Yalova, Türkiye'de köy",
+      "lat": 40.686111111,
+      "lon": 29.476666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q2249559",
+      "label": "Çınarcık",
+      "description": "Yalova'nın ilçesi",
+      "lat": 40.642222222,
+      "lon": 29.120277777,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q3104061",
+      "label": "Çınarcık ilçesi",
+      "description": "district of Turkey",
+      "lat": 40.633333333,
+      "lon": 29.116666666,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q139420091",
+      "label": "Çınarcık Merkez Camii",
+      "description": "Çınarcık'ta cami",
+      "lat": 40.643209704,
+      "lon": 29.119531015,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q21528310",
+      "label": "Çınarcık Saat Kulesi",
+      "lat": 40.645861111,
+      "lon": 29.117083333,
+      "instanceOf": [
+        "saat kulesi"
+      ]
+    },
+    {
+      "qid": "Q2248619",
+      "label": "Çiftlikköy",
+      "description": "Yalova'nın ilçesi",
+      "lat": 40.660277777,
+      "lon": 29.323611111,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q2286178",
+      "label": "Çiftlikköy ilçesi",
+      "description": "district of Turkey",
+      "lat": 40.660239,
+      "lon": 29.324425,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q133236682",
+      "label": "Çoban Kale",
+      "description": "Altınova'da kale",
+      "lat": 40.6523235,
+      "lon": 29.4951592,
+      "instanceOf": [
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q139429307",
+      "label": "Çocuk Tiyatrosu ve Kütüphanesi Seramik Panoları",
+      "description": "Yalova merkezde duvar panosu",
+      "lat": 40.650939653,
+      "lon": 29.261516454,
+      "instanceOf": [
+        "dekoratif duvar"
+      ]
+    },
+    {
+      "qid": "Q10839574",
+      "label": "Çukurköy",
+      "description": "Çiftlikköy, Yalova, Türkiye'de köy",
+      "lat": 40.604444444,
+      "lon": 29.41,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10754441",
+      "label": "Denizçalı",
+      "description": "Çiftlikköy, Yalova, Türkiye'de köy",
+      "lat": 40.641111111,
+      "lon": 29.431944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10754532",
+      "label": "Dereköy",
+      "description": "Çiftlikköy, Yalova, Türkiye'de köy",
+      "lat": 40.608333333,
+      "lon": 29.391666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34849185",
+      "label": "Deveboynu Burnu",
+      "lat": 40.66,
+      "lon": 29.145,
+      "instanceOf": [
+        "burun (coğrafya)"
+      ]
+    },
+    {
+      "qid": "Q133493243",
+      "label": "Dilburnu Deniz Feneri, Yalova",
+      "description": "Altınova'da deniz feneri",
+      "lat": 40.7410507,
+      "lon": 29.5145473,
+      "instanceOf": [
+        "deniz feneri"
+      ]
+    },
+    {
+      "qid": "Q32743336",
+      "label": "Doğan Deresi",
+      "description": "Türkiye'de bir nehir",
+      "lat": 40.656388888,
+      "lon": 29.190555555,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q31387207",
+      "label": "Dumanlı Tepe",
+      "description": "Yalova, Türkiye'de tepe",
+      "lat": 40.5665,
+      "lon": 29.3713,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q32751640",
+      "label": "Eğlek Deresi",
+      "description": "Yalova, Türkiye'de nehir",
+      "lat": 40.658333333,
+      "lon": 29.266666666,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q32750701",
+      "label": "Elmalı Dere",
+      "description": "Yalova, Türkiye'de nehir",
+      "lat": 40.667222222,
+      "lon": 29.308055555,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q10758333",
+      "label": "Elmalık",
+      "description": "Yalova Merkez, Türkiye'de köy",
+      "lat": 40.607222222,
+      "lon": 29.309444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131902316",
+      "label": "Elmalık Kalesi",
+      "description": "Yalova merkezde kale",
+      "lat": 40.6032753,
+      "lon": 29.3107929,
+      "instanceOf": [
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q134592335",
+      "label": "Erikli Şelalesi (Yalova-Teşvikiye)",
+      "description": "Türkiye'de bir şelale",
+      "lat": 40.58496,
+      "lon": 29.02152,
+      "instanceOf": [
+        "şelale"
+      ]
+    },
+    {
+      "qid": "Q10759006",
+      "label": "Esadiye",
+      "description": "Yalova Merkez, Türkiye'de köy",
+      "lat": 40.581666666,
+      "lon": 29.296666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6749634",
+      "label": "Esenköy",
+      "description": "Çınarcık'ta bir belde",
+      "lat": 40.619722222,
+      "lon": 28.955277777,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q139420754",
+      "label": "Eski Hamam (Armutlu)",
+      "description": "Armutlu'da hamam",
+      "lat": 40.544683016,
+      "lon": 28.838956037,
+      "instanceOf": [
+        "hamam"
+      ]
+    },
+    {
+      "qid": "Q10760105",
+      "label": "Fevziye",
+      "description": "Altınova, Yalova, Türkiye'de köy",
+      "lat": 40.606944444,
+      "lon": 29.473888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10760373",
+      "label": "Fıstıklı",
+      "description": "Armutlu, Yalova, Türkiye'de köy",
+      "lat": 40.4916633,
+      "lon": 28.8943146,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139420753",
+      "label": "Fıstıklı Köyü Hamamı",
+      "description": "Armutlu'da hamam",
+      "lat": 40.491960621,
+      "lon": 28.893340832,
+      "instanceOf": [
+        "hamam"
+      ]
+    },
+    {
+      "qid": "Q10760449",
+      "label": "Gacık",
+      "description": "Çiftlikköy, Yalova, Türkiye'de köy",
+      "lat": 40.610833333,
+      "lon": 29.341944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139420758",
+      "label": "Gacık Hamamı",
+      "description": "Çiftlikköy'de hamam",
+      "lat": 40.610642351,
+      "lon": 29.342219289,
+      "instanceOf": [
+        "hamam"
+      ]
+    },
+    {
+      "qid": "Q1936352",
+      "label": "Gemlik Körfezi",
+      "description": "inlet of the Sea of Marmara, Turkey",
+      "lat": 40.416666666,
+      "lon": 28.916666666,
+      "instanceOf": [
+        "koy",
+        "körfez"
+      ]
+    },
+    {
+      "qid": "Q6727620",
+      "label": "Geyikdere",
+      "description": "Altınova, Yalova, Türkiye'de köy",
+      "lat": 40.660555555,
+      "lon": 29.470833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1090393",
+      "label": "Gökçe Barajı",
+      "description": "Yalova'da baraj",
+      "lat": 40.59959,
+      "lon": 29.20216,
+      "instanceOf": [
+        "baraj"
+      ]
+    },
+    {
+      "qid": "Q5277482",
+      "label": "Güneyköy",
+      "description": "Yalova Merkez, Türkiye'de köy",
+      "lat": 40.553888888,
+      "lon": 29.278055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139427033",
+      "label": "Güneyköy Aşağı Mahalle Camii",
+      "description": "Yalova merkezde cami",
+      "lat": 40.553609925,
+      "lon": 29.278144378,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q127643231",
+      "label": "Güneyköy Küçük Camii",
+      "description": "Merkez, Yalova'da cami",
+      "lat": 40.5539207,
+      "lon": 29.2769547,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q132133886",
+      "label": "Hacı Ali Paşa Camii",
+      "description": "Armutlu'da cami",
+      "lat": 40.5192299,
+      "lon": 28.8285618,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q127643391",
+      "label": "Hacı Muratlar Mescidi",
+      "description": "Altınova, Yalova'da cami",
+      "lat": 40.6044769,
+      "lon": 29.4633141,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q10764527",
+      "label": "Hacımehmet",
+      "description": "Yalova Merkez, Türkiye'de köy",
+      "lat": 40.616666666,
+      "lon": 29.243333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10766101",
+      "label": "Havuzdere",
+      "description": "Altınova, Yalova, Türkiye'de köy",
+      "lat": 40.6725,
+      "lon": 29.463333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10766145",
+      "label": "Hayriye",
+      "description": "Armutlu, Yalova, Türkiye'de köy",
+      "lat": 40.500833333,
+      "lon": 28.968055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1462894",
+      "label": "Helenopolis",
+      "description": "Altınova'da antik kent",
+      "lat": 40.72,
+      "lon": 29.5,
+      "instanceOf": [
+        "antik kent"
+      ]
+    },
+    {
+      "qid": "Q10766824",
+      "label": "Hersek",
+      "description": "köy in Altınova, Turkey",
+      "lat": 40.723611111,
+      "lon": 29.504166666,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q127786769",
+      "label": "Hersekzade Ahmed Paşa Türbesi",
+      "description": "Yalova'nın Altınova ilçesinde tarihi cami",
+      "lat": 40.7231789,
+      "lon": 29.504591,
+      "instanceOf": [
+        "cami",
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q134735187",
+      "label": "Hersekzâde Ahmet Paşa Türbesi, Yalova",
+      "description": "Altınova'da türbe",
+      "lat": 40.7231789,
+      "lon": 29.504591,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q131499816",
+      "label": "Hilton Garden Inn Yalova",
+      "description": "Yalova'da bir otel",
+      "lat": 40.645687,
+      "lon": 29.281998,
+      "instanceOf": [
+        "otel"
+      ]
+    },
+    {
+      "qid": "Q132182862",
+      "label": "Höyüktepe",
+      "description": "Yalova merkezde höyük",
+      "lat": 40.5668564,
+      "lon": 29.3407135,
+      "instanceOf": [
+        "höyük"
+      ]
+    },
+    {
+      "qid": "Q25475838",
+      "label": "İbrahim Müteferrika Kağıt Müzesi",
+      "description": "Yalova merkezde müze",
+      "lat": 40.6514206,
+      "lon": 29.2624073,
+      "instanceOf": [
+        "müze"
+      ]
+    },
+    {
+      "qid": "Q10842527",
+      "label": "İlyasköy",
+      "description": "Çiftlikköy, Yalova, Türkiye'de köy",
+      "lat": 40.619166666,
+      "lon": 29.441388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10774561",
+      "label": "Kabaklı",
+      "description": "Çiftlikköy, Yalova, Türkiye'de köy",
+      "lat": 40.658333333,
+      "lon": 29.41,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6345862",
+      "label": "Kadıköy",
+      "description": "Yalova merkez ilçesinin beldesi",
+      "lat": 40.6193527,
+      "lon": 29.2276819,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q34953940",
+      "label": "Kalem Burnu",
+      "description": "point in Turkey",
+      "lat": 40.633333333,
+      "lon": 28.966666666,
+      "instanceOf": [
+        "burun (coğrafya)"
+      ]
+    },
+    {
+      "qid": "Q6645406",
+      "label": "Kapaklı",
+      "description": "Armutlu, Yalova, Türkiye'de köy",
+      "lat": 40.4628,
+      "lon": 28.9694,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34957536",
+      "label": "Kapaklı Burnu",
+      "description": "point in Turkey",
+      "lat": 40.457777777,
+      "lon": 28.975277777,
+      "instanceOf": [
+        "burun (coğrafya)"
+      ]
+    },
+    {
+      "qid": "Q130596638",
+      "label": "Kaplıca Caddesi Çeşmesi",
+      "description": "Armutlu'da çeşme",
+      "lat": 40.5191422,
+      "lon": 28.8302593,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q6030174",
+      "label": "Karaca Arboretum",
+      "description": "private arboretum in Yalova, Turkey",
+      "lat": 40.63194444,
+      "lon": 29.22638889,
+      "instanceOf": [
+        "ağaç parkı"
+      ]
+    },
+    {
+      "qid": "Q132682007",
+      "label": "Karaca Arboretumu",
+      "description": "Yalova merkezde müze",
+      "lat": 40.6341057,
+      "lon": 29.2247639,
+      "instanceOf": [
+        "müze"
+      ]
+    },
+    {
+      "qid": "Q10776932",
+      "label": "Karadere",
+      "description": "Altınova, Yalova, Türkiye'de köy",
+      "lat": 40.636666666,
+      "lon": 29.475833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131738845",
+      "label": "Karakilise",
+      "description": "Çiftlikköy'de hamam, kilise ve manastır",
+      "lat": 40.6684456,
+      "lon": 29.3163013,
+      "instanceOf": [
+        "kilise"
+      ]
+    },
+    {
+      "qid": "Q31564849",
+      "label": "Karlık Dağı",
+      "description": "mountain in Yalova Province, Turkey",
+      "lat": 40.6,
+      "lon": 28.9717,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q6380706",
+      "label": "Kaytazdere",
+      "description": "town municipality in Altınova, Yalova, Turkey",
+      "lat": 40.6794105,
+      "lon": 29.5305868,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q10778477",
+      "label": "Kazımiye",
+      "description": "Yalova Merkez, Türkiye'de köy",
+      "lat": 40.626111111,
+      "lon": 29.3125,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10783397",
+      "label": "Kılıç",
+      "description": "Çiftlikköy, Yalova, Türkiye'de köy",
+      "lat": 40.634166666,
+      "lon": 29.393333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10780159",
+      "label": "Kirazlı",
+      "description": "Yalova Merkez, Türkiye'de köy",
+      "lat": 40.613333333,
+      "lon": 29.287777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10780414",
+      "label": "Kocadere",
+      "description": "Çınarcık, Yalova, Türkiye'de köy",
+      "lat": 40.63,
+      "lon": 29.03,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6432728",
+      "label": "Koru",
+      "description": "town municipality in Çınarcık district of Yalova Province, Turkey",
+      "lat": 40.6545065,
+      "lon": 29.163547,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q139420765",
+      "label": "Kurşunlu Hamam",
+      "description": "Termal'da hamam",
+      "lat": 40.603655812,
+      "lon": 29.173137052,
+      "instanceOf": [
+        "hamam"
+      ]
+    },
+    {
+      "qid": "Q10782562",
+      "label": "Kurtköy",
+      "description": "Yalova Merkez, Türkiye'de köy",
+      "lat": 40.576388888,
+      "lon": 29.224722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10784224",
+      "label": "Laledere",
+      "description": "Çiftlikköy, Yalova, Türkiye'de köy",
+      "lat": 40.605555555,
+      "lon": 29.365,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q65045181",
+      "label": "Limnae",
+      "description": "Altınova'da antik kent",
+      "lat": 40.721716,
+      "lon": 29.502079,
+      "instanceOf": [
+        "antik kent"
+      ]
+    },
+    {
+      "qid": "Q139429425",
+      "label": "Limnae – Kibotos Karargahı",
+      "description": "Yalova merkezde karargah",
+      "lat": 40.703244555,
+      "lon": 29.542784829,
+      "instanceOf": [
+        "karargâh"
+      ]
+    },
+    {
+      "qid": "Q10792073",
+      "label": "Mecidiye",
+      "description": "Armutlu, Yalova, Türkiye'de köy",
+      "lat": 40.52307,
+      "lon": 28.8885239,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q130596639",
+      "label": "Mehmet Reşat Han Çeşmesi",
+      "description": "Yalova merkezde çeşme",
+      "lat": 40.5542183,
+      "lon": 29.2776623,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q209349",
+      "label": "Nicomedia",
+      "description": "Bitinya bölgesinde bir antik kent",
+      "lat": 40.7625,
+      "lon": 29.9175,
+      "instanceOf": [
+        "antik kent",
+        "arkeolojik sit"
+      ]
+    },
+    {
+      "qid": "Q16377694",
+      "label": "Orhangazi Tüneli",
+      "description": "motorway tunnel in Marmara, Turkey",
+      "lat": 40.5658,
+      "lon": 29.3553,
+      "instanceOf": [
+        "tünel"
+      ]
+    },
+    {
+      "qid": "Q6582558",
+      "label": "Ortaburun",
+      "description": "Çınarcık, Yalova, Türkiye'de köy",
+      "lat": 40.617777777,
+      "lon": 29.15,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q21596921",
+      "label": "Otoyol 5",
+      "description": "Türkiye'de bir otoyol",
+      "lat": 39.894722222,
+      "lon": 28.104444444,
+      "instanceOf": [
+        "erişim kontrollü otoyol",
+        "ücretli yol"
+      ]
+    },
+    {
+      "qid": "Q6463609",
+      "label": "Örencik",
+      "description": "Altınova, Yalova, Türkiye'de köy",
+      "lat": 40.591944444,
+      "lon": 29.443611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q132134344",
+      "label": "Rüstem Paşa Camii (Yalova)",
+      "description": "Yalova merkezde cami",
+      "lat": 40.6574097,
+      "lon": 29.2682152,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q139420764",
+      "label": "Rüstem Paşa Hamamı (Yalova)",
+      "description": "Yalova merkezde hamam",
+      "lat": 40.657404063,
+      "lon": 29.268644764,
+      "instanceOf": [
+        "hamam"
+      ]
+    },
+    {
+      "qid": "Q10812204",
+      "label": "Safran",
+      "description": "Yalova Merkez, Türkiye'de köy",
+      "lat": 40.608055555,
+      "lon": 29.245277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q115115416",
+      "label": "Sahil",
+      "description": "settlement in Turkey",
+      "lat": 40.64466,
+      "lon": 29.03942,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q10812366",
+      "label": "Samanlı",
+      "description": "Yalova Merkez, Türkiye'de köy",
+      "lat": 40.635833333,
+      "lon": 29.224444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10819339",
+      "label": "Selimiye",
+      "description": "Armutlu, Yalova, Türkiye'de köy",
+      "lat": 40.514166666,
+      "lon": 28.9825,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10819495",
+      "label": "Sermayecik",
+      "description": "Altınova, Yalova, Türkiye'de köy",
+      "lat": 40.561388888,
+      "lon": 29.443333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31389138",
+      "label": "Sivri Tepe",
+      "description": "Yalova, Türkiye'de tepe",
+      "lat": 40.5704,
+      "lon": 29.0747,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q10820326",
+      "label": "Soğucak",
+      "description": "Yalova Merkez, Türkiye'de köy",
+      "lat": 40.595277777,
+      "lon": 29.273333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10820337",
+      "label": "Soğuksu",
+      "description": "Altınova, Yalova, Türkiye'de köy",
+      "lat": 40.670833333,
+      "lon": 29.508055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q65045174",
+      "label": "Strobilos",
+      "description": "Çiftlikköy’de arkeolojik sit",
+      "lat": 40.654483,
+      "lon": 29.335621,
+      "instanceOf": [
+        "antik kent",
+        "arkeolojik sit"
+      ]
+    },
+    {
+      "qid": "Q7630853",
+      "label": "Subaşı",
+      "description": "Altınova'nın beldesi",
+      "lat": 40.683888888,
+      "lon": 29.493055555,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q10822094",
+      "label": "Sugören",
+      "description": "Yalova Merkez, Türkiye'de köy",
+      "lat": 40.559722222,
+      "lon": 29.326666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q112075381",
+      "label": "Sultaniye",
+      "description": "suburb in Çiftlikköy, Yalova Province, Turkey",
+      "lat": 40.6498243,
+      "lon": 29.3271552,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q10842778",
+      "label": "Şenköy",
+      "description": "Çınarcık, Yalova, Türkiye'de köy",
+      "lat": 40.6270746,
+      "lon": 29.0031503,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131391649",
+      "label": "Şeyh Şerafettin Türbesi",
+      "description": "Yalova merkezde türbe",
+      "lat": 40.5512466,
+      "lon": 29.2763653,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q132735482",
+      "label": "Taş Köprü, Armutlu",
+      "description": "Armutlu'da köprü",
+      "lat": 40.5195503,
+      "lon": 28.8282528,
+      "instanceOf": [
+        "köprü",
+        "tarihî bina"
+      ]
+    },
+    {
+      "qid": "Q7690521",
+      "label": "Taşköprü",
+      "description": "town municipality in Çiftlikköy, Yalova, Turkey",
+      "lat": 40.676666666,
+      "lon": 29.391111111,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q132735488",
+      "label": "Taşköprü, Çiftlikköy, Yalova",
+      "description": "Çiftlikköy'de köprü",
+      "lat": 40.6803627,
+      "lon": 29.3908253,
+      "instanceOf": [
+        "köprü",
+        "tarihî bina"
+      ]
+    },
+    {
+      "qid": "Q6072908",
+      "label": "Tavşanlı",
+      "description": "town municipality in Yalova Province, Turkey",
+      "lat": 40.6620765,
+      "lon": 29.4490798,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q31561014",
+      "label": "Taz Dağı",
+      "description": "Türkiye'de dağ",
+      "lat": 40.5446,
+      "lon": 28.918,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q2601948",
+      "label": "Termal",
+      "description": "Yalova'nın ilçesi",
+      "lat": 40.605277777,
+      "lon": 29.174444444,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q2670606",
+      "label": "Termal (ilçe)",
+      "description": "district of Turkey",
+      "lat": 40.6,
+      "lon": 29.166666666,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q10824645",
+      "label": "Teşvikiye",
+      "description": "Çınarcık ilçesinin beldesi",
+      "lat": 40.630277777,
+      "lon": 29.081944444,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q10824636",
+      "label": "Tevfikiye",
+      "description": "Altınova, Yalova, Türkiye'de köy",
+      "lat": 40.583055555,
+      "lon": 29.463888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q18130407",
+      "label": "Tokmak",
+      "description": "Altınova, Yalova, Türkiye'de köy",
+      "lat": 40.68,
+      "lon": 29.543333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139420766",
+      "label": "Valide Hamamı",
+      "description": "Termal'da hamam",
+      "lat": 40.603768314,
+      "lon": 29.172217206,
+      "instanceOf": [
+        "hamam"
+      ]
+    },
+    {
+      "qid": "Q139420751",
+      "label": "Yal Sokak Çeşmesi",
+      "description": "Armutlu'da çeşme",
+      "lat": 40.509712898,
+      "lon": 28.839461846,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q34950985",
+      "label": "Yalak Deresi",
+      "description": "Türkiye'de akarsu",
+      "lat": 40.694444444,
+      "lon": 29.459722222,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q205942",
+      "label": "Yalova",
+      "description": "Yalova ilinin merkezi olan şehir",
+      "lat": 40.655555555,
+      "lon": 29.275,
+      "instanceOf": [
+        "belediye",
+        "büyük şehir (100+)",
+        "şehir"
+      ]
+    },
+    {
+      "qid": "Q483083",
+      "label": "Yalova",
+      "description": "Türkiye'nin Marmara Bölgesi'nde bir il",
+      "lat": 40.644166666,
+      "lon": 29.193611111,
+      "instanceOf": [
+        "il"
+      ]
+    },
+    {
+      "qid": "Q1966811",
+      "label": "Yalova (ilçe)",
+      "description": "district of Yalova, northwestern Turkey",
+      "lat": 40.65,
+      "lon": 29.266666666,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q8047515",
+      "label": "Yalova Atatürk Köşkü",
+      "description": "Termal'da köşk",
+      "lat": 40.60374,
+      "lon": 29.17472,
+      "instanceOf": [
+        "konak",
+        "tarihî bina"
+      ]
+    },
+    {
+      "qid": "Q6043114",
+      "label": "Yalova Atatürk Stadyumu",
+      "lat": 40.6526,
+      "lon": 29.2607,
+      "instanceOf": [
+        "futbol sahası",
+        "futbol stadyumu"
+      ]
+    },
+    {
+      "qid": "Q20988558",
+      "label": "Yalova Deprem Anıtı",
+      "description": "Yalova merkezde heykel",
+      "lat": 40.65777778,
+      "lon": 29.25333333,
+      "instanceOf": [
+        "anıt"
+      ]
+    },
+    {
+      "qid": "Q16968156",
+      "label": "Yalova Fatih Sultan Mehmet Anadolu Lisesi",
+      "description": "state high school",
+      "lat": 40.64317,
+      "lon": 29.29298,
+      "instanceOf": [
+        "okul"
+      ]
+    },
+    {
+      "qid": "Q139419610",
+      "label": "Yalova Güney Köy Emine Hanım Çeşmesi",
+      "description": "Yalova merkezde çeşme",
+      "lat": 40.553345143,
+      "lon": 29.275886866,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q133967359",
+      "label": "Yalova Halkevi",
+      "description": "Yalova merkezde tarihî yapı",
+      "lat": 40.6577721,
+      "lon": 29.2680721,
+      "instanceOf": [
+        "tarihî bina"
+      ]
+    },
+    {
+      "qid": "Q20466455",
+      "label": "Yalova Hava Üssü",
+      "description": "Yalova'da bulunan bir askerî hava üssü",
+      "lat": 40.683888,
+      "lon": 29.376112,
+      "instanceOf": [
+        "hava üssü"
+      ]
+    },
+    {
+      "qid": "Q8047512",
+      "label": "Yalova ili genel seçim sonuçları",
+      "description": "electoral district in Turkey",
+      "lat": 40.5833,
+      "lon": 29.1667,
+      "instanceOf": [
+        "seçim bölgesi (Türkiye)"
+      ]
+    },
+    {
+      "qid": "Q25475820",
+      "label": "Yalova Kent Müzesi",
+      "description": "Yalova merkezde müze",
+      "lat": 40.6587753,
+      "lon": 29.2700787,
+      "instanceOf": [
+        "kent müzesi",
+        "müze"
+      ]
+    },
+    {
+      "qid": "Q108653152",
+      "label": "Yalova Müzesi Müdürlüğü",
+      "description": "Türkiye'de kamu kurumu",
+      "lat": 40.658819,
+      "lon": 29.2701433,
+      "instanceOf": [
+        "kamu kurumu"
+      ]
+    },
+    {
+      "qid": "Q139432738",
+      "label": "Yalova Termal Kaplıcaları",
+      "description": "Termal'da kaplıca",
+      "lat": 40.6034126,
+      "lon": 29.1736908,
+      "instanceOf": [
+        "kaplıca"
+      ]
+    },
+    {
+      "qid": "Q6056275",
+      "label": "Yalova Termal Oteli",
+      "description": "Termal'da otel",
+      "lat": 40.6034775,
+      "lon": 29.1740665,
+      "instanceOf": [
+        "otel"
+      ]
+    },
+    {
+      "qid": "Q8047517",
+      "label": "Yalova Üniversitesi",
+      "description": "Yalova'da kurulu devlet üniversitesi",
+      "lat": 40.652666666,
+      "lon": 29.219666666,
+      "instanceOf": [
+        "açık erişim yayımcısı",
+        "devlet üniversitesi"
+      ]
+    },
+    {
+      "qid": "Q25472571",
+      "label": "Yalova-İzmit Otoyolu",
+      "description": "Türkiye'de yapılması planlanan bir otoyol",
+      "lat": 40.65279,
+      "lon": 29.73913,
+      "instanceOf": [
+        "erişim kontrollü otoyol"
+      ]
+    },
+    {
+      "qid": "Q34952103",
+      "label": "Yaman Deresi",
+      "description": "Türkiye'de bir nehir",
+      "lat": 40.466666666,
+      "lon": 28.966666666,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q6050395",
+      "label": "Yarhisar (muhrip)",
+      "description": "Osmanlı İmparatorluğu donanmasına ait Samsun sınıfı destroyer",
+      "lat": 40.75,
+      "lon": 29.5,
+      "instanceOf": [
+        "Muhrip"
+      ]
+    },
+    {
+      "qid": "Q34822255",
+      "label": "Yedigürgen Tepesi",
+      "description": "Yalova, Türkiye'de tepe",
+      "lat": 40.6117,
+      "lon": 29.0433,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q131738907",
+      "label": "Yeni Hamam",
+      "description": "Armutlu'da hamam",
+      "lat": 40.5208778,
+      "lon": 28.8288765,
+      "instanceOf": [
+        "hamam"
+      ]
+    },
+    {
+      "qid": "Q115115470",
+      "label": "Yeni Mahalle",
+      "description": "settlement in Turkey",
+      "lat": 40.61319,
+      "lon": 29.29748,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q6524267",
+      "label": "Yenimahalle",
+      "description": "Termal, Yalova, Türkiye'de köy",
+      "lat": 40.609722222,
+      "lon": 29.207777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q21288238",
+      "label": "Yürüyen Köşk",
+      "description": "Yalova merkezde konut",
+      "lat": 40.664842696,
+      "lon": 29.297806689,
+      "instanceOf": [
+        "konak"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,439 @@
+{
+  "schemaVersion": 1,
+  "province": 25,
+  "updatedOn": "2026-12-14",
+  "places": [
+    {
+      "id": "25-cifte-minareli-medrese",
+      "name": "Çifte Minareli Medrese",
+      "district": "Yakutiye",
+      "kind": "tarihi-alan",
+      "lat": 39.90566,
+      "lon": 41.27838,
+      "why": "Doğu cephesinde iki oluklu tuğla minare taşıyan dört eyvanlı Selçuklu medresesi şehrin simgesidir; kitabesi Alaeddin Keykubad'ın kızı Hüdavent Hatun'u anar. 2011-2016 onarımından sonra vakıf eserleri sergilenen bir müzeye dönüştü.",
+      "sources": [
+        "Erzurum İl Kültür ve Turizm Müdürlüğü",
+        "Wikipedia (en)",
+        "Daily Sabah",
+        "NTV",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "25-yakutiye-medresesi",
+      "name": "Yakutiye Medresesi",
+      "district": "Yakutiye",
+      "kind": "muze",
+      "lat": 39.90641,
+      "lon": 41.27207,
+      "why": "İlhanlı döneminde 1310'da Hoca Yakut'un yaptırdığı medrese, figürlü ve geometrik bezemeli taç kapısıyla bilinir. 1994'ten beri Türk-İslam Eserleri ve Etnografya Müzesi olarak yöresel takı, giysi, bakır eşya ve silahları sergiliyor.",
+      "sources": [
+        "Erzurum İl Kültür ve Turizm Müdürlüğü",
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "Wikipedia (en)",
+        "gzt",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "25-uc-kumbetler",
+      "name": "Üç Kümbetler",
+      "district": "Yakutiye",
+      "kind": "turbe",
+      "lat": 39.90394,
+      "lon": 41.27868,
+      "why": "Çifte Minareli Medrese'nin güneyinde bir arada duran üç mezar anıtının en büyüğü, 12. yüzyıla tarihlenen sekizgen gövdeli Emir Saltuk Kümbeti'dir; nişlerinde boğa, yılan ve kartal kabartmaları görülür. Öteki ikisinin kime ait olduğu bilinmiyor.",
+      "sources": [
+        "Erzurum İl Kültür ve Turizm Müdürlüğü",
+        "Wikipedia (en)",
+        "Wikidata",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "25-erzurum-kalesi",
+      "name": "Erzurum Kalesi ve Tepsi Minare",
+      "district": "Yakutiye",
+      "kind": "kale",
+      "lat": 39.90773,
+      "lon": 41.27685,
+      "why": "Şehrin en eski yapısı sayılan kale 5. yüzyılda Bizans döneminde kuruldu, Saltuklular elden geçirdi. İç kaledeki tuğla Tepsi Minare 12. yüzyılda gözetleme kulesi ve mescit minaresi olarak yapıldı; 19. yüzyılda saat kulesine dönüştü.",
+      "sources": [
+        "Erzurum İl Kültür ve Turizm Müdürlüğü",
+        "Wikipedia (en)",
+        "Wikidata",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "25-ulu-camii",
+      "name": "Erzurum Ulu Camii",
+      "district": "Yakutiye",
+      "kind": "cami",
+      "lat": 39.90603,
+      "lon": 41.27772,
+      "why": "Saltuklu hükümdarı Melik Muhammed'in 1179'da yaptırdığı, Atabey Camii adıyla da bilinen çok ayaklı geniş cami; 1639 ve 1860'ta onarıldı. Çifte Minareli Medrese ile yan yanadır.",
+      "sources": [
+        "Erzurum İl Kültür ve Turizm Müdürlüğü",
+        "Kültür Envanteri",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "25-rustem-pasa-bedesteni",
+      "name": "Rüstem Paşa Bedesteni (Taşhan)",
+      "district": "Yakutiye",
+      "kind": "tarihi-alan",
+      "lat": 39.90889,
+      "lon": 41.27389,
+      "why": "Sadrazam Rüstem Paşa'ya atfedilen, 1561 tarihli iki katlı avlulu han; dükkânlarında bugün Oltu taşı işleyen ve satan ustalar çalışır; şehrin Oltu taşı çarşısı olarak bilinir.",
+      "sources": [
+        "Erzurum İl Kültür ve Turizm Müdürlüğü",
+        "Küre Ansiklopedi",
+        "Wikidata",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "25-aziziye-tabyasi",
+      "name": "Aziziye Tabyası ve Nene Hatun Kabri",
+      "district": "Palandöken",
+      "kind": "tarihi-alan",
+      "lat": 39.91383,
+      "lon": 41.30906,
+      "why": "Sultan Abdülaziz döneminde şehrin doğusuna yapılan tabyalar, 1877-78 Osmanlı-Rus Savaşı'ndaki Aziziye savunmasına sahne oldu. Savunmanın simgesi Nene Hatun'un kabri ve bir anıt buradadır; alan Nene Hatun Tarihi Milli Parkı içindedir.",
+      "sources": [
+        "Erzurum İl Kültür ve Turizm Müdürlüğü",
+        "Küre Ansiklopedi",
+        "Wikidata",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "25-palandoken-kayak-merkezi",
+      "name": "Palandöken Kayak Merkezi",
+      "district": "Palandöken",
+      "kind": "kayak",
+      "lat": 39.84577,
+      "lon": 41.28761,
+      "why": "Şehir merkezine birkaç kilometre uzaklıktaki kayak merkezi 2011 Dünya Üniversiteler Kış Oyunları'nda yarışlara ev sahipliği yaptı. 2026-27 sezonunda Snowboard Dünya Kupası ve FIS Avrupa Kupası yarışları takvimde.",
+      "sources": [
+        "Erzurum İl Kültür ve Turizm Müdürlüğü",
+        "Wikipedia (en)",
+        "24 Saat Gazetesi (ANKA)",
+        "goturkiye.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "25-tortum-selalesi",
+      "name": "Tortum Şelalesi",
+      "district": "Uzundere",
+      "kind": "doga",
+      "lat": 40.65664,
+      "lon": 41.65967,
+      "why": "Tortum Gölü'nün fazla suyunun yaklaşık 48 metreden döküldüğü şelale Türkiye'nin en büyükleri arasında sayılır. Göl suyu santrale alındığı için en gür aktığı dönem mayıs-hazirandır; çevresinde seyir terasları ve yürüyüş yolları var.",
+      "sources": [
+        "Erzurum İl Kültür ve Turizm Müdürlüğü",
+        "Küre Ansiklopedi",
+        "NTV",
+        "Wikipedia (en)",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "25-tortum-golu",
+      "name": "Tortum Gölü",
+      "district": "Uzundere",
+      "kind": "gol",
+      "lat": 40.62577,
+      "lon": 41.63599,
+      "why": "1700'lü yıllarda dağdan kopan bir heyelanın vadiyi kapatmasıyla oluşan, 8-10 km uzunluğundaki set gölü; kıyısındaki yoldan izlenir, sandal gezintisi yapılabilir. Suyu hidroelektrik üretiminde de kullanılıyor.",
+      "sources": [
+        "Erzurum İl Kültür ve Turizm Müdürlüğü",
+        "Wikipedia (en)",
+        "Küre Ansiklopedi",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "25-osk-vank",
+      "name": "Öşk Vank (Oşki Manastırı)",
+      "district": "Uzundere",
+      "kind": "kilise",
+      "lat": 40.614,
+      "lon": 41.54272,
+      "why": "Çamlıyamaç köyündeki 10. yüzyıl Gürcü manastırının Vaftizci Yahya'ya adanmış büyük kilisesi, Tao bölgesinin önde gelen Orta Çağ yapılarındandır; kitabesinde mimar Grigol'un adı geçer, iç duvarlarında fresk kalıntıları bulunur.",
+      "sources": [
+        "Erzurum İl Kültür ve Turizm Müdürlüğü",
+        "Wikipedia (en)",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "25-haho-manastiri",
+      "name": "Haho Manastırı (Taş Cami)",
+      "district": "Tortum",
+      "kind": "kilise",
+      "lat": 40.51245,
+      "lon": 41.45513,
+      "why": "Bağbaşı köyünde, Tortum Çayı vadisindeki 10. yüzyıl sonu Gürcü manastırı; III. David Kuropalat'ın kurdurduğu ana kilisesi 19. yüzyılda camiye çevrildi ve bugün Taş Cami adıyla kullanılıyor.",
+      "sources": [
+        "Erzurum İl Kültür ve Turizm Müdürlüğü",
+        "Wikipedia (en)",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "25-cobandede-koprusu",
+      "name": "Çobandede Köprüsü",
+      "district": "Köprüköy",
+      "kind": "kopru",
+      "lat": 39.96988,
+      "lon": 41.88863,
+      "why": "Aras Nehri üzerindeki yaklaşık 130 metrelik taş köprü, 13. yüzyıl sonunda İlhanlı emiri Çoban'a atfedilir ve Erzurum'u doğuya bağlayan eski kervan yolu üzerindedir. Yedi gözünden biri bugün görünmüyor.",
+      "sources": [
+        "Erzurum İl Kültür ve Turizm Müdürlüğü",
+        "Wikipedia (en)",
+        "Wikidata",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "25-narman-peribacalari",
+      "name": "Narman Peribacaları",
+      "district": "Narman",
+      "kind": "doga",
+      "lat": 40.30031,
+      "lon": 41.87309,
+      "why": "İlçe merkezine yaklaşık 7 km uzaklıktaki kızıl peribacaları ve vadiler rengini kayaçlardaki demirin oksitlenmesinden alır; 'kırmızı periler diyarı' diye anılır. 2018'de tabiat anıtı ilan edildi, atlı gezi turları düzenleniyor.",
+      "sources": [
+        "Erzurum İl Kültür ve Turizm Müdürlüğü",
+        "Küre Ansiklopedi",
+        "Daily Sabah",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "foods": [
+    {
+      "id": "25-oltu-cag-kebabi",
+      "name": "Oltu Cağ Kebabı",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Tuzlanıp bir gün dinlendirilen koyun eti soğan ve karabiberle harmanlanır, yatay şişe dizilip odun ateşinde döndürülerek pişirilir; ince dilimler cağ denen küçük şişlerle sunulur. Şehirde kısaca cağ kebabı diye bilinir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Erzurum İl Kültür ve Turizm Müdürlüğü",
+        "İHA (haberler.com)",
+        "yemek.com",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "25-erzurum-kadayif-dolmasi",
+      "name": "Erzurum Kadayıf Dolması",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Tel kadayıfın içine dövülmüş ceviz konup sarılır, yumurtaya bulanıp yağda kızartılır ve soğuk şerbete batırılır. Ramazan sofralarının ve misafir ağırlamanın yaygın tatlısıdır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Erzurum İl Kültür ve Turizm Müdürlüğü",
+        "yemek.com",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "25-erzurum-su-boregi",
+      "name": "Erzurum Su Böreği",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Haşlanıp soğuk sudan geçirilen ince yufkalar kat kat dizilir, ortaya beyaz peynirli ya da kıymalı iç konur, üstüne tereyağı sürülerek pişirilir; kahvaltı sofrasının başlıca yiyeceklerindendir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "yemek.com",
+        "goturkiye.com",
+        "Pegasus şehir rehberi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "25-erzurum-civil-peyniri",
+      "name": "Erzurum Civil Peyniri",
+      "category": "peynir",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Yağsız ya da az yağlı inek sütünden yalnızca maya ve tuzla yapılan, çekilip askılanarak tel tel ayrılan beyaz peynir; yağı düşük, proteini yüksektir. Yörede çeçil diye de anılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "goturkiye.com",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "25-erzurum-kuflu-civil-peyniri",
+      "name": "Erzurum Küflü Civil Peyniri (Göğermiş Peynir)",
+      "category": "peynir",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Civil peyniri tek başına ya da lorla karıştırılıp kaplara bastırılır ve en az iki ay kendiliğinden küflenmeye bırakılır; oluşan mavi-yeşil küf ona keskin bir tat verir. Yörede yeşil peynir de denir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "25-erzurum-kitlama-sekeri",
+      "name": "Erzurum Kıtlama Şekeri",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Şeker pancarından elde edilen şurubun kristalleştirilip kalıplarda kesilmesiyle yapılan sert şeker. Çaya atılmaz; ağızda tutulup çay yudumlanırken yavaşça eritilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "YouTube: Atakan & Cemile"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "25-erzurum-dut-cullamasi",
+      "name": "Erzurum Dut Çullaması",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Sıcak suda yumuşatılan kuru dut tereyağında çevrilir, üzerine çırpılmış yumurta dökülerek pişirilir; isteğe göre cevizle sunulur. Özellikle kış kahvaltılarında yapılan tatlımsı bir yemektir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "yemek.com",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "25-erzurum-ayran-asi-corbasi",
+      "name": "Erzurum Ayran Aşı Çorbası",
+      "category": "corba",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Aşurelik buğday ile unla çırpılmış yoğurt pişirilir, küçük kıyma köfteleri ve tereyağında kavrulmuş soğan eklenir; ocaktan almadan önce aşotu (kişniş) katılarak sıcak sunulur.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Pegasus şehir rehberi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "25-ispir-kuru-fasulyesi",
+      "name": "İspir Kuru Fasulyesi",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Yalnızca İspir ilçesinde yetiştirilen, şeker fasulyesi diye de bilinen yuvarlağa yakın taneli kuru fasulye; her baklada dört beş tane bulunur. Tescil başvurusunu İspir Esnaf ve Sanatkârlar Odası yaptı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "25-erzurum-paca-corbasi",
+      "name": "Erzurum Paça Çorbası",
+      "category": "corba",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Yayla hayvanlarının ayak paçalarının gece boyunca kaynatılmasıyla hazırlanan çorba; kış aylarında, özellikle sabahın erken saatlerinde içilir. 2026'da Büyükşehir Belediyesi'nin başvurusuyla tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "gzt (İHA)",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "venues": [
+    {
+      "id": "25-gel-gor-cag-kebap",
+      "name": "Gel Gör Cağ Kebap (Gürcükapı)",
+      "district": "Yakutiye",
+      "address": "Kazım Karabekir Paşa Mahallesi, Orhan Şerifsoy Caddesi (Gürcükapı)",
+      "lat": 39.91114,
+      "lon": 41.27347,
+      "foods": [
+        "25-oltu-cag-kebabi"
+      ],
+      "why": "Gürcükapı Camii yakınındaki cağ kebabı salonu; 2026 tarihli şehir rehberlerinde cağ kebabı için önerilen adresler arasında yer alıyor. Terminal Caddesi'nde ikinci bir şubesi de var.",
+      "sources": [
+        "yemek.com",
+        "Pegasus şehir rehberi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "25-erzurum-evleri",
+      "name": "Tarihi Erzurum Evleri",
+      "district": "Yakutiye",
+      "address": "İbrahim Paşa Mahallesi, Yüzbaşı Reşit Bey Sokak",
+      "lat": 39.90555,
+      "lon": 41.27567,
+      "foods": [
+        "25-erzurum-su-boregi",
+        "25-erzurum-kadayif-dolmasi"
+      ],
+      "why": "Tarihi Erzurum evlerinde yöresel yemek sunan restoran; 2026 rehberlerinde su böreği ve kadayıf dolması için anılıyor, Aralık 2026'da yayımlanan bir gezi bölümünde de uğranan yerlerden.",
+      "sources": [
+        "yemek.com",
+        "Pegasus şehir rehberi",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ]
+}

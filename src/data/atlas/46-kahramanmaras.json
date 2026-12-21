@@ -1,0 +1,399 @@
+{
+  "schemaVersion": 1,
+  "province": 46,
+  "updatedOn": "2026-12-14",
+  "places": [
+    {
+      "id": "46-kahramanmaras-kalesi",
+      "name": "Kahramanmaraş Kalesi",
+      "district": "Onikişubat",
+      "kind": "kale",
+      "lat": 37.58698,
+      "lon": 36.92542,
+      "why": "Şehir merkezindeki höyüğün üstüne kurulu, kuzey-güney yaklaşık 150 m uzunluğundaki kale Milli Mücadele'deki Bayrak Olayı ile anılır. 2023 depremlerinde hasar gördü; onarımı bitince Eylül 2026'da yeniden ziyarete açıldı.",
+      "sources": [
+        "Gazete Vatan (AA)",
+        "Hürriyet Daily News",
+        "Kültür ve Turizm Bakanlığı (Kahramanmaraş broşürü, 2025)",
+        "Wikipedia (en)",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "46-kahramanmaras-ulu-camii",
+      "name": "Kahramanmaraş Ulu Camii",
+      "district": "Dulkadiroğlu",
+      "kind": "cami",
+      "lat": 37.58452,
+      "lon": 36.92705,
+      "why": "Dulkadiroğulları döneminde 1442-1454 arasında yapılan, 1500'lerde genişletilen cami 2023 depremlerinde ağır hasar gördü. Yaklaşık 1,5 yıllık onarımın ardından 16 Mart 2026'da yeniden ibadete açıldı.",
+      "sources": [
+        "NTV",
+        "DHA",
+        "Kültür ve Turizm Bakanlığı (Kahramanmaraş broşürü, 2025)",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "46-kahramanmaras-arkeoloji-muzesi",
+      "name": "Kahramanmaraş Arkeoloji Müzesi",
+      "district": "Dulkadiroğlu",
+      "kind": "muze",
+      "lat": 37.573889,
+      "lon": 36.926111,
+      "why": "Depremde hasar görüp geçici olarak kapanan müze, 2025'te yenilenmiş sergisiyle açıldı. Yedi salonda fil fosilleri, Direkli Mağarası'nın birebir canlandırması, Gurgum Krallığı eserleri ve Germanicia mozaikleri görülür.",
+      "sources": [
+        "Hürriyet Daily News",
+        "Kültür ve Turizm Bakanlığı (Kahramanmaraş broşürü, 2025)",
+        "goturkiye.com",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "46-germanicia-mozaik-alani",
+      "name": "Germanicia Mozaikli Alan",
+      "district": "Dulkadiroğlu",
+      "kind": "tarihi-alan",
+      "lat": 37.5761,
+      "lon": 36.9456,
+      "why": "Roma döneminde Germanicus adıyla anılan antik kentin 4. ve 5. yüzyıla ait taban mozaikleri, kazıldıkları evlerin yerinde sergilenir. Alan 2018'de ziyarete açıldı; 2014'ten beri her yıl kazı sürüyor.",
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "NTV",
+        "Kültür ve Turizm Bakanlığı (Kahramanmaraş broşürü, 2025)",
+        "goturkiye.com",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "46-ali-kayasi-cam-teras",
+      "name": "Ali Kayası Cam Terası",
+      "district": "Onikişubat",
+      "kind": "doga",
+      "lat": 37.74467,
+      "lon": 36.79143,
+      "why": "Şehre yaklaşık 20 km uzaklıktaki Bulutoğlu'nda, gölün yaklaşık 160 m üstündeki kayalığa yapılan cam zeminli terastan Menzelet Baraj Gölü ve Güredil Kalesi izlenir. 2025 Ramazan Bayramı'nda üç günde yaklaşık 50 bin kişi geldi.",
+      "sources": [
+        "NTV",
+        "Türkiye Today",
+        "Kültür ve Turizm Bakanlığı (Kahramanmaraş broşürü, 2025)",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "46-menzelet-baraj-golu",
+      "name": "Menzelet Baraj Gölü",
+      "district": "Onikişubat",
+      "kind": "baraj",
+      "lat": 37.71099,
+      "lon": 36.87492,
+      "why": "Ceyhan Nehri üzerindeki yaklaşık 105 m yüksekliğindeki barajın oluşturduğu göl, şehrin hemen kuzeyinde uzanır. Kıyısında piknik alanları vardır; yaz aylarında tekne turları düzenlenir.",
+      "sources": [
+        "NTV",
+        "Kültür ve Turizm Bakanlığı (Kahramanmaraş broşürü, 2025)",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "46-baskonus-yaylasi",
+      "name": "Başkonuş Yaylası",
+      "district": "Onikişubat",
+      "kind": "doga",
+      "lat": 37.56662,
+      "lon": 36.58385,
+      "why": "Şehir merkezine yaklaşık 50 km uzaklıktaki çam, göknar, meşe ve sedir ormanlarıyla kaplı yayla yürüyüş, kamp ve piknik için gidilir. Bungalov evler, kır lokantası ve çadır-karavan alanı vardır; kışın kar etkinlikleri yapılır.",
+      "sources": [
+        "NTV",
+        "CNN Türk",
+        "TRT Haber",
+        "Kültür ve Turizm Bakanlığı (Kahramanmaraş broşürü, 2025)",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "46-yedikuyular-kayak-merkezi",
+      "name": "Yedikuyular Kayak Merkezi",
+      "district": "Dulkadiroğlu",
+      "kind": "kayak",
+      "lat": 37.64806,
+      "lon": 37.04168,
+      "why": "Ahır Dağı'nda, şehre yaklaşık 20 km uzaklıkta büyükşehir belediyesinin 2018'de açtığı kayak merkezi; zirve yaklaşık 2.300 m. 2026-2027 sezonu 13 Aralık 2026'da başladı; hafta sonları belediye otobüsü kalkar.",
+      "sources": [
+        "Wikipedia (en)",
+        "Ajans Türk Haber",
+        "Maraş Yenigün",
+        "Kültür ve Turizm Bakanlığı (Kahramanmaraş broşürü, 2025)"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "46-dongel-magaralari",
+      "name": "Döngel Mağaraları",
+      "district": "Onikişubat",
+      "kind": "magara",
+      "lat": 37.86026,
+      "lon": 36.64173,
+      "why": "Kahramanmaraş-Kayseri yolunun yaklaşık 50. km'sinde, çınar ve ceviz ağaçlarıyla gölgeli vadide birbirine bağlı üç mağara; çevresinde tarih öncesi yerleşim izleri bulundu. Mağaralara kadar araç yolu yoktur. Yolun durumuna gitmeden bakılmalı.",
+      "sources": [
+        "Kültür ve Turizm Bakanlığı (Kahramanmaraş broşürü, 2025)",
+        "İstiklal",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "46-elbistan-pinarbasi",
+      "name": "Elbistan Pınarbaşı Mesire Alanı",
+      "district": "Elbistan",
+      "kind": "doga",
+      "lat": 38.18342,
+      "lon": 37.21749,
+      "why": "Ceyhan Nehri'nin kaynağı sayılan Pınarbaşı'nda Nurhak dağlarının eteğinden çıkan sular bir gölet oluşturur. Çevresindeki geniş yeşil alan piknik ve akşam gezintisi için kullanılır; sonbaharda renklenir.",
+      "sources": [
+        "Timeturk",
+        "Kültür ve Turizm Bakanlığı (Kahramanmaraş broşürü, 2025)",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "foods": [
+    {
+      "id": "46-maras-dondurmasi",
+      "name": "Maraş Dondurması",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Yöredeki dağ bitkileriyle beslenen keçilerin sütü, salep ve şekerle yapılan, dövülerek kıvam verilen dondurma. Parlak beyaz, hafif çiğnenen, esnek ve geç eriyen bir dokusu vardır; Osmanlı dönemindeki karsambaç adlı buzlu tatlıdan türediği anlatılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Kahramanmaraş Büyükşehir Belediyesi (coğrafi işaretli ürünler bülteni, 2026)",
+        "goturkiye.com",
+        "Kültür ve Turizm Bakanlığı (Kahramanmaraş broşürü, 2025)",
+        "NTV",
+        "Yolcu360 (2026)"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "46-maras-biberi",
+      "name": "Maraş Biberi",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "İnce etli, ince kabuklu, konik yöre biberinin kurutulup işlenmesiyle yapılır: öğütülüp yağlanan toz biber, tuz ve yağla tavlanan pul biber ve fermente edilip koyulaşan isot. Yöre yemeklerinin üstüne kızdırılıp dökülür.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Kahramanmaraş Büyükşehir Belediyesi (coğrafi işaretli ürünler bülteni, 2026)",
+        "goturkiye.com",
+        "Kültür ve Turizm Bakanlığı (Kahramanmaraş broşürü, 2025)"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "46-maras-tarhanasi",
+      "name": "Maraş Tarhanası",
+      "category": "corba",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Pişirilen buğday dövmesine yoğurt ve kekik katılıp ince tabakalar hâlinde kurutulmasıyla yapılır; isteğe göre çörek otu ve cevizle zenginleşir. Çorbası yapılır, kurusu çerez gibi kırılarak yenir. AB'de de tescillidir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Kahramanmaraş Büyükşehir Belediyesi (coğrafi işaretli ürünler bülteni, 2026)",
+        "goturkiye.com",
+        "Kültür ve Turizm Bakanlığı (Kahramanmaraş broşürü, 2025)"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "46-caglayancerit-cevizi",
+      "name": "Çağlayancerit Cevizi",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Çağlayancerit'in yüksek kesimlerinde yetişen, iri, açık sarı içli, yağı bol ve kolay kırılan ceviz. Ağaç yaklaşık yedi yaşında meyve vermeye başlar. 2023'te AB'de de coğrafi işaret aldı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Kahramanmaraş Büyükşehir Belediyesi (coğrafi işaretli ürünler bülteni, 2026)",
+        "Kültür ve Turizm Bakanlığı (Kahramanmaraş broşürü, 2025)"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "46-maras-coregi",
+      "name": "Maraş Çöreği",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Çörek otlu hamurun yivli merdaneyle çok ince açılıp meşe odunu yanan taş fırında pişirildiği, en fazla 15 cm çaplı gevrek çörek. Ramazan Bayramı'nın vazgeçilmez ikramıdır, pastanelerde de satılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Kahramanmaraş Büyükşehir Belediyesi (coğrafi işaretli ürünler bülteni, 2026)",
+        "Kültür ve Turizm Bakanlığı (Kahramanmaraş broşürü, 2025)"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "46-maras-eli-bogrunde",
+      "name": "Maraş Eli Böğründe (Yanyana)",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kuzu eti (özellikle kaburga), domates, yeşil biber ve sarımsağın tepside yan yana dizilip taş fırında kısa sürede pişirildiği yemek; lavaş ve ayranla yenir. Tuz ve karabiber dışında baharat kullanılmaz.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Kahramanmaraş Büyükşehir Belediyesi (coğrafi işaretli ürünler bülteni, 2026)",
+        "Habertürk (İHA)",
+        "Kültür ve Turizm Bakanlığı (Kahramanmaraş broşürü, 2025)",
+        "YouTube: Milliyiyici"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "46-maras-kelle-pacasi",
+      "name": "Maraş Kelle Paçası",
+      "category": "corba",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kelle ve paça etiyle pişirilen çorbaya sumak ekşisi akıtı ile sarımsak katılır, üstüne kızdırılmış Maraş biberi dökülür. Bakır kaplarda sıcak servis edilir, her gün taze yapılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Kahramanmaraş Büyükşehir Belediyesi (coğrafi işaretli ürünler bülteni, 2026)",
+        "Kültür ve Turizm Bakanlığı (Kahramanmaraş broşürü, 2025)",
+        "Sabah",
+        "YouTube: Milliyiyici"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "46-maras-eksili-corba",
+      "name": "Maraş Ekşili Çorba",
+      "category": "corba",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Mercimek, buğday dövmesi ve nohutla pişen, mevsimine göre pancar ya da patlıcan eklenen, sumak ekşisiyle ekşitilen çorba. Üstüne yağda kavrulmuş sarımsak, nane ve pul biber dökülür.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Kahramanmaraş Büyükşehir Belediyesi (coğrafi işaretli ürünler bülteni, 2026)",
+        "goturkiye.com",
+        "Kültür ve Turizm Bakanlığı (Kahramanmaraş broşürü, 2025)"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "46-afsin-tava",
+      "name": "Afşin Tava",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Yağlı kuzu but ya da dana sırt eti, domates, yeşil biber ve Afşin Koçovası sarımsağıyla fırında pişirilen tava; soğan ve baharat girmez. Tırnaklı pide ve ayranla, doğrudan tavasından yenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Kahramanmaraş Büyükşehir Belediyesi (coğrafi işaretli ürünler bülteni, 2026)"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "46-andirin-tirsigi",
+      "name": "Andırın Tirşiği",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Andırın'da yabani pancar denen bitkinin ince kıyılıp yoğurt, su ve yarma ya da nohut unuyla en az 10 saat mayalandırıldıktan sonra odun ateşinde saatlerce pişirilmesiyle yapılır. Soğuk, sarımsakla yenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Kahramanmaraş Büyükşehir Belediyesi (coğrafi işaretli ürünler bülteni, 2026)",
+        "Kültür ve Turizm Bakanlığı (Kahramanmaraş broşürü, 2025)"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "46-maras-samsasi",
+      "name": "Maraş Samsası",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Üzüm suyu, nişasta ve unla kaynatılıp ince bezlere yayılarak kurutulan bastık şeritlerinin, öğütülmüş ceviz ya da fıstıkla üçgen biçiminde sarılıp baskıda bekletilmesiyle yapılan kuru tatlı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Kahramanmaraş Büyükşehir Belediyesi (coğrafi işaretli ürünler bülteni, 2026)",
+        "Kültür ve Turizm Bakanlığı (Kahramanmaraş broşürü, 2025)"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "46-maras-sumak-eksisi-akiti",
+      "name": "Maraş Sumak Ekşisi Akıtı",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Dağlarda kendiliğinden yetişen sumak meyvelerinin suyunun çıkarılıp güneşte koyulaştırılmasıyla yaz sonunda yapılan ekşi. Ekşili çorba, dolma ve kelle paçaya tat verir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Kahramanmaraş Büyükşehir Belediyesi (coğrafi işaretli ürünler bülteni, 2026)",
+        "Kültür ve Turizm Bakanlığı (Kahramanmaraş broşürü, 2025)"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "46-elbistan-kelle-peyniri",
+      "name": "Elbistan Kelle Peyniri",
+      "category": "peynir",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Çoğunlukla inek ve koyun sütünün karışımından yapılan, haşlanıp tuzlandıktan sonra bezlerde kelle biçimi verilip salamurada olgunlaştırılan sert ya da yarı sert peynir; katkı maddesi kullanılmaz.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Kahramanmaraş Büyükşehir Belediyesi (coğrafi işaretli ürünler bülteni, 2026)"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "46-maras-ravanda-serbeti",
+      "name": "Maraş Ravanda Şerbeti",
+      "category": "icecek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Bağ bozumundan kalan üzümlerin ezilip ot kaplı bez torbalardan süzülmesi ve birkaç gün güneşte koyulaştırılmasıyla yapılan mayhoş şerbet; katkı ve aroma eklenmez, serin yerde bir yıl saklanır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Kahramanmaraş Büyükşehir Belediyesi (coğrafi işaretli ürünler bülteni, 2026)",
+        "goturkiye.com",
+        "Kültür ve Turizm Bakanlığı (Kahramanmaraş broşürü, 2025)"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "venues": [
+    {
+      "id": "46-haci-milcan-et-lokantasi",
+      "name": "Hacı Milcan Et Lokantası",
+      "district": "Şehir merkezi (ilçe doğrulanmadı)",
+      "address": "Adres doğrulanmadı",
+      "lat": null,
+      "lon": null,
+      "foods": [
+        "46-maras-eli-bogrunde"
+      ],
+      "why": "Yüz yılı aşkın, üçüncü kuşağın işlettiği et lokantası; eli böğründe, patlıcan kebabı ve yoğurtlu kebap için öneriliyor. Eylül 2026 Kültür Yolu Festivali'nin 52 lezzet noktası arasında anıldı.",
+      "sources": [
+        "Hibya Haber Ajansı (AA haberi)",
+        "Turizm Günlüğü",
+        "Yolcu360 (2026)"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ]
+}

@@ -1,0 +1,455 @@
+{
+  "schemaVersion": 1,
+  "province": 58,
+  "updatedOn": "2026-12-21",
+  "places": [
+    {
+      "id": "58-divrigi-ulu-camii-ve-darussifasi",
+      "name": "Divriği Ulu Camii ve Darüşşifası",
+      "district": "Divriği",
+      "kind": "cami",
+      "lat": 39.3713086,
+      "lon": 38.1218918,
+      "why": "Mengücekli Ahmet Şah'ın camisi ile eşi Turan Melek'in darüşşifası 1228-1229'da bitişik yapıldı; taş oymalı kapılarıyla 1985'te UNESCO Dünya Mirası Listesi'ne girdi. Uzun süren restorasyonun ardından Mayıs 2024'te yeniden ibadete ve ziyarete açıldı.",
+      "sources": [
+        "UNESCO Dünya Mirası Merkezi",
+        "DHA",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "58-divrigi-kalesi",
+      "name": "Divriği Kalesi",
+      "district": "Divriği",
+      "kind": "kale",
+      "lat": 39.3753367,
+      "lon": 38.1231958,
+      "why": "İlçenin doğusunda, Çaltı Çayı'na bakan kayalık tepedeki Orta Çağ kalesi; iç ve dış surlarından bir bölümü ayakta. Yapım tarihi kaynaklarda farklı verilir. Restorasyon ve kazılar yıllarca sürdü. Gitmeden bakılmalı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "NTV",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "58-divrigi-cam-seyir-terasi",
+      "name": "Divriği Cam Seyir Terası",
+      "district": "Divriği",
+      "kind": "diger",
+      "lat": 39.3708651,
+      "lon": 38.1264761,
+      "why": "Divriği'de Çaltı Çayı vadisinin yaklaşık 240 metre üstünde, zemini camdan bir seyir terası; ilçe merkezini, kaleyi ve Ulu Cami'yi yukarıdan görmek için yapıldı. Gitmeden bakılmalı.",
+      "sources": [
+        "Yeni Birlik Gazetesi",
+        "Haber7",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "58-gok-medrese",
+      "name": "Gök Medrese",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 39.7443204,
+      "lon": 37.0168037,
+      "why": "Selçuklu veziri Sahip Ata Fahreddin Ali'nin 1271'de yaptırdığı, kapısının iki yanında birer minaresi olan medrese; adını firuze çinilerinden alır. Vakıflar'ın restorasyonundan sonra 2021'den beri vakıf müzesi olarak ziyaretçi kabul ediyor.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Haber Kenti",
+        "Wikipedia (en)",
+        "YouTube: Alp Yollarda",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "58-cifte-minareli-medrese",
+      "name": "Çifte Minareli Medrese",
+      "district": "Merkez",
+      "kind": "tarihi-alan",
+      "lat": 39.7483327,
+      "lon": 37.0140971,
+      "why": "İlhanlı veziri Şemseddin Cüveynî'nin 1270'lerin başında yaptırdığı medreseden bugün neredeyse yalnızca iki çinili minareli ön cephe kalıyor. Mayıs 2026'da cephede 2028'e uzanan kapsamlı bir restorasyon başladı. Gitmeden bakılmalı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "DHA",
+        "YouTube: Alp Yollarda",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "58-sifaiye-medresesi",
+      "name": "Şifaiye Medresesi (I. İzzeddin Keykavus Darüşşifası)",
+      "district": "Merkez",
+      "kind": "tarihi-alan",
+      "lat": 39.7483663,
+      "lon": 37.0149114,
+      "why": "Selçuklu Sultanı I. İzzeddin Keykavus'un 1217'de yaptırdığı, hem hastane hem tıp okulu olarak kullanılan yapı; sultanın türbesi de içinde. Çifte Minareli Medrese'nin karşısında. Gitmeden bakılmalı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Wikipedia (en)",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "58-buruciye-medresesi",
+      "name": "Buruciye Medresesi",
+      "district": "Merkez",
+      "kind": "tarihi-alan",
+      "lat": 39.749098,
+      "lon": 37.0153461,
+      "why": "Burucirdli Muzaffer'in 1271'de yaptırdığı Selçuklu medresesi; banisinin türbe odası yapının içinde. Yapıda Ocak 2026'da başlayan, Nisan 2027'de bitmesi beklenen bir restorasyon sürüyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Wikipedia (en)",
+        "Hürriyet Daily News",
+        "İstiklal",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "58-sivas-ulu-camii",
+      "name": "Sivas Ulu Camii",
+      "district": "Merkez",
+      "kind": "cami",
+      "lat": 39.7471644,
+      "lon": 37.0176173,
+      "why": "Kitabesine göre 1196-1197'de yapılan Selçuklu dönemi camisi; sonradan eklenen tuğla minaresi belirgin biçimde eğiktir. Vakıflar'ın Temmuz 2025'te başlayan, 2027 sonuna uzanan restorasyonu sürüyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Wikipedia (en)",
+        "Habertürk",
+        "YouTube: Alp Yollarda",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "58-ataturk-ve-kongre-muzesi",
+      "name": "Sivas Atatürk ve Kongre Müzesi",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 39.7496672,
+      "lon": 37.0137795,
+      "why": "Vali Mehmet Memduh Bey'in 1892'de okul olarak yaptırdığı binada 4 Eylül 1919'da Sivas Kongresi toplandı. 1990'da müze olarak açıldı; kongre salonu, Atatürk'ün çalışma ve dinlenme odaları ile telgraf odası korunuyor.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Kültür ve Turizm Bakanlığı",
+        "YouTube: Alp Yollarda",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "58-egri-kopru",
+      "name": "Eğri Köprü",
+      "district": "Merkez",
+      "kind": "kopru",
+      "lat": 39.72611851,
+      "lon": 37.04132795,
+      "why": "Şehir merkezinin birkaç km güneydoğusunda, Kızılırmak üzerinde 18 kemerli taş köprü; Selçuklu dönemine tarihlenir. Adını, akıntıya karşı açı yapan gövdesinden alır.",
+      "sources": [
+        "Wikipedia (en)",
+        "Yeni Birlik Gazetesi",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "58-yildiz-dagi-kayak-merkezi",
+      "name": "Yıldız Dağı Kayak Merkezi",
+      "district": "Merkez",
+      "kind": "kayak",
+      "lat": 40.133333,
+      "lon": 36.933333,
+      "why": "Şehre yaklaşık 58 km uzakta, Yıldız Dağı'nın yamaçlarında telesiyejleri ve farklı zorlukta pistleri olan kayak merkezi. Sezon Ocak 2026'da da açıldı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Yolcu360",
+        "Gazete Vatan",
+        "goturkiye.com",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "58-kangal-balikli-kaplica",
+      "name": "Kangal Balıklı Göl Tabiat Parkı (Balıklı Kaplıca)",
+      "district": "Kangal",
+      "kind": "kaplica",
+      "lat": 39.3138737,
+      "lon": 37.4688508,
+      "why": "Kangal'a yaklaşık 13 km uzakta, 35 °C dolayındaki sıcak suda küçük balıkların yaşadığı kaplıca; aralarında sedef hastalarının da bulunduğu yurt içi ve yurt dışı ziyaretçileri gelir. Alan tabiat parkı ilan edildi; 2027 yazına uzanan yenileme sürüyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "DHA",
+        "NTV",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "58-gokpinar-golu",
+      "name": "Gökpınar Gölü",
+      "district": "Gürün",
+      "kind": "gol",
+      "lat": 38.6559787,
+      "lon": 37.3045767,
+      "why": "Gürün'e yaklaşık 10 km uzakta, dipten çıkan kaynaklarla beslenen, yaklaşık 20 metre derinliğe kadar dibi görülebilen berrak göl. Suyu yıl boyu soğuk kalır; dalış için de gelinir.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "GZT",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "58-todurge-golu",
+      "name": "Tödürge Gölü (Demiryurt Gölü)",
+      "district": "Zara",
+      "kind": "gol",
+      "lat": 39.8805979,
+      "lon": 37.5992739,
+      "why": "Zara'ya yaklaşık 17 km, Sivas-Erzincan karayolunun yanında, alçıtaşlı arazide oluşmuş göl; ilin en büyük gölü sayılır. Batağanlar, turnalar ve yırtıcılar gibi pek çok kuş türünün beslendiği önemli bir kuş alanıdır.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Posta",
+        "Habertürk",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "58-hafik-golu",
+      "name": "Hafik Gölü",
+      "district": "Hafik",
+      "kind": "gol",
+      "lat": 39.8721657,
+      "lon": 37.3782585,
+      "why": "Hafik ilçe merkezinin birkaç km kuzeybatısında, alçıtaşı çözünmesiyle oluşmuş, sazlıklarla çevrili karstik tatlı su gölü; kuruduğu yıllardan sonra 2026'da yeniden doldu. Koruma altındadır ve kuşlar için önemli bir sulak alandır.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "GZT",
+        "Habertürk",
+        "YouTube: Alp Yollarda",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "58-asik-veysel-muzesi",
+      "name": "Âşık Veysel Müzesi (Sivrialan)",
+      "district": "Şarkışla",
+      "kind": "muze",
+      "lat": 39.461029653,
+      "lon": 36.165266509,
+      "why": "Şarkışla'nın Sivrialan köyünde, halk ozanı Âşık Veysel'in (ö. 1973) yaşadığı ev; bugün müze olarak kullanılıyor ve eşyaları sergileniyor. Mezarı da aynı köyde.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Gazete Vatan",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "58-sizir-selalesi",
+      "name": "Sızır Şelalesi",
+      "district": "Gemerek",
+      "kind": "doga",
+      "lat": 39.3050021,
+      "lon": 35.9465981,
+      "why": "Gemerek'e bağlı Sızır beldesinin yakınında, Göksu'nun beslediği şelale; 2026 baharında yağışlarla gür aktı ve ziyaretçi çekti.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "DHA",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "58-sarissa-kusakli",
+      "name": "Sarissa (Kuşaklı) Hitit Kenti",
+      "district": "Altınyayla",
+      "kind": "tarihi-alan",
+      "lat": 39.30833,
+      "lon": 36.90972,
+      "why": "Altınyayla'da Başören köyü yakınında, MÖ 16. yüzyılda kurulan Hitit kenti Sarissa'nın kalıntıları; 1992'den beri kazılıyor, büyük bir tapınak ve kent kapıları ortaya çıktı. Alanda ziyaretçi düzenlemesi belirsiz. Gitmeden bakılmalı.",
+      "sources": [
+        "Wikipedia (en)",
+        "NTV",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    }
+  ],
+  "foods": [
+    {
+      "id": "58-sivas-koftesi",
+      "name": "Sivas Köftesi",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Yağlı dana kıyması yalnızca tuzla yoğrulur; soğan, baharat ya da ekmek içi girmez. Harç soğukta dinlendirilip ince, yassı parçalar hâlinde közde pişirilir; pide, közlenmiş biber ve domatesle verilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "yemek.com",
+        "Posta"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "58-sivas-katmeri",
+      "name": "Sivas Katmeri",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Un, su, maya ve tuzla yoğrulan hamur, araya katı yağ konarak defalarca açılıp katlanır; üstü çizilip yumurta sarısı sürülür, taş fırında pişirilir. Dışı gevrek, içi kat kat ayrılan tuzlu bir çörektir; fırınlarda sabah kahvaltısı için yapılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "TRT Haber"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "58-divrigi-pilavi",
+      "name": "Divriği Pilavı (Alatlı Pilavı)",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Önceden haşlanıp didiklenen et, nohut ve Besni üzümüyle pişirilen, tereyağlı ve baharatlı pirinç pilavı. Divriği'de düğün ve bayram sofralarında yapılır; üzüm hoşafıyla verilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "CNN Türk",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "58-sivas-kellesi",
+      "name": "Sivas Kellesi",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Temizlenen kuzu ya da koyun kellesi ağzı kapatılmış tepside taş fırında saatlerce pişirilir. Özellikle soğuk havalarda sabah erken saatlerde, sıcak pide ya da lavaşla yenir. Coğrafi işaret tescilini 2026'da aldı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Haber Kenti",
+        "DHA"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "58-madimak-yemegi",
+      "name": "Madımak Yemeği",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Yörede kendiliğinden yetişen madımak otu ince kıyılıp soğanla, çoğunlukla bulgur katılarak pişirilir; geleneksel yapılışında pastırma ya da kavurma da eklenir.",
+      "sources": [
+        "yemek.com",
+        "İstiklal"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "58-hingel",
+      "name": "Hingel",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Açılan hamur parçalara kesilip içleri doldurulur, haşlanır; üzerine sarımsaklı yoğurt ve tereyağlı sos dökülür.",
+      "sources": [
+        "yemek.com",
+        "İstiklal"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "58-peskutan-corbasi",
+      "name": "Peskütan Çorbası",
+      "category": "corba",
+      "registered": false,
+      "registrationType": null,
+      "description": "Yoğurttan yapılan, yörede peskütan denen ürünle yarma buğday kullanılarak pişirilen yoğurtlu çorba.",
+      "sources": [
+        "yemek.com",
+        "İstiklal",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "58-sivas-pezik-tursusu",
+      "name": "Sivas Pezik Turşusu",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Pancar bitkisinin saplarından kurulan, Sivas'a özgü turşu; köfte gibi et yemeklerinin yanında yenir. Gitmeden bakılmalı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "NTV",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "58-ulas-yaprak-doneri",
+      "name": "Ulaş Yaprak Döneri",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Tecer Dağı çevresinde otlayan sığırların sırt etinden yapılır: et bir gün önceden yöreye özgü sosla dinlendirilir, ince yapraklar hâlinde şişe dizilip yavaşça dönerek pişirilir. Gitmeden bakılmalı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Ekonomist"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "58-gemerek-gilaburusu",
+      "name": "Gemerek Gilaburusu",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Gemerek'te yaklaşık 1.200 metrede yetişen gilaburunun nohut iriliğindeki kırmızı meyvesi; ekim-aralıkta elle toplanır. Taze meyve acı olduğundan bir ay kadar tuzlu suda bekletilir, sonra sıkılıp suyla seyreltilerek içilir. Gitmeden bakılmalı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "58-gurun-dut-pekmezi",
+      "name": "Gürün Dut Pekmezi",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Gürün'ün beyaz dutundan katkısız yapılır: dut sıkılır, suyu bakır kazanda köpüğü alınarak kaynatılır, tepsilerde birkaç gün güneşte koyulaştırılıp süzülür. Koyu kahverengidir. Gitmeden bakılmalı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-21"
+    }
+  ],
+  "venues": []
+}

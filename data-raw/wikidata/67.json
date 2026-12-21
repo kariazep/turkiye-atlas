@@ -1,0 +1,5867 @@
+{
+  "attribution": "Wikidata, CC0 1.0",
+  "fetchedOn": "2026-12-14",
+  "iso": "TR-67",
+  "count": 587,
+  "items": [
+    {
+      "qid": "Q223760",
+      "label": "30. denizaltı filotillası",
+      "description": "Alaplı'da batık",
+      "lat": 41.1599998,
+      "lon": 31.2600002,
+      "instanceOf": [
+        "U-boat flotilla"
+      ]
+    },
+    {
+      "qid": "Q139424039",
+      "label": "Abacılar Su Yapısı",
+      "description": "Alaplı'da ayazma",
+      "lat": 41.125506,
+      "lon": 31.445255,
+      "instanceOf": [
+        "ayazma"
+      ]
+    },
+    {
+      "qid": "Q1890722",
+      "label": "Abdi",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.184,
+      "lon": 31.4966,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31572200",
+      "label": "Acısu Tepesi",
+      "description": "Zonguldak, Türkiye'de tepe",
+      "lat": 41.173611111,
+      "lon": 31.787777777,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q6958634",
+      "label": "Adaköy",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.4496,
+      "lon": 32.1802,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10730697",
+      "label": "Adatepe",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.0652,
+      "lon": 31.8551,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6957274",
+      "label": "Ahatlı",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.3988,
+      "lon": 32.1019,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6957335",
+      "label": "Ahatlı",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.1283,
+      "lon": 31.398,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q124415874",
+      "label": "Ahatlı Tren İstasyonu",
+      "lat": 41.403544105,
+      "lon": 32.094553416,
+      "instanceOf": [
+        "tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q6957105",
+      "label": "Ahiler",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.1537,
+      "lon": 31.4491,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6955332",
+      "label": "Ahmetoğlu",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.1674,
+      "lon": 31.9939,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10731464",
+      "label": "Akçabey",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.0364,
+      "lon": 31.8693,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6940943",
+      "label": "Akçahatipler",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.388333333,
+      "lon": 32.269444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139428460",
+      "label": "Akçahatipler Köyü Camii",
+      "description": "Çaycuma'da cami",
+      "lat": 41.388395943,
+      "lon": 32.271335944,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q34850355",
+      "label": "Akçakoca Dağları",
+      "lat": 41.158333333,
+      "lon": 31.745833333,
+      "instanceOf": [
+        "sıradağ"
+      ]
+    },
+    {
+      "qid": "Q6937797",
+      "label": "Akçasu",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.2049,
+      "lon": 32.0536,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10731302",
+      "label": "Akkaya",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.286388888,
+      "lon": 31.725555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6948946",
+      "label": "Akköy",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.140277777,
+      "lon": 31.623333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6946781",
+      "label": "Akpınar",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.5134,
+      "lon": 32.0734,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6945511",
+      "label": "Aksu",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.066944444,
+      "lon": 31.763888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q32200928",
+      "label": "Aksu Deresi",
+      "description": "Zonguldak, Türkiye'de nehir",
+      "lat": 41.1,
+      "lon": 31.833333333,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q6934752",
+      "label": "Akşeyh",
+      "description": "Kozlu, Zonguldak, Türkiye'de köy",
+      "lat": 41.31666667,
+      "lon": 31.71666667,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6944701",
+      "label": "Aktarla",
+      "description": "Gökçebey, Zonguldak, Türkiye'de köy",
+      "lat": 41.338491143,
+      "lon": 32.169788194,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6943134",
+      "label": "Akyamaç",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.468,
+      "lon": 32.0987,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q124412734",
+      "label": "Akyamaç Tren İstasyonu",
+      "lat": 41.469435723,
+      "lon": 32.0940963,
+      "instanceOf": [
+        "tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q34797586",
+      "label": "Alacaağzı Burnu",
+      "description": "point in Turkey",
+      "lat": 41.364444444,
+      "lon": 31.531388888,
+      "instanceOf": [
+        "burun (coğrafya)"
+      ]
+    },
+    {
+      "qid": "Q6933844",
+      "label": "Alacabük",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.261788888,
+      "lon": 31.713838888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10731741",
+      "label": "Alancık",
+      "description": "Zonguldak Merkez, Türkiye'de köy",
+      "lat": 41.3793,
+      "lon": 31.8066,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1012945",
+      "label": "Alaplı",
+      "description": "Alaplı ilçe merkezi",
+      "lat": 41.180375,
+      "lon": 31.3861776,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q49277155",
+      "label": "Alaplı",
+      "lat": 41.181388888,
+      "lon": 31.385277777,
+      "instanceOf": []
+    },
+    {
+      "qid": "Q32205149",
+      "label": "Alaplı Çayı",
+      "description": "Zonguldak, Türkiye'de nehir",
+      "lat": 41.178611111,
+      "lon": 31.381944444,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q118898913",
+      "label": "Alaplı ilçesi",
+      "description": "Zonguldak'ın ilçesi",
+      "lat": 41.133333333,
+      "lon": 31.466666666,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q6930633",
+      "label": "Alaplıbölücek",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.141388888,
+      "lon": 31.3975,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q11839099",
+      "label": "Alaplıkocaali",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.168333333,
+      "lon": 31.500555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10731778",
+      "label": "Alaplıortacı",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.1372,
+      "lon": 31.3975,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10731781",
+      "label": "Alaplıömerli",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.1348,
+      "lon": 31.5123,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10731780",
+      "label": "Alaplısofular",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.204722222,
+      "lon": 31.567777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34797668",
+      "label": "Alesso Burnu",
+      "description": "point in Turkey",
+      "lat": 41.45,
+      "lon": 31.75,
+      "instanceOf": [
+        "burun (coğrafya)"
+      ]
+    },
+    {
+      "qid": "Q131739228",
+      "label": "Ali Ağa Hamamı",
+      "description": "Karadeniz Ereğli'de hamam",
+      "lat": 41.2802696,
+      "lon": 31.4222431,
+      "instanceOf": [
+        "hamam"
+      ]
+    },
+    {
+      "qid": "Q6924677",
+      "label": "Aliköy",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.391,
+      "lon": 32.041,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10732051",
+      "label": "Alioğlu",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.1722,
+      "lon": 31.4773,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10732061",
+      "label": "Aliusta",
+      "description": "Gökçebey, Zonguldak, Türkiye'de köy",
+      "lat": 41.328680009,
+      "lon": 32.23213913,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6922617",
+      "label": "Alparslan",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.243333333,
+      "lon": 32.067777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q133259781",
+      "label": "Armutçuk Madenci Şehitliği",
+      "description": "Karadeniz Ereğli'de şehitlik",
+      "lat": 41.3490334,
+      "lon": 31.5031471,
+      "instanceOf": [
+        "askeri mezarlık",
+        "mezarlık"
+      ]
+    },
+    {
+      "qid": "Q10735462",
+      "label": "Artıklar",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.166666666,
+      "lon": 31.566388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34800115",
+      "label": "Asar Burnu",
+      "lat": 41.3775,
+      "lon": 31.593888888,
+      "instanceOf": [
+        "burun (coğrafya)"
+      ]
+    },
+    {
+      "qid": "Q111043282",
+      "label": "Asarlı",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.214444444,
+      "lon": 31.667222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6879526",
+      "label": "Aşağıçayır",
+      "description": "Kozlu, Zonguldak, Türkiye'de köy",
+      "lat": 41.369166666,
+      "lon": 31.712777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4746126",
+      "label": "Aşağıdağ",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.1266,
+      "lon": 31.5035,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6886927",
+      "label": "Aşağıdoğancılar",
+      "description": "Zonguldak, Türkiye'de bir mahalle",
+      "lat": 41.1684,
+      "lon": 31.4023,
+      "instanceOf": [
+        "mahalle"
+      ]
+    },
+    {
+      "qid": "Q6885622",
+      "label": "Aşağıhocalar",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.2245786,
+      "lon": 31.8281016,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6885448",
+      "label": "Aşağıihsaniye",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.559722222,
+      "lon": 32.081388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6884250",
+      "label": "Aşağıkayalıdere",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.221666666,
+      "lon": 31.775,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6882124",
+      "label": "Aşağısarmaşık",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.520833333,
+      "lon": 32.116666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6881451",
+      "label": "Aşağıtekke",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.1722,
+      "lon": 31.4171,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10735920",
+      "label": "Ataköy",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.141666666,
+      "lon": 31.958333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31571319",
+      "label": "Atyaylası Tepesi",
+      "description": "Zonguldak, Türkiye'de tepe",
+      "lat": 41.1097,
+      "lon": 31.6117,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q6901981",
+      "label": "Aydın",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.252222222,
+      "lon": 31.809166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1889080",
+      "label": "Aydınlar",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.2725,
+      "lon": 31.56333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6901063",
+      "label": "Aydınlar",
+      "description": "Gökçebey, Zonguldak, Türkiye'de köy",
+      "lat": 41.344578093,
+      "lon": 32.228233652,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1820051",
+      "label": "Aydınyayla",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.12472222,
+      "lon": 31.54666667,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6896907",
+      "label": "Ayvatlar",
+      "description": "Zonguldak Merkez, Türkiye'de köy",
+      "lat": 41.29083333,
+      "lon": 31.81027778,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6090621",
+      "label": "Ayvazlar",
+      "description": "Zonguldak, Türkiye'de bir mahalle",
+      "lat": 41.393055555,
+      "lon": 32.061111111,
+      "instanceOf": [
+        "mahalle"
+      ]
+    },
+    {
+      "qid": "Q34802231",
+      "label": "Baba Burnu",
+      "description": "promontory on the Black Sea near Heraclea",
+      "lat": 41.293333333,
+      "lon": 31.392777777,
+      "instanceOf": [
+        "burun (coğrafya)",
+        "promontory"
+      ]
+    },
+    {
+      "qid": "Q31571128",
+      "label": "Baba Dağı (Zonguldak)",
+      "description": "mountain in Zonguldak Province, Turkey",
+      "lat": 41.1825,
+      "lon": 31.7975,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q49127972",
+      "label": "Babadağ Geçidi",
+      "lat": 41.229166666,
+      "lon": 31.863888888,
+      "instanceOf": [
+        "geçit"
+      ]
+    },
+    {
+      "qid": "Q4848985",
+      "label": "Bakacakkadı",
+      "description": "Gökçebey ilçesinin beldesi",
+      "lat": 41.3374025,
+      "lon": 32.0945485,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q124428937",
+      "label": "Bakacakkadı Tren İstasyonu",
+      "lat": 41.337902693,
+      "lon": 32.093991005,
+      "instanceOf": [
+        "tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q6869312",
+      "label": "Bakırcılar",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.271666666,
+      "lon": 31.987222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q110980498",
+      "label": "Bakırlık",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.207777777,
+      "lon": 31.511944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6870187",
+      "label": "Bakiler",
+      "description": "Gökçebey, Zonguldak, Türkiye'de köy",
+      "lat": 41.3348671,
+      "lon": 32.1213412,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q32432136",
+      "label": "Bal Deresi",
+      "description": "Türkiye'de bir nehir",
+      "lat": 41.2,
+      "lon": 32.033333333,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q6863602",
+      "label": "Balçıklı",
+      "description": "Kozlu, Zonguldak, Türkiye'de köy",
+      "lat": 41.342686939,
+      "lon": 31.742420095,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q120358820",
+      "label": "Balı",
+      "description": "village in Karadeniz Ereğli, Zonguldak, northwestern Turkey",
+      "lat": 41.3225,
+      "lon": 31.45434,
+      "instanceOf": [
+        "mahalle"
+      ]
+    },
+    {
+      "qid": "Q1890704",
+      "label": "Ballıca",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.36138889,
+      "lon": 31.60277778,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6860095",
+      "label": "Basat",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.358333333,
+      "lon": 32.1775,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6854253",
+      "label": "Başaran",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.526388888,
+      "lon": 32.145,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6853471",
+      "label": "Başlarkadı",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.164444444,
+      "lon": 31.941111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6853050",
+      "label": "Başören",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.173888888,
+      "lon": 31.616944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6853008",
+      "label": "Başörendoğancılar",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.1697467,
+      "lon": 31.5975478,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q2307261",
+      "label": "Bayat",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.3486153,
+      "lon": 31.5872119,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10738794",
+      "label": "Bektaşlı",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.1566,
+      "lon": 31.4803,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6076569",
+      "label": "Belen",
+      "description": "suburb in Karadeniz Ereğli, Zonguldak, Turkey",
+      "lat": 41.278055555,
+      "lon": 31.480555555,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q6851422",
+      "label": "Belen",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.0916,
+      "lon": 31.3809,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4899838",
+      "label": "Beycuma",
+      "description": "Zonguldak merkez ilçesinin beldesi",
+      "lat": 41.328055555,
+      "lon": 31.968055555,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q55571199",
+      "label": "Beycuma Bucağı",
+      "description": "sub-district (bucak) in Turkey",
+      "lat": 41.337222222,
+      "lon": 31.956666666,
+      "instanceOf": [
+        "ülkelerin üçüncü seviye idari alt bölümü"
+      ]
+    },
+    {
+      "qid": "Q6819179",
+      "label": "Bılık",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.24177,
+      "lon": 32.0375939,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6839843",
+      "label": "Bodaç",
+      "description": "Gökçebey, Zonguldak, Türkiye'de köy",
+      "lat": 41.279292395,
+      "lon": 32.171325662,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6835615",
+      "label": "Bozca",
+      "description": "Kozlu, Zonguldak, Türkiye'de köy",
+      "lat": 41.33,
+      "lon": 31.7811,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131739227",
+      "label": "Bozhane Hamamı",
+      "description": "Karadeniz Ereğli'de hamam",
+      "lat": 41.2840996,
+      "lon": 31.4139938,
+      "instanceOf": [
+        "hamam"
+      ]
+    },
+    {
+      "qid": "Q6825938",
+      "label": "Bölücek",
+      "description": "village in Karadeniz Ereğli, Zonguldak, northwestern Turkey",
+      "lat": 41.24,
+      "lon": 31.450833333,
+      "instanceOf": [
+        "insan yerleşimi",
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6826019",
+      "label": "Bölücek",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.315,
+      "lon": 31.966111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q32548408",
+      "label": "Buldan Deresi",
+      "description": "Türkiye'de bir nehir",
+      "lat": 41.216666666,
+      "lon": 31.966666666,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q10741715",
+      "label": "Burhanoğlu",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.270277777,
+      "lon": 32.034166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q136273166",
+      "label": "Buruncuk",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.333888888,
+      "lon": 31.476388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6827449",
+      "label": "Burunkaya",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.3838,
+      "lon": 32.0676,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6081905",
+      "label": "Bükköy",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.2959,
+      "lon": 32.0584,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6820756",
+      "label": "Büyüktekke",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.1775,
+      "lon": 31.431388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q2259988",
+      "label": "Canbazlı",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.10166667,
+      "lon": 31.45611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q49319098",
+      "label": "Cehennemağzı Mağaraları",
+      "lat": 41.316944444,
+      "lon": 31.449166666,
+      "instanceOf": [
+        "mağara"
+      ]
+    },
+    {
+      "qid": "Q1808007",
+      "label": "Cemaller",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.36666667,
+      "lon": 31.6175,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10749380",
+      "label": "Coburlar",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.5141603,
+      "lon": 32.1387707,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q24915638",
+      "label": "Cumayanı Mağarası",
+      "description": "cave in Turkey",
+      "lat": 41.4966,
+      "lon": 31.9481,
+      "instanceOf": [
+        "mağara"
+      ]
+    },
+    {
+      "qid": "Q6480635",
+      "label": "Çağlar",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.2916,
+      "lon": 31.898,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6480018",
+      "label": "Çağlı",
+      "description": "Zonguldak Merkez, Türkiye'de köy",
+      "lat": 41.39916667,
+      "lon": 31.795,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q110983791",
+      "label": "Çamcılar",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.121388888,
+      "lon": 31.442222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q109657966",
+      "label": "Çamköy",
+      "description": "Kozlu, Zonguldak, Türkiye'de köy",
+      "lat": 41.289166666,
+      "lon": 31.765,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6491896",
+      "label": "Çamlıbel",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.17,
+      "lon": 31.559166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6492001",
+      "label": "Çamlıbel",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.16238,
+      "lon": 31.4083,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6490675",
+      "label": "Çamlık",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.493888888,
+      "lon": 32.119444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q132681974",
+      "label": "Çanakçılar A.Ş.Arkeoloji ve Etnografya Müzesi",
+      "description": "Gökçebey'de müze",
+      "lat": 41.304922,
+      "lon": 32.14016,
+      "instanceOf": [
+        "müze"
+      ]
+    },
+    {
+      "qid": "Q109658000",
+      "label": "Çardaş",
+      "description": "Kozlu, Zonguldak, Türkiye'de köy",
+      "lat": 41.337222222,
+      "lon": 31.756111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1892052",
+      "label": "Çatak",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.11138889,
+      "lon": 31.45777778,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6976154",
+      "label": "Çatalağzı",
+      "description": "Kilimli ilçesinin beldesi",
+      "lat": 41.5,
+      "lon": 31.8667,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q124378012",
+      "label": "Çatalağzı Tren İstasyonu",
+      "description": "Kilimli'de tren istasyonu",
+      "lat": 41.499291075,
+      "lon": 31.874606855,
+      "instanceOf": [
+        "tarihî bina",
+        "tren istasyonu",
+        "yerüstü tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q272709",
+      "label": "Çaycuma",
+      "description": "Zonguldak'ın ilçesi",
+      "lat": 41.426666666,
+      "lon": 32.075833333,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q15961688",
+      "label": "Çaycuma ilçesi",
+      "description": "Zonguldak'ın ilçesi",
+      "lat": 41.427157,
+      "lon": 32.075649,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q124373330",
+      "label": "Çaycuma Tren İstasyonu",
+      "lat": 41.424387,
+      "lon": 32.095225,
+      "instanceOf": [
+        "tren istasyonu",
+        "yerüstü tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q1889105",
+      "label": "Çaydeğirmeni",
+      "description": "Devrek ilçesinin beldesi",
+      "lat": 41.2791138,
+      "lon": 32.0690324,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q6481703",
+      "label": "Çayır",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.458611111,
+      "lon": 31.997222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139420809",
+      "label": "Çayır Köprüsü",
+      "description": "Çaycuma'da köprü",
+      "lat": 41.462229875,
+      "lon": 32.001334427,
+      "instanceOf": [
+        "köprü"
+      ]
+    },
+    {
+      "qid": "Q24915637",
+      "label": "Çayırköy Mağarası",
+      "description": "Çaycuma'da bir mağara",
+      "lat": 41.451858,
+      "lon": 31.9872469,
+      "instanceOf": [
+        "mağara",
+        "turistik mağara"
+      ]
+    },
+    {
+      "qid": "Q6481095",
+      "label": "Çayırlı",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.220352777,
+      "lon": 31.555686111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6482662",
+      "label": "Çayköy",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.495277777,
+      "lon": 32.064722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6482868",
+      "label": "Çayköy",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.151944444,
+      "lon": 31.424166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q8077613",
+      "label": "Çaylıoğlu",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.2288381,
+      "lon": 31.6886473,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6478159",
+      "label": "Çengelli",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.185,
+      "lon": 31.4425,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q135004624",
+      "label": "Çeşme, Karadeniz Ereğli",
+      "description": "Karadeniz Ereğli'de çeşme",
+      "lat": 41.2804451,
+      "lon": 31.4208527,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q132182963",
+      "label": "Çeştepe Fener Kulesi",
+      "description": "Karadeniz Ereğli'de höyük, kule",
+      "lat": 41.2964973,
+      "lon": 31.3966866,
+      "instanceOf": [
+        "höyük"
+      ]
+    },
+    {
+      "qid": "Q6476461",
+      "label": "Çevlik",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.237222222,
+      "lon": 31.666944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6465511",
+      "label": "Çırgan",
+      "description": "Kozlu, Zonguldak, Türkiye'de köy",
+      "lat": 41.306944444,
+      "lon": 31.726666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6472899",
+      "label": "Çiçekli",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.156111111,
+      "lon": 31.445555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6093209",
+      "label": "Çiğdemli",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.233333333,
+      "lon": 31.589722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6470504",
+      "label": "Çolakpehlivan",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.26,
+      "lon": 32.016388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6470420",
+      "label": "Çomaklar",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.212777777,
+      "lon": 31.913055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6470334",
+      "label": "Çomranlı",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.48333333,
+      "lon": 32.06666667,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6470015",
+      "label": "Çorak",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.513055555,
+      "lon": 32.119166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6470110",
+      "label": "Çorak",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.303888888,
+      "lon": 32.045555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6467389",
+      "label": "Çömlekçi",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.525277777,
+      "lon": 32.078888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6467488",
+      "label": "Çömlekçi",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.1359858,
+      "lon": 31.6065975,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6468044",
+      "label": "Çukurören",
+      "description": "Zonguldak Merkez, Türkiye'de köy",
+      "lat": 41.35972222,
+      "lon": 31.98611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6804339",
+      "label": "Dağdemirciler",
+      "description": "Gökçebey, Zonguldak, Türkiye'de köy",
+      "lat": 41.356056999,
+      "lon": 32.242871219,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6803549",
+      "label": "Dağköy",
+      "description": "Kozlu, Zonguldak, Türkiye'de köy",
+      "lat": 41.33472222,
+      "lon": 31.675,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6803328",
+      "label": "Dağlar",
+      "description": "köy in Karadeniz Ereğli, Turkey",
+      "lat": 41.239722222,
+      "lon": 31.411666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10754193",
+      "label": "Dağlıca",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.293055555,
+      "lon": 31.634722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6801893",
+      "label": "Dağüstü",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.3790306,
+      "lon": 32.0095251,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6807456",
+      "label": "Danişmentli",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.244722222,
+      "lon": 31.530555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6806068",
+      "label": "Davutlar",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.196666666,
+      "lon": 31.676388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6801426",
+      "label": "Dedeler",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.25,
+      "lon": 31.55,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6800642",
+      "label": "Dedeoğlu",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.246111111,
+      "lon": 31.974722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6091913",
+      "label": "Deliler",
+      "description": "village in Karadeniz Ereğli, Zonguldak, northwestern Turkey",
+      "lat": 41.283333333,
+      "lon": 31.545277777,
+      "instanceOf": [
+        "insan yerleşimi",
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6797927",
+      "label": "Demirciler",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.142777777,
+      "lon": 31.502222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6792659",
+      "label": "Derebulaca",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.15,
+      "lon": 31.825833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6792328",
+      "label": "Derecikören",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.548611111,
+      "lon": 32.079722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q124408786",
+      "label": "Derecikören Tren İstasyonu",
+      "lat": 41.549703359,
+      "lon": 32.078335857,
+      "instanceOf": [
+        "tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q6791728",
+      "label": "Dereköseler",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.3501875,
+      "lon": 32.1358681,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6789991",
+      "label": "Dereköy",
+      "description": "Kozlu, Zonguldak, Türkiye'de köy",
+      "lat": 41.32402,
+      "lon": 31.80556,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6789309",
+      "label": "Dereli",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.415277777,
+      "lon": 32.041388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1207056",
+      "label": "Devrek",
+      "description": "Zonguldak'ın ilçesi",
+      "lat": 41.219722222,
+      "lon": 31.955277777,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q49277388",
+      "label": "Devrek",
+      "lat": 41.219166666,
+      "lon": 31.955833333,
+      "instanceOf": []
+    },
+    {
+      "qid": "Q19278149",
+      "label": "Devrek Çayı",
+      "description": "Türkiye'de akarsu",
+      "lat": 41.305647,
+      "lon": 32.096498,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q139424229",
+      "label": "Devrek Ermeni Kilisesi",
+      "description": "Devrek'te kilise",
+      "lat": 41.219705185,
+      "lon": 31.956803767,
+      "instanceOf": [
+        "kilise"
+      ]
+    },
+    {
+      "qid": "Q139422730",
+      "label": "Devrek İlçe Mezarlığı",
+      "description": "Devrek'te mezarlık",
+      "lat": 41.216433823,
+      "lon": 31.956212916,
+      "instanceOf": [
+        "mezarlık"
+      ]
+    },
+    {
+      "qid": "Q117468494",
+      "label": "Devrek ilçesi",
+      "description": "Zonguldak'ın ilçesi",
+      "lat": 41.233333333,
+      "lon": 31.966666666,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q32734956",
+      "label": "Dirgene Deresi",
+      "description": "Türkiye'de bir nehir",
+      "lat": 41.033333333,
+      "lon": 31.866666666,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q34852535",
+      "label": "Doğan Burnu",
+      "description": "point in Turkey",
+      "lat": 41.428611111,
+      "lon": 31.7175,
+      "instanceOf": [
+        "burun (coğrafya)"
+      ]
+    },
+    {
+      "qid": "Q6776400",
+      "label": "Doğancılar",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.100833333,
+      "lon": 31.3925,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31568790",
+      "label": "Doğma Tepesi",
+      "description": "Zonguldak, Türkiye'de tepe",
+      "lat": 41.2817,
+      "lon": 31.7542,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q6772474",
+      "label": "Duhancılar",
+      "description": "Gökçebey, Zonguldak, Türkiye'de köy",
+      "lat": 41.366170516,
+      "lon": 32.254432579,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q2006582",
+      "label": "Durhanlı",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.16638889,
+      "lon": 31.42777778,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6770628",
+      "label": "Dursunlar",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.3925,
+      "lon": 32.206111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6770061",
+      "label": "Durupınar",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.11,
+      "lon": 31.796111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6765134",
+      "label": "Düzpelit",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.2522,
+      "lon": 31.75449,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6764162",
+      "label": "Ebegümeci",
+      "description": "Kozlu, Zonguldak, Türkiye'de köy",
+      "lat": 41.29967,
+      "lon": 31.70402,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6763871",
+      "label": "Eceler",
+      "description": "Zonguldak Merkez, Türkiye'de köy",
+      "lat": 41.33555556,
+      "lon": 32.01333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q494365",
+      "label": "Eğerci",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.09916667,
+      "lon": 31.81722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1857878",
+      "label": "Elmacı",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.342222222,
+      "lon": 31.650555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10758363",
+      "label": "Elvanpazarcık",
+      "description": "Zonguldak merkez ilçesinin beldesi",
+      "lat": 41.405,
+      "lon": 31.866388888,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q6758375",
+      "label": "Emirali",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.201666666,
+      "lon": 31.566111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1337840",
+      "label": "Emirşah",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.390555555,
+      "lon": 32.236388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6756270",
+      "label": "Enseköy",
+      "description": "Kozlu, Zonguldak, Türkiye'de köy",
+      "lat": 41.28561,
+      "lon": 31.77869,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q49319146",
+      "label": "Ercek Mağarası",
+      "lat": 41.446388888,
+      "lon": 31.9175,
+      "instanceOf": [
+        "mağara"
+      ]
+    },
+    {
+      "qid": "Q7231136",
+      "label": "Erdemir Limanı",
+      "description": "Port in Karadeniz Ereğli, Zonguldak, Turkey",
+      "lat": 41.26455,
+      "lon": 31.41734,
+      "instanceOf": [
+        "liman"
+      ]
+    },
+    {
+      "qid": "Q5385269",
+      "label": "Erdemir Spor Salonu",
+      "lat": 41.27313,
+      "lon": 31.42605,
+      "instanceOf": [
+        "spor mekânı"
+      ]
+    },
+    {
+      "qid": "Q49277454",
+      "label": "Ereğli (ilçe merkezi)",
+      "lat": 41.2825,
+      "lon": 31.418055555,
+      "instanceOf": []
+    },
+    {
+      "qid": "Q133236736",
+      "label": "Ereğli Kalesi, Zonguldak",
+      "description": "Karadeniz Ereğli'de kale",
+      "lat": 41.2886009,
+      "lon": 31.4196415,
+      "instanceOf": [
+        "kale",
+        "sur"
+      ]
+    },
+    {
+      "qid": "Q135582691",
+      "label": "Ereğli Su Kemeri",
+      "description": "Karadeniz Ereğli'de su kemeri",
+      "lat": 41.314385083,
+      "lon": 31.464625256,
+      "instanceOf": [
+        "su kemeri"
+      ]
+    },
+    {
+      "qid": "Q60313985",
+      "label": "Eren Enerji Çatalağzı Termik Santrali",
+      "description": "coal fired power stations in Turkey",
+      "lat": 41.5057492,
+      "lon": 31.8895554,
+      "instanceOf": [
+        "kömür yakıtlı elektrik santrali"
+      ]
+    },
+    {
+      "qid": "Q6754253",
+      "label": "Erenköy",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.363611111,
+      "lon": 32.076666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6753976",
+      "label": "Erenler",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.295277777,
+      "lon": 32.074166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6751788",
+      "label": "Ermekoğlu",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.240555555,
+      "lon": 31.905833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6749674",
+      "label": "Esenköy",
+      "description": "Zonguldak, Kozlu'da bir mahalle",
+      "lat": 41.411716,
+      "lon": 31.6954457,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q6750041",
+      "label": "Esenköy",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.291666666,
+      "lon": 31.670833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10759053",
+      "label": "Esenler",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.182777777,
+      "lon": 31.54,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6749021",
+      "label": "Esenlik",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.377777777,
+      "lon": 32.034444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6748394",
+      "label": "Esentepe",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.476666666,
+      "lon": 32.031944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6747968",
+      "label": "Esenyurt",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.51,
+      "lon": 32.025555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6743292",
+      "label": "Eveyikli",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.139444444,
+      "lon": 31.821944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10760360",
+      "label": "Fındıklı",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.163888888,
+      "lon": 31.584166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6735190",
+      "label": "Fındıklı",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.110833333,
+      "lon": 31.384166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q5449284",
+      "label": "Filyos",
+      "description": "Çaycuma ilçesinin beldesi",
+      "lat": 41.5609511,
+      "lon": 32.0246591,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q3572165",
+      "label": "Filyos Çayı",
+      "description": "Türkiye'de akarsu",
+      "lat": 41.4245,
+      "lon": 32.08718056,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q131901858",
+      "label": "Filyos Kalesi",
+      "description": "Çaycuma'da kale",
+      "lat": 41.573406,
+      "lon": 32.030017,
+      "instanceOf": [
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q111603371",
+      "label": "Filyos Limanı",
+      "lat": 41.583817709,
+      "lon": 32.063560941,
+      "instanceOf": [
+        "liman"
+      ]
+    },
+    {
+      "qid": "Q48740184",
+      "label": "Filyos Limanı",
+      "description": "Cargo port on Black sea coast at Zonguldak Province, Turkey",
+      "lat": 41.564722,
+      "lon": 32.021389,
+      "instanceOf": [
+        "liman"
+      ]
+    },
+    {
+      "qid": "Q135582696",
+      "label": "Filyos Su Kemeri",
+      "description": "Çaycuma'da su kemeri",
+      "lat": 41.5678064,
+      "lon": 32.0309086,
+      "instanceOf": [
+        "su kemeri"
+      ]
+    },
+    {
+      "qid": "Q124377975",
+      "label": "Filyos Tren İstasyonu",
+      "lat": 41.560112355,
+      "lon": 32.021450119,
+      "instanceOf": [
+        "tren istasyonu",
+        "yerüstü tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q6735627",
+      "label": "Futa",
+      "description": "Kozlu, Zonguldak, Türkiye'de köy",
+      "lat": 41.31737,
+      "lon": 31.75158,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6732468",
+      "label": "Gaziler",
+      "description": "Gökçebey, Zonguldak, Türkiye'de köy",
+      "lat": 41.296991693,
+      "lon": 32.155468259,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6731939",
+      "label": "Gebe",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.226666666,
+      "lon": 31.523333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10761055",
+      "label": "Gelik",
+      "description": "Kilimli ilçesinin beldesi",
+      "lat": 41.4720948,
+      "lon": 31.8779941,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q6728407",
+      "label": "Geriş",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.367222222,
+      "lon": 32.111111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6725439",
+      "label": "Göbü",
+      "description": "Kilimli, Zonguldak, Türkiye'de köy",
+      "lat": 41.529105947,
+      "lon": 31.960767793,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q124408577",
+      "label": "Göbü Tren İstasyonu",
+      "lat": 41.534076522,
+      "lon": 31.957103591,
+      "instanceOf": [
+        "tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q1014093",
+      "label": "Gökçebey",
+      "description": "Zonguldak'ın ilçesi",
+      "lat": 41.306666666,
+      "lon": 32.144166666,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q49277524",
+      "label": "Gökçebey",
+      "lat": 41.305833333,
+      "lon": 32.142222222,
+      "instanceOf": []
+    },
+    {
+      "qid": "Q13649767",
+      "label": "Gökçebey ilçesi",
+      "description": "Zonguldak'ın ilçesi",
+      "lat": 41.3,
+      "lon": 32.133333333,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q124369051",
+      "label": "Gökçebey Tren İstasyonu",
+      "lat": 41.3069315,
+      "lon": 32.13882689,
+      "instanceOf": [
+        "tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q6717425",
+      "label": "Gökçeler",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.552222222,
+      "lon": 32.062777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6717648",
+      "label": "Gökçeler",
+      "description": "settlement in Karadeniz Ereğli, Zonguldak, Turkey",
+      "lat": 41.33716,
+      "lon": 31.52963,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q124408806",
+      "label": "Gökçeler Tren İstasyonu",
+      "lat": 41.556097865,
+      "lon": 32.064740649,
+      "instanceOf": [
+        "tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q6716444",
+      "label": "Gökçetabaklar",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.471111111,
+      "lon": 32.201111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139437293",
+      "label": "Gökgöl Mağarası",
+      "description": "Zonguldak merkezde mağara",
+      "lat": 41.4406105,
+      "lon": 31.8331756,
+      "instanceOf": [
+        "mağara"
+      ]
+    },
+    {
+      "qid": "Q5626477",
+      "label": "Gökgöl Mağarası",
+      "description": "Zonguldak'ın Üzülmez bölgesinde bulunan aktif bir damlataş mağarası",
+      "lat": 41.44305556,
+      "lon": 31.83138889,
+      "instanceOf": [
+        "turistik mağara"
+      ]
+    },
+    {
+      "qid": "Q6723016",
+      "label": "Gökhasan",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.19,
+      "lon": 31.433055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6000839",
+      "label": "Gökme",
+      "description": "settlement in Karadeniz Ereğli, Zonguldak Province, Turkey",
+      "lat": 41.316666666,
+      "lon": 31.433333333,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q6721224",
+      "label": "Göktepe",
+      "description": "köy in Karadeniz Ereğli, Turkey",
+      "lat": 41.228,
+      "lon": 31.41767,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q34911929",
+      "label": "Göktepe Burnu",
+      "description": "point in Turkey",
+      "lat": 41.233333333,
+      "lon": 31.433333333,
+      "instanceOf": [
+        "burun (coğrafya)"
+      ]
+    },
+    {
+      "qid": "Q34872385",
+      "label": "Göl Dağı",
+      "description": "mountain in Zonguldak Province, Turkey",
+      "lat": 41.4205,
+      "lon": 31.9838,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q34872454",
+      "label": "Gölcük Tepesi",
+      "description": "Zonguldak, Türkiye'de tepe",
+      "lat": 41.0508,
+      "lon": 31.7483,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q6706824",
+      "label": "Gücek",
+      "description": "Kozlu, Zonguldak, Türkiye'de köy",
+      "lat": 41.35679,
+      "lon": 31.66526,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10763847",
+      "label": "Güdüllü",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.438888888,
+      "lon": 31.993333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q49319213",
+      "label": "Güdüllü Mağarası",
+      "lat": 41.4375,
+      "lon": 31.968611111,
+      "instanceOf": [
+        "mağara"
+      ]
+    },
+    {
+      "qid": "Q6703722",
+      "label": "Güllük",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.273055555,
+      "lon": 31.714166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q2470606",
+      "label": "Gülüç",
+      "description": "Karadeniz Ereğli'nin bir belde",
+      "lat": 41.2514646,
+      "lon": 31.4217055,
+      "instanceOf": [
+        "belde",
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1089599",
+      "label": "Gülüç Barajı",
+      "description": "Zonguldak'ta baraj",
+      "lat": 41.24391,
+      "lon": 31.48362,
+      "instanceOf": [
+        "baraj"
+      ]
+    },
+    {
+      "qid": "Q4820202",
+      "label": "Gümeli",
+      "description": "town municipality in Alaplı, Zonguldak Province, Turkey",
+      "lat": 41.095277777,
+      "lon": 31.603888888,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q6699685",
+      "label": "Gümüşpınar",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.213333333,
+      "lon": 31.975555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6693824",
+      "label": "Güneşli",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.2424813,
+      "lon": 31.6841733,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6690604",
+      "label": "Gürbüzler",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.1303986,
+      "lon": 31.962312,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6688046",
+      "label": "Gürçeşme",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.214444444,
+      "lon": 31.925555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6689015",
+      "label": "Gürpınar",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.1425,
+      "lon": 31.525833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6683690",
+      "label": "Güzeloğlu",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.469444444,
+      "lon": 32.178888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6683230",
+      "label": "Güzelyaka",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.431111111,
+      "lon": 32.032777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6681831",
+      "label": "Güzelyurt",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.393333333,
+      "lon": 31.995555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6682507",
+      "label": "Güzelyurt",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.261388888,
+      "lon": 31.6075,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6682614",
+      "label": "Güzelyurt",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.140277777,
+      "lon": 31.953611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q127643292",
+      "label": "Hacı Ahmet Ağa Camii",
+      "description": "Devrek, Zonguldak'ta cami",
+      "lat": 41.2186813,
+      "lon": 31.9538536,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q127643448",
+      "label": "Hacı Veli Gebeş Camii",
+      "description": "Devrek, Zonguldak'ta cami",
+      "lat": 41.2542114,
+      "lon": 32.029686,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q6679854",
+      "label": "Hacıali",
+      "description": "Zonguldak Merkez, Türkiye'de köy",
+      "lat": 41.356666666,
+      "lon": 31.943055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10764478",
+      "label": "Hacıhasan",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.109459,
+      "lon": 31.415985,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6678057",
+      "label": "Hacıibadi",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.372777777,
+      "lon": 32.188611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6677358",
+      "label": "Hacılar",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.493333333,
+      "lon": 32.098888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10764532",
+      "label": "Hacımusa",
+      "description": "Gökçebey, Zonguldak, Türkiye'de köy",
+      "lat": 41.318333333,
+      "lon": 32.258333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q111043582",
+      "label": "Hacıosmanlar",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.237777777,
+      "lon": 31.695555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6676668",
+      "label": "Hacıosmanlar",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.379166666,
+      "lon": 32.281666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6676235",
+      "label": "Hacıuslu",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.226666666,
+      "lon": 31.8075,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10764818",
+      "label": "Halaşlı",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.179722222,
+      "lon": 31.5225,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q12809853",
+      "label": "Halilbeyoğlu",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.201944444,
+      "lon": 31.926666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6673790",
+      "label": "Hallı",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.094722222,
+      "lon": 31.465833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6672013",
+      "label": "Hamzafakılı",
+      "description": "köy in Karadeniz Ereğli, Turkey",
+      "lat": 41.22083,
+      "lon": 31.45351,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q6668771",
+      "label": "Hasankahyalar",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.2025,
+      "lon": 31.627222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10765945",
+      "label": "Hasanlı",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.108333333,
+      "lon": 31.443611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6667985",
+      "label": "Hasbeyler",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.243888888,
+      "lon": 31.745277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6667171",
+      "label": "Hatipler",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.276666666,
+      "lon": 31.868333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q124412832",
+      "label": "Havalimanı Durağı Tren İstasyonu",
+      "lat": 41.501916,
+      "lon": 32.090273,
+      "instanceOf": [
+        "tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q6665022",
+      "label": "Helvacılar",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.380277777,
+      "lon": 32.168333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q302511",
+      "label": "Heraclea Pontica",
+      "description": "Bitinya'nın kuzey sahilinde antik bir Elen kolonisi",
+      "lat": 41.284722,
+      "lon": 31.414722,
+      "instanceOf": [
+        "arkeolojik sit",
+        "polis"
+      ]
+    },
+    {
+      "qid": "Q133967204",
+      "label": "Heraclius Sarayı",
+      "description": "Karadeniz Ereğli'de tarihî yapı",
+      "lat": 41.2832336,
+      "lon": 31.4179573,
+      "instanceOf": [
+        "tarihî bina"
+      ]
+    },
+    {
+      "qid": "Q1652724",
+      "label": "Hışıroğlu",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.22835,
+      "lon": 31.99844722,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10767149",
+      "label": "Himmetoğlu",
+      "description": "Zonguldak Merkez, Türkiye'de köy",
+      "lat": 41.39085,
+      "lon": 31.92344,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34929984",
+      "label": "Hisar Burnu",
+      "lat": 41.5775,
+      "lon": 32.035555555,
+      "instanceOf": [
+        "burun (coğrafya)"
+      ]
+    },
+    {
+      "qid": "Q6660536",
+      "label": "Hüseyinçavuşoğlu",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.321666666,
+      "lon": 31.929444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6660801",
+      "label": "Hüseyinli",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.188888888,
+      "lon": 31.461944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q24915646",
+      "label": "Ilıksu Mağarası",
+      "description": "Zonguldak'ta bir mağara",
+      "lat": 41.39694444,
+      "lon": 31.77833333,
+      "instanceOf": [
+        "mağara"
+      ]
+    },
+    {
+      "qid": "Q10773490",
+      "label": "Işıklı",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.194444444,
+      "lon": 31.529444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q124397635",
+      "label": "Işıkveren Tren İstasyonu",
+      "lat": 41.513686509,
+      "lon": 31.894373225,
+      "instanceOf": [
+        "tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q6454750",
+      "label": "İhsanoğlu",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.532222222,
+      "lon": 32.192777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6452992",
+      "label": "İmranlar",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.225833333,
+      "lon": 31.537777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q124397571",
+      "label": "İnağzı Tren İstasyonu",
+      "lat": 41.485904463,
+      "lon": 31.831425062,
+      "instanceOf": [
+        "tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q49319927",
+      "label": "İncesazaltı Mağaraları",
+      "lat": 41.180555555,
+      "lon": 31.403333333,
+      "instanceOf": [
+        "mağara"
+      ]
+    },
+    {
+      "qid": "Q108228195",
+      "label": "İncüvez Çamlığı",
+      "description": "Tabiat Parki (05.01.0112)",
+      "lat": 41.185930555,
+      "lon": 31.390666666,
+      "instanceOf": [
+        "tabiat parkı (Türkiye)"
+      ]
+    },
+    {
+      "qid": "Q139424282",
+      "label": "İnönü Mağarası",
+      "description": "Karadeniz Ereğli'de mağara yerleşimi",
+      "lat": 41.252727867,
+      "lon": 31.692989806,
+      "instanceOf": [
+        "yer altı yerleşkesi"
+      ]
+    },
+    {
+      "qid": "Q6449574",
+      "label": "İsabeyli",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.2160485,
+      "lon": 31.8803941,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6449482",
+      "label": "İsafakılı",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.1300646,
+      "lon": 31.499209,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q137901609",
+      "label": "İskele Camii",
+      "description": "Karadeniz Ereğli'de cami",
+      "lat": 41.27988619,
+      "lon": 31.421084082,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q6448783",
+      "label": "İskenderli",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.231944444,
+      "lon": 31.793333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139424032",
+      "label": "İskenderli Tümülüsü",
+      "description": "Karadeniz Ereğli'de tümülüs",
+      "lat": 41.228847,
+      "lon": 31.78596,
+      "instanceOf": [
+        "tümülüs"
+      ]
+    },
+    {
+      "qid": "Q6448574",
+      "label": "İslamköy",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.324722222,
+      "lon": 31.943888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6655367",
+      "label": "Kabaca",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.300277777,
+      "lon": 31.919444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6654500",
+      "label": "Kabalaklı",
+      "description": "Zonguldak Merkez, Türkiye'de köy",
+      "lat": 41.393888888,
+      "lon": 31.920277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890679",
+      "label": "Kabalar",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.09444444,
+      "lon": 31.41166667,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6652013",
+      "label": "Kadıoğlu",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.418888888,
+      "lon": 32.018333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31566211",
+      "label": "Kadıoğlu Dağı",
+      "description": "Türkiye'de dağ",
+      "lat": 41.283333333,
+      "lon": 31.65,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q139431588",
+      "label": "Kadıoğlu Mozaikli Yapı",
+      "description": "Çaycuma'da mozaik",
+      "lat": 41.4229202,
+      "lon": 32.0247726,
+      "instanceOf": [
+        "mozaik"
+      ]
+    },
+    {
+      "qid": "Q6651288",
+      "label": "Kahvecioğlu",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.469722222,
+      "lon": 32.163333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10775192",
+      "label": "Kalafatlı",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.411388888,
+      "lon": 32.0075,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6650361",
+      "label": "Kalaycıoğlu",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.348055555,
+      "lon": 32.046666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6647974",
+      "label": "Kaleoğlu",
+      "description": "Zonguldak Merkez, Türkiye'de köy",
+      "lat": 41.315555555,
+      "lon": 32.015833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1889421",
+      "label": "Kandilli",
+      "description": "Karadeniz Ereğli'nin beldesi",
+      "lat": 41.345213,
+      "lon": 31.5018656,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q124397590",
+      "label": "Kapuz Tren İstasyonu",
+      "lat": 41.471271393,
+      "lon": 31.803737029,
+      "instanceOf": [
+        "tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q10776726",
+      "label": "Karaahmetler",
+      "description": "Zonguldak, Türkiye'de bir köy",
+      "lat": 41.431666666,
+      "lon": 32.145833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10776788",
+      "label": "Karabaşlı",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.3060166,
+      "lon": 32.0805234,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6640168",
+      "label": "Karacaören",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.306944444,
+      "lon": 31.939166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1012887",
+      "label": "Karadeniz Ereğli",
+      "description": "Zonguldak'ın ilçesi",
+      "lat": 41.2795516,
+      "lon": 31.4229672,
+      "instanceOf": [
+        "ilçe",
+        "şehir"
+      ]
+    },
+    {
+      "qid": "Q15961692",
+      "label": "Karadeniz Ereğli ilçesi",
+      "description": "Zonguldak'ın ilçesi",
+      "lat": 41.285833333,
+      "lon": 31.414722222,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q139430811",
+      "label": "Karadeniz Ereğli Mozaikli Yapı",
+      "description": "Karadeniz Ereğli'de mozaik",
+      "lat": 41.2783966,
+      "lon": 31.4255028,
+      "instanceOf": [
+        "mozaik"
+      ]
+    },
+    {
+      "qid": "Q108564979",
+      "label": "Karadeniz Ereğli Müze Müdürlüğü",
+      "description": "Türkiye'de kamu kurumu",
+      "lat": 41.28096,
+      "lon": 31.41842,
+      "instanceOf": [
+        "kamu kurumu"
+      ]
+    },
+    {
+      "qid": "Q6005169",
+      "label": "Karadeniz Ereğli Müzesi",
+      "description": "Karadeniz Ereğli'de müze",
+      "lat": 41.280833333,
+      "lon": 31.418333333,
+      "instanceOf": [
+        "müze"
+      ]
+    },
+    {
+      "qid": "Q6639224",
+      "label": "Karadere",
+      "description": "Zonguldak Merkez, Türkiye'de köy",
+      "lat": 41.3410041,
+      "lon": 31.9123148,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6022835",
+      "label": "Karaelmas Kemal Köksal Stadyumu",
+      "lat": 41.4613,
+      "lon": 31.7933,
+      "instanceOf": [
+        "futbol sahası",
+        "futbol stadyumu"
+      ]
+    },
+    {
+      "qid": "Q6469304",
+      "label": "Karahatipler",
+      "description": "Gökçebey, Zonguldak, Türkiye'de köy",
+      "lat": 41.296111111,
+      "lon": 32.115,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6636785",
+      "label": "Karakavuz",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.133333333,
+      "lon": 31.666666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10777151",
+      "label": "Karakoç",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.491388888,
+      "lon": 32.144722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6635817",
+      "label": "Karakoçlu",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.199722222,
+      "lon": 31.886111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10777215",
+      "label": "Karaman",
+      "description": "Zonguldak merkez ilçesinin beldesi",
+      "lat": 41.372777777,
+      "lon": 31.961944444,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q6634336",
+      "label": "Karamusa",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.409722222,
+      "lon": 32.048888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q35325024",
+      "label": "Karanlık Dere",
+      "description": "river in Zonguldak, northwestern Turkey",
+      "lat": 41.3,
+      "lon": 32.266666666,
+      "instanceOf": [
+        "dere"
+      ]
+    },
+    {
+      "qid": "Q35325011",
+      "label": "Karanlık Dere (Zonguldak)",
+      "description": "river in Zonguldak, northwestern Turkey",
+      "lat": 41.066666666,
+      "lon": 31.816666666,
+      "instanceOf": [
+        "dere"
+      ]
+    },
+    {
+      "qid": "Q10777313",
+      "label": "Karapınar",
+      "description": "Çaycuma ilçesinin beldesi",
+      "lat": 41.4928718,
+      "lon": 32.1891065,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q6633220",
+      "label": "Karapınar",
+      "description": "Zonguldak Merkez, Türkiye'de köy",
+      "lat": 41.31236,
+      "lon": 31.85762,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6633647",
+      "label": "Karapınar",
+      "description": "Gökçebey, Zonguldak, Türkiye'de köy",
+      "lat": 41.351623133,
+      "lon": 32.236610989,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6630492",
+      "label": "Kardeşler",
+      "description": "Zonguldak Merkez, Türkiye'de köy",
+      "lat": 41.39785,
+      "lon": 31.82904,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6630369",
+      "label": "Kargalar",
+      "description": "Kozlu, Zonguldak, Türkiye'de köy",
+      "lat": 41.35605,
+      "lon": 31.69309,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6628729",
+      "label": "Kasımlı",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.126111111,
+      "lon": 31.370277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6626459",
+      "label": "Kayabaşı",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.3525,
+      "lon": 32.0675,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6623166",
+      "label": "Kayıkçılar",
+      "description": "Zonguldak, Türkiye'de bir mahalle",
+      "lat": 41.388888888,
+      "lon": 32.089722222,
+      "instanceOf": [
+        "mahalle"
+      ]
+    },
+    {
+      "qid": "Q124419574",
+      "label": "Kayıkçılar Tren İstasyonu",
+      "lat": 41.380703617,
+      "lon": 32.09565197,
+      "instanceOf": [
+        "tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q6624020",
+      "label": "Kaymaklar",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.168888888,
+      "lon": 31.538333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q124398919",
+      "label": "Kazköy Tren İstasyonu",
+      "lat": 41.51747575,
+      "lon": 31.912061937,
+      "instanceOf": [
+        "tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q139424034",
+      "label": "Kdz. Ereğli Akheron Nekropolü",
+      "description": "Karadeniz Ereğli'de nekropol",
+      "lat": 41.295159,
+      "lon": 31.408676,
+      "instanceOf": [
+        "Nekropol"
+      ]
+    },
+    {
+      "qid": "Q139424035",
+      "label": "Kdz. Ereğli Oyuncak Müzesi",
+      "description": "Karadeniz Ereğli'de müze",
+      "lat": 41.278836,
+      "lon": 31.422275,
+      "instanceOf": [
+        "müze binası"
+      ]
+    },
+    {
+      "qid": "Q6621123",
+      "label": "Keller",
+      "description": "Zonguldak Merkez, Türkiye'de köy",
+      "lat": 41.39596,
+      "lon": 31.9749,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10778981",
+      "label": "Kerimler",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.393611111,
+      "lon": 32.136944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q2480046",
+      "label": "Keşkek",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.32861111,
+      "lon": 31.48805556,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6618497",
+      "label": "Ketenciler",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.202222222,
+      "lon": 31.473611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6590006",
+      "label": "Kılçak",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.168888888,
+      "lon": 31.378611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6588833",
+      "label": "Kıran",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.1525,
+      "lon": 31.372222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6587160",
+      "label": "Kışla",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.472222222,
+      "lon": 32.054722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6588175",
+      "label": "Kıyıcak",
+      "description": "village in Karadeniz Ereğli, Zonguldak, northwestern Turkey",
+      "lat": 41.203888888,
+      "lon": 31.415555555,
+      "instanceOf": [
+        "insan yerleşimi",
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6587974",
+      "label": "Kızılbel",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.386388888,
+      "lon": 32.224444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6587949",
+      "label": "Kızılca",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.2175,
+      "lon": 31.478611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6587896",
+      "label": "Kızılcakese",
+      "description": "Kozlu, Zonguldak, Türkiye'de köy",
+      "lat": 41.384166666,
+      "lon": 31.713055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890691",
+      "label": "Kızılcapınar",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.23305556,
+      "lon": 31.61583333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1090518",
+      "label": "Kızılcapınar Barajı ve Hidroelektrik Santrali",
+      "description": "Zonguldak'ta baraj",
+      "lat": 41.24109,
+      "lon": 31.6167,
+      "instanceOf": [
+        "baraj"
+      ]
+    },
+    {
+      "qid": "Q31563902",
+      "label": "Kızılkiriş Dağı",
+      "description": "Türkiye'de dağ",
+      "lat": 41.0867,
+      "lon": 31.8475,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q3233266",
+      "label": "Kilimli",
+      "description": "Zonguldak'ın ilçesi",
+      "lat": 41.48333333,
+      "lon": 31.83333333,
+      "instanceOf": [
+        "kasaba",
+        "şehir"
+      ]
+    },
+    {
+      "qid": "Q49105464",
+      "label": "Kilimli (ilçe)",
+      "description": "Zonguldak'ın ilçesi",
+      "lat": 41.48238,
+      "lon": 31.83392,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q34961742",
+      "label": "Kilimli Burnu",
+      "description": "point in Turkey",
+      "lat": 41.483333333,
+      "lon": 31.833333333,
+      "instanceOf": [
+        "burun (coğrafya)"
+      ]
+    },
+    {
+      "qid": "Q124389157",
+      "label": "Kilimli Tren İstasyonu",
+      "description": "Tren İstasyonu, Konum, yer",
+      "lat": 41.48949135,
+      "lon": 31.840487548,
+      "instanceOf": [
+        "tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q139430815",
+      "label": "Kilise (Çiğdemli)",
+      "description": "Karadeniz Ereğli'de kilise",
+      "lat": 41.2280159,
+      "lon": 31.5872669,
+      "instanceOf": [
+        "kilise"
+      ]
+    },
+    {
+      "qid": "Q139430806",
+      "label": "Kilise (Karadeniz Ereğli)",
+      "description": "Karadeniz Ereğli'de kilise",
+      "lat": 41.2826653,
+      "lon": 31.4169693,
+      "instanceOf": [
+        "kilise"
+      ]
+    },
+    {
+      "qid": "Q139430808",
+      "label": "Kilise (Kozlu)",
+      "description": "Kozlu'da kilise",
+      "lat": 41.4335442,
+      "lon": 31.744482,
+      "instanceOf": [
+        "kilise"
+      ]
+    },
+    {
+      "qid": "Q124411950",
+      "label": "Kiremithane Tren İstasyonu (Zonguldak)",
+      "description": "Zonguldak, Türkiye'de bir tren istasyonu",
+      "lat": 41.481588308,
+      "lon": 32.090921521,
+      "instanceOf": [
+        "tren istasyonu",
+        "yerüstü tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q10780176",
+      "label": "Kirencik",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.275277777,
+      "lon": 31.850277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q25712422",
+      "label": "Koca Porsuk",
+      "description": "Alaplı'da anıt ağaç",
+      "lat": 41.0364,
+      "lon": 31.6339,
+      "instanceOf": [
+        "anıt ağaç"
+      ]
+    },
+    {
+      "qid": "Q6614054",
+      "label": "Kocaali",
+      "description": "village in Karadeniz Ereğli, Zonguldak, northwestern Turkey",
+      "lat": 41.283888888,
+      "lon": 31.465277777,
+      "instanceOf": [
+        "insan yerleşimi",
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6612697",
+      "label": "Kocaman",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.113333333,
+      "lon": 31.301388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6610732",
+      "label": "Komşular",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.2596307,
+      "lon": 32.0056781,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31563414",
+      "label": "Koraman Dağı",
+      "description": "Türkiye'de dağ",
+      "lat": 41.1592,
+      "lon": 32.0058,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q6609270",
+      "label": "Koramanlar",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.413611111,
+      "lon": 32.191388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6064195",
+      "label": "Korubaşı",
+      "description": "village in Karadeniz Ereğli, Zonguldak, northwestern Turkey",
+      "lat": 41.288055555,
+      "lon": 31.452777777,
+      "instanceOf": [
+        "insan yerleşimi",
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6608805",
+      "label": "Korucak",
+      "description": "Zonguldak Merkez, Türkiye'de köy",
+      "lat": 41.34185,
+      "lon": 31.97501,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1179637",
+      "label": "Kozlu",
+      "description": "Zonguldak'ın ilçesi",
+      "lat": 41.43333333,
+      "lon": 31.75,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q49105606",
+      "label": "Kozlu (ilçe)",
+      "description": "Zonguldak'ın ilçesi",
+      "lat": 41.366666666,
+      "lon": 31.716666666,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q1090386",
+      "label": "Kozlu Barajı",
+      "description": "Zonguldak'ta baraj",
+      "lat": 41.42037,
+      "lon": 31.8018,
+      "instanceOf": [
+        "baraj"
+      ]
+    },
+    {
+      "qid": "Q111042111",
+      "label": "Kozluçay",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.127777777,
+      "lon": 31.863333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6606506",
+      "label": "Kozlugüney",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.128888888,
+      "lon": 31.848055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6606409",
+      "label": "Kozlukadı",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.134722222,
+      "lon": 31.853333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6606392",
+      "label": "Kozluköy",
+      "description": "Kozlu, Zonguldak, Türkiye'de köy",
+      "lat": 41.400277777,
+      "lon": 31.755555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q133467964",
+      "label": "Kömür Yükleme İskelesi, Zonguldak",
+      "description": "Zonguldak merkezde iskele",
+      "lat": 41.4597473,
+      "lon": 31.7875195,
+      "instanceOf": [
+        "iskele"
+      ]
+    },
+    {
+      "qid": "Q132735398",
+      "label": "Köprü, Çayır",
+      "description": "Çaycuma'da köprü",
+      "lat": 41.4543228,
+      "lon": 31.989624,
+      "instanceOf": [
+        "köprü",
+        "tarihî bina"
+      ]
+    },
+    {
+      "qid": "Q12810510",
+      "label": "Köroğlu",
+      "description": "Zonguldak Merkez, Türkiye'de köy",
+      "lat": 41.428914751,
+      "lon": 31.920739066,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6595446",
+      "label": "Köserecik",
+      "description": "Kozlu, Zonguldak, Türkiye'de köy",
+      "lat": 41.33906,
+      "lon": 31.71048,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6604041",
+      "label": "Kumtarla",
+      "description": "Zonguldak Merkez, Türkiye'de köy",
+      "lat": 41.355277777,
+      "lon": 31.866111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31562901",
+      "label": "Kurt Dağı",
+      "description": "mountain in Zonguldak Province, Turkey",
+      "lat": 41.3475,
+      "lon": 31.7725,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q6603350",
+      "label": "Kurtköy",
+      "description": "Kilimli, Zonguldak, Türkiye'de köy",
+      "lat": 41.494012912,
+      "lon": 31.984859419,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6603309",
+      "label": "Kurtlar",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.168888888,
+      "lon": 31.514444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6602336",
+      "label": "Kurudere",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.133333333,
+      "lon": 31.791666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6600026",
+      "label": "Kuzca",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.093611111,
+      "lon": 31.800833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1889259",
+      "label": "Küçükkaymaz",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.09694444,
+      "lon": 31.435,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6591229",
+      "label": "Küçüktekke",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.185277777,
+      "lon": 31.396944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6594644",
+      "label": "Külah",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.2078041,
+      "lon": 31.6537582,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q49042816",
+      "label": "Küpdağı",
+      "description": "Türkiye'de dağ",
+      "lat": 41.2633,
+      "lon": 31.5833,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q6593495",
+      "label": "Kürkükler",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.175277777,
+      "lon": 31.454166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q135392788",
+      "label": "Madenci Anıtı, Zonguldak",
+      "description": "Zonguldak merkezde heykel",
+      "lat": 41.451828,
+      "lon": 31.7906094,
+      "instanceOf": [
+        "boy heykeli"
+      ]
+    },
+    {
+      "qid": "Q111043252",
+      "label": "Madencioğlu",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.150833333,
+      "lon": 31.8475,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6586893",
+      "label": "Madenler",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.400555555,
+      "lon": 32.268611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6586769",
+      "label": "Mahmutoğlu",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.1140668,
+      "lon": 31.9529562,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6586131",
+      "label": "Mekekler",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.211944444,
+      "lon": 31.965277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q132133847",
+      "label": "Merkez Camii (Alaplı)",
+      "description": "Alaplı'da cami",
+      "lat": 41.1804123,
+      "lon": 31.3869534,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q132133963",
+      "label": "Merkez Camii (Çaycuma)",
+      "description": "Çaycuma'da cami",
+      "lat": 41.4271011,
+      "lon": 32.0723381,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q31562503",
+      "label": "Mestandoruk Tepesi",
+      "description": "Zonguldak, Türkiye'de tepe",
+      "lat": 41.3025,
+      "lon": 31.665,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q65046773",
+      "label": "Metroon",
+      "description": "Antik Bitinya'nın Karadeniz kıyısında kasaba",
+      "lat": 41.346666666,
+      "lon": 31.481666666,
+      "instanceOf": [
+        "antik kent"
+      ]
+    },
+    {
+      "qid": "Q110983852",
+      "label": "Mollabey",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.139722222,
+      "lon": 31.447222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6585021",
+      "label": "Muharremler",
+      "description": "Gökçebey, Zonguldak, Türkiye'de köy",
+      "lat": 41.331996194,
+      "lon": 32.218389634,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6585013",
+      "label": "Muharremşah",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.363611111,
+      "lon": 32.195833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6585000",
+      "label": "Muhsinler",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.369444444,
+      "lon": 32.151388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6584973",
+      "label": "Mumcuoğlu",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.241666666,
+      "lon": 31.875,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6584825",
+      "label": "Musabeyli",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.136111111,
+      "lon": 31.493611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6584777",
+      "label": "Musausta",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.412222222,
+      "lon": 32.234166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10795554",
+      "label": "Muslu",
+      "description": "village in central district, Zonguldak, northwestern Turkey",
+      "lat": 41.520670301,
+      "lon": 31.927690752,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q124398985",
+      "label": "Muslu Tren İstasyonu",
+      "lat": 41.519540719,
+      "lon": 31.924389318,
+      "instanceOf": [
+        "tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q6584672",
+      "label": "Müfettişler",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.248333333,
+      "lon": 31.886388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6584600",
+      "label": "Müstakimler",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.224166666,
+      "lon": 31.978055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6583471",
+      "label": "Namazgah",
+      "description": "Gökçebey, Zonguldak, Türkiye'de köy",
+      "lat": 41.302282894,
+      "lon": 32.205826359,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10797438",
+      "label": "Nebioğlu",
+      "description": "Çaycuma ilçesinin beldesi",
+      "lat": 41.4383162,
+      "lon": 32.2416975,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q6583250",
+      "label": "Nizamlar",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.228333333,
+      "lon": 31.925555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6581635",
+      "label": "Oğuzhan",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.285,
+      "lon": 32.014444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6582972",
+      "label": "Okçular",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.17,
+      "lon": 31.407222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q65046326",
+      "label": "Oksinas",
+      "description": "Antik Bitinya'da bir yerleşim",
+      "lat": 41.407123,
+      "lon": 31.674661,
+      "instanceOf": [
+        "antik kent"
+      ]
+    },
+    {
+      "qid": "Q6582851",
+      "label": "Olukyanı",
+      "description": "Zonguldak Merkez, Türkiye'de köy",
+      "lat": 41.38989,
+      "lon": 31.77825,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q2291653",
+      "label": "Onurlu",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.148333333,
+      "lon": 31.396111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q127787930",
+      "label": "Orhangazi Camii",
+      "description": "Karadeniz Ereğli, Zonguldak'ta cami",
+      "lat": 41.281544,
+      "lon": 31.419527,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q6069416",
+      "label": "Ormanlı",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.164722222,
+      "lon": 31.614166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6582614",
+      "label": "Ormanlı",
+      "description": "Karadeniz Ereğli'nin beldesi",
+      "lat": 41.1912,
+      "lon": 31.604869444,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q31562217",
+      "label": "Ortacaoluk Dağı",
+      "description": "Türkiye'de dağ",
+      "lat": 41.405,
+      "lon": 31.9117,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q6582526",
+      "label": "Ortacı",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.222777777,
+      "lon": 31.605277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6582374",
+      "label": "Ortaköy",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.243611111,
+      "lon": 31.728888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6582068",
+      "label": "Osmanbeyler",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.263333333,
+      "lon": 32.088888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6581959",
+      "label": "Osmanlar",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.214069,
+      "lon": 31.538244,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6581932",
+      "label": "Osmanlı",
+      "description": "Zonguldak Merkez, Türkiye'de köy",
+      "lat": 41.38772,
+      "lon": 31.95382,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6581947",
+      "label": "Osmanlı",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.183138888,
+      "lon": 31.416055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6581886",
+      "label": "Ova",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.254166666,
+      "lon": 31.641111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6459423",
+      "label": "Öğberler",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.258611111,
+      "lon": 31.826666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q103028922",
+      "label": "Ölüce feneri",
+      "lat": 41.313611111,
+      "lon": 31.399166666,
+      "instanceOf": [
+        "deniz feneri"
+      ]
+    },
+    {
+      "qid": "Q6084887",
+      "label": "Ömerli",
+      "description": "köy in Karadeniz Ereğli, Turkey",
+      "lat": 41.29072,
+      "lon": 31.4924,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q6463916",
+      "label": "Ören",
+      "description": "village in Karadeniz Ereğli, Zonguldak, northwestern Turkey",
+      "lat": 41.278888888,
+      "lon": 31.508611111,
+      "instanceOf": [
+        "insan yerleşimi",
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6462875",
+      "label": "Örencik",
+      "description": "Kozlu, Zonguldak, Türkiye'de köy",
+      "lat": 41.39024,
+      "lon": 31.75941,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6462114",
+      "label": "Örmeci",
+      "description": "Gökçebey, Zonguldak, Türkiye'de köy",
+      "lat": 41.315956381,
+      "lon": 32.062658659,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q12812846",
+      "label": "Özbağı",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.1475,
+      "lon": 31.879444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6459805",
+      "label": "Özpınar",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.162222222,
+      "lon": 31.904166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6459576",
+      "label": "Özyurt",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.070833333,
+      "lon": 31.790833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6581439",
+      "label": "Pazarlıoğlu",
+      "description": "Gökçebey, Zonguldak, Türkiye'de köy",
+      "lat": 41.347777777,
+      "lon": 32.257777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6581245",
+      "label": "Pelitli",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.099722222,
+      "lon": 31.754444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6581186",
+      "label": "Pembeciler",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.224166666,
+      "lon": 31.510833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q7171308",
+      "label": "Perşembe",
+      "description": "Çaycuma ilçesinin beldesi",
+      "lat": 41.4189645,
+      "lon": 32.1534919,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q10809868",
+      "label": "Pınarcık",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.284722222,
+      "lon": 31.553333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6580746",
+      "label": "Pınarönü",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.191111111,
+      "lon": 31.956944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6580926",
+      "label": "Purtuloğlu",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.082777777,
+      "lon": 31.819166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6580672",
+      "label": "Ramazanlı",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.231944444,
+      "lon": 31.653333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6580670",
+      "label": "Ramazanoğlu",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.5196867,
+      "lon": 32.153128,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6580538",
+      "label": "Rüşanlar",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.215771,
+      "lon": 31.521008,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1888802",
+      "label": "Sabırlı",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.15166667,
+      "lon": 31.38611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6580496",
+      "label": "Sabunlar",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.150833333,
+      "lon": 31.919722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6580362",
+      "label": "Sakaköy",
+      "description": "Kozlu, Zonguldak, Türkiye'de köy",
+      "lat": 41.35187,
+      "lon": 31.67629,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6094697",
+      "label": "Sakallar",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.230555555,
+      "lon": 31.847222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6580077",
+      "label": "Saltuklu",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.193333333,
+      "lon": 31.665555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q7406214",
+      "label": "Saltukova",
+      "description": "Çaycuma ilçesinin beldesi",
+      "lat": 41.5196791,
+      "lon": 32.0942728,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q124377702",
+      "label": "Saltukova Tren İstasyonu",
+      "lat": 41.519383631,
+      "lon": 32.093721505,
+      "instanceOf": [
+        "tren istasyonu",
+        "yerüstü tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q6579924",
+      "label": "Sandallar",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.403888888,
+      "lon": 32.211388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6080561",
+      "label": "Sapça",
+      "description": "Zonguldak Merkez, Türkiye'de köy",
+      "lat": 41.419247829,
+      "lon": 31.930635867,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6579718",
+      "label": "Saraçlar",
+      "description": "Gökçebey, Zonguldak, Türkiye'de köy",
+      "lat": 41.332379101,
+      "lon": 32.15387747,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6579778",
+      "label": "Saraycık",
+      "description": "Zonguldak Merkez, Türkiye'de köy",
+      "lat": 41.30376,
+      "lon": 31.8353,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q110983840",
+      "label": "Sarıkadı",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.129166666,
+      "lon": 31.464444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6579044",
+      "label": "Sarıkaya",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.185,
+      "lon": 31.586388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6578866",
+      "label": "Sarımsak",
+      "description": "Zonguldak Merkez, Türkiye'de köy",
+      "lat": 41.38265,
+      "lon": 31.78867,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6579642",
+      "label": "Sarmaşık",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.549166666,
+      "lon": 32.111388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6579637",
+      "label": "Sarnaz",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.116666666,
+      "lon": 31.844444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6578477",
+      "label": "Sazköy",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.575277777,
+      "lon": 32.0775,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q124408830",
+      "label": "Sefercik Tren İstasyonu",
+      "lat": 41.568762718,
+      "lon": 32.039883945,
+      "instanceOf": [
+        "tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q6069397",
+      "label": "Serdaroğlu",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.4701,
+      "lon": 32.2168,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6577978",
+      "label": "Serdaroğlu",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.125555555,
+      "lon": 31.808333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6577919",
+      "label": "Serintepe",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.184444444,
+      "lon": 31.665833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6577699",
+      "label": "Seyfetler",
+      "description": "Kozlu, Zonguldak, Türkiye'de köy",
+      "lat": 41.36666667,
+      "lon": 31.65,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6577684",
+      "label": "Seyisoğlu",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.178055555,
+      "lon": 31.855,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6576663",
+      "label": "Sipahiler",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.37,
+      "lon": 32.027777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6576753",
+      "label": "Sipahiler",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.118888888,
+      "lon": 31.82,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10820009",
+      "label": "Sivriler",
+      "description": "Kozlu, Zonguldak, Türkiye'de köy",
+      "lat": 41.318055555,
+      "lon": 31.768055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6073034",
+      "label": "Sofular",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.185833333,
+      "lon": 31.645,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6576044",
+      "label": "Sofular",
+      "description": "Zonguldak Merkez, Türkiye'de köy",
+      "lat": 41.430286,
+      "lon": 31.941654,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6576195",
+      "label": "Sofular",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.160833333,
+      "lon": 31.878611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6576023",
+      "label": "Sofullu",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.132777777,
+      "lon": 31.436388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6076479",
+      "label": "Soğanlıyürük",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.2825732,
+      "lon": 31.5235276,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31561284",
+      "label": "Suduran Tepesi",
+      "description": "Zonguldak, Türkiye'de tepe",
+      "lat": 41.366666666,
+      "lon": 31.566666666,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q35456012",
+      "label": "Sulu Dere (Zonguldak)",
+      "description": "river in Zonguldak, northwestern Turkey",
+      "lat": 41.168888888,
+      "lon": 31.369722222,
+      "instanceOf": [
+        "dere"
+      ]
+    },
+    {
+      "qid": "Q31561220",
+      "label": "Suluağıl Tepesi",
+      "description": "Zonguldak, Türkiye'de tepe",
+      "lat": 41.165,
+      "lon": 31.7542,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q6571592",
+      "label": "Sücüllü",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.342222222,
+      "lon": 31.612777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6571468",
+      "label": "Süleymanbeyler",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.274166666,
+      "lon": 31.577222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6570522",
+      "label": "Sütlüce",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.210833333,
+      "lon": 31.735,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6444727",
+      "label": "Şamlar",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.216388888,
+      "lon": 31.6375,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6442900",
+      "label": "Şenköy",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.3970041,
+      "lon": 32.1933933,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6078787",
+      "label": "Şeyhler",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.451388888,
+      "lon": 32.165277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6441696",
+      "label": "Şeyhoğlu",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.356944444,
+      "lon": 32.055555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31561532",
+      "label": "Şimşir Tepesi",
+      "description": "Zonguldak, Türkiye'de tepe",
+      "lat": 41.0583,
+      "lon": 31.4208,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q6441433",
+      "label": "Şirinköy",
+      "description": "Kilimli, Zonguldak, Türkiye'de köy",
+      "lat": 41.508513373,
+      "lon": 31.97571931,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6569106",
+      "label": "Tabaklar",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.268333333,
+      "lon": 31.925277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139418688",
+      "label": "Tarihi Kaya Tüneli",
+      "description": "Devrek'te tünel",
+      "lat": 41.091981514,
+      "lon": 31.868148638,
+      "instanceOf": [
+        "tünel"
+      ]
+    },
+    {
+      "qid": "Q34938017",
+      "label": "Tarlacık Deresi",
+      "description": "Zonguldak, Türkiye'de nehir",
+      "lat": 41.183333333,
+      "lon": 31.933333333,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q6567145",
+      "label": "Tasmacı",
+      "description": "köy in Zonguldak, Turkey",
+      "lat": 41.40256,
+      "lon": 31.88014,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10824247",
+      "label": "Taşçılar",
+      "description": "Zonguldak Merkez, Türkiye'de köy",
+      "lat": 41.33723,
+      "lon": 31.83571,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6560736",
+      "label": "Taşçılı",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.406944444,
+      "lon": 31.994444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10824182",
+      "label": "Taşkesen",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.116388888,
+      "lon": 31.783333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34945383",
+      "label": "Tavak Deresi",
+      "description": "Türkiye'de bir nehir",
+      "lat": 41.069166666,
+      "lon": 31.644444444,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q132133981",
+      "label": "Tekke Camii (Devrek)",
+      "description": "Devrek'te cami",
+      "lat": 41.2187958,
+      "lon": 31.9580975,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q6559083",
+      "label": "Tellioğlu",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.205555555,
+      "lon": 31.836944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6558891",
+      "label": "Temenler",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.518333333,
+      "lon": 32.065833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4795377",
+      "label": "Tepeören",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.379166666,
+      "lon": 31.635,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q2210422",
+      "label": "Terziköy",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.34861111,
+      "lon": 31.57222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q135582650",
+      "label": "Tios Antik Tiyatrosu",
+      "description": "Çaycuma'da antik tiyatro",
+      "lat": 41.56813,
+      "lon": 32.03442,
+      "instanceOf": [
+        "Yunan tiyatrosu"
+      ]
+    },
+    {
+      "qid": "Q131527361",
+      "label": "Tios Bizans Kilisesi",
+      "description": "Çaycuma'da kilise",
+      "lat": 41.5737877,
+      "lon": 32.0312309,
+      "instanceOf": [
+        "kilise"
+      ]
+    },
+    {
+      "qid": "Q135582656",
+      "label": "Tios Roma Tapınağı",
+      "description": "Çaycuma'da tapınak",
+      "lat": 41.5737801,
+      "lon": 32.0314789,
+      "instanceOf": [
+        "tapınak"
+      ]
+    },
+    {
+      "qid": "Q110980327",
+      "label": "Tohumlar",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.030833333,
+      "lon": 31.834166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4795369",
+      "label": "Topallı",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.161944444,
+      "lon": 31.523333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31560866",
+      "label": "Topanbaşı Tepesi",
+      "description": "Zonguldak, Türkiye'de tepe",
+      "lat": 41.2192,
+      "lon": 32.0583,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q6553646",
+      "label": "Topçalı",
+      "description": "köy in Karadeniz Ereğli, Turkey",
+      "lat": 41.23899,
+      "lon": 31.43194,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q6553320",
+      "label": "Torlaklar",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.450555555,
+      "lon": 32.117777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6553148",
+      "label": "Tosunlar",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.270816666,
+      "lon": 31.91455,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6553002",
+      "label": "Toyfanlı",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.179444444,
+      "lon": 31.569166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6549584",
+      "label": "Türkali",
+      "description": "Kilimli, Zonguldak, Türkiye'de köy",
+      "lat": 41.54260355,
+      "lon": 31.989048016,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q124408703",
+      "label": "Türkali Tren İstasyonu",
+      "lat": 41.544403628,
+      "lon": 31.987483705,
+      "instanceOf": [
+        "tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q6548839",
+      "label": "Türkmenoğlu",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.163611111,
+      "lon": 31.822777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139436794",
+      "label": "U-19 Batığı",
+      "description": "Alaplı'da batık",
+      "lat": 41.1993217,
+      "lon": 31.2091446,
+      "instanceOf": [
+        "gemi enkazı"
+      ]
+    },
+    {
+      "qid": "Q6547567",
+      "label": "Uludağ",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.144722222,
+      "lon": 31.710833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6547243",
+      "label": "Uluköy",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.375277777,
+      "lon": 32.1275,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6545558",
+      "label": "Uzunahmetler",
+      "description": "Gökçebey, Zonguldak, Türkiye'de köy",
+      "lat": 41.316059618,
+      "lon": 32.163874189,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6545177",
+      "label": "Uzungüney",
+      "description": "Kozlu, Zonguldak, Türkiye'de köy",
+      "lat": 41.37095,
+      "lon": 31.69443,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q124431297",
+      "label": "Üçburgu Tren İstasyonu",
+      "lat": 41.311149386,
+      "lon": 32.103183675,
+      "instanceOf": [
+        "tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q6456205",
+      "label": "Üçköy",
+      "description": "Kozlu, Zonguldak, Türkiye'de köy",
+      "lat": 41.368611111,
+      "lon": 31.742222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6456245",
+      "label": "Üçköy",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.308888888,
+      "lon": 31.564722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6458198",
+      "label": "Üveyikli",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.158611111,
+      "lon": 31.541944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6543307",
+      "label": "Vakıf",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.244166666,
+      "lon": 31.837222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q135004570",
+      "label": "Vakıf Çeşmesi",
+      "description": "Devrek'te çeşme",
+      "lat": 41.2192497,
+      "lon": 31.9548321,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q31560384",
+      "label": "Velibaba Tepesi",
+      "description": "Zonguldak, Türkiye'de tepe",
+      "lat": 41.4592,
+      "lon": 32.1175,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q6542977",
+      "label": "Velibeyler",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.279444444,
+      "lon": 31.884444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6542962",
+      "label": "Velidağ",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.185833333,
+      "lon": 31.696388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6542896",
+      "label": "Veliköy",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.448055555,
+      "lon": 32.073611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6542775",
+      "label": "Veyisoğlu",
+      "description": "Gökçebey, Zonguldak, Türkiye'de köy",
+      "lat": 41.318019,
+      "lon": 32.1306068,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6530368",
+      "label": "Yağmurca",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.0891009,
+      "lon": 31.8658217,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6542233",
+      "label": "Yahma",
+      "description": "Kozlu, Zonguldak, Türkiye'de köy",
+      "lat": 41.36666667,
+      "lon": 31.73333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6541697",
+      "label": "Yakademirciler",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.438888888,
+      "lon": 32.041944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6080642",
+      "label": "Yalnızçam",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.297222222,
+      "lon": 31.599166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6081416",
+      "label": "Yaraşlıyürük",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.238888888,
+      "lon": 31.473333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6536844",
+      "label": "Yassıören",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.291944444,
+      "lon": 31.940555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6532488",
+      "label": "Yazıbaşı",
+      "description": "Çaycuma'da bir mahalle",
+      "lat": 41.423333333,
+      "lon": 32.133611111,
+      "instanceOf": [
+        "mahalle"
+      ]
+    },
+    {
+      "qid": "Q6532322",
+      "label": "Yazıcık",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.030833333,
+      "lon": 31.908888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6532266",
+      "label": "Yazıcılar",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.252222222,
+      "lon": 31.609444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6532247",
+      "label": "Yazıcıoğlu",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.273611111,
+      "lon": 32.021111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6532006",
+      "label": "Yazıköy",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.401111111,
+      "lon": 32.244166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6531493",
+      "label": "Yazıören",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.244722222,
+      "lon": 31.812777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6529841",
+      "label": "Yedigelli",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.125277777,
+      "lon": 31.424722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q132134355",
+      "label": "Yeni Cami (Zonguldak)",
+      "description": "Zonguldak merkezde cami",
+      "lat": 41.4521446,
+      "lon": 31.7907009,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q132133982",
+      "label": "Yeni Cami, Devrek",
+      "description": "Devrek'te cami",
+      "lat": 41.2186394,
+      "lon": 31.9562817,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q6527196",
+      "label": "Yenidoğancılar",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.201388888,
+      "lon": 31.715,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6527178",
+      "label": "Yenidoğanlar",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.157222222,
+      "lon": 31.498611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q110982686",
+      "label": "Yeniköy",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.270555555,
+      "lon": 31.841666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6524678",
+      "label": "Yeniköy",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.475277777,
+      "lon": 32.123611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6526038",
+      "label": "Yeniköy",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.2540009,
+      "lon": 31.9067487,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6526399",
+      "label": "Yeniköy",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.083611111,
+      "lon": 31.443055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6522111",
+      "label": "Yeşilada",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.095,
+      "lon": 31.867222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10837532",
+      "label": "Yeşilköy",
+      "description": "Gökçebey, Zonguldak, Türkiye'de köy",
+      "lat": 41.3675,
+      "lon": 32.228888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6519662",
+      "label": "Yeşilköy",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.562777777,
+      "lon": 32.117222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6520455",
+      "label": "Yeşilköy",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.201111111,
+      "lon": 31.582222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6520517",
+      "label": "Yeşilköy",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.210833333,
+      "lon": 32.03,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6516818",
+      "label": "Yeşilöz",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.041111111,
+      "lon": 31.801388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6518386",
+      "label": "Yeşilyayla",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.566388888,
+      "lon": 32.109444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10837625",
+      "label": "Yeşilyurt",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.383333333,
+      "lon": 32.03,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6517972",
+      "label": "Yeşilyurt",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.203888888,
+      "lon": 31.861388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6518163",
+      "label": "Yeşilyurt",
+      "description": "Alaplı, Zonguldak, Türkiye'de köy",
+      "lat": 41.126388888,
+      "lon": 31.411944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6502544",
+      "label": "Yılanlıca",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.2734443,
+      "lon": 31.9547009,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6502512",
+      "label": "Yılanlıcakuz",
+      "description": "Devrek, Zonguldak, Türkiye'de köy",
+      "lat": 41.244722222,
+      "lon": 31.931666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6514699",
+      "label": "Yolgeçen",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.452222222,
+      "lon": 32.153333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q65423553",
+      "label": "Yukarıçukur",
+      "description": "village in Çaycuma, Zonguldak, northwestern Turkey",
+      "lat": 41.5053002,
+      "lon": 32.2090215,
+      "instanceOf": [
+        "insan yerleşimi",
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6511011",
+      "label": "Yukarıdere",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.470277777,
+      "lon": 32.071388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6510378",
+      "label": "Yukarıgöynük",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.494166666,
+      "lon": 32.036111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6510124",
+      "label": "Yukarıhocalar",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.234444444,
+      "lon": 31.823055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6510034",
+      "label": "Yukarıihsaniye",
+      "description": "Çaycuma, Zonguldak, Türkiye'de köy",
+      "lat": 41.548055555,
+      "lon": 32.141944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6505955",
+      "label": "Yunuslu",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.239242108,
+      "lon": 31.564742284,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34822607",
+      "label": "Yürük Tepesi",
+      "description": "Zonguldak, Türkiye'de tepe",
+      "lat": 41.2292,
+      "lon": 31.4817,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q97709075",
+      "label": "ZETES 2 Termik Santrali",
+      "description": "Coal fired power station in Turkey",
+      "lat": 41.5032985,
+      "lon": 31.8862295,
+      "instanceOf": [
+        "kömür yakıtlı elektrik santrali"
+      ]
+    },
+    {
+      "qid": "Q97709205",
+      "label": "ZETES 3",
+      "description": "Coal fired power station in Turkey",
+      "lat": 41.5172137,
+      "lon": 31.9007027,
+      "instanceOf": [
+        "kömür yakıtlı elektrik santrali"
+      ]
+    },
+    {
+      "qid": "Q6060477",
+      "label": "Zindancılar",
+      "description": "Ereğli, Zonguldak, Türkiye'de köy",
+      "lat": 41.205555555,
+      "lon": 31.534166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q187895",
+      "label": "Zonguldak",
+      "description": "Zonguldak ilinin merkezi olan şehir",
+      "lat": 41.45,
+      "lon": 31.783333333,
+      "instanceOf": [
+        "belediye",
+        "büyük şehir (100+)",
+        "şehir"
+      ]
+    },
+    {
+      "qid": "Q219956",
+      "label": "Zonguldak",
+      "description": "Türkiye'nin Karadeniz Bölgesi'nde bir il",
+      "lat": 41.320555555,
+      "lon": 31.733611111,
+      "instanceOf": [
+        "il",
+        "Türkiye'nin idari yapılanması"
+      ]
+    },
+    {
+      "qid": "Q14528487",
+      "label": "Zonguldak (ilçe)",
+      "description": "district of Zonguldak, northwestern Turkey",
+      "lat": 41.433333333,
+      "lon": 31.8,
+      "instanceOf": [
+        "idari birim",
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q5005278",
+      "label": "Zonguldak Bülent Ecevit Üniversitesi",
+      "description": "Zonguldak'ta kurulu devlet üniversitesi",
+      "lat": 41.451388888,
+      "lon": 31.762222222,
+      "instanceOf": [
+        "açık erişim yayımcısı",
+        "devlet üniversitesi"
+      ]
+    },
+    {
+      "qid": "Q97708818",
+      "label": "Zonguldak Eren Termik Santral 1",
+      "description": "Coal-fired power station in Turkey",
+      "lat": 41.5074244,
+      "lon": 31.8953651,
+      "instanceOf": [
+        "kömür yakıtlı elektrik santrali"
+      ]
+    },
+    {
+      "qid": "Q103035656",
+      "label": "Zonguldak Feneri",
+      "description": "Zonguldak'ta bir deniz feneri",
+      "lat": 41.464722222,
+      "lon": 31.7875,
+      "instanceOf": [
+        "deniz feneri"
+      ]
+    },
+    {
+      "qid": "Q16968474",
+      "label": "Zonguldak Garı",
+      "description": "Zonguldak, Türkiye'deki ana tren istasyonu",
+      "lat": 41.4469,
+      "lon": 31.7938,
+      "instanceOf": [
+        "gar",
+        "son durak tren istasyonu",
+        "tarihî bina",
+        "tren istasyonu",
+        "yerüstü tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q133967524",
+      "label": "Zonguldak Halkevi Binası",
+      "description": "Zonguldak merkezde tarihî yapı",
+      "lat": 41.4554977,
+      "lon": 31.7888756,
+      "instanceOf": [
+        "tarihî bina"
+      ]
+    },
+    {
+      "qid": "Q582306",
+      "label": "Zonguldak Havalimanı",
+      "description": "airport near the city of Zonguldak, in the western Black Sea region of Turkey",
+      "lat": 41.5064,
+      "lon": 32.0886,
+      "instanceOf": [
+        "havalimanı",
+        "ticari trafik meydanı"
+      ]
+    },
+    {
+      "qid": "Q8073977",
+      "label": "Zonguldak ili genel seçim sonuçları",
+      "description": "electoral district in Turkey",
+      "lat": 41.25,
+      "lon": 31.8333,
+      "instanceOf": [
+        "seçim bölgesi (Türkiye)"
+      ]
+    },
+    {
+      "qid": "Q112794160",
+      "label": "Zonguldak Limanı",
+      "lat": 41.454834017,
+      "lon": 31.782379936,
+      "instanceOf": [
+        "liman"
+      ]
+    },
+    {
+      "qid": "Q109531718",
+      "label": "Zonguldak Maden Müzesi",
+      "description": "Zonguldak merkezde müze",
+      "lat": 41.456073,
+      "lon": 31.798962,
+      "instanceOf": [
+        "müze"
+      ]
+    },
+    {
+      "qid": "Q118958363",
+      "label": "Zonguldak Maden Müzesi",
+      "description": "müze",
+      "lat": 41.447444413,
+      "lon": 31.814599124,
+      "instanceOf": [
+        "müze",
+        "özel müze"
+      ]
+    },
+    {
+      "qid": "Q133484308",
+      "label": "Zonguldak Memleket Hastanesi",
+      "description": "Zonguldak merkezde hastane",
+      "lat": 41.4504776,
+      "lon": 31.7785759,
+      "instanceOf": [
+        "hastane"
+      ]
+    },
+    {
+      "qid": "Q108564995",
+      "label": "Zonguldak Müze Müdürlüğü",
+      "description": "Türkiye'de kamu kurumu",
+      "lat": 41.447421,
+      "lon": 31.813987,
+      "instanceOf": [
+        "kamu kurumu"
+      ]
+    }
+  ]
+}

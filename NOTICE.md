@@ -1,0 +1,45 @@
+Required Notice: Copyright (c) 2026 kariazep (https://github.com/kariazep)
+
+# Lisans kapsamı ve atıflar
+
+## Hangi lisans neyi kapsar
+
+| Kapsam | Lisans | Metin ya da atıf |
+|---|---|---|
+| Kod: uygulama kodu, betikler, Android projesi, iş akışları | PolyForm Noncommercial 1.0.0 | `LICENSE.md` |
+| Atlas kayıt metinleri (`src/data/atlas/`) ve belgeler | Creative Commons BY-NC-SA 4.0 | `LICENSE-CONTENT.txt` |
+| `data-raw/osm/` ve OpenStreetMap'ten türeyen veri (atlas kayıtlarındaki OpenStreetMap kaynaklı koordinat ve adresler dahil) | ODbL 1.0 | © OpenStreetMap katkıda bulunanlar |
+| `data-raw/wikidata/` | CC0 1.0 | Wikidata |
+
+Koordinat ve harita verisi kendi lisanslarında kalır; bu depo onlara ek kısıt koymaz. Aşağıdaki üçüncü taraf bileşenler de kendi lisanslarındadır.
+
+## Veri kaynakları
+- **OpenStreetMap:** yer ve mekânların bir kısmının koordinatı ve adresi. © OpenStreetMap katkıda bulunanlar, ODbL 1.0.
+- **Wikidata:** ham başvuru verisi. CC0 1.0.
+- **Natural Earth:** il sınırları ve harita çizimi (`src/data/turkey-map.json`; Natural Earth 10m Admin-1 verisinden `scripts/build-turkey-map.mjs` ile sadeleştirildi). Kamu malı.
+
+Her atlas kaydının dayandığı kaynakların adları kaydın `sources` alanındadır.
+
+## Yazı tipleri
+
+| Paket | Lisans |
+|---|---|
+| `@fontsource-variable/inter` | OFL-1.1 |
+| `@fontsource-variable/source-serif-4` | OFL-1.1 |
+
+## Çalışma zamanı bağımlılıkları
+
+| Paket | Lisans |
+|---|---|
+| `@capacitor/android` | MIT |
+| `@capacitor/app` | MIT |
+| `@capacitor/core` | MIT |
+| `@capacitor/filesystem` | MIT |
+| `@capacitor/geolocation` | MIT |
+| `@capacitor/share` | MIT |
+| `react` | MIT |
+| `react-dom` | MIT |
+
+Bu liste `package.json` içindeki doğrudan bağımlılıkları kapsar. Android derlemesinin ayrıca indirdiği kitaplıkların (AndroidX ve `@capacitor/geolocation` üzerinden gelen Google Play hizmetleri konum kitaplığı gibi) lisansları bu belge için doğrulanmadı.
+
+Bu belge hukuki danışmanlık değildir.

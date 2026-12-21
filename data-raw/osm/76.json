@@ -1,0 +1,357 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "fetchedOn": "2026-12-14",
+  "iso": "TR-76",
+  "tagQuery": "ok",
+  "nameQuery": "skipped",
+  "servers": {
+    "tag": "overpass-api.de",
+    "name": null
+  },
+  "count": 29,
+  "elements": [
+    {
+      "osm": "way/305245535",
+      "name": "Abbasgöl",
+      "lat": 39.8351259,
+      "lon": 43.6221312,
+      "tags": {
+        "name": "Abbasgöl",
+        "natural": "water",
+        "water": "pond",
+        "wikidata": "Q20514762",
+        "wikipedia": "hy:Աբասգյոլ (լճակ)"
+      }
+    },
+    {
+      "osm": "way/126594984",
+      "name": "Ağrı Dağı Millî Parkı",
+      "lat": 39.682723,
+      "lon": 44.3022895,
+      "tags": {
+        "name": "Ağrı Dağı Millî Parkı",
+        "name:en": "Mount Ararat National Park",
+        "leisure": "nature_reserve",
+        "wikidata": "Q18868213",
+        "wikipedia": "tr:Ağrı Dağı Millî Parkı"
+      }
+    },
+    {
+      "osm": "relation/12614643",
+      "name": "Araz / Aras / ارس",
+      "lat": 39.6537678,
+      "lon": 44.8070538,
+      "tags": {
+        "name": "Araz / Aras / ارس",
+        "natural": "water",
+        "water": "river"
+      }
+    },
+    {
+      "osm": "relation/3747382",
+      "name": "Araz / ارس",
+      "lat": 39.6983894,
+      "lon": 44.7771922,
+      "tags": {
+        "name": "Araz / ارس",
+        "natural": "water",
+        "water": "river"
+      }
+    },
+    {
+      "osm": "node/7006023085",
+      "name": "Azer Otel",
+      "lat": 39.9252624,
+      "lon": 44.0456012,
+      "tags": {
+        "name": "Azer Otel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "node/841907977",
+      "name": "Camp 2",
+      "lat": 39.6896415,
+      "lon": 44.2848812,
+      "tags": {
+        "name": "Camp 2",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "osm": "way/618341542",
+      "name": "Ehlibeyt Cami",
+      "lat": 39.9304688,
+      "lon": 44.0467858,
+      "tags": {
+        "name": "Ehlibeyt Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Merkez",
+        "addr:city": "Iğdır"
+      }
+    },
+    {
+      "osm": "way/361455686",
+      "name": "Ejder Kervansarayı",
+      "lat": 39.8368409,
+      "lon": 43.8391611,
+      "tags": {
+        "name": "Ejder Kervansarayı",
+        "name:en": "caravanseray",
+        "tourism": "attraction",
+        "building": "caravanseray"
+      }
+    },
+    {
+      "osm": "node/6288379560",
+      "name": "Ermeniler Tarafından Katledilen Şehit Türkler Anıtı",
+      "lat": 39.936976,
+      "lon": 44.0794203,
+      "tags": {
+        "name": "Ermeniler Tarafından Katledilen Şehit Türkler Anıtı",
+        "historic": "monument"
+      }
+    },
+    {
+      "osm": "node/7063533686",
+      "name": "Grand Derya Otel",
+      "lat": 39.9179562,
+      "lon": 44.0447394,
+      "tags": {
+        "name": "Grand Derya Otel",
+        "name:en": "Grand Derya Hotel",
+        "tourism": "hotel",
+        "addr:district": "Merkez",
+        "addr:city": "Iğdır"
+      }
+    },
+    {
+      "osm": "way/617957871",
+      "name": "H Yusuf Hacer Cami",
+      "lat": 39.9212977,
+      "lon": 44.0436849,
+      "tags": {
+        "name": "H Yusuf Hacer Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Merkez",
+        "addr:city": "Iğdır"
+      }
+    },
+    {
+      "osm": "way/378936375",
+      "name": "Hacı Celil Camii",
+      "lat": 39.9203811,
+      "lon": 44.0389404,
+      "tags": {
+        "name": "Hacı Celil Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Merkez",
+        "addr:city": "Iğdır"
+      }
+    },
+    {
+      "osm": "way/95937685",
+      "name": "Hazreti Fatimei Tüz Zehra Cami",
+      "lat": 39.9693687,
+      "lon": 44.1749914,
+      "tags": {
+        "name": "Hazreti Fatimei Tüz Zehra Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/7764866068",
+      "name": "Iğdır Polis evi",
+      "lat": 39.9238299,
+      "lon": 44.0499998,
+      "tags": {
+        "name": "Iğdır Polis evi",
+        "tourism": "guest_house",
+        "addr:street": "Işın",
+        "addr:district": "Sögütlü",
+        "addr:city": "Iğdır"
+      }
+    },
+    {
+      "osm": "way/390777862",
+      "name": "Karasu Camii",
+      "lat": 39.8716171,
+      "lon": 44.5195436,
+      "tags": {
+        "name": "Karasu Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/696659804",
+      "name": "Kazım Karabekir TİM Camii",
+      "lat": 39.7879679,
+      "lon": 44.6221445,
+      "tags": {
+        "name": "Kazım Karabekir TİM Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/4840312684",
+      "name": "Korhan Kalesi Igdir",
+      "lat": 39.8050505,
+      "lon": 44.201223,
+      "tags": {
+        "name": "Korhan Kalesi Igdir",
+        "tourism": "attraction",
+        "historic": "castle"
+      }
+    },
+    {
+      "osm": "way/378933587",
+      "name": "Merkez Cami",
+      "lat": 39.923957,
+      "lon": 44.0453988,
+      "tags": {
+        "name": "Merkez Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Iğdır"
+      }
+    },
+    {
+      "osm": "node/10271119261",
+      "name": "Noah’s Ark",
+      "lat": 39.7163849,
+      "lon": 44.2520523,
+      "tags": {
+        "name": "Noah’s Ark",
+        "historic": "archaeological_site"
+      }
+    },
+    {
+      "osm": "way/617955803",
+      "name": "Nuhnebi Cami",
+      "lat": 39.9197576,
+      "lon": 44.0447721,
+      "tags": {
+        "name": "Nuhnebi Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Merkez",
+        "addr:city": "Iğdır"
+      }
+    },
+    {
+      "osm": "way/1526074463",
+      "name": "Seyir Cafe",
+      "lat": 39.8101088,
+      "lon": 44.0740846,
+      "tags": {
+        "name": "Seyir Cafe",
+        "amenity": "fast_food",
+        "cuisine": "pizza;coffee_shop;burger;chicken;ice_cream;breakfast",
+        "building": "yes",
+        "addr:street": "Iğdır Üniversitesi İç Yolu",
+        "addr:city": "Iğdır"
+      }
+    },
+    {
+      "osm": "way/935671325",
+      "name": "Tuzluca Baraj Gölü",
+      "lat": 40.1333101,
+      "lon": 43.3768324,
+      "tags": {
+        "name": "Tuzluca Baraj Gölü",
+        "name:en": "Tuzluca Reservoir",
+        "natural": "water",
+        "water": "river"
+      }
+    },
+    {
+      "osm": "node/10971714347",
+      "name": "Tuzluca odun ekmek",
+      "lat": 40.0434134,
+      "lon": 43.6622918,
+      "tags": {
+        "name": "Tuzluca odun ekmek",
+        "shop": "bakery"
+      }
+    },
+    {
+      "osm": "node/10279510009",
+      "name": "Tuzluca Tuz Terapi Merkezi",
+      "lat": 40.0492563,
+      "lon": 43.6687817,
+      "tags": {
+        "name": "Tuzluca Tuz Terapi Merkezi",
+        "tourism": "museum",
+        "addr:street": "Orta, Ortamahalle, Tuz İşletme Tesisleri, 76900 Tuzluca/Iğdır"
+      }
+    },
+    {
+      "osm": "way/618074718",
+      "name": "Üniversite Camii",
+      "lat": 39.8111088,
+      "lon": 44.0809042,
+      "tags": {
+        "name": "Üniversite Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/1586504267",
+      "name": "Ünlendi Barajı",
+      "lat": 39.8996993,
+      "lon": 43.5737388,
+      "tags": {
+        "name": "Ünlendi Barajı",
+        "waterway": "dam"
+      }
+    },
+    {
+      "osm": "way/1586505403",
+      "name": "Ünlendi Barajı",
+      "lat": 39.8916344,
+      "lon": 43.551726,
+      "tags": {
+        "name": "Ünlendi Barajı",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/1191313015",
+      "name": "Zeki Guide's Camp 2",
+      "lat": 39.6888665,
+      "lon": 44.2848393,
+      "tags": {
+        "name": "Zeki Guide's Camp 2",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "osm": "way/132400700",
+      "name": "چشمه ثریا",
+      "lat": 39.7745965,
+      "lon": 44.6172494,
+      "tags": {
+        "name": "چشمه ثریا",
+        "name:en": "Sorayya Spring Lake",
+        "natural": "water"
+      }
+    }
+  ]
+}

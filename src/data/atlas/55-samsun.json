@@ -1,0 +1,446 @@
+{
+  "schemaVersion": 1,
+  "province": 55,
+  "updatedOn": "2026-12-14",
+  "places": [
+    {
+      "id": "55-amisos-tepesi",
+      "name": "Amisos Tepesi",
+      "district": "İlkadım",
+      "kind": "tarihi-alan",
+      "lat": 41.31919,
+      "lon": 36.32355,
+      "why": "Kentin kuzeybatısındaki tepede Helenistik döneme tarihlenen iki tümülüs ve boyalı mezar odaları gezilir; 1995'te yol yapımında çıkan altın takılar Samsun Müzesi'nde. Batıpark'tan 320 metrelik teleferikle çıkılır, bazı mezar odaları göçük riski yüzünden kapalı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Wikipedia (en)",
+        "Hürriyet Daily News",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "55-bandirma-gemi-muzesi",
+      "name": "Bandırma Gemi Müzesi",
+      "district": "İlkadım",
+      "kind": "muze",
+      "lat": 41.2929,
+      "lon": 36.33894,
+      "why": "Mustafa Kemal'i 1919'da Samsun'a getiren vapurun eski çizimlerden yeniden yapılan 47 metrelik kopyası 2006'dan beri müze. Temmuz 2026'da Doğupark'tan karadan taşınıp Tütün İskelesi yanına kondu; gitmeden içinin gezilip gezilemediğine bakılmalı.",
+      "sources": [
+        "DHA",
+        "NTV",
+        "Türkiye Today",
+        "Gzt",
+        "goturkiye.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "55-onur-aniti",
+      "name": "Onur Anıtı",
+      "district": "İlkadım",
+      "kind": "diger",
+      "lat": 41.28906,
+      "lon": 36.33647,
+      "why": "Avusturyalı heykeltıraş Heinrich Krippel'in yaptığı, Atatürk'ü at üstünde gösteren bronz heykel 1932'de törenle açıldı. Mermer kaidesiyle yaklaşık 9 metre yüksekliğindeki anıt, Atatürk Parkı'nda durur ve kentin en bilinen simgesidir.",
+      "sources": [
+        "Wikipedia (en)",
+        "Kültür Envanteri",
+        "goturkiye.com",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "55-gazi-muzesi",
+      "name": "Gazi Müzesi (Mantıka Palas)",
+      "district": "İlkadım",
+      "kind": "muze",
+      "lat": 41.29017,
+      "lon": 36.33239,
+      "why": "1902'de otel olarak yapılan binada Mustafa Kemal ve arkadaşları 19 Mayıs 1919'da karaya çıktıktan sonra altı gün kaldı. Atatürk sonraki ziyaretlerinde de burada konakladı; yapı bugün müze olarak gezilir.",
+      "sources": [
+        "Kültür ve Turizm Bakanlığı",
+        "Kültür Envanteri",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "55-samsun-muzesi",
+      "name": "Samsun Müzesi",
+      "district": "İlkadım",
+      "kind": "muze",
+      "lat": 41.30685,
+      "lon": 36.33428,
+      "why": "Mart 2023'te Fuar Caddesi'ndeki yeni binasında açılan müzede en çok ilgi gören bölüm, Amisos'ta bir mezar odasında bulunan Helenistik altın takılar. Tunç Çağı'ndan ameliyat izli kafatasları ve ayrı bir etnografya bölümü de var.",
+      "sources": [
+        "Türkiye Müzeleri (turkishmuseums.com)",
+        "Hürriyet Daily News",
+        "goturkiye.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "55-kizilirmak-deltasi",
+      "name": "Kızılırmak Deltası Kuş Cenneti",
+      "district": "Bafra",
+      "kind": "doga",
+      "lat": 41.65,
+      "lon": 36.05,
+      "why": "Yaklaşık 560 km²lik delta, Karadeniz kıyısında doğal yapısını koruyan en büyük sulak alanlardandır; Türkiye'de görülen kuş türlerinin büyük kısmı burada kaydedildi. 1998'den beri Ramsar alanı, 2016'dan beri UNESCO geçici listesinde; yılkı atları da yaşar.",
+      "sources": [
+        "Wikipedia (en)",
+        "Gzt",
+        "goturkiye.com",
+        "Wikidata",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "55-gogceli-camii",
+      "name": "Göğceli Camii",
+      "district": "Çarşamba",
+      "kind": "cami",
+      "lat": 41.19812,
+      "lon": 36.74322,
+      "why": "Hasbahçe'deki mezarlık içindeki ahşap cami, ağaç örneklerine göre 1206 dolayında yapıldı. Karaağaç, dişbudak ve kestane kalaslar çivisiz, birbirine geçme tekniğiyle kurulmuş; Selçuklu döneminden ayakta kalan seyrek ahşap yapılardandır.",
+      "sources": [
+        "NTV",
+        "Wikipedia (en)",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "55-sahinkaya-kanyonu",
+      "name": "Şahinkaya Kanyonu",
+      "district": "Vezirköprü",
+      "kind": "doga",
+      "lat": 41.27079,
+      "lon": 35.40571,
+      "why": "Kızılırmak üzerindeki Altınkaya Baraj Gölü'nü bölen kanyonun duvarları yaklaşık 340 metre yükselir. Türkmen Köyü ve Vezirsuyu Tabiat Parkı'ndan kalkan teknelerle gezilir; 2024 yazında yaklaşık 100 bin ziyaretçi geldi.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "İstiklal",
+        "goturkiye.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "55-ladik-golu",
+      "name": "Ladik Gölü",
+      "district": "Ladik",
+      "kind": "gol",
+      "lat": 40.90649,
+      "lon": 36.01462,
+      "why": "İlçe merkezine yakın, yaklaşık 900 metre yükseltideki göl, yüzen sazlık adacıklarıyla ve göçmen kuşların konakladığı bir alan olmasıyla bilinir. Son yıllarda kuraklık yüzünden suyu çok azaldı; gitmeden su durumuna bakılmalı.",
+      "sources": [
+        "NTV",
+        "Ondokuz Mayıs Üniversitesi",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "55-havza-ataturk-evi",
+      "name": "Havza Atatürk Evi Müzesi",
+      "district": "Havza",
+      "kind": "muze",
+      "lat": 40.97062,
+      "lon": 35.65882,
+      "why": "Mustafa Kemal'in 25 Mayıs 1919'dan haziran ortasına dek karargâh olarak kullandığı eski Mesudiye Oteli müzeye dönüştürüldü. Çalışma, oturma ve yatak odaları ile Millî Mücadele dönemine ait fotoğraf ve belgeler sergilenir.",
+      "sources": [
+        "Kültür ve Turizm Bakanlığı",
+        "Ondokuz Mayıs Üniversitesi",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "55-tekkekoy-magaralari",
+      "name": "Tekkeköy Mağaraları",
+      "district": "Tekkeköy",
+      "kind": "magara",
+      "lat": 41.20472,
+      "lon": 36.46171,
+      "why": "1940'larda başlayan kazılarda mağara ve kaya sığınaklarında Paleolitik'ten Erken Tunç Çağı'na uzanan yaşam izleri bulundu. Mağaralara ahşap yürüyüş yollarıyla çıkılır; buluntuların kopyaları 2014'te açılan müze evde sergilenir.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "İstiklal",
+        "goturkiye.com",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "55-simenit-golu",
+      "name": "Simenit Gölü",
+      "district": "Terme",
+      "kind": "gol",
+      "lat": 41.30063,
+      "lon": 36.92262,
+      "why": "Terme'de denize çok yakın, yaklaşık 19 km²lik sığ kıyı gölü sazlık ve bataklıklarla çevrilidir. Akgöl ile birlikte yaban hayatı geliştirme sahası olan alan kuş göç yolu üzerindedir; gün batımı manzarasıyla da bilinir.",
+      "sources": [
+        "Wikipedia (en)",
+        "Bengütürk",
+        "goturkiye.com",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "foods": [
+    {
+      "id": "55-bafra-pidesi",
+      "name": "Bafra Pidesi",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Uzun ve ince açılan mayalı hamura kavrulmuş kıyma ile çiğ soğan konup kapatılır, odun ateşli taş fırında çıtırlaşana dek pişirilir, fırından çıkınca tereyağı sürülür. Peynirli, pastırmalı ve sucuklu türleri de yapılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Bafra Belediyesi",
+        "CNN Türk",
+        "Orta Karadeniz Kalkınma Ajansı",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "55-carsamba-pidesi",
+      "name": "Çarşamba Pidesi",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Zırhla kıyılmış dana eti, kuyruk yağı ve soğandan yapılan iç, oval açılan hamurun ortasına konur; kenarları elle kıvrılan pide taş tabanlı fırında kısa sürede pişirilir, üstüne yöre tereyağı sürülür. Tescil sahibi Çarşamba Ticaret Borsası.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Orta Karadeniz Kalkınma Ajansı",
+        "Gazete Vatan"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "55-terme-pidesi",
+      "name": "Terme Pidesi",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Bafra ve Çarşamba pidelerinden farklı olarak açık yapılan uzun pide; tek porsiyonu 70-80 cm boyundadır. Kıyma, kuşbaşı, pastırma, sucuk ya da peynirle hazırlanıp meşe ateşli taş fırında pişirilir, üstüne yumurta kırılabilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Orta Karadeniz Kalkınma Ajansı"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "55-bafra-nokulu",
+      "name": "Bafra Nokulu",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Yoğurt ve yağla yoğrulan hamur ince açılıp iri kırılmış ceviz, sarı kuru üzüm ve şekerle kaplanır; rulo yapılıp dilimlenerek fırınlanır. Bayramlarda, düğünlerde ve hacı dönüşlerinde ikram edilen şerbetsiz bir hamur tatlısıdır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Bafra Belediyesi",
+        "Orta Karadeniz Kalkınma Ajansı",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "55-bafra-kaymakli-lokum",
+      "name": "Bafra Kaymaklı Lokum",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Şeker, nişasta ve limon tuzuyla uzun süre kaynatılıp tepside dinlendirilen lokum dilimlerinin arası taze manda kaymağıyla doldurulur, pudra şekerine bulanır. Kaymak Kızılırmak Deltası'ndaki manda yoğurdu üreticilerinden alınır; sıcakta erir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Bafra Belediyesi",
+        "Habertürk",
+        "Gazete Vatan"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "55-samsun-kaz-tiridi",
+      "name": "Samsun Kaz Tiridi",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kışın besili kazlar haşlanır ya da ateşte çevrilerek pişirilir; kaz yağında pişen bulgur pilavının üstüne didiklenmiş et, çevresine kaz yağına batırılmış yufka dizilir. Kavak, Havza, Ladik ve Vezirköprü'de kasımdan nisana yenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Orta Karadeniz Kalkınma Ajansı",
+        "DHA",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "55-samsun-simidi",
+      "name": "Samsun Simidi",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Az mayalı, yarı sert hamurdan yapılan halkalar kaynar dut pekmezine batırılıp bolca susama bulanır ve odun fırınında birkaç dakikada pişirilir. Yörede susamlı iskender diye de anılır; bir iki gün taze kalır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "NTV",
+        "Orta Karadeniz Kalkınma Ajansı"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "55-yakakent-mantisi",
+      "name": "Yakakent Mantısı",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kıymalı iç konan hamur kendine özgü bir biçimde katlanır; üzerine dövülmüş ceviz ya da koyu sarımsaklı yoğurt dökülerek sunulur. Tescil başvurusunu Yakakent Belediyesi yaptı; ilçedeki kadın kooperatifi de üretiyor.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Orta Karadeniz Kalkınma Ajansı",
+        "Sözcü"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "55-carsamba-keskegi",
+      "name": "Çarşamba Keşkeği",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Önceden ıslatılıp haşlanan dövme buğday, didiklenmiş tavuk eti, et suyu ve tereyağıyla kısık ateşte pişirilir; uzun tahta tokmakla dövülerek (güdelleme) lapa kıvamına getirilir. Düğün, asker uğurlama ve mevlitlerde yapılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "55-salipazari-kestane-bali",
+      "name": "Salıpazarı Kestane Balı",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Salıpazarı'nın kestane ormanlarında üretilen, poleninin yüzde 90'dan fazlası kestaneden gelen koyu kahverengi, akışkan bal; boğazı hafif yakan acımsı tadıyla bilinir. 2026 hasadı temmuzda ilçedeki bal festivaliyle başladı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Gzt"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "55-cakalli-menemeni",
+      "name": "Çakallı Menemeni",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Kavak'ın Çakallı mevkisinde, Samsun-Ankara yolu üstünde ünlenen menemen soğansız yapılır: rendelenmiş domates bol tereyağıyla bakır tavada yüksek ateşte pişirilir, yalnızca yumurta sarısı ve kaşar eklenir, tavasında sunulur.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Haber Gazetesi",
+        "yemek.com",
+        "goturkiye.com",
+        "YouTube: Atakan & Cemile"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "venues": [
+    {
+      "id": "55-cakalli-tashan-restoran",
+      "name": "Çakallı Taşhan Restoran",
+      "district": "Kavak",
+      "address": "Çakallı Mahallesi, Çakallı Han",
+      "lat": 41.14131,
+      "lon": 36.11624,
+      "foods": [
+        "55-samsun-kaz-tiridi",
+        "55-cakalli-menemeni"
+      ],
+      "why": "Selçuklu döneminden kalan Çakallı Han'ı büyükşehir belediyesi 2012'de onarıp lokantaya çevirdi. Kasım-nisan arasındaki kaz tiridi sezonunda öne çıkıyor; Çakallı menemeni de pide ile sunuluyor.",
+      "sources": [
+        "DHA",
+        "yemek.com",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "55-galip-usta-pide-salonu",
+      "name": "Galip Usta Pide Salonu",
+      "district": "Çarşamba",
+      "address": "Orta Mahallesi, 153. Sokak No:2",
+      "lat": null,
+      "lon": null,
+      "foods": [
+        "55-carsamba-pidesi"
+      ],
+      "why": "Çarşamba'nın bilinen en eski pide salonlarından biri olarak anılıyor ve Çarşamba pidesi için öneriliyor; Kasım 2026 tarihli bir pide rehberinde ve Ekim 2026'da yayımlanan bir Samsun gezi videosunda yer aldı.",
+      "sources": [
+        "yemek.com",
+        "YouTube: Atakan & Cemile",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "55-menemenci-bilal-usta",
+      "name": "Menemenci Bilal Usta",
+      "district": "Atakum",
+      "address": "Denizevleri Mahallesi, Alaçam Caddesi No:42",
+      "lat": null,
+      "lon": null,
+      "foods": [
+        "55-cakalli-menemeni"
+      ],
+      "why": "Kent içinde, Atakum'da Çakallı usulü menemen yapan lokanta; sade menemenin yanında kasap sucuklu ve dana kavurmalı türleri ile kuymak sunuyor. Kasım 2026 tarihli bir rehberde ve Ekim 2026 tarihli bir gezi videosunda yer aldı.",
+      "sources": [
+        "yemek.com",
+        "YouTube: Atakan & Cemile"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "55-meshur-menemenci-dayi",
+      "name": "Meşhur Menemenci Dayı",
+      "district": "Kavak",
+      "address": "Samsun-Ankara Karayolu 26. km, Mahmutlu sapağı",
+      "lat": 41.18121,
+      "lon": 36.1124,
+      "foods": [
+        "55-cakalli-menemeni"
+      ],
+      "why": "Çakallı yöresindeki menemencilerin en eskilerinden ve en bilinenlerinden sayılan yol üstü lokanta; menemeni bakır tavada sade ya da sucuklu, kavurmalı, pastırmalı olarak sunuyor, kuymak ve pişi de var.",
+      "sources": [
+        "Haber Gazetesi",
+        "yemek.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ]
+}

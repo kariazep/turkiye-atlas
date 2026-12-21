@@ -1,0 +1,392 @@
+{
+  "schemaVersion": 1,
+  "province": 62,
+  "updatedOn": "2026-12-14",
+  "places": [
+    {
+      "id": "62-munzur-vadisi-milli-parki",
+      "name": "Munzur Vadisi Milli Parkı",
+      "district": "Merkez / Ovacık",
+      "kind": "doga",
+      "lat": 39.30509,
+      "lon": 39.40529,
+      "why": "1971'de milli park ilan edilen alan, Tunceli ile Ovacık arasında Munzur Dağları'nın güney yamaçlarına yayılır; kanyonları, şelaleleri, buzul gölleri ve zengin bitki örtüsüyle yürüyüş ve kamp için gidilir.",
+      "sources": [
+        "Kültür ve Turizm Bakanlığı",
+        "Wikipedia (en)",
+        "CNN Türk",
+        "bizevdeyokuz",
+        "yolcu360 blog",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "62-munzur-gozeleri",
+      "name": "Munzur Gözeleri",
+      "district": "Ovacık",
+      "kind": "doga",
+      "lat": 39.33083,
+      "lon": 39.0625,
+      "why": "Munzur Çayı'nın doğduğu, dağ eteğinden çıkan çok sayıda soğuk su kaynağıdır. Yöre halkının kutsal saydığı bir ziyaret yeri ve birinci derece doğal sit alanıdır; yazın valilik kararıyla piknik, kamp ve suya girme kısıtlanabiliyor.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "NTV",
+        "bizevdeyokuz",
+        "CNN Türk",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "62-karagol",
+      "name": "Karagöl",
+      "district": "Ovacık",
+      "kind": "gol",
+      "lat": 39.42432,
+      "lon": 39.11236,
+      "why": "Munzur Dağları'nda yaklaşık 2.500 metrede, ilin en büyük buzul göllerinden biridir; Köseler köyünden başlayan yaklaşık üç saatlik zorlu bir yürüyüşle, genellikle yaz aylarında ulaşılır.",
+      "sources": [
+        "Wikipedia (en)",
+        "İstiklal",
+        "bizevdeyokuz",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "62-pulumur-vadisi",
+      "name": "Pülümür Vadisi",
+      "district": "Merkez / Pülümür",
+      "kind": "doga",
+      "lat": 39.19028,
+      "lon": 39.69278,
+      "why": "Pülümür Çayı boyunca yüksek ve sarp dağların arasından uzanan vadi; şelaleleri, kayalıkları ve bahar çiçekleriyle günübirlik gezi ve yürüyüş için tercih edilir, yazın dere kenarında yüzme yerleri kurulur.",
+      "sources": [
+        "CNN Türk",
+        "bizevdeyokuz",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "62-hatun-koprusu",
+      "name": "Hatun Köprüsü",
+      "district": "Pülümür",
+      "kind": "kopru",
+      "lat": 39.47119,
+      "lon": 39.90769,
+      "why": "Pülümür Çayı üzerindeki tarihî köprü, Pülümür Vadisi boyunca yapılan gezide bir durak olarak anılır.",
+      "sources": [
+        "goturkiye.com",
+        "CNN Türk",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "62-duzgun-baba",
+      "name": "Düzgün Baba Ziyaret Yeri",
+      "district": "Nazımiye",
+      "kind": "diger",
+      "lat": 39.1243,
+      "lon": 39.79116,
+      "why": "Nazımiye'deki Düzgün Baba Dağı'nda bulunan bu ziyaret yeri, Alevi inancında önemli bir yer tutar ve her yıl binlerce kişi tarafından ziyaret edilir.",
+      "sources": [
+        "DHA",
+        "Kültür Envanteri",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "62-tunceli-muzesi",
+      "name": "Tunceli Müzesi",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 39.10442,
+      "lon": 39.54749,
+      "why": "1930'larda kışla olarak yapılan ve onarılan binada 2020 sonunda açılan müze; arkeoloji, sikke, etnografya ve inanç bölümlerinde yörenin geçmişini ve kültürünü tanıtır.",
+      "sources": [
+        "Kültür ve Turizm Bakanlığı (Türkiye Müzeleri)",
+        "Sözcü",
+        "Küre Ansiklopedi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "62-pertek-kalesi",
+      "name": "Pertek Kalesi",
+      "district": "Pertek",
+      "kind": "kale",
+      "lat": 38.84376,
+      "lon": 39.2717,
+      "why": "Keban Baraj Gölü'nün yükselmesiyle bir adada kalan kaleye, belirli günlerde Pertek iskelesinden kalkan teknelerle yaklaşık 5 km'lik bir yolculukla gidilir.",
+      "sources": [
+        "Wikipedia (en)",
+        "NTV",
+        "goturkiye.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "62-sungur-bey-camii",
+      "name": "Sungur Bey Camii",
+      "district": "Pertek",
+      "kind": "cami",
+      "lat": 38.8673,
+      "lon": 39.32026,
+      "why": "Kitabesine göre 1573'te yapılan, kare planlı ve tek kubbeli Osmanlı camisi; Keban Barajı suları altında kalmaması için 1970'lerde taşları sökülerek ilçe merkezinde yeniden kuruldu.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Haber7",
+        "Wikipedia (en)",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "62-celebi-aga-camii",
+      "name": "Çelebi Ağa Camii",
+      "district": "Pertek",
+      "kind": "cami",
+      "lat": 38.86752,
+      "lon": 39.32551,
+      "why": "Kitabesine göre 1569'da tamamlanan, üç kubbeli son cemaat yeri ve avludaki şadırvanıyla bilinen cami; Keban Barajı yapılırken taşları numaralanıp bugünkü yerine taşındı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Haber7",
+        "goturkiye.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "62-yelmaniye-camii",
+      "name": "Yelmaniye Camii",
+      "district": "Çemişgezek",
+      "kind": "cami",
+      "lat": 39.0626,
+      "lon": 38.91358,
+      "why": "1400'lerin başında Timurlu döneminde medrese olarak yapılan, kesme taştan tek kubbeli yapı; girişin iki yanındaki dönebilen sütunlarıyla bilinir ve bugün cami olarak kullanılır.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "NTV",
+        "goturkiye.com",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "62-tahar-koprusu",
+      "name": "Tahar Köprüsü",
+      "district": "Çemişgezek",
+      "kind": "kopru",
+      "lat": 39.0472,
+      "lon": 38.91326,
+      "why": "Kitabesine göre 1807'de Yusuf Ziya Paşa'nın yaptırdığı, Tahar Çayı üzerindeki tek ve sivri kemerli taş köprü; ilçe merkezine yaklaşık 3 km uzaklıktadır.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Hürriyet",
+        "yolcu360 blog",
+        "goturkiye.com",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "62-ferruh-sad-bey-turbesi",
+      "name": "Ferruh Şad Bey Türbesi",
+      "district": "Çemişgezek",
+      "kind": "turbe",
+      "lat": 39.02914,
+      "lon": 39.0516,
+      "why": "Ulukale köyündeki iki katlı türbe; kitabesi 1550-1551 tarihini verir, alt katı mezar odası, üst katı mescit olarak düzenlenmiştir.",
+      "sources": [
+        "yolcu360 blog",
+        "Yeni Bakış",
+        "goturkiye.com",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "62-mazgirt-kalesi",
+      "name": "Mazgirt Kalesi",
+      "district": "Mazgirt",
+      "kind": "kale",
+      "lat": 39.023,
+      "lon": 39.60082,
+      "why": "İlçe merkezine hâkim kayalık üzerindeki kalenin duvarları yer yer ayaktadır; kayaya oyulmuş, işlevi bilinmeyen yuvarlak bir çukur da görülebilir.",
+      "sources": [
+        "Wikipedia (en)",
+        "yolcu360 blog",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "62-elti-hatun-camii",
+      "name": "Elti Hatun Camii ve Türbesi",
+      "district": "Mazgirt",
+      "kind": "cami",
+      "lat": 39.02169,
+      "lon": 39.60419,
+      "why": "Kitabesine göre 1252'de Elti Hatun'un yaptırdığı, koyu renkli taştan cami; yanındaki sekizgen kümbetin daha sonraki bir döneme ait olduğu düşünülür.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Wikipedia (en)",
+        "Yeni Bakış",
+        "goturkiye.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "foods": [
+    {
+      "id": "62-tunceli-sarimsagi",
+      "name": "Tunceli Sarımsağı",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Tunceli'ye özgü Allium tuncelianum türünden, tek dişli sarımsak. Dağlarda kayalık yerlerde doğal olarak yetişir; koruma amacıyla Ovacık'ta tarlada üretimi de başlatıldı.",
+      "sources": [
+        "Türk Patent tescil belgesi",
+        "Hafıza dergisi (Çam, 2024)",
+        "Küre Ansiklopedi",
+        "TRT Haber",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "62-munzur-bali",
+      "name": "Munzur Balı",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Munzur Vadisi'nde Anadolu arısının yüksek rakımdaki çiçeklerden ürettiği bal; petek ve süzme olarak satılır.",
+      "sources": [
+        "Türk Patent tescil belgesi",
+        "NTV"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "62-tunceli-sorbik-corbasi",
+      "name": "Tunceli Şorbik Çorbası",
+      "category": "corba",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Dana eti, nohut ve tereyağıyla pişirilip süt ya da ayranla tamamlanan çorba; yörede geleneksel olarak düğünlerde yapılır.",
+      "sources": [
+        "Türk Patent tescil belgesi",
+        "Hafıza dergisi (Çam, 2024)"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "62-cemisgezek-ulukale-dutu",
+      "name": "Çemişgezek Ulukale Dutu",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Çemişgezek'in Ulukale ve Bozağaç köylerinde yetişen çekirdeksiz, küçük taneli ve çok şekerli beyaz dut. Çoğunlukla güneşte kurutulup çerez olarak satılır; pekmez ve pestili de yapılır.",
+      "sources": [
+        "Türk Patent tescil belgesi",
+        "Hafıza dergisi (Çam, 2024)",
+        "DHA",
+        "Cumhuriyet"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "62-pulumur-yer-alti-kaynak-tuzu",
+      "name": "Tunceli Pülümür Yer Altı Kaynak Tuzu",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Pülümür'ün Göneli, Hiver ve Balpayam köylerinde yer altından çıkan tuzlu kaynak suyunun buharlaştırılmasıyla elde edilen, kokusuz ve küp biçimli kristallerden oluşan tuz.",
+      "sources": [
+        "Türk Patent tescil belgesi",
+        "Gazete Vatan",
+        "DHA"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "62-kofik-dolma",
+      "name": "Kofik Dolma",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Kurutulmuş biber ve patlıcanın pirinç ve soğanla doldurulup pişirilmesiyle yapılan dolma.",
+      "sources": [
+        "Fırat Kalkınma Ajansı (Tunceli Mutfağı)",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "62-halbur-hurmasi",
+      "name": "Halbur (Kalbur) Hurması",
+      "category": "tatli",
+      "registered": false,
+      "registrationType": null,
+      "description": "Un, yumurta, yoğurt ve sıvı yağla yoğrulan hamurdan kızartılıp şerbete batırılan tatlı.",
+      "sources": [
+        "Fırat Kalkınma Ajansı (Tunceli Mutfağı)",
+        "Milli Gazete",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "62-gulik",
+      "name": "Gulik",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Ovacık'ta baharda toplanan, ıspanağa benzeyen yabani bir bitkinin haşlanıp yumurta ve tereyağıyla kavrulmasıyla yapılan yemek; nisan ve mayıs aylarında yenir.",
+      "sources": [
+        "Fırat Kalkınma Ajansı (Tunceli Mutfağı)",
+        "Milli Gazete",
+        "bizevdeyokuz"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "62-patila",
+      "name": "Patila",
+      "category": "ekmek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Kavurma ve soğanla doldurulup sacda pişirilen, gözlemeye benzer hamur işi.",
+      "sources": [
+        "Fırat Kalkınma Ajansı (Tunceli Mutfağı)",
+        "CNN Türk",
+        "yolcu360 blog",
+        "bizevdeyokuz"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "62-dut-pestili",
+      "name": "Dut Pestili",
+      "category": "tatli",
+      "registered": false,
+      "registrationType": null,
+      "description": "Yörede yetişen duttan yapılan pestil; Çemişgezek'te dut pekmeziyle birlikte üretilir ve hediyelik olarak alınır.",
+      "sources": [
+        "goturkiye.com",
+        "bizevdeyokuz",
+        "Cumhuriyet"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "venues": []
+}

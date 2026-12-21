@@ -1,0 +1,205 @@
+import { describe, expect, it } from 'vitest';
+import { formatRoute, parentRoute, parseRoute, RECORD_TYPES, SECTIONS, type Route } from './route';
+
+const NEARBY: Route = { name: 'nearby' };
+const PROVINCES: Route = { name: 'provinces' };
+
+describe('parseRoute / formatRoute', () => {
+  it('her rota türünde gidiş-dönüş güvenlidir', () => {
+    const routes: Route[] = [
+      NEARBY,
+      PROVINCES,
+      { name: 'map' },
+      { name: 'journal' },
+      { name: 'search' },
+      { name: 'settings' },
+      { name: 'sources' },
+    ];
+    for (const plate of [1, 9, 23, 81]) {
+      for (const section of SECTIONS) {
+        routes.push({ name: 'province', plate, section });
+      }
+      for (const type of RECORD_TYPES) {
+        routes.push({ name: 'record', plate, type, id: '23-harput-kalesi' });
+      }
+    }
+    for (const route of routes) {
+      expect(parseRoute(formatRoute(route))).toEqual(route);
+    }
+  });
+
+  it('adres biçimleri beklendiği gibidir', () => {
+    expect(formatRoute(NEARBY)).toBe('#/');
+    expect(formatRoute(PROVINCES)).toBe('#/iller');
+    expect(formatRoute({ name: 'province', plate: 23, section: 'gezilecek' })).toBe('#/il/23');
+    expect(formatRoute({ name: 'province', plate: 23, section: 'mekanlar' })).toBe('#/il/23/mekanlar');
+    expect(formatRoute({ name: 'record', plate: 23, type: 'lezzet', id: '23-palu-tava' })).toBe(
+      '#/il/23/lezzet/23-palu-tava',
+    );
+  });
+
+  it('bölüm verilmezse Gezilecek açılır', () => {
+    expect(parseRoute('#/il/23')).toEqual({ name: 'province', plate: 23, section: 'gezilecek' });
+    expect(parseRoute('#/il/23/gezilecek')).toEqual({ name: 'province', plate: 23, section: 'gezilecek' });
+    expect(parseRoute('#/il/23/lezzetler')).toEqual({ name: 'province', plate: 23, section: 'lezzetler' });
+  });
+
+  it('ana ekran Yakınımda, iller listesi #/iller', () => {
+    expect(parseRoute('#/')).toEqual(NEARBY);
+    expect(parseRoute('')).toEqual(NEARBY);
+    expect(parseRoute('#/iller')).toEqual(PROVINCES);
+    expect(parseRoute('/iller')).toEqual(PROVINCES);
+    for (const hash of ['#/iller/', '#/iller/23', '#/Iller', '#iller']) {
+      expect(parseRoute(hash), hash).toEqual(NEARBY);
+    }
+  });
+
+  it('boş ve bozuk adresler ana ekrana (Yakınımda) düşer', () => {
+    const bad = [
+      '',
+      '#',
+      '#/',
+      '/',
+      'il/23',
+      '#il/23',
+      '#/il',
+      '#/il/',
+      '#/il/abc',
+      '#/il/23/',
+      '#/il/23/bilinmeyen',
+      '#/il/23/yer',
+      '#/il/23/yer/',
+      '#/il/23/sehir/23-x',
+      '#/il/23/yer/a/b',
+      '#/sehir/23',
+      '#/il/23/yer/%E0%A4%A',
+      '#/il/2.5',
+      '#/il/-1',
+      '#/il/ 23',
+    ];
+    for (const hash of bad) {
+      expect(parseRoute(hash), hash).toEqual(NEARBY);
+    }
+    expect(parseRoute('#/')).toEqual(NEARBY);
+  });
+
+  it('plaka 1..81 dışında ya da baştaki sıfırla yazılmışsa reddedilir', () => {
+    expect(parseRoute('#/il/0')).toEqual(NEARBY);
+    expect(parseRoute('#/il/82')).toEqual(NEARBY);
+    expect(parseRoute('#/il/100')).toEqual(NEARBY);
+    expect(parseRoute('#/il/023')).toEqual(NEARBY);
+    expect(parseRoute('#/il/01')).toEqual(NEARBY);
+    expect(parseRoute('#/il/1')).toEqual({ name: 'province', plate: 1, section: 'gezilecek' });
+    expect(parseRoute('#/il/81')).toEqual({ name: 'province', plate: 81, section: 'gezilecek' });
+  });
+
+  it('kimlikler kodlanır ve çözülür', () => {
+    const route: Route = { name: 'record', plate: 23, type: 'mekan', id: "Amca'nın Yeri/ş ğ?#&" };
+    const hash = formatRoute(route);
+    expect(hash).toBe(`#/il/23/mekan/${encodeURIComponent("Amca'nın Yeri/ş ğ?#&")}`);
+    expect(hash.split('/')).toHaveLength(5);
+    expect(parseRoute(hash)).toEqual(route);
+    expect(parseRoute('#/il/23/yer/%C5%9Fehir')).toEqual({ name: 'record', plate: 23, type: 'yer', id: 'şehir' });
+  });
+});
+
+describe('Defterim rotası', () => {
+  it('#/defterim ayrıştırılır ve yazılır', () => {
+    expect(parseRoute('#/defterim')).toEqual({ name: 'journal' });
+    expect(parseRoute('/defterim')).toEqual({ name: 'journal' });
+    expect(formatRoute({ name: 'journal' })).toBe('#/defterim');
+  });
+
+  it('bozuk Defterim adresleri ana ekrana düşer', () => {
+    for (const hash of ['#/defterim/', '#/defterim/x', '#/Defterim', '#defterim']) {
+      expect(parseRoute(hash), hash).toEqual(NEARBY);
+    }
+  });
+
+  it('Defterim üst düzey ekrandır; mantıksal üstü ana ekrandır (Yakınımda)', () => {
+    expect(parentRoute({ name: 'journal' })).toEqual(NEARBY);
+  });
+});
+
+describe('parentRoute', () => {
+  it('kayıt kendi bölümüne, il iller listesine, üst düzey ekranlar Yakınımda\'ya döner', () => {
+    expect(parentRoute({ name: 'record', plate: 23, type: 'yer', id: 'x' })).toEqual({
+      name: 'province',
+      plate: 23,
+      section: 'gezilecek',
+    });
+    expect(parentRoute({ name: 'record', plate: 23, type: 'lezzet', id: 'x' })).toEqual({
+      name: 'province',
+      plate: 23,
+      section: 'lezzetler',
+    });
+    expect(parentRoute({ name: 'record', plate: 23, type: 'mekan', id: 'x' })).toEqual({
+      name: 'province',
+      plate: 23,
+      section: 'mekanlar',
+    });
+    expect(parentRoute({ name: 'province', plate: 23, section: 'mekanlar' })).toEqual(PROVINCES);
+    expect(parentRoute(PROVINCES)).toEqual(NEARBY);
+    expect(parentRoute(NEARBY)).toEqual(NEARBY);
+  });
+});
+
+describe('Harita rotası', () => {
+  it('#/harita ayrıştırılır ve yazılır; gidiş-dönüş güvenlidir', () => {
+    expect(parseRoute('#/harita')).toEqual({ name: 'map' });
+    expect(parseRoute('/harita')).toEqual({ name: 'map' });
+    expect(formatRoute({ name: 'map' })).toBe('#/harita');
+    expect(parseRoute(formatRoute({ name: 'map' }))).toEqual({ name: 'map' });
+  });
+
+  it('bozuk Harita adresleri ana ekrana düşer', () => {
+    for (const hash of ['#/harita/', '#/harita/23', '#/Harita', '#harita', '#/harita?x']) {
+      expect(parseRoute(hash), hash).toEqual(NEARBY);
+    }
+  });
+
+  it('Harita üst düzey ekrandır; mantıksal üstü ana ekrandır (Yakınımda)', () => {
+    expect(parentRoute({ name: 'map' })).toEqual(NEARBY);
+  });
+});
+
+describe('Arama rotası', () => {
+  it('#/ara ayrıştırılır ve yazılır; gidiş-dönüş güvenlidir', () => {
+    expect(parseRoute('#/ara')).toEqual({ name: 'search' });
+    expect(parseRoute('/ara')).toEqual({ name: 'search' });
+    expect(formatRoute({ name: 'search' })).toBe('#/ara');
+    expect(parseRoute(formatRoute({ name: 'search' }))).toEqual({ name: 'search' });
+  });
+
+  it('bozuk Arama adresleri ana ekrana düşer; arama metni adrese yazılmaz', () => {
+    for (const hash of ['#/ara/', '#/ara/kofte', '#/Ara', '#ara', '#/ara?q=kofte', '#/arama']) {
+      expect(parseRoute(hash), hash).toEqual(NEARBY);
+    }
+  });
+
+  it('Arama üst düzey ekran gibi davranır; mantıksal üstü ana ekrandır (Yakınımda)', () => {
+    expect(parentRoute({ name: 'search' })).toEqual(NEARBY);
+  });
+});
+
+describe('Ayarlar ve Kaynaklar rotaları', () => {
+  it('#/ayarlar ve #/kaynaklar ayrıştırılır ve yazılır; gidiş-dönüş güvenlidir', () => {
+    expect(parseRoute('#/ayarlar')).toEqual({ name: 'settings' });
+    expect(parseRoute('/ayarlar')).toEqual({ name: 'settings' });
+    expect(formatRoute({ name: 'settings' })).toBe('#/ayarlar');
+    expect(parseRoute('#/kaynaklar')).toEqual({ name: 'sources' });
+    expect(parseRoute('/kaynaklar')).toEqual({ name: 'sources' });
+    expect(formatRoute({ name: 'sources' })).toBe('#/kaynaklar');
+  });
+
+  it('bozuk adresler ana ekrana düşer', () => {
+    for (const hash of ['#/ayarlar/', '#/ayarlar/x', '#/Ayarlar', '#ayarlar', '#/kaynaklar/', '#/Kaynaklar', '#kaynaklar']) {
+      expect(parseRoute(hash), hash).toEqual(NEARBY);
+    }
+  });
+
+  it('Ayarlar üst düzey ekran gibi Yakınımda\'ya, Kaynaklar Ayarlar\'a döner', () => {
+    expect(parentRoute({ name: 'settings' })).toEqual(NEARBY);
+    expect(parentRoute({ name: 'sources' })).toEqual({ name: 'settings' });
+  });
+});

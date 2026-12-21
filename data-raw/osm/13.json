@@ -1,0 +1,2367 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "fetchedOn": "2026-12-14",
+  "iso": "TR-13",
+  "tagQuery": "ok",
+  "nameQuery": "skipped",
+  "servers": {
+    "tag": "overpass-api.de",
+    "name": null
+  },
+  "count": 205,
+  "elements": [
+    {
+      "osm": "node/3804573982",
+      "name": "Adana Ocakbaşı",
+      "lat": 38.4429791,
+      "lon": 42.1422712,
+      "tags": {
+        "name": "Adana Ocakbaşı",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/7908818333",
+      "name": "Adıyaman Kardeşler Çiğköfte",
+      "lat": 38.4902366,
+      "lon": 42.2901868,
+      "tags": {
+        "name": "Adıyaman Kardeşler Çiğköfte",
+        "amenity": "fast_food"
+      }
+    },
+    {
+      "osm": "way/1539836821",
+      "name": "Adilcevaz Apart Otel",
+      "lat": 38.8015168,
+      "lon": 42.7380719,
+      "tags": {
+        "name": "Adilcevaz Apart Otel",
+        "tourism": "hotel",
+        "building": "hotel",
+        "addr:district": "Adilcevaz",
+        "addr:city": "Bitlis"
+      }
+    },
+    {
+      "osm": "way/1540850603",
+      "name": "Adilcevaz Kalesi",
+      "lat": 38.8013651,
+      "lon": 42.728854,
+      "tags": {
+        "name": "Adilcevaz Kalesi",
+        "name:en": "Adilcevaz castle",
+        "historic": "castle"
+      }
+    },
+    {
+      "osm": "way/1536820683",
+      "name": "Adilcevaz Öğretmenevi",
+      "lat": 38.7995957,
+      "lon": 42.7319648,
+      "tags": {
+        "name": "Adilcevaz Öğretmenevi",
+        "tourism": "hotel",
+        "building": "hotel",
+        "addr:street": "Cumhuriyet Caddesi",
+        "addr:district": "Adilcevaz",
+        "addr:city": "Bitlis"
+      }
+    },
+    {
+      "osm": "way/1368445709",
+      "name": "Adilcevaz Ulu Cami",
+      "lat": 38.7999156,
+      "lon": 42.7301802,
+      "tags": {
+        "name": "Adilcevaz Ulu Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "wikidata": "Q61072527",
+        "wikipedia": "tr:Adilcevaz Ulu Camii"
+      }
+    },
+    {
+      "osm": "way/842174911",
+      "name": "Ahlat Kalesi",
+      "lat": 38.7409005,
+      "lon": 42.4739579,
+      "tags": {
+        "name": "Ahlat Kalesi",
+        "name:en": "Ahlat Castle",
+        "tourism": "attraction",
+        "historic": "castle",
+        "wikidata": "Q19610408",
+        "wikipedia": "tr:Ahlat Kalesi"
+      }
+    },
+    {
+      "osm": "way/842174912",
+      "name": "Ahlat Kalesi",
+      "lat": 38.7417365,
+      "lon": 42.4747888,
+      "tags": {
+        "name": "Ahlat Kalesi",
+        "name:en": "Ahlat Castle",
+        "tourism": "attraction",
+        "historic": "castle",
+        "wikidata": "Q19610408",
+        "wikipedia": "tr:Ahlat Kalesi"
+      }
+    },
+    {
+      "osm": "way/1240085599",
+      "name": "Ahlat Konukevleri",
+      "lat": 38.7449941,
+      "lon": 42.4781697,
+      "tags": {
+        "name": "Ahlat Konukevleri",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "osm": "way/719294260",
+      "name": "Ahlat Müzesi",
+      "lat": 38.7389862,
+      "lon": 42.4544985,
+      "tags": {
+        "name": "Ahlat Müzesi",
+        "tourism": "museum",
+        "building": "museum",
+        "wikidata": "Q131681329",
+        "wikipedia": "tr:Ahlat Müzesi"
+      }
+    },
+    {
+      "osm": "way/1197280905",
+      "name": "Ahlat Selçuklu Öğretmenevi",
+      "lat": 38.752509,
+      "lon": 42.4996922,
+      "tags": {
+        "name": "Ahlat Selçuklu Öğretmenevi",
+        "tourism": "hotel",
+        "building": "yes",
+        "addr:district": "Ahlat",
+        "addr:city": "Bitlis"
+      }
+    },
+    {
+      "osm": "way/521095356",
+      "name": "Ahlat Ulu Camii",
+      "lat": 38.7444519,
+      "lon": 42.4604182,
+      "tags": {
+        "name": "Ahlat Ulu Camii",
+        "historic": "ruins",
+        "wikidata": "Q61072530",
+        "wikipedia": "tr:Ahlat Ulu Camii"
+      }
+    },
+    {
+      "osm": "node/6166749186",
+      "name": "Akpınar Dinlenme Tesisleri",
+      "lat": 38.2946168,
+      "lon": 41.9953654,
+      "tags": {
+        "name": "Akpınar Dinlenme Tesisleri",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/402399482",
+      "name": "Alacaatlı Camii",
+      "lat": 38.8062665,
+      "lon": 42.7452978,
+      "tags": {
+        "name": "Alacaatlı Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/1372797886",
+      "name": "Alemdar Camii",
+      "lat": 38.3986964,
+      "lon": 42.1056446,
+      "tags": {
+        "name": "Alemdar Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Bitlis",
+        "wikidata": "Q127633005"
+      }
+    },
+    {
+      "osm": "way/15429110",
+      "name": "Arin Gölü",
+      "lat": 38.8110489,
+      "lon": 42.9859529,
+      "tags": {
+        "name": "Arin Gölü",
+        "name:en": "Lake Arin",
+        "alt_name": "Sodalı Göl;Aren Lake",
+        "natural": "water",
+        "wikidata": "Q20470564",
+        "wikipedia": "tr:Arin Gölü"
+      }
+    },
+    {
+      "osm": "node/7908818358",
+      "name": "Artukbey Kahve",
+      "lat": 38.4924065,
+      "lon": 42.2886048,
+      "tags": {
+        "name": "Artukbey Kahve",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "way/15433744",
+      "name": "Aygır Gölü",
+      "lat": 38.8370418,
+      "lon": 42.8226157,
+      "tags": {
+        "name": "Aygır Gölü",
+        "name:en": "Lake Aygır",
+        "alt_name": "Aygırgölü",
+        "natural": "water",
+        "water": "lake",
+        "wikidata": "Q25479388",
+        "wikipedia": "tr:Aygır Gölü (Bitlis)"
+      }
+    },
+    {
+      "osm": "node/12860312124",
+      "name": "Aygır Gölü Alabalık Tesisi",
+      "lat": 38.8422281,
+      "lon": 42.8287439,
+      "tags": {
+        "name": "Aygır Gölü Alabalık Tesisi",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/12860324516",
+      "name": "Aygır Gölü Kamp Alanı",
+      "lat": 38.8419507,
+      "lon": 42.8284997,
+      "tags": {
+        "name": "Aygır Gölü Kamp Alanı",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "osm": "way/1285802142",
+      "name": "Aynelbarit Camii",
+      "lat": 38.4033108,
+      "lon": 42.1093783,
+      "tags": {
+        "name": "Aynelbarit Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "yes",
+        "wikidata": "Q127634767"
+      }
+    },
+    {
+      "osm": "way/377098888",
+      "name": "Bahçelievler Cami",
+      "lat": 38.5143823,
+      "lon": 42.2858434,
+      "tags": {
+        "name": "Bahçelievler Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Tatvan/Bitlis"
+      }
+    },
+    {
+      "osm": "way/1541214398",
+      "name": "Baraj Cami Taziye E",
+      "lat": 38.8186068,
+      "lon": 42.7287289,
+      "tags": {
+        "name": "Baraj Cami Taziye E",
+        "amenity": "place_of_worship",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/1173050816",
+      "name": "Baraj Camii",
+      "lat": 38.8184698,
+      "lon": 42.7286272,
+      "tags": {
+        "name": "Baraj Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "relation/2436305",
+      "name": "Batmış Gölü",
+      "lat": 38.8922057,
+      "lon": 42.6521771,
+      "tags": {
+        "name": "Batmış Gölü",
+        "name:tr": "Batmış Gölü",
+        "name:en": "Lake Batmış",
+        "natural": "water",
+        "water": "lake",
+        "wikidata": "Q97217841",
+        "wikipedia": "tr:Batmış Gölü"
+      }
+    },
+    {
+      "osm": "way/563544089",
+      "name": "Bediüzzaman Ulu Camii",
+      "lat": 38.2248381,
+      "lon": 42.42801,
+      "tags": {
+        "name": "Bediüzzaman Ulu Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Hizan",
+        "addr:city": "Bitlis"
+      }
+    },
+    {
+      "osm": "node/7626731601",
+      "name": "Best Börek Salonu",
+      "lat": 38.4013912,
+      "lon": 42.1093337,
+      "tags": {
+        "name": "Best Börek Salonu",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/7909113909",
+      "name": "Best Kıraathanesi",
+      "lat": 38.4984109,
+      "lon": 42.2841793,
+      "tags": {
+        "name": "Best Kıraathanesi",
+        "amenity": "cafe",
+        "cuisine": "coffee_shop"
+      }
+    },
+    {
+      "osm": "node/7908818344",
+      "name": "Best Lokantası",
+      "lat": 38.4916165,
+      "lon": 42.2892096,
+      "tags": {
+        "name": "Best Lokantası",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/363686456",
+      "name": "Beşminare Cami",
+      "lat": 38.4466283,
+      "lon": 42.142731,
+      "tags": {
+        "name": "Beşminare Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Bitlis"
+      }
+    },
+    {
+      "osm": "node/14369457901",
+      "name": "Beyaz Köşk Hotel & Cafe",
+      "lat": 38.4922927,
+      "lon": 42.2927496,
+      "tags": {
+        "name": "Beyaz Köşk Hotel & Cafe",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "node/14372002901",
+      "name": "Beyaz Köşk Hotel & Cafe",
+      "lat": 38.4954214,
+      "lon": 42.2908841,
+      "tags": {
+        "name": "Beyaz Köşk Hotel & Cafe",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "node/14024834568",
+      "name": "Bi Mola",
+      "lat": 38.8012917,
+      "lon": 42.7387023,
+      "tags": {
+        "name": "Bi Mola",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "way/1353138675",
+      "name": "Bitlis Adilcevaz Süphandağı Yaban Hayatı Geliştirme Sahası",
+      "lat": 38.909087,
+      "lon": 42.8036656,
+      "tags": {
+        "name": "Bitlis Adilcevaz Süphandağı Yaban Hayatı Geliştirme Sahası",
+        "leisure": "nature_reserve"
+      }
+    },
+    {
+      "osm": "way/1228661581",
+      "name": "Bitlis Büryan Salonu",
+      "lat": 38.4012994,
+      "lon": 42.1084318,
+      "tags": {
+        "name": "Bitlis Büryan Salonu",
+        "amenity": "restaurant",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/692546947",
+      "name": "Bitlis Eren Üniversitesi Yahya Eren Konukevi",
+      "lat": 38.4773899,
+      "lon": 42.1617654,
+      "tags": {
+        "name": "Bitlis Eren Üniversitesi Yahya Eren Konukevi",
+        "tourism": "guest_house",
+        "building": "yes",
+        "addr:city": "Bitlis"
+      }
+    },
+    {
+      "osm": "way/1058263325",
+      "name": "Bitlis Etnografya Müzesi",
+      "lat": 38.4088426,
+      "lon": 42.1100323,
+      "tags": {
+        "name": "Bitlis Etnografya Müzesi",
+        "tourism": "museum",
+        "building": "yes",
+        "wikidata": "Q109518777"
+      }
+    },
+    {
+      "osm": "node/1832217916",
+      "name": "Bitlis Kalesi",
+      "lat": 38.4015081,
+      "lon": 42.107683,
+      "tags": {
+        "name": "Bitlis Kalesi",
+        "name:en": "Bitlis Castle",
+        "tourism": "attraction"
+      }
+    },
+    {
+      "osm": "way/344737956",
+      "name": "Bitlis Kalesi",
+      "lat": 38.4016897,
+      "lon": 42.1075123,
+      "tags": {
+        "name": "Bitlis Kalesi",
+        "historic": "castle",
+        "building": "yes",
+        "wikidata": "Q6052467",
+        "wikipedia": "tr:Bitlis Kalesi"
+      }
+    },
+    {
+      "osm": "way/1475531454",
+      "name": "Bitlis Kayak Merkezi",
+      "lat": 38.4048696,
+      "lon": 42.0969348,
+      "tags": {
+        "name": "Bitlis Kayak Merkezi",
+        "landuse": "winter_sports"
+      }
+    },
+    {
+      "osm": "way/377096171",
+      "name": "Bitlis Öğretmenevi",
+      "lat": 38.4489714,
+      "lon": 42.141628,
+      "tags": {
+        "name": "Bitlis Öğretmenevi",
+        "tourism": "hotel",
+        "building": "yes",
+        "addr:district": "Merkez",
+        "addr:city": "Bitlis"
+      }
+    },
+    {
+      "osm": "node/7794359249",
+      "name": "Bitlis Polis evi",
+      "lat": 38.4721369,
+      "lon": 42.1577111,
+      "tags": {
+        "name": "Bitlis Polis evi",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "osm": "way/300619545",
+      "name": "Bitlis Şerefiye Camii",
+      "lat": 38.3995325,
+      "lon": 42.1071987,
+      "tags": {
+        "name": "Bitlis Şerefiye Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Bitlis",
+        "wikidata": "Q127634905"
+      }
+    },
+    {
+      "osm": "way/364610435",
+      "name": "Bitlis Ulu Camii",
+      "lat": 38.4009563,
+      "lon": 42.1091227,
+      "tags": {
+        "name": "Bitlis Ulu Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Bitlis",
+        "wikidata": "Q61072524",
+        "wikipedia": "tr:Bitlis Ulu Camii"
+      }
+    },
+    {
+      "osm": "node/7909083080",
+      "name": "Bolulu Hasan Usta Süt Tatlıları",
+      "lat": 38.494782,
+      "lon": 42.2868892,
+      "tags": {
+        "name": "Bolulu Hasan Usta Süt Tatlıları",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "node/10976563580",
+      "name": "Bur King Pizza",
+      "lat": 38.4961546,
+      "lon": 42.2863695,
+      "tags": {
+        "name": "Bur King Pizza",
+        "amenity": "fast_food"
+      }
+    },
+    {
+      "osm": "node/10976563579",
+      "name": "Burger King",
+      "lat": 38.4960765,
+      "lon": 42.2861446,
+      "tags": {
+        "name": "Burger King",
+        "amenity": "fast_food",
+        "cuisine": "burger"
+      }
+    },
+    {
+      "osm": "node/4904695823",
+      "name": "Buzlu Pınar Dinlenme Tesisleri",
+      "lat": 38.2980837,
+      "lon": 42.0012325,
+      "tags": {
+        "name": "Buzlu Pınar Dinlenme Tesisleri",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/4461677600",
+      "name": "Büryan Azmi Ustanın Yeri",
+      "lat": 38.4002563,
+      "lon": 42.1074222,
+      "tags": {
+        "name": "Büryan Azmi Ustanın Yeri",
+        "name:tr": "Büryan Azmi Ustanın Yeri",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/11015694705",
+      "name": "Büryan Döner",
+      "lat": 38.501709,
+      "lon": 42.2815689,
+      "tags": {
+        "name": "Büryan Döner",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/14125028197",
+      "name": "Büryancı Şahin Usta",
+      "lat": 38.387014,
+      "lon": 42.1194206,
+      "tags": {
+        "name": "Büryancı Şahin Usta",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/304655254",
+      "name": "Büyük Cami",
+      "lat": 38.7499766,
+      "lon": 42.4749067,
+      "tags": {
+        "name": "Büyük Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Ahlat/Bitlis"
+      }
+    },
+    {
+      "osm": "way/655974421",
+      "name": "By Ciğerci Satır Kebab",
+      "lat": 38.4960373,
+      "lon": 42.2872236,
+      "tags": {
+        "name": "By Ciğerci Satır Kebab",
+        "amenity": "restaurant",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "node/7909083059",
+      "name": "Cadde Fast Food",
+      "lat": 38.4937874,
+      "lon": 42.2875224,
+      "tags": {
+        "name": "Cadde Fast Food",
+        "amenity": "fast_food"
+      }
+    },
+    {
+      "osm": "way/496180267",
+      "name": "camii",
+      "lat": 38.7482713,
+      "lon": 42.4630764,
+      "tags": {
+        "name": "camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/14129407607",
+      "name": "Campground place",
+      "lat": 38.6362066,
+      "lon": 42.240311,
+      "tags": {
+        "name": "Campground place",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "osm": "node/14129412806",
+      "name": "Campground with a nice view under trees with a stone oven",
+      "lat": 38.6320664,
+      "lon": 42.2386139,
+      "tags": {
+        "name": "Campground with a nice view under trees with a stone oven",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "osm": "node/14129419701",
+      "name": "Campground with a nice view, cleaned 2026.08",
+      "lat": 38.6326294,
+      "lon": 42.2382335,
+      "tags": {
+        "name": "Campground with a nice view, cleaned 2026.08",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "osm": "node/7908818365",
+      "name": "Canımsın Meltem Büryan Salonu",
+      "lat": 38.4926401,
+      "lon": 42.2884281,
+      "tags": {
+        "name": "Canımsın Meltem Büryan Salonu",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/1539055940",
+      "name": "Cevizlibağ Otel",
+      "lat": 38.8020581,
+      "lon": 42.7383363,
+      "tags": {
+        "name": "Cevizlibağ Otel",
+        "tourism": "hotel",
+        "building": "hotel",
+        "addr:district": "Adilcevaz",
+        "addr:city": "Bitlis"
+      }
+    },
+    {
+      "osm": "node/10976563577",
+      "name": "Ciğerci Talat Usta",
+      "lat": 38.4974994,
+      "lon": 42.2864812,
+      "tags": {
+        "name": "Ciğerci Talat Usta",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/5602334822",
+      "name": "Coffemania",
+      "lat": 38.4988916,
+      "lon": 42.2840265,
+      "tags": {
+        "name": "Coffemania",
+        "amenity": "cafe",
+        "cuisine": "burger;ice_cream;grill;cake;coffee_shop;pasta;noodles;pizza;arab;chicken;mexican;turkish;oriental;breakfast;local",
+        "addr:street": "Cumhuriyet Caddesi"
+      }
+    },
+    {
+      "osm": "node/10860320107",
+      "name": "Çay",
+      "lat": 38.6440473,
+      "lon": 42.23705,
+      "tags": {
+        "name": "Çay",
+        "name:en": "çay",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "node/14116225884",
+      "name": "Çay Bahçesi",
+      "lat": 38.4883303,
+      "lon": 42.2950229,
+      "tags": {
+        "name": "Çay Bahçesi",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "node/7909083075",
+      "name": "Çiğköfteci Ömer Usta",
+      "lat": 38.4944966,
+      "lon": 42.2870059,
+      "tags": {
+        "name": "Çiğköfteci Ömer Usta",
+        "amenity": "fast_food"
+      }
+    },
+    {
+      "osm": "node/7909083067",
+      "name": "Çiğköfteci Sait",
+      "lat": 38.494112,
+      "lon": 42.2873181,
+      "tags": {
+        "name": "Çiğköfteci Sait",
+        "amenity": "fast_food"
+      }
+    },
+    {
+      "osm": "node/5126194521",
+      "name": "Deliktaş",
+      "lat": 38.3574981,
+      "lon": 42.0528415,
+      "tags": {
+        "name": "Deliktaş",
+        "name:en": "Stalactite wall",
+        "tourism": "attraction"
+      }
+    },
+    {
+      "osm": "node/4368574050",
+      "name": "Dideban Otel",
+      "lat": 38.4039276,
+      "lon": 42.108477,
+      "tags": {
+        "name": "Dideban Otel",
+        "name:en": "Dideban Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "way/1376065846",
+      "name": "Dört Sandık Camii",
+      "lat": 38.4061714,
+      "lon": 42.1081621,
+      "tags": {
+        "name": "Dört Sandık Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "wikidata": "Q127642901"
+      }
+    },
+    {
+      "osm": "node/7909113917",
+      "name": "Efsane Kıraathanesi",
+      "lat": 38.4988739,
+      "lon": 42.2836912,
+      "tags": {
+        "name": "Efsane Kıraathanesi",
+        "amenity": "cafe",
+        "cuisine": "coffee_shop"
+      }
+    },
+    {
+      "osm": "node/7909113892",
+      "name": "Ekrem Coşkun Döner",
+      "lat": 38.4973493,
+      "lon": 42.2848309,
+      "tags": {
+        "name": "Ekrem Coşkun Döner",
+        "amenity": "fast_food"
+      }
+    },
+    {
+      "osm": "way/364633978",
+      "name": "El-Aman Hanı",
+      "lat": 38.4906521,
+      "lon": 42.1931229,
+      "tags": {
+        "name": "El-Aman Hanı",
+        "tourism": "attraction",
+        "historic": "yes",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/1358000923",
+      "name": "Emir Bayındır Kümbeti",
+      "lat": 38.7471047,
+      "lon": 42.4588617,
+      "tags": {
+        "name": "Emir Bayındır Kümbeti",
+        "historic": "tomb",
+        "building": "heritage",
+        "wikidata": "Q131844302",
+        "wikipedia": "tr:Emir Bayındır Kümbeti"
+      }
+    },
+    {
+      "osm": "way/1375775841",
+      "name": "Emir Bayındır Mescidi",
+      "lat": 38.7472107,
+      "lon": 42.4590024,
+      "tags": {
+        "name": "Emir Bayındır Mescidi",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "heritage",
+        "wikidata": "Q132134365",
+        "wikipedia": "tr:Emir Bayındır Mescidi"
+      }
+    },
+    {
+      "osm": "way/393568150",
+      "name": "Ensar Camii",
+      "lat": 38.4991463,
+      "lon": 42.2849267,
+      "tags": {
+        "name": "Ensar Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Tatvan",
+        "addr:city": "Bitlis"
+      }
+    },
+    {
+      "osm": "way/658551538",
+      "name": "Eren Ünv. / Memduh Eren Camii",
+      "lat": 38.4800866,
+      "lon": 42.16056,
+      "tags": {
+        "name": "Eren Ünv. / Memduh Eren Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/6161334813",
+      "name": "et döner",
+      "lat": 38.493805,
+      "lon": 42.2866129,
+      "tags": {
+        "name": "et döner",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/377098872",
+      "name": "Fazilet Cami",
+      "lat": 38.5017132,
+      "lon": 42.2820791,
+      "tags": {
+        "name": "Fazilet Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Tatvan",
+        "addr:city": "Bitlis"
+      }
+    },
+    {
+      "osm": "node/12609191243",
+      "name": "Fidan dinlenme tesisleri",
+      "lat": 38.2823575,
+      "lon": 41.9731733,
+      "tags": {
+        "name": "Fidan dinlenme tesisleri",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "relation/7220151",
+      "name": "Garzan Baraj Gölü",
+      "lat": 38.2679423,
+      "lon": 41.6262028,
+      "tags": {
+        "name": "Garzan Baraj Gölü",
+        "name:tr": "Garzan Baraj Gölü",
+        "name:en": "Garzan Reservoir",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/620350427",
+      "name": "Gazibey Cami",
+      "lat": 38.4048437,
+      "lon": 42.1084977,
+      "tags": {
+        "name": "Gazibey Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/11005283705",
+      "name": "Gokte Ada Restaurant",
+      "lat": 38.4961464,
+      "lon": 42.2866006,
+      "tags": {
+        "name": "Gokte Ada Restaurant",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/1376065847",
+      "name": "Gökmeydan Camii",
+      "lat": 38.4079904,
+      "lon": 42.1082011,
+      "tags": {
+        "name": "Gökmeydan Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "wikidata": "Q127643122"
+      }
+    },
+    {
+      "osm": "node/4306933190",
+      "name": "Göl Aile Çay Bahçesi ve Piknik Alanı",
+      "lat": 38.5288574,
+      "lon": 42.3113277,
+      "tags": {
+        "name": "Göl Aile Çay Bahçesi ve Piknik Alanı",
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "osm": "node/12413248219",
+      "name": "Göl Tandır Evi",
+      "lat": 38.4993791,
+      "lon": 42.2802433,
+      "tags": {
+        "name": "Göl Tandır Evi",
+        "shop": "bakery"
+      }
+    },
+    {
+      "osm": "node/14423294101",
+      "name": "Görsu",
+      "lat": 38.4579735,
+      "lon": 42.5407676,
+      "tags": {
+        "name": "Görsu",
+        "amenity": "restaurant",
+        "cuisine": "turkish"
+      }
+    },
+    {
+      "osm": "node/7908818340",
+      "name": "Gülvizyon",
+      "lat": 38.4907932,
+      "lon": 42.2898193,
+      "tags": {
+        "name": "Gülvizyon",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "way/676731429",
+      "name": "Güroymak Göleti",
+      "lat": 38.5507699,
+      "lon": 42.0264839,
+      "tags": {
+        "name": "Güroymak Göleti",
+        "natural": "water"
+      }
+    },
+    {
+      "osm": "way/718783150",
+      "name": "Hacılar Cami",
+      "lat": 38.7550027,
+      "lon": 42.487405,
+      "tags": {
+        "name": "Hacılar Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/7908818368",
+      "name": "Hacıoğlu Mevlana",
+      "lat": 38.4927426,
+      "lon": 42.2883299,
+      "tags": {
+        "name": "Hacıoğlu Mevlana",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/14115078002",
+      "name": "Hanemir Otel",
+      "lat": 38.4934314,
+      "lon": 42.2881894,
+      "tags": {
+        "name": "Hanemir Otel",
+        "tourism": "hotel",
+        "addr:street": "Ofis Caddesi"
+      }
+    },
+    {
+      "osm": "node/5827563785",
+      "name": "Harabe Şehir",
+      "lat": 38.7467026,
+      "lon": 42.4554886,
+      "tags": {
+        "name": "Harabe Şehir",
+        "name:en": "Old city caves",
+        "tourism": "attraction"
+      }
+    },
+    {
+      "osm": "node/12182181649",
+      "name": "Has Erdem Ekmek Fırını 2",
+      "lat": 38.4920774,
+      "lon": 42.2883572,
+      "tags": {
+        "name": "Has Erdem Ekmek Fırını 2",
+        "shop": "bakery"
+      }
+    },
+    {
+      "osm": "way/393572146",
+      "name": "Hatuniye Camii",
+      "lat": 38.3981901,
+      "lon": 42.1079646,
+      "tags": {
+        "name": "Hatuniye Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Bitlis"
+      }
+    },
+    {
+      "osm": "way/1342204922",
+      "name": "Hicret Camii",
+      "lat": 38.4113788,
+      "lon": 42.1026662,
+      "tags": {
+        "name": "Hicret Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/519103333",
+      "name": "Hidayat Cami",
+      "lat": 38.4936447,
+      "lon": 42.2787311,
+      "tags": {
+        "name": "Hidayat Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Tatvan",
+        "addr:city": "Bitlis"
+      }
+    },
+    {
+      "osm": "node/7098736588",
+      "name": "Hizan Öğretmen Evi",
+      "lat": 38.2238905,
+      "lon": 42.4231872,
+      "tags": {
+        "name": "Hizan Öğretmen Evi",
+        "tourism": "hotel",
+        "addr:street": "Hükümet Caddesi"
+      }
+    },
+    {
+      "osm": "way/648180019",
+      "name": "Hz Osman Camii",
+      "lat": 38.5219412,
+      "lon": 42.2784296,
+      "tags": {
+        "name": "Hz Osman Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:street": "mehmet akif caddesi",
+        "addr:district": "tatvan",
+        "addr:city": "bitlis"
+      }
+    },
+    {
+      "osm": "way/1194203315",
+      "name": "Hz. Aişe Camii",
+      "lat": 38.4907154,
+      "lon": 42.2923021,
+      "tags": {
+        "name": "Hz. Aişe Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Tatvan",
+        "addr:city": "Bitlis"
+      }
+    },
+    {
+      "osm": "way/377098894",
+      "name": "Hz. Ömer Cami",
+      "lat": 38.5139835,
+      "lon": 42.2901217,
+      "tags": {
+        "name": "Hz. Ömer Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Tatvan/Bitlis"
+      }
+    },
+    {
+      "osm": "way/1375658633",
+      "name": "İbadullah Camii",
+      "lat": 38.4921707,
+      "lon": 42.2879128,
+      "tags": {
+        "name": "İbadullah Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/364610428",
+      "name": "İhlasiye Medresesi",
+      "lat": 38.4065096,
+      "lon": 42.1065649,
+      "tags": {
+        "name": "İhlasiye Medresesi",
+        "historic": "building",
+        "building": "yes",
+        "wikidata": "Q131741220"
+      }
+    },
+    {
+      "osm": "way/1058263170",
+      "name": "İhlasiye Medresesi ve Külliyesi",
+      "lat": 38.4064099,
+      "lon": 42.1064873,
+      "tags": {
+        "name": "İhlasiye Medresesi ve Külliyesi",
+        "historic": "yes"
+      }
+    },
+    {
+      "osm": "node/11016244607",
+      "name": "İpekyolu Park Dinlenme Tesisi",
+      "lat": 38.2290272,
+      "lon": 41.9246935,
+      "tags": {
+        "name": "İpekyolu Park Dinlenme Tesisi",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/12112364801",
+      "name": "İskele Cafe",
+      "lat": 38.4913662,
+      "lon": 42.2951417,
+      "tags": {
+        "name": "İskele Cafe",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "way/842174910",
+      "name": "İskender Paşa Cami",
+      "lat": 38.7403393,
+      "lon": 42.4748506,
+      "tags": {
+        "name": "İskender Paşa Cami",
+        "alt_name": "Camii;Cami;İbadethane;Mescit",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Ahlat",
+        "addr:city": "Bitlis",
+        "wikidata": "Q118867717",
+        "wikipedia": "tr:İskender Paşa Camii (Ahlat)"
+      }
+    },
+    {
+      "osm": "way/842174909",
+      "name": "Kadı Mahmud Cami",
+      "lat": 38.7408969,
+      "lon": 42.475217,
+      "tags": {
+        "name": "Kadı Mahmud Cami",
+        "alt_name": "Camii;Cami;İbadethane;Mescit",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Ahlat",
+        "addr:city": "Bitlis",
+        "wikidata": "Q127786857"
+      }
+    },
+    {
+      "osm": "node/11453895224",
+      "name": "Kahve Deryası Sahil",
+      "lat": 38.489043,
+      "lon": 42.2938444,
+      "tags": {
+        "name": "Kahve Deryası Sahil",
+        "amenity": "cafe",
+        "cuisine": "coffee_shop",
+        "addr:street": "Göl Caddesi",
+        "addr:district": "Tatvan",
+        "addr:city": "Bitlis"
+      }
+    },
+    {
+      "osm": "node/3804773321",
+      "name": "Kahve Diyarı",
+      "lat": 38.4948098,
+      "lon": 42.2869702,
+      "tags": {
+        "name": "Kahve Diyarı",
+        "amenity": "cafe",
+        "addr:city": "Tatvan/Bitlis"
+      }
+    },
+    {
+      "osm": "node/9723619372",
+      "name": "Kahve Diyarı",
+      "lat": 38.4947503,
+      "lon": 42.2874408,
+      "tags": {
+        "name": "Kahve Diyarı",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "way/1375779023",
+      "name": "Kalealtı Camii",
+      "lat": 38.4004612,
+      "lon": 42.1063667,
+      "tags": {
+        "name": "Kalealtı Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Bitlis"
+      }
+    },
+    {
+      "osm": "way/620299448",
+      "name": "Kardelen Otel",
+      "lat": 38.4942021,
+      "lon": 42.2854672,
+      "tags": {
+        "name": "Kardelen Otel",
+        "tourism": "hotel",
+        "building": "yes",
+        "addr:district": "Tatvan",
+        "addr:city": "Bitlis"
+      }
+    },
+    {
+      "osm": "node/14021856702",
+      "name": "Kavurmacı Bülent Ustanın Yeri",
+      "lat": 38.7558354,
+      "lon": 42.5100136,
+      "tags": {
+        "name": "Kavurmacı Bülent Ustanın Yeri",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/6501877913",
+      "name": "Kaynak Başlangıcı",
+      "lat": 38.5963759,
+      "lon": 42.0248994,
+      "tags": {
+        "name": "Kaynak Başlangıcı",
+        "natural": "spring"
+      }
+    },
+    {
+      "osm": "way/183026112",
+      "name": "Kef Kalesi",
+      "lat": 38.8334653,
+      "lon": 42.7190049,
+      "tags": {
+        "name": "Kef Kalesi",
+        "name:en": "Kef Castle",
+        "tourism": "attraction",
+        "historic": "archaeological_site",
+        "wikidata": "Q15823298",
+        "wikipedia": "de:Kef Kalesi"
+      }
+    },
+    {
+      "osm": "node/7908818354",
+      "name": "Kıncak Tatlı Dünyası",
+      "lat": 38.492142,
+      "lon": 42.288824,
+      "tags": {
+        "name": "Kıncak Tatlı Dünyası",
+        "shop": "pastry"
+      }
+    },
+    {
+      "osm": "way/1471437927",
+      "name": "Kızıl Mescit",
+      "lat": 38.4013559,
+      "lon": 42.109822,
+      "tags": {
+        "name": "Kızıl Mescit",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "wikidata": "Q137901832"
+      }
+    },
+    {
+      "osm": "node/8329475742",
+      "name": "Komagene",
+      "lat": 38.8009302,
+      "lon": 42.7330396,
+      "tags": {
+        "name": "Komagene",
+        "amenity": "fast_food",
+        "cuisine": "kebab"
+      }
+    },
+    {
+      "osm": "node/9798195249",
+      "name": "komagene - etsiz çig köfte",
+      "lat": 38.4940969,
+      "lon": 42.2877557,
+      "tags": {
+        "name": "komagene - etsiz çig köfte",
+        "amenity": "fast_food"
+      }
+    },
+    {
+      "osm": "way/1052468951",
+      "name": "Koms Surp Kevork Manastırı",
+      "lat": 38.4818891,
+      "lon": 42.6317825,
+      "tags": {
+        "name": "Koms Surp Kevork Manastırı",
+        "name:en": "Surp Gevork Monastery",
+        "historic": "ruins",
+        "wikidata": "Q6898381",
+        "wikipedia": "en:Monastery of Surp Gevork of Goms"
+      }
+    },
+    {
+      "osm": "node/7626731609",
+      "name": "Köşem Lahmacun Pide ve Izgara Salonu",
+      "lat": 38.4019614,
+      "lon": 42.1085742,
+      "tags": {
+        "name": "Köşem Lahmacun Pide ve Izgara Salonu",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/1376065849",
+      "name": "Kureyşi Camii",
+      "lat": 38.400829,
+      "lon": 42.1048272,
+      "tags": {
+        "name": "Kureyşi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Bitlis"
+      }
+    },
+    {
+      "osm": "way/377122411",
+      "name": "Kültür Cami",
+      "lat": 38.4977251,
+      "lon": 42.2766916,
+      "tags": {
+        "name": "Kültür Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Tatvan/Bitlis"
+      }
+    },
+    {
+      "osm": "node/7909113904",
+      "name": "Levent Börek",
+      "lat": 38.4977557,
+      "lon": 42.2845497,
+      "tags": {
+        "name": "Levent Börek",
+        "amenity": "fast_food"
+      }
+    },
+    {
+      "osm": "node/14087560201",
+      "name": "Mackbear Coffee CO.",
+      "lat": 38.4916499,
+      "lon": 42.2932817,
+      "tags": {
+        "name": "Mackbear Coffee CO.",
+        "amenity": "cafe",
+        "cuisine": "coffee_shop"
+      }
+    },
+    {
+      "osm": "node/9872900740",
+      "name": "Manolya Pastanesi",
+      "lat": 38.4017347,
+      "lon": 42.109032,
+      "tags": {
+        "name": "Manolya Pastanesi",
+        "shop": "pastry"
+      }
+    },
+    {
+      "osm": "way/377114984",
+      "name": "Medine Cami",
+      "lat": 38.491124,
+      "lon": 42.2887535,
+      "tags": {
+        "name": "Medine Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Tatvan/Bitlis"
+      }
+    },
+    {
+      "osm": "node/12825966957",
+      "name": "Melemenci Çetin Usta",
+      "lat": 38.5079128,
+      "lon": 42.2846911,
+      "tags": {
+        "name": "Melemenci Çetin Usta",
+        "amenity": "restaurant",
+        "cuisine": "turkish"
+      }
+    },
+    {
+      "osm": "way/229962065",
+      "name": "Merkez Şerefiye Camii",
+      "lat": 38.8041767,
+      "lon": 42.7351835,
+      "tags": {
+        "name": "Merkez Şerefiye Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Adilcevaz",
+        "addr:city": "Bitlis"
+      }
+    },
+    {
+      "osm": "way/491619766",
+      "name": "Merkez Ulu Camii",
+      "lat": 38.7536184,
+      "lon": 42.4958638,
+      "tags": {
+        "name": "Merkez Ulu Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Ahlat",
+        "addr:city": "Bitlis"
+      }
+    },
+    {
+      "osm": "node/12782304544",
+      "name": "Mescit",
+      "lat": 38.2979872,
+      "lon": 42.00109,
+      "tags": {
+        "name": "Mescit",
+        "amenity": "place_of_worship"
+      }
+    },
+    {
+      "osm": "node/14103245601",
+      "name": "Mescit",
+      "lat": 38.285078,
+      "lon": 41.9876337,
+      "tags": {
+        "name": "Mescit",
+        "amenity": "place_of_worship"
+      }
+    },
+    {
+      "osm": "way/1308417284",
+      "name": "Mescit",
+      "lat": 38.4721298,
+      "lon": 42.3095058,
+      "tags": {
+        "name": "Mescit",
+        "amenity": "place_of_worship",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "node/7909113907",
+      "name": "Meşhur Adana Tatlıcısı",
+      "lat": 38.4983604,
+      "lon": 42.284122,
+      "tags": {
+        "name": "Meşhur Adana Tatlıcısı",
+        "shop": "pastry"
+      }
+    },
+    {
+      "osm": "way/1412505553",
+      "name": "Metropol Otel",
+      "lat": 38.7554609,
+      "lon": 42.5165026,
+      "tags": {
+        "name": "Metropol Otel",
+        "tourism": "hotel",
+        "building": "hotel",
+        "addr:street": "Devlet Bahçeli Bulvarı",
+        "addr:district": "Ahlat",
+        "addr:city": "Bitlis"
+      }
+    },
+    {
+      "osm": "way/309181386",
+      "name": "Meydan Camii",
+      "lat": 38.4005574,
+      "lon": 42.1076468,
+      "tags": {
+        "name": "Meydan Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "wikidata": "Q127787107"
+      }
+    },
+    {
+      "osm": "node/7909083050",
+      "name": "Miss Pastanesi",
+      "lat": 38.4933553,
+      "lon": 42.2878751,
+      "tags": {
+        "name": "Miss Pastanesi",
+        "shop": "pastry"
+      }
+    },
+    {
+      "osm": "node/12405201101",
+      "name": "Mosque",
+      "lat": 38.4570892,
+      "lon": 42.4005661,
+      "tags": {
+        "name": "Mosque",
+        "amenity": "place_of_worship"
+      }
+    },
+    {
+      "osm": "node/14115111702",
+      "name": "Mualla Tatlı Krallığı",
+      "lat": 38.4878,
+      "lon": 42.2949094,
+      "tags": {
+        "name": "Mualla Tatlı Krallığı",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "node/12956008671",
+      "name": "Natural spring (drinkable)",
+      "lat": 38.2656987,
+      "lon": 42.5140335,
+      "tags": {
+        "name": "Natural spring (drinkable)",
+        "natural": "spring"
+      }
+    },
+    {
+      "osm": "relation/3546627",
+      "name": "Nazik Gölü",
+      "lat": 38.8700923,
+      "lon": 42.2803156,
+      "tags": {
+        "name": "Nazik Gölü",
+        "name:tr": "Nazik Gölü",
+        "name:en": "Lake Nazik",
+        "natural": "water",
+        "water": "lake",
+        "wikidata": "Q2478029",
+        "wikipedia": "tr:Nazik Gölü"
+      }
+    },
+    {
+      "osm": "node/10826423613",
+      "name": "Nemrut Crater and Lake",
+      "lat": 38.6249855,
+      "lon": 42.2240728,
+      "tags": {
+        "name": "Nemrut Crater and Lake",
+        "tourism": "attraction"
+      }
+    },
+    {
+      "osm": "relation/1811482",
+      "name": "Nemrut Gölü",
+      "lat": 38.6214212,
+      "lon": 42.2252226,
+      "tags": {
+        "name": "Nemrut Gölü",
+        "name:en": "Lake Nemrut",
+        "natural": "water",
+        "water": "lake",
+        "wikidata": "Q2988251",
+        "wikipedia": "tr:Nemrut Gölü"
+      }
+    },
+    {
+      "osm": "way/519103336",
+      "name": "Nemrut Kalderası Milli Parkı",
+      "lat": 38.622107,
+      "lon": 42.2426633,
+      "tags": {
+        "name": "Nemrut Kalderası Milli Parkı",
+        "name:en": "Nemrut Caldera National Park",
+        "leisure": "nature_reserve"
+      }
+    },
+    {
+      "osm": "node/1945004609",
+      "name": "Nemrut Kardelen",
+      "lat": 38.5713701,
+      "lon": 42.2754679,
+      "tags": {
+        "name": "Nemrut Kardelen",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "way/634350211",
+      "name": "Nemrut Kayak Merkezi",
+      "lat": 38.5823914,
+      "lon": 42.2668666,
+      "tags": {
+        "name": "Nemrut Kayak Merkezi",
+        "alt_name": "Nemrut Ski Resort",
+        "landuse": "winter_sports"
+      }
+    },
+    {
+      "osm": "node/4943881610",
+      "name": "Ninova Cafe",
+      "lat": 38.4786286,
+      "lon": 42.1632065,
+      "tags": {
+        "name": "Ninova Cafe",
+        "amenity": "cafe",
+        "addr:city": "Bitlis"
+      }
+    },
+    {
+      "osm": "node/14115111803",
+      "name": "Nova Cafe",
+      "lat": 38.4886324,
+      "lon": 42.2946164,
+      "tags": {
+        "name": "Nova Cafe",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "node/7908818356",
+      "name": "Oktay Usta",
+      "lat": 38.4922931,
+      "lon": 42.2887031,
+      "tags": {
+        "name": "Oktay Usta",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/12113082901",
+      "name": "Otantik Cafe",
+      "lat": 38.4932345,
+      "lon": 42.2922714,
+      "tags": {
+        "name": "Otantik Cafe",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "node/9724323812",
+      "name": "Otantik Kafe",
+      "lat": 38.443136,
+      "lon": 42.1422346,
+      "tags": {
+        "name": "Otantik Kafe",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "node/9798223451",
+      "name": "Otel Karaman (👍)",
+      "lat": 38.4945894,
+      "lon": 42.2870992,
+      "tags": {
+        "name": "Otel Karaman (👍)",
+        "tourism": "hotel",
+        "addr:street": "Yeni Çarsi"
+      }
+    },
+    {
+      "osm": "node/7909113902",
+      "name": "Özel Diyarbakır Kadayıf ve Künefe Salonu",
+      "lat": 38.4976028,
+      "lon": 42.2846271,
+      "tags": {
+        "name": "Özel Diyarbakır Kadayıf ve Künefe Salonu",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/9798206209",
+      "name": "Park Hotel",
+      "lat": 38.4945923,
+      "lon": 42.2864379,
+      "tags": {
+        "name": "Park Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "node/7909113919",
+      "name": "Pasaport Pizza",
+      "lat": 38.4989802,
+      "lon": 42.2836154,
+      "tags": {
+        "name": "Pasaport Pizza",
+        "amenity": "fast_food",
+        "cuisine": "pizza"
+      }
+    },
+    {
+      "osm": "node/7909083083",
+      "name": "Per10",
+      "lat": 38.4953335,
+      "lon": 42.2864467,
+      "tags": {
+        "name": "Per10",
+        "shop": "pastry"
+      }
+    },
+    {
+      "osm": "node/10860319905",
+      "name": "piknik alanı",
+      "lat": 38.6437471,
+      "lon": 42.2431644,
+      "tags": {
+        "name": "piknik alanı",
+        "name:en": "Camping place çay house",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "osm": "node/12110340616",
+      "name": "Piknik Alanı",
+      "lat": 38.4805921,
+      "lon": 42.3067243,
+      "tags": {
+        "name": "Piknik Alanı",
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "osm": "node/10976563576",
+      "name": "Popeyes",
+      "lat": 38.4961144,
+      "lon": 42.2862624,
+      "tags": {
+        "name": "Popeyes",
+        "amenity": "fast_food",
+        "cuisine": "chicken"
+      }
+    },
+    {
+      "osm": "node/14129412808",
+      "name": "Private camp 400 per vehicle",
+      "lat": 38.78258,
+      "lon": 42.6886257,
+      "tags": {
+        "name": "Private camp 400 per vehicle",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "osm": "node/7626731638",
+      "name": "Roll Unlu Mamülleri",
+      "lat": 38.4877477,
+      "lon": 42.2922527,
+      "tags": {
+        "name": "Roll Unlu Mamülleri",
+        "shop": "bakery"
+      }
+    },
+    {
+      "osm": "way/363681593",
+      "name": "Saadet Camii",
+      "lat": 38.5082432,
+      "lon": 42.2848982,
+      "tags": {
+        "name": "Saadet Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Tatvan/Bitlis"
+      }
+    },
+    {
+      "osm": "node/12113078303",
+      "name": "Sahil Bisiklet Cafe",
+      "lat": 38.4948074,
+      "lon": 42.2912369,
+      "tags": {
+        "name": "Sahil Bisiklet Cafe",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "node/13076689616",
+      "name": "Sahra Hotel - Tatvan",
+      "lat": 38.4902603,
+      "lon": 42.2903785,
+      "tags": {
+        "name": "Sahra Hotel - Tatvan",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "node/6151680526",
+      "name": "Sanayi Et Dönercisi",
+      "lat": 38.5218074,
+      "lon": 42.2667439,
+      "tags": {
+        "name": "Sanayi Et Dönercisi",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/11015660444",
+      "name": "Sarıçam Restoran",
+      "lat": 38.5130069,
+      "lon": 42.2907628,
+      "tags": {
+        "name": "Sarıçam Restoran",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/718783157",
+      "name": "Selçuklu Camii",
+      "lat": 38.7504348,
+      "lon": 42.477811,
+      "tags": {
+        "name": "Selçuklu Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Ahlat",
+        "addr:city": "Bitlis"
+      }
+    },
+    {
+      "osm": "way/240130069",
+      "name": "Selçuklu Mezarlığı",
+      "lat": 38.7421725,
+      "lon": 42.4582656,
+      "tags": {
+        "name": "Selçuklu Mezarlığı",
+        "name:en": "Medieval Muslim cemetery of Ahlat",
+        "alt_name": "Ahlat Selçuklu Mezarlığı;Tombstones of Ahlat",
+        "tourism": "attraction",
+        "religion": "muslim",
+        "landuse": "cemetery",
+        "wikidata": "Q19610409",
+        "wikipedia": "tr:Ahlat Selçuklu Mezarlığı"
+      }
+    },
+    {
+      "osm": "node/8329475743",
+      "name": "Sevgi park",
+      "lat": 38.799336,
+      "lon": 42.7341622,
+      "tags": {
+        "name": "Sevgi park",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "node/14017352700",
+      "name": "Seyri Cevaz Cafe & Restoran",
+      "lat": 38.7932746,
+      "lon": 42.7107541,
+      "tags": {
+        "name": "Seyri Cevaz Cafe & Restoran",
+        "amenity": "restaurant",
+        "addr:district": "Adilcevaz",
+        "addr:city": "Bitlis"
+      }
+    },
+    {
+      "osm": "way/1186173847",
+      "name": "Seyyid Burhanettin Geylani Camii",
+      "lat": 38.5205894,
+      "lon": 42.2948525,
+      "tags": {
+        "name": "Seyyid Burhanettin Geylani Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Tatvan",
+        "addr:city": "Bitlis"
+      }
+    },
+    {
+      "osm": "node/12825966967",
+      "name": "Sohbet Çay Evi",
+      "lat": 38.5083435,
+      "lon": 42.2850585,
+      "tags": {
+        "name": "Sohbet Çay Evi",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "node/9798194948",
+      "name": "Steam vent",
+      "lat": 38.6393573,
+      "lon": 42.2463892,
+      "tags": {
+        "name": "Steam vent",
+        "tourism": "attraction",
+        "natural": "geyser"
+      }
+    },
+    {
+      "osm": "way/1341629256",
+      "name": "Sultan Alparslan İmam Hatip Ortaokulu Cami",
+      "lat": 38.4968377,
+      "lon": 42.2845613,
+      "tags": {
+        "name": "Sultan Alparslan İmam Hatip Ortaokulu Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/1375779022",
+      "name": "Sultaniye Camii",
+      "lat": 38.3984687,
+      "lon": 42.1070631,
+      "tags": {
+        "name": "Sultaniye Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Bitlis",
+        "wikidata": "Q127788119"
+      }
+    },
+    {
+      "osm": "node/14115156701",
+      "name": "Şırdancı Mehmet",
+      "lat": 38.4913651,
+      "lon": 42.2926319,
+      "tags": {
+        "name": "Şırdancı Mehmet",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/7626731604",
+      "name": "Tadım Dürüm",
+      "lat": 38.4017706,
+      "lon": 42.108938,
+      "tags": {
+        "name": "Tadım Dürüm",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/1053048014",
+      "name": "Tağ Kalesi",
+      "lat": 38.1239523,
+      "lon": 42.5921515,
+      "tags": {
+        "name": "Tağ Kalesi",
+        "historic": "ruins"
+      }
+    },
+    {
+      "osm": "node/5426542721",
+      "name": "Taht i van",
+      "lat": 38.5124215,
+      "lon": 42.2901054,
+      "tags": {
+        "name": "Taht i van",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "node/7909113914",
+      "name": "Tantunim 33",
+      "lat": 38.4987868,
+      "lon": 42.2837581,
+      "tags": {
+        "name": "Tantunim 33",
+        "amenity": "fast_food"
+      }
+    },
+    {
+      "osm": "node/7626731681",
+      "name": "Tasar Royal Hotel",
+      "lat": 38.4893492,
+      "lon": 42.2909652,
+      "tags": {
+        "name": "Tasar Royal Hotel",
+        "tourism": "hotel",
+        "wikidata": "Q111998890"
+      }
+    },
+    {
+      "osm": "node/12119723930",
+      "name": "Taşar Royal Hotel",
+      "lat": 38.4884011,
+      "lon": 42.2917611,
+      "tags": {
+        "name": "Taşar Royal Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "node/3804574038",
+      "name": "Tatlı & Restoran",
+      "lat": 38.4988014,
+      "lon": 42.2832639,
+      "tags": {
+        "name": "Tatlı & Restoran",
+        "amenity": "restaurant",
+        "addr:city": "Tatvan/Bitlis"
+      }
+    },
+    {
+      "osm": "node/12416783351",
+      "name": "Tatvan Halk Ekmek",
+      "lat": 38.5023713,
+      "lon": 42.2816712,
+      "tags": {
+        "name": "Tatvan Halk Ekmek",
+        "shop": "bakery"
+      }
+    },
+    {
+      "osm": "way/1341893005",
+      "name": "Tatvan İşletme Oteli",
+      "lat": 38.4895132,
+      "lon": 42.293785,
+      "tags": {
+        "name": "Tatvan İşletme Oteli",
+        "tourism": "hotel",
+        "building": "hotel"
+      }
+    },
+    {
+      "osm": "node/9672360255",
+      "name": "Tatvan Kalesi",
+      "lat": 38.5157526,
+      "lon": 42.2985649,
+      "tags": {
+        "name": "Tatvan Kalesi",
+        "name:en": "Tatvan Castle",
+        "historic": "fortress",
+        "place": "locality",
+        "wikidata": "Q6050694",
+        "wikipedia": "tr:Tatvan Kalesi"
+      }
+    },
+    {
+      "osm": "node/9798190503",
+      "name": "Tatvan Öğretmenevi",
+      "lat": 38.4985903,
+      "lon": 42.2884204,
+      "tags": {
+        "name": "Tatvan Öğretmenevi",
+        "tourism": "hotel",
+        "addr:street": "Sakarya Caddesi",
+        "addr:district": "Tatvan",
+        "addr:city": "Bitlis"
+      }
+    },
+    {
+      "osm": "way/519041380",
+      "name": "Tatvan Öğretmenevi",
+      "lat": 38.5010794,
+      "lon": 42.2854796,
+      "tags": {
+        "name": "Tatvan Öğretmenevi",
+        "tourism": "hotel",
+        "building": "yes",
+        "addr:city": "Tatvan"
+      }
+    },
+    {
+      "osm": "node/12413357263",
+      "name": "Tatvan Seyir Terası",
+      "lat": 38.4797737,
+      "lon": 42.3151607,
+      "tags": {
+        "name": "Tatvan Seyir Terası",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/1341896087",
+      "name": "Tatvan Seyir Terası",
+      "lat": 38.479801,
+      "lon": 42.3151854,
+      "tags": {
+        "name": "Tatvan Seyir Terası",
+        "amenity": "restaurant",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/1536447904",
+      "name": "Tekbir Camii",
+      "lat": 38.7593589,
+      "lon": 42.5089662,
+      "tags": {
+        "name": "Tekbir Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Ahlat",
+        "addr:city": "Bitlis"
+      }
+    },
+    {
+      "osm": "node/12956008665",
+      "name": "Tentspace by the river",
+      "lat": 38.2503053,
+      "lon": 42.4949721,
+      "tags": {
+        "name": "Tentspace by the river",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "osm": "way/377114981",
+      "name": "The Crater Hotel",
+      "lat": 38.4948006,
+      "lon": 42.2869333,
+      "tags": {
+        "name": "The Crater Hotel",
+        "tourism": "hotel",
+        "building": "yes",
+        "addr:street": "Cumhuriyet Caddesi",
+        "addr:city": "Tatvan/Bitlis"
+      }
+    },
+    {
+      "osm": "node/9798190502",
+      "name": "The perfect overnight site",
+      "lat": 38.5975923,
+      "lon": 42.2771569,
+      "tags": {
+        "name": "The perfect overnight site",
+        "tourism": "caravan_site"
+      }
+    },
+    {
+      "osm": "way/993662758",
+      "name": "Tınar Köy Camii",
+      "lat": 38.2722654,
+      "lon": 41.9615818,
+      "tags": {
+        "name": "Tınar Köy Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Merkez",
+        "addr:city": "Bitlis"
+      }
+    },
+    {
+      "osm": "way/402399484",
+      "name": "Tuğrul Bey Camii",
+      "lat": 38.7992833,
+      "lon": 42.730993,
+      "tags": {
+        "name": "Tuğrul Bey Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "wikidata": "Q132133832"
+      }
+    },
+    {
+      "osm": "way/1562271207",
+      "name": "Ulu kumbet",
+      "lat": 38.7367342,
+      "lon": 42.4577214,
+      "tags": {
+        "name": "Ulu kumbet",
+        "historic": "tomb",
+        "building": "heritage"
+      }
+    },
+    {
+      "osm": "relation/36995",
+      "name": "Van Gölü",
+      "lat": 38.6562805,
+      "lon": 42.9732612,
+      "tags": {
+        "name": "Van Gölü",
+        "name:tr": "Van Gölü",
+        "name:en": "Lake Van",
+        "natural": "water",
+        "water": "lake",
+        "wikidata": "Q126307",
+        "wikipedia": "tr:Van Gölü"
+      }
+    },
+    {
+      "osm": "node/14129412807",
+      "name": "View to the Nemrut lake",
+      "lat": 38.6319008,
+      "lon": 42.2385856,
+      "tags": {
+        "name": "View to the Nemrut lake",
+        "tourism": "viewpoint"
+      }
+    },
+    {
+      "osm": "node/7626731619",
+      "name": "Yağmur Pastanesi",
+      "lat": 38.4023751,
+      "lon": 42.1083228,
+      "tags": {
+        "name": "Yağmur Pastanesi",
+        "shop": "pastry"
+      }
+    },
+    {
+      "osm": "node/7626731615",
+      "name": "Yeni Durak Lokantası",
+      "lat": 38.4022489,
+      "lon": 42.1082546,
+      "tags": {
+        "name": "Yeni Durak Lokantası",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/7626731605",
+      "name": "Yeni Mavi Köşk",
+      "lat": 38.4018077,
+      "lon": 42.1088906,
+      "tags": {
+        "name": "Yeni Mavi Köşk",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/7909113911",
+      "name": "Yeşilçam Cafe",
+      "lat": 38.4985623,
+      "lon": 42.2844662,
+      "tags": {
+        "name": "Yeşilçam Cafe",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "way/496588860",
+      "name": "Zal Paşa Camii",
+      "lat": 38.8002958,
+      "lon": 42.7349088,
+      "tags": {
+        "name": "Zal Paşa Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/10279534009",
+      "name": "Смотровая площадка с видом на вулкан",
+      "lat": 38.4729498,
+      "lon": 42.5102634,
+      "tags": {
+        "name": "Смотровая площадка с видом на вулкан",
+        "tourism": "viewpoint"
+      }
+    }
+  ]
+}

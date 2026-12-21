@@ -1,0 +1,370 @@
+{
+  "schemaVersion": 1,
+  "province": 14,
+  "updatedOn": "2026-12-14",
+  "places": [
+    {
+      "id": "14-abant-golu",
+      "name": "Abant Gölü Millî Parkı",
+      "district": "Mudurnu",
+      "kind": "gol",
+      "lat": 40.60524,
+      "lon": 31.28062,
+      "why": "Yaklaşık 1.328 metre yükseltide, heyelanın kapattığı bir vadide oluşmuş 127 hektarlık göl. Çevresi 1988'de tabiat parkı, Haziran 2022'de Türkiye'nin 48. millî parkı oldu; göle özgü Abant alası ve Abant fındık faresi burada yaşar.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Wikipedia (en)",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "14-yedigoller-milli-parki",
+      "name": "Yedigöller Millî Parkı",
+      "district": "Mengen",
+      "kind": "gol",
+      "lat": 40.94083,
+      "lon": 31.75639,
+      "why": "Heyelanların kapattığı yedi küçük gölün kayın ağırlıklı ormanla çevrildiği park 1965'te ilan edildi. Göl kıyılarında ahşap yürüyüş yolları, iskeleler ve Kapankaya seyir kulesi var; Bolu'dan gelen yol kışın kapanır, o mevsim Yeniçağa-Mengen yolu kullanılır.",
+      "sources": [
+        "Kültür ve Turizm Bakanlığı",
+        "Küre Ansiklopedi",
+        "Wikipedia (en)",
+        "CNN Türk",
+        "goturkiye.com",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "14-golcuk-tabiat-parki",
+      "name": "Gölcük Tabiat Parkı",
+      "district": "Merkez",
+      "kind": "doga",
+      "lat": 40.65628,
+      "lon": 31.62975,
+      "why": "Şehrin yaklaşık 13 km güneyinde, 1.217 metrede 1958'de yapılmış küçük bir göl ve onu saran köknar, kayın ve kavak ormanı. Gölün çevresinde yürüyüş ve bisiklet yolları vardır; 2011'de tabiat parkı oldu, yılda yarım milyona yakın ziyaretçi alır.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "NTV",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "14-mudurnu-tarihi-carsi",
+      "name": "Mudurnu Tarihî Çarşısı ve Konakları",
+      "district": "Mudurnu",
+      "kind": "tarihi-alan",
+      "lat": 40.46483,
+      "lon": 31.21258,
+      "why": "Ahilik geleneğiyle anılan esnaf kasabası 2015'te UNESCO Dünya Mirası Geçici Listesi'ne girdi. 1382 tarihli Yıldırım Bayezid Camii, 1890 tarihli saat kulesi, eski çarşı ve otel ya da kafeye dönüşmüş ahşap konaklar yürüyerek gezilir.",
+      "sources": [
+        "UNESCO Dünya Mirası Merkezi",
+        "Habertürk",
+        "goturkiye.com",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "14-aksemseddin-turbesi",
+      "name": "Akşemseddin Türbesi",
+      "district": "Göynük",
+      "kind": "turbe",
+      "lat": 40.39845,
+      "lon": 30.7858,
+      "why": "Fatih Sultan Mehmet'in hocası Akşemseddin'in (ö. 1459) mezarı üzerine padişahın 1464'te yaptırdığı altıgen planlı taş türbe, Gazi Süleyman Paşa Camii'nin avlusundadır ve ceviz sandukasıyla bilinir. Göynük'ün inanç turizmindeki başlıca durağıdır.",
+      "sources": [
+        "Türkiye Müzeleri (turkishmuseums.com)",
+        "Küre Ansiklopedi",
+        "CNN Türk",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "14-goynuk-zafer-kulesi",
+      "name": "Göynük Zafer Kulesi",
+      "district": "Göynük",
+      "kind": "tarihi-alan",
+      "lat": 40.40026,
+      "lon": 30.78613,
+      "why": "Sakarya Zaferi'nin anısına 1922'de kasabaya bakan tepeye yapılan üç katlı kule. Tepesinden, 2017'den beri sakin şehir (Cittaslow) ağında olan Göynük'ün koruma altındaki ahşap konaklarla dolu vadisi görülür.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Habertürk",
+        "CNN Türk",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "14-sunnet-golu",
+      "name": "Sünnet Gölü Tabiat Parkı",
+      "district": "Göynük",
+      "kind": "gol",
+      "lat": 40.42094,
+      "lon": 30.9559,
+      "why": "Heyelanla oluşmuş, yaklaşık 18 hektar genişliğinde ve 22 metre derinliğinde orman gölü. Çevresindeki tabiat parkında piknik alanları, yürüyüş yolları ve konaklama tesisi bulunur; Göynük gezisine eklenen doğa durağıdır.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "goturkiye.com",
+        "CNN Türk",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "14-kartalkaya",
+      "name": "Kartalkaya Kayak Merkezi",
+      "district": "Seben",
+      "kind": "kayak",
+      "lat": 40.59028,
+      "lon": 31.80806,
+      "why": "Köroğlu Dağları'nda 1.850-2.200 metre arasındaki pistlerde aralık sonundan mart sonuna dek kayak yapılır. 21 Ocak 2025'teki Grand Kartal otel yangınında 78 kişi öldü; Aralık 2025'te sezon iki otelle yeniden açıldı.",
+      "sources": [
+        "Wikipedia (en)",
+        "Kültür ve Turizm Bakanlığı",
+        "Yeni Birlik Gazetesi",
+        "Halk TV",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "14-bolu-muzesi",
+      "name": "Bolu Müzesi",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 40.7333,
+      "lon": 31.60708,
+      "why": "1981'de açılan müze 1999 depreminde zarar gördü, onarılıp 2006'da yeniden açıldı. Arkeoloji salonunda Neolitik'ten Bizans'a buluntular ve Seben Çeltikdere kazısından Asklepios ile Hygieia heykelleri, üst katta etnografya bölümü ve canlandırılmış bir Bolu evi var.",
+      "sources": [
+        "Türkiye Müzeleri (turkishmuseums.com)",
+        "Wikipedia (en)",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "14-solaklar-kaya-evleri",
+      "name": "Solaklar Kaya Evleri",
+      "district": "Seben",
+      "kind": "tarihi-alan",
+      "lat": 40.4328,
+      "lon": 31.60242,
+      "why": "Seben'in Solaklar köyünde kayaya dört kat hâlinde oyulmuş odalar Frig dönemine, yaklaşık 3.200 yıl öncesine tarihlenir. Belediye çevreyi düzenleyip eski evlere benzeyen taş konaklama evleri yaptırdı; Muslar köyünde de benzer oyma evler var.",
+      "sources": [
+        "TRT Haber",
+        "NTV",
+        "goturkiye.com",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "14-akkaya-travertenleri",
+      "name": "Akkaya Travertenleri",
+      "district": "Merkez",
+      "kind": "doga",
+      "lat": 40.67501,
+      "lon": 31.51837,
+      "why": "Bolu-Mudurnu yolunda, Mudurnu Çayı vadisinde, fay hattına bağlı sıcak kaynakların bıraktığı kireç tortularıyla oluşmuş yaklaşık 7,5 hektarlık beyaz basamaklar. 1997'den beri birinci derece doğal sit; alanda işletme var, gitmeden giriş koşuluna bakılmalı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "goturkiye.com",
+        "Habertürk",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "14-yenicaga-golu",
+      "name": "Yeniçağa Gölü",
+      "district": "Yeniçağa",
+      "kind": "gol",
+      "lat": 40.78067,
+      "lon": 32.02368,
+      "why": "Kasaba merkezine bitişik, yaklaşık 264 hektarlık sığ göl 2014'ten beri ulusal öneme sahip sulak alan. 217 kuş türü kaydedildi; turna, şah kartal ve ak kuyruklu kartal burada ürer, kıyıda kuş gözlem evi ve yüzer iskele var.",
+      "sources": [
+        "Tarım ve Orman Bakanlığı 9. Bölge Müdürlüğü",
+        "Küre Ansiklopedi",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "foods": [
+    {
+      "id": "14-bolu-kabakli-gozlemesi",
+      "name": "Bolu Kabaklı Gözlemesi",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Mayasız ince yufkaların arasına Bolu'da yetişen kara kabak, soğan, tereyağı, şeker ve karabiberle hazırlanan tatlımsı iç konup sacda pişirilen gözleme; üzerine kızdırılmış tereyağı ve şeker ya da kaymak konur.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "NTV"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "14-mengen-kedibatmaz",
+      "name": "Mengen Kedibatmaz",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Mısır ve buğday unu kaynar tuzlu suda koyulaşana dek pişirilir; tabakta iki kat hâlinde yayılıp her katın üstüne tereyağında kavrulmuş kaz ya da tavuk ciğeri, rendelenmiş keş veya ceviz dökülür. Bayram ve özel günlerin yemeğidir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "14-mengen-kaldirik-dolmasi",
+      "name": "Mengen Kaldırık Dolması",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Mart-nisan aylarında toplanıp kurutulan kaldırık (hodan) yaprakları mısır unu, soğan ve sütle hazırlanan harçla sarılır, suda yaklaşık 40 dakika pişirilir ve sarımsaklı yoğurtla sunulur.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "enuygun.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "14-mengen-hosmerimi",
+      "name": "Mengen Höşmerimi",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kaymak ya da süt, tereyağı ve unla pişirilen hamura Mengen usulünde mısır unu ve dil peyniri katılır; tavada bastırılıp iki yüzü kızartılır, bal ya da pekmezle sıcak yenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "14-gerede-saksak-helvasi",
+      "name": "Gerede Şakşak Helvası",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kalaylı bakır kazanda kaynatılan şeker şurubuna çöven köpüğü katılıp uzun süre karıştırılır, sona doğru ceviz eklenir; kalıplarda bir gün soğutulup küçük parçalar hâlinde kesilen beyaz, ağızda dağılan helva.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "14-bolu-kizilcik-tarhanasi",
+      "name": "Bolu Kızılcık Tarhanası",
+      "category": "corba",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Eylülde toplanan kızılcığın püresi buğday unu ve tuzla yoğrulur, gölgede kurutulup elekten geçirilir. Pembe-kırmızı tarhanadan kışın bol sarımsaklı ekşi çorba yapılır; yörede doktor çorbası diye de anılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Posta",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "14-goynuk-ugut-tatlisi",
+      "name": "Bolu Göynük Uğut Tatlısı",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Göynük'te yetişen Çalıbasan buğdayı haftalarca filizlendirilir, çekilip suyu süzülür ve unla bakır kazanda saatlerce karıştırılarak koyulaştırılır. Şeker katılmaz, tatlılığı filizden gelir; düğün ve Hıdırellez'de yapılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Anadolu Ajansı",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "14-bolu-patatesli-ekmegi",
+      "name": "Bolu Patatesli Ekmeği",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Haşlanmış Bolu patatesi ve ekşi mayayla yoğrulan hamura elle oval biçim verilip taş zeminli fırında yaklaşık bir saat pişirilir. 1,25-2 kg'lık somunları oda sıcaklığında iki haftaya yakın dayanır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "NTV",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "14-bolu-manda-kaymagi",
+      "name": "Bolu Manda Kaymağı",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Bolu'da beslenen mandaların sütü kaynatılıp saatlerce dinlendirilir, araya taze süt eklenip yeniden ısıtılır; soğuyunca üstte toplanan kalın yağlı tabaka kesilerek alınır. Yaklaşık 10 litre sütten 1 kg kaymak çıkar.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "NTV"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "14-abant-kebabi",
+      "name": "Abant Kebabı",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Kızartılıp içi oyulan patlıcanlara tereyağında soğan, biber ve domatesle ağır ağır pişirilen kuzu eti doldurulur, üzerine Mengen ya da kaşar peyniri rendelenip fırında kızartılır. Adını Abant Gölü'nden alır; tescilli değildir.",
+      "sources": [
+        "Cumhuriyet",
+        "yemek.com",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "venues": [
+    {
+      "id": "14-kubbealti",
+      "name": "Kubbealtı",
+      "district": "Merkez",
+      "address": "Merkez Mahallesi, İzzet Baysal Caddesi No:108",
+      "lat": null,
+      "lon": null,
+      "foods": [
+        "14-abant-kebabi",
+        "14-mengen-kaldirik-dolmasi"
+      ],
+      "why": "Şehir merkezinde gözlemeleriyle bilinen lokanta; 2025 tarihli bir rehberde tuzlu ve tatlı gözleme için öneriliyor, Ağustos 2026'da bir yemek kanalının Bolu bölümüne de gözleme durağı olarak girdi. 2024 tarihli bir rehber Abant kebabı ve kaldırık dolması için de anıyor.",
+      "sources": [
+        "yemek.com",
+        "enuygun.com",
+        "YouTube: Atakan & Cemile"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ]
+}

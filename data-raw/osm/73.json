@@ -1,0 +1,2135 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "fetchedOn": "2026-12-14",
+  "iso": "TR-73",
+  "tagQuery": "ok",
+  "nameQuery": "skipped",
+  "servers": {
+    "tag": "overpass-api.de",
+    "name": null
+  },
+  "count": 170,
+  "elements": [
+    {
+      "osm": "way/951495109",
+      "name": "Abdaliye Medresesi",
+      "lat": 37.3215393,
+      "lon": 42.1866241,
+      "tags": {
+        "name": "Abdaliye Medresesi",
+        "historic": "building",
+        "building": "yes",
+        "wikidata": "Q131741396"
+      }
+    },
+    {
+      "osm": "way/708422702",
+      "name": "Ahmede Xanî Camii",
+      "lat": 37.2499012,
+      "lon": 42.4402056,
+      "tags": {
+        "name": "Ahmede Xanî Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/334275746",
+      "name": "Allah - Muhammet Camii",
+      "lat": 37.3415182,
+      "lon": 41.886782,
+      "tags": {
+        "name": "Allah - Muhammet Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "İdil",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/183434241",
+      "name": "Amarsava Höyük",
+      "lat": 37.1721898,
+      "lon": 42.3820047,
+      "tags": {
+        "name": "Amarsava Höyük",
+        "tourism": "attraction",
+        "historic": "archaeological_site",
+        "wikipedia": "tr:Takyan Tepe Höyüğü"
+      }
+    },
+    {
+      "osm": "way/1356106518",
+      "name": "Atbaşı Köyü Camii",
+      "lat": 37.4430143,
+      "lon": 42.2445912,
+      "tags": {
+        "name": "Atbaşı Köyü Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:street": "Atbaşı Küme Evleri",
+        "addr:district": "Merkez",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/739587709",
+      "name": "Ballı Barajı",
+      "lat": 37.4073974,
+      "lon": 42.8324293,
+      "tags": {
+        "name": "Ballı Barajı",
+        "name:en": "Ballı Dam",
+        "waterway": "dam",
+        "wikidata": "Q15196313",
+        "wikipedia": "en:Balli Dam"
+      }
+    },
+    {
+      "osm": "relation/19198957",
+      "name": "Ballı Barajı Göleti",
+      "lat": 37.402823,
+      "lon": 42.838373,
+      "tags": {
+        "name": "Ballı Barajı Göleti",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/397248322",
+      "name": "Baraj",
+      "lat": 37.375233,
+      "lon": 42.9354955,
+      "tags": {
+        "name": "Baraj",
+        "waterway": "dam"
+      }
+    },
+    {
+      "osm": "way/95016694",
+      "name": "Basorin",
+      "lat": 37.1517665,
+      "lon": 42.3446588,
+      "tags": {
+        "name": "Basorin",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "node/13359787501",
+      "name": "Bayrak Hotel",
+      "lat": 37.2416402,
+      "lon": 42.4773839,
+      "tags": {
+        "name": "Bayrak Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "node/11452077284",
+      "name": "Belkızana Kaplıcaları Ahmet Kaya Oteli",
+      "lat": 37.5216964,
+      "lon": 41.845864,
+      "tags": {
+        "name": "Belkızana Kaplıcaları Ahmet Kaya Oteli",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "node/11452077283",
+      "name": "Belkisana Kaplıcaları",
+      "lat": 37.5209692,
+      "lon": 41.8460657,
+      "tags": {
+        "name": "Belkisana Kaplıcaları",
+        "natural": "hot_spring"
+      }
+    },
+    {
+      "osm": "way/93763592",
+      "name": "Belkisana Kaplıcaları Termal Otel",
+      "lat": 37.5212892,
+      "lon": 41.846107,
+      "tags": {
+        "name": "Belkisana Kaplıcaları Termal Otel",
+        "tourism": "hotel",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "node/10095095217",
+      "name": "Bereket cafe",
+      "lat": 37.3715413,
+      "lon": 43.0680649,
+      "tags": {
+        "name": "Bereket cafe",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "way/259331886",
+      "name": "Bezabde",
+      "lat": 37.4020285,
+      "lon": 42.0657467,
+      "tags": {
+        "name": "Bezabde",
+        "alt_name": "Bazabde",
+        "historic": "archaeological_site",
+        "wikidata": "Q65088734",
+        "wikipedia": "en:Bezabde"
+      }
+    },
+    {
+      "osm": "way/243040539",
+      "name": "Bilali Habeşi Camii",
+      "lat": 37.346124,
+      "lon": 41.8860029,
+      "tags": {
+        "name": "Bilali Habeşi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/12545826497",
+      "name": "Cehennem Deresi Cam Teras",
+      "lat": 37.422229,
+      "lon": 41.9588366,
+      "tags": {
+        "name": "Cehennem Deresi Cam Teras",
+        "tourism": "attraction",
+        "addr:district": "İdil",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/1451106294",
+      "name": "Cizre Barajı Sınırı",
+      "lat": 37.3719453,
+      "lon": 42.1632573,
+      "tags": {
+        "name": "Cizre Barajı Sınırı",
+        "natural": "water"
+      }
+    },
+    {
+      "osm": "node/5500218255",
+      "name": "Cizre Cam Teras",
+      "lat": 37.3232272,
+      "lon": 42.1717929,
+      "tags": {
+        "name": "Cizre Cam Teras",
+        "tourism": "viewpoint"
+      }
+    },
+    {
+      "osm": "node/9605252233",
+      "name": "Cizre Kalesi",
+      "lat": 37.3293541,
+      "lon": 42.1931747,
+      "tags": {
+        "name": "Cizre Kalesi",
+        "name:en": "Citadel of Cizre",
+        "alt_name": "Bırca Belek",
+        "historic": "castle",
+        "wikidata": "Q6970952",
+        "wikipedia": "tr:Cizre Kalesi"
+      }
+    },
+    {
+      "osm": "relation/13945533",
+      "name": "Cizre Ulu Camii",
+      "lat": 37.321548,
+      "lon": 42.1911152,
+      "tags": {
+        "name": "Cizre Ulu Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:street": "Şerafettin Elçi Caddesi",
+        "addr:district": "Cizre",
+        "addr:city": "Şırnak",
+        "wikidata": "Q61072477",
+        "wikipedia": "tr:Cizre Ulu Camii"
+      }
+    },
+    {
+      "osm": "way/304644279",
+      "name": "Cudi Camii",
+      "lat": 37.3339292,
+      "lon": 42.1974971,
+      "tags": {
+        "name": "Cudi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Cizre",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/230416463",
+      "name": "Çarşı Camii",
+      "lat": 37.2483523,
+      "lon": 42.4702669,
+      "tags": {
+        "name": "Çarşı Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Silopi",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "node/7258394687",
+      "name": "Çoban Restorant",
+      "lat": 37.3326871,
+      "lon": 42.1867761,
+      "tags": {
+        "name": "Çoban Restorant",
+        "name:en": "Choban Restaurant (delicious)",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/228782434",
+      "name": "Dicle Cami",
+      "lat": 37.3418785,
+      "lon": 42.1895322,
+      "tags": {
+        "name": "Dicle Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:street": "Ercan Sokak",
+        "addr:district": "Cizre",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "relation/12681056",
+      "name": "Dicle Nehri",
+      "lat": 37.4134405,
+      "lon": 42.043411,
+      "tags": {
+        "name": "Dicle Nehri",
+        "natural": "water",
+        "water": "river"
+      }
+    },
+    {
+      "osm": "relation/12681194",
+      "name": "Dicle Nehri",
+      "lat": 37.3955416,
+      "lon": 42.0877197,
+      "tags": {
+        "name": "Dicle Nehri",
+        "natural": "water",
+        "water": "river"
+      }
+    },
+    {
+      "osm": "relation/12682522",
+      "name": "Dicle Nehri",
+      "lat": 37.4263362,
+      "lon": 41.9964393,
+      "tags": {
+        "name": "Dicle Nehri",
+        "natural": "water",
+        "water": "river"
+      }
+    },
+    {
+      "osm": "relation/12683102",
+      "name": "Dicle Nehri",
+      "lat": 37.4301683,
+      "lon": 41.9533093,
+      "tags": {
+        "name": "Dicle Nehri",
+        "natural": "water",
+        "water": "river"
+      }
+    },
+    {
+      "osm": "relation/12686611",
+      "name": "Dicle Nehri",
+      "lat": 37.4106779,
+      "lon": 41.8944272,
+      "tags": {
+        "name": "Dicle Nehri",
+        "natural": "water",
+        "water": "river"
+      }
+    },
+    {
+      "osm": "relation/12686703",
+      "name": "Dicle Nehri",
+      "lat": 37.4467348,
+      "lon": 41.8533216,
+      "tags": {
+        "name": "Dicle Nehri",
+        "natural": "water",
+        "water": "river"
+      }
+    },
+    {
+      "osm": "relation/3117872",
+      "name": "Dicle Nehri",
+      "lat": 37.3644144,
+      "lon": 42.153002,
+      "tags": {
+        "name": "Dicle Nehri",
+        "natural": "water",
+        "water": "river"
+      }
+    },
+    {
+      "osm": "relation/4142849",
+      "name": "Dicle Nehri",
+      "lat": 37.5251227,
+      "lon": 41.8465751,
+      "tags": {
+        "name": "Dicle Nehri",
+        "natural": "water",
+        "water": "river"
+      }
+    },
+    {
+      "osm": "way/19792309",
+      "name": "Dicle Nehri",
+      "lat": 37.4217786,
+      "lon": 41.9301754,
+      "tags": {
+        "name": "Dicle Nehri",
+        "natural": "water",
+        "water": "river"
+      }
+    },
+    {
+      "osm": "way/19792687",
+      "name": "Dicle Nehri",
+      "lat": 37.425475,
+      "lon": 41.8624895,
+      "tags": {
+        "name": "Dicle Nehri",
+        "natural": "water",
+        "water": "river"
+      }
+    },
+    {
+      "osm": "node/6844119587",
+      "name": "Dilan Hotel",
+      "lat": 37.5210794,
+      "lon": 41.845398,
+      "tags": {
+        "name": "Dilan Hotel",
+        "name:tr": "Dîlan Hotêl",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "way/69981916",
+      "name": "Dirsekli Göleti",
+      "lat": 37.3255111,
+      "lon": 41.8504646,
+      "tags": {
+        "name": "Dirsekli Göleti",
+        "natural": "water",
+        "water": "reservoir",
+        "wikidata": "Q32836727"
+      }
+    },
+    {
+      "osm": "way/1037045026",
+      "name": "Divan Cizre Otel",
+      "lat": 37.3211048,
+      "lon": 42.218555,
+      "tags": {
+        "name": "Divan Cizre Otel",
+        "tourism": "hotel",
+        "building": "yes",
+        "addr:district": "Cizre",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "node/3292229335",
+      "name": "Diyar 21 Kirevem Sofra Salonu",
+      "lat": 37.3159234,
+      "lon": 42.1921392,
+      "tags": {
+        "name": "Diyar 21 Kirevem Sofra Salonu",
+        "amenity": "restaurant",
+        "addr:street": "Devlet Hastanesi Karşısı",
+        "addr:city": "Cizre/Şırnak"
+      }
+    },
+    {
+      "osm": "node/9327964435",
+      "name": "Domino's",
+      "lat": 37.3275452,
+      "lon": 42.1896782,
+      "tags": {
+        "name": "Domino's",
+        "amenity": "fast_food",
+        "cuisine": "pizza"
+      }
+    },
+    {
+      "osm": "node/11394585896",
+      "name": "DönnerGe",
+      "lat": 37.2471352,
+      "lon": 42.4682094,
+      "tags": {
+        "name": "DönnerGe",
+        "amenity": "fast_food"
+      }
+    },
+    {
+      "osm": "way/323030960",
+      "name": "Dörtyol Camii",
+      "lat": 37.3316325,
+      "lon": 42.1852902,
+      "tags": {
+        "name": "Dörtyol Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Cizre",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "node/11394599652",
+      "name": "Ekmek",
+      "lat": 37.2457885,
+      "lon": 42.4719614,
+      "tags": {
+        "name": "Ekmek",
+        "shop": "bakery"
+      }
+    },
+    {
+      "osm": "node/12870285866",
+      "name": "Ekmek",
+      "lat": 37.2480202,
+      "lon": 42.4640388,
+      "tags": {
+        "name": "Ekmek",
+        "shop": "bakery"
+      }
+    },
+    {
+      "osm": "node/13161790884",
+      "name": "Ekmek",
+      "lat": 37.2466583,
+      "lon": 42.4698486,
+      "tags": {
+        "name": "Ekmek",
+        "shop": "bakery"
+      }
+    },
+    {
+      "osm": "way/1034446864",
+      "name": "Ercan Camii",
+      "lat": 37.3438223,
+      "lon": 42.1883784,
+      "tags": {
+        "name": "Ercan Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:street": "Ercan Sokak",
+        "addr:district": "Cizre",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/832659260",
+      "name": "Fatih Camii",
+      "lat": 37.258089,
+      "lon": 42.4756253,
+      "tags": {
+        "name": "Fatih Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Silopi",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/658727885",
+      "name": "Feqiyê Teyran Camii",
+      "lat": 37.3253651,
+      "lon": 42.1889654,
+      "tags": {
+        "name": "Feqiyê Teyran Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Cizre",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/323210805",
+      "name": "Geylani Camii",
+      "lat": 37.5186981,
+      "lon": 42.4528794,
+      "tags": {
+        "name": "Geylani Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/311066461",
+      "name": "Gölet",
+      "lat": 37.6005735,
+      "lon": 42.9706795,
+      "tags": {
+        "name": "Gölet",
+        "natural": "water",
+        "water": "pond"
+      }
+    },
+    {
+      "osm": "way/313545723",
+      "name": "Gölet",
+      "lat": 37.3505713,
+      "lon": 42.0443088,
+      "tags": {
+        "name": "Gölet",
+        "natural": "water",
+        "water": "pond"
+      }
+    },
+    {
+      "osm": "way/313550973",
+      "name": "Gölet",
+      "lat": 37.2650516,
+      "lon": 42.0037349,
+      "tags": {
+        "name": "Gölet",
+        "natural": "water",
+        "water": "pond"
+      }
+    },
+    {
+      "osm": "way/313550976",
+      "name": "Gölet",
+      "lat": 37.2320912,
+      "lon": 42.0668201,
+      "tags": {
+        "name": "Gölet",
+        "natural": "water",
+        "water": "pond"
+      }
+    },
+    {
+      "osm": "way/322451625",
+      "name": "Gölet",
+      "lat": 37.3110801,
+      "lon": 42.08383,
+      "tags": {
+        "name": "Gölet",
+        "natural": "water",
+        "water": "pond"
+      }
+    },
+    {
+      "osm": "way/322452811",
+      "name": "Gölet",
+      "lat": 37.2889974,
+      "lon": 42.0378053,
+      "tags": {
+        "name": "Gölet",
+        "natural": "water",
+        "water": "pond"
+      }
+    },
+    {
+      "osm": "way/323030954",
+      "name": "Gölet",
+      "lat": 37.3458923,
+      "lon": 42.0164561,
+      "tags": {
+        "name": "Gölet",
+        "natural": "water",
+        "water": "pond"
+      }
+    },
+    {
+      "osm": "node/1355518281",
+      "name": "Grand Hotel Mem u Zin",
+      "lat": 37.3330747,
+      "lon": 42.1862343,
+      "tags": {
+        "name": "Grand Hotel Mem u Zin",
+        "tourism": "hotel",
+        "addr:district": "Cizre",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/382837519",
+      "name": "Hacı Ahmet Camii",
+      "lat": 37.3307315,
+      "lon": 41.8721012,
+      "tags": {
+        "name": "Hacı Ahmet Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "İdil",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/492062970",
+      "name": "Hacı Ali Camii",
+      "lat": 37.3368867,
+      "lon": 41.8840814,
+      "tags": {
+        "name": "Hacı Ali Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "İdil",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/1034432684",
+      "name": "Hacı Ferhan Camii",
+      "lat": 37.3442548,
+      "lon": 42.1866394,
+      "tags": {
+        "name": "Hacı Ferhan Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:street": "966. Sokak",
+        "addr:district": "Cizre",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/1029566106",
+      "name": "Hacı Fetullah Camii",
+      "lat": 37.3281048,
+      "lon": 42.1809997,
+      "tags": {
+        "name": "Hacı Fetullah Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:street": "Vatan Sokak",
+        "addr:district": "Cizre",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/365063563",
+      "name": "Hacı Mehmet Ökten Camii",
+      "lat": 37.2391419,
+      "lon": 42.4624712,
+      "tags": {
+        "name": "Hacı Mehmet Ökten Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Silopi",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/342735501",
+      "name": "Hacı Ömer Camii",
+      "lat": 37.3274938,
+      "lon": 42.2194062,
+      "tags": {
+        "name": "Hacı Ömer Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Cizre",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/1029566126",
+      "name": "Hacı Ramazan Camii",
+      "lat": 37.3266287,
+      "lon": 42.183226,
+      "tags": {
+        "name": "Hacı Ramazan Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:street": "Mehmet Akif Sokak",
+        "addr:district": "Cizre",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/835774275",
+      "name": "Hacı Sadık Diri Camiİ",
+      "lat": 37.3176515,
+      "lon": 42.1892578,
+      "tags": {
+        "name": "Hacı Sadık Diri Camiİ",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:street": "Yeni Hal Sokak",
+        "addr:district": "Cizre",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/1349214925",
+      "name": "Hacı Salih Camii",
+      "lat": 37.3310905,
+      "lon": 41.8761233,
+      "tags": {
+        "name": "Hacı Salih Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "İdil",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/1029566131",
+      "name": "Hacı Zakir Camii",
+      "lat": 37.3242208,
+      "lon": 42.1916146,
+      "tags": {
+        "name": "Hacı Zakir Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Cizre",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/835774278",
+      "name": "Haci İsmail Camii",
+      "lat": 37.3185546,
+      "lon": 42.1845029,
+      "tags": {
+        "name": "Haci İsmail Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Cizre",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/95107161",
+      "name": "Halid Bin Velid Camii",
+      "lat": 37.4465505,
+      "lon": 42.8471699,
+      "tags": {
+        "name": "Halid Bin Velid Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/93708013",
+      "name": "Harabeler",
+      "lat": 37.3991366,
+      "lon": 41.7783503,
+      "tags": {
+        "name": "Harabeler",
+        "historic": "ruins",
+        "landuse": "residential"
+      }
+    },
+    {
+      "osm": "way/1029566130",
+      "name": "Hasan Basri Camii",
+      "lat": 37.3242851,
+      "lon": 42.1922014,
+      "tags": {
+        "name": "Hasan Basri Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:street": "Şerafettin Elçi Caddesi",
+        "addr:district": "Cizre",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/1033827592",
+      "name": "Hayırseverler Camii",
+      "lat": 37.3393469,
+      "lon": 42.1820045,
+      "tags": {
+        "name": "Hayırseverler Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Cizre",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/350509028",
+      "name": "Hazreti Bilal Camii",
+      "lat": 37.2494889,
+      "lon": 42.4799266,
+      "tags": {
+        "name": "Hazreti Bilal Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Silopi",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/701923352",
+      "name": "Hazreti Bilal Camii",
+      "lat": 37.521685,
+      "lon": 42.4506827,
+      "tags": {
+        "name": "Hazreti Bilal Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Merkez",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/350509032",
+      "name": "Hazreti Hamza Camii",
+      "lat": 37.2548336,
+      "lon": 42.4683643,
+      "tags": {
+        "name": "Hazreti Hamza Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Silopi",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/826051348",
+      "name": "Hicret Camii",
+      "lat": 37.2100513,
+      "lon": 42.5092389,
+      "tags": {
+        "name": "Hicret Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Silopi",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "node/1365527524",
+      "name": "Hotel Menekse",
+      "lat": 37.5167033,
+      "lon": 42.4635672,
+      "tags": {
+        "name": "Hotel Menekse",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "way/322451623",
+      "name": "Huzur Camii",
+      "lat": 37.3281813,
+      "lon": 42.1890999,
+      "tags": {
+        "name": "Huzur Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Cizre",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "node/6844510085",
+      "name": "Huzur Çay Bahçesi",
+      "lat": 37.5209256,
+      "lon": 41.8450198,
+      "tags": {
+        "name": "Huzur Çay Bahçesi",
+        "name:en": "Huzur Tea Garden",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "way/342803105",
+      "name": "Hz. Caban Camii",
+      "lat": 37.3161159,
+      "lon": 42.1929493,
+      "tags": {
+        "name": "Hz. Caban Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:street": "Amine Yaşın Caddesi",
+        "addr:district": "Cizre",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/285872107",
+      "name": "Hz. Nuh Camii",
+      "lat": 37.3240306,
+      "lon": 42.1878247,
+      "tags": {
+        "name": "Hz. Nuh Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Cizre",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/350509030",
+      "name": "Hz. Nuh Camii",
+      "lat": 37.2539288,
+      "lon": 42.4710932,
+      "tags": {
+        "name": "Hz. Nuh Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Silopi",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/285872108",
+      "name": "Hz. Nuh Türbesi",
+      "lat": 37.324072,
+      "lon": 42.1880652,
+      "tags": {
+        "name": "Hz. Nuh Türbesi",
+        "tourism": "attraction",
+        "building": "yes",
+        "addr:district": "Cizre",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/349732740",
+      "name": "Hz. Yusuf Camii",
+      "lat": 37.2549784,
+      "lon": 42.4649647,
+      "tags": {
+        "name": "Hz. Yusuf Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Silopi",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "relation/10111983",
+      "name": "Ilısu Baraj Gölü",
+      "lat": 37.7454319,
+      "lon": 41.4629725,
+      "tags": {
+        "name": "Ilısu Baraj Gölü",
+        "name:tr": "Ilısu Baraj Gölü",
+        "name:en": "Ilısu Reservoir",
+        "natural": "water",
+        "water": "reservoir",
+        "wikidata": "Q101551504"
+      }
+    },
+    {
+      "osm": "way/288882668",
+      "name": "Ilısu Barajı",
+      "lat": 37.5315611,
+      "lon": 41.8468945,
+      "tags": {
+        "name": "Ilısu Barajı",
+        "name:en": "Illisu Dam",
+        "waterway": "dam",
+        "addr:district": "Dargeçit",
+        "addr:city": "Mardin",
+        "wikidata": "Q1659316",
+        "wikipedia": "tr:Ilısu Barajı ve Hidroelektrik Santrali"
+      }
+    },
+    {
+      "osm": "way/376932803",
+      "name": "İbnül Esir Ciziri Camii",
+      "lat": 37.3236376,
+      "lon": 42.1920117,
+      "tags": {
+        "name": "İbnül Esir Ciziri Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Cizre",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/222457387",
+      "name": "İdil Camii",
+      "lat": 37.3398511,
+      "lon": 41.8817302,
+      "tags": {
+        "name": "İdil Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "İdil",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/93601800",
+      "name": "İdil Merkez Camii",
+      "lat": 37.3400126,
+      "lon": 41.8918411,
+      "tags": {
+        "name": "İdil Merkez Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "İdil",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/374714821",
+      "name": "İdil Öğretmenevi",
+      "lat": 37.3388343,
+      "lon": 41.8966297,
+      "tags": {
+        "name": "İdil Öğretmenevi",
+        "tourism": "hotel",
+        "building": "hotel",
+        "addr:street": "Hükümet Caddesi",
+        "addr:district": "İdil",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/704212057",
+      "name": "İmam Şafii Camii",
+      "lat": 37.4682373,
+      "lon": 41.9188759,
+      "tags": {
+        "name": "İmam Şafii Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/323030961",
+      "name": "İpek Yolu Camii",
+      "lat": 37.3285133,
+      "lon": 42.1845568,
+      "tags": {
+        "name": "İpek Yolu Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Cizre",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "node/5279135082",
+      "name": "Judi Dagh Sennacherib Panel I",
+      "lat": 37.3896936,
+      "lon": 42.3315014,
+      "tags": {
+        "name": "Judi Dagh Sennacherib Panel I",
+        "historic": "archaeological_site"
+      }
+    },
+    {
+      "osm": "node/5279219679",
+      "name": "Judi Dagh Sennacherib Panel II",
+      "lat": 37.3923021,
+      "lon": 42.3288972,
+      "tags": {
+        "name": "Judi Dagh Sennacherib Panel II",
+        "historic": "archaeological_site"
+      }
+    },
+    {
+      "osm": "node/5279228595",
+      "name": "Judi Dagh Sennacherib Panel IV",
+      "lat": 37.3982535,
+      "lon": 42.3283785,
+      "tags": {
+        "name": "Judi Dagh Sennacherib Panel IV",
+        "historic": "archaeological_site"
+      }
+    },
+    {
+      "osm": "node/5279237849",
+      "name": "Judi Dagh Sennacherib Panel V",
+      "lat": 37.396683,
+      "lon": 42.3291429,
+      "tags": {
+        "name": "Judi Dagh Sennacherib Panel V",
+        "historic": "archaeological_site"
+      }
+    },
+    {
+      "osm": "node/5279240905",
+      "name": "Judi Dagh Sennacherib Panel VII",
+      "lat": 37.3509256,
+      "lon": 42.4311107,
+      "tags": {
+        "name": "Judi Dagh Sennacherib Panel VII",
+        "historic": "archaeological_site"
+      }
+    },
+    {
+      "osm": "way/476283426",
+      "name": "Kampüs Camii",
+      "lat": 37.5071928,
+      "lon": 42.4294907,
+      "tags": {
+        "name": "Kampüs Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/739587707",
+      "name": "Kavşaktepe Barajı",
+      "lat": 37.3937074,
+      "lon": 42.8683343,
+      "tags": {
+        "name": "Kavşaktepe Barajı",
+        "name:en": "Kavşaktepe Dam",
+        "waterway": "dam",
+        "wikidata": "Q15234767",
+        "wikipedia": "en:Kavşaktepe Dam"
+      }
+    },
+    {
+      "osm": "node/6844729186",
+      "name": "Kaya Kardeşler Otel",
+      "lat": 37.5207474,
+      "lon": 41.8453976,
+      "tags": {
+        "name": "Kaya Kardeşler Otel",
+        "name:en": "Kaya Kardeşler Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "node/6844729185",
+      "name": "Kaya Lokanta Kardeşler",
+      "lat": 37.5208096,
+      "lon": 41.8456057,
+      "tags": {
+        "name": "Kaya Lokanta Kardeşler",
+        "name:en": "Kaya Restaurant",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/3509947093",
+      "name": "Kervansaray Et Lokantası",
+      "lat": 37.340475,
+      "lon": 41.893603,
+      "tags": {
+        "name": "Kervansaray Et Lokantası",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/285872103",
+      "name": "Kırmızı Medrese",
+      "lat": 37.3251463,
+      "lon": 42.1881523,
+      "tags": {
+        "name": "Kırmızı Medrese",
+        "tourism": "attraction",
+        "building": "yes",
+        "addr:street": "Şen Caddesi",
+        "addr:district": "Cizre",
+        "addr:city": "Şırnak",
+        "wikidata": "Q6007763",
+        "wikipedia": "tr:Kızıl Medrese"
+      }
+    },
+    {
+      "osm": "way/304644283",
+      "name": "Kocapınar Camii",
+      "lat": 37.2925886,
+      "lon": 42.0659992,
+      "tags": {
+        "name": "Kocapınar Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Cizre",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/376932804",
+      "name": "Kumru Camii",
+      "lat": 37.3242493,
+      "lon": 42.1901633,
+      "tags": {
+        "name": "Kumru Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Cizre",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/749766507",
+      "name": "Küba Camii",
+      "lat": 37.3140613,
+      "lon": 42.1866217,
+      "tags": {
+        "name": "Küba Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:street": "792. Sokak",
+        "addr:district": "Cizre",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "node/1103022922",
+      "name": "Kütnüs Höyük",
+      "lat": 37.2617676,
+      "lon": 42.345711,
+      "tags": {
+        "name": "Kütnüs Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "node/8807180052",
+      "name": "Mem û Zîn",
+      "lat": 37.3216291,
+      "lon": 42.186734,
+      "tags": {
+        "name": "Mem û Zîn",
+        "tourism": "attraction",
+        "wikidata": "Q1299310",
+        "wikipedia": "tr:Mem û Zîn"
+      }
+    },
+    {
+      "osm": "way/951495108",
+      "name": "Mem û Zîn Mezarı",
+      "lat": 37.3215148,
+      "lon": 42.1867721,
+      "tags": {
+        "name": "Mem û Zîn Mezarı",
+        "historic": "tomb",
+        "religion": "muslim",
+        "building": "mosque",
+        "wikidata": "Q1299310",
+        "wikipedia": "tr:Mem û Zîn"
+      }
+    },
+    {
+      "osm": "way/349727999",
+      "name": "Merkez Camii",
+      "lat": 37.2448911,
+      "lon": 42.4672932,
+      "tags": {
+        "name": "Merkez Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Silopi",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/384568455",
+      "name": "Mescid-i Aksa Camii",
+      "lat": 37.2208905,
+      "lon": 42.499004,
+      "tags": {
+        "name": "Mescid-i Aksa Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Silopi",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/438393773",
+      "name": "Miraç Camii",
+      "lat": 37.247096,
+      "lon": 42.4542553,
+      "tags": {
+        "name": "Miraç Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Silopi",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/1414414711",
+      "name": "Misafirhane",
+      "lat": 37.5010531,
+      "lon": 42.4252406,
+      "tags": {
+        "name": "Misafirhane",
+        "tourism": "guest_house",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/1456741887",
+      "name": "Mor Dodo Kilisesi",
+      "lat": 37.3104731,
+      "lon": 41.6198967,
+      "tags": {
+        "name": "Mor Dodo Kilisesi",
+        "name:en": "Church of Mordodo",
+        "amenity": "place_of_worship",
+        "religion": "christian",
+        "building": "yes",
+        "addr:district": "İdil",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/1456743634",
+      "name": "Mor Kuryakus Kilisesi",
+      "lat": 37.3089793,
+      "lon": 41.6239607,
+      "tags": {
+        "name": "Mor Kuryakus Kilisesi",
+        "amenity": "place_of_worship",
+        "religion": "christian",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/1456741895",
+      "name": "Mor Şalitu Kilisesi",
+      "lat": 37.3069304,
+      "lon": 41.6217482,
+      "tags": {
+        "name": "Mor Şalitu Kilisesi",
+        "name:en": "Mor Salito",
+        "amenity": "place_of_worship",
+        "religion": "christian",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/1341748250",
+      "name": "Musatepe Baraj Gölü",
+      "lat": 37.3836085,
+      "lon": 42.9088809,
+      "tags": {
+        "name": "Musatepe Baraj Gölü",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/739600783",
+      "name": "Musatepe Barajı",
+      "lat": 37.3877894,
+      "lon": 42.8990599,
+      "tags": {
+        "name": "Musatepe Barajı",
+        "name:en": "Musatepe Dam",
+        "waterway": "dam",
+        "wikidata": "Q15260342",
+        "wikipedia": "en:Musatepe Dam"
+      }
+    },
+    {
+      "osm": "way/95107053",
+      "name": "Müzirik Gölü",
+      "lat": 37.610518,
+      "lon": 42.9440614,
+      "tags": {
+        "name": "Müzirik Gölü",
+        "natural": "water",
+        "water": "pond"
+      }
+    },
+    {
+      "osm": "way/827367909",
+      "name": "Nebi Camii",
+      "lat": 37.2482564,
+      "lon": 42.4835735,
+      "tags": {
+        "name": "Nebi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Silopi",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/385073523",
+      "name": "Nerdiş Dinlenme Tesisleri",
+      "lat": 37.2673695,
+      "lon": 42.3156405,
+      "tags": {
+        "name": "Nerdiş Dinlenme Tesisleri",
+        "amenity": "restaurant",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/427599379",
+      "name": "Nergiz Cami",
+      "lat": 37.3306541,
+      "lon": 42.181479,
+      "tags": {
+        "name": "Nergiz Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Cizre/Şırnak"
+      }
+    },
+    {
+      "osm": "way/95066377",
+      "name": "Nervan Tepe",
+      "lat": 37.2075065,
+      "lon": 42.4192136,
+      "tags": {
+        "name": "Nervan Tepe",
+        "alt_name": "Nehirvan",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/256851246",
+      "name": "Neşe Camii",
+      "lat": 37.2502329,
+      "lon": 42.4720655,
+      "tags": {
+        "name": "Neşe Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Silopi",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/1374360948",
+      "name": "Nuh Nebi Camii ve Medresesi",
+      "lat": 37.2447927,
+      "lon": 42.5184065,
+      "tags": {
+        "name": "Nuh Nebi Camii ve Medresesi",
+        "historic": "ruins",
+        "wikidata": "Q127787905"
+      }
+    },
+    {
+      "osm": "way/492567916",
+      "name": "Nur Camii",
+      "lat": 37.3428686,
+      "lon": 41.8905003,
+      "tags": {
+        "name": "Nur Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/833829359",
+      "name": "Nur Camii",
+      "lat": 37.2481317,
+      "lon": 42.4664614,
+      "tags": {
+        "name": "Nur Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Silopi",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "node/4415875090",
+      "name": "özenler otel",
+      "lat": 37.2481388,
+      "lon": 42.4627247,
+      "tags": {
+        "name": "özenler otel",
+        "tourism": "hotel",
+        "addr:street": "Şht. Cemalettin AVCI Cd."
+      }
+    },
+    {
+      "osm": "node/8036314085",
+      "name": "Pasaport Pizza",
+      "lat": 37.5203435,
+      "lon": 42.4546591,
+      "tags": {
+        "name": "Pasaport Pizza",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/427599386",
+      "name": "Peygamber Camii",
+      "lat": 37.3353547,
+      "lon": 42.1750226,
+      "tags": {
+        "name": "Peygamber Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:street": "Sırt Sokak",
+        "addr:district": "Cizre",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "node/6426686431",
+      "name": "Piknik Alanı",
+      "lat": 37.3293561,
+      "lon": 41.864797,
+      "tags": {
+        "name": "Piknik Alanı",
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "osm": "node/6837779541",
+      "name": "Piknik Alanı",
+      "lat": 37.3328749,
+      "lon": 41.8520014,
+      "tags": {
+        "name": "Piknik Alanı",
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "osm": "way/829582891",
+      "name": "Piknik Alanı",
+      "lat": 37.4676633,
+      "lon": 41.9263301,
+      "tags": {
+        "name": "Piknik Alanı",
+        "tourism": "picnic_site",
+        "addr:district": "Güçlükonak",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "node/2647288554",
+      "name": "Pinaka",
+      "lat": 37.4082731,
+      "lon": 42.077108,
+      "tags": {
+        "name": "Pinaka",
+        "name:en": "Pinaka",
+        "alt_name": "Xirbeyên Finikê",
+        "historic": "castle",
+        "place": "locality",
+        "wikidata": "Q1417206",
+        "wikipedia": "en:Finik"
+      }
+    },
+    {
+      "osm": "way/1304643099",
+      "name": "Qesra Elo Dîno",
+      "lat": 37.4343213,
+      "lon": 41.941223,
+      "tags": {
+        "name": "Qesra Elo Dîno",
+        "historic": "building",
+        "building": "yes",
+        "addr:district": "İdil",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "node/12301541980",
+      "name": "Quba Pîroz",
+      "lat": 37.2800455,
+      "lon": 41.5690965,
+      "tags": {
+        "name": "Quba Pîroz",
+        "amenity": "place_of_worship"
+      }
+    },
+    {
+      "osm": "node/12301541884",
+      "name": "Quba Xatuna Fexra",
+      "lat": 37.2799131,
+      "lon": 41.568166,
+      "tags": {
+        "name": "Quba Xatuna Fexra",
+        "amenity": "place_of_worship"
+      }
+    },
+    {
+      "osm": "way/365063569",
+      "name": "Rahmet Camii",
+      "lat": 37.2499975,
+      "lon": 42.4625396,
+      "tags": {
+        "name": "Rahmet Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Silopi",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/768608284",
+      "name": "Rubaikale",
+      "lat": 37.2168718,
+      "lon": 42.3486672,
+      "tags": {
+        "name": "Rubaikale",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/792270565",
+      "name": "Salihiye Camii",
+      "lat": 37.3438833,
+      "lon": 41.8847536,
+      "tags": {
+        "name": "Salihiye Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "İdil",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "node/1103022740",
+      "name": "Sarıköy Höyüğü",
+      "lat": 37.2871865,
+      "lon": 41.6226107,
+      "tags": {
+        "name": "Sarıköy Höyüğü",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/1359555655",
+      "name": "Sefine Camii",
+      "lat": 37.3390373,
+      "lon": 41.8846376,
+      "tags": {
+        "name": "Sefine Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/793837488",
+      "name": "Seyit Nüsret Camii",
+      "lat": 37.3261394,
+      "lon": 42.186672,
+      "tags": {
+        "name": "Seyit Nüsret Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:street": "Özalp Sokak",
+        "addr:district": "Cizre",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "relation/10225740",
+      "name": "Silopi Baraj Gölü",
+      "lat": 37.3491201,
+      "lon": 42.7242566,
+      "tags": {
+        "name": "Silopi Baraj Gölü",
+        "name:tr": "Silopi Baraj Gölü",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/514781152",
+      "name": "Silopi Barajı",
+      "lat": 37.3388633,
+      "lon": 42.7270822,
+      "tags": {
+        "name": "Silopi Barajı",
+        "name:tr": "Silopi Barajı",
+        "waterway": "dam"
+      }
+    },
+    {
+      "osm": "way/261692284",
+      "name": "Silopi Grand Hotel",
+      "lat": 37.2410452,
+      "lon": 42.4795047,
+      "tags": {
+        "name": "Silopi Grand Hotel",
+        "tourism": "hotel",
+        "building": "yes",
+        "addr:district": "Silopi",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "node/8765774317",
+      "name": "Sinan restorant",
+      "lat": 37.3331001,
+      "lon": 42.1858892,
+      "tags": {
+        "name": "Sinan restorant",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/256851252",
+      "name": "Ş. Ebubekir Camii",
+      "lat": 37.2556425,
+      "lon": 42.473764,
+      "tags": {
+        "name": "Ş. Ebubekir Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Silopi",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/1034488155",
+      "name": "Şehit M. Zeki Atak Camii",
+      "lat": 37.340093,
+      "lon": 42.1880322,
+      "tags": {
+        "name": "Şehit M. Zeki Atak Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:street": "Sultan Sokak",
+        "addr:district": "Cizre",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/791536758",
+      "name": "Şehr-i Nuh Otel",
+      "lat": 37.5129364,
+      "lon": 42.4398692,
+      "tags": {
+        "name": "Şehr-i Nuh Otel",
+        "tourism": "hotel",
+        "building": "yes",
+        "addr:district": "Merkez",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/491552309",
+      "name": "Şeyh Hasan Camii",
+      "lat": 37.3430026,
+      "lon": 41.8861994,
+      "tags": {
+        "name": "Şeyh Hasan Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "İdil",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/243040551",
+      "name": "Şeyh Nurullah Camii",
+      "lat": 37.3408547,
+      "lon": 41.8976207,
+      "tags": {
+        "name": "Şeyh Nurullah Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "İdil",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/342800160",
+      "name": "Şeyh Seyda Camii",
+      "lat": 37.327709,
+      "lon": 42.1906723,
+      "tags": {
+        "name": "Şeyh Seyda Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Cizre",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/304644281",
+      "name": "Şeyh Sıraç Camii",
+      "lat": 37.335759,
+      "lon": 42.1831522,
+      "tags": {
+        "name": "Şeyh Sıraç Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Cizre",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/739582924",
+      "name": "Şırnak Barajı",
+      "lat": 37.4409896,
+      "lon": 42.7336414,
+      "tags": {
+        "name": "Şırnak Barajı",
+        "name:en": "Şırnak Dam",
+        "waterway": "dam",
+        "wikidata": "Q16900232",
+        "wikipedia": "en:Şırnak Dam"
+      }
+    },
+    {
+      "osm": "relation/10225673",
+      "name": "Şırnak Barajı Gölü",
+      "lat": 37.4370773,
+      "lon": 42.7482007,
+      "tags": {
+        "name": "Şırnak Barajı Gölü",
+        "name:en": "Şırnak Reservoir",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "node/7794070332",
+      "name": "Şırnak Polis Evi",
+      "lat": 37.5217732,
+      "lon": 42.4522472,
+      "tags": {
+        "name": "Şırnak Polis Evi",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "osm": "way/183434242",
+      "name": "Takyan Höyük",
+      "lat": 37.1795003,
+      "lon": 42.3954116,
+      "tags": {
+        "name": "Takyan Höyük",
+        "alt_name": "Takyan Tepe Höyüğü",
+        "tourism": "attraction",
+        "historic": "archaeological_site",
+        "wikipedia": "tr:Takyan Tepe Höyüğü"
+      }
+    },
+    {
+      "osm": "node/1103021400",
+      "name": "Takyan Tepe",
+      "lat": 37.1644579,
+      "lon": 42.4103607,
+      "tags": {
+        "name": "Takyan Tepe",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "node/13355944228",
+      "name": "Taziye Evi",
+      "lat": 37.3439268,
+      "lon": 41.8848891,
+      "tags": {
+        "name": "Taziye Evi",
+        "amenity": "place_of_worship"
+      }
+    },
+    {
+      "osm": "node/1103022954",
+      "name": "Tepeli Höyüğü",
+      "lat": 37.3218414,
+      "lon": 41.7977149,
+      "tags": {
+        "name": "Tepeli Höyüğü",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/312480705",
+      "name": "Tireras Höyük",
+      "lat": 37.1496607,
+      "lon": 41.7375546,
+      "tags": {
+        "name": "Tireras Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/905924340",
+      "name": "Uludere İnceler Baraj Gölü",
+      "lat": 37.4195151,
+      "lon": 42.8140887,
+      "tags": {
+        "name": "Uludere İnceler Baraj Gölü",
+        "name:en": "Uludere İnceler Reservoir",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/739587704",
+      "name": "Uludere İnceler Barajı",
+      "lat": 37.4263604,
+      "lon": 42.8026502,
+      "tags": {
+        "name": "Uludere İnceler Barajı",
+        "name:en": "Uludere Dam",
+        "alt_name": "İnceler Barajı;Uludere Barajı",
+        "waterway": "dam",
+        "wikidata": "Q16902298",
+        "wikipedia": "en:Uludere Dam"
+      }
+    },
+    {
+      "osm": "way/792160263",
+      "name": "Yeni Camii",
+      "lat": 37.3411926,
+      "lon": 41.8892654,
+      "tags": {
+        "name": "Yeni Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "İdil",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/492558531",
+      "name": "Yeni Konutlar Camii",
+      "lat": 37.3356878,
+      "lon": 41.8758752,
+      "tags": {
+        "name": "Yeni Konutlar Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "İdil",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "way/258110640",
+      "name": "Yenişehir Camii",
+      "lat": 37.2548283,
+      "lon": 42.457734,
+      "tags": {
+        "name": "Yenişehir Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Silopi",
+        "addr:city": "Şırnak"
+      }
+    },
+    {
+      "osm": "node/13789757801",
+      "name": "Zeki Ustanın yeri",
+      "lat": 37.3398859,
+      "lon": 41.8936607,
+      "tags": {
+        "name": "Zeki Ustanın yeri",
+        "amenity": "restaurant",
+        "cuisine": "turkish"
+      }
+    },
+    {
+      "osm": "relation/18486754",
+      "name": "نهر الخابور",
+      "lat": 37.2195401,
+      "lon": 42.7667215,
+      "tags": {
+        "name": "نهر الخابور",
+        "name:tr": "Habur Çayı",
+        "name:en": "Khabur River",
+        "natural": "water",
+        "water": "river",
+        "wikidata": "Q607977",
+        "wikipedia": "ar:خابور (دجلة)"
+      }
+    },
+    {
+      "osm": "relation/109282",
+      "name": "نهر دجلة",
+      "lat": 36.1405799,
+      "lon": 42.890627,
+      "tags": {
+        "name": "نهر دجلة",
+        "name:tr": "Dicle",
+        "name:en": "Tigers",
+        "natural": "water",
+        "water": "river",
+        "wikidata": "Q35591",
+        "wikipedia": "ar:دجلة"
+      }
+    }
+  ]
+}

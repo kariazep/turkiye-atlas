@@ -1,0 +1,3421 @@
+{
+  "attribution": "Wikidata, CC0 1.0",
+  "fetchedOn": "2026-12-14",
+  "iso": "TR-80",
+  "count": 339,
+  "items": [
+    {
+      "qid": "Q6018989",
+      "label": "7 Ocak Stadyumu",
+      "description": "Osmaniye'de bulunan profesyonel stadyum",
+      "lat": 37.0733,
+      "lon": 36.2396,
+      "instanceOf": [
+        "futbol sahası",
+        "futbol stadyumu",
+        "stadyum"
+      ]
+    },
+    {
+      "qid": "Q31386105",
+      "label": "Ada Tepe",
+      "description": "Osmaniye, Türkiye'de tepe",
+      "lat": 37.2765,
+      "lon": 36.6617,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q139427070",
+      "label": "Ağca Beyzade Mehmet Ağa Kümbeti",
+      "description": "Bahçe'de kümbet",
+      "lat": 37.196518324,
+      "lon": 36.573777241,
+      "instanceOf": [
+        "kümbet"
+      ]
+    },
+    {
+      "qid": "Q127632847",
+      "label": "Ağcabey Camii",
+      "description": "Bahçe, Osmaniye'de cami",
+      "lat": 37.2039452,
+      "lon": 36.5825081,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q10731493",
+      "label": "Akçakoyunlu",
+      "description": "Düziçi, Osmaniye, Türkiye'de köy",
+      "lat": 37.185833333,
+      "lon": 36.421111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q32202081",
+      "label": "Akçasu",
+      "description": "Osmaniye'de akarsu",
+      "lat": 37.141111111,
+      "lon": 36.211388888,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q10731533",
+      "label": "Akçataş",
+      "description": "Sumbas, Osmaniye, Türkiye'de köy",
+      "lat": 37.45176,
+      "lon": 35.93608,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10731263",
+      "label": "Akdam",
+      "description": "Sumbas, Osmaniye, Türkiye'de köy",
+      "lat": 37.478333333,
+      "lon": 35.985,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10731331",
+      "label": "Akköprü",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.357777777,
+      "lon": 35.916666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10731352",
+      "label": "Akova",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.3220843,
+      "lon": 35.993247,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10731432",
+      "label": "Akyar",
+      "description": "mahalle (administrative quarter) in central district, Osmaniye, south-central Turkey",
+      "lat": 37.053611111,
+      "lon": 36.2,
+      "instanceOf": [
+        "mahalle"
+      ]
+    },
+    {
+      "qid": "Q55603498",
+      "label": "Alacami",
+      "description": "Kadirli'de bir cami",
+      "lat": 37.3730519,
+      "lon": 36.1028042,
+      "instanceOf": [
+        "cami",
+        "eski kilise"
+      ]
+    },
+    {
+      "qid": "Q10732009",
+      "label": "Alibeyli",
+      "description": "Sumbas, Osmaniye, Türkiye'de köy",
+      "lat": 37.438333333,
+      "lon": 36.059166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10732015",
+      "label": "Alibozlu",
+      "description": "Düziçi, Osmaniye, Türkiye'de köy",
+      "lat": 37.288888888,
+      "lon": 36.426666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10733539",
+      "label": "Anberinarkı",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.340277777,
+      "lon": 36.062222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34833390",
+      "label": "Ardıçlı Tepe",
+      "description": "Türkiye'de tepe",
+      "lat": 36.934166666,
+      "lon": 36.440833333,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q10735485",
+      "label": "Arıcaklı",
+      "description": "Bahçe, Osmaniye, Türkiye'de köy",
+      "lat": 37.189505514,
+      "lon": 36.613935323,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10735504",
+      "label": "Arıklıkaş",
+      "description": "Bahçe, Osmaniye, Türkiye'de köy",
+      "lat": 37.190808487,
+      "lon": 36.508875769,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139420123",
+      "label": "Arıklıkaş Su Kemeri",
+      "description": "Bahçe'de su kemeri",
+      "lat": 37.17707714,
+      "lon": 36.506642932,
+      "instanceOf": [
+        "su kemeri"
+      ]
+    },
+    {
+      "qid": "Q10735262",
+      "label": "Armağanlı",
+      "lat": 37.466666666,
+      "lon": 36.05,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q11839283",
+      "label": "Arslanlı",
+      "description": "Osmaniye Merkez, Türkiye'de köy",
+      "lat": 37.124444444,
+      "lon": 36.286111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10735388",
+      "label": "Aslanpınarı",
+      "description": "Toprakkale, Osmaniye, Türkiye'de köy",
+      "lat": 37.103611111,
+      "lon": 36.123055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q101554260",
+      "label": "Aslantaş Baraj Gölü",
+      "description": "reservoir in Turkey",
+      "lat": 37.346944444,
+      "lon": 36.285277777,
+      "instanceOf": [
+        "baraj gölü"
+      ]
+    },
+    {
+      "qid": "Q1090378",
+      "label": "Aslantaş Barajı ve Hidroelektrik Santrali",
+      "description": "dam in Turkey",
+      "lat": 37.27288,
+      "lon": 36.27096,
+      "instanceOf": [
+        "baraj",
+        "hidroelektrik santral"
+      ]
+    },
+    {
+      "qid": "Q10736706",
+      "label": "Aşağıarıcaklı",
+      "description": "Bahçe, Osmaniye, Türkiye'de köy",
+      "lat": 37.177427124,
+      "lon": 36.626023626,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10736720",
+      "label": "Aşağıbozkuyu",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.263055555,
+      "lon": 36.115277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10736840",
+      "label": "Aşağıçiyanlı",
+      "description": "Osmaniye, Türkiye'de bir köy",
+      "lat": 37.314722222,
+      "lon": 35.948055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10736757",
+      "label": "Aşağıkaradere",
+      "description": "Bahçe, Osmaniye, Türkiye'de köy",
+      "lat": 37.216825534,
+      "lon": 36.602113915,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139429364",
+      "label": "Aşılı Kalesi",
+      "description": "Kadirli'de kale",
+      "lat": 37.585513596,
+      "lon": 36.250307522,
+      "instanceOf": [
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q3866787",
+      "label": "Atalan",
+      "description": "Osmaniye, Türkiye'de bir köy",
+      "lat": 37.26039,
+      "lon": 36.34316,
+      "instanceOf": [
+        "belde",
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q370080",
+      "label": "Avrupa rotası E90",
+      "description": "Avrupa'da otoyol",
+      "lat": 37.98083333,
+      "lon": 13.66916667,
+      "instanceOf": [
+        "kara yolu"
+      ]
+    },
+    {
+      "qid": "Q10736527",
+      "label": "Aydınlar",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.351388888,
+      "lon": 36.006111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q85550659",
+      "label": "Ayran Tren İstasyonu",
+      "description": "Osmaniye, Türkiye'de bir tren istasyonu",
+      "lat": 37.1833743,
+      "lon": 36.6195166,
+      "instanceOf": [
+        "tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q10736600",
+      "label": "Azaplı",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.3825,
+      "lon": 36.022222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q126823878",
+      "label": "Babaoğlan Kalesi",
+      "description": "Osmaniye merkezde kale",
+      "lat": 37.243161111,
+      "lon": 36.187547222,
+      "instanceOf": [
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q6874302",
+      "label": "Bahadırlı",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.335258333,
+      "lon": 36.242744444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q2672796",
+      "label": "Bahçe",
+      "description": "district of Osmaniye, south-central Turkey",
+      "lat": 37.201111111,
+      "lon": 36.576944444,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q691646",
+      "label": "Bahçe",
+      "description": "Osmaniye'nin ilçesi",
+      "lat": 37.203888888,
+      "lon": 36.5825,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q55566703",
+      "label": "Bahçe Bucağı",
+      "description": "sub-district (bucak) in Turkey",
+      "lat": 37.201111111,
+      "lon": 36.5775,
+      "instanceOf": [
+        "ülkelerin üçüncü seviye idari alt bölümü"
+      ]
+    },
+    {
+      "qid": "Q131902371",
+      "label": "Bahçe Kalesi",
+      "description": "Bahçe'de kale",
+      "lat": 37.2009277,
+      "lon": 36.5835495,
+      "instanceOf": [
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q4843079",
+      "label": "Bahçe Rüzgâr Enerji Santrali",
+      "description": "Wind farm in Turkey",
+      "lat": 37.17988,
+      "lon": 36.60971,
+      "instanceOf": [
+        "rüzgâr çiftliği"
+      ]
+    },
+    {
+      "qid": "Q43398827",
+      "label": "Bahçe Tren İstasyonu",
+      "description": "Osmaniye, Türkiye'de tren istasyonu",
+      "lat": 37.187101,
+      "lon": 36.5588876,
+      "instanceOf": [
+        "tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q117705857",
+      "label": "Bahçe-Nurdağı Tüneli",
+      "description": "Osmaniye ve Gaziantep, Türkiye'de bir demiryolu tüneli",
+      "lat": 37.188425,
+      "lon": 36.56317726,
+      "instanceOf": [
+        "demir yolu tüneli"
+      ]
+    },
+    {
+      "qid": "Q20471497",
+      "label": "Bahçeköy",
+      "description": "Osmaniye Merkez, Türkiye'de köy",
+      "lat": 37.204166666,
+      "lon": 36.175,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q85550657",
+      "label": "Bahçeşehir Tren İstasyonu",
+      "description": "Osmaniye, Türkiye'de bir tren istasyonu",
+      "lat": 37.2015722,
+      "lon": 36.5779129,
+      "instanceOf": [
+        "tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q6856589",
+      "label": "Bayındırlı",
+      "description": "Düziçi, Osmaniye, Türkiye'de köy",
+      "lat": 37.310833333,
+      "lon": 36.380833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10738764",
+      "label": "Bekdemir",
+      "description": "Bahçe, Osmaniye, Türkiye'de köy",
+      "lat": 37.241186856,
+      "lon": 36.577911717,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6852518",
+      "label": "Bekereci",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.360277777,
+      "lon": 36.231388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139431198",
+      "label": "Bela Bartok Müzesi",
+      "description": "Osmaniye merkezde sergi alanı",
+      "lat": 37.0551682,
+      "lon": 36.2235641,
+      "instanceOf": [
+        "tarihî bina"
+      ]
+    },
+    {
+      "qid": "Q32139630",
+      "label": "Beşikdüldül Tepe",
+      "description": "Osmaniye, Türkiye'de tepe",
+      "lat": 37.3479,
+      "lon": 36.5134,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q31534890",
+      "label": "Bileklibaşı Tepesi",
+      "description": "Osmaniye, Türkiye'de tepe",
+      "lat": 36.990833333,
+      "lon": 36.416944444,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q6838365",
+      "label": "Bostanlar",
+      "description": "Düziçi, Osmaniye, Türkiye'de köy",
+      "lat": 37.252222222,
+      "lon": 36.390277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4825677",
+      "label": "Böcekli",
+      "description": "Düziçi'nin beldesi",
+      "lat": 37.2979669,
+      "lon": 36.3604191,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q31529153",
+      "label": "Buca Dağı",
+      "description": "Türkiye'de dağ",
+      "lat": 37.5737,
+      "lon": 36.1857,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q10741709",
+      "label": "Burgaçlı",
+      "description": "Bahçe, Osmaniye, Türkiye'de köy",
+      "lat": 37.19334753,
+      "lon": 36.46383576,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q49173864",
+      "label": "Burunsuz Yayla",
+      "description": "hilly region and summer colony in Turkey",
+      "lat": 36.993888888,
+      "lon": 36.489722222,
+      "instanceOf": [
+        "yayla",
+        "yüksek arazi"
+      ]
+    },
+    {
+      "qid": "Q49173881",
+      "label": "Büyükkureci Yaylası",
+      "description": "hilly region and summer colony in Turkey",
+      "lat": 36.976388888,
+      "lon": 36.359166666,
+      "instanceOf": [
+        "yayla",
+        "yüksek arazi"
+      ]
+    },
+    {
+      "qid": "Q10743025",
+      "label": "Büyüktüysüz",
+      "lat": 37.028055555,
+      "lon": 36.098888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q135582580",
+      "label": "Castabala Su Kemeri",
+      "description": "Osmaniye merkezde su kemeri",
+      "lat": 37.20676,
+      "lon": 36.242924,
+      "instanceOf": [
+        "su kemeri"
+      ]
+    },
+    {
+      "qid": "Q139428384",
+      "label": "Cebelibereket Sancağı Hükümet Konağı",
+      "description": "Osmaniye merkezde kamusal yapı",
+      "lat": 37.048947421,
+      "lon": 36.431260634,
+      "instanceOf": [
+        "kamu binası"
+      ]
+    },
+    {
+      "qid": "Q139422851",
+      "label": "Cemal Paşa Köprüsü",
+      "description": "Kadirli'de köprü",
+      "lat": 37.372553054,
+      "lon": 36.093183493,
+      "instanceOf": [
+        "köprü"
+      ]
+    },
+    {
+      "qid": "Q5065750",
+      "label": "Cevdetiye",
+      "description": "town in Osmaniye Province, Turkey",
+      "lat": 37.13333333,
+      "lon": 36.2,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q10750702",
+      "label": "Coşkunlar",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.283611111,
+      "lon": 36.016666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31534954",
+      "label": "Curukbaş Tepesi",
+      "description": "Osmaniye, Türkiye'de tepe",
+      "lat": 36.939166666,
+      "lon": 36.456111111,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q49173904",
+      "label": "Çağlayan Yaylası",
+      "description": "hilly region and summer colony in Turkey",
+      "lat": 36.989444444,
+      "lon": 36.364722222,
+      "instanceOf": [
+        "yayla",
+        "yüksek arazi"
+      ]
+    },
+    {
+      "qid": "Q6479748",
+      "label": "Çağşak",
+      "description": "Osmaniye Merkez, Türkiye'de köy",
+      "lat": 37.140555555,
+      "lon": 36.360277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34823381",
+      "label": "Çal Dağı",
+      "description": "mountain in Osmaniye Province, Turkey",
+      "lat": 37.5358,
+      "lon": 36.0892,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q6492710",
+      "label": "Çamiçi",
+      "lat": 37.221944444,
+      "lon": 36.443055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34823866",
+      "label": "Çamlık Tepe",
+      "description": "Türkiye'de tepe",
+      "lat": 36.984444444,
+      "lon": 36.403888888,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q65406385",
+      "label": "Çardak",
+      "description": "Osmaniye Merkez, Türkiye'de köy",
+      "lat": 37.089444444,
+      "lon": 36.298611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q126722333",
+      "label": "Çardak Kalesi",
+      "description": "Osmaniye merkezde kale",
+      "lat": 37.074183333,
+      "lon": 36.318994444,
+      "instanceOf": [
+        "kale",
+        "kale harabesi"
+      ]
+    },
+    {
+      "qid": "Q6487492",
+      "label": "Çatak",
+      "description": "Düziçi, Osmaniye, Türkiye'de köy",
+      "lat": 37.295277777,
+      "lon": 36.504722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6483171",
+      "label": "Çaygeçit",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.388888888,
+      "lon": 35.945833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q133236222",
+      "label": "Çem Kalesi",
+      "description": "Sumbas'ta kale",
+      "lat": 37.550569683,
+      "lon": 36.040881337,
+      "instanceOf": [
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q6477030",
+      "label": "Çerçioğlu",
+      "description": "Düziçi, Osmaniye, Türkiye'de köy",
+      "lat": 37.326944444,
+      "lon": 36.299722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6466414",
+      "label": "Çınar",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.3334869,
+      "lon": 36.025718,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10839460",
+      "label": "Çiçeklidere",
+      "description": "Sumbas, Osmaniye, Türkiye'de köy",
+      "lat": 37.59191,
+      "lon": 36.06268,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10839642",
+      "label": "Çiğcik",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.296388888,
+      "lon": 36.101666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10839471",
+      "label": "Çiğdemli",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.354166666,
+      "lon": 36.155277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6473446",
+      "label": "Çitli",
+      "description": "Düziçi, Osmaniye, Türkiye'de köy",
+      "lat": 37.321666666,
+      "lon": 36.467222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10839506",
+      "label": "Çolaklı",
+      "description": "Hasanbeyli, Osmaniye, Türkiye'de köy",
+      "lat": 37.162457676,
+      "lon": 36.548005792,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10839521",
+      "label": "Çona",
+      "description": "Osmaniye Merkez, Türkiye'de köy",
+      "lat": 37.103888888,
+      "lon": 36.319166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6469756",
+      "label": "Çotlu",
+      "description": "Düziçi, Osmaniye, Türkiye'de köy",
+      "lat": 37.339722222,
+      "lon": 36.455277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6468809",
+      "label": "Çukurköprü",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.338611111,
+      "lon": 35.9175,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q246831",
+      "label": "Çukurova",
+      "description": "Çoğunluğu Adana şehrinde bulunan verimli topraklara ve köklü geçmişe sahip bölge",
+      "lat": 36.866666666,
+      "lon": 35.483333333,
+      "instanceOf": [
+        "ova"
+      ]
+    },
+    {
+      "qid": "Q10839588",
+      "label": "Çulhalı",
+      "description": "Hasanbeyli, Osmaniye, Türkiye'de köy",
+      "lat": 37.105282014,
+      "lon": 36.463820234,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139420133",
+      "label": "Damyeri Kaya Mezarı",
+      "description": "Osmaniye merkezde kaya mezarı",
+      "lat": 37.223751745,
+      "lon": 36.152789845,
+      "instanceOf": [
+        "kaya mezarı"
+      ]
+    },
+    {
+      "qid": "Q6785418",
+      "label": "Değirmendere",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.626388888,
+      "lon": 36.246666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131902033",
+      "label": "Değirmendere Gözlem Kulesi",
+      "description": "Kadirli'de kale",
+      "lat": 37.6548042,
+      "lon": 36.2389755,
+      "instanceOf": [
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q16381115",
+      "label": "Değirmenocağı",
+      "description": "Osmaniye Merkez, Türkiye'de köy",
+      "lat": 37.161666666,
+      "lon": 36.109722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31534968",
+      "label": "Deliktaş Tepesi",
+      "description": "Osmaniye, Türkiye'de tepe",
+      "lat": 36.945277777,
+      "lon": 36.4525,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q65405782",
+      "label": "Dereli",
+      "description": "Osmaniye Merkez, Türkiye'de köy",
+      "lat": 37.099166666,
+      "lon": 36.311388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10754544",
+      "label": "Dereobası",
+      "description": "Osmaniye Merkez, Türkiye'de köy",
+      "lat": 37.043611111,
+      "lon": 36.248333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q32727830",
+      "label": "Derin Dere",
+      "description": "Osmaniye, Türkiye'de nehir",
+      "lat": 36.935833333,
+      "lon": 36.419166666,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q10754599",
+      "label": "Dervişli",
+      "description": "Osmaniye Merkez, Türkiye'de köy",
+      "lat": 37.135,
+      "lon": 36.302222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q49174058",
+      "label": "Dervişpınarı Yaylası",
+      "description": "hilly region and summer colony in Turkey",
+      "lat": 36.9825,
+      "lon": 36.36,
+      "instanceOf": [
+        "yayla",
+        "yüksek arazi"
+      ]
+    },
+    {
+      "qid": "Q25478703",
+      "label": "Domuztepe Höyüğü",
+      "description": "Düziçi'nde höyük",
+      "lat": 37.2900314,
+      "lon": 36.2551384,
+      "instanceOf": [
+        "arkeolojik sit",
+        "höyük"
+      ]
+    },
+    {
+      "qid": "Q133236184",
+      "label": "Domuztepe Kalesi",
+      "description": "Kadirli'de kale",
+      "lat": 37.291473399,
+      "lon": 36.257486483,
+      "instanceOf": [
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q31534849",
+      "label": "Dumanlı Dağı",
+      "description": "Türkiye'de dağ",
+      "lat": 36.959444444,
+      "lon": 36.379444444,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q10757113",
+      "label": "Durmuşsofular",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.396666666,
+      "lon": 36.234722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6013357",
+      "label": "Düldül Dağı",
+      "lat": 37.34847,
+      "lon": 36.5156,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q1012858",
+      "label": "Düziçi",
+      "description": "Osmaniye'nin ilçesi",
+      "lat": 37.2401223,
+      "lon": 36.4534072,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q15995620",
+      "label": "Düziçi (ilçe)",
+      "description": "district of Osmaniye, south-central Turkey",
+      "lat": 37.241666666,
+      "lon": 36.454722222,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q49741906",
+      "label": "Düziçi Haruniye Ilıcası",
+      "lat": 37.36,
+      "lon": 36.397777777,
+      "instanceOf": [
+        "kaplıca"
+      ]
+    },
+    {
+      "qid": "Q139428500",
+      "label": "Düziçi Köprüsü",
+      "description": "Düziçi'de köprü",
+      "lat": 37.280500324,
+      "lon": 36.464035989,
+      "instanceOf": [
+        "köprü"
+      ]
+    },
+    {
+      "qid": "Q131903128",
+      "label": "Düziçi Köy Enstitüsü Binası",
+      "description": "Düziçi'nde okul",
+      "lat": 37.2563286,
+      "lon": 36.4660797,
+      "instanceOf": [
+        "okul",
+        "okul binası"
+      ]
+    },
+    {
+      "qid": "Q139428113",
+      "label": "Düziçi Su Kemeri",
+      "description": "Düziçi'de su kemeri",
+      "lat": 37.258005537,
+      "lon": 36.466404728,
+      "instanceOf": [
+        "su kemeri"
+      ]
+    },
+    {
+      "qid": "Q139428617",
+      "label": "Düziçi Taban Mozaiği ve Arkeolojik Alanı",
+      "description": "Düziçi'de mozaik",
+      "lat": 37.245820026,
+      "lon": 36.44798126,
+      "instanceOf": [
+        "mozaik"
+      ]
+    },
+    {
+      "qid": "Q6761669",
+      "label": "Elbeyli",
+      "description": "Düziçi, Osmaniye, Türkiye'de köy",
+      "lat": 37.325833333,
+      "lon": 36.421944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4825640",
+      "label": "Ellek",
+      "description": "town municipality in Düziçi, Osmaniye Province, Turkey",
+      "lat": 37.21542,
+      "lon": 36.374603,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q127642984",
+      "label": "Envar-ül Hamit Camii",
+      "description": "Merkez, Osmaniye'de cami",
+      "lat": 37.0725746,
+      "lon": 36.251461,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q10758715",
+      "label": "Erdoğdu",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.305325,
+      "lon": 35.975044,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139418705",
+      "label": "Ermeni Kilisesi (Osmaniye)",
+      "description": "Osmaniye merkezde kilise",
+      "lat": 37.073799599,
+      "lon": 36.248913642,
+      "instanceOf": [
+        "kilise"
+      ]
+    },
+    {
+      "qid": "Q10759059",
+      "label": "Esenli",
+      "description": "Sumbas, Osmaniye, Türkiye'de köy",
+      "lat": 37.63275,
+      "lon": 36.10173,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q133236188",
+      "label": "Esenli Kalesi",
+      "description": "Sumbas'ta kale",
+      "lat": 37.63877,
+      "lon": 36.12348,
+      "instanceOf": [
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q132134270",
+      "label": "Eski Cami, Sumbas",
+      "description": "Sumbas'ta cami",
+      "lat": 37.4486351,
+      "lon": 36.01754,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q20472083",
+      "label": "Fakıuşağı",
+      "description": "village in central district, Osmaniye, south-central Turkey",
+      "lat": 37.043333333,
+      "lon": 36.225,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10760016",
+      "label": "Farsak",
+      "description": "Düziçi, Osmaniye, Türkiye'de köy",
+      "lat": 37.295,
+      "lon": 36.3825,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q49174134",
+      "label": "Fenk Yaylası",
+      "description": "hilly region and summer colony in Turkey",
+      "lat": 36.993055555,
+      "lon": 36.344722222,
+      "instanceOf": [
+        "yayla",
+        "yüksek arazi"
+      ]
+    },
+    {
+      "qid": "Q139427117",
+      "label": "Fettahoğlu Ağca Bey Kümbeti",
+      "description": "Bahçe'de türbe",
+      "lat": 37.196768154,
+      "lon": 36.573747702,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q85761285",
+      "label": "Flaviopolis",
+      "description": "ancient city of Cilicia in modern-day Turkey",
+      "lat": 37.3664785,
+      "lon": 36.1015675,
+      "instanceOf": [
+        "antik kent"
+      ]
+    },
+    {
+      "qid": "Q6082443",
+      "label": "Gafarlı",
+      "description": "Sumbas, Osmaniye, Türkiye'de köy",
+      "lat": 37.54131,
+      "lon": 35.99832,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139420139",
+      "label": "Gafarlı Taş Köprü",
+      "description": "Sumbas'ta köprü",
+      "lat": 37.563723604,
+      "lon": 36.006241222,
+      "instanceOf": [
+        "köprü"
+      ]
+    },
+    {
+      "qid": "Q131403232",
+      "label": "Gaffarlı Taş Köprüsü",
+      "description": "Sumbas'ta köprü",
+      "lat": 37.4988022,
+      "lon": 36.0232849,
+      "instanceOf": [
+        "köprü"
+      ]
+    },
+    {
+      "qid": "Q133236193",
+      "label": "Gebeli Kalesi",
+      "description": "Osmaniye merkezde kale",
+      "lat": 37.070457184,
+      "lon": 36.290170918,
+      "instanceOf": [
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q6720541",
+      "label": "Gökçayır",
+      "description": "Düziçi, Osmaniye, Türkiye'de köy",
+      "lat": 37.291111111,
+      "lon": 36.466666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34872219",
+      "label": "Gökçe Dağ (Osmaniye)",
+      "description": "mountain in Osmaniye Province, Turkey",
+      "lat": 37.206,
+      "lon": 36.0992,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q1559300",
+      "label": "Gökçedam",
+      "description": "Osmaniye Merkez, Türkiye'de köy",
+      "lat": 37.19027778,
+      "lon": 36.09194444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q18457911",
+      "label": "Gökmustafalı",
+      "description": "Bahçe, Osmaniye, Türkiye'de köy",
+      "lat": 37.18434437,
+      "lon": 36.596422087,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q49174201",
+      "label": "Gököküzyaylaları",
+      "lat": 36.995277777,
+      "lon": 36.318888888,
+      "instanceOf": [
+        "yüksek arazi"
+      ]
+    },
+    {
+      "qid": "Q35460066",
+      "label": "Gölcegez Pınarı",
+      "description": "spring in Osmaniye Province, Turkey",
+      "lat": 37.210833333,
+      "lon": 36.526666666,
+      "instanceOf": [
+        "kaynak"
+      ]
+    },
+    {
+      "qid": "Q6073338",
+      "label": "Göztaşı",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.502222222,
+      "lon": 36.231666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6700939",
+      "label": "Gümüş",
+      "description": "Düziçi, Osmaniye, Türkiye'de köy",
+      "lat": 37.32,
+      "lon": 36.33,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6682560",
+      "label": "Güzelyurt",
+      "description": "Düziçi, Osmaniye, Türkiye'de köy",
+      "lat": 37.348611111,
+      "lon": 36.355277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10764475",
+      "label": "Hacıhaliloğlu",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.312222222,
+      "lon": 36.015555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34921219",
+      "label": "Haçbeli Tepesi",
+      "description": "Osmaniye, Türkiye'de tepe",
+      "lat": 36.9903,
+      "lon": 36.3139,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q49174273",
+      "label": "Haçbeli Yaylası",
+      "lat": 36.982777777,
+      "lon": 36.318333333,
+      "instanceOf": [
+        "yayla",
+        "yüksek arazi"
+      ]
+    },
+    {
+      "qid": "Q10764973",
+      "label": "Halitağalar",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.348333333,
+      "lon": 36.037222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139428111",
+      "label": "Hamam (Düziçi)",
+      "description": "Düziçi'de hamam",
+      "lat": 37.260731027,
+      "lon": 36.472575807,
+      "instanceOf": [
+        "hamam"
+      ]
+    },
+    {
+      "qid": "Q133803299",
+      "label": "Hamidiye Camii, Kadirli",
+      "description": "Kadirli'de cami",
+      "lat": 37.37267321,
+      "lon": 36.098285554,
+      "instanceOf": [
+        "cami",
+        "tarihî bina"
+      ]
+    },
+    {
+      "qid": "Q31535033",
+      "label": "Hanifemexan Tepesi",
+      "description": "Osmaniye, Türkiye'de tepe",
+      "lat": 36.974166666,
+      "lon": 36.4825,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q6670772",
+      "label": "Hardallık",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.370555555,
+      "lon": 35.975277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139428121",
+      "label": "Harkaçtığı Eğitim ve Kültür Müzesi",
+      "description": "Kadirli'de müze",
+      "lat": 37.410253927,
+      "lon": 36.085192914,
+      "instanceOf": [
+        "müze binası"
+      ]
+    },
+    {
+      "qid": "Q10765765",
+      "label": "Harkaştığı",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.409444444,
+      "lon": 36.083611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q11925259",
+      "label": "Harun Reşit Kalesi",
+      "description": "Düziçi'de bir kale",
+      "lat": 37.268785,
+      "lon": 36.4879936,
+      "instanceOf": [
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q139428282",
+      "label": "Haruniye Camii",
+      "description": "Düziçi'de cami",
+      "lat": 37.257584877,
+      "lon": 36.469440708,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q135582630",
+      "label": "Hasan Dede Türbesi, Kadirli",
+      "description": "Kadirli'de türbe",
+      "lat": 37.426857516,
+      "lon": 36.112434826,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q1023526",
+      "label": "Hasanbeyli",
+      "description": "Osmaniye'nin ilçesi",
+      "lat": 37.131944444,
+      "lon": 36.556111111,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q49277560",
+      "label": "Hasanbeyli",
+      "lat": 37.128333333,
+      "lon": 36.546111111,
+      "instanceOf": []
+    },
+    {
+      "qid": "Q2218236",
+      "label": "Hasanbeyli (ilçe)",
+      "description": "district of Osmaniye, south-central Turkey",
+      "lat": 37.131111111,
+      "lon": 36.556111111,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q134960827",
+      "label": "Hasanbeyli Höyüğü",
+      "description": "Hasanbeyli'de höyük",
+      "lat": 37.1316547,
+      "lon": 36.5631973,
+      "instanceOf": [
+        "höyük"
+      ]
+    },
+    {
+      "qid": "Q133236042",
+      "label": "Hasanbeyli Kalesi",
+      "description": "Hasanbeyli'de kale",
+      "lat": 37.131911643,
+      "lon": 36.56328388,
+      "instanceOf": [
+        "gözetleme kulesi",
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q139420131",
+      "label": "Hasanbeyli Köprüsü",
+      "description": "Hasanbeyli'de köprü",
+      "lat": 37.131471641,
+      "lon": 36.554398289,
+      "instanceOf": [
+        "köprü"
+      ]
+    },
+    {
+      "qid": "Q31534906",
+      "label": "Havşu Tepe",
+      "description": "Türkiye'de tepe",
+      "lat": 36.969722222,
+      "lon": 36.442222222,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q133236196",
+      "label": "Heçkeren Kalesi",
+      "description": "Sumbas'ta kale",
+      "lat": 37.584722656,
+      "lon": 36.163450022,
+      "instanceOf": [
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q474357",
+      "label": "Hemite Kalesi",
+      "description": "kale harabesi",
+      "lat": 37.18861111,
+      "lon": 36.09444444,
+      "instanceOf": [
+        "harabe",
+        "kale",
+        "kale harabesi"
+      ]
+    },
+    {
+      "qid": "Q1404380",
+      "label": "Hemite Kaya Anıtı",
+      "description": "Osmaniye merkezde rölyef",
+      "lat": 37.18441667,
+      "lon": 36.09319444,
+      "instanceOf": [
+        "heykel",
+        "kaya kabartması"
+      ]
+    },
+    {
+      "qid": "Q49174282",
+      "label": "Hızır Yaylası",
+      "lat": 36.983055555,
+      "lon": 36.480277777,
+      "instanceOf": [
+        "yayla",
+        "yüksek arazi"
+      ]
+    },
+    {
+      "qid": "Q135582477",
+      "label": "Hierapolis Kastabala Antik Tiyatrosu",
+      "description": "Osmaniye merkezde antik tiyatro",
+      "lat": 37.176336,
+      "lon": 36.188754,
+      "instanceOf": [
+        "Yunan tiyatrosu"
+      ]
+    },
+    {
+      "qid": "Q10771289",
+      "label": "Höyükköy",
+      "description": "Sumbas, Osmaniye, Türkiye'de köy",
+      "lat": 37.495833333,
+      "lon": 36.016388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q65406426",
+      "label": "Issızca",
+      "description": "Osmaniye Merkez, Türkiye'de köy",
+      "lat": 37.121944444,
+      "lon": 36.355833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10842511",
+      "label": "İlbistanlı",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.4735637,
+      "lon": 36.1044728,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31389430",
+      "label": "İncirkaya Tepe",
+      "description": "Osmaniye, Türkiye'de tepe",
+      "lat": 37.246666666,
+      "lon": 36.546944444,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q31390238",
+      "label": "İncirli Tepe",
+      "description": "Osmaniye, Türkiye'de tepe",
+      "lat": 37.2366,
+      "lon": 36.3145,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q10842609",
+      "label": "İnderesi",
+      "description": "Bahçe, Osmaniye, Türkiye'de köy",
+      "lat": 37.263957251,
+      "lon": 36.6410618,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139425517",
+      "label": "İrfan Can Eğitim Müzesi",
+      "description": "Kadirli'de müze",
+      "lat": 37.37444299,
+      "lon": 36.098803945,
+      "instanceOf": [
+        "müze binası"
+      ]
+    },
+    {
+      "qid": "Q10774579",
+      "label": "Kabayar",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.38,
+      "lon": 36.007222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1012824",
+      "label": "Kadirli",
+      "description": "Osmaniye'nin ilçesi",
+      "lat": 37.373888888,
+      "lon": 36.096111111,
+      "instanceOf": [
+        "büyük şehir (100+)",
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q2184902",
+      "label": "Kadirli İlçesi",
+      "description": "district of Osmaniye, south-central Turkey",
+      "lat": 37.366666666,
+      "lon": 36.1,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q139425553",
+      "label": "Kadirli Kent Müzesi",
+      "description": "Kadirli'de müze",
+      "lat": 37.359036347,
+      "lon": 36.091952736,
+      "instanceOf": [
+        "müze binası"
+      ]
+    },
+    {
+      "qid": "Q139420007",
+      "label": "Kagir Konak (Dr. Ahmet Alkan Caddesi)",
+      "description": "Osmaniye merkezde konak",
+      "lat": 37.071245734,
+      "lon": 36.250128215,
+      "instanceOf": [
+        "konak"
+      ]
+    },
+    {
+      "qid": "Q133236191",
+      "label": "Kalealtı Kalesi",
+      "description": "Kadirli'de kale",
+      "lat": 37.535938225,
+      "lon": 36.161498429,
+      "instanceOf": [
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q10775487",
+      "label": "Kalecik",
+      "description": "Hasanbeyli, Osmaniye, Türkiye'de köy",
+      "lat": 37.165260871,
+      "lon": 36.456148578,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q2885168",
+      "label": "Kalecik Barajı, Osmaniye",
+      "description": "Osmaniye'de baraj",
+      "lat": 37.14762,
+      "lon": 36.45931,
+      "instanceOf": [
+        "baraj"
+      ]
+    },
+    {
+      "qid": "Q10775969",
+      "label": "Kaman",
+      "description": "Bahçe, Osmaniye, Türkiye'de köy",
+      "lat": 37.186666666,
+      "lon": 36.669444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q35306943",
+      "label": "Kansız Dere",
+      "description": "river in Osmaniye, south-central Turkey",
+      "lat": 36.997777777,
+      "lon": 36.434166666,
+      "instanceOf": [
+        "dere"
+      ]
+    },
+    {
+      "qid": "Q31385688",
+      "label": "Kara Tepe",
+      "description": "Osmaniye, Türkiye'de tepe",
+      "lat": 37.2603,
+      "lon": 36.223,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q10776770",
+      "label": "Karabacak",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.261666666,
+      "lon": 36.037777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10776861",
+      "label": "Karacalar",
+      "description": "Osmaniye Merkez, Türkiye'de köy",
+      "lat": 37.044722222,
+      "lon": 36.2675,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131902404",
+      "label": "Karafrenk Kalesi",
+      "description": "Hasanbeyli'de kale",
+      "lat": 37.1312218,
+      "lon": 36.6021309,
+      "instanceOf": [
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q12810244",
+      "label": "Karagedik",
+      "description": "Düziçi, Osmaniye, Türkiye'de köy",
+      "lat": 37.216388888,
+      "lon": 36.277777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q49174361",
+      "label": "Karagöz Yaylası",
+      "description": "hilly region and summer colony in Turkey",
+      "lat": 36.951111111,
+      "lon": 36.465277777,
+      "instanceOf": [
+        "yayla",
+        "yüksek arazi"
+      ]
+    },
+    {
+      "qid": "Q10777007",
+      "label": "Karaguz",
+      "description": "Düziçi, Osmaniye, Türkiye'de köy",
+      "lat": 37.350277777,
+      "lon": 36.403055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31534768",
+      "label": "Karakaya Tepesi",
+      "description": "Osmaniye, Türkiye'de tepe",
+      "lat": 36.995833333,
+      "lon": 36.297222222,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q6635092",
+      "label": "Karakütük",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.4000495,
+      "lon": 36.1397892,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10777338",
+      "label": "Karataş",
+      "description": "Osmaniye Merkez, Türkiye'de köy",
+      "lat": 37.073333333,
+      "lon": 36.384722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q99317796",
+      "label": "Karatepe",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.264444444,
+      "lon": 36.241666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1729026",
+      "label": "Karatepe-Arslantaş",
+      "description": "Osmaniye Kadirli'de bir antik kent",
+      "lat": 37.29555556,
+      "lon": 36.25361111,
+      "instanceOf": [
+        "açık hava müzesi",
+        "arkeolojik sit"
+      ]
+    },
+    {
+      "qid": "Q24914998",
+      "label": "Karatepe-Aslantaş Açık Hava Müzesi",
+      "description": "Kadirli'de müze",
+      "lat": 37.30022,
+      "lon": 36.25004,
+      "instanceOf": [
+        "açık hava müzesi",
+        "arkeoloji müzesi",
+        "müze"
+      ]
+    },
+    {
+      "qid": "Q6025863",
+      "label": "Karatepe-Aslantaş Millî Parkı",
+      "description": "national park and and wildlife refuge in Turkey",
+      "lat": 37.316388888,
+      "lon": 36.238611111,
+      "instanceOf": [
+        "millî park (Türkiye)"
+      ]
+    },
+    {
+      "qid": "Q10777381",
+      "label": "Karayiğit",
+      "description": "Hasanbeyli, Osmaniye, Türkiye'de köy",
+      "lat": 37.077125291,
+      "lon": 36.498211218,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q948243",
+      "label": "Kastabala",
+      "description": "Osmaniye merkezde antik kent ve ören yeri",
+      "lat": 37.17743,
+      "lon": 36.18744,
+      "instanceOf": [
+        "antik kent",
+        "arkeolojik sit"
+      ]
+    },
+    {
+      "qid": "Q131902137",
+      "label": "Kastabala Kalesi",
+      "description": "Osmaniye merkezde kale",
+      "lat": 37.1772499,
+      "lon": 36.1873779,
+      "instanceOf": [
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q139418554",
+      "label": "Kastabala Kuzey Kilise",
+      "description": "Osmaniye merkezde kilise",
+      "lat": 37.176370231,
+      "lon": 36.185678234,
+      "instanceOf": [
+        "kilise"
+      ]
+    },
+    {
+      "qid": "Q35473567",
+      "label": "Kaya Pınar",
+      "description": "spring in Osmaniye Province, Turkey",
+      "lat": 36.980833333,
+      "lon": 36.346111111,
+      "instanceOf": [
+        "kaynak"
+      ]
+    },
+    {
+      "qid": "Q10778340",
+      "label": "Kayalı",
+      "description": "Osmaniye Merkez, Türkiye'de köy",
+      "lat": 37.15,
+      "lon": 36.376388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10778363",
+      "label": "Kayasuyu",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.406388888,
+      "lon": 36.213333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10778469",
+      "label": "Kazmaca",
+      "description": "Osmaniye Merkez, Türkiye'de köy",
+      "lat": 37.183888888,
+      "lon": 36.206388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31534719",
+      "label": "Kelibik Tepesi",
+      "description": "Osmaniye, Türkiye'de tepe",
+      "lat": 36.961666666,
+      "lon": 36.307222222,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q10778985",
+      "label": "Kerimli",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.281111111,
+      "lon": 35.987222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139426350",
+      "label": "Kerpiç Konak",
+      "description": "Osmaniye merkezde konak",
+      "lat": 37.071970286,
+      "lon": 36.254492463,
+      "instanceOf": [
+        "konak"
+      ]
+    },
+    {
+      "qid": "Q35405447",
+      "label": "Kesik Suyu",
+      "description": "river in Osmaniye, south-central Turkey",
+      "lat": 37.386666666,
+      "lon": 36.002777777,
+      "instanceOf": [
+        "dere"
+      ]
+    },
+    {
+      "qid": "Q10779079",
+      "label": "Kesikkeli",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.223055555,
+      "lon": 35.979166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10779083",
+      "label": "Kesim",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.4172835,
+      "lon": 36.2392214,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q18458994",
+      "label": "Kesmeburun",
+      "description": "Osmaniye Merkez, Türkiye'de köy",
+      "lat": 37.158611111,
+      "lon": 36.181111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q35409089",
+      "label": "Keşiş Suyu",
+      "description": "river in Osmaniye, south-central Turkey",
+      "lat": 37.283333333,
+      "lon": 36.25,
+      "instanceOf": [
+        "dere"
+      ]
+    },
+    {
+      "qid": "Q10783500",
+      "label": "Kırıklı",
+      "description": "Osmaniye Merkez, Türkiye'de köy",
+      "lat": 37.140555555,
+      "lon": 36.429166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6588419",
+      "label": "Kırmacılı",
+      "description": "Osmaniye Merkez, Türkiye'de köy",
+      "lat": 37.2125,
+      "lon": 36.144444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6454740",
+      "label": "Kırmıtlı",
+      "description": "Osmaniye Merkez, Türkiye'de köy",
+      "lat": 37.158055555,
+      "lon": 36.131666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q35476762",
+      "label": "Kışnazgözü Pınarı",
+      "description": "spring in Osmaniye Province, Turkey",
+      "lat": 37.101388888,
+      "lon": 36.564444444,
+      "instanceOf": [
+        "kaynak"
+      ]
+    },
+    {
+      "qid": "Q10783616",
+      "label": "Kızılömerli",
+      "description": "Sumbas, Osmaniye, Türkiye'de köy",
+      "lat": 37.396944444,
+      "lon": 35.998055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10783524",
+      "label": "Kızlaç",
+      "description": "Bahçe, Osmaniye, Türkiye'de köy",
+      "lat": 37.177354037,
+      "lon": 36.640438862,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10783527",
+      "label": "Kızyusuflu",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.3342725,
+      "lon": 36.2053569,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139429360",
+      "label": "Kilise Kalıntısı (Kadirli)",
+      "description": "Kadirli'de kilise",
+      "lat": 37.655034032,
+      "lon": 36.238444951,
+      "instanceOf": [
+        "kilise"
+      ]
+    },
+    {
+      "qid": "Q35475993",
+      "label": "Killik Pınarı",
+      "description": "spring in Osmaniye Province, Turkey",
+      "lat": 37.2875,
+      "lon": 36.640555555,
+      "instanceOf": [
+        "kaynak"
+      ]
+    },
+    {
+      "qid": "Q10780175",
+      "label": "Kiremitli",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.328611111,
+      "lon": 35.934722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31386233",
+      "label": "Kocanıntarla Sırtı",
+      "lat": 36.976666666,
+      "lon": 36.271944444,
+      "instanceOf": [
+        "Sırt"
+      ]
+    },
+    {
+      "qid": "Q10781748",
+      "label": "Koçlu",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.510555555,
+      "lon": 36.183333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10781764",
+      "label": "Koçyurdu",
+      "description": "Osmaniye Merkez, Türkiye'de köy",
+      "lat": 37.215,
+      "lon": 36.043333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q49042391",
+      "label": "Koyunmeleten Dazı Tepe",
+      "description": "Türkiye'de dağ",
+      "lat": 36.965555555,
+      "lon": 36.411388888,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q10783183",
+      "label": "Köseli",
+      "description": "Sumbas, Osmaniye, Türkiye'de köy",
+      "lat": 37.423611111,
+      "lon": 35.940833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6595468",
+      "label": "Kösepınarı",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.593333333,
+      "lon": 36.146944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q49042790",
+      "label": "Kösür Dağı",
+      "description": "Türkiye'de dağ",
+      "lat": 37.0493,
+      "lon": 36.3757,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q49725765",
+      "label": "Kötüsu Kaynağı",
+      "description": "spring in Osmaniye Province, Turkey",
+      "lat": 36.965,
+      "lon": 36.372222222,
+      "instanceOf": [
+        "kaynak"
+      ]
+    },
+    {
+      "qid": "Q10783203",
+      "label": "Köyyeri",
+      "description": "Osmaniye Merkez, Türkiye'de köy",
+      "lat": 37.243333333,
+      "lon": 36.116666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q133236186",
+      "label": "Kum Kalesi",
+      "description": "Kadirli'de kale",
+      "lat": 37.314581838,
+      "lon": 36.253471937,
+      "instanceOf": [
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q10782127",
+      "label": "Kumarlı",
+      "description": "Osmaniye Merkez, Türkiye'de köy",
+      "lat": 37.138888888,
+      "lon": 36.228333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139420132",
+      "label": "Kurtuluş Köprüsü",
+      "description": "Kadirli'de köprü",
+      "lat": 37.382147905,
+      "lon": 36.102149599,
+      "instanceOf": [
+        "köprü"
+      ]
+    },
+    {
+      "qid": "Q10782883",
+      "label": "Kuşçu",
+      "description": "Düziçi, Osmaniye, Türkiye'de köy",
+      "lat": 37.355,
+      "lon": 36.45,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10783373",
+      "label": "Küçükçınar",
+      "description": "Sumbas, Osmaniye, Türkiye'de köy",
+      "lat": 37.4225,
+      "lon": 35.97416667,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q49174518",
+      "label": "Küçükkureci Yaylası",
+      "description": "hilly region and summer colony in Turkey",
+      "lat": 36.973888888,
+      "lon": 36.356111111,
+      "instanceOf": [
+        "yayla",
+        "yüksek arazi"
+      ]
+    },
+    {
+      "qid": "Q10783225",
+      "label": "Küllü",
+      "description": "Osmaniye Merkez, Türkiye'de köy",
+      "lat": 36.936388888,
+      "lon": 36.399444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6594308",
+      "label": "Kümbet",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.330555555,
+      "lon": 36.0525,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q133236220",
+      "label": "Kürek Kalesi",
+      "description": "Toprakkale'de kale",
+      "lat": 37.041602963,
+      "lon": 36.0566387,
+      "instanceOf": [
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q10784225",
+      "label": "Lalegölü",
+      "description": "Toprakkale, Osmaniye, Türkiye'de köy",
+      "lat": 37.055277777,
+      "lon": 36.073611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q85550650",
+      "label": "Mamure Tren İstasyonu",
+      "description": "Osmaniye, Türkiye'de bir tren istasyonu",
+      "lat": 37.137004,
+      "lon": 36.318034,
+      "instanceOf": [
+        "tarihî bina",
+        "tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q49174550",
+      "label": "Mancayar Yaylası",
+      "lat": 36.979444444,
+      "lon": 36.465,
+      "instanceOf": [
+        "yayla",
+        "yüksek arazi"
+      ]
+    },
+    {
+      "qid": "Q10792077",
+      "label": "Mecidiye",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.213888888,
+      "lon": 35.948055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10792383",
+      "label": "Mehedinli",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.328333333,
+      "lon": 36.171111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139427522",
+      "label": "Mehmet Eminler Konağı",
+      "description": "Osmaniye merkezde konak",
+      "lat": 37.072709922,
+      "lon": 36.248317071,
+      "instanceOf": [
+        "konak"
+      ]
+    },
+    {
+      "qid": "Q6809665",
+      "label": "Mehmetli",
+      "description": "town in Osmaniye Province, Turkey",
+      "lat": 37.48333333,
+      "lon": 36.05,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1089555",
+      "label": "Mehmetli Barajı",
+      "description": "Osmaniye'de baraj",
+      "lat": 37.50775,
+      "lon": 36.02138,
+      "instanceOf": [
+        "baraj"
+      ]
+    },
+    {
+      "qid": "Q10793182",
+      "label": "Mezretli",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.339722222,
+      "lon": 36.118611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q133236192",
+      "label": "Mitisin Kalesi",
+      "description": "Osmaniye merkezde kale",
+      "lat": 36.99,
+      "lon": 36.35332,
+      "instanceOf": [
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q49174577",
+      "label": "Mitişin Yaylası",
+      "lat": 36.982222222,
+      "lon": 36.354444444,
+      "instanceOf": [
+        "yayla",
+        "yüksek arazi"
+      ]
+    },
+    {
+      "qid": "Q85786492",
+      "label": "Moumoustra",
+      "description": "ancient city of Cilicia in modern-day Turkey",
+      "lat": 37.215011,
+      "lon": 35.957475,
+      "instanceOf": [
+        "antik kent"
+      ]
+    },
+    {
+      "qid": "Q6583388",
+      "label": "Narlıkışla",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.334722222,
+      "lon": 36.039444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10801532",
+      "label": "Nohut",
+      "description": "Bahçe, Osmaniye, Türkiye'de köy",
+      "lat": 37.193420656,
+      "lon": 36.528122295,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10801538",
+      "label": "Nohuttepe",
+      "description": "Osmaniye Merkez, Türkiye'de köy",
+      "lat": 37.1175,
+      "lon": 36.239722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31509650",
+      "label": "Oluk Dağı",
+      "description": "mountain in Osmaniye Province, Turkey",
+      "lat": 37.528055555,
+      "lon": 36.195833333,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q6582881",
+      "label": "Oluklu",
+      "description": "Düziçi, Osmaniye, Türkiye'de köy",
+      "lat": 37.261388888,
+      "lon": 36.310555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10803048",
+      "label": "Orhaniye",
+      "description": "Osmaniye Merkez, Türkiye'de köy",
+      "lat": 37.203888888,
+      "lon": 36.070277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10803272",
+      "label": "Oruçbey",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.462222222,
+      "lon": 36.23,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10803273",
+      "label": "Oruçgazi",
+      "description": "Osmaniye Merkez, Türkiye'de köy",
+      "lat": 37.071666666,
+      "lon": 36.434722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q181379",
+      "label": "Osmaniye",
+      "description": "Osmaniye ilinin merkezi olan şehir",
+      "lat": 37.075,
+      "lon": 36.25,
+      "instanceOf": [
+        "belediye",
+        "büyük şehir (100+)",
+        "şehir"
+      ]
+    },
+    {
+      "qid": "Q281206",
+      "label": "Osmaniye",
+      "description": "Türkiye'nin Akdeniz Bölgesi'nde bir il",
+      "lat": 37.228055555,
+      "lon": 36.2125,
+      "instanceOf": [
+        "il"
+      ]
+    },
+    {
+      "qid": "Q31525197",
+      "label": "Osmaniye Dumanlı Dağ",
+      "description": "mountain in Osmaniye Province, Turkey",
+      "lat": 37.264444444,
+      "lon": 36.5375,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q85550647",
+      "label": "Osmaniye Garı",
+      "description": "Osmaniye, Türkiye'de bir tren istasyonu",
+      "lat": 37.079333333,
+      "lon": 36.237,
+      "instanceOf": [
+        "tarihî bina",
+        "tren istasyonu",
+        "yerüstü tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q31521593",
+      "label": "Osmaniye Hacı Dağı",
+      "description": "mountain in Osmaniye Province, Turkey",
+      "lat": 37.1408,
+      "lon": 36.4117,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q2519013",
+      "label": "Osmaniye ilçesi",
+      "description": "district of Osmaniye, south-central Turkey",
+      "lat": 37.07045,
+      "lon": 36.251187,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q7107131",
+      "label": "Osmaniye ili genel seçim sonuçları",
+      "description": "electoral district for the Grand National Assembly of Turkey",
+      "lat": 37.25,
+      "lon": 36.25,
+      "instanceOf": [
+        "seçim bölgesi (Türkiye)"
+      ]
+    },
+    {
+      "qid": "Q28221558",
+      "label": "Osmaniye Kent Müzesi",
+      "description": "Osmaniye merkezde müze",
+      "lat": 37.073055555,
+      "lon": 36.246944444,
+      "instanceOf": [
+        "kent müzesi",
+        "müze"
+      ]
+    },
+    {
+      "qid": "Q6081936",
+      "label": "Osmaniye Korkut Ata Üniversitesi",
+      "description": "Osmaniye'de kurulu devlet üniversitesi",
+      "lat": 37.0409818,
+      "lon": 36.220798,
+      "instanceOf": [
+        "devlet üniversitesi"
+      ]
+    },
+    {
+      "qid": "Q108563840",
+      "label": "Osmaniye Müze Müdürlüğü",
+      "description": "Türkiye'de kamu kurumu",
+      "lat": 37.05562,
+      "lon": 36.22273,
+      "instanceOf": [
+        "kamu kurumu"
+      ]
+    },
+    {
+      "qid": "Q25474071",
+      "label": "Osmaniye Saat Kulesi",
+      "description": "Osmaniye merkezde saat kulesi",
+      "lat": 37.07175,
+      "lon": 36.251527777,
+      "instanceOf": [
+        "saat kulesi"
+      ]
+    },
+    {
+      "qid": "Q139426351",
+      "label": "Osmaniye Sağlık Lisesi",
+      "description": "Osmaniye merkezde okul",
+      "lat": 37.075685305,
+      "lon": 36.24636497,
+      "instanceOf": [
+        "okul binası"
+      ]
+    },
+    {
+      "qid": "Q49174631",
+      "label": "Osmaniye Yaylası",
+      "lat": 36.980833333,
+      "lon": 36.361666666,
+      "instanceOf": [
+        "yayla",
+        "yüksek arazi"
+      ]
+    },
+    {
+      "qid": "Q10839729",
+      "label": "Öksüzlü",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.320833333,
+      "lon": 35.970277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10839775",
+      "label": "Örencik",
+      "description": "Bahçe, Osmaniye, Türkiye'de köy",
+      "lat": 37.211657324,
+      "lon": 36.536793659,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139427386",
+      "label": "Özler Konağı",
+      "description": "Osmaniye merkezde konak",
+      "lat": 37.072696437,
+      "lon": 36.25099589,
+      "instanceOf": [
+        "konak"
+      ]
+    },
+    {
+      "qid": "Q6581035",
+      "label": "Pirsultanlı",
+      "description": "Düziçi, Osmaniye, Türkiye'de köy",
+      "lat": 37.308055555,
+      "lon": 36.323611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10811415",
+      "label": "Reşadiye",
+      "description": "Sumbas, Osmaniye, Türkiye'de köy",
+      "lat": 37.407222222,
+      "lon": 36.012777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q132735570",
+      "label": "Roma Köprüsü, Tekeli",
+      "description": "Kadirli'de köprü",
+      "lat": 37.236008,
+      "lon": 35.914932,
+      "instanceOf": [
+        "köprü",
+        "tarihî bina"
+      ]
+    },
+    {
+      "qid": "Q10812267",
+      "label": "Sakarcalık",
+      "description": "Osmaniye Merkez, Türkiye'de köy",
+      "lat": 37.176111111,
+      "lon": 36.0825,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6042879",
+      "label": "Sakızgediği",
+      "description": "Osmaniye Merkez, Türkiye'de köy",
+      "lat": 37.091388888,
+      "lon": 36.173333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q127788026",
+      "label": "Sancaklı Camii",
+      "description": "Merkez, Osmaniye'de cami",
+      "lat": 37.0569839,
+      "lon": 36.2677345,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q10818298",
+      "label": "Sarayova",
+      "description": "Hasanbeyli, Osmaniye, Türkiye'de köy",
+      "lat": 37.1055982,
+      "lon": 36.54789199,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10818607",
+      "label": "Sarıtanışmanlı",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.4689306,
+      "lon": 36.2458722,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10818512",
+      "label": "Sarpınağzı",
+      "description": "Osmaniye Merkez, Türkiye'de köy",
+      "lat": 37.158888888,
+      "lon": 36.219722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q2225224",
+      "label": "Savranda Kalesi",
+      "description": "Romalılardan kalma Savranda Kalesi, dikdörtgen biçimindedir, 12 burcu ve kulesi vardır",
+      "lat": 37.148888888,
+      "lon": 36.459166666,
+      "instanceOf": [
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q10818721",
+      "label": "Savranlı",
+      "description": "Bahçe, Osmaniye, Türkiye'de köy",
+      "lat": 37.173025951,
+      "lon": 36.571366678,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10818739",
+      "label": "Sayhüyüğü",
+      "description": "Toprakkale, Osmaniye, Türkiye'de köy",
+      "lat": 37.089166666,
+      "lon": 36.106111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10818765",
+      "label": "Sazlık",
+      "lat": 37.058611111,
+      "lon": 36.123333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10819344",
+      "label": "Selimiye",
+      "description": "Osmaniye Merkez, Türkiye'de köy",
+      "lat": 37.206388888,
+      "lon": 36.058055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6578071",
+      "label": "Selverler",
+      "description": "Düziçi, Osmaniye, Türkiye'de köy",
+      "lat": 37.2,
+      "lon": 36.293888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10819452",
+      "label": "Serdar",
+      "description": "Osmaniye Merkez, Türkiye'de köy",
+      "lat": 37.115,
+      "lon": 36.465,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10819484",
+      "label": "Serinova",
+      "description": "Osmaniye Merkez, Türkiye'de köy",
+      "lat": 37.165555555,
+      "lon": 36.389444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6576110",
+      "label": "Sofular",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.3825,
+      "lon": 36.238055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q35518288",
+      "label": "Soğuksu Pınarı",
+      "description": "spring in Osmaniye Province, Turkey",
+      "lat": 37.0375,
+      "lon": 36.483611111,
+      "instanceOf": [
+        "kaynak"
+      ]
+    },
+    {
+      "qid": "Q10823126",
+      "label": "Söğütlüdere",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.375555555,
+      "lon": 36.144444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10823127",
+      "label": "Söğütlügöl",
+      "description": "Düziçi, Osmaniye, Türkiye'de köy",
+      "lat": 37.226666666,
+      "lon": 36.496666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1015401",
+      "label": "Sumbas",
+      "description": "Osmaniye'nin ilçesi",
+      "lat": 37.453888888,
+      "lon": 36.024444444,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q119507897",
+      "label": "Sumbas ilçesi",
+      "description": "district of Osmaniye, south-central Turkey",
+      "lat": 37.45,
+      "lon": 36.033333333,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q10842700",
+      "label": "Şabaplı",
+      "description": "Osmaniye, Türkiye'de bir köy",
+      "lat": 37.393888888,
+      "lon": 36.089166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10842758",
+      "label": "Şekerdere",
+      "description": "Osmaniye Merkez, Türkiye'de köy",
+      "lat": 37.163333333,
+      "lon": 36.368333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10823707",
+      "label": "Tahta",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.6169812,
+      "lon": 36.2474681,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34905642",
+      "label": "Tahtasuyu",
+      "description": "Osmaniye, Türkiye'de nehir",
+      "lat": 37.570833333,
+      "lon": 36.257777777,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q10824068",
+      "label": "Tatarlı",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.244722222,
+      "lon": 36.017777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10824281",
+      "label": "Tehçi",
+      "description": "Osmaniye Merkez, Türkiye'de köy",
+      "lat": 37.149722222,
+      "lon": 36.331111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10824292",
+      "label": "Tekeli",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.231944444,
+      "lon": 35.920555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q49175162",
+      "label": "Tesbi Yaylası",
+      "description": "hilly region and summer colony in Turkey",
+      "lat": 36.9775,
+      "lon": 36.4725,
+      "instanceOf": [
+        "yayla",
+        "yüksek arazi"
+      ]
+    },
+    {
+      "qid": "Q139424266",
+      "label": "Tevfik Ağa Konağı",
+      "description": "Kadirli'de konak",
+      "lat": 37.408789342,
+      "lon": 36.084270439,
+      "instanceOf": [
+        "konak"
+      ]
+    },
+    {
+      "qid": "Q34813571",
+      "label": "Topçam Tepesi",
+      "description": "Osmaniye, Türkiye'de tepe",
+      "lat": 36.966111111,
+      "lon": 36.350277777,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q609713",
+      "label": "Toprakkale",
+      "description": "Osmaniye'nin ilçesi",
+      "lat": 37.063888888,
+      "lon": 36.146944444,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q2230001",
+      "label": "Toprakkale (ilçe)",
+      "description": "district of Osmaniye, south-central Turkey",
+      "lat": 37.068055555,
+      "lon": 36.144444444,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q131901853",
+      "label": "Toprakkale Kalesi",
+      "description": "Toprakkale'de kale",
+      "lat": 37.050362,
+      "lon": 36.136569,
+      "instanceOf": [
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q85550645",
+      "label": "Toprakkale Tren İstasyonu",
+      "description": "Osmaniye, Türkiye'de bir tren istasyonu",
+      "lat": 37.0667352,
+      "lon": 36.1456023,
+      "instanceOf": [
+        "tarihî bina",
+        "tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q10827614",
+      "label": "Topraktepe",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.3086322,
+      "lon": 36.1102983,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31588130",
+      "label": "Tozaklık Dağı",
+      "description": "Türkiye'de dağ",
+      "lat": 37.096388888,
+      "lon": 36.425833333,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q10827737",
+      "label": "Tozlu",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.245555555,
+      "lon": 35.9325,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10831347",
+      "label": "Türkmen",
+      "description": "municipality in Osmaniye, Turkey",
+      "lat": 37.051944444,
+      "lon": 36.094166666,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q34867571",
+      "label": "Uludüzü",
+      "description": "lowland in Turkey",
+      "lat": 37.234166666,
+      "lon": 36.413333333,
+      "instanceOf": [
+        "ova"
+      ]
+    },
+    {
+      "qid": "Q139427576",
+      "label": "Uzun Mezarlık",
+      "description": "Düziçi'de mezarlık",
+      "lat": 37.246658396,
+      "lon": 36.458190368,
+      "instanceOf": [
+        "mezarlık"
+      ]
+    },
+    {
+      "qid": "Q139420134",
+      "label": "Üçtepeler Kaya Mezarı",
+      "description": "Osmaniye merkezde kaya mezarı",
+      "lat": 37.214718448,
+      "lon": 36.118319199,
+      "instanceOf": [
+        "kaya mezarı"
+      ]
+    },
+    {
+      "qid": "Q10832424",
+      "label": "Vayvaylı",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.3,
+      "lon": 36.040555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10836859",
+      "label": "Yalnızdut",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.275277777,
+      "lon": 36.041111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10836940",
+      "label": "Yanıkkışla",
+      "description": "Hasanbeyli, Osmaniye, Türkiye'de köy",
+      "lat": 37.103055555,
+      "lon": 36.502222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4826209",
+      "label": "Yarbaşı",
+      "description": "Düziçi'nin beldesi",
+      "lat": 37.2033531,
+      "lon": 36.4247275,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q8049492",
+      "label": "Yarpuz",
+      "description": "Osmaniye Merkez, Türkiye'de köy",
+      "lat": 37.048333333,
+      "lon": 36.430833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139420136",
+      "label": "Yarpuz Camii",
+      "description": "Osmaniye merkezde cami",
+      "lat": 37.04863769,
+      "lon": 36.431701037,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q34957528",
+      "label": "Yarpuz Çayı",
+      "description": "Türkiye'de bir nehir",
+      "lat": 37.123333333,
+      "lon": 36.271666666,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q10837092",
+      "label": "Yaylalık",
+      "description": "Bahçe, Osmaniye, Türkiye'de köy",
+      "lat": 37.261581027,
+      "lon": 36.602159786,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6532410",
+      "label": "Yazıboyu",
+      "description": "Sumbas, Osmaniye, Türkiye'de köy",
+      "lat": 37.43255,
+      "lon": 35.95825,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6533147",
+      "label": "Yazlamazlı",
+      "description": "Düziçi, Osmaniye, Türkiye'de köy",
+      "lat": 37.235277777,
+      "lon": 36.356388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139428383",
+      "label": "Yedi Ocak İlkokulu",
+      "description": "Osmaniye merkezde okul",
+      "lat": 37.0706909,
+      "lon": 36.252025173,
+      "instanceOf": [
+        "okul binası"
+      ]
+    },
+    {
+      "qid": "Q6527145",
+      "label": "Yenifarsak",
+      "description": "Düziçi, Osmaniye, Türkiye'de köy",
+      "lat": 37.315833333,
+      "lon": 36.589166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10837334",
+      "label": "Yenigün",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.403888888,
+      "lon": 36.192222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10837375",
+      "label": "Yeniköy",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.283611111,
+      "lon": 35.936666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10837389",
+      "label": "Yeniköy",
+      "description": "Osmaniye Merkez, Türkiye'de köy",
+      "lat": 37.149722222,
+      "lon": 36.161944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6061123",
+      "label": "Yeşildere",
+      "description": "Düziçi, Osmaniye, Türkiye'de köy",
+      "lat": 37.398611111,
+      "lon": 36.531666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6520478",
+      "label": "Yeşilköy",
+      "description": "Düziçi, Osmaniye, Türkiye'de köy",
+      "lat": 37.330555555,
+      "lon": 36.387777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10837597",
+      "label": "Yeşilyayla",
+      "description": "Sumbas, Osmaniye, Türkiye'de köy",
+      "lat": 37.553888888,
+      "lon": 36.086944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6517927",
+      "label": "Yeşilyurt",
+      "description": "Düziçi, Osmaniye, Türkiye'de köy",
+      "lat": 37.331666666,
+      "lon": 36.537777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6512682",
+      "label": "Yoğunoluk",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.573611111,
+      "lon": 36.209444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6511391",
+      "label": "Yukarıbozkuyu",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.2725,
+      "lon": 36.121666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6507004",
+      "label": "Yukarıçiyanlı",
+      "description": "Osmaniye, Türkiye'de bir köy",
+      "lat": 37.358611111,
+      "lon": 36.179166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6509512",
+      "label": "Yukarıkaradere",
+      "description": "Bahçe, Osmaniye, Türkiye'de köy",
+      "lat": 37.229138383,
+      "lon": 36.646601784,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34972910",
+      "label": "Yumurta Pınarı",
+      "description": "spring in Osmaniye Province, Turkey",
+      "lat": 37.032222222,
+      "lon": 36.391111111,
+      "instanceOf": [
+        "kaynak"
+      ]
+    },
+    {
+      "qid": "Q10837927",
+      "label": "Yusufizzettin",
+      "description": "Kadirli, Osmaniye, Türkiye'de köy",
+      "lat": 37.402222222,
+      "lon": 36.076944444,
+      "instanceOf": [
+        "köy"
+      ]
+    }
+  ]
+}

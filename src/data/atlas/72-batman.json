@@ -1,0 +1,335 @@
+{
+  "schemaVersion": 1,
+  "province": 72,
+  "updatedOn": "2026-12-14",
+  "places": [
+    {
+      "id": "72-hasankeyf-kalesi",
+      "name": "Hasankeyf Kalesi ve Ören Yeri",
+      "district": "Hasankeyf",
+      "kind": "kale",
+      "lat": 37.71062,
+      "lon": 41.40889,
+      "why": "Dicle'ye bakan yüksek kaya kütlesinin üstündeki kalede Ulu Cami ve Büyük Saray kalıntıları bulunur. 2012'den beri kapalı olan kale 2021'de yeniden açıldı; 2025 sonunda yamaçtaki 10 kaya oyma mağara onarılıp gezilir hâle getirildi.",
+      "sources": [
+        "NTV",
+        "DHA",
+        "Türkiye Gazetesi",
+        "etstur Let's Go",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "72-hasankeyf-muzesi",
+      "name": "Hasankeyf Müzesi ve Kültür Parkı",
+      "district": "Hasankeyf",
+      "kind": "muze",
+      "lat": 37.72702,
+      "lon": 41.42921,
+      "why": "Yeni Hasankeyf'teki müzede Paleolitik Çağ'dan Osmanlı'ya uzanan 4.000'i aşkın eser 14 salonda sergilenir. Çevresindeki parka baraj nedeniyle eski kentten taşınan türbe, minare ve kapılar yerleştirildi.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "CNN Türk",
+        "etstur Let's Go",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "72-zeynel-bey-turbesi",
+      "name": "Zeynel Bey Türbesi",
+      "district": "Hasankeyf",
+      "kind": "turbe",
+      "lat": 37.72499,
+      "lon": 41.42267,
+      "why": "Uzun Hasan'ın 1473 Otlukbeli Savaşı'nda ölen oğlu Zeynel Bey için yapılan, dışı yuvarlak, içi sekizgen, sırlı tuğla ve çinili kümbet. Orta Asya geleneğindeki planıyla Anadolu'da eşsiz sayılır; 1.100 tonluk yapı 2017'de yeni yerine taşındı.",
+      "sources": [
+        "NTV",
+        "CNN Türk",
+        "etstur Let's Go",
+        "Pegasus şehir rehberi",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "72-er-rizk-camii",
+      "name": "Er-Rızk Camii",
+      "district": "Hasankeyf",
+      "kind": "cami",
+      "lat": 37.72643,
+      "lon": 41.42649,
+      "why": "Eyyubi meliki Süleyman'ın 1409'da yaptırdığı caminin taş bezemeli minaresi önce, 1.700 tonluk gövdesi Aralık 2019'da yaklaşık 3 km taşınarak Kültür Parkı'na yerleştirildi; eski kentten taşınan son eser oldu.",
+      "sources": [
+        "CNN Türk",
+        "Küre Ansiklopedi",
+        "Daily Sabah",
+        "etstur Let's Go",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "72-hasankeyf-tekne-turu",
+      "name": "Hasankeyf Tekne Turu (Ilısu Baraj Gölü)",
+      "district": "Hasankeyf",
+      "kind": "baraj",
+      "lat": 37.72702,
+      "lon": 41.42921,
+      "why": "Müze yanındaki iskeleden kalkan yaklaşık bir saatlik turlarda baraj gölüne gömülen eski yerleşimin üstünden geçilir; kale, kanyonlar ve kıyıdaki mağaralar sudan görülür. Turlar özellikle yaz aylarında yoğundur.",
+      "sources": [
+        "Daily Sabah",
+        "Gazete Vatan",
+        "Yeni Bakış Haber",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "72-batman-muzesi",
+      "name": "Batman Müzesi",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 37.89887,
+      "lon": 41.14107,
+      "why": "2010'da kültür merkezi binasında açılan arkeoloji müzesinde bölgedeki höyük kazılarından çıkan eserler sergilenir. En çok ilgi gören parçası Başur Höyük'ten çıkan 49 parçalı oyun taşları setidir.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "etstur Let's Go",
+        "goturkiye.com",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "72-mor-kiryakus-manastiri",
+      "name": "Mor Kiryakus Manastırı",
+      "district": "Beşiri",
+      "kind": "kilise",
+      "lat": 37.88113,
+      "lon": 41.2813,
+      "why": "Kıra Dağı eteğindeki Ayrancı köyünde Süryanilerin 5. yüzyılda kurduğu iki katlı manastır, üç etaplık onarımın ardından Haziran 2025'te törenle ziyarete açıldı.",
+      "sources": [
+        "TRT Haber",
+        "etstur Let's Go",
+        "goturkiye.com",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "72-hizir-bey-camii",
+      "name": "Hızır Bey Camii",
+      "district": "Kozluk",
+      "kind": "cami",
+      "lat": 38.19507,
+      "lon": 41.48775,
+      "why": "Sason beyinin oğlu Hızır Bey'in 1512'de yaptırdığı cami Kozluk'un en büyük camisidir ve bugün de ibadete açıktır.",
+      "sources": [
+        "Haber7",
+        "etstur Let's Go",
+        "Küre Ansiklopedi",
+        "Pegasus şehir rehberi",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "72-ibrahim-bey-camii",
+      "name": "İbrahim Bey Camii",
+      "district": "Kozluk",
+      "kind": "cami",
+      "lat": 38.19356,
+      "lon": 41.49047,
+      "why": "Yapım tarihi bilinmeyen cami 1705'te Garzan aşiretinden İbrahim Bey'in onarımıyla bugünkü hâlini aldı. Geometrik motifli, kitabe kuşaklı minaresi ve iki ayrı merdiveni ilgi çeker.",
+      "sources": [
+        "Haber7",
+        "etstur Let's Go",
+        "Küre Ansiklopedi",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "72-seyyid-bilal-turbesi",
+      "name": "Seyyid Bilal Türbesi",
+      "district": "Gercüş",
+      "kind": "turbe",
+      "lat": 37.60468,
+      "lon": 41.56731,
+      "why": "Gercüş'ün Vergili (Becirman) köyündeki türbe, Hz. Muhammed'in soyundan geldiği kabul edilen Seyyid Bilal'e atfedilir; ilçenin başlıca inanç turizmi noktasıdır ve eylülde anma düzenlenir.",
+      "sources": [
+        "etstur Let's Go",
+        "Küre Ansiklopedi",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "72-kirkat-goleti",
+      "name": "Kırkat Göleti",
+      "district": "Gercüş",
+      "kind": "gol",
+      "lat": 37.5769,
+      "lon": 41.34575,
+      "why": "Gercüş'e yaklaşık 8 km uzaklıktaki sulama göletinin kıyısı mesire alanı olarak düzenlendi; piknik, yürüyüş ve balık tutmak için gidilir, ilkbaharda çevresi yeşillenir.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Yeni Bakış Haber",
+        "etstur Let's Go",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "foods": [
+    {
+      "id": "72-batman-sam-boregi",
+      "name": "Batman Şam Böreği",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Un, yumurta, yoğurt ve yağla yoğrulan hamur küçük yuvarlaklar hâlinde açılır, soğan ve maydanozla kavrulmuş baharatlı kıyma konup yarım ay biçiminde kapatılır ve tavada iki yüzü kızartılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Posta",
+        "goturkiye.com",
+        "CNN Türk"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "72-batman-picik-yemegi",
+      "name": "Batman Piçik Yemeği",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Köftelik ve ince bulgurun suyla yoğrulup küçük toplar hâlinde haşlanmasıyla yapılır; üzerine yoğurt ve sarımsaklı, pul biberli eritilmiş tereyağı dökülür. Tescilli tarifte et ve salça yoktur; bayram ve düğün sofralarında yer alır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Karar"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "72-hasankeyf-mehina-sarimsagi",
+      "name": "Hasankeyf Mehina Sarımsağı",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Hasankeyf'in killi topraklarında ekim-kasımda ekilip haziranda sökülen, beyaz kabuklu, kokusu ve tadı keskin yerel sarımsak; kuru başları 7-9 ay saklanabilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "TRT Haber"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "72-kozluk-domatesi",
+      "name": "Kozluk Domatesi",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kozluk'ta yerel tohumdan yetiştirilen, iri ve dilimli, kırmızı ya da pembe domates. Ekşimsi tatlı ve yoğun aromalıdır; tek meyve 2 kg'a yaklaşabilir. Hasat ağustos sonundan aralığa kadar sürer.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "72-gercus-mezrune-uzumu",
+      "name": "Gercüş Mezrune Üzümü",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Gercüş bağlarında yetişen, ince kabuklu, yeşilimsi sarı taneli şekerli üzüm. Sofralık yenir; daha çok pekmeze, cevizli sucuğa ve pestile işlenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "NTV",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "72-sason-cilegi",
+      "name": "Sason Çileği",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Sason Çayı çevresinin süzek topraklarında yetiştirilen, canlı renkli, hafif mayhoş aromalı çilek. 2000'lerde tütüne seçenek olarak başlayan üretim bugün yüzlerce aileyi geçindiriyor.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "CNN Türk"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "72-sason-bali",
+      "name": "Sason Balı",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Sason'un bitki çeşitliliği yüksek dağlık arazisinde üretilen bal; kalite göstergesi sayılan prolin değerinin yüksekliğiyle öne çıkar. 2025'te menşe adı olarak tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Türkiye Today",
+        "CNN Türk"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "72-beyzade-kebabi",
+      "name": "Beyzade Kebabı",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Kuzu zırh kıymasıyla yöresel domates, patlıcan, biber ve Kozluk mantarından hazırlanıp kendine özgü sosla sunulan kebap; 1998'den beri Batman lokantalarında yapılır, tescil çalışması 2026'da başladı.",
+      "sources": [
+        "DHA",
+        "Gazete Vatan"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "72-batman-icli-koftesi",
+      "name": "Batman İçli Köftesi",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Bulgur, irmik ve salçalı hamurun içine kıyma, soğan ve cevizli iç konarak yapılan, kızgın yağda kızartılan köfte; Batman mutfağının en bilinen yemeklerindendir.",
+      "sources": [
+        "Posta",
+        "CNN Türk",
+        "Pegasus şehir rehberi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "72-ayran-corbasi",
+      "name": "Ayran Çorbası",
+      "category": "corba",
+      "registered": false,
+      "registrationType": null,
+      "description": "Haşlanmış yarma, nohut ve buğdayın ayran ve süzme yoğurtla karıştırılıp nane, kişniş ve pul biberle tatlandırıldığı, soğuk yenen yaz çorbası.",
+      "sources": [
+        "Posta",
+        "CNN Türk",
+        "Pegasus şehir rehberi"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "venues": []
+}

@@ -1,0 +1,392 @@
+{
+  "schemaVersion": 1,
+  "province": 68,
+  "updatedOn": "2026-12-21",
+  "places": [
+    {
+      "id": "68-aksaray-ulu-camii",
+      "name": "Aksaray Ulu Camii (Karamanoğlu Mehmed Bey Camii)",
+      "district": "Merkez",
+      "kind": "cami",
+      "lat": 38.37331,
+      "lon": 34.02934,
+      "why": "Şehir merkezinde, ilk yapımı 12. yüzyıl Selçuklu dönemine bağlanan cami; bugünkü yapı kitabeye göre 1408-1409'da Karamanoğlu Mehmed Bey döneminde Mimar Firuz'a yeniletildi. Selçuklu döneminden kalan abanoz minberiyle bilinir.",
+      "sources": [
+        "Aksaray İl Kültür ve Turizm Müdürlüğü",
+        "Wikipedia (en)",
+        "YouTube: Alp Yollarda",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "68-egri-minare",
+      "name": "Eğri Minare (Kızıl Minare)",
+      "district": "Merkez",
+      "kind": "tarihi-alan",
+      "lat": 38.37675,
+      "lon": 34.02933,
+      "why": "Şehir merkezinde, 13. yüzyıl Selçuklu döneminden kalan, kırmızı tuğladan örülmüş minare; gövdesi gözle görülür biçimde bir yana yatıktır. Alt kısmı zikzak tuğla süslemeli, üst kısmında mavi ve yeşil çini izleri var.",
+      "sources": [
+        "Aksaray İl Kültür ve Turizm Müdürlüğü",
+        "Wikipedia (en)",
+        "Habertürk",
+        "YouTube: Alp Yollarda",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "68-zinciriye-medresesi",
+      "name": "Zinciriye Medresesi",
+      "district": "Merkez",
+      "kind": "tarihi-alan",
+      "lat": 38.37284,
+      "lon": 34.02506,
+      "why": "Eski kale bölgesinin yanında, 14. yüzyılda Karamanoğulları döneminde yapılan, kesme taş ve tuğladan dört eyvanlı, revaklı avlulu medrese; mukarnaslı taç kapısıyla bilinir. 1969'dan sonra uzun yıllar müze olarak kullanıldı. Bugünkü kullanımı gitmeden bakılmalı.",
+      "sources": [
+        "Aksaray İl Kültür ve Turizm Müdürlüğü",
+        "Wikipedia (en)",
+        "YouTube: Alp Yollarda",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "68-somuncu-baba-turbesi",
+      "name": "Somuncu Baba Türbesi",
+      "district": "Merkez",
+      "kind": "turbe",
+      "lat": 38.37477,
+      "lon": 34.04015,
+      "why": "Hacı Bayram-ı Velî'nin şeyhi olarak bilinen, 1412'de öldüğü kabul edilen Şeyh Hamîd-i Velî'nin (Somuncu Baba) türbesi; şehrin doğusunda Ervah Kabristanı'nda. Yanında mescit ve kültür merkezi var. Bazı araştırmalar mezarının Darende'de olduğunu ileri sürer.",
+      "sources": [
+        "Aksaray İl Kültür ve Turizm Müdürlüğü",
+        "TDV İslâm Ansiklopedisi",
+        "Wikipedia (en)",
+        "YouTube: Alp Yollarda",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "68-aksaray-muzesi",
+      "name": "Aksaray Müzesi",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 38.36056,
+      "lon": 33.99384,
+      "why": "Şehrin batısında, 2014'te yeni binasına taşınan il müzesi; koleksiyonu ilk kez 1969'da Zinciriye Medresesi'nde sergilenmişti. Aksaray yöresinde bulunan Bizans dönemi mumyalarının iklim denetimli ayrı bir bölümde sergilenmesiyle tanınır.",
+      "sources": [
+        "Wikipedia (en)",
+        "İstiklal",
+        "YouTube: Alp Yollarda",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "68-agzikara-han",
+      "name": "Ağzıkara Han",
+      "district": "Merkez",
+      "kind": "tarihi-alan",
+      "lat": 38.44537,
+      "lon": 34.14074,
+      "why": "Aksaray-Nevşehir yolunda, şehre yaklaşık 15 km uzaklıktaki Selçuklu kervansarayı; iki kitabesi 1231 ve 1239-1240 tarihli. Eski kaynaklarda Hoca Mesud Ribatı adıyla geçer. Avlusunun ortasında dört ayak üstünde yükselen küçük köşk mescidi var.",
+      "sources": [
+        "Aksaray İl Kültür ve Turizm Müdürlüğü",
+        "Wikipedia (en)",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "68-acemhoyuk",
+      "name": "Acemhöyük",
+      "district": "Merkez",
+      "kind": "tarihi-alan",
+      "lat": 38.41204,
+      "lon": 33.83518,
+      "why": "Yeşilova kasabasında, yaklaşık 700x600 m'lik büyük bir höyük; en parlak dönemi MÖ 2. binyılın başındaki Asur Ticaret Kolonileri çağı. Sarıkaya Sarayı gibi saray yapıları ortaya çıktı; kazılar 1962'den beri sürüyor. Bilinen adı kesin değil, Puruşhanda olabileceği düşünülüyor.",
+      "sources": [
+        "Aksaray İl Kültür ve Turizm Müdürlüğü",
+        "Wikipedia (en)",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "68-hasan-dagi",
+      "name": "Hasan Dağı",
+      "district": "Merkez",
+      "kind": "doga",
+      "lat": 38.12652,
+      "lon": 34.16511,
+      "why": "Aksaray ile Niğde sınırında, 3.000 m'yi aşan bir stratovolkan; şehirden 30-40 km güneydoğuda ufku kaplar. Zirveye yürüyüş ve dağcılık rotaları var. Çatalhöyük'teki bir duvar resminin bu dağın patlamasını gösterdiği öne sürülür, bu yorum tartışmalı.",
+      "sources": [
+        "Wikipedia (en)",
+        "Habertürk",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "68-sultan-hani",
+      "name": "Sultan Hanı",
+      "district": "Sultanhanı",
+      "kind": "tarihi-alan",
+      "lat": 38.24788,
+      "lon": 33.54653,
+      "why": "Konya-Aksaray yolunda, Selçuklu Sultanı I. Alâeddin Keykubad döneminde 1229'da yapılan kervansaray; 1278'de yangından sonra onarılıp genişletildi. Mermer taç kapısı, avlunun ortasındaki köşk mescidi ve tonozlu kapalı kışlık bölümüyle Anadolu'nun en büyük Selçuklu hanlarından.",
+      "sources": [
+        "Aksaray İl Kültür ve Turizm Müdürlüğü",
+        "T.C. Kültür ve Turizm Bakanlığı",
+        "Wikipedia (en)",
+        "YouTube: Alp Yollarda",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "68-ihlara-vadisi",
+      "name": "Ihlara Vadisi",
+      "district": "Güzelyurt",
+      "kind": "doga",
+      "lat": 38.2575,
+      "lon": 34.29528,
+      "why": "Melendiz Çayı'nın Ihlara ile Selime arasında açtığı derin kanyon; ortasında Belisırma köyü var. Vadi boyunca dere kenarında yürüyüş yolu ve çoğu Bizans dönemine tarihlenen freskli kaya kiliseleri (Ağaçaltı, Yılanlı, Kokar, Sümbüllü) bulunur. Girişte yüzlerce basamakla inilir.",
+      "sources": [
+        "Aksaray İl Kültür ve Turizm Müdürlüğü",
+        "Wikipedia (en)",
+        "Habertürk",
+        "YouTube: Alp Yollarda",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "68-selime-katedrali",
+      "name": "Selime Katedrali",
+      "district": "Güzelyurt",
+      "kind": "kilise",
+      "lat": 38.30169,
+      "lon": 34.25934,
+      "why": "Selime'de, Ihlara Vadisi'nin kuzey ucundaki kayalara oyulmuş geniş manastır yerleşimi; büyük kilisesi bu yüzden katedral diye anılır. Manastır 8-10. yüzyıllara, figürlü freskleri 10. yüzyıl sonu ile 11. yüzyıl başına tarihlenir. Tüneller ve katlı odalarla dolaşılır.",
+      "sources": [
+        "Aksaray İl Kültür ve Turizm Müdürlüğü",
+        "Habertürk",
+        "YouTube: Alp Yollarda",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "68-guzelyurt-kilise-camii",
+      "name": "Güzelyurt Kilise Camii (Aziz Gregorius Kilisesi)",
+      "district": "Güzelyurt",
+      "kind": "cami",
+      "lat": 38.27582,
+      "lon": 34.3711,
+      "why": "Güzelyurt'ta (eski adı Gelveri), Aziz Gregorius Theologos adına 385'te yapıldığı aktarılan kilise; 1835'te üç nefli bazilikaya dönüştürüldü, 1924 nüfus mübadelesinden sonra camiye çevrildi. Bugün namaz kılınıyor; hemen yanından Manastır Vadisi başlar.",
+      "sources": [
+        "Milliyet",
+        "Küre Ansiklopedi",
+        "YouTube: Alp Yollarda",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "68-kizil-kilise",
+      "name": "Kızıl Kilise",
+      "district": "Güzelyurt",
+      "kind": "kilise",
+      "lat": 38.25983,
+      "lon": 34.42849,
+      "why": "Sivrihisar köyü yakınında, yöreye özgü kırmızı volkanik taştan kesme bloklarla yapılmış, büyük olasılıkla 6. yüzyıldan kalan haç planlı kubbeli kilise. 1924'e dek kullanıldı, sonra yıkıntıya döndü; 2011'de onarımı başladı. Gitmeden bakılmalı.",
+      "sources": [
+        "Wikipedia (en)",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "68-asikli-hoyuk",
+      "name": "Aşıklı Höyük",
+      "district": "Gülağaç",
+      "kind": "tarihi-alan",
+      "lat": 38.3493,
+      "lon": 34.23025,
+      "why": "Kızılkaya köyünde, Melendiz Çayı kıyısında, MÖ 9. binyıla uzanan çanak çömleksiz Neolitik köy yerleşimi. 1989'dan beri kazılıyor; aynı yere defalarca yeniden yapılmış kerpiç evler ve kafatası ameliyatı izleri taşıyan bir iskeletle bilinir. Ziyaret koşulları gitmeden bakılmalı.",
+      "sources": [
+        "Aksaray İl Kültür ve Turizm Müdürlüğü",
+        "Wikipedia (en)",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "68-saratli-kirkgoz-yeralti-sehri",
+      "name": "Saratlı Kırkgöz Yeraltı Şehri",
+      "district": "Gülağaç",
+      "kind": "tarihi-alan",
+      "lat": 38.44503,
+      "lon": 34.23232,
+      "why": "Saratlı kasabasında, katları kayaya oyulmuş yeraltı şehri; yaklaşık 40 oda, ahırlar, kuyu, havalandırma bacaları ve içeriden kapanan sürgü taşı kapıları var. Bir kısmı temizlenip ışıklandırılarak ziyarete açıldı; aynı kasabada Aziz Mercurius Yeraltı Şehri de bulunur.",
+      "sources": [
+        "Aksaray İl Kültür ve Turizm Müdürlüğü",
+        "Türkiye Müzeleri",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "68-yunus-emre-turbesi",
+      "name": "Yunus Emre Türbesi (Sarıkaraman)",
+      "district": "Ortaköy",
+      "kind": "turbe",
+      "lat": 38.80999,
+      "lon": 34.21162,
+      "why": "Ortaköy'e bağlı Sarıkaraman beldesinin Reşadiye köyünde, yörede Ziyaret Tepesi denen tepede Yunus Emre'ye atfedilen türbe; yamaçta bir itikafhane var. Yunus Emre'ye mezar atfedilen birçok yerden biridir. Gitmeden bakılmalı.",
+      "sources": [
+        "Aksaray İl Kültür ve Turizm Müdürlüğü",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    }
+  ],
+  "foods": [
+    {
+      "id": "68-aksaray-tulum-kebabi",
+      "name": "Aksaray Tulum Kebabı",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kuzu eti baharatlarla bir gün dinlendirilir, yazın toprağa kazılmış köz dolu çukurda, kışın taş fırında beş saati aşkın pişirilir ve pilavla verilir. Tescil tarifinde et kuzunun derisinden dikilen tuluma doldurulur; çobanların çukurda pişirmesine dayanır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Haber7",
+        "Wow Cappadocia",
+        "Turna"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "68-aksaray-inceelek-tatlisi",
+      "name": "Aksaray İnceelek Tatlısı",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Süt, yoğurt, yumurta ve zeytinyağıyla yoğrulan hamurdan çok ince açılan yufkalar arasına ceviz serilip fırınlanır, sıcakken soğuk şerbet dökülür. İnce ve çıtır olmasıyla bilinir; ramazanda, bayram ve düğünlerde yapılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Wow Cappadocia",
+        "Küre Ansiklopedi",
+        "Turna"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "68-aksaray-serbetli-pidesi",
+      "name": "Aksaray Şerbetli Pidesi",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Uzun ve dar açılan hamur lor, eritme peynir ve küflü göğ peynirinin karışımıyla doldurulup meşe odunlu taş fırında pişirilir; üstüne tereyağı sürülüp dilimlenir ve soğuk şerbet dökülür. Çoğunlukla kahvaltıda yenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Wow Cappadocia",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "68-esmekaya-yogurdu",
+      "name": "Eşmekaya Yoğurdu",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Eskil'in Eşmekaya beldesi çevresinde, Tuz Gölü havzasında otlayan koyunların sütünden yapılan yoğurt; süt odun ateşinde kaynatılıp bir önceki günün mayasıyla mayalanır. Yağı ve proteini yüksek, kaşıkta akmayacak kadar koyu.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Wow Cappadocia",
+        "Habertürk",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "68-gelveri-ekmegi",
+      "name": "Gelveri Ekmeği",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Güzelyurt'un (eski adı Gelveri) yuvarlak ekmeği; buğday unu, su ve tuzla, çoğunlukla ekşi mayayla yoğrulur, yaklaşık 320-330 gramlık parçalar halinde odun ateşli taş tabanlı fırında ya da tandırda pişirilir. İçi yumuşak kalır. Gitmeden bakılmalı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Wow Cappadocia"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "68-aksaray-kopuk-helva",
+      "name": "Aksaray Köpük Helva",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Çöven otunun kaynatılıp süzülen suyunun şeker şurubuyla çırpılmasıyla yapılan beyaz, parlak ve yarı akışkan helva; yarı akışkan kıvamı nedeniyle yörede bulama da denir. Özellikle ramazanda yenir. Gitmeden bakılmalı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Wow Cappadocia"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "68-aksaray-tava",
+      "name": "Aksaray Tava",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Bol kuzu eti domates, biber ve sarımsakla toprak güveç ya da tepside, kendi suyunda ağır ağır pişirilir; köy ekmeği ve ayranla yenir. Tescilli değil, ama şehrin en çok bilinen yemeği sayılır.",
+      "sources": [
+        "Aksaray İl Kültür ve Turizm Müdürlüğü",
+        "Habertürk",
+        "Turna",
+        "Yemek.com"
+      ],
+      "verifiedOn": "2026-12-21"
+    }
+  ],
+  "venues": [
+    {
+      "id": "68-kardesler-restoran",
+      "name": "Kardeşler Restoran",
+      "district": "Merkez",
+      "address": "Ebulfeyz Elçibey Caddesi, Taşpazar, Merkez",
+      "lat": null,
+      "lon": null,
+      "foods": [
+        "68-aksaray-tava"
+      ],
+      "why": "Şehir merkezinde et yemekleri ve tavasıyla anılan lokanta; Aralık 2025'te güncellenen bir gezi yazısında Aksaray tava için önerilir, MICHELIN Rehberi Türkiye 2027 listesinde yer alır. Hangi tava çeşidinin verildiği ve konumu gitmeden bakılmalı.",
+      "sources": [
+        "MICHELIN Rehberi",
+        "Turna"
+      ],
+      "verifiedOn": "2026-12-21"
+    }
+  ]
+}

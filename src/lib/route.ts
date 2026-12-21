@@ -1,0 +1,175 @@
+// Uygulama içi adresler (hash): kitaplıksız, saf ayrıştırma ve yazma.
+// #/                         → Yakınımda (ana ekran)
+// #/iller                    → iller listesi
+// #/il/<plaka>[/<bölüm>]      → il sayfası
+// #/il/<plaka>/<tür>/<kimlik> → kayıt ayrıntısı
+// #/harita                   → Harita (boyanan Türkiye haritası)
+// #/defterim                 → Defterim
+// #/ara                      → Arama
+// #/ayarlar                  → Ayarlar (yedek, geri yükleme, sürüm)
+// #/kaynaklar                → Kaynaklar (veri kaynakları ve lisans atıfları)
+
+import { PROVINCE_COUNT } from '../data/provinces';
+
+export const SECTIONS = ['gezilecek', 'lezzetler', 'mekanlar'] as const;
+export type Section = (typeof SECTIONS)[number];
+
+export const DEFAULT_SECTION: Section = 'gezilecek';
+
+// Adresteki kayıt türleri: yer, lezzet, mekân.
+export const RECORD_TYPES = ['yer', 'lezzet', 'mekan'] as const;
+export type RecordType = (typeof RECORD_TYPES)[number];
+
+export type Route =
+  | { name: 'nearby' }
+  | { name: 'provinces' }
+  | { name: 'map' }
+  | { name: 'journal' }
+  | { name: 'search' }
+  | { name: 'settings' }
+  | { name: 'sources' }
+  | { name: 'province'; plate: number; section: Section }
+  | { name: 'record'; plate: number; type: RecordType; id: string };
+
+export const NEARBY_ROUTE: Route = Object.freeze({ name: 'nearby' });
+export const PROVINCES_ROUTE: Route = Object.freeze({ name: 'provinces' });
+export const MAP_ROUTE: Route = Object.freeze({ name: 'map' });
+export const JOURNAL_ROUTE: Route = Object.freeze({ name: 'journal' });
+export const SEARCH_ROUTE: Route = Object.freeze({ name: 'search' });
+export const SETTINGS_ROUTE: Route = Object.freeze({ name: 'settings' });
+export const SOURCES_ROUTE: Route = Object.freeze({ name: 'sources' });
+
+// Her kayıt türünün il sayfasındaki bölümü.
+const SECTION_BY_TYPE: Readonly<Record<RecordType, Section>> = {
+  yer: 'gezilecek',
+  lezzet: 'lezzetler',
+  mekan: 'mekanlar',
+};
+
+export function sectionForType(type: RecordType): Section {
+  return SECTION_BY_TYPE[type];
+}
+
+function isSection(value: string): value is Section {
+  return (SECTIONS as readonly string[]).includes(value);
+}
+
+function isRecordType(value: string): value is RecordType {
+  return (RECORD_TYPES as readonly string[]).includes(value);
+}
+
+// Plaka yalnızca baştaki sıfırsız 1..81 olarak kabul edilir; böylece her adresin tek yazımı olur.
+function parsePlate(value: string): number | undefined {
+  if (!/^[1-9][0-9]?$/.test(value)) {
+    return undefined;
+  }
+  const plate = Number(value);
+  return plate >= 1 && plate <= PROVINCE_COUNT ? plate : undefined;
+}
+
+function decodeId(value: string): string | undefined {
+  try {
+    const decoded = decodeURIComponent(value);
+    return decoded === '' ? undefined : decoded;
+  } catch {
+    return undefined;
+  }
+}
+
+// Hash metnini rotaya çevirir; tanınmayan her biçim ana ekrana (Yakınımda) düşer.
+export function parseRoute(hash: string): Route {
+  const raw = hash.startsWith('#') ? hash.slice(1) : hash;
+  if (raw === '' || raw === '/') {
+    return NEARBY_ROUTE;
+  }
+  if (!raw.startsWith('/')) {
+    return NEARBY_ROUTE;
+  }
+  if (raw === '/iller') {
+    return PROVINCES_ROUTE;
+  }
+  if (raw === '/harita') {
+    return MAP_ROUTE;
+  }
+  if (raw === '/defterim') {
+    return JOURNAL_ROUTE;
+  }
+  if (raw === '/ara') {
+    return SEARCH_ROUTE;
+  }
+  if (raw === '/ayarlar') {
+    return SETTINGS_ROUTE;
+  }
+  if (raw === '/kaynaklar') {
+    return SOURCES_ROUTE;
+  }
+  const parts = raw.slice(1).split('/');
+  if (parts[0] !== 'il' || parts.length < 2 || parts.length > 4) {
+    return NEARBY_ROUTE;
+  }
+  const plate = parsePlate(parts[1]);
+  if (plate === undefined) {
+    return NEARBY_ROUTE;
+  }
+  if (parts.length === 2) {
+    return { name: 'province', plate, section: DEFAULT_SECTION };
+  }
+  if (parts.length === 3) {
+    return isSection(parts[2]) ? { name: 'province', plate, section: parts[2] } : NEARBY_ROUTE;
+  }
+  const type = parts[2];
+  const id = decodeId(parts[3]);
+  if (!isRecordType(type) || id === undefined) {
+    return NEARBY_ROUTE;
+  }
+  return { name: 'record', plate, type, id };
+}
+
+// Rotayı hash metnine çevirir; parseRoute ile gidiş-dönüş güvenlidir.
+export function formatRoute(route: Route): string {
+  switch (route.name) {
+    case 'nearby':
+      return '#/';
+    case 'provinces':
+      return '#/iller';
+    case 'map':
+      return '#/harita';
+    case 'journal':
+      return '#/defterim';
+    case 'search':
+      return '#/ara';
+    case 'settings':
+      return '#/ayarlar';
+    case 'sources':
+      return '#/kaynaklar';
+    case 'province':
+      return route.section === DEFAULT_SECTION
+        ? `#/il/${route.plate}`
+        : `#/il/${route.plate}/${route.section}`;
+    case 'record':
+      return `#/il/${route.plate}/${route.type}/${encodeURIComponent(route.id)}`;
+  }
+}
+
+// Görünür geri düğmesinin, uygulama içinde önceki giriş yokken gideceği mantıksal üst ekran.
+export function parentRoute(route: Route): Route {
+  switch (route.name) {
+    case 'nearby':
+    case 'provinces':
+    case 'map':
+    case 'journal':
+    case 'search':
+    case 'settings':
+      return NEARBY_ROUTE;
+    case 'sources':
+      return SETTINGS_ROUTE;
+    case 'province':
+      return PROVINCES_ROUTE;
+    case 'record':
+      return { name: 'province', plate: route.plate, section: sectionForType(route.type) };
+  }
+}
+
+export function sameRoute(a: Route, b: Route): boolean {
+  return formatRoute(a) === formatRoute(b);
+}

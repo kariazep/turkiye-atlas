@@ -1,0 +1,4135 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "fetchedOn": "2026-12-20",
+  "iso": "TR-68",
+  "tagQuery": "ok",
+  "nameQuery": "skipped",
+  "servers": {
+    "tag": "overpass-api.de",
+    "name": null
+  },
+  "count": 356,
+  "elements": [
+    {
+      "osm": "node/3242262425",
+      "name": "Abaylar Otel",
+      "lat": 38.3539083,
+      "lon": 33.9708246,
+      "tags": {
+        "name": "Abaylar Otel",
+        "tourism": "hotel",
+        "addr:city": "Aksaray"
+      }
+    },
+    {
+      "osm": "way/317856141",
+      "name": "Abaylar Otel",
+      "lat": 38.3537848,
+      "lon": 33.9706166,
+      "tags": {
+        "name": "Abaylar Otel",
+        "tourism": "hotel",
+        "building": "yes",
+        "addr:city": "Aksaray"
+      }
+    },
+    {
+      "osm": "way/763586259",
+      "name": "Abdülmetin Cami",
+      "lat": 38.3816106,
+      "lon": 34.0167089,
+      "tags": {
+        "name": "Abdülmetin Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:street": "Nakkaş Caddesi",
+        "addr:district": "Merkez",
+        "addr:city": "Aksaray"
+      }
+    },
+    {
+      "osm": "way/181040055",
+      "name": "Acemhöyük",
+      "lat": 38.4120448,
+      "lon": 33.8351761,
+      "tags": {
+        "name": "Acemhöyük",
+        "tourism": "attraction",
+        "historic": "archaeological_site",
+        "man_made": "mound",
+        "wikidata": "Q8438175",
+        "wikipedia": "en:Acemhöyük"
+      }
+    },
+    {
+      "osm": "node/2401466689",
+      "name": "Ağaçaltı Kilise",
+      "lat": 38.2532255,
+      "lon": 34.303657,
+      "tags": {
+        "name": "Ağaçaltı Kilise",
+        "tourism": "attraction",
+        "historic": "ruins",
+        "amenity": "place_of_worship",
+        "religion": "christian",
+        "wikidata": "Q6040759",
+        "wikipedia": "tr:Ağaçaltı Kilisesi"
+      }
+    },
+    {
+      "osm": "way/317781030",
+      "name": "Ağaçlı Melendiz Otel",
+      "lat": 38.387136,
+      "lon": 33.9941771,
+      "tags": {
+        "name": "Ağaçlı Melendiz Otel",
+        "tourism": "hotel",
+        "building": "yes",
+        "addr:city": "Aksaray"
+      }
+    },
+    {
+      "osm": "way/452542502",
+      "name": "Ağaçlı Motel",
+      "lat": 38.3865496,
+      "lon": 33.994035,
+      "tags": {
+        "name": "Ağaçlı Motel",
+        "alt_name": "Ihlara Otel",
+        "tourism": "motel",
+        "building": "yes",
+        "wikidata": "Q111998665"
+      }
+    },
+    {
+      "osm": "node/10106691364",
+      "name": "Ağaçlı Restaurant",
+      "lat": 38.3858861,
+      "lon": 33.9944163,
+      "tags": {
+        "name": "Ağaçlı Restaurant",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/365242511",
+      "name": "Ağaçlı Turistik Tesisleri",
+      "lat": 38.3859945,
+      "lon": 33.9939611,
+      "tags": {
+        "name": "Ağaçlı Turistik Tesisleri",
+        "amenity": "restaurant",
+        "addr:city": "Aksaray"
+      }
+    },
+    {
+      "osm": "way/512523187",
+      "name": "Ağzıkarahan Höyüğü",
+      "lat": 38.4593394,
+      "lon": 34.1543305,
+      "tags": {
+        "name": "Ağzıkarahan Höyüğü",
+        "alt_name": "Ağzıkarahan Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "relation/2057692",
+      "name": "Ağzıkarahan Kervansaray",
+      "lat": 38.4453699,
+      "lon": 34.1407431,
+      "tags": {
+        "name": "Ağzıkarahan Kervansaray",
+        "name:tr": "Ağzikara Han (Hoca Mesud, Kiosk Cami)",
+        "name:en": "Ağzıkarahan Caravanserai",
+        "tourism": "attraction",
+        "historic": "caravanserai",
+        "building": "han",
+        "wikidata": "Q794728",
+        "wikipedia": "en:Ağzıkara Han"
+      }
+    },
+    {
+      "osm": "node/3605241534",
+      "name": "Ahsaray Otel",
+      "lat": 38.3651092,
+      "lon": 34.0080542,
+      "tags": {
+        "name": "Ahsaray Otel",
+        "tourism": "hotel",
+        "wikidata": "Q111998666"
+      }
+    },
+    {
+      "osm": "node/9833662317",
+      "name": "Ailem",
+      "lat": 38.2776658,
+      "lon": 34.3710249,
+      "tags": {
+        "name": "Ailem",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/543288857",
+      "name": "Akar Otel",
+      "lat": 38.2413215,
+      "lon": 34.2959764,
+      "tags": {
+        "name": "Akar Otel",
+        "tourism": "hotel",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/693629965",
+      "name": "Akçakent Cami",
+      "lat": 38.083609,
+      "lon": 34.0906765,
+      "tags": {
+        "name": "Akçakent Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/1426611989",
+      "name": "Akmer Otel",
+      "lat": 38.3516231,
+      "lon": 33.9621041,
+      "tags": {
+        "name": "Akmer Otel",
+        "tourism": "hotel",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/980200669",
+      "name": "Akpınar Höyüğü",
+      "lat": 38.7593918,
+      "lon": 34.1785875,
+      "tags": {
+        "name": "Akpınar Höyüğü",
+        "alt_name": "Akpınar Höyük;Sulu Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/1495903964",
+      "name": "AKSARAY BELEDİYESİ ŞEHITLER MÜZESI",
+      "lat": 38.3714613,
+      "lon": 34.0408283,
+      "tags": {
+        "name": "AKSARAY BELEDİYESİ ŞEHITLER MÜZESI",
+        "tourism": "museum",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "node/9017651094",
+      "name": "Aksaray Döner",
+      "lat": 38.3710262,
+      "lon": 34.0247666,
+      "tags": {
+        "name": "Aksaray Döner",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/461756755",
+      "name": "Aksaray Kültür Evi",
+      "lat": 38.3736178,
+      "lon": 34.0233185,
+      "tags": {
+        "name": "Aksaray Kültür Evi",
+        "tourism": "museum",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "node/7879145420",
+      "name": "Aksaray Lahmacun",
+      "lat": 38.3597015,
+      "lon": 34.0388173,
+      "tags": {
+        "name": "Aksaray Lahmacun",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/1167938050",
+      "name": "Aksaray Liva Otel",
+      "lat": 38.3754093,
+      "lon": 34.0317476,
+      "tags": {
+        "name": "Aksaray Liva Otel",
+        "tourism": "hotel",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/359634500",
+      "name": "Aksaray Müzesi",
+      "lat": 38.360563,
+      "lon": 33.9938351,
+      "tags": {
+        "name": "Aksaray Müzesi",
+        "tourism": "museum",
+        "building": "yes",
+        "wikidata": "Q6015876",
+        "wikipedia": "en:Aksaray Museum"
+      }
+    },
+    {
+      "osm": "way/358500669",
+      "name": "Aksaray Ögretmenevi",
+      "lat": 38.3799173,
+      "lon": 34.0257942,
+      "tags": {
+        "name": "Aksaray Ögretmenevi",
+        "tourism": "hotel",
+        "building": "yes",
+        "addr:street": "Cumhuriyet Blv.",
+        "addr:city": "Aksaray"
+      }
+    },
+    {
+      "osm": "node/7794355828",
+      "name": "Aksaray Polis evi",
+      "lat": 38.3686088,
+      "lon": 34.0048874,
+      "tags": {
+        "name": "Aksaray Polis evi",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "osm": "way/850566590",
+      "name": "Alaaddin Keykubat Camii",
+      "lat": 38.2502757,
+      "lon": 33.5451491,
+      "tags": {
+        "name": "Alaaddin Keykubat Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/168619752",
+      "name": "Alay Han",
+      "lat": 38.518877,
+      "lon": 34.3546487,
+      "tags": {
+        "name": "Alay Han",
+        "name:tr": "Alay Han (Kılıçarslan II, Pervane)",
+        "name:en": "Alayhan Caravanserai",
+        "old_name": "Alai Chan",
+        "tourism": "attraction",
+        "historic": "caravanserai",
+        "building": "han",
+        "wikidata": "Q6007692",
+        "wikipedia": "tr:Alay Han"
+      }
+    },
+    {
+      "osm": "way/980209136",
+      "name": "Alayhan Höyüğü",
+      "lat": 38.5280749,
+      "lon": 34.3222037,
+      "tags": {
+        "name": "Alayhan Höyüğü",
+        "alt_name": "Alayhan Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/980200670",
+      "name": "Alkan Höyüğü",
+      "lat": 38.2965867,
+      "lon": 33.7795043,
+      "tags": {
+        "name": "Alkan Höyüğü",
+        "alt_name": "Alkan Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/1295793004",
+      "name": "Altınkaya Beldesi Asma baraj göleti",
+      "lat": 38.6634947,
+      "lon": 33.7752359,
+      "tags": {
+        "name": "Altınkaya Beldesi Asma baraj göleti",
+        "natural": "water",
+        "water": "pond"
+      }
+    },
+    {
+      "osm": "node/8827045638",
+      "name": "Altınoluk Lokantası",
+      "lat": 38.7358133,
+      "lon": 34.0395997,
+      "tags": {
+        "name": "Altınoluk Lokantası",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/980423985",
+      "name": "Altıntaş Höyük",
+      "lat": 38.4028677,
+      "lon": 34.3076581,
+      "tags": {
+        "name": "Altıntaş Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/1567426234",
+      "name": "ALTUNTAŞ FARM",
+      "lat": 38.2399506,
+      "lon": 33.9974288,
+      "tags": {
+        "name": "ALTUNTAŞ FARM",
+        "tourism": "zoo"
+      }
+    },
+    {
+      "osm": "node/14088474402",
+      "name": "Apart Aksaray",
+      "lat": 38.3394039,
+      "lon": 33.9778201,
+      "tags": {
+        "name": "Apart Aksaray",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "node/1829367420",
+      "name": "Asian restaurant",
+      "lat": 38.2668238,
+      "lon": 34.2887861,
+      "tags": {
+        "name": "Asian restaurant",
+        "name:tr": "Aslan restaurant",
+        "name:en": "Aslan restaurant",
+        "amenity": "restaurant",
+        "cuisine": "turkish"
+      }
+    },
+    {
+      "osm": "way/318785551",
+      "name": "Asü Cafe",
+      "lat": 38.3262517,
+      "lon": 33.9886084,
+      "tags": {
+        "name": "Asü Cafe",
+        "amenity": "cafe",
+        "building": "yes",
+        "addr:city": "Aksaray"
+      }
+    },
+    {
+      "osm": "way/318785723",
+      "name": "ASÜ Cami",
+      "lat": 38.3267876,
+      "lon": 33.9915874,
+      "tags": {
+        "name": "ASÜ Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/168569016",
+      "name": "Aşıklı Höyük",
+      "lat": 38.3493034,
+      "lon": 34.2302513,
+      "tags": {
+        "name": "Aşıklı Höyük",
+        "tourism": "attraction",
+        "historic": "archaeological_site",
+        "man_made": "mound",
+        "wikidata": "Q794830",
+        "wikipedia": "en:Aşıklı Höyük"
+      }
+    },
+    {
+      "osm": "way/884612031",
+      "name": "Atarlar",
+      "lat": 38.2530045,
+      "lon": 33.5049959,
+      "tags": {
+        "name": "Atarlar",
+        "amenity": "restaurant",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/303437177",
+      "name": "Atasayar Cami",
+      "lat": 38.3562016,
+      "lon": 34.0344054,
+      "tags": {
+        "name": "Atasayar Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/13756658994",
+      "name": "Atatürk Anıtı",
+      "lat": 38.2498827,
+      "lon": 33.5455026,
+      "tags": {
+        "name": "Atatürk Anıtı",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "osm": "node/3634057990",
+      "name": "Atatürk Anıtı",
+      "lat": 38.371407,
+      "lon": 34.0273569,
+      "tags": {
+        "name": "Atatürk Anıtı",
+        "historic": "monument",
+        "addr:city": "Aksaray"
+      }
+    },
+    {
+      "osm": "node/3251637051",
+      "name": "Atatürk ve Gençlik Anıtı - Tören Alanı",
+      "lat": 38.3283614,
+      "lon": 33.9838417,
+      "tags": {
+        "name": "Atatürk ve Gençlik Anıtı - Tören Alanı",
+        "historic": "monument"
+      }
+    },
+    {
+      "osm": "node/8951380222",
+      "name": "Atölye",
+      "lat": 38.3667299,
+      "lon": 34.0121482,
+      "tags": {
+        "name": "Atölye",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "node/6176824585",
+      "name": "Baba Kebab",
+      "lat": 38.2397325,
+      "lon": 34.3071035,
+      "tags": {
+        "name": "Baba Kebab",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/6703665400",
+      "name": "Bahattın'ın Samanlığı kilise",
+      "lat": 38.2652855,
+      "lon": 34.2897105,
+      "tags": {
+        "name": "Bahattın'ın Samanlığı kilise",
+        "historic": "monument"
+      }
+    },
+    {
+      "osm": "way/231991544",
+      "name": "Bakalak Höyük",
+      "lat": 38.1490041,
+      "lon": 33.4154729,
+      "tags": {
+        "name": "Bakalak Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/14653220",
+      "name": "Balcı Göleti",
+      "lat": 38.702018,
+      "lon": 34.0593088,
+      "tags": {
+        "name": "Balcı Göleti",
+        "natural": "water"
+      }
+    },
+    {
+      "osm": "way/982231398",
+      "name": "Balıklı",
+      "lat": 38.3985375,
+      "lon": 34.3731174,
+      "tags": {
+        "name": "Balıklı",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "relation/16358366",
+      "name": "Balıklı Göl",
+      "lat": 38.3678062,
+      "lon": 34.0089909,
+      "tags": {
+        "name": "Balıklı Göl",
+        "natural": "water"
+      }
+    },
+    {
+      "osm": "way/168569017",
+      "name": "Balikli Göl",
+      "lat": 38.3985047,
+      "lon": 34.3655222,
+      "tags": {
+        "name": "Balikli Göl",
+        "natural": "water",
+        "water": "lake"
+      }
+    },
+    {
+      "osm": "node/9017653655",
+      "name": "Barış Pide Salonu",
+      "lat": 38.8702804,
+      "lon": 33.9150297,
+      "tags": {
+        "name": "Barış Pide Salonu",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/284471728",
+      "name": "Başkillik Höyük",
+      "lat": 38.2416504,
+      "lon": 33.9542948,
+      "tags": {
+        "name": "Başkillik Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/310474840",
+      "name": "Bedir Cami",
+      "lat": 38.7436661,
+      "lon": 34.0376073,
+      "tags": {
+        "name": "Bedir Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Ortaköy/Aksaray"
+      }
+    },
+    {
+      "osm": "way/168569018",
+      "name": "Bekar Sultan Batı Höyüğü",
+      "lat": 38.3947029,
+      "lon": 34.3807096,
+      "tags": {
+        "name": "Bekar Sultan Batı Höyüğü",
+        "historic": "archaeological_site",
+        "man_made": "mound",
+        "wikidata": "Q132182800"
+      }
+    },
+    {
+      "osm": "way/168569019",
+      "name": "Bekar Sultan Doğu Höyüğü",
+      "lat": 38.3930183,
+      "lon": 34.3849626,
+      "tags": {
+        "name": "Bekar Sultan Doğu Höyüğü",
+        "alt_name": "Bekarlar Höyüğü",
+        "historic": "archaeological_site",
+        "man_made": "mound",
+        "wikidata": "Q132182802"
+      }
+    },
+    {
+      "osm": "way/1503057852",
+      "name": "Bekirağa Camii",
+      "lat": 38.2469472,
+      "lon": 33.5471199,
+      "tags": {
+        "name": "Bekirağa Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/694830222",
+      "name": "Belisirma Köyü Cami",
+      "lat": 38.2770589,
+      "lon": 34.2983166,
+      "tags": {
+        "name": "Belisirma Köyü Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/4119248993",
+      "name": "Belisirma Restaurant",
+      "lat": 38.2652259,
+      "lon": 34.2906868,
+      "tags": {
+        "name": "Belisirma Restaurant",
+        "amenity": "restaurant",
+        "cuisine": "turkish"
+      }
+    },
+    {
+      "osm": "node/8586995109",
+      "name": "Berilhan Otel",
+      "lat": 38.7339905,
+      "lon": 34.0385413,
+      "tags": {
+        "name": "Berilhan Otel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "node/6684960130",
+      "name": "Bezirhane",
+      "lat": 38.2697867,
+      "lon": 34.2892224,
+      "tags": {
+        "name": "Bezirhane",
+        "tourism": "attraction"
+      }
+    },
+    {
+      "osm": "node/12813362235",
+      "name": "Birolun Yeri",
+      "lat": 38.2699072,
+      "lon": 34.2890357,
+      "tags": {
+        "name": "Birolun Yeri",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/9418341697",
+      "name": "Blanca",
+      "lat": 38.3687576,
+      "lon": 34.0191611,
+      "tags": {
+        "name": "Blanca",
+        "amenity": "restaurant",
+        "cuisine": "turkish"
+      }
+    },
+    {
+      "osm": "node/5331756021",
+      "name": "Bolu Et Magal",
+      "lat": 38.3843337,
+      "lon": 33.9950017,
+      "tags": {
+        "name": "Bolu Et Magal",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/152437439",
+      "name": "Bozkır Baraj Gölü",
+      "lat": 38.7625611,
+      "lon": 34.0788808,
+      "tags": {
+        "name": "Bozkır Baraj Gölü",
+        "name:en": "Bozkır Reservoir",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/152437658",
+      "name": "Bozkır Barajı",
+      "lat": 38.7645728,
+      "lon": 34.0867485,
+      "tags": {
+        "name": "Bozkır Barajı",
+        "name:en": "Bozkır Dam",
+        "waterway": "dam",
+        "wikidata": "Q1090354",
+        "wikipedia": "tr:Bozkır Barajı"
+      }
+    },
+    {
+      "osm": "way/980486591",
+      "name": "Bozkır Höyüğü",
+      "lat": 38.7894053,
+      "lon": 34.1081527,
+      "tags": {
+        "name": "Bozkır Höyüğü",
+        "alt_name": "Bozkır Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/1298851161",
+      "name": "Bozkır Viyadüğü",
+      "lat": 38.7882692,
+      "lon": 34.1068815,
+      "tags": {
+        "name": "Bozkır Viyadüğü",
+        "man_made": "bridge",
+        "bridge": "viaduct"
+      }
+    },
+    {
+      "osm": "way/1298851162",
+      "name": "Bozkır Viyadüğü",
+      "lat": 38.7884431,
+      "lon": 34.1070454,
+      "tags": {
+        "name": "Bozkır Viyadüğü",
+        "man_made": "bridge",
+        "bridge": "viaduct"
+      }
+    },
+    {
+      "osm": "node/13762477734",
+      "name": "Bögeler Unlu Mamülleri",
+      "lat": 38.2480558,
+      "lon": 33.5482438,
+      "tags": {
+        "name": "Bögeler Unlu Mamülleri",
+        "shop": "bakery"
+      }
+    },
+    {
+      "osm": "way/338955005",
+      "name": "Böğet Köyü Camii",
+      "lat": 38.319195,
+      "lon": 33.4530837,
+      "tags": {
+        "name": "Böğet Köyü Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "wikidata": "Q127634942"
+      }
+    },
+    {
+      "osm": "way/358505506",
+      "name": "Buğday Pazarı",
+      "lat": 38.3603564,
+      "lon": 33.9834308,
+      "tags": {
+        "name": "Buğday Pazarı",
+        "amenity": "marketplace"
+      }
+    },
+    {
+      "osm": "node/8772411011",
+      "name": "Burger King",
+      "lat": 38.3671115,
+      "lon": 34.0155388,
+      "tags": {
+        "name": "Burger King",
+        "amenity": "fast_food",
+        "cuisine": "burger"
+      }
+    },
+    {
+      "osm": "way/176167100",
+      "name": "Büğet Höyüğü",
+      "lat": 38.3204914,
+      "lon": 33.4546519,
+      "tags": {
+        "name": "Büğet Höyüğü",
+        "alt_name": "Böget Höyük;Böğet Höyüğü;Büğet Höyük",
+        "tourism": "attraction",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/980423983",
+      "name": "Büyük Tepe",
+      "lat": 38.3624486,
+      "lon": 34.4114568,
+      "tags": {
+        "name": "Büyük Tepe",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "node/13740295201",
+      "name": "Café Aloha",
+      "lat": 38.3666218,
+      "lon": 33.992752,
+      "tags": {
+        "name": "Café Aloha",
+        "amenity": "cafe",
+        "cuisine": "turkish",
+        "addr:street": "101. Cadde"
+      }
+    },
+    {
+      "osm": "node/8922757095",
+      "name": "Cafe Sevgi",
+      "lat": 38.8724471,
+      "lon": 33.9114348,
+      "tags": {
+        "name": "Cafe Sevgi",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/176019675",
+      "name": "Caferli Höyük",
+      "lat": 38.8447721,
+      "lon": 34.0092227,
+      "tags": {
+        "name": "Caferli Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/214633377",
+      "name": "Camili Göleti",
+      "lat": 38.864065,
+      "lon": 33.9475734,
+      "tags": {
+        "name": "Camili Göleti",
+        "natural": "water"
+      }
+    },
+    {
+      "osm": "node/8367893132",
+      "name": "Can Pastanesi",
+      "lat": 38.7371124,
+      "lon": 34.0388226,
+      "tags": {
+        "name": "Can Pastanesi",
+        "shop": "pastry"
+      }
+    },
+    {
+      "osm": "node/4071880551",
+      "name": "Catlagin Yeri",
+      "lat": 38.2986533,
+      "lon": 34.2627926,
+      "tags": {
+        "name": "Catlagin Yeri",
+        "amenity": "restaurant",
+        "cuisine": "regional"
+      }
+    },
+    {
+      "osm": "node/9418341693",
+      "name": "Ciğerci Bahattin",
+      "lat": 38.3692278,
+      "lon": 34.0200473,
+      "tags": {
+        "name": "Ciğerci Bahattin",
+        "amenity": "restaurant",
+        "cuisine": "turkish"
+      }
+    },
+    {
+      "osm": "node/8041896526",
+      "name": "Cio Borad Game Cafe",
+      "lat": 38.3682137,
+      "lon": 34.0205234,
+      "tags": {
+        "name": "Cio Borad Game Cafe",
+        "amenity": "cafe",
+        "cuisine": "coffee_shop"
+      }
+    },
+    {
+      "osm": "way/237746953",
+      "name": "Courtyard bath and mosque",
+      "lat": 38.5185123,
+      "lon": 34.3546231,
+      "tags": {
+        "name": "Courtyard bath and mosque",
+        "tourism": "attraction",
+        "historic": "ruins"
+      }
+    },
+    {
+      "osm": "way/187731266",
+      "name": "Cumartesi Pazarı Alanı",
+      "lat": 38.3726723,
+      "lon": 34.0092682,
+      "tags": {
+        "name": "Cumartesi Pazarı Alanı",
+        "amenity": "marketplace",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "node/12953620410",
+      "name": "Çağlak Höyük",
+      "lat": 38.1660023,
+      "lon": 33.5009845,
+      "tags": {
+        "name": "Çağlak Höyük",
+        "historic": "archaeological_site"
+      }
+    },
+    {
+      "osm": "node/454586437",
+      "name": "Çanlı Kilise",
+      "lat": 38.2984776,
+      "lon": 34.1352961,
+      "tags": {
+        "name": "Çanlı Kilise",
+        "alt_name": "Canli Kilise;Ayios Antonios",
+        "old_name": "Tschanliklisse",
+        "amenity": "place_of_worship",
+        "religion": "christian",
+        "wikidata": "Q6006070",
+        "wikipedia": "tr:Çanlı Kilise"
+      }
+    },
+    {
+      "osm": "relation/14974855",
+      "name": "Çatin Göleti",
+      "lat": 38.6532481,
+      "lon": 34.1375666,
+      "tags": {
+        "name": "Çatin Göleti",
+        "natural": "water",
+        "water": "pond"
+      }
+    },
+    {
+      "osm": "way/152437660",
+      "name": "Çatin Göleti",
+      "lat": 38.6557538,
+      "lon": 34.1391576,
+      "tags": {
+        "name": "Çatin Göleti",
+        "waterway": "dam"
+      }
+    },
+    {
+      "osm": "way/1119697370",
+      "name": "Çatin Köyü Camii",
+      "lat": 38.6787753,
+      "lon": 34.1825207,
+      "tags": {
+        "name": "Çatin Köyü Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/2401468223",
+      "name": "Çatlak Hotel",
+      "lat": 38.3222798,
+      "lon": 34.2528991,
+      "tags": {
+        "name": "Çatlak Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "node/9391562305",
+      "name": "Çavuş Pide & Kebap",
+      "lat": 38.3696976,
+      "lon": 34.009942,
+      "tags": {
+        "name": "Çavuş Pide & Kebap",
+        "amenity": "restaurant",
+        "cuisine": "turkish"
+      }
+    },
+    {
+      "osm": "way/168673352",
+      "name": "Çiftevi Göleti",
+      "lat": 38.837033,
+      "lon": 34.0009484,
+      "tags": {
+        "name": "Çiftevi Göleti",
+        "natural": "water",
+        "landuse": "reservoir"
+      }
+    },
+    {
+      "osm": "node/10107152560",
+      "name": "Çömlekçi Kilise",
+      "lat": 38.270588,
+      "lon": 34.3676108,
+      "tags": {
+        "name": "Çömlekçi Kilise",
+        "name:en": "Çömlekçi Church",
+        "historic": "ruins",
+        "amenity": "place_of_worship",
+        "religion": "christian"
+      }
+    },
+    {
+      "osm": "way/454554776",
+      "name": "Çukurova Cami",
+      "lat": 38.3525987,
+      "lon": 34.0086384,
+      "tags": {
+        "name": "Çukurova Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/8289604301",
+      "name": "Dağıstan Et Mangal",
+      "lat": 38.3480484,
+      "lon": 33.9569493,
+      "tags": {
+        "name": "Dağıstan Et Mangal",
+        "amenity": "restaurant",
+        "cuisine": "turkish"
+      }
+    },
+    {
+      "osm": "way/891897011",
+      "name": "Dağıstan Et Mangal",
+      "lat": 38.3480617,
+      "lon": 33.9569725,
+      "tags": {
+        "name": "Dağıstan Et Mangal",
+        "amenity": "restaurant",
+        "cuisine": "turkish",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/685385232",
+      "name": "Darıhüyüğü Cami",
+      "lat": 38.3505365,
+      "lon": 33.8400808,
+      "tags": {
+        "name": "Darıhüyüğü Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/980425663",
+      "name": "Demircili Höyük",
+      "lat": 38.8254757,
+      "lon": 33.7902117,
+      "tags": {
+        "name": "Demircili Höyük",
+        "alt_name": "Demirci Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "node/10239516714",
+      "name": "Destan",
+      "lat": 38.3727456,
+      "lon": 34.0177105,
+      "tags": {
+        "name": "Destan",
+        "amenity": "fast_food"
+      }
+    },
+    {
+      "osm": "node/1757256976",
+      "name": "Diker Çay Bahçesi",
+      "lat": 38.2564873,
+      "lon": 34.295996,
+      "tags": {
+        "name": "Diker Çay Bahçesi",
+        "amenity": "restaurant",
+        "cuisine": "regional"
+      }
+    },
+    {
+      "osm": "node/1007734923",
+      "name": "Direkli Kilise",
+      "lat": 38.2654928,
+      "lon": 34.2895011,
+      "tags": {
+        "name": "Direkli Kilise",
+        "name:en": "The Direkli Church",
+        "tourism": "attraction",
+        "historic": "ruins",
+        "amenity": "place_of_worship",
+        "religion": "christian"
+      }
+    },
+    {
+      "osm": "node/9418341702",
+      "name": "Domino's",
+      "lat": 38.3687143,
+      "lon": 34.0190587,
+      "tags": {
+        "name": "Domino's",
+        "amenity": "fast_food",
+        "cuisine": "pizza"
+      }
+    },
+    {
+      "osm": "way/969723657",
+      "name": "Efeoğlu Piknik Kebab",
+      "lat": 38.3047513,
+      "lon": 34.2538581,
+      "tags": {
+        "name": "Efeoğlu Piknik Kebab",
+        "amenity": "cafe",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "node/9779576021",
+      "name": "Egri Minaret",
+      "lat": 38.3767703,
+      "lon": 34.029366,
+      "tags": {
+        "name": "Egri Minaret",
+        "tourism": "attraction",
+        "historic": "monument"
+      }
+    },
+    {
+      "osm": "node/9418341703",
+      "name": "Elçibey Cafe & Restaurant",
+      "lat": 38.3691143,
+      "lon": 34.0190774,
+      "tags": {
+        "name": "Elçibey Cafe & Restaurant",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/152365932",
+      "name": "Eras Camii",
+      "lat": 38.4186903,
+      "lon": 33.9905813,
+      "tags": {
+        "name": "Eras Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/980486588",
+      "name": "Ersele Höyük",
+      "lat": 38.679821,
+      "lon": 34.2148402,
+      "tags": {
+        "name": "Ersele Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound",
+        "wikidata": "Q116896375",
+        "wikipedia": "tr:Ersele Höyük"
+      }
+    },
+    {
+      "osm": "way/303437185",
+      "name": "Ervah Cami",
+      "lat": 38.370212,
+      "lon": 34.0422078,
+      "tags": {
+        "name": "Ervah Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Aksaray"
+      }
+    },
+    {
+      "osm": "way/310474835",
+      "name": "Esentepe Cami",
+      "lat": 38.7385834,
+      "lon": 34.0554647,
+      "tags": {
+        "name": "Esentepe Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Ortaköy/Aksaray"
+      }
+    },
+    {
+      "osm": "node/12020123115",
+      "name": "Esentepe Restaurant",
+      "lat": 38.4012435,
+      "lon": 34.0283544,
+      "tags": {
+        "name": "Esentepe Restaurant",
+        "amenity": "restaurant",
+        "cuisine": "turkish"
+      }
+    },
+    {
+      "osm": "way/1382639567",
+      "name": "Eski Cami, Sarıkaman Köyü",
+      "lat": 38.7698714,
+      "lon": 34.2002966,
+      "tags": {
+        "name": "Eski Cami, Sarıkaman Köyü",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "wikidata": "Q132134200"
+      }
+    },
+    {
+      "osm": "way/310474820",
+      "name": "Eski Sanayi Cami",
+      "lat": 38.7360728,
+      "lon": 34.0458734,
+      "tags": {
+        "name": "Eski Sanayi Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Ortaköy/Aksaray"
+      }
+    },
+    {
+      "osm": "way/176167099",
+      "name": "Eşmekaya Barajı",
+      "lat": 38.3034064,
+      "lon": 33.4348022,
+      "tags": {
+        "name": "Eşmekaya Barajı",
+        "waterway": "dam",
+        "wikidata": "Q5423531",
+        "wikipedia": "tr:Eşmekaya Barajı"
+      }
+    },
+    {
+      "osm": "node/3409714148",
+      "name": "Fairy Chimneys",
+      "lat": 38.3020025,
+      "lon": 34.2667494,
+      "tags": {
+        "name": "Fairy Chimneys",
+        "tourism": "attraction"
+      }
+    },
+    {
+      "osm": "node/9798211610",
+      "name": "Fairy Chimneys",
+      "lat": 38.3066529,
+      "lon": 34.2587871,
+      "tags": {
+        "name": "Fairy Chimneys",
+        "tourism": "attraction"
+      }
+    },
+    {
+      "osm": "way/310475866",
+      "name": "Fatih Cami",
+      "lat": 38.7287561,
+      "lon": 34.0312095,
+      "tags": {
+        "name": "Fatih Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Ortaköy/Aksaray"
+      }
+    },
+    {
+      "osm": "way/849463253",
+      "name": "Fatih Camii",
+      "lat": 38.8691313,
+      "lon": 33.9168878,
+      "tags": {
+        "name": "Fatih Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/8587032100",
+      "name": "Fatih Otel",
+      "lat": 38.7347601,
+      "lon": 34.037069,
+      "tags": {
+        "name": "Fatih Otel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "way/303437191",
+      "name": "Feriştah Hatun Cami",
+      "lat": 38.3822112,
+      "lon": 34.035343,
+      "tags": {
+        "name": "Feriştah Hatun Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Aksaray"
+      }
+    },
+    {
+      "osm": "node/9994188287",
+      "name": "Fistikçizade Baklava",
+      "lat": 38.366178,
+      "lon": 34.0245882,
+      "tags": {
+        "name": "Fistikçizade Baklava",
+        "shop": "pastry"
+      }
+    },
+    {
+      "osm": "way/252820198",
+      "name": "Galericiler Sitesi Camisi",
+      "lat": 38.3526752,
+      "lon": 33.9829433,
+      "tags": {
+        "name": "Galericiler Sitesi Camisi",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/3090482561",
+      "name": "Gaziemir yeraltı şehri",
+      "lat": 38.3520724,
+      "lon": 34.3889351,
+      "tags": {
+        "name": "Gaziemir yeraltı şehri",
+        "name:en": "Gaziemir underground city",
+        "tourism": "attraction",
+        "historic": "ruins",
+        "natural": "cave_entrance",
+        "man_made": "underground_city"
+      }
+    },
+    {
+      "osm": "node/11274360065",
+      "name": "Genç Osman",
+      "lat": 38.4028591,
+      "lon": 34.0307595,
+      "tags": {
+        "name": "Genç Osman",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "osm": "node/14148678095",
+      "name": "Geylani Camii",
+      "lat": 38.3855718,
+      "lon": 34.0160912,
+      "tags": {
+        "name": "Geylani Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim"
+      }
+    },
+    {
+      "osm": "way/168619753",
+      "name": "Geyral Höyük",
+      "lat": 38.4486069,
+      "lon": 34.2682198,
+      "tags": {
+        "name": "Geyral Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/686397992",
+      "name": "Göksügüzel Köyü Cami",
+      "lat": 38.515095,
+      "lon": 34.1631826,
+      "tags": {
+        "name": "Göksügüzel Köyü Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/3625048974",
+      "name": "Gönül Kahvesi",
+      "lat": 38.3668636,
+      "lon": 34.0145338,
+      "tags": {
+        "name": "Gönül Kahvesi",
+        "amenity": "cafe",
+        "addr:city": "Aksaray"
+      }
+    },
+    {
+      "osm": "node/8827044178",
+      "name": "Gözde Unlu Mamulleri",
+      "lat": 38.7355417,
+      "lon": 34.0397641,
+      "tags": {
+        "name": "Gözde Unlu Mamulleri",
+        "shop": "bakery"
+      }
+    },
+    {
+      "osm": "way/980575187",
+      "name": "Gözlü Höyük",
+      "lat": 38.253427,
+      "lon": 33.2505083,
+      "tags": {
+        "name": "Gözlü Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/316482075",
+      "name": "Grand Altuntaş Hotel",
+      "lat": 38.4014808,
+      "lon": 34.0283997,
+      "tags": {
+        "name": "Grand Altuntaş Hotel",
+        "name:en": "Grand Altuntas Hotel",
+        "tourism": "hotel",
+        "building": "yes",
+        "addr:street": "Muhsin Yazıcıoğlu Bulvarı",
+        "addr:city": "Aksaray",
+        "wikidata": "Q111857191"
+      }
+    },
+    {
+      "osm": "node/9798211613",
+      "name": "Grand Çakiroglu Suit Hotel",
+      "lat": 38.3614081,
+      "lon": 33.9962153,
+      "tags": {
+        "name": "Grand Çakiroglu Suit Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "way/333886032",
+      "name": "Grand Saatcioglu Otel",
+      "lat": 38.3713986,
+      "lon": 34.0266304,
+      "tags": {
+        "name": "Grand Saatcioglu Otel",
+        "tourism": "hotel",
+        "building": "yes",
+        "wikidata": "Q111998664"
+      }
+    },
+    {
+      "osm": "node/7389129885",
+      "name": "Grandhan",
+      "lat": 38.2514772,
+      "lon": 33.5078848,
+      "tags": {
+        "name": "Grandhan",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "node/8226587878",
+      "name": "Grandhan",
+      "lat": 38.2515927,
+      "lon": 33.5072723,
+      "tags": {
+        "name": "Grandhan",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/279356691",
+      "name": "Grandhan",
+      "lat": 38.2515217,
+      "lon": 33.5074451,
+      "tags": {
+        "name": "Grandhan",
+        "tourism": "hotel",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "node/6758714385",
+      "name": "Gregorius",
+      "lat": 38.2669849,
+      "lon": 34.2893044,
+      "tags": {
+        "name": "Gregorius",
+        "amenity": "restaurant",
+        "cuisine": "local"
+      }
+    },
+    {
+      "osm": "way/175789869",
+      "name": "Gücünkaya Höyük",
+      "lat": 38.3832658,
+      "lon": 34.1305451,
+      "tags": {
+        "name": "Gücünkaya Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/498829139",
+      "name": "Güvercinkayası Höyüğü",
+      "lat": 38.4018696,
+      "lon": 34.1966031,
+      "tags": {
+        "name": "Güvercinkayası Höyüğü",
+        "alt_name": "Güvercinkayası Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound",
+        "wikidata": "Q6100397",
+        "wikipedia": "tr:Güvercinkayası Höyüğü"
+      }
+    },
+    {
+      "osm": "way/168491212",
+      "name": "Güzelyurt Göleti",
+      "lat": 38.2730966,
+      "lon": 34.3550489,
+      "tags": {
+        "name": "Güzelyurt Göleti",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/300928992",
+      "name": "Güzelyurt Kilise Camii",
+      "lat": 38.2758225,
+      "lon": 34.3710966,
+      "tags": {
+        "name": "Güzelyurt Kilise Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "church",
+        "wikidata": "Q132134362"
+      }
+    },
+    {
+      "osm": "way/1104508928",
+      "name": "Güzelyurt Manastırı vadisi",
+      "lat": 38.2706225,
+      "lon": 34.3707023,
+      "tags": {
+        "name": "Güzelyurt Manastırı vadisi",
+        "name:en": "Güzelyurt Monastery valley",
+        "historic": "ruins"
+      }
+    },
+    {
+      "osm": "way/309375224",
+      "name": "H. Gazi Mutlu Cami",
+      "lat": 38.397914,
+      "lon": 33.4174725,
+      "tags": {
+        "name": "H. Gazi Mutlu Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Eskil/Aksaray"
+      }
+    },
+    {
+      "osm": "way/309383952",
+      "name": "H. Mürselli Cami",
+      "lat": 38.4015743,
+      "lon": 33.4170229,
+      "tags": {
+        "name": "H. Mürselli Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Eskil/Aksaray"
+      }
+    },
+    {
+      "osm": "way/168491221",
+      "name": "H. Sabri Öğretici Cami",
+      "lat": 38.238182,
+      "lon": 34.3063787,
+      "tags": {
+        "name": "H. Sabri Öğretici Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/310474828",
+      "name": "Hacı Bayram Veli Cami",
+      "lat": 38.7340911,
+      "lon": 34.0379125,
+      "tags": {
+        "name": "Hacı Bayram Veli Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Ortaköy/Aksaray"
+      }
+    },
+    {
+      "osm": "way/1214309501",
+      "name": "Hacı Hasanlı Camii",
+      "lat": 38.294008,
+      "lon": 33.72999,
+      "tags": {
+        "name": "Hacı Hasanlı Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/309383951",
+      "name": "Hacı Muratlı Cami",
+      "lat": 38.4043401,
+      "lon": 33.4158222,
+      "tags": {
+        "name": "Hacı Muratlı Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Eskil/Aksaray"
+      }
+    },
+    {
+      "osm": "way/358499411",
+      "name": "Hacı Musa Camii",
+      "lat": 38.3765193,
+      "lon": 34.0271714,
+      "tags": {
+        "name": "Hacı Musa Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "wikidata": "Q127643393"
+      }
+    },
+    {
+      "osm": "node/14148678114",
+      "name": "Halk Ekmek Büfesi",
+      "lat": 38.3863905,
+      "lon": 34.0154563,
+      "tags": {
+        "name": "Halk Ekmek Büfesi",
+        "shop": "bakery"
+      }
+    },
+    {
+      "osm": "way/168569021",
+      "name": "Hantepe Cami",
+      "lat": 38.3935166,
+      "lon": 34.3544618,
+      "tags": {
+        "name": "Hantepe Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/8771775582",
+      "name": "Hanzede Sultan",
+      "lat": 38.7383207,
+      "lon": 34.0386801,
+      "tags": {
+        "name": "Hanzede Sultan",
+        "shop": "pastry"
+      }
+    },
+    {
+      "osm": "way/980488938",
+      "name": "Harmandalı Kale",
+      "lat": 38.955496,
+      "lon": 33.9589361,
+      "tags": {
+        "name": "Harmandalı Kale",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "node/12030784373",
+      "name": "Has Döner",
+      "lat": 38.364682,
+      "lon": 34.0210321,
+      "tags": {
+        "name": "Has Döner",
+        "amenity": "restaurant",
+        "cuisine": "turkish;döner"
+      }
+    },
+    {
+      "osm": "node/8842530021",
+      "name": "HAS Döner",
+      "lat": 38.4068223,
+      "lon": 33.9774543,
+      "tags": {
+        "name": "HAS Döner",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/9418341696",
+      "name": "HAS Döner",
+      "lat": 38.3696364,
+      "lon": 34.0208549,
+      "tags": {
+        "name": "HAS Döner",
+        "amenity": "restaurant",
+        "cuisine": "turkish"
+      }
+    },
+    {
+      "osm": "way/303449450",
+      "name": "Hashasbaba Camii",
+      "lat": 38.3778087,
+      "lon": 34.0252988,
+      "tags": {
+        "name": "Hashasbaba Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/252940215",
+      "name": "Hastane Camii",
+      "lat": 38.3947624,
+      "lon": 34.0236896,
+      "tags": {
+        "name": "Hastane Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/980562520",
+      "name": "Hatıpoğlutolu Höyük",
+      "lat": 38.3988633,
+      "lon": 33.8762301,
+      "tags": {
+        "name": "Hatıpoğlutolu Höyük",
+        "alt_name": "Hatıpoğlutolu Höyüğü",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "node/5265200423",
+      "name": "Hayal Otel",
+      "lat": 38.3689733,
+      "lon": 34.0047914,
+      "tags": {
+        "name": "Hayal Otel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "way/310474842",
+      "name": "Hazreti Ebubekir Sıddik Cami",
+      "lat": 38.7490518,
+      "lon": 34.0350637,
+      "tags": {
+        "name": "Hazreti Ebubekir Sıddik Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Ortaköy/Aksaray"
+      }
+    },
+    {
+      "osm": "way/26056211",
+      "name": "Helvadere Göleti",
+      "lat": 38.2033122,
+      "lon": 34.2073448,
+      "tags": {
+        "name": "Helvadere Göleti",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "relation/1028112",
+      "name": "Hirfanlı Barajı",
+      "lat": 39.1447237,
+      "lon": 33.7155476,
+      "tags": {
+        "name": "Hirfanlı Barajı",
+        "name:en": "Hirfanlı Dam",
+        "natural": "water",
+        "water": "reservoir",
+        "wikidata": "Q34890163"
+      }
+    },
+    {
+      "osm": "node/8480915581",
+      "name": "Hot Döner",
+      "lat": 38.3681418,
+      "lon": 34.0175377,
+      "tags": {
+        "name": "Hot Döner",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/304488058",
+      "name": "Hotel Karballa",
+      "lat": 38.2784032,
+      "lon": 34.3730235,
+      "tags": {
+        "name": "Hotel Karballa",
+        "tourism": "hotel",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/695980128",
+      "name": "Ihlara Büyük Cami",
+      "lat": 38.2390807,
+      "lon": 34.3079558,
+      "tags": {
+        "name": "Ihlara Büyük Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/13081298382",
+      "name": "Ihlara Cam Teras",
+      "lat": 38.2451825,
+      "lon": 34.3131968,
+      "tags": {
+        "name": "Ihlara Cam Teras",
+        "name:en": "Ihlara Glass Terrace",
+        "tourism": "viewpoint"
+      }
+    },
+    {
+      "osm": "way/317856246",
+      "name": "İcemar",
+      "lat": 38.354196,
+      "lon": 33.9706501,
+      "tags": {
+        "name": "İcemar",
+        "amenity": "cafe",
+        "building": "yes",
+        "addr:city": "Aksaray"
+      }
+    },
+    {
+      "osm": "way/310474849",
+      "name": "İhsaniye Cami",
+      "lat": 38.7387988,
+      "lon": 34.034146,
+      "tags": {
+        "name": "İhsaniye Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Ortaköy/Aksaray"
+      }
+    },
+    {
+      "osm": "way/252943877",
+      "name": "İmamı Azam Cami",
+      "lat": 38.3695281,
+      "lon": 34.038793,
+      "tags": {
+        "name": "İmamı Azam Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Aksaray"
+      }
+    },
+    {
+      "osm": "way/980563264",
+      "name": "İsayaylası Höyüğü",
+      "lat": 38.6545037,
+      "lon": 33.8912854,
+      "tags": {
+        "name": "İsayaylası Höyüğü",
+        "alt_name": "İsayaylası Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "node/9069264737",
+      "name": "İsbağlar Höyük",
+      "lat": 38.9147782,
+      "lon": 33.8565052,
+      "tags": {
+        "name": "İsbağlar Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "node/8740988866",
+      "name": "Kadıoğlu Etli Ekmek",
+      "lat": 38.7353398,
+      "lon": 34.0381278,
+      "tags": {
+        "name": "Kadıoğlu Etli Ekmek",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/1761078730",
+      "name": "Kalburlu Kilise",
+      "lat": 38.2670934,
+      "lon": 34.3715349,
+      "tags": {
+        "name": "Kalburlu Kilise",
+        "name:en": "St. Epthemios church",
+        "historic": "ruins",
+        "amenity": "place_of_worship",
+        "religion": "christian"
+      }
+    },
+    {
+      "osm": "node/11199334053",
+      "name": "Kampüs Et Mangal",
+      "lat": 38.3295516,
+      "lon": 33.9761055,
+      "tags": {
+        "name": "Kampüs Et Mangal",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/8480919593",
+      "name": "Kaos Döner",
+      "lat": 38.3680795,
+      "lon": 34.0174342,
+      "tags": {
+        "name": "Kaos Döner",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/242380934",
+      "name": "Kapadokus Termal Tatil Köyü",
+      "lat": 38.2769238,
+      "lon": 34.2682784,
+      "tags": {
+        "name": "Kapadokus Termal Tatil Köyü",
+        "tourism": "hotel",
+        "addr:district": "Güzelyurt",
+        "addr:city": "Aksaray"
+      }
+    },
+    {
+      "osm": "way/450887495",
+      "name": "Kapali Çarşı",
+      "lat": 38.3721899,
+      "lon": 34.0274665,
+      "tags": {
+        "name": "Kapali Çarşı",
+        "amenity": "marketplace"
+      }
+    },
+    {
+      "osm": "node/4905907946",
+      "name": "Karagedik Kilisesi",
+      "lat": 38.2591446,
+      "lon": 34.2965439,
+      "tags": {
+        "name": "Karagedik Kilisesi",
+        "historic": "ruins",
+        "amenity": "place_of_worship",
+        "religion": "christian"
+      }
+    },
+    {
+      "osm": "way/152366167",
+      "name": "Karahöyük",
+      "lat": 38.4918565,
+      "lon": 34.046474,
+      "tags": {
+        "name": "Karahöyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "node/5950477385",
+      "name": "Karanlık Kale Kilisesi",
+      "lat": 38.2540179,
+      "lon": 34.3081682,
+      "tags": {
+        "name": "Karanlık Kale Kilisesi",
+        "name:en": "Dark Castle Church",
+        "amenity": "place_of_worship",
+        "religion": "christian"
+      }
+    },
+    {
+      "osm": "way/152232693",
+      "name": "Karbeyaz",
+      "lat": 38.1611635,
+      "lon": 34.1643032,
+      "tags": {
+        "name": "Karbeyaz",
+        "tourism": "hotel",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "node/8827048985",
+      "name": "Kardeşler",
+      "lat": 38.7365366,
+      "lon": 34.0395291,
+      "tags": {
+        "name": "Kardeşler",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/7135280076",
+      "name": "Kardeşler Restaurant",
+      "lat": 38.3678624,
+      "lon": 34.0177321,
+      "tags": {
+        "name": "Kardeşler Restaurant",
+        "amenity": "restaurant",
+        "cuisine": "turkish"
+      }
+    },
+    {
+      "osm": "node/2401466701",
+      "name": "Kaya Cami",
+      "lat": 38.2830816,
+      "lon": 34.2787652,
+      "tags": {
+        "name": "Kaya Cami",
+        "alt_name": "Kayamoscı Kilise",
+        "tourism": "attraction",
+        "historic": "christian",
+        "amenity": "place_of_worship",
+        "religion": "christian"
+      }
+    },
+    {
+      "osm": "node/4881331687",
+      "name": "Kayabaşı",
+      "lat": 38.2868651,
+      "lon": 34.264143,
+      "tags": {
+        "name": "Kayabaşı",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "osm": "way/168569030",
+      "name": "Kayı Gölü",
+      "lat": 38.4030817,
+      "lon": 34.3758009,
+      "tags": {
+        "name": "Kayı Gölü",
+        "natural": "water"
+      }
+    },
+    {
+      "osm": "way/1167938049",
+      "name": "Kebapçı Bayram Usta",
+      "lat": 38.3628883,
+      "lon": 34.0075609,
+      "tags": {
+        "name": "Kebapçı Bayram Usta",
+        "amenity": "restaurant",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/310474834",
+      "name": "Kebir Cami",
+      "lat": 38.7421615,
+      "lon": 34.0469363,
+      "tags": {
+        "name": "Kebir Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Ortaköy/Aksaray"
+      }
+    },
+    {
+      "osm": "node/10862136422",
+      "name": "Kent locantası",
+      "lat": 38.368878,
+      "lon": 34.0294043,
+      "tags": {
+        "name": "Kent locantası",
+        "amenity": "restaurant",
+        "cuisine": "regional"
+      }
+    },
+    {
+      "osm": "node/13762477736",
+      "name": "Kervan Hotel",
+      "lat": 38.2482791,
+      "lon": 33.5480212,
+      "tags": {
+        "name": "Kervan Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "node/2893948794",
+      "name": "Kervan Pansion-Camping",
+      "lat": 38.2485181,
+      "lon": 33.5567654,
+      "tags": {
+        "name": "Kervan Pansion-Camping",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "node/12738975950",
+      "name": "KFC",
+      "lat": 38.385657,
+      "lon": 33.9942897,
+      "tags": {
+        "name": "KFC",
+        "alt_name": "Kentucky Fried Chicken",
+        "amenity": "fast_food",
+        "cuisine": "chicken"
+      }
+    },
+    {
+      "osm": "way/240290883",
+      "name": "Kıraç Höyüğü",
+      "lat": 38.764196,
+      "lon": 34.1869398,
+      "tags": {
+        "name": "Kıraç Höyüğü",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/698810650",
+      "name": "Kışla Cami",
+      "lat": 38.2082559,
+      "lon": 34.1914346,
+      "tags": {
+        "name": "Kışla Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/168637563",
+      "name": "Kızıl Kilise",
+      "lat": 38.2598266,
+      "lon": 34.4284937,
+      "tags": {
+        "name": "Kızıl Kilise",
+        "name:en": "St. Panteleimon Church",
+        "alt_name": "Red Church",
+        "old_name": "Kizilklisse;Kizilkilisse",
+        "historic": "ruins",
+        "amenity": "place_of_worship",
+        "religion": "christian",
+        "building": "church",
+        "wikidata": "Q12810554",
+        "wikipedia": "tr:Kızıl Kilise (Sivrihisar)"
+      }
+    },
+    {
+      "osm": "node/1757257091",
+      "name": "Kirkdamalti Kilisesi",
+      "lat": 38.259674,
+      "lon": 34.2922354,
+      "tags": {
+        "name": "Kirkdamalti Kilisesi",
+        "name:en": "Saint George Church",
+        "tourism": "attraction",
+        "historic": "ruins",
+        "amenity": "place_of_worship",
+        "religion": "christian"
+      }
+    },
+    {
+      "osm": "node/10214299917",
+      "name": "KMU Kardeşler Mehmet Usta",
+      "lat": 38.3644264,
+      "lon": 34.0127147,
+      "tags": {
+        "name": "KMU Kardeşler Mehmet Usta",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/1757255013",
+      "name": "Koç Kilisesi",
+      "lat": 38.2712819,
+      "lon": 34.3682063,
+      "tags": {
+        "name": "Koç Kilisesi",
+        "name:en": "Koç Church",
+        "historic": "ruins",
+        "religion": "christian"
+      }
+    },
+    {
+      "osm": "way/279417984",
+      "name": "Koçaş Tepesi",
+      "lat": 38.4728528,
+      "lon": 33.8444066,
+      "tags": {
+        "name": "Koçaş Tepesi",
+        "alt_name": "Topakkaya Höyüğü;Topakkaya Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/980489627",
+      "name": "Koçhasan Höyük",
+      "lat": 38.7434295,
+      "lon": 34.0920407,
+      "tags": {
+        "name": "Koçhasan Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound",
+        "wikidata": "Q132182849"
+      }
+    },
+    {
+      "osm": "node/1007695845",
+      "name": "Kokar Kilise",
+      "lat": 38.2533697,
+      "lon": 34.3078994,
+      "tags": {
+        "name": "Kokar Kilise",
+        "tourism": "attraction",
+        "historic": "ruins",
+        "amenity": "place_of_worship",
+        "religion": "christian",
+        "wikidata": "Q6038736",
+        "wikipedia": "tr:Kokar Kilise"
+      }
+    },
+    {
+      "osm": "node/13175557687",
+      "name": "Konaklari Otel",
+      "lat": 38.2773018,
+      "lon": 34.370746,
+      "tags": {
+        "name": "Konaklari Otel",
+        "tourism": "hotel",
+        "addr:street": "Demerci Sokak"
+      }
+    },
+    {
+      "osm": "node/8827051929",
+      "name": "Konya Etli Ekmek",
+      "lat": 38.7357448,
+      "lon": 34.0397721,
+      "tags": {
+        "name": "Konya Etli Ekmek",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/309863573",
+      "name": "Koyuncu Camii",
+      "lat": 38.2459576,
+      "lon": 33.5511192,
+      "tags": {
+        "name": "Koyuncu Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/10106626911",
+      "name": "Köfteci Yusuf",
+      "lat": 38.3874413,
+      "lon": 33.9927539,
+      "tags": {
+        "name": "Köfteci Yusuf",
+        "amenity": "restaurant",
+        "cuisine": "turkish"
+      }
+    },
+    {
+      "osm": "node/10107107313",
+      "name": "Kömürlü Kilise",
+      "lat": 38.266199,
+      "lon": 34.3743181,
+      "tags": {
+        "name": "Kömürlü Kilise",
+        "name:en": "Kömürlü church",
+        "historic": "ruins",
+        "amenity": "place_of_worship",
+        "religion": "christian"
+      }
+    },
+    {
+      "osm": "node/10107206676",
+      "name": "Kösem restaurant",
+      "lat": 38.4012152,
+      "lon": 34.1231275,
+      "tags": {
+        "name": "Kösem restaurant",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/6373407504",
+      "name": "ksaray Belediyesi Kılıçarslan Sosyal Tesisleri",
+      "lat": 38.3775657,
+      "lon": 34.0442589,
+      "tags": {
+        "name": "ksaray Belediyesi Kılıçarslan Sosyal Tesisleri",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/192512194",
+      "name": "Kurşunlu Cami",
+      "lat": 38.3701121,
+      "lon": 34.026984,
+      "tags": {
+        "name": "Kurşunlu Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/8261077405",
+      "name": "Kuş Gözetleme Kulesi",
+      "lat": 38.4250725,
+      "lon": 33.5013941,
+      "tags": {
+        "name": "Kuş Gözetleme Kulesi",
+        "tourism": "viewpoint",
+        "man_made": "tower",
+        "leisure": "bird_hide"
+      }
+    },
+    {
+      "osm": "way/686979055",
+      "name": "Kutlu Kasabası Merkez Cami",
+      "lat": 38.2900985,
+      "lon": 33.8549042,
+      "tags": {
+        "name": "Kutlu Kasabası Merkez Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/3625022502",
+      "name": "Kuzucular Park Otel",
+      "lat": 38.3676266,
+      "lon": 34.0177361,
+      "tags": {
+        "name": "Kuzucular Park Otel",
+        "tourism": "hotel",
+        "addr:city": "Aksaray"
+      }
+    },
+    {
+      "osm": "way/358510771",
+      "name": "Külhani Alibaba Türbesi",
+      "lat": 38.3718864,
+      "lon": 34.0306039,
+      "tags": {
+        "name": "Külhani Alibaba Türbesi",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "wikidata": "Q131390645"
+      }
+    },
+    {
+      "osm": "way/168569252",
+      "name": "Kültepe",
+      "lat": 38.375654,
+      "lon": 34.3542064,
+      "tags": {
+        "name": "Kültepe",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/152507565",
+      "name": "Kültepe Baraj Gölü",
+      "lat": 38.8062325,
+      "lon": 34.1680542,
+      "tags": {
+        "name": "Kültepe Baraj Gölü",
+        "natural": "water"
+      }
+    },
+    {
+      "osm": "way/152507566",
+      "name": "Kültepe Barajı",
+      "lat": 38.8158497,
+      "lon": 34.1694065,
+      "tags": {
+        "name": "Kültepe Barajı",
+        "waterway": "dam",
+        "wikidata": "Q2885194",
+        "wikipedia": "tr:Kültepe Barajı"
+      }
+    },
+    {
+      "osm": "node/9418341695",
+      "name": "Künefeland",
+      "lat": 38.3697888,
+      "lon": 34.0213478,
+      "tags": {
+        "name": "Künefeland",
+        "amenity": "restaurant",
+        "cuisine": "turkish"
+      }
+    },
+    {
+      "osm": "way/303437184",
+      "name": "Laleli Yeşil Cami",
+      "lat": 38.3596652,
+      "lon": 34.0490343,
+      "tags": {
+        "name": "Laleli Yeşil Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/290834739",
+      "name": "Lunapark",
+      "lat": 38.3689785,
+      "lon": 34.010028,
+      "tags": {
+        "name": "Lunapark",
+        "tourism": "theme_park",
+        "landuse": "residential"
+      }
+    },
+    {
+      "osm": "node/10106663269",
+      "name": "Mado",
+      "lat": 38.3863276,
+      "lon": 33.9937967,
+      "tags": {
+        "name": "Mado",
+        "amenity": "cafe",
+        "cuisine": "coffee_shop"
+      }
+    },
+    {
+      "osm": "node/6481197665",
+      "name": "Malaklı Heykeli",
+      "lat": 38.3588311,
+      "lon": 33.9805225,
+      "tags": {
+        "name": "Malaklı Heykeli",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "osm": "node/4931826047",
+      "name": "Malır (Marul) Höyük ve Nekropol Alanı",
+      "lat": 38.1442746,
+      "lon": 33.5856131,
+      "tags": {
+        "name": "Malır (Marul) Höyük ve Nekropol Alanı",
+        "old_name": "Ubinnaca",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "relation/2057693",
+      "name": "Mamasun Baraj Gölü",
+      "lat": 38.4032626,
+      "lon": 34.1703069,
+      "tags": {
+        "name": "Mamasun Baraj Gölü",
+        "name:tr": "Mamasun Baraj Gölü",
+        "name:en": "Mamasun Reservoir",
+        "alt_name": "Mamasın Baraj Gölü",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/82090543",
+      "name": "Mamasun Barajı",
+      "lat": 38.4018573,
+      "lon": 34.1315049,
+      "tags": {
+        "name": "Mamasun Barajı",
+        "name:tr": "Mamasın Barajı",
+        "alt_name": "Mamasın Barajı",
+        "waterway": "dam",
+        "wikidata": "Q2260223",
+        "wikipedia": "en:Mamasın Dam"
+      }
+    },
+    {
+      "osm": "way/303437190",
+      "name": "Maraşlıoğlu Cami",
+      "lat": 38.3774152,
+      "lon": 34.0378595,
+      "tags": {
+        "name": "Maraşlıoğlu Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Aksaray"
+      }
+    },
+    {
+      "osm": "node/8289521350",
+      "name": "Mavi Otel",
+      "lat": 38.3483808,
+      "lon": 33.9576467,
+      "tags": {
+        "name": "Mavi Otel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "way/316483759",
+      "name": "McDonald's",
+      "lat": 38.3871602,
+      "lon": 33.9931015,
+      "tags": {
+        "name": "McDonald's",
+        "amenity": "fast_food",
+        "cuisine": "burger",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/310474846",
+      "name": "Mehmet Efendi Cami",
+      "lat": 38.7402427,
+      "lon": 34.0256889,
+      "tags": {
+        "name": "Mehmet Efendi Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Ortaköy/Aksaray"
+      }
+    },
+    {
+      "osm": "way/381206091",
+      "name": "melendiz",
+      "lat": 38.368984,
+      "lon": 34.0186482,
+      "tags": {
+        "name": "melendiz",
+        "natural": "water",
+        "water": "river"
+      }
+    },
+    {
+      "osm": "way/687029565",
+      "name": "Merkez Cami",
+      "lat": 38.1932977,
+      "lon": 33.8947736,
+      "tags": {
+        "name": "Merkez Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/310474825",
+      "name": "Merkez H. Ali Paşa Cami",
+      "lat": 38.736744,
+      "lon": 34.0403904,
+      "tags": {
+        "name": "Merkez H. Ali Paşa Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Ortaköy/Aksaray"
+      }
+    },
+    {
+      "osm": "node/13701670750",
+      "name": "MERKEZ KIYMALI PİDE DÖNER",
+      "lat": 38.3924103,
+      "lon": 34.345826,
+      "tags": {
+        "name": "MERKEZ KIYMALI PİDE DÖNER",
+        "amenity": "fast_food",
+        "cuisine": "kebab"
+      }
+    },
+    {
+      "osm": "node/8865445451",
+      "name": "Merkez Lokantası",
+      "lat": 38.8699445,
+      "lon": 33.9149118,
+      "tags": {
+        "name": "Merkez Lokantası",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/750405558",
+      "name": "Merkez Yeni Sanayi Cami",
+      "lat": 38.3730924,
+      "lon": 33.9976408,
+      "tags": {
+        "name": "Merkez Yeni Sanayi Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:street": "Fatih Caddesi",
+        "addr:district": "Merkez",
+        "addr:city": "Aksaray"
+      }
+    },
+    {
+      "osm": "way/168491228",
+      "name": "Merkez Yukarı Mahalle Cami",
+      "lat": 38.2712465,
+      "lon": 34.3733202,
+      "tags": {
+        "name": "Merkez Yukarı Mahalle Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/9831608417",
+      "name": "Meryem Ana Kilisesi",
+      "lat": 38.301931,
+      "lon": 34.2611591,
+      "tags": {
+        "name": "Meryem Ana Kilisesi",
+        "name:en": "S. Mary Church",
+        "amenity": "place_of_worship",
+        "religion": "christian"
+      }
+    },
+    {
+      "osm": "node/9365049711",
+      "name": "Mescit",
+      "lat": 38.3678795,
+      "lon": 34.0112541,
+      "tags": {
+        "name": "Mescit",
+        "amenity": "place_of_worship"
+      }
+    },
+    {
+      "osm": "way/1016493324",
+      "name": "Meva Park",
+      "lat": 38.3228503,
+      "lon": 34.0523515,
+      "tags": {
+        "name": "Meva Park",
+        "amenity": "restaurant",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/310475865",
+      "name": "Mevlana Cami",
+      "lat": 38.7338728,
+      "lon": 34.0318362,
+      "tags": {
+        "name": "Mevlana Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Ortaköy/Aksaray"
+      }
+    },
+    {
+      "osm": "node/7879471642",
+      "name": "Mevlana Otel",
+      "lat": 38.3697317,
+      "lon": 34.0265879,
+      "tags": {
+        "name": "Mevlana Otel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "node/9752473912",
+      "name": "Millet Kıraathanesi",
+      "lat": 38.2474607,
+      "lon": 33.5484389,
+      "tags": {
+        "name": "Millet Kıraathanesi",
+        "amenity": "cafe",
+        "cuisine": "tea",
+        "addr:district": "Sultanhanı",
+        "addr:city": "Aksaray"
+      }
+    },
+    {
+      "osm": "node/8865473678",
+      "name": "Mis Etli Ekmek",
+      "lat": 38.870088,
+      "lon": 33.9146406,
+      "tags": {
+        "name": "Mis Etli Ekmek",
+        "shop": "bakery"
+      }
+    },
+    {
+      "osm": "node/13704060054",
+      "name": "Mlscid",
+      "lat": 38.2532241,
+      "lon": 34.303886,
+      "tags": {
+        "name": "Mlscid",
+        "amenity": "place_of_worship",
+        "religion": "muslim"
+      }
+    },
+    {
+      "osm": "way/168691748",
+      "name": "Mokisos",
+      "lat": 38.1852766,
+      "lon": 34.2078248,
+      "tags": {
+        "name": "Mokisos",
+        "name:en": "Mokissos",
+        "alt_name": "Mokissos;Nora",
+        "old_name": "Viranschehr",
+        "tourism": "attraction",
+        "historic": "ruins",
+        "wikipedia": "en:Mokissos"
+      }
+    },
+    {
+      "osm": "node/5225934323",
+      "name": "Most probably drinkable",
+      "lat": 38.2955881,
+      "lon": 34.2667884,
+      "tags": {
+        "name": "Most probably drinkable",
+        "natural": "spring"
+      }
+    },
+    {
+      "osm": "way/980490253",
+      "name": "Muratlı Höyük",
+      "lat": 38.8879493,
+      "lon": 34.0511343,
+      "tags": {
+        "name": "Muratlı Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "node/9994158287",
+      "name": "Mustafa Chef",
+      "lat": 38.3660528,
+      "lon": 34.0242879,
+      "tags": {
+        "name": "Mustafa Chef",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/11274314888",
+      "name": "Mustafa Kemal Atatürk",
+      "lat": 38.2474048,
+      "lon": 33.5486574,
+      "tags": {
+        "name": "Mustafa Kemal Atatürk",
+        "historic": "memorial"
+      }
+    },
+    {
+      "osm": "way/168691749",
+      "name": "Musular Höyük",
+      "lat": 38.3472475,
+      "lon": 34.2262872,
+      "tags": {
+        "name": "Musular Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/309375217",
+      "name": "Muzaffer Meral Cami",
+      "lat": 38.4007424,
+      "lon": 33.4036995,
+      "tags": {
+        "name": "Muzaffer Meral Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Eskil/Aksaray"
+      }
+    },
+    {
+      "osm": "node/8975547258",
+      "name": "Nenessa Hotel",
+      "lat": 38.3690582,
+      "lon": 34.0201798,
+      "tags": {
+        "name": "Nenessa Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "way/310474841",
+      "name": "Nuraniye Cami",
+      "lat": 38.7434815,
+      "lon": 34.0317182,
+      "tags": {
+        "name": "Nuraniye Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Ortaköy/Aksaray"
+      }
+    },
+    {
+      "osm": "way/681165973",
+      "name": "Organize Sanayi Bölgesi Site Cami",
+      "lat": 38.2628313,
+      "lon": 34.0057523,
+      "tags": {
+        "name": "Organize Sanayi Bölgesi Site Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/9163922195",
+      "name": "Orhan ustanın yeri, işkembe paça tantuni",
+      "lat": 38.8700766,
+      "lon": 33.9153902,
+      "tags": {
+        "name": "Orhan ustanın yeri, işkembe paça tantuni",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/8367750805",
+      "name": "Ortaköy Öğretmenler Evi",
+      "lat": 38.7380132,
+      "lon": 34.0369077,
+      "tags": {
+        "name": "Ortaköy Öğretmenler Evi",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "way/152507571",
+      "name": "Ortaköy Toki Cami",
+      "lat": 38.727193,
+      "lon": 34.0180673,
+      "tags": {
+        "name": "Ortaköy Toki Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Ortaköy/Aksaray"
+      }
+    },
+    {
+      "osm": "node/4932285543",
+      "name": "Ortakuyu",
+      "lat": 38.137787,
+      "lon": 33.3731524,
+      "tags": {
+        "name": "Ortakuyu",
+        "historic": "archaeological_site"
+      }
+    },
+    {
+      "osm": "node/8857442090",
+      "name": "Osmanlı Sofrası",
+      "lat": 38.7369157,
+      "lon": 34.0388763,
+      "tags": {
+        "name": "Osmanlı Sofrası",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/3282464893",
+      "name": "Otel Vadi",
+      "lat": 38.369214,
+      "lon": 34.0259304,
+      "tags": {
+        "name": "Otel Vadi",
+        "tourism": "hotel",
+        "addr:city": "Aksaray"
+      }
+    },
+    {
+      "osm": "way/177322992",
+      "name": "Öresin Han",
+      "lat": 38.4708181,
+      "lon": 34.203088,
+      "tags": {
+        "name": "Öresin Han",
+        "alt_name": "Öresinhan;Tepsidelik Han;Üresin Han",
+        "old_name": "Weresin Chan",
+        "tourism": "attraction",
+        "historic": "caravanserai",
+        "building": "yes",
+        "wikidata": "Q59260319",
+        "wikipedia": "tr:Öresin Han"
+      }
+    },
+    {
+      "osm": "node/14073628755",
+      "name": "Öz Konyalı Etliekmek & Izgara",
+      "lat": 38.2506861,
+      "lon": 33.5440828,
+      "tags": {
+        "name": "Öz Konyalı Etliekmek & Izgara",
+        "amenity": "restaurant",
+        "cuisine": "turkish"
+      }
+    },
+    {
+      "osm": "node/8827051930",
+      "name": "Öz Papatya Pide Salonu",
+      "lat": 38.7361174,
+      "lon": 34.0398975,
+      "tags": {
+        "name": "Öz Papatya Pide Salonu",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/9357474871",
+      "name": "Özsüt",
+      "lat": 38.3705126,
+      "lon": 34.0226046,
+      "tags": {
+        "name": "Özsüt",
+        "amenity": "cafe",
+        "cuisine": "coffee_shop;ice_cream"
+      }
+    },
+    {
+      "osm": "way/449993370",
+      "name": "Pazar Pazarı",
+      "lat": 38.3540474,
+      "lon": 34.0361911,
+      "tags": {
+        "name": "Pazar Pazarı",
+        "amenity": "marketplace",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "node/7640516286",
+      "name": "Pınar",
+      "lat": 38.4052477,
+      "lon": 34.1283345,
+      "tags": {
+        "name": "Pınar",
+        "name:en": "Fountain",
+        "natural": "spring"
+      }
+    },
+    {
+      "osm": "node/8827023604",
+      "name": "Pınar Kebap & Lahmacun",
+      "lat": 38.7359352,
+      "lon": 34.03936,
+      "tags": {
+        "name": "Pınar Kebap & Lahmacun",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/503576502",
+      "name": "Piri",
+      "lat": 38.3005386,
+      "lon": 34.2611892,
+      "tags": {
+        "name": "Piri",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "osm": "node/1007671161",
+      "name": "Pürenli Seki Kilise",
+      "lat": 38.253707,
+      "lon": 34.307129,
+      "tags": {
+        "name": "Pürenli Seki Kilise",
+        "tourism": "attraction",
+        "historic": "ruins",
+        "amenity": "place_of_worship",
+        "religion": "christian",
+        "wikidata": "Q6009237",
+        "wikipedia": "tr:Pürenli Seki Kilisesi"
+      }
+    },
+    {
+      "osm": "node/12030856832",
+      "name": "QUALA Hotel",
+      "lat": 38.3842932,
+      "lon": 33.9951109,
+      "tags": {
+        "name": "QUALA Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "way/309383953",
+      "name": "Ravza Cami",
+      "lat": 38.3998422,
+      "lon": 33.4224485,
+      "tags": {
+        "name": "Ravza Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Eskil/Aksaray"
+      }
+    },
+    {
+      "osm": "node/9798215020",
+      "name": "Rock Cave Castle",
+      "lat": 38.3024168,
+      "lon": 34.2573978,
+      "tags": {
+        "name": "Rock Cave Castle",
+        "tourism": "attraction"
+      }
+    },
+    {
+      "osm": "node/3240652261",
+      "name": "Saat Kulesi",
+      "lat": 38.3705441,
+      "lon": 34.0271828,
+      "tags": {
+        "name": "Saat Kulesi",
+        "historic": "monument"
+      }
+    },
+    {
+      "osm": "way/252945180",
+      "name": "Saatçioğlu Cami",
+      "lat": 38.3779063,
+      "lon": 34.0314452,
+      "tags": {
+        "name": "Saatçioğlu Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Aksaray"
+      }
+    },
+    {
+      "osm": "way/1503057853",
+      "name": "Sağıroğlu Camii",
+      "lat": 38.247169,
+      "lon": 33.5454374,
+      "tags": {
+        "name": "Sağıroğlu Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "node/3625043394",
+      "name": "Sağlık Et",
+      "lat": 38.3676911,
+      "lon": 34.0090268,
+      "tags": {
+        "name": "Sağlık Et",
+        "amenity": "restaurant",
+        "cuisine": "kebab;turkish;barbecue"
+      }
+    },
+    {
+      "osm": "way/334225602",
+      "name": "Salı Pazarı",
+      "lat": 38.3674794,
+      "lon": 34.0334851,
+      "tags": {
+        "name": "Salı Pazarı",
+        "amenity": "marketplace"
+      }
+    },
+    {
+      "osm": "way/452790997",
+      "name": "Salih Ağa Camii",
+      "lat": 38.3750162,
+      "lon": 34.0252766,
+      "tags": {
+        "name": "Salih Ağa Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "wikidata": "Q127788020"
+      }
+    },
+    {
+      "osm": "node/10206908562",
+      "name": "Salt Desert Camp",
+      "lat": 38.4751758,
+      "lon": 33.4574335,
+      "tags": {
+        "name": "Salt Desert Camp",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "osm": "node/3090482562",
+      "name": "Saratlı yeraltı şehri",
+      "lat": 38.4451909,
+      "lon": 34.234303,
+      "tags": {
+        "name": "Saratlı yeraltı şehri",
+        "name:en": "Saratlı underground city",
+        "tourism": "attraction",
+        "historic": "ruins",
+        "natural": "cave_entrance",
+        "man_made": "underground_city"
+      }
+    },
+    {
+      "osm": "way/309375222",
+      "name": "Sarı Cami",
+      "lat": 38.3982304,
+      "lon": 33.4136433,
+      "tags": {
+        "name": "Sarı Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Eskil/Aksaray"
+      }
+    },
+    {
+      "osm": "way/967875744",
+      "name": "Selçuklu Cafe",
+      "lat": 38.3675293,
+      "lon": 34.0300064,
+      "tags": {
+        "name": "Selçuklu Cafe",
+        "amenity": "cafe",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "node/503576514",
+      "name": "Selime Katedrali",
+      "lat": 38.3016929,
+      "lon": 34.2593994,
+      "tags": {
+        "name": "Selime Katedrali",
+        "tourism": "attraction",
+        "historic": "ruins"
+      }
+    },
+    {
+      "osm": "way/310475864",
+      "name": "Selimiye Cami",
+      "lat": 38.7358421,
+      "lon": 34.0319906,
+      "tags": {
+        "name": "Selimiye Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Ortaköy/Aksaray"
+      }
+    },
+    {
+      "osm": "node/9413737294",
+      "name": "Simit Cafe",
+      "lat": 38.3667751,
+      "lon": 34.0060292,
+      "tags": {
+        "name": "Simit Cafe",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "node/14058876601",
+      "name": "Simit Teknesi",
+      "lat": 38.4437017,
+      "lon": 34.4317315,
+      "tags": {
+        "name": "Simit Teknesi",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "node/14058886302",
+      "name": "Simit Teknesi",
+      "lat": 38.4450688,
+      "lon": 34.4333245,
+      "tags": {
+        "name": "Simit Teknesi",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "node/8367892095",
+      "name": "Simit Teknesi",
+      "lat": 38.7370031,
+      "lon": 34.0388508,
+      "tags": {
+        "name": "Simit Teknesi",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "node/8773547453",
+      "name": "Simit Teknesi",
+      "lat": 38.3650761,
+      "lon": 34.0099523,
+      "tags": {
+        "name": "Simit Teknesi",
+        "shop": "bakery"
+      }
+    },
+    {
+      "osm": "node/1757254920",
+      "name": "Sivişli Kilise",
+      "lat": 38.2748532,
+      "lon": 34.3719855,
+      "tags": {
+        "name": "Sivişli Kilise",
+        "name:tr": "Sivişli Kilise",
+        "alt_name": "St. Anargiros Church;Hagia Anargyros",
+        "amenity": "place_of_worship",
+        "religion": "christian",
+        "wikidata": "Q6018968",
+        "wikipedia": "tr:Sivişli Kilise"
+      }
+    },
+    {
+      "osm": "way/303437187",
+      "name": "Somuncu Baba Cami",
+      "lat": 38.373718,
+      "lon": 34.0403528,
+      "tags": {
+        "name": "Somuncu Baba Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Aksaray"
+      }
+    },
+    {
+      "osm": "node/8771802062",
+      "name": "SOS Döner",
+      "lat": 38.7382792,
+      "lon": 34.0386901,
+      "tags": {
+        "name": "SOS Döner",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/9414725370",
+      "name": "Sosyete Kebap",
+      "lat": 38.3660953,
+      "lon": 34.0063975,
+      "tags": {
+        "name": "Sosyete Kebap",
+        "amenity": "fast_food",
+        "cuisine": "kebab"
+      }
+    },
+    {
+      "osm": "way/339220752",
+      "name": "Star pension",
+      "lat": 38.2397189,
+      "lon": 34.3076266,
+      "tags": {
+        "name": "Star pension",
+        "tourism": "guest_house",
+        "amenity": "reception_desk",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/339220751",
+      "name": "Star Pension/Camping",
+      "lat": 38.2396134,
+      "lon": 34.3078524,
+      "tags": {
+        "name": "Star Pension/Camping",
+        "tourism": "camp_site",
+        "addr:city": "Ihlara"
+      }
+    },
+    {
+      "osm": "node/9798211612",
+      "name": "Star Restaurant",
+      "lat": 38.2396718,
+      "lon": 34.3078028,
+      "tags": {
+        "name": "Star Restaurant",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/12020113198",
+      "name": "Starbucks",
+      "lat": 38.3652005,
+      "lon": 34.0120526,
+      "tags": {
+        "name": "Starbucks",
+        "amenity": "cafe",
+        "cuisine": "coffee_shop"
+      }
+    },
+    {
+      "osm": "relation/3715037",
+      "name": "Sultan Han Aksaray",
+      "lat": 38.2478807,
+      "lon": 33.5465276,
+      "tags": {
+        "name": "Sultan Han Aksaray",
+        "name:en": "Sultanhani Caravanserail",
+        "alt_name": "Sultanhani Kervansaray",
+        "tourism": "attraction",
+        "historic": "caravanserai",
+        "building": "yes",
+        "wikidata": "Q3503565",
+        "wikipedia": "tr:Sultan Han (Aksaray)"
+      }
+    },
+    {
+      "osm": "node/9752452570",
+      "name": "Sultanhanı Pansion Camping",
+      "lat": 38.2492712,
+      "lon": 33.5479966,
+      "tags": {
+        "name": "Sultanhanı Pansion Camping",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "osm": "way/1495492679",
+      "name": "Sultanhanı Pazar Yeri",
+      "lat": 38.2460444,
+      "lon": 33.5490251,
+      "tags": {
+        "name": "Sultanhanı Pazar Yeri",
+        "amenity": "marketplace"
+      }
+    },
+    {
+      "osm": "way/359634497",
+      "name": "Sulutepe Höyük",
+      "lat": 38.4181952,
+      "lon": 34.0989117,
+      "tags": {
+        "name": "Sulutepe Höyük",
+        "alt_name": "Sulutepe;Sulutepe Höyüğü",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "node/11834403254",
+      "name": "sunlight pansiyon",
+      "lat": 38.2774739,
+      "lon": 34.3711201,
+      "tags": {
+        "name": "sunlight pansiyon",
+        "tourism": "hostel"
+      }
+    },
+    {
+      "osm": "way/310474833",
+      "name": "Sübhaniye Cami",
+      "lat": 38.7389384,
+      "lon": 34.0426434,
+      "tags": {
+        "name": "Sübhaniye Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Ortaköy/Aksaray"
+      }
+    },
+    {
+      "osm": "way/667313289",
+      "name": "Süleyman Şah Camii",
+      "lat": 38.371343,
+      "lon": 34.00068,
+      "tags": {
+        "name": "Süleyman Şah Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/1007680355",
+      "name": "Sümbüllü Kilise",
+      "lat": 38.2541642,
+      "lon": 34.302972,
+      "tags": {
+        "name": "Sümbüllü Kilise",
+        "name:tr": "Chiesa Sümbüllü Kilise",
+        "name:en": "Jacinth Church",
+        "tourism": "attraction",
+        "historic": "ruins",
+        "amenity": "place_of_worship",
+        "religion": "christian",
+        "wikidata": "Q6000139",
+        "wikipedia": "tr:Sümbüllü Kilise"
+      }
+    },
+    {
+      "osm": "node/11274322078",
+      "name": "Süslü Lokantası",
+      "lat": 38.2475756,
+      "lon": 33.5490731,
+      "tags": {
+        "name": "Süslü Lokantası",
+        "amenity": "fast_food",
+        "cuisine": "turkish;kebab;döner",
+        "addr:district": "Sultanhanı",
+        "addr:city": "Aksaray"
+      }
+    },
+    {
+      "osm": "node/8707564616",
+      "name": "Süvari hotel",
+      "lat": 38.3709442,
+      "lon": 34.0238421,
+      "tags": {
+        "name": "Süvari hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "way/906670158",
+      "name": "Şakirin Camisi",
+      "lat": 38.1677926,
+      "lon": 33.8070182,
+      "tags": {
+        "name": "Şakirin Camisi",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/9418341694",
+      "name": "Şehzade",
+      "lat": 38.3694494,
+      "lon": 34.0204676,
+      "tags": {
+        "name": "Şehzade",
+        "amenity": "restaurant",
+        "cuisine": "turkish"
+      }
+    },
+    {
+      "osm": "node/4901630762",
+      "name": "Şemmas Baba Türbesi",
+      "lat": 38.4160757,
+      "lon": 34.1764075,
+      "tags": {
+        "name": "Şemmas Baba Türbesi",
+        "alt_name": "Ziyaret Kilise;Aziz Mamas Kilisesi",
+        "old_name": "Siaretklisse",
+        "historic": "tomb"
+      }
+    },
+    {
+      "osm": "node/8865455834",
+      "name": "Şifa Aile Pastanesi",
+      "lat": 38.870068,
+      "lon": 33.9149822,
+      "tags": {
+        "name": "Şifa Aile Pastanesi",
+        "shop": "pastry"
+      }
+    },
+    {
+      "osm": "way/969734695",
+      "name": "Tacin Kafe",
+      "lat": 38.3680091,
+      "lon": 34.0010682,
+      "tags": {
+        "name": "Tacin Kafe",
+        "amenity": "cafe",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "node/6681012285",
+      "name": "Tapan Dinlenme Tesisleri",
+      "lat": 38.3563029,
+      "lon": 33.9724611,
+      "tags": {
+        "name": "Tapan Dinlenme Tesisleri",
+        "name:tr": "taban tesisleri & et mangal market",
+        "name:en": "restaurant",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/310474832",
+      "name": "Taptuk Baba Cami",
+      "lat": 38.7318436,
+      "lon": 34.0530931,
+      "tags": {
+        "name": "Taptuk Baba Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Ortaköy/Aksaray"
+      }
+    },
+    {
+      "osm": "way/980461794",
+      "name": "Taşkale Höyüğü",
+      "lat": 38.8335359,
+      "lon": 33.8829035,
+      "tags": {
+        "name": "Taşkale Höyüğü",
+        "alt_name": "Taşkale Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/980565715",
+      "name": "Taşlıyer Höyüğü",
+      "lat": 38.5059806,
+      "lon": 33.8685697,
+      "tags": {
+        "name": "Taşlıyer Höyüğü",
+        "alt_name": "Taşlıyer Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/980566278",
+      "name": "Tepesidelik Höyüğü",
+      "lat": 38.4711549,
+      "lon": 34.2053774,
+      "tags": {
+        "name": "Tepesidelik Höyüğü",
+        "alt_name": "Tepesidelik Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "node/12030827230",
+      "name": "Terra Pizza",
+      "lat": 38.3704299,
+      "lon": 34.0225783,
+      "tags": {
+        "name": "Terra Pizza",
+        "amenity": "fast_food",
+        "cuisine": "pizza"
+      }
+    },
+    {
+      "osm": "way/1014258635",
+      "name": "The Hunger",
+      "lat": 38.3674363,
+      "lon": 34.0172529,
+      "tags": {
+        "name": "The Hunger",
+        "amenity": "restaurant",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/1501455039",
+      "name": "TOKİ Camii",
+      "lat": 38.2495934,
+      "lon": 33.5702735,
+      "tags": {
+        "name": "TOKİ Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/309375214",
+      "name": "TOKİ Camisi",
+      "lat": 38.4065791,
+      "lon": 33.3911025,
+      "tags": {
+        "name": "TOKİ Camisi",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Eskil/Aksaray"
+      }
+    },
+    {
+      "osm": "way/234578408",
+      "name": "Topak Höyüğü",
+      "lat": 38.6137872,
+      "lon": 34.2901523,
+      "tags": {
+        "name": "Topak Höyüğü",
+        "alt_name": "Topak Höyük;Topakhöyük",
+        "historic": "archaeological_site",
+        "man_made": "mound",
+        "wikidata": "Q132182797"
+      }
+    },
+    {
+      "osm": "node/9017648040",
+      "name": "Tost food",
+      "lat": 38.3711483,
+      "lon": 34.0245233,
+      "tags": {
+        "name": "Tost food",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/231991546",
+      "name": "Tosun Höyük",
+      "lat": 38.3855844,
+      "lon": 33.3196435,
+      "tags": {
+        "name": "Tosun Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "node/8807862593",
+      "name": "Tuğra Unlu Mamulleri",
+      "lat": 38.733459,
+      "lon": 34.0363927,
+      "tags": {
+        "name": "Tuğra Unlu Mamulleri",
+        "shop": "bakery"
+      }
+    },
+    {
+      "osm": "node/9798158991",
+      "name": "Tunnel to room",
+      "lat": 38.2828058,
+      "lon": 34.2787295,
+      "tags": {
+        "name": "Tunnel to room",
+        "natural": "cave_entrance"
+      }
+    },
+    {
+      "osm": "way/980569085",
+      "name": "Tuvağın Tömeği Höyük 1",
+      "lat": 38.3953402,
+      "lon": 33.9080733,
+      "tags": {
+        "name": "Tuvağın Tömeği Höyük 1",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/980569083",
+      "name": "Tuvağın Tömeği Höyük 2",
+      "lat": 38.3946475,
+      "lon": 33.9099321,
+      "tags": {
+        "name": "Tuvağın Tömeği Höyük 2",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/980569082",
+      "name": "Tuvağın Tömeği Höyük 3",
+      "lat": 38.3937814,
+      "lon": 33.9090456,
+      "tags": {
+        "name": "Tuvağın Tömeği Höyük 3",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "relation/2411676",
+      "name": "Tuz Gölü",
+      "lat": 38.81452,
+      "lon": 33.4510758,
+      "tags": {
+        "name": "Tuz Gölü",
+        "name:tr": "Tuz Gölü",
+        "name:en": "Lake Tuz",
+        "old_name": "Λίμνη Τάττα",
+        "natural": "water",
+        "water": "lake",
+        "wikidata": "Q211823",
+        "wikipedia": "tr:Tuz Gölü"
+      }
+    },
+    {
+      "osm": "way/10354856",
+      "name": "Tuz Gölü",
+      "lat": 38.4963001,
+      "lon": 33.6236915,
+      "tags": {
+        "name": "Tuz Gölü",
+        "natural": "water"
+      }
+    },
+    {
+      "osm": "node/13743331964",
+      "name": "Türkistanlılar Camii",
+      "lat": 38.2473309,
+      "lon": 33.5583293,
+      "tags": {
+        "name": "Türkistanlılar Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim"
+      }
+    },
+    {
+      "osm": "way/191984372",
+      "name": "Ulu Cami",
+      "lat": 38.3733086,
+      "lon": 34.0293393,
+      "tags": {
+        "name": "Ulu Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "wikidata": "Q6038539",
+        "wikipedia": "en:Grand Mosque of Aksaray"
+      }
+    },
+    {
+      "osm": "way/680649706",
+      "name": "Veysel Karani Cami",
+      "lat": 38.3828812,
+      "lon": 34.0251642,
+      "tags": {
+        "name": "Veysel Karani Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/980461793",
+      "name": "Yağlı Höyük",
+      "lat": 38.8626932,
+      "lon": 33.9135638,
+      "tags": {
+        "name": "Yağlı Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/279513069",
+      "name": "Yağmur Höyüğü",
+      "lat": 38.7546232,
+      "lon": 33.8859025,
+      "tags": {
+        "name": "Yağmur Höyüğü",
+        "alt_name": "Yağmur Hüyüğü",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/168729493",
+      "name": "Yalman Höyük",
+      "lat": 38.5375303,
+      "lon": 34.388549,
+      "tags": {
+        "name": "Yalman Höyük",
+        "tourism": "attraction",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/309375223",
+      "name": "Yavuz Selim Cami",
+      "lat": 38.3946272,
+      "lon": 33.4170137,
+      "tags": {
+        "name": "Yavuz Selim Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/355776003",
+      "name": "Yeni Cami",
+      "lat": 38.2453579,
+      "lon": 34.1529884,
+      "tags": {
+        "name": "Yeni Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/310474839",
+      "name": "Yeni Mahallesi Cami",
+      "lat": 38.7494916,
+      "lon": 34.0452591,
+      "tags": {
+        "name": "Yeni Mahallesi Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Ortaköy/Aksaray"
+      }
+    },
+    {
+      "osm": "way/310474836",
+      "name": "Yeni Sanayi Cami",
+      "lat": 38.7528307,
+      "lon": 34.0678087,
+      "tags": {
+        "name": "Yeni Sanayi Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Ortaköy/Aksaray"
+      }
+    },
+    {
+      "osm": "node/9884668443",
+      "name": "Yeralti Sehir-1",
+      "lat": 38.275531,
+      "lon": 34.3738233,
+      "tags": {
+        "name": "Yeralti Sehir-1",
+        "tourism": "attraction"
+      }
+    },
+    {
+      "osm": "node/10107079157",
+      "name": "Yeralti Sehir-2",
+      "lat": 38.2758481,
+      "lon": 34.3720673,
+      "tags": {
+        "name": "Yeralti Sehir-2",
+        "tourism": "attraction"
+      }
+    },
+    {
+      "osm": "way/309375221",
+      "name": "Yeşil Cami",
+      "lat": 38.4011304,
+      "lon": 33.4104291,
+      "tags": {
+        "name": "Yeşil Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Eskil/Aksaray"
+      }
+    },
+    {
+      "osm": "node/6535005214",
+      "name": "Yeşil Vadi Otel",
+      "lat": 38.2478167,
+      "lon": 34.2826197,
+      "tags": {
+        "name": "Yeşil Vadi Otel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "node/11274300534",
+      "name": "Yeşilbahçe Kafe & Restoran",
+      "lat": 38.2477356,
+      "lon": 33.5476082,
+      "tags": {
+        "name": "Yeşilbahçe Kafe & Restoran",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "way/980569081",
+      "name": "Yılanı Höyük",
+      "lat": 38.3726038,
+      "lon": 33.7673002,
+      "tags": {
+        "name": "Yılanı Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "node/707423018",
+      "name": "Yılanlı Kilise",
+      "lat": 38.2554266,
+      "lon": 34.3025717,
+      "tags": {
+        "name": "Yılanlı Kilise",
+        "name:en": "Snake Church",
+        "alt_name": "The Church of the Snakes",
+        "tourism": "attraction",
+        "historic": "ruins",
+        "amenity": "place_of_worship",
+        "religion": "christian",
+        "wikidata": "Q6049420",
+        "wikipedia": "tr:Yılanlı Kilise (Aksaray)"
+      }
+    },
+    {
+      "osm": "way/300928988",
+      "name": "Yukarı Cami",
+      "lat": 38.2882113,
+      "lon": 34.3848375,
+      "tags": {
+        "name": "Yukarı Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/310474831",
+      "name": "Yunus Emre Cami",
+      "lat": 38.7251766,
+      "lon": 34.0411373,
+      "tags": {
+        "name": "Yunus Emre Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Ortaköy/Aksaray"
+      }
+    },
+    {
+      "osm": "node/9320909491",
+      "name": "Yunus Emre Türbesi",
+      "lat": 38.8099883,
+      "lon": 34.2116224,
+      "tags": {
+        "name": "Yunus Emre Türbesi",
+        "name:tr": "Yunus Emre Türbesi",
+        "tourism": "attraction",
+        "place": "locality"
+      }
+    },
+    {
+      "osm": "way/1302958333",
+      "name": "Yunus Emre ve Cumhuriyet Mahallesi Kapalı Pazar Alanı ve Sosyal Tesis",
+      "lat": 38.4158513,
+      "lon": 33.9943368,
+      "tags": {
+        "name": "Yunus Emre ve Cumhuriyet Mahallesi Kapalı Pazar Alanı ve Sosyal Tesis",
+        "amenity": "marketplace",
+        "building": "hangar"
+      }
+    },
+    {
+      "osm": "node/707457068",
+      "name": "Yüksek Kilise",
+      "lat": 38.2734295,
+      "lon": 34.3504416,
+      "tags": {
+        "name": "Yüksek Kilise",
+        "name:en": "High Church",
+        "alt_name": "Analipsis Kilise",
+        "tourism": "attraction",
+        "historic": "ruins",
+        "amenity": "place_of_worship",
+        "religion": "christian",
+        "wikidata": "Q6026923",
+        "wikipedia": "tr:Yüksek Kilise"
+      }
+    },
+    {
+      "osm": "way/764275751",
+      "name": "Zinciriye Medresesi",
+      "lat": 38.3728366,
+      "lon": 34.0250602,
+      "tags": {
+        "name": "Zinciriye Medresesi",
+        "historic": "building",
+        "building": "yes",
+        "wikidata": "Q6070199",
+        "wikipedia": "tr:Zinciriye Medresesi (Aksaray)"
+      }
+    },
+    {
+      "osm": "way/683768148",
+      "name": "Zirvetepe Cami",
+      "lat": 38.4264537,
+      "lon": 33.997995,
+      "tags": {
+        "name": "Zirvetepe Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/14284197501",
+      "name": "Церковь, сохранились росписи, подъем от основной тропы не сложный",
+      "lat": 38.2941821,
+      "lon": 34.2760574,
+      "tags": {
+        "name": "Церковь, сохранились росписи, подъем от основной тропы не сложный",
+        "amenity": "place_of_worship"
+      }
+    }
+  ]
+}

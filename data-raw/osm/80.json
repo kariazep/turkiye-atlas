@@ -1,0 +1,4825 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "fetchedOn": "2026-12-14",
+  "iso": "TR-80",
+  "tagQuery": "ok",
+  "nameQuery": "skipped",
+  "servers": {
+    "tag": "overpass-api.de",
+    "name": null
+  },
+  "count": 382,
+  "elements": [
+    {
+      "osm": "way/1053558454",
+      "name": "2023 Açıkhava Müzesi",
+      "lat": 37.0755682,
+      "lon": 36.2491081,
+      "tags": {
+        "name": "2023 Açıkhava Müzesi",
+        "tourism": "museum",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "node/9682098009",
+      "name": "27 Antep Lezzetleri",
+      "lat": 37.0429169,
+      "lon": 36.2277377,
+      "tags": {
+        "name": "27 Antep Lezzetleri",
+        "amenity": "fast_food",
+        "cuisine": "kebab"
+      }
+    },
+    {
+      "osm": "way/495124551",
+      "name": "28 Mart Camii",
+      "lat": 37.2525995,
+      "lon": 36.4596404,
+      "tags": {
+        "name": "28 Mart Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Düziçi",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/362886612",
+      "name": "48 Evler Camiİ",
+      "lat": 37.227695,
+      "lon": 36.4440378,
+      "tags": {
+        "name": "48 Evler Camiİ",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/1287013972",
+      "name": "Abdulhamid Han Camii",
+      "lat": 37.3630753,
+      "lon": 36.1143127,
+      "tags": {
+        "name": "Abdulhamid Han Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kadirli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/292699745",
+      "name": "Abdulkadir Geylani Camii",
+      "lat": 37.3602007,
+      "lon": 36.0807131,
+      "tags": {
+        "name": "Abdulkadir Geylani Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kadirli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1139137407",
+      "name": "Ağcabey Camii",
+      "lat": 37.2039443,
+      "lon": 36.582448,
+      "tags": {
+        "name": "Ağcabey Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "wikidata": "Q127632847"
+      }
+    },
+    {
+      "osm": "way/270367783",
+      "name": "Ahmet Yesevi Camii",
+      "lat": 37.0849128,
+      "lon": 36.2608424,
+      "tags": {
+        "name": "Ahmet Yesevi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/1127505912",
+      "name": "Ahmet Yüksel Camii",
+      "lat": 37.3861808,
+      "lon": 36.0727423,
+      "tags": {
+        "name": "Ahmet Yüksel Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kadirli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1127666947",
+      "name": "Ahmetfakılar Mahallesi Camii",
+      "lat": 37.3602998,
+      "lon": 36.0005736,
+      "tags": {
+        "name": "Ahmetfakılar Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kadirli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/888702983",
+      "name": "Ahşap çadır yeri",
+      "lat": 37.2999205,
+      "lon": 36.2515662,
+      "tags": {
+        "name": "Ahşap çadır yeri",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "osm": "node/14045610404",
+      "name": "akçasaz höyük",
+      "lat": 37.2756086,
+      "lon": 35.9787499,
+      "tags": {
+        "name": "akçasaz höyük",
+        "historic": "archaeological_site"
+      }
+    },
+    {
+      "osm": "node/4457968189",
+      "name": "Akdeniz Kebap",
+      "lat": 37.074689,
+      "lon": 36.2485315,
+      "tags": {
+        "name": "Akdeniz Kebap",
+        "name:tr": "Akdeniz Kebap",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/7680875527",
+      "name": "Akdeniz Lokantası",
+      "lat": 37.0725863,
+      "lon": 36.2431326,
+      "tags": {
+        "name": "Akdeniz Lokantası",
+        "amenity": "restaurant",
+        "cuisine": "chicken;kebab;turkish"
+      }
+    },
+    {
+      "osm": "node/4457969189",
+      "name": "Akın İskender Döner Salonu",
+      "lat": 37.0745916,
+      "lon": 36.2470642,
+      "tags": {
+        "name": "Akın İskender Döner Salonu",
+        "name:tr": "Akın İskender Döner Salonu",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/1211557651",
+      "name": "Akova Camii",
+      "lat": 37.3209102,
+      "lon": 35.9932946,
+      "tags": {
+        "name": "Akova Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/263202111",
+      "name": "Aksa Şehit Musa Çatalbaş Camii",
+      "lat": 37.3677419,
+      "lon": 36.1123147,
+      "tags": {
+        "name": "Aksa Şehit Musa Çatalbaş Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/692320893",
+      "name": "Akşamsettin Cami",
+      "lat": 37.0668079,
+      "lon": 36.2510295,
+      "tags": {
+        "name": "Akşamsettin Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/693469103",
+      "name": "Akyar Mahallesi Camii",
+      "lat": 37.0518415,
+      "lon": 36.2014049,
+      "tags": {
+        "name": "Akyar Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "node/3068032132",
+      "name": "Ala Cami",
+      "lat": 37.3730518,
+      "lon": 36.1025363,
+      "tags": {
+        "name": "Ala Cami",
+        "historic": "yes"
+      }
+    },
+    {
+      "osm": "way/302554973",
+      "name": "Ala Cami",
+      "lat": 37.373057,
+      "lon": 36.1027976,
+      "tags": {
+        "name": "Ala Cami",
+        "name:en": "Ala Mosque",
+        "alt_name": "Alacami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kadirli",
+        "addr:city": "Osmaniye",
+        "wikidata": "Q55603498",
+        "wikipedia": "tr:Alacami"
+      }
+    },
+    {
+      "osm": "way/268889517",
+      "name": "Alibeyli Camii",
+      "lat": 37.0705113,
+      "lon": 36.2461647,
+      "tags": {
+        "name": "Alibeyli Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/390799882",
+      "name": "Arıklar Camii",
+      "lat": 37.2192649,
+      "lon": 36.364363,
+      "tags": {
+        "name": "Arıklar Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/83361935",
+      "name": "Arıklıkaş Göleti",
+      "lat": 37.1555254,
+      "lon": 36.518478,
+      "tags": {
+        "name": "Arıklıkaş Göleti",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/1162040447",
+      "name": "Armağanlı Mahallesi Camii",
+      "lat": 37.4605761,
+      "lon": 36.0492426,
+      "tags": {
+        "name": "Armağanlı Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Sumbas",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1003355804",
+      "name": "Arpaçukuru Mahallesi Camii",
+      "lat": 37.3132902,
+      "lon": 36.4662663,
+      "tags": {
+        "name": "Arpaçukuru Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Düziçi",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "node/14045807999",
+      "name": "arslantaş nekropolu",
+      "lat": 37.3383556,
+      "lon": 36.2641317,
+      "tags": {
+        "name": "arslantaş nekropolu",
+        "historic": "archaeological_site"
+      }
+    },
+    {
+      "osm": "node/14045783424",
+      "name": "arslantaş yapay ada",
+      "lat": 37.3360825,
+      "lon": 36.2680352,
+      "tags": {
+        "name": "arslantaş yapay ada",
+        "historic": "archaeological_site"
+      }
+    },
+    {
+      "osm": "way/1139023073",
+      "name": "Aslanlı Mahallesi Camii",
+      "lat": 37.1941392,
+      "lon": 36.5970143,
+      "tags": {
+        "name": "Aslanlı Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Bahçe",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1004404106",
+      "name": "Aslanpınarı Mahallesi Camii",
+      "lat": 37.1036899,
+      "lon": 36.1224324,
+      "tags": {
+        "name": "Aslanpınarı Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "yes",
+        "addr:district": "Toprakkale",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "relation/397126",
+      "name": "Aslantaş Baraj Gölü",
+      "lat": 37.3327522,
+      "lon": 36.315952,
+      "tags": {
+        "name": "Aslantaş Baraj Gölü",
+        "name:tr": "Aslantaş Baraj Gölü",
+        "name:en": "Aslantaş Reservoir",
+        "natural": "water",
+        "water": "reservoir",
+        "wikidata": "Q101554260"
+      }
+    },
+    {
+      "osm": "way/91252425",
+      "name": "Aslantaş Barajı",
+      "lat": 37.2721166,
+      "lon": 36.2713703,
+      "tags": {
+        "name": "Aslantaş Barajı",
+        "name:tr": "Aslantaş Barajı",
+        "name:en": "Aslantaş Dam",
+        "waterway": "dam",
+        "wikidata": "Q1090378",
+        "wikipedia": "tr:Aslantaş Barajı ve Hidroelektrik Santrali"
+      }
+    },
+    {
+      "osm": "node/10629635808",
+      "name": "Aşağı Mahalle Camii",
+      "lat": 37.4154036,
+      "lon": 36.128627,
+      "tags": {
+        "name": "Aşağı Mahalle Camii",
+        "amenity": "place_of_worship"
+      }
+    },
+    {
+      "osm": "way/1067712587",
+      "name": "Aşılı kalesi",
+      "lat": 37.5850158,
+      "lon": 36.231803,
+      "tags": {
+        "name": "Aşılı kalesi",
+        "historic": "castle"
+      }
+    },
+    {
+      "osm": "way/1003349754",
+      "name": "Atalan Merkez Camii",
+      "lat": 37.2602431,
+      "lon": 36.3415162,
+      "tags": {
+        "name": "Atalan Merkez Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "node/5584052524",
+      "name": "Aydın Usta Dinlenme Tesisleri",
+      "lat": 37.1791629,
+      "lon": 36.6231833,
+      "tags": {
+        "name": "Aydın Usta Dinlenme Tesisleri",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/388245099",
+      "name": "Aydınlar Camii",
+      "lat": 37.1987395,
+      "lon": 36.3336333,
+      "tags": {
+        "name": "Aydınlar Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1127505913",
+      "name": "Aydınlar Mahallesi Camii",
+      "lat": 37.352853,
+      "lon": 36.0058552,
+      "tags": {
+        "name": "Aydınlar Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1147026033",
+      "name": "Ayşeler Camii",
+      "lat": 37.2115936,
+      "lon": 36.3159703,
+      "tags": {
+        "name": "Ayşeler Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/384160524",
+      "name": "Bahçe Mahallesi Camii",
+      "lat": 37.2052386,
+      "lon": 36.1743324,
+      "tags": {
+        "name": "Bahçe Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "node/11398596476",
+      "name": "Bahçe Park Otel",
+      "lat": 37.1917552,
+      "lon": 36.5676207,
+      "tags": {
+        "name": "Bahçe Park Otel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "way/388244396",
+      "name": "Bahçeli Cami",
+      "lat": 37.075355,
+      "lon": 36.2399291,
+      "tags": {
+        "name": "Bahçeli Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/1209682212",
+      "name": "Balcılar Mahallesi Camii",
+      "lat": 37.3498739,
+      "lon": 36.2578842,
+      "tags": {
+        "name": "Balcılar Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "node/5583882422",
+      "name": "Başak Ekmek Fırın",
+      "lat": 37.2482513,
+      "lon": 36.4626937,
+      "tags": {
+        "name": "Başak Ekmek Fırın",
+        "shop": "bakery"
+      }
+    },
+    {
+      "osm": "way/1003355801",
+      "name": "Bayındırlı Mahallesi Camii",
+      "lat": 37.3113118,
+      "lon": 36.377417,
+      "tags": {
+        "name": "Bayındırlı Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1209682213",
+      "name": "Bekereci Camii",
+      "lat": 37.3621256,
+      "lon": 36.2298312,
+      "tags": {
+        "name": "Bekereci Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "relation/1735750",
+      "name": "Berke Baraj Gölü",
+      "lat": 37.4358352,
+      "lon": 36.52716,
+      "tags": {
+        "name": "Berke Baraj Gölü",
+        "name:en": "Berke Reservoir",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/128531806",
+      "name": "Berke Barajı",
+      "lat": 37.3731382,
+      "lon": 36.4612129,
+      "tags": {
+        "name": "Berke Barajı",
+        "name:en": "Berke Dam",
+        "waterway": "dam",
+        "wikidata": "Q820828",
+        "wikipedia": "tr:Berke Barajı ve Hidroelektrik Santrali"
+      }
+    },
+    {
+      "osm": "way/292155760",
+      "name": "Bilalı Habeşi Camii",
+      "lat": 37.3656488,
+      "lon": 36.0949806,
+      "tags": {
+        "name": "Bilalı Habeşi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kadirli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/736878604",
+      "name": "Bilali Habeşi Camii",
+      "lat": 37.2528747,
+      "lon": 36.4469497,
+      "tags": {
+        "name": "Bilali Habeşi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Düziçi",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/188049370",
+      "name": "Bodrumkale",
+      "lat": 37.1772993,
+      "lon": 36.1871798,
+      "tags": {
+        "name": "Bodrumkale",
+        "tourism": "attraction",
+        "historic": "archaeological_site",
+        "wikidata": "Q24914922",
+        "wikipedia": "en:Bodrumkale"
+      }
+    },
+    {
+      "osm": "way/301645260",
+      "name": "Boğaziçi Camii",
+      "lat": 37.2448628,
+      "lon": 36.4653811,
+      "tags": {
+        "name": "Boğaziçi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Düziçi",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1456960142",
+      "name": "Bostanlar Mahallesi Camii",
+      "lat": 37.2533471,
+      "lon": 36.3915003,
+      "tags": {
+        "name": "Bostanlar Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/388246606",
+      "name": "Boyalı Mahallesi Camii",
+      "lat": 37.3005498,
+      "lon": 36.3621754,
+      "tags": {
+        "name": "Boyalı Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "node/4457967089",
+      "name": "Buluş Lokantası",
+      "lat": 37.075518,
+      "lon": 36.2526682,
+      "tags": {
+        "name": "Buluş Lokantası",
+        "name:tr": "Buluş Lokantası",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/331334440",
+      "name": "Burgaçlı Mahallesi Camii",
+      "lat": 37.1938849,
+      "lon": 36.4649558,
+      "tags": {
+        "name": "Burgaçlı Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Bahçe",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/692320873",
+      "name": "Bülbül Camii",
+      "lat": 37.0588926,
+      "lon": 36.2373976,
+      "tags": {
+        "name": "Bülbül Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/5584019423",
+      "name": "Büyük Fırat Dinlenme Tesisleri",
+      "lat": 37.1807887,
+      "lon": 36.5283026,
+      "tags": {
+        "name": "Büyük Fırat Dinlenme Tesisleri",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/404700970",
+      "name": "Büyük Osmaniye Oteli",
+      "lat": 37.0553723,
+      "lon": 36.1900495,
+      "tags": {
+        "name": "Büyük Osmaniye Oteli",
+        "tourism": "hotel",
+        "building": "yes",
+        "addr:street": "Adana-Osmaniye yolu",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "node/10703773471",
+      "name": "Camlıca Pastanesi",
+      "lat": 37.3735709,
+      "lon": 36.0983171,
+      "tags": {
+        "name": "Camlıca Pastanesi",
+        "shop": "pastry",
+        "addr:district": "Osmaniye"
+      }
+    },
+    {
+      "osm": "node/8701516908",
+      "name": "Can Pasta",
+      "lat": 37.0695781,
+      "lon": 36.2466959,
+      "tags": {
+        "name": "Can Pasta",
+        "amenity": "cafe",
+        "addr:street": "Dr. Devlet Bahçeli Bulvarı"
+      }
+    },
+    {
+      "osm": "way/388246604",
+      "name": "Celiller Camii",
+      "lat": 37.2914282,
+      "lon": 36.3416057,
+      "tags": {
+        "name": "Celiller Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/302554959",
+      "name": "Cengiz Topel Camii",
+      "lat": 37.3604275,
+      "lon": 36.0952425,
+      "tags": {
+        "name": "Cengiz Topel Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kadirli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/384160528",
+      "name": "Cevdetiye Kasabası Merkez Camii",
+      "lat": 37.1358714,
+      "lon": 36.1970762,
+      "tags": {
+        "name": "Cevdetiye Kasabası Merkez Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/270177051",
+      "name": "Cihan Camii",
+      "lat": 37.075811,
+      "lon": 36.2349996,
+      "tags": {
+        "name": "Cihan Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/363253921",
+      "name": "Cumhuriyet Mahallesi Camii",
+      "lat": 37.1356529,
+      "lon": 36.5601738,
+      "tags": {
+        "name": "Cumhuriyet Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Hasanbeyli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/541282693",
+      "name": "Cumhuriyet Mahallesi Camii",
+      "lat": 37.4816224,
+      "lon": 36.0520433,
+      "tags": {
+        "name": "Cumhuriyet Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Sumbas",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1139036717",
+      "name": "Çamalağı Mahallesi Camii",
+      "lat": 37.2370675,
+      "lon": 36.5799265,
+      "tags": {
+        "name": "Çamalağı Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Bahçe",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/328516773",
+      "name": "Çamiçi Mahallesi Camii",
+      "lat": 37.2221285,
+      "lon": 36.4428994,
+      "tags": {
+        "name": "Çamiçi Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Düziçi",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1191215730",
+      "name": "Çamlıca Camii",
+      "lat": 37.3728479,
+      "lon": 36.1184177,
+      "tags": {
+        "name": "Çamlıca Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/404695118",
+      "name": "Çamlıkevler Cami",
+      "lat": 37.0511504,
+      "lon": 36.174338,
+      "tags": {
+        "name": "Çamlıkevler Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/1053558459",
+      "name": "Çapar Apart",
+      "lat": 37.0420175,
+      "lon": 36.2266093,
+      "tags": {
+        "name": "Çapar Apart",
+        "tourism": "apartment",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/1150058589",
+      "name": "Çapar Apart",
+      "lat": 37.041682,
+      "lon": 36.2263456,
+      "tags": {
+        "name": "Çapar Apart",
+        "tourism": "apartment",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/1150058590",
+      "name": "Çapar Apart",
+      "lat": 37.0415542,
+      "lon": 36.2265433,
+      "tags": {
+        "name": "Çapar Apart",
+        "tourism": "apartment",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/1150058591",
+      "name": "Çapar Apart",
+      "lat": 37.0417309,
+      "lon": 36.2266848,
+      "tags": {
+        "name": "Çapar Apart",
+        "tourism": "apartment",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/1150058592",
+      "name": "Çapar Apart",
+      "lat": 37.0419079,
+      "lon": 36.2268234,
+      "tags": {
+        "name": "Çapar Apart",
+        "tourism": "apartment",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/404707123",
+      "name": "Çardak Mahallesi Camii",
+      "lat": 37.0892489,
+      "lon": 36.3007957,
+      "tags": {
+        "name": "Çardak Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1127662984",
+      "name": "Çaygeçit Mahallesi Camii",
+      "lat": 37.3886031,
+      "lon": 35.9476299,
+      "tags": {
+        "name": "Çaygeçit Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kadirli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1303108567",
+      "name": "Çem Kalesi",
+      "lat": 37.5505558,
+      "lon": 36.0404635,
+      "tags": {
+        "name": "Çem Kalesi",
+        "historic": "castle",
+        "building": "yes",
+        "wikidata": "Q133236222"
+      }
+    },
+    {
+      "osm": "node/12574325628",
+      "name": "Çerçioğlu Yeşil Şelalesi",
+      "lat": 37.3027876,
+      "lon": 36.3009068,
+      "tags": {
+        "name": "Çerçioğlu Yeşil Şelalesi",
+        "tourism": "attraction",
+        "natural": "şelale"
+      }
+    },
+    {
+      "osm": "way/292689941",
+      "name": "Çınar Camii",
+      "lat": 37.3668678,
+      "lon": 36.0736397,
+      "tags": {
+        "name": "Çınar Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kadirli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1127666950",
+      "name": "Çınar Mahallesi Camii",
+      "lat": 37.3335999,
+      "lon": 36.0284003,
+      "tags": {
+        "name": "Çınar Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/637482697",
+      "name": "Çiçeklidere Köyü Camii",
+      "lat": 37.5919938,
+      "lon": 36.0624693,
+      "tags": {
+        "name": "Çiçeklidere Köyü Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/390799881",
+      "name": "Çiflik Mahallesi Camii",
+      "lat": 37.2408336,
+      "lon": 36.4177994,
+      "tags": {
+        "name": "Çiflik Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Düziçi",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1162032049",
+      "name": "Çiğçik Mahallesi Camii",
+      "lat": 37.2975251,
+      "lon": 36.1025281,
+      "tags": {
+        "name": "Çiğçik Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1127666953",
+      "name": "Çiğdem Camii",
+      "lat": 37.3735495,
+      "lon": 36.0712774,
+      "tags": {
+        "name": "Çiğdem Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kadirli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1003355803",
+      "name": "Çitli Mahallesi Yeni Camii",
+      "lat": 37.320771,
+      "lon": 36.4668927,
+      "tags": {
+        "name": "Çitli Mahallesi Yeni Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Düziçi",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/292264243",
+      "name": "Çizmeli Camii",
+      "lat": 37.3757849,
+      "lon": 36.0970682,
+      "tags": {
+        "name": "Çizmeli Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kadirli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/394718684",
+      "name": "Çona Mahallesi Merkez Camii",
+      "lat": 37.1041137,
+      "lon": 36.3182238,
+      "tags": {
+        "name": "Çona Mahallesi Merkez Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/292165912",
+      "name": "Çoşkunlar Camii",
+      "lat": 37.3694877,
+      "lon": 36.1022322,
+      "tags": {
+        "name": "Çoşkunlar Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kadirli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/693469102",
+      "name": "Dağıstan Mahallesi Camii",
+      "lat": 37.0666043,
+      "lon": 36.1415056,
+      "tags": {
+        "name": "Dağıstan Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Toprakkale",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1303680297",
+      "name": "Değirmendere Kalesi",
+      "lat": 37.6547739,
+      "lon": 36.2389041,
+      "tags": {
+        "name": "Değirmendere Kalesi",
+        "historic": "castle",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/1143983602",
+      "name": "Değirmenocağı Mahallesi Camii",
+      "lat": 37.1614467,
+      "lon": 36.1103638,
+      "tags": {
+        "name": "Değirmenocağı Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/384160523",
+      "name": "Dereobası Camii",
+      "lat": 37.2365792,
+      "lon": 36.1406395,
+      "tags": {
+        "name": "Dereobası Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/397031269",
+      "name": "Dereobası Mahallesi Camii",
+      "lat": 37.0421524,
+      "lon": 36.2484922,
+      "tags": {
+        "name": "Dereobası Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/272040658",
+      "name": "Dervişli Mahallesi Camii",
+      "lat": 37.1343426,
+      "lon": 36.3039942,
+      "tags": {
+        "name": "Dervişli Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/292157811",
+      "name": "Dervişoğlu Cami",
+      "lat": 37.3657052,
+      "lon": 36.1024334,
+      "tags": {
+        "name": "Dervişoğlu Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kadirli"
+      }
+    },
+    {
+      "osm": "node/10694890130",
+      "name": "Deste Basak Unlu Mamulleri",
+      "lat": 37.3763259,
+      "lon": 36.0968511,
+      "tags": {
+        "name": "Deste Basak Unlu Mamulleri",
+        "shop": "bakery",
+        "addr:district": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/171207266",
+      "name": "Domuztepe Höyük",
+      "lat": 37.2901519,
+      "lon": 36.2551499,
+      "tags": {
+        "name": "Domuztepe Höyük",
+        "alt_name": "Domuztepe Höyüğü",
+        "historic": "archaeological_site",
+        "man_made": "mound",
+        "wikidata": "Q25478703",
+        "wikipedia": "tr:Domuztepe Höyüğü (Osmaniye)"
+      }
+    },
+    {
+      "osm": "node/12535731141",
+      "name": "Donat's Döner",
+      "lat": 37.0436619,
+      "lon": 36.2259549,
+      "tags": {
+        "name": "Donat's Döner",
+        "amenity": "fast_food",
+        "cuisine": "kebab"
+      }
+    },
+    {
+      "osm": "relation/4867564",
+      "name": "Düziçi Harun Reşit Kalesi",
+      "lat": 37.2687773,
+      "lon": 36.4880122,
+      "tags": {
+        "name": "Düziçi Harun Reşit Kalesi",
+        "historic": "castle",
+        "building": "yes",
+        "addr:city": "Düziçi/Osmaniye"
+      }
+    },
+    {
+      "osm": "way/324950208",
+      "name": "Düziçi Toki Cami",
+      "lat": 37.2574999,
+      "lon": 36.4560329,
+      "tags": {
+        "name": "Düziçi Toki Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/13186063956",
+      "name": "Ehli Künefe Esenevler Şubesi",
+      "lat": 37.076556,
+      "lon": 36.2364955,
+      "tags": {
+        "name": "Ehli Künefe Esenevler Şubesi",
+        "cuisine": "turkish",
+        "shop": "pastry"
+      }
+    },
+    {
+      "osm": "way/1003370928",
+      "name": "Elbeyli Mahallesi Camii",
+      "lat": 37.3293914,
+      "lon": 36.4176053,
+      "tags": {
+        "name": "Elbeyli Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/390799884",
+      "name": "Ellek Merkez Camii",
+      "lat": 37.2156182,
+      "lon": 36.3735583,
+      "tags": {
+        "name": "Ellek Merkez Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/363253922",
+      "name": "Emine ve Hüseyin Çomu Camii",
+      "lat": 37.1338466,
+      "lon": 36.5443638,
+      "tags": {
+        "name": "Emine ve Hüseyin Çomu Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Hasanbeyli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1303138440",
+      "name": "Esenli Kalesi",
+      "lat": 37.6387663,
+      "lon": 36.1234764,
+      "tags": {
+        "name": "Esenli Kalesi",
+        "historic": "castle",
+        "building": "yes",
+        "wikidata": "Q133236188"
+      }
+    },
+    {
+      "osm": "way/1383713320",
+      "name": "Eski Camii",
+      "lat": 37.4535365,
+      "lon": 36.0176825,
+      "tags": {
+        "name": "Eski Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "wikidata": "Q132134270"
+      }
+    },
+    {
+      "osm": "node/4069731949",
+      "name": "Etli Ekmek",
+      "lat": 37.0599983,
+      "lon": 36.2367193,
+      "tags": {
+        "name": "Etli Ekmek",
+        "amenity": "restaurant",
+        "addr:street": "Ataürk Cad.",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1456960143",
+      "name": "Eyüp Sultan Camii",
+      "lat": 37.2513341,
+      "lon": 36.4008752,
+      "tags": {
+        "name": "Eyüp Sultan Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/736799092",
+      "name": "Eyüp Sultan Camii",
+      "lat": 37.0588428,
+      "lon": 36.2514372,
+      "tags": {
+        "name": "Eyüp Sultan Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1002322201",
+      "name": "Eyyüp El Ensari Camii",
+      "lat": 37.1898935,
+      "lon": 36.5586986,
+      "tags": {
+        "name": "Eyyüp El Ensari Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Bahçe",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/394449414",
+      "name": "Fatih Camii",
+      "lat": 37.0732947,
+      "lon": 36.2644042,
+      "tags": {
+        "name": "Fatih Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/1127505911",
+      "name": "Fatih Sultan Mehmet Camii",
+      "lat": 37.3781079,
+      "lon": 36.0722918,
+      "tags": {
+        "name": "Fatih Sultan Mehmet Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kadirli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/270229201",
+      "name": "Fetih Camii",
+      "lat": 37.05365,
+      "lon": 36.2638395,
+      "tags": {
+        "name": "Fetih Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "node/11377647870",
+      "name": "Fırın",
+      "lat": 37.2512104,
+      "lon": 36.4654337,
+      "tags": {
+        "name": "Fırın",
+        "shop": "bakery"
+      }
+    },
+    {
+      "osm": "way/1053558457",
+      "name": "Fıstık Müzesi",
+      "lat": 37.0538205,
+      "lon": 36.2306859,
+      "tags": {
+        "name": "Fıstık Müzesi",
+        "tourism": "museum",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/1137086670",
+      "name": "Gazi Osman Paşa Camii",
+      "lat": 37.0570371,
+      "lon": 36.1651337,
+      "tags": {
+        "name": "Gazi Osman Paşa Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/270229100",
+      "name": "Gebeli Mahallesi Camii",
+      "lat": 37.0631939,
+      "lon": 36.282552,
+      "tags": {
+        "name": "Gebeli Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/292689973",
+      "name": "Gençoğlu Camii",
+      "lat": 37.3612184,
+      "lon": 36.0736439,
+      "tags": {
+        "name": "Gençoğlu Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kadirli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/501577151",
+      "name": "Göçmenler Mahallesi Camii",
+      "lat": 37.0720677,
+      "lon": 36.1322742,
+      "tags": {
+        "name": "Göçmenler Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Toprakkale",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1003355820",
+      "name": "Gökçayır Mahallesi Camii",
+      "lat": 37.2908134,
+      "lon": 36.4652018,
+      "tags": {
+        "name": "Gökçayır Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Düziçi",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/806803797",
+      "name": "Gökmustafalı Mahallesi Camii",
+      "lat": 37.1848692,
+      "lon": 36.5970189,
+      "tags": {
+        "name": "Gökmustafalı Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Bahçe",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1533823177",
+      "name": "Göztaşı Köyü Merkez Cammi",
+      "lat": 37.5017258,
+      "lon": 36.2359804,
+      "tags": {
+        "name": "Göztaşı Köyü Merkez Cammi",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "yes",
+        "addr:street": "Göztaşı Kümeevleri",
+        "addr:district": "Kadirli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/384160522",
+      "name": "Gültepe Mahallesi Camii",
+      "lat": 37.2307852,
+      "lon": 36.134315,
+      "tags": {
+        "name": "Gültepe Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1130572391",
+      "name": "Gümüş Mahallesi Camii",
+      "lat": 37.321893,
+      "lon": 36.3316067,
+      "tags": {
+        "name": "Gümüş Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/301643471",
+      "name": "Güvenç Camii",
+      "lat": 37.0670899,
+      "lon": 36.2396617,
+      "tags": {
+        "name": "Güvenç Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/292689958",
+      "name": "Hacı Ali Rıza Gençoğlu Camii",
+      "lat": 37.3690408,
+      "lon": 36.0791621,
+      "tags": {
+        "name": "Hacı Ali Rıza Gençoğlu Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kadirli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/737032914",
+      "name": "Hacı Mustafa Palaıoğlu Camii",
+      "lat": 37.0940229,
+      "lon": 36.2414406,
+      "tags": {
+        "name": "Hacı Mustafa Palaıoğlu Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/270366573",
+      "name": "Hacı Osmanlı Cami",
+      "lat": 37.0667844,
+      "lon": 36.2553257,
+      "tags": {
+        "name": "Hacı Osmanlı Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/362886610",
+      "name": "Hacı Zeki Camii",
+      "lat": 37.2125589,
+      "lon": 36.429571,
+      "tags": {
+        "name": "Hacı Zeki Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Düziçi",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1209682211",
+      "name": "Hacıabdiler Camii",
+      "lat": 37.3355927,
+      "lon": 36.2479663,
+      "tags": {
+        "name": "Hacıabdiler Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/301645264",
+      "name": "Hacılar Camii",
+      "lat": 37.2404071,
+      "lon": 36.4539821,
+      "tags": {
+        "name": "Hacılar Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Düziçi",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/292264262",
+      "name": "Hamidiye Merkez Camii",
+      "lat": 37.3725822,
+      "lon": 36.098172,
+      "tags": {
+        "name": "Hamidiye Merkez Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kadirli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/623447683",
+      "name": "Harkaştığı Camiii",
+      "lat": 37.4106339,
+      "lon": 36.0849686,
+      "tags": {
+        "name": "Harkaştığı Camiii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kadirli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/736884237",
+      "name": "Harputlu Hoca Camii",
+      "lat": 37.2549449,
+      "lon": 36.4242853,
+      "tags": {
+        "name": "Harputlu Hoca Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/736885895",
+      "name": "Harun Reşit Camii",
+      "lat": 37.2720712,
+      "lon": 36.4400063,
+      "tags": {
+        "name": "Harun Reşit Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Düziçi",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1148303589",
+      "name": "Haruniye Camii",
+      "lat": 37.2576156,
+      "lon": 36.469448,
+      "tags": {
+        "name": "Haruniye Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/1036533814",
+      "name": "Hasanbeyli Höyüğü",
+      "lat": 37.1316547,
+      "lon": 36.5631973,
+      "tags": {
+        "name": "Hasanbeyli Höyüğü",
+        "alt_name": "Hasanbeyli Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/1138980099",
+      "name": "Hasanbeyli Merkez Camii",
+      "lat": 37.131028,
+      "lon": 36.5552675,
+      "tags": {
+        "name": "Hasanbeyli Merkez Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Hasanbeyli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/228659943",
+      "name": "Hastane Camii",
+      "lat": 37.0495025,
+      "lon": 36.1828035,
+      "tags": {
+        "name": "Hastane Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "node/11396586966",
+      "name": "Hatay Döner",
+      "lat": 37.1957397,
+      "lon": 36.5719833,
+      "tags": {
+        "name": "Hatay Döner",
+        "amenity": "fast_food"
+      }
+    },
+    {
+      "osm": "node/12988064803",
+      "name": "HATİCE ÇAĞLAR CAMİ",
+      "lat": 37.026556,
+      "lon": 36.1288985,
+      "tags": {
+        "name": "HATİCE ÇAĞLAR CAMİ",
+        "amenity": "place_of_worship"
+      }
+    },
+    {
+      "osm": "way/1149585564",
+      "name": "Havuz Kafe",
+      "lat": 37.0402385,
+      "lon": 36.2214213,
+      "tags": {
+        "name": "Havuz Kafe",
+        "amenity": "fast_food",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/1004365108",
+      "name": "Hayal Park",
+      "lat": 37.0642005,
+      "lon": 36.2291168,
+      "tags": {
+        "name": "Hayal Park",
+        "tourism": "theme_park"
+      }
+    },
+    {
+      "osm": "node/4069731980",
+      "name": "Hayat Lokantası",
+      "lat": 37.0612171,
+      "lon": 36.2396965,
+      "tags": {
+        "name": "Hayat Lokantası",
+        "amenity": "restaurant",
+        "addr:street": "8008. Sokak",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/384160521",
+      "name": "Hemite Camii",
+      "lat": 37.1903509,
+      "lon": 36.0910585,
+      "tags": {
+        "name": "Hemite Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/318472986",
+      "name": "Hemite Kalesi",
+      "lat": 37.1879966,
+      "lon": 36.0945068,
+      "tags": {
+        "name": "Hemite Kalesi",
+        "name:en": "Amouda Castle",
+        "tourism": "attraction",
+        "historic": "castle",
+        "wikidata": "Q474357",
+        "wikipedia": "tr:Hemite Kalesi"
+      }
+    },
+    {
+      "osm": "node/9606357012",
+      "name": "Hemite Relief",
+      "lat": 37.1844113,
+      "lon": 36.0931299,
+      "tags": {
+        "name": "Hemite Relief",
+        "historic": "ruins",
+        "wikidata": "Q1404380",
+        "wikipedia": "en:Hemite relief"
+      }
+    },
+    {
+      "osm": "way/270212711",
+      "name": "Hicret Camii",
+      "lat": 37.0729541,
+      "lon": 36.223028,
+      "tags": {
+        "name": "Hicret Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/324944783",
+      "name": "Hira Camii",
+      "lat": 37.2612776,
+      "lon": 36.4630733,
+      "tags": {
+        "name": "Hira Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Düziçi",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/263202114",
+      "name": "Hoca Ahmet Yesevi Camii",
+      "lat": 37.3456693,
+      "lon": 36.0929292,
+      "tags": {
+        "name": "Hoca Ahmet Yesevi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kadirli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1162009043",
+      "name": "Höbür Camii",
+      "lat": 37.2386054,
+      "lon": 36.3632625,
+      "tags": {
+        "name": "Höbür Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1303138438",
+      "name": "Höçgören Kalesi (Heçkeren Kalesi)",
+      "lat": 37.5847663,
+      "lon": 36.163333,
+      "tags": {
+        "name": "Höçgören Kalesi (Heçkeren Kalesi)",
+        "historic": "castle",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/263202107",
+      "name": "Hz. Ebu Bekir Sıddık Cami",
+      "lat": 37.3556522,
+      "lon": 36.0844128,
+      "tags": {
+        "name": "Hz. Ebu Bekir Sıddık Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kadirli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/331332384",
+      "name": "Hz. Ebubekir Camii",
+      "lat": 37.2441,
+      "lon": 36.4387727,
+      "tags": {
+        "name": "Hz. Ebubekir Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/384160533",
+      "name": "Hz. İbrahim Camii",
+      "lat": 37.1167166,
+      "lon": 36.2396236,
+      "tags": {
+        "name": "Hz. İbrahim Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/268889509",
+      "name": "Hz. Muhammed Camii",
+      "lat": 37.0925812,
+      "lon": 36.2594946,
+      "tags": {
+        "name": "Hz. Muhammed Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/292699739",
+      "name": "Hz. Ömer Camii",
+      "lat": 37.3569459,
+      "lon": 36.0760952,
+      "tags": {
+        "name": "Hz. Ömer Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kadirli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/406210982",
+      "name": "HZ. ÖMER CAMİİ",
+      "lat": 37.0544931,
+      "lon": 36.2452725,
+      "tags": {
+        "name": "HZ. ÖMER CAMİİ",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/404707132",
+      "name": "Issızca Mahallesi Camii",
+      "lat": 37.1215639,
+      "lon": 36.3558654,
+      "tags": {
+        "name": "Issızca Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/272126776",
+      "name": "Issızca Mahallesi Yeni Camii",
+      "lat": 37.1266451,
+      "lon": 36.3394094,
+      "tags": {
+        "name": "Issızca Mahallesi Yeni Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/292155764",
+      "name": "İhlas Cami",
+      "lat": 37.3647338,
+      "lon": 36.1072123,
+      "tags": {
+        "name": "İhlas Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kadirli"
+      }
+    },
+    {
+      "osm": "way/322192567",
+      "name": "İhlas Camii",
+      "lat": 37.0763016,
+      "lon": 36.2526539,
+      "tags": {
+        "name": "İhlas Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1111358812",
+      "name": "İmam Hatip ( Tatbikat) Camii",
+      "lat": 37.0668656,
+      "lon": 36.257298,
+      "tags": {
+        "name": "İmam Hatip ( Tatbikat) Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/263202109",
+      "name": "İmamhatip Camii",
+      "lat": 37.3656107,
+      "lon": 36.0986736,
+      "tags": {
+        "name": "İmamhatip Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kadirli"
+      }
+    },
+    {
+      "osm": "way/268889511",
+      "name": "İmamı Azam Camii",
+      "lat": 37.0846956,
+      "lon": 36.2520751,
+      "tags": {
+        "name": "İmamı Azam Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/495132411",
+      "name": "İmamı Azam Camii",
+      "lat": 37.2444351,
+      "lon": 36.449067,
+      "tags": {
+        "name": "İmamı Azam Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Düziçi",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/301645265",
+      "name": "İrfanlı Camii",
+      "lat": 37.2475525,
+      "lon": 36.4610445,
+      "tags": {
+        "name": "İrfanlı Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Düziçi",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/495124548",
+      "name": "İrfanlı Küçük Camii",
+      "lat": 37.253506,
+      "lon": 36.4658725,
+      "tags": {
+        "name": "İrfanlı Küçük Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Düziçi",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/272336491",
+      "name": "İskanevleri Camii",
+      "lat": 37.1947703,
+      "lon": 36.5707884,
+      "tags": {
+        "name": "İskanevleri Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Bahçe",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/584687190",
+      "name": "İstasyon Camii",
+      "lat": 37.1888446,
+      "lon": 36.563955,
+      "tags": {
+        "name": "İstasyon Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Bahçe",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/806803807",
+      "name": "İstiklal Mahallesi Yeni Camii",
+      "lat": 37.193413,
+      "lon": 36.564799,
+      "tags": {
+        "name": "İstiklal Mahallesi Yeni Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Bahçe",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "node/7920955747",
+      "name": "Kahve Deryası",
+      "lat": 37.0701199,
+      "lon": 36.2461297,
+      "tags": {
+        "name": "Kahve Deryası",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "way/301645257",
+      "name": "Kale Camii",
+      "lat": 37.1967447,
+      "lon": 36.5765551,
+      "tags": {
+        "name": "Kale Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Bahçe",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/188101915",
+      "name": "Kalealtı Göleti",
+      "lat": 37.5752734,
+      "lon": 36.1634174,
+      "tags": {
+        "name": "Kalealtı Göleti",
+        "name:tr": "Kalealtı Göleti",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/1303138439",
+      "name": "Kalealtı Kalesi",
+      "lat": 37.5360716,
+      "lon": 36.1615218,
+      "tags": {
+        "name": "Kalealtı Kalesi",
+        "historic": "castle",
+        "building": "yes",
+        "wikidata": "Q133236191"
+      }
+    },
+    {
+      "osm": "way/83361988",
+      "name": "Kalecik Baraj Gölü",
+      "lat": 37.1458363,
+      "lon": 36.4696104,
+      "tags": {
+        "name": "Kalecik Baraj Gölü",
+        "name:en": "Kalecik Reservoir",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/158417416",
+      "name": "Kalecik Barajı",
+      "lat": 37.1478416,
+      "lon": 36.4587029,
+      "tags": {
+        "name": "Kalecik Barajı",
+        "name:en": "Kalecik Dam",
+        "waterway": "dam",
+        "wikidata": "Q2885168",
+        "wikipedia": "tr:Kalecik Barajı, Osmaniye"
+      }
+    },
+    {
+      "osm": "way/584521150",
+      "name": "Kalecik Merkez Camii",
+      "lat": 37.1643478,
+      "lon": 36.4558361,
+      "tags": {
+        "name": "Kalecik Merkez Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Hasanbeyli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "node/14045613494",
+      "name": "kara höyük",
+      "lat": 37.2662907,
+      "lon": 35.9842498,
+      "tags": {
+        "name": "kara höyük",
+        "historic": "archaeological_site"
+      }
+    },
+    {
+      "osm": "way/813012349",
+      "name": "Karacalar Mahallesi Camii",
+      "lat": 37.0457358,
+      "lon": 36.2690072,
+      "tags": {
+        "name": "Karacalar Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/736885875",
+      "name": "Karacaoğlan Mahallesi Camii",
+      "lat": 37.271332,
+      "lon": 36.4258533,
+      "tags": {
+        "name": "Karacaoğlan Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/331332410",
+      "name": "Karacaören Camii",
+      "lat": 37.2115439,
+      "lon": 36.4351811,
+      "tags": {
+        "name": "Karacaören Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Düziçi",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1031591768",
+      "name": "Karafrenk Kalesi",
+      "lat": 37.131207,
+      "lon": 36.602134,
+      "tags": {
+        "name": "Karafrenk Kalesi",
+        "name:en": "Karafrenk Fortress",
+        "historic": "ruins"
+      }
+    },
+    {
+      "osm": "way/1130563780",
+      "name": "Karagedik Mahallesi Camii",
+      "lat": 37.2128915,
+      "lon": 36.2781351,
+      "tags": {
+        "name": "Karagedik Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/837118829",
+      "name": "Karakütük Mahallesi Camii",
+      "lat": 37.4460223,
+      "lon": 36.1584016,
+      "tags": {
+        "name": "Karakütük Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kadirli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/736817918",
+      "name": "Karataş Mahallesi Aşağıbahçe Camii",
+      "lat": 37.0720015,
+      "lon": 36.3772264,
+      "tags": {
+        "name": "Karataş Mahallesi Aşağıbahçe Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/324944785",
+      "name": "Karataşlık Camii",
+      "lat": 37.2639145,
+      "lon": 36.4691402,
+      "tags": {
+        "name": "Karataşlık Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Düziçi",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "node/723160995",
+      "name": "Karatepe",
+      "lat": 37.2958505,
+      "lon": 36.2537475,
+      "tags": {
+        "name": "Karatepe",
+        "alt_name": "Kara Tepe;Azatiwataya;Azatiwata",
+        "historic": "archaeological_site",
+        "wikidata": "Q1729026",
+        "wikipedia": "en:Karatepe"
+      }
+    },
+    {
+      "osm": "node/723107094",
+      "name": "Karatepe Müzesi",
+      "lat": 37.2965414,
+      "lon": 36.2508356,
+      "tags": {
+        "name": "Karatepe Müzesi",
+        "name:en": "Museum of Karatepe, Hittites arts",
+        "tourism": "museum"
+      }
+    },
+    {
+      "osm": "node/7936561578",
+      "name": "Karatepe Park Otel",
+      "lat": 37.3679143,
+      "lon": 36.0952433,
+      "tags": {
+        "name": "Karatepe Park Otel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "way/126603893",
+      "name": "Karatepe-Aslantaş Millî Parkı",
+      "lat": 37.2725996,
+      "lon": 36.2363048,
+      "tags": {
+        "name": "Karatepe-Aslantaş Millî Parkı",
+        "name:en": "Karatepe-Aslantaş National Park",
+        "leisure": "nature_reserve",
+        "wikidata": "Q6025863",
+        "wikipedia": "en: Karatepe-Aslantaş National Park"
+      }
+    },
+    {
+      "osm": "node/12988114201",
+      "name": "Kardeşler",
+      "lat": 37.3485588,
+      "lon": 36.0918182,
+      "tags": {
+        "name": "Kardeşler",
+        "shop": "pastry",
+        "addr:street": "Alparslan Türkeş Bulvarı"
+      }
+    },
+    {
+      "osm": "way/1003349763",
+      "name": "Karlıca Mahallesi Camii",
+      "lat": 37.2358719,
+      "lon": 36.5105897,
+      "tags": {
+        "name": "Karlıca Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Düziçi",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/595496702",
+      "name": "Karszül Kadriye Camii",
+      "lat": 37.3780997,
+      "lon": 36.1090632,
+      "tags": {
+        "name": "Karszül Kadriye Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kadirli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/331334443",
+      "name": "Karşıyaka Camii",
+      "lat": 37.2355266,
+      "lon": 36.4526848,
+      "tags": {
+        "name": "Karşıyaka Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/353549847",
+      "name": "Kastabala Kalesi",
+      "lat": 37.1766636,
+      "lon": 36.1891969,
+      "tags": {
+        "name": "Kastabala Kalesi",
+        "name:en": "Castabala",
+        "alt_name": "Hierapolis;Hierapolis ad Pyramum;Hierapolis Kastabala;Hierapolis in Cilicia;Kastabala",
+        "tourism": "attraction",
+        "historic": "archaeological_site",
+        "wikidata": "Q948243",
+        "wikipedia": "tr:Kastabala"
+      }
+    },
+    {
+      "osm": "node/5584009821",
+      "name": "Kaya - Su Tesisleri",
+      "lat": 37.1605999,
+      "lon": 36.3783734,
+      "tags": {
+        "name": "Kaya - Su Tesisleri",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/14048349978",
+      "name": "Kaya mezari",
+      "lat": 37.3746344,
+      "lon": 36.1084182,
+      "tags": {
+        "name": "Kaya mezari",
+        "historic": "archaeological_site"
+      }
+    },
+    {
+      "osm": "way/584521147",
+      "name": "Kayalı Mahallesi Camii",
+      "lat": 37.1484536,
+      "lon": 36.3743109,
+      "tags": {
+        "name": "Kayalı Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1162448818",
+      "name": "Kazım Karabekir Camii",
+      "lat": 37.0865644,
+      "lon": 36.2817368,
+      "tags": {
+        "name": "Kazım Karabekir Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/641238196",
+      "name": "Kazmaca Merkez Camii",
+      "lat": 37.1836042,
+      "lon": 36.2063369,
+      "tags": {
+        "name": "Kazmaca Merkez Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "node/7920975316",
+      "name": "Kervan Lokantası",
+      "lat": 37.0770697,
+      "lon": 36.2521715,
+      "tags": {
+        "name": "Kervan Lokantası",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "relation/17375383",
+      "name": "Kesiksu Baraj Gölü",
+      "lat": 37.5226454,
+      "lon": 36.009218,
+      "tags": {
+        "name": "Kesiksu Baraj Gölü",
+        "name:tr": "Kesiksu Baraj Gölü",
+        "name:en": "Kesiksu Reservoir",
+        "alt_name": "Mehmetli Baraj Gölü;Kesiksuyu Barajı",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/384160525",
+      "name": "Kesmeburun Mahallesi Camii",
+      "lat": 37.1578545,
+      "lon": 36.1796151,
+      "tags": {
+        "name": "Kesmeburun Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/388245101",
+      "name": "Kevser Camii",
+      "lat": 37.2487479,
+      "lon": 36.3462706,
+      "tags": {
+        "name": "Kevser Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1130563777",
+      "name": "Kırmıtlı Mahallesi Camii",
+      "lat": 37.1589877,
+      "lon": 36.1307378,
+      "tags": {
+        "name": "Kırmıtlı Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "yes",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "node/5583884722",
+      "name": "Kırmızı Döner",
+      "lat": 37.2486752,
+      "lon": 36.4631822,
+      "tags": {
+        "name": "Kırmızı Döner",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/1137188876",
+      "name": "Kışla Camii",
+      "lat": 37.0565211,
+      "lon": 36.1557845,
+      "tags": {
+        "name": "Kışla Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "node/14045620537",
+      "name": "Kızıl höyük",
+      "lat": 37.2725295,
+      "lon": 35.9914061,
+      "tags": {
+        "name": "Kızıl höyük",
+        "historic": "archaeological_site"
+      }
+    },
+    {
+      "osm": "way/1003355831",
+      "name": "Kızılali Mahallesi Camii",
+      "lat": 37.3356842,
+      "lon": 36.4465983,
+      "tags": {
+        "name": "Kızılali Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "node/13238982611",
+      "name": "Kızılkuz Mevkii",
+      "lat": 37.6061125,
+      "lon": 36.0849243,
+      "tags": {
+        "name": "Kızılkuz Mevkii",
+        "tourism": "viewpoint"
+      }
+    },
+    {
+      "osm": "way/1162040449",
+      "name": "Kızılömerli Mahallesi",
+      "lat": 37.3953499,
+      "lon": 36.0011109,
+      "tags": {
+        "name": "Kızılömerli Mahallesi",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Sumbas",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1002322202",
+      "name": "Kızlaç Merkez Camiİ",
+      "lat": 37.178112,
+      "lon": 36.6409705,
+      "tags": {
+        "name": "Kızlaç Merkez Camiİ",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/1302522364",
+      "name": "Koçlu Mahallesi Camii",
+      "lat": 37.507609,
+      "lon": 36.1885959,
+      "tags": {
+        "name": "Koçlu Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kadirli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/384160519",
+      "name": "Koçyurdu Mahallesi Camii",
+      "lat": 37.2131469,
+      "lon": 36.0437433,
+      "tags": {
+        "name": "Koçyurdu Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kadirli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "node/3350471459",
+      "name": "Korkut Ata Heykeli",
+      "lat": 37.0502166,
+      "lon": 36.2284835,
+      "tags": {
+        "name": "Korkut Ata Heykeli",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "osm": "way/692320903",
+      "name": "Kurtuluş Cami",
+      "lat": 37.0743836,
+      "lon": 36.2597628,
+      "tags": {
+        "name": "Kurtuluş Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/1003370918",
+      "name": "Kuşcu Mahallesi Camii",
+      "lat": 37.3526848,
+      "lon": 36.4486142,
+      "tags": {
+        "name": "Kuşcu Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/390799880",
+      "name": "Kutsal Camii",
+      "lat": 37.2405548,
+      "lon": 36.4360917,
+      "tags": {
+        "name": "Kutsal Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Düziçi",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1193730829",
+      "name": "Lalegölü Mahallesi Camii",
+      "lat": 37.0552267,
+      "lon": 36.0720351,
+      "tags": {
+        "name": "Lalegölü Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Toprakkale",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/272031330",
+      "name": "Mangır Mahallesi Camii",
+      "lat": 37.1057507,
+      "lon": 36.31072,
+      "tags": {
+        "name": "Mangır Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/324952094",
+      "name": "Manlar Camii",
+      "lat": 37.3068212,
+      "lon": 36.3941473,
+      "tags": {
+        "name": "Manlar Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/261535820",
+      "name": "Mecidiye Mahallesi Yukarı Camii",
+      "lat": 37.2145483,
+      "lon": 35.9503565,
+      "tags": {
+        "name": "Mecidiye Mahallesi Yukarı Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kadirli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/394449415",
+      "name": "Mehmet Akif Camii",
+      "lat": 37.0694793,
+      "lon": 36.2628953,
+      "tags": {
+        "name": "Mehmet Akif Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/221868157",
+      "name": "Mehmetli Barajı",
+      "lat": 37.5072171,
+      "lon": 36.0224757,
+      "tags": {
+        "name": "Mehmetli Barajı",
+        "name:tr": "Mehmetli Barajı",
+        "name:en": "Mehmetli Dam",
+        "waterway": "dam",
+        "wikidata": "Q1089555",
+        "wikipedia": "tr:Mehmetli Barajı"
+      }
+    },
+    {
+      "osm": "way/541282694",
+      "name": "Mehmetli Yeni Mahalle Camii",
+      "lat": 37.4848306,
+      "lon": 36.0452601,
+      "tags": {
+        "name": "Mehmetli Yeni Mahalle Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Sumbas",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "node/4457966289",
+      "name": "Mercan Restaurant",
+      "lat": 37.06384,
+      "lon": 36.237706,
+      "tags": {
+        "name": "Mercan Restaurant",
+        "name:tr": "Mercan Restaurant",
+        "amenity": "restaurant",
+        "addr:street": "19537. Sokak"
+      }
+    },
+    {
+      "osm": "way/1139243756",
+      "name": "Mercanlar Camii",
+      "lat": 37.2502105,
+      "lon": 36.591626,
+      "tags": {
+        "name": "Mercanlar Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Bahçe",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "node/6703011685",
+      "name": "Metin Usta Pirzolacı",
+      "lat": 37.1778437,
+      "lon": 36.6247323,
+      "tags": {
+        "name": "Metin Usta Pirzolacı",
+        "name:en": "Metin Usta Chops",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/272030166",
+      "name": "Mevlana Camii",
+      "lat": 37.0918199,
+      "lon": 36.2741467,
+      "tags": {
+        "name": "Mevlana Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/292165932",
+      "name": "Mevlana Camii",
+      "lat": 37.3627044,
+      "lon": 36.0929558,
+      "tags": {
+        "name": "Mevlana Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kadirli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "node/10703733086",
+      "name": "Mıhcıoglu Pastanesi",
+      "lat": 37.2432654,
+      "lon": 36.4568213,
+      "tags": {
+        "name": "Mıhcıoglu Pastanesi",
+        "shop": "pastry",
+        "addr:district": "Osmaniye"
+      }
+    },
+    {
+      "osm": "node/11377624471",
+      "name": "Mıhcıoğlu Kafe",
+      "lat": 37.1981728,
+      "lon": 36.4289664,
+      "tags": {
+        "name": "Mıhcıoğlu Kafe",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "way/406210536",
+      "name": "MİMAR SİNAN CAMİİ",
+      "lat": 37.053101,
+      "lon": 36.248798,
+      "tags": {
+        "name": "MİMAR SİNAN CAMİİ",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/820870311",
+      "name": "Mimar Sinan Camii",
+      "lat": 37.3851905,
+      "lon": 36.0922592,
+      "tags": {
+        "name": "Mimar Sinan Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kadirli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/270367780",
+      "name": "Miraç Camii",
+      "lat": 37.084973,
+      "lon": 36.2704093,
+      "tags": {
+        "name": "Miraç Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/292165911",
+      "name": "Miraç Şehit Ömer Kocabaş Camii",
+      "lat": 37.3693088,
+      "lon": 36.1057967,
+      "tags": {
+        "name": "Miraç Şehit Ömer Kocabaş Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kadirli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1303138436",
+      "name": "Mitisin Kalesi",
+      "lat": 36.9899119,
+      "lon": 36.3536736,
+      "tags": {
+        "name": "Mitisin Kalesi",
+        "historic": "castle",
+        "building": "yes",
+        "wikidata": "Q133236192"
+      }
+    },
+    {
+      "osm": "way/394282010",
+      "name": "Mitisin Yaylası Camii",
+      "lat": 36.9819956,
+      "lon": 36.3529591,
+      "tags": {
+        "name": "Mitisin Yaylası Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "node/14048308235",
+      "name": "mozaik",
+      "lat": 37.3728403,
+      "lon": 36.1029005,
+      "tags": {
+        "name": "mozaik",
+        "historic": "archaeological_site"
+      }
+    },
+    {
+      "osm": "node/14048314298",
+      "name": "muallim bağı nekropolü",
+      "lat": 37.3755363,
+      "lon": 36.1072912,
+      "tags": {
+        "name": "muallim bağı nekropolü",
+        "historic": "archaeological_site"
+      }
+    },
+    {
+      "osm": "way/292165918",
+      "name": "Muhammediye Camii",
+      "lat": 37.3701154,
+      "lon": 36.0905042,
+      "tags": {
+        "name": "Muhammediye Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kadirli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/785591697",
+      "name": "Muhammediye Camii",
+      "lat": 37.3740501,
+      "lon": 36.0967361,
+      "tags": {
+        "name": "Muhammediye Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kadirli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1238542570",
+      "name": "Musacıklar Mahallesi Camii",
+      "lat": 37.211989,
+      "lon": 36.3768893,
+      "tags": {
+        "name": "Musacıklar Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Düziçi",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1227523699",
+      "name": "Müftü Mehmet Emin Aksay Camii",
+      "lat": 37.2500158,
+      "lon": 36.4663932,
+      "tags": {
+        "name": "Müftü Mehmet Emin Aksay Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Düziçi",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/736881543",
+      "name": "Nafta Ömer Kaybet Camii",
+      "lat": 37.258377,
+      "lon": 36.4430812,
+      "tags": {
+        "name": "Nafta Ömer Kaybet Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1127666949",
+      "name": "Narlıkışla Camii",
+      "lat": 37.334632,
+      "lon": 36.0408664,
+      "tags": {
+        "name": "Narlıkışla Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/641238202",
+      "name": "Nergizlik Camii",
+      "lat": 37.215093,
+      "lon": 36.2352877,
+      "tags": {
+        "name": "Nergizlik Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/806803814",
+      "name": "Nohut Mahallesi Camii",
+      "lat": 37.1950245,
+      "lon": 36.5289933,
+      "tags": {
+        "name": "Nohut Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Bahçe",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/263202110",
+      "name": "Nur Camii",
+      "lat": 37.361899,
+      "lon": 36.1041506,
+      "tags": {
+        "name": "Nur Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kadirli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/270229266",
+      "name": "Nur Camii",
+      "lat": 37.0512374,
+      "lon": 36.2705093,
+      "tags": {
+        "name": "Nur Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/228662155",
+      "name": "Nur'u Osmaniye Camii",
+      "lat": 37.0793093,
+      "lon": 36.2597461,
+      "tags": {
+        "name": "Nur'u Osmaniye Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "node/6620300085",
+      "name": "Olukbaşı Kamp Yaylası",
+      "lat": 36.9991174,
+      "lon": 36.3067549,
+      "tags": {
+        "name": "Olukbaşı Kamp Yaylası",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "osm": "way/159348487",
+      "name": "Olukbaşı Yaylası Camii",
+      "lat": 37.0068551,
+      "lon": 36.2971287,
+      "tags": {
+        "name": "Olukbaşı Yaylası Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/806897538",
+      "name": "Organize Sanayi Bölge Camii",
+      "lat": 37.012108,
+      "lon": 36.1102806,
+      "tags": {
+        "name": "Organize Sanayi Bölge Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "yes",
+        "addr:district": "Toprakkale",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1362548854",
+      "name": "Organize Sanayi İmam Buhari Camii",
+      "lat": 37.4177016,
+      "lon": 36.060559,
+      "tags": {
+        "name": "Organize Sanayi İmam Buhari Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kadirli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/382816420",
+      "name": "Orhan Gök Camii",
+      "lat": 37.3512245,
+      "lon": 36.0792753,
+      "tags": {
+        "name": "Orhan Gök Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kadirli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/384160520",
+      "name": "Orhaniye Mahallesi Camii",
+      "lat": 37.2041635,
+      "lon": 36.067661,
+      "tags": {
+        "name": "Orhaniye Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "node/10701876908",
+      "name": "Orkun Pastanesi",
+      "lat": 37.0766078,
+      "lon": 36.2423559,
+      "tags": {
+        "name": "Orkun Pastanesi",
+        "shop": "pastry",
+        "addr:district": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1544083489",
+      "name": "Orta Tozlu Köprüsü",
+      "lat": 37.2488676,
+      "lon": 35.9321621,
+      "tags": {
+        "name": "Orta Tozlu Köprüsü",
+        "historic": "bridge",
+        "bridge": "yes",
+        "highway": "tertiary"
+      }
+    },
+    {
+      "osm": "way/1300591997",
+      "name": "Oruçbey Mahallesi Camii",
+      "lat": 37.4782808,
+      "lon": 36.1995563,
+      "tags": {
+        "name": "Oruçbey Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kadirli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "node/13859646572",
+      "name": "ORUS BU LARIN EVİ",
+      "lat": 37.0753867,
+      "lon": 36.2365817,
+      "tags": {
+        "name": "ORUS BU LARIN EVİ",
+        "tourism": "guest_house",
+        "addr:district": "MERKEZ",
+        "addr:city": "OSMANİYE"
+      }
+    },
+    {
+      "osm": "way/310942965",
+      "name": "Osman Türkoğlu Camii",
+      "lat": 37.080127,
+      "lon": 36.2469609,
+      "tags": {
+        "name": "Osman Türkoğlu Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1434503226",
+      "name": "OSMANİYE CEBELİBEREKET ŞEHİTLİK CAMİİ",
+      "lat": 37.0654856,
+      "lon": 36.2133759,
+      "tags": {
+        "name": "OSMANİYE CEBELİBEREKET ŞEHİTLİK CAMİİ",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "yes",
+        "addr:district": "MERKEZ",
+        "addr:city": "OSMANİYE"
+      }
+    },
+    {
+      "osm": "way/1518570240",
+      "name": "OSMANİYE CEBELİBEREKET ŞEHİTLİK CAMİİ",
+      "lat": 37.0654446,
+      "lon": 36.2126068,
+      "tags": {
+        "name": "OSMANİYE CEBELİBEREKET ŞEHİTLİK CAMİİ",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/328237690",
+      "name": "Osmaniye Müzesi",
+      "lat": 37.0546573,
+      "lon": 36.2230297,
+      "tags": {
+        "name": "Osmaniye Müzesi",
+        "tourism": "museum",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/1143687993",
+      "name": "Osmaniye Öğretmen Evi",
+      "lat": 37.0767822,
+      "lon": 36.2362957,
+      "tags": {
+        "name": "Osmaniye Öğretmen Evi",
+        "tourism": "hostel",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "node/7793914616",
+      "name": "Osmaniye Polis Evi",
+      "lat": 37.0513928,
+      "lon": 36.1929532,
+      "tags": {
+        "name": "Osmaniye Polis Evi",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "osm": "way/328238916",
+      "name": "Osmaniye Salı Pazarı",
+      "lat": 37.0811973,
+      "lon": 36.2423446,
+      "tags": {
+        "name": "Osmaniye Salı Pazarı",
+        "amenity": "marketplace",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/1353138496",
+      "name": "Osmaniye Zorkun Yaylası Yaban Hayatı Geliştirme Sahası",
+      "lat": 37.0096183,
+      "lon": 36.3022246,
+      "tags": {
+        "name": "Osmaniye Zorkun Yaylası Yaban Hayatı Geliştirme Sahası",
+        "leisure": "nature_reserve"
+      }
+    },
+    {
+      "osm": "way/736884232",
+      "name": "Osmanlı Camii",
+      "lat": 37.240175,
+      "lon": 36.4303994,
+      "tags": {
+        "name": "Osmanlı Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Düziçi",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/483214892",
+      "name": "Ostim Fıstıkçılar Camii",
+      "lat": 37.1283394,
+      "lon": 36.211987,
+      "tags": {
+        "name": "Ostim Fıstıkçılar Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "node/10697213963",
+      "name": "Oz Divan Pastanesi",
+      "lat": 37.0713323,
+      "lon": 36.2467034,
+      "tags": {
+        "name": "Oz Divan Pastanesi",
+        "shop": "pastry",
+        "addr:district": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1003349760",
+      "name": "Pazar Alanı",
+      "lat": 37.2483185,
+      "lon": 36.4671546,
+      "tags": {
+        "name": "Pazar Alanı",
+        "amenity": "marketplace",
+        "building": "roof"
+      }
+    },
+    {
+      "osm": "way/1149829334",
+      "name": "Pazar Yeri",
+      "lat": 37.0594573,
+      "lon": 36.2341893,
+      "tags": {
+        "name": "Pazar Yeri",
+        "amenity": "marketplace",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/390799883",
+      "name": "Pemiller Camii",
+      "lat": 37.2235955,
+      "lon": 36.3655971,
+      "tags": {
+        "name": "Pemiller Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "node/10703766744",
+      "name": "Petek Pastanesi",
+      "lat": 37.4525273,
+      "lon": 36.0251543,
+      "tags": {
+        "name": "Petek Pastanesi",
+        "shop": "pastry",
+        "addr:district": "Osmaniye"
+      }
+    },
+    {
+      "osm": "node/4869120735",
+      "name": "Piknik Alanı",
+      "lat": 37.2805481,
+      "lon": 36.4644961,
+      "tags": {
+        "name": "Piknik Alanı",
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "osm": "node/5001009133",
+      "name": "Pizza Pizza",
+      "lat": 37.0641039,
+      "lon": 36.2369103,
+      "tags": {
+        "name": "Pizza Pizza",
+        "amenity": "fast_food",
+        "cuisine": "pizza"
+      }
+    },
+    {
+      "osm": "way/1148812909",
+      "name": "Reşadiye Camii",
+      "lat": 37.0574161,
+      "lon": 36.2460379,
+      "tags": {
+        "name": "Reşadiye Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/270367016",
+      "name": "Rıza Paşa Camii",
+      "lat": 37.0795022,
+      "lon": 36.2533605,
+      "tags": {
+        "name": "Rıza Paşa Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/560422621",
+      "name": "Sakarcalık Mahallesi Camii",
+      "lat": 37.1762039,
+      "lon": 36.085256,
+      "tags": {
+        "name": "Sakarcalık Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1151072521",
+      "name": "Sanayi Cami",
+      "lat": 37.0615353,
+      "lon": 36.2230711,
+      "tags": {
+        "name": "Sanayi Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/270229200",
+      "name": "Sancaklı Camii",
+      "lat": 37.0570255,
+      "lon": 36.267758,
+      "tags": {
+        "name": "Sancaklı Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "wikidata": "Q127788026"
+      }
+    },
+    {
+      "osm": "node/4069762194",
+      "name": "Saray",
+      "lat": 37.0634553,
+      "lon": 36.2369273,
+      "tags": {
+        "name": "Saray",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/7920984592",
+      "name": "Saray Lokantası",
+      "lat": 37.0762418,
+      "lon": 36.2511239,
+      "tags": {
+        "name": "Saray Lokantası",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/397031290",
+      "name": "Sarpınağzı Camii",
+      "lat": 37.1580397,
+      "lon": 36.2186332,
+      "tags": {
+        "name": "Sarpınağzı Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "node/4939914659",
+      "name": "Savranda Kalesi",
+      "lat": 37.1499158,
+      "lon": 36.455795,
+      "tags": {
+        "name": "Savranda Kalesi",
+        "name:en": "Sarvandikar Castle",
+        "tourism": "attraction",
+        "historic": "castle",
+        "wikidata": "Q2225224",
+        "wikipedia": "en:Sarvandikar"
+      }
+    },
+    {
+      "osm": "way/806803812",
+      "name": "Savranlı Mahallesi Camii",
+      "lat": 37.1802447,
+      "lon": 36.5633504,
+      "tags": {
+        "name": "Savranlı Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Bahçe",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1130549212",
+      "name": "Sayhüyüğü Mahallesi Camii",
+      "lat": 37.0885666,
+      "lon": 36.1066158,
+      "tags": {
+        "name": "Sayhüyüğü Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Toprakkale",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1130549207",
+      "name": "Sazlık Mahallesi Camii",
+      "lat": 37.0592156,
+      "lon": 36.124616,
+      "tags": {
+        "name": "Sazlık Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Toprakkale",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "node/12535731142",
+      "name": "Sefa Döner",
+      "lat": 37.0437268,
+      "lon": 36.2258541,
+      "tags": {
+        "name": "Sefa Döner",
+        "amenity": "fast_food",
+        "cuisine": "kebab"
+      }
+    },
+    {
+      "osm": "way/1140054448",
+      "name": "Selam Camii",
+      "lat": 37.1835742,
+      "lon": 36.5062801,
+      "tags": {
+        "name": "Selam Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Bahçe",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1162006027",
+      "name": "Selamlar Camii",
+      "lat": 37.1914492,
+      "lon": 36.4810817,
+      "tags": {
+        "name": "Selamlar Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Bahçe",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/384160515",
+      "name": "Selimiye Camii",
+      "lat": 37.2083541,
+      "lon": 36.0560971,
+      "tags": {
+        "name": "Selimiye Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/810886648",
+      "name": "Selimiye Camii",
+      "lat": 37.0721529,
+      "lon": 36.270553,
+      "tags": {
+        "name": "Selimiye Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "node/6620299985",
+      "name": "Seyir Tepe Cafe Restoran",
+      "lat": 37.0438854,
+      "lon": 36.2705935,
+      "tags": {
+        "name": "Seyir Tepe Cafe Restoran",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/7920964664",
+      "name": "Sezer Pide Lahmacun",
+      "lat": 37.0736681,
+      "lon": 36.2592711,
+      "tags": {
+        "name": "Sezer Pide Lahmacun",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/1211560055",
+      "name": "Sofular Camii",
+      "lat": 37.3823758,
+      "lon": 36.2400384,
+      "tags": {
+        "name": "Sofular Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "node/12535731149",
+      "name": "Somuncu Fırın Cafe",
+      "lat": 37.0428519,
+      "lon": 36.2274283,
+      "tags": {
+        "name": "Somuncu Fırın Cafe",
+        "shop": "bakery"
+      }
+    },
+    {
+      "osm": "way/381427201",
+      "name": "Somuncubaba Camii",
+      "lat": 37.0975203,
+      "lon": 36.2448523,
+      "tags": {
+        "name": "Somuncubaba Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/390799885",
+      "name": "Soylar Camii",
+      "lat": 37.2117385,
+      "lon": 36.3829171,
+      "tags": {
+        "name": "Soylar Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Düziçi",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "node/12466239001",
+      "name": "Star Ekvator Unlu Mamülleri",
+      "lat": 37.0432313,
+      "lon": 36.2273712,
+      "tags": {
+        "name": "Star Ekvator Unlu Mamülleri",
+        "shop": "pastry",
+        "addr:street": "Atatürk Caddesi"
+      }
+    },
+    {
+      "osm": "way/590583688",
+      "name": "Su Deposu",
+      "lat": 37.1796217,
+      "lon": 36.6373383,
+      "tags": {
+        "name": "Su Deposu",
+        "natural": "water",
+        "water": "reservoir",
+        "man_made": "reservoir_covered"
+      }
+    },
+    {
+      "osm": "way/806803808",
+      "name": "Sultan Abdulhamid Han Camii",
+      "lat": 37.2047352,
+      "lon": 36.573235,
+      "tags": {
+        "name": "Sultan Abdulhamid Han Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:street": "402. Sokak",
+        "addr:district": "Bahçe",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/270367787",
+      "name": "Sultan Hamit Camii",
+      "lat": 37.0844282,
+      "lon": 36.2648672,
+      "tags": {
+        "name": "Sultan Hamit Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/270221961",
+      "name": "Sunar-Nuri ÇOMU Camii",
+      "lat": 37.0440679,
+      "lon": 36.2262361,
+      "tags": {
+        "name": "Sunar-Nuri ÇOMU Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/270372545",
+      "name": "Süleymaniye Camii",
+      "lat": 37.0812549,
+      "lon": 36.235857,
+      "tags": {
+        "name": "Süleymaniye Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/4858044423",
+      "name": "Sümbül Lahmacun",
+      "lat": 37.2477325,
+      "lon": 36.4573553,
+      "tags": {
+        "name": "Sümbül Lahmacun",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/820870312",
+      "name": "Şabablı Mahallesi Camii",
+      "lat": 37.3944537,
+      "lon": 36.0900585,
+      "tags": {
+        "name": "Şabablı Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kadirli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "node/7920960562",
+      "name": "Şahin Otel",
+      "lat": 37.0737425,
+      "lon": 36.2478211,
+      "tags": {
+        "name": "Şahin Otel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "way/1213248329",
+      "name": "Şehit Attilla Ekin Camii",
+      "lat": 37.2253288,
+      "lon": 35.9801029,
+      "tags": {
+        "name": "Şehit Attilla Ekin Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kadirli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/810882755",
+      "name": "Şehit Bayram Bozdağan Camii",
+      "lat": 37.0876646,
+      "lon": 36.2384698,
+      "tags": {
+        "name": "Şehit Bayram Bozdağan Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/272087795",
+      "name": "Şehit Fatih Şeker Camii",
+      "lat": 37.1633947,
+      "lon": 36.3680873,
+      "tags": {
+        "name": "Şehit Fatih Şeker Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/268889513",
+      "name": "Şehit İsmet Bal Camii",
+      "lat": 37.0708101,
+      "lon": 36.2349762,
+      "tags": {
+        "name": "Şehit İsmet Bal Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/623447663",
+      "name": "Şehit Mahmut Yıldırımlı Camii",
+      "lat": 37.4048653,
+      "lon": 36.0773456,
+      "tags": {
+        "name": "Şehit Mahmut Yıldırımlı Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kadirli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1004351032",
+      "name": "Şehit Mehmet Aykanat Camii",
+      "lat": 37.3304887,
+      "lon": 36.0530695,
+      "tags": {
+        "name": "Şehit Mehmet Aykanat Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kadirli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/810859784",
+      "name": "Şehit Mehmet Çevik Camii",
+      "lat": 37.0772343,
+      "lon": 36.227122,
+      "tags": {
+        "name": "Şehit Mehmet Çevik Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/384160532",
+      "name": "Şehit Oğuzhan Yılmaz Camii",
+      "lat": 37.0905223,
+      "lon": 36.1739326,
+      "tags": {
+        "name": "Şehit Oğuzhan Yılmaz Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/812405737",
+      "name": "Şehit ve Gaziler Camii",
+      "lat": 37.0801037,
+      "lon": 36.2633724,
+      "tags": {
+        "name": "Şehit ve Gaziler Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:street": "Musa Şahin Bulvarı",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1226356463",
+      "name": "ŞEHİTLİK",
+      "lat": 37.0687512,
+      "lon": 36.2114635,
+      "tags": {
+        "name": "ŞEHİTLİK",
+        "historic": "tomb",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/331332388",
+      "name": "Şemun Karabacak Camii",
+      "lat": 37.2491349,
+      "lon": 36.4377042,
+      "tags": {
+        "name": "Şemun Karabacak Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Düziçi",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/270365662",
+      "name": "Şeyhler Camii",
+      "lat": 37.0584544,
+      "lon": 36.2343214,
+      "tags": {
+        "name": "Şeyhler Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/292712206",
+      "name": "Şifa Camii",
+      "lat": 37.3695433,
+      "lon": 36.0849182,
+      "tags": {
+        "name": "Şifa Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kadirli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/270216069",
+      "name": "Şirinevler Mahallesi Camii",
+      "lat": 37.0655371,
+      "lon": 36.2215692,
+      "tags": {
+        "name": "Şirinevler Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "node/14329868298",
+      "name": "TAŞKÖPRÜ ALABALIK",
+      "lat": 37.5603838,
+      "lon": 36.0052916,
+      "tags": {
+        "name": "TAŞKÖPRÜ ALABALIK",
+        "amenity": "fast_food",
+        "cuisine": "fish_and_chips"
+      }
+    },
+    {
+      "osm": "way/541282690",
+      "name": "Taşköprü Mahallesi Camii",
+      "lat": 37.5636532,
+      "lon": 36.0067108,
+      "tags": {
+        "name": "Taşköprü Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Sumbas",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1213248331",
+      "name": "Tekeli Mahallesi Camii",
+      "lat": 37.2313525,
+      "lon": 35.9224234,
+      "tags": {
+        "name": "Tekeli Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kadirli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1209682214",
+      "name": "Tekerekli Camii",
+      "lat": 37.371149,
+      "lon": 36.2142997,
+      "tags": {
+        "name": "Tekerekli Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/126797415",
+      "name": "Tekkoz Kengerlidüz Doğa Koruma Alanı",
+      "lat": 36.9553365,
+      "lon": 36.3712732,
+      "tags": {
+        "name": "Tekkoz Kengerlidüz Doğa Koruma Alanı",
+        "name:en": "Tekkoz Kengerlidüz Nature Reserve",
+        "leisure": "nature_reserve"
+      }
+    },
+    {
+      "osm": "way/1130549208",
+      "name": "Tepe Mahallesi Camii",
+      "lat": 37.0604106,
+      "lon": 36.1392324,
+      "tags": {
+        "name": "Tepe Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/263202112",
+      "name": "Toki Cami",
+      "lat": 37.3430794,
+      "lon": 36.092972,
+      "tags": {
+        "name": "Toki Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/274440582",
+      "name": "Toprakkale",
+      "lat": 37.050141,
+      "lon": 36.1358415,
+      "tags": {
+        "name": "Toprakkale",
+        "historic": "castle",
+        "building": "yes",
+        "wikidata": "Q126823874"
+      }
+    },
+    {
+      "osm": "node/7920968751",
+      "name": "Tosunpaşa İskender Salonu",
+      "lat": 37.0726027,
+      "lon": 36.248645,
+      "tags": {
+        "name": "Tosunpaşa İskender Salonu",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/813012358",
+      "name": "Tosyalı Cami",
+      "lat": 37.0545676,
+      "lon": 36.2284183,
+      "tags": {
+        "name": "Tosyalı Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/1213248330",
+      "name": "Tozlu Mahallesi Camii",
+      "lat": 37.237344,
+      "lon": 35.9260716,
+      "tags": {
+        "name": "Tozlu Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kadirli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/311367397",
+      "name": "Tozlu Yukarı Mahalle Camii",
+      "lat": 37.2451285,
+      "lon": 35.9319631,
+      "tags": {
+        "name": "Tozlu Yukarı Mahalle Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "node/11377694969",
+      "name": "Tufan Restoran",
+      "lat": 37.182445,
+      "lon": 36.4928565,
+      "tags": {
+        "name": "Tufan Restoran",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/4867688222",
+      "name": "Tufan Usta Tesisleri",
+      "lat": 37.090615,
+      "lon": 36.207598,
+      "tags": {
+        "name": "Tufan Usta Tesisleri",
+        "name:tr": "Tufan Usta Tesisleri",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/4867709922",
+      "name": "Tufan Usta Tesisleri",
+      "lat": 37.0923667,
+      "lon": 36.2059051,
+      "tags": {
+        "name": "Tufan Usta Tesisleri",
+        "name:tr": "Tufan Usta Tesisleri",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/10702959754",
+      "name": "Turan Pastanesi",
+      "lat": 37.2485288,
+      "lon": 36.4613929,
+      "tags": {
+        "name": "Turan Pastanesi",
+        "shop": "pastry",
+        "addr:district": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1162030557",
+      "name": "Tülücüler Mahallesi Camii",
+      "lat": 37.222901,
+      "lon": 36.1424382,
+      "tags": {
+        "name": "Tülücüler Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/806955787",
+      "name": "Türkmen Beldesi Camii",
+      "lat": 37.0538587,
+      "lon": 36.0952202,
+      "tags": {
+        "name": "Türkmen Beldesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Toprakkale",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1130551578",
+      "name": "Türkmen Beldesi Fatih Camii",
+      "lat": 37.0478358,
+      "lon": 36.0929681,
+      "tags": {
+        "name": "Türkmen Beldesi Fatih Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Toprakkale",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "node/12439470128",
+      "name": "Umut Pide Sarayı",
+      "lat": 37.0641808,
+      "lon": 36.2545261,
+      "tags": {
+        "name": "Umut Pide Sarayı",
+        "amenity": "restaurant",
+        "cuisine": "turkish;pide;regional;kumda_kahve"
+      }
+    },
+    {
+      "osm": "way/388248447",
+      "name": "Uzunbanı Camii",
+      "lat": 37.2404551,
+      "lon": 36.4463674,
+      "tags": {
+        "name": "Uzunbanı Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Düziçi",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/989363473",
+      "name": "Ünal Cami",
+      "lat": 37.0638981,
+      "lon": 36.2534502,
+      "tags": {
+        "name": "Ünal Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/7841083385",
+      "name": "Ürün Yaylası",
+      "lat": 37.0196513,
+      "lon": 36.2720476,
+      "tags": {
+        "name": "Ürün Yaylası",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "osm": "way/310942966",
+      "name": "Vatan Mahallesi Toki Camii",
+      "lat": 37.0802675,
+      "lon": 36.1945453,
+      "tags": {
+        "name": "Vatan Mahallesi Toki Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "yes",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1004351033",
+      "name": "Vayvayl Mahallesi Camii",
+      "lat": 37.2995006,
+      "lon": 36.0387062,
+      "tags": {
+        "name": "Vayvayl Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1158775333",
+      "name": "Veysel Karani Camii",
+      "lat": 37.2379866,
+      "lon": 36.4511311,
+      "tags": {
+        "name": "Veysel Karani Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/1053558455",
+      "name": "Vilayet Kebap",
+      "lat": 37.0671381,
+      "lon": 36.2317992,
+      "tags": {
+        "name": "Vilayet Kebap",
+        "amenity": "fast_food",
+        "cuisine": "kebab",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/1162030559",
+      "name": "Yalnızdut Mahallesi Camii",
+      "lat": 37.2752526,
+      "lon": 36.041386,
+      "tags": {
+        "name": "Yalnızdut Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1031540483",
+      "name": "yangın söndürme havuzu",
+      "lat": 37.1207075,
+      "lon": 36.3938856,
+      "tags": {
+        "name": "yangın söndürme havuzu",
+        "natural": "water"
+      }
+    },
+    {
+      "osm": "way/331332413",
+      "name": "Yarbaşı Camii",
+      "lat": 37.1962277,
+      "lon": 36.4359174,
+      "tags": {
+        "name": "Yarbaşı Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Düziçi",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/480740134",
+      "name": "Yavuz Sultan Selim Han Camii",
+      "lat": 37.3746656,
+      "lon": 36.0825946,
+      "tags": {
+        "name": "Yavuz Sultan Selim Han Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kadirli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/388245100",
+      "name": "Yazlamazlı Mahallesi Camii",
+      "lat": 37.2341784,
+      "lon": 36.3558174,
+      "tags": {
+        "name": "Yazlamazlı Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "node/10703786375",
+      "name": "Yeni Birlik Ekmek Fabrikası",
+      "lat": 37.0763014,
+      "lon": 36.2617453,
+      "tags": {
+        "name": "Yeni Birlik Ekmek Fabrikası",
+        "shop": "bakery",
+        "addr:street": "Atatürk Caddesi",
+        "addr:district": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/263202116",
+      "name": "Yeni Camii",
+      "lat": 37.3711043,
+      "lon": 36.0971933,
+      "tags": {
+        "name": "Yeni Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kadirli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/478480936",
+      "name": "Yeni Mahalle Camii",
+      "lat": 37.0862436,
+      "lon": 36.242865,
+      "tags": {
+        "name": "Yeni Mahalle Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/622063860",
+      "name": "Yeni Mahallesi Tufanpaşa Camii",
+      "lat": 37.3809101,
+      "lon": 36.0927249,
+      "tags": {
+        "name": "Yeni Mahallesi Tufanpaşa Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/510513773",
+      "name": "Yenice Haruniye Camii",
+      "lat": 37.269264,
+      "lon": 36.4611044,
+      "tags": {
+        "name": "Yenice Haruniye Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Düziçi",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/270443079",
+      "name": "Yeniköy Camii",
+      "lat": 37.1494829,
+      "lon": 36.1642688,
+      "tags": {
+        "name": "Yeniköy Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1111001369",
+      "name": "Yeşil Cami",
+      "lat": 37.0966071,
+      "lon": 36.2557284,
+      "tags": {
+        "name": "Yeşil Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/736827966",
+      "name": "Yeşilköy Camii",
+      "lat": 37.1292414,
+      "lon": 36.5259074,
+      "tags": {
+        "name": "Yeşilköy Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/326732981",
+      "name": "Yeşilyayla Mahallesi Camii",
+      "lat": 37.5543709,
+      "lon": 36.090634,
+      "tags": {
+        "name": "Yeşilyayla Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Sumbas",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/736887039",
+      "name": "Yıldırım Beyazıt Camii",
+      "lat": 37.278463,
+      "lon": 36.4625827,
+      "tags": {
+        "name": "Yıldırım Beyazıt Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Düziçi",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/301645263",
+      "name": "Yıldırımhan Camii",
+      "lat": 37.2326052,
+      "lon": 36.4473987,
+      "tags": {
+        "name": "Yıldırımhan Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/270229125",
+      "name": "Yıldız Camii",
+      "lat": 37.0594981,
+      "lon": 36.2750208,
+      "tags": {
+        "name": "Yıldız Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1302522369",
+      "name": "Yoğunoluk Mahallesi Camii",
+      "lat": 37.572078,
+      "lon": 36.2091778,
+      "tags": {
+        "name": "Yoğunoluk Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kadirli",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1211558618",
+      "name": "Yukarı Bozkuyu Camii",
+      "lat": 37.2724523,
+      "lon": 36.1213049,
+      "tags": {
+        "name": "Yukarı Bozkuyu Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/1155974243",
+      "name": "Yukarıkaradere Camii",
+      "lat": 37.2281711,
+      "lon": 36.6409528,
+      "tags": {
+        "name": "Yukarıkaradere Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Bahçe",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/394449413",
+      "name": "Yunus Emre Camii",
+      "lat": 37.0766668,
+      "lon": 36.2637069,
+      "tags": {
+        "name": "Yunus Emre Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/1139015188",
+      "name": "Zafer Camii",
+      "lat": 37.1777488,
+      "lon": 36.6351872,
+      "tags": {
+        "name": "Zafer Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Bahçe",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/246791441",
+      "name": "Zafer Camii",
+      "lat": 37.0738061,
+      "lon": 36.2489561,
+      "tags": {
+        "name": "Zafer Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/1572394430",
+      "name": "ZENCİRLİ CAMİİ",
+      "lat": 37.7355567,
+      "lon": 36.1545229,
+      "tags": {
+        "name": "ZENCİRLİ CAMİİ",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/272350511",
+      "name": "Zeynelkaşı Camii",
+      "lat": 37.1985178,
+      "lon": 36.5839562,
+      "tags": {
+        "name": "Zeynelkaşı Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Bahçe",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/270225602",
+      "name": "Ziyabey Camii",
+      "lat": 37.0552628,
+      "lon": 36.2397068,
+      "tags": {
+        "name": "Ziyabey Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/159348488",
+      "name": "Zorkun Camii",
+      "lat": 36.9701018,
+      "lon": 36.3561307,
+      "tags": {
+        "name": "Zorkun Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    },
+    {
+      "osm": "way/692320887",
+      "name": "Zorkun Yolu Camii",
+      "lat": 37.0615621,
+      "lon": 36.2604767,
+      "tags": {
+        "name": "Zorkun Yolu Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Osmaniye"
+      }
+    }
+  ]
+}

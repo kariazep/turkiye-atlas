@@ -1,0 +1,95 @@
+import type { ReactNode } from 'react';
+import { useJournal } from '../lib/journal/react';
+import { strings } from '../strings';
+import { BackButton } from './BackButton';
+import { BottomNav, type NavItem } from './BottomNav';
+import { ContourLines } from './ContourLines';
+import { SearchButton } from './SearchButton';
+import { SettingsButton } from './SettingsButton';
+
+// Ekran gövdesi: kâğıt zemin, güvenli alan boşlukları (uygulama kenardan kenara çalışır), alt gezinme ve
+// kaydetme hatası çubuğu. Alttaki boşluk, içeriğin alt gezinmenin arkasında kalmamasını sağlar.
+// nav null ise alt gezinmede hiçbir sekme etkin görünmez (ör. arama ekranı; arama bir sekme değildir).
+// wrap-break-word: satıra sığmayan tek bir uzun kelime (ad, adres, not) ekranı yana taşırmaz, bölünür (F1-09).
+export function Screen({ children, nav = 'provinces' }: { children: ReactNode; nav?: NavItem | null }) {
+  return (
+    <>
+      <main className="min-h-dvh bg-paper text-ink wrap-break-word pt-[env(safe-area-inset-top)] pb-[calc(var(--spacing-bottom-nav)+env(safe-area-inset-bottom))] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">
+        {children}
+      </main>
+      <SaveErrorBanner />
+      <BottomNav active={nav} />
+    </>
+  );
+}
+
+// Kaydetme başarısızsa alt gezinmenin hemen üstünde ince çubuk.
+function SaveErrorBanner() {
+  const { saveState, retrySave } = useJournal();
+  if (saveState !== 'error') {
+    return null;
+  }
+  return (
+    <div
+      role="alert"
+      className="fixed inset-x-0 bottom-[calc(var(--spacing-bottom-nav)+env(safe-area-inset-bottom))] z-30 flex items-center justify-between gap-inline bg-ink py-2 pr-[calc(var(--spacing-margin)+env(safe-area-inset-right))] pl-[calc(var(--spacing-margin)+env(safe-area-inset-left))] font-sans text-body text-paper"
+    >
+      <span>{strings.journal.saveFailed}</span>
+      <button type="button" onClick={retrySave} className="min-h-touch-min font-semibold underline">
+        {strings.journal.retrySave}
+      </button>
+    </div>
+  );
+}
+
+// Üst satır: solda geri düğmesi (üst düzey ekranlarda yok), sağda dişli (Ayarlar ve Kaynaklar'da yok) ve
+// arama düğmesi (arama ekranında yok). Sağdaki grup simgeyi 24'lük kenar boşluğuna hizalar (48'lik hedefin
+// 12'si + 12). Satır akışın içindedir; başlık her zaman bu satırın altında başlar, düğmelerle çakışmaz.
+// Durum çubuğu boşluğunu Screen'in üst dolgusu (env(safe-area-inset-top)) zaten bırakır.
+export function TopBar({
+  back = true,
+  search = true,
+  settings = true,
+}: {
+  back?: boolean;
+  search?: boolean;
+  settings?: boolean;
+}) {
+  return (
+    <div className="relative flex min-h-touch items-center justify-between pt-2">
+      {back ? <BackButton /> : <span aria-hidden="true" />}
+      {search || settings ? (
+        <div className="mr-3 flex items-center">
+          {settings ? <SettingsButton /> : null}
+          {search ? <SearchButton /> : null}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+// Üst bölüm: üst satır, sağ üstte eş yükselti süsü ve altındaki başlık içeriği.
+export function ScreenHeader({
+  children,
+  back = true,
+  search = true,
+  settings = true,
+}: {
+  children: ReactNode;
+  back?: boolean;
+  search?: boolean;
+  settings?: boolean;
+}) {
+  return (
+    <header className="relative overflow-hidden pb-5">
+      <ContourLines />
+      <TopBar back={back} search={search} settings={settings} />
+      <div className="relative flex flex-col gap-2.5 px-margin pt-1">{children}</div>
+    </header>
+  );
+}
+
+// Üst etiket satırı: "23 · DOĞU ANADOLU".
+export function LabelLine({ children }: { children: ReactNode }) {
+  return <p className="font-sans text-label font-semibold tracking-label text-ink-muted">{children}</p>;
+}

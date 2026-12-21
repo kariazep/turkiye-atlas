@@ -1,0 +1,358 @@
+{
+  "schemaVersion": 1,
+  "province": 66,
+  "updatedOn": "2026-12-21",
+  "places": [
+    {
+      "id": "66-yozgat-camligi-milli-parki",
+      "name": "Yozgat Çamlığı Millî Parkı",
+      "district": "Merkez",
+      "kind": "doga",
+      "lat": 39.804722,
+      "lon": 34.811389,
+      "why": "Şehir merkezinin hemen güneyinde, 1958'de ilan edilen ve Türkiye'nin ilk millî parkı olarak bilinen çamlık. Yaşı birkaç yüz yılı bulan Anadolu karaçamlarının arasında yürüyüş yolları, seyir terasları ve piknik alanları var.",
+      "sources": [
+        "Wikipedia (en)",
+        "Küre Ansiklopedi",
+        "Yeni Ankara",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "66-capanoglu-camii",
+      "name": "Çapanoğlu Camii (Büyük Cami)",
+      "district": "Merkez",
+      "kind": "cami",
+      "lat": 39.821806,
+      "lon": 34.805639,
+      "why": "Şehir merkezinde, Bozok'u yöneten Çapanoğlu Mustafa Bey'in 1779'da yaptırdığı kubbeli cami; kardeşi Süleyman Bey 1790'larda kuzeyine ikinci bir bölüm ekletti. Renkli mermer, akantus yaprakları ve kıvrımlı motiflerle Osmanlı barok süslemesinin Anadolu'daki örneklerinden.",
+      "sources": [
+        "TDV İslâm Ansiklopedisi",
+        "Wikipedia (en)",
+        "Wow Cappadocia",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "66-bascavuszade-camii",
+      "name": "Başçavuşzade Camii (Başçavuşoğlu Camii)",
+      "district": "Merkez",
+      "kind": "cami",
+      "lat": 39.8227501,
+      "lon": 34.8017921,
+      "why": "Şehir merkezinde, kitabesine göre 1800'de Çapanoğullarının başçavuşu Halil Ağa'nın yaptırdığı cami. İç duvarlarındaki barok ve rokoko etkili kalem işleri ile köprü, çeşme ve ev betimleyen manzara resimleriyle bilinir.",
+      "sources": [
+        "İstiklal",
+        "Hürriyet Daily News",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "66-yozgat-saat-kulesi",
+      "name": "Yozgat Saat Kulesi",
+      "district": "Merkez",
+      "kind": "diger",
+      "lat": 39.822139,
+      "lon": 34.808194,
+      "why": "Şehir merkezindeki meydanda, Osmanlı'nın son döneminden kalan kesme taş saat kulesi; Çapanoğlu Camii'ne birkaç dakika yürüme uzaklığında. Yapım yılı çoğu kaynakta 1908, birinde 1897 olarak geçer.",
+      "sources": [
+        "Wikipedia (en)",
+        "Wow Cappadocia",
+        "Posta",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "66-yozgat-muzesi",
+      "name": "Yozgat Müzesi (Nizamoğlu Konağı)",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 39.823333,
+      "lon": 34.805,
+      "why": "Şehir merkezinde, 1871 tarihli Nizamoğlu Konağı'nda 1985'te açılan müze. Heykel, sikke ve mühür gibi arkeoloji buluntuları ile yöreye ait giysi, halı, el yazması ve ev eşyası birlikte sergilenir.",
+      "sources": [
+        "Wikipedia (en)",
+        "Küre Ansiklopedi",
+        "goturkiye.com",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "66-tavium",
+      "name": "Tavium Antik Kenti (Büyüknefes)",
+      "district": "Merkez",
+      "kind": "tarihi-alan",
+      "lat": 39.8583931,
+      "lon": 34.5071472,
+      "why": "Şehrin yaklaşık 40 km batısında, Büyüknefes köyü çevresinde, MÖ 3. yüzyılda yerleşen Galat Trokmi boyunun başlıca kenti sayılan Tavium'un yeri. 1997'den beri yüzey araştırması yapıldı, kapsamlı kazı yok; görülecek kalıntı az. Gitmeden bakılmalı.",
+      "sources": [
+        "Wikipedia (en)",
+        "Küre Ansiklopedi",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "66-kerkenes",
+      "name": "Kerkenes Antik Kenti",
+      "district": "Sorgun",
+      "kind": "tarihi-alan",
+      "lat": 39.75,
+      "lon": 35.065556,
+      "why": "Sorgun'a yaklaşık 13 km, Şahmuratlı köyü üstündeki Kerkenes Dağı'nda, 7 km'lik taş surla çevrili yaklaşık 2,5 km²'lik Demir Çağı kenti; MÖ 6. yüzyıl ortasında yakılıp terk edildi. Antik Pteria olduğu önerilir, kesin değil. Kazılar sürüyor; ziyaret gitmeden bakılmalı.",
+      "sources": [
+        "Wikipedia (en)",
+        "Küre Ansiklopedi",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "66-karakiz-hitit-heykel-atolyesi",
+      "name": "Karakız Hitit Taş Ocağı ve Heykel Atölyesi",
+      "district": "Sorgun",
+      "kind": "tarihi-alan",
+      "lat": 39.8132254,
+      "lon": 35.3578341,
+      "why": "Sorgun'un yaklaşık 15 km doğusunda, Karakız beldesinde Hitit dönemine tarihlenen taş ocağı ve heykel atölyesi; yarım kalmış heykel blokları ve bir bazalt aslan heykeli var. Kalıntılar dağınık, defineciler zarar verdi. Gitmeden bakılmalı.",
+      "sources": [
+        "Hittite Monuments",
+        "Yeni Birlik Gazetesi",
+        "goturkiye.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "66-sarikaya-roma-hamami",
+      "name": "Sarıkaya Roma Hamamı (Basilica Therma, Kral Kızı Hamamı)",
+      "district": "Sarıkaya",
+      "kind": "tarihi-alan",
+      "lat": 39.4948656,
+      "lon": 35.3763111,
+      "why": "Sarıkaya'nın ortasında, MS 2. yüzyılda sıcak su kaynağı üzerine yapılan Roma hamamı; yaklaşık 23x13 m'lik büyük havuzu ve mermer cephe kalıntısı var. 2018'de UNESCO Dünya Mirası Geçici Listesi'ne girdi; çevre düzenlemesinden sonra ziyarete açıldı.",
+      "sources": [
+        "UNESCO Dünya Mirası Merkezi",
+        "Wikipedia (en)",
+        "Daily Sabah",
+        "Hürriyet Daily News",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "66-behramsah-kalesi",
+      "name": "Behramşah (Muşali) Kalesi ve Çelebi Türbeleri",
+      "district": "Akdağmadeni",
+      "kind": "kale",
+      "lat": 39.7425208,
+      "lon": 35.8377135,
+      "why": "Muşalikalesi köyünün kuzeyindeki yüksek tepede Selçuklu dönemine bağlanan kale; batı yamacında 15. yüzyıldan kalan, süslemesiz Ali Çelebi ve Mahmut Çelebi türbeleri var. Türbelerin örtüsü çökmüş. Gitmeden bakılmalı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Yozgatpedia (Bozok Üniversitesi)",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "66-cekereksu-hani",
+      "name": "Çekereksu Hanı",
+      "district": "Kadışehri",
+      "kind": "tarihi-alan",
+      "lat": 39.915554,
+      "lon": 35.648639,
+      "why": "Çekerek Irmağı kıyısında, Anadolu Selçuklu döneminden kalan moloz taş ve kireç harçlı kervansaray; beşik tonozlu büyük salonu seçilebiliyor. Büyük kısmı ayakta ama onarım görmedi, taşları aşınmış. Gitmeden bakılmalı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Yozgat Tarihi ve Kültürü (Kutlu, Yozgat Hanları, 2022)",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "66-sah-sultan-hatun-turbesi",
+      "name": "Şah Sultan Hatun Türbesi (Çandır Kümbeti)",
+      "district": "Çandır",
+      "kind": "turbe",
+      "lat": 39.2409264,
+      "lon": 35.5110241,
+      "why": "Çandır'da, eski mezar taşlarının arasındaki sekizgen türbe; içindeki kitabeye göre 1499-1500'de Dulkadiroğlu Şahruh Bey'in eşi Şah Sultan Hatun adına yapıldı. Açık ve koyu tonlu kesme taşları ve mermer kapı çerçevesiyle büyük ölçüde özgün durumda.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Yeni Birlik Gazetesi",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "66-tokmak-hasan-pasa-camii",
+      "name": "Tokmak Hasan Paşa Camii",
+      "district": "Şefaatli",
+      "kind": "cami",
+      "lat": 39.511809834,
+      "lon": 34.923709228,
+      "why": "Paşaköy'de, 1773'te Çerkez Mehmet Bey'in yaptırdığı ahşap direkli, ahşap tavanlı cami; tavan süslemeleri ve oymalarıyla bilinir. 2022 onarımında boya altından özgün duvar resimleri çıktı; yeniden ibadete açık.",
+      "sources": [
+        "Cumhuriyet",
+        "Hürriyet Daily News",
+        "Daily Sabah",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "66-tuzla-koprusu",
+      "name": "Tuzla Köprüsü (Sekili Köprüsü)",
+      "district": "Yerköy",
+      "kind": "kopru",
+      "lat": 39.71516,
+      "lon": 34.256723,
+      "why": "Sekili köyünde Delice Irmağı üzerinde, yaklaşık 60 m uzunluğunda, dört sivri kemerli kesme taş köprü; kitabesi yok, mimarisine göre 13. yüzyıl Selçuklu dönemine bağlanır. 2019'da onarıldı, yalnızca yayalara açık.",
+      "sources": [
+        "Gazete Vatan",
+        "Türkiye Today",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    }
+  ],
+  "foods": [
+    {
+      "id": "66-yozgat-arabasisi",
+      "name": "Yozgat Arabaşısı",
+      "category": "corba",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Tavuk, hindi ya da kaz etiyle hazırlanan salçalı, biberli sıcak çorba; yanında un ve suyla pişirilip tepsilerde soğutulan, dilimlenmiş katı hamur gelir. Hamur kaşıkla çorbaya batırılıp çiğnenmeden yutulur. Kış gecelerinde, misafirlikte yenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "CNN Türk",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "66-yozgat-desti-kebabi",
+      "name": "Yozgat Desti Kebabı",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kuzu eti soğan, domates, biber, sarımsak ve baharatla toprak bir destiye doldurulur; ağzı kapatılıp ateşte saatlerce ağır ağır pişirilir. Sofraya desti içinde gelir. Nevşehir'in testi kebabından ayrı tescilli bir üründür.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "TRT Haber",
+        "CNN Türk",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "66-yozgat-tandir-kebabi",
+      "name": "Yozgat Tandır Kebabı",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Bir yaşından küçük toklu kuzunun büyük parçaları yalnızca tuzlanıp bir gün dinlendirilir; ateş tuğlasından kuyu biçimli tandırda, ortadaki demire şişlerle asılarak meşe odunu közünde pişirilir. İnce dilimlenip lavaş ve soğanla verilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Yozgatpedia (Bozok Üniversitesi)",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "66-yozgat-parmak-coregi",
+      "name": "Yozgat Parmak Çöreği",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Ekşi maya da katılan mayalı hamur parmak kalınlığında şeritler halinde yan yana dizilir, uçları birleştirilir; üstüne yumurta sürülüp fırında kızarana dek pişirilir. Kahvaltıda, bayram sabahları ve misafire ikram edilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "CNN Türk",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "66-yozgat-canak-peyniri",
+      "name": "Yozgat Çanak Peyniri",
+      "category": "peynir",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "İnek, koyun ve keçi sütünden mayalanan peynirin pıhtısı süzülüp bastırılır, tuzlanarak pişmiş topraktan çanaklara sıkıca doldurulur. Çanaklar serin bir yerde kuma gömülerek olgunlaştırılır; tuzlu ve aroması yoğun bir peynir çıkar.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Wow Cappadocia",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "66-sorgun-yaglisi",
+      "name": "Sorgun Yağlısı",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Sorgun fırınlarının katmerli ekmeği: mayalı hamur bezelere ayrılır, bol katı yağla açılıp katlanarak kat kat yapılır, üstüne yumurta sarısı sürülüp odun ateşli fırında pişirilir. Kahvaltıda ve gün içinde çayla yenir; günlük tüketilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Wow Cappadocia",
+        "Posta"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "66-akdagmadeni-salebi",
+      "name": "Akdağmadeni Salebi",
+      "category": "icecek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Akdağmadeni'de tarlada yetiştirilen Dactylorhiza romana orkidesinin yumrularından elde edilen toz; yumrular haşlanıp gölgede kurutulur ve taş değirmende öğütülür. Sütle ve şekerle koyulaşana dek pişirilip tarçınla sıcak içilir. Gitmeden bakılmalı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Yeni Birlik Gazetesi"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "66-aydincik-bagributun-kavunu",
+      "name": "Yozgat Aydıncık Bağrıbütün Kavunu",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Aydıncık'ta yetişen, ince sarı ve dilimli kabuklu, turuncu etli, kokulu kavun; yörede yer muzu da denir, tadı muza benzetilir. Hasadı temmuz sonunda başlar ve ağustos boyunca sürer.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Bengütürk"
+      ],
+      "verifiedOn": "2026-12-21"
+    }
+  ],
+  "venues": []
+}

@@ -1,0 +1,183 @@
+import { RecordRow } from '../components/RecordRow';
+import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
+import { nearbyRecords, nearestRecord, type NearbyItem, type NearbyRecord } from '../data/atlas/nearby';
+import { provinces } from '../data/provinces';
+import { formatDistance } from '../lib/distance';
+import { COARSE_ACCURACY_M, RADIUS_OPTIONS, type LocationPosition } from '../lib/location/controller';
+import { useLocation, type LocationApi } from '../lib/location/react';
+import { Link } from '../lib/navigation';
+import { PROVINCES_ROUTE, sectionForType, type Route } from '../lib/route';
+import { formatClockTr } from '../lib/turkish';
+import { strings } from '../strings';
+
+const BODY_MUTED = 'font-sans text-body text-ink-muted';
+const PRIMARY_BUTTON =
+  'flex min-h-touch w-full items-center justify-center rounded-full bg-accent px-margin font-sans text-body font-semibold text-on-accent';
+const TEXT_BUTTON = 'inline-flex min-h-touch-min items-center font-sans text-body font-semibold text-accent';
+const TEXT_LINK = 'mt-2 inline-flex min-h-touch items-center font-sans text-body font-semibold text-accent';
+
+function provinceName(plate: number): string {
+  return provinces.find((province) => province.plate === plate)?.name ?? String(plate);
+}
+
+function recordRoute(entry: NearbyRecord): Route {
+  return { name: 'record', plate: entry.plate, type: entry.type, id: entry.record.id };
+}
+
+// "Yakınımda": konuma en yakın yer ve mekânlar, il sınırına bakılmadan. Üst düzey ekran; geri düğmesi yok.
+export function NearbyScreen() {
+  const location = useLocation();
+  const { position } = location;
+  const items = position ? nearbyRecords(position, location.radiusKm) : [];
+  return (
+    <Screen nav="nearby">
+      <ScreenHeader back={false}>
+        {position ? <LabelLine>{strings.nearby.countLabel(location.radiusKm, items.length)}</LabelLine> : null}
+        <h1 className="font-serif text-title font-semibold text-ink">{strings.nearby.title}</h1>
+      </ScreenHeader>
+      {position ? <NearbyList location={location} position={position} items={items} /> : <NoPosition location={location} />}
+    </Screen>
+  );
+}
+
+function NearbyList({ location, position, items }: { location: LocationApi; position: LocationPosition; items: NearbyItem[] }) {
+  return (
+    <>
+      <RadiusPicker location={location} />
+      <PositionLine location={location} position={position} />
+      {items.length === 0 ? (
+        <EmptyRadius position={position} />
+      ) : (
+        <ul aria-label={strings.nearby.listLabel} className="border-t border-divider">
+          {items.map(({ entry, distanceKm }) => (
+            <RecordRow
+              key={`${entry.type}:${entry.record.id}`}
+              to={recordRoute(entry)}
+              name={entry.record.name}
+              meta={strings.nearby.rowMeta(
+                formatDistance(distanceKm),
+                provinceName(entry.plate),
+                strings.sections[sectionForType(entry.type)],
+              )}
+              text={entry.record.why}
+              markable
+            />
+          ))}
+        </ul>
+      )}
+      <footer className="px-margin pt-4 pb-margin">
+        <p className="font-sans text-meta text-ink-muted">{strings.nearby.straightLine}</p>
+      </footer>
+    </>
+  );
+}
+
+// Yarıçap seçimi: etiket görünümünde dört düğme; seçim geçmişe giriş eklemez, yalnızca bellekte durur.
+function RadiusPicker({ location }: { location: LocationApi }) {
+  return (
+    <div role="group" aria-label={strings.nearby.radiusLabel} className="flex flex-wrap gap-2 px-margin pb-4">
+      {RADIUS_OPTIONS.map((radiusKm) => {
+        const selected = radiusKm === location.radiusKm;
+        return (
+          <button
+            key={radiusKm}
+            type="button"
+            aria-pressed={selected}
+            onClick={() => location.setRadius(radiusKm)}
+            className={`flex min-h-touch-min items-center rounded-full border px-3.5 font-sans text-body font-medium ${
+              selected ? 'border-accent bg-accent text-on-accent' : 'border-ink text-ink active:bg-paper-alt'
+            }`}
+          >
+            {strings.nearby.radiusOption(radiusKm)}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+// Konumun ne zaman alındığı, yenileme ve yaklaşık konum uyarısı.
+function PositionLine({ location, position }: { location: LocationApi; position: LocationPosition }) {
+  const time = formatClockTr(position.at);
+  let line;
+  if (location.status === 'locating') {
+    line = (
+      <p role="status" className={BODY_MUTED}>
+        {strings.nearby.refreshing}
+      </p>
+    );
+  } else if (location.status === 'ready') {
+    line = (
+      <p className={`flex flex-wrap items-center gap-x-inline ${BODY_MUTED}`}>
+        <span>{strings.nearby.lastFix(time)}</span>
+        <button type="button" onClick={location.refresh} className={TEXT_BUTTON}>
+          {strings.nearby.refresh}
+        </button>
+      </p>
+    );
+  } else {
+    line = (
+      <p className={`flex flex-wrap items-center gap-x-inline ${BODY_MUTED}`}>
+        <span>{strings.nearby.refreshFailed(time)}</span>
+        <button type="button" onClick={location.refresh} className={TEXT_BUTTON}>
+          {strings.nearby.retry}
+        </button>
+      </p>
+    );
+  }
+  return (
+    <div className="px-margin pb-4">
+      {line}
+      {position.accuracy > COARSE_ACCURACY_M ? <p className={BODY_MUTED}>{strings.nearby.coarse}</p> : null}
+    </div>
+  );
+}
+
+function EmptyRadius({ position }: { position: LocationPosition }) {
+  const nearest = nearestRecord(position);
+  return (
+    <section className="border-t border-divider px-margin pt-5">
+      <h2 className="font-serif text-item font-semibold text-ink">{strings.nearby.emptyTitle}</h2>
+      <p className={`mt-2 ${BODY_MUTED}`}>{strings.nearby.emptyBody}</p>
+      {nearest ? (
+        <Link to={recordRoute(nearest.entry)} className={TEXT_LINK}>
+          {strings.nearby.nearest(nearest.entry.record.name, formatDistance(nearest.distanceKm))}
+        </Link>
+      ) : null}
+    </section>
+  );
+}
+
+// Konum yokken: izin, konum servisi ya da hata durumu.
+function NoPosition({ location }: { location: LocationApi }) {
+  switch (location.status) {
+    case 'idle':
+    case 'ready':
+      // Açılış yoklaması sürerken yalnızca başlık: bir durum bir an görünüp kaybolmasın.
+      return null;
+    case 'locating':
+      return (
+        <p role="status" className={`px-margin pt-2 ${BODY_MUTED}`}>
+          {strings.nearby.locating}
+        </p>
+      );
+    case 'prompt':
+    case 'denied':
+    case 'off':
+    case 'error': {
+      const text = strings.nearby[location.status];
+      return (
+        <section className="px-margin pt-2">
+          <h2 className="font-serif text-item font-semibold text-ink">{text.title}</h2>
+          <p className={`mt-2 ${BODY_MUTED}`}>{text.body}</p>
+          <button type="button" onClick={location.request} className={`mt-5 ${PRIMARY_BUTTON}`}>
+            {text.action}
+          </button>
+          <Link to={PROVINCES_ROUTE} className={TEXT_LINK}>
+            {strings.nearby.goToProvinces}
+          </Link>
+        </section>
+      );
+    }
+  }
+}

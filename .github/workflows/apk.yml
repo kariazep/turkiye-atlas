@@ -1,0 +1,229 @@
+# Türkiye Atlası: APK'yı derler, imzalar ve GitHub sürümü olarak yayımlar.
+name: APK derle
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - '**.md'
+  workflow_dispatch:
+    inputs:
+      # Elle başlatmada isteğe bağlı sürüm adı (ör. ilk sürüm için 1.0.0). Boşsa 0.1.<çalışma no>.
+      version_name:
+        description: "Sürüm adı, ör. 1.0.0 (boş bırakılırsa 0.1.<çalışma no>)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+
+# Aynı dalda aynı anda tek çalışma: iki yayın birbirine karışmasın.
+concurrency:
+  group: apk-derle-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  apk:
+    name: APK derle ve yayımla
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Sürüm adı tek yerde tanımlanır; web derlemesi, APK, sürüm etiketi ve yayın adı bunu kullanır.
+    # Elle başlatmada version_name doluysa o (ilk adımda biçimi denetlenir), değilse 0.1.<çalışma no>.
+    # Sürüm kodu (versionCode) her durumda çalışma numarası + 1000'dir; ilk adımda bir kez hesaplanır
+    # (ATLAS_VERSION_CODE) ve her derleme bir öncekinden büyük kalır.
+    env:
+      ATLAS_VERSION: ${{ inputs.version_name && inputs.version_name || format('0.1.{0}', github.run_number) }}
+      # İmzalayan sertifikanın beklenen SHA-256 özeti. Bu değer gizli değildir; her APK'dan okunabilir.
+      ATLAS_CERT_SHA256: 32a5da5c2412cd9726849f7bc9eb1dcac1e1ff6c399da4fe351bf9cff75576ad
+    defaults:
+      run:
+        shell: bash
+    steps:
+      # Girilen sürüm adı yalnızca X.Y.Z biçiminde kabul edilir; değilse iş burada durur. Girdi betiğe doğrudan
+      # yazılmaz, ortam değişkeniyle okunur. İlk denemede aynı adla bir sürüm zaten varsa da durur (yeniden
+      # çalıştırma dışında yayımlanmış bir sürümün APK'sı sessizce değişmesin).
+      - name: Sürüm adını denetle
+        env:
+          INPUT_VERSION: ${{ inputs.version_name }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Bu depoda çalışma numarası 1'den başlar; daha önce dağıtılan APK'ların sürüm kodu ise 42'ye ulaşmıştı.
+          # Android daha küçük sürüm kodunu güncelleme saymadığı için 1000 eklenir.
+          ATLAS_VERSION_CODE=$(( GITHUB_RUN_NUMBER + 1000 ))
+          echo "ATLAS_VERSION_CODE=${ATLAS_VERSION_CODE}" >> "$GITHUB_ENV"
+          if [ -z "${INPUT_VERSION}" ]; then
+            echo "Sürüm adı girilmedi; sürüm ${ATLAS_VERSION}, sürüm kodu ${ATLAS_VERSION_CODE}."
+            exit 0
+          fi
+          if ! [[ "${INPUT_VERSION}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error title=Sürüm adı geçersiz::version_name yalnızca X.Y.Z biçiminde olabilir (ör. 1.0.0)."
+            exit 1
+          fi
+          if [ "${GITHUB_RUN_ATTEMPT}" = "1" ] && gh release view "v${INPUT_VERSION}" --repo "${GITHUB_REPOSITORY}" > /dev/null 2>&1; then
+            echo "::error title=Sürüm zaten var::v${INPUT_VERSION} daha önce yayımlanmış. Başka bir sürüm adı gir."
+            exit 1
+          fi
+          echo "Sürüm ${ATLAS_VERSION}, sürüm kodu ${ATLAS_VERSION_CODE}."
+
+      - name: Kodu al
+        uses: actions/checkout@v7
+
+      - name: Node.js 24 kur
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Bağımlılıkları kur
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Testler
+        run: npm test
+
+      - name: Web derlemesi
+        env:
+          VITE_APP_VERSION: ${{ env.ATLAS_VERSION }}
+        run: npm run build
+
+      - name: Android projesini eşitle
+        run: npx cap sync android
+
+      - name: Java 21 kur
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - name: İmza parolasını denetle
+        id: imza
+        env:
+          ATLAS_KEYSTORE_PASSWORD: ${{ secrets.ATLAS_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "${ATLAS_KEYSTORE_PASSWORD}" ]; then
+            echo "tanimli=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ "${#ATLAS_KEYSTORE_PASSWORD}" -lt 12 ]; then
+            echo "::error title=İmza parolası kısa::ATLAS_KEYSTORE_PASSWORD en az 12 karakter olmalı. GitHub'daki gizli değişkeni daha uzun bir parolayla yeniden yaz."
+            exit 1
+          fi
+          echo "tanimli=true" >> "$GITHUB_OUTPUT"
+
+      # Parola yoksa: yalnızca Android derlemesinin çalıştığını kanıtla, APK yayımlama.
+      - name: Hata ayıklama derlemesi (imzasız)
+        if: steps.imza.outputs.tanimli == 'false'
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+
+      - name: İmza yok bildirimi
+        if: steps.imza.outputs.tanimli == 'false'
+        run: |
+          echo "::notice title=APK yayımlanmadı::İmza parolası (ATLAS_KEYSTORE_PASSWORD) henüz tanımlı değil. Android derlemesi çalıştı ama APK yayımlanmadı."
+          {
+            echo "## APK yayımlanmadı"
+            echo ""
+            echo "İmza parolası (ATLAS_KEYSTORE_PASSWORD) henüz tanımlı değil."
+            echo "Android derlemesi başarıyla çalıştı; imzalı APK ve sürüm yayımı parola tanımlanınca başlar."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # Parola varsa: anahtar dosyası gizli değişkenden çözülür. Anahtar depoda durmaz ve burada asla üretilmez;
+      # yeni bir anahtarla imzalanan APK kurulu sürümün üzerine kurulmaz.
+      - name: İmza anahtarını gizli değişkenden çöz
+        if: steps.imza.outputs.tanimli == 'true'
+        env:
+          ATLAS_KEYSTORE_BASE64: ${{ secrets.ATLAS_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "${ATLAS_KEYSTORE_BASE64}" ]; then
+            echo "::error title=İmza anahtarı tanımlı değil::ATLAS_KEYSTORE_BASE64 gizli değişkeni boş. Depo sahibi bu değişkeni Settings → Secrets and variables → Actions altında tanımlamalı."
+            exit 1
+          fi
+          KEYSTORE="$RUNNER_TEMP/atlas.p12"
+          umask 077
+          if ! printf '%s' "${ATLAS_KEYSTORE_BASE64}" | base64 --decode > "$KEYSTORE"; then
+            echo "::error title=İmza anahtarı çözülemedi::ATLAS_KEYSTORE_BASE64 geçerli bir base64 metni değil."
+            exit 1
+          fi
+          chmod 600 "$KEYSTORE"
+          if [ ! -s "$KEYSTORE" ]; then
+            echo "::error title=İmza anahtarı boş::ATLAS_KEYSTORE_BASE64 çözüldü ama anahtar dosyası boş çıktı."
+            exit 1
+          fi
+          echo "İmza anahtarı hazır."
+
+      - name: İmzalı APK derle
+        if: steps.imza.outputs.tanimli == 'true'
+        working-directory: android
+        env:
+          ATLAS_KEYSTORE_PASSWORD: ${{ secrets.ATLAS_KEYSTORE_PASSWORD }}
+        run: |
+          export ATLAS_KEYSTORE_FILE="${RUNNER_TEMP}/atlas.p12"
+          ./gradlew assembleRelease --no-daemon \
+            -PatlasVersionCode="${ATLAS_VERSION_CODE}" \
+            -PatlasVersionName="${ATLAS_VERSION}"
+
+      - name: İmzayı doğrula
+        if: steps.imza.outputs.tanimli == 'true'
+        run: |
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          if [ ! -f "$APK" ]; then
+            echo "::error title=APK bulunamadı::İmzalı APK oluşmadı: $APK"
+            exit 1
+          fi
+          BUILD_TOOLS_DIR=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -n 1)
+          APKSIGNER="${BUILD_TOOLS_DIR}apksigner"
+          "$APKSIGNER" verify --print-certs "$APK" > "$RUNNER_TEMP/imza.txt"
+          SHA_LINE=$(grep "certificate SHA-256 digest" "$RUNNER_TEMP/imza.txt" | head -n 1 || true)
+          if [ -z "$SHA_LINE" ]; then
+            echo "::error title=İmza doğrulanamadı::apksigner çıktısında SHA-256 satırı yok."
+            exit 1
+          fi
+          # Sabit parmak izi denetimi: harf büyüklüğü, iki nokta ve boşluk farkı yok sayılır. Birden çok imzalayan
+          # satırı varsa hepsi beklenen değere eşit olmalıdır.
+          EXPECTED=$(printf '%s' "${ATLAS_CERT_SHA256}" | tr -d ': ' | tr '[:upper:]' '[:lower:]')
+          ACTUAL=$(grep "certificate SHA-256 digest" "$RUNNER_TEMP/imza.txt" | sed 's/.*SHA-256 digest: *//' | tr -d ': \r' | tr '[:upper:]' '[:lower:]' | sort -u)
+          if [ "$ACTUAL" != "$EXPECTED" ]; then
+            echo "::error title=İmza anahtarı farklı::İmza anahtarı beklenen anahtar değil; bu APK kurulu sürümün üzerine kurulmaz. Sürüm yayımlanmadı."
+            exit 1
+          fi
+          {
+            echo "## İmza doğrulandı"
+            echo ""
+            echo "\`${SHA_LINE}\`"
+            echo ""
+            echo "Bu parmak izi her sürümde aynı kalmalı; değişirse güncelleme eskisinin üzerine kurulmaz."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Sürümü yayımla
+        if: steps.imza.outputs.tanimli == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="${ATLAS_VERSION}"
+          OUT="$RUNNER_TEMP/turkiye-atlasi-${VERSION}.apk"
+          cp android/app/build/outputs/apk/release/app-release.apk "$OUT"
+          # Aynı çalışma yeniden çalıştırılırsa sürüm zaten vardır: APK'yı onun üzerine yükle.
+          if gh release view "v${VERSION}" > /dev/null 2>&1; then
+            gh release upload "v${VERSION}" "$OUT" --clobber
+          else
+            gh release create "v${VERSION}" "$OUT" \
+              --target "$(git rev-parse HEAD)" \
+              --title "Türkiye Atlası ${VERSION}" \
+              --notes "Türkiye Atlası ${VERSION}. APK'yı telefona indirip kur; önceki sürümün üzerine kurulur."
+          fi
+          {
+            echo ""
+            echo "## Yayımlandı"
+            echo ""
+            echo "Sürüm v${VERSION}: turkiye-atlasi-${VERSION}.apk"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # Başarı ya da hata fark etmez: çözülmüş anahtar dosyası çalışma sonunda silinir.
+      - name: İmza anahtarını sil
+        if: always()
+        run: rm -f "$RUNNER_TEMP/atlas.p12"

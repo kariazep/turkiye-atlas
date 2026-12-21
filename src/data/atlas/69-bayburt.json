@@ -1,0 +1,365 @@
+{
+  "schemaVersion": 1,
+  "province": 69,
+  "updatedOn": "2026-12-14",
+  "places": [
+    {
+      "id": "69-bayburt-kalesi",
+      "name": "Bayburt Kalesi",
+      "district": "Merkez",
+      "kind": "kale",
+      "lat": 40.26345,
+      "lon": 40.22979,
+      "why": "Şehrin kuzeyinde Çoruh'a bakan sarp kayalıktaki kale, Karadeniz'i İran'a bağlayan eski ticaret yolunu denetler. Çift sıra surları 2 km'yi aşar; 1828'de Rus ordusunca büyük ölçüde yıkıldı, 1980'lerden beri parça parça onarılıyor.",
+      "sources": [
+        "Bayburt İl Kültür ve Turizm Müdürlüğü",
+        "Wikipedia (en)",
+        "memurlar.net",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "69-baksi-muzesi",
+      "name": "Baksı Müzesi",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 40.38571,
+      "lon": 40.56627,
+      "why": "Şehre yaklaşık 45 km uzaklıktaki Bayraktar (eski adı Baksı) köyünde, Çoruh Vadisi'ne bakan tepede 2010'da açılan müze çağdaş sanatı, halk resmini ve yöresel el sanatlarını bir araya getirir; 2014'te Avrupa Konseyi Müze Ödülü'nü aldı.",
+      "sources": [
+        "Bayburt İl Kültür ve Turizm Müdürlüğü",
+        "memurlar.net",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "69-aydintepe-yeralti-sehri",
+      "name": "Aydıntepe Yeraltı Şehri",
+      "district": "Aydıntepe",
+      "kind": "tarihi-alan",
+      "lat": 40.38857,
+      "lon": 40.15069,
+      "why": "İlçe merkezinin altında tüf kayaya oyulmuş, beşik tonozlu dar galerilerle birbirine bağlanan odalardan oluşan yeraltı yerleşimi. Kimin yaptığı kesin değil; kazılar sürüyor. İçerisi yıl boyu serin kalır.",
+      "sources": [
+        "Bayburt İl Kültür ve Turizm Müdürlüğü",
+        "memurlar.net",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "69-dede-korkut-kumbeti",
+      "name": "Dede Korkut Kümbeti",
+      "district": "Merkez",
+      "kind": "turbe",
+      "lat": 40.19752,
+      "lon": 40.56976,
+      "why": "Masat (Yıldırım) köyündeki yuvarlak planlı taş kümbet halk arasında Dede Korkut'a mal edilir, Korkut Ata ya da Ali Baba Kümbeti diye de anılır. 1994'te onarıldı; her yıl temmuzun üçüncü haftasında burada uluslararası bir şölen yapılır.",
+      "sources": [
+        "Bayburt İl Kültür ve Turizm Müdürlüğü",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "69-bayburt-ulu-camii",
+      "name": "Bayburt Ulu Camii",
+      "district": "Merkez",
+      "kind": "cami",
+      "lat": 40.26101,
+      "lon": 40.22521,
+      "why": "Şehir merkezindeki 13. yüzyıl Selçuklu camisi dikine nefli plandadır. 1970'te özgün planına göre yeniden yapıldı; turkuaz ve siyah çini mozaikli minaresi, mihrap önü kubbesi ve iki taş çerçeveli kapısı eski hâlini korur.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "69-korgan-koprusu",
+      "name": "Korgan Köprüsü",
+      "district": "Merkez",
+      "kind": "kopru",
+      "lat": 40.33633,
+      "lon": 40.00078,
+      "why": "Bayburt-Gümüşhane arasındaki eski İpek Yolu güzergâhında, Akşar yakınındaki kesme taş köprü iki sivri kemerlidir; Selçuklu köprü üslubunun bölgedeki örneklerindendir. Şehre yaklaşık 25 km uzaklıktadır.",
+      "sources": [
+        "Bayburt İl Kültür ve Turizm Müdürlüğü",
+        "memurlar.net",
+        "Wikidata",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "69-cimagil-magarasi",
+      "name": "Çimağıl Mağarası",
+      "district": "Merkez",
+      "kind": "magara",
+      "lat": 40.14297,
+      "lon": 40.59528,
+      "why": "Şehre yaklaşık 35 km uzaklıktaki mağarada sarkıt ve dikitler, küçük havuzlar, mağara incileri, org borusunu andıran duvar desenleri ve renkli traverten basamaklar görülür. Yolu açık mı, gitmeden bakılmalı.",
+      "sources": [
+        "Bayburt İl Kültür ve Turizm Müdürlüğü",
+        "memurlar.net",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "69-helva-koyu-buz-magarasi",
+      "name": "Helva Köyü Buz Mağarası",
+      "district": "Merkez",
+      "kind": "magara",
+      "lat": 40.14917,
+      "lon": 40.50389,
+      "why": "Şehre yaklaşık 33 km uzaklıktaki Helva köyünde, içinde buzdan sarkıt ve dikitlerin değişik biçimler aldığı küçük bir buz mağarası. Yolu açık mı, gitmeden bakılmalı.",
+      "sources": [
+        "Bayburt İl Kültür ve Turizm Müdürlüğü",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "69-kenan-yavuz-etnografya-muzesi",
+      "name": "Kenan Yavuz Etnografya Müzesi",
+      "district": "Demirözü",
+      "kind": "muze",
+      "lat": 40.0308,
+      "lon": 39.85544,
+      "why": "Demirözü'ne bağlı Beşpınar köyündeki açık ve kapalı alanlı müzede geleneksel köy evleri, değirmenler, bir konak, köy kahvesi ve yöresel mutfak atölyesi bulunur. 2021'de Avrupa Müze Forumu'nun Silletto ödülünü aldı.",
+      "sources": [
+        "Bayburt İl Kültür ve Turizm Müdürlüğü",
+        "goturkiye.com",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "69-sehit-osman-turbeleri",
+      "name": "Şehit Osman Türbeleri",
+      "district": "Merkez",
+      "kind": "turbe",
+      "lat": 40.26102,
+      "lon": 40.21985,
+      "why": "Şehre bakan Şehit Osman Tepesi'ndeki, kesme taştan konik çatılı iki türbe 13. yüzyıl Saltuklu dönemine bağlanır. Büyüğünün Mengüç Gazi'nin kardeşi Osman'a, küçüğünün kız kardeşlerine ait olduğu kabul edilir. Gitmeden bakılmalı.",
+      "sources": [
+        "Bayburt İl Kültür ve Turizm Müdürlüğü",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "69-kop-dagi-milli-parki",
+      "name": "Kop Dağı Müdafaası Tarihî Millî Parkı",
+      "district": "Merkez",
+      "kind": "tarihi-alan",
+      "lat": 40.02978,
+      "lon": 40.4526,
+      "why": "1916'da Osmanlı ordusunun Rus ilerleyişine karşı aylarca direndiği Kop Dağı'nı koruyan park 2016'da kuruldu; alanının yarıdan fazlası Bayburt'ta. Bayburt-Erzurum yolundaki 1963 yapımı Kop Şehitliği anıtı da buradadır.",
+      "sources": [
+        "Wikipedia (en)",
+        "Bayburt İl Kültür ve Turizm Müdürlüğü",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "foods": [
+    {
+      "id": "69-bayburt-lor-dolmasi",
+      "name": "Bayburt Lor Dolması",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Taze lor, yumurta, kaymak, haşlanmış bulgur ve taze soğan karışımının pazı ya da evelik yaprağına sarılıp fırında pişirilmesiyle yapılan, üstüne eritilmiş tereyağı dökülerek sıcak sunulan kış yemeği.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Bayburt İl Kültür ve Turizm Müdürlüğü",
+        "Küre Ansiklopedi",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "69-bayburt-kavut-corbasi",
+      "name": "Bayburt Kavut Çorbası",
+      "category": "corba",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kavrulup ince öğütülmüş buğday unu olan kavutun tereyağında kavrulması, ardından kavurma eti, su ve tuzla kısa süre kaynatılmasıyla yapılan sıcak çorba.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Bayburt İl Kültür ve Turizm Müdürlüğü",
+        "wowcappadocia.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "69-bayburt-tatli-corba",
+      "name": "Bayburt Tatlı Çorba",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kuşburnu suyuna haşlanmış buğday, un bulamacı, kuru kayısı, incir, erik, kuru üzüm ve şeker katılarak koyulaştırılan, soğuk ve üstüne fındık ya da ceviz serpilerek yenen tatlı; bayram ve düğünlerde bolca yapılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Bayburt İl Kültür ve Turizm Müdürlüğü",
+        "Küre Ansiklopedi",
+        "Sabah",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "69-bayburt-ketesi",
+      "name": "Bayburt Ketesi",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Mayalı, sütlü ve tereyağlı hamurun açılıp yalnızca tereyağında kavrulmuş unla doldurulduğu, rulo yapılıp kıvrılarak bastırıldıktan sonra yumurta sarısı sürülüp fırında kızartılan çörek.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Bayburt İl Kültür ve Turizm Müdürlüğü",
+        "Küre Ansiklopedi",
+        "Sabah",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "69-bayburt-sut-boregi",
+      "name": "Bayburt Süt Böreği",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "İnce açılan yufka katları arasına kavrulmuş fındık serpilip tereyağıyla fırınlanan, çıkınca üzerine sütlü şerbet dökülen tatlı börek.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Bayburt İl Kültür ve Turizm Müdürlüğü",
+        "Küre Ansiklopedi",
+        "Sabah",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "69-bayburt-yalanci-dolma",
+      "name": "Bayburt Yalancı Dolma",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Haşlanmış kış lahanası yaprağına unla karıştırılmış bulgur pilavı sarılıp tencerenin dibine dizilen kurutulmuş kemikli et ve salçalı soğan sosunun üstünde ağır ateşte pişirilir; kızgın tereyağıyla sunulur.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Bayburt İl Kültür ve Turizm Müdürlüğü",
+        "Küre Ansiklopedi",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "69-bayburt-eksi-lahana",
+      "name": "Bayburt Ekşi Lahana",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Haşlanan kurutulmuş ya da kavurma etine bulgur ve doğranmış lahana turşusu katılıp ayrıca kavrulan soğan, salça ve yağla pişirilen sıcak kış yemeği; yanında yoğurtla da yenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Bayburt İl Kültür ve Turizm Müdürlüğü",
+        "Küre Ansiklopedi",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "69-bayburt-kara-pancar-yemegi",
+      "name": "Bayburt Kara Pancar Yemeği",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Yörede kara pancar diye anılan kurutulmuş evelik otunun haşlanıp doğranarak soğan, salça, yeşil mercimek, bulgur ve isteğe göre kemikli etle pişirildiği sıcak yemek.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Bayburt İl Kültür ve Turizm Müdürlüğü",
+        "Küre Ansiklopedi",
+        "Sabah"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "69-aydintepe-seker-fasulyesi",
+      "name": "Aydıntepe Şeker Fasulyesi",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Aydıntepe köylerinde yetiştirilip hasattan sonra kurutularak satılan, yörede gundul da denen yuvarlak kuru fasulye. Kabuğunu atmadan çabuk piştiği söylenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Bayburt İl Kültür ve Turizm Müdürlüğü",
+        "Posta"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "69-bayburt-tarhunu",
+      "name": "Bayburt Tarhunu",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Bayburt'ta, Çoruh vadilerinin yüksek rakımlı topraklarında yetiştirilen çok yıllık aromatik ot (Artemisia dracunculus). Coğrafi işaret başvurusunu Bayburt Üniversitesi yaptı, 2025'te tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "69-bayburt-bali",
+      "name": "Bayburt Balı",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kaçkar, Soğanlı ve Kop dağlarına yakın, 1.500-2.500 metre yükseklikteki kırsal alanlarda üretilen katkısız bal; ilden götürülen hediyelikler arasında sayılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Bayburt İl Kültür ve Turizm Müdürlüğü",
+        "CNN Türk"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "69-bayburt-tel-helvasi",
+      "name": "Tel Helvası",
+      "category": "tatli",
+      "registered": false,
+      "registrationType": null,
+      "description": "Kıvamına gelen şeker ağdasının yoğrulup halka yapıldıktan sonra birkaç kişi tarafından tereyağında kavrulmuş un üzerinde defalarca çekilerek ince tellere ayrıldığı helva.",
+      "sources": [
+        "Bayburt İl Kültür ve Turizm Müdürlüğü",
+        "goturkiye.com",
+        "Sabah"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "venues": []
+}

@@ -1,0 +1,418 @@
+{
+  "schemaVersion": 1,
+  "province": 5,
+  "updatedOn": "2026-12-14",
+  "places": [
+    {
+      "id": "5-harsena-kalesi",
+      "name": "Harşena Kalesi (Amasya Kalesi)",
+      "district": "Merkez",
+      "kind": "kale",
+      "lat": 40.65521,
+      "lon": 35.82745,
+      "why": "Şehrin kuzeyindeki Harşena Dağı'nın tepesinde, Yeşilırmak'tan yaklaşık 300 metre yüksekte duran kale Pontus dönemine dayandırılır; Türk döneminde onarılıp kullanıldı. Kayaya oyulmuş merdivenli tüneli ve su sarnıçlarıyla bilinir, şehre tepeden bakar.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "CNN Türk",
+        "OpenStreetMap",
+        "Wikidata",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "5-kral-kaya-mezarlari",
+      "name": "Kral Kaya Mezarları ve Kızlar Sarayı",
+      "district": "Merkez",
+      "kind": "tarihi-alan",
+      "lat": 40.6536,
+      "lon": 35.83042,
+      "why": "Harşena Dağı'nın eteğindeki kayalara oyulmuş anıt mezarlar, Amasya'yı başkent yapan Pontus krallarına aittir; beş kral mezarı Kızlar Sarayı denen terasta toplanır. Alan, Harşena Dağı ile birlikte 2015'te UNESCO Dünya Mirası Geçici Listesi'ne alındı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Wikipedia (en)",
+        "CNN Türk",
+        "Kültür Envanteri",
+        "Wikidata",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "5-hazeranlar-konagi",
+      "name": "Hazeranlar Konağı",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 40.65229,
+      "lon": 35.82979,
+      "why": "Yeşilırmak kıyısındaki yalıboyu evlerinin en bilineni; 19. yüzyıl ortasında yapılan, harem ve selamlık bölümlü konak 1984'ten beri etnografya müzesi. Bakanlığın müze sayfasına göre Kasım 2024'ten beri onarım ve teşhir çalışması için kapalı. Gitmeden açılıp açılmadığına bakılmalı.",
+      "sources": [
+        "Kültür ve Turizm Bakanlığı (Türkiye Müzeleri)",
+        "Küre Ansiklopedi",
+        "CNN Türk",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "5-sultan-ii-bayezid-kulliyesi",
+      "name": "Sultan II. Bayezid Külliyesi",
+      "district": "Merkez",
+      "kind": "cami",
+      "lat": 40.65029,
+      "lon": 35.82704,
+      "why": "Şehzade Ahmet'in babası II. Bayezid adına yaptırdığı, 1486'da tamamlanan külliyede cami, medrese, imaret ve şadırvan bir aradadır; medrese uzun süredir il halk kütüphanesi olarak kullanılır. Yeşilırmak kıyısındaki geniş avlu yaşlı ağaçlarla gölgelidir.",
+      "sources": [
+        "Amasya İl Kültür ve Turizm Müdürlüğü",
+        "Küre Ansiklopedi",
+        "CNN Türk",
+        "OpenStreetMap",
+        "Wikidata",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "5-ferhat-su-kanali",
+      "name": "Ferhat Su Kanalı ve Aşıklar Müzesi",
+      "district": "Merkez",
+      "kind": "tarihi-alan",
+      "lat": 40.63274,
+      "lon": 35.81401,
+      "why": "Şehrin güneyinde kayaya oyulmuş antik kanal Hellenistik ya da Roma döneminde kente su taşımak için açıldı; halk onu Ferhat ile Şirin söylencesine bağlar. Yol boyunca yaklaşık 2 km'si görülür; yanında belediyenin 2013'te açtığı Aşıklar Müzesi bulunur.",
+      "sources": [
+        "CNN Türk",
+        "Küre Ansiklopedi",
+        "memurlar.net",
+        "Amasya İl Kültür ve Turizm Müdürlüğü",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "5-sehzadeler-muzesi",
+      "name": "Şehzadeler Müzesi",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 40.65236,
+      "lon": 35.83032,
+      "why": "Alçak Köprü'nün başında, Yeşilırmak kıyısındaki eski bir Amasya evinin aslına uygun yeniden yapımı. Amasya'da sancakbeyliği yapmış Osmanlı şehzadelerinin 12 balmumu heykeli sergilenir; üst kattaki yedisi sonradan tahta çıkanlardır.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Amasya İl Kültür ve Turizm Müdürlüğü",
+        "CNN Türk",
+        "Wikidata",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "5-amasya-muzesi",
+      "name": "Amasya Müzesi (Arkeoloji ve Mumyalar)",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 40.64949,
+      "lon": 35.82475,
+      "why": "1980'den beri bugünkü binasında olan müzede Kalkolitik çağdan Osmanlı'ya uzanan eserler sergilenir; Fırtına Tanrısı Teşup heykelciği öne çıkar. Bahçedeki Sultan Mesud Türbesi'nde İlhanlı dönemine ait mumyalar görülür.",
+      "sources": [
+        "Amasya İl Kültür ve Turizm Müdürlüğü",
+        "Küre Ansiklopedi",
+        "CNN Türk",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "5-sabuncuoglu-tip-muzesi",
+      "name": "Sabuncuoğlu Şerefeddin Tıp ve Cerrahi Tarihi Müzesi (Darüşşifa)",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 40.65384,
+      "lon": 35.83567,
+      "why": "Çoğu kaynağın 14. yüzyıl başında İlhanlı döneminde yapıldığını yazdığı darüşşifa, ruh ve beden hastalarının müzik ve su sesiyle de tedavi edildiği bir hastaneydi. 2011'den beri Sabuncuoğlu'nun cerrahi kitabından canlandırmalarla tıp tarihi müzesi.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "CNN Türk",
+        "OpenStreetMap",
+        "Wikidata",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "5-sarayduzu-kisla-muzesi",
+      "name": "Saraydüzü Kışla Binası Milli Mücadele Müzesi",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 40.65899,
+      "lon": 35.83604,
+      "why": "Mustafa Kemal'in Haziran 1919'da kaldığı ve Amasya Genelgesi'nin hazırlandığı kışla heyelan sonrası yıkıldı; 2007'de Yeşilırmak kıyısında aslına uygun yeniden yapıldı. İçeride 12 Haziran 1919 karşılaması balmumu heykellerle canlandırılır; giriş ücretsizdir.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Amasya İl Kültür ve Turizm Müdürlüğü",
+        "CNN Türk",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "5-aynali-magara",
+      "name": "Aynalı Mağara",
+      "district": "Merkez",
+      "kind": "tarihi-alan",
+      "lat": 40.67248,
+      "lon": 35.84923,
+      "why": "Şehrin kuzeyinde, Ziyaret yolu üzerinde yol seviyesinde duran Pontus dönemi kaya mezarı; cilalanmış cephesi güneşte parladığı için bu adı aldı. Bizans döneminde kiliseye çevrildi, tavanında on iki havari resmi bulunur. Önü çitle kapatılmış olabilir; gitmeden bakılmalı.",
+      "sources": [
+        "CNN Türk",
+        "showcaves.com",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "5-borabay-golu",
+      "name": "Borabay (Boraboy) Gölü",
+      "district": "Taşova",
+      "kind": "gol",
+      "lat": 40.80378,
+      "lon": 36.15421,
+      "why": "Taşova'da yaklaşık 1.050 metre yükseltide, bir heyelanın dereyi kapatmasıyla oluşmuş orman içi göl; tabiat parkı olarak korunur. Çevresinde yürüyüş yolu vardır, sonbaharda ağaçların renk değiştirmesiyle fotoğrafçıların uğrak yeri olur.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Wikipedia (en)",
+        "NTV",
+        "CNN Türk",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "5-kara-mustafa-pasa-camii",
+      "name": "Merzifonlu Kara Mustafa Paşa Camii",
+      "district": "Merzifon",
+      "kind": "cami",
+      "lat": 40.87252,
+      "lon": 35.46406,
+      "why": "Merzifon'un merkezindeki cami 1666'da sadrazam Merzifonlu Kara Mustafa Paşa tarafından yaptırıldı. Avlusundaki ahşap şadırvanın tavanında İstanbul, Amasya ve Viyana kuşatmasını gösteren 19. yüzyıl resimleri, yanında caminin yaşıtı sayılan iki çınar vardır.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "NTV",
+        "CNN Türk",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "5-yedikir-baraj-golu",
+      "name": "Yedikır Baraj Gölü (Yedikuğular Kuş Cenneti)",
+      "district": "Suluova",
+      "kind": "doga",
+      "lat": 40.78931,
+      "lon": 35.56195,
+      "why": "Suluova ile Merzifon arasındaki baraj gölü ve çevresi 1989'dan beri koruma altında ve önemli kuş alanları arasında sayılır. Kışın kuzeyden gelen ötücü kuğular ve başka göçmen kuşlar gözlenir; kıyısında piknik alanı bulunur.",
+      "sources": [
+        "Amasya İl Kültür ve Turizm Müdürlüğü",
+        "CNN Türk",
+        "NTV",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "5-hamamozu-kaplicalari",
+      "name": "Hamamözü Kaplıcaları (Arkut Bey Ilıcası)",
+      "district": "Hamamözü",
+      "kind": "kaplica",
+      "lat": 40.78204,
+      "lon": 35.02292,
+      "why": "Amasya'ya yaklaşık 90 km uzaklıktaki ilçeye adını veren kaplıcanın suyu yaklaşık 42 derecedir; Evliya Çelebi'nin Seyahatname'sinde anılır. Halk hamamı ve termal otel bir aradadır; ilçe merkezinde güreşçi Hamit Kaplan'ın müzesi de var.",
+      "sources": [
+        "Amasya İl Kültür ve Turizm Müdürlüğü",
+        "Küre Ansiklopedi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "foods": [
+    {
+      "id": "5-amasya-misket-elmasi",
+      "name": "Amasya Misket Elması",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Orta boy, güneş gören yanı koyu kırmızı, öbür yanı yeşil lekeli, gevrek ve sulu elma; eylül ortasından ekim sonuna dek toplanır. Kabuğundaki mumsu tabaka sayesinde serin depoda mayısa kadar saklanabilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "NTV"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "5-amasya-cicek-bamyasi",
+      "name": "Amasya Çiçek Bamyası",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Her sabah çiçeğiyle birlikte toplanan küçük, açık yeşil bamya; ipe dizilip gölgede kurutulunca altın sarısına döner. Kurusu yıl boyu çorba ve etli yemeklerde kullanılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Orta Karadeniz Kalkınma Ajansı kataloğu",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "5-amasya-kirazi",
+      "name": "Amasya Kirazı",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "0900 Ziraat çeşidinden, iri, yuvarlak ve geniş kalp biçimli kiraz; kabuğu kırmızı, eti ve suyu pembedir. Haziran ile ağustos arasında toplanır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "5-suluova-sogani",
+      "name": "Suluova Soğanı",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Yalnızca Suluova'da yetiştirilen, kahverengi kabuklu ve beyaz etli kuru soğan; kuru madde oranı yüksektir, 6-7 ay saklanabilir. Haziran ile eylül arasında sökülüp güneşte kurutulur.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "5-merzifon-keskegi",
+      "name": "Merzifon Keşkeği",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Dana eti, nohut ve aşurelik buğday toprak kapta odun ateşinde yaklaşık 12 saat pişirilir, sonra tahta kaşıkla dövülerek koyulaştırılır; üzerine tereyağında kavrulmuş salça gezdirilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Orta Karadeniz Kalkınma Ajansı kataloğu",
+        "tourturka.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "5-amasya-toyga-corbasi",
+      "name": "Amasya Toyga Çorbası",
+      "category": "corba",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Süzme yoğurt, un ve yumurta sarısının dövme buğday ve haşlanmış nohutla pişirildiği yoğurtlu çorba; üzerine tereyağında yakılmış kuru nane dökülür.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Amasya İl Kültür ve Turizm Müdürlüğü",
+        "CNN Türk",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "5-amasya-baklali-dolmasi",
+      "name": "Amasya Baklalı Dolması",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kuru bakla ve dövme buğday soğan ve yeşilliklerle karıştırılıp asma yaprağına köşeli bohça biçiminde sarılır, kemikli kaburga üzerinde pişirilip yoğurtla sunulur. Bayram ve düğün sofralarının yemeğidir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Türkgün",
+        "Yeni Birlik Gazetesi",
+        "CNN Türk",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "5-amasya-patlican-pehli",
+      "name": "Amasya Patlıcan Pehli",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Sütlü tuzlu suda bekletilip kızartılan uzun patlıcan dilimleri, haşlanmış kuzu eti, domates ve biberle tepside fırınlanır; pişerken karıştırılmaz.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "CNN Türk"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "5-amasya-yaglisi",
+      "name": "Amasya Yağlısı",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Hamur ceviz, dövülmüş haşhaş ve yağdan yapılan içle sarılıp gül biçiminde kıvrılır, yaklaşık 40 cm açılıp sacda pişirilir. Düğün, bayram ve cenaze sofralarında yapılan katlı bir hamur işidir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "CNN Türk",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "5-amasya-coregi",
+      "name": "Amasya Çöreği",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Nohut mayasıyla kabartılan, tereyağlı ve cevizli hamurdan yapılan avuç içi büyüklüğünde çörek; üzeri yumurta sarılı bir karışımla sürülerek fırınlanır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "CNN Türk"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "5-amasya-unutma-beni-tatlisi",
+      "name": "Amasya Unutma Beni Tatlısı",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kızartılan köy ekmeğinin üzüm pekmezli şerbete batırılıp cevizle sunulduğu, daha çok köylerde yapılan tatlı; tescil başvurusunu valilik ve Ziyaret Belediyesi yürüttü.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "CNN Türk"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "5-amasya-cevizli-balli-baklavasi",
+      "name": "Amasya Cevizli Ballı Baklavası",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Şerbetinde şeker yerine bal kullanılan cevizli baklava; şehzadeler döneminin saray mutfağına dayandığı anlatılır, unutulmaya yüz tutmuşken tescille yeniden yapılmaya başlandı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Milliyet"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "venues": []
+}

@@ -1,0 +1,73 @@
+import { useEffect } from 'react';
+import { provinces } from './data/provinces';
+import { registerBackButton } from './lib/backButton';
+import { JournalProvider } from './lib/journal/react';
+import { LocationProvider } from './lib/location/react';
+import { NavigationProvider, useNavigation } from './lib/navigation';
+import { SearchProvider } from './lib/searchState';
+import { JournalScreen } from './screens/JournalScreen';
+import { MapScreen } from './screens/MapScreen';
+import { NearbyScreen } from './screens/NearbyScreen';
+import { ProvinceScreen } from './screens/ProvinceScreen';
+import { ProvincesScreen } from './screens/ProvincesScreen';
+import { RecordScreen } from './screens/RecordScreen';
+import { SearchScreen } from './screens/SearchScreen';
+import { SettingsScreen } from './screens/SettingsScreen';
+import { SourcesScreen } from './screens/SourcesScreen';
+
+// Uygulama kabuğu: defter, konum, arama durumu ve gezinme sağlayıcıları, durum çubuğu örtüsü ve geçerli ekran.
+export function App() {
+  // Android geri tuşu; etkiler sunucu tarafı çizimde çalışmaz, StrictMode'un çift çağrısını temizlik karşılar.
+  useEffect(() => registerBackButton(), []);
+  return (
+    <JournalProvider>
+      <LocationProvider>
+        <SearchProvider>
+          <NavigationProvider>
+            <StatusBarScrim />
+            <CurrentScreen />
+          </NavigationProvider>
+        </SearchProvider>
+      </LocationProvider>
+    </JournalProvider>
+  );
+}
+
+// Uygulama kenardan kenara çalışır; kaydırılan içerik Android durum çubuğu simgelerinin altında görünmesin.
+function StatusBarScrim() {
+  return <div aria-hidden="true" className="fixed inset-x-0 top-0 z-20 h-[env(safe-area-inset-top)] bg-paper" />;
+}
+
+function CurrentScreen() {
+  const { route } = useNavigation();
+  if (route.name === 'nearby') {
+    return <NearbyScreen />;
+  }
+  if (route.name === 'provinces') {
+    return <ProvincesScreen />;
+  }
+  if (route.name === 'map') {
+    return <MapScreen />;
+  }
+  if (route.name === 'journal') {
+    return <JournalScreen />;
+  }
+  if (route.name === 'search') {
+    return <SearchScreen />;
+  }
+  if (route.name === 'settings') {
+    return <SettingsScreen />;
+  }
+  if (route.name === 'sources') {
+    return <SourcesScreen />;
+  }
+  // parseRoute plakayı 1..81 ile sınırlar; yine de bulunamazsa listeye düşülür.
+  const province = provinces.find((item) => item.plate === route.plate);
+  if (!province) {
+    return <ProvincesScreen />;
+  }
+  if (route.name === 'province') {
+    return <ProvinceScreen province={province} section={route.section} />;
+  }
+  return <RecordScreen key={`${route.type}/${route.id}`} province={province} type={route.type} id={route.id} />;
+}

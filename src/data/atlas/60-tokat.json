@@ -1,0 +1,489 @@
+{
+  "schemaVersion": 1,
+  "province": 60,
+  "updatedOn": "2026-12-14",
+  "places": [
+    {
+      "id": "60-gok-medrese",
+      "name": "Gök Medrese",
+      "district": "Merkez",
+      "kind": "tarihi-alan",
+      "lat": 40.318602,
+      "lon": 36.551514,
+      "why": "Selçuklu veziri Pervane Muinüddin Süleyman'ın 13. yüzyılda yaptırdığı medrese, cephesindeki turkuaz çinilerle anılır; 2012'ye dek Tokat Müzesi'ydi. 2020'de başlayan onarım 2025'te bitti, yapı Gaziosmanpaşa Üniversitesi'ne devredildi. Ziyarete açık mı, gitmeden bakılmalı.",
+      "sources": [
+        "Wikipedia (en)",
+        "Türkiye Today",
+        "Yeniçağ",
+        "Bengütürk",
+        "goturkiye.com",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "60-tokat-muzesi",
+      "name": "Tokat Müzesi (Arastalı Bedesten)",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 40.3160836,
+      "lon": 36.5465929,
+      "why": "15. yüzyıl başına tarihlenen, iki yanı uzun arastalı Osmanlı bedesteni 2012'den beri il müzesidir. Maşat Höyük'ten çıkan Hitit tabletleri, Roma bronzları, Selçuklu sikkeleri ve Tokat yazmacılığı ile bakırcılığına ayrılmış bölümler sergilenir.",
+      "sources": [
+        "Wikipedia (en)",
+        "bizevdeyokuz",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "60-latifoglu-konagi",
+      "name": "Latifoğlu Konağı Müze Evi",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 40.311948,
+      "lon": 36.55211,
+      "why": "Ahşap çatkılı, iki katlı konak 18. yüzyıl Osmanlı sivil mimarisinin barok süslemeli örneklerindendir; Paşa Odası'nın oymalı tavanı öne çıkar. Bakanlık 1985'te satın aldı, 1989'dan beri müze evdir ve giriş ücretsizdir.",
+      "sources": [
+        "Kültür ve Turizm Bakanlığı (müzeler sitesi)",
+        "bizevdeyokuz",
+        "goturkiye.com",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "60-tokat-kalesi",
+      "name": "Tokat Kalesi",
+      "district": "Merkez",
+      "kind": "kale",
+      "lat": 40.317825,
+      "lon": 36.5486932,
+      "why": "Şehrin ortasındaki Hisartepe'ye kurulu kalenin en eski izleri 5-6. yüzyıla gider; 1074'te Danişmendlilere geçti. Zindanında Eflak prensi III. Vlad'ın tutulduğu anlatılır; tepeden eski şehir ve Yeşilırmak vadisi görülür.",
+      "sources": [
+        "bizevdeyokuz",
+        "Wikipedia (en)",
+        "goturkiye.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "60-hidirlik-koprusu",
+      "name": "Hıdırlık Köprüsü",
+      "district": "Merkez",
+      "kind": "kopru",
+      "lat": 40.330528,
+      "lon": 36.555939,
+      "why": "Yeşilırmak üzerindeki beş gözlü, yaklaşık 151 metrelik kesme taş köprü 1250'de Selçuklular döneminde yapıldı. 2021'de üzerindeki asfalt sökülüp onarıldı; bugün yalnızca yayalara açıktır.",
+      "sources": [
+        "Hürriyet Daily News",
+        "bizevdeyokuz",
+        "Wikidata",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "60-tokat-mevlevihanesi",
+      "name": "Tokat Mevlevihanesi",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 40.3107535,
+      "lon": 36.554282,
+      "why": "Kuruluşu 1638'e dayanan, bugünkü yapısı 18-19. yüzyıldan kalan dergâhın on altı ahşap sütunlu semahanesi korunmuştur. 2005'teki onarımdan sonra vakıf müzesi olarak açıldı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "bizevdeyokuz",
+        "goturkiye.com",
+        "Wikidata",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "60-tashan",
+      "name": "Taşhan (Voyvoda Hanı)",
+      "district": "Merkez",
+      "kind": "tarihi-alan",
+      "lat": 40.3177349,
+      "lon": 36.5516395,
+      "why": "1626-1632 arasında yapıldığı düşünülen iki katlı, açık avlulu Osmanlı hanı; avlusunda kubbeli bir mescit vardır. 1997-2007 onarımından sonra el sanatı atölyeleri, hediyelik dükkânlar ve kafeyle kullanılıyor.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "bizevdeyokuz",
+        "goturkiye.com",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "60-yagibasan-medresesi",
+      "name": "Yağıbasan Medresesi",
+      "district": "Merkez",
+      "kind": "tarihi-alan",
+      "lat": 40.315694444,
+      "lon": 36.546166666,
+      "why": "Danişmendli emiri Nizameddin Yağıbasan'ın 1151-1152'de yaptırdığı, Anadolu'nun ilk medreselerinden sayılan yapı; avlusu ortası açık bir kubbeyle örtülüdür. Belediye 2022'de içini müze olarak düzenledi. Müze açık mı, gitmeden bakılmalı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Ensonhaber",
+        "goturkiye.com",
+        "Wikidata",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "60-komana-antik-kenti",
+      "name": "Komana Antik Kenti",
+      "district": "Merkez",
+      "kind": "tarihi-alan",
+      "lat": 40.3574158,
+      "lon": 36.6386842,
+      "why": "Gümenek yakınında, Yeşilırmak kıyısındaki Komana Pontika, Anadolu tanrıçası Ma'nın tapınağıyla Pontus'un önemli dinî merkeziydi. ODTÜ ekibinin kazılarında Roma katmanları ve olasılıkla cami olan bir Selçuklu yapısı ortaya çıktı.",
+      "sources": [
+        "Hürriyet Daily News",
+        "Wikipedia (en)",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "60-ballica-magarasi",
+      "name": "Ballıca Mağarası",
+      "district": "Pazar",
+      "kind": "magara",
+      "lat": 40.2273137,
+      "lon": 36.3015033,
+      "why": "Pazar'ın güneydoğusundaki Ballıca köyünde, yaklaşık 3,4 milyon yıllık olduğu söylenen mağara sarkıt, dikit, sütun ve havuzlarıyla bilinir; 1995'te ziyarete açıldı. Salonlarda cüce yarasa kolonileri yaşar; UNESCO geçici listesindedir.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Wikipedia (en)",
+        "Kültür ve Turizm Bakanlığı",
+        "bizevdeyokuz",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "60-mahperi-hatun-kervansarayi",
+      "name": "Mahperi Hatun Kervansarayı",
+      "district": "Pazar",
+      "kind": "tarihi-alan",
+      "lat": 40.2815753,
+      "lon": 36.2908356,
+      "why": "Kitabesine göre 1238'de Mahperi Hatun adına yapılan Selçuklu kervansarayı, revaklı yazlık avlu ile kapalı kışlık bölümden oluşur; Sivas-Tokat-Amasya yolundaydı. Vakıflarca onarılan yapı bugün lokanta olarak kullanılıyor.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "NTV (İHA)",
+        "Türkgün",
+        "bizevdeyokuz",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "60-niksar-kalesi",
+      "name": "Niksar Kalesi",
+      "district": "Niksar",
+      "kind": "kale",
+      "lat": 40.5919818,
+      "lon": 36.9593553,
+      "why": "Kökü Pontus Krallığı'na giden, Roma, Bizans ve Danişmendli dönemlerinde güçlendirilen kale üç sıra surla çevrilidir ve Türkiye'nin ikinci büyük kalesi olarak anılır. İçinde hamam, mescit, medrese ve kilise kalıntıları var; kazılar sürüyor.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "bizevdeyokuz",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "60-zile-kalesi",
+      "name": "Zile Kalesi",
+      "district": "Zile",
+      "kind": "kale",
+      "lat": 40.3040122,
+      "lon": 35.8908129,
+      "why": "Höyük üzerine kurulu Roma dönemi kalesi, Sezar'ın MÖ 47'de Zela'da kazandığı zaferle ve \"Veni, vidi, vici\" sözüyle anılır. Girişte 2022'de açılan Veni Vidi Vici Şehir Müzesi var; Nisan 2026'da sağanak surun bir bölümünü yıktı. Gitmeden gezilebilir mi bakılmalı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "NTV",
+        "Hürriyet Daily News",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "60-sebastopolis",
+      "name": "Sebastopolis Antik Kenti",
+      "district": "Sulusaray",
+      "kind": "tarihi-alan",
+      "lat": 39.997451,
+      "lon": 36.0833394,
+      "why": "Sulusaray'ın altında uzanan Roma kenti kendi parasını basan zengin bir ticaret merkeziydi. Kazılarda soyunma, ılık ve sıcak bölümleriyle bir Roma hamamı, opus sectile döşemeli Bizans kilisesi ve Roma yolu ortaya çıktı.",
+      "sources": [
+        "Daily Sabah",
+        "Ondokuz Mayıs Üniversitesi",
+        "goturkiye.com",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "60-almus-baraj-golu",
+      "name": "Almus Barajı ve Baraj Gölü",
+      "district": "Almus",
+      "kind": "baraj",
+      "lat": 40.4076443,
+      "lon": 36.9021222,
+      "why": "Yeşilırmak üzerinde 1966'da tamamlanan 78 metrelik toprak dolgu barajın gölü Tokat'ın yaklaşık 28 km doğusundadır. Gölde alabalık ve somon üretiliyor; kıyıdaki tesislerde balık yenir, tekne gezisi yapılır.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Wikipedia (en)",
+        "bizevdeyokuz",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "60-zinav-golu",
+      "name": "Zinav Gölü Tabiat Parkı",
+      "district": "Reşadiye",
+      "kind": "gol",
+      "lat": 40.4483515,
+      "lon": 37.2727428,
+      "why": "Reşadiye'ye yaklaşık 17 km uzaklıktaki heyelan set gölü ormanlarla çevrilidir; 2011'den beri tabiat parkıdır. Göl çevresinde yürüyüş, piknik, sportif olta balıkçılığı ve seyir terası vardır.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "İstiklal",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "60-silahtar-omer-pasa-camii",
+      "name": "Silahtar Ömer Paşa Camii",
+      "district": "Erbaa",
+      "kind": "cami",
+      "lat": 40.7058316,
+      "lon": 36.451485,
+      "why": "Erbaa'nın Akça köyündeki caminin dışı sadedir; içinde çivisiz birleştirilmiş ahşap bölümler, altıgen desenli boyalı tavan ve üç yanda ahşap revaklar bulunur. Adını 1688'de bağışta bulunan Osmanlı veziri Silahtar Ömer Paşa'dan alır.",
+      "sources": [
+        "DHA",
+        "bizevdeyokuz",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "foods": [
+    {
+      "id": "60-tokat-kebabi",
+      "name": "Tokat Kebabı",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kuzu eti, patlıcan, patates, domates, biber ve sarımsak şişlere dizilip özel ocakta dik asılarak pişirilir; şişin tepesindeki kuyruk yağı eriyip hepsine damlar. Altına serilen ince pide suyunu çeker. Siparişle ve belli aylarda yapılır; hangi aylar olduğu gitmeden sorulmalı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "bizevdeyokuz",
+        "yemek.com",
+        "NTV (DHA)",
+        "Küre Ansiklopedi",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "60-tokat-bez-sucuk",
+      "name": "Tokat Bez Sucuk",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Dana eti, koyun kuyruk yağı, sarımsak ve baharatla yoğrulan karışım beyaz pamuklu bezlere doldurulur. Nemi ve ısısı ayarlı odalarda 10-12 gün kurutulurken birkaç kez merdaneyle bastırılır; bu yüzden yassı olur.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "60-tokat-coregi",
+      "name": "Tokat Çöreği",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Nohut mayasıyla kabartılan hafif bir çörek; sade, cevizli, kuru üzümlü ve kakaolu çeşitleri vardır, üstüne yumurta sürülüp taş fırında pişirilir. Ramazan sofralarının yerleşik ürünüdür.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "CNN Türk (AA)",
+        "bizevdeyokuz"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "60-tokat-yaglisi",
+      "name": "Tokat Yağlısı",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Bol tereyağıyla yapılan, pideye benzeyen bir fırın ekmeği; taş tabanlı fırınlarda pişer ve sabahın erken saatlerinde fırınlarda satılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "CNN Türk (AA)",
+        "bizevdeyokuz",
+        "YouTube: Milliyiyici"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "60-tokat-narince-asma-yapragi",
+      "name": "Tokat Narince Salamura Asma Yaprağı",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Narince üzüm asmasının ince, esnek ve damarları yumuşak yaprakları salamuraya yatırılır; yıl boyu sarma ve dolmada kullanılır. Erbaa Narince bağ yaprağı da ayrıca tescillidir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "yemek.com",
+        "bizevdeyokuz"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "60-tokat-baklali-dolma",
+      "name": "Baklalı Dolma (Bakla Sarması)",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "İnce bulgur ya da kıyma, kuru bakla, soğan ve salçayla hazırlanan iç Tokat yaprağına küçük küçük sarılır; dolmalar tencerede kemiklerin üzerine dizilip pişirilir.",
+      "sources": [
+        "bizevdeyokuz",
+        "Sabah",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "60-tokat-bati",
+      "name": "Bat",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Haşlanmış yeşil mercimek ve ince bulgurun yeşil soğan, dereotu, domates, salça ve cevizle karıştırıldığı soğuk, sulu bir yemek; Tokat yaprağına sarılarak ya da yaprak batırılarak yenir.",
+      "sources": [
+        "bizevdeyokuz",
+        "Sabah",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "60-zile-pekmezi",
+      "name": "Zile Pekmezi",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Pekmez toprağıyla durultulup kaynatılan üzüm şırasının yumurta akıyla uzun süre çırpılmasıyla yapılan, açık renkli ve katı kıvamlı pekmez.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "bizevdeyokuz"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "60-zile-komesi",
+      "name": "Zile Kömesi",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "İpe dizilen cevizlerin Narince üzüm şırası ve buğday nişastasıyla yapılan bulamaca birkaç kez batırılıp 15-20 gün kurutulmasıyla yapılan tatlı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "bizevdeyokuz",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "60-niksar-cevizi",
+      "name": "Niksar Cevizi",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "İnce, açık renkli ve parlak kabuklu, kolay kırılan ceviz; içi kabuktan bütün çıkar ve açık renklidir. Tescilli üretim alanı Niksar ilçesidir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "60-erbaa-katmeri",
+      "name": "Erbaa Katmeri",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Hamur yağ ya da ceviz veya haşhaş iç sürülerek katlanır, 10-12 kat elde edilir; üstüne yumurta sarısı ve susam konup taş tabanlı fırında pişirilir ve sıcak yenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "60-turhal-yogurtmaci",
+      "name": "Turhal Yoğurtmacı",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Hamur tereyağıyla karıştırılmış Niksar cevizi ya da haşhaşla defalarca katlanıp yuvarlak açılır, yumurta sarısı ve susamla meşe ya da çam odunlu taş fırında pişirilir; sade çeşidi de vardır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "bizevdeyokuz"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "venues": [
+    {
+      "id": "60-mahperi-hatun-kervansarayi-restoran",
+      "name": "Mahperi Hatun Kervansarayı Restoranı",
+      "district": "Pazar",
+      "address": "Pazar ilçe merkezi, Mahperi Hatun Kervansarayı içi",
+      "lat": 40.2815753,
+      "lon": 36.2908356,
+      "foods": [
+        "60-tokat-kebabi"
+      ],
+      "why": "1238 tarihli Selçuklu kervansarayının içinde yöresel yemek sunan lokanta; 2025 ve 2026 haberlerinde açık olduğu yazıyor, bir gezi rehberi Tokat kebabı için öneriyor. Adı ve kebap yapıp yapmadığı gitmeden bakılmalı.",
+      "sources": [
+        "NTV (İHA)",
+        "Türkgün",
+        "bizevdeyokuz",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ]
+}

@@ -1,0 +1,362 @@
+{
+  "schemaVersion": 1,
+  "province": 24,
+  "updatedOn": "2026-12-14",
+  "places": [
+    {
+      "id": "24-girlevik-selalesi",
+      "name": "Girlevik Şelalesi",
+      "district": "Merkez",
+      "kind": "doga",
+      "lat": 39.56719,
+      "lon": 39.73733,
+      "why": "Çağlayan beldesinin Kalecik köyünde dokuz gözeden çıkan sular birleşip traverten bir set üzerinden üç kademe hâlinde dökülür. 2020'de tabiatı koruma alanı oldu. Yazın serinlemek, kışın buz sarkıtlarını görmek için gidilir.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "CNN Türk",
+        "Wikipedia (en)",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "24-karanlik-kanyon-tas-yol",
+      "name": "Karanlık Kanyon ve Taş Yol",
+      "district": "Kemaliye",
+      "kind": "doga",
+      "lat": 39.28477,
+      "lon": 38.4881,
+      "why": "Fırat'ın Kemaliye'de açtığı kanyonun yer yer 400-500 metrelik dik duvarlarına, yöre halkının 1870'te başlayıp 2002'de bitirdiği yaklaşık 7 km'lik, 38 tünelli Taş Yol oyulmuştur. Yol bugün daha çok manzara ve macera için kullanılır. Yağışta ve kışın yolun durumuna bakılmalı.",
+      "sources": [
+        "NTV",
+        "Daily Sabah",
+        "Hürriyet",
+        "Küre Ansiklopedi",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "24-kemaliye-tarihi-kent",
+      "name": "Kemaliye (Eğin) Tarihi Kent Dokusu",
+      "district": "Kemaliye",
+      "kind": "tarihi-alan",
+      "lat": 39.26083,
+      "lon": 38.49667,
+      "why": "Eski adı Eğin olan kasabanın taş ve ahşap geleneksel evleri, kapılarındaki kadın ve erkek konuklar için ayrı sesli iki tokmakla tanınır. Kemaliye 2021'de UNESCO Dünya Mirası Geçici Listesi'ne girdi, 2022'de Sakin Şehir ağına katıldı.",
+      "sources": [
+        "goturkiye.com",
+        "Hürriyet",
+        "Türk Patent Coğrafi İşaretler Portalı (Kemaliye Kapı Tokmağı)",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "24-ali-demirsoy-doga-tarihi-muzesi",
+      "name": "Prof. Dr. Ali Demirsoy Doğa Tarihi Müzesi",
+      "district": "Kemaliye",
+      "kind": "muze",
+      "lat": 39.26083,
+      "lon": 38.4975,
+      "why": "Biyolog Ali Demirsoy'un katkısıyla Kemaliye'de bir lise yerleşkesinde kurulan müzede yöreden fosiller, mineral ve kayaçlar, doldurulmuş memeliler ve geniş bir herbaryum sergilenir; Ankara Hayvanat Bahçesi'nden gelen bir fil iskeleti de vardır.",
+      "sources": [
+        "Wikipedia (en)",
+        "Türkiye Today",
+        "Hürriyet",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "24-kemah-kalesi",
+      "name": "Kemah Kalesi ve Sultan Melik Türbesi",
+      "district": "Kemah",
+      "kind": "kale",
+      "lat": 39.60437,
+      "lon": 39.0381,
+      "why": "Yaklaşık 8.000 m²'lik kale 1080-1228 arasında Mengücek Beyliği'nin merkeziydi; kazılarda Bey Camii, evler ve Tanasur Deresi'ne inen 350 m'lik su tüneli çıktı. Geceleri ışıklandırılır. Eteğindeki sekizgen türbenin Melik Gazi'ye ait olduğu kabul edilir.",
+      "sources": [
+        "Sözcü (AA)",
+        "Küre Ansiklopedi",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "24-mama-hatun-kulliyesi",
+      "name": "Mama Hatun Külliyesi",
+      "district": "Tercan",
+      "kind": "turbe",
+      "lat": 39.77742,
+      "lon": 40.3856,
+      "why": "Saltuklu hükümdar kızı Mama Hatun adına yapılan külliyenin kümbeti, dilimli gövdesini çevreleyen dairesel duvarıyla benzersiz sayılır; 51x51 m'lik kervansaray ve hamam da vardır. 2018'de onarıma alındı; gitmeden açık olup olmadığına bakılmalı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "NTV",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "24-altintepe",
+      "name": "Altıntepe Urartu Kalesi",
+      "district": "Üzümlü",
+      "kind": "tarihi-alan",
+      "lat": 39.69641,
+      "lon": 39.64667,
+      "why": "Ovadan yaklaşık 60 m yükselen volkanik tepedeki MÖ 9-7. yüzyıl Urartu kalesinde tapınak, apadana, depo ve güney yamaçta yer altı oda mezarları bulundu. 1938'de demiryolu yapımında keşfedildi; buluntuları Erzincan Müzesi'ndedir.",
+      "sources": [
+        "Wikipedia (en)",
+        "NTV",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "24-terzi-baba-turbesi",
+      "name": "Terzi Baba Türbesi",
+      "district": "Merkez",
+      "kind": "turbe",
+      "lat": 39.71702,
+      "lon": 39.49928,
+      "why": "Terzilik yaptığı için Terzibaba diye anılan mutasavvıf Muhammed Vehbi (ölümü 1848) şehrin en büyük mezarlığında yatar ve mezarlık onun adını aldı. Yangından sonra 1980'lerde yeniden yapılan sekizgen türbe yıl boyu ziyaretçi alır.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Yeni Ankara",
+        "goturkiye.com",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "24-ergan-dagi-kayak-merkezi",
+      "name": "Ergan Dağı Kayak Merkezi",
+      "district": "Merkez",
+      "kind": "kayak",
+      "lat": 39.60955,
+      "lon": 39.4954,
+      "why": "Şehir merkezine yaklaşık 12 km uzaklıktaki merkez 2.970 metre dolayına çıkar; uzunluğu 2.500 m'yi aşan pistlere teleferik ve telesiyejle ulaşılır, gece kayağı da yapılabilir.",
+      "sources": [
+        "NTV",
+        "yolcu360",
+        "Küre Ansiklopedi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "24-eksisu-mesire-alani",
+      "name": "Ekşisu Mesire Alanı ve Sazlığı",
+      "district": "Merkez",
+      "kind": "doga",
+      "lat": 39.73343,
+      "lon": 39.61336,
+      "why": "Şehrin doğusundaki yaklaşık 100 dekarlık mesire alanında ekşi, kükürtlü, sıcak ve maden suları yan yana çıkar; çeşmelerden ücretsiz su alınır. Yanındaki sazlık ulusal öneme sahip sulak alandır, 149 kuş türü kaydedildi.",
+      "sources": [
+        "Wikipedia (en)",
+        "Haber7",
+        "NTV",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "24-erzincan-muzesi",
+      "name": "Erzincan Müzesi",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 39.75053,
+      "lon": 39.4942,
+      "why": "Mayıs 2023'te açılan yaklaşık 2.000 m²'lik müzede Paleolitikten Osmanlı'ya uzanan eserler sergilenir; öne çıkanlar Altıntepe'nin Urartu metal eserleri, apadana maketi ve Doğu Roma dönemi kilise mozaiğidir. Pazartesi kapalıdır.",
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "Daily Sabah",
+        "NTV",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "24-otlukbeli-sehitler-aniti",
+      "name": "Otlukbeli Savaşı Şehitler Anıtı",
+      "district": "Otlukbeli",
+      "kind": "diger",
+      "lat": 40.0187,
+      "lon": 39.9798,
+      "why": "Fatih Sultan Mehmet ile Uzun Hasan'ın orduları arasındaki 11 Ağustos 1473 savaşının 535. yılında Küçükotlukbeli yakınında açılan anıt, iki taraftan ölen askerleri anar ve iki hükümdarın kabartmalarını taşır.",
+      "sources": [
+        "Wikipedia (en)",
+        "Küre Ansiklopedi",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "foods": [
+    {
+      "id": "24-erzincan-tulum-peyniri",
+      "name": "Erzincan Tulum Peyniri",
+      "category": "peynir",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Akkaraman koyunu sütünden yapılan, beyazdan kremaya renkli, yarı sert ve ekşimsi peynir; Kemah tuzuyla tuzlanıp keçi ya da koyun derisi tulumlara basılır, en az dört ay soğukta olgunlaşır. 2025'te AB'de de korumalı menşe adı oldu.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Daily Sabah",
+        "TÜRKPATENT",
+        "NTV",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "24-cimin-uzumu",
+      "name": "Cimin Üzümü",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Üzümlü ilçesinde iki yüz yıllık bağlarda yetişen siyah, çekirdekli sofralık üzüm; kendine has kokusu ve hafif mayhoş tadı vardır, öteki üzümlerden daha az şekerlidir. Hasadı eylül başında başlar.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Dünya",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "24-erzincan-uzumlu-sarucu",
+      "name": "Erzincan Üzümlü Sarucu",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "İri Cimin üzümleri ikiye bölünüp çekirdeği çıkarılarak kurutulur, her parça bir ceviz içini sarar; sonra ince pamuk ipe dizilip güneşte yeniden kurutulur. Kışın kuru yemiş gibi yenir, üzüm basmacası da denir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "24-erzincan-kesme-kadayifi",
+      "name": "Erzincan Kesme Kadayıfı",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Yoğurt, süt, yumurta ve yağla yoğrulan sert hamur ince açılıp bıçakla elde kesilir; ceviz içiyle kat kat tepsiye dizilip tereyağıyla fırınlanır, sonra şerbetlenir. Özellikle ramazanda iftardan sonra yenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Posta",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "24-erzincan-sutlaci",
+      "name": "Erzincan Sütlacı",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Pirinç, süt, şeker ve yumurta sarısıyla koyulaştırılan sütlaç fırında kısa süre pişirilir, üzerine kesme kadayıf konarak soğuk ya da ılık sunulur. Ocak 2026'da tescil edildi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Ensonhaber"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "24-kemaliye-lok-tatlisi",
+      "name": "Kemaliye Lök Tatlısı",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kurutulmuş Kemaliye dutu ile ceviz içinin taş, demir ya da tunç havanlarda binlerce kez dövülüp macun kıvamına getirilmesiyle yapılan, şeker katılmayan tatlı. Yörede padişah tatlısı da denir; lökhane denen atölyelerde yapılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Hürriyet",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "24-kemaliye-dutu",
+      "name": "Kemaliye Dutu",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Kemaliye'de bahçe kenarlarında tek tek yetiştirilen beyaz dut; tazesi beyaz, kurusu sarımtırak kahverengidir. Haziran başından itibaren yaklaşık üç ay toplanır, taze ya da güneşte kurutulmuş yenir; lökün ana malzemesidir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Hürriyet"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "24-erzincan-eksisu-maden-suyu",
+      "name": "Erzincan Ekşisu Doğal Maden Suyu",
+      "category": "icecek",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Ekşisu'daki kaynaktan 10-15 °C'de çıkan, litresinde yaklaşık 525-533 mg magnezyum bulunan doğal maden suyu; kaynağın yanındaki tesiste süzülüp gazlandırılarak şişelenir. Ramazanda talebi artar.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "TGRT Haber (AA)",
+        "Haber7"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "24-refahiye-bali",
+      "name": "Refahiye Balı",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Refahiye'nin 1.500-2.500 metredeki yaylalarında Kafkas arısı ve melezlerinin ürettiği, mevsime göre su beyazından koyu kehribara değişen bal; yüksek prolin içeriğiyle ayrılır. Hasat ağustos sonu ile eylül ortası arasındadır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "24-erzincan-geven-bali",
+      "name": "Erzincan Geven Balı",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Polenlerinin en az yarısı bozkırdaki geven bitkisinden gelen, açık sarıdan kehribara renkli, hafif kokulu ve boğazı yakmayan yumuşak tatlı bal; geç kristalleşir. Mart 2026'da tescil edildi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "24-egin-ekmegi",
+      "name": "Eğin Ekmeği",
+      "category": "ekmek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Kepekli buğday unu ve çok az mayayla yapılan hamur uzun süre mayalanıp yoğrulur, ince açılıp odun ateşinde pişirilir. Kurutulunca yaklaşık altı ay saklanır. Kemaliye'nin Apçağa köyünde hâlâ yapılır; tescil için başvuru yapıldı.",
+      "sources": [
+        "Gazete Vatan (AA)",
+        "Sözcü (AA)",
+        "Erzincan İl Tarım ve Orman Müdürlüğü"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "venues": []
+}

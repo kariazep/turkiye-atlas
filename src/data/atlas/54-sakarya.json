@@ -1,0 +1,415 @@
+{
+  "schemaVersion": 1,
+  "province": 54,
+  "updatedOn": "2026-12-21",
+  "places": [
+    {
+      "id": "54-justinianus-koprusu",
+      "name": "Justinianus (Beşköprü) Köprüsü",
+      "district": "Serdivan",
+      "kind": "kopru",
+      "lat": 40.73733,
+      "lon": 30.37268,
+      "why": "Bizans İmparatoru I. Justinianus döneminde, 6. yüzyılın ortasında Sakarya Nehri üzerinde yapılan on iki kemerli taş köprü; yörede Beşköprü diye bilinir. Köprü 2018'den beri UNESCO Dünya Mirası Geçici Listesi'ndedir.",
+      "sources": [
+        "UNESCO Dünya Mirası Merkezi",
+        "Sakarya Büyükşehir Belediyesi",
+        "İHA",
+        "Wikipedia (en)",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "54-orhan-camii-ve-uzuncarsi",
+      "name": "Orhan Camii ve Uzunçarşı",
+      "district": "Adapazarı",
+      "kind": "cami",
+      "lat": 40.77903,
+      "lon": 30.40043,
+      "why": "Kent merkezinde, Orhan Gazi dönemine bağlanan cami ile yanındaki tarihî Uzunçarşı arastası. Cami 1967 ve 1999 depremlerinde hasar gördü, birkaç kez onarıldı; son kapsamlı onarımın ardından 2020'de yeniden ibadete açıldı.",
+      "sources": [
+        "Sakarya Büyükşehir Belediyesi",
+        "Küre Ansiklopedi",
+        "Anadolu Ajansı",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "54-sakarya-muzesi",
+      "name": "Sakarya Müzesi",
+      "district": "Adapazarı",
+      "kind": "muze",
+      "lat": 40.77389,
+      "lon": 30.40167,
+      "why": "Mustafa Kemal'in 1922'de annesiyle buluştuğu evde kurulan arkeoloji ve etnografya müzesi. Tarih öncesinden Roma ve Bizans dönemine uzanan buluntularla Osmanlı dönemi silahları, bakır kaplar ve mühürler sergilenir.",
+      "sources": [
+        "Sakarya Büyükşehir Belediyesi",
+        "Wikipedia (en)",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "54-deprem-kultur-muzesi",
+      "name": "Deprem Kültür Müzesi",
+      "district": "Adapazarı",
+      "kind": "muze",
+      "lat": 40.77719,
+      "lon": 30.40242,
+      "why": "17 Ağustos 1999 depreminde yitirilenleri anmak ve deprem bilincini canlı tutmak için kurulan müze. Deprem dönemine ait fotoğraflar ve resimler sergilenir.",
+      "sources": [
+        "Sakarya Büyükşehir Belediyesi",
+        "Anadolu Ajansı",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "54-harmantepe-kalesi",
+      "name": "Harmantepe Kalesi",
+      "district": "Adapazarı",
+      "kind": "kale",
+      "lat": 40.89064,
+      "lon": 30.43625,
+      "why": "Harmantepe'de, Sakarya Nehri'nin batı yakasındaki küçük bir tepede, Bizans'ın doğu sınırını korumak için 12. yüzyıl dolaylarında yapılan kale. Yerel taşla örülmüş surları ve kuleleri vardır. Restorasyon çalışması sürüyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Sakarya Büyükşehir Belediyesi",
+        "Küre Ansiklopedi",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "54-poyrazlar-golu",
+      "name": "Poyrazlar Gölü",
+      "district": "Adapazarı",
+      "kind": "gol",
+      "lat": 40.83889,
+      "lon": 30.46684,
+      "why": "Adapazarı'nın yaklaşık 8 km kuzeydoğusunda, ormanla çevrili, 3-8 m derinliğinde küçük göl. Kıyısı kuş gözlemi, piknik, kamp ve doğa yürüyüşü için kullanılır; gölde ve çevresinde çok sayıda kuş türü görülür.",
+      "sources": [
+        "Sakarya Büyükşehir Belediyesi",
+        "Wikipedia (en)",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "54-sapanca-golu",
+      "name": "Sapanca Gölü",
+      "district": "Sapanca",
+      "kind": "gol",
+      "lat": 40.71667,
+      "lon": 30.25,
+      "why": "Deniz düzeyinden yaklaşık 33 m yüksekte, doğu-batı yönünde yaklaşık 16 km uzanan göl; Sapanca güney kıyısında, batı ucu Kocaeli yönündedir. Fazla suyu doğu ucundaki Çark Deresi'yle Sakarya Nehri'ne akar. Kıyısında yürüyüş yolları ve piknik alanları vardır.",
+      "sources": [
+        "Sakarya Büyükşehir Belediyesi",
+        "Wikipedia (en)",
+        "Wikidata",
+        "OpenStreetMap",
+        "YouTube: İlker Ayrık"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "54-rustem-pasa-camii",
+      "name": "Rüstem Paşa Camii",
+      "district": "Sapanca",
+      "kind": "cami",
+      "lat": 40.69221,
+      "lon": 30.26926,
+      "why": "Kanuni dönemi sadrazamı Rüstem Paşa adına 16. yüzyılın ortasında kurulan külliyenin camisi; külliye bütünüyle günümüze ulaşmadı. Hasar gören cami 1730'larda yeniden yapıldı. Yakınında külliye hamamının kalıntısı bulunur.",
+      "sources": [
+        "Sakarya Büyükşehir Belediyesi",
+        "Anadolu Ajansı",
+        "OpenStreetMap",
+        "Wikidata",
+        "TDV İslâm Ansiklopedisi"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "54-tarakli-tarihi-evleri-ve-carsisi",
+      "name": "Taraklı Tarihî Evleri ve Çarşısı",
+      "district": "Taraklı",
+      "kind": "tarihi-alan",
+      "lat": 40.39664,
+      "lon": 30.4933,
+      "why": "Osmanlı döneminden kalma ahşap evleri ve konaklarıyla korunmuş ilçe merkezi; evler taş döşeli dar sokaklar boyunca sıralanır. Tarihî çarşıda el yapımı ahşap kaşık ve taraklar satılır; kaşıkçılık yörenin bilinen el sanatıdır.",
+      "sources": [
+        "Sakarya Büyükşehir Belediyesi",
+        "Wikipedia (en)",
+        "Daily Sabah",
+        "Küre Ansiklopedi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "54-yunus-pasa-camii",
+      "name": "Yunus Paşa Camii",
+      "district": "Taraklı",
+      "kind": "cami",
+      "lat": 40.39596,
+      "lon": 30.49215,
+      "why": "Taraklı'nın merkezinde, Yavuz Sultan Selim'in sadrazamı Yunus Paşa'ya bağlanan 1517 tarihli cami. Kubbesi kurşunla kaplı olduğu için Kurşunlu Cami diye de anılır.",
+      "sources": [
+        "Sakarya Büyükşehir Belediyesi",
+        "Anadolu Ajansı",
+        "Wikipedia (en)",
+        "Daily Sabah",
+        "Wikidata",
+        "TDV İslâm Ansiklopedisi"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "54-geyve-ii-bayezid-koprusu",
+      "name": "Geyve II. Bayezid Köprüsü",
+      "district": "Geyve",
+      "kind": "kopru",
+      "lat": 40.53503,
+      "lon": 30.2968,
+      "why": "Sakarya Nehri üzerinde, kitabesine göre II. Bayezid'in 1495-96'da yaptırdığı Osmanlı taş köprüsü. Kemerlerinin bir bölümü zamanla yıkıldı; köprü bugün kısmen ayaktadır. Gitmeden bakılmalı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Sakarya Büyükşehir Belediyesi",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "54-dogancay-selalesi",
+      "name": "Doğançay Şelalesi",
+      "district": "Geyve",
+      "kind": "doga",
+      "lat": 40.6,
+      "lon": 30.37167,
+      "why": "Geyve'nin Doğançay yöresinde, sarp bir vadide bir dere üzerinde yan yana dökülen beş çağlayandan oluşan şelale. Çevresi zengin bitki örtüsüyle kaplıdır; yakınında piknik alanları ve yürüyüş yolları vardır. Gitmeden bakılmalı.",
+      "sources": [
+        "Sakarya Büyükşehir Belediyesi",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "54-sinan-bey-zaviyesi",
+      "name": "Sinan Bey Zaviyesi (Elvan Bey İmareti)",
+      "district": "Geyve",
+      "kind": "tarihi-alan",
+      "lat": 40.50986,
+      "lon": 30.29066,
+      "why": "Geyve merkezinde, Çelebi Mehmed'in saray görevlilerinden Elvan Bey'in oğlu Sinan Bey'e bağlanan zaviye; kitabesi ve vakfiyesi yoktur. Haziresindeki mezar taşına göre Sinan Bey 1478'de öldü. Halk arasında Elvan Bey İmareti diye de anılır. Gitmeden bakılmalı.",
+      "sources": [
+        "TDV İslâm Ansiklopedisi",
+        "Sakarya Büyükşehir Belediyesi",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "54-seyh-muslihiddin-camii",
+      "name": "Şeyh Muslihiddin Camii",
+      "district": "Kaynarca",
+      "kind": "cami",
+      "lat": 41.0727,
+      "lon": 30.29037,
+      "why": "Kaynarca'da, 1486 tarihli, içi ve dışı tamamen ahşaptan yapılmış cami; adını yapıyla anılan Şeyh Muslihiddin'den alır.",
+      "sources": [
+        "Sakarya Büyükşehir Belediyesi",
+        "Anadolu Ajansı",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "54-buyukesence-orhan-camii",
+      "name": "Büyükesence Orhan Camii",
+      "district": "Erenler",
+      "kind": "cami",
+      "lat": 40.75489,
+      "lon": 30.493,
+      "why": "Büyükesence'de, Orhan Gazi'ye atfedilen, kitabesi ve vakfiyesi bulunmayan, tamamen ahşap köy camisi. Ahşapların harç kullanılmadan birbirine geçirildiği çantı tekniğiyle yapılmıştır; çevredeki köylerin cuma camisidir. Gitmeden bakılmalı.",
+      "sources": [
+        "Sakarya Büyükşehir Belediyesi",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "54-acarlar-longozu",
+      "name": "Acarlar Longozu",
+      "district": "Karasu",
+      "kind": "doga",
+      "lat": 41.1194,
+      "lon": 30.54726,
+      "why": "Karasu ile Kaynarca arasında, Karadeniz kıyısına yakın uzanan, yılın bir bölümünde su altında kalan subasar (longoz) ormanı ve göl. Endemik bitkileri ilkbaharda çiçek açar; alan göçmen kuşlar için de önemlidir.",
+      "sources": [
+        "Sakarya Büyükşehir Belediyesi",
+        "Wikipedia (en)",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "54-maden-deresi",
+      "name": "Maden Deresi",
+      "district": "Karasu",
+      "kind": "doga",
+      "lat": 41.00981,
+      "lon": 30.78229,
+      "why": "Hendek'teki Çakaltepe'den doğup Karasu'da Karadeniz'e ulaşan, çınar ve kestane ormanları içinden geçen dere. Vadide Osmanlı döneminden kalma maden izleri ve küçük şelaleler bulunur. Gitmeden bakılmalı.",
+      "sources": [
+        "Sakarya Büyükşehir Belediyesi",
+        "Küre Ansiklopedi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "54-sakarya-agzi",
+      "name": "Sakarya Ağzı",
+      "district": "Karasu",
+      "kind": "doga",
+      "lat": 41.12783,
+      "lon": 30.64885,
+      "why": "Sakarya Nehri'nin Karasu'da, Yenimahalle yakınında Karadeniz'e döküldüğü yer. Nehir ağzının iki yanında kumsallar uzanır; yakındaki kıyı şeridinde yürüyüş ve bisiklet yolları düzenlenmiştir. Gitmeden bakılmalı.",
+      "sources": [
+        "Sakarya Büyükşehir Belediyesi",
+        "Wikidata",
+        "Wikipedia (en)"
+      ],
+      "verifiedOn": "2026-12-21"
+    }
+  ],
+  "foods": [
+    {
+      "id": "54-adapazari-islama-koftesi",
+      "name": "Adapazarı Islama Köftesi",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Dana kıymasıyla yapılan küçük ızgara köftelerin, kemik suyu ile pul biberli yağdan hazırlanan sosa batırılıp ızgarada kızartılan bayat kara fırın ekmeği üzerinde verildiği yemek. Yanında közlenmiş domates ve biber, çoğu zaman piyaz yenir. 2013'te tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Anadolu Ajansı",
+        "İHA",
+        "YouTube: Ayaküstü Lezzetler",
+        "YouTube: İlker Ayrık",
+        "YouTube: Atakan & Cemile"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "54-adapazari-dartili-keskek",
+      "name": "Adapazarı Dartılı Keşkek",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Aşurelik buğdayın tavuk suyunda pişirilip didiklenmiş tavukla dövülerek koyulaştırıldığı keşkek; üzerine sütün kaymağından elde edilen kızdırılmış süt yağı (dartı) ve biberli tereyağı dökülür. Düğün ve bayramlarda pişirilir. 2013'te tescillendi. Gitmeden bakılmalı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Dünya"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "54-adapazari-kabak-tatlisi",
+      "name": "Adapazarı Kabak Tatlısı",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Adapazarı beyaz kestane kabağından kesilen dilimlerin şekerle yaklaşık bir gün bekletilip karanfille kısa süre pişirildiği tatlı; tahin, kaymak ya da cevizle verilir. 2021'de tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Anadolu Ajansı",
+        "Dünya",
+        "YouTube: Ayaküstü Lezzetler",
+        "YouTube: İlker Ayrık"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "54-sakarya-abhaz-abaza-peyniri",
+      "name": "Sakarya Abhaz (Abaza) Peyniri",
+      "category": "peynir",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Tam yağlı inek sütünün mayalanıp pıhtısının pişirildiği, sıcak peynir altı suyunda yumuşatılıp yoğrularak biçimlendirildiği yarı sert peynir; kuru tuzlanıp olgunlaştırılır, içi beyazdır. Abhaz (Abaza) topluluğunun peynir geleneğine dayanır. 2021'de tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Wikipedia (en)",
+        "Anadolu Ajansı"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "54-geyve-ayvasi",
+      "name": "Geyve Ayvası",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Geyve ve çevresindeki bahçelerde yetişen sarı, sulu ayva; sonbaharda elle toplanır, tazesi yenir ve önemli bir bölümü yurt dışına satılır. 2020'de tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "TRT Haber",
+        "Posta"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "54-kocaali-camdagi-kestane-bali",
+      "name": "Kocaali Çamdağı Kestane Balı",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Kocaali ile Hendek arasındaki, yaklaşık 900 m yükseklikteki Çam Dağı'nda kestane çiçeklerinden üretilen bal. Kovanlar haziranda hazırlanır, bal temmuzda süzülmeye başlar. 2022'de tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Anadolu Ajansı",
+        "İstiklal"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "54-ure-tatlisi",
+      "name": "Üre Tatlısı",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kaynarca köylerinde el değirmeninde ince öğütülen darının süt ve şekerle sütlaç gibi pişirildiği tatlı; bayramlarda, düğünlerde ve kına gecelerinde yapılır. 2023'te tescillendi. Gitmeden bakılmalı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Anadolu Ajansı"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "54-karapurcek-cennet-hurmasi-pekmezi",
+      "name": "Karapürçek Cennet Hurması Pekmezi",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Karapürçek bahçelerinde dalında olgunlaşan cennet hurmasının (Trabzon hurması) büyük kazanlarda kaynatılarak koyulaştırıldığı pekmez; daha çok kış aylarında geleneksel yöntemle yapılır. 2023'te tescillendi. Gitmeden bakılmalı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Anadolu Ajansı"
+      ],
+      "verifiedOn": "2026-12-21"
+    }
+  ],
+  "venues": []
+}

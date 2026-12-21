@@ -1,0 +1,2626 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "fetchedOn": "2026-12-20",
+  "iso": "TR-70",
+  "tagQuery": "ok",
+  "nameQuery": "skipped",
+  "servers": {
+    "tag": "overpass-api.de",
+    "name": null
+  },
+  "count": 215,
+  "elements": [
+    {
+      "osm": "way/385998607",
+      "name": "75. Yıl Cami",
+      "lat": 37.1796008,
+      "lon": 33.2608984,
+      "tags": {
+        "name": "75. Yıl Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/303028005",
+      "name": "Abdulhamid Han Camii",
+      "lat": 37.17206,
+      "lon": 33.2395147,
+      "tags": {
+        "name": "Abdulhamid Han Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/309886980",
+      "name": "Abdürrezzak Cami",
+      "lat": 37.1782008,
+      "lon": 33.2050022,
+      "tags": {
+        "name": "Abdürrezzak Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/1193761534",
+      "name": "Adiller Aşağı Camii",
+      "lat": 36.6791332,
+      "lon": 32.6225574,
+      "tags": {
+        "name": "Adiller Aşağı Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Sarıveliler",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/104380841",
+      "name": "Ağızboğaz Mahallesi Camii",
+      "lat": 37.4085628,
+      "lon": 33.8386296,
+      "tags": {
+        "name": "Ağızboğaz Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Ayrancı",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/386169452",
+      "name": "Ahmet Yesevi Cami",
+      "lat": 37.1813171,
+      "lon": 33.2266915,
+      "tags": {
+        "name": "Ahmet Yesevi Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/1214606980",
+      "name": "Ak Cami",
+      "lat": 36.6402822,
+      "lon": 32.8952423,
+      "tags": {
+        "name": "Ak Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim"
+      }
+    },
+    {
+      "osm": "way/1215327689",
+      "name": "Akarköy Camii",
+      "lat": 37.250566,
+      "lon": 32.8372045,
+      "tags": {
+        "name": "Akarköy Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "wikidata": "Q127632912"
+      }
+    },
+    {
+      "osm": "way/1192664652",
+      "name": "Akçaşehir Camii",
+      "lat": 37.4502943,
+      "lon": 33.4952126,
+      "tags": {
+        "name": "Akçaşehir Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "wikidata": "Q127632921"
+      }
+    },
+    {
+      "osm": "way/1193521418",
+      "name": "Akçaşehir Yeni Eser Camii",
+      "lat": 37.4503838,
+      "lon": 33.4987637,
+      "tags": {
+        "name": "Akçaşehir Yeni Eser Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/126795148",
+      "name": "Akgöl Doğa Koruma Alanı",
+      "lat": 37.5191449,
+      "lon": 33.7524904,
+      "tags": {
+        "name": "Akgöl Doğa Koruma Alanı",
+        "name:en": "Akgöl Nature Reserve",
+        "leisure": "nature_reserve"
+      }
+    },
+    {
+      "osm": "way/311388803",
+      "name": "Aktekke Camii",
+      "lat": 37.1828539,
+      "lon": 33.2136488,
+      "tags": {
+        "name": "Aktekke Camii",
+        "alt_name": "Mader-i Mevlana Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:street": "Atatürk Caddesi",
+        "wikidata": "Q120907725",
+        "wikipedia": "tr:Aktekke Camii"
+      }
+    },
+    {
+      "osm": "way/314544120",
+      "name": "Alaçatı Mahallesi Yeni Camii",
+      "lat": 37.2550797,
+      "lon": 33.321826,
+      "tags": {
+        "name": "Alaçatı Mahallesi Yeni Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "node/13240719995",
+      "name": "Ali Beke Türbesi",
+      "lat": 37.0205144,
+      "lon": 33.1587865,
+      "tags": {
+        "name": "Ali Beke Türbesi",
+        "historic": "tomb"
+      }
+    },
+    {
+      "osm": "node/13240719996",
+      "name": "Ali BekeTürbezi Ziyareti",
+      "lat": 37.0201583,
+      "lon": 33.1589916,
+      "tags": {
+        "name": "Ali BekeTürbezi Ziyareti",
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "osm": "node/5051388021",
+      "name": "AliBeke",
+      "lat": 37.0202103,
+      "lon": 33.15891,
+      "tags": {
+        "name": "AliBeke",
+        "name:tr": "AliBeke",
+        "name:en": "AliBeke",
+        "tourism": "viewpoint"
+      }
+    },
+    {
+      "osm": "way/175789837",
+      "name": "Ambar Höyük",
+      "lat": 37.4805344,
+      "lon": 33.6310269,
+      "tags": {
+        "name": "Ambar Höyük",
+        "alt_name": "Ambar Höyüğü;Sidemara Höyüğü",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/1193520797",
+      "name": "Ambar Mahallesi Camii",
+      "lat": 37.4753252,
+      "lon": 33.6291811,
+      "tags": {
+        "name": "Ambar Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Ayrancı",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/551351842",
+      "name": "Arafat Camii",
+      "lat": 37.1943346,
+      "lon": 33.2286414,
+      "tags": {
+        "name": "Arafat Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/689383249",
+      "name": "Aralık Mahallesi Camii",
+      "lat": 36.6710003,
+      "lon": 32.8110848,
+      "tags": {
+        "name": "Aralık Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/286436629",
+      "name": "Arapoğlu Camii",
+      "lat": 37.1795547,
+      "lon": 33.219921,
+      "tags": {
+        "name": "Arapoğlu Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "wikidata": "Q127633059"
+      }
+    },
+    {
+      "osm": "node/11253514607",
+      "name": "Asma Altı Alabalık Restoran",
+      "lat": 36.6351372,
+      "lon": 32.8939734,
+      "tags": {
+        "name": "Asma Altı Alabalık Restoran",
+        "amenity": "restaurant",
+        "cuisine": "fish"
+      }
+    },
+    {
+      "osm": "way/502462846",
+      "name": "Atlas Han",
+      "lat": 37.3478358,
+      "lon": 33.5897204,
+      "tags": {
+        "name": "Atlas Han",
+        "alt_name": "Atlas Hanı",
+        "tourism": "attraction",
+        "historic": "caravanserai",
+        "building": "han"
+      }
+    },
+    {
+      "osm": "way/1132441593",
+      "name": "Attariye Camii",
+      "lat": 37.1821334,
+      "lon": 33.2160075,
+      "tags": {
+        "name": "Attariye Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "wikidata": "Q127634722"
+      }
+    },
+    {
+      "osm": "node/7883401443",
+      "name": "Aydoğdu Otel",
+      "lat": 37.1826798,
+      "lon": 33.2208846,
+      "tags": {
+        "name": "Aydoğdu Otel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "way/175867652",
+      "name": "Ayrancı Baraj Gölü",
+      "lat": 37.3293362,
+      "lon": 33.7306672,
+      "tags": {
+        "name": "Ayrancı Baraj Gölü",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/175867653",
+      "name": "Ayrancı Barajı",
+      "lat": 37.332994,
+      "lon": 33.7263968,
+      "tags": {
+        "name": "Ayrancı Barajı",
+        "name:en": "Ayrancı Dam",
+        "waterway": "dam",
+        "wikidata": "Q1089288",
+        "wikipedia": "tr:Ayrancı Barajı"
+      }
+    },
+    {
+      "osm": "way/335567792",
+      "name": "Ayrancı Merkez Camii",
+      "lat": 37.3603856,
+      "lon": 33.6903897,
+      "tags": {
+        "name": "Ayrancı Merkez Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Ayrancı",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/369957018",
+      "name": "Ayrandede Camii",
+      "lat": 37.3561785,
+      "lon": 33.6908277,
+      "tags": {
+        "name": "Ayrandede Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "node/4465538989",
+      "name": "AYŞEM BÖREKÇİ",
+      "lat": 37.1880813,
+      "lon": 33.2143038,
+      "tags": {
+        "name": "AYŞEM BÖREKÇİ",
+        "amenity": "restaurant",
+        "addr:street": "261 sokak"
+      }
+    },
+    {
+      "osm": "way/309895348",
+      "name": "Babaoğlu Cami",
+      "lat": 37.1633138,
+      "lon": 33.2311965,
+      "tags": {
+        "name": "Babaoğlu Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/309899667",
+      "name": "Bahçelievler Camii",
+      "lat": 37.2900501,
+      "lon": 33.3741268,
+      "tags": {
+        "name": "Bahçelievler Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/401612232",
+      "name": "Balkusan Barajı",
+      "lat": 36.7000623,
+      "lon": 32.9604351,
+      "tags": {
+        "name": "Balkusan Barajı",
+        "waterway": "dam",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/401612233",
+      "name": "Balkusan Barajı Gölü",
+      "lat": 36.7091744,
+      "lon": 32.9468914,
+      "tags": {
+        "name": "Balkusan Barajı Gölü",
+        "natural": "water"
+      }
+    },
+    {
+      "osm": "way/175790328",
+      "name": "Baş Dağ",
+      "lat": 37.3709558,
+      "lon": 33.159026,
+      "tags": {
+        "name": "Baş Dağ",
+        "historic": "ruins"
+      }
+    },
+    {
+      "osm": "way/390218192",
+      "name": "Başköy Merkez Camii",
+      "lat": 36.7532613,
+      "lon": 32.6785869,
+      "tags": {
+        "name": "Başköy Merkez Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Başyayla",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "node/7883408317",
+      "name": "Bayhan Kebap",
+      "lat": 37.1834241,
+      "lon": 33.2229108,
+      "tags": {
+        "name": "Bayhan Kebap",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/3896390314",
+      "name": "Beyzade Restorant",
+      "lat": 37.1581905,
+      "lon": 33.2586842,
+      "tags": {
+        "name": "Beyzade Restorant",
+        "amenity": "restaurant",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/360133764",
+      "name": "Bilal-i Habeşi Camii",
+      "lat": 37.1832535,
+      "lon": 33.2034998,
+      "tags": {
+        "name": "Bilal-i Habeşi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/175789839",
+      "name": "Binbir Kilise",
+      "lat": 37.4315368,
+      "lon": 33.1174907,
+      "tags": {
+        "name": "Binbir Kilise",
+        "historic": "ruins",
+        "amenity": "place_of_worship",
+        "religion": "christian"
+      }
+    },
+    {
+      "osm": "way/244499577",
+      "name": "Binbirkilise",
+      "lat": 37.438442,
+      "lon": 33.1674335,
+      "tags": {
+        "name": "Binbirkilise",
+        "historic": "ruins",
+        "building": "church",
+        "wikipedia": "en:Binbirkilise"
+      }
+    },
+    {
+      "osm": "way/1159573893",
+      "name": "Boyaci camii",
+      "lat": 37.1805746,
+      "lon": 33.220443,
+      "tags": {
+        "name": "Boyaci camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "wikidata": "Q132134074"
+      }
+    },
+    {
+      "osm": "way/104380872",
+      "name": "Böğecik Mahallesi Camii",
+      "lat": 37.4529085,
+      "lon": 33.8424186,
+      "tags": {
+        "name": "Böğecik Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Ayrancı",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "node/13181170525",
+      "name": "By King",
+      "lat": 37.1800691,
+      "lon": 33.2243841,
+      "tags": {
+        "name": "By King",
+        "amenity": "fast_food"
+      }
+    },
+    {
+      "osm": "way/245812092",
+      "name": "Cami",
+      "lat": 37.177504,
+      "lon": 33.2264038,
+      "tags": {
+        "name": "Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/311388805",
+      "name": "Cami",
+      "lat": 37.2035637,
+      "lon": 33.2160423,
+      "tags": {
+        "name": "Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/311388806",
+      "name": "Cami",
+      "lat": 37.1960713,
+      "lon": 33.217829,
+      "tags": {
+        "name": "Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/360133759",
+      "name": "Cami",
+      "lat": 37.1655023,
+      "lon": 33.2228982,
+      "tags": {
+        "name": "Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:street": "Karaman - Silifke yolu"
+      }
+    },
+    {
+      "osm": "way/386128306",
+      "name": "Cami",
+      "lat": 37.1662398,
+      "lon": 33.2179316,
+      "tags": {
+        "name": "Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/491379099",
+      "name": "Cami",
+      "lat": 37.1917081,
+      "lon": 33.2105047,
+      "tags": {
+        "name": "Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/491379100",
+      "name": "Cami",
+      "lat": 37.1981832,
+      "lon": 33.2191848,
+      "tags": {
+        "name": "Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/175790307",
+      "name": "Canhasan Höyüğü",
+      "lat": 37.263112,
+      "lon": 33.3312619,
+      "tags": {
+        "name": "Canhasan Höyüğü",
+        "alt_name": "Canhasan Höyük;Canhasan;Can Hasan 1;Can Hasan I,Can Hasan 1 Mound;Can Hasan I Mound",
+        "historic": "archaeological_site",
+        "man_made": "mound",
+        "wikidata": "Q4159913",
+        "wikipedia": "tr:Can Hasan 1"
+      }
+    },
+    {
+      "osm": "node/9901261517",
+      "name": "ce su Höhle",
+      "lat": 37.0858781,
+      "lon": 33.663707,
+      "tags": {
+        "name": "ce su Höhle",
+        "tourism": "viewpoint"
+      }
+    },
+    {
+      "osm": "node/6937243785",
+      "name": "Cedit Öğrenci Yurdu",
+      "lat": 37.1868163,
+      "lon": 33.2271938,
+      "tags": {
+        "name": "Cedit Öğrenci Yurdu",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "osm": "way/309876131",
+      "name": "Çarşı Camii",
+      "lat": 37.1953057,
+      "lon": 33.0267375,
+      "tags": {
+        "name": "Çarşı Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/385998602",
+      "name": "Çelebi Camii",
+      "lat": 37.1800615,
+      "lon": 33.216972,
+      "tags": {
+        "name": "Çelebi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "wikidata": "Q132134075"
+      }
+    },
+    {
+      "osm": "way/309886991",
+      "name": "Çeşmeli Kilise",
+      "lat": 37.1785234,
+      "lon": 33.2187385,
+      "tags": {
+        "name": "Çeşmeli Kilise",
+        "old_name": "Surp Asdvadzadzin Ermeni Kilisesi",
+        "amenity": "place_of_worship",
+        "religion": "christian",
+        "building": "yes",
+        "addr:city": "Karaman",
+        "wikidata": "Q131539175"
+      }
+    },
+    {
+      "osm": "way/1000009689",
+      "name": "Çiğdemli Camii",
+      "lat": 37.2350586,
+      "lon": 33.1281479,
+      "tags": {
+        "name": "Çiğdemli Camii",
+        "alt_name": "Davdangos Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "wikidata": "Q127635195"
+      }
+    },
+    {
+      "osm": "way/844955274",
+      "name": "Çoğlu Camii",
+      "lat": 37.4301676,
+      "lon": 33.3037281,
+      "tags": {
+        "name": "Çoğlu Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karman"
+      }
+    },
+    {
+      "osm": "way/175789840",
+      "name": "Değle Harabeleri",
+      "lat": 37.4314037,
+      "lon": 33.1170498,
+      "tags": {
+        "name": "Değle Harabeleri",
+        "name:en": "Değle Ruins",
+        "alt_name": "Değle",
+        "tourism": "attraction",
+        "landuse": "residential"
+      }
+    },
+    {
+      "osm": "way/221362737",
+      "name": "Deliçay Baraj Gölü",
+      "lat": 37.1299408,
+      "lon": 33.170096,
+      "tags": {
+        "name": "Deliçay Baraj Gölü",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/221362738",
+      "name": "Deliçay Barajı",
+      "lat": 37.1380576,
+      "lon": 33.1673689,
+      "tags": {
+        "name": "Deliçay Barajı",
+        "name:en": "Deliçay Dam",
+        "waterway": "dam",
+        "wikidata": "Q2885106",
+        "wikipedia": "en:Deliçay Dam"
+      }
+    },
+    {
+      "osm": "way/1302825912",
+      "name": "Demosan Hotel",
+      "lat": 37.1767039,
+      "lon": 33.2259046,
+      "tags": {
+        "name": "Demosan Hotel",
+        "tourism": "hotel",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/1411655886",
+      "name": "Denircik Bridge",
+      "lat": 37.1527832,
+      "lon": 33.4360324,
+      "tags": {
+        "name": "Denircik Bridge",
+        "man_made": "bridge"
+      }
+    },
+    {
+      "osm": "node/8477292677",
+      "name": "Devri Şehri",
+      "lat": 37.3187967,
+      "lon": 33.3948027,
+      "tags": {
+        "name": "Devri Şehri",
+        "historic": "archaeological_site"
+      }
+    },
+    {
+      "osm": "way/1128388541",
+      "name": "Dikbasan Camii",
+      "lat": 37.1810467,
+      "lon": 33.2162984,
+      "tags": {
+        "name": "Dikbasan Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "wikidata": "Q127642873"
+      }
+    },
+    {
+      "osm": "node/1863980923",
+      "name": "Divle Kalesi",
+      "lat": 37.2861017,
+      "lon": 33.8068232,
+      "tags": {
+        "name": "Divle Kalesi",
+        "name:en": "Divle Castle",
+        "tourism": "attraction",
+        "historic": "castle"
+      }
+    },
+    {
+      "osm": "node/10287670444",
+      "name": "Dometiopolis",
+      "lat": 36.7509318,
+      "lon": 32.7535543,
+      "tags": {
+        "name": "Dometiopolis",
+        "historic": "archaeological_site",
+        "wikidata": "Q120495334",
+        "wikipedia": "en:Dometiopolis"
+      }
+    },
+    {
+      "osm": "way/689908756",
+      "name": "Dumlugöze Mahallesi Camii",
+      "lat": 36.5534442,
+      "lon": 32.5549533,
+      "tags": {
+        "name": "Dumlugöze Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Sarıveliler",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/1192657219",
+      "name": "Ekinözü Mahallesi Camii",
+      "lat": 37.3196928,
+      "lon": 33.3602341,
+      "tags": {
+        "name": "Ekinözü Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/286436624",
+      "name": "Emekseven Camii",
+      "lat": 37.1830489,
+      "lon": 33.1990303,
+      "tags": {
+        "name": "Emekseven Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/286436628",
+      "name": "Emir Musa Cami",
+      "lat": 37.1786638,
+      "lon": 33.2097713,
+      "tags": {
+        "name": "Emir Musa Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "node/2423152159",
+      "name": "Emirma Park Alanı",
+      "lat": 37.1576194,
+      "lon": 32.9832145,
+      "tags": {
+        "name": "Emirma Park Alanı",
+        "alt_name": "Emir Ma Piknik Alani",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "osm": "way/309886977",
+      "name": "Ensar Cami",
+      "lat": 37.1763722,
+      "lon": 33.1818454,
+      "tags": {
+        "name": "Ensar Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "node/13358197488",
+      "name": "Ermenek Akmescid",
+      "lat": 36.6417943,
+      "lon": 32.8857651,
+      "tags": {
+        "name": "Ermenek Akmescid",
+        "amenity": "place_of_worship",
+        "religion": "muslim"
+      }
+    },
+    {
+      "osm": "relation/2347892",
+      "name": "Ermenek Baraj Gölü",
+      "lat": 36.5821569,
+      "lon": 32.8491327,
+      "tags": {
+        "name": "Ermenek Baraj Gölü",
+        "name:en": "Ermenek Reservoir",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/175839142",
+      "name": "Ermenek Barajı",
+      "lat": 36.5683783,
+      "lon": 32.9681314,
+      "tags": {
+        "name": "Ermenek Barajı",
+        "name:en": "Ermenek Dam",
+        "waterway": "dam",
+        "wikidata": "Q1355896",
+        "wikipedia": "tr:Ermenek Barajı ve Hidroelektrik Santrali"
+      }
+    },
+    {
+      "osm": "way/1214603184",
+      "name": "Ermenek Ulu Cami",
+      "lat": 36.6414122,
+      "lon": 32.8902521,
+      "tags": {
+        "name": "Ermenek Ulu Cami",
+        "name:en": "Grand Mosque",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "wikidata": "Q97947288"
+      }
+    },
+    {
+      "osm": "way/245811077",
+      "name": "F.Celebi Cami",
+      "lat": 37.1872066,
+      "lon": 33.2205467,
+      "tags": {
+        "name": "F.Celebi Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "node/10289836245",
+      "name": "Firan Kalesi",
+      "lat": 36.6423304,
+      "lon": 32.8941491,
+      "tags": {
+        "name": "Firan Kalesi",
+        "alt_name": "Ermenek Kalesi",
+        "historic": "castle"
+      }
+    },
+    {
+      "osm": "way/1388985376",
+      "name": "Gave",
+      "lat": 37.1764543,
+      "lon": 33.2553863,
+      "tags": {
+        "name": "Gave",
+        "amenity": "cafe",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/309886979",
+      "name": "Gerçek Parsel Cami",
+      "lat": 37.1733979,
+      "lon": 33.2031757,
+      "tags": {
+        "name": "Gerçek Parsel Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "relation/1442757",
+      "name": "Gezende Baraj Gölü",
+      "lat": 36.5517113,
+      "lon": 33.1626039,
+      "tags": {
+        "name": "Gezende Baraj Gölü",
+        "name:en": "Gezende Reservoir",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/166321994",
+      "name": "Gezende Barajı",
+      "lat": 36.5341423,
+      "lon": 33.1910577,
+      "tags": {
+        "name": "Gezende Barajı",
+        "waterway": "dam",
+        "wikidata": "Q1090638",
+        "wikipedia": "tr:Gezende Barajı ve Hidroelektrik Santrali"
+      }
+    },
+    {
+      "osm": "relation/2344933",
+      "name": "Gödet Baraj Gölü",
+      "lat": 37.0960899,
+      "lon": 33.3043349,
+      "tags": {
+        "name": "Gödet Baraj Gölü",
+        "name:en": "Gödet Reservoir",
+        "natural": "water",
+        "landuse": "reservoir"
+      }
+    },
+    {
+      "osm": "way/175582711",
+      "name": "Gödet Barajı",
+      "lat": 37.1166241,
+      "lon": 33.275937,
+      "tags": {
+        "name": "Gödet Barajı",
+        "name:en": "Gödet Dam",
+        "waterway": "dam",
+        "wikidata": "Q1090497",
+        "wikipedia": "tr:Gödet Barajı"
+      }
+    },
+    {
+      "osm": "way/386323252",
+      "name": "Gökçe Mahallesi Camii",
+      "lat": 37.0651005,
+      "lon": 33.2904357,
+      "tags": {
+        "name": "Gökçe Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/401616182",
+      "name": "Göktepe Merkez Camii",
+      "lat": 36.630887,
+      "lon": 32.6249946,
+      "tags": {
+        "name": "Göktepe Merkez Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Sarıveliler",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/309886988",
+      "name": "Gölyeri Boyacı Cami",
+      "lat": 37.1758134,
+      "lon": 33.2177332,
+      "tags": {
+        "name": "Gölyeri Boyacı Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "node/9961088743",
+      "name": "GRAND KARAMAN OTEL &SUPA",
+      "lat": 37.1870371,
+      "lon": 33.1788158,
+      "tags": {
+        "name": "GRAND KARAMAN OTEL &SUPA",
+        "name:en": "KARAMAN GRAND HOTEL & CONVENTION CENTER",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "node/1935208585",
+      "name": "Grand Mesut Hotel",
+      "lat": 37.1866254,
+      "lon": 33.1794837,
+      "tags": {
+        "name": "Grand Mesut Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "node/3893116167",
+      "name": "Gülcan Pide",
+      "lat": 37.190375,
+      "lon": 33.228876,
+      "tags": {
+        "name": "Gülcan Pide",
+        "amenity": "restaurant",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/101490595",
+      "name": "Gülpazar Camii",
+      "lat": 36.6268368,
+      "lon": 32.6270518,
+      "tags": {
+        "name": "Gülpazar Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Sarıveliler",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/303028004",
+      "name": "Habibullah Cami",
+      "lat": 37.1620929,
+      "lon": 33.2434226,
+      "tags": {
+        "name": "Habibullah Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/309895341",
+      "name": "Hacı Abit Cami",
+      "lat": 37.1896021,
+      "lon": 33.2192471,
+      "tags": {
+        "name": "Hacı Abit Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/309876133",
+      "name": "Hacı İlyas Camii",
+      "lat": 37.1960551,
+      "lon": 33.0252069,
+      "tags": {
+        "name": "Hacı İlyas Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/1193761535",
+      "name": "Hacı İsmail Ağa Camii",
+      "lat": 36.6807532,
+      "lon": 32.6257729,
+      "tags": {
+        "name": "Hacı İsmail Ağa Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Sarıveliler",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/1193910289",
+      "name": "Hafız Efendi Camii",
+      "lat": 36.7104417,
+      "lon": 32.7998923,
+      "tags": {
+        "name": "Hafız Efendi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Ermenek",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/694070091",
+      "name": "Hamidiye Camii",
+      "lat": 36.673977,
+      "lon": 32.815174,
+      "tags": {
+        "name": "Hamidiye Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Ermenek",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "node/6860515887",
+      "name": "Hamidiye kız yurdu",
+      "lat": 37.1871624,
+      "lon": 33.22982,
+      "tags": {
+        "name": "Hamidiye kız yurdu",
+        "tourism": "hostel"
+      }
+    },
+    {
+      "osm": "node/9961090034",
+      "name": "HATAΦ",
+      "lat": 37.1723148,
+      "lon": 33.2445333,
+      "tags": {
+        "name": "HATAΦ",
+        "name:en": "HATAY",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/1350635300",
+      "name": "Hatuniye Medresesi",
+      "lat": 37.1828484,
+      "lon": 33.2115064,
+      "tags": {
+        "name": "Hatuniye Medresesi",
+        "historic": "building",
+        "building": "yes",
+        "wikidata": "Q6018254",
+        "wikipedia": "tr:Hatuniye Medresesi (Karaman)"
+      }
+    },
+    {
+      "osm": "way/245811114",
+      "name": "Hazreti Hamza Cami",
+      "lat": 37.1684372,
+      "lon": 33.2441456,
+      "tags": {
+        "name": "Hazreti Hamza Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/309886976",
+      "name": "Hazreti Osman Cami",
+      "lat": 37.1801148,
+      "lon": 33.1855628,
+      "tags": {
+        "name": "Hazreti Osman Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/1302806612",
+      "name": "Hoca Ahmet Yesevi Cami",
+      "lat": 37.1658567,
+      "lon": 33.2433084,
+      "tags": {
+        "name": "Hoca Ahmet Yesevi Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/360133754",
+      "name": "Hüyükburun Mahallesi Camii",
+      "lat": 37.3620925,
+      "lon": 33.6430956,
+      "tags": {
+        "name": "Hüyükburun Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Ayrancı",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/335570591",
+      "name": "Hz. Ebu Bekir Camii",
+      "lat": 37.1882672,
+      "lon": 33.2319793,
+      "tags": {
+        "name": "Hz. Ebu Bekir Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/9901261519",
+      "name": "Ince su Höhle",
+      "lat": 37.0858072,
+      "lon": 33.663707,
+      "tags": {
+        "name": "Ince su Höhle",
+        "tourism": "viewpoint"
+      }
+    },
+    {
+      "osm": "node/9901276417",
+      "name": "Incesu mağrası",
+      "lat": 37.0859239,
+      "lon": 33.663688,
+      "tags": {
+        "name": "Incesu mağrası",
+        "historic": "monument"
+      }
+    },
+    {
+      "osm": "relation/11291999",
+      "name": "İbrala Baraj Gölü",
+      "lat": 37.1964299,
+      "lon": 33.405847,
+      "tags": {
+        "name": "İbrala Baraj Gölü",
+        "name:en": "Ibrala Reservoir",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/221363590",
+      "name": "İbrala Barajı",
+      "lat": 37.217095,
+      "lon": 33.3954023,
+      "tags": {
+        "name": "İbrala Barajı",
+        "name:en": "Ibrala Dam",
+        "waterway": "dam",
+        "wikipedia": "tr:İbrala Barajı"
+      }
+    },
+    {
+      "osm": "way/825115976",
+      "name": "İbrala Barajı",
+      "lat": 37.1964299,
+      "lon": 33.405847,
+      "tags": {
+        "name": "İbrala Barajı",
+        "natural": "water",
+        "water": "reservoir",
+        "wikidata": "Q8080038",
+        "wikipedia": "tr:İbrala Barajı"
+      }
+    },
+    {
+      "osm": "way/175700537",
+      "name": "İmam-ı Azam Camii",
+      "lat": 37.1689937,
+      "lon": 33.2282065,
+      "tags": {
+        "name": "İmam-ı Azam Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/303028002",
+      "name": "İmam-ı Gazali Cami",
+      "lat": 37.1574367,
+      "lon": 33.2671474,
+      "tags": {
+        "name": "İmam-ı Gazali Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/335570571",
+      "name": "İmamoğlu Camii",
+      "lat": 37.2585562,
+      "lon": 33.4170304,
+      "tags": {
+        "name": "İmamoğlu Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/245811072",
+      "name": "İmaret Cami",
+      "lat": 37.180417,
+      "lon": 33.2127722,
+      "tags": {
+        "name": "İmaret Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman",
+        "wikidata": "Q132134073"
+      }
+    },
+    {
+      "osm": "node/11253514606",
+      "name": "İmren Park Restoran",
+      "lat": 36.6398528,
+      "lon": 32.8971415,
+      "tags": {
+        "name": "İmren Park Restoran",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/5555860821",
+      "name": "İncesu Mağarası",
+      "lat": 37.0872031,
+      "lon": 33.6633834,
+      "tags": {
+        "name": "İncesu Mağarası",
+        "name:en": "Entry of Incesu Cave",
+        "tourism": "attraction",
+        "natural": "cave_entrance"
+      }
+    },
+    {
+      "osm": "node/5557129421",
+      "name": "İnci Pizza",
+      "lat": 37.1850456,
+      "lon": 33.213761,
+      "tags": {
+        "name": "İnci Pizza",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/309895345",
+      "name": "İnekcioğlu Cami",
+      "lat": 37.1732974,
+      "lon": 33.2349392,
+      "tags": {
+        "name": "İnekcioğlu Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "node/4348209389",
+      "name": "Kamil bufe 'vdc'",
+      "lat": 37.1806919,
+      "lon": 33.223461,
+      "tags": {
+        "name": "Kamil bufe 'vdc'",
+        "amenity": "fast_food",
+        "addr:street": "İbrahim Öktem Caddesi"
+      }
+    },
+    {
+      "osm": "relation/5744304",
+      "name": "Kampüs Cami",
+      "lat": 37.1750892,
+      "lon": 33.2528482,
+      "tags": {
+        "name": "Kampüs Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "node/4346580190",
+      "name": "Karadut",
+      "lat": 37.157008,
+      "lon": 32.8220989,
+      "tags": {
+        "name": "Karadut",
+        "name:tr": "Karadut",
+        "tourism": "alpine_hut"
+      }
+    },
+    {
+      "osm": "way/1124937640",
+      "name": "Karaman Bey Türbesi",
+      "lat": 36.7778431,
+      "lon": 32.8856756,
+      "tags": {
+        "name": "Karaman Bey Türbesi",
+        "historic": "tomb",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "relation/2344934",
+      "name": "Karaman Kalesi",
+      "lat": 37.1820307,
+      "lon": 33.2061604,
+      "tags": {
+        "name": "Karaman Kalesi",
+        "name:en": "Karaman Castle",
+        "tourism": "attraction",
+        "historic": "castle",
+        "building": "yes",
+        "wikidata": "Q14623443",
+        "wikipedia": "en:Karaman Castle"
+      }
+    },
+    {
+      "osm": "node/7883373737",
+      "name": "Karaman Kent Otel",
+      "lat": 37.1845751,
+      "lon": 33.2192857,
+      "tags": {
+        "name": "Karaman Kent Otel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "way/998973655",
+      "name": "Karaman Müzesi",
+      "lat": 37.1825601,
+      "lon": 33.2116818,
+      "tags": {
+        "name": "Karaman Müzesi",
+        "tourism": "museum",
+        "building": "yes",
+        "addr:city": "Karaman",
+        "wikidata": "Q28220988",
+        "wikipedia": "tr:Karaman Müzesi"
+      }
+    },
+    {
+      "osm": "way/685082522",
+      "name": "Karaman OSB Cami",
+      "lat": 37.2129369,
+      "lon": 33.3063995,
+      "tags": {
+        "name": "Karaman OSB Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/7764880570",
+      "name": "Karaman Polis Evi",
+      "lat": 37.1888279,
+      "lon": 33.2292204,
+      "tags": {
+        "name": "Karaman Polis Evi",
+        "tourism": "guest_house",
+        "addr:street": "ereğli",
+        "addr:district": "merkez",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/1193910293",
+      "name": "Katranlı Mahallesi Camii",
+      "lat": 36.7456768,
+      "lon": 32.7475459,
+      "tags": {
+        "name": "Katranlı Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Ermenek",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/1193521416",
+      "name": "Kavuklar Mahallesi Camii",
+      "lat": 37.5196318,
+      "lon": 33.6067369,
+      "tags": {
+        "name": "Kavuklar Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Ayrancı",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "node/10287983964",
+      "name": "Kayaönü Maağarası",
+      "lat": 36.6269306,
+      "lon": 32.9835052,
+      "tags": {
+        "name": "Kayaönü Maağarası",
+        "natural": "cave_entrance"
+      }
+    },
+    {
+      "osm": "node/5554534624",
+      "name": "Kazım Karabekir Anıtı",
+      "lat": 37.1889442,
+      "lon": 33.2190166,
+      "tags": {
+        "name": "Kazım Karabekir Anıtı",
+        "historic": "monument"
+      }
+    },
+    {
+      "osm": "way/175789871",
+      "name": "Kerti Höyük",
+      "lat": 37.3492806,
+      "lon": 33.3618884,
+      "tags": {
+        "name": "Kerti Höyük",
+        "alt_name": "Derbe Höyük;Derbe Kerti Höyük;Kerti Hüyük",
+        "tourism": "attraction",
+        "historic": "archaeological_site",
+        "man_made": "mound",
+        "wikidata": "Q32183461"
+      }
+    },
+    {
+      "osm": "way/1159573892",
+      "name": "Kethane Camii",
+      "lat": 37.1801617,
+      "lon": 33.2227223,
+      "tags": {
+        "name": "Kethane Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "wikidata": "Q127786960"
+      }
+    },
+    {
+      "osm": "way/245811075",
+      "name": "Kırmahalle Büyük Cami",
+      "lat": 37.1855637,
+      "lon": 33.224039,
+      "tags": {
+        "name": "Kırmahalle Büyük Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "node/10237977737",
+      "name": "Kısmet pastanesi",
+      "lat": 36.6394205,
+      "lon": 32.8890794,
+      "tags": {
+        "name": "Kısmet pastanesi",
+        "shop": "pastry"
+      }
+    },
+    {
+      "osm": "way/689383248",
+      "name": "Kışlacık Mahallesi Camii",
+      "lat": 36.6646284,
+      "lon": 32.7992802,
+      "tags": {
+        "name": "Kışlacık Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Ermenek",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "node/6860511686",
+      "name": "Kızılay Öğrenci Yurdu",
+      "lat": 37.1867322,
+      "lon": 33.2284075,
+      "tags": {
+        "name": "Kızılay Öğrenci Yurdu",
+        "tourism": "hostel"
+      }
+    },
+    {
+      "osm": "way/1187667456",
+      "name": "Konerkon Otel Plaza",
+      "lat": 36.6392108,
+      "lon": 32.8883894,
+      "tags": {
+        "name": "Konerkon Otel Plaza",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "node/2447206387",
+      "name": "Korkmaz",
+      "lat": 36.6796803,
+      "lon": 32.6162511,
+      "tags": {
+        "name": "Korkmaz",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/6860516385",
+      "name": "Lokanta",
+      "lat": 37.1769987,
+      "lon": 33.2571737,
+      "tags": {
+        "name": "Lokanta",
+        "amenity": "restaurant",
+        "cuisine": "chicken;steak_house;kebab",
+        "addr:street": "İbrahim Öktem Caddesi"
+      }
+    },
+    {
+      "osm": "way/175789879",
+      "name": "Madenşehri Mahallesi Camii",
+      "lat": 37.4394564,
+      "lon": 33.164953,
+      "tags": {
+        "name": "Madenşehri Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/175790323",
+      "name": "Mahalaç Şapeli",
+      "lat": 37.3992762,
+      "lon": 33.147563,
+      "tags": {
+        "name": "Mahalaç Şapeli",
+        "name:en": "Mahalaç Chapel",
+        "tourism": "attraction",
+        "historic": "ruins"
+      }
+    },
+    {
+      "osm": "way/309895337",
+      "name": "Marangozlar Cami",
+      "lat": 37.182379,
+      "lon": 33.2246276,
+      "tags": {
+        "name": "Marangozlar Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/175867663",
+      "name": "Mennan Kalesi",
+      "lat": 36.5537313,
+      "lon": 33.0492537,
+      "tags": {
+        "name": "Mennan Kalesi",
+        "name:en": "Mennan Castle",
+        "historic": "ruins"
+      }
+    },
+    {
+      "osm": "way/1353138509",
+      "name": "Mersin Çamlıyayla Cehennem Deresi Yaban Hayatı Geliştirme Sahası",
+      "lat": 37.2059752,
+      "lon": 34.3832656,
+      "tags": {
+        "name": "Mersin Çamlıyayla Cehennem Deresi Yaban Hayatı Geliştirme Sahası",
+        "leisure": "nature_reserve"
+      }
+    },
+    {
+      "osm": "way/245811118",
+      "name": "Mescid-i Aksa Cami",
+      "lat": 37.170547,
+      "lon": 33.2505345,
+      "tags": {
+        "name": "Mescid-i Aksa Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/1214606979",
+      "name": "Meydan Rüstempaşa Camii",
+      "lat": 36.6403297,
+      "lon": 32.8849879,
+      "tags": {
+        "name": "Meydan Rüstempaşa Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "wikidata": "Q127642999"
+      }
+    },
+    {
+      "osm": "way/309886978",
+      "name": "Molla Hamza Cami",
+      "lat": 37.1750874,
+      "lon": 33.1750319,
+      "tags": {
+        "name": "Molla Hamza Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/309876118",
+      "name": "Nalbastı Camii",
+      "lat": 37.228954,
+      "lon": 32.9555926,
+      "tags": {
+        "name": "Nalbastı Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "wikidata": "Q127787157"
+      }
+    },
+    {
+      "osm": "way/250302383",
+      "name": "Organize Sanayi Camii",
+      "lat": 37.2209525,
+      "lon": 33.3131068,
+      "tags": {
+        "name": "Organize Sanayi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/309899657",
+      "name": "Osmanlı Prestij Otel (***)",
+      "lat": 37.158261,
+      "lon": 33.2587466,
+      "tags": {
+        "name": "Osmanlı Prestij Otel (***)",
+        "tourism": "hotel",
+        "building": "yes",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/386168214",
+      "name": "Öğretmenevi",
+      "lat": 37.1860719,
+      "lon": 33.2193455,
+      "tags": {
+        "name": "Öğretmenevi",
+        "tourism": "hotel",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/309876138",
+      "name": "Ökeş Camii",
+      "lat": 37.1939562,
+      "lon": 33.0297933,
+      "tags": {
+        "name": "Ökeş Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/1215327688",
+      "name": "Özyurt Köyü Camii",
+      "lat": 37.250543,
+      "lon": 32.876903,
+      "tags": {
+        "name": "Özyurt Köyü Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "wikidata": "Q127787953"
+      }
+    },
+    {
+      "osm": "node/1876538612",
+      "name": "Park Cafe",
+      "lat": 37.1950913,
+      "lon": 33.0267425,
+      "tags": {
+        "name": "Park Cafe",
+        "amenity": "cafe",
+        "cuisine": "turkish"
+      }
+    },
+    {
+      "osm": "node/6683964329",
+      "name": "Pharax - Fariske (Gőktepe)",
+      "lat": 36.5980797,
+      "lon": 32.6289171,
+      "tags": {
+        "name": "Pharax - Fariske (Gőktepe)",
+        "historic": "ruins"
+      }
+    },
+    {
+      "osm": "way/175899651",
+      "name": "Pınarkaya Höyüğü",
+      "lat": 37.110666,
+      "lon": 33.7242146,
+      "tags": {
+        "name": "Pınarkaya Höyüğü",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/286436621",
+      "name": "Pirahmet Cami",
+      "lat": 37.1808886,
+      "lon": 33.2073427,
+      "tags": {
+        "name": "Pirahmet Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman",
+        "wikidata": "Q127787976"
+      }
+    },
+    {
+      "osm": "way/309895342",
+      "name": "Piri Reis Cami",
+      "lat": 37.1907719,
+      "lon": 33.2236818,
+      "tags": {
+        "name": "Piri Reis Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "node/5324744132",
+      "name": "Pirireis Aile Çay Bahçesi",
+      "lat": 37.1922977,
+      "lon": 33.2299,
+      "tags": {
+        "name": "Pirireis Aile Çay Bahçesi",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "way/386129049",
+      "name": "R.Hoca Camii",
+      "lat": 37.2038789,
+      "lon": 33.0304889,
+      "tags": {
+        "name": "R.Hoca Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/845825973",
+      "name": "Roman bridge",
+      "lat": 37.0581844,
+      "lon": 32.8073626,
+      "tags": {
+        "name": "Roman bridge",
+        "historic": "archaeological_site"
+      }
+    },
+    {
+      "osm": "way/175789877",
+      "name": "Salur Höyük",
+      "lat": 37.3033557,
+      "lon": 33.3284825,
+      "tags": {
+        "name": "Salur Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound",
+        "wikidata": "Q132182730"
+      }
+    },
+    {
+      "osm": "way/1192657224",
+      "name": "Salur Mahallesi Camii",
+      "lat": 37.3117075,
+      "lon": 33.3299545,
+      "tags": {
+        "name": "Salur Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/401616193",
+      "name": "Sarıevliler  Baraj Gölü",
+      "lat": 36.7669762,
+      "lon": 32.5663697,
+      "tags": {
+        "name": "Sarıevliler  Baraj Gölü",
+        "alt_name": "Çevlik Göleti",
+        "natural": "water"
+      }
+    },
+    {
+      "osm": "way/401616192",
+      "name": "Sarıveliler Barajı",
+      "lat": 36.7599209,
+      "lon": 32.5754841,
+      "tags": {
+        "name": "Sarıveliler Barajı",
+        "waterway": "dam",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/101356437",
+      "name": "Selcuklu Hotel",
+      "lat": 36.6282093,
+      "lon": 32.9042534,
+      "tags": {
+        "name": "Selcuklu Hotel",
+        "tourism": "hotel",
+        "building": "yes",
+        "addr:street": "Keleşoğlu Cad."
+      }
+    },
+    {
+      "osm": "way/335570580",
+      "name": "Selerek Ağılönü Camii",
+      "lat": 37.2365334,
+      "lon": 33.3731393,
+      "tags": {
+        "name": "Selerek Ağılönü Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "node/6937243885",
+      "name": "Simit Kafe",
+      "lat": 37.1859088,
+      "lon": 33.2266833,
+      "tags": {
+        "name": "Simit Kafe",
+        "amenity": "cafe",
+        "cuisine": "bagel;breakfast;savory_pancakes;tea;coffee_shop"
+      }
+    },
+    {
+      "osm": "way/1214604011",
+      "name": "Sipas Cami",
+      "lat": 36.640066,
+      "lon": 32.8885233,
+      "tags": {
+        "name": "Sipas Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "wikidata": "Q127788091"
+      }
+    },
+    {
+      "osm": "way/245811110",
+      "name": "Siyahser Camii",
+      "lat": 37.1726654,
+      "lon": 33.2186883,
+      "tags": {
+        "name": "Siyahser Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "wikidata": "Q127788096"
+      }
+    },
+    {
+      "osm": "way/1193992694",
+      "name": "Söğütlü Mahallesi Camii",
+      "lat": 36.7155193,
+      "lon": 32.7187132,
+      "tags": {
+        "name": "Söğütlü Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/309899665",
+      "name": "Sudurağı Büyük Camii",
+      "lat": 37.2897511,
+      "lon": 33.3679598,
+      "tags": {
+        "name": "Sudurağı Büyük Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/844955275",
+      "name": "Şehitler Camii",
+      "lat": 37.4297883,
+      "lon": 33.2998058,
+      "tags": {
+        "name": "Şehitler Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "node/11253514608",
+      "name": "Şelale Kafe Restaurant ve Nargile SAlonu",
+      "lat": 36.6367215,
+      "lon": 32.8934155,
+      "tags": {
+        "name": "Şelale Kafe Restaurant ve Nargile SAlonu",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/245811109",
+      "name": "Şeyh Ali Sultan Cami",
+      "lat": 37.1759742,
+      "lon": 33.2037068,
+      "tags": {
+        "name": "Şeyh Ali Sultan Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/245811079",
+      "name": "Şeyh Edibali Cami",
+      "lat": 37.1585754,
+      "lon": 33.2395237,
+      "tags": {
+        "name": "Şeyh Edibali Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/309899655",
+      "name": "Şeyh Şamil Cami",
+      "lat": 37.1648757,
+      "lon": 33.2391489,
+      "tags": {
+        "name": "Şeyh Şamil Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/303028003",
+      "name": "Tabduk Emre Cami",
+      "lat": 37.1588472,
+      "lon": 33.2484722,
+      "tags": {
+        "name": "Tabduk Emre Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/245812095",
+      "name": "Tarihi Hamam",
+      "lat": 37.1788237,
+      "lon": 33.2190338,
+      "tags": {
+        "name": "Tarihi Hamam",
+        "tourism": "attraction",
+        "building": "yes",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "node/5554962021",
+      "name": "Tarihi tahıl ambarları",
+      "lat": 37.1398063,
+      "lon": 33.6062184,
+      "tags": {
+        "name": "Tarihi tahıl ambarları",
+        "name:en": "Historical granaries",
+        "tourism": "attraction"
+      }
+    },
+    {
+      "osm": "way/309886975",
+      "name": "Terminal Camii",
+      "lat": 37.1833621,
+      "lon": 33.1947562,
+      "tags": {
+        "name": "Terminal Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/245811081",
+      "name": "Toki Halid-i Bağdadi Cami",
+      "lat": 37.1522468,
+      "lon": 33.2463144,
+      "tags": {
+        "name": "Toki Halid-i Bağdadi Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/993683702",
+      "name": "Tol Medrese",
+      "lat": 36.6390131,
+      "lon": 32.8878496,
+      "tags": {
+        "name": "Tol Medrese",
+        "alt_name": "Tolmedrese",
+        "tourism": "museum",
+        "building": "yes",
+        "wikidata": "Q131741411"
+      }
+    },
+    {
+      "osm": "node/10237999402",
+      "name": "Toros Döner",
+      "lat": 36.6390962,
+      "lon": 32.8891972,
+      "tags": {
+        "name": "Toros Döner",
+        "amenity": "fast_food"
+      }
+    },
+    {
+      "osm": "node/13478823901",
+      "name": "Turcalar mahallesi Fatih camii",
+      "lat": 36.6883827,
+      "lon": 32.6094758,
+      "tags": {
+        "name": "Turcalar mahallesi Fatih camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim"
+      }
+    },
+    {
+      "osm": "node/10289891247",
+      "name": "Turkuaz Mesire Alani & Restorant",
+      "lat": 36.6027032,
+      "lon": 32.8754506,
+      "tags": {
+        "name": "Turkuaz Mesire Alani & Restorant",
+        "amenity": "restaurant",
+        "cuisine": "turkish"
+      }
+    },
+    {
+      "osm": "node/6860516285",
+      "name": "Türk Dili Anıtı",
+      "lat": 37.1911526,
+      "lon": 33.2296391,
+      "tags": {
+        "name": "Türk Dili Anıtı",
+        "historic": "memorial"
+      }
+    },
+    {
+      "osm": "way/309886985",
+      "name": "Ulu Cami",
+      "lat": 37.1778866,
+      "lon": 33.2133743,
+      "tags": {
+        "name": "Ulu Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/104496763",
+      "name": "Ulu Camii",
+      "lat": 37.2598508,
+      "lon": 33.8741849,
+      "tags": {
+        "name": "Ulu Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Ayrancı",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/386129050",
+      "name": "Ulu Camii",
+      "lat": 37.1954109,
+      "lon": 33.0285004,
+      "tags": {
+        "name": "Ulu Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/1192663897",
+      "name": "Ulu Mahallesi Camii",
+      "lat": 37.3746247,
+      "lon": 33.6914426,
+      "tags": {
+        "name": "Ulu Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Ayrancı",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/386119420",
+      "name": "Uygulama Oteli",
+      "lat": 37.1797827,
+      "lon": 33.2462657,
+      "tags": {
+        "name": "Uygulama Oteli",
+        "tourism": "guest_house",
+        "building": "yes",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/268929701",
+      "name": "Veysel Karani Cami",
+      "lat": 37.1776545,
+      "lon": 33.1945529,
+      "tags": {
+        "name": "Veysel Karani Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/860366212",
+      "name": "Yarıkkuyu Mahallesi Camii",
+      "lat": 37.2569544,
+      "lon": 33.7039403,
+      "tags": {
+        "name": "Yarıkkuyu Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Ayrancı",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/491379095",
+      "name": "Yavuz Sultan Selim Camii",
+      "lat": 37.1725759,
+      "lon": 33.2422033,
+      "tags": {
+        "name": "Yavuz Sultan Selim Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/7883397646",
+      "name": "Yemen Kahvesi",
+      "lat": 37.1858748,
+      "lon": 33.2138459,
+      "tags": {
+        "name": "Yemen Kahvesi",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "way/825114188",
+      "name": "Yeni Minare Camii",
+      "lat": 37.183532,
+      "lon": 33.2160228,
+      "tags": {
+        "name": "Yeni Minare Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "wikidata": "Q127788330"
+      }
+    },
+    {
+      "osm": "way/1193905894",
+      "name": "Yolbaşı Camii",
+      "lat": 36.6680383,
+      "lon": 32.7201199,
+      "tags": {
+        "name": "Yolbaşı Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Ermenek",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "node/1876652515",
+      "name": "Yollarbaşı Çarşamba Pazarı",
+      "lat": 37.1934217,
+      "lon": 33.0285581,
+      "tags": {
+        "name": "Yollarbaşı Çarşamba Pazarı",
+        "amenity": "marketplace"
+      }
+    },
+    {
+      "osm": "way/177203286",
+      "name": "Yollarbaşı Hüyüğü",
+      "lat": 37.1979248,
+      "lon": 33.0271782,
+      "tags": {
+        "name": "Yollarbaşı Hüyüğü",
+        "alt_name": "Yollarbaşı Hüyük;Lystra Höyüğü",
+        "tourism": "attraction",
+        "historic": "archaeological_site",
+        "man_made": "mound",
+        "leisure": "park"
+      }
+    },
+    {
+      "osm": "way/658653249",
+      "name": "Yunus Emre Camii",
+      "lat": 37.1824982,
+      "lon": 33.2203612,
+      "tags": {
+        "name": "Yunus Emre Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "wikidata": "Q132134423"
+      }
+    },
+    {
+      "osm": "way/309899649",
+      "name": "Yunus Mahallesi Cami",
+      "lat": 37.1517116,
+      "lon": 33.25064,
+      "tags": {
+        "name": "Yunus Mahallesi Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/309886992",
+      "name": "Z. Abidin Ağa Cami",
+      "lat": 37.1786223,
+      "lon": 33.2204383,
+      "tags": {
+        "name": "Z. Abidin Ağa Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/309895346",
+      "name": "Zembilli Ali Efendi Cami",
+      "lat": 37.1700181,
+      "lon": 33.2358272,
+      "tags": {
+        "name": "Zembilli Ali Efendi Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "node/10287664690",
+      "name": "Zenonopolis",
+      "lat": 36.7003985,
+      "lon": 32.6897662,
+      "tags": {
+        "name": "Zenonopolis",
+        "historic": "archaeological_site"
+      }
+    },
+    {
+      "osm": "way/1125463630",
+      "name": "Zeyve Lavanta Tatil Köyü",
+      "lat": 36.4946506,
+      "lon": 32.9415595,
+      "tags": {
+        "name": "Zeyve Lavanta Tatil Köyü",
+        "tourism": "chalet_area"
+      }
+    },
+    {
+      "osm": "node/4930981142",
+      "name": "Zeyve Pazarı",
+      "lat": 36.4937852,
+      "lon": 32.9408395,
+      "tags": {
+        "name": "Zeyve Pazarı",
+        "tourism": "yes",
+        "place": "locality"
+      }
+    },
+    {
+      "osm": "node/10291894101",
+      "name": "Zeyve Şelale Restoran",
+      "lat": 36.4933967,
+      "lon": 32.9402414,
+      "tags": {
+        "name": "Zeyve Şelale Restoran",
+        "amenity": "restaurant",
+        "cuisine": "turkish"
+      }
+    },
+    {
+      "osm": "node/10291894103",
+      "name": "Zeyve Yörem Aile et-Balık Resteaurant",
+      "lat": 36.4933601,
+      "lon": 32.9400026,
+      "tags": {
+        "name": "Zeyve Yörem Aile et-Balık Resteaurant",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/245811107",
+      "name": "Zinnureyn Cami",
+      "lat": 37.1794501,
+      "lon": 33.197985,
+      "tags": {
+        "name": "Zinnureyn Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Karaman"
+      }
+    },
+    {
+      "osm": "way/502436817",
+      "name": "Ziya Efendi Köprüsü",
+      "lat": 37.3870094,
+      "lon": 33.6372232,
+      "tags": {
+        "name": "Ziya Efendi Köprüsü",
+        "tourism": "attraction",
+        "bridge": "yes",
+        "highway": "footway",
+        "wikidata": "Q131403108"
+      }
+    },
+    {
+      "osm": "node/5334102794",
+      "name": "Zümra Mayalı",
+      "lat": 37.1829726,
+      "lon": 33.2017084,
+      "tags": {
+        "name": "Zümra Mayalı",
+        "shop": "bakery"
+      }
+    }
+  ]
+}

@@ -1,0 +1,377 @@
+{
+  "schemaVersion": 1,
+  "province": 61,
+  "updatedOn": "2026-12-14",
+  "places": [
+    {
+      "id": "61-sumela-manastiri",
+      "name": "Sümela Manastırı",
+      "district": "Maçka",
+      "kind": "kilise",
+      "lat": 40.69011,
+      "lon": 39.65839,
+      "why": "Altındere Vadisi'nde, Karadağ'ın sarp kayalığına vadi tabanından yaklaşık 300 m yukarıda kurulmuş manastır; geleneğe göre 4. yüzyılın sonunda kuruldu. Kaya kilisesi ve fresk kaplı şapelleri gezilir; kaya güvenliği işlerinin ilk aşamasından sonra Haziran 2026'da yeniden açıldı.",
+      "sources": [
+        "Trabzon İl Kültür ve Turizm Müdürlüğü",
+        "goturkiye.com",
+        "Takvim",
+        "Wikidata",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda",
+        "YouTube: Atakan & Cemile"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "61-uzungol",
+      "name": "Uzungöl",
+      "district": "Çaykara",
+      "kind": "gol",
+      "lat": 40.61912,
+      "lon": 40.29456,
+      "why": "Yaklaşık 1.090 m yükseklikte, yamaçtan kopan toprağın dereyi tıkamasıyla oluşmuş set gölü; çevresi ladin ormanlarıyla çevrilidir. Özel çevre koruma bölgesi içindedir; Trabzon'a yaklaşık 99, Çaykara'ya 19 km uzaklıktadır.",
+      "sources": [
+        "Trabzon İl Kültür ve Turizm Müdürlüğü",
+        "Küre Ansiklopedi",
+        "Wikidata",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "61-ayasofya-camii",
+      "name": "Trabzon Ayasofya Camii ve Müzesi",
+      "district": "Ortahisar",
+      "kind": "cami",
+      "lat": 41.00309,
+      "lon": 39.69611,
+      "why": "Trabzon İmparatorluğu döneminde 1238-1263 arasında yapılan kilise; kubbedeki Pantokrator ve İncil sahneli freskleri, yer mozaiği ve 1427 tarihli çan kulesiyle bilinir. 1964-2013 arası müzeydi, 2013'te yeniden cami oldu; freskler namaz vakitlerinde perdeyle örtülür.",
+      "sources": [
+        "Trabzon İl Kültür ve Turizm Müdürlüğü",
+        "Wikipedia (en)",
+        "CNN Türk",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "61-ataturk-kosku",
+      "name": "Atatürk Köşkü",
+      "district": "Ortahisar",
+      "kind": "muze",
+      "lat": 40.97978,
+      "lon": 39.69748,
+      "why": "Soğuksu sırtındaki çam koruluğunda, 19. yüzyılda yazlık olarak yapılan Avrupa üsluplu beyaz köşk. Atatürk 1924, 1930 ve 1937'de burada kaldı; 1937'deki ziyaretinde mülklerini millete bağışlama kararını burada verdi. 1942'den beri müzedir.",
+      "sources": [
+        "Trabzon İl Kültür ve Turizm Müdürlüğü",
+        "goturkiye.com",
+        "Wikidata",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "61-boztepe",
+      "name": "Boztepe",
+      "district": "Ortahisar",
+      "kind": "doga",
+      "lat": 40.99861,
+      "lon": 39.73029,
+      "why": "Şehrin ve limanın üzerindeki tepede çay bahçeleri ve seyir terası bulunur; Trabzonluların manzara eşliğinde çay içtiği yerdir. Tepede Ahi Evren Dede Camii ve Türbesi, yamaçlarında Kızlar ve Kaymaklı manastırları vardır.",
+      "sources": [
+        "Trabzon İl Kültür ve Turizm Müdürlüğü",
+        "goturkiye.com",
+        "Wikidata",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "61-trabzon-kalesi",
+      "name": "Trabzon Kalesi ve Surları",
+      "district": "Ortahisar",
+      "kind": "kale",
+      "lat": 41.00371,
+      "lon": 39.71978,
+      "why": "Kentin adının bağlandığı masa biçimli sırtı çevreleyen surlar Yukarı, Orta ve Aşağı Hisar olarak üç bölümdür; en eski kısımlarının Roma dönemine gittiği kabul edilir. Surların bir bölümü yıkık; kale kazılarından çıkan buluntular Trabzon Müzesi'nde sergilenir.",
+      "sources": [
+        "Trabzon İl Kültür ve Turizm Müdürlüğü",
+        "goturkiye.com",
+        "Türkiye Gazetesi",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "61-zagnos-vadisi",
+      "name": "Zağnos Vadisi ve Zağnos Köprüsü",
+      "district": "Ortahisar",
+      "kind": "tarihi-alan",
+      "lat": 41.00449,
+      "lon": 39.71762,
+      "why": "Orta Hisar'ın batısındaki vadi boyunca surlar izlenir. Üst üste iki kemerli Zağnos Köprüsü surların Zindan ve İmaret kapılarını birbirine bağlar; yanındaki dört köşeli, kesme taş Zağnos Burcu bir dönem zindan olarak kullanıldı. Gitmeden bakılmalı.",
+      "sources": [
+        "Trabzon İl Kültür ve Turizm Müdürlüğü",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "61-gulbahar-hatun-camii",
+      "name": "Gülbahar Hatun Camii",
+      "district": "Ortahisar",
+      "kind": "cami",
+      "lat": 41.00339,
+      "lon": 39.71607,
+      "why": "Yavuz Sultan Selim'in annesi Gülbahar Hatun adına 1514'te bir külliyenin parçası olarak yapılan cami, Zağnos Köprüsü'nün yakınındadır. Külliyeden yalnızca cami ve Gülbahar Hatun'un türbesi günümüze ulaştı. Gitmeden bakılmalı.",
+      "sources": [
+        "Trabzon İl Kültür ve Turizm Müdürlüğü",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "61-yeni-cuma-camii",
+      "name": "Yeni Cuma Camii",
+      "district": "Ortahisar",
+      "kind": "cami",
+      "lat": 41.00104,
+      "lon": 39.72214,
+      "why": "Kentin koruyucu azizi Eugenios'a adanmış üç nefli kiliseden dönüştürülen cami; 1291 tarihli bir yazıt taşır, bugünkü biçimi büyük olasılıkla 14. yüzyıldan kalmadır. Fetihten sonra minare ve kuzey kapısı eklendi. Gitmeden bakılmalı.",
+      "sources": [
+        "Trabzon İl Kültür ve Turizm Müdürlüğü",
+        "Wikidata",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "61-kizlar-manastiri",
+      "name": "Kızlar Manastırı",
+      "district": "Ortahisar",
+      "kind": "kilise",
+      "lat": 40.99854,
+      "lon": 39.72896,
+      "why": "Boztepe yamacında, III. Aleksios döneminde (1349-1390) kurulduğu kabul edilen manastır; kaya kilisesi, kutsal su kaynağı ve şapeli vardır, bugünkü biçimini 19. yüzyılda aldı. Eylül 2021'de biten onarımdan sonra gezilebiliyor ve sanat etkinliklerine ev sahipliği yapıyor.",
+      "sources": [
+        "Trabzon İl Kültür ve Turizm Müdürlüğü",
+        "İstiklal",
+        "Wikidata",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "61-trabzon-muzesi",
+      "name": "Trabzon Müzesi (Kostaki Konağı)",
+      "district": "Ortahisar",
+      "kind": "muze",
+      "lat": 41.00501,
+      "lon": 39.72655,
+      "why": "Zeytinlik Caddesi'nde, 20. yüzyıl başında banker Kostaki Teofilaktos için yapılan konak müzedir. Uzun onarımdan sonra 30 Mayıs 2025'te yeniden açıldı; Düzköy'deki Koskarlı Mağarası'ndan çıkan yaklaşık 10.000 yıllık taş aletler ve Akçakale buluntuları sergilenir.",
+      "sources": [
+        "Trabzon İl Kültür ve Turizm Müdürlüğü",
+        "Türkiye Gazetesi",
+        "Hürriyet Daily News",
+        "Wikidata",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "61-cal-magarasi",
+      "name": "Çal Mağarası",
+      "district": "Düzköy",
+      "kind": "magara",
+      "lat": 40.86502,
+      "lon": 39.37933,
+      "why": "Yaklaşık 1.050 m yükseklikteki mağaranın keşfedilen uzunluğu yaklaşık 8 km, gezilebilen bölümü yaklaşık 1 km. İçinde yeraltı suyu, küçük bir şelale ve göl, sarkıt ve dikitler vardır; yıl boyu açıktır, 2025'te yaklaşık 178.500 kişi gezdi.",
+      "sources": [
+        "Trabzon İl Kültür ve Turizm Müdürlüğü",
+        "Küre Ansiklopedi",
+        "Hürriyet Daily News",
+        "Wikidata",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "61-hidirnebi-yaylasi",
+      "name": "Hıdırnebi Yaylası",
+      "district": "Akçaabat",
+      "kind": "doga",
+      "lat": 40.95602,
+      "lon": 39.43394,
+      "why": "Şehre yakın, yaklaşık 1.600 m yükseklikteki yayla; yanındaki Balıklı Göl ve sonbahar renkleriyle ilgi görür, yamaç paraşütü kalkış alanı olarak da anılır. Yayla şenliklerinin yapıldığı Dereçimeni yenilendi; Bakanlık yayla için bir turizm planı onayladı.",
+      "sources": [
+        "Trabzon İl Kültür ve Turizm Müdürlüğü",
+        "Karar",
+        "GZT"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "61-sultan-murat-yaylasi",
+      "name": "Sultan Murat Yaylası",
+      "district": "Çaykara",
+      "kind": "doga",
+      "lat": 40.6438,
+      "lon": 40.15143,
+      "why": "Çaykara'ya yaklaşık 25 km, yaklaşık 2.000 m yükseklikteki yayla adını geleneğe göre IV. Murat'ın 1635 İran seferinde burada konaklamasından alır. Birinci Dünya Savaşı'ndan kalma siperler ve bir şehitlik bulunur; yaz boyunca yaylacılar çıkar.",
+      "sources": [
+        "Trabzon İl Kültür ve Turizm Müdürlüğü",
+        "Küre Ansiklopedi",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "foods": [
+    {
+      "id": "61-akcaabat-koftesi",
+      "name": "Akçaabat Köftesi",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Dana etine yüzde 8-10 iç yağı, ekmek, sarımsak ve tuz katılarak yoğrulan; soğan, yumurta ve kimyon girmeyen köfte. Odun kömürünün alevsiz közünde pişirilir, yanında genellikle piyaz verilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "yemek.com",
+        "Trabzon İl Kültür ve Turizm Müdürlüğü",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "61-surmene-pidesi",
+      "name": "Sürmene Pidesi",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Elle açılan yuvarlak hamurun Sürmene'de yapılan tuzlu, eriyip uzayan köy peyniri ve tuzsuz tereyağıyla yüksek ısılı fırında pişirildiği pide; kenarlarına da tereyağı sürülür, yumurta isteğe bağlıdır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "yemek.com",
+        "Trabzon İl Kültür ve Turizm Müdürlüğü",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "61-hamsikoy-sutlaci",
+      "name": "Hamsiköy Sütlacı",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Maçka'nın Hamsiköy yöresindeki meralarda otlayan ineklerin yağlı sütüyle, nişasta katılmadan pirinç ve şekerle pişirilen sütlaç; litre süte yaklaşık 60 g pirinç girer. Fırında üstü kızartılabilir, genellikle fındıkla sunulur.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "yemek.com",
+        "CNN Türk",
+        "YouTube: Atakan & Cemile"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "61-vakfikebir-ekmegi",
+      "name": "Vakfıkebir Ekmeği",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Dinlendirilmiş buğday unundan ekşi mayayla yapılan 2-7 kg'lık iri somunlar; kızılağaç, meşe ya da gürgen odunuyla ısıtılan taş tabanlı fırında pişer ve günlerce bayatlamadan kalır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Trabzon İl Kültür ve Turizm Müdürlüğü",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "61-tonya-tereyagi",
+      "name": "Tonya Tereyağı",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Çoğu Jersey ırkı, doğal çayırlarda otlayan ineklerin sütünden önce yoğurt yapılıp ahşap yayıkta suyla çalkalanmasıyla elde edilir. Yüksek beta karoten içeriğinden sarımsı renklidir; ekşi ya da peynirimsi tat vermez.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "61-vakfikebir-kulek-peyniri",
+      "name": "Vakfıkebir Külek Peyniri",
+      "category": "peynir",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Tercihen koyun sütünden yapılan peynir, ladin tahtasından külek denen kaba çökelekle kat kat basılır; kap toprağa ya da fındık kabuğuna gömülerek 3-6 ay olgunlaştırılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "61-trabzon-kuymagi",
+      "name": "Trabzon Kuymağı",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Tereyağı, mısır unu ve yöre peyniriyle tavada pişirilen sıcak yemek; Karadeniz kahvaltısının temel parçalarındandır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Trabzon İl Kültür ve Turizm Müdürlüğü",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "61-hamsili-pilav",
+      "name": "Hamsili Pilav",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Pirincin taze hamsi ve otlarla birlikte fırında pişirildiği yöre yemeği. Hamsi Trabzon mutfağında çorbadan köfteye, pideden tatlıya pek çok yemeğin temelidir.",
+      "sources": [
+        "Trabzon İl Kültür ve Turizm Müdürlüğü",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "venues": [
+    {
+      "id": "61-kamiloglu-kofte-akcaabat",
+      "name": "Kamiloğlu Köfte (Akçaabat)",
+      "district": "Akçaabat",
+      "address": "Kavaklı Mahallesi, 1735 Sokak No:4",
+      "lat": null,
+      "lon": null,
+      "foods": [
+        "61-akcaabat-koftesi"
+      ],
+      "why": "Akçaabat'ta deniz kıyısındaki köfteci; köfte piyaz ve ayranla verilir, salonu ailelere uygundur. Kasım 2026 tarihli bir rehberde Akçaabat'ın önerilen köftecileri arasında sayılıyor, Haziran 2026'da bir yemek kanalının Trabzon bölümünde de yer aldı. Şubesi gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ]
+}

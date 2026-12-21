@@ -1,0 +1,393 @@
+{
+  "schemaVersion": 1,
+  "province": 67,
+  "updatedOn": "2026-12-14",
+  "places": [
+    {
+      "id": "67-gokgol-magarasi",
+      "name": "Gökgöl Mağarası",
+      "district": "Merkez",
+      "kind": "magara",
+      "lat": 41.44063,
+      "lon": 31.83297,
+      "why": "Şehrin güneydoğusunda, Erçek Deresi kıyısındaki 3.350 metrelik mağaranın 875 metresi ışıklandırılmış yürüyüş yolu ve köprülerle gezilir. Sarkıt ve dikitlerin yanında yeraltı deresi ve mercan fosilleri görülür; 2001'den beri ziyarete açık.",
+      "sources": [
+        "Zonguldak İl Kültür ve Turizm Müdürlüğü",
+        "Gazete Vatan",
+        "Wikipedia (en)",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "67-zonguldak-maden-muzesi",
+      "name": "Zonguldak Maden Müzesi",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 41.44737,
+      "lon": 31.81471,
+      "why": "Baştarla'da, 2016 sonunda açılan müzede 1840'tan bu yana havzada kullanılan aletler, ocak maketleri ve madenci yaşamına dair belgeler sergilenir. Rehberli Kömür Deneyim Ocağı için gitmeden kayıt koşuluna bakılmalı.",
+      "sources": [
+        "Zonguldak İl Kültür ve Turizm Müdürlüğü",
+        "24 Saat Gazetesi",
+        "Küre Ansiklopedi",
+        "enuygun",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "67-uzun-mehmet-aniti",
+      "name": "Uzun Mehmet Anıtı",
+      "district": "Merkez",
+      "kind": "diger",
+      "lat": 41.45639,
+      "lon": 31.79861,
+      "why": "Şehrin batısında, denizi gören tepede TTK'nın 1973'te diktiği anıt; 1829'da taşkömürünü bulduğu kabul edilen Ereğlili Uzun Mehmet'i bir asker ve bir madenciyle birlikte gösterir. 1983'te eklenen seyir teraslarından kıyı izlenir.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Zonguldak İl Kültür ve Turizm Müdürlüğü",
+        "goturkiye.com",
+        "Timetürk"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "67-kapuz-plaji",
+      "name": "Kapuz Plajı",
+      "district": "Merkez",
+      "kind": "doga",
+      "lat": 41.45639,
+      "lon": 31.79861,
+      "why": "Merkeze yaklaşık 3 km uzaklıktaki korunaklı koyda, belediyenin işlettiği yaklaşık 180 metrelik kum plajı; cankurtaran, duş ve kabinleri vardır, mavi bayraklı olarak tanıtılır. Yaz hafta sonlarında binlerce kişiyi ağırlar.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Gazete Vatan",
+        "Zonguldak İl Kültür ve Turizm Müdürlüğü",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "67-cehennemagzi-magaralari",
+      "name": "Cehennemağzı Mağaraları",
+      "district": "Ereğli",
+      "kind": "magara",
+      "lat": 41.29211,
+      "lon": 31.41424,
+      "why": "Antik çağda Akheron Vadisi denen yerdeki yan yana üç oyuk; söylenceye göre Herakles üç başlı Kerberos'u yeraltından buradan çıkardı. Birinde sütunlu, mozaik tabanlı bir erken Hristiyan ibadet yeri vardır; 2001'den beri ışıklandırılmış yolla gezilir.",
+      "sources": [
+        "Zonguldak İl Kültür ve Turizm Müdürlüğü",
+        "Wikipedia (en)",
+        "CNN Türk",
+        "enuygun",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "67-eregli-muzesi",
+      "name": "Karadeniz Ereğli Müzesi (Halil Paşa Konağı)",
+      "district": "Ereğli",
+      "kind": "muze",
+      "lat": 41.28211,
+      "lon": 31.41665,
+      "why": "Yalı Caddesi'ndeki 19. yüzyıl sonu Halil Paşa Konağı 1998'den beri müzedir: Filyos buluntuları, Helenistik, Roma ve Bizans mezar taşları, sikkeler, yöreye özgü elpek bezi ve eski bir Ereğli evi gibi döşenmiş üst kat gezilir. Pazartesi kapalıdır.",
+      "sources": [
+        "Kültür ve Turizm Bakanlığı (turkishmuseums.com)",
+        "Wikipedia (en)",
+        "Zonguldak İl Kültür ve Turizm Müdürlüğü",
+        "enuygun",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "67-gazi-alemdar-gemi-muzesi",
+      "name": "Gazi Alemdar Gemi Müzesi",
+      "district": "Ereğli",
+      "kind": "muze",
+      "lat": 41.27735,
+      "lon": 31.42057,
+      "why": "Kurtuluş Savaşı'nda Ereğli'ye geçip millî kuvvetlere katılan, Şubat 1921'de Fransız gambotunca ele geçirilince mürettebatınca geri alınan Alemdar gemisinin birebir kopyası; 8 Ağustos 2008'den beri limanda ücretli müze olarak gezilir.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Wikipedia (en)",
+        "Zonguldak İl Kültür ve Turizm Müdürlüğü",
+        "enuygun",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "67-orhangazi-camii",
+      "name": "Orhangazi Camii (Ayasofya, Orta Cami)",
+      "district": "Ereğli",
+      "kind": "cami",
+      "lat": 41.28154,
+      "lon": 31.41953,
+      "why": "Bizans döneminde Ayasofya adıyla kilise olarak yapılan, Orhan Gazi döneminde camiye çevrilen yapı Orta Cami diye de anılır ve yedi yüzyılı aşkın süredir ibadete açıktır. Yerel araştırmacılar kilisenin 5. yüzyıla gittiğini söyler; tarih kaynaklara göre değişir.",
+      "sources": [
+        "İstiklal",
+        "enuygun",
+        "Zonguldak İl Kültür ve Turizm Müdürlüğü"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "67-filyos-tios-antik-kenti",
+      "name": "Filyos (Tios) Antik Kenti",
+      "district": "Çaycuma",
+      "kind": "tarihi-alan",
+      "lat": 41.57089,
+      "lon": 32.03174,
+      "why": "MÖ 7. yüzyılda Miletoslu göçmenlerin kurduğu kentte 2006'dan beri kazı sürüyor. Karadeniz kıyısında bugüne kalan tek antik tiyatro, Roma hamamı, su kemeri ve kısmen denize gömülü iki liman mendireği görülür; alan yaklaşık 60 hektardır.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "İstiklal",
+        "Zonguldak İl Kültür ve Turizm Müdürlüğü",
+        "Wikipedia (en)",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "67-filyos-kalesi",
+      "name": "Filyos Kalesi",
+      "district": "Çaycuma",
+      "kind": "kale",
+      "lat": 41.57342,
+      "lon": 32.03089,
+      "why": "Antik Tios'un akropolü olan, denize ve Filyos Çayı'nın ağzına bakan tepedeki kale; Helenistik ve Roma surları, 1261'den sonra kenti tutan Cenevizliler döneminde yeniden kullanıldı. 2003'te onarıldı, girişi ücretsizdir.",
+      "sources": [
+        "enuygun",
+        "Küre Ansiklopedi",
+        "Zonguldak İl Kültür ve Turizm Müdürlüğü",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "67-gumeli-porsugu",
+      "name": "Gümeli Porsuğu (Anıt Porsuk Ağacı)",
+      "district": "Alaplı",
+      "kind": "doga",
+      "lat": 41.117,
+      "lon": 31.617,
+      "why": "Gümeli beldesinin ormanındaki yaklaşık 25 metre boylu, 7,7 metre gövde çevreli porsuk 2018'de anıt ağaç olarak tescillendi. 4.000 yaşını aşkın olarak tanıtılır, ama bir dendrokronoloji çalışması çok daha genç olduğunu öne sürer. Yakında Bölüklü Yaylası vardır.",
+      "sources": [
+        "Wikipedia (en)",
+        "Cumhuriyet",
+        "Hürriyet",
+        "Zonguldak İl Kültür ve Turizm Müdürlüğü",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "67-devrek-bastoncular-carsisi",
+      "name": "Devrek Bastoncular Çarşısı",
+      "district": "Devrek",
+      "kind": "diger",
+      "lat": 41.22528,
+      "lon": 31.96028,
+      "why": "Devrek'in yüz yılı aşkın bastonculuk geleneğini süren atölye ve dükkânlar burada toplanır; yapımı izlenebilir. Bastonlar çoğunlukla bir yıl kurutulan kızılcık dalından yapılır, sapları yılan ve kuş gibi figürlerle oyulur. Devrek Bastonu 2005'ten beri tescillidir.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Gazete Vatan",
+        "Zonguldak İl Kültür ve Turizm Müdürlüğü",
+        "enuygun",
+        "Türk Patent Coğrafi İşaretler Portalı"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "67-canakcilar-muzesi",
+      "name": "Çanakçılar Arkeoloji ve Etnografya Özel Müzesi",
+      "district": "Gökçebey",
+      "kind": "muze",
+      "lat": 41.30492,
+      "lon": 32.14016,
+      "why": "Gökçebey'deki seramik fabrikasının yerleşkesinde, Bakanlık denetimindeki özel müzede Helenistik, Roma ve Bizans dönemlerinden cam, pişmiş toprak ve sikkeler ile Osmanlı ve Cumhuriyet dönemi ev eşyaları sergilenir. Yanında küçük bir hayvanat bahçesi var; giriş ücretsiz.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "enuygun",
+        "Zonguldak İl Kültür ve Turizm Müdürlüğü"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "foods": [
+    {
+      "id": "67-caycuma-manda-yogurdu",
+      "name": "Çaycuma Manda Yoğurdu",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Çaycuma meralarında otlayan Anadolu mandalarının sütü dörtte biri azalana dek kaynatılır, ılıtılıp mayalanır ve satıştan önce bir gün soğutulur. Yağı ve kuru maddesi yüksek, koyu bir yoğurttur.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Hürriyet"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "67-devrek-beyaz-baklavasi",
+      "name": "Devrek Beyaz Baklavası",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Elde açılan elli kadar ince yufkanın arasına bol Devrek cevizi serilir, tereyağı dökülüp kızartılmadan pişirildiği için üstü açık renkli kalır; şerbeti sonra dökülür. Devrek'te yaklaşık iki yüzyıllık bir gelenektir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "İstiklal",
+        "yemek.com",
+        "tatilbudur",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "67-devrek-komeci",
+      "name": "Devrek Kömeci (Cevizli Kömeç)",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Yerel buğday unuyla yoğrulan hamur ince açılıp ince kabuklu Devrek cevizinden yapılan içle sarılır, bakır tepside helezon biçiminde dizilir; yumurta sarısı ve çörek otu sürülüp fırınlanır. Bayram, nişan ve düğün sofralarının çöreğidir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "yemek.com",
+        "tatilbudur"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "67-eregli-osmanli-cilegi",
+      "name": "Karadeniz Ereğli Osmanlı Çileği",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Ereğli'nin güneye bakan yamaçlarında ilaçsız yetiştirilen küçük, yuvarlak, beyaz etli yerel çilek; güneş gören yüzü açık pembe, gerisi krem rengidir. Güçlü kokusuyla bilinir, mayıstan itibaren yaklaşık bir ay elle toplanır; reçel ve şurubu da yapılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Gazete Vatan",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "67-devrek-kireni",
+      "name": "Devrek Kireni",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Devrek'te yabani ya da aşılı olarak yetişen kızılcık; sarıdan kırmızıya dönen ekşi ve kokusuz küçük meyvesi temmuz ortasından ekime dek toplanır. Şurup, marmelat, reçel ve ekşi yapımında kullanılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Zonguldak Bülent Ecevit Üniversitesi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "67-zonguldak-malay",
+      "name": "Zonguldak Malay Yemeği",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kaynar tuzlu suya mısır unu ve biraz buğday unu katılıp karıştırılarak koyu bir hamur yapılır, kaşıkla parçalanıp tabağa dizilir; üstüne kaymak kavurması, tereyağında keş ya da ceviz konur. Bir zamanlar madenci sofralarının doyurucu yemeğiydi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Haber7",
+        "yemek.com",
+        "tatilbudur",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "67-zonguldak-zilbit",
+      "name": "Zonguldak Zılbıt Yemeği",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "İlkbaharda toplanan yabani zılbıt otunun yaprak ve çiçekleri haşlanıp sıkılır, soğan ve sarımsakla kavrulup isteğe göre kıyma eklenir; sonunda yumurta kırılarak pişirilir ve pul biberle sıcak sunulur.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "NTV"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "67-zonguldak-kestane-bali",
+      "name": "Zonguldak Kestane Balı",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "İlin kestane ormanlarında yaz aylarında hasat edilen koyu renkli, keskin aromalı bal; Ağustos 2026'da coğrafi işaret aldı. Arıcılar birliği kestane balı diye paketlenecek balda yüksek kestane poleni oranı arıyor.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Halk TV",
+        "Gazete Vatan"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "67-eregli-pidesi",
+      "name": "Ereğli Pidesi",
+      "category": "ekmek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Ereğli'ye özgü kapalı pide: hamurun içine bol soğanlı kıyma konup üstü kapatılarak fırınlanır. Evlerde yapıldığı gibi merkez ve ilçelerdeki fırın ve pastanelerde de satılır, genellikle ayranla yenir.",
+      "sources": [
+        "yemek.com",
+        "tatilbudur"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "67-devrek-simidi",
+      "name": "Devrek Simidi",
+      "category": "ekmek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Yağsız hamurdan yapılıp dut pekmezine batırılan, susama bulanıp odun ateşinde birkaç dakikada pişen kalınca simit. Devrek'te 1912'den beri çalışan tarihî bir fırın hâlâ meşe odunuyla pişiriyor; yurt dışına da gönderiliyor.",
+      "sources": [
+        "Gazete Vatan",
+        "Yeni Birlik Gazetesi",
+        "Habertürk",
+        "Haberler.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "67-ugmac-corbasi",
+      "name": "Uğmaç Çorbası",
+      "category": "corba",
+      "registered": false,
+      "registrationType": null,
+      "description": "Un az suyla ovularak küçük topaklar yapılır, süt ve suyla pişirilip isteğe göre naneyle tatlandırılır. Ana yemek kadar doyurucudur, çoğunlukla akşamları içilir; başka yörelerde ovmaç ya da oğmaç diye bilinir.",
+      "sources": [
+        "yemek.com",
+        "tatilbudur",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "67-kabuklu-fasulye",
+      "name": "Kabuklu Fasulye",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Yazın toplanan taze fasulyeler kabuklarıyla kurutulup kışa saklanır, sonra mısır taneleriyle birlikte pişirilir. Zonguldak mutfağında yıl boyu yenen bir yemektir.",
+      "sources": [
+        "yemek.com",
+        "tatilbudur",
+        "enuygun",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "venues": []
+}

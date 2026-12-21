@@ -1,0 +1,483 @@
+{
+  "schemaVersion": 1,
+  "province": 7,
+  "updatedOn": "2026-12-14",
+  "places": [
+    {
+      "id": "7-kaleici",
+      "name": "Kaleiçi",
+      "district": "Muratpaşa",
+      "kind": "tarihi-alan",
+      "lat": 36.88102,
+      "lon": 30.70367,
+      "why": "Çift sur halkasıyla çevrili tarihî kent merkezinde kırmızı kiremitli eski evler arasında dolaşılır; eski liman bugün yat limanıdır. İmparator Hadrianus'un 130'daki ziyareti için yapılan üç kemerli Hadrian Kapısı ve Selçuklu dönemi Yivli Minare buradadır.",
+      "sources": [
+        "Wikipedia (en)",
+        "Küre Ansiklopedi",
+        "goturkiye.com",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "7-asagi-duden-selalesi",
+      "name": "Aşağı Düden Şelalesi",
+      "district": "Muratpaşa",
+      "kind": "doga",
+      "lat": 36.85095,
+      "lon": 30.7835,
+      "why": "Düden Çayı, Lara kıyısındaki Düden Parkı'nda yaklaşık 40 metre yükseklikten doğrudan denize dökülür; park gece gündüz açık ve ücretsizdir. Aynı çayın Yukarı Düden Şelalesi kentin kuzeyinde, Kepez'deki ücretli parkta gezilir.",
+      "sources": [
+        "Wikipedia (en)",
+        "NTV",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "7-perge",
+      "name": "Perge Antik Kenti",
+      "district": "Aksu",
+      "kind": "tarihi-alan",
+      "lat": 36.96035,
+      "lon": 30.85369,
+      "why": "Kent merkezine yaklaşık 17 km uzaklıktaki Pamfilya kenti 1 km²'yi aşan bir alana yayılır. Helenistik kuleli kent kapısı, sütunlu caddeler, hamamlar, agora, tiyatro ve stadyum aynı gezide görülür.",
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "Pegasus gezi rehberi",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "7-aspendos",
+      "name": "Aspendos Antik Kenti ve Tiyatrosu",
+      "district": "Serik",
+      "kind": "tarihi-alan",
+      "lat": 36.93897,
+      "lon": 31.17219,
+      "why": "Belkıs'taki antik kentin 2. yüzyılda mimar Zenon'un yaptığı yaklaşık 15.000 kişilik Roma tiyatrosu, en iyi korunmuş antik tiyatrolardan sayılır ve yazın opera ve bale gösterilerine sahne olur. Kente kuzeydeki dağlardan su taşıyan kemerler de ayaktadır.",
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "Kültür ve Turizm Bakanlığı",
+        "Pegasus gezi rehberi",
+        "OpenStreetMap",
+        "Wikidata",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "7-termessos",
+      "name": "Termessos Antik Kenti",
+      "district": "Döşemealtı",
+      "kind": "tarihi-alan",
+      "lat": 36.98247,
+      "lon": 30.46419,
+      "why": "Güllük Dağı (Termessos) Milli Parkı içindeki dağ kenti, MÖ 333'te Büyük İskender'in kuşatmasına teslim olmadı. Kıyıya bakan tiyatrosu, Alketas'ın mezarı ve yüzlerce kaya mezarı ile lahit gezilir; otoparktan kente yokuş bir patikayla çıkılır.",
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "Pegasus gezi rehberi",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "7-side",
+      "name": "Side Antik Kenti",
+      "district": "Manavgat",
+      "kind": "tarihi-alan",
+      "lat": 36.76916,
+      "lon": 31.39355,
+      "why": "Denize uzanan yarımadadaki antik kent bugünkü tatil kasabasıyla iç içedir; burnun ucundaki Apollon Tapınağı'nın sütunları, sütunlu cadde ve agora gezilir. 2. yüzyıl tiyatrosu Kasım 2024'ten beri onarım nedeniyle ziyarete kapalıdır.",
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "Pegasus gezi rehberi",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "7-manavgat-selalesi",
+      "name": "Manavgat Şelalesi",
+      "district": "Manavgat",
+      "kind": "doga",
+      "lat": 36.81354,
+      "lon": 31.45444,
+      "why": "Manavgat Çayı ilçe merkezinin yaklaşık 3 km kuzeyinde alçak ama geniş bir basamaktan güçlü akışla dökülür; çevresinde gölgelik çay bahçeleri ve piknik yerleri vardır. 1968-1983 arasında 5 liralık banknotların arka yüzünde yer aldı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Wikipedia (en)",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "7-koprulu-kanyon",
+      "name": "Köprülü Kanyon",
+      "district": "Manavgat",
+      "kind": "doga",
+      "lat": 37.18769,
+      "lon": 31.18045,
+      "why": "Köprüçay'ın Bolasan ile Beşkonak arasında açtığı, duvarları 100 metreyi aşan yaklaşık 14 km'lik kanyon 1973'te milli park oldu. Tarihî Oluk Köprü, 400 hektarlık doğal servi ormanı ve rafting parkurları buradadır; Selge antik kenti yakındadır.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Kültür ve Turizm Bakanlığı",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "7-alanya-kalesi",
+      "name": "Alanya Kalesi",
+      "district": "Alanya",
+      "kind": "kale",
+      "lat": 36.53311,
+      "lon": 31.99056,
+      "why": "Denize uzanan kayalık yarımadayı saran, surları yaklaşık 6,5 km'yi bulan kale bugünkü hâlini büyük ölçüde I. Alaeddin Keykubad döneminde, 13. yüzyılda aldı. İç kalede saray kalıntıları, sarnıçlar ve şapel gezilir; 2009'da UNESCO Geçici Listesi'ne girdi.",
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "Wikipedia (en)",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "7-damlatas-magarasi",
+      "name": "Damlataş Mağarası",
+      "district": "Alanya",
+      "kind": "magara",
+      "lat": 36.54187,
+      "lon": 31.98879,
+      "why": "1948'de liman yapımı için taş ocağı açılırken bulunan mağara, Türkiye'de turizme açılan ilk mağara olarak anılır. İçi yıl boyu yaklaşık 22 °C ve yüzde 95 nemlidir; damlataşlarının yanında astım şikâyeti olanların ziyaret ettiği bir yer olarak da bilinir.",
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "Wikipedia (en)",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "7-phaselis",
+      "name": "Phaselis Antik Kenti",
+      "district": "Kemer",
+      "kind": "tarihi-alan",
+      "lat": 36.52293,
+      "lon": 30.55244,
+      "why": "MÖ 7. yüzyılda Rodoslu kolonicilerin kurduğu kent üç doğal limanın arasında, Olimpos Beydağları Milli Parkı'nın çam ormanı içindedir. Limanları birbirine bağlayan ana cadde, Hadrian Kapısı ve iyi korunmuş su kemeri gezilir.",
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "Pegasus gezi rehberi",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "7-olympos",
+      "name": "Olympos Antik Kenti",
+      "district": "Kumluca",
+      "kind": "tarihi-alan",
+      "lat": 36.39656,
+      "lon": 30.47354,
+      "why": "Denize inen bir dere vadisi boyunca uzanan Likya kenti, Likya Birliği'nde üç oy hakkı olan altı kentten biriydi. Ağaçlar arasındaki kalıntılarda Roma hamamları, 2. yüzyıl tapınak kapısı ve gemi kabartmalı Kaptan Eudemos lahdi görülür.",
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "Pegasus gezi rehberi",
+        "goturkiye.com",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "7-yanartas",
+      "name": "Yanartaş (Khimaira)",
+      "district": "Kemer",
+      "kind": "doga",
+      "lat": 36.43157,
+      "lon": 30.4558,
+      "why": "Çıralı yakınındaki yamaçta yerden sızan, çoğunluğu metan olan gaz en az 2.500 yıldır kendiliğinden yanar; alevler mitolojideki Khimaira ile özdeşleştirilir. Yaklaşık 1 km'lik kolay bir patikayla Hephaistos kült alanına çıkılır, çoğu ziyaretçi akşam gelir.",
+      "sources": [
+        "Wikipedia (en)",
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "Pegasus gezi rehberi",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "7-myra",
+      "name": "Myra Antik Kenti",
+      "district": "Demre",
+      "kind": "tarihi-alan",
+      "lat": 36.25875,
+      "lon": 29.98524,
+      "why": "Demre'deki Likya kentinin Roma tiyatrosunun iki yanındaki kayalıklara, ahşap Likya evlerini taklit eden kabartmalı kaya mezarları oyulmuştur. Kentin limanı olan Andriake, bölgenin deniz ticaretini yürütüyordu.",
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "Pegasus gezi rehberi",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "7-noel-baba-kilisesi",
+      "name": "Aziz Nikolaos (Noel Baba) Kilisesi",
+      "district": "Demre",
+      "kind": "kilise",
+      "lat": 36.24475,
+      "lon": 29.98547,
+      "why": "Myra piskoposu Aziz Nikolaos adına yapılan Bizans kilisesi Orta Çağ'da bir hac durağıydı. Azizin yaşamını anlatan 12. yüzyıl duvar resimleri korunur; kemikleri 1087'de Barili tüccarlarca İtalya'ya götürüldü. Bugün anıt müze olarak gezilir.",
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "Pegasus gezi rehberi",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "7-kekova-simena",
+      "name": "Kekova ve Simena (Kaleköy)",
+      "district": "Demre",
+      "kind": "tarihi-alan",
+      "lat": 36.19083,
+      "lon": 29.86139,
+      "why": "Kekova Adası'nın kuzey kıyısında depremlerle suya gömülen yapı kalıntıları 4-5 metre derinliğe dek görülür; tekneyle gezilir, üzerinde yüzmek yasaktır. Yalnızca denizden ulaşılan Kaleköy'de (Simena) kale ve kayaya oyulmuş küçük tiyatro vardır.",
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "Pegasus gezi rehberi",
+        "goturkiye.com",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "7-kaputas-plaji",
+      "name": "Kaputaş Plajı",
+      "district": "Kaş",
+      "kind": "doga",
+      "lat": 36.22877,
+      "lon": 29.44915,
+      "why": "Kaş ile Kalkan arasındaki karayolunun altında, Kaputaş Kanyonu'nun denize açıldığı ağızdaki ince çakıllı plaj turkuaz suyuyla bilinir. Plaja yoldan uzun bir merdivenle inilir; su akmadığında köprünün altından kanyonun içine girilebilir.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Wikipedia (en)",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "7-patara",
+      "name": "Patara Antik Kenti",
+      "district": "Kaş",
+      "kind": "tarihi-alan",
+      "lat": 36.26057,
+      "lon": 29.31336,
+      "why": "Gelemiş'teki Likya kentinde Likya Birliği'nin meclis binası onarılarak ayağa kaldırıldı; Nero'nun 64-65 yıllarında yaptırdığı deniz feneri de buradadır. Kalıntıların yanındaki yaklaşık 18 km'lik kumsal, deniz kaplumbağalarının yuva yeridir.",
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "Pegasus gezi rehberi",
+        "goturkiye.com",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "7-arykanda",
+      "name": "Arykanda Antik Kenti",
+      "district": "Finike",
+      "kind": "tarihi-alan",
+      "lat": 36.51352,
+      "lon": 30.05992,
+      "why": "Finike-Elmalı yolunda, Arif köyü yakınında yaklaşık 1.000 metrede yamaca basamak basamak kurulmuş kent; hamam ve gymnasium, tiyatro, odeion, stadyum ve agora teraslar boyunca dizilir. Kazılar 1971'de başladı.",
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "Küre Ansiklopedi",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "foods": [
+    {
+      "id": "7-antalya-piyazi",
+      "name": "Antalya Piyazı",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Küçük kuru fasulyenin tahin, sarımsak, limon ve üzüm sirkesiyle çırpılan tarator sosuyla karıştırılıp domates, yumurta, maydanoz ve zeytinyağıyla sunulduğu piyaz; Antalya'da ılık olarak, ana yemek gibi ve çoğunlukla köfteyle yenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "yemek.com",
+        "National Geographic",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "7-antalya-sis-kofte",
+      "name": "Antalya Şiş Köfte",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Dana ve kuzu kıymasının şişe dizilip közde pişirildiği köfte; Antalya'da tahinli piyaz ve kabak tatlısıyla birlikte sunulması gelenektir. Coğrafi işaret tescili yoktur.",
+      "sources": [
+        "Haberler.com (AA)",
+        "National Geographic",
+        "Gazete Oksijen",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "7-antalya-kabak-tatlisi",
+      "name": "Antalya Kabak Tatlısı",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Döşemealtı'nın Camili köyünden gelen bal kabağı şekerle bekletilip kendi suyunda kısık ateşte pişirilir, sonra fırında üstü kızartılır. Üzerine Manavgat susamından yapılmış çifte kavrulmuş tahin ve ceviz konup oda sıcaklığında sunulur.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "National Geographic",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "7-antalya-serpme-boregi",
+      "name": "Antalya Serpme Böreği",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Merdane kullanılmadan mermer üzerinde havada çevrilerek kâğıt inceliğinde açılan hamurun kıymalı ya da lorlu içe sarılıp kısa sürede fırınlanmasıyla yapılan börek; peynirlisine pudra şekeri serpilebilir, çoğunlukla kahvaltıda yenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "yemek.com",
+        "National Geographic"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "7-antalya-paca-corbasi",
+      "name": "Antalya Paça Çorbası",
+      "category": "corba",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Haşlanan dana kelle ve incik etinin yumurta, un ve safranla hazırlanan terbiyeli et suyuyla birleştirildiği çorba; kâsenin dibine yörenin susamsız koşma simidi konur, sarımsak ve sirkeyle yenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Sözcü",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "7-hibes",
+      "name": "Hibeş",
+      "category": "diger",
+      "registered": false,
+      "registrationType": null,
+      "description": "Tahinin sarımsak, limon suyu, kimyon ve pul biberle çırpılarak koyu bir ezmeye dönüştürüldüğü acılı Antalya mezesi; haşlanmış patates ya da fasulyeyle de sunulur. Coğrafi işaret tescili yoktur.",
+      "sources": [
+        "National Geographic",
+        "yemek.com",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "7-finike-portakali",
+      "name": "Finike Portakalı",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Finike'de Akçay ve Alakır çaylarının taşıdığı alüvyonlu topraklarda yetişen çekirdeksiz Washington Navel portakalı; yeşilken kasımda turuncuya döner, aralık ile şubat arasında hasat edilir ve suyu bol olur.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "7-alanya-guluklu-corba",
+      "name": "Alanya Gülüklü (Hülüklü) Çorba",
+      "category": "corba",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Haşlanmış tavuk, pirinçli küçük köfteler, nohut ve pirincin salçalı ve naneli et suyunda pişirildiği Alanya çorbası; özel günlerde, kalabalık sofralarda ve ramazanda yapılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "yemek.com",
+        "Gazete Vatan (AA)"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "venues": [
+    {
+      "id": "7-volkan-sisci-kadirin-yeri",
+      "name": "Volkan Şişçi Kadir'in Yeri",
+      "district": "Kepez",
+      "address": "Güneş Mahallesi, Yeni Toptancı Hal, Altınova Caddesi No:840",
+      "lat": null,
+      "lon": null,
+      "foods": [
+        "7-antalya-sis-kofte",
+        "7-antalya-piyazi",
+        "7-antalya-kabak-tatlisi"
+      ],
+      "why": "Yeni Toptancı Hal içindeki şişçi; şiş köfte, kuzu şiş, tahinli piyaz ve kabak tatlısıyla öneriliyor. Ağustos 2026'da bir yemek yazarının Türkiye'deki birinci köfte tercihi olarak haberlere konu oldu, Ekim 2026'da bir lezzet turu videosunda yer aldı.",
+      "sources": [
+        "yemek.com",
+        "Politikam",
+        "Gazete Oksijen",
+        "YouTube: Atakan & Cemile",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "7-7-mehmet",
+      "name": "7 Mehmet",
+      "district": "Muratpaşa",
+      "address": "Meltem Mahallesi, Atatürk Kültür Parkı, Dumlupınar Bulvarı No:201",
+      "lat": 36.88098,
+      "lon": 30.6634,
+      "foods": [
+        "7-antalya-kabak-tatlisi"
+      ],
+      "why": "Atatürk Kültür Parkı'nda kıyıya bakan tepedeki köklü restoran; Akdeniz ve Türk mutfağı, zeytinyağlılar, mezeler ve odun fırınında pişen kabak tatlısı için öneriliyor. 2025 tarihli bir gezi yazısında ve Ekim 2026 tarihli bir lezzet videosunda yer aldı.",
+      "sources": [
+        "National Geographic",
+        "yemek.com",
+        "YouTube: Atakan & Cemile",
+        "YouTube: Ayaküstü Lezzetler",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ]
+}

@@ -1,0 +1,458 @@
+{
+  "schemaVersion": 1,
+  "province": 63,
+  "updatedOn": "2026-12-14",
+  "places": [
+    {
+      "id": "63-gobeklitepe",
+      "name": "Göbeklitepe",
+      "district": "Haliliye",
+      "kind": "tarihi-alan",
+      "lat": 37.22397,
+      "lon": 38.92204,
+      "why": "Örencik yakınındaki tepede, yaklaşık MÖ 9500'den kalma, hayvan kabartmalı T biçimli dikilitaşlarla çevrili yuvarlak yapılar ortaya çıkarıldı. 1995'ten beri kazılan alan 2018'de UNESCO Dünya Mirası Listesi'ne girdi; 2025'te 781 bin kişi gezdi.",
+      "sources": [
+        "Wikipedia (en)",
+        "Bengütürk",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "63-balikligol",
+      "name": "Balıklıgöl (Halil-ür Rahman ve Ayn-ı Zeliha gölleri)",
+      "district": "Eyyübiye",
+      "kind": "gol",
+      "lat": 37.1477,
+      "lon": 38.78445,
+      "why": "Söylenceye göre Hz. İbrahim'in atıldığı ateşin göle, odunların balığa dönüştüğü yer; kutsal sayılan sazan balıkları avlanmaz. Yaklaşık 150 metre uzunluğundaki gölün hemen yanında küçük Ayn-ı Zeliha gölü ve çay bahçeleri bulunur.",
+      "sources": [
+        "Şanlıurfa Büyükşehir Belediyesi",
+        "goturkiye.com",
+        "NTV",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "63-mevlid-i-halil-camii",
+      "name": "Mevlid-i Halil Camii ve Hz. İbrahim Mağarası",
+      "district": "Eyyübiye",
+      "kind": "cami",
+      "lat": 37.14663,
+      "lon": 38.78628,
+      "why": "Hz. İbrahim'in doğduğuna inanılan mağaranın yanındaki cami 1523'te yapıldı; mağara ile ibadet bölümünü ayıran duvarın üzerinde minaresi yükselir. Mağaradaki suyun şifalı olduğuna inanılır; mağara camiden ayrı gezilebilir.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Madain Project",
+        "Şanlıurfa Büyükşehir Belediyesi",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "63-rizvaniye-camii",
+      "name": "Rızvaniye Camii ve Medresesi",
+      "district": "Eyyübiye",
+      "kind": "cami",
+      "lat": 37.14777,
+      "lon": 38.78495,
+      "why": "Rakka valisi Rıdvan Ahmed Paşa'nın 1736'da Balıklıgöl kıyısına yaptırdığı cami, revaklı avlusu, şadırvanı ve U biçimli medresesiyle gölün en çok fotoğraflanan yapısıdır; cephesi suya yansır.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Madain Project",
+        "NTV",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "63-gumruk-hani",
+      "name": "Gümrük Hanı ve Tarihi Çarşılar",
+      "district": "Eyyübiye",
+      "kind": "tarihi-alan",
+      "lat": 37.14872,
+      "lon": 38.7895,
+      "why": "Urfa sancakbeyi Behram Paşa'nın 1563'te yaptırdığı revaklı han bugün de çarşının kalbidir: avlusunda çay ocakları ve tespihçiler, üst katında terziler çalışır. Bedesten, Sipahi Pazarı ve isotçular hemen yanındadır.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Haber7",
+        "NTV",
+        "Wikidata",
+        "OpenStreetMap",
+        "YouTube: Atakan & Cemile"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "63-arkeoloji-muzesi",
+      "name": "Şanlıurfa Arkeoloji Müzesi",
+      "district": "Eyyübiye",
+      "kind": "muze",
+      "lat": 37.1537,
+      "lon": 38.78196,
+      "why": "2015'te Haleplibahçe'de açılan müze, yaklaşık MÖ 9000'e tarihlenen ve bilinen en eski insan boyutlu heykel sayılan Urfa Adamı'nı sergiler; Göbeklitepe ve çevre kazılarının buluntuları da buradadır.",
+      "sources": [
+        "Wikipedia (en)",
+        "NTV",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "63-haleplibahce-mozaik-muzesi",
+      "name": "Haleplibahçe Mozaik Müzesi",
+      "district": "Eyyübiye",
+      "kind": "muze",
+      "lat": 37.15094,
+      "lon": 38.78249,
+      "why": "2007-2009 kazılarında çıkan Roma dönemi villa mozaikleri, 82 metre çaplı bir kubbenin altında bulundukları yerde sergilenir. Aslan ve leopar avlayan Amazon kraliçeleri ile Akhilleus'un hayatını anlatan panolar en bilinenleridir.",
+      "sources": [
+        "Kültür Envanteri",
+        "Haber7",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "63-harran-oren-yeri",
+      "name": "Harran Ören Yeri (Ulu Camii ve Kale)",
+      "district": "Harran",
+      "kind": "tarihi-alan",
+      "lat": 36.86486,
+      "lon": 39.03093,
+      "why": "Şehrin yaklaşık 40 km güneydoğusundaki Harran'da Emevi halifesi II. Mervan'ın 744-750 arasında yaptırdığı Ulu Camii'nin 33 metrelik minaresi ve tuğla kalesi ayaktadır. Ören yeri 2000'den beri UNESCO geçici listesindedir.",
+      "sources": [
+        "Wikipedia (en)",
+        "Anadolu Ajansı (haberler.com)",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "63-harran-kumbet-evleri",
+      "name": "Harran Kümbet Evleri",
+      "district": "Harran",
+      "kind": "diger",
+      "lat": 36.86168,
+      "lon": 39.03216,
+      "why": "Kerpiçten örülmüş konik kubbeli evler kalın duvarları ve tepedeki havalandırma deliği sayesinde yazın serin kalır. Eski kentte yalnızca birkaç düzinesi kaldı; bir kısmı kültür evi olarak gezilebiliyor.",
+      "sources": [
+        "Wikipedia (en)",
+        "NTV",
+        "Anadolu Ajansı (haberler.com)",
+        "Wikidata",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "63-bazda-magaralari",
+      "name": "Bazda Mağaraları",
+      "district": "Harran",
+      "kind": "magara",
+      "lat": 36.82523,
+      "lon": 39.21911,
+      "why": "Harran'dan Han el-Ba'rur'a giden yol üzerindeki eski taş ocağı; Harran surları ve çevredeki yapıların taşı buradan çıkarıldı. Geride kalan salon ve galerilerde 10-15 metre yüksekliğe varan taş ayaklar durur.",
+      "sources": [
+        "Şanlıurfa Büyükşehir Belediyesi",
+        "Habertürk",
+        "Wikidata",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "63-han-el-barur",
+      "name": "Han el-Ba'rur Kervansarayı",
+      "district": "Harran",
+      "kind": "tarihi-alan",
+      "lat": 36.82518,
+      "lon": 39.29017,
+      "why": "Harran-Bağdat yolu üzerinde, Harran'ın yaklaşık 27 km güneydoğusundaki Göktaş'ta duran kervansaray; yaklaşık 43x45 metrelik avlusunun çevresinde mescit, hamam ve ahırların kalıntıları görülür.",
+      "sources": [
+        "Şanlıurfa Büyükşehir Belediyesi",
+        "Wikidata",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "63-sogmatar",
+      "name": "Soğmatar Antik Kenti",
+      "district": "Eyyübiye",
+      "kind": "tarihi-alan",
+      "lat": 36.99333,
+      "lon": 39.3375,
+      "why": "Tektek Dağları'nda, bugünkü Yağmurlu köyündeki kült merkezi: Kutsal Tepe'nin yamaçlarında Süryanice yazıtlar ve tanrı kabartmaları, ay tanrısı Sin'e adanmış Pognon Mağarası, anıt mezarlar ve sarnıçlar bulunur.",
+      "sources": [
+        "Şanlıurfa Büyükşehir Belediyesi",
+        "Urfanatik",
+        "Arkeonews",
+        "goturkiye.com",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "63-halfeti",
+      "name": "Halfeti ve Savaşan Batık Köyü",
+      "district": "Halfeti",
+      "kind": "doga",
+      "lat": 37.24507,
+      "lon": 37.86869,
+      "why": "Birecik Barajı'nın 2000'de doldurduğu Fırat kıyısındaki ilçenin alt mahalleleri su altında kaldı. Halfeti iskelesinden kalkan teknelerle minaresi sudan çıkan Savaşan köyü gezilir; 2025'te 950 bini aşkın ziyaretçi geldi. Su düşükken teknelere bakılmalı.",
+      "sources": [
+        "Habertürk",
+        "Hürriyet Daily News",
+        "NTV",
+        "goturkiye.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "foods": [
+    {
+      "id": "63-sanliurfa-biberi",
+      "name": "Şanlıurfa Biberi (İsot)",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Yazın toplanan kırmızı biberler dilimlenip güneşte kurutulur, sonra torbalarda güneşe bırakılıp geceleri örtülerek terletilir; koyu mor ve siyaha çalan renk bu aşamada çıkar. Az tuzla çekilip isot adıyla satılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Wikipedia (en)",
+        "NTV",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "63-sanliurfa-cig-koftesi",
+      "name": "Şanlıurfa Çiğ Köftesi",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Sinirinden ayıklanıp dövülen yağsız koyun eti, ince bulgur, isot, soğan, sarımsak ve baharatla uzun süre yoğrulur. Tescilli tarifte et vardır ve limon sıkılmaz; taze yapılıp yeşillik ve ayranla hemen yenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "NTV",
+        "YouTube: Atakan & Cemile"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "63-urfa-ciger-kebabi",
+      "name": "Urfa Ciğer Kebabı",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Taze kuzu ciğeri ve kuyruk yağı fındık iriliğinde doğranıp küçük şişlere dizilir, odun kömüründe pişerken isot ve tuz serpilir. Lavaşla, soğan ve maydanozla dürüm yapılarak çoğunlukla kahvaltıda yenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "NTV",
+        "goturkiye.com",
+        "YouTube: Oğuz Yenihayat"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "63-urfa-patlicanli-kebabi",
+      "name": "Urfa Patlıcanlı Kebabı",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Zırhta çekilmiş kuzu eti ve kuyruk yağı köfteleri, Birecik patlıcanı dilimleriyle sırayla şişe dizilir ve odun kömüründe yaklaşık 20 dakika pişirilir; şişten çekilip tepside isot ve soğanla sunulur.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "goturkiye.com",
+        "Posta",
+        "YouTube: Atakan & Cemile"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "63-urfa-sogan-kebabi",
+      "name": "Urfa Soğan Kebabı",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Uçları kesilmiş kabuklu küçük kuru soğanlarla yalnızca tuzla çekilmiş et köfteleri sırayla şişe dizilir; her şişte dört soğan ve üç köfte olur. Kömür ateşinde yaklaşık 20 dakika pişirilip sıcak servis edilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "63-urfa-lahmacunu",
+      "name": "Urfa Lahmacunu (Kıymalı Ekmeği)",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kuzu kıyması, taze kırmızı biber, soğan, isot ve damda kurutulmuş salçayla hazırlanan iç harç mayasız ince hamura yayılıp fırınlanır. Sarımsak ve başka baharat katılmaz; harçta kıyma payı en az yüzde 35'tir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "63-urfa-icli-koftesi",
+      "name": "Urfa İçli Köftesi",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "İnce bulgur ve dövülmüş yağsız etle yoğrulan dış hamurun içine cevizli, sadeyağda kavrulmuş kıymalı iç konur ve köfteler kızgın yağda kızartılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "63-urfa-tiriti",
+      "name": "Urfa Tiriti",
+      "category": "corba",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kuzu eti, kemik ve kuyruk saatlerce kaynatılır; et, ilik ve zerdeçallı suyu dilimlenmiş açık ekmeğin üzerine dökülür. Bakır sahanda sarımsaklı yoğurtla sabah erkenden yenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Posta",
+        "NTV",
+        "goturkiye.com",
+        "YouTube: Oğuz Yenihayat"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "63-sanliurfa-sadeyagi",
+      "name": "Şanlıurfa Sadeyağı (Urfa Yağı)",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "İvesi koyun sütünden yapılan yoğurt yayıkta tereyağına çevrilir, bir süre bekletilip düşük ısıda eritilerek süzülür. Beyazımsı, genellikle tuzsuz yağ; tirit, şıllık ve kadayıf gibi yöresel yemeklerin temelidir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Wikipedia (en)",
+        "YouTube: Oğuz Yenihayat"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "63-urfa-sillik-tatlisi",
+      "name": "Urfa Şıllık Tatlısı",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Un, su ve tuzdan yapılan akışkan hamur kuyruk yağı sürülmüş tavada ince krep gibi pişirilir; katlar arasına ceviz serpilip dilimlenir, üzerine sadeyağlı sıcak şerbet dökülür.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Wikipedia (en)",
+        "goturkiye.com",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "63-urfa-peynirli-kadayif",
+      "name": "Urfa Peynirli Kadayıf",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Tel kadayıfın arasına tuzsuz Urfa peyniri konur, pekmezli sadeyağ sürülmüş tepside iki yüzü de kızartılır ve ılıkken soğuk şerbetle sunulur; yörede pendirli kedeyif diye anılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Şanlıurfa Büyükşehir Belediyesi",
+        "YouTube: Oğuz Yenihayat"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "63-birecik-patlicani",
+      "name": "Birecik Patlıcanı",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Birecik'te Fırat kıyısındaki alüvyonlu topraklarda yetişen, 25-30 cm boyunda, ince kabuklu ve az çekirdekli mor patlıcan. Yaz boyunca toplanır; patlıcan kebabının asıl malzemesidir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Posta"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "63-siverek-tavasi",
+      "name": "Siverek Tavası",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Zırhta çekilmiş ve kuşbaşı koyun eti, domates, acı biber, sarımsak ve isotla tepsiye yayılır, üstüne kuyruk yağı konup fırında yaklaşık bir buçuk saat pişirilir; ortasına közlenmiş patlıcan konarak sunulur.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "yemek.com",
+        "YouTube: Oğuz Yenihayat"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "venues": [
+    {
+      "id": "63-cevahir-han",
+      "name": "Cevahir Han",
+      "district": "Eyyübiye",
+      "address": "Tarihî Samsat Hanı; tam adres doğrulanmadı",
+      "lat": 37.15562,
+      "lon": 38.78817,
+      "foods": [
+        "63-sanliurfa-cig-koftesi",
+        "63-urfa-sillik-tatlisi"
+      ],
+      "why": "Surların içindeki 17. yüzyıl hanı 2015'te onarılıp konukevi ve lokanta oldu; yöresel yemekler ve sıra geceleriyle bilinir. 2025'te şeflerin Urfa mutfağı buluşmasına, 2026'da iki gezi videosuna sahne oldu.",
+      "sources": [
+        "Dünya",
+        "NTV",
+        "OpenStreetMap",
+        "Wikidata",
+        "YouTube: Alp Yollarda",
+        "YouTube: Atakan & Cemile"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "63-gul-tirit",
+      "name": "Gül Tirit Çorba",
+      "district": "Eyyübiye",
+      "address": "Pınarbaşı Mahallesi, 1219. Sokak No:3/F",
+      "lat": null,
+      "lon": null,
+      "foods": [
+        "63-urfa-tiriti"
+      ],
+      "why": "Sabah 05.00'te açılan tiritçi; tirit erkenden hazırlanır ve öğleye doğru bitebilir, pazar günü kapalıdır. Oğuz Yenihayat'ın Haziran 2026 Şanlıurfa bölümünde de durak oldu.",
+      "sources": [
+        "yemek.com",
+        "YouTube: Oğuz Yenihayat",
+        "YouTube: Milliyiyici"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ]
+}

@@ -1,0 +1,338 @@
+{
+  "schemaVersion": 1,
+  "province": 2,
+  "updatedOn": "2026-12-14",
+  "places": [
+    {
+      "id": "2-nemrut-dagi",
+      "name": "Nemrut Dağı",
+      "district": "Kahta",
+      "kind": "tarihi-alan",
+      "lat": 37.98068,
+      "lon": 38.7408,
+      "why": "Kommagene Kralı I. Antiochos'un MÖ 1. yüzyılda yaptırdığı yaklaşık 50 m yüksekliğindeki tümülüsün doğu ve batı teraslarında 8-10 m'lik tanrı ve kral heykelleri durur. 1987'de UNESCO listesine girdi; gün doğumu ve batımı için çıkılır, kışın yol kapanabilir.",
+      "sources": [
+        "Kültür ve Turizm Bakanlığı (Türkiye Müzeleri)",
+        "Wikipedia (en)",
+        "Hürriyet Daily News",
+        "goturkiye.com",
+        "Gazete Vatan",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "2-arsameia",
+      "name": "Arsameia (Eski Kale)",
+      "district": "Kahta",
+      "kind": "tarihi-alan",
+      "lat": 37.94322,
+      "lon": 38.65469,
+      "why": "Kommagene'nin yazlık yönetim merkezi sayılan ören yerinde kralın Herakles'le el sıkıştığı kabartma, Anadolu'nun en uzun Yunanca yazıtı ve kayaya oyulmuş yaklaşık 158 m'lik dik bir geçit vardır. Depremdeki kaya düşmesi yüzünden 1 numaralı stel ve yanındaki mağara kapalı.",
+      "sources": [
+        "Kültür ve Turizm Bakanlığı (Türkiye Müzeleri)",
+        "Wikipedia (en)",
+        "Gazete Vatan",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "2-yeni-kale",
+      "name": "Yeni Kale (Kahta Kalesi)",
+      "district": "Kahta",
+      "kind": "kale",
+      "lat": 37.94754,
+      "lon": 38.65314,
+      "why": "Kâhta Çayı'na bakan sarp kayalıktaki kale Kommagene temelleri üzerinde Memlükler döneminde bugünkü biçimini aldı; içinde mescit, zindan, sarnıç ve güvercinlik var. 2023 depreminde zarar gördü, onarılıp Haziran 2024'te yeniden açıldı; cam bir seyir terası bulunur.",
+      "sources": [
+        "Kültür ve Turizm Bakanlığı (Türkiye Müzeleri)",
+        "İstiklal",
+        "Daily Sabah",
+        "Wikipedia (en)",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "2-cendere-koprusu",
+      "name": "Cendere Köprüsü",
+      "district": "Kahta",
+      "kind": "kopru",
+      "lat": 37.93291,
+      "lon": 38.6085,
+      "why": "Cendere Çayı'nı yaklaşık MS 200'de tek kemerle aşan Roma köprüsünün açıklığı 34,2 m'dir. Septimius Severus ve ailesi için dikilen dört sütundan üçü ayakta; Geta'nınki sonradan kaldırıldı. Araçlara kapalıdır, yeni yol köprüsü yakınından geçer.",
+      "sources": [
+        "Wikipedia (en)",
+        "Gazete Vatan",
+        "goturkiye.com",
+        "Kültür ve Turizm Bakanlığı",
+        "Wikidata",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "2-karakus-tumulusu",
+      "name": "Karakuş Tümülüsü",
+      "district": "Kahta",
+      "kind": "tarihi-alan",
+      "lat": 37.86941,
+      "lon": 38.58798,
+      "why": "II. Mithridates'in annesi, kız kardeşi ve yeğeni için MÖ 1. yüzyılda yapılan höyük mezarın çevresinde boğa, aslan ve kartal heykelli yaklaşık 9 m'lik sütunlar durur; adı kartallı sütundan gelir. Depremde devrilen bir sütun 2023'te yeniden dikildi.",
+      "sources": [
+        "Wikipedia (en)",
+        "Turkish Archaeological News",
+        "Sözcü",
+        "Habertürk",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "2-perre-antik-kenti",
+      "name": "Perre Antik Kenti",
+      "district": "Merkez",
+      "kind": "tarihi-alan",
+      "lat": 37.7923,
+      "lon": 38.301,
+      "why": "Şehrin yaklaşık 5 km kuzeybatısında, Örenli'deki Kommagene kentinde 200 kadar kaya mezarı, hâlâ su akan bir Roma çeşmesi ve kazılarda bulunan mozaikler görülür. 2023 depremlerini hasarsız atlattı; kazılar sürerken ziyarete açık.",
+      "sources": [
+        "Kültür ve Turizm Bakanlığı (Türkiye Müzeleri)",
+        "Küre Ansiklopedi",
+        "Habertürk",
+        "Euronews",
+        "Gazete Vatan",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "2-golbasi-golleri",
+      "name": "Gölbaşı Gölleri Tabiat Parkı",
+      "district": "Gölbaşı",
+      "kind": "gol",
+      "lat": 37.74684,
+      "lon": 37.57492,
+      "why": "Gölbaşı ilçesinde İnekli ve Azaplı göllerini kapsayan yaklaşık 2.080 hektarlık tabiat parkı; göçmen kuşları izlemek, göl kıyısındaki yürüyüş yolu, iskele ve piknik alanları için gidilir.",
+      "sources": [
+        "Gazete Vatan",
+        "Hukuki Haber",
+        "goturkiye.com",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "2-sofraz-anit-mezari",
+      "name": "Sofraz Anıt Mezarı",
+      "district": "Besni",
+      "kind": "tarihi-alan",
+      "lat": 37.62667,
+      "lon": 37.98338,
+      "why": "Besni'ye yaklaşık 16 km uzaklıktaki Sofraz (Üçgöz) köyünde, Roma döneminden kalma yaklaşık 15 ve 10 m yüksekliğinde iki tümülüs var; koridorlardan inilen mezar odalarında taş lahitler görülür. Onarım görmedi, özgün hâliyle durur.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "İstiklal",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "foods": [
+    {
+      "id": "2-adiyaman-etsiz-cig-kofte",
+      "name": "Adıyaman Etsiz Çiğ Köfte",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "İnce bulgurun isot, salça, soğan, sarımsak, ceviz, nar ekşisi ve sekiz baharatla tane kalmayıncaya dek yoğrulmasıyla yapılır; et girmez. Lavaşa sarılarak ya da marul yaprağıyla, yanında ayran veya şalgamla öğün olarak yenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Gazete Vatan",
+        "yemek.com",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "2-adiyaman-besni-uzumu",
+      "name": "Adıyaman Besni Üzümü",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Besni'nin Suvarlı, Oyalı, Beşkoz gibi köylerinde yetişen, ince sarı-yeşil kabuklu, 2-3 çekirdekli iri tane üzüm. Ağustos-eylülde elle toplanır, çoğunlukla kurutulup altın-kehribar renkli kuru üzüm olarak satılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Medyascope"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "2-kahta-nari",
+      "name": "Kahta Narı",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Katırbaşı çeşidinden gelen, 350-700 gram ağırlığında iri nar; kabuğu sarı üzerine kırmızı, taneleri koyu pembe ile açık kırmızı arasındadır. Bol sulu meyve ağustostan kasıma kadar toplanır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "2-kahta-bademi",
+      "name": "Kahta Bademi",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Kahta'da yetişen, uzun Ferragnes ve yuvarlak Ferraduel çeşitlerinden oluşan geç çiçeklenen badem. Eylül ortasından ekim başına kadar toplanır, yeşil kabuğu ayrılıp gölgede kurutulur; iç oranı yaklaşık yüzde 40'tır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Medyascope"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "2-adiyaman-tut-dutu",
+      "name": "Adıyaman Tut Dutu",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Tut ilçesinde ağaç altına serilen büyük örtülere düşen dutların önce gölgede buruşturulup sonra birkaç gün çevrilerek kurutulmasıyla elde edilen yumuşak dokulu, koyu sarı kuru dut.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "2-kahta-bulgur-pilavi",
+      "name": "Kahta Bulgur Pilavı",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Bütün tavuğun haşlama suyunda pişirilen iri bulgurun üzerine sarımsaklı et suyundan tirit dökülür, tereyağında çevrilmiş didiklenmiş tavuk konur. Düğün ve bayram sofralarının yemeğidir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Gazete Vatan"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "2-kahta-bademli-irmik-helvasi",
+      "name": "Kahta Bademli İrmik Helvası",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "İrmiğin şekerli suda pişirilip yağla çevrilmesi, ardından tuzsuz peynir ve kavrulup dövülmüş Kahta bademi katılmasıyla yapılan helva; ılık, dilimlenerek sunulur.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "2-adiyaman-tene-helvasi",
+      "name": "Adıyaman Tene Helvası",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Üzüm pekmezi, buğday nişastası ve suyun kısık ateşte pişirilip tereyağıyla tanelenene dek karıştırılmasıyla yapılan helva; yörede tane helvası da denir. Üstüne ceviz serpilip ılık yenir, taziye ve bayram sofralarında da çıkar.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "goturkiye.com",
+        "Medyascope"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "2-kahta-balcani-dev-corbasi",
+      "name": "Kahta Patlıcanlı Ayran Çorbası (Kahta Balcanı Dev Çorbası)",
+      "category": "corba",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Keçi sütü yoğurdundan yapılan ayran kısık ateşte yarma ya da bulgur, patlıcan ve biberle koyulaşana dek pişirilir, bakır kapta soğutulur. Yörede mehir ya da ayran aşı diye de bilinir; yaz kış yenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Medyascope"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "2-adiyaman-kavurmali-hitap",
+      "name": "Adıyaman Kavurmalı Hıtap",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Yaklaşık 25 cm açılan hamur, kendi yağında susuz kavrulmuş sığır eti, soğan, sarımsak, maydanoz, biber ve salçayla doldurulup yarım ay biçiminde kapatılır; odun ateşinde sacda iki yüzü pişirilir, sıcak yenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "2-besni-tava",
+      "name": "Besni Tava",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Kuzu ya da dana eti patlıcan, domates, biber ve bütün sarımsakla tepside kat kat dizilip odun ya da taş fırında bir buçuk saat kadar pişirilir; tepsiyle masaya gelir, düğün ve bayramlarda yapılır.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "yemek.com",
+        "YouTube: Hatay Sandık İçi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "2-adiyaman-peynir-helvasi",
+      "name": "Adıyaman Peynirli Helva",
+      "category": "tatli",
+      "registered": false,
+      "registrationType": null,
+      "description": "Tereyağında kavrulan una şeker ve tuzsuz peynir katılarak yapılır; eriyen peynirle uzayan, tuzlu-tatlı yumuşak bir tatlıdır. Kışın ve özel günlerde sıcak olarak çayla yenir.",
+      "sources": [
+        "Gazete Vatan",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "venues": [
+    {
+      "id": "2-adiyaman-sofrasi",
+      "name": "Adıyaman Sofrası (Muzaffer Şef)",
+      "district": "Merkez",
+      "address": "Adıyaman şehir merkezi; açık adres okunan kaynaklarda yok",
+      "lat": null,
+      "lon": null,
+      "foods": [
+        "2-adiyaman-etsiz-cig-kofte",
+        "2-kahta-balcani-dev-corbasi"
+      ],
+      "why": "Michelin Rehberi Türkiye 2027 seçkisine önerilen restoranlar arasında giren tek Adıyaman lokantası. Yöresel mutfak sunuyor; ayranlı meyir çorbası, ekşili köfte, içli köfte, bumbar ve çiğ köfte öne çıkıyor.",
+      "sources": [
+        "Medyascope",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ]
+}

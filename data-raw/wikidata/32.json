@@ -1,0 +1,5215 @@
+{
+  "attribution": "Wikidata, CC0 1.0",
+  "fetchedOn": "2026-12-14",
+  "iso": "TR-32",
+  "count": 517,
+  "items": [
+    {
+      "qid": "Q31533823",
+      "label": "Ada Tepe",
+      "description": "Isparta, Türkiye'de tepe",
+      "lat": 37.9118,
+      "lon": 31.2878,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q346649",
+      "label": "Adada",
+      "description": "Pisidia'da bulunan antik bir kent",
+      "lat": 37.575161111,
+      "lon": 30.985311111,
+      "instanceOf": [
+        "antik kent",
+        "arkeolojik sit"
+      ]
+    },
+    {
+      "qid": "Q135582484",
+      "label": "Adada Antik Tiyatrosu",
+      "description": "Sütçüler'de antik tiyatro",
+      "lat": 37.5776138,
+      "lon": 30.9838943,
+      "instanceOf": [
+        "Yunan tiyatrosu"
+      ]
+    },
+    {
+      "qid": "Q31533760",
+      "label": "Adrildağları",
+      "lat": 37.8,
+      "lon": 31.25,
+      "instanceOf": [
+        "sıradağ"
+      ]
+    },
+    {
+      "qid": "Q6957831",
+      "label": "Afşar",
+      "description": "Gelendost, Isparta, Türkiye'de köy",
+      "lat": 38.136388888,
+      "lon": 30.976111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q127632806",
+      "label": "Afşar Camii",
+      "description": "Gelendost, Isparta'da cami",
+      "lat": 38.1364784,
+      "lon": 30.9751644,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q139433482",
+      "label": "Agria",
+      "description": "Atabey'de antik kent",
+      "lat": 37.9534378,
+      "lon": 30.6374359,
+      "instanceOf": [
+        "antik kent"
+      ]
+    },
+    {
+      "qid": "Q132182573",
+      "label": "Ağıl Höyük, Yalvaç",
+      "description": "Yalvaç'ta höyük",
+      "lat": 38.292583,
+      "lon": 30.9216,
+      "instanceOf": [
+        "höyük"
+      ]
+    },
+    {
+      "qid": "Q10736669",
+      "label": "Ağılköy",
+      "description": "Eğirdir, Isparta, Türkiye'de köy",
+      "lat": 37.811111111,
+      "lon": 30.905277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10731552",
+      "label": "Akçaşar",
+      "description": "Yalvaç, Isparta, Türkiye'de köy",
+      "lat": 38.257777777,
+      "lon": 31.046666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10731267",
+      "label": "Akdağ",
+      "description": "Gelendost, Isparta, Türkiye'de köy",
+      "lat": 38.170833333,
+      "lon": 30.927222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31533289",
+      "label": "Akdağ (Isparta)",
+      "description": "mountain in Isparta Province, Turkey",
+      "lat": 37.755277777,
+      "lon": 31.216111111,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q31533304",
+      "label": "Akdağ (Isparta)",
+      "lat": 37.707777777,
+      "lon": 30.559166666,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q10731277",
+      "label": "Akdoğan",
+      "description": "Eğirdir, Isparta, Türkiye'de köy",
+      "lat": 37.777777777,
+      "lon": 30.931388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10731310",
+      "label": "Akkeçili",
+      "description": "Senirkent, Isparta, Türkiye'de köy",
+      "lat": 38.132222222,
+      "lon": 30.790833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q49173710",
+      "label": "Akkuyu Yaylası",
+      "description": "hilly region and summer colony in Turkey",
+      "lat": 38.360555555,
+      "lon": 30.914444444,
+      "instanceOf": [
+        "yayla",
+        "yüksek arazi"
+      ]
+    },
+    {
+      "qid": "Q132182574",
+      "label": "Akmescit",
+      "description": "Gelendost'ta höyük",
+      "lat": 38.053017,
+      "lon": 30.9642,
+      "instanceOf": [
+        "höyük"
+      ]
+    },
+    {
+      "qid": "Q10731358",
+      "label": "Akpınar",
+      "description": "Eğirdir, Isparta, Türkiye'de köy",
+      "lat": 37.844166666,
+      "lon": 30.848333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31532778",
+      "label": "Akpınar Dağı",
+      "description": "Türkiye'de dağ",
+      "lat": 37.6158,
+      "lon": 30.9208,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q421624",
+      "label": "Aksu",
+      "description": "Isparta ilçesi",
+      "lat": 37.798888888,
+      "lon": 31.071111111,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q15995616",
+      "label": "Aksu İlçesi",
+      "description": "district in Isparta Province, Turkey",
+      "lat": 37.799,
+      "lon": 31.071,
+      "instanceOf": [
+        "ikinci seviye idari alt bölümü",
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q131402768",
+      "label": "Aksu Zindan Roma Köprüsü",
+      "description": "Aksu'da (Isparta) köprü",
+      "lat": 37.8119009,
+      "lon": 31.0848311,
+      "instanceOf": [
+        "köprü",
+        "tarihî bina"
+      ]
+    },
+    {
+      "qid": "Q35723970",
+      "label": "Alıçtaşı Tepe",
+      "description": "Türkiye'de tepe",
+      "lat": 37.4883,
+      "lon": 30.8567,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q10732040",
+      "label": "Aliköy",
+      "description": "Isparta Merkez, Türkiye'de köy",
+      "lat": 37.81,
+      "lon": 30.625833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10732254",
+      "label": "Altıkapı",
+      "description": "Yalvaç, Isparta, Türkiye'de köy",
+      "lat": 38.233888888,
+      "lon": 31.182777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q133236514",
+      "label": "Anaboura Kalesi",
+      "description": "Şarkikaraağaç'ta kale",
+      "lat": 38.0120316,
+      "lon": 31.2763062,
+      "instanceOf": [
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q31532092",
+      "label": "Anamas Dağı",
+      "description": "Türkiye'de dağ",
+      "lat": 37.79,
+      "lon": 31.2183,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q579468",
+      "label": "Antiokheia",
+      "description": "Yalvaç'ta antik kent ve ören yeri",
+      "lat": 38.304239,
+      "lon": 31.189704,
+      "instanceOf": [
+        "antik kent",
+        "arkeolojik sit"
+      ]
+    },
+    {
+      "qid": "Q135582483",
+      "label": "Antiokheia Antik Tiyatrosu",
+      "description": "Yalvaç'ta antik tiyatro",
+      "lat": 38.30485,
+      "lon": 31.18828,
+      "instanceOf": [
+        "Yunan tiyatrosu"
+      ]
+    },
+    {
+      "qid": "Q137761641",
+      "label": "Antiokheia Augustus Tapınağı",
+      "description": "historic temple in Antioch in Pisidia",
+      "lat": 38.303928438,
+      "lon": 31.191827379,
+      "instanceOf": [
+        "arkeolojik sit",
+        "tapınak"
+      ]
+    },
+    {
+      "qid": "Q137767083",
+      "label": "Antiokheia Batı Kapısı",
+      "description": "City gate in Antioch in Pisidia",
+      "lat": 38.304488117,
+      "lon": 31.186166428,
+      "instanceOf": [
+        "şehir kapısı"
+      ]
+    },
+    {
+      "qid": "Q137761832",
+      "label": "Antiokheia Bizans Kilisesi",
+      "description": "Church in Antioch in Pisidia",
+      "lat": 38.304783671,
+      "lon": 31.189731877,
+      "instanceOf": [
+        "kilise"
+      ]
+    },
+    {
+      "qid": "Q137767001",
+      "label": "Antiokheia Büyük Bazilika",
+      "description": "Basilica in Antioch in Pisidia",
+      "lat": 38.306573976,
+      "lon": 31.187324314,
+      "instanceOf": [
+        "bazilika"
+      ]
+    },
+    {
+      "qid": "Q137767012",
+      "label": "Antiokheia Kuzey Kilisesi",
+      "description": "Church in Antioch in Pisidia",
+      "lat": 38.307948524,
+      "lon": 31.190173827,
+      "instanceOf": [
+        "kilise"
+      ]
+    },
+    {
+      "qid": "Q137767044",
+      "label": "Antiokheia Nymphaeum",
+      "description": "Nymphaeum in Antioch in Pisidia",
+      "lat": 38.307127853,
+      "lon": 31.191811899,
+      "instanceOf": [
+        "arkeolojik sit",
+        "nymphaeum"
+      ]
+    },
+    {
+      "qid": "Q137767061",
+      "label": "Antiokheia Roma Hamamı",
+      "description": "Roman thermae in Antioch in Pisidia",
+      "lat": 38.308363824,
+      "lon": 31.189472105,
+      "instanceOf": [
+        "arkeolojik sit",
+        "Roma hamamı"
+      ]
+    },
+    {
+      "qid": "Q133236011",
+      "label": "Apollonia, Ulurborlu",
+      "description": "Uluborlu'da kale",
+      "lat": 38.0727081,
+      "lon": 30.4687252,
+      "instanceOf": [
+        "antik kent",
+        "arkeolojik sit",
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q10734725",
+      "label": "Arak",
+      "description": "Şarkikaraağaç, Isparta, Türkiye'de köy",
+      "lat": 38.065555555,
+      "lon": 31.429722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q132182567",
+      "label": "Arak Höyük",
+      "description": "Şarkikaraağaç'ta höyük",
+      "lat": 38.062939,
+      "lon": 31.41052,
+      "instanceOf": [
+        "höyük"
+      ]
+    },
+    {
+      "qid": "Q10734990",
+      "label": "Ardıçlı",
+      "description": "Keçiborlu, Isparta, Türkiye'de köy",
+      "lat": 37.800555555,
+      "lon": 30.200833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6913082",
+      "label": "Armutlu",
+      "description": "Şarkikaraağaç, Isparta, Türkiye'de köy",
+      "lat": 37.997222222,
+      "lon": 31.320277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10735768",
+      "label": "Arslandoğmuş",
+      "description": "Şarkikaraağaç, Isparta, Türkiye'de köy",
+      "lat": 38.109722222,
+      "lon": 31.458611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q130683316",
+      "label": "Aslanlı Çeşme",
+      "description": "Uluborlu'da çeşme",
+      "lat": 38.0717964,
+      "lon": 30.4667225,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q10736732",
+      "label": "Aşağıdinek",
+      "description": "Şarkikaraağaç, Isparta, Türkiye'de köy",
+      "lat": 38.071666666,
+      "lon": 31.4725,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10736685",
+      "label": "Aşağıgökdere",
+      "description": "Eğirdir, Isparta, Türkiye'de köy",
+      "lat": 37.594722222,
+      "lon": 30.825,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10736761",
+      "label": "Aşağıkaşıkara",
+      "description": "Yalvaç, Isparta, Türkiye'de köy",
+      "lat": 38.298888888,
+      "lon": 30.843888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10736810",
+      "label": "Aşağıtırtar",
+      "description": "Yalvaç, Isparta, Türkiye'de köy",
+      "lat": 38.233888888,
+      "lon": 30.9075,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10736820",
+      "label": "Aşağıyaylabel",
+      "description": "Sütçüler, Isparta, Türkiye'de köy",
+      "lat": 37.554444444,
+      "lon": 31.308055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q753057",
+      "label": "Atabey",
+      "description": "district of Turkey",
+      "lat": 37.95083,
+      "lon": 30.63861,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q117468291",
+      "label": "Atabey (Isparta)",
+      "description": "municipality in Isparta, Turkey",
+      "lat": 37.950833333,
+      "lon": 30.638611111,
+      "instanceOf": [
+        "idari birim"
+      ]
+    },
+    {
+      "qid": "Q49100894",
+      "label": "Atabey (İlçe)",
+      "description": "district of Isparta, southwestern Turkey",
+      "lat": 37.961111111,
+      "lon": 30.645277777,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q32826373",
+      "label": "Atabey Barajı",
+      "description": "dam in Turkey",
+      "lat": 37.951666666,
+      "lon": 30.623055555,
+      "instanceOf": [
+        "baraj"
+      ]
+    },
+    {
+      "qid": "Q127634714",
+      "label": "Atabey Cami",
+      "description": "Atabey, Isparta'da cami",
+      "lat": 37.950812,
+      "lon": 30.636059,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q137183449",
+      "label": "Augusteum, Antioch in Pisidia",
+      "description": "ancient temple",
+      "lat": 38.304094852,
+      "lon": 31.191350152,
+      "instanceOf": [
+        "arkeolojik sit",
+        "Augusteum"
+      ]
+    },
+    {
+      "qid": "Q131526447",
+      "label": "Aya Baniya Kilisesi",
+      "description": "Isparta merkezde kilise",
+      "lat": 37.7568131,
+      "lon": 30.5526778,
+      "instanceOf": [
+        "kilise"
+      ]
+    },
+    {
+      "qid": "Q139428399",
+      "label": "Aya Georgios Kilisesi",
+      "description": "Eğirdir'de kilise",
+      "lat": 38.022441044,
+      "lon": 30.778704749,
+      "instanceOf": [
+        "kilise"
+      ]
+    },
+    {
+      "qid": "Q126113846",
+      "label": "Aya Stefanos Kilisesi",
+      "description": "Eğirdir'de kilise",
+      "lat": 37.884038024,
+      "lon": 30.86880345,
+      "instanceOf": [
+        "Greek Orthodox Church building",
+        "kilise"
+      ]
+    },
+    {
+      "qid": "Q5994721",
+      "label": "Aydoğmuş",
+      "description": "Keçiborlu, Isparta, Türkiye'de köy",
+      "lat": 37.968611111,
+      "lon": 30.244722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139427072",
+      "label": "Aydoğmuş Beldesi Arkeolojik Sit Alanı",
+      "description": "Keçiborlu'da ören yeri",
+      "lat": 37.950485,
+      "lon": 30.2305277,
+      "instanceOf": [
+        "ören yeri"
+      ]
+    },
+    {
+      "qid": "Q34942347",
+      "label": "Aygır Çeşmesi",
+      "description": "spring in Isparta Province, Turkey",
+      "lat": 38.016944444,
+      "lon": 30.471944444,
+      "instanceOf": [
+        "kaynak"
+      ]
+    },
+    {
+      "qid": "Q10736578",
+      "label": "Ayvalı",
+      "description": "Yalvaç, Isparta, Türkiye'de köy",
+      "lat": 38.415,
+      "lon": 31.062222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q32298524",
+      "label": "Ayvalı Çayı",
+      "description": "Türkiye'de bir nehir",
+      "lat": 37.616666666,
+      "lon": 31.183333333,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q132182575",
+      "label": "Ayvalı Maşat Höyük",
+      "description": "Yalvaç'ta höyük",
+      "lat": 38.413369,
+      "lon": 31.064392,
+      "instanceOf": [
+        "höyük"
+      ]
+    },
+    {
+      "qid": "Q10736580",
+      "label": "Ayvalıpınar",
+      "description": "Sütçüler, Isparta, Türkiye'de köy",
+      "lat": 37.6752,
+      "lon": 31.027,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q135582632",
+      "label": "Baba Sultan Türbesi",
+      "description": "Eğirdir'de türbe",
+      "lat": 37.8740616,
+      "lon": 30.842083,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q10737138",
+      "label": "Bademli",
+      "description": "Eğirdir, Isparta, Türkiye'de köy",
+      "lat": 37.838611111,
+      "lon": 30.768055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10738510",
+      "label": "Bağcık",
+      "description": "Eğirdir, Isparta, Türkiye'de köy",
+      "lat": 37.899722222,
+      "lon": 31.02,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10738511",
+      "label": "Bağıllı",
+      "description": "Gelendost, Isparta, Türkiye'de köy",
+      "lat": 38.137222222,
+      "lon": 31.044722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10738512",
+      "label": "Bağıllı",
+      "description": "Eğirdir, Isparta, Türkiye'de köy",
+      "lat": 37.763055555,
+      "lon": 31.028055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6855393",
+      "label": "Bağkonak",
+      "description": "Yalvaç, Isparta, Türkiye'de köy",
+      "lat": 38.2175,
+      "lon": 31.272222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q55569466",
+      "label": "Bağkonak Bucağı",
+      "description": "sub-district (bucak) in Turkey",
+      "lat": 38.227222222,
+      "lon": 31.288333333,
+      "instanceOf": [
+        "ülkelerin üçüncü seviye idari alt bölümü"
+      ]
+    },
+    {
+      "qid": "Q10738490",
+      "label": "Bağlarbaşı",
+      "description": "Yalvaç, Isparta, Türkiye'de köy",
+      "lat": 38.398333333,
+      "lon": 31.126388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10738508",
+      "label": "Bağören",
+      "description": "Eğirdir, Isparta, Türkiye'de köy",
+      "lat": 37.999722222,
+      "lon": 30.764444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q127634786",
+      "label": "Bahçe Camii",
+      "description": "Uluborlu, Isparta'da cami",
+      "lat": 38.0668411,
+      "lon": 30.4640102,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q10737254",
+      "label": "Bahtiyar",
+      "description": "Yalvaç, Isparta, Türkiye'de köy",
+      "lat": 38.188611111,
+      "lon": 31.161388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q97097698",
+      "label": "Baklan",
+      "description": "Eğirdir, Isparta, Türkiye'de köy",
+      "lat": 37.765277777,
+      "lon": 31.048888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10737472",
+      "label": "Balcı",
+      "description": "Gelendost, Isparta, Türkiye'de köy",
+      "lat": 38.116944444,
+      "lon": 31.104166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31390307",
+      "label": "Balcıtaşı Tepesi",
+      "description": "Isparta, Türkiye'de tepe",
+      "lat": 38.1094,
+      "lon": 31.1271,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q10737574",
+      "label": "Balkırı",
+      "description": "Eğirdir, Isparta, Türkiye'de köy",
+      "lat": 37.793055555,
+      "lon": 30.856944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q65122572",
+      "label": "Baris (Pisidya)",
+      "description": "Keçiborlu’da arkeolojik sit",
+      "lat": 37.85745,
+      "lon": 30.33953,
+      "instanceOf": [
+        "antik kent",
+        "arkeolojik sit"
+      ]
+    },
+    {
+      "qid": "Q10738082",
+      "label": "Barla",
+      "description": "Eğirdir, Isparta, Türkiye'de köy",
+      "lat": 38.017777777,
+      "lon": 30.782777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q32827141",
+      "label": "Barla Barajı",
+      "description": "dam in Turkey",
+      "lat": 38.019722222,
+      "lon": 30.760555555,
+      "instanceOf": [
+        "baraj"
+      ]
+    },
+    {
+      "qid": "Q55568140",
+      "label": "Barla Bucağı",
+      "description": "sub-district (bucak) in Turkey",
+      "lat": 38.0275,
+      "lon": 30.8,
+      "instanceOf": [
+        "ülkelerin üçüncü seviye idari alt bölümü"
+      ]
+    },
+    {
+      "qid": "Q32472326",
+      "label": "Başak Deresi",
+      "description": "Türkiye'de bir nehir",
+      "lat": 37.619444444,
+      "lon": 31.169444444,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q10738533",
+      "label": "Başdeğirmen",
+      "description": "Şarkikaraağaç, Isparta, Türkiye'de köy",
+      "lat": 38.090833333,
+      "lon": 31.442222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10738554",
+      "label": "Başköy",
+      "description": "Senirkent, Isparta, Türkiye'de köy",
+      "lat": 38.176944444,
+      "lon": 30.601944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10738400",
+      "label": "Bayat",
+      "description": "Atabey, Isparta, Türkiye'de köy",
+      "lat": 37.891111111,
+      "lon": 30.620833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31530559",
+      "label": "Bayboğan Dağı",
+      "description": "Türkiye'de dağ",
+      "lat": 37.833333333,
+      "lon": 30.933333333,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q10738770",
+      "label": "Bekirağalar",
+      "description": "Sütçüler, Isparta, Türkiye'de köy",
+      "lat": 37.4249,
+      "lon": 30.955,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10738884",
+      "label": "Belceğiz",
+      "description": "Şarkikaraağaç, Isparta, Türkiye'de köy",
+      "lat": 37.973333333,
+      "lon": 31.278333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10738898",
+      "label": "Belence",
+      "description": "Sütçüler, Isparta, Türkiye'de köy",
+      "lat": 37.624722222,
+      "lon": 31.129722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131738486",
+      "label": "Bey Hamamı",
+      "description": "Isparta merkezde hamam",
+      "lat": 37.763846,
+      "lon": 30.5573597,
+      "instanceOf": [
+        "hamam"
+      ]
+    },
+    {
+      "qid": "Q10739514",
+      "label": "Beydere",
+      "description": "Eğirdir, Isparta, Türkiye'de köy",
+      "lat": 37.940277777,
+      "lon": 30.753333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10739517",
+      "label": "Beydili",
+      "description": "Sütçüler, Isparta, Türkiye'de köy",
+      "lat": 37.430277777,
+      "lon": 31.108611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10739538",
+      "label": "Beyköy",
+      "description": "Şarkikaraağaç, Isparta, Türkiye'de köy",
+      "lat": 38.058888888,
+      "lon": 31.381944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q369923",
+      "label": "Beyşehir Gölü",
+      "description": "Türkiye'de bir göl",
+      "lat": 37.782,
+      "lon": 31.5076,
+      "instanceOf": [
+        "göl"
+      ]
+    },
+    {
+      "qid": "Q65122579",
+      "label": "Bindaios",
+      "description": "Isparta merkezde höyük",
+      "lat": 37.8658935,
+      "lon": 30.721302,
+      "instanceOf": [
+        "antik kent",
+        "höyük"
+      ]
+    },
+    {
+      "qid": "Q31529865",
+      "label": "Bodas Dağı",
+      "description": "Türkiye'de dağ",
+      "lat": 37.9108,
+      "lon": 31.2408,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q10741070",
+      "label": "Boğazköy",
+      "description": "Sütçüler, Isparta, Türkiye'de köy",
+      "lat": 37.543888888,
+      "lon": 30.977222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31529426",
+      "label": "Boz Dağ (Isparta)",
+      "description": "mountain in Isparta Province, Turkey",
+      "lat": 38.3554,
+      "lon": 31.071,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q10740976",
+      "label": "Bozanönü",
+      "description": "Isparta Merkez, Türkiye'de köy",
+      "lat": 37.860833333,
+      "lon": 30.566111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q49319079",
+      "label": "Bozanönü Mağarası",
+      "lat": 37.871388888,
+      "lon": 30.556666666,
+      "instanceOf": [
+        "mağara"
+      ]
+    },
+    {
+      "qid": "Q61357330",
+      "label": "Bozanönü Tren İstasyonu",
+      "description": "Gönen, Isparta'da bir tren istasyonu",
+      "lat": 37.883338603,
+      "lon": 30.545469747,
+      "instanceOf": [
+        "son durak tren istasyonu",
+        "yerüstü tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q49129278",
+      "label": "Bozdurmuşbeli Geçidi",
+      "lat": 38.2325,
+      "lon": 30.673333333,
+      "instanceOf": [
+        "geçit"
+      ]
+    },
+    {
+      "qid": "Q10741439",
+      "label": "Bucakdere",
+      "description": "Sütçüler, Isparta, Türkiye'de köy",
+      "lat": 37.523888888,
+      "lon": 31.145555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1010475",
+      "label": "Burdur Gölü",
+      "description": "Türkiye'de yer alan bir tektonik göl",
+      "lat": 37.7337,
+      "lon": 30.1781,
+      "instanceOf": [
+        "göl"
+      ]
+    },
+    {
+      "qid": "Q35731489",
+      "label": "Büyükçesan Tepe",
+      "description": "Türkiye'de tepe",
+      "lat": 37.8292,
+      "lon": 31.3133,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q6822743",
+      "label": "Büyükgökçeli",
+      "description": "Isparta Merkez, Türkiye'de köy",
+      "lat": 37.873888888,
+      "lon": 30.73,
+      "instanceOf": [
+        "belde",
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10742968",
+      "label": "Büyükhacılar",
+      "description": "Isparta Merkez, Türkiye'de köy",
+      "lat": 37.790277777,
+      "lon": 30.639444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q5005326",
+      "label": "Büyükkabaca, Senirkent",
+      "description": "municipality in Isparta, Turkey",
+      "lat": 38.172777777,
+      "lon": 30.641944444,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q6031466",
+      "label": "Can Ada",
+      "description": "Eğirdir gölünde bulunan bir ada",
+      "lat": 37.88082,
+      "lon": 30.86171,
+      "instanceOf": [
+        "göl adası"
+      ]
+    },
+    {
+      "qid": "Q10744723",
+      "label": "Celeptaş",
+      "description": "Yalvaç, Isparta, Türkiye'de köy",
+      "lat": 38.323333333,
+      "lon": 31.021111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q135582587",
+      "label": "Cirimbolu Su Kemeri",
+      "description": "Uluborlu'da su kemeri",
+      "lat": 38.0708637,
+      "lon": 30.4715074,
+      "instanceOf": [
+        "su kemeri"
+      ]
+    },
+    {
+      "qid": "Q139426214",
+      "label": "Cumhuriyet İlkokulu (Isparta)",
+      "description": "Isparta merkezde okul",
+      "lat": 37.762521345,
+      "lon": 30.555102641,
+      "instanceOf": [
+        "okul binası"
+      ]
+    },
+    {
+      "qid": "Q131902767",
+      "label": "Cumhuriyet İlkokulu, Isparta",
+      "description": "Isparta merkezde okul",
+      "lat": 37.7625046,
+      "lon": 30.5555534,
+      "instanceOf": [
+        "okul",
+        "okul binası"
+      ]
+    },
+    {
+      "qid": "Q10838829",
+      "label": "Çakırçal",
+      "description": "Yalvaç, Isparta, Türkiye'de köy",
+      "lat": 38.454444444,
+      "lon": 31.113333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34823322",
+      "label": "Çal Dağı",
+      "description": "mountain in Isparta Province, Turkey",
+      "lat": 37.9633,
+      "lon": 31.0125,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q10838865",
+      "label": "Çaltı",
+      "description": "Gelendost, Isparta, Türkiye'de köy",
+      "lat": 38.205555555,
+      "lon": 31.000833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10838873",
+      "label": "Çaltı",
+      "description": "Şarkikaraağaç, Isparta, Türkiye'de köy",
+      "lat": 38.051944444,
+      "lon": 31.400833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q133236314",
+      "label": "Çaltı Kalesi",
+      "description": "Gelendost'ta kale",
+      "lat": 38.209729,
+      "lon": 30.992507,
+      "instanceOf": [
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q10838919",
+      "label": "Çamharman",
+      "description": "Yalvaç, Isparta, Türkiye'de köy",
+      "lat": 38.415277777,
+      "lon": 31.115555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q49333022",
+      "label": "Çamormanı",
+      "lat": 38.283333333,
+      "lon": 30.816666666,
+      "instanceOf": [
+        "orman"
+      ]
+    },
+    {
+      "qid": "Q10839011",
+      "label": "Çandır",
+      "description": "Sütçüler, Isparta, Türkiye'de köy",
+      "lat": 37.445833333,
+      "lon": 30.8975,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q49175309",
+      "label": "Çarıksaray Yaylası",
+      "description": "hilly region and summer colony in Turkey",
+      "lat": 38.17,
+      "lon": 31.414444444,
+      "instanceOf": [
+        "yayla",
+        "yüksek arazi"
+      ]
+    },
+    {
+      "qid": "Q10839039",
+      "label": "Çarıksaraylar",
+      "description": "Isparta ilinin Şarkikaraağaç ilçesine bağlı belde",
+      "lat": 38.118333333,
+      "lon": 31.416944444,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q34824148",
+      "label": "Çatal Tepe",
+      "description": "mountain in Isparta Province, Turkey",
+      "lat": 38.145,
+      "lon": 30.926666666,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q34824159",
+      "label": "Çatal Tepe",
+      "description": "mountain",
+      "lat": 38.2751,
+      "lon": 30.9783,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q10839117",
+      "label": "Çavundur",
+      "description": "Şarkikaraağaç, Isparta, Türkiye'de köy",
+      "lat": 38.088611111,
+      "lon": 31.274166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10839147",
+      "label": "Çayköy",
+      "description": "Eğirdir, Isparta, Türkiye'de köy",
+      "lat": 37.818888888,
+      "lon": 30.926944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10839266",
+      "label": "Çeltek",
+      "description": "Şarkikaraağaç, Isparta, Türkiye'de köy",
+      "lat": 38.01444444,
+      "lon": 31.31833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139419108",
+      "label": "Çeşme (Isparta)",
+      "description": "Isparta merkezde çeşme",
+      "lat": 37.763659562,
+      "lon": 30.557924368,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q127635168",
+      "label": "Çeşnigir Sinan Paşa Camii",
+      "description": "Eğirdir, Isparta'da cami",
+      "lat": 38.0183487,
+      "lon": 30.7820168,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q10839301",
+      "label": "Çetince",
+      "description": "Yalvaç, Isparta, Türkiye'de köy",
+      "lat": 38.184444444,
+      "lon": 31.213611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34855271",
+      "label": "Çiçekdağları",
+      "lat": 37.85,
+      "lon": 31.3,
+      "instanceOf": [
+        "sıradağ"
+      ]
+    },
+    {
+      "qid": "Q10839463",
+      "label": "Çiçekpınar, Şarkikaraağaç",
+      "description": "Isparta ilinin Şarkikaraağaç ilçesine bağlı belde",
+      "lat": 38.066388888,
+      "lon": 31.318888888,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q10839485",
+      "label": "Çobanisa",
+      "description": "Isparta Merkez, Türkiye'de köy",
+      "lat": 37.816944444,
+      "lon": 30.731666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10839486",
+      "label": "Çobanisa",
+      "description": "Sütçüler, Isparta, Türkiye'de köy",
+      "lat": 37.470833333,
+      "lon": 31.043888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10839564",
+      "label": "Çukurca",
+      "description": "Sütçüler, Isparta, Türkiye'de köy",
+      "lat": 37.434444444,
+      "lon": 31.208888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10839571",
+      "label": "Çukurköy",
+      "description": "Isparta Merkez, Türkiye'de köy",
+      "lat": 37.660833333,
+      "lon": 30.808888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10839585",
+      "label": "Çukurören",
+      "description": "Keçiborlu, Isparta, Türkiye'de köy",
+      "lat": 37.854166666,
+      "lon": 30.195,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139419110",
+      "label": "Dalboyunoğlu Camii",
+      "description": "Isparta merkezde cami",
+      "lat": 37.766526771,
+      "lon": 30.642892329,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q131738485",
+      "label": "Dalboyunoğlu Hamamı",
+      "description": "Isparta merkezde hamam",
+      "lat": 37.7631932,
+      "lon": 30.5559887,
+      "instanceOf": [
+        "hamam"
+      ]
+    },
+    {
+      "qid": "Q32722124",
+      "label": "Darı Deresi",
+      "description": "Türkiye'de bir nehir",
+      "lat": 37.744444444,
+      "lon": 30.602222222,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q10753868",
+      "label": "Darıbükü",
+      "description": "Sütçüler, Isparta, Türkiye'de köy",
+      "lat": 37.559166666,
+      "lon": 31.195833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10753875",
+      "label": "Darıderesi",
+      "description": "Isparta Merkez, Türkiye'de köy",
+      "lat": 37.718611111,
+      "lon": 30.571388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q32722187",
+      "label": "Darıklar Çayı",
+      "description": "Türkiye'de bir nehir",
+      "lat": 38.225555555,
+      "lon": 31.143888888,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q10753888",
+      "label": "Darıören",
+      "description": "Isparta Merkez, Türkiye'de köy",
+      "lat": 37.716388888,
+      "lon": 30.723055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q32722256",
+      "label": "Darıören Deresi",
+      "description": "Türkiye'de bir nehir",
+      "lat": 37.661666666,
+      "lon": 30.725833333,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q6920390",
+      "label": "Davraz Dağı",
+      "description": "Türkiye'de dağ",
+      "lat": 37.75453,
+      "lon": 30.72685,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q10754243",
+      "label": "Dedeçam",
+      "description": "Yalvaç, Isparta, Türkiye'de köy",
+      "lat": 38.175833333,
+      "lon": 31.321944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q32836245",
+      "label": "Dedeçam Barajı",
+      "description": "dam in Turkey",
+      "lat": 38.173888888,
+      "lon": 31.34,
+      "instanceOf": [
+        "baraj"
+      ]
+    },
+    {
+      "qid": "Q32729109",
+      "label": "Değirmen Dere",
+      "description": "Isparta, Türkiye'de nehir",
+      "lat": 37.444444444,
+      "lon": 30.891111111,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q31526023",
+      "label": "Demirli Tepesi",
+      "description": "Isparta, Türkiye'de tepe",
+      "lat": 37.9492,
+      "lon": 30.435,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q10754504",
+      "label": "Deregümü",
+      "description": "Isparta Merkez, Türkiye'de köy",
+      "lat": 37.785277777,
+      "lon": 30.511388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q15980555",
+      "label": "Dereköy",
+      "description": "village in Uluborlu, Isparta, southwestern Turkey",
+      "lat": 38.140277777,
+      "lon": 30.468055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q49132013",
+      "label": "Develi",
+      "lat": 37.383333333,
+      "lon": 31.083333333,
+      "instanceOf": [
+        "geçit"
+      ]
+    },
+    {
+      "qid": "Q97947283",
+      "label": "Devlethan Cami",
+      "description": "Yalvaç'ta bir cami",
+      "lat": 38.2956247,
+      "lon": 31.18,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q10755884",
+      "label": "Direkli",
+      "description": "Isparta Merkez, Türkiye'de köy",
+      "lat": 37.722222222,
+      "lon": 30.619722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q32738054",
+      "label": "Dodanoğlu Deresi",
+      "description": "Türkiye'de bir nehir",
+      "lat": 38.179444444,
+      "lon": 31.101944444,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q132182566",
+      "label": "Dörtyol Höyük",
+      "description": "Yalvaç'ta höyük",
+      "lat": 38.190623,
+      "lon": 31.241794,
+      "instanceOf": [
+        "höyük"
+      ]
+    },
+    {
+      "qid": "Q34971376",
+      "label": "Dumlu Çeşmesi",
+      "description": "spring in Isparta Province, Turkey",
+      "lat": 38.094444444,
+      "lon": 31.099166666,
+      "instanceOf": [
+        "kaynak"
+      ]
+    },
+    {
+      "qid": "Q131738767",
+      "label": "Dündar Bey Hamamı",
+      "description": "Eğirdir'de hamam",
+      "lat": 37.875145,
+      "lon": 30.8493729,
+      "instanceOf": [
+        "hamam"
+      ]
+    },
+    {
+      "qid": "Q66622443",
+      "label": "Dündar Bey Medresesi",
+      "description": "Selçuklu mimari mirası",
+      "lat": 37.875,
+      "lon": 30.8506184,
+      "instanceOf": [
+        "medrese"
+      ]
+    },
+    {
+      "qid": "Q586434",
+      "label": "Eğirdir",
+      "description": "Isparta'nın bir ilçesi",
+      "lat": 37.875,
+      "lon": 30.850555555,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q1334148",
+      "label": "Eğirdir Gölü",
+      "description": "Türkiye'de bir göl",
+      "lat": 37.9936,
+      "lon": 30.8884,
+      "instanceOf": [
+        "göl"
+      ]
+    },
+    {
+      "qid": "Q47463359",
+      "label": "Eğirdir Hanı",
+      "description": "Eğirdir'de kervansaray",
+      "lat": 37.850616198,
+      "lon": 30.85554926,
+      "instanceOf": [
+        "kervansaray"
+      ]
+    },
+    {
+      "qid": "Q132182565",
+      "label": "Eğirdir Höyük",
+      "description": "Eğirdir'de höyük",
+      "lat": 37.889583,
+      "lon": 30.819083,
+      "instanceOf": [
+        "höyük"
+      ]
+    },
+    {
+      "qid": "Q1911174",
+      "label": "Eğirdir ilçesi",
+      "description": "Isparta'nın ilçesi",
+      "lat": 37.8750137,
+      "lon": 30.8302589,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q66686334",
+      "label": "Eğirdir Kalesi",
+      "description": "Türkiye'de bir kale",
+      "lat": 37.875833333,
+      "lon": 30.853333333,
+      "instanceOf": [
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q5423503",
+      "label": "Eğirdir Tren İstasyonu",
+      "description": "Isparta, Türkiye'de kapatılan bir tren istasyonu",
+      "lat": 37.876014673,
+      "lon": 30.823277335,
+      "instanceOf": [
+        "çıkmaz istasyon",
+        "eski tren istasyonu",
+        "son durak tren istasyonu",
+        "tarihî bina",
+        "yerüstü tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q10759895",
+      "label": "Eğirler",
+      "description": "Yalvaç, Isparta, Türkiye'de köy",
+      "lat": 38.197222222,
+      "lon": 31.103611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31524828",
+      "label": "Eğrikaya Tepesi",
+      "description": "Isparta, Türkiye'de tepe",
+      "lat": 38.0658,
+      "lon": 31.0975,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q10758228",
+      "label": "Eldere",
+      "description": "Aksu, Isparta, Türkiye'de köy",
+      "lat": 37.664722222,
+      "lon": 31.213055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10758234",
+      "label": "Elecik",
+      "description": "Aksu, Isparta, Türkiye'de köy",
+      "lat": 37.746666666,
+      "lon": 31.195555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q32750616",
+      "label": "Eleksu",
+      "description": "Türkiye'de bir nehir",
+      "lat": 38.266666666,
+      "lon": 30.916666666,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q31524422",
+      "label": "Emircan Tepesi",
+      "description": "Isparta, Türkiye'de tepe",
+      "lat": 38.283333333,
+      "lon": 31.016666666,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q50250179",
+      "label": "Ertokuş Hanı",
+      "description": "Gelendost'ta kervansaray",
+      "lat": 37.992777777,
+      "lon": 30.970833333,
+      "instanceOf": [
+        "kervansaray",
+        "tarihi mekân"
+      ]
+    },
+    {
+      "qid": "Q25476229",
+      "label": "Ertokuş Medresesi",
+      "description": "Isparta'nın Atabey ilçesinde tarihi medrese",
+      "lat": 37.9512634,
+      "lon": 30.6451111,
+      "instanceOf": [
+        "külliye",
+        "medrese"
+      ]
+    },
+    {
+      "qid": "Q131391254",
+      "label": "Ertokuş Türbesi",
+      "description": "Atabey'de türbe",
+      "lat": 37.951252,
+      "lon": 30.6448956,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q10759090",
+      "label": "Esinyurt",
+      "description": "Gelendost, Isparta, Türkiye'de köy",
+      "lat": 38.021388888,
+      "lon": 30.962777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q133245693",
+      "label": "Esir Mahmut Hamamı",
+      "description": "Şarkikaraağaç'ta hamam",
+      "lat": 38.079599576,
+      "lon": 31.365888859,
+      "instanceOf": [
+        "hamam"
+      ]
+    },
+    {
+      "qid": "Q139427662",
+      "label": "Eski Mahalle Camii",
+      "description": "Yalvaç'ta cami",
+      "lat": 38.290545889,
+      "lon": 31.174435259,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q10759878",
+      "label": "Eyüpler",
+      "description": "Eğirdir, Isparta, Türkiye'de köy",
+      "lat": 37.770555555,
+      "lon": 30.868055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10759879",
+      "label": "Eyüpler",
+      "description": "Yalvaç, Isparta, Türkiye'de köy",
+      "lat": 38.292777777,
+      "lon": 31.054166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q32751676",
+      "label": "Fabrika Çayı",
+      "description": "Türkiye'de bir nehir",
+      "lat": 37.766666666,
+      "lon": 30.6,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q10759960",
+      "label": "Fakılar",
+      "description": "Şarkikaraağaç, Isparta, Türkiye'de köy",
+      "lat": 38.0475,
+      "lon": 31.296666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q18461465",
+      "label": "Fele",
+      "description": "Şarkikaraağaç, Isparta, Türkiye'de köy",
+      "lat": 37.991388888,
+      "lon": 31.451388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q132133889",
+      "label": "Feyzullah Camii, Atabey",
+      "description": "Atabey'de cami",
+      "lat": 37.9511871,
+      "lon": 30.6456146,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q132182571",
+      "label": "Findos Höyük",
+      "description": "Isparta merkezde höyük",
+      "lat": 37.877517,
+      "lon": 30.70935,
+      "instanceOf": [
+        "höyük"
+      ]
+    },
+    {
+      "qid": "Q139437071",
+      "label": "Firdevs Bey Bedesteni",
+      "description": "Isparta merkezde bedesten",
+      "lat": 37.763710339,
+      "lon": 30.555619224,
+      "instanceOf": [
+        "bedesten"
+      ]
+    },
+    {
+      "qid": "Q127643070",
+      "label": "Firdevs Bey Camii",
+      "description": "Merkez, Isparta'da cami",
+      "lat": 37.764375,
+      "lon": 30.5547541,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q130683317",
+      "label": "Gafle Çeşmesi",
+      "description": "Uluborlu'da çeşme",
+      "lat": 38.0720177,
+      "lon": 30.4684792,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q131741423",
+      "label": "Gargılı Lala Medresesi",
+      "description": "Uluborlu'da kalıntı, medrese",
+      "lat": 38.0710335,
+      "lon": 30.469101,
+      "instanceOf": [
+        "medrese"
+      ]
+    },
+    {
+      "qid": "Q49591079",
+      "label": "Garip Ovası",
+      "description": "lowland in Turkey",
+      "lat": 38.133333333,
+      "lon": 30.7,
+      "instanceOf": [
+        "ova"
+      ]
+    },
+    {
+      "qid": "Q10777612",
+      "label": "Garipköy",
+      "description": "Senirkent, Isparta, Türkiye'de köy",
+      "lat": 38.121666666,
+      "lon": 30.716388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10761004",
+      "label": "Gedikli",
+      "description": "Şarkikaraağaç, Isparta, Türkiye'de köy",
+      "lat": 37.891388888,
+      "lon": 31.329444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1499635",
+      "label": "Gelendost",
+      "description": "Isparta'nın bir ilçesi",
+      "lat": 38.116666666,
+      "lon": 31.016666666,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q49277492",
+      "label": "Gelendost",
+      "lat": 38.120833333,
+      "lon": 31.015277777,
+      "instanceOf": []
+    },
+    {
+      "qid": "Q132182570",
+      "label": "Gelendost Höyük",
+      "description": "Gelendost'ta höyük",
+      "lat": 38.103908,
+      "lon": 31.01385,
+      "instanceOf": [
+        "höyük"
+      ]
+    },
+    {
+      "qid": "Q2623010",
+      "label": "Gelendost ilçesi",
+      "description": "district of Turkey",
+      "lat": 38.116666666,
+      "lon": 31.016666666,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q10761058",
+      "label": "Gelincik",
+      "description": "Isparta Merkez, Türkiye'de köy",
+      "lat": 37.738611111,
+      "lon": 30.445277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31523489",
+      "label": "Gelincikdağı Tepe",
+      "description": "Türkiye'de tepe",
+      "lat": 38.054722222,
+      "lon": 30.711666666,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q6729165",
+      "label": "Gençali",
+      "description": "Senirkent, Isparta, Türkiye'de köy",
+      "lat": 38.2090229,
+      "lon": 30.7421793,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q49591122",
+      "label": "Gençali Ovası",
+      "description": "lowland in Turkey",
+      "lat": 38.184444444,
+      "lon": 30.711111111,
+      "instanceOf": [
+        "ova"
+      ]
+    },
+    {
+      "qid": "Q34871879",
+      "label": "Gök Dağı",
+      "description": "mountain in Isparta Province, Turkey",
+      "lat": 37.6258,
+      "lon": 31.2142,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q34871971",
+      "label": "Gök Tepe",
+      "description": "mountain in Isparta Province, Turkey",
+      "lat": 38.04,
+      "lon": 30.32,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q10763607",
+      "label": "Gökçeali",
+      "description": "Yalvaç, Isparta, Türkiye'de köy",
+      "lat": 38.292222222,
+      "lon": 30.959166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10763620",
+      "label": "Gökçehöyük",
+      "description": "Isparta ilinin Eğirdir ilçesine bağlı köy",
+      "lat": 37.885555555,
+      "lon": 31.009166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1559283",
+      "label": "Göksöğüt",
+      "description": "Şarkikaraağaç, Isparta, Türkiye'de köy",
+      "lat": 38.133611111,
+      "lon": 31.272777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q97452840",
+      "label": "Göktaş",
+      "description": "Eğirdir, Isparta, Türkiye'de köy",
+      "lat": 37.855,
+      "lon": 30.899166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10763664",
+      "label": "Gölbaşı",
+      "description": "Gönen, Isparta, Türkiye'de köy",
+      "lat": 37.855833333,
+      "lon": 30.420555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q14395861",
+      "label": "Gölcük Gölü",
+      "description": "lake in Isparta Province, Turkey",
+      "lat": 37.731,
+      "lon": 30.49424,
+      "instanceOf": [
+        "göl"
+      ]
+    },
+    {
+      "qid": "Q10763701",
+      "label": "Gölkonak",
+      "description": "Yenişarbademli, Isparta, Türkiye'de köy",
+      "lat": 37.706666666,
+      "lon": 31.4275,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q124128937",
+      "label": "Göltaş Tren İstasyonu",
+      "description": "Gönen, Isparta'da bir tren istasyonu",
+      "lat": 37.900222199,
+      "lon": 30.494480325,
+      "instanceOf": [
+        "tren istasyonu",
+        "yerüstü tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q132182572",
+      "label": "Göndürle Höyük",
+      "description": "Atabey'de höyük",
+      "lat": 37.903983,
+      "lon": 30.7152,
+      "instanceOf": [
+        "höyük"
+      ]
+    },
+    {
+      "qid": "Q1559368",
+      "label": "Gönen",
+      "description": "settlement and district in Isparta Province, Turkey",
+      "lat": 37.956,
+      "lon": 30.515,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q2297581",
+      "label": "Gönen (Isparta ilçesi)",
+      "description": "district of Isparta, southwestern Turkey",
+      "lat": 37.95,
+      "lon": 30.516666666,
+      "instanceOf": [
+        "ikinci seviye idari alt bölümü",
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q131739137",
+      "label": "Gönen Eski Hamam",
+      "description": "Gönen'de (Isparta) hamam",
+      "lat": 37.9553909,
+      "lon": 30.5140228,
+      "instanceOf": [
+        "hamam"
+      ]
+    },
+    {
+      "qid": "Q131903129",
+      "label": "Gönen Köy Enstitüsü Binası",
+      "description": "Gönen'de (Isparta) okul",
+      "lat": 37.9614639,
+      "lon": 30.5148811,
+      "instanceOf": [
+        "okul",
+        "okul binası"
+      ]
+    },
+    {
+      "qid": "Q49591835",
+      "label": "Gönenovası",
+      "description": "lowland in Turkey",
+      "lat": 37.95,
+      "lon": 30.516666666,
+      "instanceOf": [
+        "ova"
+      ]
+    },
+    {
+      "qid": "Q10763859",
+      "label": "Güldallı",
+      "description": "Sütçüler, Isparta, Türkiye'de köy",
+      "lat": 37.579722222,
+      "lon": 31.221944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10763881",
+      "label": "Gülköy",
+      "description": "Keçiborlu, Isparta, Türkiye'de köy",
+      "lat": 37.902777777,
+      "lon": 30.175555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10763931",
+      "label": "Gümü",
+      "description": "Sütçüler, Isparta, Türkiye'de köy",
+      "lat": 37.400555555,
+      "lon": 30.975555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10763947",
+      "label": "Gümüşgün",
+      "lat": 37.9025,
+      "lon": 30.420277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q61357337",
+      "label": "Gümüşgün Tren İstasyonu",
+      "description": "Gönen, Isparta'da bir tren istasyonu",
+      "lat": 37.893472222,
+      "lon": 30.412111111,
+      "instanceOf": [
+        "son durak tren istasyonu",
+        "yerüstü tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q10764043",
+      "label": "Güneyce",
+      "description": "Isparta Merkez, Türkiye'de köy",
+      "lat": 37.671111111,
+      "lon": 30.753055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6695019",
+      "label": "Güneykent",
+      "description": "municipality in Isparta, Turkey",
+      "lat": 37.96666667,
+      "lon": 30.38333333,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q10764448",
+      "label": "Hacıahmetler",
+      "description": "Sütçüler, Isparta, Türkiye'de köy",
+      "lat": 37.521388888,
+      "lon": 31.0225,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10764454",
+      "label": "Hacıaliler",
+      "description": "Sütçüler, Isparta, Türkiye'de köy",
+      "lat": 37.434166666,
+      "lon": 31.050833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q135582452",
+      "label": "Hacıbenlioğlu Kebap",
+      "description": "Isparta merkezde dükkân",
+      "lat": 37.7633362,
+      "lon": 30.5558376,
+      "instanceOf": [
+        "dükkân"
+      ]
+    },
+    {
+      "qid": "Q10764503",
+      "label": "Hacılar",
+      "description": "Gelendost, Isparta, Türkiye'de köy",
+      "lat": 38.030833333,
+      "lon": 30.958333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q127643477",
+      "label": "Halil Hamit Paşa Camii",
+      "description": "Merkez, Isparta'da cami",
+      "lat": 37.7630037,
+      "lon": 30.5557164,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q6669703",
+      "label": "Harmanören",
+      "description": "Atabey, Isparta, Türkiye'de köy",
+      "lat": 37.918119444,
+      "lon": 30.710563888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139427079",
+      "label": "Hasantaş Sırtı Kaya Mezarı",
+      "description": "Uluborlu'da kaya mezarı",
+      "lat": 38.11766939,
+      "lon": 30.414239767,
+      "instanceOf": [
+        "kaya mezarı"
+      ]
+    },
+    {
+      "qid": "Q10766096",
+      "label": "Havutlu",
+      "description": "Eğirdir, Isparta, Türkiye'de köy",
+      "lat": 37.828888888,
+      "lon": 30.978333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10731240",
+      "label": "Haymana",
+      "description": "Eğirdir, Isparta, Türkiye'de köy",
+      "lat": 37.595833333,
+      "lon": 30.867777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q97947293",
+      "label": "Hızır Bey Camisi",
+      "description": "Eğirdir'de cami",
+      "lat": 37.874638888,
+      "lon": 30.850888888,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q127787803",
+      "label": "Hızırbey Camii",
+      "description": "Merkez, Isparta'da cami",
+      "lat": 37.7555618,
+      "lon": 30.5480442,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q6663787",
+      "label": "Hisarardı",
+      "description": "Yalvaç, Isparta, Türkiye'de köy",
+      "lat": 38.306944444,
+      "lon": 31.210277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34836420",
+      "label": "Hisarardı Barajı",
+      "description": "dam in Turkey",
+      "lat": 38.318333333,
+      "lon": 31.191388888,
+      "instanceOf": [
+        "baraj"
+      ]
+    },
+    {
+      "qid": "Q49174280",
+      "label": "Hisarardı Yaylası",
+      "lat": 38.336944444,
+      "lon": 31.288611111,
+      "instanceOf": [
+        "yayla",
+        "yüksek arazi"
+      ]
+    },
+    {
+      "qid": "Q139428331",
+      "label": "Hoyran Kaya Mezarları",
+      "description": "Yalvaç'ta kaya mezarı",
+      "lat": 38.222014846,
+      "lon": 30.873623841,
+      "instanceOf": [
+        "kaya mezarı"
+      ]
+    },
+    {
+      "qid": "Q49593151",
+      "label": "Hoyranovası",
+      "description": "lowland in Turkey",
+      "lat": 38.283333333,
+      "lon": 30.883333333,
+      "instanceOf": [
+        "ova"
+      ]
+    },
+    {
+      "qid": "Q134960855",
+      "label": "Hozat Höyüğü",
+      "description": "Şarkikaraağaç'ta höyük",
+      "lat": 37.9437974,
+      "lon": 31.3186708,
+      "instanceOf": [
+        "höyük"
+      ]
+    },
+    {
+      "qid": "Q135582620",
+      "label": "Hüseyin Tönge Evi",
+      "description": "Isparta merkezde konut",
+      "lat": 37.7637672,
+      "lon": 30.5581074,
+      "instanceOf": [
+        "ev"
+      ]
+    },
+    {
+      "qid": "Q10771295",
+      "label": "Hüyüklü",
+      "description": "municipality in Isparta, Turkey",
+      "lat": 38.237222222,
+      "lon": 31.124722222,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q171031",
+      "label": "Isparta",
+      "description": "Isparta ilinin merkezi olan şehir",
+      "lat": 37.766666666,
+      "lon": 30.55,
+      "instanceOf": [
+        "belediye",
+        "büyük şehir (100+)",
+        "şehir"
+      ]
+    },
+    {
+      "qid": "Q268043",
+      "label": "Isparta",
+      "description": "Türkiye'nin Akdeniz Bölgesi'nde bir il",
+      "lat": 37.956666666,
+      "lon": 30.960833333,
+      "instanceOf": [
+        "il"
+      ]
+    },
+    {
+      "qid": "Q2204619",
+      "label": "Isparta (ilçe)",
+      "description": "district of Isparta, southwestern Turkey",
+      "lat": 37.766666666,
+      "lon": 30.55,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q3495633",
+      "label": "Isparta Atatürk Şehir Stadyumu",
+      "description": "multi-purpose stadium in Isparta, Turkey",
+      "lat": 37.7681,
+      "lon": 30.5611,
+      "instanceOf": [
+        "futbol sahası",
+        "futbol stadyumu",
+        "stadyum"
+      ]
+    },
+    {
+      "qid": "Q130683314",
+      "label": "Isparta Büyük Çeşme",
+      "description": "Uluborlu'da çeşme",
+      "lat": 38.0770226,
+      "lon": 30.4480476,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q133484294",
+      "label": "Isparta Devlet Hastanesi",
+      "description": "Isparta merkezde hastane",
+      "lat": 37.7587547,
+      "lon": 30.5491695,
+      "instanceOf": [
+        "eski hastane"
+      ]
+    },
+    {
+      "qid": "Q123688202",
+      "label": "Isparta Garı",
+      "description": "Isparta, Türkiye'de bir ana tren istasyonu",
+      "lat": 37.771769881,
+      "lon": 30.562900703,
+      "instanceOf": [
+        "son durak tren istasyonu",
+        "tarihî bina",
+        "yerüstü tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q133967441",
+      "label": "Isparta Garnizon Binası",
+      "description": "Isparta merkezde tarihî yapı",
+      "lat": 37.7653198,
+      "lon": 30.5575275,
+      "instanceOf": [
+        "tarihî bina"
+      ]
+    },
+    {
+      "qid": "Q133967677",
+      "label": "Isparta Hükûmet Konağı",
+      "description": "Isparta merkezde tarihî yapı",
+      "lat": 37.7641182,
+      "lon": 30.5562286,
+      "instanceOf": [
+        "tarihî bina"
+      ]
+    },
+    {
+      "qid": "Q131902769",
+      "label": "Isparta İdadisi",
+      "description": "Isparta merkezde okul",
+      "lat": 37.7656174,
+      "lon": 30.5570564,
+      "instanceOf": [
+        "okul",
+        "okul binası"
+      ]
+    },
+    {
+      "qid": "Q6099304",
+      "label": "Isparta ili genel seçim sonuçları",
+      "description": "electoral district for the Grand National Assembly of Turkey",
+      "lat": 37.8333,
+      "lon": 34.75,
+      "instanceOf": [
+        "seçim bölgesi (Türkiye)"
+      ]
+    },
+    {
+      "qid": "Q139429667",
+      "label": "Isparta Kuşatması Alanı",
+      "description": "Isparta merkezde savaş alanı",
+      "lat": 37.776208958,
+      "lon": 30.554419408,
+      "instanceOf": [
+        "askerî saha"
+      ]
+    },
+    {
+      "qid": "Q139429639",
+      "label": "Isparta Muharebesi Savaş Alanı",
+      "description": "Isparta merkezde savaş alanı",
+      "lat": 37.806256781,
+      "lon": 30.594102206,
+      "instanceOf": [
+        "askerî saha"
+      ]
+    },
+    {
+      "qid": "Q108563905",
+      "label": "Isparta Müze Müdürlüğü",
+      "description": "Türkiye'de kamu kurumu",
+      "lat": 37.77109,
+      "lon": 30.55832,
+      "instanceOf": [
+        "kamu kurumu"
+      ]
+    },
+    {
+      "qid": "Q28221091",
+      "label": "Isparta Müzesi",
+      "description": "Isparta merkezde müze",
+      "lat": 37.770833,
+      "lon": 30.558333,
+      "instanceOf": [
+        "arkeoloji müzesi",
+        "müze"
+      ]
+    },
+    {
+      "qid": "Q111144942",
+      "label": "Isparta Şehir Hastanesi",
+      "description": "Şehir Hastanesi",
+      "lat": 37.777,
+      "lon": 30.561,
+      "instanceOf": [
+        "hastane"
+      ]
+    },
+    {
+      "qid": "Q139419105",
+      "label": "Isparta Ulu Cami Çeşmesi",
+      "description": "Isparta merkezde çeşme",
+      "lat": 37.763855849,
+      "lon": 30.556615222,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q52162257",
+      "label": "Isparta Uygulamalı Bilimler Üniversitesi",
+      "description": "Isparta'da kurulu devlet üniversitesi",
+      "lat": 37.779111111,
+      "lon": 30.546888888,
+      "instanceOf": [
+        "açık erişim yayımcısı",
+        "devlet üniversitesi"
+      ]
+    },
+    {
+      "qid": "Q10842469",
+      "label": "İbişler",
+      "description": "Sütçüler, Isparta, Türkiye'de köy",
+      "lat": 37.523055555,
+      "lon": 31.223055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10842683",
+      "label": "İğdecik",
+      "description": "Gönen, Isparta, Türkiye'de köy",
+      "lat": 37.927777777,
+      "lon": 30.436388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34795628",
+      "label": "İğdeli Ada",
+      "description": "Türkiye'de ada",
+      "lat": 37.82,
+      "lon": 31.413888888,
+      "instanceOf": [
+        "ada"
+      ]
+    },
+    {
+      "qid": "Q31520398",
+      "label": "İkiz Tepe",
+      "description": "mountain in Isparta Province, Turkey",
+      "lat": 37.9167,
+      "lon": 31.0483,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q10842516",
+      "label": "İleği",
+      "description": "Yalvaç, Isparta, Türkiye'de köy",
+      "lat": 38.302222222,
+      "lon": 31.095277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10842515",
+      "label": "İleydağı",
+      "description": "Uluborlu, Isparta, Türkiye'de köy",
+      "lat": 38.051944444,
+      "lon": 30.3875,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34972243",
+      "label": "İleydağı Barajı",
+      "description": "dam in Turkey",
+      "lat": 38.039444444,
+      "lon": 30.377777777,
+      "instanceOf": [
+        "baraj"
+      ]
+    },
+    {
+      "qid": "Q49171433",
+      "label": "İnce Bel",
+      "lat": 38.058611111,
+      "lon": 30.588611111,
+      "instanceOf": [
+        "geçit"
+      ]
+    },
+    {
+      "qid": "Q10842566",
+      "label": "İncedere",
+      "description": "Sütçüler, Isparta, Türkiye'de köy",
+      "lat": 37.575833333,
+      "lon": 31.1625,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q343931",
+      "label": "İncesu",
+      "description": "Keçiborlu, Isparta, Türkiye'de köy",
+      "lat": 38.02944444,
+      "lon": 30.28166667,
+      "instanceOf": [
+        "belde",
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q127786815",
+      "label": "İncesu Köyü Camii",
+      "description": "Keçiborlu, Isparta'da cami",
+      "lat": 38.0292397,
+      "lon": 30.2814674,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q10842614",
+      "label": "İnhisar",
+      "description": "Uluborlu, Isparta, Türkiye'de köy",
+      "lat": 38.112222222,
+      "lon": 30.431388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131902729",
+      "label": "İnönü İlkokulu, Şarkikaraağaç",
+      "description": "Şarkikaraağaç'ta okul",
+      "lat": 38.0804787,
+      "lon": 31.3687782,
+      "instanceOf": [
+        "okul",
+        "okul binası"
+      ]
+    },
+    {
+      "qid": "Q131526445",
+      "label": "İshotya Kilisesi",
+      "description": "Isparta merkezde kilise",
+      "lat": 37.756714,
+      "lon": 30.547094,
+      "instanceOf": [
+        "kilise"
+      ]
+    },
+    {
+      "qid": "Q132182569",
+      "label": "İskele Höyük",
+      "description": "Gelendost'ta höyük",
+      "lat": 38.046517,
+      "lon": 30.950833,
+      "instanceOf": [
+        "höyük"
+      ]
+    },
+    {
+      "qid": "Q6448605",
+      "label": "İslamköy",
+      "description": "Atabey, Isparta, Türkiye'de köy",
+      "lat": 37.924444444,
+      "lon": 30.655,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34870426",
+      "label": "İsparta Ovası",
+      "description": "lowland in Turkey",
+      "lat": 37.7675,
+      "lon": 30.494722222,
+      "instanceOf": [
+        "ova"
+      ]
+    },
+    {
+      "qid": "Q10774994",
+      "label": "Kadılar",
+      "description": "Isparta Merkez, Türkiye'de köy",
+      "lat": 37.708611111,
+      "lon": 30.646944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q49319313",
+      "label": "Kapalıin Mağarası",
+      "lat": 37.906944444,
+      "lon": 30.559444444,
+      "instanceOf": [
+        "mağara"
+      ]
+    },
+    {
+      "qid": "Q10776692",
+      "label": "Kapıcak",
+      "description": "Atabey, Isparta, Türkiye'de köy",
+      "lat": 37.981111111,
+      "lon": 30.673333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10776648",
+      "label": "Kaplanlı",
+      "description": "Keçiborlu, Isparta, Türkiye'de köy",
+      "lat": 37.958888888,
+      "lon": 30.2125,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31517677",
+      "label": "Kara Tepe",
+      "description": "mountain in Isparta Province, Turkey",
+      "lat": 37.89829,
+      "lon": 30.78009,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q131739139",
+      "label": "Karabey Hamamı",
+      "description": "Uluborlu'da hamam",
+      "lat": 38.0706062,
+      "lon": 30.4680176,
+      "instanceOf": [
+        "hamam"
+      ]
+    },
+    {
+      "qid": "Q10776850",
+      "label": "Karacahisar",
+      "description": "Aksu, Isparta, Türkiye'de köy",
+      "lat": 37.689444444,
+      "lon": 31.170277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34853740",
+      "label": "Karacaören-1 Baraj Gölü",
+      "description": "reservoir in Turkey",
+      "lat": 37.389444444,
+      "lon": 30.849166666,
+      "instanceOf": [
+        "baraj gölü"
+      ]
+    },
+    {
+      "qid": "Q10776965",
+      "label": "Karadiken",
+      "description": "Sütçüler, Isparta, Türkiye'de köy",
+      "lat": 37.548055555,
+      "lon": 30.931388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q32185569",
+      "label": "Karagüney Tepesi",
+      "description": "Isparta, Türkiye'de tepe",
+      "lat": 38.146388888,
+      "lon": 31.211666666,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q10777431",
+      "label": "Karağı",
+      "description": "Aksu, Isparta, Türkiye'de köy",
+      "lat": 37.774166666,
+      "lon": 31.115,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q35472993",
+      "label": "Karakoru Çeşmesi",
+      "description": "spring in Isparta Province, Turkey",
+      "lat": 38.149722222,
+      "lon": 31.115277777,
+      "instanceOf": [
+        "kaynak"
+      ]
+    },
+    {
+      "qid": "Q35473019",
+      "label": "Karamahmut Çeşmesi",
+      "description": "spring in Isparta Province, Turkey",
+      "lat": 38.380555555,
+      "lon": 31.084444444,
+      "instanceOf": [
+        "kaynak"
+      ]
+    },
+    {
+      "qid": "Q18458901",
+      "label": "Karayaka",
+      "description": "Şarkikaraağaç, Isparta, Türkiye'de köy",
+      "lat": 37.985,
+      "lon": 31.414722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34958224",
+      "label": "Karcı Burnu",
+      "description": "point in Turkey",
+      "lat": 37.9475,
+      "lon": 31.384722222,
+      "instanceOf": [
+        "burun (coğrafya)"
+      ]
+    },
+    {
+      "qid": "Q139426951",
+      "label": "Karyağdı Tepesi’ndeki kalıntı",
+      "description": "Sütçüler'de höyük",
+      "lat": 37.3969,
+      "lon": 31.0653,
+      "instanceOf": [
+        "höyük"
+      ]
+    },
+    {
+      "qid": "Q10777863",
+      "label": "Kasımlar",
+      "description": "Sütçüler, Isparta, Türkiye'de köy",
+      "lat": 37.528611111,
+      "lon": 31.192777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139427663",
+      "label": "Kaş Yukarı Mahalle Camii",
+      "description": "Yalvaç'ta cami",
+      "lat": 38.298982489,
+      "lon": 31.173569493,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q10777964",
+      "label": "Katipköy",
+      "description": "Aksu, Isparta, Türkiye'de köy",
+      "lat": 37.721944444,
+      "lon": 31.151388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10778125",
+      "label": "Kavak",
+      "description": "Keçiborlu, Isparta, Türkiye'de köy",
+      "lat": 37.917222222,
+      "lon": 30.170277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31588432",
+      "label": "Kavak Sekisi",
+      "lat": 38.088611111,
+      "lon": 30.686666666,
+      "instanceOf": [
+        "teras"
+      ]
+    },
+    {
+      "qid": "Q10778434",
+      "label": "Kayıköy",
+      "description": "Isparta Merkez, Türkiye'de köy",
+      "lat": 37.819166666,
+      "lon": 30.497777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q135582451",
+      "label": "Kebapçı Kadir",
+      "description": "Isparta merkezde dükkân",
+      "lat": 37.7634583,
+      "lon": 30.5559883,
+      "instanceOf": [
+        "dükkân"
+      ]
+    },
+    {
+      "qid": "Q1004516",
+      "label": "Keçiborlu",
+      "description": "Isparta ilinin bir ilçesi",
+      "lat": 37.952777777,
+      "lon": 30.291666666,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q49277708",
+      "label": "Keçiborlu",
+      "lat": 37.9425,
+      "lon": 30.302222222,
+      "instanceOf": []
+    },
+    {
+      "qid": "Q1320304",
+      "label": "Keçiborlu (ilçe)",
+      "description": "district of Isparta, southwestern Turkey",
+      "lat": 37.94305556,
+      "lon": 30.30222222,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q49594585",
+      "label": "Keçiborlu Ovası",
+      "description": "lowland in Turkey",
+      "lat": 37.883333333,
+      "lon": 30.366666666,
+      "instanceOf": [
+        "ova"
+      ]
+    },
+    {
+      "qid": "Q139418774",
+      "label": "Keçiborlu Sinan Bey Camii",
+      "description": "Keçiborlu'da cami",
+      "lat": 37.943858171,
+      "lon": 30.302880997,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q124116968",
+      "label": "Keçiborlu Tren İstasyonu",
+      "description": "Keçiborlu, Isparta'da bir tren istasyonu",
+      "lat": 37.947746549,
+      "lon": 30.306922945,
+      "instanceOf": [
+        "tarihî bina",
+        "tren istasyonu",
+        "yerüstü tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q10779172",
+      "label": "Keçili",
+      "description": "Gelendost, Isparta, Türkiye'de köy",
+      "lat": 38.129166666,
+      "lon": 31.153888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10779090",
+      "label": "Kesme",
+      "description": "Sütçüler, Isparta, Türkiye'de köy",
+      "lat": 37.464722222,
+      "lon": 31.230277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10783396",
+      "label": "Kılıç",
+      "description": "Keçiborlu, Isparta, Türkiye'de köy",
+      "lat": 37.874166666,
+      "lon": 30.315277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q61073675",
+      "label": "Kıreli kervansarayı",
+      "description": "Şarkikaraağaç'ta kervansaray",
+      "lat": 38.003888888,
+      "lon": 31.471944444,
+      "instanceOf": [
+        "kervansaray"
+      ]
+    },
+    {
+      "qid": "Q10783503",
+      "label": "Kırıntı",
+      "description": "Eğirdir, Isparta, Türkiye'de köy",
+      "lat": 37.660555555,
+      "lon": 30.863888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6588615",
+      "label": "Kırkbaş",
+      "description": "Yalvaç, Isparta, Türkiye'de köy",
+      "lat": 38.383333333,
+      "lon": 31.015833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10783642",
+      "label": "Kışlaköy",
+      "description": "Isparta Merkez, Türkiye'de köy",
+      "lat": 37.679166666,
+      "lon": 30.7175,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10783510",
+      "label": "Kıyakdede",
+      "description": "Şarkikaraağaç, Isparta, Türkiye'de köy",
+      "lat": 37.966944444,
+      "lon": 31.479722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31514379",
+      "label": "Kızıl Dağ (Isparta)",
+      "description": "mountain in Isparta Province, Turkey",
+      "lat": 38.019722222,
+      "lon": 31.364444444,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q31514396",
+      "label": "Kızıl Dağ (Isparta)",
+      "lat": 37.7275,
+      "lon": 31.0683,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q10783570",
+      "label": "Kızılcık",
+      "description": "Gönen, Isparta, Türkiye'de köy",
+      "lat": 37.983055555,
+      "lon": 30.46,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6037673",
+      "label": "Kızıldağ Millî Parkı",
+      "description": "national park and and wildlife refuge in Turkey",
+      "lat": 38.026388888,
+      "lon": 31.358888888,
+      "instanceOf": [
+        "millî park (Türkiye)"
+      ]
+    },
+    {
+      "qid": "Q49174437",
+      "label": "Kızıleriş Yaylası",
+      "description": "hilly region and summer colony in Turkey",
+      "lat": 38.281111111,
+      "lon": 31.3025,
+      "instanceOf": [
+        "yayla",
+        "yüksek arazi"
+      ]
+    },
+    {
+      "qid": "Q31514884",
+      "label": "Kirişli Dağı",
+      "description": "mountain in Turkey",
+      "lat": 38.2031,
+      "lon": 30.8988,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q31513891",
+      "label": "Kocabulduk Tepe",
+      "description": "Türkiye'de tepe",
+      "lat": 37.5617,
+      "lon": 31.1042,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q49174444",
+      "label": "Kocakülah Yaylası",
+      "lat": 38.424166666,
+      "lon": 31.199166666,
+      "instanceOf": [
+        "yayla",
+        "yüksek arazi"
+      ]
+    },
+    {
+      "qid": "Q10781756",
+      "label": "Koçtepe",
+      "description": "Gönen, Isparta, Türkiye'de köy",
+      "lat": 37.864166666,
+      "lon": 30.455833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10781757",
+      "label": "Koçular",
+      "description": "Aksu, Isparta, Türkiye'de köy",
+      "lat": 37.723055555,
+      "lon": 31.139166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139419113",
+      "label": "Konut - Turan, Cahit Mavali Sokak, 140",
+      "description": "Isparta merkezde konut",
+      "lat": 37.757112473,
+      "lon": 30.553761672,
+      "instanceOf": [
+        "ev"
+      ]
+    },
+    {
+      "qid": "Q139419114",
+      "label": "Konut - Turan,Cahit Mavali Sokak, 158",
+      "description": "Isparta merkezde konut",
+      "lat": 37.756168393,
+      "lon": 30.552433472,
+      "instanceOf": [
+        "ev"
+      ]
+    },
+    {
+      "qid": "Q139427684",
+      "label": "Konut – Afşar Köyü, 24",
+      "description": "Gelendost'ta konut",
+      "lat": 38.138636895,
+      "lon": 30.97587241,
+      "instanceOf": [
+        "ev"
+      ]
+    },
+    {
+      "qid": "Q139419076",
+      "label": "Konut – Çelebiler, 1306. Sokak, 4",
+      "description": "Isparta merkezde konut",
+      "lat": 37.762204532,
+      "lon": 30.556055664,
+      "instanceOf": [
+        "ev"
+      ]
+    },
+    {
+      "qid": "Q139419074",
+      "label": "Konut – Çelebiler, 1306. Sokak, 8",
+      "description": "Isparta merkezde konut",
+      "lat": 37.761883071,
+      "lon": 30.55619213,
+      "instanceOf": [
+        "ev"
+      ]
+    },
+    {
+      "qid": "Q139419077",
+      "label": "Konut – Gazi Kemal, 1313. Sokak, 19",
+      "description": "Isparta merkezde konut",
+      "lat": 37.761824068,
+      "lon": 30.556697843,
+      "instanceOf": [
+        "ev"
+      ]
+    },
+    {
+      "qid": "Q139419078",
+      "label": "Konut – Keçeci, Hilmi Dilmen Caddesi, 27",
+      "description": "Isparta merkezde konut",
+      "lat": 37.755052877,
+      "lon": 30.548542461,
+      "instanceOf": [
+        "ev"
+      ]
+    },
+    {
+      "qid": "Q139419079",
+      "label": "Konut – Turan, Cahit Mavali Sokak, 138",
+      "description": "Isparta merkezde konut",
+      "lat": 37.75716622,
+      "lon": 30.553881595,
+      "instanceOf": [
+        "ev"
+      ]
+    },
+    {
+      "qid": "Q10781394",
+      "label": "Koruyaka",
+      "description": "Yalvaç, Isparta, Türkiye'de köy",
+      "lat": 38.143888888,
+      "lon": 31.223888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1785613",
+      "label": "Kovada Gölü",
+      "description": "Isparta da göl",
+      "lat": 37.629722222,
+      "lon": 30.883888888,
+      "instanceOf": [
+        "göl"
+      ]
+    },
+    {
+      "qid": "Q6029085",
+      "label": "Kovada Gölü Millî Parkı",
+      "description": "national park and and wildlife refuge in Turkey",
+      "lat": 37.61938611,
+      "lon": 30.87076111,
+      "instanceOf": [
+        "millî park (Türkiye)"
+      ]
+    },
+    {
+      "qid": "Q49258206",
+      "label": "Kovada Kanalı",
+      "lat": 37.62,
+      "lon": 30.863611111,
+      "instanceOf": [
+        "kanal"
+      ]
+    },
+    {
+      "qid": "Q10781698",
+      "label": "Kozluca",
+      "description": "Keçiborlu, Isparta, Türkiye'de köy",
+      "lat": 37.917222222,
+      "lon": 30.240833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6606369",
+      "label": "Kozluçay",
+      "description": "Yalvaç, Isparta, Türkiye'de köy",
+      "lat": 38.203055555,
+      "lon": 31.295277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10783088",
+      "label": "Köke",
+      "description": "Gelendost, Isparta, Türkiye'de köy",
+      "lat": 38.178055555,
+      "lon": 30.975,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q49042758",
+      "label": "Kömürcü Tepesi",
+      "description": "Türkiye'de dağ",
+      "lat": 37.7654,
+      "lon": 31.8419,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q32210259",
+      "label": "Köprücek Sırtı",
+      "lat": 38.3155,
+      "lon": 31.1242,
+      "instanceOf": [
+        "Sırt"
+      ]
+    },
+    {
+      "qid": "Q385473",
+      "label": "Köprüçay",
+      "description": "Akdeniz Bölgesi'nde nehir",
+      "lat": 36.8299,
+      "lon": 31.173,
+      "instanceOf": [
+        "dere",
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q10783126",
+      "label": "Köprüköy",
+      "description": "Şarkikaraağaç, Isparta, Türkiye'de köy",
+      "lat": 38.093888888,
+      "lon": 31.473611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q49042761",
+      "label": "Kördikmen Dağı",
+      "description": "Türkiye'de dağ",
+      "lat": 37.483333333,
+      "lon": 31.216666666,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q6596486",
+      "label": "Körküler",
+      "description": "Yalvaç, Isparta, Türkiye'de köy",
+      "lat": 38.396111111,
+      "lon": 31.048055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34863057",
+      "label": "Körküler Barajı",
+      "description": "dam in Turkey",
+      "lat": 38.400833333,
+      "lon": 31.047777777,
+      "instanceOf": [
+        "baraj"
+      ]
+    },
+    {
+      "qid": "Q10783190",
+      "label": "Kösre",
+      "description": "Aksu, Isparta, Türkiye'de köy",
+      "lat": 37.783888888,
+      "lon": 31.051944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139433465",
+      "label": "Krozos",
+      "description": "Eğirdir'de antik kent",
+      "lat": 37.8765907,
+      "lon": 30.8536644,
+      "instanceOf": [
+        "antik kent"
+      ]
+    },
+    {
+      "qid": "Q6604819",
+      "label": "Kuleönü",
+      "description": "municipality in Isparta, Turkey",
+      "lat": 37.871944444,
+      "lon": 30.618055555,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q132560382",
+      "label": "Kuleönü Tren İstasyonu",
+      "description": "Isparta merkezde tren istasyonu",
+      "lat": 37.8671989,
+      "lon": 30.6389008,
+      "instanceOf": [
+        "tarihî bina",
+        "tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q10782188",
+      "label": "Kumdanlı",
+      "description": "Yalvaç, Isparta, Türkiye'de köy",
+      "lat": 38.323888888,
+      "lon": 30.976388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31511671",
+      "label": "Kuru Tepe",
+      "description": "Türkiye'de tepe",
+      "lat": 37.9858,
+      "lon": 31.2817,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q10782695",
+      "label": "Kurusarı",
+      "description": "Yalvaç, Isparta, Türkiye'de köy",
+      "lat": 38.270555555,
+      "lon": 31.083611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q97947300",
+      "label": "Kutlu Bey Camii",
+      "description": "Isparta'nın merkez ilçesinde tarihi cami",
+      "lat": 37.763523685,
+      "lon": 30.556830457,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q10782833",
+      "label": "Kuyucak",
+      "description": "Keçiborlu, Isparta, Türkiye'de köy",
+      "lat": 37.845,
+      "lon": 30.257222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10782836",
+      "label": "Kuyucak",
+      "description": "Yalvaç, Isparta, Türkiye'de köy",
+      "lat": 38.231666666,
+      "lon": 31.231388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31511461",
+      "label": "Kuyucak Dağı",
+      "description": "Türkiye'de dağ",
+      "lat": 37.55,
+      "lon": 31.1,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q6599987",
+      "label": "Kuzca",
+      "description": "Sütçüler, Isparta, Türkiye'de köy",
+      "lat": 37.619444444,
+      "lon": 31.015277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10783307",
+      "label": "Küçükgökçeli",
+      "description": "Isparta Merkez, Türkiye'de köy",
+      "lat": 37.868333333,
+      "lon": 30.696666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10783312",
+      "label": "Küçükhacılar",
+      "description": "Isparta Merkez, Türkiye'de köy",
+      "lat": 37.808055555,
+      "lon": 30.633055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10783318",
+      "label": "Küçükkabaca",
+      "description": "Uluborlu, Isparta, Türkiye'de köy",
+      "lat": 38.1237369,
+      "lon": 30.4910387,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q49174512",
+      "label": "Küçükkabaca Yaylası",
+      "description": "hilly region and summer colony in Turkey",
+      "lat": 38.1775,
+      "lon": 30.528888888,
+      "instanceOf": [
+        "yayla",
+        "yüksek arazi"
+      ]
+    },
+    {
+      "qid": "Q10783339",
+      "label": "Küçükkışla",
+      "description": "Isparta Merkez, Türkiye'de köy",
+      "lat": 37.7075,
+      "lon": 30.670555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q32210739",
+      "label": "Külbaşı Tepesi",
+      "description": "Isparta, Türkiye'de tepe",
+      "lat": 38.0122,
+      "lon": 31.4331,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q49330408",
+      "label": "Kürtoluğu Ormanı",
+      "lat": 37.766666666,
+      "lon": 31.333333333,
+      "instanceOf": [
+        "orman"
+      ]
+    },
+    {
+      "qid": "Q127787060",
+      "label": "Leblebiciler Camii",
+      "description": "Yalvaç, Isparta'da cami",
+      "lat": 38.2960091,
+      "lon": 31.173954,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q29654974",
+      "label": "Limenia (Pisidya)",
+      "description": "Isparta, Yalvaç, Hoyran gölünde küçük bir adacık üzerindeki yerleşim",
+      "lat": 38.260161111,
+      "lon": 30.886580555,
+      "instanceOf": [
+        "antik kent",
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q6098641",
+      "label": "Mada Adası",
+      "description": "Beyşehir Gölü'nün kuzeybatısındaki üzerinde yerleşme olan adası",
+      "lat": 37.883333333,
+      "lon": 31.366666666,
+      "instanceOf": [
+        "ada",
+        "göl adası",
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q10789642",
+      "label": "Madenli",
+      "description": "Gelendost, Isparta, Türkiye'de köy",
+      "lat": 38.183888888,
+      "lon": 31.103055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q133236312",
+      "label": "Madenli Kalesi",
+      "description": "Gelendost'ta kale",
+      "lat": 38.187996,
+      "lon": 31.104076,
+      "instanceOf": [
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q18459662",
+      "label": "Mahmatlar",
+      "description": "Eğirdir, Isparta, Türkiye'de köy",
+      "lat": 37.930277777,
+      "lon": 30.931944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q85783517",
+      "label": "Malus (Pisidya)",
+      "description": "Antik Pisidia'da bir kasaba",
+      "lat": 37.7013085,
+      "lon": 30.942251,
+      "instanceOf": [
+        "antik kent"
+      ]
+    },
+    {
+      "qid": "Q10792578",
+      "label": "Melikler",
+      "description": "Sütçüler, Isparta, Türkiye'de köy",
+      "lat": 37.439166666,
+      "lon": 30.871111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139429756",
+      "label": "Men Tapınağı ve Kutsal Alanı",
+      "description": "Yalvaç'ta kutsal alan",
+      "lat": 38.288462,
+      "lon": 31.222485,
+      "instanceOf": [
+        "kutsal alan"
+      ]
+    },
+    {
+      "qid": "Q18459823",
+      "label": "Mısırlı",
+      "description": "Yalvaç, Isparta, Türkiye'de köy",
+      "lat": 38.370277777,
+      "lon": 31.033333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31510370",
+      "label": "Mihraplı Tepe",
+      "description": "Türkiye'de tepe",
+      "lat": 37.4575,
+      "lon": 31.2233,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q130683315",
+      "label": "Muhiddin Çeşmesi",
+      "description": "Uluborlu'da çeşme",
+      "lat": 38.0693283,
+      "lon": 30.4694214,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q10795428",
+      "label": "Muratbağı",
+      "description": "Şarkikaraağaç, Isparta, Türkiye'de köy",
+      "lat": 38.132777777,
+      "lon": 31.370277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139427661",
+      "label": "Müderris Mahalle Camii",
+      "description": "Yalvaç'ta cami",
+      "lat": 38.288889065,
+      "lon": 31.179332942,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q10796294",
+      "label": "Müezzinler",
+      "description": "Sütçüler, Isparta, Türkiye'de köy",
+      "lat": 37.5,
+      "lon": 30.948055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6950585",
+      "label": "Mürşide Ermumcu Anadolu Öğretmen Lisesi",
+      "description": "school in Isparta, Turkey",
+      "lat": 37.775388,
+      "lon": 30.566999,
+      "instanceOf": [
+        "okul"
+      ]
+    },
+    {
+      "qid": "Q49174603",
+      "label": "Naldöken Yaylası",
+      "description": "hilly region and summer colony in Turkey",
+      "lat": 38.393611111,
+      "lon": 31.234166666,
+      "instanceOf": [
+        "yayla",
+        "yüksek arazi"
+      ]
+    },
+    {
+      "qid": "Q34884730",
+      "label": "Namazgâh Tepesi",
+      "description": "Isparta, Türkiye'de tepe",
+      "lat": 38.0478,
+      "lon": 31.1727,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q6984308",
+      "label": "Neapolis (Pisidia)",
+      "description": "antik Pisidya'da yer alan bir yerleşim",
+      "lat": 37.968611111,
+      "lon": 31.481388888,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q10803188",
+      "label": "Ortayazı",
+      "description": "Senirkent, Isparta, Türkiye'de köy",
+      "lat": 38.116111111,
+      "lon": 30.650833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10839758",
+      "label": "Ördekçi",
+      "description": "Şarkikaraağaç, Isparta, Türkiye'de köy",
+      "lat": 38.061388888,
+      "lon": 31.2525,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q132182568",
+      "label": "Ördekçi Höyük",
+      "description": "Şarkikaraağaç'ta höyük",
+      "lat": 38.068266,
+      "lon": 31.263067,
+      "instanceOf": [
+        "höyük"
+      ]
+    },
+    {
+      "qid": "Q10839789",
+      "label": "Örenköy",
+      "description": "Şarkikaraağaç, Isparta, Türkiye'de köy",
+      "lat": 38.092777777,
+      "lon": 31.2375,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34971632",
+      "label": "Örenköy Barajı",
+      "description": "dam in Turkey",
+      "lat": 38.089166666,
+      "lon": 31.211388888,
+      "instanceOf": [
+        "baraj"
+      ]
+    },
+    {
+      "qid": "Q10839825",
+      "label": "Özbahçe",
+      "description": "Keçiborlu, Isparta, Türkiye'de köy",
+      "lat": 38.019722222,
+      "lon": 30.329166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6461471",
+      "label": "Özbayat",
+      "description": "Yalvaç, Isparta, Türkiye'de köy",
+      "lat": 38.259166666,
+      "lon": 31.223888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10839841",
+      "label": "Özgüney",
+      "description": "Yalvaç, Isparta, Türkiye'de köy",
+      "lat": 38.269444444,
+      "lon": 31.230833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q2052839",
+      "label": "Parlais",
+      "description": "Anadolu'da bir antik kent",
+      "lat": 38.016667,
+      "lon": 30.783333,
+      "instanceOf": [
+        "arkeolojik sit"
+      ]
+    },
+    {
+      "qid": "Q6581466",
+      "label": "Pazarköy",
+      "description": "Eğirdir, Isparta, Türkiye'de köy",
+      "lat": 37.776111111,
+      "lon": 31.041944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10804545",
+      "label": "Pembeli",
+      "description": "Atabey, Isparta, Türkiye'de köy",
+      "lat": 37.9425,
+      "lon": 30.688611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q132134043",
+      "label": "Peygamber Camii, Isparta",
+      "description": "Isparta merkezde cami",
+      "lat": 37.7624626,
+      "lon": 30.5541058,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q33056658",
+      "label": "Pınargözü Mağarası",
+      "description": "Yenişarbademli'de mağara",
+      "lat": 37.695555555,
+      "lon": 31.309166666,
+      "instanceOf": [
+        "mağara"
+      ]
+    },
+    {
+      "qid": "Q10809874",
+      "label": "Pınarköy",
+      "description": "Sütçüler, Isparta, Türkiye'de köy",
+      "lat": 37.471388888,
+      "lon": 31.013333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131390830",
+      "label": "Piri Halife Sultan Türbesi",
+      "description": "Eğirdir'de türbe",
+      "lat": 37.8727,
+      "lon": 30.8355,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q135582586",
+      "label": "Pisidia Antiokheia Su Kemeri",
+      "description": "Yalvaç'ta su kemeri",
+      "lat": 38.3150273,
+      "lon": 31.1937094,
+      "instanceOf": [
+        "su kemeri"
+      ]
+    },
+    {
+      "qid": "Q132682085",
+      "label": "Prof. Dr. Turan Yazgan Etnografya Müzesi",
+      "description": "Isparta merkezde müze",
+      "lat": 37.755049,
+      "lon": 30.550891,
+      "instanceOf": [
+        "müze"
+      ]
+    },
+    {
+      "qid": "Q65122584",
+      "label": "Prostanna",
+      "description": "Eğirdir’de arkeolojik sit",
+      "lat": 37.87414,
+      "lon": 30.84905,
+      "instanceOf": [
+        "antik kent",
+        "arkeolojik sit"
+      ]
+    },
+    {
+      "qid": "Q132735620",
+      "label": "Roma Köprüsü, Afşar",
+      "description": "Gelendost'ta köprü",
+      "lat": 38.1296463,
+      "lon": 30.9716644,
+      "instanceOf": [
+        "köprü",
+        "tarihî bina"
+      ]
+    },
+    {
+      "qid": "Q132735619",
+      "label": "Roma Köprüsü, Barla",
+      "description": "Eğirdir'de köprü",
+      "lat": 38.011078,
+      "lon": 30.786196,
+      "instanceOf": [
+        "köprü",
+        "tarihî bina"
+      ]
+    },
+    {
+      "qid": "Q132735621",
+      "label": "Roma Köprüsü, Hüyüklü",
+      "description": "Yalvaç'ta köprü",
+      "lat": 38.2332332,
+      "lon": 31.126109,
+      "instanceOf": [
+        "köprü",
+        "tarihî bina"
+      ]
+    },
+    {
+      "qid": "Q133236342",
+      "label": "Sağır Kalesi",
+      "description": "Yalvaç'ta kale",
+      "lat": 38.439613156,
+      "lon": 31.013385037,
+      "instanceOf": [
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q10818800",
+      "label": "Sağırköy",
+      "description": "Yalvaç, Isparta, Türkiye'de köy",
+      "lat": 38.430277777,
+      "lon": 31.008055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10818794",
+      "label": "Sağrak",
+      "description": "Sütçüler, Isparta, Türkiye'de köy",
+      "lat": 37.570277777,
+      "lon": 30.975833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10812350",
+      "label": "Salur",
+      "description": "Şarkikaraağaç, Isparta, Türkiye'de köy",
+      "lat": 38.031111111,
+      "lon": 31.284444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139427651",
+      "label": "Salur Mahalle Camii",
+      "description": "Yalvaç'ta cami",
+      "lat": 38.290132563,
+      "lon": 31.155277188,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q65122823",
+      "label": "Sandalion",
+      "description": "Isparta merkezde arkeolojik sit",
+      "lat": 37.65214,
+      "lon": 30.75718,
+      "instanceOf": [
+        "antik kent",
+        "arkeolojik sit"
+      ]
+    },
+    {
+      "qid": "Q139426950",
+      "label": "Sanlı Yaylası’ndaki kalıntı",
+      "description": "Sütçüler'de höyük",
+      "lat": 37.3831,
+      "lon": 31.0658,
+      "instanceOf": [
+        "höyük"
+      ]
+    },
+    {
+      "qid": "Q10818258",
+      "label": "Saracık",
+      "description": "Keçiborlu, Isparta, Türkiye'de köy",
+      "lat": 37.826666666,
+      "lon": 30.153611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10818278",
+      "label": "Sarayköy",
+      "description": "Sütçüler, Isparta, Türkiye'de köy",
+      "lat": 37.508333333,
+      "lon": 31.042222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10818560",
+      "label": "Sarıidris, Eğirdir",
+      "description": "municipality in Isparta, Turkey",
+      "lat": 37.943888888,
+      "lon": 31.008055555,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q10818573",
+      "label": "Sarıkaya",
+      "description": "Şarkikaraağaç, Isparta, Türkiye'de köy",
+      "lat": 37.931944444,
+      "lon": 31.295833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10818598",
+      "label": "Sarımehmetler",
+      "description": "Sütçüler, Isparta, Türkiye'de köy",
+      "lat": 37.426944444,
+      "lon": 30.980555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6578615",
+      "label": "Sav",
+      "description": "Isparta beldesi",
+      "lat": 37.76666667,
+      "lon": 30.65,
+      "instanceOf": [
+        "belde",
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q7447932",
+      "label": "Seleukia Sidera",
+      "description": "Atabey'de antik kent ve ören yeri",
+      "lat": 37.894362,
+      "lon": 30.622264,
+      "instanceOf": [
+        "antik kent"
+      ]
+    },
+    {
+      "qid": "Q135582486",
+      "label": "Seleukia Sidera Antik Tiyatrosu",
+      "description": "Atabey'de antik tiyatro",
+      "lat": 37.89903013,
+      "lon": 30.621775293,
+      "instanceOf": [
+        "Yunan tiyatrosu"
+      ]
+    },
+    {
+      "qid": "Q10819401",
+      "label": "Senir",
+      "description": "town in Keçiborlu, Isparta Province, Turkey",
+      "lat": 37.818333333,
+      "lon": 30.300277777,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q10819405",
+      "label": "Senirce",
+      "description": "Gönen, Isparta, Türkiye'de köy",
+      "lat": 37.891666666,
+      "lon": 30.522222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1937212",
+      "label": "Senirkent",
+      "description": "Isparta ilçesi",
+      "lat": 38.114166666,
+      "lon": 30.554722222,
+      "instanceOf": [
+        "ilçe",
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q49278182",
+      "label": "Senirkent",
+      "description": "municipality in Isparta, Turkey",
+      "lat": 38.104444444,
+      "lon": 30.548611111,
+      "instanceOf": [
+        "idari birim"
+      ]
+    },
+    {
+      "qid": "Q10819497",
+      "label": "Serpilköy",
+      "description": "Eğirdir, Isparta, Türkiye'de köy",
+      "lat": 37.709722222,
+      "lon": 30.887222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10819577",
+      "label": "Sevinçbey",
+      "description": "Eğirdir, Isparta, Türkiye'de köy",
+      "lat": 37.861666666,
+      "lon": 30.801111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q134615456",
+      "label": "Seyfullah Dede Mevlevihanesi",
+      "description": "Eğirdir'de tekke",
+      "lat": 37.871640408,
+      "lon": 30.848429468,
+      "instanceOf": [
+        "tekke"
+      ]
+    },
+    {
+      "qid": "Q135582627",
+      "label": "Seyfullah Dede Türbesi",
+      "description": "Eğirdir'de türbe",
+      "lat": 37.871507399,
+      "lon": 30.848659595,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q131902311",
+      "label": "Sığırlık-I Kalesi",
+      "description": "Sütçüler'de kale",
+      "lat": 37.520504,
+      "lon": 30.8518734,
+      "instanceOf": [
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q131902312",
+      "label": "Sığırlık-II Kalesi",
+      "description": "Sütçüler'de kale",
+      "lat": 37.5018425,
+      "lon": 30.8911915,
+      "instanceOf": [
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q49340487",
+      "label": "Sindel Çukuru",
+      "lat": 37.776111111,
+      "lon": 31.250833333,
+      "instanceOf": [
+        "depresyon"
+      ]
+    },
+    {
+      "qid": "Q6576732",
+      "label": "Sipahiler",
+      "description": "Eğirdir, Isparta, Türkiye'de köy",
+      "lat": 37.654444444,
+      "lon": 30.979444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10820104",
+      "label": "Sofular",
+      "description": "Aksu, Isparta, Türkiye'de köy",
+      "lat": 37.830833333,
+      "lon": 31.021944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139427658",
+      "label": "Sofular Mahalle Aşağı Camii",
+      "description": "Yalvaç'ta cami",
+      "lat": 38.284830199,
+      "lon": 31.163821935,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q139427652",
+      "label": "Sofular Mahalle Yukarı Camii",
+      "description": "Yalvaç'ta cami",
+      "lat": 38.287316301,
+      "lon": 31.166169376,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q1091814",
+      "label": "Sorgun Barajı",
+      "description": "Isparta'da baraj",
+      "lat": 37.83617,
+      "lon": 31.10064,
+      "instanceOf": [
+        "baraj"
+      ]
+    },
+    {
+      "qid": "Q10820248",
+      "label": "Sorkuncak",
+      "description": "Eğirdir, Isparta, Türkiye'de köy",
+      "lat": 37.889166666,
+      "lon": 30.929166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1856209",
+      "label": "Sozopolis (Pisidya)",
+      "description": "ancient city of Pisidia in modern-day Turkey",
+      "lat": 38.0706,
+      "lon": 30.4732,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q35521751",
+      "label": "Suçıkarn Pınarı",
+      "description": "spring in Isparta Province, Turkey",
+      "lat": 38.321388888,
+      "lon": 31.26,
+      "instanceOf": [
+        "kaynak"
+      ]
+    },
+    {
+      "qid": "Q35455984",
+      "label": "Sulu Dere",
+      "description": "river in Isparta, southwestern Turkey",
+      "lat": 37.9,
+      "lon": 30.633333333,
+      "instanceOf": [
+        "dere"
+      ]
+    },
+    {
+      "qid": "Q10823153",
+      "label": "Sücüllü",
+      "description": "Yalvaç, Isparta, Türkiye'de köy",
+      "lat": 38.35,
+      "lon": 31.154722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1090549",
+      "label": "Sücüllü Barajı",
+      "description": "Isparta'da baraj",
+      "lat": 38.36973,
+      "lon": 31.14034,
+      "instanceOf": [
+        "baraj"
+      ]
+    },
+    {
+      "qid": "Q132682083",
+      "label": "Süleyman Demirel Demokrasi ve Kalkınma Müzesi",
+      "description": "Atabey'de müze",
+      "lat": 37.926007,
+      "lon": 30.658522,
+      "instanceOf": [
+        "müze"
+      ]
+    },
+    {
+      "qid": "Q7389495",
+      "label": "Süleyman Demirel Üniversitesi Araştırma ve Uygulama Hastanesi",
+      "description": "hospital in Turkey, Turkey",
+      "lat": 37.82756,
+      "lon": 30.540201,
+      "instanceOf": [
+        "kamu hastanesi",
+        "üniversite hastanesi"
+      ]
+    },
+    {
+      "qid": "Q1783527",
+      "label": "Sütçüler",
+      "description": "district in Isparta Province, Turkey",
+      "lat": 37.483333333,
+      "lon": 30.983333333,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q2581964",
+      "label": "Sütçüler (ilçe)",
+      "description": "district of Turkey",
+      "lat": 37.49525,
+      "lon": 30.978974,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q388528",
+      "label": "Şarkikaraağaç",
+      "description": "Isparta ilinin bir ilçesi",
+      "lat": 38.079444444,
+      "lon": 31.366388888,
+      "instanceOf": [
+        "ilçe",
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q34973105",
+      "label": "Şarkîkaraağaç Barajı",
+      "description": "dam in Turkey",
+      "lat": 38.115277777,
+      "lon": 31.428055555,
+      "instanceOf": [
+        "baraj"
+      ]
+    },
+    {
+      "qid": "Q1974411",
+      "label": "Şarkikaraağaç ilçesi",
+      "description": "district of Turkey",
+      "lat": 38.07874,
+      "lon": 31.363889,
+      "instanceOf": [
+        "ikinci seviye idari alt bölümü",
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q97947336",
+      "label": "Şarkikaraağaç Ulu Camii",
+      "description": "Şarkikaraağaç'ta cami",
+      "lat": 38.080611111,
+      "lon": 31.365694444,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q132134238",
+      "label": "Şeyh Ahmet Camii, Isparta",
+      "description": "Senirkent'te cami",
+      "lat": 38.1053314,
+      "lon": 30.5464764,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q135582631",
+      "label": "Şeyh Muslihittin Türbesi",
+      "description": "Eğirdir'de türbe",
+      "lat": 37.8838005,
+      "lon": 30.8675156,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q131390829",
+      "label": "Şeyh Veli Efendi Türbesi",
+      "description": "Atabey'de türbe",
+      "lat": 37.951315,
+      "lon": 30.649689,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q10842753",
+      "label": "Şeyhler",
+      "description": "Sütçüler, Isparta, Türkiye'de köy",
+      "lat": 37.464722222,
+      "lon": 30.878333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10824178",
+      "label": "Taşevi",
+      "description": "Yalvaç, Isparta, Türkiye'de köy",
+      "lat": 38.275833333,
+      "lon": 30.823333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10824490",
+      "label": "Tepeli",
+      "description": "Eğirdir, Isparta, Türkiye'de köy",
+      "lat": 37.776111111,
+      "lon": 30.888888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10824558",
+      "label": "Terziler",
+      "description": "Aksu, Isparta, Türkiye'de köy",
+      "lat": 37.756666666,
+      "lon": 31.159444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10824560",
+      "label": "Terziler",
+      "description": "Yalvaç, Isparta, Türkiye'de köy",
+      "lat": 38.366666666,
+      "lon": 31.101666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10827433",
+      "label": "Tokmacık",
+      "description": "Yalvaç, Isparta, Türkiye'de köy",
+      "lat": 38.2275,
+      "lon": 30.999444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131902730",
+      "label": "Turan İlkokulu, Senirkent",
+      "description": "Senirkent'te okul",
+      "lat": 38.1082306,
+      "lon": 30.5506935,
+      "instanceOf": [
+        "okul",
+        "okul binası"
+      ]
+    },
+    {
+      "qid": "Q85811341",
+      "label": "Tynada",
+      "description": "Aksu'da (Isparta) antik kent",
+      "lat": 37.7554975,
+      "lon": 31.1607155,
+      "instanceOf": [
+        "antik kent"
+      ]
+    },
+    {
+      "qid": "Q1012840",
+      "label": "Uluborlu",
+      "description": "town and district in Isparta Province, Turkey",
+      "lat": 38.078888888,
+      "lon": 30.448333333,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q49278369",
+      "label": "Uluborlu",
+      "lat": 38.078333333,
+      "lon": 30.450277777,
+      "instanceOf": []
+    },
+    {
+      "qid": "Q1952991",
+      "label": "Uluborlu (ilçe)",
+      "description": "district of Turkey",
+      "lat": 38.079145,
+      "lon": 30.448009,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q97947321",
+      "label": "Uluborlu Alaaddin Camii",
+      "description": "Uluborlu'da cami",
+      "lat": 38.071333333,
+      "lon": 30.468611111,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q1090401",
+      "label": "Uluborlu Barajı",
+      "description": "Isparta'da baraj",
+      "lat": 38.05865,
+      "lon": 30.41457,
+      "instanceOf": [
+        "baraj"
+      ]
+    },
+    {
+      "qid": "Q131901874",
+      "label": "Uluborlu Kalesi",
+      "description": "Uluborlu'da kale",
+      "lat": 38.07269,
+      "lon": 30.469841,
+      "instanceOf": [
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q10832067",
+      "label": "Uluğbey",
+      "description": "Senirkent, Isparta, Türkiye'de köy",
+      "lat": 38.139166666,
+      "lon": 30.538611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10837187",
+      "label": "Yağcılar",
+      "description": "Yalvaç, Isparta, Türkiye'de köy",
+      "lat": 38.255555555,
+      "lon": 31.137777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q8047022",
+      "label": "Yaka",
+      "description": "Gelendost, Isparta, Türkiye'de köy",
+      "lat": 38.100555555,
+      "lon": 31.041111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34949688",
+      "label": "Yaka Deresi",
+      "description": "Isparta, Türkiye'de nehir",
+      "lat": 37.726666666,
+      "lon": 31.190833333,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q18461459",
+      "label": "Yakaafşar",
+      "description": "Aksu, Isparta, Türkiye'de köy",
+      "lat": 37.748055555,
+      "lon": 31.171666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10836817",
+      "label": "Yakaemir",
+      "description": "Şarkikaraağaç, Isparta, Türkiye'de köy",
+      "lat": 38.076944444,
+      "lon": 31.252777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10836799",
+      "label": "Yakaköy",
+      "description": "Aksu, Isparta, Türkiye'de köy",
+      "lat": 37.734444444,
+      "lon": 31.24,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10836822",
+      "label": "Yakaören",
+      "description": "Isparta Merkez, Türkiye'de köy",
+      "lat": 37.780277777,
+      "lon": 30.483333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q991472",
+      "label": "Yalvaç",
+      "description": "Isparta'nın bir ilçesi",
+      "lat": 38.3,
+      "lon": 31.183333333,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q34951622",
+      "label": "Yalvaç Çayı",
+      "description": "Türkiye'de bir nehir",
+      "lat": 38.1,
+      "lon": 30.95,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q49110068",
+      "label": "Yalvaç ilçesi",
+      "description": "district of Isparta, southwestern Turkey",
+      "lat": 38.3,
+      "lon": 31.183333333,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q108563932",
+      "label": "Yalvaç Müze Müdürlüğü",
+      "description": "Türkiye'de kamu kurumu",
+      "lat": 38.29798,
+      "lon": 31.17832,
+      "instanceOf": [
+        "kamu kurumu"
+      ]
+    },
+    {
+      "qid": "Q56479502",
+      "label": "Yalvaç Müzesi",
+      "description": "Yalvaç'ta müze",
+      "lat": 38.298041,
+      "lon": 31.178224,
+      "instanceOf": [
+        "müze"
+      ]
+    },
+    {
+      "qid": "Q127643172",
+      "label": "Yalvaç Ulu Cami",
+      "description": "Yalvaç, Isparta'da cami",
+      "lat": 38.2956123,
+      "lon": 31.1799221,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q31503169",
+      "label": "Yan Dağ",
+      "description": "Türkiye'de dağ",
+      "lat": 38.0102,
+      "lon": 31.085,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q6537968",
+      "label": "Yarıkkaya",
+      "description": "Yalvaç, Isparta, Türkiye'de köy",
+      "lat": 38.455833333,
+      "lon": 31.076388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10837005",
+      "label": "Yassıören",
+      "description": "Senirkent, Isparta, Türkiye'de köy",
+      "lat": 38.104166666,
+      "lon": 30.606111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31502954",
+      "label": "Yayla Dağı",
+      "description": "Türkiye'de dağ",
+      "lat": 37.8008,
+      "lon": 30.4533,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q6014101",
+      "label": "Yazılı Kanyon",
+      "description": "Türkiye'de kanyon ve tabiat parkı",
+      "lat": 37.453055555,
+      "lon": 30.876111111,
+      "instanceOf": [
+        "kanyon",
+        "tabiat parkı (Türkiye)"
+      ]
+    },
+    {
+      "qid": "Q10837169",
+      "label": "Yazısöğüt",
+      "description": "Isparta Merkez, Türkiye'de köy",
+      "lat": 37.780833333,
+      "lon": 30.603611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139419098",
+      "label": "Yazısöğüt Kaya Mezarı",
+      "description": "Isparta merkezde kaya mezarı",
+      "lat": 37.781473748,
+      "lon": 30.617134416,
+      "instanceOf": [
+        "kaya mezarı"
+      ]
+    },
+    {
+      "qid": "Q10837287",
+      "label": "Yenice",
+      "description": "Gelendost, Isparta, Türkiye'de köy",
+      "lat": 38.1425,
+      "lon": 30.945,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10837305",
+      "label": "Yenicekale",
+      "description": "Şarkikaraağaç, Isparta, Türkiye'de köy",
+      "lat": 38.085833333,
+      "lon": 31.180277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10837400",
+      "label": "Yeniköy",
+      "description": "Sütçüler, Isparta, Türkiye'de köy",
+      "lat": 37.578333333,
+      "lon": 31.021388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10837411",
+      "label": "Yeniköy",
+      "description": "Şarkikaraağaç, Isparta, Türkiye'de köy",
+      "lat": 37.996944444,
+      "lon": 31.368888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1782806",
+      "label": "Yenişarbademli",
+      "description": "Isparta'nın ilçesi",
+      "lat": 37.707777777,
+      "lon": 31.386388888,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q49278462",
+      "label": "Yenişarbademli",
+      "lat": 37.707777777,
+      "lon": 31.386388888,
+      "instanceOf": []
+    },
+    {
+      "qid": "Q2002498",
+      "label": "Yenişarbademli (ilçe)",
+      "description": "district of Turkey",
+      "lat": 37.7,
+      "lon": 31.383333333,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q10837432",
+      "label": "Yenitepe",
+      "description": "Keçiborlu, Isparta, Türkiye'de köy",
+      "lat": 37.877777777,
+      "lon": 30.222777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6000577",
+      "label": "Yeşil Ada",
+      "description": "lake island in Eğirdir, Turkey",
+      "lat": 37.88271,
+      "lon": 30.86806,
+      "instanceOf": [
+        "ada",
+        "göl adası"
+      ]
+    },
+    {
+      "qid": "Q134734967",
+      "label": "Yeşilada Mahallesi Haziresi",
+      "description": "Eğirdir'de hazire",
+      "lat": 37.8836212,
+      "lon": 30.8678265,
+      "instanceOf": [
+        "hazire"
+      ]
+    },
+    {
+      "qid": "Q10837531",
+      "label": "Yeşilköy",
+      "description": "Gelendost, Isparta, Türkiye'de köy",
+      "lat": 37.992777777,
+      "lon": 30.996666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10837612",
+      "label": "Yeşilyurt",
+      "description": "Keçiborlu, Isparta, Türkiye'de köy",
+      "lat": 37.875,
+      "lon": 30.238888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10837623",
+      "label": "Yeşilyurt",
+      "description": "Sütçüler, Isparta, Türkiye'de köy",
+      "lat": 37.533888888,
+      "lon": 30.866111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10838279",
+      "label": "Yılanlı",
+      "description": "Aksu, Isparta, Türkiye'de köy",
+      "lat": 37.797777777,
+      "lon": 30.993333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10838298",
+      "label": "Yılgıncak",
+      "description": "Eğirdir, Isparta, Türkiye'de köy",
+      "lat": 37.859444444,
+      "lon": 30.961666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q133236317",
+      "label": "Yukarı Tırtar Kalesi",
+      "description": "Yalvaç'ta kale",
+      "lat": 38.25901,
+      "lon": 30.94496,
+      "instanceOf": [
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q10837783",
+      "label": "Yukarıdinek",
+      "description": "Şarkikaraağaç, Isparta, Türkiye'de köy",
+      "lat": 38.066666666,
+      "lon": 31.479722222,
+      "instanceOf": [
+        "köy",
+        "şehir"
+      ]
+    },
+    {
+      "qid": "Q6512347",
+      "label": "Yukarıgökdere",
+      "description": "Eğirdir, Isparta, Türkiye'de köy",
+      "lat": 37.695833333,
+      "lon": 30.854722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10837815",
+      "label": "Yukarıkaşıkara",
+      "description": "Yalvaç, Isparta, Türkiye'de köy",
+      "lat": 38.345555555,
+      "lon": 30.866944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10837847",
+      "label": "Yukarıtırtar",
+      "description": "Yalvaç, Isparta, Türkiye'de köy",
+      "lat": 38.265833333,
+      "lon": 30.944444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10837856",
+      "label": "Yukarıyaylabel",
+      "description": "Aksu, Isparta, Türkiye'de köy",
+      "lat": 37.578888888,
+      "lon": 31.291944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131390457",
+      "label": "Yunus Emre ve Taptuk Emre Türbesi",
+      "description": "Gönen'de (Isparta) türbe",
+      "lat": 37.968232,
+      "lon": 30.534381,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q6504670",
+      "label": "Yuvalı",
+      "description": "Eğirdir, Isparta, Türkiye'de köy",
+      "lat": 37.721002777,
+      "lon": 30.934563888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q30096972",
+      "label": "Zarzela",
+      "description": "Sütçüler'de antik kent",
+      "lat": 37.4513817,
+      "lon": 31.2029724,
+      "instanceOf": [
+        "antik kent"
+      ]
+    },
+    {
+      "qid": "Q61076964",
+      "label": "Zindan Mağarası",
+      "description": "Aksu'da (Isparta) mağara",
+      "lat": 37.8117655,
+      "lon": 31.0849883,
+      "instanceOf": [
+        "arkeolojik sit",
+        "kutsal alan",
+        "mağara"
+      ]
+    }
+  ]
+}

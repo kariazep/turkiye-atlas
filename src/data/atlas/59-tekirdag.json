@@ -1,0 +1,362 @@
+{
+  "schemaVersion": 1,
+  "province": 59,
+  "updatedOn": "2026-12-21",
+  "places": [
+    {
+      "id": "59-rakoczi-muzesi",
+      "name": "Rakoczi Müzesi",
+      "district": "Süleymanpaşa",
+      "kind": "muze",
+      "lat": 40.97412,
+      "lon": 27.50995,
+      "why": "Macar bağımsızlık önderi II. Ferenc Rákóczi'nin sürgünde, 1720'den 1735'teki ölümüne dek yaşadığı Ertuğrul Mahallesi'ndeki ahşap evin yeniden yapılmış hâli. Macar devletine ait müzede Rákóczi ve dönemine ait portreler, belgeler ve eşyalar sergilenir.",
+      "sources": [
+        "Wikipedia (en)",
+        "Süleymanpaşa Belediyesi",
+        "goturkiye.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "59-namik-kemal-evi",
+      "name": "Namık Kemal Evi",
+      "district": "Süleymanpaşa",
+      "kind": "muze",
+      "lat": 40.97902,
+      "lon": 27.51672,
+      "why": "Vatan şairi Namık Kemal'e (1840-1888) adanmış, 19. yüzyıl Tekirdağ evi düzenindeki müze ev; onarımdan sonra 1990'ların başında açıldı. Eserleri, yayımladığı gazeteler, kişisel eşyası, aile fotoğrafları ve eski Tekirdağ evlerinden ev eşyaları görülür.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "NTV",
+        "Wikipedia (en)",
+        "goturkiye.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "59-tekirdag-arkeoloji-ve-etnografya-muzesi",
+      "name": "Tekirdağ Arkeoloji ve Etnografya Müzesi",
+      "district": "Süleymanpaşa",
+      "kind": "muze",
+      "lat": 40.9758,
+      "lon": 27.51268,
+      "why": "Mimar Kazım Tahsin'in tasarladığı, 1927'de bitirilen eski Vali Konağı'nda; 1967'de kurulan müzeye bina 1976'da ayrıldı. İl topraklarından Helenistik, Roma, Bizans ve Osmanlı dönemi buluntuları ile yöre halkının eski ev ve giyim eşyaları sergilenir.",
+      "sources": [
+        "Wikipedia (en)",
+        "Küre Ansiklopedi",
+        "GZT",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "59-rustem-pasa-kulliyesi",
+      "name": "Rüstem Paşa Külliyesi",
+      "district": "Süleymanpaşa",
+      "kind": "cami",
+      "lat": 40.97774,
+      "lon": 27.51628,
+      "why": "Sadrazam Rüstem Paşa adına 16. yüzyılın ortasında yapılan, Mimar Sinan'ın eserleri arasında sayılan külliye; caminin giriş kitabesinde 1553 yazar. Bugün en iyi korunan bölümü camidir; bedesten de ayaktadır.",
+      "sources": [
+        "TDV İslâm Ansiklopedisi",
+        "Wikipedia (en)",
+        "İstiklal",
+        "goturkiye.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "59-huseyin-bey-kulliyesi",
+      "name": "İnecik Hüseyin Bey Camii ve Külliyesi",
+      "district": "Süleymanpaşa",
+      "kind": "cami",
+      "lat": 40.93582,
+      "lon": 27.28164,
+      "why": "İnecik'te, türbe kitabesine göre 1498-99'da II. Bayezid döneminde yapılan külliye: tabhaneli cami, sekizgen taş türbe, küçük bir hamam ve Sazlıkdere üzerindeki taş köprü. Yıkık durumdaki cami 1986'dan sonra onarıldı. Gitmeden bakılmalı.",
+      "sources": [
+        "TDV İslâm Ansiklopedisi",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "59-kumbag",
+      "name": "Kumbağ",
+      "district": "Süleymanpaşa",
+      "kind": "doga",
+      "lat": 40.86017,
+      "lon": 27.45766,
+      "why": "Kent merkezine yaklaşık 14 km uzaklıkta, eskiden Kumbos adlı bir Rum balıkçı köyü olan kıyı mahallesi. Kumsalları halka açıktır; yazın kalabalık, kışın sakindir. Arkasındaki ormanlık sırtlarda dinlenme yerleri vardır.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Wikipedia (en)",
+        "CNN Türk",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "59-perinthos",
+      "name": "Perinthos (Herakleia) Antik Kenti",
+      "district": "Marmaraereğlisi",
+      "kind": "tarihi-alan",
+      "lat": 40.96559,
+      "lon": 27.95646,
+      "why": "Samoslu kolonicilerin MÖ 600 dolaylarında kurduğu, sonra Herakleia adını alan antik kent. 2021'den beri kazılan akropolde büyük bir tiyatro ortaya çıkarılıyor; kentten mimari parçalar ilçedeki açık hava müzesinde görülür. Kazı alanına giriş için gitmeden bakılmalı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "DHA",
+        "CNN Türk",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "59-ucmakdere",
+      "name": "Uçmakdere",
+      "district": "Şarköy",
+      "kind": "doga",
+      "lat": 40.79838,
+      "lon": 27.36513,
+      "why": "Ganos Dağları'nın Marmara'ya inen yamacında, eski bir Rum yerleşimi olan bağlık köy. Yaklaşık 600 m'deki Nişantepe'den kalkıp kıyıdaki Ayvasıl'a inen yamaç paraşütü uçuşlarıyla bilinir; çevresinde yürüyüş yolları ve kamp yerleri vardır.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "CNN Türk",
+        "goturkiye.com",
+        "YouTube: İlker Ayrık"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "59-gazikoy",
+      "name": "Gaziköy (Antik Ganos)",
+      "district": "Şarköy",
+      "kind": "tarihi-alan",
+      "lat": 40.74678,
+      "lon": 27.33213,
+      "why": "Antik Ganos'un yerindeki kıyı köyü; 1920'lere dek Rum nüfuslu köyde kilise kalıntıları, Osmanlı döneminden mermer çeşme ve denize uzanan balıkçı iskeleleri görülür. Uçmakdere'ye giden kıyı yolu 2026 başında heyelan yüzünden bir süre kapandı; yol durumu için gitmeden bakılmalı.",
+      "sources": [
+        "Wikipedia (en)",
+        "CNN Türk",
+        "NTV",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "59-hora-feneri",
+      "name": "Hora Feneri",
+      "district": "Şarköy",
+      "kind": "diger",
+      "lat": 40.70292,
+      "lon": 27.30681,
+      "why": "Hoşköy kıyısındaki tepede, Sultan Abdülmecid'in buyruğuyla 1861'de Fransız mühendislerin Fransa'dan getirilen malzemeyle yaptığı deniz feneri; bugün de Marmara'ya ışık tutar. Kulenin içinin ziyarete açık olup olmadığı gitmeden bakılmalı.",
+      "sources": [
+        "GZT",
+        "Daily Sabah",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "59-gazi-omer-bey-camii",
+      "name": "Gazi Ömer Bey Camii ve Türbesi",
+      "district": "Malkara",
+      "kind": "cami",
+      "lat": 40.89268,
+      "lon": 26.90381,
+      "why": "Malkara çarşısında, akıncı beyi Turahan Bey'in oğlu Ömer Bey'in yaptırdığı sarımsı küfeki taşından cami; kapı kitabesi 1488 tarihli. Avludaki sekizgen türbede 1502'de ölen Ömer Bey yatar. 2005 onarımından sonra ibadete ve ziyarete açık.",
+      "sources": [
+        "TDV İslâm Ansiklopedisi",
+        "Küre Ansiklopedi",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "59-ayas-pasa-camii",
+      "name": "Ayas Paşa Camii",
+      "district": "Saray",
+      "kind": "cami",
+      "lat": 41.44252,
+      "lon": 27.92064,
+      "why": "Saray ilçe merkezinde, Kanuni döneminin sadrazamı Ayas Paşa adına 1530'larda yapılan cami; yanında aynı adı taşıyan eski bir hamam bulunur. Özgün hâlini en çok taç kapı korur.",
+      "sources": [
+        "TDV İslâm Ansiklopedisi",
+        "İstiklal",
+        "Wikipedia (en)",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    }
+  ],
+  "foods": [
+    {
+      "id": "59-tekirdag-koftesi",
+      "name": "Tekirdağ Köftesi",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Trakya'da yetişen dana etinin bayat ekmek, iç yağı, soğan, kimyon, karabiber ve sarımsakla yoğrulup soğukta saatlerce dinlendirildiği parmak biçimli köfte; oluklu ızgarada kömür ateşinde pişer, porsiyonu 10 köftedir. 2020'de tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Son Dakika",
+        "yemek.com",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "59-tekirdag-peynir-helvasi",
+      "name": "Tekirdağ Peynir Helvası",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Köy sütünden mayalanıp süzülen taze peynire sırayla un, şeker ve yumurta katılarak yapılan Tekirdağ tatlısı. Tescil çalışmasını Tekirdağ Ticaret ve Sanayi Odası yürüttü; 2020'de tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "NTV",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "59-hayrabolu-tatlisi",
+      "name": "Hayrabolu Tatlısı",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Tuzsuz taze peynir, irmik, yumurta ve unla yoğrulan hamurdan küçük parçalar hâlinde fırında pişirilen tatlı; şerbetlenerek ya da kurutulup paketlenerek satılır. Hayrabolu'da 1972'de Kadı Göbeği adıyla doğdu, 2021'de tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "NTV",
+        "Cumhuriyet",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "59-cerkezmusellim-koftesi",
+      "name": "Hayrabolu Çerkezmüsellim Köftesi (Pabuç Köftesi)",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Hayrabolu'ya bağlı Çerkezmüsellim'de, genç danaların kaburga, kol ve boyun etine bayat ekmek katılarak ayakkabı tabanı biçiminde yapılan iri köfte; kömür ateşinde pişer, porsiyonu dört köftedir. 2022'de tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "NTV"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "59-malkara-eski-kasar-peyniri",
+      "name": "Malkara Eski Kaşar Peyniri",
+      "category": "peynir",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Nisan-temmuz arasında sağılan keçi, koyun ve inek sütünün karışımından yapılan, haşlanıp en az 90 gün olgunlaştırılan sert kabuklu kaşar; tekerlekleri en az 11 kg gelir. Malkara Ticaret ve Sanayi Odası adına 2017'de tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Karar"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "59-corlu-kuzu-ciger-sarma",
+      "name": "Çorlu Kuzu Ciğer Sarma",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Haşlanıp doğranan kuzu ciğer takımının pirinç, soğan, dolmalık fıstık, kuş üzümü ve naneyle karıştırılıp kuzu gömleğine sarıldığı, fırında pişirilen Çorlu yemeği; yörede ciğer bohçası da denir. 2024'te tescillendi. Gitmeden bakılmalı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "59-seymen-kavunu",
+      "name": "Seymen Kavunu",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Çorlu'nun Seymen Mahallesi'nde sulamasız da yetiştirilebilen, ince sarı kabuklu, şekerli ve lifsiz etli kavun; yaz sonunda hasat edilir, serin yerde saklanınca kış aylarına dek dayanır. 2023'te tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Gazete Vatan"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "59-velimese-bozasi",
+      "name": "Velimeşe Bozası",
+      "category": "icecek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Ergene'nin Velimeşe beldesinde kara darı ve mısırın kaynatılıp süzülmesi, şekerlenip bir gün kendiliğinden mayalanmasıyla yapılan alkolsüz boza; kışın leblebi ya da tarçınla içilir. 2021'de tescillendi. Gitmeden bakılmalı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "59-bulama",
+      "name": "Bulama",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Üzüm şırasının odun ateşinde uzun süre kaynatılıp çöğen suyu katılarak büyük sopalarla karıştırılmasıyla koyulaşan tatlı üzüm ürünü; Trakya'da kahvaltı sofralarında yenir. Süleymanpaşa Belediyesi'nin başvurusuyla 2024'te tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "TRT Haber"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "59-yapincak-salamura-asma-yapragi",
+      "name": "Tekirdağ Yapıncak Salamura Asma Yaprağı",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Süleymanpaşa ve Şarköy bağlarında mayıs-haziranda tek tek toplanan ince, az dilimli Yapıncak asma yaprağının tuzlu suda birkaç hafta bekletilmesiyle yapılan salamura; zeytinyağlı sarma için aranır. 2020'de tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Türkiye Gazetesi"
+      ],
+      "verifiedOn": "2026-12-21"
+    }
+  ],
+  "venues": [
+    {
+      "id": "59-meshur-kofteci-abdi-ozcan",
+      "name": "Meşhur Köfteci Abdi Özcan",
+      "district": "Süleymanpaşa",
+      "address": "Ortacami Mahallesi, Kolordu Caddesi, Süleymanpaşa",
+      "lat": 40.9783,
+      "lon": 27.51323,
+      "foods": [
+        "59-tekirdag-koftesi",
+        "59-hayrabolu-tatlisi"
+      ],
+      "why": "Çarşıdaki küçük köfteci; köfteyi az sayıda getirip sıcak tutar, yanında piyaz ya da manda yoğurdu istenir, tatlı olarak Hayrabolu tatlısı verilir. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com",
+        "Oggusto",
+        "YouTube: Ayaküstü Lezzetler",
+        "YouTube: İlker Ayrık"
+      ],
+      "verifiedOn": "2026-12-21"
+    }
+  ]
+}

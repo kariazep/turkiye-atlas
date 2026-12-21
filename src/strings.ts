@@ -1,0 +1,342 @@
+// Kullanıcıya görünen tüm metinler burada durur.
+import type { FoodCategory, PlaceKind, RegistrationType } from './data/atlas/types';
+import type { BackupError } from './lib/backup/backup';
+import type { JournalNotice } from './lib/journal/controller';
+import type { StatusFilter } from './lib/search';
+import type { RecordType, Section } from './lib/route';
+
+// İşaret sözcüğü: yer ve mekân "Gittim", lezzet "Yedim".
+const MARK_WORDS = { yer: 'Gittim', lezzet: 'Yedim', mekan: 'Gittim' } as const satisfies Record<RecordType, string>;
+const MARK_VERBS = { yer: 'gittim', lezzet: 'yedim', mekan: 'gittim' } as const satisfies Record<RecordType, string>;
+
+// Ek bilgi satırında parçalar arasına konan ayraç.
+const SEPARATOR = ' · ';
+
+export const strings = {
+  appName: 'Türkiye Atlası',
+  separator: SEPARATOR,
+  listSeparator: ', ',
+  provinces: {
+    title: 'İller',
+    countLabel: (count: number) => `${count} İL`,
+    listLabel: 'İl listesi',
+    plateLabel: 'Plaka',
+    // İçeriği olan ilde bölge ve kayıt sayısı: "Doğu Anadolu · 56 kayıt".
+    regionWithCount: (region: string, count: number) => `${region}${SEPARATOR}${count} kayıt`,
+    // İşaretli kaydı olan ilde: "Doğu Anadolu · 6/56".
+    regionWithProgress: (region: string, marked: number, total: number) => `${region}${SEPARATOR}${marked}/${total}`,
+  },
+  nav: {
+    back: 'Geri',
+    mainLabel: 'Ana gezinme',
+    nearby: 'Yakınımda',
+    provinces: 'İller',
+    map: 'Harita',
+    journal: 'Defterim',
+    // Her ekranın üstündeki arama düğmesinin erişilebilir adı.
+    search: 'Ara',
+    // Üst satırdaki dişli düğmesinin erişilebilir adı.
+    settings: 'Ayarlar',
+  },
+  // Mesafeli ek bilgi satırı: mesafe başta, "2,3 km · Kale · Harput".
+  withDistance: (distance: string, rest: string) => `${distance}${SEPARATOR}${rest}`,
+  // Listenin hangi sırayla dizildiğini gösteren üst etiket.
+  sortOrder: {
+    byDistance: 'YAKINDAN UZAĞA',
+    byName: 'ADA GÖRE',
+  },
+  nearby: {
+    title: 'Yakınımda',
+    // "20 KM İÇİNDE 14 KAYIT".
+    countLabel: (radiusKm: number, count: number) => `${radiusKm} KM İÇİNDE ${count} KAYIT`,
+    radiusLabel: 'Yarıçap',
+    radiusOption: (radiusKm: number) => `${radiusKm} km`,
+    listLabel: 'Yakındaki kayıtlar',
+    // "2,3 km · Elazığ · Gezilecek".
+    rowMeta: (distance: string, provinceName: string, sectionName: string) =>
+      `${distance}${SEPARATOR}${provinceName}${SEPARATOR}${sectionName}`,
+    lastFix: (time: string) => `Son konum: ${time}`,
+    refresh: 'Yenile',
+    refreshing: 'Konum yenileniyor…',
+    refreshFailed: (time: string) => `Konum yenilenemedi. Son konum: ${time}`,
+    retry: 'Yeniden dene',
+    coarse: 'Yaklaşık konum kullanılıyor; mesafeler kabaca doğrudur.',
+    straightLine: 'Mesafeler kuş uçuşudur.',
+    locating: 'Konum alınıyor…',
+    goToProvinces: 'İllere git',
+    prompt: {
+      title: 'Yakındaki yerleri görmek için konumunu kullan',
+      body: 'Konumun yalnızca mesafeleri hesaplamak için, uygulama açıkken kullanılır. Kaydedilmez, hiçbir yere gönderilmez.',
+      action: 'Konumu kullan',
+    },
+    denied: {
+      title: 'Konum izni kapalı',
+      body: 'Telefonun ayarlarından Türkiye Atlası için konum iznini açarsan yakındaki yerler burada sıralanır. İzin olmadan da iller listesinden gezebilirsin.',
+      action: 'Yeniden dene',
+    },
+    off: {
+      title: 'Telefonun konumu kapalı',
+      body: "Hızlı ayarlardan Konum'u açıp yeniden dene.",
+      action: 'Yeniden dene',
+    },
+    error: {
+      title: 'Konum alınamadı',
+      body: 'Kapalı alanda uydu sinyali zayıf olabilir. Açık havada yeniden dene.',
+      action: 'Yeniden dene',
+    },
+    emptyTitle: 'Bu yarıçapta kayıt yok',
+    emptyBody: 'Yarıçapı genişletebilirsin.',
+    // "En yakın kayıt: Harput Kalesi, 134 km".
+    nearest: (name: string, distance: string) => `En yakın kayıt: ${name}, ${distance}`,
+  },
+  // Arayüz sözlüğündeki bölüm adları.
+  sections: {
+    gezilecek: 'Gezilecek',
+    lezzetler: 'Lezzetler',
+    mekanlar: 'Mekânlar',
+  } satisfies Record<Section, string>,
+  province: {
+    sectionsLabel: 'Bölümler',
+    progress: (visited: number, places: number, tasted: number, foods: number, venuesVisited: number, venues: number) =>
+      `Gezilen ${visited}/${places}${SEPARATOR}Tadılan ${tasted}/${foods}${SEPARATOR}Mekân ${venuesVisited}/${venues}`,
+    progressLabel: (provinceName: string) => `${provinceName} ilerlemesi`,
+    preparingTitle: 'Bu ilin içeriği hazırlanıyor',
+    // İçeriği olan ilde bir bölüm boşsa (ör. henüz mekân eklenmemiş).
+    emptySection: 'Bu bölümde henüz kayıt yok.',
+    preparingBody:
+      'İçerik il il ekleniyor. Hazır olduğunda Gezilecek, Lezzetler ve Mekânlar bölümleri burada açılacak.',
+  },
+  record: {
+    addressLabel: 'ADRES',
+    openInMaps: "Haritalar'da aç",
+    openInMapsLabel: (name: string) => `${name} kaydını Google Haritalar'da aç`,
+    directions: 'Yol tarifi',
+    directionsLabel: (name: string) => `${name} için Google Haritalar'da yol tarifi al`,
+    // "Kuş uçuşu 2,3 km".
+    distance: (distance: string) => `Kuş uçuşu ${distance}`,
+    whereToEat: 'Nerede yenir',
+    noVenues: 'Bu lezzet için henüz mekân eklenmedi.',
+    whatToEat: 'Ne yenir',
+    sources: (list: string) => `Kaynaklar: ${list}`,
+    verifiedOn: (date: string) => `Son doğrulama: ${date}`,
+    registered: 'Coğrafi işaretli',
+    registeredWithType: (type: string) => `Coğrafi işaretli (${type})`,
+    notFoundTitle: 'Kayıt bulunamadı',
+    notFoundBody: 'Aradığın kayıt bu ilde yok.',
+    backToProvince: 'İl sayfasına dön',
+  },
+  // Gittim ve yedim işareti.
+  mark: {
+    word: MARK_WORDS,
+    markLabel: (name: string, type: RecordType) => `${name}: ${MARK_VERBS[type]} olarak işaretle`,
+    markedLabel: (name: string, type: RecordType) => `${name}: ${MARK_VERBS[type]} olarak işaretli, ayrıntıyı aç`,
+    dateLabel: 'TARİH',
+    noteLabel: 'NOT',
+    notePlaceholder: 'Kısa bir not düş',
+    remove: 'İşareti kaldır',
+    removeWarning: 'Tarih ve not silinir.',
+    removeConfirm: 'Kaldır',
+    removeCancel: 'Vazgeç',
+  },
+  // Boyanan Türkiye haritası.
+  map: {
+    title: 'Harita',
+    // "12/81 İL".
+    countLabel: (count: number) => `${count}/81 İL`,
+    summary: (count: number) => `81 ilden ${count} tanesinde iz bıraktın.`,
+    empty: 'Henüz işaretlediğin bir il yok. Gittiğin yeri ya da yediğin lezzeti işaretleyince il boyanır.',
+    // İl şeklinin erişilebilir adı: "Elazığ, işaretli" ya da "Elazığ".
+    provinceLabel: (name: string, visited: boolean) => (visited ? `${name}, işaretli` : name),
+    source: 'Harita: Natural Earth (kamu malı)',
+  },
+  journal: {
+    title: 'Defterim',
+    countLabel: (count: number) => `${count} İŞARET`,
+    countersLabel: 'Sayaçlar',
+    counters: {
+      places: 'Yer',
+      foods: 'Lezzet',
+      venues: 'Mekân',
+      provinces: 'İl',
+    },
+    listLabel: 'İşaretlediklerin',
+    // "Elazığ · Gezilecek · 12.12.2026".
+    entryMeta: (provinceName: string, sectionName: string, date: string) =>
+      `${provinceName}${SEPARATOR}${sectionName}${SEPARATOR}${date}`,
+    emptyTitle: 'Defterin boş',
+    emptyBody: 'Gittiğin yeri ya da yediğin lezzeti işaretlediğinde burada görünür.',
+    goToProvinces: 'İllere git',
+    notices: {
+      'from-new': 'Kayıt dosyası son açılışta tam yazılamamış; bir önceki sağlam kopya yüklendi.',
+      'from-previous': 'Kayıt dosyası son açılışta tam yazılamamış; bir önceki sağlam kopya yüklendi.',
+      'corrupt-set-aside':
+        'Kayıt dosyası okunamadı. Eski dosya silinmedi, ayrı bir adla saklandı; defter boş başlatıldı.',
+      'load-failed': 'Kayıt dosyası okunamadı. Eski dosyaya dokunulmaması için değişiklikler kaydedilmiyor.',
+    } satisfies Record<JournalNotice, string>,
+    saveFailed: 'Kaydedilemedi.',
+    retrySave: 'Yeniden dene',
+    // Defterim'in altında Ayarlar'a giden küçük bağlantı.
+    backupLink: 'Yedek al ve geri yükle',
+  },
+  // Ayarlar (F1-08): yedek, geri yükleme, kaynaklar, sürüm.
+  settings: {
+    title: 'Ayarlar',
+    backupLabel: 'YEDEK',
+    backupIntro:
+      "Yedek, bütün işaret, tarih ve notlarını tek bir dosyaya koyar. Dosyayı Drive'a ya da Dosyalar'a kaydet; uygulamayı yeniden kurunca buradan geri yükleyebilirsin.",
+    backup: 'Yedek al',
+    backupWorking: 'Yedek hazırlanıyor…',
+    backupEmpty: 'Yedeklenecek işaret yok.',
+    // Paylaşım sayfasının başlığı ve paylaşılan dosyanın konusu.
+    shareTitle: 'Türkiye Atlası yedeği',
+    shareDialogTitle: 'Yedeği nereye kaydedeceğini seç',
+    backupShared: 'Yedek hazırlandı. Kaydettiğin yeri unutma.',
+    backupDownloaded: 'Yedek dosyası indirildi.',
+    backupFailed: 'Yedek hazırlanamadı. Yeniden dene.',
+    restore: 'Geri yükle',
+    restoreWorking: 'Geri yükleniyor…',
+    restoreHint: 'Daha önce aldığın yedek dosyasını (.json) seç. Seçince önce ne değişeceğini gösteririm; onaylamadan hiçbir şey değişmez.',
+    restoreErrors: {
+      'too-large': "Dosya çok büyük; bir Türkiye Atlası yedeği 1 MB'ı geçmez.",
+      'read-failed': 'Dosya okunamadı.',
+      'not-json': 'Bu dosya bir Türkiye Atlası yedeği değil.',
+      'not-backup': 'Bu dosya bir Türkiye Atlası yedeği değil.',
+      'unsupported-version': 'Bu yedek, uygulamanın bu sürümünün tanımadığı bir biçimde.',
+      'invalid-key': 'Yedek bozuk: geçersiz kayıt.',
+      'invalid-mark': 'Yedek bozuk: geçersiz kayıt.',
+      'invalid-date': 'Yedek bozuk: geçersiz tarih.',
+      'future-date': 'Yedek bozuk: bugünden sonraki bir tarih var.',
+      'invalid-note': 'Yedek bozuk: geçersiz not.',
+    } satisfies Record<BackupError, string>,
+    restoreRejected: 'Hiçbir şey değişmedi.',
+    confirmTitle: 'Yedeği geri yükle',
+    confirmBackupCount: 'Yedekteki işaret',
+    confirmLatest: 'En son işaret',
+    confirmCurrentCount: 'Defterindeki işaret',
+    noDate: '—',
+    // "Defterindeki 3 işaretin yerine yedekteki 12 işaret gelir."
+    confirmBody: (current: number, backup: number) =>
+      `Defterindeki ${current} işaretin yerine yedekteki ${backup} işaret gelir.`,
+    confirmSafety: 'Şimdiki defterin ayrı bir kopya olarak uygulamada saklanır.',
+    confirm: 'Geri yükle',
+    cancel: 'Vazgeç',
+    restored: (count: number) => `Yedekten ${count} işaret geri yüklendi.`,
+    restoredUnsaved: (count: number) =>
+      `Yedekteki ${count} işaret yüklendi ama dosyaya kaydedilemedi; alttaki Yeniden dene düğmesine bas.`,
+    copyFailed: 'Şimdiki defterin kopyası yazılamadı; geri yükleme yapılmadı.',
+    restoreBlocked: 'Kayıt dosyası okunamadığı için şu an geri yükleme yapılamıyor.',
+    sourcesLabel: 'KAYNAKLAR',
+    sourcesLink: 'Kaynaklar ve lisanslar',
+    versionLabel: 'SÜRÜM',
+  },
+  // Kaynaklar ekranı: veri kaynakları ve lisans atıfları.
+  sources: {
+    title: 'Kaynaklar',
+    dataLabel: 'VERİ',
+    data: [
+      {
+        name: 'Natural Earth',
+        text: 'İl sınırları ve harita çizimi. Kamu malı.',
+      },
+      {
+        name: 'OpenStreetMap',
+        text: 'Yer ve mekânların bir kısmının koordinatı ve adresi. © OpenStreetMap katkıcıları, ODbL.',
+      },
+    ],
+    contentLabel: 'İÇERİK',
+    content: [
+      'Yer, lezzet ve mekân notları başka bir yerden kopyalanmadı; derlenen bilgiler kendi cümlelerimizle yazıldı.',
+      'Her kaydın kaynakları, kaydın ayrıntısında “Kaynaklar” satırında yazar.',
+      "Google Haritalar uygulamanın içinde kullanılmaz; “Haritalar'da aç” ve “Yol tarifi” yalnızca dış bağlantıdır ve Haritalar uygulamasında açılır.",
+    ],
+    componentsLabel: 'AÇIK KAYNAK BİLEŞENLER',
+    componentsListLabel: 'Açık kaynak bileşenler',
+    // package.json'daki çalışma zamanı bağımlılıkları (dependencies) ve lisansları; src/screens/settings.test.tsx eksik ya da yanlış olanı yakalar.
+    components: [
+      { name: '@capacitor/android', license: 'MIT' },
+      { name: '@capacitor/app', license: 'MIT' },
+      { name: '@capacitor/core', license: 'MIT' },
+      { name: '@capacitor/filesystem', license: 'MIT' },
+      { name: '@capacitor/geolocation', license: 'MIT' },
+      { name: '@capacitor/share', license: 'MIT' },
+      { name: '@fontsource-variable/inter', license: 'OFL-1.1' },
+      { name: '@fontsource-variable/source-serif-4', license: 'OFL-1.1' },
+      { name: 'react', license: 'MIT' },
+      { name: 'react-dom', license: 'MIT' },
+    ],
+    // "react · MIT".
+    componentLine: (name: string, license: string) => `${name}${SEPARATOR}${license}`,
+    playServices:
+      "Konum, Android'de Google Play hizmetlerinin konum kitaplığıyla hesaplanır; konum hiçbir sunucuya gönderilmez.",
+  },
+  // Arama ve süzgeç (F1-07).
+  search: {
+    title: 'Ara',
+    inputLabel: 'Ad ile ara',
+    placeholder: 'Yer, lezzet, mekân ya da il',
+    clear: 'Aramayı temizle',
+    filtersLabel: 'Süzgeçler',
+    provinceLabel: 'İl',
+    allProvinces: 'Tüm iller',
+    kindLabel: 'Tür',
+    allKinds: 'Hepsi',
+    statusLabel: 'Durum',
+    // Ürün ölçütündeki sözcükler: gittim ya da gitmedim (lezzette "yedim" işareti de "Gittim" sayılır).
+    statuses: {
+      all: 'Hepsi',
+      marked: 'Gittim',
+      unmarked: 'Gitmedim',
+    } satisfies Record<StatusFilter, string>,
+    // "12 SONUÇ".
+    countLabel: (count: number) => `${count} SONUÇ`,
+    provincesGroup: 'İLLER',
+    recordsGroup: 'KAYITLAR',
+    provincesListLabel: 'İl sonuçları',
+    recordsListLabel: 'Kayıt sonuçları',
+    // "Gezilecek · Elazığ".
+    rowMeta: (sectionName: string, provinceName: string) => `${sectionName}${SEPARATOR}${provinceName}`,
+    hint: 'Bir yer, lezzet, mekân ya da il adı yaz. Türkçe harfleri yazmasan da bulunur; süzgeçlerle listeyi daraltabilirsin.',
+    emptyTitle: 'Sonuç yok',
+    emptyBody: 'Başka bir yazımla dene.',
+    emptyBodyWithFilters: 'Başka bir yazımla dene ya da süzgeçleri sıfırla.',
+    resetFilters: 'Süzgeçleri sıfırla',
+  },
+  // Gezilecek yer türleri; types.ts'e eklenen türün etiketi yoksa derleme hata verir.
+  placeKinds: {
+    kale: 'Kale',
+    cami: 'Cami',
+    kilise: 'Kilise',
+    turbe: 'Türbe',
+    muze: 'Müze',
+    magara: 'Mağara',
+    gol: 'Göl',
+    baraj: 'Baraj',
+    kopru: 'Köprü',
+    kaplica: 'Kaplıca',
+    kayak: 'Kayak merkezi',
+    'tarihi-alan': 'Tarihî alan',
+    doga: 'Doğa',
+    diger: 'Diğer',
+  } satisfies Record<PlaceKind, string>,
+  // Lezzet kategorileri; aynı biçimde eksiksiz olmalı.
+  foodCategories: {
+    yemek: 'Yemek',
+    corba: 'Çorba',
+    ekmek: 'Ekmek',
+    tatli: 'Tatlı',
+    peynir: 'Peynir',
+    meyve: 'Meyve',
+    icecek: 'İçecek',
+    diger: 'Diğer',
+  } satisfies Record<FoodCategory, string>,
+  // Coğrafi işaret tescil türlerinin okunuşu.
+  registrationTypes: {
+    menşe: 'menşe adı',
+    mahreç: 'mahreç işareti',
+  } satisfies Record<RegistrationType, string>,
+  app: {
+    // Sürüm bilgisi verilmeden yapılan yerel derlemelerde görünen sürüm adı.
+    localVersion: 'yerel',
+    versionLabel: (version: string) => `Sürüm ${version}`,
+  },
+} as const;

@@ -1,0 +1,322 @@
+{
+  "schemaVersion": 1,
+  "province": 39,
+  "updatedOn": "2026-12-21",
+  "places": [
+    {
+      "id": "39-igneada-longoz-ormanlari-milli-parki",
+      "name": "İğneada Longoz Ormanları Millî Parkı",
+      "district": "Demirköy",
+      "kind": "doga",
+      "lat": 41.8427415,
+      "lon": 27.9684516,
+      "why": "İğneada kıyısında, 2007'de millî park ilan edilen yaklaşık 3.155 hektarlık su basar orman; ağaçların kökleri suyun içinde durur. Erikli, Mert, Saka, Hamam ve Pedina gölleri park içinde; Mert Gölü'nde kano yapılır.",
+      "sources": [
+        "Wikipedia (en)",
+        "NTV",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "39-dupnisa-magarasi",
+      "name": "Dupnisa Mağarası",
+      "district": "Demirköy",
+      "kind": "magara",
+      "lat": 41.8405795,
+      "lon": 27.5558656,
+      "why": "Sarpdere köyü yakınında, iki kat ve üç bölümden oluşan, içinden yeraltı suyu akan mağara; binlerce yarasaya ev sahipliği yapar. Yarasaların üreme döneminde bir bölümü her yıl ziyarete kapatılır. Gitmeden bakılmalı.",
+      "sources": [
+        "Anadolu Ajansı",
+        "NTV",
+        "Wikipedia (en)",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "39-vize-ayasofya-camii",
+      "name": "Vize Ayasofya Camii (Küçük Ayasofya, Gazi Süleyman Paşa Camii)",
+      "district": "Vize",
+      "kind": "cami",
+      "lat": 41.5762871,
+      "lon": 27.7674062,
+      "why": "Bizans döneminde kilise olarak yapılan, bugünkü kubbeli biçimini Geç Bizans'ta alan yapı; 1453'ten sonra camiye çevrildiği kabul edilir. Kuruluş tarihi ve camiye kimin çevirdiği kesin bilinmiyor. Bugün cami olarak kullanılıyor.",
+      "sources": [
+        "TDV İslâm Ansiklopedisi",
+        "Küre Ansiklopedi",
+        "Wikipedia (en)",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "39-vize-kalesi",
+      "name": "Vize Kalesi",
+      "district": "Vize",
+      "kind": "kale",
+      "lat": 41.5771587,
+      "lon": 27.7679332,
+      "why": "Trak Astların merkezi olan antik Bizye'nin tepesindeki kale; Roma döneminde kurulup Bizans'ta onarıldı. İç içe iki sur hattının bir bölümü ilçe merkezinde ayakta.",
+      "sources": [
+        "Wikipedia (en)",
+        "NTV",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "39-vize-antik-tiyatrosu",
+      "name": "Vize Antik Tiyatrosu",
+      "district": "Vize",
+      "kind": "tarihi-alan",
+      "lat": 41.5737387,
+      "lon": 27.7693292,
+      "why": "Vize merkezinde, Roma döneminden kalma tiyatro; 1990'lardaki kazılarda oturma basamakları ve sahne binasının bir bölümü açığa çıktı, sahne kabartmaları Kırklareli Müzesi'nde. Sahnenin üstünde yerleşim olduğu için kazı yarım kaldı. Gitmeden bakılmalı.",
+      "sources": [
+        "NTV",
+        "Wikipedia (en)",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "39-aya-nikola-manastiri",
+      "name": "Aya Nikola Manastırı",
+      "district": "Vize",
+      "kind": "kilise",
+      "lat": 41.6341061,
+      "lon": 28.0844878,
+      "why": "Kıyıköy'ün yaklaşık 800 metre güneybatısında, kayaya oyulmuş Bizans manastırı; 6. yüzyıla tarihlenir. Kilise, ayazma ve keşiş odaları iki kotta yer alır. Gitmeden bakılmalı.",
+      "sources": [
+        "Wikipedia (en)",
+        "Anadolu Ajansı",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "39-sokollu-mehmed-pasa-kulliyesi",
+      "name": "Sokollu Mehmed Paşa Külliyesi",
+      "district": "Lüleburgaz",
+      "kind": "cami",
+      "lat": 41.4075393,
+      "lon": 27.3515562,
+      "why": "Sadrazam Sokollu Mehmed Paşa için Mimar Sinan'ın tasarladığı, 1560'ların sonunda tamamlanan külliye. Cami, medrese, sıbyan mektebi ve çifte hamam ayakta; arastanın bir bölümü ve yıkılan kervansarayın giriş kapısı kalmış.",
+      "sources": [
+        "TDV İslâm Ansiklopedisi",
+        "Wikipedia (en)",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "39-cedid-ali-pasa-camii",
+      "name": "Cedid Ali Paşa Camii (Semiz Ali Paşa Camii)",
+      "district": "Babaeski",
+      "kind": "cami",
+      "lat": 41.4281275,
+      "lon": 27.0971579,
+      "why": "Sadrazam Semiz Ali Paşa'nın 1560'larda yaptırdığı, Mimar Sinan'ın eseri olarak bilinen cami; ana kubbe altı payeye oturur, yanlarda yarım kubbeler var. Balkan Savaşı'nda yıkılan minaresi yeniden yapıldı. Bugün ibadete açık.",
+      "sources": [
+        "TDV İslâm Ansiklopedisi",
+        "TRT Haber",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "39-babaeski-koprusu",
+      "name": "Babaeski Köprüsü",
+      "district": "Babaeski",
+      "kind": "kopru",
+      "lat": 41.4281742,
+      "lon": 27.0988536,
+      "why": "Babaeski'nin doğusunda, Ergene'nin bir kolu üzerindeki Osmanlı taş köprüsü; kitabesine göre IV. Murad döneminde, 1633-34'te yapıldı. Ortasında kitabe köşkü ve taş korkulukları var; banisi kesin bilinmiyor.",
+      "sources": [
+        "TDV İslâm Ansiklopedisi",
+        "Küre Ansiklopedi",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "39-kirklareli-muzesi",
+      "name": "Kırklareli Müzesi",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 41.7337075,
+      "lon": 27.2248335,
+      "why": "1894'te yapılan tarihî binada doğa tarihi, arkeoloji ve etnografya bölümleri var. Aşağıpınar ve Kanlıgeçit höyüklerinin buluntuları ile Vize Antik Tiyatrosu'nun sahne kabartmaları burada sergileniyor.",
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "Wikipedia (en)",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "39-hizirbey-kulliyesi",
+      "name": "Hızırbey Külliyesi",
+      "district": "Merkez",
+      "kind": "cami",
+      "lat": 41.7359359,
+      "lon": 27.2238332,
+      "why": "Kösemihalzade Hızır Bey'in 1383'te yaptırdığı cami, çifte hamam ve on iki dükkânlı T planlı arastadan oluşan külliye, şehir merkezinde. Cami ibadete açık, arasta çarşı olarak kullanılıyor.",
+      "sources": [
+        "TDV İslâm Ansiklopedisi",
+        "Wikipedia (en)",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "39-asagipinar-acik-hava-muzesi",
+      "name": "Aşağıpınar Höyüğü ve Açık Hava Müzesi",
+      "district": "Merkez",
+      "kind": "tarihi-alan",
+      "lat": 41.7209727,
+      "lon": 27.2258622,
+      "why": "Şehrin güneyinde, MÖ 6200-4700 arasına tarihlenen Neolitik ve Kalkolitik yerleşim; 1993'te başlayan kazılarla ortaya çıkarıldı. Yanındaki açık hava müzesinde yeniden yapılmış dal evler ve köy yaşamı canlandırmaları var.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Anadolu Ajansı",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "39-pinarhisar-kalesi",
+      "name": "Pınarhisar Kalesi",
+      "district": "Pınarhisar",
+      "kind": "kale",
+      "lat": 41.6293813,
+      "lon": 27.514991,
+      "why": "Antik adı Brysis olan Pınarhisar'ın tepesindeki Bizans kalesi; Osmanlılar 1368'de aldı. Bugün iki yuvarlak ve bir dörtgen kule kalıntısı duruyor; tepe park olarak düzenlenmiş. Gitmeden bakılmalı.",
+      "sources": [
+        "Wikipedia (en)",
+        "castles.nl",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    }
+  ],
+  "foods": [
+    {
+      "id": "39-kirklareli-hardaliyesi",
+      "name": "Kırklareli Hardaliyesi",
+      "category": "icecek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kırmızı üzüm, ezilmiş kara hardal tohumu ve vişne yaprağıyla mayalandırılan alkolsüz üzüm içeceği; mayalanma sonrası dinlendirilip süzülür, soğuk içilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "TRT Haber"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "39-kirklareli-beyaz-peyniri",
+      "name": "Kırklareli Beyaz Peyniri",
+      "category": "peynir",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "İl meralarında otlayan hayvanların inek sütünden ya da koyun, keçi ve inek sütü karışımından, doğal mayayla yapılan salamura beyaz peynir; en az altı ay olgunlaştırılır. Aroması meralardaki bitkilere bağlanır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "İstiklal"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "39-ahmetbey-koftesi",
+      "name": "Ahmetbey Köftesi",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Lüleburgaz'ın Ahmetbey beldesine özgü köfte: dana kaburga ve kol etine iç yağ, ekmek, tuz, kimyon ve karabiber katılır, katkısız harç küçük yuvarlaklar hâlinde kömür ateşinde pişirilir. 2026'da tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "NTV",
+        "Gazete Vatan",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "39-kirklareli-koftesi",
+      "name": "Kırklareli Köftesi",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Kaburga ve bacak etinin karıştırılmasıyla baharatsız yapılan ızgara köfte; yöre esnafı lezzetini yerel hayvanların etine bağlar. Coğrafi işaret başvurusu konuşulsa da tescilli değil.",
+      "sources": [
+        "Anadolu Ajansı",
+        "yemek.com",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "39-kirklareli-mese-bali",
+      "name": "Kırklareli Meşe Balı",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Istranca ormanlarında arıların çiçekten değil meşe ağaçlarındaki böcek salgısından topladığı koyu renkli, yoğun kıvamlı salgı balı; yaz sonunda hasat edilir, geç kristalleşir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Haber Gazetesi"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "39-kirklareli-kivircik-kuzu-eti",
+      "name": "Kırklareli Kıvırcık Kuzu Eti",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "İlde yetiştirilen saf Kıvırcık ırkı kuzuların, anne sütü ve mera ile beslenip 3-6 aylıkken kesilen eti; kulak küpesiyle doğumdan kesime izlenir. Yöre köftecileri lezzeti bu ete bağlar. Gitmeden bakılmalı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Anadolu Ajansı"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "39-brakana-tatlisi",
+      "name": "Brakana Tatlısı",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Babaeski'nin Büyükmandıra beldesinde Balkan göçmenlerinin yaptığı şerbetli tatlı: un helvası kıvamında pişirilen süt, yağ ve yumurtalı hamur yuvarlanıp ortası çukurlaştırılır, fırından sıcak çıkınca şerbetlenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-21"
+    }
+  ],
+  "venues": []
+}

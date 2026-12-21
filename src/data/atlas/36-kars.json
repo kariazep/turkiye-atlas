@@ -1,0 +1,456 @@
+{
+  "schemaVersion": 1,
+  "province": 36,
+  "updatedOn": "2026-12-14",
+  "places": [
+    {
+      "id": "36-ani-oren-yeri",
+      "name": "Ani Ören Yeri",
+      "district": "Merkez",
+      "kind": "tarihi-alan",
+      "lat": 40.50623,
+      "lon": 43.57281,
+      "why": "Arpaçay kıyısındaki surlu kent 961-1045 arasında Bagratlı başkentiydi, 1064'te Alparslan'a geçti. Ani Katedrali, freskli Tigran Honents Kilisesi ve Anadolu'nun ilk Türk camisi sayılan Ebul Menuçehr Camii burada; 2016'da UNESCO Dünya Mirası Listesi'ne girdi.",
+      "sources": [
+        "Wikipedia (en)",
+        "Kültür ve Turizm Bakanlığı",
+        "yolcu360",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "36-kars-kalesi",
+      "name": "Kars Kalesi",
+      "district": "Merkez",
+      "kind": "kale",
+      "lat": 40.61341,
+      "lon": 43.09002,
+      "why": "Şehrin üstündeki kayalık tepede yükselen bazalt kale 1153'te Saltuklular döneminde yeniden yapıldı, 1579'da III. Murat'ın emriyle Lala Mustafa Paşa tarafından onarıldı. Surlardan Kars Çayı vadisi ve eski şehir görülür.",
+      "sources": [
+        "Wikipedia (en)",
+        "Lonely Planet",
+        "yolcu360",
+        "OpenStreetMap",
+        "Wikidata",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "36-kumbet-camii",
+      "name": "Kümbet Camii (Havariler Kilisesi)",
+      "district": "Merkez",
+      "kind": "cami",
+      "lat": 40.61132,
+      "lon": 43.09151,
+      "why": "Kalenin güney eteğindeki yapıyı 930'larda Bagratlı Kralı I. Abbas kilise olarak yaptırdı; on iki kemerli kasnağında havari kabartmaları vardır. Cami, Rus kilisesi ve müze olarak kullanıldıktan sonra 1993'ten beri yeniden camidir.",
+      "sources": [
+        "Wikipedia (en)",
+        "Kültür ve Turizm Bakanlığı",
+        "Kültür Envanteri",
+        "Lonely Planet",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "36-taskopru",
+      "name": "Taşköprü",
+      "district": "Merkez",
+      "kind": "kopru",
+      "lat": 40.61167,
+      "lon": 43.08861,
+      "why": "Kalenin hemen altında Kars Çayı'nı üç kemerle geçen bazalt köprü ilk kez 1579'da yapıldı; selde yıkılınca 1719'da yeniden kuruldu. Çevresindeki tarihî hamamlar ve Kümbet Camii ile eski Kars'ın çekirdeğini oluşturur.",
+      "sources": [
+        "Wikipedia (en)",
+        "Lonely Planet",
+        "yolcu360",
+        "Wikidata",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "36-fethiye-camii",
+      "name": "Fethiye Camii",
+      "district": "Merkez",
+      "kind": "cami",
+      "lat": 40.601,
+      "lon": 43.09931,
+      "why": "Rus yönetimi döneminde 19. yüzyılın sonlarında Aleksandr Nevski Ortodoks katedrali olarak yapılan bazalt yapı; soğan kubbeleri kaldırılıp iki minare eklenerek camiye çevrildi. Şehirdeki Rus dönemi yapılarının örneklerindendir.",
+      "sources": [
+        "Lonely Planet",
+        "SALT Araştırma",
+        "yolcu360",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "36-harakani-turbesi",
+      "name": "Ebul Hasan Harakani Türbesi ve Evliya Camii",
+      "district": "Merkez",
+      "kind": "turbe",
+      "lat": 40.6106,
+      "lon": 43.092,
+      "why": "1033'te Kars yakınlarında ölen sufi Ebul Hasan Harakani'nin kabri 1579'da yeniden bulunup Kaleiçi'nde yapılan Evliya Camii'nin bahçesine taşındı. Camiye bitişik kubbeli türbe 1998'de onarıldı ve bugün de çok ziyaret edilir.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Lonely Planet",
+        "yolcu360",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "36-kafkas-cephesi-harp-tarihi-muzesi",
+      "name": "Kafkas Cephesi Harp Tarihi Müzesi",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 40.59089,
+      "lon": 43.09574,
+      "why": "1803'te yapılan Kanlı Tabya 2017'de müzeye dönüştürüldü. Kafkas Cephesi ve Sarıkamış Harekâtı belgeler, silikon mankenli sahra hastanesi canlandırmaları, ses ve ışık düzenekleriyle anlatılır; bahçede Kazım Karabekir'e verilen beyaz vagon durur.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Gazete Vatan",
+        "Lonely Planet",
+        "yolcu360",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "36-kars-peynir-muzesi",
+      "name": "Kars Peynir Müzesi",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 40.60158,
+      "lon": 43.09049,
+      "why": "1734 tarihli Süvari (Dere) Tabyası'nda 2022'de açılan tematik müze, gravyer ve Kars kaşarının sütten tekerleğe yapılışını, yayla yaşamını ve peynire tat veren endemik bitkileri anlatır. 2025'in ilk 11 ayında 82 bini aşkın ziyaretçi geldi.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Gazete Vatan",
+        "yolcu360",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "36-bogatepe-koyu",
+      "name": "Boğatepe Köyü ve Zavot Eko Müzesi",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 40.80468,
+      "lon": 42.8923,
+      "why": "Kars'a yaklaşık bir saatlik köyde İsviçreli peynircilerin 1880'lerde kurduğu mandıra binası 2005'ten beri peynir müzesidir. Köyde gravyer başta olmak üzere 16 çeşit peynir üretilir; köy evlerinde peynirli kahvaltı yapılabilir.",
+      "sources": [
+        "Cumhuriyet",
+        "goturkiye.com",
+        "obilet blog",
+        "Wikidata",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "36-sarikamis-kayak-merkezi",
+      "name": "Sarıkamış Kayak Merkezi (Cıbıltepe)",
+      "district": "Sarıkamış",
+      "kind": "kayak",
+      "lat": 40.32196,
+      "lon": 42.61419,
+      "why": "Sarıçam ormanları arasından inen pistleriyle bilinen kayak merkezi, kuru ve hafif yapısı nedeniyle 'kristal kar' diye tanıtılan karıyla öne çıkar. Zirve yaklaşık 2.634 m; pistlerin rüzgâra kapalı olduğu ve çığ riski taşımadığı belirtiliyor.",
+      "sources": [
+        "NTV",
+        "goturkiye.com",
+        "yolcu360",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "36-sarikamis-sehitlikleri",
+      "name": "Sarıkamış Şehitlikleri",
+      "district": "Sarıkamış",
+      "kind": "diger",
+      "lat": 40.289,
+      "lon": 42.6132,
+      "why": "1914-1915 kışında Allahuekber Dağları'nda donarak ölen on binlerce Osmanlı askeri adına kurulan şehitlikler, 2004'te ilan edilen Sarıkamış-Allahuekber Dağları Millî Parkı'ndadır. Her ocak ayında Kızılçubuk'tan şehitliğe 4,5 km'lik anma yürüyüşü yapılır.",
+      "sources": [
+        "Wikipedia (en)",
+        "NTV",
+        "goturkiye.com",
+        "Wikidata",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "36-katerina-kosku",
+      "name": "Katerina Av Köşkü",
+      "district": "Sarıkamış",
+      "kind": "diger",
+      "lat": 40.32664,
+      "lon": 42.57431,
+      "why": "Çar II. Nikola için 1896'da Sarıkamış'ın sarıçam ormanında yapılan av köşkü, çivi kullanılmadan geçmeli ahşapla örülmüş duvarlarıyla Baltık mimarisinin örneklerindendir. 1994'e dek askerî amaçla kullanıldı; restorasyon bekliyor, şimdilik dışarıdan görülür.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "gzt",
+        "yolcu360",
+        "Wikidata",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "36-kuyucuk-golu",
+      "name": "Kuyucuk Gölü",
+      "district": "Arpaçay",
+      "kind": "gol",
+      "lat": 40.74164,
+      "lon": 43.45111,
+      "why": "1.627 m yükseltideki göl 2009'da Ramsar alanı ilan edildi; 200'ü aşkın kuş türü kaydedildi ve Kars'ın ilk kuş halkalama istasyonu burada kuruldu. 2019'da tamamen kuruyan göl sondajla yeniden su tuttu; su düzeyi yıldan yıla değişiyor.",
+      "sources": [
+        "Wikipedia (en)",
+        "NTV",
+        "Yeni Şafak",
+        "Karar",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "foods": [
+    {
+      "id": "36-kars-kasari",
+      "name": "Kars Kaşarı",
+      "category": "peynir",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Mayıs-ağustos arasında merada otlayan ineklerin yağı alınmamış sütünden yapılan kaşar; taze iken beyazımsıdır, olgunlaştıkça gri kabuk ve krem sarısı bir iç kazanır. Eski kaşar en az 90 gün bekletilir. Tescil alanı Ardahan'ı da kapsar.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "CNN Türk",
+        "bizevdeyokuz"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "36-kars-gravyer-peyniri",
+      "name": "Kars Gravyer Peyniri",
+      "category": "peynir",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "1.800-2.000 m yaylalarda otlayan ineklerin sütünden yapılan, 55-85 kg'lık iri tekerlekler hâlinde aylarca olgunlaştırılan seyrek delikli peynir. Üretimi 19. yüzyılın sonunda Boğatepe'de İsviçreli ustalarla başladı, Malakanlar ve Karapapaklar sürdürdü.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "NTV",
+        "bizevdeyokuz"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "36-kars-kaz-eti",
+      "name": "Kars Kaz Eti",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Açık merada otlatılan yerli kazlar aralık-ocak aylarında kesilip tuzlanır ve kurutulur. Tandırda ya da fırında pişirilir, çoğunlukla kaz suyuyla yapılan bulgur pilavının üstünde sunulur.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "NTV",
+        "bizevdeyokuz",
+        "CNN Türk"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "36-kars-eriste-pilavi",
+      "name": "Kars Erişte Pilavı",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Fırında kurutulup kızarmış ev eriştesi ile haşlanmış yeşil mercimek, tencerenin dibine dizilen kızarmış patateslerin üstünde Kars tereyağıyla demlenir; servis için tencere ters çevrilir. Haziran 2026'da tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Karar",
+        "CNN Türk",
+        "obilet blog"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "36-kars-ketesi",
+      "name": "Kars Ketesi",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Mayalı hamurun ince katları arasına tereyağı ve lor ya da beyaz peynir sarılarak taş fırında ya da ocakta pişirilen, içi yumuşak katlı çörek; bayramlarda ve özel günlerde yapılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "CNN Türk",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "36-kars-bali",
+      "name": "Kars Balı",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Kafkas arısının il genelindeki yaylalardan, özellikle üçgül ve korunga çiçeklerinden topladığı, açık sarıdan altın sarısına uzanan renkte, keskin olmayan aromalı bal; yılda bir kez, temmuz sonu ile ağustos ortası arasında ısıtılmadan süzülür.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "CNN Türk",
+        "bizevdeyokuz"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "36-kagizman-uzun-elmasi",
+      "name": "Kağızman Uzun Elması",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Aras vadisinde yetişen, 10-12 cm boyunda silindir biçimli, güneş gören ortası kırmızı, iki ucu beyaz, oldukça tatlı bir güzlük elma; ekim başında elle toplanır, soğuk depoda hazirana dek saklanabilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "CNN Türk"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "36-piti",
+      "name": "Piti",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Kuzu boyun ve incik eti, kuyruk yağı ve nohutla toprak kapta pişirilen, sarıkökle sarıya boyanan sulu yemek; suyuna lavaş doğranarak yenir. Komşu Iğdır ve Ardahan'da bozbaş adıyla da bilinir.",
+      "sources": [
+        "CNN Türk",
+        "bizevdeyokuz",
+        "obilet blog",
+        "muthisyerler"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "36-hangel",
+      "name": "Hangel",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Yumurtalı tuzlu hamurun kare ya da yaprak biçiminde kesilip haşlanması, sarımsaklı yoğurt ve tereyağında kızartılmış soğanla sunulmasıyla yapılan hamur yemeği.",
+      "sources": [
+        "CNN Türk",
+        "bizevdeyokuz",
+        "Hürriyet",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "36-evelik-asi",
+      "name": "Evelik Aşı",
+      "category": "corba",
+      "registered": false,
+      "registrationType": null,
+      "description": "Ekşimsi tadı olan yabani evelik otunun yeşil mercimek, soğan ve patatesle et suyunda pişirilmesiyle yapılan çorba; aynı çorba ısırgan otuyla da yapılır.",
+      "sources": [
+        "bizevdeyokuz",
+        "obilet blog",
+        "muthisyerler",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "36-ayran-asi",
+      "name": "Ayran Aşı",
+      "category": "corba",
+      "registered": false,
+      "registrationType": null,
+      "description": "Nohut, mercimek, pirinç ve yeşilliklerin küçük köftelerle birlikte soğuk yoğurtlu ayran suyuna katılmasıyla yapılan çorba.",
+      "sources": [
+        "CNN Türk",
+        "obilet blog"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "36-umac-helvasi",
+      "name": "Umaç Helvası",
+      "category": "tatli",
+      "registered": false,
+      "registrationType": null,
+      "description": "Unun az suyla ovulup umaç denen kırıntılara dönüştürülmesi, yağda pembeleşinceye dek kavrulup şerbetle buluşturulmasıyla yapılan kış tatlısı.",
+      "sources": [
+        "CNN Türk",
+        "bizevdeyokuz",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "venues": [
+    {
+      "id": "36-kars-kaz-evi",
+      "name": "Kars Kaz Evi",
+      "district": "Merkez",
+      "address": "Yusufpaşa Mahallesi, Atatürk Caddesi No:1 (bir kaynakta farklı adres; doğrulanmadı)",
+      "lat": null,
+      "lon": null,
+      "foods": [
+        "36-kars-kaz-eti",
+        "36-evelik-asi",
+        "36-hangel"
+      ],
+      "why": "2008'de açılan, taş fırında pişen kaz eti ve kaz suyuyla bulgur pilavıyla anılan lokanta; 2025-2026 rehberlerinde Kars kazı için ilk öneriler arasında ve kışın rezervasyon tavsiye ediliyor. Evelik aşı ve hangel de sunuyor.",
+      "sources": [
+        "muthisyerler",
+        "yolcu360",
+        "Sigorta Haber",
+        "Kars Hakimiyet",
+        "bizevdeyokuz",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "36-hanimeli-kars-mutfagi",
+      "name": "Hanımeli Kars Mutfağı",
+      "district": "Merkez",
+      "address": "Ortakapı Mahallesi, Faik Bey Caddesi No:16 (eski Emniyet Müdürlüğü karşısı)",
+      "lat": 40.60219,
+      "lon": 43.09349,
+      "foods": [
+        "36-kars-kaz-eti",
+        "36-piti",
+        "36-hangel",
+        "36-kars-eriste-pilavi",
+        "36-evelik-asi"
+      ],
+      "why": "Kars ev yemeklerini sunan lokanta; kaz eti, piti, hangel ve yeşil mercimekli erişte pilavı için öneriliyor. 2026 tarihli iki rehberde kaz ve piti için anılıyor; bazı akşamlar âşık atışması yapıldığı yazılıyor.",
+      "sources": [
+        "muthisyerler",
+        "yolcu360",
+        "obilet blog",
+        "Gazete Kars",
+        "OpenStreetMap",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ]
+}

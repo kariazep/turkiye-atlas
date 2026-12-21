@@ -1,0 +1,193 @@
+// Defterin dosyada güvenli saklanması. Dosya sistemi bir bağdaştırıcı (FileAdapter) arkasındadır;
+// telefonda Capacitor Filesystem, tarayıcıda ve testlerde bellek kullanılır.
+//
+// Kaydetme sırası (her adımda en az bir okunabilir, geçerli dosya kalır):
+//   1. Yeni içerik defter.yeni.json'a yazılır ve geri okunup doğrulanır.
+//   2. defter.json varsa: eski defter.onceki.json silinir, defter.json → defter.onceki.json.
+//   3. defter.yeni.json → defter.json.
+// Hedef dosya her taşımadan önce boşaltıldığı için eklentinin "hedef varsa" davranışına güvenilmez.
+//
+// Açılış sırası: defter.json; yoksa ya da bozuksa defter.yeni.json (geçerliyse defter.json yapılır);
+// sonra defter.onceki.json; hiçbiri yoksa boş defter.
+// defter.json var ama bozuksa asla üzerine yazılmaz ya da silinmez: defter.bozuk-<zaman>.json adıyla kenara alınır.
+//
+// Yedekten geri yüklemeden önce (keepCopy) o anki defter aynı klasöre onceki-kayit-<zaman>.json adıyla ayrıca
+// yazılır ve geri okunup doğrulanır; bu kopya hiçbir zaman silinmez ya da üzerine yazılmaz.
+import { EMPTY_JOURNAL, parseJournal, serializeJournal, type Journal } from './model';
+
+export const CURRENT_FILE = 'defter.json';
+export const NEW_FILE = 'defter.yeni.json';
+export const PREVIOUS_FILE = 'defter.onceki.json';
+
+export interface FileAdapter {
+  // Dosya yoksa hata fırlatır.
+  readText(name: string): Promise<string>;
+  // Dosyayı baştan yazar (varsa üzerine).
+  writeText(name: string, text: string): Promise<void>;
+  // Hedef dosyanın olmadığı durumda çağrılır.
+  rename(from: string, to: string): Promise<void>;
+  remove(name: string): Promise<void>;
+  // Dosya yoksa false; başka bir okuma hatasında hata fırlatır (yok sanıp üzerine yazmamak için).
+  exists(name: string): Promise<boolean>;
+}
+
+// from-new / from-previous: defter.json yoktu ya da bozuktu, yedek kopya yüklendi.
+// corrupt-set-aside: defter.json bozuktu, kenara alındı, sağlam kopya bulunamadı; defter boş başladı.
+export type Recovery = 'from-new' | 'from-previous' | 'corrupt-set-aside';
+
+export interface LoadResult {
+  journal: Journal;
+  recovered?: Recovery;
+  // Bozuk defter.json'un kenara alındığı ad.
+  setAsideAs?: string;
+}
+
+export interface JournalStorage {
+  load(): Promise<LoadResult>;
+  save(journal: Journal): Promise<void>;
+  // Defterin ayrı, tarihli bir kopyasını yazar ve adını döndürür; yazılamaz ya da doğrulanamazsa hata fırlatır.
+  keepCopy(journal: Journal): Promise<string>;
+}
+
+type ReadOutcome = { state: 'missing' } | { state: 'invalid' } | { state: 'valid'; journal: Journal };
+
+async function tryRead(adapter: FileAdapter, name: string): Promise<ReadOutcome> {
+  if (!(await adapter.exists(name))) {
+    return { state: 'missing' };
+  }
+  try {
+    return { state: 'valid', journal: parseJournal(await adapter.readText(name)) };
+  } catch {
+    return { state: 'invalid' };
+  }
+}
+
+export function corruptFileName(time: number, attempt: number): string {
+  return attempt === 0 ? `defter.bozuk-${time}.json` : `defter.bozuk-${time}-${attempt + 1}.json`;
+}
+
+export function keptCopyFileName(time: number, attempt: number): string {
+  return attempt === 0 ? `onceki-kayit-${time}.json` : `onceki-kayit-${time}-${attempt + 1}.json`;
+}
+
+export function createJournalStorage(adapter: FileAdapter, now: () => Date = () => new Date()): JournalStorage {
+  // Bozuk dosyayı mevcut hiçbir dosyanın üzerine gelmeyecek bir ada taşır.
+  async function setAsideCorrupt(): Promise<string> {
+    const time = now().getTime();
+    for (let attempt = 0; attempt < 100; attempt += 1) {
+      const name = corruptFileName(time, attempt);
+      if (!(await adapter.exists(name))) {
+        await adapter.rename(CURRENT_FILE, name);
+        return name;
+      }
+    }
+    throw new Error('Bozuk defter dosyası için boş ad bulunamadı');
+  }
+
+  return {
+    async load() {
+      const current = await tryRead(adapter, CURRENT_FILE);
+      if (current.state === 'valid') {
+        return { journal: current.journal };
+      }
+      // Kenara alma başarısız olursa hata yukarı çıkar; çağıran kaydetmeyi kapatır ki bozuk dosyanın üzerine yazılmasın.
+      const setAsideAs = current.state === 'invalid' ? await setAsideCorrupt() : undefined;
+      const extra = setAsideAs === undefined ? {} : { setAsideAs };
+      const fromNew = await tryRead(adapter, NEW_FILE);
+      if (fromNew.state === 'valid') {
+        // Yarım kalan kaydın son adımı tamamlanır: defter.json yok (ya da kenara alındı), yeni kopya asıl olur.
+        // Böylece sonraki kayıt, tek sağlam kopyanın üzerine yazmak yerine olağan sırayla ilerler.
+        try {
+          await adapter.rename(NEW_FILE, CURRENT_FILE);
+        } catch {
+          // Taşınamazsa yeni kopya yerinde kalır; açılış yine ondan yapılır.
+        }
+        return { journal: fromNew.journal, recovered: 'from-new', ...extra };
+      }
+      const previous = await tryRead(adapter, PREVIOUS_FILE);
+      if (previous.state === 'valid') {
+        return { journal: previous.journal, recovered: 'from-previous', ...extra };
+      }
+      if (setAsideAs !== undefined) {
+        return { journal: EMPTY_JOURNAL, recovered: 'corrupt-set-aside', setAsideAs };
+      }
+      return { journal: EMPTY_JOURNAL };
+    },
+
+    async save(journal) {
+      const text = serializeJournal(journal);
+      await adapter.writeText(NEW_FILE, text);
+      // Yazılan dosya geri okunup doğrulanmadan eski kopyalara dokunulmaz.
+      const written = await adapter.readText(NEW_FILE);
+      if (written !== text) {
+        throw new Error('Yazılan defter dosyası doğrulanamadı');
+      }
+      parseJournal(written);
+      if (await adapter.exists(CURRENT_FILE)) {
+        if (await adapter.exists(PREVIOUS_FILE)) {
+          await adapter.remove(PREVIOUS_FILE);
+        }
+        await adapter.rename(CURRENT_FILE, PREVIOUS_FILE);
+      }
+      await adapter.rename(NEW_FILE, CURRENT_FILE);
+    },
+
+    async keepCopy(journal) {
+      const text = serializeJournal(journal);
+      const time = now().getTime();
+      for (let attempt = 0; attempt < 100; attempt += 1) {
+        const name = keptCopyFileName(time, attempt);
+        if (await adapter.exists(name)) {
+          continue;
+        }
+        await adapter.writeText(name, text);
+        // Kopya geri okunup doğrulanmadan geri yüklemeye geçilmez.
+        const written = await adapter.readText(name);
+        if (written !== text) {
+          throw new Error('Önceki kayıt kopyası doğrulanamadı');
+        }
+        parseJournal(written);
+        return name;
+      }
+      throw new Error('Önceki kayıt kopyası için boş ad bulunamadı');
+    },
+  };
+}
+
+// Bellekte çalışan bağdaştırıcı: tarayıcıda (geliştirme) ve testlerde. Hiçbir şey kalıcı değildir;
+// tarayıcı depolamasına (localStorage, IndexedDB vb.) dokunulmaz.
+export function createMemoryAdapter(initial: Readonly<Record<string, string>> = {}): FileAdapter & {
+  files: Map<string, string>;
+} {
+  const files = new Map<string, string>(Object.entries(initial));
+  const missing = (name: string) => new Error(`Dosya yok: ${name}`);
+  return {
+    files,
+    async readText(name) {
+      const text = files.get(name);
+      if (text === undefined) {
+        throw missing(name);
+      }
+      return text;
+    },
+    async writeText(name, text) {
+      files.set(name, text);
+    },
+    async rename(from, to) {
+      const text = files.get(from);
+      if (text === undefined) {
+        throw missing(from);
+      }
+      files.set(to, text);
+      files.delete(from);
+    },
+    async remove(name) {
+      if (!files.delete(name)) {
+        throw missing(name);
+      }
+    },
+    async exists(name) {
+      return files.has(name);
+    },
+  };
+}

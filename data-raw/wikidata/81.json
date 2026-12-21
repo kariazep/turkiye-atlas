@@ -1,0 +1,4024 @@
+{
+  "attribution": "Wikidata, CC0 1.0",
+  "fetchedOn": "2026-12-14",
+  "iso": "TR-81",
+  "count": 400,
+  "items": [
+    {
+      "qid": "Q20471920",
+      "label": "18 Temmuz Stadyumu",
+      "lat": 40.843,
+      "lon": 31.1532,
+      "instanceOf": [
+        "futbol sahası",
+        "futbol stadyumu",
+        "stadyum"
+      ]
+    },
+    {
+      "qid": "Q115365900",
+      "label": "2022 Düzce depremi",
+      "description": "Doğal Afet (Deprem)",
+      "lat": 40.847,
+      "lon": 30.967,
+      "instanceOf": [
+        "afet",
+        "deprem",
+        "doğal afet"
+      ]
+    },
+    {
+      "qid": "Q136934261",
+      "label": "Açma",
+      "description": "mahalle (administrative quarter) in Gölyaka, Düzce, northwestern Turkey",
+      "lat": 40.766,
+      "lon": 30.992,
+      "instanceOf": [
+        "mahalle"
+      ]
+    },
+    {
+      "qid": "Q6894247",
+      "label": "Açma",
+      "description": "village in Gölyaka, Düzce, northwestern Turkey",
+      "lat": 40.7586,
+      "lon": 31.0014,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6958753",
+      "label": "Adaköy",
+      "description": "Gümüşova, Düzce, Türkiye'de köy",
+      "lat": 40.861,
+      "lon": 30.9897,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6064047",
+      "label": "Ağaköy",
+      "description": "suburb in Düzce, Turkey",
+      "lat": 40.8285429,
+      "lon": 31.1332593,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q6952432",
+      "label": "Akbıyıklar",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.869722222,
+      "lon": 31.25,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q610268",
+      "label": "Akçakoca",
+      "description": "Düzce iline bağlı ilçe",
+      "lat": 41.088965,
+      "lon": 31.1249743,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q117354824",
+      "label": "Akçakoca (ilçe)",
+      "description": "district of Düzce, northwestern Turkey",
+      "lat": 41.033333333,
+      "lon": 31.116666666,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q21523967",
+      "label": "Akçakoca Kalesi",
+      "description": "Akçakoca'da kale",
+      "lat": 41.0861,
+      "lon": 31.0928,
+      "instanceOf": [
+        "kale",
+        "tarihi mekân"
+      ]
+    },
+    {
+      "qid": "Q6057904",
+      "label": "Akçakoca Merkez Camii",
+      "lat": 41.089325,
+      "lon": 31.124388,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q21523968",
+      "label": "Akçakoca Saat Kulesi",
+      "description": "Akçakoca'da saat kulesi",
+      "lat": 41.089361111,
+      "lon": 31.124333333,
+      "instanceOf": [
+        "saat kulesi"
+      ]
+    },
+    {
+      "qid": "Q6936679",
+      "label": "Akçaören",
+      "description": "Yığılca, Düzce, Türkiye'de köy",
+      "lat": 40.9396,
+      "lon": 31.2925,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6075815",
+      "label": "Akınlar",
+      "description": "suburb in Düzce, Turkey",
+      "lat": 40.8577579,
+      "lon": 31.1377469,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q6950333",
+      "label": "Akkaya",
+      "description": "Akçakoca, Düzce, Türkiye'de köy",
+      "lat": 41.0964,
+      "lon": 31.2591,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6075978",
+      "label": "Akpınar",
+      "description": "Düzce'nin merkez ilçesinin mahallesi",
+      "lat": 40.8264952,
+      "lon": 31.1981201,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q6947836",
+      "label": "Akpınar",
+      "description": "Cumayeri, Düzce, Türkiye'de köy",
+      "lat": 40.9294,
+      "lon": 30.965,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6946323",
+      "label": "Aksaklar",
+      "description": "Yığılca, Düzce, Türkiye'de köy",
+      "lat": 40.9859,
+      "lon": 31.4756,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6945428",
+      "label": "Aksu",
+      "description": "Gölyaka, Düzce, Türkiye'de köy",
+      "lat": 40.758888888,
+      "lon": 30.96,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10731398",
+      "label": "Aktarla",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.7446,
+      "lon": 31.1504,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6944572",
+      "label": "Aktaş",
+      "description": "Akçakoca, Düzce, Türkiye'de köy",
+      "lat": 41.0327,
+      "lon": 31.0645,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6942517",
+      "label": "Akyazı",
+      "description": "mahalle (administrative quarter) in central district, Düzce, northwestern Turkey",
+      "lat": 40.8999,
+      "lon": 31.2061,
+      "instanceOf": [
+        "mahalle"
+      ]
+    },
+    {
+      "qid": "Q6933442",
+      "label": "Alacamescit",
+      "description": "Çilimli, Düzce, Türkiye'de köy",
+      "lat": 40.862222222,
+      "lon": 31.085833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131391634",
+      "label": "Ali Baba Türbesi",
+      "description": "Kaynaşlı'da türbe",
+      "lat": 40.7670937,
+      "lon": 31.3289318,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q131390777",
+      "label": "Ali Dede Türbesi",
+      "description": "Akçakoca'da türbe",
+      "lat": 41.056017,
+      "lon": 31.110991,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q131390784",
+      "label": "Ali Hamza Türbesi",
+      "description": "Düzce merkezde türbe",
+      "lat": 40.903333,
+      "lon": 31.150621,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q6920734",
+      "label": "Altınpınar",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.816666666,
+      "lon": 31.222222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10732253",
+      "label": "Altunçay",
+      "description": "Akçakoca, Düzce, Türkiye'de köy",
+      "lat": 41.0145,
+      "lon": 31.2497,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6922088",
+      "label": "Altunköy",
+      "description": "Kaynaşlı, Düzce, Türkiye'de köy",
+      "lat": 40.71,
+      "lon": 31.311666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10734684",
+      "label": "Arabacı",
+      "description": "Akçakoca, Düzce, Türkiye'de köy",
+      "lat": 41.0447,
+      "lon": 31.087,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6090411",
+      "label": "Arabacı",
+      "description": "mahalle (administrative quarter) in Çilimli, Düzce, northwestern Turkey",
+      "lat": 40.860142101,
+      "lon": 31.043693175,
+      "instanceOf": [
+        "mahalle"
+      ]
+    },
+    {
+      "qid": "Q6083062",
+      "label": "Arapçiftliği",
+      "description": "Düzce'nin merkez ilçesinin mahallesi",
+      "lat": 40.870194,
+      "lon": 31.1484366,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q10734985",
+      "label": "Ardıçdibi",
+      "description": "Gümüşova, Düzce, Türkiye'de köy",
+      "lat": 40.8073,
+      "lon": 30.938,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10735535",
+      "label": "Asar",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.872,
+      "lon": 31.2715,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6908605",
+      "label": "Asar",
+      "description": "Yığılca, Düzce, Türkiye'de köy",
+      "lat": 40.9582,
+      "lon": 31.332,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q134728650",
+      "label": "Atlı Kapı",
+      "description": "Düzce merkezde anıtsal kapı, yazıt",
+      "lat": 40.9050026,
+      "lon": 31.1484375,
+      "instanceOf": [
+        "anıtsal kapı",
+        "yazıt"
+      ]
+    },
+    {
+      "qid": "Q6071206",
+      "label": "Avlayan",
+      "description": "Cumayeri, Düzce, Türkiye'de köy",
+      "lat": 40.886944444,
+      "lon": 30.977777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6902893",
+      "label": "Aybaşı",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.925555555,
+      "lon": 31.113055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6900214",
+      "label": "Aydınpınar",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.7589,
+      "lon": 31.1077,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q127634747",
+      "label": "Aydınpınar Camii",
+      "description": "Merkez, Düzce'de cami",
+      "lat": 40.7597961,
+      "lon": 31.10882,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q6899779",
+      "label": "Aydınyayla",
+      "description": "Yığılca, Düzce, Türkiye'de köy",
+      "lat": 40.9959,
+      "lon": 31.5471,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10736543",
+      "label": "Aynalı",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.9093,
+      "lon": 31.1224,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6104551",
+      "label": "Bahçe",
+      "description": "village in central district, Düzce, northwestern Turkey",
+      "lat": 40.8252,
+      "lon": 31.0813,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6870617",
+      "label": "Bakacak",
+      "description": "Gölyaka, Düzce, Türkiye'de köy",
+      "lat": 40.737002777,
+      "lon": 30.984866666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6867604",
+      "label": "Balatlı",
+      "description": "Akçakoca, Düzce, Türkiye'de köy",
+      "lat": 41.0346,
+      "lon": 31.1596,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q120405940",
+      "label": "Ballar",
+      "description": "mahalle (administrative quarter) in Boğaziçi, Düzce central district, northwestern Turkey",
+      "lat": 40.95363,
+      "lon": 31.15214,
+      "instanceOf": [
+        "mahalle"
+      ]
+    },
+    {
+      "qid": "Q6865894",
+      "label": "Ballıca",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.7808,
+      "lon": 31.1036,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6075842",
+      "label": "Bataklıçiftlik",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.8075,
+      "lon": 31.113333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q135035136",
+      "label": "Batı Sur Duvarları, Konuralp",
+      "description": "Düzce merkezde tarihi yapı",
+      "lat": 40.9054756,
+      "lon": 31.1435146,
+      "instanceOf": [
+        "sur",
+        "tarihî bina"
+      ]
+    },
+    {
+      "qid": "Q127634840",
+      "label": "Beçi Yörükler Köyü Orhan Gazi Camii",
+      "description": "Merkez, Düzce'de cami",
+      "lat": 40.8957062,
+      "lon": 31.1973305,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q6852440",
+      "label": "Bekirler",
+      "description": "Yığılca, Düzce, Türkiye'de köy",
+      "lat": 40.9551,
+      "lon": 31.5214,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6852373",
+      "label": "Bekiroğlu",
+      "description": "Gölyaka, Düzce, Türkiye'de köy",
+      "lat": 40.7612,
+      "lon": 30.9148,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6846594",
+      "label": "Beyhanlı",
+      "description": "Düzce, Türkiye'de bir köy",
+      "lat": 41.0935,
+      "lon": 31.2388,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4819780",
+      "label": "Beyköy",
+      "description": "Düzce'de bir belde",
+      "lat": 40.7779786,
+      "lon": 31.1734746,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q6844373",
+      "label": "Beyören",
+      "description": "Akçakoca, Düzce, Türkiye'de köy",
+      "lat": 41.0431,
+      "lon": 31.1587,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6818904",
+      "label": "Bıçkıbaşı",
+      "description": "Çilimli, Düzce, Türkiye'de köy",
+      "lat": 40.928888888,
+      "lon": 31.073333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6818823",
+      "label": "Bıçkıyanı",
+      "description": "Kaynaşlı, Düzce, Türkiye'de köy",
+      "lat": 40.7154,
+      "lon": 31.3598,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10741062",
+      "label": "Boğaziçi",
+      "description": "Düzce'de bir belde",
+      "lat": 40.9457129,
+      "lon": 31.1660661,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q4027028",
+      "label": "Bolu Dağı Tüneli",
+      "description": "road tunnel in Turkey",
+      "lat": 40.748,
+      "lon": 31.4582,
+      "instanceOf": [
+        "yol tüneli"
+      ]
+    },
+    {
+      "qid": "Q6736688",
+      "label": "Bostanlık",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.832222222,
+      "lon": 31.060833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6073660",
+      "label": "Büyükaçma",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.79,
+      "lon": 31.192222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6821312",
+      "label": "Büyükmelen",
+      "description": "Cumayeri, Düzce, Türkiye'de köy",
+      "lat": 40.961111111,
+      "lon": 30.937222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131391593",
+      "label": "Cabbar Nalbant Türbesi",
+      "description": "Düzce merkezde türbe",
+      "lat": 40.863533,
+      "lon": 31.2255058,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q2349440",
+      "label": "Cumayeri",
+      "description": "Düzce ilinin ilçesi",
+      "lat": 40.873611111,
+      "lon": 30.950833333,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q117354752",
+      "label": "Cumayeri ilçesi",
+      "description": "district of Düzce, northwestern Turkey",
+      "lat": 40.866666666,
+      "lon": 30.95,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q6086852",
+      "label": "Çakırhacıibrahim",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.765,
+      "lon": 31.133611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6072028",
+      "label": "Çakırlar",
+      "description": "Düzce'nin merkez ilçesinin mahallesi",
+      "lat": 40.8859024,
+      "lon": 31.2000929,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q6496132",
+      "label": "Çakırsayvan",
+      "description": "Kaynaşlı, Düzce, Türkiye'de köy",
+      "lat": 40.718611111,
+      "lon": 31.274722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6631554",
+      "label": "Çalıcuma",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.796388888,
+      "lon": 31.171944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6493826",
+      "label": "Çalılık",
+      "description": "Çilimli, Düzce, Türkiye'de köy",
+      "lat": 40.888055555,
+      "lon": 31.096944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6057503",
+      "label": "Çamköy",
+      "description": "Düzce'nin merkez ilçesinin mahallesi",
+      "lat": 40.8805626,
+      "lon": 31.1695527,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q6492025",
+      "label": "Çamlı",
+      "description": "Yığılca, Düzce, Türkiye'de köy",
+      "lat": 40.9775,
+      "lon": 31.300555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6491871",
+      "label": "Çamlıbel",
+      "description": "Gölyaka, Düzce, Türkiye'de köy",
+      "lat": 40.7352506,
+      "lon": 31.0220861,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6491511",
+      "label": "Çamlıca",
+      "description": "Kaynaşlı, Düzce, Türkiye'de köy",
+      "lat": 40.725277777,
+      "lon": 31.341388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6490456",
+      "label": "Çamlıpınar",
+      "description": "Cumayeri, Düzce, Türkiye'de köy",
+      "lat": 40.898745844,
+      "lon": 30.920856177,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6490396",
+      "label": "Çamlısu",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.937222222,
+      "lon": 31.251388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6490039",
+      "label": "Çamoluk",
+      "description": "Kaynaşlı, Düzce, Türkiye'de köy",
+      "lat": 40.745277777,
+      "lon": 31.288888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6485819",
+      "label": "Çatalçam",
+      "description": "Kaynaşlı, Düzce, Türkiye'de köy",
+      "lat": 40.706666666,
+      "lon": 31.283333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6088250",
+      "label": "Çavuşlar",
+      "description": "Düzce'nin merkez ilçesinin mahallesi",
+      "lat": 40.8721774,
+      "lon": 31.1747964,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q6483892",
+      "label": "Çayağzı",
+      "description": "Akçakoca, Düzce, Türkiye'de köy",
+      "lat": 41.084444444,
+      "lon": 31.230277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q127635136",
+      "label": "Çayağzı Köyü Orhan Gazi Camii",
+      "description": "Akçakoca, Düzce'de cami",
+      "lat": 41.0861702,
+      "lon": 31.2287579,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q6483426",
+      "label": "Çaybükü",
+      "description": "Gümüşova, Düzce, Türkiye'de köy",
+      "lat": 40.8600739,
+      "lon": 30.9793646,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q120405970",
+      "label": "Çayırtarla",
+      "description": "settlement in Düzce, Turkey",
+      "lat": 40.96196,
+      "lon": 31.15727,
+      "instanceOf": [
+        "mahalle"
+      ]
+    },
+    {
+      "qid": "Q6073002",
+      "label": "Çayköy",
+      "description": "Gölyaka, Düzce, Türkiye'de köy",
+      "lat": 40.755,
+      "lon": 30.94,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6479144",
+      "label": "Çelikdere",
+      "description": "Cumayeri, Düzce, Türkiye'de köy",
+      "lat": 40.924166666,
+      "lon": 30.8925,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6466212",
+      "label": "Çınardüzü",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.754166666,
+      "lon": 31.174444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6466026",
+      "label": "Çınarlı",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.768333333,
+      "lon": 31.112777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6472384",
+      "label": "Çiçekpınar",
+      "description": "Akçakoca, Düzce, Türkiye'de köy",
+      "lat": 41.042777777,
+      "lon": 31.186388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q127635192",
+      "label": "Çiftepınarlar Camii",
+      "description": "Merkez, Düzce'de cami",
+      "lat": 40.905980898,
+      "lon": 31.149837495,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q6084781",
+      "label": "Çiftlik",
+      "description": "village in Yığılca, Düzce, northwestern Turkey",
+      "lat": 40.986388888,
+      "lon": 31.542222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6100156",
+      "label": "Çiftlikköy",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.901944444,
+      "lon": 31.221944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q2900960",
+      "label": "Çilimli",
+      "description": "Düzce'nin ilçesi",
+      "lat": 40.893055555,
+      "lon": 31.046666666,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q117374142",
+      "label": "Çilimli (ilçe)",
+      "description": "district of Düzce, northwestern Turkey",
+      "lat": 40.9,
+      "lon": 31.05,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q6468063",
+      "label": "Çukurören",
+      "description": "Yığılca, Düzce, Türkiye'de köy",
+      "lat": 40.959722222,
+      "lon": 31.542222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6810531",
+      "label": "Dadalı",
+      "description": "Akçakoca, Düzce, Türkiye'de köy",
+      "lat": 41.060833333,
+      "lon": 31.189166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6804211",
+      "label": "Dağdibi",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.773611111,
+      "lon": 31.211944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6082516",
+      "label": "Darıcı",
+      "description": "suburb in Düzce, Turkey",
+      "lat": 40.823055555,
+      "lon": 31.155277777,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q6093839",
+      "label": "Darıyeri Bakacak",
+      "description": "Kaynaşlı, Düzce, Türkiye'de köy",
+      "lat": 40.750277777,
+      "lon": 31.385277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6090065",
+      "label": "Darıyeri Hasanbey",
+      "description": "Kaynaşlı, Düzce, Türkiye'de köy",
+      "lat": 40.775833333,
+      "lon": 31.3425,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6080509",
+      "label": "Darıyeri Mengencik",
+      "description": "Kaynaşlı, Düzce, Türkiye'de köy",
+      "lat": 40.781666666,
+      "lon": 31.239444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6087433",
+      "label": "Darıyeri Yörükler",
+      "description": "Kaynaşlı, Düzce, Türkiye'de köy",
+      "lat": 40.793888888,
+      "lon": 31.294444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6806333",
+      "label": "Davutağa",
+      "description": "Akçakoca, Düzce, Türkiye'de köy",
+      "lat": 40.964722222,
+      "lon": 30.974444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6801573",
+      "label": "Dededüzü",
+      "description": "Gümüşova, Düzce, Türkiye'de köy",
+      "lat": 40.886944444,
+      "lon": 30.856666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6074443",
+      "label": "Dedeler",
+      "description": "Düzce'nin merkez ilçesinin mahallesi",
+      "lat": 40.8382807,
+      "lon": 31.1983825,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q6786149",
+      "label": "Değirmenbaşı",
+      "description": "neighbourhood in Düzce, Turkey",
+      "lat": 40.7750849,
+      "lon": 31.1806878,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q6784779",
+      "label": "Değirmentepe",
+      "description": "Gölyaka, Düzce, Türkiye'de köy",
+      "lat": 40.751388888,
+      "lon": 30.904722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6793576",
+      "label": "Derdin",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.708888888,
+      "lon": 31.228055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6792285",
+      "label": "Deredibi",
+      "description": "Akçakoca, Düzce, Türkiye'de köy",
+      "lat": 41.021388888,
+      "lon": 31.188888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6791040",
+      "label": "Dereköy",
+      "description": "Gümüşova, Düzce, Türkiye'de köy",
+      "lat": 40.805614397,
+      "lon": 30.921391617,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6791649",
+      "label": "Dereköy",
+      "description": "Akçakoca, Düzce, Türkiye'de köy",
+      "lat": 41.011944444,
+      "lon": 31.225555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6066875",
+      "label": "Derelitütüncü",
+      "description": "suburb in Düzce, Turkey",
+      "lat": 40.834444444,
+      "lon": 31.180833333,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q6786800",
+      "label": "Develi Besni",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.776944444,
+      "lon": 31.140555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6783868",
+      "label": "Dibektaş",
+      "description": "Yığılca, Düzce, Türkiye'de köy",
+      "lat": 40.987777777,
+      "lon": 31.338611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6782905",
+      "label": "Dikmeli",
+      "description": "Çilimli, Düzce, Türkiye'de köy",
+      "lat": 40.857876695,
+      "lon": 31.081706805,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6782333",
+      "label": "Dilaver",
+      "description": "Akçakoca, Düzce, Türkiye'de köy",
+      "lat": 40.972777777,
+      "lon": 30.976388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6781461",
+      "label": "Dipsizgöl",
+      "description": "Kaynaşlı, Düzce, Türkiye'de köy",
+      "lat": 40.733888888,
+      "lon": 31.366111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6776440",
+      "label": "Doğancılar",
+      "description": "Akçakoca, Düzce, Türkiye'de köy",
+      "lat": 41.068333333,
+      "lon": 31.151388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6775028",
+      "label": "Doğanlar",
+      "description": "Yığılca, Düzce, Türkiye'de köy",
+      "lat": 40.9649182,
+      "lon": 31.4777447,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4662813",
+      "label": "Doğanlı",
+      "description": "Mazgirt, Tunceli, Türkiye'de köy",
+      "lat": 38.998333333,
+      "lon": 39.704166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6774945",
+      "label": "Doğanlı",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.800833333,
+      "lon": 31.236666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10756427",
+      "label": "Dokuzdeğirmen",
+      "description": "Cumayeri, Düzce, Türkiye'de köy",
+      "lat": 40.910555789,
+      "lon": 30.951049084,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q120405980",
+      "label": "Dokuzpınar",
+      "description": "settlement in Düzce, Turkey",
+      "lat": 40.953055555,
+      "lon": 31.168888888,
+      "instanceOf": [
+        "mahalle"
+      ]
+    },
+    {
+      "qid": "Q6768164",
+      "label": "Döngelli",
+      "description": "mahalle (administrative quarter) in Çilimli, Düzce, northwestern Turkey",
+      "lat": 40.852579704,
+      "lon": 31.028789037,
+      "instanceOf": [
+        "mahalle"
+      ]
+    },
+    {
+      "qid": "Q6768247",
+      "label": "Döngelli",
+      "description": "Akçakoca, Düzce, Türkiye'de köy",
+      "lat": 41.076111111,
+      "lon": 31.1775,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6771396",
+      "label": "Duraklar",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.788888888,
+      "lon": 31.121666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6769851",
+      "label": "Dutlar",
+      "description": "Yığılca, Düzce, Türkiye'de köy",
+      "lat": 40.944722222,
+      "lon": 31.340555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6766425",
+      "label": "Düverdüzü",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.9375,
+      "lon": 31.090277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6096062",
+      "label": "Düz",
+      "description": "village in central district, Düzce, northwestern Turkey",
+      "lat": 40.925169444,
+      "lon": 31.155091666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q206885",
+      "label": "Düzce",
+      "description": "Düzce ilinin merkezi olan şehir",
+      "lat": 40.841666666,
+      "lon": 31.158333333,
+      "instanceOf": [
+        "belediye",
+        "büyük şehir (100+)",
+        "şehir"
+      ]
+    },
+    {
+      "qid": "Q432391",
+      "label": "Düzce",
+      "description": "Türkiye'nin Doğu Marmara Bölgesi'nde bir il",
+      "lat": 40.946944444,
+      "lon": 31.238055555,
+      "instanceOf": [
+        "il"
+      ]
+    },
+    {
+      "qid": "Q2313103",
+      "label": "Düzce (ilçe)",
+      "description": "district of Düzce, northwestern Turkey",
+      "lat": 40.833333333,
+      "lon": 31.166666666,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q6093146",
+      "label": "Düzce ili genel seçim sonuçları",
+      "description": "electoral district for the Grand National Assembly of Turkey",
+      "lat": 37.8333,
+      "lon": 34.75,
+      "instanceOf": [
+        "seçim bölgesi (Türkiye)"
+      ]
+    },
+    {
+      "qid": "Q108564922",
+      "label": "Düzce Konuralp Müze Müdürlüğü",
+      "description": "Türkiye'de kamu kurumu",
+      "lat": 40.90384,
+      "lon": 31.15371,
+      "instanceOf": [
+        "kamu kurumu"
+      ]
+    },
+    {
+      "qid": "Q127787090",
+      "label": "Düzce Merkez Büyük Camii",
+      "description": "Merkez, Düzce'de cami",
+      "lat": 40.8387451,
+      "lon": 31.1591587,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q21525044",
+      "label": "Düzce Saat Kulesi",
+      "description": "Düzce merkezde saat kulesi",
+      "lat": 40.841944444,
+      "lon": 31.151666666,
+      "instanceOf": [
+        "saat kulesi"
+      ]
+    },
+    {
+      "qid": "Q6081316",
+      "label": "Düzce Üniversitesi",
+      "description": "Düzce'de kurulu devlet üniversitesi",
+      "lat": 40.9044,
+      "lon": 31.1809,
+      "instanceOf": [
+        "açık erişim yayımcısı",
+        "devlet üniversitesi"
+      ]
+    },
+    {
+      "qid": "Q6763640",
+      "label": "Edilli",
+      "description": "Akçakoca, Düzce, Türkiye'de köy",
+      "lat": 41.066666666,
+      "lon": 31.083333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131391615",
+      "label": "El Hac Hüseyin Yıldız Efendi Türbesi",
+      "description": "Düzce merkezde türbe",
+      "lat": 40.8274574,
+      "lon": 31.1754723,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q6760847",
+      "label": "Elmacık",
+      "description": "Gümüşova, Düzce, Türkiye'de köy",
+      "lat": 40.830103634,
+      "lon": 30.978911728,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6758631",
+      "label": "Eminaçma",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.951666666,
+      "lon": 31.236944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6755593",
+      "label": "Erdemli",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.936111111,
+      "lon": 31.125,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6747888",
+      "label": "Esençam",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.8975,
+      "lon": 31.263611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6749142",
+      "label": "Esenli",
+      "description": "Çilimli, Düzce, Türkiye'de köy",
+      "lat": 40.87459999,
+      "lon": 31.103418493,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6748799",
+      "label": "Esentepe",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.888888888,
+      "lon": 31.244444444,
+      "instanceOf": [
+        "insan yerleşimi",
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6748871",
+      "label": "Esentepe",
+      "description": "Cumayeri, Düzce, Türkiye'de köy",
+      "lat": 40.943281228,
+      "lon": 30.925709878,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131390778",
+      "label": "Eskici Ahmet Dede Türbesi",
+      "description": "Akçakoca'da türbe",
+      "lat": 41.068573,
+      "lon": 31.101421,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q6072000",
+      "label": "Eskimengencik",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.779444444,
+      "lon": 31.2275,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6744721",
+      "label": "Esmahanım",
+      "description": "Akçakoca, Düzce, Türkiye'de köy",
+      "lat": 40.995,
+      "lon": 30.985,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131391707",
+      "label": "Eş Şeyh Aliyyü-l Müslahiddin Hazretleri",
+      "description": "Çilimli'de türbe",
+      "lat": 40.8805389,
+      "lon": 30.9958649,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q6738511",
+      "label": "Fakıllı",
+      "description": "Akçakoca, Düzce, Türkiye'de köy",
+      "lat": 41.053055555,
+      "lon": 31.175833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139435794",
+      "label": "Fakıllı Mağarası",
+      "description": "Akçakoca'da mağara",
+      "lat": 41.0519791,
+      "lon": 31.1772995,
+      "instanceOf": [
+        "mağara"
+      ]
+    },
+    {
+      "qid": "Q6734838",
+      "label": "Fındıklı",
+      "description": "Kaynaşlı, Düzce, Türkiye'de köy",
+      "lat": 40.7763287,
+      "lon": 31.2559291,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6082900",
+      "label": "Fındıklıaksu",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.8475,
+      "lon": 31.338611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6732311",
+      "label": "Gaziler",
+      "description": "Yığılca, Düzce, Türkiye'de köy",
+      "lat": 40.985277777,
+      "lon": 31.553055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6730082",
+      "label": "Gelenöz",
+      "description": "Yığılca, Düzce, Türkiye'de köy",
+      "lat": 40.934166666,
+      "lon": 31.340555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6728443",
+      "label": "Geriş",
+      "description": "Yığılca, Düzce, Türkiye'de köy",
+      "lat": 40.919444444,
+      "lon": 31.329166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6720443",
+      "label": "Gökçe",
+      "description": "mahalle (administrative quarter) in central district, Düzce, northwestern Turkey",
+      "lat": 40.8146312,
+      "lon": 31.2027819,
+      "instanceOf": [
+        "mahalle"
+      ]
+    },
+    {
+      "qid": "Q6719744",
+      "label": "Gökçeağaç",
+      "description": "Yığılca, Düzce, Türkiye'de köy",
+      "lat": 40.928333333,
+      "lon": 31.422222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10763584",
+      "label": "Göktepe",
+      "description": "Akçakoca, Düzce, Türkiye'de köy",
+      "lat": 41.057222222,
+      "lon": 31.109444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6711991",
+      "label": "Gölormanı",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.755555555,
+      "lon": 31.0825,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q2901102",
+      "label": "Gölyaka",
+      "description": "Düzce'nin ilçesi",
+      "lat": 40.776944444,
+      "lon": 30.995833333,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q117421723",
+      "label": "Gölyaka (ilçe)",
+      "description": "district of Düzce, northwestern Turkey",
+      "lat": 40.75,
+      "lon": 30.983333333,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q6705566",
+      "label": "Güldere",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.936666666,
+      "lon": 31.188611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q2671034",
+      "label": "Gümüşova",
+      "description": "Düzce'de bir ilçe",
+      "lat": 40.8465766,
+      "lon": 30.9386008,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q117421718",
+      "label": "Gümüşova (ilçe)",
+      "description": "district of Düzce, northwestern Turkey",
+      "lat": 40.85,
+      "lon": 30.933333333,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q6699645",
+      "label": "Gümüşpınar",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.820833333,
+      "lon": 31.219166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6698236",
+      "label": "Günbaşı",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.8398033,
+      "lon": 31.2442877,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139418513",
+      "label": "Günbaşı Cuma Camii",
+      "description": "Düzce merkezde cami",
+      "lat": 40.845333018,
+      "lon": 31.237091954,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q6697852",
+      "label": "Gündolaması",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.837222222,
+      "lon": 31.218611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6695577",
+      "label": "Güney",
+      "description": "Yığılca, Düzce, Türkiye'de köy",
+      "lat": 40.956111111,
+      "lon": 31.42,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6687273",
+      "label": "Güven",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.773055555,
+      "lon": 31.201944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6684936",
+      "label": "Güzeldere",
+      "description": "Gölyaka, Düzce, Türkiye'de köy",
+      "lat": 40.7275,
+      "lon": 31.040833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q130683329",
+      "label": "Hacı Ahmet İskender Çeşmesi",
+      "description": "Akçakoca'da çeşme",
+      "lat": 41.0853386,
+      "lon": 31.1325283,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q6079900",
+      "label": "Hacıahmetler",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.801666666,
+      "lon": 31.151388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6063225",
+      "label": "Hacıaliler",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.824722222,
+      "lon": 31.21,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6679562",
+      "label": "Hacıazizler",
+      "description": "Kaynaşlı, Düzce, Türkiye'de köy",
+      "lat": 40.703055555,
+      "lon": 31.333611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6677824",
+      "label": "Hacıkadirler",
+      "description": "Gümüşova, Düzce, Türkiye'de köy",
+      "lat": 40.854287612,
+      "lon": 31.012392231,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6677407",
+      "label": "Hacılar",
+      "description": "Yığılca, Düzce, Türkiye'de köy",
+      "lat": 40.974166666,
+      "lon": 31.509166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6676303",
+      "label": "Hacısüleymanbey",
+      "description": "Gölyaka, Düzce, Türkiye'de köy",
+      "lat": 40.761944444,
+      "lon": 30.938888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6675956",
+      "label": "Hacıyakup",
+      "description": "Gölyaka, Düzce, Türkiye'de köy",
+      "lat": 40.760555555,
+      "lon": 31.013055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6675914",
+      "label": "Hacıyeri",
+      "description": "Yığılca, Düzce, Türkiye'de köy",
+      "lat": 40.935833333,
+      "lon": 31.4625,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6674561",
+      "label": "Halilbey",
+      "description": "Gümüşova, Düzce, Türkiye'de köy",
+      "lat": 40.835770565,
+      "lon": 30.88882975,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6673236",
+      "label": "Hamamüstü",
+      "description": "Gölyaka, Düzce, Türkiye'de köy",
+      "lat": 40.747777777,
+      "lon": 31.041111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6673210",
+      "label": "Hamascık",
+      "description": "Cumayeri, Düzce, Türkiye'de köy",
+      "lat": 40.933333333,
+      "lon": 30.95,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6670104",
+      "label": "Harmankaya",
+      "description": "Cumayeri, Düzce, Türkiye'de köy",
+      "lat": 40.951728074,
+      "lon": 30.931305851,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131391635",
+      "label": "Hasan Dede Türbesi",
+      "description": "Çilimli'de türbe",
+      "lat": 40.8754387,
+      "lon": 30.998354,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q10765952",
+      "label": "Hasançavuş",
+      "description": "Akçakoca, Düzce, Türkiye'de köy",
+      "lat": 41.055,
+      "lon": 31.007222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6668635",
+      "label": "Hasanlar",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.915833333,
+      "lon": 31.268055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1089396",
+      "label": "Hasanlar Barajı ve Hidroelektrik Santrali",
+      "description": "Düzce'de baraj",
+      "lat": 40.91025,
+      "lon": 31.27673,
+      "instanceOf": [
+        "baraj",
+        "hidroelektrik santral"
+      ]
+    },
+    {
+      "qid": "Q6071656",
+      "label": "Hatipliketenciler",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.920555555,
+      "lon": 31.175833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6665385",
+      "label": "Hebeler",
+      "description": "Yığılca, Düzce, Türkiye'de köy",
+      "lat": 40.97,
+      "lon": 31.458888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6664895",
+      "label": "Hemşin",
+      "description": "Akçakoca, Düzce, Türkiye'de köy",
+      "lat": 41.0267399,
+      "lon": 31.0235311,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q127786765",
+      "label": "Hemşin Köyü Cuma Camii",
+      "description": "Akçakoca, Düzce'de cami",
+      "lat": 41.0255165,
+      "lon": 31.0238075,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q6659352",
+      "label": "Hızardere",
+      "description": "Çilimli, Düzce, Türkiye'de köy",
+      "lat": 40.923459697,
+      "lon": 31.060487434,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131390781",
+      "label": "Himmet Dede Türbesi",
+      "description": "Cumayeri'nde türbe",
+      "lat": 40.8547,
+      "lon": 30.9754,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q6663070",
+      "label": "Hocaköy",
+      "description": "Yığılca, Düzce, Türkiye'de köy",
+      "lat": 41.001111111,
+      "lon": 31.594722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6662907",
+      "label": "Hocaoğlu",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.801666666,
+      "lon": 31.105,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6662839",
+      "label": "Hocatman",
+      "description": "Yığılca, Düzce, Türkiye'de köy",
+      "lat": 40.931111111,
+      "lon": 31.455833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6662250",
+      "label": "Hoşafoğlu",
+      "description": "Yığılca, Düzce, Türkiye'de köy",
+      "lat": 40.944444444,
+      "lon": 31.375833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10773461",
+      "label": "Iğdır",
+      "description": "Cumayeri, Düzce, Türkiye'de köy",
+      "lat": 40.906860301,
+      "lon": 30.939787548,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6447256",
+      "label": "İçmeler",
+      "description": "Düzce, Türkiye'de bir mahalle",
+      "lat": 40.814166666,
+      "lon": 31.014444444,
+      "instanceOf": [
+        "mahalle"
+      ]
+    },
+    {
+      "qid": "Q6446306",
+      "label": "İğneler",
+      "description": "Yığılca, Düzce, Türkiye'de köy",
+      "lat": 40.949722222,
+      "lon": 31.363055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6454958",
+      "label": "İhsaniye",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.847222222,
+      "lon": 31.072777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6449095",
+      "label": "İshaklar",
+      "description": "Çilimli, Düzce, Türkiye'de köy",
+      "lat": 40.871081197,
+      "lon": 31.085507854,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6448711",
+      "label": "İslahiye",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.841944444,
+      "lon": 31.041111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6447863",
+      "label": "İstilli",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.836111111,
+      "lon": 31.082777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6654541",
+      "label": "Kabalak",
+      "description": "Düzce, Türkiye'de bir mahalle",
+      "lat": 40.961111111,
+      "lon": 31.176944444,
+      "instanceOf": [
+        "mahalle"
+      ]
+    },
+    {
+      "qid": "Q4829715",
+      "label": "Kadıoğlu",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.875,
+      "lon": 31.123611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10775004",
+      "label": "Kafyayla",
+      "description": "Çilimli, Düzce, Türkiye'de köy",
+      "lat": 40.9175,
+      "lon": 31.085555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6651246",
+      "label": "Kahveleryanı",
+      "description": "Gümüşova, Düzce, Türkiye'de köy",
+      "lat": 40.861388888,
+      "lon": 31.007222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6648745",
+      "label": "Kaledibi",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.769444444,
+      "lon": 31.165555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10775646",
+      "label": "Kalkın",
+      "description": "Akçakoca, Düzce, Türkiye'de köy",
+      "lat": 41.055555555,
+      "lon": 31.048333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131738412",
+      "label": "Kapkirli Hamamı",
+      "description": "Akçakoca'da hamam",
+      "lat": 41.083292,
+      "lon": 31.118584,
+      "instanceOf": [
+        "hamam"
+      ]
+    },
+    {
+      "qid": "Q10777420",
+      "label": "Karaçörtlen",
+      "description": "Çilimli, Düzce, Türkiye'de köy",
+      "lat": 40.916111111,
+      "lon": 31.006111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6089771",
+      "label": "Karaderehasanağa",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.840555555,
+      "lon": 31.065833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6636365",
+      "label": "Karakaş",
+      "description": "Yığılca, Düzce, Türkiye'de köy",
+      "lat": 40.977222222,
+      "lon": 31.578611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6632677",
+      "label": "Karatavuk",
+      "description": "Akçakoca, Düzce, Türkiye'de köy",
+      "lat": 41.005277777,
+      "lon": 31.0175,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6628225",
+      "label": "Kavakbıçkı",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.753333333,
+      "lon": 31.144722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6623896",
+      "label": "Kaymakçı",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.897777777,
+      "lon": 31.109722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q2901058",
+      "label": "Kaynaşlı",
+      "description": "Düzce ilinin ilçesi",
+      "lat": 40.7732619,
+      "lon": 31.3166141,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q2116204",
+      "label": "Kaynaşlı (ilçe)",
+      "description": "district of Düzce, northwestern Turkey",
+      "lat": 40.766666666,
+      "lon": 31.316666666,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q12810322",
+      "label": "Kazukoğlu",
+      "description": "Düzce'nin merkez ilçesinin mahallesi",
+      "lat": 40.8630408,
+      "lon": 31.2125088,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q6620575",
+      "label": "Kemerkasım",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.923333333,
+      "lon": 31.201388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q135582693",
+      "label": "Kemerkasım Köyü Su Kemeri",
+      "description": "Düzce merkezde su kemeri",
+      "lat": 40.9216301,
+      "lon": 31.2001899,
+      "instanceOf": [
+        "su kemeri"
+      ]
+    },
+    {
+      "qid": "Q135582692",
+      "label": "Kemerkaya Su Kemeri",
+      "description": "Düzce merkezde su kemeri",
+      "lat": 40.907745,
+      "lon": 31.149372,
+      "instanceOf": [
+        "su kemeri"
+      ]
+    },
+    {
+      "qid": "Q6620437",
+      "label": "Kemeryanı",
+      "description": "Gölyaka, Düzce, Türkiye'de köy",
+      "lat": 40.8237273,
+      "lon": 31.0131639,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6620100",
+      "label": "Kepenç",
+      "description": "Akçakoca, Düzce, Türkiye'de köy",
+      "lat": 41.069722222,
+      "lon": 31.115833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10783423",
+      "label": "Kınık",
+      "description": "Akçakoca, Düzce, Türkiye'de köy",
+      "lat": 41.053333333,
+      "lon": 31.140277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6588367",
+      "label": "Kırık",
+      "description": "Yığılca, Düzce, Türkiye'de köy",
+      "lat": 40.909444444,
+      "lon": 31.383611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6588553",
+      "label": "Kırkharman",
+      "description": "Çilimli, Düzce, Türkiye'de köy",
+      "lat": 40.939453946,
+      "lon": 30.998878754,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6588133",
+      "label": "Kıyıköy",
+      "description": "Gümüşova, Düzce, Türkiye'de köy",
+      "lat": 40.862839604,
+      "lon": 30.904853329,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6587796",
+      "label": "Kızılcık",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.799444444,
+      "lon": 31.116666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6587177",
+      "label": "Kızılüzüm",
+      "description": "Cumayeri, Düzce, Türkiye'de köy",
+      "lat": 40.9129237,
+      "lon": 30.8557171,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q130683332",
+      "label": "Kilise Suyu Çeşmesi",
+      "description": "Düzce merkezde çeşme",
+      "lat": 40.905303,
+      "lon": 31.147811,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q10780156",
+      "label": "Kirazlı",
+      "description": "mahalle (administrative quarter) in central district, Düzce, northwestern Turkey",
+      "lat": 40.809444444,
+      "lon": 31.211111111,
+      "instanceOf": [
+        "mahalle"
+      ]
+    },
+    {
+      "qid": "Q6616097",
+      "label": "Kirazlı",
+      "description": "Akçakoca, Düzce, Türkiye'de köy",
+      "lat": 41.036111111,
+      "lon": 31.127777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6615278",
+      "label": "Kiraztarla",
+      "description": "Çilimli, Düzce, Türkiye'de köy",
+      "lat": 40.885277777,
+      "lon": 31.088333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6612418",
+      "label": "Kocaoğlu",
+      "description": "Yığılca, Düzce, Türkiye'de köy",
+      "lat": 40.954166666,
+      "lon": 31.298888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131390779",
+      "label": "Koç Baba Türbesi",
+      "description": "Akçakoca'da türbe",
+      "lat": 41.079524,
+      "lon": 31.114962,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q6605976",
+      "label": "Koçar",
+      "description": "Akçakoca, Düzce, Türkiye'de köy",
+      "lat": 41.030555555,
+      "lon": 31.103055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6605448",
+      "label": "Koçullu",
+      "description": "Akçakoca, Düzce, Türkiye'de köy",
+      "lat": 41.033611111,
+      "lon": 31.086111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6081334",
+      "label": "Koçyazı",
+      "description": "suburb in Düzce, Turkey",
+      "lat": 40.8441882,
+      "lon": 31.1733349,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q131390776",
+      "label": "Komutan Baba Türbesi",
+      "description": "Akçakoca'da türbe",
+      "lat": 41.0454,
+      "lon": 31.0875,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q6610135",
+      "label": "Konaklı",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.780277777,
+      "lon": 31.128055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10781192",
+      "label": "Konuralp",
+      "description": "Düzce merkezinde Prusias Ad Hypium antik kenti üstüne bulunan yerleşim",
+      "lat": 40.9049401,
+      "lon": 31.1470767,
+      "instanceOf": [
+        "semt"
+      ]
+    },
+    {
+      "qid": "Q6016369",
+      "label": "Konuralp Müzesi",
+      "description": "Konuralp Müzesi Düzce'de bulunan Türk tarihi'ni anlatan müze",
+      "lat": 40.903888888,
+      "lon": 31.153611111,
+      "instanceOf": [
+        "müze"
+      ]
+    },
+    {
+      "qid": "Q131391522",
+      "label": "Konuralp Türbesi",
+      "description": "Düzce merkezde türbe",
+      "lat": 40.9051476,
+      "lon": 31.1476803,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q131391616",
+      "label": "Koru Dede Hazretleri Türbesi",
+      "description": "Cumayeri'nde türbe",
+      "lat": 40.8546028,
+      "lon": 30.9745579,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q6606486",
+      "label": "Kozluk",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.942777777,
+      "lon": 31.223888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6088605",
+      "label": "Köprübaşı",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.825,
+      "lon": 31.036111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6595737",
+      "label": "Köseler",
+      "description": "Yığılca, Düzce, Türkiye'de köy",
+      "lat": 40.976111111,
+      "lon": 31.466944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q133817464",
+      "label": "Köşe Taşı, Çiftepınarlar Camii, Konuralp",
+      "description": "Düzce merkezde tarihi öğe",
+      "lat": 40.906022,
+      "lon": 31.149735,
+      "instanceOf": [
+        "tarihî bina"
+      ]
+    },
+    {
+      "qid": "Q6603084",
+      "label": "Kurtsuyu",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.981283333,
+      "lon": 31.255372222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6602109",
+      "label": "Kurugöl",
+      "description": "Akçakoca, Düzce, Türkiye'de köy",
+      "lat": 41.014722222,
+      "lon": 31.089444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6601990",
+      "label": "Kurukavak",
+      "description": "Akçakoca, Düzce, Türkiye'de köy",
+      "lat": 40.963333333,
+      "lon": 31.019166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6599018",
+      "label": "Kuşaçması",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.8,
+      "lon": 31.083333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6598416",
+      "label": "Kuşoğlu",
+      "description": "Çilimli, Düzce, Türkiye'de köy",
+      "lat": 40.875277777,
+      "lon": 31.080833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6601247",
+      "label": "Kutlu",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.769722222,
+      "lon": 31.149166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6072257",
+      "label": "Kuyumcuhacıali",
+      "description": "Düzce'nin merkez ilçesinin mahallesi",
+      "lat": 40.8572858,
+      "lon": 31.2024707,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q6069813",
+      "label": "Küçükahmet",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.795277777,
+      "lon": 31.131388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6097590",
+      "label": "Küçükmehmet",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.806666666,
+      "lon": 31.136388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6593858",
+      "label": "Küpler",
+      "description": "Akçakoca, Düzce, Türkiye'de köy",
+      "lat": 40.956611111,
+      "lon": 31.006694444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q65089817",
+      "label": "Lillium",
+      "description": "ancient city of Bithynia in modern-day Turkey",
+      "lat": 41.09037,
+      "lon": 31.186582,
+      "instanceOf": [
+        "antik kent"
+      ]
+    },
+    {
+      "qid": "Q6586655",
+      "label": "Mamure",
+      "description": "Düzce, Türkiye'de bir mahalle",
+      "lat": 40.845,
+      "lon": 31.111666666,
+      "instanceOf": [
+        "mahalle"
+      ]
+    },
+    {
+      "qid": "Q6067556",
+      "label": "Melen Çayı",
+      "description": "Düzce'de bir akarsu",
+      "lat": 41.07331,
+      "lon": 30.9675,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q6586078",
+      "label": "Melenağzı",
+      "description": "Akçakoca, Düzce, Türkiye'de köy",
+      "lat": 41.070833333,
+      "lon": 30.970277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6585927",
+      "label": "Mengen",
+      "description": "Yığılca, Düzce, Türkiye'de köy",
+      "lat": 40.990555555,
+      "lon": 31.612222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131390782",
+      "label": "Mengencik Sultan Türbesi",
+      "description": "Kaynaşlı'da türbe",
+      "lat": 40.779078,
+      "lon": 31.241693,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q127787092",
+      "label": "Merkez Cedidiye Camii",
+      "description": "Merkez, Düzce'de cami",
+      "lat": 40.8382607,
+      "lon": 31.1634502,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q6584573",
+      "label": "Mısırlık",
+      "description": "Cumayeri, Düzce, Türkiye'de köy",
+      "lat": 40.931111111,
+      "lon": 30.991388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6585028",
+      "label": "Muhapdede",
+      "description": "Gölyaka, Düzce, Türkiye'de köy",
+      "lat": 40.757222222,
+      "lon": 30.895555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6584962",
+      "label": "Muncurlu",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.816611111,
+      "lon": 31.245888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6080920",
+      "label": "Muradiyemengencik",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.783888888,
+      "lon": 31.223888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6584914",
+      "label": "Muratbey",
+      "description": "Kaynaşlı, Düzce, Türkiye'de köy",
+      "lat": 40.733055555,
+      "lon": 31.337222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6584828",
+      "label": "Musababa",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.83,
+      "lon": 31.233055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6091743",
+      "label": "Nalbantoğlu",
+      "description": "Düzce'nin merkez ilçesinin mahallesi",
+      "lat": 40.8651584,
+      "lon": 31.2249486,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q6583348",
+      "label": "Nasırlı",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.924166666,
+      "lon": 31.226388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6583327",
+      "label": "Naşlar",
+      "description": "Yığılca, Düzce, Türkiye'de köy",
+      "lat": 40.960277777,
+      "lon": 31.4125,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6583330",
+      "label": "Nazımbey",
+      "description": "Akçakoca, Düzce, Türkiye'de köy",
+      "lat": 41.05,
+      "lon": 30.993333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q97231960",
+      "label": "Nuhlar",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.919444444,
+      "lon": 31.241111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6582771",
+      "label": "Ordulukaradere",
+      "description": "Cumayeri, Düzce, Türkiye'de köy",
+      "lat": 40.9025,
+      "lon": 30.877777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q127787928",
+      "label": "Orhan Gazi Cuma Camii",
+      "description": "Kaynaşlı, Düzce'de cami",
+      "lat": 40.780480802,
+      "lon": 31.305005944,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q136934385",
+      "label": "Orhangazi",
+      "description": "mahalle (administrative quarter) in Yığılca, Düzce, northwestern Turkey",
+      "lat": 40.96,
+      "lon": 31.443,
+      "instanceOf": [
+        "mahalle"
+      ]
+    },
+    {
+      "qid": "Q6582755",
+      "label": "Orhangazi",
+      "description": "village in Yığılca, Düzce, northwestern Turkey",
+      "lat": 40.9525,
+      "lon": 31.382777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131902738",
+      "label": "Orhangazi İlkokulu",
+      "description": "Akçakoca'da okul",
+      "lat": 41.0833778,
+      "lon": 31.1163273,
+      "instanceOf": [
+        "okul",
+        "okul binası"
+      ]
+    },
+    {
+      "qid": "Q6582219",
+      "label": "Ortanca",
+      "description": "Akçakoca, Düzce, Türkiye'de köy",
+      "lat": 41.064166666,
+      "lon": 31.123611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6582061",
+      "label": "Osmanca",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.932777777,
+      "lon": 31.141666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6581900",
+      "label": "Otluoğlu",
+      "description": "Düzce, Türkiye'de bir mahalle",
+      "lat": 40.8193096,
+      "lon": 31.1397458,
+      "instanceOf": [
+        "mahalle"
+      ]
+    },
+    {
+      "qid": "Q380396",
+      "label": "Otoyol 4",
+      "description": "Türkiye'de otoyol",
+      "lat": 40.759722222,
+      "lon": 31.418055555,
+      "instanceOf": [
+        "erişim kontrollü otoyol",
+        "ücretli yol"
+      ]
+    },
+    {
+      "qid": "Q6581807",
+      "label": "Ovapınar",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.776944444,
+      "lon": 31.204166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6581715",
+      "label": "Ozanlar",
+      "description": "Düzce, Türkiye'de bir mahalle",
+      "lat": 40.820555555,
+      "lon": 31.106944444,
+      "instanceOf": [
+        "mahalle"
+      ]
+    },
+    {
+      "qid": "Q127787944",
+      "label": "Ozanlar Köyü Camii",
+      "description": "Merkez, Düzce'de cami",
+      "lat": 40.819205901,
+      "lon": 31.110457778,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q6463964",
+      "label": "Ören",
+      "description": "Cumayeri, Düzce, Türkiye'de köy",
+      "lat": 40.871109,
+      "lon": 30.918652,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6459664",
+      "label": "Özyanık",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.6904447,
+      "lon": 31.2502038,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6581390",
+      "label": "Paşakonağı",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.815,
+      "lon": 31.073333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6581362",
+      "label": "Paşalar",
+      "description": "Akçakoca, Düzce, Türkiye'de köy",
+      "lat": 41.056666666,
+      "lon": 31.031944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6581325",
+      "label": "Paşaormanı",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.799722222,
+      "lon": 31.204166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6581482",
+      "label": "Pazarcık",
+      "description": "Gümüşova, Düzce, Türkiye'de köy",
+      "lat": 40.897483244,
+      "lon": 30.846720787,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6580823",
+      "label": "Pınarlar",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.803333333,
+      "lon": 31.190833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6580717",
+      "label": "Pırpır",
+      "description": "Çilimli, Düzce, Türkiye'de mahalle",
+      "lat": 40.866989425,
+      "lon": 31.026528605,
+      "instanceOf": [
+        "mahalle"
+      ]
+    },
+    {
+      "qid": "Q102128005",
+      "label": "Prusias ad Hypium",
+      "description": "Düzce merkezde antik kent ve ören yeri",
+      "lat": 40.833333,
+      "lon": 31.15,
+      "instanceOf": [
+        "antik kent",
+        "arkeolojik sit"
+      ]
+    },
+    {
+      "qid": "Q135582652",
+      "label": "Prusias Ad Hypium Antik Tiyatrosu",
+      "description": "Düzce merkezde antik tiyatro",
+      "lat": 40.9062614,
+      "lon": 31.1480122,
+      "instanceOf": [
+        "Yunan tiyatrosu"
+      ]
+    },
+    {
+      "qid": "Q139432076",
+      "label": "Prusias Ad Hypium Hamamı",
+      "description": "Düzce merkezde hamam",
+      "lat": 40.9055786,
+      "lon": 31.1445885,
+      "instanceOf": [
+        "hamam"
+      ]
+    },
+    {
+      "qid": "Q6580646",
+      "label": "Redifler",
+      "description": "Yığılca, Düzce, Türkiye'de köy",
+      "lat": 40.955555555,
+      "lon": 31.459444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q132735436",
+      "label": "Roma Köprüsü, Konuralp",
+      "description": "Düzce merkezde köprü",
+      "lat": 40.9067421,
+      "lon": 31.1419678,
+      "instanceOf": [
+        "köprü",
+        "tarihî bina"
+      ]
+    },
+    {
+      "qid": "Q6578390",
+      "label": "Saçmalıpınar",
+      "description": "Gölyaka, Düzce, Türkiye'de köy",
+      "lat": 40.733611111,
+      "lon": 30.9525,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q12811663",
+      "label": "Sallar",
+      "description": "Düzce'nin merkez ilçesinin mahallesi",
+      "lat": 40.8526788,
+      "lon": 31.2349613,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q6580036",
+      "label": "Samandere",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.696944444,
+      "lon": 31.267222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6015569",
+      "label": "Samandere Şelalesi Tabiat Anıtı",
+      "description": "waterfall",
+      "lat": 40.6895,
+      "lon": 31.26026,
+      "instanceOf": [
+        "şelale",
+        "tabiat anıtı (Türkiye)"
+      ]
+    },
+    {
+      "qid": "Q10812503",
+      "label": "Sancakdere",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.945,
+      "lon": 31.149722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6063322",
+      "label": "Sancaklar",
+      "description": "Düzce ilinin merkeze bağlı bir mahalle",
+      "lat": 40.860184,
+      "lon": 31.16395,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q6100058",
+      "label": "Sarayyeri",
+      "description": "Düzce'nin merkez ilçesinin mahallesi",
+      "lat": 40.8750618,
+      "lon": 31.1390439,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q6578645",
+      "label": "Sarıçökek",
+      "description": "Kaynaşlı, Düzce, Türkiye'de köy",
+      "lat": 40.783333333,
+      "lon": 31.316666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6579270",
+      "label": "Sarıdere",
+      "description": "Gölyaka, Düzce, Türkiye'de köy",
+      "lat": 40.8225,
+      "lon": 30.9975,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6578991",
+      "label": "Sarıkaya",
+      "description": "Yığılca, Düzce, Türkiye'de köy",
+      "lat": 40.926111111,
+      "lon": 31.391111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139428679",
+      "label": "Sarıkaya Mağarası",
+      "description": "Yığılca'da tarihi yapı",
+      "lat": 40.934994,
+      "lon": 31.398899,
+      "instanceOf": [
+        "tarihî bina"
+      ]
+    },
+    {
+      "qid": "Q6578876",
+      "label": "Sarımeşe",
+      "description": "Çilimli, Düzce, Türkiye'de köy",
+      "lat": 40.893444,
+      "lon": 31.074022,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6578731",
+      "label": "Sarıyayla",
+      "description": "Akçakoca, Düzce, Türkiye'de köy",
+      "lat": 41.001944444,
+      "lon": 31.072777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6071808",
+      "label": "Saz",
+      "description": "Kaynaşlı, Düzce, Türkiye'de köy",
+      "lat": 40.755,
+      "lon": 31.267777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6578157",
+      "label": "Selamlar",
+      "description": "Gümüşova, Düzce, Türkiye'de köy",
+      "lat": 40.855,
+      "lon": 30.965277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q130683330",
+      "label": "Selamlar Köyü Çeşmesi",
+      "description": "Gümüşova'da çeşme",
+      "lat": 40.8546791,
+      "lon": 30.9630184,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q6569645",
+      "label": "Sırtpınar",
+      "description": "Cumayeri, Düzce, Türkiye'de köy",
+      "lat": 40.8884278,
+      "lon": 30.9325006,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6576841",
+      "label": "Sinirci",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.813055555,
+      "lon": 31.161388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6574967",
+      "label": "Soğukpınar",
+      "description": "Düzce'nin merkez ilçesinin mahallesi",
+      "lat": 40.8327973,
+      "lon": 31.2069017,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q6574668",
+      "label": "Soğuksu",
+      "description": "Gümüşova, Düzce, Türkiye'de köy",
+      "lat": 40.851841755,
+      "lon": 30.883982028,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6571855",
+      "label": "Söğütlü",
+      "description": "Çilimli, Düzce, Türkiye'de köy",
+      "lat": 40.881249507,
+      "lon": 31.060149158,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10822042",
+      "label": "Subaşı",
+      "description": "Akçakoca, Düzce, Türkiye'de köy",
+      "lat": 41.003333333,
+      "lon": 31.218888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6574331",
+      "label": "Subaşı",
+      "description": "Cumayeri, Düzce, Türkiye'de köy",
+      "lat": 40.91254404,
+      "lon": 30.961004032,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131390783",
+      "label": "Sultan Halil Fevzi Meriç K.S. Türbesi",
+      "description": "Düzce merkezde türbe",
+      "lat": 40.8292,
+      "lon": 31.1725,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q6573684",
+      "label": "Sultaniye",
+      "description": "Gümüşova, Düzce, Türkiye'de köy",
+      "lat": 40.841195853,
+      "lon": 31.000777648,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6573207",
+      "label": "Suncuk",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.946944444,
+      "lon": 31.144166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6444267",
+      "label": "Şaziyeköy",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.844166666,
+      "lon": 31.049166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q120405946",
+      "label": "Şekerpınar",
+      "description": "mahalle (administrative quarter) in Boğaziçi, Düzce central district, northwestern Turkey",
+      "lat": 40.95781,
+      "lon": 31.16398,
+      "instanceOf": [
+        "mahalle"
+      ]
+    },
+    {
+      "qid": "Q131390775",
+      "label": "Şeyh-i Şibli Türbesi",
+      "description": "Düzce merkezde türbe",
+      "lat": 40.9052,
+      "lon": 31.148,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q6079365",
+      "label": "Şıralık",
+      "description": "Düzce'nin merkez ilçesinin mahallesi",
+      "lat": 40.8200634,
+      "lon": 31.1938261,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q6568737",
+      "label": "Tahirli",
+      "description": "Akçakoca, Düzce, Türkiye'de köy",
+      "lat": 41.058055555,
+      "lon": 31.068055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q134734937",
+      "label": "Tarihi Mezarlık, Kaynaşlı",
+      "description": "Kaynaşlı'da mezarlık",
+      "lat": 40.7711639,
+      "lon": 31.3209057,
+      "instanceOf": [
+        "mezarlık"
+      ]
+    },
+    {
+      "qid": "Q131739116",
+      "label": "Tarihi Osmanlı Hamamı",
+      "description": "Düzce merkezde hamam",
+      "lat": 40.904541,
+      "lon": 31.147369,
+      "instanceOf": [
+        "hamam"
+      ]
+    },
+    {
+      "qid": "Q6563054",
+      "label": "Taşköprü",
+      "description": "Düzce, Türkiye'de bir mahalle",
+      "lat": 40.858055555,
+      "lon": 31.108888888,
+      "instanceOf": [
+        "mahalle"
+      ]
+    },
+    {
+      "qid": "Q6562303",
+      "label": "Taşlık",
+      "description": "Gölyaka, Düzce, Türkiye'de köy",
+      "lat": 40.76,
+      "lon": 30.986388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6562332",
+      "label": "Taşlık",
+      "description": "Cumayeri, Düzce, Türkiye'de köy",
+      "lat": 40.881049957,
+      "lon": 30.903310237,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6565808",
+      "label": "Tavak",
+      "description": "Kaynaşlı, Düzce, Türkiye'de köy",
+      "lat": 40.7349008,
+      "lon": 31.315803,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131390780",
+      "label": "Tavşan Dede Türbesi",
+      "description": "Akçakoca'da türbe",
+      "lat": 41.082007,
+      "lon": 31.115478,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q6557385",
+      "label": "Tepeköy",
+      "description": "Çilimli, Düzce, Türkiye'de köy",
+      "lat": 40.883896488,
+      "lon": 31.016968846,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6557745",
+      "label": "Tepeköy",
+      "description": "Akçakoca, Düzce, Türkiye'de köy",
+      "lat": 41.018333333,
+      "lon": 31.221111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q133803290",
+      "label": "Terzialiler Mahallesi Tekke Camii",
+      "description": "Düzce merkezde cami",
+      "lat": 40.906322316,
+      "lon": 31.146569654,
+      "instanceOf": [
+        "cami",
+        "tarihî bina"
+      ]
+    },
+    {
+      "qid": "Q6548277",
+      "label": "Tıraşlar",
+      "description": "Yığılca, Düzce, Türkiye'de köy",
+      "lat": 40.961944444,
+      "lon": 31.434722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6096014",
+      "label": "Tokuşlar",
+      "description": "Düzce'nin merkez ilçesinin mahallesi",
+      "lat": 40.8844153,
+      "lon": 31.1893809,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q6080200",
+      "label": "Topçular",
+      "description": "mahalle (administrative quarter) in Çilimli, Düzce, northwestern Turkey",
+      "lat": 40.868326069,
+      "lon": 31.052286089,
+      "instanceOf": [
+        "mahalle"
+      ]
+    },
+    {
+      "qid": "Q135004656",
+      "label": "Topçuzade Mehmet Ağa Çeşmesi",
+      "description": "Düzce merkezde çeşme",
+      "lat": 40.9054337,
+      "lon": 31.1444511,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q10830162",
+      "label": "Tuğrul",
+      "description": "Yığılca, Düzce, Türkiye'de köy",
+      "lat": 40.941111111,
+      "lon": 31.305277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131391617",
+      "label": "Turabi Hazretleri Türbesi",
+      "description": "Düzce merkezde türbe",
+      "lat": 40.8125343,
+      "lon": 31.121006,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q6552274",
+      "label": "Turaplar",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.813333333,
+      "lon": 31.129444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6543875",
+      "label": "Uğur",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.738333333,
+      "lon": 31.2075,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6543744",
+      "label": "Uğurlu",
+      "description": "Akçakoca, Düzce, Türkiye'de köy",
+      "lat": 41.024722222,
+      "lon": 30.9925,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q127788264",
+      "label": "Uğurlu Köyü Yeni Meze Camii",
+      "description": "Akçakoca, Düzce'de cami",
+      "lat": 41.0225372,
+      "lon": 30.988615,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q6456271",
+      "label": "Üçköprü",
+      "description": "Kaynaşlı, Düzce, Türkiye'de köy",
+      "lat": 40.796388888,
+      "lon": 31.253055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6455698",
+      "label": "Üçyol",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.833888888,
+      "lon": 31.046666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6458166",
+      "label": "Üvezbeli",
+      "description": "Cumayeri, Düzce, Türkiye'de köy",
+      "lat": 40.897777777,
+      "lon": 30.897222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131391618",
+      "label": "Yabalı Dede Mehmet Efendi Türbesi",
+      "description": "Düzce merkezde türbe",
+      "lat": 40.823555,
+      "lon": 31.1619034,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q6530985",
+      "label": "Yağcılar",
+      "description": "Yığılca, Düzce, Türkiye'de köy",
+      "lat": 40.961111111,
+      "lon": 31.48,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6072920",
+      "label": "Yahyalar",
+      "description": "suburb in Düzce, Turkey",
+      "lat": 40.849007,
+      "lon": 31.198547,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q6542050",
+      "label": "Yaka",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.918888888,
+      "lon": 31.130833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6541968",
+      "label": "Yakabaşı",
+      "description": "Gümüşova, Düzce, Türkiye'de köy",
+      "lat": 40.850472385,
+      "lon": 30.984113848,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6535726",
+      "label": "Yayakbaşı",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.835277777,
+      "lon": 31.015555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6535071",
+      "label": "Yayla",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.951388888,
+      "lon": 31.1925,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6533718",
+      "label": "Yaylatepe",
+      "description": "Yığılca, Düzce, Türkiye'de köy",
+      "lat": 40.986111111,
+      "lon": 31.687222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q120405947",
+      "label": "Yazlık",
+      "description": "mahalle (administrative quarter) in Boğaziçi, Düzce central district, northwestern Turkey",
+      "lat": 40.945277777,
+      "lon": 31.161944444,
+      "instanceOf": [
+        "mahalle"
+      ]
+    },
+    {
+      "qid": "Q6533066",
+      "label": "Yazlık",
+      "description": "Türkiye'de bir köy",
+      "lat": 40.784166666,
+      "lon": 30.971666666,
+      "instanceOf": [
+        "mahalle"
+      ]
+    },
+    {
+      "qid": "Q6059932",
+      "label": "Yeniaynalı",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.915277777,
+      "lon": 31.111388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6528554",
+      "label": "Yenice",
+      "description": "Akçakoca, Düzce, Türkiye'de köy",
+      "lat": 41.0190621,
+      "lon": 31.0163756,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6077945",
+      "label": "Yenikaraköy",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.792222222,
+      "lon": 31.099166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6524648",
+      "label": "Yeniköy",
+      "description": "Çilimli, Düzce, Türkiye'de köy",
+      "lat": 40.879496726,
+      "lon": 30.996667493,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6087387",
+      "label": "Yenitaşköprü",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.831111111,
+      "lon": 31.100277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6523856",
+      "label": "Yenitepe",
+      "description": "Cumayeri, Düzce, Türkiye'de köy",
+      "lat": 40.922833594,
+      "lon": 30.97080316,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6523781",
+      "label": "Yenivakıf",
+      "description": "Çilimli, Düzce, Türkiye'de köy",
+      "lat": 40.901666666,
+      "lon": 31.088333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6523312",
+      "label": "Yeniyer",
+      "description": "Yığılca, Düzce, Türkiye'de köy",
+      "lat": 40.993055555,
+      "lon": 31.361666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6523071",
+      "label": "Yeniyurt",
+      "description": "Kaynaşlı, Düzce, Türkiye'de köy",
+      "lat": 40.6928258,
+      "lon": 31.3119046,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6517097",
+      "label": "Yeşilçam",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.809722222,
+      "lon": 31.252222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6516991",
+      "label": "Yeşilçimen",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.833888888,
+      "lon": 31.226388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q120405944",
+      "label": "Yeşilköy",
+      "description": "mahalle (administrative quarter) in Boğaziçi, Düzce central district, northwestern Turkey",
+      "lat": 40.93514,
+      "lon": 31.15387,
+      "instanceOf": [
+        "mahalle"
+      ]
+    },
+    {
+      "qid": "Q6520797",
+      "label": "Yeşilköy",
+      "description": "Akçakoca, Düzce, Türkiye'de köy",
+      "lat": 41.029444444,
+      "lon": 31.123611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6519328",
+      "label": "Yeşilova",
+      "description": "Gölyaka, Düzce, Türkiye'de köy",
+      "lat": 40.775379,
+      "lon": 30.9555722,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6518674",
+      "label": "Yeşiltepe",
+      "description": "Kaynaşlı, Düzce, Türkiye'de köy",
+      "lat": 40.738333333,
+      "lon": 31.377777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6518769",
+      "label": "Yeşiltepe",
+      "description": "Cumayeri, Düzce, Türkiye'de köy",
+      "lat": 40.934594024,
+      "lon": 30.912631429,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6518445",
+      "label": "Yeşilyayla",
+      "description": "Gümüşova, Düzce, Türkiye'de köy",
+      "lat": 40.7969927,
+      "lon": 30.8694238,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6518460",
+      "label": "Yeşilyayla",
+      "description": "Divriği, Sivas, Türkiye'de köy",
+      "lat": 39.229722222,
+      "lon": 38.148055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q2674064",
+      "label": "Yığılca",
+      "description": "Düzce'nin ilçesi",
+      "lat": 40.9599811,
+      "lon": 31.4442949,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q117421786",
+      "label": "Yığılca (ilçe)",
+      "description": "district of Düzce, northwestern Turkey",
+      "lat": 40.966666666,
+      "lon": 31.45,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q6501871",
+      "label": "Yıldıztepe",
+      "description": "Gümüşova, Düzce, Türkiye'de köy",
+      "lat": 40.815001471,
+      "lon": 30.954157098,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6070506",
+      "label": "Yılgı",
+      "description": "Yığılca, Düzce, Türkiye'de köy",
+      "lat": 40.971388888,
+      "lon": 31.394166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6512527",
+      "label": "Yoğunpelit",
+      "description": "Yığılca, Düzce, Türkiye'de köy",
+      "lat": 40.964166666,
+      "lon": 31.611388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6512940",
+      "label": "Yongalık",
+      "description": "Gümüşova, Düzce, Türkiye'de köy",
+      "lat": 40.824633468,
+      "lon": 30.927988235,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6504268",
+      "label": "Yörük",
+      "description": "Düzce Merkez, Türkiye'de köy",
+      "lat": 40.901944444,
+      "lon": 31.191666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6072736",
+      "label": "Yukarıavlayan",
+      "description": "Cumayeri, Düzce, Türkiye'de köy",
+      "lat": 40.889166666,
+      "lon": 30.966111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6509603",
+      "label": "Yukarıkaraköy",
+      "description": "Çilimli, Düzce, Türkiye'de köy",
+      "lat": 40.884488888,
+      "lon": 31.003172222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6065021",
+      "label": "Yukarıyahyalar",
+      "description": "Düzce'nin merkez ilçesinin mahallesi",
+      "lat": 40.846245,
+      "lon": 31.208696,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q6506162",
+      "label": "Yunusefendi",
+      "description": "Gölyaka, Düzce, Türkiye'de köy",
+      "lat": 40.743611111,
+      "lon": 31.0125,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6089111",
+      "label": "Zekeriyaköy",
+      "description": "Gölyaka, Düzce, Türkiye'de köy",
+      "lat": 40.7777355,
+      "lon": 30.9438758,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q130683331",
+      "label": "Zincirlikuyu Çeşmesi",
+      "description": "Düzce merkezde çeşme",
+      "lat": 40.8388901,
+      "lon": 31.1605778,
+      "instanceOf": [
+        "çeşme"
+      ]
+    }
+  ]
+}

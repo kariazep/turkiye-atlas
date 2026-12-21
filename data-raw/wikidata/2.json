@@ -1,0 +1,6646 @@
+{
+  "attribution": "Wikidata, CC0 1.0",
+  "fetchedOn": "2026-12-14",
+  "iso": "TR-02",
+  "count": 661,
+  "items": [
+    {
+      "qid": "Q98105871",
+      "label": "100. Yıl",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.74,
+      "lon": 38.398611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131390542",
+      "label": "Abuzer Gaffari Türbesi",
+      "description": "Adıyaman merkezde türbe",
+      "lat": 37.7688617,
+      "lon": 38.3413882,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q4830981",
+      "label": "Açma",
+      "description": "Gerger, Adıyaman, Türkiye'de köy",
+      "lat": 37.986944444,
+      "lon": 38.947777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4678570",
+      "label": "Adalı",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.786388888,
+      "lon": 38.920277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q168197",
+      "label": "Adıyaman",
+      "description": "Adıyaman ilinin merkezi olan şehir",
+      "lat": 37.76339,
+      "lon": 38.27714,
+      "instanceOf": [
+        "belediye",
+        "büyük şehir (100+)",
+        "şehir"
+      ]
+    },
+    {
+      "qid": "Q43924",
+      "label": "Adıyaman",
+      "description": "Türkiye'nin Güneydoğu Anadolu Bölgesi'nde bir il",
+      "lat": 37.76,
+      "lon": 38.278611111,
+      "instanceOf": [
+        "il"
+      ]
+    },
+    {
+      "qid": "Q6022151",
+      "label": "Adıyaman Atatürk Stadyumu",
+      "lat": 37.7572,
+      "lon": 38.2821,
+      "instanceOf": [
+        "futbol sahası",
+        "futbol stadyumu",
+        "stadyum"
+      ]
+    },
+    {
+      "qid": "Q116743820",
+      "label": "Adıyaman Eğitim ve Araştırma Hastanesi",
+      "description": "Adıyaman'da bulunan bir hastane",
+      "lat": 37.767139,
+      "lon": 38.322336,
+      "instanceOf": [
+        "hastane"
+      ]
+    },
+    {
+      "qid": "Q1430726",
+      "label": "Adıyaman Havalimanı",
+      "description": "Türkiye'nin Adıyaman ilinde bulunan havalımanı",
+      "lat": 37.731666666,
+      "lon": 38.468888888,
+      "instanceOf": [
+        "havalimanı",
+        "ticari trafik meydanı"
+      ]
+    },
+    {
+      "qid": "Q139422251",
+      "label": "Adıyaman Höyük",
+      "description": "Adıyaman merkezde höyük",
+      "lat": 37.759132707,
+      "lon": 38.275573862,
+      "instanceOf": [
+        "höyük"
+      ]
+    },
+    {
+      "qid": "Q13428422",
+      "label": "Adıyaman İlçesi",
+      "description": "district of Adıyaman, southeastern Turkey",
+      "lat": 37.74454,
+      "lon": 38.26801,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q6099080",
+      "label": "Adıyaman ili genel seçim sonuçları",
+      "description": "electoral district for the Grand National Assembly of Turkey",
+      "lat": 37.8333,
+      "lon": 34.75,
+      "instanceOf": [
+        "seçim bölgesi (Türkiye)"
+      ]
+    },
+    {
+      "qid": "Q131901842",
+      "label": "Adıyaman Kalesi",
+      "description": "Adıyaman merkezde kale",
+      "lat": 37.759574,
+      "lon": 38.275303,
+      "instanceOf": [
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q31518597",
+      "label": "Adıyaman Karadağ",
+      "description": "mountain in Adıyaman Province, Turkey",
+      "lat": 37.7967,
+      "lon": 38.2358,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q31511603",
+      "label": "Adıyaman Kuşak Dağı",
+      "description": "mountain in Adıyaman Province, Turkey",
+      "lat": 38.0325,
+      "lon": 38.6933,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q131527387",
+      "label": "Adıyaman Mor Petrus ve Mor Pavlus Kilisesi",
+      "description": "Adıyaman merkezde kilise",
+      "lat": 37.7571831,
+      "lon": 38.2732811,
+      "instanceOf": [
+        "kilise"
+      ]
+    },
+    {
+      "qid": "Q108557012",
+      "label": "Adıyaman Müze Müdürlüğü",
+      "description": "Türkiye'de kamu kurumu",
+      "lat": 37.76315,
+      "lon": 38.27802,
+      "instanceOf": [
+        "kamu kurumu"
+      ]
+    },
+    {
+      "qid": "Q636876",
+      "label": "Adıyaman Müzesi",
+      "description": "Adıyaman merkezde müze",
+      "lat": 37.76277778,
+      "lon": 38.27805556,
+      "instanceOf": [
+        "arkeoloji müzesi",
+        "müze"
+      ]
+    },
+    {
+      "qid": "Q61072484",
+      "label": "Adıyaman Ulu Camii",
+      "description": "Adıyaman merkezde cami",
+      "lat": 37.7595,
+      "lon": 38.277388888,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q4821919",
+      "label": "Ağaçkonak",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.920833333,
+      "lon": 38.3275,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831043",
+      "label": "Ağaçlı",
+      "description": "Gerger, Adıyaman, Türkiye'de köy",
+      "lat": 38.031111111,
+      "lon": 38.895555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q98104225",
+      "label": "Ağcin",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.4716,
+      "lon": 38.183,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q98103885",
+      "label": "Ağikan",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.858333333,
+      "lon": 38.315,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q98103360",
+      "label": "Ağveren",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.745555555,
+      "lon": 38.129166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1889797",
+      "label": "Ahmethoca",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.826388888,
+      "lon": 38.204166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4700226",
+      "label": "Akalın",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.781666666,
+      "lon": 38.886388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890655",
+      "label": "Akçabel",
+      "description": "Gölbaşı, Adıyaman, Türkiye'de köy",
+      "lat": 37.800833333,
+      "lon": 37.8025,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4702063",
+      "label": "Akçakaya",
+      "description": "Gölbaşı, Adıyaman, Türkiye'de köy",
+      "lat": 37.792222222,
+      "lon": 37.690555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1888504",
+      "label": "Akçalı",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.85,
+      "lon": 38.2,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1891081",
+      "label": "Akçatepe",
+      "description": "Tut, Adıyaman, Türkiye'de köy",
+      "lat": 37.810833333,
+      "lon": 38.016666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31533241",
+      "label": "Akdağ (Adıyaman)",
+      "description": "mountain in Adıyaman Province, Turkey",
+      "lat": 38.016666666,
+      "lon": 38.333333333,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q31533273",
+      "label": "Akdağ (Adıyaman)",
+      "lat": 37.8815,
+      "lon": 37.9369,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q1892373",
+      "label": "Akdamar",
+      "description": "Samsat, Adıyaman, Türkiye'de köy",
+      "lat": 37.6225,
+      "lon": 38.476388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q2214529",
+      "label": "Akdere",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.463055555,
+      "lon": 38.215833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4700539",
+      "label": "Akdoğan",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.883888888,
+      "lon": 38.705277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831484",
+      "label": "Akdurak",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.481944444,
+      "lon": 37.881944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q98105941",
+      "label": "Akhisar",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.659444444,
+      "lon": 38.115277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q55530888",
+      "label": "Akıncılar Bucağı (Adıyaman)",
+      "description": "sub-district (bucak) in Turkey",
+      "lat": 37.775277777,
+      "lon": 38.841388888,
+      "instanceOf": [
+        "ülkelerin üçüncü seviye idari alt bölümü"
+      ]
+    },
+    {
+      "qid": "Q4701355",
+      "label": "Akkavak",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.839722222,
+      "lon": 38.705555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q98216828",
+      "label": "Akkuş",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.870555555,
+      "lon": 38.709722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890476",
+      "label": "Akkuyu",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.520277777,
+      "lon": 37.826111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1888635",
+      "label": "Akpınar",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.573888888,
+      "lon": 38.220833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1889155",
+      "label": "Akpınar",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.7575,
+      "lon": 37.734166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q55531005",
+      "label": "Akpınar Bucağı",
+      "description": "sub-district (bucak) in Turkey",
+      "lat": 37.583055555,
+      "lon": 38.236388888,
+      "instanceOf": [
+        "ülkelerin üçüncü seviye idari alt bölümü"
+      ]
+    },
+    {
+      "qid": "Q1890045",
+      "label": "Aksu",
+      "description": "Çelikhan, Adıyaman, Türkiye'de köy",
+      "lat": 37.983888888,
+      "lon": 38.326666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4701843",
+      "label": "Aksu",
+      "description": "Sincik, Adıyaman, Türkiye'de köy",
+      "lat": 38.157222222,
+      "lon": 38.480555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4701874",
+      "label": "Aktaş",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.725277777,
+      "lon": 38.835833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1889490",
+      "label": "Aktepe",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.557777777,
+      "lon": 37.938888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4701894",
+      "label": "Aktoprak",
+      "description": "Gölbaşı, Adıyaman, Türkiye'de köy",
+      "lat": 37.8474,
+      "lon": 37.6917,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890602",
+      "label": "Akyazı",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.516666666,
+      "lon": 38.1,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4702041",
+      "label": "Akyazı",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.5077998,
+      "lon": 38.2944406,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q98266171",
+      "label": "Akyıldız",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.826388888,
+      "lon": 38.863055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1891279",
+      "label": "Alancık",
+      "description": "Sincik, Adıyaman, Türkiye'de köy",
+      "lat": 38.0394,
+      "lon": 38.5584,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34941570",
+      "label": "Algan Pınarı",
+      "description": "spring in Adıyaman Province, Turkey",
+      "lat": 37.606944444,
+      "lon": 38.210555555,
+      "instanceOf": [
+        "kaynak"
+      ]
+    },
+    {
+      "qid": "Q1890408",
+      "label": "Alıçlı",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.507222222,
+      "lon": 37.790555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q25663921",
+      "label": "Alıçlı mah",
+      "lat": 38.0450107,
+      "lon": 39.1689665,
+      "instanceOf": [
+        "küçük köy"
+      ]
+    },
+    {
+      "qid": "Q31532281",
+      "label": "Ali Dağı (Adıyaman)",
+      "description": "mountain in Adıyaman Province, Turkey",
+      "lat": 37.7612,
+      "lon": 38.3688,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q4725640",
+      "label": "Alibey",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.756111111,
+      "lon": 38.476666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4726378",
+      "label": "Alidam",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.918888888,
+      "lon": 38.903333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890291",
+      "label": "Alişar",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.620555555,
+      "lon": 38.009444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q116943418",
+      "label": "Alman Köprüsü",
+      "lat": 37.845,
+      "lon": 37.671111111,
+      "instanceOf": [
+        "çelik kirişli köprü",
+        "demir yolu köprüsü",
+        "kemerli köprü",
+        "viyadük"
+      ]
+    },
+    {
+      "qid": "Q6006716",
+      "label": "Altınlı Köprü",
+      "description": "Gölbaşı'nda köprü",
+      "lat": 37.830209,
+      "lon": 37.635212,
+      "instanceOf": [
+        "köprü"
+      ]
+    },
+    {
+      "qid": "Q4737093",
+      "label": "Altıntaş",
+      "description": "Çelikhan, Adıyaman, Türkiye'de köy",
+      "lat": 38.115277777,
+      "lon": 38.266944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q24758251",
+      "label": "Ancoz",
+      "description": "Ancient settlement in Commagene, now modern Turkey",
+      "lat": 37.686273,
+      "lon": 38.766838,
+      "instanceOf": [
+        "arkeolojik sit",
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q31386053",
+      "label": "Ankar Dağı",
+      "description": "Adıyaman, Türkiye'de tepe",
+      "lat": 37.9809,
+      "lon": 38.7403,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q31531894",
+      "label": "Arık Dağı",
+      "description": "Türkiye'de dağ",
+      "lat": 37.9008,
+      "lon": 37.89,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q1892152",
+      "label": "Arıkonak",
+      "description": "Sincik, Adıyaman, Türkiye'de köy",
+      "lat": 38.1145761,
+      "lon": 38.5850701,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890196",
+      "label": "Arılı",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.745833333,
+      "lon": 38.513333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q97427838",
+      "label": "Arpacık",
+      "description": "neighbourhood in Gerger, Adıyaman, Turkey",
+      "lat": 38.0498569,
+      "lon": 39.1108453,
+      "instanceOf": [
+        "küçük köy"
+      ]
+    },
+    {
+      "qid": "Q704167",
+      "label": "Arsameia",
+      "description": "Kâhta'da antik kent ve ören yeri",
+      "lat": 37.94277778,
+      "lon": 38.65694444,
+      "instanceOf": [
+        "arkeolojik sit",
+        "kale harabesi"
+      ]
+    },
+    {
+      "qid": "Q137945122",
+      "label": "Arsameia on the Euphrates",
+      "description": "ancient city near Gerger castle, Turkey",
+      "lat": 37.9576,
+      "lon": 39.01533,
+      "instanceOf": [
+        "antik kent"
+      ]
+    },
+    {
+      "qid": "Q4830930",
+      "label": "Askerhan",
+      "description": "Çelikhan, Adıyaman, Türkiye'de köy",
+      "lat": 38.0511813,
+      "lon": 38.4292141,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830903",
+      "label": "Aşağıazaplı",
+      "description": "Gölbaşı, Adıyaman, Türkiye'de köy",
+      "lat": 37.746944444,
+      "lon": 37.523888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1888916",
+      "label": "Aşağıçöplü",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.7425,
+      "lon": 37.877222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4832136",
+      "label": "Aşağıdağlıca",
+      "description": "Gerger, Adıyaman, Türkiye'de köy",
+      "lat": 38.043055555,
+      "lon": 38.985555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831354",
+      "label": "Aşağıkarakuyu",
+      "description": "Gölbaşı, Adıyaman, Türkiye'de köy",
+      "lat": 37.648888888,
+      "lon": 37.647777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890183",
+      "label": "Aşağınasırlı",
+      "description": "Gölbaşı, Adıyaman, Türkiye'de köy",
+      "lat": 37.622222222,
+      "lon": 37.637777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4833511",
+      "label": "Aşağısöğütlü",
+      "description": "village in Besni, Adıyaman, southeastern Turkey",
+      "lat": 37.5048,
+      "lon": 37.8244,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4812668",
+      "label": "Atakent",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.601111111,
+      "lon": 38.201666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q98106027",
+      "label": "Ataköy",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.7690186,
+      "lon": 38.1984114,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34876740",
+      "label": "Atatürk Baraj Gölü",
+      "description": "Türkiye'de bir baraj gölü",
+      "lat": 37.5738,
+      "lon": 38.591,
+      "instanceOf": [
+        "baraj gölü"
+      ]
+    },
+    {
+      "qid": "Q753776",
+      "label": "Atatürk Barajı ve Hidroelektrik Santrali",
+      "description": "Adıyaman ve Şanlıurfa'da bir baraj",
+      "lat": 37.481666666,
+      "lon": 38.3175,
+      "instanceOf": [
+        "baraj",
+        "hidroelektrik santral"
+      ]
+    },
+    {
+      "qid": "Q1890170",
+      "label": "Atmalı",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.707777777,
+      "lon": 37.982222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1888854",
+      "label": "Aydınlar",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.6440563,
+      "lon": 38.3929282,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890236",
+      "label": "Aydınpınar",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.904166666,
+      "lon": 38.768611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31588906",
+      "label": "Ayı Dağı",
+      "description": "mountain in Gerger, Adıyaman, Turkey",
+      "lat": 38.1199,
+      "lon": 39.1757,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q1891152",
+      "label": "Bağarası",
+      "description": "Samsat, Adıyaman, Türkiye'de köy",
+      "lat": 37.561666666,
+      "lon": 38.391944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890340",
+      "label": "Bağbaşı",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.898055555,
+      "lon": 38.736388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1888697",
+      "label": "Bağdere",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.75,
+      "lon": 38.2,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4832171",
+      "label": "Bağlarbaşı",
+      "description": "Gölbaşı, Adıyaman, Türkiye'de köy",
+      "lat": 37.7601557,
+      "lon": 37.5481243,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1889068",
+      "label": "Bağlıca",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.935277777,
+      "lon": 38.277777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q97427604",
+      "label": "Bağözü",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.852222222,
+      "lon": 38.593055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1889127",
+      "label": "Bağpınar",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.59138889,
+      "lon": 38.31833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q55569472",
+      "label": "Bağpınar Bucağı",
+      "description": "sub-district (bucak) in Turkey",
+      "lat": 37.601666666,
+      "lon": 38.333055555,
+      "instanceOf": [
+        "ülkelerin üçüncü seviye idari alt bölümü"
+      ]
+    },
+    {
+      "qid": "Q98104560",
+      "label": "Bağpınar Kuyucak",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.666666666,
+      "lon": 38.283333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q98213232",
+      "label": "Bahri",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.507777777,
+      "lon": 38.114166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4883038",
+      "label": "Balkar",
+      "description": "town municipality in Gölbaşı, Adıyaman, Turkey",
+      "lat": 37.729611111,
+      "lon": 37.5635,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q4851124",
+      "label": "Balkaya",
+      "description": "Sincik, Adıyaman, Türkiye'de köy",
+      "lat": 38.068333333,
+      "lon": 38.586111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831811",
+      "label": "Ballı",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.877777777,
+      "lon": 38.891666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q32444258",
+      "label": "Bani Deresi",
+      "description": "Türkiye'de bir nehir",
+      "lat": 37.812777777,
+      "lon": 38.071388888,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q1890090",
+      "label": "Başlı",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.6366097,
+      "lon": 38.0700737,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4875371",
+      "label": "Başpınar",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.739166666,
+      "lon": 38.1125,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q134960651",
+      "label": "Battalhöyük",
+      "description": "Adıyaman merkezde höyük",
+      "lat": 37.6269454,
+      "lon": 38.1861411,
+      "instanceOf": [
+        "höyük"
+      ]
+    },
+    {
+      "qid": "Q1888629",
+      "label": "Battalhüyük",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.626111111,
+      "lon": 38.186666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q2224472",
+      "label": "Bayırlı",
+      "description": "Samsat, Adıyaman, Türkiye'de köy",
+      "lat": 37.545,
+      "lon": 38.382777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4821322",
+      "label": "Bebek",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.533055555,
+      "lon": 38.258611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131739220",
+      "label": "Bekir Bey Hamamı",
+      "description": "Besni'de hamam",
+      "lat": 37.6748009,
+      "lon": 37.8651772,
+      "instanceOf": [
+        "hamam"
+      ]
+    },
+    {
+      "qid": "Q1890965",
+      "label": "Belenli",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.673888888,
+      "lon": 38.713055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890448",
+      "label": "Belören",
+      "description": "Adıyaman, Gölbaşı ilçesinin beldesi",
+      "lat": 37.6372,
+      "lon": 37.5803,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q1891096",
+      "label": "Belören",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.635277777,
+      "lon": 38.590555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q55570189",
+      "label": "Belören Bucağı",
+      "lat": 37.6475,
+      "lon": 37.596944444,
+      "instanceOf": [
+        "ülkelerin üçüncü seviye idari alt bölümü"
+      ]
+    },
+    {
+      "qid": "Q4831500",
+      "label": "Bereketli",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.680833333,
+      "lon": 37.751666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q97427615",
+      "label": "Berete",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.515833333,
+      "lon": 37.956944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q2411923",
+      "label": "Besni",
+      "description": "district of Adıyaman, southeastern Turkey",
+      "lat": 37.691944444,
+      "lon": 37.861666666,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q49277264",
+      "label": "Besni",
+      "lat": 37.692777777,
+      "lon": 37.861111111,
+      "instanceOf": []
+    },
+    {
+      "qid": "Q816753",
+      "label": "Besni",
+      "description": "Adıyaman'ın bir ilçesi",
+      "lat": 37.694166666,
+      "lon": 37.861388888,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q131901865",
+      "label": "Besni Kalesi",
+      "description": "Besni'de kale",
+      "lat": 37.6729736,
+      "lon": 37.8638344,
+      "instanceOf": [
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q61072482",
+      "label": "Besni Ulu Camii",
+      "description": "Besni'de cami",
+      "lat": 37.674638888,
+      "lon": 37.864305555,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q4830697",
+      "label": "Beşgöze",
+      "description": "Gerger, Adıyaman, Türkiye'de köy",
+      "lat": 37.870277777,
+      "lon": 38.961388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4900436",
+      "label": "Beşikli",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.779166666,
+      "lon": 38.875,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1888944",
+      "label": "Beşkoz",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.731111111,
+      "lon": 37.769722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890326",
+      "label": "Beşyol",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.546388888,
+      "lon": 38.075833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31389309",
+      "label": "Beyaz Tepe",
+      "description": "Adıyaman, Türkiye'de tepe",
+      "lat": 38.01705,
+      "lon": 38.31814,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q4830833",
+      "label": "Beybostan",
+      "description": "Gerger, Adıyaman, Türkiye'de köy",
+      "lat": 37.954166666,
+      "lon": 39.027777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q32493846",
+      "label": "Bilman Çayı",
+      "description": "Türkiye'de bir nehir",
+      "lat": 37.983333333,
+      "lon": 38.366666666,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q32828956",
+      "label": "Birecik Baraj Gölü",
+      "description": "Türkiye'de baraj gölü",
+      "lat": 37.244444444,
+      "lon": 37.863888888,
+      "instanceOf": [
+        "baraj gölü"
+      ]
+    },
+    {
+      "qid": "Q1891139",
+      "label": "Boğazkaya",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.894166666,
+      "lon": 38.509722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1889171",
+      "label": "Boncuk",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.641111111,
+      "lon": 37.7975,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4832329",
+      "label": "Bostanlı",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.814166666,
+      "lon": 38.893611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1891117",
+      "label": "Boyundere",
+      "description": "Tut, Adıyaman, Türkiye'de köy",
+      "lat": 37.769402,
+      "lon": 37.939571,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q98119658",
+      "label": "Bozatlı",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.940277777,
+      "lon": 38.431666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830920",
+      "label": "Bozgedik",
+      "description": "Çelikhan, Adıyaman, Türkiye'de köy",
+      "lat": 38.086111111,
+      "lon": 38.285555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1888755",
+      "label": "Bozhüyük",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.626111111,
+      "lon": 38.296111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4832280",
+      "label": "Bozpınar",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.862777777,
+      "lon": 38.845277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831176",
+      "label": "Boztarla",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.671666666,
+      "lon": 38.653888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4952900",
+      "label": "Boztepe",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.730555555,
+      "lon": 38.491111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1891057",
+      "label": "Bölükyayla",
+      "description": "village in central district, Adıyaman, southeastern Turkey",
+      "lat": 37.88333333,
+      "lon": 38.48333333,
+      "instanceOf": [
+        "belde",
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q4821718",
+      "label": "Börkenek",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.685277777,
+      "lon": 38.098333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1889670",
+      "label": "Budaklı",
+      "description": "Gerger, Adıyaman, Türkiye'de köy",
+      "lat": 38.002222222,
+      "lon": 39.010555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830914",
+      "label": "Burçaklı",
+      "description": "Gerger, Adıyaman, Türkiye'de köy",
+      "lat": 38.038333333,
+      "lon": 38.955555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831425",
+      "label": "Burmapınar",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.938333333,
+      "lon": 38.6125,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31584289",
+      "label": "Burun Dağı",
+      "description": "Türkiye'de dağ",
+      "lat": 38.01622,
+      "lon": 38.31842,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q1888408",
+      "label": "Burunçayır",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.75,
+      "lon": 37.796388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4821467",
+      "label": "Büklüm",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.753333333,
+      "lon": 38.0875,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831718",
+      "label": "Büyükbağ",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.818333333,
+      "lon": 38.711666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q98214632",
+      "label": "Büyükbejyan",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.683333333,
+      "lon": 38.687777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890903",
+      "label": "Büyükbey",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.701388888,
+      "lon": 38.560277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4821775",
+      "label": "Büyükkavaklı",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.702222222,
+      "lon": 38.259444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q5005334",
+      "label": "Büyükkırıklı",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.818055555,
+      "lon": 38.157222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4832401",
+      "label": "Cankara",
+      "description": "Gölbaşı, Adıyaman, Türkiye'de köy",
+      "lat": 37.871388888,
+      "lon": 37.837222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131403372",
+      "label": "Celladın Köprüsü",
+      "description": "Besni'de köprü",
+      "lat": 37.6780777,
+      "lon": 37.8664818,
+      "instanceOf": [
+        "köprü"
+      ]
+    },
+    {
+      "qid": "Q48791990",
+      "label": "Cendere Çayı",
+      "description": "river in Adıyaman Province, Turkey",
+      "lat": 37.90114,
+      "lon": 38.61368,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q1058264",
+      "label": "Cendere Köprüsü",
+      "description": "Kâhta'da köprü",
+      "lat": 37.93292,
+      "lon": 38.60849,
+      "instanceOf": [
+        "Antik Roma binası",
+        "güverte kemer köprüsü",
+        "köprü (Antik Roma)",
+        "taş köprü"
+      ]
+    },
+    {
+      "qid": "Q32611177",
+      "label": "Cenderesuyu",
+      "description": "Türkiye'de bir nehir",
+      "lat": 37.87,
+      "lon": 38.62,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q4832220",
+      "label": "Cevizpınar",
+      "description": "Gerger, Adıyaman, Türkiye'de köy",
+      "lat": 38.177777777,
+      "lon": 39.171944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34965270",
+      "label": "Cohenek Pınarı",
+      "description": "spring in Adıyaman Province, Turkey",
+      "lat": 37.573055555,
+      "lon": 37.782777777,
+      "instanceOf": [
+        "kaynak"
+      ]
+    },
+    {
+      "qid": "Q136661495",
+      "label": "Cumhuriyet",
+      "description": "Adıyaman'ın Kâhta ilçesine bağlı mahalle",
+      "lat": 37.7695,
+      "lon": 38.619,
+      "instanceOf": [
+        "mahalle"
+      ]
+    },
+    {
+      "qid": "Q97428586",
+      "label": "Cumhuriyet",
+      "description": "village in Kâhta, Adıyaman Province, Turkey",
+      "lat": 37.804166666,
+      "lon": 38.738888888,
+      "instanceOf": [
+        "insan yerleşimi",
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890941",
+      "label": "Çakıreşme",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.641666666,
+      "lon": 38.686111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q3666527",
+      "label": "Çakırhüyük",
+      "description": "town municipality in Besni, Adıyaman, Turkey",
+      "lat": 37.5605016,
+      "lon": 37.8554771,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q6043626",
+      "label": "Çakırhüyük",
+      "description": "subdistrict in Besni, Adıyaman Province, Turkey",
+      "lat": 37.570555555,
+      "lon": 37.874444444,
+      "instanceOf": [
+        "bucak (Türkiye)"
+      ]
+    },
+    {
+      "qid": "Q98552606",
+      "label": "Çakmaklar",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.546944444,
+      "lon": 38.205555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831977",
+      "label": "Çaltılı",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.866666666,
+      "lon": 38.519166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1892889",
+      "label": "Çamdere",
+      "description": "Sincik, Adıyaman, Türkiye'de köy",
+      "lat": 37.944444444,
+      "lon": 38.523888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1889594",
+      "label": "Çamgazi",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.6775523,
+      "lon": 38.1341377,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1089587",
+      "label": "Çamgazi Barajı",
+      "description": "dam",
+      "lat": 37.68175,
+      "lon": 38.14115,
+      "instanceOf": [
+        "baraj"
+      ]
+    },
+    {
+      "qid": "Q4830879",
+      "label": "Çamiçi",
+      "description": "Gerger, Adıyaman, Türkiye'de köy",
+      "lat": 38.0375,
+      "lon": 38.939722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10838944",
+      "label": "Çamlıca",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.7175,
+      "lon": 38.745277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890533",
+      "label": "Çamlıca",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.724444444,
+      "lon": 37.970555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4822404",
+      "label": "Çamlıca",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.889023,
+      "lon": 38.333454,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q2214015",
+      "label": "Çampınar",
+      "description": "Çelikhan, Adıyaman, Türkiye'de köy",
+      "lat": 38.119722222,
+      "lon": 38.220555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4833958",
+      "label": "Çamuşçu",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.6,
+      "lon": 37.845555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890745",
+      "label": "Çamyurdu",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.849722222,
+      "lon": 38.118888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4832096",
+      "label": "Çardak",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.823055555,
+      "lon": 38.683333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q125536772",
+      "label": "Çarşı Cami",
+      "description": "Adıyaman'da tarihi cami",
+      "lat": 37.759025589,
+      "lon": 38.278100589,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q1891849",
+      "label": "Çat",
+      "description": "Sincik, Adıyaman, Türkiye'de köy",
+      "lat": 38.043888888,
+      "lon": 38.693888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q683722",
+      "label": "Çat Barajı",
+      "description": "Adıyaman'da baraj",
+      "lat": 38.06828,
+      "lon": 38.31223,
+      "instanceOf": [
+        "baraj"
+      ]
+    },
+    {
+      "qid": "Q4821508",
+      "label": "Çatalağaç",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.95789,
+      "lon": 38.304745,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831315",
+      "label": "Çatalağaç",
+      "description": "Gölbaşı, Adıyaman, Türkiye'de köy",
+      "lat": 37.644,
+      "lon": 37.494,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890278",
+      "label": "Çataltepe",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.728333333,
+      "lon": 38.593888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890374",
+      "label": "Çataltepe",
+      "description": "Gölbaşı, Adıyaman, Türkiye'de köy",
+      "lat": 37.810555555,
+      "lon": 37.598611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890647",
+      "label": "Çatbahçe",
+      "description": "Sincik, Adıyaman, Türkiye'de köy",
+      "lat": 37.97175,
+      "lon": 38.60569,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1891047",
+      "label": "Çaybaşı",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.677777777,
+      "lon": 38.527777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1888717",
+      "label": "Çayırlı",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.691111111,
+      "lon": 38.4525,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890253",
+      "label": "Çaykaya",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.676944444,
+      "lon": 37.722777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1889340",
+      "label": "Çaylı",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.651944444,
+      "lon": 38.386111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34824534",
+      "label": "Çedirge Dağı",
+      "description": "Türkiye'de dağ",
+      "lat": 37.7517,
+      "lon": 37.9592,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q34855234",
+      "label": "Çedirge Dağları",
+      "lat": 37.840555555,
+      "lon": 37.785555555,
+      "instanceOf": [
+        "sıradağ"
+      ]
+    },
+    {
+      "qid": "Q85550699",
+      "label": "Çelik Tren İstasyonu",
+      "description": "Adıyaman, Türkiye'de bir tren istasyonu",
+      "lat": 37.7003585,
+      "lon": 37.5086299,
+      "instanceOf": [
+        "tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q272782",
+      "label": "Çelikhan",
+      "description": "Adıyaman'ın ilçesi",
+      "lat": 38.034722222,
+      "lon": 38.245833333,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q116449235",
+      "label": "Çelikhan ilçesi",
+      "description": "Adıyaman'ın ilçesi",
+      "lat": 38.033333333,
+      "lon": 38.25,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q8077653",
+      "label": "Çelikköy",
+      "description": "Gölbaşı, Adıyaman, Türkiye'de köy",
+      "lat": 37.6975,
+      "lon": 37.567222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4822365",
+      "label": "Çemberlitaş",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.814722222,
+      "lon": 38.344166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q98106143",
+      "label": "Çınarik",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.793055555,
+      "lon": 38.169722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1891071",
+      "label": "Çıralık",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.804722222,
+      "lon": 38.542222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q8077745",
+      "label": "Çiçek",
+      "description": "Samsat, Adıyaman, Türkiye'de köy",
+      "lat": 37.656944444,
+      "lon": 38.544166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830723",
+      "label": "Çifthisar",
+      "description": "Gerger, Adıyaman, Türkiye'de köy",
+      "lat": 37.979444444,
+      "lon": 38.9125,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1891029",
+      "label": "Çiftlikköy",
+      "description": "Tut, Adıyaman, Türkiye'de köy",
+      "lat": 37.7773,
+      "lon": 37.8746,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4832239",
+      "label": "Çilboğaz",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.717777777,
+      "lon": 37.870555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6471545",
+      "label": "Çobandede",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.575,
+      "lon": 38.338055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831132",
+      "label": "Çobanpınarı",
+      "description": "Gerger, Adıyaman, Türkiye'de köy",
+      "lat": 37.934166666,
+      "lon": 38.863333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1891384",
+      "label": "Çomak",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.5243,
+      "lon": 37.9918,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890493",
+      "label": "Çorak",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.533333333,
+      "lon": 37.594444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34819801",
+      "label": "Çukur Dağ",
+      "description": "Türkiye'de dağ",
+      "lat": 38.022,
+      "lon": 38.4335,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q4832041",
+      "label": "Çukurtaş",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.863333333,
+      "lon": 38.568333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830814",
+      "label": "Dağdeviren",
+      "description": "Gerger, Adıyaman, Türkiye'de köy",
+      "lat": 38.009722222,
+      "lon": 38.970833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831090",
+      "label": "Dallarca",
+      "description": "Gerger, Adıyaman, Türkiye'de köy",
+      "lat": 38.096944444,
+      "lon": 39.112222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q5212119",
+      "label": "Damdırmaz",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.821111111,
+      "lon": 38.048888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1889702",
+      "label": "Damlacık",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.914166666,
+      "lon": 38.653888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q55586833",
+      "label": "Damlacık Bucağı",
+      "description": "sub-district (bucak) in Turkey",
+      "lat": 37.923333333,
+      "lon": 38.643333333,
+      "instanceOf": [
+        "ülkelerin üçüncü seviye idari alt bölümü"
+      ]
+    },
+    {
+      "qid": "Q139422249",
+      "label": "Damlacık Kervansarayı",
+      "description": "Kâhta'da kervansaray",
+      "lat": 37.907505795,
+      "lon": 38.617325019,
+      "instanceOf": [
+        "kervansaray"
+      ]
+    },
+    {
+      "qid": "Q98119757",
+      "label": "Damlıca",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.460555555,
+      "lon": 38.256111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4821364",
+      "label": "Dardağan",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.800277777,
+      "lon": 38.1575,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831515",
+      "label": "Dardağan",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.6675,
+      "lon": 38.781111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1888934",
+      "label": "Davuthan",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.738333333,
+      "lon": 38.081111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q32729323",
+      "label": "Değirmen Çayı",
+      "description": "Türkiye'de bir nehir",
+      "lat": 37.509722222,
+      "lon": 38.084166666,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q4831122",
+      "label": "Demirtaş",
+      "description": "Gerger, Adıyaman, Türkiye'de köy",
+      "lat": 38.131111111,
+      "lon": 39.071388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1888543",
+      "label": "Derinsu",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.877222222,
+      "lon": 38.390555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q32728632",
+      "label": "Devetarla Dere",
+      "description": "Türkiye'de bir nehir",
+      "lat": 37.602222222,
+      "lon": 37.494444444,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q10755474",
+      "label": "Dikenli",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.655833333,
+      "lon": 38.836944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1891129",
+      "label": "Dikilitaş",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.507222222,
+      "lon": 38.066666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1892449",
+      "label": "Dilektepe",
+      "description": "Sincik, Adıyaman, Türkiye'de köy",
+      "lat": 38.034515,
+      "lon": 38.511738,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1889727",
+      "label": "Dişbudak",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.678611111,
+      "lon": 38.350833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q5288305",
+      "label": "Dogankaya",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.702222222,
+      "lon": 38.0375,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831059",
+      "label": "Doğanca",
+      "description": "Samsat, Adıyaman, Türkiye'de köy",
+      "lat": 37.632777777,
+      "lon": 38.4625,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6774869",
+      "label": "Doğanlı",
+      "description": "mahalle (administrative quarter) in Kızıltepe, Mardin, southeastern Turkey",
+      "lat": 37.2651437,
+      "lon": 40.4849236,
+      "instanceOf": [
+        "mahalle"
+      ]
+    },
+    {
+      "qid": "Q98119363",
+      "label": "Doğanlı",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.965277777,
+      "lon": 38.304166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831861",
+      "label": "Doluca",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.909444444,
+      "lon": 38.591944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q71426159",
+      "label": "DoubleTree by Hilton Istanbul Topkapi",
+      "description": "Topkapı'da bir otel",
+      "lat": 41.02629,
+      "lon": 28.920536,
+      "instanceOf": [
+        "otel"
+      ]
+    },
+    {
+      "qid": "Q1889004",
+      "label": "Doyran",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.668333333,
+      "lon": 38.147777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831340",
+      "label": "Dörtyol",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.588611111,
+      "lon": 38.068888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4832360",
+      "label": "Dumlu",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.908333333,
+      "lon": 38.863055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4821748",
+      "label": "Durak",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.5184777,
+      "lon": 38.1929492,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31391061",
+      "label": "Durakdağı Tepe",
+      "description": "Adıyaman, Türkiye'de tepe",
+      "lat": 37.5252,
+      "lon": 38.2053,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q1888988",
+      "label": "Durukaynak",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.789166666,
+      "lon": 38.135277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q3674281",
+      "label": "Dutköy",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.726666666,
+      "lon": 38.5375,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q98119463",
+      "label": "Düzce",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.816666666,
+      "lon": 38.413888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q32189382",
+      "label": "Düzgünbaba Tepesi",
+      "description": "Adıyaman, Türkiye'de tepe",
+      "lat": 38.051111111,
+      "lon": 38.174166666,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q4830931",
+      "label": "Eceler",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.886111111,
+      "lon": 38.873611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890577",
+      "label": "Eğerli",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.633333333,
+      "lon": 37.733333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q32751649",
+      "label": "Eğri Çay",
+      "description": "Türkiye'de bir nehir",
+      "lat": 37.69,
+      "lon": 38.295555555,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q1888766",
+      "label": "Ekinci",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.586944444,
+      "lon": 38.155,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q5350434",
+      "label": "Ekinci",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.846666666,
+      "lon": 38.815555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q5511808",
+      "label": "Elbeyi",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.755555555,
+      "lon": 38.771111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830840",
+      "label": "Elçiler",
+      "description": "Tut, Adıyaman, Türkiye'de köy",
+      "lat": 37.781666666,
+      "lon": 38.0675,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31391068",
+      "label": "Elincikl Tepe",
+      "description": "Adıyaman, Türkiye'de tepe",
+      "lat": 37.8991,
+      "lon": 38.2592,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q1889058",
+      "label": "Elmacık",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.629722222,
+      "lon": 38.169166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890928",
+      "label": "Erikdere",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.832222222,
+      "lon": 38.626388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4832321",
+      "label": "Erikli",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.8675,
+      "lon": 38.804166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q30624336",
+      "label": "Erkenek Barajı",
+      "description": "Dam and hydroelectric plant in Turkey",
+      "lat": 37.90972222,
+      "lon": 37.81027778,
+      "instanceOf": [
+        "baraj"
+      ]
+    },
+    {
+      "qid": "Q1888832",
+      "label": "Esence",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.873888888,
+      "lon": 38.313611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4701587",
+      "label": "Esendere",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.873055555,
+      "lon": 38.645555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q5397630",
+      "label": "Esentepe",
+      "description": "village in central district, Adıyaman, southeastern Turkey",
+      "lat": 37.786666666,
+      "lon": 38.243611111,
+      "instanceOf": [
+        "insan yerleşimi",
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831414",
+      "label": "Eski Kâhta",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.950555555,
+      "lon": 38.653611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4821697",
+      "label": "Eskihüsnümansur",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.692222222,
+      "lon": 38.349166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831403",
+      "label": "Eskikent",
+      "description": "Gerger, Adıyaman, Türkiye'de köy",
+      "lat": 38.046944444,
+      "lon": 39.053611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4832353",
+      "label": "Eskiköy",
+      "description": "Sincik, Adıyaman, Türkiye'de köy",
+      "lat": 38.038611111,
+      "lon": 38.534166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q32751245",
+      "label": "Eskiköy Deresi",
+      "description": "Adıyaman, Türkiye'de nehir",
+      "lat": 37.59,
+      "lon": 38.102777777,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q135655776",
+      "label": "Eskisaray Camii",
+      "description": "Adıyaman merkezde cami",
+      "lat": 37.760335,
+      "lon": 38.2737,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q10759126",
+      "label": "Eskitaş",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.688055555,
+      "lon": 38.765277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31523916",
+      "label": "Evrisek Dağı",
+      "description": "mountain in Gerger, Adıyaman, Turkey",
+      "lat": 38.085,
+      "lon": 39.06,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q136605293",
+      "label": "Fatih",
+      "description": "Adıyaman'ın Çelikhan ilçesine bağlı mahalle",
+      "lat": 38.0334,
+      "lon": 38.245,
+      "instanceOf": [
+        "mahalle"
+      ]
+    },
+    {
+      "qid": "Q98271056",
+      "label": "Fatih",
+      "description": "Çelikhan, Adıyaman köyü",
+      "lat": 38.031388888,
+      "lon": 38.388888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139422259",
+      "label": "Fırlaz Höyük",
+      "description": "Adıyaman merkezde höyük",
+      "lat": 37.577759751,
+      "lon": 38.131994651,
+      "instanceOf": [
+        "höyük"
+      ]
+    },
+    {
+      "qid": "Q4832165",
+      "label": "Fıstıklı",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.665833333,
+      "lon": 38.6975,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890522",
+      "label": "Geçitli",
+      "description": "Gerger, Adıyaman, Türkiye'de köy",
+      "lat": 38.056111111,
+      "lon": 39.188888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831021",
+      "label": "Geçitli",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.563333333,
+      "lon": 38.057777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831185",
+      "label": "Geçitli",
+      "description": "Sincik, Adıyaman, Türkiye'de köy",
+      "lat": 38.128888888,
+      "lon": 38.529166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831030",
+      "label": "Gedikli",
+      "description": "Gölbaşı, Adıyaman, Türkiye'de köy",
+      "lat": 37.6325,
+      "lon": 37.659444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831991",
+      "label": "Geldibuldu",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.735277777,
+      "lon": 38.880833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q32765655",
+      "label": "Gelinboğan Dere",
+      "description": "Türkiye'de bir nehir",
+      "lat": 37.706388888,
+      "lon": 38.438611111,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q2408119",
+      "label": "Gerger",
+      "description": "district of Adıyaman, southeastern Turkey",
+      "lat": 38.033333333,
+      "lon": 39.033333333,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q963493",
+      "label": "Gerger",
+      "description": "Adıyaman'ın ilçesi",
+      "lat": 38.028611111,
+      "lon": 39.032777777,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q20473427",
+      "label": "Gerger Kalesi",
+      "description": "Gerger'de kale",
+      "lat": 37.957209,
+      "lon": 39.016335,
+      "instanceOf": [
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q4821341",
+      "label": "Girik",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.8415891,
+      "lon": 38.4150829,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q5626777",
+      "label": "Göçeri",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.783055555,
+      "lon": 38.747222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1888906",
+      "label": "Gökçay",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.939722222,
+      "lon": 38.288888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831294",
+      "label": "Gökçe",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.834722222,
+      "lon": 38.769444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830790",
+      "label": "Gölbağı",
+      "description": "Çelikhan, Adıyaman, Türkiye'de köy",
+      "lat": 38.073055555,
+      "lon": 38.234722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q519859",
+      "label": "Gölbaşı",
+      "description": "Adıyaman'ın ilçesi",
+      "lat": 37.783333333,
+      "lon": 37.65,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q2686000",
+      "label": "Gölbaşı (Adıyaman ilçesi)",
+      "description": "district of Adıyaman, southeastern Turkey",
+      "lat": 37.783055555,
+      "lon": 37.641111111,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q94578308",
+      "label": "Gölbaşı Gölleri Tabiat Parkı",
+      "description": "Tabiat Parki (05.01.0026)",
+      "lat": 37.741666666,
+      "lon": 37.536111111,
+      "instanceOf": [
+        "korunan alan",
+        "tabiat parkı"
+      ]
+    },
+    {
+      "qid": "Q85550702",
+      "label": "Gölbaşı Tren İstasyonu",
+      "description": "Adıyaman, Türkiye'de bir tren istasyonu",
+      "lat": 37.788541,
+      "lon": 37.6356137,
+      "instanceOf": [
+        "tarihî bina",
+        "tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q4831726",
+      "label": "Gölgeli",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.864166666,
+      "lon": 38.658888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1889446",
+      "label": "Gölpınar",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.683333333,
+      "lon": 38.4,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q2223880",
+      "label": "Göltarla",
+      "description": "Samsat, Adıyaman, Türkiye'de köy",
+      "lat": 37.608333333,
+      "lon": 38.440833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890058",
+      "label": "Gölyurt",
+      "description": "Gerger, Adıyaman, Türkiye'de köy",
+      "lat": 38.157777777,
+      "lon": 39.156388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q5626606",
+      "label": "Gönen",
+      "description": "Gerger, Adıyaman, Türkiye'de köy",
+      "lat": 38.036388888,
+      "lon": 39.123333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34872601",
+      "label": "Görgün Dağı",
+      "description": "Türkiye'de dağ",
+      "lat": 37.78,
+      "lon": 37.7808,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q1888556",
+      "label": "Gözebaşı",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.784444444,
+      "lon": 38.400277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34822561",
+      "label": "Gözebaşı Barajı",
+      "description": "dam in Turkey",
+      "lat": 37.815,
+      "lon": 38.407222222,
+      "instanceOf": [
+        "baraj"
+      ]
+    },
+    {
+      "qid": "Q1890148",
+      "label": "Gözpınar",
+      "description": "Gerger, Adıyaman, Türkiye'de köy",
+      "lat": 38.057222222,
+      "lon": 39.160833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q98123459",
+      "label": "Göztepe",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.828888888,
+      "lon": 38.150555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q5626798",
+      "label": "Güdülge",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.737222222,
+      "lon": 38.753611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q3666603",
+      "label": "Gülpınar",
+      "description": "Samsat, Adıyaman, Türkiye'de köy",
+      "lat": 37.575027,
+      "lon": 38.428665,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q32139173",
+      "label": "Gümele Tepe",
+      "description": "Adıyaman, Türkiye'de tepe",
+      "lat": 37.8398,
+      "lon": 37.7856,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q4831325",
+      "label": "Gümüşkaşık",
+      "description": "Gerger, Adıyaman, Türkiye'de köy",
+      "lat": 37.899166666,
+      "lon": 38.938333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4821430",
+      "label": "Gümüşkaya",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.423055555,
+      "lon": 38.173611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1891016",
+      "label": "Gümüşlü",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.653888888,
+      "lon": 38.08,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831052",
+      "label": "Gündoğdu",
+      "description": "Gerger, Adıyaman, Türkiye'de köy",
+      "lat": 37.965555555,
+      "lon": 38.898055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4822070",
+      "label": "Güneşli",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.78,
+      "lon": 38.121944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1889376",
+      "label": "Güneykaş",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.7526021,
+      "lon": 37.836385,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830756",
+      "label": "Güngörmüş",
+      "description": "Gerger, Adıyaman, Türkiye'de köy",
+      "lat": 37.985555555,
+      "lon": 38.848611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4832073",
+      "label": "Gürgenli",
+      "description": "Gerger, Adıyaman, Türkiye'de köy",
+      "lat": 37.979444444,
+      "lon": 38.835833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34873631",
+      "label": "Güz Dağı",
+      "description": "Türkiye'de dağ",
+      "lat": 37.733333333,
+      "lon": 37.666666666,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q1891005",
+      "label": "Güzelçay",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.6975,
+      "lon": 38.675555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890243",
+      "label": "Güzelsu",
+      "description": "Gerger, Adıyaman, Türkiye'de köy",
+      "lat": 37.878055555,
+      "lon": 38.916388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4822283",
+      "label": "Güzelyurt",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.696388888,
+      "lon": 38.243333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4832021",
+      "label": "Habipler",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.768333333,
+      "lon": 38.557222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4821880",
+      "label": "Hacıhalil",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.662222222,
+      "lon": 38.254722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4832215",
+      "label": "Hacıhalil",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.502777777,
+      "lon": 38.012222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q106904770",
+      "label": "Hacılar",
+      "description": "Gölbaşı'nda bir mahalle",
+      "lat": 39.77,
+      "lon": 32.722,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q34873692",
+      "label": "Hacımuhammet Dağı",
+      "description": "Türkiye'de dağ",
+      "lat": 37.825277777,
+      "lon": 37.929444444,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q4831735",
+      "label": "Hacıyusuf",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.667777777,
+      "lon": 38.571388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31521378",
+      "label": "Halof Dağı",
+      "description": "Türkiye'de dağ",
+      "lat": 37.916666666,
+      "lon": 38.55,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q31385772",
+      "label": "Hamikziyaret Tepesi",
+      "description": "Adıyaman, Türkiye'de tepe",
+      "lat": 37.914166666,
+      "lon": 38.79,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q1889474",
+      "label": "Hamzalar",
+      "description": "Gölbaşı, Adıyaman, Türkiye'de köy",
+      "lat": 37.917777777,
+      "lon": 37.669444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q98269542",
+      "label": "Hamzalar",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.672222222,
+      "lon": 38.774444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831374",
+      "label": "Harmanardı",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.7,
+      "lon": 37.908333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1891940",
+      "label": "Harmanlı",
+      "description": "Harmanlı, Adıyaman'ın Gölbaşı ilçesine bağlı belde ve bu beldenin merkezi olan beldedir. Beldenin bilinen eski adı Perveri olup halk dilinde Parvalı olarak da söylenir.  Mahalleleri ( Köyleri ) : Cumhuriyet Mahallesi Çakmak Kalemkaş Yeni Mahalle",
+      "lat": 37.8381,
+      "lon": 37.7436,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q1889392",
+      "label": "Hasancık",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.773888888,
+      "lon": 38.444166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34828239",
+      "label": "Hasancık Barajı",
+      "description": "dam in Turkey",
+      "lat": 37.771111111,
+      "lon": 38.434722222,
+      "instanceOf": [
+        "baraj"
+      ]
+    },
+    {
+      "qid": "Q6668862",
+      "label": "Hasandiğin",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.804444444,
+      "lon": 38.685833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q5678615",
+      "label": "Hasankendi",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.709166666,
+      "lon": 38.222777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890420",
+      "label": "Hasanlı",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.594166666,
+      "lon": 37.882777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830768",
+      "label": "Hasanlı",
+      "description": "Sincik, Adıyaman, Türkiye'de köy",
+      "lat": 37.970833333,
+      "lon": 38.504444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831355",
+      "label": "Hasköy",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.679722222,
+      "lon": 38.7925,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q2225842",
+      "label": "Havutlu",
+      "description": "Tut, Adıyaman, Türkiye'de köy",
+      "lat": 37.7707,
+      "lon": 37.912,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6100874",
+      "label": "Hayaz Höyük",
+      "description": "Samsat'ta höyük",
+      "lat": 37.519529466,
+      "lon": 38.494377136,
+      "instanceOf": [
+        "arkeolojik sit"
+      ]
+    },
+    {
+      "qid": "Q31588859",
+      "label": "Haydarlar Dağı",
+      "description": "Türkiye'de dağ",
+      "lat": 38.07151,
+      "lon": 38.97152,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q1891325",
+      "label": "Haydarlı",
+      "description": "Gölbaşı, Adıyaman, Türkiye'de köy",
+      "lat": 37.5952498,
+      "lon": 37.498012,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q85550691",
+      "label": "Haydarlı Tren İstasyonu",
+      "description": "Adıyaman, Türkiye'de bir tren istasyonu",
+      "lat": 37.5790651,
+      "lon": 37.4541972,
+      "instanceOf": [
+        "tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q25664086",
+      "label": "Hermizo",
+      "description": "hamlet in Gerger, Turkey",
+      "lat": 38.045473,
+      "lon": 39.168369,
+      "instanceOf": [
+        "küçük köy"
+      ]
+    },
+    {
+      "qid": "Q31389311",
+      "label": "Hisar Tepesi",
+      "description": "Adıyaman, Türkiye'de tepe",
+      "lat": 38.1207,
+      "lon": 38.3243,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q32176091",
+      "label": "Hüseyin Tepe",
+      "description": "Adıyaman, Türkiye'de tepe",
+      "lat": 37.918333333,
+      "lon": 38.5475,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q1891305",
+      "label": "Hüseyinli",
+      "description": "Sincik, Adıyaman, Türkiye'de köy",
+      "lat": 38.055277777,
+      "lon": 38.459722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q25625352",
+      "label": "Ilıcak",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.575,
+      "lon": 38.134444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q98119910",
+      "label": "Işıklı",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.447777777,
+      "lon": 38.233888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10773501",
+      "label": "Işıktepe",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.900277777,
+      "lon": 38.645833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4832287",
+      "label": "İkizce",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.795833333,
+      "lon": 38.838888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4818724",
+      "label": "İncebağ",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.686388888,
+      "lon": 38.429444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1888687",
+      "label": "İnceler",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.773333333,
+      "lon": 38.43,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q98271204",
+      "label": "İncirli",
+      "description": "Çelikhan, Adıyaman, Türkiye'de köy",
+      "lat": 38.012222222,
+      "lon": 38.407222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q127786819",
+      "label": "İndere Köyü Camii",
+      "description": "Merkez, Adıyaman'da cami",
+      "lat": 37.8077316,
+      "lon": 38.2493439,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q2224388",
+      "label": "İnlice",
+      "description": "Adıyaman, Sincik beldesi",
+      "lat": 37.9790334,
+      "lon": 38.4734357,
+      "instanceOf": [
+        "belde",
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q98106825",
+      "label": "İpekli",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.754166666,
+      "lon": 38.364722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831791",
+      "label": "İslamköy",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.699722222,
+      "lon": 38.549722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890573",
+      "label": "İzollu",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.525277777,
+      "lon": 37.932222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q127786839",
+      "label": "Kab Camii",
+      "description": "Merkez, Adıyaman'da cami",
+      "lat": 37.759594,
+      "lon": 38.2791367,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q25664089",
+      "label": "Kaf, Aldûş",
+      "description": "settlement in Turkey",
+      "lat": 38.071731,
+      "lon": 39.211816,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q25664088",
+      "label": "Kağındak",
+      "lat": 38.071731,
+      "lon": 39.211816,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q375432",
+      "label": "Kâhta",
+      "description": "Adıyaman ilinin bir ilçesi",
+      "lat": 37.780277777,
+      "lon": 38.621666666,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q15989053",
+      "label": "Kahta (ilçe)",
+      "description": "district of Adıyaman, southeastern Turkey",
+      "lat": 37.8006,
+      "lon": 38.7111,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q31189435",
+      "label": "Kahta Çayı",
+      "description": "Adıyaman, Türkiye'de nehir",
+      "lat": 37.85363,
+      "lon": 38.628317,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q34905551",
+      "label": "Kâhta Çayı",
+      "description": "Türkiye'de bir nehir",
+      "lat": 38.002222222,
+      "lon": 38.69,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q126823917",
+      "label": "Kahta Kalesi",
+      "description": "Kâhta'da kale",
+      "lat": 37.9479866,
+      "lon": 38.6533203,
+      "instanceOf": [
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q131402945",
+      "label": "Kâhta Köprüsü",
+      "description": "Kâhta'da köprü",
+      "lat": 37.9454575,
+      "lon": 38.6519547,
+      "instanceOf": [
+        "köprü"
+      ]
+    },
+    {
+      "qid": "Q98106292",
+      "label": "Kalburcu",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.838888888,
+      "lon": 38.394166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831098",
+      "label": "Kalecik",
+      "description": "Çelikhan, Adıyaman, Türkiye'de köy",
+      "lat": 38.1225,
+      "lon": 38.300277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31519879",
+      "label": "Kalecik Dağı",
+      "description": "Türkiye'de dağ",
+      "lat": 38.1167,
+      "lon": 39.125,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q31519635",
+      "label": "Kamberdede Tepe",
+      "lat": 37.7341,
+      "lon": 37.6849,
+      "instanceOf": [
+        "zirve"
+      ]
+    },
+    {
+      "qid": "Q35314064",
+      "label": "Kapıdere Çayı",
+      "description": "river in Adıyaman, southeastern Turkey",
+      "lat": 37.846388888,
+      "lon": 37.668888888,
+      "instanceOf": [
+        "dere"
+      ]
+    },
+    {
+      "qid": "Q31391058",
+      "label": "Kaplan Tepe",
+      "description": "Adıyaman, Türkiye'de tepe",
+      "lat": 37.7564,
+      "lon": 37.9046,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q1889039",
+      "label": "Karaağaç",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.831696,
+      "lon": 38.115997,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831281",
+      "label": "Karabahşılı",
+      "description": "Gölbaşı, Adıyaman, Türkiye'de köy",
+      "lat": 37.898055555,
+      "lon": 37.744444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831296",
+      "label": "Karaburun",
+      "description": "Gölbaşı, Adıyaman, Türkiye'de köy",
+      "lat": 37.7563,
+      "lon": 37.59,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831603",
+      "label": "Karacaören",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.703333333,
+      "lon": 38.646666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q49138392",
+      "label": "Karaçay Gediği",
+      "lat": 37.883333333,
+      "lon": 37.783333333,
+      "instanceOf": [
+        "geçit"
+      ]
+    },
+    {
+      "qid": "Q1891643",
+      "label": "Karaçayır",
+      "description": "Çelikhan, Adıyaman, Türkiye'de köy",
+      "lat": 38.045833333,
+      "lon": 38.406111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890306",
+      "label": "Karadut",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.928611111,
+      "lon": 38.788611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4821353",
+      "label": "Karagöl",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.721388888,
+      "lon": 38.138333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831195",
+      "label": "Karagöl",
+      "description": "Çelikhan, Adıyaman, Türkiye'de köy",
+      "lat": 38.078333333,
+      "lon": 38.413055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890667",
+      "label": "Karagüveç",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.608888888,
+      "lon": 37.758055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q132182704",
+      "label": "Karahöyük",
+      "description": "Adıyaman merkezde höyük",
+      "lat": 37.7266388,
+      "lon": 38.4048424,
+      "instanceOf": [
+        "höyük"
+      ]
+    },
+    {
+      "qid": "Q1888924",
+      "label": "Karahöyük",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.724444444,
+      "lon": 38.409166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34853777",
+      "label": "Karahöyük Barajı",
+      "description": "dam in Turkey",
+      "lat": 37.729166666,
+      "lon": 38.401111111,
+      "instanceOf": [
+        "baraj"
+      ]
+    },
+    {
+      "qid": "Q1889407",
+      "label": "Karakoç",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.654722222,
+      "lon": 38.209166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1893159",
+      "label": "Karaköse",
+      "description": "Sincik, Adıyaman, Türkiye'de köy",
+      "lat": 38.067222222,
+      "lon": 38.486111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1728921",
+      "label": "Karakuş Tümülüsü",
+      "description": "Adıyaman'da bulunan anıt mezar",
+      "lat": 37.869388888,
+      "lon": 38.588,
+      "instanceOf": [
+        "anıt mezar",
+        "arkeolojik sit",
+        "cenaze töreni için yapı",
+        "Hiyerotesyon",
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q4831771",
+      "label": "Karalar",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.491111111,
+      "lon": 37.593055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q98267262",
+      "label": "Karaman",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.828888888,
+      "lon": 38.896111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139422254",
+      "label": "Karapınar Höyük (Adıyaman)",
+      "description": "Adıyaman merkezde höyük",
+      "lat": 37.758610234,
+      "lon": 38.223057639,
+      "instanceOf": [
+        "höyük"
+      ]
+    },
+    {
+      "qid": "Q10777332",
+      "label": "Karataş",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.656944444,
+      "lon": 38.820277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831346",
+      "label": "Kargalı",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.581944444,
+      "lon": 37.813888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31385671",
+      "label": "Karlık Dağı (Adıyaman)",
+      "description": "Türkiye'de dağ",
+      "lat": 38.117222222,
+      "lon": 38.374166666,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q1888564",
+      "label": "Kaşköy",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.914467,
+      "lon": 38.418659,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890830",
+      "label": "Kaşlıca",
+      "description": "Tut, Adıyaman, Türkiye'de köy",
+      "lat": 37.8025,
+      "lon": 37.975,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830800",
+      "label": "Kaşyazı",
+      "description": "Gerger, Adıyaman, Türkiye'de köy",
+      "lat": 38.034444444,
+      "lon": 39.079166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4818767",
+      "label": "Kavak",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.982222222,
+      "lon": 38.195277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4832447",
+      "label": "Kavaklı",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.8925,
+      "lon": 38.835277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4821380",
+      "label": "Kayacık",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.704444444,
+      "lon": 38.097777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831625",
+      "label": "Kayadibi",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.943888888,
+      "lon": 38.701111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q98119990",
+      "label": "Kayadibi",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.921944444,
+      "lon": 38.409722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q98120292",
+      "label": "Kayalı",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.591944444,
+      "lon": 38.116944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6380485",
+      "label": "Kayaönü",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.805277777,
+      "lon": 38.191666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31588814",
+      "label": "Kedolan Tepesi",
+      "description": "Sincik, Türkiye'de tepe",
+      "lat": 38.0107009,
+      "lon": 38.6490581,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q31385649",
+      "label": "Kelebek Tepesi",
+      "description": "Adıyaman, Türkiye'de tepe",
+      "lat": 38.0948,
+      "lon": 38.2562,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q132088385",
+      "label": "Keleş Konağı",
+      "description": "Adıyaman merkezde konak",
+      "lat": 37.7586479,
+      "lon": 38.2752419,
+      "instanceOf": [
+        "konak",
+        "tarihî bina"
+      ]
+    },
+    {
+      "qid": "Q31391066",
+      "label": "Kemal Tepe",
+      "description": "Adıyaman, Türkiye'de tepe",
+      "lat": 37.8441,
+      "lon": 38.3549,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q1890434",
+      "label": "Kemerkaya",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.831666666,
+      "lon": 38.379722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831006",
+      "label": "Kesecik",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.578333333,
+      "lon": 38.047777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831364",
+      "label": "Kesertaş",
+      "description": "Gerger, Adıyaman, Türkiye'de köy",
+      "lat": 37.975833333,
+      "lon": 38.962777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q2224378",
+      "label": "Kesmetepe",
+      "description": "Besni beldesi",
+      "lat": 37.5453968,
+      "lon": 37.8403222,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q139431814",
+      "label": "Keysun Kalesi",
+      "description": "Besni'de kale",
+      "lat": 37.560546225,
+      "lon": 37.855859169,
+      "instanceOf": [
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q3814092",
+      "label": "Keysun Kalesi",
+      "description": "settlement in Turkey",
+      "lat": 37.5613131,
+      "lon": 37.8560268,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q4831436",
+      "label": "Kılıç",
+      "description": "Gerger, Adıyaman, Türkiye'de köy",
+      "lat": 37.850833333,
+      "lon": 38.950833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31515245",
+      "label": "Kımıl Tepe (38.10 N)",
+      "description": "mountain in Turkey; GeoNames ID = 307818",
+      "lat": 38.1,
+      "lon": 39.2,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q31515228",
+      "label": "Kımıl Tepe (38.12 N)",
+      "description": "Türkiye'de tepe",
+      "lat": 38.116666666,
+      "lon": 39.183333333,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q1888737",
+      "label": "Kındırali",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.760555555,
+      "lon": 38.132777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34858548",
+      "label": "Kınık Barajı",
+      "description": "dam in Turkey",
+      "lat": 37.792222222,
+      "lon": 38.425555555,
+      "instanceOf": [
+        "baraj"
+      ]
+    },
+    {
+      "qid": "Q261071",
+      "label": "Kırmacık",
+      "description": "Samsat, Adıyaman, Türkiye'de köy",
+      "lat": 37.534722222,
+      "lon": 38.462777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4822292",
+      "label": "Kızılcahöyük",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.6875,
+      "lon": 38.165555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6454819",
+      "label": "Kızılcapınar",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.723888888,
+      "lon": 38.353888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830993",
+      "label": "Kızılhisar",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.726944444,
+      "lon": 37.9025,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890546",
+      "label": "Kızılin",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.431111111,
+      "lon": 38.126111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131402896",
+      "label": "Kızılin Köprüsü",
+      "description": "Adıyaman merkezde köprü",
+      "lat": 37.44608,
+      "lon": 38.16325,
+      "instanceOf": [
+        "köprü",
+        "tarihî bina"
+      ]
+    },
+    {
+      "qid": "Q4831965",
+      "label": "Kızılkaya",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.496111111,
+      "lon": 38.028333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831166",
+      "label": "Kızılöz",
+      "description": "Samsat, Adıyaman, Türkiye'de köy",
+      "lat": 37.501111111,
+      "lon": 38.384166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6086784",
+      "label": "Kızılpınar",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.7291618,
+      "lon": 37.7786653,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4822338",
+      "label": "Koçali",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.92361111,
+      "lon": 38.25777778,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831700",
+      "label": "Koçtepe",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.889166666,
+      "lon": 38.662222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831785",
+      "label": "Konacık",
+      "description": "Gerger, Adıyaman, Türkiye'de köy",
+      "lat": 38.117222222,
+      "lon": 39.214444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4832383",
+      "label": "Konuklu",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.6,
+      "lon": 37.933333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831159",
+      "label": "Korucak",
+      "description": "Çelikhan, Adıyaman, Türkiye'de köy",
+      "lat": 38.065833333,
+      "lon": 38.375277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4819694",
+      "label": "Koruköy",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.845833333,
+      "lon": 38.283055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831239",
+      "label": "Korulu",
+      "description": "Gerger, Adıyaman, Türkiye'de köy",
+      "lat": 37.881944444,
+      "lon": 38.970277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830869",
+      "label": "Koşarlar",
+      "description": "Gerger, Adıyaman, Türkiye'de köy",
+      "lat": 38.022222222,
+      "lon": 38.906111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1892934",
+      "label": "Kovanoluk",
+      "description": "Samsat, Adıyaman, Türkiye'de köy",
+      "lat": 37.576388888,
+      "lon": 38.532777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890219",
+      "label": "Kozağaç",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.9075,
+      "lon": 38.550833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1888898",
+      "label": "Kozan",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.915277777,
+      "lon": 38.379722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831275",
+      "label": "Köklüce",
+      "description": "Gerger, Adıyaman, Türkiye'de köy",
+      "lat": 37.926388888,
+      "lon": 38.987222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4821659",
+      "label": "Kömür",
+      "description": "Adıyaman merkez köyü",
+      "lat": 37.86722222,
+      "lon": 38.42833333,
+      "instanceOf": [
+        "belde",
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q32210196",
+      "label": "Kömür Tepe",
+      "description": "Adıyaman, Türkiye'de tepe",
+      "lat": 37.825,
+      "lon": 38.0092,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q1890614",
+      "label": "Köseceli",
+      "description": "town municipality in Besni, Adıyaman, Turkey",
+      "lat": 37.5575359,
+      "lon": 37.728907,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q4831344",
+      "label": "Köseler",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.700277777,
+      "lon": 38.625,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q2224366",
+      "label": "Köseli",
+      "description": "Tut, Adıyaman, Türkiye'de köy",
+      "lat": 37.765833333,
+      "lon": 38.040833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6595209",
+      "label": "Kösüklü",
+      "description": "Gölbaşı, Adıyaman, Türkiye'de köy",
+      "lat": 37.666666666,
+      "lon": 37.489444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890385",
+      "label": "Köşeuşağı",
+      "description": "Çelikhan, Adıyaman, Türkiye'de köy",
+      "lat": 38.054722222,
+      "lon": 38.287777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q85550705",
+      "label": "Kumlu Tren İstasyonu",
+      "description": "Adıyaman, Türkiye'de bir tren istasyonu",
+      "lat": 37.864335,
+      "lon": 37.6927191,
+      "instanceOf": [
+        "tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q4830962",
+      "label": "Kurugöl",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.645,
+      "lon": 37.761944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1888678",
+      "label": "Kuşakkaya",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.811749,
+      "lon": 38.133907,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10782909",
+      "label": "Kuştepe",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.743611111,
+      "lon": 38.428333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890772",
+      "label": "Kuştepe",
+      "description": "Samsat, Adıyaman, Türkiye'de köy",
+      "lat": 37.524722222,
+      "lon": 38.395555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890506",
+      "label": "Kutluca",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.5925,
+      "lon": 37.977222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4821282",
+      "label": "Kuyucak",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.86111111,
+      "lon": 38.34361111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6600437",
+      "label": "Kuyulu",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.506388888,
+      "lon": 38.225277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831383",
+      "label": "Kuzevleri",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.751666666,
+      "lon": 37.695,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q98212892",
+      "label": "Küçükhasancık",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.769722222,
+      "lon": 38.438333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890398",
+      "label": "Küçükören",
+      "description": "Gölbaşı, Adıyaman, Türkiye'de köy",
+      "lat": 37.643611111,
+      "lon": 37.453055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139422261",
+      "label": "Külaf Höyük",
+      "description": "Adıyaman merkezde höyük",
+      "lat": 37.624574414,
+      "lon": 38.101431298,
+      "instanceOf": [
+        "höyük"
+      ]
+    },
+    {
+      "qid": "Q98121086",
+      "label": "Külafhüyük",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.626111111,
+      "lon": 38.123055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830941",
+      "label": "Kütüklü",
+      "description": "Gerger, Adıyaman, Türkiye'de köy",
+      "lat": 37.954444444,
+      "lon": 38.806111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6095128",
+      "label": "Levzin Höyük",
+      "description": "Besni'de höyük",
+      "lat": 37.581997288,
+      "lon": 37.922401428,
+      "instanceOf": [
+        "arkeolojik sit"
+      ]
+    },
+    {
+      "qid": "Q98118238",
+      "label": "Lokman",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.7036284,
+      "lon": 38.3212719,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131390538",
+      "label": "Mahmud Ensari Türbesi Adıyaman",
+      "description": "Adıyaman merkezde türbe",
+      "lat": 37.7560776,
+      "lon": 38.3555054,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q98121974",
+      "label": "Malpınarı",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.509444444,
+      "lon": 38.1525,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31838811",
+      "label": "Malpınarı Kaya Yazıtları",
+      "description": "Geç Hitit dönemine ait hiyeroglif yazıt",
+      "lat": 37.511138888,
+      "lon": 38.149444444,
+      "instanceOf": [
+        "heykel"
+      ]
+    },
+    {
+      "qid": "Q131391728",
+      "label": "Mansur Bin Cavena Türbesi",
+      "description": "Adıyaman merkezde türbe",
+      "lat": 37.7612877,
+      "lon": 38.2777672,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q136806476",
+      "label": "Menderes",
+      "description": "mahalle (administrative quarter) in Kâhta, Adıyaman, southeastern Turkey",
+      "lat": 37.786,
+      "lon": 38.633,
+      "instanceOf": [
+        "mahalle"
+      ]
+    },
+    {
+      "qid": "Q3677919",
+      "label": "Menzil",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.769166666,
+      "lon": 38.763055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q2225129",
+      "label": "Meryemuşağı",
+      "description": "Tut, Adıyaman, Türkiye'de köy",
+      "lat": 37.8017118,
+      "lon": 37.8575244,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1888844",
+      "label": "Mestan",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.988611111,
+      "lon": 38.211388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1891463",
+      "label": "Meydan",
+      "description": "Gölbaşı, Adıyaman, Türkiye'de köy",
+      "lat": 37.876111111,
+      "lon": 37.6425,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890314",
+      "label": "Mutlu",
+      "description": "Çelikhan, Adıyaman, Türkiye'de köy",
+      "lat": 38.048055555,
+      "lon": 38.398055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890354",
+      "label": "Mülkköy",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.736666666,
+      "lon": 38.618888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830951",
+      "label": "Nakışlı",
+      "description": "Gerger, Adıyaman, Türkiye'de köy",
+      "lat": 38.016111111,
+      "lon": 38.858055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890990",
+      "label": "Narince",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.8825,
+      "lon": 38.759166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831141",
+      "label": "Narlı",
+      "description": "Sincik, Adıyaman, Türkiye'de köy",
+      "lat": 38.063055555,
+      "lon": 38.549722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10797315",
+      "label": "Narlıdere",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.856666666,
+      "lon": 38.737222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890014",
+      "label": "Narsırtı",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.709722222,
+      "lon": 38.591111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q207917",
+      "label": "Nemrut Dağı",
+      "description": "Adıyaman ilindeki Kahta ilçesi yakınlarında Ankar dağları civarında bir dağ",
+      "lat": 37.980738888,
+      "lon": 38.740830555,
+      "instanceOf": [
+        "arkeolojik sit",
+        "dağ",
+        "kutsal alan"
+      ]
+    },
+    {
+      "qid": "Q19802324",
+      "label": "Nemrut Dağı Millî Parkı",
+      "description": "Türkiye'de millî park",
+      "lat": 37.981666666,
+      "lon": 38.741111111,
+      "instanceOf": [
+        "millî park (Türkiye)"
+      ]
+    },
+    {
+      "qid": "Q133826563",
+      "label": "Nemrut Dağı oturan heykelleri",
+      "description": "group of sculptures in Turkey, Nemrut (Eastern terrace)",
+      "lat": 37.981014,
+      "lon": 38.741508,
+      "instanceOf": [
+        "group of sculptures"
+      ]
+    },
+    {
+      "qid": "Q1151606",
+      "label": "Nevali Çori",
+      "description": "Hilvan'da höyük ve ören yeri",
+      "lat": 37.518333333,
+      "lon": 38.605555555,
+      "instanceOf": [
+        "arkeolojik sit"
+      ]
+    },
+    {
+      "qid": "Q17017335",
+      "label": "Nissibi Köprüsü",
+      "description": "Fırat Nehri üzerindeki gergin eğik askılı bir köprü",
+      "lat": 37.898888888,
+      "lon": 38.974444444,
+      "instanceOf": [
+        "Gergin eğik askılı köprü",
+        "karayol köprüsü"
+      ]
+    },
+    {
+      "qid": "Q4821703",
+      "label": "Olgunlar",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.835555555,
+      "lon": 38.355833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4821332",
+      "label": "Oluklu",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.835,
+      "lon": 38.218055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4832117",
+      "label": "Oluklu",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.747777777,
+      "lon": 38.704722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831416",
+      "label": "Onevler",
+      "description": "Gerger, Adıyaman, Türkiye'de köy",
+      "lat": 38.096944444,
+      "lon": 39.153333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1889462",
+      "label": "Ormaniçi",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.856388888,
+      "lon": 38.304444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831175",
+      "label": "Ortaca",
+      "description": "Gerger, Adıyaman, Türkiye'de köy",
+      "lat": 38.163333333,
+      "lon": 39.243888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831797",
+      "label": "Ortanca",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.772222222,
+      "lon": 38.580555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1891060",
+      "label": "Ovacık",
+      "description": "Samsat, Adıyaman, Türkiye'de köy",
+      "lat": 37.558055555,
+      "lon": 38.441666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831450",
+      "label": "Ovacık",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.6475,
+      "lon": 38.488888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q7116218",
+      "label": "Oyalı",
+      "description": "village in Besni, Adıyaman, southeastern Turkey",
+      "lat": 37.7098,
+      "lon": 37.8122,
+      "instanceOf": [
+        "insan yerleşimi",
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831307",
+      "label": "Oymaklı",
+      "description": "Gerger, Adıyaman, Türkiye'de köy",
+      "lat": 37.9525,
+      "lon": 39.009166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890625",
+      "label": "Oyratlı",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.6325,
+      "lon": 37.841111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890028",
+      "label": "Ozan",
+      "description": "Gölbaşı, Adıyaman, Türkiye'de köy",
+      "lat": 37.8216,
+      "lon": 37.6802,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q2225764",
+      "label": "Öğütlü",
+      "description": "Tut, Adıyaman, Türkiye'de köy",
+      "lat": 37.77,
+      "lon": 38.001388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131390540",
+      "label": "Öksüz İbrahim Baba Türbesi",
+      "description": "Adıyaman merkezde türbe",
+      "lat": 37.7602596,
+      "lon": 38.2753868,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q8002185",
+      "label": "Ören",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.467777777,
+      "lon": 38.112777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890784",
+      "label": "Örenli",
+      "description": "Gölbaşı, Adıyaman, Türkiye'de köy",
+      "lat": 37.749166666,
+      "lon": 37.633333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890267",
+      "label": "Palanlı",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.8325,
+      "lon": 38.309444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4821452",
+      "label": "Paşamezrası",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.666111111,
+      "lon": 38.206111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1889909",
+      "label": "Payamlı",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.75,
+      "lon": 38.139722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1587735",
+      "label": "Perre",
+      "description": "antik kent",
+      "lat": 37.79166667,
+      "lon": 38.30111111,
+      "instanceOf": [
+        "antik kent"
+      ]
+    },
+    {
+      "qid": "Q130596636",
+      "label": "Perre Roma Çeşmesi",
+      "description": "Adıyaman merkezde çeşme",
+      "lat": 37.7992401,
+      "lon": 38.2971802,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q136547408",
+      "label": "Pınarbaşı",
+      "description": "Adıyaman'ın Besni ilçesine bağlı mahalle",
+      "lat": 37.688,
+      "lon": 37.86,
+      "instanceOf": [
+        "mahalle"
+      ]
+    },
+    {
+      "qid": "Q1891782",
+      "label": "Pınarbaşı",
+      "description": "Adıyaman ilinin Çelikhan ilçesine bağlı bir belde",
+      "lat": 38.0297,
+      "lon": 38.1821,
+      "instanceOf": [
+        "belde",
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830887",
+      "label": "Pınarbaşı",
+      "description": "Adıyaman'ın Besni ilçesine bağlı köy",
+      "lat": 37.571666666,
+      "lon": 37.652222222,
+      "instanceOf": [
+        "insan yerleşimi",
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6454692",
+      "label": "Pınarbaşı",
+      "description": "Sincik, Adıyaman, Türkiye'de köy",
+      "lat": 37.988,
+      "lon": 38.691,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1888865",
+      "label": "Pınaryayla",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.894444444,
+      "lon": 38.461111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31391064",
+      "label": "Pirali Tepe",
+      "description": "Adıyaman, Türkiye'de tepe",
+      "lat": 37.63621,
+      "lon": 38.26761,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q49319698",
+      "label": "Pirin Mağaraları",
+      "lat": 37.794722222,
+      "lon": 38.297777777,
+      "instanceOf": [
+        "mağara"
+      ]
+    },
+    {
+      "qid": "Q7302349",
+      "label": "Recep",
+      "description": "Çelikhan, Adıyaman, Türkiye'de köy",
+      "lat": 37.986666666,
+      "lon": 38.359722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1888777",
+      "label": "Rezip",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.8725,
+      "lon": 38.281388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q132735512",
+      "label": "Roma Köprüsü, Besni",
+      "description": "Besni'de köprü",
+      "lat": 37.6718559,
+      "lon": 37.8655891,
+      "instanceOf": [
+        "köprü",
+        "tarihî bina"
+      ]
+    },
+    {
+      "qid": "Q131390541",
+      "label": "Safvan Bin Muattal Türbesi",
+      "description": "Samsat'ta türbe",
+      "lat": 37.6390581,
+      "lon": 38.517381,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q31391070",
+      "label": "Sakal Tepe",
+      "description": "Adıyaman, Türkiye'de tepe",
+      "lat": 37.9484,
+      "lon": 38.3256,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q6580286",
+      "label": "Sakız",
+      "description": "Sincik, Adıyaman, Türkiye'de köy",
+      "lat": 38.073333333,
+      "lon": 38.611666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890227",
+      "label": "Salkımbağı",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.83,
+      "lon": 38.575,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1026347",
+      "label": "Samosata",
+      "description": "şehir",
+      "lat": 37.564519,
+      "lon": 38.471342,
+      "instanceOf": [
+        "antik kent",
+        "arkeolojik sit"
+      ]
+    },
+    {
+      "qid": "Q667098",
+      "label": "Samsat",
+      "description": "Adıyaman ilçesi",
+      "lat": 37.579166666,
+      "lon": 38.4825,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q2797741",
+      "label": "Samsat (ilçe)",
+      "description": "district of Adıyaman, southeastern Turkey",
+      "lat": 37.578333333,
+      "lon": 38.480833333,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q49108237",
+      "label": "Samsat ilçesi",
+      "lat": 37.585555555,
+      "lon": 38.489444444,
+      "instanceOf": [
+        "yinelenen Wikimedia sayfası"
+      ]
+    },
+    {
+      "qid": "Q4831850",
+      "label": "Saraycık",
+      "description": "Gerger, Adıyaman, Türkiye'de köy",
+      "lat": 38.025277777,
+      "lon": 38.888333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31507415",
+      "label": "Sarıdağ (Adıyaman)",
+      "description": "Türkiye'de dağ",
+      "lat": 37.875277777,
+      "lon": 38.220555555,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q1889049",
+      "label": "Sarıharman",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.715833333,
+      "lon": 38.461944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1888495",
+      "label": "Sarıkaya",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.978888888,
+      "lon": 38.176944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q7424912",
+      "label": "Sarıkaya",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.537222222,
+      "lon": 38.120277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831594",
+      "label": "Sarısu",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.707777777,
+      "lon": 38.502777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890159",
+      "label": "Sarıyaprak",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.5882066,
+      "lon": 37.7340213,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1891715",
+      "label": "Savran",
+      "description": "Gölbaşı, Adıyaman, Türkiye'de köy",
+      "lat": 37.806388888,
+      "lon": 37.5375,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4820349",
+      "label": "Savran",
+      "description": "village in central district, Afyonkarahisar, western Turkey",
+      "lat": 38.65,
+      "lon": 30.35,
+      "instanceOf": [
+        "belde",
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831393",
+      "label": "Sayören",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.487777777,
+      "lon": 38.151111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q98123390",
+      "label": "Serhatlı",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.803611111,
+      "lon": 38.435,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890813",
+      "label": "Serince",
+      "description": "Sincik, Adıyaman, Türkiye'de köy",
+      "lat": 38.054722222,
+      "lon": 38.605277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q7454839",
+      "label": "Serindere",
+      "description": "Adıyaman'ın Sincik ilçesine bağlı bir mahalle",
+      "lat": 38.0297,
+      "lon": 38.6513,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831208",
+      "label": "Seyitmahmut",
+      "description": "Gerger, Adıyaman, Türkiye'de köy",
+      "lat": 37.940833333,
+      "lon": 38.966944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831616",
+      "label": "Sıraca",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.840277777,
+      "lon": 38.7575,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4832066",
+      "label": "Sırakaya",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.922777777,
+      "lon": 38.687777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1010479",
+      "label": "Sincik",
+      "description": "Adıyaman ilçesi",
+      "lat": 38.0288459,
+      "lon": 38.6196259,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q49278223",
+      "label": "Sincik",
+      "lat": 38.036388888,
+      "lon": 38.6125,
+      "instanceOf": []
+    },
+    {
+      "qid": "Q28076961",
+      "label": "Sincik İlçesi",
+      "description": "district of Adıyaman, southeastern Turkey",
+      "lat": 38.033333333,
+      "lon": 38.616666666,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q109521521",
+      "label": "Sofraz Anıt Mezarı",
+      "description": "Besni'de anıt mezar, tümülüs",
+      "lat": 37.6266708,
+      "lon": 37.9833755,
+      "instanceOf": [
+        "anıt mezar",
+        "antik kent",
+        "arkeolojik sit",
+        "müze",
+        "tümülüs"
+      ]
+    },
+    {
+      "qid": "Q85550695",
+      "label": "Söğütlü Tren İstasyonu",
+      "description": "Adıyaman, Türkiye'de bir tren istasyonu",
+      "lat": 37.6575915,
+      "lon": 37.457024,
+      "instanceOf": [
+        "tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q1890801",
+      "label": "Söğütlübahçe",
+      "description": "Sincik, Adıyaman, Türkiye'de köy",
+      "lat": 37.970833333,
+      "lon": 38.620555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1891295",
+      "label": "Subaşı",
+      "description": "Sincik, Adıyaman, Türkiye'de köy",
+      "lat": 38.018888888,
+      "lon": 38.710833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34856755",
+      "label": "Suçıkanın Dere",
+      "description": "Türkiye'de bir nehir",
+      "lat": 37.668333333,
+      "lon": 37.743888888,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q1890135",
+      "label": "Sugözü",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.6678286,
+      "lon": 37.7904335,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4832388",
+      "label": "Susuz",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.641666666,
+      "lon": 38.737777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q2224416",
+      "label": "Sutepe",
+      "description": "Gerger, Adıyaman, Türkiye'de köy",
+      "lat": 37.944444444,
+      "lon": 38.801944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890591",
+      "label": "Suvarlı",
+      "description": "town municipality in Besni, Adıyaman, Turkey",
+      "lat": 37.5380887,
+      "lon": 37.633484,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q4831232",
+      "label": "Şahinbeyler",
+      "description": "Sincik, Adıyaman, Türkiye'de köy",
+      "lat": 38.055277777,
+      "lon": 38.446388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6445427",
+      "label": "Şahintepe",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.721944444,
+      "lon": 38.616666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830604",
+      "label": "Şahkolu",
+      "description": "Sincik, Adıyaman, Türkiye'de köy",
+      "lat": 38.014731,
+      "lon": 38.679422,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890635",
+      "label": "Şambayat",
+      "description": "Besni'nin beldesi",
+      "lat": 37.6833,
+      "lon": 38.05,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q98442572",
+      "label": "Şemikan",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.884722222,
+      "lon": 38.2925,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10842773",
+      "label": "Şenköy",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.671666666,
+      "lon": 38.635833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831020",
+      "label": "Şerefhan",
+      "description": "Çelikhan, Adıyaman, Türkiye'de köy",
+      "lat": 38.086944444,
+      "lon": 38.331944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1888877",
+      "label": "Şerefli",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.803888888,
+      "lon": 38.083611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131391710",
+      "label": "Şeyh Abdurrahman Erzincani Türbesi",
+      "description": "Adıyaman merkezde türbe",
+      "lat": 37.8061829,
+      "lon": 38.2488747,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q1889433",
+      "label": "Taşgedik",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.8547547,
+      "lon": 38.311957,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830746",
+      "label": "Taşkale",
+      "description": "Sincik, Adıyaman, Türkiye'de köy",
+      "lat": 38.038441,
+      "lon": 38.721481,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q132752651",
+      "label": "Taşkale Hanı",
+      "description": "Sincik'te kervansaray",
+      "lat": 38.029614,
+      "lon": 38.717308,
+      "instanceOf": [
+        "kervansaray"
+      ]
+    },
+    {
+      "qid": "Q139422004",
+      "label": "Taşkale Hanı 2",
+      "description": "Sincik'te kervansaray",
+      "lat": 38.032501544,
+      "lon": 38.719687591,
+      "instanceOf": [
+        "kervansaray"
+      ]
+    },
+    {
+      "qid": "Q139422006",
+      "label": "Taşkale Köprüsü",
+      "description": "Sincik'te köprü",
+      "lat": 38.030341091,
+      "lon": 38.718375436,
+      "instanceOf": [
+        "köprü"
+      ]
+    },
+    {
+      "qid": "Q2223888",
+      "label": "Taşkuyu",
+      "description": "Samsat, Adıyaman, Türkiye'de köy",
+      "lat": 37.619444444,
+      "lon": 38.501388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831238",
+      "label": "Taşlıca",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.8736,
+      "lon": 38.5899,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q97428213",
+      "label": "Taşlıçay",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.744722222,
+      "lon": 38.784166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890461",
+      "label": "Taşlıyazı",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.718333333,
+      "lon": 37.95,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1889029",
+      "label": "Taşpınar",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.694722222,
+      "lon": 38.295,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q98123021",
+      "label": "Tecir",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.676388888,
+      "lon": 38.297777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831249",
+      "label": "Teğmenli",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.897222222,
+      "lon": 38.604722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830893",
+      "label": "Tekağaç",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.625277777,
+      "lon": 38.045833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10824327",
+      "label": "Teknecik",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.853333333,
+      "lon": 38.8975,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1888956",
+      "label": "Tekpınar",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.7690735,
+      "lon": 38.1789187,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31385423",
+      "label": "Temilbel Tepe",
+      "description": "Adıyaman, Türkiye'de tepe",
+      "lat": 37.9283,
+      "lon": 38.9276,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q2224356",
+      "label": "Tepecik",
+      "description": "Tut, Adıyaman, Türkiye'de köy",
+      "lat": 37.798888888,
+      "lon": 38.0525,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890978",
+      "label": "Tepeönü",
+      "description": "Samsat, Adıyaman, Türkiye'de köy",
+      "lat": 37.605833333,
+      "lon": 38.538611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4788351",
+      "label": "Terman",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.757222222,
+      "lon": 38.3775,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139432672",
+      "label": "Tharsa",
+      "description": "Adıyaman merkezde antik kent",
+      "lat": 37.506309618,
+      "lon": 38.226456194,
+      "instanceOf": [
+        "antik kent"
+      ]
+    },
+    {
+      "qid": "Q61359817",
+      "label": "Tilak",
+      "description": "hamlet in Gerger, Adıyaman, Turkey",
+      "lat": 37.8731418,
+      "lon": 38.9407623,
+      "instanceOf": [
+        "küçük köy"
+      ]
+    },
+    {
+      "qid": "Q6096173",
+      "label": "Tille Höyük",
+      "description": "Kâhta'da höyük",
+      "lat": 37.7333,
+      "lon": 38.8833,
+      "instanceOf": [
+        "arkeolojik sit",
+        "insan yerleşimi",
+        "miras"
+      ]
+    },
+    {
+      "qid": "Q1890367",
+      "label": "Tokar",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.585833333,
+      "lon": 38.021666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831301",
+      "label": "Toklu",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.633888888,
+      "lon": 37.806388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q132134559",
+      "label": "Toktamış Camii",
+      "description": "Besni'de cami, kalıntı",
+      "lat": 37.678215,
+      "lon": 37.8663979,
+      "instanceOf": [
+        "cami",
+        "harabe"
+      ]
+    },
+    {
+      "qid": "Q4831289",
+      "label": "Topkapı",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.521111111,
+      "lon": 38.090277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4821553",
+      "label": "Toptepe",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.825833333,
+      "lon": 38.363611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1891107",
+      "label": "Tuğlu",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.775,
+      "lon": 38.791111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q98270577",
+      "label": "Turanlı",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.739722222,
+      "lon": 38.648611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139432687",
+      "label": "Turuş Kaya Mezarları",
+      "description": "Adıyaman merkezde kaya mezarı",
+      "lat": 37.4879875,
+      "lon": 38.2276115,
+      "instanceOf": [
+        "kaya mezarı"
+      ]
+    },
+    {
+      "qid": "Q1023319",
+      "label": "Tut",
+      "description": "Adıyaman'ın ilçesi",
+      "lat": 37.796666666,
+      "lon": 37.915,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q116044330",
+      "label": "Tut ilçesi",
+      "description": "Adıyaman'ın ilçesi",
+      "lat": 37.8,
+      "lon": 37.916666666,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q49109680",
+      "label": "Tut ilçesi",
+      "lat": 37.805277777,
+      "lon": 37.923055555,
+      "instanceOf": [
+        "yinelenen Wikimedia sayfası"
+      ]
+    },
+    {
+      "qid": "Q61072489",
+      "label": "Tut Ulu Camii",
+      "description": "Tut'ta cami",
+      "lat": 37.794277777,
+      "lon": 37.914888888,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q132752785",
+      "label": "Tuz Hanı, Adıyaman",
+      "description": "Adıyaman merkezde kervansaray",
+      "lat": 37.7589493,
+      "lon": 38.2788544,
+      "instanceOf": [
+        "kervansaray"
+      ]
+    },
+    {
+      "qid": "Q7862506",
+      "label": "Tütenocak",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.883333333,
+      "lon": 38.688055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4822358",
+      "label": "Uğurca",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.556388888,
+      "lon": 38.166666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q98271344",
+      "label": "Uğurlu",
+      "description": "Sincik, Adıyaman, Türkiye'de köy",
+      "lat": 38.057222222,
+      "lon": 38.459166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31385390",
+      "label": "Ulubaba Tepe",
+      "description": "Adıyaman, Türkiye'de tepe",
+      "lat": 37.950833333,
+      "lon": 38.158333333,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q1888573",
+      "label": "Uludam",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.763611111,
+      "lon": 38.456111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831681",
+      "label": "Ulupınar",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.723888888,
+      "lon": 38.783333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139426969",
+      "label": "Uzeyr Peygamber Türbesi",
+      "description": "Gerger'de türbe",
+      "lat": 37.9254934,
+      "lon": 38.8125656,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q4821246",
+      "label": "Uzunköy",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.908888888,
+      "lon": 38.1175,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1891540",
+      "label": "Uzunkuyu",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.626388888,
+      "lon": 37.705833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4821404",
+      "label": "Uzunpınar",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.791944444,
+      "lon": 38.469444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q2225778",
+      "label": "Uzuntepe",
+      "description": "Samsat, Adıyaman, Türkiye'de köy",
+      "lat": 37.602222222,
+      "lon": 38.485833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10839951",
+      "label": "Üçdirek",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.526111111,
+      "lon": 38.148333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1889505",
+      "label": "Üçgöz",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.640277777,
+      "lon": 37.965555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34810122",
+      "label": "Üçkak Tepe",
+      "description": "Adıyaman, Türkiye'de tepe",
+      "lat": 37.591,
+      "lon": 37.8887,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q4831067",
+      "label": "Üçkaya",
+      "description": "Gerger, Adıyaman, Türkiye'de köy",
+      "lat": 38.006944444,
+      "lon": 39.055555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1891264",
+      "label": "Ünlüce",
+      "description": "Tut, Adıyaman, Türkiye'de köy",
+      "lat": 37.7782813,
+      "lon": 37.979051,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q136547210",
+      "label": "Varlık",
+      "description": "Adıyaman Merkez ilçesine bağlı mahalle",
+      "lat": 37.753,
+      "lon": 38.279,
+      "instanceOf": [
+        "mahalle"
+      ]
+    },
+    {
+      "qid": "Q98118799",
+      "label": "Varlık",
+      "description": "Adıyaman ilinin Merkez ilçesine bağlı köy",
+      "lat": 37.903055555,
+      "lon": 38.306111111,
+      "instanceOf": [
+        "insan yerleşimi",
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q109391685",
+      "label": "Vijne Köprüsü",
+      "description": "Gölbaşı'nda (Adıyaman) köprü",
+      "lat": 37.8336621,
+      "lon": 37.8326467,
+      "instanceOf": [
+        "köprü",
+        "tarihî bina"
+      ]
+    },
+    {
+      "qid": "Q1892105",
+      "label": "Yağızatlı",
+      "description": "Çelikhan, Adıyaman, Türkiye'de köy",
+      "lat": 37.9921644,
+      "lon": 38.3989423,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830862",
+      "label": "Yağmurlu",
+      "description": "Gerger, Adıyaman, Türkiye'de köy",
+      "lat": 37.97,
+      "lon": 39.030833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q2223872",
+      "label": "Yalankoz",
+      "description": "Tut, Adıyaman, Türkiye'de köy",
+      "lat": 37.804166666,
+      "lon": 38.033333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831459",
+      "label": "Yapraklı",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.833333333,
+      "lon": 38.825277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831268",
+      "label": "Yarbaşı",
+      "description": "Gölbaşı, Adıyaman, Türkiye'de köy",
+      "lat": 37.776111111,
+      "lon": 37.666111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890918",
+      "label": "Yarımbağ",
+      "description": "Samsat, Adıyaman, Türkiye'de köy",
+      "lat": 37.5575,
+      "lon": 38.479166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1888976",
+      "label": "Yarmakaya",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.716666666,
+      "lon": 38.169166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1893114",
+      "label": "Yarpuzlu",
+      "description": "Sincik, Adıyaman, Türkiye'de köy",
+      "lat": 38.0573442,
+      "lon": 38.5198579,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q97429060",
+      "label": "Yayıklı",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.586111111,
+      "lon": 37.709166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890457",
+      "label": "Yaylacık",
+      "description": "Gölbaşı, Adıyaman, Türkiye'de köy",
+      "lat": 37.831944444,
+      "lon": 37.811111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q8002155",
+      "label": "Yayladalı",
+      "description": "Gerger, Adıyaman, Türkiye'de köy",
+      "lat": 37.959166666,
+      "lon": 38.9175,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4821663",
+      "label": "Yayladamı",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.644722222,
+      "lon": 38.110277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1889357",
+      "label": "Yaylakonak",
+      "description": "Adıyaman beldesi",
+      "lat": 37.825,
+      "lon": 38.0803,
+      "instanceOf": [
+        "belde",
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q1891038",
+      "label": "Yaylımlı",
+      "description": "Tut, Adıyaman, Türkiye'de köy",
+      "lat": 37.766666666,
+      "lon": 37.973611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4821616",
+      "label": "Yazıbaşı",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.883055555,
+      "lon": 38.161944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q8050648",
+      "label": "Yazıbeydili",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.541666666,
+      "lon": 37.957777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1888967",
+      "label": "Yazıca",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.608888888,
+      "lon": 38.288611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890865",
+      "label": "Yazıkarakuyu",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.558611111,
+      "lon": 38.023611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1889116",
+      "label": "Yazlık",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.636388888,
+      "lon": 38.322222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4821738",
+      "label": "Yedioluk",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.934166666,
+      "lon": 38.361388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890121",
+      "label": "Yelbastı",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.649722222,
+      "lon": 37.925555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831707",
+      "label": "Yelkovan",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.835,
+      "lon": 38.543888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831248",
+      "label": "Yenibardak",
+      "description": "Gerger, Adıyaman, Türkiye'de köy",
+      "lat": 38.148888888,
+      "lon": 39.114444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4822387",
+      "label": "Yenice",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.804444444,
+      "lon": 38.369166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q98270462",
+      "label": "Yenice",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.892777777,
+      "lon": 38.67,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1889367",
+      "label": "Yenigüven",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.806111111,
+      "lon": 38.332222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890072",
+      "label": "Yeniköy",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.502777777,
+      "lon": 38.044722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890208",
+      "label": "Yeniköy",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.706666666,
+      "lon": 38.070277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q8002492",
+      "label": "Yeniköy",
+      "description": "Gölbaşı, Adıyaman, Türkiye'de köy",
+      "lat": 37.613611111,
+      "lon": 37.490277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831759",
+      "label": "Yenikuşak",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.666111111,
+      "lon": 38.8,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q127788338",
+      "label": "Yenipınar Camii",
+      "description": "Merkez, Adıyaman'da cami",
+      "lat": 37.7617416,
+      "lon": 38.2774849,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q10837520",
+      "label": "Yeşilkaya",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.714722222,
+      "lon": 38.721944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890104",
+      "label": "Yeşilova",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.604402,
+      "lon": 38.1552289,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6519346",
+      "label": "Yeşilova",
+      "description": "Gölbaşı, Adıyaman, Türkiye'de köy",
+      "lat": 37.603888888,
+      "lon": 38.154722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q98271268",
+      "label": "Yeşilova",
+      "description": "Çelikhan, Adıyaman, Türkiye'de köy",
+      "lat": 37.961388888,
+      "lon": 38.392777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1888995",
+      "label": "Yeşiltepe",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.833611111,
+      "lon": 38.259166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830709",
+      "label": "Yeşiltepe",
+      "description": "Çelikhan, Adıyaman, Türkiye'de köy",
+      "lat": 37.969166666,
+      "lon": 38.399166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830591",
+      "label": "Yeşilyayla",
+      "description": "Çelikhan, Adıyaman, Türkiye'de köy",
+      "lat": 38.049722222,
+      "lon": 38.341111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q285663",
+      "label": "Yeşilyurt",
+      "description": "Tut, Adıyaman, Türkiye'de köy",
+      "lat": 37.750277777,
+      "lon": 38.025277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831333",
+      "label": "Yeşilyurt",
+      "description": "Gerger, Adıyaman, Türkiye'de köy",
+      "lat": 38.049444444,
+      "lon": 39.043888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831670",
+      "label": "Yolaltı",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.898055555,
+      "lon": 38.633333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1890881",
+      "label": "Yoldüzü",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.585277777,
+      "lon": 37.906666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830972",
+      "label": "Yukarıçöplü",
+      "description": "Gölbaşı, Adıyaman, Türkiye'de köy",
+      "lat": 37.766388888,
+      "lon": 37.700833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831257",
+      "label": "Yukarıdağlıca",
+      "description": "Gerger, Adıyaman, Türkiye'de köy",
+      "lat": 38.039444444,
+      "lon": 38.979722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1891197",
+      "label": "Yukarıkarakuyu",
+      "description": "Gölbaşı, Adıyaman, Türkiye'de köy",
+      "lat": 37.7025,
+      "lon": 37.651111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4832201",
+      "label": "Yukarınasırlı",
+      "description": "Gölbaşı, Adıyaman, Türkiye'de köy",
+      "lat": 37.654722222,
+      "lon": 37.608055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831821",
+      "label": "Yukarısöğütlü",
+      "description": "Besni, Adıyaman, Türkiye'de köy",
+      "lat": 37.517777777,
+      "lon": 37.769166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q32196247",
+      "label": "Yürüme Tepe",
+      "description": "Adıyaman, Türkiye'de tepe",
+      "lat": 37.704722222,
+      "lon": 38.519166666,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q134960327",
+      "label": "Zerban Höyük",
+      "description": "Çelikhan'da höyük",
+      "lat": 38.027334719,
+      "lon": 38.180032144,
+      "instanceOf": [
+        "höyük"
+      ]
+    },
+    {
+      "qid": "Q1889015",
+      "label": "Zey",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.808055555,
+      "lon": 38.249444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131403364",
+      "label": "Zey Köprüsü",
+      "description": "Adıyaman merkezde köprü",
+      "lat": 37.807682,
+      "lon": 38.2490616,
+      "instanceOf": [
+        "köprü"
+      ]
+    },
+    {
+      "qid": "Q49319887",
+      "label": "Zey Mağaraları",
+      "lat": 37.8125,
+      "lon": 38.257222222,
+      "instanceOf": [
+        "mağara"
+      ]
+    },
+    {
+      "qid": "Q8069969",
+      "label": "Zeytinköy",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.771666666,
+      "lon": 38.541111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831501",
+      "label": "Ziyaret",
+      "description": "Kahta, Adıyaman, Türkiye'de köy",
+      "lat": 37.7425,
+      "lon": 38.591666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4822398",
+      "label": "Ziyaretpayamlı",
+      "description": "Adıyaman Merkez, Türkiye'de köy",
+      "lat": 37.7675,
+      "lon": 38.34,
+      "instanceOf": [
+        "köy"
+      ]
+    }
+  ]
+}

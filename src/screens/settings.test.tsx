@@ -1,0 +1,286 @@
+// F1-08 ekranları: Ayarlar (yedek al, geri yükle, onay paneli, sürüm), Kaynaklar (atıflar ve lisanslar),
+// her ekrandaki dişli düğmesi ve Defterim'deki yedek bağlantısı. Sunucu tarafı çizimle, gerçek veriyle.
+import type { ReactNode } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { describe, expect, it } from 'vitest';
+import { getAtlas } from '../data/atlas/lookup';
+import type { AtlasFile } from '../data/atlas/types';
+import { provinces, type Province } from '../data/provinces';
+import { JournalReplaceError, LOADING_STATE, readyState, type JournalState } from '../lib/journal/controller';
+import { EMPTY_JOURNAL, addMark, type Journal } from '../lib/journal/model';
+import { JournalProvider } from '../lib/journal/react';
+import { appVersion } from '../lib/version';
+import { strings } from '../strings';
+import { JournalScreen } from './JournalScreen';
+import { MapScreen } from './MapScreen';
+import { NearbyScreen } from './NearbyScreen';
+import { ProvinceScreen } from './ProvinceScreen';
+import { ProvincesScreen } from './ProvincesScreen';
+import { RecordScreen } from './RecordScreen';
+import { SearchScreen } from './SearchScreen';
+import { BackupButton, RestoreConfirmPanel, SettingsScreen } from './SettingsScreen';
+import { SourcesScreen } from './SourcesScreen';
+import {
+  backupOutcomeMessage,
+  restoreErrorMessage,
+  restoreFailureMessage,
+  restoreOutcomeMessage,
+} from './settingsText';
+
+function esc(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#x27;');
+}
+
+const elazig = provinces[22] as Province;
+const atlas = getAtlas(23) as AtlasFile;
+const KALE = '23-harput-kalesi';
+const journal: Journal = addMark(addMark(EMPTY_JOURNAL, 'yer', KALE, '2026-10-01'), 'lezzet', '23-harput-koftesi', '2026-10-05');
+
+function render(node: ReactNode, state: JournalState = readyState(journal)): string {
+  return renderToStaticMarkup(<JournalProvider initialState={state}>{node}</JournalProvider>);
+}
+
+function mainRegion(markup: string): string {
+  const start = markup.indexOf('<main');
+  const end = markup.indexOf('</main>');
+  expect(start).toBeGreaterThanOrEqual(0);
+  expect(end).toBeGreaterThan(start);
+  return markup.slice(start, end);
+}
+
+function bottomNav(markup: string): string {
+  return /<nav data-bottom-nav=""[^>]*>[\s\S]*?<\/nav>/.exec(markup)?.[0] ?? '';
+}
+
+function buttonWithText(markup: string, text: string): string | undefined {
+  return [...markup.matchAll(/<button [^>]*>([\s\S]*?)<\/button>/g)].find((m) => m[1] === esc(text))?.[0];
+}
+
+function settingsLinks(markup: string): string[] {
+  return [...markup.matchAll(/<a [^>]*href="#\/ayarlar"[^>]*>/g)].map((m) => m[0]);
+}
+
+// Üst satırdaki dişli: erişilebilir adı "Ayarlar" olan bağlantı (Defterim'deki yedek bağlantısı ayrıdır).
+function gearLinks(markup: string): string[] {
+  return settingsLinks(markup).filter((tag) => tag.includes(`aria-label="${esc(strings.nav.settings)}"`));
+}
+
+describe('dişli (Ayarlar) düğmesi', () => {
+  const withGear: [string, ReactNode][] = [
+    ['Yakınımda', <NearbyScreen />],
+    ['İller', <ProvincesScreen />],
+    ['Harita', <MapScreen />],
+    ['Defterim', <JournalScreen />],
+    ['İl sayfası', <ProvinceScreen province={elazig} section="gezilecek" />],
+    ['Kayıt ayrıntısı', <RecordScreen province={elazig} type="yer" id={KALE} />],
+    ['Ara', <SearchScreen />],
+  ];
+
+  for (const [name, node] of withGear) {
+    it(`${name}: üst satırda tek dişli (#/ayarlar, adı "Ayarlar", 48×48, renk temadan), başlıktan önce`, () => {
+      const main = mainRegion(render(node));
+      const links = gearLinks(main);
+      expect(links).toHaveLength(1);
+      expect(links[0]).toContain(`aria-label="${esc(strings.nav.settings)}"`);
+      expect(links[0]).toContain('size-touch');
+      expect(links[0]).toContain('text-ink');
+      const gear = new RegExp(`<a [^>]*href="#/ayarlar"[^>]*aria-label="${esc(strings.nav.settings)}"[^>]*>([\\s\\S]*?)</a>`);
+      const anchor = gear.exec(main)?.[1] ?? '';
+      expect(anchor).toContain('<svg aria-hidden="true"');
+      expect(anchor).toContain('stroke="currentColor"');
+      expect(anchor).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
+      const position = main.indexOf(links[0]);
+      expect(position).toBeLessThan(main.indexOf('<h1'));
+      // Arama düğmesinin solunda (arama ekranında arama düğmesi yok).
+      const search = main.indexOf('href="#/ara"');
+      if (search >= 0) {
+        expect(position).toBeLessThan(search);
+      }
+    });
+  }
+
+  for (const [name, node] of [
+    ['Ayarlar', <SettingsScreen />],
+    ['Kaynaklar', <SourcesScreen />],
+  ] as [string, ReactNode][]) {
+    it(`${name}: dişli yok, geri düğmesi ve arama var; alt gezinmede hiçbir sekme etkin değil`, () => {
+      const markup = render(node);
+      const main = mainRegion(markup);
+      expect(settingsLinks(markup)).toEqual([]);
+      expect(main).toContain(`aria-label="${esc(strings.nav.back)}"`);
+      expect(main).toContain('href="#/ara"');
+      const nav = bottomNav(markup);
+      expect([...nav.matchAll(/<a [^>]*>/g)]).toHaveLength(4);
+      expect(nav).not.toContain('aria-current');
+      expect(nav).not.toContain('#/ayarlar');
+    });
+  }
+});
+
+describe('Ayarlar ekranı', () => {
+  it('başlık, yedek açıklaması, iki düğme, Kaynaklar bağlantısı ve sürüm', () => {
+    const main = mainRegion(render(<SettingsScreen />));
+    expect(main).toContain(`>${esc(strings.settings.title)}</h1>`);
+    expect(main).toContain(esc(strings.settings.backupIntro));
+    const backup = buttonWithText(main, strings.settings.backup);
+    expect(backup).toBeDefined();
+    expect(backup).not.toContain(' disabled=""');
+    const restore = buttonWithText(main, strings.settings.restore);
+    expect(restore).toBeDefined();
+    expect(restore).not.toContain(' disabled=""');
+    expect(main).not.toContain(esc(strings.settings.backupEmpty));
+    expect(main).toContain('href="#/kaynaklar"');
+    expect(main).toContain(esc(strings.settings.sourcesLink));
+    expect(main).toContain(esc(strings.app.versionLabel(appVersion)));
+    // Onay paneli dosya seçilmeden görünmez.
+    expect(main).not.toContain(esc(strings.settings.confirmTitle));
+  });
+
+  it('dosya seçici: düğmenin arkasında gizli input, tür süzgeci yok', () => {
+    const main = mainRegion(render(<SettingsScreen />));
+    const input = /<input [^>]*type="file"[^>]*>/.exec(main)?.[0] ?? '';
+    expect(input).not.toBe('');
+    // Android seçicisi MIME'a göre süzer; .json başka türle bildirilebildiği için accept konmaz.
+    expect(input).not.toContain('accept=');
+    expect(main).toContain(esc(strings.settings.restoreHint));
+    expect(input).toContain('hidden');
+    expect(input).toContain('tabindex="-1"');
+    expect(input).toContain('aria-hidden="true"');
+  });
+
+  it('boş defterde "Yedek al" pasif ve "Yedeklenecek işaret yok"; geri yükleme açık', () => {
+    const main = mainRegion(render(<SettingsScreen />, readyState(EMPTY_JOURNAL)));
+    expect(buttonWithText(main, strings.settings.backup)).toContain(' disabled=""');
+    expect(main).toContain(esc(strings.settings.backupEmpty));
+    expect(buttonWithText(main, strings.settings.restore)).not.toContain(' disabled=""');
+    const alone = renderToStaticMarkup(<BackupButton markCount={0} disabled={false} working={false} onBackup={() => {}} />);
+    expect(alone).toContain(' disabled=""');
+  });
+
+  it('defter yüklenirken iki düğme de pasif', () => {
+    const main = mainRegion(render(<SettingsScreen />, LOADING_STATE));
+    expect(buttonWithText(main, strings.settings.backup)).toContain(' disabled=""');
+    expect(buttonWithText(main, strings.settings.restore)).toContain(' disabled=""');
+  });
+
+  it('durum metinleri canlı bölgede', () => {
+    const main = mainRegion(render(<SettingsScreen />));
+    expect([...main.matchAll(/role="status"/g)]).toHaveLength(2);
+  });
+});
+
+describe('geri yükleme onay paneli', () => {
+  it('yedekteki ve defterdeki işaret sayısı, en son tarih ve ne değişeceği; Geri yükle ve Vazgeç', () => {
+    const markup = renderToStaticMarkup(
+      <RestoreConfirmPanel
+        backup={{ count: 12, latestDate: '2026-11-03' }}
+        currentCount={3}
+        working={false}
+        onConfirm={() => {}}
+        onCancel={() => {}}
+      />,
+    );
+    expect(markup).toContain(esc(strings.settings.confirmTitle));
+    expect(markup).toContain(`${esc(strings.settings.confirmBackupCount)}</dt><dd class="font-semibold tabular-nums text-ink">12</dd>`);
+    expect(markup).toContain('03.11.2026');
+    expect(markup).toContain(`${esc(strings.settings.confirmCurrentCount)}</dt><dd class="font-semibold tabular-nums text-ink">3</dd>`);
+    expect(markup).toContain(esc('Defterindeki 3 işaretin yerine yedekteki 12 işaret gelir.'));
+    expect(buttonWithText(markup, strings.settings.confirm)).not.toContain(' disabled=""');
+    expect(buttonWithText(markup, strings.settings.cancel)).toBeDefined();
+  });
+
+  it('boş yedekte tarih yerine çizgi; çalışırken düğmeler pasif', () => {
+    const markup = renderToStaticMarkup(
+      <RestoreConfirmPanel backup={{ count: 0, latestDate: null }} currentCount={5} working onConfirm={() => {}} onCancel={() => {}} />,
+    );
+    expect(markup).toContain(strings.settings.noDate);
+    expect(markup).toContain(esc('Defterindeki 5 işaretin yerine yedekteki 0 işaret gelir.'));
+    expect(buttonWithText(markup, strings.settings.restoreWorking)).toContain(' disabled=""');
+    expect(buttonWithText(markup, strings.settings.cancel)).toContain(' disabled=""');
+  });
+});
+
+describe('durum metinleri', () => {
+  it('paylaşım iptali sessiz; paylaşım ve indirme kısa metin', () => {
+    expect(backupOutcomeMessage('cancelled')).toBeNull();
+    expect(backupOutcomeMessage('shared')).toBe('Yedek hazırlandı. Kaydettiğin yeri unutma.');
+    expect(backupOutcomeMessage('downloaded')).toBe(strings.settings.backupDownloaded);
+  });
+
+  it('ret nedeni ve "Hiçbir şey değişmedi."', () => {
+    expect(restoreErrorMessage('not-json')).toBe('Bu dosya bir Türkiye Atlası yedeği değil. Hiçbir şey değişmedi.');
+    expect(restoreErrorMessage('invalid-key')).toBe('Yedek bozuk: geçersiz kayıt. Hiçbir şey değişmedi.');
+  });
+
+  it('geri yükleme sonucu ve başarısızlığı', () => {
+    expect(restoreOutcomeMessage('saved', 12)).toBe('Yedekten 12 işaret geri yüklendi.');
+    expect(restoreOutcomeMessage('unsaved', 12)).toBe(strings.settings.restoredUnsaved(12));
+    expect(restoreFailureMessage(new JournalReplaceError('copy-failed'))).toBe(strings.settings.copyFailed);
+    expect(restoreFailureMessage(new JournalReplaceError('blocked'))).toBe(strings.settings.restoreBlocked);
+    expect(restoreFailureMessage(new Error('x'))).toBe(strings.settings.copyFailed);
+  });
+});
+
+describe('Defterim: yedek bağlantısı', () => {
+  it('liste bittikten sonra Ayarlar\'a giden küçük bağlantı', () => {
+    const main = mainRegion(render(<JournalScreen />));
+    const link = main.indexOf(`>${esc(strings.journal.backupLink)}</a>`);
+    expect(link).toBeGreaterThan(main.indexOf(`aria-label="${esc(strings.journal.listLabel)}"`));
+    expect(link).toBeGreaterThan(main.lastIndexOf('</ul>'));
+    expect(main.slice(main.lastIndexOf('<a ', link), link)).toContain('href="#/ayarlar"');
+  });
+
+  it('boş defter metninin altında da var', () => {
+    const main = mainRegion(render(<JournalScreen />, readyState(EMPTY_JOURNAL)));
+    const link = main.indexOf(`>${esc(strings.journal.backupLink)}</a>`);
+    expect(link).toBeGreaterThan(main.indexOf(esc(strings.journal.emptyBody)));
+  });
+});
+
+describe('Kaynaklar ekranı', () => {
+  const markup = render(<SourcesScreen />);
+  const main = mainRegion(markup);
+
+  it('başlık, Natural Earth (kamu malı) ve içerik ilkesi', () => {
+    expect(main).toContain(`>${esc(strings.sources.title)}</h1>`);
+    expect(main).toContain('Natural Earth');
+    expect(main).toContain('Kamu malı');
+    for (const text of strings.sources.content) {
+      expect(main).toContain(esc(text));
+    }
+  });
+
+  it('içerikte OpenStreetMap kaynaklı kayıt olduğu için ODbL atfı var', () => {
+    const all = [...atlas.places, ...atlas.foods, ...atlas.venues];
+    expect(all.some((record) => record.sources.includes('OpenStreetMap'))).toBe(true);
+    expect(main).toContain(esc('© OpenStreetMap katkıcıları, ODbL'));
+  });
+
+  it('package.json dependencies listesindeki her paket adı ve lisansıyla listede', () => {
+    const pkg = import.meta.glob<{ dependencies: Record<string, string> }>('/package.json', {
+      eager: true,
+      import: 'default',
+    })['/package.json'];
+    // Kurulu paketlerin kendi package.json'ları (lisans alanı için).
+    const installedFiles = import.meta.glob<{ license: string }>(
+      ['/node_modules/*/package.json', '/node_modules/@*/*/package.json'],
+      { eager: true, import: 'default' },
+    );
+    const names = Object.keys(pkg.dependencies).sort();
+    expect(names.length).toBeGreaterThan(0);
+    expect(strings.sources.components.map((c) => c.name).sort()).toEqual(names);
+    for (const name of names) {
+      const installed = installedFiles[`/node_modules/${name}/package.json`];
+      expect(installed, name).toBeDefined();
+      const listed = strings.sources.components.find((c) => c.name === name);
+      expect(listed?.license, name).toBe(installed.license);
+      expect(main, name).toContain(`data-package="${esc(name)}"`);
+      expect(main, name).toContain(esc(strings.sources.componentLine(name, installed.license)));
+    }
+  });
+});

@@ -1,0 +1,425 @@
+{
+  "schemaVersion": 1,
+  "province": 78,
+  "updatedOn": "2026-12-14",
+  "places": [
+    {
+      "id": "78-safranbolu-eski-carsi",
+      "name": "Safranbolu Eski Çarşı (Çukur)",
+      "district": "Safranbolu",
+      "kind": "tarihi-alan",
+      "lat": 41.24556,
+      "lon": 32.69264,
+      "why": "1994'ten beri UNESCO Dünya Mirası Listesi'ndeki kentin eski çarşı bölgesi; yarı ahşap konaklar, Yemeniciler Arastası ve demirci, bakırcı dükkânları bir arada gezilir. Kentte 1.400'ü aşkın tescilli sivil konut bulunuyor.",
+      "sources": [
+        "UNESCO Dünya Mirası Merkezi",
+        "NTV",
+        "goturkiye.com",
+        "Wikipedia (en)"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "78-cinci-hani",
+      "name": "Cinci Hanı",
+      "district": "Safranbolu",
+      "kind": "tarihi-alan",
+      "lat": 41.2446,
+      "lon": 32.69346,
+      "why": "Sultan İbrahim döneminin kazaskeri Cinci Hoca'nın 17. yüzyıl ortasında yaptırdığı, 63 odalı iki katlı kesme taş han; avlusundaki havuz özgün hâliyle duruyor. 2004'ten beri otel olarak çalışıyor; birkaç adım ötede aynı kişinin çifte hamamı var.",
+      "sources": [
+        "Habertürk",
+        "NTV",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "78-koprulu-mehmet-pasa-camii",
+      "name": "Köprülü Mehmet Paşa Camii",
+      "district": "Safranbolu",
+      "kind": "cami",
+      "lat": 41.24472,
+      "lon": 32.69269,
+      "why": "Sadrazam Köprülü Mehmet Paşa adına 1661-1662'de tamamlanan cami, Safranbolu'nun en bilinen yapılarındandır. Avlusundaki taş kaideli güneş saatinde rakamlar Arap harfleriyle yazılmıştır.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Sözcü (AA)"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "78-izzet-mehmet-pasa-camii",
+      "name": "İzzet Mehmet Paşa Camii",
+      "district": "Safranbolu",
+      "kind": "cami",
+      "lat": 41.24383,
+      "lon": 32.69312,
+      "why": "Safranbolulu sadrazam İzzet Mehmet Paşa'nın 1794-1798 arasında yaptırdığı cami, eğimli ve altından su geçen zemin yüzünden kemerler üzerine oturur. Minberinde III. Selim'in tuğrası bulunur; görünüşü İstanbul'daki Nuruosmaniye'ye benzetilir.",
+      "sources": [
+        "Wikipedia (en)",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "78-safranbolu-kent-tarihi-muzesi",
+      "name": "Safranbolu Kent Tarihi Müzesi ve Saat Kulesi",
+      "district": "Safranbolu",
+      "kind": "muze",
+      "lat": 41.24559,
+      "lon": 32.69046,
+      "why": "Kale tepesindeki 1904-1906 yapımı Eski Hükümet Konağı 2007'den beri müze; zemin katta lokumcu, eczane, demirci gibi eski dükkânlar canlandırılmış. Hemen yanındaki 1797 tarihli saat kulesini İzzet Mehmet Paşa yaptırdı; saat ağırlıkla çalışır, elle kurulur.",
+      "sources": [
+        "Türkiye Müzeleri",
+        "İstiklal",
+        "Habertürk"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "78-kaymakamlar-muze-evi",
+      "name": "Kaymakamlar Müze Evi",
+      "district": "Safranbolu",
+      "kind": "muze",
+      "lat": 41.24413,
+      "lon": 32.69423,
+      "why": "Selamlık ve harem bölümleri ile ikisi arasında yemek geçiren döner dolabı olan geleneksel bir Safranbolu evi; içinde hamam ve düğün sahneleri canlandırılır. 1979'da kamulaştırılıp onarıldı, bugün müze ev; son onarımı 2021'de bitti.",
+      "sources": [
+        "Haber7",
+        "Posta",
+        "Lonely Planet",
+        "Sözcü"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "78-hidirlik-tepesi",
+      "name": "Hıdırlık Tepesi",
+      "district": "Safranbolu",
+      "kind": "diger",
+      "lat": 41.24944,
+      "lon": 32.68333,
+      "why": "Eski Çarşı'nın hemen üstündeki tepeden konakların çatıları ve çarşı bir bakışta görülür; tepede 18. ve 19. yüzyıldan kalma türbeler, aralarında Hasan Paşa Türbesi bulunur. Hıdırellez kutlamaları burada yapılır.",
+      "sources": [
+        "Sözcü (AA)",
+        "enuygun",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "78-yoruk-koyu",
+      "name": "Yörük Köyü",
+      "district": "Safranbolu",
+      "kind": "tarihi-alan",
+      "lat": 41.22278,
+      "lon": 32.79861,
+      "why": "Safranbolu'ya yaklaşık 11 km uzaklıktaki köy, konak tipi evleriyle 1997'de koruma altına alındı; çamaşırhanesi, camileri ve konaklarıyla 93 tescilli yapısı var. 2024'te BM Turizm Örgütü'nün köy geliştirme programına alındı.",
+      "sources": [
+        "NTV",
+        "Sözcü (AA)",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "78-incekaya-su-kemeri",
+      "name": "İncekaya Su Kemeri",
+      "district": "Safranbolu",
+      "kind": "tarihi-alan",
+      "lat": 41.28214,
+      "lon": 32.68503,
+      "why": "Tokatlı Kanyonu'nu yaklaşık 60 metre yükseklikte geçen, 116 metre uzunluğundaki taş su kemeri; Safranbolu'ya su taşımak için sadrazam İzzet Mehmet Paşa yaptırdı. Yöre halkı taşıdığı suya paşa suyu der.",
+      "sources": [
+        "Wikipedia (en)",
+        "NTV",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "78-tokatli-kanyonu-kristal-teras",
+      "name": "Tokatlı Kanyonu ve Kristal Cam Teras",
+      "district": "Safranbolu",
+      "kind": "doga",
+      "lat": 41.27984,
+      "lon": 32.68247,
+      "why": "Eski Çarşı'dan Tokatlı köyüne uzanan yaklaşık 9 km'lik kanyon yürüyüş yoludur. 2012'de kurulan cam zeminli seyir terası kanyonun 80 metre üstüne çıkıntı yapar; gitmeden terasın açık olup olmadığına bakılmalı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "CNN Türk",
+        "Türkiye Gazetesi",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "78-bulak-mencilis-magarasi",
+      "name": "Bulak Mencilis Mağarası",
+      "district": "Merkez",
+      "kind": "magara",
+      "lat": 41.2738,
+      "lon": 32.62457,
+      "why": "Safranbolu sınırındaki Bulak köyünde, kayalık bir vadide yaklaşık 150 basamakla çıkılan üç katlı mağara. Birkaç kilometrelik uzunluğunun yaklaşık 400 metresi aydınlatılmış yürüyüş yoluyla gezilir; en alt katta yer altı deresi akar.",
+      "sources": [
+        "Visit Karabük",
+        "Küre Ansiklopedi",
+        "Wikipedia (en)"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "78-hadrianopolis-antik-kenti",
+      "name": "Hadrianopolis Antik Kenti",
+      "district": "Eskipazar",
+      "kind": "tarihi-alan",
+      "lat": 40.92598,
+      "lon": 32.49137,
+      "why": "Eskipazar'ın yaklaşık 3 km batısındaki ören yerinde 2003'ten beri kazı sürüyor; kilise tabanlarındaki kuş, geyik ve cennet nehirleri mozaikleri yüzünden Karadeniz'in Zeugması diye anılır. Hamam, tiyatro ve sur kalıntıları açık alanda gezilir.",
+      "sources": [
+        "NTV",
+        "Wikipedia (en)",
+        "Sözcü (AA)"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "foods": [
+    {
+      "id": "78-safranbolu-safrani",
+      "name": "Safranbolu Safranı",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "İlçeye adını veren safran çiğdeminin elle toplanıp kurutulan tepecikleri; çiçekler ekim-kasımda açar. 2024'te AB'de de korumalı menşe adı oldu, 2023 üretimi yalnızca 35 kg idi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "NTV",
+        "Hürriyet Daily News"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "78-safranbolu-lokumu",
+      "name": "Safranbolu Lokumu",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Şeker, nişasta ve suyun bakır kazanlarda saatlerce kaynatılmasıyla yapılan, hindistan ceviziyle kaplanan lokum; safranlı, güllü, sakızlı ve fındıklı çeşitleri vardır. Bütün üretim ilçe sınırları içinde yapılmalıdır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "NTV",
+        "Milliyet"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "78-safranbolu-kitiri",
+      "name": "Safranbolu Kıtırı",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Un, safran ve badem, fındık, yer fıstığı gibi kuruyemişlerle yapılan çıtır, kurutulmuş atıştırmalık; eski yolluk peksimetlerinden esinlenir ve aylarca bozulmadan saklanır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "CNN Türk"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "78-eflani-hindi-bandirmasi",
+      "name": "Eflani Hindi Bandırması",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Eflani'de serbest dolaşarak beslenen siyah hindinin bütün olarak haşlanması, mayasız sac yufkalarının yağlı suyuna bandırılıp tepsiye dizilmesi ve üzerine didiklenmiş et konmasıyla yapılan tören yemeği.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Türk Patent tescil belgesi",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "78-yenice-ihlamur-bali",
+      "name": "Yenice Ihlamur Balı",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Yenice ormanlarındaki gümüşi ıhlamur ve Kafkas ıhlamuru çiçeklerinden arıların topladığı bal. Kasım 2025'te Türkiye'nin AB'de tescil edilen 43. coğrafi işaretli ürünü oldu.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Türk Patent haberi",
+        "NTV"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "78-safranbolu-maniye-domatesi",
+      "name": "Safranbolu Maniye Domatesi",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Atadan kalma tohumla yetiştirilen, iri, dilimli görünüşlü, ince kabuklu ve kokusu güçlü yerel domates; hasat temmuz sonunda başlar.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "TRT Haber",
+        "gzt"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "78-safranbolu-cavus-uzumu",
+      "name": "Safranbolu Çavuş Üzümü",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Safranbolu'da yetişen yuvarlak taneli, ince kabuklu, az çekirdekli ve tatlı sofralık üzüm; çoban, pembe ve misket çavuşu gibi türleri vardır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "TRT Haber",
+        "Visit Karabük"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "78-safranbolu-peruhisi",
+      "name": "Peruhi (Safranbolu mantısı)",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Kare kesilen yumurtalı hamurun lor ya da çökelek ve kuru naneyle doldurulup üçgen katlanması, haşlanması ve üzerine tereyağı gezdirilmesiyle yapılan etsiz mantı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "NTV",
+        "yemek.com",
+        "lezzet.com.tr"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "78-safranbolu-bukmesi",
+      "name": "Safranbolu Bükmesi",
+      "category": "ekmek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Ispanak ve peynirle, kimi yerde kıymayla doldurulup kapatılarak fırında pişirilen pide; Eski Çarşı lokantalarında bükme pide adıyla da satılır.",
+      "sources": [
+        "yemek.com",
+        "NTV",
+        "goturkiye.com",
+        "lezzet.com.tr"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "78-safranbolu-kuyu-kebabi",
+      "name": "Kuyu Kebabı",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Kuzu etinin yaklaşık iki metre derinliğindeki bir kuyu fırına sarkıtılıp ağır ağır pişirilmesiyle yapılan, kemikten kolayca ayrılan kebap.",
+      "sources": [
+        "yemek.com",
+        "goturkiye.com",
+        "lezzet.com.tr",
+        "çok gezen adam"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "78-safranli-zerde",
+      "name": "Safranlı Zerde",
+      "category": "tatli",
+      "registered": false,
+      "registrationType": null,
+      "description": "Pirinç, şeker ve suyla pişirilip safranla sarıya boyanan, gül suyuyla kokulandırılan, kuş üzümü ve çam fıstığıyla süslenen kaşık tatlısı.",
+      "sources": [
+        "Hürriyet Daily News",
+        "Visit Karabük",
+        "biletbayi"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "venues": [
+    {
+      "id": "78-kadioglu-sehzade-sofrasi",
+      "name": "Kadıoğlu Şehzade Sofrası",
+      "district": "Safranbolu",
+      "address": "Çeşme Mahallesi, Arasta Sokak No:8",
+      "lat": 41.24516,
+      "lon": 32.69241,
+      "foods": [
+        "78-safranbolu-kuyu-kebabi",
+        "78-safranbolu-bukmesi"
+      ],
+      "why": "Arasta Sokağı'ndaki konak lokantası; rehberler kuyu kebabı için öneriyor, şehzade pilavı ve bükme pide de menüde anılıyor.",
+      "sources": [
+        "lezzet.com.tr",
+        "çok gezen adam",
+        "biletbayi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "78-safranbolu-sofrasi",
+      "name": "Safranbolu Sofrası",
+      "district": "Safranbolu",
+      "address": "Babasultan Mahallesi, Han Arkası Sokak No:28/A (Eski Çarşı)",
+      "lat": 41.24451,
+      "lon": 32.69392,
+      "foods": [
+        "78-safranbolu-peruhisi",
+        "78-safranbolu-bukmesi",
+        "78-safranli-zerde"
+      ],
+      "why": "Eski Çarşı'daki yöresel lokanta; peruhi, bükme pide, soslu yaprak sarması ve safranlı zerde için öneriliyor.",
+      "sources": [
+        "lezzet.com.tr",
+        "biletbayi",
+        "Nefis Yemek Tarifleri"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "78-atis-butik-restaurant",
+      "name": "Atiş Cafe & Butik Restaurant",
+      "district": "Safranbolu",
+      "address": "Babasultan Mahallesi, Han Arkası Sokak No:34 (Eski Çarşı)",
+      "lat": null,
+      "lon": null,
+      "foods": [
+        "78-safranbolu-peruhisi",
+        "78-safranbolu-bukmesi"
+      ],
+      "why": "Eski Çarşı'da Han Arkası Sokağı'ndaki yöresel lokanta; peruhi, Rum mantısı, bükme pide ve safranlı pilav için anılıyor, kahvaltısı da biliniyor.",
+      "sources": [
+        "lezzet.com.tr",
+        "biletbayi",
+        "Nefis Yemek Tarifleri"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "78-imren-lokumlari",
+      "name": "İmren Lokumları",
+      "district": "Safranbolu",
+      "address": "Çeşme Mahallesi, Kazdağlı Meydanı No:2",
+      "lat": null,
+      "lon": null,
+      "foods": [
+        "78-safranbolu-lokumu"
+      ],
+      "why": "Eski Çarşı'daki, adında 1942 tarihini taşıyan lokumcu; safranlı lokumun yanı sıra helva, akide ve nane şekeri satıyor.",
+      "sources": [
+        "çok gezen adam",
+        "biletbayi",
+        "Çok Okuyan Çok Gezen"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ]
+}

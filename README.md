@@ -1,0 +1,56 @@
+# Türkiye Atlası
+
+81 il için gezi ve lezzet atlası: gezilecek yerler, yöresel lezzetler ve mekânlar tek bir Android uygulamasında (APK). Gittiğin yeri ve yediğin lezzeti işaretleyip not düşebilirsin; kayıtlar telefonunda kalır.
+
+- Sunucu, hesap ve reklam yok; uygulama hiçbir yere veri göndermez ve İnternet izni istemez.
+- Kaynağı açık, ticari olmayan bir projedir: kod ve içerik herkese açıktır, herkes katkı verebilir, ticari kullanım yasaktır.
+- Capacitor 9 + React + Vite + TypeScript + Tailwind CSS ile yazılır.
+
+Uygulamanın ekranları ve yedek alma `docs/KULLANIM.md` dosyasında anlatılır.
+
+## Telefona kurulum
+1. Telefonda bu deponun Releases sayfasını aç ve en yeni APK dosyasını indir.
+2. Android sorarsa, indirdiğin uygulama (tarayıcı ya da Dosyalar) için “bilinmeyen uygulamaları yükle” iznini ver.
+3. İndirilen APK'ya dokun ve kur. Güncellemede aynı adımlar; yeni sürüm eskisinin üzerine kurulur.
+
+## Geliştirme komutları
+Node.js 24 ya da üstü gerekir.
+
+| Komut | Ne yapar |
+|---|---|
+| `npm install` | Bağımlılıkları kurar |
+| `npm run dev` | Uygulamayı tarayıcıda açar |
+| `npm run lint` | Kod denetimi (uyarıya izin yok) |
+| `npm test` | Testleri bir kez çalıştırır |
+| `npm run validate:atlas` | Atlas içerik dosyalarını (`src/data/atlas/`) doğrular |
+| `npm run build` | Tür denetimi ve üretim derlemesi (`dist/`) |
+| `npm run preview` | Derlenmiş sürümü tarayıcıda gösterir |
+| `npm run android:sync` | Derler ve Android projesine aktarır |
+| `npm run check:offline` | Derlemeden sonra: `dist/` içinde izinsiz dış adres ya da ağ çağrısı olmadığını denetler |
+
+## APK nasıl derlenir
+APK'yı GitHub Actions derler (`.github/workflows/apk.yml`, “APK derle”). `main` dalına gönderimde (yalnızca belge değişiklikleri dışında) ve elle başlatıldığında çalışır: lint, test, web derlemesi, Android derlemesi.
+
+İmza için iki gizli değişken gerekir. İkisini de yalnızca depo sahibi, GitHub'da Settings → Secrets and variables → Actions bölümünde tanımlar:
+
+| Gizli değişken | İçeriği |
+|---|---|
+| `ATLAS_KEYSTORE_PASSWORD` | Anahtar dosyasının parolası; en az 12 karakter |
+| `ATLAS_KEYSTORE_BASE64` | Parola korumalı PKCS12 anahtar dosyasının base64 hâli |
+
+- Anahtar dosyası depoda durmaz ve iş akışı hiçbir zaman yeni anahtar üretmez. Parola tanımlı, anahtar tanımsızsa iş hata vererek durur.
+- Parola tanımlı değilse yalnızca imzasız hata ayıklama derlemesi çalışır; APK yayımlanmaz. Çatallanmış kopyalarda (fork) durum budur.
+- Resmî sürümler hep aynı anahtarla imzalanır; iş akışı yayımdan önce sertifikanın parmak izini denetler. Bu yüzden yeni sürüm eskisinin üzerine kurulur ve kayıtlar yerinde kalır. Başka bir anahtarla imzalanan APK resmî sürümün üzerine kurulmaz.
+- Her başarılı imzalı çalışma bir GitHub sürümü (Releases) yayımlar: `turkiye-atlasi-0.1.<çalışma no>.apk`.
+- Elle başlatırken (Actions → “APK derle” → Run workflow) isteğe bağlı **`version_name`** girilebilir, ör. `1.0.0`. Yalnızca `X.Y.Z` biçimi kabul edilir; başka bir biçimde ya da bu adla bir sürüm zaten yayımlanmışsa iş ilk adımda durur. Doluysa sürüm adı, sürüm etiketi (`v1.0.0`), yayın adı ve APK dosyasının adı bu değeri alır; boşsa sürüm adı `0.1.<çalışma no>` olur.
+- Sürüm kodu (versionCode) her durumda çalışma numarası + 1000'dir; bu yüzden her yeni APK öncekinin üzerine kurulur.
+
+## Katkı
+Yanlış ya da eskimiş kayıt bildirimi, yeni kayıt önerisi ve kod düzeltmesi gönderebilirsin. Kurallar ve adımlar `CONTRIBUTING.md` dosyasındadır.
+
+## Lisans
+- Kod: PolyForm Noncommercial 1.0.0 (`LICENSE.md`).
+- Atlas kayıt metinleri ve belgeler: Creative Commons BY-NC-SA 4.0 (`LICENSE-CONTENT.txt`).
+- OpenStreetMap kaynaklı veri ODbL 1.0, Wikidata verisi CC0 olarak kendi lisanslarında kalır.
+
+Ayrıntı ve atıflar `NOTICE.md` dosyasındadır. Ticari kullanım için depo sahibinden ayrıca izin gerekir.

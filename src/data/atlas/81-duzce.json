@@ -1,0 +1,411 @@
+{
+  "schemaVersion": 1,
+  "province": 81,
+  "updatedOn": "2026-12-14",
+  "places": [
+    {
+      "id": "81-konuralp-antik-tiyatro",
+      "name": "Prusias ad Hypium Antik Tiyatrosu (Kırk Basamaklar)",
+      "district": "Merkez",
+      "kind": "tarihi-alan",
+      "lat": 40.90591,
+      "lon": 31.14809,
+      "why": "Konuralp'teki antik kentin halkın Kırk Basamaklar dediği yaklaşık 10.000 kişilik tiyatrosu, Batı Karadeniz'in tek antik tiyatrosu olarak anılır. Kazısı büyük ölçüde bitti, onarımı hazırlanıyor; gitmeden ziyarete açık olup olmadığına bakılmalı.",
+      "sources": [
+        "Düzce İl Kültür ve Turizm Müdürlüğü",
+        "Hürriyet Daily News",
+        "Arkeonews",
+        "Yeni Birlik Gazetesi",
+        "Ekonomim",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "81-konuralp-roma-koprusu",
+      "name": "Konuralp Roma Köprüsü",
+      "district": "Merkez",
+      "kind": "kopru",
+      "lat": 40.90651,
+      "lon": 31.14208,
+      "why": "Tabak Deresi üzerindeki yaklaşık 39 metrelik üç kemerli Roma köprüsü, harç kullanılmadan beyaz mermer bloklarla örülmüştür. Akçakoca limanından antik kente gelen yükün bu köprüden geçtiği düşünülür.",
+      "sources": [
+        "Düzce İl Kültür ve Turizm Müdürlüğü",
+        "TRT Haber",
+        "Ekonomim",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "81-samandere-selalesi",
+      "name": "Samandere Şelalesi Tabiat Anıtı",
+      "district": "Merkez",
+      "kind": "doga",
+      "lat": 40.6895,
+      "lon": 31.26026,
+      "why": "Beyköy yakınlarında, şehir merkezine yaklaşık 24 km uzaklıktaki şelale 1988'de tabiat anıtı ilan edildi. Üç basamaklı düşüşü, Cadı Kazanı denen dev kazan oyuğu, köprüleri ve seyir terasları olan yürüyüş yolu vardır.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Düzce İl Kültür ve Turizm Müdürlüğü",
+        "goturkiye.com",
+        "Habertürk",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "81-akcakoca-ceneviz-kalesi",
+      "name": "Akçakoca Ceneviz Kalesi",
+      "district": "Akçakoca",
+      "kind": "kale",
+      "lat": 41.08613,
+      "lon": 31.09249,
+      "why": "Akçakoca'nın yaklaşık 2,5 km batısında, iki koy arasındaki yarın üzerindeki kale, Cenevizlilerin Karadeniz ticaret yolunu gözetmek için kullandığı yapılardandır. 2013'te UNESCO Geçici Listesi'ne girdi; dibindeki plaj Mavi Bayraklıdır.",
+      "sources": [
+        "Düzce İl Kültür ve Turizm Müdürlüğü",
+        "Küre Ansiklopedi",
+        "memurlar.net",
+        "Ekonomim",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "81-akcakoca-merkez-camii",
+      "name": "Akçakoca Merkez Camii",
+      "district": "Akçakoca",
+      "kind": "cami",
+      "lat": 41.08888,
+      "lon": 31.12442,
+      "why": "Deniz kıyısına yapılan cami, kubbe biçimi ve yaklaşık 58 metrelik minaresiyle ilçenin simgelerinden sayılır. Temeli 1989'da atıldı, 2004'te ibadete açıldı.",
+      "sources": [
+        "Düzce İl Kültür ve Turizm Müdürlüğü",
+        "goturkiye.com",
+        "Hürriyet",
+        "Habertürk",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "81-cayagzi-orhan-gazi-camii",
+      "name": "Çayağzı Köyü Orhan Gazi Camii",
+      "district": "Akçakoca",
+      "kind": "cami",
+      "lat": 41.08617,
+      "lon": 31.22876,
+      "why": "Geleneğe göre 1323'te Orhan Gazi'nin buyruğuyla yapılan minaresiz ahşap cami, çivi kullanılmadan birbirine geçirilen kütüklerle çantı tekniğinde, temel yerine iri taşlar üzerine kurulmuştur. Vakıflar 2007'de onardı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Daily Sabah",
+        "Düzce İl Kültür ve Turizm Müdürlüğü",
+        "goturkiye.com",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "81-hemsin-koyu-camii",
+      "name": "Hemşin Köyü Cuma Camii",
+      "district": "Akçakoca",
+      "kind": "cami",
+      "lat": 41.02549,
+      "lon": 31.02383,
+      "why": "Akçakoca'nın Hemşin köyündeki 19. yüzyıl camisinin alt katı taş, üst katı çivisiz geçme ahşaptır; bölgedeki çantı tekniğiyle yapılmış eski köy camilerinin örneklerindendir.",
+      "sources": [
+        "Hürriyet",
+        "Daily Sabah",
+        "Düzce İl Kültür ve Turizm Müdürlüğü",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "81-fakilli-magarasi",
+      "name": "Fakıllı Mağarası",
+      "district": "Akçakoca",
+      "kind": "magara",
+      "lat": 41.05257,
+      "lon": 31.17663,
+      "why": "Akçakoca'ya 7-8 km uzaklıktaki Fakıllı köyünde, yaklaşık 1 km uzunluğundaki mağaranın 350 metresi gezilebilir; sarkıt ve dikitlerle dolu galerileri vardır. 1984'te turizme açıldı, birinci derece doğal sittir.",
+      "sources": [
+        "İstiklal",
+        "Hürriyet",
+        "Düzce İl Kültür ve Turizm Müdürlüğü",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "81-sarikaya-magarasi",
+      "name": "Sarıkaya Mağarası",
+      "district": "Yığılca",
+      "kind": "magara",
+      "lat": 40.93429,
+      "lon": 31.39892,
+      "why": "Yığılca'ya yaklaşık 5 km uzaklıktaki 717 metrelik mağara, Batı Karadeniz'in ziyarete açık en büyük mağarası olarak tanıtılır. 2021'de kesin korunacak hassas alan ilan edildi; içindeki yollar, merdivenler ve aydınlatmayla rehberli gezilir.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "İstiklal",
+        "Düzce İl Kültür ve Turizm Müdürlüğü",
+        "Hürriyet",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "81-hasanlar-baraj-golu",
+      "name": "Hasanlar Baraj Gölü",
+      "district": "Yığılca",
+      "kind": "baraj",
+      "lat": 40.92416,
+      "lon": 31.31172,
+      "why": "Baraj gölü kano, kürek ve su bisikleti gibi su sporları, olta balıkçılığı ve piknik için kullanılır; adını taşıyan su sporları şenliği düzenlenir. Suyu Konuralp pirinci tarlalarını da sular.",
+      "sources": [
+        "Düzce İl Kültür ve Turizm Müdürlüğü",
+        "Küre Ansiklopedi",
+        "Türkiye Gazetesi",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "81-efteni-golu",
+      "name": "Efteni Gölü",
+      "district": "Gölyaka",
+      "kind": "gol",
+      "lat": 40.76022,
+      "lon": 31.04715,
+      "why": "1992'den beri koruma altındaki sazlık göl, 150 kadar kuş türüne ev sahipliği yapar; sisli sabahları ve kuş gözlemiyle bilinir. Toptepe'deki seyir terasından göle bakılır.",
+      "sources": [
+        "Düzce İl Kültür ve Turizm Müdürlüğü",
+        "Habertürk",
+        "goturkiye.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "foods": [
+    {
+      "id": "81-duzce-koftesi",
+      "name": "Düzce Köftesi",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Yayla sığırı ya da kuzusunun yağlı döş kıymasına ekmek yerine Düzce mısır unu ve kuru soğan katılarak yoğrulan, el arasında yassılaştırılıp meşe kömüründe pişirilen köfte; közlenmiş domates ve biberle sunulur.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "tatilbudur",
+        "goturkiye.com",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "81-duzce-acikasi",
+      "name": "Düzce Acıkası",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kırmızı biber salçasının ayçiçek yağıyla suyu çekilene dek kaynatılıp tereyağı, ceviz, Düzce'de yetişmiş kavrulmuş fındık, sarımsak, kişniş ve baharatlarla karıştırılmasıyla yapılan meze.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "lezzetler.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "81-akcakoca-melenguccegi-tatlisi",
+      "name": "Akçakoca Melengücceği Tatlısı",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "İnce açılan hamura manda kaymağından yapılan dartı ve dövülmüş fındık ya da ceviz serilip rulo yapılır; dilimler yassılaştırılıp kızartılır ve soğuk şerbete batırılır. Üzerine kaymak ya da dağ çileği reçeli konabilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Düzce İl Tarım ve Orman Müdürlüğü",
+        "Haber7",
+        "tatilbudur",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "81-akcakoca-mancarli-pidesi",
+      "name": "Akçakoca Mancarlı Pidesi",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kızılca, pazı, ıspanak gibi ince doğranmış yeşilliklerin soğan, baharat ve yağla karıştırılıp mayalı hamura kapatılmasıyla yapılan, odun fırınında pişirilen pide; yörede gözlemeye benzetilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Gazete Vatan",
+        "tatilbudur",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "81-konuralp-pirinci",
+      "name": "Konuralp Pirinci",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Düzce merkezdeki Taşköprü, Kaymakçı, Kadıoğlu ve Çilimli'deki Esenli, Dikmeli köylerinde yetiştirilen, yörede kasaba pirinci denen yerel çeşit; Osmanlı saray mutfağına gönderildiği anlatılır. Üretim mevsimi yaklaşık 120 gün sürer.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Cumhuriyet",
+        "Habertürk"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "81-yufkali-konuralp-pilavi",
+      "name": "Yufkalı Konuralp Pilavı",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Konuralp pirincinin kemik suyunda kuşbaşı et ve nohutla pişirildiği pilav; üzeri ince yufka ya da lavaşla örtülüp buharda yumuşatılır. Düğün ve bayram sofralarının yemeğidir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "NTV",
+        "tatilbudur",
+        "Yeni Birlik Gazetesi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "81-akcakoca-sari-findigi",
+      "name": "Akçakoca Sarı Fındığı",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Yalnızca Akçakoca'da, Melen Çayı ile Karataş Deresi arasındaki toprakta yetişen yerel fındık; yağ oranı yüksektir ve oleik asit bakımından zengindir. Tescil başvurusunu Akçakoca Ticaret ve Sanayi Odası yaptı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "81-duzce-kestanesi",
+      "name": "Düzce Kestanesi",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Orman içlerinde ve aşılı bahçelerde yetişen, iri olmayan, açık kahverengi ince kabuklu ve krem renkli içli kestane; zarı kolay ayrılır. Eylül sonundan kasım ortasına toplanır, çiğ, közde ya da işlenerek yenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "81-duzce-kestane-bali",
+      "name": "Düzce Kestane Balı",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Düzce'nin kestane ormanlarında, özellikle Yığılca'da üretilen koyu renkli, az tatlı ve hafif acımsı bal; ilin hediyelik ürünlerinden sayılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Habertürk",
+        "Küre Ansiklopedi",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "81-duzce-kestane-kabagi",
+      "name": "Düzce Kestane Kabağı",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "En çok Gölyaka'da yetiştirilen kabak; nisanda ekilir, yaklaşık beş ayda sonbaharda hasat edilir. Tanesi çoğunlukla 8-12 kilo gelir, büyük şehir pazarlarına gönderilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "İstiklal",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "81-duzce-findikli-tahin-helvasi",
+      "name": "Düzce Fındıklı Tahin Helvası",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kaynatılıp köpürtülen şeker kütlesinin susam tahiniyle yoğrulmasıyla yapılan, tel tel dokulu, içinde iri fındık parçaları görülen helva; Akçakoca'dan alınan hediyeliklerdendir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Habertürk",
+        "goturkiye.com",
+        "wowcappadocia"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "81-cerkez-tavugu",
+      "name": "Çerkez Tavuğu",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Tavuk, ekmek ve cevizle hazırlanan Çerkes yemeği; Düzce'de evlerde en sık yapılan ve lokantalarda yaygın bulunan yemeklerdendir.",
+      "sources": [
+        "CNN Türk",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "81-bosnak-boregi",
+      "name": "Boşnak Böreği",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Bosna kökenli, çoğunlukla kıymalı, ayrıca peynirli, patatesli ya da ıspanaklı yapılan börek; Düzce'de kahvaltıda ya da ara öğünde çayla yenir ve börekçilerde bulunur.",
+      "sources": [
+        "tatilbudur",
+        "CNN Türk",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "venues": [
+    {
+      "id": "81-tarihi-borekci-ismet-usta",
+      "name": "Tarihi Börekçi İsmet Usta",
+      "district": "Merkez",
+      "address": "Kültür Mahallesi, Namık Kemal Sokak No:42/A",
+      "lat": null,
+      "lon": null,
+      "foods": [
+        "81-bosnak-boregi"
+      ],
+      "why": "1972'den beri börek yapan şehir merkezindeki börekçi su böreğiyle tanınır; karışık Boşnak böreği ve otlu kol böreği de yapar. 2026 kahvaltı rehberinde ve 2025-2026 yemek videolarında öneriliyor.",
+      "sources": [
+        "yemek.com",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ]
+}

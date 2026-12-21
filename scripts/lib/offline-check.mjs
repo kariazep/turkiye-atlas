@@ -1,0 +1,239 @@
+// İnternetsizlik denetiminin saf işlevleri (dosya sistemi yok; scripts/check-offline.mjs kullanır).
+// Uygulama hiçbir sunucuya bağlanmaz (K-023). Bu işlevler derlenmiş dosyalarda (dist/) ve uygulama kodunda (src/)
+// dış adresleri, ağ API'lerini ve CSS'teki uzak url() değerlerini bulur; izinli olmayan her biri ihlaldir.
+
+// İzinli adres başlangıçları. Her biri gerekçesiyle; listeye ekleme kartla ve gerekçeyle yapılır.
+export const ALLOWED_URLS = [
+  {
+    prefix: 'http://www.w3.org/',
+    reason: 'XML, SVG ve MathML ad alanı adı; tarayıcı bu adrese istek yapmaz (React DOM ve SVG çizimi)',
+  },
+  {
+    prefix: 'https://www.w3.org/',
+    reason: 'XML ve SVG ad alanı adı (https yazımı); istek yapılmaz',
+  },
+  {
+    prefix: 'https://react.dev/errors/',
+    reason: 'React hata iletisindeki açıklama adresi; yalnızca metin olarak yazılır, istek yapılmaz',
+  },
+  {
+    prefix: 'https://www.google.com/maps/search/?api=1',
+    reason: "\"Haritalar'da aç\" dış bağlantısı; dokununca Google Haritalar uygulaması açılır (src/lib/maps.ts)",
+  },
+  {
+    prefix: 'https://www.google.com/maps/dir/?api=1',
+    reason: '"Yol tarifi" dış bağlantısı; dokununca Google Haritalar uygulaması açılır (src/lib/maps.ts, K-021)',
+  },
+];
+
+// Aranan ağ API'leri. Önünde tanımlayıcı harfi olmayan geçişler sayılır ("prefetch(" sayılmaz, "window.fetch(" sayılır).
+export const NETWORK_APIS = [
+  { name: 'fetch(', pattern: /(?<![\w$])fetch\s*\(/g },
+  { name: 'XMLHttpRequest', pattern: /(?<![\w$])XMLHttpRequest(?![\w$])/g },
+  { name: 'WebSocket', pattern: /(?<![\w$])WebSocket(?![\w$])/g },
+  // Küçültülmüş kodda "navigator." ön eki başka bir ada bağlanmış olabilir; bu yüzden yöntem adı aranır.
+  { name: 'navigator.sendBeacon', pattern: /(?<![\w$])sendBeacon(?![\w$])/g },
+  { name: 'EventSource', pattern: /(?<![\w$])EventSource(?![\w$])/g },
+];
+
+// Derlenmiş dosyalarda izinli ağ API'si geçişleri. Bir geçiş, işaretçi metin aynı dosyada geçişin çevresinde
+// (önünde ya da arkasında `window` karakter içinde) bulunuyorsa izinlidir. Yalnızca ölü kod ya da kitaplığın
+// uygulamanın kullanmadığı yolu olduğu doğrulanmış geçişler eklenir; gerekçe ve nasıl doğrulandığı yazılır.
+export const ALLOWED_API_USES = [
+  {
+    api: 'fetch(',
+    marker: 'shouldEncodeUrlParams',
+    window: 400,
+    reason:
+      "@capacitor/core içindeki CapacitorHttp eklentisinin web uygulaması (request). Yalnızca CapacitorHttp.request " +
+      'çağrılırsa çalışır; uygulama kodu CapacitorHttp kullanmıyor (bu betiğin src/ taraması), capacitor.config.ts ' +
+      'CapacitorHttp ayarı içermiyor (varsayılan: kapalı) ve Android\'de web uygulaması yerine yerel eklenti yüklenir. ' +
+      'İnternet izni de yok (K-023).',
+  },
+  {
+    api: 'fetch(',
+    marker: 'downloadFile',
+    window: 200,
+    reason:
+      '@capacitor/filesystem eklentisinin web uygulaması (downloadFile). Bu parça yalnızca tarayıcıda yüklenir; ' +
+      "Android'de yerel eklenti çalışır. Uygulama kodu downloadFile çağırmıyor (bu betiğin src/ taraması). " +
+      'İnternet izni de yok (K-023).',
+  },
+];
+
+// Uygulama kodunda (src/) bulunmaması gereken eklenti yolları: yukarıdaki izinlerin dayanağı.
+export const FORBIDDEN_SOURCE_NAMES = ['CapacitorHttp', 'downloadFile'];
+
+const URL_PATTERN = /https?:\/\/[^\s"'`<>()\\{}]+/g;
+
+// Metindeki http:// ve https:// adresleri (konumlarıyla).
+export function findUrls(text) {
+  return [...text.matchAll(URL_PATTERN)].map((match) => ({ url: match[0], index: match.index }));
+}
+
+// Adres izin listesindeyse gerekçesi, değilse null. Önek bir yolla bitmiyorsa (sorgu dizesi), öneki ancak
+// adresin sonu ya da yeni bir sorgu parametresi (&) izleyebilir: "...?api=1.kotu.com" geçmez.
+export function allowedUrlReason(url) {
+  for (const entry of ALLOWED_URLS) {
+    if (!url.startsWith(entry.prefix)) {
+      continue;
+    }
+    const next = url.charAt(entry.prefix.length);
+    if (entry.prefix.endsWith('/') || next === '' || next === '&' || next === '#') {
+      return entry.reason;
+    }
+  }
+  return null;
+}
+
+// CSS yorumlarını atar: yorumdaki adres (ör. kitaplığın lisans satırı) bir istek olamaz.
+export function stripCssComments(text) {
+  return text.replace(/\/\*[\s\S]*?\*\//g, '');
+}
+
+// Ağ API'lerinin geçişleri (konumlarıyla), metindeki sıraya göre.
+export function findNetworkApis(text) {
+  const hits = [];
+  for (const { name, pattern } of NETWORK_APIS) {
+    for (const match of text.matchAll(pattern)) {
+      hits.push({ api: name, index: match.index });
+    }
+  }
+  return hits.sort((a, b) => a.index - b.index);
+}
+
+// Geçiş izinliyse gerekçesi, değilse null.
+export function allowedApiReason(text, hit) {
+  for (const entry of ALLOWED_API_USES) {
+    if (entry.api !== hit.api) {
+      continue;
+    }
+    const start = Math.max(0, hit.index - entry.window);
+    const around = text.slice(start, hit.index + entry.window);
+    if (around.includes(entry.marker)) {
+      return entry.reason;
+    }
+  }
+  return null;
+}
+
+// CSS'teki url(...) değerleri; uzak olanlar (http, https, //) işaretlenir. data: ve göreli yollar yereldir.
+export function findCssUrls(text) {
+  const css = stripCssComments(text);
+  return [...css.matchAll(/url\(\s*(['"]?)([^'")]*)\1\s*\)/g)].map((match) => {
+    const value = match[2].trim();
+    return { value, remote: /^(https?:)?\/\//i.test(value) };
+  });
+}
+
+// HTML'deki src ve href değerleri; uzak olanlar (http, https, //) işaretlenir.
+export function findHtmlRefs(text) {
+  return [...text.matchAll(/\b(src|href)\s*=\s*(['"])([^'"]*)\2/gi)].map((match) => {
+    const value = match[3].trim();
+    return { attribute: match[1].toLowerCase(), value, remote: /^(https?:)?\/\//i.test(value) };
+  });
+}
+
+// Geçişin çevresindeki kısa metin (tek satır).
+export function contextAround(text, index, radius = 60) {
+  const start = Math.max(0, index - radius);
+  const end = Math.min(text.length, index + radius);
+  const prefix = start > 0 ? '…' : '';
+  const suffix = end < text.length ? '…' : '';
+  return `${prefix}${text.slice(start, end)}${suffix}`.replace(/\s+/g, ' ');
+}
+
+// Dosya türü uzantıdan: 'js', 'css', 'html' ya da null (taranmaz).
+export function fileKind(name) {
+  const match = /\.(m?js|css|html)$/i.exec(name);
+  if (!match) {
+    return null;
+  }
+  const ext = match[1].toLowerCase();
+  return ext === 'mjs' ? 'js' : ext;
+}
+
+// Derlenmiş tek bir dosyanın denetimi. Dönüş: { findings, cssUrls }. Her bulgu: kind ('url' | 'api' | 'css-url' |
+// 'html-ref'), değer, bağlam, izinliyse gerekçe (reason), değilse ihlal (violation: true).
+export function checkBuiltFile(name, text) {
+  const kind = fileKind(name);
+  const findings = [];
+  if (kind === null) {
+    return { findings, cssUrls: [] };
+  }
+  const scanned = kind === 'css' ? stripCssComments(text) : text;
+
+  for (const { url, index } of findUrls(scanned)) {
+    const reason = allowedUrlReason(url);
+    findings.push({ file: name, kind: 'url', value: url, context: contextAround(scanned, index), reason, violation: reason === null });
+  }
+
+  if (kind === 'js' || kind === 'html') {
+    for (const hit of findNetworkApis(scanned)) {
+      const reason = allowedApiReason(scanned, hit);
+      findings.push({
+        file: name,
+        kind: 'api',
+        value: hit.api,
+        context: contextAround(scanned, hit.index),
+        reason,
+        violation: reason === null,
+      });
+    }
+  }
+
+  let cssUrls = [];
+  if (kind === 'css') {
+    cssUrls = findCssUrls(text);
+    for (const entry of cssUrls.filter((item) => item.remote)) {
+      findings.push({ file: name, kind: 'css-url', value: entry.value, context: `url(${entry.value})`, reason: null, violation: true });
+    }
+  }
+
+  if (kind === 'html') {
+    for (const ref of findHtmlRefs(text).filter((item) => item.remote)) {
+      findings.push({
+        file: name,
+        kind: 'html-ref',
+        value: ref.value,
+        context: `${ref.attribute}="${ref.value}"`,
+        reason: null,
+        violation: true,
+      });
+    }
+  }
+
+  return { findings, cssUrls };
+}
+
+// Uygulama kodunun (src/, testler hariç) tek bir dosyası: ağ API'si ya da yasaklı eklenti adı hiç olmamalı;
+// adresler derlenmiş dosyalarla aynı izin listesine tabidir.
+export function checkSourceFile(name, text) {
+  const findings = [];
+  for (const { url, index } of findUrls(text)) {
+    const reason = allowedUrlReason(url);
+    findings.push({ file: name, kind: 'url', value: url, context: contextAround(text, index), reason, violation: reason === null });
+  }
+  for (const hit of findNetworkApis(text)) {
+    findings.push({ file: name, kind: 'api', value: hit.api, context: contextAround(text, hit.index), reason: null, violation: true });
+  }
+  for (const forbidden of FORBIDDEN_SOURCE_NAMES) {
+    const pattern = new RegExp(`(?<![\\w$])${forbidden}(?![\\w$])`, 'g');
+    for (const match of text.matchAll(pattern)) {
+      findings.push({
+        file: name,
+        kind: 'source-name',
+        value: forbidden,
+        context: contextAround(text, match.index),
+        reason: null,
+        violation: true,
+      });
+    }
+  }
+  return findings;
+}
+
+// Kaynak taramasına girecek dosya mı: .ts, .tsx, .js, .mjs, .css, .html; testler hariç.
+export function isScannedSourceFile(name) {
+  return /\.(tsx?|m?js|css|html)$/i.test(name) && !/\.test\.[^.]+$/i.test(name);
+}

@@ -1,0 +1,79 @@
+/* Tasarım değerlerinin tek kaynağı: Kâğıt atlas.
+   Bileşenler renk, yazı tipi ve ölçüyü yalnızca buradaki adlarla kullanır. */
+@import "tailwindcss";
+
+/* Gömülü yazı tipleri (OFL-1.1); internetten yüklenmez, derlemeye paketlenir. */
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/source-serif-4";
+
+@theme {
+  /* Renkler */
+  --color-paper: #f3eddf; /* Zemin */
+  --color-paper-alt: #ebe3d0; /* İkinci zemin (alt gezinme) */
+  --color-divider: #d9cdb4; /* Ayırıcı çizgi */
+  --color-track: #ddd2bc; /* İlerleme çubuğu zemini */
+  --color-ink: #22302a; /* Mürekkep (ana yazı) */
+  --color-ink-muted: #5c5a4e; /* İkincil yazı */
+  --color-accent: #a8321f; /* Vurgu (harita kırmızısı) */
+  --color-on-accent: #ffffff; /* Vurgu üstü yazı */
+
+  /* Yazı tipleri */
+  --font-serif: "Source Serif 4 Variable", Georgia, serif; /* Başlık */
+  --font-sans: "Inter Variable", system-ui, sans-serif; /* Gövde */
+
+  /* Yazı boyları (boyut / satır yüksekliği) */
+  --text-title: 44px; /* İl adı */
+  --text-title--line-height: 48px;
+  --text-heading: 28px; /* Ayrıntı başlığı */
+  --text-heading--line-height: 34px;
+  --text-item: 19px; /* Kayıt adı */
+  --text-item--line-height: 24px;
+  --text-body: 14px; /* Gövde */
+  --text-body--line-height: 20px;
+  --text-meta: 13px; /* Ek bilgi */
+  --text-meta--line-height: 18px;
+  --text-label: 12px; /* Üst etiket */
+  --text-label--line-height: 16px;
+
+  /* Harf aralığı */
+  --tracking-label: 0.12em;
+
+  /* Boşluklar: kenar boşluğu, satır içi boşluk, dokunma hedefi */
+  --spacing-margin: 24px;
+  --spacing-inline: 12px;
+  --spacing-touch-min: 44px;
+  --spacing-touch: 48px;
+  /* Alt gezinme: öğe yüksekliği (örnek çizim) ve toplam yükseklik (güvenli alan hariç): 52 + 8 üst + 8 alt */
+  --spacing-nav-item: 52px;
+  --spacing-bottom-nav: 68px;
+
+  /* Köşe: çubuklar */
+  --radius-bar: 2px;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+    /* Dokununca çıkan mavi kutu yerine kendi basılı durumumuz görünür. */
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Klavyeyle gezinmede odak görünür kalır. */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-paper);
+  }
+
+  /* Metin alanı düzenlenirken alt gezinme gizlenir; ekran klavyesi onu içeriğin üstüne itmesin. */
+  :root:has(textarea:focus, input[type='date']:focus, input[type='search']:focus) [data-bottom-nav] {
+    display: none;
+  }
+}

@@ -1,0 +1,501 @@
+{
+  "schemaVersion": 1,
+  "province": 27,
+  "updatedOn": "2026-12-14",
+  "places": [
+    {
+      "id": "27-zeugma-mozaik-muzesi",
+      "name": "Zeugma Mozaik Müzesi",
+      "district": "Şehitkamil",
+      "kind": "muze",
+      "lat": 37.07562,
+      "lon": 37.3859,
+      "why": "Nizip'teki Zeugma antik kentinden kurtarılan yaklaşık 2.448 m² Roma dönemi mozaiği 2011'de açılan bu müzede toplandı. Simgesi, parçaları ABD'den geri getirilen Çingene Kızı mozaiği; bronz Mars heykeli de burada. 2025'te 616 bin kişi ziyaret etti.",
+      "sources": [
+        "Gaziantep İl Kültür ve Turizm Müdürlüğü",
+        "Wikipedia (en)",
+        "Daily Sabah",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "27-zeugma-antik-kenti",
+      "name": "Zeugma Antik Kenti",
+      "district": "Nizip",
+      "kind": "tarihi-alan",
+      "lat": 37.05731,
+      "lon": 37.87061,
+      "why": "Belkıs yakınında Fırat kıyısındaki kenti MÖ 300'den kısa süre sonra I. Seleukos, Seleukeia adıyla kurdu; Roma döneminde lejyon üssü oldu. Birecik Barajı 2000'de alt kesimlerini su altında bıraktı; villalarından çıkan mozaikler müzede sergileniyor.",
+      "sources": [
+        "Wikipedia (en)",
+        "Kültür ve Turizm Bakanlığı",
+        "Hürriyet Daily News",
+        "OpenStreetMap",
+        "Wikidata",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "27-rumkale",
+      "name": "Rumkale",
+      "district": "Yavuzeli",
+      "kind": "kale",
+      "lat": 37.2724,
+      "lon": 37.83797,
+      "why": "Fırat ile Merzimen Çayı'nın birleştiği sarp kayalıklardaki kale; 12. yüzyılda kazılan hendeği, 1173 tarihli Aziz Nerses Kilisesi ve Fırat seviyesine inen derin su kuyusuyla bilinir. Çoğunlukla tekne turuyla gidilir; yakınında Fırat'a bakan cam seyir terası var.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Gazete Vatan",
+        "Hürriyet Daily News",
+        "OpenStreetMap",
+        "Wikidata",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "27-yesemek-acik-hava-muzesi",
+      "name": "Yesemek Açık Hava Müzesi",
+      "district": "İslahiye",
+      "kind": "tarihi-alan",
+      "lat": 36.90399,
+      "lon": 36.74696,
+      "why": "İslahiye'ye yaklaşık 22 km uzaklıktaki taş ocağı ve heykel atölyesi Hitit döneminden MÖ 8. yüzyıla dek kullanıldı. Yamaçta çoğu kapı aslanı olan 300'ü aşkın yarım kalmış heykel, sfenks ve kabartma bulundukları yerde sergileniyor.",
+      "sources": [
+        "Gaziantep İl Kültür ve Turizm Müdürlüğü",
+        "Türkiye Müzeleri (Bakanlık)",
+        "Hürriyet Daily News",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "27-gaziantep-kalesi",
+      "name": "Gaziantep Kalesi",
+      "district": "Şahinbey",
+      "kind": "kale",
+      "lat": 37.06648,
+      "lon": 37.38322,
+      "why": "Şehir merkezindeki kalenin geçmişi 6. yüzyıla uzanır; içindeki galerilerde Gaziantep savunmasını anlatan panorama müzesi var. 2023 depreminde burç ve surları hasar gördü; Bakanlığın onarımı 2025 sonunda tamamlandı. Gitmeden açık mı bakılmalı.",
+      "sources": [
+        "Hürriyet Daily News",
+        "Gazete Vatan",
+        "Gaziantep İl Kültür ve Turizm Müdürlüğü",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "27-duluk-antik-kenti",
+      "name": "Dülük Antik Kenti",
+      "district": "Şehitkamil",
+      "kind": "tarihi-alan",
+      "lat": 37.15193,
+      "lon": 37.35944,
+      "why": "Şehrin yaklaşık 10 km kuzeyindeki Doliche, Jüpiter Dolichenus kültünün merkeziydi. Eski bir taş ocağına oyulmuş Mithras tapınakları, yüzü aşkın kaya mezarı ve ormanlık Dülük Baba Tepesi'ndeki kutsal alan gezilebiliyor.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Münster Üniversitesi Doliche kazı projesi",
+        "goturkiye.com",
+        "Hürriyet Daily News",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "27-bakircilar-carsisi",
+      "name": "Bakırcılar Çarşısı",
+      "district": "Şahinbey",
+      "kind": "tarihi-alan",
+      "lat": 37.06279,
+      "lon": 37.38679,
+      "why": "Kale çevresindeki Osmanlı dönemi çarşıda ustalar cezve, tepsi ve tencere gibi bakır eşyayı elde döverek ve kalemle işleyerek üretir; Gaziantep bakır işlemeciliği coğrafi işaretle tescillidir. Tarihî Tahmis Kahvesi de bu çarşıdadır.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Hürriyet Daily News",
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Yeni Birlik Gazetesi",
+        "Wikidata",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "27-zincirli-bedesten",
+      "name": "Zincirli Bedesten",
+      "district": "Şahinbey",
+      "kind": "tarihi-alan",
+      "lat": 37.0629,
+      "lon": 37.38538,
+      "why": "Darendeli Hüseyin Paşa'nın 1718'de yaptırdığı L planlı bedesten uzun süre kasap ve sebzecilerin çarşısıydı. 73 dükkânında bugün el sanatı, baharat ve yöresel ürün satılıyor; deprem onarımından sonra Eylül 2025'te yeniden açıldı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Yeni Birlik Gazetesi",
+        "Hürriyet Daily News",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "27-kurtulus-camii",
+      "name": "Kurtuluş Camii",
+      "district": "Şahinbey",
+      "kind": "cami",
+      "lat": 37.06025,
+      "lon": 37.37562,
+      "why": "Tepebaşı'ndaki yapı 1892'de Meryem Ana kilisesi olarak tamamlandı, bir dönem cezaevi oldu, 1980'lerde camiye çevrildi. Siyah beyaz kesme taş cephesiyle bilinir; 2023 depreminde yıkılan kubbe ve minareleri onarıldı, Mayıs 2025'te yeniden açıldı.",
+      "sources": [
+        "DHA",
+        "Küre Ansiklopedi",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "27-hamam-muzesi",
+      "name": "Hamam Müzesi (Paşa Hamamı)",
+      "district": "Şahinbey",
+      "kind": "muze",
+      "lat": 37.06488,
+      "lon": 37.38283,
+      "why": "Lala Mustafa Paşa külliyesine ait, vakfiyesine göre 1577 tarihli hamam büyükşehir belediyesinin onarımıyla 2015'te müzeye dönüştü. Soğukluk, ılıklık ve sıcaklık bölümlerinde balmumu figürler ve maketlerle eski hamam gelenekleri canlandırılıyor.",
+      "sources": [
+        "Gaziantep İl Kültür ve Turizm Müdürlüğü",
+        "Wikidata",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "27-dogal-yasam-parki",
+      "name": "Gaziantep Doğal Yaşam Parkı (Hayvanat Bahçesi)",
+      "district": "Şahinbey",
+      "kind": "diger",
+      "lat": 37.04059,
+      "lon": 37.29737,
+      "why": "Burç Ormanı'ndaki park yaklaşık 400 türden binlerce hayvanı barındırır; akvaryum, safari parkı, şempanze adası, kelebek bahçesi ve zooloji müzesi de içindedir. Türkiye'nin en büyük hayvanat bahçesi olarak tanıtılıyor; 2025'te 5 milyon ziyaretçi ağırladı.",
+      "sources": [
+        "Gaziantep Büyükşehir Belediyesi (Doğal Yaşam Parkı)",
+        "Gazete Vatan",
+        "Hürriyet Daily News",
+        "OpenStreetMap",
+        "Wikidata",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "27-arkeoloji-muzesi",
+      "name": "Gaziantep Arkeoloji Müzesi",
+      "district": "Şehitkamil",
+      "kind": "muze",
+      "lat": 37.06894,
+      "lon": 37.37839,
+      "why": "1969'da açılan müzede Maraş mamutu iskeletinden Geç Hitit kabartmalarına, Kommagene takılarından Zeugma mühür baskılarına uzanan buluntular sergilenir. Deprem sonrası yenilenen sergileriyle Ağustos 2026'da yeniden açıldı.",
+      "sources": [
+        "Gaziantep İl Kültür ve Turizm Müdürlüğü",
+        "Daily Sabah",
+        "goturkiye.com",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "foods": [
+    {
+      "id": "27-antep-baklavasi",
+      "name": "Antep Baklavası",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Nişastayla çok ince açılan yufka katlarının arasına sade yağ, kaymak ve bolca Antep fıstığı konup taş fırında pişirilir, üzerine sıcak şerbet dökülür. 2013'te AB'de de korumalı coğrafi işaret olarak tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Gaziantep Büyükşehir Belediyesi Coğrafi İşaret Portalı",
+        "NPR",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "27-antep-fistik-ezmesi",
+      "name": "Antep Fıstık Ezmesi",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Erken hasat edilen yeşil Antep fıstığı (boziç) öğütülüp yaklaşık 118 °C'ye kadar kaynatılmış şekerle karıştırılır; mermer üzerinde soğutulup elle yoğrulduktan sonra dilimlenir. 2025'te AB'de de coğrafi işaret olarak tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Gaziantep Büyükşehir Belediyesi Coğrafi İşaret Portalı",
+        "Türk Patent duyurusu"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "27-antep-lahmacunu",
+      "name": "Antep Lahmacunu",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "En çok 3 mm açılan hamura kuzu kıyması, maydanoz, domates, sarımsak ve biberle hazırlanan harç sürülür, taş fırında birkaç dakikada pişirilir. Tescil tanımına göre bu lahmacunda soğan kullanılmaz.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Gaziantep Büyükşehir Belediyesi Coğrafi İşaret Portalı",
+        "yemek.com",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "27-antep-katmeri",
+      "name": "Antep Katmeri",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "İnce açılan hamura Antep fıstığı, şeker, tereyağı ve sahan kaymağı konup kare zarf gibi katlanır, fırında birkaç dakikada pişirilir. Sabah kahvaltısında yenir; düğünden sonra gelin evine gönderilmesi de gelenektir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Gaziantep Büyükşehir Belediyesi Coğrafi İşaret Portalı",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "27-antep-beyrani",
+      "name": "Antep Beyranı",
+      "category": "corba",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kuzu incik ve boyun eti kemikleriyle 10-12 saat kaynatılır; didiklenen et, tuzsuz haşlanmış pilav, sarımsak ve pul biber bakır tasta sıcak et suyuyla kısa süre kaynatılıp sunulur. Genellikle sabahın erken saatlerinde içilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Gaziantep Büyükşehir Belediyesi Coğrafi İşaret Portalı",
+        "bizevdeyokuz",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "27-gaziantep-alenazigi",
+      "name": "Gaziantep Alinazik (Alenazik)",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Közlenip doğranan çekirdeksiz patlıcan sarımsaklı süzme yoğurtla kalaylı bakır kapta ısıtılır; üzerine közde pişen kuzu kıyma ya da kuşbaşı konur, en son biberli tereyağı gezdirilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Gaziantep Büyükşehir Belediyesi Coğrafi İşaret Portalı",
+        "bizevdeyokuz",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "27-gaziantep-simit-kebabi",
+      "name": "Gaziantep Simit Kebabı",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "İnce Antep bulguru kuzu kıymasıyla yoğrulup sarımsak, kimyon, pul biber ve çam fıstığıyla tatlandırılır; şişe dizilip odun kömüründe pişirilir. İnce pide, maydanoz salatası ve közlenmiş domates biberle sunulur.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Gaziantep Büyükşehir Belediyesi Coğrafi İşaret Portalı",
+        "bizevdeyokuz",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "27-gaziantep-kusleme-kebabi",
+      "name": "Gaziantep Küşleme Kebabı",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kuzunun sırtının iki yanından çıkan, yaklaşık 17-18 cm'lik yumuşak ve yağsız küşleme eti tuz ve zeytinyağıyla bekletilir; baharat kullanılmadan köşeli şişlerde közde orta pişirilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Gaziantep Büyükşehir Belediyesi Coğrafi İşaret Portalı",
+        "bizevdeyokuz",
+        "YouTube: Milliyiyici"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "27-antep-menengic-kahvesi",
+      "name": "Antep Menengiç Kahvesi",
+      "category": "icecek",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "İlin dağlık kesimlerinde yabani yetişen menengiç meyvesi ekim-kasımda toplanıp güneşte kurutulur, kavrulup taş değirmende ezilerek macun hâline getirilir. Sütle bakır cezvede ağır ateşte pişirilir; kafein içermez.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Gaziantep Büyükşehir Belediyesi Coğrafi İşaret Portalı",
+        "Yeni Birlik Gazetesi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "27-gaziantep-sobiyeti",
+      "name": "Gaziantep Şöbiyeti",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "On iki kat ince yufka kare kesilip içine irmikli süt kaymağı ve Antep fıstığı konarak üçgen biçiminde katlanır; taş fırında pişirilip sıcakken şerbetlenir, üzerine fıstık serpilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Gaziantep Büyükşehir Belediyesi Coğrafi İşaret Portalı",
+        "yemek.com",
+        "YouTube: Oğuz Yenihayat"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "27-gaziantep-nohut-durumu",
+      "name": "Gaziantep Nohut Dürümü",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Haşlanıp baharatlanan nohudun tırnaklı Antep pidesine sarılmasıyla yapılan sokak yemeği; isteğe göre soğan, maydanoz, domates ya da kızarmış patates ve patlıcan eklenir. Kökeni 19. yüzyıla dayandırılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Gaziantep Büyükşehir Belediyesi Coğrafi İşaret Portalı",
+        "bizevdeyokuz",
+        "YouTube: Milliyiyici"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "27-araban-sarimsagi",
+      "name": "Araban Sarımsağı",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Ekim-kasımda dikilip mayısta hasat edilen iri başlı, beyaz kabuklu sarımsak; başına 10-15 diş düşer, kokusu keskindir. Başvuruyu Araban Kaymakamlığı yaptı; 2024'te AB'de de menşe adıyla tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Gaziantep Büyükşehir Belediyesi Coğrafi İşaret Portalı"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "venues": [
+    {
+      "id": "27-imam-cagdas",
+      "name": "İmam Çağdaş",
+      "district": "Şahinbey",
+      "address": "Şekeroğlu Mahallesi, Uzun Çarşı Caddesi No:49",
+      "lat": 37.0635,
+      "lon": 37.38521,
+      "foods": [
+        "27-gaziantep-alenazigi",
+        "27-antep-baklavasi",
+        "27-antep-lahmacunu",
+        "27-gaziantep-sobiyeti"
+      ],
+      "why": "Uzun Çarşı'daki kebap ve baklava salonu; alinazik, lahmacun, baklava ve şöbiyet için öneriliyor. 2026'da Alp Yollarda ve Oğuz Yenihayat'ın Gaziantep bölümlerinde de yer aldı.",
+      "sources": [
+        "yemek.com",
+        "bizevdeyokuz",
+        "OpenStreetMap",
+        "YouTube: Oğuz Yenihayat",
+        "YouTube: Alp Yollarda",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "27-elmacipazari-gulluoglu",
+      "name": "Tarihi Elmacıpazarı Güllüoğlu Baklava",
+      "district": "Şahinbey",
+      "address": "Alaybey Mahallesi, Elmacı Çıkmazı No:4",
+      "lat": 37.06126,
+      "lon": 37.38674,
+      "foods": [
+        "27-antep-baklavasi",
+        "27-gaziantep-sobiyeti"
+      ],
+      "why": "Almacı (Elmacı) Pazarı'ndaki dar dükkânı işleten aile 1871'den beri baklava yaptığını ve ülkenin en eski baklavacısı olduğunu söylüyor. Klasik fıstıklı baklava, kuru baklava ve şöbiyet için öneriliyor.",
+      "sources": [
+        "yemek.com",
+        "NPR",
+        "Wikidata",
+        "YouTube: Oğuz Yenihayat",
+        "YouTube: Atakan & Cemile",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "27-metanet-lokantasi",
+      "name": "Metanet Lokantası",
+      "district": "Şahinbey",
+      "address": "Kozluca Mahallesi, Tabakhane",
+      "lat": 37.06092,
+      "lon": 37.38825,
+      "foods": [
+        "27-antep-beyrani"
+      ],
+      "why": "Tabakhane'deki lokanta beyran için en çok önerilen adreslerden; beyran burada sabahın erken saatlerinden itibaren içiliyor. Hemen yanındaki Metanet Katmer salonunda katmer de yapılıyor.",
+      "sources": [
+        "bizevdeyokuz",
+        "Hürriyet",
+        "OpenStreetMap",
+        "YouTube: İlker Ayrık",
+        "YouTube: Atakan & Cemile"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "27-katmerci-zekeriya-usta",
+      "name": "Katmerci Zekeriya Usta",
+      "district": "Şahinbey",
+      "address": "Alaybey Mahallesi, Bay Hilmi Geçidi No:16/C-D",
+      "lat": 37.06235,
+      "lon": 37.38273,
+      "foods": [
+        "27-antep-katmeri"
+      ],
+      "why": "Katmer rehberlerinde ilk anılan salonlardan; Antep usulü fıstıklı ve kaymaklı katmer kahvaltıda yeniyor. Eski bir rehber öğle saatlerinde kapandığını yazıyor, erken gitmek gerekebilir.",
+      "sources": [
+        "yemek.com",
+        "bizevdeyokuz",
+        "OpenStreetMap",
+        "YouTube: Atakan & Cemile"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "27-tahmis-kahvesi",
+      "name": "Tahmis Kahvesi",
+      "district": "Şahinbey",
+      "address": "Suyabatmaz Mahallesi, Şehitler Caddesi, Eski Buğday Pazarı No:21",
+      "lat": 37.06122,
+      "lon": 37.38772,
+      "foods": [
+        "27-antep-menengic-kahvesi"
+      ],
+      "why": "Türkmen ağası Mustafa Ağa'nın Mevlevihaneye gelir sağlamak için yaptırdığı, 1635'ten beri işleyen iki katlı kahvehane. Bakırcılar Çarşısı'ndaki bu durakta menengiç kahvesi, damla sakızlı kahve ve zahter çayı içilir.",
+      "sources": [
+        "Yeni Birlik Gazetesi",
+        "bizevdeyokuz",
+        "Wikidata",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda",
+        "YouTube: Oğuz Yenihayat"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ]
+}

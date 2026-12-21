@@ -1,0 +1,556 @@
+{
+  "schemaVersion": 1,
+  "province": 16,
+  "updatedOn": "2026-12-21",
+  "places": [
+    {
+      "id": "16-ulu-cami",
+      "name": "Bursa Ulu Camii",
+      "district": "Osmangazi",
+      "kind": "cami",
+      "lat": 40.18392,
+      "lon": 29.06188,
+      "why": "Yıldırım Bayezid'in 1390'ların sonunda yaptırdığı, 20 kubbeli ve iki minareli cami. Kubbeler on iki ayağa oturur, harimin ortasında şadırvan vardır. Duvarlardaki 192 hat yazısı 41 hattatın elinden çıkmıştır. 1855 depreminde ağır hasar gördü, kapsamlı bir onarımla yeniden açıldı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Wikipedia (en)",
+        "OpenStreetMap",
+        "Wikidata",
+        "YouTube: Alp Yollarda",
+        "TDV İslâm Ansiklopedisi"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "16-yesil-cami-ve-yesil-turbe",
+      "name": "Yeşil Cami ve Yeşil Türbe",
+      "district": "Yıldırım",
+      "kind": "cami",
+      "lat": 40.18219,
+      "lon": 29.07461,
+      "why": "Çelebi Mehmed'in yaptırdığı, yapımını Hacı İvaz Paşa'nın yönettiği, içi çinilerle bezeli cami 1410'ların sonunda tamamlandı. Karşısındaki, 1421'de bitirilen turkuaz çinili türbede Çelebi Mehmed ile ailesinden kişiler yatar. Külliye 2014'ten beri UNESCO Dünya Mirası bileşenidir.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Wikipedia (en)",
+        "UNESCO Dünya Mirası Merkezi",
+        "OpenStreetMap",
+        "Wikidata",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "16-muradiye-kulliyesi",
+      "name": "Muradiye Külliyesi",
+      "district": "Osmangazi",
+      "kind": "turbe",
+      "lat": 40.19083,
+      "lon": 29.04611,
+      "why": "II. Murad'ın 1420'lerde kurdurduğu külliye; cami, medrese ve hamamın yanında bahçe içinde on iki türbe bulunur. Türbelerde II. Murad ile Şehzade Mustafa ve Cem Sultan gibi hanedan üyeleri yatar. Külliye 2014'ten beri UNESCO Dünya Mirası alanının bileşenidir.",
+      "sources": [
+        "Wikipedia (en)",
+        "Haber7",
+        "UNESCO Dünya Mirası Merkezi",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "16-emir-sultan-camii",
+      "name": "Emir Sultan Camii",
+      "district": "Yıldırım",
+      "kind": "cami",
+      "lat": 40.18114,
+      "lon": 29.08103,
+      "why": "Buharalı mutasavvıf Emir Sultan'ın külliyesinin camisi. İlk yapıyı 15. yüzyılda eşi, Yıldırım Bayezid'in kızı Hundi Fatma Hatun yaptırdı; depremde yıkılan cami 1800'lerin başında III. Selim döneminde barok süslemelerle yeniden yapıldı. Türbesi şadırvanlı avlunun karşı yanındadır.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Wikipedia (en)",
+        "OpenStreetMap",
+        "Wikidata",
+        "TDV İslâm Ansiklopedisi"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "16-osman-gazi-ve-orhan-gazi-turbeleri",
+      "name": "Osman Gazi ve Orhan Gazi Türbeleri",
+      "district": "Osmangazi",
+      "kind": "turbe",
+      "lat": 40.18677,
+      "lon": 29.05732,
+      "why": "Tophane sırtında, Osmanlı Devleti'nin kurucusu Osman Gazi ile oğlu Orhan Gazi'nin yan yana iki türbesi. Osman Gazi'nin naaşını buraya oğlu taşıttı. 1855 depreminde yıkılan türbeler Sultan Abdülaziz döneminde yeniden yapıldı. Alan 2014'ten beri UNESCO Dünya Mirası bileşenidir.",
+      "sources": [
+        "Bursa Büyükşehir Belediyesi",
+        "Wikipedia (en)",
+        "UNESCO Dünya Mirası Merkezi",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "16-koza-han-ve-hanlar-bolgesi",
+      "name": "Koza Han ve Hanlar Bölgesi",
+      "district": "Osmangazi",
+      "kind": "tarihi-alan",
+      "lat": 40.18438,
+      "lon": 29.06354,
+      "why": "Orhan Gazi Külliyesi çevresindeki tarihî çarşının en bilinen hanı. II. Bayezid'in 15. yüzyılın sonunda yaptırdığı hanın gelirleri İstanbul'daki külliyesine bağlanmıştı; avluda küçük bir mescit, dükkânlarda ipekçiler var. Bölge 2014'ten beri UNESCO Dünya Mirası bileşenidir.",
+      "sources": [
+        "Wikipedia (en)",
+        "goturkiye.com",
+        "UNESCO Dünya Mirası Merkezi",
+        "OpenStreetMap",
+        "Wikidata",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "16-irgandi-koprusu",
+      "name": "Irgandı Köprüsü",
+      "district": "Osmangazi",
+      "kind": "kopru",
+      "lat": 40.18192,
+      "lon": 29.07085,
+      "why": "Gökdere üzerinde, tüccar Müslihiddin'in 1442'de yaptırdığı, üstünde dükkânlar sıralanan çarşılı köprü. Kurtuluş Savaşı'nın sonunda kentten çekilen işgal kuvvetlerince tahrip edildi; 2004'teki çalışmayla yeniden çarşılı hâle getirildi. Bugün dükkânlarında el sanatı atölyeleri var.",
+      "sources": [
+        "Wikipedia (en)",
+        "Habertürk",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "16-cumalikizik",
+      "name": "Cumalıkızık",
+      "district": "Yıldırım",
+      "kind": "tarihi-alan",
+      "lat": 40.17504,
+      "lon": 29.17265,
+      "why": "Uludağ eteğinde, kentin yaklaşık 10 km doğusunda, Osmanlı'nın kuruluş döneminde vakıf köyü olarak kurulan yerleşim. Dar sokaklarında ahşap çatkılı, üst katları sokağa taşan iki üç katlı evler korunur. Köy 2014'ten beri UNESCO Dünya Mirası alanının bileşenidir.",
+      "sources": [
+        "UNESCO Dünya Mirası Merkezi",
+        "Wikipedia (en)",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata",
+        "YouTube: Atakan & Cemile"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "16-eski-kaplica",
+      "name": "Eski Kaplıca",
+      "district": "Osmangazi",
+      "kind": "kaplica",
+      "lat": 40.20231,
+      "lon": 29.02333,
+      "why": "Çekirge'de, I. Murad döneminde yapılan tarihî kaplıca hamamı. Hüdavendigâr (I. Murad) Külliyesi'nin parçası olarak 2014'ten beri UNESCO Dünya Mirası 'Bursa ve Cumalıkızık' alanının bileşenidir. Gitmeden bakılmalı.",
+      "sources": [
+        "UNESCO Dünya Mirası Merkezi",
+        "Archnet",
+        "Bursa Büyükşehir Belediyesi",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "16-karagoz-muzesi",
+      "name": "Karagöz Müzesi",
+      "district": "Osmangazi",
+      "kind": "muze",
+      "lat": 40.20178,
+      "lon": 29.0274,
+      "why": "Çekirge'de Bursa Büyükşehir Belediyesi'nin işlettiği müze; Karagöz ve Hacivat tasvirleri, gölge oyunu malzemeleri ve dünyanın çeşitli yerlerinden kuklalar sergilenir. Karagöz, 2009'dan beri UNESCO İnsanlığın Somut Olmayan Kültürel Mirası Temsilî Listesi'ndedir.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "DHA",
+        "UNESCO",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "16-uludag-kayak-merkezi",
+      "name": "Uludağ Kayak Merkezi",
+      "district": "Osmangazi",
+      "kind": "kayak",
+      "lat": 40.10864,
+      "lon": 29.14602,
+      "why": "Kentin güneyinde yükselen, antik çağda Misya Olimposu diye anılan Uludağ'ın (2.543 m) kış sporları merkezi; karlı aylarda pistlerinde kayak yapılır. Kentten teleferikle de çıkılır. Gitmeden bakılmalı.",
+      "sources": [
+        "Wikipedia (en)",
+        "goturkiye.com",
+        "NTV",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "16-iznik-surlari",
+      "name": "İznik Surları ve Kapıları",
+      "district": "İznik",
+      "kind": "kale",
+      "lat": 40.42981,
+      "lon": 29.7226,
+      "why": "Kenti bütünüyle çevreleyen, Roma döneminde kurulup Bizans döneminde onarılan surlar. Dört ana kapıdan İstanbul, Lefke ve Yenişehir kapıları ayaktadır. Lefke Kapısı'nın yakınında antik su yolunun kalıntıları görülür.",
+      "sources": [
+        "Turkish Archaeological News",
+        "Haber7",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "16-iznik-ayasofya-camii",
+      "name": "Ayasofya (Orhan) Camii",
+      "district": "İznik",
+      "kind": "cami",
+      "lat": 40.42919,
+      "lon": 29.72019,
+      "why": "Bizans döneminde kilise olarak yapılan, 787'de İkinci İznik Konsili'nin toplandığı yapı. Orhan Gazi'nin kenti almasıyla 1331'de camiye çevrildi, Cumhuriyet döneminde bir süre müze olarak kullanıldı, bugün yeniden camidir. İçeride kilise döneminden fresk kalıntıları görülür.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Wikipedia (en)",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "16-iznik-yesil-cami",
+      "name": "İznik Yeşil Cami",
+      "district": "İznik",
+      "kind": "cami",
+      "lat": 40.42973,
+      "lon": 29.72689,
+      "why": "Lefke Kapısı yakınında, I. Murad'ın sadrazamı Çandarlı Kara Halil Hayreddin Paşa'nın başlattığı, oğlu Ali Paşa'nın tamamladığı cami; 1378'de başlanıp 1390'ların başında tamamlandı, mimarı Hacı bin Musa'dır. Adını minaresini kaplayan yeşil, turkuaz ve mor sırlı tuğlalardan alır.",
+      "sources": [
+        "Wikipedia (en)",
+        "Archnet",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "16-nilufer-hatun-imareti",
+      "name": "Nilüfer Hatun İmareti (Türk İslam Eserleri Müzesi)",
+      "district": "İznik",
+      "kind": "muze",
+      "lat": 40.43031,
+      "lon": 29.72576,
+      "why": "I. Murad'ın annesi Nilüfer Hatun adına yaptırdığı erken Osmanlı imareti. Bugün Türk İslam Eserleri Müzesi olarak kullanılır; içeride İznik çinileri ve sikkeler, bahçede mezar taşları, çeşmeler ve kitabeler sergilenir.",
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "NTV",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "16-iznik-roma-tiyatrosu",
+      "name": "İznik Roma Tiyatrosu",
+      "district": "İznik",
+      "kind": "tarihi-alan",
+      "lat": 40.42664,
+      "lon": 29.71691,
+      "why": "Roma döneminde düz zemin üzerine tonozlu bir altyapıyla kurulan tiyatro. 1980'lerde başlayan kazı ve onarımın ardından 2024'te ziyarete açıldı; kazı çalışmaları sürüyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Hürriyet Daily News",
+        "Daily Sabah",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "16-iznik-golu-bazilikasi",
+      "name": "İznik Gölü Bazilikası",
+      "district": "İznik",
+      "kind": "tarihi-alan",
+      "lat": 40.4258,
+      "lon": 29.7098,
+      "why": "İznik Gölü kıyısında, göl suları altında kalmış erken Hristiyan dönemi bazilikasının kalıntıları; 2014'te hava fotoğraflarıyla fark edildi. 2025'te ziyarete açılan karşılama merkezinde müze ve yürüyüş platformu var.",
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "Daily Sabah",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "16-mudanya-mutareke-evi-muzesi",
+      "name": "Mudanya Mütareke Evi Müzesi",
+      "district": "Mudanya",
+      "kind": "muze",
+      "lat": 40.37972,
+      "lon": 28.88175,
+      "why": "Rus kökenli tüccar Aleksandr Ganyanof'un yaptırdığı 19. yüzyıl sonu ahşap ev; 11 Ekim 1922'de Mudanya Mütarekesi burada imzalandı. Mudanyalı Hayri İpar'ın satın alıp onardığı ev 1937'de müze olarak açıldı. Gitmeden bakılmalı.",
+      "sources": [
+        "Wikipedia (en)",
+        "Politikam",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "16-tirilye",
+      "name": "Tirilye",
+      "district": "Mudanya",
+      "kind": "tarihi-alan",
+      "lat": 40.3931,
+      "lon": 28.7969,
+      "why": "Mudanya'nın batısında, Marmara kıyısındaki eski Rum kasabası; 1968-2012 arasında resmî adı Zeytinbağı'ydı. Taş ve ahşap evler arasında eski bir kiliseden çevrilen Fatih Camii, 1909'da yapımına başlanan neoklasik Taş Mektep ve Kemerli Kilise görülür. Kasaba zeytiniyle bilinir.",
+      "sources": [
+        "Wikipedia (en)",
+        "Cumhuriyet",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "16-golyazi",
+      "name": "Gölyazı (Apollonia ad Rhyndacum)",
+      "district": "Nilüfer",
+      "kind": "tarihi-alan",
+      "lat": 40.165,
+      "lon": 28.67778,
+      "why": "Uluabat Gölü'nün doğusunda, antik Apollonia ad Rhyndacum kentinin yerindeki yarımada köyü. Yarımadanın dar boğazında Taş Kapı denen antik kent kapısı ve sur kalıntıları görülür; köprü başında Ağlayan Çınar adlı anıt ağaç durur.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Wikipedia (en)",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "16-karacabey-longozu",
+      "name": "Karacabey Longozu",
+      "district": "Karacabey",
+      "kind": "doga",
+      "lat": 40.38072,
+      "lon": 28.42697,
+      "why": "Karacabey'in kuzeyinde, Marmara kıyısında Dalyan Gölü çevresindeki subasar (longoz) ormanı; nehir, göl, bataklık, kumul ve orman bir arada görülür. Sonbaharda yaprak renkleriyle ilgi görür.",
+      "sources": [
+        "goturkiye.com",
+        "CNN Türk",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "16-oylat-magarasi",
+      "name": "Oylat Mağarası",
+      "district": "İnegöl",
+      "kind": "magara",
+      "lat": 39.94363,
+      "lon": 29.59056,
+      "why": "İnegöl'ün güneydoğusunda, Oylat Deresi kıyısındaki mağara. Yaklaşık 750 m'lik gezi yolu iki katlı galerilerde ilerler; renkli sarkıt ve dikitler ile damlataş havuzları görülür, bazı bölümler ziyarete kapalıdır.",
+      "sources": [
+        "Wikipedia (en)",
+        "Bursa Hakimiyet",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    }
+  ],
+  "foods": [
+    {
+      "id": "16-doner-kebabi",
+      "name": "Bursa Döner Kebabı",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Dinlendirilmiş, baharatsız kuzu ya da dana yaprak et ile kıymanın şişe kat kat dizilip tercihen meşe kömürü ateşinde pişirildiği döner. İnce kesilen et pide üstüne konur, üstüne kızgın tereyağı dökülür. Halk arasında çoğunlukla İskender kebap diye anılır. 2022'de tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "goturkiye.com",
+        "yemek.com",
+        "TRT Haber",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "16-inegol-kofte",
+      "name": "İnegöl Köfte",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Dana ve kuzu etinden, yağı ölçülü kıymanın tuz, kuru soğan, karbonat ve ekmek kırıntısıyla yoğrulup soğukta dinlendirildiği köfte; belirgin baharat kullanılmaz. Kalıplanıp kömür ateşinde ızgarada pişirilir. 2006'da tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "yemek.com",
+        "Bursa Hakimiyet"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "16-pideli-kofte",
+      "name": "Bursa Pideli Köfte",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Dana kıymasından soğansız yapılan küçük köftelerin, odun fırınında pişirilip közde ısıtılan pide parçaları üstünde domates sosu, eritilmiş tereyağı ve yoğurtla sunulduğu yemek. 2021'de tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Wikipedia (en)",
+        "yemek.com",
+        "YouTube: Atakan & Cemile"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "16-cantik",
+      "name": "Bursa Cantık",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Yuvarlak mayalı hamurun ortası inceltilip kenarları kalın bırakılarak üstüne dana kıyma, soğan ve domates harcı konan küçük açık pide. Taş tabanlı fırında odun ateşinde birkaç dakikada pişirilir. 2021'de tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "yemek.com",
+        "YouTube: Ayaküstü Lezzetler",
+        "YouTube: Milliyiyici"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "16-tahinli-pide",
+      "name": "Bursa Tahinli Pide",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Şekerli mayalı hamurdan açılan yuvarlak pidenin üstüne pekmez ve suyla inceltilmiş tahin sürülüp şeker serpilerek taş tabanlı odun fırınında pişirildiği tatlımsı pide. 2021'de tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "yemek.com",
+        "YouTube: Milliyiyici"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "16-sut-helvasi",
+      "name": "Bursa Süt Helvası",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Tereyağında kokusu çıkana dek kavrulan una sıcak süt ve şeker katılarak koyulaştırılan, ardından tepside fırınlanıp üstü kızartılan helva. Sıcak yenir, üstüne ceviz ya da fındık serpilebilir. 2021'de tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "yemek.com",
+        "YouTube: Milliyiyici"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "16-kestane-sekeri",
+      "name": "Bursa Kestane Şekeri",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kabuğu kolay soyulan iri kestanelerin haşlanıp şeker şurubunda pişirilerek dinlendirildiği şekerleme; Bursa'dan götürülen bilinen hediyeliklerdendir. 2021'de tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "yemek.com",
+        "İstiklal"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "16-gemlik-zeytini",
+      "name": "Gemlik Zeytini",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Gemlik ve Tirilye çevresinde yetişen, Gemlik ya da Trilye denen çeşitten elde edilen, yağı yüksek, küçük ve orta boy siyah sofralık zeytin; kuru ya da salamura olarak kahvaltılık satılır. 2005'te tescillendi, 2023'te AB'de de koruma altına alındı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Türk Patent ve Marka Kurumu",
+        "Wikipedia (en)",
+        "Cumhuriyet"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "16-kemalpasa-tatlisi",
+      "name": "Kemalpaşa Tatlısı",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Mustafakemalpaşa'da günlük sütten yapılan tuzsuz taze peynirin irmik, un ve yumurtayla yoğrulup küçük parçalar hâlinde fırınlandığı, sonra şerbette pişirildiği tatlı. Kuru olarak paketlenip de satılır, evde şerbetlenir. 2021'de tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "16-siyah-inciri",
+      "name": "Bursa Siyah İnciri",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Dürdane çeşidinden, koyu mor ve kolay soyulan kabuklu, kırmızı etli, iri ve basık taze incir; Bursa'nın çeşitli ilçelerindeki köylerde küçük aile işletmelerince yetiştirilir. 2018'de tescillendi, AB'de de koruma altındadır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "AB Türkiye Delegasyonu",
+        "Habertürk"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "16-gedelek-tursusu",
+      "name": "Orhangazi Gedelek Turşusu",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Orhangazi'nin Gedelek Mahallesi'nde biber, hıyar, lahana, yeşil domates gibi sebze ve meyvelerin tuz ve sirkeli salamuraya Pınarbaşı kaynak suyuyla konup birkaç hafta mayalandırıldığı turşu; mahallede aileler kuşaklardır turşu yapar. 2017'de tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Ekonomim"
+      ],
+      "verifiedOn": "2026-12-21"
+    }
+  ],
+  "venues": [
+    {
+      "id": "16-kebapci-huseyin-usta",
+      "name": "Kebapçı Hüseyin Usta",
+      "district": "Osmangazi",
+      "address": "Alacamescit Mahallesi, Tuz Pazarı Caddesi, Osmangazi",
+      "lat": null,
+      "lon": null,
+      "foods": [
+        "16-doner-kebabi"
+      ],
+      "why": "Hanlar Bölgesi'ne yakın Tuz Pazarı çarşısında, Bursa döner kebabı (İskender) veren esnaf kebapçısı; kentlilerin sık gittiği kebapçılardan biri olarak anılır.",
+      "sources": [
+        "yemek.com",
+        "Politikam",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-21"
+    }
+  ]
+}

@@ -1,0 +1,2141 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "fetchedOn": "2026-12-14",
+  "iso": "TR-36",
+  "tagQuery": "ok",
+  "nameQuery": "skipped",
+  "servers": {
+    "tag": "overpass-api.de",
+    "name": null
+  },
+  "count": 182,
+  "elements": [
+    {
+      "osm": "way/1029945861",
+      "name": "7 Kasım Barajı (Gövde)",
+      "lat": 40.3731258,
+      "lon": 42.5352331,
+      "tags": {
+        "name": "7 Kasım Barajı (Gövde)",
+        "waterway": "dam"
+      }
+    },
+    {
+      "osm": "way/1457739356",
+      "name": "7 Kasım Göleti Su Rezerv Alanı (Muhtemel)",
+      "lat": 40.3669797,
+      "lon": 42.5288831,
+      "tags": {
+        "name": "7 Kasım Göleti Su Rezerv Alanı (Muhtemel)",
+        "natural": "water"
+      }
+    },
+    {
+      "osm": "way/1457751937",
+      "name": "Acısu Mesire Alanı",
+      "lat": 40.3075214,
+      "lon": 42.5107327,
+      "tags": {
+        "name": "Acısu Mesire Alanı",
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "osm": "node/3063600442",
+      "name": "Adana Sofrası",
+      "lat": 40.6076738,
+      "lon": 43.0999719,
+      "tags": {
+        "name": "Adana Sofrası",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "relation/12608139",
+      "name": "Akhurian",
+      "lat": 40.5012722,
+      "lon": 43.5788141,
+      "tags": {
+        "name": "Akhurian",
+        "name:tr": "Arpaçay",
+        "natural": "water",
+        "water": "river"
+      }
+    },
+    {
+      "osm": "relation/1661584",
+      "name": "Akhurian",
+      "lat": 40.4864075,
+      "lon": 43.5562151,
+      "tags": {
+        "name": "Akhurian",
+        "name:tr": "Arpaçay",
+        "natural": "water",
+        "water": "river"
+      }
+    },
+    {
+      "osm": "relation/1662319",
+      "name": "Akhurian",
+      "lat": 40.5219552,
+      "lon": 43.6275673,
+      "tags": {
+        "name": "Akhurian",
+        "name:tr": "Arpaçay",
+        "natural": "water",
+        "water": "river"
+      }
+    },
+    {
+      "osm": "relation/1662320",
+      "name": "Akhurian",
+      "lat": 40.5293831,
+      "lon": 43.6332321,
+      "tags": {
+        "name": "Akhurian",
+        "name:tr": "Arpaçay",
+        "natural": "water",
+        "water": "river"
+      }
+    },
+    {
+      "osm": "relation/1662425",
+      "name": "Akhurian",
+      "lat": 40.5352372,
+      "lon": 43.638567,
+      "tags": {
+        "name": "Akhurian",
+        "name:tr": "Arpaçay",
+        "natural": "water",
+        "water": "river"
+      }
+    },
+    {
+      "osm": "relation/3104351",
+      "name": "Akhurian",
+      "lat": 40.44609,
+      "lon": 43.5808539,
+      "tags": {
+        "name": "Akhurian",
+        "name:tr": "Arpaçay",
+        "natural": "water",
+        "water": "river"
+      }
+    },
+    {
+      "osm": "way/132401595",
+      "name": "Akhurian",
+      "lat": 40.5192778,
+      "lon": 43.6112273,
+      "tags": {
+        "name": "Akhurian",
+        "name:tr": "Arpaçay",
+        "natural": "water",
+        "water": "river"
+      }
+    },
+    {
+      "osm": "way/132401599",
+      "name": "Akhurian",
+      "lat": 40.5468913,
+      "lon": 43.6466002,
+      "tags": {
+        "name": "Akhurian",
+        "name:tr": "Arpaçay",
+        "natural": "water",
+        "water": "river"
+      }
+    },
+    {
+      "osm": "way/132401601",
+      "name": "Akhurian",
+      "lat": 40.5114886,
+      "lon": 43.5965891,
+      "tags": {
+        "name": "Akhurian",
+        "name:tr": "Arpaçay",
+        "natural": "water",
+        "water": "river"
+      }
+    },
+    {
+      "osm": "node/12784579634",
+      "name": "Akyaka Kanyonu",
+      "lat": 40.7300936,
+      "lon": 43.5768543,
+      "tags": {
+        "name": "Akyaka Kanyonu",
+        "natural": "valley"
+      }
+    },
+    {
+      "osm": "way/1373159198",
+      "name": "Ali Ağa Camii, Kars",
+      "lat": 40.6098177,
+      "lon": 43.0917535,
+      "tags": {
+        "name": "Ali Ağa Camii, Kars",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "wikidata": "Q132134093"
+      }
+    },
+    {
+      "osm": "way/1058923174",
+      "name": "Alperenler Türbesi",
+      "lat": 40.6124236,
+      "lon": 43.0888081,
+      "tags": {
+        "name": "Alperenler Türbesi",
+        "historic": "tomb",
+        "building": "yes",
+        "wikidata": "Q131390853"
+      }
+    },
+    {
+      "osm": "way/157441696",
+      "name": "Ani",
+      "lat": 40.5062339,
+      "lon": 43.5728122,
+      "tags": {
+        "name": "Ani",
+        "name:tr": "Ani",
+        "historic": "archaeological_site",
+        "wikidata": "Q546010",
+        "wikipedia": "tr:Ani (antik kent)"
+      }
+    },
+    {
+      "osm": "way/662377615",
+      "name": "Ani Hatun Şapeli",
+      "lat": 40.5198175,
+      "lon": 43.629391,
+      "tags": {
+        "name": "Ani Hatun Şapeli",
+        "name:en": "Chapel of Khatun of Ani",
+        "historic": "ruins"
+      }
+    },
+    {
+      "osm": "node/5896875485",
+      "name": "Ani Ocakbasi",
+      "lat": 40.6079188,
+      "lon": 43.0955137,
+      "tags": {
+        "name": "Ani Ocakbasi",
+        "amenity": "restaurant",
+        "cuisine": "turkish"
+      }
+    },
+    {
+      "osm": "node/5620926410",
+      "name": "Antik Cafe",
+      "lat": 40.6044414,
+      "lon": 43.0961341,
+      "tags": {
+        "name": "Antik Cafe",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "node/9974665262",
+      "name": "Arifoğlu Airport Hotel",
+      "lat": 40.5729157,
+      "lon": 43.1046296,
+      "tags": {
+        "name": "Arifoğlu Airport Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "relation/12614865",
+      "name": "Arpaçay Baraj Gölü Ախուրյանի ջրամբար",
+      "lat": 40.5954263,
+      "lon": 43.6791044,
+      "tags": {
+        "name": "Arpaçay Baraj Gölü Ախուրյանի ջրամբար",
+        "name:tr": "Arpaçay Baraj Gölü",
+        "name:en": "Arpaçay Reservoir",
+        "natural": "water",
+        "water": "reservoir",
+        "wikidata": "Q3457705"
+      }
+    },
+    {
+      "osm": "way/103565068",
+      "name": "Arpaçay Barajı",
+      "lat": 40.5626798,
+      "lon": 43.6452142,
+      "tags": {
+        "name": "Arpaçay Barajı",
+        "name:tr": "Arpaçay Barajı",
+        "name:en": "Achurjan Dam",
+        "waterway": "dam",
+        "wikidata": "Q3457705",
+        "wikipedia": "en:Akhurian Reservoir"
+      }
+    },
+    {
+      "osm": "way/19840998",
+      "name": "Asboğa Gölü",
+      "lat": 40.3915592,
+      "lon": 42.6830767,
+      "tags": {
+        "name": "Asboğa Gölü",
+        "natural": "water"
+      }
+    },
+    {
+      "osm": "node/5254228615",
+      "name": "Atatürk Heykeli",
+      "lat": 40.6013911,
+      "lon": 43.0975013,
+      "tags": {
+        "name": "Atatürk Heykeli",
+        "historic": "memorial"
+      }
+    },
+    {
+      "osm": "relation/17561056",
+      "name": "Aygır Gölü",
+      "lat": 40.7636909,
+      "lon": 43.0063469,
+      "tags": {
+        "name": "Aygır Gölü",
+        "name:tr": "Aygır Gölü",
+        "name:en": "Lake Aygır",
+        "natural": "water",
+        "water": "lake",
+        "wikidata": "Q20471086",
+        "wikipedia": "tr:Aygır Gölü (Kars)"
+      }
+    },
+    {
+      "osm": "way/103362489",
+      "name": "Aziz George Katedrali",
+      "lat": 40.523159,
+      "lon": 43.62999,
+      "tags": {
+        "name": "Aziz George Katedrali",
+        "name:en": "Saint George church",
+        "historic": "ruins",
+        "amenity": "place_of_worship",
+        "religion": "christian"
+      }
+    },
+    {
+      "osm": "way/103360287",
+      "name": "Aziz John Kilisesi",
+      "lat": 40.5199644,
+      "lon": 43.629249,
+      "tags": {
+        "name": "Aziz John Kilisesi",
+        "name:en": "Church of Saint John",
+        "historic": "ruins",
+        "amenity": "place_of_worship",
+        "religion": "christian"
+      }
+    },
+    {
+      "osm": "way/103362487",
+      "name": "Aziz Minas Katedrali,",
+      "lat": 40.5231563,
+      "lon": 43.6296098,
+      "tags": {
+        "name": "Aziz Minas Katedrali,",
+        "name:en": "Saint Minas church",
+        "historic": "ruins",
+        "amenity": "place_of_worship",
+        "religion": "christian"
+      }
+    },
+    {
+      "osm": "way/471178720",
+      "name": "Bagnayr Manastırı",
+      "lat": 40.5140629,
+      "lon": 43.4832768,
+      "tags": {
+        "name": "Bagnayr Manastırı",
+        "name:en": "Bagnayr Monastery",
+        "alt_name": "Bagnair Monastery",
+        "tourism": "attraction",
+        "historic": "church",
+        "amenity": "place_of_worship",
+        "religion": "christian",
+        "wikidata": "Q12837416",
+        "wikipedia": "hy:Բագնայրի վանք"
+      }
+    },
+    {
+      "osm": "way/1115228760",
+      "name": "Bahçeler Mahallesi Camii",
+      "lat": 40.8465667,
+      "lon": 43.3335378,
+      "tags": {
+        "name": "Bahçeler Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/515027761",
+      "name": "Bayburt Baraj Gölü",
+      "lat": 40.5365262,
+      "lon": 42.8107112,
+      "tags": {
+        "name": "Bayburt Baraj Gölü",
+        "name:en": "Bayburt Reservoir",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/120292104",
+      "name": "Bayburt Barajı",
+      "lat": 40.5226698,
+      "lon": 42.8081202,
+      "tags": {
+        "name": "Bayburt Barajı",
+        "name:en": "Bayburt Dam",
+        "waterway": "dam",
+        "wikidata": "Q4874396",
+        "wikipedia": "tr:Bayburt Barajı"
+      }
+    },
+    {
+      "osm": "node/4637401759",
+      "name": "Beşkilise",
+      "lat": 40.3809296,
+      "lon": 43.3769732,
+      "tags": {
+        "name": "Beşkilise",
+        "name:tr": "Beşkilise",
+        "name:en": "Khtzkonk Monastery",
+        "alt_name": "Խծկոնք",
+        "tourism": "attraction",
+        "historic": "archaeological_site",
+        "wikidata": "Q2626115",
+        "wikipedia": "en:Khtzkonk Monastery"
+      }
+    },
+    {
+      "osm": "node/4415951790",
+      "name": "Biz Motel",
+      "lat": 40.6058517,
+      "lon": 43.0976186,
+      "tags": {
+        "name": "Biz Motel",
+        "name:en": "Biz Motel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "node/12837019601",
+      "name": "Bolca Sandviç",
+      "lat": 40.6081486,
+      "lon": 43.0928056,
+      "tags": {
+        "name": "Bolca Sandviç",
+        "amenity": "fast_food",
+        "cuisine": "sandwich;turkish"
+      }
+    },
+    {
+      "osm": "node/6288330974",
+      "name": "Boy Market",
+      "lat": 40.5995508,
+      "lon": 43.0956645,
+      "tags": {
+        "name": "Boy Market",
+        "amenity": "marketplace"
+      }
+    },
+    {
+      "osm": "node/8883299217",
+      "name": "Cartoon Lab. Coffee",
+      "lat": 40.6062769,
+      "lon": 43.093834,
+      "tags": {
+        "name": "Cartoon Lab. Coffee",
+        "name:tr": "Cartoon Lab. Coffee",
+        "amenity": "cafe",
+        "addr:street": "Gazi Ahmet Muhtar Paşa Caddesi"
+      }
+    },
+    {
+      "osm": "way/102489815",
+      "name": "Cathedral of Ani",
+      "lat": 40.5064534,
+      "lon": 43.5729059,
+      "tags": {
+        "name": "Cathedral of Ani",
+        "name:tr": "Azize Meryem Katedrali",
+        "name:en": "Cathedral of Ani",
+        "historic": "ruins",
+        "amenity": "place_of_worship",
+        "religion": "christian",
+        "wikidata": "Q196161",
+        "wikipedia": "hy:Անիի Սուրբ Աստվածածին Կաթողիկե եկեղեցի"
+      }
+    },
+    {
+      "osm": "way/120197488",
+      "name": "Ch'ala church",
+      "lat": 41.0615303,
+      "lon": 43.334061,
+      "tags": {
+        "name": "Ch'ala church",
+        "amenity": "place_of_worship",
+        "religion": "christian",
+        "building": "yes",
+        "wikidata": "Q65293171",
+        "wikipedia": "tr:Çala Kilisesi (Arpaçay)"
+      }
+    },
+    {
+      "osm": "way/671777658",
+      "name": "Cheltikov Hotel",
+      "lat": 40.6070261,
+      "lon": 43.0897014,
+      "tags": {
+        "name": "Cheltikov Hotel",
+        "tourism": "hotel",
+        "building": "yes",
+        "wikidata": "Q125869799"
+      }
+    },
+    {
+      "osm": "way/102632383",
+      "name": "Church of Abu'khanm",
+      "lat": 40.5001829,
+      "lon": 43.566856,
+      "tags": {
+        "name": "Church of Abu'khanm",
+        "amenity": "place_of_worship",
+        "religion": "christian",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "node/5181241187",
+      "name": "Church of Saint John the Baptist",
+      "lat": 40.3805734,
+      "lon": 43.3767434,
+      "tags": {
+        "name": "Church of Saint John the Baptist",
+        "name:en": "Church of Saint John the Baptist",
+        "historic": "ruins",
+        "amenity": "place_of_worship",
+        "religion": "christian"
+      }
+    },
+    {
+      "osm": "way/102632967",
+      "name": "Church of St Gregory of Abughamrens",
+      "lat": 40.5076418,
+      "lon": 43.5689371,
+      "tags": {
+        "name": "Church of St Gregory of Abughamrens",
+        "name:tr": "Polatoğlu Kilisesi",
+        "name:en": "Church of St Gregory of Abughamrens",
+        "historic": "ruins",
+        "amenity": "place_of_worship",
+        "religion": "christian",
+        "building": "church",
+        "wikidata": "Q195419",
+        "wikipedia": "az:Abuğamir kilsəsi"
+      }
+    },
+    {
+      "osm": "way/215295368",
+      "name": "Church of the Holy Redeemer",
+      "lat": 40.5072606,
+      "lon": 43.5767322,
+      "tags": {
+        "name": "Church of the Holy Redeemer",
+        "name:en": "Church of the Holy Redeemer",
+        "historic": "ruins",
+        "amenity": "place_of_worship",
+        "religion": "christian"
+      }
+    },
+    {
+      "osm": "way/102489817",
+      "name": "Citadel",
+      "lat": 40.5021618,
+      "lon": 43.5671992,
+      "tags": {
+        "name": "Citadel",
+        "name:en": "Citadel",
+        "historic": "castle"
+      }
+    },
+    {
+      "osm": "node/10995025005",
+      "name": "Coffee 1919",
+      "lat": 40.6115987,
+      "lon": 43.0905827,
+      "tags": {
+        "name": "Coffee 1919",
+        "name:en": "Ala Han Restaurant",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "way/293230529",
+      "name": "Cuma Hamamı",
+      "lat": 40.611565,
+      "lon": 43.0879388,
+      "tags": {
+        "name": "Cuma Hamamı",
+        "name:en": "Cuma Baths",
+        "historic": "ruins",
+        "amenity": "public_bath",
+        "building": "yes",
+        "wikidata": "Q131738418"
+      }
+    },
+    {
+      "osm": "way/152480023",
+      "name": "Çamkar Oteli",
+      "lat": 40.3197147,
+      "lon": 42.6151508,
+      "tags": {
+        "name": "Çamkar Oteli",
+        "tourism": "hotel",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "node/13228313611",
+      "name": "Çamlıca Simit2",
+      "lat": 40.601821,
+      "lon": 43.1036855,
+      "tags": {
+        "name": "Çamlıca Simit2",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "node/6274157794",
+      "name": "Çankaya Market",
+      "lat": 40.6022381,
+      "lon": 43.0935565,
+      "tags": {
+        "name": "Çankaya Market",
+        "amenity": "marketplace"
+      }
+    },
+    {
+      "osm": "way/48069196",
+      "name": "Çengilli Gölü",
+      "lat": 40.1097735,
+      "lon": 42.900041,
+      "tags": {
+        "name": "Çengilli Gölü",
+        "natural": "water"
+      }
+    },
+    {
+      "osm": "node/5070823201",
+      "name": "Çengilli Kilisesi",
+      "lat": 40.1234826,
+      "lon": 42.913334,
+      "tags": {
+        "name": "Çengilli Kilisesi",
+        "name:en": "Eghegnamor Monastery",
+        "alt_name": "Eğeknamor Manastırı;Çangli Kilisesi",
+        "historic": "church",
+        "amenity": "place_of_worship",
+        "religion": "christian",
+        "addr:city": "Çengilli",
+        "wikidata": "Q5347949",
+        "wikipedia": "tr:Çengilli Kilisesi"
+      }
+    },
+    {
+      "osm": "way/264758072",
+      "name": "Çıldır Barajı",
+      "lat": 40.9338446,
+      "lon": 43.2926401,
+      "tags": {
+        "name": "Çıldır Barajı",
+        "waterway": "dam"
+      }
+    },
+    {
+      "osm": "relation/371040",
+      "name": "Çıldır Gölü",
+      "lat": 41.019378,
+      "lon": 43.2322772,
+      "tags": {
+        "name": "Çıldır Gölü",
+        "name:tr": "Çıldır Gölü",
+        "name:en": "Lake Çıldır",
+        "natural": "water",
+        "water": "lake",
+        "wikidata": "Q272986",
+        "wikipedia": "tr:Çıldır Gölü"
+      }
+    },
+    {
+      "osm": "node/13930532501",
+      "name": "Dağıstan Hotel 1924",
+      "lat": 40.6096073,
+      "lon": 43.0914622,
+      "tags": {
+        "name": "Dağıstan Hotel 1924",
+        "tourism": "hotel",
+        "addr:street": "Atatürk Caddesi"
+      }
+    },
+    {
+      "osm": "way/120197508",
+      "name": "Doğruyol Köyü Camii",
+      "lat": 41.0619737,
+      "lon": 43.3337617,
+      "tags": {
+        "name": "Doğruyol Köyü Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/1459802285",
+      "name": "DoubleTree by Hilton Kars Sarikamis",
+      "lat": 40.3238177,
+      "lon": 42.6165242,
+      "tags": {
+        "name": "DoubleTree by Hilton Kars Sarikamis",
+        "tourism": "hotel",
+        "building": "yes",
+        "addr:street": "Hançerlidüzü 1 Sokak",
+        "addr:city": "Sarıkamış"
+      }
+    },
+    {
+      "osm": "way/102632380",
+      "name": "Ebul Menuçehr Camii",
+      "lat": 40.505405,
+      "lon": 43.5699784,
+      "tags": {
+        "name": "Ebul Menuçehr Camii",
+        "name:en": "Minuchihr Mosque",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "wikidata": "Q195422",
+        "wikipedia": "en:Menucihr Mosque"
+      }
+    },
+    {
+      "osm": "way/842359995",
+      "name": "Eski Altıngedik",
+      "lat": 40.0642619,
+      "lon": 43.0204225,
+      "tags": {
+        "name": "Eski Altıngedik",
+        "historic": "ruins"
+      }
+    },
+    {
+      "osm": "way/491909941",
+      "name": "Eski Bostankale",
+      "lat": 40.1631233,
+      "lon": 43.4796604,
+      "tags": {
+        "name": "Eski Bostankale",
+        "historic": "ruins"
+      }
+    },
+    {
+      "osm": "node/14257993102",
+      "name": "Fayton 1962",
+      "lat": 40.6101916,
+      "lon": 43.0933998,
+      "tags": {
+        "name": "Fayton 1962",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "way/547018532",
+      "name": "Fethiye Cami",
+      "lat": 40.6009995,
+      "lon": 43.0993053,
+      "tags": {
+        "name": "Fethiye Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "wikidata": "Q56244780",
+        "wikipedia": "tr:Fethiye Camii (Kars)"
+      }
+    },
+    {
+      "osm": "node/13930601601",
+      "name": "Gastrokars",
+      "lat": 40.6081848,
+      "lon": 43.0927099,
+      "tags": {
+        "name": "Gastrokars",
+        "amenity": "restaurant",
+        "addr:street": "Halit Paşa Caddesi"
+      }
+    },
+    {
+      "osm": "way/1060013091",
+      "name": "Gazi Kars Bedesteni",
+      "lat": 40.6116766,
+      "lon": 43.0905068,
+      "tags": {
+        "name": "Gazi Kars Bedesteni",
+        "amenity": "marketplace"
+      }
+    },
+    {
+      "osm": "node/5180467390",
+      "name": "Georgian Church",
+      "lat": 40.5104597,
+      "lon": 43.570979,
+      "tags": {
+        "name": "Georgian Church",
+        "name:tr": "Gürcü Kilisesi",
+        "name:en": "Georgian Church",
+        "amenity": "place_of_worship",
+        "religion": "christian"
+      }
+    },
+    {
+      "osm": "way/543704799",
+      "name": "Grand Ani Hotel",
+      "lat": 40.602237,
+      "lon": 43.0971735,
+      "tags": {
+        "name": "Grand Ani Hotel",
+        "tourism": "hotel",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "node/9863814164",
+      "name": "Günay'ın Yeri Restaurant ve Kamp Alanı",
+      "lat": 41.0004598,
+      "lon": 43.2991325,
+      "tags": {
+        "name": "Günay'ın Yeri Restaurant ve Kamp Alanı",
+        "amenity": "restaurant",
+        "cuisine": "turkish;fish"
+      }
+    },
+    {
+      "osm": "way/309211007",
+      "name": "Hacı Silo Üreyil Cami",
+      "lat": 40.5855233,
+      "lon": 43.1020099,
+      "tags": {
+        "name": "Hacı Silo Üreyil Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kars"
+      }
+    },
+    {
+      "osm": "way/309211006",
+      "name": "Hafız Kurban Cami",
+      "lat": 40.5901645,
+      "lon": 43.101439,
+      "tags": {
+        "name": "Hafız Kurban Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kars"
+      }
+    },
+    {
+      "osm": "node/11010939272",
+      "name": "Han-ı Hanedan",
+      "lat": 40.6052261,
+      "lon": 43.0971332,
+      "tags": {
+        "name": "Han-ı Hanedan",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/14259164001",
+      "name": "Hanımeli Kars Mutfağı",
+      "lat": 40.6075946,
+      "lon": 43.0941716,
+      "tags": {
+        "name": "Hanımeli Kars Mutfağı",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/6274157795",
+      "name": "Hanımeli Kars Mutfağı",
+      "lat": 40.6021851,
+      "lon": 43.0934921,
+      "tags": {
+        "name": "Hanımeli Kars Mutfağı",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/258071078",
+      "name": "Hasan El Harakani Cami",
+      "lat": 40.610589,
+      "lon": 43.0917874,
+      "tags": {
+        "name": "Hasan El Harakani Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kars"
+      }
+    },
+    {
+      "osm": "node/5216116303",
+      "name": "Horomos Mağaraları",
+      "lat": 40.5200739,
+      "lon": 43.6282617,
+      "tags": {
+        "name": "Horomos Mağaraları",
+        "natural": "cave_entrance"
+      }
+    },
+    {
+      "osm": "way/103455609",
+      "name": "Horomos Manastırı",
+      "lat": 40.5203933,
+      "lon": 43.6288779,
+      "tags": {
+        "name": "Horomos Manastırı",
+        "name:en": "Horomos monastery",
+        "historic": "archaeological_site"
+      }
+    },
+    {
+      "osm": "way/693532301",
+      "name": "Hotel Katerina Sarayı",
+      "lat": 40.6138002,
+      "lon": 43.0873313,
+      "tags": {
+        "name": "Hotel Katerina Sarayı",
+        "name:tr": "Hotel Katerina Sarayı",
+        "tourism": "hotel",
+        "building": "hotel",
+        "addr:street": "Şehit Celal Baba Caddesi",
+        "addr:city": "Kars"
+      }
+    },
+    {
+      "osm": "node/3002582533",
+      "name": "Hotel Kent Ani",
+      "lat": 40.6074708,
+      "lon": 43.0973062,
+      "tags": {
+        "name": "Hotel Kent Ani",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "way/543709729",
+      "name": "Hz. Ali Çarşı Camii",
+      "lat": 40.6087893,
+      "lon": 43.1000688,
+      "tags": {
+        "name": "Hz. Ali Çarşı Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/301743386",
+      "name": "Işıklı Camii",
+      "lat": 40.5991443,
+      "lon": 43.0984884,
+      "tags": {
+        "name": "Işıklı Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/547635323",
+      "name": "Işıl Park Hotel",
+      "lat": 40.6054783,
+      "lon": 43.0941539,
+      "tags": {
+        "name": "Işıl Park Hotel",
+        "tourism": "hotel",
+        "building": "yes",
+        "addr:street": "Gazi Ahmet Muhtar Paşa Caddesi",
+        "addr:district": "Merkez",
+        "addr:city": "Kars"
+      }
+    },
+    {
+      "osm": "way/293230495",
+      "name": "İlbeyoğlu Muradiye Hamamı",
+      "lat": 40.6120463,
+      "lon": 43.0885372,
+      "tags": {
+        "name": "İlbeyoğlu Muradiye Hamamı",
+        "name:en": "İlbeyoğlu Muradiye Baths",
+        "historic": "ruins",
+        "amenity": "public_bath",
+        "building": "yes",
+        "addr:street": "Şehit Celal Baba Caddesi",
+        "wikidata": "Q131738417"
+      }
+    },
+    {
+      "osm": "node/6759138685",
+      "name": "İpekyolu Oteli",
+      "lat": 40.6050555,
+      "lon": 43.0964971,
+      "tags": {
+        "name": "İpekyolu Oteli",
+        "tourism": "hotel",
+        "addr:city": "Kars"
+      }
+    },
+    {
+      "osm": "way/543692930",
+      "name": "İstasyon Camii",
+      "lat": 40.607042,
+      "lon": 43.1031493,
+      "tags": {
+        "name": "İstasyon Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/1058901042",
+      "name": "Kafkas Cephesi Harp Tarihi Müzesi",
+      "lat": 40.590889,
+      "lon": 43.0957367,
+      "tags": {
+        "name": "Kafkas Cephesi Harp Tarihi Müzesi",
+        "tourism": "museum"
+      }
+    },
+    {
+      "osm": "way/640215933",
+      "name": "Kafkas Park",
+      "lat": 40.5833555,
+      "lon": 43.0715687,
+      "tags": {
+        "name": "Kafkas Park",
+        "amenity": "marketplace",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "node/6818249286",
+      "name": "Karabag",
+      "lat": 40.6048871,
+      "lon": 43.0967313,
+      "tags": {
+        "name": "Karabag",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "relation/20316816",
+      "name": "Karagün",
+      "lat": 40.4611508,
+      "lon": 43.2533457,
+      "tags": {
+        "name": "Karagün",
+        "historic": "ruins"
+      }
+    },
+    {
+      "osm": "relation/12608095",
+      "name": "Karakurt Baraj Gölü",
+      "lat": 40.1509335,
+      "lon": 42.5876696,
+      "tags": {
+        "name": "Karakurt Baraj Gölü",
+        "natural": "water",
+        "water": "river"
+      }
+    },
+    {
+      "osm": "way/862568627",
+      "name": "Karakurt Barajı",
+      "lat": 40.1438462,
+      "lon": 42.6965108,
+      "tags": {
+        "name": "Karakurt Barajı",
+        "name:en": "Karakurt Dam",
+        "waterway": "dam"
+      }
+    },
+    {
+      "osm": "node/14293204361",
+      "name": "Karanlık Dere Kafe",
+      "lat": 40.2972152,
+      "lon": 42.5822671,
+      "tags": {
+        "name": "Karanlık Dere Kafe",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "node/10753277491",
+      "name": "Kars",
+      "lat": 40.610705,
+      "lon": 43.0906828,
+      "tags": {
+        "name": "Kars",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "osm": "way/693769980",
+      "name": "Kars Baraj Gölü",
+      "lat": 40.7008328,
+      "lon": 43.1335438,
+      "tags": {
+        "name": "Kars Baraj Gölü",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/693769981",
+      "name": "Kars Barajı",
+      "lat": 40.7214077,
+      "lon": 43.1780378,
+      "tags": {
+        "name": "Kars Barajı",
+        "waterway": "dam"
+      }
+    },
+    {
+      "osm": "node/10275521454",
+      "name": "Kars Ermeni Katolik Kilisesi",
+      "lat": 40.6111916,
+      "lon": 43.0874407,
+      "tags": {
+        "name": "Kars Ermeni Katolik Kilisesi",
+        "name:en": "Kars Armenian Catholic Church",
+        "amenity": "place_of_worship",
+        "religion": "christian",
+        "addr:street": "Dereiçi Sokağı"
+      }
+    },
+    {
+      "osm": "way/189989602",
+      "name": "Kars Kalesi",
+      "lat": 40.6134089,
+      "lon": 43.0900193,
+      "tags": {
+        "name": "Kars Kalesi",
+        "name:en": "Kars Castle",
+        "tourism": "attraction",
+        "historic": "castle",
+        "wikidata": "Q5050393",
+        "wikipedia": "en:Castle of Kars"
+      }
+    },
+    {
+      "osm": "way/1353138673",
+      "name": "Kars Kuyucuk Gölü Yaban Hayatı Geliştirme Sahası",
+      "lat": 40.7421463,
+      "lon": 43.4517074,
+      "tags": {
+        "name": "Kars Kuyucuk Gölü Yaban Hayatı Geliştirme Sahası",
+        "leisure": "nature_reserve"
+      }
+    },
+    {
+      "osm": "way/455450081",
+      "name": "Kars Müzesi̇",
+      "lat": 40.6133509,
+      "lon": 43.1101093,
+      "tags": {
+        "name": "Kars Müzesi̇",
+        "name:en": "Kars Museum",
+        "tourism": "museum",
+        "building": "yes",
+        "addr:street": "Cumhuriyet Caddesi",
+        "addr:city": "Kars",
+        "wikidata": "Q6373388",
+        "wikipedia": "tr:Kars Müzesi"
+      }
+    },
+    {
+      "osm": "way/562557084",
+      "name": "Kars Osmanlı Rus Mevzileri",
+      "lat": 40.6059827,
+      "lon": 43.0580432,
+      "tags": {
+        "name": "Kars Osmanlı Rus Mevzileri",
+        "historic": "battlefield"
+      }
+    },
+    {
+      "osm": "node/6389278185",
+      "name": "Kars Öğretmenevi",
+      "lat": 40.6016638,
+      "lon": 43.0954543,
+      "tags": {
+        "name": "Kars Öğretmenevi",
+        "name:en": "Kars Teacher's House (Hostel)",
+        "tourism": "hostel"
+      }
+    },
+    {
+      "osm": "way/669758655",
+      "name": "Kars Polis Evi",
+      "lat": 40.5992414,
+      "lon": 43.0928548,
+      "tags": {
+        "name": "Kars Polis Evi",
+        "tourism": "guest_house",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/1353138672",
+      "name": "Kars Sarıkamış Kağızman Yaban Hayatı Geliştirme Sahası",
+      "lat": 40.0367205,
+      "lon": 42.9453538,
+      "tags": {
+        "name": "Kars Sarıkamış Kağızman Yaban Hayatı Geliştirme Sahası",
+        "leisure": "nature_reserve"
+      }
+    },
+    {
+      "osm": "node/6288330981",
+      "name": "Kars Taşfırın Ekmek",
+      "lat": 40.6029324,
+      "lon": 43.0943844,
+      "tags": {
+        "name": "Kars Taşfırın Ekmek",
+        "shop": "bakery"
+      }
+    },
+    {
+      "osm": "node/12863967848",
+      "name": "Karsa otel",
+      "lat": 40.6938964,
+      "lon": 43.1622263,
+      "tags": {
+        "name": "Karsa otel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "node/2246929699",
+      "name": "kaya resimleri",
+      "lat": 40.5228959,
+      "lon": 43.1480023,
+      "tags": {
+        "name": "kaya resimleri",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "osm": "node/2246929704",
+      "name": "kaya resimleri",
+      "lat": 40.5262593,
+      "lon": 43.1347632,
+      "tags": {
+        "name": "kaya resimleri",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "osm": "node/2246929708",
+      "name": "kaya resimleri",
+      "lat": 40.5285657,
+      "lon": 43.1229823,
+      "tags": {
+        "name": "kaya resimleri",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "osm": "node/2246929711",
+      "name": "kaya resimleri",
+      "lat": 40.529811,
+      "lon": 43.1166597,
+      "tags": {
+        "name": "kaya resimleri",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "osm": "node/2246929714",
+      "name": "kaya resimleri",
+      "lat": 40.5300186,
+      "lon": 43.1151053,
+      "tags": {
+        "name": "kaya resimleri",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "osm": "node/10134049809",
+      "name": "Kazım Karabekir",
+      "lat": 40.6054913,
+      "lon": 43.105624,
+      "tags": {
+        "name": "Kazım Karabekir",
+        "historic": "memorial"
+      }
+    },
+    {
+      "osm": "node/12860319451",
+      "name": "Kazım paşa",
+      "lat": 40.6093629,
+      "lon": 43.0901616,
+      "tags": {
+        "name": "Kazım paşa",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "way/105340844",
+      "name": "Kızkale Church",
+      "lat": 40.4964075,
+      "lon": 43.5684743,
+      "tags": {
+        "name": "Kızkale Church",
+        "amenity": "place_of_worship",
+        "religion": "christian",
+        "wikidata": "Q2781868",
+        "wikipedia": "en:Church of Saint Elia, Kizkale"
+      }
+    },
+    {
+      "osm": "way/102489814",
+      "name": "King Gagik's Church of St Gregory",
+      "lat": 40.5101174,
+      "lon": 43.5686954,
+      "tags": {
+        "name": "King Gagik's Church of St Gregory",
+        "name:tr": "Gagik Kilisesi",
+        "name:en": "King Gagik's Church of St Gregory",
+        "amenity": "place_of_worship",
+        "religion": "christian",
+        "building": "church"
+      }
+    },
+    {
+      "osm": "way/471167696",
+      "name": "Kizil Vank (the red church)",
+      "lat": 40.6346921,
+      "lon": 43.6077116,
+      "tags": {
+        "name": "Kizil Vank (the red church)",
+        "name:tr": "Kizil Kilise",
+        "alt_name": "Karmir Vank",
+        "tourism": "attraction",
+        "historic": "yes",
+        "amenity": "place_of_worship",
+        "religion": "christian",
+        "building": "yes",
+        "addr:city": "Yağıkesen"
+      }
+    },
+    {
+      "osm": "node/9989812118",
+      "name": "Konak hotel",
+      "lat": 40.6067353,
+      "lon": 43.0985511,
+      "tags": {
+        "name": "Konak hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "node/9989812317",
+      "name": "Konak Hotel 2",
+      "lat": 40.6057985,
+      "lon": 43.0977093,
+      "tags": {
+        "name": "Konak Hotel 2",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "way/1425926772",
+      "name": "Konukevi",
+      "lat": 40.5781835,
+      "lon": 43.0414848,
+      "tags": {
+        "name": "Konukevi",
+        "tourism": "guest_house",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/103362486",
+      "name": "Kral Aşot'un Şapeli ve Mezarı",
+      "lat": 40.5232474,
+      "lon": 43.6303102,
+      "tags": {
+        "name": "Kral Aşot'un Şapeli ve Mezarı",
+        "name:en": "King Ashot's Chapel and Tomb",
+        "historic": "ruins",
+        "amenity": "place_of_worship",
+        "religion": "christian"
+      }
+    },
+    {
+      "osm": "node/6288330978",
+      "name": "Kral Su Ürünleri",
+      "lat": 40.6028143,
+      "lon": 43.0942557,
+      "tags": {
+        "name": "Kral Su Ürünleri",
+        "amenity": "restaurant",
+        "cuisine": "seafood"
+      }
+    },
+    {
+      "osm": "relation/1715028",
+      "name": "Kuyucuk Gölü",
+      "lat": 40.7416379,
+      "lon": 43.4511087,
+      "tags": {
+        "name": "Kuyucuk Gölü",
+        "name:en": "Lake Kuyucuk",
+        "leisure": "nature_reserve",
+        "wikidata": "Q17515431",
+        "wikipedia": "tr:Kuyucuk Gölü"
+      }
+    },
+    {
+      "osm": "way/662377616",
+      "name": "Kuzey Mozale",
+      "lat": 40.5198364,
+      "lon": 43.6287673,
+      "tags": {
+        "name": "Kuzey Mozale",
+        "name:en": "Northern Mausoleum",
+        "historic": "ruins"
+      }
+    },
+    {
+      "osm": "way/547018564",
+      "name": "Kümbet Camii",
+      "lat": 40.6113219,
+      "lon": 43.0915066,
+      "tags": {
+        "name": "Kümbet Camii",
+        "name:tr": "Oniki Havari Cami",
+        "name:en": "Church of the Holy Apostles",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "wikidata": "Q4833028",
+        "wikipedia": "en:Cathedral of Kars"
+      }
+    },
+    {
+      "osm": "node/7977115265",
+      "name": "Kümbet camii (Havariler Kilisesi)",
+      "lat": 40.6113122,
+      "lon": 43.0914893,
+      "tags": {
+        "name": "Kümbet camii (Havariler Kilisesi)",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "wikidata": "Q4833028",
+        "wikipedia": "tr:Kümbet Camii"
+      }
+    },
+    {
+      "osm": "way/470362681",
+      "name": "Kümbet Kilise",
+      "lat": 40.5567819,
+      "lon": 43.0241286,
+      "tags": {
+        "name": "Kümbet Kilise",
+        "alt_name": "Kmpet church;Eski Kilise",
+        "historic": "church",
+        "amenity": "place_of_worship",
+        "religion": "christian"
+      }
+    },
+    {
+      "osm": "node/10134049365",
+      "name": "KYK Serhat Öğrenci Yurdu",
+      "lat": 40.5784365,
+      "lon": 43.0812507,
+      "tags": {
+        "name": "KYK Serhat Öğrenci Yurdu",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "node/9990726817",
+      "name": "Liberica",
+      "lat": 40.6045364,
+      "lon": 43.0958911,
+      "tags": {
+        "name": "Liberica",
+        "amenity": "cafe",
+        "cuisine": "coffee_shop"
+      }
+    },
+    {
+      "osm": "node/2137076244",
+      "name": "lokanta",
+      "lat": 40.8466935,
+      "lon": 43.3290716,
+      "tags": {
+        "name": "lokanta",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/102554696",
+      "name": "Magazberd Fortress",
+      "lat": 40.4751315,
+      "lon": 43.5419454,
+      "tags": {
+        "name": "Magazberd Fortress",
+        "name:en": "Magazberd Fortress",
+        "tourism": "attraction",
+        "historic": "castle"
+      }
+    },
+    {
+      "osm": "relation/20316734",
+      "name": "Mağaracık",
+      "lat": 40.4760053,
+      "lon": 43.2379071,
+      "tags": {
+        "name": "Mağaracık",
+        "historic": "ruins"
+      }
+    },
+    {
+      "osm": "node/10086445597",
+      "name": "Mavi Ladin Konukevi",
+      "lat": 40.6065679,
+      "lon": 43.09249,
+      "tags": {
+        "name": "Mavi Ladin Konukevi",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "osm": "way/377448894",
+      "name": "Merkez Cami",
+      "lat": 40.606576,
+      "lon": 43.0937511,
+      "tags": {
+        "name": "Merkez Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kars"
+      }
+    },
+    {
+      "osm": "way/731900973",
+      "name": "Merkez Cami",
+      "lat": 40.376829,
+      "lon": 43.4110951,
+      "tags": {
+        "name": "Merkez Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/1096212847",
+      "name": "Merkez Camii",
+      "lat": 40.8461869,
+      "lon": 43.3291897,
+      "tags": {
+        "name": "Merkez Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/640215936",
+      "name": "Merkezi Yemekhane",
+      "lat": 40.5802806,
+      "lon": 43.0662877,
+      "tags": {
+        "name": "Merkezi Yemekhane",
+        "amenity": "restaurant",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/199023579",
+      "name": "Mıren Katedrali",
+      "lat": 40.2422139,
+      "lon": 43.6630402,
+      "tags": {
+        "name": "Mıren Katedrali",
+        "name:tr": "Mren Kilisesi",
+        "name:en": "Cathedral of Mren",
+        "historic": "church",
+        "amenity": "place_of_worship",
+        "religion": "christian",
+        "wikidata": "Q4305538",
+        "wikipedia": "en:Cathedral of Mren"
+      }
+    },
+    {
+      "osm": "way/103362490",
+      "name": "Monastery of Horomos",
+      "lat": 40.5198704,
+      "lon": 43.6291192,
+      "tags": {
+        "name": "Monastery of Horomos",
+        "alt_name": "Ghoshavank",
+        "historic": "monastery",
+        "religion": "christian",
+        "wikidata": "Q2727504",
+        "wikipedia": "en:Horomos"
+      }
+    },
+    {
+      "osm": "node/1502217032",
+      "name": "Monastery of Hripsimian Virgins",
+      "lat": 40.504311,
+      "lon": 43.5759241,
+      "tags": {
+        "name": "Monastery of Hripsimian Virgins",
+        "name:en": "Monastery of Hripsimian Virgins",
+        "historic": "archaeological_site"
+      }
+    },
+    {
+      "osm": "way/471181914",
+      "name": "Oğuzlu church",
+      "lat": 40.6572082,
+      "lon": 43.5519335,
+      "tags": {
+        "name": "Oğuzlu church",
+        "name:tr": "Oğuzlu Kilisesi",
+        "name:en": "Oğuzlu church",
+        "historic": "church",
+        "religion": "christian",
+        "addr:city": "Oğuzlu",
+        "wikidata": "Q131526591"
+      }
+    },
+    {
+      "osm": "node/9729696607",
+      "name": "Oklava Ev Yemekleri",
+      "lat": 40.5993861,
+      "lon": 43.0942168,
+      "tags": {
+        "name": "Oklava Ev Yemekleri",
+        "amenity": "restaurant",
+        "cuisine": "regional"
+      }
+    },
+    {
+      "osm": "node/7099427686",
+      "name": "Orta Kafe",
+      "lat": 40.3065356,
+      "lon": 42.6101204,
+      "tags": {
+        "name": "Orta Kafe",
+        "amenity": "cafe",
+        "addr:district": "Sarıkamış",
+        "addr:city": "Kars"
+      }
+    },
+    {
+      "osm": "node/6796721687",
+      "name": "Otel Asya",
+      "lat": 40.6080851,
+      "lon": 43.0944802,
+      "tags": {
+        "name": "Otel Asya",
+        "name:en": "Hotel Asya",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "node/2969862615",
+      "name": "Öğretmen Evi",
+      "lat": 40.8470567,
+      "lon": 43.3312365,
+      "tags": {
+        "name": "Öğretmen Evi",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "node/9860883418",
+      "name": "Peynir Müzesi",
+      "lat": 40.6015803,
+      "lon": 43.0904907,
+      "tags": {
+        "name": "Peynir Müzesi",
+        "name:en": "Cheese Museum",
+        "tourism": "museum"
+      }
+    },
+    {
+      "osm": "node/12839782910",
+      "name": "Pushkin",
+      "lat": 40.609413,
+      "lon": 43.0916239,
+      "tags": {
+        "name": "Pushkin",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/13231622394",
+      "name": "Ramiz+ Köftecisi",
+      "lat": 40.6117406,
+      "lon": 43.0903002,
+      "tags": {
+        "name": "Ramiz+ Köftecisi",
+        "amenity": "restaurant",
+        "cuisine": "turkish"
+      }
+    },
+    {
+      "osm": "way/731901007",
+      "name": "Saklıca Köyü Cami",
+      "lat": 40.4238744,
+      "lon": 43.388217,
+      "tags": {
+        "name": "Saklıca Köyü Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/11769018473",
+      "name": "SARAY KAFE LOKANTA OKTAYUSTA",
+      "lat": 40.5629388,
+      "lon": 43.0210579,
+      "tags": {
+        "name": "SARAY KAFE LOKANTA OKTAYUSTA",
+        "amenity": "restaurant",
+        "addr:street": "SARAY BUFE VE LOKANTA"
+      }
+    },
+    {
+      "osm": "way/126530829",
+      "name": "Sarıkamış-Allahuekber Dağları Millî Parkı",
+      "lat": 40.4556544,
+      "lon": 42.4614343,
+      "tags": {
+        "name": "Sarıkamış-Allahuekber Dağları Millî Parkı",
+        "leisure": "nature_reserve"
+      }
+    },
+    {
+      "osm": "node/14293204363",
+      "name": "Sarpino Mountain Hotel",
+      "lat": 40.3219633,
+      "lon": 42.6141853,
+      "tags": {
+        "name": "Sarpino Mountain Hotel",
+        "tourism": "hotel",
+        "addr:street": "Sarıkamış Kayak Merkezi",
+        "addr:district": "Sarıkamış",
+        "addr:city": "Kars"
+      }
+    },
+    {
+      "osm": "node/6561355481",
+      "name": "Sevilay Börekçisi",
+      "lat": 40.6023785,
+      "lon": 43.0957387,
+      "tags": {
+        "name": "Sevilay Börekçisi",
+        "amenity": "fast_food"
+      }
+    },
+    {
+      "osm": "node/4185157939",
+      "name": "Sim-Er",
+      "lat": 40.6031977,
+      "lon": 43.0896723,
+      "tags": {
+        "name": "Sim-Er",
+        "tourism": "hotel",
+        "addr:street": "Eski Erzurum Yolu Su Kapı Meckii",
+        "addr:city": "Kars"
+      }
+    },
+    {
+      "osm": "node/3063600441",
+      "name": "Simit",
+      "lat": 40.6076567,
+      "lon": 43.0994106,
+      "tags": {
+        "name": "Simit",
+        "shop": "bakery"
+      }
+    },
+    {
+      "osm": "node/6288330977",
+      "name": "Simit Dünyası",
+      "lat": 40.6027756,
+      "lon": 43.0942101,
+      "tags": {
+        "name": "Simit Dünyası",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "node/9729696609",
+      "name": "Sini Ev Yemekleri",
+      "lat": 40.5995097,
+      "lon": 43.0940784,
+      "tags": {
+        "name": "Sini Ev Yemekleri",
+        "amenity": "restaurant",
+        "cuisine": "regional"
+      }
+    },
+    {
+      "osm": "node/3063600443",
+      "name": "Sivas Pide",
+      "lat": 40.6081145,
+      "lon": 43.1000008,
+      "tags": {
+        "name": "Sivas Pide",
+        "shop": "bakery"
+      }
+    },
+    {
+      "osm": "way/1305460796",
+      "name": "Sultan Alparslan Camii",
+      "lat": 40.6063234,
+      "lon": 43.0988932,
+      "tags": {
+        "name": "Sultan Alparslan Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/12858703402",
+      "name": "Surb Astuatsatsin",
+      "lat": 40.6125836,
+      "lon": 43.0884641,
+      "tags": {
+        "name": "Surb Astuatsatsin",
+        "name:en": "Holy Mother of God Church",
+        "historic": "ruins"
+      }
+    },
+    {
+      "osm": "node/6274157351",
+      "name": "Şef Juggler",
+      "lat": 40.6014774,
+      "lon": 43.0947125,
+      "tags": {
+        "name": "Şef Juggler",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/3063603170",
+      "name": "Talip Usta",
+      "lat": 40.610297,
+      "lon": 43.0957578,
+      "tags": {
+        "name": "Talip Usta",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/1411165656",
+      "name": "Tarihi Lokomotif 55011",
+      "lat": 40.6044529,
+      "lon": 43.1060135,
+      "tags": {
+        "name": "Tarihi Lokomotif 55011",
+        "name:en": "Steam engine 55011",
+        "historic": "locomotive"
+      }
+    },
+    {
+      "osm": "node/14201725660",
+      "name": "Taş Cafe Pide Lahmacun Salonu",
+      "lat": 40.5851068,
+      "lon": 43.0766611,
+      "tags": {
+        "name": "Taş Cafe Pide Lahmacun Salonu",
+        "amenity": "restaurant",
+        "cuisine": "turkish"
+      }
+    },
+    {
+      "osm": "node/6292881895",
+      "name": "Tavuk Dünyası",
+      "lat": 40.608017,
+      "lon": 43.0978411,
+      "tags": {
+        "name": "Tavuk Dünyası",
+        "amenity": "restaurant",
+        "addr:street": "Atatürk Caddesi",
+        "addr:district": "Merkez",
+        "addr:city": "Kars"
+      }
+    },
+    {
+      "osm": "way/103595589",
+      "name": "Taylar church",
+      "lat": 40.5373252,
+      "lon": 43.6376969,
+      "tags": {
+        "name": "Taylar church",
+        "tourism": "attraction",
+        "historic": "yes",
+        "amenity": "place_of_worship",
+        "religion": "christian",
+        "building": "church"
+      }
+    },
+    {
+      "osm": "node/6818295586",
+      "name": "Temel",
+      "lat": 40.6091103,
+      "lon": 43.0947361,
+      "tags": {
+        "name": "Temel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "node/14184279201",
+      "name": "Temel otel. Isteyince indirim yapıyor",
+      "lat": 40.609182,
+      "lon": 43.0948514,
+      "tags": {
+        "name": "Temel otel. Isteyince indirim yapıyor",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "node/5180467392",
+      "name": "The Fallen Minaret",
+      "lat": 40.5077813,
+      "lon": 43.5714831,
+      "tags": {
+        "name": "The Fallen Minaret",
+        "historic": "ruins"
+      }
+    },
+    {
+      "osm": "node/5180467391",
+      "name": "The Fire Temple",
+      "lat": 40.5096856,
+      "lon": 43.5708753,
+      "tags": {
+        "name": "The Fire Temple",
+        "historic": "ruins"
+      }
+    },
+    {
+      "osm": "way/1554439048",
+      "name": "The Kars Park Hotel",
+      "lat": 40.5891858,
+      "lon": 43.0882328,
+      "tags": {
+        "name": "The Kars Park Hotel",
+        "tourism": "hotel",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/215296019",
+      "name": "Tigran Honents Kilisesi",
+      "lat": 40.5059746,
+      "lon": 43.578677,
+      "tags": {
+        "name": "Tigran Honents Kilisesi",
+        "name:en": "Church of St. Gregory of Tigran Honents",
+        "historic": "ruins",
+        "amenity": "place_of_worship",
+        "religion": "christian",
+        "building": "church",
+        "wikidata": "Q195948",
+        "wikipedia": "en:St Gregory of Tigran Honents"
+      }
+    },
+    {
+      "osm": "node/4645203724",
+      "name": "Tiknis Kalesi",
+      "lat": 40.7119309,
+      "lon": 43.7179894,
+      "tags": {
+        "name": "Tiknis Kalesi",
+        "name:tr": "Tiknis Kalesi",
+        "name:en": "Tignis Fortress",
+        "historic": "castle",
+        "wikidata": "Q4457108",
+        "wikipedia": "hy:Տիգնիս"
+      }
+    },
+    {
+      "osm": "way/152479986",
+      "name": "Toprak Oteli",
+      "lat": 40.3206143,
+      "lon": 42.6154039,
+      "tags": {
+        "name": "Toprak Oteli",
+        "tourism": "hotel",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/103362488",
+      "name": "Triumphal Arch",
+      "lat": 40.5271402,
+      "lon": 43.6310448,
+      "tags": {
+        "name": "Triumphal Arch",
+        "historic": "ruins"
+      }
+    },
+    {
+      "osm": "way/935671325",
+      "name": "Tuzluca Baraj Gölü",
+      "lat": 40.1333101,
+      "lon": 43.3768324,
+      "tags": {
+        "name": "Tuzluca Baraj Gölü",
+        "name:en": "Tuzluca Reservoir",
+        "natural": "water",
+        "water": "river"
+      }
+    },
+    {
+      "osm": "way/935674573",
+      "name": "Tuzluca Barajı",
+      "lat": 40.1249563,
+      "lon": 43.3932227,
+      "tags": {
+        "name": "Tuzluca Barajı",
+        "name:en": "Tuzluca Dam",
+        "waterway": "dam"
+      }
+    },
+    {
+      "osm": "node/4830268375",
+      "name": "Tzarakar Manastırı",
+      "lat": 40.2478536,
+      "lon": 42.9136334,
+      "tags": {
+        "name": "Tzarakar Manastırı",
+        "name:en": "Tzarakar Monastery",
+        "amenity": "place_of_worship",
+        "religion": "christian",
+        "wikidata": "Q31195412",
+        "wikipedia": "hy:Ծառաքար վանք"
+      }
+    },
+    {
+      "osm": "way/672464009",
+      "name": "Ücretsiz İçme Suyu",
+      "lat": 40.5977342,
+      "lon": 43.0939237,
+      "tags": {
+        "name": "Ücretsiz İçme Suyu",
+        "natural": "water"
+      }
+    },
+    {
+      "osm": "way/1572332718",
+      "name": "Yahniler Rus Abidesi",
+      "lat": 40.5573342,
+      "lon": 43.3454605,
+      "tags": {
+        "name": "Yahniler Rus Abidesi",
+        "historic": "monument"
+      }
+    },
+    {
+      "osm": "way/152479987",
+      "name": "Yanık Kilise",
+      "lat": 40.3304979,
+      "lon": 42.591357,
+      "tags": {
+        "name": "Yanık Kilise",
+        "name:tr": "Yanık Kilise",
+        "old_name": "Kazım Karabekir Camisi",
+        "amenity": "place_of_worship",
+        "religion": "christian",
+        "building": "church"
+      }
+    },
+    {
+      "osm": "node/14293204362",
+      "name": "Zirve Kafe",
+      "lat": 40.2913469,
+      "lon": 42.6004668,
+      "tags": {
+        "name": "Zirve Kafe",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "way/273732424",
+      "name": "Zivin Kalesi",
+      "lat": 40.2143786,
+      "lon": 42.2467637,
+      "tags": {
+        "name": "Zivin Kalesi",
+        "name:en": "Zivin Castle",
+        "historic": "castle"
+      }
+    },
+    {
+      "osm": "way/721185782",
+      "name": "Հոռոմոս",
+      "lat": 40.5232919,
+      "lon": 43.6300598,
+      "tags": {
+        "name": "Հոռոմոս",
+        "name:tr": "Horomos Manastırı",
+        "historic": "monastery",
+        "wikidata": "Q2727504",
+        "wikipedia": "de:Horomos"
+      }
+    },
+    {
+      "osm": "way/534196713",
+      "name": "Սուրբ Սարգիս",
+      "lat": 40.3807664,
+      "lon": 43.3766703,
+      "tags": {
+        "name": "Սուրբ Սարգիս",
+        "name:en": "Church of Saint Sargis",
+        "amenity": "place_of_worship",
+        "religion": "christian"
+      }
+    }
+  ]
+}

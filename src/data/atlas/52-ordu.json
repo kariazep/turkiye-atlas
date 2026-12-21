@@ -1,0 +1,422 @@
+{
+  "schemaVersion": 1,
+  "province": 52,
+  "updatedOn": "2026-12-14",
+  "places": [
+    {
+      "id": "52-boztepe",
+      "name": "Boztepe",
+      "district": "Altınordu",
+      "kind": "doga",
+      "lat": 40.9915,
+      "lon": 37.85923,
+      "why": "Kentin hemen üstündeki yaklaşık 500 metrelik tepeye 2012'de açılan 2,35 km'lik teleferikle ya da karayoluyla çıkılır. Şehri ve kıyıyı tepeden gösteren seyir alanı, yöresel ürün tezgâhları ve yamaç paraşütü kalkış noktasıyla bilinir.",
+      "sources": [
+        "Wikipedia (en)",
+        "memurlar.net",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "YouTube: Oğuz Yenihayat"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "52-pasaoglu-konagi",
+      "name": "Paşaoğlu Konağı ve Etnografya Müzesi",
+      "district": "Altınordu",
+      "kind": "muze",
+      "lat": 40.98289,
+      "lon": 37.87517,
+      "why": "Tüccar Paşaoğlu Hüseyin Efendi'nin 1896'da yaptırdığı üç katlı taş ve ahşap konak 1987'den beri etnografya müzesidir. Üst katta 19. yüzyıl ev odaları canlandırılır, alt katta yöresel giysi, takı ve silahlar sergilenir.",
+      "sources": [
+        "Türkiye Müzeleri (turkishmuseums.com)",
+        "Wikipedia (en)",
+        "Küre Ansiklopedi",
+        "goturkiye.com",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "52-tasbasi-kultur-merkezi",
+      "name": "Taşbaşı Kilisesi (Taşbaşı Kültür Merkezi)",
+      "district": "Altınordu",
+      "kind": "kilise",
+      "lat": 40.99196,
+      "lon": 37.87519,
+      "why": "Ortodoks Rumların 1853'te deniz kıyısında yaptığı kilise 1937-1977 arasında cezaevi olarak kullanıldı. Bakanlığın onarımından sonra 2000'de kültür merkezi olarak açıldı; sergi ve konser gibi etkinliklere ev sahipliği yapıyor.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Pontos World",
+        "goturkiye.com",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "52-kurul-kalesi",
+      "name": "Kurul Kalesi",
+      "district": "Altınordu",
+      "kind": "kale",
+      "lat": 40.90229,
+      "lon": 37.91588,
+      "why": "Kente yaklaşık 13 km uzaklıktaki tepe kalesi VI. Mithridates dönemine tarihlenir. 2010'da başlayan kazılarda yaklaşık 2.100 yıllık, oturur biçimde mermer bir Kibele heykeli ve binlerce eser bulundu; çevresinde yürüyüş yolları ve seyir terasları var. Gitmeden açık mı bakılmalı.",
+      "sources": [
+        "CNN Türk",
+        "Milliyet",
+        "Habertürk",
+        "goturkiye.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "52-yason-burnu",
+      "name": "Yason Burnu ve Yason Kilisesi",
+      "district": "Perşembe",
+      "kind": "tarihi-alan",
+      "lat": 41.13523,
+      "lon": 37.68256,
+      "why": "Adını Argonotların önderi Yason'dan alan burun, eski çağda denizcileri koruduğuna inanılan bir tapınağın yeri sayılır. Deniz fenerinin yanındaki 1868-1869 tarihli Rum kilisesi onarılıp ziyarete açıldı; alan arkeolojik ve doğal sit.",
+      "sources": [
+        "Wikipedia (en)",
+        "Habertürk",
+        "Milliyet",
+        "CNN Türk",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "YouTube: Oğuz Yenihayat"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "52-cambasi-yaylasi",
+      "name": "Çambaşı Yaylası ve Kayak Merkezi",
+      "district": "Kabadüz",
+      "kind": "kayak",
+      "lat": 40.62693,
+      "lon": 37.96297,
+      "why": "Ordu merkezine yaklaşık 54 km uzaklıkta, 1.850-2.000 metre yükseltideki yayla; 2017'de açılan kayak merkezi denize en yakın kayak merkezlerinden biri olarak tanıtılır. Yazın yayla gezisi ve yaz kızağı, kışın kayak ve kızak için gidilir.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "DHA",
+        "Milliyet",
+        "GZT",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "YouTube: Oğuz Yenihayat"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "52-unye-kalesi",
+      "name": "Ünye Kalesi",
+      "district": "Ünye",
+      "kind": "kale",
+      "lat": 41.09713,
+      "lon": 37.24013,
+      "why": "Ünye-Niksar yolu üzerinde yaklaşık 300 metrelik kayalık tepedeki kalenin Pontus Kralı II. Mithridates dönemine uzandığı kabul edilir. Girişteki kaya mezarı ve 2025'teki onarımdan sonra raylı vagonla gezilen 234 metrelik eğimli tünel görülür.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Gazete Vatan",
+        "goturkiye.com",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "52-unye-muze-ev",
+      "name": "Ünye Yaşayan Kültürel Miras Müzesi (Müze Ev)",
+      "district": "Ünye",
+      "kind": "muze",
+      "lat": 41.13072,
+      "lon": 37.28335,
+      "why": "Ünye'nin tarihî konakları arasındaki yaklaşık 250 yıllık bir Osmanlı evinde, ilçede yaşamış toplulukların gündelik yaşamı, gelenekleri ve el sanatları anlatılır. Belediyenin işlettiği müze Avrupa Müze Akademisi üyesidir. Gitmeden açık mı bakılmalı.",
+      "sources": [
+        "Lonely Planet",
+        "Karar",
+        "goturkiye.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "52-bolaman-kalesi",
+      "name": "Bolaman Kalesi ve Hazinedaroğlu Konağı",
+      "district": "Fatsa",
+      "kind": "kale",
+      "lat": 41.03669,
+      "lon": 37.59157,
+      "why": "Bolaman'da denize uzanan kayalık burundaki kale kalıntısının içinde 18. yüzyılda yapılmış iki katlı ahşap bir konak ve bitişiğinde şapel bulunur. Konak 2025'te kent müzesine dönüştürülmek üzere yeniden onarıma alındı. Onarım bitti mi, gitmeden bakılmalı.",
+      "sources": [
+        "Wikipedia (en)",
+        "Gazete Vatan",
+        "goturkiye.com",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "52-gaga-golu",
+      "name": "Gaga Gölü",
+      "district": "Fatsa",
+      "kind": "gol",
+      "lat": 40.97282,
+      "lon": 37.50355,
+      "why": "Fatsa-Aybastı yolu üzerinde, ilçeye yaklaşık 10 km uzaklıkta heyelanla oluşmuş, ortasında küçük bir adacık bulunan doğal sit gölü. 2024'teki düzenlemeden sonra çevresinde yürüyüş ve piknik yapılıyor; 2025'in ilk dokuz ayında yaklaşık 200 bin kişi geldi.",
+      "sources": [
+        "CNN Türk",
+        "Habertürk",
+        "İstiklal",
+        "Haber7",
+        "goturkiye.com",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "52-persembe-yaylasi",
+      "name": "Perşembe Yaylası",
+      "district": "Aybastı",
+      "kind": "doga",
+      "lat": 40.62659,
+      "lon": 37.29823,
+      "why": "Aybastı'ya yaklaşık 17 km uzaklıkta, 1.500 metre dolayındaki yayla, çayırlar arasında kıvrılarak akan derenin menderesleriyle bilinir. Her temmuz burada yapılan yağlı güreş ve kültür festivali 2025'te 917. kez düzenlendi.",
+      "sources": [
+        "NTV",
+        "CNN Türk",
+        "TGRT Haber",
+        "goturkiye.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "52-ulugol",
+      "name": "Ulugöl Tabiat Parkı",
+      "district": "Gölköy",
+      "kind": "gol",
+      "lat": 40.63026,
+      "lon": 37.54579,
+      "why": "Gölköy'e yaklaşık 15-17 km uzaklıkta, 1.200 metre yükseltide ormanla çevrili göl; Türkiye'nin 36. tabiat parkıdır. Sonbaharda yaprak renkleriyle kalabalıklaşır; 2023'ün ilk on ayında 300 bini aşkın kişi ziyaret etti.",
+      "sources": [
+        "CNN Türk",
+        "Sözcü",
+        "goturkiye.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "52-ohtamis-selalesi",
+      "name": "Ohtamış Şelalesi",
+      "district": "Ulubey",
+      "kind": "doga",
+      "lat": 40.81144,
+      "lon": 37.66169,
+      "why": "Ulubey'e yaklaşık 20 km, Ordu'ya 38 km uzaklıktaki Ohtamış köyünde yaklaşık 30 metreden neredeyse dik düşen şelale; Karadeniz'in en büyük şelalelerinden biri olarak tanıtılır.",
+      "sources": [
+        "Wikipedia (en)",
+        "CNN Türk",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "foods": [
+    {
+      "id": "52-ordu-pidesi",
+      "name": "Ordu Pidesi (Ordu Yağlısı)",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Mayalı ince hamurun uzun oval açılıp kıyma, peynir ya da kuşbaşı etle yarı açık pişirildiği taş fırın pidesi. Pişmeye yakın ortasına yumurta kırılır, fırından çıkınca tereyağı sürülür; yörede yağlı diye de anılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "İstiklal"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "52-ordu-tostu",
+      "name": "Ordu Tostu",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Fındık kabuğu ateşinde pişirilip dinlendirilen dikdörtgen tost ekmeği ince sürülmüş ezme sucuk ya da kaşarla doldurulur, iki yüzü tereyağıyla makinede kızartılır. Kentte 1958'den beri yapıldığı anlatılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Habertürk",
+        "YouTube: Oğuz Yenihayat"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "52-ordu-pancar-corbasi",
+      "name": "Ordu Pancar Çorbası (Karalahana Çorbası)",
+      "category": "corba",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Karalahana (yörede pancar) yaprakları soğan, barbunya fasulyesi ve haşlanmış mısır tanesiyle pişirilir, mısır unuyla koyulaştırılıp acı biberle tatlandırılır; yanında mısır ekmeğiyle sıcak yenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "TRT Haber",
+        "Sabah"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "52-akkus-seker-fasulyesi",
+      "name": "Akkuş Şeker Fasulyesi",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Akkuş ve çevresinde 750-1.400 metre yükseltide kimyasal gübre ve ilaç kullanılmadan yetiştirilen beyaz, böbrek biçimli kuru fasulye; çabuk pişmesiyle bilinir. Hasat eylül ortasında yapılır, baklalar harmanda kurutulur.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "memurlar.net"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "52-persembe-ceviz-helvasi",
+      "name": "Perşembe Ceviz Helvası",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Şeker şurubunun çöven kökü suyuyla köpürtülüp beyazlatılması, sonra bolca ceviz katılıp kesilmesiyle yapılan sert helva. Odun ateşinde günler süren bir yapımı vardır; eskiden şeker yerine pekmez kullanılırdı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "İstiklal"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "52-ordu-cakildak-findigi",
+      "name": "Ordu Çakıldak Fındığı",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Ordu'da, özellikle Gürgentepe'de yetiştirilen yerel fındık çeşidi. Ordu adıyla 2026'da menşe adı tescili aldı; Gürgentepe Çakıldak Fındığı adıyla ayrıca mahreç işareti tescili de bulunur.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "24 Saat Gazetesi",
+        "YÖK Açık Bilim"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "52-ordu-findikli-burma-tatlisi",
+      "name": "Ordu Fındıklı Burma Tatlısı",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Yoğurt ve yumurtayla yoğrulup ince açılan hamura kırık fındık serpilir, hamur oklavaya sarılıp büzülür; tereyağıyla fırınlanıp soğuyunca üzerine ılık şerbet dökülür.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "İstiklal"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "52-unye-izabella-uzum-suyu",
+      "name": "Ünye İzabella Üzüm Suyu",
+      "category": "icecek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Karadeniz kırsalında gübre ve ilaç kullanılmadan yetişen, 1800'lerde Kuzey Amerika'dan getirildiği anlatılan İzabella üzümünden sıkılan meyve suyu. Üzüm eylül-ekim aylarında toplanır; Ünye Belediyesi üretiyor.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Yeniçağ"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "52-taflan-tursusu",
+      "name": "Taflan Turşusu",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Yörede karayemiş ya da Laz kirazı da denen taflan meyvesinin yalnızca su ve tuzla kurulan turşusu; meyvenin buruk ve ekşimsi tadı turşuya geçer.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "CNN Türk"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "52-sakarca-mihlamasi",
+      "name": "Sakarca Mıhlaması",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Şubat-mayıs arasında kırlardan toplanan sakarca otu haşlanıp doğranır, soğanla tereyağında kavrulur; üzerine yumurta kırılıp kısa süre pişirilir ve pul biberle sıcak sunulur.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "NTV",
+        "Sabah"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "52-galdirik-kavurmasi",
+      "name": "Galdirik Kavurması",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Yörede galdirik ya da kaldirik denen yabani otun haşlanıp suyu sıkıldıktan sonra kuru soğan, sarımsak ve salçayla kavrulmasıyla yapılan ot yemeği.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Sabah",
+        "İstiklal"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "venues": [
+    {
+      "id": "52-meshur-pide",
+      "name": "Meşhur Pide",
+      "district": "Altınordu",
+      "address": "Düz Mahallesi, Yıldız Sokak No:21/B",
+      "lat": 40.98562,
+      "lon": 37.8787,
+      "foods": [
+        "52-ordu-pidesi"
+      ],
+      "why": "1967'de açılan, bugün dördüncü kuşağın işlettiği pideci; taş fırında kıymalı pidesiyle 2026 Kültür Yolu Festivali yazılarında ve Ordu pide rehberlerinde öne çıkıyor.",
+      "sources": [
+        "İstiklal",
+        "yemek.com",
+        "Pegasus şehir rehberi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "52-sirin-tost",
+      "name": "Şirin Tost",
+      "district": "Altınordu",
+      "address": "Altınordu; açık adres doğrulanmadı",
+      "lat": null,
+      "lon": null,
+      "foods": [
+        "52-ordu-tostu"
+      ],
+      "why": "2026 Kültür Yolu Festivali'nde şeflerin Ordu tostu için önerdiği tostçu; tostunu özel ekmek ve kendi yaptığı sucukla hazırlıyor, Ordu simidi de satıyor. Adresi gitmeden bakılmalı.",
+      "sources": [
+        "Habertürk",
+        "İstiklal"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ]
+}

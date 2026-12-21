@@ -1,0 +1,480 @@
+{
+  "schemaVersion": 1,
+  "province": 3,
+  "updatedOn": "2026-12-14",
+  "places": [
+    {
+      "id": "3-afyonkarahisar-kalesi",
+      "name": "Afyonkarahisar Kalesi",
+      "district": "Merkez",
+      "kind": "kale",
+      "lat": 38.75673,
+      "lon": 30.53167,
+      "why": "Şehrin ortasında yaklaşık 226 metre yükselen volkanik kayanın tepesindeki kale Hitit çağından beri kullanılır; Selçuklularla Karahisar adını aldı. Basamaklarla çıkılan zirvede sarnıç ve sur kalıntıları vardır; gitmeden açık olup olmadığına bakılmalı.",
+      "sources": [
+        "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Afyonkarahisar tanıtımı (2026)",
+        "Wikipedia (en)",
+        "Atlas Obscura",
+        "Kültür Envanteri",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "3-afyonkarahisar-ulu-camii",
+      "name": "Afyonkarahisar Ulu Camii",
+      "district": "Merkez",
+      "kind": "cami",
+      "lat": 38.75504,
+      "lon": 30.52957,
+      "why": "Nusretüddin Hasan Bey'in 1272-1277 arasında yaptırdığı Selçuklu camisinin düz ahşap tavanı, başlıkları birbirinden farklı 40 ahşap direğe oturur. 2023'te Anadolu'nun ahşap direkli camileri arasında UNESCO Dünya Mirası Listesi'ne girdi.",
+      "sources": [
+        "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Afyonkarahisar tanıtımı (2026)",
+        "TRT Haber",
+        "Küre Ansiklopedi",
+        "goturkiye.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "3-gedik-ahmet-pasa-kulliyesi",
+      "name": "Gedik Ahmet Paşa Külliyesi (İmaret Camii)",
+      "district": "Merkez",
+      "kind": "cami",
+      "lat": 38.75355,
+      "lon": 30.54042,
+      "why": "Fatih döneminin veziri Gedik Ahmet Paşa'nın 1470'lerde yaptırdığı külliyede tabhaneli cami, çifte hamam ve medrese bir aradadır; minaresi lacivert sırlı çini kuşaklarla süslüdür. Cami ve hamam hâlâ kullanılır, medrese müzedir.",
+      "sources": [
+        "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Afyonkarahisar tanıtımı (2026)",
+        "Küre Ansiklopedi",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "3-sultan-divani-mevlevihanesi",
+      "name": "Sultan Divani Mevlevihanesi Müzesi",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 38.75366,
+      "lon": 30.53353,
+      "why": "Konya dışındaki ilk Mevlevihanelerden sayılan yapı 1902 yangınından sonra yeniden kuruldu, 2008 sonunda müze olarak açıldı. Elyazması Mesnevi, Mevlevi giysileri, mutfak ve derviş canlandırmaları sergilenir; bitişik camide şeyh türbeleri vardır.",
+      "sources": [
+        "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Afyonkarahisar tanıtımı (2026)",
+        "Daily Sabah",
+        "Kültür Envanteri",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "3-afyonkarahisar-muzesi",
+      "name": "Afyonkarahisar Müzesi",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 38.78653,
+      "lon": 30.47317,
+      "why": "Eski arkeoloji müzesinin yerini alan beş katlı yeni bina 2023'te açıldı. Taş Devri'nden Bizans'a uzanan eserler arasında Çavdarlı'da bulunan Roma dönemi heykel grubu ve Dinar'dan Apameia lahdi öne çıkar; ikinci katta Mevlevilik bölümü vardır.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "NTV",
+        "Daily Sabah",
+        "goturkiye.com",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "3-kocatepe-ataturk-aniti",
+      "name": "Kocatepe ve Atatürk Anıtı",
+      "district": "Merkez",
+      "kind": "tarihi-alan",
+      "lat": 38.65595,
+      "lon": 30.46841,
+      "why": "Atatürk'ün 26 Ağustos 1922 sabahı Büyük Taarruz'u yönettiği yaklaşık 1.874 metrelik tepe, şehrin güneyindeki Kocatepe beldesinin yukarısındadır. Zirvede bronz bir Atatürk anıtı durur; Zafer Haftası anmalarının en çok ziyaret edilen yerlerindendir.",
+      "sources": [
+        "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Afyonkarahisar tanıtımı (2026)",
+        "Hürriyet",
+        "Timeturk",
+        "Oruçoğlu Termal rehber yazısı",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "3-ayazini",
+      "name": "Ayazini Ören Yeri",
+      "district": "İhsaniye",
+      "kind": "tarihi-alan",
+      "lat": 39.01272,
+      "lon": 30.56959,
+      "why": "Frig Vadisi'nin Afyon kesimindeki köyde Frig çağından Bizans'a uzanan kaya oyma evler, aslan ve Medusa kabartmalı Roma mezarları ve kubbeli bir kaya kilisesi bulunur. Afyon-Eskişehir yolundan kısa bir sapakla ulaşılır.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "NTV",
+        "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Afyonkarahisar tanıtımı (2026)",
+        "goturkiye.com",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "3-aslantas-yilantas",
+      "name": "Aslantaş ve Yılantaş Kaya Mezarları",
+      "district": "İhsaniye",
+      "kind": "tarihi-alan",
+      "lat": 39.04833,
+      "lon": 30.52333,
+      "why": "Göynüş Vadisi'ndeki iki Frig kaya mezarından Aslantaş'ın cephesinde karşılıklı iki büyük aslan kabartması vardır ve kral mezarı olduğu düşünülür. Hemen yanındaki Yılantaş'ın kabartmaları aşınmış, kayanın bir bölümü devrilmiştir.",
+      "sources": [
+        "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Afyonkarahisar tanıtımı (2026)",
+        "Küre Ansiklopedi",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "3-gazligol-kaplicalari",
+      "name": "Gazlıgöl Kaplıcaları",
+      "district": "İhsaniye",
+      "kind": "kaplica",
+      "lat": 38.93472,
+      "lon": 30.49833,
+      "why": "Şehre yaklaşık 21 km uzaklıktaki kasabada yaklaşık 64 °C'lik termal su ile doğal mineralli su kaynakları bir aradadır. Belediyenin işlettiği tesiste havuzlu hamamlar ve eski hamamlar kullanılır; çevrede çok sayıda termal otel vardır.",
+      "sources": [
+        "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Afyonkarahisar tanıtımı (2026)",
+        "Hürriyet",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "3-kirkgoz-koprusu",
+      "name": "Kırkgöz Köprüsü",
+      "district": "Bolvadin",
+      "kind": "kopru",
+      "lat": 38.66061,
+      "lon": 31.06489,
+      "why": "Akarçay üzerindeki köprünün güney bölümü 12. yüzyılda Bizans döneminde yapıldı; 16. yüzyılda Mimar Sinan kuzeye uzatarak yaklaşık 200 metreye çıkardı. Bugün 57 kemeri ayaktadır, ayaklarında devşirme Roma ve Bizans taşları görülür.",
+      "sources": [
+        "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Afyonkarahisar tanıtımı (2026)",
+        "CNN Türk",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "3-cay-tas-medrese",
+      "name": "Çay Taş Medrese ve Han",
+      "district": "Çay",
+      "kind": "tarihi-alan",
+      "lat": 38.59296,
+      "lon": 31.02248,
+      "why": "Emir Yusuf bin Yakup'un 1278-1279'da mimar Oğulbek'e yaptırdığı medrese, firuze çini mozaikleriyle Konya'daki Selçuklu medreselerine benzer ve bugün cami olarak kullanılır. Hemen yanındaki hanın kapalı bölümü ayaktadır.",
+      "sources": [
+        "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Afyonkarahisar tanıtımı (2026)",
+        "Küre Ansiklopedi",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "3-sucikan-parki",
+      "name": "Suçıkan Parkı",
+      "district": "Dinar",
+      "kind": "doga",
+      "lat": 38.07095,
+      "lon": 30.17692,
+      "why": "Dinar'ın içinde kayaların dibinden çıkan kaynak Büyük Menderes'in ana kaynağı sayılır; Karakuyu Gölü'nün yer altına süzülen suyunun burada yeniden çıktığı anlatılır. Gölet ve şelaleli park Marsyas söylencesiyle anılır.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "CNN Türk",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "foods": [
+    {
+      "id": "3-afyon-kaymagi",
+      "name": "Afyon Kaymağı",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Ağırlıklı olarak manda sütünün ısıtılıp uzun süre soğumaya bırakılmasıyla yüzeyde toplanan kalın, parlak beyaz ve yağlı kaymak. Kahvaltıda balla yenir; ekmek kadayıfı ve kaymaklı lokumun temel malzemesidir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Turkish Airlines Blog",
+        "goturkiye.com",
+        "Afyonkarahisar Belediyesi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "3-afyon-sucugu",
+      "name": "Afyon Sucuğu",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "En az yüzde 15'i manda eti olan dana ve manda etine kırmızı biber, kimyon, karabiber, sarımsak ve yenibahar katılıp bağırsağa doldurulan, kangal ya da düz biçimli kurutulmuş sucuk. 2025'te AB'de de coğrafi işaret olarak tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Türk Patent ve Marka Kurumu duyurusu",
+        "TRT Haber",
+        "Turkish Airlines Blog"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "3-afyon-lokumu",
+      "name": "Afyon Lokumu",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Şeker, mısır nişastası ve suyun saatlerce pişirilip mermer üzerinde dinlendirilmesiyle yapılan lokum; Afyon'a özgü türleri hamura katılan Afyon kaymağıyla bilinir. Sade, sarma ve fıstık, ceviz ya da haşhaş dolgulu çeşitleri vardır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Turkish Airlines Blog",
+        "Afyonkarahisar Belediyesi",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "3-afyon-kaymakli-ekmek-kadayifi",
+      "name": "Afyon Kaymaklı Ekmek Kadayıfı",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Şerbete yatırılarak yumuşatılan ekmek kadayıfının üzerine kalın bir dilim Afyon kaymağı konarak sunulan tatlı; Çay vişnesiyle yapılan vişneli çeşidi de yaygındır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Turkish Airlines Blog",
+        "goturkiye.com",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "3-afyon-bukmesi",
+      "name": "Afyon Bükmesi",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "İnce açılan hamura harç yayılıp rulo biçiminde bükülerek tepside pişirilen börek. Kaynaklar kıymalı, mercimekli ve haşhaşlı çeşitlerini anlatıyor; sabah çayının yanında yenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Turkish Airlines Blog",
+        "goturkiye.com",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "3-afyonkarahisar-patatesli-ekmegi",
+      "name": "Afyonkarahisar Patatesli Ekmeği",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Ekşi mayalı hamura haşlanmış patates katılarak yapılan, 1,5-2 kilogramlık iri somunlar hâlinde odun ateşli taş fırında uzun süre pişirilen köy ekmeği.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "3-afyonkarahisar-manda-yogurdu",
+      "name": "Afyonkarahisar Manda Yoğurdu",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Kaymağı alınmış Anadolu mandası sütünün mayalanmasıyla yapılan porselen beyazı, koyu ve hafif ekşi yoğurt; yalnızca il sınırları içinde üretilebilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "3-suhut-keskegi",
+      "name": "Şuhut Keşkeği",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Buğday, kemikli et ve nohudun toprak çömlekte, ateşi sönmeye bırakılan taş fırında bir gece boyunca pişirilip sabah dövülerek kıvamlandığı keşkek; Şuhut'ta kahvaltıda yenir, erken tükenebilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Turkish Airlines Blog",
+        "Gazete Vatan"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "3-afyonkarahisar-hashasli-katmer",
+      "name": "Afyonkarahisar Haşhaşlı Katmer",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Çok ince açılan hamura sarı haşhaş ezmesi ve yağ sürülüp katlanarak sacda pişirilen katmer; sıcak yenir ve kahvaltı sofralarında sık bulunur.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "goturkiye.com",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "3-afyon-dana-tandir",
+      "name": "Afyon Dana Tandır",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kemiksiz dana incik soğan ve baharatla kapaklı kapta saatlerce pişirilir; suyuna batırılmış tırnak pidesinin üzerinde, közlenmiş domates ve biberle sunulur. Düğün ve nişan sofralarının yemeğidir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "3-cay-ilcesi-visnesi",
+      "name": "Çay İlçesi Vişnesi",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Çay ilçesinde, yörenin karasal iklimi ve farklı bir anaç kullanımıyla yetiştirilen vişne; temmuz ve ağustosta hasat edilir, taze ya da işlenmiş satılır ve vişneli ekmek kadayıfında kullanılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Turkish Airlines Blog"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "3-afyon-sucuk-doneri",
+      "name": "Afyon Sucuk Döneri",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Sucuk harcının döner biçiminde pişirilip ince dilimlenmesi ve tereyağında çevrilerek lavaş ya da ekmek arasında sunulmasıyla yapılır; iskender gibi tabakta da verilir.",
+      "sources": [
+        "Turkish Airlines Blog",
+        "Oggusto",
+        "YouTube: Milliyiyici",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "venues": [
+    {
+      "id": "3-ikbal-lokantasi",
+      "name": "İkbal Lokantası",
+      "district": "Merkez",
+      "address": "Burmalı Mahallesi, Millet Caddesi, Uzun Çarşı No:21",
+      "lat": null,
+      "lon": null,
+      "foods": [
+        "3-afyon-sucuk-doneri",
+        "3-afyon-dana-tandir",
+        "3-afyon-kaymakli-ekmek-kadayifi"
+      ],
+      "why": "Uzun Çarşı'daki köklü esnaf lokantası; 2025 ve 2026 tarihli rehberlerde sucuk döner, Afyon tandırı, pastırmalı kuru fasulye ve kaymaklı ekmek kadayıfı için öneriliyor.",
+      "sources": [
+        "yemek.com",
+        "Oggusto"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "3-asci-bacaksiz",
+      "name": "Aşçı Bacaksız",
+      "district": "Merkez",
+      "address": "Karaman Mahallesi, Yeni Saraçlar Çarşısı Sokak No:59/A",
+      "lat": 38.75501,
+      "lon": 30.53758,
+      "foods": [
+        "3-afyon-kaymakli-ekmek-kadayifi"
+      ],
+      "why": "Yeni Saraçlar Çarşısı'ndaki lokanta tandır ve uzun pişen kuzu yemekleriyle anılıyor, kaymaklı ekmek kadayıfı da sunuyor; 2025 ve 2026 rehberlerinde yer aldı.",
+      "sources": [
+        "yemek.com",
+        "Oggusto",
+        "YouTube: Ayaküstü Lezzetler",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "3-salim-usta-uzun-carsi",
+      "name": "Salim Usta Uzun Çarşı",
+      "district": "Merkez",
+      "address": "Burmalı Mahallesi, Millet Caddesi, Uzun Çarşı Geçidi No:27/A",
+      "lat": null,
+      "lon": null,
+      "foods": [
+        "3-afyon-kaymakli-ekmek-kadayifi",
+        "3-afyon-kaymagi"
+      ],
+      "why": "Uzun Çarşı geçidindeki lokanta sabah keşkek, çorba ve bal-kaymakla açılır; gün içinde tandır, sulu yemekler ve sade ya da vişneli kaymaklı ekmek kadayıfı verir.",
+      "sources": [
+        "yemek.com",
+        "Oggusto"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "3-aftat",
+      "name": "Aftat",
+      "district": "Merkez",
+      "address": "Burmalı Mahallesi, Millet Caddesi No:1/B (Uzun Çarşı girişi)",
+      "lat": null,
+      "lon": null,
+      "foods": [
+        "3-afyon-kaymakli-ekmek-kadayifi",
+        "3-afyon-kaymagi",
+        "3-afyon-lokumu"
+      ],
+      "why": "Uzun Çarşı girişindeki tatlıcı; sade ve vişneli kaymaklı ekmek kadayıfı, tahinli kabak tatlısı, irmik helvası ve lokum için öneriliyor.",
+      "sources": [
+        "yemek.com",
+        "Oggusto",
+        "YouTube: Hatay Sandık İçi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "3-altinay-sekerleme-lokum",
+      "name": "Altınay Şekerleme ve Lokum",
+      "district": "Merkez",
+      "address": "Çevreyolu Bulvarı No:121/A (İzmir-Ankara çevre yolu)",
+      "lat": null,
+      "lon": null,
+      "foods": [
+        "3-afyon-lokumu",
+        "3-afyon-kaymagi"
+      ],
+      "why": "Çevre yolu üzerindeki lokum üreticisi ve satış yeri; kaymaklı lokumu ve yalnızca kışın yapılan kaymak dolmasıyla öneriliyor.",
+      "sources": [
+        "yemek.com",
+        "Oggusto",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ]
+}

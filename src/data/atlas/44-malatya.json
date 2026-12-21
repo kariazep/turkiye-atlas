@@ -1,0 +1,417 @@
+{
+  "schemaVersion": 1,
+  "province": 44,
+  "updatedOn": "2026-12-14",
+  "places": [
+    {
+      "id": "44-arslantepe-hoyugu",
+      "name": "Arslantepe Höyüğü",
+      "district": "Battalgazi",
+      "kind": "tarihi-alan",
+      "lat": 38.38212,
+      "lon": 38.36122,
+      "why": "Orduzu'daki höyükte yaklaşık 7.000 yıl geriye giden yerleşim katmanları, kerpiç bir saray kalıntısı ve erken dönem metal kılıçlar bulundu. 2021'de UNESCO Dünya Mirası Listesi'ne girdi; Ekim 2025'te yeni karşılama merkezi açıldı.",
+      "sources": [
+        "Malatya İl Kültür ve Turizm Müdürlüğü",
+        "Kültür ve Turizm Bakanlığı",
+        "Daily Sabah",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "44-levent-vadisi",
+      "name": "Levent Vadisi ve Seyir Terası",
+      "district": "Akçadağ",
+      "kind": "doga",
+      "lat": 38.40832,
+      "lon": 37.92366,
+      "why": "Akçadağ'daki yaklaşık 28 km uzunluğundaki kanyonun kayalıkları 65 milyon yıl öncesine giden oluşumlar barındırır. Valilik desteğiyle yapılan cam zeminli seyir terasından vadinin geniş bir bölümü görülür.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "NTV",
+        "goturkiye.com",
+        "Malatya İl Kültür ve Turizm Müdürlüğü",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "44-somuncu-baba-kulliyesi",
+      "name": "Somuncu Baba Külliyesi",
+      "district": "Darende",
+      "kind": "turbe",
+      "lat": 38.57694,
+      "lon": 37.49214,
+      "why": "Tohma Çayı kıyısındaki külliyede 1412'de öldüğü kabul edilen Somuncu Baba'nın türbesi, minaresi 1686 tarihli cami, kaynak suyuyla beslenen balıklı havuz ve 2005'te açılan tanıtım müzesi bir arada bulunur.",
+      "sources": [
+        "Malatya İl Kültür ve Turizm Müdürlüğü",
+        "Küre Ansiklopedi",
+        "Darende Belediyesi",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "44-tohma-kanyonu",
+      "name": "Tohma Kanyonu",
+      "district": "Darende",
+      "kind": "doga",
+      "lat": 38.56907,
+      "lon": 37.49311,
+      "why": "Tohma Çayı'nın Darende'de açtığı sarp kanyon, Somuncu Baba Külliyesi'nden yürünerek gezilir. Yol boyunca ahşap köprüler, çay bahçeleri ve yıl boyu yaklaşık 22 derece kaynak suyuyla dolan Kudret Havuzu vardır.",
+      "sources": [
+        "Wikipedia (en)",
+        "NTV",
+        "memurlar.net",
+        "Malatya İl Kültür ve Turizm Müdürlüğü",
+        "Wikidata",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "44-gunpinar-selalesi",
+      "name": "Günpınar Şelalesi",
+      "district": "Darende",
+      "kind": "doga",
+      "lat": 38.55614,
+      "lon": 37.42258,
+      "why": "Darende'ye birkaç kilometre uzaklıktaki Günpınar köyü vadisinde yaklaşık 40 metreden dökülen şelale tabiat parkı olarak korunur. Vadide küçük çağlayanlar, gölet ve kaynağa uzanan bir yürüyüş yolu bulunur.",
+      "sources": [
+        "TRT Haber",
+        "Malatya İl Kültür ve Turizm Müdürlüğü",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "44-battalgazi-ulu-camii",
+      "name": "Battalgazi Ulu Camii",
+      "district": "Battalgazi",
+      "kind": "cami",
+      "lat": 38.4205,
+      "lon": 38.36685,
+      "why": "Eski Malatya'daki 13. yüzyıl Selçuklu camisi, eyvan ve kubbesindeki tuğla ve çini bezemeleriyle İran'daki Büyük Selçuklu cami geleneğinin Anadolu'daki seyrek örneklerinden sayılır. 2020 ve 2023 depremlerinde hasar gördü; onarımı sürüyor.",
+      "sources": [
+        "Kültür Envanteri",
+        "Wikipedia (en)",
+        "Daily Sabah",
+        "İslam ve İhsan",
+        "goturkiye.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "44-silahtar-mustafa-pasa-kervansarayi",
+      "name": "Silahtar Mustafa Paşa Kervansarayı",
+      "district": "Battalgazi",
+      "kind": "tarihi-alan",
+      "lat": 38.42441,
+      "lon": 38.36475,
+      "why": "IV. Murat'ın silahtarı Mustafa Paşa'nın 1637'de Eski Malatya'da yaptırdığı, açık avlulu ve kapalı bölümlü kervansaray yaklaşık 68x76 metre boyutundadır; 2007-2010 arasında onarıldı.",
+      "sources": [
+        "Malatya İl Kültür ve Turizm Müdürlüğü",
+        "Gazete Vatan",
+        "goturkiye.com",
+        "Wikidata",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "44-fotograf-makinesi-muzesi",
+      "name": "Malatya Fotoğraf Makinesi Müzesi",
+      "district": "Yeşilyurt",
+      "kind": "muze",
+      "lat": 38.34832,
+      "lon": 38.29179,
+      "why": "Büyükşehir belediyesinin 2017'de Sanat Sokağı'nda açtığı müzede 1876'dan bugüne üretilmiş 2.000'i aşkın fotoğraf makinesi ve binlerce aksesuar sergilenir; Türkiye'nin bu alandaki en büyük koleksiyonu olarak tanıtılır.",
+      "sources": [
+        "Malatya İl Kültür ve Turizm Müdürlüğü",
+        "NTV",
+        "goturkiye.com",
+        "Wikidata",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "44-hekimhan-tashan",
+      "name": "Hekimhan Taşhan (Hekim Hanı)",
+      "district": "Hekimhan",
+      "kind": "tarihi-alan",
+      "lat": 38.81519,
+      "lon": 37.9342,
+      "why": "İlçeye adını veren 1218 tarihli Selçuklu hanı, aynı kitabede Arapça, Süryanice ve Ermenice yazıların bir arada bulunmasıyla bilinir.",
+      "sources": [
+        "Wikipedia (en)",
+        "Türkgün",
+        "Wikidata",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "44-kayaarasi-kanyonu",
+      "name": "Kayaarası Kanyonu",
+      "district": "Arapgir",
+      "kind": "doga",
+      "lat": 39.06919,
+      "lon": 38.48419,
+      "why": "Arapgir'de Kozluk Çayı'nın geçtiği kanyon, yürüyüş yolları ve sonbaharda renklenen bitki örtüsüyle doğa gezginlerinin uğrak yeridir. Sağanak sonrası taşkınlar yürüyüş yollarını zaman zaman kullanılamaz hâle getiriyor.",
+      "sources": [
+        "Habertürk",
+        "Yeni Birlik Gazetesi",
+        "goturkiye.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "44-orduzu-pinarbasi",
+      "name": "Orduzu Pınarbaşı (Turgut Özal Tabiat Parkı)",
+      "district": "Battalgazi",
+      "kind": "doga",
+      "lat": 38.3528,
+      "lon": 38.38501,
+      "why": "Arslantepe'ye komşu Orduzu'daki tabiat parkı, kaynak suyuyla beslenen göleti ve yeşil alanıyla şehrin dinlenme yerlerindendir; aynı mahalledeki anıt çınar Battalgazi söylencesiyle anılır.",
+      "sources": [
+        "Malatya İl Kültür ve Turizm Müdürlüğü",
+        "Wikidata",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "foods": [
+    {
+      "id": "44-malatya-kayisisi",
+      "name": "Malatya Kayısısı",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Hacıhaliloğlu, Kabaaşı, Hasanbey gibi çeşitlerden oluşan, taze ve özellikle kuru tüketilen kayısı. Kükürtlenip kurutulanı sarı, kükürtsüz güneşte kurutulan gün kurusu kahverengidir. AB'de de korumalı menşe adıdır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "goturkiye.com",
+        "Malatya İl Kültür ve Turizm Müdürlüğü"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "44-malatya-kayisi-cekirdegi",
+      "name": "Malatya Kayısı Çekirdeği",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Malatya'nın aşılı kayısı çeşitlerinden çıkan tatlı çekirdek; kabuklu ya da iç olarak paketlenip satılır. Aşısız zerdali çekirdeğinden farklı olarak acı değildir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "44-malatya-kopuk-pestili",
+      "name": "Malatya Köpük Pestili",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Beyaz üzüm şırası, buğday unu ve şekerle pişirilen karışımın uzun süre çırpılıp köpürtülmesi, sonra bez üzerine yayılıp güneşte kurutulmasıyla yapılan açık renkli pestil; yörede bastık diye de anılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "44-malatya-kagit-kebabi",
+      "name": "Malatya Kağıt Kebabı",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Bir gün dinlendirilen kuzu eti yağlı kâğıda sarılıp kuyruk yağıyla, isteğe göre patlıcan, domates ve biber üzerinde, odun ateşli taş fırında saatlerce pişirilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "goturkiye.com",
+        "İstiklal",
+        "CNN Türk"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "44-malatya-anali-kizli-kofte",
+      "name": "Malatya Analı Kızlı Köfte",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Bulgurdan yapılan iri içli köftelerle küçük içsiz köftelerin nohut ve et suyuyla birlikte pişirildiği sulu yemek; tiritli köfte adıyla da tescillidir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "goturkiye.com",
+        "Sabah",
+        "bizevdeyokuz"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "44-malatya-icli-koftesi",
+      "name": "Malatya İçli Köftesi",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Bulgur hamurunun içine kıymalı iç konularak yapılan köfte Malatya'da kızartılmaz; haşlanır ve üzerine kızgın yağ gezdirilerek sunulur.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "bizevdeyokuz",
+        "Habertürk",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "44-yesilyurt-kiraz-yapragi-sarmasi",
+      "name": "Yeşilyurt Kiraz Yaprağı Sarması",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kırma buğday hamurunun genç kiraz yapraklarına sarılıp haşlanması, sonra erik ekşili yoğurt sosunda pişirilip tereyağında kavrulmuş soğanla sunulmasıyla yapılır. Yapraklar nisan sonu ile haziran başı arasında toplanır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Sabah",
+        "Hürriyet Daily News",
+        "bizevdeyokuz"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "44-malatya-dalbasti-kirazi",
+      "name": "Malatya Dalbastı Kirazı",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "İri, kalp biçimli ve sulu bir kiraz; olgunlaştıkça kırmızıdan siyaha döner. Hasadı haziran ortasında, sapıyla birlikte yapılır. Tescil başvurusunu Yeşilyurt Belediyesi yaptı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "44-malatya-kurabiyesi",
+      "name": "Malatya Kurabiyesi",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Tereyağı, pudra şekeri ve unla yoğrulan hamurdan yapılan, üstü pişerken çatlayan kurabiye; üzerine kayısı çekirdeği konur, hamuruna kayısı çekirdeği unu da katılabilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "CNN Türk",
+        "bizevdeyokuz",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "44-akcadag-kombesi",
+      "name": "Akçadağ Kömbesi",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Buğday ve kepekli unla açılan katların arasına kavurma konarak yapılan, üstüne yumurta sarısı sürülüp çörek otu serpilerek fırınlanan katmerli ekmek.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Sabah",
+        "goturkiye.com",
+        "Pegasus şehir rehberi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "44-arapgir-kohnu-uzumu",
+      "name": "Arapgir Köhnü Üzümü",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Arapgir köylerinde yaklaşık 1.250 metre yükseltide yetişen siyah üzüm; tanelerinde genellikle iki üç çekirdek bulunur, sofralık, şaraplık ve kurutmalık olarak kullanılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "44-malatya-acili-ayran",
+      "name": "Malatya Acılı Ayran",
+      "category": "icecek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Ayranın içine ince doğranmış acı biber ve semizotu (yörede pirpirim) katılarak hazırlanan içecek; pirpirimli ya da semizotlu acılı ayran adlarıyla tescillidir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "goturkiye.com",
+        "bizevdeyokuz"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "venues": [
+    {
+      "id": "44-camlica-restoran",
+      "name": "Çamlıca Restoran Malatya Mutfağı",
+      "district": "Yeşilyurt",
+      "address": "İnönü Mahallesi, Sanat Sokağı No:1",
+      "lat": 38.34805,
+      "lon": 38.29181,
+      "foods": [
+        "44-malatya-kagit-kebabi",
+        "44-malatya-icli-koftesi",
+        "44-yesilyurt-kiraz-yapragi-sarmasi"
+      ],
+      "why": "Fotoğraf Makinesi Müzesi ile aynı sokaktaki taş fırınlı lokanta; 2026 Kültür Yolu Festivali'nin lezzet noktalarından biri oldu, kağıt kebabı ve haşlama içli köfte için öneriliyor, hafta sonu kahvaltısı da biliniyor.",
+      "sources": [
+        "Habertürk",
+        "Hürriyet Daily News",
+        "yemek.com",
+        "bizevdeyokuz",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "44-tarihi-haci-baba-lokantasi",
+      "name": "Tarihi Hacı Baba Lokantası",
+      "district": "Battalgazi",
+      "address": "Depremden önce Halfettin Mahallesi, Halfettin Sokak; güncel adres doğrulanmadı",
+      "lat": null,
+      "lon": null,
+      "foods": [
+        "44-malatya-kagit-kebabi"
+      ],
+      "why": "Kağıt kebabıyla en çok anılan et lokantalarından; 2023 depreminde dükkânları zarar gördü, 2026 Kültür Yolu Festivali'nin lezzet noktaları arasında yeniden yer aldı.",
+      "sources": [
+        "bizevdeyokuz",
+        "Pegasus şehir rehberi",
+        "Hürriyet",
+        "Hürriyet Daily News"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+// Türkçe yazım ve sıralama yardımcıları.
+const TR_LOCALE = 'tr-TR';
+
+const collator = new Intl.Collator(TR_LOCALE, { sensitivity: 'base' });
+
+// Plaka numarasını iki haneli yazar: 1 → "01".
+export function formatPlate(plate: number): string {
+  return String(plate).padStart(2, '0');
+}
+
+// Türkçe alfabe sırasıyla karşılaştırır (ç, ğ, ı, i, ö, ş, ü doğru yerinde).
+export function compareTr(a: string, b: string): number {
+  return collator.compare(a, b);
+}
+
+// Türkçe kurala göre büyük harfe çevirir: i → İ, ı → I.
+export function toUpperTr(value: string): string {
+  return value.toLocaleUpperCase(TR_LOCALE);
+}
+
+// ISO tarihi (YYYY-AA-GG) Türkçe biçimde yazar: "2026-12-12" → "12.12.2026".
+// Saat dilimi kaymasına düşmemek için Date kullanılmaz; biçim tutmazsa girdi aynen döner.
+export function formatDateTr(value: string): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match) {
+    return value;
+  }
+  const [, year, month, day] = match;
+  return `${day}.${month}.${year}`;
+}
+
+// Anı cihazın yerel saatiyle 24 saat biçiminde, noktayla yazar: "10.52", "09.05".
+export function formatClockTr(ms: number): string {
+  const date = new Date(ms);
+  const pad = (value: number) => String(value).padStart(2, '0');
+  return `${pad(date.getHours())}.${pad(date.getMinutes())}`;
+}

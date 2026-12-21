@@ -1,0 +1,338 @@
+{
+  "schemaVersion": 1,
+  "province": 12,
+  "updatedOn": "2026-12-14",
+  "places": [
+    {
+      "id": "12-yuzen-adalar",
+      "name": "Yüzen Adalar Tabiat Anıtı",
+      "district": "Solhan",
+      "kind": "doga",
+      "lat": 38.97235,
+      "lon": 40.9452,
+      "why": "Hazarşah köyüne bağlı Aksakal mezrasındaki krater gölünde, bitki kökleriyle tutunan topraktan oluşmuş üç küçük ada rüzgârla ya da itilince yer değiştirir. 2003'ten beri tabiat anıtı olarak korunur.",
+      "sources": [
+        "Wikipedia (en)",
+        "Küre Ansiklopedi",
+        "Habertürk (AA)",
+        "Sözcü",
+        "Yolcu360",
+        "GoTürkiye",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "12-zag-magaralari",
+      "name": "Zağ Mağaraları",
+      "district": "Merkez",
+      "kind": "tarihi-alan",
+      "lat": 38.86429,
+      "lon": 40.80778,
+      "why": "Murat Nehri kıyısındaki yalçın kayaya oyulmuş, bacalarla birbirine bağlanan beş katlı oda topluluğu. Erken Hristiyanlık dönemine, MS 5. yüzyıla tarihlenir; tarihi kesin değildir.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "NTV (DHA)",
+        "Sözcü",
+        "GoTürkiye",
+        "Yolcu360",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "12-buban-peribacalari",
+      "name": "Buban Peribacaları",
+      "district": "Merkez",
+      "kind": "doga",
+      "lat": 39.04389,
+      "lon": 40.47639,
+      "why": "Sancak beldesine bağlı Oğuldere (Buban) köyünde, sel ve rüzgârın aşındırdığı tüf kayalardan oluşmuş, boyları 30 cm ile 6 m arasında değişen sivri kaya sütunları.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "A News",
+        "GoTürkiye",
+        "Yolcu360",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "12-kral-kizi-kalesi",
+      "name": "Kral Kızı Kalesi",
+      "district": "Genç",
+      "kind": "kale",
+      "lat": 38.75247,
+      "lon": 40.58341,
+      "why": "Genç'in birkaç kilometre doğusunda bir tepe üzerindeki kaleden yalnızca duvar kalıntıları kalmıştır. Söylenceye göre Pers hükümdarı Dara kızı için yaptırmış; ilçenin eski adı Darahini de buradan gelir.",
+      "sources": [
+        "Bingöl İl Kültür ve Turizm Müdürlüğü",
+        "Sözcü",
+        "Timeturk",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "12-sebeteriyas-kalesi",
+      "name": "Sebeteriyas Kalesi",
+      "district": "Genç",
+      "kind": "kale",
+      "lat": 38.75167,
+      "lon": 40.52784,
+      "why": "Murat vadisine bakan tepedeki bu Urartu kalesinin, Kral Menua döneminde yolları denetlemek için yapıldığı düşünülür. Nehrin aşındırdığı alanda duvar kalıntıları ve çanak çömlek parçaları görülür.",
+      "sources": [
+        "Bingöl İl Kültür ve Turizm Müdürlüğü",
+        "Sözcü",
+        "Yolcu360",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "12-kigi-kalesi",
+      "name": "Kiğı Kalesi",
+      "district": "Kiğı",
+      "kind": "kale",
+      "lat": 39.32616,
+      "lon": 40.37553,
+      "why": "Kiğı yakınında Görgeç Tepe'nin sarp yamaçlarında yer alan, Bizans dönemine bağlanan kalenin büyük bölümü yıkılmıştır; üç kemerli bir yapı ve duvar kalıntıları ayaktadır.",
+      "sources": [
+        "Bingöl İl Kültür ve Turizm Müdürlüğü",
+        "Wikipedia (en)",
+        "Yolcu360",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "12-balaban-bey-camii",
+      "name": "Balaban Bey Camii",
+      "district": "Kiğı",
+      "kind": "cami",
+      "lat": 39.3164,
+      "lon": 40.34928,
+      "why": "Kiğı'nın eski camisi; kapı kitabesine göre 1402'de Akkoyunlu beyi Pir Ali Bey yaptırmış. Kesme taş minaresi özgün hâlini korur; 2017-2018'de onarılıp yeniden ibadete açıldı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Bingöl İl Kültür ve Turizm Müdürlüğü",
+        "Wikipedia (en)",
+        "GoTürkiye",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "12-hesarek-kayak-merkezi",
+      "name": "Hesarek Kayak Merkezi",
+      "district": "Merkez",
+      "kind": "kayak",
+      "lat": 38.91222,
+      "lon": 40.30944,
+      "why": "Şehir merkezine yaklaşık 34 km uzaklıkta, Dikme köyü yakınındaki Hesarek Dağı'nda 2015 sonunda açılan kayak merkezi; telesiyej, teleski ve başlangıç pisti ile konaklama tesisi vardır. 2025 başında faaliyeti geçici olarak durduruldu; gitmeden açık olup olmadığına bakılmalı.",
+      "sources": [
+        "Bingöl İl Kültür ve Turizm Müdürlüğü",
+        "Küre Ansiklopedi",
+        "Daily Sabah",
+        "Yolcu360",
+        "haberler.com (AA)"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "12-33-sehit-aniti",
+      "name": "33 Şehit Anıtı",
+      "district": "Merkez",
+      "kind": "diger",
+      "lat": 38.92898,
+      "lon": 40.36151,
+      "why": "Bingöl-Elazığ yolunun 13. kilometresinde, 24 Mayıs 1993'te otobüsten indirilerek öldürülen 33 askerin anıldığı alan; 33 metrelik bayrak direği ve 33 temsilî mezar taşı bulunur.",
+      "sources": [
+        "Wikipedia (en)",
+        "CNN Türk",
+        "Yolcu360",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "12-sulbus-dagi",
+      "name": "Sülbüs Dağı",
+      "district": "Yayladere",
+      "kind": "doga",
+      "lat": 39.25944,
+      "lon": 40.01946,
+      "why": "Yayladere'nin kuzeyinde yaklaşık 2.884 m'ye yükselen, karın geç eridiği volkanik dağ. Yamaçları yayla olarak kullanılır, adı zirvedeki ziyaretten gelir ve bir aşk söylencesiyle anılır.",
+      "sources": [
+        "Sözcü",
+        "Timeturk",
+        "Yolcu360",
+        "Bingöl İl Kültür ve Turizm Müdürlüğü",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "foods": [
+    {
+      "id": "12-bingol-bali",
+      "name": "Bingöl Balı",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "İl genelindeki yayla bitkilerinden toplanan, açık ile koyu kehribar arası renkte çok çiçekli bal; petek, kesme petek ve süzme olarak satılır. 2022'de menşe adıyla, ardından AB'de korumalı menşe adıyla tescillendi.",
+      "sources": [
+        "Türk Patent tescil belgesi",
+        "AB Türkiye Delegasyonu",
+        "TRT Haber",
+        "GoTürkiye"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "12-bingol-cobantasi-kavurmasi",
+      "name": "Bingöl Çobantaşı Kavurması",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Meşe yaprağıyla beslenen bir-iki yaşındaki oğlakların kemikli etinin yalnızca kaya tuzu, su ve kendi yağıyla pişirildiği kavurma. Adını üretildiği Çobantaşı köyü Soğukçeşme mevkiinden alır.",
+      "sources": [
+        "Türk Patent tescil belgesi",
+        "DergiPark (Irmak, 2019)",
+        "GoTürkiye",
+        "Pegasus şehir rehberi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "12-sivan-dut-pekmezi",
+      "name": "Sivan Dut Pekmezi",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Genç ilçesinin Servi ve çevre köylerinde yetişen beyaz dutun suyunun kazanlarda kaynatılıp tepsilerde güneşte koyulaştırılmasıyla, katkısız yapılan pekmez.",
+      "sources": [
+        "Türk Patent tescil belgesi",
+        "Karar (AA)",
+        "İstiklal"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "12-yedisu-horoz-kuru-fasulyesi",
+      "name": "Yedisu Horoz Kuru Fasulyesi",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Yedisu'nun yüksek ovasında Peri Suyu ile sulanarak yerel tohumdan yetiştirilen iri, ince ve parlak beyaz kabuklu kuru fasulye. Kısa sürede pişer ve dağılmaz.",
+      "sources": [
+        "Türk Patent tescil belgesi",
+        "NTV (AA)"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "12-guldar-domatesi",
+      "name": "Guldar Domatesi",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Merkez ilçenin Akdurmuş ve çevre köylerinde yerel tohumdan yetiştirilen iri, dilimli, kırmızı domates. Kalın kabuğu sayesinde uzun dayanır; kesildiğinde kırağı gibi parlak bir görünüm verir.",
+      "sources": [
+        "Türk Patent tescil belgesi",
+        "Mynet Finans (AA)"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "12-bingol-burma-kadayifi",
+      "name": "Bingöl Burma Kadayıfı",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Cevizli iç, tel kadayıfa sarılıp sarmal biçim verilerek tereyağı ve Sivan dut pekmezi sürülmüş tepsilerde pişirilir, sonra şerbetlenir. 2026'da mahreç işaretiyle tescillendi.",
+      "sources": [
+        "Türk Patent tescil belgesi",
+        "Gerçek Gündem (gzt.com)",
+        "DergiPark (Irmak, 2019)",
+        "Pegasus şehir rehberi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "12-sorina-pel",
+      "name": "Sörina Pel",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Pişmiş yufkaların rulo yapılıp dilimlenerek tepsiye dik dizilmesi ve üzerine sarımsaklı yoğurt ile kızgın tereyağı dökülmesiyle hazırlanan bir kış yemeği.",
+      "sources": [
+        "DergiPark (Irmak, 2019)",
+        "enuygun blog",
+        "GoTürkiye",
+        "Pegasus şehir rehberi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "12-mastuva",
+      "name": "Mastuva",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Ayran ile pirincin (eskiden darı ya da mısırın) koyulaşana dek karıştırılarak pişirildiği, ortasına bol tereyağı dökülerek sunulan lapa kıvamında yemek.",
+      "sources": [
+        "DergiPark (Irmak, 2019)",
+        "CNN Türk (AA)",
+        "enuygun blog",
+        "GoTürkiye"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "12-keledos",
+      "name": "Keledoş",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Mayasız, kalın bir ekmeğin közde ya da sacda pişirilip küçük parçalara bölünmesi ve üzerine sarımsaklı, sulandırılmış çökelek ile tereyağı dökülmesiyle yapılan yemek; ramazan sofralarında sık yer alır.",
+      "sources": [
+        "DergiPark (Irmak, 2019)",
+        "CNN Türk (AA)",
+        "Pegasus şehir rehberi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "12-lol",
+      "name": "Löl",
+      "category": "ekmek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Tereyağıyla katlanan ince hamur katlarının arasına çökelek, kavurma ve soğan konularak fırında pişirilen katmerli börek; bayram ve düğünlerde yapılır.",
+      "sources": [
+        "DergiPark (Irmak, 2019)",
+        "enuygun blog",
+        "GoTürkiye"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "12-ayran-corbasi",
+      "name": "Ayran Çorbası (Germ)",
+      "category": "corba",
+      "registered": false,
+      "registrationType": null,
+      "description": "Ayranın un ve yumurta sarısıyla kaynatılıp haşlanmış nohut ve dövme ya da pirinçle pişirildiği, bayram arifesinde yapılan çorba; yanında yabani nane (pune) ile sunulur.",
+      "sources": [
+        "DergiPark (Irmak, 2019)",
+        "GoTürkiye",
+        "Pegasus şehir rehberi"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "venues": []
+}

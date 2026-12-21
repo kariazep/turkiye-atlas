@@ -1,0 +1,256 @@
+// Defter denetleyicisi: arayüzden bağımsız durum ve kaydetme düzeni.
+// - Her değişiklik durumu hemen günceller ve kaydedilir.
+// - Yazmalar sıralıdır (aynı anda iki yazma olmaz) ve birleştirilir: yazma sürerken gelen değişiklikler
+//   bittiğinde tek bir yazmayla, en son defterle kaydedilir.
+// - Not yazımı yaklaşık 400 ms bekletilir; flush() bekleyeni hemen yazar.
+// - Kaydetme başarısız olursa bellekteki defter korunur, saveState 'error' olur; retrySave() yeniden dener.
+// - replaceJournal (yedekten geri yükleme): önce o anki defterin ayrı bir kopyası yazılır; kopya yazılamazsa
+//   defter değişmez. Sonra defter değiştirilir ve olağan kaydetme yoluyla yazılır.
+import type { RecordType } from '../route';
+import {
+  EMPTY_JOURNAL,
+  addMark,
+  removeMark,
+  setMarkDate,
+  setMarkNote,
+  todayIso,
+  type Journal,
+} from './model';
+import type { JournalStorage, Recovery } from './storage';
+
+// load-failed: dosya okunamadı ve kenara alınamadı; üzerine yazmamak için kaydetme kapalı.
+export type JournalNotice = Recovery | 'load-failed';
+
+export interface JournalState {
+  status: 'loading' | 'ready';
+  journal: Journal;
+  saveState: 'idle' | 'saving' | 'error';
+  notice: JournalNotice | null;
+}
+
+// Defter değiştirilemedi: blocked: yüklenmedi ya da kaydetme kapalı (okunamayan dosya korunuyor);
+// copy-failed: önceki kayıt kopyası yazılamadı. İkisinde de defter değişmez.
+export type ReplaceFailure = 'blocked' | 'copy-failed';
+
+export class JournalReplaceError extends Error {
+  readonly kind: ReplaceFailure;
+  constructor(kind: ReplaceFailure, options?: { cause?: unknown }) {
+    super(kind === 'blocked' ? 'Defter şu an değiştirilemez' : 'Önceki kayıt kopyası yazılamadı', options);
+    this.name = 'JournalReplaceError';
+    this.kind = kind;
+  }
+}
+
+// saved: yeni defter dosyaya yazıldı; unsaved: bellekte değişti ama yazılamadı (kaydetme hatası çubuğu görünür).
+export type ReplaceOutcome = 'saved' | 'unsaved';
+
+export interface JournalController {
+  getState(): JournalState;
+  subscribe(listener: () => void): () => void;
+  load(): Promise<void>;
+  mark(type: RecordType, id: string): void;
+  unmark(type: RecordType, id: string): void;
+  setDate(type: RecordType, id: string, date: string): void;
+  setNote(type: RecordType, id: string, note: string): void;
+  // Bekleyen değişikliği hemen yazar; süren yazmalar bitince çözülür.
+  flush(): Promise<void>;
+  retrySave(): void;
+  // Defteri bütünüyle değiştirir (yedekten geri yükleme). Başarısızlıkta JournalReplaceError fırlatır.
+  replaceJournal(next: Journal): Promise<ReplaceOutcome>;
+  // Bekleyen zamanlayıcıyı temizler (testler).
+  dispose(): void;
+}
+
+export interface JournalControllerOptions {
+  storage: JournalStorage;
+  now?: () => Date;
+  noteDebounceMs?: number;
+  // Hazır durumla başlatmak için (testler, sunucu tarafı çizim); verilirse load() bir şey yapmaz.
+  initialState?: JournalState;
+}
+
+export const NOTE_DEBOUNCE_MS = 400;
+
+export const LOADING_STATE: JournalState = Object.freeze({
+  status: 'loading',
+  journal: EMPTY_JOURNAL,
+  saveState: 'idle',
+  notice: null,
+});
+
+// Hazır durumda başlayan durum (testler ve sunucu tarafı çizim için).
+export function readyState(journal: Journal, notice: JournalNotice | null = null): JournalState {
+  return { status: 'ready', journal, saveState: 'idle', notice };
+}
+
+export function createJournalController({
+  storage,
+  now = () => new Date(),
+  noteDebounceMs = NOTE_DEBOUNCE_MS,
+  initialState,
+}: JournalControllerOptions): JournalController {
+  let state: JournalState = initialState ?? LOADING_STATE;
+  const listeners = new Set<() => void>();
+  let loadPromise: Promise<void> | undefined = initialState?.status === 'ready' ? Promise.resolve() : undefined;
+  let saveBlocked = false;
+  // Kaydedilmemiş değişiklik var mı.
+  let dirty = false;
+  let writeLoop: Promise<void> | undefined;
+  let debounceTimer: ReturnType<typeof setTimeout> | undefined;
+
+  function setState(patch: Partial<JournalState>) {
+    state = { ...state, ...patch };
+    for (const listener of [...listeners]) {
+      listener();
+    }
+  }
+
+  function clearDebounce() {
+    if (debounceTimer !== undefined) {
+      clearTimeout(debounceTimer);
+      debounceTimer = undefined;
+    }
+  }
+
+  async function runWrites(): Promise<void> {
+    let failed = false;
+    while (dirty) {
+      dirty = false;
+      const snapshot = state.journal;
+      try {
+        await storage.save(snapshot);
+      } catch {
+        // Değişiklik kaydedilemedi: bir sonraki denemede yeniden yazılsın.
+        dirty = true;
+        failed = true;
+        break;
+      }
+    }
+    writeLoop = undefined;
+    setState({ saveState: failed ? 'error' : 'idle' });
+  }
+
+  function requestSave() {
+    dirty = true;
+    if (saveBlocked) {
+      setState({ saveState: 'error' });
+      return;
+    }
+    if (writeLoop === undefined) {
+      setState({ saveState: 'saving' });
+      writeLoop = runWrites();
+    }
+  }
+
+  function change(next: Journal, debounce: boolean) {
+    if (next === state.journal) {
+      return;
+    }
+    setState({ journal: next });
+    clearDebounce();
+    if (debounce) {
+      // Bekleyen not, zamanlayıcı dolunca ya da başka bir değişiklikle ya da flush() ile yazılır.
+      debounceTimer = setTimeout(() => {
+        debounceTimer = undefined;
+        requestSave();
+      }, noteDebounceMs);
+    } else {
+      requestSave();
+    }
+  }
+
+  const ready = () => state.status === 'ready';
+
+  async function flush(): Promise<void> {
+    if (debounceTimer !== undefined) {
+      clearDebounce();
+      requestSave();
+    }
+    while (writeLoop !== undefined) {
+      await writeLoop;
+    }
+  }
+
+  return {
+    getState: () => state,
+
+    subscribe(listener) {
+      listeners.add(listener);
+      return () => {
+        listeners.delete(listener);
+      };
+    },
+
+    load() {
+      // Bir kez yüklenir (StrictMode'un çift etkisi ikinci yüklemeyi başlatmaz).
+      loadPromise ??= storage.load().then(
+        (result) => {
+          setState({ status: 'ready', journal: result.journal, notice: result.recovered ?? null });
+        },
+        () => {
+          saveBlocked = true;
+          setState({ status: 'ready', journal: EMPTY_JOURNAL, notice: 'load-failed' });
+        },
+      );
+      return loadPromise;
+    },
+
+    mark(type, id) {
+      if (ready()) {
+        change(addMark(state.journal, type, id, todayIso(now())), false);
+      }
+    },
+
+    unmark(type, id) {
+      if (ready()) {
+        change(removeMark(state.journal, type, id), false);
+      }
+    },
+
+    setDate(type, id, date) {
+      if (ready()) {
+        change(setMarkDate(state.journal, type, id, date, todayIso(now())), false);
+      }
+    },
+
+    setNote(type, id, note) {
+      if (ready()) {
+        change(setMarkNote(state.journal, type, id, note), true);
+      }
+    },
+
+    flush,
+
+    retrySave() {
+      if (ready() && state.saveState === 'error') {
+        clearDebounce();
+        requestSave();
+      }
+    },
+
+    async replaceJournal(next) {
+      if (!ready() || saveBlocked) {
+        throw new JournalReplaceError('blocked');
+      }
+      // Bekleyen not ve süren yazmalar önce biter; kopya o anki defterin tamamını taşır.
+      await flush();
+      try {
+        await storage.keepCopy(state.journal);
+      } catch (error) {
+        throw new JournalReplaceError('copy-failed', { cause: error });
+      }
+      clearDebounce();
+      setState({ journal: next });
+      requestSave();
+      while (writeLoop !== undefined) {
+        await writeLoop;
+      }
+      return state.saveState === 'error' ? 'unsaved' : 'saved';
+    },
+
+    dispose() {
+      clearDebounce();
+      listeners.clear();
+    },
+  };
+}

@@ -1,0 +1,419 @@
+{
+  "schemaVersion": 1,
+  "province": 41,
+  "updatedOn": "2026-12-21",
+  "places": [
+    {
+      "id": "41-izmit-saat-kulesi",
+      "name": "İzmit Saat Kulesi",
+      "district": "İzmit",
+      "kind": "diger",
+      "lat": 40.76284,
+      "lon": 29.91961,
+      "why": "II. Abdülhamid'in tahta çıkışının 25. yılı için 1900'lerin başında yapılan dört katlı taş saat kulesi. Son onarımında kurşun kaplı çatısı, saati ve cephesi yenilendi.",
+      "sources": [
+        "Wikipedia (en)",
+        "Küre Ansiklopedi",
+        "NTV",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "41-kasr-i-humayun",
+      "name": "Kasr-ı Hümayun Saray Müzesi (Av Köşkü)",
+      "district": "İzmit",
+      "kind": "muze",
+      "lat": 40.76309,
+      "lon": 29.92061,
+      "why": "Sultan Abdülaziz döneminde, 1860'larda Garabet Amira Balyan'ın tasarladığı av köşkü ve saray. Atatürk 16 Ocak 1923'te basın toplantısını burada yaptı. Bugün saray müzesi olarak gezilir.",
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "Küre Ansiklopedi",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "41-kocaeli-muzesi",
+      "name": "Kocaeli Müzesi (Arkeoloji)",
+      "district": "İzmit",
+      "kind": "muze",
+      "lat": 40.76253,
+      "lon": 29.91589,
+      "why": "Tarihî İzmit garının yapılarında 2007'de açılan müze; bölgede bulunan arkeolojik eserler sergilenir. Sergi düzeni yenileniyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "Wikipedia (en)",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "41-ataturk-redif-ve-etnografya-muzesi",
+      "name": "Atatürk Redif ve Etnografya Müzesi",
+      "district": "İzmit",
+      "kind": "muze",
+      "lat": 40.76401,
+      "lon": 29.92136,
+      "why": "İzmit'te yedek asker (redif) dairesi olarak kullanılan, bugünkü biçimini 1889-1890'da alan kâgir bina. 1999 depreminden sonra onarılıp 2012'de müze oldu; Atatürk'ün 1923 İzmit ziyaretine ayrılan bölümün yanında yöresel etnografya eserleri sergilenir.",
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "Küre Ansiklopedi",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "41-pertev-pasa-camii",
+      "name": "Pertev Mehmed Paşa (Yeni Cuma) Camii",
+      "district": "İzmit",
+      "kind": "cami",
+      "lat": 40.76273,
+      "lon": 29.93103,
+      "why": "Vezir Pertev Mehmed Paşa adına kurulan külliyenin camisi; Mimar Sinan'ın eseridir ve 1570'lerin sonunda tamamlandı. Halk arasında Yeni Cuma Camii diye anılır. 1999 depreminde minaresi hasar gördü.",
+      "sources": [
+        "TDV İslâm Ansiklopedisi",
+        "Wikipedia (en)",
+        "İstiklal",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "41-seka-kagit-muzesi",
+      "name": "SEKA Kâğıt Müzesi",
+      "district": "İzmit",
+      "kind": "muze",
+      "lat": 40.76268,
+      "lon": 29.90796,
+      "why": "Mehmet Ali Kağıtçı'nın kurucusu olduğu SEKA'nın, 1930'larda üretime başlayıp 2004'e dek kâğıt üreten İzmit fabrikası 2016'da müzeye dönüştürüldü. Fabrikanın makineleri yerinde durur; kâğıt yapımının geçmişi anlatılır.",
+      "sources": [
+        "Anadolu Ajansı",
+        "İHA",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "41-izmit-deprem-muzesi",
+      "name": "İzmit Deprem Anma ve Farkındalık Müzesi",
+      "district": "İzmit",
+      "kind": "muze",
+      "lat": 40.78231,
+      "lon": 29.95155,
+      "why": "17 Ağustos 1999 depreminde yitirilenleri anmak ve deprem bilincini artırmak için İzmit Belediyesi'nin yaptırdığı müze; deprem anını ve sonrasını canlandıran bölümleri var. Gitmeden bakılmalı.",
+      "sources": [
+        "DHA",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "41-coban-mustafa-pasa-kulliyesi",
+      "name": "Çoban Mustafa Paşa Külliyesi",
+      "district": "Gebze",
+      "kind": "cami",
+      "lat": 40.79982,
+      "lon": 29.43153,
+      "why": "Yavuz Sultan Selim'in damadı Çoban Mustafa Paşa'nın 1520'lerin başında Gebze'de yaptırdığı külliye. Caminin giriş cephesi ve iç duvarları, malzemesi Mısır'dan getirilen Memluk üslubu renkli taş ve mermer panolarla bezelidir. Paşanın sekizgen türbesi külliyededir.",
+      "sources": [
+        "TDV İslâm Ansiklopedisi",
+        "Küre Ansiklopedi",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "41-eskihisar-kalesi",
+      "name": "Eskihisar Kalesi",
+      "district": "Gebze",
+      "kind": "kale",
+      "lat": 40.771,
+      "lon": 29.43205,
+      "why": "Gebze'nin Eskihisar kıyısında, İzmit Körfezi'ne bakan tepedeki Bizans dönemi kalesi; geçişi ve limanı denetlemek için yapıldığı düşünülür. Gitmeden bakılmalı.",
+      "sources": [
+        "DHA",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "41-osman-hamdi-bey-evi-ve-muzesi",
+      "name": "Osman Hamdi Bey Evi ve Müzesi",
+      "district": "Gebze",
+      "kind": "muze",
+      "lat": 40.76931,
+      "lon": 29.42684,
+      "why": "Ressam ve müzeci Osman Hamdi Bey'in Eskihisar kıyısında 1884'te yapılan, yazlarını geçirip pek çok tablosunu çizdiği iki katlı evi. 1987'den beri müzedir; kişisel eşyaları ve eserlerinin kopyaları sergilenir. Restorasyon için kapatılmıştı. Gitmeden bakılmalı.",
+      "sources": [
+        "Hürriyet Daily News",
+        "İHA",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "41-ballikayalar-tabiat-parki",
+      "name": "Ballıkayalar Tabiat Parkı",
+      "district": "Gebze",
+      "kind": "doga",
+      "lat": 40.83917,
+      "lon": 29.52002,
+      "why": "Gebze'de Tavşanlı köyü yakınında, yer yer daralan derin bir vadi; yamaçlarında küçük şelaleler, gölcükler ve kaya yarıkları var. Doğa yürüyüşü için gidilen alan tabiat parkı olarak korunur.",
+      "sources": [
+        "Kültür ve Turizm Bakanlığı",
+        "goturkiye.com",
+        "Wikipedia (en)",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "41-hereke-kalesi",
+      "name": "Hereke Kalesi",
+      "district": "Körfez",
+      "kind": "kale",
+      "lat": 40.78433,
+      "lon": 29.61287,
+      "why": "Hereke'de körfeze bakan tepedeki 7. yüzyıla tarihlenen küçük Bizans kalesi; kale onarıldı. Kasaba, 1843'te kurulan saray dokuma fabrikası ve Hereke halılarıyla bilinir. Gitmeden bakılmalı.",
+      "sources": [
+        "NTV",
+        "Daily Sabah",
+        "Wikipedia (en)",
+        "Küre Ansiklopedi",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "41-kartepe-kayak-merkezi",
+      "name": "Kartepe Kayak Merkezi",
+      "district": "Kartepe",
+      "kind": "kayak",
+      "lat": 40.65338,
+      "lon": 30.09639,
+      "why": "Kartepe ilçesinde, Samanlı Dağları'nın yüksek kesimlerindeki kayak alanı. Kar yağdığında pistlerde kayak, Kuzuyayla çevresinde kızak için gidilir.",
+      "sources": [
+        "Anadolu Ajansı",
+        "İHA",
+        "goturkiye.com",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "41-kuzuyayla-tabiat-parki",
+      "name": "Kuzuyayla Tabiat Parkı",
+      "district": "Kartepe",
+      "kind": "doga",
+      "lat": 40.64779,
+      "lon": 30.12395,
+      "why": "Samanlı Dağları'nda, kayak alanının yakınındaki yayladaki tabiat parkı. Kışın karla kaplanan alanda kızak ve kar yürüyüşü, öteki mevsimlerde doğa yürüyüşü için gidilir.",
+      "sources": [
+        "İHA",
+        "Wikipedia (en)",
+        "goturkiye.com",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "41-ormanya",
+      "name": "Ormanya",
+      "district": "Kartepe",
+      "kind": "doga",
+      "lat": 40.74372,
+      "lon": 30.16941,
+      "why": "Kartepe'de, Kocaeli Büyükşehir Belediyesi'ne bağlı geniş orman alanındaki doğal yaşam parkı. Yaban hayvanlarının gözlendiği alanlar, doğa yürüyüş yolları ve kamp alanları var.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "İHA",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "41-beskayalar-tabiat-parki",
+      "name": "Beşkayalar Tabiat Parkı",
+      "district": "Gölcük",
+      "kind": "doga",
+      "lat": 40.60387,
+      "lon": 29.90597,
+      "why": "Kirazdere ile Sıcakdere'nin birleştiği yerde, adını veren yüksek kayalar ve vadilerden oluşan tabiat parkı. Karaçam, köknar, kayın ve kestane ormanı içinde yürüyüş yolları var. Gitmeden bakılmalı.",
+      "sources": [
+        "Kültür ve Turizm Bakanlığı",
+        "Wikipedia (en)",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "41-kerpe",
+      "name": "Kerpe",
+      "district": "Kandıra",
+      "kind": "doga",
+      "lat": 41.15902,
+      "lon": 30.19127,
+      "why": "Kandıra'nın Karadeniz kıyısındaki yerleşim; kıyısında Kartal Kayalıkları diye bilinen yalıyarlar var. Antik çağda Kalpe adıyla bilinen doğal liman burasıdır; limanda su altı arkeolojisi çalışmaları yapılmıştır.",
+      "sources": [
+        "CNN Türk",
+        "İstiklal",
+        "goturkiye.com",
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "41-kefken-pembe-kayaliklar",
+      "name": "Kefken ve Pembe Kayalıklar",
+      "district": "Kandıra",
+      "kind": "doga",
+      "lat": 41.18561,
+      "lon": 30.22482,
+      "why": "Kandıra'nın Karadeniz kıyısındaki Kefken'de denize uzanan pembe renkli kayalıklar; kıyının açığında Kefken Adası görülür. Gitmeden bakılmalı.",
+      "sources": [
+        "CNN Türk",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "41-karamursel-alp-anit-mezari",
+      "name": "Karamürsel Alp Anıt Mezarı",
+      "district": "Karamürsel",
+      "kind": "turbe",
+      "lat": 40.69089,
+      "lon": 29.61637,
+      "why": "Karamürsel'in merkezindeki mezarlıkta, Orhan Gazi döneminde bölgeyi alan ve Osmanlı denizciliğinin öncülerinden sayılan Karamürsel Alp'e ait kabul edilen anıt mezar. İlçe adını ondan alır.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "İstiklal",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    }
+  ],
+  "foods": [
+    {
+      "id": "41-izmit-pismaniyesi",
+      "name": "İzmit Pişmaniyesi",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Kaynatılan şekerden elde edilen kütleyle tereyağında kavrulmuş unun birlikte defalarca çekilip katlanmasıyla oluşan ince tel tel tatlı. 2002'de menşe adıyla tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Wikipedia (en)",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "41-izmit-simidi",
+      "name": "İzmit Simidi",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "İnce uzun büküp küçük halka yapılan mayalı hamurun pekmeze batırılıp susama bulandığı, taş fırında kısa sürede pişen simit. Koyu renkli, çıtır kabuğuyla bilinir. 2019'da tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "DHA"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "41-kandira-manda-yogurdu",
+      "name": "Kandıra Manda Yoğurdu",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Kandıra köylerinde yetiştirilen mandaların sütünden yapılan yoğurt. Mandacılık yörede eskiden beri yapılır; yoğurt köy pazarlarında satılır. 2023'te menşe adıyla tescillendi. Gitmeden bakılmalı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "DHA",
+        "Yeni Birlik"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "41-kandira-dartisi",
+      "name": "Kandıra Dartısı",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Çiğ inek sütünün kaymağının saatlerce karıştırılarak pişirilip yağından ayrılmasıyla elde edilen koyu, tortu kıvamında süt ürünü. Kahvaltıda ekmeğe sürülür, yemeklere de katılır. 2022'de tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Diken",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "41-gebze-bayram-coregi",
+      "name": "Gebze Bayram Çöreği",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Buğday ve çavdar unu, ekşi maya, anason, tarçın, karanfil ve damla sakızıyla yoğrulup elle şekil verilen, üstü cevizle süslenen çörek. Dinî bayramların arifesinde yapılır; parmaklı çörek de denir. 2021'de tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Timeturk",
+        "Ekonomi Gazetesi"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "41-karamursel-simit-dolmasi",
+      "name": "Karamürsel Simit Dolması",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Taş fırında açık renkli pişirilen uzun, simit biçimli pide parçalara ayrılıp yarılır; peynir, kıyma ya da ekşimekle doldurulur, süte ve yumurtaya batırılıp tereyağında kızartılır. Ramazanda sahur ve iftarda yenir. 2023'te tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Anadolu Ajansı",
+        "Küre Ansiklopedi",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "41-degirmendere-findigi",
+      "name": "Değirmendere Fındığı",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Gölcük kıyısında yetişen yassı, badem tipi fındık. Temmuz sonunda kabuğu henüz yeşilken elle toplanır ve taze tüketilir; acılık bırakmayan hafif bir tadı vardır. 2025'te tescillendi. Gitmeden bakılmalı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-21"
+    }
+  ],
+  "venues": []
+}

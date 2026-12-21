@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "province": 80,
+  "updatedOn": "2026-12-14",
+  "places": [
+    {
+      "id": "80-karatepe-aslantas-acik-hava-muzesi",
+      "name": "Karatepe-Aslantaş Açık Hava Müzesi",
+      "district": "Kadirli",
+      "kind": "muze",
+      "lat": 37.29585,
+      "lon": 36.25375,
+      "why": "MÖ 8. yüzyılda Azatiwada'nın yaptırdığı Geç Hitit sınır kalesinin kapılarında aslan ve sfenks kabartmaları ile Luvice-Fenikece uzun yazıtlar yerinde durur. Yazıtlar 2025'te UNESCO Dünya Belleği listesine girdi; alanı Halet Çambel müzeye dönüştürdü.",
+      "sources": [
+        "Kültür ve Turizm Bakanlığı (turkishmuseums.com)",
+        "İletişim Başkanlığı",
+        "goturkiye.com",
+        "Wikipedia (en)",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "80-karatepe-aslantas-milli-parki",
+      "name": "Karatepe-Aslantaş Millî Parkı",
+      "district": "Kadirli",
+      "kind": "doga",
+      "lat": 37.31639,
+      "lon": 36.23861,
+      "why": "1958'de kurulan yaklaşık 4.145 hektarlık park, Ceyhan Nehri üzerindeki Aslantaş Barajı gölünün kıyısında kızılçam ve meşe ormanlarıyla kaplıdır; piknik alanları vardır, Karatepe açık hava müzesi de parkın sınırları içindedir.",
+      "sources": [
+        "Wikipedia (en)",
+        "İletişim Başkanlığı",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "80-hierapolis-kastabala",
+      "name": "Hierapolis-Kastabala Ören Yeri",
+      "district": "Merkez",
+      "kind": "tarihi-alan",
+      "lat": 37.17743,
+      "lon": 36.18744,
+      "why": "Artemis Perasia kültüyle bilinen antik kentte kale tepesinin eteğinde sütunlu cadde, tiyatro, hamam ve kilise kalıntıları gezilir. Kazılar 2009'dan beri sürüyor; 2023'te MÖ 6. yüzyıla tarihlenen bir tapınak bulundu. Giriş ücretsizdir.",
+      "sources": [
+        "Kültür ve Turizm Bakanlığı (turkishmuseums.com)",
+        "Hürriyet Daily News",
+        "Daily Sabah",
+        "goturkiye.com",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "80-ala-cami",
+      "name": "Ala Cami",
+      "district": "Kadirli",
+      "kind": "cami",
+      "lat": 37.37306,
+      "lon": 36.1028,
+      "why": "Eski bir kilise yapısı, 15. yüzyıl sonunda Dulkadiroğulları döneminde camiye çevrildi; 1924'ten sonra boş kalan yapı onarılıp 2020'de yeniden ibadete açıldı. Depremde zarar gören minaresi ve duvarı onarıldıktan sonra Ocak 2026'da tekrar açıldı.",
+      "sources": [
+        "Milliyet",
+        "Takvim",
+        "Wikipedia (en)",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "80-zorkun-yaylasi",
+      "name": "Zorkun Yaylası",
+      "district": "Merkez",
+      "kind": "doga",
+      "lat": 36.967,
+      "lon": 36.35,
+      "why": "Şehrin yaklaşık 26 km güneydoğusunda, Amanos (Nur) Dağları'nda 1.550-1.650 m yükseklikteki yayla; çam ormanları, ahşap yayla evleri ve yazın Adana, Mersin ve Hatay'dan da gelen kalabalığıyla bilinir. Tescilli Zorkun tavası burada pişer.",
+      "sources": [
+        "Gazete Vatan",
+        "Küre Ansiklopedi",
+        "Wikipedia (en)",
+        "İstiklal",
+        "goturkiye.com",
+        "YouTube: Milliyiyici"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "foods": [
+    {
+      "id": "80-osmaniye-yer-fistigi",
+      "name": "Osmaniye Yer Fıstığı",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Derin kırışıklı, krem ile açık kahve arası kabuklu yer fıstığı; iç zarı pembeden koyu kırmızıya değişir, kavrulunca kabuğu kolay kırılır. 2003'te tescil edildi, 2024'te AB'de korumalı menşe adı oldu. İl, 2025'te yaklaşık 52 bin ton ürün bekliyordu.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "AB Türkiye Delegasyonu",
+        "Ekonomim",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "80-kadirli-turpu",
+      "name": "Kadirli Turpu",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Parlak kırmızı kabuklu, beyaz etli, yuvarlak ve ortalama 150-200 gramlık turp; hafif acımsı ve gevrektir. Kadirli, Sumbas ve Merkez'de yetişir, kasım-mart arasında hasat edilip Savrun Çayı kıyısındaki havuzlarda yıkanır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Cumhuriyet",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "80-osmaniye-zeytinyagi",
+      "name": "Osmaniye Zeytinyağı",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Gemlik ve Ayvalık çeşidi zeytinlerin hasattan sonraki 48 saat içinde sıkılmasıyla elde edilen natürel sızma yağ; meyvemsi, belirgin acı ve yakıcı tatlıdır, rengi zeytinin olgunluğuna göre yeşilden sarıya değişir. 2023'te tescil edildi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Hürriyet Bigpara",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "80-osmaniye-zorkun-tava",
+      "name": "Osmaniye Zorkun Tava",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kuşbaşı kuzu etinin kuyruk yağı, kuru soğan, domates, biber ve sarımsakla, sıvı yağ ve salça katılmadan kapalı tepside saatlerce fırında pişirildiği yemek. Tescile göre yalnızca Zorkun Yaylası'nda yapılır; ekmek ve ayranla sunulur.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "A Haber",
+        "YouTube: Milliyiyici"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "80-osmaniye-bayram-kombesi",
+      "name": "Osmaniye Bayram Kömbesi",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Un, yoğurt, süt, şeker, tereyağı ve tarçın, mahlep, sakız, karanfil gibi baharatlarla yoğrulan mayalı hamurdan yapılan, üstü susamlı, 8-10 cm çaplı yuvarlak çörek. Adını Ramazan Bayramı sofralarından alır; bez torbada aylarca saklanır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "goturkiye.com",
+        "Ensonhaber",
+        "YouTube: Milliyiyici"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "80-osmaniye-yogurtlu-kombesi",
+      "name": "Osmaniye Yoğurtlu Kömbesi",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Yörede yaş kömbe de denir. Süzme yoğurtlu, baharatlı hamur tepsiye kenarları yükseltilerek yayılır; ortasına yoğurt, un, şeker ya da pekmez ve tereyağıyla hazırlanan muhallebimsi iç dökülür, sacda ya da fırında pişirilip dilimlenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Posta",
+        "Ensonhaber",
+        "YouTube: Milliyiyici"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "80-kadirli-sucuk-ekmek",
+      "name": "Kadirli Sucuk Ekmek",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Dana kıyma, yağ, sarımsak ve baharatla yoğrulan karışım bağırsağa doldurulmadan yuvarlak biçimlenir, kömür ateşindeki sacda pişirilip spatulayla doğranır; yarım ekmeğe domates ve sumaklı soğanla konur. Haziran 2026'da tescil edildi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Hürriyet Bigpara",
+        "goturkiye.com",
+        "YouTube: Hatay Sandık İçi",
+        "YouTube: Milliyiyici"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "80-osmaniye-etli-kombe",
+      "name": "Osmaniye Etli Kömbe",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "İnce açılıp tek tek yağlanan hamur katlarının arasına soğanla kavrulmuş kuzu kıyması serilir, baklava gibi dilimlenip fırında ya da odun ateşinde pişirilir. Bayram kömbesinin etli karşılığı sayılır; misafir ve özel gün sofralarında yapılır.",
+      "sources": [
+        "goturkiye.com",
+        "Cumhuriyet",
+        "Türkgün",
+        "Ensonhaber"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "venues": []
+}

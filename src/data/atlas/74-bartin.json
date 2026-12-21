@@ -1,0 +1,345 @@
+{
+  "schemaVersion": 1,
+  "province": 74,
+  "updatedOn": "2026-12-14",
+  "places": [
+    {
+      "id": "74-amasra-kalesi",
+      "name": "Amasra Kalesi",
+      "district": "Amasra",
+      "kind": "kale",
+      "lat": 41.74973,
+      "lon": 32.38707,
+      "why": "Roma döneminde kurulup Bizans, Ceneviz ve Osmanlı dönemlerinde onarılan kale Sormagir ve Zindan adlı iki bölümden oluşur; surlarda Ceneviz armaları ve kabartmalar görülür. 2020'de UNESCO Dünya Mirası Geçici Listesi'ne alındı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Wikipedia (en)",
+        "CNN Türk",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "74-kemere-koprusu",
+      "name": "Kemere Köprüsü",
+      "district": "Amasra",
+      "kind": "kopru",
+      "lat": 41.75035,
+      "lon": 32.38462,
+      "why": "Ana kara ile Boztepe yarımadasını birbirine bağlayan tek gözlü taş köprü; Roma döneminde yapılıp Bizans döneminde onarıldığı düşünülür. Akıntının yıkma tehlikesi yarattığı köprü 2016'da Bakanlık tarafından onarıldı.",
+      "sources": [
+        "Wikipedia (en)",
+        "Küre Ansiklopedi",
+        "CNN Türk"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "74-amasra-fatih-camii",
+      "name": "Amasra Fatih Camii",
+      "district": "Amasra",
+      "kind": "cami",
+      "lat": 41.75003,
+      "lon": 32.38598,
+      "why": "Kaleiçi'nde, 9. yüzyılda Bizans kilisesi olarak yapıldığı düşünülen tek nefli yapı; doğusunda yarım yuvarlak bir apsis vardır. Fatih Sultan Mehmet'in Amasra'yı almasından sonra camiye çevrildi.",
+      "sources": [
+        "Osmanlı Mirası Araştırmaları Dergisi",
+        "Küre Ansiklopedi",
+        "CNN Türk"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "74-amasra-muzesi",
+      "name": "Amasra Müzesi",
+      "district": "Amasra",
+      "kind": "muze",
+      "lat": 41.74714,
+      "lon": 32.38309,
+      "why": "1884'te denizcilik okulu olarak yapımına başlanıp yarım kalan Osmanlı binası 1982'den beri müze. Roma, Bizans, Ceneviz ve Osmanlı dönemlerinden buluntular ile bir etnografya bölümü sergilenir; bina 2014-2015'te onarıldı.",
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "Wikipedia (en)",
+        "CNN Türk",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "74-kuskayasi-yol-aniti",
+      "name": "Kuşkayası Yol Anıtı",
+      "district": "Amasra",
+      "kind": "tarihi-alan",
+      "lat": 41.72582,
+      "lon": 32.36856,
+      "why": "İmparator Claudius döneminde (MS 41-54) Bithynia-Pontus valisi Gaius Julius Aquila'nın yolu açtırıp yaptırdığı dinlenme yeri; kayaya oyulmuş başsız bir figür, kartal ve Latince-Yunanca yazıt vardır. Bartın-Amasra yolundan merdivenle çıkılır.",
+      "sources": [
+        "Wikipedia (en)",
+        "Kültür Envanteri",
+        "Hürriyet",
+        "goturkiye.com",
+        "BAKKA Bartın kent rehberi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "74-cekiciler-carsisi",
+      "name": "Çekiciler Çarşısı",
+      "district": "Amasra",
+      "kind": "diger",
+      "lat": 41.74919,
+      "lon": 32.38672,
+      "why": "Kale girişine yakın çarşıda yörede çekicilik denen ağaç tornacılığıyla ıhlamur, şimşir ve ceviz gibi ağaçlardan kase, tabak ve süs eşyası yapılır. Zanaatın 17. yüzyıldan beri sürdüğü anlatılır; bugün usta azaldı, dükkânların çoğu hazır ürün satıyor.",
+      "sources": [
+        "Sözcü",
+        "CNN Türk",
+        "amasra.net"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "74-cakraz-plaji",
+      "name": "Çakraz Plajı",
+      "district": "Amasra",
+      "kind": "doga",
+      "lat": 41.783,
+      "lon": 32.483,
+      "why": "Amasra'nın yaklaşık 14-15 km doğusunda, yaklaşık 1 km uzunluğunda geniş kumsal. Girişi ücretsizdir, yazın cankurtaran bulunur; yakınında belediye kamp alanı ve pansiyonlar vardır. Rüzgârlı günlerde dalga ve akıntıya dikkat edilmeli.",
+      "sources": [
+        "Yeni Ankara",
+        "amasra.net",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "74-guzelcehisar-lav-sutunlari",
+      "name": "Güzelcehisar Lav Sütunları",
+      "district": "Merkez",
+      "kind": "doga",
+      "lat": 41.63079,
+      "lon": 32.17845,
+      "why": "Yaklaşık 80 milyon yıl önce lavın yavaş soğumasıyla oluşan, çoğu beşgen kesitli bazalt sütunlar Güzelcehisar kıyısında yükselir. 2017'de tabiat anıtı ilan edildi; ahşap yürüyüş yolu, iskele ve seyir terasıyla gezilir.",
+      "sources": [
+        "Tarım ve Orman Bakanlığı 10. Bölge Müdürlüğü",
+        "Küre Ansiklopedi",
+        "Haberler.com (DHA)",
+        "Wikipedia (en)"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "74-inkumu-plaji",
+      "name": "İnkumu Plajı",
+      "district": "Merkez",
+      "kind": "doga",
+      "lat": 41.66554,
+      "lon": 32.22394,
+      "why": "Ormanlık yamaçların denize indiği yaklaşık 3 km'lik kumsal; Bartın'ın tek mavi bayraklı plajıdır. Sezon haziran-ağustos arasıdır; akıntı yüzünden cankurtaran önlemleri sıkılaştırıldı.",
+      "sources": [
+        "Daily Sabah",
+        "NTV",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "74-kurucasile-tekne-tezgahlari",
+      "name": "Kurucaşile Ahşap Tekne Tezgâhları",
+      "district": "Kurucaşile",
+      "kind": "diger",
+      "lat": 41.833,
+      "lon": 32.683,
+      "why": "Osmanlı donanmasına gemi yapıldığı anlatılan Ovatekkeönü ve Kapısuyu kıyısında ahşap tekne yapımı babadan oğula sürer. Sekiz tezgâhta kestane, çam ve meşeden yılda yaklaşık 12 balıkçı teknesi ve 10 yat yapılıyor.",
+      "sources": [
+        "Hürriyet Daily News",
+        "DHA",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "74-ulukaya-selalesi",
+      "name": "Ulukaya Şelalesi",
+      "district": "Ulus",
+      "kind": "doga",
+      "lat": 41.67118,
+      "lon": 32.76332,
+      "why": "Ulus'a yaklaşık 17 km uzaklıkta, Küre Dağları Milli Parkı sınırındaki Ulukaya köyünde suyun kaya oyuğundan 20-25 metre döküldüğü şelale; halk arasında aşk acısını dindirdiğine inanılır. Kurak yazlarda suyu çok azalıyor.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "CNN Türk",
+        "Haberler.com (DHA)",
+        "Wikipedia (en)"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "foods": [
+    {
+      "id": "74-bartin-yumurtali-isput",
+      "name": "Bartın Yumurtalı Isput Yemeği",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Bartın'ın doğasında kendiliğinden yetişen ve yörede ısput denen Trachystemon orientalis bitkisinin sapları haşlanır, kavrulmuş soğan ve yumurtayla kısık ateşte pişirilip sıcak yenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "goturkiye.com",
+        "TRT Haber",
+        "CNN Türk"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "74-bartin-pirincli-mantisi",
+      "name": "Bartın Pirinçli Mantısı",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "İnce açılan hamur kareleri kıymalı, pirinçli ve maydanozlu harçla bohça gibi kapatılır; tepside kızartıldıktan sonra üzerine sıcak et ya da tavuk suyu dökülüp suyunu çekene dek pişirilir, tereyağıyla sunulur.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "goturkiye.com",
+        "TRT Haber",
+        "CNN Türk"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "74-bartin-beyaz-baklavasi",
+      "name": "Bartın Beyaz Baklavası",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Cevizli baklava odun ateşli kara fırında saatlerce, kızartılmadan pişirildiği için beyaz kalır. Eskiden evlerin taş fırınlarında bayramlarda ve özel günlerde yapılırdı; Bartın'a özgü bir tür olarak bilinir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Sabah",
+        "goturkiye.com",
+        "TRT Haber"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "74-bartin-kabak-burmasi",
+      "name": "Bartın Kabak Burması",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Rendelenip suyu alınmış bal kabağı, dövülmüş ceviz ve şekerle doldurulan yufkalar rulo yapılıp tepsiye daire biçiminde dizilir; fırından çıktıktan sonra soğuk şerbetle tatlandırılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "TRT Haber",
+        "CNN Türk"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "74-bartin-agda-tatlisi",
+      "name": "Bartın Ağda Tatlısı",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Çöven otu kökünün kaynatılıp uzun süre çırpılmasıyla elde edilen köpük koyu şeker şerbetine katılır ve tahta kürekle saatlerce karıştırılır; parlak beyaz, yapışkan, macun kıvamında bir tatlı olur.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "TRT Haber"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "74-bartin-incir-dondurmasi",
+      "name": "Bartın İncir Donduması",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kuru incir ve manda sütüyle, tereyağı ve şeker katılarak yapılan soğuk tatlı; Bartınlı kadınların yaz aylarında hazırladığı bu tatlı ramazan sofralarına da konur. İncir Dondurma Tatlısı adıyla da tescillidir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Slow Food Lezzet Arşivi",
+        "TRT Haber",
+        "CNN Türk"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "74-bartin-coven-ekmegi",
+      "name": "Bartın Çöven Ekmeği",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Ekşi mayayla kabartılan, buğday ununa biraz mısır unu ve kepek katılan hamur, yörede çöven denen yağlanmış tavalarda odun ateşli taş fırında pişirilir; ekmek adını bu tavalardan alır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "TRT Haber",
+        "CNN Türk"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "74-bartin-gozlemesi",
+      "name": "Bartın Gözlemesi",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "İnce açılıp yağlanan, rulo yapılıp dinlendirilen hamur odun ateşindeki taş sacda iki yüzü de pişirilir; üzerine fesleğenli, tuzlu ve karabiberli sıcak süt dökülüp dilimlenerek sunulur.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "goturkiye.com",
+        "TRT Haber"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "74-bartin-sapsap-koftesi",
+      "name": "Bartın Şapşap Köftesi",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Dana ve kuzu döş eti soğan ve ekmek içiyle çekilip kekik, kimyon ve biberle yoğrulur; avuçta vurularak yassılatıldığı için şapşap adını alır ve meşe kömüründe pişirilir. 2025'te tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "CNN Türk"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "74-bartin-ramazan-simidi",
+      "name": "Bartın Ramazan Simidi",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Uzun yoğrulan sert hamurdan halkalar yapılır, sulandırılıp kaynatılmış dut pekmezine batırılır ve odun ateşli taş fırında pişirilir; tane yerine tartıyla satılır. 2025'te tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "74-amasra-salatasi",
+      "name": "Amasra Salatası",
+      "category": "diger",
+      "registered": false,
+      "registrationType": null,
+      "description": "Marul ve bol yeşilliğin üzerine domates, salatalık, turp ve kırmızı lahana turşusunun renkli katlar hâlinde dizildiği, turp ve havucun çiçek gibi kesilip süs olarak konduğu salata; Amasra'da balığın yanında sunulur.",
+      "sources": [
+        "goturkiye.com",
+        "yemek.com",
+        "Posta",
+        "BAKKA Bartın kent rehberi",
+        "CNN Türk"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "venues": []
+}

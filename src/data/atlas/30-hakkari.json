@@ -1,0 +1,337 @@
+{
+  "schemaVersion": 1,
+  "province": 30,
+  "updatedOn": "2026-12-14",
+  "places": [
+    {
+      "id": "30-cilo-sat-milli-parki",
+      "name": "Cilo ve Sat Dağları Millî Parkı",
+      "district": "Yüksekova",
+      "kind": "doga",
+      "lat": 37.49861,
+      "lon": 43.95972,
+      "why": "Eylül 2020'de ilan edilen yaklaşık 27.500 hektarlık millî park, Türkiye'nin ikinci en yüksek doruğu Uludoruk'u (4.135 m), kalıcı buzulları ve çok sayıda buzul gölünü kapsar. Doruk tırmanışı yalnızca yazın, deneyimli rehberle yapılır.",
+      "sources": [
+        "Wikipedia (en)",
+        "Gazete Vatan",
+        "Sabah",
+        "goturkiye.com",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "30-sat-buzul-golleri",
+      "name": "Sat Buzul Gölleri",
+      "district": "Yüksekova",
+      "kind": "gol",
+      "lat": 37.35692,
+      "lon": 44.18735,
+      "why": "Sat Dağları'nda yaklaşık 3.500 metrede sıralanan turkuaz buzul gölleri haziranda bile buzla kaplı kalabilir. Karla çevrili yollardan yürüyüş, tırmanış ve kayak için gelen gruplar burada toplanır.",
+      "sources": [
+        "TRT Haber",
+        "Sabah",
+        "Wikipedia (en)",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "30-cennet-cehennem-vadisi",
+      "name": "Cennet-Cehennem Vadisi",
+      "district": "Yüksekova",
+      "kind": "doga",
+      "lat": 37.52209,
+      "lon": 43.9741,
+      "why": "Cilo Dağları'nın eteğindeki vadide yaz ortasında da erimeyen, yaşı on binlerce yıla dayandırılan buzullar bulunur. Ziyaretçiler rehber eşliğinde gelir; buzulların üstüne çıkılmadan uzaktan izlenmesi isteniyor.",
+      "sources": [
+        "Gazete Vatan",
+        "Wikipedia (en)",
+        "En Son Haber",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "30-cilo-sat-kaya-resimleri",
+      "name": "Cilo-Sat Kaya Resimleri",
+      "district": "Yüksekova",
+      "kind": "tarihi-alan",
+      "lat": 37.3613,
+      "lon": 44.20275,
+      "why": "Cilo ve İkiyaka dağlarının doruklarına yakın kayalara insan, geyik, dağ keçisi, yaban koyunu ve kurt gibi figürler kazınmıştır. Tarih öncesine ait oldukları kabul edilir; yaşları için uzmanlar farklı tahminler veriyor.",
+      "sources": [
+        "DHA",
+        "NTV",
+        "goturkiye.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "30-meydan-medresesi",
+      "name": "Meydan Medresesi",
+      "district": "Merkez",
+      "kind": "tarihi-alan",
+      "lat": 37.56745,
+      "lon": 43.7439,
+      "why": "Biçer Mahallesi'ndeki iki katlı, avlulu medrese kitabesine göre 1700-1701'de yapıldı. Hakkari Üniversitesi'nin onarım ve çevre düzenlemesinden sonra ziyarete açıldı; Mayıs 2026'da Türk Mutfağı Haftası etkinliğine ev sahipliği yaptı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "TRT Haber",
+        "Daily Sabah",
+        "Yeni Birlik Gazetesi",
+        "goturkiye.com",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "30-kayme-sarayi",
+      "name": "Kayme Sarayı",
+      "district": "Şemdinli",
+      "kind": "tarihi-alan",
+      "lat": 37.29112,
+      "lon": 44.5209,
+      "why": "Bağlar (Nehri) köyündeki iki katlı taş saray, giriş kitabelerine göre 1912-1914 yıllarına tarihlenir. Çatısı çökmüş yapı onarılıp 2016'da turizme açıldı; köydeki türbeler ve taş köprüyle birlikte bir inanç turizmi güzergâhı oluşturur.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Mynet (İHA)",
+        "İstiklal",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "30-seyyid-taha-turbesi",
+      "name": "Seyyid Taha ve Seyyid Abdullah Türbeleri",
+      "district": "Şemdinli",
+      "kind": "turbe",
+      "lat": 37.29,
+      "lon": 44.5211,
+      "why": "Bağlar (Nehri) köyündeki tarihî mezarlıkta yer alan türbeler Suriye, Irak ve İran'dan da ziyaretçi çeker. Valilik çevre düzenlemesi yaptı; köy halkı Ocak 2026'da türbelere giden yolu kardan temizleyerek ziyareti açık tuttu.",
+      "sources": [
+        "İstiklal",
+        "Mynet (İHA)",
+        "Aile ve Sosyal Hizmetler Bakanlığı Hakkari",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "30-nehri-tas-koprusu",
+      "name": "Nehri Taş Köprüsü",
+      "district": "Şemdinli",
+      "kind": "kopru",
+      "lat": 37.26732,
+      "lon": 44.51638,
+      "why": "Şemdinli Çayı'nın derin vadisini tek kemerle geçen, yaygın kabule göre 1898'de yapılan taş köprü. Yaklaşık 18 metre uzunluğunda ve sudan 11 metre yüksektedir; iki yakadaki yaklaşma duvarları yıkılmış, hemen yanında yeni bir köprü vardır.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "goturkiye.com",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "30-cukurca-tas-evleri",
+      "name": "Çukurca Tarihi Taş Evleri",
+      "district": "Çukurca",
+      "kind": "tarihi-alan",
+      "lat": 37.25029,
+      "lon": 43.61489,
+      "why": "Çukurca'da yaklaşık 400 yıllık yedi kale biçimli taş ev ve bir taş değirmen 2018'den beri onarılıyor; Kasım 2024'e kadar üç ev açıldı. Evlerin müze, kütüphane, dengbêj odası ve butik otel olarak kullanılması planlanıyor.",
+      "sources": [
+        "DHA",
+        "goturkiye.com",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "foods": [
+    {
+      "id": "30-hakkari-dogaba",
+      "name": "Hakkâri Doğaba",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Koyun yoğurdu yarmayla kaynatılıp içine bulgurlu küçük köfteler ve haşlanmış kaburga eti eklenir; yalnızca yörede yetişen yabani nanelerle tatlandırılır, koyun tereyağlı salçalı sosla sunulur. Mevlit, düğün ve taziye yemeğidir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "goturkiye.com",
+        "Yeni Birlik Gazetesi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "30-hakkari-kiris",
+      "name": "Hakkâri Kıris",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kemikli kuzu eti, bulgurlu küçük köfteler, pirinç, nohut, kuru üzüm ve cevizin salçalı suda birlikte piştiği, sumakla ekşitilen kalabalık sofra yemeği. Düğün, mevlit ve taziyelerde konuklara sunulur.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Uluslararası Sosyal Araştırmalar Dergisi",
+        "Yeni Birlik Gazetesi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "30-hakkari-doleme",
+      "name": "Hakkâri Doleme",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Yöre kabağı ile bulgurlu koyun eti köftelerinin bir tencerede kat kat dizilip salçalı sosla kısık ateşte pişirildiği sonbahar yemeği. Üstüne kuru reyhan, isteğe göre çekilmiş ceviz serpilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Türkiye Gazetesi",
+        "Uluslararası Sosyal Araştırmalar Dergisi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "30-hakkari-kepaye",
+      "name": "Hakkâri Kepaye",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Temizlenen kuzu işkembesi ve bağırsağı tereyağlı pirinçle doldurulup dikilir, nohutla birlikte toprak kapta saatlerce kısık ateşte pişirilir; acı biberli yağ dökülerek sıcak sunulur. Kurban Bayramı ve düğün yemeğidir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Uluslararası Sosyal Araştırmalar Dergisi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "30-hakkari-gulol",
+      "name": "Hakkari Gulol",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Yoğurdun pirinçle koyulaşana kadar pişirildiği yemek; tepsiye yayılır, ortasındaki çukura kızgın tereyağı dökülür, kenarlarına yağda kavrulmuş un (kavut) serpilir. Bal ya da pekmezle de yenir; gulul ya da gılol diye de anılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Sabah"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "30-hakkari-girara-huluga",
+      "name": "Hakkari Girara Huluga",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kavurma, pirinç, nohut ve cevizin kara kuru erik ve kuru üzümle birlikte piştiği, tatlı, ekşi ve tuzlu tatları bir araya getiren pilav benzeri yemek. Bayram, düğün ve toplu yemeklerde yapılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Türkiye Gazetesi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "30-hakkari-kadesi",
+      "name": "Hakkari Kadesi",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Elle açılan mayalı hamurun yağda kavrulmuş un ve cevizle doldurulduğu, yuvarlak ya da yarım ay biçimli çörek. Kenarları elle işlenir, üstüne yumurta ve susam ya da çörek otu sürülüp taş fırında veya tandırda pişirilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Türkiye Gazetesi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "30-hakkari-lalaped",
+      "name": "Hakkari Lalaped Tatlısı",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Yumurta, yoğurt ve sütle hazırlanan akışkan hamur kaşıkla kızgın yağa bırakılır, kızaran parçalar birkaç saniye şerbete batırılıp üstüne dövülmüş ceviz serpilir. Bekletilmeden yenir; ramazan sofralarında sık görülür.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "En Son Haber",
+        "Yeni Birlik Gazetesi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "30-gayle-zengil",
+      "name": "Gayle Zengil",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Ceviz içiyle doldurulan büyük ve sade küçük bulgur köftelerinin nohut, pirinç ve yörede sevelok denen kuru dağ elmasıyla salçalı suda piştiği yemek. Elma ona mayhoş bir tat verir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Türkiye Gazetesi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "30-yuksekova-cirek-peyniri",
+      "name": "Yüksekova Çirek Peyniri",
+      "category": "peynir",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Yüksekova'da yalnızca koyun sütünden yapılan, az tuzlu peynir: sıcak tuzlu suda haşlanan teleme ince yaprak hâlinde açılıp lorlu harçla sıvanır ve rulo yapılır. Açıldığında yufka gibi yaprak yaprak ayrılır; yörede lavaş peyniri diye de bilinir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "TRT Haber"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "30-cukurca-tahini",
+      "name": "Çukurca Tahini",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Çukurca'da yetişen susamın meşe odunu ateşinde uzun süre kavrulup su değirmenindeki taşta öğütülmesiyle yapılır. Koyu kahverengi ve akışkandır; dibine çökme ve üstte yağ ayrışması olmaz. Pekmez ya da balla karıştırılarak yenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Türkiye Gazetesi",
+        "En Son Haber"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "30-semdinli-bali",
+      "name": "Şemdinli Balı",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Şemdinli'de yerel arı alttürüyle temmuz-ağustosta hasat edilen açık renkli çiçek balı; geven, papatya ve korunga türlerinin poleni baskındır. Geç kristalleşir, belirgin nane serinliği hissedilir. Tescili Mayıs 2026'da verildi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Uluslararası Sosyal Araştırmalar Dergisi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "30-yuksekova-kebabi",
+      "name": "Yüksekova Kebabı",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Et, kuyruk yağı ve maydanozla birlikte satırla ince kıyılıp kırmızı ve karabiberle harmanlanır, şişe dizilerek pişirilir. Tescilli değildir; yöre mutfağı yazılarında Hakkari'nin bilinen kebabı olarak geçer.",
+      "sources": [
+        "Sabah",
+        "En Son Haber"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "venues": []
+}

@@ -1,0 +1,220 @@
+import { useLayoutEffect, useRef } from 'react';
+import { RecordRow } from '../components/RecordRow';
+import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
+import { countRecords, foodsForVenue, getAtlas, sortByName } from '../data/atlas/lookup';
+import type { AtlasFile } from '../data/atlas/types';
+import type { Province } from '../data/provinces';
+import { sortByDistance, type Coordinates, type Locatable, type WithDistance } from '../lib/distance';
+import { useLocation } from '../lib/location/react';
+import { useNavigation } from '../lib/navigation';
+import { provinceProgress } from '../lib/journal/derived';
+import { useJournal } from '../lib/journal/react';
+import { progressPercent } from '../lib/progress';
+import { SECTIONS, type Section } from '../lib/route';
+import { formatPlate, toUpperTr } from '../lib/turkish';
+import { strings } from '../strings';
+import { foodListMeta, placeMeta, venueListMeta, withDistanceMeta } from './recordText';
+
+interface ProvinceScreenProps {
+  province: Province;
+  section: Section;
+}
+
+// İl sayfası: başlık ve ilerleme, bölüm sekmeleri, seçili bölümün listesi.
+export function ProvinceScreen({ province, section }: ProvinceScreenProps) {
+  const atlas = getAtlas(province.plate);
+  return (
+    <Screen>
+      <ScreenHeader>
+        <LabelLine>
+          {formatPlate(province.plate)}
+          {strings.separator}
+          {toUpperTr(province.region)}
+        </LabelLine>
+        <h1 className="font-serif text-title font-semibold text-ink wrap-anywhere">{province.name}</h1>
+        {atlas ? <ProgressSummary province={province} atlas={atlas} /> : null}
+      </ScreenHeader>
+      {atlas ? <ProvinceSections province={province} atlas={atlas} section={section} /> : <PreparingState />}
+    </Screen>
+  );
+}
+
+function ProgressSummary({ province, atlas }: { province: Province; atlas: AtlasFile }) {
+  const { journal } = useJournal();
+  const progress = provinceProgress(journal, atlas);
+  const counts = countRecords(atlas);
+  const percent = progressPercent(progress, counts);
+  return (
+    <>
+      <p className="font-sans text-body text-ink-muted">
+        {strings.province.progress(
+          progress.visitedPlaces,
+          counts.places,
+          progress.tastedFoods,
+          counts.foods,
+          progress.visitedVenues,
+          counts.venues,
+        )}
+      </p>
+      <div
+        role="progressbar"
+        aria-label={strings.province.progressLabel(province.name)}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={percent}
+        className="h-1 overflow-hidden rounded-bar bg-track"
+      >
+        <div className="h-1 rounded-bar bg-accent" style={{ width: `${percent}%` }} />
+      </div>
+    </>
+  );
+}
+
+function ProvinceSections({ province, atlas, section }: { province: Province; atlas: AtlasFile; section: Section }) {
+  const { navigate } = useNavigation();
+  const sentinelRef = useRef<HTMLDivElement>(null);
+  const tabsRef = useRef<HTMLElement>(null);
+  // Sekme değişince listeyi sekmelerin hemen altından başlatmak için hedef kaydırma konumu.
+  const pendingScrollRef = useRef<number | null>(null);
+
+  useLayoutEffect(() => {
+    const target = pendingScrollRef.current;
+    pendingScrollRef.current = null;
+    if (target !== null) {
+      window.scrollTo(0, target);
+    }
+  }, [section]);
+
+  // Sekmeler yapışmış durumdaysa (sayfa onların yapıştığı noktanın altına kaydırılmışsa) o noktayı döndürür.
+  const stickyScrollTarget = (): number | null => {
+    const sentinel = sentinelRef.current;
+    const tabs = tabsRef.current;
+    if (!sentinel || !tabs) {
+      return null;
+    }
+    const stickTop = Number.parseFloat(window.getComputedStyle(tabs).top) || 0;
+    const target = sentinel.getBoundingClientRect().top + window.scrollY - stickTop;
+    return window.scrollY > target ? target : null;
+  };
+
+  const selectSection = (next: Section) => {
+    if (next === section) {
+      return;
+    }
+    pendingScrollRef.current = stickyScrollTarget();
+    // Sekme değişimi yeni geçmiş girişi eklemez: geri, her zaman listeye döner.
+    navigate({ name: 'province', plate: province.plate, section: next }, { replace: true, keepScroll: true });
+  };
+
+  return (
+    <>
+      <div ref={sentinelRef} aria-hidden="true" />
+      <nav
+        ref={tabsRef}
+        aria-label={strings.province.sectionsLabel}
+        // Büyük yazı boyutunda sekmeler sığmazsa yalnızca bu satır yana kayar; sayfa yana taşmaz (F1-09).
+        className="sticky top-[env(safe-area-inset-top)] z-10 flex gap-6 overflow-x-auto border-b border-divider bg-paper px-margin"
+      >
+        {SECTIONS.map((item) => {
+          const selected = item === section;
+          return (
+            <button
+              key={item}
+              type="button"
+              aria-pressed={selected}
+              onClick={() => selectSection(item)}
+              className={
+                selected
+                  ? 'min-h-touch shrink-0 whitespace-nowrap border-b-2 border-accent font-sans text-body font-semibold text-accent'
+                  : 'min-h-touch shrink-0 whitespace-nowrap border-b-2 border-transparent font-sans text-body font-medium text-ink-muted'
+              }
+            >
+              {strings.sections[item]}
+            </button>
+          );
+        })}
+      </nav>
+      <SectionList plate={province.plate} atlas={atlas} section={section} />
+    </>
+  );
+}
+
+function sectionSize(atlas: AtlasFile, section: Section): number {
+  switch (section) {
+    case 'gezilecek':
+      return atlas.places.length;
+    case 'lezzetler':
+      return atlas.foods.length;
+    case 'mekanlar':
+      return atlas.venues.length;
+  }
+}
+
+// Konum varsa yakından uzağa (koordinatsız kayıtlar sonda), yoksa ada göre; mesafe yalnızca konumla.
+function ordered<T extends Locatable>(items: readonly T[], origin: Coordinates | null): WithDistance<T>[] {
+  return origin ? sortByDistance(items, origin) : sortByName(items).map((item) => ({ item, distanceKm: null }));
+}
+
+// Seçili bölümün listesi. Bölüm boşsa (içerik şeması boş diziye izin verir) kısa bir boş durum metni.
+export function SectionList({ plate, atlas, section }: { plate: number; atlas: AtlasFile; section: Section }) {
+  // İl sayfası konum istemez; yalnızca bellekteki son konumu kullanır.
+  const { position } = useLocation();
+  if (sectionSize(atlas, section) === 0) {
+    return (
+      <p className="px-margin pt-5 font-sans text-body text-ink-muted">{strings.province.emptySection}</p>
+    );
+  }
+  // Lezzetlerin konumu yoktur; her zaman ada göre.
+  const byDistance = position !== null && section !== 'lezzetler';
+  return (
+    <>
+      <div className="px-margin pt-4">
+        <LabelLine>{byDistance ? strings.sortOrder.byDistance : strings.sortOrder.byName}</LabelLine>
+      </div>
+      <ul aria-label={strings.sections[section]}>
+        {section === 'gezilecek' &&
+          ordered(atlas.places, position).map(({ item: place, distanceKm }) => (
+            <RecordRow
+              key={place.id}
+              to={{ name: 'record', plate, type: 'yer', id: place.id }}
+              name={place.name}
+              meta={withDistanceMeta(distanceKm, placeMeta(place))}
+              text={place.why}
+              markable
+            />
+          ))}
+        {section === 'lezzetler' &&
+          sortByName(atlas.foods).map((food) => (
+            <RecordRow
+              key={food.id}
+              to={{ name: 'record', plate, type: 'lezzet', id: food.id }}
+              name={food.name}
+              meta={foodListMeta(food)}
+              text={food.description}
+              markable
+            />
+          ))}
+        {section === 'mekanlar' &&
+          ordered(atlas.venues, position).map(({ item: venue, distanceKm }) => (
+            <RecordRow
+              key={venue.id}
+              to={{ name: 'record', plate, type: 'mekan', id: venue.id }}
+              name={venue.name}
+              meta={withDistanceMeta(distanceKm, venueListMeta(venue, foodsForVenue(atlas, venue)))}
+              text={venue.why}
+              markable
+            />
+          ))}
+      </ul>
+    </>
+  );
+}
+
+function PreparingState() {
+  return (
+    <section className="px-margin pt-2">
+      <h2 className="font-serif text-item font-semibold text-ink">{strings.province.preparingTitle}</h2>
+      <p className="mt-2 font-sans text-body text-ink-muted">{strings.province.preparingBody}</p>
+    </section>
+  );
+}

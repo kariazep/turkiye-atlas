@@ -1,0 +1,919 @@
+{
+  "schemaVersion": 1,
+  "province": 23,
+  "updatedOn": "2026-12-12",
+  "places": [
+    {
+      "id": "23-harput-kalesi",
+      "name": "Harput Kalesi",
+      "district": "Merkez",
+      "kind": "kale",
+      "lat": 38.70343,
+      "lon": 39.25764,
+      "why": "Harput'un en eski yapısı olan kale, Elazığ ovasına hâkim bir kaya üzerinde durur ve iç kaledeki kazılar burada yüzyıllar boyu süren yerleşimi gözler önüne serer.",
+      "sources": [
+        "Elazığ İl Kültür ve Turizm Müdürlüğü",
+        "Kültür ve Turizm Bakanlığı",
+        "Fırat Kalkınma Ajansı",
+        "Wikipedia (en)",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-harput-ulu-camii",
+      "name": "Harput Ulu Camii",
+      "district": "Merkez",
+      "kind": "cami",
+      "lat": 38.70608,
+      "lon": 39.25522,
+      "why": "Anadolu'nun en eski camilerinden biri sayılan yapı, eğik minaresi ve Artuklu dönemi mimarisiyle Harput gezisinin ana duraklarındandır.",
+      "sources": [
+        "Elazığ İl Kültür ve Turizm Müdürlüğü",
+        "Kültür ve Turizm Bakanlığı",
+        "Fırat Kalkınma Ajansı",
+        "Wikipedia (en)",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-sarahatun-camii",
+      "name": "Sarahatun Camii",
+      "district": "Merkez",
+      "kind": "cami",
+      "lat": 38.70461,
+      "lon": 39.25302,
+      "why": "Akkoyunlu döneminden kalan küçük ve kare planlı bu cami, yanındaki hamam ve karşısındaki çarşıyla birlikte Harput'un tarihî dokusunu tamamlar.",
+      "sources": [
+        "Elazığ İl Kültür ve Turizm Müdürlüğü",
+        "Wikipedia (en)",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-kursunlu-camii",
+      "name": "Kurşunlu Camii",
+      "district": "Merkez",
+      "kind": "cami",
+      "lat": 38.70404,
+      "lon": 39.25144,
+      "why": "Kurşun kaplı kubbeleriyle adını alan Osmanlı camisi, avlusundaki anıt çınarı ve 12. yüzyıldan kalma minberiyle görülmeye değer.",
+      "sources": [
+        "Elazığ İl Kültür ve Turizm Müdürlüğü",
+        "Kültür ve Turizm Bakanlığı",
+        "Wikipedia (en)",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-alacali-mescit",
+      "name": "Alacalı Mescit",
+      "district": "Merkez",
+      "kind": "cami",
+      "lat": 38.70235,
+      "lon": 39.25051,
+      "why": "İki renkli taş işçiliği, mukarnaslı mermer mihrabı ve ahşap tavanıyla Artuklu döneminin küçük ama özenli bir örneğidir.",
+      "sources": [
+        "Elazığ İl Kültür ve Turizm Müdürlüğü",
+        "Kültür ve Turizm Bakanlığı",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-aga-camii",
+      "name": "Ağa Camii",
+      "district": "Merkez",
+      "kind": "cami",
+      "lat": 38.70356,
+      "lon": 39.24986,
+      "why": "Harput girişindeki bu 16. yüzyıl camisinin kubbesi yıkılmış olsa da minaresi ayaktadır; kısa bir durakta görülebilir.",
+      "sources": [
+        "Kültür ve Turizm Bakanlığı",
+        "Wikipedia (en)",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-arap-baba-turbesi",
+      "name": "Arap Baba Türbesi",
+      "district": "Merkez",
+      "kind": "turbe",
+      "lat": 38.70373,
+      "lon": 39.25248,
+      "why": "Mumyalanmış bir ceset barındıran yer altı türbesi ve ona bağlı söylencelerle Harput'un en ilgi çekici Selçuklu dönemi yapılarından biridir.",
+      "sources": [
+        "Elazığ İl Kültür ve Turizm Müdürlüğü",
+        "Fırat Kalkınma Ajansı",
+        "Wikipedia (en)",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-meryem-ana-kilisesi",
+      "name": "Meryem Ana Kilisesi",
+      "district": "Merkez",
+      "kind": "kilise",
+      "lat": 38.70323,
+      "lon": 39.25869,
+      "why": "Batı duvarı kale kayasından oluşan bu Süryani kilisesi, Anadolu'nun en eski kiliselerinden biri olarak gösterilir ve Harput Kalesi ile birlikte gezilebilir.",
+      "sources": [
+        "Elazığ İl Kültür ve Turizm Müdürlüğü",
+        "Kültür ve Turizm Bakanlığı",
+        "Fırat Kalkınma Ajansı",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-sefik-gul-kultur-evi",
+      "name": "Şefik Gül Kültür Evi",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 38.70626,
+      "lon": 39.25433,
+      "why": "Ulu Camii'nin hemen yakınındaki eski Harput evi, müze ev olarak açık olduğu için geleneksel konut mimarisini içeriden görme olanağı sunar.",
+      "sources": [
+        "Elazığ İl Kültür ve Turizm Müdürlüğü",
+        "GoTürkiye",
+        "Wikipedia (en)",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-buzluk-magarasi",
+      "name": "Buzluk Mağarası",
+      "district": "Merkez",
+      "kind": "magara",
+      "lat": 38.73611,
+      "lon": 39.28276,
+      "why": "Yazın buz tuttuğu, kışın ise içinde ılık hava dolaştığı için alışılmışın tersine işleyen bir doğa olayını yerinde görmek mümkündür.",
+      "sources": [
+        "Kültür ve Turizm Bakanlığı",
+        "Fırat Kalkınma Ajansı",
+        "GoTürkiye",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-elazig-arkeoloji-ve-etnografya-muzesi",
+      "name": "Elazığ Arkeoloji ve Etnografya Müzesi",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 38.69114,
+      "lon": 39.24437,
+      "why": "Paleolitik çağdan Osmanlı'ya uzanan bölge buluntularını, Keban kurtarma kazılarının eserlerini ve yöresel dokumaları bir arada gösteren ilin ana müzesidir.",
+      "sources": [
+        "Elazığ İl Kültür ve Turizm Müdürlüğü",
+        "Habertürk",
+        "Wikipedia (en)",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-elazig-kent-muzesi",
+      "name": "Elazığ Kent Müzesi",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 38.67437,
+      "lon": 39.22351,
+      "why": "1896 tarihli eski valilik konağında kurulan müze, şehrin Osmanlı ve Cumhuriyet dönemi yaşamını, zanaatlarını ve mutfağını tek binada anlatır.",
+      "sources": [
+        "Habertürk",
+        "TRT Haber",
+        "Wikidata",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-hazar-golu",
+      "name": "Hazar Gölü",
+      "district": "Sivrice",
+      "kind": "gol",
+      "lat": 38.48508,
+      "lon": 39.4043,
+      "why": "Dicle'nin kaynağı sayılan tektonik göl; plajları, kıyı tesisleri ve Hazarbaba Dağı manzarasıyla ilin başlıca yaz dinlenme alanıdır.",
+      "sources": [
+        "Elazığ İl Kültür ve Turizm Müdürlüğü",
+        "Elazığ Belediyesi",
+        "Fırat Kalkınma Ajansı",
+        "Wikipedia (en)",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-hazarbaba-kayak-merkezi",
+      "name": "Hazarbaba Kayak Merkezi",
+      "district": "Sivrice",
+      "kind": "kayak",
+      "lat": 38.40925,
+      "lon": 39.3328,
+      "why": "Hazar Gölü'ne bakan pistleriyle kış sporlarını göl manzarasıyla birleştiren, şehre yakın bir kayak merkezidir.",
+      "sources": [
+        "Elazığ İl Kültür ve Turizm Müdürlüğü",
+        "Fırat Kalkınma Ajansı",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-keban-baraji",
+      "name": "Keban Barajı",
+      "district": "Keban",
+      "kind": "baraj",
+      "lat": 38.80803,
+      "lon": 38.7567,
+      "why": "Fırat üzerindeki ilk büyük barajın oluşturduğu geniş göl, tekne turları, balık restoranları ve manzarasıyla ilin önemli bir gezi alanıdır.",
+      "sources": [
+        "Elazığ İl Kültür ve Turizm Müdürlüğü",
+        "Fırat Kalkınma Ajansı",
+        "Wikipedia (en)",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-yusuf-ziya-pasa-kulliyesi",
+      "name": "Yusuf Ziya Paşa Külliyesi",
+      "district": "Keban",
+      "kind": "cami",
+      "lat": 38.79396,
+      "lon": 38.73804,
+      "why": "Keban merkezindeki 18. yüzyıl sonu Osmanlı külliyesi; cami, kütüphane ve türbesiyle ilçenin en önemli tarihî yapısıdır.",
+      "sources": [
+        "Elazığ İl Kültür ve Turizm Müdürlüğü",
+        "TDV İslâm Ansiklopedisi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-palu-kalesi-ve-eski-palu",
+      "name": "Palu Kalesi ve Eski Palu",
+      "district": "Palu",
+      "kind": "kale",
+      "lat": 38.70218,
+      "lon": 39.95351,
+      "why": "Murat Nehri kıyısındaki kale kayası, Urartu yazıtı, kiliseleri, camileri ve hamamıyla çok katmanlı bir eski kent yerleşimini bir arada sunar.",
+      "sources": [
+        "Elazığ İl Kültür ve Turizm Müdürlüğü",
+        "Wikipedia (en)",
+        "GoTürkiye",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-tarihi-palu-koprusu",
+      "name": "Tarihi Palu Köprüsü",
+      "district": "Palu",
+      "kind": "kopru",
+      "lat": 38.69787,
+      "lon": 39.9605,
+      "why": "Murat Nehri üzerindeki bazalt taş köprü, depremlere dayanmış tarihî bir geçit olarak Palu gezisinde kaleyle birlikte görülür.",
+      "sources": [
+        "Elazığ İl Kültür ve Turizm Müdürlüğü",
+        "GoTürkiye",
+        "Wikipedia (en)",
+        "Küre Ansiklopedi",
+        "CNN Türk",
+        "Wikidata",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-golan-kaplicalari",
+      "name": "Golan Kaplıcaları",
+      "district": "Karakoçan",
+      "kind": "kaplica",
+      "lat": 38.99365,
+      "lon": 39.88887,
+      "why": "Peri Çayı kıyısındaki kaplıca, ilin bilinen başlıca termal tesisidir; karşı yamaçlara su içmeye gelen dağ keçileri de izlenebilir.",
+      "sources": [
+        "Elazığ İl Kültür ve Turizm Müdürlüğü",
+        "Elazığ Belediyesi",
+        "Fırat Kalkınma Ajansı",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-saklikapi-kanyonu",
+      "name": "Saklıkapı Kanyonu",
+      "district": "Baskil",
+      "kind": "doga",
+      "lat": 38.7079,
+      "lon": 38.5793,
+      "why": "Fırat'a açılan dar ve yüksek duvarlı kanyon; karstik şekilleri ve deniz canlısı fosilleriyle yürüyüş ve doğa gezisi için uygundur.",
+      "sources": [
+        "Elazığ İl Kültür ve Turizm Müdürlüğü",
+        "GoTürkiye",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-karaleylek-kanyonu",
+      "name": "Karaleylek Kanyonu",
+      "district": "Baskil",
+      "kind": "doga",
+      "lat": 38.7175,
+      "lon": 38.50089,
+      "why": "Fırat boyunca uzanan kanyon, yazın burada yuvalayan kara leylekler ve yamaçlara oyulmuş eski mağara yerleşimleriyle tekne ya da yürüyüşle keşfedilebilir.",
+      "sources": [
+        "Elazığ İl Kültür ve Turizm Müdürlüğü",
+        "GoTürkiye",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-firat-demiryolu-koprusu",
+      "name": "Fırat Demiryolu Köprüsü",
+      "district": "Baskil",
+      "kind": "kopru",
+      "lat": 38.45274,
+      "lon": 38.58399,
+      "why": "Karakaya Baraj Gölü üzerinden Elazığ'ı Malatya'ya bağlayan bu uzun demiryolu köprüsü, ölçeğiyle dikkat çeken bir mühendislik yapısıdır.",
+      "sources": [
+        "Elazığ İl Kültür ve Turizm Müdürlüğü",
+        "Hürriyet Daily News",
+        "Wikipedia (en)",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-bademli-kaya-mezarlari",
+      "name": "Bademli Kaya Mezarları",
+      "district": "Ağın",
+      "kind": "tarihi-alan",
+      "lat": 39.00717,
+      "lon": 38.66991,
+      "why": "Ağın'ın Bademli köyünde kayaya oyulmuş çok sayıda antik mezar, korunan bir arkeolojik alan olarak ilin daha az bilinen tarihî duraklarındandır.",
+      "sources": [
+        "Elazığ İl Kültür ve Turizm Müdürlüğü",
+        "GoTürkiye",
+        "Hürriyet Daily News",
+        "Habertürk",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-suluklu-gol",
+      "name": "Sülüklü Göl",
+      "district": "Ağın",
+      "kind": "gol",
+      "lat": 38.9184,
+      "lon": 38.57603,
+      "why": "Ağın'ın Balkayası köyündeki bu küçük krater gölü, sakin ortamıyla kamp ve doğa gezisi için yeni yeni keşfedilen bir yerdir.",
+      "sources": [
+        "Elazığ İl Kültür ve Turizm Müdürlüğü",
+        "Wikipedia (en)",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-kahve-fincani-muzesi",
+      "name": "Kahve Fincanı Müzesi",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 38.70383,
+      "lon": 39.25442,
+      "why": "Harput'ta 2023'te açılan bu küçük müzede binlerce kahve fincanı sergileniyor; Ulu Cami ile kale arasındaki yürüyüşte kısa bir mola için uygun.",
+      "sources": [
+        "NTV",
+        "YouTube: Alp Yollarda",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-palu-surp-lusavoric-kilisesi",
+      "name": "Surp Lusavoriç Kilisesi",
+      "district": "Palu",
+      "kind": "kilise",
+      "lat": 38.69917,
+      "lon": 39.95583,
+      "why": "Palu'da 19. yüzyıl ortasına tarihlenen, tek nefli ve dikdörtgen planlı Ermeni kilisesi; kale ve tarihî köprüyle aynı gezide görülebilir.",
+      "sources": [
+        "Sanat ve İnsan Dergisi",
+        "YouTube: Alp Yollarda",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-elazig-kultur-park",
+      "name": "Elazığ Kültür Park",
+      "district": "Merkez",
+      "kind": "diger",
+      "lat": 38.67127,
+      "lon": 39.20383,
+      "why": "2015'te açılan ve bölgenin büyük parkları arasında sayılan belediye parkı; şehir merkezinde yürüyüş ve dinlenme molası için uygun.",
+      "sources": [
+        "Wikipedia (en)",
+        "YouTube: Alp Yollarda",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-12"
+    }
+  ],
+  "foods": [
+    {
+      "id": "23-elazig-okuzgozu-uzumu",
+      "name": "Elazığ Öküzgözü Üzümü",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Elazığ ve çevre ilçelerde yetişen, iri ve etli taneli, koyu kırmızı-mor renkli bir üzüm çeşidi. Şarap yapımında, sofralık olarak ve kurutularak değerlendirilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-elazig-bogazkere-uzumu",
+      "name": "Elazığ Boğazkere Üzümü",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Elazığ'da yetişen, kabuğu taninli ve boğazda hafif yakıcı bir buruk tat bırakan üzüm. Hem sofralık hem de kuru ve sert karakterli şaraplar için kullanılır.",
+      "sources": [
+        "Türk Patent tescil belgesi",
+        "Türk Patent Coğrafi İşaretler Portalı"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-elazig-orcigi",
+      "name": "Elazığ Orciği",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Bağ bozumunda ipe dizilen taze cevizin, unla koyulaştırılmış üzüm şırasına birkaç kez batırılıp kurutulmasıyla yapılan cevizli sucuk. Tescil belgesine göre en az yüzde 30 ceviz içerir.",
+      "sources": [
+        "Türk Patent tescil belgesi",
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "CNN Türk",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-agin-leblebisi",
+      "name": "Ağın Leblebisi",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Ağın ilçesinde yetişen yerel nohuttan, Bademli köyü kumunda kavrulup meşe külü katılmış suda haşlanarak yapılan leblebi. Kızılımsı kahve renkli, tuzlu ve uzun süre bozulmayan bir çerezdir.",
+      "sources": [
+        "Türk Patent tescil belgesi",
+        "Türk Patent Coğrafi İşaretler Portalı"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-elazig-cedene-kahvesi",
+      "name": "Elazığ Çedene Kahvesi",
+      "category": "icecek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Elazığ dağlarında yabani yetişen menengiç (çedene) meyvesinin güneşte kurutulup katkısız kavrulması ve öğütülmesiyle elde edilen, yağlı ve macun kıvamında koyu bir kahve benzeri ürün. Su ya da sütle pişirilerek içilir.",
+      "sources": [
+        "Türk Patent tescil belgesi",
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-elazig-visnesi",
+      "name": "Elazığ Vişnesi",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Elazığ'da yetişen, olgunlaşınca bordo renge dönen, sulu ve ekşi tatlı yuvarlak vişne. Taze yenir; dondurma, meyve suyu ve reçel yapımında da kullanılır.",
+      "sources": [
+        "Türk Patent tescil belgesi",
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-elazig-sirin-yemegi",
+      "name": "Elazığ Sırın Yemeği",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Sacda pişirilen ince buğday unu ekmeklerinin katlanıp rulo yapılarak dilimlenmesi ve tepsiye dizilmesiyle hazırlanan bir yemek. Üzerine sarımsaklı yoğurt ve kızdırılmış tereyağı dökülüp sıcak servis edilir.",
+      "sources": [
+        "Türk Patent tescil belgesi",
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "yemek.com",
+        "tatilbudur blog"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-elazig-tas-ekmegi-tatlisi",
+      "name": "Elazığ Taş Ekmeği Tatlısı",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Mayalı, yumurtalı ve sütlü hamurdan sacda pişirilen ince ekmeklerin şerbete batırılıp aralarına çekilmiş ceviz serpilerek tepside katlanmasıyla yapılan şerbetli tatlı. Tescil belgesine göre kuyruk yağı yerine tereyağı kullanılır.",
+      "sources": [
+        "Türk Patent tescil belgesi",
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Timeturk"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-palu-tava",
+      "name": "Palu Tava",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Palu ilçesine özgü, oğlak ya da kuzu etinin biber, tereyağı veya kuyruk yağı ve tuzla tepside, üstü kapalı olarak saatlerce fırında pişirildiği et yemeği. Sıcak olarak ekmekle yenir.",
+      "sources": [
+        "Türk Patent tescil belgesi",
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Posta",
+        "TGRT Haber",
+        "YouTube: Alp Yollarda",
+        "YouTube: Milliyiyici"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-harput-koftesi",
+      "name": "Harput Köftesi",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "İnce bulgur ve yağsız kıymanın baharat ve kuru nane ile yoğrulup küçük parçalar halinde şekillendirilmesiyle yapılan köfte. Salçalı, tereyağlı bir sosta, çoğu zaman nohutla birlikte pişirilip sulu olarak servis edilir.",
+      "sources": [
+        "yemek.com",
+        "tatilbudur blog",
+        "Timeturk",
+        "Elazığ İl Kültür ve Turizm Müdürlüğü yemek kitabı",
+        "Cumhuriyet"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-icli-kofte",
+      "name": "İçli Köfte",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Bulgurlu hamurdan açılan kabuğun içi kıyma, soğan ve cevizle doldurularak hazırlanan köfte. Elazığ'da kızartılmak yerine haşlanır; sade ya da salçalı sosla servis edilir.",
+      "sources": [
+        "Elazığ İl Kültür ve Turizm Müdürlüğü yemek kitabı",
+        "yemek.com",
+        "İslam ve İhsan",
+        "CNN Türk"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-ekmek-arasi-salcali-kofte",
+      "name": "Ekmek Arası Salçalı Köfte",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Izgara köftenin, acılı salça sosuna bulanmış ekmeğin arasında sunulduğu Elazığ'a özgü sokak lezzeti. Kentte köftecilerin toplandığı bir sokakta gece gündüz satılır.",
+      "sources": [
+        "Ensonhaber",
+        "Timeturk",
+        "bizevdeyokuz",
+        "obilet blog",
+        "YouTube: Milliyiyici",
+        "YouTube: Hatay Sandık İçi"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-elazig-tatli-peynirli-ekmegi",
+      "name": "Elazığ Tatlı Peynirli Ekmeği",
+      "category": "ekmek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Tuzsuz taze peynir, tereyağı ve toz şekerle hazırlanan harcın hamur üzerine yayılıp taş fırında pişirildiği tatlımsı ekmek. Fırınlarda üzerine fıstık serpilerek de satılır.",
+      "sources": [
+        "Timeturk",
+        "obilet blog",
+        "bizevdeyokuz",
+        "DergiPark (Kardeş Çolakoğlu ve Sarıışık, 2023)",
+        "Kültür ve Turizm Bakanlığı (what to eat)"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-dolanger",
+      "name": "Dolanger",
+      "category": "tatli",
+      "registered": false,
+      "registrationType": null,
+      "description": "Şerbete batırılmış hamur katları ya da toplarının ceviz ve bazen kaymakla birlikte sunulduğu şerbetli bir Elazığ tatlısı. Bayramlarda ve özel günlerde yapılır.",
+      "sources": [
+        "yemek.com",
+        "tatilbudur blog",
+        "Elazığ İl Kültür ve Turizm Müdürlüğü yemek kitabı",
+        "Fırat Kalkınma Ajansı gezi rehberi"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-elazig-visne-dondurmasi",
+      "name": "Elazığ Vişne Dondurması",
+      "category": "tatli",
+      "registered": false,
+      "registrationType": null,
+      "description": "Şeker, su ve yöre vişnesinin suyuyla, katkı maddesi kullanılmadan yapılan koyu renkli vişneli dondurma (sorbe). Yaz aylarında kentin simge lezzetlerinden biridir.",
+      "sources": [
+        "Yeni Birlik Gazetesi",
+        "Nefes",
+        "İstiklal",
+        "Hürriyet Seyahat",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-patila",
+      "name": "Patila",
+      "category": "ekmek",
+      "registered": false,
+      "registrationType": null,
+      "description": "İnce açılmış hamurun içine peynir, maydanoz ya da kavrulmuş soğan konulup tereyağıyla pişirildiği gözleme benzeri bir hamur işi. Genellikle kahvaltıda çayla yenir.",
+      "sources": [
+        "tatilbudur blog",
+        "yemek.com",
+        "Elazığ İl Kültür ve Turizm Müdürlüğü yemek kitabı",
+        "Fırat Kalkınma Ajansı gezi rehberi",
+        "YouTube: Milliyiyici"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-elazig-tahannebi-uzumu",
+      "name": "Elazığ Tahannebi Üzümü",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Elazığ'da yetişen erkenci bir sofralık üzüm. Taze yenir; pestil ve orcik yapımında da kullanılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-elazig-geven-bali",
+      "name": "Elazığ Geven Balı",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Geven çiçeklerinden elde edilen, süzme ya da petek olarak satılan çiçek balı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-keban-biberi",
+      "name": "Keban Biberi",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Keban ilçesinde yetişen taze dolmalık biber. Mevsiminde pazarlarda bulunur.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı"
+      ],
+      "verifiedOn": "2026-12-12"
+    }
+  ],
+  "venues": [
+    {
+      "id": "23-balakgazi-tesisleri",
+      "name": "Balakgazi Tesisleri",
+      "district": "Merkez",
+      "address": "Harput Mahallesi, Ahmet Kabaklı Bulvarı No:1",
+      "lat": 38.70152,
+      "lon": 39.25032,
+      "foods": [
+        "23-harput-koftesi",
+        "23-icli-kofte"
+      ],
+      "why": "Harput'ta şehir manzaralı bu tesis, yöresel menüsündeki Harput köftesi ve haşlanmış içli köftesiyle birçok rehberde öne çıkıyor.",
+      "sources": [
+        "bizevdeyokuz",
+        "Hürriyet Seyahat",
+        "obilet blog",
+        "biletall blog",
+        "Müthiş Yerler",
+        "Gidelimmi",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-amca-nin-yeri",
+      "name": "Amca'nın Yeri",
+      "district": "Merkez",
+      "address": "İzzet Paşa Mahallesi, Horasan Sokak No:1 (Köfteciler Sokağı)",
+      "lat": 38.67499,
+      "lon": 39.22396,
+      "foods": [
+        "23-ekmek-arasi-salcali-kofte"
+      ],
+      "why": "Köfteciler Sokağı'ndaki bu dükkân, acılı salçalı sosa bulanmış ekmek arası köftesiyle en çok anılan adres.",
+      "sources": [
+        "bizevdeyokuz",
+        "Timeturk",
+        "obilet blog",
+        "Harbi Yiyorum",
+        "Gezi Ötesi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-13"
+    },
+    {
+      "id": "23-karadaban-firin",
+      "name": "Karadaban Fırın",
+      "district": "Merkez",
+      "address": "Sürsürü Mahallesi, Elazığ Caddesi No:4",
+      "lat": 38.67026,
+      "lon": 39.20668,
+      "foods": [
+        "23-elazig-tatli-peynirli-ekmegi"
+      ],
+      "why": "Tarihi bir fırın olarak tanıtılan Karadaban, şekerli tatlı peynirli ekmeği için birden çok rehberde öneriliyor.",
+      "sources": [
+        "bizevdeyokuz",
+        "Timeturk",
+        "obilet blog",
+        "Gidelimmi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-13"
+    },
+    {
+      "id": "23-elazig-mutfagi",
+      "name": "Elazığ Mutfağı",
+      "district": "Merkez",
+      "address": "Kültür Mahallesi, Şehit İdris Doğan Caddesi No:2",
+      "lat": 38.66983,
+      "lon": 39.21761,
+      "foods": [
+        "23-harput-koftesi"
+      ],
+      "why": "Geniş yöresel menüsüyle bilinen restoran, özellikle Harput köftesi için öneriliyor.",
+      "sources": [
+        "obilet blog",
+        "biletall blog",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-13"
+    },
+    {
+      "id": "23-kocoglu-restoran",
+      "name": "Koçoğlu Restoran",
+      "district": "Merkez",
+      "address": "Malatya Yolu, Çocuk Islahevi karşısı No:3",
+      "lat": 38.66819,
+      "lon": 39.18189,
+      "foods": [
+        "23-icli-kofte"
+      ],
+      "why": "Et ağırlıklı bu restoran, üç ayrı rehberde içli köftesiyle anılıyor.",
+      "sources": [
+        "Pegasus şehir rehberi",
+        "obilet blog",
+        "Gezi Ötesi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-13"
+    },
+    {
+      "id": "23-tatlici-selo-usta",
+      "name": "Tatlıcı Selo Usta",
+      "district": "Merkez",
+      "address": "Hürriyet Caddesi No:43",
+      "lat": 38.67499,
+      "lon": 39.22246,
+      "foods": [
+        "23-dolanger"
+      ],
+      "why": "Çarşıdaki bu tatlıcı, kaymaklı ve sade dolangeri için öneriliyor.",
+      "sources": [
+        "Pegasus şehir rehberi",
+        "obilet blog",
+        "Yerel bilgi (adres)",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-13"
+    },
+    {
+      "id": "23-ensar-lokantasi",
+      "name": "Ensar Lokantası",
+      "district": "Merkez",
+      "address": "Harput Mahallesi, Nadir Baba Sokak No:1 (Tarihi Cimşit Hamamı binası)",
+      "lat": 38.70445,
+      "lon": 39.25274,
+      "foods": [
+        "23-dolanger"
+      ],
+      "why": "Harput'ta tarihi bir hamam binasındaki bu et lokantası, yemek sonrası ikram edilen dolangeriyle de anılıyor.",
+      "sources": [
+        "bizevdeyokuz",
+        "Gezi Ötesi",
+        "obilet blog",
+        "Yolcu360",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-zertaslar-et-lokantasi",
+      "name": "Zertaşlar Et Lokantası",
+      "district": "Merkez",
+      "address": "Harput Mahallesi, Harput Yolu No:4",
+      "lat": 38.69895,
+      "lon": 39.25454,
+      "foods": [
+        "23-patila"
+      ],
+      "why": "Harput yolundaki bu et lokantası, patila içeren Elazığ usulü kahvaltısıyla öneriliyor.",
+      "sources": [
+        "bizevdeyokuz",
+        "obilet blog",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "id": "23-divan",
+      "name": "Divan",
+      "district": "Merkez",
+      "address": "Cumhuriyet Mahallesi, Malatya Caddesi No:62/A",
+      "lat": 38.66983,
+      "lon": 39.1859,
+      "foods": [
+        "23-elazig-visne-dondurmasi"
+      ],
+      "why": "Yöre vişnesiyle yapılan vişneli dondurma ya da sorbe için kentte önerilen adres.",
+      "sources": [
+        "bizevdeyokuz",
+        "Timeturk",
+        "Yerel bilgi (adres)",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-13"
+    },
+    {
+      "id": "23-elazig-kapali-carsi",
+      "name": "Elazığ Kapalı Çarşı",
+      "district": "Merkez",
+      "address": "PTT Meydanı arkası",
+      "lat": 38.6739,
+      "lon": 39.22268,
+      "foods": [
+        "23-elazig-orcigi",
+        "23-agin-leblebisi",
+        "23-elazig-cedene-kahvesi"
+      ],
+      "why": "Kentin tarihi kapalı çarşısı; orcik, Ağın leblebisi ve çedene kahvesi gibi yöresel ürünleri almak için rehberlerin gösterdiği yer.",
+      "sources": [
+        "Anadolu Jet dergisi",
+        "Pegasus şehir rehberi (ne alınır)",
+        "Turkey Outdoor",
+        "Yolcu360",
+        "Vatan (Engin Akın)",
+        "YouTube: Alp Yollarda",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-13"
+    }
+  ]
+}

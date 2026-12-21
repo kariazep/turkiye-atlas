@@ -1,0 +1,313 @@
+{
+  "schemaVersion": 1,
+  "province": 11,
+  "updatedOn": "2026-12-21",
+  "places": [
+    {
+      "id": "11-seyh-edebali-turbesi",
+      "name": "Şeyh Edebali Türbesi ve Zaviyesi",
+      "district": "Merkez",
+      "kind": "turbe",
+      "lat": 40.1437098,
+      "lon": 29.9883393,
+      "why": "Eski Bilecik'in kayalık tepesinde, Osman Gazi'nin kayınpederi olarak bilinen Şeyh Edebali'nin türbesi ve zaviyesi; avlunun bir ucunda ayrı bir yapı olarak Mal Hatun Türbesi durur. Yerleşkede Osmanlı padişahlarını sırayla anlatan bir tarih şeridi var.",
+      "sources": [
+        "TDV İslâm Ansiklopedisi",
+        "Anadolu Ajansı",
+        "YouTube: Alp Yollarda",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "11-orhan-gazi-camii",
+      "name": "Orhan Gazi Camii",
+      "district": "Merkez",
+      "kind": "cami",
+      "lat": 40.1431436,
+      "lon": 29.987659,
+      "why": "Şeyh Edebali Türbesi'nin yakınında, Orhan Gazi döneminde yapılan tek kubbeli taş cami. Asıl minaresi camiden yaklaşık 30 metre kuzeyde bir kayanın üstünde durur; ön cephedeki iki minare 19. yüzyıl sonunda eklendi. Bugün ibadete açık.",
+      "sources": [
+        "TDV İslâm Ansiklopedisi",
+        "İhlas Haber Ajansı",
+        "YouTube: Alp Yollarda",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "11-bilecik-muzesi",
+      "name": "Bilecik Müzesi",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 40.143611111,
+      "lon": 29.981944444,
+      "why": "1794'te jandarma binası olarak yapılan, Kurtuluş Savaşı'nda yanıp yeniden kurulan ve 1995'e dek adliye ve cezaevi olan iki katlı binada, 2007'de açılan müze. Üst katta Yörük yaşamını anlatan etnografya, alt katta ve bahçede Neolitikten Osmanlı'ya arkeolojik eserler var.",
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "Milliyet",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "11-vezirhan-koprulu-mehmed-pasa-camii-ve-kervansarayi",
+      "name": "Köprülü Mehmed Paşa Camii ve Kervansarayı (Vezirhan)",
+      "district": "Merkez",
+      "kind": "tarihi-alan",
+      "lat": 40.2428601,
+      "lon": 30.0232642,
+      "why": "Vezirhan beldesinde, Sadrazam Köprülü Mehmed Paşa'nın 1660'larda yaptırdığı külliyeden cami ile kervansaray ayakta; ikisi de onarılarak bugüne ulaştı.",
+      "sources": [
+        "TDV İslâm Ansiklopedisi",
+        "Anadolu Ajansı",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "11-ertugrul-gazi-turbesi",
+      "name": "Ertuğrul Gazi Türbesi",
+      "district": "Söğüt",
+      "kind": "turbe",
+      "lat": 40.0254807,
+      "lon": 30.1792957,
+      "why": "Osman Gazi'nin babası Ertuğrul Gazi'ye ait kabul edilen türbe; bugünkü görünümünü II. Abdülhamid döneminde aldı. Bahçesinde Halime Hatun ile Dündar Bey'e ait kabul edilen kabirler var. Her eylül burada Ertuğrul Gazi'yi Anma ve Yörük Şenlikleri yapılır.",
+      "sources": [
+        "TDV İslâm Ansiklopedisi",
+        "Anadolu Ajansı",
+        "goturkiye.com",
+        "YouTube: Alp Yollarda",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "11-sogut-ertugrul-gazi-muzesi",
+      "name": "Söğüt Ertuğrul Gazi Müzesi",
+      "district": "Söğüt",
+      "kind": "muze",
+      "lat": 40.0151426,
+      "lon": 30.1816553,
+      "why": "Söğüt merkezinde, 20. yüzyıl başından kalma üç katlı binada 2001'den beri hizmet veren müze. Yörük giysileri, halı ve kilimler, silahlar ve gündelik eşyalarla Roma, Bizans ve Osmanlı dönemlerinden arkeolojik buluntular ve sikkeler sergilenir.",
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "Wikipedia (en)",
+        "Anadolu Ajansı",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "11-osmaneli-aya-yorgi-kilisesi",
+      "name": "Osmaneli Aya Yorgi Kilisesi",
+      "district": "Osmaneli",
+      "kind": "kilise",
+      "lat": 40.355278,
+      "lon": 30.0125,
+      "why": "Osmaneli'nin tarihî konaklarla dolu eski mahallesinde, 19. yüzyılın sonunda yapılan Rum Ortodoks kilisesi. Restore edilen yapı, çevresindeki konaklarla birlikte ilçenin eski dokusunun parçasıdır. Gitmeden bakılmalı.",
+      "sources": [
+        "Anadolu Ajansı",
+        "Yeni Birlik",
+        "goturkiye.com",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "11-osmaneli-rustem-pasa-camii",
+      "name": "Rüstem Paşa Camii",
+      "district": "Osmaneli",
+      "kind": "cami",
+      "lat": 40.358862,
+      "lon": 30.012021,
+      "why": "Kanuni'nin sadrazamı Rüstem Paşa'nın 16. yüzyılda yaptırdığı, ilçenin Ulu Cami diye de bilinen camisi. Yerel Lefke taşından duvarlı, kare planlı yapı kubbe yerine ahşap tavanla örtülü; kıble duvarında Kâbe tasvirli bir çini pano var. Gitmeden bakılmalı.",
+      "sources": [
+        "Anadolu Ajansı",
+        "Yeni Birlik",
+        "TDV İslâm Ansiklopedisi",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "11-bozuyuk-kasim-pasa-camii-ve-kulliyesi",
+      "name": "Kasım Paşa Camii ve Külliyesi",
+      "district": "Bozüyük",
+      "kind": "cami",
+      "lat": 39.9059934,
+      "lon": 30.0371728,
+      "why": "Bozüyük merkezinde, Kasım Paşa'nın 16. yüzyılın ilk yarısında yaptırdığı külliyenin camisi. Kare planlı, tek kubbeli cami, külliyenin özgün biçimini koruyarak bugüne ulaşan yapısıdır.",
+      "sources": [
+        "TDV İslâm Ansiklopedisi",
+        "Art-e Dergisi",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "11-metristepe-zafer-aniti",
+      "name": "Metristepe Zafer Anıtı",
+      "district": "Bozüyük",
+      "kind": "diger",
+      "lat": 39.9325931,
+      "lon": 30.1690419,
+      "why": "İkinci İnönü Savaşı'nın kazanıldığı 1921'de İsmet Paşa'nın zafer telgrafını çektiği tepedeki şehitlik ve zafer anıtı. İnönü savaşlarında ölen askerlerin anısına yapıldı; her yıl savaşın yıl dönümünde burada anma yapılır.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Milliyet",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "11-golpazari-mihal-bey-hani",
+      "name": "Mihal Bey Hanı (Taşhan)",
+      "district": "Gölpazarı",
+      "kind": "tarihi-alan",
+      "lat": 40.2838244,
+      "lon": 30.3167426,
+      "why": "Gölpazarı merkezinde, Mihal Bey'in yaptırdığı, kapısındaki kitabeye göre 1415-1418'de inşa edilen menzil hanı. Taş ve tuğla sıralı duvarlı, beşik tonozlu dört bölümden oluşur. Mihal Bey'in yaptırdığı cami ve hamam da yakınında. Gitmeden bakılmalı.",
+      "sources": [
+        "Anadolu Ajansı",
+        "Küre Ansiklopedi",
+        "TDV İslâm Ansiklopedisi",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "11-harmankaya-kanyonu-tabiat-parki",
+      "name": "Harmankaya Kanyonu Tabiat Parkı",
+      "district": "İnhisar",
+      "kind": "doga",
+      "lat": 40.14861111,
+      "lon": 30.44083333,
+      "why": "İnhisar'ın Harmanköy'ü ile Yenipazar'ın Karahasanlar köyü arasında, 2012'de tabiat parkı ilan edilen kanyon. Yüksek kayalıklar arasında 20 metreyi aşan şelaleler ve meşe, ardıç gibi bitkiler bulunur; doğa sporlarına uygundur.",
+      "sources": [
+        "Tarım ve Orman Bakanlığı",
+        "Wikipedia (en)",
+        "TRT Haber",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "11-kucukelmali-tabiat-parki",
+      "name": "Küçükelmalı Tabiat Parkı",
+      "district": "Pazaryeri",
+      "kind": "doga",
+      "lat": 40.013078,
+      "lon": 29.7869767,
+      "why": "Pazaryeri'nde, Küçükelmalı Göleti çevresindeki tabiat parkı. Göl manzaralı alanda yürüyüş yolları, piknik ve karavan alanları ile çocuk oyun alanları var.",
+      "sources": [
+        "İhlas Haber Ajansı",
+        "Yeni Birlik",
+        "goturkiye.com",
+        "YouTube: Alp Yollarda",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    }
+  ],
+  "foods": [
+    {
+      "id": "11-bilecik-pazaryeri-helvasi",
+      "name": "Bilecik Pazaryeri Helvası",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Pazaryeri'nde 1936'dan beri yapılan tahin helvası: taş değirmende ezilmiş susamdan tahin, bakır kazanda düşük ısıda ağda kıvamına getirilen şekerli suya katılır, tavada saatlerce soğutulur. İrmik, un ve katkı maddesi girmez.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "İhlas Haber Ajansı",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "11-pazaryeri-bozasi",
+      "name": "Pazaryeri Bozası",
+      "category": "icecek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Pazaryeri'nde tahılın kazanlarda kaynatılıp mayalandırılmasıyla yapılan alkolsüz boza; soğuk aylarda tarçın ve Pazaryeri helvasıyla içilir. 2026'da tescillendi. Gitmeden bakılmalı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "İhlas Haber Ajansı",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "11-bozuyuk-mercimekli-mantisi",
+      "name": "Bozüyük Mercimekli Mantısı",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Bozüyük ile Söğüt arasındaki köylerde doğan, Bilecik'te yetişen yeşil mercimekle doldurulup kayık biçiminde kapatılan mantı. Önce fırında kızartılır, sonra üstüne tuzlu sıcak su ya da et suyu dökülerek yumuşatılır; yoğurt ve tereyağıyla yenir. Gitmeden bakılmalı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "11-osmaneli-ayva-lokumu",
+      "name": "Osmaneli Ayva Lokumu",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Osmaneli'de yetişen taze ayvanın püresiyle yapılan lokum; püre şeker ve nişastayla saatlerce pişirilir, soğutulup küp kesilir ve hindistancevizine bulanır. Mat koyu kahverengi, hafif taneli ve yoğun ayva tadındadır; katkı ve boya girmez.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "İhlas Haber Ajansı"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "11-cukuroren-biberi",
+      "name": "Çukurören Biberi",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Merkez ilçeye bağlı Çukurören köyünde, her yıl bir önceki hasattan ayrılan ata tohumuyla yetiştirilen kırmızı biber. Eylül-ekimde toplanan biberler ipe dizilip balkon ve duvarlarda gölgede kurutulur; bütün ya da taş değirmende pul biber olarak satılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "İhlas Haber Ajansı",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "11-bilecik-bildircin-kebabi",
+      "name": "Bilecik Bıldırcın Kebabı",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Haşlanıp biber ve domates salçalı, kekikli sosa bulanan bütün bıldırcınların patlıcan, patates, biber ve soğanla güveçte ya da fırın kabında pişirildiği yemek. 2025'te tescillendi; ilin bilinen yemekleri arasında anılır. Gitmeden bakılmalı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Yeni Birlik",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-21"
+    }
+  ],
+  "venues": []
+}

@@ -1,0 +1,354 @@
+{
+  "schemaVersion": 1,
+  "province": 29,
+  "updatedOn": "2026-12-14",
+  "places": [
+    {
+      "id": "29-karaca-magarasi",
+      "name": "Karaca Mağarası",
+      "district": "Torul",
+      "kind": "magara",
+      "lat": 40.54429,
+      "lon": 39.40289,
+      "why": "Cebeli köyündeki mağara 1990'larda turizme açıldı; yaklaşık 105 metrelik yatay salonlarında sarkıt, dikit ve beyazdan koyu maviye travertenler görülür. Kasımdan nisana kapalıdır; Nisan 2026'da yoldaki kaya düşmesi çalışması için geçici kapatıldı. Açık mı, gitmeden bakılmalı.",
+      "sources": [
+        "Kültür ve Turizm Bakanlığı",
+        "memurlar.net",
+        "TRT Haber",
+        "NTV",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "29-tomara-selalesi",
+      "name": "Tomara Şelalesi",
+      "district": "Şiran",
+      "kind": "doga",
+      "lat": 40.0785,
+      "lon": 39.04421,
+      "why": "Seydibaba köyünde toprağın altından kırka yakın gözeden çıkan sular birleşip yaklaşık 15 metreden dökülür; yörede bu yüzden kırk gözeler denir. Tabiat parkı içinde cam seyir terası, yürüyüş yolu ve piknik alanları vardır.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "NTV",
+        "Wikidata",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "29-santa-harabeleri",
+      "name": "Santa Harabeleri",
+      "district": "Merkez",
+      "kind": "tarihi-alan",
+      "lat": 40.67306,
+      "lon": 39.79889,
+      "why": "Dumanlı köyü sınırlarındaki terk edilmiş yerleşim, her birinde kilise bulunan yedi mahalleden oluşur; taş evler, kiliseler ve çeşmeler yüksek ve sisli bir yaylaya dağılmıştır. 1999'da sit alanı, 2020'de kesin korunacak hassas alan ilan edildi.",
+      "sources": [
+        "NTV",
+        "CNN Türk",
+        "goturkiye.com",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "29-limni-golu",
+      "name": "Limni Gölü Tabiat Parkı",
+      "district": "Torul",
+      "kind": "gol",
+      "lat": 40.61093,
+      "lon": 39.41318,
+      "why": "Zigana Dağı'nın eteğinde, Zigana köyü sınırlarında 2.000 metreyi aşan yükseklikteki göl, çam ormanıyla çevrili 81 hektarlık bir tabiat parkının ortasındadır. Bungalov, lokanta ve gözlem kulesi vardır; kışın gölün yüzü donar.",
+      "sources": [
+        "NTV",
+        "TRT Haber",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "29-artabel-golleri",
+      "name": "Artabel Gölleri Tabiat Parkı",
+      "district": "Torul",
+      "kind": "doga",
+      "lat": 40.40107,
+      "lon": 39.07321,
+      "why": "Gülaçar köyünden sonra yol bitince yaklaşık 3 km yürünerek ulaşılan parkta 2.700 ile 3.000 metre arasında yirmiden fazla buzul gölü vardır; en yüksek nokta 3.331 metrelik Abdalmusa Tepesi'dir. Ziyaret için en uygun dönem yazdır.",
+      "sources": [
+        "TRT Haber",
+        "A Haber",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "29-cakirkaya-manastiri",
+      "name": "Çakırkaya Manastırı",
+      "district": "Şiran",
+      "kind": "kilise",
+      "lat": 40.11632,
+      "lon": 39.08265,
+      "why": "Tomara Şelalesi yolundaki Çakırkaya köyünde yaklaşık 65 metrelik bir kaya kütlesine oyulmuş manastır 13-15. yüzyıllara tarihlenir ve yörede Gümüşhane'nin Sümela'sı diye anılır. Kubbeli kilise ve bir şapel ayaktadır; yapı hasarlı ve bakımsızdır. Gitmeden bakılmalı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Aydınlık",
+        "Wikidata",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "29-satala-antik-kenti",
+      "name": "Satala Antik Kenti",
+      "district": "Kelkit",
+      "kind": "tarihi-alan",
+      "lat": 40.02865,
+      "lon": 39.59928,
+      "why": "Sadak köyündeki antik kent, uzun süre Roma'nın XV. Apollinaris Lejyonu'nun ana üssü oldu. Lejyon kalesinin sur izleri ve su kemerinin ayakta kalan kemerleri görülür; kazılar 2018'den beri sürüyor, 2025'te bir lejyoner zırhı bulundu.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "NTV",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "29-imera-manastiri",
+      "name": "İmera Manastırı",
+      "district": "Merkez",
+      "kind": "kilise",
+      "lat": 40.53535,
+      "lon": 39.58683,
+      "why": "Merkeze 38 km uzaklıktaki Olucak (eski adıyla İmera) köyünde 1350'de yapıldığı kabul edilen üç nefli, kubbeli taş kilise Aziz Yahya'ya adanmıştır. 2022'de başlayan kısmi onarımdan sonra ziyaret edilebiliyor.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "CNN Türk",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "29-krom-vadisi",
+      "name": "Krom Vadisi",
+      "district": "Merkez",
+      "kind": "tarihi-alan",
+      "lat": 40.56448,
+      "lon": 39.5953,
+      "why": "Merkeze yaklaşık 40 km uzaklıkta, Yağlıdere köyü sınırlarında Kolat Dağları'nın yamacındaki eski maden yerleşimi. Vadide birbirini gören 40'ı aşkın kilise, manastır ve şapelin yanında kale, köprü ve değirmen kalıntıları vardır; 2009'da sit alanı oldu.",
+      "sources": [
+        "Milliyet",
+        "Hürriyet Daily News",
+        "goturkiye.com",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "29-kov-kalesi",
+      "name": "Kov Kalesi",
+      "district": "Merkez",
+      "kind": "kale",
+      "lat": 40.36921,
+      "lon": 39.5467,
+      "why": "Gümüşhane-Kelkit yolundan ayrılan 6,5 km'lik yolla ulaşılan kale, yaklaşık 130 metrelik sarp bir kayanın üstünde, 1.760 metre yükseklikte durur. 14. yüzyılda Trabzon İmparatorluğu döneminde yapıldığı yazılır; 2007'de onarıldı. Gitmeden bakılmalı.",
+      "sources": [
+        "GZT",
+        "Ensonhaber",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "29-suleymaniye-mahallesi",
+      "name": "Süleymaniye Mahallesi (Eski Gümüşhane)",
+      "district": "Merkez",
+      "kind": "tarihi-alan",
+      "lat": 40.45201,
+      "lon": 39.45452,
+      "why": "Kentin kuzeybatısındaki eski yerleşim, Kanuni döneminde kurulan cami ve mahallenin çevresinde gelişti; halk 1925'te Harşit Çayı kıyısına taşınınca büyük ölçüde boşaldı. Sultan Süleyman Han Camii, hamam kalıntıları ve tek ayakta kalan Sulu Han buradadır. Gitmeden bakılmalı.",
+      "sources": [
+        "Hürriyet",
+        "memurlar.net",
+        "goturkiye.com",
+        "Wikidata",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "29-torul-kalesi-cam-teras",
+      "name": "Torul Kalesi ve Cam Seyir Terası",
+      "district": "Torul",
+      "kind": "kale",
+      "lat": 40.55587,
+      "lon": 39.29794,
+      "why": "Torul'un üstündeki kale sırtında yaklaşık 2018'de açılan 90 metrekarelik cam teras, yerden 240 metre yüksekliğiyle ilçeye ve vadiye tepeden bakar. 2023'te yaklaşık 120 bin kişi ziyaret etti; yanında yeme içme yeri vardır.",
+      "sources": [
+        "TRT Haber",
+        "memurlar.net",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "29-canca-kalesi",
+      "name": "Canca Kalesi",
+      "district": "Merkez",
+      "kind": "kale",
+      "lat": 40.46988,
+      "lon": 39.45267,
+      "why": "Kente ve Süleymaniye Mahallesi'ne yukarıdan bakan sarp kayalıktaki kale yaklaşık 1.530 metre yüksekliktedir ve Bizans dönemine yakıştırılır. 2018'de başlayan onarımda iç surlar ve burçlar ortaya çıkarılıp aslına uygun biçimde onarıldı. Çıkılabilir mi, gitmeden bakılmalı.",
+      "sources": [
+        "TRT Haber",
+        "OpenStreetMap",
+        "Wikidata",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "29-zigana-kis-sporlari-merkezi",
+      "name": "Zigana Kış Sporları ve Turizm Merkezi",
+      "district": "Torul",
+      "kind": "kayak",
+      "lat": 40.64089,
+      "lon": 39.40325,
+      "why": "1991'de kış sporları merkezi ilan edilen Zigana'da 800 ve 600 metrelik iki pist, teleski ve konaklama tesisleri bulunur; kayak sezonu kar durumuna göre aralıktan mart sonuna sürer. Gümüşhane merkezine yaklaşık 40 km uzaklıktadır. Gitmeden bakılmalı.",
+      "sources": [
+        "TRT Haber",
+        "goturkiye.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "foods": [
+    {
+      "id": "29-gumushane-dut-pestili",
+      "name": "Gümüşhane Dut Pestili",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Dut şırasının bal, süt, un ve şekerle pişirilip bezlere yayılması, üstüne ceviz ya da fındık serpilip kurutulmasıyla yapılan pestil. Sade, cevizli, fındıklı ve fındık ezmeli sarma gibi çeşitleri vardır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "memurlar.net",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "29-gumushane-komesi",
+      "name": "Gümüşhane Kömesi",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "İpe dizilmiş cevizlerin dut şırası, bal, süt ve undan pişirilen koyu bulamaca en az üç kez batırılıp her seferinde kurutulmasıyla yapılan, cevizli sucuğa benzeyen şekerleme; aylarca bozulmadan saklanır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "memurlar.net",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "29-gumushane-sironu",
+      "name": "Gümüşhane Sironu",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Sacda pişen yufkanın sıcakken kıvrılıp dilimlenmesi ve fırında kurutulmasıyla hazırlanır; sıcak suyla yumuşatılıp üstüne sarımsaklı yoğurt ve cevizli kızgın tereyağı dökülerek yenir. Ramazan sofralarında sık yapılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "CNN Türk",
+        "Wikipedia (en)",
+        "goturkiye.com",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "29-kurtun-arakoy-ekmegi",
+      "name": "Kürtün Araköy Ekmeği",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kürtün'ün Araköy'ünde yalnızca un, su, tuz ve kuşaktan kuşağa aktarılan ekşi mayayla yoğrulup odun ateşli taş fırında saatlerce pişirilen, ortalama 4 kg'lık iri somun. Kiloyla satılır, bir haftayı aşkın taze kalır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "NTV",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "29-kelkit-ketesi",
+      "name": "Kelkit Ketesi",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Ekşi mayalı, sütlü ve yumurtalı hamurun baklava yufkası inceliğinde açılıp tereyağıyla sarılması ve gül biçiminde kıvrılıp odun ateşli taş fırında pişirilmesiyle yapılan içsiz, tereyağı kokulu kete.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "29-gumushane-deleme-peyniri",
+      "name": "Gümüşhane Deleme Peyniri",
+      "category": "peynir",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kaymağı alınıp kendiliğinden ekşiyen inek sütünün pıhtısı yeniden sütle ısıtılıp yoğrularak yapılır; gözeneksiz, ısıtınca eriyen yarı sert bir peynirdir. Taze ya da toprak altında en az üç ay olgunlaştırılarak yenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "29-siran-kok-pekmezi",
+      "name": "Şiran Kök Pekmezi",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Şeker pancarı köklerinin doğranıp suda kaynatılması, süzülen suyun koyulaşana dek pişirilmesiyle elde edilen, siyaha yakın renkli ve karamel kokulu pekmez; Şiran, Kelkit ve Köse'de yapılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "29-kelkit-seker-fasulyesi",
+      "name": "Kelkit Şeker Fasulyesi",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Kelkit ve çevresinde yetiştirilen ince kabuklu kuru fasulye; kabuğu ince olduğu için çabuk pişer. Üretici birliğinin başvurusuyla tescillendi; 2025'te ekili alan yaklaşık 10 bin dekara çıktı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Hürriyet"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "venues": []
+}

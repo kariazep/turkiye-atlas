@@ -1,0 +1,249 @@
+// F1-07 arama: Türkçe harf katlama, kelime eşleşmesi, süzgeçler ve sıralama (02-urun.md, ölçüt 11).
+import { describe, expect, it } from 'vitest';
+import { getAtlas } from '../data/atlas/lookup';
+import { atlasByPlate } from '../data/atlas/index';
+import type { AtlasFile } from '../data/atlas/types';
+import { provinces } from '../data/provinces';
+import { EMPTY_JOURNAL, addMark, type Journal } from './journal/model';
+import {
+  DEFAULT_FILTERS,
+  foldTr,
+  isDefaultFilters,
+  matchesName,
+  provinceFilterOptions,
+  queryWords,
+  searchProvinces,
+  searchRecords,
+  type AtlasSource,
+  type SearchFilters,
+} from './search';
+import { compareTr } from './turkish';
+
+const atlas = getAtlas(23) as AtlasFile;
+const TOTAL = atlas.places.length + atlas.foods.length + atlas.venues.length;
+// Elazığ verisine bağlı beklentiler için yalnızca Elazığ dosyasından oluşan kaynak; atlasa il eklendikçe değişmez.
+const ELAZIG_ONLY: AtlasSource = { 23: atlas };
+
+const KALE = '23-harput-kalesi';
+const KOFTE = '23-harput-koftesi';
+const journal: Journal = addMark(addMark(EMPTY_JOURNAL, 'yer', KALE, '2026-10-01'), 'lezzet', KOFTE, '2026-10-05');
+
+const filters = (patch: Partial<SearchFilters>): SearchFilters => ({ ...DEFAULT_FILTERS, ...patch });
+const names = (hits: { record: { name: string } }[]) => hits.map((hit) => hit.record.name);
+
+describe('foldTr', () => {
+  it('i, İ, ı ve I aynı sayılır', () => {
+    expect(foldTr('İSKENDER')).toBe('iskender');
+    expect(foldTr('iskender')).toBe('iskender');
+    expect(foldTr('ıskender')).toBe('iskender');
+    expect(foldTr('Iskender')).toBe('iskender');
+    expect(foldTr('ISKENDER')).toBe('iskender');
+    expect(new Set(['İ', 'I', 'i', 'ı'].map(foldTr))).toEqual(new Set(['i']));
+  });
+
+  it('Elazığ: "elazig", "ELAZIĞ", "Elazig" aynı biçime iner', () => {
+    for (const value of ['Elazığ', 'elazig', 'ELAZIĞ', 'Elazig', 'ELAZIG', 'elazığ']) {
+      expect(foldTr(value), value).toBe('elazig');
+    }
+  });
+
+  it('ç, ğ, ö, ş, ü ve şapkalı harfler düz harfe iner', () => {
+    expect(foldTr('çğöşü ÇĞÖŞÜ')).toBe('cgosu cgosu');
+    expect(foldTr('âîû ÂÎÛ')).toBe('aiu aiu');
+    expect(foldTr('Köfte')).toBe('kofte');
+    expect(foldTr('Tarihî alan')).toBe('tarihi alan');
+  });
+
+  it('birleşik aksan işaretleri atılır (NFD biçiminde yazılmış metin)', () => {
+    expect(foldTr('Köfte')).toBe('kofte');
+    expect(foldTr('i̇')).toBe('i');
+  });
+
+  it('boşluklar kırpılır ve teke iner; kesme işareti atılır', () => {
+    expect(foldTr('  Harput   Kalesi \t')).toBe('harput kalesi');
+    expect(foldTr("Amca'nın Yeri")).toBe('amcanin yeri');
+    expect(foldTr('')).toBe('');
+    expect(foldTr('   ')).toBe('');
+  });
+});
+
+describe('queryWords ve matchesName', () => {
+  it('sorgu kelimelere bölünür; boş sorgu kelime vermez', () => {
+    expect(queryWords('  Harput   KÖFTE ')).toEqual(['harput', 'kofte']);
+    expect(queryWords('')).toEqual([]);
+    expect(queryWords('   ')).toEqual([]);
+  });
+
+  it('her kelime adın herhangi bir yerinde geçmeli; sıra önemsiz', () => {
+    expect(matchesName('Harput Köftesi', queryWords('kofte'))).toBe(true);
+    expect(matchesName('Harput Köftesi', queryWords('ftes'))).toBe(true);
+    expect(matchesName('Harput Köftesi', queryWords('köfte harput'))).toBe(true);
+    expect(matchesName('Harput Köftesi', queryWords('harput kale'))).toBe(false);
+    expect(matchesName('Harput Köftesi', [])).toBe(true);
+  });
+});
+
+describe('searchRecords', () => {
+  it('büyük ve küçük harf ile ı ve i farkı sonucu değiştirmez', () => {
+    const base = names(searchRecords('içli köfte', DEFAULT_FILTERS, EMPTY_JOURNAL, ELAZIG_ONLY));
+    expect(base).toEqual(['İçli Köfte']);
+    for (const query of ['İÇLİ KÖFTE', 'icli kofte', 'ıclı kofte', 'ICLI KOFTE', 'İçli Köfte']) {
+      expect(names(searchRecords(query, DEFAULT_FILTERS, EMPTY_JOURNAL, ELAZIG_ONLY)), query).toEqual(base);
+    }
+  });
+
+  it('"kofte" köfte geçen her adı bulur', () => {
+    const found = names(searchRecords('kofte', DEFAULT_FILTERS, EMPTY_JOURNAL, ELAZIG_ONLY));
+    const expected = [...atlas.places, ...atlas.foods, ...atlas.venues]
+      .map((record) => record.name)
+      .filter((name) => name.toLocaleLowerCase('tr-TR').includes('köfte'));
+    expect(expected.length).toBeGreaterThanOrEqual(3);
+    expect([...found].sort(compareTr)).toEqual([...expected].sort(compareTr));
+    expect(found).toContain('Harput Köftesi');
+  });
+
+  it('"elazig", "ELAZIĞ", "Elazig" aynı kayıtları bulur', () => {
+    const base = names(searchRecords('Elazığ', DEFAULT_FILTERS, EMPTY_JOURNAL));
+    expect(base.length).toBeGreaterThan(5);
+    for (const query of ['elazig', 'ELAZIĞ', 'Elazig']) {
+      expect(names(searchRecords(query, DEFAULT_FILTERS, EMPTY_JOURNAL)), query).toEqual(base);
+    }
+  });
+
+  it('çok kelimeli sorguda bütün kelimeler geçmeli', () => {
+    expect(names(searchRecords('harput kale', DEFAULT_FILTERS, EMPTY_JOURNAL))).toEqual(['Harput Kalesi']);
+    expect(names(searchRecords('kalesi harput', DEFAULT_FILTERS, EMPTY_JOURNAL))).toEqual(['Harput Kalesi']);
+    expect(searchRecords('harput olmayankelime', DEFAULT_FILTERS, EMPTY_JOURNAL)).toEqual([]);
+  });
+
+  it('kayıtlar yalnızca adıyla aranır (açıklama ve not aranmaz)', () => {
+    const foldedNames = [...atlas.places, ...atlas.foods, ...atlas.venues].map((record) => foldTr(record.name));
+    // Açıklamada geçen ama hiçbir adda geçmeyen bir kelime: sonuç vermemeli.
+    const word = queryWords(atlas.places[0].why).find(
+      (item) => item.length > 5 && foldedNames.every((name) => !name.includes(item)),
+    );
+    expect(word).toBeDefined();
+    expect(searchRecords(word ?? '', DEFAULT_FILTERS, EMPTY_JOURNAL)).toEqual([]);
+  });
+
+  it('boş sorgu ve süzgeç yoksa bütün kayıtlar döner', () => {
+    expect(searchRecords('', DEFAULT_FILTERS, EMPTY_JOURNAL, ELAZIG_ONLY)).toHaveLength(TOTAL);
+    expect(searchRecords('   ', DEFAULT_FILTERS, EMPTY_JOURNAL, ELAZIG_ONLY)).toHaveLength(TOTAL);
+  });
+
+  it('tür süzgeci tek başına çalışır', () => {
+    expect(searchRecords('', filters({ kind: 'yer' }), EMPTY_JOURNAL, ELAZIG_ONLY)).toHaveLength(atlas.places.length);
+    expect(searchRecords('', filters({ kind: 'lezzet' }), EMPTY_JOURNAL, ELAZIG_ONLY)).toHaveLength(atlas.foods.length);
+    expect(searchRecords('', filters({ kind: 'mekan' }), EMPTY_JOURNAL, ELAZIG_ONLY)).toHaveLength(atlas.venues.length);
+    for (const hit of searchRecords('', filters({ kind: 'lezzet' }), EMPTY_JOURNAL, ELAZIG_ONLY)) {
+      expect(hit.type).toBe('lezzet');
+    }
+  });
+
+  it('durum süzgeci tek başına çalışır: Gittim işaretlileri, Gitmedim işaretsizleri verir', () => {
+    const marked = searchRecords('', filters({ status: 'marked' }), journal, ELAZIG_ONLY);
+    expect(marked.map((hit) => `${hit.type}:${hit.record.id}`).sort()).toEqual([`lezzet:${KOFTE}`, `yer:${KALE}`]);
+    const unmarked = searchRecords('', filters({ status: 'unmarked' }), journal, ELAZIG_ONLY);
+    expect(unmarked).toHaveLength(TOTAL - 2);
+    expect(unmarked.some((hit) => hit.record.id === KALE || hit.record.id === KOFTE)).toBe(false);
+    expect(searchRecords('', filters({ status: 'marked' }), EMPTY_JOURNAL, ELAZIG_ONLY)).toEqual([]);
+  });
+
+  it('il süzgeci tek başına çalışır; kaynakta içeriği olmayan il boş döner', () => {
+    expect(searchRecords('', filters({ province: 23 }), EMPTY_JOURNAL)).toHaveLength(TOTAL);
+    // İçeriksiz il, açık kaynakla (yalnızca Elazığ) denenir; gerçek atlasa il eklendikçe değişmez.
+    expect(searchRecords('', filters({ province: 34 }), EMPTY_JOURNAL, ELAZIG_ONLY)).toEqual([]);
+    expect(searchRecords('kofte', filters({ province: 6 }), EMPTY_JOURNAL, ELAZIG_ONLY)).toEqual([]);
+  });
+
+  it('süzgeçler ve sorgu birlikte çalışır', () => {
+    expect(names(searchRecords('harput', filters({ kind: 'lezzet' }), EMPTY_JOURNAL))).toEqual(['Harput Köftesi']);
+    expect(names(searchRecords('harput', filters({ kind: 'yer', status: 'marked' }), journal))).toEqual([
+      'Harput Kalesi',
+    ]);
+    const harputUnmarkedPlaces = names(searchRecords('harput', filters({ kind: 'yer', status: 'unmarked', province: 23 }), journal));
+    expect(harputUnmarkedPlaces).toContain('Harput Ulu Camii');
+    expect(harputUnmarkedPlaces).not.toContain('Harput Kalesi');
+    expect(searchRecords('kofte', filters({ kind: 'yer' }), EMPTY_JOURNAL)).toEqual([]);
+    expect(names(searchRecords('kofte', filters({ status: 'marked' }), journal))).toEqual(['Harput Köftesi']);
+  });
+
+  it('sonuçlar ada göre Türkçe alfabe sırasıyla dizilir', () => {
+    const all = names(searchRecords('', DEFAULT_FILTERS, EMPTY_JOURNAL));
+    expect(all).toEqual([...all].sort(compareTr));
+    // "Çedene" C'den sonra, "İçli" I'dan sonra gelir.
+    const elazig = names(searchRecords('elazig', DEFAULT_FILTERS, EMPTY_JOURNAL));
+    expect(elazig).toEqual([...elazig].sort(compareTr));
+  });
+
+  it('verilen diziler ve nesneler değişmez', () => {
+    const before = JSON.stringify(atlasByPlate);
+    const journalBefore = JSON.stringify(journal);
+    const used = filters({ kind: 'yer', status: 'unmarked' });
+    const filtersBefore = JSON.stringify(used);
+    const order = atlas.places.map((place) => place.id);
+    searchRecords('harput', used, journal);
+    searchRecords('', DEFAULT_FILTERS, journal);
+    expect(JSON.stringify(atlasByPlate)).toBe(before);
+    expect(JSON.stringify(journal)).toBe(journalBefore);
+    expect(JSON.stringify(used)).toBe(filtersBefore);
+    expect(atlas.places.map((place) => place.id)).toEqual(order);
+  });
+});
+
+describe('searchProvinces', () => {
+  it('"elazig", "ELAZIĞ", "Elazig" Elazığ ilini bulur', () => {
+    for (const query of ['elazig', 'ELAZIĞ', 'Elazig', 'elazığ']) {
+      expect(searchProvinces(query, DEFAULT_FILTERS).map((p) => p.plate), query).toEqual([23]);
+    }
+  });
+
+  // searchProvinces atlasa bakmaz, yalnızca il listesinde ada göre arar; bu beklentiler hangi ilin içeriği
+  // olduğundan bağımsızdır.
+  it('81 ilin tamamı aranır; il sonucu atlas içeriğine bağlı değildir', () => {
+    expect(searchProvinces('istanbul', DEFAULT_FILTERS).map((p) => p.name)).toEqual(['İstanbul']);
+    expect(searchProvinces('IGDIR', DEFAULT_FILTERS).map((p) => p.name)).toEqual(['Iğdır']);
+    expect(searchProvinces('sanliurfa', DEFAULT_FILTERS).map((p) => p.name)).toEqual(['Şanlıurfa']);
+    expect(searchProvinces('i', DEFAULT_FILTERS).length).toBeGreaterThan(40);
+  });
+
+  it('il sonuçları ada göre Türkçe sıralıdır', () => {
+    const found = searchProvinces('a', DEFAULT_FILTERS).map((p) => p.name);
+    expect(found).toEqual([...found].sort(compareTr));
+    expect(found.indexOf('Çankırı')).toBeGreaterThan(found.indexOf('Bursa'));
+  });
+
+  it('yalnızca sorgu doluyken ve tür ile durum süzgeci "hepsi"yken döner', () => {
+    expect(searchProvinces('', DEFAULT_FILTERS)).toEqual([]);
+    expect(searchProvinces('elazig', filters({ kind: 'yer' }))).toEqual([]);
+    expect(searchProvinces('elazig', filters({ status: 'marked' }))).toEqual([]);
+    expect(searchProvinces('elazig', filters({ status: 'unmarked' }))).toEqual([]);
+  });
+
+  it('il süzgeci seçiliyse yalnızca o il döner', () => {
+    expect(searchProvinces('elazig', filters({ province: 23 })).map((p) => p.plate)).toEqual([23]);
+    expect(searchProvinces('istanbul', filters({ province: 23 }))).toEqual([]);
+  });
+
+  it('il listesi değişmez', () => {
+    const before = provinces.map((p) => p.plate);
+    searchProvinces('a', DEFAULT_FILTERS);
+    expect(provinces.map((p) => p.plate)).toEqual(before);
+  });
+});
+
+describe('süzgeç yardımcıları', () => {
+  it('il süzgeci seçenekleri yalnızca atlas içeriği olan illerdir (şimdilik Elazığ)', () => {
+    expect(provinceFilterOptions().map((p) => p.plate)).toEqual(Object.keys(atlasByPlate).map(Number).sort((a, b) => a - b));
+    expect(provinceFilterOptions().map((p) => p.name)).toContain('Elazığ');
+    expect(provinceFilterOptions({})).toEqual([]);
+  });
+
+  it('varsayılan süzgeç her şeyi "hepsi" tutar', () => {
+    expect(DEFAULT_FILTERS).toEqual({ province: 'all', kind: 'all', status: 'all' });
+    expect(isDefaultFilters(DEFAULT_FILTERS)).toBe(true);
+    expect(isDefaultFilters(filters({ kind: 'mekan' }))).toBe(false);
+    expect(isDefaultFilters(filters({ province: 23 }))).toBe(false);
+    expect(isDefaultFilters(filters({ status: 'unmarked' }))).toBe(false);
+  });
+});

@@ -1,0 +1,206 @@
+import { describe, expect, it } from 'vitest';
+import {
+  allowedApiReason,
+  allowedUrlReason,
+  checkBuiltFile,
+  checkSourceFile,
+  contextAround,
+  fileKind,
+  findCssUrls,
+  findHtmlRefs,
+  findNetworkApis,
+  findUrls,
+  isScannedSourceFile,
+  stripCssComments,
+} from './offline-check.mjs';
+
+const violations = (result) => result.filter((item) => item.violation);
+
+describe('findUrls ve allowedUrlReason', () => {
+  it('tırnak, ters tırnak ve parantezde biten adresleri ayırır', () => {
+    const text = 'a="http://www.w3.org/2000/svg";b=`https://example.com/x?y=1`;url(https://cdn.example.org/f.woff2)';
+    expect(findUrls(text).map((item) => item.url)).toEqual([
+      'http://www.w3.org/2000/svg',
+      'https://example.com/x?y=1',
+      'https://cdn.example.org/f.woff2',
+    ]);
+  });
+
+  it('izin listesindeki adresler gerekçeyle geçer', () => {
+    expect(allowedUrlReason('http://www.w3.org/1999/xlink')).toMatch(/ad alanı/);
+    expect(allowedUrlReason('https://react.dev/errors/')).toMatch(/React/);
+    expect(allowedUrlReason('https://www.google.com/maps/search/?api=1&query=')).toMatch(/Haritalar'da aç/);
+    expect(allowedUrlReason('https://www.google.com/maps/dir/?api=1&destination=')).toMatch(/Yol tarifi/);
+  });
+
+  it('izinsiz adresler geçmez', () => {
+    expect(allowedUrlReason('https://fonts.googleapis.com/css2?family=Inter')).toBeNull();
+    expect(allowedUrlReason('https://www.google.com/maps/embed?pb=1')).toBeNull();
+    expect(allowedUrlReason('https://react.dev/')).toBeNull();
+    expect(allowedUrlReason('http://example.com/www.w3.org/')).toBeNull();
+  });
+
+  it('sorgu dizesiyle biten önek, ardından başka bir ad gelirse geçmez', () => {
+    expect(allowedUrlReason('https://www.google.com/maps/search/?api=1.kotu.example')).toBeNull();
+    expect(allowedUrlReason('https://www.google.com/maps/search/?api=10')).toBeNull();
+    expect(allowedUrlReason('https://www.google.com/maps/search/?api=1')).not.toBeNull();
+  });
+});
+
+describe('findNetworkApis', () => {
+  it('beş ağ API\'sini bulur', () => {
+    const text =
+      'fetch(u);new XMLHttpRequest;new WebSocket(u);navigator.sendBeacon(u,d);new EventSource(u);window.fetch (u)';
+    expect(findNetworkApis(text).map((hit) => hit.api)).toEqual([
+      'fetch(',
+      'XMLHttpRequest',
+      'WebSocket',
+      'navigator.sendBeacon',
+      'EventSource',
+      'fetch(',
+    ]);
+  });
+
+  it('başka adların parçası olan geçişleri saymaz', () => {
+    const text = 'prefetch(x);webFetchExtra;myWebSocketish;fetcher(x);XMLHttpRequestUpload2';
+    expect(findNetworkApis(text)).toEqual([]);
+  });
+
+  it('küçültülmüş koddaki sendBeacon\'ı ön eki başka bir ada bağlansa da bulur', () => {
+    expect(findNetworkApis('n.sendBeacon(u,d)').map((hit) => hit.api)).toEqual(['navigator.sendBeacon']);
+  });
+});
+
+describe('allowedApiReason', () => {
+  it('işaretçisi yakınında olan fetch( geçişi gerekçeyle geçer', () => {
+    const text = 'request(e){let n=ae(e.params,e.shouldEncodeUrlParams),i=await fetch(r,t)}';
+    const [hit] = findNetworkApis(text);
+    expect(allowedApiReason(text, hit)).toMatch(/CapacitorHttp/);
+  });
+
+  it('dosya indirme işaretçisi de tanınır', () => {
+    const text = 'this.downloadFile=async t=>{let n=e(t),r=await fetch(t.url,n)}';
+    const [hit] = findNetworkApis(text);
+    expect(allowedApiReason(text, hit)).toMatch(/filesystem/);
+  });
+
+  it('işaretçi uzaktaysa ya da hiç yoksa geçmez', () => {
+    const far = `shouldEncodeUrlParams${' '.repeat(1000)}fetch(u)`;
+    expect(allowedApiReason(far, findNetworkApis(far)[0])).toBeNull();
+    const none = 'function send(){return fetch("https://example.com")}';
+    expect(allowedApiReason(none, findNetworkApis(none)[0])).toBeNull();
+  });
+
+  it('başka bir API için işaretçi geçerli değildir', () => {
+    const text = 'shouldEncodeUrlParams;new WebSocket(u)';
+    expect(allowedApiReason(text, findNetworkApis(text)[0])).toBeNull();
+  });
+});
+
+describe('CSS', () => {
+  it('yorumları atar', () => {
+    expect(stripCssComments('/*! lib | https://lib.example */a{color:red}/* x */')).toBe('a{color:red}');
+  });
+
+  it('yerel ve uzak url() değerlerini ayırır', () => {
+    const css =
+      "@font-face{src:url(./inter.woff2) format('woff2')}a{background:url('https://cdn.example/x.png')}" +
+      'b{background:url("//cdn.example/y.png")}c{background:url(data:image/svg+xml;base64,AA==)}/* url(http://yorum) */';
+    expect(findCssUrls(css)).toEqual([
+      { value: './inter.woff2', remote: false },
+      { value: 'https://cdn.example/x.png', remote: true },
+      { value: '//cdn.example/y.png', remote: true },
+      { value: 'data:image/svg+xml;base64,AA==', remote: false },
+    ]);
+  });
+});
+
+describe('findHtmlRefs', () => {
+  it('göreli bağlantılar yerel, http ve // ile başlayanlar uzaktır', () => {
+    const html = '<script src="./assets/a.js"></script><link href="https://fonts.example/a.css"><img src=\'//x.example/i.png\'>';
+    expect(findHtmlRefs(html)).toEqual([
+      { attribute: 'src', value: './assets/a.js', remote: false },
+      { attribute: 'href', value: 'https://fonts.example/a.css', remote: true },
+      { attribute: 'src', value: '//x.example/i.png', remote: true },
+    ]);
+  });
+});
+
+describe('checkBuiltFile', () => {
+  it('izinli adres ve izinli API ihlal sayılmaz', () => {
+    const js =
+      'const ns="http://www.w3.org/2000/svg";const m="https://www.google.com/maps/dir/?api=1&destination=";' +
+      'this.downloadFile=async t=>{await fetch(t.url)}';
+    const { findings } = checkBuiltFile('dist/assets/a.js', js);
+    expect(findings).toHaveLength(3);
+    expect(violations(findings)).toEqual([]);
+  });
+
+  it('izinsiz adres ve izinsiz ağ çağrısı ihlaldir', () => {
+    const js = 'fetch("https://api.example.com/v1/track");new WebSocket("wss://x")';
+    const found = violations(checkBuiltFile('dist/assets/a.js', js).findings);
+    expect(found.map((item) => [item.kind, item.value])).toEqual([
+      ['url', 'https://api.example.com/v1/track'],
+      ['api', 'fetch('],
+      ['api', 'WebSocket'],
+    ]);
+    expect(found[1].context).toContain('api.example.com');
+  });
+
+  it('CSS: yorumdaki adres geçer, uzak url() ihlaldir; CSS\'te ağ API\'si aranmaz', () => {
+    const css = '/*! tailwindcss | https://tailwindcss.com */@font-face{src:url(https://fonts.example/a.woff2)}';
+    const result = checkBuiltFile('dist/assets/a.css', css);
+    expect(violations(result.findings).map((item) => item.kind)).toEqual(['url', 'css-url']);
+    expect(result.cssUrls).toEqual([{ value: 'https://fonts.example/a.woff2', remote: true }]);
+  });
+
+  it('HTML: uzak betik ihlaldir', () => {
+    const html = '<script type="module" src="https://cdn.example/app.js"></script>';
+    expect(violations(checkBuiltFile('dist/index.html', html).findings).map((item) => item.kind)).toEqual(['url', 'html-ref']);
+  });
+
+  it('taranmayan dosya türü boş sonuç verir', () => {
+    expect(checkBuiltFile('dist/assets/a.woff2', 'https://x.example fetch(')).toEqual({ findings: [], cssUrls: [] });
+  });
+});
+
+describe('checkSourceFile', () => {
+  it('uygulama kodunda her ağ API\'si ve yasaklı eklenti adı ihlaldir', () => {
+    const ts = "import { CapacitorHttp } from '@capacitor/core';\nawait fetch(url);\nFilesystem.downloadFile({ url });";
+    expect(violations(checkSourceFile('src/a.ts', ts)).map((item) => item.value)).toEqual([
+      'fetch(',
+      'CapacitorHttp',
+      'downloadFile',
+    ]);
+  });
+
+  it('Haritalar adresi geçer', () => {
+    const ts = "const BASE = 'https://www.google.com/maps/search/?api=1&query=';";
+    const findings = checkSourceFile('src/lib/maps.ts', ts);
+    expect(findings).toHaveLength(1);
+    expect(violations(findings)).toEqual([]);
+  });
+});
+
+describe('yardımcılar', () => {
+  it('fileKind uzantıdan türü verir', () => {
+    expect(fileKind('a/b.js')).toBe('js');
+    expect(fileKind('a/b.mjs')).toBe('js');
+    expect(fileKind('a/b.CSS')).toBe('css');
+    expect(fileKind('index.html')).toBe('html');
+    expect(fileKind('a.woff2')).toBeNull();
+  });
+
+  it('isScannedSourceFile testleri dışarıda bırakır', () => {
+    expect(isScannedSourceFile('src/lib/maps.ts')).toBe(true);
+    expect(isScannedSourceFile('src/screens/MapScreen.tsx')).toBe(true);
+    expect(isScannedSourceFile('src/lib/maps.test.ts')).toBe(false);
+    expect(isScannedSourceFile('src/screens/map.test.tsx')).toBe(false);
+    expect(isScannedSourceFile('src/data/provinces.json')).toBe(false);
+  });
+
+  it('contextAround tek satırlık kısa bağlam verir', () => {
+    expect(contextAround('abc\n\ndef', 4, 2)).toBe('…c d…');
+    expect(contextAround('kısa', 0, 60)).toBe('kısa');
+  });
+});

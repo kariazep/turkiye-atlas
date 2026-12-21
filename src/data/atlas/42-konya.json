@@ -1,0 +1,477 @@
+{
+  "schemaVersion": 1,
+  "province": 42,
+  "updatedOn": "2026-12-21",
+  "places": [
+    {
+      "id": "42-mevlana-muzesi",
+      "name": "Mevlâna Müzesi",
+      "district": "Karatay",
+      "kind": "muze",
+      "lat": 37.8707,
+      "lon": 32.50499,
+      "why": "Mevlâna Celâleddin Rûmî'nin 1273'teki ölümünden sonra babasının yanına gömüldüğü türbe ve Mevlevî dergâhı; turkuaz çinili kubbesi şehrin simgesi. 1926'da müzeye dönüştürüldü. Semahanede ney, derviş giysileri ve eski Mesnevî yazmaları sergilenir.",
+      "sources": [
+        "Konya İl Kültür ve Turizm Müdürlüğü",
+        "Wikipedia (en)",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "42-karatay-medresesi",
+      "name": "Karatay Medresesi (Çini Eserler Müzesi)",
+      "district": "Karatay",
+      "kind": "muze",
+      "lat": 37.87503,
+      "lon": 32.4929,
+      "why": "Vezir Celâleddin Karatay'ın 1251'de yaptırdığı Selçuklu medresesi; kubbesi siyah ve turkuaz çini mozaik ile kûfî yazılarla kaplı. 1954'ten beri çini müzesi; Kubadabad Sarayı'ndan çıkan figürlü çiniler burada. Onarım durumu gitmeden bakılmalı.",
+      "sources": [
+        "Wikipedia (en)",
+        "Konya İl Kültür ve Turizm Müdürlüğü",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "42-ince-minareli-medrese",
+      "name": "İnce Minareli Medrese",
+      "district": "Selçuklu",
+      "kind": "muze",
+      "lat": 37.87289,
+      "lon": 32.49001,
+      "why": "Vezir Sahip Ata'nın 1260'larda mimar Kölük bin Abdullah'a yaptırdığı medrese; taç kapısı mukarnas yerine iri yazı şeritleri ve bitki bezemeleriyle örülü. Adını veren çift şerefeli minare 1901'de yıldırımla yıkıldı. Bugün Taş ve Ahşap Eserler Müzesi.",
+      "sources": [
+        "Konya İl Kültür ve Turizm Müdürlüğü",
+        "Wikipedia (en)",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "42-alaeddin-camii",
+      "name": "Alâeddin Camii",
+      "district": "Selçuklu",
+      "kind": "cami",
+      "lat": 37.87336,
+      "lon": 32.49274,
+      "why": "Alâeddin Tepesi'ndeki Selçuklu saray camisi; 1155'te başlandı, 1220-1221'de I. Alâeddin Keykubad döneminde tamamlandı. Abanoz minberi 1155 tarihli. Avludaki on kenarlı türbede sekiz Selçuklu sultanının sandukası bulunur.",
+      "sources": [
+        "Wikipedia (en)",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "42-sircali-medrese",
+      "name": "Sırçalı Medrese",
+      "district": "Meram",
+      "kind": "muze",
+      "lat": 37.87001,
+      "lon": 32.49399,
+      "why": "Emir Bedreddin'in 1242-1243'te yaptırdığı medrese; adını iç yüzleri kaplayan sırlı çinilerden alır, özgün çinilerin bir kısmı eyvanlarda duruyor. Bugün Roma'dan Osmanlı'ya mezar taşlarının sergilendiği Mezar Anıtları Müzesi.",
+      "sources": [
+        "Wikipedia (en)",
+        "Turkey Travel Planner",
+        "Konya İl Kültür ve Turizm Müdürlüğü",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "42-sahip-ata-kulliyesi",
+      "name": "Sahip Ata Külliyesi",
+      "district": "Meram",
+      "kind": "cami",
+      "lat": 37.86795,
+      "lon": 32.49428,
+      "why": "Vezir Sahip Ata Fahreddin Ali'nin 1258-1283 arasında Kölük bin Abdullah'a yaptırdığı cami, türbe, hankah ve çifte hamamdan oluşan külliye. Cami ibadete açık, 1871 yangınından sonra yenilendi; hankah Sahip Ata Vakıf Müzesi olarak kullanılıyor.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Wikipedia (en)",
+        "Konya İl Kültür ve Turizm Müdürlüğü",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "42-aya-elenia-kilisesi",
+      "name": "Aya Elenia Kilisesi",
+      "district": "Selçuklu",
+      "kind": "kilise",
+      "lat": 37.92565,
+      "lon": 32.41379,
+      "why": "Sille'de, şehir merkezine yaklaşık 7 km uzaklıkta kilise; geleneğe göre temeli 327'de İmparatoriçe Helena'nın ziyaretiyle atıldı, bugünkü yapı büyük ölçüde 19. yüzyıldan, 1833 tarihli onarım kitabesi var. 2009'da başlayan onarımdan sonra 2021'de müze olarak açıldı.",
+      "sources": [
+        "Konya İl Kültür ve Turizm Müdürlüğü",
+        "Küre Ansiklopedi",
+        "NTV",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "42-kilistra",
+      "name": "Kilistra Antik Kenti",
+      "district": "Meram",
+      "kind": "tarihi-alan",
+      "lat": 37.66472,
+      "lon": 32.21053,
+      "why": "Gökyurt'ta, Konya'ya yaklaşık 45 km uzaklıkta, volkanik kayalara oyulmuş ev, kilise, şapel, sarnıç ve mezarlardan oluşan yerleşim. Hellenistik ve Roma'dan Selçuklu ve Osmanlı'ya kullanıldı; en canlı dönemi 6.-13. yüzyıllar.",
+      "sources": [
+        "Konya İl Kültür ve Turizm Müdürlüğü",
+        "Küre Ansiklopedi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "42-catalhoyuk",
+      "name": "Çatalhöyük",
+      "district": "Çumra",
+      "kind": "tarihi-alan",
+      "lat": 37.66677,
+      "lon": 32.82523,
+      "why": "Konya Ovası'nda MÖ yaklaşık 7100-5600 arasına tarihlenen Neolitik yerleşim; 1960'larda ve 1993'ten sonra kapsamlı kazılar yapıldı. 2012'de UNESCO Dünya Mirası Listesi'ne girdi. Alandaki 2023'te açılan ziyaretçi müzesinde buluntular ve bir ev canlandırması var.",
+      "sources": [
+        "Wikipedia (en)",
+        "Konya İl Kültür ve Turizm Müdürlüğü",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "42-boncuklu-hoyuk",
+      "name": "Boncuklu Höyük",
+      "district": "Karatay",
+      "kind": "tarihi-alan",
+      "lat": 37.7518,
+      "lon": 32.86488,
+      "why": "Hayıroğlu'nda, Çatalhöyük'ün yaklaşık 9 km kuzeyinde, MÖ 8300-7800 dolayına tarihlenen avcı-toplayıcı köyü; küçük ölçekli ilk tarımın izleri ve Anadolu'nun bilinen en erken çanak çömleği burada bulundu. Ziyaret düzeni gitmeden bakılmalı.",
+      "sources": [
+        "Konya İl Kültür ve Turizm Müdürlüğü",
+        "Wikipedia (en)",
+        "Boncuklu Projesi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "42-obruk-hani",
+      "name": "Obruk Hanı ve Kızören Obruğu",
+      "district": "Karatay",
+      "kind": "tarihi-alan",
+      "lat": 38.17427,
+      "lon": 33.18345,
+      "why": "Konya-Aksaray yolunda, şehre yaklaşık 70 km uzaklıkta 13. yüzyıl Selçuklu kervansarayı; hemen yanındaki Kızören Obruğu'nun dibinde rengi yaz boyunca koyulaşan bir göl var. Han 2022'de onarıldı; ziyaret düzeni gitmeden bakılmalı.",
+      "sources": [
+        "Konya İl Kültür ve Turizm Müdürlüğü",
+        "Daily Sabah",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "42-esrefoglu-camii",
+      "name": "Eşrefoğlu Camii",
+      "district": "Beyşehir",
+      "kind": "cami",
+      "lat": 37.68343,
+      "lon": 31.71862,
+      "why": "Eşrefoğulları'ndan Süleyman Bey'in 1296-1299'da yaptırdığı, kırk iki ahşap direkli cami; boyalı ahşap tavanı, çini mozaik mihrabı ve tutkalsız birleştirilmiş ceviz minberiyle bilinir. Ortadaki karlık 1965'te camla kapatıldı. 2023'te UNESCO Dünya Mirası Listesi'ne girdi.",
+      "sources": [
+        "Wikipedia (en)",
+        "Gazete Vatan",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "42-kubadabad-sarayi",
+      "name": "Kubadabad Sarayı",
+      "district": "Beyşehir",
+      "kind": "tarihi-alan",
+      "lat": 37.74317,
+      "lon": 31.4387,
+      "why": "Beyşehir Gölü'nün güneybatı kıyısında I. Alâeddin Keykubad'ın 1220'lerde yaptırdığı yazlık saray kalıntıları. Kazılarda çıkan yıldız ve haç biçimli figürlü çiniler Karatay Medresesi'nde sergilenir. Kazı sürüyor; ziyaret düzeni gitmeden bakılmalı.",
+      "sources": [
+        "Wikipedia (en)",
+        "Milliyet",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "42-eflatunpinar",
+      "name": "Eflatunpınar Hitit Su Anıtı",
+      "district": "Beyşehir",
+      "kind": "tarihi-alan",
+      "lat": 37.82553,
+      "lon": 31.67461,
+      "why": "Sadıkhacı'da, kaynak suyuyla dolan havuzun başında iri taş bloklarla kurulmuş Hitit su anıtı; MÖ 13. yüzyıla tarihlenir, cephesinde dağ tanrıları ve tanrı çifti kabartmaları var. 2014'te UNESCO Dünya Mirası Geçici Listesi'ne alındı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Wikipedia (en)",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "42-beysehir-golu",
+      "name": "Beyşehir Gölü Millî Parkı",
+      "district": "Beyşehir",
+      "kind": "gol",
+      "lat": 37.71068,
+      "lon": 31.4963,
+      "why": "Türkiye'nin en büyük tatlı su gölü; yaklaşık 650 km² genişliğinde, 30'dan fazla adacığı var ve millî park alanında. Kuşlar için önemli bir alan; son yıllarda kuraklıkla su çekildi, kıyı geriledi. Gitmeden bakılmalı.",
+      "sources": [
+        "Wikipedia (en)",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "42-nasreddin-hoca-turbesi",
+      "name": "Nasreddin Hoca Türbesi",
+      "district": "Akşehir",
+      "kind": "turbe",
+      "lat": 38.35558,
+      "lon": 31.4183,
+      "why": "Fıkralarıyla bilinen ve 1284'te Akşehir'de öldüğü kabul edilen Nasreddin Hoca'ya mal edilen türbe; kapısındaki büyük asma kilitle anılır. Her yıl 5-10 Temmuz'da kentte onun anısına şenlik yapılır. Gitmeden bakılmalı.",
+      "sources": [
+        "T.C. Kültür ve Turizm Bakanlığı",
+        "Wikipedia (en)",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "42-ivriz-kaya-aniti",
+      "name": "İvriz Kaya Anıtı",
+      "district": "Halkapınar",
+      "kind": "tarihi-alan",
+      "lat": 37.41029,
+      "lon": 34.1729,
+      "why": "İvriz'de, kayanın dibinden çıkan kaynağın başında MÖ 8. yüzyıla ait kabartma: elinde üzüm ve başak tutan Fırtına Tanrısı Tarhunzas ile karşısında dua eden Kral Warpalawa. Luvi hiyerogliflerinde bolluk dileniyor. 2017'de UNESCO Geçici Listesi'ne alındı.",
+      "sources": [
+        "Milliyet",
+        "Wikipedia (en)",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "42-meke-golu",
+      "name": "Meke Gölü",
+      "district": "Karapınar",
+      "kind": "gol",
+      "lat": 37.68611,
+      "lon": 33.64028,
+      "why": "Karapınar'a yaklaşık 9 km uzaklıkta, sönmüş yanardağ çukurunda oluşan maar gölü; ortasında ikinci bir koni yükselir. 2005'ten beri Ramsar alanı. Kuraklık ve yeraltı suyu çekimiyle büyük ölçüde kurudu; arıtılmış su verme projesi var. Gitmeden bakılmalı.",
+      "sources": [
+        "Wikipedia (en)",
+        "TRT Haber",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "42-tinaztepe-magarasi",
+      "name": "Tınaztepe Mağarası",
+      "district": "Seydişehir",
+      "kind": "magara",
+      "lat": 37.24802,
+      "lon": 31.93036,
+      "why": "Konya-Antalya yolu üzerinde, Toroslarda yaklaşık 22 km uzunluğundaki mağara sisteminin 1.580 m'lik bölümü yürüme yolları ve ışıklandırmayla gezilir; sarkıt, dikit ve mevsimlik gölcükleri var. 2004'te turizme açıldı. Gitmeden bakılmalı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "42-yerkopru-selalesi",
+      "name": "Yerköprü Şelalesi",
+      "district": "Hadim",
+      "kind": "doga",
+      "lat": 37.02866,
+      "lon": 32.6936,
+      "why": "Göksu havzasında, heyelanın kestiği suyun yer altından geçip traverten setinden yaklaşık 20 m döküldüğü şelale; adını bu doğal köprüden alır. Yürüme yolları ve seyir terasları var, ziyaretçi en çok yazın gelir.",
+      "sources": [
+        "Wikipedia (en)",
+        "Küre Ansiklopedi",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    }
+  ],
+  "foods": [
+    {
+      "id": "42-konya-etliekmek",
+      "name": "Konya Etliekmek",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Tescilli (mahreç) uzun pide: ince açılan buğday hamuruna kıyma, domates, biber, soğan ve maydanoz yayılır, taş fırında yüksek ateşte kısa sürede pişirilir. Tescile göre en çok 90 cm boyunda ve 20 cm eninde olur; dilimlenip ayranla yenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "42-konya-firin-kebabi",
+      "name": "Konya Fırın Kebabı",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Tescilli (mahreç) kebap: kuzu ya da koyunun kemiksiz kol, gerdan ve kaburga eti yalnızca tuzla, bakır tepside odun ateşli taş fırında saatlerce pişirilir. Pide üstünde kuru soğanla sıcak yenir; adı Mesnevî'de geçer.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "The Konya News"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "42-konya-tiridi",
+      "name": "Konya Tiridi",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Tescilli (mahreç) yemek: tandır ekmeği lokmaları kuzu haşlamasının suyuyla ıslatılır, üzerine sarımsaklı yoğurt, soğan, domates, biber ve didiklenmiş et konur; sumak, nane ve maydanozla bitirilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "The Konya News"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "42-konya-bamya-corbasi",
+      "name": "Konya Bamya Çorbası",
+      "category": "corba",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Tescilli (mahreç) çorba: tüyleri alınmış kuru çiçek bamya limon tuzlu suda haşlanır, kuzu eti, kemik suyu ve salçayla pişirilir. Ekşimsi tadıyla düğün ve davet sofralarının çorbasıdır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "CNN Türk"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "42-konya-yag-somunu",
+      "name": "Konya Yağ Somunu",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Tescilli (mahreç) hamur işi: mayalanmış hamur açılıp tereyağı ve isteğe göre küflü (gövermiş) peynir, kaşar, sucuk ya da kavurmayla odun fırınında pişirilir; tahin helvalı tatlı türü de yapılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Karar",
+        "YouTube: Milliyiyici"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "42-konya-bicakarasi",
+      "name": "Konya Bıçakarası",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Tescilli (mahreç) pide: ince ve uzun açılan hamura iki bıçakla kıyılmış et, domates ve biber yayılır, meşe odunlu taş fırında pişirilip beş altı parçaya kesilir; közlenmiş biberle sıcak yenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "wowcappadocia.com"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "42-konya-hosmerimi",
+      "name": "Konya Höşmerimi",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Tescilli (mahreç) tatlı: kaymak ve tereyağında un pembeleşene dek kavrulur, ılık süt ve şekerle koyulaştırılıp tabakta biçimlendirilir ve sıcak servis edilir; üzerine isteğe göre fıstık ya da ceviz konur.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "42-aksehir-kirazi",
+      "name": "Akşehir Kirazı",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Tescilli (menşe adı) geç olgunlaşan iri kiraz; kabuğu koyu kırmızı, eti daha açık renkli, yörede Napolyon diye de anılır. Akşehir Gölü ile Sultan Dağları arasındaki köylerde yetişir; hasat yaklaşık 20 Haziran-20 Temmuz arası.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Posta"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "42-eregli-kuru-kayisi-yahnisi",
+      "name": "Ereğli Kuru Kayısı Yahnisi",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Tescilli (mahreç) yemek: kuşbaşı et tereyağında kavrulup kuru kayısı, su ve şekerle pişirilir; tatlı-tuzlu bir yahni. Ereğli'de düğün, bayram ve misafir sofralarında yapılır. Gitmeden bakılmalı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-21"
+    }
+  ],
+  "venues": [
+    {
+      "id": "42-maruf-turbeonu-lokantasi",
+      "name": "Maruf Türbeönü Lokantası",
+      "district": "Karatay",
+      "address": "Şehit Nazım Bey Caddesi, Mevlâna Müzesi çevresi, Karatay",
+      "lat": 37.8718,
+      "lon": 32.5046,
+      "foods": [
+        "42-konya-bamya-corbasi",
+        "42-konya-firin-kebabi",
+        "42-konya-tiridi",
+        "42-konya-etliekmek",
+        "42-konya-yag-somunu"
+      ],
+      "why": "Mevlâna Müzesi yakınında esnaf lokantası; Türkiye Kültür Yolu Festivali'nin Temmuz 2026'da açıkladığı 53 Konya lezzet noktası arasında, bamya çorbası, fırın kebabı, tirit ve etliekmekle anılıyor.",
+      "sources": [
+        "Habertürk",
+        "Takvim",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "42-sendagli-yag-somunu",
+      "name": "Hasan Şendağlı Yağ Somunu",
+      "district": "Karatay",
+      "address": "Şerafettin Camii yanı, Karatay",
+      "lat": null,
+      "lon": null,
+      "foods": [
+        "42-konya-yag-somunu"
+      ],
+      "why": "Şerafettin Camii'nin yanında 1939'dan beri aynı yerde çalıştığını söyleyen aile fırını; yağ somununu odun fırınında küflü peynir, kavurma ya da Bozkır tahinli helvayla yapıyor. Adı birkaç adreste geçiyor; doğru şube gitmeden bakılmalı.",
+      "sources": [
+        "Karar",
+        "Gazete Vatan",
+        "YouTube: Milliyiyici"
+      ],
+      "verifiedOn": "2026-12-21"
+    }
+  ]
+}

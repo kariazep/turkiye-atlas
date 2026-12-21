@@ -1,0 +1,897 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "fetchedOn": "2026-12-14",
+  "iso": "TR-75",
+  "tagQuery": "ok",
+  "nameQuery": "skipped",
+  "servers": {
+    "tag": "overpass-api.de",
+    "name": null
+  },
+  "count": 77,
+  "elements": [
+    {
+      "osm": "node/12522462789",
+      "name": "142",
+      "lat": 41.0869646,
+      "lon": 43.4498309,
+      "tags": {
+        "name": "142",
+        "historic": "boundary_stone"
+      }
+    },
+    {
+      "osm": "node/12522462783",
+      "name": "146",
+      "lat": 41.1197254,
+      "lon": 43.4586267,
+      "tags": {
+        "name": "146",
+        "historic": "boundary_stone"
+      }
+    },
+    {
+      "osm": "node/12522462782",
+      "name": "147",
+      "lat": 41.1219289,
+      "lon": 43.466119,
+      "tags": {
+        "name": "147",
+        "historic": "boundary_stone"
+      }
+    },
+    {
+      "osm": "way/120515927",
+      "name": "Altaş Kalesi",
+      "lat": 41.1605089,
+      "lon": 42.8818226,
+      "tags": {
+        "name": "Altaş Kalesi",
+        "alt_name": "Ur Kalesi",
+        "tourism": "attraction",
+        "historic": "ruins"
+      }
+    },
+    {
+      "osm": "way/120515939",
+      "name": "Altaş Kalesi",
+      "lat": 41.16068,
+      "lon": 42.8817673,
+      "tags": {
+        "name": "Altaş Kalesi",
+        "alt_name": "Ur Kalesi",
+        "tourism": "attraction",
+        "historic": "ruins"
+      }
+    },
+    {
+      "osm": "node/3762904244",
+      "name": "Altin Mutfak",
+      "lat": 41.1099141,
+      "lon": 42.7055412,
+      "tags": {
+        "name": "Altin Mutfak",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/6631915633",
+      "name": "Anatolia Hotel",
+      "lat": 41.1067989,
+      "lon": 42.7060369,
+      "tags": {
+        "name": "Anatolia Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "node/1352202740",
+      "name": "Ardahan Kalesi",
+      "lat": 41.1180768,
+      "lon": 42.7037085,
+      "tags": {
+        "name": "Ardahan Kalesi",
+        "name:en": "Ardahan Castle",
+        "tourism": "attraction",
+        "historic": "castle",
+        "wikidata": "Q6034823",
+        "wikipedia": "tr:Ardahan Kalesi"
+      }
+    },
+    {
+      "osm": "node/7794383946",
+      "name": "Ardahan Polis Evi",
+      "lat": 41.1130961,
+      "lon": 42.7023891,
+      "tags": {
+        "name": "Ardahan Polis Evi",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "osm": "node/10768547805",
+      "name": "Ardahan Posof Ogretmenevi",
+      "lat": 41.5089176,
+      "lon": 42.7262056,
+      "tags": {
+        "name": "Ardahan Posof Ogretmenevi",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "osm": "relation/18585046",
+      "name": "Ardahan Posof Yaban Hayatı Geliştirme Sahası",
+      "lat": 41.4797584,
+      "lon": 42.763773,
+      "tags": {
+        "name": "Ardahan Posof Yaban Hayatı Geliştirme Sahası",
+        "leisure": "nature_reserve"
+      }
+    },
+    {
+      "osm": "way/111876462",
+      "name": "Armutveren Gölü",
+      "lat": 41.5740957,
+      "lon": 42.7954252,
+      "tags": {
+        "name": "Armutveren Gölü",
+        "natural": "water"
+      }
+    },
+    {
+      "osm": "node/4893542259",
+      "name": "Atatürk Silüeti",
+      "lat": 41.3658426,
+      "lon": 42.8097732,
+      "tags": {
+        "name": "Atatürk Silüeti",
+        "name:en": "Silhouette of Ataturk",
+        "tourism": "attraction"
+      }
+    },
+    {
+      "osm": "node/12168084401",
+      "name": "Belediye Konuk Evi",
+      "lat": 41.3414984,
+      "lon": 42.8380748,
+      "tags": {
+        "name": "Belediye Konuk Evi",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "node/12863977208",
+      "name": "Belediye Sosyal tesisler",
+      "lat": 41.0994865,
+      "lon": 43.2402494,
+      "tags": {
+        "name": "Belediye Sosyal tesisler",
+        "amenity": "cafe",
+        "cuisine": "turkish"
+      }
+    },
+    {
+      "osm": "node/6017925086",
+      "name": "Bungalov",
+      "lat": 41.1006638,
+      "lon": 43.2426893,
+      "tags": {
+        "name": "Bungalov",
+        "name:en": "Bungalows",
+        "tourism": "apartment"
+      }
+    },
+    {
+      "osm": "node/11010933859",
+      "name": "Butik Ardahan Otel",
+      "lat": 41.1112571,
+      "lon": 42.7039233,
+      "tags": {
+        "name": "Butik Ardahan Otel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "way/1025337781",
+      "name": "Çaybaşı Cemevi",
+      "lat": 41.3349682,
+      "lon": 42.8368119,
+      "tags": {
+        "name": "Çaybaşı Cemevi",
+        "amenity": "place_of_worship",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "relation/371040",
+      "name": "Çıldır Gölü",
+      "lat": 41.019378,
+      "lon": 43.2322772,
+      "tags": {
+        "name": "Çıldır Gölü",
+        "name:tr": "Çıldır Gölü",
+        "name:en": "Lake Çıldır",
+        "natural": "water",
+        "water": "lake",
+        "wikidata": "Q272986",
+        "wikipedia": "tr:Çıldır Gölü"
+      }
+    },
+    {
+      "osm": "way/692398940",
+      "name": "Çürük Göl",
+      "lat": 41.4739238,
+      "lon": 42.6130169,
+      "tags": {
+        "name": "Çürük Göl",
+        "natural": "water",
+        "water": "lake"
+      }
+    },
+    {
+      "osm": "way/1025034838",
+      "name": "Damal Cemevi",
+      "lat": 41.3425091,
+      "lon": 42.8390064,
+      "tags": {
+        "name": "Damal Cemevi",
+        "amenity": "place_of_worship",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/120447551",
+      "name": "Damal Merkez Camii",
+      "lat": 41.34117,
+      "lon": 42.8538745,
+      "tags": {
+        "name": "Damal Merkez Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/305817002",
+      "name": "Dervişbey Sakal-ı Şerif Camii",
+      "lat": 41.1151088,
+      "lon": 42.70382,
+      "tags": {
+        "name": "Dervişbey Sakal-ı Şerif Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Ardahan",
+        "wikidata": "Q6034664",
+        "wikipedia": "tr:Derviş Bey Camii"
+      }
+    },
+    {
+      "osm": "way/121261420",
+      "name": "Emiroğlu Tabyası",
+      "lat": 41.103757,
+      "lon": 42.7732345,
+      "tags": {
+        "name": "Emiroğlu Tabyası",
+        "name:en": "Emiroğlu Redoubt",
+        "historic": "ruins"
+      }
+    },
+    {
+      "osm": "way/305817005",
+      "name": "Gülbahar Hanım Cami",
+      "lat": 41.1136045,
+      "lon": 42.7071411,
+      "tags": {
+        "name": "Gülbahar Hanım Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Ardahan"
+      }
+    },
+    {
+      "osm": "way/692398931",
+      "name": "Günbatan Köyü Cami",
+      "lat": 41.4754736,
+      "lon": 42.608038,
+      "tags": {
+        "name": "Günbatan Köyü Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/662891336",
+      "name": "Hoca Ahmet Yesevi Camii",
+      "lat": 41.1340723,
+      "lon": 42.7752478,
+      "tags": {
+        "name": "Hoca Ahmet Yesevi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/120954229",
+      "name": "Hurgeşen Gölü",
+      "lat": 41.4831855,
+      "lon": 42.6334218,
+      "tags": {
+        "name": "Hurgeşen Gölü",
+        "natural": "water"
+      }
+    },
+    {
+      "osm": "node/3762667302",
+      "name": "İpekyolu",
+      "lat": 41.1082508,
+      "lon": 42.705242,
+      "tags": {
+        "name": "İpekyolu",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "node/7274580744",
+      "name": "Kafkas Arı",
+      "lat": 41.1090551,
+      "lon": 42.7055283,
+      "tags": {
+        "name": "Kafkas Arı",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "node/12158432336",
+      "name": "Karadeniz Çıldır Taş Fırını",
+      "lat": 41.1238327,
+      "lon": 43.1378362,
+      "tags": {
+        "name": "Karadeniz Çıldır Taş Fırını",
+        "shop": "bakery"
+      }
+    },
+    {
+      "osm": "way/305817008",
+      "name": "Karagöl Mahallesi Cami",
+      "lat": 41.1080248,
+      "lon": 42.7003704,
+      "tags": {
+        "name": "Karagöl Mahallesi Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Ardahan"
+      }
+    },
+    {
+      "osm": "relation/15712675",
+      "name": "Kayabeyi Baraj Gölü",
+      "lat": 41.182878,
+      "lon": 43.079706,
+      "tags": {
+        "name": "Kayabeyi Baraj Gölü",
+        "name:tr": "Kayabeyi Baraj Gölü",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/1009557862",
+      "name": "Kayabeyi Barajı",
+      "lat": 41.1992404,
+      "lon": 43.1139865,
+      "tags": {
+        "name": "Kayabeyi Barajı",
+        "name:tr": "Kayabeyi Barajı",
+        "waterway": "dam",
+        "wikidata": "Q20472145",
+        "wikipedia": "tr:Kayabeyi Barajı ve Hidroelektrik Santrali"
+      }
+    },
+    {
+      "osm": "way/121514437",
+      "name": "Kayabeyi Kilisesi",
+      "lat": 41.2069922,
+      "lon": 43.1356835,
+      "tags": {
+        "name": "Kayabeyi Kilisesi",
+        "name:en": "Chaisi Church",
+        "historic": "church",
+        "amenity": "place_of_worship",
+        "religion": "christian",
+        "building": "church",
+        "wikidata": "Q65293153",
+        "wikipedia": "tr:Çaisi Kilisesi"
+      }
+    },
+    {
+      "osm": "way/121514432",
+      "name": "Kazan Kale",
+      "lat": 41.1483315,
+      "lon": 42.7901222,
+      "tags": {
+        "name": "Kazan Kale",
+        "historic": "ruins"
+      }
+    },
+    {
+      "osm": "node/6996764990",
+      "name": "Kıl çadir",
+      "lat": 41.0804529,
+      "lon": 43.1397936,
+      "tags": {
+        "name": "Kıl çadir",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/4720099516",
+      "name": "Kırnav Kalesi",
+      "lat": 41.199985,
+      "lon": 42.8399416,
+      "tags": {
+        "name": "Kırnav Kalesi",
+        "historic": "castle"
+      }
+    },
+    {
+      "osm": "way/121514433",
+      "name": "Kırnav Kalesi",
+      "lat": 41.2001687,
+      "lon": 42.8399695,
+      "tags": {
+        "name": "Kırnav Kalesi",
+        "historic": "ruins"
+      }
+    },
+    {
+      "osm": "way/120914031",
+      "name": "Kışlahanak Kalesi",
+      "lat": 41.2633506,
+      "lon": 42.8268336,
+      "tags": {
+        "name": "Kışlahanak Kalesi",
+        "historic": "ruins"
+      }
+    },
+    {
+      "osm": "way/120914032",
+      "name": "Kışlahanak Kalesi",
+      "lat": 41.2629224,
+      "lon": 42.8268854,
+      "tags": {
+        "name": "Kışlahanak Kalesi",
+        "historic": "ruins"
+      }
+    },
+    {
+      "osm": "way/311144894",
+      "name": "Kinzi Kalesi",
+      "lat": 41.0635912,
+      "lon": 42.375665,
+      "tags": {
+        "name": "Kinzi Kalesi",
+        "tourism": "attraction",
+        "historic": "ruins",
+        "wikidata": "Q119166160",
+        "wikipedia": "tr:Kinzi Kalesi"
+      }
+    },
+    {
+      "osm": "way/1096773631",
+      "name": "Kol Kalesi",
+      "lat": 41.4415944,
+      "lon": 42.6307042,
+      "tags": {
+        "name": "Kol Kalesi",
+        "alt_name": "Kveli Kalesi;Kuveli Kalesi",
+        "historic": "castle",
+        "wikidata": "Q7265250",
+        "wikipedia": "tr:Kol Kalesi"
+      }
+    },
+    {
+      "osm": "way/1456552913",
+      "name": "Konukevi",
+      "lat": 41.1351708,
+      "lon": 42.7797224,
+      "tags": {
+        "name": "Konukevi",
+        "tourism": "guest_house",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "relation/17664015",
+      "name": "Kotanlı 2 Baraj Gölü",
+      "lat": 41.1594006,
+      "lon": 42.9942937,
+      "tags": {
+        "name": "Kotanlı 2 Baraj Gölü",
+        "name:tr": "Kotanlı 2 Baraj Gölü",
+        "name:en": "Kotanlı 2 Reservoir",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/945739493",
+      "name": "Kotanlı 2 Barajı",
+      "lat": 41.162932,
+      "lon": 43.0235582,
+      "tags": {
+        "name": "Kotanlı 2 Barajı",
+        "name:tr": "Kotanlı 2 Barajı",
+        "name:en": "Kotanlı 2 Dam",
+        "waterway": "dam"
+      }
+    },
+    {
+      "osm": "relation/17600474",
+      "name": "Köroğlu Baraj Gölü",
+      "lat": 41.1695038,
+      "lon": 42.9381374,
+      "tags": {
+        "name": "Köroğlu Baraj Gölü",
+        "name:tr": "Köroğlu Baraj Gölü",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/1009549102",
+      "name": "Köroğlu Barajı",
+      "lat": 41.1675886,
+      "lon": 42.9565675,
+      "tags": {
+        "name": "Köroğlu Barajı",
+        "name:tr": "Köroğlu Barajı",
+        "alt_name": "Kayabeyi Barajı",
+        "waterway": "dam"
+      }
+    },
+    {
+      "osm": "node/4272108390",
+      "name": "Kuzey Yildizi",
+      "lat": 41.0975734,
+      "lon": 42.6692934,
+      "tags": {
+        "name": "Kuzey Yildizi",
+        "tourism": "hotel",
+        "wikidata": "Q111998951"
+      }
+    },
+    {
+      "osm": "node/14203580301",
+      "name": "Lūle kebabı",
+      "lat": 41.1269774,
+      "lon": 43.1345341,
+      "tags": {
+        "name": "Lūle kebabı",
+        "amenity": "restaurant",
+        "cuisine": "turkish"
+      }
+    },
+    {
+      "osm": "way/120402613",
+      "name": "Merkez Camii",
+      "lat": 41.1108217,
+      "lon": 42.7045446,
+      "tags": {
+        "name": "Merkez Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/10768547706",
+      "name": "Merve lokantasi",
+      "lat": 41.509627,
+      "lon": 42.7276678,
+      "tags": {
+        "name": "Merve lokantasi",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/305817004",
+      "name": "Mevlüt Efendi Camii",
+      "lat": 41.1180321,
+      "lon": 42.6999115,
+      "tags": {
+        "name": "Mevlüt Efendi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Ardahan",
+        "wikidata": "Q6539122",
+        "wikipedia": "tr:Yanık Camii"
+      }
+    },
+    {
+      "osm": "way/305817007",
+      "name": "Nalbantlar Cami",
+      "lat": 41.1069546,
+      "lon": 42.7100648,
+      "tags": {
+        "name": "Nalbantlar Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Ardahan"
+      }
+    },
+    {
+      "osm": "way/120642215",
+      "name": "Ordu Cami",
+      "lat": 41.1176257,
+      "lon": 42.7009837,
+      "tags": {
+        "name": "Ordu Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Ardahan"
+      }
+    },
+    {
+      "osm": "node/7274580741",
+      "name": "Otantik Cafe",
+      "lat": 41.1125786,
+      "lon": 42.7025991,
+      "tags": {
+        "name": "Otantik Cafe",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "node/3105002259",
+      "name": "Otel Ateş",
+      "lat": 41.5096382,
+      "lon": 42.7276978,
+      "tags": {
+        "name": "Otel Ateş",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "way/546904478",
+      "name": "OVAPINAR KÖYÜ YENİ CAMİİ",
+      "lat": 41.0705696,
+      "lon": 42.6076094,
+      "tags": {
+        "name": "OVAPINAR KÖYÜ YENİ CAMİİ",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/305817013",
+      "name": "Posof Merkez Cami",
+      "lat": 41.5090675,
+      "lon": 42.7282694,
+      "tags": {
+        "name": "Posof Merkez Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Posof",
+        "addr:city": "Ardahan"
+      }
+    },
+    {
+      "osm": "way/120666271",
+      "name": "Putka Gölü",
+      "lat": 41.1299797,
+      "lon": 42.7681451,
+      "tags": {
+        "name": "Putka Gölü",
+        "natural": "water"
+      }
+    },
+    {
+      "osm": "way/121261431",
+      "name": "Ramazan Tabyası",
+      "lat": 41.1519734,
+      "lon": 42.7136417,
+      "tags": {
+        "name": "Ramazan Tabyası",
+        "name:en": "Ramazan Redoubt",
+        "historic": "ruins"
+      }
+    },
+    {
+      "osm": "node/4437643590",
+      "name": "Ruins",
+      "lat": 41.1971291,
+      "lon": 42.8329054,
+      "tags": {
+        "name": "Ruins",
+        "name:tr": "Ruins",
+        "historic": "castle"
+      }
+    },
+    {
+      "osm": "node/6355906688",
+      "name": "Saydan Kafe-Restoran",
+      "lat": 41.5097702,
+      "lon": 42.7281216,
+      "tags": {
+        "name": "Saydan Kafe-Restoran",
+        "name:en": "Saydan Cafe & Restaurant",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/10044920624",
+      "name": "Sensop Kilisesi",
+      "lat": 41.2974327,
+      "lon": 43.1369805,
+      "tags": {
+        "name": "Sensop Kilisesi",
+        "name:en": "Sensop Church",
+        "historic": "church"
+      }
+    },
+    {
+      "osm": "way/1027633725",
+      "name": "Seyitören Cemevi",
+      "lat": 41.3874179,
+      "lon": 42.8049328,
+      "tags": {
+        "name": "Seyitören Cemevi",
+        "amenity": "place_of_worship",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "node/14119638401",
+      "name": "Seytan Kalesi'ne bakan seyir platformu",
+      "lat": 41.1514896,
+      "lon": 43.1399534,
+      "tags": {
+        "name": "Seytan Kalesi'ne bakan seyir platformu",
+        "tourism": "viewpoint"
+      }
+    },
+    {
+      "osm": "way/305817009",
+      "name": "Site Cami",
+      "lat": 41.1060909,
+      "lon": 42.6923534,
+      "tags": {
+        "name": "Site Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Ardahan"
+      }
+    },
+    {
+      "osm": "node/12158432461",
+      "name": "Şark Döner",
+      "lat": 41.1126749,
+      "lon": 42.7018625,
+      "tags": {
+        "name": "Şark Döner",
+        "amenity": "fast_food"
+      }
+    },
+    {
+      "osm": "way/120306806",
+      "name": "Şeytan Kalesi",
+      "lat": 41.1540627,
+      "lon": 43.1320073,
+      "tags": {
+        "name": "Şeytan Kalesi",
+        "name:en": "Devil's Castle",
+        "tourism": "attraction",
+        "historic": "castle",
+        "wikidata": "Q12870139",
+        "wikipedia": "tr:Şeytan Kalesi"
+      }
+    },
+    {
+      "osm": "way/548212261",
+      "name": "Tepeler Köyü Camii",
+      "lat": 41.0654543,
+      "lon": 42.5748051,
+      "tags": {
+        "name": "Tepeler Köyü Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/121514434",
+      "name": "Veli Kalesi",
+      "lat": 41.1563263,
+      "lon": 42.9792613,
+      "tags": {
+        "name": "Veli Kalesi",
+        "name:en": "Veli Castle",
+        "alt_name": "Sevimli Kalesi",
+        "historic": "ruins",
+        "wikidata": "Q6101472",
+        "wikipedia": "tr:Veli Kalesi"
+      }
+    },
+    {
+      "osm": "way/692398935",
+      "name": "Yaryalux",
+      "lat": 41.476468,
+      "lon": 42.6128365,
+      "tags": {
+        "name": "Yaryalux",
+        "natural": "water",
+        "water": "lake"
+      }
+    },
+    {
+      "osm": "node/6355993992",
+      "name": "Yemen kahvesi",
+      "lat": 41.1141515,
+      "lon": 42.7002765,
+      "tags": {
+        "name": "Yemen kahvesi",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "node/10044920625",
+      "name": "Zegani Kilisesi",
+      "lat": 41.2662472,
+      "lon": 43.0880302,
+      "tags": {
+        "name": "Zegani Kilisesi",
+        "name:en": "Zegani Church",
+        "alt_name": "Zaki Church",
+        "historic": "church"
+      }
+    },
+    {
+      "osm": "relation/19947386",
+      "name": "ერუშეთის ეროვნული პარკი",
+      "lat": 41.4782625,
+      "lon": 42.924684,
+      "tags": {
+        "name": "ერუშეთის ეროვნული პარკი",
+        "name:en": "Erusheti National Park",
+        "leisure": "nature_reserve"
+      }
+    },
+    {
+      "osm": "relation/4011904",
+      "name": "კარწახის ტბა / Aktaş Gölü",
+      "lat": 41.2112931,
+      "lon": 43.2112489,
+      "tags": {
+        "name": "კარწახის ტბა / Aktaş Gölü",
+        "name:tr": "Aktaş Gölü",
+        "name:en": "Kartsakhi Lake",
+        "natural": "water",
+        "water": "lake",
+        "wikidata": "Q3486560",
+        "wikipedia": "tr:Aktaş Gölü"
+      }
+    },
+    {
+      "osm": "relation/10035223",
+      "name": "ჯავახეთის ეროვნული პარკი",
+      "lat": 41.191321,
+      "lon": 43.3649398,
+      "tags": {
+        "name": "ჯავახეთის ეროვნული პარკი",
+        "name:en": "Javakheti National Park",
+        "leisure": "nature_reserve"
+      }
+    }
+  ]
+}

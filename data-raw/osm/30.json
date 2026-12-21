@@ -1,0 +1,1546 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "fetchedOn": "2026-12-14",
+  "iso": "TR-30",
+  "tagQuery": "ok",
+  "nameQuery": "skipped",
+  "servers": {
+    "tag": "overpass-api.de",
+    "name": null
+  },
+  "count": 134,
+  "elements": [
+    {
+      "osm": "node/6605419197",
+      "name": "abdullah kocali",
+      "lat": 37.4806467,
+      "lon": 44.3023733,
+      "tags": {
+        "name": "abdullah kocali",
+        "name:en": "Abdullah alkan",
+        "tourism": "caravan_site"
+      }
+    },
+    {
+      "osm": "node/4903681721",
+      "name": "Adana Kebapçısı",
+      "lat": 37.5720614,
+      "lon": 44.2815469,
+      "tags": {
+        "name": "Adana Kebapçısı",
+        "amenity": "restaurant",
+        "cuisine": "kebab",
+        "addr:street": "Cengiz Topel Caddesi"
+      }
+    },
+    {
+      "osm": "way/690482904",
+      "name": "Akalın Köyü Cami",
+      "lat": 37.5641537,
+      "lon": 44.2454771,
+      "tags": {
+        "name": "Akalın Köyü Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/4845953121",
+      "name": "Akasya Döner",
+      "lat": 37.5710909,
+      "lon": 44.2831786,
+      "tags": {
+        "name": "Akasya Döner",
+        "amenity": "fast_food",
+        "addr:street": "Cengiz Topel Caddesi"
+      }
+    },
+    {
+      "osm": "way/690482754",
+      "name": "Aksu Köyü Cami",
+      "lat": 37.5484948,
+      "lon": 44.2236486,
+      "tags": {
+        "name": "Aksu Köyü Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/221688157",
+      "name": "Anadağ",
+      "lat": 37.0194916,
+      "lon": 44.2499325,
+      "tags": {
+        "name": "Anadağ",
+        "historic": "ruins",
+        "landuse": "residential"
+      }
+    },
+    {
+      "osm": "node/4873352821",
+      "name": "Aryen Çay Evi",
+      "lat": 37.5689634,
+      "lon": 44.285674,
+      "tags": {
+        "name": "Aryen Çay Evi",
+        "amenity": "cafe",
+        "addr:street": "Cengiz Topel Caddesi"
+      }
+    },
+    {
+      "osm": "way/510259033",
+      "name": "Aslandağ Baraj Gölü",
+      "lat": 37.3520104,
+      "lon": 44.4301808,
+      "tags": {
+        "name": "Aslandağ Baraj Gölü",
+        "name:en": "Aslandağ Reservoir",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/510259030",
+      "name": "Aslandağ Barajı",
+      "lat": 37.3413918,
+      "lon": 44.4328644,
+      "tags": {
+        "name": "Aslandağ Barajı",
+        "name:en": "Aslandağ Dam",
+        "waterway": "dam",
+        "wikidata": "Q15192693",
+        "wikipedia": "en:Aslandağ Dam"
+      }
+    },
+    {
+      "osm": "node/10810641499",
+      "name": "Avazem",
+      "lat": 37.5720043,
+      "lon": 44.2842671,
+      "tags": {
+        "name": "Avazem",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "node/5534218701",
+      "name": "Balkaya Rüzgar Mağarası",
+      "lat": 37.1401105,
+      "lon": 44.2495223,
+      "tags": {
+        "name": "Balkaya Rüzgar Mağarası",
+        "natural": "cave_entrance",
+        "addr:district": "Şemdinli",
+        "addr:city": "Hakkari"
+      }
+    },
+    {
+      "osm": "node/4158791105",
+      "name": "Banya Nergizin",
+      "lat": 37.0558644,
+      "lon": 44.3515583,
+      "tags": {
+        "name": "Banya Nergizin",
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "osm": "node/4657858842",
+      "name": "Bay Kalesi",
+      "lat": 37.5552269,
+      "lon": 43.732667,
+      "tags": {
+        "name": "Bay Kalesi",
+        "name:tr": "Bay Kalesi",
+        "name:en": "Bay Castle",
+        "tourism": "attraction",
+        "historic": "castle"
+      }
+    },
+    {
+      "osm": "way/1060499255",
+      "name": "Beyyurdu Baraj Gölü",
+      "lat": 37.3299004,
+      "lon": 44.4421971,
+      "tags": {
+        "name": "Beyyurdu Baraj Gölü",
+        "name:en": "Beyyurdu Reservoir",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/1060499258",
+      "name": "Beyyurdu Barajı",
+      "lat": 37.32019,
+      "lon": 44.4472316,
+      "tags": {
+        "name": "Beyyurdu Barajı",
+        "name:en": "Beyyurdu Dam",
+        "waterway": "dam",
+        "wikidata": "Q15198860",
+        "wikipedia": "en:Beyyurdu Dam"
+      }
+    },
+    {
+      "osm": "node/6402705063",
+      "name": "BİZBİZE CAFE & PİZZA",
+      "lat": 37.3072879,
+      "lon": 44.5723623,
+      "tags": {
+        "name": "BİZBİZE CAFE & PİZZA",
+        "amenity": "cafe",
+        "cuisine": "pizza;italian;mexican;burger;coffee_shop",
+        "addr:street": "cumhuriyet caddesi",
+        "addr:district": "şemdinli",
+        "addr:city": "Hakkari"
+      }
+    },
+    {
+      "osm": "way/690352541",
+      "name": "Bölük Köyü Cami",
+      "lat": 37.6158457,
+      "lon": 44.302329,
+      "tags": {
+        "name": "Bölük Köyü Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/4814875424",
+      "name": "Börekçim",
+      "lat": 37.5728354,
+      "lon": 44.2812545,
+      "tags": {
+        "name": "Börekçim",
+        "amenity": "fast_food",
+        "addr:street": "Cengiz Topel Caddesi"
+      }
+    },
+    {
+      "osm": "way/690353178",
+      "name": "Bulgurlu Köyü Cami",
+      "lat": 37.6068298,
+      "lon": 44.2959259,
+      "tags": {
+        "name": "Bulgurlu Köyü Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/4834139921",
+      "name": "Burger Max",
+      "lat": 37.5698737,
+      "lon": 44.28425,
+      "tags": {
+        "name": "Burger Max",
+        "amenity": "fast_food",
+        "addr:street": "Cengiz Topel Caddesi"
+      }
+    },
+    {
+      "osm": "node/4874387022",
+      "name": "Cafe Mis",
+      "lat": 37.5707566,
+      "lon": 44.2832137,
+      "tags": {
+        "name": "Cafe Mis",
+        "amenity": "cafe",
+        "addr:street": "Cengiz Topel Caddesi"
+      }
+    },
+    {
+      "osm": "way/262604873",
+      "name": "Cami",
+      "lat": 37.3235435,
+      "lon": 44.6703898,
+      "tags": {
+        "name": "Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/4951162842",
+      "name": "Celal Usta",
+      "lat": 37.5704292,
+      "lon": 44.2843777,
+      "tags": {
+        "name": "Celal Usta",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/510458206",
+      "name": "Cennet Cehennem Buzul Gölü",
+      "lat": 37.5010683,
+      "lon": 43.9861444,
+      "tags": {
+        "name": "Cennet Cehennem Buzul Gölü",
+        "natural": "water",
+        "water": "lake"
+      }
+    },
+    {
+      "osm": "way/1416791865",
+      "name": "Cennet Cehennem Vadisi",
+      "lat": 37.5220853,
+      "lon": 43.9740987,
+      "tags": {
+        "name": "Cennet Cehennem Vadisi",
+        "natural": "valley"
+      }
+    },
+    {
+      "osm": "relation/11754653",
+      "name": "Cilo ve Sat Dağları Millî Parkı",
+      "lat": 37.4013866,
+      "lon": 44.1554869,
+      "tags": {
+        "name": "Cilo ve Sat Dağları Millî Parkı",
+        "name:en": "Hakkâri Cilo and Sat Mountains National Park",
+        "leisure": "nature_reserve",
+        "wikidata": "Q99647256",
+        "wikipedia": "tr:Hakkâri Cilo ve Sat Dağları Millî Parkı"
+      }
+    },
+    {
+      "osm": "node/4845317324",
+      "name": "Coffee Times",
+      "lat": 37.571328,
+      "lon": 44.2832983,
+      "tags": {
+        "name": "Coffee Times",
+        "amenity": "cafe",
+        "addr:street": "Nedim Zeydan Caddesi"
+      }
+    },
+    {
+      "osm": "node/14133788601",
+      "name": "Çay Bahçe",
+      "lat": 37.5782196,
+      "lon": 43.7327609,
+      "tags": {
+        "name": "Çay Bahçe",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "node/4809108222",
+      "name": "Çaycı Remzi",
+      "lat": 37.5691493,
+      "lon": 44.2851212,
+      "tags": {
+        "name": "Çaycı Remzi",
+        "amenity": "cafe",
+        "cuisine": "tea",
+        "addr:street": "Cengiz Topel Caddesi"
+      }
+    },
+    {
+      "osm": "node/4809108421",
+      "name": "Çaycı Ziya Dayı",
+      "lat": 37.57133,
+      "lon": 44.2833754,
+      "tags": {
+        "name": "Çaycı Ziya Dayı",
+        "amenity": "cafe",
+        "cuisine": "tea",
+        "addr:street": "Nedim Zeydan Caddesi"
+      }
+    },
+    {
+      "osm": "node/8988119921",
+      "name": "Çeşme",
+      "lat": 37.3057697,
+      "lon": 43.996581,
+      "tags": {
+        "name": "Çeşme",
+        "natural": "spring"
+      }
+    },
+    {
+      "osm": "node/9014961922",
+      "name": "Çeşme",
+      "lat": 37.2770187,
+      "lon": 43.9486546,
+      "tags": {
+        "name": "Çeşme",
+        "natural": "spring"
+      }
+    },
+    {
+      "osm": "node/4800946721",
+      "name": "Çorbacımm",
+      "lat": 37.5711208,
+      "lon": 44.2827651,
+      "tags": {
+        "name": "Çorbacımm",
+        "amenity": "restaurant",
+        "addr:street": "Cengiz Topel Caddesi"
+      }
+    },
+    {
+      "osm": "way/1268352475",
+      "name": "Çöken evlerin yeri",
+      "lat": 37.3029763,
+      "lon": 43.8758555,
+      "tags": {
+        "name": "Çöken evlerin yeri",
+        "name:tr": "Uzundere",
+        "historic": "ruins"
+      }
+    },
+    {
+      "osm": "way/226711938",
+      "name": "Daholan Buzul Gölü",
+      "lat": 37.3580232,
+      "lon": 44.2024768,
+      "tags": {
+        "name": "Daholan Buzul Gölü",
+        "natural": "water",
+        "water": "lake"
+      }
+    },
+    {
+      "osm": "node/13019399052",
+      "name": "Daholan Buzul Gölü Kaya Resimleri",
+      "lat": 37.3584587,
+      "lon": 44.2013486,
+      "tags": {
+        "name": "Daholan Buzul Gölü Kaya Resimleri",
+        "historic": "archaeological_site",
+        "natural": "rock"
+      }
+    },
+    {
+      "osm": "node/4845953221",
+      "name": "Damak Pastanesi",
+      "lat": 37.5710528,
+      "lon": 44.2832247,
+      "tags": {
+        "name": "Damak Pastanesi",
+        "amenity": "cafe",
+        "addr:street": "Cengiz Topel Caddesi"
+      }
+    },
+    {
+      "osm": "way/275609121",
+      "name": "Derecik Merkez Camii",
+      "lat": 37.0719625,
+      "lon": 44.3194412,
+      "tags": {
+        "name": "Derecik Merkez Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/274979966",
+      "name": "Dez Kalesi",
+      "lat": 37.615418,
+      "lon": 43.8576707,
+      "tags": {
+        "name": "Dez Kalesi",
+        "historic": "ruins"
+      }
+    },
+    {
+      "osm": "way/322421450",
+      "name": "Dilekli Cami",
+      "lat": 37.53717,
+      "lon": 44.2455752,
+      "tags": {
+        "name": "Dilekli Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/11780296356",
+      "name": "Dilekli Kampı",
+      "lat": 37.5357908,
+      "lon": 44.2472881,
+      "tags": {
+        "name": "Dilekli Kampı",
+        "tourism": "camp_site",
+        "wikidata": "Q126189855"
+      }
+    },
+    {
+      "osm": "way/698757951",
+      "name": "Dilimli Baraj Gölü",
+      "lat": 37.6401469,
+      "lon": 44.3792292,
+      "tags": {
+        "name": "Dilimli Baraj Gölü",
+        "name:en": "Dilimli Reservoir",
+        "alt_name": "Yüksekova Baraj Gölü",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/660716129",
+      "name": "Dilimli Barajı",
+      "lat": 37.7291963,
+      "lon": 44.0857848,
+      "tags": {
+        "name": "Dilimli Barajı",
+        "waterway": "dam",
+        "wikidata": "Q2885113",
+        "wikipedia": "tr:Dilimli Barajı"
+      }
+    },
+    {
+      "osm": "way/686330670",
+      "name": "Dilimli Barajı",
+      "lat": 37.6209807,
+      "lon": 44.364643,
+      "tags": {
+        "name": "Dilimli Barajı",
+        "name:en": "Dilimli Dam",
+        "alt_name": "Yüksekova Barajı",
+        "waterway": "dam",
+        "wikidata": "Q2885113",
+        "wikipedia": "tr:Dilimli Barajı"
+      }
+    },
+    {
+      "osm": "node/4861098821",
+      "name": "Divan Pastanesi",
+      "lat": 37.5715785,
+      "lon": 44.2819038,
+      "tags": {
+        "name": "Divan Pastanesi",
+        "shop": "confectionery",
+        "addr:street": "Milli Egemenlik Caddesi"
+      }
+    },
+    {
+      "osm": "node/4809108423",
+      "name": "Diyarı Kebap",
+      "lat": 37.5700702,
+      "lon": 44.2840143,
+      "tags": {
+        "name": "Diyarı Kebap",
+        "amenity": "restaurant",
+        "cuisine": "turkish;steak_house;kebab",
+        "addr:street": "Cengiz Topel Caddesi"
+      }
+    },
+    {
+      "osm": "node/6605455586",
+      "name": "DOĜANLI KAMPI CAMII",
+      "lat": 37.4786609,
+      "lon": 44.2996322,
+      "tags": {
+        "name": "DOĜANLI KAMPI CAMII",
+        "amenity": "place_of_worship"
+      }
+    },
+    {
+      "osm": "node/4861093822",
+      "name": "Doğu Çorba ve Kavurma",
+      "lat": 37.5715112,
+      "lon": 44.281812,
+      "tags": {
+        "name": "Doğu Çorba ve Kavurma",
+        "amenity": "restaurant",
+        "addr:street": "Milli Egemenlik Caddesi"
+      }
+    },
+    {
+      "osm": "node/11826400543",
+      "name": "Doski Vadisi",
+      "lat": 37.419241,
+      "lon": 44.138641,
+      "tags": {
+        "name": "Doski Vadisi",
+        "name:tr": "Doski Vadisi",
+        "natural": "valley",
+        "addr:street": "Yüksekova Doski Vadisi Yolu",
+        "wikidata": "Q125507355"
+      }
+    },
+    {
+      "osm": "way/1208983591",
+      "name": "DoubleTree by Hilton Yüksekova",
+      "lat": 37.5661638,
+      "lon": 44.2609319,
+      "tags": {
+        "name": "DoubleTree by Hilton Yüksekova",
+        "tourism": "hotel",
+        "building": "yes",
+        "addr:district": "Yüksekova",
+        "addr:city": "Hakkari"
+      }
+    },
+    {
+      "osm": "node/2765197717",
+      "name": "Dönerci",
+      "lat": 37.0805889,
+      "lon": 44.3118117,
+      "tags": {
+        "name": "Dönerci",
+        "amenity": "fast_food",
+        "cuisine": "turkish"
+      }
+    },
+    {
+      "osm": "way/876255905",
+      "name": "Dutluca Mahallesi Camii",
+      "lat": 37.2473824,
+      "lon": 43.6124075,
+      "tags": {
+        "name": "Dutluca Mahallesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/1374225768",
+      "name": "Emir Şaban Camii",
+      "lat": 37.2464732,
+      "lon": 43.6121969,
+      "tags": {
+        "name": "Emir Şaban Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Çukurca",
+        "addr:city": "Hakkari",
+        "wikidata": "Q127642962",
+        "wikipedia": "tr:Emir Şaban Camii"
+      }
+    },
+    {
+      "osm": "way/686330655",
+      "name": "Esendere Merkez Cami",
+      "lat": 37.7150459,
+      "lon": 44.6041044,
+      "tags": {
+        "name": "Esendere Merkez Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/2802274797",
+      "name": "Eski Koçyiğit",
+      "lat": 37.1370785,
+      "lon": 44.2572887,
+      "tags": {
+        "name": "Eski Koçyiğit",
+        "historic": "ruins"
+      }
+    },
+    {
+      "osm": "way/276657805",
+      "name": "Eski Koçyiğit I.Ö.O. kalıntıları",
+      "lat": 37.1339933,
+      "lon": 44.2574477,
+      "tags": {
+        "name": "Eski Koçyiğit I.Ö.O. kalıntıları",
+        "historic": "ruins"
+      }
+    },
+    {
+      "osm": "way/226715534",
+      "name": "Eski Merkez Cami",
+      "lat": 37.5683685,
+      "lon": 44.2877836,
+      "tags": {
+        "name": "Eski Merkez Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/12022439182",
+      "name": "Gelye Doski",
+      "lat": 37.4130771,
+      "lon": 44.0955735,
+      "tags": {
+        "name": "Gelye Doski",
+        "natural": "valley"
+      }
+    },
+    {
+      "osm": "node/3445728561",
+      "name": "Gerdi Döner",
+      "lat": 37.0825667,
+      "lon": 44.310737,
+      "tags": {
+        "name": "Gerdi Döner",
+        "amenity": "fast_food",
+        "cuisine": "regional"
+      }
+    },
+    {
+      "osm": "way/290641809",
+      "name": "Gölet",
+      "lat": 37.519887,
+      "lon": 43.9469364,
+      "tags": {
+        "name": "Gölet",
+        "natural": "water",
+        "water": "pond"
+      }
+    },
+    {
+      "osm": "way/290641810",
+      "name": "Gölet",
+      "lat": 37.5145923,
+      "lon": 43.958984,
+      "tags": {
+        "name": "Gölet",
+        "natural": "water",
+        "water": "pond"
+      }
+    },
+    {
+      "osm": "way/290641811",
+      "name": "Gölet",
+      "lat": 37.5193193,
+      "lon": 43.8441715,
+      "tags": {
+        "name": "Gölet",
+        "natural": "water",
+        "water": "pond"
+      }
+    },
+    {
+      "osm": "way/492826607",
+      "name": "Güngör Camii",
+      "lat": 37.566105,
+      "lon": 44.2770092,
+      "tags": {
+        "name": "Güngör Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/430222921",
+      "name": "H. İskender Cami",
+      "lat": 37.5714058,
+      "lon": 44.2862766,
+      "tags": {
+        "name": "H. İskender Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/322421448",
+      "name": "Hacı Abdullah Cami",
+      "lat": 37.5758572,
+      "lon": 44.2893196,
+      "tags": {
+        "name": "Hacı Abdullah Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/14133559501",
+      "name": "Hakkâri Camping",
+      "lat": 37.5640308,
+      "lon": 43.7160121,
+      "tags": {
+        "name": "Hakkâri Camping",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "osm": "node/4874422722",
+      "name": "Hakkarim Net Kafe",
+      "lat": 37.5703855,
+      "lon": 44.2836104,
+      "tags": {
+        "name": "Hakkarim Net Kafe",
+        "amenity": "cafe",
+        "addr:street": "Cengiz Topel Caddesi"
+      }
+    },
+    {
+      "osm": "way/510481853",
+      "name": "Harabeler",
+      "lat": 37.5921479,
+      "lon": 43.8938778,
+      "tags": {
+        "name": "Harabeler",
+        "historic": "ruins"
+      }
+    },
+    {
+      "osm": "node/4874382923",
+      "name": "Hayal Kafe",
+      "lat": 37.5709413,
+      "lon": 44.2829796,
+      "tags": {
+        "name": "Hayal Kafe",
+        "amenity": "cafe",
+        "addr:street": "Cengiz Topel Caddesi"
+      }
+    },
+    {
+      "osm": "node/4847824922",
+      "name": "Hosta Piknik Döner Salonu",
+      "lat": 37.5706939,
+      "lon": 44.2836546,
+      "tags": {
+        "name": "Hosta Piknik Döner Salonu",
+        "amenity": "fast_food",
+        "addr:street": "Cengiz Topel Caddesi"
+      }
+    },
+    {
+      "osm": "node/4857136621",
+      "name": "Hotel 2000",
+      "lat": 37.5712731,
+      "lon": 44.2825274,
+      "tags": {
+        "name": "Hotel 2000",
+        "tourism": "hotel",
+        "addr:street": "Cengiz Topel Caddesi"
+      }
+    },
+    {
+      "osm": "way/491424956",
+      "name": "Hotel Grand Yılmaz",
+      "lat": 37.569582,
+      "lon": 44.2852106,
+      "tags": {
+        "name": "Hotel Grand Yılmaz",
+        "tourism": "hotel",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "node/4808321324",
+      "name": "Hotel Oslo",
+      "lat": 37.5712361,
+      "lon": 44.2829992,
+      "tags": {
+        "name": "Hotel Oslo",
+        "tourism": "hotel",
+        "addr:street": "Cengiz Topel Caddesi"
+      }
+    },
+    {
+      "osm": "way/431256264",
+      "name": "Hotel Oslo",
+      "lat": 37.5712819,
+      "lon": 44.2832619,
+      "tags": {
+        "name": "Hotel Oslo",
+        "tourism": "hotel",
+        "building": "yes",
+        "addr:street": "Cengiz Topel Caddesi",
+        "addr:district": "Yüksekova",
+        "addr:city": "Yüksekova/Hakkari"
+      }
+    },
+    {
+      "osm": "node/4915172421",
+      "name": "Huzur Lokantası",
+      "lat": 37.5714228,
+      "lon": 44.2834949,
+      "tags": {
+        "name": "Huzur Lokantası",
+        "amenity": "restaurant",
+        "cuisine": "steak_house;turkish;kebab;local",
+        "addr:street": "Nedim Zeydan Caddesi"
+      }
+    },
+    {
+      "osm": "way/268571162",
+      "name": "İhsaniye Cami",
+      "lat": 37.5719315,
+      "lon": 44.2826949,
+      "tags": {
+        "name": "İhsaniye Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/689556960",
+      "name": "İmam Şafi Cami",
+      "lat": 37.5687806,
+      "lon": 44.2586517,
+      "tags": {
+        "name": "İmam Şafi Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/1559145976",
+      "name": "İsimleriyle Güneşi Yükseltenler Anıtı",
+      "lat": 37.6067795,
+      "lon": 43.6954624,
+      "tags": {
+        "name": "İsimleriyle Güneşi Yükseltenler Anıtı",
+        "historic": "memorial"
+      }
+    },
+    {
+      "osm": "node/4809108522",
+      "name": "Kahve Diyarı",
+      "lat": 37.5707113,
+      "lon": 44.278489,
+      "tags": {
+        "name": "Kahve Diyarı",
+        "amenity": "cafe",
+        "cuisine": "coffee_shop;tea",
+        "addr:street": "İpek Yolu Caddesi"
+      }
+    },
+    {
+      "osm": "node/4847824821",
+      "name": "Karanfil Baharat",
+      "lat": 37.5705519,
+      "lon": 44.2838298,
+      "tags": {
+        "name": "Karanfil Baharat",
+        "amenity": "restaurant",
+        "addr:street": "Cengiz Topel Caddesi"
+      }
+    },
+    {
+      "osm": "way/237141665",
+      "name": "Kervan Buzul Gölü",
+      "lat": 37.5003749,
+      "lon": 44.0585108,
+      "tags": {
+        "name": "Kervan Buzul Gölü",
+        "natural": "water",
+        "water": "lake"
+      }
+    },
+    {
+      "osm": "way/275609116",
+      "name": "Koçyiğit Camii",
+      "lat": 37.0831086,
+      "lon": 44.3092594,
+      "tags": {
+        "name": "Koçyiğit Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/10092467719",
+      "name": "Köprücük köyü",
+      "lat": 37.5705196,
+      "lon": 44.18112,
+      "tags": {
+        "name": "Köprücük köyü",
+        "amenity": "place_of_worship"
+      }
+    },
+    {
+      "osm": "way/226712018",
+      "name": "Kuzular Buzul Gölü",
+      "lat": 37.3630992,
+      "lon": 44.2032203,
+      "tags": {
+        "name": "Kuzular Buzul Gölü",
+        "old_name": "Gola Berxan",
+        "natural": "water",
+        "water": "lake"
+      }
+    },
+    {
+      "osm": "node/13017441503",
+      "name": "Kuzular Buzul Gölü Kaya Resimleri",
+      "lat": 37.3613049,
+      "lon": 44.2027519,
+      "tags": {
+        "name": "Kuzular Buzul Gölü Kaya Resimleri",
+        "historic": "archaeological_site",
+        "natural": "rock"
+      }
+    },
+    {
+      "osm": "way/1416788034",
+      "name": "Küçük Momini Buzul Gölü",
+      "lat": 37.4971195,
+      "lon": 44.0634459,
+      "tags": {
+        "name": "Küçük Momini Buzul Gölü",
+        "natural": "water",
+        "water": "lake"
+      }
+    },
+    {
+      "osm": "node/4814875427",
+      "name": "Lavaş Restoran",
+      "lat": 37.5705226,
+      "lon": 44.2838819,
+      "tags": {
+        "name": "Lavaş Restoran",
+        "amenity": "restaurant",
+        "cuisine": "steak_house;kebab",
+        "addr:street": "Cengiz Topel Caddesi"
+      }
+    },
+    {
+      "osm": "node/4811554221",
+      "name": "Medya Et Lokantası",
+      "lat": 37.5701932,
+      "lon": 44.283441,
+      "tags": {
+        "name": "Medya Et Lokantası",
+        "amenity": "restaurant",
+        "cuisine": "turkish;steak_house;local",
+        "addr:street": "302 Sokak"
+      }
+    },
+    {
+      "osm": "way/489099911",
+      "name": "Merkez H. Ubeyt Cami",
+      "lat": 37.5664311,
+      "lon": 44.2843673,
+      "tags": {
+        "name": "Merkez H. Ubeyt Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/1412972450",
+      "name": "Momini Buzul Gölü",
+      "lat": 37.4983404,
+      "lon": 44.0641549,
+      "tags": {
+        "name": "Momini Buzul Gölü",
+        "natural": "water",
+        "water": "lake"
+      }
+    },
+    {
+      "osm": "node/4893223123",
+      "name": "Moonspell",
+      "lat": 37.5701791,
+      "lon": 44.2834001,
+      "tags": {
+        "name": "Moonspell",
+        "amenity": "cafe",
+        "addr:street": "302 Sokak"
+      }
+    },
+    {
+      "osm": "node/8958440758",
+      "name": "Mülteci  Kampi  1988",
+      "lat": 37.6149792,
+      "lon": 44.150513,
+      "tags": {
+        "name": "Mülteci  Kampi  1988",
+        "tourism": "camp_pitch",
+        "wikidata": "Q125507281"
+      }
+    },
+    {
+      "osm": "way/967995872",
+      "name": "Mülteci  Kampi 1988",
+      "lat": 37.6148912,
+      "lon": 44.1504429,
+      "tags": {
+        "name": "Mülteci  Kampi 1988",
+        "tourism": "camp_pitch"
+      }
+    },
+    {
+      "osm": "node/4789419921",
+      "name": "Nefis Döner & Sulu Yemek",
+      "lat": 37.5688411,
+      "lon": 44.2854634,
+      "tags": {
+        "name": "Nefis Döner & Sulu Yemek",
+        "amenity": "fast_food",
+        "cuisine": "turkish",
+        "addr:street": "Cengiz Topel Caddesi"
+      }
+    },
+    {
+      "osm": "way/237141659",
+      "name": "Orse Buzul Gölü",
+      "lat": 37.500443,
+      "lon": 44.0713882,
+      "tags": {
+        "name": "Orse Buzul Gölü",
+        "natural": "water",
+        "water": "lake"
+      }
+    },
+    {
+      "osm": "node/4809108422",
+      "name": "Oses Çiğköfte",
+      "lat": 37.5701132,
+      "lon": 44.2839673,
+      "tags": {
+        "name": "Oses Çiğköfte",
+        "amenity": "fast_food",
+        "cuisine": "turkish",
+        "addr:street": "Cengiz Topel Caddesi"
+      }
+    },
+    {
+      "osm": "node/4888628423",
+      "name": "Otel Arslan",
+      "lat": 37.5709717,
+      "lon": 44.2833146,
+      "tags": {
+        "name": "Otel Arslan",
+        "tourism": "hotel",
+        "addr:street": "Cengiz Topel Caddesi"
+      }
+    },
+    {
+      "osm": "node/4809108425",
+      "name": "Otel Esen",
+      "lat": 37.5709966,
+      "lon": 44.2833402,
+      "tags": {
+        "name": "Otel Esen",
+        "tourism": "hotel",
+        "addr:street": "Cengiz Topel Caddesi"
+      }
+    },
+    {
+      "osm": "node/4809108523",
+      "name": "Otel Ova",
+      "lat": 37.5700406,
+      "lon": 44.2840522,
+      "tags": {
+        "name": "Otel Ova",
+        "tourism": "hotel",
+        "addr:street": "Cengiz Topel Caddesi"
+      }
+    },
+    {
+      "osm": "node/4869110222",
+      "name": "Ölmez Lavaş Yöresel Tandır Ekmeği",
+      "lat": 37.5698881,
+      "lon": 44.2847473,
+      "tags": {
+        "name": "Ölmez Lavaş Yöresel Tandır Ekmeği",
+        "shop": "bakery"
+      }
+    },
+    {
+      "osm": "node/4898874226",
+      "name": "Örnek Ekmek Fabrikası",
+      "lat": 37.5714716,
+      "lon": 44.2822856,
+      "tags": {
+        "name": "Örnek Ekmek Fabrikası",
+        "shop": "bakery",
+        "addr:street": "Cengiz Topel Caddesi"
+      }
+    },
+    {
+      "osm": "node/4898874225",
+      "name": "Özdamak Restoran",
+      "lat": 37.5710493,
+      "lon": 44.2828123,
+      "tags": {
+        "name": "Özdamak Restoran",
+        "amenity": "restaurant",
+        "addr:street": "Güngör Caddesi"
+      }
+    },
+    {
+      "osm": "node/7181122822",
+      "name": "öztekin",
+      "lat": 37.576441,
+      "lon": 44.2860667,
+      "tags": {
+        "name": "öztekin",
+        "tourism": "alpine_hut"
+      }
+    },
+    {
+      "osm": "node/4874423321",
+      "name": "Paradise Cafe Bar",
+      "lat": 37.5707741,
+      "lon": 44.2831849,
+      "tags": {
+        "name": "Paradise Cafe Bar",
+        "name:tr": "Paradise Cafe Bar",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "node/3461695596",
+      "name": "People's",
+      "lat": 37.3075744,
+      "lon": 44.5723161,
+      "tags": {
+        "name": "People's",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/431254005",
+      "name": "People's Coffee",
+      "lat": 37.5717895,
+      "lon": 44.2790051,
+      "tags": {
+        "name": "People's Coffee",
+        "amenity": "restaurant",
+        "building": "yes",
+        "addr:street": "İpek Yolu Caddesi",
+        "addr:district": "Yüksekova",
+        "addr:city": "Yüksekova/Hakkari"
+      }
+    },
+    {
+      "osm": "node/4814875423",
+      "name": "People's Kafe",
+      "lat": 37.5729013,
+      "lon": 44.2811946,
+      "tags": {
+        "name": "People's Kafe",
+        "name:tr": "Cafe İtailano",
+        "amenity": "restaurant",
+        "addr:street": "Cengiz Topel Caddesi"
+      }
+    },
+    {
+      "osm": "node/4789420127",
+      "name": "Prestij Pastanesi",
+      "lat": 37.5713543,
+      "lon": 44.2824255,
+      "tags": {
+        "name": "Prestij Pastanesi",
+        "amenity": "cafe",
+        "addr:street": "Cengiz Topel Caddesi"
+      }
+    },
+    {
+      "osm": "way/226710688",
+      "name": "Sat 1 Buzul Gölü",
+      "lat": 37.3569157,
+      "lon": 44.1873464,
+      "tags": {
+        "name": "Sat 1 Buzul Gölü",
+        "natural": "water",
+        "water": "lake"
+      }
+    },
+    {
+      "osm": "way/1416788048",
+      "name": "Sat 2 Buzul Gölü",
+      "lat": 37.3521016,
+      "lon": 44.1891529,
+      "tags": {
+        "name": "Sat 2 Buzul Gölü",
+        "natural": "water",
+        "water": "lake"
+      }
+    },
+    {
+      "osm": "way/226711484",
+      "name": "Sat 3 Buzul Gölü",
+      "lat": 37.3503185,
+      "lon": 44.1895759,
+      "tags": {
+        "name": "Sat 3 Buzul Gölü",
+        "natural": "water",
+        "water": "lake"
+      }
+    },
+    {
+      "osm": "way/226711527",
+      "name": "Sat 4 Buzul Gölü",
+      "lat": 37.3481492,
+      "lon": 44.1922737,
+      "tags": {
+        "name": "Sat 4 Buzul Gölü",
+        "natural": "water",
+        "water": "lake"
+      }
+    },
+    {
+      "osm": "way/226711563",
+      "name": "Sat 5 Buzul Gölü",
+      "lat": 37.3520887,
+      "lon": 44.1797215,
+      "tags": {
+        "name": "Sat 5 Buzul Gölü",
+        "natural": "water",
+        "water": "lake"
+      }
+    },
+    {
+      "osm": "way/226711589",
+      "name": "Sat 6 Buzul Gölü",
+      "lat": 37.3544285,
+      "lon": 44.1820549,
+      "tags": {
+        "name": "Sat 6 Buzul Gölü",
+        "natural": "water",
+        "water": "lake"
+      }
+    },
+    {
+      "osm": "node/4334598912",
+      "name": "Sedef Pastanesi",
+      "lat": 37.0809336,
+      "lon": 44.3113475,
+      "tags": {
+        "name": "Sedef Pastanesi",
+        "shop": "pastry"
+      }
+    },
+    {
+      "osm": "node/11057974397",
+      "name": "Simit Dünyası",
+      "lat": 37.5719159,
+      "lon": 44.2790988,
+      "tags": {
+        "name": "Simit Dünyası",
+        "amenity": "fast_food"
+      }
+    },
+    {
+      "osm": "way/290642508",
+      "name": "Şehit İsmail Öztürkçü Cami",
+      "lat": 37.569152,
+      "lon": 44.2622335,
+      "tags": {
+        "name": "Şehit İsmail Öztürkçü Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/4875524821",
+      "name": "Şehremini Ekmek Fırını",
+      "lat": 37.5709199,
+      "lon": 44.2833928,
+      "tags": {
+        "name": "Şehremini Ekmek Fırını",
+        "shop": "bakery",
+        "addr:street": "Cengiz Topel Caddesi"
+      }
+    },
+    {
+      "osm": "way/1071596603",
+      "name": "Şen Otel",
+      "lat": 37.5784918,
+      "lon": 43.7340866,
+      "tags": {
+        "name": "Şen Otel",
+        "tourism": "hotel",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "node/4888628421",
+      "name": "Şölen Restoran",
+      "lat": 37.5715094,
+      "lon": 44.2822312,
+      "tags": {
+        "name": "Şölen Restoran",
+        "amenity": "restaurant",
+        "addr:street": "Cengiz Topel Caddesi"
+      }
+    },
+    {
+      "osm": "node/4814904222",
+      "name": "Tadım Börekçi",
+      "lat": 37.5723761,
+      "lon": 44.2811622,
+      "tags": {
+        "name": "Tadım Börekçi",
+        "amenity": "fast_food",
+        "cuisine": "breakfast;regional;tea",
+        "addr:street": "Cengiz Topel Caddesi"
+      }
+    },
+    {
+      "osm": "node/4800946622",
+      "name": "Tantunizade",
+      "lat": 37.572627,
+      "lon": 44.2808425,
+      "tags": {
+        "name": "Tantunizade",
+        "amenity": "fast_food",
+        "addr:street": "Cengiz Topel Caddesi"
+      }
+    },
+    {
+      "osm": "node/4840369760",
+      "name": "The Patriarchal Church of Qudshanis",
+      "lat": 37.6525905,
+      "lon": 43.8016276,
+      "tags": {
+        "name": "The Patriarchal Church of Qudshanis",
+        "name:en": "The Patriarchal Church of Qudshanis",
+        "historic": "church",
+        "amenity": "place_of_worship",
+        "religion": "christian",
+        "addr:city": "Konak"
+      }
+    },
+    {
+      "osm": "node/4809066322",
+      "name": "Tuana Pastanesi",
+      "lat": 37.5704306,
+      "lon": 44.2835676,
+      "tags": {
+        "name": "Tuana Pastanesi",
+        "amenity": "cafe",
+        "cuisine": "cake;breakfast;bagel;tea",
+        "addr:street": "Cengiz Topel Caddesi"
+      }
+    },
+    {
+      "osm": "node/4789420126",
+      "name": "Tutku Pastanesi",
+      "lat": 37.5714903,
+      "lon": 44.2822586,
+      "tags": {
+        "name": "Tutku Pastanesi",
+        "amenity": "cafe",
+        "cuisine": "cake;breakfast;tea;pasta;tatlı",
+        "addr:street": "Cengiz Topel Caddesi",
+        "addr:district": "Yüksekova",
+        "addr:city": "Yüksekova/Hakkari"
+      }
+    },
+    {
+      "osm": "node/12875505772",
+      "name": "Türkiye'nin en güzel yeri",
+      "lat": 37.315679,
+      "lon": 44.2702888,
+      "tags": {
+        "name": "Türkiye'nin en güzel yeri",
+        "tourism": "attraction"
+      }
+    },
+    {
+      "osm": "way/478026245",
+      "name": "Ulu Camii",
+      "lat": 37.5749346,
+      "lon": 43.7372148,
+      "tags": {
+        "name": "Ulu Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:street": "Altay"
+      }
+    },
+    {
+      "osm": "way/273541313",
+      "name": "Vali Orhan Isin Hoteli",
+      "lat": 37.3058592,
+      "lon": 44.5747967,
+      "tags": {
+        "name": "Vali Orhan Isin Hoteli",
+        "tourism": "hotel",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "node/8377619816",
+      "name": "Yaşar Et & Steak House",
+      "lat": 37.5745942,
+      "lon": 44.2025721,
+      "tags": {
+        "name": "Yaşar Et & Steak House",
+        "amenity": "restaurant",
+        "cuisine": "steak_house;turkish;Izgara",
+        "addr:street": "Hakkari-Yüksekova yolu",
+        "addr:district": "Yüksekova",
+        "addr:city": "Hakkari"
+      }
+    },
+    {
+      "osm": "way/1250919305",
+      "name": "Yıkık evler",
+      "lat": 37.3188169,
+      "lon": 43.8660832,
+      "tags": {
+        "name": "Yıkık evler",
+        "historic": "ruins"
+      }
+    },
+    {
+      "osm": "node/4834578322",
+      "name": "Yılmazlar Lahmacun & Döner Salonu",
+      "lat": 37.5692791,
+      "lon": 44.2849587,
+      "tags": {
+        "name": "Yılmazlar Lahmacun & Döner Salonu",
+        "amenity": "restaurant",
+        "addr:street": "Cengiz Topel Caddesi"
+      }
+    },
+    {
+      "osm": "way/430617700",
+      "name": "Yüksekova Öğretmen Evi",
+      "lat": 37.570675,
+      "lon": 44.2814137,
+      "tags": {
+        "name": "Yüksekova Öğretmen Evi",
+        "tourism": "hotel",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "node/4809108426",
+      "name": "Zafer Otel",
+      "lat": 37.5718797,
+      "lon": 44.2817354,
+      "tags": {
+        "name": "Zafer Otel",
+        "tourism": "hotel",
+        "addr:street": "Cengiz Topel Caddesi"
+      }
+    },
+    {
+      "osm": "relation/11565556",
+      "name": "زێی گەورە",
+      "lat": 36.6347407,
+      "lon": 43.8213414,
+      "tags": {
+        "name": "زێی گەورە",
+        "name:en": "Great Zab River",
+        "alt_name": "زێ",
+        "natural": "water",
+        "water": "river",
+        "wikidata": "Q756018",
+        "wikipedia": "ckb:زێی گەورە"
+      }
+    }
+  ]
+}

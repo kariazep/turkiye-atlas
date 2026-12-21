@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "province": 77,
+  "updatedOn": "2026-12-21",
+  "places": [
+    {
+      "id": "77-yuruyen-kosk",
+      "name": "Yürüyen Köşk",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 40.6646307,
+      "lon": 29.2975257,
+      "why": "Millet Çiftliği'nde Atatürk için yaptırılan ahşap köşk. Yanındaki çınarın dalı çatıya değince ağaç kesilmedi; köşk raylar üzerinde yaklaşık 4,80 metre doğuya kaydırıldı. Bugün müze olarak gezilir.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Sözcü",
+        "Aile ve Sosyal Hizmetler Bakanlığı",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "77-yalova-kent-muzesi",
+      "name": "Yalova Kent Müzesi",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 40.658772,
+      "lon": 29.2700793,
+      "why": "Kent merkezinde, Cumhuriyet Meydanı'ndaki binada kentin tarihini, yönetimini ve yerel kültürünü anlatan belediye müzesi; geçici sergiler de açılır. Gitmeden bakılmalı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "DHA",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "77-ibrahim-muteferrika-kagit-muzesi",
+      "name": "İbrahim Müteferrika Kağıt Müzesi",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 40.6514206,
+      "lon": 29.2624073,
+      "why": "Raif Dinçkök Kültür Merkezi'nde 2013'te açılan, matbaacı İbrahim Müteferrika'nın adını taşıyan müze; kâğıdın tarihini anlatır, atölyesinde elde kâğıt yapımı gösterilir. Gitmeden bakılmalı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Hürriyet Daily News",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "77-yalova-deprem-aniti",
+      "name": "Yalova Deprem Anıtı",
+      "district": "Merkez",
+      "kind": "diger",
+      "lat": 40.6578571,
+      "lon": 29.2535304,
+      "why": "17 Ağustos 1999 depreminde Yalova'da yaşamını yitirenler için kıyıdaki parkta yapılan anıt; adları mermer bloklara yazılıdır. Her yıl 17 Ağustos'ta, depremin saati olan 03.02'de burada anma yapılır.",
+      "sources": [
+        "Wikipedia (en)",
+        "Cumhuriyet",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "77-yalova-ataturk-kosku",
+      "name": "Yalova Atatürk Köşkü",
+      "district": "Termal",
+      "kind": "muze",
+      "lat": 40.6025257,
+      "lon": 29.1740145,
+      "why": "Termal'de kaplıcaların yanında, 1929'da Atatürk için yapılan ahşap köşk. Eşyalarının bir bölümü Dolmabahçe Sarayı'ndan getirildi. Bugün Millî Saraylar'a bağlı müze olarak gezilir.",
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "Wikipedia (en)",
+        "Küre Ansiklopedi",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "77-kursunlu-hamam",
+      "name": "Kurşunlu Hamam",
+      "district": "Termal",
+      "kind": "kaplica",
+      "lat": 40.603655812,
+      "lon": 29.173137052,
+      "why": "Termal'deki kaplıca alanında, kökeni Roma ve Bizans dönemlerine uzanan hamam; adını kurşunla örtülü çatısından alır. 1900'de II. Abdülhamid döneminde onarıldı.",
+      "sources": [
+        "Hürriyet Daily News",
+        "Küre Ansiklopedi",
+        "goturkiye.com",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "77-erikli-cifte-selale",
+      "name": "Erikli Çifte Şelale",
+      "district": "Çınarcık",
+      "kind": "doga",
+      "lat": 40.58496,
+      "lon": 29.02152,
+      "why": "Teşvikiye beldesinden Erikli Yaylası'na giden yolun üstünde, iki kademeden dökülen şelale; son bölüme orman yolundan yürünür. Erikli Yaylası yürüyüş ve piknik için gidilen bir yayladır. Gitmeden bakılmalı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Cumhuriyet",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "77-delmece-yaylasi",
+      "name": "Delmece Yaylası",
+      "district": "Çınarcık",
+      "kind": "doga",
+      "lat": 40.564054,
+      "lon": 29.0046783,
+      "why": "Teşvikiye'den yaklaşık 17 kilometrelik yolla çıkılan ormanlık yayla; şelaleleri, Dipsiz Göl'ü, maden suyu kaynağı ve yürüyüş yolu vardır.",
+      "sources": [
+        "Çınarcık Belediyesi",
+        "Küre Ansiklopedi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "77-hersek-lagunu",
+      "name": "Hersek Lagünü",
+      "district": "Altınova",
+      "kind": "doga",
+      "lat": 40.7185575,
+      "lon": 29.5177635,
+      "why": "Altınova'da Hersek köyünün yanında, İzmit Körfezi kıyısındaki küçük lagün; 200'ü aşkın kuş türünün görüldüğü bir kuş gözlem alanıdır. Flamingolar sonbaharda gelir, kışı burada geçirir.",
+      "sources": [
+        "DHA",
+        "Anadolu Ajansı",
+        "Cumhuriyet",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "77-hersekzade-ahmed-pasa-camii",
+      "name": "Hersekzade Ahmed Paşa Camii ve Türbesi",
+      "district": "Altınova",
+      "kind": "cami",
+      "lat": 40.7232135,
+      "lon": 29.5045844,
+      "why": "Hersek köyünde, vezir Hersekzade Ahmed Paşa'nın 16. yüzyıl başında kurduğu külliyeden ayakta kalan cami; paşanın açık kabri yanındadır. Büyük bir depremde yıkılan cami 1773'te onarıldı.",
+      "sources": [
+        "TDV İslâm Ansiklopedisi",
+        "Akademik İncelemeler Dergisi",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "77-cobankale",
+      "name": "Çobankale",
+      "district": "Altınova",
+      "kind": "kale",
+      "lat": 40.6523235,
+      "lon": 29.4951592,
+      "why": "Altınova'da Karadere köyü sınırında, Bizans döneminde yapılan kale; kalede kazılar 2017'de başladı. Gitmeden bakılmalı.",
+      "sources": [
+        "Anadolu Ajansı",
+        "İHA",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "77-kara-kilise",
+      "name": "Kara Kilise",
+      "district": "Çiftlikköy",
+      "kind": "kilise",
+      "lat": 40.6684585,
+      "lon": 29.316321,
+      "why": "Çiftlikköy'de, Bizans döneminden kalan, haç biçimli planlı yapının kalıntısı; ilk yapıldığında kilise olmayabileceği, sonradan kiliseye çevrildiği düşünülür. Gitmeden bakılmalı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    }
+  ],
+  "foods": [
+    {
+      "id": "77-yalova-kestane-bali",
+      "name": "Yalova Kestane Balı",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "İl genelinde kestane ormanlarının içine ya da en çok 600 metre yakınına konan kovanlardan haziranın ikinci yarısında süzülen bal; poleninin en az yüzde 74'ü kestaneden gelir. İçindeki ıhlamur poleni tadını yumuşatır; kahvaltıda da yenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Sabah",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "77-yalova-kivisi",
+      "name": "Yalova Kivisi",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Hayward çeşidi kivi: kahverengi-yeşil, kısa tüylü kabuğunun içi parlak yeşildir; tadı mayhoş ve suludur. Ekim sonu ile kasım başı arasında hasat edilir; Altınova'nın köylerinde de yetişir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Cumhuriyet"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "77-yalova-aronyasi",
+      "name": "Yalova Aronyası",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Viking ve Nero çeşitlerinden kara aronya; olgunlaştıkça pembeden mor-siyaha döner, buruk ve mayhoş bir tadı vardır. Ağustos sonu ile eylül ortası arasında hasat edilir; suyu, reçeli ve kurusu yapılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "DHA"
+      ],
+      "verifiedOn": "2026-12-21"
+    }
+  ],
+  "venues": []
+}

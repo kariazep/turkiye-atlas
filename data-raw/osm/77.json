@@ -1,0 +1,3138 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "fetchedOn": "2026-12-21",
+  "iso": "TR-77",
+  "tagQuery": "ok",
+  "tagQueryMode": "single",
+  "nameQuery": "skipped",
+  "servers": {
+    "tag": "overpass-api.de",
+    "name": null
+  },
+  "count": 267,
+  "elements": [
+    {
+      "osm": "way/379707335",
+      "name": "Abdulkadir Camii",
+      "lat": 40.6561509,
+      "lon": 29.2783887,
+      "tags": {
+        "name": "Abdulkadir Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "node/5356066221",
+      "name": "Acarlar Kebap",
+      "lat": 40.6579888,
+      "lon": 29.2677326,
+      "tags": {
+        "name": "Acarlar Kebap",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/13111088955",
+      "name": "Acıktım Kebap",
+      "lat": 40.5101394,
+      "lon": 28.8349246,
+      "tags": {
+        "name": "Acıktım Kebap",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/13111090202",
+      "name": "Adıyaman Çiğköfte",
+      "lat": 40.5199257,
+      "lon": 28.8282582,
+      "tags": {
+        "name": "Adıyaman Çiğköfte",
+        "amenity": "fast_food"
+      }
+    },
+    {
+      "osm": "way/1417612980",
+      "name": "Adress Kokoreç",
+      "lat": 40.5104506,
+      "lon": 28.8359842,
+      "tags": {
+        "name": "Adress Kokoreç",
+        "amenity": "restaurant",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "node/11898893976",
+      "name": "Alaçatı Muhallebicisi",
+      "lat": 40.6704883,
+      "lon": 29.3251103,
+      "tags": {
+        "name": "Alaçatı Muhallebicisi",
+        "shop": "pastry"
+      }
+    },
+    {
+      "osm": "way/308715335",
+      "name": "Alaeddin Aksoy Camiİ",
+      "lat": 40.6594477,
+      "lon": 29.3145399,
+      "tags": {
+        "name": "Alaeddin Aksoy Camiİ",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "node/5356045721",
+      "name": "Altın Balık Marin Restoran",
+      "lat": 40.661178,
+      "lon": 29.2783967,
+      "tags": {
+        "name": "Altın Balık Marin Restoran",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/167516962",
+      "name": "Altınova Merkez Hacı Tevfik Yılmaz Camii",
+      "lat": 40.6959794,
+      "lon": 29.5108354,
+      "tags": {
+        "name": "Altınova Merkez Hacı Tevfik Yılmaz Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Altınova",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "way/1410172658",
+      "name": "Anılar Hayaller Müzesi",
+      "lat": 40.5195715,
+      "lon": 28.8268158,
+      "tags": {
+        "name": "Anılar Hayaller Müzesi",
+        "tourism": "museum",
+        "building": "yes",
+        "addr:street": "Bursaspor Sokak",
+        "addr:district": "ARMUTLU",
+        "addr:city": "YALOVA"
+      }
+    },
+    {
+      "osm": "node/13196145931",
+      "name": "Antepli Şefin Yeri",
+      "lat": 40.5190421,
+      "lon": 28.8289227,
+      "tags": {
+        "name": "Antepli Şefin Yeri",
+        "amenity": "restaurant",
+        "cuisine": "turkish",
+        "addr:street": "Atatürk Caddesi",
+        "addr:district": "ARMUTLU",
+        "addr:city": "YALOVA"
+      }
+    },
+    {
+      "osm": "node/6726103809",
+      "name": "Aperatif Cafe",
+      "lat": 40.6571393,
+      "lon": 29.2728461,
+      "tags": {
+        "name": "Aperatif Cafe",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "node/6399833085",
+      "name": "arapça işletmelere hayır",
+      "lat": 40.6577453,
+      "lon": 29.276664,
+      "tags": {
+        "name": "arapça işletmelere hayır",
+        "name:en": "فلافل  مطعم",
+        "amenity": "restaurant",
+        "addr:street": "خلف سوق الفواكه والخضراوات"
+      }
+    },
+    {
+      "osm": "node/13196145955",
+      "name": "Armodies Cafe",
+      "lat": 40.5093342,
+      "lon": 28.8381116,
+      "tags": {
+        "name": "Armodies Cafe",
+        "amenity": "cafe",
+        "cuisine": "coffee_shop;ice_cream"
+      }
+    },
+    {
+      "osm": "node/13115269398",
+      "name": "Armutlu Atatürk Heykeli",
+      "lat": 40.5182043,
+      "lon": 28.8301607,
+      "tags": {
+        "name": "Armutlu Atatürk Heykeli",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "osm": "way/253084410",
+      "name": "ARMUTLU GÖLETİ",
+      "lat": 40.567772,
+      "lon": 28.8700345,
+      "tags": {
+        "name": "ARMUTLU GÖLETİ",
+        "natural": "water",
+        "water": "pond"
+      }
+    },
+    {
+      "osm": "way/1356237607",
+      "name": "Armutlu Merkez Çarşısı",
+      "lat": 40.5191693,
+      "lon": 28.8284221,
+      "tags": {
+        "name": "Armutlu Merkez Çarşısı",
+        "amenity": "marketplace"
+      }
+    },
+    {
+      "osm": "node/14092421208",
+      "name": "Aronia Bungalow",
+      "lat": 40.6038443,
+      "lon": 29.2895864,
+      "tags": {
+        "name": "Aronia Bungalow",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "node/9502033320",
+      "name": "Artukbey kahve",
+      "lat": 40.6573804,
+      "lon": 29.265966,
+      "tags": {
+        "name": "Artukbey kahve",
+        "name:en": "David People",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "node/12883362035",
+      "name": "Atatürk Anıtı",
+      "lat": 40.6457779,
+      "lon": 29.1165221,
+      "tags": {
+        "name": "Atatürk Anıtı",
+        "historic": "memorial"
+      }
+    },
+    {
+      "osm": "way/1472075454",
+      "name": "Atatürkün kaldığı otel",
+      "lat": 40.5440925,
+      "lon": 28.8386898,
+      "tags": {
+        "name": "Atatürkün kaldığı otel",
+        "historic": "ruins"
+      }
+    },
+    {
+      "osm": "node/5136171422",
+      "name": "ayışığı motel",
+      "lat": 40.4865152,
+      "lon": 28.8794197,
+      "tags": {
+        "name": "ayışığı motel",
+        "name:en": "moonlight",
+        "tourism": "motel"
+      }
+    },
+    {
+      "osm": "way/165346861",
+      "name": "Bahçelievler Camii",
+      "lat": 40.6546814,
+      "lon": 29.260781,
+      "tags": {
+        "name": "Bahçelievler Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:street": "Cahit Sıtkı Tarancı Sokağı",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "way/761070391",
+      "name": "Balabandere Camii",
+      "lat": 40.6560295,
+      "lon": 29.294227,
+      "tags": {
+        "name": "Balabandere Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "node/12883409635",
+      "name": "Balbadem",
+      "lat": 40.6472729,
+      "lon": 29.1228385,
+      "tags": {
+        "name": "Balbadem",
+        "amenity": "ice_cream"
+      }
+    },
+    {
+      "osm": "node/6535127386",
+      "name": "Bayrakteppe",
+      "lat": 40.6549512,
+      "lon": 29.3182579,
+      "tags": {
+        "name": "Bayrakteppe",
+        "name:tr": "Bayrak Tepe",
+        "name:en": "Flag hill",
+        "tourism": "attraction"
+      }
+    },
+    {
+      "osm": "node/13196145953",
+      "name": "Bektaş Balıkçılık",
+      "lat": 40.5094739,
+      "lon": 28.8380963,
+      "tags": {
+        "name": "Bektaş Balıkçılık",
+        "amenity": "restaurant",
+        "cuisine": "fish"
+      }
+    },
+    {
+      "osm": "node/14321813546",
+      "name": "Beyaz Bahçe",
+      "lat": 40.6453845,
+      "lon": 29.1156994,
+      "tags": {
+        "name": "Beyaz Bahçe",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "node/11341240271",
+      "name": "BigChefs",
+      "lat": 40.6607116,
+      "lon": 29.2780675,
+      "tags": {
+        "name": "BigChefs",
+        "name:en": "Big Chefs",
+        "amenity": "restaurant",
+        "cuisine": "international;turkish"
+      }
+    },
+    {
+      "osm": "node/12883409637",
+      "name": "Bilim Cafe",
+      "lat": 40.6473045,
+      "lon": 29.1231503,
+      "tags": {
+        "name": "Bilim Cafe",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "way/1414290638",
+      "name": "Biodenge Otel",
+      "lat": 40.5075267,
+      "lon": 28.8531517,
+      "tags": {
+        "name": "Biodenge Otel",
+        "tourism": "hotel",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "node/7878354885",
+      "name": "BİRBİÇER ADANALI MURAT USTA",
+      "lat": 40.657676,
+      "lon": 29.2739147,
+      "tags": {
+        "name": "BİRBİÇER ADANALI MURAT USTA",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/7118852787",
+      "name": "Burger King",
+      "lat": 40.6586742,
+      "lon": 29.2771552,
+      "tags": {
+        "name": "Burger King",
+        "amenity": "fast_food",
+        "cuisine": "burger"
+      }
+    },
+    {
+      "osm": "node/12842962402",
+      "name": "Burhaniye Köyü Camii",
+      "lat": 40.5701598,
+      "lon": 29.411907,
+      "tags": {
+        "name": "Burhaniye Köyü Camii",
+        "amenity": "place_of_worship"
+      }
+    },
+    {
+      "osm": "node/13197769952",
+      "name": "By Vural Cafe",
+      "lat": 40.5092457,
+      "lon": 28.8377652,
+      "tags": {
+        "name": "By Vural Cafe",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "node/7096414300",
+      "name": "Cafe Mola",
+      "lat": 40.6428598,
+      "lon": 29.2573335,
+      "tags": {
+        "name": "Cafe Mola",
+        "amenity": "cafe",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "node/12641575580",
+      "name": "Cafe Moringa",
+      "lat": 40.6054663,
+      "lon": 29.1748909,
+      "tags": {
+        "name": "Cafe Moringa",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "node/12842958906",
+      "name": "Cami",
+      "lat": 40.6015818,
+      "lon": 29.4175891,
+      "tags": {
+        "name": "Cami",
+        "amenity": "place_of_worship"
+      }
+    },
+    {
+      "osm": "node/6726103897",
+      "name": "Ceren Pastanesi",
+      "lat": 40.6534634,
+      "lon": 29.2735079,
+      "tags": {
+        "name": "Ceren Pastanesi",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/6539882487",
+      "name": "Cevizli Bahçe Kahvaltı ve Kamp Alanı",
+      "lat": 40.5577243,
+      "lon": 29.2185697,
+      "tags": {
+        "name": "Cevizli Bahçe Kahvaltı ve Kamp Alanı",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "osm": "way/1421399991",
+      "name": "Cihan Kokoreç",
+      "lat": 40.5100383,
+      "lon": 28.8359984,
+      "tags": {
+        "name": "Cihan Kokoreç",
+        "amenity": "restaurant",
+        "cuisine": "turkish",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "node/12960835028",
+      "name": "Çağrı pansiyon",
+      "lat": 40.4858139,
+      "lon": 28.8801925,
+      "tags": {
+        "name": "Çağrı pansiyon",
+        "tourism": "hostel",
+        "addr:street": "iskele",
+        "addr:district": "armutlu",
+        "addr:city": "yalova"
+      }
+    },
+    {
+      "osm": "node/12883287421",
+      "name": "Çınaraltı",
+      "lat": 40.6463895,
+      "lon": 29.1180081,
+      "tags": {
+        "name": "Çınaraltı",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "node/14323560296",
+      "name": "Çınarcık",
+      "lat": 40.6435253,
+      "lon": 29.1097113,
+      "tags": {
+        "name": "Çınarcık",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "way/1414457584",
+      "name": "Çiftlik Simit Fırını",
+      "lat": 40.500411,
+      "lon": 28.8630953,
+      "tags": {
+        "name": "Çiftlik Simit Fırını",
+        "shop": "bakery",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/761161137",
+      "name": "Çiftlikköy Belediyesi Kapalı Pazar Yeri",
+      "lat": 40.6651163,
+      "lon": 29.3194201,
+      "tags": {
+        "name": "Çiftlikköy Belediyesi Kapalı Pazar Yeri",
+        "amenity": "marketplace",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "node/4348299738",
+      "name": "Dağıstan Pidesi",
+      "lat": 40.5541258,
+      "lon": 29.2773645,
+      "tags": {
+        "name": "Dağıstan Pidesi",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/12806902338",
+      "name": "Deep Corner Coffee",
+      "lat": 40.6369713,
+      "lon": 29.2707143,
+      "tags": {
+        "name": "Deep Corner Coffee",
+        "amenity": "cafe",
+        "cuisine": "coffee_shop;sandwich;ice_cream;kahve;çay;kafe",
+        "addr:street": "Radar caddesi",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "node/1700665820",
+      "name": "Delmece Yaylası",
+      "lat": 40.564054,
+      "lon": 29.0046783,
+      "tags": {
+        "name": "Delmece Yaylası",
+        "leisure": "nature_reserve"
+      }
+    },
+    {
+      "osm": "node/12842958716",
+      "name": "Denizçalı Köyü Camii",
+      "lat": 40.6424025,
+      "lon": 29.4323693,
+      "tags": {
+        "name": "Denizçalı Köyü Camii",
+        "amenity": "place_of_worship"
+      }
+    },
+    {
+      "osm": "node/6775763985",
+      "name": "Dereiçi Restaurant Alabalık Tesisleri",
+      "lat": 40.5670849,
+      "lon": 29.2187243,
+      "tags": {
+        "name": "Dereiçi Restaurant Alabalık Tesisleri",
+        "amenity": "restaurant",
+        "addr:street": "Kurtköy İçi Yolu"
+      }
+    },
+    {
+      "osm": "node/12842962702",
+      "name": "Dereköy Camii",
+      "lat": 40.6086659,
+      "lon": 29.3916587,
+      "tags": {
+        "name": "Dereköy Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim"
+      }
+    },
+    {
+      "osm": "way/157813754",
+      "name": "Dipsiz Göl",
+      "lat": 40.5892916,
+      "lon": 29.0113147,
+      "tags": {
+        "name": "Dipsiz Göl",
+        "name:en": "Large Bottomless Lake",
+        "natural": "water",
+        "water": "lake"
+      }
+    },
+    {
+      "osm": "node/13196145943",
+      "name": "Domino's",
+      "lat": 40.5113144,
+      "lon": 28.8367634,
+      "tags": {
+        "name": "Domino's",
+        "amenity": "fast_food",
+        "cuisine": "pizza"
+      }
+    },
+    {
+      "osm": "node/5057075304",
+      "name": "Domino's",
+      "lat": 40.658215,
+      "lon": 29.271021,
+      "tags": {
+        "name": "Domino's",
+        "amenity": "fast_food",
+        "cuisine": "pizza"
+      }
+    },
+    {
+      "osm": "node/9505582217",
+      "name": "Domino's",
+      "lat": 40.6572975,
+      "lon": 29.271284,
+      "tags": {
+        "name": "Domino's",
+        "name:en": "Domino's Pizza",
+        "amenity": "fast_food",
+        "cuisine": "pizza"
+      }
+    },
+    {
+      "osm": "node/6726106697",
+      "name": "Doyum Pide Lahmacun",
+      "lat": 40.6577369,
+      "lon": 29.2732335,
+      "tags": {
+        "name": "Doyum Pide Lahmacun",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/517249627",
+      "name": "Dörtyol Camii",
+      "lat": 40.6550362,
+      "lon": 29.2836656,
+      "tags": {
+        "name": "Dörtyol Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "node/14331758065",
+      "name": "Duyes cafe",
+      "lat": 40.6447953,
+      "lon": 29.0875456,
+      "tags": {
+        "name": "Duyes cafe",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "node/12237658392",
+      "name": "Dürümcü Babam",
+      "lat": 40.6595389,
+      "lon": 29.3008867,
+      "tags": {
+        "name": "Dürümcü Babam",
+        "amenity": "fast_food",
+        "cuisine": "kebab"
+      }
+    },
+    {
+      "osm": "way/518426483",
+      "name": "Efes Otel",
+      "lat": 40.658422,
+      "lon": 29.2704175,
+      "tags": {
+        "name": "Efes Otel",
+        "tourism": "hotel",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/761180631",
+      "name": "Elegance Resort Hotel",
+      "lat": 40.687576,
+      "lon": 29.4447672,
+      "tags": {
+        "name": "Elegance Resort Hotel",
+        "tourism": "hotel",
+        "building": "yes",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "way/761180676",
+      "name": "Elmalık Yolu Merkez Camii",
+      "lat": 40.6565426,
+      "lon": 29.3003097,
+      "tags": {
+        "name": "Elmalık Yolu Merkez Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "way/308715330",
+      "name": "Emirbayırı Hacıosman Aksoy Camii",
+      "lat": 40.6539825,
+      "lon": 29.246402,
+      "tags": {
+        "name": "Emirbayırı Hacıosman Aksoy Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "way/124975776",
+      "name": "Ensar Cami",
+      "lat": 40.6095341,
+      "lon": 29.17606,
+      "tags": {
+        "name": "Ensar Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Termal",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "way/1513927540",
+      "name": "Esentepe Piknik Alanı",
+      "lat": 40.6701367,
+      "lon": 29.4755321,
+      "tags": {
+        "name": "Esentepe Piknik Alanı",
+        "tourism": "picnic_site",
+        "addr:street": "17 Ağustos Caddesi",
+        "addr:district": "Altınova",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "way/1391609313",
+      "name": "Eski Kaplıca Oteli (Yıkıldı)",
+      "lat": 40.5434501,
+      "lon": 28.8378438,
+      "tags": {
+        "name": "Eski Kaplıca Oteli (Yıkıldı)",
+        "tourism": "hotel",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "node/8849171517",
+      "name": "Eylül sofrası )yemek ve ızgara (",
+      "lat": 40.665,
+      "lon": 29.3165077,
+      "tags": {
+        "name": "Eylül sofrası )yemek ve ızgara (",
+        "name:tr": "Eylül sofrası (yemek ve ızgara)",
+        "name:en": "مطعم سفرة ايلول",
+        "amenity": "restaurant",
+        "addr:street": "Çiftlikköy sahil mahallesi Beşevler sokak 1"
+      }
+    },
+    {
+      "osm": "way/762082400",
+      "name": "Fatih Otel",
+      "lat": 40.65677,
+      "lon": 29.2708694,
+      "tags": {
+        "name": "Fatih Otel",
+        "tourism": "hotel",
+        "building": "yes",
+        "addr:street": "Cumhuriyet Caddesi",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "node/13572943853",
+      "name": "FRESK SANAT CAFE",
+      "lat": 40.6911747,
+      "lon": 29.5396376,
+      "tags": {
+        "name": "FRESK SANAT CAFE",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "node/14331758069",
+      "name": "Furat lux",
+      "lat": 40.6440779,
+      "lon": 29.0923159,
+      "tags": {
+        "name": "Furat lux",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "node/11980544923",
+      "name": "Gardenia Caffee & Restaurant",
+      "lat": 40.6479681,
+      "lon": 29.1514678,
+      "tags": {
+        "name": "Gardenia Caffee & Restaurant",
+        "amenity": "restaurant",
+        "addr:city": "Koru"
+      }
+    },
+    {
+      "osm": "way/166810832",
+      "name": "Gazi Osman Paşa Camii",
+      "lat": 40.6539208,
+      "lon": 29.2884064,
+      "tags": {
+        "name": "Gazi Osman Paşa Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "way/221876484",
+      "name": "Gökçe Baraj Gölü",
+      "lat": 40.5954026,
+      "lon": 29.1918242,
+      "tags": {
+        "name": "Gökçe Baraj Gölü",
+        "name:en": "Gökçe Reservoir",
+        "natural": "water",
+        "water": "lake"
+      }
+    },
+    {
+      "osm": "way/221876483",
+      "name": "Gökçe Barajı",
+      "lat": 40.6003262,
+      "lon": 29.2027895,
+      "tags": {
+        "name": "Gökçe Barajı",
+        "waterway": "dam",
+        "wikidata": "Q1090393",
+        "wikipedia": "en:Gökçe Dam"
+      }
+    },
+    {
+      "osm": "way/124975773",
+      "name": "Gökçedere Merkez Nur Cami",
+      "lat": 40.606208,
+      "lon": 29.1732662,
+      "tags": {
+        "name": "Gökçedere Merkez Nur Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/7118852790",
+      "name": "Gönül Kahvesi",
+      "lat": 40.6587815,
+      "lon": 29.2777944,
+      "tags": {
+        "name": "Gönül Kahvesi",
+        "amenity": "cafe",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "node/12246811601",
+      "name": "Grand Koru Otel",
+      "lat": 40.6565325,
+      "lon": 29.1454719,
+      "tags": {
+        "name": "Grand Koru Otel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "way/768060302",
+      "name": "Grand Koru Otel Beach",
+      "lat": 40.6558762,
+      "lon": 29.1453207,
+      "tags": {
+        "name": "Grand Koru Otel Beach",
+        "tourism": "hotel",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "node/13611744901",
+      "name": "Gündüz Kardeşler Kasap Köfte",
+      "lat": 40.5096271,
+      "lon": 28.838071,
+      "tags": {
+        "name": "Gündüz Kardeşler Kasap Köfte",
+        "amenity": "restaurant",
+        "cuisine": "steak_house"
+      }
+    },
+    {
+      "osm": "way/165347676",
+      "name": "Hacı Akif Turna Camiİ",
+      "lat": 40.6489634,
+      "lon": 29.2661505,
+      "tags": {
+        "name": "Hacı Akif Turna Camiİ",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "way/1271806895",
+      "name": "Hacı Ali Paşa Camii",
+      "lat": 40.519066,
+      "lon": 28.8286115,
+      "tags": {
+        "name": "Hacı Ali Paşa Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/165643939",
+      "name": "Hacı Hasan Sert Camii",
+      "lat": 40.6404402,
+      "lon": 29.2621908,
+      "tags": {
+        "name": "Hacı Hasan Sert Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/759620809",
+      "name": "Hacı Hayriye Camii",
+      "lat": 40.6567786,
+      "lon": 29.2750906,
+      "tags": {
+        "name": "Hacı Hayriye Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "way/694836808",
+      "name": "Hacı Kavaklı Camii",
+      "lat": 40.6663102,
+      "lon": 29.3264156,
+      "tags": {
+        "name": "Hacı Kavaklı Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "way/308715334",
+      "name": "Hacı Mehmet Bakay Cami",
+      "lat": 40.6650593,
+      "lon": 29.3157605,
+      "tags": {
+        "name": "Hacı Mehmet Bakay Cami",
+        "name:en": "Hacı Mehmet Bakay mosque",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:street": "Buket Sokak",
+        "addr:district": "Çiftlikköy",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "way/1289851681",
+      "name": "Hacı Turgut Aydın Camii",
+      "lat": 40.6562208,
+      "lon": 29.2496566,
+      "tags": {
+        "name": "Hacı Turgut Aydın Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/761078223",
+      "name": "Hacı Zeynep ve Abdülkadir Camii",
+      "lat": 40.6533505,
+      "lon": 29.3033212,
+      "tags": {
+        "name": "Hacı Zeynep ve Abdülkadir Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "way/166422590",
+      "name": "Hacısaffet Çam Camii",
+      "lat": 40.6532077,
+      "lon": 29.2743485,
+      "tags": {
+        "name": "Hacısaffet Çam Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "way/165402539",
+      "name": "Halil İbrahim Camii",
+      "lat": 40.647322,
+      "lon": 29.2534905,
+      "tags": {
+        "name": "Halil İbrahim Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "node/4034411385",
+      "name": "Hasan Baba Türbesi",
+      "lat": 40.6258051,
+      "lon": 29.1231159,
+      "tags": {
+        "name": "Hasan Baba Türbesi",
+        "historic": "monument"
+      }
+    },
+    {
+      "osm": "way/1310146687",
+      "name": "Hayriye Köy Camisi",
+      "lat": 40.5009335,
+      "lon": 28.967918,
+      "tags": {
+        "name": "Hayriye Köy Camisi",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/1943916849",
+      "name": "Helenopolis",
+      "lat": 40.7231769,
+      "lon": 29.5074119,
+      "tags": {
+        "name": "Helenopolis",
+        "alt_name": "Drepanon;Drepana",
+        "tourism": "attraction",
+        "historic": "archaeological_site"
+      }
+    },
+    {
+      "osm": "way/4521550",
+      "name": "Hersek Lagünü",
+      "lat": 40.7185575,
+      "lon": 29.5177635,
+      "tags": {
+        "name": "Hersek Lagünü",
+        "name:en": "Hersek Lake",
+        "natural": "water"
+      }
+    },
+    {
+      "osm": "node/7023405228",
+      "name": "Hersek Otel",
+      "lat": 40.7276001,
+      "lon": 29.5063992,
+      "tags": {
+        "name": "Hersek Otel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "way/167423888",
+      "name": "Hersekzade Ahmet Paşa Cami",
+      "lat": 40.7232135,
+      "lon": 29.5045844,
+      "tags": {
+        "name": "Hersekzade Ahmet Paşa Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/5675638685",
+      "name": "Hilton Garden Inn Yalova",
+      "lat": 40.6462513,
+      "lon": 29.2825063,
+      "tags": {
+        "name": "Hilton Garden Inn Yalova",
+        "tourism": "hotel",
+        "addr:street": "Gemlik - Bursa Yolu",
+        "addr:district": "Merkez Yalova",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "way/166299215",
+      "name": "Hz. Bilal-i Habeşi Camii",
+      "lat": 40.6461797,
+      "lon": 29.2758455,
+      "tags": {
+        "name": "Hz. Bilal-i Habeşi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "way/166371569",
+      "name": "Hz. Ömer Camii",
+      "lat": 40.6518998,
+      "lon": 29.2818423,
+      "tags": {
+        "name": "Hz. Ömer Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "node/14321813545",
+      "name": "Iskele cafe",
+      "lat": 40.6462799,
+      "lon": 29.1164584,
+      "tags": {
+        "name": "Iskele cafe",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "node/3243655269",
+      "name": "Işık Kilisesi",
+      "lat": 40.6533808,
+      "lon": 29.2496716,
+      "tags": {
+        "name": "Işık Kilisesi",
+        "name:en": "Lighthouse Church",
+        "amenity": "place_of_worship",
+        "religion": "christian",
+        "addr:street": "Osmanlı Sokak",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "node/12842958315",
+      "name": "İlyas Köyü Camii",
+      "lat": 40.6180324,
+      "lon": 29.4414637,
+      "tags": {
+        "name": "İlyas Köyü Camii",
+        "amenity": "place_of_worship"
+      }
+    },
+    {
+      "osm": "node/2589540111",
+      "name": "İnkilâp Steam Ship",
+      "lat": 40.6595815,
+      "lon": 29.2705208,
+      "tags": {
+        "name": "İnkilâp Steam Ship",
+        "historic": "ship"
+      }
+    },
+    {
+      "osm": "node/12883287420",
+      "name": "İskele Balık",
+      "lat": 40.6465286,
+      "lon": 29.1184638,
+      "tags": {
+        "name": "İskele Balık",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/13196145950",
+      "name": "İskele Tantuni",
+      "lat": 40.5100406,
+      "lon": 28.8374192,
+      "tags": {
+        "name": "İskele Tantuni",
+        "amenity": "restaurant",
+        "cuisine": "turkish"
+      }
+    },
+    {
+      "osm": "node/12842960404",
+      "name": "Kabaklı Köyü Camii",
+      "lat": 40.6580525,
+      "lon": 29.4106215,
+      "tags": {
+        "name": "Kabaklı Köyü Camii",
+        "amenity": "place_of_worship"
+      }
+    },
+    {
+      "osm": "node/14071149017",
+      "name": "Kahve Dükkanı",
+      "lat": 40.6596819,
+      "lon": 29.2788918,
+      "tags": {
+        "name": "Kahve Dükkanı",
+        "amenity": "cafe",
+        "cuisine": "coffee_shop"
+      }
+    },
+    {
+      "osm": "way/464500803",
+      "name": "Kaltur Butik Hotel",
+      "lat": 40.5822213,
+      "lon": 29.2155756,
+      "tags": {
+        "name": "Kaltur Butik Hotel",
+        "tourism": "hotel",
+        "building": "yes",
+        "addr:street": "Kurtköy Köyü Yolu Soğuksu Mevkii",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "way/1255628299",
+      "name": "Kampüs cami",
+      "lat": 40.6538779,
+      "lon": 29.2171737,
+      "tags": {
+        "name": "Kampüs cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "university",
+        "addr:street": "Çınarcık Yolu Üzeri",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "way/393247768",
+      "name": "Kapaklı Camii",
+      "lat": 40.4643049,
+      "lon": 28.9695414,
+      "tags": {
+        "name": "Kapaklı Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/400835236",
+      "name": "Kapri Motel",
+      "lat": 40.6099389,
+      "lon": 29.1690728,
+      "tags": {
+        "name": "Kapri Motel",
+        "tourism": "motel",
+        "building": "yes",
+        "addr:street": "Gökçedere Mah. Okul Cad. Mutlu Sokak",
+        "addr:city": "Termal / Yalova"
+      }
+    },
+    {
+      "osm": "node/9070530417",
+      "name": "Kara Kilise",
+      "lat": 40.6684585,
+      "lon": 29.316321,
+      "tags": {
+        "name": "Kara Kilise",
+        "name:en": "Byzantine church",
+        "tourism": "attraction",
+        "wikidata": "Q131738845"
+      }
+    },
+    {
+      "osm": "way/1356237608",
+      "name": "Karadeniz Ekmek Fırını",
+      "lat": 40.519436,
+      "lon": 28.8285936,
+      "tags": {
+        "name": "Karadeniz Ekmek Fırını",
+        "shop": "bakery",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "node/13121500901",
+      "name": "Kardeşler Fırın & Café",
+      "lat": 40.6071026,
+      "lon": 29.1731155,
+      "tags": {
+        "name": "Kardeşler Fırın & Café",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "node/13669011303",
+      "name": "Kasapoğlu Fırın",
+      "lat": 40.5190234,
+      "lon": 28.829456,
+      "tags": {
+        "name": "Kasapoğlu Fırın",
+        "shop": "bakery"
+      }
+    },
+    {
+      "osm": "way/384174671",
+      "name": "Kemer Köprü Camii",
+      "lat": 40.6506835,
+      "lon": 29.2920505,
+      "tags": {
+        "name": "Kemer Köprü Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "node/14323560290",
+      "name": "Khan cafe",
+      "lat": 40.6433513,
+      "lon": 29.1084869,
+      "tags": {
+        "name": "Khan cafe",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "node/14323560291",
+      "name": "Kılıçarslan Otel",
+      "lat": 40.6433941,
+      "lon": 29.1090086,
+      "tags": {
+        "name": "Kılıçarslan Otel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "way/518426482",
+      "name": "Kılıçlar Otel",
+      "lat": 40.6581086,
+      "lon": 29.2706106,
+      "tags": {
+        "name": "Kılıçlar Otel",
+        "tourism": "hotel",
+        "building": "yes",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "way/450526196",
+      "name": "Kocadere Merkez Cami",
+      "lat": 40.6311185,
+      "lon": 29.0271818,
+      "tags": {
+        "name": "Kocadere Merkez Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "yes",
+        "addr:street": "ŞEHİTLİK SOKAK",
+        "addr:city": "Kocadere"
+      }
+    },
+    {
+      "osm": "way/450539976",
+      "name": "Kocadere Yalı Cami",
+      "lat": 40.6434149,
+      "lon": 29.053557,
+      "tags": {
+        "name": "Kocadere Yalı Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:street": "Yenicami sokak",
+        "addr:district": "Çınarcık",
+        "addr:city": "yalova"
+      }
+    },
+    {
+      "osm": "node/13196145951",
+      "name": "Komagene",
+      "lat": 40.5099308,
+      "lon": 28.8380916,
+      "tags": {
+        "name": "Komagene",
+        "amenity": "fast_food",
+        "cuisine": "kebab"
+      }
+    },
+    {
+      "osm": "node/14339258289",
+      "name": "Konak cafe",
+      "lat": 40.5876185,
+      "lon": 29.0250286,
+      "tags": {
+        "name": "Konak cafe",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "way/165402283",
+      "name": "Kopuzlar Mevlana Camii",
+      "lat": 40.6474332,
+      "lon": 29.2592266,
+      "tags": {
+        "name": "Kopuzlar Mevlana Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "node/7173066775",
+      "name": "Köfteci Deniz Baba",
+      "lat": 40.6808919,
+      "lon": 29.3957668,
+      "tags": {
+        "name": "Köfteci Deniz Baba",
+        "amenity": "restaurant",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "node/6938649052",
+      "name": "Köfteci Yusuf",
+      "lat": 40.6251382,
+      "lon": 29.2715514,
+      "tags": {
+        "name": "Köfteci Yusuf",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/1283354208",
+      "name": "Kördere",
+      "lat": 40.6435876,
+      "lon": 29.0530277,
+      "tags": {
+        "name": "Kördere",
+        "natural": "water",
+        "water": "canal"
+      }
+    },
+    {
+      "osm": "way/1283355023",
+      "name": "kördere",
+      "lat": 40.6442881,
+      "lon": 29.0537476,
+      "tags": {
+        "name": "kördere",
+        "natural": "water",
+        "water": "canal"
+      }
+    },
+    {
+      "osm": "node/6988957271",
+      "name": "Köy Kahvesi",
+      "lat": 40.6357746,
+      "lon": 29.2242534,
+      "tags": {
+        "name": "Köy Kahvesi",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "node/7105561056",
+      "name": "Kristal Cafe",
+      "lat": 40.6584949,
+      "lon": 29.2704035,
+      "tags": {
+        "name": "Kristal Cafe",
+        "amenity": "cafe",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "way/165344161",
+      "name": "Kubbeli Camii",
+      "lat": 40.6574878,
+      "lon": 29.2728637,
+      "tags": {
+        "name": "Kubbeli Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:street": "İstıkal Cad",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "way/401287562",
+      "name": "Kutluay Canlı Alabalık Teisleri",
+      "lat": 40.5721626,
+      "lon": 29.2277946,
+      "tags": {
+        "name": "Kutluay Canlı Alabalık Teisleri",
+        "amenity": "restaurant",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "node/8218546604",
+      "name": "KYK Termal Erkek Öğrenci Yurdu Kantini",
+      "lat": 40.6126107,
+      "lon": 29.1729603,
+      "tags": {
+        "name": "KYK Termal Erkek Öğrenci Yurdu Kantini",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/8944176527",
+      "name": "Lavington Hotel",
+      "lat": 40.6454659,
+      "lon": 29.0589358,
+      "tags": {
+        "name": "Lavington Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "node/14331758086",
+      "name": "Lezzet cafe",
+      "lat": 40.6429483,
+      "lon": 29.102165,
+      "tags": {
+        "name": "Lezzet cafe",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "way/124975770",
+      "name": "Limak Thermal Boutique Hotel",
+      "lat": 40.6051684,
+      "lon": 29.1756986,
+      "tags": {
+        "name": "Limak Thermal Boutique Hotel",
+        "tourism": "hotel",
+        "building": "hotel",
+        "wikidata": "Q111400179"
+      }
+    },
+    {
+      "osm": "node/14321772969",
+      "name": "Lion",
+      "lat": 40.6459655,
+      "lon": 29.1174294,
+      "tags": {
+        "name": "Lion",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "way/836780557",
+      "name": "Locals Coffe",
+      "lat": 40.6688788,
+      "lon": 29.3208586,
+      "tags": {
+        "name": "Locals Coffe",
+        "amenity": "cafe",
+        "cuisine": "tatlı;coffee_shop;kafe",
+        "building": "yes",
+        "addr:street": "Atatürk Caddesi ışıl sokak",
+        "addr:district": "çiftlikköy",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "way/761541480",
+      "name": "Lova Hotel Spa Yalova",
+      "lat": 40.6448106,
+      "lon": 29.2325861,
+      "tags": {
+        "name": "Lova Hotel Spa Yalova",
+        "tourism": "hotel",
+        "building": "yes",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova",
+        "wikidata": "Q111856675"
+      }
+    },
+    {
+      "osm": "way/1181800090",
+      "name": "Lunapark",
+      "lat": 40.6601517,
+      "lon": 29.2723172,
+      "tags": {
+        "name": "Lunapark",
+        "tourism": "theme_park",
+        "addr:street": "Rıhtım Caddesi",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "node/7101035665",
+      "name": "Mado",
+      "lat": 40.6571476,
+      "lon": 29.2598234,
+      "tags": {
+        "name": "Mado",
+        "amenity": "cafe",
+        "cuisine": "coffee_shop",
+        "addr:street": "Gazi Paşa Caddesi",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "node/7118852785",
+      "name": "Mado",
+      "lat": 40.6586438,
+      "lon": 29.2768871,
+      "tags": {
+        "name": "Mado",
+        "amenity": "cafe",
+        "cuisine": "coffee_shop",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "node/10974143370",
+      "name": "Magnolia",
+      "lat": 40.6563335,
+      "lon": 29.2691897,
+      "tags": {
+        "name": "Magnolia",
+        "amenity": "cafe",
+        "cuisine": "coffee_shop",
+        "addr:street": "Fatih Caddesi",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "node/14071149016",
+      "name": "Marina Coffee Yalova",
+      "lat": 40.6598244,
+      "lon": 29.2788804,
+      "tags": {
+        "name": "Marina Coffee Yalova",
+        "amenity": "cafe",
+        "cuisine": "coffee_shop"
+      }
+    },
+    {
+      "osm": "node/9790520872",
+      "name": "Marine View Hotel",
+      "lat": 40.6865193,
+      "lon": 29.442701,
+      "tags": {
+        "name": "Marine View Hotel",
+        "tourism": "hotel",
+        "addr:street": "Yavuz Selim Cd.",
+        "addr:district": "Altınova",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "way/1066146633",
+      "name": "Marine View Hotel",
+      "lat": 40.6864924,
+      "lon": 29.442709,
+      "tags": {
+        "name": "Marine View Hotel",
+        "tourism": "hotel",
+        "building": "yes",
+        "addr:street": "Yavuz Selim Cd.",
+        "addr:district": "Altınova",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "node/13196145961",
+      "name": "Marmara 77 Lahmacun",
+      "lat": 40.510375,
+      "lon": 28.8403442,
+      "tags": {
+        "name": "Marmara 77 Lahmacun",
+        "amenity": "restaurant",
+        "cuisine": "turkish"
+      }
+    },
+    {
+      "osm": "node/13238093741",
+      "name": "Marmara Bungalov",
+      "lat": 40.5838598,
+      "lon": 28.8933295,
+      "tags": {
+        "name": "Marmara Bungalov",
+        "tourism": "hotel",
+        "addr:street": "Saklı Bahçe Sokak",
+        "addr:district": "Armutlu",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "node/5356045723",
+      "name": "Masal köyü Kır sofrası",
+      "lat": 40.6054646,
+      "lon": 29.2525377,
+      "tags": {
+        "name": "Masal köyü Kır sofrası",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/7105583896",
+      "name": "McDonald's",
+      "lat": 40.6580796,
+      "lon": 29.2683821,
+      "tags": {
+        "name": "McDonald's",
+        "amenity": "fast_food",
+        "cuisine": "burger",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "way/332720217",
+      "name": "Mehmet Rasim Mutlu Kültür Merkezi",
+      "lat": 40.6104462,
+      "lon": 29.1699767,
+      "tags": {
+        "name": "Mehmet Rasim Mutlu Kültür Merkezi",
+        "alt_name": "Mehmet Rasim Mutlu Dergahı",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/14331758064",
+      "name": "Melis cafe",
+      "lat": 40.6448604,
+      "lon": 29.0868549,
+      "tags": {
+        "name": "Melis cafe",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "way/762082361",
+      "name": "Mera Kuyu Camii",
+      "lat": 40.6538685,
+      "lon": 29.271046,
+      "tags": {
+        "name": "Mera Kuyu Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "way/165344163",
+      "name": "Merkez Cami",
+      "lat": 40.6572099,
+      "lon": 29.2679856,
+      "tags": {
+        "name": "Merkez Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:street": "Rüstem Paşa",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "way/304053642",
+      "name": "Merkez Camii",
+      "lat": 40.643162,
+      "lon": 29.1194657,
+      "tags": {
+        "name": "Merkez Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:street": "Belediye Sk.",
+        "addr:district": "Merkez",
+        "addr:city": "Çınarcık"
+      }
+    },
+    {
+      "osm": "way/406607373",
+      "name": "Merkez Camii",
+      "lat": 40.5536059,
+      "lon": 29.2781448,
+      "tags": {
+        "name": "Merkez Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/761180642",
+      "name": "Merkez Camii",
+      "lat": 40.660532,
+      "lon": 29.3236032,
+      "tags": {
+        "name": "Merkez Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "node/5057075311",
+      "name": "Merkez İşkembe Salonu",
+      "lat": 40.6584311,
+      "lon": 29.2713771,
+      "tags": {
+        "name": "Merkez İşkembe Salonu",
+        "amenity": "restaurant",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "way/1255628302",
+      "name": "Merkez Kantin",
+      "lat": 40.6534821,
+      "lon": 29.2185178,
+      "tags": {
+        "name": "Merkez Kantin",
+        "amenity": "cafe",
+        "building": "yes",
+        "addr:street": "Çınarcık Yolu",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "node/7143308148",
+      "name": "Meya Cafe",
+      "lat": 40.6571589,
+      "lon": 29.2591114,
+      "tags": {
+        "name": "Meya Cafe",
+        "amenity": "cafe",
+        "addr:street": "Gazi Paşa Caddesi",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "node/13898563501",
+      "name": "Mezguaşe'nin Yeri",
+      "lat": 40.5858766,
+      "lon": 29.4664025,
+      "tags": {
+        "name": "Mezguaşe'nin Yeri",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/12785349792",
+      "name": "Mimo Coffee",
+      "lat": 40.643356,
+      "lon": 29.2376787,
+      "tags": {
+        "name": "Mimo Coffee",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "node/13952136201",
+      "name": "Mirart",
+      "lat": 40.6571353,
+      "lon": 29.2673622,
+      "tags": {
+        "name": "Mirart",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "node/10974143373",
+      "name": "Momoland",
+      "lat": 40.658763,
+      "lon": 29.2700748,
+      "tags": {
+        "name": "Momoland",
+        "amenity": "place_of_worship",
+        "religion": "buddhist",
+        "addr:street": "Rıhtım Caddesi",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "node/12883400023",
+      "name": "Mosh Burger",
+      "lat": 40.647365,
+      "lon": 29.1237266,
+      "tags": {
+        "name": "Mosh Burger",
+        "amenity": "fast_food",
+        "cuisine": "burger"
+      }
+    },
+    {
+      "osm": "way/1412861136",
+      "name": "Motel Model",
+      "lat": 40.506404,
+      "lon": 28.851399,
+      "tags": {
+        "name": "Motel Model",
+        "tourism": "hotel",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/1412861134",
+      "name": "Motel Model Lokantası",
+      "lat": 40.506234,
+      "lon": 28.851347,
+      "tags": {
+        "name": "Motel Model Lokantası",
+        "amenity": "cafe",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/407922427",
+      "name": "Muhammed Medeni (Ks) Ve Şeyh Şerâfeddîn Dağıstânî (Ks) Hazretleri",
+      "lat": 40.5510837,
+      "lon": 29.2759673,
+      "tags": {
+        "name": "Muhammed Medeni (Ks) Ve Şeyh Şerâfeddîn Dağıstânî (Ks) Hazretleri",
+        "historic": "monument"
+      }
+    },
+    {
+      "osm": "way/166371589",
+      "name": "Muhammediye Camii",
+      "lat": 40.649862,
+      "lon": 29.2809541,
+      "tags": {
+        "name": "Muhammediye Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "node/2333415651",
+      "name": "Murtur Camp",
+      "lat": 40.6823499,
+      "lon": 29.3603295,
+      "tags": {
+        "name": "Murtur Camp",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "osm": "way/759397159",
+      "name": "Musab Bin Umeyr Camii",
+      "lat": 40.6371098,
+      "lon": 29.2572637,
+      "tags": {
+        "name": "Musab Bin Umeyr Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "node/6726103808",
+      "name": "Muscle Burger",
+      "lat": 40.6574073,
+      "lon": 29.273673,
+      "tags": {
+        "name": "Muscle Burger",
+        "amenity": "fast_food"
+      }
+    },
+    {
+      "osm": "way/1175898920",
+      "name": "Mutlu Baba Türbesi",
+      "lat": 40.6103254,
+      "lon": 29.1698817,
+      "tags": {
+        "name": "Mutlu Baba Türbesi",
+        "historic": "tomb",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "node/10981607554",
+      "name": "My World Lounge",
+      "lat": 40.6597114,
+      "lon": 29.2710137,
+      "tags": {
+        "name": "My World Lounge",
+        "amenity": "restaurant",
+        "cuisine": "pizza;coffee_shop;burger;italian;chicken;turkish;regional",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "node/9442128671",
+      "name": "Nebioğlu Fırın",
+      "lat": 40.5167865,
+      "lon": 28.798638,
+      "tags": {
+        "name": "Nebioğlu Fırın",
+        "shop": "bakery"
+      }
+    },
+    {
+      "osm": "way/1361201670",
+      "name": "Onno Tunç Anıt Mezarı",
+      "lat": 40.5279081,
+      "lon": 28.995581,
+      "tags": {
+        "name": "Onno Tunç Anıt Mezarı",
+        "historic": "memorial"
+      }
+    },
+    {
+      "osm": "node/12883400024",
+      "name": "Onur Kafe",
+      "lat": 40.6473471,
+      "lon": 29.1236222,
+      "tags": {
+        "name": "Onur Kafe",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "way/464713005",
+      "name": "Ormanika - Ahmet Yiğit",
+      "lat": 40.571079,
+      "lon": 29.228653,
+      "tags": {
+        "name": "Ormanika - Ahmet Yiğit",
+        "amenity": "restaurant",
+        "building": "yes",
+        "addr:street": "1. Cadde",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "node/7282104734",
+      "name": "Ormanika Kamp ve Kahvaltı Tesisleri",
+      "lat": 40.57088,
+      "lon": 29.2294012,
+      "tags": {
+        "name": "Ormanika Kamp ve Kahvaltı Tesisleri",
+        "tourism": "camp_site",
+        "addr:street": "1. Cadde",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "way/58896776",
+      "name": "Ortaburun Barajı",
+      "lat": 40.6066228,
+      "lon": 29.1337459,
+      "tags": {
+        "name": "Ortaburun Barajı",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "node/2589491449",
+      "name": "Osman Bey Heykel",
+      "lat": 40.6600667,
+      "lon": 29.2724071,
+      "tags": {
+        "name": "Osman Bey Heykel",
+        "name:en": "Osman Beg statue",
+        "historic": "yes"
+      }
+    },
+    {
+      "osm": "way/451782650",
+      "name": "Osmangazi Köprüsü",
+      "lat": 40.7560017,
+      "lon": 29.5159957,
+      "tags": {
+        "name": "Osmangazi Köprüsü",
+        "name:tr": "Osmangazi Köprüsü",
+        "name:en": "Osman Gazi Bridge",
+        "man_made": "bridge",
+        "wikidata": "Q25338950",
+        "wikipedia": "tr:Osmangazi Köprüsü"
+      }
+    },
+    {
+      "osm": "node/6695599385",
+      "name": "Osmanli",
+      "lat": 40.6572866,
+      "lon": 29.2727182,
+      "tags": {
+        "name": "Osmanli",
+        "amenity": "fast_food"
+      }
+    },
+    {
+      "osm": "node/6726106790",
+      "name": "Osmanli Doner",
+      "lat": 40.6572506,
+      "lon": 29.2728494,
+      "tags": {
+        "name": "Osmanli Doner",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/11572190493",
+      "name": "Ova Et Köfte",
+      "lat": 40.6963149,
+      "lon": 29.5229909,
+      "tags": {
+        "name": "Ova Et Köfte",
+        "amenity": "restaurant",
+        "cuisine": "pizza;burger;steak_house"
+      }
+    },
+    {
+      "osm": "node/12409416088",
+      "name": "Öncü Fırın",
+      "lat": 40.6527413,
+      "lon": 29.2663904,
+      "tags": {
+        "name": "Öncü Fırın",
+        "shop": "bakery",
+        "addr:street": "Şehit Ömer Faydalı Caddesi",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "way/518426490",
+      "name": "Öncü Otel",
+      "lat": 40.6584745,
+      "lon": 29.2709069,
+      "tags": {
+        "name": "Öncü Otel",
+        "tourism": "hotel",
+        "building": "yes",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "node/12641575579",
+      "name": "Öz Örnek Apart",
+      "lat": 40.605642,
+      "lon": 29.1745618,
+      "tags": {
+        "name": "Öz Örnek Apart",
+        "tourism": "apartment"
+      }
+    },
+    {
+      "osm": "node/12641575578",
+      "name": "Öz Örnek Muhallebicisi",
+      "lat": 40.6056943,
+      "lon": 29.1745352,
+      "tags": {
+        "name": "Öz Örnek Muhallebicisi",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "node/10293192409",
+      "name": "Öz urfa sofrası",
+      "lat": 40.6066437,
+      "lon": 29.1735202,
+      "tags": {
+        "name": "Öz urfa sofrası",
+        "amenity": "cafe",
+        "cuisine": "turkish",
+        "addr:street": "Atatürk Caddesi"
+      }
+    },
+    {
+      "osm": "way/562677596",
+      "name": "Özbek Camii",
+      "lat": 40.6315126,
+      "lon": 29.2234246,
+      "tags": {
+        "name": "Özbek Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/13196145954",
+      "name": "Özgür Döner",
+      "lat": 40.5094096,
+      "lon": 28.8380933,
+      "tags": {
+        "name": "Özgür Döner",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/12883353997",
+      "name": "Özkaymak",
+      "lat": 40.6454699,
+      "lon": 29.116632,
+      "tags": {
+        "name": "Özkaymak",
+        "amenity": "ice_cream"
+      }
+    },
+    {
+      "osm": "node/14331758054",
+      "name": "Palermo House",
+      "lat": 40.6442183,
+      "lon": 29.0733165,
+      "tags": {
+        "name": "Palermo House",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "way/1506189406",
+      "name": "Park Inn",
+      "lat": 40.6290599,
+      "lon": 29.2699658,
+      "tags": {
+        "name": "Park Inn",
+        "tourism": "hotel",
+        "addr:street": "Muhsin Yazıcıoğlu caddesi",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "node/7105561078",
+      "name": "Paşa Döner",
+      "lat": 40.6580873,
+      "lon": 29.2694232,
+      "tags": {
+        "name": "Paşa Döner",
+        "amenity": "fast_food",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "way/760620704",
+      "name": "Ramada by Wyndham Yalova",
+      "lat": 40.6560638,
+      "lon": 29.2830318,
+      "tags": {
+        "name": "Ramada by Wyndham Yalova",
+        "tourism": "hotel",
+        "building": "yes",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova",
+        "wikidata": "Q111856672"
+      }
+    },
+    {
+      "osm": "node/7124838476",
+      "name": "RIZOM TATİL KÖYÜ",
+      "lat": 40.6555909,
+      "lon": 29.2288044,
+      "tags": {
+        "name": "RIZOM TATİL KÖYÜ",
+        "tourism": "attraction"
+      }
+    },
+    {
+      "osm": "node/4460234589",
+      "name": "Roda Döner",
+      "lat": 40.6580074,
+      "lon": 29.2691072,
+      "tags": {
+        "name": "Roda Döner",
+        "name:tr": "Roda Döner",
+        "amenity": "fast_food"
+      }
+    },
+    {
+      "osm": "way/765413841",
+      "name": "Royal Hotel",
+      "lat": 40.6522813,
+      "lon": 29.2712944,
+      "tags": {
+        "name": "Royal Hotel",
+        "tourism": "hotel",
+        "building": "yes",
+        "addr:street": "Şehit Ömer Faydalı Caddesi",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "way/407462402",
+      "name": "Rüstem Paşa Camii",
+      "lat": 40.6573774,
+      "lon": 29.2682633,
+      "tags": {
+        "name": "Rüstem Paşa Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "wikidata": "Q132134344"
+      }
+    },
+    {
+      "osm": "way/165348452",
+      "name": "Safranyolu Hayırseverler Camii",
+      "lat": 40.6475028,
+      "lon": 29.2687403,
+      "tags": {
+        "name": "Safranyolu Hayırseverler Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "way/761161166",
+      "name": "Sahil Camii",
+      "lat": 40.663233,
+      "lon": 29.3125785,
+      "tags": {
+        "name": "Sahil Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "node/13111076923",
+      "name": "Sahil Pastane",
+      "lat": 40.5107019,
+      "lon": 28.8370475,
+      "tags": {
+        "name": "Sahil Pastane",
+        "shop": "pastry"
+      }
+    },
+    {
+      "osm": "node/13458873235",
+      "name": "Saklı Bahçe Doğa & Deniz Kampı",
+      "lat": 40.5845877,
+      "lon": 28.8953953,
+      "tags": {
+        "name": "Saklı Bahçe Doğa & Deniz Kampı",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "osm": "node/13238097755",
+      "name": "Saklı Bahçe Esenköy",
+      "lat": 40.5843203,
+      "lon": 28.8947502,
+      "tags": {
+        "name": "Saklı Bahçe Esenköy",
+        "amenity": "cafe",
+        "cuisine": "coffee_shop;sandwich;chicken;breakfast;çay;serpme_kahvaltı;ice_cream;seafood;mangal;barbecue;turkish;pasta;bagel",
+        "addr:street": "Yalova-Armutlu Yolu Saklı Bahçe Sokak",
+        "addr:district": "Armutlu",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "way/682138832",
+      "name": "Samanlı Camii",
+      "lat": 40.6354701,
+      "lon": 29.2216198,
+      "tags": {
+        "name": "Samanlı Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/943376387",
+      "name": "Samanlı Su Deposu",
+      "lat": 40.6416928,
+      "lon": 29.2213105,
+      "tags": {
+        "name": "Samanlı Su Deposu",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/761984707",
+      "name": "Selahattin Bey Camii",
+      "lat": 40.6470253,
+      "lon": 29.2633093,
+      "tags": {
+        "name": "Selahattin Bey Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "way/1357557684",
+      "name": "Selimandıra Deresi",
+      "lat": 40.6401326,
+      "lon": 29.2322548,
+      "tags": {
+        "name": "Selimandıra Deresi",
+        "natural": "water",
+        "water": "canal"
+      }
+    },
+    {
+      "osm": "node/5356029321",
+      "name": "Sepetcioglu",
+      "lat": 40.6034018,
+      "lon": 29.2701364,
+      "tags": {
+        "name": "Sepetcioglu",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/6988957272",
+      "name": "Serin Bahçe Restoran",
+      "lat": 40.63637,
+      "lon": 29.2252198,
+      "tags": {
+        "name": "Serin Bahçe Restoran",
+        "amenity": "restaurant",
+        "addr:street": "Termal Yolu",
+        "addr:city": "Samanlı"
+      }
+    },
+    {
+      "osm": "way/1147907134",
+      "name": "Sermayecik Yangın Söndürme Göleti",
+      "lat": 40.5616954,
+      "lon": 29.4261063,
+      "tags": {
+        "name": "Sermayecik Yangın Söndürme Göleti",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "node/13196145952",
+      "name": "Simit Dünyası",
+      "lat": 40.5098283,
+      "lon": 28.8384139,
+      "tags": {
+        "name": "Simit Dünyası",
+        "shop": "bakery"
+      }
+    },
+    {
+      "osm": "node/9070537417",
+      "name": "Sinema",
+      "lat": 40.6030864,
+      "lon": 29.1729943,
+      "tags": {
+        "name": "Sinema",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "node/9132906454",
+      "name": "Sufi Trail campsite by Ahmet Yiğit",
+      "lat": 40.5708347,
+      "lon": 29.2295181,
+      "tags": {
+        "name": "Sufi Trail campsite by Ahmet Yiğit",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "osm": "node/10056557002",
+      "name": "Sufi Trail Monument",
+      "lat": 40.5592624,
+      "lon": 29.2496478,
+      "tags": {
+        "name": "Sufi Trail Monument",
+        "historic": "monument"
+      }
+    },
+    {
+      "osm": "way/1428962214",
+      "name": "Sugören Höyüktepe Piknik Alanı",
+      "lat": 40.5665787,
+      "lon": 29.3422268,
+      "tags": {
+        "name": "Sugören Höyüktepe Piknik Alanı",
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "osm": "node/4348325719",
+      "name": "Sultan Baba",
+      "lat": 40.5508348,
+      "lon": 29.2759947,
+      "tags": {
+        "name": "Sultan Baba",
+        "historic": "tomb"
+      }
+    },
+    {
+      "osm": "node/13119801953",
+      "name": "Şemsinur Camii",
+      "lat": 40.5057897,
+      "lon": 28.8571298,
+      "tags": {
+        "name": "Şemsinur Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim"
+      }
+    },
+    {
+      "osm": "way/518428610",
+      "name": "Şeref Otel",
+      "lat": 40.6584962,
+      "lon": 29.2712767,
+      "tags": {
+        "name": "Şeref Otel",
+        "tourism": "hotel",
+        "building": "yes",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "way/166810835",
+      "name": "Şeyh Şamil Camii",
+      "lat": 40.6496356,
+      "lon": 29.2956855,
+      "tags": {
+        "name": "Şeyh Şamil Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "node/3153759661",
+      "name": "Şifalı Su",
+      "lat": 40.5644528,
+      "lon": 29.0137832,
+      "tags": {
+        "name": "Şifalı Su",
+        "natural": "spring"
+      }
+    },
+    {
+      "osm": "node/11083754405",
+      "name": "Taşköprü Belediyesi Sosyal Tesisi",
+      "lat": 40.6791189,
+      "lon": 29.3912278,
+      "tags": {
+        "name": "Taşköprü Belediyesi Sosyal Tesisi",
+        "amenity": "restaurant",
+        "addr:street": "Mimar Sinan caddesi"
+      }
+    },
+    {
+      "osm": "node/11107547405",
+      "name": "Taşköprü Belediyesi Sosyal Tesisleri",
+      "lat": 40.6792573,
+      "lon": 29.3912523,
+      "tags": {
+        "name": "Taşköprü Belediyesi Sosyal Tesisleri",
+        "name:tr": "Taşköprü Belediyesi Sosyal Tesisleri",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "way/450536941",
+      "name": "Taşliman Camii",
+      "lat": 40.6465458,
+      "lon": 29.122821,
+      "tags": {
+        "name": "Taşliman Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Çınarcık",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "node/13111056439",
+      "name": "Tatlıdere Çiğköfteci",
+      "lat": 40.5106553,
+      "lon": 28.8370709,
+      "tags": {
+        "name": "Tatlıdere Çiğköfteci",
+        "amenity": "fast_food"
+      }
+    },
+    {
+      "osm": "way/517257021",
+      "name": "Tavşantepe Hz Fatıma Camii",
+      "lat": 40.5170295,
+      "lon": 28.7996858,
+      "tags": {
+        "name": "Tavşantepe Hz Fatıma Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/1353480321",
+      "name": "Tazdağ Evliya Mezarı",
+      "lat": 40.545739,
+      "lon": 28.9164223,
+      "tags": {
+        "name": "Tazdağ Evliya Mezarı",
+        "historic": "tomb",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/1175898922",
+      "name": "Termal Belediyesi Park ve Barbekü Alanı",
+      "lat": 40.6017344,
+      "lon": 29.1837591,
+      "tags": {
+        "name": "Termal Belediyesi Park ve Barbekü Alanı",
+        "tourism": "picnic_site",
+        "leisure": "park"
+      }
+    },
+    {
+      "osm": "node/13205178576",
+      "name": "Termal Elit Hotel",
+      "lat": 40.60595,
+      "lon": 29.1733108,
+      "tags": {
+        "name": "Termal Elit Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "way/757494041",
+      "name": "Termal Hotel",
+      "lat": 40.5359931,
+      "lon": 28.8374113,
+      "tags": {
+        "name": "Termal Hotel",
+        "tourism": "hotel",
+        "building": "hotel"
+      }
+    },
+    {
+      "osm": "way/124975764",
+      "name": "Termal Kaplıcaları",
+      "lat": 40.6035857,
+      "lon": 29.174124,
+      "tags": {
+        "name": "Termal Kaplıcaları",
+        "tourism": "hotel",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "node/13265592634",
+      "name": "The CALM Bowl & Cups",
+      "lat": 40.644676,
+      "lon": 29.2605209,
+      "tags": {
+        "name": "The CALM Bowl & Cups",
+        "amenity": "cafe",
+        "addr:street": "Katibim Sokak",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "node/13777422551",
+      "name": "The Park Restaurant",
+      "lat": 40.6287637,
+      "lon": 29.2694104,
+      "tags": {
+        "name": "The Park Restaurant",
+        "amenity": "restaurant",
+        "addr:street": "Muhsin Yazıcıoğlu caddesi",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "way/1309303011",
+      "name": "TİCK",
+      "lat": 40.6536901,
+      "lon": 29.2855912,
+      "tags": {
+        "name": "TİCK",
+        "amenity": "marketplace"
+      }
+    },
+    {
+      "osm": "node/13289356403",
+      "name": "Townie Coffee & Breakfast",
+      "lat": 40.6548033,
+      "lon": 29.2672367,
+      "tags": {
+        "name": "Townie Coffee & Breakfast",
+        "amenity": "cafe",
+        "cuisine": "coffee_shop;breakfast;sandwich",
+        "addr:street": "Şahin Sokak",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "node/5356037021",
+      "name": "Unsal Balik",
+      "lat": 40.6574822,
+      "lon": 29.2693831,
+      "tags": {
+        "name": "Unsal Balik",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/13196145945",
+      "name": "Üçyol Lokantası",
+      "lat": 40.5113965,
+      "lon": 28.8366345,
+      "tags": {
+        "name": "Üçyol Lokantası",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/518426491",
+      "name": "Ülke Otel",
+      "lat": 40.6584817,
+      "lon": 29.2710355,
+      "tags": {
+        "name": "Ülke Otel",
+        "tourism": "hotel",
+        "building": "yes",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "way/402769375",
+      "name": "Üvezpınar Mahallesi Cami",
+      "lat": 40.5993258,
+      "lon": 29.1739926,
+      "tags": {
+        "name": "Üvezpınar Mahallesi Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/165346953",
+      "name": "Veysel Karani Camii",
+      "lat": 40.6504718,
+      "lon": 29.2710977,
+      "tags": {
+        "name": "Veysel Karani Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "way/437590714",
+      "name": "Wed White Palace Hotel",
+      "lat": 40.599715,
+      "lon": 29.2055449,
+      "tags": {
+        "name": "Wed White Palace Hotel",
+        "tourism": "hotel",
+        "building": "yes",
+        "addr:street": "glet sokak",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "way/1420819367",
+      "name": "Yalı Fırın",
+      "lat": 40.5109113,
+      "lon": 28.8369756,
+      "tags": {
+        "name": "Yalı Fırın",
+        "shop": "bakery",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/124975767",
+      "name": "Yalova Atatürk Köşkü",
+      "lat": 40.6025257,
+      "lon": 29.1740145,
+      "tags": {
+        "name": "Yalova Atatürk Köşkü",
+        "tourism": "museum",
+        "building": "yes",
+        "wikidata": "Q8047515",
+        "wikipedia": "en:Yalova Atatürk Mansion"
+      }
+    },
+    {
+      "osm": "way/407461628",
+      "name": "Yalova Atatürk ve Çocuk Müzesi",
+      "lat": 40.6580756,
+      "lon": 29.2478827,
+      "tags": {
+        "name": "Yalova Atatürk ve Çocuk Müzesi",
+        "tourism": "museum",
+        "building": "yes",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova",
+        "wikidata": "Q132682131",
+        "wikipedia": "tr:Atatürk ve Çocuk Müzesi"
+      }
+    },
+    {
+      "osm": "way/252910309",
+      "name": "Yalova Belediyesi Kent Müzesi",
+      "lat": 40.658772,
+      "lon": 29.2700793,
+      "tags": {
+        "name": "Yalova Belediyesi Kent Müzesi",
+        "name:en": "Yalova City Museum",
+        "tourism": "museum",
+        "building": "yes",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova",
+        "wikidata": "Q25475820",
+        "wikipedia": "tr:Yalova Kent Müzesi"
+      }
+    },
+    {
+      "osm": "way/407461050",
+      "name": "Yalova Deprem Aniti",
+      "lat": 40.6578571,
+      "lon": 29.2535304,
+      "tags": {
+        "name": "Yalova Deprem Aniti",
+        "name:en": "Yalova Earthquake Monument",
+        "historic": "monument",
+        "wikidata": "Q20988558",
+        "wikipedia": "tr:Yalova Deprem Anıtı"
+      }
+    },
+    {
+      "osm": "way/165346963",
+      "name": "Yalova Fatih Camii",
+      "lat": 40.6544336,
+      "lon": 29.2536322,
+      "tags": {
+        "name": "Yalova Fatih Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:street": "Şehit Ömer Faydalı Caddesi",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "way/762529287",
+      "name": "Yalova Öğretmenevi",
+      "lat": 40.658001,
+      "lon": 29.2452144,
+      "tags": {
+        "name": "Yalova Öğretmenevi",
+        "tourism": "hotel",
+        "building": "yes",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "node/7105561055",
+      "name": "Yalova Pastanesi",
+      "lat": 40.6581548,
+      "lon": 29.2705128,
+      "tags": {
+        "name": "Yalova Pastanesi",
+        "shop": "pastry",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "node/4460205592",
+      "name": "Yalova Sütlüsü",
+      "lat": 40.658468,
+      "lon": 29.27188,
+      "tags": {
+        "name": "Yalova Sütlüsü",
+        "name:tr": "Yalova Sütlüsü",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "node/4250896436",
+      "name": "Yalova Termal Otel",
+      "lat": 40.6067667,
+      "lon": 29.1729757,
+      "tags": {
+        "name": "Yalova Termal Otel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "node/4354567779",
+      "name": "Yalova Thermal Palace",
+      "lat": 40.6184637,
+      "lon": 29.189359,
+      "tags": {
+        "name": "Yalova Thermal Palace",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "way/537178421",
+      "name": "Yalova Thermal Palace",
+      "lat": 40.6184032,
+      "lon": 29.1900964,
+      "tags": {
+        "name": "Yalova Thermal Palace",
+        "tourism": "hotel",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "node/13196101285",
+      "name": "Yalova Tourist Information",
+      "lat": 40.6594655,
+      "lon": 29.2785064,
+      "tags": {
+        "name": "Yalova Tourist Information",
+        "tourism": "information"
+      }
+    },
+    {
+      "osm": "way/765138929",
+      "name": "Yalova Uygulama Oteli",
+      "lat": 40.6529334,
+      "lon": 29.2643104,
+      "tags": {
+        "name": "Yalova Uygulama Oteli",
+        "tourism": "hotel",
+        "building": "yes",
+        "addr:street": "Şehit Ömer Faydalı Caddesi",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "node/14349964781",
+      "name": "Yatakkaya Şelalesi",
+      "lat": 40.5778223,
+      "lon": 29.1247639,
+      "tags": {
+        "name": "Yatakkaya Şelalesi",
+        "tourism": "attraction",
+        "waterway": "waterfall"
+      }
+    },
+    {
+      "osm": "way/761078216",
+      "name": "Yeni Camii",
+      "lat": 40.6589631,
+      "lon": 29.3031281,
+      "tags": {
+        "name": "Yeni Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Merkez",
+        "addr:city": "Yalova"
+      }
+    },
+    {
+      "osm": "way/166575626",
+      "name": "Yenimahalleköyü Cami",
+      "lat": 40.6095612,
+      "lon": 29.20601,
+      "tags": {
+        "name": "Yenimahalleköyü Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/517249626",
+      "name": "Yeşil Camii",
+      "lat": 40.6491013,
+      "lon": 29.2468397,
+      "tags": {
+        "name": "Yeşil Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/14323582372",
+      "name": "Yıldız Fırın",
+      "lat": 40.6451636,
+      "lon": 29.119602,
+      "tags": {
+        "name": "Yıldız Fırın",
+        "shop": "bakery"
+      }
+    },
+    {
+      "osm": "way/665876362",
+      "name": "Yürüyen Köşk",
+      "lat": 40.6646307,
+      "lon": 29.2975257,
+      "tags": {
+        "name": "Yürüyen Köşk",
+        "tourism": "museum",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "node/14339258259",
+      "name": "Zaraf-et cafe",
+      "lat": 40.5887713,
+      "lon": 29.0276358,
+      "tags": {
+        "name": "Zaraf-et cafe",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "node/14334812332",
+      "name": "Zindan",
+      "lat": 40.6128937,
+      "lon": 29.0737241,
+      "tags": {
+        "name": "Zindan",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/13111069008",
+      "name": "Zurna Durum",
+      "lat": 40.5107417,
+      "lon": 28.8370344,
+      "tags": {
+        "name": "Zurna Durum",
+        "amenity": "fast_food"
+      }
+    },
+    {
+      "osm": "way/406607494",
+      "name": "Zübeydenin Yeri",
+      "lat": 40.5538432,
+      "lon": 29.2785571,
+      "tags": {
+        "name": "Zübeydenin Yeri",
+        "amenity": "restaurant",
+        "building": "yes"
+      }
+    }
+  ]
+}

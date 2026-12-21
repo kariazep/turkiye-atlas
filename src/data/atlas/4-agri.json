@@ -1,0 +1,373 @@
+{
+  "schemaVersion": 1,
+  "province": 4,
+  "updatedOn": "2026-12-14",
+  "places": [
+    {
+      "id": "4-agri-dagi",
+      "name": "Ağrı Dağı",
+      "district": "Doğubayazıt",
+      "kind": "doga",
+      "lat": 39.70194,
+      "lon": 44.29833,
+      "why": "Türkiye'nin en yüksek dağı (5.137 m) olan volkanın zirvesi yaz kış buzla örtülüdür; bilinen son etkinliği 1840'taydı. Nuh tufanı söylencesiyle anılır ve 2004'ten beri millî park içindedir. Zirve tırmanışı izinle, yerel rehber eşliğinde yapılır.",
+      "sources": [
+        "Wikipedia (en)",
+        "MTA Türkiye Volkanları",
+        "Kültür ve Turizm Bakanlığı",
+        "haberler.com (İHA)",
+        "Ağrı İl Kültür ve Turizm Müdürlüğü (2026 faaliyet planı)",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "4-ishak-pasa-sarayi",
+      "name": "İshak Paşa Sarayı",
+      "district": "Doğubayazıt",
+      "kind": "tarihi-alan",
+      "lat": 39.52038,
+      "lon": 44.1291,
+      "why": "Doğubayazıt'a bakan bir tepede yapımı 1685'te başlayıp 1784'te biten saray; Osmanlı, Selçuklu ve İran etkilerini taş işçiliğinde birleştirir, cami, hamam, harem ve türbe bölümleri vardır. 2000'den beri UNESCO geçici listesinde; 2024'te 258 binden çok ziyaretçi aldı.",
+      "sources": [
+        "Müzeler (turkishmuseums.com)",
+        "Kültür ve Turizm Bakanlığı",
+        "Wikipedia (en)",
+        "DHA",
+        "Ağrı İl Kültür ve Turizm Müdürlüğü (2026 faaliyet planı)",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "4-ahmed-i-hani-turbesi",
+      "name": "Ahmed-i Hani Türbesi",
+      "district": "Doğubayazıt",
+      "kind": "turbe",
+      "lat": 39.5202,
+      "lon": 44.13467,
+      "why": "Mem û Zîn mesnevisinin yazarı, 1651 doğumlu şair ve mutasavvıf Ahmed-i Hânî'nin anıt mezarı, İshak Paşa Sarayı'nın yaklaşık 500 metre doğusundaki yamaçtadır. Yanında sonradan yapılmış bir cami ve hazire bulunur; saraydan da görülür.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Kültür ve Turizm Bakanlığı",
+        "DHA",
+        "goturkiye.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "4-eski-bayezid-camii",
+      "name": "Eski Bayezıd Camii",
+      "district": "Doğubayazıt",
+      "kind": "cami",
+      "lat": 39.52121,
+      "lon": 44.13232,
+      "why": "Kalenin güney eteğinde, saraya çıkan yamaçtaki tek kubbeli taş cami 16. yüzyıla tarihlenir ve Yavuz Sultan Selim dönemine bağlanır. Kahverengi, sarı, kırmızı ve beyaz kesme taşla örülen yapı 2012'de onarıldı; ibadete kapalıdır, saray gezisiyle birlikte görülür.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Kültür ve Turizm Bakanlığı",
+        "goturkiye.com",
+        "DHA",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "4-dogubayazit-kalesi",
+      "name": "Doğubayazıt Kalesi (Urartu Kalesi)",
+      "district": "Doğubayazıt",
+      "kind": "kale",
+      "lat": 39.52131,
+      "lon": 44.13286,
+      "why": "İshak Paşa Sarayı'nın hemen yanındaki sarp kayalıkta yükselen kalenin kökeni, içindeki kabartmalı kaya mezarına dayanılarak Urartulara bağlanır; Osmanlılar Çaldıran seferi sırasında aldı. Eteğinde eski Doğubayazıt kentinin kalıntıları uzanır.",
+      "sources": [
+        "Kültür ve Turizm Bakanlığı",
+        "goturkiye.com",
+        "Ağrı İl Kültür ve Turizm Müdürlüğü (2026 faaliyet planı)",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "4-nuhun-gemisi-izi",
+      "name": "Nuh'un Gemisi İzi (Durupınar)",
+      "district": "Doğubayazıt",
+      "kind": "doga",
+      "lat": 39.44056,
+      "lon": 44.23484,
+      "why": "Telçeker ile Üzengili köyleri arasındaki yaklaşık 164 metre uzunluğunda gemi biçimli tepe 1959'da bir hava fotoğrafında fark edildi. Jeologlar doğal bir oluşum sayar; koruma altındaki alan açık hava müzesi olarak gezilir ve burada aşure şenliği düzenlenir.",
+      "sources": [
+        "Wikipedia (en)",
+        "Kültür ve Turizm Bakanlığı",
+        "Hürriyet Daily News",
+        "DHA",
+        "SERKA",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "4-balik-golu",
+      "name": "Balık Gölü",
+      "district": "Taşlıçay",
+      "kind": "gol",
+      "lat": 39.78101,
+      "lon": 43.5672,
+      "why": "Taşlıçay ile Doğubayazıt arasında, yaklaşık 2.240 metre yükseklikte bir lav akıntısının önünü kesmesiyle oluşan göl, Türkiye'nin en yüksek göllerindendir. Doğal üreyen kırmızı benekli alabalığı ve adacığıyla bilinir; kışın donan yüzeyinde buz balıkçılığı ve kızak yapılır.",
+      "sources": [
+        "Kültür ve Turizm Bakanlığı",
+        "NTV",
+        "SERKA",
+        "Ağrı İl Kültür ve Turizm Müdürlüğü (2026 faaliyet planı)",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "4-tendurek-dagi",
+      "name": "Tendürek Dağı",
+      "district": "Doğubayazıt",
+      "kind": "doga",
+      "lat": 39.35484,
+      "lon": 43.86699,
+      "why": "Doğubayazıt'ın güneyinde, Van sınırındaki 3.533 metrelik kalkan volkanın yaklaşık 1,1 km genişliğinde bir krateri ve hâlâ gaz ve buhar çıkaran bacaları vardır. 1855'teki gaz ve kül patlaması Türkiye'deki en genç kayıtlı patlama sayılır; eteklerine lav akıntıları yayılır.",
+      "sources": [
+        "MTA Türkiye Volkanları",
+        "DHA",
+        "SERKA",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "4-diyadin-kaplicalari",
+      "name": "Diyadin Kaplıcaları",
+      "district": "Diyadin",
+      "kind": "kaplica",
+      "lat": 39.49305,
+      "lon": 43.65008,
+      "why": "Diyadin'in yaklaşık 5 km güneyinde, Murat Nehri vadisine dağılmış Davut, Köprü ve Yılanlı gibi kaynaklardan oluşan sıcak su alanı; sıcaklık kaynağa göre 40 ile 78 derece arasında verilir. Açık ve kapalı havuzlar ve konaklama yerleri vardır; yakında doğal bir kaya köprü bulunur.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "SERKA",
+        "haberler.com (İHA)",
+        "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "4-meya-magaralari",
+      "name": "Meya Mağaraları",
+      "district": "Diyadin",
+      "kind": "magara",
+      "lat": 39.4836,
+      "lon": 43.55184,
+      "why": "Diyadin'e yaklaşık 12 km uzaklıktaki Günbuldu köyünde kayalara oyulmuş konut, tapınak ve odalardan oluşan yerleşim; mihrap, haç işlenmiş taşlar ve mezarlar burada farklı inançların izlerini bir arada gösterir.",
+      "sources": [
+        "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı",
+        "SERKA",
+        "goturkiye.com",
+        "Ağrı İl Kültür ve Turizm Müdürlüğü (2026 faaliyet planı)",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "4-hamur-kumbeti",
+      "name": "Hamur Kümbeti",
+      "district": "Hamur",
+      "kind": "turbe",
+      "lat": 39.61063,
+      "lon": 42.99314,
+      "why": "Hamur girişindeki eski mezarlıkta, İshak Paşa'nın torunu İbrahim Paşa'nın ailesi için yaptırdığı aktarılan 19. yüzyıl başı kümbeti; beyaz kesme taş gövdesi siyah bazalt şeritlerle çevrilidir. Kapsamlı onarımdan sonra 2025'te yeniden ziyarete açıldı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Yeni Birlik Gazetesi (İHA)",
+        "goturkiye.com",
+        "SERKA",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "4-dogubayazit-sazligi",
+      "name": "Doğubayazıt Sazlığı",
+      "district": "Doğubayazıt",
+      "kind": "doga",
+      "lat": 39.67311,
+      "lon": 44.07234,
+      "why": "Ağrı Dağı'ndan inen sularla beslenen ovadaki tatlı su gölleri ve sazlıklarda 111 kuş türü kaydedilmiştir; göçmen kuşlar için önemli bir duraktır. Sazlıkların bir bölümü yazın kurur.",
+      "sources": [
+        "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı",
+        "Kültür ve Turizm Bakanlığı",
+        "SERKA",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "foods": [
+    {
+      "id": "4-dogubayazit-abdigor-koftesi",
+      "name": "Doğubayazıt Abdigör Köftesi",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Genç danaların yağsız but eti taş üzerinde tahta tokmakla yaklaşık iki saat dövülüp hamur kıvamına getirilir, soğan ve tuzla yoğrulup iri köfteler hâlinde haşlanır; aynı suda pişen pilavla, üzerine eritilmiş tereyağı dökülerek sunulur.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "NTV",
+        "CNN Türk",
+        "Türkiye Today",
+        "SERKA"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "4-agri-yaprak-doneri",
+      "name": "Ağrı Yaprak Döneri",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Bir yaşına kadar dana but etinden 5 milimetreyi geçmeyen yapraklar kesilir, yoğurt ya da süt, kuru soğan, karabiber ve tuzla üç gün bekletilir; kuyruk yağıyla şişe dizilip dikey ocakta pişirilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "NTV",
+        "Ağrı İl Kültür ve Turizm Müdürlüğü (2026 faaliyet planı)"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "4-agri-hasil-yemegi",
+      "name": "Ağrı Haşıl Yemeği",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Islatılmış bulgur ya da kırma buğday tereyağıyla, ne çok sulu ne çok katı bir kıvama gelene dek karıştırılarak pişirilir; sıcak sunulur, üstüne eritilmiş tereyağı gezdirilir. İsteğe göre yörede gulik otu denen bir yaprak katılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "NTV",
+        "SERKA"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "4-agri-tulum-peyniri",
+      "name": "Ağrı Tulum Peyniri",
+      "category": "peynir",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Çoğu Akkaraman ve Morkaraman koyun sütü, azı inek sütü olan çiğ sütten yapılır; tuzlanan peynir keçi derisi tulumlara ya da dar ağızlı kaplara basılıp sıfırın biraz altında en az dört ay olgunlaştırılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Ağrı İl Kültür ve Turizm Müdürlüğü (2026 faaliyet planı)"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "4-agri-geven-bali",
+      "name": "Ağrı Geven Balı",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Ağrı'nın ortalama 2.000 metre yükseklikteki yaylalarında, ağırlıklı olarak geven çiçeklerinden toplanan, açık sarıdan turuncuya değişen renkte bal; yılda bir kez, ağustos ortasıyla eylül başı arasında hasat edilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Ağrı İl Kültür ve Turizm Müdürlüğü (2026 faaliyet planı)"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "4-dogubayazit-asure-tatlisi",
+      "name": "Doğubayazıt Aşure Tatlısı",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Yörede Aşure-i Nuh diye anılır: fasulye, nohut, buğday ve pirinç süt ve nişastayla pişirilir; kuru meyve, ceviz, tarçın, karanfil, kakule ve Ağrı geven balı eklenir. Soğuk olarak, üstüne nar ve fıstık serpilerek sunulur.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "DHA",
+        "Ağrı İl Kültür ve Turizm Müdürlüğü (2026 faaliyet planı)"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "4-hengel",
+      "name": "Hengel (Ağrı Mantısı)",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "İnce açılıp kare kesilen hamur haşlanıp tepsiye dizilir; üzerine sarımsaklı yoğurt ve ezilmiş kurut sürülür, kızartılmış soğanlı tereyağı dökülerek hemen sunulur.",
+      "sources": [
+        "SERKA",
+        "yemek.com",
+        "Pegasus şehir rehberi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "4-ayranasi",
+      "name": "Ayranaşı",
+      "category": "corba",
+      "registered": false,
+      "registrationType": null,
+      "description": "Haşlanan buğdaya ayran, nane ve lahana katılıp yeniden kaynatılarak yapılan ayranlı çorba.",
+      "sources": [
+        "SERKA",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "4-halise",
+      "name": "Halise",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Buğday ile etin tuzsuz olarak tandırdaki kaplarda saatlerce kaynatılması, pişince tuz ve yağ eklenmesiyle yapılan yemek; Ağrı tarifinde tavşan eti geçer.",
+      "sources": [
+        "SERKA",
+        "yemek.com",
+        "Pegasus şehir rehberi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "4-hasude",
+      "name": "Hasude",
+      "category": "tatli",
+      "registered": false,
+      "registrationType": null,
+      "description": "Şerbete az miktar un karıştırılır, karışım kızdırılmış yağa eklenip birkaç dakika karıştırılarak pişirilir.",
+      "sources": [
+        "SERKA",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "4-ciris-ketesi",
+      "name": "Çiriş Ketesi",
+      "category": "ekmek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Dinlendirilen buğday unu hamuru ince açılır, içine çiriş otu konup sac üzerinde pişirilir; dinlendikten sonra tereyağı sürülerek sunulur.",
+      "sources": [
+        "SERKA",
+        "Pegasus şehir rehberi"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "venues": []
+}

@@ -1,0 +1,364 @@
+{
+  "schemaVersion": 1,
+  "province": 28,
+  "updatedOn": "2026-12-14",
+  "places": [
+    {
+      "id": "28-giresun-adasi",
+      "name": "Giresun Adası",
+      "district": "Merkez",
+      "kind": "tarihi-alan",
+      "lat": 40.92889,
+      "lon": 38.43611,
+      "why": "Kıyıdan bir buçuk kilometre kadar açıktaki yaklaşık 4 hektarlık ada, Amazon ve Argonot söylenceleriyle anılır; surlar, kilise ve şapel kalıntıları, yüzlerce mezar bulundu. Limandan tekneyle gidilir, her mayısta Aksu şenliğinin bir durağıdır.",
+      "sources": [
+        "Wikipedia (en)",
+        "gzt.com",
+        "goturkiye.com",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "28-giresun-kalesi",
+      "name": "Giresun Kalesi",
+      "district": "Merkez",
+      "kind": "kale",
+      "lat": 40.92146,
+      "lon": 38.39183,
+      "why": "Şehrin en yüksek tepesindeki kale Pontus döneminden kalma sayılır; Roma, Bizans ve Osmanlı'da da kullanıldı. Surların yanında kaya mezarları ve Topal Osman Ağa'nın anıt mezarı vardır; tepeden Karadeniz ve Giresun Adası görülür. Gitmeden bakılmalı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "28-giresun-muzesi",
+      "name": "Giresun Müzesi (Gogora Kilisesi)",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 40.91944,
+      "lon": 38.39389,
+      "why": "Rum cemaatinin 19. yüzyıl ortasında yaptırdığı Gogora Kilisesi, mübadeleden sonra bir süre cezaevi oldu; 1982-1988 onarımının ardından müze olarak açıldı. Tunç Çağı'ndan Osmanlı'ya arkeolojik eserler ve yöresel giysi, takı, silahlar sergilenir.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Türkiye Müzeleri (turkishmuseums.com)",
+        "goturkiye.com",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "28-tirebolu-kalesi",
+      "name": "Tirebolu Kalesi",
+      "district": "Tirebolu",
+      "kind": "kale",
+      "lat": 41.00756,
+      "lon": 38.82102,
+      "why": "İki koy arasında denize uzanan burundaki kale, eski kaynaklarda Saint Jean diye geçer; Trabzon Komnenosları onardı. İçinde sarnıçlar ve 1875'te camiye çevrilen bir şapel bulunur, 120 basamaklı merdivenle çıkılır.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "28-sebinkarahisar-kalesi",
+      "name": "Şebinkarahisar Kalesi",
+      "district": "Şebinkarahisar",
+      "kind": "kale",
+      "lat": 40.28475,
+      "lon": 38.42913,
+      "why": "Kelkit havzasına bakan sarp kayalığın üstündeki eski adıyla Koloneia kalesi, Bizans, Mengücek, Selçuklu ve Osmanlı dönemlerinden izler taşır. Selçuklu kapısı, kayaya oyulmuş sarnıçlar ve Kırk Badal su tüneli öne çıkar; bir bölümü yıkıktır.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Wikipedia (en)",
+        "goturkiye.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "28-meryem-ana-manastiri",
+      "name": "Meryem Ana Manastırı (Kayadibi)",
+      "district": "Şebinkarahisar",
+      "kind": "kilise",
+      "lat": 40.27591,
+      "lon": 38.50719,
+      "why": "Şebinkarahisar'ın 11 km kadar doğusunda, sarp bir kaya yüzüne dört kat hâlinde oyulan manastırda merdivenlerle bağlanan 32 oda vardır. 2013-2014'te onarılıp ziyarete açıldı; Sümela'ya benzerliğiyle anılır.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Wikipedia (en)",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "28-sebinkarahisar-ataturk-evi",
+      "name": "Şebinkarahisar Atatürk Evi ve Müzesi",
+      "district": "Şebinkarahisar",
+      "kind": "muze",
+      "lat": 40.28875,
+      "lon": 38.42294,
+      "why": "Atatürk'ün 1924'teki gezisinde bir gece kaldığı iki katlı ahşap ev, 1982'de müze olarak açıldı. Kullandığı oda eşyalarıyla korunur; yöresel etnografik eşyalar ve yaklaşık 500 kitaplık bir Atatürk kitaplığı da vardır.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Wikipedia (en)",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "28-mavi-gol",
+      "name": "Mavi Göl",
+      "district": "Dereli",
+      "kind": "gol",
+      "lat": 40.63542,
+      "lon": 38.3824,
+      "why": "Kuzalan Tabiat Parkı içinde, Göksu Deresi üzerindeki küçük göller; kireçtaşı ve sodalı su suya turkuaz renk verir. 2015 dolaylarında tanınıp kısa sürede ilin en çok ziyaret edilen doğa noktalarından biri oldu. Suyu bulanmış olabilir; gitmeden bakılmalı.",
+      "sources": [
+        "CNN Türk",
+        "memurlar.net",
+        "Hürriyet",
+        "goturkiye.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "28-kuzalan-selalesi",
+      "name": "Kuzalan Şelalesi ve Tabiat Parkı",
+      "district": "Dereli",
+      "kind": "doga",
+      "lat": 40.63232,
+      "lon": 38.39428,
+      "why": "Dereli-Şebinkarahisar yolu üzerinde, Aksu Deresi'nin traverten basamaklardan yaklaşık 20 metre döküldüğü şelale; çevresindeki tabiat parkında yürüyüş yolları ve iki eski ahşap su değirmeni bulunur.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "memurlar.net",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "28-kumbet-yaylasi",
+      "name": "Kümbet Yaylası",
+      "district": "Dereli",
+      "kind": "doga",
+      "lat": 40.56028,
+      "lon": 38.43611,
+      "why": "Dereli'de yaklaşık 1.650-1.800 metredeki ladin ve çam ormanlarıyla çevrili yayla; taş temelli iki katlı evleri, bungalovları ve kamp alanları vardır. Her yıl temmuzun ikinci haftasında yayla şenliği yapılır.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "NTV",
+        "Habertürk",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "28-andoz-kalesi",
+      "name": "Andoz Kalesi",
+      "district": "Espiye",
+      "kind": "kale",
+      "lat": 40.93943,
+      "lon": 38.69226,
+      "why": "Espiye'nin 2-3 km batısında, Yağlıdere'ye bakan yaklaşık 250 metrelik sarp tepedeki küçük kale; iki yarım yuvarlak kuleyle korunan bir girişi ve sarnıç ya da mezar olduğu düşünülen tonozlu bir yapısı vardır. Gitmeden bakılmalı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "28-sis-dagi-yaylasi",
+      "name": "Sis Dağı Yaylası",
+      "district": "Görele",
+      "kind": "doga",
+      "lat": 40.88435,
+      "lon": 39.10126,
+      "why": "Trabzon sınırına yakın, 2.182 metrelik Sis Dağı'nın yamaçlarında çiçekli çayırlar ve dağınık yayla evleri bulunur. Temmuzda Giresun ve Trabzon'dan gelenlerin yöresel giysilerle katıldığı eski bir yayla şenliği yapılır.",
+      "sources": [
+        "Wikipedia (en)",
+        "Milliyet",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "28-cakrak-kilisesi-ve-koprusu",
+      "name": "Çakrak Kilisesi ve Köprüsü",
+      "district": "Alucra",
+      "kind": "kilise",
+      "lat": 40.53043,
+      "lon": 38.6011,
+      "why": "Tarihî Şah Yolu üzerindeki yüksek Çakrak köyünde 19. yüzyılda yeniden yapılan kilise ile yakınındaki taş kemer köprü birlikte gezilir. Kilisenin onarımı 2020'lerde başladı, kazıda fresklerle bezeli sütunlar ortaya çıktı. İçi açık mı, gitmeden bakılmalı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Habertürk",
+        "goturkiye.com",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "foods": [
+    {
+      "id": "28-giresun-tombul-findigi",
+      "name": "Giresun Tombul Fındığı",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Çotanak denen salkımlarda yetişen, parlak kahverengi kabuklu, yuvarlak ve iri iç fındık; zarı kolay soyulur, yağ oranı yüksektir. 2001'de tescillendi, 2022'de AB'de de korumaya alındı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Gazete Vatan"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "28-giresun-findik-ezmesi",
+      "name": "Giresun Fındık Ezmesi",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kavrulup zarı alınan tescilli Giresun fındıklarının pudra şekeriyle iki kez çekilmesiyle yapılan ezme; içinde küçük fındık parçaları kalır, başka tatlandırıcı ya da katkı kullanılmaz.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Türkiye Gazetesi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "28-giresun-findik-ezmeli-kadayif",
+      "name": "Giresun Fındık Ezmeli Kadayıf",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Tereyağıyla fırınlanan tel kadayıfın sütlü şerbetle ıslatılıp fındık ezmesiyle harmanlanmasıyla yapılan tatlı; üzerine çoğunlukla fındık unu ya da kırık fındık serpilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Habertürk",
+        "yemek.com",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "28-cavuslu-ekmegi",
+      "name": "Çavuşlu Ekmeği",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Görele'nin Çavuşlu beldesinde ekşi mayayla yapılan, pişince üstüne bulamaç sürülen parlak ve kalın kabuklu ekmek; içi süngerimsidir, oda sıcaklığında bir haftadan fazla dayanır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "NTV"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "28-alucra-oglak-kebabi",
+      "name": "Alucra Oğlak Kebabı",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Karkas ağırlığı 10-15 kg olan erkek kara oğlakların yöreye özgü biçimde fırında pişirilmesiyle yapılan kebap; temmuz başından ekim sonuna kadar hazırlanır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Ekonomist"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "28-gorele-dondurmasi",
+      "name": "Görele Dondurması",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Süt, şeker, salep ve meyan kökünden yapılan yumuşak, kaymak kıvamlı dondurma; eskiden kış karı kuyularda saklanıp yazın buzuyla yapılırdı. Yaklaşık 200 yıllık geçmişiyle anılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "NTV"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "28-piraziz-elmasi",
+      "name": "Piraziz Elması",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Aynı meyvede sarı, yeşil ve kırmızının bir arada görüldüğü yerel elma; geç donlara ve yaygın elma hastalıklarına dayanıklıdır, ilaçsız yetiştirilir. Giresun'un fındıktan sonraki ikinci tescilli ürünüdür.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Hürriyet"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "28-camoluk-seker-kuru-fasulyesi",
+      "name": "Çamoluk Şeker Kuru Fasulyesi",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Çamoluk'ta 960-1.600 metre yükseltide yetişen, yumurta biçimli küçük tanelerden oluşan kuru fasulye; yaklaşık 15 dakikada pişer. Ağustos sonundan eylül sonuna kadar elle toplanıp güneşte kurutulur.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Turkish Agri News"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "28-giresun-isirgani",
+      "name": "Giresun Isırganı",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Giresun'da toplanan ısırgan otu; yöre mutfağında başka yabani otlar ve fındık unuyla pişirilip mısır ekmeğiyle yenen yeşil çorbaların başlıca otlarındandır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Türkiye Gazetesi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "28-gorele-pidesi",
+      "name": "Görele Pidesi",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "İnce hamurla kapalı yapılan, bol tereyağıyla sunulan pide; kıymalı, peynirli, kavurmalı ya da karışık çeşitleri odun fırınında pişirilir.",
+      "sources": [
+        "yemek.com",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "28-giresun-yaglisi",
+      "name": "Giresun Yağlısı",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "İçine bol tereyağı konan, üzerine yumurta kırılarak peynirli ya da peynirsiz pişirilen pide; il merkezindeki pidecilerin bilinen çeşitlerindendir.",
+      "sources": [
+        "Türkiye Gazetesi",
+        "yemek.com",
+        "YouTube: Milliyiyici",
+        "YouTube: Oğuz Yenihayat"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "venues": []
+}

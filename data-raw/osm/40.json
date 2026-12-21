@@ -1,0 +1,3012 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "fetchedOn": "2026-12-20",
+  "iso": "TR-40",
+  "tagQuery": "ok",
+  "nameQuery": "skipped",
+  "servers": {
+    "tag": "overpass-api.de",
+    "name": null
+  },
+  "count": 257,
+  "elements": [
+    {
+      "osm": "way/305670962",
+      "name": "27 Evler Cami",
+      "lat": 39.14242,
+      "lon": 34.1751603,
+      "tags": {
+        "name": "27 Evler Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kırşehir"
+      }
+    },
+    {
+      "osm": "node/11618039063",
+      "name": "Abdullahoğlu Ali Efendi Çeşmesi",
+      "lat": 39.6952356,
+      "lon": 34.0557401,
+      "tags": {
+        "name": "Abdullahoğlu Ali Efendi Çeşmesi",
+        "natural": "spring"
+      }
+    },
+    {
+      "osm": "node/11618050454",
+      "name": "Abdulvahit Oğlu Hüseyin Karabulut Efendi Çeşmesi",
+      "lat": 39.6926273,
+      "lon": 34.0506039,
+      "tags": {
+        "name": "Abdulvahit Oğlu Hüseyin Karabulut Efendi Çeşmesi",
+        "natural": "spring"
+      }
+    },
+    {
+      "osm": "way/980582400",
+      "name": "Acıöz Höyüğü",
+      "lat": 38.9986001,
+      "lon": 34.1382444,
+      "tags": {
+        "name": "Acıöz Höyüğü",
+        "alt_name": "Acıöz Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/1539981283",
+      "name": "Acıöz Mahallesi Yeni Camii",
+      "lat": 39.0289543,
+      "lon": 34.3520235,
+      "tags": {
+        "name": "Acıöz Mahallesi Yeni Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "node/8911097792",
+      "name": "Adıyaman Çiğ Köfte",
+      "lat": 39.1488778,
+      "lon": 34.1599907,
+      "tags": {
+        "name": "Adıyaman Çiğ Köfte",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/195742010",
+      "name": "Ahi Evran Cami",
+      "lat": 39.1480708,
+      "lon": 34.1594891,
+      "tags": {
+        "name": "Ahi Evran Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kırşehir",
+        "wikidata": "Q132134373"
+      }
+    },
+    {
+      "osm": "way/448737988",
+      "name": "Ahi Evran Külliyesi",
+      "lat": 39.148251,
+      "lon": 34.1588226,
+      "tags": {
+        "name": "Ahi Evran Külliyesi",
+        "tourism": "attraction",
+        "leisure": "park"
+      }
+    },
+    {
+      "osm": "way/310466437",
+      "name": "Ahi Evran Üni. Cami",
+      "lat": 39.1408984,
+      "lon": 34.1259534,
+      "tags": {
+        "name": "Ahi Evran Üni. Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kırşehir"
+      }
+    },
+    {
+      "osm": "node/12294782746",
+      "name": "Ahmedi Gülşehri Türbesi",
+      "lat": 39.1491682,
+      "lon": 34.1615072,
+      "tags": {
+        "name": "Ahmedi Gülşehri Türbesi",
+        "historic": "tomb"
+      }
+    },
+    {
+      "osm": "way/981482150",
+      "name": "Akbıyıklı Tepe",
+      "lat": 39.549051,
+      "lon": 34.4829378,
+      "tags": {
+        "name": "Akbıyıklı Tepe",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/1249830914",
+      "name": "Akçakent Mesire Alanı",
+      "lat": 39.636057,
+      "lon": 34.1068539,
+      "tags": {
+        "name": "Akçakent Mesire Alanı",
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "osm": "way/979812781",
+      "name": "Akçalı Höyük",
+      "lat": 39.1987812,
+      "lon": 34.2705148,
+      "tags": {
+        "name": "Akçalı Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/305670967",
+      "name": "Akif Paşa Cami",
+      "lat": 39.1497339,
+      "lon": 34.1711155,
+      "tags": {
+        "name": "Akif Paşa Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kırşehir"
+      }
+    },
+    {
+      "osm": "way/981626715",
+      "name": "Akpınar Höyük",
+      "lat": 39.2702423,
+      "lon": 33.6339086,
+      "tags": {
+        "name": "Akpınar Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/242100520",
+      "name": "Aksaklı Barajı",
+      "lat": 38.998859,
+      "lon": 34.3787593,
+      "tags": {
+        "name": "Aksaklı Barajı",
+        "waterway": "dam"
+      }
+    },
+    {
+      "osm": "way/242100522",
+      "name": "Aksaklı Göleti",
+      "lat": 38.9991223,
+      "lon": 34.3892358,
+      "tags": {
+        "name": "Aksaklı Göleti",
+        "alt_name": "Aksaklı Baraj Gölü",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/195742017",
+      "name": "Alaaddin Keykubat Camii",
+      "lat": 39.1458143,
+      "lon": 34.1587325,
+      "tags": {
+        "name": "Alaaddin Keykubat Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/170471683",
+      "name": "Altınyazı Höyük",
+      "lat": 38.9968885,
+      "lon": 34.4248422,
+      "tags": {
+        "name": "Altınyazı Höyük",
+        "alt_name": "Altınyazı Kalesi",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/310466420",
+      "name": "Armas Termal Resort",
+      "lat": 39.1308492,
+      "lon": 34.1292891,
+      "tags": {
+        "name": "Armas Termal Resort",
+        "tourism": "hotel",
+        "building": "yes",
+        "addr:district": "Merkez",
+        "addr:city": "Kırşehir",
+        "wikidata": "Q111400387"
+      }
+    },
+    {
+      "osm": "way/980781275",
+      "name": "Arzadeyin Höyüğü",
+      "lat": 39.2599713,
+      "lon": 34.0245536,
+      "tags": {
+        "name": "Arzadeyin Höyüğü",
+        "alt_name": "Arzadeyin Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/128727435",
+      "name": "Aşık Paşa Cami",
+      "lat": 39.1542281,
+      "lon": 34.1703919,
+      "tags": {
+        "name": "Aşık Paşa Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kırşehir"
+      }
+    },
+    {
+      "osm": "node/12294782739",
+      "name": "Aşıkpaşa Pide Fırını",
+      "lat": 39.1529727,
+      "lon": 34.1625807,
+      "tags": {
+        "name": "Aşıkpaşa Pide Fırını",
+        "shop": "bakery"
+      }
+    },
+    {
+      "osm": "node/12014628430",
+      "name": "Atatürk Heykeli",
+      "lat": 39.353754,
+      "lon": 33.5077354,
+      "tags": {
+        "name": "Atatürk Heykeli",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "osm": "way/244293917",
+      "name": "Ayvalı Gölü",
+      "lat": 39.7304596,
+      "lon": 34.0558104,
+      "tags": {
+        "name": "Ayvalı Gölü",
+        "natural": "water",
+        "water": "pond"
+      }
+    },
+    {
+      "osm": "way/680741865",
+      "name": "Bağlarbaşı Toki Camii",
+      "lat": 39.1399668,
+      "lon": 34.1328763,
+      "tags": {
+        "name": "Bağlarbaşı Toki Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/590813325",
+      "name": "Bahadın Höyüğü",
+      "lat": 39.010516,
+      "lon": 34.3246862,
+      "tags": {
+        "name": "Bahadın Höyüğü",
+        "alt_name": "Bahadın Höyük;Sığır Yatağı",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/170361612",
+      "name": "Bayramözü Göleti",
+      "lat": 39.3838795,
+      "lon": 33.5998053,
+      "tags": {
+        "name": "Bayramözü Göleti",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "node/12294181590",
+      "name": "Bella",
+      "lat": 39.1548824,
+      "lon": 34.159108,
+      "tags": {
+        "name": "Bella",
+        "shop": "pastry"
+      }
+    },
+    {
+      "osm": "way/981482149",
+      "name": "Birgalem Höyük",
+      "lat": 39.5000402,
+      "lon": 34.3179711,
+      "tags": {
+        "name": "Birgalem Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "node/13088707201",
+      "name": "Boztepe Kalesi",
+      "lat": 39.2717047,
+      "lon": 34.2595208,
+      "tags": {
+        "name": "Boztepe Kalesi",
+        "historic": "castle"
+      }
+    },
+    {
+      "osm": "node/10184727741",
+      "name": "Boztepe Pazaryeri",
+      "lat": 39.2692949,
+      "lon": 34.2624578,
+      "tags": {
+        "name": "Boztepe Pazaryeri",
+        "amenity": "marketplace"
+      }
+    },
+    {
+      "osm": "node/12300445111",
+      "name": "Bülent Börek",
+      "lat": 39.1592857,
+      "lon": 34.159911,
+      "tags": {
+        "name": "Bülent Börek",
+        "amenity": "restaurant",
+        "cuisine": "turkish"
+      }
+    },
+    {
+      "osm": "way/170471685",
+      "name": "Büyük Garipli Höyüğü",
+      "lat": 39.2082176,
+      "lon": 34.5874563,
+      "tags": {
+        "name": "Büyük Garipli Höyüğü",
+        "alt_name": "Garipli 1 Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound",
+        "wikidata": "Q132182858"
+      }
+    },
+    {
+      "osm": "way/305670956",
+      "name": "Büyük Kındam Veliddin Cami",
+      "lat": 39.1293824,
+      "lon": 34.2090605,
+      "tags": {
+        "name": "Büyük Kındam Veliddin Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kırşehir"
+      }
+    },
+    {
+      "osm": "way/981260055",
+      "name": "Büyükkale",
+      "lat": 39.6502608,
+      "lon": 33.9235309,
+      "tags": {
+        "name": "Büyükkale",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "node/12319379919",
+      "name": "Cacabey Medresesi",
+      "lat": 39.1451659,
+      "lon": 34.1615115,
+      "tags": {
+        "name": "Cacabey Medresesi",
+        "amenity": "place_of_worship",
+        "religion": "muslim"
+      }
+    },
+    {
+      "osm": "way/195742012",
+      "name": "Cacabey Medresesi",
+      "lat": 39.1451401,
+      "lon": 34.1614761,
+      "tags": {
+        "name": "Cacabey Medresesi",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kırşehir",
+        "wikidata": "Q31188403",
+        "wikipedia": "tr:Cacabey Medresesi"
+      }
+    },
+    {
+      "osm": "way/1120085709",
+      "name": "Cami",
+      "lat": 39.0774621,
+      "lon": 34.1902013,
+      "tags": {
+        "name": "Cami",
+        "alt_name": "Camii; Cami; İbadethane; Mescit",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/10184727746",
+      "name": "Cephanelik",
+      "lat": 39.2700711,
+      "lon": 34.2657214,
+      "tags": {
+        "name": "Cephanelik",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/979813570",
+      "name": "Cevizli Höyük",
+      "lat": 39.2587948,
+      "lon": 34.2193209,
+      "tags": {
+        "name": "Cevizli Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/449610456",
+      "name": "Cingöz Resort Otel",
+      "lat": 39.1480631,
+      "lon": 34.1605809,
+      "tags": {
+        "name": "Cingöz Resort Otel",
+        "tourism": "hotel",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "node/12300445142",
+      "name": "Coşkuntuna Otel",
+      "lat": 39.1500937,
+      "lon": 34.1694943,
+      "tags": {
+        "name": "Coşkuntuna Otel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "way/448737975",
+      "name": "Cumartesi Pazarı",
+      "lat": 39.1524572,
+      "lon": 34.1664739,
+      "tags": {
+        "name": "Cumartesi Pazarı",
+        "amenity": "marketplace",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/244277995",
+      "name": "Çağırkan Göleti",
+      "lat": 39.3363768,
+      "lon": 33.8159289,
+      "tags": {
+        "name": "Çağırkan Göleti",
+        "natural": "water"
+      }
+    },
+    {
+      "osm": "way/305670970",
+      "name": "Çamlıtepe Cami",
+      "lat": 39.1604017,
+      "lon": 34.1664537,
+      "tags": {
+        "name": "Çamlıtepe Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kırşehir"
+      }
+    },
+    {
+      "osm": "way/1264118417",
+      "name": "Çarşı Camii",
+      "lat": 39.3540539,
+      "lon": 33.5091977,
+      "tags": {
+        "name": "Çarşı Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/449775319",
+      "name": "Çarşı Camii",
+      "lat": 39.1446038,
+      "lon": 34.1597132,
+      "tags": {
+        "name": "Çarşı Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "wikidata": "Q132134117"
+      }
+    },
+    {
+      "osm": "node/9078512820",
+      "name": "Çatal Höyük",
+      "lat": 39.647638,
+      "lon": 34.3219382,
+      "tags": {
+        "name": "Çatal Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/980783181",
+      "name": "Çavuşlu Höyük",
+      "lat": 38.9028648,
+      "lon": 34.1994122,
+      "tags": {
+        "name": "Çavuşlu Höyük",
+        "alt_name": "Çavuşlu Höyüğü",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/981262899",
+      "name": "Çayözü Höyüğü",
+      "lat": 39.5249999,
+      "lon": 33.7494179,
+      "tags": {
+        "name": "Çayözü Höyüğü",
+        "alt_name": "Çayözü Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/171607468",
+      "name": "Çepni Höyük",
+      "lat": 39.6401495,
+      "lon": 34.3978299,
+      "tags": {
+        "name": "Çepni Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/244318586",
+      "name": "Çiftçi Höyüğü",
+      "lat": 39.3743289,
+      "lon": 34.5556974,
+      "tags": {
+        "name": "Çiftçi Höyüğü",
+        "alt_name": "Büyük Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/981009531",
+      "name": "Çiğdeli Höyük",
+      "lat": 39.3643496,
+      "lon": 34.4848555,
+      "tags": {
+        "name": "Çiğdeli Höyük",
+        "alt_name": "Çiğdelihöyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/11769228",
+      "name": "Çoğun Baraj Gölü",
+      "lat": 39.3342301,
+      "lon": 34.1037653,
+      "tags": {
+        "name": "Çoğun Baraj Gölü",
+        "natural": "water"
+      }
+    },
+    {
+      "osm": "way/170350063",
+      "name": "Çoğun Barajı",
+      "lat": 39.3243054,
+      "lon": 34.1189801,
+      "tags": {
+        "name": "Çoğun Barajı",
+        "waterway": "dam",
+        "wikidata": "Q1089635",
+        "wikipedia": "en:Çoğun Dam"
+      }
+    },
+    {
+      "osm": "way/97376285",
+      "name": "Çoğun Höyük",
+      "lat": 39.3040236,
+      "lon": 34.1139252,
+      "tags": {
+        "name": "Çoğun Höyük",
+        "alt_name": "Çoğun Höyüğü;Çoğunhöyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/171607471",
+      "name": "Çorak Höyük",
+      "lat": 39.6068195,
+      "lon": 34.416015,
+      "tags": {
+        "name": "Çorak Höyük",
+        "alt_name": "Çolakhöyük;Çoral Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/305681177",
+      "name": "Çukur Çayır Cami",
+      "lat": 39.1508173,
+      "lon": 34.1365781,
+      "tags": {
+        "name": "Çukur Çayır Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kırşehir"
+      }
+    },
+    {
+      "osm": "way/170471686",
+      "name": "Dalakçı Höyük",
+      "lat": 39.1736541,
+      "lon": 34.3034879,
+      "tags": {
+        "name": "Dalakçı Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/170316513",
+      "name": "Darıözü Göleti",
+      "lat": 39.3469706,
+      "lon": 33.7600851,
+      "tags": {
+        "name": "Darıözü Göleti",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/980786532",
+      "name": "Dedeli Höyük",
+      "lat": 38.871076,
+      "lon": 34.0995803,
+      "tags": {
+        "name": "Dedeli Höyük",
+        "alt_name": "Dedeli Höyüğü",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/97533157",
+      "name": "Değirmen Höyük",
+      "lat": 38.9908255,
+      "lon": 34.1109324,
+      "tags": {
+        "name": "Değirmen Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/635429064",
+      "name": "Değirmendere Cami",
+      "lat": 39.1420587,
+      "lon": 34.1922505,
+      "tags": {
+        "name": "Değirmendere Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/242105243",
+      "name": "Değirmenocağı Höyük",
+      "lat": 39.0999172,
+      "lon": 34.3114361,
+      "tags": {
+        "name": "Değirmenocağı Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/1266778766",
+      "name": "Değirmenözü Baraj Gölü",
+      "lat": 39.4254943,
+      "lon": 33.7334164,
+      "tags": {
+        "name": "Değirmenözü Baraj Gölü",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/1266778765",
+      "name": "Değirmenözü Barajı",
+      "lat": 39.4320864,
+      "lon": 33.7318221,
+      "tags": {
+        "name": "Değirmenözü Barajı",
+        "waterway": "dam"
+      }
+    },
+    {
+      "osm": "way/310469186",
+      "name": "Demirci Hacı Ömer Cami",
+      "lat": 39.1545902,
+      "lon": 34.1555372,
+      "tags": {
+        "name": "Demirci Hacı Ömer Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kırşehir"
+      }
+    },
+    {
+      "osm": "way/981327659",
+      "name": "Deveci Höyüğü",
+      "lat": 39.4683444,
+      "lon": 34.0180948,
+      "tags": {
+        "name": "Deveci Höyüğü",
+        "alt_name": "Deveci Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/97455894",
+      "name": "Dulkadirli Göleti",
+      "lat": 39.5020749,
+      "lon": 34.1421452,
+      "tags": {
+        "name": "Dulkadirli Göleti",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/236300194",
+      "name": "Dulkadirli Yeraltı Şehri",
+      "lat": 39.5080391,
+      "lon": 34.1587342,
+      "tags": {
+        "name": "Dulkadirli Yeraltı Şehri",
+        "name:en": "underground city",
+        "alt_name": "yeraltı şehri",
+        "tourism": "attraction",
+        "natural": "cliff"
+      }
+    },
+    {
+      "osm": "way/1249830913",
+      "name": "Eskiyurt Gölü",
+      "lat": 39.6372214,
+      "lon": 34.1047187,
+      "tags": {
+        "name": "Eskiyurt Gölü",
+        "natural": "water",
+        "water": "pond"
+      }
+    },
+    {
+      "osm": "node/9079798769",
+      "name": "Faklı Höyük",
+      "lat": 39.184061,
+      "lon": 33.7434983,
+      "tags": {
+        "name": "Faklı Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/370619655",
+      "name": "Fatma Hatun Türbesi",
+      "lat": 39.1379127,
+      "lon": 34.173953,
+      "tags": {
+        "name": "Fatma Hatun Türbesi",
+        "historic": "tomb",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/170471687",
+      "name": "Garipli 2 Höyük",
+      "lat": 39.1993519,
+      "lon": 34.5844078,
+      "tags": {
+        "name": "Garipli 2 Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/981488483",
+      "name": "Göğ Höyük",
+      "lat": 39.5137555,
+      "lon": 34.3116251,
+      "tags": {
+        "name": "Göğ Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "node/9078509697",
+      "name": "Göğyer Höyük",
+      "lat": 39.6650335,
+      "lon": 34.2719901,
+      "tags": {
+        "name": "Göğyer Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/97361226",
+      "name": "Gök I Höyük",
+      "lat": 39.7899721,
+      "lon": 34.1565367,
+      "tags": {
+        "name": "Gök I Höyük",
+        "alt_name": "Gökhöyük II",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/981529414",
+      "name": "Gök II Höyük",
+      "lat": 39.790917,
+      "lon": 34.1574651,
+      "tags": {
+        "name": "Gök II Höyük",
+        "alt_name": "Gökhöyük II",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/981529422",
+      "name": "Gök III Höyük",
+      "lat": 39.5106733,
+      "lon": 34.3115849,
+      "tags": {
+        "name": "Gök III Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/244277755",
+      "name": "Gökeşme Göleti",
+      "lat": 39.4612789,
+      "lon": 33.6938154,
+      "tags": {
+        "name": "Gökeşme Göleti",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/26027575",
+      "name": "Gölcük Göleti",
+      "lat": 39.7764124,
+      "lon": 34.1826516,
+      "tags": {
+        "name": "Gölcük Göleti",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/300923761",
+      "name": "Gölhisar Höyüğü",
+      "lat": 39.1009389,
+      "lon": 34.2137807,
+      "tags": {
+        "name": "Gölhisar Höyüğü",
+        "alt_name": "Gölhisar Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/195742014",
+      "name": "Grand Terme Hotel",
+      "lat": 39.1361996,
+      "lon": 34.1513228,
+      "tags": {
+        "name": "Grand Terme Hotel",
+        "tourism": "hotel",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/562077425",
+      "name": "Gülboğaz Camii",
+      "lat": 39.3550671,
+      "lon": 33.7158781,
+      "tags": {
+        "name": "Gülboğaz Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/171607380",
+      "name": "Güllühöyük",
+      "lat": 39.5880981,
+      "lon": 34.1047561,
+      "tags": {
+        "name": "Güllühöyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "node/11630380318",
+      "name": "Güllühüyük Çeşmesi",
+      "lat": 39.5902962,
+      "lon": 34.0976282,
+      "tags": {
+        "name": "Güllühüyük Çeşmesi",
+        "natural": "spring"
+      }
+    },
+    {
+      "osm": "way/305670954",
+      "name": "H. İhsan Karademir Cami",
+      "lat": 39.1314954,
+      "lon": 34.1996896,
+      "tags": {
+        "name": "H. İhsan Karademir Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kırşehir"
+      }
+    },
+    {
+      "osm": "way/170431485",
+      "name": "Hacet Höyük",
+      "lat": 39.1445907,
+      "lon": 34.4629042,
+      "tags": {
+        "name": "Hacet Höyük",
+        "alt_name": "Hacethöyük",
+        "historic": "archaeological_site",
+        "man_made": "mound",
+        "wikidata": "Q132182761"
+      }
+    },
+    {
+      "osm": "way/128727437",
+      "name": "Hacı Cemal ve Eşi Kezban Ülgen Camii",
+      "lat": 39.1367569,
+      "lon": 34.1612399,
+      "tags": {
+        "name": "Hacı Cemal ve Eşi Kezban Ülgen Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/448873715",
+      "name": "Hamidiye Camii",
+      "lat": 39.1364081,
+      "lon": 34.1696872,
+      "tags": {
+        "name": "Hamidiye Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/10184727822",
+      "name": "Hanımeli gözleme",
+      "lat": 39.0621315,
+      "lon": 34.3773869,
+      "tags": {
+        "name": "Hanımeli gözleme",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "way/982231401",
+      "name": "Harım Höyük",
+      "lat": 39.0418112,
+      "lon": 34.4532645,
+      "tags": {
+        "name": "Harım Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/97376335",
+      "name": "Harmanaltı Göleti",
+      "lat": 39.4070773,
+      "lon": 34.2650541,
+      "tags": {
+        "name": "Harmanaltı Göleti",
+        "natural": "water"
+      }
+    },
+    {
+      "osm": "way/981009530",
+      "name": "Harmanaltı Höyüğü",
+      "lat": 39.3709831,
+      "lon": 34.3015078,
+      "tags": {
+        "name": "Harmanaltı Höyüğü",
+        "alt_name": "Harmanaltı Höyük;Harmanaltıhöyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/981597554",
+      "name": "Harun Yeri",
+      "lat": 39.7123246,
+      "lon": 34.2295333,
+      "tags": {
+        "name": "Harun Yeri",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/305670976",
+      "name": "Hasan Yüceer Cami",
+      "lat": 39.1656258,
+      "lon": 34.1526456,
+      "tags": {
+        "name": "Hasan Yüceer Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:street": "Ahi Evran Bulvarı",
+        "addr:city": "Kırşehir"
+      }
+    },
+    {
+      "osm": "way/97455518",
+      "name": "Hashöyük",
+      "lat": 39.4521719,
+      "lon": 34.1838948,
+      "tags": {
+        "name": "Hashöyük",
+        "alt_name": "Hashüyük",
+        "historic": "archaeological_site",
+        "man_made": "mound",
+        "wikidata": "Q6060451",
+        "wikipedia": "tr:Hashöyük"
+      }
+    },
+    {
+      "osm": "way/305670953",
+      "name": "Hazreti Ebubekir Sıddık Cami",
+      "lat": 39.1207903,
+      "lon": 34.1937914,
+      "tags": {
+        "name": "Hazreti Ebubekir Sıddık Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kırşehir"
+      }
+    },
+    {
+      "osm": "way/305670942",
+      "name": "Hazreti Hamza Cami",
+      "lat": 39.1203411,
+      "lon": 34.1732464,
+      "tags": {
+        "name": "Hazreti Hamza Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kırşehir"
+      }
+    },
+    {
+      "osm": "way/448748778",
+      "name": "Hazreti Osman Camii",
+      "lat": 39.1395991,
+      "lon": 34.1674399,
+      "tags": {
+        "name": "Hazreti Osman Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/13942734404",
+      "name": "Hılla Kütük Ev",
+      "lat": 39.1544998,
+      "lon": 34.1428767,
+      "tags": {
+        "name": "Hılla Kütük Ev",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/305670949",
+      "name": "Hicret Cami",
+      "lat": 39.124401,
+      "lon": 34.1723633,
+      "tags": {
+        "name": "Hicret Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kırşehir"
+      }
+    },
+    {
+      "osm": "relation/1028112",
+      "name": "Hirfanlı Barajı",
+      "lat": 39.1447237,
+      "lon": 33.7155476,
+      "tags": {
+        "name": "Hirfanlı Barajı",
+        "name:en": "Hirfanlı Dam",
+        "natural": "water",
+        "water": "reservoir",
+        "wikidata": "Q34890163"
+      }
+    },
+    {
+      "osm": "way/170349895",
+      "name": "Hirfanlı Barajı ve Hidroelektrik Santrali",
+      "lat": 39.273381,
+      "lon": 33.5186415,
+      "tags": {
+        "name": "Hirfanlı Barajı ve Hidroelektrik Santrali",
+        "name:tr": "Hirfanlı Barajı ve Hidroelektrik Santrali",
+        "name:en": "Hirfanli Dam",
+        "waterway": "dam",
+        "wikidata": "Q2260764",
+        "wikipedia": "tr: Hirfanlı Barajı ve Hidroelektrik Santrali"
+      }
+    },
+    {
+      "osm": "way/305670964",
+      "name": "Hoca Ahmet Yesevi Cami",
+      "lat": 39.1461761,
+      "lon": 34.1634466,
+      "tags": {
+        "name": "Hoca Ahmet Yesevi Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kırşehir"
+      }
+    },
+    {
+      "osm": "way/980995720",
+      "name": "Höyük Tepe",
+      "lat": 39.4145916,
+      "lon": 34.5337683,
+      "tags": {
+        "name": "Höyük Tepe",
+        "alt_name": "Höyüktepe",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/981631829",
+      "name": "Höyüklü",
+      "lat": 39.2302835,
+      "lon": 33.8182006,
+      "tags": {
+        "name": "Höyüklü",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/305681178",
+      "name": "Hz. Ömer cami",
+      "lat": 39.1546625,
+      "lon": 34.1287754,
+      "tags": {
+        "name": "Hz. Ömer cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kırşehir"
+      }
+    },
+    {
+      "osm": "way/980791504",
+      "name": "İbşin Höyüğü",
+      "lat": 38.8531753,
+      "lon": 34.1508025,
+      "tags": {
+        "name": "İbşin Höyüğü",
+        "alt_name": "İbşin Höyük;Öteyüz Höyük;Suluhanlı Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "node/12294782738",
+      "name": "İkra Gözleme & Yufka Evi",
+      "lat": 39.1531106,
+      "lon": 34.1627887,
+      "tags": {
+        "name": "İkra Gözleme & Yufka Evi",
+        "shop": "bakery"
+      }
+    },
+    {
+      "osm": "way/168408676",
+      "name": "İlicek Höyüğü",
+      "lat": 39.0416085,
+      "lon": 34.5832804,
+      "tags": {
+        "name": "İlicek Höyüğü",
+        "alt_name": "Tataryeğenağa Höyük;Tatar Yeğenağa Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/128727433",
+      "name": "İmamı Azam Cami",
+      "lat": 39.1835479,
+      "lon": 34.172431,
+      "tags": {
+        "name": "İmamı Azam Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kırşehir"
+      }
+    },
+    {
+      "osm": "node/4457338870",
+      "name": "İmaret Camii-Şeyh Süleyman Hazretleri Türbesi",
+      "lat": 39.1440831,
+      "lon": 34.1729496,
+      "tags": {
+        "name": "İmaret Camii-Şeyh Süleyman Hazretleri Türbesi",
+        "historic": "tomb"
+      }
+    },
+    {
+      "osm": "way/97261580",
+      "name": "Kabaklı Höyük",
+      "lat": 39.7240127,
+      "lon": 34.2363994,
+      "tags": {
+        "name": "Kabaklı Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/981597553",
+      "name": "Kabaklı Höyük",
+      "lat": 39.7209239,
+      "lon": 34.2367888,
+      "tags": {
+        "name": "Kabaklı Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/171607470",
+      "name": "Kadı Höyük",
+      "lat": 39.6987197,
+      "lon": 33.9728457,
+      "tags": {
+        "name": "Kadı Höyük",
+        "alt_name": "Kadıhöyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/305670977",
+      "name": "Kadı Kızı Cami",
+      "lat": 39.1531543,
+      "lon": 34.1479544,
+      "tags": {
+        "name": "Kadı Kızı Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kırşehir"
+      }
+    },
+    {
+      "osm": "node/1816047815",
+      "name": "Kadınca Höyük",
+      "lat": 39.106249,
+      "lon": 34.2880662,
+      "tags": {
+        "name": "Kadınca Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/170316517",
+      "name": "Kalehöyük",
+      "lat": 39.3627467,
+      "lon": 33.7866629,
+      "tags": {
+        "name": "Kalehöyük",
+        "alt_name": "Kaman Kalehöyük",
+        "historic": "archaeological_site",
+        "man_made": "mound",
+        "wikidata": "Q1237572",
+        "wikipedia": "en:Kaman-Kalehöyük"
+      }
+    },
+    {
+      "osm": "way/170316520",
+      "name": "Kalehöyük Arkeoloji Müzesi",
+      "lat": 39.3456999,
+      "lon": 33.7909518,
+      "tags": {
+        "name": "Kalehöyük Arkeoloji Müzesi",
+        "name:en": "Kalehöyük Archaeological Museum",
+        "tourism": "museum",
+        "wikipedia": "tr:Kaman-Kalehöyük_Archaeological_Museum"
+      }
+    },
+    {
+      "osm": "way/496678264",
+      "name": "Kaman Çarşı Camii",
+      "lat": 39.3592406,
+      "lon": 33.7242674,
+      "tags": {
+        "name": "Kaman Çarşı Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/1254872517",
+      "name": "Kapalı Pazar Yeri",
+      "lat": 39.6258924,
+      "lon": 34.0979897,
+      "tags": {
+        "name": "Kapalı Pazar Yeri",
+        "amenity": "marketplace"
+      }
+    },
+    {
+      "osm": "way/128727432",
+      "name": "Kapıcı Camii",
+      "lat": 39.1440836,
+      "lon": 34.1605551,
+      "tags": {
+        "name": "Kapıcı Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/449610455",
+      "name": "Kapris Hotel",
+      "lat": 39.1481656,
+      "lon": 34.1605639,
+      "tags": {
+        "name": "Kapris Hotel",
+        "tourism": "hotel",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/171500164",
+      "name": "Karaboğaz Göleti",
+      "lat": 38.9480023,
+      "lon": 34.1545545,
+      "tags": {
+        "name": "Karaboğaz Göleti",
+        "natural": "water",
+        "wikidata": "Q34893984"
+      }
+    },
+    {
+      "osm": "way/979815679",
+      "name": "Karaçayır Höyük",
+      "lat": 39.2369276,
+      "lon": 34.656525,
+      "tags": {
+        "name": "Karaçayır Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/981110683",
+      "name": "Karahöyük",
+      "lat": 39.3895052,
+      "lon": 34.466469,
+      "tags": {
+        "name": "Karahöyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/981975359",
+      "name": "Karahöyük",
+      "lat": 39.0545762,
+      "lon": 34.4830048,
+      "tags": {
+        "name": "Karahöyük",
+        "alt_name": "Toprakpınar Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/26027571",
+      "name": "Karaova Baraj Gölü",
+      "lat": 39.5471194,
+      "lon": 33.9236926,
+      "tags": {
+        "name": "Karaova Baraj Gölü",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/221363709",
+      "name": "Karaova Barajı",
+      "lat": 39.5591567,
+      "lon": 33.9099349,
+      "tags": {
+        "name": "Karaova Barajı",
+        "waterway": "dam",
+        "wikidata": "Q1090448",
+        "wikipedia": "en:Karaova Dam"
+      }
+    },
+    {
+      "osm": "way/980797275",
+      "name": "Karga Höyüğü",
+      "lat": 39.3502824,
+      "lon": 33.9160421,
+      "tags": {
+        "name": "Karga Höyüğü",
+        "alt_name": "Karga Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/242099278",
+      "name": "Karkın Göleti",
+      "lat": 39.0082489,
+      "lon": 34.4838189,
+      "tags": {
+        "name": "Karkın Göleti",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/305670965",
+      "name": "Karlıoğlu Cami",
+      "lat": 39.1486195,
+      "lon": 34.1668667,
+      "tags": {
+        "name": "Karlıoğlu Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kırşehir"
+      }
+    },
+    {
+      "osm": "node/10184727745",
+      "name": "Kartal Pide Kebap",
+      "lat": 39.2719751,
+      "lon": 34.2624269,
+      "tags": {
+        "name": "Kartal Pide Kebap",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "node/11618046645",
+      "name": "Kasap",
+      "lat": 39.666932,
+      "lon": 34.0502694,
+      "tags": {
+        "name": "Kasap",
+        "natural": "spring"
+      }
+    },
+    {
+      "osm": "node/9079861989",
+      "name": "Kayalık Höyük",
+      "lat": 39.4408124,
+      "lon": 33.6362046,
+      "tags": {
+        "name": "Kayalık Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "node/11618039062",
+      "name": "Keklik",
+      "lat": 39.704738,
+      "lon": 34.057223,
+      "tags": {
+        "name": "Keklik",
+        "natural": "spring"
+      }
+    },
+    {
+      "osm": "relation/2280078",
+      "name": "Kesikköprü Baraj Gölü",
+      "lat": 39.3348465,
+      "lon": 33.467111,
+      "tags": {
+        "name": "Kesikköprü Baraj Gölü",
+        "name:en": "Kesikköprü Reservoir",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/171443130",
+      "name": "Kesikköprü Barajı",
+      "lat": 39.3959647,
+      "lon": 33.4209546,
+      "tags": {
+        "name": "Kesikköprü Barajı",
+        "name:en": "Kesikköprü Dam",
+        "waterway": "dam",
+        "wikidata": "Q1089366",
+        "wikipedia": "tr:Kesikköprü Barajı ve Hidroelektrik Santrali"
+      }
+    },
+    {
+      "osm": "relation/2370426",
+      "name": "Kesikköprü Han",
+      "lat": 38.9627565,
+      "lon": 34.1969672,
+      "tags": {
+        "name": "Kesikköprü Han",
+        "name:en": "Kesikköprü Caravanserai",
+        "alt_name": "Kesikköprü Kervansarayı",
+        "tourism": "attraction",
+        "historic": "caravanserai",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "node/9079512740",
+      "name": "Kılaşan Tepesi",
+      "lat": 39.7183698,
+      "lon": 34.127301,
+      "tags": {
+        "name": "Kılaşan Tepesi",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/305670959",
+      "name": "Kılıçlı Cami",
+      "lat": 39.1330642,
+      "lon": 34.1797815,
+      "tags": {
+        "name": "Kılıçlı Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kırşehir"
+      }
+    },
+    {
+      "osm": "way/97360971",
+      "name": "Kırdök Göleti",
+      "lat": 39.539101,
+      "lon": 34.2303798,
+      "tags": {
+        "name": "Kırdök Göleti",
+        "natural": "water"
+      }
+    },
+    {
+      "osm": "way/981699787",
+      "name": "Kırmızıtepe",
+      "lat": 39.3995769,
+      "lon": 33.7136105,
+      "tags": {
+        "name": "Kırmızıtepe",
+        "alt_name": "Kırmızıtepe Höyüğü;Kırmızıtepe Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "node/2061583969",
+      "name": "Kırşehir Kalesi",
+      "lat": 39.1462426,
+      "lon": 34.1576037,
+      "tags": {
+        "name": "Kırşehir Kalesi",
+        "historic": "castle"
+      }
+    },
+    {
+      "osm": "way/1328903494",
+      "name": "Kırşehir Kalesi",
+      "lat": 39.1462363,
+      "lon": 34.157624,
+      "tags": {
+        "name": "Kırşehir Kalesi",
+        "historic": "castle",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "node/7793681656",
+      "name": "Kırşehir Polis Evi",
+      "lat": 39.1471017,
+      "lon": 34.1601507,
+      "tags": {
+        "name": "Kırşehir Polis Evi",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "osm": "way/305670980",
+      "name": "Kırşehir Toki Cami",
+      "lat": 39.0842407,
+      "lon": 34.1664139,
+      "tags": {
+        "name": "Kırşehir Toki Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kırşehir"
+      }
+    },
+    {
+      "osm": "way/981113939",
+      "name": "Kızılhöyük",
+      "lat": 39.3948262,
+      "lon": 34.399167,
+      "tags": {
+        "name": "Kızılhöyük",
+        "alt_name": "Sarıhöyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/15221490",
+      "name": "Kızılırmak",
+      "lat": 39.4155473,
+      "lon": 33.4020877,
+      "tags": {
+        "name": "Kızılırmak",
+        "natural": "water",
+        "water": "river"
+      }
+    },
+    {
+      "osm": "way/16839713",
+      "name": "Kızılırmak",
+      "lat": 38.9895902,
+      "lon": 34.1539612,
+      "tags": {
+        "name": "Kızılırmak",
+        "natural": "water",
+        "water": "river"
+      }
+    },
+    {
+      "osm": "way/16840346",
+      "name": "Kızılırmak",
+      "lat": 38.9978033,
+      "lon": 34.1042866,
+      "tags": {
+        "name": "Kızılırmak",
+        "natural": "water",
+        "water": "river"
+      }
+    },
+    {
+      "osm": "way/16840491",
+      "name": "Kızılırmak",
+      "lat": 39.0143618,
+      "lon": 34.0795459,
+      "tags": {
+        "name": "Kızılırmak",
+        "natural": "water",
+        "water": "river"
+      }
+    },
+    {
+      "osm": "way/28299987",
+      "name": "Kızılırmak",
+      "lat": 38.9807592,
+      "lon": 34.1246929,
+      "tags": {
+        "name": "Kızılırmak",
+        "natural": "water",
+        "water": "river"
+      }
+    },
+    {
+      "osm": "way/1298809838",
+      "name": "Kızılırmak Viyadüğü",
+      "lat": 38.9991336,
+      "lon": 34.1012741,
+      "tags": {
+        "name": "Kızılırmak Viyadüğü",
+        "man_made": "bridge",
+        "bridge": "viaduct"
+      }
+    },
+    {
+      "osm": "way/1298809839",
+      "name": "Kızılırmak Viyadüğü",
+      "lat": 38.9992469,
+      "lon": 34.1011388,
+      "tags": {
+        "name": "Kızılırmak Viyadüğü",
+        "man_made": "bridge",
+        "bridge": "viaduct"
+      }
+    },
+    {
+      "osm": "way/1251162900",
+      "name": "Kilimli Köyü Camii",
+      "lat": 39.703732,
+      "lon": 34.0562605,
+      "tags": {
+        "name": "Kilimli Köyü Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/1249820992",
+      "name": "Kilimli Köyü Konağı",
+      "lat": 39.7039281,
+      "lon": 34.0565622,
+      "tags": {
+        "name": "Kilimli Köyü Konağı",
+        "tourism": "apartment",
+        "building": "pavilion"
+      }
+    },
+    {
+      "osm": "way/758363751",
+      "name": "Killik Cami",
+      "lat": 39.1491011,
+      "lon": 34.1505866,
+      "tags": {
+        "name": "Killik Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/9721715014",
+      "name": "koçak pırlanta",
+      "lat": 39.6432645,
+      "lon": 34.1032818,
+      "tags": {
+        "name": "koçak pırlanta",
+        "amenity": "cafe",
+        "addr:street": "yok adı",
+        "addr:district": "hatay",
+        "addr:city": "beyşehir"
+      }
+    },
+    {
+      "osm": "node/9804305389",
+      "name": "Koprukoy et Balik Restaurant",
+      "lat": 39.3669185,
+      "lon": 33.7043997,
+      "tags": {
+        "name": "Koprukoy et Balik Restaurant",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/305670951",
+      "name": "Koşu Yeri Cami",
+      "lat": 39.128103,
+      "lon": 34.1855234,
+      "tags": {
+        "name": "Koşu Yeri Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kırşehir"
+      }
+    },
+    {
+      "osm": "way/981115491",
+      "name": "Köçekli Höyük",
+      "lat": 39.3043921,
+      "lon": 34.2646783,
+      "tags": {
+        "name": "Köçekli Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "node/6780734787",
+      "name": "Köfteci Ramiz",
+      "lat": 39.1961545,
+      "lon": 34.1481895,
+      "tags": {
+        "name": "Köfteci Ramiz",
+        "amenity": "restaurant",
+        "cuisine": "turkish;local",
+        "addr:street": "Kayseri-Kırıkkale yolu"
+      }
+    },
+    {
+      "osm": "node/9080316743",
+      "name": "Körmen Höyük",
+      "lat": 39.3876188,
+      "lon": 33.6988717,
+      "tags": {
+        "name": "Körmen Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/128727438",
+      "name": "Kösefakılılı Hacı Ömer Durak Cami",
+      "lat": 39.1732512,
+      "lon": 34.1692472,
+      "tags": {
+        "name": "Kösefakılılı Hacı Ömer Durak Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kırşehir"
+      }
+    },
+    {
+      "osm": "way/1251156113",
+      "name": "Köy Konağı",
+      "lat": 39.5904856,
+      "lon": 34.0977757,
+      "tags": {
+        "name": "Köy Konağı",
+        "tourism": "guest_house",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/170471688",
+      "name": "Kuruhöyük",
+      "lat": 39.1732337,
+      "lon": 34.3650748,
+      "tags": {
+        "name": "Kuruhöyük",
+        "alt_name": "Kuruhüyük;Kuru Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound",
+        "wikidata": "Q132182762"
+      }
+    },
+    {
+      "osm": "way/981125584",
+      "name": "Kuruhöyük",
+      "lat": 39.3297519,
+      "lon": 34.5664591,
+      "tags": {
+        "name": "Kuruhöyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/244318587",
+      "name": "Küçük Höyük",
+      "lat": 39.3732286,
+      "lon": 34.5557017,
+      "tags": {
+        "name": "Küçük Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/305670958",
+      "name": "Küçük Kındam Cami",
+      "lat": 39.1342059,
+      "lon": 34.185662,
+      "tags": {
+        "name": "Küçük Kındam Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kırşehir"
+      }
+    },
+    {
+      "osm": "way/981120909",
+      "name": "Külhöyük",
+      "lat": 39.3305838,
+      "lon": 34.2185685,
+      "tags": {
+        "name": "Külhöyük",
+        "alt_name": "Köyönühöyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/97376312",
+      "name": "Külhüyük",
+      "lat": 39.333619,
+      "lon": 34.2638953,
+      "tags": {
+        "name": "Külhüyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/981597531",
+      "name": "Küllü 1 Höyük",
+      "lat": 39.4989101,
+      "lon": 34.4803977,
+      "tags": {
+        "name": "Küllü 1 Höyük",
+        "alt_name": "Kültepe",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/305670961",
+      "name": "Kümbet Altı Cami",
+      "lat": 39.1371132,
+      "lon": 34.1763296,
+      "tags": {
+        "name": "Kümbet Altı Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kırşehir"
+      }
+    },
+    {
+      "osm": "way/448810227",
+      "name": "Lale Camii",
+      "lat": 39.1440826,
+      "lon": 34.1628436,
+      "tags": {
+        "name": "Lale Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "wikidata": "Q132134118"
+      }
+    },
+    {
+      "osm": "way/170361615",
+      "name": "Malkaya",
+      "lat": 39.104392,
+      "lon": 34.0570218,
+      "tags": {
+        "name": "Malkaya",
+        "alt_name": "Malkayası",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/305670968",
+      "name": "Mamuriyetil Hamidiye Cami",
+      "lat": 39.1555769,
+      "lon": 34.1638865,
+      "tags": {
+        "name": "Mamuriyetil Hamidiye Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kırşehir"
+      }
+    },
+    {
+      "osm": "node/4470829200",
+      "name": "Melik Gazi Türbesi",
+      "lat": 39.1435904,
+      "lon": 34.1626658,
+      "tags": {
+        "name": "Melik Gazi Türbesi",
+        "historic": "monument"
+      }
+    },
+    {
+      "osm": "way/171535653",
+      "name": "Merkez Fatih Cami",
+      "lat": 39.6022526,
+      "lon": 34.4176525,
+      "tags": {
+        "name": "Merkez Fatih Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/737962616",
+      "name": "Merkez Mustafa Bey Cami",
+      "lat": 39.6057605,
+      "lon": 34.4124908,
+      "tags": {
+        "name": "Merkez Mustafa Bey Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/128727434",
+      "name": "Mescid-i Kuba Cami",
+      "lat": 39.1306369,
+      "lon": 34.1921852,
+      "tags": {
+        "name": "Mescid-i Kuba Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kırşehir"
+      }
+    },
+    {
+      "osm": "way/128727436",
+      "name": "Mevlana Cami",
+      "lat": 39.1624647,
+      "lon": 34.1601747,
+      "tags": {
+        "name": "Mevlana Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kırşehir"
+      }
+    },
+    {
+      "osm": "way/1242733777",
+      "name": "Mevlana Camii",
+      "lat": 39.0523474,
+      "lon": 34.3712577,
+      "tags": {
+        "name": "Mevlana Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/9079511613",
+      "name": "Mezar Altı Höyük",
+      "lat": 39.6440774,
+      "lon": 34.2936891,
+      "tags": {
+        "name": "Mezar Altı Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/305670981",
+      "name": "Mimar Sinan Cami",
+      "lat": 39.0916678,
+      "lon": 34.1622342,
+      "tags": {
+        "name": "Mimar Sinan Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kırşehir"
+      }
+    },
+    {
+      "osm": "way/305670966",
+      "name": "Molla Osman Cami",
+      "lat": 39.1508806,
+      "lon": 34.1646682,
+      "tags": {
+        "name": "Molla Osman Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kırşehir"
+      }
+    },
+    {
+      "osm": "way/560314328",
+      "name": "Mucur Emine Hatun Camii",
+      "lat": 39.0632771,
+      "lon": 34.3779627,
+      "tags": {
+        "name": "Mucur Emine Hatun Camii",
+        "alt_name": "Osman Ağa Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "wikidata": "Q127642958"
+      }
+    },
+    {
+      "osm": "node/10184727815",
+      "name": "Mucur Pazar Yeri",
+      "lat": 39.0614561,
+      "lon": 34.3794605,
+      "tags": {
+        "name": "Mucur Pazar Yeri",
+        "amenity": "marketplace"
+      }
+    },
+    {
+      "osm": "way/448751833",
+      "name": "Muhterem Hatun Türbesi",
+      "lat": 39.1432083,
+      "lon": 34.1707775,
+      "tags": {
+        "name": "Muhterem Hatun Türbesi",
+        "historic": "tomb",
+        "building": "yes",
+        "wikidata": "Q131391790"
+      }
+    },
+    {
+      "osm": "way/305670972",
+      "name": "Muslan Cami",
+      "lat": 39.1525267,
+      "lon": 34.1605485,
+      "tags": {
+        "name": "Muslan Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kırşehir"
+      }
+    },
+    {
+      "osm": "way/305670963",
+      "name": "Muzaffer Mermer Cami",
+      "lat": 39.144081,
+      "lon": 34.167575,
+      "tags": {
+        "name": "Muzaffer Mermer Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kırşehir"
+      }
+    },
+    {
+      "osm": "way/981732136",
+      "name": "Nafinin Höyük",
+      "lat": 39.2106302,
+      "lon": 33.87759,
+      "tags": {
+        "name": "Nafinin Höyük",
+        "alt_name": "Tepeköy Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/128727441",
+      "name": "Osman Altıparmak Cami",
+      "lat": 39.1768713,
+      "lon": 34.1609299,
+      "tags": {
+        "name": "Osman Altıparmak Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kırşehir"
+      }
+    },
+    {
+      "osm": "way/737962626",
+      "name": "Osman Şevki Cami",
+      "lat": 39.602158,
+      "lon": 34.4126239,
+      "tags": {
+        "name": "Osman Şevki Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/307157383",
+      "name": "Osmangazi Camii",
+      "lat": 39.0624701,
+      "lon": 34.3524355,
+      "tags": {
+        "name": "Osmangazi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/685721613",
+      "name": "Öğretmenevi Lokali",
+      "lat": 39.3589588,
+      "lon": 33.7208041,
+      "tags": {
+        "name": "Öğretmenevi Lokali",
+        "tourism": "apartment",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/244322114",
+      "name": "Öksüzkale",
+      "lat": 39.4118773,
+      "lon": 34.3612361,
+      "tags": {
+        "name": "Öksüzkale",
+        "alt_name": "Hatunoğluhöyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/981732135",
+      "name": "Ömerhacılı Höyük",
+      "lat": 39.2639461,
+      "lon": 33.8381535,
+      "tags": {
+        "name": "Ömerhacılı Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "node/10184727781",
+      "name": "Öz Çamlibel",
+      "lat": 39.064398,
+      "lon": 34.3917717,
+      "tags": {
+        "name": "Öz Çamlibel",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/10184727743",
+      "name": "Öz Pide",
+      "lat": 39.2700865,
+      "lon": 34.2617012,
+      "tags": {
+        "name": "Öz Pide",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "way/979813200",
+      "name": "Özlünün Höyük",
+      "lat": 39.2488284,
+      "lon": 34.313524,
+      "tags": {
+        "name": "Özlünün Höyük",
+        "alt_name": "Özlününhöyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/244277999",
+      "name": "Özmahalle Göleti",
+      "lat": 39.2560339,
+      "lon": 33.7658239,
+      "tags": {
+        "name": "Özmahalle Göleti",
+        "natural": "water"
+      }
+    },
+    {
+      "osm": "way/305670978",
+      "name": "Recep Kımçak Cami",
+      "lat": 39.1490842,
+      "lon": 34.1467368,
+      "tags": {
+        "name": "Recep Kımçak Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kırşehir"
+      }
+    },
+    {
+      "osm": "node/9079511612",
+      "name": "Safalıhöyük",
+      "lat": 39.6402729,
+      "lon": 34.2954057,
+      "tags": {
+        "name": "Safalıhöyük",
+        "alt_name": "Safalı Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/980906511",
+      "name": "Sağmalağıl Höyüğü",
+      "lat": 38.8330972,
+      "lon": 34.2413968,
+      "tags": {
+        "name": "Sağmalağıl Höyüğü",
+        "alt_name": "Sağmalağıl Höyük;Sağmal Höyük;Sağmalı Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/305681180",
+      "name": "Sanayi Cami",
+      "lat": 39.1406276,
+      "lon": 34.1584692,
+      "tags": {
+        "name": "Sanayi Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kırşehir"
+      }
+    },
+    {
+      "osm": "relation/4015033",
+      "name": "Sarıömerli Göleti",
+      "lat": 39.4157815,
+      "lon": 33.68969,
+      "tags": {
+        "name": "Sarıömerli Göleti",
+        "natural": "water",
+        "landuse": "reservoir"
+      }
+    },
+    {
+      "osm": "way/66311408",
+      "name": "Savcılı Büyükoba Göleti",
+      "lat": 39.2371615,
+      "lon": 33.6907707,
+      "tags": {
+        "name": "Savcılı Büyükoba Göleti",
+        "natural": "water",
+        "landuse": "reservoir"
+      }
+    },
+    {
+      "osm": "way/450237078",
+      "name": "Selgah Cami",
+      "lat": 39.1320743,
+      "lon": 34.1664734,
+      "tags": {
+        "name": "Selgah Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/305670973",
+      "name": "Serindağ Cami",
+      "lat": 39.166129,
+      "lon": 34.1600314,
+      "tags": {
+        "name": "Serindağ Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kırşehir"
+      }
+    },
+    {
+      "osm": "way/170361668",
+      "name": "Sevdiğin Höyüğü",
+      "lat": 39.1173626,
+      "lon": 34.036167,
+      "tags": {
+        "name": "Sevdiğin Höyüğü",
+        "alt_name": "Sevdiğin Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound",
+        "wikidata": "Q132183001"
+      }
+    },
+    {
+      "osm": "relation/1721352",
+      "name": "Seyfe Gölü",
+      "lat": 39.215383,
+      "lon": 34.3899748,
+      "tags": {
+        "name": "Seyfe Gölü",
+        "natural": "water",
+        "wikidata": "Q6048583",
+        "wikipedia": "en:Lake Seyfe"
+      }
+    },
+    {
+      "osm": "relation/1714998",
+      "name": "Seyfe Gölü Doğa Koruma Alanı",
+      "lat": 39.1980267,
+      "lon": 34.4256302,
+      "tags": {
+        "name": "Seyfe Gölü Doğa Koruma Alanı",
+        "name:en": "Lake Seyfe Nature Reserve",
+        "leisure": "nature_reserve"
+      }
+    },
+    {
+      "osm": "way/170471689",
+      "name": "Seyfe Kale Höyük",
+      "lat": 39.193113,
+      "lon": 34.3549348,
+      "tags": {
+        "name": "Seyfe Kale Höyük",
+        "alt_name": "Seyfe Kalesi",
+        "historic": "archaeological_site",
+        "man_made": "mound",
+        "wikidata": "Q132182763"
+      }
+    },
+    {
+      "osm": "way/84675847",
+      "name": "Sıddıklı Baraj Gölü",
+      "lat": 39.152242,
+      "lon": 33.911992,
+      "tags": {
+        "name": "Sıddıklı Baraj Gölü",
+        "name:en": "Sıddıklı Reservoir",
+        "alt_name": "Sıdıklı Baraj Gölü",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/221430126",
+      "name": "Sıddıklı Barajı",
+      "lat": 39.1397295,
+      "lon": 33.9103633,
+      "tags": {
+        "name": "Sıddıklı Barajı",
+        "alt_name": "Sıdıklı Barajı",
+        "waterway": "dam",
+        "wikidata": "Q1091820",
+        "wikipedia": "tr:Sıddıklı Barajı"
+      }
+    },
+    {
+      "osm": "way/244329951",
+      "name": "Sıdıklı İkizağıl Göleti",
+      "lat": 39.0586834,
+      "lon": 34.0941882,
+      "tags": {
+        "name": "Sıdıklı İkizağıl Göleti",
+        "natural": "water"
+      }
+    },
+    {
+      "osm": "way/981171767",
+      "name": "Sığırağılı Höyük",
+      "lat": 39.349461,
+      "lon": 34.3674928,
+      "tags": {
+        "name": "Sığırağılı Höyük",
+        "alt_name": "Şantiyehöyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/170471690",
+      "name": "Sığıryatağı Höyük",
+      "lat": 38.9595954,
+      "lon": 34.2832883,
+      "tags": {
+        "name": "Sığıryatağı Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/305670950",
+      "name": "Sultan Ahmet Cami",
+      "lat": 39.1240919,
+      "lon": 34.1653142,
+      "tags": {
+        "name": "Sultan Ahmet Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kırşehir"
+      }
+    },
+    {
+      "osm": "way/305670982",
+      "name": "Suna Ethem Yeşilli Cami",
+      "lat": 39.0951252,
+      "lon": 34.1619769,
+      "tags": {
+        "name": "Suna Ethem Yeşilli Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kırşehir"
+      }
+    },
+    {
+      "osm": "way/1539863088",
+      "name": "Şatıroğlu Mahallesi Camiii",
+      "lat": 39.0968814,
+      "lon": 34.3854903,
+      "tags": {
+        "name": "Şatıroğlu Mahallesi Camiii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "node/13942921976",
+      "name": "Şehitlik",
+      "lat": 39.142907,
+      "lon": 34.1784945,
+      "tags": {
+        "name": "Şehitlik",
+        "historic": "tomb"
+      }
+    },
+    {
+      "osm": "way/1540936074",
+      "name": "Şehitlik Camii",
+      "lat": 39.0588148,
+      "lon": 34.3683999,
+      "tags": {
+        "name": "Şehitlik Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/170471785",
+      "name": "Şekirler Höyük",
+      "lat": 39.1349729,
+      "lon": 34.3112697,
+      "tags": {
+        "name": "Şekirler Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/1244851578",
+      "name": "Şeyh Edebali Camii",
+      "lat": 39.0889042,
+      "lon": 34.2574783,
+      "tags": {
+        "name": "Şeyh Edebali Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/9080315311",
+      "name": "Tarla Höyük",
+      "lat": 39.4108698,
+      "lon": 33.5447574,
+      "tags": {
+        "name": "Tarla Höyük",
+        "alt_name": "Kapaklı Tepe",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/981732134",
+      "name": "Taşlık Höyük",
+      "lat": 39.3337394,
+      "lon": 33.5534558,
+      "tags": {
+        "name": "Taşlık Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/981171766",
+      "name": "Tatarhüyük",
+      "lat": 39.3964823,
+      "lon": 34.4381449,
+      "tags": {
+        "name": "Tatarhüyük",
+        "alt_name": "Tatarhöyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/980949043",
+      "name": "Tataroğlu Höyüğü",
+      "lat": 39.2215817,
+      "lon": 34.0601277,
+      "tags": {
+        "name": "Tataroğlu Höyüğü",
+        "alt_name": "Tataroğlu Höyük;Tataroğluhöyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/980956647",
+      "name": "Tekeli I Höyüğü",
+      "lat": 38.920584,
+      "lon": 34.2301691,
+      "tags": {
+        "name": "Tekeli I Höyüğü",
+        "alt_name": "Tekeli I Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/980956646",
+      "name": "Tekeli II Höyüğü",
+      "lat": 38.919238,
+      "lon": 34.2298231,
+      "tags": {
+        "name": "Tekeli II Höyüğü",
+        "alt_name": "Tekeli II Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/980956645",
+      "name": "Tekeli III Höyüğü",
+      "lat": 38.9169977,
+      "lon": 34.229355,
+      "tags": {
+        "name": "Tekeli III Höyüğü",
+        "alt_name": "Tekeli III Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/305670969",
+      "name": "Tepe Cami",
+      "lat": 39.1575689,
+      "lon": 34.1697156,
+      "tags": {
+        "name": "Tepe Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Kırşehir"
+      }
+    },
+    {
+      "osm": "way/981600522",
+      "name": "Tepecik Höyük",
+      "lat": 39.6942598,
+      "lon": 34.3083756,
+      "tags": {
+        "name": "Tepecik Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/1450678429",
+      "name": "TOKİ Camii",
+      "lat": 39.0664065,
+      "lon": 34.3529451,
+      "tags": {
+        "name": "TOKİ Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/127056309",
+      "name": "Tuz Höyük",
+      "lat": 39.0058441,
+      "lon": 34.2567005,
+      "tags": {
+        "name": "Tuz Höyük",
+        "alt_name": "Palangıç Höyük;Palangıç Höyüğü",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "node/2061583971",
+      "name": "Türbe",
+      "lat": 39.151292,
+      "lon": 34.1694751,
+      "tags": {
+        "name": "Türbe",
+        "historic": "monument"
+      }
+    },
+    {
+      "osm": "way/1251135561",
+      "name": "Türbe",
+      "lat": 39.7010692,
+      "lon": 34.0593015,
+      "tags": {
+        "name": "Türbe",
+        "historic": "tomb",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "node/4465581095",
+      "name": "Türk Büyükleri Anıtı",
+      "lat": 39.153937,
+      "lon": 34.1596929,
+      "tags": {
+        "name": "Türk Büyükleri Anıtı",
+        "historic": "monument"
+      }
+    },
+    {
+      "osm": "node/3724219972",
+      "name": "Üçayak Kilisesi",
+      "lat": 39.4132161,
+      "lon": 34.170719,
+      "tags": {
+        "name": "Üçayak Kilisesi",
+        "name:tr": "Üçayak Kilisesi",
+        "name:en": "Üçayak Byzantine Church",
+        "amenity": "place_of_worship",
+        "religion": "christian",
+        "wikidata": "Q24056287",
+        "wikipedia": "en:Üçayak Byzantine Church"
+      }
+    },
+    {
+      "osm": "way/981333572",
+      "name": "Üzerliktepe",
+      "lat": 39.4936715,
+      "lon": 33.9834649,
+      "tags": {
+        "name": "Üzerliktepe",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/981603154",
+      "name": "Veletözü Höyük",
+      "lat": 39.5577782,
+      "lon": 34.2287984,
+      "tags": {
+        "name": "Veletözü Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/170349901",
+      "name": "Yassıhöyük",
+      "lat": 39.3192467,
+      "lon": 34.0756635,
+      "tags": {
+        "name": "Yassıhöyük",
+        "historic": "archaeological_site",
+        "man_made": "mound",
+        "wikidata": "Q6098644",
+        "wikipedia": "tr:Yassıhöyük (Kırşehir)"
+      }
+    },
+    {
+      "osm": "way/170471691",
+      "name": "Yazıkınık Höyük",
+      "lat": 39.1600354,
+      "lon": 34.4098021,
+      "tags": {
+        "name": "Yazıkınık Höyük",
+        "alt_name": "Yazıkınık Höyüğü",
+        "historic": "archaeological_site",
+        "man_made": "mound",
+        "wikidata": "Q132182760"
+      }
+    },
+    {
+      "osm": "node/9081377589",
+      "name": "Yelek Höyük",
+      "lat": 39.2742,
+      "lon": 33.7430477,
+      "tags": {
+        "name": "Yelek Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "node/4457200673",
+      "name": "Yemen Kahvesi",
+      "lat": 39.1457221,
+      "lon": 34.1625317,
+      "tags": {
+        "name": "Yemen Kahvesi",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "way/697436157",
+      "name": "Yeni Mahalle Cami",
+      "lat": 39.27152,
+      "lon": 34.262842,
+      "tags": {
+        "name": "Yeni Mahalle Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/171614765",
+      "name": "Yenidoğanlı Höyük",
+      "lat": 39.3040882,
+      "lon": 34.3645251,
+      "tags": {
+        "name": "Yenidoğanlı Höyük",
+        "alt_name": "Araplıhöyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/367268816",
+      "name": "Yeniyapan Höyüğü",
+      "lat": 39.4232942,
+      "lon": 33.8303923,
+      "tags": {
+        "name": "Yeniyapan Höyüğü",
+        "alt_name": "Yeniyapan Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "node/4397817389",
+      "name": "Yesilyurt Camping",
+      "lat": 39.0992321,
+      "lon": 34.2984853,
+      "tags": {
+        "name": "Yesilyurt Camping",
+        "tourism": "camp_site"
+      }
+    },
+    {
+      "osm": "way/170471692",
+      "name": "Yuğ Höyük",
+      "lat": 39.1157098,
+      "lon": 34.3937367,
+      "tags": {
+        "name": "Yuğ Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "node/11618039061",
+      "name": "Yukarı Çeşme",
+      "lat": 39.7016631,
+      "lon": 34.0562186,
+      "tags": {
+        "name": "Yukarı Çeşme",
+        "natural": "spring"
+      }
+    },
+    {
+      "osm": "way/170319884",
+      "name": "Yukarı Çiftlik Göleti",
+      "lat": 39.4152399,
+      "lon": 33.7617818,
+      "tags": {
+        "name": "Yukarı Çiftlik Göleti",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/980995733",
+      "name": "Zekere Höyüğü",
+      "lat": 39.3759136,
+      "lon": 34.4961182,
+      "tags": {
+        "name": "Zekere Höyüğü",
+        "alt_name": "Zekere Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    }
+  ]
+}

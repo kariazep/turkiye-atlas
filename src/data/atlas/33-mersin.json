@@ -1,0 +1,428 @@
+{
+  "schemaVersion": 1,
+  "province": 33,
+  "updatedOn": "2026-12-14",
+  "places": [
+    {
+      "id": "33-kiz-kalesi",
+      "name": "Kız Kalesi (Deniz Kalesi)",
+      "district": "Erdemli",
+      "kind": "kale",
+      "lat": 36.45677,
+      "lon": 34.1484,
+      "why": "Kızkalesi kıyısının açığındaki adacıkta duran Orta Çağ kalesine yüzerek ya da tekneyle gidilir. Karşı kıyıdaki Korykos kara kalesi ve antik kent kalıntılarıyla birlikte gezilir; il merkezine yaklaşık 60 km uzaklıktadır.",
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "bizevdeyokuz",
+        "Wikipedia (en)",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "33-cennet-ve-cehennem",
+      "name": "Cennet ve Cehennem Obrukları",
+      "district": "Silifke",
+      "kind": "doga",
+      "lat": 36.45378,
+      "lon": 34.1059,
+      "why": "Narlıkuyu yakınındaki iki büyük çöküntüden Cennet'e yaklaşık 300 basamakla inilir ve dibindeki mağara ağzında 5. yüzyıldan kalma Meryem Ana'ya adanmış bir yapının kalıntısı vardır. 128 m derinliğindeki Cehennem'e inilmez, yalnızca terastan bakılır.",
+      "sources": [
+        "Wikipedia (en)",
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "bizevdeyokuz",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "33-astim-magarasi",
+      "name": "Astım Mağarası (Dilek Mağarası)",
+      "district": "Silifke",
+      "kind": "magara",
+      "lat": 36.44929,
+      "lon": 34.10334,
+      "why": "Cennet ve Cehennem'e birkaç yüz metre uzaklıktaki mağaraya döner demir merdivenle inilir; yaklaşık 200 m'lik galerilerde damlataşlar görülür. Nemi çok yüksektir; halk astıma iyi geldiğine inanır, adı da buradan gelir.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "bizevdeyokuz",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "33-narlikuyu-mozaik-muzesi",
+      "name": "Narlıkuyu Mozaik Müzesi",
+      "district": "Silifke",
+      "kind": "muze",
+      "lat": 36.44399,
+      "lon": 34.11349,
+      "why": "Narlıkuyu koyundaki küçük müze, 4. yüzyılda Poimenios'un yaptırdığı Roma hamamının yerinde korunan taban mozaiğini gösterir. Mozaikte halkın Üç Güzeller dediği üç Kharis ile kuş ve çiçek motifleri vardır; bina 1976'da açıldı.",
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "Wikipedia (en)",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "33-kanlidivane",
+      "name": "Kanlıdivane (Kanytellis) Ören Yeri",
+      "district": "Erdemli",
+      "kind": "tarihi-alan",
+      "lat": 36.52545,
+      "lon": 34.17881,
+      "why": "Yaklaşık 60 m derinliğinde, 170x200 m'lik bir obruğun çevresine kurulan antik kentte Helenistik bir kule, dört kilise, zeytinyağı işlikleri ve obruk duvarında 1. yüzyıldan bir aile kabartması görülür.",
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "bizevdeyokuz",
+        "goturkiye.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "33-uzuncaburc",
+      "name": "Uzuncaburç (Diokaisareia) Ören Yeri",
+      "district": "Silifke",
+      "kind": "tarihi-alan",
+      "lat": 36.58052,
+      "lon": 33.92479,
+      "why": "Silifke'nin 30 km kuzeyindeki Olba kutsal alanında Helenistik Zeus tapınağının sütunları, adını köye veren 23 m'lik kule, Tyche tapınağı ve sütunlu cadde gezilir. Tiyatro bölümü onarım nedeniyle geçici olarak kapalı.",
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "Wikipedia (en)",
+        "bizevdeyokuz",
+        "goturkiye.com",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "33-aya-tekla",
+      "name": "Aya Tekla Ören Yeri",
+      "district": "Silifke",
+      "kind": "kilise",
+      "lat": 36.36333,
+      "lon": 33.93111,
+      "why": "Silifke'nin yaklaşık 4 km güneyindeki Meryemlik tepesi, Aziz Pavlus'un izinden giden Tekla'nın yaşadığına inanılan erken Hristiyan hac yeridir. Mağaraya oyulmuş kilise ve 5. yüzyıl bazilikasından ayakta kalan apsis görülür.",
+      "sources": [
+        "Wikipedia (en)",
+        "Küre Ansiklopedi",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "33-goksu-deltasi",
+      "name": "Göksu Deltası",
+      "district": "Silifke",
+      "kind": "doga",
+      "lat": 36.28238,
+      "lon": 34.00155,
+      "why": "Göksu Irmağı'nın denize döküldüğü yaklaşık 15.000 hektarlık sulak alan 1994'ten beri Ramsar alanı, 2004'ten beri Önemli Kuş Alanı'dır; Paradeniz Lagünü ve Akgöl çevresinde 300'ü aşkın kuş türü kaydedildi.",
+      "sources": [
+        "Wikipedia (en)",
+        "goturkiye.com",
+        "bizevdeyokuz",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "33-alahan-manastiri",
+      "name": "Alahan Manastırı",
+      "district": "Mut",
+      "kind": "tarihi-alan",
+      "lat": 36.7912,
+      "lon": 33.3525,
+      "why": "Mut'un 20 km kuzeyinde, yaklaşık 1.300 m yükseltideki 5. yüzyıl manastırında Batı Kilisesi, kubbeli Doğu Kilisesi, vaftizhane ve kayaya oyulmuş keşiş odaları bir arada; 2000'den beri UNESCO Dünya Mirası Geçici Listesi'ndedir.",
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "bizevdeyokuz",
+        "goturkiye.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "33-anemurium",
+      "name": "Anemurium Antik Kenti",
+      "district": "Anamur",
+      "kind": "tarihi-alan",
+      "lat": 36.02417,
+      "lon": 32.8025,
+      "why": "Anadolu'nun en güney ucu Anamur Burnu'ndaki Roma ve Bizans kentinde yaklaşık 350 mezarlık nekropol, tiyatro, odeon ve mozaikli hamamlar deniz kıyısında yan yana durur; yapıların çoğu çatı hizasına kadar ayaktadır.",
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "bizevdeyokuz",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "33-mamure-kalesi",
+      "name": "Mamure Kalesi",
+      "district": "Anamur",
+      "kind": "kale",
+      "lat": 36.08134,
+      "lon": 32.89532,
+      "why": "Anamur'un 6 km doğusunda deniz kıyısındaki, hendekle çevrili kale 39 kule ve burçuyla büyük ölçüde ayaktadır. İçindeki Karamanoğlu dönemi camisinde 14. yüzyıldan bu yana namaz kılınıyor; 2012'den beri UNESCO Geçici Listesi'nde.",
+      "sources": [
+        "Wikipedia (en)",
+        "NTV",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "33-st-paul-anit-muzesi",
+      "name": "St. Paul Anıt Müzesi (Kilise)",
+      "district": "Tarsus",
+      "kind": "kilise",
+      "lat": 36.91411,
+      "lon": 34.89778,
+      "why": "Tarsus'ta doğan Aziz Pavlus adına 11-12. yüzyılda yapılan kilise, duvarlarındaki İsa ve havari freskleriyle müze olarak gezilir; 1990'ların başından beri Hristiyanlar için hac durağıdır ve zaman zaman ayin yapılır.",
+      "sources": [
+        "Habertürk",
+        "Daily Sabah",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "33-st-paul-kuyusu",
+      "name": "St. Paul Kuyusu",
+      "district": "Tarsus",
+      "kind": "tarihi-alan",
+      "lat": 36.91914,
+      "lon": 34.89347,
+      "why": "Aziz Pavlus'un yaşadığı eve ait olduğuna inanılan avludaki yaklaşık 30 m derinliğindeki kuyu, suyuna şifa yüklenen bir ziyaret yeridir. Kazılarda Roma, Bizans ve Osmanlı izleri bulundu; antik Roma yolu yaklaşık 200 m uzaktadır.",
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "Daily Sabah",
+        "Habertürk",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "33-eshab-i-kehf",
+      "name": "Eshab-ı Kehf (Yedi Uyurlar) Mağarası",
+      "district": "Tarsus",
+      "kind": "magara",
+      "lat": 36.95788,
+      "lon": 34.79693,
+      "why": "Tarsus'un 12-14 km kuzeyindeki küçük mağara, hem Hristiyan hem İslam geleneğindeki yedi uyurlar anlatısıyla anılır. Yanındaki cami 1873'te yapıldı; dinî günlerde ziyaretçi çok artar.",
+      "sources": [
+        "Wikipedia (en)",
+        "Küre Ansiklopedi",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "33-soli-pompeiopolis",
+      "name": "Soli Pompeiopolis Antik Kenti",
+      "district": "Mezitli",
+      "kind": "tarihi-alan",
+      "lat": 36.74344,
+      "lon": 34.53896,
+      "why": "Mersin'in 11 km batısındaki liman kenti MÖ 67'de Pompeius'un yerleştirdiği halkla Pompeiopolis adını aldı. Bugün yaklaşık 200 m'lik sütunlu caddenin ayakta kalan Korint başlıklı sütunları ve antik liman yapısı görülür.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Wikipedia (en)",
+        "goturkiye.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "foods": [
+    {
+      "id": "33-mersin-tantunisi",
+      "name": "Mersin Tantunisi",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Küçük doğranıp kısa süre haşlanan dana eti, sac tavada pamuk yağı, pul biber ve sumakla kavrulur; somun ya da lavaşa salatayla sarılıp limon veya turunç sıkılarak, yanında ayran ya da şalgamla sunulur.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "yemek.com",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "33-mersin-kerebici",
+      "name": "Mersin Kerebici",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "İrmikli hamurun içine ceviz ya da Antep fıstığı konup odun fırınında pişirilen küçük kurabiye; üzerine çöven kökünün kaynatılıp şekerle çırpılmasıyla yapılan beyaz köpük konur. Eskiden ramazanda, bugün yıl boyu yenir.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Habertürk",
+        "yemek.com",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "33-mersin-cezeryesi",
+      "name": "Mersin Cezeryesi",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Haşlanıp çekilen havucun şekerle jöle kıvamına gelene dek pişirilmesi, isteğe göre ceviz, fındık ya da fıstık katılıp kalıpta soğutulması ve dilimlenip çoğunlukla hindistancevizine bulanmasıyla yapılan tatlı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "33-tarsus-humusu",
+      "name": "Tarsus Humusu",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Haşlanmış nohut bakır kapta tokmakla dövülüp tahin, limon, sarımsak ve baharatla karıştırılır; üzerine kızgın biberli yağ, isteğe göre pastırma konup sıcak olarak ana yemek gibi ekmekle yenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Habertürk",
+        "CNN Türk"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "33-tarsus-kebabi",
+      "name": "Tarsus Kebabı",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Dana ve kuzu eti rendelenmiş soğan, sarımsak, salça ve baharatla yoğrulup dinlendirilir, şişe elle yapıştırılıp odun ya da mangal kömürü ateşinde pişirilir. Soğanlı harcıyla Adana kebabından ayrılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Ekonomist",
+        "yemek.com",
+        "CNN Türk"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "33-tarsus-findik-lahmacunu",
+      "name": "Tarsus Fındık Lahmacunu",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Bardak altı büyüklüğündeki hamurlara soğan, domates ve biberle yoğrulmuş kıyma fındık iriliğinde konup taş fırında pişirilen küçük lahmacun; porsiyonu 12-15 adettir, yörede bardakaltı lahmacun da denir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "memurlar.net",
+        "CNN Türk"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "33-anamur-muzu",
+      "name": "Anamur Muzu",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Anamur ve Bozyazı'da örtü altında ve açık arazide yetişen, aroması ve ince kabuğuyla ithal muzdan ayrılan yerli muz; seralar sayesinde yıl boyu hasat edilir.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Milliyet"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "33-silifke-yogurdu",
+      "name": "Silifke Yoğurdu",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Ağırlıklı olarak keçi sütünden yapılan, geleneksel yönteminde süt odun ateşinde kaynatıldığı için hafif isli kokan, koyu kıvamlı beyaz yoğurt. Yörük mutfağının parçasıdır; AB'de de coğrafi işaretle korunur.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "NTV"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "33-bozyazi-kavutu",
+      "name": "Bozyazı Kavutu",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Odun ateşinde sacda kavrulan buğdayın taş değirmende öğütülmesiyle elde edilen pişirmeden yenen un; su, pekmez ya da balla karıştırılır, pekmezle yoğrulup küçük toplar hâline de getirilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "venues": [
+    {
+      "id": "33-memos-tantuni",
+      "name": "Memoş Tantuni",
+      "district": "Akdeniz",
+      "address": "Turgutreis Mahallesi, Silifke Caddesi No:154/A",
+      "lat": 36.78913,
+      "lon": 34.61642,
+      "foods": [
+        "33-mersin-tantunisi"
+      ],
+      "why": "Silifke Caddesi'ndeki tantuncu, Kasım 2026 tarihli bir Mersin tantuni rehberinde ilk sırada yer aldı ve bir Mersin yeme içme rehberinde şehrin başlıca tantuncuları arasında sayılıyor; Nisan 2026'da bir yemek programında da ziyaret edildi.",
+      "sources": [
+        "yemek.com",
+        "bizevdeyokuz",
+        "YouTube: İlker Ayrık",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "33-sofioglu",
+      "name": "Sofioğlu",
+      "district": "Tarsus",
+      "address": "Tarsus merkez; sokak adresi doğrulanmadı",
+      "lat": 36.91517,
+      "lon": 34.89552,
+      "foods": [
+        "33-tarsus-findik-lahmacunu"
+      ],
+      "why": "Bir Mersin yeme içme rehberinin Tarsus bölümünde fındık lahmacun için önerilen lokanta; 2024'te ve Temmuz 2026'da iki ayrı yemek kanalının Tarsus turlarında da durak oldu.",
+      "sources": [
+        "bizevdeyokuz",
+        "YouTube: Ayaküstü Lezzetler",
+        "YouTube: Atakan & Cemile",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ]
+}

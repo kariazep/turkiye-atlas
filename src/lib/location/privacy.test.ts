@@ -1,0 +1,74 @@
+// Konum hiçbir yere kaydedilmez: kaynak kodda tarayıcı depolaması yok, konum katmanı defter ya da dosya
+// katmanına, gezinme geçmişine ve günlüğe dokunmaz; il sayfası ve kayıt ekranı konum istemez.
+import { describe, expect, it } from 'vitest';
+
+// Test dosyaları dışındaki bütün kaynak dosyaların metni (derleme sırasında okunur).
+const sources = import.meta.glob<string>(['/src/**/*.{ts,tsx}', '!/src/**/*.test.{ts,tsx}'], {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+
+// Yorumlar atılır: açıklamalarda bu adların geçmesi kullanım değildir.
+function stripComments(code: string): string {
+  return code.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
+}
+
+function importsOf(code: string): string[] {
+  return [...code.matchAll(/(?:from|import)\s*\(?\s*['"]([^'"]+)['"]/g)].map((match) => match[1]);
+}
+
+const locationModules = Object.entries(sources).filter(([path]) => path.startsWith('/src/lib/location/'));
+
+describe('konum saklanmaz', () => {
+  it('kaynak dosyalar okundu', () => {
+    expect(Object.keys(sources).length).toBeGreaterThan(20);
+    expect(Object.keys(sources).some((path) => path.endsWith('.test.ts') || path.endsWith('.test.tsx'))).toBe(false);
+    expect(locationModules.map(([path]) => path).sort()).toEqual([
+      '/src/lib/location/capacitor.ts',
+      '/src/lib/location/controller.ts',
+      '/src/lib/location/react.tsx',
+      '/src/lib/location/source.ts',
+    ]);
+  });
+
+  it('src altında (testler hariç) localStorage, sessionStorage, indexedDB kullanılmaz', () => {
+    for (const [path, code] of Object.entries(sources)) {
+      expect(stripComments(code), path).not.toMatch(/\b(localStorage|sessionStorage|indexedDB)\b/);
+    }
+  });
+
+  it('konum modülleri defter, dosya ya da gezinme katmanını içe aktarmaz', () => {
+    for (const [path, code] of locationModules) {
+      for (const specifier of importsOf(code)) {
+        expect(specifier, path).not.toMatch(/journal|filesystem|navigation|route|storage/i);
+      }
+    }
+  });
+
+  it('konum modülleri günlüğe, geçmişe ya da adrese yazmaz, ağa istek atmaz', () => {
+    for (const [path, code] of locationModules) {
+      const body = stripComments(code);
+      expect(body, path).not.toMatch(/\bconsole\./);
+      expect(body, path).not.toMatch(/\bhistory\b|location\.hash|\bfetch\(|XMLHttpRequest|sendBeacon/);
+      expect(body, path).not.toMatch(/watchPosition|requestPermissions/);
+    }
+  });
+
+  it('konum katmanını yalnızca ekranlar ve uygulama kabuğu kullanır; defter katmanı konuma dokunmaz', () => {
+    for (const [path, code] of Object.entries(sources)) {
+      const usesLocation = importsOf(code).some((specifier) => /location\//.test(specifier));
+      if (usesLocation && !path.startsWith('/src/lib/location/')) {
+        expect(path).toMatch(/^\/src\/(App\.tsx|screens\/[A-Za-z]+Screen\.tsx)$/);
+      }
+    }
+  });
+
+  it('il sayfası ve kayıt ekranı konum istemez; yalnızca bellekteki konumu okur', () => {
+    for (const path of ['/src/screens/ProvinceScreen.tsx', '/src/screens/RecordScreen.tsx']) {
+      const body = stripComments(sources[path] ?? '');
+      expect(body, path).toContain('useLocation()');
+      expect(body, path).not.toMatch(/\brequest\b|\brefresh\b|handleVisible|\binit\(/);
+    }
+  });
+});

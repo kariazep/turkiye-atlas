@@ -1,0 +1,314 @@
+{
+  "schemaVersion": 1,
+  "province": 73,
+  "updatedOn": "2026-12-14",
+  "places": [
+    {
+      "id": "73-hz-nuh-turbesi",
+      "name": "Hz. Nuh Türbesi",
+      "district": "Cizre",
+      "kind": "turbe",
+      "lat": 37.32407,
+      "lon": 42.18807,
+      "why": "Cizre'nin Dağkapı Mahallesi'ndeki cami ve türbe, tufandan sonra Hz. Nuh'un burada yaşayıp öldüğü inancıyla anılır; mezarın caminin alt katında olduğuna inanılır. İlçeye gelen gezi kafilelerinin en çok ilgi gösterdiği yerdir.",
+      "sources": [
+        "TRT Haber",
+        "Daily Sabah",
+        "Haber7",
+        "enuygun",
+        "OpenStreetMap",
+        "Wikidata",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "73-cizre-ulu-camii",
+      "name": "Cizre Ulu Camii",
+      "district": "Cizre",
+      "kind": "cami",
+      "lat": 37.32155,
+      "lon": 42.19115,
+      "why": "Kitabelerine göre 12. yüzyılda Musul Atabeyleri döneminde biçimlenen cami, ejderha figürlü kapı tokmaklarıyla tanınır; özgün metal kapısı bugün İstanbul'da sergilenir. Onarımı 2023'te tamamlandı; ibadete açık.",
+      "sources": [
+        "Şırnak İl Kültür ve Turizm Müdürlüğü",
+        "Daily Sabah",
+        "Haber7",
+        "enuygun",
+        "OpenStreetMap",
+        "Wikidata",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "73-kirmizi-medrese",
+      "name": "Kırmızı Medrese",
+      "district": "Cizre",
+      "kind": "tarihi-alan",
+      "lat": 37.32515,
+      "lon": 42.18815,
+      "why": "Batı sur kalıntıları üzerine kurulan, yaklaşık 28x38 m'lik avlulu ve iki eyvanlı medresede Molla Ahmed-i Cizîrî ders verdi; güney cephesinde Şeyh Ahmed El-Cezeri'nin türbesi bulunur. Vakıflar onarımından sonra ziyarete açıldı.",
+      "sources": [
+        "Şırnak İl Kültür ve Turizm Müdürlüğü",
+        "Küre Ansiklopedi",
+        "Daily Sabah",
+        "OpenStreetMap",
+        "Wikidata",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "73-abdaliye-medresesi-mem-u-zin",
+      "name": "Abdaliye Medresesi ve Mem û Zîn Türbesi",
+      "district": "Cizre",
+      "kind": "turbe",
+      "lat": 37.32154,
+      "lon": 42.18662,
+      "why": "Cizre beyi Emir Abdal'ın 1437'de yaptırdığı medresenin alt katındaki türbede Ahmed-i Hânî'nin mesnevisiyle bilinen Mem ile Zîn'e ve aralarına giren Beko'ya ait olduğuna inanılan üç mezar vardır. Medresenin büyük bölümü yıkık.",
+      "sources": [
+        "Şırnak İl Kültür ve Turizm Müdürlüğü",
+        "Küre Ansiklopedi",
+        "turna.com",
+        "OpenStreetMap",
+        "Wikidata",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "73-finik-kalesi",
+      "name": "Finik Kalesi ve Ören Yeri",
+      "district": "Güçlükonak",
+      "kind": "kale",
+      "lat": 37.40849,
+      "lon": 42.07459,
+      "why": "Cizre'den Dicle boyunca yaklaşık 14 km yukarıda nehre bakan sarp kayalıklardaki ören yeri, antik Pinaka kentiyle eşleştirilir. İç ve dış kale kalıntıları, kaya odaları ve Partlar dönemine tarihlenen bir kaya kabartması vardır; yolu patika.",
+      "sources": [
+        "Şırnak İl Kültür ve Turizm Müdürlüğü",
+        "Wikipedia (en)",
+        "Küre Ansiklopedi",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "73-kasrik-bogazi-ve-koprusu",
+      "name": "Kasrik Boğazı ve Kasrik (Han Mahmut) Köprüsü",
+      "district": "Merkez",
+      "kind": "kopru",
+      "lat": 37.3958,
+      "lon": 42.17694,
+      "why": "Şırnak-Cizre yolunun Dicle'ye kavuştuğu kesimdeki boğaz 2020'de kesin korunacak hassas alan ilan edildi. Güneş Deresi üzerindeki üç kemerli taş köprünün 16. yüzyılda Cizre beylerince yaptırıldığı sanılır; kısmen yıkık.",
+      "sources": [
+        "Şırnak İl Kültür ve Turizm Müdürlüğü",
+        "Küre Ansiklopedi",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "73-cehennem-deresi-kanyonu",
+      "name": "Cehennem Deresi Kanyonu ve Cam Seyir Terası",
+      "district": "İdil",
+      "kind": "doga",
+      "lat": 37.42223,
+      "lon": 41.95884,
+      "why": "Sulak köyü yakınındaki kanyonun üzerine il özel idaresi yaklaşık 365 m²'lik çelik ve cam bir seyir terası yaptırdı; köy yolu asfaltlandı. Mağaralı, dik yamaçlı vadi yürüyüş grupları için de bir rota oldu. Gitmeden terasın açık olup olmadığına bakılmalı.",
+      "sources": [
+        "Türkiye Gazetesi",
+        "İstiklal",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "73-belkisana-kaplicalari",
+      "name": "Belkısana (Belkıs Ana) Kaplıcaları",
+      "district": "Güçlükonak",
+      "kind": "kaplica",
+      "lat": 37.52097,
+      "lon": 41.84607,
+      "why": "Düğünyurdu köyü yakınında Dicle kıyısındaki sıcak su kaynağı Hista ya da Nebi Süleyman adlarıyla da bilinir. Eski hamam binasına yeni bir bina eklendi; çevresinde pansiyon ve termal otel var, yaz aylarında kalabalık olur.",
+      "sources": [
+        "Şırnak İl Kültür ve Turizm Müdürlüğü",
+        "CNN Türk",
+        "turna.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "73-haberli-mor-dodo-kilisesi",
+      "name": "Haberli Mor Dodo Kilisesi",
+      "district": "İdil",
+      "kind": "kilise",
+      "lat": 37.31047,
+      "lon": 41.6199,
+      "why": "Süryanice adı Bsorino olan Haberli köyünün yüksek bir noktasındaki kilise, geniş duvarlı avlusu ve giriş revağıyla köyün eski kiliselerindendir; 1936'da onarıldı. Köyde Süryani ve Kürt aileler birlikte yaşar.",
+      "sources": [
+        "Şırnak İl Kültür ve Turizm Müdürlüğü",
+        "Wikipedia (en)",
+        "OpenStreetMap",
+        "Wikidata",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "foods": [
+    {
+      "id": "73-simsipe",
+      "name": "Şımşıpe",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Soğan, kabak, patlıcan, biber ve domates dolmalarının pazı, ebegümeci ya da asma yaprağı sarmalarıyla aynı tencereye dizildiği karışık dolma; içi çiğ koyun kıyması ve pirinçtir, sumak suyunda üstüne taş konarak pişer.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "enuygun",
+        "Şırnak İl Kültür ve Turizm Müdürlüğü"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "73-cizre-meyre",
+      "name": "Cizre Meyre (Mehir)",
+      "category": "corba",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Uzun süre çırpılan yoğurdun haşlanmış dövme buğday, doğranmış kabak ve yabani nane (pünk) ile pişirildiği yemek; sıcak, soğuk ya da buzla serinletilerek, özellikle yazın yenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "enuygun",
+        "Şırnak İl Kültür ve Turizm Müdürlüğü"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "73-cizre-birinczer",
+      "name": "Cizre Bırınczer",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Adı yörede sarı pirinç anlamına gelen, pirinç, bol şeker ve tarçınla pişirilip zerdeçal ya da safranla renklendirilen koyu kıvamlı tatlı; kâselere dökülüp soğutulur, tarçın serpilerek soğuk yenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "73-cizre-luzine-tatlisi",
+      "name": "Cizre Luzine Tatlısı",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "İrmik, un, şeker ve suyla pişirilen çekişli hamurun tepsiye yayılıp ceviz içiyle kaplandığı, soğuyunca baklava biçiminde kesilen tatlı; Ramazan'da büyük tepsilerle yapılıp sokak tezgâhlarında satılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "CNN Türk"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "73-cizre-leyminete",
+      "name": "Cizre Leyminete (Cizre Limonatası)",
+      "category": "icecek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Limon suyu, süt, şeker, su ve vanilyayla hazırlanan, yörede sütlü limonata olarak da bilinen soğuk içecek; en az yüzde 10 limon içerir. Yaz sıcağında ve Ramazan'da bardakla satılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Gazete Vatan"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "73-sirnak-soryaz",
+      "name": "Şırnak Soryaz",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "İlkbaharda toplanıp salamura edilen yabani bir soğan türü olan soryazın, kızdırılmış soğan ve yumurtayla birkaç dakikada pişirildiği sıcak yemek; salamurası sayesinde yıl boyu yapılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "enuygun",
+        "Şırnak İl Kültür ve Turizm Müdürlüğü"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "73-sirnak-dergul-tahini",
+      "name": "Şırnak Dergul Tahini",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Merkeze bağlı Kumçatı'da (eski adı Dergul) yetişen susamın kabuğu ıslatılıp ayrıldıktan sonra taş ocakta kavrulması ve su gücüyle dönen taş değirmende katkısız öğütülmesiyle yapılan tahin.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "73-beytussebap-bali",
+      "name": "Beytüşşebap Balı",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Beytüşşebap'ın yaklaşık 1.700-3.000 m yükseklikteki yaylalarında, kantaron, sığırkuyruğu, uyuz otu ve maydanozgiller gibi bitkilerden toplanan açık-koyu amber renkli çiçek balı; yılda bir kez süzme ya da petek olarak alınır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Slow Food Lezzet Arşivi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "73-silopi-behnat-inciri",
+      "name": "Silopi Behnat İnciri",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Silopi'de yetişen, ince sarı kabuklu, içi pembe-kırmızı ve çok tatlı taze incir; temmuz ortasından ekim başına kadar elle toplanıp incir ya da asma yaprağı serilmiş sepetlerde satılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "memurlar.net"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "73-kutlik",
+      "name": "Kutlık",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Baharat ve yöre otlarıyla hazırlanan kuzu etinin bulgur hamuruna sarılıp pişirildiği, içli köfteye benzeyen yemek; Mardin ve Hakkâri'de de yapılır.",
+      "sources": [
+        "Şırnak İl Kültür ve Turizm Müdürlüğü",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "73-serbidev",
+      "name": "Serbıdev",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Haşlanmış buğday yarmasının üzerine kurut (keş) ile yapılan koyu bir sos ve kızdırılmış tereyağı dökülerek hazırlanan yemek; şehirde ve köylerde yapılır.",
+      "sources": [
+        "Şırnak İl Kültür ve Turizm Müdürlüğü",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "venues": []
+}

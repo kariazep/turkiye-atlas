@@ -1,0 +1,3638 @@
+{
+  "attribution": "Wikidata, CC0 1.0",
+  "fetchedOn": "2026-12-14",
+  "iso": "TR-74",
+  "count": 362,
+  "items": [
+    {
+      "qid": "Q10730413",
+      "label": "Abdipaşa",
+      "description": "Bartın, Türkiye'de belde",
+      "lat": 41.51666667,
+      "lon": 32.56666667,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q4666297",
+      "label": "Abdurrahman",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.6401,
+      "lon": 32.6653,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4672125",
+      "label": "Acarlar",
+      "description": "Amasra, Bartın, Türkiye'de köy",
+      "lat": 41.7716,
+      "lon": 32.5667,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q11839339",
+      "label": "Ağaköy",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.6226,
+      "lon": 32.7058,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830419",
+      "label": "Ağdacı",
+      "description": "mahalle (administrative quarter) in central district, Bartın, northwestern Turkey",
+      "lat": 41.6006684,
+      "lon": 32.3561664,
+      "instanceOf": [
+        "köy",
+        "mahalle"
+      ]
+    },
+    {
+      "qid": "Q4695010",
+      "label": "Ahatlar",
+      "description": "Amasra, Bartın, Türkiye'de köy",
+      "lat": 41.7354,
+      "lon": 32.4229,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q108228211",
+      "label": "Ahatlar Tabiat Parkı",
+      "description": "Tabiat Parki (05.01.0043)",
+      "lat": 41.741629,
+      "lon": 32.4184473,
+      "instanceOf": [
+        "tabiat parkı (Türkiye)"
+      ]
+    },
+    {
+      "qid": "Q4696226",
+      "label": "Ahmetpaşa",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.5648,
+      "lon": 32.264,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4700390",
+      "label": "Akağaç",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.51436,
+      "lon": 32.4187,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4700391",
+      "label": "Akbaba",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.5647,
+      "lon": 32.1711,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4700498",
+      "label": "Akbaş",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.3685,
+      "lon": 32.3247,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q32202025",
+      "label": "Akçagüney Deresi",
+      "description": "Türkiye'de bir nehir",
+      "lat": 41.339166666,
+      "lon": 32.391111111,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q4702078",
+      "label": "Akçalı",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.6029,
+      "lon": 32.3935,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4702082",
+      "label": "Akçamescit",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.5371,
+      "lon": 32.3678,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4700664",
+      "label": "Akgöz",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.662197,
+      "lon": 32.306591,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4702116",
+      "label": "Akıncılar",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.5159,
+      "lon": 32.3064,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4701389",
+      "label": "Akkonak",
+      "description": "Amasra, Bartın, Türkiye'de köy",
+      "lat": 41.7958,
+      "lon": 32.5102,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4701461",
+      "label": "Akmanlar",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.5455711,
+      "lon": 32.2278817,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4702101",
+      "label": "Akörensöküler",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.456111111,
+      "lon": 32.539722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4701582",
+      "label": "Akpınar",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.6583,
+      "lon": 32.3985,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4701869",
+      "label": "Aktaş",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.536,
+      "lon": 32.5719,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4708344",
+      "label": "Alapınar",
+      "description": "Kurucaşile, Bartın, Türkiye'de köy",
+      "lat": 41.827777777,
+      "lon": 32.680833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4738876",
+      "label": "Alıçlı",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.6812,
+      "lon": 32.7861,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4725628",
+      "label": "Alibaş",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.6131,
+      "lon": 32.4611,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4726790",
+      "label": "Aliobası",
+      "description": "Amasra, Bartın, Türkiye'de köy",
+      "lat": 41.76666667,
+      "lon": 32.51666667,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4735671",
+      "label": "Alpı",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.610277777,
+      "lon": 32.602777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q455458",
+      "label": "Amasra",
+      "description": "Bartın ilçesi",
+      "lat": 41.746969,
+      "lon": 32.385648,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q133467946",
+      "label": "Amasra Direkli Kaya",
+      "description": "Amasra'da iskele",
+      "lat": 41.7495461,
+      "lon": 32.3842545,
+      "instanceOf": [
+        "iskele"
+      ]
+    },
+    {
+      "qid": "Q103152519",
+      "label": "Amasra Feneri",
+      "description": "Amasra'da bir deniz feneri",
+      "lat": 41.753055555,
+      "lon": 32.383055555,
+      "instanceOf": [
+        "deniz feneri"
+      ]
+    },
+    {
+      "qid": "Q15960770",
+      "label": "Amasra İlçesi",
+      "description": "district of Bartın, northwestern Turkey",
+      "lat": 41.737777777,
+      "lon": 32.394444444,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q6008450",
+      "label": "Amasra Kalesi",
+      "description": "Amasra'da kale",
+      "lat": 41.749722222,
+      "lon": 32.386666666,
+      "instanceOf": [
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q114678822",
+      "label": "Amasra Kömür Madeni",
+      "description": "Türkiye'de bir maden ocağı",
+      "lat": 41.723055555,
+      "lon": 32.350277777,
+      "instanceOf": [
+        "maden"
+      ]
+    },
+    {
+      "qid": "Q108565002",
+      "label": "Amasra Müze Müdürlüğü",
+      "description": "Türkiye'de kamu kurumu",
+      "lat": 41.74718,
+      "lon": 32.38316,
+      "instanceOf": [
+        "kamu kurumu"
+      ]
+    },
+    {
+      "qid": "Q28220970",
+      "label": "Amasra Müzesi",
+      "description": "Amasra'da müze",
+      "lat": 41.746944444,
+      "lon": 32.383055555,
+      "instanceOf": [
+        "arkeoloji müzesi",
+        "Etnografya müzesi",
+        "müze"
+      ]
+    },
+    {
+      "qid": "Q135582654",
+      "label": "Amasra Tapınak Yapısı",
+      "description": "Amasra'da ?, tapınak",
+      "lat": 41.7425156,
+      "lon": 32.3850403,
+      "instanceOf": [
+        "tapınak"
+      ]
+    },
+    {
+      "qid": "Q135582653",
+      "label": "Amastris Antik Tiyatrosu",
+      "description": "Amasra'da antik tiyatro",
+      "lat": 41.74403,
+      "lon": 32.3811,
+      "instanceOf": [
+        "Yunan tiyatrosu"
+      ]
+    },
+    {
+      "qid": "Q132133901",
+      "label": "Arap Camii, Bartın",
+      "description": "Bartın merkezde cami",
+      "lat": 41.6328049,
+      "lon": 32.3373566,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q32234899",
+      "label": "Ardıç Çayı",
+      "description": "Türkiye'de bir nehir",
+      "lat": 41.383333333,
+      "lon": 32.6,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q4802815",
+      "label": "Arıönü",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.611666666,
+      "lon": 32.190833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4802811",
+      "label": "Arıt",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.688611111,
+      "lon": 32.616388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q55535219",
+      "label": "Arıt (Buca)",
+      "lat": 41.696944444,
+      "lon": 32.634722222,
+      "instanceOf": [
+        "ülkelerin üçüncü seviye idari alt bölümü"
+      ]
+    },
+    {
+      "qid": "Q32236465",
+      "label": "Arif Çayı",
+      "description": "Türkiye'de bir nehir",
+      "lat": 41.597222222,
+      "lon": 32.430277777,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q4795695",
+      "label": "Arpacık",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.6592,
+      "lon": 32.7007,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4833510",
+      "label": "Aşağıçamlı",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.7021,
+      "lon": 32.8148,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4833515",
+      "label": "Aşağıçerçi",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.6167763,
+      "lon": 32.6198982,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4829446",
+      "label": "Aşağıdere",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.4045,
+      "lon": 32.3924,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4833478",
+      "label": "Aşağıdere",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.5894,
+      "lon": 32.5784,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4833483",
+      "label": "Aşağıemirce",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.53333333,
+      "lon": 32.61666667,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4833498",
+      "label": "Aşağıköy",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.6198,
+      "lon": 32.6392,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4828456",
+      "label": "Avgölü",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.45,
+      "lon": 32.36666667,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131539190",
+      "label": "Aya Nikolas Kilisesi",
+      "description": "Bartın merkezde kilise",
+      "lat": 41.6362,
+      "lon": 32.3312988,
+      "instanceOf": [
+        "kilise"
+      ]
+    },
+    {
+      "qid": "Q4829788",
+      "label": "Aydınlar",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.7054,
+      "lon": 32.6859,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831084",
+      "label": "Aydoğmuş",
+      "description": "Kurucaşile, Bartın, Türkiye'de köy",
+      "lat": 41.7968,
+      "lon": 32.6712,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q32297170",
+      "label": "Aydoğmuş Deresi",
+      "description": "Türkiye'de bir nehir",
+      "lat": 41.833333333,
+      "lon": 32.683333333,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q4875290",
+      "label": "Bağdatlı",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.408,
+      "lon": 32.4745,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4843086",
+      "label": "Bahçecik",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.4673,
+      "lon": 32.6415,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830302",
+      "label": "Bakioğlu",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.441666666,
+      "lon": 32.345833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6072123",
+      "label": "Balat",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.695,
+      "lon": 32.652222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4853218",
+      "label": "Balıcak",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.548333333,
+      "lon": 32.581388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4829387",
+      "label": "Barkaçboz",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.45,
+      "lon": 32.35,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q211805",
+      "label": "Bartın",
+      "description": "Bartın ilinin merkezi olan şehir",
+      "lat": 41.634444444,
+      "lon": 32.3375,
+      "instanceOf": [
+        "belediye",
+        "şehir"
+      ]
+    },
+    {
+      "qid": "Q83342",
+      "label": "Bartın",
+      "description": "Türkiye'nin Karadeniz Bölgesi'nde bir il",
+      "lat": 41.60444444,
+      "lon": 32.51111111,
+      "instanceOf": [
+        "il"
+      ]
+    },
+    {
+      "qid": "Q4865812",
+      "label": "Bartın Deniz Üssü",
+      "description": "Denizaltı üssü",
+      "lat": 41.6825,
+      "lon": 32.23822,
+      "instanceOf": [
+        "denizaltı üssü"
+      ]
+    },
+    {
+      "qid": "Q131902757",
+      "label": "Bartın Eski Kız Enstitüsü",
+      "description": "Bartın merkezde okul",
+      "lat": 41.6358871,
+      "lon": 32.3357353,
+      "instanceOf": [
+        "okul",
+        "okul binası"
+      ]
+    },
+    {
+      "qid": "Q2554791",
+      "label": "Bartın İlçesi",
+      "description": "district of Bartın, northwestern Turkey",
+      "lat": 41.63,
+      "lon": 32.3375,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q6095173",
+      "label": "Bartın ili genel seçim sonuçları",
+      "description": "electoral district for the Grand National Assembly of Turkey",
+      "lat": 37.8333,
+      "lon": 34.75,
+      "instanceOf": [
+        "seçim bölgesi (Türkiye)"
+      ]
+    },
+    {
+      "qid": "Q131902758",
+      "label": "Bartın İptidai ve Rüştiye Mektebi",
+      "description": "Bartın merkezde okul",
+      "lat": 41.6332397,
+      "lon": 32.3372231,
+      "instanceOf": [
+        "okul",
+        "okul binası",
+        "rüşdiye"
+      ]
+    },
+    {
+      "qid": "Q132681897",
+      "label": "Bartın Kent Müzesi",
+      "description": "Bartın merkezde müze",
+      "lat": 41.633194,
+      "lon": 32.337162,
+      "instanceOf": [
+        "müze"
+      ]
+    },
+    {
+      "qid": "Q112684015",
+      "label": "Bartın Limanı",
+      "lat": 41.686242185,
+      "lon": 32.229380003,
+      "instanceOf": [
+        "liman"
+      ]
+    },
+    {
+      "qid": "Q868432",
+      "label": "Başköy",
+      "description": "Kurucaşile, Bartın, Türkiye'de köy",
+      "lat": 41.77,
+      "lon": 32.6988,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4829304",
+      "label": "Başoğlu",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.496111111,
+      "lon": 32.240833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q108563913",
+      "label": "Batman Müze Müdürlüğü",
+      "description": "Türkiye'de kamu kurumu",
+      "lat": 37.89875,
+      "lon": 41.14102,
+      "instanceOf": [
+        "kamu kurumu"
+      ]
+    },
+    {
+      "qid": "Q4875071",
+      "label": "Bayıryüzü",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.527,
+      "lon": 32.451,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139436240",
+      "label": "Bedesten (Amasra)",
+      "description": "Amasra'da bedesten",
+      "lat": 41.7398949,
+      "lon": 32.3847847,
+      "instanceOf": [
+        "bedesten"
+      ]
+    },
+    {
+      "qid": "Q4830572",
+      "label": "Bedil",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.4863,
+      "lon": 32.2891,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4900456",
+      "label": "Beşköprü",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.5841,
+      "lon": 32.1739,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4947659",
+      "label": "Bostanlar",
+      "description": "Amasra, Bartın, Türkiye'de köy",
+      "lat": 41.7127,
+      "lon": 32.3856,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4829825",
+      "label": "Budakdüzü",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.559444444,
+      "lon": 32.338055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q5003636",
+      "label": "Buğurlar",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.494166666,
+      "lon": 32.626666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q49634407",
+      "label": "Büyükada",
+      "lat": 41.75351,
+      "lon": 32.38862,
+      "instanceOf": []
+    },
+    {
+      "qid": "Q4830401",
+      "label": "Büyükkıran",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.55,
+      "lon": 32.4,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830059",
+      "label": "Büyükkızılkum",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.578055555,
+      "lon": 32.126944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4829252",
+      "label": "Celilbeyoğlu",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.407777777,
+      "lon": 32.291111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q5065829",
+      "label": "Ceyüpler",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.465277777,
+      "lon": 32.538333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q105488763",
+      "label": "Cöcü",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.676944444,
+      "lon": 32.638333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q17057722",
+      "label": "Cromna",
+      "description": "ancient city of Paphlagonia in modern-day Turkey",
+      "lat": 41.8296,
+      "lon": 32.6709,
+      "instanceOf": [
+        "antik kent",
+        "polis"
+      ]
+    },
+    {
+      "qid": "Q5193798",
+      "label": "Cumayanı",
+      "description": "Amasra, Bartın, Türkiye'de köy",
+      "lat": 41.77869,
+      "lon": 32.56417,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q5196031",
+      "label": "Curunlu",
+      "description": "Kurucaşile, Bartın, Türkiye'de köy",
+      "lat": 41.8273206,
+      "lon": 32.6603534,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830478",
+      "label": "Çakırdemirci",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.605833333,
+      "lon": 32.241388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q8002179",
+      "label": "Çakırkadı",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.5935776,
+      "lon": 32.2704359,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830488",
+      "label": "Çakırömerağa",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.582272,
+      "lon": 32.287014,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q8077431",
+      "label": "Çakrazboz",
+      "description": "Amasra, Bartın, Türkiye'de köy",
+      "lat": 41.7705,
+      "lon": 32.46492,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q8077432",
+      "label": "Çakrazova",
+      "description": "Amasra, Bartın, Türkiye'de köy",
+      "lat": 41.7825,
+      "lon": 32.494444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q8077433",
+      "label": "Çakrazşeyhler",
+      "description": "Amasra, Bartın, Türkiye'de köy",
+      "lat": 41.776388888,
+      "lon": 32.481666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830271",
+      "label": "Çamaltı",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.648333333,
+      "lon": 32.383888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830466",
+      "label": "Çamlık",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.545555555,
+      "lon": 32.455833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131403148",
+      "label": "Çanakçar Köprüsü",
+      "description": "Ulus'ta (Bartın) köprü",
+      "lat": 41.4939995,
+      "lon": 32.5894012,
+      "instanceOf": [
+        "köprü"
+      ]
+    },
+    {
+      "qid": "Q8077507",
+      "label": "Çanakçılar",
+      "description": "Amasra, Bartın, Türkiye'de köy",
+      "lat": 41.7103,
+      "lon": 32.4983,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q8077576",
+      "label": "Çavuşköy",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.5023,
+      "lon": 32.5293,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q8077587",
+      "label": "Çayaltı",
+      "description": "Kurucaşile, Bartın, Türkiye'de köy",
+      "lat": 41.8143,
+      "lon": 32.6677,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830279",
+      "label": "Çaybükü",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.533888888,
+      "lon": 32.330555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830126",
+      "label": "Çayır",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.55,
+      "lon": 32.416666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q8077664",
+      "label": "Çerde",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.603888888,
+      "lon": 32.561944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q130683223",
+      "label": "Çeşme",
+      "description": "Bartın merkezde çeşme (Kavaklı Caddesi)",
+      "lat": 41.6392632,
+      "lon": 32.3418045,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q4829938",
+      "label": "Çeştepe",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.554722222,
+      "lon": 32.323888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4829891",
+      "label": "Çiftlikköy",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.5234881,
+      "lon": 32.1820353,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4829829",
+      "label": "Çöpbey",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.7,
+      "lon": 32.5833,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10839533",
+      "label": "Çubukbeli",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.686666666,
+      "lon": 32.8575,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q8077792",
+      "label": "Çubuklu",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.4741,
+      "lon": 32.4984,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4829539",
+      "label": "Çukurbük",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.623888888,
+      "lon": 32.456388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4829994",
+      "label": "Dallıca",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.660277777,
+      "lon": 32.325833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q5219917",
+      "label": "Danişment",
+      "description": "Kurucaşile, Bartın, Türkiye'de köy",
+      "lat": 41.823888888,
+      "lon": 32.686666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4829970",
+      "label": "Darıören",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.680833333,
+      "lon": 32.529444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34848493",
+      "label": "Deliklişile Burnu",
+      "description": "point in Turkey",
+      "lat": 41.800277777,
+      "lon": 32.506666666,
+      "instanceOf": [
+        "burun (coğrafya)"
+      ]
+    },
+    {
+      "qid": "Q5255392",
+      "label": "Demirci",
+      "description": "Kurucaşile, Bartın, Türkiye'de köy",
+      "lat": 41.825277777,
+      "lon": 32.716944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q32726689",
+      "label": "Demiroluk Deresi",
+      "description": "Türkiye'de bir nehir",
+      "lat": 41.45,
+      "lon": 32.4,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q4830238",
+      "label": "Derbent",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.539722222,
+      "lon": 32.472222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q5262517",
+      "label": "Dereli",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.662222222,
+      "lon": 32.801111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q32727761",
+      "label": "Dereyurdan Deresi",
+      "description": "Türkiye'de bir nehir",
+      "lat": 41.4,
+      "lon": 32.483333333,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q139431948",
+      "label": "Dervişoğlu Hanı",
+      "description": "Bartın merkezde hankah",
+      "lat": 41.633358,
+      "lon": 32.3382187,
+      "instanceOf": [
+        "tekke"
+      ]
+    },
+    {
+      "qid": "Q4829264",
+      "label": "Dırazlar",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.491666666,
+      "lon": 32.304722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q5272249",
+      "label": "Dibektaş",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.4255,
+      "lon": 32.4318,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q5285083",
+      "label": "Dizlermezeci",
+      "description": "Kurucaşile, Bartın, Türkiye'de köy",
+      "lat": 41.7883393,
+      "lon": 32.5740853,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q5288024",
+      "label": "Dodurga",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.5773,
+      "lon": 32.6171,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q5303870",
+      "label": "Doğanköy",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.422777777,
+      "lon": 32.469444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4829977",
+      "label": "Doğaşı",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.666944444,
+      "lon": 32.453611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q5299036",
+      "label": "Dorucaşahinci",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.538333333,
+      "lon": 32.668611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q5320366",
+      "label": "Döngeller",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.4047,
+      "lon": 32.4488,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q5320377",
+      "label": "Dörekler",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.618055555,
+      "lon": 32.691388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q5320467",
+      "label": "Düzköy",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.645277777,
+      "lon": 32.771111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q134728096",
+      "label": "Ebu Derda Türbesi",
+      "description": "Bartın merkezde anıt mezar",
+      "lat": 41.6231689,
+      "lon": 32.3472748,
+      "instanceOf": [
+        "anıt mezar"
+      ]
+    },
+    {
+      "qid": "Q4829896",
+      "label": "Ecikler",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.4214385,
+      "lon": 32.2966987,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q5354000",
+      "label": "Eldeş",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.5694,
+      "lon": 32.6806,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q32750609",
+      "label": "Eldeş Çayı",
+      "description": "Türkiye'de bir nehir",
+      "lat": 41.583333333,
+      "lon": 32.633333333,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q4830167",
+      "label": "Ellibaş",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.457777777,
+      "lon": 32.258611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q5366381",
+      "label": "Elmacık",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.615,
+      "lon": 32.862222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q5367987",
+      "label": "Elvanlar",
+      "description": "Kurucaşile, Bartın, Türkiye'de köy",
+      "lat": 41.783888888,
+      "lon": 32.575277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q5384077",
+      "label": "Epçiler",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.596111111,
+      "lon": 32.444166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830104",
+      "label": "Epçilerkadı",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.605555555,
+      "lon": 32.427777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4829822",
+      "label": "Esbey",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.7,
+      "lon": 32.7,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q5397563",
+      "label": "Eseler",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.5667,
+      "lon": 32.6689,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q5397610",
+      "label": "Esenler",
+      "description": "Amasra, Bartın, Türkiye'de köy",
+      "lat": 41.772346032,
+      "lon": 32.554483187,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4829511",
+      "label": "Esenyurt",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.549722222,
+      "lon": 32.246944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830273",
+      "label": "Eskiemirler",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.363055555,
+      "lon": 32.393333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4829721",
+      "label": "Eskihamidiye",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.48333333,
+      "lon": 32.35,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q132088426",
+      "label": "Ethem Ağa Konağı",
+      "description": "Amasra'da konak",
+      "lat": 41.7497482,
+      "lon": 32.3851814,
+      "instanceOf": [
+        "konak",
+        "tarihî bina"
+      ]
+    },
+    {
+      "qid": "Q5423087",
+      "label": "Eyüpoğlu",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.3804609,
+      "lon": 32.3936378,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q132133869",
+      "label": "Fatih Camii",
+      "description": "Bartın'ın Amasra ilçesinde tarihi cami",
+      "lat": 41.7500267,
+      "lon": 32.3859825,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q4830179",
+      "label": "Fırınlı",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.619166666,
+      "lon": 32.468611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131761503",
+      "label": "Gâvurpınar",
+      "description": "settlement in Turkey",
+      "lat": 41.6915,
+      "lon": 32.27734,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q4830099",
+      "label": "Gecen",
+      "description": "Bartın ili, Merkez ilçesine bağlı bir köy",
+      "lat": 41.585833333,
+      "lon": 32.316944444,
+      "instanceOf": [
+        "insan yerleşimi",
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q32765273",
+      "label": "Gegen Deresi",
+      "description": "Türkiye'de bir nehir",
+      "lat": 41.593888888,
+      "lon": 32.514722222,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q4830066",
+      "label": "Gençali",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.661111111,
+      "lon": 32.48,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830482",
+      "label": "Geriş",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.57,
+      "lon": 32.436388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830318",
+      "label": "Gerişkatırcı",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.550833333,
+      "lon": 32.4425,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q120373594",
+      "label": "Gerişli",
+      "description": "mahalle (administrative quarter) in central district, Bartın, northwestern Turkey",
+      "lat": 41.31536,
+      "lon": 32.37909,
+      "instanceOf": [
+        "mahalle"
+      ]
+    },
+    {
+      "qid": "Q5626772",
+      "label": "Göçkün",
+      "description": "Amasra, Bartın, Türkiye'de köy",
+      "lat": 41.797777777,
+      "lon": 32.533611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q5626775",
+      "label": "Göçkündemirci",
+      "description": "Amasra, Bartın, Türkiye'de köy",
+      "lat": 41.792216978,
+      "lon": 32.54058499,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34871961",
+      "label": "Gök Tepe",
+      "description": "mountain in Bartın Province, Turkey",
+      "lat": 41.4175,
+      "lon": 32.37,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q4830053",
+      "label": "Gökçekıran",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.534444444,
+      "lon": 32.427777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q5626502",
+      "label": "Gökpınar",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.643888888,
+      "lon": 32.845833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q868416",
+      "label": "Gömü",
+      "description": "Amasra, Bartın, Türkiye'de köy",
+      "lat": 41.7305,
+      "lon": 32.3598,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4829763",
+      "label": "Gözpınar",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.590833333,
+      "lon": 32.204444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q5626959",
+      "label": "Güneyören",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.575833333,
+      "lon": 32.756388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139437290",
+      "label": "Gürcüoluk Mağarası",
+      "description": "Amasra'da mağara",
+      "lat": 41.7263105,
+      "lon": 32.4654391,
+      "instanceOf": [
+        "mağara"
+      ]
+    },
+    {
+      "qid": "Q4829969",
+      "label": "Gürgenpınarı",
+      "description": "Bartın, Türkiye'de bir mahalle",
+      "lat": 41.64257,
+      "lon": 32.280022,
+      "instanceOf": [
+        "mahalle"
+      ]
+    },
+    {
+      "qid": "Q4830435",
+      "label": "Gürpınar",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.625555555,
+      "lon": 32.409444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830494",
+      "label": "Güzelcehisar",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.646388888,
+      "lon": 32.204166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34912117",
+      "label": "Güzelcehisar Burnu",
+      "description": "point in Turkey",
+      "lat": 41.640833333,
+      "lon": 32.175833333,
+      "instanceOf": [
+        "burun (coğrafya)"
+      ]
+    },
+    {
+      "qid": "Q132133900",
+      "label": "Hacı Mehmet Camii, Bartın",
+      "description": "Bartın merkezde cami",
+      "lat": 41.6329842,
+      "lon": 32.3377953,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q4830216",
+      "label": "Hacıhatipoğlu",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.508202,
+      "lon": 32.242779,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q5637473",
+      "label": "Hacıköy",
+      "description": "Kurucaşile, Bartın, Türkiye'de köy",
+      "lat": 41.832777777,
+      "lon": 32.725277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830484",
+      "label": "Hacıosmanoğlu",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.540555555,
+      "lon": 32.176388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830717",
+      "label": "Hanyeri",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.345555555,
+      "lon": 32.3425,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830495",
+      "label": "Hasanefendi",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.433333333,
+      "lon": 32.313055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q5678609",
+      "label": "Hasankadı",
+      "description": "town in Bartın Province, Turkey",
+      "lat": 41.33333333,
+      "lon": 32.38333333,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q5678619",
+      "label": "Hasanlar",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.604722222,
+      "lon": 32.459444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q5678634",
+      "label": "Hasanören",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.628,
+      "lon": 32.7768,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4829467",
+      "label": "Hatipler",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.5877,
+      "lon": 32.1408,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q5681640",
+      "label": "Hatipler",
+      "description": "Amasra, Bartın, Türkiye'de köy",
+      "lat": 41.7754,
+      "lon": 32.492,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4829659",
+      "label": "Hıdırlar",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.466666666,
+      "lon": 32.316666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10767549",
+      "label": "Hisarköy",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.4321289,
+      "lon": 32.5301938,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q5772368",
+      "label": "Hisarköy",
+      "description": "Kurucaşile, Bartın, Türkiye'de köy",
+      "lat": 41.8286688,
+      "lon": 32.671061,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q5875301",
+      "label": "Hocaköy",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.589722222,
+      "lon": 32.691111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830154",
+      "label": "Hocaoğlu",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.444722222,
+      "lon": 32.311666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6089608",
+      "label": "Isırganlı",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.624166666,
+      "lon": 32.831388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q8080032",
+      "label": "İbrahimderesi",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.5667,
+      "lon": 32.5333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q8080285",
+      "label": "İğneciler",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.6367,
+      "lon": 32.6532,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q8080099",
+      "label": "İlyasgeçidi",
+      "description": "Kurucaşile, Bartın, Türkiye'de köy",
+      "lat": 41.8,
+      "lon": 32.7333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830445",
+      "label": "İmamlar",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.6941255,
+      "lon": 32.671662,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q8080125",
+      "label": "İnceçam",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.541388888,
+      "lon": 32.5475,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q8080140",
+      "label": "İnciğez",
+      "description": "Amasra, Bartın, Türkiye'de köy",
+      "lat": 41.7052,
+      "lon": 32.4858,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31188256",
+      "label": "İnkumu",
+      "description": "beach in Bartın, Turkey",
+      "lat": 41.665543,
+      "lon": 32.223942,
+      "instanceOf": [
+        "plaj"
+      ]
+    },
+    {
+      "qid": "Q8080155",
+      "label": "İnpiri",
+      "description": "Amasra, Bartın, Türkiye'de köy",
+      "lat": 41.741388888,
+      "lon": 32.437777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q132133868",
+      "label": "İskele Camii, Amasra",
+      "description": "Amasra'da cami",
+      "lat": 41.7487106,
+      "lon": 32.3873558,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q131903012",
+      "label": "İstiklal İlkokulu, Bartın",
+      "description": "Bartın merkezde okul",
+      "lat": 41.6364708,
+      "lon": 32.3310585,
+      "instanceOf": [
+        "okul",
+        "okul binası"
+      ]
+    },
+    {
+      "qid": "Q31566293",
+      "label": "Kabadağ",
+      "lat": 41.733333333,
+      "lon": 32.5,
+      "instanceOf": [
+        "sıradağ"
+      ]
+    },
+    {
+      "qid": "Q4829981",
+      "label": "Kabagöz",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.615555555,
+      "lon": 32.3875,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6345858",
+      "label": "Kadıköy",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.659444444,
+      "lon": 32.728888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34953042",
+      "label": "Kadırga Burnu",
+      "description": "point in Turkey",
+      "lat": 41.729722222,
+      "lon": 32.345277777,
+      "instanceOf": [
+        "burun (coğrafya)"
+      ]
+    },
+    {
+      "qid": "Q6351715",
+      "label": "Kalaycı",
+      "description": "Amasra, Bartın, Türkiye'de köy",
+      "lat": 41.784874,
+      "lon": 32.5450811,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10775492",
+      "label": "Kalecik",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.4455,
+      "lon": 32.629,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6352040",
+      "label": "Kaleköy",
+      "description": "Kurucaşile, Bartın, Türkiye'de köy",
+      "lat": 41.7784987,
+      "lon": 32.7276163,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4829815",
+      "label": "Kaman",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.681111111,
+      "lon": 32.347777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10776282",
+      "label": "Kanatlı",
+      "description": "Kurucaşile, Bartın, Türkiye'de köy",
+      "lat": 41.8150554,
+      "lon": 32.5902847,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6367423",
+      "label": "Kapısuyu",
+      "description": "Kurucaşile, Bartın, Türkiye'de köy",
+      "lat": 41.844444444,
+      "lon": 32.750277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830028",
+      "label": "Karacaoğlu",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.495277777,
+      "lon": 32.266666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6367844",
+      "label": "Karadiken",
+      "description": "Karadiken Mh. Abdipaşa Ulus BARTIN",
+      "lat": 41.5282,
+      "lon": 32.575,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10777052",
+      "label": "Karahasan",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.605555555,
+      "lon": 32.582777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4829954",
+      "label": "Karahüseyinli",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.507777777,
+      "lon": 32.266666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830678",
+      "label": "Karainler",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.661983,
+      "lon": 32.435135,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6368102",
+      "label": "Karakaçak",
+      "description": "Amasra, Bartın, Türkiye'de köy",
+      "lat": 41.769166666,
+      "lon": 32.473611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6368201",
+      "label": "Karakışla",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.5157,
+      "lon": 32.6765,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q35323214",
+      "label": "Karaköy Deresi",
+      "description": "river in Bartın, northwestern Turkey",
+      "lat": 41.520277777,
+      "lon": 32.562222222,
+      "instanceOf": [
+        "dere"
+      ]
+    },
+    {
+      "qid": "Q4829843",
+      "label": "Karaköyşeyhler",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.633595,
+      "lon": 32.556423,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6368274",
+      "label": "Karaman",
+      "description": "Kurucaşile, Bartın, Türkiye'de köy",
+      "lat": 41.823,
+      "lon": 32.622,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6368308",
+      "label": "Karamazak",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.560833333,
+      "lon": 32.218333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830343",
+      "label": "Karasu",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.655833333,
+      "lon": 32.236111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4829705",
+      "label": "Karayakup",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.5,
+      "lon": 32.322222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4829765",
+      "label": "Karşıyaka",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.371944444,
+      "lon": 32.373333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830019",
+      "label": "Kaşbaşı",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.617777777,
+      "lon": 32.414166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q35354548",
+      "label": "Katırova Çayı",
+      "description": "river in Bartın, northwestern Turkey",
+      "lat": 41.383333333,
+      "lon": 32.6,
+      "instanceOf": [
+        "dere"
+      ]
+    },
+    {
+      "qid": "Q6379022",
+      "label": "Kavaklı",
+      "description": "Kurucaşile, Bartın, Türkiye'de köy",
+      "lat": 41.8052,
+      "lon": 32.6875,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6380368",
+      "label": "Kayabaşı",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.498611111,
+      "lon": 32.643055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4829346",
+      "label": "Kayacılar",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.643611111,
+      "lon": 32.574444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830646",
+      "label": "Kayadibi",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.641731,
+      "lon": 32.488541,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830328",
+      "label": "Kayadibiçavuş",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.642147,
+      "lon": 32.464726,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830222",
+      "label": "Kayadibikavlak",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.65,
+      "lon": 32.48333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6381383",
+      "label": "Kazpınarı",
+      "description": "Amasra, Bartın, Türkiye'de köy",
+      "lat": 41.7,
+      "lon": 32.36666667,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6398606",
+      "label": "Keçideresi",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.427222222,
+      "lon": 32.45,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q132681971",
+      "label": "Kemal Samancıoğlu Etnografya Müzesi",
+      "description": "Bartın merkezde müze",
+      "lat": 41.633488,
+      "lon": 32.343172,
+      "instanceOf": [
+        "müze"
+      ]
+    },
+    {
+      "qid": "Q132735489",
+      "label": "Kemer Köprü, Bartın",
+      "description": "Bartın merkezde köprü",
+      "lat": 41.6287117,
+      "lon": 32.3368568,
+      "instanceOf": [
+        "köprü",
+        "tarihî bina"
+      ]
+    },
+    {
+      "qid": "Q131403149",
+      "label": "Kemerdere Köprüsü",
+      "description": "Amasra'da köprü",
+      "lat": 41.7329636,
+      "lon": 32.3854408,
+      "instanceOf": [
+        "köprü"
+      ]
+    },
+    {
+      "qid": "Q30635953",
+      "label": "Kemere Köprüsü",
+      "description": "Amasra'da köprü",
+      "lat": 41.75035,
+      "lon": 32.38461,
+      "instanceOf": [
+        "byzantine bridge",
+        "köprü"
+      ]
+    },
+    {
+      "qid": "Q139428171",
+      "label": "Kemerköprü İkramiye Camii",
+      "description": "Bartın merkezde cami",
+      "lat": 41.628582199,
+      "lon": 32.337415795,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q31564098",
+      "label": "Kırık Dağ",
+      "description": "Türkiye'de dağ",
+      "lat": 41.5,
+      "lon": 32.45,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q31564083",
+      "label": "Kırık Dağı",
+      "description": "mountain in Bartın Province, Turkey",
+      "lat": 41.7358,
+      "lon": 32.5508,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q6071834",
+      "label": "Kışla",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.643333333,
+      "lon": 32.441388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6454769",
+      "label": "Kıyıklar",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.467222222,
+      "lon": 32.523888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q49041975",
+      "label": "Kızılcaören Tepe",
+      "description": "Türkiye'de dağ",
+      "lat": 41.5292,
+      "lon": 32.75,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q4830001",
+      "label": "Kızılelma",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.574722222,
+      "lon": 32.181666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6454868",
+      "label": "Kızıllar",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.396666666,
+      "lon": 32.498055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6414875",
+      "label": "Kirazcık",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.6463,
+      "lon": 32.6797,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6414879",
+      "label": "Kirazlıköprü Barajı ve Hidroelektrik Santrali",
+      "description": "Bartın'da baraj",
+      "lat": 41.82777,
+      "lon": 32.74988,
+      "instanceOf": [
+        "baraj",
+        "hidroelektrik santral"
+      ]
+    },
+    {
+      "qid": "Q6415913",
+      "label": "Kirlikmüslimhoca",
+      "description": "Kurucaşile, Bartın, Türkiye'de köy",
+      "lat": 41.840833333,
+      "lon": 32.733611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6089366",
+      "label": "Kirsinler",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.468055555,
+      "lon": 32.428888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q60789304",
+      "label": "Kleitai",
+      "description": "Bitiya'da antik bir yerleişim",
+      "lat": 41.6,
+      "lon": 32.5,
+      "instanceOf": [
+        "antik kent"
+      ]
+    },
+    {
+      "qid": "Q31563706",
+      "label": "Koca Dağı",
+      "description": "mountain in Bartın Province, Turkey",
+      "lat": 41.5833,
+      "lon": 32.5025,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q6424714",
+      "label": "Kocaköy",
+      "description": "Amasra, Bartın, Türkiye'de köy",
+      "lat": 41.6941,
+      "lon": 32.4788,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830075",
+      "label": "Kocareis",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.65,
+      "lon": 32.3,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31563462",
+      "label": "Konacıktepeleri",
+      "lat": 41.366666666,
+      "lon": 32.633333333,
+      "instanceOf": [
+        "sıradağ"
+      ]
+    },
+    {
+      "qid": "Q6428724",
+      "label": "Konak",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.4334,
+      "lon": 32.4981,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6430415",
+      "label": "Konuklu",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.420555555,
+      "lon": 32.496388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6435207",
+      "label": "Kozanlı",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.685277777,
+      "lon": 32.825277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4817448",
+      "label": "Kozcağız",
+      "description": "Bartın beldesi",
+      "lat": 41.48333333,
+      "lon": 32.33333333,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q6453838",
+      "label": "Köklü",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.694722222,
+      "lon": 32.832222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6453861",
+      "label": "Kömeç",
+      "description": "Kurucaşile, Bartın, Türkiye'de köy",
+      "lat": 41.790214,
+      "lon": 32.7646367,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4829698",
+      "label": "Köyyeri",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.451111111,
+      "lon": 32.284166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830671",
+      "label": "Kumaçorak",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.692777777,
+      "lon": 32.696666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31563026",
+      "label": "Kumardağ",
+      "description": "Türkiye'de dağ",
+      "lat": 41.553055555,
+      "lon": 32.510277777,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q6443952",
+      "label": "Kumluca, Ulus",
+      "description": "town in Bartın Province, Turkey",
+      "lat": 41.45,
+      "lon": 32.46666667,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q4829882",
+      "label": "Kurt",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.552777777,
+      "lon": 32.415,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1482869",
+      "label": "Kurucaşile",
+      "description": "Bartın ilçesi",
+      "lat": 41.843888888,
+      "lon": 32.720833333,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q2238727",
+      "label": "Kurucaşile İlçesi",
+      "description": "district of Bartın, northwestern Turkey",
+      "lat": 41.828888888,
+      "lon": 32.719444444,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q15240935",
+      "label": "Kuşkayası Anıtı",
+      "description": "Amasra'da anıt",
+      "lat": 41.723308,
+      "lon": 32.365066,
+      "instanceOf": [
+        "anıt",
+        "kaya kabartması"
+      ]
+    },
+    {
+      "qid": "Q6448489",
+      "label": "Kutlubeydemirci",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.585555555,
+      "lon": 32.338055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6448490",
+      "label": "Kutlubeytabaklar",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.573333333,
+      "lon": 32.293888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6448491",
+      "label": "Kutlubeyyazıcılar",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.546666666,
+      "lon": 32.285555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q132134460",
+      "label": "Küçük Kilise, Amasra",
+      "description": "Amasra'da cami, kilise ve manastır",
+      "lat": 41.7493553,
+      "lon": 32.3882866,
+      "instanceOf": [
+        "cami",
+        "kilise",
+        "manastır"
+      ]
+    },
+    {
+      "qid": "Q56244587",
+      "label": "Küçük Kilise, Amasra",
+      "lat": 41.7493403,
+      "lon": 32.388386,
+      "instanceOf": [
+        "kültür merkezi",
+        "şapel"
+      ]
+    },
+    {
+      "qid": "Q6454243",
+      "label": "Küçükkızılkum",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.574444444,
+      "lon": 32.1475,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6454111",
+      "label": "Küllü",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.5437,
+      "lon": 32.6318,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830049",
+      "label": "Kümesler",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.569166666,
+      "lon": 32.363611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31562681",
+      "label": "Mahmut Dağı",
+      "description": "Türkiye'de dağ",
+      "lat": 41.3683,
+      "lon": 32.365,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q6738755",
+      "label": "Makaracı",
+      "description": "Amasra, Bartın, Türkiye'de köy",
+      "lat": 41.7241238,
+      "lon": 32.4474457,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4829739",
+      "label": "Mamak",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.488611111,
+      "lon": 32.368611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830161",
+      "label": "Mekeçler",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.541388888,
+      "lon": 32.382222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6826355",
+      "label": "Meydan",
+      "description": "Kurucaşile, Bartın, Türkiye'de köy",
+      "lat": 41.8147,
+      "lon": 32.5995,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q65046796",
+      "label": "Mokata",
+      "description": "Antik Paflagon'da bir yerleşim",
+      "lat": 41.61294,
+      "lon": 32.17035,
+      "instanceOf": [
+        "antik kent"
+      ]
+    },
+    {
+      "qid": "Q4829798",
+      "label": "Muratbey",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.588333333,
+      "lon": 32.378888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830176",
+      "label": "Okçular",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.638055555,
+      "lon": 32.4,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131403363",
+      "label": "Orduyeri Köprüsü",
+      "description": "Bartın merkezde köprü",
+      "lat": 41.6402397,
+      "lon": 32.3428345,
+      "instanceOf": [
+        "köprü"
+      ]
+    },
+    {
+      "qid": "Q132133899",
+      "label": "Orta Cami (Bartın)",
+      "description": "Bartın merkezde cami",
+      "lat": 41.6335144,
+      "lon": 32.3376846,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q7113262",
+      "label": "Ovatekkeönü",
+      "description": "Kurucaşile, Bartın, Türkiye'de köy",
+      "lat": 41.828333333,
+      "lon": 32.677777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q8078969",
+      "label": "Ömerler",
+      "description": "Kurucaşile, Bartın, Türkiye'de köy",
+      "lat": 41.8246636,
+      "lon": 32.6777159,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q8078982",
+      "label": "Öncüler",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.442777777,
+      "lon": 32.609722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4829409",
+      "label": "Ören",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.7174577,
+      "lon": 32.7028267,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6064419",
+      "label": "Özbaşı Köyü",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.3675,
+      "lon": 32.427777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q7157115",
+      "label": "Paşalılar",
+      "description": "Kurucaşile, Bartın, Türkiye'de köy",
+      "lat": 41.7775,
+      "lon": 32.607777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139431928",
+      "label": "Poseidon Mabedi",
+      "description": "Amasra'da tarihi yapı",
+      "lat": 41.7517891,
+      "lon": 32.3821678,
+      "instanceOf": [
+        "tarihî bina"
+      ]
+    },
+    {
+      "qid": "Q7423460",
+      "label": "Saraydüzü",
+      "description": "Amasra, Bartın, Türkiye'de köy",
+      "lat": 41.6952,
+      "lon": 32.4392,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4829914",
+      "label": "Saraylı",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.638611111,
+      "lon": 32.245277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10818550",
+      "label": "Sarıderesi",
+      "description": "Kurucaşile, Bartın, Türkiye'de köy",
+      "lat": 41.756111111,
+      "lon": 32.590277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q7424894",
+      "label": "Sarıfasıl",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.579722222,
+      "lon": 32.561388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q7424409",
+      "label": "Sarnıç",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.492777777,
+      "lon": 32.554166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4829730",
+      "label": "Serdar",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.616944444,
+      "lon": 32.436666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830598",
+      "label": "Sipahiler",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.629722222,
+      "lon": 32.480555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q7554424",
+      "label": "Sofular",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.483333333,
+      "lon": 32.398888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4829852",
+      "label": "Söğütlü",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.715313,
+      "lon": 32.661285,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4829862",
+      "label": "Sülek",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.468055555,
+      "lon": 32.247222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6570572",
+      "label": "Sütlüce",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.505833333,
+      "lon": 32.370833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4829361",
+      "label": "Şabankadı",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.476643,
+      "lon": 32.266083,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q132133902",
+      "label": "Şadırvan Camii",
+      "description": "Bartın merkezde cami",
+      "lat": 41.6318817,
+      "lon": 32.33815,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q4830291",
+      "label": "Şahin",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.655277777,
+      "lon": 32.563888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830427",
+      "label": "Şahne",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.607222222,
+      "lon": 32.259166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4829291",
+      "label": "Şarköy",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.479166666,
+      "lon": 32.360277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131738869",
+      "label": "Şehir Hamamı",
+      "description": "Bartın merkezde hamam",
+      "lat": 41.6335106,
+      "lon": 32.3363991,
+      "instanceOf": [
+        "hamam"
+      ]
+    },
+    {
+      "qid": "Q130683222",
+      "label": "Şehir Hamamı Çeşmesi",
+      "description": "Bartın merkezde çeşme",
+      "lat": 41.6335106,
+      "lon": 32.3363991,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q8082482",
+      "label": "Şenyurt",
+      "description": "Amasra, Bartın, Türkiye'de köy",
+      "lat": 41.770555555,
+      "lon": 32.489166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10842800",
+      "label": "Şeyhler",
+      "description": "Kurucaşile, Bartın, Türkiye'de köy",
+      "lat": 41.833888888,
+      "lon": 32.711388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830325",
+      "label": "Şiremirçavuş",
+      "description": "Bartın köyü",
+      "lat": 41.605555,
+      "lon": 32.3186594,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830212",
+      "label": "Şiremirtabaklar",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.606944444,
+      "lon": 32.295,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830263",
+      "label": "Şirinköy",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.461388888,
+      "lon": 32.301111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q8082541",
+      "label": "Şirinler",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.6667,
+      "lon": 32.9,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10842829",
+      "label": "Şükürler",
+      "description": "Amasra, Bartın, Türkiye'de köy",
+      "lat": 41.7139,
+      "lon": 32.5337,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830751",
+      "label": "Tabanözü",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.591111111,
+      "lon": 32.406666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q134608691",
+      "label": "Tarihi Su Terazisi, Bartın",
+      "description": "Bartın merkezde su terazisi",
+      "lat": 41.6324005,
+      "lon": 32.3382492,
+      "instanceOf": [
+        "su terazisi"
+      ]
+    },
+    {
+      "qid": "Q139435492",
+      "label": "Tarihi Şadırvan",
+      "description": "Bartın merkezde şadırvan",
+      "lat": 41.6321564,
+      "lon": 32.3378906,
+      "instanceOf": [
+        "şadırvan"
+      ]
+    },
+    {
+      "qid": "Q7686302",
+      "label": "Tarlaağzı",
+      "description": "Amasra, Bartın, Türkiye'de köy",
+      "lat": 41.718055555,
+      "lon": 32.336944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4829749",
+      "label": "Tasmacı",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.441944444,
+      "lon": 32.285555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q135010319",
+      "label": "Taş Han, Bartın",
+      "description": "Bartın merkezde pasaj",
+      "lat": 41.6326599,
+      "lon": 32.3378639,
+      "instanceOf": [
+        "pasaj"
+      ]
+    },
+    {
+      "qid": "Q30632445",
+      "label": "Tavşan Adası, Bartın",
+      "description": "Türkiye'de ada",
+      "lat": 41.753444444,
+      "lon": 32.3885,
+      "instanceOf": [
+        "adacık"
+      ]
+    },
+    {
+      "qid": "Q131902349",
+      "label": "Tekkeönü Kalesi",
+      "description": "Kurucaşile'de kale",
+      "lat": 41.8312836,
+      "lon": 32.6669655,
+      "instanceOf": [
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q4830083",
+      "label": "Terkehaliller",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.5667,
+      "lon": 32.3833,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4829873",
+      "label": "Terkehatipler",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.55,
+      "lon": 32.35,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q7824748",
+      "label": "Topallar",
+      "description": "Amasra, Bartın, Türkiye'de köy",
+      "lat": 41.755161211,
+      "lon": 32.495271981,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q7824792",
+      "label": "Topderesi",
+      "description": "Amasra, Bartın, Türkiye'de köy",
+      "lat": 41.7167,
+      "lon": 32.4,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4829318",
+      "label": "Topluca",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.653611111,
+      "lon": 32.296111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6064879",
+      "label": "Turanlar",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.709166666,
+      "lon": 32.6225,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4829812",
+      "label": "Tuzcular",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.567222222,
+      "lon": 32.310277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4829399",
+      "label": "Uğurlar",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.698611111,
+      "lon": 32.396944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q7905397",
+      "label": "Uğurlu",
+      "description": "Kurucaşile, Bartın, Türkiye'de köy",
+      "lat": 41.827222222,
+      "lon": 32.694166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q7880784",
+      "label": "Ulugeçitambarcı",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.572222222,
+      "lon": 32.237777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4829758",
+      "label": "Ulugeçitkadı",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.592222222,
+      "lon": 32.239722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q7880795",
+      "label": "Ulukaya",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.668,
+      "lon": 32.7635,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q118956045",
+      "label": "Ulukaya Şelalesi",
+      "description": "Bartın'da şelale",
+      "lat": 41.671177,
+      "lon": 32.7633189,
+      "instanceOf": [
+        "şelale"
+      ]
+    },
+    {
+      "qid": "Q10832036",
+      "label": "Uluköy",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.4072,
+      "lon": 32.5226,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4831407",
+      "label": "Uluköy",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.481666666,
+      "lon": 32.273888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1529516",
+      "label": "Ulus",
+      "description": "Bartın ilçesi",
+      "lat": 41.583555,
+      "lon": 32.639611,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q14510654",
+      "label": "Ulus İlçesi",
+      "description": "district of Bartın, northwestern Turkey",
+      "lat": 41.593611111,
+      "lon": 32.650555555,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q4829680",
+      "label": "Ustaoğlu",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.405833333,
+      "lon": 32.278333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4829900",
+      "label": "Uzunöz",
+      "description": "Bartın'da bir mahalle",
+      "lat": 41.661388888,
+      "lon": 32.344722222,
+      "instanceOf": [
+        "mahalle"
+      ]
+    },
+    {
+      "qid": "Q10839990",
+      "label": "Üçsaray",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.433333333,
+      "lon": 32.593611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q8046957",
+      "label": "Yahyayazıcılar",
+      "description": "Amasra, Bartın, Türkiye'de köy",
+      "lat": 41.781941815,
+      "lon": 32.538732462,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830346",
+      "label": "Yanaz",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.575626,
+      "lon": 32.424976,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4829669",
+      "label": "Yeğenli",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.520555555,
+      "lon": 32.373611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4829419",
+      "label": "Yenihamidiye",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.493888888,
+      "lon": 32.337222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131403286",
+      "label": "Yenihan Köprüsü",
+      "description": "Ulus'ta (Bartın) köprü",
+      "lat": 41.5261955,
+      "lon": 32.5349846,
+      "instanceOf": [
+        "köprü"
+      ]
+    },
+    {
+      "qid": "Q8052337",
+      "label": "Yenikışla",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.442222222,
+      "lon": 32.421666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4829431",
+      "label": "Yeniköy",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.682297,
+      "lon": 32.6478,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q8052328",
+      "label": "Yeniköy",
+      "description": "Kurucaşile, Bartın, Türkiye'de köy",
+      "lat": 41.819166666,
+      "lon": 32.738055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q8052332",
+      "label": "Yeniköy",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.598888888,
+      "lon": 32.780833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10837519",
+      "label": "Yeşilkaya",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.681111111,
+      "lon": 32.4125,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4829373",
+      "label": "Yeşilyurt",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.456388888,
+      "lon": 32.313611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q8062612",
+      "label": "Yılanlar",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.46,
+      "lon": 32.486666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4830532",
+      "label": "Yıldız",
+      "description": "Bartın, Türkiye'de bir mahalle",
+      "lat": 41.647777777,
+      "lon": 32.364722222,
+      "instanceOf": [
+        "mahalle"
+      ]
+    },
+    {
+      "qid": "Q132133898",
+      "label": "Yukarı Halil Bey Camii",
+      "description": "Bartın merkezde cami",
+      "lat": 41.6344604,
+      "lon": 32.3370514,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q8060584",
+      "label": "Yukarıdere",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.7025,
+      "lon": 32.859722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q8060591",
+      "label": "Yukarısal",
+      "description": "Amasra, Bartın, Türkiye'de köy",
+      "lat": 41.727777777,
+      "lon": 32.547777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q105488822",
+      "label": "Yukarışeyhler",
+      "description": "Bartın Merkez, Türkiye'de köy",
+      "lat": 41.682222222,
+      "lon": 32.587222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q8064276",
+      "label": "Zafer",
+      "description": "Ulus, Bartın, Türkiye'de köy",
+      "lat": 41.435277777,
+      "lon": 32.56,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q869029",
+      "label": "Ziyaretköy",
+      "description": "Kurucaşile, Bartın, Türkiye'de köy",
+      "lat": 41.7854955,
+      "lon": 32.7422784,
+      "instanceOf": [
+        "köy"
+      ]
+    }
+  ]
+}

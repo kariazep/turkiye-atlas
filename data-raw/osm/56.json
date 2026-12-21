@@ -1,0 +1,967 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "fetchedOn": "2026-12-14",
+  "iso": "TR-56",
+  "tagQuery": "ok",
+  "nameQuery": "skipped",
+  "servers": {
+    "tag": "overpass-api.de",
+    "name": null
+  },
+  "count": 82,
+  "elements": [
+    {
+      "osm": "relation/2813422",
+      "name": "Alkumru Baraj Gölü",
+      "lat": 37.9494847,
+      "lon": 42.1683319,
+      "tags": {
+        "name": "Alkumru Baraj Gölü",
+        "name:en": "Alkumru Reservoir",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/209325265",
+      "name": "Alkumru Barajı",
+      "lat": 37.9587497,
+      "lon": 42.091875,
+      "tags": {
+        "name": "Alkumru Barajı",
+        "name:en": "Alkumru Dam",
+        "waterway": "dam",
+        "wikidata": "Q4727729",
+        "wikipedia": "tr:Alkumru Barajı ve Hidroelektrik Santrali"
+      }
+    },
+    {
+      "osm": "way/1177723310",
+      "name": "Arzen",
+      "lat": 37.9769796,
+      "lon": 41.3819666,
+      "tags": {
+        "name": "Arzen",
+        "historic": "archaeological_site",
+        "wikidata": "Q2866118",
+        "wikipedia": "en:Arzen"
+      }
+    },
+    {
+      "osm": "node/8914690829",
+      "name": "Aydoğan",
+      "lat": 38.0065952,
+      "lon": 41.8996526,
+      "tags": {
+        "name": "Aydoğan",
+        "historic": "ruins"
+      }
+    },
+    {
+      "osm": "node/5180495022",
+      "name": "Aziz Lokantası",
+      "lat": 37.925665,
+      "lon": 41.699452,
+      "tags": {
+        "name": "Aziz Lokantası",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/209304002",
+      "name": "Başur Höyük",
+      "lat": 37.9799779,
+      "lon": 41.7789595,
+      "tags": {
+        "name": "Başur Höyük",
+        "tourism": "attraction",
+        "historic": "archaeological_site",
+        "wikidata": "Q6100419",
+        "wikipedia": "tr:Başur Höyük"
+      }
+    },
+    {
+      "osm": "node/4867992022",
+      "name": "Birtat Ocakbaşı",
+      "lat": 37.9258509,
+      "lon": 41.9441295,
+      "tags": {
+        "name": "Birtat Ocakbaşı",
+        "name:tr": "Birtat Ocakbaşı",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/4461650890",
+      "name": "Boğaziçi Et Lokantası",
+      "lat": 37.9287485,
+      "lon": 41.9431347,
+      "tags": {
+        "name": "Boğaziçi Et Lokantası",
+        "name:tr": "Boğaziçi Et Lokantası",
+        "amenity": "restaurant",
+        "addr:street": "Güreş Caddesi"
+      }
+    },
+    {
+      "osm": "relation/11201845",
+      "name": "Botan Vadisi Millî Parkı",
+      "lat": 37.893525,
+      "lon": 41.972435,
+      "tags": {
+        "name": "Botan Vadisi Millî Parkı",
+        "name:tr": "Botan Vadisi Millî Parkı",
+        "name:en": "Botan Valley National Park",
+        "leisure": "nature_reserve",
+        "wikidata": "Q85969042",
+        "wikipedia": "tr:Botan Vadisi Millî Parkı"
+      }
+    },
+    {
+      "osm": "way/281014182",
+      "name": "Bozhöyük",
+      "lat": 37.9813311,
+      "lon": 41.4120918,
+      "tags": {
+        "name": "Bozhöyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "node/7623076459",
+      "name": "Burger King",
+      "lat": 37.9384804,
+      "lon": 41.9433676,
+      "tags": {
+        "name": "Burger King",
+        "amenity": "fast_food",
+        "cuisine": "burger",
+        "addr:street": "Cengiz Topel",
+        "addr:district": "MERKEZ",
+        "addr:city": "SİİRT"
+      }
+    },
+    {
+      "osm": "node/8064703757",
+      "name": "Burger King",
+      "lat": 37.9367202,
+      "lon": 41.9257064,
+      "tags": {
+        "name": "Burger King",
+        "amenity": "fast_food",
+        "cuisine": "burger"
+      }
+    },
+    {
+      "osm": "way/588126892",
+      "name": "Çarpıran",
+      "lat": 38.1761164,
+      "lon": 41.8223741,
+      "tags": {
+        "name": "Çarpıran",
+        "man_made": "bridge",
+        "bridge": "yes"
+      }
+    },
+    {
+      "osm": "way/588128133",
+      "name": "Çarpıran 2",
+      "lat": 38.1755103,
+      "lon": 41.8232749,
+      "tags": {
+        "name": "Çarpıran 2",
+        "man_made": "bridge"
+      }
+    },
+    {
+      "osm": "node/1096159915",
+      "name": "Çattepe Höyük",
+      "lat": 37.7301516,
+      "lon": 41.7786195,
+      "tags": {
+        "name": "Çattepe Höyük",
+        "tourism": "attraction",
+        "historic": "archaeological_site"
+      }
+    },
+    {
+      "osm": "relation/14306601",
+      "name": "Çetin Baraj Gölü",
+      "lat": 37.9894057,
+      "lon": 42.4390054,
+      "tags": {
+        "name": "Çetin Baraj Gölü",
+        "name:en": "Çetin Reservoir",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/788280035",
+      "name": "Çetin Barajı",
+      "lat": 37.9742583,
+      "lon": 42.3768367,
+      "tags": {
+        "name": "Çetin Barajı",
+        "waterway": "dam",
+        "wikidata": "Q8077672",
+        "wikipedia": "en:Çetin Dam"
+      }
+    },
+    {
+      "osm": "way/320480311",
+      "name": "Darul Beka Cami",
+      "lat": 37.7508854,
+      "lon": 42.1856305,
+      "tags": {
+        "name": "Darul Beka Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Eruh/Siirt"
+      }
+    },
+    {
+      "osm": "node/10562990209",
+      "name": "Diyarbakir Sofrasi",
+      "lat": 38.1306789,
+      "lon": 41.7174237,
+      "tags": {
+        "name": "Diyarbakir Sofrasi",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/419170102",
+      "name": "Doğanay Dinlenme Tesisleri",
+      "lat": 38.1698086,
+      "lon": 41.8094031,
+      "tags": {
+        "name": "Doğanay Dinlenme Tesisleri",
+        "tourism": "picnic_site"
+      }
+    },
+    {
+      "osm": "node/4867982922",
+      "name": "Durak Kebap Salonu",
+      "lat": 37.9260811,
+      "lon": 41.9439393,
+      "tags": {
+        "name": "Durak Kebap Salonu",
+        "name:tr": "Durak Kebap Salonu",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/4867992021",
+      "name": "Durak Kebap Salonu",
+      "lat": 37.9259063,
+      "lon": 41.9438172,
+      "tags": {
+        "name": "Durak Kebap Salonu",
+        "name:tr": "Durak Kebap Salonu",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/12168440501",
+      "name": "Erdef Hotel",
+      "lat": 37.9276617,
+      "lon": 41.9414665,
+      "tags": {
+        "name": "Erdef Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "node/9860962306",
+      "name": "Erzen antik kenti",
+      "lat": 37.9777203,
+      "lon": 41.3842642,
+      "tags": {
+        "name": "Erzen antik kenti",
+        "name:tr": "Erzen antik kenti",
+        "name:en": "Arzen",
+        "historic": "archaeological_site",
+        "wikidata": "Q2866118",
+        "wikipedia": "en:Arzen"
+      }
+    },
+    {
+      "osm": "way/486860020",
+      "name": "Fatih Cami",
+      "lat": 37.9164663,
+      "lon": 41.7004424,
+      "tags": {
+        "name": "Fatih Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/320480312",
+      "name": "Gâvsi Âzam Cami",
+      "lat": 37.7472956,
+      "lon": 42.1771583,
+      "tags": {
+        "name": "Gâvsi Âzam Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Eruh/Siirt"
+      }
+    },
+    {
+      "osm": "way/291909122",
+      "name": "Gölet",
+      "lat": 37.9121504,
+      "lon": 41.5553814,
+      "tags": {
+        "name": "Gölet",
+        "natural": "water",
+        "water": "pond"
+      }
+    },
+    {
+      "osm": "way/320476699",
+      "name": "Gölet",
+      "lat": 37.8664359,
+      "lon": 42.0696367,
+      "tags": {
+        "name": "Gölet",
+        "natural": "water",
+        "water": "pond"
+      }
+    },
+    {
+      "osm": "way/490759294",
+      "name": "Gölet",
+      "lat": 37.9514698,
+      "lon": 42.053759,
+      "tags": {
+        "name": "Gölet",
+        "natural": "water",
+        "water": "pond"
+      }
+    },
+    {
+      "osm": "node/12125746699",
+      "name": "Gusir Höyük",
+      "lat": 37.7270702,
+      "lon": 41.8210805,
+      "tags": {
+        "name": "Gusir Höyük",
+        "historic": "archaeological_site",
+        "wikidata": "Q132182711"
+      }
+    },
+    {
+      "osm": "way/94344242",
+      "name": "Güzir Höyük",
+      "lat": 37.7217734,
+      "lon": 41.8416615,
+      "tags": {
+        "name": "Güzir Höyük",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "way/689772807",
+      "name": "H. Mecit Camii",
+      "lat": 37.938382,
+      "lon": 41.930543,
+      "tags": {
+        "name": "H. Mecit Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/705744816",
+      "name": "Hacı Ethem Camii",
+      "lat": 37.941579,
+      "lon": 41.9221108,
+      "tags": {
+        "name": "Hacı Ethem Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "relation/3302544",
+      "name": "Hasiye Hazreti Türbesi",
+      "lat": 37.9411029,
+      "lon": 42.0094622,
+      "tags": {
+        "name": "Hasiye Hazreti Türbesi",
+        "historic": "tomb",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "node/4461683589",
+      "name": "Huzur Büryan Salonu",
+      "lat": 37.927682,
+      "lon": 41.9444071,
+      "tags": {
+        "name": "Huzur Büryan Salonu",
+        "name:tr": "Huzur Büryan Salonu",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/5181277622",
+      "name": "Hünkar Sofrası",
+      "lat": 37.934826,
+      "lon": 41.9398789,
+      "tags": {
+        "name": "Hünkar Sofrası",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "relation/10111983",
+      "name": "Ilısu Baraj Gölü",
+      "lat": 37.7454319,
+      "lon": 41.4629725,
+      "tags": {
+        "name": "Ilısu Baraj Gölü",
+        "name:tr": "Ilısu Baraj Gölü",
+        "name:en": "Ilısu Reservoir",
+        "natural": "water",
+        "water": "reservoir",
+        "wikidata": "Q101551504"
+      }
+    },
+    {
+      "osm": "node/12860311558",
+      "name": "İbrahim kebap salonu",
+      "lat": 38.1312858,
+      "lon": 41.7179612,
+      "tags": {
+        "name": "İbrahim kebap salonu",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/239273678",
+      "name": "İsmail Fakirullah Camii",
+      "lat": 37.9491236,
+      "lon": 42.0097875,
+      "tags": {
+        "name": "İsmail Fakirullah Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "wikidata": "Q127786835"
+      }
+    },
+    {
+      "osm": "way/1379093736",
+      "name": "İsmail Fakirullah ve İbrahim Hakkı Türbesi",
+      "lat": 37.9491312,
+      "lon": 42.0097127,
+      "tags": {
+        "name": "İsmail Fakirullah ve İbrahim Hakkı Türbesi",
+        "historic": "tomb",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/462468252",
+      "name": "İzgi Cami",
+      "lat": 37.9236361,
+      "lon": 41.6965776,
+      "tags": {
+        "name": "İzgi Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "node/12769196421",
+      "name": "Kafeterya",
+      "lat": 37.9712988,
+      "lon": 41.8476418,
+      "tags": {
+        "name": "Kafeterya",
+        "name:en": "Cafeteria",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "node/13110743726",
+      "name": "Kaynak Suyu",
+      "lat": 37.784527,
+      "lon": 42.107158,
+      "tags": {
+        "name": "Kaynak Suyu",
+        "natural": "spring"
+      }
+    },
+    {
+      "osm": "way/335565183",
+      "name": "Kendalan Camii",
+      "lat": 37.9244295,
+      "lon": 41.6993295,
+      "tags": {
+        "name": "Kendalan Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kurtalan",
+        "addr:city": "Siirt"
+      }
+    },
+    {
+      "osm": "way/722412983",
+      "name": "Kirazlık Barajı",
+      "lat": 37.9232005,
+      "lon": 42.0613382,
+      "tags": {
+        "name": "Kirazlık Barajı",
+        "name:en": "Kirazlık Dam",
+        "waterway": "dam",
+        "addr:city": "Siirt",
+        "wikidata": "Q15238573",
+        "wikipedia": "en:Kirazlık Dam"
+      }
+    },
+    {
+      "osm": "node/5180493622",
+      "name": "Kurtalan Han Döner Restaurant",
+      "lat": 37.9254019,
+      "lon": 41.7001316,
+      "tags": {
+        "name": "Kurtalan Han Döner Restaurant",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/5181282621",
+      "name": "Mangal Et Restaurant",
+      "lat": 37.9324931,
+      "lon": 41.9382705,
+      "tags": {
+        "name": "Mangal Et Restaurant",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "way/1429090579",
+      "name": "Mar Yuhannan Nehloyo Manastırı",
+      "lat": 37.8979522,
+      "lon": 41.6529938,
+      "tags": {
+        "name": "Mar Yuhannan Nehloyo Manastırı",
+        "historic": "ruins"
+      }
+    },
+    {
+      "osm": "node/12912136854",
+      "name": "Masiro Kanyonu",
+      "lat": 37.8824889,
+      "lon": 42.7808962,
+      "tags": {
+        "name": "Masiro Kanyonu",
+        "natural": "valley"
+      }
+    },
+    {
+      "osm": "way/320480309",
+      "name": "Mekke Cami",
+      "lat": 37.7515969,
+      "lon": 42.1800179,
+      "tags": {
+        "name": "Mekke Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Eruh/Siirt"
+      }
+    },
+    {
+      "osm": "way/419170099",
+      "name": "Merkez Camii",
+      "lat": 38.1617719,
+      "lon": 41.7836719,
+      "tags": {
+        "name": "Merkez Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Baykan",
+        "addr:city": "Siirt"
+      }
+    },
+    {
+      "osm": "node/5072112821",
+      "name": "Mescit",
+      "lat": 37.9471845,
+      "lon": 42.0410064,
+      "tags": {
+        "name": "Mescit",
+        "amenity": "place_of_worship"
+      }
+    },
+    {
+      "osm": "way/1379265349",
+      "name": "Mescit",
+      "lat": 37.8987201,
+      "lon": 41.9501767,
+      "tags": {
+        "name": "Mescit",
+        "amenity": "place_of_worship",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/1426244597",
+      "name": "Mescit",
+      "lat": 37.790935,
+      "lon": 41.9896063,
+      "tags": {
+        "name": "Mescit",
+        "amenity": "place_of_worship",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/377348299",
+      "name": "Muhammed Tarmili Cami",
+      "lat": 37.9414014,
+      "lon": 41.9348614,
+      "tags": {
+        "name": "Muhammed Tarmili Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Siirt"
+      }
+    },
+    {
+      "osm": "node/9009293541",
+      "name": "Örnek Büryan Salonu",
+      "lat": 37.9265336,
+      "lon": 41.9444301,
+      "tags": {
+        "name": "Örnek Büryan Salonu",
+        "amenity": "restaurant",
+        "addr:district": "Merkez",
+        "addr:city": "Siirt"
+      }
+    },
+    {
+      "osm": "node/13072489794",
+      "name": "Piran Vadisi Kanyonu",
+      "lat": 37.7859728,
+      "lon": 42.1134906,
+      "tags": {
+        "name": "Piran Vadisi Kanyonu",
+        "natural": "valley"
+      }
+    },
+    {
+      "osm": "node/6566052485",
+      "name": "Rasıl Hacar Tepesi",
+      "lat": 37.8986053,
+      "lon": 41.9524817,
+      "tags": {
+        "name": "Rasıl Hacar Tepesi",
+        "tourism": "viewpoint"
+      }
+    },
+    {
+      "osm": "node/4461625490",
+      "name": "Seba Lezzet Diyarı",
+      "lat": 37.931638,
+      "lon": 41.942516,
+      "tags": {
+        "name": "Seba Lezzet Diyarı",
+        "name:tr": "Seba Lezzet Diyarı",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/4461685089",
+      "name": "Siirt Ali Büryan Salonu",
+      "lat": 37.926777,
+      "lon": 41.943457,
+      "tags": {
+        "name": "Siirt Ali Büryan Salonu",
+        "name:tr": "Siirt Ali Büryan Salonu",
+        "amenity": "restaurant"
+      }
+    },
+    {
+      "osm": "node/7793969373",
+      "name": "Siirt Polis Evi",
+      "lat": 37.9342348,
+      "lon": 41.9308807,
+      "tags": {
+        "name": "Siirt Polis Evi",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "osm": "way/700302482",
+      "name": "Siirt Ulu Camii",
+      "lat": 37.9250736,
+      "lon": 41.9453254,
+      "tags": {
+        "name": "Siirt Ulu Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Merkez",
+        "addr:city": "Siirt",
+        "wikidata": "Q98091621",
+        "wikipedia": "tr:Siirt Ulu Camii"
+      }
+    },
+    {
+      "osm": "relation/9886247",
+      "name": "Siirt Üniversitesi Merkez Camii",
+      "lat": 37.9671583,
+      "lon": 41.8492387,
+      "tags": {
+        "name": "Siirt Üniversitesi Merkez Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/313207013",
+      "name": "Şeyh Davut Camii",
+      "lat": 37.9255545,
+      "lon": 41.9394889,
+      "tags": {
+        "name": "Şeyh Davut Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/1379093740",
+      "name": "Şeyh İbrahim El-Mücahit Türbesi",
+      "lat": 37.9496276,
+      "lon": 42.0098112,
+      "tags": {
+        "name": "Şeyh İbrahim El-Mücahit Türbesi",
+        "historic": "tomb",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/490585830",
+      "name": "Şeyh Musa El Hamzeviyye Camiİ",
+      "lat": 37.9205932,
+      "lon": 41.938754,
+      "tags": {
+        "name": "Şeyh Musa El Hamzeviyye Camiİ",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/865254140",
+      "name": "Şeyh Musa Türbesi",
+      "lat": 37.9208704,
+      "lon": 41.9383192,
+      "tags": {
+        "name": "Şeyh Musa Türbesi",
+        "historic": "tomb",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/317673776",
+      "name": "Şeyh Osman Türbesi",
+      "lat": 38.131314,
+      "lon": 41.7110476,
+      "tags": {
+        "name": "Şeyh Osman Türbesi",
+        "historic": "tomb",
+        "building": "yes",
+        "wikidata": "Q131390937"
+      }
+    },
+    {
+      "osm": "relation/17036871",
+      "name": "Şirvan Baraj Gölü",
+      "lat": 38.0722404,
+      "lon": 41.9773521,
+      "tags": {
+        "name": "Şirvan Baraj Gölü",
+        "name:tr": "Şirvan Baraj Gölü",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/807754164",
+      "name": "Şirvan Barajı",
+      "lat": 38.0420078,
+      "lon": 41.9581457,
+      "tags": {
+        "name": "Şirvan Barajı",
+        "waterway": "dam"
+      }
+    },
+    {
+      "osm": "way/1177723925",
+      "name": "Tigranakert",
+      "lat": 37.9780741,
+      "lon": 41.3850249,
+      "tags": {
+        "name": "Tigranakert",
+        "name:en": "Theatre of Tigranocerta",
+        "historic": "archaeological_site",
+        "wikidata": "Q720583",
+        "wikipedia": "tr:Tigranakert"
+      }
+    },
+    {
+      "osm": "node/4829465685",
+      "name": "Tillo Cam Balkon Seyir Terası",
+      "lat": 37.9466596,
+      "lon": 42.0422276,
+      "tags": {
+        "name": "Tillo Cam Balkon Seyir Terası",
+        "tourism": "viewpoint"
+      }
+    },
+    {
+      "osm": "node/4829465690",
+      "name": "Tillo Kalesi",
+      "lat": 37.9459522,
+      "lon": 42.0419752,
+      "tags": {
+        "name": "Tillo Kalesi",
+        "historic": "castle",
+        "addr:district": "Tillo",
+        "addr:city": "Siirt"
+      }
+    },
+    {
+      "osm": "way/239273942",
+      "name": "Tillo Kuran Kursu Cami",
+      "lat": 37.9525938,
+      "lon": 42.0150089,
+      "tags": {
+        "name": "Tillo Kuran Kursu Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/239273680",
+      "name": "Tillo Ulu Camii",
+      "lat": 37.9487278,
+      "lon": 42.0117659,
+      "tags": {
+        "name": "Tillo Ulu Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Tillo",
+        "addr:city": "Siirt"
+      }
+    },
+    {
+      "osm": "way/868233020",
+      "name": "Tuz Havuzları",
+      "lat": 37.8894039,
+      "lon": 42.4009535,
+      "tags": {
+        "name": "Tuz Havuzları",
+        "natural": "water",
+        "water": "basin"
+      }
+    },
+    {
+      "osm": "way/868233021",
+      "name": "Tuz Havuzları",
+      "lat": 37.889348,
+      "lon": 42.4024931,
+      "tags": {
+        "name": "Tuz Havuzları",
+        "natural": "water",
+        "water": "basin"
+      }
+    },
+    {
+      "osm": "way/335565177",
+      "name": "Ulu Cami",
+      "lat": 37.9264371,
+      "lon": 41.7022727,
+      "tags": {
+        "name": "Ulu Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Kurtalan",
+        "addr:city": "Kurtalan"
+      }
+    },
+    {
+      "osm": "way/305513142",
+      "name": "Veysel Karani Cami",
+      "lat": 38.1315188,
+      "lon": 41.7162079,
+      "tags": {
+        "name": "Veysel Karani Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Ziyaret",
+        "addr:city": "Siirt",
+        "wikidata": "Q127788300"
+      }
+    },
+    {
+      "osm": "way/317673777",
+      "name": "Veysel Karani Türbesi",
+      "lat": 38.13142,
+      "lon": 41.7159192,
+      "tags": {
+        "name": "Veysel Karani Türbesi",
+        "historic": "tomb",
+        "building": "yes",
+        "wikidata": "Q1393228",
+        "wikipedia": "tr:Veysel Karani"
+      }
+    },
+    {
+      "osm": "way/94344225",
+      "name": "Yıldız Tepesi",
+      "lat": 37.8012567,
+      "lon": 41.7194504,
+      "tags": {
+        "name": "Yıldız Tepesi",
+        "historic": "archaeological_site",
+        "man_made": "mound"
+      }
+    },
+    {
+      "osm": "node/14300760915",
+      "name": "Zeliha Kaplıcası",
+      "lat": 37.7695618,
+      "lon": 42.0183467,
+      "tags": {
+        "name": "Zeliha Kaplıcası",
+        "natural": "hot_spring"
+      }
+    }
+  ]
+}

@@ -1,0 +1,381 @@
+{
+  "schemaVersion": 1,
+  "province": 79,
+  "updatedOn": "2026-12-14",
+  "places": [
+    {
+      "id": "79-ravanda-kalesi",
+      "name": "Ravanda Kalesi",
+      "district": "Polateli",
+      "kind": "kale",
+      "lat": 36.87304,
+      "lon": 37.05387,
+      "why": "Belenözü köyü yakınında tepeye kurulu kale Haçlı seferleri dönemi kayıtlarında geçer; Halep emirleri, Eyyubiler ve Memlükler arasında el değiştirip 1516'dan sonra Osmanlı'ya geçti. 2008'de onarılıp gezilir hâle geldi; 2023 deprem hasarı aynı yıl giderildi.",
+      "sources": [
+        "E-Yaşam Rehberi",
+        "enuygun.com",
+        "TGRT Haber",
+        "Yeni Birlik Gazetesi",
+        "goturkiye.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "79-oylum-hoyuk",
+      "name": "Oylum Höyük",
+      "district": "Merkez",
+      "kind": "tarihi-alan",
+      "lat": 36.69914,
+      "lon": 37.17855,
+      "why": "Şehrin güneydoğusundaki büyük höyükte 1987'den beri kazı yapılıyor; Gaziantep Üniversitesi'nin ekibi 2026'da 38. sezonu yürüttü. Tunç Çağı katmanlarında saray yapıları, yazılı belgeler, mühür baskılı bullalar ile kömürleşmiş üzüm ve zeytin çekirdekleri bulundu. Sınıra yakındır.",
+      "sources": [
+        "enuygun.com",
+        "Gazete Vatan",
+        "Sabah",
+        "Wikivoyage",
+        "goturkiye.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "79-kilis-muzesi",
+      "name": "Kilis Müzesi",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 36.71694,
+      "lon": 37.11139,
+      "why": "Akcurun Caddesi'ndeki müzenin arkeoloji bölümünde Paleolitik'ten Bizans'a, çoğu Oylum Höyük'ten gelen eserler; etnografya bölümünde Kilis evinin misafir odası, yatak odası ve bakır kaplı mutfağı canlandırılır. Pazartesi kapalıdır.",
+      "sources": [
+        "Wikipedia (en)",
+        "enuygun.com",
+        "Wikivoyage",
+        "Sabah",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "79-kilis-mevlevihanesi",
+      "name": "Kilis Mevlevihanesi (Ak Tekke)",
+      "district": "Merkez",
+      "kind": "cami",
+      "lat": 36.71558,
+      "lon": 37.1144,
+      "why": "Kitabesine göre 1525-26'da yapılan semahane-mescit, şehrin ayakta kalan en eski Osmanlı yapılarındandır; dört kalın ayağa oturan kubbesinde Memlük etkisi görülür. 2023 depreminden sonra onarılıp yeniden cami olarak açıldı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "NTV",
+        "Bengütürk",
+        "enuygun.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "79-kilis-ulu-camii",
+      "name": "Kilis Ulu Camii",
+      "district": "Merkez",
+      "kind": "cami",
+      "lat": 36.71353,
+      "lon": 37.11515,
+      "why": "Memlük döneminden kalan ve kayıtlara göre 1388'de bugünkü biçimini alan cami, şehrin en eski iki yapısından biridir. 2023 depremlerinde ağır hasar gördü; minaresi taşları numaralanarak yeniden örüldü ve Haziran 2026'da yeniden ibadete açıldı.",
+      "sources": [
+        "Wikipedia (en)",
+        "enuygun.com",
+        "Ensonhaber (AA)",
+        "Kilis 7 Aralık Üniversitesi",
+        "Vakıflar Genel Müdürlüğü",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "79-surahbil-bin-hasene-turbesi",
+      "name": "Şurahbil bin Hasene Türbesi ve Zaviyesi",
+      "district": "Merkez",
+      "kind": "turbe",
+      "lat": 36.72253,
+      "lon": 37.12251,
+      "why": "Karataş Tepesi'nde kare bir avlunun çevresine dizilmiş mescit, zaviye ve türbeden oluşan yapı topluluğu Şurahbil bin Hasene adına anılır. Deprem hasarı onarıldıktan sonra Haziran 2026'da yeniden ziyarete ve ibadete açıldı.",
+      "sources": [
+        "enuygun.com",
+        "Vakıflar Genel Müdürlüğü",
+        "Kilis 7 Aralık Üniversitesi",
+        "goturkiye.com",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "79-seyh-muhammed-bedevi-turbesi",
+      "name": "Şeyh Muhammed Bedevi Türbesi",
+      "district": "Merkez",
+      "kind": "turbe",
+      "lat": 36.71257,
+      "lon": 37.08918,
+      "why": "Şehir merkezinin batısındaki kare planlı, sivri kubbeli türbe 14. yüzyıl ortasına tarihlenir; içinde ahşap bir sanduka bulunur. Evliya Çelebi burada yatan kişiyi 639'da ölen bir sahabeyle ilişkilendirir.",
+      "sources": [
+        "enuygun.com",
+        "goturkiye.com",
+        "Wikipedia (en)",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "79-calik-camii",
+      "name": "Çalık Camii",
+      "district": "Merkez",
+      "kind": "cami",
+      "lat": 36.71759,
+      "lon": 37.11854,
+      "why": "Yaklaşık üç asırlık camiyi Hacı Ali bin Mehmet Ağa yaptırdı; üç kapılı avlusu ve siyah-sarı taş desenli minaresiyle bilinir. Depremden sonra statik güçlendirmeyle onarıldı ve Temmuz 2025'te yeniden ibadete açıldı.",
+      "sources": [
+        "enuygun.com",
+        "Ensonhaber (İHA)",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "foods": [
+    {
+      "id": "79-kilis-tava",
+      "name": "Kilis Tava",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kuzu eti ve kuyruk yağı biber, az kuru soğan ve baharatla kıyılır; tepsiye dizilen patlıcan (kışın patates) dilimlerinin üstüne yayılıp domates ve biberle süslenir, taş fırında yaklaşık yarım saat pişirilip tırnaklı pideyle sunulur.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "NTV",
+        "Gazete Vatan",
+        "CNN Türk",
+        "YouTube: Milliyiyici"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "79-kilis-katmeri",
+      "name": "Kilis Katmeri",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Çok ince açılan mayasız hamura Kilis kaymağı ve Antep fıstığı konup tereyağında pişirilir; üzerine şerbet, pudra şekeri, fıstık ve tarçın eklenir. Kilis'te kahvaltılık değil tatlı olarak yenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "TRT Haber",
+        "CNN Türk",
+        "Küre Ansiklopedi",
+        "Sabah",
+        "YouTube: Milliyiyici"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "79-cennet-camuru",
+      "name": "Cennet Çamuru (Kilis Kaymaklı Kırma Künefe)",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Yağda kavrulan tel kadayıf şeker, tereyağı ve bolca Antep fıstığıyla ocakta koyulaşana dek karıştırılır; tepsiye yayılıp üzerine Kilis kaymağı, pudra şekeri ve tarçın konur. Ramazan'da iftar sonrası çok aranır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "NTV",
+        "Karar",
+        "İstiklal",
+        "memurlar.net",
+        "YouTube: Milliyiyici"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "79-kilis-zeytinyagi",
+      "name": "Kilis Zeytinyağı",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Yalnızca Kilis'te yetişen küçük, yuvarlak ve ince kabuklu Kilis yağlık zeytininden soğuk sıkımla elde edilen natürel sızma yağ; ağaçlar bir yıl bol, bir yıl az ürün verir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "79-kilis-kahvaltilik-toz-zahter",
+      "name": "Kilis Kahvaltılık Toz Zahter",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kavrulmuş kudama (kırık nohut), karpuz ve kavun çekirdeği, menengiç, zahter, kimyon, sumak, susam ve baharatın öğütülmesiyle yapılan karışım; ekmek önce zeytinyağına, sonra zahtere batırılarak yenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "79-kilis-horoz-karasi-uzumu",
+      "name": "Kilis Horoz Karası Üzümü",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Sulanmadan yetiştirilen, iri ve uzun oval taneli, mavi-siyah kabuklu üzüm; ağustos ortasından eylül sonuna elle hasat edilir, çoğunlukla kurutulur, sofralık olarak da yenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Sabah"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "79-kubbulmisviyye",
+      "name": "Kübbülmişviyye",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "İnce bulgur ve yağsız kıymayla yoğrulan kabuğun içine ceviz, hayvansal yağ, nane ve baharat konup üçgen ya da yuvarlak biçim verilir; ızgarada ya da tavada kendi yağıyla pişirilir, yağı donmasın diye sıcak yenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "goturkiye.com",
+        "Sabah"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "79-kilis-eksili-kebabi",
+      "name": "Kilis Ekşili Kebabı",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Fırında pişen küçük kuzu köfteleri, kuyruk yağında kavrulan bütün arpacık soğanlarla salçalı, et sulu ve nar ekşili sosta kaynatılır; fırınlanmış tırnaklı pide üzerine sosuyla dökülüp maydanozla sunulur.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Ekonomim"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "79-kilis-sihilmahse",
+      "name": "Kilis Şıhılmahşe",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Oyulup kızartılan küçük tüylü acurlar kuzu kıyma, soğan, maydanoz ve nohut ya da kudamayla doldurulur, salçalı sosta kısık ateşte pişirilir; sarımsaklı yoğurtla sunulur. Yörede dolmaların şahı diye anılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "haberler.com",
+        "yolcu360.com",
+        "Ekonomim"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "79-kilis-kirk-semsegi",
+      "name": "Kilis Kırk Semseği",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Yumurta ve pekmezle yoğrulan ince hamur yaprakları arasına kıymalı pirinç harcı konup kare ya da üçgen kesilir, Kilis zeytinyağında kızartılır. Ölümün yirminci ve kırkıncı günlerinde hayrat olarak dağıtılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Ekonomim"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "79-oruk",
+      "name": "Oruk (Kilis İçli Köftesi)",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "İnce bulgur ve kıymadan yapılan kabuğun içine baharatlı kıymalı iç konan köfte; Kilis'te taş fırında ya da mangalda pişirilir, zahter salatası ve ayranla yenir.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "yolcu360.com",
+        "tatilbudur.com",
+        "Ekonomim"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "79-lebeniye-corbasi",
+      "name": "Lebeniye Çorbası",
+      "category": "corba",
+      "registered": false,
+      "registrationType": null,
+      "description": "Yoğurt ve etle yapılan, yörede daha çok kış aylarında pişirilen sıcak çorba.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "goturkiye.com",
+        "Sabah"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "79-gerebic",
+      "name": "Gerebiç",
+      "category": "tatli",
+      "registered": false,
+      "registrationType": null,
+      "description": "İçi cevizle doldurulan, kurabiyeye benzeyen yöresel tatlı; daha çok bayramlarda yapılır.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "goturkiye.com",
+        "Sabah"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "venues": [
+    {
+      "id": "79-bekan-katmer",
+      "name": "Bekan Katmer (Katmerci Bekan)",
+      "district": "Merkez",
+      "address": "Kilis merkez; açık adres doğrulanmadı",
+      "lat": null,
+      "lon": null,
+      "foods": [
+        "79-kilis-katmeri",
+        "79-cennet-camuru"
+      ],
+      "why": "Yaklaşık 150 yıldır katmer yapan Bekan ailesinin tatlıcısı; üçüncü ve dördüncü kuşak ustalar 2025-2026 haberlerinde katmer ve cennet çamuru yaparken anılıyor, 2026 tarihli bir yeme içme rehberi de bu iki tatlı için öneriyor.",
+      "sources": [
+        "yolcu360.com",
+        "Karar",
+        "NTV",
+        "CNN Türk",
+        "TRT Haber"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "79-tavaci-izzet-usta",
+      "name": "Tavacı İzzet Usta",
+      "district": "Merkez",
+      "address": "Kilis merkez; açık adres doğrulanmadı",
+      "lat": null,
+      "lon": null,
+      "foods": [
+        "79-kilis-tava"
+      ],
+      "why": "Kilis tavanın coğrafi işaret sürecine öncülük ettiği anlatılan İzzet Canözer'in yeri; usta 1993'ten beri tava yaptığını Ocak 2026 haberlerinde anlatıyor, 2026 tarihli bir yeme içme rehberi de Kilis tava için öneriyor.",
+      "sources": [
+        "yolcu360.com",
+        "NTV",
+        "Gazete Vatan",
+        "İstiklal"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ]
+}

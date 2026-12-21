@@ -1,0 +1,451 @@
+{
+  "schemaVersion": 1,
+  "province": 10,
+  "updatedOn": "2026-12-21",
+  "places": [
+    {
+      "id": "10-zagnos-pasa-camii",
+      "name": "Zağnos Paşa Camii",
+      "district": "Karesi",
+      "kind": "cami",
+      "lat": 39.64877,
+      "lon": 27.87998,
+      "why": "Fatih'in veziri Zağanos Paşa'nın 1460'ların başında kurdurduğu külliyenin camisi. 1897 depreminde hasar gören caminin yerine bugünkü yapıyı 20. yüzyılın başında Mutasarrıf Ömer Ali Bey yaptırdı. Avluda şadırvan ve güneş saati, güneyinde paşanın türbesi, yakınında çifte hamam var.",
+      "sources": [
+        "TDV İslâm Ansiklopedisi",
+        "Wikipedia (en)",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "10-kuva-yi-milliye-muzesi",
+      "name": "Balıkesir Kuvâ-yi Milliye Müzesi",
+      "district": "Karesi",
+      "kind": "muze",
+      "lat": 39.64585,
+      "lon": 27.87957,
+      "why": "Karesi sancağı defterdarı Giridizade Mehmet Paşa için 1840'ta yapılan konağın yerindeki iki katlı bina; Millî Mücadele'de kolordu karargâhı oldu. 1996'da açılan müzenin alt katı Kuvâ-yi Milliye'ye, üst katı Kyzikos, Daskyleion ve Antandros gibi yerlerden buluntulara ayrılmıştır.",
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "Wikipedia (en)",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "10-taksiyarhis-anit-muzesi",
+      "name": "Taksiyarhis Anıt Müzesi",
+      "district": "Ayvalık",
+      "kind": "muze",
+      "lat": 39.3198,
+      "lon": 26.69489,
+      "why": "İlk evresi 15. yüzyıla giden, bugünkü üç nefli bazilika biçimini 1844'te alan Rum Ortodoks kilisesi. Yapı Kültür ve Turizm Bakanlığı'nın 2012 onarımından sonra 2013'te anıt müze olarak açıldı; mermer ikonostaz, alçı kabartmalı ambon ve tavan resimleri görülür.",
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "Küre Ansiklopedi",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "10-cunda-taksiyarhis-kilisesi",
+      "name": "Cunda Taksiyarhis Kilisesi (Rahmi M. Koç Müzesi)",
+      "district": "Ayvalık",
+      "kind": "muze",
+      "lat": 39.33368,
+      "lon": 26.65834,
+      "why": "Alibey (Cunda) Adası'ndaki eski Rum kilisesi; 1944 depreminde hasar görüp terk edildi. Rahmi M. Koç Müzecilik ve Kültür Vakfı'nca onarılarak 2014'te müze olarak açıldı; oyuncaklar, eski bir at arabası ve dalgıç giysileri gibi eşyalar sergilenir. Gitmeden bakılmalı.",
+      "sources": [
+        "Hürriyet Daily News",
+        "Wikipedia (en)",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "10-seytan-sofrasi",
+      "name": "Şeytan Sofrası",
+      "district": "Ayvalık",
+      "kind": "doga",
+      "lat": 39.28917,
+      "lon": 26.64322,
+      "why": "Ayvalık merkezine yaklaşık 8 km uzaklıkta, Sarımsaklı'nın üstündeki volkanik tepe. Kayadaki, halkın şeytanın ayak izi dediği çukur demir kafesle korunur. Ayvalık Adaları Tabiat Parkı içindeki tepeden adalar ve körfez üstünde gün batımı izlenir; tepeye araçla çıkılır.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Daily Sabah",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "10-kazdagi-milli-parki",
+      "name": "Kazdağı Millî Parkı (Hasanboğuldu ve Sütüven)",
+      "district": "Edremit",
+      "kind": "doga",
+      "lat": 39.64521,
+      "lon": 26.91857,
+      "why": "Edremit'in kuzeyindeki Kaz Dağı yamaçlarında, 1993'te millî park ilan edilen orman. Günübirlik alanlarından Hasanboğuldu'da gölet ile Sütüven Şelalesi bir aradadır; yalnız bu yörede doğal yetişen Kazdağı göknarı da parktadır.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Milliyet",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "10-antandros",
+      "name": "Antandros Antik Kenti",
+      "district": "Edremit",
+      "kind": "tarihi-alan",
+      "lat": 39.57154,
+      "lon": 26.78615,
+      "why": "Altınoluk yakınında, Edremit Körfezi'ne bakan yamaçtaki antik kent. Ege Üniversitesi'nin 2001'den beri kazdığı kesimde duvar resimli ve mozaikli bir Roma villası ortaya çıkarıldı; çevresinde hamam ve nekropol kalıntıları var. Gitmeden bakılmalı.",
+      "sources": [
+        "TRT Haber",
+        "Milliyet",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "10-adramytteion",
+      "name": "Adramytteion Antik Kenti",
+      "district": "Burhaniye",
+      "kind": "tarihi-alan",
+      "lat": 39.49861,
+      "lon": 26.93605,
+      "why": "Burhaniye'nin Ören kıyısındaki antik kent Adramytteion. Süren kazılarda Roma dönemine ait, hayvan betimli mozaikleri olan bir konut ortaya çıkarıldı. Gitmeden bakılmalı.",
+      "sources": [
+        "Milliyet",
+        "Hürriyet Daily News",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "10-kuscenneti-milli-parki",
+      "name": "Kuşcenneti Millî Parkı",
+      "district": "Bandırma",
+      "kind": "doga",
+      "lat": 40.25,
+      "lon": 28.035,
+      "why": "Bandırma'nın güneyinde, Kuş (Manyas) Gölü kıyısında 1959'da kurulan millî park. Su kuşlarının üreme ve barınma alanı olan kıyı, kuş gözlem kulesinden izlenir; park 1976'dan beri Avrupa Diploması taşır, göl 1994'te Ramsar alanı oldu.",
+      "sources": [
+        "Wikipedia (en)",
+        "Tarım ve Orman Bakanlığı",
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "10-daskyleion",
+      "name": "Daskyleion Antik Kenti",
+      "district": "Bandırma",
+      "kind": "tarihi-alan",
+      "lat": 40.13254,
+      "lon": 28.05063,
+      "why": "Ergili yakınında, Kuş Gölü'nün güneydoğu kıyısındaki Hisartepe'de; Pers döneminde bir satraplık merkeziydi. 1954'te başlayan kazılarda Frig, Lidya ve Pers dönemlerinden surlar ve yapılar ortaya çıkarıldı. Alanın yalnızca bir bölümü gezilir. Gitmeden bakılmalı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Anadolu Ajansı",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "10-kyzikos",
+      "name": "Kyzikos Antik Kenti",
+      "district": "Erdek",
+      "kind": "tarihi-alan",
+      "lat": 40.38778,
+      "lon": 27.87056,
+      "why": "Kapıdağ Yarımadası'nın anakaraya bağlandığı yerde, Miletoslu kolonicilerin kurduğu antik kent. MS 2. yüzyıldan Korint düzenindeki dev Hadrian Tapınağı'nın kazısı sürüyor; kentin amfitiyatro kalıntısı da görülür. Gitmeden bakılmalı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Daily Sabah",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "10-saraylar-acik-hava-muzesi",
+      "name": "Saraylar Açık Hava Müzesi",
+      "district": "Marmara",
+      "kind": "muze",
+      "lat": 40.65313,
+      "lon": 27.65351,
+      "why": "Marmara Adası'nın kuzeydoğu kıyısında, Saraylar'daki küçük limanın ardında; antik Prokonnesos ocaklarından çıkmış, çoğu yarım bırakılmış büyük mermer işler mermerin işlenme aşamalarını gösterir. Ocaklar Roma döneminde yoğun işletildi. Gitmeden bakılmalı.",
+      "sources": [
+        "Kültür Envanteri",
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "Wikipedia (en)",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "10-tahtakuslar-etnografya-muzesi",
+      "name": "Tahtakuşlar Etnografya Galerisi",
+      "district": "Edremit",
+      "kind": "muze",
+      "lat": 39.59092,
+      "lon": 26.85873,
+      "why": "Kaz Dağı eteğindeki Tahtakuşlar köyünde emekli öğretmen Alibey Kudar'ın 1991'de açtığı özel müze. Köyün Tahtacı Türkmen kültürünü giysi, çadır, mutfak ve av eşyalarıyla anlatır; kitaplığı da vardır. Gitmeden bakılmalı.",
+      "sources": [
+        "Wikipedia (en)",
+        "Hürriyet Daily News",
+        "Milliyet",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "10-bandirma-arkeoloji-muzesi",
+      "name": "Bandırma Arkeoloji Müzesi",
+      "district": "Bandırma",
+      "kind": "muze",
+      "lat": 40.34716,
+      "lon": 27.95336,
+      "why": "Müzede eserlerin çoğu Daskyleion ve Kyzikos kazılarından gelir; mühür baskıları, mezar stelleri ve sikkeler sergilenir. Gitmeden bakılmalı.",
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-21"
+    }
+  ],
+  "foods": [
+    {
+      "id": "10-hosmerim-tatlisi",
+      "name": "Balıkesir Höşmerim Tatlısı",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Tuzsuz taze peynirin irmik ya da az un ve şekerle, sürekli karıştırılarak pişirildiği yumuşak, hafif taneli tatlı; sade ya da dondurmayla yenir, paketlenip de satılır. 2015'te tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "yemek.com",
+        "Politikam",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "10-susurluk-ayrani",
+      "name": "Susurluk Ayranı",
+      "category": "icecek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kaymağı alınmamış tam yağlı inek sütü yoğurdunun ölçülü su ve az tuzla çırpıldığı bol köpüklü ayran. Köpük, ayranı sürekli döndüren soğutmalı makinelerle ya da yüksekten dökülerek korunur. 2017'de tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Posta"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "10-susurluk-tostu",
+      "name": "Susurluk Tostu",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Susurluk'ta yapılan ekşi mayalı tava ekmeğine az tuzlu kelle peyniri, isteğe göre dana sucuğu ve salça konarak basılan tost; dışı margarinle yağlanır, yanında Susurluk ayranı içilir. 2017'de tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "yemek.com",
+        "YouTube: Oğuz Yenihayat"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "10-ayvalik-tostu",
+      "name": "Ayvalık Tostu",
+      "category": "ekmek",
+      "registered": false,
+      "registrationType": null,
+      "description": "İri ve kalın özel ekmeğin sucuk, salam, kaşar ve turşuyla doldurulup soslarla basıldığı doyurucu tost; isteğe göre sosis de eklenir. Ayvalık merkezinde büfelerin toplandığı Tostçular Çarşısı'yla anılır.",
+      "sources": [
+        "yemek.com",
+        "CNN Türk",
+        "YouTube: Milliyiyici",
+        "YouTube: Oğuz Yenihayat"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "10-ayvalik-zeytinyagi",
+      "name": "Ayvalık Zeytinyağı",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Ayvalık ilçesinin Ege'ye bakan yamaçlarındaki zeytinliklerden, yöreye adını veren Ayvalık çeşidi zeytinden elde edilen yeşil, meyvemsi ve düşük asitli zeytinyağı. Hasat ekimde başlar.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "NTV"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "10-edremit-korfezi-yesil-cizik-zeytini",
+      "name": "Edremit Körfezi Yeşil Çizik Zeytini",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Edremit çeşidi yeşil zeytinin çizilip salamuraya konduğu, kimyasal işlem görmeden doğal yolla mayalanan sofralık zeytin; acılığı en az altı ayda yavaşça gider, hafif bir acılık kalır. 2015'te tescillendi; Avrupa Birliği'nde de korunan adlar arasındadır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Avrupa Birliği Türkiye Delegasyonu"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "10-manyas-kelle-peyniri",
+      "name": "Manyas Kelle Peyniri",
+      "category": "peynir",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Manyas çevresinin inek ve koyun sütünden yapılan peynir; adını torbada süzülen telemenin kelleye benzeyen biçiminden alır. Kalıpta preslenen peynir salamuraya konup aylarca olgunlaştırılır. 2020'de tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "CNN Türk"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "10-balikesir-kaymaklisi",
+      "name": "Balıkesir Kaymaklısı",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Yağsız manda sütü, un ve yumurtayla açılıp sacda pişirilen ince yufkaların arasına manda kaymağı konup üzerine soğuk şerbet dökülen tatlı; kare dilimlenir. 2022'de tescillendi. Gitmeden bakılmalı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "10-ayvalik-lor-tatlisi",
+      "name": "Ayvalık Lor Tatlısı",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Taze lorun az unla çırpılıp ceviz büyüklüğünde toplar hâlinde fırında pişirildikten sonra şerbetlendiği tatlı; kaymakla da yenir. Ayvalık Belediyesi'nin başvurusuyla 2022'de tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "yemek.com",
+        "YouTube: Oğuz Yenihayat"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "10-kapidag-mor-sogani",
+      "name": "Kapıdağ Mor Soğanı",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Erdek'e bağlı Kapıdağ Yarımadası'nın vadi tabanlarında yörenin kendi tohumundan yetiştirilen, koyu mor kabuklu, sulu ve tatlı soğan; balıkla yendiği için balık soğanı da denir. Hasat haziran sonunda başlar. 2018'de tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "İstiklal"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "10-tirit",
+      "name": "Tirit",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Kurutulmuş ekmeğin kuzu kemik suyunu çekmesiyle yapılan, üzerine kuzu eti, kızgın tereyağı ve yoğurt konan yemek; Balıkesir'de özellikle kışın esnaf lokantalarında bulunur.",
+      "sources": [
+        "yemek.com",
+        "Politikam",
+        "YouTube: İlker Ayrık",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-21"
+    }
+  ],
+  "venues": [
+    {
+      "id": "10-duzdag-tost",
+      "name": "Düzdağ Tost",
+      "district": "Susurluk",
+      "address": "Han Mahallesi, Garaj Caddesi, Susurluk",
+      "lat": 39.9157,
+      "lon": 28.15995,
+      "foods": [
+        "10-susurluk-tostu",
+        "10-susurluk-ayrani"
+      ],
+      "why": "Susurluk tostuyla anılan tostçu; ekmeğe salça sürülüp kelle peyniri ve isteğe göre sucukla basılan tost, domates salatası ve acı biberle gelir.",
+      "sources": [
+        "yemek.com",
+        "Politikam",
+        "YouTube: Oğuz Yenihayat",
+        "YouTube: Milliyiyici",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "10-ferah-lokantasi",
+      "name": "Ferah Lokantası",
+      "district": "Karesi",
+      "address": "Paşaalanı Mahallesi, Karesi",
+      "lat": null,
+      "lon": null,
+      "foods": [
+        "10-tirit",
+        "10-hosmerim-tatlisi"
+      ],
+      "why": "Tencere yemekleri ve çorbalarıyla bilinen esnaf lokantası; tirit için gidilir, tatlı olarak höşmerim verilir. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com",
+        "Politikam",
+        "YouTube: Ayaküstü Lezzetler",
+        "YouTube: İlker Ayrık"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "10-mehmet-usta-hosmerimleri",
+      "name": "Mehmet Usta Höşmerimleri",
+      "district": "Karesi",
+      "address": "Hisariçi Mahallesi, Dr. Ahmet Toprak Caddesi, Karesi",
+      "lat": null,
+      "lon": null,
+      "foods": [
+        "10-hosmerim-tatlisi"
+      ],
+      "why": "Höşmerimi her gün yapan, paket olarak da satan tatlıcı. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com",
+        "Politikam"
+      ],
+      "verifiedOn": "2026-12-21"
+    }
+  ]
+}

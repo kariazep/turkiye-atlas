@@ -1,0 +1,15 @@
+## Ne değişti
+
+
+## İçerik değişikliğiyse
+- Kaynaklar (en az iki, ad olarak):
+- Koordinat kaynağı (OpenStreetMap, Wikidata ya da Vikipedi):
+
+## Denetim
+- [ ] `npm run lint`
+- [ ] `npm test`
+- [ ] `npm run validate:atlas`
+- [ ] `npm run build`
+- [ ] `npm run check:offline`
+- [ ] Metinler kendi cümlelerimle yazıldı; gizli değer ya da kişisel veri yok.
+- [ ] Katkımın bu deponun lisanslarıyla yayımlanmasını kabul ediyorum (kod: PolyForm Noncommercial 1.0.0; kayıt metinleri ve belgeler: CC BY-NC-SA 4.0).

@@ -1,0 +1,492 @@
+{
+  "schemaVersion": 1,
+  "province": 57,
+  "updatedOn": "2026-12-14",
+  "places": [
+    {
+      "id": "57-sinop-kalesi",
+      "name": "Sinop Kalesi",
+      "district": "Merkez",
+      "kind": "kale",
+      "lat": 42.02458,
+      "lon": 35.15075,
+      "why": "Yarımadanın boynunu çeviren surlar antik çağdan bu yana onarılarak kullanıldı; iç kalenin bir bölümünü 1214'te Selçuklular yaptırdı. Denize bakan burçlarıyla kale 2013'te UNESCO Dünya Mirası Geçici Listesi'ne alındı.",
+      "sources": [
+        "Sinop İl Kültür ve Turizm Müdürlüğü",
+        "Küre Ansiklopedi",
+        "Wikipedia (en)",
+        "Hürriyet Daily News",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "57-tarihi-sinop-cezaevi",
+      "name": "Tarihî Sinop Cezaevi",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 42.02463,
+      "lon": 35.143,
+      "why": "İç kalenin tersane olarak kullanılan bölümü 1887'de cezaevine çevrildi; Sabahattin Ali'nin de yattığı, Anadolu'nun Alkatrazı diye anılan yapı 1997'de boşaltıldı. Uzun bir onarımın ardından Haziran 2025'te müze olarak yeniden açıldı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "NTV",
+        "Hürriyet Daily News",
+        "Sinop İl Kültür ve Turizm Müdürlüğü",
+        "OpenStreetMap",
+        "YouTube: Oğuz Yenihayat"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "57-sinop-arkeoloji-muzesi",
+      "name": "Sinop Arkeoloji Müzesi",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 42.02752,
+      "lon": 35.15109,
+      "why": "1921'de bir okulda toplanmaya başlanan eserler 1970'te yapılan binada sergilenir: yedi Müz mozaiği, Bizans ikonaları, Sinop'ta basılmış sikkeler. Bahçede Serapis Tapınağı kalıntısı ve 1395 tarihli Sultan Hatun Türbesi vardır.",
+      "sources": [
+        "Wikipedia (en)",
+        "Sinop İl Kültür ve Turizm Müdürlüğü",
+        "Hürriyet Daily News",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "57-balatlar-kilisesi",
+      "name": "Balatlar Kilisesi",
+      "district": "Merkez",
+      "kind": "kilise",
+      "lat": 42.02608,
+      "lon": 35.15749,
+      "why": "2. yüzyılda Roma hamamı olarak yapılıp 4. ya da 5. yüzyılda kiliseye çevrilen yapıda 2009'dan beri kazı sürüyor. Duvar resimleri, mozaikler ve hamamın bölümleri gün ışığına çıktı; il müdürlüğünün şehir rotalarında yer alıyor.",
+      "sources": [
+        "Wikipedia (en)",
+        "Sinop İl Kültür ve Turizm Müdürlüğü",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "57-alaeddin-camii",
+      "name": "Alaeddin Camii",
+      "district": "Merkez",
+      "kind": "cami",
+      "lat": 42.0265,
+      "lon": 35.14828,
+      "why": "Selçuklu fethinin ardından yapılan, 1267'de vezir Pervane Muineddin Süleyman'ın yeniden inşa ettirdiği cami. Yüksek duvarlı geniş avlusunda şadırvan ve Candaroğulları'na ait bir türbe bulunur.",
+      "sources": [
+        "Wikipedia (en)",
+        "Sinop İl Kültür ve Turizm Müdürlüğü",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "57-pervane-medresesi",
+      "name": "Pervane Medresesi",
+      "district": "Merkez",
+      "kind": "tarihi-alan",
+      "lat": 42.02704,
+      "lon": 35.14817,
+      "why": "Alaeddin Camii'nin yanında 1262'de vezir Pervane Muineddin Süleyman adına yapılan Selçuklu medresesi uzun süre müze olarak kullanıldı. Bugün odalarında el sanatları ve yöresel ürün satan dükkânlar var.",
+      "sources": [
+        "Habertürk",
+        "Sinop İl Kültür ve Turizm Müdürlüğü",
+        "Wikipedia (en)",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "57-sinop-keten-muzesi",
+      "name": "Sinop Keten Müzesi",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 42.02511,
+      "lon": 35.14648,
+      "why": "19. yüzyıldan kalma Kuşüzümü Konağı'nda 2024'te açılan müze, Ayancık yöresiyle özdeşleşen keten üretimi ve dokumacılığını anlatır; türünün Türkiye'deki ilk örneği olarak tanıtılıyor.",
+      "sources": [
+        "Hürriyet Daily News",
+        "Dünya",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "57-hamsilos-tabiat-parki",
+      "name": "Hamsilos Tabiat Parkı",
+      "district": "Merkez",
+      "kind": "doga",
+      "lat": 42.05582,
+      "lon": 35.04406,
+      "why": "Şehrin yaklaşık 14 km batısında, denizin ormanlık bir vadiye sokulmasıyla oluşmuş ria tipi koy; yörede Hamsaroz da denir. Yürüyüş, piknik ve tekne gezileri için gelinir, Akliman koyu da aynı park alanındadır.",
+      "sources": [
+        "Sinop İl Kültür ve Turizm Müdürlüğü",
+        "Hürriyet Daily News",
+        "TRT Haber",
+        "Dünya",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "57-inceburun",
+      "name": "İnceburun ve Feneri",
+      "district": "Merkez",
+      "kind": "doga",
+      "lat": 42.09679,
+      "lon": 34.9454,
+      "why": "Anadolu'nun en kuzey noktası sayılan burun; yalıyardaki deniz feneri 1863'ten beri çalışır ve uzun süre aynı ailenin bakımında kaldı. Şehre 20-25 km uzaklıktaki burunda gün batımı için seyir terasları var.",
+      "sources": [
+        "Wikipedia (en)",
+        "TRT Haber",
+        "Sinop İl Kültür ve Turizm Müdürlüğü",
+        "Hürriyet Daily News",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "57-sarikum-golu",
+      "name": "Sarıkum Gölü",
+      "district": "Merkez",
+      "kind": "gol",
+      "lat": 42.01524,
+      "lon": 34.92032,
+      "why": "Şehrin yaklaşık 17 km batısında deniz, kumul, göl ve ormanın bir arada bulunduğu koruma alanı. Kayın, gürgen ve meşeyle çevrili göl su kuşlarının uğrak yeridir; önündeki uzun kumsalda yüzülür.",
+      "sources": [
+        "Kültür ve Turizm Bakanlığı",
+        "Sinop İl Kültür ve Turizm Müdürlüğü",
+        "Habertürk",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "57-erfelek-tatlica-selaleleri",
+      "name": "Erfelek Tatlıca Şelaleleri",
+      "district": "Erfelek",
+      "kind": "doga",
+      "lat": 41.84021,
+      "lon": 34.78217,
+      "why": "Tatlıca köyündeki dar vadide art arda dizilen 28 şelale 2011'de tabiat parkı oldu. Kayın ormanı içinde ahşap merdiven ve patikalarla şelaleden şelaleye yürünür. Gitmeden yolun açık olup olmadığına bakılmalı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Sinop İl Kültür ve Turizm Müdürlüğü",
+        "Habertürk",
+        "Milliyet",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "57-boyabat-kalesi",
+      "name": "Boyabat Kalesi",
+      "district": "Boyabat",
+      "kind": "kale",
+      "lat": 41.46613,
+      "lon": 34.7616,
+      "why": "Gökırmak vadisine bakan kayalık tepedeki kalenin yazıtı yok; buluntular Roma, Bizans ve Osmanlı dönemlerini gösteriyor. Onarımdan sonra ziyarete açıldı, kayaya oyulmuş geçit ve tünelleriyle bilinir.",
+      "sources": [
+        "Habertürk",
+        "Sinop İl Kültür ve Turizm Müdürlüğü",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "57-bazalt-kayaliklari",
+      "name": "Bazalt Kayalıkları Tabiat Anıtı",
+      "district": "Boyabat",
+      "kind": "doga",
+      "lat": 41.47389,
+      "lon": 34.64083,
+      "why": "Boyabat'ın batısında, birkaç milyon yıl önce lavın soğumasıyla oluşmuş, 40 metreye varan çok köşeli bazalt sütunlar üç vadi boyunca dizilir. 2011'de tabiat anıtı ilan edilen alanda yürüyüş yolu ve seyir terasları var.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "NTV",
+        "Sinop İl Kültür ve Turizm Müdürlüğü",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "57-inalti-magarasi",
+      "name": "İnaltı Mağarası",
+      "district": "Ayancık",
+      "kind": "magara",
+      "lat": 41.73182,
+      "lon": 34.56909,
+      "why": "Ayancık'ın İnaltı köyünde, yaklaşık 1.070 m yükseltideki mağara 2020'de tabiat parkı ilan edildi. Tavanı ve genişliği 20 metreyi aşan galerilerinin yaklaşık 358 m'lik bölümü geziye açık; yoldan sonra merdivenle çıkılır. Gitmeden açık olup olmadığına bakılmalı.",
+      "sources": [
+        "Habertürk",
+        "Sinop İl Kültür ve Turizm Müdürlüğü",
+        "İstiklal",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "57-akgol-tabiat-parki",
+      "name": "Akgöl Tabiat Parkı",
+      "district": "Ayancık",
+      "kind": "gol",
+      "lat": 41.70027,
+      "lon": 34.59619,
+      "why": "Ayancık'ın yaklaşık 42 km güneyinde, 1.200 m yükseltide köknar ormanıyla çevrili küçük göl; 2018'de tabiat parkı oldu. Piknik ve doğa yürüyüşü yapılır, kışın karlı manzarasıyla da ilgi görür. Kalıcı tesis henüz yok.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "CNN Türk",
+        "Sinop İl Kültür ve Turizm Müdürlüğü",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "57-durak-han",
+      "name": "Durak Han (Durağan Kervansarayı)",
+      "district": "Durağan",
+      "kind": "tarihi-alan",
+      "lat": 41.41447,
+      "lon": 35.05617,
+      "why": "Vezir Pervane Muineddin Süleyman'ın 1266'da Sinop'u iç Anadolu'ya bağlayan yol üzerinde yaptırdığı Selçuklu kervansarayı; açık avlu ve üç nefli kapalı bölümden oluşur. 2026'da kütüphaneye dönüştürme çalışması başladı; gitmeden açık olup olmadığına bakılmalı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Sinop İl Kültür ve Turizm Müdürlüğü",
+        "NTV",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "foods": [
+    {
+      "id": "57-sinop-mantisi",
+      "name": "Sinop Mantısı",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "1-2 mm açılan hamurun iri kareler hâlinde kesilip kıyma ve soğanlı iç konarak kulak biçiminde kapatıldığı mantı. Tabağın yarısına sarımsaklı yoğurt, yarısına dövülmüş ceviz konur, üstüne tereyağı gezdirilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "yemek.com",
+        "Sinop İl Kültür ve Turizm Müdürlüğü",
+        "Hürriyet Daily News",
+        "YouTube: Oğuz Yenihayat"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "57-sinop-nokulu",
+      "name": "Sinop Nokulu",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Mayalı hamur ince açılıp kıymalı ya da cevizli-üzümlü iç yayıldıktan sonra oklavaya sarılır, tepsiye daire biçiminde dizilir ve yumurta sürülüp fırınlanır. Kahvaltıda ve çay saatinde yenen bir börektir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Sinop İl Kültür ve Turizm Müdürlüğü",
+        "Hürriyet Daily News",
+        "yemek.com",
+        "YouTube: Oğuz Yenihayat"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "57-sinop-lakerdasi",
+      "name": "Sinop Lakerdası",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Sinop açıklarında avlanan torik ya da palamut filetolarının tuza yatırılıp birkaç hafta soğukta olgunlaştırılmasıyla yapılan, pişirilmeden zeytinyağı ve limonla yenen balık mezesi. Adına her yıl festival düzenlenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Dünya",
+        "Hürriyet Daily News",
+        "YouTube: Oğuz Yenihayat"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "57-boyabat-sirik-kebabi",
+      "name": "Boyabat Sırık Kebabı",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Karayaka kuzusu bütün olarak uzun bir sırığa geçirilir, çam odunu ateşinin önünde yavaşça çevrilerek orta boy bir kuzu için yaklaşık dört saat pişirilir. Sossuz ve baharatsız, domates ve soğanla yenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Sinop İl Kültür ve Turizm Müdürlüğü"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "57-boyabat-gazidere-domatesi",
+      "name": "Boyabat Gazidere Domatesi",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Boyabat'ın Gazidere ve Gazideretabaklı köylerinde 150 yılı aşkın süredir aynı tohumla yetiştirilen iri, basık, pembe-kırmızı etli, ince kabuklu yerel domates; temmuz başından ekim sonuna kadar toplanır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Gazete Vatan",
+        "Sinop İl Kültür ve Turizm Müdürlüğü"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "57-sinop-kestane-bali",
+      "name": "Sinop Kestane Balı",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Ayancık, Erfelek ve Türkeli'nin aşısız kestane ormanlarında temmuz ortasıyla ağustos ortası arasında üretilen, kırmızımsı kahve renkli, keskin ve acımsı tadı damakta kalan bal.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Habertürk",
+        "Sinop İl Kültür ve Turizm Müdürlüğü"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "57-boyabat-ezmesi",
+      "name": "Boyabat Ezmesi",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "İnce çekilmiş fındık, şeker ve bir miktar unla yoğrulan hamur top yapılıp alt ve üstüne ceviz bastırılarak hazırlanan şekerleme; çikolatayla kaplanmış çeşidi de var. Tescili 2026'da alındı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "İstiklal",
+        "Habertürk",
+        "Sinop İl Kültür ve Turizm Müdürlüğü"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "57-sinop-icli-tava",
+      "name": "Sinop İçli Tava",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Temizlenen hamsiler tepsiye dizilir, arasına soğan, maydanoz, kuru üzüm ve fıstık konup fırında pişirilir; bazı tariflerde iç harca pirinç de katılır.",
+      "sources": [
+        "Sinop İl Kültür ve Turizm Müdürlüğü",
+        "Pegasus şehir rehberi",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "57-sinop-islamasi",
+      "name": "Sinop Islaması",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Yufka ya da hamurun haşlanmış tavuk, ceviz ve eritilmiş tereyağıyla kat kat hazırlandığı yöresel yemek.",
+      "sources": [
+        "Sinop İl Kültür ve Turizm Müdürlüğü",
+        "Pegasus şehir rehberi",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "venues": [
+    {
+      "id": "57-teyzenin-yeri-manti-salonu",
+      "name": "Teyze'nin Yeri Mantı Salonu",
+      "district": "Merkez",
+      "address": "Yeni Mahalle, Gazi Caddesi No:49/A",
+      "lat": 42.02207,
+      "lon": 35.15617,
+      "foods": [
+        "57-sinop-mantisi"
+      ],
+      "why": "Sinop mantısını cevizli, yoğurtlu ya da karışık porsiyonlarla sunan mantı salonu; 2025 ve 2026 tarihli yemek rehberlerinde ve gezi videolarında şehrin mantı adresleri arasında anılıyor.",
+      "sources": [
+        "yemek.com",
+        "YouTube: Oğuz Yenihayat",
+        "enuygun",
+        "Pegasus şehir rehberi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "57-sinop-ornek-manti",
+      "name": "Sinop Örnek Mantı",
+      "district": "Merkez",
+      "address": "Meydankapı Mahallesi, Bülent Ecevit Caddesi No:3 (iskele yakını)",
+      "lat": null,
+      "lon": null,
+      "foods": [
+        "57-sinop-mantisi",
+        "57-sinop-nokulu"
+      ],
+      "why": "İskele yakınındaki köklü mantıcı; Sinop mantısının yanında nokul, börek ve kahvaltılık da sunuyor. 2025 sonu ve 2026 tarihli kaynaklarda mantı için öneriliyor.",
+      "sources": [
+        "yemek.com",
+        "YouTube: Oğuz Yenihayat",
+        "enuygun",
+        "Pegasus şehir rehberi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "57-esranin-mutfagi",
+      "name": "Esra'nın Mutfağı",
+      "district": "Merkez",
+      "address": "Kefevi Mahallesi, Okullar Caddesi, Valilik İş Geliştirme Merkezi, Kat 2 No:21",
+      "lat": null,
+      "lon": null,
+      "foods": [
+        "57-sinop-mantisi",
+        "57-sinop-nokulu"
+      ],
+      "why": "Ev yemekleri lokantası; Sinop mantısı, nokul, mısır çorbası ve güne göre değişen yöresel yemekler sunuyor. Bazı yemekler yalnızca belli günlerde çıkıyor.",
+      "sources": [
+        "yemek.com",
+        "YouTube: Oğuz Yenihayat",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "57-demirkollar-unlu-mamuller",
+      "name": "Demirkollar Unlu Mamüller (Tarihi Demirkollar Fırını)",
+      "district": "Merkez",
+      "address": "Sakarya Caddesi No:47",
+      "lat": null,
+      "lon": null,
+      "foods": [
+        "57-sinop-nokulu"
+      ],
+      "why": "Kıymalı ve cevizli-üzümlü nokuluyla bilinen eski fırın; 2025 sonu ve 2026 tarihli kaynaklarda Sinop kahvaltısı ve nokul için önerilen adresler arasında.",
+      "sources": [
+        "yemek.com",
+        "YouTube: Oğuz Yenihayat"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ]
+}

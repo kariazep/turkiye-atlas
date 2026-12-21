@@ -1,0 +1,408 @@
+{
+  "schemaVersion": 1,
+  "province": 37,
+  "updatedOn": "2026-12-14",
+  "places": [
+    {
+      "id": "37-kastamonu-kalesi",
+      "name": "Kastamonu Kalesi",
+      "district": "Merkez",
+      "kind": "kale",
+      "lat": 41.3748,
+      "lon": 33.76965,
+      "why": "Şehrin batısında yaklaşık 860 metrede, kayalık bir tepe üstündeki kale Bizans döneminde Komnenoslar zamanında yapıldı; şehrin adının bu aileden geldiği kabul edilir. İç kalede 15 burç ve tabya var. 1943 depreminde zarar gördü, 2005 onarımından sonra ziyarete açıldı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Wikipedia (en)",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "37-nasrullah-camii",
+      "name": "Nasrullah Camii",
+      "district": "Merkez",
+      "kind": "cami",
+      "lat": 41.37728,
+      "lon": 33.77523,
+      "why": "Kadı Nasrullah'ın 1506'da yaptırdığı cami, 1746'daki eklerle dokuz kubbeli bir harime ulaştı. Avludaki iki kubbeli şadırvan 1753 tarihlidir; kadının yaptırdığı kemerli köprü de birkaç adım ötededir. Şehir merkezinin en çok gezilen yapısıdır.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Wikipedia (en)",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "37-yakup-aga-kulliyesi",
+      "name": "Yakup Ağa Külliyesi",
+      "district": "Merkez",
+      "kind": "tarihi-alan",
+      "lat": 41.37684,
+      "lon": 33.77209,
+      "why": "Kanuni'nin yakınlarından Babüssaade ağası Yakup Ağa'nın 1547'de onarıp vakfettiği caminin çevresinde medrese, sıbyan mektebi ve imaretten oluşan külliye. Avlusundaki dükkânlardan birinde 2026'da hâlâ çekme helva yapıldığı haberlere yansıdı.",
+      "sources": [
+        "Vakıflar Dergisi",
+        "Gazete Vatan",
+        "Wikidata",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "37-saat-kulesi",
+      "name": "Kastamonu Saat Kulesi",
+      "district": "Merkez",
+      "kind": "diger",
+      "lat": 41.37461,
+      "lon": 33.77877,
+      "why": "Vali Abdurrahman Paşa'nın 1885'te yaptırdığı yaklaşık 13 metrelik kule, hükümet konağının arkasındaki Sarayüstü Tepesi'ndedir; Cumhuriyet Meydanı'ndan merdivenle çıkılır. Saati Fransa'dan getirildi, kule 2002'de onarıldı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Daily Sabah",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "37-liva-pasa-konagi",
+      "name": "Liva Paşa Konağı Etnografya Müzesi",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 41.37507,
+      "lon": 33.7755,
+      "why": "Mirliva Sadık Paşa'nın 1879-1881 yıllarında yaptırdığı konak 1997'den beri müzedir: ara katta yöre zanaatları, üst katta 19. yüzyıl Kastamonu evinin düzeni gösterilir. Dört yıl süren yenilemenin ardından Mayıs 2026'da yeniden açıldı.",
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "Yeni Birlik Gazetesi",
+        "goturkiye.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "37-mahmut-bey-camii",
+      "name": "Mahmut Bey Camii (Kasaba)",
+      "district": "Merkez",
+      "kind": "cami",
+      "lat": 41.48044,
+      "lon": 33.68828,
+      "why": "Şehre yaklaşık 18 km uzaklıktaki Kasaba köyünde, Candaroğlu Mahmut Bey'in 1366'da yaptırdığı cami. Çivi kullanılmadan kurulan ahşap direkleri ve kalem işi bezemeli tavanıyla 2023'te Anadolu'nun ahşap direkli camileriyle birlikte UNESCO Dünya Mirası Listesi'ne girdi.",
+      "sources": [
+        "Wikipedia (en)",
+        "Küre Ansiklopedi",
+        "Turkish Archaeological News",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "37-valla-kanyonu",
+      "name": "Valla Kanyonu ve Seyir Terası",
+      "district": "Pınarbaşı",
+      "kind": "doga",
+      "lat": 41.72045,
+      "lon": 33.0732,
+      "why": "Küre Dağları Milli Parkı'ndaki yaklaşık 12 km'lik kanyonun yamaçları 800 ile 1.200 metre arasında yükselir. İçinden geçiş zordur, geri dönüşü olmayan uzun bir parkurdur; Muratbaşı köyü yakınındaki sarmal seyir terası kanyonu yukarıdan görmenin kolay yoludur.",
+      "sources": [
+        "NTV",
+        "Doğa Koruma ve Milli Parklar 10. Bölge Müdürlüğü",
+        "Wikidata",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "37-ilgarini-magarasi",
+      "name": "Ilgarini Mağarası",
+      "district": "Pınarbaşı",
+      "kind": "magara",
+      "lat": 41.75028,
+      "lon": 33.00272,
+      "why": "Küre Dağları Milli Parkı içinde, yaklaşık 858 metre uzunluk ve 250 metre derinlikteki mağarada oluşumu süren sarkıt ve dikitlerin yanında geç Roma ve Bizans dönemine ait şapel ve mezar kalıntıları var. Köyden ormanda 1,5-2 saat yürünür; rehber önerilir.",
+      "sources": [
+        "NTV",
+        "Kültür ve Turizm Bakanlığı",
+        "Doğa Koruma ve Milli Parklar 10. Bölge Müdürlüğü",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "37-kure-daglari-milli-parki",
+      "name": "Küre Dağları Milli Parkı",
+      "district": "Pınarbaşı",
+      "kind": "doga",
+      "lat": 41.66775,
+      "lon": 33.14144,
+      "why": "Kastamonu ile Bartın arasında uzanan yaklaşık 37.750 hektarlık park; Valla ve Horma kanyonları, Ilıca Şelalesi ve Ilgarini Mağarası bu alandadır. Yaklaşık 930 bitki türünün 157'si endemiktir. Kastamonu'daki bölümü Pınarbaşı ve Azdavay çevresinde yoğunlaşır.",
+      "sources": [
+        "Doğa Koruma ve Milli Parklar 10. Bölge Müdürlüğü",
+        "goturkiye.com",
+        "Wikidata",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "37-catak-kanyonu-cam-teras",
+      "name": "Çatak Kanyonu Cam Seyir Terası",
+      "district": "Azdavay",
+      "kind": "doga",
+      "lat": 41.65594,
+      "lon": 33.23554,
+      "why": "Azdavay'a yaklaşık 7 km uzaklıkta, Karakuşlu köyü yakınında kanyonun üzerine uzanan cam zeminli teras, kanyon tabanından yaklaşık 450 metre yüksektedir. Belediyenin işlettiği terasa yılda 60 bine yakın kişi geliyor; sonbahar renkleriyle öne çıkar.",
+      "sources": [
+        "Anadolu Ajansı (haberler.com)",
+        "Show Caves of the World",
+        "Küre Ansiklopedi",
+        "OpenStreetMap",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "37-gideros-koyu",
+      "name": "Gideros Koyu",
+      "district": "Cide",
+      "kind": "doga",
+      "lat": 41.85942,
+      "lon": 32.85803,
+      "why": "Cide'ye yaklaşık 11 km uzaklıktaki koyun denize açılan ağzı yaklaşık 130 metre, iç çapı 500 metreyi aşar; bu biçim onu korunaklı bir doğal liman yapar. Antik çağda Kytoros adıyla anılan koy doğal ve arkeolojik sittir; kıyısında pansiyon ve balık lokantaları var.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Hürriyet Daily News",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "37-inebolu-turk-ocagi-muzesi",
+      "name": "İnebolu Türk Ocağı İstiklal Yolu Müzesi",
+      "district": "İnebolu",
+      "kind": "muze",
+      "lat": 41.97907,
+      "lon": 33.76118,
+      "why": "Atatürk'ün 27 Ağustos 1925'te kıyafet ve şapka üzerine konuşma yaptığı dört katlı geç Osmanlı taş binası, bugün Kurtuluş Savaşı'nda İnebolu limanından Ankara'ya uzanan İstiklal Yolu'nu anlatan müzedir; onarımdan sonra 2022'de yeniden açıldı.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "İşçi Haber",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "37-pompeiopolis",
+      "name": "Pompeiopolis Antik Kenti",
+      "district": "Taşköprü",
+      "kind": "tarihi-alan",
+      "lat": 41.51821,
+      "lon": 34.21406,
+      "why": "Roma döneminde Paflagonya'nın başkenti olan kentte Taşköprü'deki Zımbıllı Tepe'de 2006'dan beri kazı sürüyor. 2026'da bazilikada 4. yüzyıla tarihlenen 100 metrekareyi aşkın bir mozaik ortaya çıktı. Ziyaretçi yolu 2027 için planlanıyor; gitmeden açık olup olmadığına bakılmalı.",
+      "sources": [
+        "Hürriyet Daily News",
+        "Euronews",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "37-ilgaz-dagi-milli-parki",
+      "name": "Ilgaz Dağı Milli Parkı ve Yurduntepe Kayak Merkezi",
+      "district": "Merkez",
+      "kind": "kayak",
+      "lat": 41.06332,
+      "lon": 33.68785,
+      "why": "1976'da kurulan milli park Kastamonu ile Çankırı sınırındadır; konaklama tesisleri Kastamonu tarafında kalır. İl Özel İdaresi'nin işlettiği Yurduntepe Kayak Merkezi 2020'den beri açık, ana pisti yaklaşık 5,6 km; telesiyej ve kızak alanı da var.",
+      "sources": [
+        "Wikipedia (en)",
+        "Bengütürk (Anadolu Ajansı)",
+        "Küre Ansiklopedi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "foods": [
+    {
+      "id": "37-kastamonu-pastirmasi",
+      "name": "Kastamonu Pastırması",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kemiksiz dana sırt eti kaya tuzuyla tuzlanıp suyu bastırılarak alınır, yaklaşık bir ay Ilgaz'dan esen serin havada kurutulur, sonra Taşköprü sarımsağı katılan çemenle kaplanır. Çoğunlukla eylül ile nisan arasında yapılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "TRT Haber",
+        "YouTube: Milliyiyici"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "37-taskopru-sarimsagi",
+      "name": "Taşköprü Sarımsağı",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Taşköprü'de yetişen, dış kabuğu beyaz, diş zarı pembe, içi krem-sarı sarımsak; bir başta 10 ile 17 diş bulunur. AB'de de korumalı menşe adıdır; ilçede yaklaşık 4.000 aile geçimini bu üründen sağlar.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Ekonomist",
+        "goturkiye.com",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "37-kastamonu-cekme-helvasi",
+      "name": "Kastamonu Çekme Helvası",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Unun yağla saatlerce kavrulmasıyla hazırlanan kavut ile kaynatılıp soğutularak beyazlatılan şekerin birlikte yoğrulup çekilmesiyle yapılan lifli helva; küp, silindir ya da dilim biçiminde kesilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "yemek.com",
+        "goturkiye.com",
+        "Gazete Vatan",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "37-taskopru-kuyu-kebabi",
+      "name": "Taşköprü Kuyu Kebabı",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kuzu, tuğla örülü yaklaşık 180 cm derinlikteki kuyuda, çam çırasıyla kızdırılan duvarların sıcağında ve alttaki su kabının buharında yaklaşık üç saat pişirilir. Yeniden ısıtılmaz; taze olarak, çoğunlukla öğle saatlerinde satılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "yemek.com",
+        "goturkiye.com",
+        "YouTube: Milliyiyici"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "37-daday-etli-ekmegi",
+      "name": "Daday Etli Ekmeği",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Ekşi mayalı, çok ince açılan hamurun içine soğan ve baharatla yoğrulmuş çiğ dana kıyması konup yarım ay biçiminde kapatılır; meşe odunlu taş fırında birkaç dakikada pişirilip üzerine tereyağı sürülür.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "yemek.com",
+        "goturkiye.com",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "37-devrekani-hindi-bandumasi",
+      "name": "Devrekani Hindi Banduması",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Yörede yetişen siyah hindinin haşlanıp didiklenen eti, sacda pişirilip kesilen yufka ve dövülmüş cevizle kat kat dizilir, hindi suyuyla ıslatılıp fırınlanır, üzerine eritilmiş tereyağı gezdirilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "yemek.com",
+        "Timeturk",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "37-kastamonu-tiridi",
+      "name": "Kastamonu Tiridi (Simit Tiridi)",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Elle parçalanan Kastamonu simidi incik kemiği suyuyla ıslatılır, üzerine sarımsaklı yoğurt ve kendi yağında kavrulmuş kıyma konur; isteğe göre tereyağı gezdirilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "yemek.com",
+        "goturkiye.com",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "37-kastamonu-simidi",
+      "name": "Kastamonu Simidi",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Ekmekten sert bir hamurdan halka yapılıp pekmezli suda haşlandıktan sonra fırınlanan susamsız simit; pekmez sayesinde birkaç gün bayatlamaz. Tiridin de ana malzemesidir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "CNN Türk",
+        "Timeturk",
+        "YouTube: Milliyiyici"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "37-tosya-pirinci",
+      "name": "Tosya Pirinci",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Tosya'da Devrez Çayı vadisindeki köylerde yetişen yerel Sarıkılçık çeltiğinden elde edilen orta taneli, kısa ve tombul pirinç; amiloz oranı düşüktür. Yaklaşık 900 hektarda ekilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Yeni Birlik Gazetesi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "37-pinarbasi-kara-corba",
+      "name": "Pınarbaşı Kara Çorba",
+      "category": "corba",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Tavuk, soğan, un ve tereyağıyla pişirilip doğadan toplanan kızamık (Berberis vulgaris) meyvesinden yapılan ekşiyle koyu renk ve tat verilen kış çorbası; yörede ağa çorbası diye de anılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "NTV"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "37-ihsangazi-eksili-pilavi",
+      "name": "İhsangazi Ekşili Pilavı",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Siyez bulguru tereyağında kavrulmuş soğan ve salçayla az suyla pişirilir; ısırgan, ebegümeci, dereotu, nane ve asma yaprağı gibi yeşillikler katılır, sunarken üzerine ekşi ayran eklenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Kastamonu Gazetesi",
+        "yemek.com",
+        "goturkiye.com",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "venues": []
+}

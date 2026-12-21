@@ -1,0 +1,805 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "fetchedOn": "2026-12-14",
+  "iso": "TR-12",
+  "tagQuery": "ok",
+  "nameQuery": "skipped",
+  "servers": {
+    "tag": "overpass-api.de",
+    "name": null
+  },
+  "count": 67,
+  "elements": [
+    {
+      "osm": "node/5930888087",
+      "name": "33 Şehit Anıtı",
+      "lat": 38.928977,
+      "lon": 40.3615071,
+      "tags": {
+        "name": "33 Şehit Anıtı",
+        "name:en": "33 Martyrs Memorial",
+        "alt_name": "33 Er Anıtı;33 Soldier Monument",
+        "historic": "monument",
+        "wikidata": "Q25473210",
+        "wikipedia": "tr:33 Şehit Anıtı"
+      }
+    },
+    {
+      "osm": "way/426530572",
+      "name": "Anadağı Cami",
+      "lat": 38.9023385,
+      "lon": 40.503074,
+      "tags": {
+        "name": "Anadağı Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Merkez/Bingöl"
+      }
+    },
+    {
+      "osm": "relation/10886357",
+      "name": "Aşağı Kaleköy Baraj Gölü",
+      "lat": 38.8597682,
+      "lon": 40.8561655,
+      "tags": {
+        "name": "Aşağı Kaleköy Baraj Gölü",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/783723049",
+      "name": "Aşağı Kaleköy Barajı",
+      "lat": 38.8312537,
+      "lon": 40.7107654,
+      "tags": {
+        "name": "Aşağı Kaleköy Barajı",
+        "name:en": "Lower Kaleköy Dam",
+        "waterway": "dam",
+        "wikidata": "Q28220562",
+        "wikipedia": "tr:Aşağı Kaleköy Barajı ve Hidroelektrik Santrali"
+      }
+    },
+    {
+      "osm": "way/174610295",
+      "name": "Bahri Gölü",
+      "lat": 39.3039973,
+      "lon": 41.1420527,
+      "tags": {
+        "name": "Bahri Gölü",
+        "natural": "water"
+      }
+    },
+    {
+      "osm": "way/1376652619",
+      "name": "Balaban Bey Camii",
+      "lat": 39.3164002,
+      "lon": 40.3492843,
+      "tags": {
+        "name": "Balaban Bey Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "wikidata": "Q127634797"
+      }
+    },
+    {
+      "osm": "way/756455717",
+      "name": "Baraj Gölü",
+      "lat": 39.2824521,
+      "lon": 40.371542,
+      "tags": {
+        "name": "Baraj Gölü",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "node/4256158848",
+      "name": "Başka Kafe",
+      "lat": 38.9039898,
+      "lon": 40.4879008,
+      "tags": {
+        "name": "Başka Kafe",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "relation/10840590",
+      "name": "Beyhan 1 Baraj Gölü",
+      "lat": 38.7375929,
+      "lon": 40.3170561,
+      "tags": {
+        "name": "Beyhan 1 Baraj Gölü",
+        "name:en": "Beyhan 1 Reservoir",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/350547375",
+      "name": "Bilali Habeş Camii",
+      "lat": 38.7517104,
+      "lon": 40.5537719,
+      "tags": {
+        "name": "Bilali Habeş Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/1353138505",
+      "name": "Bingöl Kiğı Şeytandağları Yaban Hayatı Geliştirme Sahası",
+      "lat": 39.3978373,
+      "lon": 40.4402031,
+      "tags": {
+        "name": "Bingöl Kiğı Şeytandağları Yaban Hayatı Geliştirme Sahası",
+        "leisure": "nature_reserve"
+      }
+    },
+    {
+      "osm": "node/7794411975",
+      "name": "Bingöl Polis Evi",
+      "lat": 38.885849,
+      "lon": 40.5016923,
+      "tags": {
+        "name": "Bingöl Polis Evi",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "osm": "way/1283865248",
+      "name": "Bingöl Üniversitesi Ilıcalar Uygulama Oteli ve Termal Tesisleri",
+      "lat": 38.9879579,
+      "lon": 40.6725747,
+      "tags": {
+        "name": "Bingöl Üniversitesi Ilıcalar Uygulama Oteli ve Termal Tesisleri",
+        "tourism": "hotel",
+        "building": "yes",
+        "addr:city": "Bingöl"
+      }
+    },
+    {
+      "osm": "node/8504658935",
+      "name": "Dsi misafirhane",
+      "lat": 38.8935581,
+      "lon": 40.5069114,
+      "tags": {
+        "name": "Dsi misafirhane",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "osm": "way/1353138674",
+      "name": "Erzurum Çat Yaban Hayatı Geliştirme Sahası",
+      "lat": 39.5260926,
+      "lon": 40.8682834,
+      "tags": {
+        "name": "Erzurum Çat Yaban Hayatı Geliştirme Sahası",
+        "leisure": "nature_reserve"
+      }
+    },
+    {
+      "osm": "relation/2335451",
+      "name": "Gayt Baraj Gölü",
+      "lat": 39.0331003,
+      "lon": 40.3269761,
+      "tags": {
+        "name": "Gayt Baraj Gölü",
+        "name:en": "Gayt Reservoir",
+        "alt_name": "Gayıt Baraj Gölü",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "relation/20782273",
+      "name": "Gayt Barajı",
+      "lat": 39.0237658,
+      "lon": 40.3399756,
+      "tags": {
+        "name": "Gayt Barajı",
+        "name:en": "Gayt Dam",
+        "alt_name": "Gayıt Barajı",
+        "waterway": "dam",
+        "building": "dam"
+      }
+    },
+    {
+      "osm": "way/953917311",
+      "name": "Genç Öğretmenevi ve Akşam Sanat Okulu",
+      "lat": 38.7483283,
+      "lon": 40.5521566,
+      "tags": {
+        "name": "Genç Öğretmenevi ve Akşam Sanat Okulu",
+        "name:en": "Genc Teachers Center and Evening Art School",
+        "tourism": "hotel",
+        "building": "yes",
+        "addr:street": "Bingöl Caddesi",
+        "addr:district": "Genç",
+        "addr:city": "Bingöl"
+      }
+    },
+    {
+      "osm": "way/317891819",
+      "name": "Gölet",
+      "lat": 39.1998378,
+      "lon": 40.4042738,
+      "tags": {
+        "name": "Gölet",
+        "natural": "water",
+        "water": "pond"
+      }
+    },
+    {
+      "osm": "way/323253513",
+      "name": "Gölet",
+      "lat": 39.2035201,
+      "lon": 41.1591302,
+      "tags": {
+        "name": "Gölet",
+        "natural": "water"
+      }
+    },
+    {
+      "osm": "node/10141306451",
+      "name": "Grand Hotel Berti",
+      "lat": 38.9018495,
+      "lon": 40.5262481,
+      "tags": {
+        "name": "Grand Hotel Berti",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "osm": "way/872841669",
+      "name": "Gülbahar Baraj Gölü",
+      "lat": 38.9232316,
+      "lon": 40.6995948,
+      "tags": {
+        "name": "Gülbahar Baraj Gölü",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/305370100",
+      "name": "Gülbahar Barajı",
+      "lat": 38.9181423,
+      "lon": 40.6838932,
+      "tags": {
+        "name": "Gülbahar Barajı",
+        "name:en": "Gülbahar Dam",
+        "waterway": "dam",
+        "wikidata": "Q5626820",
+        "wikipedia": "tr:Gülbahar Barajı"
+      }
+    },
+    {
+      "osm": "way/1141720434",
+      "name": "Güzeldere Camii",
+      "lat": 38.6780636,
+      "lon": 40.4139588,
+      "tags": {
+        "name": "Güzeldere Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/231900513",
+      "name": "Hacı Hasip Camii",
+      "lat": 38.8856266,
+      "lon": 40.492522,
+      "tags": {
+        "name": "Hacı Hasip Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Merkez/Bingöl"
+      }
+    },
+    {
+      "osm": "way/426543700",
+      "name": "Hacı Hıdır Camii",
+      "lat": 38.8871522,
+      "lon": 40.4944896,
+      "tags": {
+        "name": "Hacı Hıdır Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Merkez/Bingöl"
+      }
+    },
+    {
+      "osm": "way/231900539",
+      "name": "Hacılar Cami",
+      "lat": 38.8828225,
+      "lon": 40.4964081,
+      "tags": {
+        "name": "Hacılar Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Merkez/Bingöl"
+      }
+    },
+    {
+      "osm": "way/323253542",
+      "name": "Hz. Osman Camii",
+      "lat": 38.8940926,
+      "lon": 40.4919457,
+      "tags": {
+        "name": "Hz. Osman Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Bingöl"
+      }
+    },
+    {
+      "osm": "way/1421484469",
+      "name": "Hz. Ömer Camii",
+      "lat": 39.3732115,
+      "lon": 40.9865772,
+      "tags": {
+        "name": "Hz. Ömer Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:street": "Karlıova - Çat Yolu",
+        "addr:district": "Karlıova",
+        "addr:city": "Bingöl"
+      }
+    },
+    {
+      "osm": "way/1418003739",
+      "name": "Illıca Beldesi Camii",
+      "lat": 38.9854359,
+      "lon": 40.6751133,
+      "tags": {
+        "name": "Illıca Beldesi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Bingöl"
+      }
+    },
+    {
+      "osm": "way/961244081",
+      "name": "Kale Barajı",
+      "lat": 39.2867083,
+      "lon": 41.0315652,
+      "tags": {
+        "name": "Kale Barajı",
+        "waterway": "dam"
+      }
+    },
+    {
+      "osm": "way/961244082",
+      "name": "Kale Göleti",
+      "lat": 39.2955206,
+      "lon": 41.0399759,
+      "tags": {
+        "name": "Kale Göleti",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/174580816",
+      "name": "Karlıova Gölü",
+      "lat": 39.2668384,
+      "lon": 41.1077364,
+      "tags": {
+        "name": "Karlıova Gölü",
+        "natural": "water"
+      }
+    },
+    {
+      "osm": "node/2929651896",
+      "name": "Kazan Barajı",
+      "lat": 39.3846543,
+      "lon": 40.7672724,
+      "tags": {
+        "name": "Kazan Barajı",
+        "waterway": "dam"
+      }
+    },
+    {
+      "osm": "relation/10429420",
+      "name": "Kiğı Baraj Gölü",
+      "lat": 39.4047032,
+      "lon": 40.3127709,
+      "tags": {
+        "name": "Kiğı Baraj Gölü",
+        "natural": "water",
+        "water": "reservoir",
+        "wikidata": "Q2271832",
+        "wikipedia": "tr:Kiğı Barajı ve Hidroelektrik Santrali"
+      }
+    },
+    {
+      "osm": "way/174747455",
+      "name": "Kiğı Barajı",
+      "lat": 39.3690742,
+      "lon": 40.3503072,
+      "tags": {
+        "name": "Kiğı Barajı",
+        "name:en": "Kiğı Dam",
+        "waterway": "dam",
+        "wikidata": "Q2271832",
+        "wikipedia": "tr:Kiğı Barajı ve Hidroelektrik Santrali"
+      }
+    },
+    {
+      "osm": "way/427483292",
+      "name": "Konuk Evi",
+      "lat": 38.8972873,
+      "lon": 40.4940189,
+      "tags": {
+        "name": "Konuk Evi",
+        "tourism": "guest_house",
+        "building": "yes"
+      }
+    },
+    {
+      "osm": "way/293997771",
+      "name": "Kültür Camii",
+      "lat": 38.8853592,
+      "lon": 40.5155267,
+      "tags": {
+        "name": "Kültür Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Merkez/Bingöl"
+      }
+    },
+    {
+      "osm": "way/419633617",
+      "name": "Kültür Camii",
+      "lat": 38.7487641,
+      "lon": 40.5534666,
+      "tags": {
+        "name": "Kültür Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Genç/Bingöl"
+      }
+    },
+    {
+      "osm": "node/10141306375",
+      "name": "Künefeci Sıdkı Usta",
+      "lat": 38.8968932,
+      "lon": 40.5156995,
+      "tags": {
+        "name": "Künefeci Sıdkı Usta",
+        "amenity": "cafe"
+      }
+    },
+    {
+      "osm": "way/1283847983",
+      "name": "Merkezi Kafeterya",
+      "lat": 38.8979378,
+      "lon": 40.4887468,
+      "tags": {
+        "name": "Merkezi Kafeterya",
+        "amenity": "restaurant",
+        "building": "university"
+      }
+    },
+    {
+      "osm": "node/3798294135",
+      "name": "Meryemana Kilisesi",
+      "lat": 39.289548,
+      "lon": 40.3338276,
+      "tags": {
+        "name": "Meryemana Kilisesi",
+        "alt_name": "Meryemana Ermeni Kilisesi",
+        "amenity": "place_of_worship",
+        "religion": "christian"
+      }
+    },
+    {
+      "osm": "way/866181697",
+      "name": "Mevlana Camii",
+      "lat": 38.7599177,
+      "lon": 40.5585181,
+      "tags": {
+        "name": "Mevlana Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:district": "Genç",
+        "addr:city": "Bingöl"
+      }
+    },
+    {
+      "osm": "way/377179246",
+      "name": "Mirzan Cami",
+      "lat": 38.8873492,
+      "lon": 40.4876199,
+      "tags": {
+        "name": "Mirzan Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Bingöl"
+      }
+    },
+    {
+      "osm": "node/9496221164",
+      "name": "Murat Tepe",
+      "lat": 38.8913418,
+      "lon": 40.9602821,
+      "tags": {
+        "name": "Murat Tepe",
+        "historic": "archaeological_site"
+      }
+    },
+    {
+      "osm": "relation/2332911",
+      "name": "Özlüce Baraj Gölü",
+      "lat": 39.1967349,
+      "lon": 40.2250986,
+      "tags": {
+        "name": "Özlüce Baraj Gölü",
+        "name:en": "Özlüce Reservoir",
+        "natural": "water",
+        "water": "reservoir",
+        "wikidata": "Q34937042"
+      }
+    },
+    {
+      "osm": "way/194678738",
+      "name": "Özlüce Barajı",
+      "lat": 39.1295429,
+      "lon": 40.0873647,
+      "tags": {
+        "name": "Özlüce Barajı",
+        "name:en": "Özlüce Dam",
+        "waterway": "dam",
+        "wikidata": "Q307943",
+        "wikipedia": "tr:Özlüce Barajı ve Hidroelektrik Santrali"
+      }
+    },
+    {
+      "osm": "relation/10413981",
+      "name": "Pembelik Baraj Gölü",
+      "lat": 39.1068322,
+      "lon": 39.9806234,
+      "tags": {
+        "name": "Pembelik Baraj Gölü",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/174610289",
+      "name": "Sakaören Göleti",
+      "lat": 39.270108,
+      "lon": 41.0803011,
+      "tags": {
+        "name": "Sakaören Göleti",
+        "natural": "water"
+      }
+    },
+    {
+      "osm": "way/231900512",
+      "name": "Selahattin Eyyübi Camii",
+      "lat": 38.9030798,
+      "lon": 40.4927026,
+      "tags": {
+        "name": "Selahattin Eyyübi Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Bingöl"
+      }
+    },
+    {
+      "osm": "way/174610287",
+      "name": "Serpmekaya Göleti",
+      "lat": 39.2488653,
+      "lon": 41.0857999,
+      "tags": {
+        "name": "Serpmekaya Göleti",
+        "natural": "water"
+      }
+    },
+    {
+      "osm": "node/4196611908",
+      "name": "Sofra Fırın Yemekleri",
+      "lat": 38.7481392,
+      "lon": 40.5536095,
+      "tags": {
+        "name": "Sofra Fırın Yemekleri",
+        "amenity": "restaurant",
+        "addr:city": "Genç/Bingöl"
+      }
+    },
+    {
+      "osm": "node/5073346599",
+      "name": "Surp Kevork Kilisesi",
+      "lat": 39.2921221,
+      "lon": 40.4388846,
+      "tags": {
+        "name": "Surp Kevork Kilisesi",
+        "name:en": "Surp Kevork Church",
+        "alt_name": "Vank",
+        "amenity": "place_of_worship",
+        "religion": "christian"
+      }
+    },
+    {
+      "osm": "way/259501606",
+      "name": "Sülük Gölü",
+      "lat": 38.9871202,
+      "lon": 40.7100711,
+      "tags": {
+        "name": "Sülük Gölü",
+        "natural": "water",
+        "water": "pond"
+      }
+    },
+    {
+      "osm": "way/488839267",
+      "name": "Şeytan Dağları Milli Parkı",
+      "lat": 39.3974298,
+      "lon": 40.4370017,
+      "tags": {
+        "name": "Şeytan Dağları Milli Parkı",
+        "leisure": "nature_reserve"
+      }
+    },
+    {
+      "osm": "way/182579876",
+      "name": "Tarbasan Gölü",
+      "lat": 38.8842179,
+      "lon": 40.5900228,
+      "tags": {
+        "name": "Tarbasan Gölü",
+        "natural": "water",
+        "water": "lake"
+      }
+    },
+    {
+      "osm": "way/293997763",
+      "name": "Terminal Camii",
+      "lat": 38.8823038,
+      "lon": 40.5071149,
+      "tags": {
+        "name": "Terminal Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Merkez/Bingöl"
+      }
+    },
+    {
+      "osm": "way/309215010",
+      "name": "Toki Cami",
+      "lat": 38.9080725,
+      "lon": 40.4952257,
+      "tags": {
+        "name": "Toki Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/659315187",
+      "name": "Toki Konutları Hz. Ali Camii",
+      "lat": 38.8845365,
+      "lon": 40.5045439,
+      "tags": {
+        "name": "Toki Konutları Hz. Ali Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Bingöl"
+      }
+    },
+    {
+      "osm": "way/287480415",
+      "name": "Ulu Cami",
+      "lat": 38.8845481,
+      "lon": 40.4970856,
+      "tags": {
+        "name": "Ulu Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Merkez/Bingöl"
+      }
+    },
+    {
+      "osm": "way/718855428",
+      "name": "Üniversite Camii",
+      "lat": 38.9008244,
+      "lon": 40.485707,
+      "tags": {
+        "name": "Üniversite Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque",
+        "addr:city": "Bingöl"
+      }
+    },
+    {
+      "osm": "node/7414422614",
+      "name": "Yayladere Şehitler Abidesi",
+      "lat": 39.2261685,
+      "lon": 40.0680098,
+      "tags": {
+        "name": "Yayladere Şehitler Abidesi",
+        "historic": "memorial"
+      }
+    },
+    {
+      "osm": "way/419633624",
+      "name": "Yeni Camii",
+      "lat": 38.7522131,
+      "lon": 40.5617963,
+      "tags": {
+        "name": "Yeni Camii",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "way/231900540",
+      "name": "Yeni Mahallesi Cami",
+      "lat": 38.8809651,
+      "lon": 40.4888277,
+      "tags": {
+        "name": "Yeni Mahallesi Cami",
+        "amenity": "place_of_worship",
+        "religion": "muslim",
+        "building": "mosque"
+      }
+    },
+    {
+      "osm": "relation/10888383",
+      "name": "Yukarı Kaleköy Baraj Gölü",
+      "lat": 38.7789826,
+      "lon": 41.1142541,
+      "tags": {
+        "name": "Yukarı Kaleköy Baraj Gölü",
+        "natural": "water",
+        "water": "reservoir"
+      }
+    },
+    {
+      "osm": "way/624118217",
+      "name": "Yukarı Kaleköy Barajı",
+      "lat": 38.8140389,
+      "lon": 41.0425142,
+      "tags": {
+        "name": "Yukarı Kaleköy Barajı",
+        "name:en": "Upper Kaleköy Dam",
+        "waterway": "dam",
+        "wikidata": "Q24914326",
+        "wikipedia": "tr:Yukarı Kaleköy Barajı ve Hidroelektrik Santrali"
+      }
+    },
+    {
+      "osm": "way/507464104",
+      "name": "Yüzen Adalar",
+      "lat": 38.9723544,
+      "lon": 40.9451995,
+      "tags": {
+        "name": "Yüzen Adalar",
+        "natural": "water"
+      }
+    }
+  ]
+}

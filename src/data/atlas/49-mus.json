@@ -1,0 +1,366 @@
+{
+  "schemaVersion": 1,
+  "province": 49,
+  "updatedOn": "2026-12-14",
+  "places": [
+    {
+      "id": "49-malazgirt-milli-parki",
+      "name": "Malazgirt Meydan Muharebesi Tarihî Millî Parkı",
+      "district": "Malazgirt",
+      "kind": "tarihi-alan",
+      "lat": 39.13946,
+      "lon": 42.51247,
+      "why": "1071 Malazgirt Muharebesi'nin anıldığı millî park; namazgah, tören alanı, Fetih Yolu ve Türk boylarını temsil eden otağ çadırları vardır. Zaferin yıl dönümü her yıl 24-26 Ağustos'ta burada atlı okçuluk, cirit ve güreş gösterileriyle kutlanır.",
+      "sources": [
+        "Milliyet",
+        "Haber7",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "49-malazgirt-kalesi",
+      "name": "Malazgirt Kalesi",
+      "district": "Malazgirt",
+      "kind": "kale",
+      "lat": 39.147,
+      "lon": 42.54521,
+      "why": "İlçe merkezindeki kale Bizans döneminde siyah sert taş ve Horasan harcıyla örüldü; İslam kaynaklarında Berber Kalesi diye geçer. Tuğrul Bey'in kuşatmalarına dayandı. Ağustos 2026 tarihli bir habere göre restorasyonu tamamlandı ve gezilebiliyor.",
+      "sources": [
+        "Wikipedia (en)",
+        "Türkiye Today",
+        "Küre Ansiklopedi",
+        "Pegasus şehir rehberi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "49-mus-muzesi",
+      "name": "Muş Müzesi",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 38.73267,
+      "lon": 41.4902,
+      "why": "1937-1938'de yapılan Atatürk İlkokulu binasında 2021'de açıldı. Salonlarda Kalkolitik ve Tunç Çağı'ndan Roma, Selçuklu ve Osmanlı dönemlerine kadar bölgeden çıkan eserler ile Osmanlı dönemi etnografya eşyası sergilenir.",
+      "sources": [
+        "Kültür ve Turizm Bakanlığı (Türkiye Müzeleri)",
+        "Pegasus şehir rehberi",
+        "enuygun",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "49-mus-ulu-camii",
+      "name": "Muş Ulu Camii",
+      "district": "Merkez",
+      "kind": "cami",
+      "lat": 38.73011,
+      "lon": 41.48796,
+      "why": "Kentin eski bölümündeki dikdörtgen planlı, moloz taştan cami 14. yüzyılın ikinci yarısına tarihlenir; kitabesi yoktur. Depremde hasar gören minaresi 1968 ve 1972'de onarıldı.",
+      "sources": [
+        "Muş Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü",
+        "enuygun",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "49-alaaddin-bey-camii",
+      "name": "Alaaddin Bey Camii (Paşa Camii)",
+      "district": "Merkez",
+      "kind": "cami",
+      "lat": 38.73087,
+      "lon": 41.49007,
+      "why": "Muş valisi Alaaddin Bey'in 18. yüzyıl başında yaptırdığı, büyük merkezî kubbeli ve iki renkli kesme taş minareli cami; Alaaddin Bey'in aynı dönemde yaptırdığı, kapısında kaplumbağa kabartması bulunan hamam da kentte ayaktadır.",
+      "sources": [
+        "Muş Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü",
+        "Pegasus şehir rehberi",
+        "enuygun",
+        "goturkiye.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "49-haci-seref-camii",
+      "name": "Hacı Şeref Camii",
+      "district": "Merkez",
+      "kind": "cami",
+      "lat": 38.72992,
+      "lon": 41.48912,
+      "why": "Selçuklu dönemine ait Aslanlı (Arslanlı) Han'ın içinde yer alan, kare planlı ve büyük kubbeli cami; minaresi 20. yüzyıl başında eklendi. Ulu Camii ile aynı eski çarşı bölgesindedir.",
+      "sources": [
+        "Muş Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü",
+        "enuygun",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "49-yildizli-han",
+      "name": "Yıldızlı Han",
+      "district": "Merkez",
+      "kind": "tarihi-alan",
+      "lat": 38.73052,
+      "lon": 41.48939,
+      "why": "Kent merkezindeki iki katlı tarihî han, cephesindeki yıldız motifleriyle adını alır; taş duvarları, ahşap ayrıntıları ve geniş avlusuyla Ulu Camii ve Hacı Şeref Camii'ye yürüme uzaklığındadır.",
+      "sources": [
+        "Muş Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü",
+        "enuygun",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "49-tarihi-murat-koprusu",
+      "name": "Tarihi Murat Köprüsü",
+      "district": "Merkez",
+      "kind": "kopru",
+      "lat": 38.86274,
+      "lon": 41.51266,
+      "why": "Murat Nehri üzerindeki yaklaşık 143 metre uzunluğunda, 12 gözlü taş köprü Selçuklu dönemine tarihlenir; Osmanlı döneminde 1871'de onarıldı. Muş merkezin kuzeyinde, ovanın ortasındadır.",
+      "sources": [
+        "Muş Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü",
+        "enuygun",
+        "goturkiye.com",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "49-arak-manastiri",
+      "name": "Arak Manastırı (Kutsal Havariler)",
+      "district": "Merkez",
+      "kind": "kilise",
+      "lat": 38.69585,
+      "lon": 41.5195,
+      "why": "Muş'un yaklaşık 11 km güneydoğusunda, Kepenek köyündeki Ermeni manastırının kuruluşu geleneğe göre 4. yüzyıla dayanır; bugünkü kalıntılar 11. yüzyıl ve sonrasına aittir. Çan kulesinin alt katı ve şapel duvarları harabe hâlinde ayaktadır.",
+      "sources": [
+        "Wikipedia (en)",
+        "Muş Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü",
+        "Pegasus şehir rehberi",
+        "enuygun",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "49-akdogan-golleri",
+      "name": "Akdoğan Gölleri (Hamurpet)",
+      "district": "Varto",
+      "kind": "gol",
+      "lat": 39.13664,
+      "lon": 41.73878,
+      "why": "Akdoğan Dağları'nda yaklaşık 2.150 metrede volkanik kökenli iki göl; büyüğü yöre halkınca Hamurpet diye anılır, küçüğü yeraltından onu besler. Çevresi sarp kayalıklarla çevrilidir; turna, kaz ve ördek görülür.",
+      "sources": [
+        "Wikipedia (en)",
+        "Muş Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü",
+        "Pegasus şehir rehberi",
+        "enuygun",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "49-hacli-golu",
+      "name": "Haçlı Gölü",
+      "district": "Bulanık",
+      "kind": "gol",
+      "lat": 39.02206,
+      "lon": 42.30213,
+      "why": "Bulanık'ın yaklaşık 10 km güneyinde, 1.600 metre dolayındaki platoda sığ bir set gölü; Bilican Dağları'nın kar suları ve küçük derelerle beslenir. Angut ve telli turna gibi kuşlar görülür; doğal sit alanıdır.",
+      "sources": [
+        "Wikipedia (en)",
+        "Muş Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü",
+        "enuygun",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "49-kaz-golu",
+      "name": "Kaz Gölü",
+      "district": "Malazgirt",
+      "kind": "gol",
+      "lat": 39.33674,
+      "lon": 42.3228,
+      "why": "Malazgirt'in kuzeyinde, Aktuzla yakınlarında karstik kökenli küçük ve sığ göl; suyu tuzlu ve acıdır, çevresi sazlıktır. İlkbaharda göçmen kuşların uğrak yeridir; gün doğumu ve batımı fotoğrafları için önerilir.",
+      "sources": [
+        "Muş Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü",
+        "Pegasus şehir rehberi",
+        "enuygun",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "49-mollakent-camii",
+      "name": "Mollakent Camii ve Medresesi",
+      "district": "Bulanık",
+      "kind": "cami",
+      "lat": 38.95284,
+      "lon": 42.06932,
+      "why": "Mollakent köyündeki Selçuklu dönemi cami, Şeyh İbrahim'in 1290'da yaptırdığı kabul edilen, Ahlat taşından bir yapıdır. Yanındaki medrese, türbe ve eski mezarlık aynı köy içinde birlikte gezilir.",
+      "sources": [
+        "Pegasus şehir rehberi",
+        "enuygun",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "49-esenlik-camii",
+      "name": "Esenlik Camii",
+      "district": "Bulanık",
+      "kind": "cami",
+      "lat": 39.01377,
+      "lon": 42.09726,
+      "why": "Esenlik köyündeki Ahlat taşından, tek kubbeli küçük Selçuklu dönemi cami; 1985'te onarıldı. Yapım tarihi kaynaklarda 1194 ya da kitabeye göre 1325 olarak farklı verilir.",
+      "sources": [
+        "Muş Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü",
+        "enuygun",
+        "goturkiye.com",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "foods": [
+    {
+      "id": "49-mus-koftesi",
+      "name": "Muş Köftesi",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Satırla çekilmiş et ve ince bulgur hamurunun içine kavrulmuş yağlı kıyma ve soğan konur; köfteler haşlanır, pul biberli tereyağında çevrilip kekikli yağ sosuyla sunulur. Yörede hafta direği diye de anılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Muş Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü",
+        "Pegasus şehir rehberi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "49-mus-corti-asi",
+      "name": "Muş Çorti Aşı",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Tereyağında kavrulan kemikli kuzu eti, salça, çorti turşusu ve yarma buğdayla birlikte yaklaşık bir saat pişirilerek yapılan ekşimsi yemek.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Aydın Gastronomy (2025)"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "49-mus-corti-tursusu",
+      "name": "Muş Çorti Turşusu",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "İnce doğranmış beyaz lahana (yörede kelem) tuz, pul biber, reyhan, limon ve nohutla karıştırılıp kavanoza basılarak yapılan sirkesiz turşu; bir iki haftada olgunlaşır, tek başına ya da çorti aşında kullanılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Muş Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "49-mus-eski-kasari",
+      "name": "Muş Eski Kaşarı",
+      "category": "peynir",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Koyun sütü ağırlıklı, inek ve keçi sütü katılarak yapılan kaşar; haşlanıp yoğrulduktan sonra yağlı kâğıda sarılır ve soğuk depoda aylarca olgunlaştırılır. 2023'te tescil edildi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Daily Sabah"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "49-kircikli-kelem-sarmasi",
+      "name": "Kırçikli Kelem Sarması",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Lahana yaprakları bulgur, yağlı kıyma ve soğanla sarılır; lahananın sert kısımları (kırçik) domates, biber ve salçayla sos yapılıp sarmalarla kat kat dizilir. Kırkçikli kelem dolması adıyla da bilinir.",
+      "sources": [
+        "Aydın Gastronomy (2025)",
+        "Muş Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "49-hez-dolmasi",
+      "name": "Hez Dolması",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Lahana yapraklarına kuşbaşı et ve pirinçli iç doldurulup tencerede uzun süre ağır ateşte pişirilen dolma; yörede hasut dolması diye de geçer.",
+      "sources": [
+        "ensonhaber",
+        "Muş Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü",
+        "goturkiye.com",
+        "Pegasus şehir rehberi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "49-cavbelek",
+      "name": "Cavbelek",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Yörede kurut denen kurutulmuş yoğurt, un, bulgur, sarımsak ve soğanla hazırlanan köy yemeği.",
+      "sources": [
+        "ensonhaber",
+        "Muş Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü",
+        "Pegasus şehir rehberi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "49-mirtoge",
+      "name": "Mırtöge",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Un ve yağın karıştırılıp içine yumurta kırılarak kızartılmasıyla yapılan basit yöresel yemek.",
+      "sources": [
+        "ensonhaber",
+        "Muş Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü",
+        "Pegasus şehir rehberi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "49-herse",
+      "name": "Herse",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Haşlanıp kemikten ayrılan etin haşlanmış buğdayla birleştirilip üzerine kızdırılmış yağ gezdirilerek sunulduğu yemek.",
+      "sources": [
+        "ensonhaber",
+        "Muş Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "venues": []
+}

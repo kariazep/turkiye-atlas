@@ -1,0 +1,415 @@
+{
+  "schemaVersion": 1,
+  "province": 32,
+  "updatedOn": "2026-12-14",
+  "places": [
+    {
+      "id": "32-pisidia-antiokheia",
+      "name": "Pisidia Antiokheia Antik Kenti",
+      "district": "Yalvaç",
+      "kind": "tarihi-alan",
+      "lat": 38.30432,
+      "lon": 31.1906,
+      "why": "Yalvaç'ın hemen kuzeydoğusundaki tepede, MÖ 3. yüzyılda Selevkoslar döneminde kurulan kentin Augustus Tapınağı, tiyatrosu, su kemerleri ve Aziz Pavlus'un vaaz verdiği kabul edilen kilise kalıntıları gezilir; Hristiyan hacıların uğrak yeridir.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "goturkiye.com",
+        "Biz Evde Yokuz",
+        "Tatil Budur",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "32-yesilada",
+      "name": "Yeşilada ve Eğirdir Gölü kıyısı",
+      "district": "Eğirdir",
+      "kind": "gol",
+      "lat": 37.88271,
+      "lon": 30.86806,
+      "why": "Eğirdir'e dar bir yolla bağlanan küçük adada pansiyonlar, balık lokantaları ve onarılmış 19. yüzyıl Aya Stefanos Kilisesi bulunur. Göl son yıllarda belirgin biçimde çekildi; 2025 sonbaharında Hoyran Boğazı'nda ikiye ayrıldığı bildirildi.",
+      "sources": [
+        "Biz Evde Yokuz",
+        "Tatil Budur",
+        "Cumhuriyet",
+        "goturkiye.com",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "32-egirdir-kalesi",
+      "name": "Eğirdir Kalesi",
+      "district": "Eğirdir",
+      "kind": "kale",
+      "lat": 37.87607,
+      "lon": 30.85308,
+      "why": "Göle uzanan yarımadanın girişindeki kalenin iç ve dış bölümleri ile üzerine ev yapılmış surları görülür; yapım tarihi kesin bilinmiyor, bugünkü kalıntıların Bizans dönemine ait olduğu düşünülür.",
+      "sources": [
+        "Tatil Budur",
+        "goturkiye.com",
+        "Kültür ve Turizm Bakanlığı",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "32-dundar-bey-medresesi",
+      "name": "Dündar Bey Medresesi ve Hızır Bey Camii",
+      "district": "Eğirdir",
+      "kind": "tarihi-alan",
+      "lat": 37.87489,
+      "lon": 30.85064,
+      "why": "Hamitoğlu Dündar Bey'in 1301'de medreseye çevirdiği yapının taç kapısı II. Keyhüsrev dönemi bir handan gelir; bugün içi çarşı olarak kullanılır. Hemen yanındaki Hızır Bey Camii ile birlikte gezilir.",
+      "sources": [
+        "Wikipedia (en)",
+        "Biz Evde Yokuz",
+        "goturkiye.com",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "32-davraz-kayak-merkezi",
+      "name": "Davraz Kayak Merkezi",
+      "district": "Merkez",
+      "kind": "kayak",
+      "lat": 37.77232,
+      "lon": 30.75169,
+      "why": "Şehir merkezine yaklaşık 26 km uzaklıktaki merkezde pistler 1.650 ile 2.150 metre arasında uzanır; sezon genellikle aralıktan nisana sürer. Teleferik ve telesiyejlerin yanında yazın yürüyüş ve yamaç paraşütü yapılır.",
+      "sources": [
+        "Kültür ve Turizm Bakanlığı",
+        "Yolcu360",
+        "Biz Evde Yokuz",
+        "Tatil Budur",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "32-yazili-kanyon",
+      "name": "Yazılı Kanyon Tabiat Parkı",
+      "district": "Sütçüler",
+      "kind": "doga",
+      "lat": 37.46344,
+      "lon": 30.90999,
+      "why": "Sütçüler yolundan sapınca ulaşılan kanyonda çam ve çınar gölgesinde yürüyüş yolu, soğuk pınar ve piknik alanları vardır; adını kaya üzerindeki antik yazıttan alır. En uygun dönem nisan-ekim arasıdır.",
+      "sources": [
+        "Kültür ve Turizm Bakanlığı",
+        "Biz Evde Yokuz",
+        "Tatil Budur",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "32-zindan-magarasi",
+      "name": "Zindan Mağarası",
+      "district": "Aksu",
+      "kind": "magara",
+      "lat": 37.81191,
+      "lon": 31.08457,
+      "why": "Aksu'nun yaklaşık 2 km kuzeydoğusundaki mağaraya tarihî Roma köprüsünden geçilerek girilir; yaklaşık 760 metrelik yatay bölümü ışıklandırılmış yürüyüş yoluyla gezilir. Roma döneminden beri kutsal yer olarak kullanıldığı biliniyor.",
+      "sources": [
+        "Kültür ve Turizm Bakanlığı",
+        "Karar",
+        "Tatil Budur",
+        "goturkiye.com",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "32-adada-antik-kenti",
+      "name": "Adada Antik Kenti",
+      "district": "Sütçüler",
+      "kind": "tarihi-alan",
+      "lat": 37.5728,
+      "lon": 30.98406,
+      "why": "Sağrak köyü yakınındaki dağ yamacında, Roma döneminde parlayan kentin tapınakları, forumu, bazilikası ve küçük tiyatrosu oldukça iyi korunmuş durumda; kalabalıktan uzak bir ören yeridir.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Biz Evde Yokuz",
+        "goturkiye.com",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "32-golcuk-tabiat-parki",
+      "name": "Gölcük Tabiat Parkı",
+      "district": "Merkez",
+      "kind": "gol",
+      "lat": 37.73073,
+      "lon": 30.49436,
+      "why": "Şehre yaklaşık 12 km uzaklıktaki volkanik çukurda yer alan krater gölü ve çevresindeki ormanlık alan, hafta sonu pikniği ve yürüyüş için Ispartalıların en yakın kaçış noktasıdır.",
+      "sources": [
+        "Kültür ve Turizm Bakanlığı",
+        "Tatil Budur",
+        "Biz Evde Yokuz",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "32-kuyucak-lavanta-tarlalari",
+      "name": "Kuyucak Lavanta Tarlaları",
+      "district": "Keçiborlu",
+      "kind": "doga",
+      "lat": 37.84273,
+      "lon": 30.25755,
+      "why": "Keçiborlu'nun Kuyucak köyünde yaklaşık 5.000 dekar lavanta yetiştirilir; haziran sonu ile temmuz arasında tarlalar mora döner ve köy her yaz on binlerce ziyaretçi ağırlar. Köyde lavanta yağı ve ürünleri satılır.",
+      "sources": [
+        "Habertürk",
+        "Biz Evde Yokuz",
+        "Tatil Budur",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "32-firdevs-bey-camii-bedesteni",
+      "name": "Firdevs Bey (Mimar Sinan) Camii ve Bedesteni",
+      "district": "Merkez",
+      "kind": "cami",
+      "lat": 37.76448,
+      "lon": 30.55487,
+      "why": "Sancakbeyi Firdevs Paşa'nın 1561'de yaptırdığı tek kubbeli cami Mimar Sinan'a atfedilir; giderlerini karşılamak için yanına kurulan bedesten bugün lokum, gül ürünleri ve hediyelik satan dükkânlarla doludur.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Biz Evde Yokuz",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "32-turan-yazgan-etnografya-muzesi",
+      "name": "Prof. Dr. Turan Yazgan Etnografya Halı Kilim Müzesi",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 37.75485,
+      "lon": 30.55055,
+      "why": "Belediyenin 2013'te açtığı müzede Anadolu'nun dört bir yanından toplanmış halı ve kilimler, çadır ve etnografik eşyalar sergilenir; giriş ücretsizdir ve 2024'te yaklaşık 110 bin ziyaretçi ağırladı.",
+      "sources": [
+        "Bengütürk",
+        "Biz Evde Yokuz",
+        "goturkiye.com",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "foods": [
+    {
+      "id": "32-isparta-kabune-pilavi",
+      "name": "Isparta Kabune Pilavı",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Haşlanıp didiklenen et, nohut ve soğanla katman katman pişirilen, üzerine tereyağı eklenen pirinç pilavı; Isparta düğünlerinde bahçelerde büyük kazanlarda yapılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "yemek.com",
+        "enuygun",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "32-uluborlu-banagi",
+      "name": "Uluborlu Banağı",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kemikli kuzu eti bütün soğanla Üyüllü kaynak suyunda odun ateşinde saatlerce haşlanır; bir gün dinlendirilmiş pide dilimleri sıcak suyla ıslatılıp üzerine et ve karabiber konarak banak tabağında sunulur.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "goturkiye.com",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "32-uluborlu-kuyrugu-sulu-boregi",
+      "name": "Uluborlu Kuyruğu Sulu Böreği",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "İnce açılan yufkanın yarısına satırla kıyılmış koyun eti ve soğan konup yarım ay biçiminde kapatılır, sacda pişirilir. İçin suyu pişerken kenardan sızdığı için bu adı alır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "32-yalvac-hamursuzu",
+      "name": "Yalvaç Hamursuzu",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Mayasız hamur açılıp tahin, yağ ve haşlanmış patatesle sarılır, kıvrılıp yumurta ve susam ya da çörek otuyla odun ateşli taş fırında pişirilir; çayla yenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "yemek.com",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "32-senirkent-samsa-tatlisi",
+      "name": "Senirkent Samsa Tatlısı",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "İnce hamur, ufalanmış kuru yufka, ceviz ve üzüm pekmeziyle doldurulup muska biçiminde kapatılır, kızartılıp soğuk şerbete atılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "32-senirkent-dimrit-uzumu",
+      "name": "Senirkent Dimrit Üzümü",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Senirkent bağlarında yetişen mor-siyah dimrit üzümü; ağustos sonu ile eylül başında toplanır, sofralık yenir ve şıra ile pekmez yapımında kullanılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "32-senirkent-uzum-pekmezi",
+      "name": "Senirkent Üzüm Pekmezi",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Yalnızca Senirkent dimrit üzümünün şırasından yapılır; ekşiliği gidermek için şıraya pekmez toprağı katılıp kaynatılır, çökeltisi ayrıldıktan sonra koyulaşana dek pişirilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "32-isparta-elmasi",
+      "name": "Isparta Elması",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Starking, Golden, Granny Smith gibi çeşitlerden oluşan, sapından ucuna doğru incelen uzunca elma; uç kısmındaki beş belirgin çıkıntı ayırt edici özelliğidir. Hasat ağustos sonundan kasım ortasına sürer.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "32-isparta-gul-suyu",
+      "name": "Isparta Gül Suyu",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Sabah erken saatlerde elle toplanan yağ gülü (Rosa damascena) yapraklarının damıtılmasıyla, gül yağı ayrıldıktan sonra kalan renksiz ve hafif kokulu su; tatlılarda ve şerbetlerde de kullanılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "32-isparta-firin-kebabi",
+      "name": "Isparta Fırın Kebabı",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Kuzu ya da oğlak eti, tuz ve baharat katılmadan odunla ısıtılmış fırında saatlerce pişirilir; ince pide üzerinde, bakır tabakta sunulur. Mevsime göre kuzu, oğlak ya da erkeç eti kullanılır.",
+      "sources": [
+        "enuygun",
+        "Tatil Budur",
+        "Biz Evde Yokuz"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "32-isparta-gul-lokumu",
+      "name": "Isparta Gül Lokumu",
+      "category": "tatli",
+      "registered": false,
+      "registrationType": null,
+      "description": "Gül suyu ve gül pekmeziyle tatlandırılan lokum; Isparta'nın gül reçeli, gül şerbeti ve gül çayıyla birlikte en çok alınan hediyeliklerindendir.",
+      "sources": [
+        "goturkiye.com",
+        "enuygun",
+        "yemek.com",
+        "Biz Evde Yokuz"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "32-yalvac-gullaci",
+      "name": "Yalvaç Güllacı (Kesmik Güllacı)",
+      "category": "tatli",
+      "registered": false,
+      "registrationType": null,
+      "description": "Sütle yumuşatılan güllaç yaprakları arasına lora benzeyen kesmik peyniri konarak hazırlanan, şerbet ve gül suyuyla tatlandırılan Yalvaç tatlısı.",
+      "sources": [
+        "enuygun",
+        "yemek.com",
+        "Tatil Budur"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "32-egirdir-sazan-dolmasi",
+      "name": "Eğirdir Sazan Dolması",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Eğirdir Gölü'nden tutulan sazanın içi bulgur, pirinç, çam fıstığı, kuş üzümü ve baharatla doldurulup fırında pişirilir; lokantalarda genellikle bir gün önceden sipariş edilir.",
+      "sources": [
+        "enuygun",
+        "Tatil Budur",
+        "Biz Evde Yokuz"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "venues": [
+    {
+      "id": "32-kebapci-kadir",
+      "name": "Kebapçı Kadir",
+      "district": "Merkez",
+      "address": "Kutlubey Mahallesi, 121. Cadde, Kebapçılar Arastası, Hükümet Meydanı No:8",
+      "lat": 37.7635,
+      "lon": 30.556,
+      "foods": [
+        "32-isparta-firin-kebabi"
+      ],
+      "why": "Hükûmet Meydanı yanındaki Kebapçılar Arastası'nda; rehberlerde Isparta usulü fırın kebabı ve kuzu şiş için öneriliyor. 2026 tarihli bir yemek rehberinde de yer alıyor.",
+      "sources": [
+        "yemek.com",
+        "enuygun",
+        "Wikidata",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "schemaVersion": 1,
+  "province": 71,
+  "updatedOn": "2026-12-20",
+  "places": [
+    {
+      "id": "71-cesnigir-koprusu",
+      "name": "Çeşnigir Köprüsü",
+      "district": "Karakeçili",
+      "kind": "kopru",
+      "lat": 39.5809,
+      "lon": 33.42929,
+      "why": "Karakeçili ile Keskin'e bağlı Köprüköy arasında Kızılırmak'ı geçen, 13. yüzyıla tarihlenen kesme taş köprü; yaklaşık 110 m uzunluğunda ve 12 kemerlidir. Kapulukaya Barajı yüzünden 1989'da araçlara kapandı, bugün yaya köprüsü; çevresindeki kanyonda yürüyüş yolları var.",
+      "sources": [
+        "Wikipedia (en)",
+        "Küre Ansiklopedi",
+        "Milliyet",
+        "Yeni Ankara",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "71-buklukale",
+      "name": "Büklükale",
+      "district": "Karakeçili",
+      "kind": "tarihi-alan",
+      "lat": 39.58341,
+      "lon": 33.42836,
+      "why": "Çeşnigir Köprüsü'nün hemen yanındaki tepede, 2009'dan beri Japon Anadolu Arkeoloji Enstitüsü ekibinin kazdığı yerleşim; Hitit kraliyet mühür baskıları ve Hititçe-Hurrice çivi yazılı tablet çıktı. Kazı mayıs-haziranda yapılır; alanın ziyarete açık olup olmadığı gitmeden bakılmalı.",
+      "sources": [
+        "Hürriyet Daily News",
+        "Türkiye Today",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "71-hasandede-camii-ve-turbesi",
+      "name": "Hasandede Camii ve Türbesi",
+      "district": "Merkez",
+      "kind": "cami",
+      "lat": 39.76192,
+      "lon": 33.51307,
+      "why": "Şehre yaklaşık 12 km uzaklıktaki Hasandede beldesinde, 16. yüzyılda yaşadığı kabul edilen Hasan Dede'nin türbesi ve yanındaki kare planlı, kalın kesme taş duvarlı, tuğla minareli cami. Yıl boyu ziyaret edilir; ağustostaki Hacı Bektaş-ı Veli anma günlerinde kalabalıklaşır.",
+      "sources": [
+        "Milliyet",
+        "Yeni Ankara",
+        "Discover Cappadocia",
+        "goturkiye.com",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "71-balli-camii",
+      "name": "Ballı Camii",
+      "district": "Balışeyh",
+      "kind": "cami",
+      "lat": 39.92058,
+      "lon": 33.71729,
+      "why": "Kırıkkale'ye yaklaşık 21 km uzaklıktaki Balışeyh ilçe merkezinde, tavanındaki ahşap işçilikle bilinen eski cami; birkaç yüz metre ötede valilikçe onarılan Ballı Baba Türbesi var. Yapım tarihi kaynaklarda farklı verilir: kimi 1121, kimi 14. yüzyıl der.",
+      "sources": [
+        "Milliyet",
+        "Discover Cappadocia",
+        "Küre Ansiklopedi",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "71-kocu-baba-turbesi",
+      "name": "Koçu Baba Türbesi",
+      "district": "Balışeyh",
+      "kind": "turbe",
+      "lat": 40.06971,
+      "lon": 33.88003,
+      "why": "Balışeyh'e bağlı Koçubaba köyünde, Alevi şeyhi Koçu Baba'nın sandukasının bulunduğu türbe ve yanındaki cami; 15. yüzyıla tarihlenir, Evliya Çelebi'nin Seyahatname'sinde anılır. Cami yeniden yapılmış, türbe onarılmış olduğundan özgün hâli büyük ölçüde değişmiştir.",
+      "sources": [
+        "Milliyet",
+        "Küre Ansiklopedi",
+        "goturkiye.com",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "71-karaahmetli-tabiat-parki",
+      "name": "Karaahmetli Tabiat Parkı",
+      "district": "Bahşılı",
+      "kind": "doga",
+      "lat": 39.65943,
+      "lon": 33.45308,
+      "why": "Bahşılı'ya bağlı Karaahmetli köyünde, Kapulukaya Baraj Gölü kıyısında 2009'da tabiat parkı ilan edilen, çoğu bozkır olan alan. Piknik yerleri, seyir terası ve yürüyüş yolları var; kıyıda olta balıkçılığı ve kuş gözlemi yapılır, nesli tehlikedeki su samuru da burada yaşar.",
+      "sources": [
+        "Yeni Ankara",
+        "Küre Ansiklopedi",
+        "Milliyet",
+        "goturkiye.com",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "71-haydar-sultan-turbesi",
+      "name": "Haydar Sultan Türbesi",
+      "district": "Keskin",
+      "kind": "turbe",
+      "lat": 39.58609,
+      "lon": 33.49978,
+      "why": "Keskin'e bağlı Haydardede köyü yakınında, Böğrek Dağları eteğinde cami, türbe, hazire, çeşme ve kuyudan oluşan topluluk; Geç Roma-Erken Bizans dönemi bir manastırın üstüne kurulduğu yazılır. Halk Haydar Sultan'ı Ahmet Yesevi'nin oğlu sayar; avludaki kuyu ziyaret edilir.",
+      "sources": [
+        "Timeturk",
+        "Discover Cappadocia",
+        "Küre Ansiklopedi",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "71-seyh-sami-camii",
+      "name": "Şeyh Şami Camii ve Türbesi",
+      "district": "Sulakyurt",
+      "kind": "cami",
+      "lat": 40.15555,
+      "lon": 33.71607,
+      "why": "Sulakyurt'ta 15. yüzyıldan kalan, dikdörtgen planlı, kırma çatılı, içi ahşap direkli cami; ayrı duran tuğla minaresi ve bitişiğindeki piramit çatılı türbesinde dokuz sanduka var. Bayramiye tarikatından Şeyh Şami'ye bağlanır, Evliya Çelebi de buradan söz eder. Gitmeden bakılmalı.",
+      "sources": [
+        "Yeni Ankara",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "71-tas-mektep-keskin",
+      "name": "Taş Mektep (Hacı Taşan Kültür Merkezi)",
+      "district": "Keskin",
+      "kind": "diger",
+      "lat": 39.67187,
+      "lon": 33.61333,
+      "why": "Keskin ilçe merkezinde kırmızı Ankara taşından yapılmış eski okul binası; bugün Hacı Taşan Kültür Merkezi adıyla Keskin'in bozlak ve abdallık geleneğiyle anılır. Yapım yılı okunan kaynaklarda yok; içerinin gezilip gezilemediği gitmeden bakılmalı.",
+      "sources": [
+        "Yeni Ankara",
+        "goturkiye.com",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-20"
+    }
+  ],
+  "foods": [
+    {
+      "id": "71-kirikkale-keskin-tava",
+      "name": "Kırıkkale Keskin Tava",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kuzu pirzolasının domates, sivri biber ve sarımsakla tepsiye dizilip tereyağı ve pul biberle, tercihen odun fırınında üstü kapalı pişirildiği Keskin yemeği; son dakikalarda kapak açılıp üstü kızartılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Yeni Ankara",
+        "TGRT Haber",
+        "yemek.com",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "71-karaahmetli-tokmak-kofte",
+      "name": "Karaahmetli Tokmak Köfte",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Bahşılı'ya bağlı Karaahmetli köyünde düğün ve hacı yemeklerinde leğen ve tokmakla imeceyle hazırlanan, yöre bulguruyla yapılan köfte. Eskiden keklik, tavşan gibi av etiyle yapılırdı; bugün çoğunlukla tavuk eti kullanılıyor. Yapılışı gitmeden sorulmalı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Yeni Ankara",
+        "TGRT Haber"
+      ],
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "71-kirikkale-kiliclar-sogani",
+      "name": "Kırıkkale Kılıçlar Soğanı",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Yahşihan'a bağlı Kılıçlar köyünde yaklaşık yüz yıldır köylülerin sakladığı yerel tohumdan yetiştirilen, basık, kahverengi-kırmızı kabuklu, hafif acımsı soğan; yaz sonunda tarladan sökülür, şubata kadar saklanabilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Gazete Vatan (İHA)",
+        "Yeni Ankara"
+      ],
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "71-delice-dogal-kaynak-tuzu",
+      "name": "Delice Doğal Kaynak Tuzu",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Delice'de dağlık alandan çıkan kaynak suyunun sera tipi havuzlarda güneşle buharlaştırılmasıyla, kimyasal işlem görmeden elde edilen tuz; magnezyumca zengin olduğu belirtilir. Avrupa Birliği coğrafi işaret sürecinde de ilerliyor.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Haberler.com (AA)",
+        "Yeni Ankara",
+        "TGRT Haber"
+      ],
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "71-kirikkale-hasandede-uzumu",
+      "name": "Kırıkkale Hasandede Üzümü",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Merkez, Keskin, Balışeyh, Sulakyurt ve Delice'de yetişen yeşil-sarı, ince kabuklu, çekirdekli, yuvarlak taneli üzüm; ağustos sonundan ekime dek salkım bozulmadan elle toplanır, taze yenir, şırası ve pekmezi yapılır. 2026'da tescillendi.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "TGRT Haber",
+        "TRT Haber"
+      ],
+      "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "71-omac",
+      "name": "Omaç",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Elle koparılan yufka parçalarının tereyağında hafifçe kızartılıp üstüne yumurta kırılarak karıştırıldığı sıcak kahvaltılık; isteğe göre peynir ya da yoğurtla yenir. Tarlaya çıkmadan önce yapılan çabuk ve doyurucu bir sabah yemeği olarak anılır.",
+      "sources": [
+        "Yeni Ankara",
+        "yemek.com",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-20"
+    }
+  ],
+  "venues": []
+}

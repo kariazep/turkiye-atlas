@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 1,
+  "province": 31,
+  "updatedOn": "2026-12-14",
+  "places": [
+    {
+      "id": "31-st-pierre-kilisesi",
+      "name": "St. Pierre Kilisesi",
+      "district": "Antakya",
+      "kind": "kilise",
+      "lat": 36.20938,
+      "lon": 36.17824,
+      "why": "Habib-i Neccar Dağı'nın yamacındaki doğal mağaradan oyulmuş kilise; geleneğe göre Havari Petrus burada vaaz verdi. Tabanda 4-5. yüzyıl mozaik izleri kalır. 2023 depremlerinde zarar görmedi, Aralık 2025'te ayin yapıldı; müze olarak her gün açık.",
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "NTV",
+        "Greek City Times",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "31-necmi-asfuroglu-arkeoloji-muzesi",
+      "name": "Necmi Asfuroğlu Arkeoloji Müzesi",
+      "district": "Antakya",
+      "kind": "muze",
+      "lat": 36.21107,
+      "lon": 36.1742,
+      "why": "Bir otel inşaatında 2010'da ortaya çıkan, 1.050 m²'lik tek parça 6. yüzyıl taban mozaiği yerinde sergilenir; mozaikteki dalgalanmalar 526 ve 528 depremlerinden kalmadır. Haziran 2024'te yeniden açıldı.",
+      "sources": [
+        "Hürriyet Daily News",
+        "Türkiye Today",
+        "Türkiye Gazetesi",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "31-habib-i-neccar-camii",
+      "name": "Habib-i Neccar Camii",
+      "district": "Antakya",
+      "kind": "cami",
+      "lat": 36.20155,
+      "lon": 36.16553,
+      "why": "Kurtuluş Caddesi'ndeki, Anadolu'nun ilk camisi sayılan yapı 2023 depreminde ağır yıkıldı. Vakıflar ile Konya Büyükşehir Belediyesi'nin çalışmasıyla kurtarılan taşlar kullanılarak yeniden yapıldı; 27 Aralık 2025'te ibadete açıldı.",
+      "sources": [
+        "Timeturk",
+        "GZT",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "31-hatay-devleti-meclis-binasi",
+      "name": "Hatay Devleti Meclis Binası",
+      "district": "Antakya",
+      "kind": "diger",
+      "lat": 36.20297,
+      "lon": 36.16069,
+      "why": "1927 yapımı bina, 1939'da Türkiye'ye katılıma dek Hatay Devleti'nin meclisiydi. 2023 depreminde yıkıldı, kazıklı zemin üzerinde aslına göre yeniden yapıldı; Mayıs 2026'dan beri Devlet Tiyatroları sahnesi olarak kullanılıyor. İçinin gündüz gezilip gezilmediğine bakılmalı.",
+      "sources": [
+        "DHA",
+        "Yeni Birlik Gazetesi",
+        "GZT",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "31-titus-tuneli-besikli-magara",
+      "name": "Vespasianus-Titus Tüneli ve Beşikli Mağara",
+      "district": "Samandağ",
+      "kind": "tarihi-alan",
+      "lat": 36.12242,
+      "lon": 35.92854,
+      "why": "Seleukeia Pieria limanını dağ sellerinin getirdiği moloztan korumak için MS 69-81 arasında kayaya oyulan yaklaşık 1.380 m'lik tünel içinden yürünerek gezilir. Deniz çıkışına yakın Beşikli Mağara'da Roma dönemi kaya mezarları vardır.",
+      "sources": [
+        "Gazete Vatan",
+        "NTV",
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "31-vakifli-koyu",
+      "name": "Vakıflı Köyü",
+      "district": "Samandağ",
+      "kind": "diger",
+      "lat": 36.11472,
+      "lon": 35.97528,
+      "why": "Musa Dağı'nın eteğindeki köy, Türkiye'de kalan tek Ermeni köyü olarak bilinir; yaklaşık 100 kişi yaşar ve organik turunçgil üretir. 2023 depreminde taş evlerin çoğu ve kilise hasar gördü; köyün konuk evi Kasım 2026'da onarılıp açıldı. Kiliseye gitmeden bakılmalı.",
+      "sources": [
+        "Wikipedia (en)",
+        "Bianet",
+        "Euronews"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "31-hizir-turbesi",
+      "name": "Hz. Hızır Türbesi",
+      "district": "Samandağ",
+      "kind": "turbe",
+      "lat": 36.08162,
+      "lon": 35.9463,
+      "why": "Samandağ kıyısındaki türbe, her yıl 5-6 Mayıs gecesi Hıdırellez'de binlerce kişiyi toplar; ziyaretçiler türbenin çevresinde dolaşıp dileklerini kâğıda yazarak suya bırakır.",
+      "sources": [
+        "DHA",
+        "Ensonhaber",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "foods": [
+    {
+      "id": "31-antakya-kunefesi",
+      "name": "Antakya Künefesi",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Tel kadayıf katlarının arasına tuzsuz taze Antakya peyniri konup tepside fırınlanır, sıcakken şerbetlenir; isteğe göre fıstıkla sunulur. 2008'den beri tescilli, 2023'ten beri AB'de de korunuyor.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "CNN Türk",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "31-hatay-humusu",
+      "name": "Hatay Humusu",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Haşlanmış nohut tahin, sarımsak, limon ve tuzla pürüzsüz ezilir; üzerine zeytinyağı, kimyon ve pul biber, isteğe göre tereyağında kavrulmuş çam fıstığı konur. Soğuk ya da ılık yenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "31-antakya-kagit-kebabi",
+      "name": "Antakya Kağıt Kebabı",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Dana döş eti maydanoz, sarımsak, kırmızı biber ve baharatla yoğrulur, yağlı kâğıt üzerine ince yuvarlaklar hâlinde yayılıp taş fırında kısa sürede pişirilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "CNN Türk",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "31-hatay-orugu",
+      "name": "Hatay Oruğu",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Bulgur ve kıymalı hamurun içine cevizli kıyma harcı konur; uzun sivri köfteler ya da tepside katlar hâlinde fırında pişirilir, kızartılmaz.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "goturkiye.com",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "31-hatay-kombesi",
+      "name": "Hatay Kömbesi",
+      "category": "tatli",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Tarçın, yenibahar, karanfil, mahlep ve damla sakızıyla kokulandırılan hamurdan tahta kalıplarla basılan kurabiye; sade, hurmalı ve cevizli çeşitleri vardır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Hürriyet Daily News",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "31-antakya-simidi",
+      "name": "Antakya Simidi",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Yalnızca bir yüzü ıslatılmış susama bandırılan, yaklaşık 20 cm çapında ince halka simit; odun ateşli taş fırında birkaç dakikada pişer, sıcakken tuzlu kimyona batırılarak yenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "31-belen-tava",
+      "name": "Belen Tava",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "İri doğranmış kuzu eti domates, biber, soğan ve sarımsakla toprak güvece dizilir, kuyruk yağı gezdirilip taş fırında pişirilir. Adını Belen geçidinden alır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Cumhuriyet",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "31-samandag-biberi",
+      "name": "Samandağ Biberi",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Samandağ'da yetişen 17-20 cm boyunda uzun, sivri ve çok acı biber; yeşilken de olgunlaşıp kızardığında da hasat edilir. Hasadı yazın sıcak günlerde yapılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "NTV"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "31-dortyol-mandarini",
+      "name": "Dörtyol Mandarini",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Erzin, Dörtyol ve Payas'ta yetiştirilen Satsuma türü Owari çeşidi mandalina; orta iri, basık meyveleri ekim ortasında olgunlaşmaya başlar, kasımda toplanır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Türk Patent tescil belgesi",
+        "İstiklal"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "31-antakya-surku",
+      "name": "Antakya Sürkü (Antakya Çökeleği)",
+      "category": "peynir",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Çökeleğin tuz, biber salçası, zahter, kimyon ve acı biberle yoğrulup el ya da kalıpla koni biçiminde şekillendirilmesi, sonra gölgede birkaç gün kurutulmasıyla yapılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "YouTube: Hatay Sandık İçi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "31-hatay-kaytaz-boregi",
+      "name": "Hatay Kaytaz Böreği",
+      "category": "ekmek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Zeytinyağıyla açılan mayalı hamurun üstüne salça, pul biber ve nar ekşisiyle karılmış kıyma yayılıp taş fırında pişirilir; ramazanda iftar sofralarında yaygındır. Kasım 2025'te AB tescili de aldı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Türk Patent haberi",
+        "İşçi Haber",
+        "Hürriyet Daily News"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "31-hatay-muhammarasi",
+      "name": "Hatay Cevizli Biber (Muhammara)",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Közlenip ezilen kırmızı biber; ceviz, tahin, ekmek içi, zeytinyağı, nar ekşisi ve baharatla koyu bir kıvama getirilir. Üstüne ceviz ve zeytinyağı konarak serin sunulur.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "YouTube: Hatay Sandık İçi"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "venues": [
+    {
+      "id": "31-antakya-gastronomi-carsisi",
+      "name": "Antakya Gastronomi Çarşısı",
+      "district": "Antakya",
+      "address": "Odabaşı Mahallesi, Akasya Sokak",
+      "lat": 36.22996,
+      "lon": 36.16659,
+      "foods": [
+        "31-antakya-kunefesi",
+        "31-hatay-kaytaz-boregi",
+        "31-hatay-kombesi",
+        "31-antakya-kagit-kebabi",
+        "31-hatay-humusu"
+      ],
+      "why": "Depremde dükkânı yıkılan lokantacılar için Eylül 2024'te eski Antakya mimarisine göre kurulan 18 lokantalı çarşı; künefe, humus, kaytaz böreği ve kömbe bir arada bulunur. 2025-2026'da da lezzet rehberlerinin ilk durağı.",
+      "sources": [
+        "Hürriyet Daily News",
+        "yemek.com",
+        "DHA",
+        "YouTube: Oğuz Yenihayat",
+        "YouTube: Ayaküstü Lezzetler",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "31-cinaralti-kunefe-yusuf-usta",
+      "name": "Çınaraltı Künefe Yusuf Usta",
+      "district": "Antakya",
+      "address": "Odabaşı Mahallesi, Akasya Sokak, Gastronomi Çarşısı No:11",
+      "lat": 36.22958,
+      "lon": 36.1675,
+      "foods": [
+        "31-antakya-kunefesi"
+      ],
+      "why": "Depremden önce Uzun Çarşı'da çınar altında odun ateşinde künefe yapan dükkân, depremden sonra Gastronomi Çarşısı'na taşınarak yeniden açıldı; 2025 ve 2026 lezzet rehberlerinde künefe için öneriliyor.",
+      "sources": [
+        "yemek.com",
+        "YouTube: Oğuz Yenihayat",
+        "YouTube: Ayaküstü Lezzetler",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ]
+}

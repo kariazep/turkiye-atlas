@@ -1,0 +1,313 @@
+{
+  "schemaVersion": 1,
+  "province": 75,
+  "updatedOn": "2026-12-14",
+  "places": [
+    {
+      "id": "75-cildir-golu",
+      "name": "Çıldır Gölü",
+      "district": "Çıldır",
+      "kind": "gol",
+      "lat": 41.0446,
+      "lon": 43.2556,
+      "why": "Yaklaşık 1.960 m yükseklikteki 123 km²'lik göl Doğu Anadolu'nun en büyük tatlı su göllerindendir. Kışın yüzeyi donar; buz üstünde atlı kızakla gezilir, buz delinerek ağla balık tutulur. En büyük adası Akçakale'de Neolitik dönem kalıntıları vardır.",
+      "sources": [
+        "Wikipedia (en)",
+        "Küre Ansiklopedi",
+        "NTV",
+        "Habertürk",
+        "SERKA (Serhat Kalkınma Ajansı)",
+        "goturkiye.com",
+        "Wikidata",
+        "YouTube: Alp Yollarda"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "75-seytan-kalesi",
+      "name": "Şeytan Kalesi",
+      "district": "Çıldır",
+      "kind": "kale",
+      "lat": 41.15406,
+      "lon": 43.13201,
+      "why": "Çıldır'ın hemen doğusunda, Karaçay Kanyonu'nun ortasındaki sarp kayalığın tepesine kurulmuş kale; içinde 14. yüzyıla tarihlenen tek nefli bir kilise kalıntısı bulunur. Araçtan sonra kısa bir patikayla çıkılır; 2026'da onarım ve çevre düzenlemesi sürüyor.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "Habertürk",
+        "NTV",
+        "SERKA (Serhat Kalkınma Ajansı)",
+        "goturkiye.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "75-ardahan-kalesi",
+      "name": "Ardahan Kalesi",
+      "district": "Merkez",
+      "kind": "kale",
+      "lat": 41.11808,
+      "lon": 42.70371,
+      "why": "Şehrin ortasında, Kura Nehri kıyısındaki kale 16. yüzyıl ortasında Kanuni Sultan Süleyman'ın emriyle bugünkü biçimini aldı. Yaklaşık 745 m'lik surları kare ve çokgen kulelerle desteklenir; duvarlarda Gürcüce yazıtlı taşlar görülür.",
+      "sources": [
+        "Küre Ansiklopedi",
+        "NTV",
+        "Wikipedia (en)",
+        "Habertürk",
+        "Bursa Hakimiyet",
+        "goturkiye.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "75-kinzi-kalesi",
+      "name": "Kinzi Kalesi",
+      "district": "Merkez",
+      "kind": "kale",
+      "lat": 41.06359,
+      "lon": 42.37566,
+      "why": "Ardahan'ın yaklaşık 30 km batısında, Bağdaşen köyünün üstündeki sırtta duran 17x25 metrelik küçük dikdörtgen kale; Urartu dönemine tarihlenir. Köyden yürüyerek çıkılır, kalıntılar serbestçe gezilir.",
+      "sources": [
+        "SERKA (Serhat Kalkınma Ajansı)",
+        "castles.nl",
+        "yolcu360",
+        "goturkiye.com",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "75-ataturk-silueti",
+      "name": "Atatürk Silüeti",
+      "district": "Damal",
+      "kind": "doga",
+      "lat": 41.36584,
+      "lon": 42.80977,
+      "why": "Haziran ve temmuzda açık havalı akşamlarda bir tepenin gölgesi Karadağ yamacına Atatürk'ün profili gibi düşer. 1954'te bir çobanın fark ettiği görüntü için 1995'ten beri her temmuz Damal'da şenlik düzenlenir.",
+      "sources": [
+        "NTV",
+        "SERKA (Serhat Kalkınma Ajansı)",
+        "yolcu360",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "75-kol-kalesi",
+      "name": "Kol Kalesi",
+      "district": "Posof",
+      "kind": "kale",
+      "lat": 41.44159,
+      "lon": 42.6307,
+      "why": "Posof'un yaklaşık 6 km batısında, Kol köyü üstündeki yüksek tepede kurulu Orta Çağ kalesi; Gürcü kaynaklarında 10. yüzyıl başında anılır ve 914'te 28 günlük bir kuşatmaya dayandığı yazılır. Bugün büyük bölümü yıkıktır.",
+      "sources": [
+        "Wikipedia (en)",
+        "SERKA (Serhat Kalkınma Ajansı)",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "75-ramazan-tabyasi",
+      "name": "Ramazan Tabyası",
+      "district": "Merkez",
+      "kind": "tarihi-alan",
+      "lat": 41.15197,
+      "lon": 42.71364,
+      "why": "Şehrin yaklaşık 5 km kuzeyinde, Yıldızlı Dağ'daki savunma yapısı 1877-1878 Osmanlı-Rus Savaşı'nda önemli rol oynadı. Birbirine bağlı tonozlu hücrelerden oluşan U planlı tabyadan şehir, kale ve Kura ovası görülür.",
+      "sources": [
+        "TRT Haber",
+        "Küre Ansiklopedi",
+        "SERKA (Serhat Kalkınma Ajansı)",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "75-altas-kalesi",
+      "name": "Altaş (Ur) Kalesi",
+      "district": "Merkez",
+      "kind": "kale",
+      "lat": 41.16051,
+      "lon": 42.88182,
+      "why": "Ardahan-Hanak yolu üzerindeki Altaş köyünün yanında yükselen kale kalıntısı; daha eski bir yapının üzerine kurulduğu düşünülür. Özel araçla ulaşılır.",
+      "sources": [
+        "SERKA (Serhat Kalkınma Ajansı)",
+        "yolcu360",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "75-kirnav-kalesi",
+      "name": "Kırnav Kalesi",
+      "district": "Hanak",
+      "kind": "kale",
+      "lat": 41.20017,
+      "lon": 42.83997,
+      "why": "Ardahan-Hanak yolu üzerinde, Hanak'a yaklaşık 5 km uzaklıktaki alçak tepede yüksek surlu kale; kabaca üçgen planlıdır. Duvar tekniği Ardahan Kalesi'ne benzediği için 16. yüzyıl Osmanlı yapısı olabileceği düşünülür; serbestçe gezilir.",
+      "sources": [
+        "castles.nl",
+        "SERKA (Serhat Kalkınma Ajansı)",
+        "Küre Ansiklopedi",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "foods": [
+    {
+      "id": "75-ardahan-kaz-eti",
+      "name": "Ardahan Kaz Eti",
+      "category": "yemek",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Yazı yaylada otlayan, sonbaharda tahılla beslenen kazlar kış başında kesilir, tuzlanıp dondurucu soğukta günlerce kurutulur. Haşlanıp tandırda ya da fırında kendi yağıyla pişirilir, yağlı bulgur pilavıyla yenir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "SERKA (Serhat Kalkınma Ajansı)",
+        "Habertürk"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "75-hanak-tel-peyniri",
+      "name": "Hanak Tel Peyniri",
+      "category": "peynir",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Hanak'ta yalnızca haziran-eylül arası sağılan sütten yapılır; teleme sıcak peynir suyunda yoğrulup halka halka çekilerek ince tellere ayrılır, kaya tuzuyla hazırlanan salamurada bekletilir.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "TRT Haber"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "75-ardahan-cicek-bali",
+      "name": "Ardahan Çiçek Balı",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Kafkas arılarının Ardahan yaylalarındaki çok çeşitli bitkinin çiçeğinden topladığı, açık ve parlak renkli bal.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "SERKA (Serhat Kalkınma Ajansı)",
+        "Habertürk",
+        "yolcu360",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "75-posof-elmasi",
+      "name": "Posof Elması (Badele Elması)",
+      "category": "meyve",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Yalnızca Posof'ta yetişen, kabuğu gibi eti de kırmızı olan yerel elma; mevsiminde satılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Hürriyet",
+        "SERKA (Serhat Kalkınma Ajansı)",
+        "Habertürk",
+        "Daily Sabah"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "75-posof-fasulyesi",
+      "name": "Posof Fasulyesi",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "menşe",
+      "description": "Posof'un ilin geri kalanından ılıman ikliminde yetişen iri, beyaz, parlak fasulye; çabuk pişer ve pişerken kabuğunu atmaz. Yörede kuru ve taze fasulye yemeklerinde kullanılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Slow Food Lezzet Arşivi",
+        "TRT Haber"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "75-ardahan-kavilca-bugdayi",
+      "name": "Ardahan Kavılca Buğdayı",
+      "category": "diger",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Yörede yüzyıllardır ekilen, unutulmaya yüz tutmuşken üretimi yeniden desteklenen eski bir buğday; taneleri sert ve ovaldir, yerel ekmek ve pilavlarda kullanılır.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "NTV",
+        "Küre Ansiklopedi",
+        "Cumhuriyet"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "75-gole-kasari",
+      "name": "Göle Kaşarı",
+      "category": "peynir",
+      "registered": false,
+      "registrationType": null,
+      "description": "Yayla otlarıyla beslenen ineklerin sütünden yapılan sarı kaşar; teleme sıcak suda yoğrulup şekillendirilir, çam tezgâhlarda serin depolarda olgunlaştırılır. Ardahan, Kars Kaşarı menşe adının coğrafi sınırı içindedir.",
+      "sources": [
+        "SERKA (Serhat Kalkınma Ajansı)",
+        "Habertürk",
+        "goturkiye.com",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "75-hingel",
+      "name": "Hıngel (Hinkal)",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Yumurtalı hamurdan kesilen yuvarlaklar biberli patates püresiyle doldurulup kapatılır, tuzlu suda haşlanır ve üstüne kızdırılmış tereyağı dökülerek sunulur.",
+      "sources": [
+        "SERKA (Serhat Kalkınma Ajansı)",
+        "yolcu360"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "75-ayran-asi",
+      "name": "Ayran Aşı",
+      "category": "corba",
+      "registered": false,
+      "registrationType": null,
+      "description": "Bir gece ıslatılıp haşlanan yarma buğday ve nohut, tuzlanmış süzme yoğurtla birleştirilir; sıcak ya da soğuk yenir, isteğe göre nane eklenir.",
+      "sources": [
+        "SERKA (Serhat Kalkınma Ajansı)",
+        "Habertürk"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "75-cildir-golu-baligi",
+      "name": "Çıldır Gölü Balığı (Sarı Balık)",
+      "category": "yemek",
+      "registered": false,
+      "registrationType": null,
+      "description": "Kışın donmuş Çıldır Gölü'nde buz delinerek ağla tutulan göl balığı; mısır ununa bulanıp kızartılır.",
+      "sources": [
+        "Habertürk",
+        "SERKA (Serhat Kalkınma Ajansı)",
+        "Küre Ansiklopedi",
+        "YouTube: Hatay Sandık İçi"
+      ],
+      "verifiedOn": "2026-12-14"
+    }
+  ],
+  "venues": []
+}

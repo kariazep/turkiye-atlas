@@ -1,0 +1,5033 @@
+{
+  "attribution": "Wikidata, CC0 1.0",
+  "fetchedOn": "2026-12-20",
+  "iso": "TR-70",
+  "count": 501,
+  "items": [
+    {
+      "qid": "Q130691932",
+      "label": "Abbas Çeşmesi",
+      "description": "Karaman merkezde çeşme",
+      "lat": 37.1770439,
+      "lon": 33.2229233,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q34940763",
+      "label": "Abbasoluk Pınarı",
+      "description": "spring in Karaman Province, Turkey",
+      "lat": 36.762222222,
+      "lon": 32.799166666,
+      "instanceOf": [
+        "kaynak"
+      ]
+    },
+    {
+      "qid": "Q34940871",
+      "label": "Acıelma Çeşmesi",
+      "description": "spring in Karaman Province, Turkey",
+      "lat": 36.956666666,
+      "lon": 33.140555555,
+      "instanceOf": [
+        "kaynak"
+      ]
+    },
+    {
+      "qid": "Q32149157",
+      "label": "Ada Deresi",
+      "description": "Karaman, Türkiye'de nehir",
+      "lat": 36.966666666,
+      "lon": 32.966666666,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q4678209",
+      "label": "Adaköy",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 36.916111111,
+      "lon": 32.8975,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q130691954",
+      "label": "Adıgüzel Sokak Çeşmesi",
+      "description": "Karaman merkezde çeşme",
+      "lat": 37.1843681,
+      "lon": 33.2157669,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q31533775",
+      "label": "Adras Dağı",
+      "description": "Türkiye'de dağ",
+      "lat": 36.6127,
+      "lon": 33.1349,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q6891520",
+      "label": "Ağaççatı",
+      "description": "Ermenek, Karaman, Türkiye'de köy",
+      "lat": 36.585102,
+      "lon": 32.966259,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4833357",
+      "label": "Ağaçyurdu",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 36.991111111,
+      "lon": 33.230555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4833409",
+      "label": "Ağılönü",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.236388888,
+      "lon": 33.373888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10736678",
+      "label": "Ağızboğaz",
+      "description": "Ayrancı, Karaman, Türkiye'de köy",
+      "lat": 37.40912905,
+      "lon": 33.837587539,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131390489",
+      "label": "Ahmet Paşa Türbesi",
+      "description": "Karaman merkezde türbe",
+      "lat": 37.174349,
+      "lon": 33.2101181,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q10731223",
+      "label": "Akarköy",
+      "description": "Kazımkarabekir, Karaman, Türkiye'de köy",
+      "lat": 37.251388888,
+      "lon": 32.836111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q127632912",
+      "label": "Akarköy Camii",
+      "description": "Kazımkarabekir, Karaman'da cami",
+      "lat": 37.2503662,
+      "lon": 32.8371887,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q139437083",
+      "label": "Akarköy Örenyeri",
+      "description": "Kazımkarabekir'de tarihi yapı",
+      "lat": 37.2500763,
+      "lon": 32.837513,
+      "instanceOf": [
+        "tarihî bina"
+      ]
+    },
+    {
+      "qid": "Q49319032",
+      "label": "Akça İni",
+      "lat": 37.075555555,
+      "lon": 33.429444444,
+      "instanceOf": [
+        "mağara"
+      ]
+    },
+    {
+      "qid": "Q4702057",
+      "label": "Akçaalan",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 36.944166666,
+      "lon": 32.881666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4702089",
+      "label": "Akçaşehir",
+      "description": "Karaman merkez ilçesinde bir belde",
+      "lat": 37.449776,
+      "lon": 33.495239,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q127632921",
+      "label": "Akçaşehir Camii",
+      "description": "Merkez, Karaman'da cami",
+      "lat": 37.4505615,
+      "lon": 33.4953957,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q31386095",
+      "label": "Akdağ",
+      "description": "Karaman, Türkiye'de tepe",
+      "lat": 37.1376,
+      "lon": 32.9874,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q49318667",
+      "label": "Akgöl (tuz gölü)",
+      "lat": 37.514166666,
+      "lon": 33.717222222,
+      "instanceOf": [
+        "tuz gölü"
+      ]
+    },
+    {
+      "qid": "Q10731356",
+      "label": "Akpınar",
+      "description": "Ayrancı, Karaman, Türkiye'de köy",
+      "lat": 37.166944444,
+      "lon": 33.868333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10731361",
+      "label": "Akpınar",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.033333333,
+      "lon": 33.416666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q32201066",
+      "label": "Aksuvat Deresi",
+      "description": "Türkiye'de bir nehir",
+      "lat": 37.098055555,
+      "lon": 33.753055555,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q120907725",
+      "label": "Aktekke Camii",
+      "description": "Karaman'ın merkez ilçesinde tarihi cami",
+      "lat": 37.182805555,
+      "lon": 33.213694444,
+      "instanceOf": [
+        "cami",
+        "mevlevihane"
+      ]
+    },
+    {
+      "qid": "Q127632970",
+      "label": "Alaaddin Bey Camii",
+      "description": "Merkez, Karaman'da cami",
+      "lat": 37.1809731,
+      "lon": 33.2082787,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q34941498",
+      "label": "Alabez Pınarı",
+      "description": "spring in Karaman Province, Turkey",
+      "lat": 36.806388888,
+      "lon": 32.769722222,
+      "instanceOf": [
+        "kaynak"
+      ]
+    },
+    {
+      "qid": "Q10731838",
+      "label": "Alaçatı",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.260555555,
+      "lon": 33.325833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q121074395",
+      "label": "Alaeddin Bey Türbesi",
+      "description": "Karaman'daki bir kümbet",
+      "lat": 37.181,
+      "lon": 33.208138888,
+      "instanceOf": [
+        "kümbet",
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q31532125",
+      "label": "Altıntaş Dağı",
+      "description": "Türkiye'de dağ",
+      "lat": 36.805,
+      "lon": 32.8058,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q10732472",
+      "label": "Ambar",
+      "description": "Ayrancı, Karaman, Türkiye'de köy",
+      "lat": 37.478055555,
+      "lon": 33.629166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q32227848",
+      "label": "Andihari Deresi",
+      "description": "Türkiye'de bir nehir",
+      "lat": 37.3,
+      "lon": 33.8,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q127633059",
+      "label": "Arapoğlu Camii",
+      "description": "Merkez, Karaman'da cami",
+      "lat": 37.1795845,
+      "lon": 33.2203369,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q130691921",
+      "label": "Arapoğlu Çeşmesi",
+      "description": "Karaman merkezde çeşme",
+      "lat": 37.1797943,
+      "lon": 33.2201462,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q127633061",
+      "label": "Arapşah Camii",
+      "description": "Ermenek, Karaman'da cami",
+      "lat": 36.641346,
+      "lon": 32.8945541,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q4788346",
+      "label": "Ardıçkaya",
+      "description": "Ermenek, Karaman, Türkiye'de köy",
+      "lat": 36.551388888,
+      "lon": 32.751666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q32129246",
+      "label": "Ardıçlık Tepe",
+      "description": "Karaman, Türkiye'de tepe",
+      "lat": 37.4551,
+      "lon": 33.7122,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q32237421",
+      "label": "Armutlu Dere",
+      "description": "Türkiye'de bir nehir",
+      "lat": 37.292777777,
+      "lon": 33.970833333,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q31531775",
+      "label": "Arpakurusu Dağı",
+      "description": "Türkiye'de dağ",
+      "lat": 37.083333333,
+      "lon": 33.933333333,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q31585431",
+      "label": "Asar Dağı",
+      "description": "mountain in Karaman Province, Turkey",
+      "lat": 36.61211,
+      "lon": 32.75135,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q794735",
+      "label": "Aşağı Çağlar",
+      "description": "Ermenek, Karaman, Türkiye'de köy",
+      "lat": 36.722103,
+      "lon": 32.793137,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6888472",
+      "label": "Aşağıakın",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 36.893611111,
+      "lon": 33.022222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10736784",
+      "label": "Aşağıkızılca",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 36.983888888,
+      "lon": 32.81,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q130691955",
+      "label": "Aşiran Çeşmesi",
+      "description": "Karaman merkezde çeşme",
+      "lat": 37.1754341,
+      "lon": 33.2209778,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q49325469",
+      "label": "Atatürk Ormanı (Karaman)",
+      "lat": 37.105,
+      "lon": 33.220277777,
+      "instanceOf": [
+        "orman"
+      ]
+    },
+    {
+      "qid": "Q132752836",
+      "label": "Atlas Han, Karaman",
+      "description": "Ayrancı'da kervansaray",
+      "lat": 37.3560448,
+      "lon": 33.6281891,
+      "instanceOf": [
+        "kervansaray"
+      ]
+    },
+    {
+      "qid": "Q127634722",
+      "label": "Attariye Camii",
+      "description": "Merkez, Karaman'da cami",
+      "lat": 37.1819992,
+      "lon": 33.2159996,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q31531534",
+      "label": "Avdan Dağı",
+      "description": "mountain in Karaman Province, Turkey",
+      "lat": 37.0358,
+      "lon": 33.6517,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q6902942",
+      "label": "Aybastı",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.0025,
+      "lon": 33.106388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q49127949",
+      "label": "Aygan Geçidi",
+      "lat": 36.985277777,
+      "lon": 33.025555555,
+      "instanceOf": [
+        "geçit"
+      ]
+    },
+    {
+      "qid": "Q130022",
+      "label": "Ayrancı",
+      "description": "Karaman ilinin ilçesi",
+      "lat": 37.36194444,
+      "lon": 33.68916667,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q1958426",
+      "label": "Ayrancı (ilçe)",
+      "description": "district of Turkey",
+      "lat": 37.35,
+      "lon": 33.683333333,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q1089288",
+      "label": "Ayrancı Barajı",
+      "description": "dam in Ayrancı, Karaman, Turkey",
+      "lat": 37.33611,
+      "lon": 33.7266,
+      "instanceOf": [
+        "baraj"
+      ]
+    },
+    {
+      "qid": "Q133246768",
+      "label": "Ayrancı Kalkanlı Mezarlığı",
+      "description": "Ayrancı'da mezarlık",
+      "lat": 37.533499,
+      "lon": 33.601213,
+      "instanceOf": [
+        "mezarlık"
+      ]
+    },
+    {
+      "qid": "Q131402873",
+      "label": "Ayrancı Köprüsü",
+      "description": "Ayrancı'da köprü",
+      "lat": 37.36465,
+      "lon": 33.699573,
+      "instanceOf": [
+        "köprü"
+      ]
+    },
+    {
+      "qid": "Q43398809",
+      "label": "Ayrancı Tren İstasyonu",
+      "description": "Karaman, Türkiye'de bir tren istasyonu",
+      "lat": 37.370932828,
+      "lon": 33.666384016,
+      "instanceOf": [
+        "tarihî bina",
+        "tren istasyonu",
+        "yerüstü tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q31389539",
+      "label": "Azı Tepe",
+      "description": "Karaman, Türkiye'de tepe",
+      "lat": 36.8687,
+      "lon": 32.9257,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q6875399",
+      "label": "Bademli",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 36.933611111,
+      "lon": 33.138333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q32472142",
+      "label": "Bağbelen Deresi",
+      "description": "Türkiye'de bir nehir",
+      "lat": 36.641111111,
+      "lon": 33.011111111,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q32472197",
+      "label": "Bağırsak Dere",
+      "description": "Karaman, Türkiye'de nehir",
+      "lat": 37.236388888,
+      "lon": 34.057777777,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q4851155",
+      "label": "Balkusan",
+      "description": "Ermenek, Karaman, Türkiye'de köy",
+      "lat": 36.779166666,
+      "lon": 32.886388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q49585111",
+      "label": "Barlı Düzü",
+      "description": "lowland in Turkey",
+      "lat": 37.339166666,
+      "lon": 33.464444444,
+      "instanceOf": [
+        "ova"
+      ]
+    },
+    {
+      "qid": "Q6860686",
+      "label": "Barutkavuran",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.192777777,
+      "lon": 33.3675,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131902256",
+      "label": "Başdağ Kalesi",
+      "description": "Karaman merkezde kale",
+      "lat": 37.3732872,
+      "lon": 33.1589966,
+      "instanceOf": [
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q133859867",
+      "label": "Başdağ Kalesi Roma Havuzu",
+      "description": "Karaman merkezde sarnıç",
+      "lat": 37.3724022,
+      "lon": 33.1563835,
+      "instanceOf": [
+        "sarnıç"
+      ]
+    },
+    {
+      "qid": "Q6853511",
+      "label": "Başkışla",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.11194444,
+      "lon": 32.96138889,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q49277253",
+      "label": "Başyayla",
+      "description": "hilly region and summer colony in Turkey",
+      "lat": 36.753333333,
+      "lon": 32.680277777,
+      "instanceOf": [
+        "yayla"
+      ]
+    },
+    {
+      "qid": "Q692401",
+      "label": "Başyayla",
+      "description": "Karaman ilçesi",
+      "lat": 36.75333333,
+      "lon": 32.67805556,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q4040233",
+      "label": "Başyayla (ilçe)",
+      "description": "district of Karaman, south-central Turkey",
+      "lat": 36.75,
+      "lon": 32.683333333,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q6063960",
+      "label": "Bayırköy",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 36.9275,
+      "lon": 32.906666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q127634842",
+      "label": "Bedrettin İbrahim Bey Camii",
+      "description": "Merkez, Karaman'da cami",
+      "lat": 37.1813469,
+      "lon": 33.2061348,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q32476020",
+      "label": "Bekâr Deresi",
+      "description": "Türkiye'de bir nehir",
+      "lat": 37.298055555,
+      "lon": 33.6275,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q10739292",
+      "label": "Berendi",
+      "description": "Ayrancı, Karaman, Türkiye'de köy",
+      "lat": 37.271645309,
+      "lon": 34.048647143,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34835334",
+      "label": "Beşardıç Tepesi",
+      "description": "Karaman, Türkiye'de tepe",
+      "lat": 37.116666666,
+      "lon": 33.65,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q6847056",
+      "label": "Beydili",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.35138889,
+      "lon": 33.31694444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131402659",
+      "label": "Bıçakçı Köprüsü",
+      "description": "Karaman merkezde köprü",
+      "lat": 36.947337,
+      "lon": 33.039,
+      "instanceOf": [
+        "köprü"
+      ]
+    },
+    {
+      "qid": "Q863532",
+      "label": "Binbirkilise",
+      "description": "Karaman merkezde yerleşke",
+      "lat": 37.431340233,
+      "lon": 33.117134806,
+      "instanceOf": [
+        "arkeolojik sit",
+        "insan yerleşimi",
+        "miras",
+        "tarihi mekân"
+      ]
+    },
+    {
+      "qid": "Q31529798",
+      "label": "Bolkar Dağları",
+      "description": "mountain in Karaman Province, Turkey",
+      "lat": 37.174444444,
+      "lon": 34.0425,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q6838028",
+      "label": "Bostanözü",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 36.941111111,
+      "lon": 33.0075,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q132134074",
+      "label": "Boyahane Camii",
+      "description": "Karaman merkezde cami",
+      "lat": 37.1805573,
+      "lon": 33.2204552,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q6837561",
+      "label": "Boyalı",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.056388888,
+      "lon": 33.183055555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6837008",
+      "label": "Boyalık",
+      "description": "Ermenek, Karaman, Türkiye'de köy",
+      "lat": 36.606111111,
+      "lon": 32.732222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31585415",
+      "label": "Boz Dağ",
+      "lat": 36.461666666,
+      "lon": 32.7975,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q31585493",
+      "label": "Boz Dağ",
+      "lat": 36.8666,
+      "lon": 32.7963,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q31529538",
+      "label": "Boz Dağ (Karaman)",
+      "description": "mountain in Karaman Province, Turkey",
+      "lat": 37.3996,
+      "lon": 33.5682,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q10741005",
+      "label": "Bozkandak",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.117222222,
+      "lon": 32.842777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10741034",
+      "label": "Bozyaka",
+      "description": "Başyayla, Karaman, Türkiye'de köy",
+      "lat": 36.733611111,
+      "lon": 32.698611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6825260",
+      "label": "Böğecik",
+      "description": "Ayrancı, Karaman, Türkiye'de köy",
+      "lat": 37.453055555,
+      "lon": 33.841944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q125201456",
+      "label": "Böğecik Tren İstasyonu",
+      "description": "Ayrancı'da tren istasyonu",
+      "lat": 37.455356446,
+      "lon": 33.877867804,
+      "instanceOf": [
+        "tarihî bina",
+        "tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q6825513",
+      "label": "Bölükyazı",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.216111111,
+      "lon": 33.106944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6830772",
+      "label": "Bucakkışla",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 36.956111111,
+      "lon": 33.028333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q55576625",
+      "label": "Bucakkışla Bucağı",
+      "description": "sub-district (bucak) in Turkey",
+      "lat": 36.970555555,
+      "lon": 33.040555555,
+      "instanceOf": [
+        "ülkelerin üçüncü seviye idari alt bölümü"
+      ]
+    },
+    {
+      "qid": "Q10741832",
+      "label": "Buğdaylı",
+      "description": "Ayrancı, Karaman, Türkiye'de köy",
+      "lat": 37.251666666,
+      "lon": 33.756111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6828315",
+      "label": "Burhan",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.078888888,
+      "lon": 33.073611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4827239",
+      "label": "Burunoba",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.450555555,
+      "lon": 33.3425,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31389531",
+      "label": "Burunyatak Sırtı",
+      "lat": 36.9039,
+      "lon": 32.843,
+      "instanceOf": [
+        "Sırt"
+      ]
+    },
+    {
+      "qid": "Q31528760",
+      "label": "Buzlu Dağ",
+      "description": "Türkiye'de dağ",
+      "lat": 37.1675,
+      "lon": 32.9708,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q131390851",
+      "label": "Büklü Baba Sultan Türbesi",
+      "description": "Sarıveliler'de türbe",
+      "lat": 36.622839,
+      "lon": 32.627006,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q32177457",
+      "label": "Büyükçal Tepe",
+      "description": "Karaman, Türkiye'de tepe",
+      "lat": 37.0144,
+      "lon": 33.0265,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q10742975",
+      "label": "Büyükkarapınar",
+      "description": "Başyayla, Karaman, Türkiye'de köy",
+      "lat": 36.685555555,
+      "lon": 32.686388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10742985",
+      "label": "Büyükkoraş",
+      "description": "Ayrancı, Karaman, Türkiye'de köy",
+      "lat": 37.121064825,
+      "lon": 33.705407646,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q4159913",
+      "label": "Can Hasan 1",
+      "description": "Karaman merkezde höyük",
+      "lat": 37.263,
+      "lon": 33.3313,
+      "instanceOf": [
+        "arkeolojik sit"
+      ]
+    },
+    {
+      "qid": "Q131390492",
+      "label": "Canbaz Gazi Abdurrahman Efendi Türbesi Karaman",
+      "description": "Karaman merkezde türbe",
+      "lat": 37.18253,
+      "lon": 33.2170968,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q139422393",
+      "label": "Canhasan Höyük 1",
+      "description": "Karaman merkezde höyük",
+      "lat": 37.264863158,
+      "lon": 33.328769851,
+      "instanceOf": [
+        "höyük"
+      ]
+    },
+    {
+      "qid": "Q139422394",
+      "label": "Canhasan Höyük 3",
+      "description": "Karaman merkezde höyük",
+      "lat": 37.268818586,
+      "lon": 33.322136593,
+      "instanceOf": [
+        "höyük"
+      ]
+    },
+    {
+      "qid": "Q31585559",
+      "label": "Cedik Dağ",
+      "description": "Türkiye'de dağ",
+      "lat": 36.9927,
+      "lon": 32.97565,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q6814954",
+      "label": "Cerit",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 36.959444444,
+      "lon": 33.185833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10748938",
+      "label": "Civandere",
+      "description": "Sarıveliler, Karaman, Türkiye'de köy",
+      "lat": 36.683333333,
+      "lon": 32.559722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10748944",
+      "label": "Civler",
+      "description": "Sarıveliler, Karaman, Türkiye'de köy",
+      "lat": 36.666944444,
+      "lon": 32.583888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q49171065",
+      "label": "Ça Beleni",
+      "lat": 37.238055555,
+      "lon": 33.529166666,
+      "instanceOf": [
+        "geçit"
+      ]
+    },
+    {
+      "qid": "Q34823119",
+      "label": "Çakır Dağ",
+      "description": "Türkiye'de dağ",
+      "lat": 37.3858,
+      "lon": 33.4342,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q4827263",
+      "label": "Çakırbağ",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.190833333,
+      "lon": 33.139722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6491606",
+      "label": "Çamlıca",
+      "description": "Ermenek, Karaman, Türkiye'de köy",
+      "lat": 36.615833333,
+      "lon": 33.023333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q130691956",
+      "label": "Çarşı Çeşmesi",
+      "description": "Karaman merkezde çeşme",
+      "lat": 37.1836472,
+      "lon": 33.2173233,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q6487373",
+      "label": "Çatak",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.0125,
+      "lon": 32.966944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34824090",
+      "label": "Çatal Dağ (Karaman)",
+      "description": "mountain in Karaman Province, Turkey",
+      "lat": 37.0517,
+      "lon": 33.5675,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q6006651",
+      "label": "Çatalbadem",
+      "description": "village in Ermenek, Karaman, south-central Turkey",
+      "lat": 36.4838442,
+      "lon": 32.9099213,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34828567",
+      "label": "Çatalharman Tepe",
+      "description": "Karaman, Türkiye'de tepe",
+      "lat": 36.9094,
+      "lon": 32.8051,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q6485551",
+      "label": "Çatköy",
+      "description": "Ayrancı, Karaman, Türkiye'de köy",
+      "lat": 37.187718533,
+      "lon": 33.895964644,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34824381",
+      "label": "Çavdar Dağı",
+      "description": "Türkiye'de dağ",
+      "lat": 37.133333333,
+      "lon": 33.983333333,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q6484990",
+      "label": "Çavuş",
+      "description": "Ermenek, Karaman, Türkiye'de köy",
+      "lat": 36.581131,
+      "lon": 32.9355133,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10839145",
+      "label": "Çavuşpınarı",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.129722222,
+      "lon": 33.147777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q132134075",
+      "label": "Çelebi Camii",
+      "description": "Karaman merkezde cami",
+      "lat": 37.1799011,
+      "lon": 33.2168999,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q130691935",
+      "label": "Çelebi Çeşmesi",
+      "description": "Karaman merkezde çeşme",
+      "lat": 37.1806107,
+      "lon": 33.2175713,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q34818851",
+      "label": "Çet Dağı",
+      "description": "Türkiye'de dağ",
+      "lat": 37.4769,
+      "lon": 33.1986,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q34818901",
+      "label": "Çevlik Dağı",
+      "description": "Türkiye'de dağ",
+      "lat": 36.913888888,
+      "lon": 33.026111111,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q34829362",
+      "label": "Çiçekini Tepesi",
+      "description": "Karaman, Türkiye'de tepe",
+      "lat": 36.526944444,
+      "lon": 33.092777777,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q6471828",
+      "label": "Çiğdemli",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.235555555,
+      "lon": 33.127777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q127635195",
+      "label": "Çiğdemli Camii",
+      "description": "Merkez, Karaman'da cami",
+      "lat": 37.2350273,
+      "lon": 33.1282196,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q6474208",
+      "label": "Çimenkuyu",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.059166666,
+      "lon": 33.510555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q8001596",
+      "label": "Çoğlu",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.428888888,
+      "lon": 33.303888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q132182694",
+      "label": "Çömlektepe Höyük",
+      "description": "Ayrancı'da höyük",
+      "lat": 37.2478485,
+      "lon": 33.7637863,
+      "instanceOf": [
+        "höyük"
+      ]
+    },
+    {
+      "qid": "Q34829552",
+      "label": "Çukurağıl Tepesi",
+      "description": "Karaman, Türkiye'de tepe",
+      "lat": 36.9007,
+      "lon": 33.1278,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q6469219",
+      "label": "Çukurbağ",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.009444444,
+      "lon": 33.010833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6064198",
+      "label": "Çukurköy",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 36.945,
+      "lon": 32.9925,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6803673",
+      "label": "Dağkonak",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.028055555,
+      "lon": 32.952222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q130691917",
+      "label": "Dahak Çeşmesi",
+      "description": "Karaman merkezde çeşme",
+      "lat": 37.1787148,
+      "lon": 33.2209167,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q6808628",
+      "label": "Damlapınar",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.094722222,
+      "lon": 32.863888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10753833",
+      "label": "Daran",
+      "description": "Sarıveliler, Karaman, Türkiye'de köy",
+      "lat": 36.563055555,
+      "lon": 32.68,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31389549",
+      "label": "Davda Tepe",
+      "description": "Karaman, Türkiye'de tepe",
+      "lat": 37.2775,
+      "lon": 33.1513,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q130691912",
+      "label": "Davulcu Çeşmesi",
+      "description": "Karaman merkezde çeşme",
+      "lat": 37.1855507,
+      "lon": 33.2195053,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q32729221",
+      "label": "Değirmen Deresi (Karaman)",
+      "description": "Karaman, Türkiye'de nehir",
+      "lat": 36.996944444,
+      "lon": 33.253888888,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q6786117",
+      "label": "Değirmenbaşı",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 36.97,
+      "lon": 33.249166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q132508560",
+      "label": "Değle",
+      "description": "Karaman ilinin kuzeyinde, Karadağ'ın üzerinde bir örenyeri",
+      "lat": 37.431388888,
+      "lon": 33.116666666,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q32726094",
+      "label": "Deli Çayı",
+      "description": "Karaman, Türkiye'de nehir",
+      "lat": 37.162777777,
+      "lon": 33.155555555,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q2885106",
+      "label": "Deliçay Barajı",
+      "description": "Karaman'da baraj",
+      "lat": 37.13688,
+      "lon": 33.16815,
+      "instanceOf": [
+        "baraj"
+      ]
+    },
+    {
+      "qid": "Q132735357",
+      "label": "Deliçay Köprüsü",
+      "description": "Karaman merkezde köprü",
+      "lat": 37.163728719,
+      "lon": 33.15507455,
+      "instanceOf": [
+        "köprü",
+        "tarihî bina"
+      ]
+    },
+    {
+      "qid": "Q131390491",
+      "label": "Demir Gömlek Türbesi",
+      "description": "Karaman merkezde türbe",
+      "lat": 37.1763813,
+      "lon": 33.2232991,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q32726668",
+      "label": "Demirler Dere",
+      "description": "Türkiye'de bir nehir",
+      "lat": 37.054444444,
+      "lon": 33.5,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q4827312",
+      "label": "Demiryurt",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.338611111,
+      "lon": 33.058333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q132560369",
+      "label": "Demiryurt Tren İstasyonu",
+      "description": "Karaman merkezde tren istasyonu",
+      "lat": 37.3221779,
+      "lon": 33.0355988,
+      "instanceOf": [
+        "tarihî bina",
+        "tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q134960294",
+      "label": "Derbe",
+      "description": "Karaman merkezde höyük",
+      "lat": 37.3492,
+      "lon": 33.3617,
+      "instanceOf": [
+        "höyük"
+      ]
+    },
+    {
+      "qid": "Q20717624",
+      "label": "Derbe",
+      "description": "ancient city",
+      "lat": 37.438889,
+      "lon": 33.163889,
+      "instanceOf": [
+        "arkeolojik sit",
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q32183461",
+      "label": "Derbe Höyüğü",
+      "description": "Karaman, Türkiye'de tepe",
+      "lat": 37.349179,
+      "lon": 33.3618736,
+      "instanceOf": [
+        "höyük",
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q4827319",
+      "label": "Dereköy",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.126666666,
+      "lon": 33.270555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q132134425",
+      "label": "Dereköy Camii, Karaman",
+      "description": "Karaman merkezde cami, kilise ve manastır",
+      "lat": 37.125679,
+      "lon": 33.2693787,
+      "instanceOf": [
+        "cami",
+        "kilise",
+        "manastır"
+      ]
+    },
+    {
+      "qid": "Q127642873",
+      "label": "Dikbasan Camii",
+      "description": "Merkez, Karaman'da cami",
+      "lat": 37.181027,
+      "lon": 33.216369,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q31525797",
+      "label": "Dikenli Tepe",
+      "description": "Türkiye'de tepe",
+      "lat": 36.5992,
+      "lon": 32.5242,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q4827327",
+      "label": "Dinek",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.386388888,
+      "lon": 33.246944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6025434",
+      "label": "Divle",
+      "description": "Ayrancı, Karaman, Türkiye'de köy",
+      "lat": 37.283495775,
+      "lon": 33.817709668,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q32735829",
+      "label": "Divle Deresi",
+      "description": "Türkiye'de bir nehir",
+      "lat": 37.386111111,
+      "lon": 33.6375,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q10756429",
+      "label": "Dokuzyol",
+      "description": "Ayrancı, Karaman, Türkiye'de köy",
+      "lat": 37.306944444,
+      "lon": 33.620277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q32746727",
+      "label": "Duman Dere",
+      "description": "Türkiye'de bir nehir",
+      "lat": 37.081666666,
+      "lon": 33.125,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q5313904",
+      "label": "Dumlugöze",
+      "description": "Sarıveliler, Karaman, Türkiye'de köy",
+      "lat": 36.552777777,
+      "lon": 32.557222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q5423502",
+      "label": "Egilmez",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.53,
+      "lon": 33.175277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6761999",
+      "label": "Ekinözü",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.320555555,
+      "lon": 33.359722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31524665",
+      "label": "Elma Dağı",
+      "description": "Türkiye'de dağ",
+      "lat": 37.053,
+      "lon": 33.8758,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q6760495",
+      "label": "Elmadağı",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 36.915277777,
+      "lon": 33.157222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6759089",
+      "label": "Elmayurdu",
+      "description": "Ermenek, Karaman, Türkiye'de köy",
+      "lat": 36.6789905,
+      "lon": 32.7037355,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q32750769",
+      "label": "Emdiz Deresi",
+      "description": "Türkiye'de bir nehir",
+      "lat": 36.570277777,
+      "lon": 32.685555555,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q4826917",
+      "label": "Eminler",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.3275,
+      "lon": 33.099166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131741413",
+      "label": "Emir Musa Bey Medresesi",
+      "description": "Karaman merkezde kalıntı, medrese",
+      "lat": 37.1807327,
+      "lon": 33.2069931,
+      "instanceOf": [
+        "medrese"
+      ]
+    },
+    {
+      "qid": "Q49590322",
+      "label": "Ereğli Ovası (Karaman)",
+      "description": "lowland in Turkey",
+      "lat": 37.529444444,
+      "lon": 33.598333333,
+      "instanceOf": [
+        "ova"
+      ]
+    },
+    {
+      "qid": "Q6754654",
+      "label": "Erenkavak",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.046666666,
+      "lon": 33.154722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q32751065",
+      "label": "Erik Deresi",
+      "description": "Türkiye'de bir nehir",
+      "lat": 36.571111111,
+      "lon": 33.071944444,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q32751069",
+      "label": "Erikli Deresi",
+      "description": "Türkiye'de bir nehir",
+      "lat": 37.231944444,
+      "lon": 33.816666666,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q130207",
+      "label": "Ermenek",
+      "description": "Karaman ilçesi",
+      "lat": 36.64027778,
+      "lon": 32.89222222,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q2432620",
+      "label": "Ermenek (ilçe)",
+      "description": "district of Karaman, south-central Turkey",
+      "lat": 36.633333333,
+      "lon": 32.883333333,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q49103341",
+      "label": "Ermenek (ilçe)",
+      "lat": 36.650555555,
+      "lon": 32.896944444,
+      "instanceOf": [
+        "yinelenen Wikimedia sayfası"
+      ]
+    },
+    {
+      "qid": "Q127642997",
+      "label": "Ermenek Akça Mescit",
+      "description": "Ermenek, Karaman'da cami",
+      "lat": 36.6411934,
+      "lon": 32.8874435,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q133236656",
+      "label": "Ermenek Asar Kalesi",
+      "description": "Ermenek'te kale",
+      "lat": 36.6062965,
+      "lon": 32.8039742,
+      "instanceOf": [
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q1355896",
+      "label": "Ermenek Barajı",
+      "description": "Karaman'da baraj",
+      "lat": 36.56817,
+      "lon": 32.96784,
+      "instanceOf": [
+        "arch dam"
+      ]
+    },
+    {
+      "qid": "Q131902093",
+      "label": "Ermenek Kalesi",
+      "description": "Ermenek'te kale",
+      "lat": 36.6425285,
+      "lon": 32.888958,
+      "instanceOf": [
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q134728240",
+      "label": "Ermenek Karapınar Örenyeri",
+      "description": "Ermenek'te anıt mezar, nekropol",
+      "lat": 36.4918365,
+      "lon": 32.9567528,
+      "instanceOf": [
+        "anıt mezar",
+        "Nekropol"
+      ]
+    },
+    {
+      "qid": "Q49460461",
+      "label": "Ermenek Kömür İşletmesi",
+      "lat": 36.65,
+      "lon": 32.798888888,
+      "instanceOf": [
+        "maden"
+      ]
+    },
+    {
+      "qid": "Q127642999",
+      "label": "Ermenek Meydan Camii",
+      "description": "Ermenek, Karaman'da cami",
+      "lat": 36.6403389,
+      "lon": 32.885006,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q97947288",
+      "label": "Ermenek Ulu Cami",
+      "description": "Ermenek, Karaman'daki bir cami",
+      "lat": 36.641361111,
+      "lon": 32.890277777,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q6746890",
+      "label": "Eskice",
+      "description": "Ermenek, Karaman, Türkiye'de köy",
+      "lat": 36.614722222,
+      "lon": 32.996666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q32751250",
+      "label": "Eskiçay Deresi",
+      "description": "Türkiye'de bir nehir",
+      "lat": 37.185555555,
+      "lon": 33.086111111,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q49171562",
+      "label": "Eşekini Boğazı",
+      "lat": 36.516666666,
+      "lon": 32.733333333,
+      "instanceOf": [
+        "mountain saddle"
+      ]
+    },
+    {
+      "qid": "Q10759841",
+      "label": "Evsin",
+      "description": "Ermenek, Karaman, Türkiye'de köy",
+      "lat": 36.591111111,
+      "lon": 33.111388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q116923887",
+      "label": "Fariske",
+      "description": "settlement in Turkey",
+      "lat": 36.61667,
+      "lon": 32.63333,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q32751901",
+      "label": "Fariske Deresi",
+      "description": "Türkiye'de bir nehir",
+      "lat": 36.566666666,
+      "lon": 32.716666666,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q32752157",
+      "label": "Fesleğen Deresi",
+      "description": "Türkiye'de bir nehir",
+      "lat": 36.765833333,
+      "lon": 32.653333333,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q131902811",
+      "label": "Gazi Mustafa Kemal İlkokulu, Karaman",
+      "description": "Karaman merkezde okul",
+      "lat": 37.1847496,
+      "lon": 33.2131195,
+      "instanceOf": [
+        "okul",
+        "okul binası"
+      ]
+    },
+    {
+      "qid": "Q31389560",
+      "label": "Gedik Tepe",
+      "description": "Karaman, Türkiye'de tepe",
+      "lat": 37.2695,
+      "lon": 33.9292,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q35455523",
+      "label": "Gelebili Pınar",
+      "description": "spring in Karaman Province, Turkey",
+      "lat": 37.100555555,
+      "lon": 33.703888888,
+      "instanceOf": [
+        "kaynak"
+      ]
+    },
+    {
+      "qid": "Q132752649",
+      "label": "Gelendi Hanı",
+      "description": "Karaman merkezde kervansaray",
+      "lat": 36.855225369,
+      "lon": 32.941772213,
+      "instanceOf": [
+        "kervansaray"
+      ]
+    },
+    {
+      "qid": "Q32765623",
+      "label": "Geleri Deresi",
+      "description": "Türkiye'de bir nehir",
+      "lat": 37.287222222,
+      "lon": 33.791666666,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q135392831",
+      "label": "Göç Anıtı",
+      "description": "Karaman merkezde heykel",
+      "lat": 37.1931763,
+      "lon": 33.2150078,
+      "instanceOf": [
+        "boy heykeli"
+      ]
+    },
+    {
+      "qid": "Q10763823",
+      "label": "Göçer",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.050555555,
+      "lon": 32.910555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1090497",
+      "label": "Gödet Barajı",
+      "description": "Karaman'da baraj",
+      "lat": 37.11638,
+      "lon": 33.27801,
+      "instanceOf": [
+        "baraj"
+      ]
+    },
+    {
+      "qid": "Q6720334",
+      "label": "Gökçe",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.065,
+      "lon": 33.29,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q127643117",
+      "label": "Gökçe Köyü Camii",
+      "description": "Merkez, Karaman'da cami",
+      "lat": 37.0651093,
+      "lon": 33.2904587,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q5626536",
+      "label": "Gökçekent",
+      "description": "Ermenek, Karaman, Türkiye'de köy",
+      "lat": 36.5375,
+      "lon": 32.85694444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6007944",
+      "label": "Gökçeseki",
+      "description": "Ermenek, Karaman, Türkiye'de köy",
+      "lat": 36.618611111,
+      "lon": 33.026388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139436008",
+      "label": "Gökçeseki Örenyeri",
+      "description": "Ermenek'te kaya yerleşimi",
+      "lat": 36.6214142,
+      "lon": 33.0270271,
+      "instanceOf": [
+        "kaya yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q732201",
+      "label": "Göksu",
+      "description": "Türkiye'de akarsu",
+      "lat": 36.296666666,
+      "lon": 34.046666666,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q5626516",
+      "label": "Göktepe, Sarıveliler",
+      "description": "town in Karaman Province, Turkey",
+      "lat": 36.63333333,
+      "lon": 32.61666667,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q132735355",
+      "label": "Göndere Köprüsü",
+      "description": "Karaman merkezde köprü",
+      "lat": 37.159269777,
+      "lon": 33.096074113,
+      "instanceOf": [
+        "köprü",
+        "tarihî bina"
+      ]
+    },
+    {
+      "qid": "Q1559548",
+      "label": "Görmeli",
+      "description": "Ermenek, Karaman, Türkiye'de köy",
+      "lat": 36.542367,
+      "lon": 32.9782571,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131402672",
+      "label": "Görmeli Köprüsü",
+      "description": "Ermenek'te köprü",
+      "lat": 36.561669,
+      "lon": 32.955744,
+      "instanceOf": [
+        "köprü"
+      ]
+    },
+    {
+      "qid": "Q132182695",
+      "label": "Gövezlitepe Höyük",
+      "description": "Ayrancı'da höyük",
+      "lat": 37.5408478,
+      "lon": 33.5957413,
+      "instanceOf": [
+        "höyük"
+      ]
+    },
+    {
+      "qid": "Q32138729",
+      "label": "Göztaşı Tepe",
+      "description": "Karaman, Türkiye'de tepe",
+      "lat": 37.081666666,
+      "lon": 33.904444444,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q6707969",
+      "label": "Göztepe",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.272777777,
+      "lon": 33.221388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6681170",
+      "label": "Güçler",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.065833333,
+      "lon": 33.546666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6705511",
+      "label": "Güldere",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.024166666,
+      "lon": 33.472222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6704884",
+      "label": "Gülkaya",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.051944444,
+      "lon": 33.392777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34873206",
+      "label": "Gündüşmez Dağı",
+      "description": "Türkiye'de dağ",
+      "lat": 37.109166666,
+      "lon": 34.089722222,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q34873218",
+      "label": "Güney Dağ",
+      "description": "Türkiye'de dağ",
+      "lat": 37.3365,
+      "lon": 33.8738,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q4816497",
+      "label": "Güneyyurt",
+      "description": "Ermenek ilçesinin beldesi",
+      "lat": 36.6802856,
+      "lon": 32.8092224,
+      "instanceOf": [
+        "belde",
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q130691931",
+      "label": "Hacı Efendi Çeşmesi",
+      "description": "Karaman merkezde çeşme",
+      "lat": 37.1783447,
+      "lon": 33.2219696,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q130691951",
+      "label": "Hacı Molla Çeşmesi",
+      "description": "Karaman merkezde çeşme",
+      "lat": 37.1883278,
+      "lon": 33.2111702,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q35460443",
+      "label": "Hacıbaba Çeşmesi",
+      "description": "spring in Karaman Province, Turkey",
+      "lat": 37.144722222,
+      "lon": 33.346388888,
+      "instanceOf": [
+        "kaynak"
+      ]
+    },
+    {
+      "qid": "Q31521609",
+      "label": "Hacıbaba Tepe",
+      "description": "Türkiye'de tepe",
+      "lat": 37.196944444,
+      "lon": 32.888055555,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q127643463",
+      "label": "Hacıbeyler Camii",
+      "description": "Merkez, Karaman'da cami",
+      "lat": 37.1834755,
+      "lon": 33.2135468,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q127643472",
+      "label": "Halil Efendi Camii",
+      "description": "Merkez, Karaman'da cami",
+      "lat": 37.178524,
+      "lon": 33.223526,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q130691959",
+      "label": "Halil Efendi Çeşmesi",
+      "description": "Karaman merkezde çeşme",
+      "lat": 37.1784363,
+      "lon": 33.2234802,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q130691907",
+      "label": "Hamam Çeşmesi",
+      "description": "Karaman merkezde çeşme",
+      "lat": 37.1810875,
+      "lon": 33.2071419,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q6672852",
+      "label": "Hamidiye",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.322222222,
+      "lon": 33.241666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q35502516",
+      "label": "Hamitseydi Boğazı",
+      "description": "valley in Karaman Province, Turkey",
+      "lat": 36.5,
+      "lon": 32.8,
+      "instanceOf": [
+        "vadi"
+      ]
+    },
+    {
+      "qid": "Q130691930",
+      "label": "Hancızade Çeşmesi",
+      "description": "Karaman merkezde çeşme",
+      "lat": 37.1789665,
+      "lon": 33.2229309,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q31389547",
+      "label": "Haravan Tepe",
+      "description": "Karaman, Türkiye'de tepe",
+      "lat": 37.1871,
+      "lon": 32.7945,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q139436207",
+      "label": "Hartapu Anıtı",
+      "description": "Karaman merkezde rölyef",
+      "lat": 37.5055733,
+      "lon": 33.0698318,
+      "instanceOf": [
+        "kabartma"
+      ]
+    },
+    {
+      "qid": "Q131738701",
+      "label": "Hatun Hamamı",
+      "description": "Karaman merkezde hamam",
+      "lat": 37.1806679,
+      "lon": 33.207119,
+      "instanceOf": [
+        "hamam"
+      ]
+    },
+    {
+      "qid": "Q6018254",
+      "label": "Hatuniye Medresesi",
+      "description": "Karaman'da medrese",
+      "lat": 37.1829376,
+      "lon": 33.21138,
+      "instanceOf": [
+        "medrese"
+      ]
+    },
+    {
+      "qid": "Q127786776",
+      "label": "Hoca Mahmut Camii",
+      "description": "Karaman'ın merkez ilçesinde tarihi cami",
+      "lat": 37.1797333,
+      "lon": 33.2238159,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q130691909",
+      "label": "Hoca Mahmut Çeşmesi",
+      "description": "Karaman merkezde çeşme",
+      "lat": 37.1796913,
+      "lon": 33.2237854,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q133685466",
+      "label": "Hürrem Dayı Evi",
+      "description": "Karaman merkezde mimari yapı",
+      "lat": 37.1781158,
+      "lon": 33.2205505,
+      "instanceOf": [
+        "mimari yapı"
+      ]
+    },
+    {
+      "qid": "Q10771290",
+      "label": "Hüyükburun",
+      "description": "Ayrancı, Karaman, Türkiye'de köy",
+      "lat": 37.363340219,
+      "lon": 33.644950774,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131390850",
+      "label": "Hz. Mevlana’nın Validesi ve Ailesi Türbesi",
+      "description": "Karaman merkezde türbe",
+      "lat": 37.1829,
+      "lon": 33.2134,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q85768994",
+      "label": "Ilistra",
+      "description": "Karaman'da antik kent",
+      "lat": 37.19792,
+      "lon": 33.02718,
+      "instanceOf": [
+        "antik kent"
+      ]
+    },
+    {
+      "qid": "Q10773495",
+      "label": "Işıklı",
+      "description": "Sarıveliler, Karaman, Türkiye'de köy",
+      "lat": 36.578055555,
+      "lon": 32.656666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q130691960",
+      "label": "İbrahim Bey Çeşmesi",
+      "description": "Karaman merkezde çeşme",
+      "lat": 37.1806488,
+      "lon": 33.2128105,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q10842483",
+      "label": "İhsaniye",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 36.856944444,
+      "lon": 32.936111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6454007",
+      "label": "İkizçınar",
+      "description": "Ermenek, Karaman, Türkiye'de köy",
+      "lat": 36.485555555,
+      "lon": 32.927777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q127786810",
+      "label": "İlisıra Camii",
+      "description": "Merkez, Karaman'da cami",
+      "lat": 37.1953583,
+      "lon": 33.02845,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q133245692",
+      "label": "İlisıra Hamamı",
+      "description": "Karaman merkezde hamam",
+      "lat": 37.195428782,
+      "lon": 33.026949024,
+      "instanceOf": [
+        "hamam"
+      ]
+    },
+    {
+      "qid": "Q132134073",
+      "label": "İmaret Camii",
+      "description": "Karaman'ın merkez ilçesinde tarihi cami",
+      "lat": 37.1806068,
+      "lon": 33.2126884,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q139437113",
+      "label": "İncesu Mağarası",
+      "description": "Karaman merkezde mağara",
+      "lat": 37.0859795,
+      "lon": 33.6641693,
+      "instanceOf": [
+        "mağara"
+      ]
+    },
+    {
+      "qid": "Q139437084",
+      "label": "İnciğin ini",
+      "description": "Ayrancı'da mağara",
+      "lat": 37.2826271,
+      "lon": 33.8156738,
+      "instanceOf": [
+        "mağara"
+      ]
+    },
+    {
+      "qid": "Q49741855",
+      "label": "İnoluk Pınarı",
+      "description": "spring in Karaman Province, Turkey",
+      "lat": 36.521388888,
+      "lon": 32.811944444,
+      "instanceOf": [
+        "kaynak"
+      ]
+    },
+    {
+      "qid": "Q49371910",
+      "label": "İnönü",
+      "description": "settlement in Turkey",
+      "lat": 37.316666666,
+      "lon": 33.766666666,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q280782",
+      "label": "İrenopolis",
+      "description": "ancient city in Turkey",
+      "lat": 36.481116666,
+      "lon": 32.899533333,
+      "instanceOf": [
+        "arkeolojik sit",
+        "insan yerleşimi",
+        "Unvan piskoposluğu"
+      ]
+    },
+    {
+      "qid": "Q6448506",
+      "label": "İslihisar",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.364722222,
+      "lon": 33.013333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q127786860",
+      "label": "Kadirhane Camii",
+      "description": "Merkez, Karaman'da cami",
+      "lat": 37.182099366,
+      "lon": 33.218803297,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q10775177",
+      "label": "Kalaba",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 36.92,
+      "lon": 32.878611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34953885",
+      "label": "Kale Boynu",
+      "description": "point in Turkey",
+      "lat": 36.733055555,
+      "lon": 32.921666666,
+      "instanceOf": [
+        "burun (coğrafya)"
+      ]
+    },
+    {
+      "qid": "Q31389545",
+      "label": "Kale Tepe",
+      "description": "Karaman, Türkiye'de tepe",
+      "lat": 37.0757,
+      "lon": 32.7642,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q10775498",
+      "label": "Kaleköy",
+      "description": "Ayrancı, Karaman, Türkiye'de köy",
+      "lat": 37.449722222,
+      "lon": 33.602222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q134728190",
+      "label": "Kaleönü Bizans Kaya Mezarları",
+      "description": "Ayrancı'da anıt mezar, kaya mezarı",
+      "lat": 37.2881813,
+      "lon": 33.7583504,
+      "instanceOf": [
+        "anıt mezar",
+        "kaya mezarı"
+      ]
+    },
+    {
+      "qid": "Q4827212",
+      "label": "Kameni",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.491111111,
+      "lon": 33.283611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q35299301",
+      "label": "Kandevir Deresi",
+      "description": "river in Karaman, south-central Turkey",
+      "lat": 36.903888888,
+      "lon": 32.861111111,
+      "instanceOf": [
+        "dere"
+      ]
+    },
+    {
+      "qid": "Q49330270",
+      "label": "Kandevir Ormanı",
+      "lat": 36.887777777,
+      "lon": 32.790277777,
+      "instanceOf": [
+        "orman"
+      ]
+    },
+    {
+      "qid": "Q35305006",
+      "label": "Kanlı Dere",
+      "description": "river in Karaman, south-central Turkey",
+      "lat": 37.149722222,
+      "lon": 33.6425,
+      "instanceOf": [
+        "dere"
+      ]
+    },
+    {
+      "qid": "Q31585685",
+      "label": "Kaplanlı Dağı",
+      "description": "Türkiye'de dağ",
+      "lat": 37.3184,
+      "lon": 34.014,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q31389511",
+      "label": "Kaplap Tepesi",
+      "description": "Karaman, Türkiye'de tepe",
+      "lat": 36.577222222,
+      "lon": 33.123055555,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q130691918",
+      "label": "Kara Hazır Çeşmesi",
+      "description": "Karaman merkezde çeşme",
+      "lat": 37.1796188,
+      "lon": 33.2196808,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q49330277",
+      "label": "Kara Orman",
+      "lat": 36.571388888,
+      "lon": 33.189444444,
+      "instanceOf": [
+        "orman"
+      ]
+    },
+    {
+      "qid": "Q10776740",
+      "label": "Karaağaç",
+      "description": "Ayrancı, Karaman, Türkiye'de köy",
+      "lat": 37.415555555,
+      "lon": 33.561388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10776874",
+      "label": "Karacaören",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.473333333,
+      "lon": 33.231111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q35329176",
+      "label": "Karaçayır Deresi",
+      "description": "river in Karaman, south-central Turkey",
+      "lat": 36.761944444,
+      "lon": 32.901111111,
+      "instanceOf": [
+        "dere"
+      ]
+    },
+    {
+      "qid": "Q72094855",
+      "label": "Karadağ Yazıtları",
+      "description": "Karaman Merkez'de anıt, yazıt",
+      "lat": 37.3991966,
+      "lon": 33.1478958,
+      "instanceOf": [
+        "yazıt"
+      ]
+    },
+    {
+      "qid": "Q35323199",
+      "label": "Karaköprü Deresi",
+      "description": "river in Karaman, south-central Turkey",
+      "lat": 37.153333333,
+      "lon": 33.224722222,
+      "instanceOf": [
+        "dere"
+      ]
+    },
+    {
+      "qid": "Q10777206",
+      "label": "Karalgazi",
+      "description": "Kazımkarabekir, Karaman, Türkiye'de köy",
+      "lat": 37.2925,
+      "lon": 33.051944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q262579",
+      "label": "Karaman",
+      "description": "Karaman ilinin merkezi olan şehir",
+      "lat": 37.183333333,
+      "lon": 33.216666666,
+      "instanceOf": [
+        "belediye",
+        "büyük şehir (100+)",
+        "şehir"
+      ]
+    },
+    {
+      "qid": "Q482975",
+      "label": "Karaman",
+      "description": "Türkiye'nin İç Anadolu Bölgesinde bir il",
+      "lat": 37.016666666,
+      "lon": 33.083333333,
+      "instanceOf": [
+        "il"
+      ]
+    },
+    {
+      "qid": "Q2625002",
+      "label": "Karaman (ilçe)",
+      "description": "district of Karaman, south-central Turkey",
+      "lat": 37.181666666,
+      "lon": 33.215277777,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q43398806",
+      "label": "Karaman Garı",
+      "description": "Karaman, Türkiye'deki ana tren istasyonu",
+      "lat": 37.193519434,
+      "lon": 33.215485723,
+      "instanceOf": [
+        "aktarma istasyonu",
+        "gar",
+        "tarihî bina",
+        "tren istasyonu",
+        "yerüstü tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q6368277",
+      "label": "Karaman ili genel seçim sonuçları",
+      "description": "Turkish constituency, electoral district of the Grand National Assembly of Turkey",
+      "lat": 37.0833,
+      "lon": 33.25,
+      "instanceOf": [
+        "seçim bölgesi (Türkiye)"
+      ]
+    },
+    {
+      "qid": "Q14623443",
+      "label": "Karaman Kalesi",
+      "description": "Türkiye'de bir kale",
+      "lat": 37.18194444,
+      "lon": 33.20611111,
+      "instanceOf": [
+        "askeri üs",
+        "kale",
+        "kale harabesi"
+      ]
+    },
+    {
+      "qid": "Q139437082",
+      "label": "Karaman Kazımkarabekir Bedesten",
+      "description": "Kazımkarabekir'de bedesten",
+      "lat": 37.2261963,
+      "lon": 32.957386,
+      "instanceOf": [
+        "bedesten"
+      ]
+    },
+    {
+      "qid": "Q131738742",
+      "label": "Karaman Kazımkarabekir Hamam",
+      "description": "Kazımkarabekir'de hamam",
+      "lat": 37.226295927,
+      "lon": 32.957869123,
+      "instanceOf": [
+        "hamam"
+      ]
+    },
+    {
+      "qid": "Q139429641",
+      "label": "Karaman Muharebesi Savaş Alanı",
+      "description": "Karaman merkezde savaş alanı",
+      "lat": 37.227437543,
+      "lon": 33.180147381,
+      "instanceOf": [
+        "askerî saha"
+      ]
+    },
+    {
+      "qid": "Q108563851",
+      "label": "Karaman Müze Müdürlüğü",
+      "description": "Türkiye'de kamu kurumu",
+      "lat": 37.18271,
+      "lon": 33.21156,
+      "instanceOf": [
+        "kamu kurumu"
+      ]
+    },
+    {
+      "qid": "Q28220988",
+      "label": "Karaman Müzesi",
+      "description": "Karaman'da bir müze",
+      "lat": 37.182583333,
+      "lon": 33.21175,
+      "instanceOf": [
+        "arkeoloji müzesi",
+        "müze"
+      ]
+    },
+    {
+      "qid": "Q21526348",
+      "label": "Karaman Saat Kulesi",
+      "description": "Karaman merkezde saat kulesi",
+      "lat": 37.1830635,
+      "lon": 33.2123528,
+      "instanceOf": [
+        "saat kulesi"
+      ]
+    },
+    {
+      "qid": "Q127786911",
+      "label": "Karaman Şah Camii",
+      "description": "Merkez, Karaman'da cami",
+      "lat": 37.1830902,
+      "lon": 33.2123337,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q131738524",
+      "label": "Karamanoğlu Hamamı",
+      "description": "Ermenek'te hamam",
+      "lat": 36.6408977,
+      "lon": 32.8905247,
+      "instanceOf": [
+        "hamam"
+      ]
+    },
+    {
+      "qid": "Q135582409",
+      "label": "Karamanoğlu İbrahim Bey Türbesi",
+      "description": "Karaman merkezde kümbet, türbe",
+      "lat": 37.1803818,
+      "lon": 33.2125282,
+      "instanceOf": [
+        "kümbet",
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q131391371",
+      "label": "Karamanoğlu Mehmet Bey Türbesi",
+      "description": "Ermenek'te türbe",
+      "lat": 36.7777786,
+      "lon": 32.8856621,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q49395751",
+      "label": "Karamıklı Koyakları",
+      "lat": 37.085,
+      "lon": 33.802777777,
+      "instanceOf": []
+    },
+    {
+      "qid": "Q31389523",
+      "label": "Karamıklı Sırtı",
+      "lat": 36.610555555,
+      "lon": 32.598333333,
+      "instanceOf": [
+        "Sırt"
+      ]
+    },
+    {
+      "qid": "Q35331750",
+      "label": "Karıcinkol Deresi",
+      "description": "river in Karaman, south-central Turkey",
+      "lat": 37.141944444,
+      "lon": 33.628611111,
+      "instanceOf": [
+        "dere"
+      ]
+    },
+    {
+      "qid": "Q6621908",
+      "label": "Kaşoba",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.424166666,
+      "lon": 33.015833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q49138527",
+      "label": "Katır Beleni",
+      "lat": 36.945833333,
+      "lon": 32.756666666,
+      "instanceOf": [
+        "geçit"
+      ]
+    },
+    {
+      "qid": "Q6628707",
+      "label": "Katranlı",
+      "description": "Ermenek, Karaman, Türkiye'de köy",
+      "lat": 36.745833333,
+      "lon": 32.748333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31389533",
+      "label": "Katranlı Sırt",
+      "lat": 36.8356,
+      "lon": 32.72,
+      "instanceOf": [
+        "Sırt"
+      ]
+    },
+    {
+      "qid": "Q35362768",
+      "label": "Kavakboğaz Deresi",
+      "description": "river in Karaman, south-central Turkey",
+      "lat": 37.065555555,
+      "lon": 33.303888888,
+      "instanceOf": [
+        "dere"
+      ]
+    },
+    {
+      "qid": "Q18458941",
+      "label": "Kavaközü",
+      "description": "Ayrancı, Karaman, Türkiye'de köy",
+      "lat": 37.166388888,
+      "lon": 33.745277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10778205",
+      "label": "Kavuklar",
+      "description": "Ayrancı, Karaman, Türkiye'de köy",
+      "lat": 37.518890037,
+      "lon": 33.606852327,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q135582376",
+      "label": "Kaya Halil Kümbeti",
+      "description": "Karaman merkezde kümbet, türbe",
+      "lat": 37.178493698,
+      "lon": 33.22347964,
+      "instanceOf": [
+        "kümbet",
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q35367165",
+      "label": "Kayalıağıl Deresi",
+      "description": "river in Karaman, south-central Turkey",
+      "lat": 37.274166666,
+      "lon": 33.5,
+      "instanceOf": [
+        "dere"
+      ]
+    },
+    {
+      "qid": "Q10778368",
+      "label": "Kayaönü",
+      "description": "Ayrancı, Karaman, Türkiye'de köy",
+      "lat": 37.125833333,
+      "lon": 33.833611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10778369",
+      "label": "Kayaönü",
+      "description": "Ermenek, Karaman, Türkiye'de köy",
+      "lat": 36.628611111,
+      "lon": 32.985,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31389527",
+      "label": "Kaynarca Tepe",
+      "description": "Karaman, Türkiye'de tepe",
+      "lat": 36.70127,
+      "lon": 32.58523,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q35369074",
+      "label": "Kaynarcı Deresi",
+      "description": "river in Karaman, south-central Turkey",
+      "lat": 37.083333333,
+      "lon": 32.809444444,
+      "instanceOf": [
+        "dere"
+      ]
+    },
+    {
+      "qid": "Q6380891",
+      "label": "Kazancı",
+      "description": "Karaman beldesi",
+      "lat": 36.5,
+      "lon": 32.86666667,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q135392844",
+      "label": "Kâzım Karabekir Heykeli, Karaman",
+      "description": "Karaman merkezde heykel",
+      "lat": 37.1889648,
+      "lon": 33.2189865,
+      "instanceOf": [
+        "boy heykeli"
+      ]
+    },
+    {
+      "qid": "Q1737611",
+      "label": "Kazımkarabekir",
+      "description": "Karaman ilçesi",
+      "lat": 37.22861111,
+      "lon": 32.96138889,
+      "instanceOf": [
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q132182697",
+      "label": "Kazımkarabekir Asar Höyük",
+      "description": "Kazımkarabekir'de höyük",
+      "lat": 37.2265739,
+      "lon": 32.9586258,
+      "instanceOf": [
+        "höyük"
+      ]
+    },
+    {
+      "qid": "Q1866092",
+      "label": "Kazımkarabekir ilçesi",
+      "description": "district of Karaman, south-central Turkey",
+      "lat": 37.240277777,
+      "lon": 32.964166666,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q133236654",
+      "label": "Kazımkarabekir Karaman Kale Kapısı",
+      "description": "Kazımkarabekir'de (Karaman) kale",
+      "lat": 37.2255974,
+      "lon": 32.9606476,
+      "instanceOf": [
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q97947299",
+      "label": "Kazımkarabekir Ulu Camii",
+      "description": "Dini mekân",
+      "lat": 37.22625,
+      "lon": 32.957166666,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q6025379",
+      "label": "Kemal Kaynaş Stadyumu",
+      "description": "multi-purpose stadium in Karaman, Turkey",
+      "lat": 37.1917,
+      "lon": 33.2203,
+      "instanceOf": [
+        "futbol sahası",
+        "futbol stadyumu"
+      ]
+    },
+    {
+      "qid": "Q31585525",
+      "label": "Kemer Dağı",
+      "description": "mountain in Karaman Province, Turkey",
+      "lat": 36.98,
+      "lon": 33.1137,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q31389516",
+      "label": "Kepir Tepe",
+      "description": "Karaman, Türkiye'de tepe",
+      "lat": 36.457777777,
+      "lon": 32.900555555,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q127786960",
+      "label": "Kethane Camii",
+      "description": "Merkez, Karaman'da cami",
+      "lat": 37.1802101,
+      "lon": 33.2226677,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q6454649",
+      "label": "Kılbasan",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.325,
+      "lon": 33.186388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10783434",
+      "label": "Kıraman",
+      "description": "Ayrancı, Karaman, Türkiye'de köy",
+      "lat": 37.258204807,
+      "lon": 33.871813308,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q49319373",
+      "label": "Kışır İni",
+      "lat": 37.079444444,
+      "lon": 33.4125,
+      "instanceOf": [
+        "mağara"
+      ]
+    },
+    {
+      "qid": "Q10783641",
+      "label": "Kışlaköy",
+      "description": "Başyayla, Karaman, Türkiye'de köy",
+      "lat": 36.731111111,
+      "lon": 32.725277777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6588041",
+      "label": "Kızık",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.276388888,
+      "lon": 33.288888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31585717",
+      "label": "Kızıl Dağ (Karaman)",
+      "description": "mountain in Karaman Province, Turkey",
+      "lat": 37.44315,
+      "lon": 33.18648,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q6587509",
+      "label": "Kızılkuyu",
+      "description": "Kazımkarabekir, Karaman, Türkiye'de köy",
+      "lat": 37.299722222,
+      "lon": 32.833888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6587469",
+      "label": "Kızıllarağını",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.1425,
+      "lon": 33.633333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q32211284",
+      "label": "Kızılsarnıç Tepe",
+      "description": "Karaman, Türkiye'de tepe",
+      "lat": 37.4234,
+      "lon": 33.8952,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q6587282",
+      "label": "Kızılyaka",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.141666666,
+      "lon": 32.895555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131391636",
+      "label": "Kızlar Türbesi",
+      "description": "Karaman merkezde türbe",
+      "lat": 37.1817703,
+      "lon": 33.2288742,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q35492382",
+      "label": "Killik Deresi",
+      "description": "river in Karaman, south-central Turkey",
+      "lat": 36.646666666,
+      "lon": 32.6225,
+      "instanceOf": [
+        "dere"
+      ]
+    },
+    {
+      "qid": "Q31515050",
+      "label": "Kiraz Dağı",
+      "description": "Türkiye'de dağ",
+      "lat": 37.3452,
+      "lon": 33.8007,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q127786981",
+      "label": "Kirazlıyayla Camii",
+      "description": "Başyayla, Karaman'da cami",
+      "lat": 36.7471733,
+      "lon": 32.691021,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q6614412",
+      "label": "Kisecik",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.388611111,
+      "lon": 33.012222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q130691962",
+      "label": "Koçakdede Çeşmesi",
+      "description": "Karaman merkezde çeşme",
+      "lat": 37.1776161,
+      "lon": 33.221283,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q10781730",
+      "label": "Koçaşlı",
+      "description": "Sarıveliler, Karaman, Türkiye'de köy",
+      "lat": 36.55,
+      "lon": 32.636111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31512548",
+      "label": "Kozlu Dağı",
+      "description": "Türkiye'de dağ",
+      "lat": 37.3384,
+      "lon": 33.9472,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q6606818",
+      "label": "Kozlubucak",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 36.993055555,
+      "lon": 33.265555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q134728146",
+      "label": "Köristan Örenyeri",
+      "description": "Sarıveliler'de anıt mezar",
+      "lat": 36.5934792,
+      "lon": 32.5923157,
+      "instanceOf": [
+        "anıt mezar"
+      ]
+    },
+    {
+      "qid": "Q134728189",
+      "label": "Köskerlik Kaya Mezarları",
+      "description": "Ayrancı'da anıt mezar, kaya mezarı",
+      "lat": 37.4823418,
+      "lon": 33.6368294,
+      "instanceOf": [
+        "anıt mezar",
+        "kaya mezarı"
+      ]
+    },
+    {
+      "qid": "Q130691926",
+      "label": "Köşe Çeşme",
+      "description": "Karaman merkezde çeşme",
+      "lat": 37.1755714,
+      "lon": 33.2222137,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q31585590",
+      "label": "Kurban Dağı",
+      "description": "mountain in Karaman Province, Turkey",
+      "lat": 37.05132,
+      "lon": 32.94725,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q10782555",
+      "label": "Kurtderesi",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.148055555,
+      "lon": 33.164166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6602542",
+      "label": "Kurucabel",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 36.926388888,
+      "lon": 33.051666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131390494",
+      "label": "Kutbul Aktab Ahmet Efendi Türbesi",
+      "description": "Başyayla'da türbe",
+      "lat": 36.7475373,
+      "lon": 32.691494,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q32211023",
+      "label": "Küçükkepez Tepe",
+      "description": "Karaman, Türkiye'de tepe",
+      "lat": 37.2258,
+      "lon": 33.7892,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q10783333",
+      "label": "Küçükkoraş",
+      "description": "Ayrancı, Karaman, Türkiye'de köy",
+      "lat": 37.113230187,
+      "lon": 33.820139345,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q130691927",
+      "label": "Küllük Çeşmesi",
+      "description": "Karaman merkezde çeşme",
+      "lat": 37.1863747,
+      "lon": 33.2239151,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q10784223",
+      "label": "Lale",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.0150269,
+      "lon": 33.2828879,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q1725520",
+      "label": "Lauzados",
+      "description": "antik Kilikya ve İsaurya'da bir kasaba",
+      "lat": 36.75472222,
+      "lon": 32.68027778,
+      "instanceOf": [
+        "arkeolojik sit"
+      ]
+    },
+    {
+      "qid": "Q10789648",
+      "label": "Madenşehri",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.439444444,
+      "lon": 33.164166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139437086",
+      "label": "Madenşehri Ören Yeri",
+      "description": "Karaman merkezde ören yeri",
+      "lat": 37.4390869,
+      "lon": 33.1654091,
+      "instanceOf": [
+        "ören yeri"
+      ]
+    },
+    {
+      "qid": "Q131526976",
+      "label": "Mahalaç Kilisesi",
+      "description": "Karaman merkezde kilise",
+      "lat": 37.3990974,
+      "lon": 33.1475792,
+      "instanceOf": [
+        "kilise"
+      ]
+    },
+    {
+      "qid": "Q139437114",
+      "label": "Manazan Mağarası",
+      "description": "Karaman merkezde yeraltı şehri",
+      "lat": 37.1501236,
+      "lon": 33.5564728,
+      "instanceOf": [
+        "yeraltı şehri"
+      ]
+    },
+    {
+      "qid": "Q34909953",
+      "label": "Manda Boğazı",
+      "lat": 36.533333333,
+      "lon": 32.7,
+      "instanceOf": [
+        "yarık"
+      ]
+    },
+    {
+      "qid": "Q130691913",
+      "label": "Mansurdede Çeşmesi",
+      "description": "Karaman merkezde çeşme",
+      "lat": 37.1807327,
+      "lon": 33.2080574,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q31585401",
+      "label": "Maraş Dağı",
+      "description": "Türkiye'de dağ",
+      "lat": 36.484722222,
+      "lon": 32.734166666,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q130691914",
+      "label": "Mavu Çeşmesi",
+      "description": "Karaman merkezde çeşme",
+      "lat": 37.1813545,
+      "lon": 33.2052116,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q10792078",
+      "label": "Mecidiye",
+      "description": "Kazımkarabekir, Karaman, Türkiye'de köy",
+      "lat": 37.235555555,
+      "lon": 33.035833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6586281",
+      "label": "Medreselik",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 36.941666666,
+      "lon": 33.281944444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31510799",
+      "label": "Meke Dağı",
+      "description": "Türkiye'de dağ",
+      "lat": 37.5921,
+      "lon": 33.5743,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q10792579",
+      "label": "Melikli",
+      "description": "Ayrancı, Karaman, Türkiye'de köy",
+      "lat": 37.192222222,
+      "lon": 33.8025,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10839317",
+      "label": "Mençek",
+      "description": "village in Sarıveliler, Karaman, south-central Turkey",
+      "lat": 36.659722222,
+      "lon": 32.625277777,
+      "instanceOf": [
+        "insan yerleşimi",
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131902094",
+      "label": "Mennan Kalesi",
+      "description": "Ermenek'te kale",
+      "lat": 36.5493393,
+      "lon": 33.0457458,
+      "instanceOf": [
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q139437087",
+      "label": "Meraspoli Mağarası",
+      "description": "Ermenek'te mağara",
+      "lat": 36.6426315,
+      "lon": 32.8882599,
+      "instanceOf": [
+        "mağara"
+      ]
+    },
+    {
+      "qid": "Q6585471",
+      "label": "Mesudiye",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.253888888,
+      "lon": 33.070833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31510431",
+      "label": "Mihail Dağı",
+      "description": "Türkiye'de dağ",
+      "lat": 37.090833333,
+      "lon": 33.513333333,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q49143586",
+      "label": "Moka Geçidi",
+      "lat": 36.510833333,
+      "lon": 33.011111111,
+      "instanceOf": [
+        "geçit"
+      ]
+    },
+    {
+      "qid": "Q6585059",
+      "label": "Morcalı",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.075,
+      "lon": 33.106666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q130691908",
+      "label": "Muhiddin Çeşmesi",
+      "description": "Karaman merkezde çeşme",
+      "lat": 37.1796799,
+      "lon": 33.2208176,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q6584896",
+      "label": "Muratdede",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.159722222,
+      "lon": 32.823888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31510078",
+      "label": "Musadağı Tepe",
+      "description": "Türkiye'de tepe",
+      "lat": 37.199444444,
+      "lon": 33.693055555,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q85787135",
+      "label": "Musbanda",
+      "description": "antik Kilikya ve daha sonra İsaurya'da yerleşim görmüş bir kent",
+      "lat": 36.540522,
+      "lon": 32.564022,
+      "instanceOf": [
+        "antik kent"
+      ]
+    },
+    {
+      "qid": "Q127787157",
+      "label": "Nalbastı Camii",
+      "description": "Kazımkarabekir, Karaman'da cami",
+      "lat": 37.22892,
+      "lon": 32.9556923,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q49144168",
+      "label": "Namazgah Geçidi",
+      "lat": 36.701111111,
+      "lon": 32.824166666,
+      "instanceOf": [
+        "geçit"
+      ]
+    },
+    {
+      "qid": "Q6583399",
+      "label": "Narlıdere",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 36.991666666,
+      "lon": 33.018611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q127786910",
+      "label": "Nuh Paşa Camii",
+      "description": "Merkez, Karaman'da cami",
+      "lat": 37.1753044,
+      "lon": 33.2220879,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q31389518",
+      "label": "Olucak Sırtı",
+      "lat": 36.560555555,
+      "lon": 32.566666666,
+      "instanceOf": [
+        "Sırt"
+      ]
+    },
+    {
+      "qid": "Q6582859",
+      "label": "Olukpınar",
+      "description": "Ermenek, Karaman, Türkiye'de köy",
+      "lat": 36.4725,
+      "lon": 33.007222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31585607",
+      "label": "Orta Dağ",
+      "description": "mountain in Karaman Province, Turkey",
+      "lat": 36.9728,
+      "lon": 32.6276,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q31389558",
+      "label": "Orta Tepe",
+      "description": "Karaman, Türkiye'de tepe",
+      "lat": 37.130555555,
+      "lon": 33.907222222,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q6582213",
+      "label": "Ortaoba",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.445833333,
+      "lon": 33.0325,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q49319634",
+      "label": "Osman İni",
+      "lat": 36.482777777,
+      "lon": 33.013333333,
+      "instanceOf": [
+        "mağara"
+      ]
+    },
+    {
+      "qid": "Q6582024",
+      "label": "Osmaniye",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.382777777,
+      "lon": 33.299722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31509123",
+      "label": "Oyukludağı Tepe",
+      "lat": 36.8453,
+      "lon": 32.8814,
+      "instanceOf": [
+        "zirve"
+      ]
+    },
+    {
+      "qid": "Q34820353",
+      "label": "Ösnek Tepe",
+      "description": "Türkiye'de tepe",
+      "lat": 37.0333,
+      "lon": 33.7517,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q6460969",
+      "label": "Özdemir",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 36.959444444,
+      "lon": 33.101111111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10839869",
+      "label": "Özyurt",
+      "description": "Kazımkarabekir, Karaman, Türkiye'de köy",
+      "lat": 37.251388888,
+      "lon": 32.878611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34820378",
+      "label": "Özyurt Dağları",
+      "description": "Türkiye'de dağ",
+      "lat": 37.189722222,
+      "lon": 32.889444444,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q127787953",
+      "label": "Özyurt Köyü Camii",
+      "description": "Kazımkarabekir, Karaman'da cami",
+      "lat": 37.2506294,
+      "lon": 32.8771324,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q6581574",
+      "label": "Pamuklu",
+      "description": "Ermenek, Karaman, Türkiye'de köy",
+      "lat": 36.624166666,
+      "lon": 32.792777777,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q85792106",
+      "label": "Papirion",
+      "description": "ancient city of Cilicia, in modern-day Turkey",
+      "lat": 36.9189005,
+      "lon": 32.840915,
+      "instanceOf": [
+        "antik kent"
+      ]
+    },
+    {
+      "qid": "Q31389552",
+      "label": "Paşa Tepe",
+      "description": "Karaman, Türkiye'de tepe",
+      "lat": 36.976388888,
+      "lon": 33.329166666,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q6581422",
+      "label": "Paşabağı",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.083333333,
+      "lon": 33.4,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q85793033",
+      "label": "Pharax",
+      "description": "former town in Asiatic Turkey",
+      "lat": 36.631602,
+      "lon": 32.624187,
+      "instanceOf": [
+        "former town"
+      ]
+    },
+    {
+      "qid": "Q2121053",
+      "label": "Pınarbaşı",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.101666666,
+      "lon": 33.053611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q10809870",
+      "label": "Pınarkaya",
+      "description": "Ayrancı, Karaman, Türkiye'de köy",
+      "lat": 37.114444444,
+      "lon": 33.717222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q134960727",
+      "label": "Pınarkaya Höyüğü",
+      "description": "Ayrancı'da höyük",
+      "lat": 37.110666,
+      "lon": 33.7242146,
+      "instanceOf": [
+        "höyük"
+      ]
+    },
+    {
+      "qid": "Q139437085",
+      "label": "Pınarkaya Örenyeri",
+      "description": "Ayrancı'da tarihi yapı",
+      "lat": 37.109108,
+      "lon": 33.7275085,
+      "instanceOf": [
+        "tarihî bina"
+      ]
+    },
+    {
+      "qid": "Q6580743",
+      "label": "Pınarönü",
+      "description": "Ermenek, Karaman, Türkiye'de köy",
+      "lat": 36.566399,
+      "lon": 32.838634,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q127787976",
+      "label": "Pir Ahmet Camii Karaman",
+      "description": "Merkez, Karaman'da cami",
+      "lat": 37.1808662,
+      "lon": 33.2073631,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q135392845",
+      "label": "Piri Reis Heykeli, Karaman",
+      "description": "Karaman merkezde heykel",
+      "lat": 37.1869545,
+      "lon": 33.2139015,
+      "instanceOf": [
+        "boy heykeli"
+      ]
+    },
+    {
+      "qid": "Q85795148",
+      "label": "Pyrgoi",
+      "description": "Antik Likaonya'da bir yerleşim (günümüz Kazımkarabekir)",
+      "lat": 37.227855,
+      "lon": 32.957135,
+      "instanceOf": [
+        "antik kent"
+      ]
+    },
+    {
+      "qid": "Q132735566",
+      "label": "Roma Köprüsü, Denircik",
+      "description": "Karaman merkezde köprü",
+      "lat": 37.152859,
+      "lon": 33.43597,
+      "instanceOf": [
+        "köprü",
+        "tarihî bina"
+      ]
+    },
+    {
+      "qid": "Q132735567",
+      "label": "Roma Köprüsü, Kaleköy",
+      "description": "Ayrancı'da köprü",
+      "lat": 37.449128701,
+      "lon": 33.60664467,
+      "instanceOf": [
+        "köprü",
+        "tarihî bina"
+      ]
+    },
+    {
+      "qid": "Q132735558",
+      "label": "Roma Köprüsü, Şeyhler",
+      "description": "Karaman merkezde köprü",
+      "lat": 37.0583107,
+      "lon": 32.8074038,
+      "instanceOf": [
+        "köprü",
+        "tarihî bina"
+      ]
+    },
+    {
+      "qid": "Q131390493",
+      "label": "Saadettin Ali Bey Türbesi",
+      "description": "Karaman merkezde türbe",
+      "lat": 37.1830842,
+      "lon": 33.2109488,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q34904094",
+      "label": "Saçak Dağı",
+      "description": "Türkiye'de dağ",
+      "lat": 36.6452,
+      "lon": 32.5405,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q127788006",
+      "label": "Sadeddin Ali Mescidi",
+      "description": "Merkez, Karaman'da cami",
+      "lat": 37.1833115,
+      "lon": 33.2133865,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q31389520",
+      "label": "Saha Sırtı",
+      "lat": 36.5237,
+      "lon": 32.5698,
+      "instanceOf": [
+        "Sırt"
+      ]
+    },
+    {
+      "qid": "Q31389543",
+      "label": "Saksağan Tepe",
+      "description": "Karaman, Türkiye'de tepe",
+      "lat": 37.09,
+      "lon": 32.6618,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q6580069",
+      "label": "Salur",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.3125,
+      "lon": 33.329722222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q132182730",
+      "label": "Salur Höyük",
+      "description": "Karaman merkezde höyük",
+      "lat": 37.303398,
+      "lon": 33.328499,
+      "instanceOf": [
+        "höyük"
+      ]
+    },
+    {
+      "qid": "Q31389529",
+      "label": "Sapacak Sırtı",
+      "lat": 36.791388888,
+      "lon": 32.831388888,
+      "instanceOf": [
+        "Sırt"
+      ]
+    },
+    {
+      "qid": "Q31507532",
+      "label": "Saraycık Dağı",
+      "description": "mountain in Karaman Province, Turkey",
+      "lat": 37.3617,
+      "lon": 33.8833,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q10818291",
+      "label": "Sarayköy",
+      "description": "Ayrancı, Karaman, Türkiye'de köy",
+      "lat": 37.386666666,
+      "lon": 33.673888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6579032",
+      "label": "Sarıkaya",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.122222222,
+      "lon": 33.4175,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q49319736",
+      "label": "Sarıtaş Mağarası",
+      "lat": 37.021666666,
+      "lon": 33.356666666,
+      "instanceOf": [
+        "mağara"
+      ]
+    },
+    {
+      "qid": "Q110119069",
+      "label": "Sarıvadi",
+      "description": "Ermenek, Karaman, Türkiye'de köy",
+      "lat": 36.545,
+      "lon": 32.843888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q327502",
+      "label": "Sarıveliler",
+      "description": "Karaman ilçesi",
+      "lat": 36.696388888,
+      "lon": 32.620277777,
+      "instanceOf": [
+        "belediye",
+        "kasaba"
+      ]
+    },
+    {
+      "qid": "Q127788049",
+      "label": "Sarıveliler Hacı Salih Camii",
+      "description": "Sarıveliler, Karaman'da cami",
+      "lat": 36.6919594,
+      "lon": 32.616478,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q1866949",
+      "label": "Sarıveliler ilçesi",
+      "description": "district of Karaman, south-central Turkey",
+      "lat": 36.698513,
+      "lon": 32.614879,
+      "instanceOf": [
+        "ilçe"
+      ]
+    },
+    {
+      "qid": "Q134728147",
+      "label": "Sarıveliler Kızılçukur Örenyeri",
+      "description": "Sarıveliler'de anıt mezar",
+      "lat": 36.585762,
+      "lon": 32.702179,
+      "instanceOf": [
+        "anıt mezar"
+      ]
+    },
+    {
+      "qid": "Q134728148",
+      "label": "Sarıveliler Tepe Örenyeri",
+      "description": "Sarıveliler'de anıt mezar",
+      "lat": 36.7685928,
+      "lon": 32.6094818,
+      "instanceOf": [
+        "anıt mezar"
+      ]
+    },
+    {
+      "qid": "Q139437081",
+      "label": "Sarıveliler Yeşildirek Mağarası",
+      "description": "Sarıveliler'de mağara",
+      "lat": 36.7256775,
+      "lon": 32.6101685,
+      "instanceOf": [
+        "mağara"
+      ]
+    },
+    {
+      "qid": "Q132182696",
+      "label": "Savran Höyük",
+      "description": "Ayrancı'da höyük",
+      "lat": 37.4082184,
+      "lon": 33.7266731,
+      "instanceOf": [
+        "höyük"
+      ]
+    },
+    {
+      "qid": "Q10818769",
+      "label": "Sazlıyaka",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.263611111,
+      "lon": 33.3025,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139437072",
+      "label": "Sbide",
+      "description": "Ermenek'te antik kent",
+      "lat": 36.7144623,
+      "lon": 32.8047447,
+      "instanceOf": [
+        "antik kent"
+      ]
+    },
+    {
+      "qid": "Q131738774",
+      "label": "Seki Çeşme Hamamı",
+      "description": "Karaman merkezde hamam",
+      "lat": 37.1800728,
+      "lon": 33.222023,
+      "instanceOf": [
+        "hamam"
+      ]
+    },
+    {
+      "qid": "Q10819593",
+      "label": "Seyithasan",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.050277777,
+      "lon": 33.221666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q134735135",
+      "label": "Sığırcı Höyük",
+      "description": "Kazımkarabekir'de mezarlık",
+      "lat": 37.305397,
+      "lon": 33.0130577,
+      "instanceOf": [
+        "mezarlık"
+      ]
+    },
+    {
+      "qid": "Q3960124",
+      "label": "Sidamara Lahdi",
+      "description": "Ayrancı'da höyük",
+      "lat": 37.4801025,
+      "lon": 33.630661,
+      "instanceOf": [
+        "lahit"
+      ]
+    },
+    {
+      "qid": "Q98809513",
+      "label": "Sinci",
+      "description": "Kazımkarabekir, Karaman, Türkiye'de köy",
+      "lat": 37.370833333,
+      "lon": 32.909166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q127788091",
+      "label": "Sipas Camii",
+      "description": "Ermenek, Karaman'da cami",
+      "lat": 36.6401443,
+      "lon": 32.8884964,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q31389535",
+      "label": "Sivri Tepe",
+      "description": "Karaman, Türkiye'de tepe",
+      "lat": 36.8006,
+      "lon": 32.7038,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q127788096",
+      "label": "Siyahser Camii",
+      "description": "Merkez, Karaman'da cami",
+      "lat": 37.172803,
+      "lon": 33.218732,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q131390490",
+      "label": "Siyahser Türbesi",
+      "description": "Karaman merkezde türbe",
+      "lat": 37.1723785,
+      "lon": 33.2185631,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q6574083",
+      "label": "Sudurağı",
+      "description": "Karaman merkez ilçesinin beldesi",
+      "lat": 37.288841,
+      "lon": 33.367844,
+      "instanceOf": [
+        "belde"
+      ]
+    },
+    {
+      "qid": "Q43398808",
+      "label": "Sudurağı Tren İstasyonu",
+      "description": "Karaman, Türkiye'de bir tren istasyonu",
+      "lat": 37.271811,
+      "lon": 33.374897,
+      "instanceOf": [
+        "tarihî bina",
+        "tren istasyonu",
+        "yerüstü tren istasyonu"
+      ]
+    },
+    {
+      "qid": "Q131539175",
+      "label": "Surp Asdvadzadzin Ermeni Kilisesi",
+      "description": "Karaman merkezde kilise",
+      "lat": 37.1785965,
+      "lon": 33.2184944,
+      "instanceOf": [
+        "kilise"
+      ]
+    },
+    {
+      "qid": "Q131738700",
+      "label": "Süleyman Paşa Hamamı",
+      "description": "Karaman merkezde hamam",
+      "lat": 37.1829224,
+      "lon": 33.2139778,
+      "instanceOf": [
+        "hamam"
+      ]
+    },
+    {
+      "qid": "Q6571423",
+      "label": "Süleymanhacı",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.468888888,
+      "lon": 33.066388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34811250",
+      "label": "Sümbüllü Dağı",
+      "description": "Türkiye'de dağ",
+      "lat": 36.746666666,
+      "lon": 32.965,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q130691938",
+      "label": "Şabaniye Camii Çeşmesi",
+      "description": "Karaman merkezde çeşme",
+      "lat": 37.1814041,
+      "lon": 33.219101,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q131390848",
+      "label": "Şeyh Ali Sultan Türbesi",
+      "description": "Karaman merkezde türbe",
+      "lat": 37.175908,
+      "lon": 33.203548,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q131390849",
+      "label": "Şeyh Yunus Türbesi",
+      "description": "Karaman merkezde türbe",
+      "lat": 37.182515,
+      "lon": 33.220454,
+      "instanceOf": [
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q10842799",
+      "label": "Şeyhler",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.11,
+      "lon": 32.811666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q130691940",
+      "label": "Tapucak Çeşmesi",
+      "description": "Karaman merkezde çeşme",
+      "lat": 37.1784821,
+      "lon": 33.2193146,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q34936983",
+      "label": "Tarhana Deresi",
+      "description": "Türkiye'de bir nehir",
+      "lat": 36.481944444,
+      "lon": 32.618333333,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q6567209",
+      "label": "Tarlaören",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.054444444,
+      "lon": 33.245555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q132088790",
+      "label": "Tartan Konağı",
+      "description": "Karaman merkezde konak",
+      "lat": 37.1797409,
+      "lon": 33.2183876,
+      "instanceOf": [
+        "konak",
+        "tarihî bina"
+      ]
+    },
+    {
+      "qid": "Q130691936",
+      "label": "Tartanlar Çeşmesi",
+      "description": "Karaman merkezde çeşme",
+      "lat": 37.1799698,
+      "lon": 33.2187157,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q139425012",
+      "label": "Taş Bina (Karaman)",
+      "description": "Karaman merkezde yalı",
+      "lat": 37.182471941,
+      "lon": 33.217492054,
+      "instanceOf": [
+        "yalı"
+      ]
+    },
+    {
+      "qid": "Q4819447",
+      "label": "Taşkale",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.141388888,
+      "lon": 33.610555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q16901242",
+      "label": "Taşkale (Kızıllar)",
+      "description": "town in Karaman Province, Turkey",
+      "lat": 37.1333,
+      "lon": 33.6167,
+      "instanceOf": [
+        "insan yerleşimi"
+      ]
+    },
+    {
+      "qid": "Q133817645",
+      "label": "Taşkale Tahıl Ambarları",
+      "description": "Karaman merkezde tarihi bina",
+      "lat": 37.1398048,
+      "lon": 33.6062202,
+      "instanceOf": [
+        "tarihî bina"
+      ]
+    },
+    {
+      "qid": "Q127788219",
+      "label": "Taşkale Taş Camii",
+      "description": "Merkez, Karaman'da cami",
+      "lat": 37.1420441,
+      "lon": 33.6098824,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q6565366",
+      "label": "Tavşanlı",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.023333333,
+      "lon": 33.248888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6558572",
+      "label": "Tepebaşı",
+      "description": "Ermenek, Karaman, Türkiye'de köy",
+      "lat": 36.666388888,
+      "lon": 32.722222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q7777605",
+      "label": "Thebasa",
+      "description": "fortified place in Asia Minor",
+      "lat": 37.1146,
+      "lon": 33.7173,
+      "instanceOf": [
+        "antik kent"
+      ]
+    },
+    {
+      "qid": "Q131901907",
+      "label": "Tilki Kalesi",
+      "description": "Karaman merkezde kale",
+      "lat": 37.264746,
+      "lon": 33.14455,
+      "instanceOf": [
+        "kale"
+      ]
+    },
+    {
+      "qid": "Q131741411",
+      "label": "Tol Medrese",
+      "description": "Ermenek'te medrese",
+      "lat": 36.6389656,
+      "lon": 32.8879166,
+      "instanceOf": [
+        "medrese"
+      ]
+    },
+    {
+      "qid": "Q31585447",
+      "label": "Turanşa Dağı",
+      "description": "Türkiye'de dağ",
+      "lat": 36.731666666,
+      "lon": 32.610277777,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q34816169",
+      "label": "Tülüce Tepesi",
+      "description": "Karaman, Türkiye'de tepe",
+      "lat": 37.1,
+      "lon": 33.316666666,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q10832274",
+      "label": "Uğurlu",
+      "description": "Sarıveliler, Karaman, Türkiye'de köy",
+      "lat": 36.640833333,
+      "lon": 32.671666666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6457183",
+      "label": "Üçbaş",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.121388888,
+      "lon": 33.4575,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131403107",
+      "label": "Üçharman Köprüsü",
+      "description": "Ayrancı'da köprü",
+      "lat": 37.2857933,
+      "lon": 33.8124237,
+      "instanceOf": [
+        "köprü"
+      ]
+    },
+    {
+      "qid": "Q6456409",
+      "label": "Üçkuyu",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.437222222,
+      "lon": 33.138611111,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q139431911",
+      "label": "Üçkuyu 32 Nolu Kilise",
+      "description": "Karaman merkezde kilise",
+      "lat": 37.431559472,
+      "lon": 33.117499381,
+      "instanceOf": [
+        "kilise"
+      ]
+    },
+    {
+      "qid": "Q10839939",
+      "label": "Üzümlü",
+      "description": "Başyayla, Karaman, Türkiye'de köy",
+      "lat": 36.716944444,
+      "lon": 32.701388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6540402",
+      "label": "Yalındal",
+      "description": "Ermenek, Karaman, Türkiye'de köy",
+      "lat": 36.514722222,
+      "lon": 32.955833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31585733",
+      "label": "Yalnız Dağ",
+      "description": "Türkiye'de dağ",
+      "lat": 37.38298,
+      "lon": 33.40538,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q10836973",
+      "label": "Yarıkkuyu",
+      "description": "Ayrancı, Karaman, Türkiye'de köy",
+      "lat": 37.258521367,
+      "lon": 33.702227527,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6533844",
+      "label": "Yaylapazarı",
+      "description": "Ermenek, Karaman, Türkiye'de köy",
+      "lat": 36.492777777,
+      "lon": 32.945833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6531813",
+      "label": "Yazılı",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.156111111,
+      "lon": 33.104166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q130691904",
+      "label": "Yedi Oluklu Çeşme",
+      "description": "Ermenek'te çeşme",
+      "lat": 36.6414948,
+      "lon": 32.8903732,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q31502810",
+      "label": "Yelattı Dağı",
+      "description": "Türkiye'de dağ",
+      "lat": 36.99,
+      "lon": 33.1925,
+      "instanceOf": [
+        "dağ"
+      ]
+    },
+    {
+      "qid": "Q49170666",
+      "label": "Yellibeli Geçidi",
+      "lat": 36.801111111,
+      "lon": 32.916944444,
+      "instanceOf": [
+        "geçit"
+      ]
+    },
+    {
+      "qid": "Q139430129",
+      "label": "Yeni Dünya Göz Mağarası",
+      "description": "Karaman merkezde mağara",
+      "lat": 36.9029465,
+      "lon": 33.0913544,
+      "instanceOf": [
+        "mağara"
+      ]
+    },
+    {
+      "qid": "Q133245695",
+      "label": "Yeni Hamam, Karaman",
+      "description": "Karaman merkezde hamam",
+      "lat": 37.178896141,
+      "lon": 33.218894705,
+      "instanceOf": [
+        "hamam"
+      ]
+    },
+    {
+      "qid": "Q127788330",
+      "label": "Yeni Minare Camii",
+      "description": "Merkez, Karaman'da cami",
+      "lat": 37.1834831,
+      "lon": 33.2160225,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q6522637",
+      "label": "Yerbağ",
+      "description": "Ermenek, Karaman, Türkiye'de köy",
+      "lat": 36.603611111,
+      "lon": 32.763888888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q34973481",
+      "label": "Yeşil Dere (Karaman)",
+      "description": "Karaman, Türkiye'de nehir",
+      "lat": 37.234166666,
+      "lon": 33.376388888,
+      "instanceOf": [
+        "nehir"
+      ]
+    },
+    {
+      "qid": "Q8053365",
+      "label": "Yeşildere",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.156666666,
+      "lon": 33.514444444,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q133245706",
+      "label": "Yeşildere Hamamı",
+      "description": "Karaman merkezde hamam",
+      "lat": 37.155249186,
+      "lon": 33.511832496,
+      "instanceOf": [
+        "hamam"
+      ]
+    },
+    {
+      "qid": "Q127788342",
+      "label": "Yeşildere İç Kale Camii",
+      "description": "Merkez, Karaman'da cami",
+      "lat": 37.1561089,
+      "lon": 33.5142136,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q132134424",
+      "label": "Yeşildere Merkez Camii",
+      "description": "Karaman merkezde cami, kilise ve manastır",
+      "lat": 37.1566963,
+      "lon": 33.5126572,
+      "instanceOf": [
+        "cami",
+        "kilise",
+        "manastır"
+      ]
+    },
+    {
+      "qid": "Q6520430",
+      "label": "Yeşilköy",
+      "description": "Ermenek, Karaman, Türkiye'de köy",
+      "lat": 36.561666666,
+      "lon": 32.727222222,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6502764",
+      "label": "Yılangömü",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.086944444,
+      "lon": 32.955833333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q130691950",
+      "label": "Yiğen Ağalar Çeşmesi",
+      "description": "Karaman merkezde çeşme",
+      "lat": 37.1859131,
+      "lon": 33.2279243,
+      "instanceOf": [
+        "çeşme"
+      ]
+    },
+    {
+      "qid": "Q1834002",
+      "label": "Yollarbaşı",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.195,
+      "lon": 33.028333333,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31389525",
+      "label": "Yuğruk Tepe",
+      "description": "Karaman, Türkiye'de tepe",
+      "lat": 36.6321,
+      "lon": 32.588,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q6027186",
+      "label": "Yukarı Çağlar",
+      "description": "Ermenek, Karaman, Türkiye'de köy",
+      "lat": 36.7122129,
+      "lon": 32.7996964,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q127788359",
+      "label": "Yukarı Güllük Camii",
+      "description": "Ermenek, Karaman'da cami",
+      "lat": 36.6376114,
+      "lon": 32.8976135,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q4827203",
+      "label": "Yukarıakın",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 36.8925,
+      "lon": 33.011388888,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q127788368",
+      "label": "Yukarıçağlar Camii",
+      "description": "Ermenek, Karaman'da cami",
+      "lat": 36.710299031,
+      "lon": 32.799755458,
+      "instanceOf": [
+        "cami"
+      ]
+    },
+    {
+      "qid": "Q10837829",
+      "label": "Yukarıkızılca",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 36.982222222,
+      "lon": 32.815555555,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q31389541",
+      "label": "Yumru Tepe",
+      "description": "Karaman, Türkiye'de tepe",
+      "lat": 36.944722222,
+      "lon": 32.955277777,
+      "instanceOf": [
+        "tepe"
+      ]
+    },
+    {
+      "qid": "Q132134423",
+      "label": "Yunus Emre Camii ve Türbesi",
+      "description": "Karaman merkezde cami, türbe",
+      "lat": 37.1823807,
+      "lon": 33.2204285,
+      "instanceOf": [
+        "cami",
+        "türbe"
+      ]
+    },
+    {
+      "qid": "Q6504459",
+      "label": "Yuvatepe",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.287222222,
+      "lon": 33.1275,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q6854032",
+      "label": "Zengen",
+      "description": "Karaman Merkez, Türkiye'de köy",
+      "lat": 37.091666666,
+      "lon": 33.349166666,
+      "instanceOf": [
+        "köy"
+      ]
+    },
+    {
+      "qid": "Q131403108",
+      "label": "Ziya Efendi Köprüsü",
+      "description": "Ayrancı'da köprü",
+      "lat": 37.3870583,
+      "lon": 33.6372643,
+      "instanceOf": [
+        "köprü"
+      ]
+    }
+  ]
+}
