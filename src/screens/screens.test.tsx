@@ -145,7 +145,9 @@ describe('ölçüt 2: her kayıtta gerekçe', () => {
     for (const [type, records] of all) {
       for (const record of records) {
         const markup = renderRecord(type, record.id);
-        expect(markup).toContain(esc(strings.record.sources(record.sources.join(', '))));
+        const list = /<ul aria-label="Kaynaklar"[^>]*>([\s\S]*?)<\/ul>/.exec(markup)?.[1] ?? '';
+        const names = [...list.matchAll(/<li>(?:<a [^>]*>|<span [^>]*>)([^<]*)</g)].map((match) => match[1]);
+        expect(names, record.id).toEqual(record.sources.map(esc));
         expect(markup).toContain(esc(`Son doğrulama: ${formatDateTr(record.verifiedOn)}`));
         expect(markup).toMatch(/Son doğrulama: \d{2}\.\d{2}\.\d{4}</);
       }
@@ -157,25 +159,30 @@ describe('ölçüt 5: lezzet ve mekân eşleşmesi', () => {
   it('her lezzetin ayrıntısı, onu içeren mekânların tamamını ve yalnızca onları listeler', () => {
     for (const food of atlas.foods) {
       const markup = renderRecord('lezzet', food.id);
-      expect(markup).toContain(esc(strings.record.whereToEat));
       const expected = atlas.venues.filter((v) => v.foods.includes(food.id));
+      // Yeme-içme mekânı "Nerede yenir", satış mekânı ve satış kaynağı "Nereden alınır" bölümündedir (F10-05).
+      const layers: [string, boolean][] = [
+        [strings.record.whereToEat, expected.some((v) => v.role !== 'satis')],
+        [strings.record.whereToBuy, expected.some((v) => v.role === 'satis') || food.whereToBuy !== undefined],
+        [strings.record.howToFind, food.howToFind !== undefined],
+      ];
+      for (const [title, shown] of layers) {
+        expect(markup.includes(`>${title}</h2>`), `${food.id}: ${title}`).toBe(shown);
+      }
       const listed = hrefsWithPrefix(markup, '#/il/23/mekan/');
       expect([...listed].sort(), food.id).toEqual(expected.map((v) => recordHref('mekan', v.id)).sort());
       for (const venue of expected) {
         expect(markup).toContain(esc(venue.name));
       }
-      if (expected.length === 0) {
-        expect(markup, food.id).toContain(esc(strings.record.noVenues));
-      } else {
-        expect(markup, food.id).not.toContain(esc(strings.record.noVenues));
-      }
+      // Elazığ içerik düzeyi 2'dir: her lezzete ulaşmanın bir yolu yazılıdır.
+      expect(markup, food.id).not.toContain(esc(strings.record.noVenues));
     }
   });
 
   it('her mekânın ayrıntısı, lezzetlerinin tamamını ve yalnızca onları listeler', () => {
     for (const venue of atlas.venues) {
       const markup = renderRecord('mekan', venue.id);
-      expect(markup).toContain(esc(strings.record.whatToEat));
+      expect(markup).toContain(`>${venue.role === 'satis' ? strings.record.whatToBuy : strings.record.whatToEat}</h2>`);
       const listed = hrefsWithPrefix(markup, '#/il/23/lezzet/');
       expect(listed, venue.id).toEqual(venue.foods.map((id) => recordHref('lezzet', id)));
       for (const id of venue.foods) {

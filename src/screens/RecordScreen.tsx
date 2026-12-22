@@ -1,20 +1,28 @@
-import { useId, useState, type ReactNode } from 'react';
+import { useId, useState } from 'react';
 import { MarkCircle } from '../components/Mark';
-import { RecordRow } from '../components/RecordRow';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
-import { findRecord, foodsForVenue, getAtlas, venuesForFood } from '../data/atlas/lookup';
+import { findRecord, foodsForVenue, getAtlas } from '../data/atlas/lookup';
 import type { AtlasFile, AtlasFood, AtlasVenue } from '../data/atlas/types';
 import type { Province } from '../data/provinces';
-import { distanceKm, formatDistance, sortByDistance } from '../lib/distance';
+import { getSourceRegistry } from '../data/sources';
+import { distanceKm, formatDistance } from '../lib/distance';
 import { useLocation } from '../lib/location/react';
 import { MAX_NOTE_LENGTH, getMark, todayIso, type Mark } from '../lib/journal/model';
 import { useJournal } from '../lib/journal/react';
 import { buildMapsDirectionsUrl, buildMapsSearchUrl, mapsQueryFor } from '../lib/maps';
 import { Link } from '../lib/navigation';
 import { sectionForType, type RecordType } from '../lib/route';
-import { formatDateTr, toUpperTr } from '../lib/turkish';
+import { toUpperTr } from '../lib/turkish';
 import { strings } from '../strings';
-import { foodDetailMeta, placeMeta, withDistanceMeta } from './recordText';
+import { FoodDetails } from './record/FoodDetails';
+import { FoodLayers } from './record/FoodLayers';
+import { Freshness } from './record/Freshness';
+import { MatchSection } from './record/MatchSection';
+import { PlaceFacts } from './record/PlaceFacts';
+import { RecordTags } from './record/RecordTags';
+import { SourceList } from './record/SourceList';
+import { Tag } from './record/Tag';
+import { foodDetailMeta, placeMeta, venueDetailMeta } from './recordText';
 
 interface RecordScreenProps {
   province: Province;
@@ -22,7 +30,7 @@ interface RecordScreenProps {
   id: string;
 }
 
-// Kayıt ayrıntısı: yer, lezzet ve mekân tek ekranda.
+// Kayıt ayrıntısı: yer, lezzet ve mekân tek ekranda. İsteğe bağlı parçalar yalnızca kayıtta verisi varsa görünür.
 export function RecordScreen({ province, type, id }: RecordScreenProps) {
   const atlas = getAtlas(province.plate);
   const found = atlas ? findRecord(atlas, type, id) : undefined;
@@ -31,6 +39,7 @@ export function RecordScreen({ province, type, id }: RecordScreenProps) {
   }
 
   const { record } = found;
+  const today = todayIso(new Date());
   const label = `${toUpperTr(province.name)}${strings.separator}${toUpperTr(strings.sections[sectionForType(type)])}`;
 
   let meta: string;
@@ -45,7 +54,7 @@ export function RecordScreen({ province, type, id }: RecordScreenProps) {
       text = found.record.description;
       break;
     case 'mekan':
-      meta = found.record.district;
+      meta = venueDetailMeta(found.record);
       text = found.record.why;
       break;
   }
@@ -55,9 +64,19 @@ export function RecordScreen({ province, type, id }: RecordScreenProps) {
       <ScreenHeader>
         <LabelLine>{label}</LabelLine>
         <h1 className="font-serif text-heading font-semibold text-ink wrap-anywhere">{record.name}</h1>
-        <p className="font-sans text-meta text-ink-muted">{meta}</p>
+        <div className="flex flex-wrap items-center gap-x-inline gap-y-1.5">
+          <p className="font-sans text-meta text-ink-muted">{meta}</p>
+          <RecordTags found={found} today={today} />
+        </div>
+        {record.status ? (
+          <div>
+            <Tag tone="accent">{strings.record.statuses[record.status]}</Tag>
+          </div>
+        ) : null}
       </ScreenHeader>
       <div className="flex flex-col gap-5 px-margin">
+        {record.hook ? <p className="font-serif text-hook text-ink italic">{record.hook}</p> : null}
+        {found.type === 'yer' ? <PlaceFacts place={found.record} /> : null}
         {found.type === 'mekan' ? (
           <div>
             <p className="font-sans text-label font-semibold tracking-label text-ink-muted">
@@ -67,6 +86,7 @@ export function RecordScreen({ province, type, id }: RecordScreenProps) {
           </div>
         ) : null}
         <p className="font-sans text-body text-ink">{text}</p>
+        {found.type === 'lezzet' ? <FoodDetails food={found.record} /> : null}
         {found.type !== 'lezzet' ? <DistanceLine lat={found.record.lat} lon={found.record.lon} /> : null}
         {found.type !== 'lezzet' ? <MapsButtons name={record.name} query={mapsQueryFor(found.record, province.name)} /> : null}
         <MarkSection type={type} id={id} />
@@ -74,8 +94,8 @@ export function RecordScreen({ province, type, id }: RecordScreenProps) {
       {found.type === 'lezzet' ? <FoodVenues plate={province.plate} atlas={atlas} food={found.record} /> : null}
       {found.type === 'mekan' ? <VenueFoods plate={province.plate} atlas={atlas} venue={found.record} /> : null}
       <footer className="mx-margin mt-8 border-t border-divider pt-4 pb-margin font-sans text-meta text-ink-muted">
-        <p>{strings.record.sources(record.sources.join(strings.listSeparator))}</p>
-        <p>{strings.record.verifiedOn(formatDateTr(record.verifiedOn))}</p>
+        <SourceList record={record} registry={getSourceRegistry()} />
+        <Freshness found={found} today={today} />
       </footer>
     </Screen>
   );
@@ -228,49 +248,19 @@ function MarkDetails({ type, id, mark, word }: { type: RecordType; id: string; m
   );
 }
 
-function MatchSection({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className="mt-8">
-      <h2 className="px-margin font-serif text-item font-semibold text-ink">{title}</h2>
-      {children}
-    </section>
-  );
-}
-
-// Lezzetten mekâna: "Nerede yenir".
-// Konum varsa yakından uzağa ve mesafeli, yoksa ada göre.
+// Lezzetten mekâna ve satış yerine; konum yalnızca bellekteyse sıralamada kullanılır.
 function FoodVenues({ plate, atlas, food }: { plate: number; atlas: AtlasFile; food: AtlasFood }) {
   const { position } = useLocation();
-  const byName = venuesForFood(atlas, food.id);
-  const venues = position ? sortByDistance(byName, position) : byName.map((item) => ({ item, distanceKm: null }));
-  return (
-    <MatchSection title={strings.record.whereToEat}>
-      {venues.length === 0 ? (
-        <p className="mt-2 px-margin font-sans text-body text-ink-muted">{strings.record.noVenues}</p>
-      ) : (
-        <ul aria-label={strings.record.whereToEat} className="mt-1">
-          {venues.map(({ item: venue, distanceKm: distance }) => (
-            <RecordRow
-              key={venue.id}
-              to={{ name: 'record', plate, type: 'mekan', id: venue.id }}
-              name={venue.name}
-              meta={withDistanceMeta(distance, venue.district)}
-              text={venue.why}
-              markable
-            />
-          ))}
-        </ul>
-      )}
-    </MatchSection>
-  );
+  return <FoodLayers plate={plate} atlas={atlas} food={food} position={position} />;
 }
 
-// Mekândan lezzete: "Ne yenir" etiketleri.
+// Mekândan lezzete: "Ne yenir" etiketleri; satış yerinde "Ne alınır".
 function VenueFoods({ plate, atlas, venue }: { plate: number; atlas: AtlasFile; venue: AtlasVenue }) {
   const foods = foodsForVenue(atlas, venue);
+  const title = venue.role === 'satis' ? strings.record.whatToBuy : strings.record.whatToEat;
   return (
-    <MatchSection title={strings.record.whatToEat}>
-      <ul aria-label={strings.record.whatToEat} className="mt-3 flex flex-wrap gap-2 px-margin">
+    <MatchSection title={title}>
+      <ul aria-label={title} className="mt-3 flex flex-wrap gap-2 px-margin">
         {foods.map((food) => (
           <li key={food.id}>
             <Link

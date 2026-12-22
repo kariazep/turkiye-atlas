@@ -1,13 +1,47 @@
 // Kullanıcıya görünen tüm metinler burada durur.
-import type { FoodCategory, PlaceKind, RegistrationType } from './data/atlas/types';
+import type {
+  Access,
+  BuySourceKind,
+  Duration,
+  Fee,
+  FoodCategory,
+  Kids,
+  PlaceKind,
+  Priority,
+  RegistrationType,
+  Status,
+} from './data/atlas/types';
 import type { BackupError } from './lib/backup/backup';
 import type { JournalNotice } from './lib/journal/controller';
 import type { StatusFilter } from './lib/search';
 import type { RecordType, Section } from './lib/route';
+import { yearAblative } from './lib/turkish';
 
 // İşaret sözcüğü: yer ve mekân "Gittim", lezzet "Yedim".
 const MARK_WORDS = { yer: 'Gittim', lezzet: 'Yedim', mekan: 'Gittim' } as const satisfies Record<RecordType, string>;
 const MARK_VERBS = { yer: 'gittim', lezzet: 'yedim', mekan: 'gittim' } as const satisfies Record<RecordType, string>;
+
+// Ayların "nisandan ekime" okunuşu için yalın, çıkma ve yönelme biçimleri (ocaktan aralığa).
+const MONTH_FORMS = [
+  ['ocak', 'ocaktan', 'ocağa'],
+  ['şubat', 'şubattan', 'şubata'],
+  ['mart', 'marttan', 'marta'],
+  ['nisan', 'nisandan', 'nisana'],
+  ['mayıs', 'mayıstan', 'mayısa'],
+  ['haziran', 'hazirandan', 'hazirana'],
+  ['temmuz', 'temmuzdan', 'temmuza'],
+  ['ağustos', 'ağustostan', 'ağustosa'],
+  ['eylül', 'eylülden', 'eylüle'],
+  ['ekim', 'ekimden', 'ekime'],
+  ['kasım', 'kasımdan', 'kasıma'],
+  ['aralık', 'aralıktan', 'aralığa'],
+] as const;
+
+// Künye şeridindeki kısa metin ve ekran okuyucunun okuduğu tam cümle.
+interface FactText {
+  text: string;
+  spoken: string;
+}
 
 // Ek bilgi satırında parçalar arasına konan ayraç.
 const SEPARATOR = ' · ';
@@ -116,9 +150,82 @@ export const strings = {
     distance: (distance: string) => `Kuş uçuşu ${distance}`,
     whereToEat: 'Nerede yenir',
     noVenues: 'Bu lezzet için henüz mekân eklenmedi.',
+    whereToBuy: 'Nereden alınır',
+    howToFind: 'Nasıl bulunur',
     whatToEat: 'Ne yenir',
-    sources: (list: string) => `Kaynaklar: ${list}`,
+    // Satış yerinde bağlı lezzetlerin başlığı.
+    whatToBuy: 'Ne alınır',
+    // "1926'dan beri".
+    since: (year: number) => `${yearAblative(year)} beri`,
+    centenarian: 'Asırlık',
+    priorities: {
+      mutlaka: 'Mutlaka',
+      'vakit-varsa': 'Vakit varsa',
+      meraklisina: 'Meraklısına',
+    } satisfies Record<Priority, string>,
+    statuses: {
+      kapandi: 'Kapandı',
+      'gecici-kapali': 'Geçici olarak kapalı',
+    } satisfies Record<Status, string>,
+    // Künye şeridi (yer).
+    factsLabel: 'Pratik bilgiler',
+    bestMonthsSpoken: (months: string) => `En iyi aylar: ${months}`,
+    allYearSpoken: 'her mevsim',
+    // Tek ay "nisan", aralık "nisandan ekime". Aylar 1..12.
+    monthRangeSpoken: (start: number, end: number) =>
+      start === end ? MONTH_FORMS[start - 1][0] : `${MONTH_FORMS[start - 1][1]} ${MONTH_FORMS[end - 1][2]}`,
+    durations: {
+      '30dk': { text: '30 dk', spoken: 'Gezmek yaklaşık 30 dakika sürer' },
+      '1sa': { text: '1 saat', spoken: 'Gezmek yaklaşık 1 saat sürer' },
+      '2sa': { text: '2 saat', spoken: 'Gezmek yaklaşık 2 saat sürer' },
+      'yarim-gun': { text: 'Yarım gün', spoken: 'Gezmek yaklaşık yarım gün sürer' },
+      'tam-gun': { text: 'Tam gün', spoken: 'Gezmek yaklaşık tam gün sürer' },
+    } satisfies Record<Duration, FactText>,
+    fees: {
+      ucretli: { text: 'Ücretli', spoken: 'Giriş ücretlidir' },
+      ucretsiz: { text: 'Ücretsiz', spoken: 'Giriş ücretsizdir' },
+    } satisfies Record<Fee, FactText>,
+    museumCardAccepted: { text: 'Müzekart geçer', spoken: 'Girişte Müzekart geçer' } satisfies FactText,
+    museumCardRejected: { text: 'Müzekart geçmez', spoken: 'Girişte Müzekart geçmez' } satisfies FactText,
+    kids: {
+      uygun: { text: 'Çocukla uygun', spoken: 'Çocukla gezmeye uygundur' },
+      dikkat: { text: 'Çocukla dikkat ister', spoken: 'Çocukla gezerken dikkat ister' },
+    } satisfies Record<Kids, FactText>,
+    access: {
+      uygun: { text: 'Erişilebilir', spoken: 'Erişilebilir bir yerdir' },
+      kismen: { text: 'Kısmen erişilebilir', spoken: 'Kısmen erişilebilir bir yerdir' },
+      'uygun-degil': { text: 'Erişim zor', spoken: 'Erişimi zordur' },
+    } satisfies Record<Access, FactText>,
+    // Lezzet bölümleri.
+    ingredientsLabel: 'ANA MALZEMELER',
+    originLabel: 'KÖKEN VE ADIN ÖYKÜSÜ',
+    whenEatenLabel: 'NE ZAMAN YENİR',
+    // "Mevsimi: Tem–Eyl".
+    season: (months: string) => `Mevsimi: ${months}`,
+    howEatenLabel: 'NASIL YENİR',
+    variantsLabel: 'ÇEŞİTLEMELER',
+    // Tescil künyesi paneli.
+    registrationLabel: 'TESCİL KÜNYESİ',
+    registrationRows: {
+      type: 'Tür',
+      no: 'Tescil no',
+      date: 'Tescil tarihi',
+      holder: 'Tescil ettiren',
+      area: 'Coğrafi sınır',
+      group: 'Ürün grubu',
+    },
+    // "Nereden alınır" satırındaki satış kaynağının türü.
+    buySourceKinds: {
+      'tescil-ettiren': 'Tescil ettiren',
+      uretici: 'Üretici',
+      'satis-yeri': 'Satış yeri',
+      'carsi-pazar': 'Çarşı ya da pazar',
+    } satisfies Record<BuySourceKind, string>,
+    sourcesLabel: 'KAYNAKLAR',
+    // Kaynak listesinin erişilebilir adı.
+    sourcesListLabel: 'Kaynaklar',
     verifiedOn: (date: string) => `Son doğrulama: ${date}`,
+    stale: 'Yeniden doğrulanacak',
     registered: 'Coğrafi işaretli',
     registeredWithType: (type: string) => `Coğrafi işaretli (${type})`,
     notFoundTitle: 'Kayıt bulunamadı',

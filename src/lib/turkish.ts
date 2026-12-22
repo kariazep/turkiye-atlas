@@ -35,3 +35,14 @@ export function formatClockTr(ms: number): string {
   const pad = (value: number) => String(value).padStart(2, '0');
   return `${pad(date.getHours())}.${pad(date.getMinutes())}`;
 }
+
+// Yılın okunuşundaki son sözcüğe göre çıkma eki (dört → 'ten, altı → 'dan, yirmi → 'den).
+const ONES_ABLATIVE = ['', 'den', 'den', 'ten', 'ten', 'ten', 'dan', 'den', 'den', 'dan'];
+const TENS_ABLATIVE = ['', 'dan', 'den', 'dan', 'tan', 'den', 'tan', 'ten', 'den', 'dan'];
+
+// Yılı çıkma ekiyle yazar: 1926 → "1926'dan", 1920 → "1920'den", 1923 → "1923'ten".
+export function yearAblative(year: number): string {
+  // İki basamak da sıfırsa son sözcük "yüz" ya da "bin"dir; ikisi de 'den alır.
+  const suffix = ONES_ABLATIVE[year % 10] || TENS_ABLATIVE[Math.floor(year / 10) % 10] || 'den';
+  return `${year}'${suffix}`;
+}

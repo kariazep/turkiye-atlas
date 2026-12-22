@@ -42,9 +42,8 @@ export function isCentenarian(founded: number, today: string): boolean {
 const MONTH_NAMES = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
 const ALL_YEAR = 'Her mevsim';
 
-// Ay listesini yazar: "Nis–Eki", "Ara–Şub", "Nis–Haz, Eyl–Eki". Girdi artan sıralı ve yinelemesizdir (doğrulayıcı denetler).
-export function formatMonths(months: readonly number[]): string {
-  if (months.length === 12) return ALL_YEAR;
+// Ardışık ayları aralıklara toplar: [4,5,6,9] → [4,6], [9,9]. Girdi artan sıralı ve yinelemesizdir (doğrulayıcı denetler).
+export function monthRanges(months: readonly number[]): [start: number, end: number][] {
   const ranges: [start: number, end: number][] = [];
   for (const month of months) {
     const last = ranges.at(-1);
@@ -61,7 +60,13 @@ export function formatMonths(months: readonly number[]): string {
     last[1] = first[1];
     ranges.shift();
   }
-  return ranges
+  return ranges;
+}
+
+// Ay listesini yazar: "Nis–Eki", "Ara–Şub", "Nis–Haz, Eyl–Eki".
+export function formatMonths(months: readonly number[]): string {
+  if (months.length === 12) return ALL_YEAR;
+  return monthRanges(months)
     .map(([start, end]) => (start === end ? MONTH_NAMES[start - 1] : `${MONTH_NAMES[start - 1]}–${MONTH_NAMES[end - 1]}`))
     .join(', ');
 }
