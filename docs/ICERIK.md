@@ -112,7 +112,7 @@ Düzey 2'deki ilde her lezzet için ona nasıl ulaşılacağı yazılır. Şu ü
 
 | Alan | Anlamı | Biçimi ve sınırı | Zorunlu | Örnek |
 |---|---|---|---|---|
-| `no` | Tescil numarası | Sayı | evet | `1234` (biçim) |
+| `no` | Tescil numarası | Pozitif tam sayı | evet | `1234` (biçim) |
 | `date` | Tescil tarihi | Tarih | evet | `"2020-01-31"` (biçim) |
 | `holder` | Tescil ettiren | Metin, en çok 120 | hayır | `"Kurumun adı"` (biçim) |
 | `area` | Coğrafi sınır | Metin, en çok 140 | hayır | `"İl ya da ilçe adı"` (biçim) |
@@ -124,7 +124,7 @@ Düzey 2'deki ilde her lezzet için ona nasıl ulaşılacağı yazılır. Şu ü
 |---|---|---|---|---|
 | `name` | Satan yerin ya da kişinin adı | Metin, en çok 60 | evet | `"Satış yerinin adı"` (biçim) |
 | `kind` | Ne tür bir kaynak | Kapalı liste (2.7) | evet | `"carsi-pazar"` (biçim) |
-| `district` | İlçe | Metin | hayır | `"Merkez"` (biçim) |
+| `district` | İlçe | Metin, en çok 280 | hayır | `"Merkez"` (biçim) |
 | `note` | Kısa not | Metin, en çok 90 | hayır | `"Kısa bir açıklama."` (biçim) |
 
 ### 2.5 Mekân (`venues`)
@@ -368,11 +368,11 @@ Her kaydın bir raf ömrü vardır. Süre `verifiedOn` tarihinden başlar.
 - `ids` ya da `links` biçimi bozuk.
 - Aynı bölümde aynı adı taşıyan iki kayıt. Türkçe büyük ve küçük harf farkına bakılmaz.
 - Kaynak kütüğünde olmayan kaynak adı.
-- İlinin sınırı dışına düşen koordinat.
+- İlinin sınırı dışına düşen koordinat. Haritadaki sınırlar kaba olduğu için sınıra yaklaşık 10 km'ye kadar yakın nokta kabul edilir.
 
 **Yalnızca düzey 2'de hata**
 - Tek kaynaklı kayıt.
-- Tescilli lezzette `registration.no` ya da `registration.date` eksik.
+- Tescilli lezzette tescil künyesi (`registration.no` ve `registration.date`) yok. Künye yazıldıysa bu iki alan her düzeyde zorunludur.
 - Nasıl ulaşılacağı yazmayan lezzet: bağlı mekân, `whereToBuy` ve `howToFind` alanlarının hiçbiri yok.
 - `diger` türünde kayıt.
 

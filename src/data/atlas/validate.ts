@@ -1,13 +1,42 @@
-// Atlas içerik dosyasının doğrulayıcısı. Saf fonksiyondur: bağımlılık ve dosya erişimi yoktur;
-// hem testler hem de scripts/validate-atlas.ts aynı kodu kullanır.
+// Atlas içerik dosyasının doğrulayıcısı. Saf fonksiyondur: dosya erişimi yoktur; hem testler hem de
+// scripts/validate-atlas.ts aynı kodu kullanır. Kuralların açıklaması: docs/ICERIK.md, bölüm 7.
+import { distanceKm } from '../../lib/distance.ts';
+import { foodLayer, isStale, shelfLifeMonths } from './derive.ts';
 import {
+  ACCESS,
   ATLAS_SCHEMA_VERSION,
+  BUY_KINDS,
+  BUY_SOURCE_KINDS,
+  DURATIONS,
+  FEES,
   FOOD_CATEGORIES,
+  KIDS,
+  MAX_HOOK_LENGTH,
+  MAX_INTRO_LENGTH,
+  MAX_SHORT_TEXT_LENGTH,
   MAX_TEXT_LENGTH,
+  MAX_WHEN_TO_GO_LENGTH,
   PLACE_KINDS,
+  PRIORITIES,
+  PRODUCT_GROUPS,
+  PROVINCE_BADGES,
+  RECORD_BADGES,
   REGISTRATION_TYPES,
+  STATUSES,
+  VENUE_ROLES,
+  type AtlasFile,
+  type AtlasFood,
   type AtlasValidationResult,
+  type Fee,
 } from './types.ts';
+
+// Seçenek verilmezse ilgili kural çalışmaz.
+export interface ValidateOptions {
+  // Kaynak kütüğündeki adlar.
+  sourceNames?: ReadonlySet<string>;
+  // Koordinat ilin sınırı içinde mi?
+  contains?: (plate: number, lat: number, lon: number) => boolean;
+}
 
 // Türkiye'yi kapsayan kutu (derece).
 const LAT_MIN = 35.5;
@@ -15,34 +44,242 @@ const LAT_MAX = 42.5;
 const LON_MIN = 25.5;
 const LON_MAX = 45.0;
 
-// Doğrulama tarihi, güncelleme tarihinden bu kadar gün eskiyse uyarı verilir.
-const STALE_DAYS = 365;
-const DAY_MS = 24 * 60 * 60 * 1000;
+const MAX_LINKS = 2;
+const MAX_LINK_LABEL_LENGTH = 40;
+const MAX_INGREDIENTS = 6;
+const MAX_INGREDIENT_LENGTH = 30;
+const MAX_HOLDER_LENGTH = 120;
+const MAX_AREA_LENGTH = 140;
+const MAX_BUY_SOURCES = 3;
+const MAX_BUY_SOURCE_NAME_LENGTH = 60;
+const MAX_BUY_SOURCE_NOTE_LENGTH = 90;
+const MIN_FOUNDED = 1000;
+
+// Aynı dosyada bundan yakın iki kayıt uyarı verir (metre).
+const NEAR_METRES = 50;
+// Bir bölümde "mutlaka" etiketinin en yüksek oranı.
+const MAX_MUST_RATIO = 1 / 4;
 
 const ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const ISO_DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
+const WIKIDATA_PATTERN = /^Q[1-9]\d*$/;
+const OSM_PATTERN = /^(node|way|relation)\/\d+$/;
+const HTTPS_PATTERN = /^https:\/\/[^\s/]\S*$/;
+
+// Üslup kuralı: metinde kullanılmayan abartı sözcükleri. Sözcük başında aranır; ek almış hâli de yakalanır.
+const STYLE_WORDS = ['eşsiz', 'büyüleyici', 'kaçırılmamalı', 'muhteşem', 'mutlaka görülmeli'].map((word) => ({
+  word,
+  pattern: new RegExp(`(?<!\\p{L})${word}`, 'u'),
+}));
+const RECORD_TEXT_FIELDS = ['hook', 'why', 'description', 'origin', 'whenEaten', 'howEaten', 'variants', 'howToFind'];
+const FILE_TEXT_FIELDS = ['tagline', 'intro', 'whenToGo'];
 
 type Rec = Record<string, unknown>;
+type Report = (field: string, message: string) => void;
 
 function isRecord(value: unknown): value is Rec {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
-// Geçerli bir takvim günü ise UTC zaman damgasını, değilse null döndürür.
-function parseIsoDate(value: unknown): number | null {
-  if (typeof value !== 'string') return null;
+// Yazılışı YYYY-AA-GG olan geçerli bir takvim günü mü?
+function isIsoDate(value: unknown): value is string {
+  if (typeof value !== 'string') return false;
   const match = ISO_DATE_PATTERN.exec(value);
-  if (!match) return null;
+  if (!match) return false;
   const [year, month, day] = [Number(match[1]), Number(match[2]), Number(match[3])];
-  const time = Date.UTC(year, month - 1, day);
-  const date = new Date(time);
-  if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) {
-    return null;
-  }
-  return time;
+  const date = new Date(Date.UTC(year, month - 1, day));
+  return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
 }
 
-export function validateAtlas(data: unknown, knownPlates: readonly number[]): AtlasValidationResult {
+// Türkçe kurala göre küçük harf: "ISPARTA" ve "ısparta" aynı sayılır.
+function lowerTr(value: string): string {
+  return value.normalize('NFC').trim().toLocaleLowerCase('tr-TR');
+}
+
+// Bir nesnenin alan denetimleri. "opt" ile başlayanlar isteğe bağlı alan içindir: alan yoksa sessiz kalır,
+// null değeri hata sayar.
+function fieldChecks(rec: Rec, err: Report) {
+  // Zorunlu metin.
+  const text = (field: string, max = MAX_TEXT_LENGTH, allowEmpty = false) => {
+    const value = rec[field];
+    if (typeof value !== 'string') {
+      err(field, 'metin olmalı');
+      return;
+    }
+    if (!allowEmpty && value.trim() === '') {
+      err(field, 'boş olmamalı');
+    }
+    if (value.length > max) {
+      err(field, `en fazla ${max} karakter olmalı (${value.length})`);
+    }
+  };
+
+  const oneOf = (field: string, allowed: readonly string[]) => {
+    const value = rec[field];
+    if (typeof value !== 'string' || !allowed.includes(value)) {
+      err(field, `şunlardan biri olmalı: ${allowed.join(', ')}`);
+    }
+  };
+
+  const date = (field: string) => {
+    if (!isIsoDate(rec[field])) {
+      err(field, 'YYYY-AA-GG biçiminde geçerli bir tarih olmalı');
+    }
+  };
+
+  // Alan yazılmış ve null değilse true.
+  const has = (field: string): boolean => {
+    if (rec[field] === null) {
+      err(field, 'null olmamalı; bilinmeyen alan dosyaya yazılmaz');
+    }
+    return rec[field] !== undefined && rec[field] !== null;
+  };
+
+  const optText = (field: string, max: number) => {
+    if (has(field)) text(field, max);
+  };
+
+  const optOneOf = (field: string, allowed: readonly string[]) => {
+    if (has(field)) oneOf(field, allowed);
+  };
+
+  // Alan yoksa ya da dizi değilse boş dizi döner; böylece çağıran ayrıca denetlemez.
+  const optArray = (field: string, max = Infinity): unknown[] => {
+    if (!has(field)) return [];
+    const value = rec[field];
+    if (!Array.isArray(value)) {
+      err(field, 'dizi olmalı');
+      return [];
+    }
+    if (value.length === 0) {
+      err(field, 'boş dizi olmamalı; bilinmeyen alan dosyaya yazılmaz');
+    } else if (value.length > max) {
+      err(field, `en fazla ${max} öğe olmalı (${value.length})`);
+    }
+    return value;
+  };
+
+  // Nesne dizisi: her öğe için alan denetimleri döner.
+  const optObjects = (field: string, max: number) =>
+    optArray(field, max).flatMap((item, i) => {
+      const at = `${field}[${i}]`;
+      if (!isRecord(item)) {
+        err(at, 'nesne olmalı');
+        return [];
+      }
+      return [nested(at, item)];
+    });
+
+  const optObject = (field: string) => {
+    if (!has(field)) return null;
+    const value = rec[field];
+    if (!isRecord(value)) {
+      err(field, 'nesne olmalı');
+      return null;
+    }
+    return nested(field, value);
+  };
+
+  // Kapalı listeden, yinelenmeyen değerler.
+  const optBadges = (field: string, allowed: readonly string[]) => {
+    const values = optArray(field);
+    values.forEach((value, i) => {
+      if (typeof value !== 'string' || !allowed.includes(value)) {
+        err(`${field}[${i}]`, `şunlardan biri olmalı: ${allowed.join(', ')}`);
+      } else if (values.indexOf(value) !== i) {
+        err(`${field}[${i}]`, `"${value}" yineleniyor`);
+      }
+    });
+  };
+
+  const optMonths = (field: string) => {
+    const months = optArray(field);
+    const valid = months.every(
+      (month, i) =>
+        Number.isInteger(month) &&
+        (month as number) >= 1 &&
+        (month as number) <= 12 &&
+        (i === 0 || (month as number) > (months[i - 1] as number)),
+    );
+    if (!valid) {
+      err(field, '1 ile 12 arasında, artan ve yinelenmeyen ay numaraları olmalı');
+    }
+  };
+
+  // Tescil künyesi: yazıldıysa numara ve tarih zorunludur.
+  const optRegistration = () => {
+    const registration = optObject('registration');
+    if (!registration) return;
+    const { no } = registration.rec;
+    if (!Number.isInteger(no) || (no as number) < 1) {
+      registration.err('no', 'pozitif tam sayı olmalı');
+    }
+    registration.date('date');
+    registration.optText('holder', MAX_HOLDER_LENGTH);
+    registration.optText('area', MAX_AREA_LENGTH);
+    registration.optOneOf('group', PRODUCT_GROUPS);
+  };
+
+  const optWhereToBuy = () => {
+    for (const source of optObjects('whereToBuy', MAX_BUY_SOURCES)) {
+      source.text('name', MAX_BUY_SOURCE_NAME_LENGTH);
+      source.oneOf('kind', BUY_SOURCE_KINDS);
+      source.optText('district', MAX_TEXT_LENGTH);
+      source.optText('note', MAX_BUY_SOURCE_NOTE_LENGTH);
+    }
+  };
+
+  return {
+    rec,
+    err,
+    text,
+    oneOf,
+    date,
+    has,
+    optText,
+    optOneOf,
+    optArray,
+    optObjects,
+    optObject,
+    optBadges,
+    optMonths,
+    optRegistration,
+    optWhereToBuy,
+  };
+
+  function nested(prefix: string, value: Rec): FieldChecks {
+    return fieldChecks(value, (field, message) => err(`${prefix}.${field}`, message));
+  }
+}
+
+interface FieldChecks {
+  rec: Rec;
+  err: Report;
+  text: (field: string, max?: number, allowEmpty?: boolean) => void;
+  oneOf: (field: string, allowed: readonly string[]) => void;
+  date: (field: string) => void;
+  has: (field: string) => boolean;
+  optText: (field: string, max: number) => void;
+  optOneOf: (field: string, allowed: readonly string[]) => void;
+}
+
+// Metin alanlarındaki abartı sözcüklerini uyarır.
+function checkStyle(rec: Rec, fields: readonly string[], warn: Report) {
+  for (const field of fields) {
+    const value = rec[field];
+    if (typeof value !== 'string') continue;
+    const text = lowerTr(value);
+    for (const { word, pattern } of STYLE_WORDS) {
+      if (pattern.test(text)) warn(field, `abartı sözcüğü: "${word}"`);
+    }
+  }
+}
+
+export function validateAtlas(
+  data: unknown,
+  knownPlates: readonly number[],
+  options: ValidateOptions = {},
+): AtlasValidationResult {
   const errors: string[] = [];
   const warnings: string[] = [];
   const counts = { places: 0, foods: 0, venues: 0, venuesWithoutCoords: 0 };
@@ -52,80 +289,73 @@ export function validateAtlas(data: unknown, knownPlates: readonly number[]): At
     return { errors, warnings, counts };
   }
   const root: Rec = data;
+  const fileErr: Report = (field, message) => errors.push(`Dosya.${field}: ${message}`);
+  const fileWarn: Report = (field, message) => warnings.push(`Dosya.${field}: ${message}`);
+  const file = fieldChecks(root, fileErr);
 
-  if (data.schemaVersion !== ATLAS_SCHEMA_VERSION) {
-    errors.push(`Dosya.schemaVersion: ${ATLAS_SCHEMA_VERSION} olmalı`);
+  if (root.schemaVersion !== ATLAS_SCHEMA_VERSION) {
+    fileErr('schemaVersion', `${ATLAS_SCHEMA_VERSION} olmalı`);
   }
 
-  const province = data.province;
-  const provinceOk = Number.isInteger(province) && knownPlates.includes(province as number);
+  const province = root.province;
+  const plate = Number.isInteger(province) && knownPlates.includes(province as number) ? (province as number) : null;
   if (!Number.isInteger(province)) {
-    errors.push('Dosya.province: tam sayı (plaka) olmalı');
-  } else if (!provinceOk) {
-    errors.push(`Dosya.province: ${String(province)} plakası il listesinde yok`);
-  }
-  const idPrefix = provinceOk ? `${String(province)}-` : null;
-
-  const updatedOn = parseIsoDate(data.updatedOn);
-  if (updatedOn === null) {
-    errors.push('Dosya.updatedOn: YYYY-AA-GG biçiminde geçerli bir tarih olmalı');
+    fileErr('province', 'tam sayı (plaka) olmalı');
+  } else if (plate === null) {
+    fileErr('province', `${String(province)} plakası il listesinde yok`);
   }
 
-  // Kimlikler yer, lezzet ve mekânlar arasında birlikte benzersiz olmalı.
+  file.date('updatedOn');
+  const updatedOn = isIsoDate(root.updatedOn) ? root.updatedOn : null;
+
+  if (root.contentLevel !== 1 && root.contentLevel !== 2) {
+    fileErr('contentLevel', '1 ya da 2 olmalı');
+  }
+  // İkinci içerik turu biten ilde sıkı kurallar hata sayılır.
+  const strict = root.contentLevel === 2;
+
+  file.optText('tagline', MAX_HOOK_LENGTH);
+  file.optText('intro', MAX_INTRO_LENGTH);
+  file.optText('whenToGo', MAX_WHEN_TO_GO_LENGTH);
+  file.optMonths('bestMonths');
+  file.optBadges('badges', PROVINCE_BADGES);
+  checkStyle(root, FILE_TEXT_FIELDS, fileWarn);
+
+  // Kimlikler bütün bölümler arasında birlikte benzersiz olmalı.
   const seenIds = new Set<string>();
+  // Bölüm → küçük harfli ad → adı ilk taşıyan kaydın kimliği.
+  const seenNames = new Map<string, Map<string, string>>();
+  // 50 metre denetimi için koordinatı geçerli kayıtlar.
+  const located: { id: string; lat: number; lon: number }[] = [];
 
-  // Tek bir kaydın ortak alanlarını denetler; dönen fonksiyonlar alan denetimlerinde kullanılır.
+  // Tek bir kaydın ortak alanlarını denetler; dönen fonksiyonlar bölümün kendi alanlarında kullanılır.
   function checkRecord(section: string, index: number, item: unknown) {
-    const where = (rec: Rec | null, field: string) => {
-      const id = rec && typeof rec.id === 'string' && rec.id !== '' ? ` (${rec.id})` : '';
-      return `${section}[${index}]${id}.${field}`;
-    };
     if (!isRecord(item)) {
       errors.push(`${section}[${index}]: kayıt bir nesne olmalı`);
       return null;
     }
     const rec = item;
-
-    const err = (field: string, message: string) => errors.push(`${where(rec, field)}: ${message}`);
-    const warn = (field: string, message: string) => warnings.push(`${where(rec, field)}: ${message}`);
+    const id = typeof rec.id === 'string' ? rec.id : '';
+    const where = `${section}[${index}]${id === '' ? '' : ` (${id})`}`;
+    const err: Report = (field, message) => errors.push(`${where}.${field}: ${message}`);
+    const warn: Report = (field, message) => warnings.push(`${where}.${field}: ${message}`);
+    const checks = fieldChecks(rec, err);
 
     // Kimlik
-    if (typeof rec.id !== 'string' || rec.id === '') {
+    if (id === '') {
       err('id', 'boş olmayan bir metin olmalı');
     } else {
-      if (!ID_PATTERN.test(rec.id)) {
+      if (!ID_PATTERN.test(id)) {
         err('id', 'yalnızca küçük ASCII harf, rakam ve tire içermeli');
       }
-      if (idPrefix !== null && !rec.id.startsWith(idPrefix)) {
-        err('id', `"${idPrefix}" ile başlamalı`);
+      if (plate !== null && !id.startsWith(`${plate}-`)) {
+        err('id', `"${plate}-" ile başlamalı`);
       }
-      if (seenIds.has(rec.id)) {
+      if (seenIds.has(id)) {
         err('id', 'kimlik dosyada birden fazla kez geçiyor');
       }
-      seenIds.add(rec.id);
+      seenIds.add(id);
     }
-
-    // Zorunlu, boş olmayan metin; en fazla MAX_TEXT_LENGTH karakter.
-    const text = (field: string, allowEmpty = false) => {
-      const value = rec[field];
-      if (typeof value !== 'string') {
-        err(field, 'metin olmalı');
-        return;
-      }
-      if (!allowEmpty && value.trim() === '') {
-        err(field, 'boş olmamalı');
-      }
-      if (value.length > MAX_TEXT_LENGTH) {
-        err(field, `en fazla ${MAX_TEXT_LENGTH} karakter olmalı (${value.length})`);
-      }
-    };
-
-    const oneOf = (field: string, allowed: readonly string[]) => {
-      const value = rec[field];
-      if (typeof value !== 'string' || !allowed.includes(value)) {
-        err(field, `şunlardan biri olmalı: ${allowed.join(', ')}`);
-      }
-    };
 
     // Koordinat: ikisi sayı ya da ikisi null. Dönüş: koordinat var mı (geçerli ya da değil).
     const coords = (required: boolean): 'present' | 'absent' | 'invalid' => {
@@ -140,17 +370,42 @@ export function validateAtlas(data: unknown, knownPlates: readonly number[]): At
         err('lat', 'lat ve lon ikisi birlikte sayı ya da ikisi birlikte null olmalı');
         return 'invalid';
       }
-      if (lat < LAT_MIN || lat > LAT_MAX) {
+      const latOk = lat >= LAT_MIN && lat <= LAT_MAX;
+      const lonOk = lon >= LON_MIN && lon <= LON_MAX;
+      if (!latOk) {
         err('lat', `${lat} Türkiye sınırları dışında (${LAT_MIN}..${LAT_MAX})`);
       }
-      if (lon < LON_MIN || lon > LON_MAX) {
+      if (!lonOk) {
         err('lon', `${lon} Türkiye sınırları dışında (${LON_MIN}..${LON_MAX})`);
+      }
+      if (latOk && lonOk) {
+        if (plate !== null && options.contains && !options.contains(plate, lat, lon)) {
+          err('lat', `koordinat (${lat}, ${lon}) ${plate} plakalı ilin sınırı dışında`);
+        }
+        for (const other of located) {
+          const metres = distanceKm(other, { lat, lon }) * 1000;
+          if (metres < NEAR_METRES) {
+            warn('lat', `${other.id} kaydına ${NEAR_METRES} metreden yakın (${Math.round(metres)} m)`);
+          }
+        }
+        located.push({ id: id === '' ? where : id, lat, lon });
       }
       return 'present';
     };
 
-    // Ortak alanlar
-    text('name');
+    // Ad: aynı bölümde bir kez geçer.
+    checks.text('name');
+    const name = typeof rec.name === 'string' ? lowerTr(rec.name) : '';
+    if (name !== '') {
+      const names = seenNames.get(section) ?? new Map<string, string>();
+      seenNames.set(section, names);
+      const first = names.get(name);
+      if (first === undefined) {
+        names.set(name, id);
+      } else {
+        err('name', `aynı ad bu bölümde birden fazla kez geçiyor (${first})`);
+      }
+    }
 
     const sources = rec.sources;
     if (!Array.isArray(sources)) {
@@ -161,29 +416,87 @@ export function validateAtlas(data: unknown, knownPlates: readonly number[]): At
       sources.forEach((source: unknown, i) => {
         if (typeof source !== 'string' || source.trim() === '') {
           err(`sources[${i}]`, 'boş olmayan bir kaynak adı olmalı');
-        } else if (source.length > MAX_TEXT_LENGTH) {
+          return;
+        }
+        if (source.length > MAX_TEXT_LENGTH) {
           err(`sources[${i}]`, `en fazla ${MAX_TEXT_LENGTH} karakter olmalı (${source.length})`);
+        }
+        if (options.sourceNames && !options.sourceNames.has(source)) {
+          err(`sources[${i}]`, `"${source}" kaynak kütüğünde yok`);
         }
       });
       if (sources.length === 1) {
-        warn('sources', 'yalnızca bir kaynak var');
+        if (strict) {
+          err('sources', 'en az iki kaynak olmalı (düzey 2)');
+        } else {
+          warn('sources', 'yalnızca bir kaynak var');
+        }
       }
     }
 
-    const verifiedOn = parseIsoDate(rec.verifiedOn);
-    if (verifiedOn === null) {
-      err('verifiedOn', 'YYYY-AA-GG biçiminde geçerli bir tarih olmalı');
-    } else if (updatedOn !== null && updatedOn - verifiedOn > STALE_DAYS * DAY_MS) {
-      warn('verifiedOn', `güncelleme tarihinden ${STALE_DAYS} günden daha eski`);
+    checks.date('verifiedOn');
+
+    // Ortak isteğe bağlı alanlar
+    checks.optText('hook', MAX_HOOK_LENGTH);
+    if (typeof rec.hook === 'string' && name !== '' && lowerTr(rec.hook).includes(name)) {
+      warn('hook', 'kaydın adını içeriyor');
+    } else if (rec.hook === undefined && strict) {
+      warn('hook', 'kanca yok');
+    }
+    checks.optOneOf('priority', PRIORITIES);
+    checks.optOneOf('status', STATUSES);
+    checks.optBadges('badges', RECORD_BADGES);
+
+    const ids = checks.optObject('ids');
+    if (ids) {
+      const { wikidata, osm } = ids.rec;
+      if (wikidata === undefined && osm === undefined) {
+        err('ids', 'en az bir kimlik (wikidata ya da osm) içermeli');
+      }
+      if (ids.has('wikidata') && !(typeof wikidata === 'string' && WIKIDATA_PATTERN.test(wikidata))) {
+        ids.err('wikidata', '"Q924948" biçiminde olmalı');
+      }
+      if (ids.has('osm') && !(typeof osm === 'string' && OSM_PATTERN.test(osm))) {
+        ids.err('osm', '"node/1", "way/1" ya da "relation/1" biçiminde olmalı');
+      }
     }
 
-    return { rec, err, warn, text, oneOf, coords };
+    for (const link of checks.optObjects('links', MAX_LINKS)) {
+      link.text('label', MAX_LINK_LABEL_LENGTH);
+      const { url } = link.rec;
+      if (typeof url !== 'string' || !HTTPS_PATTERN.test(url)) {
+        link.err('url', 'https:// ile başlayan bir adres olmalı');
+      }
+    }
+
+    checkStyle(rec, RECORD_TEXT_FIELDS, warn);
+
+    // Raf ömrü telefonun değil, dosyanın güncelleme tarihine göre denetlenir.
+    const shelfLife = (type: 'yer' | 'lezzet' | 'mekan' | 'alinir') => {
+      const { kind, fee, verifiedOn } = rec;
+      const months = shelfLifeMonths(type, { kind: typeof kind === 'string' ? kind : undefined, fee: fee as Fee });
+      if (updatedOn !== null && isIsoDate(verifiedOn) && isStale(verifiedOn, months, updatedOn)) {
+        warn('verifiedOn', `raf ömrü doldu (${months} ay); yeniden doğrulanmalı`);
+      }
+    };
+
+    // "diger" türü: düzey 2'de hata, düzey 1'de uyarı.
+    const noOther = (field: string) => {
+      if (rec[field] !== 'diger') return;
+      if (strict) {
+        err(field, '"diger" türü kullanılamaz (düzey 2)');
+      } else {
+        warn(field, '"diger" türünde');
+      }
+    };
+
+    return { ...checks, warn, coords, shelfLife, noOther };
   }
 
   function checkSection(section: string): unknown[] {
     const value = root[section];
     if (!Array.isArray(value)) {
-      errors.push(`Dosya.${section}: dizi olmalı`);
+      fileErr(section, 'dizi olmalı');
       return [];
     }
     return value;
@@ -192,6 +505,8 @@ export function validateAtlas(data: unknown, knownPlates: readonly number[]): At
   const places = checkSection('places');
   const foods = checkSection('foods');
   const venues = checkSection('venues');
+  // Ne alınır bölümü isteğe bağlıdır.
+  const buys = file.optArray('buys');
   counts.places = places.length;
   counts.foods = foods.length;
   counts.venues = venues.length;
@@ -201,9 +516,29 @@ export function validateAtlas(data: unknown, knownPlates: readonly number[]): At
     if (!c) return;
     c.text('district');
     c.oneOf('kind', PLACE_KINDS);
+    c.noOther('kind');
     c.coords(true);
     c.text('why');
+    c.optMonths('bestMonths');
+    c.optOneOf('duration', DURATIONS);
+    c.optOneOf('fee', FEES);
+    if (c.has('museumCard')) {
+      if (typeof c.rec.museumCard !== 'boolean') {
+        c.err('museumCard', 'true ya da false olmalı');
+      }
+      if (c.rec.fee !== 'ucretli') {
+        c.err('museumCard', 'yalnızca fee "ucretli" iken yazılır');
+      }
+    }
+    c.optOneOf('kids', KIDS);
+    c.optOneOf('access', ACCESS);
+    c.shelfLife('yer');
   });
+
+  // Lezzete ulaşım kuralı (düzey 2) yalnızca bu alanlara bakar; biçimi bozuk mekân dışarıda kalır.
+  const venuesForLayer = {
+    venues: venues.filter((venue) => isRecord(venue) && Array.isArray(venue.foods)),
+  } as unknown as AtlasFile;
 
   const foodIds = new Set<string>();
   foods.forEach((item, index) => {
@@ -211,7 +546,8 @@ export function validateAtlas(data: unknown, knownPlates: readonly number[]): At
     if (!c) return;
     if (typeof c.rec.id === 'string') foodIds.add(c.rec.id);
     c.oneOf('category', FOOD_CATEGORIES);
-    const { registered, registrationType } = c.rec;
+    c.noOther('category');
+    const { registered, registrationType, registration } = c.rec;
     if (typeof registered !== 'boolean') {
       c.err('registered', 'true ya da false olmalı');
     }
@@ -220,14 +556,36 @@ export function validateAtlas(data: unknown, knownPlates: readonly number[]): At
     } else if (registered === false && registrationType !== null) {
       c.err('registrationType', 'registered false iken null olmalı');
     }
+    c.optRegistration();
+    if (registered === false && registration !== undefined) {
+      c.err('registration', 'registered false iken yazılmaz');
+    } else if (strict && registered === true && registration === undefined) {
+      c.err('registration', 'tescilli lezzette registration.no ve registration.date zorunlu (düzey 2)');
+    }
     c.text('description');
+    c.optArray('ingredients', MAX_INGREDIENTS).forEach((ingredient, i) => {
+      // Dizi öğesi de öteki metinlerle aynı kuraldan geçer.
+      const at = `ingredients[${i}]`;
+      fieldChecks({ [at]: ingredient }, c.err).text(at, MAX_INGREDIENT_LENGTH);
+    });
+    c.optText('origin', MAX_TEXT_LENGTH);
+    c.optText('whenEaten', MAX_SHORT_TEXT_LENGTH);
+    c.optText('howEaten', MAX_SHORT_TEXT_LENGTH);
+    c.optText('variants', MAX_SHORT_TEXT_LENGTH);
+    c.optMonths('months');
+    c.optWhereToBuy();
+    c.optText('howToFind', MAX_SHORT_TEXT_LENGTH);
+    if (strict && foodLayer(venuesForLayer, c.rec as unknown as AtlasFood) === 'none') {
+      c.err('howToFind', 'bağlı mekân, whereToBuy ya da howToFind olmalı (düzey 2)');
+    }
+    c.shelfLife('lezzet');
   });
 
   venues.forEach((item, index) => {
     const c = checkRecord('venues', index, item);
     if (!c) return;
     c.text('district');
-    c.text('address', true);
+    c.text('address', MAX_TEXT_LENGTH, true);
     if (c.coords(false) === 'absent') {
       counts.venuesWithoutCoords += 1;
       c.warn('lat', 'mekânın koordinatı yok');
@@ -245,7 +603,34 @@ export function validateAtlas(data: unknown, knownPlates: readonly number[]): At
       });
     }
     c.text('why');
+    if (c.has('founded')) {
+      const founded = c.rec.founded;
+      const maxYear = updatedOn === null ? Infinity : Number(updatedOn.slice(0, 4));
+      if (!Number.isInteger(founded) || (founded as number) < MIN_FOUNDED || (founded as number) > maxYear) {
+        c.err('founded', `${MIN_FOUNDED} ile ${maxYear} arasında tam sayı olmalı`);
+      }
+    }
+    c.optOneOf('role', VENUE_ROLES);
+    c.shelfLife('mekan');
   });
+
+  buys.forEach((item, index) => {
+    const c = checkRecord('buys', index, item);
+    if (!c) return;
+    c.oneOf('kind', BUY_KINDS);
+    c.text('description');
+    c.optRegistration();
+    c.optWhereToBuy();
+    c.shelfLife('alinir');
+  });
+
+  // "mutlaka" yalnızca yer ve lezzette kullanılır; bölümün en çok dörtte biri.
+  for (const [section, records] of Object.entries({ places, foods })) {
+    const must = records.filter((record) => isRecord(record) && record.priority === 'mutlaka').length;
+    if (must > records.length * MAX_MUST_RATIO) {
+      fileWarn(section, `"mutlaka" etiketi bölümün dörtte birini aşıyor (${must}/${records.length})`);
+    }
+  }
 
   return { errors, warnings, counts };
 }

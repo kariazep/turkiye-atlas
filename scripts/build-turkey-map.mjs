@@ -1,7 +1,8 @@
 // Türkiye il sınırları haritasını hazırlar (bağımlılıksız Node betiği).
 //
 // Girdi: Natural Earth 10m Admin-1 GeoJSON dosyası (kamu malı; depoya girmez, ~40 MB).
-// Çıktı: src/data/turkey-map.json — 81 ilin sadeleştirilmiş SVG yolları ve etiket noktaları.
+// Çıktı: src/data/turkey-map.json — 81 ilin sadeleştirilmiş SVG yolları, etiket noktaları ve izdüşüm
+// değerleri.
 //
 // Kullanım:
 //   npm run build:map -- <ne_10m_admin_1_states_provinces.geojson> [çıktı yolu]
@@ -22,6 +23,7 @@ const SOURCE_COMMIT = 'ca96624';
 const REFERENCE_LATITUDE = 39;
 // Çıktı koordinat sistemi: viewBox genişliği 1000 birim, dört yanda kenar payı.
 const VIEW_WIDTH = 1000;
+// (src/data/provinceGeometry.ts aynı payı kullanır.)
 const VIEW_MARGIN = 8;
 // Douglas–Peucker sadeleştirme eşiği (çıktı birimi; 1 birim ≈ 1,6 km).
 const SIMPLIFY_TOLERANCE = 0.6;
@@ -332,6 +334,8 @@ export function buildTurkeyMap(geojson) {
       source: SOURCE,
       sourceCommit: SOURCE_COMMIT,
       viewBox: `0 0 ${VIEW_WIDTH} ${viewHeight}`,
+      // İl sınırı denetimi (src/data/provinceGeometry.ts) enlem ve boylamı bu değerlerle harita birimine çevirir.
+      projection: { minLon, maxLat, scale, lonScale },
       provinces: output,
     },
     stats: { inputPoints, outputPoints, droppedRings },
@@ -346,6 +350,7 @@ export function serializeTurkeyMap(map) {
     `  "source": ${JSON.stringify(map.source)},`,
     `  "sourceCommit": ${JSON.stringify(map.sourceCommit)},`,
     `  "viewBox": ${JSON.stringify(map.viewBox)},`,
+    `  "projection": ${JSON.stringify(map.projection)},`,
     '  "provinces": [',
     lines.join(',\n'),
     '  ]',

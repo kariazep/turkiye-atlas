@@ -305,7 +305,7 @@ export const strings = {
   placeKinds: {
     kale: 'Kale',
     cami: 'Cami',
-    kilise: 'Kilise',
+    kilise: 'Kilise ve sinagog',
     turbe: 'Türbe',
     muze: 'Müze',
     magara: 'Mağara',
@@ -314,9 +314,15 @@ export const strings = {
     kopru: 'Köprü',
     kaplica: 'Kaplıca',
     kayak: 'Kayak merkezi',
-    'tarihi-alan': 'Tarihî alan',
+    'tarihi-alan': 'Tarihî alan ve yapı',
     doga: 'Doğa',
     diger: 'Diğer',
+    kule: 'Kule ve fener',
+    anit: 'Anıt ve şehitlik',
+    carsi: 'Çarşı, han ve pazar',
+    koy: 'Köy ve tarihî yerleşim',
+    park: 'Park ve bahçe',
+    seyir: 'Seyir noktası',
   } satisfies Record<PlaceKind, string>,
   // Lezzet kategorileri; aynı biçimde eksiksiz olmalı.
   foodCategories: {
@@ -324,15 +330,21 @@ export const strings = {
     corba: 'Çorba',
     ekmek: 'Ekmek',
     tatli: 'Tatlı',
-    peynir: 'Peynir',
+    peynir: 'Peynir ve süt ürünleri',
     meyve: 'Meyve',
     icecek: 'İçecek',
     diger: 'Diğer',
+    'sebze-bakliyat': 'Sebze, bakliyat ve tahıl',
+    kiler: 'Kiler',
+    bal: 'Bal',
+    kuruyemis: 'Kuruyemiş ve çerez',
+    'et-balik': 'Et ve balık ürünleri',
   } satisfies Record<FoodCategory, string>,
   // Coğrafi işaret tescil türlerinin okunuşu.
   registrationTypes: {
     menşe: 'menşe adı',
     mahreç: 'mahreç işareti',
+    geleneksel: 'geleneksel ürün adı',
   } satisfies Record<RegistrationType, string>,
   app: {
     // Sürüm bilgisi verilmeden yapılan yerel derlemelerde görünen sürüm adı.

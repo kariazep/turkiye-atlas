@@ -1,0 +1,87 @@
+// İl sınırı denetiminin geometrisi. JSON yüklemez; bu yüzden hem uygulama (turkeyMap.ts) hem de Node betikleri
+// (scripts/validate-atlas.ts) aynı kodu kullanır.
+
+// Haritanın izdüşüm değerleri; scripts/build-turkey-map.mjs yazar.
+export interface MapProjection {
+  minLon: number;
+  maxLat: number;
+  // Enlem derecesi başına birim.
+  scale: number;
+  // Boylam farkının çarpanı: cos(39°).
+  lonScale: number;
+}
+
+export interface ProvinceShapes {
+  projection: MapProjection;
+  provinces: readonly { plate: number; d: string }[];
+}
+
+export type ProvinceContains = (plate: number, lat: number, lon: number, toleranceUnits?: number) => boolean;
+
+type Point = readonly [x: number, y: number];
+
+// Çizimin kenar payı; build-turkey-map.mjs'deki VIEW_MARGIN ile aynı olmalı.
+const VIEW_MARGIN = 8;
+// Harita sınırları kaba olduğu için dışarıya tanınan pay (1 birim yaklaşık 1,6 km). 22.12.2026 ölçümü: 3 birimde
+// doğru ildeki 13 kayıt dışarıda kalıyor, en uzağı 5,4 birim; 6 birimde hiçbiri kalmıyor.
+const DEFAULT_TOLERANCE_UNITS = 6;
+
+// "M x y L x y … Z" yolunu halkalara ayırır (kapanış noktası olmadan).
+function parseRings(d: string): Point[][] {
+  return d
+    .split('Z')
+    .filter((ring) => ring !== '')
+    .map((ring) =>
+      ring
+        .slice(1)
+        .split('L')
+        .map((pair): Point => {
+          const [x, y] = pair.split(' ').map(Number);
+          return [x, y];
+        }),
+    );
+}
+
+// Noktanın [a, b] doğru parçasına uzaklığının karesi.
+function segmentDistanceSq([px, py]: Point, [ax, ay]: Point, [bx, by]: Point): number {
+  const dx = bx - ax;
+  const dy = by - ay;
+  const lengthSq = dx * dx + dy * dy;
+  const t = lengthSq === 0 ? 0 : Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / lengthSq));
+  return (ax + t * dx - px) ** 2 + (ay + t * dy - py) ** 2;
+}
+
+// Nokta çokgenin içinde (tek-çift kuralı) ya da kenarlarından birine pay kadar yakın mı?
+function isInsideOrNear(point: Point, rings: readonly Point[][], tolerance: number): boolean {
+  const [px, py] = point;
+  let inside = false;
+  let distanceSq = Infinity;
+  for (const ring of rings) {
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i, i += 1) {
+      const [xi, yi] = ring[i];
+      const [xj, yj] = ring[j];
+      if (yi > py !== yj > py && px < ((xj - xi) * (py - yi)) / (yj - yi) + xi) {
+        inside = !inside;
+      }
+      distanceSq = Math.min(distanceSq, segmentDistanceSq(point, ring[j], ring[i]));
+    }
+  }
+  return inside || distanceSq <= tolerance * tolerance;
+}
+
+// Verilen harita için "koordinat bu ilin içinde mi" işlevini kurar. İl yolları ilk kullanımda bir kez çözülür.
+export function createProvinceContains({ projection, provinces }: ProvinceShapes): ProvinceContains {
+  const { minLon, maxLat, scale, lonScale } = projection;
+  const ringsByPlate = new Map<number, Point[][]>();
+  return (plate, lat, lon, toleranceUnits = DEFAULT_TOLERANCE_UNITS) => {
+    let rings = ringsByPlate.get(plate);
+    if (!rings) {
+      const province = provinces.find((item) => item.plate === plate);
+      if (!province) return false;
+      rings = parseRings(province.d);
+      ringsByPlate.set(plate, rings);
+    }
+    const point: Point = [VIEW_MARGIN + (lon - minLon) * lonScale * scale, VIEW_MARGIN + (maxLat - lat) * scale];
+    return isInsideOrNear(point, rings, toleranceUnits);
+  };
+}

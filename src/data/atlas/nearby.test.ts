@@ -27,7 +27,7 @@ const food: AtlasFood = {
 };
 
 function atlas(province: number, places: AtlasPlace[], venues: AtlasVenue[]): AtlasFile {
-  return { schemaVersion: 1, province, updatedOn: '2026-12-13', places, foods: [food], venues };
+  return { schemaVersion: 2, province, updatedOn: '2026-12-13', contentLevel: 1, places, foods: [food], venues };
 }
 
 // İki komşu il; sınır, başlangıç noktasının hemen doğusunda.

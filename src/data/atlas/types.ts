@@ -1,9 +1,14 @@
-// Atlas içerik dosyalarının (src/data/atlas/<plaka>-<ad>.json) şeması, sürüm 1.
+// Atlas içerik dosyalarının (src/data/atlas/<plaka>-<ad>.json) şeması, sürüm 2.
+// Alanların anlamı ve yazım kuralları: docs/ICERIK.md.
 
-export const ATLAS_SCHEMA_VERSION = 1;
+export const ATLAS_SCHEMA_VERSION = 2;
 
 // Metin alanlarının en fazla uzunluğu (karakter).
 export const MAX_TEXT_LENGTH = 280;
+export const MAX_HOOK_LENGTH = 90;
+export const MAX_SHORT_TEXT_LENGTH = 140;
+export const MAX_INTRO_LENGTH = 500;
+export const MAX_WHEN_TO_GO_LENGTH = 200;
 
 // Gezilecek yer türleri.
 export const PLACE_KINDS = [
@@ -21,6 +26,12 @@ export const PLACE_KINDS = [
   'tarihi-alan',
   'doga',
   'diger',
+  'kule',
+  'anit',
+  'carsi',
+  'koy',
+  'park',
+  'seyir',
 ] as const;
 
 export type PlaceKind = (typeof PLACE_KINDS)[number];
@@ -35,15 +46,132 @@ export const FOOD_CATEGORIES = [
   'meyve',
   'icecek',
   'diger',
+  'sebze-bakliyat',
+  'kiler',
+  'bal',
+  'kuruyemis',
+  'et-balik',
 ] as const;
 
 export type FoodCategory = (typeof FOOD_CATEGORIES)[number];
 
 // Coğrafi işaret tescil türleri.
-export const REGISTRATION_TYPES = ['menşe', 'mahreç'] as const;
+export const REGISTRATION_TYPES = ['menşe', 'mahreç', 'geleneksel'] as const;
 
 export type RegistrationType = (typeof REGISTRATION_TYPES)[number];
 
+// Öncelik etiketi.
+export const PRIORITIES = ['mutlaka', 'vakit-varsa', 'meraklisina'] as const;
+
+export type Priority = (typeof PRIORITIES)[number];
+
+// Kaydın durumu; alan yoksa kayıt açıktır.
+export const STATUSES = ['kapandi', 'gecici-kapali'] as const;
+
+export type Status = (typeof STATUSES)[number];
+
+// Kayıt rozetleri.
+export const RECORD_BADGES = ['ab-tescil', 'nuhun-ambari', 'jeopark', 'turizm-koyu'] as const;
+
+export type RecordBadge = (typeof RECORD_BADGES)[number];
+
+// İl rozetleri.
+export const PROVINCE_BADGES = ['gastronomi-sehri', 'jeopark'] as const;
+
+export type ProvinceBadge = (typeof PROVINCE_BADGES)[number];
+
+// Gezme süresi.
+export const DURATIONS = ['30dk', '1sa', '2sa', 'yarim-gun', 'tam-gun'] as const;
+
+export type Duration = (typeof DURATIONS)[number];
+
+// Giriş ücreti.
+export const FEES = ['ucretsiz', 'ucretli'] as const;
+
+export type Fee = (typeof FEES)[number];
+
+// Çocukla gezmeye uygunluk.
+export const KIDS = ['uygun', 'dikkat'] as const;
+
+export type Kids = (typeof KIDS)[number];
+
+// Erişim kolaylığı.
+export const ACCESS = ['uygun', 'kismen', 'uygun-degil'] as const;
+
+export type Access = (typeof ACCESS)[number];
+
+// Mekânın rolü; alan yoksa yeme-icme.
+export const VENUE_ROLES = ['yeme-icme', 'satis'] as const;
+
+export type VenueRole = (typeof VENUE_ROLES)[number];
+
+// Satış kaynağının türü.
+export const BUY_SOURCE_KINDS = ['tescil-ettiren', 'uretici', 'satis-yeri', 'carsi-pazar'] as const;
+
+export type BuySourceKind = (typeof BUY_SOURCE_KINDS)[number];
+
+// Ne alınır kayıtlarının türü.
+export const BUY_KINDS = ['el-sanati', 'hediyelik'] as const;
+
+export type BuyKind = (typeof BUY_KINDS)[number];
+
+// Türk Patent Coğrafi İşaretler Portalı'nın 18 ürün grubu, portaldaki yazımıyla.
+export const PRODUCT_GROUPS = [
+  'Alkolsüz içecekler',
+  'Bal',
+  'Biralar ve diğer alkollü içkiler',
+  'Çikolata, şekerleme ve türevi ürünler',
+  'Diğer ürünler',
+  'Dokumalar',
+  'Dondurmalar ve yenilebilir buzlar',
+  'Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar',
+  'Halılar, kilimler ve dokumalar dışında kalan el sanatı ürünleri',
+  'Halılar ve kilimler',
+  'İşlenmiş ve işlenmemiş et ürünleri',
+  'İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar',
+  'Peynirler',
+  'Peynirler ve tereyağı dışında kalan süt ürünleri',
+  'Tereyağı dâhil katı ve sıvı yağlar',
+  'Tütün',
+  'Yemekler ve çorbalar',
+  'Yiyecekler için çeşni / lezzet vericiler, soslar ve tuz',
+] as const;
+
+export type ProductGroup = (typeof PRODUCT_GROUPS)[number];
+
+export interface RecordIds {
+  // "Q924948"
+  wikidata?: string;
+  // "way/1368099774"
+  osm?: string;
+}
+
+export interface RecordLink {
+  // En çok 40 karakter.
+  label: string;
+  // https:// ile başlar.
+  url: string;
+}
+
+// Tescil künyesi.
+export interface Registration {
+  no: number;
+  // ISO tarih: YYYY-AA-GG
+  date: string;
+  holder?: string;
+  area?: string;
+  group?: ProductGroup;
+}
+
+// Nereden alınır satırı.
+export interface BuySource {
+  name: string;
+  kind: BuySourceKind;
+  district?: string;
+  note?: string;
+}
+
+// İsteğe bağlı alan bilinmiyorsa dosyada hiç yer almaz (null, boş metin ve boş dizi hatadır).
 // Kaynak sayısı ayrı alan değildir; sources.length ile bulunur.
 interface SourcedRecord {
   id: string;
@@ -51,6 +179,15 @@ interface SourcedRecord {
   sources: string[];
   // ISO tarih: YYYY-AA-GG
   verifiedOn: string;
+  // Kanca: tek cümle, kaydın adını içermez; en çok MAX_HOOK_LENGTH.
+  hook?: string;
+  priority?: Priority;
+  status?: Status;
+  // En az bir kimlik içerir.
+  ids?: RecordIds;
+  badges?: RecordBadge[];
+  // En çok 2.
+  links?: RecordLink[];
 }
 
 export interface AtlasPlace extends SourcedRecord {
@@ -60,6 +197,14 @@ export interface AtlasPlace extends SourcedRecord {
   lat: number;
   lon: number;
   why: string;
+  // 1..12, artan ve yinelemesiz.
+  bestMonths?: number[];
+  duration?: Duration;
+  fee?: Fee;
+  // Yalnızca fee 'ucretli' iken.
+  museumCard?: boolean;
+  kids?: Kids;
+  access?: Access;
 }
 
 export interface AtlasFood extends SourcedRecord {
@@ -68,6 +213,19 @@ export interface AtlasFood extends SourcedRecord {
   // registered false iken null olmalıdır.
   registrationType: RegistrationType | null;
   description: string;
+  // 1..6 madde, her biri en çok 30 karakter.
+  ingredients?: string[];
+  origin?: string;
+  whenEaten?: string;
+  howEaten?: string;
+  variants?: string;
+  // Tarım ürününün mevsimi; bestMonths ile aynı kural.
+  months?: number[];
+  // Yalnızca registered true iken.
+  registration?: Registration;
+  // 1..3 satır.
+  whereToBuy?: BuySource[];
+  howToFind?: string;
 }
 
 export interface AtlasVenue extends SourcedRecord {
@@ -79,15 +237,36 @@ export interface AtlasVenue extends SourcedRecord {
   // Bu dosyadaki lezzet kimlikleri.
   foods: string[];
   why: string;
+  // Kuruluş yılı.
+  founded?: number;
+  role?: VenueRole;
+}
+
+// Ne alınır kaydı: yiyecek dışındaki ürünler.
+export interface AtlasBuy extends SourcedRecord {
+  kind: BuyKind;
+  description: string;
+  registration?: Registration;
+  whereToBuy?: BuySource[];
 }
 
 export interface AtlasFile {
   schemaVersion: typeof ATLAS_SCHEMA_VERSION;
   province: number;
   updatedOn: string;
+  // 1: temel kayıtlar; 2: ikinci içerik turu bitti (doğrulayıcı daha sıkıdır).
+  contentLevel: 1 | 2;
+  // İl neyiyle bilinir; en çok MAX_HOOK_LENGTH.
+  tagline?: string;
+  intro?: string;
+  whenToGo?: string;
+  bestMonths?: number[];
+  badges?: ProvinceBadge[];
   places: AtlasPlace[];
   foods: AtlasFood[];
   venues: AtlasVenue[];
+  // Kayıt yoksa bölüm hiç yazılmaz.
+  buys?: AtlasBuy[];
 }
 
 export interface AtlasValidationResult {

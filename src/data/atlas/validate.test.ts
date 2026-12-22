@@ -1,6 +1,24 @@
 import { describe, expect, it } from 'vitest';
 import { provinces } from '../provinces';
 import { atlasByPlate, atlasFilesByPath } from './index';
+import { provinceContains } from '../turkeyMap';
+import {
+  ACCESS,
+  BUY_KINDS,
+  BUY_SOURCE_KINDS,
+  DURATIONS,
+  FEES,
+  FOOD_CATEGORIES,
+  KIDS,
+  PLACE_KINDS,
+  PRIORITIES,
+  PRODUCT_GROUPS,
+  PROVINCE_BADGES,
+  RECORD_BADGES,
+  REGISTRATION_TYPES,
+  STATUSES,
+  VENUE_ROLES,
+} from './types';
 import { validateAtlas } from './validate';
 
 const PLATES = provinces.map((p) => p.plate);
@@ -8,9 +26,10 @@ const PLATES = provinces.map((p) => p.plate);
 // Uydurma, test amaçlı küçük ve geçerli bir dosya; gerçek içerik değildir.
 function fixture() {
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     province: 23,
     updatedOn: '2026-12-12',
+    contentLevel: 1,
     places: [
       {
         id: '23-ornek-kale',
@@ -99,7 +118,7 @@ describe('atlas doğrulayıcı: hatalar', () => {
   });
 
   it('şema sürümü yanlışsa', () => {
-    expectError((f) => set(f, 'schemaVersion', 2), 'Dosya.schemaVersion');
+    expectError((f) => set(f, 'schemaVersion', 1), 'Dosya.schemaVersion: 2 olmalı');
   });
 
   it('bölüm dizi değilse', () => {
@@ -212,18 +231,521 @@ describe('atlas doğrulayıcı: uyarılar', () => {
     expect(result.warnings).toEqual(['foods[0] (23-ornek-yemek).sources: yalnızca bir kaynak var']);
   });
 
-  it('365 günden eski doğrulama uyarı verir; tam 365 gün vermez', () => {
-    const stale = run((f) => (f.places[0].verifiedOn = '2025-12-11'));
-    expect(stale.errors).toEqual([]);
-    expect(stale.warnings).toEqual(['places[0] (23-ornek-kale).verifiedOn: güncelleme tarihinden 365 günden daha eski']);
-    expect(run((f) => (f.places[0].verifiedOn = '2025-12-12')).warnings).toEqual([]);
+  it('raf ömrü dolan kayıt uyarı verir (updatedOn tarihine göre); son gün vermez', () => {
+    // Mekân 6 ay.
+    const venue = run((f) => (f.venues[0].verifiedOn = '2026-06-11'));
+    expect(venue.errors).toEqual([]);
+    expect(venue.warnings).toEqual(['venues[0] (23-ornek-lokanta).verifiedOn: raf ömrü doldu (6 ay); yeniden doğrulanmalı']);
+    expect(run((f) => (f.venues[0].verifiedOn = '2026-06-12')).warnings).toEqual([]);
+    // Ücretli yer 12, öteki yer ve lezzet 24 ay.
+    const paid = run((f) => {
+      set(f.places[0], 'fee', 'ucretli');
+      f.places[0].verifiedOn = '2025-12-11';
+    });
+    expect(paid.warnings).toEqual(['places[0] (23-ornek-kale).verifiedOn: raf ömrü doldu (12 ay); yeniden doğrulanmalı']);
+    expect(run((f) => (f.places[0].verifiedOn = '2024-12-12')).warnings).toEqual([]);
+    expect(run((f) => (f.foods[0].verifiedOn = '2024-12-11')).warnings).toEqual([
+      'foods[0] (23-ornek-yemek).verifiedOn: raf ömrü doldu (24 ay); yeniden doğrulanmalı',
+    ]);
+  });
+});
+
+// Şema sürüm 2'nin isteğe bağlı alanları.
+const REGISTRATION = { no: 123, date: '2020-01-31' };
+const BUY_SOURCE = { name: 'Örnek çarşı', kind: 'carsi-pazar' };
+const buy = () => ({
+  id: '23-ornek-bakir',
+  name: 'Örnek bakır',
+  kind: 'el-sanati',
+  description: 'Test için yazılmış örnek açıklama.',
+  sources: ['Kaynak A', 'Kaynak B'],
+  verifiedOn: '2026-12-01',
+});
+
+type Target = 'file' | 'place' | 'food' | 'venue' | 'buy';
+const WHERE: Record<Target, string> = {
+  file: 'Dosya',
+  place: 'places[0] (23-ornek-kale)',
+  food: 'foods[0] (23-ornek-yemek)',
+  venue: 'venues[0] (23-ornek-lokanta)',
+  buy: 'buys[0] (23-ornek-bakir)',
+};
+
+// Bir kayda (ya da dosyanın köküne) verilen alanları yazıp doğrular.
+function runWith(target: Target, patch: Record<string, unknown>) {
+  return run((f) => {
+    const buys = [buy()];
+    if (target === 'buy') set(f, 'buys', buys);
+    const object = { file: f, place: f.places[0], food: f.foods[0], venue: f.venues[0], buy: buys[0] }[target];
+    Object.assign(object, patch);
+  });
+}
+
+function expectFieldError(target: Target, patch: Record<string, unknown>, fragment: string) {
+  const { errors } = runWith(target, patch);
+  const expected = `${WHERE[target]}.${fragment}`;
+  expect(errors.some((e) => e.startsWith(expected)), `"${expected}" beklendi: ${errors.join(' | ')}`).toBe(true);
+}
+
+function expectValid(target: Target, patch: Record<string, unknown>) {
+  expect(runWith(target, patch).errors, JSON.stringify(patch).slice(0, 80)).toEqual([]);
+}
+
+describe('şema sürüm 2: geçerli alanlar', () => {
+  it('bütün isteğe bağlı alanları dolu düzey 2 dosya hatasız ve uyarısız geçer', () => {
+    const common = {
+      hook: 'Kısa bir neden.',
+      status: 'gecici-kapali',
+      ids: { wikidata: 'Q924948', osm: 'way/1368099774' },
+      badges: ['jeopark', 'ab-tescil'],
+      links: [{ label: 'Resmî site', url: 'https://example.com/a?b=1' }],
+    };
+    const registration = { ...REGISTRATION, holder: 'Kurum', area: 'İl', group: 'Peynirler' };
+    const whereToBuy = [{ ...BUY_SOURCE, district: 'Merkez', note: 'Kısa not.' }];
+    const result = run((f) => {
+      Object.assign(f, {
+        contentLevel: 2,
+        tagline: 'Kısa cümle.',
+        intro: 'Tanıtım.',
+        whenToGo: 'İlkbaharda.',
+        bestMonths: [4, 5],
+        badges: ['gastronomi-sehri'],
+        buys: [{ ...buy(), ...common, registration, whereToBuy }],
+      });
+      Object.assign(f.places[0], common, {
+        bestMonths: [4, 5, 6],
+        duration: '1sa',
+        fee: 'ucretli',
+        museumCard: false,
+        kids: 'dikkat',
+        access: 'uygun-degil',
+        priority: 'vakit-varsa',
+      });
+      Object.assign(f.foods[0], common, {
+        priority: 'meraklisina',
+        ingredients: ['un', 'su'],
+        origin: 'Köken.',
+        whenEaten: 'Sabah.',
+        howEaten: 'Sıcak.',
+        variants: 'Sade.',
+        months: [7],
+        registration,
+        whereToBuy,
+        howToFind: 'Pazarda.',
+      });
+      Object.assign(f.venues[0], common, { founded: 1950, role: 'yeme-icme' });
+    });
+    expect(result.errors).toEqual([]);
+    expect(result.warnings).toEqual([]);
+  });
+});
+
+describe('şema sürüm 2: kapalı listeler', () => {
+  const single: [Target, string, readonly string[], Record<string, unknown>?][] = [
+    ['place', 'kind', PLACE_KINDS],
+    ['food', 'category', FOOD_CATEGORIES],
+    ['food', 'registrationType', REGISTRATION_TYPES],
+    ['buy', 'kind', BUY_KINDS],
+    ['place', 'duration', DURATIONS],
+    ['place', 'fee', FEES],
+    ['place', 'kids', KIDS],
+    ['place', 'access', ACCESS],
+    ['venue', 'role', VENUE_ROLES],
+    ...(['place', 'food', 'venue', 'buy'] as const).flatMap((target): [Target, string, readonly string[]][] => [
+      [target, 'priority', PRIORITIES],
+      [target, 'status', STATUSES],
+    ]),
+  ];
+  it.each(single)('%s.%s', (target, field, allowed) => {
+    for (const value of allowed) expectValid(target, { [field]: value });
+    for (const value of ['yok-boyle', 5]) expectFieldError(target, { [field]: value }, `${field}: şunlardan biri`);
+  });
+
+  const lists: [Target, readonly string[]][] = [
+    ['file', PROVINCE_BADGES],
+    ['place', RECORD_BADGES],
+    ['food', RECORD_BADGES],
+    ['venue', RECORD_BADGES],
+    ['buy', RECORD_BADGES],
+  ];
+  it.each(lists)('%s.badges', (target, allowed) => {
+    expectValid(target, { badges: [...allowed] });
+    expectFieldError(target, { badges: [allowed[0], 'yok-boyle'] }, 'badges[1]: şunlardan biri');
+    expectFieldError(target, { badges: [allowed[0], allowed[0]] }, 'badges[1]: ');
+    expectFieldError(target, { badges: allowed[0] }, 'badges: dizi olmalı');
+  });
+
+  it('registration.group ve whereToBuy.kind', () => {
+    expect(PRODUCT_GROUPS).toHaveLength(18);
+    for (const target of ['food', 'buy'] as const) {
+      for (const group of PRODUCT_GROUPS) expectValid(target, { registration: { ...REGISTRATION, group } });
+      for (const kind of BUY_SOURCE_KINDS) expectValid(target, { whereToBuy: [{ ...BUY_SOURCE, kind }] });
+      expectFieldError(target, { registration: { ...REGISTRATION, group: 'Sütler' } }, 'registration.group: şunlardan biri');
+      expectFieldError(target, { whereToBuy: [{ ...BUY_SOURCE, kind: 'market' }] }, 'whereToBuy[0].kind: şunlardan biri');
+    }
+  });
+
+  it('contentLevel yalnızca 1 ya da 2', () => {
+    for (const contentLevel of [0, 3, '1', null, undefined]) {
+      expectFieldError('file', { contentLevel }, 'contentLevel: 1 ya da 2 olmalı');
+    }
+  });
+});
+
+describe('şema sürüm 2: boş değerler', () => {
+  const common = ['hook', 'priority', 'status', 'ids', 'badges', 'links'];
+  const optional: Record<Target, string[]> = {
+    file: ['tagline', 'intro', 'whenToGo', 'bestMonths', 'badges', 'buys'],
+    place: [...common, 'bestMonths', 'duration', 'fee', 'museumCard', 'kids', 'access'],
+    food: [
+      ...common,
+      'ingredients',
+      'origin',
+      'whenEaten',
+      'howEaten',
+      'variants',
+      'months',
+      'registration',
+      'whereToBuy',
+      'howToFind',
+    ],
+    venue: [...common, 'founded', 'role'],
+    buy: [...common, 'registration', 'whereToBuy'],
+  };
+  const cases = Object.entries(optional).flatMap(([target, fields]) => fields.map((field) => [target as Target, field] as const));
+
+  it.each(cases)('%s.%s: null hatadır', (target, field) => {
+    const { errors } = runWith(target, { [field]: null });
+    expect(errors).toContain(`${WHERE[target]}.${field}: null olmamalı; bilinmeyen alan dosyaya yazılmaz`);
+  });
+
+  it('boş metin hatadır', () => {
+    const texts: [Target, string[]][] = [
+      ['file', ['tagline', 'intro', 'whenToGo']],
+      ['place', ['hook']],
+      ['food', ['hook', 'origin', 'whenEaten', 'howEaten', 'variants', 'howToFind']],
+      ['venue', ['hook']],
+      ['buy', ['hook']],
+    ];
+    for (const [target, fields] of texts) {
+      for (const field of fields) {
+        for (const value of ['', '  ']) expectFieldError(target, { [field]: value }, `${field}: boş olmamalı`);
+        expectFieldError(target, { [field]: 5 }, `${field}: metin olmalı`);
+      }
+    }
+  });
+
+  it('boş dizi hatadır', () => {
+    const arrays: [Target, string[]][] = [
+      ['file', ['bestMonths', 'badges', 'buys']],
+      ['place', ['bestMonths', 'badges', 'links']],
+      ['food', ['months', 'badges', 'links', 'ingredients', 'whereToBuy']],
+      ['venue', ['badges', 'links']],
+      ['buy', ['badges', 'links', 'whereToBuy']],
+    ];
+    for (const [target, fields] of arrays) {
+      for (const field of fields) expectFieldError(target, { [field]: [] }, `${field}: boş dizi olmamalı`);
+    }
+  });
+
+  it('iç nesnelerde de null ve boş metin hatadır', () => {
+    for (const key of ['holder', 'area', 'group']) {
+      expectFieldError('food', { registration: { ...REGISTRATION, [key]: null } }, `registration.${key}: null olmamalı`);
+    }
+    expectFieldError('food', { registration: { ...REGISTRATION, holder: '' } }, 'registration.holder: boş olmamalı');
+    for (const key of ['district', 'note']) {
+      expectFieldError('buy', { whereToBuy: [{ ...BUY_SOURCE, [key]: null }] }, `whereToBuy[0].${key}: null olmamalı`);
+      expectFieldError('buy', { whereToBuy: [{ ...BUY_SOURCE, [key]: '' }] }, `whereToBuy[0].${key}: boş olmamalı`);
+    }
+    expectFieldError('food', { ingredients: ['un', ''] }, 'ingredients[1]: boş olmamalı');
+    expectFieldError('place', { ids: { wikidata: null, osm: 'way/1' } }, 'ids.wikidata: null olmamalı');
+    expectFieldError('place', { links: [{ label: '', url: 'https://example.com' }] }, 'links[0].label: boş olmamalı');
+  });
+});
+
+describe('şema sürüm 2: uzunluk sınırları', () => {
+  const inRegistration = (key: string) => (value: string) => ({ registration: { ...REGISTRATION, [key]: value } });
+  const inBuySource = (key: string) => (value: string) => ({ whereToBuy: [{ ...BUY_SOURCE, [key]: value }] });
+  const cases: [Target, string, number, ((value: string) => Record<string, unknown>)?][] = [
+    ['file', 'tagline', 90],
+    ['file', 'intro', 500],
+    ['file', 'whenToGo', 200],
+    ['place', 'hook', 90],
+    ['food', 'hook', 90],
+    ['venue', 'hook', 90],
+    ['buy', 'hook', 90],
+    ['buy', 'description', 280],
+    ['food', 'origin', 280],
+    ['food', 'whenEaten', 140],
+    ['food', 'howEaten', 140],
+    ['food', 'variants', 140],
+    ['food', 'howToFind', 140],
+    ['food', 'ingredients[0]', 30, (value) => ({ ingredients: [value] })],
+    ['food', 'registration.holder', 120, inRegistration('holder')],
+    ['food', 'registration.area', 140, inRegistration('area')],
+    ['food', 'whereToBuy[0].name', 60, inBuySource('name')],
+    ['food', 'whereToBuy[0].note', 90, inBuySource('note')],
+    ['place', 'links[0].label', 40, (label) => ({ links: [{ label, url: 'https://example.com' }] })],
+  ];
+  it.each(cases)('%s.%s en çok %i karakter', (target, field, max, patch = (value: string) => ({ [field]: value })) => {
+    expectValid(target, patch('a'.repeat(max)));
+    expectFieldError(target, patch('a'.repeat(max + 1)), `${field}: en fazla ${max} karakter olmalı (${max + 1})`);
+  });
+
+  it('dizilerin en çok sayısı: ingredients 6, whereToBuy 3, links 2', () => {
+    const link = { label: 'Site', url: 'https://example.com' };
+    expectValid('food', { ingredients: Array(6).fill('un'), whereToBuy: Array(3).fill(BUY_SOURCE), links: [link, link] });
+    expectFieldError('food', { ingredients: Array(7).fill('un') }, 'ingredients: en fazla 6');
+    expectFieldError('food', { whereToBuy: Array(4).fill(BUY_SOURCE) }, 'whereToBuy: en fazla 3');
+    expectFieldError('place', { links: [link, link, link] }, 'links: en fazla 2');
+  });
+});
+
+describe('şema sürüm 2: alan kuralları', () => {
+  it('museumCard yalnızca fee ucretli iken', () => {
+    expectValid('place', { fee: 'ucretli', museumCard: true });
+    expectFieldError('place', { fee: 'ucretsiz', museumCard: false }, 'museumCard: yalnızca fee');
+    expectFieldError('place', { museumCard: true }, 'museumCard: yalnızca fee');
+    expectFieldError('place', { fee: 'ucretli', museumCard: 'evet' }, 'museumCard: true ya da false');
+  });
+
+  it('registration yalnızca registered true iken', () => {
+    expectFieldError(
+      'food',
+      { registered: false, registrationType: null, registration: REGISTRATION },
+      'registration: registered false iken',
+    );
+  });
+
+  it('registration içindeki no ve date', () => {
+    for (const target of ['food', 'buy'] as const) {
+      expectValid(target, { registration: REGISTRATION });
+      for (const no of ['123', 0, 1.5, undefined]) {
+        expectFieldError(target, { registration: { ...REGISTRATION, no } }, 'registration.no: ');
+      }
+      for (const date of ['31.01.2020', '2020-02-30', undefined]) {
+        expectFieldError(target, { registration: { ...REGISTRATION, date } }, 'registration.date: YYYY-AA-GG');
+      }
+      expectFieldError(target, { registration: 'no 5' }, 'registration: nesne olmalı');
+    }
+  });
+
+  it('whereToBuy satırı nesnedir; name ve kind zorunludur', () => {
+    expectFieldError('food', { whereToBuy: ['Çarşı'] }, 'whereToBuy[0]: nesne olmalı');
+    expectFieldError('food', { whereToBuy: [{ kind: 'uretici' }] }, 'whereToBuy[0].name: metin olmalı');
+    expectFieldError('food', { whereToBuy: [{ name: 'Çarşı' }] }, 'whereToBuy[0].kind: şunlardan biri');
+  });
+
+  it('bozuk ids', () => {
+    for (const wikidata of ['924948', 'Q0', 'Q012', 'q5', 'Q5 ', 5]) {
+      expectFieldError('place', { ids: { wikidata } }, 'ids.wikidata: ');
+    }
+    for (const osm of ['way/', 'yol/5', 'way/5a', 'https://www.openstreetmap.org/way/5', 5]) {
+      expectFieldError('place', { ids: { osm } }, 'ids.osm: ');
+    }
+    expectValid('venue', { ids: { osm: 'node/1' } });
+    expectValid('food', { ids: { wikidata: 'Q5' } });
+    expectFieldError('place', { ids: {} }, 'ids: en az bir kimlik');
+    expectFieldError('place', { ids: 'Q5' }, 'ids: nesne olmalı');
+  });
+
+  it('links adresi https:// ile başlar', () => {
+    for (const url of ['http://example.com', 'javascript:alert(1)', 'example.com', 'https://', 'https://a b', 5, undefined]) {
+      expectFieldError('place', { links: [{ label: 'Site', url }] }, 'links[0].url: https:// ile başlayan');
+    }
+    expectFieldError('place', { links: ['https://example.com'] }, 'links[0]: nesne olmalı');
+  });
+
+  it('ay listeleri 1..12, artan ve yinelemesiz', () => {
+    const fields: [Target, string][] = [
+      ['file', 'bestMonths'],
+      ['place', 'bestMonths'],
+      ['food', 'months'],
+    ];
+    for (const [target, field] of fields) {
+      expectValid(target, { [field]: [1, 2, 12] });
+      expectValid(target, { [field]: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] });
+      for (const months of [[5, 4], [4, 4], [0, 1], [12, 13], [1.5], ['4'], [null]]) {
+        expectFieldError(target, { [field]: months }, `${field}: 1 ile 12 arasında`);
+      }
+      expectFieldError(target, { [field]: 4 }, `${field}: dizi olmalı`);
+    }
+  });
+
+  it('founded 1000 ile updatedOn yılı arasında tam sayı', () => {
+    for (const founded of [1000, 2026]) expectValid('venue', { founded });
+    for (const founded of [999, 2027, 1950.5, '1950']) {
+      expectFieldError('venue', { founded }, 'founded: 1000 ile 2026 arasında');
+    }
+  });
+
+  it('aynı bölümde aynı ad (Türkçe harf duyarsız)', () => {
+    const second = (name: string) => (f: Fixture) => {
+      f.places[0].name = 'ISPARTA';
+      f.places.push({ ...f.places[0], id: '23-ikinci', name, lat: 38.9 });
+    };
+    for (const name of ['ısparta', 'Isparta', ' ISPARTA ']) {
+      expectError(second(name), 'places[1] (23-ikinci).name: aynı ad bu bölümde birden fazla kez geçiyor (23-ornek-kale)');
+    }
+    // "I" ve "İ" ayrı harflerdir.
+    expect(run(second('İsparta')).errors).toEqual([]);
+    // Ayrı bölümlerde aynı ad olabilir.
+    expect(run((f) => (f.venues[0].name = f.places[0].name)).errors).toEqual([]);
+  });
+
+  it('buys: dizi olmalı; kimlik öteki bölümlerle birlikte benzersiz ve plakayla başlar', () => {
+    expectFieldError('file', { buys: {} }, 'buys: dizi olmalı');
+    expectValid('buy', {});
+    for (const id of ['23-ornek-kale', '23-ornek-yemek', '23-ornek-lokanta']) {
+      const { errors } = runWith('buy', { id });
+      expect(errors).toEqual([`buys[0] (${id}).id: kimlik dosyada birden fazla kez geçiyor`]);
+    }
+    expect(runWith('buy', { id: '24-bakir' }).errors).toEqual(['buys[0] (24-bakir).id: "23-" ile başlamalı']);
+    expectFieldError('buy', { description: '' }, 'description: boş olmamalı');
+  });
+});
+
+describe('seçenekler', () => {
+  it('sourceNames verilirse kütükte olmayan kaynak adı hatadır; verilmezse denetlenmez', () => {
+    const f = fixture();
+    f.foods[0].sources = ['Kaynak A', 'Kaynak Z'];
+    expect(validateAtlas(f, PLATES).errors).toEqual([]);
+    expect(validateAtlas(f, PLATES, { sourceNames: new Set(['Kaynak A', 'Kaynak B']) }).errors).toEqual([
+      'foods[0] (23-ornek-yemek).sources[1]: "Kaynak Z" kaynak kütüğünde yok',
+    ]);
+  });
+
+  it('contains verilirse ilin dışındaki koordinat hatadır; koordinatsız mekân denetlenmez', () => {
+    const f = fixture();
+    const calls: number[][] = [];
+    const contains = (...args: [number, number, number]) => {
+      calls.push(args);
+      return args[1] !== 38.7;
+    };
+    expect(validateAtlas(f, PLATES, { contains }).errors).toEqual([
+      'places[0] (23-ornek-kale).lat: koordinat (38.7, 39.2) 23 plakalı ilin sınırı dışında',
+    ]);
+    expect(calls).toEqual([
+      [23, 38.7, 39.2],
+      [23, 38.68, 39.22],
+    ]);
+    set(f.venues[0], 'lat', null);
+    set(f.venues[0], 'lon', null);
+    f.places[0].lat = 38.71;
+    expect(validateAtlas(f, PLATES, { contains }).errors).toEqual([]);
+  });
+});
+
+describe('içerik düzeyi 2', () => {
+  const rules: [string, (f: Fixture) => void, string[]][] = [
+    ['tek kaynak', (f) => (f.places[0].sources = ['Kaynak A']), ['places[0] (23-ornek-kale).sources: en az iki kaynak olmalı (düzey 2)']],
+    [
+      'tescil künyesi yok',
+      (f) => delete (f.foods[0] as Record<string, unknown>).registration,
+      ['foods[0] (23-ornek-yemek).registration: tescilli lezzette registration.no ve registration.date zorunlu (düzey 2)'],
+    ],
+    [
+      'lezzete ulaşım yok',
+      (f) => (f.venues = []),
+      ['foods[0] (23-ornek-yemek).howToFind: bağlı mekân, whereToBuy ya da howToFind olmalı (düzey 2)'],
+    ],
+    [
+      'diger türü',
+      (f) => {
+        f.places[0].kind = 'diger';
+        f.foods[0].category = 'diger';
+      },
+      [
+        'places[0] (23-ornek-kale).kind: "diger" türü kullanılamaz (düzey 2)',
+        'foods[0] (23-ornek-yemek).category: "diger" türü kullanılamaz (düzey 2)',
+      ],
+    ],
+  ];
+
+  it.each(rules)('%s: düzey 1 hata vermez, düzey 2 verir', (_name, change, expected) => {
+    const at = (contentLevel: number) =>
+      run((f) => {
+        f.contentLevel = contentLevel;
+        for (const record of [...f.places, ...f.foods, ...f.venues]) set(record, 'hook', 'Kısa neden.');
+        set(f.foods[0], 'registration', REGISTRATION);
+        change(f);
+      });
+    expect(at(1).errors).toEqual([]);
+    expect(at(2).errors).toEqual(expected);
+  });
+
+  it('hook yoksa yalnızca düzey 2 uyarır', () => {
+    const f = fixture();
+    set(f, 'buys', [buy()]);
+    expect(validateAtlas(f, PLATES).warnings).toEqual([]);
+    f.contentLevel = 2;
+    expect(validateAtlas(f, PLATES).warnings).toEqual(
+      [WHERE.place, WHERE.food, WHERE.venue, WHERE.buy].map((where) => `${where}.hook: kanca yok`),
+    );
+  });
+});
+
+describe('şema sürüm 2: uyarılar', () => {
+  it('diger türü düzey 1 uyarısıdır', () => {
+    expect(runWith('place', { kind: 'diger' }).warnings).toEqual([`${WHERE.place}.kind: "diger" türünde`]);
+    expect(runWith('food', { category: 'diger' }).warnings).toEqual([`${WHERE.food}.category: "diger" türünde`]);
+  });
+
+  it('mutlaka oranı bölümde dörtte biri aşarsa', () => {
+    const withPlaces = (total: number, must: number) =>
+      run((f) => {
+        f.places = Array.from({ length: total }, (_, i) => ({
+          ...f.places[0],
+          id: `23-yer-${i}`,
+          name: `Yer ${i}`,
+          lat: 38.5 + i / 100,
+          priority: i < must ? 'mutlaka' : 'vakit-varsa',
+        }));
+      }).warnings;
+    expect(withPlaces(8, 2)).toEqual([]);
+    expect(withPlaces(8, 3)).toEqual(['Dosya.places: "mutlaka" etiketi bölümün dörtte birini aşıyor (3/8)']);
+    expect(runWith('food', { priority: 'mutlaka' }).warnings).toEqual([
+      'Dosya.foods: "mutlaka" etiketi bölümün dörtte birini aşıyor (1/1)',
+    ]);
+  });
+
+  it('50 metreden yakın iki kayıt', () => {
+    const at = (metres: number) =>
+      run((f) => {
+        f.venues[0].lat = f.places[0].lat + metres / 111195;
+        f.venues[0].lon = f.places[0].lon;
+      });
+    expect(at(49).errors).toEqual([]);
+    expect(at(49).warnings).toEqual([`${WHERE.venue}.lat: 23-ornek-kale kaydına 50 metreden yakın (49 m)`]);
+    expect(at(51).warnings).toEqual([]);
+  });
+
+  it('üslup listesindeki sözcükler', () => {
+    const cases: [Target, string, string, string][] = [
+      ['place', 'why', 'Eşsiz bir manzara.', 'eşsiz'],
+      ['food', 'description', 'BÜYÜLEYİCİ bir tat.', 'büyüleyici'],
+      ['venue', 'hook', 'Kaçırılmamalı.', 'kaçırılmamalı'],
+      ['buy', 'description', 'Muhteşemdir.', 'muhteşem'],
+      ['file', 'intro', 'Kale mutlaka görülmeli.', 'mutlaka görülmeli'],
+      ['food', 'origin', 'Eşsiz.', 'eşsiz'],
+    ];
+    for (const [target, field, value, word] of cases) {
+      expect(runWith(target, { [field]: value }).warnings).toEqual([`${WHERE[target]}.${field}: abartı sözcüğü: "${word}"`]);
+    }
+    // Sözcüğün başında aranır: "kardeşsiz" içinde "eşsiz" sayılmaz.
+    expect(runWith('place', { why: 'Kardeşsiz bir ev.' }).warnings).toEqual([]);
+  });
+
+  it('hook kaydın adını içeriyorsa (Türkçe harf duyarsız)', () => {
+    expect(runWith('place', { hook: 'ÖRNEK KALE ovaya bakar.' }).warnings).toEqual([`${WHERE.place}.hook: kaydın adını içeriyor`]);
+    expect(runWith('place', { hook: 'Ovaya bakar.' }).warnings).toEqual([]);
   });
 });
 
 describe('gerçek atlas dosyaları', () => {
   it('src/data/atlas altındaki her dosya hatasız geçer (dosya yoksa da geçer)', () => {
     for (const [path, file] of Object.entries(atlasFilesByPath)) {
-      const result = validateAtlas(file, PLATES);
+      const result = validateAtlas(file, PLATES, { contains: provinceContains });
       expect(result.errors, path).toEqual([]);
       // Dosya adı "<plaka>-" ile başlamalı.
       expect(path.startsWith(`./${file.province}-`), path).toBe(true);
