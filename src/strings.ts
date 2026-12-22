@@ -411,6 +411,7 @@ export const strings = {
       all: 'Hepsi',
       marked: 'Gittim',
       unmarked: 'Gitmedim',
+      wished: 'İstiyorum',
     } satisfies Record<StatusFilter, string>,
     // "12 SONUÇ".
     countLabel: (count: number) => `${count} SONUÇ`,

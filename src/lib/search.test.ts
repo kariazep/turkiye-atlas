@@ -175,6 +175,19 @@ describe('searchRecords', () => {
     expect(names(searchRecords('kofte', filters({ status: 'marked' }), journal))).toEqual(['Harput Köftesi']);
   });
 
+  it('durum: istiyorum yalnızca isteklileri; gitmedim isteklileri de içeren ziyaretsizleri verir', () => {
+    const GOL = '23-hazar-golu';
+    const wishing: Journal = { ...journal, entries: { ...journal.entries, [`yer:${GOL}`]: { wish: '2026-11-01' } } };
+    const ids = (status: SearchFilters['status']) =>
+      searchRecords('', filters({ status }), wishing, ELAZIG_ONLY).map((hit) => hit.record.id);
+    expect(ids('wished')).toEqual([GOL]);
+    expect(ids('unmarked')).toHaveLength(TOTAL - 2);
+    expect(ids('unmarked')).toContain(GOL);
+    expect(ids('marked').sort()).toEqual([KALE, KOFTE].sort());
+    expect(searchRecords('', filters({ status: 'wished', kind: 'lezzet' }), wishing, ELAZIG_ONLY)).toEqual([]);
+    expect(searchProvinces('elazig', filters({ status: 'wished' }))).toEqual([]);
+  });
+
   it('sonuçlar ada göre Türkçe alfabe sırasıyla dizilir', () => {
     const all = names(searchRecords('', DEFAULT_FILTERS, EMPTY_JOURNAL));
     expect(all).toEqual([...all].sort(compareTr));

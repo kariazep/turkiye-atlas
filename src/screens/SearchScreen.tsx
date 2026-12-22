@@ -19,6 +19,9 @@ import {
 import { useSearch, type SearchApi } from '../lib/searchState';
 import { strings } from '../strings';
 
+// İstek süzgeci veri katmanında hazır; çipi F11-06'da gelir.
+const SHOWN_STATUSES = STATUS_FILTERS.filter((status) => status !== 'wished');
+
 const CHIP_BASE = 'flex min-h-touch-min items-center rounded-full border px-3.5 font-sans text-body font-medium';
 const CHIP_SELECTED = `${CHIP_BASE} border-accent bg-accent text-on-accent`;
 const CHIP_IDLE = `${CHIP_BASE} border-ink text-ink active:bg-paper-alt`;
@@ -151,7 +154,7 @@ function Filters({ search }: { search: SearchApi }) {
         ))}
       </ChipGroup>
       <ChipGroup label={strings.search.statusLabel}>
-        {STATUS_FILTERS.map((status) => (
+        {SHOWN_STATUSES.map((status) => (
           <Chip key={status} selected={filters.status === status} onClick={() => search.setStatus(status)}>
             {strings.search.statuses[status]}
           </Chip>

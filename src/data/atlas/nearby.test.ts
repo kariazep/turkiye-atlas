@@ -1,9 +1,10 @@
 // Kabul ölçütü 8 (02-urun.md): seçilen yarıçaptaki kayıtlar il sınırına bakılmadan listelenir.
 import { describe, expect, it } from 'vitest';
 import { distanceKm } from '../../lib/distance';
+import type { Journal } from '../../lib/journal/model';
 import { RADIUS_OPTIONS } from '../../lib/location/controller';
 import { atlasByPlate } from './index';
-import { nearbyRecords, nearestRecord, recordsByDistance } from './nearby';
+import { filterNearby, nearbyRecords, nearestRecord, recordsByDistance, type NearbyFilters } from './nearby';
 import type { AtlasFile, AtlasFood, AtlasPlace, AtlasVenue } from './types';
 
 const BASE = { sources: ['test'], verifiedOn: '2026-12-13' };
@@ -96,6 +97,36 @@ describe('Yakınımda derlemesi (sahte iki il)', () => {
     const before = JSON.stringify(fakeSource);
     nearbyRecords(ORIGIN, 50, fakeSource);
     expect(JSON.stringify(fakeSource)).toBe(before);
+  });
+});
+
+describe('Yakınımda süzgeci', () => {
+  const items = nearbyRecords(ORIGIN, 20, fakeSource);
+  const journal: Journal = {
+    schemaVersion: 2,
+    entries: {
+      'yer:a-1km': { visits: [{ date: '2026-01-01' }] },
+      'yer:b-2km': { wish: '2026-01-01' },
+      'mekan:a-mekan-3km': { wish: '2026-01-01' },
+      // Aynı kimlik başka türde: süzgeci etkilemez.
+      'yer:b-mekan-15km': { visits: [{ date: '2026-01-01' }] },
+    },
+  };
+  const cases: [NearbyFilters['kind'], NearbyFilters['status'], string[]][] = [
+    ['all', 'all', ['a-1km', 'b-2km', 'a-mekan-3km', 'b-mekan-15km']],
+    ['all', 'unvisited', ['b-2km', 'a-mekan-3km', 'b-mekan-15km']],
+    ['all', 'wished', ['b-2km', 'a-mekan-3km']],
+    ['yer', 'all', ['a-1km', 'b-2km']],
+    ['yer', 'unvisited', ['b-2km']],
+    ['yer', 'wished', ['b-2km']],
+    ['mekan', 'all', ['a-mekan-3km', 'b-mekan-15km']],
+    ['mekan', 'unvisited', ['a-mekan-3km', 'b-mekan-15km']],
+    ['mekan', 'wished', ['a-mekan-3km']],
+  ];
+  it.each(cases)('tür %s, durum %s', (kind, status, expected) => {
+    const before = [...items];
+    expect(filterNearby(items, journal, { kind, status }).map((item) => item.entry.record.id)).toEqual(expected);
+    expect(items).toEqual(before);
   });
 });
 

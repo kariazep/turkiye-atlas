@@ -4,6 +4,8 @@ export interface ProvinceProgress {
   visitedPlaces: number;
   tastedFoods: number;
   visitedVenues: number;
+  // İstek listesindeki kayıtlar; ilerlemeye katılmaz.
+  wishes: number;
 }
 
 export interface ProgressTotals {

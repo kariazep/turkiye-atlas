@@ -2,7 +2,16 @@ import { describe, expect, it } from 'vitest';
 import { getAtlas } from '../../data/atlas/lookup';
 import type { AtlasFile } from '../../data/atlas/types';
 import { markedCount, progressPercent } from '../progress';
-import { journalCounters, journalEntries, provinceProgress, visitedProvincePlates, type AtlasSource } from './derived';
+import {
+  journalCounters,
+  journalEntries,
+  provinceProgress,
+  venueTastings,
+  visitedProvincePlates,
+  wishEntries,
+  withSuggestions,
+  type AtlasSource,
+} from './derived';
 import { addMark, removeMark, setMarkNote } from './compat';
 import { EMPTY_JOURNAL, parseJournalFile, serializeJournal, type Journal } from './model';
 import { createJournalStorage, createMemoryAdapter } from './storage';
@@ -26,8 +35,8 @@ const sample = journalOf([
 
 describe('il ilerlemesi', () => {
   it('yalnızca o ilin atlasında bulunan işaretler sayılır', () => {
-    expect(provinceProgress(sample, elazig)).toEqual({ visitedPlaces: 2, tastedFoods: 1, visitedVenues: 1 });
-    expect(provinceProgress(EMPTY_JOURNAL, elazig)).toEqual({ visitedPlaces: 0, tastedFoods: 0, visitedVenues: 0 });
+    expect(provinceProgress(sample, elazig)).toEqual({ visitedPlaces: 2, tastedFoods: 1, visitedVenues: 1, wishes: 0 });
+    expect(provinceProgress(EMPTY_JOURNAL, elazig)).toEqual({ visitedPlaces: 0, tastedFoods: 0, visitedVenues: 0, wishes: 0 });
   });
 
   it('çubuk: işaretli / bütün kayıtlar', () => {
@@ -35,14 +44,14 @@ describe('il ilerlemesi', () => {
     expect(markedCount(progress)).toBe(4);
     expect(progressPercent(progress, { places: 27, foods: 19, venues: 10 })).toBe(7);
     expect(progressPercent(progress, { places: 0, foods: 0, venues: 0 })).toBe(0);
-    expect(progressPercent({ visitedPlaces: 27, tastedFoods: 19, visitedVenues: 10 }, { places: 27, foods: 19, venues: 10 })).toBe(100);
+    expect(progressPercent({ visitedPlaces: 27, tastedFoods: 19, visitedVenues: 10, wishes: 0 }, { places: 27, foods: 19, venues: 10 })).toBe(100);
   });
 });
 
 describe('genel sayaçlar', () => {
   it('yer, lezzet, mekân ve en az bir işaretli kaydı olan il', () => {
-    expect(journalCounters(sample, source)).toEqual({ places: 2, foods: 1, venues: 1, provinces: 1 });
-    expect(journalCounters(EMPTY_JOURNAL, source)).toEqual({ places: 0, foods: 0, venues: 0, provinces: 0 });
+    expect(journalCounters(sample, source)).toEqual({ places: 2, foods: 1, venues: 1, provinces: 1, wishes: 0 });
+    expect(journalCounters(EMPTY_JOURNAL, source)).toEqual({ places: 0, foods: 0, venues: 0, provinces: 0, wishes: 0 });
   });
 
   it('yalnızca atlasta olmayan kayıtlar işaretliyse il sayılmaz', () => {
@@ -51,7 +60,7 @@ describe('genel sayaçlar', () => {
   });
 
   it('gerçek atlas kaynağıyla varsayılan çalışır', () => {
-    expect(journalCounters(sample)).toEqual({ places: 2, foods: 1, venues: 1, provinces: 1 });
+    expect(journalCounters(sample)).toEqual({ places: 2, foods: 1, venues: 1, provinces: 1, wishes: 0 });
   });
 });
 
@@ -173,10 +182,10 @@ describe('istekli ve “Ne alınır” kayıtları', () => {
     },
   };
 
-  it('sayaçlara, ilerlemeye, listeye ve haritaya girmez', () => {
+  it('gidilen sayaçlarına, ilerlemeye, listeye ve haritaya girmez; istek ayrı sayılır', () => {
     expect(buyId).not.toBe('');
-    expect(journalCounters(mixed, source)).toEqual(journalCounters(visited, source));
-    expect(provinceProgress(mixed, elazig)).toEqual(provinceProgress(visited, elazig));
+    expect(journalCounters(mixed, source)).toEqual({ ...journalCounters(visited, source), wishes: 1 });
+    expect(provinceProgress(mixed, elazig)).toEqual({ ...provinceProgress(visited, elazig), wishes: 1 });
     expect(journalEntries(mixed, source)).toEqual(journalEntries(visited, source));
     const onlyThese: Journal = { ...mixed, entries: { ...mixed.entries, 'yer:23-harput-kalesi': { wish: '2026-12-01' } } };
     expect(visitedProvincePlates(onlyThese, source).size).toBe(0);
@@ -189,5 +198,90 @@ describe('istekli ve “Ne alınır” kayıtları', () => {
     };
     expect(journalCounters(journal, source).places).toBe(1);
     expect(journalEntries(journal, source).map((entry) => entry.latest.note)).toEqual(['yeni']);
+  });
+});
+
+describe('istekler, puan ve ziyaret sayısı', () => {
+  const venue = elazig.venues[0].id;
+  const buyId = elazig.buys?.[0]?.id ?? '';
+  const journal: Journal = {
+    ...EMPTY_JOURNAL,
+    entries: {
+      'yer:23-harput-kalesi': {
+        visits: [{ date: '2026-05-01', rating: 2 }, { date: '2025-05-01', rating: 5 }, { date: '2026-06-01', note: 'puansız' }],
+      },
+      'lezzet:23-harput-koftesi': { visits: [{ date: '2026-07-01' }] },
+      'yer:23-hazar-golu': { wish: '2026-01-01' },
+      'yer:23-buzluk-magarasi': { wish: '2026-02-01' },
+      [`mekan:${venue}`]: { wish: '2026-01-01' },
+      [`alinir:${buyId}`]: { wish: '2026-03-01' },
+      'yer:23-kaldirilan-yer': { wish: '2026-03-01' },
+    },
+  };
+
+  it('sayaç bütün türlerin isteğini sayar; “Ne alınır” ve atlasta olmayanlar sayılmaz', () => {
+    expect(journalCounters(journal, source)).toEqual({ places: 1, foods: 1, venues: 0, provinces: 1, wishes: 3 });
+    expect(provinceProgress(journal, elazig)).toEqual({ visitedPlaces: 1, tastedFoods: 1, visitedVenues: 0, wishes: 3 });
+    // İstek ilerleme çubuğunu doldurmaz.
+    expect(markedCount(provinceProgress(journal, elazig))).toBe(2);
+  });
+
+  it('gidilenler en yeni ziyarete göre sıralanır; ziyaret sayısı ve son puan taşınır', () => {
+    expect(journalEntries(journal, source).map(({ key, latest, count, rating }) => [key, latest.date, count, rating])).toEqual([
+      ['lezzet:23-harput-koftesi', '2026-07-01', 1, undefined],
+      ['yer:23-harput-kalesi', '2026-06-01', 3, 2],
+    ]);
+  });
+
+  it('istekler istek tarihine göre yeniden eskiye, aynı günde ada göre', () => {
+    const expected = [elazig.venues[0], elazig.places.find((place) => place.id === '23-hazar-golu')]
+      .map((record) => record?.name ?? '')
+      .sort((a, b) => a.localeCompare(b, 'tr'));
+    const entries = wishEntries(journal, source);
+    expect(entries.map((entry) => entry.record.name).slice(1)).toEqual(expected);
+    expect(entries[0]).toMatchObject({ key: 'yer:23-buzluk-magarasi', type: 'yer', plate: 23, wish: '2026-02-01' });
+    expect(entries).toHaveLength(3);
+    expect(wishEntries(EMPTY_JOURNAL, source)).toEqual([]);
+  });
+});
+
+describe('mekânda tadılanlar', () => {
+  it('yalnızca o mekânın seçildiği lezzetler, oradaki en yeni tarihle ve yeniden eskiye', () => {
+    const [first, second, third] = elazig.foods.map((food) => food.id);
+    const here = { venue: 'm' };
+    const journal: Journal = {
+      ...EMPTY_JOURNAL,
+      entries: {
+        [`lezzet:${first}`]: {
+          visits: [{ date: '2026-03-01', where: here }, { date: '2026-01-01', where: here }, { date: '2026-09-01', where: { text: 'm' } }],
+        },
+        [`lezzet:${second}`]: { visits: [{ date: '2026-04-01', where: here }] },
+        [`lezzet:${third}`]: { visits: [{ date: '2026-05-01', where: { venue: 'baska' } }] },
+        'lezzet:23-kaldirilan': { visits: [{ date: '2026-05-01', where: here }] },
+        'mekan:m': { visits: [{ date: '2026-05-01' }] },
+      },
+    };
+    expect(venueTastings(journal, 'm', source).map(({ record, date }) => [record.id, date])).toEqual([
+      [second, '2026-04-01'],
+      [first, '2026-03-01'],
+    ]);
+    expect(venueTastings(journal, 'yok', source)).toEqual([]);
+  });
+});
+
+describe('“kiminle” önerileri', () => {
+  it('en çok 6 farklı değer, en son kullanılandan başlayarak; “Ne alınır” kayıtları katılmaz', () => {
+    const journal: Journal = {
+      ...EMPTY_JOURNAL,
+      entries: {
+        'yer:b': { visits: [{ date: '2026-05-01', with: 'B1' }, { date: '2026-05-01', with: 'B2' }, { date: '2026-01-01', with: 'eski' }] },
+        'yer:a': { visits: [{ date: '2026-05-01', with: 'A' }, { date: '2026-06-01', with: 'B1' }, { date: '2026-07-01' }] },
+        'mekan:c': { visits: [{ date: '2026-04-01', with: 'C' }, { date: '2026-03-01', with: 'b1' }, { date: '2025-01-01', with: 'yedinci' }] },
+        'alinir:x': { visits: [{ date: '2026-08-01', with: 'alınır' }] },
+        'yer:d': { wish: '2026-08-01' },
+      },
+    };
+    expect(withSuggestions(journal)).toEqual(['B1', 'A', 'B2', 'C', 'b1', 'eski']);
+    expect(withSuggestions(EMPTY_JOURNAL)).toEqual([]);
   });
 });

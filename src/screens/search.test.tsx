@@ -250,7 +250,9 @@ describe('Arama ekranı: süzgeçler', () => {
     for (const text of ['Hepsi', 'Gittim', 'Gitmedim']) {
       expect(chip(markup, strings.search.statusLabel, text), text).toContain(`aria-pressed="${text === 'Hepsi'}"`);
     }
-    expect(strings.search.statuses).toEqual({ all: 'Hepsi', marked: 'Gittim', unmarked: 'Gitmedim' });
+    // İstek süzgecinin çipi henüz yok.
+    expect(chip(markup, strings.search.statusLabel, 'İstiyorum')).toBeUndefined();
+    expect(strings.search.statuses).toEqual({ all: 'Hepsi', marked: 'Gittim', unmarked: 'Gitmedim', wished: 'İstiyorum' });
   });
 
   it('boş sorgu ve tür süzgeci: yalnızca o türün kayıtları; il grubu yok', () => {

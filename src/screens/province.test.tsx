@@ -224,7 +224,7 @@ describe('ölçüt 4: buys kayıtları öteki ekranlarda yoktur', () => {
 
   it("Defterim'de ve sayaçlarda yoktur", () => {
     expect(journalEntries(journal)).toEqual([]);
-    expect(journalCounters(journal)).toEqual({ places: 0, foods: 0, venues: 0, provinces: 0 });
+    expect(journalCounters(journal)).toEqual({ places: 0, foods: 0, venues: 0, provinces: 0, wishes: 0 });
     const markup = render(<JournalScreen />);
     for (const buy of buys) {
       expect(markup).not.toContain(esc(buy.name));

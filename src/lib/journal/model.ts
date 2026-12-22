@@ -3,7 +3,7 @@
 // { "schemaVersion": 2, "entries": { "<tür>:<kimlik>": { "wish"?: "YYYY-AA-GG" } ya da { "again"?: true, "visits": [...] } } }
 // Ziyaret: { "date", "rating"?, "with"?, "where"?, "note"? }. Bilinmeyen alan dosyada hiç yer almaz (null, boş metin yok).
 // Eski dosyalar (sürüm 1, model.v1.ts) okunurken MIGRATIONS zinciriyle bugünkü biçime çevrilir.
-import { isCalendarDate } from './dates';
+import { isCalendarDate, isValidMarkDate } from './dates';
 import { readJournalV1, type JournalV1 } from './model.v1';
 import { JournalFormatError, hasExactKeys, hasOnlyKeys, isPlainObject } from './parsing';
 
@@ -113,6 +113,171 @@ export function latestVisit(journal: Journal, type: JournalKeyType, id: string):
 // Puanı olan en yeni ziyaretin puanı.
 export function lastRating(journal: Journal, type: JournalKeyType, id: string): Rating | undefined {
   return sortedVisits(journal, type, id).find(({ visit }) => visit.rating !== undefined)?.visit.rating;
+}
+
+// --- Değiştiren işlevler. Geçersiz girdide ya da değişen bir şey yoksa verilen defter aynen (aynı nesne) döner. ---
+
+// Kaydı yazar; record undefined ise kaydı siler.
+function withRecord(journal: Journal, key: string, record: JournalRecord | undefined): Journal {
+  const entries = { ...journal.entries };
+  if (record) {
+    entries[key] = record;
+  } else {
+    delete entries[key];
+  }
+  return { schemaVersion: JOURNAL_SCHEMA_VERSION, entries };
+}
+
+// Metin kaydedilmeden önce: sınırda kesilir, sondaki boşluk atılır.
+function normalizeText(value: string, max: number): string {
+  return value.trimEnd().slice(0, max).trimEnd();
+}
+
+// İsteği açar (bugünün tarihiyle) ya da kapatır (kayıt silinir). Ziyaretli kayıtta bir şey yapmaz.
+export function setWish(journal: Journal, type: JournalKeyType, id: string, on: boolean, today: string): Journal {
+  if (isVisited(journal, type, id) || isWished(journal, type, id) === on) {
+    return journal;
+  }
+  const key = entryKey(type, id);
+  if (!on) {
+    return withRecord(journal, key, undefined);
+  }
+  return parseEntryKey(key) && isCalendarDate(today) ? withRecord(journal, key, { wish: today }) : journal;
+}
+
+// Bugünün tarihiyle ziyaret ekler (dizinin sonuna) ve isteği kaldırır. Kayıt MAX_VISITS'e ulaştıysa eklemez.
+export function addVisit(journal: Journal, type: JournalKeyType, id: string, today: string): Journal {
+  const key = entryKey(type, id);
+  const { again, visits = [] } = getEntry(journal, type, id) ?? {};
+  if (!parseEntryKey(key) || !isCalendarDate(today) || visits.length >= MAX_VISITS) {
+    return journal;
+  }
+  const nextVisits = [...visits, { date: today }];
+  return withRecord(journal, key, again === undefined ? { visits: nextVisits } : { again, visits: nextVisits });
+}
+
+// Ziyaret değişikliği: verilmeyen alana dokunulmaz; null (ya da boş metin) alanı siler.
+export interface VisitPatch {
+  readonly date?: string;
+  readonly rating?: Rating | null;
+  readonly with?: string;
+  readonly where?: VisitPlace | null;
+  readonly note?: string;
+}
+
+// Kaydedilecek "nerede": null alanı siler, undefined girdi geçersizdir.
+function normalizePlace(place: VisitPlace | null): VisitPlace | null | undefined {
+  if (place === null) {
+    return null;
+  }
+  if ('venue' in place) {
+    return !('text' in place) && isTextWithin(place.venue, MAX_VENUE_ID_LENGTH) ? { venue: place.venue } : undefined;
+  }
+  const text = normalizeText(place.text, MAX_WHERE_TEXT_LENGTH);
+  return text === '' ? null : { text };
+}
+
+function samePlace(a: VisitPlace | undefined, b: VisitPlace | undefined): boolean {
+  if (a === undefined || b === undefined) {
+    return a === b;
+  }
+  return 'venue' in a ? 'venue' in b && a.venue === b.venue : 'text' in b && a.text === b.text;
+}
+
+function sameVisit(a: Visit, b: Visit): boolean {
+  return (
+    a.date === b.date && a.rating === b.rating && a.with === b.with && a.note === b.note && samePlace(a.where, b.where)
+  );
+}
+
+// Değişikliği ziyarete uygular; tek bir alan bile geçersizse undefined.
+function patchVisit(visit: Visit, patch: VisitPatch, type: JournalKeyType, today: string): Visit | undefined {
+  const next: { -readonly [K in keyof Visit]: Visit[K] } = { ...visit };
+  if (patch.date !== undefined) {
+    if (!isValidMarkDate(patch.date, today)) {
+      return undefined;
+    }
+    next.date = patch.date;
+  }
+  if (patch.rating === null) {
+    delete next.rating;
+  } else if (patch.rating !== undefined) {
+    if (!RATINGS.includes(patch.rating)) {
+      return undefined;
+    }
+    next.rating = patch.rating;
+  }
+  if (patch.where !== undefined) {
+    const where = type === 'lezzet' ? normalizePlace(patch.where) : undefined;
+    if (where === undefined) {
+      return undefined;
+    }
+    if (where === null) {
+      delete next.where;
+    } else {
+      next.where = where;
+    }
+  }
+  for (const [field, max] of [['with', MAX_WITH_LENGTH], ['note', MAX_NOTE_LENGTH]] as const) {
+    const value = patch[field];
+    if (value !== undefined) {
+      const text = normalizeText(value, max);
+      if (text === '') {
+        delete next[field];
+      } else {
+        next[field] = text;
+      }
+    }
+  }
+  return next;
+}
+
+// Dizideki sırasıyla tanınan ziyareti değiştirir. Tek geçersiz alan bütün değişikliği düşürür.
+export function updateVisit(
+  journal: Journal,
+  type: JournalKeyType,
+  id: string,
+  index: number,
+  patch: VisitPatch,
+  today: string,
+): Journal {
+  const record = getEntry(journal, type, id);
+  const visits = record?.visits ?? [];
+  const visit = visits[index];
+  const next = visit && patchVisit(visit, patch, type, today);
+  if (!next || sameVisit(visit, next)) {
+    return journal;
+  }
+  return withRecord(journal, entryKey(type, id), {
+    ...record,
+    visits: visits.map((existing, position) => (position === index ? next : existing)),
+  });
+}
+
+// Ziyareti siler; son ziyaret giderse kayıt da ("tekrar" ile birlikte) silinir.
+export function removeVisit(journal: Journal, type: JournalKeyType, id: string, index: number): Journal {
+  const record = getEntry(journal, type, id);
+  if (!record?.visits?.[index]) {
+    return journal;
+  }
+  const visits = record.visits.filter((_, existing) => existing !== index);
+  return withRecord(journal, entryKey(type, id), visits.length > 0 ? { ...record, visits } : undefined);
+}
+
+// "Tekrar gider miyim": evet, hayır ya da null (alanı siler). Ziyareti olmayan kayıtta bir şey yapmaz.
+export function setAgain(journal: Journal, type: JournalKeyType, id: string, value: boolean | null): Journal {
+  const record = getEntry(journal, type, id);
+  if (!record?.visits || (record.again ?? null) === value) {
+    return journal;
+  }
+  const { visits } = record;
+  return withRecord(journal, entryKey(type, id), value === null ? { visits } : { again: value, visits });
+}
+
+// Lezzetin tadıldığı mekânı da gidilmiş yapar: o tarihte ziyareti yoksa ekler, isteğini kaldırır.
+export function linkVenueVisit(journal: Journal, venueId: string, date: string): Journal {
+  const visits = getEntry(journal, 'mekan', venueId)?.visits ?? [];
+  return visits.some((visit) => visit.date === date) ? journal : addVisit(journal, 'mekan', venueId, date);
 }
 
 function isTextWithin(value: unknown, max: number): value is string {
