@@ -268,18 +268,21 @@ describe('Defterim ekranı', () => {
     expect(render(<JournalScreen />, readyState(wished))).toBe(render(<JournalScreen />, readyState(EMPTY_JOURNAL)));
   });
 
-  it('çok ziyaretli kayıtta en yeni ziyaretin tarihi ve notu görünür', () => {
-    const many: Journal = {
-      ...EMPTY_JOURNAL,
-      entries: { [`yer:${KALE}`]: { visits: [{ date: '2026-08-14', note: 'yeni not' }, { date: '2025-05-03', note: 'eski not' }] } },
-    };
-    for (const node of [<JournalScreen />, <RecordScreen province={elazig} type="yer" id={KALE} />]) {
-      const markup = render(node, readyState(many));
-      expect(markup).toContain('yeni not');
-      expect(markup).not.toContain('eski not');
-    }
-    expect(render(<RecordScreen province={elazig} type="yer" id={KALE} />, readyState(many))).toContain('value="2026-08-14"');
-  });
+  // En yeni ziyaret dizinin başında da sonunda da olabilir.
+  const newest = { date: '2026-08-14', note: 'yeni not' };
+  const oldest = { date: '2025-05-03', note: 'eski not' };
+  for (const [order, visits] of [['başta', [newest, oldest]], ['sonda', [oldest, newest]]] as const) {
+    it(`çok ziyaretli kayıtta en yeni ziyaretin tarihi ve notu görünür (dizide ${order})`, () => {
+      const many: Journal = { ...EMPTY_JOURNAL, entries: { [`yer:${KALE}`]: { visits } } };
+      for (const node of [<JournalScreen />, <RecordScreen province={elazig} type="yer" id={KALE} />]) {
+        const markup = render(node, readyState(many));
+        expect(markup).toContain('yeni not');
+        expect(markup).not.toContain('eski not');
+      }
+      expect(render(<JournalScreen />, readyState(many))).toContain('14.08.2026');
+      expect(render(<RecordScreen province={elazig} type="yer" id={KALE} />, readyState(many))).toContain('value="2026-08-14"');
+    });
+  }
 });
 
 describe('ilerleme', () => {

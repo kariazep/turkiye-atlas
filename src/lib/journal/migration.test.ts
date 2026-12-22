@@ -218,6 +218,50 @@ describe('kopya yazılamazsa', () => {
   });
 });
 
+describe('var ama okunamayan dosya', () => {
+  // İlk okuması hata veren, sonra okunabilen dosya (geçici sorun).
+  function failsOnce(memory: Memory, name: string): FileAdapter {
+    let failed = false;
+    return {
+      ...memory,
+      async readText(asked) {
+        if (asked === name && !failed) {
+          failed = true;
+          throw new Error('okunamadı');
+        }
+        return memory.readText(asked);
+      },
+    };
+  }
+
+  const cases: [string, Record<string, string>][] = [
+    [CURRENT_FILE, { [CURRENT_FILE]: V1, [PREVIOUS_FILE]: OLDER_V1 }],
+    // Son iki taşıma arasında kesilmiş kayıt: en son değişiklikler yalnızca yeni dosyadadır.
+    [NEW_FILE, { [NEW_FILE]: V1, [PREVIOUS_FILE]: OLDER_V1 }],
+    [PREVIOUS_FILE, { [PREVIOUS_FILE]: V1 }],
+  ];
+
+  for (const [name, files] of cases) {
+    it(`${name}: yükleme başarısız olur, hiçbir dosya değişmez, sonraki işlemler kaydedilmez`, async () => {
+      const memory = createMemoryAdapter(files);
+      const controller = await openAndSettle(failsOnce(memory, name));
+      expect(controller.getState()).toMatchObject({ status: 'ready', notice: 'load-failed', journal: EMPTY_JOURNAL });
+      expect(Object.fromEntries(memory.files)).toEqual(files);
+
+      controller.mark('yer', '23-baska');
+      await controller.flush();
+      controller.retrySave();
+      await controller.flush();
+      expect(controller.getState().saveState).toBe('error');
+      await expect(controller.replaceJournal(EMPTY_JOURNAL)).rejects.toMatchObject({ kind: 'blocked' });
+      expect(Object.fromEntries(memory.files)).toEqual(files);
+
+      const reopened = await openAndSettle(memory);
+      expect(reopened.getState().journal).toStrictEqual(MIGRATED);
+    });
+  }
+});
+
 describe('geçiş yarıda kesilirse', () => {
   for (const source of [CURRENT_FILE, NEW_FILE, PREVIOUS_FILE]) {
     for (const partialWrite of [false, true]) {

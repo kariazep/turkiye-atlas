@@ -92,6 +92,21 @@ export function summarizeJournal(journal: Journal): BackupSummary {
   };
 }
 
+// Onay panelinin girdileri: yedekte ne var, hangi biçimde yazılmış, şimdiki defterde kaç kayıt var.
+export interface RestorePanelInputs {
+  backup: BackupSummary;
+  sourceVersion: JournalSourceVersion;
+  currentCount: number;
+}
+
+export function restorePanelInputs(parsed: ParsedJournalFile, current: Journal): RestorePanelInputs {
+  return {
+    backup: summarizeJournal(parsed.journal),
+    sourceVersion: parsed.sourceVersion,
+    currentCount: Object.keys(current.entries).length,
+  };
+}
+
 // Seçilen dosyanın gereken yüzü (tarayıcının File nesnesi bunu karşılar).
 export interface BackupFile {
   size: number;

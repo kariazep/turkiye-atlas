@@ -339,7 +339,7 @@ export const strings = {
     restoredUnsaved: (count: number) =>
       `Yedekteki ${count} işaret yüklendi ama dosyaya kaydedilemedi; alttaki Yeniden dene düğmesine bas.`,
     copyFailed: 'Şimdiki defterin kopyası yazılamadı; geri yükleme yapılmadı.',
-    restoreBlocked: 'Kayıt dosyası okunamadığı için şu an geri yükleme yapılamıyor.',
+    restoreBlocked: 'Değişiklikler şu an kaydedilemediği için geri yükleme yapılamıyor. Uygulamayı kapatıp yeniden aç.',
     sourcesLabel: 'KAYNAKLAR',
     sourcesLink: 'Kaynaklar ve lisanslar',
     // SÜRÜM satırının üstündeki bağlantı.

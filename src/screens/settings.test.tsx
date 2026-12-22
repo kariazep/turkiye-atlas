@@ -8,8 +8,10 @@ import type { AtlasFile } from '../data/atlas/types';
 import { provinces, type Province } from '../data/provinces';
 import { JournalReplaceError, LOADING_STATE, readyState, type JournalState } from '../lib/journal/controller';
 import { addMark } from '../lib/journal/compat';
-import { EMPTY_JOURNAL, type Journal } from '../lib/journal/model';
+import { EMPTY_JOURNAL, serializeJournal, type Journal } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
+import { readBackupFile, restorePanelInputs } from '../lib/backup/backup';
+import { v1FixtureText } from '../lib/journal/fixtures.testHelper';
 import { appVersion } from '../lib/version';
 import { strings } from '../strings';
 import { JournalScreen } from './JournalScreen';
@@ -206,6 +208,30 @@ describe('geri yükleme onay paneli', () => {
     expect(panel({ sourceVersion: 1 })).toContain(`>${esc(OLD_FORMAT)}</p>`);
   });
 
+  // Seçilen dosyadan panele: ekranın izlediği yol (oku, panel girdilerini çıkar, çiz).
+  async function panelForFile(text: string): Promise<string> {
+    const result = await readBackupFile({ size: text.length, text: async () => text }, '2026-12-22');
+    if (!result.ok) {
+      throw new Error(result.error);
+    }
+    return panel(restorePanelInputs(result, journal));
+  }
+
+  it('seçilen sürüm 1 dosyasında ek satır çıkar; özet ve defterdeki kayıt sayısı doğru', async () => {
+    const markup = await panelForFile(v1FixtureText('s1-tek-isaret.json'));
+    expect(markup).toContain(`>${esc(OLD_FORMAT)}</p>`);
+    expect(markup).toContain(esc('Yedekte: 1 kayıt, 1 ziyaret, 0 istek'));
+    expect(markup).toContain(esc('Defterindeki 2 kaydın yerine yedekteki 1 kayıt gelir.'));
+  });
+
+  it('seçilen sürüm 2 dosyasında ek satır çıkmaz', async () => {
+    const wished: Journal = { ...journal, entries: { ...journal.entries, 'yer:23-hazar-golu': { wish: '2026-12-01' } } };
+    const markup = await panelForFile(serializeJournal(wished));
+    expect(markup).not.toContain(esc(OLD_FORMAT));
+    expect(markup).toContain(esc('Yedekte: 3 kayıt, 2 ziyaret, 1 istek; en son 01.12.2026'));
+    expect(markup).toContain(esc('Defterindeki 2 kaydın yerine yedekteki 3 kayıt gelir.'));
+  });
+
   it('boş yedekte tarih yazılmaz; çalışırken düğmeler pasif', () => {
     const markup = panel({ backup: { records: 0, visits: 0, wishes: 0, latestDate: null }, currentCount: 5, working: true });
     expect(markup).toContain(`>${esc('Yedekte: 0 kayıt, 0 ziyaret, 0 istek')}</p>`);
@@ -233,7 +259,9 @@ describe('durum metinleri', () => {
     expect(restoreOutcomeMessage('saved', 12)).toBe('Yedekten 12 işaret geri yüklendi.');
     expect(restoreOutcomeMessage('unsaved', 12)).toBe(strings.settings.restoredUnsaved(12));
     expect(restoreFailureMessage(new JournalReplaceError('copy-failed'))).toBe(strings.settings.copyFailed);
-    expect(restoreFailureMessage(new JournalReplaceError('blocked'))).toBe(strings.settings.restoreBlocked);
+    expect(restoreFailureMessage(new JournalReplaceError('blocked'))).toBe(
+      'Değişiklikler şu an kaydedilemediği için geri yükleme yapılamıyor. Uygulamayı kapatıp yeniden aç.',
+    );
     expect(restoreFailureMessage(new Error('x'))).toBe(strings.settings.copyFailed);
   });
 });

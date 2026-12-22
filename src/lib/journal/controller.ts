@@ -29,7 +29,7 @@ import {
 } from './model';
 import type { JournalStorage, Recovery } from './storage';
 
-// load-failed: dosya okunamadı ve kenara alınamadı; üzerine yazmamak için kaydetme kapalı.
+// load-failed: dosya okunamadı ya da bozuktu ve kenara alınamadı; üzerine yazmamak için kaydetme kapalı.
 // migration-blocked: eski biçimli dosyanın kopyası yazılamadı; defter görünür ama kaydetme kapalı. Kaydetmenin
 // kapalı olduğunu söylediği için aynı açılıştaki kurtarma bildiriminin önüne geçer.
 export type JournalNotice = Recovery | 'load-failed' | 'migration-blocked';

@@ -191,7 +191,16 @@ describe('istekli ve “Ne alınır” kayıtları', () => {
     expect(visitedProvincePlates(onlyThese, source).size).toBe(0);
   });
 
-  it('çok ziyaretli kayıt bir kez sayılır ve en yeni ziyaretiyle listelenir', () => {
+  it('çok ziyaretli kayıt bir kez sayılır ve dizideki yeri ne olursa olsun en yeni ziyaretiyle listelenir', () => {
+    const oldestFirst: Journal = {
+      ...EMPTY_JOURNAL,
+      entries: {
+        'yer:23-harput-kalesi': {
+          visits: [{ date: '2025-05-01', note: 'eski' }, { date: '2025-09-01', note: 'ara' }, { date: '2026-05-01', note: 'yeni' }],
+        },
+      },
+    };
+    expect(journalEntries(oldestFirst, source).map((entry) => entry.latest)).toEqual([{ date: '2026-05-01', note: 'yeni' }]);
     const journal: Journal = {
       ...EMPTY_JOURNAL,
       entries: { 'yer:23-harput-kalesi': { visits: [{ date: '2026-05-01', note: 'yeni' }, { date: '2025-05-01', note: 'eski' }] } },

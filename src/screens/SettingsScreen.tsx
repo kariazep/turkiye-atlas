@@ -1,8 +1,8 @@
 import { useRef, useState, type ChangeEvent } from 'react';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
-import { readBackupFile, summarizeJournal, type BackupSummary } from '../lib/backup/backup';
+import { readBackupFile, restorePanelInputs, summarizeJournal, type RestorePanelInputs } from '../lib/backup/backup';
 import { exportBackup, platformExporterDeps } from '../lib/backup/exporter';
-import { todayIso, type Journal, type JournalSourceVersion } from '../lib/journal/model';
+import { todayIso, type ParsedJournalFile } from '../lib/journal/model';
 import { useJournal } from '../lib/journal/react';
 import { Link } from '../lib/navigation';
 import { SOURCES_ROUTE, WHATS_NEW_ROUTE } from '../lib/route';
@@ -30,7 +30,7 @@ type StatusLine = { text: string; tone: 'info' | 'error' } | null;
 type RestoreState =
   | { kind: 'idle' }
   | { kind: 'reading' }
-  | { kind: 'confirm' | 'working'; journal: Journal; sourceVersion: JournalSourceVersion };
+  | { kind: 'confirm' | 'working'; parsed: ParsedJournalFile };
 
 // "Ayarlar": yedek al, geri yükle, kaynaklar, yenilikler ve sürüm. Alt gezinmede sekme değildir (hiçbir sekme etkin değil);
 // üst satırdaki dişliyle açılır. Son yedeğin bilgisi saklanmaz; durum metinleri yalnızca ekran açıkken kalır.
@@ -77,15 +77,16 @@ export function SettingsScreen() {
     const result = await readBackupFile(file, todayIso(new Date()));
     if (result.ok) {
       // Onaya kadar hiçbir şey değişmez: yedek yalnızca bellekte bekler.
-      setRestore({ kind: 'confirm', journal: result.journal, sourceVersion: result.sourceVersion });
+      setRestore({ kind: 'confirm', parsed: result });
     } else {
       setRestore({ kind: 'idle' });
       setRestoreStatus({ text: restoreErrorMessage(result.error), tone: 'error' });
     }
   }
 
-  async function handleConfirm(next: Journal, sourceVersion: JournalSourceVersion) {
-    setRestore({ kind: 'working', journal: next, sourceVersion });
+  async function handleConfirm(parsed: ParsedJournalFile) {
+    const next = parsed.journal;
+    setRestore({ kind: 'working', parsed });
     try {
       const outcome = await journal.replaceJournal(next);
       setRestoreStatus({
@@ -141,12 +142,10 @@ export function SettingsScreen() {
         <p className={BODY_MUTED}>{strings.settings.restoreHint}</p>
         {restore.kind === 'confirm' || restore.kind === 'working' ? (
           <RestoreConfirmPanel
-            backup={summarizeJournal(restore.journal)}
-            sourceVersion={restore.sourceVersion}
-            currentCount={markCount}
+            {...restorePanelInputs(restore.parsed, journal.journal)}
             working={restore.kind === 'working'}
             onConfirm={() => {
-              void handleConfirm(restore.journal, restore.sourceVersion);
+              void handleConfirm(restore.parsed);
             }}
             onCancel={() => setRestore({ kind: 'idle' })}
           />
@@ -204,10 +203,7 @@ export function RestoreConfirmPanel({
   working,
   onConfirm,
   onCancel,
-}: {
-  backup: BackupSummary;
-  sourceVersion: JournalSourceVersion;
-  currentCount: number;
+}: RestorePanelInputs & {
   working: boolean;
   onConfirm: () => void;
   onCancel: () => void;

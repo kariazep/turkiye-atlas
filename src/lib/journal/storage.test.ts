@@ -241,6 +241,96 @@ describe('açılış sırası ve bozuk dosya', () => {
   });
 });
 
+describe('var ama okunamayan dosya', () => {
+  const setAside = `defter.bozuk-${FIXED_NOW().getTime()}.json`;
+
+  function unreadable(memory: ReturnType<typeof createMemoryAdapter>, name: string): FileAdapter {
+    return {
+      ...memory,
+      async readText(asked) {
+        if (asked === name) throw new Error('okunamadı');
+        return memory.readText(asked);
+      },
+    };
+  }
+
+  // Okunamayan dosyaya sıra gelsin diye ondan öncekiler yok ya da bozuk.
+  const cases: [string, Record<string, string>][] = [
+    [CURRENT_FILE, { [CURRENT_FILE]: serializeJournal(journalC), [NEW_FILE]: serializeJournal(journalB), [PREVIOUS_FILE]: serializeJournal(journalA) }],
+    [NEW_FILE, { [NEW_FILE]: serializeJournal(journalB), [PREVIOUS_FILE]: serializeJournal(journalA) }],
+    [NEW_FILE, { [CURRENT_FILE]: 'bozuk', [NEW_FILE]: serializeJournal(journalB), [PREVIOUS_FILE]: serializeJournal(journalA) }],
+    [PREVIOUS_FILE, { [PREVIOUS_FILE]: serializeJournal(journalA) }],
+    [PREVIOUS_FILE, { [CURRENT_FILE]: 'bozuk', [NEW_FILE]: 'o da bozuk', [PREVIOUS_FILE]: serializeJournal(journalA) }],
+  ];
+
+  for (const [name, files] of cases) {
+    it(`${name} okunamıyor (${Object.keys(files).join(', ')} varken): açılış hata verir, hiçbir dosya değişmez`, async () => {
+      const memory = createMemoryAdapter(files);
+      await expect(createJournalStorage(unreadable(memory, name), FIXED_NOW).load()).rejects.toThrow('okunamadı');
+      expect(Object.fromEntries(memory.files)).toEqual(files);
+    });
+  }
+
+  it('okuma sorunu geçince sonraki açılış olağan sürer', async () => {
+    const memory = createMemoryAdapter({ [CURRENT_FILE]: 'bozuk', [NEW_FILE]: serializeJournal(journalB) });
+    await expect(createJournalStorage(unreadable(memory, NEW_FILE), FIXED_NOW).load()).rejects.toThrow();
+    expect(await createJournalStorage(memory, FIXED_NOW).load()).toEqual({
+      journal: journalB,
+      recovered: 'from-new',
+      setAsideAs: setAside,
+    });
+  });
+});
+
+describe('kaydederken doğrulama', () => {
+  it('geri okunan metin geçerli ama yazılandan farklıysa kayıt hata verir, asıl dosya değişmez', async () => {
+    const before = serializeJournal(journalA);
+    const memory = createMemoryAdapter({ [CURRENT_FILE]: before });
+    const stale: FileAdapter = {
+      ...memory,
+      readText: async (name) => (name === NEW_FILE ? serializeJournal(journalB) : memory.readText(name)),
+    };
+    await expect(createJournalStorage(stale, FIXED_NOW).save(journalC)).rejects.toThrow('doğrulanamadı');
+    expect(memory.files.get(CURRENT_FILE)).toBe(before);
+    expect(memory.files.has(PREVIOUS_FILE)).toBe(false);
+  });
+
+  it('bellekteki geçersiz defter kaydedilmez, asıl dosya değişmez', async () => {
+    const before = serializeJournal(journalA);
+    const memory = createMemoryAdapter({ [CURRENT_FILE]: before });
+    const invalid: Journal = { ...EMPTY_JOURNAL, entries: { 'yer:23-harput-kalesi': { visits: [] } } };
+    await expect(createJournalStorage(memory, FIXED_NOW).save(invalid)).rejects.toThrow();
+    expect(memory.files.get(CURRENT_FILE)).toBe(before);
+    expect(memory.files.has(PREVIOUS_FILE)).toBe(false);
+  });
+});
+
+describe('taşıma gerçekleşip hata bildirirse', () => {
+  it('açılıştaki taşıma yapılmışsa yeniden denenmez; sonraki kayıtlar tam yazılır', async () => {
+    const memory = createMemoryAdapter({ [NEW_FILE]: serializeJournal(journalA) });
+    let failures = 1;
+    const lying: FileAdapter = {
+      ...memory,
+      async rename(from, to) {
+        await memory.rename(from, to);
+        if (failures > 0) {
+          failures -= 1;
+          throw new Error('taşındı ama hata');
+        }
+      },
+    };
+    const storage = createJournalStorage(lying, FIXED_NOW);
+    expect(await storage.load()).toEqual({ journal: journalA, recovered: 'from-new' });
+    await storage.save(journalB);
+    expect(Object.fromEntries(memory.files)).toEqual({
+      [CURRENT_FILE]: serializeJournal(journalB),
+      [PREVIOUS_FILE]: serializeJournal(journalA),
+    });
+    await storage.save(journalC);
+    expect((await createJournalStorage(memory, FIXED_NOW).load()).journal).toEqual(journalC);
+  });
+});
+
 describe('bellek bağdaştırıcısı', () => {
   it('olmayan dosyada okuma, taşıma ve silme hata verir', async () => {
     const memory = createMemoryAdapter();
