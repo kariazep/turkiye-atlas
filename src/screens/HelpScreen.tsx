@@ -6,7 +6,13 @@ import { strings } from '../strings';
 const BODY = 'font-sans text-body text-ink';
 
 // Metin derlemede pakete girer; tek kopyası docs/KULLANIM.md'dir. Tanınmayan biçim testte yakalanır (helpText.test.ts).
-const sections = parseHelpText(guide);
+// Ekranın ilk çiziminde bir kez ayrıştırılır: modül yüklenirken çıkacak hata bütün uygulamayı açılmaz yapardı.
+let parsedGuide: HelpSection[] | null = null;
+
+function guideSections(): HelpSection[] {
+  parsedGuide ??= parseHelpText(guide);
+  return parsedGuide;
+}
 
 // "Nasıl kullanılır": kullanım kılavuzu. Ayarlar'dan açılır; alt gezinmede hiçbir sekme etkin değil, üst satırda dişli yok
 // (geri düğmesi Ayarlar'a döner).
@@ -16,7 +22,7 @@ export function HelpScreen() {
       <ScreenHeader settings={false}>
         <h1 className="font-serif text-title font-semibold text-ink">{strings.help.title}</h1>
       </ScreenHeader>
-      <HelpSections sections={sections} />
+      <HelpSections sections={guideSections()} />
     </Screen>
   );
 }

@@ -13,6 +13,11 @@ export function registerOverlay(close: () => void): () => void {
   };
 }
 
+// Kayıtlı bir açık sayfa var mı.
+export function isOverlayOpen(): boolean {
+  return closeCurrent !== null;
+}
+
 // Açık sayfa varsa kapatır ve true döndürür.
 export function closeOpenOverlay(): boolean {
   if (closeCurrent === null) {

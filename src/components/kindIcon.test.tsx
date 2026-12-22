@@ -45,6 +45,19 @@ describe('tür çizimleri', () => {
   });
 });
 
+describe('tasarımda hazır verilen beş çizim', () => {
+  // Tasarımdaki dizgiler, birebir.
+  it.each([
+    ['kale', PLACE_ICON_PATHS.kale, 'M3 17V7h2.5v2h2V7h5v2h2V7H17v10zM8.5 17v-4a1.5 1.5 0 013 0v4'],
+    ['gol', PLACE_ICON_PATHS.gol, 'M3 8c1.6-1.5 3.2-1.5 4.7 0s3.1 1.5 4.6 0 3.1-1.5 4.7 0M3 13c1.6-1.5 3.2-1.5 4.7 0s3.1 1.5 4.6 0 3.1-1.5 4.7 0'],
+    ['magara', PLACE_ICON_PATHS.magara, 'M2.5 17c1-7 4-11 7.5-11s6.5 4 7.5 11zM8 17v-3a2 2 0 014 0v3'],
+    ['yemek', FOOD_ICON_PATHS.yemek, 'M3 10h14a7 7 0 01-14 0zM7 7c0-1 1-1 1-2M10 7c0-1 1-1 1-2M13 7c0-1 1-1 1-2'],
+    ['tatli', FOOD_ICON_PATHS.tatli, 'M5.5 11.5h9l-1 5.5h-7zM5 11.5a5 4.5 0 0110 0M10 7V5'],
+  ])('%s olduğu gibi kullanılır', (_kind, d, expected) => {
+    expect(d).toBe(expected);
+  });
+});
+
 describe('KindIcon', () => {
   it('20 piksellik, soluk mürekkepli, daralmayan ve dolgusuz bir çizim üretir', () => {
     const markup = renderToStaticMarkup(<KindIcon family="place" kind="kale" />);

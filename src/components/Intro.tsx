@@ -11,7 +11,7 @@ import {
   type ReactNode,
 } from 'react';
 import { useJournal } from '../lib/journal/react';
-import { closeDialog, focusMain, openDialog, registerOverlay } from '../lib/overlay';
+import { closeDialog, focusMain, isOverlayOpen, openDialog, registerOverlay } from '../lib/overlay';
 import { usePrefs } from '../lib/prefs/react';
 import { strings } from '../strings';
 import { EmptyArt, type ArtName } from './EmptyArt';
@@ -45,11 +45,12 @@ export function IntroProvider({ children, now = Date.now }: IntroProviderProps) 
   const { start: onClosing } = useCloseGuard(now);
 
   // Karar açılışta, ayarlar ve defter okununca bir kez verilir: oturum içinde defterini boşaltan kullanıcının önüne
-  // tanıtım çıkmaz, kapanan tanıtım yeniden açılmaz.
+  // tanıtım çıkmaz, kapanan tanıtım yeniden açılmaz. Ayarlar geç okunduysa ve o sırada bir sayfa (işaret sayfası)
+  // açıksa tanıtım onun üstüne çıkmaz; görüldü sayılmadığı için sonraki açılışa kalır.
   const [decided, setDecided] = useState(false);
   if (!decided && prefs !== null && status === 'ready') {
     setDecided(true);
-    if (opening === null && shouldShowIntro(prefs, { status, notice, journal })) {
+    if (opening === null && !isOverlayOpen() && shouldShowIntro(prefs, { status, notice, journal })) {
       setOpening('auto');
     }
   }

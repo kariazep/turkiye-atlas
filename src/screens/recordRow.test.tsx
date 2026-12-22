@@ -187,6 +187,13 @@ describe('il sayfası', () => {
     }
   });
 
+  it('rolü yazılmamış mekânın simgesi "Yeme içme" adıyla bildirilir', () => {
+    const { venues } = getAtlas(44) as AtlasFile;
+    expect(venues.length).toBeGreaterThan(0);
+    expect(venues.filter(({ role }) => role !== undefined)).toEqual([]);
+    expect(section(malatya, 'mekanlar').map(iconLabel)).toEqual(venues.map(() => 'Yeme içme'));
+  });
+
   it('durum ve "Asırlık" etiketleri satırda görünür', () => {
     const patched: AtlasFile = {
       ...atlas,

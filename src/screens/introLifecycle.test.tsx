@@ -1,9 +1,11 @@
 // Tanıtımın tarayıcıya bağlanan yanları: açılış, adımlar, odak, geri tuşu, kapanış ve "görüldü" kaydı. Gerçek react-dom
 // istemcisi küçük bir DOM taklidiyle çalışır.
 import { act, useLayoutEffect } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { FakeNode, mount, page } from './dom.testHelper';
 import { App } from '../App';
+import { EmptyArt } from '../components/EmptyArt';
 import { IntroProvider } from '../components/Intro';
 import { useIntro } from '../components/introContext';
 import { handleBackButton } from '../lib/backButton';
@@ -13,6 +15,7 @@ import { JournalProvider } from '../lib/journal/react';
 import { createJournalStorage, createMemoryAdapter } from '../lib/journal/storage';
 import { closeOpenOverlay } from '../lib/overlay';
 import { PREFS_FILE, createPrefsController } from '../lib/prefs/controller';
+import { EMPTY_PREFS } from '../lib/prefs/prefs';
 import { PrefsProvider } from '../lib/prefs/react';
 
 const STEPS = [
@@ -23,6 +26,10 @@ const STEPS = [
   ],
   ['Yedek almayı unutma', "Kayıtların yalnızca bu telefonda durur. Ayarlar'dan arada bir yedek al."],
 ];
+// Adımların çizimleri: harita ve iğne, daireler, defter ve ok.
+const STEP_DRAWINGS = (['map', 'mark', 'backup'] as const).map(
+  (name) => / d="([^"]*)"/.exec(renderToStaticMarkup(<EmptyArt name={name} />))?.[1],
+);
 const SEEN_FILE = '{"schemaVersion":1,"introSeen":true}';
 const VISITED: Journal = { schemaVersion: 2, entries: { 'yer:23-harput-kalesi': { visits: [{ date: '2026-08-14' }] } } };
 
@@ -128,19 +135,18 @@ const onMain = () => page.activeElement === page.querySelector('main');
 describe('üç adım', () => {
   it('her adımın başlığı, cümlesi, çizimi, sayacı ve düğmeleri; odak her adımda başlıktadır', async () => {
     await start();
-    const drawings = new Set<string | undefined>();
     for (const [index, [title, body]] of STEPS.entries()) {
       const root = dialog() as FakeNode;
       expect(root.querySelector('h2')?.textContent).toBe(title);
       expect(root.descendants().filter((node) => node.nodeName === 'P').map((node) => node.textContent)).toEqual([body, `${index + 1}/3Adım ${index + 1} / 3`]);
-      drawings.add(root.querySelector('path')?.attributes.get('d'));
+      expect(root.querySelector('path')?.attributes.get('d')).toBe(STEP_DRAWINGS[index]);
       expect(buttons().map((node) => node.textContent)).toEqual(['Atla', index === 2 ? 'Başla' : 'İleri']);
       expect(page.activeElement === root.querySelector('h2')).toBe(true);
       if (index < 2) {
         await tapLater('İleri');
       }
     }
-    expect(drawings.size).toBe(3);
+    expect(new Set(STEP_DRAWINGS).size).toBe(3);
   });
 
   it('görünen sayaç ekran okuyucudan gizlidir; okunan biçimi başlığın açıklamasıdır', async () => {
@@ -404,5 +410,45 @@ describe('uygulamada', () => {
     cleanup.splice(0).forEach((run) => run());
     await load(SEEN_FILE);
     expect(dialog()).toBeNull();
+  });
+
+  it('ayarlar geç okunursa açık işaret sayfasının üstüne çıkmaz, görüldü sayılmaz; geri tuşu sayfayı kapatır; sonraki açılışta gelir', async () => {
+    const memory = createMemoryAdapter();
+    let release = () => {};
+    const held = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const prefs = createPrefsController({ ...memory, exists: (path) => held.then(() => memory.exists(path)) });
+    const markIntroSeen = vi.spyOn(prefs, 'markIntroSeen');
+    const titles = () =>
+      page.descendants().filter((node) => node.nodeName === 'DIALOG' && node.open).map((node) => node.querySelector('h2')?.textContent);
+    cleanup.push(mount(<App prefsController={prefs} />, '#/il/23'));
+    await wait(0);
+    const circle = page.descendants().find((node) => node.nodeName === 'BUTTON' && node.attributes.get('aria-label')?.startsWith('Harput Kalesi')) as FakeNode;
+    await act(async () => void circle.dispatch('click'));
+    expect(prefs.getState()).toBeNull();
+    expect(titles()).toEqual(['Harput Kalesi']);
+
+    await act(async () => {
+      release();
+      await prefs.load();
+    });
+    expect(prefs.getState()).toEqual(EMPTY_PREFS);
+    expect(titles()).toEqual(['Harput Kalesi']);
+
+    const actions = { closeOverlay: closeOpenOverlay, goBack: vi.fn(), minimize: vi.fn() };
+    await act(async () => handleBackButton({ canGoBack: true }, actions));
+    await wait(1000);
+    expect(titles()).toEqual([]);
+    expect(actions.goBack).not.toHaveBeenCalled();
+    expect(markIntroSeen).not.toHaveBeenCalled();
+    expect(memory.files.has(PREFS_FILE)).toBe(false);
+
+    cleanup.splice(0).forEach((run) => run());
+    const next = createPrefsController(memory);
+    await next.load();
+    cleanup.push(mount(<App prefsController={next} />, '#/il/23'));
+    await wait(0);
+    expect(titles()).toEqual(['81 il cebinde']);
   });
 });
