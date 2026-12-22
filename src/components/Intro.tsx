@@ -17,6 +17,7 @@ import { strings } from '../strings';
 import { EmptyArt, type ArtName } from './EmptyArt';
 import { IntroContext, type IntroApi } from './introContext';
 import { shouldShowIntro } from './introLogic';
+import { useCloseGuard } from './useCloseGuard';
 import { useTapGuard } from './useTapGuard';
 
 // Adımların çizimleri, strings.intro.steps ile aynı sırada.
@@ -40,6 +41,8 @@ export function IntroProvider({ children, now = Date.now }: IntroProviderProps) 
   const { status, notice, journal } = useJournal();
   const { prefs, markIntroSeen } = usePrefs();
   const [opening, setOpening] = useState<Opening | null>(null);
+  // Yeniden açılışta iptal gerekmez: tanıtımın düğmeleri zaten açılıştan sonra aynı süre bekler.
+  const { start: onClosing } = useCloseGuard(now);
 
   // Karar açılışta, ayarlar ve defter okununca bir kez verilir: oturum içinde defterini boşaltan kullanıcının önüne
   // tanıtım çıkmaz, kapanan tanıtım yeniden açılmaz.
@@ -58,17 +61,25 @@ export function IntroProvider({ children, now = Date.now }: IntroProviderProps) 
       void markIntroSeen();
     }
     setOpening(null);
-  }, [opening, markIntroSeen]);
+    onClosing();
+  }, [opening, markIntroSeen, onClosing]);
 
   return (
     <IntroContext.Provider value={api}>
       {children}
-      {opening ? <Intro now={now} onClosed={onClosed} /> : null}
+      {opening ? <Intro now={now} onClosing={onClosing} onClosed={onClosed} /> : null}
     </IntroContext.Provider>
   );
 }
 
-function Intro({ now, onClosed }: { now: () => number; onClosed: () => void }) {
+interface IntroProps {
+  now: () => number;
+  // Kapatma istendi; "close" olayı ve onClosed bundan hemen sonra gelir.
+  onClosing: () => void;
+  onClosed: () => void;
+}
+
+function Intro({ now, onClosing, onClosed }: IntroProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const titleId = useId();
@@ -87,9 +98,10 @@ function Intro({ now, onClosed }: { now: () => number; onClosed: () => void }) {
 
   const close = useCallback(() => {
     if (dialogRef.current) {
+      onClosing();
       closeDialog(dialogRef.current, finish);
     }
-  }, [finish]);
+  }, [finish, onClosing]);
 
   useLayoutEffect(() => {
     if (dialogRef.current) {

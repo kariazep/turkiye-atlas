@@ -30,6 +30,7 @@ let cleanup: (() => void)[] = [];
 
 beforeEach(() => {
   vi.useFakeTimers({ now: new Date(2026, 11, 22, 15, 30) });
+  onBehind.mockClear();
 });
 
 afterEach(() => {
@@ -40,7 +41,9 @@ afterEach(() => {
 });
 
 let openIntro: () => void;
-// Ana bölge ve tanıtımı elle açan düğme (Ayarlar'daki gibi).
+// Tanıtımın arkasında kalan bağlantının tıklama işleyicisi.
+const onBehind = vi.fn();
+// Ana bölge, tanıtımı elle açan düğme (Ayarlar'daki gibi) ve arkada kalan bir bağlantı (alt gezinmedeki gibi).
 function Page() {
   const { open } = useIntro();
   useLayoutEffect(() => {
@@ -51,6 +54,9 @@ function Page() {
       <button type="button" onClick={open}>
         Aç
       </button>
+      <a href="#/defterim" onClick={onBehind}>
+        Arkadaki
+      </a>
     </main>
   );
 }
@@ -179,24 +185,25 @@ describe('sayfanın kendisi', () => {
   });
 });
 
+// Tanıtımı kapatan yollar. Esc'i tarayıcı işler: sayfayı kapatır ve "close" olayını gönderir.
+const ways: Record<string, () => Promise<void>> = {
+  Atla: () => tapLater('Atla'),
+  'son adımda Başla': async () => {
+    await tapLater('İleri');
+    await tapLater('İleri');
+    await tapLater('Başla');
+  },
+  'geri tuşu': async () => {
+    await act(async () => void closeOpenOverlay());
+    await wait(0);
+  },
+  Esc: async () => {
+    await act(async () => dialog()?.close());
+    await wait(0);
+  },
+};
+
 describe('kapanış', () => {
-  // Esc'i tarayıcı işler: sayfayı kapatır ve "close" olayını gönderir.
-  const ways: Record<string, () => Promise<void>> = {
-    Atla: () => tapLater('Atla'),
-    'son adımda Başla': async () => {
-      await tapLater('İleri');
-      await tapLater('İleri');
-      await tapLater('Başla');
-    },
-    'geri tuşu': async () => {
-      await act(async () => void closeOpenOverlay());
-      await wait(0);
-    },
-    Esc: async () => {
-      await act(async () => dialog()?.close());
-      await wait(0);
-    },
-  };
   for (const [name, close] of Object.entries(ways)) {
     it(`${name}: tanıtım kapanır, görüldüğü bir kez kaydedilir, odak ana bölgededir`, async () => {
       const { memory, markIntroSeen } = await start();
@@ -218,6 +225,98 @@ describe('kapanış', () => {
     expect(dialog()).toBeNull();
     expect(prefs.getState()?.introSeen).toBe(true);
     expect(markIntroSeen).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('kapanıştan sonraki çift dokunuş', () => {
+  const link = (text: string) =>
+    page.descendants().find((node) => node.nodeName === 'A' && node.textContent === text) as FakeNode;
+  // detail: dokunuşta 1, klavyeyle basışta 0. Dönen değer: tarayıcının kendi davranışı (href) engellendi mi.
+  async function click(target: FakeNode, detail = 1) {
+    let prevented = false;
+    await act(async () => {
+      prevented = target.dispatch('click', true, detail).defaultPrevented;
+    });
+    return prevented;
+  }
+
+  const openings: Record<string, () => Promise<void>> = {
+    'kendiliğinden açılan': async () => void (await start()),
+    'elle açılan': async () => {
+      await start({ file: SEEN_FILE });
+      await tap('Aç');
+    },
+  };
+  for (const [opening, open] of Object.entries(openings)) {
+    for (const [name, close] of Object.entries(ways)) {
+      it(`${opening} tanıtım, ${name}: dokunuş 350 ms arkadaki bağlantıya ulaşmaz, sonra ulaşır`, async () => {
+        await open();
+        await close();
+        expect(dialog()).toBeNull();
+        expect(await click(link('Arkadaki'))).toBe(true);
+        await wait(349);
+        expect(await click(link('Arkadaki'))).toBe(true);
+        expect(onBehind).not.toHaveBeenCalled();
+        await wait(1);
+        expect(await click(link('Arkadaki'))).toBe(false);
+        expect(onBehind).toHaveBeenCalledTimes(1);
+      });
+    }
+
+    it(`${opening} tanıtım kapanınca klavyeyle basış beklemez`, async () => {
+      await open();
+      await tapLater('Atla');
+      expect(await click(link('Arkadaki'), 0)).toBe(false);
+      expect(onBehind).toHaveBeenCalledTimes(1);
+    });
+  }
+
+  it('"close" olayı daha gelmeden düşen dokunuş da yutulur', async () => {
+    await start();
+    await wait(350);
+    await tap('Atla');
+    expect(await click(link('Arkadaki'))).toBe(true);
+    expect(onBehind).not.toHaveBeenCalled();
+  });
+
+  it('koruma sürerken yeniden açılan tanıtımın düğmeleri 350 ms sonra çalışır', async () => {
+    await start({ file: SEEN_FILE });
+    await tap('Aç');
+    await tapLater('Atla');
+    await wait(100);
+    await click(button('Aç'), 0);
+    await tapLater('İleri');
+    expect(dialog()?.querySelector('h2')?.textContent).toBe('Daireye dokun');
+  });
+
+  it('sağlayıcı sökülünce belgede tıklama dinleyicisi kalmaz', async () => {
+    const count = () => page.listeners.filter((item) => item.type === 'click').length;
+    const before = count();
+    await start();
+    expect(count()).toBe(before + 1);
+    cleanup.splice(0).forEach((run) => run());
+    expect(count()).toBe(before);
+  });
+
+  it('uygulamada alt gezinme açılmaz; hemen ardından açılan işaret sayfasının düğmeleri 350 ms sonra çalışır', async () => {
+    const prefs = createPrefsController(createMemoryAdapter());
+    await prefs.load();
+    cleanup.push(mount(<App prefsController={prefs} />, '#/il/23/yer/23-harput-kalesi'));
+    await wait(0);
+    const title = page.querySelector('h1')?.textContent;
+    await tapLater('Atla');
+    expect(await click(link('Defterim'))).toBe(true);
+    expect(page.querySelector('h1')?.textContent).toBe(title);
+    // Sayfa klavyeyle, koruma sürerken açılır.
+    await click(button('Gittim'), 0);
+    expect(dialog()?.open).toBe(true);
+    await tapLater('Bitti');
+    expect(dialog()).toBeNull();
+    // İşaret sayfasının kendi kapanış koruması da sürer ve biter.
+    expect(await click(link('Defterim'))).toBe(true);
+    await wait(350);
+    await click(link('Defterim'));
+    expect(page.querySelector('h1')?.textContent).toBe('Defterim');
   });
 });
 
@@ -263,7 +362,8 @@ describe('elle açma', () => {
     await tap('Aç');
     await tapLater('İleri');
     await tapLater('Atla');
-    await tap('Aç');
+    // Kapanış koruması bitmeden düğmeye dokunulamaz.
+    await tapLater('Aç');
     expect(dialog()?.querySelector('h2')?.textContent).toBe('81 il cebinde');
   });
 

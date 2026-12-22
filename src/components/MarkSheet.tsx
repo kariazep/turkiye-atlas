@@ -39,7 +39,6 @@ import {
   type MarkSheetStatus,
 } from './markSheetContext';
 import {
-  isSheetArmed,
   markVenueOnClose,
   sheetView,
   showsVenueBox,
@@ -49,6 +48,7 @@ import {
   type SheetView,
 } from './markSheetLogic';
 import { RatingInput } from './Rating';
+import { useCloseGuard } from './useCloseGuard';
 import { useTapGuard } from './useTapGuard';
 
 const BUTTON_BASE =
@@ -75,32 +75,15 @@ export function MarkSheetProvider({ children, initialTarget, now = Date.now }: M
   const [target, setTarget] = useState<SheetTarget | null>(initialTarget ?? null);
   // Kapanış işleyicisi en son hedefi okur: aynı dokunuşta önce kutu değişip sonra sayfa kapanabilir (silme).
   const latestTarget = useRef(target);
-  // Son kapanış anı; sayfa açıkken null (o sırada yalnızca açılış koruması işler).
-  const closingAt = useRef<number | null>(null);
+  // Sayfa açıkken iptal edilir: o sırada yalnızca açılış koruması işler.
+  const { start: onClosing, cancel: cancelCloseGuard } = useCloseGuard(now);
   const show = useCallback((next: SheetTarget | null) => {
     latestTarget.current = next;
     if (next) {
-      closingAt.current = null;
+      cancelCloseGuard();
     }
     setTarget(next);
-  }, []);
-  const onClosing = useCallback(() => {
-    closingAt.current = now();
-  }, [now]);
-
-  // Sayfayı kapatan çift dokunuşun ikincisi, arkadan çıkan alt gezinmeye ya da listeye düşmesin: kapanıştan sonra
-  // kısa süre dokunma ve fare tıklaması, ekrandaki hiçbir öğeye ulaşmadan yok sayılır. Klavyeyle üretilen tıklamanın
-  // (Enter, Space) detail'i 0'dır, o geçer; geri tuşu tıklama değildir.
-  useEffect(() => {
-    const swallow = (event: MouseEvent) => {
-      if (event.detail !== 0 && closingAt.current !== null && !isSheetArmed(closingAt.current, now())) {
-        event.preventDefault();
-        event.stopPropagation();
-      }
-    };
-    document.addEventListener('click', swallow, true);
-    return () => document.removeEventListener('click', swallow, true);
-  }, [now]);
+  }, [cancelCloseGuard]);
 
   const [openedAt, setOpenedAt] = useState<number | null>(null);
   const [closedAt, setClosedAt] = useState<number | null>(null);
