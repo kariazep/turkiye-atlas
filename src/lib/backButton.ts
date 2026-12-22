@@ -1,8 +1,10 @@
-// Android geri tuşu / geri hareketi: uygulama içinde bir ekran geri gider, ilk ekranda uygulamayı küçültür.
+// Android geri tuşu / geri hareketi: önce açık sayfayı (işaret sayfası) kapatır; açık sayfa yoksa uygulama içinde bir
+// ekran geri gider, ilk ekranda uygulamayı küçültür.
 // Capacitor çekirdeği geri tuşunu işlemez; bu iş resmî App eklentisiyle yapılır. Web'de tarayıcının kendi geri
 // düğmesi zaten çalıştığı için hiçbir şey kaydedilmez.
 import { Capacitor } from '@capacitor/core';
 import { App } from '@capacitor/app';
+import { closeOpenOverlay } from './overlay';
 
 export interface BackButtonState {
   // WebView geçmişinde geri gidilecek giriş var mı (eklentinin bildirdiği değer).
@@ -10,12 +12,17 @@ export interface BackButtonState {
 }
 
 export interface BackButtonActions {
+  // Açık sayfa varsa kapatır ve true döndürür.
+  closeOverlay: () => boolean;
   goBack: () => void;
   minimize: () => void;
 }
 
-// Saf karar: geri gidilebiliyorsa bir geçmiş girişi geri, değilse uygulamayı küçült.
+// Saf karar: açık sayfa varsa yalnızca o kapanır; yoksa geri gidilebiliyorsa bir geçmiş girişi geri, değilse uygulamayı küçült.
 export function handleBackButton(state: BackButtonState, actions: BackButtonActions): void {
+  if (actions.closeOverlay()) {
+    return;
+  }
   if (state.canGoBack) {
     actions.goBack();
   } else {
@@ -36,6 +43,7 @@ export function registerBackButton(): () => void {
   let removeListener: (() => void) | undefined;
 
   const actions: BackButtonActions = {
+    closeOverlay: closeOpenOverlay,
     // history.back() popstate üretir; gezinme sağlayıcısı ekranı ve kaydırma konumunu geri yükler.
     goBack: () => window.history.back(),
     minimize: () => {

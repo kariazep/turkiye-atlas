@@ -1,6 +1,7 @@
 // Yakınımda derlemesi: koordinatı olan bütün yer ve mekân kayıtları, il sınırına bakılmadan (saf işlevler).
 // Lezzetlerin konumu yoktur; bu listede yer almaz. Kapanan (status 'kapandi') kayıtlar da girmez.
 import { sortByDistance, type Coordinates } from '../../lib/distance.ts';
+import { isVisited, isWished, type Journal } from '../../lib/journal/model';
 import { atlasByPlate } from './index.ts';
 import type { AtlasFile, AtlasPlace, AtlasVenue } from './types.ts';
 
@@ -66,4 +67,23 @@ export function nearestRecord(
   source: Readonly<Record<number, AtlasFile>> = atlasByPlate,
 ): NearbyItem | undefined {
   return recordsByDistance(origin, source)[0];
+}
+
+// Tür ve durum süzgeci. unvisited: ziyareti olmayan her kayıt (istekliler dahil).
+export interface NearbyFilters {
+  readonly kind: 'all' | NearbyRecord['type'];
+  readonly status: 'all' | 'unvisited' | 'wished';
+}
+
+// Süzgece uyan kayıtlar, verilen sırayla.
+export function filterNearby(items: readonly NearbyItem[], journal: Journal, { kind, status }: NearbyFilters): NearbyItem[] {
+  return items.filter(({ entry: { type, record } }) => {
+    if (kind !== 'all' && type !== kind) {
+      return false;
+    }
+    if (status === 'all') {
+      return true;
+    }
+    return status === 'wished' ? isWished(journal, type, record.id) : !isVisited(journal, type, record.id);
+  });
 }

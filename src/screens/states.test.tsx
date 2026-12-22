@@ -6,7 +6,7 @@ import { getAtlas } from '../data/atlas/lookup';
 import type { AtlasFile } from '../data/atlas/types';
 import { provinces, type Province } from '../data/provinces';
 import { LOADING_STATE, readyState, type JournalState } from '../lib/journal/controller';
-import { EMPTY_JOURNAL, addMark } from '../lib/journal/model';
+import { EMPTY_JOURNAL, addVisit } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
 import { SECTIONS, type Section } from '../lib/route';
 import { SearchProvider, createSearchStore } from '../lib/searchState';
@@ -32,7 +32,7 @@ function esc(value: string): string {
 
 const elazig = provinces[22] as Province;
 const atlas = getAtlas(23) as AtlasFile;
-const marked = addMark(EMPTY_JOURNAL, 'yer', '23-harput-kalesi', '2026-10-01');
+const marked = addVisit(EMPTY_JOURNAL, 'yer', '23-harput-kalesi', '2026-10-01');
 
 function render(node: ReactNode, state: JournalState = readyState(marked)): string {
   return renderToStaticMarkup(
@@ -148,7 +148,7 @@ describe('durumlar: il sayfasında boş bölüm', () => {
 });
 
 describe('durumlar: Ayarlar yüklenirken', () => {
-  it('defter yüklenirken "Yedeklenecek işaret yok." yazmaz, düğmeler pasif', () => {
+  it('defter yüklenirken "Yedeklenecek kayıt yok." yazmaz, düğmeler pasif', () => {
     const markup = render(<SettingsScreen />, LOADING_STATE);
     expect(markup).not.toContain(esc(strings.settings.backupEmpty));
     const backup = [...markup.matchAll(/<button [^>]*>[^<]*<\/button>/g)]

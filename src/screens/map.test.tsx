@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { provinces } from '../data/provinces';
 import { turkeyMap } from '../data/turkeyMap';
 import { LOADING_STATE, readyState, type JournalState } from '../lib/journal/controller';
-import { EMPTY_JOURNAL, addMark, removeMark, type Journal } from '../lib/journal/model';
+import { EMPTY_JOURNAL, addVisit, removeVisit, type Journal } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
 import { strings } from '../strings';
 import { MapScreen } from './MapScreen';
@@ -49,7 +49,7 @@ function svgRegion(markup: string): string {
 
 const KALE = '23-harput-kalesi';
 const KOFTE = '23-harput-koftesi';
-const elazigMarked: Journal = addMark(EMPTY_JOURNAL, 'yer', KALE, '2026-10-01');
+const elazigMarked: Journal = addVisit(EMPTY_JOURNAL, 'yer', KALE, '2026-10-01');
 
 describe('Harita ekranı', () => {
   it('hiç işaret yokken: 81 il yolu, hiçbiri boyalı değil, "0/81 İL" ve boş metin', () => {
@@ -92,18 +92,18 @@ describe('Harita ekranı', () => {
   });
 
   it('aynı ilde birden çok işaret tek il sayılır; işaret kaldırılınca boya gider', () => {
-    const twoMarks = addMark(elazigMarked, 'lezzet', KOFTE, '2026-10-05');
+    const twoMarks = addVisit(elazigMarked, 'lezzet', KOFTE, '2026-10-05');
     const markup = render(<MapScreen />, readyState(twoMarks));
     expect(markup).toContain(`>${esc('1/81 İL')}</p>`);
     expect(shapes(markup).filter((shape) => shape.className.includes('fill-accent'))).toHaveLength(1);
-    const cleared = removeMark(removeMark(twoMarks, 'yer', KALE), 'lezzet', KOFTE);
+    const cleared = removeVisit(removeVisit(twoMarks, 'yer', KALE, 0), 'lezzet', KOFTE, 0);
     const after = render(<MapScreen />, readyState(cleared));
     expect(after).toContain(`>${esc('0/81 İL')}</p>`);
     expect(after).not.toContain('fill-accent');
   });
 
   it('atlasta olmayan bir kaydın işareti ili boyamaz', () => {
-    const ghost = addMark(EMPTY_JOURNAL, 'yer', '06-olmayan-yer', '2026-10-01');
+    const ghost = addVisit(EMPTY_JOURNAL, 'yer', '06-olmayan-yer', '2026-10-01');
     const markup = render(<MapScreen />, readyState(ghost));
     expect(markup).not.toContain('fill-accent');
     expect(markup).toContain(`>${esc('0/81 İL')}</p>`);

@@ -1,14 +1,32 @@
+import { Chip, ChipGroup } from '../components/Chip';
 import { RecordRow } from '../components/RecordRow';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
-import { nearbyRecords, nearestRecord, type NearbyItem, type NearbyRecord } from '../data/atlas/nearby';
+import {
+  filterNearby,
+  nearbyRecords,
+  nearestRecord,
+  type NearbyFilters,
+  type NearbyItem,
+  type NearbyRecord,
+} from '../data/atlas/nearby';
 import { provinces } from '../data/provinces';
 import { formatDistance } from '../lib/distance';
-import { COARSE_ACCURACY_M, RADIUS_OPTIONS, type LocationPosition } from '../lib/location/controller';
+import { visitCount } from '../lib/journal/model';
+import { useJournal } from '../lib/journal/react';
+import {
+  COARSE_ACCURACY_M,
+  NEARBY_KINDS,
+  NEARBY_STATUSES,
+  RADIUS_OPTIONS,
+  isDefaultFilters,
+  type LocationPosition,
+} from '../lib/location/controller';
 import { useLocation, type LocationApi } from '../lib/location/react';
 import { Link } from '../lib/navigation';
 import { PROVINCES_ROUTE, sectionForType, type Route } from '../lib/route';
 import { formatClockTr } from '../lib/turkish';
 import { strings } from '../strings';
+import { withVisitsMeta } from './recordText';
 
 const BODY_MUTED = 'font-sans text-body text-ink-muted';
 const PRIMARY_BUTTON =
@@ -27,8 +45,9 @@ function recordRoute(entry: NearbyRecord): Route {
 // "Yakınımda": konuma en yakın yer ve mekânlar, il sınırına bakılmadan. Üst düzey ekran; geri düğmesi yok.
 export function NearbyScreen() {
   const location = useLocation();
+  const { journal } = useJournal();
   const { position } = location;
-  const items = position ? nearbyRecords(position, location.radiusKm) : [];
+  const items = position ? filterNearby(nearbyRecords(position, location.radiusKm), journal, location.filters) : [];
   return (
     <Screen nav="nearby">
       <ScreenHeader back={false}>
@@ -41,12 +60,18 @@ export function NearbyScreen() {
 }
 
 function NearbyList({ location, position, items }: { location: LocationApi; position: LocationPosition; items: NearbyItem[] }) {
+  const { journal } = useJournal();
   return (
     <>
       <RadiusPicker location={location} />
+      <FilterPicker location={location} />
       <PositionLine location={location} position={position} />
       {items.length === 0 ? (
-        <EmptyRadius position={position} />
+        isDefaultFilters(location.filters) ? (
+          <EmptyRadius position={position} />
+        ) : (
+          <EmptyFiltered onReset={location.resetFilters} />
+        )
       ) : (
         <ul aria-label={strings.nearby.listLabel} className="border-t border-divider">
           {items.map(({ entry, distanceKm }) => (
@@ -54,10 +79,13 @@ function NearbyList({ location, position, items }: { location: LocationApi; posi
               key={`${entry.type}:${entry.record.id}`}
               to={recordRoute(entry)}
               name={entry.record.name}
-              meta={strings.nearby.rowMeta(
-                formatDistance(distanceKm),
-                provinceName(entry.plate),
-                strings.sections[sectionForType(entry.type)],
+              meta={withVisitsMeta(
+                visitCount(journal, entry.type, entry.record.id),
+                strings.nearby.rowMeta(
+                  formatDistance(distanceKm),
+                  provinceName(entry.plate),
+                  strings.sections[sectionForType(entry.type)],
+                ),
               )}
               text={entry.record.why}
               markable
@@ -75,23 +103,41 @@ function NearbyList({ location, position, items }: { location: LocationApi; posi
 // Yarıçap seçimi: etiket görünümünde dört düğme; seçim geçmişe giriş eklemez, yalnızca bellekte durur.
 function RadiusPicker({ location }: { location: LocationApi }) {
   return (
-    <div role="group" aria-label={strings.nearby.radiusLabel} className="flex flex-wrap gap-2 px-margin pb-4">
-      {RADIUS_OPTIONS.map((radiusKm) => {
-        const selected = radiusKm === location.radiusKm;
-        return (
-          <button
-            key={radiusKm}
-            type="button"
-            aria-pressed={selected}
-            onClick={() => location.setRadius(radiusKm)}
-            className={`flex min-h-touch-min items-center rounded-full border px-3.5 font-sans text-body font-medium ${
-              selected ? 'border-accent bg-accent text-on-accent' : 'border-ink text-ink active:bg-paper-alt'
-            }`}
-          >
+    <div className="px-margin pb-4">
+      <ChipGroup label={strings.nearby.radiusLabel}>
+        {RADIUS_OPTIONS.map((radiusKm) => (
+          <Chip key={radiusKm} selected={radiusKm === location.radiusKm} onClick={() => location.setRadius(radiusKm)}>
             {strings.nearby.radiusOption(radiusKm)}
-          </button>
-        );
-      })}
+          </Chip>
+        ))}
+      </ChipGroup>
+    </div>
+  );
+}
+
+function kindLabel(kind: NearbyFilters['kind']): string {
+  return kind === 'all' ? strings.search.allKinds : strings.sections[sectionForType(kind)];
+}
+
+// Tür ve durum süzgeci; yarıçap gibi yalnızca bellekte durur.
+function FilterPicker({ location }: { location: LocationApi }) {
+  const { filters } = location;
+  return (
+    <div className="flex flex-col gap-3 px-margin pb-4">
+      <ChipGroup label={strings.search.kindLabel}>
+        {NEARBY_KINDS.map((kind) => (
+          <Chip key={kind} selected={kind === filters.kind} onClick={() => location.setKind(kind)}>
+            {kindLabel(kind)}
+          </Chip>
+        ))}
+      </ChipGroup>
+      <ChipGroup label={strings.search.statusLabel}>
+        {NEARBY_STATUSES.map((status) => (
+          <Chip key={status} selected={status === filters.status} onClick={() => location.setStatus(status)}>
+            {strings.nearby.statuses[status]}
+          </Chip>
+        ))}
+      </ChipGroup>
     </div>
   );
 }
@@ -130,6 +176,18 @@ function PositionLine({ location, position }: { location: LocationApi; position:
       {line}
       {position.accuracy > COARSE_ACCURACY_M ? <p className={BODY_MUTED}>{strings.nearby.coarse}</p> : null}
     </div>
+  );
+}
+
+// Süzgeç açıkken liste boş: yarıçapta kayıt olmasa da önce süzgeç sıfırlanır.
+function EmptyFiltered({ onReset }: { onReset: () => void }) {
+  return (
+    <section className="border-t border-divider px-margin pt-5">
+      <h2 className="font-serif text-item font-semibold text-ink">{strings.nearby.emptyFiltered}</h2>
+      <button type="button" onClick={onReset} className={TEXT_LINK}>
+        {strings.search.resetFilters}
+      </button>
+    </section>
   );
 }
 

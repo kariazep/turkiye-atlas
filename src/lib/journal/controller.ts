@@ -4,31 +4,56 @@
 //   bittiğinde tek bir yazmayla, en son defterle kaydedilir.
 // - Not yazımı yaklaşık 400 ms bekletilir; flush() bekleyeni hemen yazar.
 // - Kaydetme başarısız olursa bellekteki defter korunur, saveState 'error' olur; retrySave() yeniden dener.
+// - Eski biçimli dosya yüklendiyse defter hemen yeni biçimde kaydedilir; dosyanın kopyası alınamadıysa kaydetme
+//   kapanır ve diskteki dosya olduğu gibi kalır.
 // - replaceJournal (yedekten geri yükleme): önce o anki defterin ayrı bir kopyası yazılır; kopya yazılamazsa
 //   defter değişmez. Sonra defter değiştirilir ve olağan kaydetme yoluyla yazılır.
+// - Geri al tek adımdır ve yalnızca bellektedir: geri alınabilir işlem önceki defteri undoable'da saklar, başka her
+//   değişiklik onu siler. Yeni eklenen ziyaretin (scope) ayrıntılarını girmek saklananı korur.
 import type { RecordType } from '../route';
 import {
   EMPTY_JOURNAL,
-  addMark,
-  removeMark,
-  setMarkDate,
-  setMarkNote,
+  addVisit,
+  entryKey,
+  getEntry,
+  linkVenueVisit,
+  removeVisit,
+  setAgain,
+  setWish,
   todayIso,
+  updateVisit,
+  visitCount,
   type Journal,
+  type VisitPatch,
 } from './model';
 import type { JournalStorage, Recovery } from './storage';
 
-// load-failed: dosya okunamadı ve kenara alınamadı; üzerine yazmamak için kaydetme kapalı.
-export type JournalNotice = Recovery | 'load-failed';
+// load-failed: dosya okunamadı ya da bozuktu ve kenara alınamadı; üzerine yazmamak için kaydetme kapalı.
+// migration-blocked: eski biçimli dosyanın kopyası yazılamadı; defter görünür ama kaydetme kapalı. Kaydetmenin
+// kapalı olduğunu söylediği için aynı açılıştaki kurtarma bildiriminin önüne geçer.
+export type JournalNotice = Recovery | 'load-failed' | 'migration-blocked';
+
+export type UndoLabel = 'visit-first' | 'visit-added' | 'wish-added' | 'wish-removed' | 'visit-removed';
+
+export interface Undoable {
+  // İşlemden önceki defter.
+  readonly journal: Journal;
+  readonly label: UndoLabel;
+  // Yeni eklenen ziyaret: kaydın anahtarı ve dizideki sırası.
+  readonly scope?: { readonly key: string; readonly index: number };
+  // İşlemin anı (ms). Süreyi arayüz tutar; denetleyicide zamanlayıcı yoktur.
+  readonly at: number;
+}
 
 export interface JournalState {
   status: 'loading' | 'ready';
   journal: Journal;
   saveState: 'idle' | 'saving' | 'error';
   notice: JournalNotice | null;
+  undoable: Undoable | null;
 }
 
-// Defter değiştirilemedi: blocked: yüklenmedi ya da kaydetme kapalı (okunamayan dosya korunuyor);
+// Defter değiştirilemedi: blocked: yüklenmedi ya da kaydetme kapalı (diskteki dosya korunuyor);
 // copy-failed: önceki kayıt kopyası yazılamadı. İkisinde de defter değişmez.
 export type ReplaceFailure = 'blocked' | 'copy-failed';
 
@@ -48,10 +73,18 @@ export interface JournalController {
   getState(): JournalState;
   subscribe(listener: () => void): () => void;
   load(): Promise<void>;
-  mark(type: RecordType, id: string): void;
-  unmark(type: RecordType, id: string): void;
-  setDate(type: RecordType, id: string, date: string): void;
-  setNote(type: RecordType, id: string, note: string): void;
+  setWish(type: RecordType, id: string, on: boolean): void;
+  // Bugünün tarihiyle ziyaret ekler; yeni ziyaretin dizideki sırasını döndürür (eklenmediyse undefined).
+  addVisit(type: RecordType, id: string): number | undefined;
+  updateVisit(type: RecordType, id: string, index: number, patch: VisitPatch): void;
+  removeVisit(type: RecordType, id: string, index: number): void;
+  setAgain(type: RecordType, id: string, value: boolean | null): void;
+  // Lezzetin tadıldığı mekânı seçer; markVenue ise mekâna da aynı tarihle ziyaret ekler (tek değişiklik).
+  setVisitVenue(type: RecordType, id: string, index: number, venueId: string, markVenue: boolean): void;
+  // Saklanan defteri geri koyar ve hemen kaydeder; saklanan yoksa bir şey yapmaz.
+  undo(): void;
+  // Saklananı siler; defter değişmez.
+  dismissUndo(): void;
   // Bekleyen değişikliği hemen yazar; süren yazmalar bitince çözülür.
   flush(): Promise<void>;
   retrySave(): void;
@@ -76,11 +109,17 @@ export const LOADING_STATE: JournalState = Object.freeze({
   journal: EMPTY_JOURNAL,
   saveState: 'idle',
   notice: null,
+  undoable: null,
 });
 
 // Hazır durumda başlayan durum (testler ve sunucu tarafı çizim için).
 export function readyState(journal: Journal, notice: JournalNotice | null = null): JournalState {
-  return { status: 'ready', journal, saveState: 'idle', notice };
+  return { status: 'ready', journal, saveState: 'idle', notice, undoable: null };
+}
+
+// Yalnızca metin alanı değişiyorsa kaydetme bekletilir (tuş başına yazma olmasın).
+function isTextOnly({ date, rating, where }: VisitPatch): boolean {
+  return date === undefined && rating === undefined && (where === undefined || (where !== null && 'text' in where));
 }
 
 export function createJournalController({
@@ -142,11 +181,12 @@ export function createJournalController({
     }
   }
 
-  function change(next: Journal, debounce: boolean) {
+  // Verilmeyen undoable saklananı siler: araya giren değişiklik geri alınmaz.
+  function change(next: Journal, debounce: boolean, undoable: Undoable | null = null) {
     if (next === state.journal) {
       return;
     }
-    setState({ journal: next });
+    setState({ journal: next, undoable });
     clearDebounce();
     if (debounce) {
       // Bekleyen not, zamanlayıcı dolunca ya da başka bir değişiklikle ya da flush() ile yazılır.
@@ -160,6 +200,18 @@ export function createJournalController({
   }
 
   const ready = () => state.status === 'ready';
+  const today = () => todayIso(now());
+
+  // Şu anki defteri saklayan geri al kaydı.
+  function undoableNow(label: UndoLabel, scope?: Undoable['scope']): Undoable {
+    return { journal: state.journal, label, ...(scope && { scope }), at: now().getTime() };
+  }
+
+  // Dokunulan ziyaret yeni eklenense saklanan kayıt; değilse null.
+  function undoableOfVisit(key: string, index: number): Undoable | null {
+    const scope = state.undoable?.scope;
+    return scope?.key === key && scope.index === index ? state.undoable : null;
+  }
 
   async function flush(): Promise<void> {
     if (debounceTimer !== undefined) {
@@ -185,7 +237,15 @@ export function createJournalController({
       // Bir kez yüklenir (StrictMode'un çift etkisi ikinci yüklemeyi başlatmaz).
       loadPromise ??= storage.load().then(
         (result) => {
-          setState({ status: 'ready', journal: result.journal, notice: result.recovered ?? null });
+          saveBlocked = result.migration === 'copy-failed';
+          setState({
+            status: 'ready',
+            journal: result.journal,
+            notice: saveBlocked ? 'migration-blocked' : (result.recovered ?? null),
+          });
+          if (result.migration === 'done') {
+            requestSave();
+          }
         },
         () => {
           saveBlocked = true;
@@ -195,27 +255,69 @@ export function createJournalController({
       return loadPromise;
     },
 
-    mark(type, id) {
+    setWish(type, id, on) {
       if (ready()) {
-        change(addMark(state.journal, type, id, todayIso(now())), false);
+        change(setWish(state.journal, type, id, on, today()), false, undoableNow(on ? 'wish-added' : 'wish-removed'));
       }
     },
 
-    unmark(type, id) {
+    addVisit(type, id) {
+      if (!ready()) {
+        return undefined;
+      }
+      const index = visitCount(state.journal, type, id);
+      const next = addVisit(state.journal, type, id, today());
+      if (next === state.journal) {
+        return undefined;
+      }
+      const label = index === 0 ? 'visit-first' : 'visit-added';
+      change(next, false, undoableNow(label, { key: entryKey(type, id), index }));
+      return index;
+    },
+
+    updateVisit(type, id, index, patch) {
       if (ready()) {
-        change(removeMark(state.journal, type, id), false);
+        const next = updateVisit(state.journal, type, id, index, patch, today());
+        change(next, isTextOnly(patch), undoableOfVisit(entryKey(type, id), index));
       }
     },
 
-    setDate(type, id, date) {
+    removeVisit(type, id, index) {
       if (ready()) {
-        change(setMarkDate(state.journal, type, id, date, todayIso(now())), false);
+        change(removeVisit(state.journal, type, id, index), false, undoableNow('visit-removed'));
       }
     },
 
-    setNote(type, id, note) {
+    setAgain(type, id, value) {
       if (ready()) {
-        change(setMarkNote(state.journal, type, id, note), true);
+        change(setAgain(state.journal, type, id, value), false);
+      }
+    },
+
+    setVisitVenue(type, id, index, venueId, markVenue) {
+      if (!ready()) {
+        return;
+      }
+      const chosen = updateVisit(state.journal, type, id, index, { where: { venue: venueId } }, today());
+      const visit = getEntry(chosen, type, id)?.visits?.[index];
+      // Seçim geçersizse (lezzet değil, ziyaret yok, kimlik bozuk) mekân da işaretlenmez.
+      if (!visit?.where || !('venue' in visit.where) || visit.where.venue !== venueId) {
+        return;
+      }
+      const next = markVenue ? linkVenueVisit(chosen, venueId, visit.date) : chosen;
+      const added = next !== chosen ? undoableNow('visit-added') : null;
+      change(next, false, undoableOfVisit(entryKey(type, id), index) ?? added);
+    },
+
+    undo() {
+      if (state.undoable) {
+        change(state.undoable.journal, false);
+      }
+    },
+
+    dismissUndo() {
+      if (state.undoable) {
+        setState({ undoable: null });
       }
     },
 
@@ -240,7 +342,7 @@ export function createJournalController({
         throw new JournalReplaceError('copy-failed', { cause: error });
       }
       clearDebounce();
-      setState({ journal: next });
+      setState({ journal: next, undoable: null });
       requestSave();
       while (writeLoop !== undefined) {
         await writeLoop;

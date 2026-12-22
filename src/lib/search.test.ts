@@ -4,7 +4,7 @@ import { getAtlas } from '../data/atlas/lookup';
 import { atlasByPlate } from '../data/atlas/index';
 import type { AtlasFile } from '../data/atlas/types';
 import { provinces } from '../data/provinces';
-import { EMPTY_JOURNAL, addMark, type Journal } from './journal/model';
+import { EMPTY_JOURNAL, addVisit, type Journal } from './journal/model';
 import {
   DEFAULT_FILTERS,
   foldTr,
@@ -26,7 +26,7 @@ const ELAZIG_ONLY: AtlasSource = { 23: atlas };
 
 const KALE = '23-harput-kalesi';
 const KOFTE = '23-harput-koftesi';
-const journal: Journal = addMark(addMark(EMPTY_JOURNAL, 'yer', KALE, '2026-10-01'), 'lezzet', KOFTE, '2026-10-05');
+const journal: Journal = addVisit(addVisit(EMPTY_JOURNAL, 'yer', KALE, '2026-10-01'), 'lezzet', KOFTE, '2026-10-05');
 
 const filters = (patch: Partial<SearchFilters>): SearchFilters => ({ ...DEFAULT_FILTERS, ...patch });
 const names = (hits: { record: { name: string } }[]) => hits.map((hit) => hit.record.name);
@@ -149,6 +149,12 @@ describe('searchRecords', () => {
     expect(searchRecords('', filters({ status: 'marked' }), EMPTY_JOURNAL, ELAZIG_ONLY)).toEqual([]);
   });
 
+  it('istekli kayıt işaretsiz sayılır', () => {
+    const wished: Journal = { ...EMPTY_JOURNAL, entries: { [`yer:${KALE}`]: { wish: '2026-12-01' } } };
+    expect(searchRecords('', filters({ status: 'marked' }), wished, ELAZIG_ONLY)).toEqual([]);
+    expect(searchRecords('', filters({ status: 'unmarked' }), wished, ELAZIG_ONLY)).toHaveLength(TOTAL);
+  });
+
   it('il süzgeci tek başına çalışır; kaynakta içeriği olmayan il boş döner', () => {
     expect(searchRecords('', filters({ province: 23 }), EMPTY_JOURNAL)).toHaveLength(TOTAL);
     // İçeriksiz il, açık kaynakla (yalnızca Elazığ) denenir; gerçek atlasa il eklendikçe değişmez.
@@ -166,6 +172,19 @@ describe('searchRecords', () => {
     expect(harputUnmarkedPlaces).not.toContain('Harput Kalesi');
     expect(searchRecords('kofte', filters({ kind: 'yer' }), EMPTY_JOURNAL)).toEqual([]);
     expect(names(searchRecords('kofte', filters({ status: 'marked' }), journal))).toEqual(['Harput Köftesi']);
+  });
+
+  it('durum: istiyorum yalnızca isteklileri; gitmedim isteklileri de içeren ziyaretsizleri verir', () => {
+    const GOL = '23-hazar-golu';
+    const wishing: Journal = { ...journal, entries: { ...journal.entries, [`yer:${GOL}`]: { wish: '2026-11-01' } } };
+    const ids = (status: SearchFilters['status']) =>
+      searchRecords('', filters({ status }), wishing, ELAZIG_ONLY).map((hit) => hit.record.id);
+    expect(ids('wished')).toEqual([GOL]);
+    expect(ids('unmarked')).toHaveLength(TOTAL - 2);
+    expect(ids('unmarked')).toContain(GOL);
+    expect(ids('marked').sort()).toEqual([KALE, KOFTE].sort());
+    expect(searchRecords('', filters({ status: 'wished', kind: 'lezzet' }), wishing, ELAZIG_ONLY)).toEqual([]);
+    expect(searchProvinces('elazig', filters({ status: 'wished' }))).toEqual([]);
   });
 
   it('sonuçlar ada göre Türkçe alfabe sırasıyla dizilir', () => {

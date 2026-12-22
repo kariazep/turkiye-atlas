@@ -8,6 +8,7 @@
 // - Yenileme başarısız olsa da son iyi konum bellekte kalır.
 // - Emniyet: açılış yoklaması 3 saniyede dönmezse düğme gösterilir (prompt); konum isteği 40 saniyede
 //   sonuçlanmazsa zaman aşımı sayılır. Ekran hiçbir zaman çıkışsız kalmaz.
+import type { NearbyFilters } from '../../data/atlas/nearby';
 import { errorKindOf, type Fix, type LocationErrorKind, type LocationSource, type PermissionCheck } from './source';
 
 export type LocationStatus = 'idle' | 'prompt' | 'denied' | 'off' | 'locating' | 'ready' | 'error';
@@ -27,11 +28,22 @@ export interface LocationState {
   errorKind: LocationErrorKind | null;
   // Yakınımda yarıçapı (km); yalnızca bellekte, açılışta varsayılan.
   radiusKm: RadiusKm;
+  // Yakınımda'nın tür ve durum süzgeci; yarıçap gibi yalnızca bellekte, açılışta ikisi de "Hepsi".
+  filters: NearbyFilters;
 }
 
 export const RADIUS_OPTIONS = [5, 20, 50, 100] as const;
 export type RadiusKm = (typeof RADIUS_OPTIONS)[number];
 export const DEFAULT_RADIUS_KM: RadiusKm = 20;
+
+// Süzgeç seçenekleri, ekrandaki sırayla.
+export const NEARBY_KINDS: readonly NearbyFilters['kind'][] = ['all', 'yer', 'mekan'];
+export const NEARBY_STATUSES: readonly NearbyFilters['status'][] = ['all', 'unvisited', 'wished'];
+export const DEFAULT_FILTERS: NearbyFilters = Object.freeze({ kind: 'all', status: 'all' });
+
+export function isDefaultFilters(filters: NearbyFilters): boolean {
+  return filters.kind === 'all' && filters.status === 'all';
+}
 
 // Öne gelişte konumun yenilenmesi için gereken en az yaş.
 export const STALE_AFTER_MS = 60_000;
@@ -51,6 +63,7 @@ export const IDLE_STATE: LocationState = Object.freeze({
   position: null,
   errorKind: null,
   radiusKm: DEFAULT_RADIUS_KM,
+  filters: DEFAULT_FILTERS,
 });
 
 export interface LocationController {
@@ -61,6 +74,9 @@ export interface LocationController {
   refresh(): Promise<void>;
   handleVisible(): Promise<void>;
   setRadius(radiusKm: RadiusKm): void;
+  setKind(kind: NearbyFilters['kind']): void;
+  setStatus(status: NearbyFilters['status']): void;
+  resetFilters(): void;
   dispose(): void;
 }
 
@@ -102,6 +118,13 @@ export function createLocationController({
     state = { ...state, ...patch };
     for (const listener of [...listeners]) {
       listener();
+    }
+  }
+
+  function setFilters(patch: Partial<NearbyFilters>) {
+    const filters = { ...state.filters, ...patch };
+    if (filters.kind !== state.filters.kind || filters.status !== state.filters.status) {
+      setState({ filters });
     }
   }
 
@@ -239,6 +262,12 @@ export function createLocationController({
         setState({ radiusKm });
       }
     },
+
+    setKind: (kind) => setFilters({ kind }),
+
+    setStatus: (status) => setFilters({ status }),
+
+    resetFilters: () => setFilters(DEFAULT_FILTERS),
 
     dispose() {
       listeners.clear();

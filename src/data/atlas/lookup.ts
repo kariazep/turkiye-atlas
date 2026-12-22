@@ -40,6 +40,21 @@ export function findRecord(atlas: AtlasFile, type: RecordType, id: string): Atla
   }
 }
 
+// Kaydı ili bilinmeden, bütün atlasta arar; bulunduğu ilin içeriğiyle döner.
+export function locateRecord(
+  type: RecordType,
+  id: string,
+  source: Readonly<Record<number, AtlasFile>> = atlasByPlate,
+): { atlas: AtlasFile; record: AtlasRecordRef['record'] } | undefined {
+  for (const atlas of Object.values(source)) {
+    const found = findRecord(atlas, type, id);
+    if (found) {
+      return { atlas, record: found.record };
+    }
+  }
+  return undefined;
+}
+
 // Ada göre Türkçe sıralı yeni dizi döndürür; verilen diziye dokunmaz.
 export function sortByName<T extends { name: string }>(items: readonly T[]): T[] {
   return [...items].sort((a, b) => compareTr(a.name, b.name));

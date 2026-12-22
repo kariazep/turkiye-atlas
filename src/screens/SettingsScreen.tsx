@@ -1,10 +1,13 @@
 import { useRef, useState, type ChangeEvent } from 'react';
+import { BackupStatusLine } from '../components/BackupStatusLine';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
-import { readBackupFile, summarizeJournal, type BackupSummary } from '../lib/backup/backup';
-import { exportBackup, platformExporterDeps } from '../lib/backup/exporter';
-import { todayIso, type Journal } from '../lib/journal/model';
+import { readBackupFile, restorePanelInputs, summarizeJournal, type RestorePanelInputs } from '../lib/backup/backup';
+import { platformExporterDeps } from '../lib/backup/exporter';
+import { todayIso, type ParsedJournalFile } from '../lib/journal/model';
 import { useJournal } from '../lib/journal/react';
 import { Link } from '../lib/navigation';
+import { restoreAndRecord, takeBackup } from '../lib/prefs/backupActions';
+import { usePrefs } from '../lib/prefs/react';
 import { SOURCES_ROUTE, WHATS_NEW_ROUTE } from '../lib/route';
 import { formatDateTr } from '../lib/turkish';
 import { appVersion } from '../lib/version';
@@ -30,15 +33,15 @@ type StatusLine = { text: string; tone: 'info' | 'error' } | null;
 type RestoreState =
   | { kind: 'idle' }
   | { kind: 'reading' }
-  | { kind: 'confirm'; journal: Journal }
-  | { kind: 'working'; journal: Journal };
+  | { kind: 'confirm' | 'working'; parsed: ParsedJournalFile };
 
 // "Ayarlar": yedek al, geri yükle, kaynaklar, yenilikler ve sürüm. Alt gezinmede sekme değildir (hiçbir sekme etkin değil);
-// üst satırdaki dişliyle açılır. Son yedeğin bilgisi saklanmaz; durum metinleri yalnızca ekran açıkken kalır.
+// üst satırdaki dişliyle açılır. Son yedeğin günü cihaz ayarlarında durur; durum metinleri yalnızca ekran açıkken kalır.
 export function SettingsScreen() {
   const journal = useJournal();
+  const { prefs, recordBackup } = usePrefs();
   const ready = journal.status === 'ready';
-  const markCount = Object.keys(journal.journal.marks).length;
+  const markCount = Object.keys(journal.journal.entries).length;
   const [backupWorking, setBackupWorking] = useState(false);
   const [backupStatus, setBackupStatus] = useState<StatusLine>(null);
   const [restore, setRestore] = useState<RestoreState>({ kind: 'idle' });
@@ -50,11 +53,13 @@ export function SettingsScreen() {
     setBackupWorking(true);
     setBackupStatus(null);
     try {
-      const outcome = await exportBackup(
+      const outcome = await takeBackup(
         journal.journal,
         todayIso(new Date()),
         { title: strings.settings.shareTitle, dialogTitle: strings.settings.shareDialogTitle },
         platformExporterDeps(),
+        // Dosya okunamadıysa verilen dosya asıl defterin yedeği değildir; son yedek sayılmaz.
+        journal.notice === 'load-failed' ? async () => {} : recordBackup,
       );
       const text = backupOutcomeMessage(outcome);
       setBackupStatus(text === null ? null : { text, tone: 'info' });
@@ -78,19 +83,20 @@ export function SettingsScreen() {
     const result = await readBackupFile(file, todayIso(new Date()));
     if (result.ok) {
       // Onaya kadar hiçbir şey değişmez: yedek yalnızca bellekte bekler.
-      setRestore({ kind: 'confirm', journal: result.journal });
+      setRestore({ kind: 'confirm', parsed: result });
     } else {
       setRestore({ kind: 'idle' });
       setRestoreStatus({ text: restoreErrorMessage(result.error), tone: 'error' });
     }
   }
 
-  async function handleConfirm(next: Journal) {
-    setRestore({ kind: 'working', journal: next });
+  async function handleConfirm(parsed: ParsedJournalFile) {
+    const next = parsed.journal;
+    setRestore({ kind: 'working', parsed });
     try {
-      const outcome = await journal.replaceJournal(next);
+      const outcome = await restoreAndRecord(next, todayIso(new Date()), journal.replaceJournal, recordBackup);
       setRestoreStatus({
-        text: restoreOutcomeMessage(outcome, summarizeJournal(next).count),
+        text: restoreOutcomeMessage(outcome, summarizeJournal(next).records),
         tone: outcome === 'saved' ? 'info' : 'error',
       });
     } catch (error) {
@@ -117,6 +123,10 @@ export function SettingsScreen() {
             void handleBackup();
           }}
         />
+        {/* Dosya okunamadıysa defter boş görünür; yedekle karşılaştırmak yanlış bilgi verir. */}
+        {ready && journal.notice !== 'load-failed' ? (
+          <BackupStatusLine prefs={prefs} journal={journal.journal} today={todayIso(new Date())} withLink={false} />
+        ) : null}
         <Status line={backupStatus} />
         {/* accept bilerek yok: Android seçicisi MIME'a göre süzer, Drive gibi sağlayıcılar .json'u başka türle bildirebilir. Doğrulama parseBackup'ta. */}
         <input
@@ -142,11 +152,10 @@ export function SettingsScreen() {
         <p className={BODY_MUTED}>{strings.settings.restoreHint}</p>
         {restore.kind === 'confirm' || restore.kind === 'working' ? (
           <RestoreConfirmPanel
-            backup={summarizeJournal(restore.journal)}
-            currentCount={markCount}
+            {...restorePanelInputs(restore.parsed, journal.journal)}
             working={restore.kind === 'working'}
             onConfirm={() => {
-              void handleConfirm(restore.journal);
+              void handleConfirm(restore.parsed);
             }}
             onCancel={() => setRestore({ kind: 'idle' })}
           />
@@ -170,8 +179,8 @@ export function SettingsScreen() {
   );
 }
 
-// "Yedek al": defter boşsa pasif ve altında "Yedeklenecek işaret yok." Defter yüklenirken düğme pasif ama bu metin
-// yazılmaz: yükleme bitmeden defter boş görünür, kayıtlı işaret varken "işaret yok" denmesin (F1-09).
+// "Yedek al": defter boşsa pasif ve altında "Yedeklenecek kayıt yok." Defter yüklenirken düğme pasif ama bu metin
+// yazılmaz: yükleme bitmeden defter boş görünür, kayıt varken "kayıt yok" denmesin (F1-09).
 export function BackupButton({
   markCount,
   loading = false,
@@ -196,16 +205,15 @@ export function BackupButton({
   );
 }
 
-// Onay paneli: yedekte ne var, defterde ne var, ne değişecek. Onaylanmadan hiçbir şey değişmez.
+// Onay paneli: yedekte ne var, ne değişecek; eski biçimli yedekte çevrileceği de yazar. Onaylanmadan hiçbir şey değişmez.
 export function RestoreConfirmPanel({
   backup,
+  sourceVersion,
   currentCount,
   working,
   onConfirm,
   onCancel,
-}: {
-  backup: BackupSummary;
-  currentCount: number;
+}: RestorePanelInputs & {
   working: boolean;
   onConfirm: () => void;
   onCancel: () => void;
@@ -213,15 +221,16 @@ export function RestoreConfirmPanel({
   return (
     <section aria-label={strings.settings.confirmTitle} className="mt-2 flex flex-col gap-3 border border-divider p-4">
       <h2 className="font-serif text-item font-semibold text-ink">{strings.settings.confirmTitle}</h2>
-      <dl className="flex flex-col gap-1 font-sans text-body">
-        <SummaryRow label={strings.settings.confirmBackupCount} value={String(backup.count)} />
-        <SummaryRow
-          label={strings.settings.confirmLatest}
-          value={backup.latestDate === null ? strings.settings.noDate : formatDateTr(backup.latestDate)}
-        />
-        <SummaryRow label={strings.settings.confirmCurrentCount} value={String(currentCount)} />
-      </dl>
-      <p className={BODY}>{strings.settings.confirmBody(currentCount, backup.count)}</p>
+      <p className={BODY}>
+        {strings.settings.confirmSummary(
+          backup.records,
+          backup.visits,
+          backup.wishes,
+          backup.latestDate === null ? null : formatDateTr(backup.latestDate),
+        )}
+      </p>
+      <p className={BODY}>{strings.settings.confirmBody(currentCount, backup.records)}</p>
+      {sourceVersion === 1 ? <p className={BODY}>{strings.settings.confirmOldFormat}</p> : null}
       <p className={BODY_MUTED}>{strings.settings.confirmSafety}</p>
       <div className="flex items-center gap-6">
         <button type="button" disabled={working} onClick={onConfirm} className={`flex-1 ${PRIMARY_BUTTON}`}>
@@ -232,15 +241,6 @@ export function RestoreConfirmPanel({
         </button>
       </div>
     </section>
-  );
-}
-
-function SummaryRow({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="flex justify-between gap-inline">
-      <dt className="text-ink-muted">{label}</dt>
-      <dd className="font-semibold tabular-nums text-ink">{value}</dd>
-    </div>
   );
 }
 

@@ -1,13 +1,11 @@
 // Defterin React bağlantısı: sağlayıcı ve useJournal kancası (useSyncExternalStore üzerine).
 import { createContext, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
-import type { RecordType } from '../route';
 import { createPlatformJournalStorage } from './capacitorStorage';
 import {
   createJournalController,
   readyState,
   type JournalController,
   type JournalState,
-  type ReplaceOutcome,
 } from './controller';
 import { EMPTY_JOURNAL, type Journal } from './model';
 import { createJournalStorage, createMemoryAdapter } from './storage';
@@ -15,15 +13,8 @@ import { createJournalStorage, createMemoryAdapter } from './storage';
 // Bellekte, kalıcı olmayan depo.
 const memoryStorage = () => createJournalStorage(createMemoryAdapter());
 
-export interface JournalApi extends JournalState {
-  mark: (type: RecordType, id: string) => void;
-  unmark: (type: RecordType, id: string) => void;
-  setDate: (type: RecordType, id: string, date: string) => void;
-  setNote: (type: RecordType, id: string, note: string) => void;
-  flush: () => Promise<void>;
-  retrySave: () => void;
-  replaceJournal: (next: Journal) => Promise<ReplaceOutcome>;
-}
+// Durum ve denetleyicinin işlemleri; yaşam döngüsü (load, subscribe, dispose) sağlayıcıda kalır.
+export type JournalApi = JournalState & Omit<JournalController, 'getState' | 'subscribe' | 'load' | 'dispose'>;
 
 // Sağlayıcı yokken (ör. tek ekranın sunucu tarafı çizimi) kullanılan, hiçbir şey kaydetmeyen boş defter.
 const inertController = createJournalController({
@@ -89,10 +80,14 @@ export function useJournal(): JournalApi {
   const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState);
   return {
     ...state,
-    mark: controller.mark,
-    unmark: controller.unmark,
-    setDate: controller.setDate,
-    setNote: controller.setNote,
+    setWish: controller.setWish,
+    addVisit: controller.addVisit,
+    updateVisit: controller.updateVisit,
+    removeVisit: controller.removeVisit,
+    setAgain: controller.setAgain,
+    setVisitVenue: controller.setVisitVenue,
+    undo: controller.undo,
+    dismissUndo: controller.dismissUndo,
     flush: controller.flush,
     retrySave: controller.retrySave,
     replaceJournal: controller.replaceJournal,

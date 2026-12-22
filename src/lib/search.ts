@@ -3,7 +3,7 @@
 import { atlasByPlate } from '../data/atlas/index.ts';
 import type { AtlasFile, AtlasFood, AtlasPlace, AtlasVenue } from '../data/atlas/types.ts';
 import { provinces as allProvinces, type Province } from '../data/provinces';
-import { getMark, type Journal } from './journal/model';
+import { isVisited, isWished, type Journal } from './journal/model';
 import { RECORD_TYPES, type RecordType } from './route';
 import { compareTr } from './turkish';
 
@@ -13,8 +13,8 @@ export type AtlasSource = Readonly<Record<number, AtlasFile>>;
 export type ProvinceFilter = 'all' | number;
 // Tür süzgeci: hepsi ya da yer, lezzet, mekân.
 export type KindFilter = 'all' | RecordType;
-// Durum süzgeci: hepsi, işaretli (gittim / yedim) ya da işaretsiz.
-export const STATUS_FILTERS = ['all', 'marked', 'unmarked'] as const;
+// Durum süzgeci: hepsi, işaretli (gittim / yedim), işaretsiz (istekliler dahil ziyareti olmayan her kayıt) ya da istekli.
+export const STATUS_FILTERS = ['all', 'marked', 'unmarked', 'wished'] as const;
 export type StatusFilter = (typeof STATUS_FILTERS)[number];
 
 export const KIND_FILTERS: readonly KindFilter[] = ['all', ...RECORD_TYPES];
@@ -90,6 +90,19 @@ function compareHits(a: RecordHit, b: RecordHit): number {
   return a.record.id < b.record.id ? -1 : a.record.id > b.record.id ? 1 : 0;
 }
 
+function matchesStatus(journal: Journal, { type, record }: RecordHit, status: StatusFilter): boolean {
+  switch (status) {
+    case 'all':
+      return true;
+    case 'marked':
+      return isVisited(journal, type, record.id);
+    case 'unmarked':
+      return !isVisited(journal, type, record.id);
+    case 'wished':
+      return isWished(journal, type, record.id);
+  }
+}
+
 function allHits(source: AtlasSource): RecordHit[] {
   const hits: RecordHit[] = [];
   for (const atlas of Object.values(source)) {
@@ -123,13 +136,7 @@ export function searchRecords(
       if (filters.kind !== 'all' && hit.type !== filters.kind) {
         return false;
       }
-      if (filters.status !== 'all') {
-        const marked = getMark(journal, hit.type, hit.record.id) !== undefined;
-        if (marked !== (filters.status === 'marked')) {
-          return false;
-        }
-      }
-      return matchesName(hit.record.name, words);
+      return matchesStatus(journal, hit, filters.status) && matchesName(hit.record.name, words);
     })
     .sort(compareHits);
 }

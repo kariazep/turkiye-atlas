@@ -63,4 +63,9 @@ describe('releases.json', () => {
       notes: ['İstanbul eklendi; atlas 81 il ve 2.093 kayıt oldu.'],
     });
   });
+
+  it('en üstte 1.9.0 vardır; atlas verisi değişmediği için kayıt sayıları sıfırdır', () => {
+    expect(releases[0]).toMatchObject({ version: '1.9.0', dataDate: '2026-12-22', added: 0, updated: 0 });
+    expect(releases[0].notes).toHaveLength(3);
+  });
 });

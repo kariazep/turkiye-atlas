@@ -8,13 +8,14 @@ import { sortByDistance, type Coordinates, type Locatable, type WithDistance } f
 import { useLocation } from '../lib/location/react';
 import { useNavigation } from '../lib/navigation';
 import { provinceProgress } from '../lib/journal/derived';
+import { visitCount } from '../lib/journal/model';
 import { useJournal } from '../lib/journal/react';
 import { progressPercent } from '../lib/progress';
-import { DEFAULT_SECTION, SECTIONS, type Section } from '../lib/route';
+import { DEFAULT_SECTION, SECTIONS, type RecordType, type Section } from '../lib/route';
 import { formatPlate, toUpperTr } from '../lib/turkish';
 import { strings } from '../strings';
 import { BuyEntry } from './province/BuyEntry';
-import { foodListMeta, placeMeta, venueListMeta, withDistanceMeta } from './recordText';
+import { foodListMeta, placeMeta, venueListMeta, withDistanceMeta, withVisitsMeta } from './recordText';
 
 interface ProvinceScreenProps {
   province: Province;
@@ -76,6 +77,7 @@ function ProgressSummary({ province, atlas }: { province: Province; atlas: Atlas
           progress.visitedVenues,
           counts.venues,
         )}
+        {progress.wishes > 0 ? strings.province.progressWishes(progress.wishes) : null}
       </p>
       <div
         role="progressbar"
@@ -191,11 +193,13 @@ function ordered<T extends Locatable>(items: readonly T[], origin: Coordinates |
 export function SectionList({ plate, atlas, section }: { plate: number; atlas: AtlasFile; section: Section }) {
   // İl sayfası konum istemez; yalnızca bellekteki son konumu kullanır.
   const { position } = useLocation();
+  const { journal } = useJournal();
   if (sectionSize(atlas, section) === 0) {
     return (
       <p className="px-margin pt-5 font-sans text-body text-ink-muted">{strings.province.emptySection}</p>
     );
   }
+  const withVisits = (type: RecordType, id: string, meta: string) => withVisitsMeta(visitCount(journal, type, id), meta);
   // Lezzetlerin ve ne alınır kayıtlarının konumu yoktur; her zaman ada göre.
   const byDistance = position !== null && section !== 'lezzetler' && section !== 'alinir';
   return (
@@ -210,7 +214,7 @@ export function SectionList({ plate, atlas, section }: { plate: number; atlas: A
               key={place.id}
               to={{ name: 'record', plate, type: 'yer', id: place.id }}
               name={place.name}
-              meta={withDistanceMeta(distanceKm, placeMeta(place))}
+              meta={withVisits('yer', place.id, withDistanceMeta(distanceKm, placeMeta(place)))}
               text={place.why}
               markable
             />
@@ -221,7 +225,7 @@ export function SectionList({ plate, atlas, section }: { plate: number; atlas: A
               key={food.id}
               to={{ name: 'record', plate, type: 'lezzet', id: food.id }}
               name={food.name}
-              meta={foodListMeta(food)}
+              meta={withVisits('lezzet', food.id, foodListMeta(food))}
               text={food.description}
               markable
             />
@@ -232,7 +236,11 @@ export function SectionList({ plate, atlas, section }: { plate: number; atlas: A
               key={venue.id}
               to={{ name: 'record', plate, type: 'mekan', id: venue.id }}
               name={venue.name}
-              meta={withDistanceMeta(distanceKm, venueListMeta(venue, foodsForVenue(atlas, venue)))}
+              meta={withVisits(
+                'mekan',
+                venue.id,
+                withDistanceMeta(distanceKm, venueListMeta(venue, foodsForVenue(atlas, venue))),
+              )}
               text={venue.why}
               markable
             />

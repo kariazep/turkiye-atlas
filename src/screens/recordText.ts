@@ -2,6 +2,8 @@
 import { monthRanges } from '../data/atlas/derive';
 import type { AtlasFood, AtlasPlace, AtlasVenue, BuySource } from '../data/atlas/types';
 import { formatDistance } from '../lib/distance';
+import { sectionForType } from '../lib/route';
+import type { KindFilter } from '../lib/search';
 import { strings } from '../strings';
 
 const join = (parts: string[]) => parts.join(strings.separator);
@@ -66,4 +68,14 @@ export function spokenMonths(months: readonly number[]): string {
 // Mesafe varsa ek bilginin başına eklenir: "2,3 km · Kale · Harput"; yoksa ek bilgi aynen kalır.
 export function withDistanceMeta(distanceKm: number | null, meta: string): string {
   return distanceKm === null ? meta : strings.withDistance(formatDistance(distanceKm), meta);
+}
+
+// Birden çok ziyarette ek bilginin sonuna eklenir: "Kale · Harput · 2 kez"; tek ziyarette ek bilgi aynen kalır.
+export function withVisitsMeta(count: number, meta: string): string {
+  return count > 1 ? strings.withVisitCount(meta, count) : meta;
+}
+
+// Tür çipinin yazısı (Ara ve Defterim): "Hepsi" ya da bölüm adı.
+export function kindLabel(kind: KindFilter): string {
+  return kind === 'all' ? strings.search.allKinds : strings.sections[sectionForType(kind)];
 }

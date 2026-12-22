@@ -1,9 +1,12 @@
 import { useEffect } from 'react';
+import { MarkSheetProvider } from './components/MarkSheet';
 import { provinces } from './data/provinces';
 import { registerBackButton } from './lib/backButton';
 import { JournalProvider } from './lib/journal/react';
+import { JournalViewProvider } from './lib/journalViewState';
 import { LocationProvider } from './lib/location/react';
 import { NavigationProvider, useNavigation } from './lib/navigation';
+import { PrefsProvider } from './lib/prefs/react';
 import { SearchProvider } from './lib/searchState';
 import { JournalScreen } from './screens/JournalScreen';
 import { MapScreen } from './screens/MapScreen';
@@ -16,20 +19,26 @@ import { SettingsScreen } from './screens/SettingsScreen';
 import { SourcesScreen } from './screens/SourcesScreen';
 import { WhatsNewScreen } from './screens/WhatsNewScreen';
 
-// Uygulama kabuğu: defter, konum, arama durumu ve gezinme sağlayıcıları, durum çubuğu örtüsü ve geçerli ekran.
+// Uygulama kabuğu: defter, cihaz ayarları, konum, arama ve Defterim durumu, gezinme ve işaret sayfası sağlayıcıları, durum çubuğu örtüsü ve geçerli ekran.
 export function App() {
   // Android geri tuşu; etkiler sunucu tarafı çizimde çalışmaz, StrictMode'un çift çağrısını temizlik karşılar.
   useEffect(() => registerBackButton(), []);
   return (
     <JournalProvider>
-      <LocationProvider>
-        <SearchProvider>
-          <NavigationProvider>
-            <StatusBarScrim />
-            <CurrentScreen />
-          </NavigationProvider>
-        </SearchProvider>
-      </LocationProvider>
+      <PrefsProvider>
+        <LocationProvider>
+          <SearchProvider>
+            <JournalViewProvider>
+              <NavigationProvider>
+                <MarkSheetProvider>
+                  <StatusBarScrim />
+                  <CurrentScreen />
+                </MarkSheetProvider>
+              </NavigationProvider>
+            </JournalViewProvider>
+          </SearchProvider>
+        </LocationProvider>
+      </PrefsProvider>
     </JournalProvider>
   );
 }

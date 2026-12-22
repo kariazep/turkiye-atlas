@@ -8,7 +8,7 @@ import { getAtlas } from '../data/atlas/lookup';
 import type { AtlasFile } from '../data/atlas/types';
 import { provinces, type Province } from '../data/provinces';
 import { readyState } from '../lib/journal/controller';
-import { EMPTY_JOURNAL, addMark, type Journal } from '../lib/journal/model';
+import { EMPTY_JOURNAL, addVisit, type Journal } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
 import { formatRoute, SEARCH_ROUTE, type RecordType } from '../lib/route';
 import { DEFAULT_FILTERS } from '../lib/search';
@@ -36,7 +36,7 @@ const elazig = provinces[22] as Province;
 const atlas = getAtlas(23) as AtlasFile;
 const KALE = '23-harput-kalesi';
 const KOFTE = '23-harput-koftesi';
-const journal: Journal = addMark(addMark(EMPTY_JOURNAL, 'yer', KALE, '2026-10-01'), 'lezzet', KOFTE, '2026-10-05');
+const journal: Journal = addVisit(addVisit(EMPTY_JOURNAL, 'yer', KALE, '2026-10-01'), 'lezzet', KOFTE, '2026-10-05');
 
 function render(node: ReactNode, store: SearchStore = createSearchStore(), state = readyState(journal)): string {
   return renderToStaticMarkup(
@@ -181,7 +181,7 @@ describe('Arama ekranı: gerçek veride sonuçlar', () => {
     expect(strings.search.rowMeta('Lezzetler', 'Elazığ')).toBe('Lezzetler · Elazığ');
     // İşaretli kaydın düğmesi işaretli görünür.
     expect(markup).toContain(`aria-label="${esc(strings.mark.markedLabel('Harput Köftesi', 'lezzet'))}"`);
-    expect(markup).toContain(`aria-label="${esc(strings.mark.markLabel('İçli Köfte', 'lezzet'))}"`);
+    expect(markup).toContain(`aria-label="${esc(strings.mark.markLabel('İçli Köfte'))}"`);
     // Sayaç satırı.
     expect(markup).toContain(`>${esc(strings.search.countLabel(found?.hrefs.length ?? 0))}</p>`);
     // "kofte" il adı değil.
@@ -246,10 +246,10 @@ describe('Arama ekranı: süzgeçler', () => {
       expect(tag).toContain('min-h-touch-min');
       expect(tag).toContain(`aria-pressed="${text === 'Hepsi'}"`);
     }
-    for (const text of ['Hepsi', 'Gittim', 'Gitmedim']) {
+    for (const text of ['Hepsi', 'Gittim', 'Gitmedim', 'İstiyorum']) {
       expect(chip(markup, strings.search.statusLabel, text), text).toContain(`aria-pressed="${text === 'Hepsi'}"`);
     }
-    expect(strings.search.statuses).toEqual({ all: 'Hepsi', marked: 'Gittim', unmarked: 'Gitmedim' });
+    expect(strings.search.statuses).toEqual({ all: 'Hepsi', marked: 'Gittim', unmarked: 'Gitmedim', wished: 'İstiyorum' });
   });
 
   it('boş sorgu ve tür süzgeci: yalnızca o türün kayıtları; il grubu yok', () => {
@@ -282,6 +282,7 @@ describe('Arama ekranı: süzgeçler', () => {
     const markup = renderSearch('', { status: 'marked' });
     expect([...(records(markup)?.hrefs ?? [])].sort()).toEqual([recordHref('lezzet', KOFTE), recordHref('yer', KALE)].sort());
     expect(provinceResults(renderSearch('elazig', { status: 'marked' }))).toBeNull();
+    expect(provinceResults(renderSearch('elazig', { status: 'wished' }))).toBeNull();
     expect(provinceResults(renderSearch('elazig', { kind: 'mekan' }))).toBeNull();
   });
 

@@ -12,8 +12,10 @@ import type {
   RegistrationType,
   Status,
 } from './data/atlas/types';
+import type { NearbyFilters } from './data/atlas/nearby';
 import type { BackupError } from './lib/backup/backup';
-import type { JournalNotice } from './lib/journal/controller';
+import type { JournalNotice, UndoLabel } from './lib/journal/controller';
+import type { JournalList } from './lib/journalViewState';
 import type { StatusFilter } from './lib/search';
 import type { RecordType, Section } from './lib/route';
 import { yearAblative } from './lib/turkish';
@@ -21,6 +23,12 @@ import { yearAblative } from './lib/turkish';
 // İşaret sözcüğü: yer ve mekân "Gittim", lezzet "Yedim".
 const MARK_WORDS = { yer: 'Gittim', lezzet: 'Yedim', mekan: 'Gittim' } as const satisfies Record<RecordType, string>;
 const MARK_VERBS = { yer: 'gittim', lezzet: 'yedim', mekan: 'gittim' } as const satisfies Record<RecordType, string>;
+
+// Birden çok ziyarette sayı: "2 kez".
+const visitTimes = (count: number) => `${count} kez`;
+
+// Beş üzerinden puan: "4/5".
+const ratingOutOfFive = (rating: number) => `${rating}/5`;
 
 // Ayların "nisandan ekime" okunuşu için yalın, çıkma ve yönelme biçimleri (ocaktan aralığa).
 const MONTH_FORMS = [
@@ -75,6 +83,8 @@ export const strings = {
   },
   // Mesafeli ek bilgi satırı: mesafe başta, "2,3 km · Kale · Harput".
   withDistance: (distance: string, rest: string) => `${distance}${SEPARATOR}${rest}`,
+  // Birden çok ziyareti olan kaydın ek bilgisi: "Kale · Merkez · 2 kez".
+  withVisitCount: (rest: string, count: number) => `${rest}${SEPARATOR}${visitTimes(count)}`,
   // Listenin hangi sırayla dizildiğini gösteren üst etiket.
   sortOrder: {
     byDistance: 'YAKINDAN UZAĞA',
@@ -86,6 +96,12 @@ export const strings = {
     countLabel: (radiusKm: number, count: number) => `${radiusKm} KM İÇİNDE ${count} KAYIT`,
     radiusLabel: 'Yarıçap',
     radiusOption: (radiusKm: number) => `${radiusKm} km`,
+    // Grupların adları, tür etiketleri ve "Süzgeçleri sıfırla" Ara'dakilerle ortaktır (search, sections).
+    statuses: {
+      all: 'Hepsi',
+      unvisited: 'Gitmediklerim',
+      wished: 'İstediklerim',
+    } satisfies Record<NearbyFilters['status'], string>,
     listLabel: 'Yakındaki kayıtlar',
     // "2,3 km · Elazığ · Gezilecek".
     rowMeta: (distance: string, provinceName: string, sectionName: string) =>
@@ -119,6 +135,7 @@ export const strings = {
       body: 'Kapalı alanda uydu sinyali zayıf olabilir. Açık havada yeniden dene.',
       action: 'Yeniden dene',
     },
+    emptyFiltered: 'Bu süzgeçle sonuç yok',
     emptyTitle: 'Bu yarıçapta kayıt yok',
     emptyBody: 'Yarıçapı genişletebilirsin.',
     // "En yakın kayıt: Harput Kalesi, 134 km".
@@ -135,6 +152,8 @@ export const strings = {
     sectionsLabel: 'Bölümler',
     progress: (visited: number, places: number, tasted: number, foods: number, venuesVisited: number, venues: number) =>
       `Gezilen ${visited}/${places}${SEPARATOR}Tadılan ${tasted}/${foods}${SEPARATOR}Mekân ${venuesVisited}/${venues}`,
+    // İstek varsa ilerleme satırının sonuna eklenir: " · İstek 4".
+    progressWishes: (count: number) => `${SEPARATOR}İstek ${count}`,
     progressLabel: (provinceName: string) => `${provinceName} ilerlemesi`,
     whenToGo: (text: string) => `Ne zaman gidilir: ${text}`,
     preparingTitle: 'Bu ilin içeriği hazırlanıyor',
@@ -239,15 +258,68 @@ export const strings = {
   // Gittim ve yedim işareti.
   mark: {
     word: MARK_WORDS,
-    markLabel: (name: string, type: RecordType) => `${name}: ${MARK_VERBS[type]} olarak işaretle`,
-    markedLabel: (name: string, type: RecordType) => `${name}: ${MARK_VERBS[type]} olarak işaretli, ayrıntıyı aç`,
+    // Durum dairesinin erişilebilir adları: işaretsiz, istekli, gidilmiş.
+    markLabel: (name: string) => `${name}: işaretle ya da istek listene ekle`,
+    wishedLabel: (name: string) => `${name}: istek listende, seçenekleri aç`,
+    markedLabel: (name: string, type: RecordType) => `${name}: ${MARK_VERBS[type]} olarak işaretli, seçenekleri aç`,
     dateLabel: 'TARİH',
     noteLabel: 'NOT',
     notePlaceholder: 'Kısa bir not düş',
-    remove: 'İşareti kaldır',
-    removeWarning: 'Tarih ve not silinir.',
-    removeConfirm: 'Kaldır',
-    removeCancel: 'Vazgeç',
+    // İşaret sayfası.
+    wish: { yer: 'Gitmek istiyorum', lezzet: 'Tatmak istiyorum', mekan: 'Gitmek istiyorum' } satisfies Record<
+      RecordType,
+      string
+    >,
+    wishedOn: (date: string) => `İstek listende${SEPARATOR}${date}`,
+    unwish: 'İstekten çıkar',
+    // "Son: 14.08.2026 · 4/5 · 2 kez"; puan yoksa ve tek ziyarette o parçalar yazılmaz.
+    lastVisit: (date: string, rating: number | undefined, count: number) =>
+      [`Son: ${date}`, ...(rating === undefined ? [] : [ratingOutOfFive(rating)]), ...(count > 1 ? [visitTimes(count)] : [])].join(
+        SEPARATOR,
+      ),
+    addAnotherVisit: 'Bir ziyaret daha ekle',
+    openRecord: 'Kaydı aç',
+    savedToday: 'Bugünün tarihiyle kaydedildi',
+    ratingLabel: 'PUAN',
+    ratingOption: (rating: number) => `${rating} puan`,
+    // Yalnızca gösterilen puan dairelerinin erişilebilir adı.
+    ratingValue: ratingOutOfFive,
+    withLabel: 'KİMİNLE',
+    whereLabel: 'NEREDE',
+    markVenueToo: 'Mekânı da Gittim olarak işaretle',
+    done: 'Bitti',
+    deleteVisit: 'Ziyareti sil',
+    deleteWarning: 'Puan ve not silinir.',
+    deleteConfirm: 'Sil',
+    deleteCancel: 'Vazgeç',
+    // Kayıt ayrıntısındaki Defter bölümü.
+    sectionLabel: 'DEFTER',
+    // "Gittim · 2 kez"; tek ziyarette yalnızca "Gittim".
+    visited: (type: RecordType, count: number) =>
+      count > 1 ? `${MARK_WORDS[type]}${SEPARATOR}${visitTimes(count)}` : MARK_WORDS[type],
+    visitsListLabel: 'Ziyaretler',
+    // Ziyaret satırında tarihin ardından yalnızca ekran okuyucuya okunur: "14.08.2026 ziyaretini düzenle".
+    editVisitSpoken: 'ziyaretini düzenle',
+    addVisit: 'Yeni ziyaret ekle',
+    again: {
+      yer: 'Tekrar gider miyim?',
+      lezzet: 'Tekrar yer miyim?',
+      mekan: 'Tekrar gider miyim?',
+    } satisfies Record<RecordType, string>,
+    againYes: 'Evet',
+    againNo: 'Hayır',
+    tastingsLabel: 'BURADA YEDİKLERİN',
+  },
+  // Geri al çubuğu.
+  undo: {
+    action: 'Geri al',
+    visitFirst: (type: RecordType) => `${MARK_WORDS[type]} olarak işaretlendi`,
+    labels: {
+      'visit-added': 'Ziyaret eklendi',
+      'wish-added': 'İstek listene eklendi',
+      'wish-removed': 'İstekten çıkarıldı',
+      'visit-removed': 'Ziyaret silindi',
+    } satisfies Record<Exclude<UndoLabel, 'visit-first'>, string>,
   },
   // Boyanan Türkiye haritası.
   map: {
@@ -262,18 +334,39 @@ export const strings = {
   },
   journal: {
     title: 'Defterim',
-    countLabel: (count: number) => `${count} İŞARET`,
+    // "12 İŞARET · 4 İSTEK".
+    countLabel: (marked: number, wished: number) => `${marked} İŞARET${SEPARATOR}${wished} İSTEK`,
     countersLabel: 'Sayaçlar',
     counters: {
       places: 'Yer',
       foods: 'Lezzet',
       venues: 'Mekân',
       provinces: 'İl',
+      wishes: 'İstek',
     },
+    // Bölüm seçicinin erişilebilir adı ve seçenekleri.
+    listPickerLabel: 'Bölüm',
+    lists: {
+      visited: 'Gittiklerim',
+      wished: 'İstediklerim',
+    } satisfies Record<JournalList, string>,
     listLabel: 'İşaretlediklerin',
-    // "Elazığ · Gezilecek · 12.12.2026".
-    entryMeta: (provinceName: string, sectionName: string, date: string) =>
-      `${provinceName}${SEPARATOR}${sectionName}${SEPARATOR}${date}`,
+    // "Elazığ · Gezilecek · 14.08.2026 · 2 kez · 4/5"; tek ziyarette ve puan yoksa o parçalar yazılmaz.
+    entryMeta: (provinceName: string, sectionName: string, date: string, count: number, rating: number | undefined) =>
+      [
+        provinceName,
+        sectionName,
+        date,
+        ...(count > 1 ? [visitTimes(count)] : []),
+        ...(rating === undefined ? [] : [ratingOutOfFive(rating)]),
+      ].join(SEPARATOR),
+    // "Elazığ · Gezilecek · eklendi 22.12.2026".
+    wishMeta: (provinceName: string, sectionName: string, date: string) =>
+      `${provinceName}${SEPARATOR}${sectionName}${SEPARATOR}eklendi ${date}`,
+    wishesEmptyTitle: 'İstek listen boş',
+    wishesEmptyBody: 'Gitmek ya da tatmak istediğin kaydın dairesine dokunup listene ekle.',
+    // Listede kayıt var ama seçili türde yok.
+    emptyKind: 'Bu türde kayıt yok',
     emptyTitle: 'Defterin boş',
     emptyBody: 'Gittiğin yeri ya da yediğin lezzeti işaretlediğinde burada görünür.',
     goToProvinces: 'İllere git',
@@ -283,6 +376,8 @@ export const strings = {
       'corrupt-set-aside':
         'Kayıt dosyası okunamadı. Eski dosya silinmedi, ayrı bir adla saklandı; defter boş başlatıldı.',
       'load-failed': 'Kayıt dosyası okunamadı. Eski dosyaya dokunulmaması için değişiklikler kaydedilmiyor.',
+      'migration-blocked':
+        'Defter yeni biçime geçirilemedi: eski dosyanın kopyası yazılamadı. Kayıtların duruyor ama değişiklikler kaydedilmiyor. Uygulamayı kapatıp yeniden aç.',
     } satisfies Record<JournalNotice, string>,
     saveFailed: 'Kaydedilemedi.',
     retrySave: 'Yeniden dene',
@@ -294,10 +389,18 @@ export const strings = {
     title: 'Ayarlar',
     backupLabel: 'YEDEK',
     backupIntro:
-      "Yedek, bütün işaret, tarih ve notlarını tek bir dosyaya koyar. Dosyayı Drive'a ya da Dosyalar'a kaydet; uygulamayı yeniden kurunca buradan geri yükleyebilirsin.",
+      "Yedek, bütün ziyaret, istek ve notlarını tek bir dosyaya koyar. Dosyayı Drive'a ya da Dosyalar'a kaydet; uygulamayı yeniden kurunca buradan geri yükleyebilirsin.",
     backup: 'Yedek al',
     backupWorking: 'Yedek hazırlanıyor…',
-    backupEmpty: 'Yedeklenecek işaret yok.',
+    backupEmpty: 'Yedeklenecek kayıt yok.',
+    // Son yedek satırı: Ayarlar'da düğmenin, Defterim'de listenin altında.
+    lastBackup: {
+      never: 'Henüz yedek almadın.',
+      same: (date: string) => `Son yedek: ${date}. Defterin yedekle aynı.`,
+      // "Son yedek 12 gün önce. …"; 0 gün "bugün", 1 gün "dün".
+      changed: (days: number) =>
+        `Son yedek ${days === 0 ? 'bugün' : days === 1 ? 'dün' : `${days} gün önce`}. Sonrasında değişiklik var.`,
+    },
     // Paylaşım sayfasının başlığı ve paylaşılan dosyanın konusu.
     shareTitle: 'Türkiye Atlası yedeği',
     shareDialogTitle: 'Yedeği nereye kaydedeceğini seç',
@@ -308,7 +411,7 @@ export const strings = {
     restoreWorking: 'Geri yükleniyor…',
     restoreHint: 'Daha önce aldığın yedek dosyasını (.json) seç. Seçince önce ne değişeceğini gösteririm; onaylamadan hiçbir şey değişmez.',
     restoreErrors: {
-      'too-large': "Dosya çok büyük; bir Türkiye Atlası yedeği 1 MB'ı geçmez.",
+      'too-large': "Dosya çok büyük; bir Türkiye Atlası yedeği 5 MB'ı geçmez.",
       'read-failed': 'Dosya okunamadı.',
       'not-json': 'Bu dosya bir Türkiye Atlası yedeği değil.',
       'not-backup': 'Bu dosya bir Türkiye Atlası yedeği değil.',
@@ -318,24 +421,26 @@ export const strings = {
       'invalid-date': 'Yedek bozuk: geçersiz tarih.',
       'future-date': 'Yedek bozuk: bugünden sonraki bir tarih var.',
       'invalid-note': 'Yedek bozuk: geçersiz not.',
+      'invalid-field': 'Yedek bozuk: geçersiz ziyaret bilgisi.',
     } satisfies Record<BackupError, string>,
     restoreRejected: 'Hiçbir şey değişmedi.',
     confirmTitle: 'Yedeği geri yükle',
-    confirmBackupCount: 'Yedekteki işaret',
-    confirmLatest: 'En son işaret',
-    confirmCurrentCount: 'Defterindeki işaret',
-    noDate: '—',
-    // "Defterindeki 3 işaretin yerine yedekteki 12 işaret gelir."
+    // "Yedekte: 12 kayıt, 14 ziyaret, 2 istek; en son 03.11.2026"; boş yedekte tarih yok.
+    confirmSummary: (records: number, visits: number, wishes: number, latestDate: string | null) =>
+      `Yedekte: ${records} kayıt, ${visits} ziyaret, ${wishes} istek${latestDate === null ? '' : `; en son ${latestDate}`}`,
+    // "Defterindeki 3 kaydın yerine yedekteki 12 kayıt gelir."
     confirmBody: (current: number, backup: number) =>
-      `Defterindeki ${current} işaretin yerine yedekteki ${backup} işaret gelir.`,
+      `Defterindeki ${current} kaydın yerine yedekteki ${backup} kayıt gelir.`,
+    // Yalnızca sürüm 1 yedeğinde.
+    confirmOldFormat: 'Bu yedek eski biçimde; yeni biçime çevrilerek yüklenir.',
     confirmSafety: 'Şimdiki defterin ayrı bir kopya olarak uygulamada saklanır.',
     confirm: 'Geri yükle',
     cancel: 'Vazgeç',
-    restored: (count: number) => `Yedekten ${count} işaret geri yüklendi.`,
+    restored: (count: number) => `Yedekten ${count} kayıt geri yüklendi.`,
     restoredUnsaved: (count: number) =>
-      `Yedekteki ${count} işaret yüklendi ama dosyaya kaydedilemedi; alttaki Yeniden dene düğmesine bas.`,
+      `Yedekteki ${count} kayıt yüklendi ama dosyaya kaydedilemedi; alttaki Yeniden dene düğmesine bas.`,
     copyFailed: 'Şimdiki defterin kopyası yazılamadı; geri yükleme yapılmadı.',
-    restoreBlocked: 'Kayıt dosyası okunamadığı için şu an geri yükleme yapılamıyor.',
+    restoreBlocked: 'Değişiklikler şu an kaydedilemediği için geri yükleme yapılamıyor. Uygulamayı kapatıp yeniden aç.',
     sourcesLabel: 'KAYNAKLAR',
     sourcesLink: 'Kaynaklar ve lisanslar',
     // SÜRÜM satırının üstündeki bağlantı.
@@ -407,6 +512,7 @@ export const strings = {
       all: 'Hepsi',
       marked: 'Gittim',
       unmarked: 'Gitmedim',
+      wished: 'İstiyorum',
     } satisfies Record<StatusFilter, string>,
     // "12 SONUÇ".
     countLabel: (count: number) => `${count} SONUÇ`,

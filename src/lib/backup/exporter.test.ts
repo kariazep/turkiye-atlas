@@ -1,7 +1,7 @@
 // Yedek alma: telefonda önbelleğe yazıp paylaşım sayfası, tarayıcıda indirme; paylaşım iptali sessiz.
 // Eklentiler önce taklitle, sonra gerçek yükleyicilerle (askıda kalmama) sınanır.
 import { describe, expect, it } from 'vitest';
-import { EMPTY_JOURNAL, addMark, serializeJournal } from '../journal/model';
+import { EMPTY_JOURNAL, addVisit, serializeJournal } from '../journal/model';
 import {
   BackupExportError,
   classifyShareError,
@@ -14,7 +14,7 @@ import {
 
 const TODAY = '2026-12-14';
 const TEXTS = { title: 'Türkiye Atlası yedeği', dialogTitle: 'Yedeği nereye kaydedeceğini seç' };
-const journal = addMark(EMPTY_JOURNAL, 'yer', '23-harput-kalesi', '2026-10-01');
+const journal = addVisit(EMPTY_JOURNAL, 'yer', '23-harput-kalesi', '2026-10-01');
 
 function fakeDeps(overrides: Partial<BackupExporterDeps> & { shareError?: unknown; writeError?: unknown } = {}) {
   const seen = {

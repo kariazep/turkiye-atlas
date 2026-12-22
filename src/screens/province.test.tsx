@@ -10,7 +10,7 @@ import type { AtlasBuy, AtlasFile } from '../data/atlas/types';
 import { provinces, type Province } from '../data/provinces';
 import { readyState } from '../lib/journal/controller';
 import { journalCounters, journalEntries } from '../lib/journal/derived';
-import { EMPTY_JOURNAL, addMark, type Journal } from '../lib/journal/model';
+import { EMPTY_JOURNAL, addVisit, type Journal } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
 import { RECORD_TYPES, SECTIONS, type Section } from '../lib/route';
 import { DEFAULT_FILTERS, searchRecords } from '../lib/search';
@@ -194,7 +194,7 @@ describe('ölçüt 3: "Ne alınır" bölümü', () => {
 describe('ölçüt 4: buys kayıtları öteki ekranlarda yoktur', () => {
   // Elle bozulmuş defter: ne alınır kimlikleri kayıt türleriyle işaretlenmiş gibi.
   const journal: Journal = buys.reduce<Journal>(
-    (current, buy) => RECORD_TYPES.reduce((inner, type) => addMark(inner, type, buy.id, '2026-12-01'), current),
+    (current, buy) => RECORD_TYPES.reduce((inner, type) => addVisit(inner, type, buy.id, '2026-12-01'), current),
     EMPTY_JOURNAL,
   );
   const ids = new Set(buys.map((buy) => buy.id));
@@ -223,7 +223,7 @@ describe('ölçüt 4: buys kayıtları öteki ekranlarda yoktur', () => {
 
   it("Defterim'de ve sayaçlarda yoktur", () => {
     expect(journalEntries(journal)).toEqual([]);
-    expect(journalCounters(journal)).toEqual({ places: 0, foods: 0, venues: 0, provinces: 0 });
+    expect(journalCounters(journal)).toEqual({ places: 0, foods: 0, venues: 0, provinces: 0, wishes: 0 });
     const markup = render(<JournalScreen />);
     for (const buy of buys) {
       expect(markup).not.toContain(esc(buy.name));
