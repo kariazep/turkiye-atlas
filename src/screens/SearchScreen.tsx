@@ -1,7 +1,9 @@
 import { useId, useRef, type ReactNode } from 'react';
+import { Chip, ChipGroup } from '../components/Chip';
 import { RecordRow } from '../components/RecordRow';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
 import { provinces, type Province } from '../data/provinces';
+import { visitCount } from '../lib/journal/model';
 import { useJournal } from '../lib/journal/react';
 import { DEFAULT_SECTION, sectionForType, type Route } from '../lib/route';
 import {
@@ -12,27 +14,17 @@ import {
   queryWords,
   searchProvinces,
   searchRecords,
-  type KindFilter,
   type RecordHit,
   type SearchFilters,
 } from '../lib/search';
 import { useSearch, type SearchApi } from '../lib/searchState';
 import { strings } from '../strings';
+import { kindLabel, withVisitsMeta } from './recordText';
 
-// İstek süzgeci veri katmanında hazır; çipi F11-06'da gelir.
-const SHOWN_STATUSES = STATUS_FILTERS.filter((status) => status !== 'wished');
-
-const CHIP_BASE = 'flex min-h-touch-min items-center rounded-full border px-3.5 font-sans text-body font-medium';
-const CHIP_SELECTED = `${CHIP_BASE} border-accent bg-accent text-on-accent`;
-const CHIP_IDLE = `${CHIP_BASE} border-ink text-ink active:bg-paper-alt`;
 const BODY_MUTED = 'font-sans text-body text-ink-muted';
 
 function provinceName(plate: number): string {
   return provinces.find((province) => province.plate === plate)?.name ?? String(plate);
-}
-
-function kindLabel(kind: KindFilter): string {
-  return kind === 'all' ? strings.search.allKinds : strings.sections[sectionForType(kind)];
 }
 
 function recordRoute(hit: RecordHit): Route {
@@ -154,29 +146,13 @@ function Filters({ search }: { search: SearchApi }) {
         ))}
       </ChipGroup>
       <ChipGroup label={strings.search.statusLabel}>
-        {SHOWN_STATUSES.map((status) => (
+        {STATUS_FILTERS.map((status) => (
           <Chip key={status} selected={filters.status === status} onClick={() => search.setStatus(status)}>
             {strings.search.statuses[status]}
           </Chip>
         ))}
       </ChipGroup>
     </section>
-  );
-}
-
-function ChipGroup({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div role="group" aria-label={label} className="flex flex-wrap gap-2">
-      {children}
-    </div>
-  );
-}
-
-function Chip({ selected, onClick, children }: { selected: boolean; onClick: () => void; children: ReactNode }) {
-  return (
-    <button type="button" aria-pressed={selected} onClick={onClick} className={selected ? CHIP_SELECTED : CHIP_IDLE}>
-      {children}
-    </button>
   );
 }
 
@@ -237,6 +213,7 @@ function ProvinceList({ items }: { items: Province[] }) {
 }
 
 function RecordList({ items }: { items: RecordHit[] }) {
+  const { journal } = useJournal();
   return (
     <ul aria-label={strings.search.recordsListLabel} className="border-t border-divider">
       {items.map((hit) => (
@@ -244,7 +221,10 @@ function RecordList({ items }: { items: RecordHit[] }) {
           key={`${hit.type}:${hit.record.id}`}
           to={recordRoute(hit)}
           name={hit.record.name}
-          meta={strings.search.rowMeta(strings.sections[sectionForType(hit.type)], provinceName(hit.plate))}
+          meta={withVisitsMeta(
+            visitCount(journal, hit.type, hit.record.id),
+            strings.search.rowMeta(strings.sections[sectionForType(hit.type)], provinceName(hit.plate)),
+          )}
           markable
         />
       ))}

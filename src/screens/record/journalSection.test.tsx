@@ -257,14 +257,15 @@ describe('ziyaretler', () => {
     expect(markup.split(esc(html))).toHaveLength(4);
   });
 
-  it('atlas mekânı adıyla yazılır; sayfasına bağlantı satır düğmesinin dışındadır', () => {
+  it('atlas mekânının adı bir kez, satır düğmesinin dışında, sayfasına bağlantı olarak yazılır', () => {
     const visits = [{ date: '2026-08-14', with: 'Ailemle', where: { venue: VENUE.id } }];
     const [row] = rows(section(open({ [`lezzet:${FOOD}`]: { visits } }).controller, 'lezzet', FOOD).markup);
-    expect(rowButton(row)).toContain(`>${esc(`${VENUE.name} · Ailemle`)}</span>`);
-    expect(rowButton(row)).not.toContain('<a ');
+    expect(textOf(rowButton(row))).toBe('14.08.2026|ziyaretini düzenle|Ailemle');
+    expect(row.split(esc(VENUE.name))).toHaveLength(2);
     const link = /<a [^>]*>[^<]*<\/a>/.exec(row.replace(rowButton(row), ''))?.[0];
     expect(link).toContain(`href="#/il/23/mekan/${VENUE.id}"`);
-    expect(link).toContain(`aria-label="${esc(`${VENUE.name}: mekân sayfasını aç`)}"`);
+    expect(link).toContain(`>${esc(VENUE.name)}</a>`);
+    expect(link).not.toContain('aria-label');
     expect(link).toContain('min-h-touch-min');
   });
 

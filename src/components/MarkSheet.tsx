@@ -20,6 +20,7 @@ import { closeDialog, openDialog, registerOverlay } from '../lib/overlay';
 import type { RecordType } from '../lib/route';
 import { formatDateTr } from '../lib/turkish';
 import { strings } from '../strings';
+import { Chip } from './Chip';
 import {
   MarkSheetActionsContext,
   MarkSheetStatusContext,
@@ -44,10 +45,8 @@ const BUTTON_BASE =
 const PRIMARY_BUTTON = `${BUTTON_BASE} bg-accent text-on-accent disabled:opacity-50`;
 const OUTLINE_BUTTON = `${BUTTON_BASE} border border-accent bg-transparent text-accent active:bg-paper`;
 const TEXT_BUTTON = 'min-h-touch min-w-touch-min font-sans text-body';
-const CHIP_BASE =
-  'flex min-h-touch-min max-w-full items-center rounded-full border px-3.5 py-1.5 text-left font-sans text-body font-medium wrap-anywhere';
-const CHIP_SELECTED = `${CHIP_BASE} border-accent bg-accent text-on-accent`;
-const CHIP_IDLE = `${CHIP_BASE} border-ink text-ink active:bg-paper`;
+// Uzun ad ve metin çipin içinde alt satıra geçer.
+const CHIP_LAYOUT = 'max-w-full py-1.5 text-left wrap-anywhere';
 const LABEL = 'font-sans text-label font-semibold tracking-label text-ink-muted';
 const LINE_INPUT = 'min-h-touch w-full border-0 border-b border-divider bg-transparent font-sans text-body text-ink';
 
@@ -366,9 +365,9 @@ function VisitForm({
         {suggestions.length > 0 ? (
           <div role="group" aria-labelledby={`${baseId}-with-label`} className="mt-1 flex flex-wrap gap-2">
             {suggestions.map((value) => (
-              <button key={value} type="button" onClick={() => changeWith(value)} className={CHIP_IDLE}>
+              <Chip key={value} surface="paper-alt" onClick={() => changeWith(value)} className={CHIP_LAYOUT}>
                 {value}
-              </button>
+              </Chip>
             ))}
           </div>
         ) : null}
@@ -449,10 +448,10 @@ function WhereField({
       {venues.length > 0 ? (
         <div role="group" aria-labelledby={`${baseId}-label`} className="mt-1 flex flex-wrap gap-2">
           {venues.map((venue) => (
-            <button
+            <Chip
               key={venue.id}
-              type="button"
-              aria-pressed={venue === selected}
+              surface="paper-alt"
+              selected={venue === selected}
               onClick={() => {
                 if (venue === selected) {
                   api.updateVisit('lezzet', id, index, { where: null });
@@ -462,10 +461,10 @@ function WhereField({
                   setDraft('');
                 }
               }}
-              className={venue === selected ? CHIP_SELECTED : CHIP_IDLE}
+              className={CHIP_LAYOUT}
             >
               {venue.name}
-            </button>
+            </Chip>
           ))}
         </div>
       ) : null}

@@ -1,14 +1,18 @@
+import { Chip, ChipGroup } from '../components/Chip';
 import { RecordRow } from '../components/RecordRow';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
 import { nearbyRecords, nearestRecord, type NearbyItem, type NearbyRecord } from '../data/atlas/nearby';
 import { provinces } from '../data/provinces';
 import { formatDistance } from '../lib/distance';
+import { visitCount } from '../lib/journal/model';
+import { useJournal } from '../lib/journal/react';
 import { COARSE_ACCURACY_M, RADIUS_OPTIONS, type LocationPosition } from '../lib/location/controller';
 import { useLocation, type LocationApi } from '../lib/location/react';
 import { Link } from '../lib/navigation';
 import { PROVINCES_ROUTE, sectionForType, type Route } from '../lib/route';
 import { formatClockTr } from '../lib/turkish';
 import { strings } from '../strings';
+import { withVisitsMeta } from './recordText';
 
 const BODY_MUTED = 'font-sans text-body text-ink-muted';
 const PRIMARY_BUTTON =
@@ -41,6 +45,7 @@ export function NearbyScreen() {
 }
 
 function NearbyList({ location, position, items }: { location: LocationApi; position: LocationPosition; items: NearbyItem[] }) {
+  const { journal } = useJournal();
   return (
     <>
       <RadiusPicker location={location} />
@@ -54,10 +59,13 @@ function NearbyList({ location, position, items }: { location: LocationApi; posi
               key={`${entry.type}:${entry.record.id}`}
               to={recordRoute(entry)}
               name={entry.record.name}
-              meta={strings.nearby.rowMeta(
-                formatDistance(distanceKm),
-                provinceName(entry.plate),
-                strings.sections[sectionForType(entry.type)],
+              meta={withVisitsMeta(
+                visitCount(journal, entry.type, entry.record.id),
+                strings.nearby.rowMeta(
+                  formatDistance(distanceKm),
+                  provinceName(entry.plate),
+                  strings.sections[sectionForType(entry.type)],
+                ),
               )}
               text={entry.record.why}
               markable
@@ -75,23 +83,14 @@ function NearbyList({ location, position, items }: { location: LocationApi; posi
 // Yarıçap seçimi: etiket görünümünde dört düğme; seçim geçmişe giriş eklemez, yalnızca bellekte durur.
 function RadiusPicker({ location }: { location: LocationApi }) {
   return (
-    <div role="group" aria-label={strings.nearby.radiusLabel} className="flex flex-wrap gap-2 px-margin pb-4">
-      {RADIUS_OPTIONS.map((radiusKm) => {
-        const selected = radiusKm === location.radiusKm;
-        return (
-          <button
-            key={radiusKm}
-            type="button"
-            aria-pressed={selected}
-            onClick={() => location.setRadius(radiusKm)}
-            className={`flex min-h-touch-min items-center rounded-full border px-3.5 font-sans text-body font-medium ${
-              selected ? 'border-accent bg-accent text-on-accent' : 'border-ink text-ink active:bg-paper-alt'
-            }`}
-          >
+    <div className="px-margin pb-4">
+      <ChipGroup label={strings.nearby.radiusLabel}>
+        {RADIUS_OPTIONS.map((radiusKm) => (
+          <Chip key={radiusKm} selected={radiusKm === location.radiusKm} onClick={() => location.setRadius(radiusKm)}>
             {strings.nearby.radiusOption(radiusKm)}
-          </button>
-        );
-      })}
+          </Chip>
+        ))}
+      </ChipGroup>
     </div>
   );
 }

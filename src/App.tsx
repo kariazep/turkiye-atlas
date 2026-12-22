@@ -3,6 +3,7 @@ import { MarkSheetProvider } from './components/MarkSheet';
 import { provinces } from './data/provinces';
 import { registerBackButton } from './lib/backButton';
 import { JournalProvider } from './lib/journal/react';
+import { JournalViewProvider } from './lib/journalViewState';
 import { LocationProvider } from './lib/location/react';
 import { NavigationProvider, useNavigation } from './lib/navigation';
 import { SearchProvider } from './lib/searchState';
@@ -17,7 +18,7 @@ import { SettingsScreen } from './screens/SettingsScreen';
 import { SourcesScreen } from './screens/SourcesScreen';
 import { WhatsNewScreen } from './screens/WhatsNewScreen';
 
-// Uygulama kabuğu: defter, konum, arama durumu, gezinme ve işaret sayfası sağlayıcıları, durum çubuğu örtüsü ve geçerli ekran.
+// Uygulama kabuğu: defter, konum, arama ve Defterim durumu, gezinme ve işaret sayfası sağlayıcıları, durum çubuğu örtüsü ve geçerli ekran.
 export function App() {
   // Android geri tuşu; etkiler sunucu tarafı çizimde çalışmaz, StrictMode'un çift çağrısını temizlik karşılar.
   useEffect(() => registerBackButton(), []);
@@ -25,12 +26,14 @@ export function App() {
     <JournalProvider>
       <LocationProvider>
         <SearchProvider>
-          <NavigationProvider>
-            <MarkSheetProvider>
-              <StatusBarScrim />
-              <CurrentScreen />
-            </MarkSheetProvider>
-          </NavigationProvider>
+          <JournalViewProvider>
+            <NavigationProvider>
+              <MarkSheetProvider>
+                <StatusBarScrim />
+                <CurrentScreen />
+              </MarkSheetProvider>
+            </NavigationProvider>
+          </JournalViewProvider>
         </SearchProvider>
       </LocationProvider>
     </JournalProvider>

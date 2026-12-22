@@ -147,7 +147,7 @@ describe('liste satırındaki işaret düğmesi', () => {
 describe('Defterim ekranı', () => {
   it('boş defter: başlık, açıklama ve iller bağlantısı', () => {
     const markup = render(<JournalScreen />, readyState(EMPTY_JOURNAL));
-    expect(markup).toContain('0 İŞARET');
+    expect(markup).toContain('>0 İŞARET · 0 İSTEK</p>');
     expect(markup).toContain(`>${esc(strings.journal.title)}</h1>`);
     expect(markup).toContain(esc(strings.journal.emptyTitle));
     expect(markup).toContain(esc(strings.journal.emptyBody));
@@ -160,12 +160,12 @@ describe('Defterim ekranı', () => {
   it('işaretler: sayaçlar ve en yeni önce liste; tarih GG.AA.YYYY, not görünür, düğme yok', () => {
     const ghost = addVisit(journal, 'yer', '23-kaldirilan-yer', '2026-12-01');
     const markup = render(<JournalScreen />, readyState(ghost));
-    expect(markup).toContain('3 İŞARET');
+    expect(markup).toContain('>3 İŞARET · 0 İSTEK</p>');
     for (const label of Object.values(strings.journal.counters)) {
       expect(markup).toContain(`>${esc(label)}</dt>`);
     }
     const values = [...markup.matchAll(/<dd [^>]*>(\d+)<\/dd>/g)].map((m) => m[1]);
-    expect(values).toEqual(['1', '1', '1', '1']);
+    expect(values).toEqual(['1', '1', '1', '1', '0']);
     const listMatch = /<ul aria-label="İşaretlediklerin"[^>]*>([\s\S]*?)<\/ul>/.exec(markup);
     const list = listMatch?.[1] ?? '';
     const links = [...list.matchAll(/href="([^"]*)"/g)].map((m) => m[1]);
@@ -211,12 +211,15 @@ describe('Defterim ekranı', () => {
     );
   });
 
-  it('istekli kayıt listede istek dairesiyle görünür; Defterim\'de işaretsiz sayılır, listelenmez', () => {
+  it('istekli kayıt listede istek dairesiyle görünür; Defterim\'de işaretsiz sayılır, istek olarak listelenir', () => {
     const wished: Journal = { ...EMPTY_JOURNAL, entries: { [`yer:${KALE}`]: { wish: '2026-12-01' } } };
     const province = render(<ProvinceScreen province={elazig} section="gezilecek" />, readyState(wished));
     expect(buttonWithLabel(province, strings.mark.wishedLabel(recordName('yer', KALE)))).toContain('border-accent');
     expect(province).toContain(esc('Gezilen 0/27'));
-    expect(render(<JournalScreen />, readyState(wished))).toBe(render(<JournalScreen />, readyState(EMPTY_JOURNAL)));
+    const screen = render(<JournalScreen />, readyState(wished));
+    expect(screen).toContain('>0 İŞARET · 1 İSTEK</p>');
+    expect(screen).not.toContain('<ul aria-label="İşaretlediklerin"');
+    expect(screen).toContain('<ul aria-label="İstediklerim"');
   });
 
   // En yeni ziyaret dizinin başında da sonunda da olabilir.

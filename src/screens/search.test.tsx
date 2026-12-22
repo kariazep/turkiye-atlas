@@ -246,11 +246,9 @@ describe('Arama ekranı: süzgeçler', () => {
       expect(tag).toContain('min-h-touch-min');
       expect(tag).toContain(`aria-pressed="${text === 'Hepsi'}"`);
     }
-    for (const text of ['Hepsi', 'Gittim', 'Gitmedim']) {
+    for (const text of ['Hepsi', 'Gittim', 'Gitmedim', 'İstiyorum']) {
       expect(chip(markup, strings.search.statusLabel, text), text).toContain(`aria-pressed="${text === 'Hepsi'}"`);
     }
-    // İstek süzgecinin çipi henüz yok.
-    expect(chip(markup, strings.search.statusLabel, 'İstiyorum')).toBeUndefined();
     expect(strings.search.statuses).toEqual({ all: 'Hepsi', marked: 'Gittim', unmarked: 'Gitmedim', wished: 'İstiyorum' });
   });
 
@@ -284,6 +282,7 @@ describe('Arama ekranı: süzgeçler', () => {
     const markup = renderSearch('', { status: 'marked' });
     expect([...(records(markup)?.hrefs ?? [])].sort()).toEqual([recordHref('lezzet', KOFTE), recordHref('yer', KALE)].sort());
     expect(provinceResults(renderSearch('elazig', { status: 'marked' }))).toBeNull();
+    expect(provinceResults(renderSearch('elazig', { status: 'wished' }))).toBeNull();
     expect(provinceResults(renderSearch('elazig', { kind: 'mekan' }))).toBeNull();
   });
 

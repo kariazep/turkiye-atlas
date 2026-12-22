@@ -1,40 +1,74 @@
+import type { ReactNode } from 'react';
+import { Chip, ChipGroup } from '../components/Chip';
 import { RecordRow } from '../components/RecordRow';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
 import { provinces } from '../data/provinces';
-import { journalCounters, journalEntries, type JournalEntry } from '../lib/journal/derived';
+import { journalCounters, journalEntries, wishEntries, type JournalEntry, type WishEntry } from '../lib/journal/derived';
 import { useJournal } from '../lib/journal/react';
+import { JOURNAL_LISTS, openList, useJournalView } from '../lib/journalViewState';
 import { Link } from '../lib/navigation';
-import { PROVINCES_ROUTE, SETTINGS_ROUTE, sectionForType } from '../lib/route';
+import { PROVINCES_ROUTE, SETTINGS_ROUTE, sectionForType, type RecordType } from '../lib/route';
+import { KIND_FILTERS, type KindFilter } from '../lib/search';
 import { formatDateTr } from '../lib/turkish';
 import { strings } from '../strings';
+import { kindLabel } from './recordText';
 
-// "Defterim": işaretlenen kayıtlar ve sayaçlar. Üst düzey ekran; geri düğmesi yok.
+// "Defterim": sayaçlar, gidilen ve istenen kayıtların listeleri. Üst düzey ekran; geri düğmesi yok.
+// Açık bölüm ve tür çipi uygulama açıkken bellekte kalır (journalViewState).
 export function JournalScreen() {
   const { status, journal, notice } = useJournal();
+  const view = useJournalView();
   const ready = status === 'ready';
-  const entries = ready ? journalEntries(journal) : [];
+  const visited = ready ? journalEntries(journal) : [];
+  const wished = ready ? wishEntries(journal) : [];
   const counters = journalCounters(journal);
+  const list = openList(view.section, visited.length, wished.length);
   return (
     <Screen nav="journal">
       <ScreenHeader back={false}>
-        {ready ? <LabelLine>{strings.journal.countLabel(entries.length)}</LabelLine> : null}
+        {ready ? <LabelLine>{strings.journal.countLabel(visited.length, wished.length)}</LabelLine> : null}
         <h1 className="font-serif text-title font-semibold text-ink">{strings.journal.title}</h1>
       </ScreenHeader>
       {/* Yüklenirken yalnızca başlık: boş defter bir an görünüp kaybolmasın. */}
       {ready ? (
         <>
-          <dl aria-label={strings.journal.countersLabel} className="grid grid-cols-4 gap-inline px-margin pb-5">
+          <dl aria-label={strings.journal.countersLabel} className="grid grid-cols-5 gap-inline px-margin pb-5">
             <Counter value={counters.places} label={strings.journal.counters.places} />
             <Counter value={counters.foods} label={strings.journal.counters.foods} />
             <Counter value={counters.venues} label={strings.journal.counters.venues} />
             <Counter value={counters.provinces} label={strings.journal.counters.provinces} />
+            <Counter value={counters.wishes} label={strings.journal.counters.wishes} />
           </dl>
           {notice ? (
             <p className="mx-margin mb-5 border border-divider p-3 font-sans text-body text-ink">
               {strings.journal.notices[notice]}
             </p>
           ) : null}
-          {entries.length === 0 ? <EmptyJournal /> : <EntryList entries={entries} />}
+          <div className="flex flex-col gap-3 px-margin pb-5">
+            <ChipGroup label={strings.journal.listPickerLabel}>
+              {JOURNAL_LISTS.map((item) => (
+                <Chip key={item} selected={item === list} onClick={() => view.setSection(item)}>
+                  {strings.journal.lists[item]}
+                </Chip>
+              ))}
+            </ChipGroup>
+            <ChipGroup label={strings.search.kindLabel}>
+              {KIND_FILTERS.map((kind) => (
+                <Chip key={kind} selected={kind === view.kind} onClick={() => view.setKind(kind)}>
+                  {kindLabel(kind)}
+                </Chip>
+              ))}
+            </ChipGroup>
+          </div>
+          {list === 'visited' ? (
+            <FilteredList items={visited} kind={view.kind} empty={<EmptyJournal />} label={strings.journal.listLabel}>
+              {(entry) => <VisitedRow key={entry.key} entry={entry} />}
+            </FilteredList>
+          ) : (
+            <FilteredList items={wished} kind={view.kind} empty={<EmptyWishes />} label={strings.journal.lists.wished}>
+              {(entry) => <WishedRow key={entry.key} entry={entry} />}
+            </FilteredList>
+          )}
           <BackupLink />
         </>
       ) : null}
@@ -55,23 +89,59 @@ function provinceName(plate: number): string {
   return provinces.find((province) => province.plate === plate)?.name ?? String(plate);
 }
 
-function EntryList({ entries }: { entries: JournalEntry[] }) {
+interface FilteredListProps<T> {
+  items: T[];
+  kind: KindFilter;
+  // Bölümde hiç kayıt yokken; yalnızca seçili türde yoksa kısa metin çıkar.
+  empty: ReactNode;
+  label: string;
+  children: (item: T) => ReactNode;
+}
+
+function FilteredList<T extends { type: RecordType }>({ items, kind, empty, label, children }: FilteredListProps<T>) {
+  if (items.length === 0) {
+    return empty;
+  }
+  const shown = items.filter((item) => kind === 'all' || item.type === kind);
+  if (shown.length === 0) {
+    return <p className="px-margin pt-2 font-sans text-body text-ink-muted">{strings.journal.emptyKind}</p>;
+  }
   return (
-    <ul aria-label={strings.journal.listLabel} className="border-t border-divider">
-      {entries.map((entry) => (
-        <RecordRow
-          key={entry.key}
-          to={{ name: 'record', plate: entry.plate, type: entry.type, id: entry.record.id }}
-          name={entry.record.name}
-          meta={strings.journal.entryMeta(
-            provinceName(entry.plate),
-            strings.sections[sectionForType(entry.type)],
-            formatDateTr(entry.latest.date),
-          )}
-          text={entry.latest.note ?? ''}
-        />
-      ))}
+    <ul aria-label={label} className="border-t border-divider">
+      {shown.map(children)}
     </ul>
+  );
+}
+
+function VisitedRow({ entry }: { entry: JournalEntry }) {
+  return (
+    <RecordRow
+      to={{ name: 'record', plate: entry.plate, type: entry.type, id: entry.record.id }}
+      name={entry.record.name}
+      meta={strings.journal.entryMeta(
+        provinceName(entry.plate),
+        strings.sections[sectionForType(entry.type)],
+        formatDateTr(entry.latest.date),
+        entry.count,
+        entry.rating,
+      )}
+      text={entry.latest.note}
+    />
+  );
+}
+
+function WishedRow({ entry }: { entry: WishEntry }) {
+  return (
+    <RecordRow
+      to={{ name: 'record', plate: entry.plate, type: entry.type, id: entry.record.id }}
+      name={entry.record.name}
+      meta={strings.journal.wishMeta(
+        provinceName(entry.plate),
+        strings.sections[sectionForType(entry.type)],
+        formatDateTr(entry.wish),
+      )}
+      markable
+    />
   );
 }
 
@@ -100,6 +170,15 @@ function EmptyJournal() {
       >
         {strings.journal.goToProvinces}
       </Link>
+    </section>
+  );
+}
+
+function EmptyWishes() {
+  return (
+    <section className="px-margin pt-2">
+      <h2 className="font-serif text-item font-semibold text-ink">{strings.journal.wishesEmptyTitle}</h2>
+      <p className="mt-2 font-sans text-body text-ink-muted">{strings.journal.wishesEmptyBody}</p>
     </section>
   );
 }

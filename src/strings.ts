@@ -14,6 +14,7 @@ import type {
 } from './data/atlas/types';
 import type { BackupError } from './lib/backup/backup';
 import type { JournalNotice, UndoLabel } from './lib/journal/controller';
+import type { JournalList } from './lib/journalViewState';
 import type { StatusFilter } from './lib/search';
 import type { RecordType, Section } from './lib/route';
 import { yearAblative } from './lib/turkish';
@@ -24,6 +25,9 @@ const MARK_VERBS = { yer: 'gittim', lezzet: 'yedim', mekan: 'gittim' } as const 
 
 // Birden çok ziyarette sayı: "2 kez".
 const visitTimes = (count: number) => `${count} kez`;
+
+// Beş üzerinden puan: "4/5".
+const ratingOutOfFive = (rating: number) => `${rating}/5`;
 
 // Ayların "nisandan ekime" okunuşu için yalın, çıkma ve yönelme biçimleri (ocaktan aralığa).
 const MONTH_FORMS = [
@@ -78,6 +82,8 @@ export const strings = {
   },
   // Mesafeli ek bilgi satırı: mesafe başta, "2,3 km · Kale · Harput".
   withDistance: (distance: string, rest: string) => `${distance}${SEPARATOR}${rest}`,
+  // Birden çok ziyareti olan kaydın ek bilgisi: "Kale · Merkez · 2 kez".
+  withVisitCount: (rest: string, count: number) => `${rest}${SEPARATOR}${visitTimes(count)}`,
   // Listenin hangi sırayla dizildiğini gösteren üst etiket.
   sortOrder: {
     byDistance: 'YAKINDAN UZAĞA',
@@ -138,6 +144,8 @@ export const strings = {
     sectionsLabel: 'Bölümler',
     progress: (visited: number, places: number, tasted: number, foods: number, venuesVisited: number, venues: number) =>
       `Gezilen ${visited}/${places}${SEPARATOR}Tadılan ${tasted}/${foods}${SEPARATOR}Mekân ${venuesVisited}/${venues}`,
+    // İstek varsa ilerleme satırının sonuna eklenir: " · İstek 4".
+    progressWishes: (count: number) => `${SEPARATOR}İstek ${count}`,
     progressLabel: (provinceName: string) => `${provinceName} ilerlemesi`,
     whenToGo: (text: string) => `Ne zaman gidilir: ${text}`,
     preparingTitle: 'Bu ilin içeriği hazırlanıyor',
@@ -258,7 +266,7 @@ export const strings = {
     unwish: 'İstekten çıkar',
     // "Son: 14.08.2026 · 4/5 · 2 kez"; puan yoksa ve tek ziyarette o parçalar yazılmaz.
     lastVisit: (date: string, rating: number | undefined, count: number) =>
-      [`Son: ${date}`, ...(rating === undefined ? [] : [`${rating}/5`]), ...(count > 1 ? [visitTimes(count)] : [])].join(
+      [`Son: ${date}`, ...(rating === undefined ? [] : [ratingOutOfFive(rating)]), ...(count > 1 ? [visitTimes(count)] : [])].join(
         SEPARATOR,
       ),
     addAnotherVisit: 'Bir ziyaret daha ekle',
@@ -267,7 +275,7 @@ export const strings = {
     ratingLabel: 'PUAN',
     ratingOption: (rating: number) => `${rating} puan`,
     // Yalnızca gösterilen puan dairelerinin erişilebilir adı.
-    ratingValue: (rating: number) => `${rating}/5`,
+    ratingValue: ratingOutOfFive,
     withLabel: 'KİMİNLE',
     whereLabel: 'NEREDE',
     markVenueToo: 'Mekânı da Gittim olarak işaretle',
@@ -284,8 +292,6 @@ export const strings = {
     visitsListLabel: 'Ziyaretler',
     // Ziyaret satırında tarihin ardından yalnızca ekran okuyucuya okunur: "14.08.2026 ziyaretini düzenle".
     editVisitSpoken: 'ziyaretini düzenle',
-    openVenue: 'Mekân sayfasını aç',
-    openVenueLabel: (name: string) => `${name}: mekân sayfasını aç`,
     addVisit: 'Yeni ziyaret ekle',
     again: {
       yer: 'Tekrar gider miyim?',
@@ -320,18 +326,39 @@ export const strings = {
   },
   journal: {
     title: 'Defterim',
-    countLabel: (count: number) => `${count} İŞARET`,
+    // "12 İŞARET · 4 İSTEK".
+    countLabel: (marked: number, wished: number) => `${marked} İŞARET${SEPARATOR}${wished} İSTEK`,
     countersLabel: 'Sayaçlar',
     counters: {
       places: 'Yer',
       foods: 'Lezzet',
       venues: 'Mekân',
       provinces: 'İl',
+      wishes: 'İstek',
     },
+    // Bölüm seçicinin erişilebilir adı ve seçenekleri.
+    listPickerLabel: 'Bölüm',
+    lists: {
+      visited: 'Gittiklerim',
+      wished: 'İstediklerim',
+    } satisfies Record<JournalList, string>,
     listLabel: 'İşaretlediklerin',
-    // "Elazığ · Gezilecek · 12.12.2026".
-    entryMeta: (provinceName: string, sectionName: string, date: string) =>
-      `${provinceName}${SEPARATOR}${sectionName}${SEPARATOR}${date}`,
+    // "Elazığ · Gezilecek · 14.08.2026 · 2 kez · 4/5"; tek ziyarette ve puan yoksa o parçalar yazılmaz.
+    entryMeta: (provinceName: string, sectionName: string, date: string, count: number, rating: number | undefined) =>
+      [
+        provinceName,
+        sectionName,
+        date,
+        ...(count > 1 ? [visitTimes(count)] : []),
+        ...(rating === undefined ? [] : [ratingOutOfFive(rating)]),
+      ].join(SEPARATOR),
+    // "Elazığ · Gezilecek · eklendi 22.12.2026".
+    wishMeta: (provinceName: string, sectionName: string, date: string) =>
+      `${provinceName}${SEPARATOR}${sectionName}${SEPARATOR}eklendi ${date}`,
+    wishesEmptyTitle: 'İstek listen boş',
+    wishesEmptyBody: 'Gitmek ya da tatmak istediğin kaydın dairesine dokunup listene ekle.',
+    // Listede kayıt var ama seçili türde yok.
+    emptyKind: 'Bu türde kayıt yok',
     emptyTitle: 'Defterin boş',
     emptyBody: 'Gittiğin yeri ya da yediğin lezzeti işaretlediğinde burada görünür.',
     goToProvinces: 'İllere git',

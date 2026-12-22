@@ -1,4 +1,5 @@
 import { useId, useRef } from 'react';
+import { Chip } from '../../components/Chip';
 import { VisitedCircle } from '../../components/Mark';
 import { useMarkSheet } from '../../components/markSheetContext';
 import { RatingDots } from '../../components/Rating';
@@ -16,10 +17,6 @@ const BUTTON_BASE =
   'flex min-h-touch w-full items-center justify-center rounded-full px-margin py-2 font-sans text-body font-semibold disabled:opacity-50';
 const PRIMARY_BUTTON = `${BUTTON_BASE} bg-accent text-on-accent`;
 const OUTLINE_BUTTON = `${BUTTON_BASE} border border-accent bg-transparent text-accent active:bg-paper-alt`;
-const CHIP_BASE =
-  'flex min-h-touch-min min-w-touch-min items-center justify-center rounded-full border px-3.5 font-sans text-body font-medium';
-const CHIP_SELECTED = `${CHIP_BASE} border-accent bg-accent text-on-accent`;
-const CHIP_IDLE = `${CHIP_BASE} border-ink text-ink active:bg-paper-alt`;
 
 interface JournalSectionProps {
   type: RecordType;
@@ -110,13 +107,12 @@ function Visits({ type, id }: JournalSectionProps) {
   );
 }
 
-// Ziyaret satırı tek düğmedir; mekân bağlantısı düğmenin içinde olamayacağı için altında ayrı durur.
+// Ziyaret satırı tek düğmedir; atlas mekânının adı, sayfasına bağlantı olduğu için düğmenin altında ayrı durur.
 // Atlasta bulunmayan mekân kimliği yazılmaz, ziyaret yine görünür.
 function VisitRow({ visit, onOpen }: { visit: Visit; onOpen: () => void }) {
   const { where } = visit;
   const venue = where && 'venue' in where ? locateRecord('mekan', where.venue) : undefined;
-  const place = where && 'text' in where ? where.text : venue?.record.name;
-  const details = [place, visit.with].filter((part) => part !== undefined).join(strings.separator);
+  const details = [where && 'text' in where ? where.text : undefined, visit.with].filter((part) => part !== undefined).join(strings.separator);
   return (
     <li className="border-b border-divider">
       <button
@@ -137,10 +133,9 @@ function VisitRow({ visit, onOpen }: { visit: Visit; onOpen: () => void }) {
       {venue ? (
         <Link
           to={{ name: 'record', plate: venue.atlas.province, type: 'mekan', id: venue.record.id }}
-          aria-label={strings.mark.openVenueLabel(venue.record.name)}
-          className="inline-flex min-h-touch-min items-center font-sans text-meta font-medium text-ink underline active:bg-paper-alt"
+          className="inline-flex min-h-touch-min items-center font-sans text-meta font-medium text-ink underline wrap-anywhere active:bg-paper-alt"
         >
-          {strings.mark.openVenue}
+          {venue.record.name}
         </Link>
       ) : null}
     </li>
@@ -163,15 +158,14 @@ function AgainQuestion({ type, id }: JournalSectionProps) {
       </p>
       <div role="group" aria-labelledby={labelId} className="flex gap-2">
         {answers.map(([value, text]) => (
-          <button
+          <Chip
             key={text}
-            type="button"
-            aria-pressed={again === value}
+            selected={again === value}
             onClick={() => setAgain(type, id, again === value ? null : value)}
-            className={again === value ? CHIP_SELECTED : CHIP_IDLE}
+            className="min-w-touch-min justify-center"
           >
             {text}
-          </button>
+          </Chip>
         ))}
       </div>
     </div>
