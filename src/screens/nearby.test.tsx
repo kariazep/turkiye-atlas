@@ -507,8 +507,17 @@ describe('ölçüt 4: il sayfasında sıralama', () => {
     { section: 'mekanlar', label: strings.sections.mekanlar, type: 'mekan' as RecordType },
   ] as const;
 
+  // Sıralama listesi çizilince üst etiketin yerini seçili seçenek alır.
+  function expectSelectedSort(markup: string, name: string) {
+    const body = /<label [^>]*>Sırala<\/label><select [^>]*>([\s\S]*?)<\/select>/.exec(markup)?.[1] ?? '';
+    expect([...body.matchAll(/<option [^>]*selected=""[^>]*>([^<]*)<\/option>/g)].map((m) => m[1])).toEqual([name]);
+    for (const order of Object.values(strings.sortOrder)) {
+      expect(markup).not.toContain(`>${order}</p>`);
+    }
+  }
+
   for (const { section, label, type } of placeSections) {
-    it(`${section}: konumla yakından uzağa, her satırda mesafe; etiket YAKINDAN UZAĞA`, () => {
+    it(`${section}: konumla yakından uzağa, her satırda mesafe; seçili sıralama "Yakından uzağa"`, () => {
       const markup = render(<ProvinceScreen province={elazig} section={section} />, located());
       const items = section === 'gezilecek' ? atlas.places : atlas.venues;
       const sorted = sortByDistance<{ id: string; name: string; lat: number | null; lon: number | null }>(items, CENTER);
@@ -532,11 +541,10 @@ describe('ölçüt 4: il sayfasında sıralama', () => {
           expect(rows.metas[index]).toMatch(DISTANCE_PREFIX);
         }
       });
-      expect(markup).toContain(`>${strings.sortOrder.byDistance}</p>`);
-      expect(markup).not.toContain(`>${strings.sortOrder.byName}</p>`);
+      expectSelectedSort(markup, strings.sortOptions.byDistance);
     });
 
-    it(`${section}: konumsuz ada göre, hiçbir satırda mesafe yok; etiket ADA GÖRE`, () => {
+    it(`${section}: konumsuz ada göre, hiçbir satırda mesafe yok; seçili sıralama "Ada göre"`, () => {
       const markup = render(<ProvinceScreen province={elazig} section={section} />, IDLE_STATE);
       const items: readonly { id: string; name: string }[] = section === 'gezilecek' ? atlas.places : atlas.venues;
       const rows = list(markup, label);
@@ -546,8 +554,7 @@ describe('ölçüt 4: il sayfasında sıralama', () => {
         expect(meta).not.toMatch(DISTANCE_PREFIX);
         expect(meta).not.toMatch(/\d km|\d m\b/);
       }
-      expect(markup).toContain(`>${strings.sortOrder.byName}</p>`);
-      expect(markup).not.toContain(`>${strings.sortOrder.byDistance}</p>`);
+      expectSelectedSort(markup, strings.sortOptions.byName);
     });
   }
 
@@ -558,8 +565,7 @@ describe('ölçüt 4: il sayfasında sıralama', () => {
       sortByName(atlas.foods).map((food) => formatRoute({ name: 'record', plate: 23, type: 'lezzet', id: food.id })),
     );
     expect(rows.metas).toEqual(sortByName(atlas.foods).map((food) => esc(foodListMeta(food))));
-    expect(markup).toContain(`>${strings.sortOrder.byName}</p>`);
-    expect(markup).not.toContain(`>${strings.sortOrder.byDistance}</p>`);
+    expectSelectedSort(markup, strings.sortOptions.byName);
   });
 
   it('sıralama etiketi metinleri', () => {

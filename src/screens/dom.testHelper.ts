@@ -121,6 +121,19 @@ export class FakeNode {
   }
 }
 
+// Tek seçimli listenin seçeneği: biri seçilince ötekiler bırakılır (react-dom yalnızca yeni seçileni işaretler).
+class FakeOption extends FakeNode {
+  private chosen = false;
+  get value() { return this.attributes.get('value') ?? this.textContent; }
+  get selected() { return this.chosen; }
+  set selected(on: boolean) {
+    if (on) {
+      this.parentNode?.options.forEach((option) => Object.assign(option, { chosen: false }));
+    }
+    this.chosen = on;
+  }
+}
+
 class FakeDocument extends FakeNode {
   documentElement = new FakeNode(1, 'html');
   body = new FakeNode(1, 'body');
@@ -128,7 +141,7 @@ class FakeDocument extends FakeNode {
   visibilityState = 'visible';
   oninput = null;
   get defaultView() { return window; }
-  createElement(name: string) { return new FakeNode(1, name); }
+  createElement(name: string) { return name === 'option' ? new FakeOption(1, name) : new FakeNode(1, name); }
   createElementNS(_namespace: string, name: string) { return new FakeNode(1, name); }
   createTextNode(text: string) { return Object.assign(new FakeNode(3, '#text'), { nodeValue: text }); }
 }

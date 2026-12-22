@@ -19,7 +19,7 @@ import type { JournalNotice, UndoLabel } from './lib/journal/controller';
 import type { JournalList } from './lib/journalViewState';
 import type { StatusFilter } from './lib/search';
 import type { RecordType, Section } from './lib/route';
-import { yearAblative } from './lib/turkish';
+import { toUpperTr, yearAblative } from './lib/turkish';
 
 // İşaret sözcüğü: yer ve mekân "Gittim", lezzet "Yedim".
 const MARK_WORDS = { yer: 'Gittim', lezzet: 'Yedim', mekan: 'Gittim' } as const satisfies Record<RecordType, string>;
@@ -91,6 +91,22 @@ export const strings = {
     byDistance: 'YAKINDAN UZAĞA',
     byName: 'ADA GÖRE',
   },
+  // Sıralama listesinin görünen etiketi ve seçenekleri (il sayfası ve Ara).
+  sortLabel: 'Sırala',
+  sortOptions: {
+    byDistance: 'Yakından uzağa',
+    byName: 'Ada göre',
+    byDistrict: 'İlçeye göre',
+    byKind: 'Türe göre',
+    byPriority: 'Önerilen önce',
+    byRelevance: 'İlgiye göre',
+    byProvince: 'İle göre',
+  },
+  // İlçe listesinin görünen etiketi ve süzgeçsiz seçeneği.
+  districts: {
+    label: 'İlçe',
+    all: 'Tüm ilçeler',
+  },
   nearby: {
     title: 'Yakınımda',
     // "20 KM İÇİNDE 14 KAYIT".
@@ -157,6 +173,14 @@ export const strings = {
     progressWishes: (count: number) => `${SEPARATOR}İstek ${count}`,
     progressLabel: (provinceName: string) => `${provinceName} ilerlemesi`,
     whenToGo: (text: string) => `Ne zaman gidilir: ${text}`,
+    // İlçe seçeneği: "Palu (3)".
+    districtOption: (district: string, count: number) => `${district} (${count})`,
+    // Başlıklı listede grup başlığı "PALU · 1/3", okunuşu ve grubun liste adı "Gezilecek, Palu".
+    groupLabel: (name: string, marked: number, total: number) => `${toUpperTr(name)}${SEPARATOR}${marked}/${total}`,
+    groupSpoken: (name: string, marked: number, total: number) => `${name}: ${total} kayıt, ${marked} işaretli`,
+    groupListLabel: (sectionName: string, name: string) => `${sectionName}, ${name}`,
+    // "Önerilen önce"de önceliği yazılmamış kayıtların grubu.
+    otherPriority: 'Ötekiler',
     preparingTitle: 'Bu ilin içeriği hazırlanıyor',
     // İçeriği olan ilde bir bölüm boşsa (ör. henüz mekân eklenmemiş).
     emptySection: 'Bu bölümde henüz kayıt yok.',

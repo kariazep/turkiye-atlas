@@ -1,18 +1,28 @@
-import { useLayoutEffect, useRef } from 'react';
+import { Fragment, useId, useLayoutEffect, useRef, type ReactNode } from 'react';
 import { RecordIcon } from '../components/RecordIcon';
 import { RecordRow } from '../components/RecordRow';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
-import { countRecords, foodsForVenue, getAtlas, sortByName } from '../data/atlas/lookup';
-import type { AtlasFile } from '../data/atlas/types';
+import { countRecords, foodsForVenue, getAtlas, sortByName, type AtlasRecordRef } from '../data/atlas/lookup';
+import type { AtlasBuy, AtlasFile } from '../data/atlas/types';
 import type { Province } from '../data/provinces';
-import { sortByDistance, type Coordinates, type Locatable, type WithDistance } from '../lib/distance';
 import { useLocation } from '../lib/location/react';
 import { useNavigation } from '../lib/navigation';
 import { provinceProgress } from '../lib/journal/derived';
-import { todayIso, visitCount } from '../lib/journal/model';
+import { isVisited, todayIso, visitCount } from '../lib/journal/model';
 import { useJournal } from '../lib/journal/react';
 import { progressPercent } from '../lib/progress';
-import { DEFAULT_SECTION, SECTIONS, type RecordType, type Section } from '../lib/route';
+import {
+  activeSort,
+  arrangeRecords,
+  districtChoices,
+  inDistrict,
+  sectionRecords,
+  sortChoices,
+  type ProvinceSort,
+  type SectionItem,
+} from '../lib/provinceSort';
+import { chosenDistrict, useProvinceView } from '../lib/provinceViewState';
+import { DEFAULT_SECTION, SECTIONS, type Section } from '../lib/route';
 import { formatPlate, toUpperTr } from '../lib/turkish';
 import { strings } from '../strings';
 import { BuyEntry } from './province/BuyEntry';
@@ -193,79 +203,187 @@ function sectionSize(atlas: AtlasFile, section: Section): number {
   }
 }
 
-// Konum varsa yakından uzağa (koordinatsız kayıtlar sonda), yoksa ada göre; mesafe yalnızca konumla.
-function ordered<T extends Locatable>(items: readonly T[], origin: Coordinates | null): WithDistance<T>[] {
-  return origin ? sortByDistance(items, origin) : sortByName(items).map((item) => ({ item, distanceKm: null }));
-}
-
 // Seçili bölümün listesi. Bölüm boşsa (içerik şeması boş diziye izin verir) kısa bir boş durum metni.
 export function SectionList({ plate, atlas, section }: { plate: number; atlas: AtlasFile; section: Section }) {
-  // İl sayfası konum istemez; yalnızca bellekteki son konumu kullanır.
-  const { position } = useLocation();
-  const { journal } = useJournal();
   if (sectionSize(atlas, section) === 0) {
     return (
       <p className="px-margin pt-5 font-sans text-body text-ink-muted">{strings.province.emptySection}</p>
     );
   }
-  const today = todayIso(new Date());
-  const withVisits = (type: RecordType, id: string, meta: string) => withVisitsMeta(visitCount(journal, type, id), meta);
-  // Lezzetlerin ve ne alınır kayıtlarının konumu yoktur; her zaman ada göre.
-  const byDistance = position !== null && section !== 'lezzetler' && section !== 'alinir';
+  if (section === 'alinir') {
+    return <BuyList buys={atlas.buys ?? []} />;
+  }
+  return <RecordSection plate={plate} atlas={atlas} section={section} />;
+}
+
+function SortLabel({ children }: { children: ReactNode }) {
+  return (
+    <div className="px-margin pt-4">
+      <LabelLine>{children}</LabelLine>
+    </div>
+  );
+}
+
+// "Ne alınır": ilçe ve sıralama seçimi yoktur, her zaman ada göre.
+function BuyList({ buys }: { buys: readonly AtlasBuy[] }) {
   return (
     <>
-      <div className="px-margin pt-4">
-        <LabelLine>{byDistance ? strings.sortOrder.byDistance : strings.sortOrder.byName}</LabelLine>
-      </div>
-      <ul aria-label={strings.sections[section]}>
-        {section === 'gezilecek' &&
-          ordered(atlas.places, position).map(({ item: place, distanceKm }) => (
-            <RecordRow
-              key={place.id}
-              to={{ name: 'record', plate, type: 'yer', id: place.id }}
-              name={place.name}
-              icon={<RecordIcon found={{ type: 'yer', record: place }} kindInText />}
-              tags={listTags({ type: 'yer', record: place }, today)}
-              meta={withVisits('yer', place.id, withDistanceMeta(distanceKm, placeMeta(place)))}
-              text={place.why}
-              markable
-            />
-          ))}
-        {section === 'lezzetler' &&
-          sortByName(atlas.foods).map((food) => (
-            <RecordRow
-              key={food.id}
-              to={{ name: 'record', plate, type: 'lezzet', id: food.id }}
-              name={food.name}
-              icon={<RecordIcon found={{ type: 'lezzet', record: food }} kindInText />}
-              tags={listTags({ type: 'lezzet', record: food }, today)}
-              meta={withVisits('lezzet', food.id, foodListMeta(food))}
-              text={food.description}
-              extra={foodVenuesLine(atlas, food.id)}
-              markable
-            />
-          ))}
-        {section === 'mekanlar' &&
-          ordered(atlas.venues, position).map(({ item: venue, distanceKm }) => (
-            <RecordRow
-              key={venue.id}
-              to={{ name: 'record', plate, type: 'mekan', id: venue.id }}
-              name={venue.name}
-              icon={<RecordIcon found={{ type: 'mekan', record: venue }} />}
-              tags={listTags({ type: 'mekan', record: venue }, today)}
-              meta={withVisits(
-                'mekan',
-                venue.id,
-                withDistanceMeta(distanceKm, venueListMeta(venue, foodsForVenue(atlas, venue))),
-              )}
-              text={venue.why}
-              markable
-            />
-          ))}
-        {section === 'alinir' && sortByName(atlas.buys ?? []).map((buy) => <BuyEntry key={buy.id} buy={buy} />)}
+      <SortLabel>{strings.sortOrder.byName}</SortLabel>
+      <ul aria-label={strings.sections.alinir}>
+        {sortByName(buys).map((buy) => (
+          <BuyEntry key={buy.id} buy={buy} />
+        ))}
       </ul>
     </>
   );
+}
+
+// Kayıtlı bölüm: seçim satırı ve seçilen sırayla düz ya da başlıklı liste.
+function RecordSection({ plate, atlas, section }: { plate: number; atlas: AtlasFile; section: Section }) {
+  // İl sayfası konum istemez; yalnızca bellekteki son konumu kullanır.
+  const { position } = useLocation();
+  const { journal } = useJournal();
+  const view = useProvinceView();
+  const records = sectionRecords(atlas, section);
+  // Seçenekler süzülmemiş listeye bakar; ilçe değişince kaybolmazlar.
+  const sorts = sortChoices(records, position !== null);
+  const districts = districtChoices(records);
+  const sort = activeSort(view.sorts[section], sorts);
+  const chosen = chosenDistrict(view, plate, section);
+  // Listede olmayan ilçe süzmez: görünmeyen süzgeç listeyi daraltmaz.
+  const district = districts.some((option) => option.district === chosen) ? chosen : null;
+  const groups = arrangeRecords(inDistrict(records, district), sort, position);
+  const today = todayIso(new Date());
+  const sectionName = strings.sections[section];
+  return (
+    <>
+      {districts.length > 0 || sorts.length > 1 ? (
+        <div className="flex flex-wrap gap-x-inline gap-y-3 px-margin pt-4">
+          {districts.length > 0 ? (
+            <Picker
+              label={strings.districts.label}
+              value={district ?? ALL_DISTRICTS}
+              active={district !== null}
+              onChange={(value) => view.setDistrict(plate, section, value === ALL_DISTRICTS ? null : value)}
+              options={[
+                { value: ALL_DISTRICTS, text: strings.districts.all },
+                ...districts.map((option) => ({
+                  value: option.district,
+                  text: strings.province.districtOption(option.district, option.count),
+                })),
+              ]}
+            />
+          ) : null}
+          {sorts.length > 1 ? (
+            <Picker
+              label={strings.sortLabel}
+              value={sort}
+              onChange={(value) => view.setSort(section, value as ProvinceSort)}
+              options={sorts.map((option) => ({ value: option, text: strings.sortOptions[option] }))}
+            />
+          ) : null}
+        </div>
+      ) : null}
+      {sorts.length > 1 ? null : <SortLabel>{strings.sortOrder.byName}</SortLabel>}
+      {groups.map(({ key, name, items }) => {
+        const rows = items.map((item) => (
+          <SectionRow key={item.found.record.id} plate={plate} atlas={atlas} item={item} today={today} />
+        ));
+        if (name === null) {
+          return (
+            <ul key={key} aria-label={sectionName}>
+              {rows}
+            </ul>
+          );
+        }
+        const visited = items.filter(({ found }) => isVisited(journal, found.type, found.record.id)).length;
+        return (
+          <Fragment key={key}>
+            <div className="px-margin pt-5">
+              <LabelLine heading>
+                <span aria-hidden="true">{strings.province.groupLabel(name, visited, items.length)}</span>
+                <span className="sr-only">{strings.province.groupSpoken(name, visited, items.length)}</span>
+              </LabelLine>
+            </div>
+            <ul aria-label={strings.province.groupListLabel(sectionName, name)}>{rows}</ul>
+          </Fragment>
+        );
+      })}
+    </>
+  );
+}
+
+// "Tüm ilçeler" seçeneğinin değeri; kayıtlarda ilçe boş olamaz.
+const ALL_DISTRICTS = '';
+
+interface PickerProps {
+  label: string;
+  value: string;
+  options: readonly { value: string; text: string }[];
+  // Listeyi daraltan seçim Ara'daki gibi vurgu renginde görünür.
+  active?: boolean;
+  onChange: (value: string) => void;
+}
+
+// Görünen etiketli, telefonun kendi açılır listesi. Etiket üsttedir: iki liste dar ekranda da yan yana sığabilsin.
+function Picker({ label, value, options, active = false, onChange }: PickerProps) {
+  const id = useId();
+  return (
+    <div className="flex min-w-0 max-w-full flex-col items-start gap-1">
+      <label htmlFor={id} className="font-sans text-meta text-ink-muted">
+        {label}
+      </label>
+      <select
+        id={id}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        className={`min-h-touch-min max-w-full rounded-full border bg-paper px-3.5 font-sans text-body font-medium ${
+          active ? 'border-accent text-accent' : 'border-ink text-ink'
+        }`}
+      >
+        {options.map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.text}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+}
+
+interface SectionRowProps {
+  plate: number;
+  atlas: AtlasFile;
+  item: SectionItem;
+  today: string;
+}
+
+function SectionRow({ plate, atlas, item: { found, distanceKm }, today }: SectionRowProps) {
+  const { journal } = useJournal();
+  const { type, record } = found;
+  return (
+    <RecordRow
+      to={{ name: 'record', plate, type, id: record.id }}
+      name={record.name}
+      icon={<RecordIcon found={found} kindInText />}
+      tags={listTags(found, today)}
+      meta={withVisitsMeta(visitCount(journal, type, record.id), withDistanceMeta(distanceKm, rowMeta(atlas, found)))}
+      text={type === 'lezzet' ? record.description : record.why}
+      extra={type === 'lezzet' ? foodVenuesLine(atlas, record.id) : undefined}
+      markable
+    />
+  );
+}
+
+function rowMeta(atlas: AtlasFile, { type, record }: AtlasRecordRef): string {
+  switch (type) {
+    case 'yer':
+      return placeMeta(record);
+    case 'lezzet':
+      return foodListMeta(record);
+    case 'mekan':
+      return venueListMeta(record, foodsForVenue(atlas, record));
+  }
 }
 
 function PreparingState() {

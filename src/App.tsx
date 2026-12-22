@@ -9,6 +9,7 @@ import { LocationProvider } from './lib/location/react';
 import { NavigationProvider, useNavigation } from './lib/navigation';
 import type { PrefsController } from './lib/prefs/controller';
 import { PrefsProvider } from './lib/prefs/react';
+import { ProvinceViewProvider } from './lib/provinceViewState';
 import { SearchProvider } from './lib/searchState';
 import { FaqScreen } from './screens/FaqScreen';
 import { HelpScreen } from './screens/HelpScreen';
@@ -23,7 +24,7 @@ import { SettingsScreen } from './screens/SettingsScreen';
 import { SourcesScreen } from './screens/SourcesScreen';
 import { WhatsNewScreen } from './screens/WhatsNewScreen';
 
-// Uygulama kabuğu: defter, cihaz ayarları, konum, arama ve Defterim durumu, gezinme, işaret sayfası ve tanıtım sağlayıcıları, durum çubuğu örtüsü ve geçerli ekran.
+// Uygulama kabuğu: defter, cihaz ayarları, konum, arama, Defterim ve il sayfası durumu, gezinme, işaret sayfası ve tanıtım sağlayıcıları, durum çubuğu örtüsü ve geçerli ekran.
 // prefsController: main.tsx'in açılışta okuduğu ayarlar; verilmezse (testler) sağlayıcı kendisi kurar.
 export function App({ prefsController }: { prefsController?: PrefsController }) {
   // Android geri tuşu; etkiler sunucu tarafı çizimde çalışmaz, StrictMode'un çift çağrısını temizlik karşılar.
@@ -34,14 +35,16 @@ export function App({ prefsController }: { prefsController?: PrefsController }) 
         <LocationProvider>
           <SearchProvider>
             <JournalViewProvider>
-              <NavigationProvider>
-                <MarkSheetProvider>
-                  <IntroProvider>
-                    <StatusBarScrim />
-                    <CurrentScreen />
-                  </IntroProvider>
-                </MarkSheetProvider>
-              </NavigationProvider>
+              <ProvinceViewProvider>
+                <NavigationProvider>
+                  <MarkSheetProvider>
+                    <IntroProvider>
+                      <StatusBarScrim />
+                      <CurrentScreen />
+                    </IntroProvider>
+                  </MarkSheetProvider>
+                </NavigationProvider>
+              </ProvinceViewProvider>
             </JournalViewProvider>
           </SearchProvider>
         </LocationProvider>

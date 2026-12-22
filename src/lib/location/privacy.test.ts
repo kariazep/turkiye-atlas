@@ -19,7 +19,12 @@ function importsOf(code: string): string[] {
 }
 
 // Ekrandan bağımsız saf modüller; konum gerekiyorsa işleve dışarıdan verilir.
-const PURE_MODULES = ['/src/lib/excerpt.ts', '/src/lib/searchCore.ts', '/src/lib/searchFilters.ts'];
+const PURE_MODULES = [
+  '/src/lib/excerpt.ts',
+  '/src/lib/provinceSort.ts',
+  '/src/lib/searchCore.ts',
+  '/src/lib/searchFilters.ts',
+];
 
 const locationModules = Object.entries(sources).filter(([path]) => path.startsWith('/src/lib/location/'));
 

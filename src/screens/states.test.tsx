@@ -136,6 +136,7 @@ describe('durumlar: il sayfasında boş bölüm', () => {
     expect(markup).toContain(esc(strings.province.emptySection));
     expect(markup).not.toContain('<ul');
     expect(markup).not.toContain(strings.sortOrder.byName);
+    expect(markup).not.toContain('<select');
   });
 
   it('dolu bölümde boş durum metni yok', () => {
