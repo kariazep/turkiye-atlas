@@ -325,6 +325,29 @@ export const strings = {
       'visit-removed': 'Ziyaret silindi',
     } satisfies Record<Exclude<UndoLabel, 'visit-first'>, string>,
   },
+  // İlk açılış tanıtımı.
+  intro: {
+    steps: [
+      {
+        title: '81 il cebinde',
+        body: 'Gezilecek yerler, lezzetler ve mekânlar telefonunda durur; İnternet gerekmez.',
+      },
+      {
+        title: 'Daireye dokun',
+        body: 'Gittiğin yere Gittim, gitmek istediğine Gitmek istiyorum de; tarih, puan ve notun defterinde kalır.',
+      },
+      {
+        title: 'Yedek almayı unutma',
+        body: "Kayıtların yalnızca bu telefonda durur. Ayarlar'dan arada bir yedek al.",
+      },
+    ],
+    // Görünen sayaç ve ekran okuyucuya söylenen biçimi.
+    counter: (step: number) => `${step}/3`,
+    counterSpoken: (step: number) => `Adım ${step} / 3`,
+    skip: 'Atla',
+    next: 'İleri',
+    start: 'Başla',
+  },
   // Boyanan Türkiye haritası.
   map: {
     title: 'Harita',

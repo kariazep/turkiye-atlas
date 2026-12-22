@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { IntroProvider } from './components/Intro';
 import { MarkSheetProvider } from './components/MarkSheet';
 import { provinces } from './data/provinces';
 import { registerBackButton } from './lib/backButton';
@@ -20,7 +21,7 @@ import { SettingsScreen } from './screens/SettingsScreen';
 import { SourcesScreen } from './screens/SourcesScreen';
 import { WhatsNewScreen } from './screens/WhatsNewScreen';
 
-// Uygulama kabuğu: defter, cihaz ayarları, konum, arama ve Defterim durumu, gezinme ve işaret sayfası sağlayıcıları, durum çubuğu örtüsü ve geçerli ekran.
+// Uygulama kabuğu: defter, cihaz ayarları, konum, arama ve Defterim durumu, gezinme, işaret sayfası ve tanıtım sağlayıcıları, durum çubuğu örtüsü ve geçerli ekran.
 // prefsController: main.tsx'in açılışta okuduğu ayarlar; verilmezse (testler) sağlayıcı kendisi kurar.
 export function App({ prefsController }: { prefsController?: PrefsController }) {
   // Android geri tuşu; etkiler sunucu tarafı çizimde çalışmaz, StrictMode'un çift çağrısını temizlik karşılar.
@@ -33,8 +34,10 @@ export function App({ prefsController }: { prefsController?: PrefsController }) 
             <JournalViewProvider>
               <NavigationProvider>
                 <MarkSheetProvider>
-                  <StatusBarScrim />
-                  <CurrentScreen />
+                  <IntroProvider>
+                    <StatusBarScrim />
+                    <CurrentScreen />
+                  </IntroProvider>
                 </MarkSheetProvider>
               </NavigationProvider>
             </JournalViewProvider>

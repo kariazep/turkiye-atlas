@@ -1,5 +1,6 @@
 import { useId, useRef, type ReactNode } from 'react';
 import { Chip, ChipGroup } from '../components/Chip';
+import { EmptyArt } from '../components/EmptyArt';
 import { RecordIcon } from '../components/RecordIcon';
 import { RecordRow } from '../components/RecordRow';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
@@ -238,7 +239,8 @@ function NoResults({ filters, onReset }: { filters: SearchFilters; onReset: () =
   const filtered = !isDefaultFilters(filters);
   return (
     <section className="border-t border-divider px-margin pt-5">
-      <h2 className="font-serif text-item font-semibold text-ink">{strings.search.emptyTitle}</h2>
+      <EmptyArt name="search" />
+      <h2 className="mt-3 font-serif text-item font-semibold text-ink">{strings.search.emptyTitle}</h2>
       <p className={`mt-2 ${BODY_MUTED}`}>{filtered ? strings.search.emptyBodyWithFilters : strings.search.emptyBody}</p>
       {filtered ? (
         <button

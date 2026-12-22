@@ -1,6 +1,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { BackupStatusLine } from '../components/BackupStatusLine';
 import { Chip, ChipGroup } from '../components/Chip';
+import { EmptyArt } from '../components/EmptyArt';
 import { RecordIcon } from '../components/RecordIcon';
 import { RecordRow } from '../components/RecordRow';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
@@ -187,7 +188,8 @@ function BackupLink() {
 function EmptyJournal() {
   return (
     <section className="px-margin pt-2">
-      <h2 className="font-serif text-item font-semibold text-ink">{strings.journal.emptyTitle}</h2>
+      <EmptyArt name="journal" />
+      <h2 className="mt-3 font-serif text-item font-semibold text-ink">{strings.journal.emptyTitle}</h2>
       <p className="mt-2 font-sans text-body text-ink-muted">{strings.journal.emptyBody}</p>
       <Link
         to={PROVINCES_ROUTE}
@@ -202,7 +204,8 @@ function EmptyJournal() {
 function EmptyWishes() {
   return (
     <section className="px-margin pt-2">
-      <h2 className="font-serif text-item font-semibold text-ink">{strings.journal.wishesEmptyTitle}</h2>
+      <EmptyArt name="wishes" />
+      <h2 className="mt-3 font-serif text-item font-semibold text-ink">{strings.journal.wishesEmptyTitle}</h2>
       <p className="mt-2 font-sans text-body text-ink-muted">{strings.journal.wishesEmptyBody}</p>
     </section>
   );

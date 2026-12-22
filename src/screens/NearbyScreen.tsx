@@ -1,4 +1,5 @@
 import { Chip, ChipGroup } from '../components/Chip';
+import { EmptyArt } from '../components/EmptyArt';
 import { RecordIcon } from '../components/RecordIcon';
 import { RecordRow } from '../components/RecordRow';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
@@ -228,9 +229,12 @@ function NoPosition({ location }: { location: LocationApi }) {
     case 'off':
     case 'error': {
       const text = strings.nearby[location.status];
+      const firstTime = location.status === 'prompt';
       return (
         <section className="px-margin pt-2">
-          <h2 className="font-serif text-item font-semibold text-ink">{text.title}</h2>
+          {/* Çizim yalnızca konum daha istenmemişken; izin ve konum hatalarında yok. */}
+          {firstTime ? <EmptyArt name="nearby" /> : null}
+          <h2 className={`${firstTime ? 'mt-3 ' : ''}font-serif text-item font-semibold text-ink`}>{text.title}</h2>
           <p className={`mt-2 ${BODY_MUTED}`}>{text.body}</p>
           <button type="button" onClick={location.request} className={`mt-5 ${PRIMARY_BUTTON}`}>
             {text.action}
