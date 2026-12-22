@@ -44,6 +44,17 @@ describe('parseRoute / formatRoute', () => {
     expect(parseRoute('#/il/23/lezzetler')).toEqual({ name: 'province', plate: 23, section: 'lezzetler' });
   });
 
+  it('"alinir" bölümdür, kayıt türü değildir: kimlikli adres bölümü açar', () => {
+    const section: Route = { name: 'province', plate: 23, section: 'alinir' };
+    expect(formatRoute(section)).toBe('#/il/23/alinir');
+    expect(parseRoute('#/il/23/alinir')).toEqual(section);
+    expect(parseRoute('#/il/23/alinir/23-bakir-isi')).toEqual(section);
+    for (const hash of ['#/il/23/alinir/', '#/il/23/alinir/a/b', '#/il/82/alinir', '#/il/23/alinir/%E0%A4%A']) {
+      expect(parseRoute(hash), hash).toEqual(NEARBY);
+    }
+    expect(parentRoute(section)).toEqual(PROVINCES);
+  });
+
   it('ana ekran Yakınımda, iller listesi #/iller', () => {
     expect(parseRoute('#/')).toEqual(NEARBY);
     expect(parseRoute('')).toEqual(NEARBY);

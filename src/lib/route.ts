@@ -2,7 +2,7 @@
 // #/                         → Yakınımda (ana ekran)
 // #/iller                    → iller listesi
 // #/il/<plaka>[/<bölüm>]      → il sayfası
-// #/il/<plaka>/<tür>/<kimlik> → kayıt ayrıntısı
+// #/il/<plaka>/<tür>/<kimlik> → kayıt ayrıntısı ("alinir" kayıtlarının ayrıntısı yoktur; bölüm açılır)
 // #/harita                   → Harita (boyanan Türkiye haritası)
 // #/defterim                 → Defterim
 // #/ara                      → Arama
@@ -11,7 +11,7 @@
 
 import { PROVINCE_COUNT } from '../data/provinces';
 
-export const SECTIONS = ['gezilecek', 'lezzetler', 'mekanlar'] as const;
+export const SECTIONS = ['gezilecek', 'lezzetler', 'mekanlar', 'alinir'] as const;
 export type Section = (typeof SECTIONS)[number];
 
 export const DEFAULT_SECTION: Section = 'gezilecek';
@@ -119,7 +119,14 @@ export function parseRoute(hash: string): Route {
   }
   const type = parts[2];
   const id = decodeId(parts[3]);
-  if (!isRecordType(type) || id === undefined) {
+  if (id === undefined) {
+    return NEARBY_ROUTE;
+  }
+  // "Ne alınır" kayıtları ayrıntı sayfası açmaz.
+  if (type === 'alinir') {
+    return { name: 'province', plate, section: type };
+  }
+  if (!isRecordType(type)) {
     return NEARBY_ROUTE;
   }
   return { name: 'record', plate, type, id };

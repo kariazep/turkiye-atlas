@@ -1,6 +1,7 @@
 // Kullanıcıya görünen tüm metinler burada durur.
 import type {
   Access,
+  BuyKind,
   BuySourceKind,
   Duration,
   Fee,
@@ -128,12 +129,14 @@ export const strings = {
     gezilecek: 'Gezilecek',
     lezzetler: 'Lezzetler',
     mekanlar: 'Mekânlar',
+    alinir: 'Ne alınır',
   } satisfies Record<Section, string>,
   province: {
     sectionsLabel: 'Bölümler',
     progress: (visited: number, places: number, tasted: number, foods: number, venuesVisited: number, venues: number) =>
       `Gezilen ${visited}/${places}${SEPARATOR}Tadılan ${tasted}/${foods}${SEPARATOR}Mekân ${venuesVisited}/${venues}`,
     progressLabel: (provinceName: string) => `${provinceName} ilerlemesi`,
+    whenToGo: (text: string) => `Ne zaman gidilir: ${text}`,
     preparingTitle: 'Bu ilin içeriği hazırlanıyor',
     // İçeriği olan ilde bir bölüm boşsa (ör. henüz mekân eklenmemiş).
     emptySection: 'Bu bölümde henüz kayıt yok.',
@@ -447,6 +450,11 @@ export const strings = {
     kuruyemis: 'Kuruyemiş ve çerez',
     'et-balik': 'Et ve balık ürünleri',
   } satisfies Record<FoodCategory, string>,
+  // Ne alınır kayıtlarının türleri; aynı biçimde eksiksiz olmalı.
+  buyKinds: {
+    'el-sanati': 'El sanatı',
+    hediyelik: 'Hediyelik',
+  } satisfies Record<BuyKind, string>,
   // Coğrafi işaret tescil türlerinin okunuşu.
   registrationTypes: {
     menşe: 'menşe adı',

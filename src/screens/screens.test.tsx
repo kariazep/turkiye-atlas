@@ -81,7 +81,7 @@ describe('ölçüt 1: il sayfaları', () => {
     expect(markup).toContain(esc(strings.provinces.regionWithCount('Doğu Anadolu', ELAZIG_TOTAL)));
   });
 
-  it('Elazığ: başlık, ilerleme ve üç bölüm sekmesi', () => {
+  it('Elazığ: başlık, ilerleme ve bölüm sekmeleri', () => {
     const markup = renderToStaticMarkup(<ProvinceScreen province={elazig} section="gezilecek" />);
     expect(markup).toContain('23 · DOĞU ANADOLU');
     expect(markup).toContain('<h1');
