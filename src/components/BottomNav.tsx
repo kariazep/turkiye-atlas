@@ -47,7 +47,7 @@ function NavLink({ to, active, icon, label }: { to: Route; active: boolean; icon
     <Link
       to={to}
       ariaCurrent={active ? 'page' : undefined}
-      className={`flex min-h-nav-item flex-col items-center justify-center gap-0.5 font-sans text-label ${
+      className={`flex min-h-nav-item flex-col items-center justify-center gap-0.5 font-sans text-nav ${
         active ? 'font-semibold text-accent' : 'font-medium text-ink-muted'
       }`}
     >

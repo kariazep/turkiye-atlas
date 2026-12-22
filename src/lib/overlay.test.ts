@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { closeDialog, closeOpenOverlay, openDialog, registerOverlay } from './overlay';
+import { closeDialog, closeOpenOverlay, isOverlayOpen, openDialog, registerOverlay } from './overlay';
 
 describe('açık sayfa kaydı', () => {
   it('sayfa yokken bir şey kapatmaz; kayıtlı sayfayı kapatır; kayıt silinince unutur', () => {
@@ -21,6 +21,18 @@ describe('açık sayfa kaydı', () => {
     expect(closeOpenOverlay()).toBe(true);
     expect(close).toHaveBeenCalledTimes(1);
     unregister();
+  });
+});
+
+describe('açık sayfa sorusu', () => {
+  it('yalnızca kayıtlı sayfa varken evet der; sormak sayfayı kapatmaz', () => {
+    expect(isOverlayOpen()).toBe(false);
+    const close = vi.fn();
+    const unregister = registerOverlay(close);
+    expect(isOverlayOpen()).toBe(true);
+    expect(close).not.toHaveBeenCalled();
+    unregister();
+    expect(isOverlayOpen()).toBe(false);
   });
 });
 

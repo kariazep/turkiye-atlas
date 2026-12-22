@@ -111,6 +111,100 @@ describe('ayar dosyası', () => {
   });
 });
 
+describe('görünüm ve tanıtım', () => {
+  const dark = { theme: 'dark', textSize: 'normal', contrast: 'normal' } as const;
+  const start = async (files: Record<string, string> = {}, overrides: Partial<FileAdapter> = {}) => {
+    const memory = createMemoryAdapter(files);
+    const prefs = createPrefsController({ ...memory, ...overrides });
+    await prefs.load();
+    return { prefs, saved: () => JSON.parse(memory.files.get(PREFS_FILE) ?? 'null') };
+  };
+
+  it('seçim durumu hemen değiştirir, sonra yazılır; yalnızca verilen değer değişir', async () => {
+    const { prefs, saved } = await start();
+    const first = prefs.setAppearance({ theme: 'dark' });
+    expect(prefs.getState()).toStrictEqual({ schemaVersion: 1, appearance: dark });
+    expect(saved()).toBeNull();
+    await first;
+    expect(saved()).toStrictEqual({ schemaVersion: 1, appearance: { theme: 'dark' } });
+    await prefs.setAppearance({ textSize: 'large' });
+    expect(prefs.getState()?.appearance).toStrictEqual({ ...dark, textSize: 'large' });
+    expect(saved().appearance).toStrictEqual({ theme: 'dark', textSize: 'large' });
+    await prefs.setAppearance({ theme: 'light', textSize: 'normal' });
+    expect(prefs.getState()).toStrictEqual(EMPTY_PREFS);
+    expect(saved()).toStrictEqual({ schemaVersion: 1 });
+  });
+
+  it('tanıtımın görüldüğü hemen işaretlenir ve yazılır', async () => {
+    const { prefs, saved } = await start();
+    const work = prefs.markIntroSeen();
+    expect(prefs.getState()).toStrictEqual({ schemaVersion: 1, introSeen: true });
+    await work;
+    expect(saved()).toStrictEqual({ schemaVersion: 1, introSeen: true });
+  });
+
+  it('yazılamasa da seçim ve işaret bu oturumda kalır, hata yukarı çıkmaz', async () => {
+    const { prefs, saved } = await start({}, { writeText: failing });
+    await expect(prefs.setAppearance({ theme: 'dark' })).resolves.toBeUndefined();
+    await expect(prefs.markIntroSeen()).resolves.toBeUndefined();
+    await expect(prefs.recordBackup(journal, TODAY)).resolves.toBeUndefined();
+    expect(prefs.getState()).toStrictEqual({ schemaVersion: 1, appearance: dark, introSeen: true });
+    expect(saved()).toBeNull();
+  });
+
+  it('yedek kaydı, görünüm ve tanıtım birbirinin alanını korur', async () => {
+    const all = { ...recorded, appearance: dark, introSeen: true };
+    const inFile = { ...recorded, appearance: { theme: 'dark' }, introSeen: true };
+    const { prefs, saved } = await start({ [PREFS_FILE]: JSON.stringify(recorded) });
+    await prefs.setAppearance({ theme: 'dark' });
+    await prefs.markIntroSeen();
+    expect(prefs.getState()).toStrictEqual(all);
+    expect(saved()).toStrictEqual(inFile);
+    await prefs.recordBackup(EMPTY_JOURNAL, TODAY);
+    const backup = { on: TODAY, fingerprint: fingerprint(EMPTY_JOURNAL) };
+    expect(prefs.getState()).toStrictEqual({ ...all, backup });
+    expect(saved()).toStrictEqual({ ...inFile, backup });
+  });
+
+  it('yedek kaydı yazılırken yapılan seçim kaybolmaz', async () => {
+    const memory = createMemoryAdapter();
+    let release = () => {};
+    const gate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const prefs = createPrefsController({
+      ...memory,
+      writeText: async (name, text) => {
+        await gate;
+        await memory.writeText(name, text);
+      },
+    });
+    await prefs.load();
+    const backup = prefs.recordBackup(journal, TODAY);
+    // Yazma başlasın, ama bitmesin.
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    const choice = prefs.setAppearance({ theme: 'dark' });
+    release();
+    await Promise.all([backup, choice]);
+    expect(prefs.getState()).toStrictEqual({ ...recorded, appearance: dark });
+    expect(parsePrefs(memory.files.get(PREFS_FILE) ?? '')).toStrictEqual({ ...recorded, appearance: dark });
+  });
+
+  it('dosya okunmadan yapılan seçim hemen görünür ve okunan ayarın üstünde kalır', async () => {
+    const saved = { ...recorded, appearance: { theme: 'dark', contrast: 'high' } };
+    const memory = createMemoryAdapter({ [PREFS_FILE]: JSON.stringify(saved) });
+    const prefs = createPrefsController(memory);
+    const loading = prefs.load();
+    const work = [prefs.setAppearance({ theme: 'system' }), prefs.markIntroSeen()];
+    expect(prefs.getState()).toStrictEqual({ schemaVersion: 1, appearance: { ...dark, theme: 'system' }, introSeen: true });
+    await loading;
+    const expected = { ...recorded, appearance: { theme: 'system', textSize: 'normal', contrast: 'high' }, introSeen: true };
+    expect(prefs.getState()).toStrictEqual(expected);
+    await Promise.all(work);
+    expect(parsePrefs(memory.files.get(PREFS_FILE) ?? '')).toStrictEqual(expected);
+  });
+});
+
 // Tarihi gerçek ayar denetleyicisiyle yazar; settle() bütün yazmaların bitmesini bekler.
 function recorder(overrides: Partial<FileAdapter> = {}) {
   const memory = createMemoryAdapter();

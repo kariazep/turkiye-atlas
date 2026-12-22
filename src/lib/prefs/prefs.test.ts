@@ -1,7 +1,18 @@
-// Cihaz ayarları dosyasının saf işlevleri: katı okuma, defter özeti ve son yedeğin durumu.
+// Cihaz ayarları dosyasının saf işlevleri: alan alan okuma, defter özeti ve son yedeğin durumu.
 import { describe, expect, it } from 'vitest';
 import { EMPTY_JOURNAL, addVisit, setAgain, setWish, todayIso, updateVisit, type Journal } from '../journal/model';
-import { EMPTY_PREFS, backupStatus, fingerprint, fnv1a, parsePrefs, serializePrefs, type Prefs } from './prefs';
+import {
+  DEFAULT_APPEARANCE,
+  EMPTY_PREFS,
+  appearanceOf,
+  backupStatus,
+  fingerprint,
+  fnv1a,
+  parsePrefs,
+  serializePrefs,
+  withAppearance,
+  type Prefs,
+} from './prefs';
 
 const TODAY = '2026-12-22';
 const journal: Journal = addVisit(EMPTY_JOURNAL, 'lezzet', '23-harput-koftesi', '2026-10-05');
@@ -29,11 +40,9 @@ describe('ayar dosyasının biçimi', () => {
       '{}',
       JSON.stringify({ backup }),
       JSON.stringify({ schemaVersion: 2, backup }),
-      JSON.stringify({ schemaVersion: 1, backup, ek: true }),
       JSON.stringify({ schemaVersion: 1, backup: null }),
       JSON.stringify({ schemaVersion: 1, backup: [] }),
       JSON.stringify({ schemaVersion: 1, backup: { on: TODAY } }),
-      JSON.stringify({ schemaVersion: 1, backup: { ...backup, ek: 1 } }),
       JSON.stringify({ schemaVersion: 1, backup: { ...backup, on: '2026-02-30' } }),
       JSON.stringify({ schemaVersion: 1, backup: { ...backup, on: 20261222 } }),
       JSON.stringify({ schemaVersion: 1, backup: { ...backup, fingerprint: '0A1B2C3D' } }),
@@ -43,6 +52,80 @@ describe('ayar dosyasının biçimi', () => {
     for (const text of broken) {
       expect(parsePrefs(text), text).toStrictEqual(EMPTY_PREFS);
     }
+  });
+
+  it('1.9.0 sürümünün yazdığı dosya (yalnızca son yedek) aynen okunur; görünüm varsayılandır', () => {
+    const text = '{\n  "schemaVersion": 1,\n  "backup": {\n    "on": "2026-12-22",\n    "fingerprint": "0a1b2c3d"\n  }\n}\n';
+    const prefs = parsePrefs(text);
+    expect(prefs).toStrictEqual({ schemaVersion: 1, backup: { on: TODAY, fingerprint: '0a1b2c3d' } });
+    expect(appearanceOf(prefs)).toEqual({ theme: 'light', textSize: 'normal', contrast: 'normal' });
+    expect(serializePrefs(prefs)).toBe(text);
+  });
+
+  it('geçersiz alan tek başına atılır, ötekiler kalır', () => {
+    const backup = { on: TODAY, fingerprint: '0a1b2c3d' };
+    const appearance = { theme: 'dark', textSize: 'large', contrast: 'high' } as const;
+    const read = (fields: object) => parsePrefs(JSON.stringify({ schemaVersion: 1, ...fields }));
+    for (const broken of [null, [], 'dark', 1, true]) {
+      expect(read({ backup, appearance: broken, introSeen: true })).toStrictEqual({ schemaVersion: 1, backup, introSeen: true });
+      expect(read({ backup: broken, appearance, introSeen: true })).toStrictEqual({ schemaVersion: 1, appearance, introSeen: true });
+    }
+    for (const broken of [null, false, 1, 'true', {}]) {
+      expect(read({ backup, appearance, introSeen: broken })).toStrictEqual({ schemaVersion: 1, backup, appearance });
+    }
+  });
+
+  it('görünümdeki geçersiz tek değer varsayılana döner, ötekiler kalır', () => {
+    const appearance = { theme: 'dark', textSize: 'largest', contrast: 'high' };
+    const read = (patch: object) =>
+      parsePrefs(JSON.stringify({ schemaVersion: 1, appearance: { ...appearance, ...patch } })).appearance;
+    expect(read({ theme: 'gece' })).toStrictEqual({ ...appearance, theme: 'light' });
+    expect(read({ textSize: 130 })).toStrictEqual({ ...appearance, textSize: 'normal' });
+    expect(read({ contrast: null })).toStrictEqual({ ...appearance, contrast: 'normal' });
+    expect(read({ theme: 'toString' })).toStrictEqual({ ...appearance, theme: 'light' });
+  });
+
+  it('bilinmeyen anahtar üst düzeyde, son yedekte ve görünümde yok sayılır', () => {
+    const backup = { on: TODAY, fingerprint: '0a1b2c3d' };
+    const text = JSON.stringify({
+      schemaVersion: 1,
+      ek: true,
+      backup: { ...backup, ek: 1 },
+      appearance: { theme: 'system', ek: 'x' },
+    });
+    expect(parsePrefs(text)).toStrictEqual({
+      schemaVersion: 1,
+      backup,
+      appearance: { theme: 'system', textSize: 'normal', contrast: 'normal' },
+    });
+  });
+
+  it('dosyaya yalnızca varsayılandan farklı değerler yazılır', () => {
+    const written = (patch: object) =>
+      JSON.parse(serializePrefs({ schemaVersion: 1, appearance: { ...DEFAULT_APPEARANCE, ...patch } }));
+    expect(written({ theme: 'dark' })).toStrictEqual({ schemaVersion: 1, appearance: { theme: 'dark' } });
+    expect(written({ textSize: 'large', contrast: 'high' })).toStrictEqual({
+      schemaVersion: 1,
+      appearance: { textSize: 'large', contrast: 'high' },
+    });
+    expect(written({})).toStrictEqual({ schemaVersion: 1 });
+  });
+
+  it('dört alan da dolu dosya yazılıp aynen okunur', () => {
+    const prefs: Prefs = {
+      schemaVersion: 1,
+      backup: { on: TODAY, fingerprint: '0a1b2c3d' },
+      appearance: { theme: 'system', textSize: 'largest', contrast: 'normal' },
+      introSeen: true,
+    };
+    expect(parsePrefs(serializePrefs(prefs))).toStrictEqual(prefs);
+  });
+
+  it('varsayılana dönen görünüm ayarlarda iz bırakmaz; girdi değişmez', () => {
+    const prefs = Object.freeze<Prefs>({ schemaVersion: 1, appearance: { ...DEFAULT_APPEARANCE, theme: 'dark' }, introSeen: true });
+    expect(withAppearance(prefs, { ...DEFAULT_APPEARANCE })).toStrictEqual({ schemaVersion: 1, introSeen: true });
+    expect(appearanceOf(prefs).theme).toBe('dark');
+    expect(appearanceOf(null)).toBe(DEFAULT_APPEARANCE);
   });
 });
 

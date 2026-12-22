@@ -1,4 +1,7 @@
+import { useRef } from 'react';
 import { Chip, ChipGroup } from '../components/Chip';
+import { EmptyArt } from '../components/EmptyArt';
+import { RecordIcon } from '../components/RecordIcon';
 import { RecordRow } from '../components/RecordRow';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
 import {
@@ -11,7 +14,7 @@ import {
 } from '../data/atlas/nearby';
 import { provinces } from '../data/provinces';
 import { formatDistance } from '../lib/distance';
-import { visitCount } from '../lib/journal/model';
+import { todayIso, visitCount } from '../lib/journal/model';
 import { useJournal } from '../lib/journal/react';
 import {
   COARSE_ACCURACY_M,
@@ -26,12 +29,12 @@ import { Link } from '../lib/navigation';
 import { PROVINCES_ROUTE, sectionForType, type Route } from '../lib/route';
 import { formatClockTr } from '../lib/turkish';
 import { strings } from '../strings';
-import { withVisitsMeta } from './recordText';
+import { listTags, withVisitsMeta } from './recordText';
 
 const BODY_MUTED = 'font-sans text-body text-ink-muted';
 const PRIMARY_BUTTON =
   'flex min-h-touch w-full items-center justify-center rounded-full bg-accent px-margin font-sans text-body font-semibold text-on-accent';
-const TEXT_BUTTON = 'inline-flex min-h-touch-min items-center font-sans text-body font-semibold text-accent';
+const TEXT_BUTTON = 'inline-flex min-h-touch-min min-w-touch-min items-center font-sans text-body font-semibold text-accent';
 const TEXT_LINK = 'mt-2 inline-flex min-h-touch items-center font-sans text-body font-semibold text-accent';
 
 function provinceName(plate: number): string {
@@ -47,20 +50,43 @@ export function NearbyScreen() {
   const location = useLocation();
   const { journal } = useJournal();
   const { position } = location;
+  const countRef = useRef<HTMLDivElement>(null);
+  // Dokunulan düğme kaybolur; odak, liste boşken de ekranda olan sonuç sayısına alınır.
+  const resetFilters = () => {
+    location.resetFilters();
+    countRef.current?.focus();
+  };
   const items = position ? filterNearby(nearbyRecords(position, location.radiusKm), journal, location.filters) : [];
   return (
     <Screen nav="nearby">
       <ScreenHeader back={false}>
-        {position ? <LabelLine>{strings.nearby.countLabel(location.radiusKm, items.length)}</LabelLine> : null}
+        {/* Canlı bölge: süzgeç ya da yarıçap sayıyı değiştirince ekran okuyucu yeni metni duyurur. */}
+        {position ? (
+          <div ref={countRef} tabIndex={-1} aria-live="polite" className="outline-none">
+            <LabelLine>{strings.nearby.countLabel(location.radiusKm, items.length)}</LabelLine>
+          </div>
+        ) : null}
         <h1 className="font-serif text-title font-semibold text-ink">{strings.nearby.title}</h1>
       </ScreenHeader>
-      {position ? <NearbyList location={location} position={position} items={items} /> : <NoPosition location={location} />}
+      {position ? (
+        <NearbyList location={location} position={position} items={items} onResetFilters={resetFilters} />
+      ) : (
+        <NoPosition location={location} />
+      )}
     </Screen>
   );
 }
 
-function NearbyList({ location, position, items }: { location: LocationApi; position: LocationPosition; items: NearbyItem[] }) {
+interface NearbyListProps {
+  location: LocationApi;
+  position: LocationPosition;
+  items: NearbyItem[];
+  onResetFilters: () => void;
+}
+
+function NearbyList({ location, position, items, onResetFilters }: NearbyListProps) {
   const { journal } = useJournal();
+  const today = todayIso(new Date());
   return (
     <>
       <RadiusPicker location={location} />
@@ -70,7 +96,7 @@ function NearbyList({ location, position, items }: { location: LocationApi; posi
         isDefaultFilters(location.filters) ? (
           <EmptyRadius position={position} />
         ) : (
-          <EmptyFiltered onReset={location.resetFilters} />
+          <EmptyFiltered onReset={onResetFilters} />
         )
       ) : (
         <ul aria-label={strings.nearby.listLabel} className="border-t border-divider">
@@ -79,6 +105,8 @@ function NearbyList({ location, position, items }: { location: LocationApi; posi
               key={`${entry.type}:${entry.record.id}`}
               to={recordRoute(entry)}
               name={entry.record.name}
+              icon={<RecordIcon found={entry} />}
+              tags={listTags(entry, today)}
               meta={withVisitsMeta(
                 visitCount(journal, entry.type, entry.record.id),
                 strings.nearby.rowMeta(
@@ -224,9 +252,12 @@ function NoPosition({ location }: { location: LocationApi }) {
     case 'off':
     case 'error': {
       const text = strings.nearby[location.status];
+      const firstTime = location.status === 'prompt';
       return (
         <section className="px-margin pt-2">
-          <h2 className="font-serif text-item font-semibold text-ink">{text.title}</h2>
+          {/* Çizim yalnızca konum daha istenmemişken; izin ve konum hatalarında yok. */}
+          {firstTime ? <EmptyArt name="nearby" /> : null}
+          <h2 className={`${firstTime ? 'mt-3 ' : ''}font-serif text-item font-semibold text-ink`}>{text.title}</h2>
           <p className={`mt-2 ${BODY_MUTED}`}>{text.body}</p>
           <button type="button" onClick={location.request} className={`mt-5 ${PRIMARY_BUTTON}`}>
             {text.action}

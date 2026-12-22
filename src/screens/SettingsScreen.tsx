@@ -1,5 +1,7 @@
 import { useRef, useState, type ChangeEvent } from 'react';
 import { BackupStatusLine } from '../components/BackupStatusLine';
+import { Chip, ChipGroup } from '../components/Chip';
+import { useIntro } from '../components/introContext';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
 import { readBackupFile, restorePanelInputs, summarizeJournal, type RestorePanelInputs } from '../lib/backup/backup';
 import { platformExporterDeps } from '../lib/backup/exporter';
@@ -7,8 +9,9 @@ import { todayIso, type ParsedJournalFile } from '../lib/journal/model';
 import { useJournal } from '../lib/journal/react';
 import { Link } from '../lib/navigation';
 import { restoreAndRecord, takeBackup } from '../lib/prefs/backupActions';
+import { CONTRASTS, TEXT_SIZES, THEMES, appearanceOf } from '../lib/prefs/prefs';
 import { usePrefs } from '../lib/prefs/react';
-import { SOURCES_ROUTE, WHATS_NEW_ROUTE } from '../lib/route';
+import { FAQ_ROUTE, HELP_ROUTE, SOURCES_ROUTE, WHATS_NEW_ROUTE } from '../lib/route';
 import { formatDateTr } from '../lib/turkish';
 import { appVersion } from '../lib/version';
 import { strings } from '../strings';
@@ -23,7 +26,7 @@ const PRIMARY_BUTTON =
   'flex min-h-touch w-full items-center justify-center rounded-full bg-accent px-margin font-sans text-body font-semibold text-on-accent disabled:opacity-50';
 const SECONDARY_BUTTON =
   'flex min-h-touch w-full items-center justify-center rounded-full border border-ink px-margin font-sans text-body font-semibold text-ink active:bg-paper-alt disabled:opacity-50';
-const TEXT_BUTTON = 'min-h-touch font-sans text-body font-medium text-ink-muted';
+const TEXT_BUTTON = 'min-h-touch min-w-touch-min font-sans text-body font-medium text-ink-muted';
 const BODY = 'font-sans text-body text-ink';
 const BODY_MUTED = 'font-sans text-body text-ink-muted';
 
@@ -35,7 +38,7 @@ type RestoreState =
   | { kind: 'reading' }
   | { kind: 'confirm' | 'working'; parsed: ParsedJournalFile };
 
-// "Ayarlar": yedek al, geri yükle, kaynaklar, yenilikler ve sürüm. Alt gezinmede sekme değildir (hiçbir sekme etkin değil);
+// "Ayarlar": yedek al, geri yükle, görünüm, yardım, kaynaklar, yenilikler ve sürüm. Alt gezinmede sekme değildir (hiçbir sekme etkin değil);
 // üst satırdaki dişliyle açılır. Son yedeğin günü cihaz ayarlarında durur; durum metinleri yalnızca ekran açıkken kalır.
 export function SettingsScreen() {
   const journal = useJournal();
@@ -162,6 +165,8 @@ export function SettingsScreen() {
         ) : null}
         <Status line={restoreStatus} />
       </section>
+      <AppearanceSection />
+      <HelpSection />
       <section className="flex flex-col gap-1 border-t border-divider px-margin pt-5 pb-5">
         <LabelLine>{strings.settings.sourcesLabel}</LabelLine>
         <Link to={SOURCES_ROUTE} className="inline-flex min-h-touch items-center font-sans text-body font-semibold text-accent">
@@ -176,6 +181,102 @@ export function SettingsScreen() {
         <p className="font-sans text-meta text-ink-muted">{strings.app.versionLabel(appVersion)}</p>
       </section>
     </Screen>
+  );
+}
+
+// Görünüm: dokunulduğu an uygulanır ve kaydedilir; onay ya da durum metni yoktur. Ayarlar okunmadan çipler pasiftir.
+function AppearanceSection() {
+  const { prefs, setAppearance } = usePrefs();
+  const { theme, textSize, contrast } = appearanceOf(prefs);
+  const text = strings.settings.appearance;
+  const disabled = prefs === null;
+  return (
+    <section className="flex flex-col gap-5 border-t border-divider px-margin pt-5 pb-6">
+      <LabelLine>{text.label}</LabelLine>
+      <ChoiceChips
+        label={text.themeLabel}
+        options={THEMES}
+        names={text.themes}
+        value={theme}
+        disabled={disabled}
+        onChoose={(next) => void setAppearance({ theme: next })}
+      />
+      <ChoiceChips
+        label={text.textSizeLabel}
+        options={TEXT_SIZES}
+        names={text.textSizes}
+        value={textSize}
+        disabled={disabled}
+        onChoose={(next) => void setAppearance({ textSize: next })}
+      />
+      <ChoiceChips
+        label={text.contrastLabel}
+        options={CONTRASTS}
+        names={text.contrasts}
+        value={contrast}
+        disabled={disabled}
+        onChoose={(next) => void setAppearance({ contrast: next })}
+      />
+    </section>
+  );
+}
+
+// Yardım: kılavuz, sık sorulanlar ve ilk açılış tanıtımını yeniden gösterme.
+function HelpSection() {
+  const { open } = useIntro();
+  const text = strings.settings.help;
+  return (
+    <section className="flex flex-col gap-1 border-t border-divider px-margin pt-5 pb-5">
+      <LabelLine>{text.label}</LabelLine>
+      <Link to={HELP_ROUTE} className="inline-flex min-h-touch items-center font-sans text-body font-semibold text-accent">
+        {text.guideLink}
+      </Link>
+      <Link to={FAQ_ROUTE} className="inline-flex min-h-touch items-center font-sans text-body font-semibold text-accent">
+        {text.faqLink}
+      </Link>
+      <button type="button" onClick={open} className={`self-start ${TEXT_BUTTON}`}>
+        {text.introButton}
+      </button>
+    </section>
+  );
+}
+
+// Üst etiketli, tek seçimli çip grubu. Seçili çipe yeniden dokunmak bir şey yapmaz.
+function ChoiceChips<T extends string>({
+  label,
+  options,
+  names,
+  value,
+  disabled,
+  onChoose,
+}: {
+  label: string;
+  options: readonly T[];
+  names: Readonly<Record<T, string>>;
+  value: T;
+  disabled: boolean;
+  onChoose: (option: T) => void;
+}) {
+  return (
+    <div className="flex flex-col gap-2">
+      <LabelLine>{label}</LabelLine>
+      <ChipGroup label={label}>
+        {options.map((option) => (
+          <Chip
+            key={option}
+            selected={option === value}
+            disabled={disabled}
+            onClick={() => {
+              if (option !== value) {
+                onChoose(option);
+              }
+            }}
+          >
+            {names[option]}
+          </Chip>
+        ))}
+      </ChipGroup>
+    </div>
   );
 }
 

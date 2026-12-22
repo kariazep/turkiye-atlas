@@ -1,4 +1,4 @@
-// Açık sayfanın (işaret sayfası) kaydı ve tarayıcının <dialog> öğesini açıp kapatma.
+// Açık sayfanın (işaret sayfası, tanıtım) kaydı ve tarayıcının <dialog> öğesini açıp kapatma.
 // Android geri tuşu önce buraya kayıtlı sayfayı kapatır (backButton.ts).
 
 let closeCurrent: (() => void) | null = null;
@@ -11,6 +11,11 @@ export function registerOverlay(close: () => void): () => void {
       closeCurrent = null;
     }
   };
+}
+
+// Kayıtlı bir açık sayfa var mı.
+export function isOverlayOpen(): boolean {
+  return closeCurrent !== null;
 }
 
 // Açık sayfa varsa kapatır ve true döndürür.
@@ -34,11 +39,16 @@ export function openDialog(dialog: HTMLDialogElement): void {
   }
 }
 
+// Odağı ekranın ana bölgesine verir; ekran kaymaz.
+export function focusMain(): void {
+  document.querySelector('main')?.focus({ preventScroll: true });
+}
+
 // Sayfa kapanınca: açan öğe artık belgede değilse (satırı listeden kalktı, düğmesi söküldü) tarayıcının odağı boşa
 // düşer; ekranın ana bölgesine verilir.
 export function rescueFocus(opener: Element | null): void {
   if (opener && !opener.isConnected) {
-    document.querySelector('main')?.focus({ preventScroll: true });
+    focusMain();
   }
 }
 

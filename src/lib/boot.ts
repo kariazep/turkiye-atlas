@@ -1,0 +1,30 @@
+// Açılış sırası: ayarlar okunur, görünüm uygulanır, sonra ilk çizim yapılır. Koyu temayı seçen kişi ilk ekranı açık
+// zeminde görmesin diye okuma beklenir; ama yavaş ya da bozuk bir ayar dosyası açılışı geciktirmez.
+import type { PrefsController } from './prefs/controller';
+
+// Ayarların okunması en çok bu kadar beklenir (milisaniye).
+export const PREFS_WAIT_MS = 300;
+
+export interface BootSteps {
+  controller: Pick<PrefsController, 'load'>;
+  // Görünümü uygular ve sonraki değişikliklere bağlar: geç okunan ayar da okununca uygulanır.
+  bindAppearance: () => void;
+  render: () => void;
+}
+
+export async function boot({ controller, bindAppearance, render }: BootSteps): Promise<void> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<void>((resolve) => {
+    timer = setTimeout(resolve, PREFS_WAIT_MS);
+  });
+  // Okuma hatası beklemeyi bitirir; uygulama varsayılan görünümle açılır.
+  await Promise.race([controller.load().catch(() => {}), timeout]);
+  clearTimeout(timer);
+  try {
+    bindAppearance();
+  } catch {
+    // Görünüm uygulanamazsa ekran yine çizilir. O oturumda görünüm değişiklikleri kaydedilir ama uygulanmayabilir:
+    // hata, değişikliklere bağlanmadan önce çıkmış olabilir.
+  }
+  render();
+}

@@ -15,18 +15,25 @@ function platformAdapter(): FileAdapter {
 // Sağlayıcı yokken (ör. tek ekranın sunucu tarafı çizimi): ayarlar okunmamış sayılır, hiçbir şey kalıcı olmaz.
 const inertController = createPrefsController(createMemoryAdapter());
 
+// Uygulamanın denetleyicisi; main.tsx açılışta bir kez kurar.
+export function createPlatformPrefsController(): PrefsController {
+  return createPrefsController(platformAdapter());
+}
+
 const PrefsContext = createContext<PrefsController>(inertController);
 
 interface PrefsProviderProps {
   children: ReactNode;
   // Testler ve sunucu tarafı çizim için: bu ayarlarla başlar, hiçbir şey kalıcı olmaz.
   initialPrefs?: Prefs;
+  // Dışarıda kurulmuş denetleyici (main.tsx, testler); verilirse initialPrefs kullanılmaz.
+  controller?: PrefsController;
 }
 
-export function PrefsProvider({ children, initialPrefs }: PrefsProviderProps) {
+export function PrefsProvider({ children, initialPrefs, controller }: PrefsProviderProps) {
   // Denetleyici uygulama açılışında bir kez kurulur.
-  const [value] = useState<PrefsController>(() =>
-    initialPrefs ? createPrefsController(createMemoryAdapter(), initialPrefs) : createPrefsController(platformAdapter()),
+  const [value] = useState<PrefsController>(
+    () => controller ?? (initialPrefs ? createPrefsController(createMemoryAdapter(), initialPrefs) : createPlatformPrefsController()),
   );
 
   // Açılışta oku; load() bir kez çalışır, StrictMode'un çift etkisi zararsızdır.
@@ -38,13 +45,16 @@ export function PrefsProvider({ children, initialPrefs }: PrefsProviderProps) {
 }
 
 export interface PrefsApi {
-  // Dosya okunana kadar null.
+  // Dosya okunana (ya da ilk seçim yapılana) kadar null.
   prefs: Prefs | null;
   recordBackup: PrefsController['recordBackup'];
+  setAppearance: PrefsController['setAppearance'];
+  markIntroSeen: PrefsController['markIntroSeen'];
 }
 
 export function usePrefs(): PrefsApi {
   const controller = useContext(PrefsContext);
   const prefs = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState);
-  return { prefs, recordBackup: controller.recordBackup };
+  const { recordBackup, setAppearance, markIntroSeen } = controller;
+  return { prefs, recordBackup, setAppearance, markIntroSeen };
 }

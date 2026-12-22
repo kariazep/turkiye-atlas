@@ -42,7 +42,7 @@ export function ProvincesScreen() {
           <li key={province.plate} className="group">
             <Link
               to={{ name: 'province', plate: province.plate, section: 'gezilecek' }}
-              className="block px-margin active:bg-paper-alt"
+              className="block min-h-touch px-margin active:bg-paper-alt"
             >
               <span className="flex min-h-touch items-center gap-inline border-b border-divider py-3 group-last:border-b-0">
                 <span

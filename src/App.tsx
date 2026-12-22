@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { IntroProvider } from './components/Intro';
 import { MarkSheetProvider } from './components/MarkSheet';
 import { provinces } from './data/provinces';
 import { registerBackButton } from './lib/backButton';
@@ -6,8 +7,11 @@ import { JournalProvider } from './lib/journal/react';
 import { JournalViewProvider } from './lib/journalViewState';
 import { LocationProvider } from './lib/location/react';
 import { NavigationProvider, useNavigation } from './lib/navigation';
+import type { PrefsController } from './lib/prefs/controller';
 import { PrefsProvider } from './lib/prefs/react';
 import { SearchProvider } from './lib/searchState';
+import { FaqScreen } from './screens/FaqScreen';
+import { HelpScreen } from './screens/HelpScreen';
 import { JournalScreen } from './screens/JournalScreen';
 import { MapScreen } from './screens/MapScreen';
 import { NearbyScreen } from './screens/NearbyScreen';
@@ -19,20 +23,23 @@ import { SettingsScreen } from './screens/SettingsScreen';
 import { SourcesScreen } from './screens/SourcesScreen';
 import { WhatsNewScreen } from './screens/WhatsNewScreen';
 
-// Uygulama kabuğu: defter, cihaz ayarları, konum, arama ve Defterim durumu, gezinme ve işaret sayfası sağlayıcıları, durum çubuğu örtüsü ve geçerli ekran.
-export function App() {
+// Uygulama kabuğu: defter, cihaz ayarları, konum, arama ve Defterim durumu, gezinme, işaret sayfası ve tanıtım sağlayıcıları, durum çubuğu örtüsü ve geçerli ekran.
+// prefsController: main.tsx'in açılışta okuduğu ayarlar; verilmezse (testler) sağlayıcı kendisi kurar.
+export function App({ prefsController }: { prefsController?: PrefsController }) {
   // Android geri tuşu; etkiler sunucu tarafı çizimde çalışmaz, StrictMode'un çift çağrısını temizlik karşılar.
   useEffect(() => registerBackButton(), []);
   return (
     <JournalProvider>
-      <PrefsProvider>
+      <PrefsProvider controller={prefsController}>
         <LocationProvider>
           <SearchProvider>
             <JournalViewProvider>
               <NavigationProvider>
                 <MarkSheetProvider>
-                  <StatusBarScrim />
-                  <CurrentScreen />
+                  <IntroProvider>
+                    <StatusBarScrim />
+                    <CurrentScreen />
+                  </IntroProvider>
                 </MarkSheetProvider>
               </NavigationProvider>
             </JournalViewProvider>
@@ -73,6 +80,12 @@ function CurrentScreen() {
   }
   if (route.name === 'whatsnew') {
     return <WhatsNewScreen />;
+  }
+  if (route.name === 'help') {
+    return <HelpScreen />;
+  }
+  if (route.name === 'faq') {
+    return <FaqScreen />;
   }
   // parseRoute plakayı 1..81 ile sınırlar; yine de bulunamazsa listeye düşülür.
   const province = provinces.find((item) => item.plate === route.plate);

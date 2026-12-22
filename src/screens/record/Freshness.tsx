@@ -1,8 +1,8 @@
+import { Tag } from '../../components/Tag';
 import { isStale, shelfLifeMonths } from '../../data/atlas/derive';
 import type { AtlasRecordRef } from '../../data/atlas/lookup';
 import { formatDateTr } from '../../lib/turkish';
 import { strings } from '../../strings';
-import { Tag } from './Tag';
 
 // "Son doğrulama: 21.06.2026" ve raf ömrü dolmuşsa "Yeniden doğrulanacak". today: YYYY-AA-GG.
 export function Freshness({ found, today }: { found: AtlasRecordRef; today: string }) {

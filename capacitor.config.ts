@@ -11,7 +11,8 @@ const config: CapacitorConfig = {
       insetsHandling: 'native',
       // index.html'deki viewport-fit=cover ile aynı; açılışta sayfa kaymasını önler.
       initialViewportFitValueHint: 'cover',
-      // Yalnızca açık tema var (K-011): kâğıt zemin üzerinde koyu simgeler.
+      // Açılış değeri: atlas açık temayla açılır, kâğıt zemin üzerinde koyu simgeler. Tema seçimi okununca
+      // src/lib/appearance.ts çalışırken değiştirir.
       style: 'LIGHT',
     },
   },

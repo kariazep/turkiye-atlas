@@ -12,11 +12,16 @@ Türkiye Atlası 81 ilin gezilecek yerlerini, lezzetlerini ve mekânlarını tel
 - **Yakınımda** (açılış ekranı): bulunduğun yere yakın yerler ve mekânlar, il sınırına bakmadan, yakından uzağa. Üstte yarıçap (5, 20, 50, 100 km), altında iki süzgeç: tür (Hepsi, Gezilecek, Mekânlar) ve durum (Hepsi, Gitmediklerim, İstediklerim).
 - **İller**: 81 il. İçeriği hazır olan ilde kayıt sayısı, işaretlediğin varsa “2/56” gibi ilerleme yazar. İçeriği olmayan il “hazırlanıyor” der.
 - **İl sayfası**: Gezilecek, Lezzetler, Mekânlar bölümleri ve “Gezilen 3/27 · Tadılan 2/19 · Mekân 1/10” satırı; istek listende o ilden kayıt varsa sonuna “İstek 4” eklenir. Başında ilin neyiyle bilindiği, kısa tanıtımı ve “Ne zaman gidilir” satırı yazar. “Ne alınır” sekmesi el sanatlarını ve hediyelikleri, nereden alınacağıyla birlikte listeler; bunlar işaretlenmez.
+- **Liste satırı**: solda kaydın türünü gösteren simge durur; kale, göl, tatlı ya da lokanta bir bakışta ayrılır.
+  - İl sayfasında ve Yakınımda'da adın altında etiketler yazar: “Mutlaka”, “Coğrafi işaretli” (lezzette), “Asırlık” (yüz yılını dolduran mekânda), “Kapandı” ya da “Geçici olarak kapalı”. “Mutlaka” şimdilik yalnızca içeriği tamamlanan illerde görünür.
+  - İl sayfasında lezzetin altında “Nerede yenir: …” satırı mekânları yazar; yeme içme yeri yoksa satır “Nereden alınır: …” olur, ikisi de yoksa çıkmaz.
+  - Ara ve Defterim satırlarına yalnızca simge eklenir.
 - **Kayıt ayrıntısı**: neden gidilir ya da ne olduğu, kaynaklar, son doğrulama tarihi. Parçaları aşağıda, “Kayıt sayfasında ne var” bölümünde.
 - **Harita**: en az bir kaydına “Gittim” ya da “Yedim” dediğin il kırmızıya boyanır, üstte “x/81 İL”. İstek ili boyamaz. Bir ile dokununca il sayfası açılır.
 - **Defterim**: iki bölüm. “Gittiklerim” gittiğin yer ve mekânları, yediğin lezzetleri son tarih, puan ve notla; “İstediklerim” istek listeni gösterir. Tür çipleri (Hepsi, Gezilecek, Lezzetler, Mekânlar) ikisini de süzer. Üstte beş sayaç: Yer, Lezzet, Mekân, İl, İstek. En altta son yedeğin durumu yazar.
-- **Ara** (sağ üstteki büyüteç) ve **Ayarlar** (yanındaki dişli) her ekrandan açılır.
+- **Ara** (sağ üstteki büyüteç) ve **Ayarlar** (yanındaki dişli) her ekrandan açılır. Ayarlar'da sırayla “YEDEK”, “GÖRÜNÜM”, “YARDIM”, “KAYNAKLAR”, “Yenilikler” ve “SÜRÜM” durur.
 - **Yenilikler** (Ayarlar'da, “SÜRÜM” satırının üstünde): her sürümün veri tarihi, yeni ve güncellenen kayıt sayısı, kısa notları.
+- Defterin ya da istek listen boşken, Yakınımda'da konum vermeden önce ve Ara'da sonuç çıkmayınca ekranda küçük bir çizim durur.
 
 ## Kayıt sayfasında ne var
 Bir parça yalnızca bilgisi varsa görünür. “Nerede yenir”, “Ne yenir”, kaynaklar, “Yeniden doğrulanacak” ve “Hata bildir” bütün illerde var. Ötekiler, il sayfasının başındaki yazılar ve “Ne alınır” sekmesi şimdilik yalnızca içeriği tamamlanan illerde görünür; öteki iller tamamlandıkça eklenir.
@@ -53,6 +58,19 @@ Bir parça yalnızca bilgisi varsa görünür. “Nerede yenir”, “Ne yenir�
 
 ## Arama
 Büyütece dokun, adı yaz. Türkçe harfleri yazmasan da bulunur (“kofte” yazınca “köfte” gelir; “i, İ, ı” fark etmez). Altta il, tür ve durum (Hepsi, Gittim, Gitmedim, İstiyorum) süzgeçleri var; “Gitmedim” istek listendekileri de gösterir. Yalnızca adlar aranır.
+
+## Görünüm
+Ayarlar'daki “GÖRÜNÜM” bölümünde üç seçim var. Dokununca hemen uygulanır ve bu telefonda saklanır.
+- **TEMA**: “Açık”, “Koyu” ya da “Telefonla aynı”. Atlas açık temayla açılır, sen seçmeden koyu olmaz. “Telefonla aynı” telefonun koyu modunu izler.
+- **YAZI BOYU**: “Normal”, “Büyük” ya da “En büyük”. Ekran başlıkları ve alttaki sekmeler aynı boyda kalır.
+- **YÜKSEK KONTRAST**: “Kapalı” ya da “Açık”. Açıkken yazılar ve çizgiler belirginleşir; iki temada da çalışır.
+- Koyu tema seçiliyken açılışta kısa bir an açık zemin görebilirsin; seçimin telefondan okununca ekran koyulaşır.
+- Görünüm seçimlerin yedeğe girmez; uygulamayı silersen sıfırlanır.
+
+## Yardım ve tanıtım
+Ayarlar'daki “YARDIM” bölümünden açılır.
+- **Nasıl kullanılır**: bu kılavuz. **Sık sorulanlar**: kısa sorular ve yanıtları. İkisi de internetsiz açılır.
+- **Tanıtımı göster**: atlası üç adımda anlatır. Defterin boşsa ilk açılışta bir kez kendiliğinden çıkar; “Atla” ya da telefonun geri tuşuyla kapanır.
 
 ## Yedek alma alışkanlığı
 - Ayarlar → **Yedek al**: bütün ziyaret, istek ve notların tek bir dosyaya konur; Android paylaşım sayfası açılır, dosyayı Drive'a ya da Dosyalar'a kaydet. Kaydettiğin yeri unutma.

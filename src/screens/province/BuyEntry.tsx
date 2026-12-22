@@ -1,3 +1,4 @@
+import { KindIcon } from '../../components/KindIcon';
 import type { AtlasBuy } from '../../data/atlas/types';
 import { getSourceRegistry } from '../../data/sources';
 import { strings } from '../../strings';
@@ -13,7 +14,10 @@ export function BuyEntry({ buy }: { buy: AtlasBuy }) {
     <li className="mx-margin flex flex-col gap-3 border-b border-divider py-5 last:border-b-0">
       <div>
         <h2 className="font-serif text-heading font-semibold text-ink wrap-anywhere">{buy.name}</h2>
-        <p className="mt-1 font-sans text-meta text-ink-muted">{strings.buyKinds[buy.kind]}</p>
+        <div className="mt-1 flex items-start gap-inline">
+          <KindIcon family="buy" kind={buy.kind} />
+          <p className="font-sans text-meta text-ink-muted">{strings.buyKinds[buy.kind]}</p>
+        </div>
       </div>
       {buy.hook ? <p className="font-serif text-hook text-ink italic">{buy.hook}</p> : null}
       <p className="font-sans text-body text-ink">{buy.description}</p>

@@ -11,6 +11,7 @@ import type {
   Priority,
   RegistrationType,
   Status,
+  VenueRole,
 } from './data/atlas/types';
 import type { NearbyFilters } from './data/atlas/nearby';
 import type { BackupError } from './lib/backup/backup';
@@ -173,6 +174,9 @@ export const strings = {
     whereToEat: 'Nerede yenir',
     noVenues: 'Bu lezzet için henüz mekân eklenmedi.',
     whereToBuy: 'Nereden alınır',
+    // Lezzetin liste satırındaki ek satır; mekân adları virgülle birleşik gelir.
+    whereToEatLine: (venues: string) => `Nerede yenir: ${venues}`,
+    whereToBuyLine: (venues: string) => `Nereden alınır: ${venues}`,
     howToFind: 'Nasıl bulunur',
     whatToEat: 'Ne yenir',
     // Satış yerinde bağlı lezzetlerin başlığı.
@@ -321,6 +325,29 @@ export const strings = {
       'visit-removed': 'Ziyaret silindi',
     } satisfies Record<Exclude<UndoLabel, 'visit-first'>, string>,
   },
+  // İlk açılış tanıtımı.
+  intro: {
+    steps: [
+      {
+        title: '81 il cebinde',
+        body: 'Gezilecek yerler, lezzetler ve mekânlar telefonunda durur; İnternet gerekmez.',
+      },
+      {
+        title: 'Daireye dokun',
+        body: 'Gittiğin yere Gittim, gitmek istediğine Gitmek istiyorum de; tarih, puan ve notun defterinde kalır.',
+      },
+      {
+        title: 'Yedek almayı unutma',
+        body: "Kayıtların yalnızca bu telefonda durur. Ayarlar'dan arada bir yedek al.",
+      },
+    ],
+    // Görünen sayaç ve ekran okuyucuya söylenen biçimi.
+    counter: (step: number) => `${step}/3`,
+    counterSpoken: (step: number) => `Adım ${step} / 3`,
+    skip: 'Atla',
+    next: 'İleri',
+    start: 'Başla',
+  },
   // Boyanan Türkiye haritası.
   map: {
     title: 'Harita',
@@ -441,6 +468,22 @@ export const strings = {
       `Yedekteki ${count} kayıt yüklendi ama dosyaya kaydedilemedi; alttaki Yeniden dene düğmesine bas.`,
     copyFailed: 'Şimdiki defterin kopyası yazılamadı; geri yükleme yapılmadı.',
     restoreBlocked: 'Değişiklikler şu an kaydedilemediği için geri yükleme yapılamıyor. Uygulamayı kapatıp yeniden aç.',
+    // Görünüm çipleri; grup etiketi aynı zamanda grubun ekran okuyucu adıdır.
+    appearance: {
+      label: 'GÖRÜNÜM',
+      themeLabel: 'TEMA',
+      themes: { light: 'Açık', dark: 'Koyu', system: 'Telefonla aynı' },
+      textSizeLabel: 'YAZI BOYU',
+      textSizes: { normal: 'Normal', large: 'Büyük', largest: 'En büyük' },
+      contrastLabel: 'YÜKSEK KONTRAST',
+      contrasts: { normal: 'Kapalı', high: 'Açık' },
+    },
+    help: {
+      label: 'YARDIM',
+      guideLink: 'Nasıl kullanılır',
+      faqLink: 'Sık sorulanlar',
+      introButton: 'Tanıtımı göster',
+    },
     sourcesLabel: 'KAYNAKLAR',
     sourcesLink: 'Kaynaklar ve lisanslar',
     // SÜRÜM satırının üstündeki bağlantı.
@@ -454,6 +497,50 @@ export const strings = {
     // "1.8.0 · veri tarihi 25.12.2026 · 4 yeni, 56 güncellenen kayıt".
     releaseLine: (version: string, date: string, added: number, updated: number) =>
       `${version}${SEPARATOR}veri tarihi ${date}${SEPARATOR}${added} yeni, ${updated} güncellenen kayıt`,
+  },
+  // Nasıl kullanılır ekranı; metni docs/KULLANIM.md'den gelir, burada yinelenmez.
+  help: {
+    title: 'Nasıl kullanılır',
+  },
+  // Sık sorulanlar ekranı. Yanıtlar uygulamanın bugünkü davranışını anlatır; davranış değişirse metin de değişir.
+  faq: {
+    title: 'Sık sorulanlar',
+    items: [
+      {
+        question: 'İnternet olmadan çalışır mı?',
+        answer:
+          'Evet. Atlasın tamamı telefondadır; yalnızca Haritalar, yol tarifi, kaynak bağlantıları ve “Hata bildir” İnternet ister.',
+      },
+      {
+        question: 'Kayıtlarım nerede duruyor?',
+        answer: 'Yalnızca bu telefonda, uygulamanın kendi klasöründe. Hiçbir yere gönderilmez; Google yedeğine de girmez.',
+      },
+      {
+        question: 'Telefon değiştirirsem ne olur?',
+        answer:
+          "Önce Ayarlar'dan yedek al ve dosyayı Drive'a ya da Dosyalar'a kaydet; yeni telefonda “Geri yükle” ile aç.",
+      },
+      {
+        question: 'Yanlışlıkla işaretledim, nasıl geri alırım?',
+        answer: 'Altta 6 saniye duran “Geri al”a dokun. Süre geçtiyse kayıt sayfasındaki DEFTER bölümünden ziyareti sil.',
+      },
+      {
+        question: 'Mesafeler neden yoldakinden kısa?',
+        answer: 'Mesafeler kuş uçuşudur. Yol için kayıt sayfasındaki “Yol tarifi”ni kullan.',
+      },
+      {
+        question: 'Bir bilgi yanlışsa ne yaparım?',
+        answer: 'Kayıt sayfasının altındaki “Hata bildir”e dokun; bildirim için GitHub hesabı gerekir.',
+      },
+      {
+        question: 'Koyu tema ve yazı boyu nereden değişir?',
+        answer: "Ayarlar'daki GÖRÜNÜM bölümünden.",
+      },
+      {
+        question: 'Yeni sürümü nasıl kurarım?',
+        answer: 'Yeni APK dosyasını indir ve “Güncelle”ye dokun; kayıtların yerinde kalır.',
+      },
+    ],
   },
   // Kaynaklar ekranı: veri kaynakları ve lisans atıfları.
   sources: {
@@ -572,6 +659,11 @@ export const strings = {
     'el-sanati': 'El sanatı',
     hediyelik: 'Hediyelik',
   } satisfies Record<BuyKind, string>,
+  // Mekân rollerinin adı; yalnızca simgenin ekran okuyucu adı olarak kullanılır.
+  venueRoles: {
+    'yeme-icme': 'Yeme içme',
+    satis: 'Satış',
+  } satisfies Record<VenueRole, string>,
   // Coğrafi işaret tescil türlerinin okunuşu.
   registrationTypes: {
     menşe: 'menşe adı',
