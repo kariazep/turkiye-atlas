@@ -94,4 +94,13 @@ describe('açılış', () => {
     await done;
     expect(render).toHaveBeenCalledTimes(1);
   });
+
+  it('görünüm uygulanırken hata çıksa da uygulama çizilir, hata yukarı çıkmaz', async () => {
+    const render = vi.fn();
+    const failing = () => {
+      throw new Error('görünüm hatası');
+    };
+    await expect(boot({ controller: { load: async () => {} }, bindAppearance: failing, render })).resolves.toBeUndefined();
+    expect(render).toHaveBeenCalledTimes(1);
+  });
 });

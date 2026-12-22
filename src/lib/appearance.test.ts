@@ -113,6 +113,20 @@ describe('bindAppearance', () => {
     expect(setStyle.mock.calls).toEqual([[{ style: 'LIGHT' }], [{ style: 'DARK' }]]);
   });
 
+  it('tema aynı kalırken yalnızca yazı boyu değişince uygulanır', () => {
+    const { deps, controller, attributes } = setup({ theme: 'dark' });
+    bindAppearance(controller, deps);
+    void controller.setAppearance({ textSize: 'large' });
+    expect(attributes()).toEqual({ 'data-theme': 'dark', 'data-text': 'large' });
+  });
+
+  it('tema aynı kalırken yalnızca kontrast değişince uygulanır', () => {
+    const { deps, controller, attributes } = setup({ theme: 'dark' });
+    bindAppearance(controller, deps);
+    void controller.setAppearance({ contrast: 'high' });
+    expect(attributes()).toEqual({ 'data-theme': 'dark', 'data-contrast': 'high' });
+  });
+
   it('görünümü değiştirmeyen ayar yazımı çubukları yeniden biçimlemez', async () => {
     const { deps, controller, setStyle } = setup({ theme: 'dark' });
     bindAppearance(controller, deps);

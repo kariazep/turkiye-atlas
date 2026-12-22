@@ -20,6 +20,10 @@ export async function boot({ controller, bindAppearance, render }: BootSteps): P
   // Okuma hatası beklemeyi bitirir; uygulama varsayılan görünümle açılır.
   await Promise.race([controller.load().catch(() => {}), timeout]);
   clearTimeout(timer);
-  bindAppearance();
+  try {
+    bindAppearance();
+  } catch {
+    // Görünüm uygulanamazsa ekran yine çizilir; uygulama varsayılan görünümle açılır.
+  }
   render();
 }
