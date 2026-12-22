@@ -79,7 +79,8 @@ export function provinceFilterOptions(
 
 const TYPE_ORDER: Readonly<Record<RecordType, number>> = { yer: 0, lezzet: 1, mekan: 2 };
 
-function compareHits(a: RecordHit, b: RecordHit): number {
+// Ada, türe, kimliğe göre kesin sıra.
+export function compareHits(a: RecordHit, b: RecordHit): number {
   const byName = compareTr(a.record.name, b.record.name);
   if (byName !== 0) {
     return byName;
@@ -103,7 +104,8 @@ function matchesStatus(journal: Journal, { type, record }: RecordHit, status: St
   }
 }
 
-function allHits(source: AtlasSource): RecordHit[] {
+// Aranan kayıtların tamamı ("Ne alınır" girmez).
+export function allHits(source: AtlasSource): RecordHit[] {
   const hits: RecordHit[] = [];
   for (const atlas of Object.values(source)) {
     const plate = atlas.province;

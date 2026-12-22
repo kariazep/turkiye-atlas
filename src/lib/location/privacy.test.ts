@@ -18,6 +18,9 @@ function importsOf(code: string): string[] {
   return [...code.matchAll(/(?:from|import)\s*\(?\s*['"]([^'"]+)['"]/g)].map((match) => match[1]);
 }
 
+// Ekrandan bağımsız saf modüller; konum gerekiyorsa işleve dışarıdan verilir.
+const PURE_MODULES = ['/src/lib/excerpt.ts', '/src/lib/searchCore.ts', '/src/lib/searchFilters.ts'];
+
 const locationModules = Object.entries(sources).filter(([path]) => path.startsWith('/src/lib/location/'));
 
 describe('konum saklanmaz', () => {
@@ -60,6 +63,15 @@ describe('konum saklanmaz', () => {
       const usesLocation = importsOf(code).some((specifier) => /location\//.test(specifier));
       if (usesLocation && !path.startsWith('/src/lib/location/')) {
         expect(path).toMatch(/^\/src\/(App\.tsx|screens\/[A-Za-z]+Screen\.tsx)$/);
+      }
+    }
+  });
+
+  it('yeni saf modüller konum katmanını içe aktarmaz', () => {
+    for (const path of PURE_MODULES) {
+      expect(sources[path], path).toBeDefined();
+      for (const specifier of importsOf(sources[path])) {
+        expect(specifier, path).not.toMatch(/(^|\/)location(\/|$)/);
       }
     }
   });
