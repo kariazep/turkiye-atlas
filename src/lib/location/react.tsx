@@ -6,20 +6,27 @@ import {
   createLocationController,
   type LocationController,
   type LocationState,
-  type RadiusKm,
 } from './controller';
 import type { LocationSource } from './source';
 
-export interface LocationApi extends LocationState {
+export interface LocationApi
+  extends LocationState, Pick<LocationController, 'setRadius' | 'setKind' | 'setStatus' | 'resetFilters'> {
   request: () => void;
   refresh: () => void;
-  setRadius: (radiusKm: RadiusKm) => void;
 }
 
 const noop = () => {};
 
 // Sağlayıcı yokken (ör. tek ekranın sunucu tarafı çizimi): konum yok, hiçbir şey yapmaz.
-const inertApi: LocationApi = { ...IDLE_STATE, request: noop, refresh: noop, setRadius: noop };
+const inertApi: LocationApi = {
+  ...IDLE_STATE,
+  request: noop,
+  refresh: noop,
+  setRadius: noop,
+  setKind: noop,
+  setStatus: noop,
+  resetFilters: noop,
+};
 
 const LocationContext = createContext<LocationController | null>(null);
 
@@ -85,5 +92,8 @@ export function useLocation(): LocationApi {
       void controller.refresh();
     },
     setRadius: controller.setRadius,
+    setKind: controller.setKind,
+    setStatus: controller.setStatus,
+    resetFilters: controller.resetFilters,
   };
 }

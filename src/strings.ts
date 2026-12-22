@@ -12,6 +12,7 @@ import type {
   RegistrationType,
   Status,
 } from './data/atlas/types';
+import type { NearbyFilters } from './data/atlas/nearby';
 import type { BackupError } from './lib/backup/backup';
 import type { JournalNotice, UndoLabel } from './lib/journal/controller';
 import type { JournalList } from './lib/journalViewState';
@@ -95,6 +96,12 @@ export const strings = {
     countLabel: (radiusKm: number, count: number) => `${radiusKm} KM İÇİNDE ${count} KAYIT`,
     radiusLabel: 'Yarıçap',
     radiusOption: (radiusKm: number) => `${radiusKm} km`,
+    // Grupların adları, tür etiketleri ve "Süzgeçleri sıfırla" Ara'dakilerle ortaktır (search, sections).
+    statuses: {
+      all: 'Hepsi',
+      unvisited: 'Gitmediklerim',
+      wished: 'İstediklerim',
+    } satisfies Record<NearbyFilters['status'], string>,
     listLabel: 'Yakındaki kayıtlar',
     // "2,3 km · Elazığ · Gezilecek".
     rowMeta: (distance: string, provinceName: string, sectionName: string) =>
@@ -128,6 +135,7 @@ export const strings = {
       body: 'Kapalı alanda uydu sinyali zayıf olabilir. Açık havada yeniden dene.',
       action: 'Yeniden dene',
     },
+    emptyFiltered: 'Bu süzgeçle sonuç yok',
     emptyTitle: 'Bu yarıçapta kayıt yok',
     emptyBody: 'Yarıçapı genişletebilirsin.',
     // "En yakın kayıt: Harput Kalesi, 134 km".

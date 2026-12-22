@@ -351,7 +351,8 @@ describe('ortak çip görünümü', () => {
         <LocationProvider initialState={located}>
           <NearbyScreen />
         </LocationProvider>,
-        RADIUS_OPTIONS.length,
+        // Yarıçap, tür (3) ve durum (3).
+        RADIUS_OPTIONS.length + 6,
       ],
     ];
     for (const [node, count] of cases) {

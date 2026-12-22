@@ -4,7 +4,7 @@ import {
   CHECK_TIMEOUT_MS,
   LOCATE_TIMEOUT_MS,
   STALE_AFTER_MS,
-  createLocationController, type LocationState } from './controller';
+  createLocationController, isDefaultFilters, type LocationState } from './controller';
 import { LocationSourceError, type Fix, type LocationErrorKind, type LocationSource, type PermissionCheck } from './source';
 
 const ELAZIG: Fix = { lat: 38.6748, lon: 39.2225, accuracy: 12 };
@@ -109,9 +109,15 @@ function setup(permission: PermissionCheck = 'prompt') {
 }
 
 describe('açılış', () => {
-  it('başlangıç durumu idle, konum yok, yarıçap 20', () => {
+  it('başlangıç durumu idle, konum yok, yarıçap 20, süzgeç kapalı', () => {
     const { controller } = setup();
-    expect(controller.getState()).toEqual({ status: 'idle', position: null, errorKind: null, radiusKm: 20 });
+    expect(controller.getState()).toEqual({
+      status: 'idle',
+      position: null,
+      errorKind: null,
+      radiusKm: 20,
+      filters: { kind: 'all', status: 'all' },
+    });
   });
 
   it('izin sorulmamışsa (prompt) konum istenmez; durum prompt', async () => {
@@ -390,6 +396,57 @@ describe('yarıçap', () => {
     fake.resolveNext(ELAZIG);
     await done;
     expect(controller.getState().radiusKm).toBe(100);
+  });
+});
+
+describe('süzgeç', () => {
+  it('tür ve durum ayrı ayrı seçilir, yalnızca değişince bildirilir', () => {
+    const { controller } = setup();
+    let notified = 0;
+    controller.subscribe(() => {
+      notified += 1;
+    });
+    controller.setKind('mekan');
+    expect(controller.getState().filters).toEqual({ kind: 'mekan', status: 'all' });
+    controller.setStatus('unvisited');
+    expect(controller.getState().filters).toEqual({ kind: 'mekan', status: 'unvisited' });
+    expect(notified).toBe(2);
+    controller.setKind('mekan');
+    controller.setStatus('unvisited');
+    expect(notified).toBe(2);
+  });
+
+  it('yarıçap ve konum değişince süzgeç korunur', async () => {
+    const { fake, controller } = setup('granted');
+    controller.setKind('yer');
+    controller.setStatus('wished');
+    controller.setRadius(100);
+    const done = controller.request();
+    fake.resolveNext(ELAZIG);
+    await done;
+    expect(controller.getState()).toMatchObject({ radiusKm: 100, filters: { kind: 'yer', status: 'wished' } });
+  });
+
+  it('sıfırlama iki grubu "Hepsi"ye getirir; yarıçap ve konum kalır', async () => {
+    const { fake, controller } = setup('granted');
+    const done = controller.request();
+    fake.resolveNext(ELAZIG);
+    await done;
+    controller.setRadius(50);
+    controller.setKind('yer');
+    controller.setStatus('wished');
+    const before = controller.getState();
+    expect(isDefaultFilters(before.filters)).toBe(false);
+    controller.resetFilters();
+    expect(controller.getState()).toEqual({ ...before, filters: { kind: 'all', status: 'all' } });
+    expect(isDefaultFilters(controller.getState().filters)).toBe(true);
+  });
+
+  it('yeni denetleyici (uygulamanın yeniden açılması) süzgeçsiz başlar', () => {
+    const first = setup().controller;
+    first.setKind('yer');
+    first.setStatus('unvisited');
+    expect(setup().controller.getState().filters).toEqual({ kind: 'all', status: 'all' });
   });
 });
 

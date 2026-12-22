@@ -1,16 +1,25 @@
 // F1-05 ekranları: Yakınımda'nın her durumu, il sayfasında yakından uzağa sıralama (ölçüt 4), kayıt ayrıntısında mesafe.
+// Yakınımda'nın tür ve durum çipleri: düğmelerin işleyicileri JSX üretilirken yakalanıp doğrudan çağrılır (DOM yok).
 import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { chipClass } from '../components/Chip';
 import { foodsForVenue, getAtlas, sortByName, venuesForFood } from '../data/atlas/lookup';
-import { nearbyRecords, nearestRecord } from '../data/atlas/nearby';
+import { filterNearby, nearbyRecords, nearestRecord, type NearbyFilters } from '../data/atlas/nearby';
 import type { AtlasFile } from '../data/atlas/types';
 import { provinces, type Province } from '../data/provinces';
 import { formatDistance, sortByDistance } from '../lib/distance';
-import { readyState } from '../lib/journal/controller';
-import { EMPTY_JOURNAL } from '../lib/journal/model';
+import { createJournalController, readyState, type JournalController } from '../lib/journal/controller';
+import { EMPTY_JOURNAL, type JournalRecord } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
-import { IDLE_STATE, RADIUS_OPTIONS, type LocationState } from '../lib/location/controller';
+import { createJournalStorage, createMemoryAdapter } from '../lib/journal/storage';
+import {
+  IDLE_STATE,
+  RADIUS_OPTIONS,
+  createLocationController,
+  type LocationController,
+  type LocationState,
+} from '../lib/location/controller';
 import { LocationProvider } from '../lib/location/react';
 import { formatRoute, type RecordType } from '../lib/route';
 import { formatClockTr } from '../lib/turkish';
@@ -19,6 +28,20 @@ import { NearbyScreen } from './NearbyScreen';
 import { ProvinceScreen } from './ProvinceScreen';
 import { RecordScreen } from './RecordScreen';
 import { foodListMeta, placeMeta, venueListMeta } from './recordText';
+
+type Props = Record<string, unknown>;
+const jsx = vi.hoisted(() => ({ elements: [] as { type: string; props: Record<string, unknown> }[] }));
+
+vi.mock('react/jsx-dev-runtime', async (importOriginal) => {
+  const original = await importOriginal<typeof import('react/jsx-dev-runtime')>();
+  const jsxDEV: typeof original.jsxDEV = (type, props, ...rest) => {
+    if (typeof type === 'string') {
+      jsx.elements.push({ type, props: props as Record<string, unknown> });
+    }
+    return original.jsxDEV(type, props, ...rest);
+  };
+  return { ...original, jsxDEV };
+});
 
 function esc(value: string): string {
   return value
@@ -244,6 +267,237 @@ describe('Yakınımda: konum varken', () => {
     expect(main).not.toContain(`aria-label="${esc(strings.nearby.listLabel)}"`);
     // Yarıçap seçimi kalır: genişletilebilsin.
     expect(main).toContain('aria-pressed="true"');
+  });
+});
+
+describe('Yakınımda: tür ve durum çipleri', () => {
+  const NOW = new Date(2026, 11, 22, 15, 30);
+  const KINDS = [
+    ['all', 'Hepsi'],
+    ['yer', 'Gezilecek'],
+    ['mekan', 'Mekânlar'],
+  ] as const;
+  const STATUSES = [
+    ['all', 'Hepsi'],
+    ['unvisited', 'Gitmediklerim'],
+    ['wished', 'İstediklerim'],
+  ] as const;
+
+  const journals: JournalController[] = [];
+  afterEach(() => {
+    for (const journal of journals.splice(0)) {
+      journal.dispose();
+    }
+  });
+
+  function openJournal(entries: Record<string, JournalRecord> = {}): JournalController {
+    const journal = createJournalController({
+      storage: createJournalStorage(createMemoryAdapter(), () => NOW),
+      now: () => NOW,
+      initialState: readyState({ schemaVersion: 2, entries }),
+    });
+    journals.push(journal);
+    return journal;
+  }
+
+  function openLocation(initialState: LocationState = located()): LocationController {
+    return createLocationController({
+      source: { check: () => Promise.resolve('granted'), locate: () => Promise.reject(new Error('beklenmeyen istek')) },
+      initialState,
+    });
+  }
+
+  function draw(location: LocationController, journal: JournalController, node: ReactNode = <NearbyScreen />): string {
+    jsx.elements.length = 0;
+    return mainRegion(
+      renderToStaticMarkup(
+        <JournalProvider controller={journal}>
+          <LocationProvider controller={location}>{node}</LocationProvider>
+        </JournalProvider>,
+      ),
+    );
+  }
+
+  // Son çizimdeki düğmeye basar; grup verilirse yalnızca o çip grubunda aranır ("Hepsi" iki grupta da var).
+  function press(text: string, group?: string) {
+    let current: unknown;
+    const found: Props[] = [];
+    for (const { type, props } of jsx.elements) {
+      if (props.role === 'group') {
+        current = props['aria-label'];
+      } else if (type === 'button' && props.children === text && (group === undefined || current === group)) {
+        found.push(props);
+      }
+    }
+    expect(found, text).toHaveLength(1);
+    (found[0].onClick as () => void)();
+  }
+
+  function chips(main: string, group: string): { text: string; pressed: boolean; className: string }[] {
+    const body = new RegExp(`<div role="group" aria-label="${group}"[^>]*>([\\s\\S]*?)</div>`).exec(main)?.[1];
+    expect(body, group).toBeDefined();
+    return buttonTags(body ?? '').map((tag) => ({
+      text: />([^<]*)<\/button>$/.exec(tag)?.[1] ?? '',
+      pressed: tag.includes('aria-pressed="true"'),
+      className: /class="([^"]*)"/.exec(tag)?.[1] ?? '',
+    }));
+  }
+
+  const selected = (main: string, group: string) => chips(main, group).filter((chip) => chip.pressed).map((chip) => chip.text);
+  const hrefOf = ({ entry }: ReturnType<typeof nearbyRecords>[number]) =>
+    formatRoute({ name: 'record', plate: entry.plate, type: entry.type, id: entry.record.id });
+  const hrefs = (main: string) => list(main, strings.nearby.listLabel).hrefs;
+
+  // Merkeze 20 km'deki ilk iki yer ve ilk iki mekân: biri gidilmiş, biri istekli.
+  const near = nearbyRecords(CENTER, 20);
+  const [visitedPlace, wishedPlace] = near.filter((item) => item.entry.type === 'yer');
+  const [visitedVenue, wishedVenue] = near.filter((item) => item.entry.type === 'mekan');
+  const entries: Record<string, JournalRecord> = {
+    [`yer:${visitedPlace.entry.record.id}`]: { visits: [{ date: '2026-12-01' }] },
+    [`yer:${wishedPlace.entry.record.id}`]: { wish: '2026-12-02' },
+    [`mekan:${visitedVenue.entry.record.id}`]: { visits: [{ date: '2026-12-03' }] },
+    [`mekan:${wishedVenue.entry.record.id}`]: { wish: '2026-12-04' },
+  };
+
+  it('iki grup yarıçapın altında, adlarıyla ve yarıçap çiplerinin görünümüyle çizilir; açılışta "Hepsi" seçili', () => {
+    const main = draw(openLocation(), openJournal());
+    const groups = [...main.matchAll(/role="group" aria-label="([^"]*)"/g)].map((m) => m[1]);
+    expect(groups).toEqual(['Yarıçap', 'Tür', 'Durum']);
+    for (const [group, options] of [
+      ['Tür', KINDS],
+      ['Durum', STATUSES],
+    ] as const) {
+      expect(chips(main, group)).toEqual(
+        options.map(([value, text]) => ({ text, pressed: value === 'all', className: chipClass(value === 'all') })),
+      );
+    }
+    // En küçük dokunma hedefi (44) çip sınıfındadır.
+    expect(chipClass(false)).toContain('min-h-touch-min');
+    expect(chipClass(true)).toContain('min-h-touch-min');
+  });
+
+  for (const [kind, kindText] of KINDS) {
+    for (const [status, statusText] of STATUSES) {
+      it(`${kindText} + ${statusText}: çipler seçilir, liste ve üst etiketteki sayı süzülmüş sonuçtur`, () => {
+        const location = openLocation();
+        const journal = openJournal(entries);
+        draw(location, journal);
+        press(kindText, 'Tür');
+        press(statusText, 'Durum');
+        const main = draw(location, journal);
+        const filters: NearbyFilters = { kind, status };
+        const expected = filterNearby(near, journal.getState().journal, filters);
+        expect(expected.length).toBeGreaterThan(0);
+        expect(hrefs(main)).toEqual(expected.map(hrefOf));
+        expect(main).toContain(`>20 KM İÇİNDE ${expected.length} KAYIT</p>`);
+        expect(selected(main, 'Tür')).toEqual([kindText]);
+        expect(selected(main, 'Durum')).toEqual([statusText]);
+      });
+    }
+  }
+
+  it('"Gitmediklerim" isteklileri de içerir, "İstediklerim" yalnızca isteklileri', () => {
+    const location = openLocation();
+    const journal = openJournal(entries);
+    draw(location, journal);
+    press('Gitmediklerim', 'Durum');
+    const unvisited = hrefs(draw(location, journal));
+    expect(unvisited).toEqual(near.filter((item) => item !== visitedPlace && item !== visitedVenue).map(hrefOf));
+    expect(unvisited).toContain(hrefOf(wishedPlace));
+    press('İstediklerim', 'Durum');
+    expect(hrefs(draw(location, journal))).toEqual(
+      near.filter((item) => item === wishedPlace || item === wishedVenue).map(hrefOf),
+    );
+  });
+
+  it('yarıçap değişince ve başka ekrana gidip dönünce süzgeç korunur', () => {
+    const location = openLocation();
+    const journal = openJournal(entries);
+    draw(location, journal);
+    press('Mekânlar', 'Tür');
+    press('Gitmediklerim', 'Durum');
+    draw(location, journal);
+    press('50 km', 'Yarıçap');
+    draw(location, journal, <ProvinceScreen province={elazig} section="gezilecek" />);
+    const main = draw(location, journal);
+    const expected = filterNearby(nearbyRecords(CENTER, 50), journal.getState().journal, { kind: 'mekan', status: 'unvisited' });
+    expect(selected(main, 'Yarıçap')).toEqual(['50 km']);
+    expect(selected(main, 'Tür')).toEqual(['Mekânlar']);
+    expect(selected(main, 'Durum')).toEqual(['Gitmediklerim']);
+    expect(main).toContain(`>50 KM İÇİNDE ${expected.length} KAYIT</p>`);
+    expect(hrefs(main)).toEqual(expected.map(hrefOf));
+  });
+
+  it('süzgeçle sonuç yoksa metin ve sıfırlama düğmesi; sıfırlama iki grubu "Hepsi" yapar, yarıçap kalır', () => {
+    const location = openLocation(located({ radiusKm: 50 }));
+    const journal = openJournal();
+    draw(location, journal);
+    press('Gezilecek', 'Tür');
+    press('İstediklerim', 'Durum');
+    const empty = draw(location, journal);
+    expect(empty).toContain('>50 KM İÇİNDE 0 KAYIT</p>');
+    expect(empty).toContain('>Bu süzgeçle sonuç yok</h2>');
+    expect(buttonWithText(empty, 'Süzgeçleri sıfırla')).toContain('min-h-touch ');
+    expect(empty).not.toContain(esc(strings.nearby.emptyTitle));
+    expect(empty).not.toContain(esc(strings.nearby.emptyBody));
+    expect(empty).not.toContain('En yakın kayıt');
+    expect(empty).not.toContain(`aria-label="${esc(strings.nearby.listLabel)}"`);
+
+    press('Süzgeçleri sıfırla');
+    const main = draw(location, journal);
+    expect(selected(main, 'Yarıçap')).toEqual(['50 km']);
+    expect(selected(main, 'Tür')).toEqual(['Hepsi']);
+    expect(selected(main, 'Durum')).toEqual(['Hepsi']);
+    expect(hrefs(main)).toEqual(nearbyRecords(CENTER, 50).map(hrefOf));
+    expect(main).not.toContain('Süzgeçleri sıfırla');
+  });
+
+  it('yarıçapta hiç kayıt yokken: süzgeç "Hepsi" ise yarıçap metni, tek grup bile seçiliyse süzgeç metni', () => {
+    const location = openLocation(located({}, FAR_FROM_TURKEY));
+    const journal = openJournal();
+    const plain = draw(location, journal);
+    expect(plain).toContain('>Bu yarıçapta kayıt yok</h2>');
+    expect(plain).toContain('En yakın kayıt');
+    expect(plain).not.toContain('Bu süzgeçle sonuç yok');
+    expect(plain).not.toContain('Süzgeçleri sıfırla');
+    for (const [text, group] of [
+      ['Mekânlar', 'Tür'],
+      ['Gitmediklerim', 'Durum'],
+    ] as const) {
+      press(text, group);
+      const filtered = draw(location, journal);
+      expect(filtered).toContain('>Bu süzgeçle sonuç yok</h2>');
+      expect(filtered).not.toContain('Bu yarıçapta kayıt yok');
+      press('Süzgeçleri sıfırla');
+      expect(draw(location, journal)).toContain('>Bu yarıçapta kayıt yok</h2>');
+    }
+  });
+
+  it('listeden işaretlenen kayıt "Gitmediklerim"den çıkar, geri alınca yerine döner', () => {
+    const location = openLocation();
+    const journal = openJournal(entries);
+    draw(location, journal);
+    press('Gitmediklerim', 'Durum');
+    const before = hrefs(draw(location, journal));
+    const target = hrefOf(wishedPlace);
+    expect(before).toContain(target);
+
+    journal.addVisit('yer', wishedPlace.entry.record.id);
+    const marked = draw(location, journal);
+    expect(hrefs(marked)).toEqual(before.filter((href) => href !== target));
+    expect(marked).toContain(`>20 KM İÇİNDE ${before.length - 1} KAYIT</p>`);
+
+    journal.undo();
+    expect(hrefs(draw(location, journal))).toEqual(before);
+  });
+
+  it('konum yokken süzgeç seçili kalmış olsa da çip çizilmez', () => {
+    for (const status of ['idle', 'prompt', 'denied', 'off', 'error', 'locating'] as const) {
+      const main = draw(openLocation({ ...IDLE_STATE, status, filters: { kind: 'yer', status: 'wished' } }), openJournal());
+      expect(main, status).not.toContain('role="group"');
+      expect(main, status).not.toContain('aria-pressed');
+      expect(main, status).not.toContain('Bu süzgeçle sonuç yok');
+    }
   });
 });
 
