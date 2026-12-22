@@ -10,10 +10,10 @@ export interface BackupRecord {
   readonly fingerprint: string;
 }
 
-// İzinli değerler; ilki varsayılandır.
-const THEMES = ['light', 'dark', 'system'] as const;
-const TEXT_SIZES = ['normal', 'large', 'largest'] as const;
-const CONTRASTS = ['normal', 'high'] as const;
+// İzinli değerler, Ayarlar'daki çip sırasıyla; ilki varsayılandır.
+export const THEMES = ['light', 'dark', 'system'] as const;
+export const TEXT_SIZES = ['normal', 'large', 'largest'] as const;
+export const CONTRASTS = ['normal', 'high'] as const;
 
 // "system": telefonun tercihi (lib/appearance.ts çözer).
 export type ThemeChoice = (typeof THEMES)[number];

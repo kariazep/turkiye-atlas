@@ -19,6 +19,8 @@ interface ChipProps {
   // Verilmezse çip seçilen bir şey değil, dokunulan bir öneridir (aria-pressed yazılmaz).
   selected?: boolean;
   onClick: () => void;
+  // Pasif çip soluk çizilir ve dokunuşa yanıt vermez.
+  disabled?: boolean;
   surface?: ChipSurface;
   // Yalnızca yerleşim (genişlik, hizalama, satır kırma).
   className?: string;
@@ -26,10 +28,10 @@ interface ChipProps {
 }
 
 // Dokunulan seçim: yarıçap, süzgeç, bölüm seçici ve formdaki seçenekler.
-export function Chip({ selected, onClick, surface, className, children }: ChipProps) {
-  const look = chipClass(selected === true, surface);
+export function Chip({ selected, onClick, disabled, surface, className, children }: ChipProps) {
+  const look = [chipClass(selected === true, surface), disabled && 'disabled:opacity-50', className].filter(Boolean).join(' ');
   return (
-    <button type="button" aria-pressed={selected} onClick={onClick} className={className ? `${look} ${className}` : look}>
+    <button type="button" aria-pressed={selected} disabled={disabled} onClick={onClick} className={look}>
       {children}
     </button>
   );

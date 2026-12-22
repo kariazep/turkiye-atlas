@@ -442,6 +442,16 @@ export const strings = {
       `Yedekteki ${count} kayıt yüklendi ama dosyaya kaydedilemedi; alttaki Yeniden dene düğmesine bas.`,
     copyFailed: 'Şimdiki defterin kopyası yazılamadı; geri yükleme yapılmadı.',
     restoreBlocked: 'Değişiklikler şu an kaydedilemediği için geri yükleme yapılamıyor. Uygulamayı kapatıp yeniden aç.',
+    // Görünüm çipleri; grup etiketi aynı zamanda grubun ekran okuyucu adıdır.
+    appearance: {
+      label: 'GÖRÜNÜM',
+      themeLabel: 'TEMA',
+      themes: { light: 'Açık', dark: 'Koyu', system: 'Telefonla aynı' },
+      textSizeLabel: 'YAZI BOYU',
+      textSizes: { normal: 'Normal', large: 'Büyük', largest: 'En büyük' },
+      contrastLabel: 'YÜKSEK KONTRAST',
+      contrasts: { normal: 'Kapalı', high: 'Açık' },
+    },
     sourcesLabel: 'KAYNAKLAR',
     sourcesLink: 'Kaynaklar ve lisanslar',
     // SÜRÜM satırının üstündeki bağlantı.
