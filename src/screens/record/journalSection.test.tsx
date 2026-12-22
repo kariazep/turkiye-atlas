@@ -280,7 +280,13 @@ describe('ziyaretler', () => {
     const { controller } = open({ [`yer:${PLACE}`]: { visits: [{ date: '2026-10-01', note: 'Gün batımında.' }] } });
     const markup = renderToStaticMarkup(
       <JournalProvider controller={controller}>
-        <MarkSheetContent target={{ type: 'yer', id: PLACE, form: { index: 0, isNew: false } }} titleId="b" onDone={() => {}} />
+        <MarkSheetContent
+          target={{ type: 'yer', id: PLACE, form: { index: 0, isNew: false } }}
+          titleId="b"
+          isArmed={() => true}
+          onMarkVenue={() => {}}
+          onDone={() => {}}
+        />
       </JournalProvider>,
     );
     const date = /<input [^>]*type="date"[^>]*>/.exec(markup)?.[0] ?? '';
