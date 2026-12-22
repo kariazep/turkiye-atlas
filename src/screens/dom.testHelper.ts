@@ -27,6 +27,8 @@ export class FakeNode {
   get firstChild(): FakeNode | null { return this.childNodes[0] ?? null; }
   get lastChild(): FakeNode | null { return this.childNodes.at(-1) ?? null; }
   get isConnected(): boolean { return fakeDocument.contains(this); }
+  // <select>: react-dom seçili seçeneği buradan işaretler.
+  get options() { return this.descendants().filter((node) => node.nodeName === 'OPTION'); }
   get open() { return this.attributes.has('open'); }
   get textContent(): string { return this.nodeValue ?? this.childNodes.map((node) => node.textContent).join(''); }
   set textContent(text: string) {

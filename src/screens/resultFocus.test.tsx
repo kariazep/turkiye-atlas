@@ -1,0 +1,150 @@
+// Yakınımda ve Ara: sonuç sayısının ekran okuyucuya duyurulması ve "Süzgeçleri sıfırla"dan sonraki odak. Gerçek
+// react-dom istemcisi küçük bir DOM taklidiyle çalışır; ekran okuyucunun okuyuşu telefonda denenir.
+import { act, type ReactNode } from 'react';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { mount, page, type FakeNode } from './dom.testHelper';
+import { readyState } from '../lib/journal/controller';
+import { EMPTY_JOURNAL } from '../lib/journal/model';
+import { JournalProvider } from '../lib/journal/react';
+import { IDLE_STATE, createLocationController, type LocationController, type LocationState } from '../lib/location/controller';
+import { LocationProvider } from '../lib/location/react';
+import type { LocationSource } from '../lib/location/source';
+import { DEFAULT_FILTERS, type SearchFilters } from '../lib/search';
+import { SearchProvider, createSearchStore } from '../lib/searchState';
+import { NearbyScreen } from './NearbyScreen';
+import { SearchScreen } from './SearchScreen';
+
+let cleanup: (() => void)[] = [];
+
+beforeEach(() => {
+  page.activeElement = page.body;
+});
+
+afterEach(() => {
+  cleanup.forEach((run) => run());
+  cleanup = [];
+});
+
+const ELAZIG = { lat: 38.6748, lon: 39.2225 };
+// Türkiye'den binlerce kilometre uzak: hiçbir yarıçapta kayıt yoktur.
+const FAR = { lat: 0, lon: 0 };
+
+function show(node: ReactNode) {
+  cleanup.push(mount(<JournalProvider initialState={readyState(EMPTY_JOURNAL)}>{node}</JournalProvider>));
+}
+
+function showNearby(origin = ELAZIG, patch: Partial<LocationState> = {}): LocationController {
+  const controller = createLocationController({
+    // Konum hazır verilir; kaynak hiç çağrılmaz.
+    source: {} as LocationSource,
+    initialState: { ...IDLE_STATE, status: 'ready', position: { ...origin, accuracy: 12, at: 0 }, ...patch },
+  });
+  controller.init = () => Promise.resolve();
+  show(
+    <LocationProvider controller={controller}>
+      <NearbyScreen />
+    </LocationProvider>,
+  );
+  return controller;
+}
+
+function showSearch(query: string, filters: Partial<SearchFilters>) {
+  show(
+    <SearchProvider store={createSearchStore({ query, filters: { ...DEFAULT_FILTERS, ...filters } })}>
+      <SearchScreen />
+    </SearchProvider>,
+  );
+}
+
+const all = (matches: (node: FakeNode) => boolean) => page.descendants().filter(matches);
+const live = () => all((node) => node.attributes.get('aria-live') === 'polite');
+
+function tap(text: string) {
+  const [target, ...others] = all((node) => node.nodeName === 'BUTTON' && node.textContent === text);
+  expect(others, text).toEqual([]);
+  return act(async () => {
+    target.focus();
+    target.dispatch('click');
+  });
+}
+
+// Bölgenin yazısını taşıyan düğümü izler: her yazma sayılır, aynı metnin yeniden yazılması da.
+function countWrites(region: FakeNode): () => number {
+  const text = region.descendants().find((node) => node.nodeType === 3) as FakeNode;
+  let value = text.nodeValue;
+  let writes = 0;
+  Object.defineProperty(text, 'nodeValue', {
+    get: () => value,
+    set: (next: string) => {
+      value = next;
+      writes += 1;
+    },
+  });
+  return () => {
+    // Düğüm yerinde kalmazsa sayaç hiçbir şey görmezdi.
+    expect(region.contains(text)).toBe(true);
+    return writes;
+  };
+}
+
+describe('Yakınımda: sonuç sayısının duyurulması', () => {
+  it('süzgeç ve yarıçap değişince aynı duyuru bölgesinin metni değişir', async () => {
+    showNearby();
+    const [region, ...others] = live();
+    expect(others).toEqual([]);
+    const first = region.textContent;
+    expect(first).toMatch(/^20 KM İÇİNDE \d+ KAYIT$/);
+    await tap('Mekânlar');
+    const second = region.textContent;
+    expect(second).toMatch(/^20 KM İÇİNDE \d+ KAYIT$/);
+    expect(second).not.toBe(first);
+    await tap('5 km');
+    expect(region.textContent).toMatch(/^5 KM İÇİNDE \d+ KAYIT$/);
+    expect(live()[0] === region).toBe(true);
+  });
+
+  it('sayı değişmediyse bölge yeniden yazılmaz', async () => {
+    const controller = showNearby();
+    const [region] = live();
+    const writes = countWrites(region);
+    const before = region.textContent;
+    // Boş defterde her kayıt gidilmemiştir: süzgeç değişir, sayı aynı kalır.
+    await tap('Gitmediklerim');
+    expect(controller.getState().filters.status).toBe('unvisited');
+    expect(region.textContent).toBe(before);
+    expect(writes()).toBe(0);
+    await tap('İstediklerim');
+    expect(region.textContent).toBe('20 KM İÇİNDE 0 KAYIT');
+    expect(writes()).toBe(1);
+  });
+});
+
+describe('"Süzgeçleri sıfırla"dan sonra odak', () => {
+  it('Yakınımda: sonuç sayısı satırındadır ve satır yeni sayıyı yazar', async () => {
+    showNearby(ELAZIG, { filters: { kind: 'all', status: 'wished' } });
+    await tap('Süzgeçleri sıfırla');
+    expect(page.activeElement === live()[0]).toBe(true);
+    expect(page.activeElement.textContent).toMatch(/^20 KM İÇİNDE [1-9]\d* KAYIT$/);
+  });
+
+  it('Yakınımda: sıfırlanınca liste yine boşsa da oradadır', async () => {
+    showNearby(FAR, { filters: { kind: 'yer', status: 'all' } });
+    await tap('Süzgeçleri sıfırla');
+    expect(page.activeElement.textContent).toBe('20 KM İÇİNDE 0 KAYIT');
+  });
+
+  it('Ara: arama kutusundadır; sonuç gelse de, liste yine boş kalsa da, sorgu boş olsa da', async () => {
+    const cases: [string, Partial<SearchFilters>][] = [
+      ['harput', { status: 'wished' }],
+      ['qqqq', { kind: 'yer' }],
+      ['', { status: 'wished' }],
+    ];
+    for (const [query, filters] of cases) {
+      showSearch(query, filters);
+      await tap('Süzgeçleri sıfırla');
+      // Ekrandaki tek metin alanı arama kutusudur.
+      expect(page.activeElement === page.querySelector('input'), query).toBe(true);
+      cleanup.splice(0).forEach((run) => run());
+    }
+  });
+});

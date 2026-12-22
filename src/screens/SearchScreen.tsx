@@ -1,4 +1,4 @@
-import { useId, useRef, type ReactNode } from 'react';
+import { useId, useRef, type ReactNode, type RefObject } from 'react';
 import { Chip, ChipGroup } from '../components/Chip';
 import { EmptyArt } from '../components/EmptyArt';
 import { RecordIcon } from '../components/RecordIcon';
@@ -38,21 +38,26 @@ function recordRoute(hit: RecordHit): Route {
 // diske, tarayıcı deposuna ya da adrese yazılmaz. Arama bir sekme değildir; alt gezinmede hiçbir öğe etkin değil.
 export function SearchScreen() {
   const search = useSearch();
+  const inputRef = useRef<HTMLInputElement>(null);
+  // Dokunulan düğme kaybolur; odak, sonuç olmasa da ekranda olan arama kutusuna alınır.
+  const resetFilters = () => {
+    search.resetFilters();
+    inputRef.current?.focus();
+  };
   return (
     <Screen nav={null}>
       <ScreenHeader search={false}>
         <h1 className="font-serif text-title font-semibold text-ink">{strings.search.title}</h1>
       </ScreenHeader>
-      <SearchBox search={search} />
+      <SearchBox search={search} inputRef={inputRef} />
       <Filters search={search} />
-      <Results search={search} />
+      <Results search={search} onResetFilters={resetFilters} />
     </Screen>
   );
 }
 
-function SearchBox({ search }: { search: SearchApi }) {
+function SearchBox({ search, inputRef }: { search: SearchApi; inputRef: RefObject<HTMLInputElement | null> }) {
   const inputId = useId();
-  const inputRef = useRef<HTMLInputElement>(null);
   const clear = () => {
     search.setQuery('');
     inputRef.current?.focus();
@@ -158,7 +163,7 @@ function Filters({ search }: { search: SearchApi }) {
   );
 }
 
-function Results({ search }: { search: SearchApi }) {
+function Results({ search, onResetFilters }: { search: SearchApi; onResetFilters: () => void }) {
   const { journal } = useJournal();
   const { query, filters } = search;
   // Hiç sorgu ve süzgeç yokken liste yerine kısa yönlendirme.
@@ -173,7 +178,7 @@ function Results({ search }: { search: SearchApi }) {
       <div aria-live="polite" className="px-margin pb-2">
         <LabelLine>{strings.search.countLabel(total)}</LabelLine>
       </div>
-      {total === 0 ? <NoResults filters={filters} onReset={search.resetFilters} /> : null}
+      {total === 0 ? <NoResults filters={filters} onReset={onResetFilters} /> : null}
       {provinceHits.length > 0 ? (
         <>
           <GroupLabel>{strings.search.provincesGroup}</GroupLabel>

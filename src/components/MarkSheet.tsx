@@ -493,7 +493,7 @@ function VisitForm({
             setNoteDraft(event.target.value);
             update({ note: event.target.value });
           }}
-          className="w-full border border-ink-muted bg-transparent p-3 font-sans text-body text-ink placeholder:text-ink-muted"
+          className="min-h-touch w-full border border-ink-muted bg-transparent p-3 font-sans text-body text-ink placeholder:text-ink-muted"
         />
       </div>
       <button

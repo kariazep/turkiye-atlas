@@ -34,7 +34,7 @@ export function RecordRow({ to, name, meta, icon, tags = [], text, extra, markab
   const showMark = markable && to.name === 'record';
   return (
     <li className="group flex items-stretch">
-      <Link to={to} className={`flex min-w-0 flex-1 pl-margin active:bg-paper-alt ${showMark ? '' : 'pr-margin'}`}>
+      <Link to={to} className={`flex min-h-touch min-w-0 flex-1 pl-margin active:bg-paper-alt ${showMark ? '' : 'pr-margin'}`}>
         <span className="flex min-h-touch min-w-0 flex-1 gap-inline border-b border-divider py-3 group-last:border-b-0">
           {/* Kutu adın bir satırı kadar yüksektir; yazı boyu büyüse de simge ilk satırın ortasında kalır. */}
           {icon ? <span className="flex h-(--text-item--line-height) shrink-0 items-center">{icon}</span> : null}
