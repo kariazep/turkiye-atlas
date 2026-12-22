@@ -31,6 +31,7 @@ const REAL = {
   results: '24 SONUÇ',
   neighbors: ['Meryem Ana Kilisesi', 'Kahve Fincanı Müzesi', 'Harput Ulu Camii', 'Sarahatun Camii', 'Şefik Gül Kültür Evi'],
   venue: 'Ensar Lokantası',
+  otherDistrict: { place: 'Palu Kalesi ve Eski Palu', name: 'Palu', link: 'Palu ilçesinde 2 kayıt daha', results: '3 SONUÇ' },
   withoutDistrict: ['Van Gölü', 'Munzur Vadisi Milli Parkı', 'Pülümür Vadisi', 'Hacı Milcan Et Lokantası'],
 };
 const LOCATED: LocationState = {
@@ -176,4 +177,13 @@ it.each([['yer', REAL.castle], ['mekân', hashOf(REAL.venue)]])('erişilebilirli
   for (const problems of [touchProblems, widthProblems, nameProblems, kindIconProblems, headingProblems, textProblems]) {
     expect(problems(root)).toEqual([]);
   }
+});
+
+it('“Merkez” olmayan ilçede bağlantı o ilçeyi açar', async () => {
+  const { store } = open(hashOf(REAL.otherDistrict.place));
+  const link = districtLink();
+  expect(link?.textContent).toBe(REAL.otherDistrict.link);
+  await act(async () => void link?.dispatch('click'));
+  expect(store.getState().filters).toEqual({ ...DEFAULT_ATLAS_FILTERS, province: ELAZIG, district: REAL.otherDistrict.name });
+  expect(all('div').find((node) => node.attributes.get('aria-live') === 'polite')?.textContent).toBe(REAL.otherDistrict.results);
 });

@@ -1,5 +1,5 @@
 import type { RefObject } from 'react';
-import { chipClass } from '../../components/Chip';
+import { CHIP_WRAP, chipClass } from '../../components/Chip';
 import type { SelectedFilter } from '../../components/filterText';
 import { Picker } from '../../components/Picker';
 import type { SearchSort } from '../../lib/searchCore';
@@ -59,7 +59,7 @@ export function SearchTools({ selected, sort, sorts, filtersButtonRef, onOpenFil
                 onClear(key);
                 filtersButtonRef.current?.focus();
               }}
-              className={`${chipClass(true)} max-w-full gap-2 text-left wrap-anywhere`}
+              className={`${chipClass(true)} ${CHIP_WRAP} gap-2`}
             >
               {name}
               <svg

@@ -26,8 +26,6 @@ export interface SearchState {
   readonly sort: SearchSort;
   // En çok kaç kayıt satırı çizilir.
   readonly rowLimit: number;
-  // Ara'dan son çıkış bir kayda ya da ile gidiş miydi (işaret sayfasından da olabilir); geri dönünce arama kutusu kendiliğinden odaklanmaz.
-  readonly leftToResult: boolean;
 }
 
 export const INITIAL_SEARCH_STATE: SearchState = Object.freeze({
@@ -35,7 +33,6 @@ export const INITIAL_SEARCH_STATE: SearchState = Object.freeze({
   filters: DEFAULT_ATLAS_FILTERS,
   sort: DEFAULT_SEARCH_SORT,
   rowLimit: ROW_STEP,
-  leftToResult: false,
 });
 
 export interface SearchActions {
@@ -54,7 +51,6 @@ export interface SearchActions {
   resetFilters: () => void;
   setSort: (sort: SearchSort) => void;
   showMoreRows: () => void;
-  setLeftToResult: (left: boolean) => void;
   // Ara'yı yalnızca bu il ve ilçeyle başlatır: sorgu boş, geri kalan her şey açılıştaki hâlinde.
   openDistrict: (plate: number, district: string) => void;
 }
@@ -104,7 +100,6 @@ export function createSearchStore(initialState: Partial<SearchState> = {}): Sear
     resetFilters: () => refine({ filters: DEFAULT_ATLAS_FILTERS }),
     setSort: (sort) => refine({ sort }),
     showMoreRows: () => update({ rowLimit: state.rowLimit + ROW_STEP }),
-    setLeftToResult: (leftToResult) => update({ leftToResult }),
     openDistrict: (plate, district) => {
       const month = thisMonth();
       const inProvince = changeFilter(DEFAULT_ATLAS_FILTERS, 'province', plate, month);
@@ -118,8 +113,7 @@ function sameState(a: SearchState, b: SearchState): boolean {
     a.query === b.query &&
     sameFilters(a.filters, b.filters) &&
     a.sort === b.sort &&
-    a.rowLimit === b.rowLimit &&
-    a.leftToResult === b.leftToResult
+    a.rowLimit === b.rowLimit
   );
 }
 

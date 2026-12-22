@@ -169,3 +169,21 @@ describe('Yakınımda: günün kaydı', () => {
     unmount();
   });
 });
+
+describe('Yakınımda: günün kaydı Türkiye saatinde', () => {
+  beforeEach(() => {
+    vi.stubEnv('TZ', 'Europe/Istanbul');
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it('gece yarısından hemen sonra, evrensel saatte hâlâ dünken, yeni günün kaydı çıkar', () => {
+    vi.setSystemTime(new Date('2026-12-22T21:30:00Z'));
+    // Saat dilimi gerçekten değişti: telefonda 23 Aralık 00.30.
+    expect([new Date().getDate(), new Date().getHours()]).toEqual([23, 0]);
+    expect(daily('2026-12-23')).not.toBe(daily('2026-12-22'));
+    expectRow(draw(), daily('2026-12-23'));
+  });
+});

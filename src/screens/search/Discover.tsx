@@ -13,7 +13,7 @@ const MONTH_ROWS = 3;
 
 // "Bu ay": mevsimi gelen ilk üç kayıt; hepsi "Bu ay" süzgecindedir. Kayıt yoksa çizilmez.
 export function ThisMonth({ filtersButtonRef }: { filtersButtonRef: RefObject<HTMLButtonElement | null> }) {
-  const { setPractical, setLeftToResult } = useSearch();
+  const { setPractical } = useSearch();
   const month = monthOf(todayIso(new Date()));
   const records = recordsOfMonth(month);
   if (records.length === 0) {
@@ -31,7 +31,6 @@ export function ThisMonth({ filtersButtonRef }: { filtersButtonRef: RefObject<HT
             hit={record}
             match={null}
             origin={null}
-            onOpen={() => setLeftToResult(true)}
           />
         ))}
       </ul>
@@ -58,14 +57,12 @@ export function ThisMonth({ filtersButtonRef }: { filtersButtonRef: RefObject<HT
 export function Lucky({ random = Math.random }: { random?: () => number }) {
   const { status, journal } = useJournal();
   const { navigate } = useNavigation();
-  const { setLeftToResult } = useSearch();
   if (randomUnvisited(journal, 0) === undefined) {
     return null;
   }
   const openRandom = () => {
     const chosen = randomUnvisited(journal, random());
     if (chosen) {
-      setLeftToResult(true);
       navigate({ name: 'record', plate: chosen.plate, type: chosen.type, id: chosen.record.id });
     }
   };

@@ -1,4 +1,4 @@
-import { useCallback, useDeferredValue, useEffect, useId, useMemo, useRef, useState, type RefObject } from 'react';
+import { useCallback, useDeferredValue, useId, useMemo, useRef, useState, type RefObject } from 'react';
 import { FilterSheet } from '../components/FilterSheet';
 import { selectedFilters } from '../components/filterText';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
@@ -6,6 +6,7 @@ import { useCloseGuard } from '../components/useCloseGuard';
 import { todayIso } from '../lib/journal/model';
 import { useJournal } from '../lib/journal/react';
 import { useLocation } from '../lib/location/react';
+import { useNavigation } from '../lib/navigation';
 import { usePrefs } from '../lib/prefs/react';
 import { queryWords } from '../lib/search';
 import { availableSorts, effectiveSort, searchAtlas, searchProvinceNames, sortResults } from '../lib/searchCore';
@@ -35,7 +36,8 @@ const isIdle = (query: string, filters: AtlasFilters) =>
 // Arama bir sekme değildir; alt gezinmede hiçbir öğe etkin değil.
 export function SearchScreen() {
   const search = useSearch();
-  const { clearFilter, resetFilters, setLeftToResult } = search;
+  const { clearFilter, resetFilters } = search;
+  const { restored } = useNavigation();
   const { journal } = useJournal();
   const { position } = useLocation();
   const { addRecentSearch } = usePrefs();
@@ -57,9 +59,8 @@ export function SearchScreen() {
   };
   const sort = effectiveSort(search.sort, sortContext);
 
-  // Kutu yalnızca boş Ara'ya yeni girilince odaklanır; öteki açılışlarda klavye içeriğin üstüne açılmasın.
-  const [autoFocus] = useState(() => !search.leftToResult && isIdle(search.query, filters));
-  useEffect(() => setLeftToResult(false), [setLeftToResult]);
+  // Kutu yalnızca boş Ara'ya yeni girilince odaklanır; geri dönüşte ve öteki açılışlarda klavye içeriğin üstüne açılmasın.
+  const [autoFocus] = useState(() => !restored && isIdle(search.query, filters));
 
   // Sonuçlar ertelenir: yazarken kutu takılmaz.
   const shownQuery = useDeferredValue(search.query);
@@ -68,9 +69,8 @@ export function SearchScreen() {
   const shownLimit = useDeferredValue(search.rowLimit);
   // Kaydedilen, dokunulan sonucu getiren sorgudur. Yazarken değişen sorguya bağlansaydı eski liste yeniden çizilirdi.
   const onOpenResult = useCallback(() => {
-    setLeftToResult(true);
     void addRecentSearch(shownQuery);
-  }, [setLeftToResult, addRecentSearch, shownQuery]);
+  }, [addRecentSearch, shownQuery]);
   const idle = isIdle(shownQuery, shownFilters);
   const needed = !idle || sheetOpen;
   const provinceHits = useMemo(

@@ -28,10 +28,9 @@ import { useJournal } from '../lib/journal/react';
 import { useNavigation } from '../lib/navigation';
 import { closeDialog, openDialog, registerOverlay, rescueFocus } from '../lib/overlay';
 import { sameRoute, type RecordType } from '../lib/route';
-import { useSearch } from '../lib/searchState';
 import { formatDateTr } from '../lib/turkish';
 import { strings } from '../strings';
-import { Chip } from './Chip';
+import { CHIP_WRAP, Chip } from './Chip';
 import {
   MarkSheetActionsContext,
   MarkSheetStatusContext,
@@ -57,8 +56,6 @@ const BUTTON_BASE =
 const PRIMARY_BUTTON = `${BUTTON_BASE} bg-accent text-on-accent disabled:opacity-50`;
 const OUTLINE_BUTTON = `${BUTTON_BASE} border border-accent bg-transparent text-accent active:bg-paper`;
 const TEXT_BUTTON = 'min-h-touch min-w-touch-min font-sans text-body';
-// Uzun ad ve metin çipin içinde alt satıra geçer.
-const CHIP_LAYOUT = 'max-w-full py-1.5 text-left wrap-anywhere';
 const LABEL = 'font-sans text-label font-semibold tracking-label text-ink-muted';
 // Çizgi divider değil ink-muted: boş alan paper-alt zeminde seçilebilsin.
 const LINE_INPUT = 'min-h-touch w-full border-0 border-b border-ink-muted bg-transparent font-sans text-body text-ink';
@@ -248,8 +245,7 @@ export function MarkSheetContent({
 }: MarkSheetContentProps) {
   const { journal, setWish } = useJournal();
   const { openNewVisit } = useMarkSheet();
-  const { route, navigate } = useNavigation();
-  const { setLeftToResult } = useSearch();
+  const { navigate } = useNavigation();
   const { type, id } = target;
   const located = locateRecord(type, id);
   const view = sheetView(journal, target);
@@ -308,10 +304,6 @@ export function MarkSheetContent({
           onOpenRecord={() => {
             if (isArmed()) {
               onDone();
-              // Ara'dan kayda gidilirse, geri dönünce arama kutusu kendiliğinden odaklanmaz.
-              if (route.name === 'search') {
-                setLeftToResult(true);
-              }
               navigate({ name: 'record', plate: atlas.province, type, id });
             }
           }}
@@ -457,7 +449,7 @@ function VisitForm({
                     changeWith(value);
                   }
                 }}
-                className={CHIP_LAYOUT}
+                className={CHIP_WRAP}
               >
                 {value}
               </Chip>
@@ -569,7 +561,7 @@ function WhereField({
                   setDraft('');
                 }
               }}
-              className={CHIP_LAYOUT}
+              className={CHIP_WRAP}
             >
               {venue.name}
             </Chip>

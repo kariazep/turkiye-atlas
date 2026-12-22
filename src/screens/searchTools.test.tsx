@@ -2,7 +2,7 @@
 // react-dom istemcisi küçük bir DOM taklidiyle çalışır; klavye, taşma ve telefonun açılır listesi telefonda denenir.
 import { act } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { FakeNode, browserBack, mount, page } from './dom.testHelper';
+import { FakeNode, browserBack, enterAddress, mount, page } from './dom.testHelper';
 import { chipClass } from '../components/Chip';
 import { selectedFilters } from '../components/filterText';
 import { provinces } from '../data/provinces';
@@ -725,7 +725,7 @@ describe('arama kutusunun kendiliğinden odağı', () => {
     await browserBack(ARA);
     expect(isFocused(input())).toBe(false);
     await browserBack('#/defterim');
-    await browserBack(ARA);
+    await enterAddress(ARA);
     expect(isFocused(input())).toBe(true);
   });
 });

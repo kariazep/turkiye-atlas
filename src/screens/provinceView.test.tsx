@@ -333,13 +333,14 @@ describe('seçimlerin ömrü', () => {
     const { store, write } = open(PLACES);
     const replace = vi.spyOn(window.history, 'replaceState');
     const push = vi.spyOn(window.history, 'pushState');
+    const address = window.location.hash;
     await choose('İlçe', 'Palu (3)');
     await choose('Sırala', 'İlçeye göre');
     expect(store.getState()).toEqual({ sorts: { gezilecek: 'byDistrict' }, districts: { '23/gezilecek': 'Palu' } });
     expect(write).not.toHaveBeenCalled();
     expect(replace).not.toHaveBeenCalled();
     expect(push).not.toHaveBeenCalled();
-    expect(window.location.hash).toBe(PLACES);
+    expect(window.location.hash).toBe(address);
     expect(createProvinceViewStore().getState()).toEqual(INITIAL_PROVINCE_VIEW);
     expect(INITIAL_PROVINCE_VIEW).toEqual({ sorts: {}, districts: {} });
   });
@@ -394,5 +395,27 @@ describe('konum sonradan gelince', () => {
     expect(selectedOf('Sırala')).toEqual(['Yakından uzağa']);
     await choose('Sırala', 'Ada göre');
     expect(lists()[0].names).toEqual(placeNames(atlas.places));
+  });
+});
+
+describe('seçimin görünümü ve sayaç', () => {
+  it('ilçe seçilince ilçe listesi vurgu rengine geçer, “Tüm ilçeler”de döner; sıralama listesi hiç geçmez', async () => {
+    open(PLACES);
+    const look = (label: string) =>
+      (picker(label)?.attributes.get('class') ?? '').split(' ').filter((name) => /^(border|text)-(accent|ink)$/.test(name));
+    const idle = ['border-ink', 'text-ink'];
+    expect(look('İlçe')).toEqual(idle);
+    await choose('İlçe', 'Palu (3)');
+    expect(look('İlçe')).toEqual(['border-accent', 'text-accent']);
+    await choose('Sırala', 'Türe göre');
+    expect(look('Sırala')).toEqual(idle);
+    await choose('İlçe', 'Tüm ilçeler');
+    expect(look('İlçe')).toEqual(idle);
+  });
+
+  it('tek ziyareti olan kayıt da grup sayacında sayılır', async () => {
+    open(PLACES, { entries: { [`yer:${PALU_VISITED.id}`]: { visits: [{ date: '2026-12-01' }] } } });
+    await choose('Sırala', 'İlçeye göre');
+    expect(groupTitles()).toContainEqual(['PALU · 1/3', 'Palu: 3 kayıt, 1 işaretli']);
   });
 });

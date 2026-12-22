@@ -388,13 +388,13 @@ describe('arama durumu bellekte korunur', () => {
       run();
       expect(listener).toHaveBeenCalledTimes(index + 1);
     });
-    for (const run of [() => store.setQuery('kofte'), () => store.setSort('name'), () => store.setLeftToResult(true)]) {
+    for (const run of [() => store.setQuery('kofte'), () => store.setSort('name')]) {
       listener.mockClear();
       run();
       run();
       expect(listener).toHaveBeenCalledTimes(1);
     }
-    expect(store.getState()).toEqual({ query: 'kofte', filters: expected, sort: 'name', rowLimit: ROW_STEP, leftToResult: true });
+    expect(store.getState()).toEqual({ query: 'kofte', filters: expected, sort: 'name', rowLimit: ROW_STEP });
     listener.mockClear();
     unsubscribe();
     store.setQuery('');
@@ -416,9 +416,8 @@ describe('arama durumu bellekte korunur', () => {
       change(store);
       expect(store.getState().rowLimit).toBe(ROW_STEP);
       store.showMoreRows();
-      // Aynı değer yeniden verilince ve bir sonuca gidince açılmış satırlar kalır.
+      // Aynı değer yeniden verilince açılmış satırlar kalır.
       change(store);
-      store.setLeftToResult(true);
       expect(store.getState().rowLimit).toBe(2 * ROW_STEP);
     }
     const store = createSearchStore({ query: 'kofte', sort: 'name' });

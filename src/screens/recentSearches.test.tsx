@@ -3,6 +3,7 @@
 import { act } from 'react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { FakeNode, browserBack, mount, page } from './dom.testHelper';
+import { CHIP_WRAP } from '../components/Chip';
 import { MarkSheetProvider } from '../components/MarkSheet';
 import { readyState } from '../lib/journal/controller';
 import { EMPTY_JOURNAL } from '../lib/journal/model';
@@ -215,7 +216,7 @@ it('düğmeler hedef sınıflıdır; uzun arama kesilmez, sarılır; erişilebil
   expect(headingProblems(root)).toEqual([]);
   expect(textProblems(root)).toEqual([]);
   const long = descendants(root).find((item) => item.tag === 'button' && textOf(item) === LONG)!;
-  expect(classesOf(long)).toEqual(expect.arrayContaining(['min-h-touch-min', 'max-w-full', 'wrap-anywhere']));
+  expect(classesOf(long)).toEqual(expect.arrayContaining(['min-h-touch-min', ...CHIP_WRAP.split(' ')]));
   expect(classesOf(long).filter((name) => /^(truncate|line-clamp|whitespace-nowrap|h-)/.test(name))).toEqual([]);
   expect(classesOf(long.parent!)).toContain('flex-wrap');
 });

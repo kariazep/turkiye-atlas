@@ -15,6 +15,9 @@ export function chipClass(selected: boolean, surface: ChipSurface = 'paper'): st
   return `${CHIP_BASE} ${selected ? CHIP_SELECTED : CHIP_IDLE[surface]}`;
 }
 
+// Uzun yazı kesilmez, çipin içinde alt satıra geçer; dikey boşluk iki satırlı yazıyı çerçeveden ayırır.
+export const CHIP_WRAP = 'max-w-full py-1.5 text-left wrap-anywhere';
+
 interface ChipProps {
   // Verilmezse çip seçilen bir şey değil, dokunulan bir öneridir (aria-pressed yazılmaz).
   selected?: boolean;

@@ -142,7 +142,7 @@ interface ResultRowProps {
   hit: RecordHit;
   match: RecordMatch | null;
   origin: Coordinates | null;
-  onOpen: () => void;
+  onOpen?: () => void;
   linkRef?: Ref<HTMLAnchorElement>;
 }
 

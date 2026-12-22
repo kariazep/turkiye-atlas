@@ -1,5 +1,5 @@
 import type { RefObject } from 'react';
-import { Chip, ChipGroup } from '../../components/Chip';
+import { CHIP_WRAP, Chip, ChipGroup } from '../../components/Chip';
 import { LabelLine } from '../../components/Screen';
 import { recentSearchesOf } from '../../lib/prefs/prefs';
 import { usePrefs } from '../../lib/prefs/react';
@@ -45,8 +45,7 @@ export function RecentSearches({ inputRef }: RecentSearchesProps) {
               setQuery(text);
               inputRef.current?.focus();
             }}
-            // Uzun arama kesilmez, çipin içinde alt satıra geçer.
-            className="max-w-full text-left wrap-anywhere"
+            className={CHIP_WRAP}
           >
             {text}
           </Chip>

@@ -1,7 +1,7 @@
 // Ara'nın yazmadan önceki hâlinde "BU AY" bölümü ve "Şansıma" düğmesi: gerçek atlas verisiyle, küçük DOM taklidinde.
 import { act, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { FakeNode, browserBack, mount, page } from './dom.testHelper';
+import { FakeNode, browserBack, enterAddress, mount, page } from './dom.testHelper';
 import { MarkSheetProvider } from '../components/MarkSheet';
 import { RecordRow } from '../components/RecordRow';
 import { discoverCandidates, randomUnvisited, recordsOfMonth, type DiscoverRecord } from '../lib/discover';
@@ -206,7 +206,7 @@ describe('işaret sayfasındaki “Kaydı aç”', () => {
     expect(names()).toEqual(REAL.july);
     expect(page.activeElement).toBe(page.body);
     await browserBack('#/harita');
-    await browserBack(ARA);
+    await enterAddress(ARA);
     expect(page.activeElement).toBe(input());
   });
 
