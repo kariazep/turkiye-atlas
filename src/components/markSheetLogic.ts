@@ -1,4 +1,5 @@
 // İşaret sayfasının kararları (saf): hangi durumda ne görünür, dokunuş deftere nasıl yazılır.
+import { locateRecord, venuesForFood } from '../data/atlas/lookup';
 import type { JournalController } from '../lib/journal/controller';
 import {
   MAX_VISITS,
@@ -12,17 +13,18 @@ import {
 import type { RecordType } from '../lib/route';
 
 // Açık sayfanın konusu. form yoksa sayfa kaydın durumuna göre çizilir; isNew: ziyaret bu sayfa açılırken eklendi.
+// markVenue: "Mekânı da Gittim olarak işaretle" kutusu açık mı; yalnızca sayfa açıkken yaşar, deftere yazılmaz.
 export interface SheetTarget {
   type: RecordType;
   id: string;
-  form?: { index: number; isNew: boolean };
+  form?: { index: number; isNew: boolean; markVenue?: boolean };
 }
 
 export type SheetView =
   | { kind: 'unmarked' }
   | { kind: 'wished'; wish: string }
   | { kind: 'visited'; date: string; rating: Rating | undefined; count: number; canAdd: boolean }
-  | { kind: 'form'; index: number; visit: Visit; isNew: boolean };
+  | { kind: 'form'; index: number; visit: Visit; isNew: boolean; markVenue?: boolean };
 
 // Formun ziyareti defterde yoksa kaydın durumu gösterilir.
 export function sheetView(journal: Journal, { type, id, form }: SheetTarget): SheetView {
@@ -54,30 +56,44 @@ export function toggledRating(current: Rating | undefined, tapped: Rating): Rati
   return current === tapped ? null : tapped;
 }
 
-// Formun, mekâna kendi eklediği ziyaret.
-export interface LinkedVenue {
-  venue: string;
-  date: string;
+// "Mekânı da Gittim olarak işaretle" kutusu yalnızca mekânın o tarihte ziyareti yoksa görünür.
+export function showsVenueBox(journal: Journal, venueId: string, date: string): boolean {
+  return !getEntry(journal, 'mekan', venueId)?.visits?.some((visit) => visit.date === date);
 }
 
-function hasVisitOn(journal: Journal, venueId: string, date: string): boolean {
-  return getEntry(journal, 'mekan', venueId)?.visits?.some((visit) => visit.date === date) ?? false;
+export function withVenueMark(target: SheetTarget, on: boolean): SheetTarget {
+  return target.form ? { ...target, form: { ...target.form, markVenue: on } } : target;
 }
 
-// Mekânı ziyarete yazar; kutu açıksa mekânı da işaretler. Mekâna ziyareti bu seçim eklediyse onu döndürür.
-export function chooseVenue(
+// Sayfa kapanırken: kutu görünür ve açıksa seçili mekân ziyaretin son tarihiyle işaretlenir. Seçim anında değil
+// kapanışta yapılır ki yanlış çip ya da sonradan değişen tarih mekânda yanlış ziyaret bırakmasın.
+export function markVenueOnClose(
   api: Pick<JournalController, 'setVisitVenue'> & { journal: Journal },
-  food: { id: string; index: number; date: string },
-  venueId: string,
-  markVenue: boolean,
-): LinkedVenue | null {
-  const already = hasVisitOn(api.journal, venueId, food.date);
-  api.setVisitVenue('lezzet', food.id, food.index, venueId, markVenue);
-  return markVenue && !already ? { venue: venueId, date: food.date } : null;
+  target: SheetTarget,
+): void {
+  const { type, id } = target;
+  const view = sheetView(api.journal, target);
+  if (type !== 'lezzet' || view.kind !== 'form' || !view.markVenue) {
+    return;
+  }
+  const { where, date } = view.visit;
+  const located = locateRecord(type, id);
+  if (!located || !where || !('venue' in where)) {
+    return;
+  }
+  // Atlasta bulunmayan mekânda kutu görünmez; işaretlenmez de.
+  const inAtlas = venuesForFood(located.atlas, id).some((venue) => venue.id === where.venue);
+  if (inAtlas && showsVenueBox(api.journal, where.venue, date)) {
+    api.setVisitVenue(type, id, view.index, where.venue, true);
+  }
 }
 
-// "Mekânı da Gittim olarak işaretle" kutusu: mekân o tarihte zaten işaretliyse görünmez. İşareti az önce bu form
-// koyduysa kutu kaybolmaz; yoksa kutu açık geldiği için hiç görülmezdi.
-export function showsVenueBox(journal: Journal, venueId: string, date: string, linked: LinkedVenue | null): boolean {
-  return (linked?.venue === venueId && linked.date === date) || !hasVisitOn(journal, venueId, date);
+// Daireye çift dokunuşun ikincisi yeni açılan sayfaya düşebilir: işlem düğmeleri ve dış dokunuş bu süre boyunca
+// yok sayılır.
+export const SHEET_ARM_DELAY_MS = 350;
+
+// Anlar ms'dir. Saat geri alınmışsa sayfa kilitli kalmasın diye dokunuş geçerli sayılır.
+export function isSheetArmed(openedAt: number, now: number): boolean {
+  const elapsed = now - openedAt;
+  return elapsed < 0 || elapsed >= SHEET_ARM_DELAY_MS;
 }

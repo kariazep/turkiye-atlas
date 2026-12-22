@@ -1,6 +1,7 @@
 // İşaret sayfası: ekranın altından açılan tek <dialog>. Sağlayıcı sayfayı uygulamada tek yerde çizer; ekranlar
 // useMarkSheet() (markSheetContext.ts) ile açar. "Gittim" ve "Gitmek istiyorum" dokunulduğu an kaydedilir; form
-// alanları isteğe bağlıdır ve yazıldıkça kaydedilir. "Bitti" yalnızca sayfayı kapatır.
+// alanları isteğe bağlıdır ve yazıldıkça kaydedilir. "Bitti" yalnızca sayfayı kapatır. Tek istisna mekânın
+// işaretlenmesidir: kutu açıksa sayfa kapanırken yapılır (markVenueOnClose).
 import { useCallback, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { locateRecord, venuesForFood } from '../data/atlas/lookup';
 import type { AtlasVenue } from '../data/atlas/types';
@@ -27,11 +28,12 @@ import {
   type MarkSheetStatus,
 } from './markSheetContext';
 import {
-  chooseVenue,
+  isSheetArmed,
+  markVenueOnClose,
   sheetView,
   showsVenueBox,
   startVisit,
-  type LinkedVenue,
+  withVenueMark,
   type SheetTarget,
   type SheetView,
 } from './markSheetLogic';
@@ -53,17 +55,25 @@ interface MarkSheetProviderProps {
   children: ReactNode;
   // Testler ve sunucu tarafı çizim için: bu kaydın sayfası açık başlar.
   initialTarget?: SheetTarget;
+  // Testler için saat (ms).
+  now?: () => number;
 }
 
-export function MarkSheetProvider({ children, initialTarget }: MarkSheetProviderProps) {
-  const { addVisit, flush } = useJournal();
+export function MarkSheetProvider({ children, initialTarget, now = Date.now }: MarkSheetProviderProps) {
+  const { journal, addVisit, setVisitVenue, flush } = useJournal();
   const [target, setTarget] = useState<SheetTarget | null>(initialTarget ?? null);
+  // Kapanış işleyicisi en son hedefi okur: aynı dokunuşta önce kutu değişip sonra sayfa kapanabilir (silme).
+  const latestTarget = useRef(target);
+  const show = useCallback((next: SheetTarget | null) => {
+    latestTarget.current = next;
+    setTarget(next);
+  }, []);
   const [closedAt, setClosedAt] = useState<number | null>(null);
 
   const actions = useMemo<MarkSheetActions>(() => {
     const open = (next: SheetTarget | undefined) => {
       if (next) {
-        setTarget(next);
+        show(next);
       }
     };
     const inAtlas = (type: RecordType, id: string) => locateRecord(type, id) !== undefined;
@@ -73,14 +83,27 @@ export function MarkSheetProvider({ children, initialTarget }: MarkSheetProvider
       openVisit: (type, id, index) =>
         open(inAtlas(type, id) ? { type, id, form: { index, isNew: false } } : undefined),
     };
-  }, [addVisit]);
+  }, [addVisit, show]);
 
-  // Sayfa nasıl kapanırsa kapansın buraya gelir: bekleyen metin yazılır, geri al süresi başlar.
+  const onMarkVenue = useCallback(
+    (on: boolean) => {
+      if (latestTarget.current) {
+        show(withVenueMark(latestTarget.current, on));
+      }
+    },
+    [show],
+  );
+
+  // Sayfa nasıl kapanırsa kapansın buraya gelir: istenmişse mekân işaretlenir, bekleyen metin yazılır, geri al
+  // süresi başlar.
   const onClosed = useCallback(() => {
-    setTarget(null);
+    if (latestTarget.current) {
+      markVenueOnClose({ journal, setVisitVenue }, latestTarget.current);
+    }
+    show(null);
     setClosedAt(Date.now());
     void flush();
-  }, [flush]);
+  }, [journal, setVisitVenue, show, flush]);
 
   const open = target !== null;
   const status = useMemo<MarkSheetStatus>(() => ({ open, closedAt }), [open, closedAt]);
@@ -89,14 +112,23 @@ export function MarkSheetProvider({ children, initialTarget }: MarkSheetProvider
     <MarkSheetActionsContext.Provider value={actions}>
       <MarkSheetStatusContext.Provider value={status}>
         {children}
-        {target ? <MarkSheet target={target} onClosed={onClosed} /> : null}
+        {target ? <MarkSheet target={target} now={now} onMarkVenue={onMarkVenue} onClosed={onClosed} /> : null}
       </MarkSheetStatusContext.Provider>
     </MarkSheetActionsContext.Provider>
   );
 }
 
-function MarkSheet({ target, onClosed }: { target: SheetTarget; onClosed: () => void }) {
+interface MarkSheetProps {
+  target: SheetTarget;
+  now: () => number;
+  onMarkVenue: (on: boolean) => void;
+  onClosed: () => void;
+}
+
+function MarkSheet({ target, now, onMarkVenue, onClosed }: MarkSheetProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const [openedAt] = useState(now);
+  const isArmed = () => isSheetArmed(openedAt, now());
   const titleId = useId();
 
   const close = useCallback(() => {
@@ -105,12 +137,14 @@ function MarkSheet({ target, onClosed }: { target: SheetTarget; onClosed: () => 
     }
   }, [onClosed]);
 
+  // Yalnızca bir kez açılır: close defterle birlikte değişir, kapanmakta olan sayfa yeniden açılmasın.
   useLayoutEffect(() => {
     if (dialogRef.current) {
       openDialog(dialogRef.current);
     }
-    return registerOverlay(close);
-  }, [close]);
+  }, []);
+
+  useLayoutEffect(() => registerOverlay(close), [close]);
 
   return (
     // Dolgu içteki kaptadır: dialog öğesinin kendisine düşen tıklama yalnızca sayfanın dışından (arka plandan) gelir.
@@ -119,13 +153,19 @@ function MarkSheet({ target, onClosed }: { target: SheetTarget; onClosed: () => 
       aria-labelledby={titleId}
       onClose={onClosed}
       onClick={(event) => {
-        if (event.target === event.currentTarget) {
+        if (event.target === event.currentTarget && isArmed()) {
           close();
         }
       }}
       className="mt-auto max-h-[85vh] w-full max-w-full flex-col overflow-hidden border-t border-divider bg-paper-alt text-ink wrap-break-word backdrop:bg-ink/35 open:flex supports-[height:1dvh]:max-h-[85dvh]"
     >
-      <MarkSheetContent target={target} titleId={titleId} onDone={close} />
+      <MarkSheetContent
+        target={target}
+        titleId={titleId}
+        isArmed={isArmed}
+        onMarkVenue={onMarkVenue}
+        onDone={close}
+      />
     </dialog>
   );
 }
@@ -133,11 +173,14 @@ function MarkSheet({ target, onClosed }: { target: SheetTarget; onClosed: () => 
 interface MarkSheetContentProps {
   target: SheetTarget;
   titleId: string;
+  // İşlem düğmesine dokunuş geçerli mi (çift dokunuş koruması).
+  isArmed: () => boolean;
+  onMarkVenue: (on: boolean) => void;
   onDone: () => void;
 }
 
 // Sayfanın içi; <dialog> olmadan da çizilir (testler).
-export function MarkSheetContent({ target, titleId, onDone }: MarkSheetContentProps) {
+export function MarkSheetContent({ target, titleId, isArmed, onMarkVenue, onDone }: MarkSheetContentProps) {
   const { journal, setWish } = useJournal();
   const { openNewVisit } = useMarkSheet();
   const { navigate } = useNavigation();
@@ -176,20 +219,30 @@ export function MarkSheetContent({ target, titleId, onDone }: MarkSheetContentPr
           visit={view.visit}
           isNew={view.isNew}
           venues={type === 'lezzet' ? venuesForFood(atlas, id) : []}
+          markVenue={view.markVenue ?? false}
+          onMarkVenue={onMarkVenue}
           onDone={onDone}
         />
       ) : (
         <RecordActions
           type={type}
           view={view}
-          onVisit={() => openNewVisit(type, id)}
+          onVisit={() => {
+            if (isArmed()) {
+              openNewVisit(type, id);
+            }
+          }}
           onWish={(on) => {
-            setWish(type, id, on);
-            onDone();
+            if (isArmed()) {
+              setWish(type, id, on);
+              onDone();
+            }
           }}
           onOpenRecord={() => {
-            onDone();
-            navigate({ name: 'record', plate: atlas.province, type, id });
+            if (isArmed()) {
+              onDone();
+              navigate({ name: 'record', plate: atlas.province, type, id });
+            }
           }}
         />
       )}
@@ -250,12 +303,25 @@ interface VisitFormProps {
   isNew: boolean;
   // Lezzete bağlı mekânlar; öteki türlerde boş.
   venues: AtlasVenue[];
+  // "Mekânı da Gittim olarak işaretle" kutusunun değeri; deftere kapanışta işlenir.
+  markVenue: boolean;
+  onMarkVenue: (on: boolean) => void;
   onDone: () => void;
 }
 
 // Ziyaret formu. Tarih ve puan defterdeki değeri gösterir; metin alanları kendi taslağını tutar (kaydedilen metin
 // sondaki boşluktan arınır, yazarken boşluk kaybolmasın) ama her tuşta deftere de gider.
-function VisitForm({ type, id, index, visit, isNew, venues, onDone }: VisitFormProps) {
+function VisitForm({
+  type,
+  id,
+  index,
+  visit,
+  isNew,
+  venues,
+  markVenue,
+  onMarkVenue,
+  onDone,
+}: VisitFormProps) {
   const api = useJournal();
   const baseId = useId();
   const [withDraft, setWithDraft] = useState(visit.with ?? '');
@@ -316,7 +382,16 @@ function VisitForm({ type, id, index, visit, isNew, venues, onDone }: VisitFormP
           className={LINE_INPUT}
         />
       </div>
-      {type === 'lezzet' ? <WhereField id={id} index={index} visit={visit} venues={venues} /> : null}
+      {type === 'lezzet' ? (
+        <WhereField
+          id={id}
+          index={index}
+          visit={visit}
+          venues={venues}
+          markVenue={markVenue}
+          onMarkVenue={onMarkVenue}
+        />
+      ) : null}
       <div className="flex flex-col gap-1">
         <label htmlFor={`${baseId}-note`} className={LABEL}>
           {strings.mark.noteLabel}
@@ -340,6 +415,8 @@ function VisitForm({ type, id, index, visit, isNew, venues, onDone }: VisitFormP
       {isNew ? null : (
         <DeleteVisit
           onDelete={() => {
+            // Silinen ziyaretin mekânı kapanışta işaretlenmesin.
+            onMarkVenue(false);
             onDone();
             api.removeVisit(type, id, index);
           }}
@@ -350,22 +427,20 @@ function VisitForm({ type, id, index, visit, isNew, venues, onDone }: VisitFormP
 }
 
 // Lezzetin tadıldığı yer: atlastaki mekân ya da serbest metin; biri ötekinin yerini alır.
-function WhereField({ id, index, visit, venues }: { id: string; index: number; visit: Visit; venues: AtlasVenue[] }) {
+function WhereField({
+  id,
+  index,
+  visit,
+  venues,
+  markVenue,
+  onMarkVenue,
+}: Pick<VisitFormProps, 'id' | 'index' | 'visit' | 'venues' | 'markVenue' | 'onMarkVenue'>) {
   const api = useJournal();
   const baseId = useId();
   const { where } = visit;
   const [draft, setDraft] = useState(where && 'text' in where ? where.text : '');
-  const [markVenue, setMarkVenue] = useState(true);
-  const [linked, setLinked] = useState<LinkedVenue | null>(null);
   // Atlasta bulunmayan mekân kimliği gösterilmez; dosyada kalır.
   const selected = where && 'venue' in where ? venues.find((venue) => venue.id === where.venue) : undefined;
-  const choose = (venueId: string, mark: boolean) => {
-    const added = chooseVenue(api, { id, index, date: visit.date }, venueId, mark);
-    if (added) {
-      setLinked(added);
-    }
-    setDraft('');
-  };
   return (
     <div className="flex flex-col gap-1">
       <label id={`${baseId}-label`} htmlFor={`${baseId}-text`} className={LABEL}>
@@ -382,7 +457,9 @@ function WhereField({ id, index, visit, venues }: { id: string; index: number; v
                 if (venue === selected) {
                   api.updateVisit('lezzet', id, index, { where: null });
                 } else {
-                  choose(venue.id, markVenue);
+                  api.setVisitVenue('lezzet', id, index, venue.id, false);
+                  onMarkVenue(true);
+                  setDraft('');
                 }
               }}
               className={venue === selected ? CHIP_SELECTED : CHIP_IDLE}
@@ -404,18 +481,12 @@ function WhereField({ id, index, visit, venues }: { id: string; index: number; v
         }}
         className={LINE_INPUT}
       />
-      {selected && showsVenueBox(api.journal, selected.id, visit.date, linked) ? (
+      {selected && showsVenueBox(api.journal, selected.id, visit.date) ? (
         <label className="flex min-h-touch-min items-center gap-inline font-sans text-body text-ink">
           <input
             type="checkbox"
             checked={markVenue}
-            onChange={(event) => {
-              setMarkVenue(event.target.checked);
-              // Kapatmak eklenmiş mekân ziyaretini geri almaz; açmak seçili mekânı işaretler.
-              if (event.target.checked) {
-                choose(selected.id, true);
-              }
-            }}
+            onChange={(event) => onMarkVenue(event.target.checked)}
             className="size-5 shrink-0 accent-accent"
           />
           {strings.mark.markVenueToo}

@@ -15,7 +15,15 @@ import { strings } from '../strings';
 import { MarkButton } from './Mark';
 import { DeleteVisit, MarkSheetContent, MarkSheetProvider } from './MarkSheet';
 import { MarkSheetActionsContext, useMarkSheet, type MarkSheetActions } from './markSheetContext';
-import { chooseVenue, sheetView, showsVenueBox, startVisit, toggledRating, type SheetTarget } from './markSheetLogic';
+import {
+  SHEET_ARM_DELAY_MS,
+  isSheetArmed,
+  sheetView,
+  startVisit,
+  toggledRating,
+  withVenueMark,
+  type SheetTarget,
+} from './markSheetLogic';
 import { RatingDots } from './Rating';
 
 type Props = Record<string, unknown>;
@@ -26,6 +34,9 @@ vi.mock('react/jsx-dev-runtime', async (importOriginal) => {
   const jsxDEV: typeof original.jsxDEV = (type, props, ...rest) => {
     if (typeof type === 'string') {
       jsx.elements.push({ type, props: props as Record<string, unknown> });
+    } else if (typeof type === 'function' && type.name === 'DeleteVisit') {
+      // Silmenin ikinci adımı durağan çizimde görünmez; işleyicisi bileşenin kendisinden alınır.
+      jsx.elements.push({ type: type.name, props: props as Record<string, unknown> });
     }
     return original.jsxDEV(type, props, ...rest);
   };
@@ -51,7 +62,7 @@ function open(entries: Record<string, JournalRecord> = {}) {
     initialState: readyState({ schemaVersion: 2, entries }),
   });
   controllers.push(controller);
-  return { controller, save, entries: () => controller.getState().journal.entries };
+  return { controller, save, entries: () => controller.getState().journal.entries, undoable: () => controller.getState().undoable };
 }
 
 beforeEach(() => {
@@ -77,14 +88,46 @@ function render(controller: JournalController, node: ReactNode): string {
 // Sayfanın içini çizer; işleyiciler çizilen son hâle aittir.
 function sheet(controller: JournalController, target: SheetTarget) {
   const onDone = vi.fn();
+  const onMarkVenue = vi.fn<(on: boolean) => void>();
   const actions = { openRecord: vi.fn(), openVisit: vi.fn(), openNewVisit: vi.fn<MarkSheetActions['openNewVisit']>() };
   const markup = render(
     controller,
     <MarkSheetActionsContext.Provider value={actions}>
-      <MarkSheetContent target={target} titleId="baslik" onDone={onDone} />
+      <MarkSheetContent
+        target={target}
+        titleId="baslik"
+        isArmed={() => true}
+        onMarkVenue={onMarkVenue}
+        onDone={onDone}
+      />
     </MarkSheetActionsContext.Provider>,
   );
-  return { markup, onDone, actions };
+  return { markup, onDone, onMarkVenue, actions };
+}
+
+// Bir lezzet ziyaretinin formu, açılıştan kapanışa: her adım formu o anki hâliyle yeniden çizer, kapanış
+// sağlayıcının tek kapanış işleyicisinden geçer.
+function foodForm(controller: JournalController, index = 0, isNew = false) {
+  let target = formOf('lezzet', FOOD, index, isNew);
+  return {
+    step(action: () => void) {
+      const { onMarkVenue } = sheet(controller, target);
+      action();
+      for (const [on] of onMarkVenue.mock.calls) {
+        target = withVenueMark(target, on);
+      }
+      return sheet(controller, target).markup;
+    },
+    close() {
+      render(controller, <MarkSheetProvider initialTarget={target}>içerik</MarkSheetProvider>);
+      closed();
+    },
+  };
+}
+
+// Tarayıcının "close" olayı.
+function closed() {
+  (element('dialog', () => true).onClose as () => void)();
 }
 
 function element(type: string, matches: (props: Props) => boolean): Props {
@@ -420,66 +463,242 @@ describe('ziyaret formu', () => {
     expect(markup).not.toContain('type="checkbox"');
   });
 
-  it('mekân çipi metnin yerine mekânı yazar ve mekânı da işaretler', () => {
+  it('mekân çipi metnin yerine yalnızca mekânı yazar; mekânı işaretlemez', () => {
     const { controller, entries } = open({ [foodKey]: { visits: [{ date: '2026-08-14', where: { text: 'Evde' } }] } });
     sheet(controller, formOf('lezzet', FOOD));
     expect(element('input', isWhere).value).toBe('Evde');
     click(VENUE.name);
-    expect(entries()).toEqual({
-      [foodKey]: { visits: [{ date: '2026-08-14', where: { venue: VENUE.id } }] },
-      [`mekan:${VENUE.id}`]: visitsOf('2026-08-14'),
-    });
+    expect(entries()).toEqual({ [foodKey]: { visits: [{ date: '2026-08-14', where: { venue: VENUE.id } }] } });
     const { markup } = sheet(controller, formOf('lezzet', FOOD));
     expect(element('input', isWhere).value).toBe('');
     expect(markup.match(/aria-pressed="true"/g)).toHaveLength(1);
-    // Seçili çipe yeniden dokunmak seçimi, metin yazmak da mekânı kaldırır; mekânın ziyareti durur.
+    // Seçili çipe yeniden dokunmak seçimi, metin yazmak da mekânı kaldırır.
     click(VENUE.name);
     expect(visit(controller, foodKey)).toEqual({ date: '2026-08-14' });
+    sheet(controller, formOf('lezzet', FOOD));
     click(VENUE.name);
+    sheet(controller, formOf('lezzet', FOOD));
     change('input', isWhere, { value: 'Çarşıda' });
-    expect(visit(controller, foodKey)).toEqual({ date: '2026-08-14', where: { text: 'Çarşıda' } });
-    expect(entries()[`mekan:${VENUE.id}`]).toEqual(visitsOf('2026-08-14'));
+    expect(entries()).toEqual({ [foodKey]: { visits: [{ date: '2026-08-14', where: { text: 'Çarşıda' } }] } });
   });
+});
 
-  it('kutu açık gelir; mekân o tarihte zaten işaretliyse ya da mekân atlasta yoksa görünmez', () => {
-    const chosen = (venue: string) => ({ [foodKey]: { visits: [{ date: '2026-08-14', where: { venue } }] } });
+describe('“Mekânı da Gittim olarak işaretle”', () => {
+  const foodKey = `lezzet:${FOOD}`;
+  const venueKey = `mekan:${VENUE.id}`;
+  const otherKey = `mekan:${OTHER_VENUE.id}`;
+  const chosen = (venue: string, date = '2026-08-14') => ({ [foodKey]: { visits: [{ date, where: { venue } }] } });
+
+  it('önceden seçilmiş mekânda kapalı gelir; mekân o tarihte işaretliyse ya da atlasta yoksa görünmez', () => {
     const { markup } = sheet(open(chosen(VENUE.id)).controller, formOf('lezzet', FOOD));
     expect(markup).toContain(`${strings.mark.markVenueToo}</label>`);
     expect(strings.mark.markVenueToo).toBe('Mekânı da Gittim olarak işaretle');
-    expect(element('input', isBox).checked).toBe(true);
+    expect(element('input', isBox).checked).toBe(false);
 
-    const marked = { ...chosen(VENUE.id), [`mekan:${VENUE.id}`]: visitsOf('2026-08-14') };
+    const marked = { ...chosen(VENUE.id), [venueKey]: visitsOf('2026-08-14') };
     expect(sheet(open(marked).controller, formOf('lezzet', FOOD)).markup).not.toContain('type="checkbox"');
-    const otherDay = { ...chosen(VENUE.id), [`mekan:${VENUE.id}`]: visitsOf('2026-08-13') };
+    const otherDay = { ...chosen(VENUE.id), [venueKey]: visitsOf('2026-08-13') };
     expect(sheet(open(otherDay).controller, formOf('lezzet', FOOD)).markup).toContain('type="checkbox"');
     expect(sheet(open(chosen('99-yok')).controller, formOf('lezzet', FOOD)).markup).not.toContain('type="checkbox"');
   });
 
-  it('kutuyu açmak seçili mekânı işaretler; kapatmak deftere dokunmaz', () => {
-    const { controller, entries } = open({ [foodKey]: { visits: [{ date: '2026-08-14', where: { venue: VENUE.id } }] } });
-    sheet(controller, formOf('lezzet', FOOD));
+  it('çip seçilince açılır, kapatılmışsa yeni seçimde yeniden açılır; kutu deftere dokunmaz', () => {
+    const { controller } = open({ [foodKey]: visitsOf('2026-08-14') });
+    const form = foodForm(controller);
+    form.step(() => click(VENUE.name));
+    expect(element('input', isBox).checked).toBe(true);
     const before = controller.getState();
-    change('input', isBox, { checked: false });
+    form.step(() => change('input', isBox, { checked: false }));
+    expect(element('input', isBox).checked).toBe(false);
+    form.step(() => change('input', isBox, { checked: true }));
+    expect(element('input', isBox).checked).toBe(true);
+    form.step(() => change('input', isBox, { checked: false }));
     expect(controller.getState()).toBe(before);
-    change('input', isBox, { checked: true });
-    expect(entries()[`mekan:${VENUE.id}`]).toEqual(visitsOf('2026-08-14'));
+    form.step(() => click(OTHER_VENUE.name));
+    expect(element('input', isBox).checked).toBe(true);
   });
 
-  it('kutu kapalıyken seçilen mekân işaretlenmez; formun kendi eklediği ziyaret kutuyu gizlemez', () => {
+  it('yanlış çipten sonra doğru çip: kapanınca yalnızca son seçilen mekân işaretlenir', () => {
     const { controller, entries } = open({ [foodKey]: visitsOf('2026-08-14') });
-    const api = { journal: controller.getState().journal, setVisitVenue: controller.setVisitVenue };
-    const food = { id: FOOD, index: 0, date: '2026-08-14' };
-    expect(chooseVenue(api, food, OTHER_VENUE.id, false)).toBeNull();
-    expect(entries()[`mekan:${OTHER_VENUE.id}`]).toBeUndefined();
+    const form = foodForm(controller);
+    form.step(() => click(VENUE.name));
+    form.step(() => click(OTHER_VENUE.name));
+    expect(Object.keys(entries())).toEqual([foodKey]);
+    form.close();
+    expect(entries()).toEqual({ ...chosen(OTHER_VENUE.id), [otherKey]: visitsOf('2026-08-14') });
+  });
 
-    const linked = chooseVenue(api, food, VENUE.id, true);
-    const { journal } = controller.getState();
-    expect(linked).toEqual({ venue: VENUE.id, date: '2026-08-14' });
-    expect(showsVenueBox(journal, VENUE.id, '2026-08-14', linked)).toBe(true);
-    expect(showsVenueBox(journal, VENUE.id, '2026-08-14', null)).toBe(false);
-    expect(showsVenueBox(journal, OTHER_VENUE.id, '2026-08-14', linked)).toBe(true);
-    // Önceden var olan ziyaret "form ekledi" sayılmaz.
-    expect(chooseVenue({ ...api, journal }, food, VENUE.id, true)).toBeNull();
+  it('mekândan sonra tarih değişirse mekân yalnızca son tarihle işaretlenir', () => {
+    const { controller, entries } = open({ [foodKey]: visitsOf('2026-08-14') });
+    const form = foodForm(controller);
+    form.step(() => click(VENUE.name));
+    form.step(() => change('input', isDate, { value: '2026-08-10' }));
+    form.close();
+    expect(entries()).toEqual({ ...chosen(VENUE.id, '2026-08-10'), [venueKey]: visitsOf('2026-08-10') });
+  });
+
+  it('kutu kapatıldıysa mekân işaretlenmez, seçim yazılı kalır', () => {
+    const { controller, entries } = open({ [foodKey]: visitsOf('2026-08-14') });
+    const form = foodForm(controller);
+    form.step(() => click(VENUE.name));
+    form.step(() => change('input', isBox, { checked: false }));
+    form.close();
+    expect(entries()).toEqual(chosen(VENUE.id));
+  });
+
+  it('seçim kaldırıldıysa ya da yerine metin yazıldıysa mekân işaretlenmez', () => {
+    for (const undoChoice of [() => click(VENUE.name), () => change('input', isWhere, { value: 'Evde' })]) {
+      const { controller, entries } = open({ [foodKey]: visitsOf('2026-08-14') });
+      const form = foodForm(controller);
+      form.step(() => click(VENUE.name));
+      form.step(undoChoice);
+      form.close();
+      expect(Object.keys(entries())).toEqual([foodKey]);
+    }
+  });
+
+  it('mekânı önceden seçilmiş ziyaret dokunulmadan kapatılınca defter değişmez', () => {
+    const { controller } = open(chosen(VENUE.id));
+    const before = controller.getState().journal;
+    foodForm(controller).close();
+    expect(controller.getState().journal).toBe(before);
+  });
+
+  it('mekân o tarihte zaten işaretliyse çip seçilince kutu görünmez, kapanışta ziyaret eklenmez', () => {
+    const { controller, entries } = open({ [foodKey]: visitsOf('2026-08-14'), [venueKey]: visitsOf('2026-08-14') });
+    const form = foodForm(controller);
+    expect(form.step(() => click(VENUE.name))).not.toContain('type="checkbox"');
+    form.close();
+    expect(entries()).toEqual({ ...chosen(VENUE.id), [venueKey]: visitsOf('2026-08-14') });
+  });
+
+  it('sağlayıcı kutunun son değerini kullanır; yineleyen kapanış ikinci kez işaretlemez', () => {
+    const { controller, entries } = open(chosen(VENUE.id));
+    const target = formOf('lezzet', FOOD);
+    render(controller, <MarkSheetProvider initialTarget={withVenueMark(target, true)}>içerik</MarkSheetProvider>);
+    change('input', isBox, { checked: false });
+    closed();
+    expect(entries()).toEqual(chosen(VENUE.id));
+
+    render(controller, <MarkSheetProvider initialTarget={target}>içerik</MarkSheetProvider>);
+    change('input', isBox, { checked: true });
+    closed();
+    expect(entries()).toEqual({ ...chosen(VENUE.id), [venueKey]: visitsOf('2026-08-14') });
+    controller.undo();
+    closed();
+    expect(entries()).toEqual(chosen(VENUE.id));
+  });
+
+  it('ziyaret formda silinince mekân işaretlenmez; sıradaki ziyaret de etkilenmez', () => {
+    const next = { date: '2026-08-01', where: { venue: OTHER_VENUE.id } };
+    const { controller, entries, undoable } = open({
+      [foodKey]: { visits: [{ date: '2026-08-14', where: { venue: VENUE.id } }, next] },
+    });
+    const marking = withVenueMark(formOf('lezzet', FOOD), true);
+    render(controller, <MarkSheetProvider initialTarget={marking}>içerik</MarkSheetProvider>);
+    // close() olmayan çok eski WebView: kapanış, silmeden önce ve aynı anda gelir.
+    (element('dialog', () => true).ref as { current: unknown }).current = {};
+    (element('DeleteVisit', () => true).onDelete as () => void)();
+    expect(entries()).toEqual({ [foodKey]: { visits: [next] } });
+    expect(undoable()?.label).toBe('visit-removed');
+    // Tarayıcının sonradan gelen "close" olayı.
+    closed();
+    expect(entries()).toEqual({ [foodKey]: { visits: [next] } });
+    // Ziyaret defterde yoksa da bir şey yapılmaz.
+    controller.removeVisit('lezzet', FOOD, 0);
+    render(controller, <MarkSheetProvider initialTarget={marking}>içerik</MarkSheetProvider>);
+    closed();
+    expect(entries()).toEqual({});
+  });
+
+  it('yeni ziyarette kapanıştan sonra geri al lezzeti ve mekânı birlikte eski hâline döndürür', () => {
+    const { controller, entries, undoable } = open({ [foodKey]: { wish: '2026-01-01' }, [venueKey]: { wish: '2026-02-01' } });
+    const before = controller.getState().journal;
+    const index = controller.addVisit('lezzet', FOOD);
+    const form = foodForm(controller, index, true);
+    form.step(() => click(VENUE.name));
+    form.step(() => change('input', isDate, { value: '2026-12-01' }));
+    form.close();
+    expect(entries()[venueKey]).toEqual(visitsOf('2026-12-01'));
+    expect(undoable()?.label).toBe('visit-first');
+    controller.undo();
+    expect(controller.getState().journal).toBe(before);
+  });
+
+  it('düzenlemede kapanıştaki işaretleme “visit-added” olarak geri alınır; kapanışta hemen kaydedilir', () => {
+    const { controller, entries, save, undoable } = open(chosen(VENUE.id));
+    const form = foodForm(controller);
+    form.step(() => change('input', isBox, { checked: true }));
+    expect(undoable()).toBeNull();
+    form.close();
+    expect(save).toHaveBeenCalledTimes(1);
+    expect(save.mock.calls[0][0].entries[venueKey]).toEqual(visitsOf('2026-08-14'));
+    expect(undoable()?.label).toBe('visit-added');
+    controller.undo();
+    expect(entries()).toEqual(chosen(VENUE.id));
+  });
+});
+
+describe('çift dokunuş koruması', () => {
+  // Sayfayı sahte saatle açar; dialog: tarayıcı öğesinin yerine geçen nesne.
+  function openAt(entries: Record<string, JournalRecord>, target: SheetTarget = { type: 'yer', id: PLACE }) {
+    const opened = open(entries);
+    const clock = { ms: 1000 };
+    const close = vi.fn();
+    render(opened.controller, <MarkSheetProvider initialTarget={target} now={() => clock.ms}>içerik</MarkSheetProvider>);
+    const dialog = element('dialog', () => true);
+    (dialog.ref as { current: unknown }).current = { close };
+    const tapOutside = () => (dialog.onClick as (event: unknown) => void)({ target: dialog, currentTarget: dialog });
+    return { ...opened, clock, close, tapOutside };
+  }
+
+  it('dokunuş açılıştan 350 ms sonra geçerlidir; geri giden saat sayfayı kilitlemez', () => {
+    expect(SHEET_ARM_DELAY_MS).toBe(350);
+    expect(isSheetArmed(1000, 1000)).toBe(false);
+    expect(isSheetArmed(1000, 1349)).toBe(false);
+    expect(isSheetArmed(1000, 1350)).toBe(true);
+    expect(isSheetArmed(1000, 999)).toBe(true);
+  });
+
+  it('erken dokunuşta işlem düğmeleri deftere yazmaz ve sayfayı kapatmaz; süre geçince çalışır', () => {
+    const wished = { [`yer:${PLACE}`]: { wish: '2026-12-01' } };
+    const visited = { [`yer:${PLACE}`]: visitsOf('2026-01-01') };
+    const cases: [text: string, before: Record<string, JournalRecord>, after: Record<string, JournalRecord>, closes: number][] = [
+      ['Gittim', {}, { [`yer:${PLACE}`]: visitsOf(TODAY) }, 0],
+      ['Gitmek istiyorum', {}, { [`yer:${PLACE}`]: { wish: TODAY } }, 1],
+      ['İstekten çıkar', wished, {}, 1],
+      ['Bir ziyaret daha ekle', visited, { [`yer:${PLACE}`]: visitsOf('2026-01-01', TODAY) }, 0],
+      ['Kaydı aç', visited, visited, 1],
+    ];
+    for (const [text, before, after, closes] of cases) {
+      const { entries, clock, close } = openAt(before);
+      clock.ms += 349;
+      click(text);
+      expect(entries(), text).toEqual(before);
+      expect(close, text).not.toHaveBeenCalled();
+      clock.ms += 1;
+      click(text);
+      expect(entries(), text).toEqual(after);
+      expect(close, text).toHaveBeenCalledTimes(closes);
+    }
+  });
+
+  it('erken dış dokunuş sayfayı kapatmaz', () => {
+    const { clock, close, tapOutside } = openAt({});
+    tapOutside();
+    expect(close).not.toHaveBeenCalled();
+    clock.ms += 350;
+    tapOutside();
+    expect(close).toHaveBeenCalledTimes(1);
+  });
+
+  it('form alanları ve “Bitti” beklemez', () => {
+    const key = `yer:${PLACE}`;
+    const { entries, close } = openAt({ [key]: visitsOf(TODAY) }, formOf('yer', PLACE));
+    click('4 puan');
+    expect(entries()[key].visits).toEqual([{ date: TODAY, rating: 4 }]);
+    click('Bitti');
+    expect(close).toHaveBeenCalledTimes(1);
   });
 });
 
@@ -508,7 +727,7 @@ describe('sayfa kabı', () => {
     render(controller, <MarkSheetProvider initialTarget={formOf('yer', PLACE)}>içerik</MarkSheetProvider>);
     change('textarea', () => true, { value: 'son sözcük' });
     expect(save).not.toHaveBeenCalled();
-    (element('dialog', () => true).onClose as () => void)();
+    closed();
     expect(save).toHaveBeenCalledTimes(1);
     expect(save.mock.calls[0][0].entries).toEqual({ [`yer:${PLACE}`]: { visits: [{ date: TODAY, note: 'son sözcük' }] } });
   });
