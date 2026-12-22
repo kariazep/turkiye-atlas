@@ -24,6 +24,14 @@ export const ALLOWED_URLS = [
     prefix: 'https://www.google.com/maps/dir/?api=1',
     reason: '"Yol tarifi" dış bağlantısı; dokununca Google Haritalar uygulaması açılır (src/lib/maps.ts, K-021)',
   },
+  {
+    prefix: 'https://www.wikidata.org/wiki/',
+    reason: 'Kaynak adının dış bağlantısı; yalnızca dokununca sistem tarayıcısında açılır (src/data/atlas/derive.ts, sourceLinks)',
+  },
+  {
+    prefix: 'https://www.openstreetmap.org/',
+    reason: 'Kaynak adının dış bağlantısı; yalnızca dokununca sistem tarayıcısında açılır (src/data/atlas/derive.ts, sourceLinks)',
+  },
 ];
 
 // Aranan ağ API'leri. Önünde tanımlayıcı harfi olmayan geçişler sayılır ("prefetch(" sayılmaz, "window.fetch(" sayılır).
