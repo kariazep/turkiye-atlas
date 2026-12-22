@@ -64,8 +64,9 @@ describe('releases.json', () => {
     });
   });
 
-  it('en üstte 1.9.0 vardır; atlas verisi değişmediği için kayıt sayıları sıfırdır', () => {
-    expect(releases[0]).toMatchObject({ version: '1.9.0', dataDate: '2026-12-22', added: 0, updated: 0 });
+  it('en üstte 1.10.0, altında 1.9.0 vardır; atlas verisi değişmediği için kayıt sayıları sıfırdır', () => {
+    expect(releases.slice(0, 2).map((release) => release.version)).toEqual(['1.10.0', '1.9.0']);
+    expect(releases[0]).toMatchObject({ version: '1.10.0', dataDate: '2026-12-22', added: 0, updated: 0 });
     expect(releases[0].notes).toHaveLength(3);
   });
 });
