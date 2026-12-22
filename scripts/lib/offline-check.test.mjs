@@ -4,6 +4,7 @@ import {
   allowedUrlReason,
   checkBuiltFile,
   checkSourceFile,
+  collectDataLinks,
   contextAround,
   fileKind,
   findCssUrls,
@@ -161,6 +162,63 @@ describe('checkBuiltFile', () => {
 
   it('taranmayan dosya türü boş sonuç verir', () => {
     expect(checkBuiltFile('dist/assets/a.woff2', 'https://x.example fetch(')).toEqual({ findings: [], cssUrls: [] });
+  });
+});
+
+describe('veri bağlantıları', () => {
+  const NTV = 'https://www.ntv.com.tr/';
+  const ENCODED = 'https://www.eeas.europa.eu/delegations/t%C3%BCrkiye_tr';
+  const PAREN = 'https://tr.wikipedia.org/wiki/Kale_(Harput)';
+  const links = collectDataLinks({ sources: [{ name: 'NTV', url: NTV }, { name: 'Adressiz' }, { name: 'AB', url: ENCODED }] }, [
+    { places: [{ links: [{ label: 'Kale', url: PAREN }] }, {}], foods: [], venues: [], buys: [{ links: [{ url: 'https://buy.example/a' }] }] },
+    { places: [], foods: [{ links: [{ url: 'https://food.example' }] }], venues: [{ links: [{ url: 'https://venue.example/?a=1' }] }] },
+  ]);
+  const found = (js, name = 'dist/assets/a.js') => violations(checkBuiltFile(name, js, links).findings).map((item) => item.value);
+
+  it('kütükteki adresleri ve bütün bölümlerin links adreslerini toplar', () => {
+    expect([...links].sort()).toEqual(
+      [NTV, ENCODED, PAREN, 'https://buy.example/a', 'https://food.example', 'https://venue.example/?a=1'].sort(),
+    );
+  });
+
+  it('listedeki adres, dizginin tamamıysa gerekçeyle geçer', () => {
+    const js = `a={url:"${NTV}"};b=\`${ENCODED}\`;c='${PAREN}';d=JSON.parse("{\\"url\\":\\"${NTV}\\"}")`;
+    const { findings } = checkBuiltFile('dist/assets/a.js', js, links);
+    expect(findings).toHaveLength(4);
+    expect(violations(findings)).toEqual([]);
+    expect(findings[0].reason).toMatch(/dokununca sistem tarayıcısında/);
+  });
+
+  it('listede olmayan adres ihlaldir; liste verilmezse hiçbiri geçmez', () => {
+    expect(found('"https://www.baska.example/"')).toEqual(['https://www.baska.example/']);
+    expect(violations(checkBuiltFile('dist/assets/a.js', `"${NTV}"`).findings)).toHaveLength(1);
+  });
+
+  it.each([
+    'https://www.ntv.com.tr/.kotu.com',
+    'https://www.ntv.com.tr/x',
+    'https://www.ntv.com.tr/?q=1',
+    'https://www.ntv.com.tr/(x)',
+    'https://www.ntv.com.tr/ x',
+    "https://www.ntv.com.tr/'x",
+    'https://www.ntv.com.tr/${x}',
+    'https://www.ntv.com.tr',
+    'http://www.ntv.com.tr/',
+    'https://food.example.kotu.com',
+    'https://www.eeas.europa.eu/delegations/türkiye_tr',
+    'https://tr.wikipedia.org/wiki/Kale_(Baska)',
+  ])('listedeki adresin uzatılmış ya da farklı yazılmış hâli ihlaldir: %s', (url) => {
+    expect(found(`a="${url}"`)).toHaveLength(1);
+  });
+
+  it('dizge dışında ya da JS olmayan dosyada geçen adres ihlaldir', () => {
+    expect(found(`x ${NTV} y`)).toEqual([NTV]);
+    expect(found(`<a href="${NTV}">`, 'dist/index.html')).toEqual([NTV, NTV]);
+    expect(found(`a{background:url("${NTV}")}`, 'dist/assets/a.css')).toEqual([NTV, NTV]);
+  });
+
+  it('ağ API\'si kuralı değişmez: listedeki adrese fetch ihlaldir', () => {
+    expect(found(`fetch("${NTV}")`)).toEqual(['fetch(']);
   });
 });
 

@@ -299,7 +299,7 @@ Bu alanlara yalnızca aşağıdaki değerler yazılır. Yeni bir değere gerek d
 - `fee` ve `museumCard` yalnızca sınıf 1 kaynaktan yazılır. Böyle bir kaynak bulamazsan alanı yazma.
 
 ### 3.3 Kaynak kütüğü
-Kayıtlarda geçen her kaynak `src/data/sources.json` dosyasında bir kez yer alır:
+Kayıtlarda geçen her kaynak `src/data/sources.json` dosyasındaki `sources` listesinde bir kez yer alır; kayıtlarda geçmeyen kaynak kütükte durmaz:
 
 ```json
 { "name": "Türk Patent Coğrafi İşaretler Portalı", "class": 1, "url": "https://ci.turkpatent.gov.tr/" }
@@ -309,10 +309,11 @@ Kayıtlarda geçen her kaynak `src/data/sources.json` dosyasında bir kez yer al
 |---|---|---|---|
 | `name` | Kaynağın adı | Kayıtların `sources` alanındaki adla harfi harfine aynı | evet |
 | `class` | Kaynağın sınıfı | `1`, `2` ya da `3` | evet |
-| `url` | Kaynağın adresi | `https://` ile başlar | hayır |
+| `url` | Kaynağın adresi | `https://` ile başlar; izleme parametresi (ör. `utm_source`, `fbclid`, `ref`) ve kısaltılmış bağlantı (ör. `bit.ly`) içermez | hayır |
 
 - Kütükte olmayan bir kaynak kullanıyorsan önce onu kütüğe ekle. Kaynak zaten varsa oradaki adı kullan, yeni bir yazım açma.
 - `url` kaynağın ana sayfası ya da ilgili bölümüdür. Doğrulayamadığın adresi yazma.
+- Tabloda olmayan alan yazılmaz. Bu kuralları `npm test` denetler; kütük bozuksa `npm run validate:atlas` da hatayla durur.
 - Adresi olan kaynağın adı kayıt sayfasında bağlantı olarak görünür. `Wikidata` ve `OpenStreetMap` adları, kaydın `ids` alanı doluysa doğrudan o kaydın sayfasına gider.
 
 ## 4. Metin ve üslup

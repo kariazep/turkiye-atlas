@@ -7,6 +7,7 @@ import { basename, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateAtlas } from '../src/data/atlas/validate.ts';
 import { createProvinceContains, type ProvinceShapes } from '../src/data/provinceGeometry.ts';
+import { getSourceRegistry } from '../src/data/sources.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const dir = resolve(process.argv[2] ?? join(root, 'src/data/atlas'));
@@ -18,6 +19,9 @@ const plates = provinceList.map((p) => p.plate);
 // İl sınırı denetimi, uygulamanın haritasıyla yapılır.
 const map = JSON.parse(readFileSync(join(root, 'src/data/turkey-map.json'), 'utf8')) as ProvinceShapes;
 const contains = createProvinceContains(map);
+
+// Kayıtlardaki kaynak adları kaynak kütüğünde bulunmalı.
+const sourceNames = new Set(getSourceRegistry().keys());
 
 let files: string[];
 try {
@@ -55,7 +59,7 @@ for (const name of files) {
   let summary = '';
   try {
     data = JSON.parse(readFileSync(path, 'utf8'));
-    const result = validateAtlas(data, plates, { contains });
+    const result = validateAtlas(data, plates, { contains, sourceNames });
     errors = result.errors;
     warnings = result.warnings;
     const c = result.counts;

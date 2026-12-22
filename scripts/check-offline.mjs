@@ -1,6 +1,7 @@
 // İnternetsizlik denetimi (F1-09, K-023). Kullanım: npm run build && npm run check:offline
 // dist/ altındaki .js, .css ve .html dosyalarını tarar:
 //   - http:// ve https:// adresleri yalnızca izin listesindeyse geçer (scripts/lib/offline-check.mjs);
+//     kaynak kütüğündeki ve kayıtların links alanındaki adresler de birebir aynıysa izinlidir (veri bağlantısı);
 //   - ağ API'leri (fetch, XMLHttpRequest, WebSocket, navigator.sendBeacon, EventSource) gerekçeli izin yoksa ihlaldir;
 //   - CSS'te uzak url() ve HTML'de uzak src/href ihlaldir; yazı tipleri ve görseller yerelden gelmelidir.
 // Ayrıca uygulama kodunu (src/ testler hariç, capacitor.config.ts, index.html) tarar: ağ API'si ve izinli API geçişlerinin dayanağı olan
@@ -9,7 +10,14 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { checkBuiltFile, checkSourceFile, fileKind, isScannedSourceFile } from './lib/offline-check.mjs';
+import {
+  DATA_LINK_REASON,
+  checkBuiltFile,
+  checkSourceFile,
+  collectDataLinks,
+  fileKind,
+  isScannedSourceFile,
+} from './lib/offline-check.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const distDir = join(root, 'dist');
@@ -40,13 +48,19 @@ if (scanned.length === 0) {
   process.exit(2);
 }
 
+const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
+const dataLinks = collectDataLinks(
+  readJson(join(srcDir, 'data/sources.json')),
+  listFiles(join(srcDir, 'data/atlas')).filter((path) => path.endsWith('.json')).map(readJson),
+);
+
 const findings = [];
 const cssUrls = [];
 const counts = { js: 0, css: 0, html: 0 };
 for (const path of scanned) {
   const name = relative(root, path);
   counts[fileKind(path)] += 1;
-  const result = checkBuiltFile(name, readFileSync(path, 'utf8'));
+  const result = checkBuiltFile(name, readFileSync(path, 'utf8'), dataLinks);
   findings.push(...result.findings);
   cssUrls.push(...result.cssUrls);
 }
@@ -79,14 +93,16 @@ const allowed = findings.filter((item) => !item.violation);
 const violations = findings.filter((item) => item.violation);
 
 // İzinli bulgular: aynı dosya, tür ve değer bir kez yazılır, kaç kez geçtiği yanında.
+// Yüzlerce veri bağlantısı tek tek değil, dosya başına sayıyla yazılır.
 const grouped = new Map();
 for (const item of allowed) {
-  const key = `${item.file}\u0000${item.kind}\u0000${item.value}`;
+  const value = item.reason === DATA_LINK_REASON ? 'veri bağlantıları' : item.value;
+  const key = `${item.file}\u0000${item.kind}\u0000${value}`;
   const existing = grouped.get(key);
   if (existing) {
     existing.count += 1;
   } else {
-    grouped.set(key, { ...item, count: 1 });
+    grouped.set(key, { ...item, value, count: 1 });
   }
 }
 console.log('');

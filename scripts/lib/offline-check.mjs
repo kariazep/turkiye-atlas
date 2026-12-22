@@ -94,6 +94,33 @@ export function allowedUrlReason(url) {
   return null;
 }
 
+// Veri bağlantıları: kaynak kütüğündeki (src/data/sources.json) ve il dosyalarındaki (links[].url) adresler. Uygulamaya
+// veri olarak gömülürler; bu yüzden önek listesine alan adı eklenmez, adresler bu dosyalardan okunup birebir karşılaştırılır.
+export const DATA_LINK_REASON =
+  'Kaynak kütüğündeki ya da kayıttaki dış bağlantı; yalnızca dokununca sistem tarayıcısında açılır, uygulama istek yapmaz ' +
+  '(src/data/sources.json, src/data/atlas/*.json links)';
+
+// Kütükteki ve il dosyalarının bütün bölümlerindeki adresler.
+export function collectDataLinks(registry, atlasFiles) {
+  const records = atlasFiles.flatMap((file) => [file.places, file.foods, file.venues, file.buys].flatMap((section) => section ?? []));
+  const entries = [...registry.sources, ...records.flatMap((record) => record.links ?? [])];
+  return new Set(entries.map((entry) => entry.url).filter((url) => url !== undefined));
+}
+
+// Adres, JS'teki bir metin dizgesinin tamamıysa ve veri bağlantılarından birine birebir eşitse gerekçesi, değilse null.
+// Dizge, açan tırnaktan aynı tırnağa kadar okunur: findUrls'ün parantez ya da boşlukta kestiği daha uzun bir adres
+// geçmez, parantezli bir veri bağlantısı ise bütün hâliyle karşılaştırılır.
+export function dataLinkReason(text, index, dataLinks) {
+  const quote = text.charAt(index - 1);
+  if (quote === '' || !'"\'`'.includes(quote)) {
+    return null;
+  }
+  const end = text.indexOf(quote, index);
+  // JSON.parse("…") içindeki dizgelerde kapanan tırnağın önünde kaçış işareti vardır.
+  const literal = text.slice(index, end === -1 ? index : end).replace(/\\$/, '');
+  return dataLinks.has(literal) ? DATA_LINK_REASON : null;
+}
+
 // CSS yorumlarını atar: yorumdaki adres (ör. kitaplığın lisans satırı) bir istek olamaz.
 export function stripCssComments(text) {
   return text.replace(/\/\*[\s\S]*?\*\//g, '');
@@ -163,7 +190,8 @@ export function fileKind(name) {
 
 // Derlenmiş tek bir dosyanın denetimi. Dönüş: { findings, cssUrls }. Her bulgu: kind ('url' | 'api' | 'css-url' |
 // 'html-ref'), değer, bağlam, izinliyse gerekçe (reason), değilse ihlal (violation: true).
-export function checkBuiltFile(name, text) {
+// dataLinks: izinli veri bağlantıları (collectDataLinks); yalnızca JS dosyalarında geçerlidir.
+export function checkBuiltFile(name, text, dataLinks = new Set()) {
   const kind = fileKind(name);
   const findings = [];
   if (kind === null) {
@@ -172,7 +200,7 @@ export function checkBuiltFile(name, text) {
   const scanned = kind === 'css' ? stripCssComments(text) : text;
 
   for (const { url, index } of findUrls(scanned)) {
-    const reason = allowedUrlReason(url);
+    const reason = allowedUrlReason(url) ?? (kind === 'js' ? dataLinkReason(scanned, index, dataLinks) : null);
     findings.push({ file: name, kind: 'url', value: url, context: contextAround(scanned, index), reason, violation: reason === null });
   }
 
