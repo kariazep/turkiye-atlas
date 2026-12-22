@@ -3,7 +3,7 @@
 import { atlasByPlate } from '../data/atlas/index.ts';
 import type { AtlasFile, AtlasFood, AtlasPlace, AtlasVenue } from '../data/atlas/types.ts';
 import { provinces as allProvinces, type Province } from '../data/provinces';
-import { getMark, type Journal } from './journal/model';
+import { isVisited, type Journal } from './journal/model';
 import { RECORD_TYPES, type RecordType } from './route';
 import { compareTr } from './turkish';
 
@@ -13,7 +13,7 @@ export type AtlasSource = Readonly<Record<number, AtlasFile>>;
 export type ProvinceFilter = 'all' | number;
 // Tür süzgeci: hepsi ya da yer, lezzet, mekân.
 export type KindFilter = 'all' | RecordType;
-// Durum süzgeci: hepsi, işaretli (gittim / yedim) ya da işaretsiz.
+// Durum süzgeci: hepsi, işaretli (gittim / yedim) ya da işaretsiz (ziyareti olmayan her kayıt).
 export const STATUS_FILTERS = ['all', 'marked', 'unmarked'] as const;
 export type StatusFilter = (typeof STATUS_FILTERS)[number];
 
@@ -124,7 +124,7 @@ export function searchRecords(
         return false;
       }
       if (filters.status !== 'all') {
-        const marked = getMark(journal, hit.type, hit.record.id) !== undefined;
+        const marked = isVisited(journal, hit.type, hit.record.id);
         if (marked !== (filters.status === 'marked')) {
           return false;
         }

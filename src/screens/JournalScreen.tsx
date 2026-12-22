@@ -66,9 +66,9 @@ function EntryList({ entries }: { entries: JournalEntry[] }) {
           meta={strings.journal.entryMeta(
             provinceName(entry.plate),
             strings.sections[sectionForType(entry.type)],
-            formatDateTr(entry.mark.date),
+            formatDateTr(entry.latest.date),
           )}
-          text={entry.mark.note}
+          text={entry.latest.note ?? ''}
         />
       ))}
     </ul>

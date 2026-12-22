@@ -1,5 +1,5 @@
 import { useJournal } from '../lib/journal/react';
-import { getMark } from '../lib/journal/model';
+import { isVisited } from '../lib/journal/model';
 import { useNavigation } from '../lib/navigation';
 import type { RecordType, Route } from '../lib/route';
 import { strings } from '../strings';
@@ -51,7 +51,7 @@ interface MarkButtonProps {
 export function MarkButton({ type, id, name, to }: MarkButtonProps) {
   const journal = useJournal();
   const { navigate } = useNavigation();
-  const marked = getMark(journal.journal, type, id) !== undefined;
+  const marked = isVisited(journal.journal, type, id);
   const onClick = () => {
     if (marked) {
       navigate(to);

@@ -7,7 +7,8 @@ import { getAtlas } from '../data/atlas/lookup';
 import type { AtlasFile } from '../data/atlas/types';
 import { provinces, type Province } from '../data/provinces';
 import { JournalReplaceError, LOADING_STATE, readyState, type JournalState } from '../lib/journal/controller';
-import { EMPTY_JOURNAL, addMark, type Journal } from '../lib/journal/model';
+import { addMark } from '../lib/journal/compat';
+import { EMPTY_JOURNAL, type Journal } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
 import { appVersion } from '../lib/version';
 import { strings } from '../strings';
@@ -177,31 +178,38 @@ describe('Ayarlar ekranı', () => {
 });
 
 describe('geri yükleme onay paneli', () => {
-  it('yedekteki ve defterdeki işaret sayısı, en son tarih ve ne değişeceği; Geri yükle ve Vazgeç', () => {
-    const markup = renderToStaticMarkup(
+  const panel = (props: Partial<Parameters<typeof RestoreConfirmPanel>[0]>) =>
+    renderToStaticMarkup(
       <RestoreConfirmPanel
-        backup={{ count: 12, latestDate: '2026-11-03' }}
+        backup={{ records: 12, visits: 14, wishes: 2, latestDate: '2026-11-03' }}
+        sourceVersion={2}
         currentCount={3}
         working={false}
         onConfirm={() => {}}
         onCancel={() => {}}
+        {...props}
       />,
     );
+  const OLD_FORMAT = 'Bu yedek eski biçimde; yeni biçime çevrilerek yüklenir.';
+
+  it('yedekteki kayıt, ziyaret ve istek sayısı, en son tarih ve ne değişeceği; Geri yükle ve Vazgeç', () => {
+    const markup = panel({});
     expect(markup).toContain(esc(strings.settings.confirmTitle));
-    expect(markup).toContain(`${esc(strings.settings.confirmBackupCount)}</dt><dd class="font-semibold tabular-nums text-ink">12</dd>`);
-    expect(markup).toContain('03.11.2026');
-    expect(markup).toContain(`${esc(strings.settings.confirmCurrentCount)}</dt><dd class="font-semibold tabular-nums text-ink">3</dd>`);
-    expect(markup).toContain(esc('Defterindeki 3 işaretin yerine yedekteki 12 işaret gelir.'));
+    expect(markup).toContain(`>${esc('Yedekte: 12 kayıt, 14 ziyaret, 2 istek; en son 03.11.2026')}</p>`);
+    expect(markup).toContain(`>${esc('Defterindeki 3 kaydın yerine yedekteki 12 kayıt gelir.')}</p>`);
+    expect(markup).not.toContain(esc(OLD_FORMAT));
     expect(buttonWithText(markup, strings.settings.confirm)).not.toContain(' disabled=""');
     expect(buttonWithText(markup, strings.settings.cancel)).toBeDefined();
   });
 
-  it('boş yedekte tarih yerine çizgi; çalışırken düğmeler pasif', () => {
-    const markup = renderToStaticMarkup(
-      <RestoreConfirmPanel backup={{ count: 0, latestDate: null }} currentCount={5} working onConfirm={() => {}} onCancel={() => {}} />,
-    );
-    expect(markup).toContain(strings.settings.noDate);
-    expect(markup).toContain(esc('Defterindeki 5 işaretin yerine yedekteki 0 işaret gelir.'));
+  it('eski biçimli yedekte çevrileceği de yazar', () => {
+    expect(panel({ sourceVersion: 1 })).toContain(`>${esc(OLD_FORMAT)}</p>`);
+  });
+
+  it('boş yedekte tarih yazılmaz; çalışırken düğmeler pasif', () => {
+    const markup = panel({ backup: { records: 0, visits: 0, wishes: 0, latestDate: null }, currentCount: 5, working: true });
+    expect(markup).toContain(`>${esc('Yedekte: 0 kayıt, 0 ziyaret, 0 istek')}</p>`);
+    expect(markup).toContain(esc('Defterindeki 5 kaydın yerine yedekteki 0 kayıt gelir.'));
     expect(buttonWithText(markup, strings.settings.restoreWorking)).toContain(' disabled=""');
     expect(buttonWithText(markup, strings.settings.cancel)).toContain(' disabled=""');
   });
@@ -217,6 +225,8 @@ describe('durum metinleri', () => {
   it('ret nedeni ve "Hiçbir şey değişmedi."', () => {
     expect(restoreErrorMessage('not-json')).toBe('Bu dosya bir Türkiye Atlası yedeği değil. Hiçbir şey değişmedi.');
     expect(restoreErrorMessage('invalid-key')).toBe('Yedek bozuk: geçersiz kayıt. Hiçbir şey değişmedi.');
+    expect(restoreErrorMessage('invalid-field')).toBe('Yedek bozuk: geçersiz ziyaret bilgisi. Hiçbir şey değişmedi.');
+    expect(restoreErrorMessage('too-large')).toContain("5 MB'ı geçmez");
   });
 
   it('geri yükleme sonucu ve başarısızlığı', () => {

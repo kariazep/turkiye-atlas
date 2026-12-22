@@ -7,7 +7,7 @@ import type { Province } from '../data/provinces';
 import { getSourceRegistry } from '../data/sources';
 import { distanceKm, formatDistance } from '../lib/distance';
 import { useLocation } from '../lib/location/react';
-import { MAX_NOTE_LENGTH, getMark, todayIso, type Mark } from '../lib/journal/model';
+import { MAX_NOTE_LENGTH, sortedVisits, todayIso, type Visit } from '../lib/journal/model';
 import { useJournal } from '../lib/journal/react';
 import { buildMapsDirectionsUrl, buildMapsSearchUrl, mapsQueryFor } from '../lib/maps';
 import { Link } from '../lib/navigation';
@@ -152,15 +152,16 @@ function DistanceLine({ lat, lon }: { lat: number | null; lon: number | null }) 
 
 const LABEL_CLASS = 'font-sans text-label font-semibold tracking-label text-ink-muted';
 
-// Gittim ya da yedim bölümü: işaretsizken tek dokunuşla işaretler; işaretliyken tarih, not ve kaldırma.
+// Gittim ya da yedim bölümü: işaretsizken tek dokunuşla işaretler; işaretliyken en yeni ziyaretin tarihi, notu ve kaldırma.
 function MarkSection({ type, id }: { type: RecordType; id: string }) {
   const journal = useJournal();
-  const mark = getMark(journal.journal, type, id);
+  const visits = sortedVisits(journal.journal, type, id);
   const word = strings.mark.word[type];
   return (
     <section className="border-t border-divider pt-5">
-      {mark ? (
-        <MarkDetails type={type} id={id} mark={mark} word={word} />
+      {visits.length > 0 ? (
+        // Tarih değişince en yeni ziyaret başka biri olabilir; not taslağı ona taşınmasın.
+        <MarkDetails key={visits[0].index} type={type} id={id} visit={visits[0].visit} word={word} />
       ) : (
         <button
           type="button"
@@ -176,12 +177,12 @@ function MarkSection({ type, id }: { type: RecordType; id: string }) {
   );
 }
 
-function MarkDetails({ type, id, mark, word }: { type: RecordType; id: string; mark: Mark; word: string }) {
+function MarkDetails({ type, id, visit, word }: { type: RecordType; id: string; visit: Visit; word: string }) {
   const journal = useJournal();
   const dateId = useId();
   const noteId = useId();
   // Not alanı kendi taslağını tutar: kaydedilen not sondaki boşluklardan arınır, yazarken boşluk kaybolmasın.
-  const [draft, setDraft] = useState(mark.note);
+  const [draft, setDraft] = useState(visit.note ?? '');
   const [confirming, setConfirming] = useState(false);
   const today = todayIso(new Date());
   return (
@@ -197,7 +198,7 @@ function MarkDetails({ type, id, mark, word }: { type: RecordType; id: string; m
         <input
           id={dateId}
           type="date"
-          value={mark.date}
+          value={visit.date}
           max={today}
           // Boş ya da geçersiz değer denetleyicide yok sayılır; alan kayıtlı tarihi yeniden gösterir.
           onChange={(event) => journal.setDate(type, id, event.target.value)}

@@ -1,36 +1,35 @@
 // Yedek dosyası: saf işlevler (dosya adı, katı doğrulama, özet).
-// Yedek, kayıt dosyasının (defter.json) birebir aynısıdır: serializeJournal çıktısı, düz JSON, şema sürümü 1.
-// Geri yüklemede doğrulama parseJournal'dan da katıdır: ileri tarihli işaret de reddedilir ve en küçük
-// uyumsuzlukta dosyanın tamamı geri çevrilir; hiçbir kayıt sessizce atlanmaz.
+// Yedek, kayıt dosyasının (defter.json) birebir aynısıdır: serializeJournal çıktısı, düz JSON. Eski biçimli (sürüm 1)
+// yedek de kabul edilir ve çevrilir. Geri yüklemede doğrulama parseJournalFile'dan da katıdır: ileri tarihli ziyaret
+// ya da istek de reddedilir ve en küçük uyumsuzlukta dosyanın tamamı geri çevrilir; hiçbir kayıt sessizce atlanmaz.
 import {
-  JOURNAL_SCHEMA_VERSION,
-  MAX_NOTE_LENGTH,
-  isCalendarDate,
-  parseMarkKey,
+  parseJournalFile,
   serializeJournal,
   type Journal,
-  type Mark,
+  type JournalSourceVersion,
+  type ParsedJournalFile,
 } from '../journal/model';
+import { JournalFormatError, type JournalFormatErrorCode } from '../journal/parsing';
 
-// Bu boyutun üstündeki dosya okunmadan reddedilir (bayt). 500 karakterlik notlarla binlerce işaret sığar.
-export const MAX_BACKUP_BYTES = 1024 * 1024;
+// Bu boyutun üstündeki dosya okunmadan reddedilir (bayt). Uzun notlu, çok ziyaretli defterin yedeği de sığmalıdır:
+// alınan yedeğin geri yüklenememesi kabul edilmez.
+export const MAX_BACKUP_BYTES = 5 * 1024 * 1024;
 
 export const BACKUP_MIME_TYPE = 'application/json';
 
 // Geri yüklemenin ret nedenleri; her birinin kullanıcıya görünen metni strings.ts'tedir.
+// invalid-mark: kayıt yapısı geçersiz; invalid-field: puan, kiminle, nerede, tekrar ya da ziyaret sayısı geçersiz.
 export type BackupError =
   | 'too-large'
   | 'read-failed'
-  | 'not-json'
   | 'not-backup'
-  | 'unsupported-version'
-  | 'invalid-key'
-  | 'invalid-mark'
-  | 'invalid-date'
   | 'future-date'
-  | 'invalid-note';
+  | Exclude<JournalFormatErrorCode, 'not-journal'>;
 
-export type BackupParseResult = { ok: true; journal: Journal } | { ok: false; error: BackupError };
+// sourceVersion: yedeğin yazıldığı biçim; 1 ise defter çevrilmiştir.
+export type BackupParseResult =
+  | { ok: true; journal: Journal; sourceVersion: JournalSourceVersion }
+  | { ok: false; error: BackupError };
 
 // "turkiye-atlasi-yedek-2026-12-14.json"; today yerel takvim günüdür (todayIso).
 export function backupFileName(today: string): string {
@@ -42,74 +41,55 @@ export function backupText(journal: Journal): string {
   return serializeJournal(journal);
 }
 
-function isPlainObject(value: unknown): value is Record<string, unknown> {
-  return value !== null && typeof value === 'object' && !Array.isArray(value);
-}
-
-function hasExactKeys(value: Record<string, unknown>, keys: readonly string[]): boolean {
-  const actual = Object.keys(value);
-  return actual.length === keys.length && keys.every((key) => Object.hasOwn(value, key));
-}
-
 const fail = (error: BackupError): BackupParseResult => ({ ok: false, error });
+
+// Defterdeki bütün tarihler: ziyaretler ve istekler.
+function allDates(journal: Journal): string[] {
+  return Object.values(journal.entries).flatMap(({ wish, visits = [] }) => [
+    ...(wish === undefined ? [] : [wish]),
+    ...visits.map((visit) => visit.date),
+  ]);
+}
 
 // Yedek metnini katı biçimde doğrular. today: yerel bugün (YYYY-AA-GG); bundan sonraki tarih geçersizdir.
 // Atlasta (henüz) bulunmayan kayıt kimlikleri geçerlidir: yedek, sonraki sürümlerin içeriğine ait olabilir.
 export function parseBackup(text: string, today: string): BackupParseResult {
-  let data: unknown;
+  let parsed: ParsedJournalFile;
   try {
-    data = JSON.parse(text);
-  } catch {
-    return fail('not-json');
-  }
-  if (!isPlainObject(data) || !Object.hasOwn(data, 'schemaVersion') || !Object.hasOwn(data, 'marks')) {
-    return fail('not-backup');
-  }
-  if (data.schemaVersion !== JOURNAL_SCHEMA_VERSION) {
-    return fail('unsupported-version');
-  }
-  if (!hasExactKeys(data, ['schemaVersion', 'marks']) || !isPlainObject(data.marks)) {
-    return fail('not-backup');
-  }
-  const marks: Record<string, Mark> = {};
-  for (const [key, value] of Object.entries(data.marks)) {
-    if (!parseMarkKey(key)) {
-      return fail('invalid-key');
+    parsed = parseJournalFile(text);
+  } catch (error) {
+    if (error instanceof JournalFormatError) {
+      return fail(error.code === 'not-journal' ? 'not-backup' : error.code);
     }
-    if (!isPlainObject(value) || !hasExactKeys(value, ['date', 'note'])) {
-      return fail('invalid-mark');
-    }
-    if (typeof value.date !== 'string' || !isCalendarDate(value.date)) {
-      return fail('invalid-date');
-    }
-    // ISO biçiminde metin karşılaştırması tarih sırasıyla aynıdır.
-    if (value.date > today) {
-      return fail('future-date');
-    }
-    if (typeof value.note !== 'string' || value.note.length > MAX_NOTE_LENGTH) {
-      return fail('invalid-note');
-    }
-    marks[key] = { date: value.date, note: value.note };
+    throw error;
   }
-  return { ok: true, journal: { schemaVersion: JOURNAL_SCHEMA_VERSION, marks } };
+  // ISO biçiminde metin karşılaştırması tarih sırasıyla aynıdır.
+  if (allDates(parsed.journal).some((date) => date > today)) {
+    return fail('future-date');
+  }
+  return { ok: true, ...parsed };
 }
 
 export interface BackupSummary {
-  count: number;
-  // En son işaret tarihi (YYYY-AA-GG); işaret yoksa null.
+  // Dosyadaki bütün kayıtlar (atlasta bulunmayanlar dahil): geri yükleme hepsini değiştirir.
+  records: number;
+  visits: number;
+  wishes: number;
+  // En son ziyaret ya da istek tarihi (YYYY-AA-GG); kayıt yoksa null.
   latestDate: string | null;
 }
 
 export function summarizeJournal(journal: Journal): BackupSummary {
-  let latestDate: string | null = null;
-  let count = 0;
-  for (const mark of Object.values(journal.marks)) {
-    count += 1;
-    if (latestDate === null || mark.date > latestDate) {
-      latestDate = mark.date;
-    }
-  }
-  return { count, latestDate };
+  const records = Object.values(journal.entries);
+  return {
+    records: records.length,
+    visits: records.reduce((total, record) => total + (record.visits?.length ?? 0), 0),
+    wishes: records.filter((record) => record.wish !== undefined).length,
+    latestDate: allDates(journal).reduce<string | null>(
+      (latest, date) => (latest === null || date > latest ? date : latest),
+      null,
+    ),
+  };
 }
 
 // Seçilen dosyanın gereken yüzü (tarayıcının File nesnesi bunu karşılar).

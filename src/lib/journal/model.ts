@@ -1,190 +1,287 @@
-// Kişisel kayıt (defter) modeli: saf işlevler. Hiçbir işlev verilen nesneyi değiştirmez; değişiklik yeni nesne döndürür.
-// Dosya biçimi (şema sürümü 1):
-// { "schemaVersion": 1, "marks": { "<tür>:<kimlik>": { "date": "YYYY-AA-GG", "note": "..." } } }
-import { RECORD_TYPES, type RecordType } from '../route';
+// Kişisel kayıt (defter) modeli: saf işlevler. Hiçbir işlev verilen nesneyi değiştirmez.
+// Dosya biçimi (şema sürümü 2):
+// { "schemaVersion": 2, "entries": { "<tür>:<kimlik>": { "wish"?: "YYYY-AA-GG" } ya da { "again"?: true, "visits": [...] } } }
+// Ziyaret: { "date", "rating"?, "with"?, "where"?, "note"? }. Bilinmeyen alan dosyada hiç yer almaz (null, boş metin yok).
+// Eski dosyalar (sürüm 1, model.v1.ts) okunurken MIGRATIONS zinciriyle bugünkü biçime çevrilir.
+import { isCalendarDate } from './dates';
+import { readJournalV1, type JournalV1 } from './model.v1';
+import { JournalFormatError, hasExactKeys, hasOnlyKeys, isPlainObject } from './parsing';
 
-export const JOURNAL_SCHEMA_VERSION = 1;
+export { isCalendarDate, isValidMarkDate, todayIso } from './dates';
 
-// Notun en fazla uzunluğu (UTF-16 birimi; textarea maxLength ile aynı ölçü).
+export const JOURNAL_SCHEMA_VERSION = 2;
+
+// Dosyada geçerli kayıt türleri. alinir ("Ne alınır") yalnızca dosyada kabul edilir; arayüzü yoktur.
+export const JOURNAL_KEY_TYPES = ['yer', 'lezzet', 'mekan', 'alinir'] as const;
+export type JournalKeyType = (typeof JOURNAL_KEY_TYPES)[number];
+
+// Kayıt başına en fazla ziyaret.
+export const MAX_VISITS = 50;
+// Metinlerin en fazla uzunluğu (UTF-16 birimi; maxLength ile aynı ölçü).
 export const MAX_NOTE_LENGTH = 500;
+export const MAX_WITH_LENGTH = 40;
+export const MAX_WHERE_TEXT_LENGTH = 60;
+export const MAX_VENUE_ID_LENGTH = 120;
 
-// Bir işaret: gittim ya da yedim tarihi ve isteğe bağlı not.
-export interface Mark {
+export const RATINGS = [1, 2, 3, 4, 5] as const;
+export type Rating = (typeof RATINGS)[number];
+
+// Lezzetin tadıldığı yer: atlastaki bir mekân ya da serbest metin.
+export type VisitPlace = { readonly venue: string } | { readonly text: string };
+
+export interface Visit {
   readonly date: string;
-  readonly note: string;
+  readonly rating?: Rating;
+  readonly with?: string;
+  readonly where?: VisitPlace;
+  readonly note?: string;
+}
+
+// Bir kayıt ya isteklidir (wish: isteğin eklendiği gün) ya ziyaretlidir (visits, eklenme sırasıyla).
+export interface JournalRecord {
+  readonly wish?: string;
+  readonly again?: boolean;
+  readonly visits?: readonly Visit[];
 }
 
 export interface Journal {
   readonly schemaVersion: typeof JOURNAL_SCHEMA_VERSION;
-  readonly marks: Readonly<Record<string, Mark>>;
+  readonly entries: Readonly<Record<string, JournalRecord>>;
 }
 
 export const EMPTY_JOURNAL: Journal = Object.freeze({
   schemaVersion: JOURNAL_SCHEMA_VERSION,
-  marks: Object.freeze({}),
+  entries: Object.freeze({}),
 });
 
-// İşaret anahtarı: "yer:23-harput-kalesi".
-export function markKey(type: RecordType, id: string): string {
+// Kayıt anahtarı: "yer:23-harput-kalesi".
+export function entryKey(type: JournalKeyType, id: string): string {
   return `${type}:${id}`;
 }
 
 // Anahtarı türe ve kimliğe ayırır; biçim tutmazsa undefined.
-export function parseMarkKey(key: string): { type: RecordType; id: string } | undefined {
+export function parseEntryKey(key: string): { type: JournalKeyType; id: string } | undefined {
   const index = key.indexOf(':');
   if (index <= 0) {
     return undefined;
   }
   const type = key.slice(0, index);
   const id = key.slice(index + 1);
-  if (!(RECORD_TYPES as readonly string[]).includes(type) || id === '') {
+  if (!(JOURNAL_KEY_TYPES as readonly string[]).includes(type) || id === '') {
     return undefined;
   }
-  return { type: type as RecordType, id };
+  return { type: type as JournalKeyType, id };
 }
 
-export function getMark(journal: Journal, type: RecordType, id: string): Mark | undefined {
-  const key = markKey(type, id);
-  return Object.hasOwn(journal.marks, key) ? journal.marks[key] : undefined;
+export function getEntry(journal: Journal, type: JournalKeyType, id: string): JournalRecord | undefined {
+  const key = entryKey(type, id);
+  return Object.hasOwn(journal.entries, key) ? journal.entries[key] : undefined;
 }
 
-// Yerel takvim tarihi (UTC değil): gece yarısından sonra işaretlenen kayıt o günün tarihini alır.
-export function todayIso(now: Date): string {
-  const year = String(now.getFullYear()).padStart(4, '0');
-  const month = String(now.getMonth() + 1).padStart(2, '0');
-  const day = String(now.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
+export function visitCount(journal: Journal, type: JournalKeyType, id: string): number {
+  return getEntry(journal, type, id)?.visits?.length ?? 0;
 }
 
-function daysInMonth(year: number, month: number): number {
-  if (month === 2) {
-    const leap = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
-    return leap ? 29 : 28;
-  }
-  return [4, 6, 9, 11].includes(month) ? 30 : 31;
+export function isVisited(journal: Journal, type: JournalKeyType, id: string): boolean {
+  return visitCount(journal, type, id) > 0;
 }
 
-// Gerçek bir takvim günü mü: "2028-02-29" evet, "2027-02-29" ve "2026-04-31" hayır.
-export function isCalendarDate(value: string): boolean {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
-  if (!match) {
-    return false;
-  }
-  const year = Number(match[1]);
-  const month = Number(match[2]);
-  const day = Number(match[3]);
-  return year >= 1 && month >= 1 && month <= 12 && day >= 1 && day <= daysInMonth(year, month);
+export function isWished(journal: Journal, type: JournalKeyType, id: string): boolean {
+  return getEntry(journal, type, id)?.wish !== undefined;
 }
 
-// Kullanıcının seçebileceği tarih: gerçek takvim günü ve bugünden sonra değil.
-// ISO biçiminde metin karşılaştırması tarih sırasıyla aynıdır.
-export function isValidMarkDate(value: string, today: string): boolean {
-  return isCalendarDate(value) && value <= today;
+// Ziyaret, dizideki sırasıyla (index) birlikte; işlemler ziyareti bu sırayla tanır.
+export interface IndexedVisit {
+  readonly index: number;
+  readonly visit: Visit;
 }
 
-function withMarks(marks: Record<string, Mark>): Journal {
-  return { schemaVersion: JOURNAL_SCHEMA_VERSION, marks };
+// Ekran sırası: yeniden eskiye; aynı günde sonra eklenen önce.
+export function sortedVisits(journal: Journal, type: JournalKeyType, id: string): IndexedVisit[] {
+  const visits = getEntry(journal, type, id)?.visits ?? [];
+  return visits
+    .map((visit, index) => ({ index, visit }))
+    .sort((a, b) => (a.visit.date === b.visit.date ? b.index - a.index : a.visit.date < b.visit.date ? 1 : -1));
 }
 
-// İşaret ekler: tarih bugün, not boş. Zaten işaretliyse defter aynen döner.
-export function addMark(journal: Journal, type: RecordType, id: string, today: string): Journal {
-  if (getMark(journal, type, id) || !isCalendarDate(today)) {
-    return journal;
-  }
-  return withMarks({ ...journal.marks, [markKey(type, id)]: { date: today, note: '' } });
+// En yeni tarihli ziyaret; aynı günde sonra eklenen.
+export function latestVisit(journal: Journal, type: JournalKeyType, id: string): Visit | undefined {
+  const visits = sortedVisits(journal, type, id);
+  return visits.length > 0 ? visits[0].visit : undefined;
 }
 
-// İşareti, tarihi ve notuyla birlikte kaldırır. İşaret yoksa defter aynen döner.
-export function removeMark(journal: Journal, type: RecordType, id: string): Journal {
-  if (!getMark(journal, type, id)) {
-    return journal;
-  }
-  const key = markKey(type, id);
-  const marks: Record<string, Mark> = {};
-  for (const [existingKey, mark] of Object.entries(journal.marks)) {
-    if (existingKey !== key) {
-      marks[existingKey] = mark;
+// Puanı olan en yeni ziyaretin puanı.
+export function lastRating(journal: Journal, type: JournalKeyType, id: string): Rating | undefined {
+  return sortedVisits(journal, type, id).find(({ visit }) => visit.rating !== undefined)?.visit.rating;
+}
+
+function isTextWithin(value: unknown, max: number): value is string {
+  return typeof value === 'string' && value !== '' && value.length <= max;
+}
+
+function readPlace(value: unknown, type: JournalKeyType, key: string): VisitPlace {
+  if (type === 'lezzet' && isPlainObject(value)) {
+    if (hasExactKeys(value, ['venue']) && isTextWithin(value.venue, MAX_VENUE_ID_LENGTH)) {
+      return { venue: value.venue };
+    }
+    if (hasExactKeys(value, ['text']) && isTextWithin(value.text, MAX_WHERE_TEXT_LENGTH)) {
+      return { text: value.text };
     }
   }
-  return withMarks(marks);
+  throw new JournalFormatError('invalid-field', `Geçersiz “nerede” alanı: ${key}`);
 }
 
-// Tarihi değiştirir. Geçersiz ya da ileri tarih, işaretsiz kayıt veya aynı tarih: defter aynen döner.
-export function setMarkDate(journal: Journal, type: RecordType, id: string, date: string, today: string): Journal {
-  const mark = getMark(journal, type, id);
-  if (!mark || !isValidMarkDate(date, today) || mark.date === date) {
-    return journal;
+function readVisit(value: unknown, type: JournalKeyType, key: string): Visit {
+  if (
+    !isPlainObject(value) ||
+    !hasOnlyKeys(value, ['date', 'rating', 'with', 'where', 'note']) ||
+    !Object.hasOwn(value, 'date')
+  ) {
+    throw new JournalFormatError('invalid-mark', `Geçersiz ziyaret: ${key}`);
   }
-  return withMarks({ ...journal.marks, [markKey(type, id)]: { date, note: mark.note } });
-}
-
-// Notu kaydedilecek biçime getirir: sondaki boşluklar atılır, en fazla 500 karakter.
-export function normalizeNote(note: string): string {
-  return note.trimEnd().slice(0, MAX_NOTE_LENGTH).trimEnd();
-}
-
-// Notu değiştirir. İşaretsiz kayıt ya da değişmeyen not: defter aynen döner.
-export function setMarkNote(journal: Journal, type: RecordType, id: string, note: string): Journal {
-  const mark = getMark(journal, type, id);
-  const normalized = normalizeNote(note);
-  if (!mark || mark.note === normalized) {
-    return journal;
+  if (typeof value.date !== 'string' || !isCalendarDate(value.date)) {
+    throw new JournalFormatError('invalid-date', `Geçersiz ziyaret tarihi: ${key}`);
   }
-  return withMarks({ ...journal.marks, [markKey(type, id)]: { date: mark.date, note: normalized } });
+  const visit: { -readonly [K in keyof Visit]: Visit[K] } = { date: value.date };
+  if (Object.hasOwn(value, 'rating')) {
+    if (!(RATINGS as readonly unknown[]).includes(value.rating)) {
+      throw new JournalFormatError('invalid-field', `Geçersiz puan: ${key}`);
+    }
+    visit.rating = value.rating as Rating;
+  }
+  if (Object.hasOwn(value, 'with')) {
+    if (!isTextWithin(value.with, MAX_WITH_LENGTH)) {
+      throw new JournalFormatError('invalid-field', `Geçersiz “kiminle” alanı: ${key}`);
+    }
+    visit.with = value.with;
+  }
+  if (Object.hasOwn(value, 'where')) {
+    visit.where = readPlace(value.where, type, key);
+  }
+  if (Object.hasOwn(value, 'note')) {
+    if (!isTextWithin(value.note, MAX_NOTE_LENGTH)) {
+      throw new JournalFormatError('invalid-note', `Geçersiz not: ${key}`);
+    }
+    visit.note = value.note;
+  }
+  return visit;
 }
 
-function isPlainObject(value: unknown): value is Record<string, unknown> {
-  return value !== null && typeof value === 'object' && !Array.isArray(value);
+function readRecord(value: unknown, type: JournalKeyType, key: string): JournalRecord {
+  if (!isPlainObject(value) || !hasOnlyKeys(value, ['wish', 'again', 'visits'])) {
+    throw new JournalFormatError('invalid-mark', `Geçersiz kayıt: ${key}`);
+  }
+  // Ya istek ya ziyaret; "again" yalnızca ziyaretle birlikte.
+  if (hasExactKeys(value, ['wish'])) {
+    if (typeof value.wish !== 'string' || !isCalendarDate(value.wish)) {
+      throw new JournalFormatError('invalid-date', `Geçersiz istek tarihi: ${key}`);
+    }
+    return { wish: value.wish };
+  }
+  if (Object.hasOwn(value, 'wish') || !Array.isArray(value.visits) || value.visits.length === 0) {
+    throw new JournalFormatError('invalid-mark', `Geçersiz kayıt: ${key}`);
+  }
+  if (value.visits.length > MAX_VISITS) {
+    throw new JournalFormatError('invalid-field', `Ziyaret sayısı sınırı aşıyor: ${key}`);
+  }
+  const visits = value.visits.map((visit: unknown) => readVisit(visit, type, key));
+  if (!Object.hasOwn(value, 'again')) {
+    return { visits };
+  }
+  if (typeof value.again !== 'boolean') {
+    throw new JournalFormatError('invalid-field', `Geçersiz “tekrar” alanı: ${key}`);
+  }
+  return { again: value.again, visits };
 }
 
-function hasExactKeys(value: Record<string, unknown>, keys: readonly string[]): boolean {
-  const actual = Object.keys(value);
-  return actual.length === keys.length && keys.every((key) => Object.hasOwn(value, key));
-}
-
-// Dosya metnini sıkı biçimde doğrulayarak deftere çevirir; en küçük uyumsuzlukta hata fırlatır.
+// JSON'dan çözülmüş sürüm 2 içeriğini sıkı biçimde doğrular; en küçük uyumsuzlukta hata fırlatır.
 // İleri tarih burada reddedilmez: telefon saati yanlışsa bile kayıt kaybolmasın.
-export function parseJournal(text: string): Journal {
+function readJournalV2(data: unknown): Journal {
+  if (!isPlainObject(data) || !hasExactKeys(data, ['schemaVersion', 'entries']) || !isPlainObject(data.entries)) {
+    throw new JournalFormatError('not-journal', 'Defter dosyasının yapısı geçersiz');
+  }
+  const entries: Record<string, JournalRecord> = {};
+  for (const [key, value] of Object.entries(data.entries)) {
+    const parsed = parseEntryKey(key);
+    if (!parsed) {
+      throw new JournalFormatError('invalid-key', `Geçersiz kayıt anahtarı: ${key}`);
+    }
+    entries[key] = readRecord(value, parsed.type, key);
+  }
+  return { schemaVersion: JOURNAL_SCHEMA_VERSION, entries };
+}
+
+// Sürüm 1'den geçiş: her işaret tek ziyaretli kayıt olur. Not olduğu gibi taşınır; boşsa alan yazılmaz.
+export function migrateV1(v1Journal: JournalV1): Journal {
+  const entries: Record<string, JournalRecord> = {};
+  for (const [key, mark] of Object.entries(v1Journal.marks)) {
+    entries[key] = { visits: [mark.note === '' ? { date: mark.date } : { date: mark.date, note: mark.note }] };
+  }
+  return { schemaVersion: JOURNAL_SCHEMA_VERSION, entries };
+}
+
+export type JournalSourceVersion = 1 | typeof JOURNAL_SCHEMA_VERSION;
+
+// Sürüm → o sürümün katı okuyucusu.
+const READERS: Readonly<Record<JournalSourceVersion, (data: unknown) => unknown>> = {
+  1: readJournalV1,
+  2: readJournalV2,
+};
+
+// Sürüm → bir sonraki sürüme çeviren işlev. Yeni şema sürümü bu zincire bir halka ekler.
+const MIGRATIONS: Readonly<Record<number, (older: unknown) => unknown>> = {
+  1: (older) => migrateV1(older as JournalV1),
+};
+
+function isKnownVersion(value: unknown): value is JournalSourceVersion {
+  return typeof value === 'number' && Object.hasOwn(READERS, value);
+}
+
+export interface ParsedJournalFile {
+  journal: Journal;
+  // Dosyanın yazıldığı sürüm; bugünküden küçükse defter çevrilmiştir.
+  sourceVersion: JournalSourceVersion;
+}
+
+// Dosya metnini kendi sürümünün kurallarıyla doğrular ve bugünkü biçime çevirir. Uyumsuzlukta JournalFormatError.
+export function parseJournalFile(text: string): ParsedJournalFile {
   let data: unknown;
   try {
     data = JSON.parse(text);
   } catch {
-    throw new Error('Defter dosyası geçerli JSON değil');
+    throw new JournalFormatError('not-json', 'Defter dosyası geçerli JSON değil');
   }
-  if (!isPlainObject(data) || !hasExactKeys(data, ['schemaVersion', 'marks'])) {
-    throw new Error('Defter dosyasının yapısı geçersiz');
+  if (!isPlainObject(data) || !Object.hasOwn(data, 'schemaVersion')) {
+    throw new JournalFormatError('not-journal', 'Defter dosyasının yapısı geçersiz');
   }
-  if (data.schemaVersion !== JOURNAL_SCHEMA_VERSION) {
-    throw new Error(`Desteklenmeyen defter sürümü: ${String(data.schemaVersion)}`);
+  const sourceVersion = data.schemaVersion;
+  if (!isKnownVersion(sourceVersion)) {
+    throw new JournalFormatError('unsupported-version', `Desteklenmeyen defter sürümü: ${String(sourceVersion)}`);
   }
-  if (!isPlainObject(data.marks)) {
-    throw new Error('Defterde işaret listesi geçersiz');
+  let journal = READERS[sourceVersion](data);
+  for (let version: number = sourceVersion; version < JOURNAL_SCHEMA_VERSION; version += 1) {
+    journal = MIGRATIONS[version](journal);
   }
-  const marks: Record<string, Mark> = {};
-  for (const [key, value] of Object.entries(data.marks)) {
-    if (!parseMarkKey(key)) {
-      throw new Error(`Geçersiz işaret anahtarı: ${key}`);
-    }
-    if (!isPlainObject(value) || !hasExactKeys(value, ['date', 'note'])) {
-      throw new Error(`Geçersiz işaret: ${key}`);
-    }
-    if (typeof value.date !== 'string' || !isCalendarDate(value.date)) {
-      throw new Error(`Geçersiz tarih: ${key}`);
-    }
-    if (typeof value.note !== 'string' || value.note.length > MAX_NOTE_LENGTH) {
-      throw new Error(`Geçersiz not: ${key}`);
-    }
-    marks[key] = { date: value.date, note: value.note };
-  }
-  return withMarks(marks);
+  return { journal: journal as Journal, sourceVersion };
 }
 
-// Defteri dosya metnine çevirir: anahtarlar sıralı, okunaklı girinti, sonda satır sonu.
+// Defteri dosya metnine çevirir: anahtarlar sıralı, alan sırası sabit, okunaklı girinti, sonda satır sonu.
+// Tanımsız alanı JSON.stringify yazmaz.
 export function serializeJournal(journal: Journal): string {
-  const marks: Record<string, Mark> = {};
-  for (const key of Object.keys(journal.marks).sort()) {
-    const mark = journal.marks[key];
-    marks[key] = { date: mark.date, note: mark.note };
+  const entries: Record<string, JournalRecord> = {};
+  for (const key of Object.keys(journal.entries).sort()) {
+    const { wish, again, visits } = journal.entries[key];
+    entries[key] = {
+      wish,
+      again,
+      visits: visits?.map((visit) => ({
+        date: visit.date,
+        rating: visit.rating,
+        with: visit.with,
+        where: visit.where,
+        note: visit.note,
+      })),
+    };
   }
-  return `${JSON.stringify({ schemaVersion: JOURNAL_SCHEMA_VERSION, marks }, null, 2)}\n`;
+  return `${JSON.stringify({ schemaVersion: JOURNAL_SCHEMA_VERSION, entries }, null, 2)}\n`;
 }

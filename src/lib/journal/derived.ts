@@ -1,18 +1,20 @@
 // Defterden türetilen bilgiler (saf): il ilerlemesi, genel sayaçlar, haritada boyanan iller, Defterim listesi.
-// Atlasta artık bulunmayan kayıtların işaretleri dosyada aynen kalır; burada sayılmaz ve listelenmez.
+// İşaretli kayıt, en az bir ziyareti olandır; yalnızca istekli olan sayılmaz.
+// Atlasta bulunmayan kayıtlar (ve “Ne alınır” kayıtları) dosyada aynen kalır; burada sayılmaz ve listelenmez.
 import { atlasByPlate } from '../../data/atlas/index.ts';
 import type { AtlasFile, AtlasFood, AtlasPlace, AtlasVenue } from '../../data/atlas/types.ts';
 import type { ProvinceProgress } from '../progress';
 import type { RecordType } from '../route';
 import { compareTr } from '../turkish';
-import { getMark, parseMarkKey, type Journal, type Mark } from './model';
+import { isVisited, latestVisit, type Journal, type Visit } from './model';
 
 export type AtlasSource = Readonly<Record<number, AtlasFile>>;
 
+// latest: kaydın en yeni ziyareti.
 export type JournalEntry =
-  | { key: string; type: 'yer'; plate: number; record: AtlasPlace; mark: Mark }
-  | { key: string; type: 'lezzet'; plate: number; record: AtlasFood; mark: Mark }
-  | { key: string; type: 'mekan'; plate: number; record: AtlasVenue; mark: Mark };
+  | { key: string; type: 'yer'; plate: number; record: AtlasPlace; latest: Visit }
+  | { key: string; type: 'lezzet'; plate: number; record: AtlasFood; latest: Visit }
+  | { key: string; type: 'mekan'; plate: number; record: AtlasVenue; latest: Visit };
 
 export interface JournalCounters {
   places: number;
@@ -53,7 +55,7 @@ function recordIndex(source: AtlasSource): Map<string, IndexedRecord> {
 }
 
 function countMarked(journal: Journal, type: RecordType, records: readonly { id: string }[]): number {
-  return records.filter((record) => getMark(journal, type, record.id) !== undefined).length;
+  return records.filter((record) => isVisited(journal, type, record.id)).length;
 }
 
 // Bir ilin ilerlemesi: o ilin atlasında bulunan işaretli kayıtlar.
@@ -66,16 +68,15 @@ export function provinceProgress(journal: Journal, atlas: AtlasFile): ProvincePr
 }
 
 // Atlasta bulunan işaretli kayıtlar, türü ve iliyle birlikte (sırasız).
-function resolveMarks(journal: Journal, source: AtlasSource): JournalEntry[] {
+function resolveVisited(journal: Journal, source: AtlasSource): JournalEntry[] {
   const index = recordIndex(source);
   const entries: JournalEntry[] = [];
-  for (const [key, mark] of Object.entries(journal.marks)) {
-    if (!parseMarkKey(key)) {
-      continue;
-    }
+  for (const key of Object.keys(journal.entries)) {
+    // Dizinde yalnızca yer, lezzet ve mekân anahtarları vardır.
     const found = index.get(key);
-    if (found) {
-      entries.push({ key, ...found, mark } as JournalEntry);
+    const latest = found && latestVisit(journal, found.type, found.record.id);
+    if (latest) {
+      entries.push({ key, ...found, latest } as JournalEntry);
     }
   }
   return entries;
@@ -83,13 +84,13 @@ function resolveMarks(journal: Journal, source: AtlasSource): JournalEntry[] {
 
 // Haritada boyanan iller: atlasta bulunan en az bir işaretli kaydı olan illerin plakaları.
 export function visitedProvincePlates(journal: Journal, source: AtlasSource = atlasByPlate): Set<number> {
-  return new Set(resolveMarks(journal, source).map((entry) => entry.plate));
+  return new Set(resolveVisited(journal, source).map((entry) => entry.plate));
 }
 
 export function journalCounters(journal: Journal, source: AtlasSource = atlasByPlate): JournalCounters {
   const counters: JournalCounters = { places: 0, foods: 0, venues: 0, provinces: 0 };
   const plates = new Set<number>();
-  for (const entry of resolveMarks(journal, source)) {
+  for (const entry of resolveVisited(journal, source)) {
     plates.add(entry.plate);
     if (entry.type === 'yer') {
       counters.places += 1;
@@ -105,9 +106,9 @@ export function journalCounters(journal: Journal, source: AtlasSource = atlasByP
 
 // Defterim listesi: en yeni tarih önce, aynı günde ada göre Türkçe sıra.
 export function journalEntries(journal: Journal, source: AtlasSource = atlasByPlate): JournalEntry[] {
-  return resolveMarks(journal, source).sort((a, b) => {
-    if (a.mark.date !== b.mark.date) {
-      return a.mark.date < b.mark.date ? 1 : -1;
+  return resolveVisited(journal, source).sort((a, b) => {
+    if (a.latest.date !== b.latest.date) {
+      return a.latest.date < b.latest.date ? 1 : -1;
     }
     const byName = compareTr(a.record.name, b.record.name);
     return byName !== 0 ? byName : a.key < b.key ? -1 : a.key > b.key ? 1 : 0;

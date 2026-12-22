@@ -4,22 +4,19 @@
 //   bittiğinde tek bir yazmayla, en son defterle kaydedilir.
 // - Not yazımı yaklaşık 400 ms bekletilir; flush() bekleyeni hemen yazar.
 // - Kaydetme başarısız olursa bellekteki defter korunur, saveState 'error' olur; retrySave() yeniden dener.
+// - Eski biçimli dosya yüklendiyse defter hemen yeni biçimde kaydedilir; dosyanın kopyası alınamadıysa kaydetme
+//   kapanır ve diskteki dosya olduğu gibi kalır.
 // - replaceJournal (yedekten geri yükleme): önce o anki defterin ayrı bir kopyası yazılır; kopya yazılamazsa
 //   defter değişmez. Sonra defter değiştirilir ve olağan kaydetme yoluyla yazılır.
 import type { RecordType } from '../route';
-import {
-  EMPTY_JOURNAL,
-  addMark,
-  removeMark,
-  setMarkDate,
-  setMarkNote,
-  todayIso,
-  type Journal,
-} from './model';
+import { addMark, removeMark, setMarkDate, setMarkNote } from './compat';
+import { EMPTY_JOURNAL, todayIso, type Journal } from './model';
 import type { JournalStorage, Recovery } from './storage';
 
 // load-failed: dosya okunamadı ve kenara alınamadı; üzerine yazmamak için kaydetme kapalı.
-export type JournalNotice = Recovery | 'load-failed';
+// migration-blocked: eski biçimli dosyanın kopyası yazılamadı; defter görünür ama kaydetme kapalı. Kaydetmenin
+// kapalı olduğunu söylediği için aynı açılıştaki kurtarma bildiriminin önüne geçer.
+export type JournalNotice = Recovery | 'load-failed' | 'migration-blocked';
 
 export interface JournalState {
   status: 'loading' | 'ready';
@@ -28,7 +25,7 @@ export interface JournalState {
   notice: JournalNotice | null;
 }
 
-// Defter değiştirilemedi: blocked: yüklenmedi ya da kaydetme kapalı (okunamayan dosya korunuyor);
+// Defter değiştirilemedi: blocked: yüklenmedi ya da kaydetme kapalı (diskteki dosya korunuyor);
 // copy-failed: önceki kayıt kopyası yazılamadı. İkisinde de defter değişmez.
 export type ReplaceFailure = 'blocked' | 'copy-failed';
 
@@ -185,7 +182,15 @@ export function createJournalController({
       // Bir kez yüklenir (StrictMode'un çift etkisi ikinci yüklemeyi başlatmaz).
       loadPromise ??= storage.load().then(
         (result) => {
-          setState({ status: 'ready', journal: result.journal, notice: result.recovered ?? null });
+          saveBlocked = result.migration === 'copy-failed';
+          setState({
+            status: 'ready',
+            journal: result.journal,
+            notice: saveBlocked ? 'migration-blocked' : (result.recovered ?? null),
+          });
+          if (result.migration === 'done') {
+            requestSave();
+          }
         },
         () => {
           saveBlocked = true;

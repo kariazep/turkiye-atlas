@@ -3,7 +3,8 @@ import { getAtlas } from '../../data/atlas/lookup';
 import type { AtlasFile } from '../../data/atlas/types';
 import { markedCount, progressPercent } from '../progress';
 import { journalCounters, journalEntries, provinceProgress, visitedProvincePlates, type AtlasSource } from './derived';
-import { EMPTY_JOURNAL, addMark, parseJournal, removeMark, serializeJournal, setMarkNote, type Journal } from './model';
+import { addMark, removeMark, setMarkNote } from './compat';
+import { EMPTY_JOURNAL, parseJournalFile, serializeJournal, type Journal } from './model';
 import { createJournalStorage, createMemoryAdapter } from './storage';
 
 const elazig = getAtlas(23) as AtlasFile;
@@ -106,7 +107,7 @@ describe('haritada boyanan iller', () => {
       ['lezzet', '06-baska-ilin-lezzeti', '2026-11-02'],
     ]);
     expect(visitedProvincePlates(ghost, twoProvinces).size).toBe(0);
-    const bogus: Journal = { ...EMPTY_JOURNAL, marks: { 'bilinmeyen:23-harput-kalesi': { date: '2026-10-01', note: '' } } };
+    const bogus: Journal = { ...EMPTY_JOURNAL, entries: { 'bilinmeyen:23-harput-kalesi': { visits: [{ date: '2026-10-01' }] } } };
     expect(visitedProvincePlates(bogus, twoProvinces).size).toBe(0);
   });
 
@@ -125,7 +126,7 @@ describe('Defterim listesi', () => {
       'yer:23-harput-kalesi',
       `mekan:${elazig.venues[0].id}`,
     ]);
-    expect(entries[0]).toMatchObject({ type: 'lezzet', plate: 23, mark: { date: '2026-10-05', note: '' } });
+    expect(entries[0]).toMatchObject({ type: 'lezzet', plate: 23, latest: { date: '2026-10-05' } });
     expect(entries[0].record.name).toBe('Harput Köftesi');
   });
 
@@ -154,8 +155,39 @@ describe('Defterim listesi', () => {
     const storage = createJournalStorage(memory);
     await storage.save(addMark(withNote, 'yer', '23-buzluk-magarasi', '2026-12-01'));
     const reloaded = (await createJournalStorage(memory).load()).journal;
-    expect(reloaded.marks['yer:23-kaldirilan-yer']).toEqual({ date: '2026-11-01', note: 'eski not' });
-    expect(reloaded.marks['lezzet:06-baska-ilin-lezzeti']).toEqual({ date: '2026-11-02', note: '' });
-    expect(parseJournal(serializeJournal(reloaded))).toEqual(reloaded);
+    expect(reloaded.entries['yer:23-kaldirilan-yer']).toStrictEqual({ visits: [{ date: '2026-11-01', note: 'eski not' }] });
+    expect(reloaded.entries['lezzet:06-baska-ilin-lezzeti']).toStrictEqual({ visits: [{ date: '2026-11-02' }] });
+    expect(parseJournalFile(serializeJournal(reloaded)).journal).toEqual(reloaded);
+  });
+});
+
+describe('istekli ve “Ne alınır” kayıtları', () => {
+  const buyId = elazig.buys?.[0]?.id ?? '';
+  const visited = journalOf([['yer', '23-harput-kalesi', '2026-10-01']]);
+  const mixed: Journal = {
+    ...visited,
+    entries: {
+      ...visited.entries,
+      'yer:23-hazar-golu': { wish: '2026-12-01' },
+      [`alinir:${buyId}`]: { visits: [{ date: '2026-12-02' }] },
+    },
+  };
+
+  it('sayaçlara, ilerlemeye, listeye ve haritaya girmez', () => {
+    expect(buyId).not.toBe('');
+    expect(journalCounters(mixed, source)).toEqual(journalCounters(visited, source));
+    expect(provinceProgress(mixed, elazig)).toEqual(provinceProgress(visited, elazig));
+    expect(journalEntries(mixed, source)).toEqual(journalEntries(visited, source));
+    const onlyThese: Journal = { ...mixed, entries: { ...mixed.entries, 'yer:23-harput-kalesi': { wish: '2026-12-01' } } };
+    expect(visitedProvincePlates(onlyThese, source).size).toBe(0);
+  });
+
+  it('çok ziyaretli kayıt bir kez sayılır ve en yeni ziyaretiyle listelenir', () => {
+    const journal: Journal = {
+      ...EMPTY_JOURNAL,
+      entries: { 'yer:23-harput-kalesi': { visits: [{ date: '2026-05-01', note: 'yeni' }, { date: '2025-05-01', note: 'eski' }] } },
+    };
+    expect(journalCounters(journal, source).places).toBe(1);
+    expect(journalEntries(journal, source).map((entry) => entry.latest.note)).toEqual(['yeni']);
   });
 });

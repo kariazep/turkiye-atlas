@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { EMPTY_JOURNAL, addMark, parseJournal, serializeJournal, type Journal } from './model';
+import { addMark } from './compat';
+import { EMPTY_JOURNAL, parseJournalFile, serializeJournal, type Journal } from './model';
 import {
   CURRENT_FILE,
   NEW_FILE,
@@ -97,8 +98,8 @@ describe('kaydetme ve açma', () => {
       `rename ${CURRENT_FILE}>${PREVIOUS_FILE}`,
       `rename ${NEW_FILE}>${CURRENT_FILE}`,
     ]);
-    expect(parseJournal(memory.files.get(CURRENT_FILE) ?? '')).toEqual(journalC);
-    expect(parseJournal(memory.files.get(PREVIOUS_FILE) ?? '')).toEqual(journalB);
+    expect(parseJournalFile(memory.files.get(CURRENT_FILE) ?? '').journal).toEqual(journalC);
+    expect(parseJournalFile(memory.files.get(PREVIOUS_FILE) ?? '').journal).toEqual(journalB);
     expect(memory.files.has(NEW_FILE)).toBe(false);
   });
 
@@ -138,9 +139,9 @@ describe('her adımda çökme: geçerli bir defter hep açılabilir', () => {
     const result = await createJournalStorage(memory, FIXED_NOW).load();
     expect(result).toEqual({ journal: journalC, recovered: 'from-new' });
     // Yarım kalan son adım açılışta tamamlanır: yeni kopya asıl dosya olur, önceki kopya korunur.
-    expect(parseJournal(memory.files.get(CURRENT_FILE) ?? '')).toEqual(journalC);
+    expect(parseJournalFile(memory.files.get(CURRENT_FILE) ?? '').journal).toEqual(journalC);
     expect(memory.files.has(NEW_FILE)).toBe(false);
-    expect(parseJournal(memory.files.get(PREVIOUS_FILE) ?? '')).toEqual(journalB);
+    expect(parseJournalFile(memory.files.get(PREVIOUS_FILE) ?? '').journal).toEqual(journalB);
   });
 
   it('yeni kopya asıl yapılamazsa yine ondan açılır', async () => {
@@ -200,7 +201,7 @@ describe('açılış sırası ve bozuk dosya', () => {
   });
 
   it('ileri sürümlü (okunamayan) dosya da kaybolmaz, kenara alınır', async () => {
-    const future = JSON.stringify({ schemaVersion: 2, marks: {} });
+    const future = JSON.stringify({ schemaVersion: 3, entries: {} });
     const memory = createMemoryAdapter({ [CURRENT_FILE]: future });
     const result = await createJournalStorage(memory, FIXED_NOW).load();
     expect(result.recovered).toBe('corrupt-set-aside');

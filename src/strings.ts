@@ -283,6 +283,8 @@ export const strings = {
       'corrupt-set-aside':
         'Kayıt dosyası okunamadı. Eski dosya silinmedi, ayrı bir adla saklandı; defter boş başlatıldı.',
       'load-failed': 'Kayıt dosyası okunamadı. Eski dosyaya dokunulmaması için değişiklikler kaydedilmiyor.',
+      'migration-blocked':
+        'Defter yeni biçime geçirilemedi: eski dosyanın kopyası yazılamadı. Kayıtların duruyor ama değişiklikler kaydedilmiyor. Uygulamayı kapatıp yeniden aç.',
     } satisfies Record<JournalNotice, string>,
     saveFailed: 'Kaydedilemedi.',
     retrySave: 'Yeniden dene',
@@ -308,7 +310,7 @@ export const strings = {
     restoreWorking: 'Geri yükleniyor…',
     restoreHint: 'Daha önce aldığın yedek dosyasını (.json) seç. Seçince önce ne değişeceğini gösteririm; onaylamadan hiçbir şey değişmez.',
     restoreErrors: {
-      'too-large': "Dosya çok büyük; bir Türkiye Atlası yedeği 1 MB'ı geçmez.",
+      'too-large': "Dosya çok büyük; bir Türkiye Atlası yedeği 5 MB'ı geçmez.",
       'read-failed': 'Dosya okunamadı.',
       'not-json': 'Bu dosya bir Türkiye Atlası yedeği değil.',
       'not-backup': 'Bu dosya bir Türkiye Atlası yedeği değil.',
@@ -318,16 +320,18 @@ export const strings = {
       'invalid-date': 'Yedek bozuk: geçersiz tarih.',
       'future-date': 'Yedek bozuk: bugünden sonraki bir tarih var.',
       'invalid-note': 'Yedek bozuk: geçersiz not.',
+      'invalid-field': 'Yedek bozuk: geçersiz ziyaret bilgisi.',
     } satisfies Record<BackupError, string>,
     restoreRejected: 'Hiçbir şey değişmedi.',
     confirmTitle: 'Yedeği geri yükle',
-    confirmBackupCount: 'Yedekteki işaret',
-    confirmLatest: 'En son işaret',
-    confirmCurrentCount: 'Defterindeki işaret',
-    noDate: '—',
-    // "Defterindeki 3 işaretin yerine yedekteki 12 işaret gelir."
+    // "Yedekte: 12 kayıt, 14 ziyaret, 2 istek; en son 03.11.2026"; boş yedekte tarih yok.
+    confirmSummary: (records: number, visits: number, wishes: number, latestDate: string | null) =>
+      `Yedekte: ${records} kayıt, ${visits} ziyaret, ${wishes} istek${latestDate === null ? '' : `; en son ${latestDate}`}`,
+    // "Defterindeki 3 kaydın yerine yedekteki 12 kayıt gelir."
     confirmBody: (current: number, backup: number) =>
-      `Defterindeki ${current} işaretin yerine yedekteki ${backup} işaret gelir.`,
+      `Defterindeki ${current} kaydın yerine yedekteki ${backup} kayıt gelir.`,
+    // Yalnızca sürüm 1 yedeğinde.
+    confirmOldFormat: 'Bu yedek eski biçimde; yeni biçime çevrilerek yüklenir.',
     confirmSafety: 'Şimdiki defterin ayrı bir kopya olarak uygulamada saklanır.',
     confirm: 'Geri yükle',
     cancel: 'Vazgeç',

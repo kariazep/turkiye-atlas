@@ -1,7 +1,8 @@
 // Kabul ölçütü 3'ün (02-urun.md) telefonsuz kanıtı: işaretle, tarih ve not değiştir, uygulama kapanıp açılınca durur.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createJournalController, readyState, type JournalController } from './controller';
-import { EMPTY_JOURNAL, addMark, getMark, serializeJournal, type Journal } from './model';
+import { addMark } from './compat';
+import { EMPTY_JOURNAL, latestVisit, serializeJournal, type Journal } from './model';
 import { CURRENT_FILE, createJournalStorage, createMemoryAdapter, type FileAdapter, type JournalStorage } from './storage';
 
 // Telefonun yerel saatiyle 13 Aralık 2026, öğleden sonra.
@@ -85,7 +86,7 @@ describe('ölçüt 3: gittim ve yedim işareti kalıcıdır', () => {
     expect(first.getState().status).toBe('ready');
 
     first.mark('yer', '23-harput-kalesi');
-    expect(getMark(first.getState().journal, 'yer', '23-harput-kalesi')).toEqual({ date: TODAY, note: '' });
+    expect(latestVisit(first.getState().journal, 'yer', '23-harput-kalesi')).toStrictEqual({ date: TODAY });
 
     first.mark('lezzet', '23-harput-koftesi');
     first.setDate('yer', '23-harput-kalesi', '2026-10-01');
@@ -98,8 +99,8 @@ describe('ölçüt 3: gittim ve yedim işareti kalıcıdır', () => {
     expect(second.getState().status).toBe('loading');
     await second.load();
     const journal = second.getState().journal;
-    expect(getMark(journal, 'yer', '23-harput-kalesi')).toEqual({ date: '2026-10-01', note: 'Gün batımında çık.' });
-    expect(getMark(journal, 'lezzet', '23-harput-koftesi')).toEqual({ date: TODAY, note: '' });
+    expect(latestVisit(journal, 'yer', '23-harput-kalesi')).toEqual({ date: '2026-10-01', note: 'Gün batımında çık.' });
+    expect(latestVisit(journal, 'lezzet', '23-harput-koftesi')).toStrictEqual({ date: TODAY });
     expect(second.getState().notice).toBeNull();
   });
 
@@ -115,8 +116,8 @@ describe('ölçüt 3: gittim ve yedim işareti kalıcıdır', () => {
 
     const second = track(open(memory));
     await second.load();
-    expect(getMark(second.getState().journal, 'mekan', '23-x')).toBeUndefined();
-    expect(getMark(second.getState().journal, 'yer', '23-y')).toBeDefined();
+    expect(latestVisit(second.getState().journal, 'mekan', '23-x')).toBeUndefined();
+    expect(latestVisit(second.getState().journal, 'yer', '23-y')).toBeDefined();
   });
 
   it('geçersiz ya da ileri tarih yok sayılır', async () => {
@@ -166,7 +167,7 @@ describe('kaydetme düzeni', () => {
 
     const reopened = track(open(memory));
     await reopened.load();
-    expect(Object.keys(reopened.getState().journal.marks).sort()).toEqual(['yer:a', 'yer:c']);
+    expect(Object.keys(reopened.getState().journal.entries).sort()).toEqual(['yer:a', 'yer:c']);
   });
 
   it('değişmeyen işlem yazma başlatmaz', async () => {
@@ -200,7 +201,7 @@ describe('kaydetme düzeni', () => {
       await vi.advanceTimersByTimeAsync(399);
       expect(counting.state.writes).toBe(1);
       // Bellekteki durum hemen günceldir.
-      expect(getMark(controller.getState().journal, 'yer', 'a')?.note).toBe('Güzel');
+      expect(latestVisit(controller.getState().journal, 'yer', 'a')?.note).toBe('Güzel');
 
       await vi.advanceTimersByTimeAsync(1);
       await controller.flush();
@@ -218,7 +219,7 @@ describe('kaydetme düzeni', () => {
       const writesAfterFlush = counting.state.writes;
       const reopened = track(open(memory));
       await reopened.load();
-      expect(getMark(reopened.getState().journal, 'yer', 'a')?.note).toBe('Hemen yaz');
+      expect(latestVisit(reopened.getState().journal, 'yer', 'a')?.note).toBe('Hemen yaz');
       await vi.advanceTimersByTimeAsync(1000);
       await controller.flush();
       // Zamanlayıcı iptal edildiği için fazladan yazma yok.
@@ -235,7 +236,7 @@ describe('kaydetme düzeni', () => {
       await controller.flush();
       const reopened = track(open(memory));
       await reopened.load();
-      expect(getMark(reopened.getState().journal, 'yer', 'a')?.note).toBe('not');
+      expect(latestVisit(reopened.getState().journal, 'yer', 'a')?.note).toBe('not');
     });
   });
 
@@ -249,7 +250,7 @@ describe('kaydetme düzeni', () => {
     controller.mark('yer', 'a');
     await controller.flush();
     expect(controller.getState().saveState).toBe('error');
-    expect(getMark(controller.getState().journal, 'yer', 'a')).toBeDefined();
+    expect(latestVisit(controller.getState().journal, 'yer', 'a')).toBeDefined();
     expect(memory.files.has(CURRENT_FILE)).toBe(false);
 
     controller.retrySave();
@@ -257,7 +258,7 @@ describe('kaydetme düzeni', () => {
     expect(controller.getState().saveState).toBe('idle');
     const reopened = track(open(memory));
     await reopened.load();
-    expect(getMark(reopened.getState().journal, 'yer', 'a')).toBeDefined();
+    expect(latestVisit(reopened.getState().journal, 'yer', 'a')).toBeDefined();
   });
 
   it('hatadan sonraki başarılı değişiklik kaydı hatayı da kaldırır', async () => {

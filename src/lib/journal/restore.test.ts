@@ -3,7 +3,8 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { backupText, readBackupFile } from '../backup/backup';
 import { JournalReplaceError, createJournalController, type JournalController } from './controller';
-import { EMPTY_JOURNAL, addMark, parseJournal, serializeJournal, setMarkNote, type Journal } from './model';
+import { addMark, setMarkNote } from './compat';
+import { EMPTY_JOURNAL, parseJournalFile, serializeJournal, type Journal } from './model';
 import { CURRENT_FILE, createJournalStorage, createMemoryAdapter, keptCopyFileName, type FileAdapter } from './storage';
 
 const NOW = () => new Date(2026, 11, 14, 9, 30);
@@ -83,7 +84,7 @@ describe('onayda', () => {
     const copyName = keptCopyFileName(TIME, 0);
     expect(copyName).toBe(`onceki-kayit-${TIME}.json`);
     expect(memory.files.get(copyName)).toBe(serializeJournal(current));
-    expect(parseJournal(memory.files.get(CURRENT_FILE) ?? '')).toEqual(fromBackup);
+    expect(parseJournalFile(memory.files.get(CURRENT_FILE) ?? '').journal).toEqual(fromBackup);
     // Yeniden açılışta yedekteki defter gelir.
     const reopened = await openWith(memory);
     expect(reopened.getState().journal).toEqual(fromBackup);
@@ -94,8 +95,8 @@ describe('onayda', () => {
     const controller = await openWith(memory);
     controller.setNote('lezzet', '23-harput-koftesi', 'henüz yazılmadı');
     await controller.replaceJournal(fromBackup);
-    const copy = parseJournal(memory.files.get(keptCopyFileName(TIME, 0)) ?? '');
-    expect(copy.marks['lezzet:23-harput-koftesi'].note).toBe('henüz yazılmadı');
+    const copy = parseJournalFile(memory.files.get(keptCopyFileName(TIME, 0)) ?? '').journal;
+    expect(copy.entries['lezzet:23-harput-koftesi'].visits?.[0].note).toBe('henüz yazılmadı');
   });
 
   it('aynı anda alınan kopyalar birbirinin üzerine yazılmaz', async () => {

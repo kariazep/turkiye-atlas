@@ -1,7 +1,8 @@
 // Yedek alma: telefonda önbelleğe yazıp paylaşım sayfası, tarayıcıda indirme; paylaşım iptali sessiz.
 // Eklentiler önce taklitle, sonra gerçek yükleyicilerle (askıda kalmama) sınanır.
 import { describe, expect, it } from 'vitest';
-import { EMPTY_JOURNAL, addMark, serializeJournal } from '../journal/model';
+import { addMark } from '../journal/compat';
+import { EMPTY_JOURNAL, serializeJournal } from '../journal/model';
 import {
   BackupExportError,
   classifyShareError,

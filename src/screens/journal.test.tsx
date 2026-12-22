@@ -6,7 +6,8 @@ import { countRecords, getAtlas, venuesForFood } from '../data/atlas/lookup';
 import type { AtlasFile } from '../data/atlas/types';
 import { provinces, type Province } from '../data/provinces';
 import { LOADING_STATE, readyState, type JournalNotice, type JournalState } from '../lib/journal/controller';
-import { EMPTY_JOURNAL, addMark, setMarkNote, todayIso, type Journal } from '../lib/journal/model';
+import { addMark, setMarkNote } from '../lib/journal/compat';
+import { EMPTY_JOURNAL, todayIso, type Journal } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
 import type { RecordType } from '../lib/route';
 import { strings } from '../strings';
@@ -94,7 +95,7 @@ describe('liste satırındaki işaret düğmesi', () => {
   for (const { section, type, items, verb } of cases) {
     it(`${section}: her satırda düğme; işaretli ve işaretsiz adlar ve aria-pressed`, () => {
       const markup = render(<ProvinceScreen province={elazig} section={section} />);
-      const marked = items.filter((item) => journal.marks[`${type}:${item.id}`]);
+      const marked = items.filter((item) => journal.entries[`${type}:${item.id}`]);
       expect(marked).toHaveLength(1);
       for (const item of items) {
         const isMarked = marked.includes(item);
@@ -236,7 +237,7 @@ describe('Defterim ekranı', () => {
     expect(markup).not.toContain('<dl');
   });
 
-  const notices: JournalNotice[] = ['from-new', 'from-previous', 'corrupt-set-aside', 'load-failed'];
+  const notices: JournalNotice[] = ['from-new', 'from-previous', 'corrupt-set-aside', 'load-failed', 'migration-blocked'];
   for (const notice of notices) {
     it(`kurtarma bildirimi: ${notice}`, () => {
       const markup = render(<JournalScreen />, readyState(EMPTY_JOURNAL, notice));
@@ -251,6 +252,33 @@ describe('Defterim ekranı', () => {
     expect(strings.journal.notices['corrupt-set-aside']).toBe(
       'Kayıt dosyası okunamadı. Eski dosya silinmedi, ayrı bir adla saklandı; defter boş başlatıldı.',
     );
+    expect(strings.journal.notices['migration-blocked']).toBe(
+      'Defter yeni biçime geçirilemedi: eski dosyanın kopyası yazılamadı. Kayıtların duruyor ama değişiklikler kaydedilmiyor. Uygulamayı kapatıp yeniden aç.',
+    );
+  });
+
+  it('istekli kayıt bu ekranlarda işaretsiz görünür, sayılmaz ve listelenmez', () => {
+    const wished: Journal = { ...EMPTY_JOURNAL, entries: { [`yer:${KALE}`]: { wish: '2026-12-01' } } };
+    expect(render(<RecordScreen province={elazig} type="yer" id={KALE} />, readyState(wished))).toBe(
+      render(<RecordScreen province={elazig} type="yer" id={KALE} />, readyState(EMPTY_JOURNAL)),
+    );
+    expect(render(<ProvinceScreen province={elazig} section="gezilecek" />, readyState(wished))).toBe(
+      render(<ProvinceScreen province={elazig} section="gezilecek" />, readyState(EMPTY_JOURNAL)),
+    );
+    expect(render(<JournalScreen />, readyState(wished))).toBe(render(<JournalScreen />, readyState(EMPTY_JOURNAL)));
+  });
+
+  it('çok ziyaretli kayıtta en yeni ziyaretin tarihi ve notu görünür', () => {
+    const many: Journal = {
+      ...EMPTY_JOURNAL,
+      entries: { [`yer:${KALE}`]: { visits: [{ date: '2026-08-14', note: 'yeni not' }, { date: '2025-05-03', note: 'eski not' }] } },
+    };
+    for (const node of [<JournalScreen />, <RecordScreen province={elazig} type="yer" id={KALE} />]) {
+      const markup = render(node, readyState(many));
+      expect(markup).toContain('yeni not');
+      expect(markup).not.toContain('eski not');
+    }
+    expect(render(<RecordScreen province={elazig} type="yer" id={KALE} />, readyState(many))).toContain('value="2026-08-14"');
   });
 });
 

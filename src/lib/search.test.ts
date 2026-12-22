@@ -4,7 +4,8 @@ import { getAtlas } from '../data/atlas/lookup';
 import { atlasByPlate } from '../data/atlas/index';
 import type { AtlasFile } from '../data/atlas/types';
 import { provinces } from '../data/provinces';
-import { EMPTY_JOURNAL, addMark, type Journal } from './journal/model';
+import { addMark } from './journal/compat';
+import { EMPTY_JOURNAL, type Journal } from './journal/model';
 import {
   DEFAULT_FILTERS,
   foldTr,
@@ -147,6 +148,12 @@ describe('searchRecords', () => {
     expect(unmarked).toHaveLength(TOTAL - 2);
     expect(unmarked.some((hit) => hit.record.id === KALE || hit.record.id === KOFTE)).toBe(false);
     expect(searchRecords('', filters({ status: 'marked' }), EMPTY_JOURNAL, ELAZIG_ONLY)).toEqual([]);
+  });
+
+  it('istekli kayıt işaretsiz sayılır', () => {
+    const wished: Journal = { ...EMPTY_JOURNAL, entries: { [`yer:${KALE}`]: { wish: '2026-12-01' } } };
+    expect(searchRecords('', filters({ status: 'marked' }), wished, ELAZIG_ONLY)).toEqual([]);
+    expect(searchRecords('', filters({ status: 'unmarked' }), wished, ELAZIG_ONLY)).toHaveLength(TOTAL);
   });
 
   it('il süzgeci tek başına çalışır; kaynakta içeriği olmayan il boş döner', () => {
