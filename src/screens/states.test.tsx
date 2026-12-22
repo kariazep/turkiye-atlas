@@ -148,7 +148,7 @@ describe('durumlar: il sayfasında boş bölüm', () => {
 });
 
 describe('durumlar: Ayarlar yüklenirken', () => {
-  it('defter yüklenirken "Yedeklenecek işaret yok." yazmaz, düğmeler pasif', () => {
+  it('defter yüklenirken "Yedeklenecek kayıt yok." yazmaz, düğmeler pasif', () => {
     const markup = render(<SettingsScreen />, LOADING_STATE);
     expect(markup).not.toContain(esc(strings.settings.backupEmpty));
     const backup = [...markup.matchAll(/<button [^>]*>[^<]*<\/button>/g)]

@@ -1,10 +1,13 @@
 import { useRef, useState, type ChangeEvent } from 'react';
+import { BackupStatusLine } from '../components/BackupStatusLine';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
 import { readBackupFile, restorePanelInputs, summarizeJournal, type RestorePanelInputs } from '../lib/backup/backup';
-import { exportBackup, platformExporterDeps } from '../lib/backup/exporter';
+import { platformExporterDeps } from '../lib/backup/exporter';
 import { todayIso, type ParsedJournalFile } from '../lib/journal/model';
 import { useJournal } from '../lib/journal/react';
 import { Link } from '../lib/navigation';
+import { restoreAndRecord, takeBackup } from '../lib/prefs/backupActions';
+import { usePrefs } from '../lib/prefs/react';
 import { SOURCES_ROUTE, WHATS_NEW_ROUTE } from '../lib/route';
 import { formatDateTr } from '../lib/turkish';
 import { appVersion } from '../lib/version';
@@ -33,9 +36,10 @@ type RestoreState =
   | { kind: 'confirm' | 'working'; parsed: ParsedJournalFile };
 
 // "Ayarlar": yedek al, geri yükle, kaynaklar, yenilikler ve sürüm. Alt gezinmede sekme değildir (hiçbir sekme etkin değil);
-// üst satırdaki dişliyle açılır. Son yedeğin bilgisi saklanmaz; durum metinleri yalnızca ekran açıkken kalır.
+// üst satırdaki dişliyle açılır. Son yedeğin günü cihaz ayarlarında durur; durum metinleri yalnızca ekran açıkken kalır.
 export function SettingsScreen() {
   const journal = useJournal();
+  const { prefs, recordBackup } = usePrefs();
   const ready = journal.status === 'ready';
   const markCount = Object.keys(journal.journal.entries).length;
   const [backupWorking, setBackupWorking] = useState(false);
@@ -49,11 +53,12 @@ export function SettingsScreen() {
     setBackupWorking(true);
     setBackupStatus(null);
     try {
-      const outcome = await exportBackup(
+      const outcome = await takeBackup(
         journal.journal,
         todayIso(new Date()),
         { title: strings.settings.shareTitle, dialogTitle: strings.settings.shareDialogTitle },
         platformExporterDeps(),
+        recordBackup,
       );
       const text = backupOutcomeMessage(outcome);
       setBackupStatus(text === null ? null : { text, tone: 'info' });
@@ -88,7 +93,7 @@ export function SettingsScreen() {
     const next = parsed.journal;
     setRestore({ kind: 'working', parsed });
     try {
-      const outcome = await journal.replaceJournal(next);
+      const outcome = await restoreAndRecord(next, todayIso(new Date()), journal.replaceJournal, recordBackup);
       setRestoreStatus({
         text: restoreOutcomeMessage(outcome, summarizeJournal(next).records),
         tone: outcome === 'saved' ? 'info' : 'error',
@@ -117,6 +122,9 @@ export function SettingsScreen() {
             void handleBackup();
           }}
         />
+        {ready ? (
+          <BackupStatusLine prefs={prefs} journal={journal.journal} today={todayIso(new Date())} withLink={false} />
+        ) : null}
         <Status line={backupStatus} />
         {/* accept bilerek yok: Android seçicisi MIME'a göre süzer, Drive gibi sağlayıcılar .json'u başka türle bildirebilir. Doğrulama parseBackup'ta. */}
         <input
@@ -169,8 +177,8 @@ export function SettingsScreen() {
   );
 }
 
-// "Yedek al": defter boşsa pasif ve altında "Yedeklenecek işaret yok." Defter yüklenirken düğme pasif ama bu metin
-// yazılmaz: yükleme bitmeden defter boş görünür, kayıtlı işaret varken "işaret yok" denmesin (F1-09).
+// "Yedek al": defter boşsa pasif ve altında "Yedeklenecek kayıt yok." Defter yüklenirken düğme pasif ama bu metin
+// yazılmaz: yükleme bitmeden defter boş görünür, kayıt varken "kayıt yok" denmesin (F1-09).
 export function BackupButton({
   markCount,
   loading = false,

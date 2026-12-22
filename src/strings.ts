@@ -389,10 +389,18 @@ export const strings = {
     title: 'Ayarlar',
     backupLabel: 'YEDEK',
     backupIntro:
-      "Yedek, bütün işaret, tarih ve notlarını tek bir dosyaya koyar. Dosyayı Drive'a ya da Dosyalar'a kaydet; uygulamayı yeniden kurunca buradan geri yükleyebilirsin.",
+      "Yedek, bütün ziyaret, istek ve notlarını tek bir dosyaya koyar. Dosyayı Drive'a ya da Dosyalar'a kaydet; uygulamayı yeniden kurunca buradan geri yükleyebilirsin.",
     backup: 'Yedek al',
     backupWorking: 'Yedek hazırlanıyor…',
-    backupEmpty: 'Yedeklenecek işaret yok.',
+    backupEmpty: 'Yedeklenecek kayıt yok.',
+    // Son yedek satırı: Ayarlar'da düğmenin, Defterim'de listenin altında.
+    lastBackup: {
+      never: 'Henüz yedek almadın.',
+      same: (date: string) => `Son yedek: ${date}. Defterin yedekle aynı.`,
+      // "Son yedek 12 gün önce. …"; 0 gün "bugün", 1 gün "dün".
+      changed: (days: number) =>
+        `Son yedek ${days === 0 ? 'bugün' : days === 1 ? 'dün' : `${days} gün önce`}. Sonrasında değişiklik var.`,
+    },
     // Paylaşım sayfasının başlığı ve paylaşılan dosyanın konusu.
     shareTitle: 'Türkiye Atlası yedeği',
     shareDialogTitle: 'Yedeği nereye kaydedeceğini seç',
@@ -428,9 +436,9 @@ export const strings = {
     confirmSafety: 'Şimdiki defterin ayrı bir kopya olarak uygulamada saklanır.',
     confirm: 'Geri yükle',
     cancel: 'Vazgeç',
-    restored: (count: number) => `Yedekten ${count} işaret geri yüklendi.`,
+    restored: (count: number) => `Yedekten ${count} kayıt geri yüklendi.`,
     restoredUnsaved: (count: number) =>
-      `Yedekteki ${count} işaret yüklendi ama dosyaya kaydedilemedi; alttaki Yeniden dene düğmesine bas.`,
+      `Yedekteki ${count} kayıt yüklendi ama dosyaya kaydedilemedi; alttaki Yeniden dene düğmesine bas.`,
     copyFailed: 'Şimdiki defterin kopyası yazılamadı; geri yükleme yapılmadı.',
     restoreBlocked: 'Değişiklikler şu an kaydedilemediği için geri yükleme yapılamıyor. Uygulamayı kapatıp yeniden aç.',
     sourcesLabel: 'KAYNAKLAR',

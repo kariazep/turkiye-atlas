@@ -130,7 +130,11 @@ describe('Ayarlar ekranı', () => {
   it('başlık, yedek açıklaması, iki düğme, Kaynaklar bağlantısı ve sürüm', () => {
     const main = mainRegion(render(<SettingsScreen />));
     expect(main).toContain(`>${esc(strings.settings.title)}</h1>`);
-    expect(main).toContain(esc(strings.settings.backupIntro));
+    expect(main).toContain(
+      esc(
+        "Yedek, bütün ziyaret, istek ve notlarını tek bir dosyaya koyar. Dosyayı Drive'a ya da Dosyalar'a kaydet; uygulamayı yeniden kurunca buradan geri yükleyebilirsin.",
+      ),
+    );
     const backup = buttonWithText(main, strings.settings.backup);
     expect(backup).toBeDefined();
     expect(backup).not.toContain(' disabled=""');
@@ -157,10 +161,10 @@ describe('Ayarlar ekranı', () => {
     expect(input).toContain('aria-hidden="true"');
   });
 
-  it('boş defterde "Yedek al" pasif ve "Yedeklenecek işaret yok"; geri yükleme açık', () => {
+  it('boş defterde "Yedek al" pasif ve "Yedeklenecek kayıt yok."; geri yükleme açık', () => {
     const main = mainRegion(render(<SettingsScreen />, readyState(EMPTY_JOURNAL)));
     expect(buttonWithText(main, strings.settings.backup)).toContain(' disabled=""');
-    expect(main).toContain(esc(strings.settings.backupEmpty));
+    expect(main).toContain('>Yedeklenecek kayıt yok.</p>');
     expect(buttonWithText(main, strings.settings.restore)).not.toContain(' disabled=""');
     const alone = renderToStaticMarkup(<BackupButton markCount={0} disabled={false} working={false} onBackup={() => {}} />);
     expect(alone).toContain(' disabled=""');
@@ -255,8 +259,10 @@ describe('durum metinleri', () => {
   });
 
   it('geri yükleme sonucu ve başarısızlığı', () => {
-    expect(restoreOutcomeMessage('saved', 12)).toBe('Yedekten 12 işaret geri yüklendi.');
-    expect(restoreOutcomeMessage('unsaved', 12)).toBe(strings.settings.restoredUnsaved(12));
+    expect(restoreOutcomeMessage('saved', 12)).toBe('Yedekten 12 kayıt geri yüklendi.');
+    expect(restoreOutcomeMessage('unsaved', 12)).toBe(
+      'Yedekteki 12 kayıt yüklendi ama dosyaya kaydedilemedi; alttaki Yeniden dene düğmesine bas.',
+    );
     expect(restoreFailureMessage(new JournalReplaceError('copy-failed'))).toBe(strings.settings.copyFailed);
     expect(restoreFailureMessage(new JournalReplaceError('blocked'))).toBe(
       'Değişiklikler şu an kaydedilemediği için geri yükleme yapılamıyor. Uygulamayı kapatıp yeniden aç.',

@@ -1,12 +1,15 @@
 import { useEffect, type ReactNode } from 'react';
+import { BackupStatusLine } from '../components/BackupStatusLine';
 import { Chip, ChipGroup } from '../components/Chip';
 import { RecordRow } from '../components/RecordRow';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
 import { provinces } from '../data/provinces';
 import { journalCounters, journalEntries, wishEntries, type JournalEntry, type WishEntry } from '../lib/journal/derived';
+import { todayIso } from '../lib/journal/model';
 import { useJournal } from '../lib/journal/react';
 import { JOURNAL_LISTS, openList, useJournalView } from '../lib/journalViewState';
 import { Link } from '../lib/navigation';
+import { usePrefs } from '../lib/prefs/react';
 import { PROVINCES_ROUTE, SETTINGS_ROUTE, sectionForType, type RecordType } from '../lib/route';
 import { KIND_FILTERS, type KindFilter } from '../lib/search';
 import { formatDateTr } from '../lib/turkish';
@@ -17,6 +20,7 @@ import { kindLabel } from './recordText';
 // Açık bölüm ve tür çipi uygulama açıkken bellekte kalır (journalViewState).
 export function JournalScreen() {
   const { status, journal, notice } = useJournal();
+  const { prefs } = usePrefs();
   const view = useJournalView();
   const ready = status === 'ready';
   const visited = ready ? journalEntries(journal) : [];
@@ -76,6 +80,9 @@ export function JournalScreen() {
               {(entry) => <WishedRow key={entry.key} entry={entry} />}
             </FilteredList>
           )}
+          <div className="px-margin pt-3 empty:hidden">
+            <BackupStatusLine prefs={prefs} journal={journal} today={todayIso(new Date())} withLink />
+          </div>
           <BackupLink />
         </>
       ) : null}
