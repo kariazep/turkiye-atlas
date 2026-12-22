@@ -21,6 +21,7 @@ import { JournalSection } from './record/JournalSection';
 import { MatchSection } from './record/MatchSection';
 import { PlaceFacts } from './record/PlaceFacts';
 import { RecordTags } from './record/RecordTags';
+import { RelatedRecords } from './record/RelatedRecords';
 import { SourceList } from './record/SourceList';
 import { foodDetailMeta, placeMeta, venueDetailMeta } from './recordText';
 
@@ -96,6 +97,7 @@ export function RecordScreen({ province, type, id }: RecordScreenProps) {
       </div>
       {found.type === 'lezzet' ? <FoodVenues plate={province.plate} atlas={atlas} food={found.record} /> : null}
       {found.type === 'mekan' ? <VenueFoods plate={province.plate} atlas={atlas} venue={found.record} /> : null}
+      {found.type !== 'lezzet' ? <RelatedRecords entry={{ ...found, plate: province.plate }} /> : null}
       <footer className="mx-margin mt-8 border-t border-divider pt-4 pb-margin font-sans text-meta text-ink-muted">
         <SourceList record={record} registry={getSourceRegistry()} />
         <Freshness found={found} today={today} />

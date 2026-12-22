@@ -216,6 +216,10 @@ export const strings = {
     whatToEat: 'Ne yenir',
     // Satış yerinde bağlı lezzetlerin başlığı.
     whatToBuy: 'Ne alınır',
+    // Yakındaki kayıtlar bölümü; listenin adı Yakınımda'dakiyle ortaktır (nearby.listLabel).
+    nearbyLabel: 'YAKINDAKİ KAYITLAR',
+    // "Merkez ilçesinde 23 kayıt daha".
+    moreInDistrict: (district: string, count: number) => `${district} ilçesinde ${count} kayıt daha`,
     // "1926'dan beri".
     since: (year: number) => `${yearAblative(year)} beri`,
     centenarian: 'Asırlık',
