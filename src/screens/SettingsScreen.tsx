@@ -1,6 +1,7 @@
 import { useRef, useState, type ChangeEvent } from 'react';
 import { BackupStatusLine } from '../components/BackupStatusLine';
 import { Chip, ChipGroup } from '../components/Chip';
+import { useIntro } from '../components/introContext';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
 import { readBackupFile, restorePanelInputs, summarizeJournal, type RestorePanelInputs } from '../lib/backup/backup';
 import { platformExporterDeps } from '../lib/backup/exporter';
@@ -10,7 +11,7 @@ import { Link } from '../lib/navigation';
 import { restoreAndRecord, takeBackup } from '../lib/prefs/backupActions';
 import { CONTRASTS, TEXT_SIZES, THEMES, appearanceOf } from '../lib/prefs/prefs';
 import { usePrefs } from '../lib/prefs/react';
-import { SOURCES_ROUTE, WHATS_NEW_ROUTE } from '../lib/route';
+import { FAQ_ROUTE, HELP_ROUTE, SOURCES_ROUTE, WHATS_NEW_ROUTE } from '../lib/route';
 import { formatDateTr } from '../lib/turkish';
 import { appVersion } from '../lib/version';
 import { strings } from '../strings';
@@ -37,7 +38,7 @@ type RestoreState =
   | { kind: 'reading' }
   | { kind: 'confirm' | 'working'; parsed: ParsedJournalFile };
 
-// "Ayarlar": yedek al, geri yükle, görünüm, kaynaklar, yenilikler ve sürüm. Alt gezinmede sekme değildir (hiçbir sekme etkin değil);
+// "Ayarlar": yedek al, geri yükle, görünüm, yardım, kaynaklar, yenilikler ve sürüm. Alt gezinmede sekme değildir (hiçbir sekme etkin değil);
 // üst satırdaki dişliyle açılır. Son yedeğin günü cihaz ayarlarında durur; durum metinleri yalnızca ekran açıkken kalır.
 export function SettingsScreen() {
   const journal = useJournal();
@@ -165,6 +166,7 @@ export function SettingsScreen() {
         <Status line={restoreStatus} />
       </section>
       <AppearanceSection />
+      <HelpSection />
       <section className="flex flex-col gap-1 border-t border-divider px-margin pt-5 pb-5">
         <LabelLine>{strings.settings.sourcesLabel}</LabelLine>
         <Link to={SOURCES_ROUTE} className="inline-flex min-h-touch items-center font-sans text-body font-semibold text-accent">
@@ -215,6 +217,26 @@ function AppearanceSection() {
         disabled={disabled}
         onChoose={(next) => void setAppearance({ contrast: next })}
       />
+    </section>
+  );
+}
+
+// Yardım: kılavuz, sık sorulanlar ve ilk açılış tanıtımını yeniden gösterme.
+function HelpSection() {
+  const { open } = useIntro();
+  const text = strings.settings.help;
+  return (
+    <section className="flex flex-col gap-1 border-t border-divider px-margin pt-5 pb-5">
+      <LabelLine>{text.label}</LabelLine>
+      <Link to={HELP_ROUTE} className="inline-flex min-h-touch items-center font-sans text-body font-semibold text-accent">
+        {text.guideLink}
+      </Link>
+      <Link to={FAQ_ROUTE} className="inline-flex min-h-touch items-center font-sans text-body font-semibold text-accent">
+        {text.faqLink}
+      </Link>
+      <button type="button" onClick={open} className={`self-start ${TEXT_BUTTON}`}>
+        {text.introButton}
+      </button>
     </section>
   );
 }

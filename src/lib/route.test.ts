@@ -218,3 +218,27 @@ describe('Ayarlar, Kaynaklar ve Yenilikler rotaları', () => {
     expect(parentRoute({ name: 'whatsnew' })).toEqual({ name: 'settings' });
   });
 });
+
+describe('Yardım ve Sık sorulanlar rotaları', () => {
+  it('#/yardim ve #/sss ayrıştırılır ve yazılır; gidiş-dönüş güvenlidir', () => {
+    for (const [hash, route] of [
+      ['#/yardim', { name: 'help' }],
+      ['#/sss', { name: 'faq' }],
+    ] satisfies [string, Route][]) {
+      expect(parseRoute(hash)).toEqual(route);
+      expect(parseRoute(hash.slice(1))).toEqual(route);
+      expect(formatRoute(route)).toBe(hash);
+    }
+  });
+
+  it('bozuk adresler ana ekrana düşer', () => {
+    for (const hash of ['#/yardim/', '#/yardim/x', '#/Yardim', '#yardim', '#/yardım', '#/sss/', '#/SSS', '#sss', '#/sss?x']) {
+      expect(parseRoute(hash), hash).toEqual(NEARBY);
+    }
+  });
+
+  it("ikisi de Ayarlar'a döner", () => {
+    expect(parentRoute({ name: 'help' })).toEqual({ name: 'settings' });
+    expect(parentRoute({ name: 'faq' })).toEqual({ name: 'settings' });
+  });
+});

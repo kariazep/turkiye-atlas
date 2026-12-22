@@ -1,0 +1,194 @@
+// "Nasıl kullanılır" (#/yardim), "Sık sorulanlar" (#/sss) ve Ayarlar'daki YARDIM bölümü.
+import { act } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { mount, page, type FakeNode } from './dom.testHelper';
+import guide from '../../docs/KULLANIM.md?raw';
+import { App } from '../App';
+import { createMemoryAdapter } from '../lib/journal/storage';
+import { parseHelpText } from '../lib/helpText';
+import { PREFS_FILE, createPrefsController } from '../lib/prefs/controller';
+import stringsSource from '../strings.ts?raw';
+import { FaqScreen } from './FaqScreen';
+import { HelpScreen, HelpSections } from './HelpScreen';
+import { SettingsScreen } from './SettingsScreen';
+
+// Tasarımdaki tablo, birebir.
+const FAQ: [question: string, answer: string][] = [
+  ['İnternet olmadan çalışır mı?', 'Evet. Atlasın tamamı telefondadır; yalnızca Haritalar, yol tarifi, kaynak bağlantıları ve “Hata bildir” İnternet ister.'],
+  ['Kayıtlarım nerede duruyor?', 'Yalnızca bu telefonda, uygulamanın kendi klasöründe. Hiçbir yere gönderilmez; Google yedeğine de girmez.'],
+  ['Telefon değiştirirsem ne olur?', "Önce Ayarlar'dan yedek al ve dosyayı Drive'a ya da Dosyalar'a kaydet; yeni telefonda “Geri yükle” ile aç."],
+  ['Yanlışlıkla işaretledim, nasıl geri alırım?', 'Altta 6 saniye duran “Geri al”a dokun. Süre geçtiyse kayıt sayfasındaki DEFTER bölümünden ziyareti sil.'],
+  ['Mesafeler neden yoldakinden kısa?', 'Mesafeler kuş uçuşudur. Yol için kayıt sayfasındaki “Yol tarifi”ni kullan.'],
+  ['Bir bilgi yanlışsa ne yaparım?', 'Kayıt sayfasının altındaki “Hata bildir”e dokun; bildirim için GitHub hesabı gerekir.'],
+  ['Koyu tema ve yazı boyu nereden değişir?', "Ayarlar'daki GÖRÜNÜM bölümünden."],
+  ['Yeni sürümü nasıl kurarım?', 'Yeni APK dosyasını indir ve “Güncelle”ye dokun; kayıtların yerinde kalır.'],
+];
+
+const textOf = (markup: string) =>
+  markup
+    .replace(/<[^>]*>/g, '')
+    .replaceAll('&#x27;', "'")
+    .replaceAll('&quot;', '"')
+    .replaceAll('&lt;', '<')
+    .replaceAll('&gt;', '>')
+    .replaceAll('&amp;', '&');
+const tags = (markup: string, name: string) =>
+  [...markup.matchAll(new RegExp(`<${name}( [^>]*)?>(.*?)</${name}>`, 'g'))].map((m) => ({ attributes: m[1] ?? '', text: textOf(m[2]) }));
+// Ekranın başlık bölümünden sonraki gövdesi (alt gezinme hariç).
+const bodyOf = (markup: string) => markup.slice(markup.indexOf('</header>') + '</header>'.length, markup.indexOf('</main>'));
+const squeeze = (text: string) => text.replace(/\s+/g, '');
+
+describe('“Nasıl kullanılır” ekranı', () => {
+  const markup = renderToStaticMarkup(<HelpScreen />);
+  const body = bodyOf(markup);
+
+  it('tek h1; giriş paragrafı hemen altında; kılavuzun bölüm başlıkları h2', () => {
+    expect(tags(markup, 'h1').map(({ text }) => text)).toEqual(['Nasıl kullanılır']);
+    const intro = guide.split('\n').find((line) => line !== '' && !line.startsWith('#')) ?? '';
+    expect(textOf(body.slice(0, body.indexOf('</p>')))).toBe(intro);
+    expect(body.indexOf('</p>')).toBeLessThan(body.indexOf('<h2'));
+    expect(tags(markup, 'h2').map(({ text }) => text)).toEqual(
+      guide.split('\n').filter((line) => line.startsWith('## ')).map((line) => line.slice(3)),
+    );
+    expect(markup).not.toMatch(/<h[3-6]/);
+  });
+
+  it('kılavuzun metninin tamamı, dosyadaki sırayla ekrandadır', () => {
+    const expected = guide
+      .split('\n')
+      .filter((line) => !line.startsWith('# '))
+      .map((line) => line.replace(/^(## | *- )/, '').replace(/\*\*|`/g, ''))
+      .join('\n');
+    expect(squeeze(textOf(body))).toBe(squeeze(expected));
+  });
+
+  it('gövdede bağlantı ve düğme yok; paragraf ve maddeler gövde yazısıdır', () => {
+    expect(body).not.toMatch(/<a |<button|<img|href=|https?:/);
+    for (const { attributes } of [...tags(body, 'p'), ...[...body.matchAll(/<li( [^>]*)>/g)].map((m) => ({ attributes: m[1] }))]) {
+      expect(attributes).toContain('text-body');
+    }
+  });
+});
+
+describe('kılavuz metninin çizimi', () => {
+  const render = (text: string) => renderToStaticMarkup(<HelpSections sections={parseHelpText(text)} />).replace(/ class="[^"]*"/g, '');
+
+  it('kalın strong olur, ters tırnak düz metindir, iç maddeler iç listedir', () => {
+    expect(render('- **Kalın** ve `kod`\n  - a\n  - b\n- Son')).toBe(
+      '<section><ul><li><strong>Kalın</strong> ve kod<ul><li>a</li><li>b</li></ul></li><li>Son</li></ul></section>',
+    );
+  });
+
+  it('metin HTML olarak yorumlanmaz, kaçışlı yazılır', () => {
+    expect(render('Bak: `<img src=x onerror=alert(1)>` & son')).toBe(
+      '<section><p>Bak: &lt;img src=x onerror=alert(1)&gt; &amp; son</p></section>',
+    );
+  });
+});
+
+describe('“Sık sorulanlar” ekranı', () => {
+  const markup = renderToStaticMarkup(<FaqScreen />);
+
+  it('tek h1, sekiz soru h2, yanıtlar gövde yazısı; metinler tasarımdakiyle aynıdır', () => {
+    expect(tags(markup, 'h1').map(({ text }) => text)).toEqual(['Sık sorulanlar']);
+    const questions = tags(markup, 'h2');
+    const answers = tags(bodyOf(markup), 'p');
+    expect(questions.map(({ text }, index) => [text, answers[index]?.text])).toEqual(FAQ);
+    expect(answers).toHaveLength(FAQ.length);
+    expect(questions.every(({ attributes }) => attributes.includes('text-item'))).toBe(true);
+    expect(answers.every(({ attributes }) => attributes.includes('text-body'))).toBe(true);
+    expect(textOf(bodyOf(markup))).toBe(FAQ.flat().join(''));
+  });
+
+  it('açılır kapanır değildir', () => {
+    expect(bodyOf(markup)).not.toMatch(/<button|<details|aria-expanded|hidden/);
+  });
+});
+
+describe('kılavuzun tek kopyası', () => {
+  it('kılavuzun cümleleri strings.ts içinde yinelenmez', () => {
+    const source = stringsSource.replaceAll("\\'", "'");
+    const sentences = guide
+      .replace(/\*\*|`/g, '')
+      .split('\n')
+      .filter((line) => !line.startsWith('#'))
+      .flatMap((line) => line.split(/(?<=[.:;]) /))
+      .filter((text) => text.length > 40);
+    expect(sentences.length).toBeGreaterThan(0);
+    expect(sentences.filter((text) => source.includes(text))).toEqual([]);
+  });
+});
+
+describe('gezinme ve Ayarlar', () => {
+  let unmount = () => {};
+  afterEach(() => {
+    unmount();
+    unmount = () => {};
+    vi.restoreAllMocks();
+  });
+
+  async function open(hash: string, file = '{"schemaVersion":1,"introSeen":true}') {
+    const memory = createMemoryAdapter({ [PREFS_FILE]: file });
+    const prefs = createPrefsController(memory);
+    await prefs.load();
+    unmount = mount(<App prefsController={prefs} />, hash);
+    await act(async () => {});
+    return { memory, prefs };
+  }
+  const main = () => page.querySelector('main') as FakeNode;
+  const title = () => page.querySelector('h1')?.textContent;
+  const nodes = (name: string, root: FakeNode = page) => root.descendants().filter((node) => node.nodeName === name);
+  const byText = (name: string, text: string) => nodes(name, main()).find((node) => node.textContent === text) as FakeNode;
+  const tap = (node: FakeNode) => act(async () => void node.dispatch('click'));
+  const labelled = (label: string) => page.descendants().filter((node) => node.attributes.get('aria-label') === label);
+
+  it.each([
+    ['#/yardim', 'Nasıl kullanılır'],
+    ['#/sss', 'Sık sorulanlar'],
+  ])('%s: ekranı açar; sekme etkin değil, dişli yok; geri düğmesi Ayarlar\'a döner', async (hash, heading) => {
+    await open(hash);
+    expect(title()).toBe(heading);
+    const nav = page.querySelector('nav') as FakeNode;
+    expect(nodes('A', nav)).toHaveLength(4);
+    expect(nav.descendants().some((node) => node.attributes.has('aria-current'))).toBe(false);
+    expect(labelled('Ayarlar')).toHaveLength(0);
+    const [back] = labelled('Geri');
+    await tap(back);
+    expect(title()).toBe('Ayarlar');
+  });
+
+  it("Ayarlar'daki iki bağlantı doğru ekrana gider; bağlantılar en az 48, düğme en az 44 hedeflidir", async () => {
+    await open('#/ayarlar');
+    for (const [text, hash] of [['Nasıl kullanılır', '#/yardim'], ['Sık sorulanlar', '#/sss']]) {
+      const link = byText('A', text);
+      expect(link.attributes.get('href')).toBe(hash);
+      expect(link.attributes.get('class')).toMatch(/\bmin-h-touch(?!-)/);
+      expect(link.attributes.get('class')).toMatch(/\btext-accent\b/);
+      await tap(link);
+      expect(title()).toBe(text);
+      unmount();
+      await open('#/ayarlar');
+    }
+    expect(byText('BUTTON', 'Tanıtımı göster').attributes.get('class')).toMatch(/\bmin-h-touch(-min)?\b/);
+  });
+
+  it('YARDIM, GÖRÜNÜM ile KAYNAKLAR arasındadır; içindekiler tasarımdaki sıradadır', () => {
+    const markup = renderToStaticMarkup(<SettingsScreen />);
+    const labels = [...markup.matchAll(/>(YEDEK|GÖRÜNÜM|YARDIM|Nasıl kullanılır|Sık sorulanlar|Tanıtımı göster|KAYNAKLAR|Yenilikler|SÜRÜM)</g)].map((m) => m[1]);
+    expect(labels).toEqual(['YEDEK', 'GÖRÜNÜM', 'YARDIM', 'Nasıl kullanılır', 'Sık sorulanlar', 'Tanıtımı göster', 'KAYNAKLAR', 'Yenilikler', 'SÜRÜM']);
+  });
+
+  it('“Tanıtımı göster” tanıtımı ilk adımdan açar; "görüldü" kaydı değişmez', async () => {
+    const { memory, prefs } = await open('#/ayarlar');
+    const markIntroSeen = vi.spyOn(prefs, 'markIntroSeen');
+    const before = [prefs.getState(), memory.files.get(PREFS_FILE)];
+    expect(page.querySelector('dialog')).toBeNull();
+    await tap(byText('BUTTON', 'Tanıtımı göster'));
+    const dialog = page.querySelector('dialog') as FakeNode;
+    expect(dialog.open).toBe(true);
+    expect(dialog.querySelector('h2')?.textContent).toBe('81 il cebinde');
+    expect(markIntroSeen).not.toHaveBeenCalled();
+    expect([prefs.getState(), memory.files.get(PREFS_FILE)]).toEqual(before);
+  });
+});

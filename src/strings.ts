@@ -478,6 +478,12 @@ export const strings = {
       contrastLabel: 'YÜKSEK KONTRAST',
       contrasts: { normal: 'Kapalı', high: 'Açık' },
     },
+    help: {
+      label: 'YARDIM',
+      guideLink: 'Nasıl kullanılır',
+      faqLink: 'Sık sorulanlar',
+      introButton: 'Tanıtımı göster',
+    },
     sourcesLabel: 'KAYNAKLAR',
     sourcesLink: 'Kaynaklar ve lisanslar',
     // SÜRÜM satırının üstündeki bağlantı.
@@ -491,6 +497,50 @@ export const strings = {
     // "1.8.0 · veri tarihi 25.12.2026 · 4 yeni, 56 güncellenen kayıt".
     releaseLine: (version: string, date: string, added: number, updated: number) =>
       `${version}${SEPARATOR}veri tarihi ${date}${SEPARATOR}${added} yeni, ${updated} güncellenen kayıt`,
+  },
+  // Nasıl kullanılır ekranı; metni docs/KULLANIM.md'den gelir, burada yinelenmez.
+  help: {
+    title: 'Nasıl kullanılır',
+  },
+  // Sık sorulanlar ekranı. Yanıtlar uygulamanın bugünkü davranışını anlatır; davranış değişirse metin de değişir.
+  faq: {
+    title: 'Sık sorulanlar',
+    items: [
+      {
+        question: 'İnternet olmadan çalışır mı?',
+        answer:
+          'Evet. Atlasın tamamı telefondadır; yalnızca Haritalar, yol tarifi, kaynak bağlantıları ve “Hata bildir” İnternet ister.',
+      },
+      {
+        question: 'Kayıtlarım nerede duruyor?',
+        answer: 'Yalnızca bu telefonda, uygulamanın kendi klasöründe. Hiçbir yere gönderilmez; Google yedeğine de girmez.',
+      },
+      {
+        question: 'Telefon değiştirirsem ne olur?',
+        answer:
+          "Önce Ayarlar'dan yedek al ve dosyayı Drive'a ya da Dosyalar'a kaydet; yeni telefonda “Geri yükle” ile aç.",
+      },
+      {
+        question: 'Yanlışlıkla işaretledim, nasıl geri alırım?',
+        answer: 'Altta 6 saniye duran “Geri al”a dokun. Süre geçtiyse kayıt sayfasındaki DEFTER bölümünden ziyareti sil.',
+      },
+      {
+        question: 'Mesafeler neden yoldakinden kısa?',
+        answer: 'Mesafeler kuş uçuşudur. Yol için kayıt sayfasındaki “Yol tarifi”ni kullan.',
+      },
+      {
+        question: 'Bir bilgi yanlışsa ne yaparım?',
+        answer: 'Kayıt sayfasının altındaki “Hata bildir”e dokun; bildirim için GitHub hesabı gerekir.',
+      },
+      {
+        question: 'Koyu tema ve yazı boyu nereden değişir?',
+        answer: "Ayarlar'daki GÖRÜNÜM bölümünden.",
+      },
+      {
+        question: 'Yeni sürümü nasıl kurarım?',
+        answer: 'Yeni APK dosyasını indir ve “Güncelle”ye dokun; kayıtların yerinde kalır.',
+      },
+    ],
   },
   // Kaynaklar ekranı: veri kaynakları ve lisans atıfları.
   sources: {

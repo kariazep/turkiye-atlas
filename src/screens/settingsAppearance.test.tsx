@@ -49,9 +49,9 @@ const selected = (markup: string) =>
   );
 
 describe('GÖRÜNÜM bölümü', () => {
-  it('bölümler sırayla: YEDEK, GÖRÜNÜM, KAYNAKLAR, Yenilikler ve SÜRÜM', () => {
+  it('bölümler sırayla: YEDEK, GÖRÜNÜM, YARDIM, KAYNAKLAR, Yenilikler ve SÜRÜM', () => {
     const labels = [...render(EMPTY_PREFS).matchAll(/>(YEDEK|GÖRÜNÜM|KAYNAKLAR|Yenilikler|SÜRÜM|YARDIM)</g)].map((m) => m[1]);
-    expect(labels).toEqual(['YEDEK', 'GÖRÜNÜM', 'KAYNAKLAR', 'Yenilikler', 'SÜRÜM']);
+    expect(labels).toEqual(['YEDEK', 'GÖRÜNÜM', 'YARDIM', 'KAYNAKLAR', 'Yenilikler', 'SÜRÜM']);
   });
 
   it('üç grubun çipleri tasarımdaki metin ve sırayla', () => {

@@ -10,6 +10,8 @@ import { NavigationProvider, useNavigation } from './lib/navigation';
 import type { PrefsController } from './lib/prefs/controller';
 import { PrefsProvider } from './lib/prefs/react';
 import { SearchProvider } from './lib/searchState';
+import { FaqScreen } from './screens/FaqScreen';
+import { HelpScreen } from './screens/HelpScreen';
 import { JournalScreen } from './screens/JournalScreen';
 import { MapScreen } from './screens/MapScreen';
 import { NearbyScreen } from './screens/NearbyScreen';
@@ -78,6 +80,12 @@ function CurrentScreen() {
   }
   if (route.name === 'whatsnew') {
     return <WhatsNewScreen />;
+  }
+  if (route.name === 'help') {
+    return <HelpScreen />;
+  }
+  if (route.name === 'faq') {
+    return <FaqScreen />;
   }
   // parseRoute plakayı 1..81 ile sınırlar; yine de bulunamazsa listeye düşülür.
   const province = provinces.find((item) => item.plate === route.plate);

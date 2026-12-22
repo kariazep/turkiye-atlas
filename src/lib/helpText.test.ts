@@ -1,0 +1,141 @@
+// Kılavuz ayrıştırıcısı: tanıdığı biçimler, reddettikleri ve docs/KULLANIM.md'nin o anki hâli. Sayılar dosyadan türetilir.
+import { describe, expect, it } from 'vitest';
+import guide from '../../docs/KULLANIM.md?raw';
+import { parseHelpText, type HelpSpan } from './helpText';
+
+const plain = (text: string): HelpSpan => ({ text, strong: false });
+const strong = (text: string): HelpSpan => ({ text, strong: true });
+
+describe('tanınan biçimler', () => {
+  it('ana başlık atlanır; giriş paragrafı başlıksız ilk bölümdür; ## bölüm açar', () => {
+    expect(parseHelpText('# Ad\n\nGiriş.\n\n## Bir\nParagraf.\n\nİkinci.\n\n## İki\n- Madde\n')).toEqual([
+      { title: null, blocks: [{ kind: 'paragraph', spans: [plain('Giriş.')] }] },
+      {
+        title: 'Bir',
+        blocks: [
+          { kind: 'paragraph', spans: [plain('Paragraf.')] },
+          { kind: 'paragraph', spans: [plain('İkinci.')] },
+        ],
+      },
+      { title: 'İki', blocks: [{ kind: 'list', items: [{ spans: [plain('Madde')], children: [] }] }] },
+    ]);
+  });
+
+  it('giriş yoksa başlıksız bölüm oluşmaz; boş metin boş listedir', () => {
+    expect(parseHelpText('# Ad\n## Bir\nMetin').map(({ title }) => title)).toEqual(['Bir']);
+    expect(parseHelpText('')).toEqual([]);
+  });
+
+  it('iki boşluk girintili madde, üstündeki maddenin iç maddesidir', () => {
+    expect(parseHelpText('- Bir\n  - a\n  - b\n- İki')).toEqual([
+      {
+        title: null,
+        blocks: [
+          {
+            kind: 'list',
+            items: [
+              { spans: [plain('Bir')], children: [[plain('a')], [plain('b')]] },
+              { spans: [plain('İki')], children: [] },
+            ],
+          },
+        ],
+      },
+    ]);
+  });
+
+  it('kalın ayrı parçadır; ters tırnağın içi olduğu gibi düz metne karışır', () => {
+    const spans = (text: string) => {
+      const block = parseHelpText(text)[0].blocks[0];
+      return block.kind === 'paragraph' ? block.spans : [];
+    };
+    expect(spans('Önce **kalın yazı** sonra.')).toEqual([plain('Önce '), strong('kalın yazı'), plain(' sonra.')]);
+    expect(spans('**Baş** ve **son**')).toEqual([strong('Baş'), plain(' ve '), strong('son')]);
+    expect(spans('Dosya (`a-….apk`) burada')).toEqual([plain('Dosya (a-….apk) burada')]);
+    expect(spans('`**[x](y)**`')).toEqual([plain('**[x](y)**')]);
+    expect(spans('**`dosya` adı**')).toEqual([strong('dosya adı')]);
+  });
+
+  it('alt alta satırlar tek paragraftır; Windows satır sonları da okunur', () => {
+    expect(parseHelpText('Bir\r\niki\r\n\r\n- Madde\r\n')).toEqual(parseHelpText('Bir iki\n\n- Madde'));
+  });
+
+  it('biçime benzeyen sıradan metin reddedilmez', () => {
+    for (const text of ['1.9.0 ile değişti.', 'Ayarlar > Yedek', '~5 km', '“2/56” (yerde) #1', "km_2 <3 3'te", '-5 derece']) {
+      expect(parseHelpText(text)[0].blocks, text).toEqual([{ kind: 'paragraph', spans: [plain(text)] }]);
+    }
+  });
+});
+
+describe('desteklenmeyen biçim', () => {
+  it.each([
+    ['tablo satırı', '| a | b |'],
+    ['kenarsız tablo satırı', 'a | b'],
+    ['bağlantı', 'Bkz. [sayfa](https://example.org)'],
+    ['başvurulu bağlantı', 'Bkz. [sayfa][1]'],
+    ['çıplak adres', 'Bkz. https://example.org'],
+    ['görsel', '![harita](harita.png)'],
+    ['numaralı liste', '1. Bir'],
+    ['parantezli numaralı liste', '2) İki'],
+    ['üçüncü düzey başlık', '### Alt'],
+    ['altıncı düzey başlık', '###### Alt'],
+    ['boşluksuz başlık', '##Alt'],
+    ['boş başlık', '## '],
+    ['başlıkta kalın', '## **Alt**'],
+    ['ikinci ana başlık', '# Bir daha'],
+    ['yıldızlı madde', '* Madde'],
+    ['artılı madde', '+ Madde'],
+    ['boş madde', '-'],
+    ['alıntı', '> Alıntı'],
+    ['kod bloğu', '```'],
+    ['girintili metin', '    kod'],
+    ['ayraç', '---'],
+    ['altı çizili başlık', '==='],
+    ['HTML', 'Bir <b>iki</b>'],
+    ['HTML yorumu', '<!-- not -->'],
+    ['HTML varlığı', 'Bir&nbsp;iki'],
+    ['eğik', 'Bir *iki* üç'],
+    ['alt çizgili eğik', 'Bir _iki_ üç'],
+    ['alt çizgili kalın', '__Bir__'],
+    ['üstü çizili', '~~Bir~~'],
+    ['kaçış', 'Bir \\* iki'],
+    ['kapanmayan kalın', '**Bir'],
+    ['kapanmayan ters tırnak', 'Bir `iki'],
+  ])('%s hata verir; hata satırı ve metni söyler', (_name, line) => {
+    const error = () => parseHelpText(`# Ad\n\nGiriş.\n\n${line}\n`);
+    expect(error).toThrow('satır 5');
+    expect(error).toThrow(line.trimEnd());
+  });
+
+  it.each([
+    ['üçüncü düzey madde', '- Bir\n  - a\n    - x'],
+    ['üstü olmayan iç madde', 'Paragraf\n  - a'],
+    ['dört boşluk girintili iç madde', '- Bir\n    - a'],
+    ['maddenin alt satıra taşması', '- Bir\ndevamı'],
+    ['maddenin içinde numaralı liste', '- Bir\n- 1. iki'],
+    ['iç maddede bağlantı', '- Bir\n  - [a](b)'],
+    ['iç içe tek satırda madde', '- - a'],
+  ])('%s hata verir', (_name, text) => {
+    expect(() => parseHelpText(text)).toThrow('Kılavuz, satır');
+  });
+});
+
+describe('docs/KULLANIM.md', () => {
+  const lines = guide.split('\n');
+  const starting = (prefix: string) => lines.filter((line) => line.startsWith(prefix));
+
+  it('dosyanın tamamı tanınır: başlıksız giriş, sonra her ## için bir bölüm', () => {
+    const sections = parseHelpText(guide);
+    expect(starting('## ').length).toBeGreaterThan(0);
+    expect(sections.map(({ title }) => title)).toEqual([null, ...starting('## ').map((line) => line.slice(3).trim())]);
+    expect(sections[0].blocks.every(({ kind }) => kind === 'paragraph')).toBe(true);
+    expect(sections.every(({ blocks }) => blocks.length > 0)).toBe(true);
+  });
+
+  it('hiçbir madde kaybolmaz: madde ve iç madde sayısı dosyadakiyle aynıdır', () => {
+    const items = parseHelpText(guide)
+      .flatMap(({ blocks }) => blocks)
+      .flatMap((block) => (block.kind === 'list' ? block.items : []));
+    expect(items).toHaveLength(starting('- ').length);
+    expect(items.flatMap(({ children }) => children)).toHaveLength(starting('  - ').length);
+  });
+});

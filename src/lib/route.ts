@@ -9,6 +9,8 @@
 // #/ayarlar                  → Ayarlar (yedek, geri yükleme, sürüm)
 // #/kaynaklar                → Kaynaklar (veri kaynakları ve lisans atıfları)
 // #/yenilikler               → Yenilikler (sürüm geçmişi)
+// #/yardim                   → Nasıl kullanılır (kullanım kılavuzu)
+// #/sss                      → Sık sorulanlar
 
 import { PROVINCE_COUNT } from '../data/provinces';
 
@@ -30,6 +32,8 @@ export type Route =
   | { name: 'settings' }
   | { name: 'sources' }
   | { name: 'whatsnew' }
+  | { name: 'help' }
+  | { name: 'faq' }
   | { name: 'province'; plate: number; section: Section }
   | { name: 'record'; plate: number; type: RecordType; id: string };
 
@@ -41,6 +45,8 @@ export const SEARCH_ROUTE: Route = Object.freeze({ name: 'search' });
 export const SETTINGS_ROUTE: Route = Object.freeze({ name: 'settings' });
 export const SOURCES_ROUTE: Route = Object.freeze({ name: 'sources' });
 export const WHATS_NEW_ROUTE: Route = Object.freeze({ name: 'whatsnew' });
+export const HELP_ROUTE: Route = Object.freeze({ name: 'help' });
+export const FAQ_ROUTE: Route = Object.freeze({ name: 'faq' });
 
 // Her kayıt türünün il sayfasındaki bölümü.
 const SECTION_BY_TYPE: Readonly<Record<RecordType, Section>> = {
@@ -109,6 +115,12 @@ export function parseRoute(hash: string): Route {
   if (raw === '/yenilikler') {
     return WHATS_NEW_ROUTE;
   }
+  if (raw === '/yardim') {
+    return HELP_ROUTE;
+  }
+  if (raw === '/sss') {
+    return FAQ_ROUTE;
+  }
   const parts = raw.slice(1).split('/');
   if (parts[0] !== 'il' || parts.length < 2 || parts.length > 4) {
     return NEARBY_ROUTE;
@@ -157,6 +169,10 @@ export function formatRoute(route: Route): string {
       return '#/kaynaklar';
     case 'whatsnew':
       return '#/yenilikler';
+    case 'help':
+      return '#/yardim';
+    case 'faq':
+      return '#/sss';
     case 'province':
       return route.section === DEFAULT_SECTION
         ? `#/il/${route.plate}`
@@ -178,6 +194,8 @@ export function parentRoute(route: Route): Route {
       return NEARBY_ROUTE;
     case 'sources':
     case 'whatsnew':
+    case 'help':
+    case 'faq':
       return SETTINGS_ROUTE;
     case 'province':
       return PROVINCES_ROUTE;
