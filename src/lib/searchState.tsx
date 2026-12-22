@@ -26,7 +26,7 @@ export interface SearchState {
   readonly sort: SearchSort;
   // En çok kaç kayıt satırı çizilir.
   readonly rowLimit: number;
-  // Ara'dan son çıkış bir sonuca dokunarak mıydı; geri dönünce arama kutusu kendiliğinden odaklanmaz.
+  // Ara'dan son çıkış bir kayda ya da ile gidiş miydi (işaret sayfasından da olabilir); geri dönünce arama kutusu kendiliğinden odaklanmaz.
   readonly leftToResult: boolean;
 }
 

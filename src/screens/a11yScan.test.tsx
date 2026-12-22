@@ -3,6 +3,7 @@ import { act, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { mount, page } from './dom.testHelper';
+import { FilterSheet } from '../components/FilterSheet';
 import { IntroProvider } from '../components/Intro';
 import { DeleteVisit, MarkSheetProvider } from '../components/MarkSheet';
 import type { SheetTarget } from '../components/markSheetLogic';
@@ -19,9 +20,11 @@ import { IDLE_STATE, type LocationState } from '../lib/location/controller';
 import { LocationProvider } from '../lib/location/react';
 import { EMPTY_PREFS, type Prefs } from '../lib/prefs/prefs';
 import { PrefsProvider } from '../lib/prefs/react';
+import { ProvinceViewProvider, createProvinceViewStore } from '../lib/provinceViewState';
+import type { ProvinceSort } from '../lib/provinceSort';
 import { SECTIONS, type RecordType, type Route } from '../lib/route';
-import { DEFAULT_ATLAS_FILTERS, type AtlasFilters } from '../lib/searchFilters';
-import { SearchProvider, createSearchStore } from '../lib/searchState';
+import { DEFAULT_ATLAS_FILTERS, PRACTICAL_FILTERS, filterScope, type AtlasFilters, type FilterScope } from '../lib/searchFilters';
+import { ROW_STEP, SearchProvider, createSearchStore, type SearchState } from '../lib/searchState';
 import { strings } from '../strings';
 import {
   TEXT_EXCEPTIONS,
@@ -100,17 +103,26 @@ interface World {
   journal?: JournalState;
   prefs?: Prefs;
   location?: LocationState;
-  search?: { query?: string; filters?: Partial<AtlasFilters> };
+  search?: Partial<Omit<SearchState, 'filters'>> & { filters?: Partial<AtlasFilters> };
+  // İl sayfasında Elazığ'ın Gezilecek ve Lezzetler listelerindeki seçim.
+  province?: { sort?: ProvinceSort; district?: string };
   view?: 'visited' | 'wished';
   sheet?: SheetTarget;
 }
 
-function draw(node: ReactNode, { journal = withJournal, prefs, location = IDLE_STATE, search = {}, view, sheet }: World = {}) {
+function draw(node: ReactNode, { journal = withJournal, prefs, location = IDLE_STATE, search = {}, province = {}, view, sheet }: World = {}) {
   const viewStore = createJournalViewStore();
   if (view) {
     viewStore.setSection(view);
   }
-  const store = createSearchStore({ query: search.query ?? '', filters: { ...DEFAULT_ATLAS_FILTERS, ...search.filters } });
+  const provinceView = createProvinceViewStore();
+  for (const section of ['gezilecek', 'lezzetler'] as const) {
+    if (province.sort) {
+      provinceView.setSort(section, province.sort);
+    }
+    provinceView.setDistrict(elazig.plate, section, province.district ?? null);
+  }
+  const store = createSearchStore({ ...search, filters: { ...DEFAULT_ATLAS_FILTERS, ...search.filters } });
   return parseMarkup(
     renderToStaticMarkup(
       <JournalProvider initialState={journal}>
@@ -118,7 +130,9 @@ function draw(node: ReactNode, { journal = withJournal, prefs, location = IDLE_S
           <LocationProvider initialState={location}>
             <SearchProvider store={store}>
               <JournalViewProvider store={viewStore}>
-                <MarkSheetProvider initialTarget={sheet}>{node}</MarkSheetProvider>
+                <ProvinceViewProvider store={provinceView}>
+                  <MarkSheetProvider initialTarget={sheet}>{node}</MarkSheetProvider>
+                </ProvinceViewProvider>
               </JournalViewProvider>
             </SearchProvider>
           </LocationProvider>
@@ -175,6 +189,21 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ['süzgeçli', draw(<SearchScreen />, { search: { filters: { province: 23, kind: 'mekan' } } })],
     ['sonuç yok', draw(<SearchScreen />, { search: { query: 'qqqq' } })],
     ['süzgeçle sonuç yok', draw(<SearchScreen />, { search: { query: 'qqqq', filters: { kind: 'yer' } } })],
+    [
+      'yazmadan önce, son aramalarla',
+      draw(<SearchScreen />, { prefs: { ...EMPTY_PREFS, recentSearches: ['bal', 'harput kalesi', 'x'.repeat(60)] } }),
+    ],
+    [
+      'seçili süzgeçler',
+      draw(<SearchScreen />, {
+        search: {
+          filters: { province: 23, district: 'Merkez', kind: 'yer', placeKind: 'kale', status: 'marked', thisMonth: true, free: true },
+        },
+      }),
+    ],
+    ['sonuç grupları', draw(<SearchScreen />, { search: { query: 'palu', filters: { province: 23 } } })],
+    ['metninde geçenler', draw(<SearchScreen />, { search: { query: 'köfte', filters: { province: 23 } } })],
+    ['daha göster', draw(<SearchScreen />, { location: located(), search: { sort: 'distance', filters: { kind: 'yer' } } })],
   ],
   settings: [
     ['ayarlar okunmadı', draw(<SettingsScreen />, { journal: LOADING_STATE })],
@@ -193,6 +222,12 @@ const SCREENS: Record<Route['name'], Case[]> = {
   province: [
     ...SECTIONS.map((section): Case => [`Elazığ ${section}`, draw(<ProvinceScreen province={elazig} section={section} />)]),
     ['Elazığ, konum var', draw(<ProvinceScreen province={elazig} section="mekanlar" />, { location: located() })],
+    ['Elazığ, ilçeye göre', draw(<ProvinceScreen province={elazig} section="gezilecek" />, { province: { sort: 'byDistrict' } })],
+    [
+      'Elazığ, ilçe seçili ve önerilen önce',
+      draw(<ProvinceScreen province={elazig} section="gezilecek" />, { province: { sort: 'byPriority', district: 'Merkez' } }),
+    ],
+    ['Elazığ lezzetler, türe göre', draw(<ProvinceScreen province={elazig} section="lezzetler" />, { province: { sort: 'byKind' } })],
     ['Adana, boş defter', draw(<ProvinceScreen province={adana} section="lezzetler" />, { journal: emptyJournal })],
   ],
   record: [
@@ -226,6 +261,52 @@ const SHEETS: Case[] = [
       sheet: formOf('lezzet', FOOD, false, true),
     }),
   ],
+];
+
+// Süzgeçler sayfası: gerçek istemciyle, Ara'daki düğmesinden açılır (gerçek verinin kapsamı).
+function openFilterSheet(filters: Partial<AtlasFilters>): Element {
+  const unmount = mount(
+    <JournalProvider initialState={emptyJournal}>
+      <SearchProvider store={createSearchStore({ filters: { ...DEFAULT_ATLAS_FILTERS, ...filters } })}>
+        <SearchScreen />
+      </SearchProvider>
+    </JournalProvider>,
+  );
+  const opener = page.descendants().find((node) => node.attributes.get('aria-haspopup') === 'dialog');
+  act(() => void opener?.dispatch('click'));
+  const root = fromFake(page.body);
+  unmount();
+  return root;
+}
+
+// Bugünkü veride karşılığı olmayan çipler de görünür: örnek kapsam, sayfanın kendisi Ara'nın üstünde çizilir.
+const WIDE_SCOPE: FilterScope = {
+  ...filterScope(23, 7),
+  hasTraditional: true,
+  practical: PRACTICAL_FILTERS,
+};
+const allOn = { thisMonth: true, free: true, museumCard: true, kids: true, accessible: true };
+const wideSheet = (filters: Partial<AtlasFilters>, total: number) =>
+  draw(
+    <>
+      <SearchScreen />
+      <FilterSheet
+        filters={{ ...DEFAULT_ATLAS_FILTERS, province: 23, ...filters }}
+        scope={WIDE_SCOPE}
+        total={total}
+        actions={createSearchStore()}
+        onClosing={() => {}}
+        onClosed={() => {}}
+      />
+    </>,
+  );
+const FILTER_SHEETS: Case[] = [
+  ['ilk açılış', openFilterSheet({})],
+  ['yer, ilçe seçili', openFilterSheet({ province: 23, district: 'Merkez', kind: 'yer', placeKind: 'kale' })],
+  ['lezzet', openFilterSheet({ province: 23, kind: 'lezzet' })],
+  ['bütün çipler, hepsi', wideSheet({ district: 'Merkez', ...allOn }, 0)],
+  ['bütün çipler, yer', wideSheet({ kind: 'yer', placeKind: 'kale', ...allOn }, 128)],
+  ['bütün çipler, lezzet', wideSheet({ kind: 'lezzet', foodCategory: 'yemek', registration: 'geleneksel' }, 128)],
 ];
 
 // Tanıtım: gerçek istemciyle, üç adım. Saat her okunuşta ilerler; çift dokunuş koruması beklenmez.
@@ -284,6 +365,7 @@ const named = (group: string, cases: Case[]): Case[] => cases.map(([state, root]
 const FULL: Case[] = [
   ...Object.entries(SCREENS).flatMap(([name, cases]) => named(name, cases)),
   ...named('işaret sayfası', SHEETS),
+  ...named('Süzgeçler sayfası', FILTER_SHEETS),
   ...named('tanıtım', INTRO),
 ];
 const ALL: Case[] = [...FULL, ...named('parça', PARTS)];
@@ -314,10 +396,83 @@ describe('taranan ekranlar', () => {
     expect(texts('journal: kaydetme hatası', 'button')).toContain(strings.journal.retrySave);
     expect(texts('journal: geri al çubuğu', 'button')).toContain(strings.undo.action);
     expect(texts('journal: gecikmiş yedek', 'a')).toContain(strings.settings.backup);
+    expect(texts('nearby: süzgeçle boş', 'p')).toContain('20 KM İÇİNDE 0 KAYIT');
     const missing = SCREENS.record.filter(([state]) => texts(`record: ${state}`, 'h1')[0] === strings.record.notFoundTitle);
     expect(missing.map(([state]) => state)).toEqual(['bulunamadı']);
   });
+
+  it('Ara: yazmadan önceki bölümler, seçili süzgeçler, sonuç grupları ve “daha göster” taramadadır', () => {
+    const { search, discover, sortLabel } = strings;
+    const idle = 'search: yazmadan önce, son aramalarla';
+    expect(texts(idle, 'p')).toEqual(expect.arrayContaining(['SON ARAMALAR', 'BU AY · TEMMUZ', discover.luckyHint]));
+    expect(texts(idle, 'button')).toEqual(
+      expect.arrayContaining([search.clearRecent, 'bal', expect.stringMatching(/^Tümünü gör \(\d+\)$/), discover.lucky]),
+    );
+    for (const [state] of SCREENS.search) {
+      expect(texts(`search: ${state}`, 'label'), state).toContain(sortLabel);
+      expect(texts(`search: ${state}`, 'button').some((text) => text.startsWith(search.filtersLabel)), state).toBe(true);
+    }
+    const chosen = descendants(rootOf('search: seçili süzgeçler')).filter(({ attrs }) => /süzgecini kaldır$/.test(attrs['aria-label'] ?? ''));
+    expect(chosen.map(textOf)).toEqual(['Elazığ', 'Merkez', 'Gezilecek', 'Kale', 'Gittim', 'Bu ay', 'Ücretsiz']);
+    expect(texts('search: sonuç grupları', 'p')).toEqual(expect.arrayContaining(['ADINDA GEÇENLER', 'İLÇESİ TUTANLAR']));
+    expect(texts('search: sonuç grupları', 'span')).toContain('İlçe: Palu');
+    expect(texts('search: metninde geçenler', 'p')).toContain('METNİNDE GEÇENLER');
+    expect(texts('search: daha göster', 'button')).toContain('60 kayıt daha göster');
+    expect(texts('search: daha göster', 'li')).toHaveLength(ROW_STEP);
+  });
+
+  it('il sayfasının seçim satırı ve başlıklı listesi, kayıt sayfasında yakındaki kayıtlar ve ilçe bağlantısı taramadadır', () => {
+    const { districts, sortLabel, record: text } = strings;
+    expect(texts('province: Elazığ, ilçeye göre', 'label')).toEqual([districts.label, sortLabel]);
+    const headings = (state: string) => descendants(rootOf(`province: ${state}`)).filter(({ tag }) => tag === 'h2').map(textOf).join(' ');
+    expect(headings('Elazığ, ilçeye göre')).toMatch(/PALU · 0\/\d+Palu: \d+ kayıt, 0 işaretli/);
+    expect(headings('Elazığ, ilçe seçili ve önerilen önce')).toContain('MUTLAKA');
+    expect(headings('Elazığ lezzetler, türe göre')).toContain('TATLI');
+    for (const state of ['record: yer, gidilmiş', 'record: mekân, yeme içme']) {
+      expect(texts(state, 'h2'), state).toContain(text.nearbyLabel);
+      expect(texts(state, 'a').some((link) => / ilçesinde \d+ kayıt daha$/.test(link)), state).toBe(true);
+      const lists = descendants(rootOf(state)).filter(({ attrs }) => attrs['aria-label'] === strings.nearby.listLabel);
+      expect(lists.map((list) => list.children.length > 0), state).toEqual([true]);
+    }
+  });
+
+  it('Süzgeçler sayfasının durumları birlikte bütün grupları ve bütün çipleri gösterir', () => {
+    const labels = new Set<string>();
+    const chips = new Set<string>();
+    for (const [state] of FILTER_SHEETS) {
+      for (const item of descendants(sheetOf(state))) {
+        if (item.tag === 'p') {
+          labels.add(textOf(item));
+        } else if (item.attrs['aria-pressed'] !== undefined) {
+          chips.add(textOf(item));
+        }
+      }
+    }
+    const { search, sections, placeKinds, foodCategories } = strings;
+    expect([...labels]).toEqual(
+      expect.arrayContaining([
+        ...['İL VE İLÇE', 'TÜR', 'YER TÜRÜ', 'LEZZET TÜRÜ', 'DURUM', 'TESCİL', 'MEVSİM VE PRATİK BİLGİ'],
+        search.districtNote,
+      ]),
+    );
+    expect([...chips]).toEqual(
+      expect.arrayContaining([
+        ...[sections.gezilecek, sections.lezzetler, sections.mekanlar, placeKinds.kale, foodCategories.yemek],
+        ...['Gittim', 'Gitmedim', 'İstiyorum', 'Coğrafi işaretli', 'Menşe adı', 'Mahreç işareti', 'Geleneksel ürün adı'],
+        ...['Tescilsiz', 'Bu ay', 'Ücretsiz', 'Müzekart geçer', 'Çocukla', 'Erişilebilir'],
+      ]),
+    );
+    const lastButtons = ['bütün çipler, hepsi', 'bütün çipler, yer'].map((state) => {
+      const buttons = descendants(sheetOf(state)).filter(({ tag }) => tag === 'button');
+      return buttons.slice(-2).map(textOf);
+    });
+    expect(lastButtons).toEqual([[search.reset, search.emptyTitle], [search.reset, search.showResults(128)]]);
+  });
 });
+
+// Süzgeçler sayfasının yalnızca kendisi.
+const sheetOf = (state: string) =>
+  descendants(rootOf(`Süzgeçler sayfası: ${state}`)).find(({ tag }) => tag === 'dialog') as Element;
 
 // Taramada karşılığı bulunan istisnalar; karşılığı kalmayan listede durmasın.
 function usedExceptions(scan: (root: Element, used: Set<string>) => string[]): string[] {
@@ -360,6 +515,24 @@ describe('adlar ve başlıklar', () => {
       for (const { icon, kind } of icons) {
         expect(icon.attrs['aria-label'], state).toBe(kind);
       }
+    }
+  });
+
+  it.each(FILTER_SHEETS)('Süzgeçler sayfası, %s: h2 ile başlar; her çip adlı bir gruptadır, simgesi gizlidir, türü yazıdadır', (state) => {
+    const items = descendants(sheetOf(state));
+    expect(items.find(({ tag }) => /^h\d$/.test(tag))?.tag).toBe('h2');
+    const groups = items.filter(({ attrs }) => attrs.role === 'group');
+    expect(groups.length).toBeGreaterThanOrEqual(2);
+    expect(new Set(groups.map(({ attrs }) => attrs['aria-label']?.trim() || 'adsız')).size).toBe(groups.length);
+    expect(groups.map(({ attrs }) => attrs['aria-label']?.trim() || 'adsız')).not.toContain('adsız');
+    const chips = items.filter(({ attrs }) => attrs['aria-pressed'] !== undefined);
+    expect(chips.every((chip) => chip.parent !== null && groups.includes(chip.parent))).toBe(true);
+    const icons = chips.flatMap(kindIcons);
+    // Simge yalnızca yer ve lezzet türü çiplerindedir.
+    expect(icons.length > 0).toBe(/yer|lezzet/.test(state));
+    for (const { icon, kind } of icons) {
+      expect(icon.attrs['aria-hidden']).toBe('true');
+      expect(textOf(icon.parent as Element)).toBe(kind);
     }
   });
 

@@ -2,7 +2,7 @@
 // taşımayan il ise alanları atılmış İstanbul (34) ile denenir; öteki illere içerik eklenmesi testleri kırmaz.
 import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App';
 import { countRecords, getAtlas } from '../data/atlas/lookup';
 import { recordsByDistance } from '../data/atlas/nearby';
@@ -82,7 +82,14 @@ function expectInOrder(markup: string, parts: string[]) {
   }
 }
 
+// Ara'nın "Bu ay" bölümü ve Yakınımda'daki günün kaydı tarihe bağlıdır.
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date(2026, 11, 22, 12));
+});
+
 afterEach(() => {
+  vi.useRealTimers();
   vi.unstubAllGlobals();
 });
 

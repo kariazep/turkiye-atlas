@@ -18,12 +18,13 @@ function importsOf(code: string): string[] {
   return [...code.matchAll(/(?:from|import)\s*\(?\s*['"]([^'"]+)['"]/g)].map((match) => match[1]);
 }
 
-// Ekrandan bağımsız saf modüller; konum gerekiyorsa işleve dışarıdan verilir.
+// Faz 13'te eklenen, ekran olmayan modüller; konum gerekiyorsa işleve dışarıdan verilir.
 const PURE_MODULES = [
   '/src/data/atlas/related.ts',
   '/src/lib/discover.ts',
   '/src/lib/excerpt.ts',
   '/src/lib/provinceSort.ts',
+  '/src/lib/provinceViewState.tsx',
   '/src/lib/searchCore.ts',
   '/src/lib/searchFilters.ts',
 ];

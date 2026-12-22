@@ -28,6 +28,7 @@ import { useJournal } from '../lib/journal/react';
 import { useNavigation } from '../lib/navigation';
 import { closeDialog, openDialog, registerOverlay, rescueFocus } from '../lib/overlay';
 import { sameRoute, type RecordType } from '../lib/route';
+import { useSearch } from '../lib/searchState';
 import { formatDateTr } from '../lib/turkish';
 import { strings } from '../strings';
 import { Chip } from './Chip';
@@ -247,7 +248,8 @@ export function MarkSheetContent({
 }: MarkSheetContentProps) {
   const { journal, setWish } = useJournal();
   const { openNewVisit } = useMarkSheet();
-  const { navigate } = useNavigation();
+  const { route, navigate } = useNavigation();
+  const { setLeftToResult } = useSearch();
   const { type, id } = target;
   const located = locateRecord(type, id);
   const view = sheetView(journal, target);
@@ -306,6 +308,10 @@ export function MarkSheetContent({
           onOpenRecord={() => {
             if (isArmed()) {
               onDone();
+              // Ara'dan kayda gidilirse, geri dönünce arama kutusu kendiliğinden odaklanmaz.
+              if (route.name === 'search') {
+                setLeftToResult(true);
+              }
               navigate({ name: 'record', plate: atlas.province, type, id });
             }
           }}

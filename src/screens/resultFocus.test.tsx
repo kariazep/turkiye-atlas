@@ -1,4 +1,4 @@
-// Yakınımda ve Ara: sonuç sayısının ekran okuyucuya duyurulması, "Süzgeçleri sıfırla"dan ve aramayı temizledikten
+// Yakınımda ve Ara: sonuç sayısının (ilk sayı dahil) ekran okuyucuya duyurulması, "Süzgeçleri sıfırla"dan ve aramayı temizledikten
 // sonraki odak. Gerçek react-dom istemcisi küçük bir DOM taklidiyle çalışır; ekran okuyucunun okuyuşu telefonda denenir.
 import { act, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -38,10 +38,14 @@ function show(node: ReactNode) {
   cleanup.push(mount(<JournalProvider initialState={readyState(EMPTY_JOURNAL)}>{node}</JournalProvider>));
 }
 
-function showNearby(origin = ELAZIG, patch: Partial<LocationState> = {}): LocationController {
+function showNearby(
+  origin = ELAZIG,
+  patch: Partial<LocationState> = {},
+  // Konum hazır verilen testlerde kaynak hiç çağrılmaz.
+  source = {} as LocationSource,
+): LocationController {
   const controller = createLocationController({
-    // Konum hazır verilir; kaynak hiç çağrılmaz.
-    source: {} as LocationSource,
+    source,
     initialState: { ...IDLE_STATE, status: 'ready', position: { ...origin, accuracy: 12, at: 0 }, ...patch },
   });
   controller.init = () => Promise.resolve();
@@ -54,11 +58,13 @@ function showNearby(origin = ELAZIG, patch: Partial<LocationState> = {}): Locati
 }
 
 function showSearch(query: string, filters: Partial<AtlasFilters>) {
+  const store = createSearchStore({ query, filters: { ...DEFAULT_ATLAS_FILTERS, ...filters } });
   show(
-    <SearchProvider store={createSearchStore({ query, filters: { ...DEFAULT_ATLAS_FILTERS, ...filters } })}>
+    <SearchProvider store={store}>
       <SearchScreen />
     </SearchProvider>,
   );
+  return store;
 }
 
 const all = (matches: (node: FakeNode) => boolean) => page.descendants().filter(matches);
@@ -94,6 +100,40 @@ function countWrites(region: FakeNode): () => number {
     return writes;
   };
 }
+
+describe('ilk sonuç sayısının duyurulması', () => {
+  it('Yakınımda: bölge konumdan önce de belgededir ve boştur; konum gelince aynı bölge sayıyı yazar', async () => {
+    const locate = vi.fn(() => Promise.resolve({ ...ELAZIG, accuracy: 12, at: 0 }));
+    const controller = showNearby(ELAZIG, { status: 'prompt', position: null }, { check: () => Promise.resolve('granted'), locate });
+    const [region, ...others] = live();
+    expect(others).toEqual([]);
+    expect(region.textContent).toBe('');
+    await tap(strings.nearby.prompt.action);
+    expect(locate).toHaveBeenCalledTimes(1);
+    expect(live()).toHaveLength(1);
+    expect(live()[0] === region).toBe(true);
+    expect(region.textContent).toMatch(/^20 KM İÇİNDE [1-9]\d* KAYIT$/);
+    // Aynı yerde yenilenen konum sayıyı değiştirmez.
+    const writes = countWrites(region);
+    await act(() => controller.refresh());
+    expect(locate).toHaveBeenCalledTimes(2);
+    expect(writes()).toBe(0);
+  });
+
+  it('Ara: bölge yazmadan önce de belgededir ve boştur; ilk sorguda aynı bölge sayıyı yazar', () => {
+    const store = showSearch('', {});
+    const [region, ...others] = live();
+    expect(others).toEqual([]);
+    expect(region.textContent).toBe('');
+    act(() => store.setQuery('kofte'));
+    expect(live()).toHaveLength(1);
+    expect(live()[0] === region).toBe(true);
+    expect(region.textContent).toMatch(/^[1-9]\d* SONUÇ$/);
+    const writes = countWrites(region);
+    act(() => store.setQuery('köfte'));
+    expect(writes()).toBe(0);
+  });
+});
 
 describe('Yakınımda: sonuç sayısının duyurulması', () => {
   it('süzgeç ve yarıçap değişince aynı duyuru bölgesinin metni değişir', async () => {

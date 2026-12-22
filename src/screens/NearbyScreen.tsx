@@ -61,13 +61,18 @@ export function NearbyScreen() {
   return (
     <Screen nav="nearby">
       <ScreenHeader back={false}>
-        {/* Canlı bölge: süzgeç ya da yarıçap sayıyı değiştirince ekran okuyucu yeni metni duyurur. */}
-        {position ? (
+        <div>
+          {/* Canlı bölge: ekranla birlikte gelir ve konum yokken boştur; ilk sayı da, süzgeç ya da yarıçapla değişen
+              sayı da değişiklik olarak okunur. Aralık sayıyla birlikte içeridedir: boşken başlık aşağı kaymaz. */}
           <div ref={countRef} tabIndex={-1} aria-live="polite" className="outline-none">
-            <LabelLine>{strings.nearby.countLabel(location.radiusKm, items.length)}</LabelLine>
+            {position ? (
+              <div className="pb-2.5">
+                <LabelLine>{strings.nearby.countLabel(location.radiusKm, items.length)}</LabelLine>
+              </div>
+            ) : null}
           </div>
-        ) : null}
-        <h1 className="font-serif text-title font-semibold text-ink">{strings.nearby.title}</h1>
+          <h1 className="font-serif text-title font-semibold text-ink">{strings.nearby.title}</h1>
+        </div>
       </ScreenHeader>
       <DailyRecord />
       {position ? (

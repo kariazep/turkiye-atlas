@@ -2,12 +2,14 @@
 import { act, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { FakeNode, browserBack, mount, page } from './dom.testHelper';
+import { MarkSheetProvider } from '../components/MarkSheet';
+import { RecordRow } from '../components/RecordRow';
 import { discoverCandidates, randomUnvisited, recordsOfMonth, type DiscoverRecord } from '../lib/discover';
 import { LOADING_STATE, readyState, type JournalState } from '../lib/journal/controller';
 import { EMPTY_JOURNAL, addVisit, setWish, type Journal } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
 import { NavigationProvider, useNavigation } from '../lib/navigation';
-import { formatRoute } from '../lib/route';
+import { formatRoute, type Route } from '../lib/route';
 import { DEFAULT_ATLAS_FILTERS } from '../lib/searchFilters';
 import { SearchProvider, createSearchStore } from '../lib/searchState';
 import { strings } from '../strings';
@@ -29,7 +31,9 @@ const REAL = {
 const HINT = 'Gitmediğin rastgele bir kaydı açar.';
 
 const visit = (journal: Journal, { type, record }: DiscoverRecord) => addVisit(journal, type, record.id, '2026-10-01');
-const hashOf = ({ type, plate, record }: DiscoverRecord) => formatRoute({ name: 'record', plate, type, id: record.id });
+const routeOf = ({ type, plate, record }: DiscoverRecord): Route => ({ name: 'record', plate, type, id: record.id });
+const hashOf = (record: DiscoverRecord) => formatRoute(routeOf(record));
+const [JULY_FIRST] = recordsOfMonth(JULY + 1);
 
 let cleanup: (() => void)[] = [];
 
@@ -47,7 +51,20 @@ afterEach(() => {
 
 function Current({ children }: { children: ReactNode }) {
   const { route } = useNavigation();
-  return route.name === 'search' ? children : <h1>{formatRoute(route)}</h1>;
+  if (route.name === 'search') {
+    return children;
+  }
+  return (
+    <>
+      <h1>{formatRoute(route)}</h1>
+      {/* Başka bir ekrandaki satır: işaret sayfası oradan da açılır. */}
+      {route.name === 'journal' ? (
+        <ul aria-label="Defter">
+          <RecordRow to={routeOf(JULY_FIRST)} name={JULY_FIRST.record.name} meta="Ek" markable />
+        </ul>
+      ) : null}
+    </>
+  );
 }
 
 function open(month = DECEMBER, journal: Journal | JournalState = EMPTY_JOURNAL, node: ReactNode = <SearchScreen />) {
@@ -58,7 +75,9 @@ function open(month = DECEMBER, journal: Journal | JournalState = EMPTY_JOURNAL,
     <JournalProvider initialState={state}>
       <SearchProvider store={store}>
         <NavigationProvider>
-          <Current>{node}</Current>
+          <MarkSheetProvider>
+            <Current>{node}</Current>
+          </MarkSheetProvider>
         </NavigationProvider>
       </SearchProvider>
     </JournalProvider>,
@@ -164,6 +183,39 @@ describe('Ara, yazmadan önce: “Bu ay”', () => {
     await browserBack(ARA);
     expect(names()).toEqual(REAL.july);
     expect(page.activeElement).toBe(page.body);
+  });
+});
+
+describe('işaret sayfasındaki “Kaydı aç”', () => {
+  // Satırın dairesinden kaydın sayfasına.
+  async function openFromSheet(label: string) {
+    await tap(all('button', rows(label)[0])[0]);
+    // Çift dokunuş korumasının süresi geçer.
+    vi.setSystemTime(Date.now() + 1000);
+    await tap(buttons(strings.mark.openRecord)[0]);
+    await settle();
+    expect(page.querySelector('dialog')).toBeNull();
+    expect(heading()).toBe(hashOf(JULY_FIRST));
+  }
+
+  it('Ara’dan kayda gidip dönünce arama kutusu kendiliğinden odaklanmaz; sonraki yeni girişte odaklanır', async () => {
+    open(JULY, visit(EMPTY_JOURNAL, JULY_FIRST));
+    expect(page.activeElement).toBe(input());
+    await openFromSheet('Bu ay');
+    await browserBack(ARA);
+    expect(names()).toEqual(REAL.july);
+    expect(page.activeElement).toBe(page.body);
+    await browserBack('#/harita');
+    await browserBack(ARA);
+    expect(page.activeElement).toBe(input());
+  });
+
+  it('başka bir ekrandan kayda gidilmişse Ara’ya girince kutu odaklanır', async () => {
+    open(JULY, visit(EMPTY_JOURNAL, JULY_FIRST));
+    await browserBack('#/defterim');
+    await openFromSheet('Defter');
+    await browserBack(ARA);
+    expect(page.activeElement).toBe(input());
   });
 });
 

@@ -3,7 +3,7 @@
 // ve denemeler gerçek veride içeriksiz il kalmasına bağlı değildir (81 il dolunca da çalışır).
 import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { atlasByPlate, atlasFilesByPath } from '../data/atlas/index';
 import { getAtlas } from '../data/atlas/lookup';
 import { provinces, type Province } from '../data/provinces';
@@ -73,6 +73,16 @@ function render(node: ReactNode, query = ''): string {
     </JournalProvider>,
   );
 }
+
+// Ara'nın "Bu ay" bölümü tarihe bağlıdır.
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date(2026, 11, 22, 12));
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 describe('taklit atlas', () => {
   it('yalnızca Elazığ içerir', () => {
