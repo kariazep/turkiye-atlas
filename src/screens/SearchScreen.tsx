@@ -1,5 +1,6 @@
 import { useId, useRef, type ReactNode } from 'react';
 import { Chip, ChipGroup } from '../components/Chip';
+import { RecordIcon } from '../components/RecordIcon';
 import { RecordRow } from '../components/RecordRow';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
 import { provinces, type Province } from '../data/provinces';
@@ -221,6 +222,7 @@ function RecordList({ items }: { items: RecordHit[] }) {
           key={`${hit.type}:${hit.record.id}`}
           to={recordRoute(hit)}
           name={hit.record.name}
+          icon={<RecordIcon found={hit} />}
           meta={withVisitsMeta(
             visitCount(journal, hit.type, hit.record.id),
             strings.search.rowMeta(strings.sections[sectionForType(hit.type)], provinceName(hit.plate)),

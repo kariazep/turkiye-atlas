@@ -1,4 +1,6 @@
+import { RecordIcon } from '../components/RecordIcon';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
+import { Tag } from '../components/Tag';
 import { findRecord, foodsForVenue, getAtlas } from '../data/atlas/lookup';
 import type { AtlasFile, AtlasFood, AtlasVenue } from '../data/atlas/types';
 import type { Province } from '../data/provinces';
@@ -20,7 +22,6 @@ import { MatchSection } from './record/MatchSection';
 import { PlaceFacts } from './record/PlaceFacts';
 import { RecordTags } from './record/RecordTags';
 import { SourceList } from './record/SourceList';
-import { Tag } from './record/Tag';
 import { foodDetailMeta, placeMeta, venueDetailMeta } from './recordText';
 
 interface RecordScreenProps {
@@ -64,7 +65,10 @@ export function RecordScreen({ province, type, id }: RecordScreenProps) {
         <LabelLine>{label}</LabelLine>
         <h1 className="font-serif text-heading font-semibold text-ink wrap-anywhere">{record.name}</h1>
         <div className="flex flex-wrap items-center gap-x-inline gap-y-1.5">
-          <p className="font-sans text-meta text-ink-muted">{meta}</p>
+          <div className="flex min-w-0 items-start gap-inline">
+            <RecordIcon found={found} kindInText />
+            <p className="min-w-0 font-sans text-meta text-ink-muted">{meta}</p>
+          </div>
           <RecordTags found={found} today={today} />
         </div>
         {record.status ? (

@@ -1,6 +1,8 @@
 // Kayıtların liste ve ayrıntı ekranındaki ek bilgi satırları (saf metin işleri).
-import { monthRanges } from '../data/atlas/derive';
-import type { AtlasFood, AtlasPlace, AtlasVenue, BuySource } from '../data/atlas/types';
+import type { RowTag } from '../components/RecordRow';
+import { isCentenarian, monthRanges } from '../data/atlas/derive';
+import { venuesForFood, type AtlasRecordRef } from '../data/atlas/lookup';
+import type { AtlasFile, AtlasFood, AtlasPlace, AtlasVenue, BuySource } from '../data/atlas/types';
 import { formatDistance } from '../lib/distance';
 import { sectionForType } from '../lib/route';
 import type { KindFilter } from '../lib/search';
@@ -13,13 +15,9 @@ export function placeMeta(place: AtlasPlace): string {
   return join([strings.placeKinds[place.kind], place.district]);
 }
 
-// Lezzet listesi: "Meyve · Coğrafi işaretli".
+// Lezzet listesi: yalnızca kategori ("Meyve"); tescil etikette yazar.
 export function foodListMeta(food: AtlasFood): string {
-  const parts = [strings.foodCategories[food.category]];
-  if (food.registered) {
-    parts.push(strings.record.registered);
-  }
-  return join(parts);
+  return strings.foodCategories[food.category];
 }
 
 // Lezzet ayrıntısı: tescil türüyle birlikte, "Meyve · Coğrafi işaretli (menşe adı)".
@@ -47,6 +45,38 @@ export function venueListMeta(venue: AtlasVenue, foods: readonly AtlasFood[]): s
 // Mekân ayrıntısı: "Merkez · 1926'dan beri"; kuruluş yılı bilinmiyorsa yalnızca ilçe.
 export function venueDetailMeta(venue: AtlasVenue): string {
   return venue.founded === undefined ? venue.district : join([venue.district, strings.record.since(venue.founded)]);
+}
+
+// Liste satırının etiketleri; sırası öncelik, tescil ya da "Asırlık", durum. "Vakit varsa" ve "Meraklısına" yalnızca
+// kayıt sayfasında yazar. today: YYYY-AA-GG.
+export function listTags({ type, record }: AtlasRecordRef, today: string): RowTag[] {
+  const tags: RowTag[] = [];
+  if (type !== 'mekan' && record.priority === 'mutlaka') {
+    tags.push({ text: strings.record.priorities.mutlaka });
+  }
+  if (type === 'lezzet' && record.registered) {
+    tags.push({ text: strings.record.registered });
+  }
+  if (type === 'mekan' && record.founded !== undefined && isCentenarian(record.founded, today)) {
+    tags.push({ text: strings.record.centenarian });
+  }
+  if (type !== 'lezzet' && record.status) {
+    tags.push({ text: strings.record.statuses[record.status], tone: 'accent' });
+  }
+  return tags;
+}
+
+// Lezzet satırının altı: "Nerede yenir: A, B"; yeme içme yeri yoksa "Nereden alınır: A"; ikisi de yoksa undefined.
+// Kapanan mekân hiç sayılmaz, geçici kapalı olan yazılır.
+export function foodVenuesLine(atlas: AtlasFile, foodId: string): string | undefined {
+  const open = venuesForFood(atlas, foodId).filter((venue) => venue.status !== 'kapandi');
+  const eat = open.filter((venue) => venue.role !== 'satis');
+  const shown = eat.length > 0 ? eat : open;
+  if (shown.length === 0) {
+    return undefined;
+  }
+  const names = shown.map((venue) => venue.name).join(strings.listSeparator);
+  return eat.length > 0 ? strings.record.whereToEatLine(names) : strings.record.whereToBuyLine(names);
 }
 
 // Satış kaynağı: "Tescil ettiren · Sivrice".

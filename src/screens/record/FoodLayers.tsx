@@ -1,6 +1,7 @@
 import { foodLayer } from '../../data/atlas/derive';
 import { venuesForFood } from '../../data/atlas/lookup';
 import type { AtlasFile, AtlasFood, AtlasVenue } from '../../data/atlas/types';
+import { RecordIcon } from '../../components/RecordIcon';
 import { RecordRow } from '../../components/RecordRow';
 import { sortByDistance, type Coordinates } from '../../lib/distance';
 import { strings } from '../../strings';
@@ -66,6 +67,7 @@ function VenueRows({ plate, venues, position }: { plate: number; venues: AtlasVe
       to={{ name: 'record', plate, type: 'mekan', id: venue.id }}
       name={venue.name}
       meta={withDistanceMeta(distanceKm, venue.district)}
+      icon={<RecordIcon found={{ type: 'mekan', record: venue }} />}
       text={venue.why}
       markable
     />

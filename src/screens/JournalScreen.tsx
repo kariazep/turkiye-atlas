@@ -1,6 +1,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { BackupStatusLine } from '../components/BackupStatusLine';
 import { Chip, ChipGroup } from '../components/Chip';
+import { RecordIcon } from '../components/RecordIcon';
 import { RecordRow } from '../components/RecordRow';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
 import { provinces } from '../data/provinces';
@@ -138,6 +139,7 @@ function VisitedRow({ entry }: { entry: JournalEntry }) {
     <RecordRow
       to={{ name: 'record', plate: entry.plate, type: entry.type, id: entry.record.id }}
       name={entry.record.name}
+      icon={<RecordIcon found={entry} />}
       meta={strings.journal.entryMeta(
         provinceName(entry.plate),
         strings.sections[sectionForType(entry.type)],
@@ -156,6 +158,7 @@ function WishedRow({ entry }: { entry: WishEntry }) {
     <RecordRow
       to={{ name: 'record', plate: entry.plate, type: entry.type, id: entry.record.id }}
       name={entry.record.name}
+      icon={<RecordIcon found={entry} />}
       meta={strings.journal.wishMeta(
         provinceName(entry.plate),
         strings.sections[sectionForType(entry.type)],

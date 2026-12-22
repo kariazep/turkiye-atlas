@@ -1,4 +1,5 @@
 import { Chip, ChipGroup } from '../components/Chip';
+import { RecordIcon } from '../components/RecordIcon';
 import { RecordRow } from '../components/RecordRow';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
 import {
@@ -11,7 +12,7 @@ import {
 } from '../data/atlas/nearby';
 import { provinces } from '../data/provinces';
 import { formatDistance } from '../lib/distance';
-import { visitCount } from '../lib/journal/model';
+import { todayIso, visitCount } from '../lib/journal/model';
 import { useJournal } from '../lib/journal/react';
 import {
   COARSE_ACCURACY_M,
@@ -26,7 +27,7 @@ import { Link } from '../lib/navigation';
 import { PROVINCES_ROUTE, sectionForType, type Route } from '../lib/route';
 import { formatClockTr } from '../lib/turkish';
 import { strings } from '../strings';
-import { withVisitsMeta } from './recordText';
+import { listTags, withVisitsMeta } from './recordText';
 
 const BODY_MUTED = 'font-sans text-body text-ink-muted';
 const PRIMARY_BUTTON =
@@ -61,6 +62,7 @@ export function NearbyScreen() {
 
 function NearbyList({ location, position, items }: { location: LocationApi; position: LocationPosition; items: NearbyItem[] }) {
   const { journal } = useJournal();
+  const today = todayIso(new Date());
   return (
     <>
       <RadiusPicker location={location} />
@@ -79,6 +81,8 @@ function NearbyList({ location, position, items }: { location: LocationApi; posi
               key={`${entry.type}:${entry.record.id}`}
               to={recordRoute(entry)}
               name={entry.record.name}
+              icon={<RecordIcon found={entry} />}
+              tags={listTags(entry, today)}
               meta={withVisitsMeta(
                 visitCount(journal, entry.type, entry.record.id),
                 strings.nearby.rowMeta(

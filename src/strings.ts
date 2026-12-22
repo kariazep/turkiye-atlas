@@ -174,6 +174,9 @@ export const strings = {
     whereToEat: 'Nerede yenir',
     noVenues: 'Bu lezzet için henüz mekân eklenmedi.',
     whereToBuy: 'Nereden alınır',
+    // Lezzetin liste satırındaki ek satır; mekân adları virgülle birleşik gelir.
+    whereToEatLine: (venues: string) => `Nerede yenir: ${venues}`,
+    whereToBuyLine: (venues: string) => `Nereden alınır: ${venues}`,
     howToFind: 'Nasıl bulunur',
     whatToEat: 'Ne yenir',
     // Satış yerinde bağlı lezzetlerin başlığı.
