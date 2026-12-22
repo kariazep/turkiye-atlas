@@ -10,30 +10,15 @@ Türkiye Atlası'na katkı vermek istediğin için teşekkürler. Bu belge neyin
 İçerik değişikliklerinde pull request'ten önce issue açman önerilir; böylece kaydın uygunluğu baştan konuşulur.
 
 ## İçerik kuralları
-### Dosya ve şema
-- Her ilin dosyası `src/data/atlas/<plaka>-<ad>.json` yolundadır (ör. `23-elazig.json`). Şema `src/data/atlas/types.ts`, denetim kuralları `src/data/atlas/validate.ts` dosyasındadır.
-- Bir dosyada üç bölüm vardır: `places` (gezilecek yer), `foods` (lezzet), `venues` (mekân).
-- `id` plakayla başlar, yalnızca küçük ASCII harf, rakam ve tire içerir; dosyada bir kez geçer.
-- Yerlerde koordinat zorunludur. Mekânda koordinat bilinmiyorsa `lat` ve `lon` birlikte `null` yazılır; doğrulayıcı bunun için uyarı verir.
-- Mekânın `foods` alanı, aynı dosyadaki en az bir lezzetin kimliğini içerir.
-- `verifiedOn` bilgiyi son doğruladığın gündür (YYYY-AA-GG).
+Bütün içerik kuralları tek belgededir: `docs/ICERIK.md`. Kayıt yazmadan ya da düzeltmeden önce oku. Alanların anlamı ve sınırları, kaynak ve koordinat kuralları, metin üslubu, atlasa girmeyenler ve doğrulayıcının baktıkları orada yazar.
 
-### Kaynak
-- Her kayıt birbirinden bağımsız en az iki kaynağa dayanır. Kaynaklar `sources` alanına ad olarak yazılır.
-- Mekân kayıtları için son iki yıl içinde yayımlanmış en az iki yazılı kaynak gerekir.
-- Koordinat yalnızca OpenStreetMap, Wikidata ya da Vikipedi'den alınır. Google Haritalar'dan koordinat alınmaz.
+Yeni kayıt eklerken:
+1. İlin dosyasını `src/data/atlas/` klasöründe bul (ör. `23-elazig.json`).
+2. Kaydı doğru bölüme ekle: `places` (gezilecek yer), `foods` (lezzet), `venues` (mekân) ya da `buys` (ne alınır). İlk üç bölüm her dosyada vardır; `buys` isteğe bağlıdır, yoksa sen açarsın.
+3. Kullandığın kaynak `src/data/sources.json` dosyasında yoksa onu da ekle.
+4. `npm run validate:atlas` ile denetle.
 
-### Metin
-- Metinler kendi cümlelerimizle yazılır; başka kaynaktan kopyalanmaz.
-- Kayıt metni (`why` ya da `description`) en çok 280 karakterdir.
-- Emin olunamayan kaydın metni “Gitmeden bakılmalı.” cümlesiyle biter.
-
-### Girmeyenler
-- Puan ve yorum saklanmaz.
-- Lezzet adı olarak marka adı yazılmaz.
-- Askerî alanlar atlasa girmez.
-
-Doğrulayıcı biçimi denetler; kaynakların bağımsızlığı ve güncelliği ile metnin özgünlüğü gibi kurallara incelemede bakılır.
+Şema `src/data/atlas/types.ts`, denetim kuralları `src/data/atlas/validate.ts` dosyasındadır.
 
 ## Kod kuralları
 - Uygulama ağ çağrısı yapmaz ve İnternet izni istemez.

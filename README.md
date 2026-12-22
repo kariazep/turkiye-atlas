@@ -48,6 +48,8 @@ APK'yı GitHub Actions derler (`.github/workflows/apk.yml`, “APK derle”). `m
 ## Katkı
 Yanlış ya da eskimiş kayıt bildirimi, yeni kayıt önerisi ve kod düzeltmesi gönderebilirsin. Kurallar ve adımlar `CONTRIBUTING.md` dosyasındadır.
 
+Kayıtların alanları, kaynak kuralları ve yazım üslubu `docs/ICERIK.md` dosyasında anlatılır.
+
 ## Lisans
 - Kod: PolyForm Noncommercial 1.0.0 (`LICENSE.md`).
 - Atlas kayıt metinleri ve belgeler: Creative Commons BY-NC-SA 4.0 (`LICENSE-CONTENT.txt`).
