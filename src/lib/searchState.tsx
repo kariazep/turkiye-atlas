@@ -1,6 +1,6 @@
 // Arama ekranının durumu (arama metni, süzgeçler, sıralama seçimi, açılmış satır sınırı): yalnızca bellekte, uygulama
-// açıkken. Bir sonuca gidip geri dönünce kaybolmasın diye ekranın dışında tutulur; diske ya da tarayıcı deposuna
-// yazılmaz.
+// açıkken. Bir sonuca gidip geri dönünce kaybolmasın diye ekranın dışında tutulur; tarayıcı deposuna yazılmaz.
+// Diske yalnızca sonuç açılan ya da arama tuşuna basılan sorgu yazılır, onu da ekran ister (son aramalar, prefs/).
 import { createContext, useContext, useState, useSyncExternalStore, type ReactNode } from 'react';
 import type { FoodCategory, PlaceKind } from '../data/atlas/types';
 import { todayIso } from './journal/model';

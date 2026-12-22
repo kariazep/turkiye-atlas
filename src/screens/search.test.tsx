@@ -1,9 +1,10 @@
 // Arama ekranı: gerçek atlas verisiyle (Elazığ) arama, i/İ/ı farkı, süzgeçler, sonuç bağlantıları, bellekte korunan
 // arama durumu ve her ekrandaki arama düğmesi (02-urun.md, ölçüt 11). Süzgeçler sayfası, dokunuşlar ve odak:
 // searchTools.test.tsx.
-import type { ReactNode } from 'react';
+import { act, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { FakeNode, mount, page } from './dom.testHelper';
 import { atlasByPlate } from '../data/atlas/index';
 import { getAtlas } from '../data/atlas/lookup';
 import type { AtlasFile } from '../data/atlas/types';
@@ -11,6 +12,10 @@ import { provinces, type Province } from '../data/provinces';
 import { readyState } from '../lib/journal/controller';
 import { EMPTY_JOURNAL, addVisit, type Journal } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
+import { createMemoryAdapter } from '../lib/journal/storage';
+import { NavigationProvider } from '../lib/navigation';
+import { PREFS_FILE, createPrefsController } from '../lib/prefs/controller';
+import { PrefsProvider } from '../lib/prefs/react';
 import type { SearchSort } from '../lib/searchCore';
 import { formatRoute, SEARCH_ROUTE, type RecordType } from '../lib/route';
 import { DEFAULT_ATLAS_FILTERS, type AtlasFilters } from '../lib/searchFilters';
@@ -327,7 +332,6 @@ describe('Arama ekranı: süzgeçler', () => {
 describe('arama durumu bellekte korunur', () => {
   afterEach(() => {
     vi.useRealTimers();
-    vi.unstubAllGlobals();
   });
 
   it('bir sonuca gidip dönünce arama metni, süzgeçler, sıralama ve açılmış satırlar aynı kalır', () => {
@@ -432,17 +436,58 @@ describe('arama durumu bellekte korunur', () => {
     expect(listener).toHaveBeenCalledTimes(1);
   });
 
-  it('arama metni, süzgeçler ve sıralama diske, tarayıcı deposuna ya da adrese yazılmaz', () => {
+  it('yazarken hiçbir şey yazılmaz; arama tuşu ve sonuç açmak aramayı yalnızca ayar dosyasına yazar, tarayıcı deposuna ve adrese hiç', async () => {
     const storage = () => ({ setItem: vi.fn(), getItem: vi.fn(), removeItem: vi.fn(), clear: vi.fn() });
     const local = storage();
     const session = storage();
     vi.stubGlobal('localStorage', local);
     vi.stubGlobal('sessionStorage', session);
+    const pushState = vi.spyOn(window.history, 'pushState');
+    const memory = createMemoryAdapter();
+    const writeText = vi.fn(memory.writeText);
+    const prefs = createPrefsController({ ...memory, writeText });
+    await prefs.load();
     const store = createSearchStore();
-    store.setQuery('kofte');
-    store.setStatus('marked');
-    store.setSort('name');
-    render(<SearchScreen />, store);
+    const unmount = mount(
+      <JournalProvider initialState={readyState(journal)}>
+        <PrefsProvider controller={prefs}>
+          <SearchProvider store={store}>
+            <NavigationProvider>
+              <SearchScreen />
+            </NavigationProvider>
+          </SearchProvider>
+        </PrefsProvider>
+      </JournalProvider>,
+      formatRoute(SEARCH_ROUTE),
+    );
+    const input = page.querySelector('input') as FakeNode;
+    const type = (value: string) => act(async () => void Object.assign(input, { value }).dispatch('input'));
+    for (const text of ['ko', 'kof', 'kofte']) {
+      await type(text);
+    }
+    await act(async () => {
+      store.setStatus('marked');
+      store.setSort('name');
+    });
+    expect(store.getState().query).toBe('kofte');
+    expect(writeText).not.toHaveBeenCalled();
+
+    await act(async () => void input.dispatch('keydown', true, 0, { key: 'Enter' }));
+    await type('harput');
+    expect(writeText).toHaveBeenCalledTimes(1);
+    expect(pushState).not.toHaveBeenCalled();
+    const link = page.descendants().find((node) => node.attributes.get('href') === recordHref('yer', KALE)) as FakeNode;
+    await act(async () => void link.dispatch('click'));
+    expect(writeText).toHaveBeenCalledTimes(2);
+    expect(new Set(writeText.mock.calls.map(([name]) => name))).toEqual(new Set([PREFS_FILE]));
+    // Yalnızca sorgular: süzgeç ve sıralama yazılmaz.
+    expect(JSON.parse(memory.files.get(PREFS_FILE) ?? '')).toStrictEqual({
+      schemaVersion: 1,
+      recentSearches: ['harput', 'kofte'],
+    });
+    expect(pushState.mock.calls.map(([, , url]) => url)).toEqual([recordHref('yer', KALE)]);
+    unmount();
+    pushState.mockRestore();
     for (const fn of [local.setItem, local.getItem, session.setItem, session.getItem]) {
       expect(fn).not.toHaveBeenCalled();
     }

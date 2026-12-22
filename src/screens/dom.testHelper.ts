@@ -69,7 +69,8 @@ export class FakeNode {
   }
   path(): FakeNode[] { return [this, ...(this.parentNode?.path() ?? [])]; }
   // detail: dokunuşla gelen tıklamada 1, klavyeyle üretilende 0 (tarayıcıdaki gibi).
-  dispatch(type: string, bubbles = true, detail = type === 'click' ? 1 : 0) {
+  // fields: olaya özgü ek alanlar (ör. basılan tuş).
+  dispatch(type: string, bubbles = true, detail = type === 'click' ? 1 : 0, fields: object = {}) {
     const path = this.path();
     let stopped = false;
     const event = {
@@ -82,6 +83,7 @@ export class FakeNode {
       defaultPrevented: false,
       preventDefault() { event.defaultPrevented = true; },
       stopPropagation() { stopped = true; },
+      ...fields,
     };
     const run = (node: FakeNode, capture: boolean) => {
       if (!stopped) {

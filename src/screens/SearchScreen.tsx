@@ -6,6 +6,7 @@ import { useCloseGuard } from '../components/useCloseGuard';
 import { todayIso } from '../lib/journal/model';
 import { useJournal } from '../lib/journal/react';
 import { useLocation } from '../lib/location/react';
+import { usePrefs } from '../lib/prefs/react';
 import { queryWords } from '../lib/search';
 import { availableSorts, effectiveSort, searchAtlas, searchProvinceNames, sortResults } from '../lib/searchCore';
 import {
@@ -29,13 +30,15 @@ const isIdle = (query: string, filters: AtlasFilters) =>
 
 // "Ara": kayıtları adında, ilçesinde, metninde ve kaynak adında, illeri adında arar; Süzgeçler sayfasındaki
 // seçimlerle daraltır. Yalnızca telefondaki veride çalışır ve konum istemez, bellekteki konumu okur. Durumu uygulama
-// açıkken bellektedir (searchState.tsx); diske, tarayıcı deposuna ya da adrese yazılmaz. Arama bir sekme değildir;
-// alt gezinmede hiçbir öğe etkin değil.
+// açıkken bellektedir (searchState.tsx); tarayıcı deposuna ya da adrese yazılmaz. Diske yalnızca bir sonuç açılınca ya
+// da klavyenin arama tuşuna basılınca o anki sorgu yazılır (son aramalar, ayarlar.json); yazarken hiçbir şey yazılmaz.
+// Arama bir sekme değildir; alt gezinmede hiçbir öğe etkin değil.
 export function SearchScreen() {
   const search = useSearch();
   const { clearFilter, resetFilters, setLeftToResult } = search;
   const { journal } = useJournal();
   const { position } = useLocation();
+  const { addRecentSearch } = usePrefs();
   const inputRef = useRef<HTMLInputElement>(null);
   const filtersButtonRef = useRef<HTMLButtonElement>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
@@ -57,13 +60,17 @@ export function SearchScreen() {
   // Kutu yalnızca boş Ara'ya yeni girilince odaklanır; öteki açılışlarda klavye içeriğin üstüne açılmasın.
   const [autoFocus] = useState(() => !search.leftToResult && isIdle(search.query, filters));
   useEffect(() => setLeftToResult(false), [setLeftToResult]);
-  const onOpenResult = useCallback(() => setLeftToResult(true), [setLeftToResult]);
 
   // Sonuçlar ertelenir: yazarken kutu takılmaz.
   const shownQuery = useDeferredValue(search.query);
   const shownFilters = useDeferredValue(filters);
   const shownSort = useDeferredValue(sort);
   const shownLimit = useDeferredValue(search.rowLimit);
+  // Kaydedilen, dokunulan sonucu getiren sorgudur. Yazarken değişen sorguya bağlansaydı eski liste yeniden çizilirdi.
+  const onOpenResult = useCallback(() => {
+    setLeftToResult(true);
+    void addRecentSearch(shownQuery);
+  }, [setLeftToResult, addRecentSearch, shownQuery]);
   const idle = isIdle(shownQuery, shownFilters);
   const needed = !idle || sheetOpen;
   const provinceHits = useMemo(
@@ -90,7 +97,7 @@ export function SearchScreen() {
         <ScreenHeader search={false}>
           <h1 className="font-serif text-title font-semibold text-ink">{strings.search.title}</h1>
         </ScreenHeader>
-        <SearchBox search={search} inputRef={inputRef} autoFocus={autoFocus} />
+        <SearchBox search={search} inputRef={inputRef} autoFocus={autoFocus} onSearchKey={addRecentSearch} />
         <SearchTools
           selected={selectedFilters(filters)}
           sort={sort}
@@ -109,7 +116,7 @@ export function SearchScreen() {
           )}
         </div>
         {idle ? (
-          <SearchIdle />
+          <SearchIdle inputRef={inputRef} filtersButtonRef={filtersButtonRef} />
         ) : (
           <SearchResults
             provinces={provinceHits}
@@ -142,9 +149,11 @@ interface SearchBoxProps {
   search: SearchApi;
   inputRef: RefObject<HTMLInputElement | null>;
   autoFocus: boolean;
+  // Klavyenin arama tuşuna basılınca, kutudaki sorguyla.
+  onSearchKey: (query: string) => void;
 }
 
-function SearchBox({ search, inputRef, autoFocus }: SearchBoxProps) {
+function SearchBox({ search, inputRef, autoFocus, onSearchKey }: SearchBoxProps) {
   const inputId = useId();
   const clear = () => {
     search.setQuery('');
@@ -170,6 +179,12 @@ function SearchBox({ search, inputRef, autoFocus }: SearchBoxProps) {
           autoFocus={autoFocus}
           value={search.query}
           onChange={(event) => search.setQuery(event.target.value)}
+          // Telefon klavyesinin arama tuşu Enter olarak gelir; kutu bir formda olmadığı için sayfa yenilenmez.
+          onKeyDown={(event) => {
+            if (event.key === 'Enter') {
+              onSearchKey(search.query);
+            }
+          }}
           placeholder={strings.search.placeholder}
           className="min-h-touch w-full rounded-full border border-ink bg-transparent pr-touch pl-4 font-sans text-body text-ink placeholder:text-ink-muted [&::-webkit-search-cancel-button]:appearance-none"
         />

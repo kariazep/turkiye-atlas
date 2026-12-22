@@ -1,7 +1,9 @@
-// Cihaz ayarları (ayarlar.json): saf işlevler. Dosya kişisel içerik taşımaz ve yedeğe girmez; son yedeğin gününü ve
-// o anki defterin özetini, görünüm seçimlerini ve tanıtımın görüldüğünü tutar. Okunamayan içerik hata değildir:
-// geçersiz alan tek başına atılır, bozuk dosya boş ayar sayılır, sonraki yazmada dosya baştan yazılır.
+// Cihaz ayarları (ayarlar.json): saf işlevler. Dosya son yedeğin gününü ve o anki defterin özetini, görünüm
+// seçimlerini, tanıtımın görüldüğünü ve son aramaları tutar. Son aramalar kişisel içeriktir: yalnızca telefonda
+// durur; dosya yedeğe girmez. Anlaşılmayan içerik hata değildir: geçersiz alan tek başına atılır, bozuk dosya boş ayar
+// sayılır, sonraki yazmada dosya baştan yazılır.
 import { isCalendarDate, serializeJournal, type Journal } from '../journal/model';
+import { foldTr } from '../search';
 
 export interface BackupRecord {
   // Yedeğin alındığı (ya da geri yüklendiği) yerel gün (YYYY-AA-GG).
@@ -32,6 +34,11 @@ export const DEFAULT_APPEARANCE: Appearance = Object.freeze({
   contrast: CONTRASTS[0],
 });
 
+// Son aramalar: en çok bu kadar metin, her biri kırpılmış ve bu uzunluklar arasında (karakter).
+export const MAX_RECENT_SEARCHES = 8;
+export const MIN_RECENT_LENGTH = 2;
+export const MAX_RECENT_LENGTH = 60;
+
 export interface Prefs {
   readonly schemaVersion: 1;
   readonly backup?: BackupRecord;
@@ -39,6 +46,8 @@ export interface Prefs {
   readonly appearance?: Appearance;
   // İlk açılış tanıtımı görüldü.
   readonly introSeen?: true;
+  // En yenisi başta; boşsa yoktur, okurken recentSearchesOf kullanılır.
+  readonly recentSearches?: readonly string[];
 }
 
 export const EMPTY_PREFS: Prefs = Object.freeze({ schemaVersion: 1 });
@@ -63,6 +72,60 @@ export function withAppearance(prefs: Prefs, appearance: Appearance): Prefs {
     delete next.appearance;
   }
   return next;
+}
+
+const NO_SEARCHES: readonly string[] = Object.freeze([]);
+
+// Son aramalar, en yenisi başta; ayarlar okunmamışken (null) ve kayıt yokken boş.
+export function recentSearchesOf(prefs: Prefs | null): readonly string[] {
+  return prefs?.recentSearches ?? NO_SEARCHES;
+}
+
+// Emoji gibi iki birimli karakter ortasından bölünmesin diye uzunluk karakterle ölçülür.
+function hasRecentLength(text: string): boolean {
+  const { length } = [...text];
+  return length >= MIN_RECENT_LENGTH && length <= MAX_RECENT_LENGTH;
+}
+
+// Sorgunun saklanacak hâli: kırpılır, uzunsa kesilir; saklanmayacak kadar kısaysa null.
+export function recentSearchText(query: string): string | null {
+  const text = [...query.trim()].slice(0, MAX_RECENT_LENGTH).join('').trim();
+  return hasRecentLength(text) ? text : null;
+}
+
+// Katlanmış hâli aynı olanlardan ilki kalır, fazlası kesilir; boş liste alanı kaldırır.
+function withRecentSearches(prefs: Prefs, texts: readonly string[]): Prefs {
+  const next: Omit<Prefs, 'recentSearches'> & { recentSearches?: readonly string[] } = { ...prefs };
+  delete next.recentSearches;
+  const byFolded = new Map<string, string>();
+  for (const text of texts) {
+    const folded = foldTr(text);
+    if (!byFolded.has(folded)) {
+      byFolded.set(folded, text);
+    }
+  }
+  const kept = [...byFolded.values()].slice(0, MAX_RECENT_SEARCHES);
+  return kept.length > 0 ? { ...next, recentSearches: kept } : next;
+}
+
+// Sorguyu başa ekler; aynısı varsa başa taşınmış olur. Çok kısa sorgu ayarları değiştirmez.
+export function addRecentSearch(prefs: Prefs, query: string): Prefs {
+  const text = recentSearchText(query);
+  return text === null ? prefs : withRecentSearches(prefs, [text, ...recentSearchesOf(prefs)]);
+}
+
+export function clearRecentSearches(prefs: Prefs): Prefs {
+  return withRecentSearches(prefs, []);
+}
+
+// Dizi olmayan değer boş listedir; geçersiz öğe tek başına atılır.
+function parseRecentSearches(value: unknown): string[] {
+  return Array.isArray(value)
+    ? value
+        .filter((item): item is string => typeof item === 'string')
+        .map((item) => item.trim())
+        .filter(hasRecentLength)
+    : [];
 }
 
 function parseBackupRecord(value: unknown): BackupRecord | null {
@@ -110,10 +173,10 @@ export function parsePrefs(text: string): Prefs {
     ...(backup ? { backup } : {}),
     ...(value.introSeen === true ? { introSeen: true } : {}),
   };
-  return withAppearance(prefs, parseAppearance(value.appearance));
+  return withRecentSearches(withAppearance(prefs, parseAppearance(value.appearance)), parseRecentSearches(value.recentSearches));
 }
 
-// Varsayılan görünüm değerleri yazılmaz (JSON.stringify undefined alanı atlar).
+// Varsayılan görünüm değerleri ve boş arama listesi yazılmaz (JSON.stringify undefined alanı atlar).
 export function serializePrefs(prefs: Prefs): string {
   const chosen = Object.entries(appearanceOf(prefs)).filter(
     ([key, value]) => value !== DEFAULT_APPEARANCE[key as keyof Appearance],
@@ -123,6 +186,7 @@ export function serializePrefs(prefs: Prefs): string {
     backup: prefs.backup,
     appearance: chosen.length > 0 ? Object.fromEntries(chosen) : undefined,
     introSeen: prefs.introSeen,
+    recentSearches: recentSearchesOf(prefs).length > 0 ? prefs.recentSearches : undefined,
   };
   return `${JSON.stringify(file, null, 2)}\n`;
 }

@@ -679,6 +679,9 @@ export const strings = {
     // "Gezilecek · Elazığ".
     rowMeta: (sectionName: string, provinceName: string) => `${sectionName}${SEPARATOR}${provinceName}`,
     hint: 'Ad, ilçe, kayıt metni ya da kaynak adı yaz. Türkçe harfleri yazmasan da bulunur.',
+    // Bölümün ve düğme grubunun adı; başlığı büyük harfle yazılır: "SON ARAMALAR".
+    recentLabel: 'Son aramalar',
+    clearRecent: 'Temizle',
     emptyTitle: 'Sonuç yok',
     emptyBody: 'Başka bir yazımla dene.',
     emptyBodyWithFilters: 'Başka bir yazımla dene ya da süzgeçleri sıfırla.',
