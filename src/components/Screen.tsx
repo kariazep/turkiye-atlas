@@ -6,9 +6,10 @@ import { BottomNav, type NavItem } from './BottomNav';
 import { ContourLines } from './ContourLines';
 import { SearchButton } from './SearchButton';
 import { SettingsButton } from './SettingsButton';
+import { UndoBar } from './UndoBar';
 
-// Ekran gövdesi: kâğıt zemin, güvenli alan boşlukları (uygulama kenardan kenara çalışır), alt gezinme ve
-// kaydetme hatası çubuğu. Alttaki boşluk, içeriğin alt gezinmenin arkasında kalmamasını sağlar.
+// Ekran gövdesi: kâğıt zemin, güvenli alan boşlukları (uygulama kenardan kenara çalışır), alt gezinme,
+// geri al ve kaydetme hatası çubukları. Alttaki boşluk, içeriğin alt gezinmenin arkasında kalmamasını sağlar.
 // nav null ise alt gezinmede hiçbir sekme etkin görünmez (ör. arama ekranı; arama bir sekme değildir).
 // wrap-break-word: satıra sığmayan tek bir uzun kelime (ad, adres, not) ekranı yana taşırmaz, bölünür (F1-09).
 export function Screen({ children, nav = 'provinces' }: { children: ReactNode; nav?: NavItem | null }) {
@@ -17,13 +18,16 @@ export function Screen({ children, nav = 'provinces' }: { children: ReactNode; n
       <main className="min-h-dvh bg-paper text-ink wrap-break-word pt-[env(safe-area-inset-top)] pb-[calc(var(--spacing-bottom-nav)+env(safe-area-inset-bottom))] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">
         {children}
       </main>
-      <SaveErrorBanner />
+      <div data-bottom-bars="" className="fixed inset-x-0 z-30 flex flex-col">
+        <UndoBar />
+        <SaveErrorBanner />
+      </div>
       <BottomNav active={nav} />
     </>
   );
 }
 
-// Kaydetme başarısızsa alt gezinmenin hemen üstünde ince çubuk.
+// Kaydetme başarısızsa alt gezinmenin hemen üstünde ince çubuk (yeri: theme.css, data-bottom-bars).
 function SaveErrorBanner() {
   const { saveState, retrySave } = useJournal();
   if (saveState !== 'error') {
@@ -32,7 +36,7 @@ function SaveErrorBanner() {
   return (
     <div
       role="alert"
-      className="fixed inset-x-0 bottom-[calc(var(--spacing-bottom-nav)+env(safe-area-inset-bottom))] z-30 flex items-center justify-between gap-inline bg-ink py-2 pr-[calc(var(--spacing-margin)+env(safe-area-inset-right))] pl-[calc(var(--spacing-margin)+env(safe-area-inset-left))] font-sans text-body text-paper"
+      className="flex items-center justify-between gap-inline bg-ink py-2 pr-[calc(var(--spacing-margin)+env(safe-area-inset-right))] pl-[calc(var(--spacing-margin)+env(safe-area-inset-left))] font-sans text-body text-paper"
     >
       <span>{strings.journal.saveFailed}</span>
       <button type="button" onClick={retrySave} className="min-h-touch-min font-semibold underline">

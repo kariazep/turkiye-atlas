@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { MarkSheetProvider } from './components/MarkSheet';
 import { provinces } from './data/provinces';
 import { registerBackButton } from './lib/backButton';
 import { JournalProvider } from './lib/journal/react';
@@ -16,7 +17,7 @@ import { SettingsScreen } from './screens/SettingsScreen';
 import { SourcesScreen } from './screens/SourcesScreen';
 import { WhatsNewScreen } from './screens/WhatsNewScreen';
 
-// Uygulama kabuğu: defter, konum, arama durumu ve gezinme sağlayıcıları, durum çubuğu örtüsü ve geçerli ekran.
+// Uygulama kabuğu: defter, konum, arama durumu, gezinme ve işaret sayfası sağlayıcıları, durum çubuğu örtüsü ve geçerli ekran.
 export function App() {
   // Android geri tuşu; etkiler sunucu tarafı çizimde çalışmaz, StrictMode'un çift çağrısını temizlik karşılar.
   useEffect(() => registerBackButton(), []);
@@ -25,8 +26,10 @@ export function App() {
       <LocationProvider>
         <SearchProvider>
           <NavigationProvider>
-            <StatusBarScrim />
-            <CurrentScreen />
+            <MarkSheetProvider>
+              <StatusBarScrim />
+              <CurrentScreen />
+            </MarkSheetProvider>
           </NavigationProvider>
         </SearchProvider>
       </LocationProvider>

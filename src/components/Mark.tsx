@@ -1,17 +1,29 @@
 import { useJournal } from '../lib/journal/react';
-import { isVisited } from '../lib/journal/model';
-import { useNavigation } from '../lib/navigation';
-import type { RecordType, Route } from '../lib/route';
+import { isVisited, isWished, type Journal } from '../lib/journal/model';
+import type { RecordType } from '../lib/route';
 import { strings } from '../strings';
+import { useMarkSheet } from './markSheetContext';
 
-// İşaret dairesinin görünümü: 44×44, tam yuvarlak, 1,5 piksel kenar.
-// İşaretsiz: mürekkep kenar, boş. İşaretli: vurgu zemin ve kenar, beyaz onay simgesi.
-export function markCircleClass(marked: boolean): string {
-  const base = 'flex size-touch-min shrink-0 items-center justify-center rounded-full border-[1.5px]';
-  return marked ? `${base} border-accent bg-accent text-on-accent` : `${base} border-ink bg-transparent text-ink`;
+// Kaydın defterdeki durumu: işaretsiz, istek listesinde ya da gidilmiş (yenmiş).
+export type MarkState = 'none' | 'wished' | 'visited';
+
+export function markState(journal: Journal, type: RecordType, id: string): MarkState {
+  if (isVisited(journal, type, id)) {
+    return 'visited';
+  }
+  return isWished(journal, type, id) ? 'wished' : 'none';
 }
 
-export function CheckIcon() {
+// Durum dairesinin görünümü: 44×44, tam yuvarlak, 1,5 piksel kenar.
+// Boş: mürekkep kenar. İstek: vurgu kenar, ortada 7 piksel nokta. Gidilmiş: vurgu zemin, beyaz onay simgesi.
+const CIRCLE_BASE = 'flex size-touch-min shrink-0 items-center justify-center rounded-full border-[1.5px]';
+const CIRCLE_CLASS: Readonly<Record<MarkState, string>> = {
+  none: `${CIRCLE_BASE} border-ink bg-transparent text-ink`,
+  wished: `${CIRCLE_BASE} border-accent bg-transparent text-accent`,
+  visited: `${CIRCLE_BASE} border-accent bg-accent text-on-accent`,
+};
+
+function CheckIcon() {
   return (
     <svg
       aria-hidden="true"
@@ -29,46 +41,49 @@ export function CheckIcon() {
   );
 }
 
+function CircleContent({ state }: { state: MarkState }) {
+  if (state === 'visited') {
+    return <CheckIcon />;
+  }
+  return state === 'wished' ? <span aria-hidden="true" className="size-[7px] rounded-full bg-accent" /> : null;
+}
+
 // Düğme olmayan daire (ayrıntı ekranındaki işaretli satır).
 export function MarkCircle({ marked }: { marked: boolean }) {
+  const state = marked ? 'visited' : 'none';
   return (
-    <span aria-hidden="true" className={markCircleClass(marked)}>
-      {marked ? <CheckIcon /> : null}
+    <span aria-hidden="true" className={CIRCLE_CLASS[state]}>
+      <CircleContent state={state} />
     </span>
   );
 }
 
-interface MarkButtonProps {
-  type: RecordType;
-  id: string;
-  name: string;
-  // İşaretli kayıtta dokununca açılacak ayrıntı.
-  to: Route;
+function circleLabel(state: MarkState, name: string, type: RecordType): string {
+  switch (state) {
+    case 'none':
+      return strings.mark.markLabel(name);
+    case 'wished':
+      return strings.mark.wishedLabel(name);
+    case 'visited':
+      return strings.mark.markedLabel(name, type);
+  }
 }
 
-// Liste satırının sağındaki işaret düğmesi. İşaretsizken dokunmak bugünün tarihiyle işaretler;
-// işaretliyken işareti kaldırmaz, ayrıntıyı açar (tarih, not ve kaldırma oradadır).
-export function MarkButton({ type, id, name, to }: MarkButtonProps) {
-  const journal = useJournal();
-  const { navigate } = useNavigation();
-  const marked = isVisited(journal.journal, type, id);
-  const onClick = () => {
-    if (marked) {
-      navigate(to);
-    } else {
-      journal.mark(type, id);
-    }
-  };
+// Liste satırının sağındaki durum dairesi. Kendisi bir şey kaydetmez; dokunmak her durumda işaret sayfasını açar.
+export function MarkButton({ type, id, name }: { type: RecordType; id: string; name: string }) {
+  const { status, journal } = useJournal();
+  const { openRecord } = useMarkSheet();
+  const state = markState(journal, type, id);
   return (
     <button
       type="button"
-      aria-pressed={marked}
-      aria-label={marked ? strings.mark.markedLabel(name, type) : strings.mark.markLabel(name, type)}
-      disabled={journal.status !== 'ready'}
-      onClick={onClick}
-      className={marked ? markCircleClass(true) : `${markCircleClass(false)} active:bg-paper-alt`}
+      aria-haspopup="dialog"
+      aria-label={circleLabel(state, name, type)}
+      disabled={status !== 'ready'}
+      onClick={() => openRecord(type, id)}
+      className={state === 'visited' ? CIRCLE_CLASS.visited : `${CIRCLE_CLASS[state]} active:bg-paper-alt`}
     >
-      {marked ? <CheckIcon /> : null}
+      <CircleContent state={state} />
     </button>
   );
 }

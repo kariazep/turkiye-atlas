@@ -79,4 +79,12 @@
   :root:has(textarea:focus, input[type='date']:focus, input[type='search']:focus) [data-bottom-nav] {
     display: none;
   }
+
+  /* Alt çubuklar (kaydetme hatası, geri al): alt gezinmenin hemen üstünde, gezinme gizliyken ekranın altında. */
+  [data-bottom-bars] {
+    bottom: calc(var(--spacing-bottom-nav) + env(safe-area-inset-bottom));
+  }
+  :root:has(textarea:focus, input[type='date']:focus, input[type='search']:focus) [data-bottom-bars] {
+    bottom: env(safe-area-inset-bottom);
+  }
 }

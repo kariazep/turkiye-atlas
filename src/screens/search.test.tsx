@@ -182,7 +182,7 @@ describe('Arama ekranı: gerçek veride sonuçlar', () => {
     expect(strings.search.rowMeta('Lezzetler', 'Elazığ')).toBe('Lezzetler · Elazığ');
     // İşaretli kaydın düğmesi işaretli görünür.
     expect(markup).toContain(`aria-label="${esc(strings.mark.markedLabel('Harput Köftesi', 'lezzet'))}"`);
-    expect(markup).toContain(`aria-label="${esc(strings.mark.markLabel('İçli Köfte', 'lezzet'))}"`);
+    expect(markup).toContain(`aria-label="${esc(strings.mark.markLabel('İçli Köfte'))}"`);
     // Sayaç satırı.
     expect(markup).toContain(`>${esc(strings.search.countLabel(found?.hrefs.length ?? 0))}</p>`);
     // "kofte" il adı değil.

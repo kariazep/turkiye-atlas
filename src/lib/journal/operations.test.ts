@@ -233,6 +233,13 @@ describe('“tekrar”', () => {
 });
 
 describe('mekâna bağlı ziyaret', () => {
+  it('mekânın daha yeni ziyareti varken de eski tarihli ziyaret eklenir', () => {
+    const journal = journalOf({ 'mekan:a': { visits: [{ date: '2026-03-01' }] } });
+    expect(getEntry(linkVenueVisit(journal, 'a', '2026-02-01'), 'mekan', 'a')).toStrictEqual({
+      visits: [{ date: '2026-03-01' }, { date: '2026-02-01' }],
+    });
+  });
+
   it('o tarihte ziyaret yoksa eklenir ve istek kalkar; varsa defter aynen döner', () => {
     const journal = journalOf({ 'mekan:a': { wish: '2026-01-01' }, 'mekan:b': { again: true, visits: [{ date: '2026-01-01' }] } });
     expect(getEntry(linkVenueVisit(journal, 'a', '2026-02-01'), 'mekan', 'a')).toStrictEqual({ visits: [{ date: '2026-02-01' }] });

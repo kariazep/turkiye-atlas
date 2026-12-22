@@ -93,23 +93,24 @@ describe('liste satırındaki işaret düğmesi', () => {
   ];
 
   for (const { section, type, items, verb } of cases) {
-    it(`${section}: her satırda düğme; işaretli ve işaretsiz adlar ve aria-pressed`, () => {
+    it(`${section}: her satırda düğme; işaretli ve işaretsiz adlar; dokununca işaret sayfası açılır`, () => {
       const markup = render(<ProvinceScreen province={elazig} section={section} />);
       const marked = items.filter((item) => journal.entries[`${type}:${item.id}`]);
       expect(marked).toHaveLength(1);
       for (const item of items) {
         const isMarked = marked.includes(item);
         const label = isMarked
-          ? `${item.name}: ${verb} olarak işaretli, ayrıntıyı aç`
-          : `${item.name}: ${verb} olarak işaretle`;
-        expect(label).toBe(isMarked ? strings.mark.markedLabel(item.name, type) : strings.mark.markLabel(item.name, type));
+          ? `${item.name}: ${verb} olarak işaretli, seçenekleri aç`
+          : `${item.name}: işaretle ya da istek listene ekle`;
+        expect(label).toBe(isMarked ? strings.mark.markedLabel(item.name, type) : strings.mark.markLabel(item.name));
         const tag = buttonWithLabel(markup, label);
         expect(tag, item.id).toBeDefined();
-        expect(tag).toContain(`aria-pressed="${isMarked}"`);
+        expect(tag).toContain('aria-haspopup="dialog"');
+        expect(tag).not.toContain('aria-pressed');
         expect(tag).not.toContain('disabled');
         expect(tag).toContain(isMarked ? 'bg-accent' : 'border-ink');
       }
-      expect(buttons(markup).filter((tag) => tag.includes('aria-pressed') && tag.includes('rounded-full'))).toHaveLength(items.length);
+      expect(buttons(markup).filter((tag) => tag.includes('aria-haspopup="dialog"'))).toHaveLength(items.length);
     });
   }
 
@@ -126,7 +127,7 @@ describe('liste satırındaki işaret düğmesi', () => {
 
   it('defter yüklenirken düğmeler kapalıdır', () => {
     const markup = render(<ProvinceScreen province={elazig} section="gezilecek" />, LOADING_STATE);
-    const markButtons = buttons(markup).filter((tag) => tag.includes('aria-pressed') && tag.includes('rounded-full'));
+    const markButtons = buttons(markup).filter((tag) => tag.includes('aria-haspopup="dialog"'));
     expect(markButtons).toHaveLength(atlas.places.length);
     for (const tag of markButtons) {
       expect(tag).toContain('disabled=""');
@@ -136,7 +137,7 @@ describe('liste satırındaki işaret düğmesi', () => {
   it('"Nerede yenir" mekân satırlarında da düğme vardır (gittim)', () => {
     const markup = render(<RecordScreen province={elazig} type="lezzet" id={KOFTE} />);
     for (const venue of venuesForFood(atlas, KOFTE)) {
-      const label = venue.id === VENUE ? strings.mark.markedLabel(venue.name, 'mekan') : strings.mark.markLabel(venue.name, 'mekan');
+      const label = venue.id === VENUE ? strings.mark.markedLabel(venue.name, 'mekan') : strings.mark.markLabel(venue.name);
       expect(buttonWithLabel(markup, label), venue.id).toBeDefined();
     }
   });
@@ -257,14 +258,14 @@ describe('Defterim ekranı', () => {
     );
   });
 
-  it('istekli kayıt bu ekranlarda işaretsiz görünür, sayılmaz ve listelenmez', () => {
+  it('istekli kayıt listede istek dairesiyle görünür; ayrıntıda ve Defterim\'de işaretsiz sayılır, listelenmez', () => {
     const wished: Journal = { ...EMPTY_JOURNAL, entries: { [`yer:${KALE}`]: { wish: '2026-12-01' } } };
     expect(render(<RecordScreen province={elazig} type="yer" id={KALE} />, readyState(wished))).toBe(
       render(<RecordScreen province={elazig} type="yer" id={KALE} />, readyState(EMPTY_JOURNAL)),
     );
-    expect(render(<ProvinceScreen province={elazig} section="gezilecek" />, readyState(wished))).toBe(
-      render(<ProvinceScreen province={elazig} section="gezilecek" />, readyState(EMPTY_JOURNAL)),
-    );
+    const province = render(<ProvinceScreen province={elazig} section="gezilecek" />, readyState(wished));
+    expect(buttonWithLabel(province, strings.mark.wishedLabel(recordName('yer', KALE)))).toContain('border-accent');
+    expect(province).toContain(esc('Gezilen 0/27'));
     expect(render(<JournalScreen />, readyState(wished))).toBe(render(<JournalScreen />, readyState(EMPTY_JOURNAL)));
   });
 

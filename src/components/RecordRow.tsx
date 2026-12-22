@@ -8,11 +8,11 @@ interface RecordRowProps {
   meta: string;
   // Gerekçe ya da not; yoksa satır iki satırlık olur.
   text?: string;
-  // Sağda gittim/yedim düğmesi gösterilsin mi (yalnızca kayıt rotasında).
+  // Sağda durum dairesi gösterilsin mi (yalnızca kayıt rotasında).
   markable?: boolean;
 }
 
-// Liste satırı: ad, tek satırlık ek bilgi, iki satıra kısaltılmış metin; isteğe bağlı sağda işaret düğmesi.
+// Liste satırı: ad, tek satırlık ek bilgi, iki satıra kısaltılmış metin; isteğe bağlı sağda durum dairesi.
 // Metin bölümü tek büyük bağlantıdır; düğme bağlantının içinde değil, onunla yan yanadır.
 export function RecordRow({ to, name, meta, text, markable = false }: RecordRowProps) {
   const showMark = markable && to.name === 'record';
@@ -28,7 +28,7 @@ export function RecordRow({ to, name, meta, text, markable = false }: RecordRowP
       {showMark && to.name === 'record' ? (
         <div className="flex shrink-0 pr-margin">
           <div className="flex items-center border-b border-divider pl-inline group-last:border-b-0">
-            <MarkButton type={to.type} id={to.id} name={name} to={to} />
+            <MarkButton type={to.type} id={to.id} name={name} />
           </div>
         </div>
       ) : null}

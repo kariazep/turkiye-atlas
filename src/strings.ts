@@ -13,7 +13,7 @@ import type {
   Status,
 } from './data/atlas/types';
 import type { BackupError } from './lib/backup/backup';
-import type { JournalNotice } from './lib/journal/controller';
+import type { JournalNotice, UndoLabel } from './lib/journal/controller';
 import type { StatusFilter } from './lib/search';
 import type { RecordType, Section } from './lib/route';
 import { yearAblative } from './lib/turkish';
@@ -239,8 +239,10 @@ export const strings = {
   // Gittim ve yedim işareti.
   mark: {
     word: MARK_WORDS,
-    markLabel: (name: string, type: RecordType) => `${name}: ${MARK_VERBS[type]} olarak işaretle`,
-    markedLabel: (name: string, type: RecordType) => `${name}: ${MARK_VERBS[type]} olarak işaretli, ayrıntıyı aç`,
+    // Durum dairesinin erişilebilir adları: işaretsiz, istekli, gidilmiş.
+    markLabel: (name: string) => `${name}: işaretle ya da istek listene ekle`,
+    wishedLabel: (name: string) => `${name}: istek listende, seçenekleri aç`,
+    markedLabel: (name: string, type: RecordType) => `${name}: ${MARK_VERBS[type]} olarak işaretli, seçenekleri aç`,
     dateLabel: 'TARİH',
     noteLabel: 'NOT',
     notePlaceholder: 'Kısa bir not düş',
@@ -248,6 +250,44 @@ export const strings = {
     removeWarning: 'Tarih ve not silinir.',
     removeConfirm: 'Kaldır',
     removeCancel: 'Vazgeç',
+    // İşaret sayfası.
+    wish: { yer: 'Gitmek istiyorum', lezzet: 'Tatmak istiyorum', mekan: 'Gitmek istiyorum' } satisfies Record<
+      RecordType,
+      string
+    >,
+    wishedOn: (date: string) => `İstek listende${SEPARATOR}${date}`,
+    unwish: 'İstekten çıkar',
+    // "Son: 14.08.2026 · 4/5 · 2 kez"; puan yoksa ve tek ziyarette o parçalar yazılmaz.
+    lastVisit: (date: string, rating: number | undefined, count: number) =>
+      [`Son: ${date}`, ...(rating === undefined ? [] : [`${rating}/5`]), ...(count > 1 ? [`${count} kez`] : [])].join(
+        SEPARATOR,
+      ),
+    addAnotherVisit: 'Bir ziyaret daha ekle',
+    openRecord: 'Kaydı aç',
+    savedToday: 'Bugünün tarihiyle kaydedildi',
+    ratingLabel: 'PUAN',
+    ratingOption: (rating: number) => `${rating} puan`,
+    // Yalnızca gösterilen puan dairelerinin erişilebilir adı.
+    ratingValue: (rating: number) => `${rating}/5`,
+    withLabel: 'KİMİNLE',
+    whereLabel: 'NEREDE',
+    markVenueToo: 'Mekânı da Gittim olarak işaretle',
+    done: 'Bitti',
+    deleteVisit: 'Ziyareti sil',
+    deleteWarning: 'Puan ve not silinir.',
+    deleteConfirm: 'Sil',
+    deleteCancel: 'Vazgeç',
+  },
+  // Geri al çubuğu.
+  undo: {
+    action: 'Geri al',
+    visitFirst: (type: RecordType) => `${MARK_WORDS[type]} olarak işaretlendi`,
+    labels: {
+      'visit-added': 'Ziyaret eklendi',
+      'wish-added': 'İstek listene eklendi',
+      'wish-removed': 'İstekten çıkarıldı',
+      'visit-removed': 'Ziyaret silindi',
+    } satisfies Record<Exclude<UndoLabel, 'visit-first'>, string>,
   },
   // Boyanan Türkiye haritası.
   map: {

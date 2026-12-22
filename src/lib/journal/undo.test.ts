@@ -139,6 +139,14 @@ describe('mekân seçme', () => {
     expect(entries()['mekan:m']).toEqual(food);
   });
 
+  it('önceden mekân seçiliyken geçersiz seçim hiçbir mekânı işaretlemez', () => {
+    const { controller, initial, undoable } = open({ 'lezzet:a': { visits: [{ date: '2026-05-01', where: { venue: 'm' } }] } });
+    controller.setVisitVenue('lezzet', 'a', 0, 'v'.repeat(121), true);
+    controller.setVisitVenue('lezzet', 'a', 0, '', true);
+    expect(controller.getState().journal).toBe(initial);
+    expect(undoable()).toBeNull();
+  });
+
   it('geçersiz seçim mekânı da işaretlemez', () => {
     const { controller, initial } = open({ 'lezzet:a': food, 'yer:b': food });
     controller.setVisitVenue('yer', 'b', 0, 'm', true);
@@ -241,6 +249,16 @@ describe('geri al', () => {
     const index = controller.addVisit('lezzet', 'a') as number;
     const kept = undoable();
     controller.setVisitVenue('lezzet', 'a', index, 'm', true);
+    expect(undoable()).toBe(kept);
+    controller.undo();
+    expect(controller.getState().journal).toBe(initial);
+  });
+
+  it('yeni eklenen ziyarette kutu kapalı mekân seçimi saklananı korur', () => {
+    const { controller, initial, undoable } = open();
+    const index = controller.addVisit('lezzet', 'a') as number;
+    const kept = undoable();
+    controller.setVisitVenue('lezzet', 'a', index, 'm', false);
     expect(undoable()).toBe(kept);
     controller.undo();
     expect(controller.getState().journal).toBe(initial);

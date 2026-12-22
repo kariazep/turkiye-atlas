@@ -180,7 +180,7 @@ describe('Yakınımda: konum varken', () => {
     expect(rows.metas[0]).toContain(esc(' · Elazığ · '));
     for (const item of expected) {
       expect(main).toContain(esc(item.entry.record.why));
-      expect(main).toContain(esc(strings.mark.markLabel(item.entry.record.name, item.entry.type)));
+      expect(main).toContain(esc(strings.mark.markLabel(item.entry.record.name)));
     }
 
     // Konum satırı.
