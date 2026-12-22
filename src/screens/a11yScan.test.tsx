@@ -38,6 +38,7 @@ import {
   textOf,
   textProblems,
   touchProblems,
+  widthProblems,
   type Element,
 } from './a11yRules.testHelper';
 import { FaqScreen } from './FaqScreen';
@@ -320,6 +321,10 @@ describe('dokunma hedefi', () => {
     expect(touchProblems(root)).toEqual([]);
   });
 
+  it.each(ALL)('%s: kısa yazılı düğme ve bağlantı en az 44 piksel genişliktedir', (_state, root) => {
+    expect(widthProblems(root)).toEqual([]);
+  });
+
   it('en çok beş istisna vardır; her birinin nedeni yazılıdır ve ekranda karşılığı vardır', () => {
     expect(TOUCH_EXCEPTIONS.length).toBeLessThanOrEqual(5);
     for (const { name, reason } of TOUCH_EXCEPTIONS) {
@@ -388,6 +393,20 @@ describe('taramaların kendisi eksikleri yakalar', () => {
     ];
     for (const markup of bad) {
       expect(scan(touchProblems, markup), markup).toHaveLength(1);
+    }
+  });
+
+  it('genişliği yalnızca kısa yazısından gelen düğme ve bağlantı', () => {
+    for (const markup of ['<button class="min-h-touch">Yenile</button>', '<a href="#/" class="min-h-touch-min min-w-0"><span>DHA</span></a>']) {
+      expect(scan(widthProblems, markup), markup).toHaveLength(1);
+    }
+    const good = [
+      '<button class="min-h-touch min-w-touch-min">Yenile</button>',
+      '<button class="min-h-touch px-3.5">5 km</button>',
+      '<button class="min-h-touch">Yeniden dene</button>',
+    ];
+    for (const markup of good) {
+      expect(scan(widthProblems, markup), markup).toEqual([]);
     }
   });
 

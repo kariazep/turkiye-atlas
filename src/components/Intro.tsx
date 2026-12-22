@@ -46,7 +46,8 @@ export function IntroProvider({ children, now = Date.now }: IntroProviderProps) 
 
   // Karar açılışta, ayarlar ve defter okununca bir kez verilir: oturum içinde defterini boşaltan kullanıcının önüne
   // tanıtım çıkmaz, kapanan tanıtım yeniden açılmaz. Ayarlar geç okunduysa ve o sırada bir sayfa (işaret sayfası)
-  // açıksa tanıtım onun üstüne çıkmaz; görüldü sayılmadığı için sonraki açılışa kalır.
+  // açıksa tanıtım onun üstüne çıkmaz ve o oturumda kendiliğinden açılmaz. Görüldü sayılmaz: defter boş kaldıysa
+  // sonraki açılışta çıkar; her zaman Ayarlar'daki "Tanıtımı göster"le açılabilir.
   const [decided, setDecided] = useState(false);
   if (!decided && prefs !== null && status === 'ready') {
     setDecided(true);

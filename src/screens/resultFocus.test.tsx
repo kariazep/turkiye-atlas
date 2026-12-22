@@ -1,5 +1,5 @@
-// Yakınımda ve Ara: sonuç sayısının ekran okuyucuya duyurulması ve "Süzgeçleri sıfırla"dan sonraki odak. Gerçek
-// react-dom istemcisi küçük bir DOM taklidiyle çalışır; ekran okuyucunun okuyuşu telefonda denenir.
+// Yakınımda ve Ara: sonuç sayısının ekran okuyucuya duyurulması, "Süzgeçleri sıfırla"dan ve aramayı temizledikten
+// sonraki odak. Gerçek react-dom istemcisi küçük bir DOM taklidiyle çalışır; ekran okuyucunun okuyuşu telefonda denenir.
 import { act, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { mount, page, type FakeNode } from './dom.testHelper';
@@ -11,6 +11,7 @@ import { LocationProvider } from '../lib/location/react';
 import type { LocationSource } from '../lib/location/source';
 import { DEFAULT_FILTERS, type SearchFilters } from '../lib/search';
 import { SearchProvider, createSearchStore } from '../lib/searchState';
+import { strings } from '../strings';
 import { NearbyScreen } from './NearbyScreen';
 import { SearchScreen } from './SearchScreen';
 
@@ -59,8 +60,11 @@ function showSearch(query: string, filters: Partial<SearchFilters>) {
 const all = (matches: (node: FakeNode) => boolean) => page.descendants().filter(matches);
 const live = () => all((node) => node.attributes.get('aria-live') === 'polite');
 
+// Düğme yazısıyla ya da (yazısı yoksa) aria-label'ıyla bulunur.
 function tap(text: string) {
-  const [target, ...others] = all((node) => node.nodeName === 'BUTTON' && node.textContent === text);
+  const [target, ...others] = all(
+    (node) => node.nodeName === 'BUTTON' && (node.attributes.get('aria-label') ?? node.textContent) === text,
+  );
   expect(others, text).toEqual([]);
   return act(async () => {
     target.focus();
@@ -146,5 +150,14 @@ describe('"Süzgeçleri sıfırla"dan sonra odak', () => {
       expect(page.activeElement === page.querySelector('input'), query).toBe(true);
       cleanup.splice(0).forEach((run) => run());
     }
+  });
+});
+
+describe('Ara: metin temizlendikten sonra odak', () => {
+  it('arama kutusundadır; dokunulan düğme kaybolur', async () => {
+    showSearch('harput', {});
+    await tap(strings.search.clear);
+    expect(all((node) => node.attributes.get('aria-label') === strings.search.clear)).toEqual([]);
+    expect(page.activeElement === page.querySelector('input')).toBe(true);
   });
 });

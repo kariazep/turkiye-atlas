@@ -23,7 +23,8 @@ export async function boot({ controller, bindAppearance, render }: BootSteps): P
   try {
     bindAppearance();
   } catch {
-    // Görünüm uygulanamazsa ekran yine çizilir; uygulama varsayılan görünümle açılır.
+    // Görünüm uygulanamazsa ekran yine çizilir. O oturumda görünüm değişiklikleri kaydedilir ama uygulanmayabilir:
+    // hata, değişikliklere bağlanmadan önce çıkmış olabilir.
   }
   render();
 }

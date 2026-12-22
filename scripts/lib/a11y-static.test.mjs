@@ -1,4 +1,5 @@
-// Kaynak dosyalardan okunan erişilebilirlik kuralları: sayfa dili ve hareketsizlik.
+// Kaynak dosyalardan okunan erişilebilirlik kuralları: sayfa dili, hareketsizlik ve testlerdeki örnek sınıfların
+// pakete girmemesi.
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { readRules } from './themeCss.testHelper.mjs';
@@ -9,6 +10,26 @@ describe('sayfa dili', () => {
   it('index.html Türkçedir; ekran okuyucu metni Türkçe seslendirir', () => {
     const html = readFileSync(new URL('index.html', root), 'utf8');
     expect(html.match(/<html\b[^>]*>/g)).toEqual(['<html lang="tr">']);
+  });
+});
+
+describe('sınıf taraması', () => {
+  // Yorumlar atılmadan okunur: yönergedeki "/**/" yorum sanılırdı.
+  const css = readFileSync(new URL('src/theme.css', root), 'utf8');
+  // "@source not" yolları theme.css'e göredir; "**" klasörleri, "*" tek adı karşılar.
+  const ignored = [...css.matchAll(/^@source not "([^"]+)";$/gm)].map(([, glob]) => {
+    const path = new URL(glob, 'file:///src/').pathname.slice(1);
+    const pattern = path.replaceAll('.', '\\.').replaceAll('**/', '<klasörler>').replaceAll('*', '[^/]*').replaceAll('<klasörler>', '(?:[^/]+/)*');
+    return new RegExp(`^${pattern}$`);
+  });
+  const files = ['src', 'scripts'].flatMap((folder) =>
+    readdirSync(new URL(`${folder}/`, root), { recursive: true }).map((name) => `${folder}/${name.replaceAll('\\', '/')}`),
+  );
+
+  it('test dosyaları ve yardımcıları taranmaz (örnek sınıflar pakete girmez), öteki dosyalar taranır', () => {
+    const isTest = (name) => /\.(?:test|testHelper)\.(?:tsx?|mjs)$/.test(name);
+    expect(files.filter(isTest).length).toBeGreaterThan(50);
+    expect(files.filter((name) => ignored.some((pattern) => pattern.test(name)))).toEqual(files.filter(isTest));
   });
 });
 

@@ -3,6 +3,11 @@
    <html> öznitelikleri (src/lib/appearance.ts yazar): data-theme="dark", data-contrast="high",
    data-text="large" | "largest". Varsayılanda öznitelik yoktur. */
 @import "tailwindcss";
+/* Testlerdeki örnek sınıflar pakete girmesin: test dosyaları ve yardımcıları sınıf taramasının dışındadır. */
+@source not "./**/*.test.*";
+@source not "./**/*.testHelper.*";
+@source not "../scripts/**/*.test.*";
+@source not "../scripts/**/*.testHelper.*";
 
 /* Gömülü yazı tipleri (OFL-1.1); internetten yüklenmez, derlemeye paketlenir. */
 @import "@fontsource-variable/inter";

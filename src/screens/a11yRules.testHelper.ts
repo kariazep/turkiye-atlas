@@ -135,6 +135,20 @@ export function touchProblems(root: Element, used = new Set<string>()): string[]
   return report(small, TOUCH_EXCEPTIONS, used);
 }
 
+// Yatay dolgusu olmayan düğmenin genişliği yazısından gelir: gövde boyunda altı harf 44 pikseli bulmayabilir ("Yenile").
+const SHORT_TEXT = 6;
+// En az genişliği veren sınıflar; alt gezinme öğesi satırın dörtte biridir.
+const WIDTH_CLASS = /^(?:min-w-touch-min|size-touch(?:-min)?|w-full|px-.+|min-h-nav-item)$/;
+
+// Yalnızca kısa yazı taşıyan düğme ve bağlantılara bakar; uzun yazı hedefi kendisi genişletir.
+export function widthProblems(root: Element): string[] {
+  const narrow = descendants(root).filter((item) => {
+    const { length } = textOf(item).trim();
+    return ['button', 'a'].includes(item.tag) && length > 0 && length <= SHORT_TEXT && !classesOf(item).some((name) => WIDTH_CLASS.test(name));
+  });
+  return narrow.map(describeElement);
+}
+
 /* Adlar */
 
 function byId(root: Element, id: string): Element | undefined {
