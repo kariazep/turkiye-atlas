@@ -3,7 +3,7 @@
 // searchTools.test.tsx.
 import { act, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { FakeNode, mount, page } from './dom.testHelper';
 import { atlasByPlate } from '../data/atlas/index';
 import { getAtlas } from '../data/atlas/lookup';
@@ -29,6 +29,16 @@ import { ProvincesScreen } from './ProvincesScreen';
 import { RecordScreen } from './RecordScreen';
 import { SearchScreen } from './SearchScreen';
 import { expectSearchButton } from './searchButton.testHelper';
+
+// Ara'nın yazmadan önceki hâli ("Bu ay") ve Yakınımda (günün kaydı) tarihe göre çizilir.
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date(2026, 11, 22, 12));
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 function esc(value: string): string {
   return value
@@ -357,7 +367,6 @@ describe('arama durumu bellekte korunur', () => {
     const listener = vi.fn();
     const unsubscribe = store.subscribe(listener);
     // "Bu ay" gerçek veride görünür olduğu yerde ve ayda (Elazığ, Aralık) denenir.
-    vi.useFakeTimers({ toFake: ['Date'], now: new Date(2026, 11, 22, 12) });
     const steps: [() => void, Partial<AtlasFilters>][] = [
       [() => store.setProvince(23), { province: 23 }],
       [() => store.setDistrict('Palu'), { district: 'Palu' }],

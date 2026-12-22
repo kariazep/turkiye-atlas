@@ -219,8 +219,9 @@ describe('düzen ve araç satırı', () => {
     expect(all('label')[0].textContent).toBe('Atlasta ara');
     expect(input().attributes.get('placeholder')).toBe('Ad, ilçe ya da bir sözcük');
     expect(page.textContent).toContain('Ad, ilçe, kayıt metni ya da kaynak adı yaz. Türkçe harfleri yazmasan da bulunur.');
-    expect(labels()).toEqual([]);
-    expect(lists()).toEqual([]);
+    // Sonuç sayısı ve sonuç listesi yok; yalnızca "Bu ay" bölümü.
+    expect(labels()).toEqual(['BU AY · ARALIK']);
+    expect(lists().map(({ label }) => label)).toEqual(['Bu ay']);
   });
 
   it('“Süzgeçler” etkin süzgeçlerin sayısını yazar ve sayfayı açar', async () => {

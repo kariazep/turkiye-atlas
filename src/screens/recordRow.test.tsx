@@ -1,7 +1,7 @@
 // Liste satırı (Faz 12 tasarımı, 9): düzen, ekrana göre simge, etiket ve ek satır. Gerçek atlas verisiyle.
 import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { RecordRow } from '../components/RecordRow';
 import { getAtlas } from '../data/atlas/lookup';
 import type { AtlasFile } from '../data/atlas/types';
@@ -114,8 +114,15 @@ function rowClasses(item: string, pattern: RegExp): string[] {
   return (pattern.exec(item)?.[1] ?? '').split(' ');
 }
 
+// Ara ("Bu ay") ve Yakınımda (günün kaydı) tarihe göre çizilir.
 beforeEach(() => {
   calls.venuesForFood = 0;
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date(2026, 11, 22, 12));
+});
+
+afterEach(() => {
+  vi.useRealTimers();
 });
 
 describe('satır düzeni', () => {

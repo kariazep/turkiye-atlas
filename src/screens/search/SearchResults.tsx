@@ -143,10 +143,11 @@ interface ResultRowProps {
   match: RecordMatch | null;
   origin: Coordinates | null;
   onOpen: () => void;
-  linkRef: Ref<HTMLAnchorElement> | undefined;
+  linkRef?: Ref<HTMLAnchorElement>;
 }
 
-function ResultRow({ hit, match, origin, onOpen, linkRef }: ResultRowProps) {
+// Ara satırı; yazmadan önceki "Bu ay" listesi de bunu çizer.
+export function ResultRow({ hit, match, origin, onOpen, linkRef }: ResultRowProps) {
   const { journal } = useJournal();
   const { type, plate, record } = hit;
   const meta = strings.search.rowMeta(strings.sections[sectionForType(type)], PROVINCE_NAMES.get(plate) ?? String(plate));
