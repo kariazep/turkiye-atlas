@@ -9,26 +9,31 @@ Türkiye Atlası 81 ilin gezilecek yerlerini, lezzetlerini ve mekânlarını tel
 - Hangi sürümde olduğunu Ayarlar'ın en altındaki “Sürüm” satırında görürsün.
 
 ## Ekranlar
-- **Yakınımda** (açılış ekranı): bulunduğun yere yakın yerler ve mekânlar, il sınırına bakmadan, yakından uzağa. Üstte yarıçap (5, 20, 50, 100 km), altında iki süzgeç: tür (Hepsi, Gezilecek, Mekânlar) ve durum (Hepsi, Gitmediklerim, İstediklerim).
+- **Yakınımda** (açılış ekranı): bulunduğun yere yakın yerler ve mekânlar, il sınırına bakmadan, yakından uzağa. Konum gelince yarıçap (5, 20, 50, 100 km) ve iki süzgeç çıkar: tür (Hepsi, Gezilecek, Mekânlar) ve durum (Hepsi, Gitmediklerim, İstediklerim).
+  - Başında “GÜNÜN KAYDI” durur: 81 ilden seçilen bir yer ya da lezzet. Gün boyunca aynı kalır, konum vermesen de görünür.
 - **İller**: 81 il. İçeriği hazır olan ilde kayıt sayısı, işaretlediğin varsa “2/56” gibi ilerleme yazar. İçeriği olmayan il “hazırlanıyor” der.
 - **İl sayfası**: Gezilecek, Lezzetler, Mekânlar bölümleri ve “Gezilen 3/27 · Tadılan 2/19 · Mekân 1/10” satırı; istek listende o ilden kayıt varsa sonuna “İstek 4” eklenir. Başında ilin neyiyle bilindiği, kısa tanıtımı ve “Ne zaman gidilir” satırı yazar. “Ne alınır” sekmesi el sanatlarını ve hediyelikleri, nereden alınacağıyla birlikte listeler; bunlar işaretlenmez.
+  - **İlçe**: Gezilecek ve Mekânlar'da listeyi tek ilçeye indirir. Seçeneklerde ilçenin kayıt sayısı yazar: “Palu (3)”. Bölümde tek ilçe varsa çıkmaz; lezzetlerin ilçesi yoktur.
+  - **Sırala**: “Ada göre”, “Türe göre”, Gezilecek ve Mekânlar'da “İlçeye göre”, konum alındıysa “Yakından uzağa”. “Önerilen önce” önce “Mutlaka” kayıtlarını dizer, şimdilik yalnızca içeriği tamamlanan illerde görünür. Listeye uymayan seçenek çıkmaz.
+  - İlçeye, türe ya da öneriye göre sıralayınca liste başlıklara bölünür. “PALU · 1/3”, bölümün o ilçedeki üç kaydından birini işaretlediğini söyler.
 - **Liste satırı**: solda kaydın türünü gösteren simge durur; kale, göl, tatlı ya da lokanta bir bakışta ayrılır.
   - İl sayfasında ve Yakınımda'da adın altında etiketler yazar: “Mutlaka”, “Coğrafi işaretli” (lezzette), “Asırlık” (yüz yılını dolduran mekânda), “Kapandı” ya da “Geçici olarak kapalı”. “Mutlaka” şimdilik yalnızca içeriği tamamlanan illerde görünür.
   - İl sayfasında lezzetin altında “Nerede yenir: …” satırı mekânları yazar; yeme içme yeri yoksa satır “Nereden alınır: …” olur, ikisi de yoksa çıkmaz.
-  - Ara ve Defterim satırlarına yalnızca simge eklenir.
-- **Kayıt ayrıntısı**: neden gidilir ya da ne olduğu, kaynaklar, son doğrulama tarihi. Parçaları aşağıda, “Kayıt sayfasında ne var” bölümünde.
+  - Ara, Defterim, “GÜNÜN KAYDI” ve “YAKINDAKİ KAYITLAR” satırlarında etiket yazmaz. Ara'da, adında geçmeyen sonucun altında nerede bulunduğu yazar.
+- **Kayıt ayrıntısı**: neden gidilir ya da ne olduğu, yer ve mekânda yakındaki kayıtlar, kaynaklar, son doğrulama tarihi. Parçaları aşağıda, “Kayıt sayfasında ne var” bölümünde.
 - **Harita**: en az bir kaydına “Gittim” ya da “Yedim” dediğin il kırmızıya boyanır, üstte “x/81 İL”. İstek ili boyamaz. Bir ile dokununca il sayfası açılır.
 - **Defterim**: iki bölüm. “Gittiklerim” gittiğin yer ve mekânları, yediğin lezzetleri son tarih, puan ve notla; “İstediklerim” istek listeni gösterir. Tür çipleri (Hepsi, Gezilecek, Lezzetler, Mekânlar) ikisini de süzer. Üstte beş sayaç: Yer, Lezzet, Mekân, İl, İstek. En altta son yedeğin durumu yazar.
-- **Ara** (sağ üstteki büyüteç) ve **Ayarlar** (yanındaki dişli) her ekrandan açılır. Ayarlar'da sırayla “YEDEK”, “GÖRÜNÜM”, “YARDIM”, “KAYNAKLAR”, “Yenilikler” ve “SÜRÜM” durur.
+- **Ara** (sağ üstteki büyüteç) ve **Ayarlar** (yanındaki dişli) her ekrandan açılır. Ara'da yazmadan önce son aramaların, “BU AY” ve “Şansıma” durur; ayrıntısı “Arama” bölümünde. Ayarlar'da sırayla “YEDEK”, “GÖRÜNÜM”, “YARDIM”, “KAYNAKLAR”, “Yenilikler” ve “SÜRÜM” durur.
 - **Yenilikler** (Ayarlar'da, “SÜRÜM” satırının üstünde): her sürümün veri tarihi, yeni ve güncellenen kayıt sayısı, kısa notları.
 - Defterin ya da istek listen boşken, Yakınımda'da konum vermeden önce ve Ara'da sonuç çıkmayınca ekranda küçük bir çizim durur.
 
 ## Kayıt sayfasında ne var
-Bir parça yalnızca bilgisi varsa görünür. “Nerede yenir”, “Ne yenir”, kaynaklar, “Yeniden doğrulanacak” ve “Hata bildir” bütün illerde var. Ötekiler, il sayfasının başındaki yazılar ve “Ne alınır” sekmesi şimdilik yalnızca içeriği tamamlanan illerde görünür; öteki iller tamamlandıkça eklenir.
+Bir parça yalnızca bilgisi varsa görünür. “Nerede yenir”, “Ne yenir”, “YAKINDAKİ KAYITLAR”, kaynaklar, “Yeniden doğrulanacak” ve “Hata bildir” bütün illerde var. Ötekiler, il sayfasının başındaki yazılar ve “Ne alınır” sekmesi şimdilik yalnızca içeriği tamamlanan illerde görünür; öteki iller tamamlandıkça eklenir.
 - **Kanca**: adın altında, neden gidildiğini ya da neden tadıldığını söyleyen eğik yazılı tek cümle.
 - **Künye şeridi** (yerde): en iyi aylar, gezme süresi, ücretli mi, Müzekart geçer mi, çocukla uygun mu, erişim kolay mı. Ücretin tutarı ve açılış saati yazmaz.
 - **Lezzet bölümleri**: ana malzemeler, köken ve adın öyküsü, ne zaman yenir, nasıl yenir, çeşitlemeler. Coğrafi işaretli lezzette “Tescil künyesi” tescil numarasını, tarihini ve sahibini gösterir.
 - **Lezzete nasıl ulaşılır**: “Nerede yenir” lokantaları, “Nereden alınır” satış yerlerini, “Nasıl bulunur” ise bir adres yoksa izlenecek yolu yazar. Mekânda bunun karşılığı “Ne yenir”, satış yerinde “Ne alınır”dır.
+- **Yakındaki kayıtlar** (yerde ve mekânda): o kayda kuş uçuşu 25 km içindeki en yakın beş yer ve mekân, il sınırına bakmadan. Uzaklık senden değil, açtığın kayıttan ölçülür. Altındaki “Merkez ilçesinde 23 kayıt daha” gibi bağlantı, Ara'yı o ilçenin yer ve mekânlarıyla açar.
 - **Kaynaklar**: altı çizili kaynak adına ya da kaydın bağlantısına dokununca sayfası tarayıcıda açılır.
 - **Yeniden doğrulanacak**: bilginin son doğrulanmasının üzerinden uzun süre geçtiğini söyler (mekânda 6 ay, müzede ve ücretli yerde 12 ay, ötekilerde 24 ay). Gitmeden önce sor.
 - **Hata bildir**: tarayıcıda GitHub'ın bildirim sayfasını açar; ilin ve kaydın adı hazır gelir, sorunu sen yazıp gönderirsin. Göndermek için GitHub hesabı gerekir. Defterinden ya da konumundan hiçbir şey eklenmez.
@@ -48,7 +53,7 @@ Bir parça yalnızca bilgisi varsa görünür. “Nerede yenir”, “Ne yenir�
 
 ## Yakınımda ve konum izni
 - “Konumu kullan”a dokununca Android izin sorar; “Uygulamayı kullanırken”i seç. Konum yalnızca uygulama açıkken, mesafeleri hesaplamak için kullanılır.
-- Mesafeler kuş uçuşudur. Konum yoksa listeler ada göre sıralanır.
+- Mesafeler kuş uçuşudur. İl sayfasında Gezilecek ve Mekânlar, konum alındıysa yakından uzağa, alınmadıysa ada göre açılır; “Sırala” ile değiştirirsin. Konumu yalnızca Yakınımda ister.
 - İnternet yokken de çalışır; telefon konumu uydudan alır. Kapalı alanda bu 30 saniyeyi bulabilir; açık havada “Yeniden dene”ye dokun.
 
 ## Haritalar ve yol tarifi
@@ -57,7 +62,17 @@ Bir parça yalnızca bilgisi varsa görünür. “Nerede yenir”, “Ne yenir�
 - Uygulamanın kendisi hiçbir yere bağlanmaz; atlasın geri kalanı uçak modunda da çalışır.
 
 ## Arama
-Büyütece dokun, adı yaz. Türkçe harfleri yazmasan da bulunur (“kofte” yazınca “köfte” gelir; “i, İ, ı” fark etmez). Altta il, tür ve durum (Hepsi, Gittim, Gitmedim, İstiyorum) süzgeçleri var; “Gitmedim” istek listendekileri de gösterir. Yalnızca adlar aranır.
+Büyütece dokun ve yaz. Türkçe harfleri yazmasan da bulunur (“kofte” yazınca “köfte” gelir; “i, İ, ı” fark etmez). Birden çok sözcük yazarsan hepsinin geçtiği kayıtlar gelir. Defterindeki notlar ve “Ne alınır” kayıtları aranmaz.
+- **Nerede aranır**: kaydın adında, ilçesinde, metninde ve kaynak adlarında. Metinde ve kaynak adında aramak için sözcük en az 3 harfli olmalı. İller adıyla aranır; ilden başka bir süzgeç açıkken il sonucu çıkmaz.
+- **Sonuçların sırası**: önce “İLLER”, sonra “ADINDA GEÇENLER”, “İLÇESİ TUTANLAR”, “METNİNDE GEÇENLER” ve “KAYNAĞI TUTANLAR”. Adında geçmeyen kaydın altında “İlçe: …”, “Metninde: …” ya da “Kaynak: …” yazar. Uzun listede ilk 60 kayıt gelir; kalanı için en alttaki “60 kayıt daha göster”e dokun.
+- **Süzgeçler**: kutunun altındaki düğme alttan bir sayfa açar. Seçim hemen uygulanır; “Sıfırla” hepsini kaldırır, “128 sonucu göster” gibi sayıyı yazan düğme sayfayı kapatır. Seçtiklerin kutunun altında çip olarak durur; çipe dokununca o süzgeç kalkar.
+  - Her zaman: il, tür ve durum (Hepsi, Gittim, Gitmedim, İstiyorum). “Gitmedim” istek listendekileri de gösterir.
+  - İl seçince ilçe; “Gezilecek” seçince yer türü, “Lezzetler” seçince lezzet türü eklenir. İlçe seçilince lezzetler listeden çıkar. “TESCİL” (coğrafi işaretli, menşe adı, mahreç işareti, tescilsiz) tür “Hepsi” ya da “Lezzetler” iken çıkar ve yalnızca lezzetleri listeler.
+  - “MEVSİM VE PRATİK BİLGİ” yalnızca seçtiğin ilde ve türde uyan kayıt varsa görünür. Şimdilik burada “Bu ay” ve “Ücretsiz” çıkar; onlar da il seçmediğinde ya da içeriği tamamlanan bir ili seçtiğinde. Bilgisi yazılmamış kayıt bu süzgeçlerle listelenmez.
+- **Sırala**: “İlgiye göre” yukarıdaki sıradır; “Ada göre” ve “İle göre” tek liste yapar. İl seçince “İle göre” kalkar. “Yakından uzağa” yalnızca konum alındıysa, “Önerilen önce” yalnızca içeriği tamamlanan bir ili seçince çıkar.
+- **Son aramalar**: bir sonucu açınca ya da klavyenin arama tuşuna basınca o arama saklanır; en çok 8 tane durur. Dokununca yeniden aranır, “Temizle” hepsini siler. Yazıp bıraktığın arama saklanmaz.
+- **Bu ay**: yazmadan önce, bu ay gidilecek yerlerden ve mevsimi gelen lezzetlerden en çok üçünü gösterir. Daha çoksa “Tümünü gör” hepsini açar. Uyan kayıt yoksa görünmez; şimdilik yalnızca içeriği tamamlanan illerin kayıtları çıkar.
+- **Şansıma**: gitmediğin bir yeri ya da yemediğin bir lezzeti rastgele seçip açar.
 
 ## Görünüm
 Ayarlar'daki “GÖRÜNÜM” bölümünde üç seçim var. Dokununca hemen uygulanır ve bu telefonda saklanır.
@@ -81,7 +96,7 @@ Ayarlar'daki “YARDIM” bölümünden açılır.
 - 1.9.0 ilk açılışta eski defterini yeni biçime çevirir; önce eski dosyanın birebir kopyasını telefonda, uygulamanın kendi klasöründe saklar. Uygulamayı silersen bu kopya da silinir; yedeğin yerini tutmaz.
 
 ## Uygulamanın saklamadıkları
-Konumun saklanmaz, yalnızca o anki sıralama için bellekte durur. Arama metni ve süzgeçler uygulama kapanınca unutulur. Hesap, reklam ya da analitik yok; uygulamanın internet izni de yok.
+Konumun saklanmaz, yalnızca o anki sıralama için bellekte durur. Süzgeçler, sıralama ve ilçe seçimin uygulama kapanınca unutulur. Aramalardan yalnızca sonuç açtığın ya da arama tuşuna bastığın son 8'i telefonda kalır; Ara'daki “Temizle” ile silinir, yedek dosyasına girmez. Hesap, reklam ya da analitik yok; uygulamanın internet izni de yok.
 
 ## Sorun olursa
 - “Kaydedilemedi.” çubuğu çıkarsa “Yeniden dene”ye dokun; sürerse hemen yedek al.

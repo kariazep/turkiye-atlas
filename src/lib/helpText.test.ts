@@ -1,7 +1,12 @@
 // Kılavuz ayrıştırıcısı: tanıdığı biçimler, reddettikleri ve docs/KULLANIM.md'nin o anki hâli. Sayılar dosyadan türetilir.
 import { describe, expect, it } from 'vitest';
 import guide from '../../docs/KULLANIM.md?raw';
+import { strings } from '../strings';
 import { parseHelpText, type HelpSpan } from './helpText';
+import { MAX_RECENT_SEARCHES } from './prefs/prefs';
+import { MIN_TEXT_WORD_LENGTH } from './searchCore';
+import { ROW_STEP } from './searchState';
+import { toUpperTr } from './turkish';
 
 const plain = (text: string): HelpSpan => ({ text, strong: false });
 const strong = (text: string): HelpSpan => ({ text, strong: true });
@@ -137,5 +142,30 @@ describe('docs/KULLANIM.md', () => {
       .flatMap((block) => (block.kind === 'list' ? block.items : []));
     expect(items).toHaveLength(starting('- ').length);
     expect(items.flatMap(({ children }) => children)).toHaveLength(starting('  - ').length);
+  });
+
+  it('eskiyen cümleler kalmaz: arama yalnızca adda değildir, son aramalar telefonda durur', () => {
+    expect(guide).not.toMatch(/Yalnızca adlar aranır/i);
+    expect(guide).not.toMatch(/arama metni[^.]*unutulur/i);
+    expect(guide).not.toContain('Ara ve Defterim satırlarına yalnızca simge eklenir');
+    expect(guide).not.toContain('Konum yoksa listeler ada göre sıralanır');
+    const notKept = guide.slice(guide.indexOf('## Uygulamanın saklamadıkları'), guide.indexOf('## Sorun olursa'));
+    expect(notKept).toContain(`son ${MAX_RECENT_SEARCHES}'i telefonda kalır`);
+    expect(notKept).toContain(`“${strings.search.clearRecent}” ile silinir`);
+  });
+
+  it('Arama bölümü sonuç gruplarını, sıralamaları ve sayıları ekrandaki adlarıyla yazar', () => {
+    const search = guide.slice(guide.indexOf('## Arama'), guide.indexOf('## Görünüm'));
+    const { byRelevance, byName, byDistance, byProvince, byPriority } = strings.sortOptions;
+    const names = [
+      ...Object.values(strings.search.tierLists).map(toUpperTr),
+      ...[byRelevance, byName, byDistance, byProvince, byPriority],
+      toUpperTr(strings.search.practicalLabel),
+      strings.search.showMore(ROW_STEP),
+      strings.search.clearRecent,
+    ];
+    expect(names.filter((name) => !search.includes(`“${name}”`))).toEqual([]);
+    expect(search).toContain(`en az ${MIN_TEXT_WORD_LENGTH} harfli`);
+    expect(search).toContain(`en çok ${MAX_RECENT_SEARCHES} tane`);
   });
 });
