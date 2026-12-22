@@ -3,6 +3,8 @@
 // dış adresleri, ağ API'lerini ve CSS'teki uzak url() değerlerini bulur; izinli olmayan her biri ihlaldir.
 
 // İzinli adres başlangıçları. Her biri gerekçesiyle; listeye ekleme kartla ve gerekçeyle yapılır.
+// "rest" varsa adres bir JS dizgisinin tamamı olmalı ve önekten sonrası bu desene uymalıdır: dizgi önekte biter, tek bir
+// değişken eklenir (`…/wiki/${id}`) ya da uygulamanın ürettiği biçimde bir kimlik gelir. Başka yol ve sorgu ihlaldir.
 export const ALLOWED_URLS = [
   {
     prefix: 'http://www.w3.org/',
@@ -26,10 +28,12 @@ export const ALLOWED_URLS = [
   },
   {
     prefix: 'https://www.wikidata.org/wiki/',
+    rest: /^(?:Q[1-9]\d*|\$\{[\w$.]+\})?$/,
     reason: 'Kaynak adının dış bağlantısı; yalnızca dokununca sistem tarayıcısında açılır (src/data/atlas/derive.ts, sourceLinks)',
   },
   {
     prefix: 'https://www.openstreetmap.org/',
+    rest: /^(?:(?:node|way|relation)\/\d+|\$\{[\w$.]+\})?$/,
     reason: 'Kaynak adının dış bağlantısı; yalnızca dokununca sistem tarayıcısında açılır (src/data/atlas/derive.ts, sourceLinks)',
   },
   {
@@ -46,6 +50,7 @@ export const NETWORK_APIS = [
   // Küçültülmüş kodda "navigator." ön eki başka bir ada bağlanmış olabilir; bu yüzden yöntem adı aranır.
   { name: 'navigator.sendBeacon', pattern: /(?<![\w$])sendBeacon(?![\w$])/g },
   { name: 'EventSource', pattern: /(?<![\w$])EventSource(?![\w$])/g },
+  { name: 'RTCPeerConnection', pattern: /(?<![\w$])RTCPeerConnection(?![\w$])/g },
 ];
 
 // Derlenmiş dosyalarda izinli ağ API'si geçişleri. Bir geçiş, işaretçi metin aynı dosyada geçişin çevresinde
@@ -76,19 +81,36 @@ export const ALLOWED_API_USES = [
 // Uygulama kodunda (src/) bulunmaması gereken eklenti yolları: yukarıdaki izinlerin dayanağı.
 export const FORBIDDEN_SOURCE_NAMES = ['CapacitorHttp', 'downloadFile'];
 
-const URL_PATTERN = /https?:\/\/[^\s"'`<>()\\{}]+/g;
+// http:// ve https:// (harf büyüklüğüne bakılmaz) her yerde; protokolsüz "//sunucu" yalnızca bir dizginin başında aranır,
+// çünkü başka yerde // yorum satırı ya da düz metindir.
+const URL_PATTERN = /https?:\/\/[^\s"'`<>()\\{}]+|(?<=["'`])\/\/[^\s"'`<>()\\{}]*/gi;
 
-// Metindeki http:// ve https:// adresleri (konumlarıyla).
+// Metindeki adresler (konumlarıyla).
 export function findUrls(text) {
   return [...text.matchAll(URL_PATTERN)].map((match) => ({ url: match[0], index: match.index }));
 }
 
-// Adres izin listesindeyse gerekçesi, değilse null. Önek bir yolla bitmiyorsa (sorgu dizesi), öneki ancak
+// Konumdaki adresle başlayan JS dizgisinin tamamı: açan tırnaktan aynı tırnağa kadar. Adres dizginin başında değilse ya da
+// dizgi kapanmıyorsa null.
+function literalAt(text, index) {
+  const quote = text.charAt(index - 1);
+  if (quote === '' || !'"\'`'.includes(quote)) {
+    return null;
+  }
+  const end = text.indexOf(quote, index);
+  // JSON.parse("…") içindeki dizgelerde kapanan tırnağın önünde kaçış işareti vardır.
+  return end === -1 ? null : text.slice(index, end).replace(/\\$/, '');
+}
+
+// Adres izin listesindeyse gerekçesi, değilse null. literal: adresin içinde durduğu dizginin tamamı (literalAt). Önek bir yolla bitmiyorsa (sorgu dizesi), öneki ancak
 // adresin sonu ya da yeni bir sorgu parametresi (&) izleyebilir: "...?api=1.kotu.com" geçmez.
-export function allowedUrlReason(url) {
+export function allowedUrlReason(url, literal = null) {
   for (const entry of ALLOWED_URLS) {
     if (!url.startsWith(entry.prefix)) {
       continue;
+    }
+    if (entry.rest) {
+      return literal !== null && entry.rest.test(literal.slice(entry.prefix.length)) ? entry.reason : null;
     }
     const next = url.charAt(entry.prefix.length);
     if (entry.prefix.endsWith('/') || next === '' || next === '&' || next === '#') {
@@ -115,14 +137,8 @@ export function collectDataLinks(registry, atlasFiles) {
 // Dizge, açan tırnaktan aynı tırnağa kadar okunur: findUrls'ün parantez ya da boşlukta kestiği daha uzun bir adres
 // geçmez, parantezli bir veri bağlantısı ise bütün hâliyle karşılaştırılır.
 export function dataLinkReason(text, index, dataLinks) {
-  const quote = text.charAt(index - 1);
-  if (quote === '' || !'"\'`'.includes(quote)) {
-    return null;
-  }
-  const end = text.indexOf(quote, index);
-  // JSON.parse("…") içindeki dizgelerde kapanan tırnağın önünde kaçış işareti vardır.
-  const literal = text.slice(index, end === -1 ? index : end).replace(/\\$/, '');
-  return dataLinks.has(literal) ? DATA_LINK_REASON : null;
+  const literal = literalAt(text, index);
+  return literal !== null && dataLinks.has(literal) ? DATA_LINK_REASON : null;
 }
 
 // CSS yorumlarını atar: yorumdaki adres (ör. kitaplığın lisans satırı) bir istek olamaz.
@@ -204,7 +220,7 @@ export function checkBuiltFile(name, text, dataLinks = new Set()) {
   const scanned = kind === 'css' ? stripCssComments(text) : text;
 
   for (const { url, index } of findUrls(scanned)) {
-    const reason = allowedUrlReason(url) ?? (kind === 'js' ? dataLinkReason(scanned, index, dataLinks) : null);
+    const reason = allowedUrlReason(url, literalAt(scanned, index)) ?? (kind === 'js' ? dataLinkReason(scanned, index, dataLinks) : null);
     findings.push({ file: name, kind: 'url', value: url, context: contextAround(scanned, index), reason, violation: reason === null });
   }
 
@@ -251,7 +267,7 @@ export function checkBuiltFile(name, text, dataLinks = new Set()) {
 export function checkSourceFile(name, text) {
   const findings = [];
   for (const { url, index } of findUrls(text)) {
-    const reason = allowedUrlReason(url);
+    const reason = allowedUrlReason(url, literalAt(text, index));
     findings.push({ file: name, kind: 'url', value: url, context: contextAround(text, index), reason, violation: reason === null });
   }
   for (const hit of findNetworkApis(text)) {

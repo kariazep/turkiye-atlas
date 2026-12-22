@@ -11,6 +11,7 @@ import { EMPTY_JOURNAL } from '../lib/journal/model';
 import { strings } from '../strings';
 import { ProvinceScreen } from './ProvinceScreen';
 import { RecordScreen } from './RecordScreen';
+import { FoodLayers } from './record/FoodLayers';
 import { SourceList } from './record/SourceList';
 
 const store = vi.hoisted(() => ({ files: {} as Record<number, unknown> }));
@@ -307,6 +308,29 @@ describe('ölçüt 4: katmanlar', () => {
     expectInOrder(buyList, ['Satış Yeri', 'Üretici Birliği', 'Tescil ettiren · Sivrice', 'Önceden sorulmalı.']);
     expectInOrder(markup, ['Yedim', 'Nerede yenir', 'Nereden alınır', 'Nasıl bulunur', 'Pazarda bulunur.', 'KAYNAKLAR']);
     expect(textOf(markup)).not.toContain(strings.record.noVenues);
+  });
+
+  it('konum varken satış mekânları yakından uzağa ve mesafeli, koordinatsız olan sonda; konum yoksa ada göre', () => {
+    const shops: AtlasVenue[] = [
+      { ...shop, id: '23-a', name: 'Adressiz Satış', lat: null, lon: null },
+      { ...shop, id: '23-b', name: 'Bakkal', lat: 38.9 },
+      { ...shop, id: '23-c', name: 'Çarşı', lat: 38.61 },
+    ];
+    const food: AtlasFood = { ...baseFood, whereToBuy: [{ name: 'Üretici Birliği', kind: 'uretici' }] };
+    const atlas = setAtlas({ foods: [food], venues: shops });
+    const buyList = (position: { lat: number; lon: number } | null) =>
+      listBody(
+        renderToStaticMarkup(<FoodLayers plate={23} atlas={atlas} food={food} position={position} />),
+        'Nereden alınır',
+      ) ?? '';
+
+    const near = buyList({ lat: 38.6, lon: 39.2 });
+    expectInOrder(near, ['Çarşı', '1,1 km · Merkez', 'Bakkal', '33,4 km · Merkez', 'Adressiz Satış', 'Üretici Birliği']);
+    expect(textOf(near).match(/ km · /g)).toHaveLength(2);
+
+    const unknown = buyList(null);
+    expectInOrder(unknown, ['Adressiz Satış', 'Bakkal', 'Çarşı', 'Üretici Birliği']);
+    expect(textOf(unknown)).not.toContain(' km · ');
   });
 
   it('yalnızca bir katman doluysa ötekilerin başlığı yok', () => {

@@ -1,8 +1,8 @@
 // İnternetsizlik denetimi (F1-09, K-023). Kullanım: npm run build && npm run check:offline
 // dist/ altındaki .js, .css ve .html dosyalarını tarar:
-//   - http:// ve https:// adresleri yalnızca izin listesindeyse geçer (scripts/lib/offline-check.mjs);
+//   - http://, https:// ve dizgi başındaki protokolsüz (//sunucu) adresler yalnızca izin listesindeyse geçer (scripts/lib/offline-check.mjs);
 //     kaynak kütüğündeki ve kayıtların links alanındaki adresler de birebir aynıysa izinlidir (veri bağlantısı);
-//   - ağ API'leri (fetch, XMLHttpRequest, WebSocket, navigator.sendBeacon, EventSource) gerekçeli izin yoksa ihlaldir;
+//   - ağ API'leri (fetch, XMLHttpRequest, WebSocket, navigator.sendBeacon, EventSource, RTCPeerConnection) gerekçeli izin yoksa ihlaldir;
 //   - CSS'te uzak url() ve HTML'de uzak src/href ihlaldir; yazı tipleri ve görseller yerelden gelmelidir.
 // Ayrıca uygulama kodunu (src/ testler hariç, capacitor.config.ts, index.html) tarar: ağ API'si ve izinli API geçişlerinin dayanağı olan
 // eklenti yolları (CapacitorHttp, downloadFile) hiç bulunmamalıdır.

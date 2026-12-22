@@ -64,16 +64,95 @@ describe('findUrls ve allowedUrlReason', () => {
   });
 });
 
+describe('Wikidata ve OpenStreetMap bağlantıları', () => {
+  const WIKI = 'https://www.wikidata.org/wiki/';
+  const OSM = 'https://www.openstreetmap.org/';
+  const found = (js) => violations(checkBuiltFile('dist/assets/a.js', js).findings).map((item) => item.value);
+
+  it.each([
+    `url:\`${WIKI}\${n}\``,
+    `url:\`${OSM}\${e.osm}\``,
+    `url:"${WIKI}"+n`,
+    `url:'${OSM}'+r`,
+    `"${WIKI}Q924948"`,
+    `"${OSM}node/1"`,
+    `"${OSM}way/1368099774"`,
+    `"${OSM}relation/398079"`,
+    `JSON.parse("{\\"url\\":\\"${OSM}way/5\\"}")`,
+  ])('uygulamanın ürettiği biçim geçer: %s', (js) => {
+    expect(checkBuiltFile('dist/assets/a.js', js).findings).toHaveLength(1);
+    expect(found(js)).toEqual([]);
+  });
+
+  it.each([
+    `"${OSM}export/x.png?d="+d`,
+    `"${OSM}a.js"`,
+    `"${OSM}way/"+n`,
+    `"${OSM}way/5/history"`,
+    `"${OSM}way/5?d=1"`,
+    `"${OSM}?d="+d`,
+    `\`${OSM}\${n}.png\``,
+    `\`${OSM}export/\${n}\``,
+    `\`${OSM}\${n}?d=\${d}\``,
+    `"${OSM} x"`,
+    `"<img src=${OSM}"+x`,
+    `"${WIKI}Special:EntityData/Q42.json"`,
+    `"${WIKI}Q42.json"`,
+    `"${WIKI}Q42/x"`,
+    `"${WIKI}Q0"`,
+    `\`${WIKI}\${n}?action=raw\``,
+    '"https://www.wikidata.org/w/api.php"',
+    '"https://www.openstreetmap.org.kotu.com/"',
+  ])('başka biçim ihlaldir: %s', (js) => {
+    expect(found(js)).toHaveLength(1);
+  });
+
+  it('uygulama kodundaki önek kullanımı geçer, başka yol geçmez', () => {
+    const source = (path) => violations(checkSourceFile('src/a.ts', `const url = \`${path}\`;`));
+    expect(source(`${WIKI}\${wikidata}`)).toEqual([]);
+    expect(source(`${OSM}\${osm}`)).toEqual([]);
+    expect(source(`${OSM}export/\${osm}`)).toHaveLength(1);
+  });
+});
+
+describe('protokolsüz ve büyük harfli adresler', () => {
+  const found = (js, name = 'dist/assets/a.js') => violations(checkBuiltFile(name, js).findings).map((item) => item.value);
+
+  it.each(['"', "'", '`'])('%s ile açılan dizgide ihlaldir', (quote) => {
+    for (const url of ['//kotu.com/a.png', 'HTTPS://kotu.com/a', 'Http://kotu.com/a']) {
+      expect(found(`a=${quote}${url}${quote}`)).toEqual([url]);
+    }
+  });
+
+  it('parçalı kurulan protokolsüz adres ihlaldir', () => {
+    expect(found('i.src="//"+h')).toEqual(['//']);
+    expect(found('i.src=`//${h}/a.png`')).toEqual(['//$']);
+  });
+
+  it('büyük harfli yazım izin listesine uymaz', () => {
+    expect(found('"HTTP://www.w3.org/2000/svg"')).toEqual(['HTTP://www.w3.org/2000/svg']);
+  });
+
+  it('yorum satırı ve dizgi ortasındaki // sayılmaz', () => {
+    expect(found('// yorum\na=1;//# sourceMappingURL=a.js.map\nb="a//b";c="kesir // bölü"')).toEqual([]);
+  });
+
+  it('uygulama kodunda da ihlaldir', () => {
+    expect(violations(checkSourceFile('src/a.ts', "const a = '//kotu.com/a.png'; // yorum"))).toHaveLength(1);
+  });
+});
+
 describe('findNetworkApis', () => {
-  it('beş ağ API\'sini bulur', () => {
+  it('altı ağ API\'sini bulur', () => {
     const text =
-      'fetch(u);new XMLHttpRequest;new WebSocket(u);navigator.sendBeacon(u,d);new EventSource(u);window.fetch (u)';
+      'fetch(u);new XMLHttpRequest;new WebSocket(u);navigator.sendBeacon(u,d);new EventSource(u);new RTCPeerConnection(c);window.fetch (u)';
     expect(findNetworkApis(text).map((hit) => hit.api)).toEqual([
       'fetch(',
       'XMLHttpRequest',
       'WebSocket',
       'navigator.sendBeacon',
       'EventSource',
+      'RTCPeerConnection',
       'fetch(',
     ]);
   });

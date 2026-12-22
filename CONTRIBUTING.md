@@ -17,6 +17,7 @@ Yeni kayıt eklerken:
 2. Kaydı doğru bölüme ekle: `places` (gezilecek yer), `foods` (lezzet), `venues` (mekân) ya da `buys` (ne alınır). İlk üç bölüm her dosyada vardır; `buys` isteğe bağlıdır, yoksa sen açarsın.
 3. Kullandığın kaynak `src/data/sources.json` dosyasında yoksa onu da ekle.
 4. `npm run validate:atlas` ile denetle.
+5. `npm run coverage` ile `docs/KAPSAM.md` dosyasını yeniden üret ve değişikliğine ekle. İl dosyası değişip bu tablo eski kalırsa `npm test` hata verir.
 
 Şema `src/data/atlas/types.ts`, denetim kuralları `src/data/atlas/validate.ts` dosyasındadır.
 
@@ -33,9 +34,12 @@ Node.js 24 ya da üstü gerekir. `npm install` ile bağımlılıkları kurduktan
 npm run lint
 npm test
 npm run validate:atlas
+npm run coverage -- --check
 npm run build
 npm run check:offline
 ```
+
+`coverage -- --check` dosyayı değiştirmez, yalnızca `docs/KAPSAM.md` güncel mi diye bakar; değilse önce `npm run coverage` çalıştır.
 
 `check:offline` derlenmiş `dist/` klasörüne baktığı için `build`'den sonra çalışır.
 

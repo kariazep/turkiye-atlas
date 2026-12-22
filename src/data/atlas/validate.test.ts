@@ -187,6 +187,11 @@ describe('atlas doğrulayıcı: hatalar', () => {
     expectError((f) => (f.foods[0].sources = ['Kaynak A', ' ']), 'foods[0] (23-ornek-yemek).sources[1]');
   });
 
+  it('aynı kaynak adı iki kez yazılırsa', () => {
+    const { errors } = run((f) => (f.places[0].sources = ['Kaynak A', 'Kaynak B', 'Kaynak A']));
+    expect(errors).toEqual(['places[0] (23-ornek-kale).sources[2]: "Kaynak A" yineleniyor']);
+  });
+
   it('ISO olmayan ya da geçersiz tarih', () => {
     expectError((f) => (f.updatedOn = '2026-13-01'), 'Dosya.updatedOn');
     expectError((f) => (f.places[0].verifiedOn = '12.12.2026'), 'places[0] (23-ornek-kale).verifiedOn');
@@ -247,6 +252,11 @@ describe('atlas doğrulayıcı: uyarılar', () => {
     expect(run((f) => (f.foods[0].verifiedOn = '2024-12-11')).warnings).toEqual([
       'foods[0] (23-ornek-yemek).verifiedOn: raf ömrü doldu (24 ay); yeniden doğrulanmalı',
     ]);
+    // Ne alınır kaydı 24 ay.
+    expect(runWith('buy', { verifiedOn: '2024-12-11' }).warnings).toEqual([
+      'buys[0] (23-ornek-bakir).verifiedOn: raf ömrü doldu (24 ay); yeniden doğrulanmalı',
+    ]);
+    expect(runWith('buy', { verifiedOn: '2024-12-12' }).warnings).toEqual([]);
   });
 });
 
@@ -534,6 +544,29 @@ describe('şema sürüm 2: alan kuralları', () => {
     expectFieldError('food', { whereToBuy: ['Çarşı'] }, 'whereToBuy[0]: nesne olmalı');
     expectFieldError('food', { whereToBuy: [{ kind: 'uretici' }] }, 'whereToBuy[0].name: metin olmalı');
     expectFieldError('food', { whereToBuy: [{ name: 'Çarşı' }] }, 'whereToBuy[0].kind: şunlardan biri');
+  });
+
+  it('şemada olmayan alan her bölümde ve dosya düzeyinde hatadır', () => {
+    for (const target of ['file', 'place', 'food', 'venue', 'buy'] as const) {
+      expect(runWith(target, { acilis: '09.00' }).errors).toEqual([`${WHERE[target]}.acilis: tanınmayan alan`]);
+    }
+    // Başka bölümün alanı da tanınmaz.
+    expect(runWith('venue', { bestMonths: [5] }).errors).toEqual([`${WHERE.venue}.bestMonths: tanınmayan alan`]);
+    // Nesnelerin kalıtımla gelen adları şemada sayılmaz.
+    expect(runWith('place', { toString: 'x' }).errors).toEqual([`${WHERE.place}.toString: tanınmayan alan`]);
+  });
+
+  it('iç nesnelerde şemada olmayan alan hatadır', () => {
+    const cases: [Target, Record<string, unknown>, string][] = [
+      ['food', { registration: { ...REGISTRATION, sinif: 1 } }, 'registration.sinif'],
+      ['buy', { registration: { ...REGISTRATION, sinif: 1 } }, 'registration.sinif'],
+      ['food', { whereToBuy: [BUY_SOURCE, { ...BUY_SOURCE, adres: 'x' }] }, 'whereToBuy[1].adres'],
+      ['place', { links: [{ label: 'Site', url: 'https://example.com/', dil: 'tr' }] }, 'links[0].dil'],
+      ['venue', { ids: { osm: 'way/5', google: 'x' } }, 'ids.google'],
+    ];
+    for (const [target, patch, field] of cases) {
+      expect(runWith(target, patch).errors).toEqual([`${WHERE[target]}.${field}: tanınmayan alan`]);
+    }
   });
 
   it('bozuk ids', () => {

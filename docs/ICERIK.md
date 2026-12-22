@@ -32,8 +32,8 @@ Tabloları okurken:
 |---|---|---|---|---|
 | `schemaVersion` | Şema sürümü | `2` | evet | `2` |
 | `province` | İlin plakası | Tam sayı | evet | `23` |
-| `updatedOn` | Dosyanın son güncellendiği gün | Tarih | evet | `"2026-12-12"` |
-| `contentLevel` | İçerik düzeyi (aşağıda) | `1` ya da `2` | evet | `1` |
+| `updatedOn` | Dosyanın son güncellendiği gün | Tarih | evet | `"2026-12-22"` |
+| `contentLevel` | İçerik düzeyi (aşağıda) | `1` ya da `2` | evet | `2` |
 | `tagline` | İl neyiyle bilinir | Metin, en çok 90 | hayır | `"Kısa bir cümle."` (biçim) |
 | `intro` | İlin kısa tanıtımı | Metin, en çok 500 | hayır | `"İli tanıtan birkaç cümle."` (biçim) |
 | `whenToGo` | Ne zaman gidilir | Metin, en çok 200 | hayır | `"Uygun mevsim ve nedeni."` (biçim) |
@@ -57,7 +57,7 @@ Bu alanlar yer, lezzet, mekân ve ürün kayıtlarının hepsinde aynıdır.
 |---|---|---|---|---|
 | `id` | Kaydın kimliği | Plakayla başlar; yalnızca küçük ASCII harf, rakam ve tire; dört bölümün tamamında bir kez geçer | evet | `"23-harput-kalesi"` |
 | `name` | Kaydın adı | Metin, en çok 280 | evet | `"Harput Kalesi"` |
-| `sources` | Dayandığı kaynakların adları | Ad listesi; her ad kaynak kütüğündekiyle harfi harfine aynı (bölüm 3) | evet | `["Wikipedia (en)", "OpenStreetMap"]` |
+| `sources` | Dayandığı kaynakların adları | Ad listesi; her ad kaynak kütüğündekiyle harfi harfine aynı (bölüm 3) | evet | `["Türk Patent Coğrafi İşaretler Portalı", "Gazete Vatan", "Küre Ansiklopedi"]` (Keban Biberi'nin yayımlanmış kaydından) |
 | `verifiedOn` | Bilgiyi son doğruladığın gün | Tarih | evet | `"2026-12-12"` |
 | `hook` | Kanca: neden gidilir ya da neden tadılır | Metin, en çok 90; kaydın adını içermez (bölüm 4) | hayır | `"Neden gidildiğini söyleyen tek cümle."` (biçim) |
 | `priority` | Öncelik etiketi | Kapalı liste (2.7); yalnızca yer ve lezzette kullanılır (bölüm 5) | hayır | `"vakit-varsa"` (biçim) |
@@ -92,16 +92,16 @@ Açılış saati ve ücret tutarı için alan yoktur.
 | `category` | Lezzetin türü | Kapalı liste (2.7) | evet | `"icecek"` |
 | `registered` | Türk Patent'te tescilli mi | `true` ya da `false` | evet | `true` |
 | `registrationType` | Tescil türü | Kapalı liste (2.7); tescil yoksa `null` | evet | `"mahreç"` |
-| `description` | Ne olduğu, nasıl yapıldığı | Metin, en çok 280 | evet | `"Elazığ'da yetişen erkenci bir sofralık üzüm. …"` |
-| `ingredients` | Ana malzemeler | 1–6 madde, her biri en çok 30 | hayır | `["ince bulgur", "yağsız kıyma", "kuru nane"]` (Harput Köftesi'nin yayımlanmış metninden) |
+| `description` | Ne olduğu, nasıl yapıldığı | Metin, en çok 280 | evet | `"Uzun, sarı ya da açık yeşil taneli, ince kabuklu ve sulu bir sofralık üzüm. …"` (Elazığ Tahannebi Üzümü'nün yayımlanmış kaydından) |
+| `ingredients` | Ana malzemeler | 1–6 madde, her biri en çok 30 | hayır | `["Yağsız kıyma", "İnce bulgur", "Kuru reyhan", "Soğan", "Salça", "Tereyağı"]` (Harput Köftesi'nin yayımlanmış kaydından) |
 | `origin` | Kökeni ve adının öyküsü | Metin, en çok 280 | hayır | `"Adın nereden geldiği."` (biçim) |
-| `whenEaten` | Ne zaman yenir | Metin, en çok 140 | hayır | `"Genellikle kahvaltıda yenir."` (Patila'nın yayımlanmış metninden) |
-| `howEaten` | Nasıl yenir | Metin, en çok 140 | hayır | `"Sıcak olarak ekmekle yenir."` (Palu Tava'nın yayımlanmış metninden) |
+| `whenEaten` | Ne zaman yenir | Metin, en çok 140 | hayır | `"Kahvaltıda ve çay saatlerinde yenir."` (Patila'nın yayımlanmış kaydından) |
+| `howEaten` | Nasıl yenir | Metin, en çok 140 | hayır | `"Sıcak servis edilir; ekmek ya da pideyle yenir."` (Palu Tava'nın yayımlanmış kaydından) |
 | `variants` | Çeşitlemeleri | Metin, en çok 140 | hayır | `"Öteki yapılışları."` (biçim) |
 | `months` | Tarım ürününün mevsimi | Ay listesi (2.8) | hayır | `[7, 8, 9]` (biçim) |
 | `registration` | Tescil künyesi | Nesne (aşağıda); yalnızca `registered` değeri `true` iken | hayır | aşağıda |
 | `whereToBuy` | Nereden alınır | 1–3 satış kaynağı (aşağıda) | hayır | aşağıda |
-| `howToFind` | Bir adres yoksa nasıl bulunur | Metin, en çok 140 | hayır | `"Mevsiminde pazarlarda bulunur."` (Keban Biberi'nin yayımlanmış metninden) |
+| `howToFind` | Bir adres yoksa nasıl bulunur | Metin, en çok 140 | hayır | `"Yalnızca temmuz ortası ile ağustos sonu arasında taze bulunur; çabuk bozulduğu için raf ömrü kısadır."` (Elazığ Tahannebi Üzümü'nün yayımlanmış kaydından) |
 
 Düzey 2'deki ilde her lezzet için ona nasıl ulaşılacağı yazılır. Şu üç yoldan en az biri gerekir; öncelik sırası da budur:
 1. Lezzeti sunan, `yeme-icme` rolünde bir mekân.
@@ -369,6 +369,8 @@ Her kaydın bir raf ömrü vardır. Süre `verifiedOn` tarihinden başlar.
 - `ids` ya da `links` biçimi bozuk.
 - Aynı bölümde aynı adı taşıyan iki kayıt. Türkçe büyük ve küçük harf farkına bakılmaz.
 - Kaynak kütüğünde olmayan kaynak adı.
+- Bir kaydın `sources` listesinde aynı adın iki kez geçmesi.
+- Şemada olmayan alan adı; dosya düzeyinde, kayıtta ve iç nesnelerde (`registration`, `whereToBuy`, `links`, `ids`).
 - İlinin sınırı dışına düşen koordinat. Haritadaki sınırlar kaba olduğu için sınıra yaklaşık 10 km'ye kadar yakın nokta kabul edilir.
 
 **Yalnızca düzey 2'de hata**

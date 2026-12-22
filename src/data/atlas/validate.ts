@@ -24,10 +24,17 @@ import {
   REGISTRATION_TYPES,
   STATUSES,
   VENUE_ROLES,
+  type AtlasBuy,
   type AtlasFile,
   type AtlasFood,
+  type AtlasPlace,
   type AtlasValidationResult,
+  type AtlasVenue,
+  type BuySource,
   type Fee,
+  type RecordIds,
+  type RecordLink,
+  type Registration,
 } from './types.ts';
 
 // Seçenek verilmezse ilgili kural çalışmaz.
@@ -74,6 +81,89 @@ const STYLE_WORDS = ['eşsiz', 'büyüleyici', 'kaçırılmamalı', 'muhteşem',
 const RECORD_TEXT_FIELDS = ['hook', 'why', 'description', 'origin', 'whenEaten', 'howEaten', 'variants', 'howToFind'];
 const FILE_TEXT_FIELDS = ['tagline', 'intro', 'whenToGo'];
 
+// Şemadaki alan adları; başka ad hatadır. Türlerle eşleşir: types.ts'e eklenen ya da oradan silinen alan burada
+// derleme hatası verir.
+type Fields<T> = Record<keyof T, true>;
+type SectionRecords = { places: AtlasPlace; foods: AtlasFood; venues: AtlasVenue; buys: AtlasBuy };
+type SectionName = keyof SectionRecords;
+
+const FILE_FIELDS: Fields<AtlasFile> = {
+  schemaVersion: true,
+  province: true,
+  updatedOn: true,
+  contentLevel: true,
+  tagline: true,
+  intro: true,
+  whenToGo: true,
+  bestMonths: true,
+  badges: true,
+  places: true,
+  foods: true,
+  venues: true,
+  buys: true,
+};
+// Dört bölümün ortak alanları.
+const COMMON_FIELDS: Record<keyof AtlasPlace & keyof AtlasFood & keyof AtlasVenue & keyof AtlasBuy, true> = {
+  id: true,
+  name: true,
+  sources: true,
+  verifiedOn: true,
+  hook: true,
+  priority: true,
+  status: true,
+  ids: true,
+  badges: true,
+  links: true,
+};
+const RECORD_FIELDS: { [S in SectionName]: Fields<SectionRecords[S]> } = {
+  places: {
+    ...COMMON_FIELDS,
+    district: true,
+    kind: true,
+    lat: true,
+    lon: true,
+    why: true,
+    bestMonths: true,
+    duration: true,
+    fee: true,
+    museumCard: true,
+    kids: true,
+    access: true,
+  },
+  foods: {
+    ...COMMON_FIELDS,
+    category: true,
+    registered: true,
+    registrationType: true,
+    description: true,
+    ingredients: true,
+    origin: true,
+    whenEaten: true,
+    howEaten: true,
+    variants: true,
+    months: true,
+    registration: true,
+    whereToBuy: true,
+    howToFind: true,
+  },
+  venues: {
+    ...COMMON_FIELDS,
+    district: true,
+    address: true,
+    lat: true,
+    lon: true,
+    foods: true,
+    why: true,
+    founded: true,
+    role: true,
+  },
+  buys: { ...COMMON_FIELDS, kind: true, description: true, registration: true, whereToBuy: true },
+};
+const IDS_FIELDS: Fields<RecordIds> = { wikidata: true, osm: true };
+const LINK_FIELDS: Fields<RecordLink> = { label: true, url: true };
+const REGISTRATION_FIELDS: Fields<Registration> = { no: true, date: true, holder: true, area: true, group: true };
+const BUY_SOURCE_FIELDS: Fields<BuySource> = { name: true, kind: true, district: true, note: true };
+
 type Rec = Record<string, unknown>;
 type Report = (field: string, message: string) => void;
 
@@ -99,6 +189,13 @@ function lowerTr(value: string): string {
 // Bir nesnenin alan denetimleri. "opt" ile başlayanlar isteğe bağlı alan içindir: alan yoksa sessiz kalır,
 // null değeri hata sayar.
 function fieldChecks(rec: Rec, err: Report) {
+  // Şemada olmayan alan adları.
+  const onlyFields = (allowed: Record<string, true>) => {
+    for (const field of Object.keys(rec)) {
+      if (!Object.hasOwn(allowed, field)) err(field, 'tanınmayan alan');
+    }
+  };
+
   // Zorunlu metin.
   const text = (field: string, max = MAX_TEXT_LENGTH, allowEmpty = false) => {
     const value = rec[field];
@@ -210,6 +307,7 @@ function fieldChecks(rec: Rec, err: Report) {
   const optRegistration = () => {
     const registration = optObject('registration');
     if (!registration) return;
+    registration.onlyFields(REGISTRATION_FIELDS);
     const { no } = registration.rec;
     if (!Number.isInteger(no) || (no as number) < 1) {
       registration.err('no', 'pozitif tam sayı olmalı');
@@ -222,6 +320,7 @@ function fieldChecks(rec: Rec, err: Report) {
 
   const optWhereToBuy = () => {
     for (const source of optObjects('whereToBuy', MAX_BUY_SOURCES)) {
+      source.onlyFields(BUY_SOURCE_FIELDS);
       source.text('name', MAX_BUY_SOURCE_NAME_LENGTH);
       source.oneOf('kind', BUY_SOURCE_KINDS);
       source.optText('district', MAX_TEXT_LENGTH);
@@ -232,6 +331,7 @@ function fieldChecks(rec: Rec, err: Report) {
   return {
     rec,
     err,
+    onlyFields,
     text,
     oneOf,
     date,
@@ -255,6 +355,7 @@ function fieldChecks(rec: Rec, err: Report) {
 interface FieldChecks {
   rec: Rec;
   err: Report;
+  onlyFields: (allowed: Record<string, true>) => void;
   text: (field: string, max?: number, allowEmpty?: boolean) => void;
   oneOf: (field: string, allowed: readonly string[]) => void;
   date: (field: string) => void;
@@ -292,6 +393,7 @@ export function validateAtlas(
   const fileErr: Report = (field, message) => errors.push(`Dosya.${field}: ${message}`);
   const fileWarn: Report = (field, message) => warnings.push(`Dosya.${field}: ${message}`);
   const file = fieldChecks(root, fileErr);
+  file.onlyFields(FILE_FIELDS);
 
   if (root.schemaVersion !== ATLAS_SCHEMA_VERSION) {
     fileErr('schemaVersion', `${ATLAS_SCHEMA_VERSION} olmalı`);
@@ -329,7 +431,7 @@ export function validateAtlas(
   const located: { id: string; lat: number; lon: number }[] = [];
 
   // Tek bir kaydın ortak alanlarını denetler; dönen fonksiyonlar bölümün kendi alanlarında kullanılır.
-  function checkRecord(section: string, index: number, item: unknown) {
+  function checkRecord(section: SectionName, index: number, item: unknown) {
     if (!isRecord(item)) {
       errors.push(`${section}[${index}]: kayıt bir nesne olmalı`);
       return null;
@@ -340,6 +442,7 @@ export function validateAtlas(
     const err: Report = (field, message) => errors.push(`${where}.${field}: ${message}`);
     const warn: Report = (field, message) => warnings.push(`${where}.${field}: ${message}`);
     const checks = fieldChecks(rec, err);
+    checks.onlyFields(RECORD_FIELDS[section]);
 
     // Kimlik
     if (id === '') {
@@ -424,6 +527,9 @@ export function validateAtlas(
         if (options.sourceNames && !options.sourceNames.has(source)) {
           err(`sources[${i}]`, `"${source}" kaynak kütüğünde yok`);
         }
+        if (sources.indexOf(source) !== i) {
+          err(`sources[${i}]`, `"${source}" yineleniyor`);
+        }
       });
       if (sources.length === 1) {
         if (strict) {
@@ -449,6 +555,7 @@ export function validateAtlas(
 
     const ids = checks.optObject('ids');
     if (ids) {
+      ids.onlyFields(IDS_FIELDS);
       const { wikidata, osm } = ids.rec;
       if (wikidata === undefined && osm === undefined) {
         err('ids', 'en az bir kimlik (wikidata ya da osm) içermeli');
@@ -462,6 +569,7 @@ export function validateAtlas(
     }
 
     for (const link of checks.optObjects('links', MAX_LINKS)) {
+      link.onlyFields(LINK_FIELDS);
       link.text('label', MAX_LINK_LABEL_LENGTH);
       const { url } = link.rec;
       if (typeof url !== 'string' || !HTTPS_PATTERN.test(url)) {
