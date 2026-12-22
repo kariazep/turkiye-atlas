@@ -108,6 +108,16 @@ export const strings = {
     label: 'İlçe',
     all: 'Tüm ilçeler',
   },
+  // Günün kaydı (Yakınımda), "Bu ay" ve "Şansıma" (Ara, yazmadan önce).
+  discover: {
+    dailyLabel: 'GÜNÜN KAYDI',
+    dailyListLabel: 'Günün kaydı',
+    // Ay 1–12: "BU AY · TEMMUZ".
+    monthLabel: (month: number) => `BU AY${SEPARATOR}${toUpperTr(MONTH_FORMS[month - 1][0])}`,
+    showAll: (count: number) => `Tümünü gör (${count})`,
+    lucky: 'Şansıma',
+    luckyHint: 'Gitmediğin rastgele bir kaydı açar.',
+  },
   nearby: {
     title: 'Yakınımda',
     // "20 KM İÇİNDE 14 KAYIT".

@@ -2,7 +2,7 @@
 // Yakınımda'nın tür ve durum çipleri: düğmelerin işleyicileri JSX üretilirken yakalanıp doğrudan çağrılır (DOM yok).
 import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { chipClass } from '../components/Chip';
 import { foodsForVenue, getAtlas, sortByName, venuesForFood } from '../data/atlas/lookup';
 import { filterNearby, nearbyRecords, nearestRecord, type NearbyFilters } from '../data/atlas/nearby';
@@ -107,11 +107,22 @@ function list(markup: string, label: string): { hrefs: string[]; metas: string[]
 
 const DISTANCE_PREFIX = /^\d[\d.]*(,\d)? k?m · /;
 
+// Yakınımda'daki günün kaydı tarihe bağlıdır.
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date(2026, 11, 22, 12));
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+});
+
 describe('Yakınımda: konum yokken durumlar', () => {
   it('idle: yalnızca başlık', () => {
     const main = mainRegion(render(<NearbyScreen />, IDLE_STATE));
     expect(main).toContain(`>${esc(strings.nearby.title)}</h1>`);
-    expect(main).not.toContain('<button');
+    // Tek düğme günün kaydının dairesidir.
+    expect(buttonTags(main)).toHaveLength(1);
     expect(main).not.toContain('<h2');
     expect(main).not.toContain('role="status"');
     expect(main).not.toContain('KM İÇİNDE');
@@ -136,7 +147,8 @@ describe('Yakınımda: konum yokken durumlar', () => {
       expect(button).toContain('bg-accent');
       expect(button).toContain('text-on-accent');
       expect(button).toContain('min-h-touch ');
-      expect(buttonTags(main)).toHaveLength(1);
+      // Öteki düğme günün kaydının dairesidir.
+      expect(buttonTags(main)).toHaveLength(2);
       expect(main).toContain(`href="#/iller"`);
       expect(main).toContain(`>${esc(strings.nearby.goToProvinces)}</a>`);
       expect(main).not.toContain('KM İÇİNDE');
@@ -159,7 +171,8 @@ describe('Yakınımda: konum yokken durumlar', () => {
     const main = mainRegion(render(<NearbyScreen />, { ...IDLE_STATE, status: 'locating' }));
     expect(main).toContain(`<p role="status"`);
     expect(main).toContain(`>${esc(strings.nearby.locating)}</p>`);
-    expect(main).not.toContain('<button');
+    // Tek düğme günün kaydının dairesidir.
+    expect(buttonTags(main)).toHaveLength(1);
   });
 });
 

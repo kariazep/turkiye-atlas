@@ -1,7 +1,7 @@
 // Yakınımda ve Ara: sonuç sayısının ekran okuyucuya duyurulması, "Süzgeçleri sıfırla"dan ve aramayı temizledikten
 // sonraki odak. Gerçek react-dom istemcisi küçük bir DOM taklidiyle çalışır; ekran okuyucunun okuyuşu telefonda denenir.
 import { act, type ReactNode } from 'react';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { mount, page, type FakeNode } from './dom.testHelper';
 import { readyState } from '../lib/journal/controller';
 import { EMPTY_JOURNAL } from '../lib/journal/model';
@@ -18,12 +18,16 @@ import { SearchScreen } from './SearchScreen';
 let cleanup: (() => void)[] = [];
 
 beforeEach(() => {
+  // Yakınımda'daki günün kaydı tarihe bağlıdır.
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date(2026, 11, 22, 12));
   page.activeElement = page.body;
 });
 
 afterEach(() => {
   cleanup.forEach((run) => run());
   cleanup = [];
+  vi.useRealTimers();
 });
 
 const ELAZIG = { lat: 38.6748, lon: 39.2225 };

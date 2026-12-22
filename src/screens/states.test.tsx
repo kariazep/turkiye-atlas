@@ -1,7 +1,7 @@
 // F1-09: ekran durumları ve küçük ekran (360 CSS piksel). Sunucu tarafı çizimle; görünüm telefonda ayrıca denenir.
 import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getAtlas } from '../data/atlas/lookup';
 import type { AtlasFile } from '../data/atlas/types';
 import { provinces, type Province } from '../data/provinces';
@@ -64,6 +64,16 @@ const SCREENS: [string, ReactNode][] = [
   ['Ayarlar', <SettingsScreen />],
   ['Kaynaklar', <SourcesScreen />],
 ];
+
+// Yakınımda'daki günün kaydı tarihe bağlıdır.
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date(2026, 11, 22, 12));
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 describe('küçük ekran: uzun kelime ekranı yana taşırmaz', () => {
   it.each(SCREENS)('%s: ekran gövdesi satıra sığmayan kelimeyi böler', (_name, node) => {

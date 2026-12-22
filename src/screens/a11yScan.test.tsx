@@ -1,7 +1,7 @@
 // Erişilebilirlik taramaları: bütün ekranlar, anlamlı durumlarıyla. Kurallar ve istisnalar a11yRules.testHelper.ts'te.
 import { act, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it, vi } from 'vitest';
 import { mount, page } from './dom.testHelper';
 import { IntroProvider } from '../components/Intro';
 import { DeleteVisit, MarkSheetProvider } from '../components/MarkSheet';
@@ -53,6 +53,13 @@ import { SearchScreen } from './SearchScreen';
 import { RestoreConfirmPanel, SettingsScreen } from './SettingsScreen';
 import { SourcesScreen } from './SourcesScreen';
 import { WhatsNewScreen } from './WhatsNewScreen';
+
+// Günün kaydı ve "Bu ay" tarihe bağlıdır; ekranlar dosya yüklenirken, "Bu ay"da kaydı olan bir ayda çizilir.
+vi.useFakeTimers({ toFake: ['Date'] });
+vi.setSystemTime(new Date(2027, 6, 15, 12));
+afterAll(() => {
+  vi.useRealTimers();
+});
 
 const elazig = provinces[22] as Province;
 const adana = provinces[0] as Province;
@@ -299,6 +306,9 @@ describe('taranan ekranlar', () => {
     expect(INTRO.map(([title]) => texts(`tanıtım: ${title}`, 'h2').at(-1))).toEqual(strings.intro.steps.map(({ title }) => title));
     expect(texts('işaret sayfası: lezzet formu, mekân kutusuyla', 'label')).toContain(strings.mark.markVenueToo);
     expect(texts('işaret sayfası: yeni ziyaret formu', 'textarea')).toHaveLength(1);
+    for (const [state] of SCREENS.nearby) {
+      expect(texts(`nearby: ${state}`, 'p'), state).toContain(strings.discover.dailyLabel);
+    }
     expect(texts('nearby: süzgeçle boş', 'button')).toContain(strings.search.resetFilters);
     expect(texts('search: süzgeçle sonuç yok', 'button')).toContain(strings.search.resetFilters);
     expect(texts('journal: kaydetme hatası', 'button')).toContain(strings.journal.retrySave);

@@ -1,7 +1,7 @@
 // Küçük çizimler: biçimleri ve hangi boş durumda göründükleri. Çizginin kendisi föyde gözle denetlenir.
 import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { EmptyArt, type ArtName } from '../components/EmptyArt';
 import { createJournalController, readyState } from '../lib/journal/controller';
 import { EMPTY_JOURNAL, type JournalRecord } from '../lib/journal/model';
@@ -86,6 +86,16 @@ function searchScreen(query: string, filtered = false) {
     </SearchProvider>,
   );
 }
+
+// Yakınımda'daki günün kaydı tarihe bağlıdır.
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date(2026, 11, 22, 12));
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 describe('küçük çizimler', () => {
   for (const name of NAMES) {

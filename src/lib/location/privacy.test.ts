@@ -20,6 +20,7 @@ function importsOf(code: string): string[] {
 
 // Ekrandan bağımsız saf modüller; konum gerekiyorsa işleve dışarıdan verilir.
 const PURE_MODULES = [
+  '/src/lib/discover.ts',
   '/src/lib/excerpt.ts',
   '/src/lib/provinceSort.ts',
   '/src/lib/searchCore.ts',

@@ -67,11 +67,14 @@ export function isOnlyProvinceFiltered(filters: AtlasFilters): boolean {
   return isDefaultAtlasFilters({ ...filters, province: 'all' });
 }
 
+// "Bu ay": yerde en iyi aylar, lezzette mevsim verilen ayı (1–12) içeriyor mu.
+export function matchesMonth({ type, record }: RecordHit, month: number): boolean {
+  const months = type === 'yer' ? record.bestMonths : type === 'lezzet' ? record.months : undefined;
+  return months?.includes(month) ?? false;
+}
+
 const PRACTICAL_MATCHERS: Readonly<Record<PracticalFilter, (hit: RecordHit, month: number) => boolean>> = {
-  thisMonth: ({ type, record }, month) => {
-    const months = type === 'yer' ? record.bestMonths : type === 'lezzet' ? record.months : undefined;
-    return months?.includes(month) ?? false;
-  },
+  thisMonth: matchesMonth,
   free: ({ type, record }) => type === 'yer' && record.fee === 'ucretsiz',
   museumCard: ({ type, record }) => type === 'yer' && record.museumCard === true,
   kids: ({ type, record }) => type === 'yer' && record.kids === 'uygun',

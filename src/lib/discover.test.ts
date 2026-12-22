@@ -1,0 +1,261 @@
+// Günün kaydı, "Bu ay" ve "Şansıma": adaylar, tarih özetinden seçim, ayın kayıtları, rastgele gidilmemiş kayıt.
+import { describe, expect, it } from 'vitest';
+import { atlasByPlate } from '../data/atlas/index';
+import type { AtlasFile, AtlasFood, AtlasPlace, AtlasVenue } from '../data/atlas/types';
+import {
+  discoverCandidates,
+  randomUnvisited,
+  recordOfTheDay,
+  recordsOfMonth,
+  type DiscoverRecord,
+} from './discover';
+import { EMPTY_JOURNAL, addVisit, setWish, todayIso, type Journal } from './journal/model';
+import { fnv1a } from './prefs/prefs';
+import { allHits, type AtlasSource } from './search';
+import { DEFAULT_ATLAS_FILTERS, matchesFilters } from './searchFilters';
+import { strings } from '../strings';
+
+// Gerçek veriye bağlı beklentiler (içerik değişince burası güncellenir).
+const REAL = {
+  december: ['Hazarbaba Kayak Merkezi'],
+  julyCount: 6,
+  julyFirst: ['Buzluk Mağarası', 'Hazar Gölü', 'Elazığ Vişnesi'],
+};
+const TODAY = '2026-12-22';
+
+const base = { sources: ['Örnek'], verifiedOn: TODAY };
+const place = (id: string, patch: Partial<AtlasPlace> = {}): AtlasPlace => ({
+  ...base,
+  id,
+  name: id,
+  district: 'Merkez',
+  kind: 'kale',
+  lat: 38,
+  lon: 39,
+  why: 'Neden',
+  ...patch,
+});
+const food = (id: string, patch: Partial<AtlasFood> = {}): AtlasFood => ({
+  ...base,
+  id,
+  name: id,
+  category: 'yemek',
+  registered: false,
+  registrationType: null,
+  description: 'Tarif',
+  ...patch,
+});
+const venue = (id: string): AtlasVenue => ({
+  ...base,
+  id,
+  name: id,
+  district: 'Merkez',
+  address: 'Adres',
+  lat: null,
+  lon: null,
+  foods: [],
+  why: 'Neden',
+});
+const atlas = (province: number, patch: Partial<AtlasFile> = {}): AtlasFile => ({
+  schemaVersion: 2,
+  province,
+  updatedOn: TODAY,
+  contentLevel: 1,
+  places: [],
+  foods: [],
+  venues: [],
+  ...patch,
+});
+
+// Örnek veride durum yazılı kayıt, mekân ve "Ne alınır" da vardır.
+const sample = (): AtlasSource => ({
+  1: atlas(1, { places: [place('01-b'), place('01-a')], foods: [food('01-c')] }),
+  10: atlas(10, {
+    places: [place('10-kapali', { status: 'kapandi' }), place('10-z')],
+    foods: [food('10-gecici', { status: 'gecici-kapali' }), food('10-a')],
+    venues: [venue('10-mekan')],
+    buys: [{ ...base, id: '10-alinir', name: 'Bakır', kind: 'el-sanati', description: 'Tepsi' }],
+  }),
+});
+const SAMPLE_IDS = ['01-a', '01-b', '01-c', '10-z', '10-a'];
+// Hepsi durumu yazılı ya da mekân: aday yok.
+const NONE: AtlasSource = { 1: atlas(1, { places: [place('01-a', { status: 'kapandi' })], venues: [venue('01-m')] }) };
+
+const ids = (records: readonly DiscoverRecord[]) => records.map(({ record }) => record.id);
+const names = (records: readonly DiscoverRecord[]) => records.map(({ record }) => record.name);
+const visitAll = (records: readonly DiscoverRecord[]): Journal =>
+  records.reduce((journal, { type, record }) => addVisit(journal, type, record.id, TODAY), EMPTY_JOURNAL);
+// 1 Aralık 2026'dan başlayarak ardışık günler.
+const days = (count: number) => Array.from({ length: count }, (_, index) => todayIso(new Date(2026, 11, 1 + index, 12)));
+
+// Yazma denemesi hata versin.
+function deepFreeze<T>(value: T): T {
+  if (typeof value === 'object' && value !== null && !Object.isFrozen(value)) {
+    Object.freeze(value);
+    Object.values(value).forEach(deepFreeze);
+  }
+  return value;
+}
+
+describe('adaylar', () => {
+  it('durumu yazılmamış yer ve lezzetlerdir; mekân ve "Ne alınır" girmez; sıra plaka, tür, kimlik', () => {
+    const candidates = discoverCandidates(sample());
+    expect(ids(candidates)).toEqual(SAMPLE_IDS);
+    expect(candidates.map(({ type, plate }) => [type, plate])).toEqual([
+      ['yer', 1],
+      ['yer', 1],
+      ['lezzet', 1],
+      ['yer', 10],
+      ['lezzet', 10],
+    ]);
+  });
+
+  it('sıra girdinin sırasından bağımsızdır', () => {
+    const { 1: first, 10: second } = sample();
+    const flip = (file: AtlasFile): AtlasFile => ({
+      ...file,
+      places: [...file.places].reverse(),
+      foods: [...file.foods].reverse(),
+    });
+    // Metin anahtarlar ekleme sırasıyla gezilir: iller de ters sırada gelir.
+    const shuffled = { b: flip(second), a: flip(first) } as unknown as AtlasSource;
+    expect(ids(discoverCandidates(shuffled))).toEqual(SAMPLE_IDS);
+  });
+
+  it('gerçek veride bütün illerin durumu yazılmamış yer ve lezzetleridir', () => {
+    const open = Object.values(atlasByPlate).flatMap(({ places, foods }) => [...places, ...foods].filter(({ status }) => !status));
+    const candidates = discoverCandidates();
+    expect(candidates).toHaveLength(open.length);
+    expect(new Set(candidates.map(({ plate }) => plate)).size).toBe(81);
+  });
+
+  it('aynı atlas için bir kez kurulur', () => {
+    const source = sample();
+    expect(discoverCandidates(source)).toBe(discoverCandidates(source));
+    expect(discoverCandidates()).toBe(discoverCandidates(atlasByPlate));
+  });
+});
+
+describe('günün kaydı', () => {
+  it('tarih özetinin aday sayısına bölümünden kalandaki adaydır; aynı gün ve atlasla hep aynıdır', () => {
+    const candidates = discoverCandidates();
+    for (const day of days(5)) {
+      const found = recordOfTheDay(day);
+      expect(found).toBe(candidates[Number.parseInt(fnv1a(day), 16) % candidates.length]);
+      expect(recordOfTheDay(day)).toBe(found);
+    }
+    expect(recordOfTheDay(TODAY, sample())).toEqual(recordOfTheDay(TODAY, sample()));
+  });
+
+  it('ardışık 30 günde en az 25 ayrı kayıt çıkar', () => {
+    const found = days(30).map((day) => recordOfTheDay(day));
+    expect(new Set(found).size).toBeGreaterThanOrEqual(25);
+    expect(found).not.toContain(undefined);
+  });
+
+  it('aday yoksa sonuç yoktur', () => {
+    expect(recordOfTheDay(TODAY, NONE)).toBeUndefined();
+    expect(recordOfTheDay(TODAY, {})).toBeUndefined();
+  });
+});
+
+describe('bu ayın kayıtları', () => {
+  it('gerçek veride aralık, temmuz ve nisan', () => {
+    expect(names(recordsOfMonth(12))).toEqual(REAL.december);
+    const july = names(recordsOfMonth(7));
+    expect(july).toHaveLength(REAL.julyCount);
+    expect(july.slice(0, 3)).toEqual(REAL.julyFirst);
+    expect(recordsOfMonth(4)).toEqual([]);
+  });
+
+  it('yerde en iyi aylara, lezzette mevsime bakar; durumu yazılı kayıt girmez; sıra öncelik, sonra ad', () => {
+    const source: AtlasSource = {
+      1: atlas(1, {
+        places: [
+          place('yok', { name: 'Ada', bestMonths: [5] }),
+          place('merakli', { name: 'Bağ', bestMonths: [5], priority: 'meraklisina' }),
+          place('kapali', { name: 'Alan', bestMonths: [5], priority: 'mutlaka', status: 'gecici-kapali' }),
+          place('baska-ay', { name: 'Ab', bestMonths: [6] }),
+          place('aysiz', { name: 'Aa' }),
+          place('mutlaka-2', { name: 'Şelale', bestMonths: [4, 5], priority: 'mutlaka' }),
+        ],
+        foods: [
+          food('vakit', { name: 'Armut', months: [5], priority: 'vakit-varsa' }),
+          food('mutlaka-1', { name: 'Çilek', months: [5, 6], priority: 'mutlaka' }),
+          food('yok-2', { name: 'Zerdali', months: [5] }),
+        ],
+      }),
+    };
+    expect(ids(recordsOfMonth(5, source))).toEqual(['mutlaka-1', 'mutlaka-2', 'vakit', 'merakli', 'yok', 'yok-2']);
+  });
+
+  it('Ara\'nın "Bu ay" süzgeciyle aynı kayıtları verir', () => {
+    for (let month = 1; month <= 12; month += 1) {
+      const filtered = allHits(atlasByPlate).filter(
+        (hit) => !hit.record.status && matchesFilters(hit, { ...DEFAULT_ATLAS_FILTERS, thisMonth: true }, EMPTY_JOURNAL, month),
+      );
+      expect(ids(recordsOfMonth(month)).sort(), String(month)).toEqual(filtered.map(({ record }) => record.id).sort());
+    }
+  });
+});
+
+describe('rastgele gidilmemiş kayıt', () => {
+  const source = sample();
+  const candidates = discoverCandidates(source);
+
+  it('verilen sayıya göre seçer; 0 ilk, 1\'e yakın sayı son adaydır ve sınır dışına çıkılmaz', () => {
+    const pick = (random: number) => randomUnvisited(EMPTY_JOURNAL, random, source)?.record.id;
+    expect([0, 0.2, 0.5, 0.79, 0.8].map(pick)).toEqual(['01-a', '01-b', '01-c', '10-z', '10-a']);
+    expect(pick(0.5)).toBe(pick(0.5));
+    expect(pick(1 - Number.EPSILON / 2)).toBe('10-a');
+    const real = discoverCandidates();
+    expect(randomUnvisited(EMPTY_JOURNAL, 0)).toBe(real[0]);
+    expect(randomUnvisited(EMPTY_JOURNAL, 1 - Number.EPSILON / 2)).toBe(real.at(-1));
+  });
+
+  it('ziyareti olan kayıt çıkmaz, istek listesindeki çıkar', () => {
+    const [first, second, ...rest] = candidates;
+    const journal = setWish(visitAll([first, ...rest]), second.type, second.record.id, true, TODAY);
+    for (const random of [0, 0.5, 0.99]) {
+      expect(randomUnvisited(journal, random, source)).toBe(second);
+    }
+  });
+
+  it('hepsi gidilmişse ya da aday yoksa sonuç yoktur', () => {
+    expect(randomUnvisited(visitAll(candidates), 0, source)).toBeUndefined();
+    expect(randomUnvisited(EMPTY_JOURNAL, 0, NONE)).toBeUndefined();
+  });
+});
+
+describe('saflık', () => {
+  it('girdiler değişmez', () => {
+    const source = deepFreeze(sample());
+    const journal = deepFreeze(visitAll(discoverCandidates(source).slice(0, 1)));
+    recordOfTheDay(TODAY, source);
+    recordsOfMonth(5, source);
+    expect(randomUnvisited(journal, 0, source)?.record.id).toBe('01-b');
+  });
+
+  it('modül tarihi ve rastgele sayıyı üretmez; ağa, dosyaya, tarayıcı deposuna ve konuma dokunmaz', () => {
+    const [code] = Object.values(
+      import.meta.glob<string>('./discover.ts', { query: '?raw', import: 'default', eager: true }),
+    ).map((text) => text.replace(/\/\/.*$/gm, ''));
+    expect(code).toContain('export function');
+    expect(code).not.toMatch(/\bDate\b|Math\.random|crypto|\bfetch\b|XMLHttpRequest|WebSocket|Storage\b|indexedDB/);
+    const imports = [...code.matchAll(/from '([^']+)'/g)].map((match) => match[1]);
+    expect(imports.length).toBeGreaterThan(0);
+    for (const specifier of imports) {
+      expect(specifier).not.toMatch(/location|storage|filesystem|capacitor|react|controller/i);
+    }
+  });
+});
+
+describe('metinler', () => {
+  it('ayın tam adı büyük harfle yazılır', () => {
+    const { discover } = strings;
+    expect([1, 7, 8, 12].map(discover.monthLabel)).toEqual(['BU AY · OCAK', 'BU AY · TEMMUZ', 'BU AY · AĞUSTOS', 'BU AY · ARALIK']);
+    expect(discover.showAll(6)).toBe('Tümünü gör (6)');
+    expect([discover.dailyLabel, discover.dailyListLabel]).toEqual(['GÜNÜN KAYDI', 'Günün kaydı']);
+    expect([discover.lucky, discover.luckyHint]).toEqual(['Şansıma', 'Gitmediğin rastgele bir kaydı açar.']);
+  });
+});
