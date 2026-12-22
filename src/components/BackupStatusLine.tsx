@@ -15,7 +15,8 @@ interface BackupStatusLineProps {
   journal: Journal;
   // Yerel bugün (todayIso).
   today: string;
-  // Gecikmiş yedekte Ayarlar'a götüren "Yedek al" bağlantısı; Ayarlar'da düğme zaten üstünde olduğu için yok.
+  // Gecikmiş yedekte Ayarlar'a götüren "Yedek al" bağlantısı; Ayarlar'da düğme zaten üstünde olduğu için yok. Defter
+  // boşsa hiç çizilmez: Ayarlar'daki düğme o durumda pasiftir.
   withLink: boolean;
 }
 
@@ -23,7 +24,8 @@ interface BackupStatusLineProps {
 export function BackupStatusLine({ prefs, journal, today, withLink }: BackupStatusLineProps) {
   // Özet bütün defteri dolaşır; yalnızca girdiler değişince hesaplanır.
   const status = useMemo(() => (prefs ? backupStatus(prefs, journal, today) : null), [prefs, journal, today]);
-  if (!status || (status.kind === 'never' && Object.keys(journal.entries).length === 0)) {
+  const empty = Object.keys(journal.entries).length === 0;
+  if (!status || (status.kind === 'never' && empty)) {
     return null;
   }
   const overdue = status.kind === 'changed' && status.days >= OVERDUE_DAYS;
@@ -37,7 +39,7 @@ export function BackupStatusLine({ prefs, journal, today, withLink }: BackupStat
   return (
     <div className="flex flex-wrap items-center gap-x-3">
       <p className={`font-sans text-meta ${overdue ? 'text-accent' : 'text-ink-muted'}`}>{text}</p>
-      {overdue && withLink ? (
+      {overdue && withLink && !empty ? (
         <Link
           to={SETTINGS_ROUTE}
           className="inline-flex min-h-touch-min min-w-touch-min items-center font-sans text-meta font-semibold text-accent underline"

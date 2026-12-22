@@ -1,9 +1,10 @@
 // İşaret sayfası, geri al çubuğu, Defter bölümü ve Defterim'in tarayıcıya bağlanan yanları: açılış, odak, geri tuşu,
 // "close" olayı, süreler. Gerçek react-dom istemcisi küçük bir DOM taklidiyle çalışır; StrictMode yok (yayındaki gibi).
-import { act } from 'react';
+import { act, useLayoutEffect } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { FakeNode, browserBack, mount, page } from './dom.testHelper';
 import { MarkSheetProvider } from '../components/MarkSheet';
+import { useMarkSheet } from '../components/markSheetContext';
 import { getAtlas, venuesForFood } from '../data/atlas/lookup';
 import type { AtlasFile } from '../data/atlas/types';
 import { provinces, type Province } from '../data/provinces';
@@ -41,6 +42,16 @@ function Current() {
   );
 }
 
+// Ekranın kendi düğmelerinden bağımsız açma işlevleri.
+let sheet: ReturnType<typeof useMarkSheet>;
+function CaptureSheet() {
+  const actions = useMarkSheet();
+  useLayoutEffect(() => {
+    sheet = actions;
+  }, [actions]);
+  return null;
+}
+
 // Uygulamanın kabuğu gibi: gezinme, işaret sayfası ve geçerli ekran. load: defter yüklenerek açılır.
 function start(entries: Entries, hash: string, load = false) {
   const storage = createJournalStorage(createMemoryAdapter(), () => NOW);
@@ -63,6 +74,7 @@ function start(entries: Entries, hash: string, load = false) {
       <JournalViewProvider store={view}>
         <NavigationProvider>
           <MarkSheetProvider>
+            <CaptureSheet />
             <Current />
           </MarkSheetProvider>
         </NavigationProvider>
@@ -106,6 +118,29 @@ function tap(text: string) {
     target.dispatch('click');
   });
 }
+
+// Klavyeyle basış (Enter, Space): tarayıcı detail'i 0 olan bir tıklama üretir.
+function pressKey(target: FakeNode) {
+  return act(async () => void target.dispatch('click', true, 0));
+}
+
+// Alt gezinmedeki bağlantı.
+function navLink(text: string): FakeNode {
+  const found = page.descendants().filter((node) => node.nodeName === 'A' && node.textContent === text);
+  expect(found, text).toHaveLength(1);
+  return found[0];
+}
+
+// Dönen değer: tarayıcının kendi davranışı (href) engellendi mi.
+async function tapNav(text: string) {
+  let prevented = false;
+  await act(async () => {
+    prevented = navLink(text).dispatch('click').defaultPrevented;
+  });
+  return prevented;
+}
+
+const screenTitle = () => page.querySelector('h1')?.textContent;
 
 // Çift dokunuş korumasının süresi geçtikten sonra dokunur.
 async function tapLater(text: string) {
@@ -283,6 +318,145 @@ describe('çift dokunuş', () => {
   });
 });
 
+describe('kapanıştan sonraki çift dokunuş', () => {
+  const HARPUT = 'Harput Kalesi';
+
+  async function closeWithDone(ms: number) {
+    start({}, RECORD_HASH);
+    await tap('Gittim');
+    await tapLater('Bitti');
+    await wait(ms);
+    expect(sheetOpen()).toBe(false);
+    expect(screenTitle()).toBe(HARPUT);
+  }
+
+  it('“Bitti”den 200 ms sonra alt gezinmeye düşen dokunuş ekranı değiştirmez', async () => {
+    await closeWithDone(200);
+    // Bağlantının kendi davranışı da engellenir: tarayıcı adresi kendisi değiştirmesin.
+    expect(await tapNav('Defterim')).toBe(true);
+    expect(screenTitle()).toBe(HARPUT);
+  });
+
+  it('400 ms sonra değiştirir; yutulan dokunuş süreyi uzatmaz', async () => {
+    await closeWithDone(200);
+    await tapNav('Defterim');
+    await wait(200);
+    await tapNav('Defterim');
+    expect(screenTitle()).toBe('Defterim');
+  });
+
+  it('klavyeyle basış 200 ms sonra da çalışır', async () => {
+    await closeWithDone(200);
+    await pressKey(navLink('Defterim'));
+    expect(screenTitle()).toBe('Defterim');
+  });
+
+  it('kapanış isteği ile “close” olayı arasında gelen dokunuş da yok sayılır', async () => {
+    start({}, RECORD_HASH);
+    await tap('Gittim');
+    await tapLater('Bitti');
+    await tapNav('Defterim');
+    await wait(0);
+    expect(screenTitle()).toBe(HARPUT);
+  });
+
+  it('dışına dokunarak kapatınca 200 ms içinde bir daireye düşen dokunuş sayfayı açmaz', async () => {
+    const { showModal } = start(wished, JOURNAL_HASH);
+    await tap(CIRCLE);
+    await wait(350);
+    await act(async () => void page.querySelector('dialog')?.dispatch('click'));
+    await wait(200);
+    expect(sheetOpen()).toBe(false);
+    await tap(CIRCLE);
+    expect(sheetOpen()).toBe(false);
+    expect(showModal).toHaveBeenCalledTimes(1);
+    await wait(200);
+    await tap(CIRCLE);
+    expect(sheetOpen()).toBe(true);
+  });
+
+  it('geri tuşu, Esc, “Gitmek istiyorum” ve “İstekten çıkar” ile kapanınca da geçerlidir', async () => {
+    const food = `#/il/23/lezzet/${FOOD}`;
+    const ways: [Entries, () => Promise<void>][] = [
+      [wished, () => act(async () => void closeOpenOverlay())],
+      // Esc'te tarayıcı sayfayı kendisi kapatır.
+      [wished, () => act(async () => page.querySelector('dialog')?.close())],
+      [wished, () => tap('İstekten çıkar')],
+      [{}, () => tap('Gitmek istiyorum')],
+    ];
+    for (const [entries, close] of ways) {
+      start(entries, food);
+      await act(async () => sheet.openRecord('yer', PLACE));
+      await wait(350);
+      await close();
+      await wait(200);
+      expect(sheetOpen()).toBe(false);
+      await tapNav('Defterim');
+      expect(screenTitle()).not.toBe('Defterim');
+      await wait(200);
+      await tapNav('Defterim');
+      expect(screenTitle()).toBe('Defterim');
+      cleanup.splice(0).forEach((run) => run());
+    }
+  });
+
+  it('koruma sürerken yeniden açılan sayfada yalnızca açılış koruması işler; Android geri tuşu yine kapatır', async () => {
+    start(wished, JOURNAL_HASH);
+    await tap(CIRCLE);
+    await act(async () => void closeOpenOverlay());
+    await wait(100);
+    await pressKey(button(CIRCLE));
+    expect(sheetOpen()).toBe(true);
+    await tapLater('Gittim');
+    expect(page.querySelector('textarea')).not.toBeNull();
+    await act(async () => void expect(closeOpenOverlay()).toBe(true));
+    await wait(0);
+    expect(sheetOpen()).toBe(false);
+  });
+
+  it('yeniden açılan sayfada kapanış koruması dokunuşu yutmaz (alanlar beklemez)', async () => {
+    start(wished, JOURNAL_HASH);
+    await tap(CIRCLE);
+    await act(async () => void closeOpenOverlay());
+    await wait(0);
+    await pressKey(button(CIRCLE));
+    let prevented = true;
+    await act(async () => {
+      prevented = (page.querySelector('dialog') as FakeNode).dispatch('click').defaultPrevented;
+    });
+    expect(prevented).toBe(false);
+  });
+
+  it('saat geri alınırsa dokunuşlar kilitlenmez', async () => {
+    await closeWithDone(0);
+    vi.setSystemTime(new Date(NOW.getTime() - 3_600_000));
+    await tapNav('Defterim');
+    expect(screenTitle()).toBe('Defterim');
+  });
+
+  it('sağlayıcı sökülünce belgede tıklama dinleyicisi kalmaz', () => {
+    const count = () => page.listeners.filter((item) => item.type === 'click').length;
+    start({}, RECORD_HASH);
+    expect(count()).toBe(1);
+    cleanup.splice(0).forEach((run) => run());
+    expect(count()).toBe(0);
+  });
+});
+
+describe('“Kaydı aç”', () => {
+  it('kayıt sayfasına götürür ve sayfayı bir kez kapatır', async () => {
+    start({ [`mekan:${VENUE.id}`]: { visits: [{ date: '2026-08-14' }] } }, `#/il/23/lezzet/${FOOD}`);
+    await tap(`${VENUE.name}: gittim olarak işaretli, seçenekleri aç`);
+    const dispatch = vi.spyOn(FakeNode.prototype, 'dispatch');
+    await tapLater('Kaydı aç');
+    await wait(0);
+    expect(screenTitle()).toBe(VENUE.name);
+    expect(sheetOpen()).toBe(false);
+    expect(dispatch.mock.calls.filter(([name]) => name === 'close')).toHaveLength(1);
+    expect(page.activeElement === page.querySelector('main')).toBe(true);
+  });
+});
+
 describe('geri al çubuğu', () => {
   it('sayfa açıkken yoktur; kapanınca görünür ve 6 saniye sonra kaybolur', async () => {
     const { controller } = start(wished, JOURNAL_HASH);
@@ -321,7 +495,8 @@ describe('geri al çubuğu', () => {
     await act(async () => void closeOpenOverlay());
     await wait(0);
     expect(undoBar()).toBe('İstekten çıkarıldıGeri al');
-    await tap('22.12.2026 ziyaretini düzenle');
+    await tapLater('22.12.2026 ziyaretini düzenle');
+    expect(sheetOpen()).toBe(true);
     await wait(10_000);
     await act(async () => void closeOpenOverlay());
     await wait(0);
@@ -339,7 +514,7 @@ describe("Defterim'de açılan bölüm", () => {
     await wait(0);
     expect(pressed()).toEqual(['İstediklerim', 'Hepsi']);
     expect(page.textContent).toContain('İstek listen boş');
-    await tap('Gittiklerim');
+    await tapLater('Gittiklerim');
     expect(view.getState().section).toBe('visited');
   });
 

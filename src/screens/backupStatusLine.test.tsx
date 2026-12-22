@@ -96,6 +96,13 @@ describe('satırın metni', () => {
     }
   });
 
+  it('defter boşalmışsa gecikmiş yedekte de bağlantı yok; metin ve vurgu aynı', () => {
+    const markup = line(saved('2026-11-22', journal), EMPTY_JOURNAL);
+    expect(markup).toContain('>Son yedek 30 gün önce. Sonrasında değişiklik var.</p>');
+    expect(markup).toContain('text-accent');
+    expect(markup).not.toContain('<a ');
+  });
+
   it('bağlantı istenmeyen yerde yalnızca vurgu rengi kalır', () => {
     const markup = line(changedSince('2026-11-22'), journal, false);
     expect(markup).toContain('text-accent');

@@ -19,7 +19,7 @@ import {
   createJournalViewStore,
   type JournalViewStore,
 } from '../lib/journalViewState';
-import { IDLE_STATE, RADIUS_OPTIONS } from '../lib/location/controller';
+import { IDLE_STATE, RADIUS_OPTIONS, type LocationState } from '../lib/location/controller';
 import { LocationProvider } from '../lib/location/react';
 import { DEFAULT_FILTERS, type StatusFilter } from '../lib/search';
 import { SearchProvider, createSearchStore } from '../lib/searchState';
@@ -110,6 +110,9 @@ function selected(markup: string, group: string): string[] {
   return [...body.matchAll(/<button [^>]*aria-pressed="true"[^>]*>([^<]*)<\/button>/g)].map((m) => m[1]);
 }
 
+// Ek bilgi satırı; Defterim'de alt satıra geçer, öteki listelerde tek satırda kesilir.
+const META = /<span class="(?:truncate )?font-sans text-meta text-ink-muted">([^<]*)</;
+
 interface Row {
   name: string;
   meta: string;
@@ -123,7 +126,7 @@ function rows(markup: string, label: string): Row[] | null {
   }
   return body.split('</li>').slice(0, -1).map((item) => ({
     name: /<span class="font-serif[^"]*">([^<]*)</.exec(item)?.[1] ?? '',
-    meta: /<span class="truncate[^"]*">([^<]*)</.exec(item)?.[1] ?? '',
+    meta: META.exec(item)?.[1] ?? '',
     text: /<span class="line-clamp-2[^"]*">([^<]*)</.exec(item)?.[1],
   }));
 }
@@ -166,6 +169,8 @@ describe('üst etiket ve sayaçlar', () => {
       ['İstek', '2'],
     ]);
     expect(markup).toMatch(/<dl [^>]*class="[^"]*grid-cols-5/);
+    // Dar aralık: büyütülmüş yazıda sayaç adları sözcük içinden bölünmesin.
+    expect(/<dl [^>]*class="([^"]*)"/.exec(markup)?.[1].split(' ')).toContain('gap-1');
     expect(visitedRows(markup)).toHaveLength(2);
     view.setSection('wished');
     expect(wishedRows(journalScreen(open(MIXED), view))).toHaveLength(2);
@@ -238,6 +243,48 @@ describe('bölüm seçici', () => {
     unsubscribe();
     view.setKind('all');
     expect(listener).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('ek bilgi satırı', () => {
+  const metaClasses = (markup: string) =>
+    [...markup.matchAll(/<span class="([^"]*text-meta text-ink-muted)">[^<]* · [^<]*</g)].map((m) => m[1].split(' '));
+
+  it("Defterim'in iki bölümünde kesilmez, alt satıra geçer", () => {
+    for (const section of ['visited', 'wished'] as const) {
+      const view = createJournalViewStore();
+      view.setSection(section);
+      const classes = metaClasses(journalScreen(open(MIXED), view));
+      expect(classes).toHaveLength(2);
+      for (const names of classes) {
+        expect(names).not.toContain('truncate');
+      }
+    }
+  });
+
+  it('il sayfası, Yakınımda ve Ara satırlarında tek satırda kesilir', () => {
+    const controller = open({ [`mekan:${VENUE.id}`]: { visits: [{ date: '2026-08-14' }, { date: '2026-08-15' }] } });
+    const location: LocationState = {
+      ...IDLE_STATE,
+      status: 'ready',
+      position: { lat: PLACE.lat, lon: PLACE.lon, accuracy: 12, at: NOW.getTime() },
+    };
+    const screens = [
+      <ProvinceScreen province={elazig} section="mekanlar" />,
+      <LocationProvider initialState={location}>
+        <NearbyScreen />
+      </LocationProvider>,
+      <SearchProvider store={createSearchStore({ query: 'harput', filters: DEFAULT_FILTERS })}>
+        <SearchScreen />
+      </SearchProvider>,
+    ];
+    for (const screen of screens) {
+      const classes = metaClasses(render(screen, controller));
+      expect(classes.length).toBeGreaterThan(0);
+      for (const names of classes) {
+        expect(names).toContain('truncate');
+      }
+    }
   });
 });
 

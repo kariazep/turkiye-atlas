@@ -66,13 +66,29 @@ export class FakeNode {
     this.listeners = this.listeners.filter((item) => item.type !== type || item.run !== run);
   }
   path(): FakeNode[] { return [this, ...(this.parentNode?.path() ?? [])]; }
-  dispatch(type: string, bubbles = true) {
+  // detail: dokunuşla gelen tıklamada 1, klavyeyle üretilende 0 (tarayıcıdaki gibi).
+  dispatch(type: string, bubbles = true, detail = type === 'click' ? 1 : 0) {
     const path = this.path();
-    const event = { type, target: this, bubbles, button: 0, timeStamp: Date.now(), preventDefault() {}, stopPropagation() {} };
-    const run = (node: FakeNode, capture: boolean) =>
-      node.listeners.filter((item) => item.type === type && item.capture === capture).forEach((item) => item.run(event));
+    let stopped = false;
+    const event = {
+      type,
+      target: this,
+      bubbles,
+      button: 0,
+      detail,
+      timeStamp: Date.now(),
+      defaultPrevented: false,
+      preventDefault() { event.defaultPrevented = true; },
+      stopPropagation() { stopped = true; },
+    };
+    const run = (node: FakeNode, capture: boolean) => {
+      if (!stopped) {
+        node.listeners.filter((item) => item.type === type && item.capture === capture).forEach((item) => item.run(event));
+      }
+    };
     [...path].reverse().forEach((node) => run(node, true));
     (bubbles ? path : [this]).forEach((node) => run(node, false));
+    return event;
   }
 
   // Kapalı <dialog>'un içi ve açık olanın dışı odaklanamaz.

@@ -304,6 +304,15 @@ describe('kaydederken doğrulama', () => {
   });
 });
 
+describe('geri yükleme öncesi kopya', () => {
+  it('geri okunan metin geçerli ama yazılandan farklıysa kopya doğrulanmış sayılmaz', async () => {
+    const memory = createMemoryAdapter({ [CURRENT_FILE]: serializeJournal(journalB) });
+    const stale: FileAdapter = { ...memory, readText: async () => serializeJournal(journalA) };
+    await expect(createJournalStorage(stale, FIXED_NOW).keepCopy(journalB)).rejects.toThrow('doğrulanamadı');
+    expect(memory.files.get(CURRENT_FILE)).toBe(serializeJournal(journalB));
+  });
+});
+
 describe('taşıma gerçekleşip hata bildirirse', () => {
   it('açılıştaki taşıma yapılmışsa yeniden denenmez; sonraki kayıtlar tam yazılır', async () => {
     const memory = createMemoryAdapter({ [NEW_FILE]: serializeJournal(journalA) });

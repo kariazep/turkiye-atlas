@@ -1,0 +1,146 @@
+// Ayarlar ekranının uçtan uca yanı: "Yedek al" ve "Geri yükle" bitince son yedek kaydı yazılır ve satır değişir.
+// Gerçek react-dom istemcisi küçük bir DOM taklidiyle çalışır; yalnızca Android'in dosya ve paylaşım yüzü sahtedir.
+import { act, useLayoutEffect } from 'react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { FakeNode, mount, page } from './dom.testHelper';
+import { backupText } from '../lib/backup/backup';
+import type { ShareRequest } from '../lib/backup/exporter';
+import { createJournalController, readyState, type JournalNotice } from '../lib/journal/controller';
+import { EMPTY_JOURNAL, addVisit, type Journal } from '../lib/journal/model';
+import { JournalProvider } from '../lib/journal/react';
+import { createJournalStorage, createMemoryAdapter } from '../lib/journal/storage';
+import { EMPTY_PREFS, fingerprint, type Prefs } from '../lib/prefs/prefs';
+import { PrefsProvider, usePrefs } from '../lib/prefs/react';
+import { SettingsScreen } from './SettingsScreen';
+
+const share = vi.hoisted(() => vi.fn<(request: ShareRequest) => Promise<unknown>>());
+
+vi.mock('../lib/backup/exporter', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../lib/backup/exporter')>()),
+  platformExporterDeps: () => ({
+    native: true,
+    loadShare: async () => ({ share }),
+    loadCacheFiles: async () => ({ writeText: async (name: string) => `file:///cache/${name}` }),
+    download: () => {},
+  }),
+}));
+
+const NOW = new Date(2026, 11, 22, 15, 30);
+const TODAY = '2026-12-22';
+const journal: Journal = addVisit(EMPTY_JOURNAL, 'yer', '23-harput-kalesi', '2026-10-01');
+const other: Journal = addVisit(EMPTY_JOURNAL, 'yer', '23-hazar-golu', '2026-10-02');
+const NEVER = 'Henüz yedek almadın.';
+const SAME = 'Son yedek: 22.12.2026. Defterin yedekle aynı.';
+
+let cleanup: (() => void)[] = [];
+let prefs: Prefs | null = null;
+
+function CapturePrefs() {
+  const current = usePrefs().prefs;
+  useLayoutEffect(() => {
+    prefs = current;
+  }, [current]);
+  return null;
+}
+
+function start(notice: JournalNotice | null = null) {
+  const controller = createJournalController({
+    storage: createJournalStorage(createMemoryAdapter(), () => NOW),
+    now: () => NOW,
+    initialState: readyState(journal, notice),
+  });
+  const unmount = mount(
+    <JournalProvider controller={controller}>
+      <PrefsProvider initialPrefs={EMPTY_PREFS}>
+        <CapturePrefs />
+        <SettingsScreen />
+      </PrefsProvider>
+    </JournalProvider>,
+  );
+  cleanup.push(unmount, controller.dispose);
+  return controller;
+}
+
+beforeEach(() => {
+  vi.useFakeTimers({ now: NOW });
+  share.mockReset();
+});
+
+afterEach(() => {
+  cleanup.forEach((run) => run());
+  cleanup = [];
+  vi.useRealTimers();
+});
+
+function tap(text: string) {
+  const found = page.descendants().filter((node) => node.nodeName === 'BUTTON' && node.textContent === text);
+  expect(found, text).not.toHaveLength(0);
+  // Onay panelindeki düğme, aynı adlı açma düğmesinden sonra gelir.
+  return act(async () => {
+    found.at(-1)?.dispatch('click');
+    await vi.advanceTimersByTimeAsync(0);
+  });
+}
+
+function chooseFile(text: string) {
+  const input = page.querySelector('input') as FakeNode;
+  return act(async () => {
+    Object.assign(input, { files: [{ size: text.length, text: async () => text }] });
+    input.dispatch('change');
+    await vi.advanceTimersByTimeAsync(0);
+  });
+}
+
+describe('“Yedek al”', () => {
+  it('başarıyla bitince son yedek kaydı yazılır; satır “Defterin yedekle aynı.” olur', async () => {
+    share.mockResolvedValue({});
+    start();
+    expect(page.textContent).toContain(NEVER);
+    await tap('Yedek al');
+    expect(share).toHaveBeenCalledTimes(1);
+    expect(page.textContent).toContain('Yedek hazırlandı.');
+    expect(page.textContent).toContain(SAME);
+    expect(page.textContent).not.toContain(NEVER);
+    expect(prefs?.backup).toEqual({ on: TODAY, fingerprint: fingerprint(journal) });
+  });
+
+  it('paylaşım iptal edilince yazılmaz', async () => {
+    share.mockRejectedValue(new Error('Share canceled'));
+    start();
+    await tap('Yedek al');
+    expect(share).toHaveBeenCalledTimes(1);
+    expect(page.textContent).toContain(NEVER);
+    expect(prefs).toEqual(EMPTY_PREFS);
+  });
+
+  it('defter dosyası okunamamışken yedek alınır ama son yedek kaydı yazılmaz', async () => {
+    share.mockResolvedValue({});
+    start('load-failed');
+    await tap('Yedek al');
+    expect(share).toHaveBeenCalledTimes(1);
+    expect(page.textContent).toContain('Yedek hazırlandı.');
+    expect(prefs).toEqual(EMPTY_PREFS);
+  });
+});
+
+describe('“Geri yükle”', () => {
+  it('onaylanıp başarıyla bitince son yedek kaydı yüklenen defterle yazılır', async () => {
+    const controller = start();
+    await chooseFile(backupText(other));
+    expect(page.textContent).toContain('Defterindeki 1 kaydın yerine yedekteki 1 kayıt gelir.');
+    expect(prefs).toEqual(EMPTY_PREFS);
+    await tap('Geri yükle');
+    expect(controller.getState().journal).toEqual(other);
+    expect(page.textContent).toContain('Yedekten 1 kayıt geri yüklendi.');
+    expect(page.textContent).toContain(SAME);
+    expect(prefs?.backup).toEqual({ on: TODAY, fingerprint: fingerprint(other) });
+  });
+
+  it('vazgeçilince defter ve son yedek kaydı değişmez', async () => {
+    const controller = start();
+    await chooseFile(backupText(other));
+    await tap('Vazgeç');
+    expect(controller.getState().journal).toEqual(journal);
+    expect(prefs).toEqual(EMPTY_PREFS);
+  });
+});

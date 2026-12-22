@@ -58,7 +58,8 @@ export function SettingsScreen() {
         todayIso(new Date()),
         { title: strings.settings.shareTitle, dialogTitle: strings.settings.shareDialogTitle },
         platformExporterDeps(),
-        recordBackup,
+        // Dosya okunamadıysa verilen dosya asıl defterin yedeği değildir; son yedek sayılmaz.
+        journal.notice === 'load-failed' ? async () => {} : recordBackup,
       );
       const text = backupOutcomeMessage(outcome);
       setBackupStatus(text === null ? null : { text, tone: 'info' });

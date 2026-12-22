@@ -39,6 +39,7 @@ import {
   type MarkSheetStatus,
 } from './markSheetContext';
 import {
+  isSheetArmed,
   markVenueOnClose,
   sheetView,
   showsVenueBox,
@@ -58,7 +59,8 @@ const TEXT_BUTTON = 'min-h-touch min-w-touch-min font-sans text-body';
 // Uzun ad ve metin çipin içinde alt satıra geçer.
 const CHIP_LAYOUT = 'max-w-full py-1.5 text-left wrap-anywhere';
 const LABEL = 'font-sans text-label font-semibold tracking-label text-ink-muted';
-const LINE_INPUT = 'min-h-touch w-full border-0 border-b border-divider bg-transparent font-sans text-body text-ink';
+// Çizgi divider değil ink-muted: boş alan paper-alt zeminde seçilebilsin.
+const LINE_INPUT = 'min-h-touch w-full border-0 border-b border-ink-muted bg-transparent font-sans text-body text-ink';
 
 interface MarkSheetProviderProps {
   children: ReactNode;
@@ -73,10 +75,33 @@ export function MarkSheetProvider({ children, initialTarget, now = Date.now }: M
   const [target, setTarget] = useState<SheetTarget | null>(initialTarget ?? null);
   // Kapanış işleyicisi en son hedefi okur: aynı dokunuşta önce kutu değişip sonra sayfa kapanabilir (silme).
   const latestTarget = useRef(target);
+  // Son kapanış anı; sayfa açıkken null (o sırada yalnızca açılış koruması işler).
+  const closingAt = useRef<number | null>(null);
   const show = useCallback((next: SheetTarget | null) => {
     latestTarget.current = next;
+    if (next) {
+      closingAt.current = null;
+    }
     setTarget(next);
   }, []);
+  const onClosing = useCallback(() => {
+    closingAt.current = now();
+  }, [now]);
+
+  // Sayfayı kapatan çift dokunuşun ikincisi, arkadan çıkan alt gezinmeye ya da listeye düşmesin: kapanıştan sonra
+  // kısa süre dokunma ve fare tıklaması, ekrandaki hiçbir öğeye ulaşmadan yok sayılır. Klavyeyle üretilen tıklamanın
+  // (Enter, Space) detail'i 0'dır, o geçer; geri tuşu tıklama değildir.
+  useEffect(() => {
+    const swallow = (event: MouseEvent) => {
+      if (event.detail !== 0 && closingAt.current !== null && !isSheetArmed(closingAt.current, now())) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    };
+    document.addEventListener('click', swallow, true);
+    return () => document.removeEventListener('click', swallow, true);
+  }, [now]);
+
   const [openedAt, setOpenedAt] = useState<number | null>(null);
   const [closedAt, setClosedAt] = useState<number | null>(null);
 
@@ -115,9 +140,10 @@ export function MarkSheetProvider({ children, initialTarget, now = Date.now }: M
       markVenueOnClose({ journal, setVisitVenue }, latestTarget.current);
     }
     show(null);
+    onClosing();
     setClosedAt(Date.now());
     void flush();
-  }, [journal, setVisitVenue, show, flush]);
+  }, [journal, setVisitVenue, show, onClosing, flush]);
 
   const open = target !== null;
   const status = useMemo<MarkSheetStatus>(() => ({ open, openedAt, closedAt }), [open, openedAt, closedAt]);
@@ -126,7 +152,9 @@ export function MarkSheetProvider({ children, initialTarget, now = Date.now }: M
     <MarkSheetActionsContext.Provider value={actions}>
       <MarkSheetStatusContext.Provider value={status}>
         {children}
-        {target ? <MarkSheet target={target} now={now} onMarkVenue={onMarkVenue} onClosed={onClosed} /> : null}
+        {target ? (
+          <MarkSheet target={target} now={now} onMarkVenue={onMarkVenue} onClosing={onClosing} onClosed={onClosed} />
+        ) : null}
       </MarkSheetStatusContext.Provider>
     </MarkSheetActionsContext.Provider>
   );
@@ -136,10 +164,12 @@ interface MarkSheetProps {
   target: SheetTarget;
   now: () => number;
   onMarkVenue: (on: boolean) => void;
+  // Kapatma istendi; "close" olayı ve onClosed bundan hemen sonra gelir.
+  onClosing: () => void;
   onClosed: () => void;
 }
 
-function MarkSheet({ target, now, onMarkVenue, onClosed }: MarkSheetProps) {
+function MarkSheet({ target, now, onMarkVenue, onClosing, onClosed }: MarkSheetProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   // Sayfa açılmadan önce odakta olan, yani sayfayı açan öğe.
@@ -157,9 +187,10 @@ function MarkSheet({ target, now, onMarkVenue, onClosed }: MarkSheetProps) {
 
   const close = useCallback(() => {
     if (dialogRef.current) {
+      onClosing();
       closeDialog(dialogRef.current, finish);
     }
-  }, [finish]);
+  }, [finish, onClosing]);
 
   // Yalnızca bir kez açılır: close defterle birlikte değişir, kapanmakta olan sayfa yeniden açılmasın.
   // Odak açıldıktan sonra başlığa verilir: kapalı <dialog>'un içi odaklanamaz, showModal() da ilk düğmeyi ya da alanı
@@ -479,7 +510,7 @@ function VisitForm({
             setNoteDraft(event.target.value);
             update({ note: event.target.value });
           }}
-          className="w-full border border-divider bg-transparent p-3 font-sans text-body text-ink placeholder:text-ink-muted"
+          className="w-full border border-ink-muted bg-transparent p-3 font-sans text-body text-ink placeholder:text-ink-muted"
         />
       </div>
       <button

@@ -45,7 +45,8 @@ export function JournalScreen() {
       {/* Yüklenirken yalnızca başlık: boş defter bir an görünüp kaybolmasın. */}
       {ready ? (
         <>
-          <dl aria-label={strings.journal.countersLabel} className="grid grid-cols-5 gap-inline px-margin pb-5">
+          {/* Dar aralık: yazı büyütülünce "Lezzet" ve "Mekân" sütuna sığsın, sözcük içinden bölünmesin. */}
+          <dl aria-label={strings.journal.countersLabel} className="grid grid-cols-5 gap-1 px-margin pb-5">
             <Counter value={counters.places} label={strings.journal.counters.places} />
             <Counter value={counters.foods} label={strings.journal.counters.foods} />
             <Counter value={counters.venues} label={strings.journal.counters.venues} />
@@ -145,6 +146,7 @@ function VisitedRow({ entry }: { entry: JournalEntry }) {
         entry.rating,
       )}
       text={entry.latest.note}
+      wrapMeta
     />
   );
 }
@@ -160,6 +162,7 @@ function WishedRow({ entry }: { entry: WishEntry }) {
         formatDateTr(entry.wish),
       )}
       markable
+      wrapMeta
     />
   );
 }

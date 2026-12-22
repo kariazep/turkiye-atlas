@@ -19,6 +19,8 @@
 // yazılmadan ya da taşınmadan önce metni bayt bayt aynı hâliyle defter.s1-<zaman>.json adıyla yazılır ve geri okunup
 // karşılaştırılır; bu kopya hiçbir zaman silinmez ya da üzerine yazılmaz. Kopya doğrulanamazsa var olan dosyalara
 // dokunulmaz; çağıran kaydetmeyi kapatır (migration: 'copy-failed').
+// İstisna: bu kural okunabilir dosyalar içindir. Bozuk defter.json, sürüm 1 kopyası yazılmadan önce
+// defter.bozuk-<zaman>.json adıyla kenara alınabilir; içeriği silinmez, yalnızca adı değişir.
 //
 // Yedekten geri yüklemeden önce (keepCopy) o anki defter aynı klasöre onceki-kayit-<zaman>.json adıyla ayrıca
 // yazılır ve geri okunup doğrulanır; bu kopya hiçbir zaman silinmez ya da üzerine yazılmaz.

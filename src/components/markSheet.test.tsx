@@ -372,6 +372,18 @@ describe('ziyaret formu', () => {
     expect(sheet(older, formOf('yer', PLACE, 0, true)).markup).not.toContain('Bugünün tarihiyle kaydedildi');
   });
 
+  it('metin alanlarının çizgisi ikincil yazı renginde (boş alan zeminden seçilsin)', () => {
+    const { controller } = open({ [foodKey]: visitsOf(TODAY) });
+    const { markup } = sheet(controller, formOf('lezzet', FOOD, 0, true));
+    const fields = [...markup.matchAll(/<(?:input|textarea) [^>]*class="([^"]*)"/g)].map((m) => m[1].split(' '));
+    // Tarih, kiminle, nerede, not.
+    expect(fields).toHaveLength(4);
+    for (const names of fields) {
+      expect(names).toContain('border-ink-muted');
+      expect(names).not.toContain('border-divider');
+    }
+  });
+
   it('düzenlemede dolu alanlar ve iki adımlı silme', () => {
     const { controller, entries } = open({
       [placeKey]: { visits: [{ date: '2026-08-14', rating: 3, with: 'Ailemle', note: 'eski not' }, { date: '2025-01-01' }] },
