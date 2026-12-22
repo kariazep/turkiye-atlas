@@ -3,7 +3,7 @@
 import { useCallback, useId, useLayoutEffect, useRef, type ReactNode } from 'react';
 import { closeDialog, openDialog, registerOverlay, rescueFocus } from '../lib/overlay';
 import { KIND_FILTERS, STATUS_FILTERS, provinceFilterOptions } from '../lib/search';
-import { filterVisibility, type AtlasFilters, type FilterScope } from '../lib/searchFilters';
+import type { AtlasFilters, FilterScope } from '../lib/searchFilters';
 import type { SearchActions } from '../lib/searchState';
 import { toUpperTr } from '../lib/turkish';
 import { strings } from '../strings';
@@ -115,7 +115,7 @@ export function FilterSheet({ filters, scope, total, actions, onClosing, onClose
 }
 
 function FilterGroups({ filters, scope, actions }: Pick<FilterSheetProps, 'filters' | 'scope' | 'actions'>) {
-  const visible = filterVisibility(filters.kind, scope);
+  const visible = scope.visible[filters.kind];
   return (
     <>
       <Group label={text.areaLabel}>
@@ -202,7 +202,7 @@ function FilterGroups({ filters, scope, actions }: Pick<FilterSheetProps, 'filte
               </Chip>
             ))}
           </ChipGroup>
-          <p className={NOTE}>{text.practicalNote(scope.practicalCount)}</p>
+          <p className={NOTE}>{text.practicalNote(visible.practicalCount)}</p>
         </Group>
       ) : null}
     </>

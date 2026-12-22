@@ -20,6 +20,7 @@ function importsOf(code: string): string[] {
 
 // Faz 13'te eklenen, ekran olmayan modüller; konum gerekiyorsa işleve dışarıdan verilir.
 const PURE_MODULES = [
+  '/src/components/filterText.ts',
   '/src/data/atlas/related.ts',
   '/src/lib/discover.ts',
   '/src/lib/excerpt.ts',

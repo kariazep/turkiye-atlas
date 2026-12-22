@@ -4,7 +4,7 @@ import { atlasByPlate } from '../data/atlas/index';
 import type { AtlasFile, AtlasFood, AtlasPlace, AtlasVenue } from '../data/atlas/types';
 import { provinces } from '../data/provinces';
 import { distanceKm } from './distance';
-import { MATCH_WINDOW, MAX_EXCERPT_LENGTH, originalIndex } from './excerpt';
+import { MAX_EXCERPT_LENGTH, MAX_WORD_LEAD, originalIndex } from './excerpt';
 import { EMPTY_JOURNAL, addVisit } from './journal/model';
 import { allHits, compareHits, foldTr, matchesName, queryWords, type AtlasSource } from './search';
 import {
@@ -100,6 +100,23 @@ describe('searchAtlas: basamaklar', () => {
       expect(byName.length, query).toBeGreaterThan(0);
       expect([...first].sort(), query).toEqual([...byName].sort());
     }
+  });
+
+  it('her kayıt kendi adının tamamıyla birinci basamakta bulunur (ayraç, nokta ve tire dahil)', () => {
+    const everything = allHits(atlasByPlate);
+    const missing = everything.filter(({ type, plate, record }) => {
+      const found = search(record.name, filters({ province: plate, kind: type }));
+      return found.find(({ hit }) => hit.record.id === record.id)?.match?.tier !== 1;
+    });
+    expect(missing.map(({ record }) => record.name)).toEqual([]);
+    for (const mark of ['(', '.', '-']) {
+      expect(everything.some(({ record }) => record.name.includes(mark)), mark).toBe(true);
+    }
+  });
+
+  it('ilçe basamağı mekânları da kapsar', () => {
+    const sample = { 23: file(23, { venues: [venue('Köşe Lokantası', { district: 'Palu' })] }) };
+    expect(search('palu', undefined, sample)[0]?.match).toEqual({ tier: 2, district: 'Palu' });
   });
 
   it('boş sorguda ve süzgeçsiz bütün kayıtlar ada göre döner; ek satır bilgisi yoktur', () => {
@@ -207,7 +224,7 @@ describe('searchAtlas: ek satır bilgisi', () => {
           return [field, field === 'ingredients' ? ['un', text] : text];
         }),
       );
-      const expected = foodFields[first] === 'ingredients' ? 'un, Zencefil ingredients' : `Zencefil ${foodFields[first]}`;
+      const expected = foodFields[first] === 'ingredients' ? '…Zencefil ingredients' : `Zencefil ${foodFields[first]}`;
       expect(excerptOf({ 23: file(23, { foods: [food('a', patch)] }) })).toBe(expected);
     });
     const text = { hook: 'Zencefil hook', why: 'Zencefil why', address: 'Zencefil address' };
@@ -222,30 +239,62 @@ describe('searchAtlas: ek satır bilgisi', () => {
     const sample = {
       23: file(23, { places: [place('Kale', { district: 'Sivrice', hook: 'Sivrice yolu', why: 'Göl ve orman' })] }),
     };
-    expect(search('sivrice orman gol', undefined, sample)[0].match).toEqual({ tier: 3, excerpt: 'Göl ve orman' });
+    expect(search('sivrice orman gol', undefined, sample)[0].match).toEqual({ tier: 3, excerpt: '…orman' });
     const long = `${'Uzun bir giriş cümlesi burada sürer. '.repeat(2)}Orman var. ${'Sonra başka şeyler anlatılır. '.repeat(3)}Göl.`;
     const [found] = search('orman gol', undefined, { 23: file(23, { places: [place('Kale', { why: long })] }) });
-    expect(found.match?.tier === 3 && found.match.excerpt).toContain('Orman');
+    expect(found.match?.tier === 3 && found.match.excerpt).toMatch(/^…Orman var\. /);
   });
 
-  it('gerçek veride her parça sınırlara uyar ve kaydın kendi metnindendir', () => {
-    for (const word of ['köfte', 'selçuklu', 'ile', 'nın', 'dükkan', 'tarihi']) {
+  it('gerçek veride her parça eşleşmenin sözcüğüyle başlar, sınırlara uyar ve kaydın kendi metnindendir', () => {
+    // Seçilmiş sözcüklere ek olarak kayıtların kendi metinlerinden, atlasa yayılmış sözcükler ve sözcük ortaları.
+    const everything = allHits(atlasByPlate);
+    const fromTexts = everything
+      .filter((_, index) => index % 60 === 0)
+      .flatMap(({ type, record }) => queryWords(type === 'lezzet' ? record.description : record.why))
+      .filter((word) => word.length >= 6)
+      .filter((_, index) => index % 5 === 0);
+    const words = ['köfte', 'selçuklu', 'ile', 'nın', 'dükkan', 'tarihi', ...fromTexts, ...fromTexts.map((word) => word.slice(2))];
+    let checked = 0;
+    for (const word of new Set(words)) {
       const folded = foldTr(word);
-      const found = search(word).filter(({ match }) => match?.tier === 3);
-      expect(found.length, word).toBeGreaterThan(0);
-      for (const { hit, match } of found) {
-        const excerpt = match?.tier === 3 ? match.excerpt : '';
-        expect(excerpt.length, excerpt).toBeLessThanOrEqual(MAX_EXCERPT_LENGTH);
+      for (const { hit, match } of search(word)) {
+        if (match?.tier !== 3) {
+          continue;
+        }
+        checked += 1;
+        const { excerpt } = match;
         const body = excerpt.replace(/^…|…$/g, '');
-        const start = foldTr(excerpt).indexOf(folded);
-        expect(start, excerpt).toBeGreaterThanOrEqual(0);
-        expect(originalIndex(excerpt, start), excerpt).toBeLessThan(MATCH_WINDOW);
-        const own = Object.values(hit.record).flatMap((value) => (Array.isArray(value) ? value.join(', ') : value));
-        expect(own.some((value) => typeof value === 'string' && value.includes(body)), excerpt).toBe(true);
+        const lead = originalIndex(body, foldTr(body).indexOf(folded));
+        const texts = Object.values(hit.record).flatMap((value) => (Array.isArray(value) ? value.join(', ') : value));
+        const problems = [
+          excerpt.length > MAX_EXCERPT_LENGTH && 'uzun',
+          !foldTr(body).includes(folded) && 'eşleşme yok',
+          lead > MAX_WORD_LEAD && 'eşleşme uzakta',
+          /\s/.test(body.slice(0, lead)) && 'önünde bağlam sözcüğü var',
+          !texts.some((text) => typeof text === 'string' && isWholeWords(text, excerpt, body, lead)) && 'sözcük sınırı',
+        ].filter(Boolean);
+        expect(problems, `${word}: ${excerpt}`).toEqual([]);
       }
     }
+    expect(checked).toBeGreaterThan(1000);
   });
 });
+
+// Parça, özgün metinde sözcük başında başlayıp (sözcüğün başı uzaksa eşleşmeden) sözcük sonunda biter; "…" yalnızca
+// kesilen uçtadır.
+function isWholeWords(text: string, excerpt: string, body: string, lead: number): boolean {
+  const at = text.indexOf(body);
+  if (at < 0) {
+    return false;
+  }
+  const skipped = /\S*$/.exec(text.slice(0, at))?.[0] ?? '';
+  return (
+    (skipped === '' || (lead === 0 && skipped.length > MAX_WORD_LEAD)) &&
+    /^(\s|$)/.test(text.slice(at + body.length)) &&
+    excerpt.startsWith('…') === at > 0 &&
+    excerpt.endsWith('…') === at + body.length < text.length
+  );
+}
 
 describe('searchProvinceNames', () => {
   it('sorgu doluyken ve il dışındaki süzgeçler varsayılanken adıyla bulur', () => {
@@ -339,6 +388,18 @@ describe('sıralama', () => {
     expect(distances.every((value, index) => index === 0 || distances[index - 1] <= value)).toBe(true);
     const tail = names(real.filter((_, index) => distances[index] === Infinity));
     expect(tail).toEqual(sorted(tail));
+  });
+
+  it('yakından uzağa: lezzetler ile koordinatsız mekânlar tek ad sırasındadır', () => {
+    const source: AtlasSource = {
+      23: file(23, {
+        places: [place('Yer')],
+        foods: [food('Bal'), food('Dut')],
+        venues: [venue('Aşevi'), venue('Can Yeri'), venue('Eski Fırın')],
+      }),
+    };
+    const real = names(sortResults(search('', undefined, source), 'distance', origin));
+    expect(real).toEqual(['Yer', 'Aşevi', 'Bal', 'Can Yeri', 'Dut', 'Eski Fırın']);
   });
 
   it('ile göre: il adının Türkçe sırası, il içinde ad', () => {

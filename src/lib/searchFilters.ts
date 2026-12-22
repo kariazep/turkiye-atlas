@@ -4,18 +4,25 @@ import { atlasByPlate } from '../data/atlas/index.ts';
 import {
   FOOD_CATEGORIES,
   PLACE_KINDS,
-  type AtlasFood,
-  type AtlasPlace,
   type FoodCategory,
   type PlaceKind,
   type RegistrationType,
 } from '../data/atlas/types.ts';
 import { isVisited, isWished, type Journal } from './journal/model';
-import type { AtlasSource, KindFilter, ProvinceFilter, RecordHit, StatusFilter } from './search';
+import { allHits, type AtlasSource, type KindFilter, type ProvinceFilter, type RecordHit, type StatusFilter } from './search';
 import { compareTr } from './turkish';
 
 // Tescil süzgeci: hepsi, coğrafi işaretli (türü ne olursa olsun), üç tescil türü, tescilsiz.
-export type RegistrationFilter = 'all' | 'registered' | RegistrationType | 'unregistered';
+export type RegistrationOption = 'registered' | RegistrationType | 'unregistered';
+export type RegistrationFilter = 'all' | RegistrationOption;
+// Ekrandaki sırasıyla.
+export const REGISTRATION_OPTIONS: readonly RegistrationOption[] = [
+  'registered',
+  'menşe',
+  'mahreç',
+  'geleneksel',
+  'unregistered',
+];
 
 // Mevsim ve pratik bilgi: ayrı ayrı açılıp kapanan beş süzgeç, ekrandaki sırasıyla.
 export const PRACTICAL_FILTERS = ['thisMonth', 'free', 'museumCard', 'kids', 'accessible'] as const;
@@ -125,29 +132,39 @@ export function matchesFilters(hit: RecordHit, filters: AtlasFilters, journal: J
   );
 }
 
-// Kapsam: seçili il, il seçili değilse bütün atlas. Arama metnine ve öteki süzgeçlere bakmaz.
-export interface FilterScope {
-  // İlin yer ve mekân ilçeleri, ada göre ve yinelemesiz; il seçili değilken boş.
+// Bir tür seçiliyken çizilecek seçenekler ("Hepsi" ve "Tüm ilçeler" dışında); boş dizi: grup çizilmez. Her seçenek
+// tek başına seçilince o ilde ve türde en az bir kayıt bulur. İl, tür ve durum her zaman çizilir, burada yer almaz.
+export interface FilterVisibility {
+  // Ada göre ve yinelemesiz; il seçili değilken boş.
   readonly districts: readonly string[];
-  // Kapsamda bulunan türler, şemadaki sırayla (ekran ada göre dizer).
+  // Şemadaki sırayla (ekran ada göre dizer).
   readonly placeKinds: readonly PlaceKind[];
   readonly foodCategories: readonly FoodCategory[];
-  // "Geleneksel ürün adı" tescilli lezzet var mı.
-  readonly hasTraditional: boolean;
-  // Eşleşen en az bir kaydı olan pratik süzgeçler.
+  readonly registrations: readonly RegistrationOption[];
   readonly practical: readonly PracticalFilter[];
   // Mevsim ve pratik bilgi alanlarından en az biri yazılı kayıt sayısı (nottaki N).
   readonly practicalCount: number;
+}
+
+// Kapsam: seçili il, il seçili değilse bütün atlas. Arama metnine, duruma ve öteki süzgeçlere bakmaz.
+export interface FilterScope {
+  // Tür süzgecinin her değeri için.
+  readonly visible: Readonly<Record<KindFilter, FilterVisibility>>;
   // Önceliği yazılı kayıt var mı ("Önerilen önce" sıralamasının koşulu).
   readonly hasPriority: boolean;
 }
 
-function hasPlaceInfo(place: AtlasPlace): boolean {
-  return [place.bestMonths, place.fee, place.museumCard, place.kids, place.access].some((value) => value !== undefined);
-}
-
-function hasFoodInfo(food: AtlasFood): boolean {
-  return food.months !== undefined;
+function hasPracticalInfo({ type, record }: RecordHit): boolean {
+  switch (type) {
+    case 'yer':
+      return [record.bestMonths, record.fee, record.museumCard, record.kids, record.access].some(
+        (value) => value !== undefined,
+      );
+    case 'lezzet':
+      return record.months !== undefined;
+    case 'mekan':
+      return false;
+  }
 }
 
 export function filterScope(
@@ -155,55 +172,38 @@ export function filterScope(
   month: number,
   source: AtlasSource = atlasByPlate,
 ): FilterScope {
-  const files = Object.values(source).filter((atlas) => province === 'all' || atlas.province === province);
-  const places = files.flatMap((atlas) => atlas.places);
-  const foods = files.flatMap((atlas) => atlas.foods);
-  const venues = files.flatMap((atlas) => atlas.venues);
-  const kinds = new Set(places.map((place) => place.kind));
-  const categories = new Set(foods.map((food) => food.category));
-  const matchesAny = (filter: PracticalFilter) =>
-    places.some((record) => PRACTICAL_MATCHERS[filter]({ type: 'yer', plate: 0, record }, month)) ||
-    foods.some((record) => PRACTICAL_MATCHERS[filter]({ type: 'lezzet', plate: 0, record }, month));
-  return {
-    districts:
-      province === 'all' ? [] : [...new Set([...places, ...venues].map((record) => record.district))].sort(compareTr),
-    placeKinds: PLACE_KINDS.filter((kind) => kinds.has(kind)),
-    foodCategories: FOOD_CATEGORIES.filter((category) => categories.has(category)),
-    hasTraditional: foods.some((food) => food.registrationType === 'geleneksel'),
-    practical: PRACTICAL_FILTERS.filter(matchesAny),
-    practicalCount: places.filter(hasPlaceInfo).length + foods.filter(hasFoodInfo).length,
-    hasPriority: [...places, ...foods, ...venues].some((record) => record.priority !== undefined),
+  const hits = allHits(source).filter(({ plate }) => province === 'all' || plate === province);
+  const visibleFor = (kind: KindFilter): FilterVisibility => {
+    const listed = kind === 'all' ? hits : hits.filter(({ type }) => type === kind);
+    const districts = new Set(listed.flatMap((hit) => (hit.type === 'lezzet' ? [] : [hit.record.district])));
+    // Alt türler yalnızca kendi türü seçiliyken çizilir.
+    const placeKinds = new Set(listed.map((hit) => (kind === 'yer' && hit.type === 'yer' ? hit.record.kind : null)));
+    const categories = new Set(
+      listed.map((hit) => (kind === 'lezzet' && hit.type === 'lezzet' ? hit.record.category : null)),
+    );
+    return {
+      districts: province === 'all' ? [] : [...districts].sort(compareTr),
+      placeKinds: PLACE_KINDS.filter((value) => placeKinds.has(value)),
+      foodCategories: FOOD_CATEGORIES.filter((value) => categories.has(value)),
+      registrations: REGISTRATION_OPTIONS.filter((value) => listed.some((hit) => matchesRegistration(hit, value))),
+      practical: PRACTICAL_FILTERS.filter((filter) => listed.some((hit) => PRACTICAL_MATCHERS[filter](hit, month))),
+      practicalCount: listed.filter(hasPracticalInfo).length,
+    };
   };
-}
-
-// Koşullu grupların çizilecek seçenekleri ("Hepsi" ve "Tüm ilçeler" dışında); boş dizi: grup çizilmez.
-// İl, tür ve durum her zaman çizilir, burada yer almaz.
-export interface FilterVisibility {
-  readonly districts: readonly string[];
-  readonly placeKinds: readonly PlaceKind[];
-  readonly foodCategories: readonly FoodCategory[];
-  readonly registrations: readonly Exclude<RegistrationFilter, 'all'>[];
-  readonly practical: readonly PracticalFilter[];
-}
-
-// scope, il süzgecindeki ilin kapsamıdır; il seçili değilken kapsamda ilçe yoktur.
-export function filterVisibility(kind: KindFilter, scope: FilterScope): FilterVisibility {
-  const places = kind === 'all' || kind === 'yer';
-  const foods = kind === 'all' || kind === 'lezzet';
   return {
-    districts: kind === 'lezzet' ? [] : scope.districts,
-    placeKinds: kind === 'yer' ? scope.placeKinds : [],
-    foodCategories: kind === 'lezzet' ? scope.foodCategories : [],
-    registrations: foods
-      ? ['registered', 'menşe', 'mahreç', ...(scope.hasTraditional ? (['geleneksel'] as const) : []), 'unregistered']
-      : [],
-    practical: scope.practical.filter((filter) => (filter === 'thisMonth' ? places || foods : places)),
+    visible: {
+      all: visibleFor('all'),
+      yer: visibleFor('yer'),
+      lezzet: visibleFor('lezzet'),
+      mekan: visibleFor('mekan'),
+    },
+    hasPriority: hits.some(({ record }) => record.priority !== undefined),
   };
 }
 
 // Görünmeyen süzgeçleri varsayılana döndürür; değişen yoksa aynı nesne döner.
 export function dropHiddenFilters(filters: AtlasFilters, scope: FilterScope): AtlasFilters {
-  const visible = filterVisibility(filters.kind, scope);
+  const visible = scope.visible[filters.kind];
   const keep = <T>(value: T | 'all', options: readonly T[]): T | 'all' =>
     value !== 'all' && options.includes(value) ? value : 'all';
   const shown = (filter: PracticalFilter) => filters[filter] && visible.practical.includes(filter);

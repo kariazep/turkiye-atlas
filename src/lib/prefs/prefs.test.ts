@@ -202,6 +202,13 @@ describe('son aramalar', () => {
     expect(parsePrefs(serializePrefs(saved))).toStrictEqual(saved);
   });
 
+  it('katlanınca aranacak sözcüğü kalmayan sorgu eklenmez', () => {
+    for (const query of ["''", '’‘', " ' ` ' "]) {
+      expect(addRecentSearch(withList('palu'), query), query).toStrictEqual(withList('palu'));
+    }
+    expect(recentSearchesOf(addRecentSearch(EMPTY_PREFS, "'a"))).toEqual(["'a"]);
+  });
+
   it('temizleyince alan hiç kalmaz, ötekiler kalır', () => {
     expect(clearRecentSearches(read(['palu']))).toStrictEqual({ schemaVersion: 1, ...others });
   });

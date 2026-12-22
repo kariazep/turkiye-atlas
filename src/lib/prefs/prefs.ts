@@ -3,7 +3,7 @@
 // durur; dosya yedeğe girmez. Anlaşılmayan içerik hata değildir: geçersiz alan tek başına atılır, bozuk dosya boş ayar
 // sayılır, sonraki yazmada dosya baştan yazılır.
 import { isCalendarDate, serializeJournal, type Journal } from '../journal/model';
-import { foldTr } from '../search';
+import { foldTr, queryWords } from '../search';
 
 export interface BackupRecord {
   // Yedeğin alındığı (ya da geri yüklendiği) yerel gün (YYYY-AA-GG).
@@ -87,10 +87,11 @@ function hasRecentLength(text: string): boolean {
   return length >= MIN_RECENT_LENGTH && length <= MAX_RECENT_LENGTH;
 }
 
-// Sorgunun saklanacak hâli: kırpılır, uzunsa kesilir; saklanmayacak kadar kısaysa null.
+// Sorgunun saklanacak hâli: kırpılır, uzunsa kesilir; çok kısaysa ya da aranacak sözcüğü yoksa (ör. yalnızca kesme
+// işaretleri) null.
 export function recentSearchText(query: string): string | null {
   const text = [...query.trim()].slice(0, MAX_RECENT_LENGTH).join('').trim();
-  return hasRecentLength(text) ? text : null;
+  return hasRecentLength(text) && queryWords(text).length > 0 ? text : null;
 }
 
 // Katlanmış hâli aynı olanlardan ilki kalır, fazlası kesilir; boş liste alanı kaldırır.
@@ -108,7 +109,7 @@ function withRecentSearches(prefs: Prefs, texts: readonly string[]): Prefs {
   return kept.length > 0 ? { ...next, recentSearches: kept } : next;
 }
 
-// Sorguyu başa ekler; aynısı varsa başa taşınmış olur. Çok kısa sorgu ayarları değiştirmez.
+// Sorguyu başa ekler; aynısı varsa başa taşınmış olur. Saklanmayan sorgu ayarları değiştirmez.
 export function addRecentSearch(prefs: Prefs, query: string): Prefs {
   const text = recentSearchText(query);
   return text === null ? prefs : withRecentSearches(prefs, [text, ...recentSearchesOf(prefs)]);

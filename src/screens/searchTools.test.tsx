@@ -49,6 +49,8 @@ const LOCATED: LocationState = { ...IDLE_STATE, status: 'ready', position: { ...
 // Gerçek veriye bağlı beklentiler (içerik değişince burası güncellenir).
 const REAL = {
   practicalCount: 14,
+  placeInfoCount: 8,
+  foodInfoCount: 6,
   thisMonth: 'Hazarbaba Kayak Merkezi',
   kofteNames: ['Ekmek Arası Salçalı Köfte', 'Harput Köftesi', 'İçli Köfte'],
   kofteTexts: ["Amca'nın Yeri", 'Balakgazi Tesisleri', 'Elazığ Mutfağı', 'Koçoğlu Restoran'],
@@ -287,7 +289,8 @@ describe('Süzgeçler sayfası', () => {
     await choose('İl', 'Elazığ');
     expect(optionsOf('İlçe')).toEqual(['Tüm ilçeler', 'Ağın', 'Baskil', 'Karakoçan', 'Keban', 'Merkez', 'Palu', 'Sivrice']);
     await tap('Lezzetler');
-    expect(groupLabels()).toEqual(['İL VE İLÇE', 'TÜR', 'LEZZET TÜRÜ', 'DURUM', 'TESCİL', 'MEVSİM VE PRATİK BİLGİ']);
+    // Aralık'ta mevsimi gelen lezzet yoktur; öteki pratik süzgeçler yalnızca yerleri listeler.
+    expect(groupLabels()).toEqual(['İL VE İLÇE', 'TÜR', 'LEZZET TÜRÜ', 'DURUM', 'TESCİL']);
     expect(picker('İlçe')).toBeUndefined();
     await tap('Mekânlar');
     expect(groupLabels()).toEqual(['İL VE İLÇE', 'TÜR', 'DURUM']);
@@ -303,6 +306,28 @@ describe('Süzgeçler sayfası', () => {
     await choose('İl', 'Malatya');
     expect(chips('Mevsim ve pratik bilgi')).toBeNull();
     expect(sheet()?.textContent).not.toContain('kayıtta yazılı');
+  });
+
+  it('seçili türde kayıt bulmayacak ilçe, tescil ve “Bu ay” çizilmez; not türün kayıtlarını sayar', async () => {
+    const { store } = open({ filters: filtersOf({ province: ELAZIG, thisMonth: true }) });
+    await openSheet();
+    await tap('Gezilecek');
+    await choose('İlçe', 'Palu');
+    expect(chips('Mevsim ve pratik bilgi')).toEqual(['Bu ay', 'Ücretsiz']);
+    expect(sheet()?.textContent).toContain(`Bu bilgiler ${REAL.placeInfoCount} kayıtta yazılı.`);
+    await tap('Mekânlar');
+    const districts = new Set(
+      expected('', { province: ELAZIG, kind: 'mekan' }).map(({ hit }) => (hit.record as { district: string }).district),
+    );
+    expect(new Set(optionsOf('İlçe')?.slice(1))).toEqual(districts);
+    expect(store.getState().filters).toEqual(filtersOf({ province: ELAZIG, kind: 'mekan' }));
+    cleanup.splice(0).forEach((run) => run());
+    // Temmuz'da mevsimi gelen lezzet vardır.
+    vi.setSystemTime(new Date(2026, 6, 22, 12));
+    open({ filters: filtersOf({ province: ELAZIG, kind: 'lezzet' }) });
+    await openSheet();
+    expect(chips('Mevsim ve pratik bilgi')).toEqual(['Bu ay']);
+    expect(sheet()?.textContent).toContain(`Bu bilgiler ${REAL.foodInfoCount} kayıtta yazılı.`);
   });
 
   it('tek seçimli grupta bir çip açıktır; mevsim ve pratik bilgi çipleri ayrı ayrı açılıp kapanır', async () => {

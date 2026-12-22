@@ -181,6 +181,17 @@ describe('dizme', () => {
     ]);
   });
 
+  it('başlıklı sıralamalarda konum bellekteyken de grup içi ada göredir', () => {
+    const records = sectionRecords(ELAZIG, 'gezilecek');
+    for (const sort of ['byDistrict', 'byKind', 'byPriority'] as const) {
+      const groups = arrangeRecords(records, sort, CENTER);
+      expect(namesOf(groups), sort).toEqual(namesOf(arrangeRecords(records, sort, null)));
+      // Örnek ayırt edicidir: en az bir grubun ada göre sırası uzaklık sırası değildir.
+      const distances = groups.map(({ items }) => items.map(({ distanceKm }) => distanceKm as number));
+      expect(distances.some((list) => list.some((value, index) => index > 0 && list[index - 1] > value)), sort).toBe(true);
+    }
+  });
+
   it('verilen dizi değişmez', () => {
     const records = sectionRecords(ELAZIG, 'mekanlar');
     const before = [...records];

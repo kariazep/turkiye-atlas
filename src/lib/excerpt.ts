@@ -3,8 +3,8 @@ import { foldTr } from './search';
 
 // Parçanın en fazla uzunluğu ("…" dahil).
 export const MAX_EXCERPT_LENGTH = 80;
-// Eşleşme parçanın bu kadar karakteri içinde başlar; satırın sonu kesilse de görünür kalır.
-export const MATCH_WINDOW = 25;
+// Eşleşmenin sözcüğü eşleşmeden en fazla bu kadar karakter önce başlayabilir; daha uzaksa sözcüğün başı atlanır.
+export const MAX_WORD_LEAD = 12;
 
 const ELLIPSIS = '…';
 
@@ -58,20 +58,19 @@ export function originalIndex(text: string, foldedIndex: number): number {
   return text.length;
 }
 
-// foldTr(source) içindeki konumda başlayan eşleşmenin çevresi, özgün yazımla. Metin sözcük sınırından kesilir;
-// kesilen uçta "…" vardır.
+// foldTr(source) içindeki konumda başlayan eşleşmenin sözcüğü ve ardından gelenler, özgün yazımla. Satır tek satırdır
+// ve sonu kesilir: dar ekranda ve büyük yazıda da görünsün diye eşleşmenin önüne bağlam sözcüğü konmaz. Metin sözcük
+// sınırından kesilir; kesilen uçta "…" vardır.
 export function excerptAround(source: string, foldedIndex: number): string {
   const text = source.trim();
   const match = originalIndex(text, foldedIndex);
 
-  let start = 0;
-  if (match >= MATCH_WINDOW) {
-    // Baştaki "…" bir karakter tutar. Pencereye sığan en baştaki sözcükten başlanır; eşleşmenin sözcüğü
-    // pencereden uzunsa doğrudan eşleşmeden başlanır.
-    start = match - (MATCH_WINDOW - 1 - ELLIPSIS.length);
-    while (start < match && !(isSpace(text[start - 1]) && !isSpace(text[start]))) {
-      start += 1;
-    }
+  let start = match;
+  while (start > 0 && !isSpace(text[start - 1])) {
+    start -= 1;
+  }
+  if (match - start > MAX_WORD_LEAD) {
+    start = match;
   }
   const prefix = start > 0 ? ELLIPSIS : '';
   const room = MAX_EXCERPT_LENGTH - prefix.length;

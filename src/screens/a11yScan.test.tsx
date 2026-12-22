@@ -23,7 +23,14 @@ import { PrefsProvider } from '../lib/prefs/react';
 import { ProvinceViewProvider, createProvinceViewStore } from '../lib/provinceViewState';
 import type { ProvinceSort } from '../lib/provinceSort';
 import { SECTIONS, type RecordType, type Route } from '../lib/route';
-import { DEFAULT_ATLAS_FILTERS, PRACTICAL_FILTERS, filterScope, type AtlasFilters, type FilterScope } from '../lib/searchFilters';
+import {
+  DEFAULT_ATLAS_FILTERS,
+  PRACTICAL_FILTERS,
+  REGISTRATION_OPTIONS,
+  filterScope,
+  type AtlasFilters,
+  type FilterScope,
+} from '../lib/searchFilters';
 import { ROW_STEP, SearchProvider, createSearchStore, type SearchState } from '../lib/searchState';
 import { strings } from '../strings';
 import {
@@ -280,10 +287,15 @@ function openFilterSheet(filters: Partial<AtlasFilters>): Element {
 }
 
 // Bugünkü veride karşılığı olmayan çipler de görünür: örnek kapsam, sayfanın kendisi Ara'nın üstünde çizilir.
+const REAL_SCOPE = filterScope(23, 7);
 const WIDE_SCOPE: FilterScope = {
-  ...filterScope(23, 7),
-  hasTraditional: true,
-  practical: PRACTICAL_FILTERS,
+  ...REAL_SCOPE,
+  visible: {
+    ...REAL_SCOPE.visible,
+    all: { ...REAL_SCOPE.visible.all, registrations: REGISTRATION_OPTIONS, practical: PRACTICAL_FILTERS },
+    yer: { ...REAL_SCOPE.visible.yer, practical: PRACTICAL_FILTERS },
+    lezzet: { ...REAL_SCOPE.visible.lezzet, registrations: REGISTRATION_OPTIONS },
+  },
 };
 const allOn = { thisMonth: true, free: true, museumCard: true, kids: true, accessible: true };
 const wideSheet = (filters: Partial<AtlasFilters>, total: number) =>
