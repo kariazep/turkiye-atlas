@@ -1,9 +1,8 @@
-// Ada göre arama ve süzgeçler: saf işlevler. Yalnızca telefondaki veride çalışır; hiçbir şey yazmaz, göndermez.
-// Verilen diziler ve nesneler hiçbir zaman değiştirilmez; sonuçlar yeni dizidir.
+// Aramanın ortak parçaları: süzgeç değerleri, Türkçe katlama, ad eşleşmesi, kayıtların listesi ve ada göre sıra.
+// Saf işlevlerdir. Aramanın kendisi searchCore.ts'te, süzgeçler searchFilters.ts'tedir.
 import { atlasByPlate } from '../data/atlas/index.ts';
 import type { AtlasFile, AtlasFood, AtlasPlace, AtlasVenue } from '../data/atlas/types.ts';
 import { provinces as allProvinces, type Province } from '../data/provinces';
-import { isVisited, isWished, type Journal } from './journal/model';
 import { RECORD_TYPES, type RecordType } from './route';
 import { compareTr } from './turkish';
 
@@ -18,18 +17,6 @@ export const STATUS_FILTERS = ['all', 'marked', 'unmarked', 'wished'] as const;
 export type StatusFilter = (typeof STATUS_FILTERS)[number];
 
 export const KIND_FILTERS: readonly KindFilter[] = ['all', ...RECORD_TYPES];
-
-export interface SearchFilters {
-  readonly province: ProvinceFilter;
-  readonly kind: KindFilter;
-  readonly status: StatusFilter;
-}
-
-export const DEFAULT_FILTERS: SearchFilters = Object.freeze({ province: 'all', kind: 'all', status: 'all' });
-
-export function isDefaultFilters(filters: SearchFilters): boolean {
-  return filters.province === 'all' && filters.kind === 'all' && filters.status === 'all';
-}
 
 // Türüyle ve iliyle birlikte bulunan kayıt.
 export type RecordHit =
@@ -91,19 +78,6 @@ export function compareHits(a: RecordHit, b: RecordHit): number {
   return a.record.id < b.record.id ? -1 : a.record.id > b.record.id ? 1 : 0;
 }
 
-function matchesStatus(journal: Journal, { type, record }: RecordHit, status: StatusFilter): boolean {
-  switch (status) {
-    case 'all':
-      return true;
-    case 'marked':
-      return isVisited(journal, type, record.id);
-    case 'unmarked':
-      return !isVisited(journal, type, record.id);
-    case 'wished':
-      return isWished(journal, type, record.id);
-  }
-}
-
 // Aranan kayıtların tamamı ("Ne alınır" girmez).
 export function allHits(source: AtlasSource): RecordHit[] {
   const hits: RecordHit[] = [];
@@ -120,42 +94,4 @@ export function allHits(source: AtlasSource): RecordHit[] {
     }
   }
   return hits;
-}
-
-// Kayıt sonuçları: ada göre (boş sorguda ad süzgeci yok), il, tür ve durum süzgeciyle; ada göre Türkçe sıralı.
-export function searchRecords(
-  query: string,
-  filters: SearchFilters,
-  journal: Journal,
-  source: AtlasSource = atlasByPlate,
-): RecordHit[] {
-  const words = queryWords(query);
-  return allHits(source)
-    .filter((hit) => {
-      if (filters.province !== 'all' && hit.plate !== filters.province) {
-        return false;
-      }
-      if (filters.kind !== 'all' && hit.type !== filters.kind) {
-        return false;
-      }
-      return matchesStatus(journal, hit, filters.status) && matchesName(hit.record.name, words);
-    })
-    .sort(compareHits);
-}
-
-// İl sonuçları: 81 ilin tamamı (içeriği olmayanlar da) adıyla aranır. İl kaydının türü ve işareti olmadığı için
-// yalnızca sorgu doluyken ve tür ile durum süzgeci "hepsi"yken döner; il süzgeci seçiliyse yalnızca o il.
-export function searchProvinces(
-  query: string,
-  filters: SearchFilters,
-  provinceList: readonly Province[] = allProvinces,
-): Province[] {
-  const words = queryWords(query);
-  if (words.length === 0 || filters.kind !== 'all' || filters.status !== 'all') {
-    return [];
-  }
-  return provinceList
-    .filter((province) => filters.province === 'all' || province.plate === filters.province)
-    .filter((province) => matchesName(province.name, words))
-    .sort((a, b) => compareTr(a.name, b.name) || a.plate - b.plate);
 }

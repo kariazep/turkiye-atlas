@@ -6,7 +6,7 @@ import { provinces } from '../data/provinces';
 import { distanceKm } from './distance';
 import { MATCH_WINDOW, MAX_EXCERPT_LENGTH, originalIndex } from './excerpt';
 import { EMPTY_JOURNAL, addVisit } from './journal/model';
-import { DEFAULT_FILTERS, allHits, foldTr, matchesName, queryWords, searchRecords, type AtlasSource } from './search';
+import { allHits, compareHits, foldTr, matchesName, queryWords, type AtlasSource } from './search';
 import {
   SEARCH_SORTS,
   availableSorts,
@@ -102,13 +102,15 @@ describe('searchAtlas: basamaklar', () => {
     }
   });
 
-  it('boş sorguda ve süzgeçsiz bugünkü aramayla aynı kayıtlar aynı sırada döner; ek satır bilgisi yoktur', () => {
-    const today = searchRecords('', DEFAULT_FILTERS, EMPTY_JOURNAL);
+  it('boş sorguda ve süzgeçsiz bütün kayıtlar ada göre döner; ek satır bilgisi yoktur', () => {
+    const everything = allHits(atlasByPlate).sort(compareHits);
+    const order = everything.map(({ record }) => record.name);
+    expect(order).toEqual([...order].sort(compareTr));
     for (const query of ['', '   ']) {
       const found = search(query);
-      expect(found.map(({ hit }) => hit)).toEqual(today);
+      expect(found.map(({ hit }) => hit)).toEqual(everything);
       expect(found.every(({ match }) => match === null)).toBe(true);
-      expect(sortResults(found, 'relevance', null).map(({ hit }) => hit)).toEqual(today);
+      expect(sortResults(found, 'relevance', null).map(({ hit }) => hit)).toEqual(everything);
     }
   });
 

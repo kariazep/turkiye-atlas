@@ -11,6 +11,7 @@ import {
   useState,
   type MouseEvent,
   type ReactNode,
+  type Ref,
 } from 'react';
 import { NEARBY_ROUTE, formatRoute, parentRoute, parseRoute, sameRoute, type Route } from './route';
 
@@ -285,10 +286,13 @@ interface LinkProps {
   children: ReactNode;
   'aria-label'?: string;
   ariaCurrent?: 'page';
+  // Bağlantı uygulama içinde açılırken, ekran değişmeden hemen önce.
+  onOpen?: () => void;
+  ref?: Ref<HTMLAnchorElement>;
 }
 
 // Uygulama içi bağlantı: gerçek <a href="#/...">; tıklamada geçmişi kendimiz yönetiriz.
-export function Link({ to, replace, className, children, 'aria-label': ariaLabel, ariaCurrent }: LinkProps) {
+export function Link({ to, replace, className, children, 'aria-label': ariaLabel, ariaCurrent, onOpen, ref }: LinkProps) {
   const { navigate, active } = useNavigation();
   const onClick = (event: MouseEvent<HTMLAnchorElement>) => {
     if (
@@ -303,10 +307,18 @@ export function Link({ to, replace, className, children, 'aria-label': ariaLabel
       return;
     }
     event.preventDefault();
+    onOpen?.();
     navigate(to, { replace });
   };
   return (
-    <a href={formatRoute(to)} onClick={onClick} className={className} aria-label={ariaLabel} aria-current={ariaCurrent}>
+    <a
+      ref={ref}
+      href={formatRoute(to)}
+      onClick={onClick}
+      className={className}
+      aria-label={ariaLabel}
+      aria-current={ariaCurrent}
+    >
       {children}
     </a>
   );

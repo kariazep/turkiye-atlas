@@ -13,7 +13,8 @@ import { journalCounters, journalEntries } from '../lib/journal/derived';
 import { EMPTY_JOURNAL, addVisit, type Journal } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
 import { RECORD_TYPES, SECTIONS, type Section } from '../lib/route';
-import { DEFAULT_FILTERS, searchRecords } from '../lib/search';
+import { searchAtlas } from '../lib/searchCore';
+import { DEFAULT_ATLAS_FILTERS } from '../lib/searchFilters';
 import { SearchProvider, createSearchStore } from '../lib/searchState';
 import { strings } from '../strings';
 import { JournalScreen } from './JournalScreen';
@@ -202,15 +203,15 @@ describe('ölçüt 4: buys kayıtları öteki ekranlarda yoktur', () => {
   function render(node: ReactNode, query = ''): string {
     return renderToStaticMarkup(
       <JournalProvider initialState={readyState(journal)}>
-        <SearchProvider store={createSearchStore({ query, filters: DEFAULT_FILTERS })}>{node}</SearchProvider>
+        <SearchProvider store={createSearchStore({ query })}>{node}</SearchProvider>
       </JournalProvider>,
     );
   }
 
   it('aramada yoktur', () => {
     for (const buy of buys) {
-      const hits = searchRecords(buy.name, DEFAULT_FILTERS, EMPTY_JOURNAL);
-      expect(hits.filter((hit) => ids.has(hit.record.id)), buy.id).toEqual([]);
+      const hits = searchAtlas(buy.name, DEFAULT_ATLAS_FILTERS, EMPTY_JOURNAL, 12);
+      expect(hits.filter(({ hit }) => ids.has(hit.record.id)), buy.id).toEqual([]);
       expect(render(<SearchScreen />, buy.name), buy.id).not.toContain(buy.id);
     }
   });

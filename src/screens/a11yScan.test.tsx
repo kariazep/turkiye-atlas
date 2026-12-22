@@ -20,7 +20,7 @@ import { LocationProvider } from '../lib/location/react';
 import { EMPTY_PREFS, type Prefs } from '../lib/prefs/prefs';
 import { PrefsProvider } from '../lib/prefs/react';
 import { SECTIONS, type RecordType, type Route } from '../lib/route';
-import { DEFAULT_FILTERS, type SearchFilters } from '../lib/search';
+import { DEFAULT_ATLAS_FILTERS, type AtlasFilters } from '../lib/searchFilters';
 import { SearchProvider, createSearchStore } from '../lib/searchState';
 import { strings } from '../strings';
 import {
@@ -93,7 +93,7 @@ interface World {
   journal?: JournalState;
   prefs?: Prefs;
   location?: LocationState;
-  search?: { query?: string; filters?: Partial<SearchFilters> };
+  search?: { query?: string; filters?: Partial<AtlasFilters> };
   view?: 'visited' | 'wished';
   sheet?: SheetTarget;
 }
@@ -103,7 +103,7 @@ function draw(node: ReactNode, { journal = withJournal, prefs, location = IDLE_S
   if (view) {
     viewStore.setSection(view);
   }
-  const store = createSearchStore({ query: search.query ?? '', filters: { ...DEFAULT_FILTERS, ...search.filters } });
+  const store = createSearchStore({ query: search.query ?? '', filters: { ...DEFAULT_ATLAS_FILTERS, ...search.filters } });
   return parseMarkup(
     renderToStaticMarkup(
       <JournalProvider initialState={journal}>

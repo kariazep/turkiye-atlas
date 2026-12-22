@@ -1,5 +1,6 @@
-// F1-07 Arama ekranı: gerçek atlas verisiyle (Elazığ) arama, i/İ/ı farkı, süzgeçler, sonuç bağlantıları,
-// bellekte korunan arama durumu ve her ekrandaki arama düğmesi (02-urun.md, ölçüt 11).
+// Arama ekranı: gerçek atlas verisiyle (Elazığ) arama, i/İ/ı farkı, süzgeçler, sonuç bağlantıları, bellekte korunan
+// arama durumu ve her ekrandaki arama düğmesi (02-urun.md, ölçüt 11). Süzgeçler sayfası, dokunuşlar ve odak:
+// searchTools.test.tsx.
 import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -10,9 +11,10 @@ import { provinces, type Province } from '../data/provinces';
 import { readyState } from '../lib/journal/controller';
 import { EMPTY_JOURNAL, addVisit, type Journal } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
+import type { SearchSort } from '../lib/searchCore';
 import { formatRoute, SEARCH_ROUTE, type RecordType } from '../lib/route';
-import { DEFAULT_FILTERS } from '../lib/search';
-import { INITIAL_SEARCH_STATE, SearchProvider, createSearchStore, type SearchStore } from '../lib/searchState';
+import { DEFAULT_ATLAS_FILTERS, type AtlasFilters } from '../lib/searchFilters';
+import { INITIAL_SEARCH_STATE, ROW_STEP, SearchProvider, createSearchStore, type SearchStore } from '../lib/searchState';
 import { strings } from '../strings';
 import { JournalScreen } from './JournalScreen';
 import { MapScreen } from './MapScreen';
@@ -46,12 +48,13 @@ function render(node: ReactNode, store: SearchStore = createSearchStore(), state
   );
 }
 
-function storeWith(query: string, patch: Partial<typeof DEFAULT_FILTERS> = {}): SearchStore {
-  return createSearchStore({ query, filters: { ...DEFAULT_FILTERS, ...patch } });
+// Satır sınırı kaldırılır: beklentiler sonuçların tamamına bakar (sınırın kendisi searchTools.test.tsx'te).
+function storeWith(query: string, patch: Partial<AtlasFilters> = {}, sort: SearchSort = 'relevance'): SearchStore {
+  return createSearchStore({ query, filters: { ...DEFAULT_ATLAS_FILTERS, ...patch }, sort, rowLimit: Infinity });
 }
 
-function renderSearch(query: string, patch: Partial<typeof DEFAULT_FILTERS> = {}): string {
-  return render(<SearchScreen />, storeWith(query, patch));
+function renderSearch(query: string, patch: Partial<AtlasFilters> = {}, sort?: SearchSort): string {
+  return render(<SearchScreen />, storeWith(query, patch, sort));
 }
 
 // Bir listenin içindeki bağlantılar, adlar ve ek bilgi satırları, sırasıyla.
@@ -68,8 +71,20 @@ function list(markup: string, label: string): { hrefs: string[]; names: string[]
   };
 }
 
+const byName = (markup: string) => list(markup, strings.search.tierLists[1]);
+
+// Kayıt sonuçlarının hepsi: tek liste ya da basamak grupları, ekrandaki sırayla.
 function records(markup: string) {
-  return list(markup, strings.search.recordsListLabel);
+  const lists = [strings.search.recordsListLabel, ...Object.values(strings.search.tierLists)]
+    .map((label) => list(markup, label))
+    .filter((found) => found !== null);
+  return lists.length === 0
+    ? null
+    : {
+        hrefs: lists.flatMap(({ hrefs }) => hrefs),
+        names: lists.flatMap(({ names }) => names),
+        metas: lists.flatMap(({ metas }) => metas),
+      };
 }
 
 function provinceResults(markup: string) {
@@ -108,9 +123,11 @@ function buttonTags(markup: string): string[] {
   return [...markup.matchAll(/<button [^>]*>[\s\S]*?<\/button>/g)].map((m) => m[0]);
 }
 
-function chip(markup: string, groupLabel: string, text: string): string | undefined {
-  const group = new RegExp(`<div role="group" aria-label="${esc(groupLabel)}"[^>]*>([\\s\\S]*?)</div>`).exec(markup)?.[1] ?? '';
-  return buttonTags(group).find((tag) => tag.endsWith(`>${esc(text)}</button>`));
+// Seçili süzgeç çiplerinin yazıları, sırasıyla.
+function selectedChips(markup: string): string[] {
+  return buttonTags(markup)
+    .filter((tag) => /aria-label="[^"]* süzgecini kaldır"/.test(tag))
+    .map((tag) => />([^<]*)<svg /.exec(tag)?.[1] ?? '');
 }
 
 describe('Arama ekranı: kutu ve boş durum', () => {
@@ -189,13 +206,13 @@ describe('Arama ekranı: gerçek veride sonuçlar', () => {
   });
 
   it('büyük ve küçük harf ile ı ve i farkı sonucu değiştirmez', () => {
-    const base = records(renderSearch('içli köfte'));
+    const base = byName(renderSearch('içli köfte'));
     // Beklenen: atlasta adında "içli köfte" geçen bütün kayıtlar; Elazığ'ınki de içinde.
     const expected = atlasRecordHrefs((_type, name) => name.toLocaleLowerCase('tr-TR').includes('içli köfte'));
     expect(expected).toContain(recordHref('lezzet', '23-icli-kofte'));
     expect([...(base?.hrefs ?? [])].sort()).toEqual([...expected].sort());
     for (const query of ['İÇLİ KÖFTE', 'icli kofte', 'ıclı köfte', 'ICLI KOFTE']) {
-      expect(records(renderSearch(query)), query).toEqual(base);
+      expect(byName(renderSearch(query)), query).toEqual(base);
     }
   });
 
@@ -206,9 +223,13 @@ describe('Arama ekranı: gerçek veride sonuçlar', () => {
     expect(baseProvinces?.names).toEqual(['Elazığ']);
     expect(baseProvinces?.metas).toEqual(['Doğu Anadolu']);
     // İl grubu kayıt grubundan önce.
-    expect(base.indexOf(esc(strings.search.provincesListLabel))).toBeLessThan(base.indexOf(esc(strings.search.recordsListLabel)));
+    expect(base.indexOf(esc(strings.search.provincesListLabel))).toBeLessThan(base.indexOf('>ADINDA GEÇENLER</p>'));
     expect(base).toContain(`>${esc(strings.search.provincesGroup)}</p>`);
-    expect(base).toContain(`>${esc(strings.search.recordsGroup)}</p>`);
+    // Tek listede kayıtların başlığı yalnızca il sonuçları da varken çizilir.
+    expect(base).not.toContain(`>${esc(strings.search.recordsGroup)}</p>`);
+    const single = renderSearch('Elazığ', {}, 'name');
+    expect(single).toContain(`>${esc(strings.search.recordsGroup)}</p>`);
+    expect(renderSearch('kofte', {}, 'name')).not.toContain(`>${esc(strings.search.recordsGroup)}</p>`);
     for (const query of ['elazig', 'ELAZIĞ', 'Elazig']) {
       const markup = renderSearch(query);
       expect(provinceResults(markup), query).toEqual(baseProvinces);
@@ -216,45 +237,40 @@ describe('Arama ekranı: gerçek veride sonuçlar', () => {
     }
   });
 
-  it('sonuçlar ada göre sıralı', () => {
-    const names = records(renderSearch('harput'))?.names ?? [];
-    expect(names.length).toBeGreaterThan(2);
-    expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, 'tr-TR')));
+  it('sonuçlar her grupta ada göre sıralıdır; “Ada göre”de tek liste baştan sona ada göredir', () => {
+    const sorted = (names: string[]) => [...names].sort((a, b) => a.localeCompare(b, 'tr-TR'));
+    const markup = renderSearch('harput');
+    const groups = Object.values(strings.search.tierLists).map((label) => list(markup, label)?.names ?? []);
+    expect(groups.filter((names) => names.length > 1).length).toBeGreaterThan(1);
+    for (const names of groups) {
+      expect(names).toEqual(sorted(names));
+    }
+    const single = list(renderSearch('harput', {}, 'name'), strings.search.recordsListLabel)?.names ?? [];
+    expect(single).toHaveLength(groups.flat().length);
+    expect(single).toEqual(sorted(single));
+    expect(single).not.toEqual(groups.flat());
   });
 });
 
 describe('Arama ekranı: süzgeçler', () => {
-  it('üç süzgeç: il açılır listesi (yalnızca içeriği olan iller), tür ve durum düğmeleri', () => {
+  it('ekranda il listesi, tür ve durum çipi yoktur; araç satırında “Süzgeçler” düğmesi ve “Sırala” listesi vardır', () => {
     const markup = renderSearch('');
-    const select = /<select [^>]*>([\s\S]*?)<\/select>/.exec(markup);
-    expect(select?.[0]).toContain('min-h-touch-min');
-    const options = [...(select?.[1] ?? '').matchAll(/<option value="([^"]*)"[^>]*>([^<]*)<\/option>/g)].map((m) => [m[1], m[2]]);
-    // Beklenen: atlasta dosyası olan iller, plaka sırasıyla; Elazığ içinde.
-    const plates = Object.keys(atlasByPlate)
-      .map(Number)
-      .sort((a, b) => a - b);
-    expect(options).toEqual([
-      ['all', esc(strings.search.allProvinces)],
-      ...plates.map((plate) => [String(plate), esc(provinces.find((province) => province.plate === plate)?.name ?? '')]),
-    ]);
-    expect(options).toContainEqual(['23', 'Elazığ']);
-    const selectId = /<select [^>]*id="([^"]+)"/.exec(markup)?.[1];
-    expect(markup).toContain(`<label for="${selectId}" class="sr-only">${esc(strings.search.provinceLabel)}</label>`);
-    for (const text of ['Hepsi', 'Gezilecek', 'Lezzetler', 'Mekânlar']) {
-      const tag = chip(markup, strings.search.kindLabel, text);
-      expect(tag, text).toBeDefined();
-      expect(tag).toContain('min-h-touch-min');
-      expect(tag).toContain(`aria-pressed="${text === 'Hepsi'}"`);
-    }
-    for (const text of ['Hepsi', 'Gittim', 'Gitmedim', 'İstiyorum']) {
-      expect(chip(markup, strings.search.statusLabel, text), text).toContain(`aria-pressed="${text === 'Hepsi'}"`);
-    }
-    expect(strings.search.statuses).toEqual({ all: 'Hepsi', marked: 'Gittim', unmarked: 'Gitmedim', wished: 'İstiyorum' });
+    expect(markup).not.toContain('aria-pressed');
+    expect(markup).not.toContain('role="group"');
+    const selects = [...markup.matchAll(/<select [^>]*id="([^"]+)"[^>]*>([\s\S]*?)<\/select>/g)];
+    expect(selects).toHaveLength(1);
+    const [tag, id, body] = selects[0];
+    expect(tag).toContain('min-h-touch-min');
+    expect(markup).toMatch(new RegExp(`<label for="${id}" class="(?!sr-only)[^"]*">Sırala</label>`));
+    expect([...body.matchAll(/<option [^>]*>([^<]*)</g)].map((m) => m[1])).toEqual(['İlgiye göre', 'Ada göre', 'İle göre']);
+    const button = buttonTags(markup).find((text) => text.endsWith('>Süzgeçler</button>'));
+    expect(button).toContain('min-h-touch-min');
+    expect(button).toContain('aria-haspopup="dialog"');
   });
 
   it('boş sorgu ve tür süzgeci: yalnızca o türün kayıtları; il grubu yok', () => {
     const markup = renderSearch('', { kind: 'lezzet' });
-    expect(chip(markup, strings.search.kindLabel, 'Lezzetler')).toContain('aria-pressed="true"');
+    expect(selectedChips(markup)).toEqual(['Lezzetler']);
     const found = records(markup);
     // Beklenen: atlastaki bütün illerin lezzetleri, yalnızca onlar.
     const expected = atlasRecordHrefs((type) => type === 'lezzet');
@@ -286,9 +302,10 @@ describe('Arama ekranı: süzgeçler', () => {
     expect(provinceResults(renderSearch('elazig', { kind: 'mekan' }))).toBeNull();
   });
 
-  it('il süzgeci seçiliyken açılır liste o ili gösterir ve sonuçlar o ilden', () => {
+  it('il süzgeci seçiliyken çipi il adını yazar, düğme süzgeç sayısını; sonuçlar o ilden', () => {
     const markup = renderSearch('', { province: 23 });
-    expect(/<select [^>]*>/.exec(markup)?.[0]).toContain('border-accent');
+    expect(selectedChips(markup)).toEqual(['Elazığ']);
+    expect(markup).toContain('>Süzgeçler (1)</button>');
     expect(records(markup)?.hrefs).toHaveLength(atlas.places.length + atlas.foods.length + atlas.venues.length);
   });
 
@@ -309,44 +326,113 @@ describe('Arama ekranı: süzgeçler', () => {
 
 describe('arama durumu bellekte korunur', () => {
   afterEach(() => {
+    vi.useRealTimers();
     vi.unstubAllGlobals();
   });
 
-  it('bir sonuca gidip dönünce arama metni, süzgeçler ve sonuçlar aynı kalır', () => {
+  it('bir sonuca gidip dönünce arama metni, süzgeçler, sıralama ve açılmış satırlar aynı kalır', () => {
     const store = createSearchStore();
     store.setQuery('harput');
     store.setKind('yer');
+    store.setSort('name');
+    store.showMoreRows();
     const before = render(<SearchScreen />, store);
     // Sonuca gidildi: aynı sağlayıcı altında başka ekran çizilir, arama ekranı söküldü.
     render(<RecordScreen province={elazig} type="yer" id={KALE} />, store);
     const after = render(<SearchScreen />, store);
     expect(after).toBe(before);
+    expect(store.getState().rowLimit).toBe(2 * ROW_STEP);
     expect(after).toContain('value="harput"');
-    expect(chip(after, strings.search.kindLabel, 'Gezilecek')).toContain('aria-pressed="true"');
+    expect(selectedChips(after)).toEqual(['Gezilecek']);
+    expect(after).toMatch(/<option value="name" selected="">/);
   });
 
-  it('depo: metin ve süzgeçler değişir, sıfırla yalnızca süzgeçleri temizler; dinleyiciye haber verir', () => {
+  it('depo: her ayarlayıcı tek alanı değiştirir; değişmeyen durumda dinleyici çağrılmaz', () => {
     const store = createSearchStore();
     expect(store.getState()).toEqual(INITIAL_SEARCH_STATE);
     const listener = vi.fn();
     const unsubscribe = store.subscribe(listener);
-    store.setQuery('kofte');
-    store.setProvince(23);
-    store.setKind('lezzet');
-    store.setStatus('unmarked');
-    expect(store.getState()).toEqual({ query: 'kofte', filters: { province: 23, kind: 'lezzet', status: 'unmarked' } });
-    expect(listener).toHaveBeenCalledTimes(4);
-    // Aynı değer yeniden yazılınca haber verilmez.
-    store.setKind('lezzet');
-    expect(listener).toHaveBeenCalledTimes(4);
-    store.resetFilters();
-    expect(store.getState()).toEqual({ query: 'kofte', filters: DEFAULT_FILTERS });
+    // "Bu ay" gerçek veride görünür olduğu yerde ve ayda (Elazığ, Aralık) denenir.
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date(2026, 11, 22, 12) });
+    const steps: [() => void, Partial<AtlasFilters>][] = [
+      [() => store.setProvince(23), { province: 23 }],
+      [() => store.setDistrict('Palu'), { district: 'Palu' }],
+      [() => store.setStatus('unmarked'), { status: 'unmarked' }],
+      [() => store.setRegistration('menşe'), { registration: 'menşe' }],
+      [() => store.setPractical('thisMonth', true), { thisMonth: true }],
+      [() => store.setPractical('thisMonth', false), { thisMonth: false }],
+      [() => store.setKind('yer'), { kind: 'yer', registration: 'all' }],
+      [() => store.setPlaceKind('kale'), { placeKind: 'kale' }],
+      [() => store.setKind('lezzet'), { kind: 'lezzet', placeKind: 'all', district: 'all' }],
+      [() => store.setFoodCategory('yemek'), { foodCategory: 'yemek' }],
+      [() => store.clearFilter('kind'), { kind: 'all', foodCategory: 'all' }],
+    ];
+    let expected: AtlasFilters = DEFAULT_ATLAS_FILTERS;
+    steps.forEach(([run, patch], index) => {
+      run();
+      expected = { ...expected, ...patch };
+      expect(store.getState()).toEqual({ ...INITIAL_SEARCH_STATE, filters: expected });
+      run();
+      expect(listener).toHaveBeenCalledTimes(index + 1);
+    });
+    for (const run of [() => store.setQuery('kofte'), () => store.setSort('name'), () => store.setLeftToResult(true)]) {
+      listener.mockClear();
+      run();
+      run();
+      expect(listener).toHaveBeenCalledTimes(1);
+    }
+    expect(store.getState()).toEqual({ query: 'kofte', filters: expected, sort: 'name', rowLimit: ROW_STEP, leftToResult: true });
+    listener.mockClear();
     unsubscribe();
     store.setQuery('');
-    expect(listener).toHaveBeenCalledTimes(5);
+    expect(listener).not.toHaveBeenCalled();
   });
 
-  it('arama metni diske, tarayıcı deposuna ya da adrese yazılmaz', () => {
+  it('depo: sıfırlama sorguya ve sıralamaya dokunmaz; sonuçları değiştiren her seçim satır sınırını başa döndürür', () => {
+    const changes: ((store: SearchStore) => void)[] = [
+      (store) => store.resetFilters(),
+      (store) => store.setQuery('tava'),
+      (store) => store.setSort('relevance'),
+      (store) => store.setStatus('wished'),
+    ];
+    for (const change of changes) {
+      const store = createSearchStore({ query: 'kofte', sort: 'name' });
+      store.setKind('lezzet');
+      store.showMoreRows();
+      expect(store.getState().rowLimit).toBe(2 * ROW_STEP);
+      change(store);
+      expect(store.getState().rowLimit).toBe(ROW_STEP);
+      store.showMoreRows();
+      // Aynı değer yeniden verilince ve bir sonuca gidince açılmış satırlar kalır.
+      change(store);
+      store.setLeftToResult(true);
+      expect(store.getState().rowLimit).toBe(2 * ROW_STEP);
+    }
+    const store = createSearchStore({ query: 'kofte', sort: 'name' });
+    store.setKind('lezzet');
+    store.resetFilters();
+    expect(store.getState()).toEqual({ ...INITIAL_SEARCH_STATE, query: 'kofte', sort: 'name' });
+  });
+
+  it('depo: il ve ilçeyle açınca sorgu boşalır; öteki süzgeçler, sıralama ve satır sınırı açılıştaki hâline döner', () => {
+    const store = createSearchStore({
+      query: 'kofte',
+      filters: { ...DEFAULT_ATLAS_FILTERS, province: 44, kind: 'lezzet', status: 'unmarked' },
+      sort: 'name',
+      rowLimit: 3 * ROW_STEP,
+    });
+    const listener = vi.fn();
+    store.subscribe(listener);
+    store.openDistrict(23, 'Palu');
+    expect(store.getState()).toEqual({
+      ...INITIAL_SEARCH_STATE,
+      filters: { ...DEFAULT_ATLAS_FILTERS, province: 23, district: 'Palu' },
+    });
+    store.openDistrict(23, 'Palu');
+    expect(listener).toHaveBeenCalledTimes(1);
+  });
+
+  it('arama metni, süzgeçler ve sıralama diske, tarayıcı deposuna ya da adrese yazılmaz', () => {
     const storage = () => ({ setItem: vi.fn(), getItem: vi.fn(), removeItem: vi.fn(), clear: vi.fn() });
     const local = storage();
     const session = storage();
@@ -355,6 +441,7 @@ describe('arama durumu bellekte korunur', () => {
     const store = createSearchStore();
     store.setQuery('kofte');
     store.setStatus('marked');
+    store.setSort('name');
     render(<SearchScreen />, store);
     for (const fn of [local.setItem, local.getItem, session.setItem, session.getItem]) {
       expect(fn).not.toHaveBeenCalled();

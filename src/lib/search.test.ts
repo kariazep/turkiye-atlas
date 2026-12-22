@@ -1,4 +1,5 @@
-// F1-07 arama: Türkçe harf katlama, kelime eşleşmesi, süzgeçler ve sıralama (02-urun.md, ölçüt 11).
+// Arama: Türkçe harf katlama, kelime eşleşmesi, süzgeçler ve ada göre sıra (02-urun.md, ölçüt 11). Basamaklar ve
+// sıralama seçenekleri searchCore.test.ts'te, süzgeç kuralları searchFilters.test.ts'tedir.
 import { describe, expect, it } from 'vitest';
 import { getAtlas } from '../data/atlas/lookup';
 import { atlasByPlate } from '../data/atlas/index';
@@ -6,17 +7,15 @@ import type { AtlasFile } from '../data/atlas/types';
 import { provinces } from '../data/provinces';
 import { EMPTY_JOURNAL, addVisit, type Journal } from './journal/model';
 import {
-  DEFAULT_FILTERS,
   foldTr,
-  isDefaultFilters,
   matchesName,
   provinceFilterOptions,
   queryWords,
-  searchProvinces,
-  searchRecords,
   type AtlasSource,
-  type SearchFilters,
+  type RecordHit,
 } from './search';
+import { searchAtlas, searchProvinceNames } from './searchCore';
+import { DEFAULT_ATLAS_FILTERS, isDefaultAtlasFilters, type AtlasFilters } from './searchFilters';
 import { compareTr } from './turkish';
 
 const atlas = getAtlas(23) as AtlasFile;
@@ -28,7 +27,14 @@ const KALE = '23-harput-kalesi';
 const KOFTE = '23-harput-koftesi';
 const journal: Journal = addVisit(addVisit(EMPTY_JOURNAL, 'yer', KALE, '2026-10-01'), 'lezzet', KOFTE, '2026-10-05');
 
-const filters = (patch: Partial<SearchFilters>): SearchFilters => ({ ...DEFAULT_FILTERS, ...patch });
+const filters = (patch: Partial<AtlasFilters>): AtlasFilters => ({ ...DEFAULT_ATLAS_FILTERS, ...patch });
+// Bulunan kayıtların hepsi ve yalnızca adında geçenler, ada göre.
+const searchRecords = (query: string, used: AtlasFilters, from: Journal, source?: AtlasSource): RecordHit[] =>
+  searchAtlas(query, used, from, 12, source).map(({ hit }) => hit);
+const searchByName = (query: string, used: AtlasFilters, from: Journal, source?: AtlasSource): RecordHit[] =>
+  searchAtlas(query, used, from, 12, source)
+    .filter(({ match }) => match?.tier === 1)
+    .map(({ hit }) => hit);
 const names = (hits: { record: { name: string } }[]) => hits.map((hit) => hit.record.name);
 
 describe('foldTr', () => {
@@ -83,17 +89,17 @@ describe('queryWords ve matchesName', () => {
   });
 });
 
-describe('searchRecords', () => {
+describe('kayıt araması', () => {
   it('büyük ve küçük harf ile ı ve i farkı sonucu değiştirmez', () => {
-    const base = names(searchRecords('içli köfte', DEFAULT_FILTERS, EMPTY_JOURNAL, ELAZIG_ONLY));
+    const base = names(searchByName('içli köfte', DEFAULT_ATLAS_FILTERS, EMPTY_JOURNAL, ELAZIG_ONLY));
     expect(base).toEqual(['İçli Köfte']);
     for (const query of ['İÇLİ KÖFTE', 'icli kofte', 'ıclı kofte', 'ICLI KOFTE', 'İçli Köfte']) {
-      expect(names(searchRecords(query, DEFAULT_FILTERS, EMPTY_JOURNAL, ELAZIG_ONLY)), query).toEqual(base);
+      expect(names(searchByName(query, DEFAULT_ATLAS_FILTERS, EMPTY_JOURNAL, ELAZIG_ONLY)), query).toEqual(base);
     }
   });
 
   it('"kofte" köfte geçen her adı bulur', () => {
-    const found = names(searchRecords('kofte', DEFAULT_FILTERS, EMPTY_JOURNAL, ELAZIG_ONLY));
+    const found = names(searchByName('kofte', DEFAULT_ATLAS_FILTERS, EMPTY_JOURNAL, ELAZIG_ONLY));
     const expected = [...atlas.places, ...atlas.foods, ...atlas.venues]
       .map((record) => record.name)
       .filter((name) => name.toLocaleLowerCase('tr-TR').includes('köfte'));
@@ -103,32 +109,37 @@ describe('searchRecords', () => {
   });
 
   it('"elazig", "ELAZIĞ", "Elazig" aynı kayıtları bulur', () => {
-    const base = names(searchRecords('Elazığ', DEFAULT_FILTERS, EMPTY_JOURNAL));
+    const base = names(searchByName('Elazığ', DEFAULT_ATLAS_FILTERS, EMPTY_JOURNAL));
     expect(base.length).toBeGreaterThan(5);
     for (const query of ['elazig', 'ELAZIĞ', 'Elazig']) {
-      expect(names(searchRecords(query, DEFAULT_FILTERS, EMPTY_JOURNAL)), query).toEqual(base);
+      expect(names(searchByName(query, DEFAULT_ATLAS_FILTERS, EMPTY_JOURNAL)), query).toEqual(base);
     }
   });
 
-  it('çok kelimeli sorguda bütün kelimeler geçmeli', () => {
-    expect(names(searchRecords('harput kale', DEFAULT_FILTERS, EMPTY_JOURNAL))).toEqual(['Harput Kalesi']);
-    expect(names(searchRecords('kalesi harput', DEFAULT_FILTERS, EMPTY_JOURNAL))).toEqual(['Harput Kalesi']);
-    expect(searchRecords('harput olmayankelime', DEFAULT_FILTERS, EMPTY_JOURNAL)).toEqual([]);
+  it('çok kelimeli sorguda bütün kelimeler geçmeli; kelimeler ayrı alanlarda da geçebilir', () => {
+    expect(names(searchByName('harput kale', DEFAULT_ATLAS_FILTERS, EMPTY_JOURNAL))).toEqual(['Harput Kalesi']);
+    expect(names(searchByName('kalesi harput', DEFAULT_ATLAS_FILTERS, EMPTY_JOURNAL))).toEqual(['Harput Kalesi']);
+    // Hazar Gölü'nün adında "göl", ilçesinde "sivrice" geçer.
+    expect(names(searchByName('sivrice göl', DEFAULT_ATLAS_FILTERS, EMPTY_JOURNAL, ELAZIG_ONLY))).toEqual([]);
+    expect(names(searchRecords('sivrice göl', DEFAULT_ATLAS_FILTERS, EMPTY_JOURNAL, ELAZIG_ONLY))).toContain('Hazar Gölü');
+    expect(searchRecords('harput olmayankelime', DEFAULT_ATLAS_FILTERS, EMPTY_JOURNAL)).toEqual([]);
   });
 
-  it('kayıtlar yalnızca adıyla aranır (açıklama ve not aranmaz)', () => {
+  it('kayıtlar metniyle de aranır; adında geçmeyen kelime kaydı ad eşleşmesi saymaz', () => {
     const foldedNames = [...atlas.places, ...atlas.foods, ...atlas.venues].map((record) => foldTr(record.name));
-    // Açıklamada geçen ama hiçbir adda geçmeyen bir kelime: sonuç vermemeli.
-    const word = queryWords(atlas.places[0].why).find(
+    // Açıklamada geçen ama hiçbir adda geçmeyen bir kelime.
+    const [place] = atlas.places;
+    const word = queryWords(place.why).find(
       (item) => item.length > 5 && foldedNames.every((name) => !name.includes(item)),
     );
     expect(word).toBeDefined();
-    expect(searchRecords(word ?? '', DEFAULT_FILTERS, EMPTY_JOURNAL)).toEqual([]);
+    expect(names(searchRecords(word ?? '', DEFAULT_ATLAS_FILTERS, EMPTY_JOURNAL, ELAZIG_ONLY))).toContain(place.name);
+    expect(searchByName(word ?? '', DEFAULT_ATLAS_FILTERS, EMPTY_JOURNAL, ELAZIG_ONLY)).toEqual([]);
   });
 
   it('boş sorgu ve süzgeç yoksa bütün kayıtlar döner', () => {
-    expect(searchRecords('', DEFAULT_FILTERS, EMPTY_JOURNAL, ELAZIG_ONLY)).toHaveLength(TOTAL);
-    expect(searchRecords('   ', DEFAULT_FILTERS, EMPTY_JOURNAL, ELAZIG_ONLY)).toHaveLength(TOTAL);
+    expect(searchRecords('', DEFAULT_ATLAS_FILTERS, EMPTY_JOURNAL, ELAZIG_ONLY)).toHaveLength(TOTAL);
+    expect(searchRecords('   ', DEFAULT_ATLAS_FILTERS, EMPTY_JOURNAL, ELAZIG_ONLY)).toHaveLength(TOTAL);
   });
 
   it('tür süzgeci tek başına çalışır', () => {
@@ -163,35 +174,35 @@ describe('searchRecords', () => {
   });
 
   it('süzgeçler ve sorgu birlikte çalışır', () => {
-    expect(names(searchRecords('harput', filters({ kind: 'lezzet' }), EMPTY_JOURNAL))).toEqual(['Harput Köftesi']);
-    expect(names(searchRecords('harput', filters({ kind: 'yer', status: 'marked' }), journal))).toEqual([
+    expect(names(searchByName('harput', filters({ kind: 'lezzet' }), EMPTY_JOURNAL))).toEqual(['Harput Köftesi']);
+    expect(names(searchByName('harput', filters({ kind: 'yer', status: 'marked' }), journal))).toEqual([
       'Harput Kalesi',
     ]);
-    const harputUnmarkedPlaces = names(searchRecords('harput', filters({ kind: 'yer', status: 'unmarked', province: 23 }), journal));
+    const harputUnmarkedPlaces = names(searchByName('harput', filters({ kind: 'yer', status: 'unmarked', province: 23 }), journal));
     expect(harputUnmarkedPlaces).toContain('Harput Ulu Camii');
     expect(harputUnmarkedPlaces).not.toContain('Harput Kalesi');
-    expect(searchRecords('kofte', filters({ kind: 'yer' }), EMPTY_JOURNAL)).toEqual([]);
-    expect(names(searchRecords('kofte', filters({ status: 'marked' }), journal))).toEqual(['Harput Köftesi']);
+    expect(searchByName('kofte', filters({ kind: 'yer' }), EMPTY_JOURNAL)).toEqual([]);
+    expect(names(searchByName('kofte', filters({ status: 'marked' }), journal))).toEqual(['Harput Köftesi']);
   });
 
   it('durum: istiyorum yalnızca isteklileri; gitmedim isteklileri de içeren ziyaretsizleri verir', () => {
     const GOL = '23-hazar-golu';
     const wishing: Journal = { ...journal, entries: { ...journal.entries, [`yer:${GOL}`]: { wish: '2026-11-01' } } };
-    const ids = (status: SearchFilters['status']) =>
+    const ids = (status: AtlasFilters['status']) =>
       searchRecords('', filters({ status }), wishing, ELAZIG_ONLY).map((hit) => hit.record.id);
     expect(ids('wished')).toEqual([GOL]);
     expect(ids('unmarked')).toHaveLength(TOTAL - 2);
     expect(ids('unmarked')).toContain(GOL);
     expect(ids('marked').sort()).toEqual([KALE, KOFTE].sort());
     expect(searchRecords('', filters({ status: 'wished', kind: 'lezzet' }), wishing, ELAZIG_ONLY)).toEqual([]);
-    expect(searchProvinces('elazig', filters({ status: 'wished' }))).toEqual([]);
+    expect(searchProvinceNames('elazig', filters({ status: 'wished' }))).toEqual([]);
   });
 
   it('sonuçlar ada göre Türkçe alfabe sırasıyla dizilir', () => {
-    const all = names(searchRecords('', DEFAULT_FILTERS, EMPTY_JOURNAL));
+    const all = names(searchRecords('', DEFAULT_ATLAS_FILTERS, EMPTY_JOURNAL));
     expect(all).toEqual([...all].sort(compareTr));
     // "Çedene" C'den sonra, "İçli" I'dan sonra gelir.
-    const elazig = names(searchRecords('elazig', DEFAULT_FILTERS, EMPTY_JOURNAL));
+    const elazig = names(searchRecords('elazig', DEFAULT_ATLAS_FILTERS, EMPTY_JOURNAL));
     expect(elazig).toEqual([...elazig].sort(compareTr));
   });
 
@@ -202,7 +213,7 @@ describe('searchRecords', () => {
     const filtersBefore = JSON.stringify(used);
     const order = atlas.places.map((place) => place.id);
     searchRecords('harput', used, journal);
-    searchRecords('', DEFAULT_FILTERS, journal);
+    searchRecords('', DEFAULT_ATLAS_FILTERS, journal);
     expect(JSON.stringify(atlasByPlate)).toBe(before);
     expect(JSON.stringify(journal)).toBe(journalBefore);
     expect(JSON.stringify(used)).toBe(filtersBefore);
@@ -210,43 +221,45 @@ describe('searchRecords', () => {
   });
 });
 
-describe('searchProvinces', () => {
+describe('il araması', () => {
   it('"elazig", "ELAZIĞ", "Elazig" Elazığ ilini bulur', () => {
     for (const query of ['elazig', 'ELAZIĞ', 'Elazig', 'elazığ']) {
-      expect(searchProvinces(query, DEFAULT_FILTERS).map((p) => p.plate), query).toEqual([23]);
+      expect(searchProvinceNames(query, DEFAULT_ATLAS_FILTERS).map((p) => p.plate), query).toEqual([23]);
     }
   });
 
-  // searchProvinces atlasa bakmaz, yalnızca il listesinde ada göre arar; bu beklentiler hangi ilin içeriği
+  // searchProvinceNames atlasa bakmaz, yalnızca il listesinde ada göre arar; bu beklentiler hangi ilin içeriği
   // olduğundan bağımsızdır.
   it('81 ilin tamamı aranır; il sonucu atlas içeriğine bağlı değildir', () => {
-    expect(searchProvinces('istanbul', DEFAULT_FILTERS).map((p) => p.name)).toEqual(['İstanbul']);
-    expect(searchProvinces('IGDIR', DEFAULT_FILTERS).map((p) => p.name)).toEqual(['Iğdır']);
-    expect(searchProvinces('sanliurfa', DEFAULT_FILTERS).map((p) => p.name)).toEqual(['Şanlıurfa']);
-    expect(searchProvinces('i', DEFAULT_FILTERS).length).toBeGreaterThan(40);
+    expect(searchProvinceNames('istanbul', DEFAULT_ATLAS_FILTERS).map((p) => p.name)).toEqual(['İstanbul']);
+    expect(searchProvinceNames('IGDIR', DEFAULT_ATLAS_FILTERS).map((p) => p.name)).toEqual(['Iğdır']);
+    expect(searchProvinceNames('sanliurfa', DEFAULT_ATLAS_FILTERS).map((p) => p.name)).toEqual(['Şanlıurfa']);
+    expect(searchProvinceNames('i', DEFAULT_ATLAS_FILTERS).length).toBeGreaterThan(40);
   });
 
   it('il sonuçları ada göre Türkçe sıralıdır', () => {
-    const found = searchProvinces('a', DEFAULT_FILTERS).map((p) => p.name);
+    const found = searchProvinceNames('a', DEFAULT_ATLAS_FILTERS).map((p) => p.name);
     expect(found).toEqual([...found].sort(compareTr));
     expect(found.indexOf('Çankırı')).toBeGreaterThan(found.indexOf('Bursa'));
   });
 
-  it('yalnızca sorgu doluyken ve tür ile durum süzgeci "hepsi"yken döner', () => {
-    expect(searchProvinces('', DEFAULT_FILTERS)).toEqual([]);
-    expect(searchProvinces('elazig', filters({ kind: 'yer' }))).toEqual([]);
-    expect(searchProvinces('elazig', filters({ status: 'marked' }))).toEqual([]);
-    expect(searchProvinces('elazig', filters({ status: 'unmarked' }))).toEqual([]);
+  it('yalnızca sorgu doluyken ve il dışında süzgeç yokken döner', () => {
+    expect(searchProvinceNames('', DEFAULT_ATLAS_FILTERS)).toEqual([]);
+    expect(searchProvinceNames('elazig', filters({ kind: 'yer' }))).toEqual([]);
+    expect(searchProvinceNames('elazig', filters({ status: 'marked' }))).toEqual([]);
+    expect(searchProvinceNames('elazig', filters({ status: 'unmarked' }))).toEqual([]);
+    expect(searchProvinceNames('elazig', filters({ registration: 'registered' }))).toEqual([]);
+    expect(searchProvinceNames('elazig', filters({ thisMonth: true }))).toEqual([]);
   });
 
   it('il süzgeci seçiliyse yalnızca o il döner', () => {
-    expect(searchProvinces('elazig', filters({ province: 23 })).map((p) => p.plate)).toEqual([23]);
-    expect(searchProvinces('istanbul', filters({ province: 23 }))).toEqual([]);
+    expect(searchProvinceNames('elazig', filters({ province: 23 })).map((p) => p.plate)).toEqual([23]);
+    expect(searchProvinceNames('istanbul', filters({ province: 23 }))).toEqual([]);
   });
 
   it('il listesi değişmez', () => {
     const before = provinces.map((p) => p.plate);
-    searchProvinces('a', DEFAULT_FILTERS);
+    searchProvinceNames('a', DEFAULT_ATLAS_FILTERS);
     expect(provinces.map((p) => p.plate)).toEqual(before);
   });
 });
@@ -259,10 +272,23 @@ describe('süzgeç yardımcıları', () => {
   });
 
   it('varsayılan süzgeç her şeyi "hepsi" tutar', () => {
-    expect(DEFAULT_FILTERS).toEqual({ province: 'all', kind: 'all', status: 'all' });
-    expect(isDefaultFilters(DEFAULT_FILTERS)).toBe(true);
-    expect(isDefaultFilters(filters({ kind: 'mekan' }))).toBe(false);
-    expect(isDefaultFilters(filters({ province: 23 }))).toBe(false);
-    expect(isDefaultFilters(filters({ status: 'unmarked' }))).toBe(false);
+    expect(DEFAULT_ATLAS_FILTERS).toEqual({
+      province: 'all',
+      district: 'all',
+      kind: 'all',
+      placeKind: 'all',
+      foodCategory: 'all',
+      status: 'all',
+      registration: 'all',
+      thisMonth: false,
+      free: false,
+      museumCard: false,
+      kids: false,
+      accessible: false,
+    });
+    expect(isDefaultAtlasFilters(DEFAULT_ATLAS_FILTERS)).toBe(true);
+    expect(isDefaultAtlasFilters(filters({ kind: 'mekan' }))).toBe(false);
+    expect(isDefaultAtlasFilters(filters({ province: 23 }))).toBe(false);
+    expect(isDefaultAtlasFilters(filters({ status: 'unmarked' }))).toBe(false);
   });
 });

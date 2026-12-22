@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { chipClass } from '../components/Chip';
+import { FilterSheet } from '../components/FilterSheet';
 import { MarkSheetActionsContext, type MarkSheetActions } from '../components/markSheetContext';
 import { startVisit } from '../components/markSheetLogic';
 import { getAtlas } from '../data/atlas/lookup';
@@ -21,7 +22,8 @@ import {
 } from '../lib/journalViewState';
 import { IDLE_STATE, RADIUS_OPTIONS, type LocationState } from '../lib/location/controller';
 import { LocationProvider } from '../lib/location/react';
-import { DEFAULT_FILTERS, type StatusFilter } from '../lib/search';
+import { type StatusFilter } from '../lib/search';
+import { DEFAULT_ATLAS_FILTERS, filterScope } from '../lib/searchFilters';
 import { SearchProvider, createSearchStore } from '../lib/searchState';
 import { JournalScreen } from './JournalScreen';
 import { MapScreen } from './MapScreen';
@@ -274,7 +276,7 @@ describe('ek bilgi satırı', () => {
       <LocationProvider initialState={location}>
         <NearbyScreen />
       </LocationProvider>,
-      <SearchProvider store={createSearchStore({ query: 'harput', filters: DEFAULT_FILTERS })}>
+      <SearchProvider store={createSearchStore({ query: 'harput', filters: DEFAULT_ATLAS_FILTERS })}>
         <SearchScreen />
       </SearchProvider>,
     ];
@@ -388,12 +390,25 @@ describe('tür çipleri', () => {
 });
 
 describe('ortak çip görünümü', () => {
-  it('Defterim, Yakınımda ve Ara çipleri aynı sınıfları kullanır', () => {
+  it('Defterim, Yakınımda ve Süzgeçler sayfasının çipleri aynı sınıfları kullanır', () => {
     const controller = open(MIXED);
     const located = { ...IDLE_STATE, status: 'ready' as const, position: { lat: 38.6748, lon: 39.2225, accuracy: 10, at: 0 } };
-    const cases: [ReactNode, number][] = [
+    const noop = () => {};
+    const cases: [ReactNode, number, ('paper' | 'paper-alt')?][] = [
       [<JournalScreen />, 6],
-      [<SearchScreen />, 8],
+      [
+        <FilterSheet
+          filters={DEFAULT_ATLAS_FILTERS}
+          scope={filterScope('all', 12)}
+          total={1}
+          actions={createSearchStore()}
+          onClosing={noop}
+          onClosed={noop}
+        />,
+        // Tür (4), durum (4), tescil (5), mevsim ve pratik bilgi (2); sayfa ikinci zemindedir.
+        15,
+        'paper-alt',
+      ],
       [
         <LocationProvider initialState={located}>
           <NearbyScreen />
@@ -402,11 +417,11 @@ describe('ortak çip görünümü', () => {
         RADIUS_OPTIONS.length + 6,
       ],
     ];
-    for (const [node, count] of cases) {
+    for (const [node, count, surface] of cases) {
       const tags = [...render(node, controller).matchAll(/<button [^>]*aria-pressed="(true|false)"[^>]*>/g)];
       expect(tags).toHaveLength(count);
       for (const [tag, pressed] of tags) {
-        expect(tag).toContain(`class="${chipClass(pressed === 'true')}"`);
+        expect(tag).toContain(`class="${chipClass(pressed === 'true', surface)}"`);
       }
     }
     expect(chipClass(false)).toBe(
@@ -498,7 +513,7 @@ describe('istek sayısı öteki ekranlarda', () => {
 
 function searchNode(status: StatusFilter, province: 'all' | number = 'all'): ReactNode {
   return (
-    <SearchProvider store={createSearchStore({ query: '', filters: { ...DEFAULT_FILTERS, province, status } })}>
+    <SearchProvider store={createSearchStore({ query: '', filters: { ...DEFAULT_ATLAS_FILTERS, province, status } })}>
       <SearchScreen />
     </SearchProvider>
   );

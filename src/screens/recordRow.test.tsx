@@ -17,7 +17,7 @@ import {
 import { IDLE_STATE } from '../lib/location/controller';
 import { LocationProvider } from '../lib/location/react';
 import type { RecordType, Section } from '../lib/route';
-import { DEFAULT_FILTERS, type SearchFilters } from '../lib/search';
+import { DEFAULT_ATLAS_FILTERS, type AtlasFilters } from '../lib/searchFilters';
 import { SearchProvider, createSearchStore } from '../lib/searchState';
 import { strings } from '../strings';
 import { JournalScreen } from './JournalScreen';
@@ -47,14 +47,17 @@ const food = atlas.foods[0];
 const venue = atlas.venues[0];
 
 const TAG = /<span class="inline-flex[^"]*rounded-full[^"]*">([^<]*)<\/span>/g;
+// Ara'da kaydın neden bulunduğunu söyleyen satır.
+const EXTRA_LINE = /<span class="mt-0\.5 truncate[^"]*">(İlçe|Metninde|Kaynak): /;
 const VENUE_LINE = /Nerede yenir: |Nereden alınır: /;
 
 function render(
   node: ReactNode,
-  { journal = EMPTY_JOURNAL, filters = {}, query = '', list }: {
+  { journal = EMPTY_JOURNAL, filters = {}, query = '', rowLimit, list }: {
     journal?: Journal;
-    filters?: Partial<SearchFilters>;
+    filters?: Partial<AtlasFilters>;
     query?: string;
+    rowLimit?: number;
     list?: JournalList;
   } = {},
 ): string {
@@ -66,7 +69,11 @@ function render(
   return renderToStaticMarkup(
     <JournalProvider initialState={readyState(journal)}>
       <LocationProvider initialState={{ ...IDLE_STATE, status: 'ready', position }}>
-        <SearchProvider store={createSearchStore({ query, filters: { ...DEFAULT_FILTERS, ...filters } })}>
+        <SearchProvider store={createSearchStore({
+            query,
+            filters: { ...DEFAULT_ATLAS_FILTERS, ...filters },
+            ...(rowLimit && { rowLimit }),
+          })}>
           <JournalViewProvider store={view}>{node}</JournalViewProvider>
         </SearchProvider>
       </LocationProvider>
@@ -266,8 +273,11 @@ describe('Ara ve Defterim: yalnızca simge', () => {
     expect(calls.venuesForFood).toBe(0);
   }
 
-  it('bütün atlas listelenirken etiket ve ek satır yoktur, lezzet mekânları hesaplanmaz', () => {
-    const list = items(render(<SearchScreen />, { filters: { status: 'unmarked' } }), strings.search.recordsListLabel);
+  it('bütün atlas listelenirken etiket ve boş sorguda ek satır yoktur, lezzet mekânları hesaplanmaz', () => {
+    const list = items(
+      render(<SearchScreen />, { filters: { status: 'unmarked' }, rowLimit: Infinity }),
+      strings.search.recordsListLabel,
+    );
     expect(list.length).toBeGreaterThan(2000);
     expectIconOnly(list);
     const row = (name: string) => list.find((item) => nameOf(item) === name && metaOf(item).endsWith('Elazığ')) as string;
@@ -275,6 +285,21 @@ describe('Ara ve Defterim: yalnızca simge', () => {
     expect(iconLabel(row(food.name))).toBe(expected.lezzet);
     expect(iconLabel(row(venue.name))).toBe(expected.mekan);
     expect(metaOf(row(food.name))).toBe('Lezzetler · Elazığ');
+    expect(list.filter((item) => EXTRA_LINE.test(item))).toEqual([]);
+  });
+
+  it("Ara'da ek satır yalnızca ad dışında eşleşen kayıttadır; etiket ve mekân hesabı yine yoktur", () => {
+    const markup = render(<SearchScreen />, { query: 'selçuklu', rowLimit: Infinity });
+    const kinds = [undefined, 'İlçe', 'Metninde', 'Kaynak'];
+    Object.values(strings.search.tierLists).forEach((label, index) => {
+      const list = markup.includes(`aria-label="${label}"`) ? items(markup, label) : [];
+      // Ad, ilçe ve metin bu sorguda hep doludur; kaynak adında geçmeyebilir.
+      expect(index === 3 || list.length > 0, label).toBe(true);
+      expectIconOnly(list);
+      for (const item of list) {
+        expect(EXTRA_LINE.exec(item)?.[1], label).toBe(kinds[index]);
+      }
+    });
   });
 
   it("Ara'da il satırı simgesizdir", () => {

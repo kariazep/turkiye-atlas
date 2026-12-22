@@ -18,6 +18,7 @@ import type { BackupError } from './lib/backup/backup';
 import type { JournalNotice, UndoLabel } from './lib/journal/controller';
 import type { JournalList } from './lib/journalViewState';
 import type { StatusFilter } from './lib/search';
+import type { MatchTier } from './lib/searchCore';
 import type { RecordType, Section } from './lib/route';
 import { toUpperTr, yearAblative } from './lib/turkish';
 
@@ -609,10 +610,14 @@ export const strings = {
   // Arama ve süzgeç (F1-07).
   search: {
     title: 'Ara',
-    inputLabel: 'Ad ile ara',
-    placeholder: 'Yer, lezzet, mekân ya da il',
+    inputLabel: 'Atlasta ara',
+    placeholder: 'Ad, ilçe ya da bir sözcük',
     clear: 'Aramayı temizle',
+    // Araç satırındaki düğme ve açtığı sayfanın başlığı; etkin süzgeç varsa sayısıyla: "Süzgeçler (2)".
     filtersLabel: 'Süzgeçler',
+    filtersWithCount: (count: number) => `Süzgeçler (${count})`,
+    // Süzgeç gruplarının adları; ekranda büyük harfle yazılır.
+    areaLabel: 'İl ve ilçe',
     provinceLabel: 'İl',
     allProvinces: 'Tüm iller',
     kindLabel: 'Tür',
@@ -625,15 +630,45 @@ export const strings = {
       unmarked: 'Gitmedim',
       wished: 'İstiyorum',
     } satisfies Record<StatusFilter, string>,
+    placeKindLabel: 'Yer türü',
+    foodCategoryLabel: 'Lezzet türü',
+    registrationLabel: 'Tescil',
+    registrations: {
+      menşe: 'Menşe adı',
+      mahreç: 'Mahreç işareti',
+      geleneksel: 'Geleneksel ürün adı',
+      unregistered: 'Tescilsiz',
+    } satisfies Record<RegistrationType | 'unregistered', string>,
+    practicalLabel: 'Mevsim ve pratik bilgi',
+    thisMonth: 'Bu ay',
+    withKids: 'Çocukla',
+    practicalNote: (count: number) => `Bu bilgiler ${count} kayıtta yazılı.`,
+    districtNote: 'İlçe seçilince lezzetler listelenmez.',
+    reset: 'Sıfırla',
+    showResults: (count: number) => `${count} sonucu göster`,
+    // Seçili süzgeç çipinin erişilebilir adı.
+    removeFilter: (value: string) => `${value} süzgecini kaldır`,
     // "12 SONUÇ".
     countLabel: (count: number) => `${count} SONUÇ`,
     provincesGroup: 'İLLER',
     recordsGroup: 'KAYITLAR',
     provincesListLabel: 'İl sonuçları',
     recordsListLabel: 'Kayıt sonuçları',
+    // Eşleşme basamağına göre gruplar: listenin adı; başlığı büyük harfle yazılır.
+    tierLists: {
+      1: 'Adında geçenler',
+      2: 'İlçesi tutanlar',
+      3: 'Metninde geçenler',
+      4: 'Kaynağı tutanlar',
+    } satisfies Record<MatchTier, string>,
+    // Kaydın neden bulunduğunu söyleyen ek satır.
+    districtLine: (district: string) => `İlçe: ${district}`,
+    textLine: (excerpt: string) => `Metninde: ${excerpt}`,
+    sourceLine: (source: string) => `Kaynak: ${source}`,
+    showMore: (count: number) => `${count} kayıt daha göster`,
     // "Gezilecek · Elazığ".
     rowMeta: (sectionName: string, provinceName: string) => `${sectionName}${SEPARATOR}${provinceName}`,
-    hint: 'Bir yer, lezzet, mekân ya da il adı yaz. Türkçe harfleri yazmasan da bulunur; süzgeçlerle listeyi daraltabilirsin.',
+    hint: 'Ad, ilçe, kayıt metni ya da kaynak adı yaz. Türkçe harfleri yazmasan da bulunur.',
     emptyTitle: 'Sonuç yok',
     emptyBody: 'Başka bir yazımla dene.',
     emptyBodyWithFilters: 'Başka bir yazımla dene ya da süzgeçleri sıfırla.',

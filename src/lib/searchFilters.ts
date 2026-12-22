@@ -49,8 +49,17 @@ export const DEFAULT_ATLAS_FILTERS: AtlasFilters = Object.freeze({
 
 const FILTER_KEYS = Object.keys(DEFAULT_ATLAS_FILTERS) as (keyof AtlasFilters)[];
 
+export function sameFilters(a: AtlasFilters, b: AtlasFilters): boolean {
+  return FILTER_KEYS.every((key) => a[key] === b[key]);
+}
+
 export function isDefaultAtlasFilters(filters: AtlasFilters): boolean {
-  return FILTER_KEYS.every((key) => filters[key] === DEFAULT_ATLAS_FILTERS[key]);
+  return sameFilters(filters, DEFAULT_ATLAS_FILTERS);
+}
+
+// "2026-12-22" → 12.
+export function monthOf(isoDate: string): number {
+  return Number(isoDate.slice(5, 7));
 }
 
 // İl dışındaki bütün süzgeçler varsayılan mı (il sonuçlarının koşulu).
@@ -207,7 +216,7 @@ export function dropHiddenFilters(filters: AtlasFilters, scope: FilterScope): At
     kids: shown('kids'),
     accessible: shown('accessible'),
   };
-  return FILTER_KEYS.every((key) => next[key] === filters[key]) ? filters : next;
+  return sameFilters(next, filters) ? filters : next;
 }
 
 // Tek süzgeci değiştirir ve görünme koşulu bozulanları varsayılana döndürür. İl değişince ilçe her durumda

@@ -1,5 +1,5 @@
 // Konum hiçbir yere kaydedilmez: kaynak kodda tarayıcı depolaması yok, konum katmanı defter ya da dosya
-// katmanına, gezinme geçmişine ve günlüğe dokunmaz; il sayfası ve kayıt ekranı konum istemez.
+// katmanına, gezinme geçmişine ve günlüğe dokunmaz; il sayfası, kayıt ekranı ve Ara konum istemez.
 import { describe, expect, it } from 'vitest';
 
 // Test dosyaları dışındaki bütün kaynak dosyaların metni (derleme sırasında okunur).
@@ -81,8 +81,8 @@ describe('konum saklanmaz', () => {
     }
   });
 
-  it('il sayfası ve kayıt ekranı konum istemez; yalnızca bellekteki konumu okur', () => {
-    for (const path of ['/src/screens/ProvinceScreen.tsx', '/src/screens/RecordScreen.tsx']) {
+  it('il sayfası, kayıt ekranı ve Ara konum istemez; yalnızca bellekteki konumu okur', () => {
+    for (const path of ['/src/screens/ProvinceScreen.tsx', '/src/screens/RecordScreen.tsx', '/src/screens/SearchScreen.tsx']) {
       const body = stripComments(sources[path] ?? '');
       expect(body, path).toContain('useLocation()');
       expect(body, path).not.toMatch(/\brequest\b|\brefresh\b|handleVisible|\binit\(/);

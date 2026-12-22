@@ -10,7 +10,8 @@ import { provinces, type Province } from '../data/provinces';
 import { readyState } from '../lib/journal/controller';
 import { EMPTY_JOURNAL, addVisit } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
-import { DEFAULT_FILTERS, searchProvinces, searchRecords } from '../lib/search';
+import { searchAtlas, searchProvinceNames } from '../lib/searchCore';
+import { DEFAULT_ATLAS_FILTERS } from '../lib/searchFilters';
 import { SearchProvider, createSearchStore } from '../lib/searchState';
 import { strings } from '../strings';
 import { ProvinceScreen } from './ProvinceScreen';
@@ -68,7 +69,7 @@ const marked = addVisit(EMPTY_JOURNAL, 'yer', '23-harput-kalesi', '2026-10-01');
 function render(node: ReactNode, query = ''): string {
   return renderToStaticMarkup(
     <JournalProvider initialState={readyState(marked)}>
-      <SearchProvider store={createSearchStore({ query, filters: DEFAULT_FILTERS })}>{node}</SearchProvider>
+      <SearchProvider store={createSearchStore({ query })}>{node}</SearchProvider>
     </JournalProvider>,
   );
 }
@@ -134,8 +135,8 @@ describe('içeriği olmayan il: arama', () => {
     const target = provinces.find(
       (province) =>
         province.plate !== 23 &&
-        searchProvinces(province.name, DEFAULT_FILTERS).length === 1 &&
-        searchRecords(province.name, DEFAULT_FILTERS, EMPTY_JOURNAL).length === 0,
+        searchProvinceNames(province.name, DEFAULT_ATLAS_FILTERS).length === 1 &&
+        searchAtlas(province.name, DEFAULT_ATLAS_FILTERS, EMPTY_JOURNAL, 12).length === 0,
     );
     if (!target) {
       throw new Error('Adıyla aramada yalnızca kendisini bulan, kayıt sonucu vermeyen il seçilemedi');

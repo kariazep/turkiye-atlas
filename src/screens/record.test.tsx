@@ -6,7 +6,8 @@ import { recordsByDistance } from '../data/atlas/nearby';
 import type { AtlasFile, AtlasFood, AtlasPlace, AtlasVenue } from '../data/atlas/types';
 import { provinces, type Province } from '../data/provinces';
 import type { RecordType } from '../lib/route';
-import { DEFAULT_FILTERS, searchRecords } from '../lib/search';
+import { searchAtlas } from '../lib/searchCore';
+import { DEFAULT_ATLAS_FILTERS } from '../lib/searchFilters';
 import { EMPTY_JOURNAL } from '../lib/journal/model';
 import { strings } from '../strings';
 import { ProvinceScreen } from './ProvinceScreen';
@@ -393,7 +394,7 @@ describe('ölçüt 6: öncelik ve durum', () => {
     expect(page('gezilecek')).toContain('Kapalı Yer');
     expect(page('gezilecek')).toContain('Geçici Yer');
     expect(page('mekanlar')).toContain('Kapalı Mekân');
-    const hits = searchRecords('kapalı', DEFAULT_FILTERS, EMPTY_JOURNAL, source).map((hit) => hit.record.id);
+    const hits = searchAtlas('kapalı', DEFAULT_ATLAS_FILTERS, EMPTY_JOURNAL, 12, source).map(({ hit }) => hit.record.id);
     expect([...hits].sort()).toEqual(['23-kapali-mekan', '23-kapali-yer']);
   });
 });

@@ -9,7 +9,7 @@ import { JournalProvider } from '../lib/journal/react';
 import { IDLE_STATE, createLocationController, type LocationController, type LocationState } from '../lib/location/controller';
 import { LocationProvider } from '../lib/location/react';
 import type { LocationSource } from '../lib/location/source';
-import { DEFAULT_FILTERS, type SearchFilters } from '../lib/search';
+import { DEFAULT_ATLAS_FILTERS, type AtlasFilters } from '../lib/searchFilters';
 import { SearchProvider, createSearchStore } from '../lib/searchState';
 import { strings } from '../strings';
 import { NearbyScreen } from './NearbyScreen';
@@ -49,9 +49,9 @@ function showNearby(origin = ELAZIG, patch: Partial<LocationState> = {}): Locati
   return controller;
 }
 
-function showSearch(query: string, filters: Partial<SearchFilters>) {
+function showSearch(query: string, filters: Partial<AtlasFilters>) {
   show(
-    <SearchProvider store={createSearchStore({ query, filters: { ...DEFAULT_FILTERS, ...filters } })}>
+    <SearchProvider store={createSearchStore({ query, filters: { ...DEFAULT_ATLAS_FILTERS, ...filters } })}>
       <SearchScreen />
     </SearchProvider>,
   );
@@ -138,7 +138,7 @@ describe('"Süzgeçleri sıfırla"dan sonra odak', () => {
   });
 
   it('Ara: arama kutusundadır; sonuç gelse de, liste yine boş kalsa da, sorgu boş olsa da', async () => {
-    const cases: [string, Partial<SearchFilters>][] = [
+    const cases: [string, Partial<AtlasFilters>][] = [
       ['harput', { status: 'wished' }],
       ['qqqq', { kind: 'yer' }],
       ['', { status: 'wished' }],
