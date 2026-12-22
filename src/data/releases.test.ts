@@ -1,0 +1,66 @@
+import { describe, expect, it } from 'vitest';
+import { parseReleases, releases } from './releases';
+
+const entry = { version: '1.8.0', dataDate: '2026-12-25', added: 4, updated: 56, notes: ['Bir not.'] };
+
+describe('parseReleases', () => {
+  it('geçerli listeyi aynen döndürür', () => {
+    const list = [{ ...entry, version: '1.10.0', notes: [] }, { ...entry, version: '1.9.2', notes: ['a', 'b', 'x'.repeat(140)] }, entry];
+    expect(parseReleases(list)).toEqual(list);
+  });
+
+  it('dizi ya da nesne olmayanı, eksik ve tanınmayan alanı reddeder', () => {
+    for (const data of [null, {}, 'x', [null], ['1.8.0'], [[]]]) {
+      expect(() => parseReleases(data), JSON.stringify(data)).toThrow();
+    }
+    for (const field of Object.keys(entry)) {
+      expect(() => parseReleases([{ ...entry, [field]: undefined }]), field).toThrow();
+    }
+    expect(() => parseReleases([{ ...entry, removed: 1 }])).toThrow(/removed/);
+  });
+
+  it('bozuk sürüm adını reddeder', () => {
+    for (const version of ['1.8', 'v1.8.0', '1.8.0-beta', '01.8.0', '1.8.0\n', '', 180]) {
+      expect(() => parseReleases([{ ...entry, version }]), String(version)).toThrow(/sürüm/);
+    }
+  });
+
+  it('bozuk ya da gerçek olmayan tarihi reddeder', () => {
+    for (const dataDate of ['25.12.2026', '2026-2-3', '2026-13-01', '2026-02-29', '2026-12-25T00:00', '']) {
+      expect(() => parseReleases([{ ...entry, dataDate }]), dataDate).toThrow(/tarih/);
+    }
+    expect(parseReleases([{ ...entry, dataDate: '2028-02-29' }])).toHaveLength(1);
+  });
+
+  it('negatif ya da tam olmayan sayıyı reddeder', () => {
+    for (const value of [-1, 1.5, '4', null, Number.NaN]) {
+      expect(() => parseReleases([{ ...entry, added: value }]), String(value)).toThrow(/added/);
+      expect(() => parseReleases([{ ...entry, updated: value }]), String(value)).toThrow(/updated/);
+    }
+  });
+
+  it('üçten çok notu, boş notu ve 140 karakteri aşan notu reddeder', () => {
+    for (const notes of [['a', 'b', 'c', 'd'], [''], ['  '], ['x'.repeat(141)], [1], 'not']) {
+      expect(() => parseReleases([{ ...entry, notes }]), JSON.stringify(notes)).toThrow(/not/);
+    }
+  });
+
+  it('yeniden eskiye sırayı sayı olarak denetler, yinelenen sürümü reddeder', () => {
+    const of = (...versions: string[]) => versions.map((version) => ({ ...entry, version }));
+    expect(parseReleases(of('2.0.0', '1.10.0', '1.9.9'))).toHaveLength(3);
+    expect(() => parseReleases(of('1.9.0', '1.10.0'))).toThrow(/yeniden eskiye/);
+    expect(() => parseReleases(of('1.8.0', '1.8.0'))).toThrow(/yineleniyor/);
+  });
+});
+
+describe('releases.json', () => {
+  it('geçerlidir ve 1.7.0 satırını içerir', () => {
+    expect(releases.find((release) => release.version === '1.7.0')).toEqual({
+      version: '1.7.0',
+      dataDate: '2026-12-21',
+      added: 74,
+      updated: 0,
+      notes: ['İstanbul eklendi; atlas 81 il ve 2.093 kayıt oldu.'],
+    });
+  });
+});

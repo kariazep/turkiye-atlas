@@ -15,6 +15,7 @@ import {
   stripCssComments,
 } from './offline-check.mjs';
 
+const ISSUE_URL = 'https://github.com/kariazep/turkiye-atlas/issues/new';
 const violations = (result) => result.filter((item) => item.violation);
 
 describe('findUrls ve allowedUrlReason', () => {
@@ -32,6 +33,21 @@ describe('findUrls ve allowedUrlReason', () => {
     expect(allowedUrlReason('https://react.dev/errors/')).toMatch(/React/);
     expect(allowedUrlReason('https://www.google.com/maps/search/?api=1&query=')).toMatch(/Haritalar'da aç/);
     expect(allowedUrlReason('https://www.google.com/maps/dir/?api=1&destination=')).toMatch(/Yol tarifi/);
+    expect(allowedUrlReason(ISSUE_URL)).toMatch(/Hata bildir/);
+  });
+
+  it("GitHub'da yalnızca bildirim açma adresi geçer", () => {
+    for (const url of [
+      'https://github.com/',
+      'https://github.com/kariazep/turkiye-atlas',
+      'https://github.com/kariazep/turkiye-atlas/issues',
+      `${ISSUE_URL}er`,
+      `${ISSUE_URL}/choose`,
+      'https://github.com/baska/depo/issues/new',
+      'https://api.github.com/repos/kariazep/turkiye-atlas/issues',
+    ]) {
+      expect(allowedUrlReason(url), url).toBeNull();
+    }
   });
 
   it('izinsiz adresler geçmez', () => {

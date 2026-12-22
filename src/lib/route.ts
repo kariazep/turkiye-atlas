@@ -8,6 +8,7 @@
 // #/ara                      → Arama
 // #/ayarlar                  → Ayarlar (yedek, geri yükleme, sürüm)
 // #/kaynaklar                → Kaynaklar (veri kaynakları ve lisans atıfları)
+// #/yenilikler               → Yenilikler (sürüm geçmişi)
 
 import { PROVINCE_COUNT } from '../data/provinces';
 
@@ -28,6 +29,7 @@ export type Route =
   | { name: 'search' }
   | { name: 'settings' }
   | { name: 'sources' }
+  | { name: 'whatsnew' }
   | { name: 'province'; plate: number; section: Section }
   | { name: 'record'; plate: number; type: RecordType; id: string };
 
@@ -38,6 +40,7 @@ export const JOURNAL_ROUTE: Route = Object.freeze({ name: 'journal' });
 export const SEARCH_ROUTE: Route = Object.freeze({ name: 'search' });
 export const SETTINGS_ROUTE: Route = Object.freeze({ name: 'settings' });
 export const SOURCES_ROUTE: Route = Object.freeze({ name: 'sources' });
+export const WHATS_NEW_ROUTE: Route = Object.freeze({ name: 'whatsnew' });
 
 // Her kayıt türünün il sayfasındaki bölümü.
 const SECTION_BY_TYPE: Readonly<Record<RecordType, Section>> = {
@@ -103,6 +106,9 @@ export function parseRoute(hash: string): Route {
   if (raw === '/kaynaklar') {
     return SOURCES_ROUTE;
   }
+  if (raw === '/yenilikler') {
+    return WHATS_NEW_ROUTE;
+  }
   const parts = raw.slice(1).split('/');
   if (parts[0] !== 'il' || parts.length < 2 || parts.length > 4) {
     return NEARBY_ROUTE;
@@ -149,6 +155,8 @@ export function formatRoute(route: Route): string {
       return '#/ayarlar';
     case 'sources':
       return '#/kaynaklar';
+    case 'whatsnew':
+      return '#/yenilikler';
     case 'province':
       return route.section === DEFAULT_SECTION
         ? `#/il/${route.plate}`
@@ -169,6 +177,7 @@ export function parentRoute(route: Route): Route {
     case 'settings':
       return NEARBY_ROUTE;
     case 'sources':
+    case 'whatsnew':
       return SETTINGS_ROUTE;
     case 'province':
       return PROVINCES_ROUTE;

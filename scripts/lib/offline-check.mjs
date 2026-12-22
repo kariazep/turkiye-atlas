@@ -32,6 +32,10 @@ export const ALLOWED_URLS = [
     prefix: 'https://www.openstreetmap.org/',
     reason: 'Kaynak adının dış bağlantısı; yalnızca dokununca sistem tarayıcısında açılır (src/data/atlas/derive.ts, sourceLinks)',
   },
+  {
+    prefix: 'https://github.com/kariazep/turkiye-atlas/issues/new',
+    reason: '"Hata bildir" dış bağlantısı; yalnızca dokununca sistem tarayıcısında açılır (src/lib/report.ts)',
+  },
 ];
 
 // Aranan ağ API'leri. Önünde tanımlayıcı harfi olmayan geçişler sayılır ("prefetch(" sayılmaz, "window.fetch(" sayılır).

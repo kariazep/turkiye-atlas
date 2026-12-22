@@ -11,6 +11,7 @@ import { MAX_NOTE_LENGTH, getMark, todayIso, type Mark } from '../lib/journal/mo
 import { useJournal } from '../lib/journal/react';
 import { buildMapsDirectionsUrl, buildMapsSearchUrl, mapsQueryFor } from '../lib/maps';
 import { Link } from '../lib/navigation';
+import { buildIssueUrl } from '../lib/report';
 import { sectionForType, type RecordType } from '../lib/route';
 import { toUpperTr } from '../lib/turkish';
 import { strings } from '../strings';
@@ -96,6 +97,14 @@ export function RecordScreen({ province, type, id }: RecordScreenProps) {
       <footer className="mx-margin mt-8 border-t border-divider pt-4 pb-margin font-sans text-meta text-ink-muted">
         <SourceList record={record} registry={getSourceRegistry()} />
         <Freshness found={found} today={today} />
+        <a
+          href={buildIssueUrl(province.name, record)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-1 inline-flex min-h-touch-min items-center font-semibold text-accent active:bg-paper-alt"
+        >
+          {strings.record.reportIssue}
+        </a>
       </footer>
     </Screen>
   );

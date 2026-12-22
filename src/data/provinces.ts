@@ -1,4 +1,5 @@
-import rawProvinces from './provinces.json';
+// Bu dosyayı Node betikleri de (scripts/coverage.ts) içe aktarır; JSON'un "type" özniteliği Node için gereklidir.
+import rawProvinces from './provinces.json' with { type: 'json' };
 
 // Türkiye'nin yedi coğrafi bölgesi; veri dosyasındaki bölge adları bunlardan biri olmalıdır.
 export const REGIONS = [

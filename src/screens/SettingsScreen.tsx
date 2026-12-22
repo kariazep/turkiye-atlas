@@ -5,7 +5,7 @@ import { exportBackup, platformExporterDeps } from '../lib/backup/exporter';
 import { todayIso, type Journal } from '../lib/journal/model';
 import { useJournal } from '../lib/journal/react';
 import { Link } from '../lib/navigation';
-import { SOURCES_ROUTE } from '../lib/route';
+import { SOURCES_ROUTE, WHATS_NEW_ROUTE } from '../lib/route';
 import { formatDateTr } from '../lib/turkish';
 import { appVersion } from '../lib/version';
 import { strings } from '../strings';
@@ -33,7 +33,7 @@ type RestoreState =
   | { kind: 'confirm'; journal: Journal }
   | { kind: 'working'; journal: Journal };
 
-// "Ayarlar": yedek al, geri yükle, kaynaklar ve sürüm. Alt gezinmede sekme değildir (hiçbir sekme etkin değil);
+// "Ayarlar": yedek al, geri yükle, kaynaklar, yenilikler ve sürüm. Alt gezinmede sekme değildir (hiçbir sekme etkin değil);
 // üst satırdaki dişliyle açılır. Son yedeğin bilgisi saklanmaz; durum metinleri yalnızca ekran açıkken kalır.
 export function SettingsScreen() {
   const journal = useJournal();
@@ -160,6 +160,9 @@ export function SettingsScreen() {
         </Link>
       </section>
       <section className="flex flex-col gap-2 border-t border-divider px-margin pt-5 pb-margin">
+        <Link to={WHATS_NEW_ROUTE} className="inline-flex min-h-touch items-center font-sans text-body font-semibold text-accent">
+          {strings.settings.whatsNewLink}
+        </Link>
         <LabelLine>{strings.settings.versionLabel}</LabelLine>
         <p className="font-sans text-meta text-ink-muted">{strings.app.versionLabel(appVersion)}</p>
       </section>

@@ -14,6 +14,7 @@ describe('parseRoute / formatRoute', () => {
       { name: 'search' },
       { name: 'settings' },
       { name: 'sources' },
+      { name: 'whatsnew' },
     ];
     for (const plate of [1, 9, 23, 81]) {
       for (const section of SECTIONS) {
@@ -193,7 +194,7 @@ describe('Arama rotası', () => {
   });
 });
 
-describe('Ayarlar ve Kaynaklar rotaları', () => {
+describe('Ayarlar, Kaynaklar ve Yenilikler rotaları', () => {
   it('#/ayarlar ve #/kaynaklar ayrıştırılır ve yazılır; gidiş-dönüş güvenlidir', () => {
     expect(parseRoute('#/ayarlar')).toEqual({ name: 'settings' });
     expect(parseRoute('/ayarlar')).toEqual({ name: 'settings' });
@@ -201,16 +202,19 @@ describe('Ayarlar ve Kaynaklar rotaları', () => {
     expect(parseRoute('#/kaynaklar')).toEqual({ name: 'sources' });
     expect(parseRoute('/kaynaklar')).toEqual({ name: 'sources' });
     expect(formatRoute({ name: 'sources' })).toBe('#/kaynaklar');
+    expect(parseRoute('#/yenilikler')).toEqual({ name: 'whatsnew' });
+    expect(formatRoute({ name: 'whatsnew' })).toBe('#/yenilikler');
   });
 
   it('bozuk adresler ana ekrana düşer', () => {
-    for (const hash of ['#/ayarlar/', '#/ayarlar/x', '#/Ayarlar', '#ayarlar', '#/kaynaklar/', '#/Kaynaklar', '#kaynaklar']) {
+    for (const hash of ['#/ayarlar/', '#/ayarlar/x', '#/Ayarlar', '#ayarlar', '#/kaynaklar/', '#/Kaynaklar', '#kaynaklar', '#/yenilikler/', '#yenilikler']) {
       expect(parseRoute(hash), hash).toEqual(NEARBY);
     }
   });
 
-  it('Ayarlar üst düzey ekran gibi Yakınımda\'ya, Kaynaklar Ayarlar\'a döner', () => {
+  it('Ayarlar üst düzey ekran gibi Yakınımda\'ya, Kaynaklar ile Yenilikler Ayarlar\'a döner', () => {
     expect(parentRoute({ name: 'settings' })).toEqual(NEARBY);
     expect(parentRoute({ name: 'sources' })).toEqual({ name: 'settings' });
+    expect(parentRoute({ name: 'whatsnew' })).toEqual({ name: 'settings' });
   });
 });

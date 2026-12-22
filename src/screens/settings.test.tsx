@@ -20,6 +20,7 @@ import { RecordScreen } from './RecordScreen';
 import { SearchScreen } from './SearchScreen';
 import { BackupButton, RestoreConfirmPanel, SettingsScreen } from './SettingsScreen';
 import { SourcesScreen } from './SourcesScreen';
+import { WhatsNewScreen } from './WhatsNewScreen';
 import {
   backupOutcomeMessage,
   restoreErrorMessage,
@@ -107,6 +108,7 @@ describe('dişli (Ayarlar) düğmesi', () => {
   for (const [name, node] of [
     ['Ayarlar', <SettingsScreen />],
     ['Kaynaklar', <SourcesScreen />],
+    ['Yenilikler', <WhatsNewScreen />],
   ] as [string, ReactNode][]) {
     it(`${name}: dişli yok, geri düğmesi ve arama var; alt gezinmede hiçbir sekme etkin değil`, () => {
       const markup = render(node);

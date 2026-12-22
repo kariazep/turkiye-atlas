@@ -229,6 +229,7 @@ export const strings = {
     sourcesListLabel: 'Kaynaklar',
     verifiedOn: (date: string) => `Son doğrulama: ${date}`,
     stale: 'Yeniden doğrulanacak',
+    reportIssue: 'Hata bildir',
     registered: 'Coğrafi işaretli',
     registeredWithType: (type: string) => `Coğrafi işaretli (${type})`,
     notFoundTitle: 'Kayıt bulunamadı',
@@ -337,7 +338,17 @@ export const strings = {
     restoreBlocked: 'Kayıt dosyası okunamadığı için şu an geri yükleme yapılamıyor.',
     sourcesLabel: 'KAYNAKLAR',
     sourcesLink: 'Kaynaklar ve lisanslar',
+    // SÜRÜM satırının üstündeki bağlantı.
+    whatsNewLink: 'Yenilikler',
     versionLabel: 'SÜRÜM',
+  },
+  // Yenilikler ekranı: sürüm geçmişi.
+  whatsNew: {
+    title: 'Yenilikler',
+    listLabel: 'Sürümler',
+    // "1.8.0 · veri tarihi 25.12.2026 · 4 yeni, 56 güncellenen kayıt".
+    releaseLine: (version: string, date: string, added: number, updated: number) =>
+      `${version}${SEPARATOR}veri tarihi ${date}${SEPARATOR}${added} yeni, ${updated} güncellenen kayıt`,
   },
   // Kaynaklar ekranı: veri kaynakları ve lisans atıfları.
   sources: {
