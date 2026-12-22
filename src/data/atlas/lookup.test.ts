@@ -35,9 +35,10 @@ function venue(id: string, name: string, foods: string[]): AtlasVenue {
 
 function fixture(): AtlasFile {
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     province: 99,
     updatedOn: '2026-12-01',
+    contentLevel: 1,
     places: [],
     foods: [food('f-sut', 'Şütlaç'), food('f-cor', 'Çorba'), food('f-ana', 'Ayran')],
     venues: [

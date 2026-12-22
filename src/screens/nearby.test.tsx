@@ -334,7 +334,7 @@ describe('kayıt ayrıntısında mesafe', () => {
   it('lezzet ayrıntısında mesafe satırı yok; "Nerede yenir" konumla yakından uzağa ve mesafeli', () => {
     let checked = 0;
     for (const food of atlas.foods) {
-      const venues = venuesForFood(atlas, food.id);
+      const venues = venuesForFood(atlas, food.id).filter((venue) => venue.role !== 'satis');
       const withFix = render(<RecordScreen province={elazig} type="lezzet" id={food.id} />, located());
       expect(withFix).not.toContain('Kuş uçuşu');
       if (venues.length === 0) {

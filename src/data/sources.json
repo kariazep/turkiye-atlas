@@ -1,0 +1,1942 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "name": "24 Saat Gazetesi",
+      "class": 3,
+      "url": "https://www.24saatgazetesi.com/"
+    },
+    {
+      "name": "24 Saat Gazetesi (ANKA)",
+      "class": 3,
+      "url": "https://www.24saatgazetesi.com/"
+    },
+    {
+      "name": "A Haber",
+      "class": 3,
+      "url": "https://www.ahaber.com.tr/"
+    },
+    {
+      "name": "A News",
+      "class": 3,
+      "url": "https://www.anews.com.tr/"
+    },
+    {
+      "name": "AB Türkiye Delegasyonu",
+      "class": 1,
+      "url": "https://www.eeas.europa.eu/delegations/t%C3%BCrkiye_tr"
+    },
+    {
+      "name": "Afyonkarahisar Belediyesi",
+      "class": 1,
+      "url": "https://www.afyon.bel.tr/"
+    },
+    {
+      "name": "AGROZAL (Metin ve Gündüz, 2024)",
+      "class": 2,
+      "url": "https://dergipark.org.tr/tr/download/article-file/4035509"
+    },
+    {
+      "name": "Aile ve Sosyal Hizmetler Bakanlığı",
+      "class": 1,
+      "url": "https://www.aile.gov.tr/"
+    },
+    {
+      "name": "Aile ve Sosyal Hizmetler Bakanlığı Hakkari",
+      "class": 1,
+      "url": "https://www.aile.gov.tr/hakkari/"
+    },
+    {
+      "name": "Ajans Türk Haber",
+      "class": 3,
+      "url": "https://ajansturkhaber.com/"
+    },
+    {
+      "name": "Akademik İncelemeler Dergisi",
+      "class": 2,
+      "url": "https://dergipark.org.tr/tr/pub/akademikincelemeler"
+    },
+    {
+      "name": "Aksaray İl Kültür ve Turizm Müdürlüğü",
+      "class": 1,
+      "url": "https://aksaray.ktb.gov.tr/"
+    },
+    {
+      "name": "amasra.net",
+      "class": 3,
+      "url": "https://amasra.net/"
+    },
+    {
+      "name": "Amasya İl Kültür ve Turizm Müdürlüğü",
+      "class": 1,
+      "url": "https://amasya.ktb.gov.tr/"
+    },
+    {
+      "name": "Anadolu Ajansı",
+      "class": 3,
+      "url": "https://www.aa.com.tr/"
+    },
+    {
+      "name": "Anadolu Ajansı (haberler.com)",
+      "class": 3,
+      "url": "https://www.haberler.com/"
+    },
+    {
+      "name": "Anadolu Jet dergisi",
+      "class": 3
+    },
+    {
+      "name": "Ancient History Sites",
+      "class": 3,
+      "url": "https://www.ancient-history-sites.com/"
+    },
+    {
+      "name": "Archnet",
+      "class": 2,
+      "url": "https://www.archnet.org/"
+    },
+    {
+      "name": "Arkeonews",
+      "class": 3,
+      "url": "https://arkeonews.net/"
+    },
+    {
+      "name": "Arkitera",
+      "class": 3,
+      "url": "https://www.arkitera.com/"
+    },
+    {
+      "name": "Art of Wayfaring",
+      "class": 3,
+      "url": "https://artofwayfaring.com/"
+    },
+    {
+      "name": "Art-e Dergisi",
+      "class": 2,
+      "url": "https://dergipark.org.tr/tr/pub/sduarte"
+    },
+    {
+      "name": "Art-Sanat Dergisi (İstanbul Üniversitesi)",
+      "class": 2,
+      "url": "https://dergipark.org.tr/tr/pub/iuarts"
+    },
+    {
+      "name": "Atatürk Kültür Merkezi (Serkan Kılıç makalesi)",
+      "class": 2,
+      "url": "https://akmb.gov.tr/"
+    },
+    {
+      "name": "Atlas Obscura",
+      "class": 3,
+      "url": "https://www.atlasobscura.com/"
+    },
+    {
+      "name": "Avrupa Birliği Türkiye Delegasyonu",
+      "class": 1,
+      "url": "https://www.eeas.europa.eu/delegations/t%C3%BCrkiye_tr"
+    },
+    {
+      "name": "Aydın Gastronomy (2025)",
+      "class": 2,
+      "url": "https://dergipark.org.tr/tr/pub/aydingas"
+    },
+    {
+      "name": "Aydın İl Kültür ve Turizm Müdürlüğü",
+      "class": 1,
+      "url": "https://aydin.ktb.gov.tr/"
+    },
+    {
+      "name": "Aydın İl Tarım ve Orman Müdürlüğü",
+      "class": 1,
+      "url": "https://aydin.tarimorman.gov.tr/"
+    },
+    {
+      "name": "Aydınlık",
+      "class": 3,
+      "url": "https://www.aydinlik.com.tr/"
+    },
+    {
+      "name": "Ağrı İl Kültür ve Turizm Müdürlüğü (2026 faaliyet planı)",
+      "class": 1,
+      "url": "https://agri.ktb.gov.tr/"
+    },
+    {
+      "name": "Bafra Belediyesi",
+      "class": 1,
+      "url": "https://www.bafra.bel.tr/"
+    },
+    {
+      "name": "BAKKA Bartın kent rehberi",
+      "class": 1,
+      "url": "https://bartin.ktb.gov.tr/Eklenti/148675,bakka-kent-rehberi-260708pdf.pdf"
+    },
+    {
+      "name": "Bayburt İl Kültür ve Turizm Müdürlüğü",
+      "class": 1,
+      "url": "https://bayburt.ktb.gov.tr/"
+    },
+    {
+      "name": "Bengütürk",
+      "class": 3,
+      "url": "https://www.benguturk.com/"
+    },
+    {
+      "name": "Bengütürk (Anadolu Ajansı)",
+      "class": 3,
+      "url": "https://www.benguturk.com/"
+    },
+    {
+      "name": "Bianet",
+      "class": 3,
+      "url": "https://bianet.org/"
+    },
+    {
+      "name": "biletall blog",
+      "class": 3,
+      "url": "https://blog.biletall.com/"
+    },
+    {
+      "name": "biletbayi",
+      "class": 3,
+      "url": "https://blog.biletbayi.com/"
+    },
+    {
+      "name": "biletdukkani blog",
+      "class": 3,
+      "url": "https://www.biletdukkani.com/blog/"
+    },
+    {
+      "name": "Bingöl İl Kültür ve Turizm Müdürlüğü",
+      "class": 1,
+      "url": "https://bingol.ktb.gov.tr/"
+    },
+    {
+      "name": "Bitlis İl Kültür ve Turizm Müdürlüğü",
+      "class": 1,
+      "url": "https://bitlis.ktb.gov.tr/"
+    },
+    {
+      "name": "Biz Evde Yokuz",
+      "class": 3,
+      "url": "https://www.bizevdeyokuz.com/"
+    },
+    {
+      "name": "bizevdeyokuz",
+      "class": 3,
+      "url": "https://www.bizevdeyokuz.com/"
+    },
+    {
+      "name": "Boncuklu Projesi",
+      "class": 1,
+      "url": "https://boncuklu.org/"
+    },
+    {
+      "name": "Boğaziçi Üniversitesi Dijital Arşivi",
+      "class": 2,
+      "url": "https://digitalarchive.library.bogazici.edu.tr/"
+    },
+    {
+      "name": "Bursa Büyükşehir Belediyesi",
+      "class": 1,
+      "url": "https://www.bursa.bel.tr/"
+    },
+    {
+      "name": "Bursa Hakimiyet",
+      "class": 3,
+      "url": "https://www.bursahakimiyet.com.tr/"
+    },
+    {
+      "name": "castles.nl",
+      "class": 3,
+      "url": "https://www.castles.nl/"
+    },
+    {
+      "name": "Castles.nl",
+      "class": 3,
+      "url": "https://www.castles.nl/"
+    },
+    {
+      "name": "CNBC-e",
+      "class": 3,
+      "url": "https://www.cnbce.com/"
+    },
+    {
+      "name": "CNN (KRDO)",
+      "class": 3,
+      "url": "https://krdo.com/"
+    },
+    {
+      "name": "CNN Travel",
+      "class": 3,
+      "url": "https://www.cnn.com/travel"
+    },
+    {
+      "name": "CNN Türk",
+      "class": 3,
+      "url": "https://www.cnnturk.com/"
+    },
+    {
+      "name": "CNN Türk (AA)",
+      "class": 3,
+      "url": "https://www.cnnturk.com/"
+    },
+    {
+      "name": "Cumhuriyet",
+      "class": 3,
+      "url": "https://www.cumhuriyet.com.tr/"
+    },
+    {
+      "name": "Daily Sabah",
+      "class": 3,
+      "url": "https://www.dailysabah.com/"
+    },
+    {
+      "name": "Darende Belediyesi",
+      "class": 1,
+      "url": "https://darende.bel.tr/"
+    },
+    {
+      "name": "Denizli İl Kültür ve Turizm Müdürlüğü",
+      "class": 1,
+      "url": "https://denizli.ktb.gov.tr/"
+    },
+    {
+      "name": "DergiPark (akademik makale)",
+      "class": 2,
+      "url": "https://dergipark.org.tr/tr/"
+    },
+    {
+      "name": "DergiPark (Akhan makalesi)",
+      "class": 2,
+      "url": "https://dergipark.org.tr/tr/"
+    },
+    {
+      "name": "DergiPark (Bingölbalı ve Şengün, 2023)",
+      "class": 2,
+      "url": "https://dergipark.org.tr/en/download/article-file/3116814"
+    },
+    {
+      "name": "DergiPark (Irmak, 2019)",
+      "class": 2,
+      "url": "https://dergipark.org.tr/tr/pub/bad/article/654924"
+    },
+    {
+      "name": "DergiPark (Kardeş Çolakoğlu ve Sarıışık, 2023)",
+      "class": 2,
+      "url": "https://dergipark.org.tr/tr/"
+    },
+    {
+      "name": "Dersim Gazetesi",
+      "class": 3,
+      "url": "https://dersimgazetesi.net/"
+    },
+    {
+      "name": "DHA",
+      "class": 3,
+      "url": "https://www.dha.com.tr/"
+    },
+    {
+      "name": "Dicle Üniversitesi",
+      "class": 2,
+      "url": "https://www.dicle.edu.tr/tr/birimler/arkeolojik-kazilarimiz/sayfalar/zerzevan-kalesi-kazisi-9937"
+    },
+    {
+      "name": "Diken",
+      "class": 3,
+      "url": "https://www.diken.com.tr/"
+    },
+    {
+      "name": "Discover Cappadocia",
+      "class": 1,
+      "url": "https://www.discovercappadocia.com/"
+    },
+    {
+      "name": "Diyarbakır Kültür Varlıklarını Koruma Bölge Kurulu",
+      "class": 1,
+      "url": "https://korumakurullari.ktb.gov.tr/Eklenti/138797,elazig-ili-palu-ilcesi-asagipalu-mahallesindeki-surp-kr-.pdf"
+    },
+    {
+      "name": "Doğa Koruma ve Milli Parklar 10. Bölge Müdürlüğü",
+      "class": 1,
+      "url": "https://bolge10.tarimorman.gov.tr/"
+    },
+    {
+      "name": "Doğa Koruma ve Millî Parklar 5. Bölge Müdürlüğü",
+      "class": 1,
+      "url": "https://bolge5.tarimorman.gov.tr/"
+    },
+    {
+      "name": "Dumlupınar Üniversitesi Sosyal Bilimler Dergisi",
+      "class": 2,
+      "url": "https://dergipark.org.tr/tr/pub/dpusbe"
+    },
+    {
+      "name": "Dünya",
+      "class": 3,
+      "url": "https://www.dunya.com/"
+    },
+    {
+      "name": "Düzce İl Kültür ve Turizm Müdürlüğü",
+      "class": 1,
+      "url": "https://duzce.ktb.gov.tr/"
+    },
+    {
+      "name": "Düzce İl Tarım ve Orman Müdürlüğü",
+      "class": 1,
+      "url": "https://duzce.tarimorman.gov.tr/"
+    },
+    {
+      "name": "E-Yaşam Rehberi",
+      "class": 3,
+      "url": "https://www.e-yasamrehberi.com/"
+    },
+    {
+      "name": "Ekonomi Gazetesi",
+      "class": 3,
+      "url": "https://www.ekonomigazetesi.com/"
+    },
+    {
+      "name": "Ekonomim",
+      "class": 3,
+      "url": "https://www.ekonomim.com/"
+    },
+    {
+      "name": "Ekonomist",
+      "class": 3,
+      "url": "https://www.ekonomist.com.tr/"
+    },
+    {
+      "name": "Elazığ Belediyesi",
+      "class": 1,
+      "url": "https://www.elazig.bel.tr/"
+    },
+    {
+      "name": "Elazığ İl Kültür ve Turizm Müdürlüğü",
+      "class": 1,
+      "url": "https://elazig.ktb.gov.tr/"
+    },
+    {
+      "name": "Elazığ İl Kültür ve Turizm Müdürlüğü yemek kitabı",
+      "class": 1,
+      "url": "https://elazig.ktb.gov.tr/Eklenti/142653,2025-yemek-kitabi--251222-102602pdf.pdf"
+    },
+    {
+      "name": "En Son Haber",
+      "class": 3,
+      "url": "https://www.ensonhaber.com/"
+    },
+    {
+      "name": "Ensonhaber",
+      "class": 3,
+      "url": "https://www.ensonhaber.com/"
+    },
+    {
+      "name": "ensonhaber",
+      "class": 3,
+      "url": "https://www.ensonhaber.com/"
+    },
+    {
+      "name": "Ensonhaber (AA)",
+      "class": 3,
+      "url": "https://www.ensonhaber.com/"
+    },
+    {
+      "name": "Ensonhaber (İHA)",
+      "class": 3,
+      "url": "https://www.ensonhaber.com/"
+    },
+    {
+      "name": "enuygun",
+      "class": 3,
+      "url": "https://www.enuygun.com/"
+    },
+    {
+      "name": "enuygun blog",
+      "class": 3,
+      "url": "https://www.enuygun.com/bilgi/"
+    },
+    {
+      "name": "enuygun.com",
+      "class": 3,
+      "url": "https://www.enuygun.com/"
+    },
+    {
+      "name": "Erzincan İl Tarım ve Orman Müdürlüğü",
+      "class": 1,
+      "url": "https://erzincan.tarimorman.gov.tr/"
+    },
+    {
+      "name": "Erzurum İl Kültür ve Turizm Müdürlüğü",
+      "class": 1,
+      "url": "https://erzurum.ktb.gov.tr/"
+    },
+    {
+      "name": "Eskişehir İl Kültür ve Turizm Müdürlüğü",
+      "class": 1,
+      "url": "https://eskisehir.ktb.gov.tr/"
+    },
+    {
+      "name": "etstur Let's Go",
+      "class": 3,
+      "url": "https://www.etstur.com/letsgo/"
+    },
+    {
+      "name": "Euronews",
+      "class": 3,
+      "url": "https://tr.euronews.com/"
+    },
+    {
+      "name": "Fırat Kalkınma Ajansı",
+      "class": 1,
+      "url": "https://fka.gov.tr/"
+    },
+    {
+      "name": "Fırat Kalkınma Ajansı (Tunceli Mutfağı)",
+      "class": 1,
+      "url": "https://fka.gov.tr/sharepoint/userfiles/Icerik_Dosya_Ekleri/YATIRIM_VE_TANITIM_DOKUMANLARI/TUNCEL%C4%B0%20MUTFA%C4%9EI.pdf"
+    },
+    {
+      "name": "Fırat Kalkınma Ajansı gezi rehberi",
+      "class": 1,
+      "url": "https://fka.gov.tr/"
+    },
+    {
+      "name": "Gazete Kars",
+      "class": 3,
+      "url": "https://www.gazetekars.com/"
+    },
+    {
+      "name": "Gazete Oksijen",
+      "class": 3,
+      "url": "https://gazeteoksijen.com/"
+    },
+    {
+      "name": "Gazete Vatan",
+      "class": 3,
+      "url": "https://www.gazetevatan.com/"
+    },
+    {
+      "name": "Gazete Vatan (AA)",
+      "class": 3,
+      "url": "https://www.gazetevatan.com/"
+    },
+    {
+      "name": "Gazete Vatan (Anadolu Ajansı)",
+      "class": 3,
+      "url": "https://www.gazetevatan.com/"
+    },
+    {
+      "name": "Gazete Vatan (İHA)",
+      "class": 3,
+      "url": "https://www.gazetevatan.com/"
+    },
+    {
+      "name": "Gaziantep Büyükşehir Belediyesi (Doğal Yaşam Parkı)",
+      "class": 1,
+      "url": "https://dogalyasam.gaziantep.bel.tr/"
+    },
+    {
+      "name": "Gaziantep Büyükşehir Belediyesi Coğrafi İşaret Portalı",
+      "class": 1,
+      "url": "https://ci.gaziantep.bel.tr/"
+    },
+    {
+      "name": "Gaziantep İl Kültür ve Turizm Müdürlüğü",
+      "class": 1,
+      "url": "https://gaziantep.ktb.gov.tr/"
+    },
+    {
+      "name": "Gerçek Gündem (gzt.com)",
+      "class": 3,
+      "url": "https://www.gzt.com/"
+    },
+    {
+      "name": "Gezi Ötesi",
+      "class": 3,
+      "url": "https://geziotesi.com/"
+    },
+    {
+      "name": "Gidelimmi",
+      "class": 3,
+      "url": "https://www.gidelimmi.com/"
+    },
+    {
+      "name": "goturkiye.com",
+      "class": 1,
+      "url": "https://goturkiye.com/"
+    },
+    {
+      "name": "GoTürkiye",
+      "class": 1,
+      "url": "https://goturkiye.com/"
+    },
+    {
+      "name": "Greek City Times",
+      "class": 3,
+      "url": "https://greekcitytimes.com/"
+    },
+    {
+      "name": "GZT",
+      "class": 3,
+      "url": "https://www.gzt.com/"
+    },
+    {
+      "name": "gzt",
+      "class": 3,
+      "url": "https://www.gzt.com/"
+    },
+    {
+      "name": "Gzt",
+      "class": 3,
+      "url": "https://www.gzt.com/"
+    },
+    {
+      "name": "GZT (AA)",
+      "class": 3,
+      "url": "https://www.gzt.com/"
+    },
+    {
+      "name": "gzt (İHA)",
+      "class": 3,
+      "url": "https://www.gzt.com/"
+    },
+    {
+      "name": "gzt.com",
+      "class": 3,
+      "url": "https://www.gzt.com/"
+    },
+    {
+      "name": "Güncel Turizm Araştırmaları Dergisi (2024)",
+      "class": 2,
+      "url": "https://dergipark.org.tr/tr/pub/guntad"
+    },
+    {
+      "name": "Gıda Dergisi (Turkal ve ark., 2026)",
+      "class": 2,
+      "url": "https://dergipark.org.tr/en/pub/gida/article/1802911"
+    },
+    {
+      "name": "Haber Gazetesi",
+      "class": 3,
+      "url": "https://www.habergazetesi.com.tr/"
+    },
+    {
+      "name": "Haber Kenti",
+      "class": 3,
+      "url": "https://www.haberkenti.com/"
+    },
+    {
+      "name": "Haber20 Denizli",
+      "class": 3,
+      "url": "https://haber20denizli.com/"
+    },
+    {
+      "name": "haber7",
+      "class": 3,
+      "url": "https://www.haber7.com/"
+    },
+    {
+      "name": "Haber7",
+      "class": 3,
+      "url": "https://www.haber7.com/"
+    },
+    {
+      "name": "Haber7 (AA)",
+      "class": 3,
+      "url": "https://www.haber7.com/"
+    },
+    {
+      "name": "Haber7 (Anadolu Ajansı)",
+      "class": 3,
+      "url": "https://www.haber7.com/"
+    },
+    {
+      "name": "Haberkenti",
+      "class": 3,
+      "url": "https://www.haberkenti.com/"
+    },
+    {
+      "name": "haberler.com",
+      "class": 3,
+      "url": "https://www.haberler.com/"
+    },
+    {
+      "name": "Haberler.com",
+      "class": 3,
+      "url": "https://www.haberler.com/"
+    },
+    {
+      "name": "Haberler.com (2025)",
+      "class": 3,
+      "url": "https://www.haberler.com/"
+    },
+    {
+      "name": "haberler.com (AA)",
+      "class": 3,
+      "url": "https://www.haberler.com/"
+    },
+    {
+      "name": "Haberler.com (AA)",
+      "class": 3,
+      "url": "https://www.haberler.com/"
+    },
+    {
+      "name": "haberler.com (DHA)",
+      "class": 3,
+      "url": "https://www.haberler.com/"
+    },
+    {
+      "name": "Haberler.com (DHA)",
+      "class": 3,
+      "url": "https://www.haberler.com/"
+    },
+    {
+      "name": "haberler.com (İHA)",
+      "class": 3,
+      "url": "https://www.haberler.com/"
+    },
+    {
+      "name": "Habertürk",
+      "class": 3,
+      "url": "https://www.haberturk.com/"
+    },
+    {
+      "name": "Habertürk (AA)",
+      "class": 3,
+      "url": "https://www.haberturk.com/"
+    },
+    {
+      "name": "Habertürk (Anadolu Ajansı)",
+      "class": 3,
+      "url": "https://www.haberturk.com/"
+    },
+    {
+      "name": "Habertürk (DHA, 2026)",
+      "class": 3,
+      "url": "https://www.haberturk.com/"
+    },
+    {
+      "name": "Habertürk (İHA)",
+      "class": 3,
+      "url": "https://www.haberturk.com/"
+    },
+    {
+      "name": "Hafıza dergisi (Çam, 2024)",
+      "class": 2,
+      "url": "https://dergipark.org.tr/tr/pub/hafizadergisi"
+    },
+    {
+      "name": "Halk TV",
+      "class": 3,
+      "url": "https://halktv.com.tr/"
+    },
+    {
+      "name": "Hamamboğazı Sağlık Kompleksi Ön Fizibilite Raporu",
+      "class": 1,
+      "url": "https://www.kalkinmakutuphanesi.gov.tr/assets/upload/dosyalar/usak-ili-hamambogazi-saglik-kompleksi-on-fizibilite-raporu.pdf"
+    },
+    {
+      "name": "Harbi Yiyorum",
+      "class": 3,
+      "url": "https://harbiyiyorum.com/"
+    },
+    {
+      "name": "Hibya Haber Ajansı (AA haberi)",
+      "class": 3,
+      "url": "https://hibya.com/"
+    },
+    {
+      "name": "History Hit",
+      "class": 3,
+      "url": "https://www.historyhit.com/"
+    },
+    {
+      "name": "Hittite Monuments",
+      "class": 3,
+      "url": "https://www.hittitemonuments.com/"
+    },
+    {
+      "name": "Hukuki Haber",
+      "class": 3,
+      "url": "https://www.hukukihaber.net/"
+    },
+    {
+      "name": "Hürriyet",
+      "class": 3,
+      "url": "https://www.hurriyet.com.tr/"
+    },
+    {
+      "name": "Hürriyet Bigpara",
+      "class": 3,
+      "url": "https://bigpara.hurriyet.com.tr/"
+    },
+    {
+      "name": "Hürriyet Daily News",
+      "class": 3,
+      "url": "https://www.hurriyetdailynews.com/"
+    },
+    {
+      "name": "Hürriyet Seyahat",
+      "class": 3,
+      "url": "https://www.hurriyet.com.tr/seyahat/"
+    },
+    {
+      "name": "İETT",
+      "class": 1,
+      "url": "https://iett.istanbul/"
+    },
+    {
+      "name": "İHA",
+      "class": 3,
+      "url": "https://www.iha.com.tr/"
+    },
+    {
+      "name": "İHA (haberler.com)",
+      "class": 3,
+      "url": "https://www.haberler.com/"
+    },
+    {
+      "name": "İhlas Haber Ajansı",
+      "class": 3,
+      "url": "https://www.iha.com.tr/"
+    },
+    {
+      "name": "İletişim Başkanlığı",
+      "class": 1,
+      "url": "https://www.iletisim.gov.tr/"
+    },
+    {
+      "name": "İlmî Araştırmalar (Çiftçioğlu, 2001)",
+      "class": 2,
+      "url": "https://acikerisim.fsm.edu.tr/xmlui/handle/11352/1182"
+    },
+    {
+      "name": "İncesu Belediyesi",
+      "class": 1,
+      "url": "https://www.incesu.bel.tr/"
+    },
+    {
+      "name": "İslam ve İhsan",
+      "class": 3,
+      "url": "https://www.islamveihsan.com/"
+    },
+    {
+      "name": "İstanbul Büyükşehir Belediyesi",
+      "class": 1,
+      "url": "https://ibb.istanbul/"
+    },
+    {
+      "name": "İstanbul İl Kültür ve Turizm Müdürlüğü",
+      "class": 1,
+      "url": "https://istanbul.ktb.gov.tr/"
+    },
+    {
+      "name": "İstiklal",
+      "class": 3,
+      "url": "https://www.istiklal.com.tr/"
+    },
+    {
+      "name": "İzmir İl Kültür ve Turizm Müdürlüğü",
+      "class": 1,
+      "url": "https://izmir.ktb.gov.tr/"
+    },
+    {
+      "name": "İşçi Haber",
+      "class": 3,
+      "url": "https://www.iscihaber.net/"
+    },
+    {
+      "name": "Japonya Büyükelçiliği",
+      "class": 1,
+      "url": "https://www.tr.emb-japan.go.jp/itprtop_tr/index.html"
+    },
+    {
+      "name": "Journal of Tourism and Gastronomy Studies",
+      "class": 2,
+      "url": "https://jotags.net/"
+    },
+    {
+      "name": "Kadıköy Belediyesi",
+      "class": 1,
+      "url": "https://www.kadikoy.bel.tr/"
+    },
+    {
+      "name": "Kahramanmaraş Büyükşehir Belediyesi (coğrafi işaretli ürünler bülteni, 2026)",
+      "class": 1,
+      "url": "https://kahramanmaras.bel.tr/fs/fields/magazine/pdf/2026/03/25/cografi-isaretli-urunler.pdf"
+    },
+    {
+      "name": "Karabük Üniversitesi Sosyal Bilimler Enstitüsü Dergisi",
+      "class": 2,
+      "url": "https://dergipark.org.tr/tr/pub/joiss"
+    },
+    {
+      "name": "Karaman İl Kültür ve Turizm Müdürlüğü",
+      "class": 1,
+      "url": "https://karaman.ktb.gov.tr/"
+    },
+    {
+      "name": "Karar",
+      "class": 3,
+      "url": "https://www.karar.com/"
+    },
+    {
+      "name": "Karar (AA)",
+      "class": 3,
+      "url": "https://www.karar.com/"
+    },
+    {
+      "name": "Kars Hakimiyet",
+      "class": 3,
+      "url": "https://www.karshakimiyet.com/"
+    },
+    {
+      "name": "Kastamonu Gazetesi",
+      "class": 3,
+      "url": "https://www.kastamonugazetesi.com.tr/"
+    },
+    {
+      "name": "Kayseri İl Kültür ve Turizm Müdürlüğü",
+      "class": 1,
+      "url": "https://kayseri.ktb.gov.tr/"
+    },
+    {
+      "name": "Kilis 7 Aralık Üniversitesi",
+      "class": 2,
+      "url": "https://www.kilis.edu.tr/"
+    },
+    {
+      "name": "Konya İl Kültür ve Turizm Müdürlüğü",
+      "class": 1,
+      "url": "https://konya.ktb.gov.tr/"
+    },
+    {
+      "name": "Konya Yatırım Destek Ofisi",
+      "class": 1,
+      "url": "https://www.konyadayatirim.gov.tr/"
+    },
+    {
+      "name": "Kuşadası Belediyesi",
+      "class": 1,
+      "url": "https://www.kusadasi.bel.tr/"
+    },
+    {
+      "name": "Kültür Envanteri",
+      "class": 2,
+      "url": "https://kulturenvanteri.com/"
+    },
+    {
+      "name": "Kültür ve Turizm Bakanlığı",
+      "class": 1,
+      "url": "https://www.ktb.gov.tr/"
+    },
+    {
+      "name": "Kültür ve Turizm Bakanlığı (Kahramanmaraş broşürü, 2025)",
+      "class": 1,
+      "url": "https://engelsiz.ktb.gov.tr/Eklenti/135298,kahramanmarastrro26052025sonpdf.pdf"
+    },
+    {
+      "name": "Kültür ve Turizm Bakanlığı (muze.gov.tr)",
+      "class": 1,
+      "url": "https://muze.gov.tr/"
+    },
+    {
+      "name": "Kültür ve Turizm Bakanlığı (müzeler sitesi)",
+      "class": 1,
+      "url": "https://www.turkishmuseums.com/"
+    },
+    {
+      "name": "Kültür ve Turizm Bakanlığı (turkishmuseums.com)",
+      "class": 1,
+      "url": "https://www.turkishmuseums.com/"
+    },
+    {
+      "name": "Kültür ve Turizm Bakanlığı (Türkiye Müzeleri)",
+      "class": 1,
+      "url": "https://www.turkishmuseums.com/"
+    },
+    {
+      "name": "Kültür ve Turizm Bakanlığı (what to eat)",
+      "class": 1,
+      "url": "https://www.ktb.gov.tr/EN-36154/what-to-eat.html"
+    },
+    {
+      "name": "Küre Ansiklopedi",
+      "class": 2,
+      "url": "https://kureansiklopedi.com/"
+    },
+    {
+      "name": "Kütahya Aile ve Sosyal Hizmetler İl Müdürlüğü",
+      "class": 1,
+      "url": "https://www.aile.gov.tr/kutahya"
+    },
+    {
+      "name": "Kütahya İl Kültür ve Turizm Müdürlüğü",
+      "class": 1,
+      "url": "https://kutahya.ktb.gov.tr/"
+    },
+    {
+      "name": "Le Petit Journal",
+      "class": 3,
+      "url": "https://lepetitjournal.com/istanbul"
+    },
+    {
+      "name": "lezzet.com.tr",
+      "class": 3,
+      "url": "https://www.lezzet.com.tr/"
+    },
+    {
+      "name": "lezzetler.com",
+      "class": 3,
+      "url": "https://lezzetler.com/"
+    },
+    {
+      "name": "Lonely Planet",
+      "class": 3,
+      "url": "https://www.lonelyplanet.com/"
+    },
+    {
+      "name": "Madain Project",
+      "class": 3,
+      "url": "https://madainproject.com/"
+    },
+    {
+      "name": "Malatya İl Kültür ve Turizm Müdürlüğü",
+      "class": 1,
+      "url": "https://malatya.ktb.gov.tr/"
+    },
+    {
+      "name": "Mandarin Oriental Unfold",
+      "class": 3,
+      "url": "https://www.mandarinoriental.com/en/unfold-magazine"
+    },
+    {
+      "name": "Maraş Yenigün",
+      "class": 3,
+      "url": "https://www.marasyenigun.com/"
+    },
+    {
+      "name": "Mardin İl Kültür ve Turizm Müdürlüğü",
+      "class": 1,
+      "url": "https://mardin.ktb.gov.tr/"
+    },
+    {
+      "name": "Medyascope",
+      "class": 3,
+      "url": "https://medyascope.tv/"
+    },
+    {
+      "name": "memurlar.net",
+      "class": 3,
+      "url": "https://www.memurlar.net/"
+    },
+    {
+      "name": "Memurlar.net",
+      "class": 3,
+      "url": "https://www.memurlar.net/"
+    },
+    {
+      "name": "MICHELIN Rehberi",
+      "class": 3,
+      "url": "https://guide.michelin.com/tr/tr"
+    },
+    {
+      "name": "Michelin Rehberi",
+      "class": 3,
+      "url": "https://guide.michelin.com/tr/tr"
+    },
+    {
+      "name": "MICHELIN Rehberi Türkiye",
+      "class": 3,
+      "url": "https://guide.michelin.com/tr/tr"
+    },
+    {
+      "name": "Milli Gazete",
+      "class": 3,
+      "url": "https://www.milligazete.com.tr/"
+    },
+    {
+      "name": "Milliyet",
+      "class": 3,
+      "url": "https://www.milliyet.com.tr/"
+    },
+    {
+      "name": "MTA Türkiye Volkanları",
+      "class": 1,
+      "url": "https://mta.gov.tr/turkvolc/en/anasayfa"
+    },
+    {
+      "name": "muthisyerler",
+      "class": 3,
+      "url": "https://www.muthisyerler.com/"
+    },
+    {
+      "name": "Muş Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü",
+      "class": 1,
+      "url": "https://mus.csb.gov.tr/"
+    },
+    {
+      "name": "Mynet",
+      "class": 3,
+      "url": "https://www.mynet.com/"
+    },
+    {
+      "name": "Mynet (İHA)",
+      "class": 3,
+      "url": "https://www.mynet.com/"
+    },
+    {
+      "name": "Mynet Finans (AA)",
+      "class": 3,
+      "url": "https://finans.mynet.com/"
+    },
+    {
+      "name": "Münster Üniversitesi Doliche kazı projesi",
+      "class": 2,
+      "url": "https://www.doliche.uni-muenster.de/en/"
+    },
+    {
+      "name": "Müthiş Yerler",
+      "class": 3,
+      "url": "https://www.muthisyerler.com/"
+    },
+    {
+      "name": "Müze Kart (turkishmuseums.com)",
+      "class": 1,
+      "url": "https://www.turkishmuseums.com/"
+    },
+    {
+      "name": "Müzeler (turkishmuseums.com)",
+      "class": 1,
+      "url": "https://www.turkishmuseums.com/"
+    },
+    {
+      "name": "Müzeler Genel Müdürlüğü (turkishmuseums.com)",
+      "class": 1,
+      "url": "https://www.turkishmuseums.com/"
+    },
+    {
+      "name": "National Geographic",
+      "class": 3,
+      "url": "https://www.nationalgeographic.com/"
+    },
+    {
+      "name": "Nefes",
+      "class": 3,
+      "url": "https://www.nefes.com.tr/"
+    },
+    {
+      "name": "Nefis Yemek Tarifleri",
+      "class": 3,
+      "url": "https://www.nefisyemektarifleri.com/"
+    },
+    {
+      "name": "Nevşehir İl Kültür ve Turizm Müdürlüğü",
+      "class": 1,
+      "url": "https://nevsehir.ktb.gov.tr/"
+    },
+    {
+      "name": "New York Üniversitesi (Tepecik-Çiftlik Projesi)",
+      "class": 2,
+      "url": "https://wp.nyu.edu/archaeohub/fieldwork/tepecik-ciftlik-project"
+    },
+    {
+      "name": "Niğde İl Kültür ve Turizm Müdürlüğü",
+      "class": 1,
+      "url": "https://nigde.ktb.gov.tr/"
+    },
+    {
+      "name": "NPR",
+      "class": 3,
+      "url": "https://www.npr.org/"
+    },
+    {
+      "name": "NTV",
+      "class": 3,
+      "url": "https://www.ntv.com.tr/"
+    },
+    {
+      "name": "NTV (AA)",
+      "class": 3,
+      "url": "https://www.ntv.com.tr/"
+    },
+    {
+      "name": "NTV (Anadolu Ajansı)",
+      "class": 3,
+      "url": "https://www.ntv.com.tr/"
+    },
+    {
+      "name": "NTV (DHA)",
+      "class": 3,
+      "url": "https://www.ntv.com.tr/"
+    },
+    {
+      "name": "NTV (İHA)",
+      "class": 3,
+      "url": "https://www.ntv.com.tr/"
+    },
+    {
+      "name": "obilet blog",
+      "class": 3,
+      "url": "https://blog.obilet.com/"
+    },
+    {
+      "name": "Oggusto",
+      "class": 3,
+      "url": "https://www.oggusto.com/"
+    },
+    {
+      "name": "oggusto",
+      "class": 3,
+      "url": "https://www.oggusto.com/"
+    },
+    {
+      "name": "Ondokuz Mayıs Üniversitesi",
+      "class": 2,
+      "url": "https://www.omu.edu.tr/"
+    },
+    {
+      "name": "OpenStreetMap",
+      "class": 2,
+      "url": "https://www.openstreetmap.org/"
+    },
+    {
+      "name": "Orta Karadeniz Kalkınma Ajansı",
+      "class": 1,
+      "url": "https://oka.gov.tr/"
+    },
+    {
+      "name": "Orta Karadeniz Kalkınma Ajansı kataloğu",
+      "class": 1,
+      "url": "https://oka.gov.tr/assets/upload/dosyalar/21orta-karadeniz-bolgesi-cografi-isaretli-urunler-katalogu.pdf"
+    },
+    {
+      "name": "Oruçoğlu Termal rehber yazısı",
+      "class": 3,
+      "url": "https://www.orucoglu.com/en/page/blog"
+    },
+    {
+      "name": "Osmanlı Mirası Araştırmaları Dergisi",
+      "class": 2,
+      "url": "https://osmanlimirasi.net/index.php/omad/index"
+    },
+    {
+      "name": "Pegasus blog",
+      "class": 3,
+      "url": "https://www.flypgs.com/blog/"
+    },
+    {
+      "name": "Pegasus gezi rehberi",
+      "class": 3,
+      "url": "https://www.flypgs.com/gezi-rehberi"
+    },
+    {
+      "name": "Pegasus şehir rehberi",
+      "class": 3,
+      "url": "https://www.flypgs.com/sehir-rehberi"
+    },
+    {
+      "name": "Pegasus şehir rehberi (ne alınır)",
+      "class": 3,
+      "url": "https://www.flypgs.com/sehir-rehberi/elazigdan-ne-alinir"
+    },
+    {
+      "name": "Politikam",
+      "class": 3,
+      "url": "https://www.politikam.com/"
+    },
+    {
+      "name": "Polonya Ankara Büyükelçiliği",
+      "class": 1,
+      "url": "https://www.gov.pl/web/turkiye"
+    },
+    {
+      "name": "Pontos World",
+      "class": 3,
+      "url": "https://pontosworld.com/"
+    },
+    {
+      "name": "Posta",
+      "class": 3,
+      "url": "https://www.posta.com.tr/"
+    },
+    {
+      "name": "Posta (DHA)",
+      "class": 3,
+      "url": "https://www.posta.com.tr/"
+    },
+    {
+      "name": "Ramsar Sites Information Service",
+      "class": 1,
+      "url": "https://rsis.ramsar.org/"
+    },
+    {
+      "name": "Rudaw",
+      "class": 3,
+      "url": "https://www.rudaw.net/turkish"
+    },
+    {
+      "name": "Sabah",
+      "class": 3,
+      "url": "https://www.sabah.com.tr/"
+    },
+    {
+      "name": "Sakarya Büyükşehir Belediyesi",
+      "class": 1,
+      "url": "https://www.sakarya.bel.tr/"
+    },
+    {
+      "name": "SALT Araştırma",
+      "class": 2,
+      "url": "https://archives.saltresearch.org/"
+    },
+    {
+      "name": "Sanat ve İnsan Dergisi",
+      "class": 2,
+      "url": "https://sanatveinsan.com/"
+    },
+    {
+      "name": "Sardis Expedition (sardisexpedition.org)",
+      "class": 2,
+      "url": "https://sardisexpedition.org/"
+    },
+    {
+      "name": "Serhat Kalkınma Ajansı",
+      "class": 1,
+      "url": "https://www.serka.gov.tr/"
+    },
+    {
+      "name": "SERKA",
+      "class": 1,
+      "url": "https://www.serka.gov.tr/"
+    },
+    {
+      "name": "SERKA (Serhat Kalkınma Ajansı)",
+      "class": 1,
+      "url": "https://www.serka.gov.tr/"
+    },
+    {
+      "name": "Show Caves of the World",
+      "class": 3,
+      "url": "https://www.showcaves.com/"
+    },
+    {
+      "name": "showcaves.com",
+      "class": 3,
+      "url": "https://www.showcaves.com/"
+    },
+    {
+      "name": "Sigorta Haber",
+      "class": 3,
+      "url": "https://www.sigortahaber.com/"
+    },
+    {
+      "name": "Sinop İl Kültür ve Turizm Müdürlüğü",
+      "class": 1,
+      "url": "https://sinop.ktb.gov.tr/"
+    },
+    {
+      "name": "Slow Food Lezzet Arşivi",
+      "class": 2,
+      "url": "https://www.fondazioneslowfood.com/en/what-we-do/the-ark-of-taste/"
+    },
+    {
+      "name": "Slow Food Vakfı",
+      "class": 2,
+      "url": "https://www.fondazioneslowfood.com/en/"
+    },
+    {
+      "name": "Slow Food Vakfı (Ark of Taste)",
+      "class": 2,
+      "url": "https://www.fondazioneslowfood.com/en/what-we-do/the-ark-of-taste/"
+    },
+    {
+      "name": "Slow Food Vakfı (Lezzet Arşivi)",
+      "class": 2,
+      "url": "https://www.fondazioneslowfood.com/en/what-we-do/the-ark-of-taste/"
+    },
+    {
+      "name": "Son Dakika",
+      "class": 3,
+      "url": "https://www.sondakika.com/"
+    },
+    {
+      "name": "Sözcü",
+      "class": 3,
+      "url": "https://www.sozcu.com.tr/"
+    },
+    {
+      "name": "Sözcü (AA)",
+      "class": 3,
+      "url": "https://www.sozcu.com.tr/"
+    },
+    {
+      "name": "Süleymanpaşa Belediyesi",
+      "class": 1,
+      "url": "https://www.suleymanpasa.bel.tr/"
+    },
+    {
+      "name": "T.C. Kültür ve Turizm Bakanlığı",
+      "class": 1,
+      "url": "https://www.ktb.gov.tr/"
+    },
+    {
+      "name": "T.C. Kültür ve Turizm Bakanlığı (Türkiye Müzeleri)",
+      "class": 1,
+      "url": "https://www.turkishmuseums.com/"
+    },
+    {
+      "name": "T24",
+      "class": 3
+    },
+    {
+      "name": "Takvim",
+      "class": 3,
+      "url": "https://www.takvim.com.tr/"
+    },
+    {
+      "name": "Talas Belediyesi",
+      "class": 1,
+      "url": "https://www.talas.bel.tr/"
+    },
+    {
+      "name": "Tarım ve Orman Bakanlığı",
+      "class": 1,
+      "url": "https://www.tarimorman.gov.tr/"
+    },
+    {
+      "name": "Tarım ve Orman Bakanlığı 10. Bölge Müdürlüğü",
+      "class": 1,
+      "url": "https://bolge10.tarimorman.gov.tr/"
+    },
+    {
+      "name": "Tarım ve Orman Bakanlığı 9. Bölge Müdürlüğü",
+      "class": 1,
+      "url": "https://bolge9.tarimorman.gov.tr/"
+    },
+    {
+      "name": "Tatil Budur",
+      "class": 3,
+      "url": "https://www.tatilbudur.com/"
+    },
+    {
+      "name": "tatilbudur",
+      "class": 3,
+      "url": "https://www.tatilbudur.com/"
+    },
+    {
+      "name": "tatilbudur blog",
+      "class": 3,
+      "url": "https://www.tatilbudur.com/blog/"
+    },
+    {
+      "name": "tatilbudur.com",
+      "class": 3,
+      "url": "https://www.tatilbudur.com/"
+    },
+    {
+      "name": "TDV İslâm Ansiklopedisi",
+      "class": 2,
+      "url": "https://islamansiklopedisi.org.tr/"
+    },
+    {
+      "name": "Tellerrand Stories",
+      "class": 3,
+      "url": "https://en.tellerrandstories.de/"
+    },
+    {
+      "name": "TGRT Haber",
+      "class": 3,
+      "url": "https://www.tgrthaber.com/"
+    },
+    {
+      "name": "TGRT Haber (AA)",
+      "class": 3,
+      "url": "https://www.tgrthaber.com/"
+    },
+    {
+      "name": "The Konya News",
+      "class": 3,
+      "url": "https://www.thekonyanews.com/en"
+    },
+    {
+      "name": "The National",
+      "class": 3,
+      "url": "https://www.thenationalnews.com/"
+    },
+    {
+      "name": "Timeturk",
+      "class": 3,
+      "url": "https://www.timeturk.com/"
+    },
+    {
+      "name": "Timetürk",
+      "class": 3,
+      "url": "https://www.timeturk.com/"
+    },
+    {
+      "name": "tourturka.com",
+      "class": 3,
+      "url": "https://tourturka.com/"
+    },
+    {
+      "name": "Trabzon İl Kültür ve Turizm Müdürlüğü",
+      "class": 1,
+      "url": "https://trabzon.ktb.gov.tr/"
+    },
+    {
+      "name": "TRT Haber",
+      "class": 3,
+      "url": "https://www.trthaber.com/"
+    },
+    {
+      "name": "TRT Haber (AA)",
+      "class": 3,
+      "url": "https://www.trthaber.com/"
+    },
+    {
+      "name": "TRT Haber (Anadolu Ajansı)",
+      "class": 3,
+      "url": "https://www.trthaber.com/"
+    },
+    {
+      "name": "Turizm Günlüğü",
+      "class": 3,
+      "url": "https://www.turizmgunlugu.com/"
+    },
+    {
+      "name": "Turkey Outdoor",
+      "class": 3,
+      "url": "https://turkeyoutdoor.org/"
+    },
+    {
+      "name": "Turkey Travel Planner",
+      "class": 3,
+      "url": "https://turkeytravelplanner.com/"
+    },
+    {
+      "name": "Turkish Agri News",
+      "class": 3,
+      "url": "https://www.turkishagrinews.com/"
+    },
+    {
+      "name": "Turkish Airlines Blog",
+      "class": 3,
+      "url": "https://blog.turkishairlines.com/en/"
+    },
+    {
+      "name": "Turkish Airlines blog",
+      "class": 3,
+      "url": "https://blog.turkishairlines.com/en/"
+    },
+    {
+      "name": "Turkish Archaeological News",
+      "class": 3,
+      "url": "https://turkisharchaeonews.net/"
+    },
+    {
+      "name": "turkishmuseums.com",
+      "class": 1,
+      "url": "https://www.turkishmuseums.com/"
+    },
+    {
+      "name": "turkishmuseums.com (Kültür ve Turizm Bakanlığı)",
+      "class": 1,
+      "url": "https://www.turkishmuseums.com/"
+    },
+    {
+      "name": "Turna",
+      "class": 3,
+      "url": "https://www.turna.com/"
+    },
+    {
+      "name": "turna.com",
+      "class": 3,
+      "url": "https://www.turna.com/"
+    },
+    {
+      "name": "Türk Hava Yolları blogu",
+      "class": 3,
+      "url": "https://blog.turkishairlines.com/tr/"
+    },
+    {
+      "name": "Türk Patent Coğrafi İşaretler Portalı",
+      "class": 1,
+      "url": "https://ci.turkpatent.gov.tr/"
+    },
+    {
+      "name": "Türk Patent Coğrafi İşaretler Portalı (Kemaliye Kapı Tokmağı)",
+      "class": 1,
+      "url": "https://ci.turkpatent.gov.tr/"
+    },
+    {
+      "name": "Türk Patent duyurusu",
+      "class": 1,
+      "url": "https://www.turkpatent.gov.tr/duyurular"
+    },
+    {
+      "name": "Türk Patent haberi",
+      "class": 1,
+      "url": "https://www.turkpatent.gov.tr/haberler"
+    },
+    {
+      "name": "Türk Patent tescil belgesi",
+      "class": 1,
+      "url": "https://ci.turkpatent.gov.tr/"
+    },
+    {
+      "name": "Türk Patent ve Marka Kurumu",
+      "class": 1,
+      "url": "https://www.turkpatent.gov.tr/"
+    },
+    {
+      "name": "Türk Patent ve Marka Kurumu duyurusu",
+      "class": 1,
+      "url": "https://www.turkpatent.gov.tr/duyurular"
+    },
+    {
+      "name": "Türkgün",
+      "class": 3,
+      "url": "https://www.turkgun.com/"
+    },
+    {
+      "name": "Türkiye Gazetesi",
+      "class": 3,
+      "url": "https://www.turkiyegazetesi.com.tr/"
+    },
+    {
+      "name": "Türkiye Müzeleri",
+      "class": 1,
+      "url": "https://www.turkishmuseums.com/"
+    },
+    {
+      "name": "Türkiye Müzeleri (Bakanlık)",
+      "class": 1,
+      "url": "https://www.turkishmuseums.com/"
+    },
+    {
+      "name": "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+      "class": 1,
+      "url": "https://www.turkishmuseums.com/"
+    },
+    {
+      "name": "Türkiye Müzeleri (turkishmuseums.com)",
+      "class": 1,
+      "url": "https://www.turkishmuseums.com/"
+    },
+    {
+      "name": "Türkiye Today",
+      "class": 3,
+      "url": "https://www.turkiyetoday.com/"
+    },
+    {
+      "name": "TÜRKPATENT",
+      "class": 1,
+      "url": "https://www.turkpatent.gov.tr/"
+    },
+    {
+      "name": "Uluslararası Sosyal Araştırmalar Dergisi",
+      "class": 2,
+      "url": "https://www.sosyalarastirmalar.com/"
+    },
+    {
+      "name": "UNESCO",
+      "class": 1,
+      "url": "https://www.unesco.org/en"
+    },
+    {
+      "name": "UNESCO Dünya Mirası Merkezi",
+      "class": 1,
+      "url": "https://whc.unesco.org/"
+    },
+    {
+      "name": "Urfanatik",
+      "class": 3,
+      "url": "https://www.urfanatik.com/"
+    },
+    {
+      "name": "Uşak Belediyesi",
+      "class": 1,
+      "url": "https://www.usak.bel.tr/"
+    },
+    {
+      "name": "Uşak İl Kültür ve Turizm Müdürlüğü",
+      "class": 1,
+      "url": "https://usak.ktb.gov.tr/"
+    },
+    {
+      "name": "Vakıflar Dergisi",
+      "class": 2,
+      "url": "https://dergipark.org.tr/tr/pub/vakiflar"
+    },
+    {
+      "name": "Vakıflar Genel Müdürlüğü",
+      "class": 1,
+      "url": "https://www.vgm.gov.tr/"
+    },
+    {
+      "name": "Vatan (Engin Akın)",
+      "class": 3,
+      "url": "https://www.gazetevatan.com/yazarlar/engin-akin/"
+    },
+    {
+      "name": "Visit Karabük",
+      "class": 1,
+      "url": "https://visitkarabuk.com/"
+    },
+    {
+      "name": "Wikidata",
+      "class": 2,
+      "url": "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+    },
+    {
+      "name": "Wikipedia (en)",
+      "class": 2,
+      "url": "https://en.wikipedia.org/wiki/Main_Page"
+    },
+    {
+      "name": "Wikivoyage",
+      "class": 3,
+      "url": "https://en.wikivoyage.org/wiki/Main_Page"
+    },
+    {
+      "name": "Wikivoyage (en)",
+      "class": 3,
+      "url": "https://en.wikivoyage.org/wiki/Main_Page"
+    },
+    {
+      "name": "World History Encyclopedia",
+      "class": 2,
+      "url": "https://www.worldhistory.org/"
+    },
+    {
+      "name": "Wow Cappadocia",
+      "class": 3,
+      "url": "https://wowcappadocia.com/"
+    },
+    {
+      "name": "wowcappadocia",
+      "class": 3,
+      "url": "https://wowcappadocia.com/"
+    },
+    {
+      "name": "wowcappadocia.com",
+      "class": 3,
+      "url": "https://wowcappadocia.com/"
+    },
+    {
+      "name": "yemek.com",
+      "class": 3,
+      "url": "https://yemek.com/"
+    },
+    {
+      "name": "Yemek.com",
+      "class": 3,
+      "url": "https://yemek.com/"
+    },
+    {
+      "name": "Yeni Akit (AA)",
+      "class": 3,
+      "url": "https://www.yeniakit.com.tr/"
+    },
+    {
+      "name": "Yeni Ankara",
+      "class": 3,
+      "url": "https://www.yeniankara.com.tr/"
+    },
+    {
+      "name": "Yeni Ankara (AA)",
+      "class": 3,
+      "url": "https://www.yeniankara.com.tr/"
+    },
+    {
+      "name": "Yeni Asır",
+      "class": 3,
+      "url": "https://www.yeniasir.com.tr/"
+    },
+    {
+      "name": "Yeni Bakış",
+      "class": 3,
+      "url": "https://www.yenibakishaber.com/"
+    },
+    {
+      "name": "Yeni Bakış Haber",
+      "class": 3,
+      "url": "https://www.yenibakishaber.com/"
+    },
+    {
+      "name": "Yeni Birlik",
+      "class": 3,
+      "url": "https://www.gazetebirlik.com/"
+    },
+    {
+      "name": "Yeni Birlik Gazetesi",
+      "class": 3,
+      "url": "https://www.gazetebirlik.com/"
+    },
+    {
+      "name": "Yeni Birlik Gazetesi (İHA)",
+      "class": 3,
+      "url": "https://www.gazetebirlik.com/"
+    },
+    {
+      "name": "Yeni Şafak",
+      "class": 3,
+      "url": "https://www.yenisafak.com/"
+    },
+    {
+      "name": "Yeniçağ",
+      "class": 3,
+      "url": "https://www.yenicaggazetesi.com/"
+    },
+    {
+      "name": "Yeniçağ (AA)",
+      "class": 3,
+      "url": "https://www.yenicaggazetesi.com/"
+    },
+    {
+      "name": "Yerel bilgi (adres)",
+      "class": 3
+    },
+    {
+      "name": "Yolcu360",
+      "class": 3,
+      "url": "https://yolcu360.com/blog/"
+    },
+    {
+      "name": "yolcu360",
+      "class": 3,
+      "url": "https://yolcu360.com/blog/"
+    },
+    {
+      "name": "Yolcu360 (2026)",
+      "class": 3,
+      "url": "https://yolcu360.com/blog/"
+    },
+    {
+      "name": "yolcu360 blog",
+      "class": 3,
+      "url": "https://yolcu360.com/blog/"
+    },
+    {
+      "name": "yolcu360.com",
+      "class": 3,
+      "url": "https://yolcu360.com/blog/"
+    },
+    {
+      "name": "YouTube: Alp Yollarda",
+      "class": 3,
+      "url": "https://www.youtube.com/@alpkirsanyollarda"
+    },
+    {
+      "name": "YouTube: Atakan & Cemile",
+      "class": 3,
+      "url": "https://www.youtube.com/@AtakanCemile"
+    },
+    {
+      "name": "YouTube: Ayaküstü Lezzetler",
+      "class": 3,
+      "url": "https://www.youtube.com/@AyakustuLezzetler"
+    },
+    {
+      "name": "YouTube: Hatay Sandık İçi",
+      "class": 3,
+      "url": "https://www.youtube.com/@hataysandikici"
+    },
+    {
+      "name": "YouTube: İlker Ayrık",
+      "class": 3,
+      "url": "https://www.youtube.com/@ilker.ayr%C4%B1k"
+    },
+    {
+      "name": "YouTube: Milliyiyici",
+      "class": 3,
+      "url": "https://www.youtube.com/@Milliyiyici"
+    },
+    {
+      "name": "YouTube: Oğuz Yenihayat",
+      "class": 3,
+      "url": "https://www.youtube.com/@oguz.yenihayat"
+    },
+    {
+      "name": "Yozgat Tarihi ve Kültürü (Kutlu, Yozgat Hanları, 2022)",
+      "class": 2,
+      "url": "https://avesis.bozok.edu.tr/yayin/f1c2cbbe-0bc6-4cf5-ab2c-14cdd455bd5b/yozgat-tarihi-ve-kulturu-cilt-i"
+    },
+    {
+      "name": "Yozgatpedia (Bozok Üniversitesi)",
+      "class": 2,
+      "url": "https://yozgatpedia.bozok.edu.tr/"
+    },
+    {
+      "name": "YÖK Açık Bilim",
+      "class": 2,
+      "url": "https://acikbilim.yok.gov.tr/"
+    },
+    {
+      "name": "Zonguldak Bülent Ecevit Üniversitesi",
+      "class": 2,
+      "url": "https://beun.edu.tr/"
+    },
+    {
+      "name": "Zonguldak İl Kültür ve Turizm Müdürlüğü",
+      "class": 1,
+      "url": "https://zonguldak.ktb.gov.tr/"
+    },
+    {
+      "name": "Çanakkale Savaşları Gelibolu Tarihi Alan Başkanlığı",
+      "class": 1,
+      "url": "https://canakkaletarihialan.gov.tr/"
+    },
+    {
+      "name": "Çankırı İl Kültür ve Turizm Müdürlüğü",
+      "class": 1,
+      "url": "https://cankiri.ktb.gov.tr/"
+    },
+    {
+      "name": "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı",
+      "class": 1,
+      "url": "https://csb.gov.tr/"
+    },
+    {
+      "name": "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Afyonkarahisar tanıtımı (2026)",
+      "class": 1,
+      "url": "https://webdosya.csb.gov.tr/v2/afyon/2026/03/afyonkarahisar-turkce-ingilizce-tanitim-20260309164752.pdf"
+    },
+    {
+      "name": "çok gezen adam",
+      "class": 3,
+      "url": "https://cokgezenadam.com/"
+    },
+    {
+      "name": "Çok Okuyan Çok Gezen",
+      "class": 3,
+      "url": "https://cokokuyancokgezen.com/"
+    },
+    {
+      "name": "Çorum İl Kültür ve Turizm Müdürlüğü",
+      "class": 1,
+      "url": "https://corum.ktb.gov.tr/"
+    },
+    {
+      "name": "Çınarcık Belediyesi",
+      "class": 1,
+      "url": "https://cinarcik.bel.tr/"
+    },
+    {
+      "name": "Üsküdar Belediyesi",
+      "class": 1,
+      "url": "https://www.uskudar.bel.tr/"
+    },
+    {
+      "name": "Şanlıurfa Büyükşehir Belediyesi",
+      "class": 1,
+      "url": "https://www.sanliurfa.bel.tr/"
+    },
+    {
+      "name": "Şırnak İl Kültür ve Turizm Müdürlüğü",
+      "class": 1,
+      "url": "https://sirnak.ktb.gov.tr/"
+    }
+  ]
+}

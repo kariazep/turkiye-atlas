@@ -1,5 +1,6 @@
 // Kayıtların liste ve ayrıntı ekranındaki ek bilgi satırları (saf metin işleri).
-import type { AtlasFood, AtlasPlace, AtlasVenue } from '../data/atlas/types';
+import { monthRanges } from '../data/atlas/derive';
+import type { AtlasFood, AtlasPlace, AtlasVenue, BuySource } from '../data/atlas/types';
 import { formatDistance } from '../lib/distance';
 import { strings } from '../strings';
 
@@ -39,6 +40,27 @@ export function venueListMeta(venue: AtlasVenue, foods: readonly AtlasFood[]): s
     parts.push(foods.map((food) => food.name).join(strings.listSeparator));
   }
   return join(parts);
+}
+
+// Mekân ayrıntısı: "Merkez · 1926'dan beri"; kuruluş yılı bilinmiyorsa yalnızca ilçe.
+export function venueDetailMeta(venue: AtlasVenue): string {
+  return venue.founded === undefined ? venue.district : join([venue.district, strings.record.since(venue.founded)]);
+}
+
+// Satış kaynağı: "Tescil ettiren · Sivrice".
+export function buySourceMeta(source: BuySource): string {
+  const kind = strings.record.buySourceKinds[source.kind];
+  return source.district === undefined ? kind : join([kind, source.district]);
+}
+
+// Ayların ekran okuyucu için okunuşu: "nisandan hazirana, eylülden ekime".
+export function spokenMonths(months: readonly number[]): string {
+  if (months.length === 12) {
+    return strings.record.allYearSpoken;
+  }
+  return monthRanges(months)
+    .map(([start, end]) => strings.record.monthRangeSpoken(start, end))
+    .join(strings.listSeparator);
 }
 
 // Mesafe varsa ek bilginin başına eklenir: "2,3 km · Kale · Harput"; yoksa ek bilgi aynen kalır.

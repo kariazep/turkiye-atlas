@@ -1,5 +1,5 @@
 // Yakınımda derlemesi: koordinatı olan bütün yer ve mekân kayıtları, il sınırına bakılmadan (saf işlevler).
-// Lezzetlerin konumu yoktur; bu listede yer almaz.
+// Lezzetlerin konumu yoktur; bu listede yer almaz. Kapanan (status 'kapandi') kayıtlar da girmez.
 import { sortByDistance, type Coordinates } from '../../lib/distance.ts';
 import { atlasByPlate } from './index.ts';
 import type { AtlasFile, AtlasPlace, AtlasVenue } from './types.ts';
@@ -26,10 +26,12 @@ function locatedEntries(source: Readonly<Record<number, AtlasFile>>): LocatedEnt
   for (const atlas of Object.values(source)) {
     const plate = atlas.province;
     for (const place of atlas.places) {
-      result.push({ name: place.name, lat: place.lat, lon: place.lon, entry: { type: 'yer', plate, record: place } });
+      if (place.status !== 'kapandi') {
+        result.push({ name: place.name, lat: place.lat, lon: place.lon, entry: { type: 'yer', plate, record: place } });
+      }
     }
     for (const venue of atlas.venues) {
-      if (venue.lat !== null && venue.lon !== null) {
+      if (venue.status !== 'kapandi' && venue.lat !== null && venue.lon !== null) {
         result.push({ name: venue.name, lat: venue.lat, lon: venue.lon, entry: { type: 'mekan', plate, record: venue } });
       }
     }
@@ -37,7 +39,7 @@ function locatedEntries(source: Readonly<Record<number, AtlasFile>>): LocatedEnt
   return result;
 }
 
-// Koordinatı olan bütün kayıtlar, yakından uzağa (eşitlikte ada göre).
+// Koordinatı olan ve kapanmamış bütün kayıtlar, yakından uzağa (eşitlikte ada göre).
 export function recordsByDistance(
   origin: Coordinates,
   source: Readonly<Record<number, AtlasFile>> = atlasByPlate,

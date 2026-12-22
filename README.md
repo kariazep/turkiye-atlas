@@ -23,6 +23,8 @@ Node.js 24 ya da üstü gerekir.
 | `npm run lint` | Kod denetimi (uyarıya izin yok) |
 | `npm test` | Testleri bir kez çalıştırır |
 | `npm run validate:atlas` | Atlas içerik dosyalarını (`src/data/atlas/`) doğrular |
+| `npm run coverage` | İl dosyalarından kapsam tablosunu (`docs/KAPSAM.md`) yeniden üretir; il dosyası değişince çalıştırılır, yoksa `npm test` hata verir |
+| `npm run coverage -- --check` | Kapsam tablosunun güncel olduğunu denetler, dosyayı değiştirmez |
 | `npm run build` | Tür denetimi ve üretim derlemesi (`dist/`) |
 | `npm run preview` | Derlenmiş sürümü tarayıcıda gösterir |
 | `npm run android:sync` | Derler ve Android projesine aktarır |
@@ -47,6 +49,8 @@ APK'yı GitHub Actions derler (`.github/workflows/apk.yml`, “APK derle”). `m
 
 ## Katkı
 Yanlış ya da eskimiş kayıt bildirimi, yeni kayıt önerisi ve kod düzeltmesi gönderebilirsin. Kurallar ve adımlar `CONTRIBUTING.md` dosyasındadır.
+
+Kayıtların alanları, kaynak kuralları ve yazım üslubu `docs/ICERIK.md` dosyasında anlatılır.
 
 ## Lisans
 - Kod: PolyForm Noncommercial 1.0.0 (`LICENSE.md`).

@@ -4,6 +4,7 @@ import {
   allowedUrlReason,
   checkBuiltFile,
   checkSourceFile,
+  collectDataLinks,
   contextAround,
   fileKind,
   findCssUrls,
@@ -14,6 +15,7 @@ import {
   stripCssComments,
 } from './offline-check.mjs';
 
+const ISSUE_URL = 'https://github.com/kariazep/turkiye-atlas/issues/new';
 const violations = (result) => result.filter((item) => item.violation);
 
 describe('findUrls ve allowedUrlReason', () => {
@@ -31,6 +33,21 @@ describe('findUrls ve allowedUrlReason', () => {
     expect(allowedUrlReason('https://react.dev/errors/')).toMatch(/React/);
     expect(allowedUrlReason('https://www.google.com/maps/search/?api=1&query=')).toMatch(/Haritalar'da aç/);
     expect(allowedUrlReason('https://www.google.com/maps/dir/?api=1&destination=')).toMatch(/Yol tarifi/);
+    expect(allowedUrlReason(ISSUE_URL)).toMatch(/Hata bildir/);
+  });
+
+  it("GitHub'da yalnızca bildirim açma adresi geçer", () => {
+    for (const url of [
+      'https://github.com/',
+      'https://github.com/kariazep/turkiye-atlas',
+      'https://github.com/kariazep/turkiye-atlas/issues',
+      `${ISSUE_URL}er`,
+      `${ISSUE_URL}/choose`,
+      'https://github.com/baska/depo/issues/new',
+      'https://api.github.com/repos/kariazep/turkiye-atlas/issues',
+    ]) {
+      expect(allowedUrlReason(url), url).toBeNull();
+    }
   });
 
   it('izinsiz adresler geçmez', () => {
@@ -47,16 +64,95 @@ describe('findUrls ve allowedUrlReason', () => {
   });
 });
 
+describe('Wikidata ve OpenStreetMap bağlantıları', () => {
+  const WIKI = 'https://www.wikidata.org/wiki/';
+  const OSM = 'https://www.openstreetmap.org/';
+  const found = (js) => violations(checkBuiltFile('dist/assets/a.js', js).findings).map((item) => item.value);
+
+  it.each([
+    `url:\`${WIKI}\${n}\``,
+    `url:\`${OSM}\${e.osm}\``,
+    `url:"${WIKI}"+n`,
+    `url:'${OSM}'+r`,
+    `"${WIKI}Q924948"`,
+    `"${OSM}node/1"`,
+    `"${OSM}way/1368099774"`,
+    `"${OSM}relation/398079"`,
+    `JSON.parse("{\\"url\\":\\"${OSM}way/5\\"}")`,
+  ])('uygulamanın ürettiği biçim geçer: %s', (js) => {
+    expect(checkBuiltFile('dist/assets/a.js', js).findings).toHaveLength(1);
+    expect(found(js)).toEqual([]);
+  });
+
+  it.each([
+    `"${OSM}export/x.png?d="+d`,
+    `"${OSM}a.js"`,
+    `"${OSM}way/"+n`,
+    `"${OSM}way/5/history"`,
+    `"${OSM}way/5?d=1"`,
+    `"${OSM}?d="+d`,
+    `\`${OSM}\${n}.png\``,
+    `\`${OSM}export/\${n}\``,
+    `\`${OSM}\${n}?d=\${d}\``,
+    `"${OSM} x"`,
+    `"<img src=${OSM}"+x`,
+    `"${WIKI}Special:EntityData/Q42.json"`,
+    `"${WIKI}Q42.json"`,
+    `"${WIKI}Q42/x"`,
+    `"${WIKI}Q0"`,
+    `\`${WIKI}\${n}?action=raw\``,
+    '"https://www.wikidata.org/w/api.php"',
+    '"https://www.openstreetmap.org.kotu.com/"',
+  ])('başka biçim ihlaldir: %s', (js) => {
+    expect(found(js)).toHaveLength(1);
+  });
+
+  it('uygulama kodundaki önek kullanımı geçer, başka yol geçmez', () => {
+    const source = (path) => violations(checkSourceFile('src/a.ts', `const url = \`${path}\`;`));
+    expect(source(`${WIKI}\${wikidata}`)).toEqual([]);
+    expect(source(`${OSM}\${osm}`)).toEqual([]);
+    expect(source(`${OSM}export/\${osm}`)).toHaveLength(1);
+  });
+});
+
+describe('protokolsüz ve büyük harfli adresler', () => {
+  const found = (js, name = 'dist/assets/a.js') => violations(checkBuiltFile(name, js).findings).map((item) => item.value);
+
+  it.each(['"', "'", '`'])('%s ile açılan dizgide ihlaldir', (quote) => {
+    for (const url of ['//kotu.com/a.png', 'HTTPS://kotu.com/a', 'Http://kotu.com/a']) {
+      expect(found(`a=${quote}${url}${quote}`)).toEqual([url]);
+    }
+  });
+
+  it('parçalı kurulan protokolsüz adres ihlaldir', () => {
+    expect(found('i.src="//"+h')).toEqual(['//']);
+    expect(found('i.src=`//${h}/a.png`')).toEqual(['//$']);
+  });
+
+  it('büyük harfli yazım izin listesine uymaz', () => {
+    expect(found('"HTTP://www.w3.org/2000/svg"')).toEqual(['HTTP://www.w3.org/2000/svg']);
+  });
+
+  it('yorum satırı ve dizgi ortasındaki // sayılmaz', () => {
+    expect(found('// yorum\na=1;//# sourceMappingURL=a.js.map\nb="a//b";c="kesir // bölü"')).toEqual([]);
+  });
+
+  it('uygulama kodunda da ihlaldir', () => {
+    expect(violations(checkSourceFile('src/a.ts', "const a = '//kotu.com/a.png'; // yorum"))).toHaveLength(1);
+  });
+});
+
 describe('findNetworkApis', () => {
-  it('beş ağ API\'sini bulur', () => {
+  it('altı ağ API\'sini bulur', () => {
     const text =
-      'fetch(u);new XMLHttpRequest;new WebSocket(u);navigator.sendBeacon(u,d);new EventSource(u);window.fetch (u)';
+      'fetch(u);new XMLHttpRequest;new WebSocket(u);navigator.sendBeacon(u,d);new EventSource(u);new RTCPeerConnection(c);window.fetch (u)';
     expect(findNetworkApis(text).map((hit) => hit.api)).toEqual([
       'fetch(',
       'XMLHttpRequest',
       'WebSocket',
       'navigator.sendBeacon',
       'EventSource',
+      'RTCPeerConnection',
       'fetch(',
     ]);
   });
@@ -161,6 +257,63 @@ describe('checkBuiltFile', () => {
 
   it('taranmayan dosya türü boş sonuç verir', () => {
     expect(checkBuiltFile('dist/assets/a.woff2', 'https://x.example fetch(')).toEqual({ findings: [], cssUrls: [] });
+  });
+});
+
+describe('veri bağlantıları', () => {
+  const NTV = 'https://www.ntv.com.tr/';
+  const ENCODED = 'https://www.eeas.europa.eu/delegations/t%C3%BCrkiye_tr';
+  const PAREN = 'https://tr.wikipedia.org/wiki/Kale_(Harput)';
+  const links = collectDataLinks({ sources: [{ name: 'NTV', url: NTV }, { name: 'Adressiz' }, { name: 'AB', url: ENCODED }] }, [
+    { places: [{ links: [{ label: 'Kale', url: PAREN }] }, {}], foods: [], venues: [], buys: [{ links: [{ url: 'https://buy.example/a' }] }] },
+    { places: [], foods: [{ links: [{ url: 'https://food.example' }] }], venues: [{ links: [{ url: 'https://venue.example/?a=1' }] }] },
+  ]);
+  const found = (js, name = 'dist/assets/a.js') => violations(checkBuiltFile(name, js, links).findings).map((item) => item.value);
+
+  it('kütükteki adresleri ve bütün bölümlerin links adreslerini toplar', () => {
+    expect([...links].sort()).toEqual(
+      [NTV, ENCODED, PAREN, 'https://buy.example/a', 'https://food.example', 'https://venue.example/?a=1'].sort(),
+    );
+  });
+
+  it('listedeki adres, dizginin tamamıysa gerekçeyle geçer', () => {
+    const js = `a={url:"${NTV}"};b=\`${ENCODED}\`;c='${PAREN}';d=JSON.parse("{\\"url\\":\\"${NTV}\\"}")`;
+    const { findings } = checkBuiltFile('dist/assets/a.js', js, links);
+    expect(findings).toHaveLength(4);
+    expect(violations(findings)).toEqual([]);
+    expect(findings[0].reason).toMatch(/dokununca sistem tarayıcısında/);
+  });
+
+  it('listede olmayan adres ihlaldir; liste verilmezse hiçbiri geçmez', () => {
+    expect(found('"https://www.baska.example/"')).toEqual(['https://www.baska.example/']);
+    expect(violations(checkBuiltFile('dist/assets/a.js', `"${NTV}"`).findings)).toHaveLength(1);
+  });
+
+  it.each([
+    'https://www.ntv.com.tr/.kotu.com',
+    'https://www.ntv.com.tr/x',
+    'https://www.ntv.com.tr/?q=1',
+    'https://www.ntv.com.tr/(x)',
+    'https://www.ntv.com.tr/ x',
+    "https://www.ntv.com.tr/'x",
+    'https://www.ntv.com.tr/${x}',
+    'https://www.ntv.com.tr',
+    'http://www.ntv.com.tr/',
+    'https://food.example.kotu.com',
+    'https://www.eeas.europa.eu/delegations/türkiye_tr',
+    'https://tr.wikipedia.org/wiki/Kale_(Baska)',
+  ])('listedeki adresin uzatılmış ya da farklı yazılmış hâli ihlaldir: %s', (url) => {
+    expect(found(`a="${url}"`)).toHaveLength(1);
+  });
+
+  it('dizge dışında ya da JS olmayan dosyada geçen adres ihlaldir', () => {
+    expect(found(`x ${NTV} y`)).toEqual([NTV]);
+    expect(found(`<a href="${NTV}">`, 'dist/index.html')).toEqual([NTV, NTV]);
+    expect(found(`a{background:url("${NTV}")}`, 'dist/assets/a.css')).toEqual([NTV, NTV]);
+  });
+
+  it('ağ API\'si kuralı değişmez: listedeki adrese fetch ihlaldir', () => {
+    expect(found(`fetch("${NTV}")`)).toEqual(['fetch(']);
   });
 });
 

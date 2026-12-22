@@ -5,6 +5,7 @@
 /* Gömülü yazı tipleri (OFL-1.1); internetten yüklenmez, derlemeye paketlenir. */
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/source-serif-4";
+@import "@fontsource-variable/source-serif-4/wght-italic.css"; /* Kanca */
 
 @theme {
   /* Renkler */
@@ -28,6 +29,8 @@
   --text-heading--line-height: 34px;
   --text-item: 19px; /* Kayıt adı */
   --text-item--line-height: 24px;
+  --text-hook: 16px; /* Kanca: serif, italik; gövdeden bir basamak büyük */
+  --text-hook--line-height: 24px;
   --text-body: 14px; /* Gövde */
   --text-body--line-height: 20px;
   --text-meta: 13px; /* Ek bilgi */

@@ -10,9 +10,10 @@ import { useNavigation } from '../lib/navigation';
 import { provinceProgress } from '../lib/journal/derived';
 import { useJournal } from '../lib/journal/react';
 import { progressPercent } from '../lib/progress';
-import { SECTIONS, type Section } from '../lib/route';
+import { DEFAULT_SECTION, SECTIONS, type Section } from '../lib/route';
 import { formatPlate, toUpperTr } from '../lib/turkish';
 import { strings } from '../strings';
+import { BuyEntry } from './province/BuyEntry';
 import { foodListMeta, placeMeta, venueListMeta, withDistanceMeta } from './recordText';
 
 interface ProvinceScreenProps {
@@ -20,7 +21,12 @@ interface ProvinceScreenProps {
   section: Section;
 }
 
-// İl sayfası: başlık ve ilerleme, bölüm sekmeleri, seçili bölümün listesi.
+// İldeki bölümler: "Ne alınır" yalnızca kaydı varsa görünür.
+function visibleSections(atlas: AtlasFile): Section[] {
+  return SECTIONS.filter((section) => section !== 'alinir' || sectionSize(atlas, section) > 0);
+}
+
+// İl sayfası: başlık ve ilerleme, varsa giriş yazısı, bölüm sekmeleri, seçili bölümün listesi.
 export function ProvinceScreen({ province, section }: ProvinceScreenProps) {
   const atlas = getAtlas(province.plate);
   return (
@@ -32,10 +38,25 @@ export function ProvinceScreen({ province, section }: ProvinceScreenProps) {
           {toUpperTr(province.region)}
         </LabelLine>
         <h1 className="font-serif text-title font-semibold text-ink wrap-anywhere">{province.name}</h1>
+        {atlas?.tagline ? <p className="font-serif text-hook text-ink italic">{atlas.tagline}</p> : null}
         {atlas ? <ProgressSummary province={province} atlas={atlas} /> : null}
       </ScreenHeader>
+      {atlas ? <ProvinceIntro atlas={atlas} /> : null}
       {atlas ? <ProvinceSections province={province} atlas={atlas} section={section} /> : <PreparingState />}
     </Screen>
+  );
+}
+
+// İlin giriş yazısı ve "Ne zaman gidilir" satırı; ikisi de yoksa hiçbir şey çizilmez.
+function ProvinceIntro({ atlas }: { atlas: AtlasFile }) {
+  if (!atlas.intro && !atlas.whenToGo) {
+    return null;
+  }
+  return (
+    <div className="flex flex-col gap-3 px-margin pb-5 font-sans text-body text-ink">
+      {atlas.intro ? <p>{atlas.intro}</p> : null}
+      {atlas.whenToGo ? <p>{strings.province.whenToGo(atlas.whenToGo)}</p> : null}
+    </div>
   );
 }
 
@@ -70,7 +91,16 @@ function ProgressSummary({ province, atlas }: { province: Province; atlas: Atlas
   );
 }
 
-function ProvinceSections({ province, atlas, section }: { province: Province; atlas: AtlasFile; section: Section }) {
+interface ProvinceSectionsProps {
+  province: Province;
+  atlas: AtlasFile;
+  section: Section;
+}
+
+function ProvinceSections({ province, atlas, section: requested }: ProvinceSectionsProps) {
+  const sections = visibleSections(atlas);
+  // İlde bulunmayan bölümün adresi varsayılan bölümü açar.
+  const section = sections.includes(requested) ? requested : DEFAULT_SECTION;
   const { navigate } = useNavigation();
   const sentinelRef = useRef<HTMLDivElement>(null);
   const tabsRef = useRef<HTMLElement>(null);
@@ -115,7 +145,7 @@ function ProvinceSections({ province, atlas, section }: { province: Province; at
         // Büyük yazı boyutunda sekmeler sığmazsa yalnızca bu satır yana kayar; sayfa yana taşmaz (F1-09).
         className="sticky top-[env(safe-area-inset-top)] z-10 flex gap-6 overflow-x-auto border-b border-divider bg-paper px-margin"
       >
-        {SECTIONS.map((item) => {
+        {sections.map((item) => {
           const selected = item === section;
           return (
             <button
@@ -147,6 +177,8 @@ function sectionSize(atlas: AtlasFile, section: Section): number {
       return atlas.foods.length;
     case 'mekanlar':
       return atlas.venues.length;
+    case 'alinir':
+      return atlas.buys?.length ?? 0;
   }
 }
 
@@ -164,8 +196,8 @@ export function SectionList({ plate, atlas, section }: { plate: number; atlas: A
       <p className="px-margin pt-5 font-sans text-body text-ink-muted">{strings.province.emptySection}</p>
     );
   }
-  // Lezzetlerin konumu yoktur; her zaman ada göre.
-  const byDistance = position !== null && section !== 'lezzetler';
+  // Lezzetlerin ve ne alınır kayıtlarının konumu yoktur; her zaman ada göre.
+  const byDistance = position !== null && section !== 'lezzetler' && section !== 'alinir';
   return (
     <>
       <div className="px-margin pt-4">
@@ -205,6 +237,7 @@ export function SectionList({ plate, atlas, section }: { plate: number; atlas: A
               markable
             />
           ))}
+        {section === 'alinir' && sortByName(atlas.buys ?? []).map((buy) => <BuyEntry key={buy.id} buy={buy} />)}
       </ul>
     </>
   );

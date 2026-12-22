@@ -8,7 +8,7 @@ import { provinces, type Province } from '../data/provinces';
 import { LOADING_STATE, readyState, type JournalState } from '../lib/journal/controller';
 import { EMPTY_JOURNAL, addMark } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
-import type { Section } from '../lib/route';
+import { SECTIONS, type Section } from '../lib/route';
 import { SearchProvider, createSearchStore } from '../lib/searchState';
 import { strings } from '../strings';
 import { JournalScreen } from './JournalScreen';
@@ -85,7 +85,8 @@ describe('küçük ekran: il sayfasının bölüm sekmeleri', () => {
     const nav = /<nav aria-label="Bölümler"[^>]*>[\s\S]*?<\/nav>/.exec(markup)?.[0] ?? '';
     expect(classesOf(/<nav [^>]*>/.exec(nav)?.[0] ?? '')).toEqual(expect.arrayContaining(['sticky', 'overflow-x-auto']));
     const buttons = [...nav.matchAll(/<button [^>]*>/g)].map((match) => classesOf(match[0]));
-    expect(buttons).toHaveLength(3);
+    // Elazığ'da "Ne alınır" ile dört sekme vardır (F10-06).
+    expect(buttons).toHaveLength(4);
     for (const classes of buttons) {
       expect(classes).toEqual(expect.arrayContaining(['shrink-0', 'whitespace-nowrap']));
     }
@@ -127,6 +128,7 @@ describe('durumlar: il sayfasında boş bölüm', () => {
     ['gezilecek', { places: [] }],
     ['lezzetler', { foods: [] }],
     ['mekanlar', { venues: [] }],
+    ['alinir', { buys: undefined }],
   ];
 
   it.each(sections)('%s boşsa “henüz kayıt yok” yazar, boş liste çizilmez', (section, patch) => {
@@ -137,7 +139,7 @@ describe('durumlar: il sayfasında boş bölüm', () => {
   });
 
   it('dolu bölümde boş durum metni yok', () => {
-    for (const section of ['gezilecek', 'lezzetler', 'mekanlar'] as const) {
+    for (const section of SECTIONS) {
       const markup = render(<SectionList plate={23} atlas={atlas} section={section} />);
       expect(markup).not.toContain(esc(strings.province.emptySection));
       expect(markup).toContain('<ul');

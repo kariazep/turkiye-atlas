@@ -3,6 +3,8 @@
 // dış adresleri, ağ API'lerini ve CSS'teki uzak url() değerlerini bulur; izinli olmayan her biri ihlaldir.
 
 // İzinli adres başlangıçları. Her biri gerekçesiyle; listeye ekleme kartla ve gerekçeyle yapılır.
+// "rest" varsa adres bir JS dizgisinin tamamı olmalı ve önekten sonrası bu desene uymalıdır: dizgi önekte biter, tek bir
+// değişken eklenir (`…/wiki/${id}`) ya da uygulamanın ürettiği biçimde bir kimlik gelir. Başka yol ve sorgu ihlaldir.
 export const ALLOWED_URLS = [
   {
     prefix: 'http://www.w3.org/',
@@ -24,6 +26,20 @@ export const ALLOWED_URLS = [
     prefix: 'https://www.google.com/maps/dir/?api=1',
     reason: '"Yol tarifi" dış bağlantısı; dokununca Google Haritalar uygulaması açılır (src/lib/maps.ts, K-021)',
   },
+  {
+    prefix: 'https://www.wikidata.org/wiki/',
+    rest: /^(?:Q[1-9]\d*|\$\{[\w$.]+\})?$/,
+    reason: 'Kaynak adının dış bağlantısı; yalnızca dokununca sistem tarayıcısında açılır (src/data/atlas/derive.ts, sourceLinks)',
+  },
+  {
+    prefix: 'https://www.openstreetmap.org/',
+    rest: /^(?:(?:node|way|relation)\/\d+|\$\{[\w$.]+\})?$/,
+    reason: 'Kaynak adının dış bağlantısı; yalnızca dokununca sistem tarayıcısında açılır (src/data/atlas/derive.ts, sourceLinks)',
+  },
+  {
+    prefix: 'https://github.com/kariazep/turkiye-atlas/issues/new',
+    reason: '"Hata bildir" dış bağlantısı; yalnızca dokununca sistem tarayıcısında açılır (src/lib/report.ts)',
+  },
 ];
 
 // Aranan ağ API'leri. Önünde tanımlayıcı harfi olmayan geçişler sayılır ("prefetch(" sayılmaz, "window.fetch(" sayılır).
@@ -34,6 +50,7 @@ export const NETWORK_APIS = [
   // Küçültülmüş kodda "navigator." ön eki başka bir ada bağlanmış olabilir; bu yüzden yöntem adı aranır.
   { name: 'navigator.sendBeacon', pattern: /(?<![\w$])sendBeacon(?![\w$])/g },
   { name: 'EventSource', pattern: /(?<![\w$])EventSource(?![\w$])/g },
+  { name: 'RTCPeerConnection', pattern: /(?<![\w$])RTCPeerConnection(?![\w$])/g },
 ];
 
 // Derlenmiş dosyalarda izinli ağ API'si geçişleri. Bir geçiş, işaretçi metin aynı dosyada geçişin çevresinde
@@ -64,19 +81,36 @@ export const ALLOWED_API_USES = [
 // Uygulama kodunda (src/) bulunmaması gereken eklenti yolları: yukarıdaki izinlerin dayanağı.
 export const FORBIDDEN_SOURCE_NAMES = ['CapacitorHttp', 'downloadFile'];
 
-const URL_PATTERN = /https?:\/\/[^\s"'`<>()\\{}]+/g;
+// http:// ve https:// (harf büyüklüğüne bakılmaz) her yerde; protokolsüz "//sunucu" yalnızca bir dizginin başında aranır,
+// çünkü başka yerde // yorum satırı ya da düz metindir.
+const URL_PATTERN = /https?:\/\/[^\s"'`<>()\\{}]+|(?<=["'`])\/\/[^\s"'`<>()\\{}]*/gi;
 
-// Metindeki http:// ve https:// adresleri (konumlarıyla).
+// Metindeki adresler (konumlarıyla).
 export function findUrls(text) {
   return [...text.matchAll(URL_PATTERN)].map((match) => ({ url: match[0], index: match.index }));
 }
 
-// Adres izin listesindeyse gerekçesi, değilse null. Önek bir yolla bitmiyorsa (sorgu dizesi), öneki ancak
+// Konumdaki adresle başlayan JS dizgisinin tamamı: açan tırnaktan aynı tırnağa kadar. Adres dizginin başında değilse ya da
+// dizgi kapanmıyorsa null.
+function literalAt(text, index) {
+  const quote = text.charAt(index - 1);
+  if (quote === '' || !'"\'`'.includes(quote)) {
+    return null;
+  }
+  const end = text.indexOf(quote, index);
+  // JSON.parse("…") içindeki dizgelerde kapanan tırnağın önünde kaçış işareti vardır.
+  return end === -1 ? null : text.slice(index, end).replace(/\\$/, '');
+}
+
+// Adres izin listesindeyse gerekçesi, değilse null. literal: adresin içinde durduğu dizginin tamamı (literalAt). Önek bir yolla bitmiyorsa (sorgu dizesi), öneki ancak
 // adresin sonu ya da yeni bir sorgu parametresi (&) izleyebilir: "...?api=1.kotu.com" geçmez.
-export function allowedUrlReason(url) {
+export function allowedUrlReason(url, literal = null) {
   for (const entry of ALLOWED_URLS) {
     if (!url.startsWith(entry.prefix)) {
       continue;
+    }
+    if (entry.rest) {
+      return literal !== null && entry.rest.test(literal.slice(entry.prefix.length)) ? entry.reason : null;
     }
     const next = url.charAt(entry.prefix.length);
     if (entry.prefix.endsWith('/') || next === '' || next === '&' || next === '#') {
@@ -84,6 +118,27 @@ export function allowedUrlReason(url) {
     }
   }
   return null;
+}
+
+// Veri bağlantıları: kaynak kütüğündeki (src/data/sources.json) ve il dosyalarındaki (links[].url) adresler. Uygulamaya
+// veri olarak gömülürler; bu yüzden önek listesine alan adı eklenmez, adresler bu dosyalardan okunup birebir karşılaştırılır.
+export const DATA_LINK_REASON =
+  'Kaynak kütüğündeki ya da kayıttaki dış bağlantı; yalnızca dokununca sistem tarayıcısında açılır, uygulama istek yapmaz ' +
+  '(src/data/sources.json, src/data/atlas/*.json links)';
+
+// Kütükteki ve il dosyalarının bütün bölümlerindeki adresler.
+export function collectDataLinks(registry, atlasFiles) {
+  const records = atlasFiles.flatMap((file) => [file.places, file.foods, file.venues, file.buys].flatMap((section) => section ?? []));
+  const entries = [...registry.sources, ...records.flatMap((record) => record.links ?? [])];
+  return new Set(entries.map((entry) => entry.url).filter((url) => url !== undefined));
+}
+
+// Adres, JS'teki bir metin dizgesinin tamamıysa ve veri bağlantılarından birine birebir eşitse gerekçesi, değilse null.
+// Dizge, açan tırnaktan aynı tırnağa kadar okunur: findUrls'ün parantez ya da boşlukta kestiği daha uzun bir adres
+// geçmez, parantezli bir veri bağlantısı ise bütün hâliyle karşılaştırılır.
+export function dataLinkReason(text, index, dataLinks) {
+  const literal = literalAt(text, index);
+  return literal !== null && dataLinks.has(literal) ? DATA_LINK_REASON : null;
 }
 
 // CSS yorumlarını atar: yorumdaki adres (ör. kitaplığın lisans satırı) bir istek olamaz.
@@ -155,7 +210,8 @@ export function fileKind(name) {
 
 // Derlenmiş tek bir dosyanın denetimi. Dönüş: { findings, cssUrls }. Her bulgu: kind ('url' | 'api' | 'css-url' |
 // 'html-ref'), değer, bağlam, izinliyse gerekçe (reason), değilse ihlal (violation: true).
-export function checkBuiltFile(name, text) {
+// dataLinks: izinli veri bağlantıları (collectDataLinks); yalnızca JS dosyalarında geçerlidir.
+export function checkBuiltFile(name, text, dataLinks = new Set()) {
   const kind = fileKind(name);
   const findings = [];
   if (kind === null) {
@@ -164,7 +220,7 @@ export function checkBuiltFile(name, text) {
   const scanned = kind === 'css' ? stripCssComments(text) : text;
 
   for (const { url, index } of findUrls(scanned)) {
-    const reason = allowedUrlReason(url);
+    const reason = allowedUrlReason(url, literalAt(scanned, index)) ?? (kind === 'js' ? dataLinkReason(scanned, index, dataLinks) : null);
     findings.push({ file: name, kind: 'url', value: url, context: contextAround(scanned, index), reason, violation: reason === null });
   }
 
@@ -211,7 +267,7 @@ export function checkBuiltFile(name, text) {
 export function checkSourceFile(name, text) {
   const findings = [];
   for (const { url, index } of findUrls(text)) {
-    const reason = allowedUrlReason(url);
+    const reason = allowedUrlReason(url, literalAt(text, index));
     findings.push({ file: name, kind: 'url', value: url, context: contextAround(text, index), reason, violation: reason === null });
   }
   for (const hit of findNetworkApis(text)) {

@@ -15,7 +15,8 @@
     "preview": "vite preview",
     "android:sync": "npm run build && cap sync android",
     "build:map": "node scripts/build-turkey-map.mjs",
-    "check:offline": "node scripts/check-offline.mjs"
+    "check:offline": "node scripts/check-offline.mjs",
+    "coverage": "node scripts/coverage.ts"
   },
   "dependencies": {
     "@capacitor/android": "9.2.0",

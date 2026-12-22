@@ -1,6 +1,7 @@
 // Türkiye il sınırları haritası: scripts/build-turkey-map.mjs ile Natural Earth verisinden hazırlanır
 // (src/data/turkey-map.json). Uygulamaya gömülüdür; internet gerektirmez.
 import rawTurkeyMap from './turkey-map.json';
+import { createProvinceContains, type MapProjection, type ProvinceContains } from './provinceGeometry';
 import { PROVINCE_COUNT } from './provinces';
 
 export interface TurkeyMapProvince {
@@ -18,6 +19,7 @@ export interface TurkeyMap {
   viewBox: string;
   width: number;
   height: number;
+  projection: MapProjection;
   provinces: readonly TurkeyMapProvince[];
 }
 
@@ -29,6 +31,15 @@ const VIEW_BOX_PATTERN = new RegExp(`^0 0 (${NUMBER}) (${NUMBER})$`);
 
 export function isValidPathData(d: string): boolean {
   return PATH_PATTERN.test(d);
+}
+
+function parseProjection(value: unknown): MapProjection {
+  const { minLon, maxLat, scale, lonScale } = (value ?? {}) as Record<string, unknown>;
+  const valid = [minLon, maxLat, scale, lonScale].every((item) => typeof item === 'number' && Number.isFinite(item) && item > 0);
+  if (!valid) {
+    throw new Error('Harita izdüşüm değerleri geçersiz');
+  }
+  return Object.freeze({ minLon, maxLat, scale, lonScale } as MapProjection);
 }
 
 // Ham veriyi doğrular; bozuk bir kayıt varsa harita sessizce yanlış çizilmek yerine hata verir.
@@ -49,6 +60,7 @@ export function parseTurkeyMap(data: unknown): TurkeyMap {
   if (!(width > 0 && height > 0)) {
     throw new Error('Harita viewBox boyutu sıfırdan büyük olmalı');
   }
+  const projection = parseProjection(raw.projection);
   if (!Array.isArray(raw.provinces)) {
     throw new Error('Harita il listesi bir dizi olmalı');
   }
@@ -86,8 +98,12 @@ export function parseTurkeyMap(data: unknown): TurkeyMap {
     viewBox: raw.viewBox as string,
     width,
     height,
+    projection,
     provinces: Object.freeze(provinces.map((province) => Object.freeze(province))),
   });
 }
 
 export const turkeyMap: TurkeyMap = parseTurkeyMap(rawTurkeyMap);
+
+// Koordinat, ilin sınırı içinde ya da sınıra toleranceUnits (varsayılan 6; 1 birim yaklaşık 1,6 km) kadar yakın mı?
+export const provinceContains: ProvinceContains = createProvinceContains(turkeyMap);

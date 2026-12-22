@@ -14,6 +14,7 @@ import { RecordScreen } from './screens/RecordScreen';
 import { SearchScreen } from './screens/SearchScreen';
 import { SettingsScreen } from './screens/SettingsScreen';
 import { SourcesScreen } from './screens/SourcesScreen';
+import { WhatsNewScreen } from './screens/WhatsNewScreen';
 
 // Uygulama kabuğu: defter, konum, arama durumu ve gezinme sağlayıcıları, durum çubuğu örtüsü ve geçerli ekran.
 export function App() {
@@ -60,6 +61,9 @@ function CurrentScreen() {
   }
   if (route.name === 'sources') {
     return <SourcesScreen />;
+  }
+  if (route.name === 'whatsnew') {
+    return <WhatsNewScreen />;
   }
   // parseRoute plakayı 1..81 ile sınırlar; yine de bulunamazsa listeye düşülür.
   const province = provinces.find((item) => item.plate === route.plate);

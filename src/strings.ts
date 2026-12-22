@@ -1,13 +1,48 @@
 // Kullanıcıya görünen tüm metinler burada durur.
-import type { FoodCategory, PlaceKind, RegistrationType } from './data/atlas/types';
+import type {
+  Access,
+  BuyKind,
+  BuySourceKind,
+  Duration,
+  Fee,
+  FoodCategory,
+  Kids,
+  PlaceKind,
+  Priority,
+  RegistrationType,
+  Status,
+} from './data/atlas/types';
 import type { BackupError } from './lib/backup/backup';
 import type { JournalNotice } from './lib/journal/controller';
 import type { StatusFilter } from './lib/search';
 import type { RecordType, Section } from './lib/route';
+import { yearAblative } from './lib/turkish';
 
 // İşaret sözcüğü: yer ve mekân "Gittim", lezzet "Yedim".
 const MARK_WORDS = { yer: 'Gittim', lezzet: 'Yedim', mekan: 'Gittim' } as const satisfies Record<RecordType, string>;
 const MARK_VERBS = { yer: 'gittim', lezzet: 'yedim', mekan: 'gittim' } as const satisfies Record<RecordType, string>;
+
+// Ayların "nisandan ekime" okunuşu için yalın, çıkma ve yönelme biçimleri (ocaktan aralığa).
+const MONTH_FORMS = [
+  ['ocak', 'ocaktan', 'ocağa'],
+  ['şubat', 'şubattan', 'şubata'],
+  ['mart', 'marttan', 'marta'],
+  ['nisan', 'nisandan', 'nisana'],
+  ['mayıs', 'mayıstan', 'mayısa'],
+  ['haziran', 'hazirandan', 'hazirana'],
+  ['temmuz', 'temmuzdan', 'temmuza'],
+  ['ağustos', 'ağustostan', 'ağustosa'],
+  ['eylül', 'eylülden', 'eylüle'],
+  ['ekim', 'ekimden', 'ekime'],
+  ['kasım', 'kasımdan', 'kasıma'],
+  ['aralık', 'aralıktan', 'aralığa'],
+] as const;
+
+// Künye şeridindeki kısa metin ve ekran okuyucunun okuduğu tam cümle.
+interface FactText {
+  text: string;
+  spoken: string;
+}
 
 // Ek bilgi satırında parçalar arasına konan ayraç.
 const SEPARATOR = ' · ';
@@ -94,12 +129,14 @@ export const strings = {
     gezilecek: 'Gezilecek',
     lezzetler: 'Lezzetler',
     mekanlar: 'Mekânlar',
+    alinir: 'Ne alınır',
   } satisfies Record<Section, string>,
   province: {
     sectionsLabel: 'Bölümler',
     progress: (visited: number, places: number, tasted: number, foods: number, venuesVisited: number, venues: number) =>
       `Gezilen ${visited}/${places}${SEPARATOR}Tadılan ${tasted}/${foods}${SEPARATOR}Mekân ${venuesVisited}/${venues}`,
     progressLabel: (provinceName: string) => `${provinceName} ilerlemesi`,
+    whenToGo: (text: string) => `Ne zaman gidilir: ${text}`,
     preparingTitle: 'Bu ilin içeriği hazırlanıyor',
     // İçeriği olan ilde bir bölüm boşsa (ör. henüz mekân eklenmemiş).
     emptySection: 'Bu bölümde henüz kayıt yok.',
@@ -116,9 +153,83 @@ export const strings = {
     distance: (distance: string) => `Kuş uçuşu ${distance}`,
     whereToEat: 'Nerede yenir',
     noVenues: 'Bu lezzet için henüz mekân eklenmedi.',
+    whereToBuy: 'Nereden alınır',
+    howToFind: 'Nasıl bulunur',
     whatToEat: 'Ne yenir',
-    sources: (list: string) => `Kaynaklar: ${list}`,
+    // Satış yerinde bağlı lezzetlerin başlığı.
+    whatToBuy: 'Ne alınır',
+    // "1926'dan beri".
+    since: (year: number) => `${yearAblative(year)} beri`,
+    centenarian: 'Asırlık',
+    priorities: {
+      mutlaka: 'Mutlaka',
+      'vakit-varsa': 'Vakit varsa',
+      meraklisina: 'Meraklısına',
+    } satisfies Record<Priority, string>,
+    statuses: {
+      kapandi: 'Kapandı',
+      'gecici-kapali': 'Geçici olarak kapalı',
+    } satisfies Record<Status, string>,
+    // Künye şeridi (yer).
+    factsLabel: 'Pratik bilgiler',
+    bestMonthsSpoken: (months: string) => `En iyi aylar: ${months}`,
+    allYearSpoken: 'her mevsim',
+    // Tek ay "nisan", aralık "nisandan ekime". Aylar 1..12.
+    monthRangeSpoken: (start: number, end: number) =>
+      start === end ? MONTH_FORMS[start - 1][0] : `${MONTH_FORMS[start - 1][1]} ${MONTH_FORMS[end - 1][2]}`,
+    durations: {
+      '30dk': { text: '30 dk', spoken: 'Gezmek yaklaşık 30 dakika sürer' },
+      '1sa': { text: '1 saat', spoken: 'Gezmek yaklaşık 1 saat sürer' },
+      '2sa': { text: '2 saat', spoken: 'Gezmek yaklaşık 2 saat sürer' },
+      'yarim-gun': { text: 'Yarım gün', spoken: 'Gezmek yaklaşık yarım gün sürer' },
+      'tam-gun': { text: 'Tam gün', spoken: 'Gezmek yaklaşık tam gün sürer' },
+    } satisfies Record<Duration, FactText>,
+    fees: {
+      ucretli: { text: 'Ücretli', spoken: 'Giriş ücretlidir' },
+      ucretsiz: { text: 'Ücretsiz', spoken: 'Giriş ücretsizdir' },
+    } satisfies Record<Fee, FactText>,
+    museumCardAccepted: { text: 'Müzekart geçer', spoken: 'Girişte Müzekart geçer' } satisfies FactText,
+    museumCardRejected: { text: 'Müzekart geçmez', spoken: 'Girişte Müzekart geçmez' } satisfies FactText,
+    kids: {
+      uygun: { text: 'Çocukla uygun', spoken: 'Çocukla gezmeye uygundur' },
+      dikkat: { text: 'Çocukla dikkat ister', spoken: 'Çocukla gezerken dikkat ister' },
+    } satisfies Record<Kids, FactText>,
+    access: {
+      uygun: { text: 'Erişilebilir', spoken: 'Erişilebilir bir yerdir' },
+      kismen: { text: 'Kısmen erişilebilir', spoken: 'Kısmen erişilebilir bir yerdir' },
+      'uygun-degil': { text: 'Erişim zor', spoken: 'Erişimi zordur' },
+    } satisfies Record<Access, FactText>,
+    // Lezzet bölümleri.
+    ingredientsLabel: 'ANA MALZEMELER',
+    originLabel: 'KÖKEN VE ADIN ÖYKÜSÜ',
+    whenEatenLabel: 'NE ZAMAN YENİR',
+    // "Mevsimi: Tem–Eyl".
+    season: (months: string) => `Mevsimi: ${months}`,
+    howEatenLabel: 'NASIL YENİR',
+    variantsLabel: 'ÇEŞİTLEMELER',
+    // Tescil künyesi paneli.
+    registrationLabel: 'TESCİL KÜNYESİ',
+    registrationRows: {
+      type: 'Tür',
+      no: 'Tescil no',
+      date: 'Tescil tarihi',
+      holder: 'Tescil ettiren',
+      area: 'Coğrafi sınır',
+      group: 'Ürün grubu',
+    },
+    // "Nereden alınır" satırındaki satış kaynağının türü.
+    buySourceKinds: {
+      'tescil-ettiren': 'Tescil ettiren',
+      uretici: 'Üretici',
+      'satis-yeri': 'Satış yeri',
+      'carsi-pazar': 'Çarşı ya da pazar',
+    } satisfies Record<BuySourceKind, string>,
+    sourcesLabel: 'KAYNAKLAR',
+    // Kaynak listesinin erişilebilir adı.
+    sourcesListLabel: 'Kaynaklar',
     verifiedOn: (date: string) => `Son doğrulama: ${date}`,
+    stale: 'Yeniden doğrulanacak',
+    reportIssue: 'Hata bildir',
     registered: 'Coğrafi işaretli',
     registeredWithType: (type: string) => `Coğrafi işaretli (${type})`,
     notFoundTitle: 'Kayıt bulunamadı',
@@ -227,7 +338,17 @@ export const strings = {
     restoreBlocked: 'Kayıt dosyası okunamadığı için şu an geri yükleme yapılamıyor.',
     sourcesLabel: 'KAYNAKLAR',
     sourcesLink: 'Kaynaklar ve lisanslar',
+    // SÜRÜM satırının üstündeki bağlantı.
+    whatsNewLink: 'Yenilikler',
     versionLabel: 'SÜRÜM',
+  },
+  // Yenilikler ekranı: sürüm geçmişi.
+  whatsNew: {
+    title: 'Yenilikler',
+    listLabel: 'Sürümler',
+    // "1.8.0 · veri tarihi 25.12.2026 · 4 yeni, 56 güncellenen kayıt".
+    releaseLine: (version: string, date: string, added: number, updated: number) =>
+      `${version}${SEPARATOR}veri tarihi ${date}${SEPARATOR}${added} yeni, ${updated} güncellenen kayıt`,
   },
   // Kaynaklar ekranı: veri kaynakları ve lisans atıfları.
   sources: {
@@ -305,7 +426,7 @@ export const strings = {
   placeKinds: {
     kale: 'Kale',
     cami: 'Cami',
-    kilise: 'Kilise',
+    kilise: 'Kilise ve sinagog',
     turbe: 'Türbe',
     muze: 'Müze',
     magara: 'Mağara',
@@ -314,9 +435,15 @@ export const strings = {
     kopru: 'Köprü',
     kaplica: 'Kaplıca',
     kayak: 'Kayak merkezi',
-    'tarihi-alan': 'Tarihî alan',
+    'tarihi-alan': 'Tarihî alan ve yapı',
     doga: 'Doğa',
     diger: 'Diğer',
+    kule: 'Kule ve fener',
+    anit: 'Anıt ve şehitlik',
+    carsi: 'Çarşı, han ve pazar',
+    koy: 'Köy ve tarihî yerleşim',
+    park: 'Park ve bahçe',
+    seyir: 'Seyir noktası',
   } satisfies Record<PlaceKind, string>,
   // Lezzet kategorileri; aynı biçimde eksiksiz olmalı.
   foodCategories: {
@@ -324,15 +451,26 @@ export const strings = {
     corba: 'Çorba',
     ekmek: 'Ekmek',
     tatli: 'Tatlı',
-    peynir: 'Peynir',
+    peynir: 'Peynir ve süt ürünleri',
     meyve: 'Meyve',
     icecek: 'İçecek',
     diger: 'Diğer',
+    'sebze-bakliyat': 'Sebze, bakliyat ve tahıl',
+    kiler: 'Kiler',
+    bal: 'Bal',
+    kuruyemis: 'Kuruyemiş ve çerez',
+    'et-balik': 'Et ve balık ürünleri',
   } satisfies Record<FoodCategory, string>,
+  // Ne alınır kayıtlarının türleri; aynı biçimde eksiksiz olmalı.
+  buyKinds: {
+    'el-sanati': 'El sanatı',
+    hediyelik: 'Hediyelik',
+  } satisfies Record<BuyKind, string>,
   // Coğrafi işaret tescil türlerinin okunuşu.
   registrationTypes: {
     menşe: 'menşe adı',
     mahreç: 'mahreç işareti',
+    geleneksel: 'geleneksel ürün adı',
   } satisfies Record<RegistrationType, string>,
   app: {
     // Sürüm bilgisi verilmeden yapılan yerel derlemelerde görünen sürüm adı.
