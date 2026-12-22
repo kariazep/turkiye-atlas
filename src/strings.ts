@@ -11,6 +11,7 @@ import type {
   Priority,
   RegistrationType,
   Status,
+  VenueRole,
 } from './data/atlas/types';
 import type { NearbyFilters } from './data/atlas/nearby';
 import type { BackupError } from './lib/backup/backup';
@@ -572,6 +573,11 @@ export const strings = {
     'el-sanati': 'El sanatı',
     hediyelik: 'Hediyelik',
   } satisfies Record<BuyKind, string>,
+  // Mekân rollerinin adı; yalnızca simgenin ekran okuyucu adı olarak kullanılır.
+  venueRoles: {
+    'yeme-icme': 'Yeme içme',
+    satis: 'Satış',
+  } satisfies Record<VenueRole, string>,
   // Coğrafi işaret tescil türlerinin okunuşu.
   registrationTypes: {
     menşe: 'menşe adı',
