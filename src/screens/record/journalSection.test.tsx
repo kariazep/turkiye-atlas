@@ -284,7 +284,9 @@ describe('ziyaretler', () => {
         <MarkSheetContent
           target={{ type: 'yer', id: PLACE, form: { index: 0, isNew: false } }}
           titleId="b"
+          titleRef={{ current: null }}
           isArmed={() => true}
+          now={Date.now}
           onMarkVenue={() => {}}
           onDone={() => {}}
         />

@@ -34,6 +34,14 @@ export function openDialog(dialog: HTMLDialogElement): void {
   }
 }
 
+// Sayfa kapanınca: açan öğe artık belgede değilse (satırı listeden kalktı, düğmesi söküldü) tarayıcının odağı boşa
+// düşer; ekranın ana bölgesine verilir.
+export function rescueFocus(opener: Element | null): void {
+  if (opener && !opener.isConnected) {
+    document.querySelector('main')?.focus({ preventScroll: true });
+  }
+}
+
 // Sayfayı kapatır. Odağı açan öğeye tarayıcı döndürür ve "close" olayını gönderir; olayı göndermeyen çok eski
 // WebView'de onClosed doğrudan çağrılır.
 export function closeDialog(dialog: HTMLDialogElement, onClosed: () => void): void {

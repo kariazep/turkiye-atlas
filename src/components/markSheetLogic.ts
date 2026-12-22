@@ -56,9 +56,11 @@ export function toggledRating(current: Rating | undefined, tapped: Rating): Rati
   return current === tapped ? null : tapped;
 }
 
-// "Mekânı da Gittim olarak işaretle" kutusu yalnızca mekânın o tarihte ziyareti yoksa görünür.
+// "Mekânı da Gittim olarak işaretle" kutusu yalnızca mekânın o tarihte ziyareti yoksa ve ziyaret sınırı dolmadıysa
+// görünür.
 export function showsVenueBox(journal: Journal, venueId: string, date: string): boolean {
-  return !getEntry(journal, 'mekan', venueId)?.visits?.some((visit) => visit.date === date);
+  const visits = getEntry(journal, 'mekan', venueId)?.visits ?? [];
+  return visits.length < MAX_VISITS && !visits.some((visit) => visit.date === date);
 }
 
 export function withVenueMark(target: SheetTarget, on: boolean): SheetTarget {
@@ -88,8 +90,8 @@ export function markVenueOnClose(
   }
 }
 
-// Daireye çift dokunuşun ikincisi yeni açılan sayfaya düşebilir: işlem düğmeleri ve dış dokunuş bu süre boyunca
-// yok sayılır.
+// Çift dokunuşun ikincisi yeni açılan sayfaya, forma ya da yer değiştiren düğmeye düşebilir: düğmeler ve dış
+// dokunuş bu süre boyunca yok sayılır (useTapGuard).
 export const SHEET_ARM_DELAY_MS = 350;
 
 // Anlar ms'dir. Saat geri alınmışsa sayfa kilitli kalmasın diye dokunuş geçerli sayılır.

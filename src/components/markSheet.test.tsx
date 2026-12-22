@@ -96,7 +96,9 @@ function sheet(controller: JournalController, target: SheetTarget) {
       <MarkSheetContent
         target={target}
         titleId="baslik"
+        titleRef={{ current: null }}
         isArmed={() => true}
+        now={Date.now}
         onMarkVenue={onMarkVenue}
         onDone={onDone}
       />
@@ -385,11 +387,16 @@ describe('ziyaret formu', () => {
     expect(onDone).not.toHaveBeenCalled();
 
     const onDelete = vi.fn();
-    const confirm = render(controller, <DeleteVisit onDelete={onDelete} initialConfirming />);
+    const confirm = render(controller, <DeleteVisit isArmed={() => true} now={Date.now} onDelete={onDelete} initialConfirming />);
     expect(confirm).toContain('>Puan ve not silinir.</p>');
     expect(buttonTexts(confirm)).toEqual(['Sil', 'Vazgeç']);
     click('Vazgeç');
     expect(onDelete).not.toHaveBeenCalled();
+    // "Sil" onay açıldıktan 350 ms sonra çalışır.
+    vi.advanceTimersByTime(349);
+    click('Sil');
+    expect(onDelete).not.toHaveBeenCalled();
+    vi.advanceTimersByTime(1);
     click('Sil');
     expect(onDelete).toHaveBeenCalledTimes(1);
   });
@@ -499,6 +506,13 @@ describe('“Mekânı da Gittim olarak işaretle”', () => {
     expect(sheet(open(marked).controller, formOf('lezzet', FOOD)).markup).not.toContain('type="checkbox"');
     const otherDay = { ...chosen(VENUE.id), [venueKey]: visitsOf('2026-08-13') };
     expect(sheet(open(otherDay).controller, formOf('lezzet', FOOD)).markup).toContain('type="checkbox"');
+    // Mekânın ziyaret sınırı doluysa işaretlenemez; kutu da görünmez.
+    const full = (count: number) => ({
+      ...chosen(VENUE.id),
+      [venueKey]: visitsOf(...Array.from({ length: count }, () => '2026-01-01')),
+    });
+    expect(sheet(open(full(MAX_VISITS)).controller, formOf('lezzet', FOOD)).markup).not.toContain('type="checkbox"');
+    expect(sheet(open(full(MAX_VISITS - 1)).controller, formOf('lezzet', FOOD)).markup).toContain('type="checkbox"');
     expect(sheet(open(chosen('99-yok')).controller, formOf('lezzet', FOOD)).markup).not.toContain('type="checkbox"');
   });
 
@@ -576,11 +590,13 @@ describe('“Mekânı da Gittim olarak işaretle”', () => {
     const { controller, entries } = open(chosen(VENUE.id));
     const target = formOf('lezzet', FOOD);
     render(controller, <MarkSheetProvider initialTarget={withVenueMark(target, true)}>içerik</MarkSheetProvider>);
+    vi.advanceTimersByTime(SHEET_ARM_DELAY_MS);
     change('input', isBox, { checked: false });
     closed();
     expect(entries()).toEqual(chosen(VENUE.id));
 
     render(controller, <MarkSheetProvider initialTarget={target}>içerik</MarkSheetProvider>);
+    vi.advanceTimersByTime(SHEET_ARM_DELAY_MS);
     change('input', isBox, { checked: true });
     closed();
     expect(entries()).toEqual({ ...chosen(VENUE.id), [venueKey]: visitsOf('2026-08-14') });
@@ -692,12 +708,36 @@ describe('çift dokunuş koruması', () => {
     expect(close).toHaveBeenCalledTimes(1);
   });
 
-  it('form alanları ve “Bitti” beklemez', () => {
-    const key = `yer:${PLACE}`;
-    const { entries, close } = openAt({ [key]: visitsOf(TODAY) }, formOf('yer', PLACE));
-    click('4 puan');
-    expect(entries()[key].visits).toEqual([{ date: TODAY, rating: 4 }]);
-    click('Bitti');
+  it('yeni açılan formda puan, çipler, kutu ve “Bitti” süre geçmeden bir şey yapmaz; metin ve tarih beklemez', () => {
+    const key = `lezzet:${FOOD}`;
+    const start = {
+      [key]: { visits: [{ date: TODAY, where: { venue: VENUE.id } }, { date: '2026-01-01', with: 'Ailemle' }] },
+    };
+    const { controller, entries, clock, close } = openAt(start, formOf('lezzet', FOOD));
+    const tapAll = () => {
+      click('4 puan');
+      click('Ailemle');
+      click(OTHER_VENUE.name);
+      click('Bitti');
+    };
+    clock.ms += 349;
+    const before = controller.getState();
+    tapAll();
+    change('input', isBox, { checked: true });
+    expect(controller.getState()).toBe(before);
+    expect(close).not.toHaveBeenCalled();
+    change('input', isDate, { value: '2026-12-01' });
+    change('textarea', () => true, { value: 'not' });
+    expect(entries()[key].visits?.[0]).toEqual({ date: '2026-12-01', where: { venue: VENUE.id }, note: 'not' });
+    clock.ms += 1;
+    tapAll();
+    expect(entries()[key].visits?.[0]).toEqual({
+      date: '2026-12-01',
+      rating: 4,
+      with: 'Ailemle',
+      where: { venue: OTHER_VENUE.id },
+      note: 'not',
+    });
     expect(close).toHaveBeenCalledTimes(1);
   });
 });

@@ -3,6 +3,7 @@ import { Chip } from '../../components/Chip';
 import { VisitedCircle } from '../../components/Mark';
 import { useMarkSheet } from '../../components/markSheetContext';
 import { RatingDots } from '../../components/Rating';
+import { useTapGuard } from '../../components/useTapGuard';
 import { locateRecord } from '../../data/atlas/lookup';
 import { venueTastings } from '../../lib/journal/derived';
 import { MAX_VISITS, getEntry, isVisited, sortedVisits, type Visit } from '../../lib/journal/model';
@@ -18,27 +19,45 @@ const BUTTON_BASE =
 const PRIMARY_BUTTON = `${BUTTON_BASE} bg-accent text-on-accent`;
 const OUTLINE_BUTTON = `${BUTTON_BASE} border border-accent bg-transparent text-accent active:bg-paper-alt`;
 
-interface JournalSectionProps {
+interface RecordProps {
   type: RecordType;
   id: string;
 }
 
+interface JournalSectionProps extends RecordProps {
+  // Testler için saat (ms).
+  now?: () => number;
+}
+
+interface GuardedProps extends RecordProps {
+  // Düğmeye dokunuş geçerli mi (çift dokunuş koruması).
+  isArmed: () => boolean;
+}
+
 // Kaydın Defter bölümü: işaretsizken ve istekliyken iki düğme, gidilmişse ziyaretler ve "tekrar" sorusu; mekânda
 // ayrıca orada yenen lezzetler. Tarih, puan ve metinler işaret sayfasında girilir; burada yalnızca gösterilir.
-export function JournalSection({ type, id }: JournalSectionProps) {
+export function JournalSection({ type, id, now = Date.now }: JournalSectionProps) {
   const { journal } = useJournal();
   const visited = isVisited(journal, type, id);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  // Durum değişince düğmeler yer değiştirir ("Gittim", az önce dokunulan istek düğmesinin yerine kayar).
+  const entry = getEntry(journal, type, id);
+  const isArmed = useTapGuard(`${entry?.wish ?? ''}:${entry?.visits?.length ?? 0}`, now, false);
   return (
     <section className="flex flex-col gap-4 border-t border-divider pt-5">
       <h2 ref={headingRef} tabIndex={-1} className={`${LABEL} outline-none`}>
         {strings.mark.sectionLabel}
       </h2>
       {visited ? (
-        <Visits type={type} id={id} />
+        <Visits type={type} id={id} isArmed={isArmed} />
       ) : (
         // İlk ziyaretle "Gittim" düğmesi kaybolur: odak önce başlığa alınır, işaret sayfası kapanınca oraya döner.
-        <MarkActions type={type} id={id} onBeforeVisit={() => headingRef.current?.focus({ preventScroll: true })} />
+        <MarkActions
+          type={type}
+          id={id}
+          isArmed={isArmed}
+          onBeforeVisit={() => headingRef.current?.focus({ preventScroll: true })}
+        />
       )}
       {type === 'mekan' ? <Tastings venueId={id} /> : null}
     </section>
@@ -46,7 +65,7 @@ export function JournalSection({ type, id }: JournalSectionProps) {
 }
 
 // Ziyareti olmayan kayıt: "Gittim" ve istek düğmesi. "Gittim" ziyareti işaret sayfası üzerinden ekler (openNewVisit).
-function MarkActions({ type, id, onBeforeVisit }: JournalSectionProps & { onBeforeVisit: () => void }) {
+function MarkActions({ type, id, isArmed, onBeforeVisit }: GuardedProps & { onBeforeVisit: () => void }) {
   const { status, journal, setWish } = useJournal();
   const { openNewVisit } = useMarkSheet();
   const wish = getEntry(journal, type, id)?.wish;
@@ -63,14 +82,25 @@ function MarkActions({ type, id, onBeforeVisit }: JournalSectionProps & { onBefo
           aria-haspopup="dialog"
           disabled={disabled}
           onClick={() => {
-            onBeforeVisit();
-            openNewVisit(type, id);
+            if (isArmed()) {
+              onBeforeVisit();
+              openNewVisit(type, id);
+            }
           }}
           className={PRIMARY_BUTTON}
         >
           {strings.mark.word[type]}
         </button>
-        <button type="button" disabled={disabled} onClick={() => setWish(type, id, !wished)} className={OUTLINE_BUTTON}>
+        <button
+          type="button"
+          disabled={disabled}
+          onClick={() => {
+            if (isArmed()) {
+              setWish(type, id, !wished);
+            }
+          }}
+          className={OUTLINE_BUTTON}
+        >
           {wished ? strings.mark.unwish : strings.mark.wish[type]}
         </button>
       </div>
@@ -78,7 +108,7 @@ function MarkActions({ type, id, onBeforeVisit }: JournalSectionProps & { onBefo
   );
 }
 
-function Visits({ type, id }: JournalSectionProps) {
+function Visits({ type, id, isArmed }: GuardedProps) {
   const { journal } = useJournal();
   const { openNewVisit, openVisit } = useMarkSheet();
   const visits = sortedVisits(journal, type, id);
@@ -97,7 +127,11 @@ function Visits({ type, id }: JournalSectionProps) {
         type="button"
         aria-haspopup="dialog"
         disabled={visits.length >= MAX_VISITS}
-        onClick={() => openNewVisit(type, id)}
+        onClick={() => {
+          if (isArmed()) {
+            openNewVisit(type, id);
+          }
+        }}
         className={OUTLINE_BUTTON}
       >
         {strings.mark.addVisit}
@@ -143,7 +177,7 @@ function VisitRow({ visit, onOpen }: { visit: Visit; onOpen: () => void }) {
 }
 
 // "Tekrar gider miyim?": seçili yanıta yeniden dokunmak yanıtı siler.
-function AgainQuestion({ type, id }: JournalSectionProps) {
+function AgainQuestion({ type, id }: RecordProps) {
   const { journal, setAgain } = useJournal();
   const labelId = useId();
   const again = getEntry(journal, type, id)?.again;

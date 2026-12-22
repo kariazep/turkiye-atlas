@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { Chip, ChipGroup } from '../components/Chip';
 import { RecordRow } from '../components/RecordRow';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
@@ -22,7 +22,14 @@ export function JournalScreen() {
   const visited = ready ? journalEntries(journal) : [];
   const wished = ready ? wishEntries(journal) : [];
   const counters = journalCounters(journal);
-  const list = openList(view.section, visited.length, wished.length);
+  const { section, setSection } = view;
+  const list = openList(section, visited.length, wished.length);
+  // Kendiliğinden seçilen bölüm ilk gösterimde sabitlenir: istek listesinde "Gittim" denince bölüm değişmesin.
+  useEffect(() => {
+    if (ready && section === null) {
+      setSection(list);
+    }
+  }, [ready, section, list, setSection]);
   return (
     <Screen nav="journal">
       <ScreenHeader back={false}>
@@ -47,7 +54,7 @@ export function JournalScreen() {
           <div className="flex flex-col gap-3 px-margin pb-5">
             <ChipGroup label={strings.journal.listPickerLabel}>
               {JOURNAL_LISTS.map((item) => (
-                <Chip key={item} selected={item === list} onClick={() => view.setSection(item)}>
+                <Chip key={item} selected={item === list} onClick={() => setSection(item)}>
                   {strings.journal.lists[item]}
                 </Chip>
               ))}

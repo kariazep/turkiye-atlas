@@ -11,11 +11,15 @@ import { UndoBar } from './UndoBar';
 // Ekran gövdesi: kâğıt zemin, güvenli alan boşlukları (uygulama kenardan kenara çalışır), alt gezinme,
 // geri al ve kaydetme hatası çubukları. Alttaki boşluk, içeriğin alt gezinmenin arkasında kalmamasını sağlar.
 // nav null ise alt gezinmede hiçbir sekme etkin görünmez (ör. arama ekranı; arama bir sekme değildir).
+// tabIndex: işaret sayfası kapanınca açan öğe artık yoksa odak buraya verilir (overlay.ts, rescueFocus).
 // wrap-break-word: satıra sığmayan tek bir uzun kelime (ad, adres, not) ekranı yana taşırmaz, bölünür (F1-09).
 export function Screen({ children, nav = 'provinces' }: { children: ReactNode; nav?: NavItem | null }) {
   return (
     <>
-      <main className="min-h-dvh bg-paper text-ink wrap-break-word pt-[env(safe-area-inset-top)] pb-[calc(var(--spacing-bottom-nav)+env(safe-area-inset-bottom))] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">
+      <main
+        tabIndex={-1}
+        className="min-h-dvh bg-paper text-ink outline-none wrap-break-word pt-[env(safe-area-inset-top)] pb-[calc(var(--spacing-bottom-nav)+env(safe-area-inset-bottom))] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]"
+      >
         {children}
       </main>
       <div data-bottom-bars="" className="fixed inset-x-0 z-30 flex flex-col">

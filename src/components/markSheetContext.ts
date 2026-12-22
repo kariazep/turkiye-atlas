@@ -15,6 +15,8 @@ export interface MarkSheetActions {
 
 export interface MarkSheetStatus {
   open: boolean;
+  // Sayfanın son açıldığı an (ms); işlemin o sayfa açıkken yapılıp yapılmadığını ayırır.
+  openedAt: number | null;
   // Sayfanın son kapandığı an (ms); geri al çubuğunun süresi o an başlar.
   closedAt: number | null;
 }
@@ -28,7 +30,7 @@ export const MarkSheetActionsContext = createContext<MarkSheetActions>({
   openVisit: noop,
 });
 
-export const MarkSheetStatusContext = createContext<MarkSheetStatus>({ open: false, closedAt: null });
+export const MarkSheetStatusContext = createContext<MarkSheetStatus>({ open: false, openedAt: null, closedAt: null });
 
 export function useMarkSheet(): MarkSheetActions {
   return useContext(MarkSheetActionsContext);

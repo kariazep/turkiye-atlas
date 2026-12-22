@@ -75,6 +75,17 @@
     background-color: var(--color-paper);
   }
 
+  /* İşaret sayfasının karartısı: mürekkep (--color-ink, #22302a), yüzde 35. Değişken kullanılmaz: eski WebView'lerde
+     ::backdrop özel değişkenleri devralmaz, karartı görünmezdi. */
+  dialog::backdrop {
+    background-color: rgb(34 48 42 / 35%);
+  }
+
+  /* İşaret sayfası açıkken arkadaki ekran kaymaz. */
+  :root:has(dialog[open]) {
+    overflow: hidden;
+  }
+
   /* Metin alanı düzenlenirken alt gezinme gizlenir; ekran klavyesi onu içeriğin üstüne itmesin. */
   :root:has(textarea:focus, input[type='date']:focus, input[type='search']:focus) [data-bottom-nav] {
     display: none;

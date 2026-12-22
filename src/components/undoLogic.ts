@@ -6,13 +6,18 @@ import type { MarkSheetStatus } from './markSheetContext';
 
 export const UNDO_VISIBLE_MS = 6000;
 
-// Çubuğun kalan süresi (ms); null: çubuk görünmez. Süre işlem anında, işaret sayfası sonradan kapandıysa kapandığı
-// anda başlar. Telefon saati geri alınırsa bile süre 6 saniyeyi geçmez.
+// Çubuğun kalan süresi (ms); null: süre işlemiyor. Süre işlem anında başlar; işlem işaret sayfası açıkken yapıldıysa
+// sayfa kapanınca. Sayfa açılmadan önceki işlemin süresi sayfa açıkken de geçer: kapanınca çubuk yeniden belirmez.
+// Telefon saati geri alınırsa bile süre 6 saniyeyi geçmez.
 export function undoRemainingMs(undoable: Undoable | null, sheet: MarkSheetStatus, now: number): number | null {
-  if (undoable === null || sheet.open) {
+  if (undoable === null) {
     return null;
   }
-  const start = Math.max(undoable.at, sheet.closedAt ?? undoable.at);
+  const duringSheet = sheet.openedAt !== null && undoable.at >= sheet.openedAt;
+  if (duringSheet && sheet.open) {
+    return null;
+  }
+  const start = duringSheet ? Math.max(undoable.at, sheet.closedAt ?? undoable.at) : undoable.at;
   return Math.min(UNDO_VISIBLE_MS, Math.max(0, start + UNDO_VISIBLE_MS - now));
 }
 

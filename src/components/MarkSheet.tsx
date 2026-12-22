@@ -2,7 +2,17 @@
 // useMarkSheet() (markSheetContext.ts) ile açar. "Gittim" ve "Gitmek istiyorum" dokunulduğu an kaydedilir; form
 // alanları isteğe bağlıdır ve yazıldıkça kaydedilir. "Bitti" yalnızca sayfayı kapatır. Tek istisna mekânın
 // işaretlenmesidir: kutu açıksa sayfa kapanırken yapılır (markVenueOnClose).
-import { useCallback, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+  type RefObject,
+} from 'react';
 import { locateRecord, venuesForFood } from '../data/atlas/lookup';
 import type { AtlasVenue } from '../data/atlas/types';
 import { withSuggestions } from '../lib/journal/derived';
@@ -16,8 +26,8 @@ import {
 } from '../lib/journal/model';
 import { useJournal } from '../lib/journal/react';
 import { useNavigation } from '../lib/navigation';
-import { closeDialog, openDialog, registerOverlay } from '../lib/overlay';
-import type { RecordType } from '../lib/route';
+import { closeDialog, openDialog, registerOverlay, rescueFocus } from '../lib/overlay';
+import { sameRoute, type RecordType } from '../lib/route';
 import { formatDateTr } from '../lib/turkish';
 import { strings } from '../strings';
 import { Chip } from './Chip';
@@ -29,7 +39,6 @@ import {
   type MarkSheetStatus,
 } from './markSheetContext';
 import {
-  isSheetArmed,
   markVenueOnClose,
   sheetView,
   showsVenueBox,
@@ -39,6 +48,7 @@ import {
   type SheetView,
 } from './markSheetLogic';
 import { RatingInput } from './Rating';
+import { useTapGuard } from './useTapGuard';
 
 const BUTTON_BASE =
   'flex min-h-touch w-full items-center justify-center rounded-full px-margin py-2 font-sans text-body font-semibold';
@@ -67,20 +77,25 @@ export function MarkSheetProvider({ children, initialTarget, now = Date.now }: M
     latestTarget.current = next;
     setTarget(next);
   }, []);
+  const [openedAt, setOpenedAt] = useState<number | null>(null);
   const [closedAt, setClosedAt] = useState<number | null>(null);
 
   const actions = useMemo<MarkSheetActions>(() => {
-    const open = (next: SheetTarget | undefined) => {
+    // Açılış anı hedef hesaplanmadan alınır: sayfayı ya da formu açan "Gittim" de sayfa açıkken yapılmış sayılır.
+    const open = (makeTarget: () => SheetTarget | undefined) => {
+      const at = Date.now();
+      const next = makeTarget();
       if (next) {
         show(next);
+        setOpenedAt(at);
       }
     };
     const inAtlas = (type: RecordType, id: string) => locateRecord(type, id) !== undefined;
     return {
-      openRecord: (type, id) => open(inAtlas(type, id) ? { type, id } : undefined),
-      openNewVisit: (type, id) => open(inAtlas(type, id) ? startVisit({ addVisit }, type, id) : undefined),
+      openRecord: (type, id) => open(() => (inAtlas(type, id) ? { type, id } : undefined)),
+      openNewVisit: (type, id) => open(() => (inAtlas(type, id) ? startVisit({ addVisit }, type, id) : undefined)),
       openVisit: (type, id, index) =>
-        open(inAtlas(type, id) ? { type, id, form: { index, isNew: false } } : undefined),
+        open(() => (inAtlas(type, id) ? { type, id, form: { index, isNew: false } } : undefined)),
     };
   }, [addVisit, show]);
 
@@ -105,7 +120,7 @@ export function MarkSheetProvider({ children, initialTarget, now = Date.now }: M
   }, [journal, setVisitVenue, show, flush]);
 
   const open = target !== null;
-  const status = useMemo<MarkSheetStatus>(() => ({ open, closedAt }), [open, closedAt]);
+  const status = useMemo<MarkSheetStatus>(() => ({ open, openedAt, closedAt }), [open, openedAt, closedAt]);
 
   return (
     <MarkSheetActionsContext.Provider value={actions}>
@@ -126,42 +141,68 @@ interface MarkSheetProps {
 
 function MarkSheet({ target, now, onMarkVenue, onClosed }: MarkSheetProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const [openedAt] = useState(now);
-  const isArmed = () => isSheetArmed(openedAt, now());
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  // Sayfa açılmadan önce odakta olan, yani sayfayı açan öğe.
+  const openerRef = useRef<Element | null>(null);
+  // Süre sayfa açılınca ve açık sayfada forma geçilince başlar.
+  const isArmed = useTapGuard(`${target.type}:${target.id}:${target.form?.index ?? ''}`, now, true);
   const titleId = useId();
+  const { route } = useNavigation();
+  const [openedRoute] = useState(route);
+
+  const finish = useCallback(() => {
+    rescueFocus(openerRef.current);
+    onClosed();
+  }, [onClosed]);
 
   const close = useCallback(() => {
     if (dialogRef.current) {
-      closeDialog(dialogRef.current, onClosed);
+      closeDialog(dialogRef.current, finish);
     }
-  }, [onClosed]);
+  }, [finish]);
 
   // Yalnızca bir kez açılır: close defterle birlikte değişir, kapanmakta olan sayfa yeniden açılmasın.
+  // Odak açıldıktan sonra başlığa verilir: kapalı <dialog>'un içi odaklanamaz, showModal() da ilk düğmeyi ya da alanı
+  // seçer (tarih alanı, ekran klavyesi).
   useLayoutEffect(() => {
-    if (dialogRef.current) {
-      openDialog(dialogRef.current);
+    const dialog = dialogRef.current;
+    if (dialog) {
+      if (!dialog.open) {
+        openerRef.current = document.activeElement;
+      }
+      openDialog(dialog);
+      titleRef.current?.focus();
     }
   }, []);
 
   useLayoutEffect(() => registerOverlay(close), [close]);
+
+  // Arkadaki ekran değişirse (tarayıcının geri düğmesi) sayfa eski kayıtla açık kalmaz.
+  useEffect(() => {
+    if (!sameRoute(route, openedRoute)) {
+      close();
+    }
+  }, [route, openedRoute, close]);
 
   return (
     // Dolgu içteki kaptadır: dialog öğesinin kendisine düşen tıklama yalnızca sayfanın dışından (arka plandan) gelir.
     <dialog
       ref={dialogRef}
       aria-labelledby={titleId}
-      onClose={onClosed}
+      onClose={finish}
       onClick={(event) => {
         if (event.target === event.currentTarget && isArmed()) {
           close();
         }
       }}
-      className="mt-auto max-h-[85vh] w-full max-w-full flex-col overflow-hidden border-t border-divider bg-paper-alt text-ink wrap-break-word backdrop:bg-ink/35 open:flex supports-[height:1dvh]:max-h-[85dvh]"
+      className="mt-auto max-h-[85vh] w-full max-w-full flex-col overflow-hidden border-t border-divider bg-paper-alt text-ink wrap-break-word open:flex supports-[height:1dvh]:max-h-[85dvh]"
     >
       <MarkSheetContent
         target={target}
         titleId={titleId}
+        titleRef={titleRef}
         isArmed={isArmed}
+        now={now}
         onMarkVenue={onMarkVenue}
         onDone={close}
       />
@@ -172,28 +213,37 @@ function MarkSheet({ target, now, onMarkVenue, onClosed }: MarkSheetProps) {
 interface MarkSheetContentProps {
   target: SheetTarget;
   titleId: string;
-  // İşlem düğmesine dokunuş geçerli mi (çift dokunuş koruması).
+  titleRef: RefObject<HTMLHeadingElement | null>;
+  // Düğmeye dokunuş geçerli mi (çift dokunuş koruması).
   isArmed: () => boolean;
+  now: () => number;
   onMarkVenue: (on: boolean) => void;
   onDone: () => void;
 }
 
 // Sayfanın içi; <dialog> olmadan da çizilir (testler).
-export function MarkSheetContent({ target, titleId, isArmed, onMarkVenue, onDone }: MarkSheetContentProps) {
+export function MarkSheetContent({
+  target,
+  titleId,
+  titleRef,
+  isArmed,
+  now,
+  onMarkVenue,
+  onDone,
+}: MarkSheetContentProps) {
   const { journal, setWish } = useJournal();
   const { openNewVisit } = useMarkSheet();
   const { navigate } = useNavigation();
-  const titleRef = useRef<HTMLHeadingElement>(null);
   const { type, id } = target;
   const located = locateRecord(type, id);
   const view = sheetView(journal, target);
   const formIndex = view.kind === 'form' ? view.index : null;
 
-  // Açılışta ve düğmelerden forma geçince odak başlıktadır: dokunulan düğme kaybolunca odak boşa düşmez, ekran
-  // klavyesi de kendiliğinden açılmaz.
+  // Düğmelerden forma geçince odak başlıktadır: dokunulan düğme kaybolunca odak boşa düşmez, ekran klavyesi de
+  // kendiliğinden açılmaz. Açılıştaki odağı MarkSheet verir (sayfa bu etkiden sonra açılır).
   useLayoutEffect(() => {
     titleRef.current?.focus();
-  }, [formIndex]);
+  }, [formIndex, titleRef]);
 
   if (!located) {
     return null;
@@ -219,6 +269,8 @@ export function MarkSheetContent({ target, titleId, isArmed, onMarkVenue, onDone
           isNew={view.isNew}
           venues={type === 'lezzet' ? venuesForFood(atlas, id) : []}
           markVenue={view.markVenue ?? false}
+          isArmed={isArmed}
+          now={now}
           onMarkVenue={onMarkVenue}
           onDone={onDone}
         />
@@ -304,11 +356,13 @@ interface VisitFormProps {
   venues: AtlasVenue[];
   // "Mekânı da Gittim olarak işaretle" kutusunun değeri; deftere kapanışta işlenir.
   markVenue: boolean;
+  isArmed: () => boolean;
+  now: () => number;
   onMarkVenue: (on: boolean) => void;
   onDone: () => void;
 }
 
-// Ziyaret formu. Tarih ve puan defterdeki değeri gösterir; metin alanları kendi taslağını tutar (kaydedilen metin
+// Ziyaret formu. Yeni açılan formda düğmeler çift dokunuşun ikincisini yok sayar; metin ve tarih alanları beklemez. Tarih ve puan defterdeki değeri gösterir; metin alanları kendi taslağını tutar (kaydedilen metin
 // sondaki boşluktan arınır, yazarken boşluk kaybolmasın) ama her tuşta deftere de gider.
 function VisitForm({
   type,
@@ -318,6 +372,8 @@ function VisitForm({
   isNew,
   venues,
   markVenue,
+  isArmed,
+  now,
   onMarkVenue,
   onDone,
 }: VisitFormProps) {
@@ -356,7 +412,15 @@ function VisitForm({
         <p id={`${baseId}-rating`} className={LABEL}>
           {strings.mark.ratingLabel}
         </p>
-        <RatingInput rating={visit.rating} labelId={`${baseId}-rating`} onRate={(rating) => update({ rating })} />
+        <RatingInput
+          rating={visit.rating}
+          labelId={`${baseId}-rating`}
+          onRate={(rating) => {
+            if (isArmed()) {
+              update({ rating });
+            }
+          }}
+        />
       </div>
       <div className="flex flex-col gap-1">
         <label id={`${baseId}-with-label`} htmlFor={`${baseId}-with`} className={LABEL}>
@@ -365,7 +429,16 @@ function VisitForm({
         {suggestions.length > 0 ? (
           <div role="group" aria-labelledby={`${baseId}-with-label`} className="mt-1 flex flex-wrap gap-2">
             {suggestions.map((value) => (
-              <Chip key={value} surface="paper-alt" onClick={() => changeWith(value)} className={CHIP_LAYOUT}>
+              <Chip
+                key={value}
+                surface="paper-alt"
+                onClick={() => {
+                  if (isArmed()) {
+                    changeWith(value);
+                  }
+                }}
+                className={CHIP_LAYOUT}
+              >
                 {value}
               </Chip>
             ))}
@@ -388,6 +461,7 @@ function VisitForm({
           visit={visit}
           venues={venues}
           markVenue={markVenue}
+          isArmed={isArmed}
           onMarkVenue={onMarkVenue}
         />
       ) : null}
@@ -408,11 +482,21 @@ function VisitForm({
           className="w-full border border-divider bg-transparent p-3 font-sans text-body text-ink placeholder:text-ink-muted"
         />
       </div>
-      <button type="button" onClick={onDone} className={PRIMARY_BUTTON}>
+      <button
+        type="button"
+        onClick={() => {
+          if (isArmed()) {
+            onDone();
+          }
+        }}
+        className={PRIMARY_BUTTON}
+      >
         {strings.mark.done}
       </button>
       {isNew ? null : (
         <DeleteVisit
+          isArmed={isArmed}
+          now={now}
           onDelete={() => {
             // Silinen ziyaretin mekânı kapanışta işaretlenmesin.
             onMarkVenue(false);
@@ -432,8 +516,9 @@ function WhereField({
   visit,
   venues,
   markVenue,
+  isArmed,
   onMarkVenue,
-}: Pick<VisitFormProps, 'id' | 'index' | 'visit' | 'venues' | 'markVenue' | 'onMarkVenue'>) {
+}: Pick<VisitFormProps, 'id' | 'index' | 'visit' | 'venues' | 'markVenue' | 'isArmed' | 'onMarkVenue'>) {
   const api = useJournal();
   const baseId = useId();
   const { where } = visit;
@@ -453,6 +538,9 @@ function WhereField({
               surface="paper-alt"
               selected={venue === selected}
               onClick={() => {
+                if (!isArmed()) {
+                  return;
+                }
                 if (venue === selected) {
                   api.updateVisit('lezzet', id, index, { where: null });
                 } else {
@@ -485,7 +573,11 @@ function WhereField({
           <input
             type="checkbox"
             checked={markVenue}
-            onChange={(event) => onMarkVenue(event.target.checked)}
+            onChange={(event) => {
+              if (isArmed()) {
+                onMarkVenue(event.target.checked);
+              }
+            }}
             className="size-5 shrink-0 accent-accent"
           />
           {strings.mark.markVenueToo}
@@ -495,14 +587,27 @@ function WhereField({
   );
 }
 
-// "Ziyareti sil": iki adımlı. confirming yalnızca testlerde dışarıdan verilir.
-export function DeleteVisit({ onDelete, initialConfirming = false }: { onDelete: () => void; initialConfirming?: boolean }) {
+interface DeleteVisitProps {
+  isArmed: () => boolean;
+  now: () => number;
+  onDelete: () => void;
+  // Yalnızca testlerde: onay açık başlar.
+  initialConfirming?: boolean;
+}
+
+// "Ziyareti sil": iki adımlı. "Sil", "Ziyareti sil"in yerine gelir; çift dokunuş onayı atlamasın diye kısa süre bekler.
+export function DeleteVisit({ isArmed, now, onDelete, initialConfirming = false }: DeleteVisitProps) {
   const [confirming, setConfirming] = useState(initialConfirming);
+  const isConfirmArmed = useTapGuard(confirming, now, true);
   if (!confirming) {
     return (
       <button
         type="button"
-        onClick={() => setConfirming(true)}
+        onClick={() => {
+          if (isArmed()) {
+            setConfirming(true);
+          }
+        }}
         className={`${TEXT_BUTTON} self-start font-semibold text-ink-muted`}
       >
         {strings.mark.deleteVisit}
@@ -513,11 +618,21 @@ export function DeleteVisit({ onDelete, initialConfirming = false }: { onDelete:
     <div className="flex flex-col gap-1">
       <p className="font-sans text-body text-ink">{strings.mark.deleteWarning}</p>
       <div className="flex flex-wrap gap-6">
-        <button type="button" onClick={onDelete} className={`${TEXT_BUTTON} font-semibold text-accent`}>
-          {strings.mark.deleteConfirm}
-        </button>
         <button
           type="button"
+          onClick={() => {
+            if (isConfirmArmed()) {
+              onDelete();
+            }
+          }}
+          className={`${TEXT_BUTTON} font-semibold text-accent`}
+        >
+          {strings.mark.deleteConfirm}
+        </button>
+        {/* Dokunulan "Ziyareti sil" kaybolunca odak boşa düşmesin. */}
+        <button
+          type="button"
+          autoFocus
           onClick={() => setConfirming(false)}
           className={`${TEXT_BUTTON} font-medium text-ink-muted`}
         >

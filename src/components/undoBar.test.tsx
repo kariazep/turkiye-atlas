@@ -18,11 +18,16 @@ const undoable = (label: Undoable['label'], key?: string): Undoable => ({
 const wish = undoable('wish-added');
 
 describe('süre', () => {
-  const closed = (closedAt: number | null) => ({ open: false, closedAt });
+  // Kapalı sayfa; openedAt verilmezse işlem sayfa açıkken yapılmıştır.
+  const closed = (closedAt: number | null, openedAt = closedAt === null ? null : AT - 1000) => ({
+    open: false,
+    openedAt,
+    closedAt,
+  });
 
   it('geri alınacak işlem yokken ve işaret sayfası açıkken görünmez', () => {
     expect(undoRemainingMs(null, closed(AT), AT)).toBeNull();
-    expect(undoRemainingMs(wish, { open: true, closedAt: null }, AT)).toBeNull();
+    expect(undoRemainingMs(wish, { open: true, openedAt: AT - 1000, closedAt: null }, AT)).toBeNull();
   });
 
   it('sayfa kapandığı an 6 saniye başlar', () => {
@@ -35,7 +40,19 @@ describe('süre', () => {
 
   it('sayfa açılmadan ya da kapandıktan sonra yapılan işlemde işlem anından başlar', () => {
     expect(undoRemainingMs(wish, closed(null), AT + 1000)).toBe(5000);
-    expect(undoRemainingMs(wish, closed(AT - 5000), AT + 1000)).toBe(5000);
+    expect(undoRemainingMs(wish, closed(AT - 5000, AT - 9000), AT + 1000)).toBe(5000);
+  });
+
+  it('sayfayı açan işlem de (aynı an) kapanışta başlar', () => {
+    expect(undoRemainingMs(wish, { open: true, openedAt: AT, closedAt: null }, AT)).toBeNull();
+    expect(undoRemainingMs(wish, closed(AT + 60_000, AT), AT + 60_000)).toBe(6000);
+  });
+
+  it('sayfa açılmadan önceki işlemin süresi sayfa açılıp kapanınca yeniden başlamaz, açıkken de geçer', () => {
+    expect(undoRemainingMs(wish, closed(AT + 3000, AT + 1000), AT + 3000)).toBe(3000);
+    expect(undoRemainingMs(wish, closed(AT + 60_000, AT + 1000), AT + 60_000)).toBe(0);
+    // Önceki sayfanın kapanış anı da saklıyken.
+    expect(undoRemainingMs(wish, { open: true, openedAt: AT + 1000, closedAt: AT + 500 }, AT + 2000)).toBe(4000);
   });
 
   it('saat geri alınırsa bile 6 saniyeyi geçmez', () => {
