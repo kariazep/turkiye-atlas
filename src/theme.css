@@ -1,5 +1,7 @@
-/* Tasarım değerlerinin tek kaynağı: Kâğıt atlas.
-   Bileşenler renk, yazı tipi ve ölçüyü yalnızca buradaki adlarla kullanır. */
+/* Tasarım değerlerinin tek kaynağı: Kâğıt atlas (açık) ve Gece atlası (koyu).
+   Bileşenler renk, yazı tipi ve ölçüyü yalnızca buradaki adlarla kullanır; tema, adların değeri değişerek gelir.
+   <html> öznitelikleri (src/lib/appearance.ts yazar): data-theme="dark", data-contrast="high",
+   data-text="large" | "largest". Varsayılanda öznitelik yoktur. */
 @import "tailwindcss";
 
 /* Gömülü yazı tipleri (OFL-1.1); internetten yüklenmez, derlemeye paketlenir. */
@@ -8,7 +10,7 @@
 @import "@fontsource-variable/source-serif-4/wght-italic.css"; /* Kanca */
 
 @theme {
-  /* Renkler */
+  /* Renkler: açık tema. Öteki üç takım aşağıda. */
   --color-paper: #f3eddf; /* Zemin */
   --color-paper-alt: #ebe3d0; /* İkinci zemin (alt gezinme) */
   --color-divider: #d9cdb4; /* Ayırıcı çizgi */
@@ -22,21 +24,24 @@
   --font-serif: "Source Serif 4 Variable", Georgia, serif; /* Başlık */
   --font-sans: "Inter Variable", system-ui, sans-serif; /* Gövde */
 
-  /* Yazı boyları (boyut / satır yüksekliği) */
+  /* Yazı boyları (boyut / satır yüksekliği). --text-scale ile çarpılanlar seçilen yazı boyuyla büyür; il adı ve
+     ayrıntı başlığı zaten büyüktür (uzun adlar taşardı), alt gezinmenin yüksekliği sabittir. */
   --text-title: 44px; /* İl adı */
   --text-title--line-height: 48px;
   --text-heading: 28px; /* Ayrıntı başlığı */
   --text-heading--line-height: 34px;
-  --text-item: 19px; /* Kayıt adı */
-  --text-item--line-height: 24px;
-  --text-hook: 16px; /* Kanca: serif, italik; gövdeden bir basamak büyük */
-  --text-hook--line-height: 24px;
-  --text-body: 14px; /* Gövde */
-  --text-body--line-height: 20px;
-  --text-meta: 13px; /* Ek bilgi */
-  --text-meta--line-height: 18px;
-  --text-label: 12px; /* Üst etiket */
-  --text-label--line-height: 16px;
+  --text-item: calc(19px * var(--text-scale)); /* Kayıt adı */
+  --text-item--line-height: calc(24px * var(--text-scale));
+  --text-hook: calc(16px * var(--text-scale)); /* Kanca: serif, italik; gövdeden bir basamak büyük */
+  --text-hook--line-height: calc(24px * var(--text-scale));
+  --text-body: calc(14px * var(--text-scale)); /* Gövde */
+  --text-body--line-height: calc(20px * var(--text-scale));
+  --text-meta: calc(13px * var(--text-scale)); /* Ek bilgi */
+  --text-meta--line-height: calc(18px * var(--text-scale));
+  --text-label: calc(12px * var(--text-scale)); /* Üst etiket */
+  --text-label--line-height: calc(16px * var(--text-scale));
+  --text-nav: 12px; /* Alt gezinme etiketi */
+  --text-nav--line-height: 16px;
 
   /* Harf aralığı */
   --tracking-label: 0.12em;
@@ -55,6 +60,50 @@
 }
 
 @layer base {
+  :root {
+    color-scheme: light;
+    --text-scale: 1;
+  }
+  :root[data-text='large'] {
+    --text-scale: 1.15;
+  }
+  :root[data-text='largest'] {
+    --text-scale: 1.3;
+  }
+
+  /* Ek renk takımları. Her blok sekiz adın sekizini de yazar (açık temayla aynı kalan dahil): takım tek yerde okunur. */
+  :root[data-contrast='high'] {
+    --color-paper: #f3eddf;
+    --color-paper-alt: #ebe3d0;
+    --color-divider: #8c8068;
+    --color-track: #c9bc9f;
+    --color-ink: #141c18;
+    --color-ink-muted: #3b3a31;
+    --color-accent: #8a2414;
+    --color-on-accent: #ffffff;
+  }
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --color-paper: #18201c;
+    --color-paper-alt: #212a25;
+    --color-divider: #38443d;
+    --color-track: #2e3933;
+    --color-ink: #ece5d5;
+    --color-ink-muted: #aaa695;
+    --color-accent: #e47c64;
+    --color-on-accent: #18201c;
+  }
+  :root[data-theme='dark'][data-contrast='high'] {
+    --color-paper: #0f1512;
+    --color-paper-alt: #18201c;
+    --color-divider: #7d8a81;
+    --color-track: #46544c;
+    --color-ink: #fbf6ea;
+    --color-ink-muted: #d3cebd;
+    --color-accent: #f39a85;
+    --color-on-accent: #0f1512;
+  }
+
   html {
     background-color: var(--color-paper);
     color: var(--color-ink);
@@ -80,6 +129,10 @@
   dialog::backdrop {
     background-color: rgb(34 48 42 / 35%);
   }
+  /* Koyu temada mürekkep krem rengidir; karartı siyahtır. */
+  :root[data-theme='dark'] dialog::backdrop {
+    background-color: rgb(0 0 0 / 55%);
+  }
 
   /* İşaret sayfası açıkken arkadaki ekran kaymaz. */
   :root:has(dialog[open]) {
@@ -97,5 +150,18 @@
   }
   :root:has(textarea:focus, input[type='date']:focus, input[type='search']:focus) [data-bottom-bars] {
     bottom: env(safe-area-inset-bottom);
+  }
+
+  /* Telefonda "animasyonları kaldır" açıksa hiçbir öğe hareket etmez. Bugün canlandırma yok; kural sonradan eklenecekler için. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after,
+    ::backdrop {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }

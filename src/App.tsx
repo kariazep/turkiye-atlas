@@ -6,6 +6,7 @@ import { JournalProvider } from './lib/journal/react';
 import { JournalViewProvider } from './lib/journalViewState';
 import { LocationProvider } from './lib/location/react';
 import { NavigationProvider, useNavigation } from './lib/navigation';
+import type { PrefsController } from './lib/prefs/controller';
 import { PrefsProvider } from './lib/prefs/react';
 import { SearchProvider } from './lib/searchState';
 import { JournalScreen } from './screens/JournalScreen';
@@ -20,12 +21,13 @@ import { SourcesScreen } from './screens/SourcesScreen';
 import { WhatsNewScreen } from './screens/WhatsNewScreen';
 
 // Uygulama kabuğu: defter, cihaz ayarları, konum, arama ve Defterim durumu, gezinme ve işaret sayfası sağlayıcıları, durum çubuğu örtüsü ve geçerli ekran.
-export function App() {
+// prefsController: main.tsx'in açılışta okuduğu ayarlar; verilmezse (testler) sağlayıcı kendisi kurar.
+export function App({ prefsController }: { prefsController?: PrefsController }) {
   // Android geri tuşu; etkiler sunucu tarafı çizimde çalışmaz, StrictMode'un çift çağrısını temizlik karşılar.
   useEffect(() => registerBackButton(), []);
   return (
     <JournalProvider>
-      <PrefsProvider>
+      <PrefsProvider controller={prefsController}>
         <LocationProvider>
           <SearchProvider>
             <JournalViewProvider>

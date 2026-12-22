@@ -9,6 +9,15 @@ describe('işaret sayfası açıkken', () => {
     const ink = /--color-ink: #(\w\w)(\w\w)(\w\w);/.exec(css)?.slice(1).map((part) => parseInt(part, 16));
     const backdrop = /dialog::backdrop \{([^}]*)\}/.exec(css)?.[1].trim();
     expect(backdrop).toBe(`background-color: rgb(${ink?.join(' ')} / 35%);`);
+    expect(backdrop).toBe('background-color: rgb(34 48 42 / 35%);');
+  });
+
+  it('koyu temada karartı siyahın yüzde 55\'idir; başka karartı kuralı yoktur', () => {
+    const rules = [...css.matchAll(/^ *(\S.*)?dialog::backdrop \{([^}]*)\}/gm)].map((match) => [match[1] ?? '', match[2].trim()]);
+    expect(rules).toEqual([
+      ['', 'background-color: rgb(34 48 42 / 35%);'],
+      [":root[data-theme='dark'] ", 'background-color: rgb(0 0 0 / 55%);'],
+    ]);
   });
 
   it('arkadaki ekran kaymaz', () => {

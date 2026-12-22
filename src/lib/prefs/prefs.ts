@@ -1,6 +1,6 @@
-// Cihaz ayarları (ayarlar.json): saf işlevler. Dosya kişisel içerik taşımaz ve yedeğe girmez; bugün yalnızca son
-// yedeğin gününü ve o anki defterin özetini tutar. Okunamayan içerik hata değildir: boş ayar sayılır, sonraki
-// yazmada dosya baştan yazılır.
+// Cihaz ayarları (ayarlar.json): saf işlevler. Dosya kişisel içerik taşımaz ve yedeğe girmez; son yedeğin gününü ve
+// o anki defterin özetini, görünüm seçimlerini ve tanıtımın görüldüğünü tutar. Okunamayan içerik hata değildir:
+// geçersiz alan tek başına atılır, bozuk dosya boş ayar sayılır, sonraki yazmada dosya baştan yazılır.
 import { isCalendarDate, serializeJournal, type Journal } from '../journal/model';
 
 export interface BackupRecord {
@@ -10,9 +10,35 @@ export interface BackupRecord {
   readonly fingerprint: string;
 }
 
+// İzinli değerler; ilki varsayılandır.
+const THEMES = ['light', 'dark', 'system'] as const;
+const TEXT_SIZES = ['normal', 'large', 'largest'] as const;
+const CONTRASTS = ['normal', 'high'] as const;
+
+// "system": telefonun tercihi (lib/appearance.ts çözer).
+export type ThemeChoice = (typeof THEMES)[number];
+export type TextSize = (typeof TEXT_SIZES)[number];
+export type Contrast = (typeof CONTRASTS)[number];
+
+export interface Appearance {
+  readonly theme: ThemeChoice;
+  readonly textSize: TextSize;
+  readonly contrast: Contrast;
+}
+
+export const DEFAULT_APPEARANCE: Appearance = Object.freeze({
+  theme: THEMES[0],
+  textSize: TEXT_SIZES[0],
+  contrast: CONTRASTS[0],
+});
+
 export interface Prefs {
   readonly schemaVersion: 1;
   readonly backup?: BackupRecord;
+  // Üç değer de varsayılansa yoktur; okurken appearanceOf kullanılır.
+  readonly appearance?: Appearance;
+  // İlk açılış tanıtımı görüldü.
+  readonly introSeen?: true;
 }
 
 export const EMPTY_PREFS: Prefs = Object.freeze({ schemaVersion: 1 });
@@ -21,12 +47,26 @@ function isObject(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
 
-function hasOnlyKeys(value: Record<string, unknown>, keys: readonly string[]): boolean {
-  return Object.keys(value).every((key) => keys.includes(key));
+// Seçili görünüm; ayarlar okunmamışken (null) ve seçim yokken varsayılan.
+export function appearanceOf(prefs: Prefs | null): Appearance {
+  return prefs?.appearance ?? DEFAULT_APPEARANCE;
+}
+
+// Görünümü değiştirilmiş ayarlar; bütün değerler varsayılansa alan hiç kalmaz.
+export function withAppearance(prefs: Prefs, appearance: Appearance): Prefs {
+  const next: Omit<Prefs, 'appearance'> & { appearance?: Appearance } = { ...prefs, appearance };
+  const isDefault =
+    appearance.theme === DEFAULT_APPEARANCE.theme &&
+    appearance.textSize === DEFAULT_APPEARANCE.textSize &&
+    appearance.contrast === DEFAULT_APPEARANCE.contrast;
+  if (isDefault) {
+    delete next.appearance;
+  }
+  return next;
 }
 
 function parseBackupRecord(value: unknown): BackupRecord | null {
-  if (!isObject(value) || !hasOnlyKeys(value, ['on', 'fingerprint'])) {
+  if (!isObject(value)) {
     return null;
   }
   const { on, fingerprint: hash } = value;
@@ -36,7 +76,24 @@ function parseBackupRecord(value: unknown): BackupRecord | null {
   return { on, fingerprint: hash };
 }
 
-// Biçime uymayan metin boş ayar sayılır; hata fırlatmaz.
+function oneOf<T extends string>(value: unknown, allowed: readonly [T, ...T[]]): T {
+  return allowed.find((item) => item === value) ?? allowed[0];
+}
+
+// Geçersiz tek değer varsayılana döner, ötekiler kalır.
+function parseAppearance(value: unknown): Appearance {
+  if (!isObject(value)) {
+    return DEFAULT_APPEARANCE;
+  }
+  return {
+    theme: oneOf(value.theme, THEMES),
+    textSize: oneOf(value.textSize, TEXT_SIZES),
+    contrast: oneOf(value.contrast, CONTRASTS),
+  };
+}
+
+// Alanlar ayrı ayrı okunur: geçersiz alan ötekileri düşürmez, bilinmeyen anahtar yok sayılır. Bozuk metin ve başka
+// schemaVersion boş ayardır; hata fırlatmaz.
 export function parsePrefs(text: string): Prefs {
   let value: unknown;
   try {
@@ -44,15 +101,30 @@ export function parsePrefs(text: string): Prefs {
   } catch {
     return EMPTY_PREFS;
   }
-  if (!isObject(value) || value.schemaVersion !== 1 || !hasOnlyKeys(value, ['schemaVersion', 'backup'])) {
+  if (!isObject(value) || value.schemaVersion !== 1) {
     return EMPTY_PREFS;
   }
   const backup = parseBackupRecord(value.backup);
-  return backup === null ? EMPTY_PREFS : { schemaVersion: 1, backup };
+  const prefs: Prefs = {
+    schemaVersion: 1,
+    ...(backup ? { backup } : {}),
+    ...(value.introSeen === true ? { introSeen: true } : {}),
+  };
+  return withAppearance(prefs, parseAppearance(value.appearance));
 }
 
+// Varsayılan görünüm değerleri yazılmaz (JSON.stringify undefined alanı atlar).
 export function serializePrefs(prefs: Prefs): string {
-  return `${JSON.stringify(prefs, null, 2)}\n`;
+  const chosen = Object.entries(appearanceOf(prefs)).filter(
+    ([key, value]) => value !== DEFAULT_APPEARANCE[key as keyof Appearance],
+  );
+  const file = {
+    schemaVersion: prefs.schemaVersion,
+    backup: prefs.backup,
+    appearance: chosen.length > 0 ? Object.fromEntries(chosen) : undefined,
+    introSeen: prefs.introSeen,
+  };
+  return `${JSON.stringify(file, null, 2)}\n`;
 }
 
 // FNV-1a 32 bit: metnin UTF-8 baytları üzerinden, 8 küçük onaltılık hane.
