@@ -1,4 +1,4 @@
-// F1-04 ekranları: işaret düğmesi, kayıt ayrıntısındaki işaret bölümü, Defterim, ilerleme, alt gezinme, kaydetme hatası.
+// F1-04 ekranları: işaret düğmesi, Defterim, ilerleme, alt gezinme, kaydetme hatası.
 import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
@@ -6,8 +6,7 @@ import { countRecords, getAtlas, venuesForFood } from '../data/atlas/lookup';
 import type { AtlasFile } from '../data/atlas/types';
 import { provinces, type Province } from '../data/provinces';
 import { LOADING_STATE, readyState, type JournalNotice, type JournalState } from '../lib/journal/controller';
-import { addMark, setMarkNote } from '../lib/journal/compat';
-import { EMPTY_JOURNAL, todayIso, type Journal } from '../lib/journal/model';
+import { EMPTY_JOURNAL, addVisit, updateVisit, type Journal } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
 import type { RecordType } from '../lib/route';
 import { strings } from '../strings';
@@ -36,15 +35,17 @@ const KALE = '23-harput-kalesi';
 const KOFTE = '23-harput-koftesi';
 const VENUE = venuesForFood(atlas, KOFTE)[0].id;
 
-const journal: Journal = setMarkNote(
+const journal: Journal = updateVisit(
   [
     ['yer', KALE, '2026-10-01'],
     ['lezzet', KOFTE, '2026-10-05'],
     ['mekan', VENUE, '2026-09-30'],
-  ].reduce((j, [type, id, date]) => addMark(j, type as RecordType, id, date), EMPTY_JOURNAL),
+  ].reduce((j, [type, id, date]) => addVisit(j, type as RecordType, id, date), EMPTY_JOURNAL),
   'yer',
   KALE,
-  'Gün batımında çık; surlar güzel.',
+  0,
+  { note: 'Gün batımında çık; surlar güzel.' },
+  '2026-10-05',
 );
 
 function render(node: ReactNode, state: JournalState = readyState(journal)): string {
@@ -143,54 +144,6 @@ describe('liste satırındaki işaret düğmesi', () => {
   });
 });
 
-describe('kayıt ayrıntısındaki işaret bölümü', () => {
-  it('işaretsiz: tek düğme, Gittim ya da Yedim; tarih ve not yok', () => {
-    const cases: [RecordType, string, string][] = [
-      ['yer', '23-hazar-golu', 'Gittim'],
-      ['lezzet', '23-palu-tava', 'Yedim'],
-      ['mekan', atlas.venues.find((v) => v.id !== VENUE)?.id ?? '', 'Gittim'],
-    ];
-    for (const [type, id, word] of cases) {
-      const markup = render(<RecordScreen province={elazig} type={type} id={id} />);
-      expect(markup, id).toContain(`>${word}</span></button>`);
-      expect(markup).not.toContain('type="date"');
-      expect(markup).not.toContain('<textarea');
-      expect(markup).not.toContain(esc(strings.mark.remove));
-    }
-  });
-
-  it('işaretli: tarih alanı, not, kaldırma düğmesi', () => {
-    const markup = render(<RecordScreen province={elazig} type="yer" id={KALE} />);
-    expect(markup).toContain(`>${esc(strings.mark.word.yer)}</span></div>`);
-    expect(markup).toContain(esc(strings.mark.dateLabel));
-    expect(markup).toContain(esc(strings.mark.noteLabel));
-    const dateInput = /<input [^>]*type="date"[^>]*>/.exec(markup)?.[0] ?? '';
-    expect(dateInput).toContain('value="2026-10-01"');
-    expect(dateInput).toContain(`max="${todayIso(new Date())}"`);
-    const textarea = /<textarea [^>]*>([\s\S]*?)<\/textarea>/.exec(markup);
-    expect(textarea?.[0]).toContain('maxLength="500"');
-    expect(textarea?.[0]).toContain(`placeholder="${esc(strings.mark.notePlaceholder)}"`);
-    expect(textarea?.[1]).toBe(esc('Gün batımında çık; surlar güzel.'));
-    expect(markup).toContain(`>${esc(strings.mark.remove)}</button>`);
-    expect(markup).not.toContain(esc(strings.mark.removeWarning));
-    // Etiketler alanlara bağlı.
-    const dateId = /id="([^"]+)"[^>]*type="date"/.exec(markup)?.[1];
-    expect(markup).toContain(`for="${dateId}"`);
-  });
-
-  it('lezzet işaretliyse "Yedim" yazar', () => {
-    const markup = render(<RecordScreen province={elazig} type="lezzet" id={KOFTE} />);
-    expect(markup).toContain(`>${esc('Yedim')}</span></div>`);
-    expect(markup).toContain('value="2026-10-05"');
-  });
-
-  it('yüklenirken işaret düğmesi kapalıdır', () => {
-    const markup = render(<RecordScreen province={elazig} type="yer" id={KALE} />, LOADING_STATE);
-    const tag = buttons(markup).find((t) => t.includes('w-full') && t.includes('gap-inline'));
-    expect(tag).toContain('disabled=""');
-  });
-});
-
 describe('Defterim ekranı', () => {
   it('boş defter: başlık, açıklama ve iller bağlantısı', () => {
     const markup = render(<JournalScreen />, readyState(EMPTY_JOURNAL));
@@ -205,7 +158,7 @@ describe('Defterim ekranı', () => {
   });
 
   it('işaretler: sayaçlar ve en yeni önce liste; tarih GG.AA.YYYY, not görünür, düğme yok', () => {
-    const ghost = addMark(journal, 'yer', '23-kaldirilan-yer', '2026-12-01');
+    const ghost = addVisit(journal, 'yer', '23-kaldirilan-yer', '2026-12-01');
     const markup = render(<JournalScreen />, readyState(ghost));
     expect(markup).toContain('3 İŞARET');
     for (const label of Object.values(strings.journal.counters)) {
@@ -258,11 +211,8 @@ describe('Defterim ekranı', () => {
     );
   });
 
-  it('istekli kayıt listede istek dairesiyle görünür; ayrıntıda ve Defterim\'de işaretsiz sayılır, listelenmez', () => {
+  it('istekli kayıt listede istek dairesiyle görünür; Defterim\'de işaretsiz sayılır, listelenmez', () => {
     const wished: Journal = { ...EMPTY_JOURNAL, entries: { [`yer:${KALE}`]: { wish: '2026-12-01' } } };
-    expect(render(<RecordScreen province={elazig} type="yer" id={KALE} />, readyState(wished))).toBe(
-      render(<RecordScreen province={elazig} type="yer" id={KALE} />, readyState(EMPTY_JOURNAL)),
-    );
     const province = render(<ProvinceScreen province={elazig} section="gezilecek" />, readyState(wished));
     expect(buttonWithLabel(province, strings.mark.wishedLabel(recordName('yer', KALE)))).toContain('border-accent');
     expect(province).toContain(esc('Gezilen 0/27'));
@@ -275,13 +225,10 @@ describe('Defterim ekranı', () => {
   for (const [order, visits] of [['başta', [newest, oldest]], ['sonda', [oldest, newest]]] as const) {
     it(`çok ziyaretli kayıtta en yeni ziyaretin tarihi ve notu görünür (dizide ${order})`, () => {
       const many: Journal = { ...EMPTY_JOURNAL, entries: { [`yer:${KALE}`]: { visits } } };
-      for (const node of [<JournalScreen />, <RecordScreen province={elazig} type="yer" id={KALE} />]) {
-        const markup = render(node, readyState(many));
-        expect(markup).toContain('yeni not');
-        expect(markup).not.toContain('eski not');
-      }
-      expect(render(<JournalScreen />, readyState(many))).toContain('14.08.2026');
-      expect(render(<RecordScreen province={elazig} type="yer" id={KALE} />, readyState(many))).toContain('value="2026-08-14"');
+      const markup = render(<JournalScreen />, readyState(many));
+      expect(markup).toContain('yeni not');
+      expect(markup).not.toContain('eski not');
+      expect(markup).toContain('14.08.2026');
     });
   }
 });

@@ -80,10 +80,6 @@ export function useJournal(): JournalApi {
   const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState);
   return {
     ...state,
-    mark: controller.mark,
-    unmark: controller.unmark,
-    setDate: controller.setDate,
-    setNote: controller.setNote,
     setWish: controller.setWish,
     addVisit: controller.addVisit,
     updateVisit: controller.updateVisit,

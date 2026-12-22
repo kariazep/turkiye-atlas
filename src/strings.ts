@@ -22,6 +22,9 @@ import { yearAblative } from './lib/turkish';
 const MARK_WORDS = { yer: 'Gittim', lezzet: 'Yedim', mekan: 'Gittim' } as const satisfies Record<RecordType, string>;
 const MARK_VERBS = { yer: 'gittim', lezzet: 'yedim', mekan: 'gittim' } as const satisfies Record<RecordType, string>;
 
+// Birden çok ziyarette sayı: "2 kez".
+const visitTimes = (count: number) => `${count} kez`;
+
 // Ayların "nisandan ekime" okunuşu için yalın, çıkma ve yönelme biçimleri (ocaktan aralığa).
 const MONTH_FORMS = [
   ['ocak', 'ocaktan', 'ocağa'],
@@ -246,10 +249,6 @@ export const strings = {
     dateLabel: 'TARİH',
     noteLabel: 'NOT',
     notePlaceholder: 'Kısa bir not düş',
-    remove: 'İşareti kaldır',
-    removeWarning: 'Tarih ve not silinir.',
-    removeConfirm: 'Kaldır',
-    removeCancel: 'Vazgeç',
     // İşaret sayfası.
     wish: { yer: 'Gitmek istiyorum', lezzet: 'Tatmak istiyorum', mekan: 'Gitmek istiyorum' } satisfies Record<
       RecordType,
@@ -259,7 +258,7 @@ export const strings = {
     unwish: 'İstekten çıkar',
     // "Son: 14.08.2026 · 4/5 · 2 kez"; puan yoksa ve tek ziyarette o parçalar yazılmaz.
     lastVisit: (date: string, rating: number | undefined, count: number) =>
-      [`Son: ${date}`, ...(rating === undefined ? [] : [`${rating}/5`]), ...(count > 1 ? [`${count} kez`] : [])].join(
+      [`Son: ${date}`, ...(rating === undefined ? [] : [`${rating}/5`]), ...(count > 1 ? [visitTimes(count)] : [])].join(
         SEPARATOR,
       ),
     addAnotherVisit: 'Bir ziyaret daha ekle',
@@ -277,6 +276,25 @@ export const strings = {
     deleteWarning: 'Puan ve not silinir.',
     deleteConfirm: 'Sil',
     deleteCancel: 'Vazgeç',
+    // Kayıt ayrıntısındaki Defter bölümü.
+    sectionLabel: 'DEFTER',
+    // "Gittim · 2 kez"; tek ziyarette yalnızca "Gittim".
+    visited: (type: RecordType, count: number) =>
+      count > 1 ? `${MARK_WORDS[type]}${SEPARATOR}${visitTimes(count)}` : MARK_WORDS[type],
+    visitsListLabel: 'Ziyaretler',
+    // Ziyaret satırında tarihin ardından yalnızca ekran okuyucuya okunur: "14.08.2026 ziyaretini düzenle".
+    editVisitSpoken: 'ziyaretini düzenle',
+    openVenue: 'Mekân sayfasını aç',
+    openVenueLabel: (name: string) => `${name}: mekân sayfasını aç`,
+    addVisit: 'Yeni ziyaret ekle',
+    again: {
+      yer: 'Tekrar gider miyim?',
+      lezzet: 'Tekrar yer miyim?',
+      mekan: 'Tekrar gider miyim?',
+    } satisfies Record<RecordType, string>,
+    againYes: 'Evet',
+    againNo: 'Hayır',
+    tastingsLabel: 'BURADA YEDİKLERİN',
   },
   // Geri al çubuğu.
   undo: {

@@ -3,26 +3,29 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { backupText, readBackupFile } from '../backup/backup';
 import { JournalReplaceError, createJournalController, type JournalController } from './controller';
-import { addMark, setMarkNote } from './compat';
-import { EMPTY_JOURNAL, parseJournalFile, serializeJournal, type Journal } from './model';
+import { EMPTY_JOURNAL, addVisit, parseJournalFile, serializeJournal, updateVisit, type Journal } from './model';
 import { CURRENT_FILE, createJournalStorage, createMemoryAdapter, keptCopyFileName, type FileAdapter } from './storage';
 
 const NOW = () => new Date(2026, 11, 14, 9, 30);
 const TODAY = '2026-12-14';
 const TIME = NOW().getTime();
 
-const current: Journal = setMarkNote(
-  addMark(addMark(EMPTY_JOURNAL, 'yer', '23-harput-kalesi', '2026-10-01'), 'lezzet', '23-harput-koftesi', '2026-10-05'),
+const current: Journal = updateVisit(
+  addVisit(addVisit(EMPTY_JOURNAL, 'yer', '23-harput-kalesi', '2026-10-01'), 'lezzet', '23-harput-koftesi', '2026-10-05'),
   'yer',
   '23-harput-kalesi',
-  'şimdiki not',
+  0,
+  { note: 'şimdiki not' },
+  TODAY,
 );
 
-const fromBackup: Journal = setMarkNote(
-  ['23-a', '23-b', '23-c'].reduce((j, id, i) => addMark(j, 'mekan', id, `2026-0${i + 1}-01`), EMPTY_JOURNAL),
+const fromBackup: Journal = updateVisit(
+  ['23-a', '23-b', '23-c'].reduce((j, id, i) => addVisit(j, 'mekan', id, `2026-0${i + 1}-01`), EMPTY_JOURNAL),
   'mekan',
   '23-b',
-  'yedekteki not',
+  0,
+  { note: 'yedekteki not' },
+  TODAY,
 );
 
 const controllers: JournalController[] = [];
@@ -93,7 +96,7 @@ describe('onayda', () => {
   it('bekleyen not önce yazılır; kopya onu da taşır', async () => {
     const memory = seeded();
     const controller = await openWith(memory);
-    controller.setNote('lezzet', '23-harput-koftesi', 'henüz yazılmadı');
+    controller.updateVisit('lezzet', '23-harput-koftesi', 0, { note: 'henüz yazılmadı' });
     await controller.replaceJournal(fromBackup);
     const copy = parseJournalFile(memory.files.get(keptCopyFileName(TIME, 0)) ?? '').journal;
     expect(copy.entries['lezzet:23-harput-koftesi'].visits?.[0].note).toBe('henüz yazılmadı');

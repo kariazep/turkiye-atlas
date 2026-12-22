@@ -7,8 +7,7 @@ import { getAtlas } from '../data/atlas/lookup';
 import type { AtlasFile } from '../data/atlas/types';
 import { provinces, type Province } from '../data/provinces';
 import { JournalReplaceError, LOADING_STATE, readyState, type JournalState } from '../lib/journal/controller';
-import { addMark } from '../lib/journal/compat';
-import { EMPTY_JOURNAL, serializeJournal, type Journal } from '../lib/journal/model';
+import { EMPTY_JOURNAL, addVisit, serializeJournal, type Journal } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
 import { readBackupFile, restorePanelInputs } from '../lib/backup/backup';
 import { v1FixtureText } from '../lib/journal/fixtures.testHelper';
@@ -43,7 +42,7 @@ function esc(value: string): string {
 const elazig = provinces[22] as Province;
 const atlas = getAtlas(23) as AtlasFile;
 const KALE = '23-harput-kalesi';
-const journal: Journal = addMark(addMark(EMPTY_JOURNAL, 'yer', KALE, '2026-10-01'), 'lezzet', '23-harput-koftesi', '2026-10-05');
+const journal: Journal = addVisit(addVisit(EMPTY_JOURNAL, 'yer', KALE, '2026-10-01'), 'lezzet', '23-harput-koftesi', '2026-10-05');
 
 function render(node: ReactNode, state: JournalState = readyState(journal)): string {
   return renderToStaticMarkup(<JournalProvider initialState={state}>{node}</JournalProvider>);

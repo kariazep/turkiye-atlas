@@ -8,8 +8,7 @@ import { getAtlas } from '../data/atlas/lookup';
 import type { AtlasFile } from '../data/atlas/types';
 import { provinces, type Province } from '../data/provinces';
 import { readyState } from '../lib/journal/controller';
-import { addMark } from '../lib/journal/compat';
-import { EMPTY_JOURNAL, type Journal } from '../lib/journal/model';
+import { EMPTY_JOURNAL, addVisit, type Journal } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
 import { formatRoute, SEARCH_ROUTE, type RecordType } from '../lib/route';
 import { DEFAULT_FILTERS } from '../lib/search';
@@ -37,7 +36,7 @@ const elazig = provinces[22] as Province;
 const atlas = getAtlas(23) as AtlasFile;
 const KALE = '23-harput-kalesi';
 const KOFTE = '23-harput-koftesi';
-const journal: Journal = addMark(addMark(EMPTY_JOURNAL, 'yer', KALE, '2026-10-01'), 'lezzet', KOFTE, '2026-10-05');
+const journal: Journal = addVisit(addVisit(EMPTY_JOURNAL, 'yer', KALE, '2026-10-01'), 'lezzet', KOFTE, '2026-10-05');
 
 function render(node: ReactNode, store: SearchStore = createSearchStore(), state = readyState(journal)): string {
   return renderToStaticMarkup(

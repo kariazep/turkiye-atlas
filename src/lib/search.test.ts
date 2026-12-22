@@ -4,8 +4,7 @@ import { getAtlas } from '../data/atlas/lookup';
 import { atlasByPlate } from '../data/atlas/index';
 import type { AtlasFile } from '../data/atlas/types';
 import { provinces } from '../data/provinces';
-import { addMark } from './journal/compat';
-import { EMPTY_JOURNAL, type Journal } from './journal/model';
+import { EMPTY_JOURNAL, addVisit, type Journal } from './journal/model';
 import {
   DEFAULT_FILTERS,
   foldTr,
@@ -27,7 +26,7 @@ const ELAZIG_ONLY: AtlasSource = { 23: atlas };
 
 const KALE = '23-harput-kalesi';
 const KOFTE = '23-harput-koftesi';
-const journal: Journal = addMark(addMark(EMPTY_JOURNAL, 'yer', KALE, '2026-10-01'), 'lezzet', KOFTE, '2026-10-05');
+const journal: Journal = addVisit(addVisit(EMPTY_JOURNAL, 'yer', KALE, '2026-10-01'), 'lezzet', KOFTE, '2026-10-05');
 
 const filters = (patch: Partial<SearchFilters>): SearchFilters => ({ ...DEFAULT_FILTERS, ...patch });
 const names = (hits: { record: { name: string } }[]) => hits.map((hit) => hit.record.name);

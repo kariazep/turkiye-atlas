@@ -12,15 +12,22 @@ import {
   withSuggestions,
   type AtlasSource,
 } from './derived';
-import { addMark, removeMark, setMarkNote } from './compat';
-import { EMPTY_JOURNAL, parseJournalFile, serializeJournal, type Journal } from './model';
+import {
+  EMPTY_JOURNAL,
+  addVisit,
+  parseJournalFile,
+  removeVisit,
+  serializeJournal,
+  updateVisit,
+  type Journal,
+} from './model';
 import { createJournalStorage, createMemoryAdapter } from './storage';
 
 const elazig = getAtlas(23) as AtlasFile;
 const source: AtlasSource = { 23: elazig };
 
 function journalOf(entries: [type: 'yer' | 'lezzet' | 'mekan', id: string, date: string][]): Journal {
-  return entries.reduce((journal, [type, id, date]) => addMark(journal, type, id, date), EMPTY_JOURNAL);
+  return entries.reduce((journal, [type, id, date]) => addVisit(journal, type, id, date), EMPTY_JOURNAL);
 }
 
 const sample = journalOf([
@@ -92,7 +99,7 @@ describe('haritada boyanan iller', () => {
   });
 
   it('iki il', () => {
-    const journal = addMark(sample, 'yer', '06-sahte-yer', '2026-11-03');
+    const journal = addVisit(sample, 'yer', '06-sahte-yer', '2026-11-03');
     expect([...visitedProvincePlates(journal, twoProvinces)].sort((a, b) => a - b)).toEqual([6, 23]);
     // Varsayılan kaynak gerçek atlastır; sahte kimlik (06-sahte-yer) gerçek atlasta yoktur, o işaret sayılmaz.
     // Ankara'ya gerçek içerik gelse de bu beklenti değişmez: il, plakadan değil işaretli kaydın kimliğinden bulunur.
@@ -105,9 +112,9 @@ describe('haritada boyanan iller', () => {
       ['yer', '23-harput-kalesi', '2026-10-01'],
     ]);
     expect(visitedProvincePlates(journal, twoProvinces).size).toBe(2);
-    const fewer = removeMark(journal, 'yer', '06-sahte-yer');
+    const fewer = removeVisit(journal, 'yer', '06-sahte-yer', 0);
     expect([...visitedProvincePlates(fewer, twoProvinces)]).toEqual([23]);
-    expect(visitedProvincePlates(removeMark(fewer, 'yer', '23-harput-kalesi'), twoProvinces).size).toBe(0);
+    expect(visitedProvincePlates(removeVisit(fewer, 'yer', '23-harput-kalesi', 0), twoProvinces).size).toBe(0);
   });
 
   it('atlas içeriği olmayan kayıt anahtarları yok sayılır', () => {
@@ -121,7 +128,7 @@ describe('haritada boyanan iller', () => {
   });
 
   it('il sayacıyla tutarlıdır', () => {
-    const journal = addMark(sample, 'yer', '06-sahte-yer', '2026-11-03');
+    const journal = addVisit(sample, 'yer', '06-sahte-yer', '2026-11-03');
     expect(visitedProvincePlates(journal, twoProvinces).size).toBe(journalCounters(journal, twoProvinces).provinces);
   });
 });
@@ -159,10 +166,10 @@ describe('Defterim listesi', () => {
   });
 
   it('atlasta olmayan kayıtların işaretleri dosyada aynen kalır (kaydetme yoluyla da)', async () => {
-    const withNote = setMarkNote(sample, 'yer', '23-kaldirilan-yer', 'eski not');
+    const withNote = updateVisit(sample, 'yer', '23-kaldirilan-yer', 0, { note: 'eski not' }, '2026-12-01');
     const memory = createMemoryAdapter();
     const storage = createJournalStorage(memory);
-    await storage.save(addMark(withNote, 'yer', '23-buzluk-magarasi', '2026-12-01'));
+    await storage.save(addVisit(withNote, 'yer', '23-buzluk-magarasi', '2026-12-01'));
     const reloaded = (await createJournalStorage(memory).load()).journal;
     expect(reloaded.entries['yer:23-kaldirilan-yer']).toStrictEqual({ visits: [{ date: '2026-11-01', note: 'eski not' }] });
     expect(reloaded.entries['lezzet:06-baska-ilin-lezzeti']).toStrictEqual({ visits: [{ date: '2026-11-02' }] });

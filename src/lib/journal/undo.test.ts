@@ -209,8 +209,7 @@ describe('geri al', () => {
       ['aynı kaydın öteki ziyareti', (c) => c.updateVisit('yer', 'a', 0, { rating: 5 })],
       ['aynı sıradaki başka kayıt', (c) => c.updateVisit('yer', 'b', 1, { rating: 5 })],
       ['tekrar', (c) => c.setAgain('yer', 'a', true)],
-      ['eski işaret işlemi', (c) => c.mark('mekan', 'm')],
-      ['eski not işlemi', (c) => c.setNote('yer', 'b', 'not')],
+      ['başka kaydın notu', (c) => c.updateVisit('yer', 'b', 0, { note: 'not' })],
     ];
     const visits = [{ date: '2026-01-01' }, { date: '2026-01-02' }];
     for (const [name, change] of others) {

@@ -11,7 +11,6 @@
 // - Geri al tek adımdır ve yalnızca bellektedir: geri alınabilir işlem önceki defteri undoable'da saklar, başka her
 //   değişiklik onu siler. Yeni eklenen ziyaretin (scope) ayrıntılarını girmek saklananı korur.
 import type { RecordType } from '../route';
-import { addMark, removeMark, setMarkDate, setMarkNote } from './compat';
 import {
   EMPTY_JOURNAL,
   addVisit,
@@ -74,10 +73,6 @@ export interface JournalController {
   getState(): JournalState;
   subscribe(listener: () => void): () => void;
   load(): Promise<void>;
-  mark(type: RecordType, id: string): void;
-  unmark(type: RecordType, id: string): void;
-  setDate(type: RecordType, id: string, date: string): void;
-  setNote(type: RecordType, id: string, note: string): void;
   setWish(type: RecordType, id: string, on: boolean): void;
   // Bugünün tarihiyle ziyaret ekler; yeni ziyaretin dizideki sırasını döndürür (eklenmediyse undefined).
   addVisit(type: RecordType, id: string): number | undefined;
@@ -258,30 +253,6 @@ export function createJournalController({
         },
       );
       return loadPromise;
-    },
-
-    mark(type, id) {
-      if (ready()) {
-        change(addMark(state.journal, type, id, todayIso(now())), false);
-      }
-    },
-
-    unmark(type, id) {
-      if (ready()) {
-        change(removeMark(state.journal, type, id), false);
-      }
-    },
-
-    setDate(type, id, date) {
-      if (ready()) {
-        change(setMarkDate(state.journal, type, id, date, todayIso(now())), false);
-      }
-    },
-
-    setNote(type, id, note) {
-      if (ready()) {
-        change(setMarkNote(state.journal, type, id, note), true);
-      }
     },
 
     setWish(type, id, on) {

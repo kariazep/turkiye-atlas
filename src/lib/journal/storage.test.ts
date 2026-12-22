@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addMark } from './compat';
-import { EMPTY_JOURNAL, parseJournalFile, serializeJournal, type Journal } from './model';
+import { EMPTY_JOURNAL, addVisit, parseJournalFile, serializeJournal, type Journal } from './model';
 import {
   CURRENT_FILE,
   NEW_FILE,
@@ -12,9 +11,9 @@ import {
 
 const FIXED_NOW = () => new Date(Date.UTC(2026, 11, 13, 9, 0, 0));
 
-const journalA: Journal = addMark(EMPTY_JOURNAL, 'yer', '23-harput-kalesi', '2026-10-01');
-const journalB: Journal = addMark(journalA, 'lezzet', '23-harput-koftesi', '2026-10-02');
-const journalC: Journal = addMark(journalB, 'mekan', '23-x', '2026-10-03');
+const journalA: Journal = addVisit(EMPTY_JOURNAL, 'yer', '23-harput-kalesi', '2026-10-01');
+const journalB: Journal = addVisit(journalA, 'lezzet', '23-harput-koftesi', '2026-10-02');
+const journalC: Journal = addVisit(journalB, 'mekan', '23-x', '2026-10-03');
 
 type Op = 'readText' | 'writeText' | 'rename' | 'remove' | 'exists';
 

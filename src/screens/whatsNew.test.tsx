@@ -7,8 +7,7 @@ import type { AtlasFile } from '../data/atlas/types';
 import { provinces } from '../data/provinces';
 import { parseReleases } from '../data/releases';
 import { readyState } from '../lib/journal/controller';
-import { addMark, setMarkNote } from '../lib/journal/compat';
-import { EMPTY_JOURNAL } from '../lib/journal/model';
+import { EMPTY_JOURNAL, addVisit, updateVisit } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
 import { buildIssueUrl } from '../lib/report';
 import { parentRoute, parseRoute, type RecordType } from '../lib/route';
@@ -89,7 +88,14 @@ describe('Hata bildir', () => {
 
   it('defterdeki işaret, tarih ve not adresi değiştirmez', () => {
     const [, province, type, record] = pages[0];
-    const marked = setMarkNote(addMark(EMPTY_JOURNAL, type, record.id, '2026-10-01'), type, record.id, 'gizlinot');
+    const marked = updateVisit(
+      addVisit(EMPTY_JOURNAL, type, record.id, '2026-10-01'),
+      type,
+      record.id,
+      0,
+      { note: 'gizlinot' },
+      '2026-10-01',
+    );
     const markup = renderToStaticMarkup(
       <JournalProvider initialState={readyState(marked)}>
         <RecordScreen province={province} type={type} id={record.id} />

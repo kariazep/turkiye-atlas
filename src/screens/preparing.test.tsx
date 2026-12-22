@@ -8,8 +8,7 @@ import { atlasByPlate, atlasFilesByPath } from '../data/atlas/index';
 import { getAtlas } from '../data/atlas/lookup';
 import { provinces, type Province } from '../data/provinces';
 import { readyState } from '../lib/journal/controller';
-import { addMark } from '../lib/journal/compat';
-import { EMPTY_JOURNAL } from '../lib/journal/model';
+import { EMPTY_JOURNAL, addVisit } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
 import { DEFAULT_FILTERS, searchProvinces, searchRecords } from '../lib/search';
 import { SearchProvider, createSearchStore } from '../lib/searchState';
@@ -64,7 +63,7 @@ function listHrefs(markup: string, label: string): string[] | null {
 }
 
 const istanbul = provinces[33] as Province;
-const marked = addMark(EMPTY_JOURNAL, 'yer', '23-harput-kalesi', '2026-10-01');
+const marked = addVisit(EMPTY_JOURNAL, 'yer', '23-harput-kalesi', '2026-10-01');
 
 function render(node: ReactNode, query = ''): string {
   return renderToStaticMarkup(

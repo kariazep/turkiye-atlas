@@ -48,12 +48,11 @@ function CircleContent({ state }: { state: MarkState }) {
   return state === 'wished' ? <span aria-hidden="true" className="size-[7px] rounded-full bg-accent" /> : null;
 }
 
-// Düğme olmayan daire (ayrıntı ekranındaki işaretli satır).
-export function MarkCircle({ marked }: { marked: boolean }) {
-  const state = marked ? 'visited' : 'none';
+// Düğme olmayan dolu daire (kayıt ayrıntısında gidilmiş kaydın başlığı).
+export function VisitedCircle() {
   return (
-    <span aria-hidden="true" className={CIRCLE_CLASS[state]}>
-      <CircleContent state={state} />
+    <span aria-hidden="true" className={CIRCLE_CLASS.visited}>
+      <CircleContent state="visited" />
     </span>
   );
 }

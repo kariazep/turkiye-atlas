@@ -190,8 +190,8 @@ describe('kopya yazılamazsa', () => {
         expect(controller.getState()).toMatchObject({ status: 'ready', notice: 'migration-blocked' });
         expect(controller.getState().journal).toStrictEqual(MIGRATED);
 
-        controller.mark('yer', '23-baska');
-        controller.setNote('yer', '23-baska', 'not');
+        controller.addVisit('yer', '23-baska');
+        controller.updateVisit('yer', '23-baska', 0, { note: 'not' });
         await controller.flush();
         controller.retrySave();
         await controller.flush();
@@ -248,7 +248,7 @@ describe('var ama okunamayan dosya', () => {
       expect(controller.getState()).toMatchObject({ status: 'ready', notice: 'load-failed', journal: EMPTY_JOURNAL });
       expect(Object.fromEntries(memory.files)).toEqual(files);
 
-      controller.mark('yer', '23-baska');
+      controller.addVisit('yer', '23-baska');
       await controller.flush();
       controller.retrySave();
       await controller.flush();

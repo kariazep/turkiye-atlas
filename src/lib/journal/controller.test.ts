@@ -1,8 +1,7 @@
 // Kabul ölçütü 3'ün (02-urun.md) telefonsuz kanıtı: işaretle, tarih ve not değiştir, uygulama kapanıp açılınca durur.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createJournalController, readyState, type JournalController } from './controller';
-import { addMark } from './compat';
-import { EMPTY_JOURNAL, latestVisit, serializeJournal, type Journal } from './model';
+import { EMPTY_JOURNAL, addVisit, latestVisit, serializeJournal, type Journal } from './model';
 import { CURRENT_FILE, createJournalStorage, createMemoryAdapter, type FileAdapter, type JournalStorage } from './storage';
 
 // Telefonun yerel saatiyle 13 Aralık 2026, öğleden sonra.
@@ -85,12 +84,12 @@ describe('ölçüt 3: gittim ve yedim işareti kalıcıdır', () => {
     await first.load();
     expect(first.getState().status).toBe('ready');
 
-    first.mark('yer', '23-harput-kalesi');
+    first.addVisit('yer', '23-harput-kalesi');
     expect(latestVisit(first.getState().journal, 'yer', '23-harput-kalesi')).toStrictEqual({ date: TODAY });
 
-    first.mark('lezzet', '23-harput-koftesi');
-    first.setDate('yer', '23-harput-kalesi', '2026-10-01');
-    first.setNote('yer', '23-harput-kalesi', 'Gün batımında çık.');
+    first.addVisit('lezzet', '23-harput-koftesi');
+    first.updateVisit('yer', '23-harput-kalesi', 0, { date: '2026-10-01' });
+    first.updateVisit('yer', '23-harput-kalesi', 0, { note: 'Gün batımında çık.' });
     await first.flush();
     expect(first.getState().saveState).toBe('idle');
 
@@ -108,10 +107,10 @@ describe('ölçüt 3: gittim ve yedim işareti kalıcıdır', () => {
     const memory = createMemoryAdapter();
     const first = track(open(memory));
     await first.load();
-    first.mark('mekan', '23-x');
-    first.mark('yer', '23-y');
+    first.addVisit('mekan', '23-x');
+    first.addVisit('yer', '23-y');
     await first.flush();
-    first.unmark('mekan', '23-x');
+    first.removeVisit('mekan', '23-x', 0);
     await first.flush();
 
     const second = track(open(memory));
@@ -123,11 +122,11 @@ describe('ölçüt 3: gittim ve yedim işareti kalıcıdır', () => {
   it('geçersiz ya da ileri tarih yok sayılır', async () => {
     const controller = track(open(createMemoryAdapter()));
     await controller.load();
-    controller.mark('yer', 'a');
+    controller.addVisit('yer', 'a');
     const before = controller.getState().journal;
-    controller.setDate('yer', 'a', '');
-    controller.setDate('yer', 'a', '2026-12-14');
-    controller.setDate('yer', 'a', '2026-02-30');
+    controller.updateVisit('yer', 'a', 0, { date: '' });
+    controller.updateVisit('yer', 'a', 0, { date: '2026-12-14' });
+    controller.updateVisit('yer', 'a', 0, { date: '2026-02-30' });
     expect(controller.getState().journal).toBe(before);
   });
 
@@ -147,14 +146,14 @@ describe('kaydetme düzeni', () => {
     await controller.load();
 
     const release = counting.hold();
-    controller.mark('yer', 'a');
+    controller.addVisit('yer', 'a');
     await settle();
     expect(counting.state.writes).toBe(1);
     expect(controller.getState().saveState).toBe('saving');
 
-    controller.mark('yer', 'b');
-    controller.mark('yer', 'c');
-    controller.unmark('yer', 'b');
+    controller.addVisit('yer', 'b');
+    controller.addVisit('yer', 'c');
+    controller.removeVisit('yer', 'b', 0);
     await settle();
     // İlk yazma bitmeden ikinci başlamaz.
     expect(counting.state.writes).toBe(1);
@@ -174,8 +173,8 @@ describe('kaydetme düzeni', () => {
     const counting = countingAdapter(createMemoryAdapter());
     const controller = track(open(counting.adapter));
     await controller.load();
-    controller.unmark('yer', 'yok');
-    controller.setNote('yer', 'yok', 'not');
+    controller.removeVisit('yer', 'yok', 0);
+    controller.updateVisit('yer', 'yok', 0, { note: 'not' });
     await controller.flush();
     expect(counting.state.writes).toBe(0);
   });
@@ -189,15 +188,15 @@ describe('kaydetme düzeni', () => {
       const counting = countingAdapter(createMemoryAdapter());
       const controller = track(open(counting.adapter));
       await controller.load();
-      controller.mark('yer', 'a');
+      controller.addVisit('yer', 'a');
       await controller.flush();
       expect(counting.state.writes).toBe(1);
 
-      controller.setNote('yer', 'a', 'G');
+      controller.updateVisit('yer', 'a', 0, { note: 'G' });
       await vi.advanceTimersByTimeAsync(200);
-      controller.setNote('yer', 'a', 'Gü');
+      controller.updateVisit('yer', 'a', 0, { note: 'Gü' });
       await vi.advanceTimersByTimeAsync(200);
-      controller.setNote('yer', 'a', 'Güzel');
+      controller.updateVisit('yer', 'a', 0, { note: 'Güzel' });
       await vi.advanceTimersByTimeAsync(399);
       expect(counting.state.writes).toBe(1);
       // Bellekteki durum hemen günceldir.
@@ -213,8 +212,8 @@ describe('kaydetme düzeni', () => {
       const counting = countingAdapter(memory);
       const controller = track(open(counting.adapter));
       await controller.load();
-      controller.mark('yer', 'a');
-      controller.setNote('yer', 'a', 'Hemen yaz');
+      controller.addVisit('yer', 'a');
+      controller.updateVisit('yer', 'a', 0, { note: 'Hemen yaz' });
       await controller.flush();
       const writesAfterFlush = counting.state.writes;
       const reopened = track(open(memory));
@@ -230,9 +229,9 @@ describe('kaydetme düzeni', () => {
       const memory = createMemoryAdapter();
       const controller = track(open(memory));
       await controller.load();
-      controller.mark('yer', 'a');
-      controller.setNote('yer', 'a', 'not');
-      controller.mark('yer', 'b');
+      controller.addVisit('yer', 'a');
+      controller.updateVisit('yer', 'a', 0, { note: 'not' });
+      controller.addVisit('yer', 'b');
       await controller.flush();
       const reopened = track(open(memory));
       await reopened.load();
@@ -247,7 +246,7 @@ describe('kaydetme düzeni', () => {
     await controller.load();
 
     counting.failWrites(1);
-    controller.mark('yer', 'a');
+    controller.addVisit('yer', 'a');
     await controller.flush();
     expect(controller.getState().saveState).toBe('error');
     expect(latestVisit(controller.getState().journal, 'yer', 'a')).toBeDefined();
@@ -266,10 +265,10 @@ describe('kaydetme düzeni', () => {
     const controller = track(open(counting.adapter));
     await controller.load();
     counting.failWrites(1);
-    controller.mark('yer', 'a');
+    controller.addVisit('yer', 'a');
     await controller.flush();
     expect(controller.getState().saveState).toBe('error');
-    controller.mark('yer', 'b');
+    controller.addVisit('yer', 'b');
     await controller.flush();
     expect(controller.getState().saveState).toBe('idle');
   });
@@ -277,11 +276,11 @@ describe('kaydetme düzeni', () => {
   it('yükleme bitmeden gelen işlemler yok sayılır', async () => {
     const counting = countingAdapter(createMemoryAdapter());
     const controller = track(open(counting.adapter));
-    controller.mark('yer', 'a');
-    controller.setNote('yer', 'a', 'x');
+    controller.addVisit('yer', 'a');
+    controller.updateVisit('yer', 'a', 0, { note: 'x' });
     controller.retrySave();
     const loading = controller.load();
-    controller.mark('yer', 'a');
+    controller.addVisit('yer', 'a');
     expect(controller.getState().journal).toBe(EMPTY_JOURNAL);
     await loading;
     await controller.flush();
@@ -316,7 +315,7 @@ describe('kaydetme düzeni', () => {
     const controller = track(open(failing));
     await controller.load();
     expect(controller.getState()).toMatchObject({ status: 'ready', notice: 'load-failed' });
-    controller.mark('yer', 'a');
+    controller.addVisit('yer', 'a');
     await controller.flush();
     expect(controller.getState().saveState).toBe('error');
     expect(memory.files.get(CURRENT_FILE)).toBe('bozuk');
@@ -332,13 +331,13 @@ describe('kaydetme düzeni', () => {
     expect(controller.getState()).toBe(snapshot);
     unsubscribe();
     listener.mockClear();
-    controller.mark('yer', 'a');
+    controller.addVisit('yer', 'a');
     expect(listener).not.toHaveBeenCalled();
     await controller.flush();
   });
 
   it('hazır başlangıç durumu verilen denetleyici yüklemez', async () => {
-    const initial = addMark(EMPTY_JOURNAL, 'yer', 'a', TODAY);
+    const initial = addVisit(EMPTY_JOURNAL, 'yer', 'a', TODAY);
     const memory = createMemoryAdapter({ [CURRENT_FILE]: serializeJournal(EMPTY_JOURNAL) });
     const controller = track(open(memory, { initialState: readyState(initial) }));
     await controller.load();

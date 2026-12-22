@@ -1,8 +1,16 @@
 // Yedek dosyası: katı doğrulama, dosya adı ve özet. Kabul ölçütü 9'un (02-urun.md) telefonsuz kanıtı da burada:
 // yedek → (uygulama silinip kurulur: boş klasör) → geri yükleme → bütün işaret ve notlar aynen geri gelir.
 import { describe, expect, it } from 'vitest';
-import { addMark, setMarkNote } from '../journal/compat';
-import { MAX_NOTE_LENGTH, parseJournalFile, serializeJournal, EMPTY_JOURNAL, todayIso, type Journal } from '../journal/model';
+import {
+  MAX_NOTE_LENGTH,
+  EMPTY_JOURNAL,
+  addVisit,
+  parseJournalFile,
+  serializeJournal,
+  todayIso,
+  updateVisit,
+  type Journal,
+} from '../journal/model';
 import { V1_FIXTURE_NAMES, v1FixtureText } from '../journal/fixtures.testHelper';
 import { CURRENT_FILE, createJournalStorage, createMemoryAdapter } from '../journal/storage';
 import {
@@ -25,7 +33,14 @@ const journal: Journal = [
   ['yer', '81-ileride-gelecek-kayit', '2026-12-14', 'x'.repeat(MAX_NOTE_LENGTH)],
 ].reduce(
   (j, [type, id, date, note]) =>
-    setMarkNote(addMark(j, type as 'yer' | 'lezzet' | 'mekan', id, date), type as 'yer' | 'lezzet' | 'mekan', id, note),
+    updateVisit(
+      addVisit(j, type as 'yer' | 'lezzet' | 'mekan', id, date),
+      type as 'yer' | 'lezzet' | 'mekan',
+      id,
+      0,
+      { note },
+      TODAY,
+    ),
   EMPTY_JOURNAL,
 );
 
