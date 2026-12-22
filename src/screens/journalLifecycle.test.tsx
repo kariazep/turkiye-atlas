@@ -351,4 +351,41 @@ describe("Defterim'de açılan bölüm", () => {
     await act(async () => void controller.addVisit('yer', PLACE));
     expect(view.getState().section).toBe('wished');
   });
+
+  it('boş defterle açıldı, sonra yalnızca istek eklendi: İstediklerim açılır ve öyle kalır', async () => {
+    const { view, controller } = start({}, JOURNAL_HASH);
+    expect(pressed()).toEqual(['Gittiklerim', 'Hepsi']);
+    expect(view.getState().section).toBeNull();
+    await browserBack(RECORD_HASH);
+    await tapLater('Gitmek istiyorum');
+    await browserBack(JOURNAL_HASH);
+    expect(pressed()).toEqual(['İstediklerim', 'Hepsi']);
+    expect(view.getState().section).toBe('wished');
+    await act(async () => void controller.addVisit('yer', PLACE));
+    expect(pressed()).toEqual(['İstediklerim', 'Hepsi']);
+  });
+
+  it('boş defterle açıldı, sonra gidilen kayıt eklendi: Gittiklerim sabitlenir', async () => {
+    const { view, controller } = start({}, JOURNAL_HASH);
+    await browserBack(RECORD_HASH);
+    await act(async () => void controller.addVisit('yer', PLACE));
+    expect(view.getState().section).toBeNull();
+    await browserBack(JOURNAL_HASH);
+    expect(pressed()).toEqual(['Gittiklerim', 'Hepsi']);
+    expect(view.getState().section).toBe('visited');
+  });
+
+  it('yalnızca atlasta bulunmayan kayıt varken bölüm sabitlenmez', async () => {
+    const { view } = start({ 'yer:23-kaldirilan-yer': { visits: [{ date: TODAY }] } }, JOURNAL_HASH);
+    expect(pressed()).toEqual(['Gittiklerim', 'Hepsi']);
+    expect(view.getState().section).toBeNull();
+  });
+
+  it('boş defterde bölüme dokunmak seçimi sabitler; sonradan eklenen istek değiştirmez', async () => {
+    const { view, controller } = start({}, JOURNAL_HASH);
+    await tap('Gittiklerim');
+    expect(view.getState().section).toBe('visited');
+    await act(async () => void controller.setWish('yer', PLACE, true));
+    expect(pressed()).toEqual(['Gittiklerim', 'Hepsi']);
+  });
 });

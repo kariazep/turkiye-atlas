@@ -28,12 +28,14 @@ export function JournalScreen() {
   const counters = journalCounters(journal);
   const { section, setSection } = view;
   const list = openList(section, visited.length, wished.length);
-  // Kendiliğinden seçilen bölüm ilk gösterimde sabitlenir: istek listesinde "Gittim" denince bölüm değişmesin.
+  // Kendiliğinden seçilen bölüm, listelenecek kayıt varken ilk gösterimde sabitlenir: istek listesinde "Gittim" denince
+  // bölüm değişmesin. Defter boşken sabitlenmez ki sonradan yalnızca istek eklenirse İstediklerim açılsın.
+  const hasRecords = visited.length + wished.length > 0;
   useEffect(() => {
-    if (ready && section === null) {
+    if (hasRecords && section === null) {
       setSection(list);
     }
-  }, [ready, section, list, setSection]);
+  }, [hasRecords, section, list, setSection]);
   return (
     <Screen nav="journal">
       <ScreenHeader back={false}>
@@ -80,9 +82,12 @@ export function JournalScreen() {
               {(entry) => <WishedRow key={entry.key} entry={entry} />}
             </FilteredList>
           )}
-          <div className="px-margin pt-3 empty:hidden">
-            <BackupStatusLine prefs={prefs} journal={journal} today={todayIso(new Date())} withLink />
-          </div>
+          {/* Dosya okunamadıysa defter boş görünür; yedekle karşılaştırmak yanlış bilgi verir. */}
+          {notice === 'load-failed' ? null : (
+            <div className="px-margin pt-3 empty:hidden">
+              <BackupStatusLine prefs={prefs} journal={journal} today={todayIso(new Date())} withLink />
+            </div>
+          )}
           <BackupLink />
         </>
       ) : null}

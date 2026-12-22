@@ -122,7 +122,8 @@ export function SettingsScreen() {
             void handleBackup();
           }}
         />
-        {ready ? (
+        {/* Dosya okunamadıysa defter boş görünür; yedekle karşılaştırmak yanlış bilgi verir. */}
+        {ready && journal.notice !== 'load-failed' ? (
           <BackupStatusLine prefs={prefs} journal={journal.journal} today={todayIso(new Date())} withLink={false} />
         ) : null}
         <Status line={backupStatus} />

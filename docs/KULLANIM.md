@@ -9,12 +9,12 @@ Türkiye Atlası 81 ilin gezilecek yerlerini, lezzetlerini ve mekânlarını tel
 - Hangi sürümde olduğunu Ayarlar'ın en altındaki “Sürüm” satırında görürsün.
 
 ## Ekranlar
-- **Yakınımda** (açılış ekranı): bulunduğun yere yakın yerler ve mekânlar, il sınırına bakmadan, yakından uzağa. Üstte yarıçap: 5, 20, 50, 100 km.
+- **Yakınımda** (açılış ekranı): bulunduğun yere yakın yerler ve mekânlar, il sınırına bakmadan, yakından uzağa. Üstte yarıçap (5, 20, 50, 100 km), altında iki süzgeç: tür (Hepsi, Gezilecek, Mekânlar) ve durum (Hepsi, Gitmediklerim, İstediklerim).
 - **İller**: 81 il. İçeriği hazır olan ilde kayıt sayısı, işaretlediğin varsa “2/56” gibi ilerleme yazar. İçeriği olmayan il “hazırlanıyor” der.
-- **İl sayfası**: Gezilecek, Lezzetler, Mekânlar bölümleri ve “Gezilen 3/27 · Tadılan 2/19 · Mekân 1/10” satırı. Başında ilin neyiyle bilindiği, kısa tanıtımı ve “Ne zaman gidilir” satırı yazar. “Ne alınır” sekmesi el sanatlarını ve hediyelikleri, nereden alınacağıyla birlikte listeler; bunlar işaretlenmez.
+- **İl sayfası**: Gezilecek, Lezzetler, Mekânlar bölümleri ve “Gezilen 3/27 · Tadılan 2/19 · Mekân 1/10” satırı; istek listende o ilden kayıt varsa sonuna “İstek 4” eklenir. Başında ilin neyiyle bilindiği, kısa tanıtımı ve “Ne zaman gidilir” satırı yazar. “Ne alınır” sekmesi el sanatlarını ve hediyelikleri, nereden alınacağıyla birlikte listeler; bunlar işaretlenmez.
 - **Kayıt ayrıntısı**: neden gidilir ya da ne olduğu, kaynaklar, son doğrulama tarihi. Parçaları aşağıda, “Kayıt sayfasında ne var” bölümünde.
-- **Harita**: en az bir kaydını işaretlediğin il kırmızıya boyanır, üstte “x/81 İL”. Bir ile dokununca il sayfası açılır.
-- **Defterim**: işaretlediklerin, tarih ve notlarıyla; üstte yer, lezzet, mekân ve il sayaçları.
+- **Harita**: en az bir kaydına “Gittim” ya da “Yedim” dediğin il kırmızıya boyanır, üstte “x/81 İL”. İstek ili boyamaz. Bir ile dokununca il sayfası açılır.
+- **Defterim**: iki bölüm. “Gittiklerim” gittiğin yer ve mekânları, yediğin lezzetleri son tarih, puan ve notla; “İstediklerim” istek listeni gösterir. Tür çipleri (Hepsi, Gezilecek, Lezzetler, Mekânlar) ikisini de süzer. Üstte beş sayaç: Yer, Lezzet, Mekân, İl, İstek. En altta son yedeğin durumu yazar.
 - **Ara** (sağ üstteki büyüteç) ve **Ayarlar** (yanındaki dişli) her ekrandan açılır.
 - **Yenilikler** (Ayarlar'da, “SÜRÜM” satırının üstünde): her sürümün veri tarihi, yeni ve güncellenen kayıt sayısı, kısa notları.
 
@@ -29,9 +29,17 @@ Bir parça yalnızca bilgisi varsa görünür. “Nerede yenir”, “Ne yenir�
 - **Hata bildir**: tarayıcıda GitHub'ın bildirim sayfasını açar; ilin ve kaydın adı hazır gelir, sorunu sen yazıp gönderirsin. Göndermek için GitHub hesabı gerekir. Defterinden ya da konumundan hiçbir şey eklenmez.
 
 ## İşaretleme ve not
-- Listede satırın sağındaki boş daireye dokun: bugünün tarihiyle işaretlenir. Yer ve mekânda “Gittim”, lezzette “Yedim” yazar.
-- Dolu daireye dokunmak işareti kaldırmaz, kaydı açar. Tarihi ve notu kayıt ayrıntısında değiştirirsin; not kendiliğinden kaydedilir.
-- İşareti kaldırmak için ayrıntıda “İşareti kaldır”, sonra “Kaldır”. Tarih ve not da silinir.
+- Listede satırın sağındaki daire kaydın durumunu gösterir: boş daire işaretsiz, ortası noktalı daire istek listende, onay işaretli dolu daire gidilmiş ya da yenmiş.
+- Daireye dokununca alttan işaret sayfası açılır:
+  - **İşaretsiz kayıt**: “Gittim” (lezzette “Yedim”) ve “Gitmek istiyorum” (lezzette “Tatmak istiyorum”).
+  - **İstek listendeki kayıt**: “Gittim” ya da “Yedim” ve “İstekten çıkar”. Gittiğin kayıt istek listesinden kendiliğinden çıkar.
+  - **Gidilmiş kayıt**: “Bir ziyaret daha ekle” ve “Kaydı aç”.
+- “Gittim” ya da “Yedim” deyince ziyaret o an bugünün tarihiyle kaydedilir ve formu açılır: tarih, puan (5 üzerinden), kiminle, lezzette nerede, not. Hepsi isteğe bağlıdır ve kendiliğinden kaydedilir; “Bitti” yalnızca sayfayı kapatır. Seçili puana yeniden dokunursan puan silinir.
+- Lezzette “NEREDE” için atlastaki mekânlardan birini seçebilir ya da kendin yazabilirsin. Mekân seçince “Mekânı da Gittim olarak işaretle” kutusu açık gelir; mekân, sayfa kapanınca aynı tarihle işaretlenir. İstemezsen kutuyu kapat. Mekân o tarihte zaten işaretliyse kutu çıkmaz.
+- Aynı kayda yeniden gidince “Bir ziyaret daha ekle” ya da kayıt sayfasında “Yeni ziyaret ekle” de; her ziyaretin tarihi, puanı ve notu ayrı durur.
+- **Kayıt sayfasındaki “DEFTER” bölümü** bütün ziyaretleri yeniden eskiye listeler. Düzeltmek için ziyarete dokun. Silmek için aynı formda “Ziyareti sil”, sonra “Sil”; son ziyaret de silinirse kayıt işaretsiz olur.
+- Aynı bölümde “Tekrar gider miyim?” (lezzette “Tekrar yer miyim?”) sorusuna “Evet” ya da “Hayır” diyebilirsin. Mekân sayfasında “BURADA YEDİKLERİN”, o mekânı seçtiğin lezzetleri gösterir.
+- **Geri al**: işaretleme, ziyaret ekleme ya da silme ve istek değişikliğinden sonra altta 6 saniye “Geri al” çubuğu durur; işaret sayfası açıksa süre sayfa kapanınca başlar. Yalnızca son işlem geri alınır.
 
 ## Yakınımda ve konum izni
 - “Konumu kullan”a dokununca Android izin sorar; “Uygulamayı kullanırken”i seç. Konum yalnızca uygulama açıkken, mesafeleri hesaplamak için kullanılır.
@@ -44,12 +52,15 @@ Bir parça yalnızca bilgisi varsa görünür. “Nerede yenir”, “Ne yenir�
 - Uygulamanın kendisi hiçbir yere bağlanmaz; atlasın geri kalanı uçak modunda da çalışır.
 
 ## Arama
-Büyütece dokun, adı yaz. Türkçe harfleri yazmasan da bulunur (“kofte” yazınca “köfte” gelir; “i, İ, ı” fark etmez). Altta il, tür ve durum (Gittim, Gitmedim) süzgeçleri var. Yalnızca adlar aranır.
+Büyütece dokun, adı yaz. Türkçe harfleri yazmasan da bulunur (“kofte” yazınca “köfte” gelir; “i, İ, ı” fark etmez). Altta il, tür ve durum (Hepsi, Gittim, Gitmedim, İstiyorum) süzgeçleri var; “Gitmedim” istek listendekileri de gösterir. Yalnızca adlar aranır.
 
 ## Yedek alma alışkanlığı
-- Ayarlar → **Yedek al**: bütün işaret, tarih ve notların tek bir dosyaya konur; Android paylaşım sayfası açılır, dosyayı Drive'a ya da Dosyalar'a kaydet. Kaydettiğin yeri unutma.
+- Ayarlar → **Yedek al**: bütün ziyaret, istek ve notların tek bir dosyaya konur; Android paylaşım sayfası açılır, dosyayı Drive'a ya da Dosyalar'a kaydet. Kaydettiğin yeri unutma.
 - Ayda bir ve her büyük gezinin sonunda yedek al. **Uygulamayı silmeden ya da telefon değiştirmeden önce mutlaka yedek al**: uygulama silinince kayıtlar da silinir, Google yedeğine gitmez.
+- Defterim'in altında ve Ayarlar'da **son yedek satırı** durur: hiç almadıysan “Henüz yedek almadın.”, aldıysan tarihi ya da kaç gün önce olduğu ve defterin o günden sonra değişip değişmediği. Defterin değişmişse ve yedeğin 30 günlük ya da daha eskiyse satır kırmızı olur. Uygulama dosyayı nereye kaydettiğini, dosyanın hâlâ durup durmadığını bilemez.
 - **Geri yükle** dosyayı seçtirir ve önce ne değişeceğini gösterir; onaylamadan hiçbir şey değişmez. Geri yükleme birleştirmez, **değiştirir**: defterindekilerin yerine yedektekiler gelir. Bozuk dosya geri yüklenmez.
+- **1.9.0 ile defterin biçimi değişti.** 1.9.0'da aldığın yedeği 1.8.0 ve öncesi açamaz. Eski sürümde aldığın yedek 1.9.0'da açılır ve yeni biçime çevrilerek yüklenir.
+- 1.9.0 ilk açılışta eski defterini yeni biçime çevirir; önce eski dosyanın birebir kopyasını telefonda, uygulamanın kendi klasöründe saklar. Uygulamayı silersen bu kopya da silinir; yedeğin yerini tutmaz.
 
 ## Uygulamanın saklamadıkları
 Konumun saklanmaz, yalnızca o anki sıralama için bellekte durur. Arama metni ve süzgeçler uygulama kapanınca unutulur. Hesap, reklam ya da analitik yok; uygulamanın internet izni de yok.
@@ -57,6 +68,7 @@ Konumun saklanmaz, yalnızca o anki sıralama için bellekte durur. Arama metni 
 ## Sorun olursa
 - “Kaydedilemedi.” çubuğu çıkarsa “Yeniden dene”ye dokun; sürerse hemen yedek al.
 - Defterim'de “Kayıt dosyası okunamadı” uyarısı çıkarsa uygulamayı silme; eski dosya korunur. Durumu bildir.
+- Defterim'de “Defter yeni biçime geçirilemedi…” uyarısı çıkarsa uygulamayı silme; kayıtların duruyor ama yaptığın değişiklikler kaydedilmez. Uygulamayı kapatıp yeniden aç; uyarı sürerse bildir.
 - Konum gelmiyorsa telefonun Konum ayarının açık olduğuna ve izne bak; açık havada yeniden dene.
 - Haritalar açılmıyorsa telefonda Google Haritalar'ın kurulu olduğuna ve internetin açık olduğuna bak.
 - Bir kaydın bilgisi yanlış ya da eskiyse o kaydın altındaki “Hata bildir”e dokun.

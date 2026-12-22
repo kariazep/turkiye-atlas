@@ -8,8 +8,8 @@ export const JOURNAL_LISTS = ['visited', 'wished'] as const;
 export type JournalList = (typeof JOURNAL_LISTS)[number];
 
 export interface JournalViewState {
-  // null: Defterim henüz hazır defterle gösterilmedi. İlk gösterimde deftere göre bir kez belirlenir (openList), sonra
-  // yalnızca kullanıcının dokunuşuyla değişir.
+  // null: Defterim henüz listelenecek bir kayıtla gösterilmedi (defter yükleniyor ya da boş). Kayıt varken ilk
+  // gösterimde deftere göre bir kez belirlenir (openList), sonra yalnızca kullanıcının dokunuşuyla değişir.
   readonly section: JournalList | null;
   readonly kind: KindFilter;
 }

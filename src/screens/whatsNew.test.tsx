@@ -45,6 +45,7 @@ describe('Yenilikler ekranı', () => {
   it('ekran gerçek releases.json satırlarını gösterir', () => {
     const markup = renderToStaticMarkup(<WhatsNewScreen />);
     expect(markup).toContain('>Yenilikler</h1>');
+    expect(markup).toContain('1.9.0 · veri tarihi 22.12.2026 · 0 yeni, 0 güncellenen kayıt');
     expect(markup).toContain('1.7.0 · veri tarihi 21.12.2026 · 74 yeni, 0 güncellenen kayıt');
   });
 

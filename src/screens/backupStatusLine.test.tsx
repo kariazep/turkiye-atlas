@@ -133,4 +133,18 @@ describe('satırın yeri', () => {
       expect(render(screen, saved(TODAY, journal), LOADING_STATE)).not.toMatch(/Son yedek|Henüz yedek/);
     }
   });
+
+  it('defter dosyası okunamadıysa iki ekranda da satır çizilmez; öteki bildirimlerde çizilir', () => {
+    for (const screen of [<SettingsScreen />, <JournalScreen />]) {
+      // Okunamayan defter boş görünür; sonradan eklenen işaret de yalnızca bellektedir.
+      for (const shown of [EMPTY_JOURNAL, journal]) {
+        for (const prefs of [EMPTY_PREFS, saved(daysAgo(40), shown), saved(daysAgo(40), addVisit(shown, 'yer', '23-hazar-golu', '2026-10-02'))]) {
+          expect(render(screen, prefs, readyState(shown, 'load-failed'))).not.toMatch(/Son yedek|Henüz yedek|>Yedek al<\/a>/);
+        }
+      }
+      for (const notice of ['from-previous', 'migration-blocked'] as const) {
+        expect(render(screen, EMPTY_PREFS, readyState(journal, notice))).toContain('>Henüz yedek almadın.</p>');
+      }
+    }
+  });
 });
