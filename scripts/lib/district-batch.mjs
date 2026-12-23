@@ -5,9 +5,11 @@ import { SIMPLIFY_TOLERANCE, buildDistrictMap, serializeDistrictMap } from './di
 import { BETWEEN_PROVINCES_MS } from './map-batch.mjs';
 import { districtPaths, isoForPlate, provinceName } from './plates.mjs';
 
-// Boyut bütçesi (bayt). Aşım işi durdurmaz; çizim eşiğini büyütme kararı bu sayılarla verilir.
+// Boyut bütçesi (bayt). Aşım işi durdurmaz; çizim eşiğini büyütme kararı bu sayılarla verilir. 81 ilin toplamı 0,25 birimlik
+// eşikle 1,21 MB tuttu; sınır, eşik büyütülmeden sonraki yenilemelere de pay kalsın diye 1,3 MB'dır. Depodaki dosyaları
+// district-files.test.mjs sınar.
 export const MAX_FILE_BYTES = 60 * 1024;
-export const MAX_TOTAL_BYTES = Math.round(1.2 * 1024 * 1024);
+export const MAX_TOTAL_BYTES = Math.round(1.3 * 1024 * 1024);
 // Yalnızca boyutu ölçülen daha kaba eşik: bütçe yine de aşılırsa yeni bir çekim yapmadan yetip yetmeyeceği görülür.
 export const TRIAL_TOLERANCES = [0.3];
 

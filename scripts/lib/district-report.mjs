@@ -110,10 +110,12 @@ export function reportProvince({ province, map, bytes, records, projection, prov
   };
 }
 
-// Eksik ya da kaymış çizimin sınırları (harita birimi). 23.12.2026'da 42 ilde ölçülen uç değerler: ağırlık merkezi farkı
-// 4,6 (İstanbul; deniz payı), alan oranı 0,79 (Bilecik) – 1,14 (Edirne), kaydın ilçesine uzaklığı 1,5 (Ağrı Dağı). Türkiye
-// çizimi kaba olduğu için fark sıfır olmaz.
-export const FILE_LIMITS = { centerOffset: 6, areaRatio: [0.7, 1.3], recordUnits: 2 };
+// Eksik ya da kaymış çizimin sınırları (harita birimi). 23.12.2026'da 81 ilde ölçülen uç değerler: ağırlık merkezi farkı
+// 7,4 (Siirt), 4,6 (İstanbul; deniz payı), 4,5 (Mardin), ortanca 1,6; alan oranı 0,79 (Bilecik) – 1,27 (Uşak); kaydın ilçesine
+// uzaklığı 1,5 (Ağrı Dağı). Türkiye çizimi kaba olduğu için fark sıfır olmaz: Siirt'te ilçe çizimi doğrudur, Türkiye
+// haritasındaki ilin doğu ucu yanlıştır. Sınır Siirt'i geçirecek, 10 birimlik kaymayı yakalayacak kadardır; daha küçük
+// kaymayı kayıtların uzaklığı ve komşu illerin ortak sınırı gösterir.
+export const FILE_LIMITS = { centerOffset: 8, areaRatio: [0.7, 1.3], recordUnits: 2 };
 
 /**
  * Çizimin yayına girmesini engelleyen sorunlar; sağlamsa boş.

@@ -50,7 +50,7 @@ describe('ilçe raporu', () => {
   it('metin sayıları, sınır aşımını, eşleşmeyen adları, uzak kayıtları ve eksik illeri yazar', () => {
     const text = formatDistrictReport([report], [{ plate: 34, name: 'İstanbul', reason: 'dosya yok' }]);
     expect(text).toContain('| 23 Elazığ | 4 | 61,0 KB (!) |');
-    expect(text).toContain('Toplam: 1 il, 4 ilçe, 61,0 KB (sınır 1228,8 KB).');
+    expect(text).toContain('Toplam: 1 il, 4 ilçe, 61,0 KB (sınır 1331,2 KB).');
     expect(text).toContain('Konumlu kayıt 5: ilçesinde 1, 0,6 birim yakınında 1, uzak 2, ilçe adı eşleşmeyen 1.');
     expect(text).toContain('- 23 Elazığ: Merkez / Ovacık');
     expect(text).toMatch(/- yanlis-ilce: "Palu" ilçesine \d+,\d\d birim .* bulunduğu ilçe: Ağın/);
