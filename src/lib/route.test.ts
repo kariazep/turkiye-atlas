@@ -175,6 +175,20 @@ describe('Harita rotası', () => {
   });
 });
 
+describe('Yol üstü rotası', () => {
+  it("#/yol-ustu ayrıştırılır ve yazılır; mantıksal üstü Harita'dır", () => {
+    expect(parseRoute('#/yol-ustu')).toEqual({ name: 'corridor' });
+    expect(formatRoute({ name: 'corridor' })).toBe('#/yol-ustu');
+    expect(parentRoute({ name: 'corridor' })).toEqual({ name: 'map' });
+  });
+
+  it('bozuk adresler ana ekrana düşer; seçimler adrese yazılmaz', () => {
+    for (const hash of ['#/yol-ustu/', '#/yol-ustu/23/6', '#/yol-ustu?a=23', '#/yol-üstü', '#yol-ustu']) {
+      expect(parseRoute(hash), hash).toEqual(NEARBY);
+    }
+  });
+});
+
 describe('Arama rotası', () => {
   it('#/ara ayrıştırılır ve yazılır; gidiş-dönüş güvenlidir', () => {
     expect(parseRoute('#/ara')).toEqual({ name: 'search' });

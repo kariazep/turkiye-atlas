@@ -12,6 +12,7 @@ import type { PrefsController } from './lib/prefs/controller';
 import { PrefsProvider } from './lib/prefs/react';
 import { ProvinceViewProvider } from './lib/provinceViewState';
 import { SearchProvider } from './lib/searchState';
+import { CorridorScreen } from './screens/CorridorScreen';
 import { FaqScreen } from './screens/FaqScreen';
 import { HelpScreen } from './screens/HelpScreen';
 import { JournalScreen } from './screens/JournalScreen';
@@ -71,6 +72,9 @@ function CurrentScreen() {
   }
   if (route.name === 'map') {
     return <MapScreen />;
+  }
+  if (route.name === 'corridor') {
+    return <CorridorScreen />;
   }
   if (route.name === 'journal') {
     return <JournalScreen />;

@@ -1,9 +1,10 @@
-// Harita föyü: ilin, il ve komşularının ya da Yakınımda'nın haritasını, uygulamanın hesabıyla (src/lib/map/) tek başına
+// Harita föyü: ilin, il ve komşularının, Yakınımda'nın ya da Yol üstü'nün haritasını, uygulamanın hesabıyla (src/lib/map/) tek başına
 // açılan bir SVG dosyasına çizer; telefon olmadan iğne yerlerine, kümelere ve adlara bakmak içindir. Kullanım:
 //   node scripts/map-sheet.ts <plaka> [gezilecek|mekanlar] [--district <ilçe>] [seçenekler]
 //   node scripts/map-sheet.ts <plaka> --neighbors [--states] [--theme …] [--out …]
 //   node scripts/map-sheet.ts --near <enlem>,<boylam> [--radius <km>] [seçenekler]
-//     --radius <km>         Yakınımda'nın yarıçapı (varsayılan 20)
+//   node scripts/map-sheet.ts --corridor <plaka>,<plaka> [--radius <km>] [seçenekler]
+//     --radius <km>         Yakınımda'nın yarıçapı (varsayılan 20) ya da güzergâha yakınlık (varsayılan 25)
 //     --districts <klasör>  ilçe çizimlerinin klasörü (<plaka>.json); verilmezse yedek çizim
 //     --district <ilçe>     ilçe seçili görünüm; adı kayıtlardaki gibidir (ör. Palu)
 //     --theme light|dark    renk takımı (varsayılan light)
@@ -21,14 +22,16 @@ import { PLACE_ICON_PATHS, VENUE_ICON_PATHS } from '../src/components/kindIconPa
 import type { AtlasPlace, AtlasVenue } from '../src/data/atlas/types.ts';
 import { findDistrict, parseDistrictMap, type DistrictMap } from '../src/data/districtMap.ts';
 import { provinces } from '../src/data/provinces.ts';
+import { centerOf } from '../src/data/provinceGraph.ts';
 import type { Coordinates } from '../src/lib/distance.ts';
 import { CLUSTER_SIZE, PIN_SIZE, POSITION_DOT_SIZE, POSITION_RING_SIZE } from '../src/lib/map/constants.ts';
+import { corridorBaseBox, corridorFrame, corridorNames } from '../src/lib/map/corridor.ts';
 import { groundPlates, resolveGround, type GroundRequest } from '../src/lib/map/ground.ts';
 import { districtBaseBox, provinceBaseBox, toMapItems, type MapItem } from '../src/lib/map/items.ts';
 import { NAME_SIZE, SQUARE_SIZE } from '../src/lib/map/names.ts';
 import { NEARBY_FRAME, nearbyBaseBox } from '../src/lib/map/nearby.ts';
 import { neighborhoodOf } from '../src/lib/map/neighborhood.ts';
-import { circleShape, mapScene, type MapCircle, type MapScene } from '../src/lib/map/scene.ts';
+import { circleShape, linePoints, mapScene, type MapCircle, type MapScene } from '../src/lib/map/scene.ts';
 import { frameFor, scaleBar, type Box, type Frame, type MapView, type XY } from '../src/lib/map/view.ts';
 import { emptyZoom, layoutMap, tapMark, type PlacedMark } from '../src/lib/map/zoom.ts';
 import { foldTr } from '../src/lib/turkish.ts';
@@ -53,13 +56,15 @@ interface Sheet {
   readonly district?: string;
   // Yakınımda'nın konumu ve yarıçapı.
   readonly circle?: MapCircle;
+  // Yol üstü'nün zinciri.
+  readonly chain?: readonly number[];
 }
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const SECTIONS = { gezilecek: 'places', mekanlar: 'venues' } as const;
 // theme.css'te takımın bloğunu açan satır.
 const THEMES: Readonly<Record<string, string>> = { light: '@theme {', dark: ":root[data-theme='dark'] {" };
-const USAGE = 'Kullanım: node scripts/map-sheet.ts <plaka> [gezilecek|mekanlar] [--district <ilçe>] | <plaka> --neighbors | --near <enlem>,<boylam> [--radius <km>] [--districts <klasör>] [--theme light|dark] [--zoom <sayı>] [--states] [--out <klasör>]';
+const USAGE = 'Kullanım: node scripts/map-sheet.ts <plaka> [gezilecek|mekanlar] [--district <ilçe>] | <plaka> --neighbors | --near <enlem>,<boylam> [--radius <km>] | --corridor <plaka>,<plaka> [--radius <km>] [--districts <klasör>] [--theme light|dark] [--zoom <sayı>] [--states] [--out <klasör>]';
 // Haritanın çevresindeki boşluk, üstündeki sayı satırı ve altındaki ölçek çubuğu.
 const MARGIN = 24;
 const HEADER = 28;
@@ -135,6 +140,11 @@ function scaleSvg(view: MapView, { height }: Frame, colors: Palette): string[] {
 function circleSvg(circle: MapCircle, view: MapView, colors: Palette): string {
   const { x, y, rx, ry } = circleShape(view, circle);
   return `<ellipse cx="${px(x)}" cy="${px(y)}" rx="${px(rx)}" ry="${px(ry)}" fill="none" stroke="${colors.ink}" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+}
+
+// Güzergâh çizgisi.
+function lineSvg(chain: readonly number[], view: MapView, colors: Palette): string {
+  return `<polyline points="${linePoints(view, chain.map(centerOf))}" fill="none" stroke="${colors.ink}" stroke-width="1.5" stroke-dasharray="5 4"/>`;
 }
 
 // Konum noktası ve (bir işaretin altındaysa) çerçevede kırpılan halkası.
@@ -228,14 +238,18 @@ function provinceSheet(plate: number, section: string, district: string | undefi
   return { ...sheet, items, baseBox: districtBaseBox(shape, items) ?? provinceBox, district };
 }
 
-// src/data/atlas/nearby.ts'in burada kullanılan parçası.
+// src/data/atlas/nearby.ts'in ve src/lib/corridor.ts'in burada kullanılan parçaları.
 interface NearbyModule {
   nearbyRecords: (origin: Coordinates, radiusKm: number) => readonly { entry: Entry }[];
 }
+interface CorridorModule {
+  suggestChain: (from: number, to: number) => number[];
+  corridorRecords: (chain: readonly number[], nearKm: number) => readonly { entry: Entry }[];
+}
 
-// Kayıtları ekranın kendi işlevi seçer. O modül atlası Vite ile yüklediği için (import.meta.glob) Vite'tan geçer; sunucu
-// dinlemez, ağa çıkmaz.
-async function loadNearby(): Promise<NearbyModule> {
+// Kayıtları ekranın kendi işlevi seçer. O modüller atlası Vite ile yüklediği için (import.meta.glob) Vite'tan geçer;
+// sunucu dinlemez, ağa çıkmaz.
+async function loadModule<T>(path: string): Promise<T> {
   const { createServer } = await import('vite');
   const server = await createServer({
     root,
@@ -246,7 +260,7 @@ async function loadNearby(): Promise<NearbyModule> {
     optimizeDeps: { noDiscovery: true },
   });
   try {
-    return (await server.ssrLoadModule('/src/data/atlas/nearby.ts')) as NearbyModule;
+    return (await server.ssrLoadModule(path)) as T;
   } finally {
     await server.close();
   }
@@ -259,7 +273,7 @@ async function nearbySheet(near: string, radius: string): Promise<Sheet> {
     throw new Error(USAGE);
   }
   const center = { lat, lon };
-  const { nearbyRecords } = await loadNearby();
+  const { nearbyRecords } = await loadModule<NearbyModule>('/src/data/atlas/nearby.ts');
   const items = itemsOf(nearbyRecords(center, radiusKm).map(({ entry }) => entry));
   if (items.length === 0) {
     throw new Error(`Bu yarıçapta kayıt yok: ${near}, ${radius} km`);
@@ -274,11 +288,33 @@ async function nearbySheet(near: string, radius: string): Promise<Sheet> {
   };
 }
 
+async function corridorSheet(ends: string, near: string): Promise<Sheet> {
+  const plates = ends.split(',').map(Number);
+  const [from, to] = plates;
+  const nearKm = Number(near);
+  const known = plates.every((plate) => provinces.some((province) => province.plate === plate));
+  if (plates.length !== 2 || from === to || !known || !(nearKm > 0)) {
+    throw new Error(USAGE);
+  }
+  const { suggestChain, corridorRecords } = await loadModule<CorridorModule>('/src/lib/corridor.ts');
+  const chain = suggestChain(from, to);
+  const items = itemsOf(corridorRecords(chain, nearKm).map(({ entry }) => entry));
+  return {
+    name: `harita-yol-ustu-${from}-${to}-${nearKm}km`,
+    items,
+    baseBox: corridorBaseBox(chain, items),
+    frame: corridorFrame(chain),
+    ground: { type: 'auto' },
+    chain,
+  };
+}
+
 async function main(): Promise<void> {
   const { values, positionals } = parseArgs({
     allowPositionals: true,
     options: {
       near: { type: 'string' },
+      corridor: { type: 'string' },
       radius: { type: 'string' },
       districts: { type: 'string' },
       district: { type: 'string' },
@@ -291,11 +327,11 @@ async function main(): Promise<void> {
   });
   const steps = Number(values.zoom);
   const plate = Number(positionals[0]);
-  // Birbirine karışan kipler: yarıçap yalnızca Yakınımda'nın, ilçe yalnızca il haritasınındır.
+  // Birbirine karışan kipler: yarıçap yalnızca Yakınımda'nın ve Yol üstü'nün, ilçe yalnızca il haritasınındır.
   const mixed =
-    values.near === undefined
+    values.near === undefined && values.corridor === undefined
       ? values.radius !== undefined || (values.neighbors && values.district !== undefined)
-      : positionals.length > 0 || values.neighbors || values.district !== undefined;
+      : (values.near !== undefined && values.corridor !== undefined) || positionals.length > 0 || values.neighbors || values.district !== undefined;
   if (mixed || !Object.hasOwn(THEMES, values.theme) || !Number.isInteger(steps)) {
     throw new Error(USAGE);
   }
@@ -308,11 +344,13 @@ async function main(): Promise<void> {
   }
 
   const sheet =
-    values.near === undefined
-      ? provinceSheet(plate, positionals[1] ?? 'gezilecek', values.district, values.districts)
-      : await nearbySheet(values.near, values.radius ?? '20');
+    values.near !== undefined
+      ? await nearbySheet(values.near, values.radius ?? '20')
+      : values.corridor !== undefined
+        ? await corridorSheet(values.corridor, values.radius ?? '25')
+        : provinceSheet(plate, positionals[1] ?? 'gezilecek', values.district, values.districts);
 
-  const { items, baseBox, frame, ground: request, district, circle } = sheet;
+  const { items, baseBox, frame, ground: request, district, circle, chain } = sheet;
   let zoom = emptyZoom('');
   let layout = layoutMap(items, zoom, baseBox, frame);
   for (let step = 0; step < steps; step += 1) {
@@ -330,6 +368,7 @@ async function main(): Promise<void> {
     ground: resolveGround(request, plates.map((plate) => readDistricts(values.districts, plate, request.type === 'province'))),
     district,
     position: circle?.center,
+    namedPlates: chain && corridorNames(chain),
     view,
     frame,
     marks,
@@ -347,7 +386,7 @@ async function main(): Promise<void> {
     ...(values.theme === 'light' ? [] : [values.theme]),
   ].join('-');
   const position = positionSvg(scene, colors);
-  const clipped = [...groundSvg(scene, view, colors), ...(circle ? [circleSvg(circle, view, colors)] : []), ...position.ring];
+  const clipped = [...groundSvg(scene, view, colors), ...(circle ? [circleSvg(circle, view, colors)] : []), ...(chain ? [lineSvg(chain, view, colors)] : []), ...position.ring];
   const above = [
     ...position.dot,
     ...marks.flatMap((mark) => markSvg(mark, values.states && mark.members.length === 1 ? pins++ % 3 : 0, colors)),

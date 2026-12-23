@@ -28,6 +28,21 @@ describe('haritadaki adların yeri', () => {
     expect(texts([area('Beykoz', 100, 100)], marks)).toEqual(['Beykoz']);
   });
 
+  it('adı yazılmayan merkezin karesi yer kaplamaz; yazılan merkezin karesine ad binmez', () => {
+    // Ankara'nın altı, üstü ve yanları komşu merkezlerle dolu: önce gelen ad yine yazılır, altında kalan merkez yazılmaz.
+    const around = [center('B', 100, 112), center('C', 100, 88), center('D', 125, 100), center('E', 75, 100)];
+    const placed = placeNames([center('Ankara', 100, 100), ...around], [], frame, 1);
+    expect(placed[0].text).toBe('Ankara');
+    expect(placed.map(({ text }) => text)).not.toContain('B');
+    const written = [center('Ankara', 100, 100), ...around].filter(({ text }) => placed.some((name) => name.text === text));
+    for (const { text, x, y } of placed) {
+      for (const square of written) {
+        const apart = Math.abs(x - square.x) >= nameWidth(text, NAME_SIZE) / 2 + 3 || Math.abs(y - square.y) >= NAME_SIZE / 2 + 3;
+        expect(apart, `${text} ${square.text}`).toBe(true);
+      }
+    }
+  });
+
   it('adlar birbirine binmez, önce gelen yerini korur; sığmayan yazılmaz', () => {
     const near = [area('Karakoçan', 100, 100), area('Kovancılar', 104, 103)];
     const placed = placeNames(near, [], frame, 1);
@@ -45,7 +60,13 @@ describe('haritadaki adların yeri', () => {
   });
 
   it('ad çerçeveden taşmaz; büyük yazıda daha çok yer ister', () => {
-    expect(texts([area('Kahramanmaraş', 0, 0)])).toEqual([]);
+    // Kenara yakın noktanın adı çerçeveye sığacak kadar içeri kayar; çerçeveden geniş ad yazılmaz.
+    for (const x of [0, frame.width]) {
+      const [name] = placeNames([area('Kahramanmaraş', x, 140)], [], frame, 1);
+      const half = nameWidth('Kahramanmaraş', NAME_SIZE) / 2;
+      expect(name.x).toBeCloseTo(x === 0 ? half : frame.width - half, 9);
+    }
+    expect(texts([area('Kahramanmaraş '.repeat(5), 0, 140)])).toEqual([]);
     const width = nameWidth('Şanlıurfa', NAME_SIZE);
     expect(texts([area('Şanlıurfa', width / 2 + 1, 140)])).toEqual(['Şanlıurfa']);
     expect(placeNames([area('Şanlıurfa', width / 2 + 1, 140)], [], frame, 1.3)[0]?.x).not.toBe(width / 2 + 1);

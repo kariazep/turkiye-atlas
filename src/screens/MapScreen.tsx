@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, type RefObject } from 'react';
 import { Chip, ChipGroup } from '../components/Chip';
+import { RecordRow } from '../components/RecordRow';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
 import { countRecords, getAtlas, sortByName } from '../data/atlas/lookup';
 import type { AtlasFile } from '../data/atlas/types';
@@ -15,7 +16,7 @@ import { useMapView } from '../lib/mapViewState';
 import { Link } from '../lib/navigation';
 import { appearanceOf } from '../lib/prefs/prefs';
 import { usePrefs } from '../lib/prefs/react';
-import { DEFAULT_SECTION, type Route } from '../lib/route';
+import { CORRIDOR_ROUTE, DEFAULT_SECTION, type Route } from '../lib/route';
 import { toUpperTr } from '../lib/turkish';
 import { strings } from '../strings';
 
@@ -97,6 +98,9 @@ export function MapScreen() {
             </div>
           )}
           <p className="px-margin pt-3 font-sans text-meta text-ink-muted">{strings.map.source}</p>
+          <ul className="mt-5 border-t border-divider">
+            <RecordRow to={CORRIDOR_ROUTE} name={strings.corridor.title} meta={strings.corridor.entryMeta} />
+          </ul>
         </>
       ) : null}
     </Screen>

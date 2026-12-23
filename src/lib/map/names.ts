@@ -57,13 +57,17 @@ const circleMeets = (center: XY, radius: number, rect: Rect) =>
     Math.max(0, Math.abs(center.y - rect.y) - rect.halfHeight),
   ) < radius;
 
-// Noktanın çevresinde, ona değmeyen dört yer: altı, üstü, sağı, solu.
-const around = ({ x, y }: XY, halfWidth: number, halfHeight: number, clearance: number): XY[] => [
-  { x, y: y + clearance + halfHeight },
-  { x, y: y - clearance - halfHeight },
-  { x: x + clearance + halfWidth, y },
-  { x: x - clearance - halfWidth, y },
-];
+// Noktanın çevresinde, ona değmeyen dört yer: altı, üstü, sağı, solu. Kenara yakın noktanın altındaki ve üstündeki ad
+// çerçeveye sığacak kadar içeri kayar.
+function around({ x, y }: XY, halfWidth: number, halfHeight: number, clearance: number, { width }: Frame): XY[] {
+  const inside = Math.min(Math.max(x, halfWidth), width - halfWidth);
+  return [
+    { x: inside, y: y + clearance + halfHeight },
+    { x: inside, y: y - clearance - halfHeight },
+    { x: x + clearance + halfWidth, y },
+    { x: x - clearance - halfWidth, y },
+  ];
+}
 
 // Ad, işaretin noktadan uzak yanına geçmez: Boğaz'ın doğusundaki ilçenin adı batısına yazılmaz. Nokta işaretin
 // ortasındaysa (birkaç piksel) dört yan da olur.
@@ -74,10 +78,9 @@ const isOnSameSide = (mark: XY, point: XY, spot: XY) =>
 export function placeNames(anchors: readonly NameAnchor[], marks: readonly Obstacle[], frame: Frame, textScale: number): PlacedName[] {
   const size = NAME_SIZE * textScale;
   const halfHeight = size / 2 + 1;
-  const squares = anchors
-    .filter(({ square }) => square)
-    .map(({ x, y }): Rect => ({ x, y, halfWidth: SQUARE_SIZE / 2, halfHeight: SQUARE_SIZE / 2 }));
+  // Yazılan adlar ve onların kareleri. Adı yazılmayan merkezin karesi de çizilmez, yer kaplamaz.
   const taken: Rect[] = [];
+  const squares: Rect[] = [];
   const placed = new Set<string>();
   const isFree = (rect: Rect) =>
     rect.x - rect.halfWidth >= 0 &&
@@ -92,21 +95,31 @@ export function placeNames(anchors: readonly NameAnchor[], marks: readonly Obsta
     if (insteadOf !== undefined && placed.has(insteadOf)) {
       return [];
     }
+    const ownSquare: Rect | null = square ? { x, y, halfWidth: SQUARE_SIZE / 2, halfHeight: SQUARE_SIZE / 2 } : null;
+    // Karesi önceki bir adın altında kalan merkez yazılmaz.
+    if (ownSquare && taken.some((other) => rectsMeet(other, ownSquare))) {
+      return [];
+    }
     const halfWidth = nameWidth(text, size) / 2;
     // Noktanın üstünü örten işaretler: ad onların altına, olmazsa üstüne ya da yanına geçer.
     const covering = marks.filter((mark) => Math.hypot(mark.x - x, mark.y - y) < clearanceOf(mark) + halfHeight);
     const candidates: XY[] = [
       ...(square ? [] : [{ x, y }]),
-      ...around({ x, y }, halfWidth, halfHeight, SQUARE_SIZE / 2 + GAP),
+      ...around({ x, y }, halfWidth, halfHeight, SQUARE_SIZE / 2 + GAP, frame),
       ...covering.flatMap((mark) =>
-        around(mark, halfWidth, halfHeight, clearanceOf(mark)).filter((spot) => isOnSameSide(mark, { x, y }, spot)),
+        around(mark, halfWidth, halfHeight, clearanceOf(mark), frame).filter((spot) => isOnSameSide(mark, { x, y }, spot)),
       ),
     ];
-    const spot = candidates.map((point): Rect => ({ ...point, halfWidth, halfHeight })).find(isFree);
+    const spot = candidates
+      .map((point): Rect => ({ ...point, halfWidth, halfHeight }))
+      .find((rect) => isFree(rect) && !(ownSquare && rectsMeet(ownSquare, rect)));
     if (!spot) {
       return [];
     }
     taken.push(spot);
+    if (ownSquare) {
+      squares.push(ownSquare);
+    }
     placed.add(key);
     return [{ key, text, x: spot.x, y: spot.y }];
   });

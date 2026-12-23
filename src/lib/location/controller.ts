@@ -8,7 +8,7 @@
 // - Yenileme başarısız olsa da son iyi konum bellekte kalır.
 // - Emniyet: açılış yoklaması 3 saniyede dönmezse düğme gösterilir (prompt); konum isteği 40 saniyede
 //   sonuçlanmazsa zaman aşımı sayılır. Ekran hiçbir zaman çıkışsız kalmaz.
-import type { NearbyFilters } from '../../data/atlas/nearby';
+import { DEFAULT_FILTERS, type NearbyFilters } from '../../data/atlas/nearby';
 import { errorKindOf, type Fix, type LocationErrorKind, type LocationSource, type PermissionCheck } from './source';
 
 export type LocationStatus = 'idle' | 'prompt' | 'denied' | 'off' | 'locating' | 'ready' | 'error';
@@ -35,15 +35,6 @@ export interface LocationState {
 export const RADIUS_OPTIONS = [5, 20, 50, 100] as const;
 export type RadiusKm = (typeof RADIUS_OPTIONS)[number];
 export const DEFAULT_RADIUS_KM: RadiusKm = 20;
-
-// Süzgeç seçenekleri, ekrandaki sırayla.
-export const NEARBY_KINDS: readonly NearbyFilters['kind'][] = ['all', 'yer', 'mekan'];
-export const NEARBY_STATUSES: readonly NearbyFilters['status'][] = ['all', 'unvisited', 'wished'];
-export const DEFAULT_FILTERS: NearbyFilters = Object.freeze({ kind: 'all', status: 'all' });
-
-export function isDefaultFilters(filters: NearbyFilters): boolean {
-  return filters.kind === 'all' && filters.status === 'all';
-}
 
 // Öne gelişte konumun yenilenmesi için gereken en az yaş.
 export const STALE_AFTER_MS = 60_000;

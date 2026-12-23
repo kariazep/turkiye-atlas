@@ -18,6 +18,7 @@ import type { NearbyFilters } from './data/atlas/nearby';
 import type { BackupError } from './lib/backup/backup';
 import type { JournalNotice, UndoLabel } from './lib/journal/controller';
 import type { JournalList } from './lib/journalViewState';
+import { groupThousands } from './lib/distance';
 import type { MarkAction } from './lib/map/zoom';
 import type { StatusFilter } from './lib/search';
 import type { MatchTier } from './lib/searchCore';
@@ -450,6 +451,34 @@ export const strings = {
     mergedStopsMark: (first: number) => `${first}+`,
     // Ölçek çubuğu: "500 m", "5 km".
     scale: (meters: number) => (meters < 1000 ? `${meters} m` : `${meters / 1000} km`),
+  },
+  // Yol üstü (iki il arasındaki güzergâha yakın kayıtlar). Çiplerin metinleri Yakınımda'dakilerle ortaktır.
+  corridor: {
+    title: 'Yol üstü',
+    // Harita sekmesindeki giriş satırının ek bilgisi.
+    entryMeta: 'İki il arasında, yol boyunca kayıtlar',
+    // "74 KAYIT · YAKLAŞIK 636 KM".
+    countLabel: (count: number, km: number) => `${count} KAYIT${SEPARATOR}YAKLAŞIK ${groupThousands(Math.round(km))} KM`,
+    from: 'Nereden',
+    to: 'Nereye',
+    choose: 'İl seç',
+    prompt: 'Nereden nereye gittiğini seç; yol boyunca atlastaki kayıtları göstereyim.',
+    // Zincirdeki illerin listesinin erişilebilir adı.
+    chainLabel: 'Güzergâhtaki iller',
+    removeProvince: (name: string) => `${name}: güzergâhtan çıkar`,
+    addProvince: 'İl ekle',
+    backToSuggestion: 'Öneriye dön',
+    nearLabel: 'Güzergâha yakınlık',
+    nearOption: (km: number) => `${km} km`,
+    // Grup başlığı "MALATYA · 8", listesinin okunuşu "Yol üstü, Malatya".
+    groupLabel: (name: string, count: number) => `${toUpperTr(name)}${SEPARATOR}${count}`,
+    groupListLabel: (name: string) => `Yol üstü, ${name}`,
+    // "81. km · güzergâhtan 1,4 km · Tarihî alan ve yapı".
+    rowMeta: (km: number, distance: string, kindName: string) =>
+      `${km}. km${SEPARATOR}güzergâhtan ${distance}${SEPARATOR}${kindName}`,
+    note: 'Güzergâh, il merkezlerini birleştiren çizgidir; gerçek yol değildir.',
+    empty: 'Bu güzergâhta seçtiğin yakınlıkta kayıt yok.',
+    widen: 'Yakınlığı 50 km yap',
   },
   journal: {
     title: 'Defterim',

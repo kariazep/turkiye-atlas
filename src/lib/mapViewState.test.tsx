@@ -17,7 +17,7 @@ describe('harita görünümü deposu', () => {
     unsubscribe();
     store.setZoom('bir', two);
     expect(listener).toHaveBeenCalledTimes(2);
-    expect(INITIAL_MAP_VIEW).toEqual({ zooms: {}, sectionViews: {}, nearbyView: 'list', mapProvince: null });
+    expect(INITIAL_MAP_VIEW).toMatchObject({ zooms: {}, sectionViews: {}, nearbyView: 'list', mapProvince: null });
     expect(createMapViewStore().getState()).toEqual(INITIAL_MAP_VIEW);
   });
 
@@ -36,7 +36,7 @@ describe('harita görünümü deposu', () => {
       store.setMapProvince(23);
     }
     expect(listener).toHaveBeenCalledTimes(3);
-    expect(store.getState()).toEqual({ zooms: {}, sectionViews: { gezilecek: 'map' }, nearbyView: 'map', mapProvince: 23 });
+    expect(store.getState()).toEqual({ ...INITIAL_MAP_VIEW, sectionViews: { gezilecek: 'map' }, nearbyView: 'map', mapProvince: 23 });
     store.setSectionView('mekanlar', 'map');
     store.setSectionView('gezilecek', 'list');
     store.setMapProvince(null);
@@ -71,6 +71,23 @@ describe('harita görünümü deposu', () => {
     expect(listener).toHaveBeenCalledTimes(1);
     expect(store.getState()).toEqual({ ...INITIAL_MAP_VIEW, zooms: { bir: zoom }, nearbyView: 'map' });
     expect(createMapViewStore().getState().nearbyView).toBe('list');
+  });
+
+  it("Yol üstü'nün seçimleri boş, 25 km ve süzgeçsiz başlar; yalnızca yazılan alan değişir, yeni depoya geçmez", () => {
+    const store = createMapViewStore();
+    const { corridor } = store.getState();
+    expect(corridor).toEqual({
+      from: undefined,
+      to: null,
+      chain: [],
+      nearKm: 25,
+      filters: { kind: 'all', status: 'all' },
+      view: 'list',
+      rowLimit: 60,
+    });
+    store.setCorridor({ from: 23, nearKm: 50 });
+    expect(store.getState()).toEqual({ ...INITIAL_MAP_VIEW, corridor: { ...corridor, from: 23, nearKm: 50 } });
+    expect(createMapViewStore().getState().corridor).toEqual(corridor);
   });
 
   it('sağlayıcı olmadan boş depo gibi çalışır', () => {
