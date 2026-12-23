@@ -6,6 +6,7 @@ import { mount, page } from './dom.testHelper';
 import { CelebrationSheet } from '../components/CelebrationSheet';
 import { FilterSheet } from '../components/FilterSheet';
 import { IntroProvider } from '../components/Intro';
+import { lazyScreen } from '../components/lazyScreen';
 import { DeleteVisit, MarkSheetProvider } from '../components/MarkSheet';
 import type { SheetTarget } from '../components/markSheetLogic';
 import { RecordRow } from '../components/RecordRow';
@@ -70,6 +71,8 @@ import {
   widthProblems,
   type Element,
 } from './a11yRules.testHelper';
+import { BookTitle } from './book/BookTitle';
+import { BookScreen } from './BookScreen';
 import { CorridorScreen, EmptyCorridor } from './CorridorScreen';
 import { FaqScreen } from './FaqScreen';
 import { HelpScreen } from './HelpScreen';
@@ -322,6 +325,33 @@ const yearScreen = (year: number) => <YearScreen year={year} today={sampleNow} /
 const sampleScreen = <JournalScreen today={sampleNow} />;
 const pastDays = readyState(journalWith(visitsOf(27, 'yer', Array<string>(5).fill('2025-12-23'))));
 const yearOf = (year: number, journal = sampleJournal) => draw(yearScreen(year), { journal });
+
+// Kitap: yazdırma ekranının açılması sahtedir; düğmeye dokunulmuş hâli ve kodu yüklenen ekran gerçek istemciyledir.
+const bookScreen = (year: number, print?: () => Promise<void>) => <BookScreen year={year} today={sampleNow} print={print} />;
+const bookOf = (year: number, journal = sampleJournal) => draw(bookScreen(year), { journal });
+async function printedBook(print: () => Promise<void>): Promise<Element> {
+  const unmount = mount(<JournalProvider initialState={sampleJournal}>{bookScreen(2026, print)}</JournalProvider>);
+  await act(async () => void page.descendants().find((node) => node.textContent === strings.book.print && node.nodeName === 'BUTTON')?.dispatch('click'));
+  const root = fromFake(page.body);
+  unmount();
+  return root;
+}
+async function loadingBook(load: () => Promise<typeof BookScreen>): Promise<Element> {
+  const Lazy = lazyScreen(load, { title: ({ year }) => <BookTitle title={String(year)} />, failed: strings.book.loadFailed });
+  const unmount = mount(<Lazy year={2026} />);
+  await act(async () => {});
+  const root = fromFake(page.body);
+  unmount();
+  return root;
+}
+const never = () => new Promise<never>(() => {});
+const BOOK_ACTIONS: Case[] = [
+  ['yazdırma ekranı açıldı', await printedBook(async () => {})],
+  ['yazdırma ekranı açılamadı', await printedBook(() => Promise.reject(new Error('yok')))],
+  ['yazdırma ekranı açılıyor', await printedBook(never)],
+  ['ekranın kodu yükleniyor', await loadingBook(never)],
+  ['ekranın kodu yüklenemedi', await loadingBook(() => Promise.reject(new Error('yok')))],
+];
 
 // Yarışma: verilen turla; tur yoksa giriş.
 const quizScreen = (game: QuizGame | null, world?: World, scope: QuizScope = 'all') =>
@@ -800,6 +830,17 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ['hedef sayfası', openSheet(yearScreen(2026), yearJournal)],
     ['hedef sayfası, hedefsiz', openSheet(yearScreen(2026), emptyJournal)],
   ],
+  bookYear: [
+    ['dolu', bookOf(2026)],
+    ['dolu, en büyük yazı', draw(bookScreen(2026), { journal: sampleJournal, prefs: LARGEST })],
+    ['bu yıl, boş', bookOf(2026, emptyJournal)],
+    ['geçmiş yıl, boş', bookOf(1999)],
+    ['kendi yerinle', bookOf(2026, mixed)],
+    ['önceki kopyadan açılan defter', bookOf(2026, readyState(SAMPLE_JOURNAL, 'from-previous'))],
+    ['kaydetme kapalı', bookOf(2026, readyState(SAMPLE_JOURNAL, 'migration-blocked'))],
+    ...UNREAD.map(([state, journal]): Case => [state, bookOf(2026, journal)]),
+    ...BOOK_ACTIONS,
+  ],
   trips: [
     ['dolu', draw(<TripsScreen />, { journal: allTrips })],
     ['en büyük yazı', draw(<TripsScreen />, { journal: allTrips, prefs: LARGEST })],
@@ -1239,6 +1280,7 @@ const drawnWith = (journal: Journal): Drawn[] => {
     ['passportProvince', 'Elazığ', <ProvincePassportScreen province={elazig} />],
     ['stats', 'sayılar', <StatsScreen />],
     ['year', '2026', yearScreen(2026)],
+    ['bookYear', '2026', bookScreen(2026)],
     ['trips', 'çizelge', <TripsScreen />],
     ['trips', 'takvim', calendarScreen({ year: 2026, month: 10 })],
     ['trip', 'gezi', <TripScreen id={trip} />],
@@ -1507,6 +1549,7 @@ describe('taranan ekranlar', () => {
       text.lastLabel,
       text.topRatedLabel,
       text.monthsLabel,
+      strings.share.sectionLabel,
     ]);
     expect(texts('year: bu yıl, hedefsiz', 'button')).toContain(goal.set);
     expect(texts('year: bu yıl, boş', 'p')).toContain(text.emptyThisYear);
@@ -1711,6 +1754,22 @@ describe('taranan ekranlar', () => {
     }
     expect(at('yalnızca tarihsiz, trip, gezi')).toContain(trips.unknownDayLabel);
     expect(at('boş, trips, çizelge')).toContain(trips.empty);
+  });
+
+  it('kitap: kapak, boş yıl, yazdırmanın sonucu ve ekranın yüklenmesi taramadadır', () => {
+    const { book: text, journal, yearSummary } = strings;
+    const shown = (state: string) => texts(`bookYear: ${state}`, 'p');
+    expect(texts('bookYear: dolu', 'button')).toContain(text.print);
+    expect(texts('bookYear: dolu', 'dt')).toHaveLength(6);
+    expect(shown('bu yıl, boş')).toContain(yearSummary.emptyThisYear);
+    expect(shown('geçmiş yıl, boş')).toContain(yearSummary.emptyPastYear);
+    expect(shown('önceki kopyadan açılan defter')).toContain(journal.notices['from-previous']);
+    expect(shown('okunamayan defter')).toEqual([text.label, journal.notices['load-failed']]);
+    expect(shown('yazdırma ekranı açıldı')).toContain(text.opened);
+    expect(shown('yazdırma ekranı açılamadı')).toContain(text.failed);
+    expect(descendants(rootOf('bookYear: yazdırma ekranı açılıyor')).filter(({ attrs }) => attrs['aria-disabled'] === 'true')).toHaveLength(1);
+    expect(shown('ekranın kodu yükleniyor')).toEqual([text.label]);
+    expect(shown('ekranın kodu yüklenemedi')).toEqual([text.label, text.loadFailed]);
   });
 
   it('sıralama: soru, sonuç, silme onayı, engeller ve kapsam seçimi taramadadır', () => {

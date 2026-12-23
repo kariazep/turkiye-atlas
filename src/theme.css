@@ -80,6 +80,9 @@
   /* Damga: büyük (ilin pasaport sayfası, kutlama) ve küçük (ızgara); src/lib/stampGeometry.ts ile aynıdır */
   --spacing-stamp: 200px;
   --spacing-stamp-small: 72px;
+  /* Kâğıtta, damgası çok yılda küçük damga (YearCover.tsx); azken baskı kuralındaki --spacing-stamp-small geçerlidir */
+  --spacing-stamp-print-many: 36pt;
+  --spacing-stamp-print-most: 22pt;
 
   /* Köşe: çubuklar */
   --radius-bar: 2px;
@@ -96,6 +99,11 @@
       transform: scale(1);
     }
   }
+}
+
+/* Baskının kâğıt boşluğu (gezi kitabı). */
+@page {
+  margin: 16mm 17mm;
 }
 
 @layer base {
@@ -159,6 +167,52 @@
     --color-list-purple: #d6bbe9;
     --color-list-teal: #93d6dd;
     --color-list-brown: #e0b999;
+  }
+
+  /* Baskı (yazdırma ekranı, PDF). Hangi tema, karşıtlık ve yazı boyu seçili olursa olsun kâğıtta açık takım, beyaz zemin ve
+     nokta ölçüleri geçerlidir: seçiciler yukarıdaki takımların hepsidir ve onlardan sonra gelir. Kenar boşluğu @page'dedir.
+     Basılmayan öğeler print:hidden taşır. */
+  @media print {
+    :root,
+    :root[data-contrast='high'],
+    :root[data-theme='dark'],
+    :root[data-theme='dark'][data-contrast='high'] {
+      color-scheme: light;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      --color-paper: #ffffff;
+      --color-paper-alt: #ebe3d0;
+      --color-divider: #d9cdb4;
+      --color-track: #ddd2bc;
+      --color-ink: #22302a;
+      --color-ink-muted: #5c5a4e;
+      --color-accent: #a8321f;
+      --color-on-accent: #ffffff;
+      --color-list-navy: #2f4f7f;
+      --color-list-pine: #2f6b4a;
+      --color-list-mustard: #8f6a12;
+      --color-list-purple: #6f4a86;
+      --color-list-teal: #1f6f78;
+      --color-list-brown: #7a4b2e;
+      /* Sayılı boşlukların birimi (gap-4 = 12 nokta) */
+      --spacing: 3pt;
+      --spacing-margin: 0pt;
+      --spacing-stamp-small: 60pt;
+      --text-title: 62pt;
+      --text-title--line-height: 70pt;
+      --text-heading: 30pt;
+      --text-heading--line-height: 32pt;
+      --text-item: 11.5pt;
+      --text-item--line-height: 15pt;
+      --text-hook: 10.5pt;
+      --text-hook--line-height: 15pt;
+      --text-body: 10.5pt;
+      --text-body--line-height: 15pt;
+      --text-meta: 9pt;
+      --text-meta--line-height: 13pt;
+      --text-label: 8.5pt;
+      --text-label--line-height: 12pt;
+    }
   }
 
   html {

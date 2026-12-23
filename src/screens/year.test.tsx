@@ -12,7 +12,7 @@ import { YearScreen } from './YearScreen';
 
 const LOAD_FAILED = readyState(EMPTY_JOURNAL, 'load-failed');
 const SAMPLE_PROVINCES_2026 = [6, 8, 23, 27, 38, 44, 50, 53, 58, 61];
-const SECTIONS_2026 = ['BU YILIN DAMGALARI', 'YILIN İLK KAYDI', 'YILIN SON KAYDI', 'AYLAR'];
+const SECTIONS_2026 = ['BU YILIN DAMGALARI', 'YILIN İLK KAYDI', 'YILIN SON KAYDI', 'AYLAR', 'PAYLAŞ'];
 
 beforeEach(() => {
   vi.useFakeTimers({ now: new Date(2026, 11, 23, 12) });
@@ -220,7 +220,7 @@ describe('gelecek yıl', () => {
     const root = draw(2027, journal);
     expect(label(root)).toBe('HENÜZ BAŞLAMADI');
     expect(texts(root, 'p')).toContain("2027'de 1 ile gittin, ilk kez.");
-    expect(headings(root)).toEqual(["2027'NİN DAMGALARI", 'YILIN İLK KAYDI', 'YILIN SON KAYDI', 'AYLAR']);
+    expect(headings(root)).toEqual(["2027'NİN DAMGALARI", 'YILIN İLK KAYDI', 'YILIN SON KAYDI', 'AYLAR', 'PAYLAŞ']);
     expect(goalButtons(root)).toEqual(['Hedef koy']);
   });
 });
@@ -260,16 +260,35 @@ describe('kaydı olmayan yıl ve okunamayan defter', () => {
   });
 });
 
+describe('“PAYLAŞ”', () => {
+  const links = (root: Element) => byTag(section(root, 'PAYLAŞ'), 'a').map((link) => [link.attrs.href, textOf(link)]);
+
+  it('sayfanın sonundadır; o yılın tek sayfalık özetini açar', () => {
+    for (const year of [2026, 2025]) {
+      const root = draw(year);
+      expect(links(root)).toEqual([[`#/kitap/yil/${year}`, 'PDF olarak yazdır']]);
+      expect(headings(root).at(-1)).toBe('PAYLAŞ');
+    }
+  });
+
+  it('o yılın kaydı yokken ve defter okunamadıysa yoktur; kaydetme kapalıyken vardır', () => {
+    for (const root of [draw(2027), draw(1999), draw(2026, EMPTY_JOURNAL), draw(2026, LOAD_FAILED), draw(2026, LOADING_STATE)]) {
+      expect(headings(root)).not.toContain('PAYLAŞ');
+    }
+    expect(links(draw(2026, readyState(SAMPLE_JOURNAL, 'migration-blocked')))).toHaveLength(1);
+  });
+});
+
 describe('çizilmeyen bölümler', () => {
   it('tek kayıtta son kayıt; damga ve yüksek puan yoksa onların bölümleri çizilmez', () => {
     const [key] = recordKeys(23, 'yer');
-    expect(headings(draw(2026, journalWith({ [key]: [{ date: '2026-05-01', rating: 3 }] })))).toEqual(['YILIN İLK KAYDI', 'AYLAR']);
+    expect(headings(draw(2026, journalWith({ [key]: [{ date: '2026-05-01', rating: 3 }] })))).toEqual(['YILIN İLK KAYDI', 'AYLAR', 'PAYLAŞ']);
   });
 
   it('yüksek puanlar puanla başlar, puana göre sıralıdır', () => {
     const [first, second] = recordKeys(23, 'yer');
     const root = draw(2026, journalWith({ [first]: [{ date: '2026-05-01', rating: 4 }], [second]: [{ date: '2026-04-01', rating: 5 }] }));
-    expect(headings(root)).toEqual(['YILIN İLK KAYDI', 'YILIN SON KAYDI', 'EN YÜKSEK PUANLARIN', 'AYLAR']);
+    expect(headings(root)).toEqual(['YILIN İLK KAYDI', 'YILIN SON KAYDI', 'EN YÜKSEK PUANLARIN', 'AYLAR', 'PAYLAŞ']);
     expect(rows(root, 'EN YÜKSEK PUANLARIN').map(([, meta]) => meta)).toEqual(['5/5 · Elazığ · 01.04.2026', '4/5 · Elazığ · 01.05.2026']);
   });
 });

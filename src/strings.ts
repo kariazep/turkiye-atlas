@@ -790,6 +790,26 @@ export const strings = {
     emptyThisYear: 'Bu yıl henüz kaydın yok.',
     emptyPastYear: 'Bu yılda kaydın yok.',
   },
+  // Defterden çıkan dosyaların ortak metinleri: yıl özetinin ve gezi sayfasının sonundaki bölüm.
+  share: {
+    sectionLabel: 'PAYLAŞ',
+  },
+  // Gezi kitabı ve yazdırma.
+  book: {
+    label: 'GEZİ KİTABIM',
+    // Yazdırma işinin adı; kaydedilen PDF'in adı olması beklenir.
+    jobName: (year: number) => `Türkiye Atlası ${year}`,
+    counts: { provinces: 'il', newProvinces: 'yeni il', places: 'yer', foods: 'lezzet', venues: 'mekân', stamps: 'damga' },
+    credit: 'Türkiye Atlası uygulamasındaki defterimden',
+    // Yıl özetindeki düğme.
+    fromYear: 'PDF olarak yazdır',
+    print: 'Yazdır ya da PDF kaydet',
+    hint: 'Yazdırma ekranında yazıcı yerine “PDF olarak kaydet”i seç.',
+    opened: 'Yazdırma ekranı açıldı.',
+    failed: 'Yazdırma ekranı açılamadı. Telefonunda yazdırma hizmeti kapalı olabilir.',
+    // Ekranın kodu yüklenemedi.
+    loadFailed: 'Dosya hazırlanamadı. Yeniden dene.',
+  },
   // Yıllık hedef: yıl özetindeki bölüm ve hedef sayfası.
   goal: {
     label: 'HEDEFİN',

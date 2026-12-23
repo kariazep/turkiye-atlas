@@ -333,6 +333,23 @@ describe('Yardım ve Sık sorulanlar rotaları', () => {
   });
 });
 
+describe('kitap rotası', () => {
+  it('#/kitap/yil/<yıl> gidiş dönüş güvenlidir; mantıksal üstü yıl özetidir', () => {
+    for (const year of [1900, 2026, 2100]) {
+      const route: Route = { name: 'bookYear', year };
+      expect(formatRoute(route)).toBe(`#/kitap/yil/${year}`);
+      expect(parseRoute(formatRoute(route))).toEqual(route);
+      expect(parentRoute(route)).toEqual({ name: 'year', year });
+    }
+  });
+
+  it('aralık dışındaki yıl ve bozuk adres yıl özetindeki gibi ana ekrana düşer', () => {
+    for (const hash of ['#/kitap', '#/kitap/yil', '#/kitap/yil/', '#/kitap/yil/1899', '#/kitap/yil/2101', '#/kitap/yil/26', '#/kitap/yil/2026/', '#/kitap/yil/2026/x', '#/kitap/2026', '#/Kitap/yil/2026']) {
+      expect(parseRoute(hash), hash).toEqual(NEARBY);
+    }
+  });
+});
+
 describe('Geziler ve gezi rotası', () => {
   it('adresler gidiş dönüş güvenlidir; gezinin rotası → gezi → Geziler → Defterim', () => {
     expect(parseRoute('#/geziler')).toEqual({ name: 'trips' });

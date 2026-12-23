@@ -34,6 +34,7 @@ const PURE_MODULES = [
   '/src/components/ListForm.tsx',
   '/src/components/ListSwatch.tsx',
   '/src/components/MapView.tsx',
+  '/src/components/ShareSection.tsx',
   '/src/components/Stamp.tsx',
   '/src/components/StampGrid.tsx',
   '/src/components/TripForm.tsx',
@@ -41,6 +42,7 @@ const PURE_MODULES = [
   '/src/components/celebrationLogic.ts',
   '/src/components/fieldClasses.ts',
   '/src/components/filterText.ts',
+  '/src/components/lazyScreen.tsx',
   '/src/components/map/MapGround.tsx',
   '/src/components/map/MapLegend.tsx',
   '/src/components/map/MapMark.tsx',
@@ -91,6 +93,7 @@ const PURE_MODULES = [
   '/src/lib/ownDrafts.tsx',
   '/src/lib/ownForm.ts',
   '/src/lib/prefs/savedRoute.ts',
+  '/src/lib/print/print.ts',
   '/src/lib/provinceSort.ts',
   '/src/lib/provinceViewState.tsx',
   '/src/lib/quiz.ts',
@@ -102,6 +105,7 @@ const PURE_MODULES = [
   '/src/lib/useAtlas.ts',
   '/src/lib/useToday.ts',
   '/src/lib/visitDate.ts',
+  '/src/screens/BookScreen.tsx',
   '/src/screens/ListScreen.tsx',
   '/src/screens/ListsScreen.tsx',
   '/src/screens/MapScreen.tsx',
@@ -113,6 +117,9 @@ const PURE_MODULES = [
   '/src/screens/TripScreen.tsx',
   '/src/screens/TripsScreen.tsx',
   '/src/screens/YearScreen.tsx',
+  '/src/screens/book/BookTitle.tsx',
+  '/src/screens/book/PrintPanel.tsx',
+  '/src/screens/book/YearCover.tsx',
   '/src/screens/itinerary/ItineraryMap.tsx',
   '/src/screens/itinerary/MoveToTrip.tsx',
   '/src/screens/itinerary/RouteEditor.tsx',
@@ -226,8 +233,8 @@ describe('konum saklanmaz', () => {
     }
   });
 
-  it('pasaport, istatistik, yıl özeti ve Defterim klasörlerindeki her dosya saf modüller listesindedir', () => {
-    const paths = Object.keys(sources).filter((path) => /^\/src\/screens\/(?:journal|passport|year)\//.test(path));
+  it('pasaport, istatistik, yıl özeti, kitap ve Defterim klasörlerindeki her dosya saf modüller listesindedir', () => {
+    const paths = Object.keys(sources).filter((path) => /^\/src\/screens\/(?:book|journal|passport|year)\//.test(path));
     expect(paths.length).toBeGreaterThan(4);
     expect(paths.filter((path) => !PURE_MODULES.includes(path))).toEqual([]);
   });

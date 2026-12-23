@@ -11,6 +11,7 @@
 // #/pasaport/<plaka>         → ilin pasaport sayfası
 // #/istatistik               → İstatistik (yıllara, bölgelere ve türlere göre sayılar)
 // #/ozet/<yıl>               → yıl özeti (1900–2100)
+// #/kitap/yil/<yıl>          → yılın kitabı, baskı görünümü (1900–2100)
 // #/geziler                  → Geziler
 // #/gezi/<kimlik>            → gezi sayfası
 // #/gezi/<kimlik>/rota       → gezinin rotası
@@ -59,6 +60,7 @@ export type Route =
   | { name: 'passportProvince'; plate: number }
   | { name: 'stats' }
   | { name: 'year'; year: number }
+  | { name: 'bookYear'; year: number }
   | { name: 'trips' }
   | { name: 'trip'; id: string }
   | { name: 'tripRoute'; id: string }
@@ -228,6 +230,10 @@ export function parseRoute(hash: string): Route {
     const year = parseYear(parts[1]);
     return year === undefined ? NEARBY_ROUTE : { name: 'year', year };
   }
+  if (parts[0] === 'kitap' && parts[1] === 'yil' && parts.length === 3) {
+    const bookYear = parseYear(parts[2]);
+    return bookYear === undefined ? NEARBY_ROUTE : { name: 'bookYear', year: bookYear };
+  }
   // Bilinmeyen kimlik de gezi ve liste sayfasını açar: silinmişe geri dönülebilir, sayfa bulunamadığını yazar.
   if (parts[0] === 'gezi' && (parts.length === 2 || (parts.length === 3 && parts[2] === 'rota'))) {
     const tripId = decodeId(parts[1]);
@@ -295,6 +301,8 @@ export function formatRoute(route: Route): string {
       return '#/istatistik';
     case 'year':
       return `#/ozet/${route.year}`;
+    case 'bookYear':
+      return `#/kitap/yil/${route.year}`;
     case 'trips':
       return '#/geziler';
     case 'trip':
@@ -366,6 +374,8 @@ export function parentRoute(route: Route): Route {
     case 'ownEdit':
       // Üst ekranı kaydın sayfasıdır; ili adreste yazmadığı için onu ekran verir (OwnPlaceScreen).
       return JOURNAL_ROUTE;
+    case 'bookYear':
+      return { name: 'year', year: route.year };
     case 'trip':
       return TRIPS_ROUTE;
     case 'tripRoute':

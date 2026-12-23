@@ -70,6 +70,10 @@ const EXPECTED = {
   },
 };
 
+const PRINT = '@media print';
+const inPrint = (rule) => rule.parents.includes(PRINT);
+const colorRules = () => readRules().filter((rule) => Object.keys(rule.declarations).some((property) => property.startsWith('--color-')));
+
 describe('renk takımları', () => {
   it('açık temanın renkleri ve değerleri değişmedi', () => {
     expect(paletteOf('light')).toEqual(EXPECTED.light);
@@ -79,11 +83,12 @@ describe('renk takımları', () => {
     expect(paletteOf(name)).toEqual(EXPECTED[name]);
   });
 
-  it('renk yalnızca bu dört blokta tanımlanır', () => {
-    const owners = readRules().filter((rule) => Object.keys(rule.declarations).some((property) => property.startsWith('--color-')));
+  it('renk yalnızca bu dört blokta ve baskıda tanımlanır', () => {
+    const owners = colorRules().filter((rule) => !inPrint(rule));
     expect(owners.map((rule) => rule.selector).sort()).toEqual(Object.values(PALETTE_SELECTORS).sort());
+    expect(colorRules().filter(inPrint)).toHaveLength(1);
     // Okuyucunun tanımadığı bir biçimde yazılmış renk de listeden kaçmasın.
-    expect(themeCss.match(/--color-[\w-]+\s*:/g)).toHaveLength(56);
+    expect(themeCss.match(/--color-[\w-]+\s*:/g)).toHaveLength(5 * 14);
   });
 
   it('görünüm öznitelikleri yalnızca bilinen değerleri alır', () => {
@@ -100,7 +105,8 @@ describe('renk takımları', () => {
   it('tarayıcının kendi parçaları temaya uyar', () => {
     expect(ruleOf(':root')['color-scheme']).toBe('light');
     expect(ruleOf(PALETTE_SELECTORS.dark)['color-scheme']).toBe('dark');
-    expect(themeCss.match(/color-scheme:/g)).toHaveLength(2);
+    // Üçüncüsü baskınındır.
+    expect(themeCss.match(/color-scheme:/g)).toHaveLength(3);
   });
 });
 
@@ -185,5 +191,57 @@ describe('hareket', () => {
     expect(readRules().filter(({ parents }) => parents.at(-1) === frames[1]).map(({ selector }) => selector)).toEqual(['from', 'to']);
     expect(ruleOf('from', frames)).toEqual({ opacity: '0.2', transform: 'scale(1.25)' });
     expect(ruleOf('to', frames)).toEqual({ opacity: '1', transform: 'scale(1)' });
+  });
+});
+
+describe('baskı', () => {
+  const theme = ruleOf('@theme');
+  const printRules = readRules().filter(inPrint);
+  const [print] = printRules;
+  const POINTS = /^\d+(?:\.\d+)?pt$/;
+
+  it('kural, dosyadaki bütün renk takımlarının seçicilerini kapsar ve onlardan sonra gelir', () => {
+    // Takımlar dosyadan okunur: yeni bir takım baskıya da yazılmadan bu test geçmez. @theme derlenince :root olur.
+    const palettes = colorRules().filter((rule) => !inPrint(rule));
+    const selectors = palettes.map(({ selector }) => (selector === '@theme' ? ':root' : selector));
+    expect(printRules).toHaveLength(1);
+    expect(print.selector.split(', ').sort()).toEqual([...new Set(selectors)].sort());
+    // Aynı katmanda ve aynı seçicilerle: sıradaki son kural geçerlidir.
+    expect(print.parents).toEqual(['@layer base', PRINT]);
+    const rules = readRules();
+    const at = (rule) => rules.findIndex((item) => item.selector === rule.selector && inPrint(item) === inPrint(rule));
+    expect(palettes.every((rule) => at(rule) < at(print))).toBe(true);
+  });
+
+  it('her renk açık takımınkidir, zemin beyazdır; zemin ve boyalı alanlar olduğu gibi basılır', () => {
+    const colors = Object.fromEntries(Object.entries(print.declarations).filter(([name]) => name.startsWith('--color-')));
+    expect(colors).toEqual(Object.fromEntries(Object.entries({ ...paletteOf('light'), paper: '#ffffff' }).map(([name, value]) => [`--color-${name}`, value])));
+    expect(print.declarations).toMatchObject({ 'color-scheme': 'light', 'print-color-adjust': 'exact', '-webkit-print-color-adjust': 'exact' });
+  });
+
+  it('ölçüler noktadır; yazı boyu seçimi hiçbirini değiştirmez', () => {
+    const sizes = Object.entries(print.declarations).filter(([name]) => /^--(?:text|spacing)/.test(name));
+    expect(sizes.length).toBeGreaterThan(10);
+    for (const [name, value] of sizes) {
+      expect(value, name).toMatch(POINTS);
+    }
+    // Ekranda yazı boyuyla ölçeklenen her adın baskıda kendi değeri vardır.
+    const scaled = Object.entries(theme).filter(([, value]) => value.includes('--text-scale')).map(([name]) => name);
+    expect(scaled.length).toBeGreaterThan(8);
+    expect(scaled.filter((name) => print.declarations[name] === undefined)).toEqual([]);
+    expect(themeCss.slice(themeCss.indexOf(PRINT)).slice(0, 2000)).not.toContain('--text-scale');
+    // Kapağın öteki ölçüleri de baskının kendisinindir.
+    for (const name of ['--spacing', '--spacing-margin', '--spacing-stamp-small', '--text-title', '--text-title--line-height', '--text-heading', '--text-heading--line-height']) {
+      expect(print.declarations[name], name).toMatch(POINTS);
+    }
+    for (const name of ['--spacing-stamp-print-many', '--spacing-stamp-print-most']) {
+      expect(theme[name], name).toMatch(POINTS);
+    }
+  });
+
+  it('kâğıdın boşluğu 16 × 17 milimetredir; sayfa kuralı tektir', () => {
+    expect(readRules().filter(({ selector }) => selector.startsWith('@page')).map(({ selector, parents, declarations }) => [selector, parents, declarations])).toEqual([
+      ['@page', [], { margin: '16mm 17mm' }],
+    ]);
   });
 });
