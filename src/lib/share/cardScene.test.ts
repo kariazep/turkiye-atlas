@@ -148,7 +148,7 @@ describe('kenar boşluğu', () => {
 });
 
 describe('başlığın boyu', () => {
-  // Her harf yazı boyunun yarısı kadardır: 72'de 26, 64'te 29 harf sığar.
+  // Her harf yazı boyunun yarısı kadardır: 72'de 26, 56'da 33 harf sığar.
   const half: MeasureText = (text, _font, size) => [...text].length * size * 0.5;
   const titleOf = (title: string) =>
     shapesOf(drawn({ title }, half), 'text').filter(({ y, font }) => font === 'serif' && y > 118 && y < 290).map(({ text, size, y }) => [text, size, y]);
@@ -159,14 +159,14 @@ describe('başlığın boyu', () => {
     ['sığmayınca küçülür', letters(17), [[letters(17), 108, 236]]],
     ['tam sığan boy yeter', letters(18), [[letters(18), 104, 236]]],
     ['72 tek satırın en küçük boyudur', letters(26), [[letters(26), 72, 236]]],
-    ["72'de de sığmıyorsa iki satırdır", `${letters(13)} ${letters(13)}`, [[letters(13), 64, 176], [letters(13), 64, 246]]],
-    ['geniş satır en dar olacak yerden bölünür', 'aaaa bbbbbbbbbb cc dddddddddd', [['aaaa bbbbbbbbbb', 64, 176], ['cc dddddddddd', 64, 246]]],
-    ['iki satıra tam sığan ad kesilmez', `${letters(29)} ${letters(29)}`, [[letters(29), 64, 176], [letters(29), 64, 246]]],
-    ['ikinci satır taşarsa “…” ile biter', `${letters(29)} ${letters(30)}`, [[letters(29), 64, 176], [`${letters(28)}…`, 64, 246]]],
-    ['“…”dan önce boşluk kalmaz', `${letters(29)} ${letters(27)} ${letters(2)}`, [[letters(29), 64, 176], [`${letters(27)}…`, 64, 246]]],
-    ['satıra sığmayan tek sözcük harfinden bölünür', letters(60), [[letters(29), 64, 176], [`${letters(28)}…`, 64, 246]]],
-    ["64'te tek satıra sığan sözcük bölünmez", letters(28), [[letters(28), 64, 246]]],
-    ['emoji ortadan bölünmez', letters(40, '🏕'), [[letters(29, '🏕'), 64, 176], [letters(11, '🏕'), 64, 246]]],
+    ["72'de de sığmıyorsa iki satırdır", `${letters(13)} ${letters(13)}`, [[letters(13), 56, 188], [letters(13), 56, 252]]],
+    ['geniş satır en dar olacak yerden bölünür', 'aaaa bbbbbbbbbb cc dddddddddd', [['aaaa bbbbbbbbbb', 56, 188], ['cc dddddddddd', 56, 252]]],
+    ['iki satıra tam sığan ad kesilmez', `${letters(33)} ${letters(33)}`, [[letters(33), 56, 188], [letters(33), 56, 252]]],
+    ['ikinci satır taşarsa “…” ile biter', `${letters(33)} ${letters(34)}`, [[letters(33), 56, 188], [`${letters(32)}…`, 56, 252]]],
+    ['“…”dan önce boşluk kalmaz', `${letters(33)} ${letters(31)} ${letters(2)}`, [[letters(33), 56, 188], [`${letters(31)}…`, 56, 252]]],
+    ['satıra sığmayan tek sözcük harfinden bölünür', letters(60), [[letters(33), 56, 188], [letters(27), 56, 252]]],
+    ["56'da tek satıra sığan sözcük bölünmez", letters(33), [[letters(33), 56, 252]]],
+    ['emoji ortadan bölünmez', letters(40, '🏕'), [[letters(33, '🏕'), 56, 188], [letters(7, '🏕'), 56, 252]]],
   ])('%s', (_rule, title, expected) => {
     expect(titleOf(title)).toEqual(expected);
   });
@@ -174,7 +174,7 @@ describe('başlığın boyu', () => {
   it('60 harflik adlar: sığan bütünüyle yazılır, sığmayan ikinci satırın sonunda kesilir', () => {
     const linesOf = (title: string) => {
       expect(title).toHaveLength(60);
-      return shapesOf(drawn({ kind: 'trip', title }), 'text').filter(({ size }) => size === 64).map(({ text }) => text);
+      return shapesOf(drawn({ kind: 'trip', title }), 'text').filter(({ size }) => size === 56).map(({ text }) => text);
     };
     expect(linesOf('İzmir ve Çeşme kıyılarında iki aile birlikte ilk yaz tatilim')).toEqual([
       'İzmir ve Çeşme kıyılarında',
@@ -182,7 +182,11 @@ describe('başlığın boyu', () => {
     ]);
     expect(linesOf('Doğu Karadeniz yaylaları ve Batum sınırına uzanan yaz gezisi')).toEqual([
       'Doğu Karadeniz yaylaları ve',
-      'Batum sınırına uzanan yaz…',
+      'Batum sınırına uzanan yaz gezisi',
+    ]);
+    expect(linesOf('Üniversite arkadaşlarımla Kapadokya ve Kayseri hafta sonları')).toEqual([
+      'Üniversite arkadaşlarımla',
+      'Kapadokya ve Kayseri hafta son…',
     ]);
   });
 });

@@ -39,7 +39,7 @@ import type { ProvinceSort } from '../lib/provinceSort';
 import { answerQuestion, type QuizGame } from '../lib/quizGame';
 import { SAMPLE_ROUND, finishedGame, gameAtKind, optionFor, playedGame } from '../lib/quizGame.testHelper';
 import { QuizProvider, createQuizStore, type QuizScope } from '../lib/quizState';
-import { SECTIONS, type RecordType, type Route, type Section } from '../lib/route';
+import { SECTIONS, type CardRoute, type RecordType, type Route, type Section } from '../lib/route';
 import {
   DEFAULT_ATLAS_FILTERS,
   PRACTICAL_FILTERS,
@@ -73,6 +73,9 @@ import {
 } from './a11yRules.testHelper';
 import { BookTitle } from './book/BookTitle';
 import { BookScreen } from './BookScreen';
+import { CardTitle } from './card/CardTitle';
+import type { DrawCard } from './card/useCardImage';
+import { CardScreen } from './CardScreen';
 import { CorridorScreen, EmptyCorridor } from './CorridorScreen';
 import { FaqScreen } from './FaqScreen';
 import { HelpScreen } from './HelpScreen';
@@ -352,6 +355,31 @@ const BOOK_ACTIONS: Case[] = [
   ['ekranın kodu yükleniyor', await loadingBook(never)],
   ['ekranın kodu yüklenemedi', await loadingBook(() => Promise.reject(new Error('yok')))],
 ];
+
+// Paylaşım kartı: ilk çizimde kart hazırlanmaktadır; çizilmiş ve çizilememiş hâlleri gerçek istemciyle, sahte çiziciyledir.
+const cardScreen = (route: CardRoute, draw?: DrawCard) => <CardScreen route={route} today={sampleNow} draw={draw} />;
+const cardOf = (route: CardRoute, journal = readyState(SAMPLE_TRIP_JOURNAL)) => draw(cardScreen(route), { journal });
+async function drawnCard(node: ReactNode, journal = readyState(SAMPLE_TRIP_JOURNAL)): Promise<Element> {
+  const unmount = mount(<JournalProvider initialState={journal}>{node}</JournalProvider>);
+  await act(async () => {});
+  const root = fromFake(page.body);
+  unmount();
+  return root;
+}
+const PNG: DrawCard = async () => new Uint8Array([137, 80, 78, 71]);
+const loadingCard = (load: () => Promise<typeof CardScreen>) => {
+  const Lazy = lazyScreen(load, { title: () => <CardTitle />, failed: strings.card.failed });
+  return drawnCard(<Lazy route={{ name: 'cardMap' }} />);
+};
+const CARDS: Case[] = [
+  ['dolu', await drawnCard(cardScreen({ name: 'cardMap' }, PNG))],
+  ['çizilemedi', await drawnCard(cardScreen({ name: 'cardMap' }, () => Promise.reject(new Error('yok'))))],
+  ['önceki kopyadan açılan defter', await drawnCard(cardScreen({ name: 'cardMap' }, PNG), readyState(SAMPLE_JOURNAL, 'from-previous'))],
+  ['ekranın kodu yükleniyor', await loadingCard(never)],
+  ['ekranın kodu yüklenemedi', await loadingCard(() => Promise.reject(new Error('yok')))],
+];
+const YEAR_CARD: Case = ['dolu', await drawnCard(cardScreen({ name: 'cardYear', year: 2026 }, PNG))];
+const TRIP_CARD: Case = ['dolu', await drawnCard(cardScreen({ name: 'cardTrip', id: SAMPLE_TRIP_IDS.karadeniz }, PNG))];
 
 // Yarışma: verilen turla; tur yoksa giriş.
 const quizScreen = (game: QuizGame | null, world?: World, scope: QuizScope = 'all') =>
@@ -841,6 +869,29 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ...UNREAD.map(([state, journal]): Case => [state, bookOf(2026, journal)]),
     ...BOOK_ACTIONS,
   ],
+  cardMap: [
+    ...CARDS,
+    ['hazırlanıyor', cardOf({ name: 'cardMap' })],
+    ['hazırlanıyor, en büyük yazı', draw(cardScreen({ name: 'cardMap' }), { journal: sampleJournal, prefs: LARGEST })],
+    ['boş', cardOf({ name: 'cardMap' }, emptyJournal)],
+    ['kaydetme kapalı', cardOf({ name: 'cardMap' }, readyState(SAMPLE_JOURNAL, 'migration-blocked'))],
+    ...UNREAD.map(([state, journal]): Case => [state, cardOf({ name: 'cardMap' }, journal)]),
+  ],
+  cardYear: [
+    YEAR_CARD,
+    ['hazırlanıyor, en büyük yazı', draw(cardScreen({ name: 'cardYear', year: 2025 }), { journal: sampleJournal, prefs: LARGEST })],
+    ['bu yıl, boş', cardOf({ name: 'cardYear', year: 2026 }, undatedJournal)],
+    ['geçmiş yıl, boş', cardOf({ name: 'cardYear', year: 1999 })],
+    ['kendi yerinle', cardOf({ name: 'cardYear', year: 2026 }, mixed)],
+    ...UNREAD.map(([state, journal]): Case => [state, cardOf({ name: 'cardYear', year: 2026 }, journal)]),
+  ],
+  cardTrip: [
+    TRIP_CARD,
+    ['uzun adlı, en büyük yazı', draw(cardScreen({ name: 'cardTrip', id: LONG_TRIP }), { journal: allTrips, prefs: LARGEST })],
+    ['kayıtsız', cardOf({ name: 'cardTrip', id: SAMPLE_TRIP_IDS.nemrut })],
+    ['bulunamadı', cardOf({ name: 'cardTrip', id: 'gyoktur00' })],
+    ...UNREAD.map(([state, journal]): Case => [state, cardOf({ name: 'cardTrip', id: SAMPLE_TRIP_IDS.karadeniz }, journal)]),
+  ],
   trips: [
     ['dolu', draw(<TripsScreen />, { journal: allTrips })],
     ['en büyük yazı', draw(<TripsScreen />, { journal: allTrips, prefs: LARGEST })],
@@ -1281,6 +1332,9 @@ const drawnWith = (journal: Journal): Drawn[] => {
     ['stats', 'sayılar', <StatsScreen />],
     ['year', '2026', yearScreen(2026)],
     ['bookYear', '2026', bookScreen(2026)],
+    ['cardMap', 'Haritam', cardScreen({ name: 'cardMap' })],
+    ['cardYear', '2026', cardScreen({ name: 'cardYear', year: 2026 })],
+    ['cardTrip', 'gezi', cardScreen({ name: 'cardTrip', id: trip })],
     ['trips', 'çizelge', <TripsScreen />],
     ['trips', 'takvim', calendarScreen({ year: 2026, month: 10 })],
     ['trip', 'gezi', <TripScreen id={trip} />],
@@ -1373,7 +1427,7 @@ describe('taranan ekranlar', () => {
 
   it('gezi sayfasının bölümleri, tarihsiz ziyaretleri bağlama ve formdaki GEZİ alanı taramadadır', () => {
     const page = 'trip: bütün parçaları';
-    expect(texts(page, 'h2')).toEqual(['2. GÜN · 02.08.2026 · ADANA, ANKARA, ARTVİN ve 1 il daha', '09.08.2026 · ELAZIĞ', tripText.unknownDayLabel]);
+    expect(texts(page, 'h2')).toEqual(['2. GÜN · 02.08.2026 · ADANA, ANKARA, ARTVİN ve 1 il daha', '09.08.2026 · ELAZIĞ', tripText.unknownDayLabel, strings.share.sectionLabel]);
     expect(texts(page, 'button')).toEqual(expect.arrayContaining([expect.stringMatching(/^\d+ kayıt daha göster$/), tripText.undatedTitle]));
     expect(texts('trip: kayıtsız', 'p')).toContain(tripText.noVisits);
     expect(texts('trip: kaydetme kapalı', 'button')).not.toContain(tripText.undatedTitle);
@@ -1772,6 +1826,30 @@ describe('taranan ekranlar', () => {
     expect(shown('ekranın kodu yüklenemedi')).toEqual([text.label, text.loadFailed]);
   });
 
+  it('paylaşım kartı: görsel, hazırlanma, hata, boş hâller ve ekranın yüklenmesi taramadadır', () => {
+    const { card: text, journal, trips, yearSummary } = strings;
+    const shown = (state: string) => texts(state, 'p');
+    for (const state of ['cardMap: dolu', 'cardYear: dolu', 'cardTrip: dolu']) {
+      const [image] = descendants(rootOf(state)).filter(({ tag }) => tag === 'img');
+      expect(image.attrs.alt, state).toMatch(/ kartı: \d+ .+, \d+ (?:damga|lezzet)\.$/);
+      expect(texts(state, 'button'), state).toContain(text.share);
+    }
+    expect(texts('cardYear: dolu', 'label')).toEqual([text.yearLabel]);
+    expect(texts('cardTrip: dolu', 'label')).toEqual([text.tripLabel]);
+    expect(shown('cardMap: hazırlanıyor')).toContain(text.drawing);
+    expect(shown('cardMap: çizilemedi')).toEqual([text.failed]);
+    expect(texts('cardMap: çizilemedi', 'button')).toContain(text.retry);
+    expect(shown('cardMap: boş')).toEqual([text.empty]);
+    expect(shown('cardMap: önceki kopyadan açılan defter')).toContain(journal.notices['from-previous']);
+    expect(shown('cardMap: okunamayan defter')).toEqual([journal.notices['load-failed']]);
+    expect(shown('cardMap: ekranın kodu yükleniyor')).toEqual([]);
+    expect(shown('cardMap: ekranın kodu yüklenemedi')).toEqual([text.failed]);
+    expect(shown('cardYear: bu yıl, boş')).toEqual([yearSummary.emptyThisYear]);
+    expect(shown('cardYear: geçmiş yıl, boş')).toEqual([yearSummary.emptyPastYear]);
+    expect(shown('cardTrip: kayıtsız')).toEqual([trips.noVisits]);
+    expect(shown('cardTrip: bulunamadı')).toEqual([trips.notFound]);
+  });
+
   it('sıralama: soru, sonuç, silme onayı, engeller ve kapsam seçimi taramadadır', () => {
     const { ranking: text, lists } = strings;
     const names = (state: string) => texts(`ranking: ${state}`, 'button').filter(Boolean);
@@ -2073,6 +2151,8 @@ describe('taramaların kendisi eksikleri yakalar', () => {
       '<svg></svg>',
       '<svg aria-label="Kale"></svg>',
       '<svg role="img"></svg>',
+      '<img src="blob:a"/>',
+      '<img src="blob:a" alt=" "/>',
       '<svg role="img" aria-label="Harita"><a href="#/" aria-label="Adana"></a></svg>',
     ];
     for (const markup of bad) {
@@ -2084,6 +2164,7 @@ describe('taramaların kendisi eksikleri yakalar', () => {
       '<label for="a">Not</label><textarea id="a"></textarea>',
       '<label><input type="checkbox"/>Kutu</label>',
       '<div aria-hidden="true"><svg></svg></div>',
+      '<img src="blob:a" alt="Haritam kartı"/>',
     ];
     for (const markup of good) {
       expect(scan(nameProblems, markup), markup).toEqual([]);

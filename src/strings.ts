@@ -800,7 +800,6 @@ export const strings = {
     label: 'GEZİ KİTABIM',
     // Yazdırma işinin adı; kaydedilen PDF'in adı olması beklenir.
     jobName: (year: number) => `Türkiye Atlası ${year}`,
-    counts: { provinces: 'il', newProvinces: 'yeni il', places: 'yer', foods: 'lezzet', venues: 'mekân', stamps: 'damga' },
     credit: 'Türkiye Atlası uygulamasındaki defterimden',
     // Yıl özetindeki düğme.
     fromYear: 'PDF olarak yazdır',
@@ -1153,7 +1152,7 @@ export const strings = {
     yearNote: (year: number) => `Boyalı iller: ${yearLocative(year)} gittiklerim.`,
     tripKicker: 'GEZİM',
     tripNote: 'Boyalı iller: bu gezide gittiklerim.',
-    // Sayıların adları.
+    // Sayıların adları; kitabın kapağı da bunları kullanır.
     stats: {
       days: 'gün',
       provinces: 'il',
@@ -1166,6 +1165,27 @@ export const strings = {
     // "Haritam kartı: 15 il, 65 yer, 44 lezzet, 4 mekân, 6 damga."
     spoken: (title: string, stats: readonly { value: number; label: string }[]) =>
       `${title} kartı: ${stats.map(({ value, label }) => `${value} ${label}`).join(', ')}.`,
+    // Kart ekranı: başlığı, kart seçimi, önizleme ve paylaşma.
+    screenTitle: 'PAYLAŞIM KARTI',
+    // Çiplerin erişilebilir adı.
+    kindsLabel: 'Kart',
+    kinds: { map: 'Haritam', year: 'Yılım', trip: 'Gezim' },
+    yearLabel: 'YIL',
+    tripLabel: 'GEZİ',
+    empty: 'Paylaşılacak kaydın yok.',
+    drawing: 'Kart hazırlanıyor…',
+    failed: 'Kart çizilemedi.',
+    retry: 'Yeniden dene',
+    // Kartta ne olduğu; kartın içeriği (cardContent.ts) değişirse bu cümleler de değişir.
+    carries: {
+      map: 'Kartta yer adı, not, tarih ve konum yok. Gördüğün görsel gider.',
+      year: 'Kartta yıl dışında tarih yok; yer adı, not ve konum da yok. Gördüğün görsel gider.',
+      trip: 'Kartta gezinin adı, illeri ve gün sayısı var; yer adı, not, tarih ve konum yok. Gördüğün görsel gider.',
+    },
+    share: 'Paylaş',
+    // Kart ekranına götüren düğmeler: Harita sekmesinde, yıl özetinin ve gezi sayfasının “PAYLAŞ” bölümünde.
+    fromMap: 'Haritamı paylaş',
+    fromSection: 'Kartını paylaş',
   },
   // Yarışma: giriş, soru, yanıt ve bitiş.
   quiz: {

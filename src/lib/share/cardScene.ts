@@ -87,7 +87,8 @@ function cut(text: string, end: string, fits: (text: string) => boolean): string
 }
 
 const TITLE = { size: 112, smallest: 72, step: 4, y: 236 };
-const TITLE_TWO_LINES = { size: 64, y: 246, lineHeight: 70 };
+// 60 harflik gezi adı sığsın ve ilk satırın İ, Ü ya da Ö'sü üst etikete değmesin.
+const TITLE_TWO_LINES = { size: 56, y: 252, lineHeight: 64 };
 
 // Başlık iki satıra, geniş satırı en dar bırakan aradan bölünür. İlk sözcüğü satıra sığmayan ad harfinden bölünür;
 // ikinci satır yine de taşıyorsa “…” ile biter.

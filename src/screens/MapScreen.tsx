@@ -11,17 +11,18 @@ import { provinces, type Province } from '../data/provinces';
 import { turkeyMap, type TurkeyMapProvince } from '../data/turkeyMap';
 import type { Locatable } from '../lib/distance';
 import { provinceProgress, visitedProvincePlates } from '../lib/journal/derived';
-import { useJournal } from '../lib/journal/react';
+import { useJournal, useReadableJournal } from '../lib/journal/react';
 import { TEXT_SCALES } from '../lib/map/constants';
 import { neighborhoodOf } from '../lib/map/neighborhood';
 import { useMapView } from '../lib/mapViewState';
 import { Link } from '../lib/navigation';
 import { appearanceOf, routeOf } from '../lib/prefs/prefs';
 import { usePrefs } from '../lib/prefs/react';
-import { CORRIDOR_ROUTE, DEFAULT_SECTION, ITINERARY_ROUTE, type Route } from '../lib/route';
+import { CARD_MAP_ROUTE, CORRIDOR_ROUTE, DEFAULT_SECTION, ITINERARY_ROUTE, type Route } from '../lib/route';
 import { toUpperTr } from '../lib/turkish';
 import { useAtlas } from '../lib/useAtlas';
 import { strings } from '../strings';
+import { OUTLINE_BUTTON } from './itinerary/buttonClasses';
 import { routeSummary } from './itinerary/routeText';
 
 const BUTTON = 'flex min-h-touch w-full items-center justify-center rounded-full px-margin py-2 font-sans text-body font-semibold';
@@ -39,6 +40,8 @@ export function MapScreen() {
   const ready = status === 'ready';
   const visited = ready ? visitedProvincePlates(journal, source) : new Set<number>();
   const count = visited.size;
+  // Paylaşılacak kart: okunabilen defterde en az bir boyalı il.
+  const hasCard = useReadableJournal() !== null && count > 0;
 
   const titleRef = useRef<HTMLHeadingElement>(null);
   const provinceRef = useRef<HTMLHeadingElement>(null);
@@ -91,7 +94,15 @@ export function MapScreen() {
               <NeighborhoodMap plate={mapProvince} visited={visited} onActivate={activate} />
             )}
           </div>
-          {mapProvince === null ? null : (
+          {mapProvince === null ? (
+            hasCard && (
+              <div className="px-margin pt-4">
+                <Link to={CARD_MAP_ROUTE} className={OUTLINE_BUTTON}>
+                  {strings.card.fromMap}
+                </Link>
+              </div>
+            )
+          ) : (
             <div className="flex flex-col gap-5 px-margin pt-4 pb-2">
               <SelectedProvince
                 plate={mapProvince}

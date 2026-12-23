@@ -38,6 +38,8 @@ const ATLAS_ONLY: Readonly<Record<string, readonly string[]>> = {
   '/src/screens/StatsScreen.tsx': ['journalStats', 'yearSummaries'],
   // Yılın damgaları.
   '/src/screens/BookScreen.tsx': ['yearSummary'],
+  // Kartın damgaları; sayıları ve illeri birleşik dizindendir.
+  '/src/screens/CardScreen.tsx': ['cardContent'],
   '/src/screens/YearScreen.tsx': ['yearSummary'],
   // Pasaport kutusu; öteki kutuların ikinci kaynağı.
   '/src/screens/journal/JournalBoxes.tsx': ['journalStats', 'stampSummary', 'yearSummaries', 'yearSummary'],

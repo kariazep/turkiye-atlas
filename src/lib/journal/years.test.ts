@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { atlasByPlate } from '../../data/atlas';
 import { addVisit, setGoal, EMPTY_JOURNAL, type Journal, type Rating } from './model';
 import { SAMPLE_JOURNAL, SAMPLE_NAMES, SAMPLE_TODAY, journalWith, recordKeys, visitsOf } from './sampleJournal.testHelper';
-import { goalProgress, onThisDay, yearChips, yearSummaries, yearSummary, type YearSummary } from './years';
+import { goalProgress, onThisDay, visitYears, yearChips, yearSummaries, yearSummary, type YearSummary } from './years';
 
 const ANKARA = 6;
 const ARTVIN = 8;
@@ -243,6 +243,19 @@ describe('yıl çipleri', () => {
   it('1900–2100 dışındaki yıl ve tarihsiz ziyaret çip üretmez', () => {
     expect(yearChips(journalWith({ [place]: ['1899-05-01', undefined, '1900-01-01'] }), november, atlasByPlate)).toEqual([2026, 1900]);
     expect(yearChips(EMPTY_JOURNAL, '2100-12-05', atlasByPlate)).toEqual([2100]);
+  });
+});
+
+describe('ziyaret yılları', () => {
+  it('yalnızca tarihli ziyareti olan yıllardır, yeniden eskiye', () => {
+    expect(visitYears(SAMPLE_JOURNAL, atlasByPlate)).toEqual([2026, 2025]);
+    expect(visitYears(setGoal(SAMPLE_JOURNAL, 2027, 'provinces', 12), atlasByPlate)).toEqual([2026, 2025]);
+    expect(visitYears(EMPTY_JOURNAL, atlasByPlate)).toEqual([]);
+  });
+
+  it('tarihsiz ziyaret, 1900–2100 dışındaki yıl ve atlasta olmayan kayıt yıl üretmez', () => {
+    const journal = journalWith({ [place]: [undefined, '1899-05-01', '2101-05-01', '1900-01-01', '2100-12-31'], 'yer:23-yok': ['2020-05-01'] });
+    expect(visitYears(journal, atlasByPlate)).toEqual([2100, 1900]);
   });
 });
 

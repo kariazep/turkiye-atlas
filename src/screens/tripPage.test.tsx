@@ -105,9 +105,11 @@ async function tap(name: string, at = 0) {
   expect(found, name).toBeDefined();
   await press(found);
 }
+// Gün bölümleri; sayfanın sonundaki “PAYLAŞ” ayrıdır.
+const daySections = () => inside(main(), 'section').filter((section) => section.querySelector('h2')?.textContent !== strings.share.sectionLabel);
 // Bölümler: başlık ve satırların yazısı.
 const sections = () =>
-  inside(main(), 'section').map((section): [string | undefined, string[]] => [
+  daySections().map((section): [string | undefined, string[]] => [
     section.querySelector('h2')?.textContent,
     inside(section, 'li').map(({ textContent }) => textContent),
   ]);
@@ -139,7 +141,7 @@ describe('gün bölümleri', () => {
       ['3. GÜN · 14.07.2026 · RİZE', 8],
       ['5. GÜN · 16.07.2026 · ARTVİN', 3],
     ]);
-    for (const section of inside(main(), 'section')) {
+    for (const section of daySections()) {
       const records = inside(section, 'a').map((link) => {
         const [, type, id] = /^#\/il\/\d+\/(\w+)\/(.+)$/.exec(link.attributes.get('href') ?? '') ?? [];
         return { type, name: nameOf(`${type}:${id}`) };

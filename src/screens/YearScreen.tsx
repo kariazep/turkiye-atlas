@@ -190,6 +190,9 @@ function Summary({ summary, thisYear }: { summary: YearSummary; thisYear: boolea
         </ul>
       </section>
       <ShareSection>
+        <Link to={{ name: 'cardYear', year }} className={OUTLINE_BUTTON}>
+          {strings.card.fromSection}
+        </Link>
         <Link to={{ name: 'bookYear', year }} className={OUTLINE_BUTTON}>
           {strings.book.fromYear}
         </Link>

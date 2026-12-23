@@ -3,7 +3,7 @@ import type { YearSummary } from '../../lib/journal/years';
 import { strings } from '../../strings';
 import { YearMap } from '../year/YearMap';
 
-const text = strings.book;
+const { stats } = strings.card;
 
 // Kâğıtta damganın çapı ve arası, yılın damga sayısına göre (en çok bu kadarı): kapak tek sayfada kalır, damgaların hepsi
 // basılır. Ekranda boy değişmez.
@@ -17,14 +17,13 @@ const STAMP_ROWS: readonly { upTo: number; stamp: string; row: string }[] = [
 // sayılar yıl özetininkilerdir.
 export function YearCover({ summary }: { summary: YearSummary }) {
   const { year, provinces, newProvinces, places, foods, venues, stamps } = summary;
-  const { counts } = text;
   // İl her zaman, ötekiler sıfır değilse yazılır.
   const numbers = [
-    { label: counts.newProvinces, value: newProvinces.length },
-    { label: counts.places, value: places },
-    { label: counts.foods, value: foods },
-    { label: counts.venues, value: venues },
-    { label: counts.stamps, value: stamps.length },
+    { label: stats.newProvinces, value: newProvinces.length },
+    { label: stats.places, value: places },
+    { label: stats.foods, value: foods },
+    { label: stats.venues, value: venues },
+    { label: stats.stamps, value: stamps.length },
   ].filter(({ value }) => value > 0);
   const size = STAMP_ROWS.find(({ upTo }) => stamps.length <= upTo) ?? STAMP_ROWS[0];
   return (
@@ -34,7 +33,7 @@ export function YearCover({ summary }: { summary: YearSummary }) {
         aria-label={strings.journal.countersLabel}
         className="mt-5 flex flex-wrap gap-x-6 gap-y-3 border-y border-divider py-4 print:mt-11 print:gap-x-8 print:py-5"
       >
-        {[{ label: counts.provinces, value: provinces.length }, ...numbers].map(({ label, value }) => (
+        {[{ label: stats.provinces, value: provinces.length }, ...numbers].map(({ label, value }) => (
           <div key={label} className="flex flex-col">
             <dt className="order-2 font-sans text-body text-ink">{label}</dt>
             <dd className="order-1 font-serif text-heading font-semibold tabular-nums text-ink">{value}</dd>
@@ -48,7 +47,7 @@ export function YearCover({ summary }: { summary: YearSummary }) {
           ))}
         </div>
       ) : null}
-      <p className="mt-6 font-sans text-body text-ink-muted print:mt-12">{text.credit}</p>
+      <p className="mt-6 font-sans text-body text-ink-muted print:mt-12">{strings.book.credit}</p>
     </div>
   );
 }

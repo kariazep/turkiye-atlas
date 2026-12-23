@@ -16,6 +16,7 @@ import { ProvinceViewProvider } from './lib/provinceViewState';
 import { QuizProvider } from './lib/quizState';
 import { SearchProvider } from './lib/searchState';
 import { BookTitle } from './screens/book/BookTitle';
+import { CardTitle } from './screens/card/CardTitle';
 import { CorridorScreen } from './screens/CorridorScreen';
 import { FaqScreen } from './screens/FaqScreen';
 import { HelpScreen } from './screens/HelpScreen';
@@ -48,6 +49,10 @@ import { strings } from './strings';
 const BookScreen = lazyScreen(async () => (await import('./screens/BookScreen')).BookScreen, {
   title: ({ year }) => <BookTitle title={String(year)} />,
   failed: strings.book.loadFailed,
+});
+const CardScreen = lazyScreen(async () => (await import('./screens/CardScreen')).CardScreen, {
+  title: () => <CardTitle />,
+  failed: strings.card.failed,
 });
 
 // Uygulama kabuğu: defter, cihaz ayarları, konum, arama, Defterim, il sayfası, harita ve yarışma durumu, kendi yerin taslakları, gezinme, işaret sayfası ve tanıtım sağlayıcıları, durum çubuğu örtüsü ve geçerli ekran.
@@ -121,6 +126,10 @@ function CurrentScreen() {
   }
   if (route.name === 'bookYear') {
     return <BookScreen key={route.year} year={route.year} />;
+  }
+  if (route.name === 'cardMap' || route.name === 'cardYear' || route.name === 'cardTrip') {
+    // key yok: kart değişince ekran sökülmez, odak seçimin yapıldığı yerde kalır.
+    return <CardScreen route={route} />;
   }
   if (route.name === 'trips') {
     return <TripsScreen />;
