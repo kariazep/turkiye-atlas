@@ -349,6 +349,23 @@ describe('ilçeye inme', () => {
     expect(paragraphs()).toContain(districtSource);
   });
 
+  it('ilin görünümü çizilen il hattına sığar; çerçevenin yüksekliği dosyaya bağlı değildir', async () => {
+    open(PLACES);
+    await tap(map);
+    const height = frameHeight();
+    expect(transform()).toBe(transformOf(23, provinceBox));
+    cleanup.splice(0).forEach((run) => run());
+
+    // Kaba çokgenden batıya ve güneye taşan hat.
+    const outline = 'M640 190L770 190L770 290L640 290Z';
+    files.reader = createDistrictReader({ './districts/23.json': async () => ({ ...districtFile('Palu'), outline }) });
+    await files.reader.load(23);
+    open(PLACES);
+    await tap(map);
+    expect(transform()).toBe(transformOf(23, { minX: 640, minY: 190, maxX: 770, maxY: 290 }));
+    expect(frameHeight()).toBe(height);
+  });
+
   it('dosya yoksa ya da ad eşleşmiyorsa kutu kayıtlarındır, vurgu yoktur', async () => {
     const recordBox = districtBaseBox(null, placePoints(23, 'Palu')) as Box;
     open(PLACES);

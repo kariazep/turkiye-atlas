@@ -14,7 +14,7 @@
 //     --out <klasör>        varsayılan out/ (depoya girmez)
 // Ağa çıkmaz. Renkler src/theme.css'ten okunur. Yazılar kısadır: strings.ts Node ile doğrudan açılamaz.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { PLACE_ICON_PATHS, VENUE_ICON_PATHS } from '../src/components/kindIconPaths.ts';
@@ -212,9 +212,11 @@ function provinceSheet(plate: number, section: string, district: string | undefi
     throw new Error(USAGE);
   }
   const all = itemsOf(atlas[SECTIONS[section]].map((record) => ({ plate, record })));
-  const provinceBox = provinceBaseBox(plate, all);
-  // Çerçeve ilindir, ilçe seçilince değişmez.
-  const sheet: Sheet = { name: `harita-${plate}-${section}`, items: all, baseBox: provinceBox, frame: frameFor(provinceBox), ground: { type: 'province', plate } };
+  const drawing = readDistricts(folder, plate, true);
+  const provinceBox = provinceBaseBox(plate, all, drawing);
+  // Çerçeve ilindir; ilçe seçilince ve ilçe çizimiyle değişmez.
+  const frame = frameFor(provinceBaseBox(plate, all));
+  const sheet: Sheet = { name: `harita-${plate}-${section}`, items: all, baseBox: provinceBox, frame, ground: { type: 'province', plate } };
   if (district === undefined) {
     return sheet;
   }
@@ -223,7 +225,6 @@ function provinceSheet(plate: number, section: string, district: string | undefi
     throw new Error(`Bu bölümde ilçenin kaydı yok: ${district}`);
   }
   const items = all.filter(({ record: { record } }) => record.district === district);
-  const drawing = readDistricts(folder, plate, true);
   const shape = drawing && findDistrict(drawing, district, provinces[plate - 1].name);
   return { ...sheet, items, baseBox: districtBaseBox(shape, items) ?? provinceBox, district };
 }
@@ -274,8 +275,10 @@ async function nearbySheet(near: string, radius: string): Promise<Sheet> {
   };
 }
 
-async function main(): Promise<void> {
+// args: komut satırının betik adından sonrası.
+export async function main(args: string[]): Promise<void> {
   const { values, positionals } = parseArgs({
+    args,
     allowPositionals: true,
     options: {
       near: { type: 'string' },
@@ -356,4 +359,6 @@ async function main(): Promise<void> {
   writeSheet(values.out, name, frame, colors, `${layout.items.length} KAYIT · ${marks.length} İŞARET`, clipped, above, FOOTER);
 }
 
-await main();
+if (process.argv[1] !== undefined && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  await main(process.argv.slice(2));
+}

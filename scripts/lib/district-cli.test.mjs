@@ -4,8 +4,11 @@ import { spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { sampleResponse } from './district-sample.testHelper.mjs';
+
+// Her test birkaç süreç başlatır; bütün testler aynı anda koşarken bu saniyeler sürebilir.
+vi.setConfig({ testTimeout: 30_000, hookTimeout: 30_000 });
 
 let dir;
 beforeEach(() => {

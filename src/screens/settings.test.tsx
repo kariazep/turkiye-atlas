@@ -310,6 +310,16 @@ describe('Kaynaklar ekranı', () => {
     }
   });
 
+  it('haritanın sokak haritası olmadığını ve üç dış bağlantıyı söyler', () => {
+    const content = strings.sources.content.join(' ');
+    expect(content).toContain('sokak haritası yoktur');
+    const { openInMaps, directions, openInOtherMap } = strings.record;
+    for (const name of [openInMaps, directions, openInOtherMap]) {
+      expect(content).toContain(`“${name}”`);
+    }
+    expect(strings.sources.data.map(({ name }) => name)).toEqual(['Natural Earth', 'OpenStreetMap', 'Wikidata']);
+  });
+
   it('içerikte OpenStreetMap kaynaklı kayıt olduğu için ODbL atfı var', () => {
     const all = [...atlas.places, ...atlas.foods, ...atlas.venues];
     expect(all.some((record) => record.sources.includes('OpenStreetMap'))).toBe(true);
@@ -320,7 +330,7 @@ describe('Kaynaklar ekranı', () => {
     const notice = Object.values(import.meta.glob<string>('/NOTICE.md', { query: '?raw', import: 'default', eager: true }))[0];
     const attribution = '© OpenStreetMap katkıda bulunanlar, ODbL 1.0';
     const entry = strings.sources.data.find((item) => item.name === 'OpenStreetMap');
-    expect(entry?.text).toContain('ilçe sınırlarının çizimi');
+    expect(entry?.text).toContain('il ve ilçe sınırlarının çizimi');
     expect(entry?.text).toContain(attribution);
     expect(notice).toContain(attribution);
     expect(notice).toContain('`src/data/districts/`');

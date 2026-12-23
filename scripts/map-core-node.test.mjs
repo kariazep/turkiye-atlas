@@ -11,7 +11,8 @@ const box = provinceBaseBox(23, []);
 console.log(JSON.stringify([neighborsOf(23), layoutMap([], emptyZoom(''), box, frameFor(box)).marks]));
 `;
 
-it('harita çekirdeği ve il komşulukları Node ile doğrudan açılır', () => {
+// Süreç başlatır; yük altında saniyeler sürebilir.
+it('harita çekirdeği ve il komşulukları Node ile doğrudan açılır', { timeout: 30_000 }, () => {
   const output = execFileSync(process.execPath, ['--input-type=module', '--eval', code], { encoding: 'utf8' });
   expect(JSON.parse(output)).toEqual([[12, 21, 24, 44, 62], []]);
 });

@@ -59,10 +59,12 @@ export function recordPoints(records: readonly RecordRef[]): XY[] {
   });
 }
 
-// İl çokgeninin kutusu ile gösterilen kayıtların kutusunun birleşimi: kaba çizginin dışına düşen kayıt da sığar.
-export function provinceBaseBox(plate: number, points: readonly XY[]): Box {
-  const province = turkeyMap.provinces.find((item) => item.plate === plate);
-  const outline = province ? pathBox(province.d) : null;
+// Çizilen il hattı ile gösterilen kayıtların birleşik kutusu: çizginin dışına düşen kayıt da sığar. drawing: ilin ilçe
+// çizimi; hattı Türkiye haritasındaki kaba çokgenden taşabilir. Yoksa (ya da yüklenmediyse) o çokgen kullanılır; çerçeve
+// de hep çizimsiz kutudan hesaplanır ki yükleme bitince yerleşim zıplamasın.
+export function provinceBaseBox(plate: number, points: readonly XY[], drawing?: { readonly outline: string } | null): Box {
+  const d = drawing?.outline ?? turkeyMap.provinces.find((item) => item.plate === plate)?.d;
+  const outline = d === undefined ? null : pathBox(d);
   if (outline === null) {
     throw new Error(`Haritada il yok: ${plate}`);
   }

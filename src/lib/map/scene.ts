@@ -3,6 +3,7 @@
 // biriminde kalır ve "transform" ile çerçeveye taşınır; geri kalan her şey çerçevenin pikselindedir.
 import { findDistrict } from '../../data/districtMap.ts';
 import { centerOf } from '../../data/provinceGraph.ts';
+import { parseRings, type Point } from '../../data/provinceGeometry.ts';
 import { provinces } from '../../data/provinces.ts';
 import { toMapPoint, turkeyMap } from '../../data/turkeyMap.ts';
 import { distanceKm, type Coordinates } from '../distance.ts';
@@ -39,6 +40,8 @@ interface Drawing {
   readonly areas: readonly Shape[];
   readonly outlines: readonly Shape[];
   readonly anchors: readonly NameAnchor[];
+  // Seçili ilçenin çizgisi; öteki ilçelerin adı içine yazılmaz.
+  readonly chosen?: string;
 }
 
 // Haritada gösterilen kaydın ili, ilçesi ve yeri; yedek çizimin ilçe adları buradan gelir.
@@ -125,6 +128,7 @@ function drawingOf({ ground, view, frame, points, district = null, namedPlates =
           ...(outlined ? [{ key: 'il', d: maps[0].outline }] : []),
           ...(chosen === null ? [] : [{ key: 'secili-ilce', d: chosen.d }]),
         ],
+        chosen: chosen?.d,
         anchors: [
           ...maps.map(({ plate }) => provinceCenter(plate, view)),
           ...shapes
@@ -180,10 +184,16 @@ function placePosition({ position, view, frame, marks }: SceneInput): MapScene['
 
 export function mapScene(input: SceneInput): MapScene {
   const { view, frame, marks, textScale } = input;
-  const { areas, outlines, anchors } = drawingOf(input);
+  const { areas, outlines, anchors, chosen = '' } = drawingOf(input);
   const position = placePosition(input);
   const obstacles = position?.ringed ? [...marks, { x: position.x, y: position.y, clearance: POSITION_RING_SIZE / 2 + 1 }] : marks;
-  const names = placeNames(anchors.filter((anchor) => isInFrame(anchor, frame)), obstacles, frame, textScale);
+  const reserved = parseRings(chosen).map((ring) =>
+    ring.map(([x, y]): Point => {
+      const pixel = toPixel(view, { x, y });
+      return [pixel.x, pixel.y];
+    }),
+  );
+  const names = placeNames(anchors.filter((anchor) => isInFrame(anchor, frame)), obstacles, frame, textScale, reserved);
   const named = new Set(names.map(({ key }) => key));
   return {
     transform: viewTransform(view),

@@ -601,7 +601,7 @@ export const strings = {
       {
         question: 'İnternet olmadan çalışır mı?',
         answer:
-          'Evet. Atlasın tamamı telefondadır; yalnızca Haritalar, yol tarifi, kaynak bağlantıları ve “Hata bildir” İnternet ister.',
+          'Evet. Atlasın tamamı, içindeki haritalar da telefondadır; yalnızca Google Haritalar, yol tarifi, kaynak bağlantıları ve “Hata bildir” İnternet ister.',
       },
       {
         question: 'Kayıtlarım nerede duruyor?',
@@ -619,6 +619,11 @@ export const strings = {
       {
         question: 'Mesafeler neden yoldakinden kısa?',
         answer: 'Mesafeler kuş uçuşudur. Yol için kayıt sayfasındaki “Yol tarifi”ni kullan.',
+      },
+      {
+        question: 'Haritada neden sokaklar ve yollar yok?',
+        answer:
+          "Uygulamanın içinde sokak haritası yoktur; il ve ilçe sınırlarının çizimi ve üstünde kayıtlar vardır, bu yüzden internetsiz çalışır. Sokakları görmek için kayıt sayfasındaki “Haritalar'da aç” ya da “Başka harita uygulamasında aç”ı kullan.",
       },
       {
         question: 'Bir bilgi yanlışsa ne yaparım?',
@@ -641,18 +646,23 @@ export const strings = {
     data: [
       {
         name: 'Natural Earth',
-        text: 'İl sınırları ve harita çizimi. Kamu malı.',
+        text: 'Türkiye haritasındaki il sınırlarının çizimi. Kamu malı.',
       },
       {
         name: 'OpenStreetMap',
-        text: 'Yer ve mekânların bir kısmının koordinatı ve adresi; ilçe sınırlarının çizimi. © OpenStreetMap katkıda bulunanlar, ODbL 1.0.',
+        text: 'Yer ve mekânların bir kısmının koordinatı ve adresi; il haritalarındaki il ve ilçe sınırlarının çizimi. © OpenStreetMap katkıda bulunanlar, ODbL 1.0.',
+      },
+      {
+        name: 'Wikidata',
+        text: 'Haritalardaki il merkezlerinin koordinatı. CC0 1.0.',
       },
     ],
     contentLabel: 'İÇERİK',
     content: [
       'Yer, lezzet ve mekân notları başka bir yerden kopyalanmadı; derlenen bilgiler kendi cümlelerimizle yazıldı.',
       'Her kaydın kaynakları, kaydın ayrıntısında “Kaynaklar” satırında yazar.',
-      "Google Haritalar uygulamanın içinde kullanılmaz; “Haritalar'da aç” ve “Yol tarifi” yalnızca dış bağlantıdır ve Haritalar uygulamasında açılır.",
+      'Uygulamanın içinde sokak haritası yoktur; haritalar sınır çizimi ve kayıtların koordinatlarından oluşur.',
+      "Google Haritalar uygulamanın içinde kullanılmaz; “Haritalar'da aç” ve “Yol tarifi” yalnızca dış bağlantıdır ve Haritalar uygulamasında açılır. “Başka harita uygulamasında aç” da dış bağlantıdır; telefondaki harita uygulamana yalnızca kaydın adını ve koordinatını verir.",
     ],
     componentsLabel: 'AÇIK KAYNAK BİLEŞENLER',
     componentsListLabel: 'Açık kaynak bileşenler',

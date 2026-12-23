@@ -1,5 +1,6 @@
 // Haritadaki yer adlarının yerleşimi (saf işlev). Ad, işaretlerin, karelerin ve önceki adların üstüne binmez, çerçeveden
 // taşmaz; hiçbir yere sığmayan ad yazılmaz. Ölçüler hesap çerçevesinin pikselidir.
+import { ringsContain, type Point } from '../../data/provinceGeometry.ts';
 import type { Frame, XY } from './view.ts';
 
 // Yazılmak istenen ad. Kare ile gösterilen nokta (il merkezi) adını yanına, alan adı ise noktanın kendisine ister.
@@ -57,6 +58,26 @@ const circleMeets = (center: XY, radius: number, rect: Rect) =>
     Math.max(0, Math.abs(center.y - rect.y) - rect.halfHeight),
   ) < radius;
 
+// Doğru parçası dikdörtgenden geçiyor mu? Parçanın her eksende dikdörtgenin içinde kaldığı aralıklar kesişmelidir.
+function segmentMeets([ax, ay]: Point, [bx, by]: Point, { x, y, halfWidth, halfHeight }: Rect): boolean {
+  let [from, to] = [0, 1];
+  for (const [start, delta, half] of [[ax - x, bx - ax, halfWidth], [ay - y, by - ay, halfHeight]]) {
+    if (delta === 0) {
+      if (Math.abs(start) >= half) return false;
+    } else {
+      const ends = [(-half - start) / delta, (half - start) / delta];
+      from = Math.max(from, Math.min(...ends));
+      to = Math.min(to, Math.max(...ends));
+    }
+  }
+  return from < to;
+}
+
+// Alan dikdörtgene değiyor mu: kenarı içinden geçiyor ya da dikdörtgen bütünüyle alanın içinde.
+const areaMeets = (rings: readonly Point[][], rect: Rect) =>
+  ringsContain(rings, [rect.x, rect.y]) ||
+  rings.some((ring) => ring.some((point, index) => segmentMeets(ring.at(index - 1) as Point, point, rect)));
+
 // Noktanın çevresinde, ona değmeyen dört yer: altı, üstü, sağı, solu.
 const around = ({ x, y }: XY, halfWidth: number, halfHeight: number, clearance: number): XY[] => [
   { x, y: y + clearance + halfHeight },
@@ -70,8 +91,15 @@ const around = ({ x, y }: XY, halfWidth: number, halfHeight: number, clearance: 
 const isOnSameSide = (mark: XY, point: XY, spot: XY) =>
   (point.x - mark.x) * (spot.x - mark.x) + (point.y - mark.y) * (spot.y - mark.y) >= -4 * Math.hypot(spot.x - mark.x, spot.y - mark.y);
 
-// Adlar verilen sırayla yerleşir; önceki ad yerini korur. textScale: yazı boyu ayarının katsayısı.
-export function placeNames(anchors: readonly NameAnchor[], marks: readonly Obstacle[], frame: Frame, textScale: number): PlacedName[] {
+// Adlar verilen sırayla yerleşir; önceki ad yerini korur. textScale: yazı boyu ayarının katsayısı. reserved: yalnızca
+// noktası içinde olan adların yazılabildiği alan (seçili ilçe): komşunun adı oraya taşıp ilçenin adı sanılmaz.
+export function placeNames(
+  anchors: readonly NameAnchor[],
+  marks: readonly Obstacle[],
+  frame: Frame,
+  textScale: number,
+  reserved: readonly Point[][] = [],
+): PlacedName[] {
   const size = NAME_SIZE * textScale;
   const halfHeight = size / 2 + 1;
   const squares = anchors
@@ -102,7 +130,10 @@ export function placeNames(anchors: readonly NameAnchor[], marks: readonly Obsta
         around(mark, halfWidth, halfHeight, clearanceOf(mark)).filter((spot) => isOnSameSide(mark, { x, y }, spot)),
       ),
     ];
-    const spot = candidates.map((point): Rect => ({ ...point, halfWidth, halfHeight })).find(isFree);
+    const keepsOut = !ringsContain(reserved, [x, y]);
+    const spot = candidates
+      .map((point): Rect => ({ ...point, halfWidth, halfHeight }))
+      .find((rect) => isFree(rect) && !(keepsOut && areaMeets(reserved, rect)));
     if (!spot) {
       return [];
     }

@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { atlasByPlate } from '../../data/atlas';
+import { parseDistrictMap } from '../../data/districtMap';
 import { toMapPoint, turkeyMap } from '../../data/turkeyMap';
 import { districtBaseBox, provinceBaseBox, recordPoints, recordPosition, toMapItems } from './items';
-import { atLeastWide, pathBox } from './view';
+import { atLeastWide, fitBox, frameFor, pathBox, toPixel, type Box } from './view';
 
 const records = [
   { id: 'b', name: 'Buzluk', lat: 38.7, lon: 39.3 },
@@ -70,5 +71,36 @@ describe('il haritasının taban kutusu', () => {
 
   it('bilinmeyen plakada hata verir', () => {
     expect(() => provinceBaseBox(82, [])).toThrow('82');
+  });
+
+  it('ilçe çizimi varsa kaba çokgenin değil, çizilen il hattının ve kayıtların kutusudur', () => {
+    const drawing = { outline: 'M600 190L640 190L640 230Z' };
+    expect(provinceBaseBox(23, [], drawing)).toEqual({ minX: 600, minY: 190, maxX: 640, maxY: 230 });
+    expect(provinceBaseBox(23, [{ x: 650, y: 200 }], drawing)).toEqual({ minX: 600, minY: 190, maxX: 650, maxY: 230 });
+    expect(provinceBaseBox(23, [], null)).toEqual(outline);
+  });
+});
+
+// Ekrandaki gibi: çerçeve ilçe dosyasına bağlı değildir, görünüm çizilen hatta sığar.
+describe('depodaki ilçe çizimlerinde “Tüm il” görünümü', () => {
+  const files = import.meta.glob<unknown>('../../data/districts/*.json', { eager: true, import: 'default' });
+  const plates = Object.keys(files).map((path) => Number(/(\d+)\.json$/.exec(path)?.[1]));
+
+  it.each(plates)('plaka %i: il hattı ve bütün kayıtlar görünümün içindedir', (plate) => {
+    const drawing = parseDistrictMap(files[`../../data/districts/${plate}.json`], plate);
+    const { places, venues } = atlasByPlate[plate];
+    for (const records of [places, venues]) {
+      const points = recordPoints(records.map((record) => ({ record })));
+      const frame = frameFor(provinceBaseBox(plate, points));
+      const view = fitBox(provinceBaseBox(plate, points, drawing), frame);
+      const drawn = [drawing.outline, ...drawing.districts.map(({ d }) => d)].map((d) => pathBox(d) as Box);
+      const corners = drawn.flatMap(({ minX, minY, maxX, maxY }) => [{ x: minX, y: minY }, { x: maxX, y: maxY }]);
+      for (const { x, y } of [...corners, ...points].map((point) => toPixel(view, point))) {
+        expect(x).toBeGreaterThan(0);
+        expect(x).toBeLessThan(frame.width);
+        expect(y).toBeGreaterThan(0);
+        expect(y).toBeLessThan(frame.height);
+      }
+    }
   });
 });

@@ -55,6 +55,22 @@ describe('il haritasının çizimi', () => {
   });
 });
 
+describe('seçili ilçenin içi', () => {
+  // Palu geniş bir kare; Baskil'in noktası onun hemen solunda.
+  const square = (left: number) => `M${left} ${middle.y - 20}L${left + 40} ${middle.y - 20}L${left + 40} ${middle.y + 20}L${left} ${middle.y + 20}Z`;
+  const palu = { name: 'Palu', d: square(middle.x + 5), lx: middle.x + 25, ly: middle.y };
+  const baskil = { name: 'Baskil', d: square(middle.x - 35), lx: middle.x + 3, ly: middle.y - 15 };
+  const ground = { type: 'districts', maps: [{ ...map, districts: [palu, baskil] }], outlined: true } as const;
+  const baskilIn = (district?: string) => mapScene({ ...base, ground, district }).names.find(({ text }) => text === 'Baskil') as XY;
+
+  it('komşu ilçenin adı seçili ilçeye taşmaz; seçim yokken adlar eskisi gibidir', () => {
+    const point = { x: (baskil.lx - view.x) * view.scale, y: (baskil.ly - view.y) * view.scale };
+    expect(baskilIn()).toMatchObject({ x: expect.closeTo(point.x, 6), y: expect.closeTo(point.y, 6) });
+    const edge = (middle.x + 5 - view.x) * view.scale;
+    expect(baskilIn('Palu').x + nameWidth('Baskil', NAME_SIZE) / 2).toBeLessThanOrEqual(edge);
+  });
+});
+
 describe('merkez ilçenin adı', () => {
   const center = coordinatesToPixel(view, centerOf(23));
   const namesWith = (name: string, input: Partial<Parameters<typeof mapScene>[0]> = {}) => {

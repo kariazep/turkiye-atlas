@@ -11,21 +11,33 @@ Türkiye Atlası 81 ilin gezilecek yerlerini, lezzetlerini ve mekânlarını tel
 ## Ekranlar
 - **Yakınımda** (açılış ekranı): bulunduğun yere yakın yerler ve mekânlar, il sınırına bakmadan, yakından uzağa. Konum gelince yarıçap (5, 20, 50, 100 km) ve iki süzgeç çıkar: tür (Hepsi, Gezilecek, Mekânlar) ve durum (Hepsi, Gitmediklerim, İstediklerim).
   - Başında “GÜNÜN KAYDI” durur: 81 ilden seçilen bir yer ya da lezzet. Gün boyunca aynı kalır, konum vermesen de görünür.
+  - Konum gelince “Liste” ve “Harita” düğmesi çıkar. Haritada küçük dolu nokta sensin, bir işaretin altında kalırsan yerini çevresindeki halka gösterir. Kesikli çizgi seçtiğin yarıçaptır; kayıtlar yakındaysa çizginin tamamı görünmeyebilir. Harita listedeki kayıtları gösterir; nasıl okunduğu “Harita görünümü” bölümünde.
 - **İller**: 81 il. İçeriği hazır olan ilde kayıt sayısı, işaretlediğin varsa “2/56” gibi ilerleme yazar. İçeriği olmayan il “hazırlanıyor” der.
 - **İl sayfası**: Gezilecek, Lezzetler, Mekânlar bölümleri ve “Gezilen 3/27 · Tadılan 2/19 · Mekân 1/10” satırı; istek listende o ilden kayıt varsa sonuna “İstek 4” eklenir. Başında ilin neyiyle bilindiği, kısa tanıtımı ve “Ne zaman gidilir” satırı yazar. “Ne alınır” sekmesi el sanatlarını ve hediyelikleri, nereden alınacağıyla birlikte listeler; bunlar işaretlenmez.
-  - **İlçe**: Gezilecek ve Mekânlar'da listeyi tek ilçeye indirir. Seçeneklerde ilçenin kayıt sayısı yazar: “Palu (3)”. Bölümde tek ilçe varsa çıkmaz; lezzetlerin ilçesi yoktur.
-  - **Sırala**: “Ada göre”, “Türe göre”, Gezilecek ve Mekânlar'da “İlçeye göre”, konum alındıysa “Yakından uzağa”. “Önerilen önce” önce “Mutlaka” kayıtlarını dizer, şimdilik yalnızca içeriği tamamlanan illerde görünür. Listeye uymayan seçenek çıkmaz.
+  - **Liste ve Harita**: Gezilecek ve Mekânlar'da listenin üstündeki düğmedir; bölümün kayıtlarını ilin haritasında gösterir. Seçimin öteki illerde de geçerlidir. Bölümün haritada yeri olan kaydı yoksa düğme çıkmaz. Nasıl okunduğu “Harita görünümü” bölümünde.
+  - **İlçe**: Gezilecek ve Mekânlar'da listeyi tek ilçeye indirir, haritayı o ilçeye yaklaştırır. Seçeneklerde ilçenin kayıt sayısı yazar: “Palu (3)”. Bölümde tek ilçe varsa çıkmaz; lezzetlerin ilçesi yoktur.
+  - **Sırala**: “Ada göre”, “Türe göre”, Gezilecek ve Mekânlar'da “İlçeye göre”, konum alındıysa “Yakından uzağa”. “Önerilen önce” önce “Mutlaka” kayıtlarını dizer, şimdilik yalnızca içeriği tamamlanan illerde görünür. Listeye uymayan seçenek çıkmaz; haritada sıra olmadığı için bu seçim orada görünmez.
   - İlçeye, türe ya da öneriye göre sıralayınca liste başlıklara bölünür. “PALU · 1/3”, bölümün o ilçedeki üç kaydından birini işaretlediğini söyler.
 - **Liste satırı**: solda kaydın türünü gösteren simge durur; kale, göl, tatlı ya da lokanta bir bakışta ayrılır.
   - İl sayfasında ve Yakınımda'da adın altında etiketler yazar: “Mutlaka”, “Coğrafi işaretli” (lezzette), “Asırlık” (yüz yılını dolduran mekânda), “Kapandı” ya da “Geçici olarak kapalı”. “Mutlaka” şimdilik yalnızca içeriği tamamlanan illerde görünür.
   - İl sayfasında lezzetin altında “Nerede yenir: …” satırı mekânları yazar; yeme içme yeri yoksa satır “Nereden alınır: …” olur, ikisi de yoksa çıkmaz.
   - Ara, Defterim, “GÜNÜN KAYDI” ve “YAKINDAKİ KAYITLAR” satırlarında etiket yazmaz. Ara'da, adında geçmeyen sonucun altında nerede bulunduğu yazar.
 - **Kayıt ayrıntısı**: neden gidilir ya da ne olduğu, yer ve mekânda yakındaki kayıtlar, kaynaklar, son doğrulama tarihi. Parçaları aşağıda, “Kayıt sayfasında ne var” bölümünde.
-- **Harita**: en az bir kaydına “Gittim” ya da “Yedim” dediğin il kırmızıya boyanır, üstte “x/81 İL”. İstek ili boyamaz. Bir ile dokununca il sayfası açılır.
+- **Harita**: en az bir kaydına “Gittim” ya da “Yedim” dediğin il kırmızıya boyanır, üstte “x/81 İL”. İstek ili boyamaz. Bir ile dokununca harita o ile ve komşularına yaklaşır.
+  - Altında ilin ilerlemesi, haritadaki kayıt sayısı, “İl haritasını aç” ve “Türkiye'ye dön” durur. “İl haritasını aç” il sayfasını Gezilecek'in haritasıyla açar; seçili ile yeniden dokunmak da aynı işi yapar.
+  - “KOMŞU İLLER” çiplerinden birine ya da haritada komşu ile dokununca o ile geçersin. Haritada küçük kalan ile (Yalova, Kilis gibi) önce büyük bir komşusunu, sonra çipini seçerek ulaşmak kolaydır.
 - **Defterim**: iki bölüm. “Gittiklerim” gittiğin yer ve mekânları, yediğin lezzetleri son tarih, puan ve notla; “İstediklerim” istek listeni gösterir. Tür çipleri (Hepsi, Gezilecek, Lezzetler, Mekânlar) ikisini de süzer. Üstte beş sayaç: Yer, Lezzet, Mekân, İl, İstek. En altta son yedeğin durumu yazar.
 - **Ara** (sağ üstteki büyüteç) ve **Ayarlar** (yanındaki dişli) her ekrandan açılır. Ara'da yazmadan önce son aramaların, “BU AY” ve “Şansıma” durur; ayrıntısı “Arama” bölümünde. Ayarlar'da sırayla “YEDEK”, “GÖRÜNÜM”, “YARDIM”, “KAYNAKLAR”, “Yenilikler” ve “SÜRÜM” durur.
 - **Yenilikler** (Ayarlar'da, “SÜRÜM” satırının üstünde): her sürümün veri tarihi, yeni ve güncellenen kayıt sayısı, kısa notları.
 - Defterin ya da istek listen boşken, Yakınımda'da konum vermeden önce ve Ara'da sonuç çıkmayınca ekranda küçük bir çizim durur.
+
+## Harita görünümü
+İl sayfasındaki ve Yakınımda'daki harita, atlasın içindeki sınır çizimidir: ilçe sınırları, geniş alanda il sınırları ve üstünde kayıtlar görünür. Sokak ve yol göstermez, internetsiz çalışır.
+- **İğne** tek kayıttır, içindeki simge türünü gösterir. Boş daire gitmediğin, köşesinde nokta olan daire istek listendeki, dolu daire gittiğin kayıttır. Dokununca haritanın altında “SEÇİLİ KAYIT” satırı çıkar; satıra dokununca kayıt açılır.
+- **Küme** birbirine yakın kayıtlardır; içindeki sayı kaç kayıt olduğunu söyler. Dokununca harita o kayıtlara yaklaşır. Aralarında 300 metre bile yoksa harita yaklaşmaz, altta “Bu noktada 3 kayıt” gibi bir liste açılır.
+- **Uzaklaş** bir adım geri, “Tüm il” (Yakınımda'da “Tümünü göster”) başa döner. “Tüm il” ilçe seçimini de kaldırır. Harita parmakla kaydırılmaz, iki parmakla büyütülmez. Telefonun geri tuşu yaklaşmayı geri almaz, önceki ekrana döner.
+- Üstteki satır görünen kayıtları ve işaretleri sayar: “27 KAYIT · 6 İŞARET”. Sol alttaki çubuk ölçektir.
+- **Haritada yeri yok (2)**: koordinatı bilinmeyen kayıtların sayısıdır; dokununca listeleri açılır.
 
 ## Kayıt sayfasında ne var
 Bir parça yalnızca bilgisi varsa görünür. “Nerede yenir”, “Ne yenir”, “YAKINDAKİ KAYITLAR”, kaynaklar, “Yeniden doğrulanacak” ve “Hata bildir” bütün illerde var. Ötekiler, il sayfasının başındaki yazılar ve “Ne alınır” sekmesi şimdilik yalnızca içeriği tamamlanan illerde görünür; öteki iller tamamlandıkça eklenir.
@@ -52,13 +64,14 @@ Bir parça yalnızca bilgisi varsa görünür. “Nerede yenir”, “Ne yenir�
 - **Geri al**: işaretleme, ziyaret ekleme ya da silme ve istek değişikliğinden sonra altta 6 saniye “Geri al” çubuğu durur; işaret sayfası açıksa süre sayfa kapanınca başlar. Yalnızca son işlem geri alınır.
 
 ## Yakınımda ve konum izni
-- “Konumu kullan”a dokununca Android izin sorar; “Uygulamayı kullanırken”i seç. Konum yalnızca uygulama açıkken, mesafeleri hesaplamak için kullanılır.
+- “Konumu kullan”a dokununca Android izin sorar; “Uygulamayı kullanırken”i seç. Konum yalnızca uygulama açıkken, mesafeleri hesaplamak ve yerini haritada göstermek için kullanılır.
 - Mesafeler kuş uçuşudur. İl sayfasında Gezilecek ve Mekânlar, konum alındıysa yakından uzağa, alınmadıysa ada göre açılır; “Sırala” ile değiştirirsin. Konumu yalnızca Yakınımda ister.
 - İnternet yokken de çalışır; telefon konumu uydudan alır. Kapalı alanda bu 30 saniyeyi bulabilir; açık havada “Yeniden dene”ye dokun.
 
 ## Haritalar ve yol tarifi
 - Kayıt ayrıntısındaki “Haritalar'da aç” Google Haritalar'ı o kaydın aramasıyla, “Yol tarifi” bulunduğun yerden o kayda yol tarifiyle açar.
-- **İnternet isteyenler yalnızca dışarı açılan bağlantılardır**: bu iki düğme Google Haritalar'da; kaynak adları, kayıt bağlantıları ve “Hata bildir” telefonun tarayıcısında açılır. Hepsi yalnızca sen dokununca açılır.
+- “Başka harita uygulamasında aç” kaydın adını ve koordinatını telefondaki bir harita uygulamasına verir; birden çoksa Android hangisini istediğini sorar. Senin konumun gönderilmez. Koordinatı olmayan mekânda ve lezzette bu bağlantı yoktur.
+- **İnternet isteyenler yalnızca dışarı açılan bağlantılardır**: “Haritalar'da aç” ve “Yol tarifi” Google Haritalar'da, “Başka harita uygulamasında aç” seçtiğin uygulamada; kaynak adları, kayıt bağlantıları ve “Hata bildir” telefonun tarayıcısında açılır. Hepsi yalnızca sen dokununca açılır.
 - Uygulamanın kendisi hiçbir yere bağlanmaz; atlasın geri kalanı uçak modunda da çalışır.
 
 ## Arama
@@ -96,13 +109,13 @@ Ayarlar'daki “YARDIM” bölümünden açılır.
 - 1.9.0 ilk açılışta eski defterini yeni biçime çevirir; önce eski dosyanın birebir kopyasını telefonda, uygulamanın kendi klasöründe saklar. Uygulamayı silersen bu kopya da silinir; yedeğin yerini tutmaz.
 
 ## Uygulamanın saklamadıkları
-Konumun saklanmaz, yalnızca o anki sıralama için bellekte durur. Süzgeçler, sıralama ve ilçe seçimin uygulama kapanınca unutulur. Aramalardan yalnızca sonuç açtığın ya da arama tuşuna bastığın son 8'i telefonda kalır; Ara'daki “Temizle” ile silinir, yedek dosyasına girmez. Hesap, reklam ya da analitik yok; uygulamanın internet izni de yok.
+Konumun saklanmaz, yalnızca o anki sıralama ve harita için bellekte durur. Süzgeçler, sıralama, ilçe seçimin, “Harita” görünümü, haritadaki yaklaşma ve Harita sekmesinde seçtiğin il uygulama kapanınca unutulur; yeniden açınca “Liste” gelir. Aramalardan yalnızca sonuç açtığın ya da arama tuşuna bastığın son 8'i telefonda kalır; Ara'daki “Temizle” ile silinir, yedek dosyasına girmez. Hesap, reklam ya da analitik yok; uygulamanın internet izni de yok.
 
 ## Sorun olursa
 - “Kaydedilemedi.” çubuğu çıkarsa “Yeniden dene”ye dokun; sürerse hemen yedek al.
 - Defterim'de “Kayıt dosyası okunamadı” uyarısı çıkarsa uygulamayı silme; eski dosya korunur. Durumu bildir.
 - Defterim'de “Defter yeni biçime geçirilemedi…” uyarısı çıkarsa uygulamayı silme; kayıtların duruyor ama yaptığın değişiklikler kaydedilmez. Uygulamayı kapatıp yeniden aç; uyarı sürerse bildir.
 - Konum gelmiyorsa telefonun Konum ayarının açık olduğuna ve izne bak; açık havada yeniden dene.
-- Haritalar açılmıyorsa telefonda Google Haritalar'ın kurulu olduğuna ve internetin açık olduğuna bak.
+- Haritalar açılmıyorsa telefonda Google Haritalar'ın kurulu olduğuna ve internetin açık olduğuna bak. “Başka harita uygulamasında aç” hiçbir şey açmıyorsa telefonda bu bağlantıyı açabilecek bir harita uygulaması yoktur.
 - Bir kaydın bilgisi yanlış ya da eskiyse o kaydın altındaki “Hata bildir”e dokun.
 - Uygulamadaki bir sorunda ne olduğunu, hangi ekranda olduğunu ve sürüm numarasını bir ekran görüntüsüyle bildir.

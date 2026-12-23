@@ -19,7 +19,7 @@ export interface ProvinceShapes {
 export type ProvinceContains = (plate: number, lat: number, lon: number, toleranceUnits?: number) => boolean;
 export type ProvinceAt = (lat: number, lon: number) => number | null;
 
-type Point = readonly [x: number, y: number];
+export type Point = readonly [x: number, y: number];
 
 // Çizimin kenar payı; build-turkey-map.mjs'deki VIEW_MARGIN ile aynı olmalı.
 const VIEW_MARGIN = 8;
@@ -38,7 +38,7 @@ export function unprojectPoint({ minLon, maxLat, scale, lonScale }: MapProjectio
 }
 
 // "M x y L x y … Z" yolunu halkalara ayırır (kapanış noktası olmadan).
-function parseRings(d: string): Point[][] {
+export function parseRings(d: string): Point[][] {
   return d
     .split('Z')
     .filter((ring) => ring !== '')
@@ -79,6 +79,9 @@ function measure(point: Point, rings: readonly Point[][]): { inside: boolean; di
   }
   return { inside, distanceSq };
 }
+
+// Nokta halkaların içinde mi?
+export const ringsContain = (rings: readonly Point[][], point: Point): boolean => measure(point, rings).inside;
 
 // Verilen harita için "koordinat bu ilin içinde mi" işlevini kurar. İl yolları ilk kullanımda bir kez çözülür.
 export function createProvinceContains({ projection, provinces }: ProvinceShapes): ProvinceContains {

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import type { Point } from '../../data/provinceGeometry';
 import { NAME_SIZE, nameWidth, placeNames, type NameAnchor } from './names';
 
 const frame = { width: 312, height: 281 };
@@ -42,6 +43,24 @@ describe('haritadaki adların yeri', () => {
     const crowd = Array.from({ length: 12 }, (_, index) => area(`Kovancılar ${index}`, 100, 100));
     expect(texts(crowd).length).toBeLessThan(crowd.length);
     expect(texts(crowd)[0]).toBe('Kovancılar 0');
+  });
+
+  it('ayrılmış alanın dışındaki noktanın adı o alana girmez, kayar ya da yazılmaz; içindekinin adı serbesttir', () => {
+    // Alan x = 130'dan başlar; adın yarısı yaklaşık 44 piksel.
+    const reserved: Point[][] = [[[130, 0], [312, 0], [312, 281], [130, 281]]];
+    const place = (anchor: NameAnchor, rings?: Point[][]) => placeNames([anchor], [], frame, 1, rings)[0];
+    const beside = area('Zeytinburnu', 120, 100);
+    expect(place(beside)?.x).toBe(120);
+    expect(place(beside, reserved).x + nameWidth('Zeytinburnu', NAME_SIZE) / 2).toBeLessThanOrEqual(130);
+    expect(place(center('Zeytinburnu', 120, 100), reserved).x).toBeLessThan(120);
+    expect(place(area('Zeytinburnu', 60, 100), reserved)).toMatchObject({ x: 60, y: 100 });
+    expect(place(area('Fatih', 135, 100), reserved)).toMatchObject({ x: 135, y: 100 });
+    // Solda yer yok: ad ayrılmış alana kaçmaz, yazılmaz.
+    const wide: Point[][] = [[[60, 0], [312, 0], [312, 281], [60, 281]]];
+    expect(place(area('Zeytinburnu', 50, 100), wide)).toBeUndefined();
+    // Yazının içinde kalacak kadar küçük alan da korunur.
+    const small: Point[][] = [[[118, 98], [122, 98], [120, 102]]];
+    expect(place(area('Zeytinburnu', 100, 100), small)?.y).not.toBe(100);
   });
 
   it('ad çerçeveden taşmaz; büyük yazıda daha çok yer ister', () => {

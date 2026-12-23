@@ -44,8 +44,8 @@ export function ProvinceMap({
   returnFocusRef,
 }: ProvinceMapProps) {
   const [drawing] = useDistrictMaps([plate]);
-  const provinceBox = provinceBaseBox(plate, recordPoints(records));
-  // Çizim yüklenirken kutu henüz belli değildir; harita bileşeni o sırada boş çerçeve çizer.
+  const points = recordPoints(records);
+  // Çizim yüklenirken kutular henüz belli değildir; harita bileşeni o sırada boş çerçeve çizer.
   const districtBox =
     district === null
       ? null
@@ -56,8 +56,8 @@ export function ProvinceMap({
       contextKey={contextKey}
       entries={items.map((item): ProvinceMapEntry => ({ ...item, plate }))}
       renderRow={renderRow}
-      baseBox={districtBox ?? provinceBox}
-      frame={frameFor(provinceBox)}
+      baseBox={districtBox ?? provinceBaseBox(plate, points, drawing)}
+      frame={frameFor(provinceBaseBox(plate, points))}
       ground={{ type: 'province', plate }}
       district={district}
       position={position}
