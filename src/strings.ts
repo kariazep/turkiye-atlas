@@ -786,6 +786,7 @@ export const strings = {
       'invalid-note': 'Yedek bozuk: geçersiz not.',
       'invalid-field': 'Yedek bozuk: geçersiz ziyaret bilgisi.',
       'invalid-goals': 'Yedek bozuk: geçersiz hedef ya da damga eşiği.',
+      'invalid-section': 'Yedek bozuk: gezi ya da liste bilgisi geçersiz.',
     } satisfies Record<BackupError, string>,
     restoreRejected: 'Hiçbir şey değişmedi.',
     confirmTitle: 'Yedeği geri yükle',
@@ -797,6 +798,11 @@ export const strings = {
       `Defterindeki ${current} kaydın yerine yedekteki ${backup} kayıt gelir.`,
     // Yalnızca şimdiki defterde ya da yedekte hedef veya damga eşiği varken.
     confirmGoals: 'Hedeflerin ve damga eşiğin de yedektekiyle değişir.',
+    // Yalnızca birinde gezi, liste ya da kökteki öteki bölümlerden biri varken; withOwn: birinde kendi yerin de var.
+    confirmSections: (withOwn: boolean) =>
+      withOwn
+        ? 'Gezilerin, listelerin ve kendi yerlerin de yedektekiyle değişir.'
+        : 'Gezilerin ve listelerin de yedektekiyle değişir.',
     // Yalnızca önceki biçimlerde yazılmış yedekte.
     confirmOldFormat: 'Bu yedek eski biçimde; yeni biçime çevrilerek yüklenir.',
     confirmSafety: 'Şimdiki defterin ayrı bir kopya olarak uygulamada saklanır.',

@@ -2,10 +2,16 @@
 // yedek → (uygulama silinip kurulur: boş klasör) → geri yükleme → bütün işaret ve notlar aynen geri gelir.
 import { describe, expect, it } from 'vitest';
 import {
+  MAX_LIST_NAME_LENGTH,
   MAX_NOTE_LENGTH,
+  MAX_OWN_NAME_LENGTH,
+  MAX_TRIP_NAME_LENGTH,
+  MAX_TRIP_STOPS,
   MAX_VISITS,
   EMPTY_JOURNAL,
   addVisit,
+  createList,
+  createTrip,
   parseJournalFile,
   serializeJournal,
   setGoal,
@@ -15,7 +21,15 @@ import {
   type Journal,
 } from '../journal/model';
 import { atlasByPlate } from '../../data/atlas/index';
-import { V1_FIXTURE_NAMES, V2_FIXTURE_NAMES, asVersion3, v1FixtureText, v2FixtureText } from '../journal/fixtures.testHelper';
+import {
+  V1_FIXTURE_NAMES,
+  V2_FIXTURE_NAMES,
+  V3_FIXTURE_NAMES,
+  asCurrentVersion,
+  v1FixtureText,
+  v2FixtureText,
+  v3FixtureText,
+} from '../journal/fixtures.testHelper';
 import { CURRENT_FILE, createJournalStorage, createMemoryAdapter } from '../journal/storage';
 import {
   MAX_BACKUP_BYTES,
@@ -59,7 +73,7 @@ function withMarks(marks: unknown): string {
 }
 
 function withEntries(entries: unknown): string {
-  return JSON.stringify({ schemaVersion: 3, entries });
+  return JSON.stringify({ schemaVersion: 4, entries });
 }
 
 describe('dosya adı ve içerik', () => {
@@ -69,10 +83,10 @@ describe('dosya adı ve içerik', () => {
     expect(backupFileName(todayIso(new Date(2027, 0, 1, 0, 15)))).toBe('turkiye-atlasi-yedek-2027-01-01.json');
   });
 
-  it('içerik kayıt dosyasıyla birebir aynı: düz JSON, şema sürümü 3', () => {
+  it('içerik kayıt dosyasıyla birebir aynı: düz JSON, şema sürümü 4', () => {
     const text = backupText(journal);
     expect(text).toBe(serializeJournal(journal));
-    expect(JSON.parse(text).schemaVersion).toBe(3);
+    expect(JSON.parse(text).schemaVersion).toBe(4);
     expect(text.endsWith('\n')).toBe(true);
   });
 });
@@ -107,7 +121,7 @@ describe('ölçüt 9: yedek ve geri yükleme gidiş-dönüşü', () => {
 
   it('boş defterin yedeği de geçerlidir', () => {
     const result = parseBackup(backupText(EMPTY_JOURNAL), TODAY);
-    expect(result).toEqual({ ok: true, journal: EMPTY_JOURNAL, sourceVersion: 3 });
+    expect(result).toEqual({ ok: true, journal: EMPTY_JOURNAL, sourceVersion: 4 });
   });
 
   it('atlasta bulunmayan kimlikler geçerlidir (ileride gelecek içerik)', () => {
@@ -133,9 +147,41 @@ describe('bütün sürümlerin yedeği', () => {
     for (const name of V2_FIXTURE_NAMES) {
       const result = parseBackup(v2FixtureText(name), '2099-12-31');
       expect(result, name).toMatchObject({ ok: true, sourceVersion: 2 });
-      expect(result.ok && backupText(result.journal), name).toBe(asVersion3(v2FixtureText(name)));
+      expect(result.ok && backupText(result.journal), name).toBe(asCurrentVersion(v2FixtureText(name)));
     }
     expect(rejectReason(v2FixtureText('s2-ileri-tarih.json'))).toBe('future-date');
+  });
+
+  it('1.13.0 yedeği (sürüm 3) kabul edilir ve çevrilir; yalnızca sürüm numarası değişir', () => {
+    for (const name of V3_FIXTURE_NAMES) {
+      const result = parseBackup(v3FixtureText(name), '2099-12-31');
+      expect(result, name).toMatchObject({ ok: true, sourceVersion: 3 });
+      expect(result.ok && backupText(result.journal), name).toBe(asCurrentVersion(v3FixtureText(name)));
+    }
+    expect(rejectReason(v3FixtureText('s3-ileri-tarih.json'))).toBe('future-date');
+  });
+
+  it('gezi, rota ve liste yedekle taşınır; ileri tarihli gezi yedeği reddettirmez, ileri tarihli ziyaret reddettirir', () => {
+    const planned = createTrip(journal, 'gmja3k2x1', { name: 'Gezi', start: '2027-04-10', end: '2027-04-11', route: { stops: ['yer:23-a'] } });
+    const full = createList(planned, 'lmja3k9z0', { name: 'Liste', color: 'teal', items: ['yer:23-a'] });
+    const text = backupText(full);
+    expect(parseBackup(text, TODAY)).toStrictEqual({ ok: true, journal: full, sourceVersion: 4 });
+    expect(rejectReason(text.replace('"date": "2026-10-01"', '"date": "2026-12-15"'))).toBe('future-date');
+  });
+
+  it('bozuk yeni alan kendi nedeniyle reddedilir', () => {
+    const roots: object[] = [
+      { trips: {} },
+      { trips: { gmja3k2x1: { name: 'Gezi', start: '2026-07-12' } } },
+      { lists: { lmja3k9z0: { name: 'Liste', color: 'red' } } },
+      { own: { 'yer:kmja3kb12': { name: 'Bağ', province: 82 } } },
+      { rankings: { 'yer:diger-yok': ['yer:a'] } },
+      { closed: ['lezzet:a'] },
+    ];
+    for (const root of roots) {
+      expect(rejectReason(JSON.stringify({ schemaVersion: 4, ...root, entries: {} })), JSON.stringify(root)).toBe('invalid-section');
+    }
+    expect(rejectReason(withEntries({ 'yer:a': { visits: [{ trip: 'yok' }] } }))).toBe('invalid-section');
   });
 
   it('tarihsiz ziyaret ileri tarih sayılmaz; yanındaki ileri tarih yine reddedilir', () => {
@@ -146,7 +192,7 @@ describe('bütün sürümlerin yedeği', () => {
   it('hedefler ve damga eşiği yedekle taşınır; bozuksa kendi nedeniyle reddedilir', () => {
     const withGoals = setStampThreshold(setGoal(journal, 2027, 'provinces', 12), { places: 10, foods: 5 });
     const text = backupText(withGoals);
-    expect(parseBackup(text, TODAY)).toStrictEqual({ ok: true, journal: withGoals, sourceVersion: 3 });
+    expect(parseBackup(text, TODAY)).toStrictEqual({ ok: true, journal: withGoals, sourceVersion: 4 });
     expect(rejectReason(text.replace('"provinces": 12', '"provinces": 82'))).toBe('invalid-goals');
     expect(rejectReason(text.replace('"places": 10', '"places": 4'))).toBe('invalid-goals');
   });
@@ -162,8 +208,8 @@ describe('bütün sürümlerin yedeği', () => {
     };
     expect(parseBackup(withEntries(entries), TODAY)).toStrictEqual({
       ok: true,
-      sourceVersion: 3,
-      journal: { schemaVersion: 3, entries },
+      sourceVersion: 4,
+      journal: { schemaVersion: 4, entries },
     });
   });
 
@@ -216,7 +262,7 @@ describe('katı doğrulama: dosyanın tamamı reddedilir', () => {
   });
 
   it('şema sürümü tanınmıyorsa', () => {
-    for (const version of [0, 4, '1', '3', null, 1.5]) {
+    for (const version of [0, 5, '1', '4', null, 1.5]) {
       expect(rejectReason(JSON.stringify({ schemaVersion: version, entries: {} })), String(version)).toBe('unsupported-version');
       expect(rejectReason(JSON.stringify({ schemaVersion: version, marks: {} })), String(version)).toBe(
         'unsupported-version',
@@ -300,7 +346,7 @@ describe('dosyayı okuma', () => {
 });
 
 describe('yedeğin boyutu', () => {
-  it('atlasın her kaydı uzun notlu, en çok gidilen yirmi kayıt ellişer ziyaretli defterin yedeği sınırın altındadır', () => {
+  it('atlasın her kaydı uzun notlu, en çok gidilen yirmi kayıt ellişer ziyaretli defterin yedeği, geziler, listeler ve kendi yerlerle de sınırın altındadır', () => {
     const note = 'Örnek not: gün batımında çık, ışık güzel; çığlık atan kuşları dinle. '.repeat(8).slice(0, MAX_NOTE_LENGTH);
     const visit = { date: '2026-08-14', rating: 5, with: 'Ailemle ve arkadaşlarımla birlikte', note } as const;
     const keys = Object.values(atlasByPlate).flatMap(({ places, foods, venues }) => [
@@ -309,7 +355,7 @@ describe('yedeğin boyutu', () => {
       ...venues.map(({ id }) => `mekan:${id}`),
     ]);
     const large: Journal = {
-      schemaVersion: 3,
+      schemaVersion: 4,
       stamp: { places: 10, foods: 5 },
       goals: Object.fromEntries(Array.from({ length: 201 }, (_, index) => [String(1900 + index), { provinces: 81, places: 500, foods: 500 }])),
       entries: Object.fromEntries(
@@ -321,6 +367,39 @@ describe('yedeğin boyutu', () => {
     expect(keys.length).toBeGreaterThan(2000);
     expect(new TextEncoder().encode(text).length).toBeLessThan(MAX_BACKUP_BYTES);
     expect(parseBackup(text, TODAY)).toMatchObject({ ok: true });
+
+    // Aynı deftere 50 liste (yüzer kayıt), 50 gezi (uzun not, 30 durak) ve 100 kendi yer (uzun not, konum).
+    const range = (length: number) => Array.from({ length }, (_, index) => index);
+    const id = (prefix: string, index: number) => `${prefix}mja3k${String(index).padStart(3, '0')}`;
+    const stopKeys = keys.filter((key) => !key.startsWith('lezzet:'));
+    const slice = (from: readonly string[], index: number, size: number) => range(size).map((offset) => from[(index * size + offset) % from.length]);
+    const larger: Journal = {
+      ...large,
+      trips: Object.fromEntries(
+        range(50).map((index) => [
+          id('g', index),
+          {
+            name: 'Ş'.repeat(MAX_TRIP_NAME_LENGTH),
+            start: '2026-07-12',
+            end: '2026-07-16',
+            note,
+            route: { stops: slice(stopKeys, index, MAX_TRIP_STOPS), start: 'first', manual: true },
+          },
+        ]),
+      ),
+      lists: Object.fromEntries(
+        range(50).map((index) => [id('l', index), { name: 'Ş'.repeat(MAX_LIST_NAME_LENGTH), color: 'mustard', items: slice(keys, index, 100) }]),
+      ),
+      own: Object.fromEntries(
+        range(100).map((index) => [
+          `yer:${id('k', index)}`,
+          { name: 'Ş'.repeat(MAX_OWN_NAME_LENGTH), province: 23, district: 'Sivrice', kind: 'tarihi-alan', lat: 38.44512, lon: 39.31243, note },
+        ]),
+      ),
+    };
+    const largerText = backupText(larger);
+    expect(new TextEncoder().encode(largerText).length).toBeLessThan(MAX_BACKUP_BYTES);
+    expect(parseBackup(largerText, TODAY)).toStrictEqual({ ok: true, journal: larger, sourceVersion: 4 });
   });
 });
 
@@ -332,13 +411,31 @@ describe('onay panelinin girdileri', () => {
   it('hedef ya da eşik şimdiki defterde veya yedekte varsa onların da değişeceği bildirilir', () => {
     expect(restorePanelInputs(plain, journal)).toEqual({
       backup: summarizeJournal(journal),
-      sourceVersion: 3,
+      sourceVersion: 4,
       currentCount: 4,
       replacesGoals: false,
+      replacesSections: false,
+      replacesOwn: false,
     });
     for (const other of [withGoal, withStamp]) {
       expect(restorePanelInputs(other, journal).replacesGoals).toBe(true);
       expect(restorePanelInputs(plain, other.journal).replacesGoals).toBe(true);
+    }
+  });
+
+  it('gezi, liste ve öteki bölümler ikisinden birinde varsa bildirilir; kendi yerin ayrıca', () => {
+    const sections: [Partial<Journal>, boolean][] = [
+      [{ trips: { gmja3k2x1: { name: 'Gezi' } } }, false],
+      [{ lists: { lmja3k9z0: { name: 'Liste', color: 'teal' } } }, false],
+      [{ rankings: { 'yer:kale': ['yer:a'] } }, false],
+      [{ closed: ['yer:a'] }, false],
+      [{ own: { 'yer:kmja3kb12': { name: 'Bağ', province: 23 } } }, true],
+    ];
+    for (const [section, replacesOwn] of sections) {
+      const other = parseJournalFile(backupText({ ...journal, ...section }));
+      const expected = { replacesGoals: false, replacesSections: true, replacesOwn };
+      expect(restorePanelInputs(other, journal), JSON.stringify(section)).toMatchObject(expected);
+      expect(restorePanelInputs(plain, other.journal), JSON.stringify(section)).toMatchObject(expected);
     }
   });
 });
@@ -348,7 +445,7 @@ describe('özet', () => {
     expect(summarizeJournal(journal)).toEqual({ records: 4, visits: 4, wishes: 0, latestDate: '2026-12-14' });
     expect(summarizeJournal(EMPTY_JOURNAL)).toEqual({ records: 0, visits: 0, wishes: 0, latestDate: null });
     const mixed: Journal = {
-      schemaVersion: 3,
+      schemaVersion: 4,
       entries: {
         'yer:a': { visits: [{ date: '2026-03-01' }, { date: '2025-01-01' }] },
         'yer:b': { wish: '2026-04-01' },
@@ -358,9 +455,9 @@ describe('özet', () => {
   });
 
   it('tarihsiz ziyaret sayılır ama en son tarihi etkilemez; hepsi tarihsizse tarih yoktur', () => {
-    const undated: Journal = { schemaVersion: 3, entries: { 'yer:a': { visits: [{}, { rating: 5 }] } } };
+    const undated: Journal = { schemaVersion: 4, entries: { 'yer:a': { visits: [{}, { rating: 5 }] } } };
     expect(summarizeJournal(undated)).toEqual({ records: 1, visits: 2, wishes: 0, latestDate: null });
-    const both: Journal = { schemaVersion: 3, entries: { ...undated.entries, 'yer:b': { visits: [{ date: '2025-01-01' }, {}] } } };
+    const both: Journal = { schemaVersion: 4, entries: { ...undated.entries, 'yer:b': { visits: [{ date: '2025-01-01' }, {}] } } };
     expect(summarizeJournal(both)).toEqual({ records: 2, visits: 4, wishes: 0, latestDate: '2025-01-01' });
   });
 });

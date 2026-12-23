@@ -7,10 +7,10 @@ import { getAtlas } from '../data/atlas/lookup';
 import type { AtlasFile } from '../data/atlas/types';
 import { provinces, type Province } from '../data/provinces';
 import { JournalReplaceError, LOADING_STATE, readyState, type JournalState } from '../lib/journal/controller';
-import { EMPTY_JOURNAL, addVisit, serializeJournal, setGoal, setStampThreshold, type Journal } from '../lib/journal/model';
+import { EMPTY_JOURNAL, addVisit, createList, createTrip, serializeJournal, setGoal, setStampThreshold, type Journal } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
 import { readBackupFile, restorePanelInputs } from '../lib/backup/backup';
-import { v1FixtureText, v2FixtureText } from '../lib/journal/fixtures.testHelper';
+import { v1FixtureText, v2FixtureText, v3FixtureText } from '../lib/journal/fixtures.testHelper';
 import { appVersion } from '../lib/version';
 import { strings } from '../strings';
 import { JournalScreen } from './JournalScreen';
@@ -180,8 +180,13 @@ describe('Ayarlar ekranı', () => {
     expect(alone).toContain(' disabled=""');
   });
 
-  it('kaydı olmayan ama hedefi ya da eşiği olan defterde "Yedek al" etkin; "Yedeklenecek kayıt yok." yazmaz', () => {
-    for (const only of [setGoal(EMPTY_JOURNAL, 2027, 'foods', 5), setStampThreshold(EMPTY_JOURNAL, { places: 3, foods: 1 })]) {
+  it('kaydı olmayan ama hedefi, eşiği, gezisi ya da listesi olan defterde "Yedek al" etkin; "Yedeklenecek kayıt yok." yazmaz', () => {
+    for (const only of [
+      setGoal(EMPTY_JOURNAL, 2027, 'foods', 5),
+      setStampThreshold(EMPTY_JOURNAL, { places: 3, foods: 1 }),
+      createTrip(EMPTY_JOURNAL, 'gmja3k2x1', { name: 'Gezi' }),
+      createList(EMPTY_JOURNAL, 'lmja3k9z0', { name: 'Liste', color: 'teal' }),
+    ]) {
       const main = mainRegion(render(<SettingsScreen />, readyState(only)));
       expect(buttonWithText(main, strings.settings.backup)).not.toContain(' disabled=""');
       expect(main).not.toContain('Yedeklenecek kayıt yok.');
@@ -205,9 +210,11 @@ describe('geri yükleme onay paneli', () => {
     renderToStaticMarkup(
       <RestoreConfirmPanel
         backup={{ records: 12, visits: 14, wishes: 2, latestDate: '2026-11-03' }}
-        sourceVersion={3}
+        sourceVersion={4}
         currentCount={3}
         replacesGoals={false}
+        replacesSections={false}
+        replacesOwn={false}
         working={false}
         onConfirm={() => {}}
         onCancel={() => {}}
@@ -237,6 +244,19 @@ describe('geri yükleme onay paneli', () => {
   it('hedeflerin ve eşiğin değişeceği yalnızca gerektiğinde yazar', () => {
     expect(panel({ replacesGoals: true })).toContain(`>${esc(GOALS)}</p>`);
     expect(panel({})).not.toContain(esc(GOALS));
+  });
+
+  const SECTIONS = 'Gezilerin ve listelerin de yedektekiyle değişir.';
+  const SECTIONS_AND_OWN = 'Gezilerin, listelerin ve kendi yerlerin de yedektekiyle değişir.';
+
+  it('gezi ve liste cümlesi yalnızca gerektiğinde, kendi yerin varken onu da sayarak yazar', () => {
+    expect(panel({ replacesSections: true })).toContain(`>${esc(SECTIONS)}</p>`);
+    const withOwn = panel({ replacesSections: true, replacesOwn: true });
+    expect(withOwn).toContain(`>${esc(SECTIONS_AND_OWN)}</p>`);
+    expect(withOwn).not.toContain(esc(SECTIONS));
+    for (const text of [SECTIONS, SECTIONS_AND_OWN]) {
+      expect(panel({ replacesGoals: true })).not.toContain(esc(text));
+    }
   });
 
   // Seçilen dosyadan panele: ekranın izlediği yol (oku, panel girdilerini çıkar, çiz).
@@ -272,12 +292,36 @@ describe('geri yükleme onay paneli', () => {
     expect(await panelForFile(serializeJournal(journal))).not.toContain(esc(GOALS));
   });
 
+  it('gezi ve liste cümlesi: şimdiki defterde ya da seçilen dosyada bölümlerden biri varsa', async () => {
+    const own = { 'yer:kmja3kb12': { name: 'Bağ', province: 23 } };
+    const cases: [Partial<Journal>, string][] = [
+      [{ trips: { gmja3k2x1: { name: 'Gezi' } } }, SECTIONS],
+      [{ lists: { lmja3k9z0: { name: 'Liste', color: 'teal' } } }, SECTIONS],
+      [{ rankings: { 'yer:kale': ['yer:a'] } }, SECTIONS],
+      [{ closed: ['yer:a'] }, SECTIONS],
+      [{ own }, SECTIONS_AND_OWN],
+    ];
+    for (const [sections, text] of cases) {
+      const other = { ...journal, ...sections };
+      expect(await panelForFile(serializeJournal(other))).toContain(`>${esc(text)}</p>`);
+      expect(await panelForFile(serializeJournal(journal), other)).toContain(`>${esc(text)}</p>`);
+    }
+    expect(await panelForFile(serializeJournal(journal))).not.toMatch(/Gezilerin/);
+  });
+
+  it('seçilen sürüm 3 dosyasında (1.13.0) ek satır ve hedef cümlesi çıkar', async () => {
+    const markup = await panelForFile(v3FixtureText('s3-hedefli-esikli.json'));
+    expect(markup).toContain(`>${esc(OLD_FORMAT)}</p>`);
+    expect(markup).toContain(`>${esc(GOALS)}</p>`);
+    expect(markup).not.toMatch(/Gezilerin/);
+  });
+
   it('tarihsiz ziyaretli yedekte özet yalnızca bilinen tarihi yazar', async () => {
-    const undated: Journal = { schemaVersion: 3, entries: { 'yer:x': { visits: [{}, { rating: 5 }] } } };
+    const undated: Journal = { schemaVersion: 4, entries: { 'yer:x': { visits: [{}, { rating: 5 }] } } };
     expect(await panelForFile(serializeJournal(undated))).toContain(`>${esc('Yedekte: 1 kayıt, 2 ziyaret, 0 istek')}</p>`);
   });
 
-  it('seçilen sürüm 3 dosyasında ek satır çıkmaz', async () => {
+  it('seçilen sürüm 4 dosyasında ek satır çıkmaz', async () => {
     const wished: Journal = { ...journal, entries: { ...journal.entries, 'yer:23-hazar-golu': { wish: '2026-12-01' } } };
     const markup = await panelForFile(serializeJournal(wished));
     expect(markup).not.toContain(esc(OLD_FORMAT));
@@ -306,6 +350,7 @@ describe('durum metinleri', () => {
     expect(restoreErrorMessage('invalid-key')).toBe('Yedek bozuk: geçersiz kayıt. Hiçbir şey değişmedi.');
     expect(restoreErrorMessage('invalid-field')).toBe('Yedek bozuk: geçersiz ziyaret bilgisi. Hiçbir şey değişmedi.');
     expect(restoreErrorMessage('invalid-goals')).toBe('Yedek bozuk: geçersiz hedef ya da damga eşiği. Hiçbir şey değişmedi.');
+    expect(restoreErrorMessage('invalid-section')).toBe('Yedek bozuk: gezi ya da liste bilgisi geçersiz. Hiçbir şey değişmedi.');
     expect(restoreErrorMessage('too-large')).toContain("5 MB'ı geçmez");
   });
 

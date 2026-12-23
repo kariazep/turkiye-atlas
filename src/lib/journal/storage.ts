@@ -15,10 +15,13 @@
 // hata verir, hiçbir dosya yazılmaz, taşınmaz ya da kenara alınmaz; çağıran kaydetmeyi kapatır. Bu yüzden bozuk
 // dosya ancak gereken öteki dosyalar okunduktan sonra kenara alınır.
 //
-// Eski biçimli (sürüm 1 ya da 2) dosya: üç dosya da bütün sürümlerde okunur. Eski biçimli dosya yüklenirse, başka
+// Eski biçimli (sürüm 1 – 3) dosya: üç dosya da bütün sürümlerde okunur. Eski biçimli dosya yüklenirse, başka
 // hiçbir dosya yazılmadan ya da taşınmadan önce metni olduğu gibi, dosyanın sürümünü taşıyan adla (defter.s1-<zaman>.json,
-// defter.s2-<zaman>.json) yazılır ve geri okunup karşılaştırılır; bu kopya hiçbir zaman silinmez ya da üzerine
+// defter.s3-<zaman>.json) yazılır ve geri okunup karşılaştırılır; bu kopya hiçbir zaman silinmez ya da üzerine
 // yazılmaz. Kopya doğrulanamazsa var olan dosyalara dokunulmaz; çağıran kaydetmeyi kapatır (migration: 'copy-failed').
+// Yüklenen eski dosya defter.json ise yarım kalmış bir kayıttan duran defter.yeni.json da okunur: geçerliyse ve içeriği
+// farklıysa onun da birebir kopyası kalır (ilk kayıt üstüne yazacaktır). Okunamazsa hiçbir dosya yazılmaz, sonuç yine
+// 'copy-failed'dır; defter.json'un kayıtları görünür.
 // İstisna: bu kural okunabilir dosyalar içindir. Bozuk defter.json, eski biçimin kopyası yazılmadan önce
 // defter.bozuk-<zaman>.json adıyla kenara alınabilir; içeriği silinmez, yalnızca adı değişir.
 //
@@ -27,6 +30,7 @@
 import {
   EMPTY_JOURNAL,
   JOURNAL_SCHEMA_VERSION,
+  journalContentText,
   parseJournalFile,
   serializeJournal,
   type Journal,
@@ -55,7 +59,8 @@ export interface FileAdapter {
 export type Recovery = 'from-new' | 'from-previous' | 'corrupt-set-aside';
 
 // Yüklenen dosya eski biçimdeyse. done: birebir kopyası yazıldı ve doğrulandı, defter yeni biçimde kaydedilmeli.
-// copy-failed: kopya yazılamadı; diskteki dosya eski biçimde duruyor ve üzerine yazılmamalı.
+// copy-failed: kopya yazılamadı ya da kopyası gerekebilecek dosya okunamadı; diskteki dosya eski biçimde duruyor ve
+// üzerine yazılmamalı.
 export type Migration = 'done' | 'copy-failed';
 
 export interface LoadResult {
@@ -99,7 +104,7 @@ export function keptCopyFileName(time: number, attempt: number): string {
   return attempt === 0 ? `onceki-kayit-${time}.json` : `onceki-kayit-${time}-${attempt + 1}.json`;
 }
 
-// Eski biçimli dosyanın kopyası; version: dosyanın yazıldığı sürüm.
+// Geçişte alınan kopya; version: dosyanın yazıldığı sürüm.
 export function olderCopyFileName(version: JournalSourceVersion, time: number, attempt: number): string {
   return attempt === 0 ? `defter.s${version}-${time}.json` : `defter.s${version}-${time}-${attempt + 1}.json`;
 }
@@ -121,7 +126,7 @@ export function createJournalStorage(adapter: FileAdapter, now: () => Date = () 
     throw new Error('Bozuk defter dosyası için boş ad bulunamadı');
   }
 
-  // Eski biçimli dosyanın birebir kopyasını boş bir ada yazar ve geri okuyup karşılaştırır.
+  // Dosyanın birebir kopyasını boş bir ada yazar ve geri okuyup karşılaştırır.
   async function keepOlderCopy({ text, sourceVersion }: ValidFile): Promise<Migration> {
     const time = now().getTime();
     try {
@@ -143,11 +148,31 @@ export function createJournalStorage(adapter: FileAdapter, now: () => Date = () 
     return file.sourceVersion === JOURNAL_SCHEMA_VERSION ? {} : { migration: await keepOlderCopy(file) };
   }
 
+  // Eski biçimli asıl dosyanın ve varsa farklı içerikli yeni dosyanın kopyaları. Yeni dosya önce okunur: okunamıyorsa
+  // hiçbir şey yazılmamış olur.
+  async function migrationOfCurrent(current: ValidFile): Promise<{ migration?: Migration }> {
+    if (current.sourceVersion === JOURNAL_SCHEMA_VERSION) {
+      return {};
+    }
+    let unfinished: ReadOutcome;
+    try {
+      unfinished = await tryRead(adapter, NEW_FILE);
+    } catch {
+      return { migration: 'copy-failed' };
+    }
+    const migration = await keepOlderCopy(current);
+    if (migration === 'copy-failed' || unfinished.state !== 'valid') {
+      return { migration };
+    }
+    const same = journalContentText(unfinished.journal) === journalContentText(current.journal);
+    return { migration: same ? migration : await keepOlderCopy(unfinished) };
+  }
+
   return {
     async load() {
       const current = await tryRead(adapter, CURRENT_FILE);
       if (current.state === 'valid') {
-        return { journal: current.journal, ...(await migrationOf(current)) };
+        return { journal: current.journal, ...(await migrationOfCurrent(current)) };
       }
       // Dosyalara dokunmadan önce gerekenlerin hepsi okunur; biri okunamazsa hiçbir şey değişmemiş olur.
       const fromNew = await tryRead(adapter, NEW_FILE);

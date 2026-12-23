@@ -319,6 +319,8 @@ export function RestoreConfirmPanel({
   sourceVersion,
   currentCount,
   replacesGoals,
+  replacesSections,
+  replacesOwn,
   working,
   onConfirm,
   onCancel,
@@ -340,6 +342,7 @@ export function RestoreConfirmPanel({
       </p>
       <p className={BODY}>{strings.settings.confirmBody(currentCount, backup.records)}</p>
       {replacesGoals ? <p className={BODY}>{strings.settings.confirmGoals}</p> : null}
+      {replacesSections ? <p className={BODY}>{strings.settings.confirmSections(replacesOwn)}</p> : null}
       {sourceVersion < JOURNAL_SCHEMA_VERSION ? <p className={BODY}>{strings.settings.confirmOldFormat}</p> : null}
       <p className={BODY_MUTED}>{strings.settings.confirmSafety}</p>
       <div className="flex items-center gap-6">

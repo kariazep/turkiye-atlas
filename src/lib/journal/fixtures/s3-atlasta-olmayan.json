@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 3,
+  "goals": {
+    "2100": {
+      "provinces": 81
+    }
+  },
+  "entries": {
+    "lezzet:81-ileride-gelecek": {
+      "visits": [
+        {
+          "date": "2026-02-02",
+          "where": {
+            "venue": "81-ileride-mekan"
+          }
+        }
+      ]
+    },
+    "yer:99-hic-olmayan-yer": {
+      "visits": [
+        {
+          "date": "2026-01-01",
+          "rating": 1
+        }
+      ]
+    }
+  }
+}

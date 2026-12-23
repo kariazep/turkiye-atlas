@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 3,
+  "entries": {
+    "lezzet:23-harput-koftesi": {
+      "again": false,
+      "visits": [
+        {
+          "where": {
+            "text": "Evde"
+          }
+        }
+      ]
+    },
+    "yer:23-harput-kalesi": {
+      "visits": [
+        {
+          "rating": 4,
+          "with": "Ailemle",
+          "note": "Çocukken gitmiştik."
+        },
+        {
+          "date": "2026-08-14"
+        },
+        {}
+      ]
+    }
+  }
+}

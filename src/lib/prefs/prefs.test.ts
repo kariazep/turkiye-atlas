@@ -1,9 +1,19 @@
 // Cihaz ayarları dosyasının saf işlevleri: alan alan okuma, defter özeti ve son yedeğin durumu.
 import { describe, expect, it } from 'vitest';
-import { V2_FIXTURE_NAMES, v2FixtureText, type V2FixtureName } from '../journal/fixtures.testHelper';
+import {
+  V2_FIXTURE_NAMES,
+  V3_FIXTURE_NAMES,
+  v2FixtureText,
+  v3FixtureText,
+  type V2FixtureName,
+  type V3FixtureName,
+} from '../journal/fixtures.testHelper';
 import {
   EMPTY_JOURNAL,
   addVisit,
+  createList,
+  createTrip,
+  deleteTrip,
   parseJournalFile,
   serializeJournal,
   setAgain,
@@ -352,6 +362,43 @@ describe('1.12.0 yedeğinin özeti', () => {
       expect(backupStatus(parsePrefs(PREFS_TEXT), changed, TODAY).kind).toBe('changed');
     }
     expect(backupStatus(parsePrefs(PREFS_TEXT), setGoal(withGoal, 2027, 'provinces', null), TODAY).kind).toBe('same');
+  });
+});
+
+describe('1.13.0 yedeğinin özeti', () => {
+  // 1.13.0'ın kendi fingerprint'inin bu örnek dosyalar için verdiği değerler ve yazdığı ayar dosyası.
+  const PRINTS: Record<V3FixtureName, string> = {
+    's3-bos.json': '5b805308',
+    's3-hedefli-esikli.json': 'ea4c6d4c',
+    's3-tarihsiz.json': '66c57ac2',
+    's3-cok-ziyaretli.json': '16e70c37',
+    's3-ileri-tarih.json': 'cf2b1261',
+    's3-atlasta-olmayan.json': '6a72cce5',
+    's3-alinir.json': '09eacaba',
+  };
+  const PREFS_TEXT = '{\n  "schemaVersion": 1,\n  "backup": {\n    "on": "2026-12-10",\n    "fingerprint": "16e70c37"\n  }\n}\n';
+  // Geçiş görmüş, yeni biçimde kaydedilip yeniden açılmış defter.
+  const reopened = (name: V3FixtureName) => parseJournalFile(serializeJournal(parseJournalFile(v3FixtureText(name)).journal)).journal;
+
+  it('geçişten sonra da aynıdır: içerik değişmediyse defter “yedekle aynı”', () => {
+    for (const name of V3_FIXTURE_NAMES) {
+      expect(fingerprint(reopened(name)), name).toBe(PRINTS[name]);
+    }
+    expect(backupStatus(parsePrefs(PREFS_TEXT), reopened('s3-cok-ziyaretli.json'), TODAY)).toEqual({ kind: 'same', days: 12 });
+  });
+
+  it('gezi, liste ya da elle gezi bağı “değişiklik var” yapar; gezi silinince yeniden aynıdır', () => {
+    const current = reopened('s3-cok-ziyaretli.json');
+    const withTrip = createTrip(current, 'gmja3k2x1', { name: 'Gezi' });
+    for (const changed of [
+      withTrip,
+      createList(current, 'lmja3k9z0', { name: 'Liste', color: 'teal' }),
+      updateVisit(current, 'yer', '23-harput-kalesi', 0, { trip: 'none' }, TODAY),
+    ]) {
+      expect(changed).not.toBe(current);
+      expect(backupStatus(parsePrefs(PREFS_TEXT), changed, TODAY).kind).toBe('changed');
+    }
+    expect(backupStatus(parsePrefs(PREFS_TEXT), deleteTrip(withTrip, 'gmja3k2x1'), TODAY).kind).toBe('same');
   });
 });
 

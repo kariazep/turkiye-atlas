@@ -60,7 +60,7 @@ function open(entries: Record<string, JournalRecord> = {}) {
   const controller = createJournalController({
     storage,
     now: () => NOW,
-    initialState: readyState({ schemaVersion: 3, entries }),
+    initialState: readyState({ schemaVersion: 4, entries }),
   });
   controllers.push(controller);
   return { controller, save, entries: () => controller.getState().journal.entries, undoable: () => controller.getState().undoable };
@@ -221,7 +221,7 @@ describe('durum dairesi', () => {
 
 describe('sayfanın görünümü (karar)', () => {
   const journal = {
-    schemaVersion: 3,
+    schemaVersion: 4,
     entries: {
       'yer:istek': { wish: '2026-12-01' },
       'yer:gidilen': { visits: [{ date: '2026-08-14', rating: 4 }, { date: '2025-05-03', note: 'n' }] },

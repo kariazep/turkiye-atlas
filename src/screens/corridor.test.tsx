@@ -90,7 +90,7 @@ function start({ hash = '#/yol-ustu', store = createMapViewStore(), choices, pos
   }
   journal = createJournalController({
     storage: createJournalStorage(createMemoryAdapter()),
-    initialState: readyState({ schemaVersion: 3, entries }),
+    initialState: readyState({ schemaVersion: 4, entries }),
   });
   location = createLocationController({
     source: { check, locate },

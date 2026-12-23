@@ -38,7 +38,7 @@ const UNKNOWN = 'Tarihi bilinmiyor';
 // Elazığ'ın bütün kayıtları gidilmiş; hiçbirinin tarihi bilinmiyor.
 const undated = (visit: Visit = {}): JournalRecord => ({ visits: [visit] });
 const journal: Journal = {
-  schemaVersion: 3,
+  schemaVersion: 4,
   goals: { '2026': { provinces: 10 } },
   entries: {
     ...Object.fromEntries(atlas.places.map(({ id }) => [`yer:${id}`, undated()])),

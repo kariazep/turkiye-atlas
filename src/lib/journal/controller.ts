@@ -14,26 +14,40 @@ import type { RecordType } from '../route';
 import {
   EMPTY_JOURNAL,
   addVisit,
+  createList,
+  createTrip,
+  deleteList,
+  deleteTrip,
   entryKey,
   getEntry,
   linkVenueVisit,
+  newId,
   removeVisit,
   setAgain,
   setGoal,
+  setListItem,
   setStampThreshold,
+  setTripRoute,
   setWish,
   todayIso,
+  updateList,
+  updateTrip,
   updateVisit,
   visitCount,
   type GoalKind,
   type Journal,
+  type ListInfo,
+  type ListInput,
   type StampThreshold,
+  type TripInfo,
+  type TripInput,
+  type TripRoute,
   type VisitPatch,
 } from './model';
 import type { JournalStorage, Recovery } from './storage';
 
 // load-failed: dosya okunamadı ya da bozuktu ve kenara alınamadı; üzerine yazmamak için kaydetme kapalı.
-// migration-blocked: eski biçimli dosyanın kopyası yazılamadı; defter görünür ama kaydetme kapalı. Kaydetmenin
+// migration-blocked: eski biçimli dosyanın geçiş kopyaları tamamlanamadı; defter görünür ama kaydetme kapalı. Kaydetmenin
 // kapalı olduğunu söylediği için aynı açılıştaki kurtarma bildiriminin önüne geçer.
 export type JournalNotice = Recovery | 'load-failed' | 'migration-blocked';
 
@@ -83,12 +97,27 @@ export interface JournalController {
   updateVisit(type: RecordType, id: string, index: number, patch: VisitPatch): void;
   removeVisit(type: RecordType, id: string, index: number): void;
   setAgain(type: RecordType, id: string, value: boolean | null): void;
-  // Lezzetin tadıldığı mekânı seçer; markVenue ise mekâna da aynı tarihle (tarihsizse tarihsiz) ziyaret
-  // ekler (tek değişiklik).
+  // Lezzetin tadıldığı mekânı seçer; markVenue ise mekâna da aynı tarihle (tarihsizse tarihsiz) ve aynı gezi
+  // bağıyla ziyaret ekler (tek değişiklik).
   setVisitVenue(type: RecordType, id: string, index: number, venueId: string, markVenue: boolean): void;
   // Yılın hedefini koyar ya da (null) kaldırır.
   setGoal(year: number, kind: GoalKind, value: number | null): void;
   setStampThreshold(threshold: StampThreshold): void;
+  // Yeni gezinin kimliğini döndürür (eklenemediyse undefined).
+  createTrip(input: TripInput): string | undefined;
+  // Adı, tarihleri ve notu tümüyle yazar; rota durur.
+  updateTrip(id: string, info: TripInfo): void;
+  // Ziyaretler durur, yalnızca geziye bağları kalkar.
+  deleteTrip(id: string): void;
+  // null ya da duraksız rota, gezinin rotasını siler.
+  setTripRoute(id: string, route: TripRoute | null): void;
+  // Yeni listenin kimliğini döndürür (eklenemediyse undefined).
+  createList(input: ListInput): string | undefined;
+  updateList(id: string, info: ListInfo): void;
+  // Kayıtlar durur; listenin sıralaması da silinir.
+  deleteList(id: string): void;
+  // Kaydı (anahtarıyla) listeye ekler ya da listeden çıkarır.
+  setListItem(id: string, key: string, on: boolean): void;
   // Saklanan defteri geri koyar ve hemen kaydeder; saklanan yoksa bir şey yapmaz.
   undo(): void;
   // Saklananı siler; defter değişmez.
@@ -126,8 +155,9 @@ export function readyState(journal: Journal, notice: JournalNotice | null = null
 }
 
 // Yalnızca metin alanı değişiyorsa kaydetme bekletilir (tuş başına yazma olmasın).
-function isTextOnly({ date, rating, where }: VisitPatch): boolean {
-  return date === undefined && rating === undefined && (where === undefined || (where !== null && 'text' in where));
+function isTextOnly({ date, rating, where, trip }: VisitPatch): boolean {
+  const textWhere = where === undefined || (where !== null && 'text' in where);
+  return date === undefined && rating === undefined && trip === undefined && textWhere;
 }
 
 export function createJournalController({
@@ -221,6 +251,20 @@ export function createJournalController({
     return scope?.key === key && scope.index === index ? state.undoable : null;
   }
 
+  // Yeni gezi ya da liste: kimliği anın kendisinden çıkar; eklenmediyse undefined.
+  function create(prefix: 'g' | 'l', add: (journal: Journal, id: string) => Journal): string | undefined {
+    if (!ready()) {
+      return undefined;
+    }
+    const id = newId(state.journal, prefix, now().getTime());
+    const next = add(state.journal, id);
+    if (next === state.journal) {
+      return undefined;
+    }
+    change(next, false);
+    return id;
+  }
+
   async function flush(): Promise<void> {
     if (debounceTimer !== undefined) {
       clearDebounce();
@@ -312,7 +356,7 @@ export function createJournalController({
       if (!visit?.where || !('venue' in visit.where) || visit.where.venue !== venueId) {
         return;
       }
-      const next = markVenue ? linkVenueVisit(chosen, venueId, visit.date) : chosen;
+      const next = markVenue ? linkVenueVisit(chosen, venueId, visit.date, visit.trip) : chosen;
       const added = next !== chosen ? undoableNow('visit-added') : null;
       change(next, false, undoableOfVisit(entryKey(type, id), index) ?? added);
     },
@@ -326,6 +370,50 @@ export function createJournalController({
     setStampThreshold(threshold) {
       if (ready()) {
         change(setStampThreshold(state.journal, threshold), false);
+      }
+    },
+
+    createTrip(input) {
+      return create('g', (journal, id) => createTrip(journal, id, input));
+    },
+
+    updateTrip(id, info) {
+      if (ready()) {
+        change(updateTrip(state.journal, id, info), false);
+      }
+    },
+
+    deleteTrip(id) {
+      if (ready()) {
+        change(deleteTrip(state.journal, id), false);
+      }
+    },
+
+    setTripRoute(id, route) {
+      if (ready()) {
+        change(setTripRoute(state.journal, id, route), false);
+      }
+    },
+
+    createList(input) {
+      return create('l', (journal, id) => createList(journal, id, input));
+    },
+
+    updateList(id, info) {
+      if (ready()) {
+        change(updateList(state.journal, id, info), false);
+      }
+    },
+
+    deleteList(id) {
+      if (ready()) {
+        change(deleteList(state.journal, id), false);
+      }
+    },
+
+    setListItem(id, key, on) {
+      if (ready()) {
+        change(setListItem(state.journal, id, key, on), false);
       }
     },
 

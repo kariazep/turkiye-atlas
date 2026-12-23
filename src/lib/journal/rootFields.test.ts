@@ -1,5 +1,5 @@
-// Kökteki alanlar: hedefler ve damga eşiği. Kuralları, dosyadaki biçimleri ve en önemlisi: kayıtlara dokunan hiçbir
-// işlem onları silmez.
+// Kökteki alanlar: hedefler ve damga eşiğinin kuralları ve dosyadaki biçimleri; en önemlisi: defteri değiştiren hiçbir
+// işlem kökteki öteki alanları (geziler, listeler, kendi yerlerin… dahil) silmez ya da değiştirmez.
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createJournalController, readyState, type JournalController } from './controller';
 import * as model from './model';
@@ -38,16 +38,24 @@ function deepFreeze<T>(value: T): T {
 const stamp: StampThreshold = { places: 10, foods: 5 };
 const goals = { '2026': { provinces: 10 }, '2027': { provinces: 12, foods: 40 } };
 const full: Journal = deepFreeze({
-  schemaVersion: 3,
+  schemaVersion: 4,
   stamp,
   goals,
+  trips: { gmja3k2x1: { name: 'Gezi', start: '2026-02-01', end: '2026-02-03', route: { stops: ['yer:a'] } }, gmja3k2x2: { name: 'Eski' } },
+  lists: { lmja3k9z0: { name: 'Liste', color: 'teal', items: ['yer:a'] } },
+  own: { 'yer:kmja3kb12': { name: 'Bağ', province: 23, lat: 38.5, lon: 39.25 } },
+  rankings: { 'yer:kale': ['yer:a'], 'liste:lmja3k9z0': ['yer:a'] },
+  closed: ['mekan:m'],
   entries: {
-    'yer:a': { visits: [{ date: '2026-01-01', rating: 4 }, {}] },
+    'yer:a': { visits: [{ date: '2026-01-01', rating: 4, trip: 'gmja3k2x1' }, {}] },
     'lezzet:b': { visits: [{ date: '2026-02-01', where: { venue: 'm' } }] },
     'lezzet:c': { visits: [{ rating: 3 }] },
     'yer:d': { wish: '2026-03-01' },
   },
 });
+
+type RootField = Exclude<keyof Journal, 'schemaVersion'>;
+const ROOT_FIELDS: readonly RootField[] = ['stamp', 'goals', 'trips', 'lists', 'own', 'rankings', 'closed', 'entries'];
 
 const controllers: JournalController[] = [];
 afterEach(() => {
@@ -86,6 +94,35 @@ describe('kökteki alanların korunması', () => {
     linkVenueVisit: [(j) => model.linkVenueVisit(j, 'm', '2026-02-01'), (j) => model.linkVenueVisit(j, 'm', undefined)],
     setGoal: [(j) => setGoal(j, 2026, 'foods', 5)],
     setStampThreshold: [(j) => setStampThreshold(j, { places: 3, foods: 1 })],
+    createTrip: [(j) => model.createTrip(j, 'gmja3k2x3', { name: 'Yeni' })],
+    updateTrip: [(j) => model.updateTrip(j, 'gmja3k2x1', { name: 'Yeni' })],
+    deleteTrip: [(j) => model.deleteTrip(j, 'gmja3k2x1'), (j) => model.deleteTrip(j, 'gmja3k2x2')],
+    setTripRoute: [
+      (j) => model.setTripRoute(j, 'gmja3k2x2', { stops: ['yer:a'] }),
+      (j) => model.setTripRoute(j, 'gmja3k2x1', null),
+    ],
+    createList: [(j) => model.createList(j, 'lmja3k9z1', { name: 'Yeni', color: 'navy' })],
+    updateList: [(j) => model.updateList(j, 'lmja3k9z0', { name: 'Yeni', color: 'navy' })],
+    deleteList: [(j) => model.deleteList(j, 'lmja3k9z0')],
+    setListItem: [
+      (j) => model.setListItem(j, 'lmja3k9z0', 'lezzet:b', true),
+      (j) => model.setListItem(j, 'lmja3k9z0', 'yer:a', false),
+    ],
+  };
+  // İşlevin değiştirdiği kök alanlar; yazılmayanlar yalnızca kayıtları (entries) değiştirir.
+  const targets: Partial<Record<Changer, RootField[]>> = {
+    setGoal: ['goals'],
+    setStampThreshold: ['stamp'],
+    createTrip: ['trips'],
+    updateTrip: ['trips'],
+    // Geziye elle bağlanan ziyaretlerin bağı da silinir.
+    deleteTrip: ['trips', 'entries'],
+    setTripRoute: ['trips'],
+    createList: ['lists'],
+    updateList: ['lists'],
+    // Listenin sıralaması da silinir.
+    deleteList: ['lists', 'rankings'],
+    setListItem: ['lists'],
   };
   // Defter değiştirmeyen dışa aktarılmış işlevler: okuyucular, dosya ve anahtar işlevleri.
   const others = [
@@ -93,6 +130,7 @@ describe('kökteki alanların korunması', () => {
     'getEntry',
     'goalOf',
     'hasGoalsOrStamp',
+    'hasSections',
     'hasVenueVisit',
     'isCalendarDate',
     'isEmptyJournal',
@@ -102,13 +140,15 @@ describe('kökteki alanların korunması', () => {
     'journalContentText',
     'lastRating',
     'latestVisit',
-    'migrateV2',
+    'migrateV3',
+    'newId',
     'parseEntryKey',
     'parseJournalFile',
     'serializeJournal',
     'sortedVisits',
     'stampThresholdOf',
     'todayIso',
+    'tripByDate',
     'visitCount',
   ];
 
@@ -117,28 +157,64 @@ describe('kökteki alanların korunması', () => {
     expect(exported.sort()).toEqual([...Object.keys(changers), ...others].sort());
   });
 
-  for (const [name, calls] of Object.entries(changers)) {
-    it(`${name}: hedefler ve eşik olduğu gibi kalır; hedef ve eşik işlevleri yalnızca kendi alanını değiştirir`, () => {
+  for (const [name, calls] of Object.entries(changers) as [Changer, ((journal: Journal) => Journal)[]][]) {
+    it(`${name}: yalnızca kendi alanını değiştirir; kökteki öteki alanlar aynı nesnedir`, () => {
+      const allowed = targets[name] ?? ['entries'];
+      const touched = new Set<RootField>();
       for (const call of calls) {
         const next = call(full);
         expect(next).not.toBe(full);
-        expect(Object.keys(next).sort()).toEqual(['entries', 'goals', 'schemaVersion', 'stamp']);
-        const changed = name === 'setGoal' ? 'goals' : name === 'setStampThreshold' ? 'stamp' : 'entries';
-        for (const field of ['schemaVersion', 'stamp', 'goals', 'entries'] as const) {
-          if (field === changed) {
-            expect(next[field]).not.toEqual(full[field]);
-          } else {
-            expect(next[field], field).toBe(full[field]);
+        expect(next.schemaVersion).toBe(4);
+        for (const field of ROOT_FIELDS) {
+          if (next[field] === full[field]) {
+            continue;
           }
+          expect(allowed, field).toContain(field);
+          expect(next[field]).not.toEqual(full[field]);
+          touched.add(field);
         }
         expect(parseJournalFile(serializeJournal(next)).journal).toStrictEqual(next);
       }
+      expect([...touched].sort()).toEqual([...allowed].sort());
     });
   }
 
-  it('denetleyicinin her işlemi ve geri al hedefleri ve eşiği korur; dosyada da dururlar', async () => {
+  it('işaret dokunuşu kendi yerlerin ve kapandı notlarının nesnesini değiştirmez (önbellek onlara bağlıdır)', () => {
+    const { controller } = open();
+    controller.addVisit('yer', 'a');
+    controller.updateVisit('yer', 'a', 0, { rating: 1 });
+    controller.setWish('yer', 'e', true);
+    controller.undo();
+    const { journal } = controller.getState();
+    expect(journal).not.toBe(full);
+    expect(journal.own).toBe(full.own);
+    expect(journal.closed).toBe(full.closed);
+  });
+
+  // Uygulamanın bütün kaynağı (testler ve eski sürümlerin donmuş okuyucuları dışında).
+  const sources = Object.entries(
+    import.meta.glob<string>('/src/**/*.{ts,tsx}', { query: '?raw', import: 'default', eager: true }),
+  ).filter(([path]) => !/\.(test|testHelper)\.tsx?$/.test(path) && !/\/journal\/model(\.v\d)?\.ts$/.test(path));
+  // Defter döndüren işlev bildirimi ya da türü; defterin alanlarını kopyalayan nesne.
+  const RETURNS_JOURNAL = /\)\s*(?::|=>)\s*Journal(?![\w])(?!\s*\|\s*null)/g;
+  const COPIES_JOURNAL = /\.\.\.(?:\w+\.)*(?:\w*[jJ]ournal)\b(?!\.)/g;
+
+  it('defteri değiştiren her işlev model.ts’tedir: başka modül defter döndürmez, defteri kopyalayıp değiştirmez', () => {
+    expect(sources.length).toBeGreaterThan(100);
+    const found = sources.flatMap(([path, text]) =>
+      [...text.matchAll(RETURNS_JOURNAL), ...text.matchAll(COPIES_JOURNAL)].map(([match]) => `${path}: ${match}`),
+    );
+    // Denetleyicinin yeni gezi ve liste yardımcısı, model.ts'in işlevini parametre alır; defteri kendisi kurmaz.
+    expect(found).toEqual(['/src/lib/journal/controller.ts: ) => Journal']);
+    // Taramanın kendisi: başka modüle yazılmış bir değiştirici bulunur.
+    expect('export function f(j: Journal): Journal {'.match(RETURNS_JOURNAL)).toHaveLength(1);
+    expect('return { ...journal, trips };'.match(COPIES_JOURNAL)).toHaveLength(1);
+    expect('{ ...state.journal, own }'.match(COPIES_JOURNAL)).toHaveLength(1);
+  });
+
+  it('denetleyicinin her işlemi ve geri al kökteki öteki alanları korur; dosyada da dururlar', async () => {
     // Defteri değiştirebilen her yöntem; yenisi eklenirse alttaki ad karşılaştırması düşer.
-    const actions: Partial<Record<keyof JournalController, (controller: JournalController) => void>> = {
+    const actions: Partial<Record<keyof JournalController, (controller: JournalController) => unknown>> = {
       setWish: (c) => c.setWish('yer', 'e', true),
       addVisit: (c) => c.addVisit('yer', 'a'),
       updateVisit: (c) => c.updateVisit('yer', 'a', 0, { date: null }),
@@ -150,6 +226,14 @@ describe('kökteki alanların korunması', () => {
         c.undo();
         c.setWish('yer', 'e', true);
       },
+      createTrip: (c) => c.createTrip({ name: 'Yeni' }),
+      updateTrip: (c) => c.updateTrip('gmja3k2x1', { name: 'Yeni' }),
+      deleteTrip: (c) => c.deleteTrip('gmja3k2x1'),
+      setTripRoute: (c) => c.setTripRoute('gmja3k2x1', null),
+      createList: (c) => c.createList({ name: 'Yeni', color: 'navy' }),
+      updateList: (c) => c.updateList('lmja3k9z0', { name: 'Yeni', color: 'navy' }),
+      deleteList: (c) => c.deleteList('lmja3k9z0'),
+      setListItem: (c) => c.setListItem('lmja3k9z0', 'lezzet:b', true),
     };
     const own = ['setGoal', 'setStampThreshold', 'replaceJournal'];
     const passive = ['getState', 'subscribe', 'load', 'dismissUndo', 'flush', 'retrySave', 'dispose'];
@@ -159,8 +243,8 @@ describe('kökteki alanların korunması', () => {
       action(controller);
       await controller.flush();
       const { journal } = controller.getState();
-      expect(journal.entries, name).not.toEqual(full.entries);
-      expect([journal.stamp, journal.goals], name).toEqual([stamp, goals]);
+      const changed = ROOT_FIELDS.filter((field) => journal[field] !== full[field]);
+      expect(changed.sort(), name).toEqual((targets[name as Changer] ?? ['entries']).toSorted());
       expect(onDisk(), name).toStrictEqual(journal);
     }
   });
@@ -254,10 +338,10 @@ describe('dosyadaki biçim', () => {
       entries: { 'yer:a': { visits: [{}, { rating: 5 }] } },
       goals: { '2027': { foods: 40, places: 3, provinces: 12 }, '2026': { provinces: 10 } },
       stamp: { foods: 5, places: 10 },
-      schemaVersion: 3,
+      schemaVersion: 4,
     };
     expect(serializeJournal(shuffled)).toBe(`{
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "stamp": {
     "places": 10,
     "foods": 5
@@ -287,18 +371,19 @@ describe('dosyadaki biçim', () => {
   });
 
   it('varsayılan eşik, boş hedef ve boş liste bellekte dursa da yazılmaz', () => {
-    const plain = serializeJournal({ schemaVersion: 3, entries: full.entries });
-    expect(serializeJournal({ ...full, stamp: DEFAULT_STAMP_THRESHOLD, goals: {} })).toBe(plain);
-    expect(serializeJournal({ ...full, stamp: undefined, goals: { '2026': {} } })).toBe(plain);
+    const plain = serializeJournal({ schemaVersion: 4, entries: full.entries });
+    const { entries } = full;
+    expect(serializeJournal({ schemaVersion: 4, entries, stamp: DEFAULT_STAMP_THRESHOLD, goals: {} })).toBe(plain);
+    expect(serializeJournal({ schemaVersion: 4, entries, stamp: undefined, goals: { '2026': {} } })).toBe(plain);
     expect(Object.keys(JSON.parse(plain))).toEqual(['schemaVersion', 'entries']);
   });
 
   it('elle yazılmış varsayılan eşik okunur ama saklanmaz', () => {
-    const text = JSON.stringify({ schemaVersion: 3, stamp: { places: 5, foods: 3 }, entries: {} });
+    const text = JSON.stringify({ schemaVersion: 4, stamp: { places: 5, foods: 3 }, entries: {} });
     expect(parseJournalFile(text).journal).toStrictEqual({ ...EMPTY_JOURNAL });
   });
 
-  const fileWith = (root: object) => JSON.stringify({ schemaVersion: 3, ...root, entries: {} });
+  const fileWith = (root: object) => JSON.stringify({ schemaVersion: 4, ...root, entries: {} });
   const rejected: [name: string, root: object][] = [
     ['eşik null', { stamp: null }],
     ['eşik dizi', { stamp: [5, 3] }],
@@ -404,7 +489,10 @@ describe('denetleyicide hedef ve eşik', () => {
 });
 
 describe('boş defter', () => {
-  it('kayıt, hedef ve eşik yoksa boştur; biri varsa değildir', () => {
+  it('kayıt, hedef, eşik ve bölüm yoksa boştur; biri varsa değildir', () => {
+    for (const field of ROOT_FIELDS) {
+      expect(isEmptyJournal({ ...EMPTY_JOURNAL, [field]: full[field] }), field).toBe(false);
+    }
     expect(isEmptyJournal(EMPTY_JOURNAL)).toBe(true);
     expect(isEmptyJournal(setGoal(EMPTY_JOURNAL, 2027, 'foods', 1))).toBe(false);
     expect(isEmptyJournal(setStampThreshold(EMPTY_JOURNAL, stamp))).toBe(false);

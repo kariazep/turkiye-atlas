@@ -1,22 +1,72 @@
 // Kişisel kayıt (defter) modeli: saf işlevler. Hiçbir işlev verilen nesneyi değiştirmez.
-// Dosya biçimi (şema sürümü 3):
-// { "schemaVersion": 3, "stamp"?: { "places", "foods" }, "goals"?: { "<yıl>": { "provinces"?, "places"?, "foods"? } },
+// Dosya biçimi (şema sürümü 4):
+// { "schemaVersion": 4, "stamp"?: { "places", "foods" }, "goals"?: { "<yıl>": { "provinces"?, "places"?, "foods"? } },
+//   "trips"?, "lists"?, "own"?, "rankings"?, "closed"? (beşi sections.ts'te),
 //   "entries": { "<tür>:<kimlik>": { "wish"?: "YYYY-AA-GG" } ya da { "again"?: true, "visits": [...] } } }
-// Ziyaret: { "date"?, "rating"?, "with"?, "where"?, "note"? }. Tarih yoksa bilinmiyordur; hiç alanı olmayan ziyaret de
-// geçerlidir. Bilinmeyen alan dosyada hiç yer almaz (null, boş metin yok).
-// Eski dosyalar (sürüm 1 ve 2, model.v1.ts ve model.v2.ts) okunurken MIGRATIONS zinciriyle bugünkü biçime çevrilir.
+// Ziyaret: { "date"?, "rating"?, "with"?, "where"?, "note"?, "trip"? }. Tarih yoksa bilinmiyordur; hiç alanı olmayan
+// ziyaret de geçerlidir. Bilinmeyen alan dosyada hiç yer almaz (null, boş metin yok).
+// Eski dosyalar (sürüm 1 – 3, model.v1.ts – model.v3.ts) okunurken MIGRATIONS zinciriyle bugünkü biçime çevrilir.
+// Defteri değiştiren bütün işlevler bu dosyadadır; başka modüller yalnızca okur.
 import { isCalendarDate, isSummaryYear, isValidMarkDate, newestFirst } from './dates';
+import { entryKey, parseEntryKey, type JournalKeyType } from './keys';
 import { readJournalV1, type JournalV1 } from './model.v1';
 import { migrateV1, readJournalV2, type JournalV2 } from './model.v2';
-import { JournalFormatError, hasExactKeys, hasOnlyKeys, isPlainObject } from './parsing';
+import { migrateV2, readJournalV3, type JournalV3 } from './model.v3';
+import { JournalFormatError, hasExactKeys, hasOnlyKeys, isPlainObject, isTextWithin } from './parsing';
+import {
+  MAX_LISTS,
+  MAX_LIST_ITEMS,
+  MAX_LIST_NAME_LENGTH,
+  MAX_SECTION_NOTE_LENGTH,
+  MAX_TRIPS,
+  MAX_TRIP_NAME_LENGTH,
+  SECTION_NAMES,
+  hasSections,
+  isListColor,
+  isListItem,
+  isListItems,
+  isSectionId,
+  listScope,
+  readSections,
+  sectionsForFile,
+  tripForFile,
+  tripRange,
+  tripRoute,
+  type IdPrefix,
+  type JournalSections,
+  type ListColor,
+  type RecordList,
+  type Trip,
+  type TripRoute,
+} from './sections';
 
 export { isCalendarDate, isValidMarkDate, todayIso } from './dates';
+export { JOURNAL_KEY_TYPES, entryKey, parseEntryKey, type JournalKeyType } from './keys';
+export {
+  LIST_COLORS,
+  MAX_CLOSED,
+  MAX_DISTRICT_LENGTH,
+  MAX_LISTS,
+  MAX_LIST_ITEMS,
+  MAX_LIST_NAME_LENGTH,
+  MAX_OWN_NAME_LENGTH,
+  MAX_OWN_PLACES,
+  MAX_RANKED,
+  MAX_RANKINGS,
+  MAX_SECTION_NOTE_LENGTH,
+  MAX_TRIPS,
+  MAX_TRIP_DAYS,
+  MAX_TRIP_NAME_LENGTH,
+  MAX_TRIP_STOPS,
+  hasSections,
+  type ListColor,
+  type OwnPlace,
+  type RecordList,
+  type Trip,
+  type TripRoute,
+} from './sections';
 
-export const JOURNAL_SCHEMA_VERSION = 3;
-
-// Dosyada geçerli kayıt türleri. alinir ("Ne alınır") yalnızca dosyada kabul edilir; arayüzü yoktur.
-export const JOURNAL_KEY_TYPES = ['yer', 'lezzet', 'mekan', 'alinir'] as const;
-export type JournalKeyType = (typeof JOURNAL_KEY_TYPES)[number];
+export const JOURNAL_SCHEMA_VERSION = 4;
 
 // Kayıt başına en fazla ziyaret.
 export const MAX_VISITS = 50;
@@ -32,6 +82,9 @@ export type Rating = (typeof RATINGS)[number];
 // Lezzetin tadıldığı yer: atlastaki bir mekân ya da serbest metin.
 export type VisitPlace = { readonly venue: string } | { readonly text: string };
 
+// Ziyaretin elle gezilerin dışında tutulduğunu gösteren trip değeri.
+export const NO_TRIP = 'none';
+
 // date yoksa ziyaretin tarihi bilinmiyordur.
 export interface Visit {
   readonly date?: string;
@@ -39,6 +92,8 @@ export interface Visit {
   readonly with?: string;
   readonly where?: VisitPlace;
   readonly note?: string;
+  // Elle bağlandığı gezinin kimliği ya da NO_TRIP. Yoksa (ya da gösterdiği gezi yoksa) gezisi tarihinden bulunur.
+  readonly trip?: string;
 }
 
 // Bir kayıt ya isteklidir (wish: isteğin eklendiği gün) ya ziyaretlidir (visits, eklenme sırasıyla).
@@ -63,7 +118,7 @@ export type GoalKind = (typeof GOAL_KINDS)[number];
 export type YearGoal = { readonly [K in GoalKind]?: number };
 export const GOAL_LIMITS: Readonly<Record<GoalKind, number>> = Object.freeze({ provinces: 81, places: 500, foods: 500 });
 
-export interface Journal {
+export interface Journal extends JournalSections {
   readonly schemaVersion: typeof JOURNAL_SCHEMA_VERSION;
   // Varsayılan eşikse yoktur; okurken stampThresholdOf kullanılır.
   readonly stamp?: StampThreshold;
@@ -76,25 +131,6 @@ export const EMPTY_JOURNAL: Journal = Object.freeze({
   schemaVersion: JOURNAL_SCHEMA_VERSION,
   entries: Object.freeze({}),
 });
-
-// Kayıt anahtarı: "yer:23-harput-kalesi".
-export function entryKey(type: JournalKeyType, id: string): string {
-  return `${type}:${id}`;
-}
-
-// Anahtarı türe ve kimliğe ayırır; biçim tutmazsa undefined.
-export function parseEntryKey(key: string): { type: JournalKeyType; id: string } | undefined {
-  const index = key.indexOf(':');
-  if (index <= 0) {
-    return undefined;
-  }
-  const type = key.slice(0, index);
-  const id = key.slice(index + 1);
-  if (!(JOURNAL_KEY_TYPES as readonly string[]).includes(type) || id === '') {
-    return undefined;
-  }
-  return { type: type as JournalKeyType, id };
-}
 
 export function getEntry(journal: Journal, type: JournalKeyType, id: string): JournalRecord | undefined {
   const key = entryKey(type, id);
@@ -152,9 +188,49 @@ export function hasGoalsOrStamp(journal: Journal): boolean {
   return journal.goals !== undefined || journal.stamp !== undefined;
 }
 
-// Yedeklenecek hiçbir şey yok: kayıt da hedef de eşik de.
+// Yedeklenecek hiçbir şey yok: kayıt, hedef, eşik ve kökteki bölümler (geziler, listeler…).
 export function isEmptyJournal(journal: Journal): boolean {
-  return Object.keys(journal.entries).length === 0 && !hasGoalsOrStamp(journal);
+  return Object.keys(journal.entries).length === 0 && !hasGoalsOrStamp(journal) && !hasSections(journal);
+}
+
+// Anahtarı kayıtta arar; Object.prototype'tan gelen adlar ("constructor") yok sayılır.
+function itemOf<T>(record: Readonly<Record<string, T>> | undefined, key: string): T | undefined {
+  return record !== undefined && Object.hasOwn(record, key) ? record[key] : undefined;
+}
+
+// Tarihi aralığına (iki uç dahil) düşen gezinin kimliği: birden çoksa en geç başlayan, eşitse en erken biten, o da
+// eşitse kimliği küçük olan. Ziyaretin elle bağına (trip) bakmaz.
+export function tripByDate(journal: Journal, date: string): string | undefined {
+  let best: { id: string; start: string; end: string } | undefined;
+  for (const [id, { start, end }] of Object.entries(journal.trips ?? {})) {
+    if (start === undefined || end === undefined || date < start || date > end) {
+      continue;
+    }
+    const wins =
+      best === undefined ||
+      start > best.start ||
+      (start === best.start && (end < best.end || (end === best.end && id < best.id)));
+    if (wins) {
+      best = { id, start, end };
+    }
+  }
+  return best?.id;
+}
+
+// Yeni gezinin, listenin ya da kendi yerinin kimliği: ön ek ile anın (ms) 36'lık yazımı; doluysa an bir artırılır.
+export function newId(journal: Journal, prefix: IdPrefix, now: number): string {
+  // Kimlik en az altı basamaktır; saati 1970'e dönmüş telefonda da kalıba uyar.
+  for (let time = Math.max(36 ** 5, Math.trunc(now)); ; time += 1) {
+    const id = `${prefix}${time.toString(36)}`;
+    const taken = {
+      g: () => itemOf(journal.trips, id),
+      l: () => itemOf(journal.lists, id),
+      k: () => itemOf(journal.own, entryKey('yer', id)) ?? itemOf(journal.own, entryKey('mekan', id)),
+    }[prefix]();
+    if (taken === undefined) {
+      return id;
+    }
+  }
 }
 
 // Lezzetin tadıldığı mekânın bu ziyareti zaten var mı: tarihliyse o gün, tarihi bilinmiyorsa herhangi bir ziyaret.
@@ -164,7 +240,8 @@ export function hasVenueVisit(journal: Journal, venueId: string, date: string | 
 }
 
 // --- Değiştiren işlevler. Geçersiz girdide ya da değişen bir şey yoksa verilen defter aynen (aynı nesne) döner. ---
-// Her biri yalnızca kendi alanını değiştirir; kökteki öteki alanlar (hedefler, eşik) olduğu gibi kalır.
+// Her biri yalnızca kendi alanını değiştirir; kökteki öteki alanlar olduğu gibi (aynı nesne) kalır. Silme ve çıkarma
+// boş alan bırakmaz: boş alanı dosyanın okuyucusu reddeder ve sonraki bütün kayıtlar dururdu.
 
 // Kaydı yazar; record undefined ise kaydı siler.
 function withRecord(journal: Journal, key: string, record: JournalRecord | undefined): Journal {
@@ -178,7 +255,7 @@ function withRecord(journal: Journal, key: string, record: JournalRecord | undef
 }
 
 // Kökteki isteğe bağlı alanı yazar; value undefined ise alanı siler.
-function withRootField<K extends 'stamp' | 'goals'>(journal: Journal, field: K, value: Journal[K]): Journal {
+function withRootField<K extends 'stamp' | 'goals' | keyof JournalSections>(journal: Journal, field: K, value: Journal[K]): Journal {
   const next: { -readonly [P in keyof Journal]: Journal[P] } = { ...journal };
   if (value === undefined) {
     delete next[field];
@@ -222,13 +299,15 @@ export function addVisit(journal: Journal, type: JournalKeyType, id: string, tod
 }
 
 // Ziyaret değişikliği: verilmeyen alana dokunulmaz; null (metinlerde boş metin) alanı siler. date: null tarihi
-// bilinmiyor yapar; boş tarih geçersizdir.
+// bilinmiyor yapar; boş tarih geçersizdir. trip: var olan bir gezinin kimliği ya da NO_TRIP; gezi zaten ziyaretin
+// tarihine göre geliyorsa alan yazılmaz.
 export interface VisitPatch {
   readonly date?: string | null;
   readonly rating?: Rating | null;
   readonly with?: string;
   readonly where?: VisitPlace | null;
   readonly note?: string;
+  readonly trip?: string | null;
 }
 
 // Kaydedilecek "nerede": null alanı siler, undefined girdi geçersizdir.
@@ -252,12 +331,28 @@ function samePlace(a: VisitPlace | undefined, b: VisitPlace | undefined): boolea
 
 function sameVisit(a: Visit, b: Visit): boolean {
   return (
-    a.date === b.date && a.rating === b.rating && a.with === b.with && a.note === b.note && samePlace(a.where, b.where)
+    a.date === b.date &&
+    a.rating === b.rating &&
+    a.with === b.with &&
+    a.note === b.note &&
+    a.trip === b.trip &&
+    samePlace(a.where, b.where)
   );
 }
 
+// Ziyarete elle yazılabilecek trip değeri: NO_TRIP ya da var olan bir gezi.
+function isTripChoice(journal: Journal, trip: string): boolean {
+  return trip === NO_TRIP || itemOf(journal.trips, trip) !== undefined;
+}
+
 // Değişikliği ziyarete uygular; tek bir alan bile geçersizse undefined.
-function patchVisit(visit: Visit, patch: VisitPatch, type: JournalKeyType, today: string): Visit | undefined {
+function patchVisit(
+  journal: Journal,
+  visit: Visit,
+  patch: VisitPatch,
+  type: JournalKeyType,
+  today: string,
+): Visit | undefined {
   const next: { -readonly [K in keyof Visit]: Visit[K] } = { ...visit };
   if (patch.date === null) {
     delete next.date;
@@ -297,6 +392,18 @@ function patchVisit(visit: Visit, patch: VisitPatch, type: JournalKeyType, today
       }
     }
   }
+  if (patch.trip !== undefined) {
+    const { trip } = patch;
+    if (trip !== null && !isTripChoice(journal, trip)) {
+      return undefined;
+    }
+    // Tarih de değişiyorsa yeni tarihe bakılır.
+    if (trip === null || (next.date !== undefined && tripByDate(journal, next.date) === trip)) {
+      delete next.trip;
+    } else {
+      next.trip = trip;
+    }
+  }
   return next;
 }
 
@@ -312,7 +419,7 @@ export function updateVisit(
   const record = getEntry(journal, type, id);
   const visits = record?.visits ?? [];
   const visit = visits[index];
-  const next = visit && patchVisit(visit, patch, type, today);
+  const next = visit && patchVisit(journal, visit, patch, type, today);
   if (!next || sameVisit(visit, next)) {
     return journal;
   }
@@ -343,12 +450,170 @@ export function setAgain(journal: Journal, type: JournalKeyType, id: string, val
 }
 
 // Lezzetin tadıldığı mekânı da gidilmiş yapar: o ziyareti yoksa (hasVenueVisit) ekler, isteğini kaldırır. Lezzetin
-// tarihi bilinmiyorsa (undefined) mekânın ziyareti de tarihsiz eklenir.
-export function linkVenueVisit(journal: Journal, venueId: string, date: string | undefined): Journal {
-  if (hasVenueVisit(journal, venueId, date)) {
+// tarihi bilinmiyorsa (undefined) mekânın ziyareti de tarihsiz eklenir. trip: lezzet ziyaretinin elle bağı; mekân da
+// aynı geziye girsin (ya da dışarıda kalsın) diye yeni ziyarete yazılır, silinmiş geziyi gösteriyorsa yazılmaz.
+export function linkVenueVisit(journal: Journal, venueId: string, date: string | undefined, trip?: string): Journal {
+  if (hasVenueVisit(journal, venueId, date) || (date !== undefined && !isCalendarDate(date))) {
     return journal;
   }
-  return date === undefined ? appendVisit(journal, 'mekan', venueId, {}) : addVisit(journal, 'mekan', venueId, date);
+  return appendVisit(journal, 'mekan', venueId, {
+    ...(date !== undefined && { date }),
+    ...(trip !== undefined && isTripChoice(journal, trip) && { trip }),
+  });
+}
+
+// Anahtarı çıkarılmış kopya; kalan yoksa undefined (alan silinsin).
+function withoutKey<T>(record: Readonly<Record<string, T>>, key: string): Record<string, T> | undefined {
+  const next = { ...record };
+  delete next[key];
+  return Object.keys(next).length > 0 ? next : undefined;
+}
+
+// Ad iki yanından kırpılır, uzunsa kesilir; boşsa geçersizdir.
+const normalizeName = (name: string, max: number): string => normalizeText(name.trimStart(), max);
+
+// Gezinin formda yazılan bilgisi. Tarihlerin ya ikisi de vardır ya hiçbiri.
+export interface TripInfo {
+  readonly name: string;
+  readonly start?: string;
+  readonly end?: string;
+  readonly note?: string;
+}
+
+export interface TripInput extends TripInfo {
+  readonly route?: TripRoute;
+}
+
+function tripFrom(info: TripInfo): Trip | undefined {
+  const name = normalizeName(info.name, MAX_TRIP_NAME_LENGTH);
+  const note = normalizeText(info.note ?? '', MAX_SECTION_NOTE_LENGTH);
+  const range = tripRange(info.start, info.end);
+  return name === '' || range === undefined ? undefined : { name, ...range, ...(note !== '' && { note }) };
+}
+
+// Geziye rotasını yazar; durağı olmayan rota yazılmaz, geçersiz rota undefined döndürür.
+function tripWithRoute(trip: Trip, route: TripRoute | undefined): Trip | undefined {
+  if (route === undefined || route.stops.length === 0) {
+    const next: { -readonly [K in keyof Trip]: Trip[K] } = { ...trip };
+    delete next.route;
+    return next;
+  }
+  const read = tripRoute(route);
+  return read && { ...trip, route: read };
+}
+
+const sameTrip = (a: Trip, b: Trip): boolean => JSON.stringify(tripForFile(a)) === JSON.stringify(tripForFile(b));
+
+// id: newId'den. Gezi, duraklarıyla birlikte tek değişiklikte açılabilir.
+export function createTrip(journal: Journal, id: string, input: TripInput): Journal {
+  const { trips = {} } = journal;
+  const info = tripFrom(input);
+  const trip = info && tripWithRoute(info, input.route);
+  if (!trip || !isSectionId('g', id) || itemOf(trips, id) || Object.keys(trips).length >= MAX_TRIPS) {
+    return journal;
+  }
+  return withRootField(journal, 'trips', { ...trips, [id]: trip });
+}
+
+// Adı, tarihleri ve notu tümüyle yazar (verilmeyen silinir); rota durur. Ziyaretlere dokunmaz.
+export function updateTrip(journal: Journal, id: string, info: TripInfo): Journal {
+  const trip = itemOf(journal.trips, id);
+  const read = tripFrom(info);
+  const next = trip && read && { ...read, ...(trip.route && { route: trip.route }) };
+  return !next || sameTrip(trip, next) ? journal : withRootField(journal, 'trips', { ...journal.trips, [id]: next });
+}
+
+// Rotayı yazar; null ya da duraksız rota alanı siler.
+export function setTripRoute(journal: Journal, id: string, route: TripRoute | null): Journal {
+  const trip = itemOf(journal.trips, id);
+  const next = trip && tripWithRoute(trip, route ?? undefined);
+  return !next || sameTrip(trip, next) ? journal : withRootField(journal, 'trips', { ...journal.trips, [id]: next });
+}
+
+// Geziyi ve ona elle bağlanan ziyaretlerin bağını siler; ziyaretler durur.
+export function deleteTrip(journal: Journal, id: string): Journal {
+  const { trips } = journal;
+  if (!trips || !itemOf(trips, id)) {
+    return journal;
+  }
+  const unlinked = Object.entries(journal.entries).flatMap(([key, record]): [string, JournalRecord][] =>
+    record.visits?.some(({ trip }) => trip === id)
+      ? [[key, { ...record, visits: record.visits.map((visit) => (visit.trip === id ? withoutTrip(visit) : visit)) }]]
+      : [],
+  );
+  const entries = unlinked.length > 0 ? { ...journal.entries, ...Object.fromEntries(unlinked) } : journal.entries;
+  return withRootField({ ...journal, entries }, 'trips', withoutKey(trips, id));
+}
+
+function withoutTrip(visit: Visit): Visit {
+  const next: { -readonly [K in keyof Visit]: Visit[K] } = { ...visit };
+  delete next.trip;
+  return next;
+}
+
+export interface ListInfo {
+  readonly name: string;
+  readonly color: ListColor;
+}
+
+export interface ListInput extends ListInfo {
+  readonly items?: readonly string[];
+}
+
+function listFrom({ name, color }: ListInfo): RecordList | undefined {
+  const text = normalizeName(name, MAX_LIST_NAME_LENGTH);
+  return text === '' || !isListColor(color) ? undefined : { name: text, color };
+}
+
+// id: newId'den. Liste, ilk öğeleriyle birlikte tek değişiklikte açılabilir.
+export function createList(journal: Journal, id: string, input: ListInput): Journal {
+  const { lists = {} } = journal;
+  const { items = [] } = input;
+  const list = listFrom(input);
+  const valid =
+    isSectionId('l', id) &&
+    !itemOf(lists, id) &&
+    Object.keys(lists).length < MAX_LISTS &&
+    (items.length === 0 || isListItems(items));
+  if (!list || !valid) {
+    return journal;
+  }
+  return withRootField(journal, 'lists', { ...lists, [id]: items.length > 0 ? { ...list, items: [...items] } : list });
+}
+
+// Adı ve rengi yazar; öğeler durur.
+export function updateList(journal: Journal, id: string, info: ListInfo): Journal {
+  const list = itemOf(journal.lists, id);
+  const next = listFrom(info);
+  if (!list || !next || (list.name === next.name && list.color === next.color)) {
+    return journal;
+  }
+  return withRootField(journal, 'lists', { ...journal.lists, [id]: { ...list, ...next } });
+}
+
+// Listeyi ve onun sıralamasını siler; kayıtlar durur.
+export function deleteList(journal: Journal, id: string): Journal {
+  const { lists, rankings } = journal;
+  if (!lists || !itemOf(lists, id)) {
+    return journal;
+  }
+  const next = withRootField(journal, 'lists', withoutKey(lists, id));
+  const scope = listScope(id);
+  return rankings && itemOf(rankings, scope) ? withRootField(next, 'rankings', withoutKey(rankings, scope)) : next;
+}
+
+// Kaydı listenin sonuna ekler ya da listeden çıkarır; dolu listeye eklemez. İsteği ve ziyaretleri değiştirmez.
+export function setListItem(journal: Journal, id: string, key: string, on: boolean): Journal {
+  const list = itemOf(journal.lists, id);
+  if (!list) {
+    return journal;
+  }
+  const { items = [], ...info } = list;
+  if (items.includes(key) === on || (on && (!isListItem(key) || items.length >= MAX_LIST_ITEMS))) {
+    return journal;
+  }
+  const next = on ? [...items, key] : items.filter((item) => item !== key);
+  return withRootField(journal, 'lists', { ...journal.lists, [id]: next.length > 0 ? { ...info, items: next } : info });
 }
 
 function isGoalCount(value: unknown, kind: GoalKind): value is number {
@@ -398,10 +663,6 @@ export function setStampThreshold(journal: Journal, threshold: StampThreshold): 
   return withRootField(journal, 'stamp', isDefaultStamp(threshold) ? undefined : { places, foods });
 }
 
-function isTextWithin(value: unknown, max: number): value is string {
-  return typeof value === 'string' && value !== '' && value.length <= max;
-}
-
 function readPlace(value: unknown, type: JournalKeyType, key: string): VisitPlace {
   if (type === 'lezzet' && isPlainObject(value)) {
     if (hasExactKeys(value, ['venue']) && isTextWithin(value.venue, MAX_VENUE_ID_LENGTH)) {
@@ -415,7 +676,7 @@ function readPlace(value: unknown, type: JournalKeyType, key: string): VisitPlac
 }
 
 function readVisit(value: unknown, type: JournalKeyType, key: string): Visit {
-  if (!isPlainObject(value) || !hasOnlyKeys(value, ['date', 'rating', 'with', 'where', 'note'])) {
+  if (!isPlainObject(value) || !hasOnlyKeys(value, ['date', 'rating', 'with', 'where', 'note', 'trip'])) {
     throw new JournalFormatError('invalid-mark', `Geçersiz ziyaret: ${key}`);
   }
   const visit: { -readonly [K in keyof Visit]: Visit[K] } = {};
@@ -445,6 +706,13 @@ function readVisit(value: unknown, type: JournalKeyType, key: string): Visit {
       throw new JournalFormatError('invalid-note', `Geçersiz not: ${key}`);
     }
     visit.note = value.note;
+  }
+  if (Object.hasOwn(value, 'trip')) {
+    const { trip } = value;
+    if (trip !== NO_TRIP && !isSectionId('g', trip)) {
+      throw new JournalFormatError('invalid-section', `Geçersiz gezi bağı: ${key}`);
+    }
+    visit.trip = trip;
   }
   return visit;
 }
@@ -513,12 +781,12 @@ function readGoals(value: unknown): Record<string, YearGoal> {
   return goals;
 }
 
-// JSON'dan çözülmüş sürüm 3 içeriğini sıkı biçimde doğrular; en küçük uyumsuzlukta hata fırlatır.
+// JSON'dan çözülmüş sürüm 4 içeriğini sıkı biçimde doğrular; en küçük uyumsuzlukta hata fırlatır.
 // İleri tarih burada reddedilmez: telefon saati yanlışsa bile kayıt kaybolmasın.
 function readJournal(data: unknown): Journal {
   if (
     !isPlainObject(data) ||
-    !hasOnlyKeys(data, ['schemaVersion', 'stamp', 'goals', 'entries']) ||
+    !hasOnlyKeys(data, ['schemaVersion', 'stamp', 'goals', ...SECTION_NAMES, 'entries']) ||
     !isPlainObject(data.entries)
   ) {
     throw new JournalFormatError('not-journal', 'Defter dosyasının yapısı geçersiz');
@@ -537,29 +805,31 @@ function readJournal(data: unknown): Journal {
     // Elle yazılmış varsayılan eşik geçerlidir ama saklanmaz.
     ...(isDefaultStamp(stamp) ? {} : { stamp }),
     ...(Object.hasOwn(data, 'goals') ? { goals: readGoals(data.goals) } : {}),
+    ...readSections(data),
     entries,
   };
 }
 
-// Sürüm 2'den geçiş: yalnızca sürüm numarası değişir. Kayıtlar olduğu gibi kalır; hiçbir tarih silinmez ya da tahmin
-// edilmez.
-export function migrateV2(v2Journal: JournalV2): Journal {
-  return { schemaVersion: JOURNAL_SCHEMA_VERSION, entries: v2Journal.entries };
+// Sürüm 3'ten geçiş: yalnızca sürüm numarası değişir. Kayıtlar, hedefler ve eşik olduğu gibi kalır.
+export function migrateV3(v3Journal: JournalV3): Journal {
+  return { ...v3Journal, schemaVersion: JOURNAL_SCHEMA_VERSION };
 }
 
-export type JournalSourceVersion = 1 | 2 | typeof JOURNAL_SCHEMA_VERSION;
+export type JournalSourceVersion = 1 | 2 | 3 | typeof JOURNAL_SCHEMA_VERSION;
 
 // Sürüm → o sürümün katı okuyucusu.
 const READERS: Readonly<Record<JournalSourceVersion, (data: unknown) => unknown>> = {
   1: readJournalV1,
   2: readJournalV2,
-  3: readJournal,
+  3: readJournalV3,
+  4: readJournal,
 };
 
 // Sürüm → bir sonraki sürüme çeviren işlev. Yeni şema sürümü bu zincire bir halka ekler.
 const MIGRATIONS: Readonly<Record<number, (older: unknown) => unknown>> = {
   1: (older) => migrateV1(older as JournalV1),
   2: (older) => migrateV2(older as JournalV2),
+  3: (older) => migrateV3(older as JournalV3),
 };
 
 function isKnownVersion(value: unknown): value is JournalSourceVersion {
@@ -585,7 +855,9 @@ export function parseJournalFile(text: string): ParsedJournalFile {
   }
   const sourceVersion = data.schemaVersion;
   if (!isKnownVersion(sourceVersion)) {
-    throw new JournalFormatError('unsupported-version', `Desteklenmeyen defter sürümü: ${String(sourceVersion)}`);
+    // Değer metne çevrilmez: dosyadan gelen nesnenin kendi "toString" alanı olabilir ve çevirme hata fırlatır.
+    const shown = typeof sourceVersion === 'number' ? sourceVersion : typeof sourceVersion;
+    throw new JournalFormatError('unsupported-version', `Desteklenmeyen defter sürümü: ${shown}`);
   }
   let journal = READERS[sourceVersion](data);
   for (let version: number = sourceVersion; version < JOURNAL_SCHEMA_VERSION; version += 1) {
@@ -624,10 +896,17 @@ function journalText(journal: Journal, schemaVersion: number): string {
         with: visit.with,
         where: visit.where,
         note: visit.note,
+        trip: visit.trip,
       })),
     };
   }
-  const file = { schemaVersion, stamp: stampForFile(journal), goals: goalsForFile(journal), entries };
+  const file = {
+    schemaVersion,
+    stamp: stampForFile(journal),
+    goals: goalsForFile(journal),
+    ...sectionsForFile(journal),
+    entries,
+  };
   return `${JSON.stringify(file, null, 2)}\n`;
 }
 
@@ -638,7 +917,8 @@ export function serializeJournal(journal: Journal): string {
 }
 
 // Defterin içeriğini sürüm numarasından bağımsız karşılaştırmak için metin (son yedek satırının özeti bundan çıkar).
-// Numara hep 2 yazılır: içeriği değişmemiş defterin metni 1.12.0'ın yazdığıyla aynı kalır. Dosyaya yazılmaz.
+// Numara hep 2 yazılır: içeriği değişmemiş defterin metni 1.12.0'ın yazdığıyla ve 1.13.0'ın özetlediğiyle aynı kalır.
+// Dosyaya yazılmaz.
 export function journalContentText(journal: Journal): string {
   return journalText(journal, 2);
 }

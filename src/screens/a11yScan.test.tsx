@@ -99,7 +99,7 @@ const SHOP = '23-elazig-kapali-carsi';
 const [VENUE] = venuesForFood(atlas, FOOD);
 
 const full: Journal = {
-  schemaVersion: 3,
+  schemaVersion: 4,
   entries: {
     [`yer:${PLACE}`]: {
       visits: [
@@ -119,7 +119,7 @@ const withJournal = readyState(full);
 const emptyJournal = readyState(EMPTY_JOURNAL);
 // Bütün ziyaretlerinin tarihi bilinmeyen defter.
 const undatedJournal = readyState({
-  schemaVersion: 3,
+  schemaVersion: 4,
   entries: {
     [`yer:${PLACE}`]: { visits: [{ rating: 4, with: 'Ailemle' }, {}] },
     [`lezzet:${FOOD}`]: { visits: [{ where: { venue: VENUE.id } }] },
@@ -486,7 +486,7 @@ const SHEETS: Case[] = [
   [
     'lezzet formu, mekân kutusuyla',
     draw(<JournalScreen />, {
-      journal: readyState({ schemaVersion: 3, entries: { [`lezzet:${FOOD}`]: full.entries[`lezzet:${FOOD}`] } }),
+      journal: readyState({ schemaVersion: 4, entries: { [`lezzet:${FOOD}`]: full.entries[`lezzet:${FOOD}`] } }),
       sheet: formOf('lezzet', FOOD, false, true),
     }),
   ],
@@ -593,7 +593,17 @@ const PARTS: Case[] = [
   [
     'geri yükleme onayı',
     draw(
-      <RestoreConfirmPanel backup={summarizeJournal(full)} sourceVersion={1} currentCount={3} replacesGoals working={false} onConfirm={noop} onCancel={noop} />,
+      <RestoreConfirmPanel
+        backup={summarizeJournal(full)}
+        sourceVersion={1}
+        currentCount={3}
+        replacesGoals
+        replacesSections
+        replacesOwn
+        working={false}
+        onConfirm={noop}
+        onCancel={noop}
+      />,
     ),
   ],
   ['ziyaret silme onayı', draw(<DeleteVisit isArmed={() => true} now={() => 0} onDelete={noop} initialConfirming />)],

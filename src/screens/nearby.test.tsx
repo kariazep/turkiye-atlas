@@ -307,7 +307,7 @@ describe('Yakınımda: tür ve durum çipleri', () => {
     const journal = createJournalController({
       storage: createJournalStorage(createMemoryAdapter(), () => NOW),
       now: () => NOW,
-      initialState: readyState({ schemaVersion: 3, entries }),
+      initialState: readyState({ schemaVersion: 4, entries }),
     });
     journals.push(journal);
     return journal;

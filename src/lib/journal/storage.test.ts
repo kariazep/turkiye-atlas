@@ -200,7 +200,7 @@ describe('açılış sırası ve bozuk dosya', () => {
   });
 
   it('ileri sürümlü (okunamayan) dosya da kaybolmaz, kenara alınır', async () => {
-    const future = JSON.stringify({ schemaVersion: 4, entries: {} });
+    const future = JSON.stringify({ schemaVersion: 5, entries: {} });
     const memory = createMemoryAdapter({ [CURRENT_FILE]: future });
     const result = await createJournalStorage(memory, FIXED_NOW).load();
     expect(result.recovered).toBe('corrupt-set-aside');

@@ -1,6 +1,6 @@
-// Sürüm 2 dosyasının (1.9.0 – 1.12.0) okunması ve sürüm 3'e çevrilmesi: yalnızca sürüm numarası değişir.
+// Sürüm 2 dosyasının (1.9.0 – 1.12.0) okunması ve bugünkü sürüme çevrilmesi: yalnızca sürüm numarası değişir.
 import { describe, expect, it } from 'vitest';
-import { V2_FIXTURE_NAMES, asVersion3, v2FixtureEntries, v2FixtureText } from './fixtures.testHelper';
+import { V2_FIXTURE_NAMES, asCurrentVersion, v2FixtureEntries, v2FixtureText } from './fixtures.testHelper';
 import { EMPTY_JOURNAL, parseJournalFile, serializeJournal } from './model';
 import { JournalFormatError } from './parsing';
 
@@ -23,10 +23,10 @@ describe('örnek sürüm 2 dosyaları', () => {
       const text = v2FixtureText(name);
       const { journal, sourceVersion } = parseJournalFile(text);
       expect(sourceVersion).toBe(2);
-      expect(journal).toStrictEqual({ schemaVersion: 3, entries: v2FixtureEntries(name) });
+      expect(journal).toStrictEqual({ schemaVersion: 4, entries: v2FixtureEntries(name) });
       const written = serializeJournal(journal);
-      expect(written).toBe(asVersion3(text));
-      expect(parseJournalFile(written)).toStrictEqual({ journal, sourceVersion: 3 });
+      expect(written).toBe(asCurrentVersion(text));
+      expect(parseJournalFile(written)).toStrictEqual({ journal, sourceVersion: 4 });
     });
   }
 
@@ -92,7 +92,7 @@ describe('rastgele sürüm 2 defterleri', () => {
       const text = randomV2Text(random);
       const { journal } = parseJournalFile(text);
       const written = serializeJournal(journal);
-      if (written !== asVersion3(text) || serializeJournal(parseJournalFile(written).journal) !== written) {
+      if (written !== asCurrentVersion(text) || serializeJournal(parseJournalFile(written).journal) !== written) {
         expect.fail(`Fark: ${text}`);
       }
       visits += Object.values(journal.entries).reduce((total, record) => total + (record.visits?.length ?? 0), 0);
