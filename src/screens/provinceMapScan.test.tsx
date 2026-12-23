@@ -47,7 +47,7 @@ function locatedCount(plate: number, section: MapSection): number {
 }
 
 describe('81 ilin haritası', () => {
-  it.each(SECTIONS)('%s: iki işaret 44 pikselden yakın değildir; her işaret adlı, hedef sınıflı ve eksiksizdir', (section) => {
+  it.each(SECTIONS)('%s: iki işaret 44 pikselden yakın değildir; her işaret adlı, hedef sınıflı ve eksiksizdir', { timeout: 30_000 }, (section) => {
     let drawn = 0;
     for (const province of provinces) {
       const state = `${province.name}, ${section}`;

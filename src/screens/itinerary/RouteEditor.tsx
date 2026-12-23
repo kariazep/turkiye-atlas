@@ -53,6 +53,8 @@ interface RouteEditorProps {
   nav: NavItem;
   // Ekranın başlığı (h1).
   heading: ReactNode;
+  // Başlığın altındaki bildirim.
+  notice?: ReactNode;
   emptyText: string;
   // Haritanın bellekteki kimliği.
   mapId: string;
@@ -68,7 +70,7 @@ interface RouteEditorProps {
 
 // Rota ekranının tamamı: istek listesinden seçilen duraklar, kısa bir sırayla ve Google Haritalar bağlantısıyla. Rotanın
 // nerede durduğunu bilmez; Rotam da gezinin rotası da budur.
-export function RouteEditor({ nav, heading, emptyText, mapId, ready, route, context, onEdit, action }: RouteEditorProps) {
+export function RouteEditor({ nav, heading, notice, emptyText, mapId, ready, route, context, onEdit, action }: RouteEditorProps) {
   const { journal } = useJournal();
   const { itineraryView, setItineraryView } = useMapView();
 
@@ -149,6 +151,7 @@ export function RouteEditor({ nav, heading, emptyText, mapId, ready, route, cont
           {ready && hasStops ? <LabelLine>{toUpperTr(routeSummary(stops))}</LabelLine> : null}
           {heading}
         </ScreenHeader>
+        {notice}
         {ready ? (
           <div onClickCapture={guardTap}>
             {hasStops ? (

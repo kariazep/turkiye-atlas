@@ -317,6 +317,18 @@ describe('yeni gezi', () => {
     expect(describedBy(form.name)).toBe('Geziye bir ad yaz.');
   });
 
+  it('adın eksik olduğu, form açılırken var olan canlı bölgede belirir', async () => {
+    start('#/geziler', SAMPLE_JOURNAL);
+    await tap(text.create);
+    const live = all('div').find((node) => node.attributes.get('aria-live') === 'polite');
+    expect(live?.textContent).toBe('');
+    await type(form.name, 'A');
+    await type(form.name, '');
+    expect(live?.textContent).toBe('Geziye bir ad yaz.');
+    await type(form.name, 'B');
+    expect(live?.textContent).toBe('');
+  });
+
   it('adı, tarihleri ve notu yazar; tarihsiz gezi de kaydedilir', async () => {
     const { trips } = start('#/geziler', EMPTY_JOURNAL);
     await tap(text.create);
@@ -595,6 +607,12 @@ describe('defter hazır değilken', () => {
     expect(row('Karadeniz 2026')?.querySelector('a')).not.toBeNull();
     await enterAddress(`#/gezi/${karadeniz}`);
     expect([texts('h1'), target(text.edit)]).toEqual([['Karadeniz 2026'], undefined]);
+    expect(shown()).toContain(strings.journal.notices['migration-blocked']);
+  });
+
+  it('kaydetme kapalıyken boş çizelge olmayan forma yönlendirmez', () => {
+    start('#/geziler', EMPTY_JOURNAL, 'migration-blocked');
+    expect(texts('p')).toEqual([strings.journal.notices['migration-blocked'], 'Henüz gezin yok.']);
   });
 });
 

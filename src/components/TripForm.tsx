@@ -69,11 +69,13 @@ export function TripForm({ id, initial, onSave, onClosing, onClosed }: TripFormP
           invalid={nameMissing}
           describedBy={nameMissing ? nameProblemId : undefined}
         />
-        {nameMissing ? (
-          <p id={nameProblemId} className="font-sans text-meta text-ink">
-            {text.nameMissing}
-          </p>
-        ) : null}
+        <div aria-live="polite">
+          {nameMissing ? (
+            <p id={nameProblemId} className="font-sans text-meta text-ink">
+              {text.nameMissing}
+            </p>
+          ) : null}
+        </div>
       </div>
       <FormField
         type="date"

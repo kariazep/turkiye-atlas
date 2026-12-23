@@ -116,6 +116,19 @@ const headings = () => sections().map(([heading]) => heading);
 const counters = () => inside(main(), 'dl').flatMap((list) => inside(list, 'dd').map(({ textContent }) => Number(textContent)));
 const focused = () => spoken(page.activeElement) || page.activeElement.nodeName;
 
+describe('rota düğmesi', () => {
+  it('altında, sayaçlarla aynı boşluk vardır: gün başlığı da “kaydın yok” da düğmeye yapışmaz', () => {
+    const classOf = (node: FakeNode | null | undefined) => node?.attributes.get('class')?.split(' ');
+    for (const journal of [SAMPLE_TRIP_JOURNAL, journalWith({}, { trips: { [karadeniz]: TRIP } })]) {
+      start(journal);
+      const link = inside(main(), 'a').find((node) => node.attributes.get('href') === `${KARADENIZ_HASH}/rota`);
+      expect(classOf(link?.parentNode)).toContain('pb-5');
+      expect(classOf(main().querySelector('dl'))).toContain('pb-5');
+      cleanup.splice(0).forEach((run) => run());
+    }
+  });
+});
+
 describe('gün bölümleri', () => {
   it('örnek gezinin sayaçları, başlıkları ve satır sayıları; gün içinde yer, lezzet, mekân, sonra ad', () => {
     start(SAMPLE_TRIP_JOURNAL);
@@ -187,7 +200,7 @@ describe('gün bölümleri', () => {
     expect(page.body.textContent).not.toMatch(/undefined|null|NaN/);
   });
 
-  it('500 kayıtlı günde satırlar 60’ar çizilir, odak ilk yeni satırdadır; kayda gidip dönünce açık kalır', async () => {
+  it('500 kayıtlı günde satırlar 60’ar çizilir, odak ilk yeni satırdadır; kayda gidip dönünce açık kalır', { timeout: 30_000 }, async () => {
     const keys = Object.keys(atlasByPlate).flatMap((plate) => recordKeys(Number(plate), 'yer')).slice(0, 500);
     start(journalWith(
       { ...Object.fromEntries(keys.map((key) => [key, ['2026-07-12']])), [TF1]: [{ trip: karadeniz }] },

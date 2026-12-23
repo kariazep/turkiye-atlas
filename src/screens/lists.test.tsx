@@ -242,6 +242,45 @@ describe('liste formu', () => {
     expect(lists()).toHaveLength(1);
   });
 
+  it('dokunulmamış boş form uyarısız açılır; ad boşaltılınca ya da renk değişince neden yazar', async () => {
+    start(`#/liste/${A}`, { [A]: { name: 'Kebaplarım', color: 'brown' } });
+    const reason = () => {
+      const [input] = inputs('text');
+      const id = input.attributes.get('aria-describedby');
+      const problem = dialog()?.descendants().find(({ attributes }) => id !== undefined && attributes.get('id') === id);
+      return [isDisabled('Kaydet'), input.attributes.get('aria-invalid'), problem?.textContent];
+    };
+    const missing = [true, 'true', 'Listeye bir ad yaz.'];
+    await tap(text.edit);
+    expect(reason()).toEqual([false, undefined, undefined]);
+    for (const blank of ['', '   ']) {
+      await type(blank);
+      expect(reason()).toEqual(missing);
+    }
+    await type('Kebap');
+    expect(reason()).toEqual([false, undefined, undefined]);
+    await tap('Vazgeç');
+    await tap('Yazdıklarımı sil');
+    await enterAddress('#/listeler');
+    await tap(text.create);
+    expect(reason()).toEqual([true, undefined, undefined]);
+    await pick('teal');
+    expect(reason()).toEqual(missing);
+  });
+
+  it('adın geçersizlik nedeni, form açılırken var olan canlı bölgede belirir', async () => {
+    start('#/listeler', { [A]: { name: 'Kebaplarım', color: 'brown' } });
+    await tap(text.create);
+    const live = all('div').find(({ attributes }) => attributes.get('aria-live') === 'polite');
+    expect(live?.textContent).toBe('');
+    await type('kebaplarım');
+    expect(live?.textContent).toBe('Bu adda bir listen var.');
+    await type(' ');
+    expect(live?.textContent).toBe('Listeye bir ad yaz.');
+    await type('Tatlılar');
+    expect(live?.textContent).toBe('');
+  });
+
   it('düzenlemede kendi adı engel değildir; ad ve renk değişir, kayıtlar durur', async () => {
     const { lists } = start(`#/liste/${A}`, { [A]: { name: 'Kebaplarım', color: 'brown', items: [ELAZIG_FOOD] }, [B]: { name: 'Çocuklarla', color: 'teal' } });
     await tap(text.edit);
@@ -562,11 +601,23 @@ describe('defter hazır değilken', () => {
     expect(drawn()).toEqual([]);
     await enterAddress(`#/liste/${A}`);
     expect([all('li').length, drawn()]).toEqual([1, []]);
+    expect(shown()).toContain(strings.journal.notices['migration-blocked']);
     await enterAddress(PLACE_HASH);
     expect(texts('h2')).toContain('LİSTELERİN');
     expect(drawn()).toEqual([]);
     // Hiç listede olmayan kayıtta bölüm çizilmez.
     await enterAddress('#/il/23/yer/23-hazar-golu');
     expect(texts('h2')).not.toContain('LİSTELERİN');
+  });
+
+  it('kaydetme kapalıyken boş hâller olmayan düğmeye yönlendirmez', async () => {
+    const notice = strings.journal.notices['migration-blocked'];
+    start('#/listeler', {}, {}, 'migration-blocked');
+    expect(texts('p')).toEqual([notice, 'Henüz listen yok.']);
+    await enterAddress('#/liste/tekrar');
+    expect(texts('p')).toEqual([notice, text.againEmpty]);
+    cleanup.splice(0).forEach((run) => run());
+    start(`#/liste/${A}`, { [A]: { name: 'Çocuklarla', color: 'teal' } }, {}, 'migration-blocked');
+    expect(texts('p')).toEqual([notice, 'Bu liste boş.']);
   });
 });

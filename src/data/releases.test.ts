@@ -69,9 +69,8 @@ describe('releases.json', () => {
 
   it('en üstte 1.14.0, altında 1.13.0 ve 1.12.0 vardır; atlas verisi değişmediği için kayıt sayıları sıfırdır', () => {
     expect(releases.slice(0, 4).map((release) => release.version)).toEqual(['1.14.0', '1.13.0', '1.12.0', '1.11.1']);
-    expect(releases[0].dataDate).toBe('2026-12-23');
     for (const release of releases.slice(0, 4)) {
-      expect(release).toMatchObject({ added: 0, updated: 0 });
+      expect(release).toMatchObject({ dataDate: '2026-12-22', added: 0, updated: 0 });
       expect(release.notes).toHaveLength(3);
     }
   });

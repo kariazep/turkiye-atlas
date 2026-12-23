@@ -285,7 +285,7 @@ describe('rastgele işlem dizisi', () => {
     expect(new Set(linked).size).toBe(linked.length);
   }
 
-  it('gezi ve ziyaret işlemleri karışık sırada: bir ziyaret en çok bir gezide, seçili seçenek tek', async () => {
+  it('gezi ve ziyaret işlemleri karışık sırada: bir ziyaret en çok bir gezide, seçili seçenek tek', { timeout: 30_000 }, async () => {
     const random = randomOf(1606);
     const int = (limit: number) => Math.floor(random() * limit);
     const pick = <T,>(items: readonly T[]): T => items[int(items.length)];

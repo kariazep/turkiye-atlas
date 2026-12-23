@@ -255,16 +255,21 @@ export function createJournalController({
     return scope?.key === key && scope.index === index ? state.undoable : null;
   }
 
+  // Verilen son kimliklerin anı: silinen gezinin ya da listenin kimliği aynı milisaniyede ya da saat geri alınınca
+  // yeniden verilmesin.
+  const lastIdTimes = { g: 0, l: 0 };
+
   // Yeni gezi ya da liste: kimliği anın kendisinden çıkar; eklenmediyse undefined.
   function create(prefix: 'g' | 'l', add: (journal: Journal, id: string) => Journal): string | undefined {
     if (!ready()) {
       return undefined;
     }
-    const id = newId(state.journal, prefix, now().getTime());
+    const id = newId(state.journal, prefix, Math.max(now().getTime(), lastIdTimes[prefix] + 1));
     const next = add(state.journal, id);
     if (next === state.journal) {
       return undefined;
     }
+    lastIdTimes[prefix] = Number.parseInt(id.slice(prefix.length), 36);
     change(next, false);
     return id;
   }

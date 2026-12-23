@@ -79,7 +79,7 @@ export function ListScreen({ id }: { id: string }) {
         id={id}
         name={own.name}
         color={own.color}
-        empty={text.ownEmpty}
+        empty={editable ? text.ownEmpty : text.ownEmptyReadOnly}
         onEdit={editable ? () => setFormOpen(true) : undefined}
       />
       {formOpen ? (
@@ -113,6 +113,7 @@ interface ListPageProps {
 }
 
 function ListPage({ journal, id, name, color, empty, onEdit }: ListPageProps) {
+  const editable = useEditableJournal();
   const { listKind, setListKind } = useJournalView();
   const records = useMemo(() => listRecords(journal, id) ?? [], [journal, id]);
   const { count, visited, mixed } = useMemo(() => summarizeList(journal, records), [journal, records]);
@@ -142,6 +143,8 @@ function ListPage({ journal, id, name, color, empty, onEdit }: ListPageProps) {
           </button>
         ) : null}
       </ScreenHeader>
+      {/* Değiştiren düğmeler yoksa nedeni yazar. */}
+      {editable ? null : <JournalNotice />}
       {count === 0 ? <p className="px-margin pb-margin font-sans text-body text-ink-muted">{empty}</p> : null}
       {mixed ? (
         <div className="px-margin pb-5">

@@ -564,6 +564,8 @@ export const strings = {
     open: (stops: number) => `Rotayı aç${SEPARATOR}${stops} durak`,
     create: 'Rota kur',
     empty: 'Bu gezinin rotası boş. İstediklerinden durak ekle.',
+    // Kaydetme kapalıyken: durak eklenemez.
+    emptyReadOnly: 'Bu gezinin rotası boş.',
     // Rotam'daki düğme ve açtığı sayfanın başlığı.
     move: 'Geziye taşı',
     tooMany: (max: number) => `${max} duraktan fazla olur.`,
@@ -767,13 +769,14 @@ export const strings = {
       close: 'Kapat',
     },
   },
-  // Listelerim, liste sayfası, liste formu ve kayıt sayfasındaki "LİSTELERİN" bölümü.
   trips: {
     title: 'Geziler',
     // "3 GEZİ · 19 GEZİ GÜNÜ"; sıfır olan parça yazılmaz.
     countLabel: (trips: number, days: number) =>
       [...(trips > 0 ? [`${trips} GEZİ`] : []), ...(days > 0 ? [`${days} GEZİ GÜNÜ`] : [])].join(SEPARATOR),
     empty: 'Henüz gezin yok. Bir ad ve tarih aralığı yaz; o günlerin kayıtları kendiliğinden gelir.',
+    // Kaydetme kapalıyken: gezi eklenemez.
+    emptyReadOnly: 'Henüz gezin yok.',
     create: 'Yeni gezi',
     limit: (max: number) => `En çok ${max} gezi eklenebilir.`,
     // Çizelgenin bölümleri (yıllar dışında) ve satırlarının parçaları: "12 – 16.07.2026 · 3 il · 18 kayıt",
@@ -866,10 +869,13 @@ export const strings = {
       deleteWarning: 'Ziyaretlerin ve puanların durur; gezinin adı, notu ve rotası silinir.',
     },
   },
+  // Listelerim, liste sayfası, liste formu ve kayıt sayfasındaki "LİSTELERİN" bölümü.
   lists: {
     title: 'Listelerim',
     countLabel: (count: number) => `${count} LİSTE`,
     empty: 'Henüz listen yok. Kayıtlarını “Çocuklarla” ya da “Kebaplarım” gibi adlarla topla.',
+    // Kaydetme kapalıyken: liste ve öğesi eklenemez.
+    emptyReadOnly: 'Henüz listen yok.',
     // Satırın ek bilgisi: "7 kayıt · 5 il", tek ilde "5 kayıt · Elazığ"; kaydı yoksa "Boş".
     summary: (count: number, provinces: number, firstProvince: string) =>
       `${count} kayıt${SEPARATOR}${provinces === 1 ? firstProvince : `${provinces} il`}`,
@@ -885,6 +891,7 @@ export const strings = {
     // Liste sayfası: "7 KAYIT · 4'Ü GİDİLMİŞ".
     recordsLabel: (count: number, visited: number) => `${count} KAYIT${SEPARATOR}${toUpperTr(numberPossessive(visited))} GİDİLMİŞ`,
     ownEmpty: 'Bu liste boş. Bir kaydın sayfasında “Listeye ekle”ye dokun.',
+    ownEmptyReadOnly: 'Bu liste boş.',
     edit: 'Düzenle',
     // Yüklenirken ve kimliği bilinmeyen listede başlık.
     unnamed: 'Liste',
@@ -894,6 +901,7 @@ export const strings = {
       editTitle: 'Listeyi düzenle',
       name: 'AD',
       color: 'RENK',
+      nameMissing: 'Listeye bir ad yaz.',
       nameTaken: 'Bu adda bir listen var.',
       delete: 'Listeyi sil',
       deleteWarning: 'Kayıtların ve ziyaretlerin durur; yalnızca liste silinir.',

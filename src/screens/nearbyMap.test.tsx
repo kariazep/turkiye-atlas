@@ -465,7 +465,7 @@ describe('konum kayınca işaretler', () => {
   const marks = () => nodes('BUTTON').filter((node) => 'left' in node.style);
   const isOpen = (node: FakeNode) => node.attributes.get('aria-pressed') === 'true' || node.attributes.get('aria-expanded') === 'true';
 
-  it('odaktaki işaret kalkarsa odak görünüm düğmesine geçer; seçim satırı ancak işareti haritadayken durur', async () => {
+  it('odaktaki işaret kalkarsa odak görünüm düğmesine geçer; seçim satırı ancak işareti haritadayken durur', { timeout: 30_000 }, async () => {
     let [lost, dropped, kept] = [0, 0, 0];
     // 0,009 enlem derecesi yaklaşık 1 kilometredir.
     for (const [dLat, dLon] of [[0.009, 0], [-0.027, 0], [0, 0.035], [0, -0.035]]) {

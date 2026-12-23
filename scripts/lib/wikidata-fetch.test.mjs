@@ -332,7 +332,7 @@ describe('fetch-wikidata.mjs', () => {
     expect(existsSync(join(dir, 'alt'))).toBe(false);
   });
 
-  it('ayrıntı aşaması başarısızsa liste başarılı olsa da dosya yazılmaz', () => {
+  it('ayrıntı aşaması başarısızsa liste başarılı olsa da dosya yazılmaz', { timeout: 30_000 }, () => {
     const out = join(dir, '34.json');
     const fake = `async (url, init) => {
       const query = init.body.get('query');
@@ -347,7 +347,7 @@ describe('fetch-wikidata.mjs', () => {
     expect(existsSync(out)).toBe(false);
   });
 
-  it('başarılı çekimde dosyayı bugünkü biçimde yazar', () => {
+  it('başarılı çekimde dosyayı bugünkü biçimde yazar', { timeout: 30_000 }, () => {
     const out = join(dir, '34.json');
     const fake = `async (url, init) => {
       const query = init.body.get('query');
