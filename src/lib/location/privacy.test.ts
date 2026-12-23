@@ -60,6 +60,9 @@ const PURE_MODULES = [
   '/src/lib/corridor.ts',
   '/src/lib/discover.ts',
   '/src/lib/excerpt.ts',
+  '/src/lib/import/gpx.ts',
+  '/src/lib/import/points.ts',
+  '/src/lib/import/undo.ts',
   '/src/lib/itinerary.ts',
   '/src/lib/journal/keys.ts',
   '/src/lib/journal/lists.ts',
@@ -242,6 +245,12 @@ describe('konum saklanmaz', () => {
     const paths = Object.keys(sources).filter((path) => /^\/src\/(?:components\/map|lib\/map|screens\/itinerary)\//.test(path));
     expect(paths.length).toBeGreaterThan(15);
     expect(paths.filter((path) => !PURE_MODULES.includes(path) && !/\.testHelper\./.test(path))).toEqual([]);
+  });
+
+  it('içe alma klasöründeki her dosya saf modüller listesindedir', () => {
+    const paths = Object.keys(sources).filter((path) => path.startsWith('/src/lib/import/') && !/\.testHelper\./.test(path));
+    expect(paths.length).toBeGreaterThan(2);
+    expect(paths.filter((path) => !PURE_MODULES.includes(path))).toEqual([]);
   });
 
   it('pasaport, istatistik, yıl ve gezi hesapları ayarları ve ekranları içe aktarmaz', () => {

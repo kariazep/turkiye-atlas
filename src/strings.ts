@@ -1098,6 +1098,10 @@ export const strings = {
       `${name} silinsin mi? ${visits > 0 ? `${visits} ziyaretin, puanın ve notun da silinir. ` : ''}Geri alınamaz.`,
   },
   // İstatistik; tür adları placeKinds ve foodCategories'ten gelir.
+  // Dosyadan alınan noktalar.
+  importPlaces: {
+    unnamed: 'Adsız nokta',
+  },
   stats: {
     title: 'İstatistik',
     // "113 KAYIT · 15 İL".
