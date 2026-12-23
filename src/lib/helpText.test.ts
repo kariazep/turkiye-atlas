@@ -6,6 +6,8 @@ import { parseHelpText, type HelpSpan } from './helpText';
 import { atlasByPlate } from '../data/atlas';
 import { parseCoordinates } from './coordinates';
 import { NEAR_OPTIONS } from './corridor';
+import { groupThousands } from './distance';
+import { MAX_GPX_BYTES, MAX_GPX_POINTS } from './import/gpx';
 import { DEFAULT_STAMP_THRESHOLD, MAX_LISTS, MAX_LIST_ITEMS, MAX_OWN_PLACES, MAX_TRIPS, STAMP_FOOD_OPTIONS, STAMP_PLACE_OPTIONS } from './journal/model';
 import { LIST_SPREAD_KM } from './map/constants';
 import { MAX_STOPS_PER_LINK } from './maps';
@@ -280,11 +282,30 @@ describe('docs/KULLANIM.md', () => {
     expect(rules).toContain(`En çok ${MAX_OWN_PLACES} yer`);
     const example = /“(\d[^”]*)” gibi yazılır/.exec(rules)?.[1] ?? '';
     expect(parseCoordinates(example)).toMatchObject({ ok: true });
-    expect(rules).toMatch(/yalnızca “Kaydet”e basınca[^.]*defterine yazılır ve yedeğe girer/);
+    expect(rules).toMatch(/yalnızca formda “Kaydet”e ya da içe alırken “ekle”ye basınca[^.]*defterine yazılır ve yedeğe girer/);
     expect(rules).toMatch(/\*\*Neye sayılır\*\*[^.]*sayaçlarına[^.]*boyanmasına[^.]*yıl özetine, hedefe ve gezilere/);
     expect(rules).toMatch(/\*\*Neye sayılmaz\*\*: damgaya, [^.]*ilerlemesine/);
     expect(section('Damga, yıl ve hedef nasıl sayılır')).toMatch(/kendi eklediğin yerler[^.]*sayılmaz/);
-    expect(section('Haritalar ve yol tarifi')).toMatch(/Kendi eklediğin yerde Google'a adı değil, yazdığın koordinat gider/);
+    expect(section('Haritalar ve yol tarifi')).toMatch(/Kendi eklediğin yerde Google'a adı değil, yazdığın ya da dosyadan aldığın koordinat gider/);
+  });
+
+  it('dosyadan yer alma: ekrandaki adlar, biçim ve sınırlar, neyin alınmadığı, benzer noktalar, geri alma, yedek ve KML', () => {
+    const { exports: exported, importPlaces, ownPlace } = strings;
+    const rules = section('Başka uygulamadan yer alma');
+    const names = [exported.title, importPlaces.section.choose, ...Object.values(ownPlace.types), importPlaces.add(9), importPlaces.undo(9), importPlaces.atBorder];
+    expect(names.filter((name) => !rules.includes(`“${name}”`))).toEqual([]);
+    expect(rules).toContain(`en çok ${MAX_GPX_BYTES / 1024 / 1024} MB`);
+    expect(rules).toContain(`en çok ${groupThousands(MAX_GPX_POINTS)} olabilir`);
+    expect(rules).toContain(`en çok ${MAX_OWN_PLACES} yer`);
+    expect(rules).toMatch(/yalnızca GPX/);
+    expect(rules).toMatch(/Rotalar, izler, notlar, tarihler ve bağlantılar alınmaz/);
+    expect(rules).toMatch(/\*\*Benzer noktalar\*\*[^.]*aynı adlı[^.]*200 metre[^.]*seçili gelmez/);
+    expect(rules).toMatch(/Arada düzenlediğin, işaretlediğin, listeye ya da rotaya koyduğun yer kalır/);
+    expect(rules).toMatch(/defterine yazılır ve yedeğe girer/);
+    expect(rules).toMatch(/\*\*KML neden alınmaz\*\*: Google My Maps haritalarını yalnızca KML ve KMZ olarak verir/);
+    // Hata metinlerindeki sınırlar da okuyucununkidir.
+    expect(importPlaces.errors['too-large']).toContain(`${MAX_GPX_BYTES / 1024 / 1024} MB`);
+    expect(importPlaces.errors['too-many-points']).toContain(groupThousands(MAX_GPX_POINTS));
   });
 
   it('kapandı notu, sıralama ve yarışma: ekrandaki adlar, sınırlar ve doğru yanıtın dayanağı', () => {

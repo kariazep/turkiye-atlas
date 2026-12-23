@@ -1,4 +1,4 @@
-// Konum saklanmaz; tek istisna, kendi eklediğin yer için senin yazdığın noktadır (OWN_PLACE_SCREEN). Kaynak kodda tarayıcı depolaması yok, konum katmanı defter ya da dosya
+// Konum saklanmaz; tek istisna, kendi eklediğin yer için senin yazdığın ya da dosyadan aldığın noktadır (OWN_PLACE_SCREEN). Kaynak kodda tarayıcı depolaması yok, konum katmanı defter ya da dosya
 // katmanına, gezinme geçmişine ve günlüğe dokunmaz; il sayfası, kayıt ekranı, Ara, Rotam ve Yol üstü konum istemez.
 import { describe, expect, it } from 'vitest';
 
@@ -69,7 +69,9 @@ const PURE_MODULES = [
   '/src/lib/export/setIds.ts',
   '/src/lib/import/gpx.ts',
   '/src/lib/import/points.ts',
+  '/src/lib/import/selection.ts',
   '/src/lib/import/undo.ts',
+  '/src/lib/importState.tsx',
   '/src/lib/itinerary.ts',
   '/src/lib/journal/keys.ts',
   '/src/lib/journal/lists.ts',
@@ -125,6 +127,7 @@ const PURE_MODULES = [
   '/src/screens/BookScreen.tsx',
   '/src/screens/CardScreen.tsx',
   '/src/screens/ExportScreen.tsx',
+  '/src/screens/ImportScreen.tsx',
   '/src/screens/ListScreen.tsx',
   '/src/screens/ListsScreen.tsx',
   '/src/screens/MapScreen.tsx',
@@ -143,10 +146,16 @@ const PURE_MODULES = [
   '/src/screens/card/SharePanel.tsx',
   '/src/screens/card/useCardImage.ts',
   '/src/screens/export/ExportTitle.tsx',
+  '/src/screens/export/ImportSection.tsx',
   '/src/screens/export/PointsLink.tsx',
   '/src/screens/export/PointsSection.tsx',
   '/src/screens/export/ShareButton.tsx',
   '/src/screens/export/TableSection.tsx',
+  '/src/screens/import/AddedResult.tsx',
+  '/src/screens/import/ImportTitle.tsx',
+  '/src/screens/import/PointList.tsx',
+  '/src/screens/import/PointRow.tsx',
+  '/src/screens/import/pointMeta.ts',
   '/src/screens/itinerary/ItineraryMap.tsx',
   '/src/screens/itinerary/MoveToTrip.tsx',
   '/src/screens/itinerary/RouteEditor.tsx',
@@ -260,8 +269,8 @@ describe('konum saklanmaz', () => {
     }
   });
 
-  it('pasaport, istatistik, yıl özeti, kitap, paylaşım kartı, dışa aktarma ve Defterim klasörlerindeki her dosya saf modüller listesindedir', () => {
-    const paths = Object.keys(sources).filter((path) => /^\/src\/screens\/(?:book|card|export|journal|passport|year)\//.test(path));
+  it('pasaport, istatistik, yıl özeti, kitap, paylaşım kartı, dışa ve içe aktarma ve Defterim klasörlerindeki her dosya saf modüller listesindedir', () => {
+    const paths = Object.keys(sources).filter((path) => /^\/src\/screens\/(?:book|card|export|import|journal|passport|year)\//.test(path));
     expect(paths.length).toBeGreaterThan(4);
     expect(paths.filter((path) => !PURE_MODULES.includes(path))).toEqual([]);
   });

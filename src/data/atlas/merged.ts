@@ -17,7 +17,7 @@ const CENTRAL_DISTRICT = 'Merkez';
 
 // Formdaki ilçe adı ilçe çizimindendir ("Elâzığ Merkez"); atlas kayıtlarında aynı ilçe "Merkez" yazar. İkisi tek ilçe
 // sayılsın diye atlasınki kullanılır: süzgeç, ilçeye göre sıra ve "aynı ilçedeki kayıtlar" bölünmez.
-function districtOf({ province, district }: OwnPlace): string | undefined {
+export function districtOf({ province, district }: OwnPlace): string | undefined {
   const isCentral = district !== undefined && foldTr(district) === foldTr(`${provinces[province - 1].name} ${CENTRAL_DISTRICT}`);
   return isCentral ? CENTRAL_DISTRICT : district;
 }

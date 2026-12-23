@@ -10,7 +10,10 @@ import releases from '../../data/releases.json?raw';
 import { strings } from '../../strings';
 import stringsSource from '../../strings.ts?raw';
 
-const EXCEPTION = 'Konumun saklanmaz; tek istisna, kendi eklediğin yer için senin yazdığın noktadır.';
+const EXCEPTION = 'Konumun saklanmaz; tek istisna, kendi eklediğin yer için senin yazdığın ya da dosyadan aldığın noktadır.';
+
+// Noktanın ne zaman yazıldığı: form ve içe alma birlikte anılır.
+const WHEN_STORED = 'formda “Kaydet”e ya da içe alırken “ekle”ye basınca';
 
 const LOCATION = /konum|bulunduğun (?:yer|nokta)/i;
 const NEVER_STORED = /sakla(?:n)?m(?:az|ıyor)|kayded(?:il)?m(?:ez|iyor)|kaydetme(?:z|yiz)|tutulm(?:az|uyor)|depolanm(?:az|ıyor)|kalıcı değil/i;
@@ -58,6 +61,16 @@ describe('konum cümleleri', () => {
     expect(sections.map((section) => section.split('\n')[0])).toEqual(['Yakınımda ve konum izni', 'Uygulamanın saklamadıkları']);
   });
 
+  it('noktanın ne zaman yazıldığını söyleyen üç yerde de içe alma anılır; yalnızca formu anan cümle kalmaz', () => {
+    expect(strings.faq.items.filter(({ answer }) => answer.includes(WHEN_STORED)).map(({ question }) => question)).toEqual(['Konumum saklanıyor mu?']);
+    const lines = guide.split('\n').filter((line) => line.includes(WHEN_STORED));
+    expect(lines.map((line) => guide.slice(0, guide.indexOf(line)).split('\n## ').at(-1)?.split('\n')[0])).toEqual(['Kendi yerin', 'Yakınımda ve konum izni']);
+    expect(lines[0]).toContain('**Nokta ne zaman saklanır**');
+    for (const [name, text] of Object.entries(TEXTS)) {
+      expect(text, name).not.toMatch(/senin yazdığın noktadır|(?:yalnızca|ancak|nokta|formda) “Kaydet”e basınca/i);
+    }
+  });
+
   it('kendi yerin formundaki açıklama noktanın yazıldığını söyler', () => {
     const { point } = strings.ownPlace;
     expect(point.storage).toMatch(/defterine yazılır; yedeğe de girer/);
@@ -71,6 +84,8 @@ describe('konum cümleleri', () => {
       'Konumu yalnızca Yakınımda ister; Rotam orada alınmış konumu kullanır.',
       'Uygulama konumunu saklamaz.',
       `${EXCEPTION} Konumun hiçbir zaman kaydedilmez.`,
+      // İçe almadan önceki hâli.
+      'Konumun saklanmaz; tek istisna, kendi eklediğin yer için senin yazdığın noktadır.',
     ]) {
       expect(absoluteClaims(text), text).toHaveLength(1);
     }

@@ -11,12 +11,17 @@ import { DeleteVisit, MarkSheetProvider } from '../components/MarkSheet';
 import type { SheetTarget } from '../components/markSheetLogic';
 import { RecordRow } from '../components/RecordRow';
 import { atlasByPlate } from '../data/atlas/index.ts';
+import { atlasFor } from '../data/atlas/merged';
 import { getAtlas, venuesForFood } from '../data/atlas/lookup';
 import { stopIndex } from '../data/atlas/stops';
 import type { AtlasFile } from '../data/atlas/types';
 import { provinces, type Province } from '../data/provinces';
 import { summarizeJournal } from '../lib/backup/backup';
 import { suggestChain } from '../lib/corridor';
+import { encode } from '../lib/import/gpx.testHelper';
+import type { ImportPoint } from '../lib/import/points';
+import { defaultSelection } from '../lib/import/selection';
+import { ImportProvider, createImportStore, type ImportState } from '../lib/importState';
 import { LOADING_STATE, readyState, type JournalNotice, type JournalState } from '../lib/journal/controller';
 import { EMPTY_JOURNAL, type Journal, type Visit } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
@@ -81,6 +86,8 @@ import { ExportTitle } from './export/ExportTitle';
 import { ExportScreen } from './ExportScreen';
 import { FaqScreen } from './FaqScreen';
 import { HelpScreen } from './HelpScreen';
+import { ImportTitle } from './import/ImportTitle';
+import { ImportScreen } from './ImportScreen';
 import { StopSheet } from './itinerary/StopSheet';
 import { ItineraryScreen } from './ItineraryScreen';
 import { JournalScreen } from './JournalScreen';
@@ -538,6 +545,25 @@ async function openExport(node: ReactNode, taps: readonly string[] = [], menu = 
   unmount();
   return root;
 }
+// Dosya seçilmiş hâli; content verilmezse okuma bitmez.
+async function openedFile(content?: string): Promise<Element> {
+  const unmount = mount(
+    <JournalProvider initialState={ownTrips}>
+      <PrefsProvider initialPrefs={EXPORT_PREFS}>
+        <ExportScreen />
+      </PrefsProvider>
+    </JournalProvider>,
+  );
+  await act(async () => {
+    const input = page.querySelector('input');
+    const buffer = content === undefined ? never() : Promise.resolve(encode(content).buffer);
+    Object.assign(input ?? {}, { files: [{ name: 'kaydettiklerim.gpx', size: 10, arrayBuffer: () => buffer }] });
+    input?.dispatch('change');
+  });
+  const root = fromFake(page.body);
+  unmount();
+  return root;
+}
 const lazyExport = (load: () => Promise<typeof ExportScreen>) => {
   const Lazy = lazyScreen(load, { title: () => <ExportTitle />, failed: strings.share.failed });
   return <Lazy />;
@@ -547,12 +573,78 @@ const EXPORT_ACTIONS: Case[] = [
   ['anahtarların öteki durumu', await openExport(<ExportScreen set="rotam" />, [tableSection.notes, tableSection.companions, pointsSection.own])],
   ['tablo verildi', await openExport(<ExportScreen />, [tableSection.share])],
   ['noktalar verilemedi', await openExport(<ExportScreen />, [pointsSection.share], () => Promise.reject(new Error('Unsupported url')))],
+  ['dosya okunuyor', await openedFile()],
+  ['GPX olmayan dosya', await openedFile('<kml/>')],
+  ['bozuk dosya', await openedFile('<gpx>')],
+  ['noktasız dosya', await openedFile('<gpx/>')],
+  ['yalnızca izli dosya', await openedFile('<gpx><trk/></gpx>')],
+  ['çok noktalı dosya', await openedFile(`<gpx>${'<wpt lat="1" lon="1"/>'.repeat(2001)}</gpx>`)],
   ['menü açık', await openExport(<ExportScreen />, [pointsSection.share], () => new Promise((resolve) => (closeMenu = () => resolve({}))))],
   ['ekranın kodu yükleniyor', await openExport(lazyExport(never))],
   ['ekranın kodu yüklenemedi', await openExport(lazyExport(() => Promise.reject(new Error('yok'))))],
 ];
 // Paylaşmanın kilidi uygulama genelidir: menü kapanınca açılır.
 closeMenu();
+// İçe alma: her türden satır; adı bölünemeyen nokta da vardır. İl ve ilçe burada elle yazılır.
+const importPoint = (name: string, part: Partial<ImportPoint> = {}): ImportPoint => ({ name, lat: 38.6, lon: 39.6, province: 23, district: 'Sivrice', similar: null, ...part });
+const IMPORT_POINTS = [
+  importPoint('Tepe çay bahçesi'),
+  importPoint('x'.repeat(80), { province: 3, district: 'Afyonkarahisar Merkez' }),
+  importPoint('Harput Kalesi', { similar: { by: 'name', key: `yer:${PLACE}`, name: 'Harput Kalesi', isOwn: false } }),
+  importPoint('Dedemin bağı', { similar: { by: 'name', key: `yer:${LOCATED}`, name: 'Dedemin bağı', isOwn: true } }),
+  importPoint('Kale dibi', { similar: { by: 'near', key: `yer:${LOCATED}`, name: 'x'.repeat(80), isOwn: true, distanceKm: 0.12 } }),
+  importPoint('Meis', { province: 7, district: null }),
+  importPoint('Batum Bulvarı', { province: null, district: null }),
+];
+const MANY_POINTS = Array.from({ length: 130 }, (_, index) => importPoint(`Nokta ${index}`));
+interface ImportWorld {
+  journal?: JournalState;
+  prefs?: Prefs;
+  points?: readonly ImportPoint[];
+  name?: string;
+}
+// change: seçili gelenlerin üstüne uygulanan durum.
+const importScreen = (change: Partial<ImportState> = {}, { journal = ownTrips, points = IMPORT_POINTS, name = 'kaydettiklerim.gpx' }: ImportWorld = {}) => {
+  const store = createImportStore();
+  store.open({ name, points, source: atlasFor(journal.journal) }, defaultSelection(points));
+  store.change(change);
+  return (
+    <ImportProvider store={store}>
+      <ImportScreen />
+    </ImportProvider>
+  );
+};
+const importOf = (change?: Partial<ImportState>, world: ImportWorld = {}) =>
+  draw(importScreen(change, world), { journal: world.journal ?? ownTrips, prefs: world.prefs ?? EMPTY_PREFS });
+const ADDED = ['kmja3kd01', 'kmja3kd02'].map((id, index) => ({ key: `yer:${id}`, info: { name: `Eklenen ${index}`, province: 23 }, index }));
+const addedState = (patch: Partial<Journal> = {}) =>
+  readyState({ ...EMPTY_JOURNAL, own: Object.fromEntries(ADDED.map(({ key, info }) => [key, info])), ...patch });
+const ownsOf = (count: number) =>
+  readyState({ ...EMPTY_JOURNAL, own: Object.fromEntries(Array.from({ length: count }, (_, index) => [`yer:kmja3k${1000 + index}`, { name: `Eski ${index}`, province: 6 }])) });
+const lazyImport = (load: () => Promise<typeof ImportScreen>) => {
+  const Lazy = lazyScreen(load, { title: () => <ImportTitle />, failed: strings.share.failed });
+  return <Lazy />;
+};
+const IMPORTS: Case[] = [
+  ['liste', importOf()],
+  ['liste, en büyük yazı', importOf(undefined, { prefs: LARGEST })],
+  ['liste, uzun dosya adı', importOf(undefined, { name: `${'x'.repeat(200)}.gpx` })],
+  ['mekân, hepsi seçili', importOf({ type: 'mekan', selected: new Set([0, 1, 2, 3, 4, 5]) })],
+  ['seçim yok', importOf({ selected: new Set() })],
+  ['uzun liste', importOf(undefined, { points: MANY_POINTS })],
+  ['yeri kalmayan seçim', importOf(undefined, { journal: ownsOf(490), points: MANY_POINTS })],
+  ['dolu defter', importOf(undefined, { journal: ownsOf(500) })],
+  ['sonuç', importOf({ added: ADDED }, { journal: addedState() })],
+  ['sonuç, en büyük yazı', importOf({ added: ADDED }, { journal: addedState(), prefs: LARGEST })],
+  ['sonuç, silinecek yer kalmadı', importOf({ added: ADDED }, { journal: addedState({ closed: ADDED.map(({ key }) => key) }) })],
+  ['geri alındı', importOf({ undone: { removed: 9, kept: 0 } })],
+  ['geri alındı, kalanlarla', importOf({ undone: { removed: 7, kept: 2 } })],
+  ['dosyasız', draw(<ImportScreen />, { journal: ownTrips })],
+  ['kaydetme kapalı', draw(<ImportScreen />, { journal: closedState('migration-blocked') })],
+  ...UNREAD.map(([state, journal]): Case => [state, draw(<ImportScreen />, { journal })]),
+  ['ekranın kodu yükleniyor', await openExport(lazyImport(never))],
+  ['ekranın kodu yüklenemedi', await openExport(lazyImport(() => Promise.reject(new Error('yok'))))],
+];
 interface OwnFormWorld {
   target?: { type: 'yer'; id: string };
   journal?: JournalState;
@@ -1133,6 +1225,7 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ...UNREAD.map(([state, journal]): Case => [state, exportOf(undefined, { journal })]),
     ...EXPORT_ACTIONS,
   ],
+  import: IMPORTS,
   sources: [['liste', draw(<SourcesScreen />)]],
   whatsnew: [['liste', draw(<WhatsNewScreen />)]],
   help: [['kılavuz', draw(<HelpScreen />)]],
@@ -1400,6 +1493,8 @@ const drawnWith = (journal: Journal): Drawn[] => {
     ['cardTrip', 'gezi', cardScreen({ name: 'cardTrip', id: trip })],
     ['export', 'ilk küme', <ExportScreen />],
     ['export', 'Kendi yerlerin', <ExportScreen set="liste-kendi-yerlerin" />],
+    ['import', 'liste', importScreen({}, { journal: readyState(journal) })],
+    ['import', 'sonuç', importScreen({ added: Object.entries(journal.own ?? {}).map(([key, info], index) => ({ key, info, index })) }, { journal: readyState(journal) })],
     ['trips', 'çizelge', <TripsScreen />],
     ['trips', 'takvim', calendarScreen({ year: 2026, month: 10 })],
     ['trip', 'gezi', <TripScreen id={trip} />],
@@ -1916,11 +2011,11 @@ describe('taranan ekranlar', () => {
   });
 
   it('dışa aktarma: iki bölüm, anahtarların iki durumu, uyarı, boş hâller, sonuçlar ve ekranın yüklenmesi taramadadır', () => {
-    const { exports: text, share: shareText, journal, settings } = strings;
+    const { exports: text, share: shareText, journal, settings, importPlaces } = strings;
     const at = (state: string) => `export: ${state}`;
     const checked = (state: string) => descendants(rootOf(at(state))).filter(({ attrs }) => attrs.role === 'switch').map(({ attrs }) => attrs['aria-checked']);
     const off = (state: string) => descendants(rootOf(at(state))).filter(({ attrs }) => attrs.disabled !== undefined || attrs['aria-disabled'] === 'true').map(textOf);
-    expect(texts(at('dolu'), 'h2')).toEqual([tableSection.label, pointsSection.label]);
+    expect(texts(at('dolu'), 'h2')).toEqual([tableSection.label, pointsSection.label, importPlaces.section.label]);
     expect(texts(at('dolu'), 'label')).toEqual([pointsSection.setLabel]);
     expect(texts(at('dolu'), 'option')).toEqual(expect.arrayContaining(['Gittiklerim', 'Ekim: rota', 'Çocuklarla']));
     expect(texts(at('dolu'), 'p')).toContain(tableSection.namedText);
@@ -1939,6 +2034,47 @@ describe('taranan ekranlar', () => {
     expect(texts(at('ekranın kodu yüklenemedi'), 'p')).toEqual([title, shareText.failed]);
     expect(texts(at('tablo verildi'), 'p')).toContain(shareText.shared);
     expect(texts(at('noktalar verilemedi'), 'p')).toContain(shareText.failed);
+    // İçe almanın bölümü: okunurken, hatada ve kaydetme kapalıyken.
+    const { section, errors } = importPlaces;
+    expect([texts(at('dosya okunuyor'), 'p').at(-1), off('dosya okunuyor')]).toEqual([section.reading, [section.choose]]);
+    for (const [state, error] of [
+      ['GPX olmayan dosya', 'not-gpx'],
+      ['bozuk dosya', 'malformed'],
+      ['noktasız dosya', 'no-points'],
+      ['yalnızca izli dosya', 'tracks-only'],
+      ['çok noktalı dosya', 'too-many-points'],
+    ] as const) {
+      expect(texts(at(state), 'p').at(-1), state).toBe(errors[error]);
+    }
+    expect([texts(at('boş'), 'button').includes(section.choose), texts(at('kaydetme kapalı'), 'button').includes(section.choose)]).toEqual([true, false]);
+    expect(texts(at('kaydetme kapalı'), 'p').at(-1)).toBe(section.blocked);
+  });
+
+  it('içe alma: her türden satır, seçim, sınır, sonuç, geri alma ve boş hâller taramadadır', () => {
+    const { importPlaces: text, exports: exported, share: shareText, journal, ownPlace } = strings;
+    const at = (state: string) => `import: ${state}`;
+    const boxesOf = (state: string) => descendants(rootOf(at(state))).filter(({ attrs }) => attrs.role === 'checkbox');
+    const checked = (state: string) => boxesOf(state).filter(({ attrs }) => attrs['aria-checked'] === 'true').length;
+    const buttons = (state: string) => texts(at(state), 'button');
+    const shown = (state: string) => texts(at(state), 'p');
+    expect([boxesOf('liste').length, checked('liste'), checked('mekân, hepsi seçili'), checked('seçim yok')]).toEqual([7, 2, 6, 0]);
+    expect(shown('liste')[0]).toBe('KAYDETTİKLERİM.GPX · 7 NOKTA');
+    for (const note of [text.inAtlas, text.inOwn, text.near('120 m', 'x'.repeat(80)), text.atBorder, text.outside]) {
+      expect(textOf(rootOf(at('liste'))), note).toContain(note);
+    }
+    expect([buttons('liste').includes(text.add(2)), buttons('seçim yok').includes(text.add(0))]).toEqual([true, true]);
+    expect(buttons('uzun liste')).toContain(text.showMore(60));
+    expect([shown('yeri kalmayan seçim').includes(text.limit(500, 10)), checked('yeri kalmayan seçim')]).toEqual([true, 10]);
+    expect(boxesOf('yeri kalmayan seçim').filter(({ attrs }) => attrs['aria-disabled'] === 'true')).toHaveLength(50);
+    expect([shown('dolu defter').includes(ownPlace.limit(500)), checked('dolu defter')]).toEqual([true, 0]);
+    expect([texts(at('sonuç'), 'h2'), buttons('sonuç').includes(text.undo(2))]).toEqual([[text.added(2)], true]);
+    expect(buttons('sonuç, silinecek yer kalmadı').some((label) => label.includes('geri al'))).toBe(false);
+    expect(shown('geri alındı')).toContain(text.undone(9, 0));
+    expect(shown('geri alındı, kalanlarla')).toContain(text.undone(7, 2));
+    expect([shown('dosyasız'), texts(at('dosyasız'), 'a').includes(exported.title)]).toEqual([[text.noFile], true]);
+    expect(shown('kaydetme kapalı')).toEqual([journal.notices['migration-blocked']]);
+    expect([shown('okunamayan defter'), shown('yükleniyor'), shown('ekranın kodu yükleniyor')]).toEqual([[journal.notices['load-failed']], [], []]);
+    expect(shown('ekranın kodu yüklenemedi')).toEqual([shareText.failed]);
   });
 
   it('sıralama: soru, sonuç, silme onayı, engeller ve kapsam seçimi taramadadır', () => {

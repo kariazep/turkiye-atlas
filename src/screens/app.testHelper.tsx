@@ -8,16 +8,18 @@ import { UndoBar } from '../components/UndoBar';
 import { provinces } from '../data/provinces';
 import { createJournalController, readyState, type JournalNotice } from '../lib/journal/controller';
 import { EMPTY_JOURNAL, parseJournalFile, type Journal } from '../lib/journal/model';
+import { ImportProvider, createImportStore } from '../lib/importState';
 import { JournalProvider } from '../lib/journal/react';
 import { CURRENT_FILE, createJournalStorage, createMemoryAdapter } from '../lib/journal/storage';
 import { JournalViewProvider } from '../lib/journalViewState';
 import { NavigationProvider, useNavigation } from '../lib/navigation';
-import { OwnDraftProvider } from '../lib/ownDrafts';
+import { OwnDraftProvider, createOwnDraftStore } from '../lib/ownDrafts';
 import { PREFS_FILE, createPrefsController } from '../lib/prefs/controller';
 import { PrefsProvider } from '../lib/prefs/react';
 import type { SavedRoute } from '../lib/prefs/savedRoute';
 import { SearchProvider } from '../lib/searchState';
 import { ExportScreen } from './ExportScreen';
+import { ImportScreen } from './ImportScreen';
 import { ItineraryScreen } from './ItineraryScreen';
 import { JournalScreen } from './JournalScreen';
 import { ListScreen } from './ListScreen';
@@ -60,6 +62,8 @@ function Current() {
       return <ListScreen key={route.id} id={route.id} />;
     case 'ownNew':
       return <OwnPlaceScreen />;
+    case 'ownEdit':
+      return <OwnPlaceScreen key={route.id} target={{ type: route.type, id: route.id }} />;
     case 'trips':
       return <TripsScreen />;
     case 'trip':
@@ -72,6 +76,8 @@ function Current() {
       return <SettingsScreen />;
     case 'export':
       return <ExportScreen set={route.set} />;
+    case 'import':
+      return <ImportScreen />;
     default:
       return <JournalScreen />;
   }
@@ -92,18 +98,21 @@ export async function openApp(hash: string, { journal = EMPTY_JOURNAL, notice, r
   const prefs = createPrefsController(prefsFile);
   await prefs.load();
   const files = createMemoryAdapter();
+  const [imported, drafts] = [createImportStore(), createOwnDraftStore()];
   const controller = createJournalController({ storage: createJournalStorage(files), initialState: readyState(journal, notice) });
   const app = (
     <SearchProvider>
-      <OwnDraftProvider>
-        <JournalViewProvider>
-          <NavigationProvider>
-            <MarkSheetProvider>
-              <Current />
-              <UndoBar />
-            </MarkSheetProvider>
-          </NavigationProvider>
-        </JournalViewProvider>
+      <OwnDraftProvider store={drafts}>
+        <ImportProvider store={imported}>
+          <JournalViewProvider>
+            <NavigationProvider>
+              <MarkSheetProvider>
+                <Current />
+                <UndoBar />
+              </MarkSheetProvider>
+            </NavigationProvider>
+          </JournalViewProvider>
+        </ImportProvider>
       </OwnDraftProvider>
     </SearchProvider>
   );
@@ -123,6 +132,9 @@ export async function openApp(hash: string, { journal = EMPTY_JOURNAL, notice, r
       cleanup = cleanup.filter((run) => run !== unmount);
     },
     controller,
+    imported,
+    drafts,
+    prefs,
     journal: () => controller.getState().journal,
     onDisk: () => parseJournalFile(files.files.get(CURRENT_FILE) ?? '').journal,
     prefsText: () => prefsFile.files.get(PREFS_FILE),

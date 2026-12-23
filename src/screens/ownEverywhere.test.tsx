@@ -6,14 +6,16 @@ import { afterAll, describe, expect, it, vi } from 'vitest';
 import { MarkSheetProvider } from '../components/MarkSheet';
 import { provinces } from '../data/provinces';
 import { suggestChain } from '../lib/corridor';
+import { ownInfoOf, type ImportPoint } from '../lib/import/points';
 import { readyState } from '../lib/journal/controller';
-import type { Journal } from '../lib/journal/model';
+import { addVisit, createOwn, createOwnMany, type Journal, type OwnPlace } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
 import { SAMPLE_JOURNAL } from '../lib/journal/sampleJournal.testHelper';
 import { JournalViewProvider, createJournalViewStore } from '../lib/journalViewState';
 import { IDLE_STATE, type LocationState } from '../lib/location/controller';
 import { LocationProvider } from '../lib/location/react';
 import { MapViewProvider, createMapViewStore, type CorridorChoices } from '../lib/mapViewState';
+import { EMPTY_OWN_FORM, ownInfo } from '../lib/ownForm';
 import { EMPTY_PREFS, type Prefs } from '../lib/prefs/prefs';
 import { PrefsProvider } from '../lib/prefs/react';
 import { ProvinceViewProvider, createProvinceViewStore } from '../lib/provinceViewState';
@@ -345,6 +347,66 @@ describe('konumsuz kendi yer', () => {
       expect(textOf(root)).not.toMatch(/NaN|null|undefined/);
       expect(links(root).join(' ')).not.toMatch(/NaN|null|undefined/);
       expect(descendants(root).filter(({ tag }) => tag === 'span').map(textOf).filter((line) => / · $|· ·|^· /.test(line))).toEqual([]);
+    }
+  });
+});
+
+describe('dosyadan eklenen yer', () => {
+  const [GARDEN, CAFE] = ['yer:kmja3kb20', 'mekan:kmja3kb21'];
+  const point: ImportPoint = { name: 'Tepe çay bahçesi', lat: 38.47, lon: 39.31, province: ELAZIG, district: 'Sivrice', similar: null };
+  const visited = (journal: Journal) => addVisit(addVisit(journal, 'yer', GARDEN.slice(4), '2026-12-01'), 'mekan', CAFE.slice(6), '2026-12-01');
+  const imported = visited(createOwnMany(SAMPLE_JOURNAL, [GARDEN, CAFE].map((key) => ({ key, info: ownInfoOf(point) as OwnPlace }))));
+  // Aynı bilgiler forma elle yazılmış.
+  const typed = visited(
+    ([['yer', GARDEN], ['mekan', CAFE]] as const).reduce<Journal>(
+      (journal, [type, key]) =>
+        createOwn(journal, key, ownInfo({ ...EMPTY_OWN_FORM, type, name: 'Tepe çay bahçesi', province: ELAZIG, district: 'Sivrice', coordinates: '38.47000, 39.31000' }) as OwnPlace),
+      SAMPLE_JOURNAL,
+    ),
+  );
+
+  it('Kendi yerlerin’de, ilinde, Ara’da, haritada ve sayılarda vardır', () => {
+    const list = draw(<ListScreen id="kendi-yerlerin" />, { journal: imported });
+    expect(textOf(list)).toContain("2 KAYIT · 2'Sİ GİDİLMİŞ");
+    expect([rowOf(list, GARDEN), rowOf(list, CAFE)]).toEqual([
+      expect.arrayContaining(['Tepe çay bahçesi', `${TAG} · Diğer · Sivrice`]),
+      expect.arrayContaining(['Tepe çay bahçesi', `${TAG} · Sivrice`]),
+    ]);
+    expect(rowOf(draw(province(ELAZIG, 'gezilecek'), { journal: imported }), GARDEN)).toBeDefined();
+    expect(rowOf(draw(province(ELAZIG, 'mekanlar'), { journal: imported }), CAFE)).toBeDefined();
+    expect(rowOf(draw(<SearchScreen />, { journal: imported, query: 'tepe cay' }), GARDEN)).toBeDefined();
+    const onMap = (journal: Journal) => Number(/haritada (\d+) kayıt/.exec(textOf(draw(<MapScreen />, { journal, map: ELAZIG })))?.[1]);
+    expect(onMap(imported)).toBe(onMap(SAMPLE_JOURNAL) + 2);
+    expect(rowOf(draw(<NearbyScreen />, { journal: imported, location: NEAR }), GARDEN)).toBeDefined();
+    const counts = (journal: Journal) => texts(draw(<JournalScreen today={now} />, { journal }), 'dd').map(Number);
+    const [before, after] = [counts(SAMPLE_JOURNAL), counts(imported)];
+    expect(after.slice(0, 3)).toEqual([before[0] + 1, before[1], before[2] + 1]);
+  });
+
+  it('bütün ekranlarda elle eklenmiş yerin aynısıdır', () => {
+    const corridor = { from: ELAZIG, to: MALATYA, chain: suggestChain(ELAZIG, MALATYA), nearKm: 50 as const };
+    const screens: [node: ReactNode, world?: World][] = [
+      [<ListScreen id="kendi-yerlerin" />],
+      [province(ELAZIG, 'gezilecek')],
+      [province(ELAZIG, 'gezilecek'), { sort: 'byDistrict' }],
+      [province(ELAZIG, 'mekanlar'), { view: 'map' }],
+      [record(ELAZIG, GARDEN)],
+      [record(ELAZIG, CAFE), { location: NEAR }],
+      [<SearchScreen />, { query: 'sivrice' }],
+      [<NearbyScreen />, { location: NEAR }],
+      [<MapScreen />, { map: ELAZIG }],
+      [<CorridorScreen />, { corridor }],
+      [<ItineraryScreen />, { route: { stops: [GARDEN, NEIGHBOR] } }],
+      [<JournalScreen today={now} />],
+      [<PassportScreen />],
+      [passport(ELAZIG)],
+      [<StatsScreen />],
+      [<YearScreen year={2026} today={now} />],
+      [<TripsScreen />],
+      [<QuizScreen />],
+    ];
+    for (const [index, [node, world]] of screens.entries()) {
+      expect(textOf(draw(node, { ...world, journal: imported })), `${index}`).toBe(textOf(draw(node, { ...world, journal: typed })));
     }
   });
 });

@@ -7,6 +7,7 @@ import { loadDistricts } from '../../data/districts';
 import { provinces } from '../../data/provinces';
 import { parseRings, ringsContain } from '../../data/provinceGeometry';
 import { provinceAt, provinceContains, toMapPoint } from '../../data/turkeyMap';
+import { strings } from '../../strings';
 import { KM_PER_DEGREE, distanceKm, type Coordinates } from '../distance';
 import { recordIndex } from '../journal/derived';
 import { EMPTY_JOURNAL, MAX_DISTRICT_LENGTH, MAX_OWN_PLACES, createOwn, createOwnMany, parseJournalFile, serializeJournal, setClosed, type Journal } from '../journal/model';
@@ -166,6 +167,17 @@ describe('benzer kayıt', () => {
     expect(await similarTo({ name: 'Harput Kalesi', ...EMPTY_SPOT }, journal)).toMatchObject({ by: 'name', key: KALE });
     const neighbour = createOwn(EMPTY_JOURNAL, 'yer:kmja3kb12', { name: 'Komşu', province: 44, ...EMPTY_SPOT });
     expect(await similarTo({ name: 'Başka', ...EMPTY_SPOT }, neighbour)).toMatchObject({ by: 'near', name: 'Komşu' });
+  });
+
+  it('adı olmayan noktanın yer tutucusu ad değildir: uzaktaki başka bir adsız yer benzer sayılmaz, yakındaki sayılır', async () => {
+    const result = readGpx(encode(`<gpx><wpt lat="${EMPTY_SPOT.lat}" lon="${EMPTY_SPOT.lon}"/></gpx>`));
+    const [nameless] = result.ok ? result.points : [];
+    expect(nameless.name).toBe(strings.importPlaces.unnamed);
+    expect(await similarTo(nameless, own(nameless.name, { lat: 38.4, lon: 39.4 }))).toBeNull();
+    const near = own(nameless.name, north(EMPTY_SPOT, 60));
+    expect(await similarTo(nameless, near)).toMatchObject({ by: 'near', isOwn: true, key: 'yer:kmja3kb12' });
+    // Adı olan nokta, adsız alınmış yerin yanında da yakınlıkla bulunur.
+    expect(await similarTo({ name: 'Bağ', ...EMPTY_SPOT }, near)).toMatchObject({ by: 'near', name: nameless.name });
   });
 
   it('kapandı denmiş kayıt da benzer sayılır', async () => {

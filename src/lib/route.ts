@@ -27,8 +27,9 @@
 // #/yarisma                  → Yarışma (atlasın kayıtlarından 10 soru)
 // #/ara                      → Arama
 // #/ayarlar                  → Ayarlar (yedek, geri yükleme, sürüm)
-// #/aktar                    → Dışa aktarma (tablo ve harita noktaları)
+// #/aktar                    → Dışa ve içe aktarma (tablo, harita noktaları, dosya seçme)
 // #/aktar/<küme>             → Dışa aktarma, harita noktalarının o kümesiyle (kümeler: export/setIds.ts)
+// #/ice-al                   → İçe alma (seçilen dosyadaki noktalar; dosya bellektedir, adreste yazmaz)
 // #/kaynaklar                → Kaynaklar (veri kaynakları ve lisans atıfları)
 // #/yenilikler               → Yenilikler (sürüm geçmişi)
 // #/yardim                   → Nasıl kullanılır (kullanım kılavuzu)
@@ -82,6 +83,7 @@ export type Route =
   | { name: 'search' }
   | { name: 'settings' }
   | { name: 'export'; set?: string }
+  | { name: 'import' }
   | { name: 'sources' }
   | { name: 'whatsnew' }
   | { name: 'help' }
@@ -108,6 +110,7 @@ export const QUIZ_ROUTE: Route = Object.freeze({ name: 'quiz' });
 export const SEARCH_ROUTE: Route = Object.freeze({ name: 'search' });
 export const SETTINGS_ROUTE: Route = Object.freeze({ name: 'settings' });
 export const EXPORT_ROUTE: Route = Object.freeze({ name: 'export' });
+export const IMPORT_ROUTE: Route = Object.freeze({ name: 'import' });
 export const SOURCES_ROUTE: Route = Object.freeze({ name: 'sources' });
 export const WHATS_NEW_ROUTE: Route = Object.freeze({ name: 'whatsnew' });
 export const HELP_ROUTE: Route = Object.freeze({ name: 'help' });
@@ -228,6 +231,9 @@ export function parseRoute(hash: string): Route {
   }
   if (raw === '/aktar') {
     return EXPORT_ROUTE;
+  }
+  if (raw === '/ice-al') {
+    return IMPORT_ROUTE;
   }
   if (raw === '/kaynaklar') {
     return SOURCES_ROUTE;
@@ -368,6 +374,8 @@ export function formatRoute(route: Route): string {
       return '#/ayarlar';
     case 'export':
       return route.set === undefined ? '#/aktar' : `#/aktar/${encodeURIComponent(route.set)}`;
+    case 'import':
+      return '#/ice-al';
     case 'sources':
       return '#/kaynaklar';
     case 'whatsnew':
@@ -404,6 +412,8 @@ export function parentRoute(route: Route): Route {
     case 'help':
     case 'faq':
       return SETTINGS_ROUTE;
+    case 'import':
+      return EXPORT_ROUTE;
     case 'corridor':
       return MAP_ROUTE;
     case 'passport':

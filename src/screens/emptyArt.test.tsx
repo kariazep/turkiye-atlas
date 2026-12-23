@@ -40,7 +40,7 @@ const JOURNAL_TEXT = ['Defterin boş', 'Gittiğin yeri ya da yediğin lezzeti i�
 const WISHES_TEXT = ['İstek listen boş', 'Gitmek ya da tatmak istediğin kaydın dairesine dokunup listene ekle.'];
 const NEARBY_TEXT = [
   'Yakındaki yerleri görmek için konumunu kullan',
-  "Konumun yalnızca uygulama açıkken kullanılır: mesafeleri hesaplamak, yerini haritada göstermek, Rotam'ı sıralamak ve Yol üstü'nde başlangıç ilini seçmek için. Hiçbir yere gönderilmez. Konumun saklanmaz; tek istisna, kendi eklediğin yer için senin yazdığın noktadır.",
+  "Konumun yalnızca uygulama açıkken kullanılır: mesafeleri hesaplamak, yerini haritada göstermek, Rotam'ı sıralamak ve Yol üstü'nde başlangıç ilini seçmek için. Hiçbir yere gönderilmez. Konumun saklanmaz; tek istisna, kendi eklediğin yer için senin yazdığın ya da dosyadan aldığın noktadır.",
 ];
 const SEARCH_TEXT = ['Sonuç yok', 'Başka bir yazımla dene.'];
 const SEARCH_FILTERED_TEXT = ['Sonuç yok', 'Başka bir yazımla dene ya da süzgeçleri sıfırla.'];

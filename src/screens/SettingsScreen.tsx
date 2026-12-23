@@ -5,6 +5,7 @@ import { useIntro } from '../components/introContext';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
 import { readBackupFile, restorePanelInputs, summarizeJournal, type RestorePanelInputs } from '../lib/backup/backup';
 import { platformExporterDeps } from '../lib/backup/exporter';
+import { useImport } from '../lib/importState';
 import { JOURNAL_SCHEMA_VERSION, isEmptyJournal, todayIso, type ParsedJournalFile } from '../lib/journal/model';
 import { useJournal } from '../lib/journal/react';
 import { Link } from '../lib/navigation';
@@ -39,12 +40,13 @@ type RestoreState =
   | { kind: 'reading' }
   | { kind: 'confirm' | 'working'; parsed: ParsedJournalFile };
 
-// "Ayarlar": yedek al, geri yükle, dışa aktar, görünüm, yardım, kaynaklar, yenilikler ve sürüm. Alt gezinmede sekme değildir (hiçbir sekme etkin değil);
+// "Ayarlar": yedek al, geri yükle, dışa ve içe aktar, görünüm, yardım, kaynaklar, yenilikler ve sürüm. Alt gezinmede sekme değildir (hiçbir sekme etkin değil);
 // üst satırdaki dişliyle açılır. Son yedeğin günü cihaz ayarlarında durur; durum metinleri yalnızca ekran açıkken kalır.
 export function SettingsScreen() {
   const journal = useJournal();
   const { prefs, recordBackup } = usePrefs();
   const { clear: clearDrafts } = useOwnDrafts();
+  const { clear: clearImport } = useImport();
   const ready = journal.status === 'ready';
   const [backupWorking, setBackupWorking] = useState(false);
   const [backupStatus, setBackupStatus] = useState<StatusLine>(null);
@@ -99,8 +101,9 @@ export function SettingsScreen() {
     setRestore({ kind: 'working', parsed });
     try {
       const outcome = await restoreAndRecord(next, todayIso(new Date()), journal.replaceJournal, recordBackup);
-      // Yarım kalan formlar değişen defterin yerlerine aittir.
+      // Yarım kalan formlar ve içe almanın sonucu, değişen defterin yerlerine aittir.
       clearDrafts();
+      clearImport();
       setRestoreStatus({
         text: restoreOutcomeMessage(outcome, summarizeJournal(next).records),
         tone: outcome === 'saved' ? 'info' : 'error',

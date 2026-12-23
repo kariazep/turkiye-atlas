@@ -33,7 +33,7 @@ const FAQ: [question: string, answer: string][] = [
   ],
   [
     'Konumum saklanıyor mu?',
-    'Konumun saklanmaz; tek istisna, kendi eklediğin yer için senin yazdığın noktadır. O nokta ancak formda “Kaydet”e basınca defterine yazılır ve yedeğe de girer.',
+    'Konumun saklanmaz; tek istisna, kendi eklediğin yer için senin yazdığın ya da dosyadan aldığın noktadır. O nokta ancak formda “Kaydet”e ya da içe alırken “ekle”ye basınca defterine yazılır ve yedeğe de girer.',
   ],
   [
     'Yarışmadaki doğru yanıt neye göre?',
@@ -152,7 +152,7 @@ describe('“Sık sorulanlar” ekranı', () => {
 
 describe('kılavuzun tek kopyası', () => {
   // Konum cümlesi bilerek ortaktır: uygulamada ve belgelerde birebir aynı yazar (privacyText.test.ts).
-  const SHARED = 'tek istisna, kendi eklediğin yer için senin yazdığın noktadır.';
+  const SHARED = 'tek istisna, kendi eklediğin yer için senin yazdığın ya da dosyadan aldığın noktadır.';
 
   it('kılavuzun cümleleri strings.ts içinde yinelenmez; tek istisna konum cümlesidir', () => {
     const source = stringsSource.replaceAll("\\'", "'");

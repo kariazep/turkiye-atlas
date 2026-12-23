@@ -148,7 +148,7 @@ describe('ekran', () => {
   it('üst etiket, başlık, yedek olmadığı, tablo ve harita noktaları bu sıradadır', () => {
     const root = draw(readyState(journal));
     expect(texts(root, 'p').slice(0, 2)).toEqual(['AYARLAR', 'Bu dosyalar yedek değildir; defterini yalnızca yedekten geri yükleyebilirsin.']);
-    expect([texts(root, 'h1'), texts(root, 'h2')]).toEqual([['Dışa aktar'], [TABLE, POINTS]]);
+    expect([texts(root, 'h1'), texts(root, 'h2')]).toEqual([['Dışa ve içe aktar'], [TABLE, POINTS, 'İÇE AL']]);
     expect(texts(root, 'button').filter((name) => name.endsWith('paylaş'))).toEqual(['Tabloyu paylaş', 'Noktaları paylaş']);
   });
 
@@ -159,7 +159,7 @@ describe('ekran', () => {
       [unread, ['AYARLAR']],
       [draw(readyState(EMPTY_JOURNAL, 'load-failed')), ['AYARLAR', journalText.notices['load-failed']]],
     ] as const) {
-      expect([texts(root, 'h1'), texts(root, 'h2'), texts(root, 'p')]).toEqual([['Dışa aktar'], [], paragraphs]);
+      expect([texts(root, 'h1'), texts(root, 'h2'), texts(root, 'p')]).toEqual([['Dışa ve içe aktar'], [], paragraphs]);
       expect(texts(root, 'button').filter(Boolean)).toEqual([]);
     }
   });
@@ -258,7 +258,7 @@ describe('anahtarlar', () => {
   it('durumları saklanmaz: ekran yeniden açılınca baştaki gibidir; defter ve ayar dosyası değişmez', async () => {
     const app = await openApp('#/ayarlar', { journal, route: itinerary });
     const before = [app.journal(), app.prefsText()];
-    await tap('Dışa aktar');
+    await tap('Dışa ve içe aktar');
     const opened = switchTexts();
     for (const name of ['Notlarım', 'Kiminle', 'Kendi']) {
       await flip(name);
@@ -267,7 +267,7 @@ describe('anahtarlar', () => {
     await tap('Noktaları paylaş');
     await tap('Geri');
     expect(hash()).toBe('#/ayarlar');
-    await tap('Dışa aktar');
+    await tap('Dışa ve içe aktar');
     expect(switchTexts()).toEqual(opened);
     expect(app.journal()).toBe(before[0]);
     expect(app.prefsText()).toBe(before[1]);
@@ -494,7 +494,7 @@ describe('paylaşılan dosya', () => {
 
 describe('girişler', () => {
   const SHARE = 'Noktaları paylaş';
-  const isExportOpen = () => all('h1')[0].textContent === 'Dışa aktar';
+  const isExportOpen = () => all('h1')[0].textContent === 'Dışa ve içe aktar';
 
   it('beş giriş de kendi kümesiyle açar: odak HARİTA NOKTALARI’ndadır, geri düğmesi geldiği ekrana döner', async () => {
     for (const [from, to, name] of [
@@ -557,8 +557,8 @@ describe('girişler', () => {
 
   it('Ayarlar’daki bağlantı kümesiz açar: odak bölüme taşınmaz; geri düğmesi Ayarlar’a döner', async () => {
     await openApp('#/ayarlar', { journal });
-    expect(all('p').map((node) => node.textContent)).toContain('DIŞA AKTAR');
-    await tap('Dışa aktar');
+    expect(all('p').map((node) => node.textContent)).toContain('DIŞA VE İÇE AKTAR');
+    await tap('Dışa ve içe aktar');
     expect([hash(), isExportOpen(), chosen()]).toEqual(['#/aktar', true, 'Gittiklerim']);
     expect(page.activeElement?.textContent).not.toBe(POINTS);
     await tap('Geri');
@@ -625,7 +625,7 @@ describe('uygulamada', () => {
   it('ekran ayrı parçadır: önce yalnızca başlığı çizilir, alt gezinmede etkin sekme yoktur; kodu gelince kümesiyle açılır', async () => {
     vi.useRealTimers();
     unmount = mount(<App />, '#/aktar/yil-2025');
-    expect([all('h1').map((node) => node.textContent), all('h2')]).toEqual([['Dışa aktar'], []]);
+    expect([all('h1').map((node) => node.textContent), all('h2')]).toEqual([['Dışa ve içe aktar'], []]);
     expect(all('a').filter(({ attributes }) => attributes.has('aria-current'))).toEqual([]);
     await vi.waitFor(async () => {
       await act(async () => {});

@@ -414,6 +414,17 @@ describe('dışa aktarma rotası', () => {
   });
 });
 
+describe('içe alma rotası', () => {
+  it('#/ice-al gidiş dönüş güvenlidir; mantıksal üstü dışa aktarma ekranıdır; başka yazım ana ekrana düşer', () => {
+    expect(parseRoute('#/ice-al')).toEqual({ name: 'import' });
+    expect(formatRoute({ name: 'import' })).toBe('#/ice-al');
+    expect(parentRoute({ name: 'import' })).toEqual({ name: 'export' });
+    for (const hash of ['#/ice-al/', '#/ice-al/kaydettiklerim.gpx', '#/içe-al', '#/Ice-al']) {
+      expect(parseRoute(hash), hash).toEqual(NEARBY);
+    }
+  });
+});
+
 describe('Geziler ve gezi rotası', () => {
   it('adresler gidiş dönüş güvenlidir; gezinin rotası → gezi → Geziler → Defterim', () => {
     expect(parseRoute('#/geziler')).toEqual({ name: 'trips' });

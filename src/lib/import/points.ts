@@ -4,6 +4,7 @@ import type { AtlasSource } from '../../data/atlas/types';
 import { loadDistricts as loadDistrictMap, type DistrictMap } from '../../data/districts';
 import { parseRings, ringsContain, type Point } from '../../data/provinceGeometry';
 import { provinceAt, provinceContains, toMapPoint, turkeyMap } from '../../data/turkeyMap';
+import { strings } from '../../strings';
 import { TURKEY_BOX, isInTurkeyBox } from '../coordinates';
 import { KM_PER_DEGREE, distanceKm, type Coordinates } from '../distance';
 import { groupBy, recordIndex } from '../journal/derived';
@@ -82,7 +83,8 @@ export function similarFinder(source: AtlasSource): (point: GpxPoint, province: 
   const byName = groupBy(records, ({ province, name }) => nameKey(province, foldTr(name)));
   const located = records.filter(({ position }) => position !== null);
   return (point, province) => {
-    const folded = foldTr(point.name);
+    // Adı olmayan noktanın yer tutucusu ad değildir: uzaktaki başka bir adsız yer onunla aynı değildir.
+    const folded = point.name === strings.importPlaces.unnamed ? '' : foldTr(point.name);
     const named = folded === '' ? undefined : nearestTo(point, byName.get(nameKey(province, folded)) ?? []);
     if (named) {
       const { key, name, isOwn } = named.record;

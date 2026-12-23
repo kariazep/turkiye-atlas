@@ -24,6 +24,7 @@ import type { JournalList } from './lib/journalViewState';
 import type { CoordinateError } from './lib/coordinates';
 import { groupThousands } from './lib/distance';
 import type { SkipReason } from './lib/export/pointSets';
+import type { GpxError } from './lib/import/gpx';
 import type { MarkAction } from './lib/map/zoom';
 import type { RouteStart } from './lib/prefs/savedRoute';
 import { QUIZ_LENGTH, QUIZ_MIN_PROVINCES, type QuizKind } from './lib/quiz';
@@ -105,7 +106,7 @@ const SEPARATOR = ' · ';
 const OWN_TAG = 'Senin eklediğin';
 
 // Konumun ne zaman saklandığını söyleyen tek cümle; docs/KULLANIM.md'de de aynen yazar (src/lib/location/privacyText.test.ts).
-const LOCATION_EXCEPTION = 'Konumun saklanmaz; tek istisna, kendi eklediğin yer için senin yazdığın noktadır.';
+const LOCATION_EXCEPTION = 'Konumun saklanmaz; tek istisna, kendi eklediğin yer için senin yazdığın ya da dosyadan aldığın noktadır.';
 
 // Dışa verilen dosyadaki atıf ve telif yazarı.
 const OSM_CONTRIBUTORS = 'OpenStreetMap katkıda bulunanlar';
@@ -1117,11 +1118,58 @@ export const strings = {
     deleteQuestion: (name: string, visits: number) =>
       `${name} silinsin mi? ${visits > 0 ? `${visits} ziyaretin, puanın ve notun da silinir. ` : ''}Geri alınamaz.`,
   },
-  // İstatistik; tür adları placeKinds ve foodCategories'ten gelir.
-  // Dosyadan alınan noktalar.
+  // Başka bir uygulamanın GPX dosyasındaki noktaları kendi yerlerine ekleme: dışa aktarma ekranının bölümü ve ekranı.
   importPlaces: {
+    // Dosyada adı yazmayan nokta.
     unnamed: 'Adsız nokta',
+    section: {
+      label: 'İÇE AL',
+      intro: 'Başka bir harita uygulamasından aldığın GPX dosyasındaki noktaları kendi yerlerine ekle.',
+      choose: 'GPX dosyası seç',
+      reading: 'Dosya okunuyor…',
+      // Kaydetme kapalıyken düğmenin yerinde.
+      blocked: 'Değişiklikler şu an kaydedilemediği için yer eklenemiyor. Uygulamayı kapatıp yeniden aç.',
+    },
+    errors: {
+      'too-large': 'Dosya çok büyük; en çok 2 MB olabilir.',
+      'too-many-points': 'Dosyada çok fazla nokta var; en çok 2.000 olabilir.',
+      'not-gpx': 'Bu bir GPX dosyası değil.',
+      malformed: 'Dosya bozuk ya da yarım; okunamadı.',
+      'no-points': 'Bu dosyada nokta yok.',
+      'tracks-only': 'Bu dosyada yalnızca rota ya da iz var; tek tek nokta yok.',
+    } satisfies Record<GpxError, string>,
+    title: 'Yer ekle',
+    // "KAYDETTİKLERİM.GPX · 12 NOKTA".
+    fileLabel: (fileName: string, points: number) => `${fileName}${SEPARATOR}${points} NOKTA`,
+    // Dosya seçilmemişken; altında dışa aktarma ekranına bağlantı.
+    noFile: 'Önce bir dosya seç.',
+    intro: 'Seçtiklerin “Kendi yerlerin”e eklenir.',
+    typeHint: 'Türlerini sonra tek tek değiştirebilirsin.',
+    // Defterde hiç yer kalmadıysa ownPlace.limit yazılır.
+    limit: (max: number, left: number) => `En çok ${max} yer eklenebilir; ${left} yer daha ekleyebilirsin.`,
+    selectAll: 'Hepsini seç',
+    selectNone: 'Hiçbirini seçme',
+    listLabel: 'Dosyadaki noktalar',
+    // Satırın ek bilgisi: "Elazığ, Sivrice", "Elazığ. Atlasta var".
+    place: (provinceName: string, district: string) => `${provinceName}, ${district}`,
+    noted: (provinceName: string, note: string) => `${provinceName}. ${note}`,
+    inAtlas: 'Atlasta var',
+    inOwn: 'Kendi yerlerinde var',
+    near: (distance: string, name: string) => `${distance} yakınında: ${name}`,
+    atBorder: 'Sınırda; ilini kontrol et',
+    outside: "Türkiye'nin dışında, eklenemez",
+    showMore: (points: number) => `${points} nokta daha göster`,
+    add: (places: number) => (places === 0 ? 'Yer seç' : `${places} yeri ekle`),
+    cancel: CANCEL,
+    // Ekledikten sonra.
+    added: (places: number) => `${places} yer eklendi.`,
+    openOwn: "Kendi yerlerin'i aç",
+    undo: (places: number) => `Bu ${places} yeri geri al`,
+    // "7 yer geri alındı. Bu arada kullandığın 2 yer kaldı."; kalan yoksa ikinci cümle yazılmaz.
+    undone: (removed: number, kept: number) =>
+      `${removed} yer geri alındı.${kept > 0 ? ` Bu arada kullandığın ${kept} yer kaldı.` : ''}`,
   },
+  // İstatistik; tür adları placeKinds ve foodCategories'ten gelir.
   stats: {
     title: 'İstatistik',
     // "113 KAYIT · 15 İL".
@@ -1263,8 +1311,8 @@ export const strings = {
     backupShared: 'Yedek hazırlandı. Kaydettiğin yeri unutma.',
     backupDownloaded: 'Yedek dosyası indirildi.',
     backupFailed: 'Yedek hazırlanamadı. Yeniden dene.',
-    // Dışa aktarma bölümü; bağlantısı ekranın başlığıdır (exports.title).
-    exportLabel: 'DIŞA AKTAR',
+    // Dışa ve içe aktarma bölümü; bağlantısı ekranın başlığıdır (exports.title).
+    exportLabel: 'DIŞA VE İÇE AKTAR',
     restore: 'Geri yükle',
     restoreWorking: 'Geri yükleniyor…',
     restoreHint: 'Daha önce aldığın yedek dosyasını (.json) seç. Seçince önce ne değişeceğini gösteririm; onaylamadan hiçbir şey değişmez.',
@@ -1335,7 +1383,7 @@ export const strings = {
   // Dışa verilen dosyalar.
   // Dışa aktarma: ekranı, girişleri ve dosyalara yazılan metinler.
   exports: {
-    title: 'Dışa aktar',
+    title: 'Dışa ve içe aktar',
     // Yedekle karıştırılmasın.
     notBackup: 'Bu dosyalar yedek değildir; defterini yalnızca yedekten geri yükleyebilirsin.',
     // Bölümün yazacak kaydı yokken anahtarların ve düğmenin yerinde.
@@ -1480,7 +1528,7 @@ export const strings = {
       },
       {
         question: 'Konumum saklanıyor mu?',
-        answer: `${LOCATION_EXCEPTION} O nokta ancak formda “Kaydet”e basınca defterine yazılır ve yedeğe de girer.`,
+        answer: `${LOCATION_EXCEPTION} O nokta ancak formda “Kaydet”e ya da içe alırken “ekle”ye basınca defterine yazılır ve yedeğe de girer.`,
       },
       {
         question: 'Yarışmadaki doğru yanıt neye göre?',
