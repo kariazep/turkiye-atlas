@@ -1,26 +1,20 @@
-// Süzgeçler sayfası: Ara'nın altından açılan <dialog>; işaret sayfasıyla aynı yöntemle açılıp kapanır (overlay.ts).
-// Seçim dokunulduğu an uygulanır, sayfa yalnızca seçtirir; "Vazgeç" yoktur.
-import { useCallback, useId, useLayoutEffect, useRef, type ReactNode } from 'react';
-import { closeDialog, openDialog, registerOverlay, rescueFocus } from '../lib/overlay';
+// Süzgeçler sayfası: Ara'nın altından açılır.
+import type { ReactNode } from 'react';
 import { KIND_FILTERS, STATUS_FILTERS, provinceFilterOptions } from '../lib/search';
 import type { AtlasFilters, FilterScope } from '../lib/searchFilters';
 import type { SearchActions } from '../lib/searchState';
 import { toUpperTr } from '../lib/turkish';
 import { strings } from '../strings';
+import { BottomSheet } from './BottomSheet';
 import { Chip, ChipGroup } from './Chip';
 import { FILTER_NAMES, sortKinds } from './filterText';
 import { KindIcon } from './KindIcon';
 import { Picker } from './Picker';
 import { LabelLine } from './Screen';
-import { useTapGuard } from './useTapGuard';
 
 const text = strings.search;
 const ALL = 'all';
-const GUTTERS =
-  'pr-[calc(var(--spacing-margin)+env(safe-area-inset-right))] pl-[calc(var(--spacing-margin)+env(safe-area-inset-left))]';
 const NOTE = 'font-sans text-meta text-ink-muted';
-
-const now = () => Date.now();
 
 interface FilterSheetProps {
   // Görünmeyenleri ayıklanmış süzgeçler ve seçili ilin kapsamı.
@@ -35,66 +29,13 @@ interface FilterSheetProps {
 }
 
 export function FilterSheet({ filters, scope, total, actions, onClosing, onClosed }: FilterSheetProps) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
-  const openerRef = useRef<Element | null>(null);
-  const isArmed = useTapGuard(true, now, true);
-  const titleId = useId();
-
-  const finish = useCallback(() => {
-    rescueFocus(openerRef.current);
-    onClosed();
-  }, [onClosed]);
-
-  const close = useCallback(() => {
-    if (dialogRef.current) {
-      onClosing();
-      closeDialog(dialogRef.current, finish);
-    }
-  }, [finish, onClosing]);
-
-  // Bir kez açılır. Odak açıldıktan sonra başlığa verilir: showModal() ilk alanı seçer.
-  useLayoutEffect(() => {
-    const dialog = dialogRef.current;
-    if (dialog) {
-      if (!dialog.open) {
-        openerRef.current = document.activeElement;
-      }
-      openDialog(dialog);
-      titleRef.current?.focus();
-    }
-  }, []);
-
-  useLayoutEffect(() => registerOverlay(close), [close]);
-
   return (
-    // Dolgu içteki kaplardadır: dialog öğesinin kendisine düşen tıklama yalnızca sayfanın dışından gelir.
-    <dialog
-      ref={dialogRef}
-      aria-labelledby={titleId}
-      onClose={finish}
-      // "Süzgeçler"e çift dokunuşun ikincisi, altına gelen çipe ya da arka plana düşmesin.
-      onClickCapture={(event) => {
-        if (event.detail !== 0 && !isArmed()) {
-          event.stopPropagation();
-        }
-      }}
-      onClick={(event) => {
-        if (event.target === event.currentTarget) {
-          close();
-        }
-      }}
-      className="mt-auto max-h-[85vh] w-full max-w-full flex-col overflow-hidden border-t border-divider bg-paper-alt text-ink wrap-break-word open:flex supports-[height:1dvh]:max-h-[85dvh]"
-    >
-      <div className={`flex min-h-0 flex-col gap-5 overflow-y-auto overscroll-contain pt-5 pb-5 ${GUTTERS}`}>
-        <h2 ref={titleRef} id={titleId} tabIndex={-1} className="font-serif text-item font-semibold text-ink outline-none">
-          {text.filtersLabel}
-        </h2>
-        <FilterGroups filters={filters} scope={scope} actions={actions} />
-      </div>
-      <div
-        className={`flex shrink-0 flex-wrap items-center justify-between gap-x-inline gap-y-1 border-t border-divider pt-3 pb-[calc(var(--spacing-inline)+env(safe-area-inset-bottom))] ${GUTTERS}`}
-      >
+    <BottomSheet
+      title={text.filtersLabel}
+      onClosing={onClosing}
+      onClosed={onClosed}
+      closeText={total === 0 ? text.emptyTitle : text.showResults(total)}
+      footerStart={
         <button
           type="button"
           onClick={actions.resetFilters}
@@ -102,15 +43,10 @@ export function FilterSheet({ filters, scope, total, actions, onClosing, onClose
         >
           {text.reset}
         </button>
-        <button
-          type="button"
-          onClick={close}
-          className="flex min-h-touch items-center justify-center rounded-full bg-accent px-margin py-2 font-sans text-body font-semibold text-on-accent"
-        >
-          {total === 0 ? text.emptyTitle : text.showResults(total)}
-        </button>
-      </div>
-    </dialog>
+      }
+    >
+      <FilterGroups filters={filters} scope={scope} actions={actions} />
+    </BottomSheet>
   );
 }
 

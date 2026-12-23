@@ -1,5 +1,5 @@
 // Konum hiçbir yere kaydedilmez: kaynak kodda tarayıcı depolaması yok, konum katmanı defter ya da dosya
-// katmanına, gezinme geçmişine ve günlüğe dokunmaz; il sayfası, kayıt ekranı ve Ara konum istemez.
+// katmanına, gezinme geçmişine ve günlüğe dokunmaz; il sayfası, kayıt ekranı, Ara ve Rotam konum istemez.
 import { describe, expect, it } from 'vitest';
 
 // Test dosyaları dışındaki bütün kaynak dosyaların metni (derleme sırasında okunur).
@@ -20,6 +20,7 @@ function importsOf(code: string): string[] {
 
 // Faz 13'te eklenen, ekran olmayan modüller; konum gerekiyorsa işleve dışarıdan verilir.
 const PURE_MODULES = [
+  '/src/components/BottomSheet.tsx',
   '/src/components/MapView.tsx',
   '/src/components/ViewToggle.tsx',
   '/src/components/filterText.ts',
@@ -29,6 +30,7 @@ const PURE_MODULES = [
   '/src/components/map/useDistrictMaps.ts',
   '/src/components/map/useMapZoom.ts',
   '/src/data/atlas/related.ts',
+  '/src/data/atlas/stops.ts',
   '/src/data/districtMap.ts',
   '/src/data/districts.ts',
   '/src/data/provinceGeometry.ts',
@@ -36,6 +38,7 @@ const PURE_MODULES = [
   '/src/data/turkeyMap.ts',
   '/src/lib/discover.ts',
   '/src/lib/excerpt.ts',
+  '/src/lib/itinerary.ts',
   '/src/lib/map/cluster.ts',
   '/src/lib/map/constants.ts',
   '/src/lib/map/ground.ts',
@@ -47,11 +50,17 @@ const PURE_MODULES = [
   '/src/lib/map/view.ts',
   '/src/lib/map/zoom.ts',
   '/src/lib/mapViewState.tsx',
+  '/src/lib/maps.ts',
+  '/src/lib/prefs/savedRoute.ts',
   '/src/lib/provinceSort.ts',
   '/src/lib/provinceViewState.tsx',
   '/src/lib/searchCore.ts',
   '/src/lib/searchFilters.ts',
   '/src/screens/MapScreen.tsx',
+  '/src/screens/itinerary/ItineraryMap.tsx',
+  '/src/screens/itinerary/StopRow.tsx',
+  '/src/screens/itinerary/StopSheet.tsx',
+  '/src/screens/itinerary/routeText.ts',
   '/src/screens/province/ProvinceMap.tsx',
 ];
 
@@ -120,8 +129,9 @@ describe('konum saklanmaz', () => {
     }
   });
 
-  it('il sayfası, kayıt ekranı ve Ara konum istemez; yalnızca bellekteki konumu okur', () => {
-    for (const path of ['/src/screens/ProvinceScreen.tsx', '/src/screens/RecordScreen.tsx', '/src/screens/SearchScreen.tsx']) {
+  it('il sayfası, kayıt ekranı, Ara ve Rotam konum istemez; yalnızca bellekteki konumu okur', () => {
+    for (const name of ['Province', 'Record', 'Search', 'Itinerary']) {
+      const path = `/src/screens/${name}Screen.tsx`;
       const body = stripComments(sources[path] ?? '');
       expect(body, path).toContain('useLocation()');
       expect(body, path).not.toMatch(/\brequest\b|\brefresh\b|handleVisible|\binit\(/);

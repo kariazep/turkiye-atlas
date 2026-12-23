@@ -91,6 +91,19 @@ describe('harita föyü', { timeout: SLOW }, () => {
     expect(svg).not.toMatch(/var\(|class=|undefined|NaN/);
   });
 
+  it("Rotam'ın haritasını çizer: durak sırasıyla numaralar, birleşen duraklar ve kesikli çizgi", () => {
+    const ids = ['harput-kalesi', 'buzluk-magarasi', 'keban-baraji', 'hazar-golu', 'palu-kalesi-ve-eski-palu', 'golan-kaplicalari'].map((id) => `23-${id}`);
+    const svg = sheet('--route', ids.join(','));
+    for (const text of ['6 KAYIT · 5 İŞARET', '>1+<', '>3<', '>4<', '>5<', '>6<']) {
+      expect(svg).toContain(text);
+    }
+    const [, points] = /<polyline points="([^"]+)"[^>]*stroke-dasharray/.exec(svg);
+    expect(points.split(' ')).toHaveLength(6);
+    expect(sheet('--route', ids[0])).not.toContain('<polyline');
+    expect(() => run('--route', `${ids[0]},23-yok`)).toThrow(/durak var: 23-yok/);
+    expect(() => run('23', '--route', ids[0])).toThrow(/Kullanım/);
+  });
+
   const near = ['--near', '38.6667,39.2167'];
 
   it('Yakınımda haritasını ekranın kayıtlarıyla çizer: konum noktası, yarıçap dairesi, il çokgenleri', () => {

@@ -4,6 +4,7 @@
 // #/il/<plaka>[/<bölüm>]      → il sayfası
 // #/il/<plaka>/<tür>/<kimlik> → kayıt ayrıntısı ("alinir" kayıtlarının ayrıntısı yoktur; bölüm açılır)
 // #/harita                   → Harita (boyanan Türkiye haritası)
+// #/rotam                    → Rotam (isteklerden kurulan rota)
 // #/defterim                 → Defterim
 // #/ara                      → Arama
 // #/ayarlar                  → Ayarlar (yedek, geri yükleme, sürüm)
@@ -27,6 +28,7 @@ export type Route =
   | { name: 'nearby' }
   | { name: 'provinces' }
   | { name: 'map' }
+  | { name: 'itinerary' }
   | { name: 'journal' }
   | { name: 'search' }
   | { name: 'settings' }
@@ -40,6 +42,7 @@ export type Route =
 export const NEARBY_ROUTE: Route = Object.freeze({ name: 'nearby' });
 export const PROVINCES_ROUTE: Route = Object.freeze({ name: 'provinces' });
 export const MAP_ROUTE: Route = Object.freeze({ name: 'map' });
+export const ITINERARY_ROUTE: Route = Object.freeze({ name: 'itinerary' });
 export const JOURNAL_ROUTE: Route = Object.freeze({ name: 'journal' });
 export const SEARCH_ROUTE: Route = Object.freeze({ name: 'search' });
 export const SETTINGS_ROUTE: Route = Object.freeze({ name: 'settings' });
@@ -100,6 +103,9 @@ export function parseRoute(hash: string): Route {
   if (raw === '/harita') {
     return MAP_ROUTE;
   }
+  if (raw === '/rotam') {
+    return ITINERARY_ROUTE;
+  }
   if (raw === '/defterim') {
     return JOURNAL_ROUTE;
   }
@@ -159,6 +165,8 @@ export function formatRoute(route: Route): string {
       return '#/iller';
     case 'map':
       return '#/harita';
+    case 'itinerary':
+      return '#/rotam';
     case 'journal':
       return '#/defterim';
     case 'search':
@@ -192,6 +200,8 @@ export function parentRoute(route: Route): Route {
     case 'search':
     case 'settings':
       return NEARBY_ROUTE;
+    case 'itinerary':
+      return MAP_ROUTE;
     case 'sources':
     case 'whatsnew':
     case 'help':
