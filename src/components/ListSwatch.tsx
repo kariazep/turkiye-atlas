@@ -1,4 +1,4 @@
-export type ListColor = 'navy' | 'pine' | 'mustard' | 'purple' | 'teal' | 'brown';
+import type { ListColor } from '../lib/journal/model';
 
 // Sınıf adları açık yazılır: Tailwind, çalışırken kurulan adı pakete almaz.
 const FILL: Readonly<Record<ListColor, string>> = {

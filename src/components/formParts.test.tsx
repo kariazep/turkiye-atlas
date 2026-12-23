@@ -2,7 +2,8 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { FormField } from './FormField';
-import { ListSwatch, type ListColor } from './ListSwatch';
+import { LIST_COLORS, type ListColor } from '../lib/journal/model';
+import { ListSwatch } from './ListSwatch';
 import { Picker } from './Picker';
 import { ViewToggle } from './ViewToggle';
 
@@ -92,7 +93,7 @@ describe('ViewToggle', () => {
 });
 
 describe('ListSwatch', () => {
-  const colors: readonly ListColor[] = ['navy', 'pine', 'mustard', 'purple', 'teal', 'brown'];
+  const colors = LIST_COLORS;
   const swatch = (color: ListColor | null) => renderToStaticMarkup(<ListSwatch color={color} />);
 
   it('18 piksellik, köşesi çubuklarınki gibi bir karedir; ekran okuyucudan gizlidir', () => {
