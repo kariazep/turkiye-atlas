@@ -102,6 +102,18 @@
   :root {
     color-scheme: light;
     --text-scale: 1;
+
+    /* Paylaşım kartı: başkasına giden görsel her takımda aynıdır, bu yüzden @theme'in dışında durur ve aşağıdaki
+       takımlarda yinelenmez. Değerler açık temanınkidir; tek ek renk il sınırıdır (küçültülmüş görselde ayırıcı çizginin
+       rengi seçilmiyordu). Canvas'a çizen katman okur (src/lib/share/cardPainter.ts). */
+    --card-paper: #f3eddf;
+    --card-paper-alt: #ebe3d0;
+    --card-divider: #d9cdb4;
+    --card-ink: #22302a;
+    --card-ink-muted: #5c5a4e;
+    --card-accent: #a8321f;
+    --card-on-accent: #ffffff;
+    --card-outline: #b9ab8d; /* İl sınırı */
   }
   :root[data-text='large'] {
     --text-scale: 1.15;

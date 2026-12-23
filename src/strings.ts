@@ -1122,6 +1122,30 @@ export const strings = {
     recordCount: (count: number) => `${count} kayıt`,
     empty: 'İşaretledikçe burada sayılar birikir.',
   },
+  // Paylaşım kartı: görselin içindeki yazılar ve görselin okunuşu.
+  card: {
+    // "81 İLİN 15'İ".
+    mapKicker: (provinces: number) => `81 İLİN ${toUpperTr(numberPossessive(provinces))}`,
+    mapTitle: 'Haritam',
+    mapNote: 'Boyalı iller: gittiklerim.',
+    yearKicker: 'YILIM',
+    yearNote: (year: number) => `Boyalı iller: ${yearLocative(year)} gittiklerim.`,
+    tripKicker: 'GEZİM',
+    tripNote: 'Boyalı iller: bu gezide gittiklerim.',
+    // Sayıların adları.
+    stats: {
+      days: 'gün',
+      provinces: 'il',
+      newProvinces: 'yeni il',
+      places: 'yer',
+      foods: 'lezzet',
+      venues: 'mekân',
+      stamps: 'damga',
+    },
+    // "Haritam kartı: 15 il, 65 yer, 44 lezzet, 4 mekân, 6 damga."
+    spoken: (title: string, stats: readonly { value: number; label: string }[]) =>
+      `${title} kartı: ${stats.map(({ value, label }) => `${value} ${label}`).join(', ')}.`,
+  },
   // Yarışma: giriş, soru, yanıt ve bitiş.
   quiz: {
     title: 'Yarışma',
