@@ -320,3 +320,23 @@ describe('Yardım ve Sık sorulanlar rotaları', () => {
     expect(parentRoute({ name: 'faq' })).toEqual({ name: 'settings' });
   });
 });
+
+describe('Listelerim ve liste rotası', () => {
+  it('adresler gidiş dönüş güvenlidir; liste → Listelerim → Defterim', () => {
+    expect(parseRoute('#/listeler')).toEqual({ name: 'lists' });
+    expect(formatRoute({ name: 'lists' })).toBe('#/listeler');
+    expect(parentRoute({ name: 'lists' })).toEqual({ name: 'journal' });
+    for (const id of ['lmja3k9z0', 'tekrar', 'yok/böyle bir liste?']) {
+      const route: Route = { name: 'list', id };
+      expect(parseRoute(formatRoute(route)), id).toEqual(route);
+      expect(parentRoute(route)).toEqual({ name: 'lists' });
+    }
+    expect(formatRoute({ name: 'list', id: 'tekrar' })).toBe('#/liste/tekrar');
+  });
+
+  it('kimliksiz ve bozuk adresler ana ekrana düşer', () => {
+    for (const hash of ['#/liste', '#/liste/', '#/liste/a/b', '#/liste/%E0%A4%A', '#/listeler/', '#/listeler/x', '#/Listeler']) {
+      expect(parseRoute(hash), hash).toEqual(NEARBY);
+    }
+  });
+});

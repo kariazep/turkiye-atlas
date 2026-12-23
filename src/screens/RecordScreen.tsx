@@ -18,6 +18,7 @@ import { FoodDetails } from './record/FoodDetails';
 import { FoodLayers } from './record/FoodLayers';
 import { Freshness } from './record/Freshness';
 import { JournalSection } from './record/JournalSection';
+import { ListsSection } from './record/ListsSection';
 import { MatchSection } from './record/MatchSection';
 import { PlaceFacts } from './record/PlaceFacts';
 import { RecordTags } from './record/RecordTags';
@@ -101,6 +102,7 @@ export function RecordScreen({ province, type, id }: RecordScreenProps) {
           />
         ) : null}
         <JournalSection type={type} id={id} />
+        <ListsSection type={type} id={id} />
       </div>
       {found.type === 'lezzet' ? <FoodVenues plate={province.plate} atlas={atlas} food={found.record} /> : null}
       {found.type === 'mekan' ? <VenueFoods plate={province.plate} atlas={atlas} venue={found.record} /> : null}

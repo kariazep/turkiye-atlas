@@ -27,6 +27,9 @@ export interface Navigation {
   navigate: (route: Route, options?: NavigateOptions) => void;
   // Görünür geri düğmesi: önceki uygulama içi giriş varsa geri gider, yoksa mantıksal üst ekrana geçer.
   back: () => void;
+  // Silinen şeyin ekranından çıkış: önceki giriş verilen ekransa geri gider, değilse geçerli girişin yerine onu koyar.
+  // Böylece silinen adres geçmişte kalmaz ve aynı ekran art arda iki kez bulunmaz.
+  backTo: (route: Route) => void;
   // Geçerli ekrana geri ya da ileri ile mi gelindi; yeni gidişte, replace'te ve ilk açılışta false.
   restored: boolean;
   // Sağlayıcı yokken (ör. sunucu tarafı test çizimi) false; bağlantılar o zaman tarayıcının kendi davranışına bırakılır.
@@ -39,6 +42,7 @@ const inactiveNavigation: Navigation = {
   route: NEARBY_ROUTE,
   navigate: noop,
   back: noop,
+  backTo: noop,
   restored: false,
   active: false,
 };
@@ -277,9 +281,23 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
     navigate(parentRoute(current.route), { replace: true });
   }, [commit, navigate, saveScroll]);
 
+  const backTo = useCallback(
+    (route: Route) => {
+      const stack = stackRef.current;
+      const previous = stack.at(-2);
+      // Derinlik de tutmalı: sayfa yeniden yüklendikten sonra yığının sırası geçmişinkinden farklı olabilir.
+      if (previous && previous.depth === entryRef.current.depth - 1 && sameRoute(previous.route, route)) {
+        back();
+      } else {
+        navigate(route, { replace: true });
+      }
+    },
+    [back, navigate],
+  );
+
   const value = useMemo<Navigation>(
-    () => ({ route: entry.route, navigate, back, restored, active: true }),
-    [entry.route, navigate, back, restored],
+    () => ({ route: entry.route, navigate, back, backTo, restored, active: true }),
+    [entry.route, navigate, back, backTo, restored],
   );
 
   return <NavigationContext.Provider value={value}>{children}</NavigationContext.Provider>;

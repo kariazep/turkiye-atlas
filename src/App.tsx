@@ -17,6 +17,8 @@ import { FaqScreen } from './screens/FaqScreen';
 import { HelpScreen } from './screens/HelpScreen';
 import { ItineraryScreen } from './screens/ItineraryScreen';
 import { JournalScreen } from './screens/JournalScreen';
+import { ListScreen } from './screens/ListScreen';
+import { ListsScreen } from './screens/ListsScreen';
 import { MapScreen } from './screens/MapScreen';
 import { NearbyScreen } from './screens/NearbyScreen';
 import { PassportScreen } from './screens/PassportScreen';
@@ -95,6 +97,12 @@ function CurrentScreen() {
   }
   if (route.name === 'year') {
     return <YearScreen year={route.year} />;
+  }
+  if (route.name === 'lists') {
+    return <ListsScreen />;
+  }
+  if (route.name === 'list') {
+    return <ListScreen key={route.id} id={route.id} />;
   }
   if (route.name === 'search') {
     return <SearchScreen />;
