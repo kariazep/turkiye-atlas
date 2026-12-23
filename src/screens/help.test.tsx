@@ -18,7 +18,15 @@ const FAQ: [question: string, answer: string][] = [
   ['İnternet olmadan çalışır mı?', 'Evet. Atlasın tamamı, içindeki haritalar da telefondadır; yalnızca Google Haritalar, yol tarifi, kaynak bağlantıları ve “Hata bildir” İnternet ister.'],
   ['Kayıtlarım nerede duruyor?', 'Yalnızca bu telefonda, uygulamanın kendi klasöründe. Hiçbir yere gönderilmez; Google yedeğine de girmez.'],
   ['Telefon değiştirirsem ne olur?', "Önce Ayarlar'dan yedek al ve dosyayı Drive'a ya da Dosyalar'a kaydet; yeni telefonda “Geri yükle” ile aç."],
-  ['Yanlışlıkla işaretledim, nasıl geri alırım?', 'Altta 6 saniye duran “Geri al”a dokun. Süre geçtiyse kayıt sayfasındaki DEFTER bölümünden ziyareti sil.'],
+  ['Yanlışlıkla işaretledim, nasıl geri alırım?', 'Altta 6 saniye duran “Geri al”a dokun. Süre geçtiyse kayıt sayfasındaki DEFTER bölümünden ziyareti sil. İstek listene yanlışlıkla eklediysen kaydın dairesine dokunup “İstekten çıkar”ı seç.'],
+  [
+    'Eski gezilerimi nasıl işaretlerim?',
+    'Kaydın dairesine, sonra “Gittim”e dokun; açılan formda tarihi seç. Tarihi bilmiyorsan “Tarihini hatırlamıyorum”a dokun: ziyaret damgaya ve toplamlara sayılır, yıllara ve hedefe sayılmaz.',
+  ],
+  [
+    'Damgam neden kayboldu?',
+    'Damga saklanmaz, her seferinde defterinden hesaplanır. Eşiği yükselttiysen damga kalkabilir; eşiği eski sayısına döndürünce aynı tarihle geri gelir. O ilde bir ziyareti sildiysen de kalkabilir.',
+  ],
   ['Mesafeler neden yoldakinden kısa?', 'Mesafeler kuş uçuşudur. Yol için kayıt sayfasındaki “Yol tarifi”ni kullan.'],
   [
     'Haritada neden sokaklar ve yollar yok?',
@@ -27,6 +35,10 @@ const FAQ: [question: string, answer: string][] = [
   [
     'Rotam yedeğe giriyor mu?',
     'Hayır. Rota yalnızca bu telefonda durur; yedek almak ya da geri yüklemek onu değiştirmez, uygulamayı silersen gider. İstek listen yedekte olduğu için rotayı yeniden kurabilirsin.',
+  ],
+  [
+    'Hedefim yedeğe giriyor mu?',
+    'Evet, damga eşiğin de girer. Geri yükleyince ikisi de yedektekiyle değişir; eski sürümde alınmış yedekte hedef yoktur.',
   ],
   [
     'Yol üstü gerçek yolu mu gösteriyor?',

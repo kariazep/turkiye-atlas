@@ -851,7 +851,18 @@ export const strings = {
       },
       {
         question: 'Yanlışlıkla işaretledim, nasıl geri alırım?',
-        answer: 'Altta 6 saniye duran “Geri al”a dokun. Süre geçtiyse kayıt sayfasındaki DEFTER bölümünden ziyareti sil.',
+        answer:
+          'Altta 6 saniye duran “Geri al”a dokun. Süre geçtiyse kayıt sayfasındaki DEFTER bölümünden ziyareti sil. İstek listene yanlışlıkla eklediysen kaydın dairesine dokunup “İstekten çıkar”ı seç.',
+      },
+      {
+        question: 'Eski gezilerimi nasıl işaretlerim?',
+        answer:
+          'Kaydın dairesine, sonra “Gittim”e dokun; açılan formda tarihi seç. Tarihi bilmiyorsan “Tarihini hatırlamıyorum”a dokun: ziyaret damgaya ve toplamlara sayılır, yıllara ve hedefe sayılmaz.',
+      },
+      {
+        question: 'Damgam neden kayboldu?',
+        answer:
+          'Damga saklanmaz, her seferinde defterinden hesaplanır. Eşiği yükselttiysen damga kalkabilir; eşiği eski sayısına döndürünce aynı tarihle geri gelir. O ilde bir ziyareti sildiysen de kalkabilir.',
       },
       {
         question: 'Mesafeler neden yoldakinden kısa?',
@@ -866,6 +877,11 @@ export const strings = {
         question: 'Rotam yedeğe giriyor mu?',
         answer:
           'Hayır. Rota yalnızca bu telefonda durur; yedek almak ya da geri yüklemek onu değiştirmez, uygulamayı silersen gider. İstek listen yedekte olduğu için rotayı yeniden kurabilirsin.',
+      },
+      {
+        question: 'Hedefim yedeğe giriyor mu?',
+        answer:
+          'Evet, damga eşiğin de girer. Geri yükleyince ikisi de yedektekiyle değişir; eski sürümde alınmış yedekte hedef yoktur.',
       },
       {
         question: 'Yol üstü gerçek yolu mu gösteriyor?',

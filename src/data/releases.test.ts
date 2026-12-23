@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { DEFAULT_STAMP_THRESHOLD } from '../lib/journal/model';
 import { MAX_RECENT_SEARCHES } from '../lib/prefs/prefs';
 import { strings } from '../strings';
 import { parseReleases, releases } from './releases';
@@ -66,30 +67,39 @@ describe('releases.json', () => {
     });
   });
 
-  it('en üstte 1.12.0, altında 1.11.1 vardır; atlas verisi değişmediği için kayıt sayıları sıfırdır', () => {
-    expect(releases.slice(0, 3).map((release) => release.version)).toEqual(['1.12.0', '1.11.1', '1.11.0']);
-    for (const release of releases.slice(0, 2)) {
+  it('en üstte 1.13.0, altında 1.12.0 ve 1.11.1 vardır; atlas verisi değişmediği için kayıt sayıları sıfırdır', () => {
+    expect(releases.slice(0, 4).map((release) => release.version)).toEqual(['1.13.0', '1.12.0', '1.11.1', '1.11.0']);
+    for (const release of releases.slice(0, 3)) {
       expect(release).toMatchObject({ dataDate: '2026-12-22', added: 0, updated: 0 });
       expect(release.notes).toHaveLength(3);
     }
   });
 
-  it('1.12.0 notları iki yeni ekranı adıyla anar; rotanın yedeğe girmediğini ve güzergâhın yol olmadığını söyler', () => {
+  it('1.13.0 notları yenilikleri ekrandaki adlarıyla anar; varsayılan eşiği ve yeni yedeğin eski sürümde açılmadığını söyler', () => {
     const [{ notes }] = releases;
+    const { passport, stats, mark } = strings;
+    const names = [[passport.title, passport.changeThreshold], [stats.title, 'BUGÜN GEÇMİŞTE'], [mark.noDate]];
+    expect(names.map((list, index) => list.filter((name) => !notes[index].includes(`"${name}"`)))).toEqual([[], [], []]);
+    expect(notes[0]).toContain(`${DEFAULT_STAMP_THRESHOLD.places} yer ve ${DEFAULT_STAMP_THRESHOLD.foods} lezzet`);
+    expect(notes[2]).toContain('yeni yedek 1.12.0 ve öncesinde açılmaz');
+  });
+
+  it('1.12.0 notları iki yeni ekranı adıyla anar; rotanın yedeğe girmediğini ve güzergâhın yol olmadığını söyler', () => {
+    const [, { notes }] = releases;
     expect([strings.itinerary.title, strings.corridor.title].map((name, index) => notes[index].includes(`"${name}"`))).toEqual([true, true]);
     expect(notes[0]).toMatch(/telefonda saklanır, yedeğe girmez/);
     expect(notes[1]).toContain('gerçek yol değildir');
   });
 
   it('1.11.1 notları yeni düğmeleri ekrandaki adlarıyla anar', () => {
-    const [, { notes }] = releases;
+    const [, , { notes }] = releases;
     const names = [strings.viewToggle.map, strings.map.openProvinceMap, strings.record.openInOtherMap];
     expect(names.map((name, index) => notes[index].includes(`"${name}"`))).toEqual([true, true, true]);
     expect(notes[0]).toContain('ilçe sınırları');
   });
 
   it('1.11.0 notları son aramaların telefonda saklandığını ve nasıl silindiğini söyler', () => {
-    const [, , { notes }] = releases;
+    const [, , , { notes }] = releases;
     expect(notes.filter((note) => note.includes(`son ${MAX_RECENT_SEARCHES} arama telefonda saklanır`))).toHaveLength(1);
     expect(notes.join(' ')).toContain(`"${strings.search.clearRecent}" ile silinir`);
   });

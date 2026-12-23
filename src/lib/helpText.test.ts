@@ -3,7 +3,9 @@ import { describe, expect, it } from 'vitest';
 import guide from '../../docs/KULLANIM.md?raw';
 import { strings } from '../strings';
 import { parseHelpText, type HelpSpan } from './helpText';
+import { atlasByPlate } from '../data/atlas';
 import { NEAR_OPTIONS } from './corridor';
+import { DEFAULT_STAMP_THRESHOLD, STAMP_FOOD_OPTIONS, STAMP_PLACE_OPTIONS } from './journal/model';
 import { LIST_SPREAD_KM } from './map/constants';
 import { MAX_STOPS_PER_LINK } from './maps';
 import { MAX_RECENT_SEARCHES } from './prefs/prefs';
@@ -132,6 +134,8 @@ describe('docs/KULLANIM.md', () => {
   const lines = guide.split('\n');
   const starting = (prefix: string) => lines.filter((line) => line.startsWith(prefix));
 
+  const section = (title: string) => guide.split(`## ${title}\n`)[1].split('\n## ')[0];
+
   it('dosyanın tamamı tanınır: başlıksız giriş, sonra her ## için bir bölüm', () => {
     const sections = parseHelpText(guide);
     expect(starting('## ').length).toBeGreaterThan(0);
@@ -160,7 +164,6 @@ describe('docs/KULLANIM.md', () => {
 
   it('haritayı bugünkü hâliyle anlatır: yaklaşma, düğmelerin adları, saklanmayanlar', () => {
     expect(guide).not.toMatch(/Bir ile dokununca il sayfası açılır/i);
-    const section = (title: string) => guide.split(`## ${title}\n`)[1].split('\n## ')[0];
     const { zoomOut, wholeProvince, showAll, selectedLabel, hereLabel, countLabel, unlocated } = strings.mapView;
     const missing = (title: string, names: string[]) => names.filter((name) => !section(title).includes(name));
     expect(missing('Harita görünümü', [zoomOut, wholeProvince, showAll, selectedLabel, hereLabel(3), countLabel(27, 6), unlocated(2)])).toEqual([]);
@@ -173,7 +176,6 @@ describe('docs/KULLANIM.md', () => {
   });
 
   it('Rotam ve Yol üstü: düğmelerin adları, sınırlar; rota yedeğe girmez, güzergâh yaklaşıktır, konum gönderilmez', () => {
-    const section = (title: string) => guide.split(`## ${title}\n`)[1].split('\n## ')[0];
     const missing = (title: string, names: string[]) => names.filter((name) => !section(title).includes(`“${name}”`));
     const { itinerary, corridor } = strings;
     const buttons = [itinerary.addStops, itinerary.sort, itinerary.startLabel, ...Object.values(itinerary.starts), itinerary.removeVisited, itinerary.journalLink(6)];
@@ -187,6 +189,57 @@ describe('docs/KULLANIM.md', () => {
     expect(section('Yedek alma alışkanlığı')).toMatch(/Rotam yedeğe girmez/);
     expect(section('Uygulamanın saklamadıkları')).toMatch(/Yol üstü seçimlerin uygulama kapanınca unutulur/);
     expect(section('Uygulamanın saklamadıkları')).toMatch(/Rotan telefonda kalır[^.]*yedeğe girmez[^.]*silersen gider/);
+  });
+
+  it('Pasaport, İstatistik ve yıl özeti: ekrandaki adlar, eşik basamakları; sayının atlasın kendisinden olduğu', () => {
+    const { passport, stats, goal, yearSummary, province } = strings;
+    const screens = section('Ekranlar');
+    const names = [
+      ...[passport.changeThreshold, passport.placesPart(3, 5), passport.foodsPart(1, 3), passport.neededLabel, passport.firstVisitLabel],
+      ...[stats.undated, stats.share(9, 103), goal.set, goal.reached, goal.names.provinces, goal.names.places, goal.names.foods],
+      ...[yearSummary.topRatedLabel, province.stampLeft(2, 1), province.stamped('14.11.2026')],
+    ];
+    expect(names.filter((name) => !screens.includes(`“${name}”`))).toEqual([]);
+    for (const title of [passport.title, stats.title, 'Yıl özeti', 'İlin pasaport sayfası']) {
+      expect(screens).toContain(`\n- **${title}**`);
+    }
+    // Defterim'in başındaki kutular ve bölüm.
+    expect(screens).toContain('“BUGÜN GEÇMİŞTE”');
+    // Örnekteki payda atlastaki kale sayısıdır; atlas büyürse kılavuz da değişir.
+    const castles = Object.values(atlasByPlate).flatMap(({ places }) => places).filter(({ kind }) => kind === 'kale');
+    expect(castles).toHaveLength(103);
+    expect(screens).toMatch(/103, atlastaki kale sayısıdır; Türkiye'deki bütün kalelerin sayısı değildir/);
+  });
+
+  it('damganın, yılın ve hedefin sayım kuralları açıkça yazar', () => {
+    const rules = section('Damga, yıl ve hedef nasıl sayılır');
+    const { places, foods } = DEFAULT_STAMP_THRESHOLD;
+    const options = (values: readonly number[]) => `${values.slice(0, -1).join(', ')} ya da ${values.at(-1)}`;
+    expect(rules).toContain(`${places} yere gidip ${foods} lezzet`);
+    expect(rules).toContain(`yer ${options(STAMP_PLACE_OPTIONS)}, lezzet ${options(STAMP_FOOD_OPTIONS)}`);
+    expect(rules).toMatch(/Eşiği yükseltince bazı damgalar kalkabilir[^.]*aynı tarihle geri gelir/);
+    expect(rules).toMatch(/\*\*Damganın tarihi\*\* gereken sayıya ulaştığın gündür/);
+    expect(rules).toMatch(/\*\*Yeni il\*\*, ilk kaydı o yıl olan ildir/);
+    expect(rules).toMatch(/\*\*Tarihi bilinmeyen ziyaret\*\* damgaya ve toplamlara sayılır; yıllara ve hedefe sayılmaz/);
+  });
+
+  it('tarihsiz ziyaret, kutlama ve hareket: çipin adı, silinen tarihin ne zaman geri gelmediği, kutlamanın çıkmadığı yerler', () => {
+    const marking = section('İşaretleme ve not');
+    expect(marking).toContain(`“${strings.mark.noDate}”`);
+    expect(marking).toContain(`“${strings.mark.unknownDate}”`);
+    expect(marking).toMatch(/form kapandıktan sonra silinen tarih geri gelmez/);
+    expect(marking).toContain(`“${strings.celebration.title('Gaziantep')}”`);
+    expect(marking).toMatch(/eşiği değiştirince[^.]*yedeği geri yükleyince[^.]*çıkmaz/);
+    const { motionLabel, motions } = strings.settings.appearance;
+    expect(section('Görünüm')).toContain(`**${motionLabel}**: “${motions.normal}” ya da “${motions.reduced}”`);
+  });
+
+  it('yedek bölümü 1.13.0 biçimini, hedefi ve eşiği anlatır; eski biçim cümlesi kalmaz', () => {
+    const backup = section('Yedek alma alışkanlığı');
+    expect(backup).toContain("1.13.0'da aldığın yedeği 1.12.0 ve öncesi açamaz");
+    expect(backup).toMatch(/Hedeflerin ve damga eşiğin yedeğe girer/);
+    expect(backup).toMatch(/geri yükleme onları da değiştirir/);
+    expect(backup).not.toContain("1.9.0'da aldığın yedeği");
   });
 
   it('Arama bölümü sonuç gruplarını, sıralamaları ve sayıları ekrandaki adlarıyla yazar', () => {
