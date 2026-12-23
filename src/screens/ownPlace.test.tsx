@@ -192,6 +192,11 @@ async function choose(label: string, option: string) {
 }
 const chosen = (label: string) => field(label)?.options.find((node) => (node as FakeNode & { selected: boolean }).selected)?.textContent;
 const { point } = text;
+// Metni okuyan canlı bölgeler; iç içe ikisi varsa ikisi de sayılır.
+const liveRegions = (message: string) =>
+  page
+    .descendants()
+    .filter((node) => (node.attributes.get('role') === 'status' || node.attributes.has('aria-live')) && node.textContent.includes(message));
 
 describe('yeni yer', () => {
   it('ad ve ille kaydedilir, dosyaya başka alan yazılmaz; kaydın sayfası açılır, form geçmişte kalmaz', async () => {
@@ -282,6 +287,78 @@ describe('yeni yer', () => {
   });
 });
 
+describe('“Kaydet” kapalıyken nedeni', () => {
+  const NAME = 'Yere bir ad yaz.';
+  const VENUE_NAME = 'Mekâna bir ad yaz.';
+  const PROVINCE = 'İlini seç.';
+  const reasons = () => [NAME, VENUE_NAME, PROVINCE].filter((message) => shown().includes(message));
+  const describedText = (label: string) => {
+    const id = field(label)?.attributes.get('aria-describedby');
+    return id === undefined ? undefined : page.descendants().find((node) => node.attributes.get('id') === id)?.textContent;
+  };
+
+  it('dokunulmamış form uyarısız açılır; ikisi de eksikse yalnızca ad, ad yazılınca il söylenir', async () => {
+    open(NEW);
+    expect([reasons(), isDisabled('Kaydet')]).toEqual([[], true]);
+    await write('NOT', 'Not');
+    expect(reasons()).toEqual([NAME]);
+    expect([describedText('AD'), field('AD')?.attributes.get('aria-invalid'), describedText('İL')]).toEqual([NAME, 'true', undefined]);
+    await tap('Mekân');
+    expect(reasons()).toEqual([VENUE_NAME]);
+    await write('AD', 'Bağ');
+    expect(reasons()).toEqual([PROVINCE]);
+    expect([describedText('İL'), field('İL')?.attributes.get('aria-invalid'), describedText('AD')]).toEqual([PROVINCE, 'true', undefined]);
+    await choose('İL', 'Elazığ');
+    expect([reasons(), isDisabled('Kaydet'), describedText('İL')]).toEqual([[], false, undefined]);
+    await write('AD', '   ');
+    expect(reasons()).toEqual([VENUE_NAME]);
+  });
+
+  it('nedenler yazılmadan önce de belgede olan canlı bölgelerdedir', async () => {
+    open(NEW);
+    const regions = page.descendants().filter((node) => node.attributes.get('role') === 'status' || node.attributes.has('aria-live'));
+    await write('NOT', 'Not');
+    expect(liveRegions(NAME)).toHaveLength(1);
+    expect(regions).toContain(liveRegions(NAME)[0]);
+    await write('AD', 'Bağ');
+    expect(liveRegions(PROVINCE)).toHaveLength(1);
+    expect(regions).toContain(liveRegions(PROVINCE)[0]);
+  });
+
+  it('yazılıp silinen ad ve seçilip bırakılan il söylenir; dolu açılan form uyarmaz', async () => {
+    const drafts = createOwnDraftStore();
+    open('#/defterim', { drafts });
+    await enterAddress(NEW);
+    await write('AD', 'B');
+    await write('AD', '');
+    expect([reasons(), drafts.getState().drafts]).toEqual([[NAME], {}]);
+    await enterAddress('#/defterim');
+    act(() => drafts.startNew({ name: 'Aranan' }));
+    await enterAddress(NEW);
+    expect([reasons(), isDisabled('Kaydet')]).toEqual([[], true]);
+    await choose('İL', 'Elazığ');
+    await choose('İL', 'Seçilmedi');
+    expect(reasons()).toEqual([PROVINCE]);
+  });
+
+  it('düzenlemede silinen ad söylenir; vazgeçerken ve kaydederken uyarı belirmez', async () => {
+    open(A_EDIT, { journal: withOwn });
+    expect(reasons()).toEqual([]);
+    await write('AD', '');
+    expect(reasons()).toEqual([NAME]);
+    cleanup.splice(0).forEach((run) => run());
+    open('#/defterim');
+    await enterAddress(NEW);
+    await write('AD', 'B');
+    await write('AD', '');
+    // Geri gidiş eşzamansızdır: form bir an daha çizilidir.
+    act(() => void target('Vazgeç')?.dispatch('click'));
+    expect([field('AD') === undefined, reasons()]).toEqual([false, []]);
+    await wait(0);
+    expect(all('h1')[0].textContent).toBe('Defterim');
+  });
+});
+
 describe('koordinat alanı', () => {
   const problems: [value: string, message: string][] = [
     ['https://maps.app.goo.gl/abc', point.errors.link],
@@ -302,8 +379,36 @@ describe('koordinat alanı', () => {
       expect(problems.filter(([, other]) => shown().includes(other)).every(([, other]) => other === message), value).toBe(true);
       expect(isDisabled('Kaydet'), value).toBe(true);
       const input = field(point.paste);
-      expect(page.descendants().find((node) => node.attributes.get('id') === input?.attributes.get('aria-describedby'))?.textContent).toBe(message);
+      const described = page.descendants().find((node) => node.attributes.get('id') === input?.attributes.get('aria-describedby'));
+      expect(described?.textContent).toBe(message);
+      expect(liveRegions(message), value).toHaveLength(1);
+      expect(described && liveRegions(message)[0].contains(described), value).toBe(true);
+      // Bölge bütün olarak değil, yalnızca değişen satırıyla okunur; aynı metin ikinci kez yazılmaz.
+      expect(liveRegions(message)[0].attributes.get('aria-atomic'), value).toBe('false');
+      expect(shown().split(message), value).toHaveLength(2);
     }
+  });
+
+  it('düzenlenen yerin kayıtlı konumu silinince neyin değişeceğini canlı bölgede yazar; konumsuz yerde ve yeni yerde yazmaz', async () => {
+    const located: Journal = { ...withOwn, own: { ...withOwn.own, [A]: { name: 'Dedemin bağı', province: 23, lat: 38.44512, lon: 39.3124 } } };
+    const { own } = open(A_EDIT, { journal: located });
+    const removed = 'Konumsuz yer haritada ve rotalarda görünmez; durağı olduğu rotadan da çıkar.';
+    expect(shown()).not.toContain(removed);
+    await tap(point.remove);
+    expect(liveRegions(removed)).toHaveLength(1);
+    await write(point.paste, '38.4');
+    expect(shown()).not.toContain(removed);
+    await write(point.paste, '');
+    expect(liveRegions(removed)).toHaveLength(1);
+    await tap('Kaydet');
+    expect(own()[A]).toStrictEqual({ name: 'Dedemin bağı', province: 23 });
+    await enterAddress(A_EDIT);
+    await write('NOT', 'x');
+    expect(shown()).not.toContain(removed);
+    await enterAddress(NEW);
+    await write(point.paste, FIELD);
+    await tap(point.remove);
+    expect(shown()).not.toContain(removed);
   });
 
   it('yapıştırılan nokta beş ondalıkla kaydedilir; il boşken doldurur, elle seçilen ille tutmuyorsa haritadaki ili yazar', async () => {
@@ -501,7 +606,10 @@ describe('“Bulunduğum yeri yaz”', () => {
     act(() => field(point.paste)?.focus());
     await settle({ ...FIX, lat: 48.8566, lon: 2.3522 });
     expect(focused()).toBe(`BUTTON ${point.locate}`);
-    expect(shown()).toContain(point.errors.outside);
+    // Alan çizilmez, nedeni bağlayacak öğe yoktur: noktayla aynı canlı bölgede okunur.
+    expect(field(point.paste)).toBeUndefined();
+    expect(liveRegions(point.errors.outside)).toHaveLength(1);
+    expect(liveRegions(point.errors.outside)[0].textContent).toContain('yaklaşık 12 m');
     expect(isDisabled('Kaydet')).toBe(true);
   });
 
@@ -662,6 +770,8 @@ describe('düzenleme', () => {
     await enterAddress(NEW);
     await write('AD', 'Bağ');
     await choose('İL', 'Elazığ');
+    // Önceki kaydın koruması geçer.
+    await wait(350);
     await twice('Kaydet');
     expect(Object.keys(own())).toHaveLength(3);
   });
@@ -724,6 +834,70 @@ describe('silme', () => {
   it('yeni yerin formunda silme yoktur', () => {
     open(NEW, { journal: withOwn });
     expect(target(DELETE)).toBeUndefined();
+  });
+});
+
+describe('ekranı değiştiren dokunuşun ikincisi', () => {
+  const press = (node: FakeNode | undefined) =>
+    act(async () => {
+      expect(node).toBeDefined();
+      node?.focus();
+      node?.dispatch('click');
+    });
+  const labelled = (name: RegExp) => page.descendants().find((node) => /^(BUTTON|A)$/.test(node.nodeName) && name.test(node.attributes.get('aria-label') ?? node.textContent));
+  const fillNew = async () => {
+    await write('AD', 'Bağ');
+    await choose('İL', 'Elazığ');
+    await wait(350);
+  };
+  const fillEdit = async () => {
+    await write('NOT', 'Yeni not');
+    await wait(350);
+  };
+  const confirmDelete = () => tap('Bu yeri sil');
+  const askDiscard = (prepare: () => Promise<void>) => async () => {
+    await prepare();
+    await tap('Vazgeç');
+    await wait(350);
+  };
+  const untouched = () => wait(350);
+
+  it.each<[name: string, address: string, prepare: () => Promise<void>, first: string, second: RegExp]>([
+    ['yeni yer kaydedilince “Gittim”e', NEW, fillNew, 'Kaydet', /^Gittim$/],
+    ['yeni yer kaydedilince “Kapandı olarak işaretle”ye', NEW, fillNew, 'Kaydet', /^Kapandı olarak işaretle$/],
+    ['düzenleme kaydedilince “Gittim”e', B_EDIT, fillEdit, 'Kaydet', /^Gittim$/],
+    ['yer silinince Ağa Camii’nin durum dairesine', B_EDIT, confirmDelete, 'Bu yeri sil', /^Ağa Camii.*işaretle/],
+    ['düzenlemeden vazgeçilince “Gittim”e', B_EDIT, untouched, 'Vazgeç', /^Gittim$/],
+    ['yeni yerden vazgeçilince Defterim’deki satıra', NEW, untouched, 'Vazgeç', /^Harput Kalesi/],
+    ['düzenlemede yazılanlar silinince “Gittim”e', B_EDIT, askDiscard(fillEdit), 'Yazdıklarımı sil', /^Gittim$/],
+    ['yeni yerde yazılanlar silinince Defterim’deki satıra', NEW, askDiscard(fillNew), 'Yazdıklarımı sil', /^Harput Kalesi/],
+  ])('%s düşmez; süre geçince düğme çalışır', async (_name, address, prepare, first, second) => {
+    // Kayısı bahçesi bu testte Elazığ'dadır ki silinince Ağa Camii'nin listesi açılsın.
+    const journal: Journal = { ...withOwn, own: { ...withOwn.own, [B]: { name: 'Kayısı bahçesi', province: 23 } } };
+    const app = open(address, { journal });
+    const isSheetOpen = () => all('dialog').some((node) => node.open);
+    await prepare();
+    await press(target(first));
+    await wait(60);
+    const [after, openedAt] = [app.journal(), hash()];
+    await press(labelled(second));
+    expect([app.journal() === after, isSheetOpen(), hash()]).toEqual([true, false, openedAt]);
+    await wait(350);
+    await press(labelled(second));
+    expect(app.journal() !== after || isSheetOpen() || hash() !== openedAt).toBe(true);
+  });
+});
+
+describe('“Geri al”', () => {
+  it('çubuk kaybolunca odak boşa düşmez, ekranın ana bölgesine gelir', async () => {
+    for (const address of [NEW, A_EDIT]) {
+      const { controller } = open(address, { journal: withOwn });
+      await act(async () => controller.setWish('yer', B.slice(4), true));
+      await tap('Geri al');
+      expect(target('Geri al'), address).toBeUndefined();
+      expect(page.activeElement.nodeName, address).toBe('MAIN');
+      cleanup.splice(0).forEach((run) => run());
+    }
   });
 });
 

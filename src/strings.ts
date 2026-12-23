@@ -99,6 +99,9 @@ interface FactText {
 // Ek bilgi satırında parçalar arasına konan ayraç.
 const SEPARATOR = ' · ';
 
+// Kendi eklediğin yerin etiketi; ek bilginin başında ve okunuşta da geçer.
+const OWN_TAG = 'Senin eklediğin';
+
 // Konumun ne zaman saklandığını söyleyen tek cümle; docs/KULLANIM.md'de de aynen yazar (src/lib/location/privacyText.test.ts).
 const LOCATION_EXCEPTION = 'Konumun saklanmaz; tek istisna, kendi eklediğin yer için senin yazdığın noktadır.';
 
@@ -980,11 +983,11 @@ export const strings = {
     questionLabel: (scope: string, question: number, max: number) => `${toUpperTr(scope)}${SEPARATOR}${question}. SORU, EN ÇOK ${max}`,
     question: 'Hangisi daha iyiydi?',
     // Kaydın ek bilgisi "Erzurum · 5/5 · 11.08.2025"; puan yoksa o parça yazılmaz. Düğmenin okunuşu:
-    // "Oltu Cağ Kebabı, Erzurum, 5 puan, 11.08.2025".
+    // "Oltu Cağ Kebabı, Erzurum, 5 puan, 11.08.2025"; kendi yerinde "Dedemin bağı, Senin eklediğin, Elazığ, …".
     recordMeta: (provinceName: string, rating: number | undefined, date: string) =>
       [provinceName, ...(rating === undefined ? [] : [ratingOutOfFive(rating)]), date].join(SEPARATOR),
-    recordSpoken: (name: string, provinceName: string, rating: number | undefined, date: string) =>
-      [name, provinceName, ...(rating === undefined ? [] : [`${rating} puan`]), date].join(', '),
+    recordSpoken: (name: string, provinceName: string, rating: number | undefined, date: string, isOwn = false) =>
+      [name, ...(isOwn ? [OWN_TAG] : []), provinceName, ...(rating === undefined ? [] : [`${rating} puan`]), date].join(', '),
     equal: 'Eşit',
     later: 'Sonra devam et',
     currentLabel: 'ŞİMDİKİ SIRA',
@@ -1038,7 +1041,6 @@ export const strings = {
       'et-balik': 'Et ve balık ürünleri',
     } satisfies Record<Extract<RankingKind, { kind: 'lezzet' }>['sub'], string>,
   },
-  // İstatistik; tür adları placeKinds ve foodCategories'ten gelir.
   // Atlasta olmayan bir yeri kendi defterine ekleme.
   ownPlace: {
     label: 'KENDİ YERİN',
@@ -1052,6 +1054,9 @@ export const strings = {
     typeLabel: 'Kaydın türü',
     types: { yer: 'Gezilecek yer', mekan: 'Mekân' } satisfies Record<OwnType, string>,
     name: 'AD',
+    // "Kaydet" kapalıyken eksik olan ilk alan.
+    nameMissing: { yer: 'Yere bir ad yaz.', mekan: 'Mekâna bir ad yaz.' } satisfies Record<OwnType, string>,
+    provinceMissing: 'İlini seç.',
     sameName: 'Bu ilde bu adda bir kayıt var.',
     province: 'İL',
     district: 'İLÇE',
@@ -1071,6 +1076,8 @@ export const strings = {
       coarse: (accuracy: number) =>
         `Konum kaba (yaklaşık ${accuracyText(accuracy)}). Açık havada yeniden dene ya da böyle bırak.`,
       remove: 'Konumu sil',
+      // Kayıtlı konumu olan yer düzenlenirken alan boşalınca.
+      removed: 'Konumsuz yer haritada ve rotalarda görünmez; durağı olduğu rotadan da çıkar.',
       errors: {
         link: "Bağlantı açılamıyor: uygulamanın internet izni yok. Google Haritalar'da yere uzun bas, çıkan koordinatı yapıştır.",
         unreadable: 'Koordinat anlaşılmadı. Örnek: 38.44512, 39.31240',
@@ -1080,7 +1087,7 @@ export const strings = {
       noProvince: 'Bu nokta haritada hiçbir ile düşmüyor.',
     },
     // Kayıt sayfasındaki etiket; liste satırlarında ek bilginin başı.
-    tag: 'Senin eklediğin',
+    tag: OWN_TAG,
     edit: 'Düzenle',
     // Giriş yerleri: il sayfası ve "Kendi yerlerin"; Ara.
     add: 'Kendi yerini ekle',
@@ -1090,6 +1097,7 @@ export const strings = {
     deleteQuestion: (name: string, visits: number) =>
       `${name} silinsin mi? ${visits > 0 ? `${visits} ziyaretin, puanın ve notun da silinir. ` : ''}Geri alınamaz.`,
   },
+  // İstatistik; tür adları placeKinds ve foodCategories'ten gelir.
   stats: {
     title: 'İstatistik',
     // "113 KAYIT · 15 İL".
@@ -1155,7 +1163,7 @@ export const strings = {
     title: 'Ayarlar',
     backupLabel: 'YEDEK',
     backupIntro:
-      "Yedek; bütün ziyaret, istek ve notlarını, hedeflerini ve damga eşiğini tek bir dosyaya koyar. Dosyayı Drive'a ya da Dosyalar'a kaydet; uygulamayı yeniden kurunca buradan geri yükleyebilirsin.",
+      "Yedek; bütün ziyaret, istek ve notlarını, gezilerini, listelerini, kendi yerlerini, hedeflerini ve damga eşiğini tek bir dosyaya koyar. Dosyayı Drive'a ya da Dosyalar'a kaydet; uygulamayı yeniden kurunca buradan geri yükleyebilirsin.",
     backup: 'Yedek al',
     backupWorking: 'Yedek hazırlanıyor…',
     backupEmpty: 'Yedeklenecek kayıt yok.',
@@ -1368,7 +1376,7 @@ export const strings = {
     contentLabel: 'İÇERİK',
     content: [
       'Yer, lezzet ve mekân notları başka bir yerden kopyalanmadı; derlenen bilgiler kendi cümlelerimizle yazıldı.',
-      'Her kaydın kaynakları, kaydın ayrıntısında “Kaynaklar” satırında yazar.',
+      'Atlastaki her kaydın kaynakları, kaydın ayrıntısında “Kaynaklar” satırında yazar.',
       'Uygulamanın içinde sokak haritası yoktur; haritalar sınır çizimi ve kayıtların koordinatlarından oluşur.',
       "Google Haritalar uygulamanın içinde kullanılmaz; “Haritalar'da aç”, “Yol tarifi” ve Rotam'daki “Google Haritalar'da aç” yalnızca dış bağlantıdır ve Haritalar uygulamasında açılır. “Başka harita uygulamasında aç” da dış bağlantıdır; telefondaki harita uygulamana yalnızca kaydın adını ve koordinatını verir.",
     ],

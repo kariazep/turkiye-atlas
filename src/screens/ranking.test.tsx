@@ -159,6 +159,15 @@ describe('soru', () => {
     expect(shown()).not.toMatch(/undefined|null|NaN/);
   });
 
+  it('kendi yerinin düğmesi, görünen satır gibi “Senin eklediğin” diye de okunur', () => {
+    const own = 'yer:kmja3kb12';
+    start(HASH, { ...rated([A]), [own]: { visits: [{}] } }, { own: { [own]: { name: 'Dedemin kalesi', province: 23, kind: 'kale' } } });
+    expect(options().map(label).sort()).toEqual(
+      [`${nameOf(A)}, ${provinceOf(A)}, 5 puan, 02.06.2026`, 'Dedemin kalesi, Senin eklediğin, Elazığ, Tarihi bilinmiyor'].sort(),
+    );
+    expect(shown()).toContain('Dedemin kalesiSenin eklediğin · Elazığ · Tarihi bilinmiyor');
+  });
+
   it('bütün sorular yanıtlanınca sıra dosyada ve ekranda aynıdır; her yerleşen kayıt hemen yazılır', async () => {
     const truth = [D, B, A, C];
     const { journal, changes } = start(HASH, rated([A, B, C, D]));
@@ -317,6 +326,31 @@ describe('sonuç', () => {
     expect(hash()).toBe('#/listeler');
     expect(journal().rankings).toEqual({ 'yer:gol': [LAKE] });
     expect(journal().entries).toEqual(entries);
+  });
+
+  it('silme onayının ikinci dokunuşu açılan listenin “Düzenle”sine düşmez; süre geçince düğme çalışır', async () => {
+    start(`#/liste/${LIST}`, rated([A, B]), { lists: listed([A, B]), rankings: { [`liste:${LIST}`]: [A, B] } });
+    await enterAddress(LIST_HASH);
+    await tap(text.delete);
+    await touch(text.delete);
+    await wait(60);
+    expect(hash()).toBe(`#/liste/${LIST}`);
+    await touch(strings.lists.edit);
+    expect(dialog()).toBeNull();
+    await wait(350);
+    await touch(strings.lists.edit);
+    expect(dialog()?.textContent).toContain(strings.lists.form.editTitle);
+  });
+
+  it('satırın bağlantısı, “Yerini yeniden sor” ve sonraki satır birbirine değmez', () => {
+    start(HASH, rated([A, B]), { rankings: { [SCOPE]: [A, B] } });
+    const rows = all('ol').flatMap(({ childNodes }) => childNodes);
+    expect(rows).toHaveLength(2);
+    for (const row of rows) {
+      const classes = (row.attributes.get('class') ?? '').split(' ');
+      expect(classes).toEqual(expect.arrayContaining(['flex-col', 'gap-inline', 'pb-inline']));
+      expect(row.childNodes.map(({ nodeName }) => nodeName)).toEqual(['A', 'BUTTON']);
+    }
   });
 
   it('tek adayda soru yoktur, nedeni yazar', () => {

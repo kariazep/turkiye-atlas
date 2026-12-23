@@ -3,8 +3,10 @@ import { ConfirmDelete } from '../components/ConfirmDelete';
 import { JournalNotice } from '../components/JournalNotice';
 import { TEXT_BUTTON } from '../components/sheetClasses';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
+import { useAppCloseGuard } from '../components/useCloseGuard';
 import { useLostFocusRescue } from '../components/useLostFocusRescue';
 import { useTapGuard } from '../components/useTapGuard';
+import { isOwnRecord } from '../data/atlas/lookup';
 import { provinces } from '../data/provinces';
 import type { VisitedRecord } from '../lib/journal/derived';
 import { ownList } from '../lib/journal/lists';
@@ -71,6 +73,8 @@ function RankingPage({ journal, scope, title, upTo }: RankingPageProps) {
   const { setRanking, deleteRanking } = useJournal();
   const editable = useEditableJournal();
   const { backTo } = useNavigation();
+  // Silme onayının ikinci dokunuşu açılan ekrana düşmesin; bu ekranın koruması onunla sökülür.
+  const guardNextScreen = useAppCloseGuard();
   const ranking = useMemo(() => rankingOf(journal, scope, source), [journal, scope, source]);
   const { candidates, ranked, obstacle } = ranking;
   // Başlanmamış sıralama soruyla, başlanmış olan sonucuyla açılır.
@@ -125,6 +129,7 @@ function RankingPage({ journal, scope, title, upTo }: RankingPageProps) {
     setAsking(false);
   };
   const remove = () => {
+    guardNextScreen();
     setLeaving(true);
     deleteRanking(scope);
     backTo(upTo);
@@ -222,15 +227,15 @@ function QuestionView({ question: { key, opponent, ranked }, candidates, onAnswe
 
 // İki seçeneğin çizimi aynıdır; hiçbiri öne çıkarılmaz.
 function Option({ found, onPick }: { found: VisitedRecord; onPick: () => void }) {
-  const { name } = found.record;
+  const { record, rating } = found;
   return (
     <button
       type="button"
-      aria-label={text.recordSpoken(name, provinceName(found), found.rating, dateOf(found))}
+      aria-label={text.recordSpoken(record.name, provinceName(found), rating, dateOf(found), isOwnRecord(record))}
       onClick={onPick}
       className="flex min-h-touch w-full flex-col items-center justify-center gap-1 border border-accent px-margin py-5 text-center active:bg-paper-alt"
     >
-      <span className="max-w-full font-serif text-item font-semibold text-ink wrap-anywhere">{name}</span>
+      <span className="max-w-full font-serif text-item font-semibold text-ink wrap-anywhere">{record.name}</span>
       <span className="font-sans text-meta text-ink-muted">{metaOf(found)}</span>
     </button>
   );
@@ -307,7 +312,8 @@ interface RankedRowProps {
 function RankedRow({ found, place, onAskAgain, linkRef }: RankedRowProps) {
   const { type, plate, record } = found;
   return (
-    <li className="flex flex-col border-b border-divider px-margin last:border-b-0">
+    // Düğme varken satırın bağlantısından ve sonraki satırdan ayrı durur: yanlış dokunuş kaydı sıradan çıkarırdı.
+    <li className={`flex flex-col border-b border-divider px-margin last:border-b-0 ${onAskAgain ? 'gap-inline pb-inline' : ''}`}>
       <Link to={{ name: 'record', plate, type, id: record.id }} ref={linkRef} className="flex min-h-touch py-3 active:bg-paper-alt">
         <span className={`${NUMBER} pt-0.5 text-body`}>{place}.</span>
         <span className="flex min-w-0 flex-1 flex-col">

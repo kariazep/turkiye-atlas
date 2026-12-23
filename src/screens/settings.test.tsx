@@ -143,7 +143,7 @@ describe('Ayarlar ekranı', () => {
     expect(main).toContain(`>${esc(strings.settings.title)}</h1>`);
     expect(main).toContain(
       esc(
-        "Yedek; bütün ziyaret, istek ve notlarını, hedeflerini ve damga eşiğini tek bir dosyaya koyar. Dosyayı Drive'a ya da Dosyalar'a kaydet; uygulamayı yeniden kurunca buradan geri yükleyebilirsin.",
+        "Yedek; bütün ziyaret, istek ve notlarını, gezilerini, listelerini, kendi yerlerini, hedeflerini ve damga eşiğini tek bir dosyaya koyar. Dosyayı Drive'a ya da Dosyalar'a kaydet; uygulamayı yeniden kurunca buradan geri yükleyebilirsin.",
       ),
     );
     const backup = buttonWithText(main, strings.settings.backup);
@@ -399,6 +399,8 @@ describe('Kaynaklar ekranı', () => {
 
   it('haritanın sokak haritası olmadığını ve dış harita bağlantılarını söyler', () => {
     const content = strings.sources.content.join(' ');
+    // Kendi eklediğin yerin kaynağı yoktur.
+    expect(content).toContain('Atlastaki her kaydın kaynakları, kaydın ayrıntısında');
     expect(content).toContain('sokak haritası yoktur');
     const { openInMaps, directions, openInOtherMap } = strings.record;
     for (const name of [openInMaps, directions, openInOtherMap, strings.itinerary.openInMaps]) {

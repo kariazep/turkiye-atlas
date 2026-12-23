@@ -10,11 +10,14 @@ interface PickerProps {
   // Listeyi daraltan seçim vurgu renginde görünür (yalnızca chip).
   active?: boolean;
   disabled?: boolean;
+  invalid?: boolean;
+  // Seçimin geçersizlik nedenini yazan öğenin kimliği.
+  describedBy?: string;
   onChange: (value: string) => void;
 }
 
 // Görünen etiketli, telefonun kendi açılır listesi. Etiket üsttedir: iki liste dar ekranda da yan yana sığabilsin.
-export function Picker({ label, value, options, appearance = 'chip', active = false, disabled, onChange }: PickerProps) {
+export function Picker({ label, value, options, appearance = 'chip', active = false, disabled, invalid, describedBy, onChange }: PickerProps) {
   const id = useId();
   const isForm = appearance === 'form';
   const look = isForm
@@ -31,6 +34,8 @@ export function Picker({ label, value, options, appearance = 'chip', active = fa
         id={id}
         value={value}
         disabled={disabled}
+        aria-invalid={invalid || undefined}
+        aria-describedby={describedBy}
         onChange={(event) => onChange(event.target.value)}
         className={disabled ? `${look} disabled:opacity-50` : look}
       >

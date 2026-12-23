@@ -8,6 +8,8 @@ import { JournalNotice } from '../components/JournalNotice';
 import { useDistrictMaps } from '../components/map/useDistrictMaps';
 import { Picker } from '../components/Picker';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
+import { useAppCloseGuard } from '../components/useCloseGuard';
+import { useLostFocusRescue } from '../components/useLostFocusRescue';
 import { useTapGuard } from '../components/useTapGuard';
 import { PLACE_KINDS } from '../data/atlas/types';
 import { provinces } from '../data/provinces';
@@ -37,6 +39,7 @@ const now = () => Date.now();
 
 const BODY = 'font-sans text-body text-ink';
 const HINT = 'font-sans text-meta text-ink-muted';
+const PROBLEM = 'font-sans text-meta text-ink';
 const HEADING = 'font-serif text-heading font-semibold text-ink';
 const BUTTON_BASE =
   'flex min-h-touch w-full items-center justify-center rounded-full px-margin py-2 font-sans text-body font-semibold';
@@ -105,12 +108,17 @@ function OwnPlaceForm({ journal, target, own }: OwnPlaceFormProps) {
   const { prefill, drafts, edit, discard } = useOwnDrafts();
   const source = useAtlas();
   const { status: locationStatus, requestFresh } = useLocation();
+  // Formdan çıkaran dokunuşun ikincisi (kaydetme, silme, vazgeçme) açılan ekrana düşmesin; formun koruması formla sökülür.
+  const guardNextScreen = useAppCloseGuard();
+  useLostFocusRescue(journal);
 
   const draftKey = target ? entryKey(target.type, target.id) : NEW_PLACE;
   const initial = target && own ? ownFormOf(target.type, own) : { ...EMPTY_OWN_FORM, ...prefill };
   const draft = Object.hasOwn(drafts, draftKey) ? drafts[draftKey] : undefined;
   const values = draft ?? initial;
   const [isResumed] = useState(!target && draft !== undefined);
+  // Zorunlu alanlardan birine dokunuldu; ilk hâline dönse de eksiği yazar.
+  const [requiredTouched, setRequiredTouched] = useState(false);
 
   const [locating, setLocating] = useState<Locating>(null);
   // Süren konum isteği; null ise gelecek sonuç bu forma yazılmaz.
@@ -123,7 +131,7 @@ function OwnPlaceForm({ journal, target, own }: OwnPlaceFormProps) {
   const cancelRef = useRef<HTMLButtonElement>(null);
   const locateRef = useRef<HTMLButtonElement>(null);
   const pointInputRef = useRef<HTMLInputElement>(null);
-  const [pointLabelId, pointInputId, pointProblemId] = [useId(), useId(), useId()];
+  const [pointLabelId, pointInputId, pointProblemId, nameProblemId, provinceProblemId] = [useId(), useId(), useId(), useId(), useId()];
 
   const stopWaiting = () => {
     waiting.current = null;
@@ -139,12 +147,17 @@ function OwnPlaceForm({ journal, target, own }: OwnPlaceFormProps) {
 
   const change = (patch: Partial<OwnFormValues>) => {
     if (!left.current) {
+      if ('name' in patch || 'province' in patch) {
+        setRequiredTouched(true);
+      }
       edit(draftKey, initial, patch);
     }
   };
   const leave = () => {
     left.current = true;
     waiting.current = null;
+    // Ekran değişene kadar form ilk hâliyle, uyarısız çizilir.
+    setRequiredTouched(false);
     discard(draftKey);
   };
 
@@ -178,6 +191,7 @@ function OwnPlaceForm({ journal, target, own }: OwnPlaceFormProps) {
       return;
     }
     if (target && own) {
+      guardNextScreen();
       updateOwn(target.type, target.id, info);
       leave();
       // Eski il yazılır: geçmişteki kayıt sayfasına dönülür, yeni ilin adresine kendisi geçer (OwnRecord).
@@ -186,12 +200,14 @@ function OwnPlaceForm({ journal, target, own }: OwnPlaceFormProps) {
     }
     const id = createOwn(values.type, info);
     if (id !== undefined) {
+      guardNextScreen();
       leave();
       navigate(recordRoute({ type: values.type, id }, info.province), { replace: true });
     }
   };
   const cancel = () => {
     if (!left.current) {
+      guardNextScreen();
       leave();
       back(target && own && recordRoute(target, own.province));
     }
@@ -218,6 +234,12 @@ function OwnPlaceForm({ journal, target, own }: OwnPlaceFormProps) {
   const point = pointOf(reading);
   const problem = reading && 'error' in reading ? text.point.errors[reading.error] : null;
   const mismatch = point && pointMismatch(values.province, point);
+  const isPointRemoved = own?.lat !== undefined && reading === null;
+  // "Kaydet" neden kapalı: eksik olan ilk alan. Hiç dokunulmamış form uyarıyla açılmaz.
+  const isTouched = requiredTouched || draft !== undefined;
+  const nameBlank = values.name.trim() === '';
+  const nameProblem = isTouched && nameBlank ? text.nameMissing[values.type] : null;
+  const provinceProblem = isTouched && !nameBlank && values.province === null ? text.provinceMissing : null;
 
   return (
     <div className="flex flex-col gap-5 px-margin pb-margin">
@@ -236,8 +258,20 @@ function OwnPlaceForm({ journal, target, own }: OwnPlaceFormProps) {
           </ChipGroup>
         )}
         <div className="flex flex-col gap-1">
-          <FormField label={text.name} value={values.name} maxLength={MAX_OWN_NAME_LENGTH} onChange={(name) => change({ name })} />
+          <FormField
+            label={text.name}
+            value={values.name}
+            maxLength={MAX_OWN_NAME_LENGTH}
+            onChange={(name) => change({ name })}
+            invalid={nameProblem !== null}
+            describedBy={nameProblem ? nameProblemId : undefined}
+          />
           <div role="status">
+            {nameProblem ? (
+              <p id={nameProblemId} className={PROBLEM}>
+                {nameProblem}
+              </p>
+            ) : null}
             {twin && values.province !== null ? (
               <>
                 <p className={HINT}>{text.sameName}</p>
@@ -251,13 +285,24 @@ function OwnPlaceForm({ journal, target, own }: OwnPlaceFormProps) {
             ) : null}
           </div>
         </div>
-        <Picker
-          appearance="form"
-          label={text.province}
-          value={values.province === null ? '' : String(values.province)}
-          options={[EMPTY_OPTION, ...PROVINCES_BY_NAME.map(({ plate, name }) => ({ value: String(plate), text: name }))]}
-          onChange={(value) => change({ province: value === '' ? null : Number(value) })}
-        />
+        <div className="flex flex-col gap-1">
+          <Picker
+            appearance="form"
+            label={text.province}
+            value={values.province === null ? '' : String(values.province)}
+            options={[EMPTY_OPTION, ...PROVINCES_BY_NAME.map(({ plate, name }) => ({ value: String(plate), text: name }))]}
+            onChange={(value) => change({ province: value === '' ? null : Number(value) })}
+            invalid={provinceProblem !== null}
+            describedBy={provinceProblem ? provinceProblemId : undefined}
+          />
+          <div role="status">
+            {provinceProblem ? (
+              <p id={provinceProblemId} className={PROBLEM}>
+                {provinceProblem}
+              </p>
+            ) : null}
+          </div>
+        </div>
         <Picker
           appearance="form"
           label={text.district}
@@ -311,15 +356,17 @@ function OwnPlaceForm({ journal, target, own }: OwnPlaceFormProps) {
               />
             </div>
           ) : null}
-          {problem ? (
-            <p id={pointProblemId} className={HINT}>
-              {problem}
-            </p>
-          ) : null}
-          {/* Canlı bölge: konumun hâli, gelen nokta ve uyarılar değiştikçe okunur. */}
-          <div role="status" className="flex flex-col gap-2">
-            <LocationNote status={locationStatus} locating={locating} />
+          {/* Canlı bölge: gelen nokta, koordinatın hatası, konumun hâli ve uyarılar değiştikçe okunur. Yalnızca değişen
+              satır okunsun diye bölünür (role="status" kendiliğinden bütündür): yazarken duran hata yinelenmez. */}
+          <div role="status" aria-atomic="false" className="flex flex-col gap-2">
             {values.accuracy !== null ? <p className={BODY}>{text.point.located(values.coordinates, values.accuracy)}</p> : null}
+            {problem ? (
+              <p id={pointProblemId} className={HINT}>
+                {problem}
+              </p>
+            ) : null}
+            {isPointRemoved ? <p className={BODY}>{text.point.removed}</p> : null}
+            <LocationNote status={locationStatus} locating={locating} />
             {values.accuracy !== null && values.accuracy > COARSE_ACCURACY_M ? (
               <p className={BODY}>{text.point.coarse(values.accuracy)}</p>
             ) : null}
@@ -376,6 +423,7 @@ function OwnPlaceForm({ journal, target, own }: OwnPlaceFormProps) {
               warning={text.deleteQuestion(own.name, visitCount(journal, target.type, target.id))}
               onDelete={() => {
                 if (!left.current) {
+                  guardNextScreen();
                   deleteOwn(target.type, target.id);
                   leave();
                   navigate({ name: 'province', plate: own.province, section: sectionForType(target.type) }, { replace: true });

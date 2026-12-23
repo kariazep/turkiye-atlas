@@ -390,6 +390,22 @@ describe('bitiş', () => {
   });
 });
 
+describe('“Gittiğim iller” tur sürerken kapanınca', () => {
+  it('“Yeniden oyna” girişi “Bütün Türkiye” seçili ve ikinci seçeneğin koşulu yazılı açar', async () => {
+    const { store } = await start({ journal: visitedIn(9), quiz: { scope: 'visited', game: playedGame(Array<boolean>(QUIZ_LENGTH - 1).fill(true)) } });
+    await tap(nameOfPlate(optionFor(SAMPLE_ROUND, QUIZ_LENGTH - 1, true)));
+    await tap(text.finish);
+    await tap('Yeniden oyna');
+    expect(store.getState().game).toBeNull();
+    expect([target('Bütün Türkiye').attributes.get('aria-pressed'), target('Gittiğim iller').attributes.has('disabled')]).toEqual(['true', true]);
+    expect(texts('P')).toContain('Gittiğin il 10 olunca açılır.');
+    // Dokunulan düğme kayboldu; giriş baştan okunur.
+    expect([heading().textContent, focused() === heading()]).toEqual(['Yarışma', true]);
+    await tap('Başla');
+    expect(store.getState().game?.round.plates).toBeNull();
+  });
+});
+
 describe('yarım tur', () => {
   it('başka ekrana gidip dönünce kaldığı yerden sürer; tek geri tuşu sorudan soruya gitmez, ekrandan çıkar', async () => {
     const { store } = await start({ hash: '#/defterim' });
@@ -422,8 +438,10 @@ describe('yarım tur', () => {
     const { game } = store.getState();
     cleanup.splice(0).forEach((run) => run());
 
+    page.activeElement = page.body;
     await start({ quiz: { game } });
     expect(texts('H1')).toEqual(['Yarışma']);
+    expect(focused() === page.body).toBe(true);
   });
 });
 

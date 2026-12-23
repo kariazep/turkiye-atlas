@@ -84,8 +84,9 @@ function Quiz({ journal, random, now }: { journal: Journal; random: Random; now:
   const nextRef = useRef<HTMLButtonElement>(null);
 
   // Adım değişince dokunulan düğme kaybolur. Yanıttan sonra odak "Sonraki soru"da, yeni soruda ve bitişte başlıktadır.
-  // Ekran açılırken odak yerinde kalır.
+  // Ekran açılırken odak yerinde kalır; girişe yalnızca "Yeniden oyna" tur kuramayınca verilir.
   const shownGame = useRef(game);
+  const replayFailed = useRef(false);
   useLayoutEffect(() => {
     if (shownGame.current === game) {
       return;
@@ -93,7 +94,7 @@ function Quiz({ journal, random, now }: { journal: Journal; random: Random; now:
     shownGame.current = game;
     if (game && currentAnswer(game) !== undefined) {
       nextRef.current?.focus();
-    } else if (game) {
+    } else if (game || replayFailed.current) {
       window.scrollTo(0, 0);
       headingRef.current?.focus({ preventScroll: true });
     }
@@ -110,11 +111,12 @@ function Quiz({ journal, random, now }: { journal: Journal; random: Random; now:
     guardTaps();
     // Gidilen iller arada 10'un altına indiyse tur kurulamaz, giriş gelir.
     const round = createRound(atlasByPlate, chosen === 'visited' ? visited : null, random);
+    replayFailed.current = !round;
     editGame(() => (round ? startGame(round) : null));
   };
 
   if (!game) {
-    return <Intro scope={scope} onScope={setScope} visitedCount={visited.size} best={best} onStart={play} />;
+    return <Intro scope={scope} onScope={setScope} visitedCount={visited.size} best={best} onStart={play} headingRef={headingRef} />;
   }
   const question = currentQuestion(game);
   if (!question) {
@@ -156,16 +158,19 @@ interface IntroProps {
   visitedCount: number;
   best: number | undefined;
   onStart: (scope: QuizScope) => void;
+  headingRef: Ref<HTMLHeadingElement>;
 }
 
-function Intro({ scope, onScope, visitedCount, best, onStart }: IntroProps) {
+function Intro({ scope, onScope, visitedCount, best, onStart, headingRef }: IntroProps) {
   const locked = visitedCount < QUIZ_MIN_PROVINCES;
   // Seçimden sonra silinen ziyaretle kapanan çip seçili kalmaz.
   const chosen = locked ? 'all' : scope;
   return (
     <>
       <ScreenHeader>
-        <h1 className={`${HEADING} text-title`}>{text.title}</h1>
+        <h1 ref={headingRef} tabIndex={-1} className={`${HEADING} text-title`}>
+          {text.title}
+        </h1>
         <p className="font-sans text-body text-ink">{text.intro}</p>
       </ScreenHeader>
       <div className="flex flex-col gap-5 px-margin pb-margin">

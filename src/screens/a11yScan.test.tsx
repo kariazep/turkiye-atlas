@@ -446,14 +446,15 @@ const closedState = (notice?: JournalNotice, patch: Partial<Journal> = {}) =>
 const closedMarks = closedState();
 const ownTrips = closedState(undefined, { closed: undefined });
 interface OwnFormWorld {
-  target?: typeof TARGET;
+  target?: { type: 'yer'; id: string };
+  journal?: JournalState;
   draft?: Partial<OwnFormValues>;
   status?: LocationState['status'];
   // Verilmezse konum isteği sonuçlanmaz.
   rejects?: 'denied' | 'off' | 'timeout';
   taps?: readonly string[];
 }
-async function ownForm({ target, draft, status = 'idle', rejects, taps = [] }: OwnFormWorld = {}): Promise<Element> {
+async function ownForm({ target, journal = ownJournal, draft, status = 'idle', rejects, taps = [] }: OwnFormWorld = {}): Promise<Element> {
   vi.useFakeTimers();
   const store = createOwnDraftStore();
   if (draft) {
@@ -467,7 +468,7 @@ async function ownForm({ target, draft, status = 'idle', rejects, taps = [] }: O
     initialState: { ...IDLE_STATE, status },
   });
   const unmount = mount(
-    <JournalProvider initialState={ownJournal}>
+    <JournalProvider initialState={journal}>
       <LocationProvider controller={controller}>
         <OwnDraftProvider store={store}>
           <OwnPlaceScreen target={target} />
@@ -505,6 +506,7 @@ const OWN_FORMS: Case[] = [
   ['boş', await ownForm()],
   ['dolu ve uyarılı', await ownForm({ draft: WARNED })],
   ['mekân, okunamayan koordinat', await ownForm({ draft: { type: 'mekan', name: 'Fırın', coordinates: 'https://maps.app.goo.gl/x' } })],
+  ['adı eksik', await ownForm({ draft: { type: 'mekan', note: 'Not' } })],
   ['konum izni sorulmamış', await ownForm({ status: 'prompt' })],
   ['konum beklerken', await ownForm({ status: 'prompt', taps: [ownText.point.locate] })],
   ['konum izni kapalı', await ownForm({ rejects: 'denied', taps: [ownText.point.locate] })],
@@ -515,6 +517,7 @@ const OWN_FORMS: Case[] = [
 const OWN_EDITS: Case[] = [
   ['dolu', await ownForm({ target: TARGET })],
   ['silme onayı', await ownForm({ target: TARGET, taps: [ownText.delete] })],
+  ['konumu silinen', await ownForm({ target: { type: 'yer', id: LOCATED }, journal: mixed, taps: [ownText.point.remove] })],
 ];
 const largestForm = (target?: { type: 'yer'; id: string }) => draw(<OwnPlaceScreen target={target} />, { journal: mixed, prefs: LARGEST });
 const recordScreen = <RecordScreen province={elazig} type="yer" id={PLACE} />;
@@ -1568,7 +1571,9 @@ describe('taranan ekranlar', () => {
         point.otherProvince('Malatya'),
       ]),
     );
-    expect(paragraphs('mekân, okunamayan koordinat')).toContain(point.errors.link);
+    expect(paragraphs('mekân, okunamayan koordinat')).toEqual(expect.arrayContaining([point.errors.link, ownText.provinceMissing]));
+    expect(paragraphs('adı eksik')).toContain(ownText.nameMissing.mekan);
+    expect(texts('ownEdit: konumu silinen', 'p')).toContain(point.removed);
     expect(paragraphs('konum izni sorulmamış')).toContain(point.permission);
     expect(paragraphs('konum beklerken')).toEqual(expect.arrayContaining([point.permission, nearby.locating]));
     expect(paragraphs('konum izni kapalı')).toContain(point.denied);
