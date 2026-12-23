@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildMapsDirectionsUrl, buildMapsSearchUrl, mapsQueryFor } from './maps';
+import { buildGeoUri, buildMapsDirectionsUrl, buildMapsSearchUrl, mapsQueryFor } from './maps';
 
 describe('buildMapsSearchUrl', () => {
   it('resmî arama biçimini birebir üretir', () => {
@@ -69,5 +69,37 @@ describe('mapsQueryFor', () => {
 
   it('Merkez ilçesi sorgudan çıkarılır', () => {
     expect(mapsQueryFor({ name: 'Harput Kalesi', district: 'Merkez' }, 'Elazığ')).toBe('Harput Kalesi, Elazığ');
+  });
+});
+
+describe('buildGeoUri', () => {
+  // Adresteki etiket: dıştaki iki parantezin içi, kodlaması çözülmüş.
+  const labelOf = (uri: string) => decodeURIComponent(/\(([^()]*)\)$/.exec(uri)?.[1] ?? '');
+
+  it('ortak harita adresini birebir üretir', () => {
+    expect(buildGeoUri(38.70343, 39.25764, 'Harput Kalesi')).toBe(
+      'geo:38.70343,39.25764?q=38.70343,39.25764(Harput%20Kalesi)',
+    );
+    expect(buildGeoUri(38.70218, 39.95351, 'Palu Kalesi ve Eski Palu')).toBe(
+      'geo:38.70218,39.95351?q=38.70218,39.95351(Palu%20Kalesi%20ve%20Eski%20Palu)',
+    );
+  });
+
+  it.each([
+    ["Amca'nın Yeri", 'Amca%27n%C4%B1n%20Yeri'],
+    ['Çşğıöü İ', '%C3%87%C5%9F%C4%9F%C4%B1%C3%B6%C3%BC%20%C4%B0'],
+    ['Kale (Eski Şehir)', 'Kale%20%28Eski%20%C5%9Eehir%29'],
+    ['Et & Balık, No: 5', 'Et%20%26%20Bal%C4%B1k%2C%20No%3A%205'],
+    ['A?b=c#d%', 'A%3Fb%3Dc%23d%25'],
+  ])('ad kodlanır, etiketi saran parantezler kodlanmaz: %s', (name, encoded) => {
+    const uri = buildGeoUri(38.7, 39.2, name);
+    expect(uri).toBe(`geo:38.7,39.2?q=38.7,39.2(${encoded})`);
+    expect(labelOf(uri)).toBe(name);
+  });
+
+  it('koordinat en çok 6 ondalıkla, üstel yazım olmadan yazılır', () => {
+    expect(buildGeoUri(38.123456789, 39.9999999, 'A')).toBe('geo:38.123457,40?q=38.123457,40(A)');
+    expect(buildGeoUri(0.000001, 0.0000001, 'A')).toBe('geo:0.000001,0?q=0.000001,0(A)');
+    expect(buildGeoUri(-0.0000001, -39.5, 'A')).toBe('geo:0,-39.5?q=0,-39.5(A)');
   });
 });

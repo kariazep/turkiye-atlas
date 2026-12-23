@@ -206,6 +206,8 @@ export const strings = {
     openInMapsLabel: (name: string) => `${name} kaydını Google Haritalar'da aç`,
     directions: 'Yol tarifi',
     directionsLabel: (name: string) => `${name} için Google Haritalar'da yol tarifi al`,
+    openInOtherMap: 'Başka harita uygulamasında aç',
+    openInOtherMapLabel: (name: string) => `${name}: başka harita uygulamasında aç`,
     // "Kuş uçuşu 2,3 km".
     distance: (distance: string) => `Kuş uçuşu ${distance}`,
     whereToEat: 'Nerede yenir',

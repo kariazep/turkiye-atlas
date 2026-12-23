@@ -1,6 +1,7 @@
 // İnternetsizlik denetiminin saf işlevleri (dosya sistemi yok; scripts/check-offline.mjs kullanır).
 // Uygulama hiçbir sunucuya bağlanmaz (K-023). Bu işlevler derlenmiş dosyalarda (dist/) ve uygulama kodunda (src/)
-// dış adresleri, ağ API'lerini ve CSS'teki uzak url() değerlerini bulur; izinli olmayan her biri ihlaldir.
+// dış adresleri, başka uygulamayı açan şemaları, ağ API'lerini ve CSS'teki uzak url() değerlerini bulur; izinli
+// olmayan her biri ihlaldir.
 
 // İzinli adres başlangıçları. Her biri gerekçesiyle; listeye ekleme kartla ve gerekçeyle yapılır.
 // "rest" varsa adres bir JS dizgisinin tamamı olmalı ve önekten sonrası bu desene uymalıdır: dizgi önekte biter, tek bir
@@ -141,6 +142,48 @@ export function dataLinkReason(text, index, dataLinks) {
   return literal !== null && dataLinks.has(literal) ? DATA_LINK_REASON : null;
 }
 
+// Başka bir uygulamayı açan adresler. Uygulama böyle tek bir adres üretir: geo: (src/lib/maps.ts, buildGeoUri).
+// Bir dizginin başında aranır: bilinen şemalar iki noktayla, geri kalan her şema "ad://" biçimiyle. İki noktadan sonra
+// boşluk gelirse düz metindir ("Tel: …"). http ve https yukarıdaki adres kuralında, ws ve wss WebSocket kuralındadır.
+const APP_SCHEMES = [
+  'geo',
+  'intent',
+  'android-app',
+  'market',
+  'tel',
+  'sms',
+  'smsto',
+  'mms',
+  'mmsto',
+  'mailto',
+  'sip',
+  'content',
+  'file',
+  'google\\.navigation',
+  'google\\.streetview',
+];
+const APP_SCHEME_PATTERN = new RegExp(
+  `(?<=["'\`])(?!(?:https?|wss?):)(?:(?:${APP_SCHEMES.join('|')}):(?!\\s)|[a-z][a-z0-9+.-]*:(?=//))`,
+  'gi',
+);
+
+// Kurucunun ürettiği biçim: iki kez aynı koordinat değişkeni ve parantez içinde ad.
+const GEO_TEMPLATE = /^geo:(\$\{[^{}]+\})\?q=\1\(\$\{[^{}]+\}\)$/;
+const GEO_REASON =
+  '"Başka harita uygulamasında aç" dış bağlantısı; dokununca telefondaki harita uygulaması açılır, uygulama istek yapmaz (src/lib/maps.ts)';
+
+// Metindeki uygulama şemaları (konumlarıyla).
+export function findAppSchemes(text) {
+  return [...text.matchAll(APP_SCHEME_PATTERN)].map((match) => ({ scheme: match[0].toLowerCase(), index: match.index }));
+}
+
+function checkAppSchemes(name, text) {
+  return findAppSchemes(text).map(({ scheme, index }) => {
+    const reason = GEO_TEMPLATE.test(literalAt(text, index) ?? '') ? GEO_REASON : null;
+    return { file: name, kind: 'scheme', value: scheme, context: contextAround(text, index), reason, violation: reason === null };
+  });
+}
+
 // CSS yorumlarını atar: yorumdaki adres (ör. kitaplığın lisans satırı) bir istek olamaz.
 export function stripCssComments(text) {
   return text.replace(/\/\*[\s\S]*?\*\//g, '');
@@ -208,7 +251,7 @@ export function fileKind(name) {
   return ext === 'mjs' ? 'js' : ext;
 }
 
-// Derlenmiş tek bir dosyanın denetimi. Dönüş: { findings, cssUrls }. Her bulgu: kind ('url' | 'api' | 'css-url' |
+// Derlenmiş tek bir dosyanın denetimi. Dönüş: { findings, cssUrls }. Her bulgu: kind ('url' | 'api' | 'scheme' | 'css-url' |
 // 'html-ref'), değer, bağlam, izinliyse gerekçe (reason), değilse ihlal (violation: true).
 // dataLinks: izinli veri bağlantıları (collectDataLinks); yalnızca JS dosyalarında geçerlidir.
 export function checkBuiltFile(name, text, dataLinks = new Set()) {
@@ -223,6 +266,8 @@ export function checkBuiltFile(name, text, dataLinks = new Set()) {
     const reason = allowedUrlReason(url, literalAt(scanned, index)) ?? (kind === 'js' ? dataLinkReason(scanned, index, dataLinks) : null);
     findings.push({ file: name, kind: 'url', value: url, context: contextAround(scanned, index), reason, violation: reason === null });
   }
+
+  findings.push(...checkAppSchemes(name, scanned));
 
   if (kind === 'js' || kind === 'html') {
     for (const hit of findNetworkApis(scanned)) {
@@ -263,13 +308,14 @@ export function checkBuiltFile(name, text, dataLinks = new Set()) {
 }
 
 // Uygulama kodunun (src/, testler hariç) tek bir dosyası: ağ API'si ya da yasaklı eklenti adı hiç olmamalı;
-// adresler derlenmiş dosyalarla aynı izin listesine tabidir.
+// adresler ve uygulama şemaları derlenmiş dosyalarla aynı kurala tabidir.
 export function checkSourceFile(name, text) {
   const findings = [];
   for (const { url, index } of findUrls(text)) {
     const reason = allowedUrlReason(url, literalAt(text, index));
     findings.push({ file: name, kind: 'url', value: url, context: contextAround(text, index), reason, violation: reason === null });
   }
+  findings.push(...checkAppSchemes(name, text));
   for (const hit of findNetworkApis(text)) {
     findings.push({ file: name, kind: 'api', value: hit.api, context: contextAround(text, hit.index), reason: null, violation: true });
   }
