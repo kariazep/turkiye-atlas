@@ -13,10 +13,12 @@ import type {
   Status,
   VenueRole,
 } from './data/atlas/types';
+import type { MarkState } from './components/Mark';
 import type { NearbyFilters } from './data/atlas/nearby';
 import type { BackupError } from './lib/backup/backup';
 import type { JournalNotice, UndoLabel } from './lib/journal/controller';
 import type { JournalList } from './lib/journalViewState';
+import type { MarkAction } from './lib/map/zoom';
 import type { StatusFilter } from './lib/search';
 import type { MatchTier } from './lib/searchCore';
 import type { RecordType, Section } from './lib/route';
@@ -397,6 +399,40 @@ export const strings = {
     // İl şeklinin erişilebilir adı: "Elazığ, işaretli" ya da "Elazığ".
     provinceLabel: (name: string, visited: boolean) => (visited ? `${name}, işaretli` : name),
     source: 'Harita: Natural Earth (kamu malı)',
+  },
+  // Kayıtların haritası (harita bileşeni).
+  mapView: {
+    // Haritanın üstündeki satır: konumlu kayıtlar ve çizilen işaretler, "27 KAYIT · 6 İŞARET".
+    countLabel: (records: number, marks: number) => `${records} KAYIT${SEPARATOR}${marks} İŞARET`,
+    zoomOut: 'Uzaklaş',
+    // Taban düğmesi: il sayfasında ve öteki haritalarda.
+    wholeProvince: 'Tüm il',
+    showAll: 'Tümünü göster',
+    selectedLabel: 'SEÇİLİ KAYIT',
+    // Seçili kaydın satırını taşıyan listenin erişilebilir adı.
+    selectedListLabel: 'Seçili kayıt',
+    hereLabel: (count: number) => `Bu noktada ${count} kayıt`,
+    unlocated: (count: number) => `Haritada yeri yok (${count})`,
+    empty: 'Bu seçimde haritada gösterilecek kayıt yok.',
+    // İlçe çizimli altlığın kaynağı; il çokgenlerininki map.source'tur.
+    districtSource: 'Sınırlar: © OpenStreetMap katkıda bulunanlar',
+    states: { none: 'gitmedim', wished: 'istiyorum', visited: 'gittim' } satisfies Record<MarkState, string>,
+    cluster: 'küme',
+    mergedStops: 'birleşen duraklar',
+    legendSpoken: 'Boş daire gitmedim, köşesi noktalı daire istiyorum, dolu daire gittim, sayılı daire küme.',
+    stopLegendSpoken:
+      'Boş daire gitmedim, köşesi noktalı daire istiyorum, dolu daire gittim, artı işaretli daire birleşen duraklar.',
+    // İşaretlerin okunuşu: "Buzluk Mağarası, Mağara, gitmedim"; "14 kayıt, yaklaş"; "2. durak: Buzluk Mağarası";
+    // "3 durak, ilki 1. durak, yaklaş".
+    pinLabel: (name: string, kind: string, state: string) => `${name}, ${kind}, ${state}`,
+    clusterActions: { zoom: 'yaklaş', list: 'listele' } satisfies Record<Exclude<MarkAction, 'select'>, string>,
+    clusterLabel: (count: number, action: string) => `${count} kayıt, ${action}`,
+    stopLabel: (stop: number, name: string) => `${stop}. durak: ${name}`,
+    mergedStopsLabel: (count: number, first: number, action: string) => `${count} durak, ilki ${first}. durak, ${action}`,
+    // Birleşen durakların işaretindeki yazı: en küçük numara ve artı.
+    mergedStopsMark: (first: number) => `${first}+`,
+    // Ölçek çubuğu: "500 m", "5 km".
+    scale: (meters: number) => (meters < 1000 ? `${meters} m` : `${meters / 1000} km`),
   },
   journal: {
     title: 'Defterim',

@@ -1,0 +1,182 @@
+// Haritanın işaretler dışındaki çizimi (saf işlev): sınırlar, adlar, il merkezleri, çizgi ve daire. Hem ekran
+// (components/MapGround.tsx) hem de resme çevirme betiği (scripts/map-sheet.ts) aynı sonucu çizer. Sınır yolları harita
+// biriminde kalır ve "transform" ile çerçeveye taşınır; geri kalan her şey çerçevenin pikselindedir.
+import { findDistrict } from '../../data/districtMap.ts';
+import { centerOf } from '../../data/provinceGraph.ts';
+import { provinces } from '../../data/provinces.ts';
+import { toMapPoint, turkeyMap } from '../../data/turkeyMap.ts';
+import { distanceKm, type Coordinates } from '../distance.ts';
+import { compareTr } from '../turkish.ts';
+import type { Ground } from './ground.ts';
+import { placeNames, type NameAnchor, type PlacedName } from './names.ts';
+import { pathBox, toPixel, type Box, type Frame, type MapView, type XY } from './view.ts';
+
+interface Shape {
+  readonly key: string;
+  readonly d: string;
+}
+
+export interface MapScene {
+  // Harita biriminden çerçevenin pikseline.
+  readonly transform: string;
+  readonly areas: readonly Shape[];
+  // Mürekkeple çizilenler: ilin dış çizgisi ve seçili ilçe.
+  readonly outlines: readonly Shape[];
+  // İl merkezlerinin kareleri; adı sığmayan merkezin karesi de çizilmez.
+  readonly centers: readonly XY[];
+  readonly names: readonly PlacedName[];
+}
+
+interface Drawing {
+  readonly areas: readonly Shape[];
+  readonly outlines: readonly Shape[];
+  readonly anchors: readonly NameAnchor[];
+}
+
+// Haritada gösterilen kaydın ili, ilçesi ve yeri; yedek çizimin ilçe adları buradan gelir.
+export interface ScenePoint extends XY {
+  readonly plate: number;
+  readonly district: string;
+}
+
+export interface SceneInput {
+  readonly ground: Ground;
+  readonly view: MapView;
+  readonly frame: Frame;
+  readonly marks: readonly XY[];
+  readonly points: readonly ScenePoint[];
+  // İl haritasında çizgisi vurgulanacak ilçe; atlastaki adıyla.
+  readonly district?: string | null;
+  // Adı önce yerleştirilecek iller (ör. güzergâhtakiler).
+  readonly namedPlates?: readonly number[];
+  // Yazı boyu ayarının katsayısı.
+  readonly textScale: number;
+}
+
+const provinceName = (plate: number) => provinces[plate - 1].name;
+
+export const isInFrame = ({ x, y }: XY, { width, height }: Frame) => x >= 0 && x <= width && y >= 0 && y <= height;
+
+export function coordinatesToPixel(view: MapView, { lat, lon }: Coordinates): XY {
+  const [x, y] = toMapPoint(lat, lon);
+  return toPixel(view, { x, y });
+}
+
+// İl çokgenlerinin kutuları; ilk gerektiğinde bir kez hesaplanır.
+let provinceBoxes: readonly (Box | null)[] | undefined;
+
+function visibleProvinces({ x, y, width, height }: MapView) {
+  provinceBoxes ??= turkeyMap.provinces.map(({ d }) => pathBox(d));
+  const boxes = provinceBoxes;
+  return turkeyMap.provinces.filter((_, index) => {
+    const box = boxes[index];
+    return box !== null && box.minX <= x + width && box.maxX >= x && box.minY <= y + height && box.maxY >= y;
+  });
+}
+
+const provinceShape = (plate: number): Shape => ({ key: `il-${plate}`, d: turkeyMap.provinces[plate - 1].d });
+
+// Yedek çizimde ilçe adının yeri: o ilçedeki kayıtların ortası.
+function recordDistricts(points: readonly ScenePoint[], view: MapView): NameAnchor[] {
+  return [...new Set(points.map(({ district }) => district))].sort(compareTr).map((text) => {
+    const members = points.filter((point) => point.district === text);
+    const x = members.reduce((sum, point) => sum + point.x, 0) / members.length;
+    const y = members.reduce((sum, point) => sum + point.y, 0) / members.length;
+    return { key: `ilce-${text}`, text, square: false, ...toPixel(view, { x, y }) };
+  });
+}
+
+function provinceCenter(plate: number, view: MapView): NameAnchor {
+  return { key: `il-${plate}`, text: provinceName(plate), square: true, ...coordinatesToPixel(view, centerOf(plate)) };
+}
+
+// Sıra yerleşme önceliğidir: önce merkezler, sonra ilçeler; il çokgenlerinde önce istenen iller, sonra kaydı olanlar.
+function drawingOf({ ground, view, frame, points, district = null, namedPlates = [] }: SceneInput): Drawing {
+  switch (ground.type) {
+    case 'pending':
+      return { areas: [], outlines: [], anchors: [] };
+    case 'outline': {
+      const shape = provinceShape(ground.plate);
+      return { areas: [shape], outlines: [shape], anchors: [provinceCenter(ground.plate, view), ...recordDistricts(points, view)] };
+    }
+    case 'districts': {
+      const { maps, outlined } = ground;
+      const chosen = outlined && district !== null ? findDistrict(maps[0], district, provinceName(maps[0].plate)) : null;
+      const shapes = maps.flatMap(({ plate, districts }) =>
+        districts.map((shape, index) => ({ key: `ilce-${plate}-${index}`, plate, shape })),
+      );
+      return {
+        areas: shapes.map(({ key, shape }) => ({ key, d: shape.d })),
+        outlines: [
+          ...(outlined ? [{ key: 'il', d: maps[0].outline }] : []),
+          ...(chosen === null ? [] : [{ key: 'secili-ilce', d: chosen.d }]),
+        ],
+        anchors: [
+          ...maps.map(({ plate }) => provinceCenter(plate, view)),
+          ...shapes
+            // İlin adını taşıyan merkez ilçenin adı il merkezinde zaten yazar.
+            .filter(({ plate, shape }) => shape.name !== provinceName(plate))
+            .sort((a, b) => Number(b.shape === chosen) - Number(a.shape === chosen))
+            .map(({ key, shape }) => ({ key, text: shape.name, square: false, ...toPixel(view, { x: shape.lx, y: shape.ly }) })),
+        ],
+      };
+    }
+    case 'provinces': {
+      const visible = visibleProvinces(view);
+      const withRecords = new Set(points.map(({ plate }) => plate));
+      const rank = (plate: number) => (namedPlates.includes(plate) ? 0 : withRecords.has(plate) ? 1 : 2);
+      return {
+        areas: visible.map(({ plate }) => provinceShape(plate)),
+        outlines: [],
+        anchors: visible
+          .toSorted((a, b) => rank(a.plate) - rank(b.plate))
+          .map(({ plate, lx, ly }) => {
+            const center = provinceCenter(plate, view);
+            // Merkezi görünmeyen ilin adı, görünüyorsa çokgeninin iç noktasına yazılır.
+            return isInFrame(center, frame) ? center : { ...center, square: false, ...toPixel(view, { x: lx, y: ly }) };
+          }),
+      };
+    }
+  }
+}
+
+export function mapScene(input: SceneInput): MapScene {
+  const { view, frame, marks, textScale } = input;
+  const { areas, outlines, anchors } = drawingOf(input);
+  const names = placeNames(anchors.filter((anchor) => isInFrame(anchor, frame)), marks, frame, textScale);
+  const named = new Set(names.map(({ key }) => key));
+  return {
+    transform: `matrix(${view.scale} 0 0 ${view.scale} ${-view.x * view.scale} ${-view.y * view.scale})`,
+    areas,
+    outlines,
+    centers: anchors.filter(({ square, key }) => square && named.has(key)).map(({ x, y }) => ({ x, y })),
+    names,
+  };
+}
+
+// Noktaları sırayla bağlayan çizgi: svg "points" değeri.
+export function linePoints(view: MapView, line: readonly Coordinates[]): string {
+  return line
+    .map((point) => coordinatesToPixel(view, point))
+    .map(({ x, y }) => `${x.toFixed(1)},${y.toFixed(1)}`)
+    .join(' ');
+}
+
+export interface MapCircle {
+  readonly center: Coordinates;
+  readonly radiusKm: number;
+}
+
+// Yarıçap dairesi. İzdüşüm 39. enleme göre olduğu için öteki enlemlerde hafif basıktır (elips).
+export function circleShape(view: MapView, { center, radiusKm }: MapCircle): XY & { readonly rx: number; readonly ry: number } {
+  const { lat, lon } = center;
+  const middle = coordinatesToPixel(view, center);
+  const degrees = (oneDegreeAway: Coordinates) => radiusKm / distanceKm(center, oneDegreeAway);
+  const right = coordinatesToPixel(view, { lat, lon: lon + 1 });
+  const above = coordinatesToPixel(view, { lat: lat + 1, lon });
+  return {
+    ...middle,
+    rx: (right.x - middle.x) * degrees({ lat, lon: lon + 1 }),
+    ry: (middle.y - above.y) * degrees({ lat: lat + 1, lon }),
+  };
+}

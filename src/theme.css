@@ -60,6 +60,14 @@
   --spacing-nav-item: 52px;
   --spacing-bottom-nav: 68px;
 
+  /* Harita: iğne ve kümenin çapı, seçili iğnede halkayla arasındaki boşluk (iğne ve kümenin çapı src/lib/map/constants.ts
+     ile aynıdır); konum noktası ve açıklama satırındaki örnek işaret */
+  --spacing-pin: 28px;
+  --spacing-cluster: 32px;
+  --spacing-pin-ring: 2px;
+  --spacing-map-dot: 14px;
+  --spacing-map-sample: 16px;
+
   /* Köşe: çubuklar */
   --radius-bar: 2px;
 }

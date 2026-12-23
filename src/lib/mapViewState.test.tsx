@@ -1,0 +1,31 @@
+import { renderToStaticMarkup } from 'react-dom/server';
+import { describe, expect, it, vi } from 'vitest';
+import { emptyZoom } from './map/zoom';
+import { INITIAL_MAP_VIEW, MapViewProvider, createMapViewStore, useMapView } from './mapViewState';
+
+describe('harita görünümü deposu', () => {
+  it('yaklaşmayı harita kimliğine göre tutar; aynı durum yeniden yazılınca haber vermez', () => {
+    const store = createMapViewStore();
+    const listener = vi.fn();
+    const unsubscribe = store.subscribe(listener);
+    const [one, two] = [emptyZoom('a'), emptyZoom('b')];
+    store.setZoom('bir', one);
+    store.setZoom('iki', two);
+    store.setZoom('bir', one);
+    expect(store.getState().zooms).toEqual({ bir: one, iki: two });
+    expect(listener).toHaveBeenCalledTimes(2);
+    unsubscribe();
+    store.setZoom('bir', two);
+    expect(listener).toHaveBeenCalledTimes(2);
+    expect(INITIAL_MAP_VIEW).toEqual({ zooms: {} });
+    expect(createMapViewStore().getState()).toEqual(INITIAL_MAP_VIEW);
+  });
+
+  it('sağlayıcı olmadan boş depo gibi çalışır', () => {
+    const Names = () => <p>{Object.keys(useMapView().zooms).join(' ')}</p>;
+    expect(renderToStaticMarkup(<Names />)).toBe('<p></p>');
+    const store = createMapViewStore();
+    store.setZoom('bir', emptyZoom('a'));
+    expect(renderToStaticMarkup(<MapViewProvider store={store}><Names /></MapViewProvider>)).toBe('<p>bir</p>');
+  });
+});

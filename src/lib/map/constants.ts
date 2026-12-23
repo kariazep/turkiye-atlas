@@ -10,6 +10,8 @@ export const FRAME_MARGIN = 22;
 // İğne ve kümenin çapı.
 export const PIN_SIZE = 28;
 export const CLUSTER_SIZE = 32;
+// Yazı boyu ayarının katsayıları (theme.css, --text-scale): haritadaki adların yeri yazının boyuna göre hesaplanır.
+export const TEXT_SCALES = { normal: 1, large: 1.15, largest: 1.3 } as const;
 // İki işaretin merkezleri arasındaki en az uzaklık (dokunma hedefi).
 export const MIN_MARK_DISTANCE = 44;
 
