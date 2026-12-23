@@ -1,4 +1,5 @@
 import { JournalNotice } from '../components/JournalNotice';
+import { tripRouteSetId } from '../lib/export/setIds';
 import { getTrip } from '../lib/journal/model';
 import { useEditableJournal, useJournal, useReadableJournal } from '../lib/journal/react';
 import { useLocation } from '../lib/location/react';
@@ -40,6 +41,7 @@ export function TripRouteScreen({ id }: { id: string }) {
       ready
       route={route}
       context={routeContext(position, source)}
+      pointsSet={tripRouteSetId(id)}
       // Durağı kalmayan rotayı setTripRoute siler; gezi durur.
       onEdit={editable ? (edit) => setTripRoute(id, edit(route)) : undefined}
     />

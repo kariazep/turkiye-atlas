@@ -120,6 +120,7 @@ const PURE_MODULES = [
   '/src/lib/useToday.ts',
   '/src/lib/visitDate.ts',
   '/src/screens/BookScreen.tsx',
+  '/src/screens/ExportScreen.tsx',
   '/src/screens/ListScreen.tsx',
   '/src/screens/ListsScreen.tsx',
   '/src/screens/MapScreen.tsx',
@@ -134,6 +135,11 @@ const PURE_MODULES = [
   '/src/screens/book/BookTitle.tsx',
   '/src/screens/book/PrintPanel.tsx',
   '/src/screens/book/YearCover.tsx',
+  '/src/screens/export/ExportTitle.tsx',
+  '/src/screens/export/PointsLink.tsx',
+  '/src/screens/export/PointsSection.tsx',
+  '/src/screens/export/ShareButton.tsx',
+  '/src/screens/export/TableSection.tsx',
   '/src/screens/itinerary/ItineraryMap.tsx',
   '/src/screens/itinerary/MoveToTrip.tsx',
   '/src/screens/itinerary/RouteEditor.tsx',
@@ -247,8 +253,8 @@ describe('konum saklanmaz', () => {
     }
   });
 
-  it('pasaport, istatistik, yıl özeti, kitap ve Defterim klasörlerindeki her dosya saf modüller listesindedir', () => {
-    const paths = Object.keys(sources).filter((path) => /^\/src\/screens\/(?:book|journal|passport|year)\//.test(path));
+  it('pasaport, istatistik, yıl özeti, kitap, dışa aktarma ve Defterim klasörlerindeki her dosya saf modüller listesindedir', () => {
+    const paths = Object.keys(sources).filter((path) => /^\/src\/screens\/(?:book|export|journal|passport|year)\//.test(path));
     expect(paths.length).toBeGreaterThan(4);
     expect(paths.filter((path) => !PURE_MODULES.includes(path))).toEqual([]);
   });

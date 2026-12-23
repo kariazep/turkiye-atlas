@@ -74,6 +74,8 @@ import {
 import { BookTitle } from './book/BookTitle';
 import { BookScreen } from './BookScreen';
 import { CorridorScreen, EmptyCorridor } from './CorridorScreen';
+import { ExportTitle } from './export/ExportTitle';
+import { ExportScreen } from './ExportScreen';
 import { FaqScreen } from './FaqScreen';
 import { HelpScreen } from './HelpScreen';
 import { StopSheet } from './itinerary/StopSheet';
@@ -103,6 +105,19 @@ import { YearScreen } from './YearScreen';
 
 // Haritalar yedek çizimle taranır: ilçe dosyası eşzamansız yüklenir, çizimi de ekran okuyucudan gizlidir.
 vi.mock('../data/districts', () => ({ loadDistricts: () => Promise.resolve(null), peekDistricts: () => null }));
+
+// Paylaşma menüsü sahtedir: dosya verildi, verilemedi ya da menü açık.
+const share = vi.hoisted(() => ({ menu: () => Promise.resolve<unknown>({}) }));
+vi.mock('../lib/share/shareFile', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../lib/share/shareFile')>()),
+  platformShareDeps: () => ({
+    native: true,
+    now: () => 1,
+    loadShare: async () => ({ share: () => share.menu() }),
+    loadCacheFiles: async () => ({ list: async () => [], write: async (path: string) => path, removeFolder: async () => {}, removeFile: async () => {} }),
+    download: () => {},
+  }),
+}));
 
 // Günün kaydı ve "Bu ay" tarihe bağlıdır; ekranlar dosya yüklenirken, "Bu ay"da kaydı olan bir ayda çizilir.
 const freezeDate = () => {
@@ -475,6 +490,41 @@ const closedState = (notice?: JournalNotice, patch: Partial<Journal> = {}) =>
   );
 const closedMarks = closedState();
 const ownTrips = closedState(undefined, { closed: undefined });
+// Dışa aktarma: notu, “kiminle”si, isteği, listesi, gezisi ve konumlu kendi yeri olan defterle. Menü düğmeye basılınca açılır;
+// anahtarların öteki durumu, sonuçlar ve ekranın kodunun yüklenmesi gerçek istemciyledir.
+const EXPORT_PREFS: Prefs = { ...EMPTY_PREFS, route: { stops: ownRoute() } };
+const exportOf = (set?: string, world?: World) => draw(<ExportScreen set={set} />, { journal: ownTrips, prefs: EXPORT_PREFS, ...world });
+const { tableSection, pointsSection } = strings.exports;
+async function openExport(node: ReactNode, taps: readonly string[] = [], menu = () => Promise.resolve<unknown>({})): Promise<Element> {
+  share.menu = menu;
+  const unmount = mount(
+    <JournalProvider initialState={ownTrips}>
+      <PrefsProvider initialPrefs={EXPORT_PREFS}>{node}</PrefsProvider>
+    </JournalProvider>,
+  );
+  await act(async () => {});
+  for (const label of taps) {
+    await act(async () => void page.descendants().find((item) => item.nodeName === 'BUTTON' && item.textContent.startsWith(label))?.dispatch('click'));
+  }
+  const root = fromFake(page.body);
+  unmount();
+  return root;
+}
+const lazyExport = (load: () => Promise<typeof ExportScreen>) => {
+  const Lazy = lazyScreen(load, { title: () => <ExportTitle />, failed: strings.share.failed });
+  return <Lazy />;
+};
+let closeMenu = (): void => {};
+const EXPORT_ACTIONS: Case[] = [
+  ['anahtarların öteki durumu', await openExport(<ExportScreen set="rotam" />, [tableSection.notes, tableSection.companions, pointsSection.own])],
+  ['tablo verildi', await openExport(<ExportScreen />, [tableSection.share])],
+  ['noktalar verilemedi', await openExport(<ExportScreen />, [pointsSection.share], () => Promise.reject(new Error('Unsupported url')))],
+  ['menü açık', await openExport(<ExportScreen />, [pointsSection.share], () => new Promise((resolve) => (closeMenu = () => resolve({}))))],
+  ['ekranın kodu yükleniyor', await openExport(lazyExport(never))],
+  ['ekranın kodu yüklenemedi', await openExport(lazyExport(() => Promise.reject(new Error('yok'))))],
+];
+// Paylaşmanın kilidi uygulama genelidir: menü kapanınca açılır.
+closeMenu();
 interface OwnFormWorld {
   target?: { type: 'yer'; id: string };
   journal?: JournalState;
@@ -1019,6 +1069,19 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ],
     ['hareket azaltılmış', draw(<SettingsScreen />, { prefs: { schemaVersion: 1, appearance: { ...DEFAULT_APPEARANCE, motion: 'reduced' } } })],
   ],
+  export: [
+    ['dolu', exportOf()],
+    ['dolu, en büyük yazı', exportOf(undefined, { prefs: { ...LARGEST, route: EXPORT_PREFS.route } })],
+    ['rota kümesi', exportOf('rotam')],
+    ['rota kümesi, kapandı notlarıyla', exportOf('rotam', { journal: closedMarks })],
+    ['girecek nokta yok', exportOf('liste-kendi-yerlerin')],
+    ['yalnızca istek', exportOf(undefined, { journal: readyState({ ...EMPTY_JOURNAL, entries: { [`yer:${PLACE}`]: { wish: '2026-10-07' } } }), prefs: EMPTY_PREFS })],
+    ['boş', exportOf(undefined, { journal: emptyJournal, prefs: EMPTY_PREFS })],
+    ['önceki kopyadan açılan defter', exportOf(undefined, { journal: closedState('from-previous') })],
+    ['kaydetme kapalı', exportOf(undefined, { journal: closedState('migration-blocked') })],
+    ...UNREAD.map(([state, journal]): Case => [state, exportOf(undefined, { journal })]),
+    ...EXPORT_ACTIONS,
+  ],
   sources: [['liste', draw(<SourcesScreen />)]],
   whatsnew: [['liste', draw(<WhatsNewScreen />)]],
   help: [['kılavuz', draw(<HelpScreen />)]],
@@ -1281,6 +1344,8 @@ const drawnWith = (journal: Journal): Drawn[] => {
     ['stats', 'sayılar', <StatsScreen />],
     ['year', '2026', yearScreen(2026)],
     ['bookYear', '2026', bookScreen(2026)],
+    ['export', 'ilk küme', <ExportScreen />],
+    ['export', 'Kendi yerlerin', <ExportScreen set="liste-kendi-yerlerin" />],
     ['trips', 'çizelge', <TripsScreen />],
     ['trips', 'takvim', calendarScreen({ year: 2026, month: 10 })],
     ['trip', 'gezi', <TripScreen id={trip} />],
@@ -1373,7 +1438,7 @@ describe('taranan ekranlar', () => {
 
   it('gezi sayfasının bölümleri, tarihsiz ziyaretleri bağlama ve formdaki GEZİ alanı taramadadır', () => {
     const page = 'trip: bütün parçaları';
-    expect(texts(page, 'h2')).toEqual(['2. GÜN · 02.08.2026 · ADANA, ANKARA, ARTVİN ve 1 il daha', '09.08.2026 · ELAZIĞ', tripText.unknownDayLabel]);
+    expect(texts(page, 'h2')).toEqual(['2. GÜN · 02.08.2026 · ADANA, ANKARA, ARTVİN ve 1 il daha', '09.08.2026 · ELAZIĞ', tripText.unknownDayLabel, strings.share.sectionLabel]);
     expect(texts(page, 'button')).toEqual(expect.arrayContaining([expect.stringMatching(/^\d+ kayıt daha göster$/), tripText.undatedTitle]));
     expect(texts('trip: kayıtsız', 'p')).toContain(tripText.noVisits);
     expect(texts('trip: kaydetme kapalı', 'button')).not.toContain(tripText.undatedTitle);
@@ -1770,6 +1835,32 @@ describe('taranan ekranlar', () => {
     expect(descendants(rootOf('bookYear: yazdırma ekranı açılıyor')).filter(({ attrs }) => attrs['aria-disabled'] === 'true')).toHaveLength(1);
     expect(shown('ekranın kodu yükleniyor')).toEqual([text.label]);
     expect(shown('ekranın kodu yüklenemedi')).toEqual([text.label, text.loadFailed]);
+  });
+
+  it('dışa aktarma: iki bölüm, anahtarların iki durumu, uyarı, boş hâller, sonuçlar ve ekranın yüklenmesi taramadadır', () => {
+    const { exports: text, share: shareText, journal, settings } = strings;
+    const at = (state: string) => `export: ${state}`;
+    const checked = (state: string) => descendants(rootOf(at(state))).filter(({ attrs }) => attrs.role === 'switch').map(({ attrs }) => attrs['aria-checked']);
+    const off = (state: string) => descendants(rootOf(at(state))).filter(({ attrs }) => attrs.disabled !== undefined || attrs['aria-disabled'] === 'true').map(textOf);
+    expect(texts(at('dolu'), 'h2')).toEqual([tableSection.label, pointsSection.label]);
+    expect(texts(at('dolu'), 'label')).toEqual([pointsSection.setLabel]);
+    expect(texts(at('dolu'), 'option')).toEqual(expect.arrayContaining(['Gittiklerim', 'Ekim: rota', 'Çocuklarla']));
+    expect(texts(at('dolu'), 'p')).toContain(tableSection.namedText);
+    for (const state of ['rota kümesi', 'anahtarların öteki durumu']) {
+      expect(texts(at(state), 'p'), state).toContain(pointsSection.ownWarning);
+    }
+    expect([checked('rota kümesi'), checked('anahtarların öteki durumu')]).toEqual([['true', 'true', 'false'], ['false', 'false', 'true']]);
+    expect(textOf(rootOf(at('rota kümesi, kapandı notlarıyla')))).toContain(text.points.skipped.closed(2));
+    expect(off('girecek nokta yok')).toEqual([pointsSection.share]);
+    expect(off('menü açık')).toEqual([tableSection.share, pointsSection.share]);
+    expect(texts(at('boş'), 'p').filter((line) => line === text.empty)).toHaveLength(2);
+    expect(texts(at('önceki kopyadan açılan defter'), 'p')).toContain(journal.notices['from-previous']);
+    const title = settings.title.toUpperCase();
+    expect(texts(at('okunamayan defter'), 'p')).toEqual([title, journal.notices['load-failed']]);
+    expect([texts(at('yükleniyor'), 'p'), texts(at('ekranın kodu yükleniyor'), 'p')]).toEqual([[title], [title]]);
+    expect(texts(at('ekranın kodu yüklenemedi'), 'p')).toEqual([title, shareText.failed]);
+    expect(texts(at('tablo verildi'), 'p')).toContain(shareText.shared);
+    expect(texts(at('noktalar verilemedi'), 'p')).toContain(shareText.failed);
   });
 
   it('sıralama: soru, sonuç, silme onayı, engeller ve kapsam seçimi taramadadır', () => {

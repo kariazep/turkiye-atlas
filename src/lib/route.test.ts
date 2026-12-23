@@ -350,6 +350,31 @@ describe('kitap rotası', () => {
   });
 });
 
+describe('dışa aktarma rotası', () => {
+  it('#/aktar ve #/aktar/<küme> gidiş dönüş güvenlidir; mantıksal üstü Ayarlar’dır', () => {
+    for (const [hash, route] of [
+      ['#/aktar', { name: 'export' }],
+      ['#/aktar/gittiklerim', { name: 'export', set: 'gittiklerim' }],
+      ['#/aktar/yil-2026', { name: 'export', set: 'yil-2026' }],
+      ['#/aktar/gezi-gmja3k2x1', { name: 'export', set: 'gezi-gmja3k2x1' }],
+      ['#/aktar/liste-yok%2Fb%C3%B6yle%3F', { name: 'export', set: 'liste-yok/böyle?' }],
+    ] satisfies [string, Route][]) {
+      expect(parseRoute(hash), hash).toEqual(route);
+      expect(formatRoute(route)).toBe(hash);
+      expect(parentRoute(route)).toEqual({ name: 'settings' });
+    }
+  });
+
+  it('boş ya da okunamayan küme ekranı kümesiz açar; fazla parça ve başka yazım ana ekrana düşer', () => {
+    for (const hash of ['#/aktar/', '#/aktar/%E0%A4%A']) {
+      expect(parseRoute(hash), hash).toEqual({ name: 'export' });
+    }
+    for (const hash of ['#/aktar/rotam/', '#/aktar/rotam/x', '#/Aktar', '#aktar']) {
+      expect(parseRoute(hash), hash).toEqual(NEARBY);
+    }
+  });
+});
+
 describe('Geziler ve gezi rotası', () => {
   it('adresler gidiş dönüş güvenlidir; gezinin rotası → gezi → Geziler → Defterim', () => {
     expect(parseRoute('#/geziler')).toEqual({ name: 'trips' });

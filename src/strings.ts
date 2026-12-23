@@ -1239,6 +1239,8 @@ export const strings = {
     backupShared: 'Yedek hazırlandı. Kaydettiğin yeri unutma.',
     backupDownloaded: 'Yedek dosyası indirildi.',
     backupFailed: 'Yedek hazırlanamadı. Yeniden dene.',
+    // Dışa aktarma bölümü; bağlantısı ekranın başlığıdır (exports.title).
+    exportLabel: 'DIŞA AKTAR',
     restore: 'Geri yükle',
     restoreWorking: 'Geri yükleniyor…',
     restoreHint: 'Daha önce aldığın yedek dosyasını (.json) seç. Seçince önce ne değişeceğini gösteririm; onaylamadan hiçbir şey değişmez.',
@@ -1307,7 +1309,43 @@ export const strings = {
     versionLabel: 'SÜRÜM',
   },
   // Dışa verilen dosyalar.
+  // Dışa aktarma: ekranı, girişleri ve dosyalara yazılan metinler.
   exports: {
+    title: 'Dışa aktar',
+    // Yedekle karıştırılmasın.
+    notBackup: 'Bu dosyalar yedek değildir; defterini yalnızca yedekten geri yükleyebilirsin.',
+    // Bölümün yazacak kaydı yokken anahtarların ve düğmenin yerinde.
+    empty: 'Paylaşılacak kaydın yok.',
+    // Ekrandaki tablo bölümü.
+    tableSection: {
+      label: 'TABLO (CSV)',
+      intro: 'Ziyaretlerin ve isteklerin; tablo uygulamalarında açılır.',
+      // Yalnızca bunlardan biri dosyaya giriyorsa.
+      namedText: 'Gezi ve liste adların, “Nerede” yazdıkların da girer.',
+      notes: 'Notlarım',
+      notesOn: (count: number) => `${count} notun dosyaya girer`,
+      notesOff: 'Notların dosyaya girmez',
+      companions: 'Kiminle',
+      companionsOn: (visits: number) => `${visits} ziyarette yazılı`,
+      companionsOff: 'Kiminle bilgisi dosyaya girmez',
+      // "113 ziyaret, 12 istek. Konum girmez."; sıfır olan parça yazılmaz.
+      summary: (visits: number, wishes: number) =>
+        `${[...(visits > 0 ? [`${visits} ziyaret`] : []), ...(wishes > 0 ? [`${wishes} istek`] : [])].join(', ')}. Konum girmez.`,
+      share: 'Tabloyu paylaş',
+      // Paylaşma başlığında dosyanın adı.
+      shareName: 'Defterim',
+    },
+    // Ekrandaki harita noktaları bölümü; share öteki ekranlardaki girişlerin de adıdır.
+    pointsSection: {
+      label: 'HARİTA NOKTALARI (GPX)',
+      setLabel: 'NE GİTSİN',
+      own: 'Kendi yerlerimin konumu',
+      ownOn: (points: number) => `${points} noktan dosyaya girer`,
+      ownOff: (points: number) => `${points} noktan var; açmazsan girmez`,
+      // Anahtarın altında, açıkken de kapalıyken de.
+      ownWarning: "Evin gibi bir yerin noktası da gider. Google Haritalar'dan yapıştırdığın noktalar varsa açma.",
+      share: 'Noktaları paylaş',
+    },
     // Tablonun içi: sütun adları ve hücrelere yazılan sözcükler.
     table: {
       columns: {

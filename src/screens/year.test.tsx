@@ -263,10 +263,13 @@ describe('kaydı olmayan yıl ve okunamayan defter', () => {
 describe('“PAYLAŞ”', () => {
   const links = (root: Element) => byTag(section(root, 'PAYLAŞ'), 'a').map((link) => [link.attrs.href, textOf(link)]);
 
-  it('sayfanın sonundadır; o yılın tek sayfalık özetini açar', () => {
+  it('sayfanın sonundadır; o yılın harita noktalarını ve tek sayfalık özetini açar', () => {
     for (const year of [2026, 2025]) {
       const root = draw(year);
-      expect(links(root)).toEqual([[`#/kitap/yil/${year}`, 'PDF olarak yazdır']]);
+      expect(links(root)).toEqual([
+        [`#/aktar/yil-${year}`, 'Noktaları paylaş'],
+        [`#/kitap/yil/${year}`, 'PDF olarak yazdır'],
+      ]);
       expect(headings(root).at(-1)).toBe('PAYLAŞ');
     }
   });
@@ -275,7 +278,7 @@ describe('“PAYLAŞ”', () => {
     for (const root of [draw(2027), draw(1999), draw(2026, EMPTY_JOURNAL), draw(2026, LOAD_FAILED), draw(2026, LOADING_STATE)]) {
       expect(headings(root)).not.toContain('PAYLAŞ');
     }
-    expect(links(draw(2026, readyState(SAMPLE_JOURNAL, 'migration-blocked')))).toHaveLength(1);
+    expect(links(draw(2026, readyState(SAMPLE_JOURNAL, 'migration-blocked')))).toHaveLength(2);
   });
 });
 

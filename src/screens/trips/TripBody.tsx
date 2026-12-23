@@ -1,12 +1,15 @@
 import { useCallback, useState } from 'react';
 import { Counter } from '../../components/Counter';
+import { ShareSection } from '../../components/ShareSection';
 import { useCloseGuard } from '../../components/useCloseGuard';
 import { useLostFocusRescue } from '../../components/useLostFocusRescue';
+import { tripSetId } from '../../lib/export/setIds';
 import type { Journal } from '../../lib/journal/model';
 import { useEditableJournal } from '../../lib/journal/react';
 import { undatedRecordCount, type TripSummary } from '../../lib/journal/trips';
 import { useAtlas } from '../../lib/useAtlas';
 import { strings } from '../../strings';
+import { PointsLink } from '../export/PointsLink';
 import { TripDays } from './TripDays';
 import { TripRouteLink } from './TripRouteLink';
 import { UndatedSheet } from './UndatedSheet';
@@ -19,7 +22,7 @@ export interface TripBodyProps {
   summary: TripSummary;
 }
 
-// Gezi sayfasının başlığın altındaki bölümü: sayaçlar ve not, günler, tarihsiz ziyaretleri bağlama.
+// Gezi sayfasının başlığın altındaki bölümü: sayaçlar ve not, günler, tarihsiz ziyaretleri bağlama ve “PAYLAŞ”.
 export function TripBody({ journal, summary }: TripBodyProps) {
   useLostFocusRescue(journal);
   return (
@@ -28,6 +31,11 @@ export function TripBody({ journal, summary }: TripBodyProps) {
       <TripRouteLink summary={summary} />
       <TripDays journal={journal} id={summary.id} />
       <LinkUndated journal={journal} id={summary.id} />
+      {summary.places + summary.venues > 0 ? (
+        <ShareSection>
+          <PointsLink set={tripSetId(summary.id)} />
+        </ShareSection>
+      ) : null}
     </>
   );
 }

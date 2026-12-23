@@ -17,6 +17,7 @@ import { QuizProvider } from './lib/quizState';
 import { SearchProvider } from './lib/searchState';
 import { BookTitle } from './screens/book/BookTitle';
 import { CorridorScreen } from './screens/CorridorScreen';
+import { ExportTitle } from './screens/export/ExportTitle';
 import { FaqScreen } from './screens/FaqScreen';
 import { HelpScreen } from './screens/HelpScreen';
 import { ItineraryScreen } from './screens/ItineraryScreen';
@@ -48,6 +49,10 @@ import { strings } from './strings';
 const BookScreen = lazyScreen(async () => (await import('./screens/BookScreen')).BookScreen, {
   title: ({ year }) => <BookTitle title={String(year)} />,
   failed: strings.book.loadFailed,
+});
+const ExportScreen = lazyScreen(async () => (await import('./screens/ExportScreen')).ExportScreen, {
+  title: () => <ExportTitle />,
+  failed: strings.share.failed,
 });
 
 // Uygulama kabuğu: defter, cihaz ayarları, konum, arama, Defterim, il sayfası, harita ve yarışma durumu, kendi yerin taslakları, gezinme, işaret sayfası ve tanıtım sağlayıcıları, durum çubuğu örtüsü ve geçerli ekran.
@@ -157,6 +162,10 @@ function CurrentScreen() {
   }
   if (route.name === 'settings') {
     return <SettingsScreen />;
+  }
+  if (route.name === 'export') {
+    // Anahtarsız: küme değişince ekran yeniden kurulmaz.
+    return <ExportScreen set={route.set} />;
   }
   if (route.name === 'sources') {
     return <SourcesScreen />;

@@ -1,6 +1,7 @@
 import { JournalNotice } from '../components/JournalNotice';
+import { ITINERARY_SET } from '../lib/export/setIds';
 import { isOwnKey } from '../lib/journal/model';
-import { useEditableJournal, useJournal } from '../lib/journal/react';
+import { useEditableJournal, useJournal, useReadableJournal } from '../lib/journal/react';
 import { useLocation } from '../lib/location/react';
 import { routeOf } from '../lib/prefs/prefs';
 import { usePrefs } from '../lib/prefs/react';
@@ -18,6 +19,8 @@ export function ItineraryScreen() {
   const { position } = useLocation();
   // Defter kaydedilemiyorsa duraklar taşınamaz.
   const canMove = useEditableJournal();
+  // Dosyası okunamayan defterde dışa aktarma kapalıdır.
+  const canExport = useReadableJournal() !== null;
   const route = routeOf(prefs);
   // Dosyası okunamayan defterde kendi yerlerin bilinmez; boş ya da eski kopyadan açılan defterde rotadaki biri eksik
   // olabilir ve yedekle geri gelebilir. Bir rota işlemi onu ayar dosyasından kalıcı düşürürdü: rota okunur, değiştiren
@@ -38,6 +41,7 @@ export function ItineraryScreen() {
       notice={readable ? null : <JournalNotice />}
       route={route}
       context={context}
+      pointsSet={canExport ? ITINERARY_SET : undefined}
       onEdit={readable ? (edit) => void editRoute(edit) : undefined}
       action={canMove && readable ? <MoveToTrip route={route} context={context} /> : null}
     />

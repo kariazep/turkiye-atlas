@@ -105,12 +105,14 @@ async function tap(name: string, at = 0) {
   expect(found, name).toBeDefined();
   await press(found);
 }
-// Bölümler: başlık ve satırların yazısı.
+// Kayıtların bölümleri: başlık ve satırların yazısı. Sayfanın sonundaki “PAYLAŞ” kayıt taşımaz, sayılmaz.
 const sections = () =>
-  inside(main(), 'section').map((section): [string | undefined, string[]] => [
-    section.querySelector('h2')?.textContent,
-    inside(section, 'li').map(({ textContent }) => textContent),
-  ]);
+  inside(main(), 'section')
+    .map((section): [string | undefined, string[]] => [
+      section.querySelector('h2')?.textContent,
+      inside(section, 'li').map(({ textContent }) => textContent),
+    ])
+    .filter(([heading]) => heading !== strings.share.sectionLabel);
 const headings = () => sections().map(([heading]) => heading);
 // Sayaçlar ekrandaki sırayla: Gün, İl, Yer, Lezzet, Mekân.
 const counters = () => inside(main(), 'dl').flatMap((list) => inside(list, 'dd').map(({ textContent }) => Number(textContent)));

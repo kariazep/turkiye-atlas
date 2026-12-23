@@ -11,6 +11,7 @@ import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
 import { useAppCloseGuard } from '../components/useCloseGuard';
 import { useLostFocusRescue } from '../components/useLostFocusRescue';
 import { provinces } from '../data/provinces';
+import { listSetId } from '../lib/export/setIds';
 import { AGAIN_LIST, OWN_PLACES_LIST, groupList, listRecords, ownList, summarizeList, type ListRecord } from '../lib/journal/lists';
 import { visitCount, type Journal, type ListColor } from '../lib/journal/model';
 import { listScope, rankingOf } from '../lib/journal/rankedScopes';
@@ -22,6 +23,7 @@ import { KIND_FILTERS } from '../lib/search';
 import { toUpperTr } from '../lib/turkish';
 import { useAtlas } from '../lib/useAtlas';
 import { strings } from '../strings';
+import { PointsLink } from './export/PointsLink';
 import { foodListMeta, kindLabel, placeMeta, statusTags, venueListMeta, withOwnMeta, withVisitsMeta } from './recordText';
 
 const text = strings.lists;
@@ -192,6 +194,12 @@ function ListPage({ journal, id, name, color, empty, onEdit, footer }: ListPageP
           </section>
         );
       })}
+      {/* Tür seçiliyken de bütün listenin noktalarıdır. */}
+      {records.some(({ type }) => type !== 'lezzet') ? (
+        <div className="px-margin pb-margin">
+          <PointsLink set={listSetId(id)} />
+        </div>
+      ) : null}
       {footer}
     </Screen>
   );
