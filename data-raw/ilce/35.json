@@ -1,0 +1,224 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 35,
+  "iso": "TR-35",
+  "osmBase": "2026-12-23T08:02:03Z",
+  "provinceRelation": 223167,
+  "districtCount": 30,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Aliağa",
+      "relation": 1268453
+    },
+    {
+      "name": "Balçova",
+      "relation": 1269253
+    },
+    {
+      "name": "Bayındır",
+      "relation": 1841223
+    },
+    {
+      "name": "Bayraklı",
+      "relation": 1268481
+    },
+    {
+      "name": "Bergama",
+      "relation": 1819082
+    },
+    {
+      "name": "Beydağ",
+      "relation": 1823316
+    },
+    {
+      "name": "Bornova",
+      "relation": 1269252
+    },
+    {
+      "name": "Buca",
+      "relation": 1269254
+    },
+    {
+      "name": "Çeşme",
+      "relation": 1268454
+    },
+    {
+      "name": "Çiğli",
+      "relation": 1268482
+    },
+    {
+      "name": "Dikili",
+      "relation": 1819083
+    },
+    {
+      "name": "Foça",
+      "relation": 1268452
+    },
+    {
+      "name": "Gaziemir",
+      "relation": 1269251
+    },
+    {
+      "name": "Güzelbahçe",
+      "relation": 1269194
+    },
+    {
+      "name": "Karabağlar",
+      "relation": 1269256
+    },
+    {
+      "name": "Karaburun",
+      "relation": 1269193
+    },
+    {
+      "name": "Karşıyaka",
+      "relation": 1268483
+    },
+    {
+      "name": "Kemalpaşa",
+      "relation": 1269520
+    },
+    {
+      "name": "Kınık",
+      "relation": 1820958
+    },
+    {
+      "name": "Kiraz",
+      "relation": 1823317
+    },
+    {
+      "name": "Konak",
+      "relation": 1269255
+    },
+    {
+      "name": "Menderes",
+      "relation": 1269196
+    },
+    {
+      "name": "Menemen",
+      "relation": 1268484
+    },
+    {
+      "name": "Narlıdere",
+      "relation": 1269257
+    },
+    {
+      "name": "Ödemiş",
+      "relation": 1823318
+    },
+    {
+      "name": "Seferihisar",
+      "relation": 1269195
+    },
+    {
+      "name": "Selçuk",
+      "relation": 1841225
+    },
+    {
+      "name": "Tire",
+      "relation": 1841226
+    },
+    {
+      "name": "Torbalı",
+      "relation": 1269519
+    },
+    {
+      "name": "Urla",
+      "relation": 1269192
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Söke",
+      "relation": 1612669
+    },
+    {
+      "name": "Soma",
+      "relation": 1758899
+    },
+    {
+      "name": "Germencik",
+      "relation": 1812965
+    },
+    {
+      "name": "Köşk",
+      "relation": 1813052
+    },
+    {
+      "name": "Nazilli",
+      "relation": 1813256
+    },
+    {
+      "name": "Sultanhisar",
+      "relation": 1813257
+    },
+    {
+      "name": "Efeler",
+      "relation": 1814654
+    },
+    {
+      "name": "Kuşadası",
+      "relation": 1814656
+    },
+    {
+      "name": "İncirliova",
+      "relation": 1814657
+    },
+    {
+      "name": "Ayvalık",
+      "relation": 1814983
+    },
+    {
+      "name": "İvrindi",
+      "relation": 1815035
+    },
+    {
+      "name": "Burhaniye",
+      "relation": 1820913
+    },
+    {
+      "name": "Salihli",
+      "relation": 1821255
+    },
+    {
+      "name": "Akhisar",
+      "relation": 1822655
+    },
+    {
+      "name": "Şehzadeler",
+      "relation": 1822900
+    },
+    {
+      "name": "Saruhanlı",
+      "relation": 1822901
+    },
+    {
+      "name": "Turgutlu",
+      "relation": 1822902
+    },
+    {
+      "name": "Alaşehir",
+      "relation": 1822974
+    },
+    {
+      "name": "Περιφερειακή Ενότητα Χίου",
+      "relation": 1846634
+    },
+    {
+      "name": "Yunusemre",
+      "relation": 3668268
+    },
+    {
+      "name": "Περιφερειακή Ενότητα Λέσβου",
+      "relation": 11274601
+    }
+  ],
+  "warnings": [
+    "il sınırının %29.5 kadarı hiçbir ilçenin sınırında değil; ilçe eksik olabilir"
+  ],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 45218
+}

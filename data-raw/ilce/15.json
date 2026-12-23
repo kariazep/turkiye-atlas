@@ -1,0 +1,118 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 15,
+  "iso": "TR-15",
+  "osmBase": "2026-12-23T07:44:38Z",
+  "provinceRelation": 2319368,
+  "districtCount": 11,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Ağlasun",
+      "relation": 1280041
+    },
+    {
+      "name": "Altınyayla",
+      "relation": 1280045
+    },
+    {
+      "name": "Bucak",
+      "relation": 1280042
+    },
+    {
+      "name": "Burdur Merkez",
+      "relation": 1280048
+    },
+    {
+      "name": "Çavdır",
+      "relation": 1280050
+    },
+    {
+      "name": "Çeltikçi",
+      "relation": 1280043
+    },
+    {
+      "name": "Gölhisar",
+      "relation": 1280047
+    },
+    {
+      "name": "Karamanlı",
+      "relation": 1280051
+    },
+    {
+      "name": "Kemer",
+      "relation": 1280046
+    },
+    {
+      "name": "Tefenni",
+      "relation": 1280049
+    },
+    {
+      "name": "Yeşilova",
+      "relation": 1280044
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Başmakçı",
+      "relation": 1263748
+    },
+    {
+      "name": "Acıpayam",
+      "relation": 1605790
+    },
+    {
+      "name": "Çameli",
+      "relation": 1605791
+    },
+    {
+      "name": "Çardak",
+      "relation": 1606202
+    },
+    {
+      "name": "Korkuteli",
+      "relation": 1727032
+    },
+    {
+      "name": "Döşemealtı",
+      "relation": 1727454
+    },
+    {
+      "name": "Aksu",
+      "relation": 1727534
+    },
+    {
+      "name": "Serik",
+      "relation": 1727536
+    },
+    {
+      "name": "Eğirdir",
+      "relation": 1827187
+    },
+    {
+      "name": "Gönen",
+      "relation": 1827189
+    },
+    {
+      "name": "Isparta Merkez",
+      "relation": 1827190
+    },
+    {
+      "name": "Keçiborlu",
+      "relation": 1827191
+    },
+    {
+      "name": "Sütçüler",
+      "relation": 1827193
+    },
+    {
+      "name": "Seydikemer",
+      "relation": 3671798
+    }
+  ],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 8804
+}

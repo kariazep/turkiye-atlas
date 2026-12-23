@@ -1,0 +1,117 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 6,
+  "iso": "TR-06",
+  "osmBase": "2026-12-23T07:33:31Z",
+  "provinceRelation": 223422,
+  "districtCount": 25,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Akyurt",
+      "relation": 1667099
+    },
+    {
+      "name": "Altındağ",
+      "relation": 1812317
+    },
+    {
+      "name": "Ayaş",
+      "relation": 1710801
+    },
+    {
+      "name": "Balâ",
+      "relation": 1809594
+    },
+    {
+      "name": "Beypazarı",
+      "relation": 1738278
+    },
+    {
+      "name": "Çamlıdere",
+      "relation": 1811108
+    },
+    {
+      "name": "Çankaya",
+      "relation": 1812321
+    },
+    {
+      "name": "Çubuk",
+      "relation": 1667201
+    },
+    {
+      "name": "Elmadağ",
+      "relation": 1809674
+    },
+    {
+      "name": "Etimesgut",
+      "relation": 1812354
+    },
+    {
+      "name": "Evren",
+      "relation": 1713914
+    },
+    {
+      "name": "Gölbaşı",
+      "relation": 1809464
+    },
+    {
+      "name": "Güdül",
+      "relation": 1739269
+    },
+    {
+      "name": "Haymana",
+      "relation": 1810229
+    },
+    {
+      "name": "Kahramankazan",
+      "relation": 1812355
+    },
+    {
+      "name": "Kalecik",
+      "relation": 1811252
+    },
+    {
+      "name": "Keçiören",
+      "relation": 1811393
+    },
+    {
+      "name": "Kızılcahamam",
+      "relation": 1811128
+    },
+    {
+      "name": "Mamak",
+      "relation": 1812319
+    },
+    {
+      "name": "Nallıhan",
+      "relation": 1738279
+    },
+    {
+      "name": "Polatlı",
+      "relation": 1799855
+    },
+    {
+      "name": "Pursaklar",
+      "relation": 1811454
+    },
+    {
+      "name": "Sincan",
+      "relation": 1811046
+    },
+    {
+      "name": "Şereflikoçhisar",
+      "relation": 1713916
+    },
+    {
+      "name": "Yenimahalle",
+      "relation": 1812356
+    }
+  ],
+  "excludedNeighbors": [],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "subarea",
+  "bytes": 49468
+}

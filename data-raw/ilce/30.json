@@ -1,0 +1,78 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 30,
+  "iso": "TR-30",
+  "osmBase": "2026-12-23T07:59:01Z",
+  "provinceRelation": 174742,
+  "districtCount": 5,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Çukurca",
+      "relation": 1776630
+    },
+    {
+      "name": "Derecik",
+      "relation": 9218922
+    },
+    {
+      "name": "Hakkari Merkez",
+      "relation": 1381572
+    },
+    {
+      "name": "Şemdinli",
+      "relation": 1381574
+    },
+    {
+      "name": "Yüksekova",
+      "relation": 1381573
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Beytüşşebap",
+      "relation": 1751837
+    },
+    {
+      "name": "Uludere",
+      "relation": 1751841
+    },
+    {
+      "name": "Başkale",
+      "relation": 1778014
+    },
+    {
+      "name": "Gürpınar",
+      "relation": 1778557
+    },
+    {
+      "name": "قەزای ئامێدی",
+      "relation": 3376280
+    },
+    {
+      "name": "قەزای مێرگەسۆر",
+      "relation": 3829922
+    },
+    {
+      "name": "قەزای سۆران",
+      "relation": 3829924
+    },
+    {
+      "name": "بخش سیلوانه",
+      "relation": 6555612
+    },
+    {
+      "name": "بخش صومای برادوست",
+      "relation": 6555654
+    },
+    {
+      "name": "بخش مرکزی",
+      "relation": 6555860
+    }
+  ],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 7029
+}

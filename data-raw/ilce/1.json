@@ -1,0 +1,136 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 1,
+  "iso": "TR-01",
+  "osmBase": "2026-12-23T07:28:20Z",
+  "provinceRelation": 167216,
+  "districtCount": 15,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Aladağ",
+      "relation": 1249246
+    },
+    {
+      "name": "Ceyhan",
+      "relation": 1249250
+    },
+    {
+      "name": "Çukurova",
+      "relation": 1249253
+    },
+    {
+      "name": "Feke",
+      "relation": 1249248
+    },
+    {
+      "name": "İmamoğlu",
+      "relation": 1249260
+    },
+    {
+      "name": "Karaisalı",
+      "relation": 1249251
+    },
+    {
+      "name": "Karataş",
+      "relation": 1249254
+    },
+    {
+      "name": "Kozan",
+      "relation": 1249252
+    },
+    {
+      "name": "Pozantı",
+      "relation": 1249256
+    },
+    {
+      "name": "Saimbeyli",
+      "relation": 1249249
+    },
+    {
+      "name": "Sarıçam",
+      "relation": 1249247
+    },
+    {
+      "name": "Seyhan",
+      "relation": 1249257
+    },
+    {
+      "name": "Tufanbeyli",
+      "relation": 1249258
+    },
+    {
+      "name": "Yumurtalık",
+      "relation": 1249259
+    },
+    {
+      "name": "Yüreğir",
+      "relation": 1249255
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Erzin",
+      "relation": 1240894
+    },
+    {
+      "name": "Toprakkale",
+      "relation": 1248430
+    },
+    {
+      "name": "Osmaniye Merkez",
+      "relation": 1248433
+    },
+    {
+      "name": "Sumbas",
+      "relation": 1248434
+    },
+    {
+      "name": "Kadirli",
+      "relation": 1248435
+    },
+    {
+      "name": "Ulukışla",
+      "relation": 1249726
+    },
+    {
+      "name": "Çamardı",
+      "relation": 1249727
+    },
+    {
+      "name": "Göksun",
+      "relation": 1335884
+    },
+    {
+      "name": "Andırın",
+      "relation": 1336189
+    },
+    {
+      "name": "Tarsus",
+      "relation": 1586057
+    },
+    {
+      "name": "Sarız",
+      "relation": 1731539
+    },
+    {
+      "name": "Tomarza",
+      "relation": 1798307
+    },
+    {
+      "name": "Develi",
+      "relation": 1798542
+    },
+    {
+      "name": "Yahyalı",
+      "relation": 1798543
+    }
+  ],
+  "warnings": [
+    "il sınırının %21.6 kadarı hiçbir ilçenin sınırında değil; ilçe eksik olabilir"
+  ],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 21199
+}

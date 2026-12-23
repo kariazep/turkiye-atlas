@@ -1,0 +1,150 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 19,
+  "iso": "TR-19",
+  "osmBase": "2026-12-23T07:48:50Z",
+  "provinceRelation": 223453,
+  "districtCount": 14,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Alaca",
+      "relation": 1331281
+    },
+    {
+      "name": "Bayat",
+      "relation": 1331277
+    },
+    {
+      "name": "Boğazkale",
+      "relation": 1331282
+    },
+    {
+      "name": "Çorum Merkez",
+      "relation": 1331279
+    },
+    {
+      "name": "Dodurga",
+      "relation": 1330571
+    },
+    {
+      "name": "İskilip",
+      "relation": 1331274
+    },
+    {
+      "name": "Kargı",
+      "relation": 1331194
+    },
+    {
+      "name": "Laçin",
+      "relation": 1331275
+    },
+    {
+      "name": "Mecitözü",
+      "relation": 1331283
+    },
+    {
+      "name": "Oğuzlar",
+      "relation": 1331280
+    },
+    {
+      "name": "Ortaköy",
+      "relation": 1331276
+    },
+    {
+      "name": "Osmancık",
+      "relation": 1331195
+    },
+    {
+      "name": "Sungurlu",
+      "relation": 1331278
+    },
+    {
+      "name": "Uğurludağ",
+      "relation": 1331284
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Yerköy",
+      "relation": 1240430
+    },
+    {
+      "name": "Delice",
+      "relation": 1251197
+    },
+    {
+      "name": "Sulakyurt",
+      "relation": 1251201
+    },
+    {
+      "name": "Taşköprü",
+      "relation": 1426789
+    },
+    {
+      "name": "Saraydüzü",
+      "relation": 1428708
+    },
+    {
+      "name": "Boyabat",
+      "relation": 1428709
+    },
+    {
+      "name": "Yozgat Merkez",
+      "relation": 1561849
+    },
+    {
+      "name": "Aydıncık",
+      "relation": 1561852
+    },
+    {
+      "name": "Sorgun",
+      "relation": 1561856
+    },
+    {
+      "name": "Yapraklı",
+      "relation": 1647149
+    },
+    {
+      "name": "Çankırı Merkez",
+      "relation": 1647154
+    },
+    {
+      "name": "Kızılırmak",
+      "relation": 1647156
+    },
+    {
+      "name": "Vezirköprü",
+      "relation": 1722709
+    },
+    {
+      "name": "Gümüşhacıköy",
+      "relation": 1724394
+    },
+    {
+      "name": "Hamamözü",
+      "relation": 1724395
+    },
+    {
+      "name": "Tosya",
+      "relation": 1781114
+    },
+    {
+      "name": "Amasya Merkez",
+      "relation": 1837141
+    },
+    {
+      "name": "Göynücek",
+      "relation": 1837142
+    },
+    {
+      "name": "Merzifon",
+      "relation": 1837143
+    }
+  ],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 12483
+}
