@@ -1567,7 +1567,7 @@ export const strings = {
       {
         question: "Google Haritalar'daki yerlerimi alabilir miyim?",
         answer:
-          "Hayır, topluca alınamaz. Uygulama yalnızca GPX dosyası açar; Google My Maps ise yalnızca KML ve KMZ verir. Google'ın koordinatları topluca saklanmasın diye bu ikisi bilerek açılmaz. Yerlerini tek tek ekleyebilirsin: Google Haritalar'da yere uzun bas, çıkan koordinatı kopyala, “Kendi yerini ekle” formuna yapıştır. Bağlantı yapıştırırsan açılamaz.",
+          "Hayır, topluca alınamaz. Uygulama yalnızca GPX dosyası açar; Google My Maps ise haritaları KML ve KMZ olarak verir, GPX vermez. Google'ın koordinatları topluca saklanmasın diye bu ikisi bilerek açılmaz. Yerlerini tek tek ekleyebilirsin: Google Haritalar'da yere uzun bas, çıkan koordinatı kopyala, “Kendi yerini ekle” formuna yapıştır. Bağlantı yapıştırırsan açılamaz.",
       },
       {
         question: 'Yanlışlıkla işaretledim, nasıl geri alırım?',

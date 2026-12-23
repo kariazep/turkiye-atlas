@@ -310,7 +310,7 @@ describe('docs/KULLANIM.md', () => {
     expect(rules).toMatch(/Arada düzenlediğin, işaretlediğin, listeye ya da rotaya koyduğun yer kalır/);
     expect(rules).toMatch(/İkisi de sen yeni bir dosya seçene, yedek geri yükleyene ya da uygulama kapanana kadar durur; geri alınabilecek yer kalmadıysa çıkmaz/);
     expect(rules).toMatch(/defterine yazılır ve yedeğe girer/);
-    expect(rules).toMatch(/\*\*KML neden alınmaz\*\*: Google My Maps haritalarını yalnızca KML ve KMZ olarak verir/);
+    expect(rules).toMatch(/\*\*KML neden alınmaz\*\*: Google My Maps haritalarını KML ve KMZ olarak verir, GPX vermez\./);
     // Hata metinlerindeki sınırlar da okuyucununkidir.
     expect(importPlaces.errors['too-large']).toContain(`${MAX_GPX_BYTES / 1024 / 1024} MB`);
     expect(importPlaces.errors['too-many-points']).toContain(groupThousands(MAX_GPX_POINTS));

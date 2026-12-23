@@ -133,7 +133,7 @@ Başka bir harita uygulamasında biriktirdiğin noktaları topluca kendi yerleri
 - **“Sınırda; ilini kontrol et”** yazan nokta kıyıda, adada ya da ülke sınırının ötesinde olabilir; ili yakınlığa göre yazılır. O da seçili gelmez. Türkiye'nin dışındaki nokta eklenemez.
 - **Geri alma**: ekledikten sonra çıkan “Bu 9 yeri geri al” gibi bir düğme eklediklerini siler. Arada düzenlediğin, işaretlediğin, listeye ya da rotaya koyduğun yer kalır. O ekrandan çıktıysan aynı “İÇE AL” bölümündeki “Son eklediğin 9 yeri gör” seni düğmeye götürür. İkisi de sen yeni bir dosya seçene, yedek geri yükleyene ya da uygulama kapanana kadar durur; geri alınabilecek yer kalmadıysa çıkmaz.
 - **Nerede durur**: eklenen yerler noktalarıyla birlikte defterine yazılır ve yedeğe girer; elle eklediklerinle birlikte en çok 500 yerdir. Dosyanın kendisi ve adı saklanmaz.
-- **KML neden alınmaz**: Google My Maps haritalarını yalnızca KML ve KMZ olarak verir. İçlerindeki noktalar Google'dan gelmiş olabilir; Google'ın koordinatları topluca saklanmasın diye bu iki biçim açılmaz.
+- **KML neden alınmaz**: Google My Maps haritalarını KML ve KMZ olarak verir, GPX vermez. İçlerindeki noktalar Google'dan gelmiş olabilir; Google'ın koordinatları topluca saklanmasın diye bu iki biçim açılmaz.
 
 ## Kapandı notu
 - Kapandığını gördüğün yerin ya da mekânın sayfasının sonunda “Kapandı olarak işaretle”ye dokun. Hemen uygulanır; “Kapandı işaretini kaldır” geri alır.

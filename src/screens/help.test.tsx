@@ -35,7 +35,7 @@ const FAQ: [question: string, answer: string][] = [
   ],
   [
     "Google Haritalar'daki yerlerimi alabilir miyim?",
-    "Hayır, topluca alınamaz. Uygulama yalnızca GPX dosyası açar; Google My Maps ise yalnızca KML ve KMZ verir. Google'ın koordinatları topluca saklanmasın diye bu ikisi bilerek açılmaz. Yerlerini tek tek ekleyebilirsin: Google Haritalar'da yere uzun bas, çıkan koordinatı kopyala, “Kendi yerini ekle” formuna yapıştır. Bağlantı yapıştırırsan açılamaz.",
+    "Hayır, topluca alınamaz. Uygulama yalnızca GPX dosyası açar; Google My Maps ise haritaları KML ve KMZ olarak verir, GPX vermez. Google'ın koordinatları topluca saklanmasın diye bu ikisi bilerek açılmaz. Yerlerini tek tek ekleyebilirsin: Google Haritalar'da yere uzun bas, çıkan koordinatı kopyala, “Kendi yerini ekle” formuna yapıştır. Bağlantı yapıştırırsan açılamaz.",
   ],
   ['Yanlışlıkla işaretledim, nasıl geri alırım?', 'Altta 6 saniye duran “Geri al”a dokun. Süre geçtiyse kayıt sayfasındaki DEFTER bölümünden ziyareti sil. İstek listene yanlışlıkla eklediysen kaydın dairesine dokunup “İstekten çıkar”ı seç.'],
   [
@@ -173,7 +173,7 @@ describe('“Sık sorulanlar” ekranı', () => {
     expect(parseCoordinates('38.445123, 39.312401').ok).toBe(true);
     expect(parseCoordinates('https://maps.app.goo.gl/uydurma')).toEqual({ ok: false, error: 'link' });
     // Kılavuz aynı nedeni ve aynı yolu verir.
-    for (const claim of [/yalnızca KML ve KMZ/, /Google'ın koordinatları topluca saklanmasın diye/, /Google Haritalar'da yere uzun bas, çıkan koordinatı kopyala/]) {
+    for (const claim of [/KML ve KMZ olarak verir, GPX vermez\./, /Google'ın koordinatları topluca saklanmasın diye/, /Google Haritalar'da yere uzun bas, çıkan koordinatı kopyala/]) {
       expect([answer, guide].map((text) => claim.test(text))).toEqual([true, true]);
     }
   });
