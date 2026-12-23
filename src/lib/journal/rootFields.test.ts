@@ -366,7 +366,7 @@ describe('denetleyicide hedef ve eşik', () => {
     }
   });
 
-  it('değişmeyen ya da geçersiz değer kaydetmez ve geri alı silmez; yüklenirken yok sayılır', () => {
+  it('değişmeyen ya da geçersiz değer kaydetmez ve geri alı silmez', () => {
     const { controller, save } = open();
     controller.setWish('yer', 'e', true);
     save.mockClear();
@@ -375,12 +375,25 @@ describe('denetleyicide hedef ve eşik', () => {
     controller.setStampThreshold(stamp);
     expect(save).not.toHaveBeenCalled();
     expect(controller.getState().undoable).not.toBeNull();
+  });
 
-    const loading = createJournalController({ storage: createJournalStorage(createMemoryAdapter(), NOW), now: NOW });
-    controllers.push(loading);
-    loading.setGoal(2026, 'foods', 5);
-    loading.setStampThreshold(stamp);
-    expect(loading.getState()).toMatchObject({ status: 'loading', journal: EMPTY_JOURNAL });
+  it('defter yüklenirken yok sayılır: bellekteki defter değişmez, dosyaya bir şey yazılmaz', async () => {
+    for (const change of [
+      (c: JournalController) => c.setGoal(2026, 'foods', 5),
+      (c: JournalController) => c.setStampThreshold(stamp),
+    ]) {
+      const memory = createMemoryAdapter();
+      const storage = createJournalStorage(memory, NOW);
+      const save = vi.spyOn(storage, 'save');
+      const controller = createJournalController({ storage, now: NOW });
+      controllers.push(controller);
+      change(controller);
+      await controller.flush();
+      expect(controller.getState().status).toBe('loading');
+      expect(controller.getState().journal).toBe(EMPTY_JOURNAL);
+      expect(save).not.toHaveBeenCalled();
+      expect(memory.files.size).toBe(0);
+    }
   });
 
   it('yedekten geri yükleme hedefleri ve eşiği yedektekiyle değiştirir', async () => {

@@ -103,6 +103,12 @@ describe('tarihsiz ziyaretli defter', () => {
     expect(draw(record('mekan', VENUE.id)).split(UNKNOWN)).toHaveLength(3);
   });
 
+  it('ziyaret satırı: yazan “Tarihi bilinmiyor”, ekran okuyucuya ayrıca “, ziyareti düzenle”', () => {
+    const markup = draw(record('yer', PLACE));
+    expect(markup.split(`${UNKNOWN}<span class="sr-only">, ziyareti düzenle</span>`)).toHaveLength(3);
+    expect(markup).not.toContain('ziyaretini düzenle');
+  });
+
   it('formda tarih alanı boştur ve “Bugünün tarihiyle kaydedildi” yazmaz', () => {
     const markup = draw(null, form('lezzet', FOOD, true));
     expect(/<input [^>]*type="date"[^>]*>/.exec(markup)?.[0]).toContain(' value=""');

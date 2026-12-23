@@ -111,6 +111,15 @@ const full: Journal = {
 };
 const withJournal = readyState(full);
 const emptyJournal = readyState(EMPTY_JOURNAL);
+// Bütün ziyaretlerinin tarihi bilinmeyen defter.
+const undatedJournal = readyState({
+  schemaVersion: 3,
+  entries: {
+    [`yer:${PLACE}`]: { visits: [{ rating: 4, with: 'Ailemle' }, {}] },
+    [`lezzet:${FOOD}`]: { visits: [{ where: { venue: VENUE.id } }] },
+    [`mekan:${VENUE.id}`]: { visits: [{}] },
+  },
+});
 
 const located = (patch: Partial<LocationState> = {}, lat = 38.6748, lon = 39.2225): LocationState => ({
   ...IDLE_STATE,
@@ -287,6 +296,7 @@ const SCREENS: Record<Route['name'], Case[]> = {
   journal: [
     ['Gittiklerim', draw(<JournalScreen />)],
     ['İstediklerim', draw(<JournalScreen />, { view: 'wished' })],
+    ['yalnızca tarihsiz ziyaretler', draw(<JournalScreen />, { journal: undatedJournal })],
     ['boş defter', draw(<JournalScreen />, { journal: emptyJournal })],
     ['boş istek listesi', draw(<JournalScreen />, { journal: emptyJournal, view: 'wished' })],
     ['yükleniyor', draw(<JournalScreen />, { journal: LOADING_STATE })],
@@ -351,6 +361,8 @@ const SCREENS: Record<Route['name'], Case[]> = {
   ],
   record: [
     ['yer, gidilmiş', record('yer', PLACE, { location: located() })],
+    ['yer, tarihsiz ziyaretli', record('yer', PLACE, { journal: undatedJournal })],
+    ['mekân, tarihsiz ziyaretli', record('mekan', VENUE.id, { journal: undatedJournal })],
     ['yer, işaretsiz', record('yer', PLACE, { journal: emptyJournal })],
     ['yer, istekte', record('yer', '23-hazar-golu')],
     ['lezzet, mekânlı', record('lezzet', FOOD)],
@@ -373,6 +385,8 @@ const SHEETS: Case[] = [
   ['istekteki kayıt', draw(<JournalScreen />, { sheet: { type: 'yer', id: '23-hazar-golu' } })],
   ['gidilmiş kayıt', draw(<JournalScreen />, { sheet: { type: 'yer', id: PLACE } })],
   ['yeni ziyaret formu', draw(<JournalScreen />, { sheet: formOf('yer', PLACE, true) })],
+  ['tarihsiz kayıt', draw(<JournalScreen />, { journal: undatedJournal, sheet: { type: 'yer', id: PLACE } })],
+  ['tarihsiz ziyaretin formu', draw(<JournalScreen />, { journal: undatedJournal, sheet: formOf('yer', PLACE, false) })],
   [
     'lezzet formu, mekân kutusuyla',
     draw(<JournalScreen />, {
@@ -514,6 +528,13 @@ describe('taranan ekranlar', () => {
     expect(INTRO.map(([title]) => texts(`tanıtım: ${title}`, 'h2').at(-1))).toEqual(strings.intro.steps.map(({ title }) => title));
     expect(texts('işaret sayfası: lezzet formu, mekân kutusuyla', 'label')).toContain(strings.mark.markVenueToo);
     expect(texts('işaret sayfası: yeni ziyaret formu', 'textarea')).toHaveLength(1);
+    for (const [state, pressed] of [['yeni ziyaret formu', 'false'], ['tarihsiz ziyaretin formu', 'true']]) {
+      const chip = descendants(rootOf(`işaret sayfası: ${state}`)).find((item) => textOf(item) === strings.mark.noDate);
+      expect(chip?.attrs['aria-pressed'], state).toBe(pressed);
+    }
+    for (const state of ['journal: yalnızca tarihsiz ziyaretler', 'record: yer, tarihsiz ziyaretli', 'işaret sayfası: tarihsiz kayıt']) {
+      expect(textOf(rootOf(state)), state).toContain(strings.mark.unknownDate);
+    }
     for (const [state] of SCREENS.nearby) {
       expect(texts(`nearby: ${state}`, 'p'), state).toContain(strings.discover.dailyLabel);
     }

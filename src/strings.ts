@@ -32,6 +32,8 @@ const MARK_VERBS = { yer: 'gittim', lezzet: 'yedim', mekan: 'gittim' } as const 
 
 // Birden çok ziyarette sayı: "2 kez".
 const visitTimes = (count: number) => `${count} kez`;
+// Tarihi olmayan ziyaret: satırlarda ve işaret sayfasının özetinde.
+const UNKNOWN_DATE = 'Tarihi bilinmiyor';
 
 // Beş üzerinden puan: "4/5".
 const ratingOutOfFive = (rating: number) => `${rating}/5`;
@@ -319,7 +321,9 @@ export const strings = {
     markedLabel: (name: string, type: RecordType) => `${name}: ${MARK_VERBS[type]} olarak işaretli, seçenekleri aç`,
     dateLabel: 'TARİH',
     // Tarihi olmayan ziyarette tarihin yerine yazılır.
-    unknownDate: 'Tarihi bilinmiyor',
+    unknownDate: UNKNOWN_DATE,
+    // Formda tarih alanının altındaki çip: seçiliyken ziyaretin tarihi bilinmiyordur.
+    noDate: 'Tarihini hatırlamıyorum',
     noteLabel: 'NOT',
     notePlaceholder: 'Kısa bir not düş',
     // İşaret sayfası.
@@ -329,11 +333,14 @@ export const strings = {
     >,
     wishedOn: (date: string) => `İstek listende${SEPARATOR}${date}`,
     unwish: 'İstekten çıkar',
-    // "Son: 14.08.2026 · 4/5 · 2 kez"; puan yoksa ve tek ziyarette o parçalar yazılmaz.
-    lastVisit: (date: string, rating: number | undefined, count: number) =>
-      [`Son: ${date}`, ...(rating === undefined ? [] : [ratingOutOfFive(rating)]), ...(count > 1 ? [visitTimes(count)] : [])].join(
-        SEPARATOR,
-      ),
+    // "Son: 14.08.2026 · 4/5 · 2 kez"; puan yoksa ve tek ziyarette o parçalar yazılmaz. Tarihi olmayan ziyarette
+    // "Tarihi bilinmiyor · 4/5 · 2 kez".
+    lastVisit: (date: string | undefined, rating: number | undefined, count: number) =>
+      [
+        date === undefined ? UNKNOWN_DATE : `Son: ${date}`,
+        ...(rating === undefined ? [] : [ratingOutOfFive(rating)]),
+        ...(count > 1 ? [visitTimes(count)] : []),
+      ].join(SEPARATOR),
     addAnotherVisit: 'Bir ziyaret daha ekle',
     openRecord: 'Kaydı aç',
     savedToday: 'Bugünün tarihiyle kaydedildi',
@@ -357,6 +364,8 @@ export const strings = {
     visitsListLabel: 'Ziyaretler',
     // Ziyaret satırında tarihin ardından yalnızca ekran okuyucuya okunur: "14.08.2026 ziyaretini düzenle".
     editVisitSpoken: 'ziyaretini düzenle',
+    // Tarihi olmayan satırda: "Tarihi bilinmiyor, ziyareti düzenle".
+    editUndatedVisitSpoken: ', ziyareti düzenle',
     addVisit: 'Yeni ziyaret ekle',
     again: {
       yer: 'Tekrar gider miyim?',
