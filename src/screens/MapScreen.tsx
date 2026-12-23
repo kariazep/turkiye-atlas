@@ -1,7 +1,9 @@
 import { useLayoutEffect, useRef, type RefObject } from 'react';
 import { Chip, ChipGroup } from '../components/Chip';
+import { RecordRow } from '../components/RecordRow';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
 import { countRecords, getAtlas, sortByName } from '../data/atlas/lookup';
+import { stopsOf } from '../data/atlas/stops';
 import type { AtlasFile } from '../data/atlas/types';
 import { neighborsOf } from '../data/provinceGraph';
 import { provinces, type Province } from '../data/provinces';
@@ -13,11 +15,12 @@ import { TEXT_SCALES } from '../lib/map/constants';
 import { neighborhoodOf } from '../lib/map/neighborhood';
 import { useMapView } from '../lib/mapViewState';
 import { Link } from '../lib/navigation';
-import { appearanceOf } from '../lib/prefs/prefs';
+import { appearanceOf, routeOf } from '../lib/prefs/prefs';
 import { usePrefs } from '../lib/prefs/react';
-import { DEFAULT_SECTION, type Route } from '../lib/route';
+import { CORRIDOR_ROUTE, DEFAULT_SECTION, ITINERARY_ROUTE, type Route } from '../lib/route';
 import { toUpperTr } from '../lib/turkish';
 import { strings } from '../strings';
+import { routeSummary } from './itinerary/routeText';
 
 const BUTTON = 'flex min-h-touch w-full items-center justify-center rounded-full px-margin py-2 font-sans text-body font-semibold';
 
@@ -96,10 +99,23 @@ export function MapScreen() {
               <Neighbors plate={mapProvince} onSelect={select} />
             </div>
           )}
+          <Entries />
           <p className="px-margin pt-3 font-sans text-meta text-ink-muted">{strings.map.source}</p>
         </>
       ) : null}
     </Screen>
+  );
+}
+
+// Haritanın altından açılan ekranlar; her satırda ekranın adı ve ek bilgisi.
+function Entries() {
+  const { prefs } = usePrefs();
+  const stops = stopsOf(routeOf(prefs).stops);
+  return (
+    <ul className="mt-5 border-y border-divider">
+      <RecordRow to={ITINERARY_ROUTE} name={strings.itinerary.title} meta={stops.length === 0 ? strings.itinerary.none : routeSummary(stops)} wrapMeta />
+      <RecordRow to={CORRIDOR_ROUTE} name={strings.corridor.title} meta={strings.corridor.entryMeta} wrapMeta />
+    </ul>
   );
 }
 

@@ -4,7 +4,10 @@ import {
   CHECK_TIMEOUT_MS,
   LOCATE_TIMEOUT_MS,
   STALE_AFTER_MS,
-  createLocationController, isDefaultFilters, type LocationState } from './controller';
+  createLocationController,
+  type LocationState,
+} from './controller';
+import { isDefaultFilters } from '../../data/atlas/nearby';
 import { LocationSourceError, type Fix, type LocationErrorKind, type LocationSource, type PermissionCheck } from './source';
 
 const ELAZIG: Fix = { lat: 38.6748, lon: 39.2225, accuracy: 12 };

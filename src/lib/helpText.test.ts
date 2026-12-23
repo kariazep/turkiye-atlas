@@ -3,8 +3,11 @@ import { describe, expect, it } from 'vitest';
 import guide from '../../docs/KULLANIM.md?raw';
 import { strings } from '../strings';
 import { parseHelpText, type HelpSpan } from './helpText';
+import { NEAR_OPTIONS } from './corridor';
 import { LIST_SPREAD_KM } from './map/constants';
+import { MAX_STOPS_PER_LINK } from './maps';
 import { MAX_RECENT_SEARCHES } from './prefs/prefs';
+import { MAX_ROUTE_STOPS } from './prefs/savedRoute';
 import { MIN_TEXT_WORD_LENGTH } from './searchCore';
 import { ROW_STEP } from './searchState';
 import { toUpperTr } from './turkish';
@@ -167,6 +170,23 @@ describe('docs/KULLANIM.md', () => {
     expect(missing('Ekranlar', [openProvinceMap, backToTurkey, toUpperTr(neighbors), `“${list}” ve “${map}”`])).toEqual([]);
     expect(missing('Haritalar ve yol tarifi', [strings.record.openInOtherMap])).toEqual([]);
     expect(section('Uygulamanın saklamadıkları')).toMatch(/“Harita” görünümü, haritadaki yaklaşma[^.]*unutulur/);
+  });
+
+  it('Rotam ve Yol üstü: düğmelerin adları, sınırlar; rota yedeğe girmez, güzergâh yaklaşıktır, konum gönderilmez', () => {
+    const section = (title: string) => guide.split(`## ${title}\n`)[1].split('\n## ')[0];
+    const missing = (title: string, names: string[]) => names.filter((name) => !section(title).includes(`“${name}”`));
+    const { itinerary, corridor } = strings;
+    const buttons = [itinerary.addStops, itinerary.sort, itinerary.startLabel, ...Object.values(itinerary.starts), itinerary.removeVisited, itinerary.journalLink(6)];
+    const choices = [corridor.from, corridor.to, corridor.addProvince, corridor.backToSuggestion, corridor.nearLabel];
+    expect(missing('Ekranlar', [...buttons, ...choices])).toEqual([]);
+    expect(section('Ekranlar')).toContain(`en çok ${MAX_ROUTE_STOPS} durak`);
+    expect(section('Ekranlar')).toContain(`${NEAR_OPTIONS.slice(0, -1).join(', ')} ya da ${NEAR_OPTIONS.at(-1)} km`);
+    expect(section('Ekranlar')).toMatch(/Güzergâh yaklaşıktır/);
+    expect(missing('Haritalar ve yol tarifi', [itinerary.openInMaps, itinerary.linkPart(1, 1, MAX_STOPS_PER_LINK)])).toEqual([]);
+    expect(section('Haritalar ve yol tarifi')).toMatch(/Bulunduğun yeri uygulama hiçbir durumda göndermez/);
+    expect(section('Yedek alma alışkanlığı')).toMatch(/Rotam yedeğe girmez/);
+    expect(section('Uygulamanın saklamadıkları')).toMatch(/Yol üstü seçimlerin uygulama kapanınca unutulur/);
+    expect(section('Uygulamanın saklamadıkları')).toMatch(/Rotan telefonda kalır[^.]*yedeğe girmez[^.]*silersen gider/);
   });
 
   it('Arama bölümü sonuç gruplarını, sıralamaları ve sayıları ekrandaki adlarıyla yazar', () => {

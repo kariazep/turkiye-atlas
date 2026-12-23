@@ -1,5 +1,5 @@
-// Ayar dosyasının denetleyicisi: açılışta bir kez okur; son yedeği, görünümü, tanıtımın görüldüğünü ve son aramaları
-// yazar. Defterden bağımsızdır; buradaki hiçbir dosya hatası yukarı çıkmaz. Yazılamayan yedek kaydı duruma da
+// Ayar dosyasının denetleyicisi: açılışta bir kez okur; son yedeği, görünümü, tanıtımın görüldüğünü, son aramaları ve
+// Rotam'ı yazar. Defterden bağımsızdır; buradaki hiçbir dosya hatası yukarı çıkmaz. Yazılamayan yedek kaydı duruma da
 // yansımaz; yazılamayan öteki seçimler o oturumda geçerli kalır.
 // Okunamayan dosyaya hiçbir şey yazılmaz, yoksa içindeki ayarlar silinirdi: ekranlar boş ayarla sürer, değişiklikler
 // bellekte bekler. Her değişiklik ve her load() yeniden okumayı dener; okununca bekleyenler dosyadaki ayarın üstüne
@@ -14,11 +14,14 @@ import {
   fingerprint,
   parsePrefs,
   recentSearchText,
+  routeOf,
   serializePrefs,
   withAppearance,
+  withRoute,
   type Appearance,
   type Prefs,
 } from './prefs';
+import type { SavedRoute } from './savedRoute';
 
 export const PREFS_FILE = 'ayarlar.json';
 
@@ -37,6 +40,9 @@ export interface PrefsController {
   addRecentSearch(query: string): Promise<void>;
   // Son aramaları hemen siler, sonra yazar. Hiçbir zaman hata fırlatmaz.
   clearRecentSearches(): Promise<void>;
+  // Rotayı verilen işlemle (savedRoute.ts) hemen değiştirir, sonra yazar. Dosya sonradan okunursa işlem oradaki rotaya
+  // yeniden uygulanır. Hiçbir zaman hata fırlatmaz.
+  editRoute(edit: (route: SavedRoute) => SavedRoute): Promise<void>;
 }
 
 type Edit = (prefs: Prefs) => Prefs;
@@ -157,5 +163,7 @@ export function createPrefsController(adapter: FileAdapter, initialPrefs: Prefs 
       recentSearchText(query) === null ? Promise.resolve() : change((prefs) => addRecentSearch(prefs, query)),
 
     clearRecentSearches: () => change(clearRecentSearches),
+
+    editRoute: (edit) => change((prefs) => withRoute(prefs, edit(routeOf(prefs)))),
   };
 }

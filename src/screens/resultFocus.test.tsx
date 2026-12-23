@@ -1,4 +1,4 @@
-// Yakınımda ve Ara: sonuç sayısının (ilk sayı dahil) ekran okuyucuya duyurulması, "Süzgeçleri sıfırla"dan ve aramayı temizledikten
+// Yakınımda, Ara ve Yol üstü: sonuç sayısının (ilk sayı dahil) ekran okuyucuya duyurulması, "Süzgeçleri sıfırla"dan ve aramayı temizledikten
 // sonraki odak. Gerçek react-dom istemcisi küçük bir DOM taklidiyle çalışır; ekran okuyucunun okuyuşu telefonda denenir.
 import { act, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -9,9 +9,12 @@ import { JournalProvider } from '../lib/journal/react';
 import { IDLE_STATE, createLocationController, type LocationController, type LocationState } from '../lib/location/controller';
 import { LocationProvider } from '../lib/location/react';
 import type { LocationSource } from '../lib/location/source';
+import { MapViewProvider, createMapViewStore } from '../lib/mapViewState';
+import { suggestChain } from '../lib/corridor';
 import { DEFAULT_ATLAS_FILTERS, type AtlasFilters } from '../lib/searchFilters';
 import { SearchProvider, createSearchStore } from '../lib/searchState';
 import { strings } from '../strings';
+import { CorridorScreen } from './CorridorScreen';
 import { NearbyScreen } from './NearbyScreen';
 import { SearchScreen } from './SearchScreen';
 
@@ -131,6 +134,27 @@ describe('ilk sonuç sayısının duyurulması', () => {
     expect(region.textContent).toMatch(/^[1-9]\d* SONUÇ$/);
     const writes = countWrites(region);
     act(() => store.setQuery('köfte'));
+    expect(writes()).toBe(0);
+  });
+
+  it('Yol üstü: bölge iki il seçilmeden de belgededir ve boştur; güzergâh seçilince aynı bölge sayıyı yazar', () => {
+    const store = createMapViewStore();
+    show(
+      <LocationProvider initialState={IDLE_STATE}>
+        <MapViewProvider store={store}>
+          <CorridorScreen />
+        </MapViewProvider>
+      </LocationProvider>,
+    );
+    const [region, ...others] = live();
+    expect(others).toEqual([]);
+    expect(region.textContent).toBe('');
+    act(() => store.setCorridor({ from: 23, to: 6, chain: suggestChain(23, 6) }));
+    expect(live()).toHaveLength(1);
+    expect(live()[0] === region).toBe(true);
+    expect(region.textContent).toMatch(/^[1-9]\d* KAYIT · YAKLAŞIK \d+ KM$/);
+    const writes = countWrites(region);
+    act(() => store.setCorridor({ view: 'list', rowLimit: 120 }));
     expect(writes()).toBe(0);
   });
 });

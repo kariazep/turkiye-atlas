@@ -24,6 +24,14 @@ const FAQ: [question: string, answer: string][] = [
     'Haritada neden sokaklar ve yollar yok?',
     "Uygulamanın içinde sokak haritası yoktur; il ve ilçe sınırlarının çizimi ve üstünde kayıtlar vardır, bu yüzden internetsiz çalışır. Sokakları görmek için kayıt sayfasındaki “Haritalar'da aç” ya da “Başka harita uygulamasında aç”ı kullan.",
   ],
+  [
+    'Rotam yedeğe giriyor mu?',
+    'Hayır. Rota yalnızca bu telefonda durur; yedek almak ya da geri yüklemek onu değiştirmez, uygulamayı silersen gider. İstek listen yedekte olduğu için rotayı yeniden kurabilirsin.',
+  ],
+  [
+    'Yol üstü gerçek yolu mu gösteriyor?',
+    'Hayır. Güzergâh il merkezlerini düz çizgiyle birleştirir; senin yolun başka illerden geçebilir. Geçmediğin ili çıkar, “İl ekle” ile geçtiğin ili ekle. Yolu ve süreyi Google Haritalar gösterir.',
+  ],
   ['Bir bilgi yanlışsa ne yaparım?', 'Kayıt sayfasının altındaki “Hata bildir”e dokun; bildirim için GitHub hesabı gerekir.'],
   ['Koyu tema ve yazı boyu nereden değişir?', "Ayarlar'daki GÖRÜNÜM bölümünden."],
   ['Yeni sürümü nasıl kurarım?', 'Yeni APK dosyasını indir ve “Güncelle”ye dokun; kayıtların yerinde kalır.'],

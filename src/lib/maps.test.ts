@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { buildGeoUri, buildMapsDirectionsUrl, buildMapsSearchUrl, mapsQueryFor } from './maps';
+import { stopIndex, stopsOf } from '../data/atlas/stops';
+import { linkParts } from './itinerary';
+import { CENTER, FROM_FIRST } from './itinerary.sample.testHelper';
+import { MAX_STOPS_PER_LINK, buildGeoUri, buildMapsDirectionsUrl, buildMapsRouteUrl, buildMapsSearchUrl, mapsQueryFor } from './maps';
+import { MAX_ROUTE_STOPS } from './prefs/savedRoute';
 
 describe('buildMapsSearchUrl', () => {
   it('resmî arama biçimini birebir üretir', () => {
@@ -101,5 +105,56 @@ describe('buildGeoUri', () => {
     expect(buildGeoUri(38.123456789, 39.9999999, 'A')).toBe('geo:38.123457,40?q=38.123457,40(A)');
     expect(buildGeoUri(0.000001, 0.0000001, 'A')).toBe('geo:0.000001,0?q=0.000001,0(A)');
     expect(buildGeoUri(-0.0000001, -39.5, 'A')).toBe('geo:0,-39.5?q=0,-39.5(A)');
+  });
+});
+
+describe('buildMapsRouteUrl', () => {
+  const stops = stopsOf(FROM_FIRST);
+  const BASE = 'https://www.google.com/maps/dir/?api=1&destination=38.99365%2C39.88887&waypoints=';
+  const BETWEEN = '38.73611%2C39.28276%7C38.80803%2C38.7567%7C38.48508%2C39.4043%7C38.70218%2C39.95351';
+
+  it('bulunulan yerden: başlangıç yazılmaz, son durak varıştır, ötekiler sırayla ara duraktır', () => {
+    expect(buildMapsRouteUrl(stops, false)).toBe(`${BASE}38.70343%2C39.25764%7C${BETWEEN}`);
+  });
+
+  it('ilk duraktan: ilk durak ara duraklardan çıkar, başlangıç olur', () => {
+    expect(buildMapsRouteUrl(stops, true)).toBe(`${BASE}${BETWEEN}&origin=38.70343%2C39.25764`);
+  });
+
+  it('tek durakta yalnızca varış, iki durakta ilk duraktan yalnızca varış ve başlangıç vardır', () => {
+    const paramsOf = (count: number, fromFirst: boolean) => [...new URL(buildMapsRouteUrl(stops.slice(0, count), fromFirst)).searchParams.keys()];
+    expect(paramsOf(1, false)).toEqual(['api', 'destination']);
+    expect(paramsOf(1, true)).toEqual(['api', 'destination']);
+    expect(paramsOf(2, true)).toEqual(['api', 'destination', 'origin']);
+    expect(paramsOf(2, false)).toEqual(['api', 'destination', 'waypoints']);
+  });
+
+  it('en uzun rotanın hiçbir bölümü 9 ara durağı ve 2.048 karakteri geçmez; durakların hepsi bir kez yazılır', () => {
+    // En uzun yazılan koordinatlar (6 ondalık).
+    const long = [...stopIndex().values()].slice(0, MAX_ROUTE_STOPS).map((stop, index) => ({ ...stop, lat: 38.123451 + index / 1000, lon: 39.654321 + index / 1000 }));
+    for (const fromFirst of [false, true]) {
+      const urls = linkParts(long).map((part, index) => buildMapsRouteUrl(part.stops, fromFirst && index === 0));
+      expect(urls).toHaveLength(Math.ceil(MAX_ROUTE_STOPS / MAX_STOPS_PER_LINK));
+      const points = urls.flatMap((url) => {
+        const params = new URL(url).searchParams;
+        const waypoints = params.get('waypoints')?.split('|') ?? [];
+        expect(waypoints.length).toBeLessThanOrEqual(9);
+        expect(url.length).toBeLessThanOrEqual(2048);
+        return [params.get('origin') ?? [], waypoints, params.get('destination') ?? []].flat();
+      });
+      expect(points).toEqual(long.map(({ lat, lon }) => `${Number(lat.toFixed(6))},${Number(lon.toFixed(6))}`));
+      expect(urls.filter((url) => url.includes('origin='))).toHaveLength(fromFirst ? 1 : 0);
+    }
+  });
+
+  it('yalnızca verilen durakların koordinatı geçer; konum yazılmaz', () => {
+    for (const fromFirst of [false, true]) {
+      const url = buildMapsRouteUrl(stops, fromFirst);
+      const numbers = decodeURIComponent(url).match(/\d+\.\d+/g) ?? [];
+      expect(new Set(numbers.map(Number))).toEqual(new Set(stops.flatMap(({ lat, lon }) => [lat, lon])));
+      expect(url).not.toContain(String(CENTER.lat));
+      expect(url).not.toContain(String(CENTER.lon));
+      expect(url).not.toContain('travelmode');
+    }
   });
 });

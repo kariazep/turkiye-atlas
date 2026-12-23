@@ -32,15 +32,15 @@ const artIn = (markup: string) => NAMES.filter((name) => markup.includes(markupO
 // Çizimin hemen ardından gelen başlık ve cümle.
 const textAfterArt = (markup: string, name: ArtName) => {
   const rest = markup.slice(markup.indexOf(markupOf(name)) + markupOf(name).length);
-  return /^<h2 [^>]*>([^<]*)<\/h2><p [^>]*>([^<]*)<\/p>/.exec(rest)?.slice(1);
+  return /^<h2 [^>]*>([^<]*)<\/h2><p [^>]*>([^<]*)<\/p>/.exec(rest)?.slice(1).map((text) => text.replaceAll('&#x27;', "'"));
 };
 
-// Metinler çizimlerden önceki sürümden birebir; strings.ts'ten okunmaz ki değişiklik fark edilsin.
+// Metinler çizimlerden önceki sürümden birebir (konum cümlesi sonradan genişledi); strings.ts'ten okunmaz ki değişiklik fark edilsin.
 const JOURNAL_TEXT = ['Defterin boş', 'Gittiğin yeri ya da yediğin lezzeti işaretlediğinde burada görünür.'];
 const WISHES_TEXT = ['İstek listen boş', 'Gitmek ya da tatmak istediğin kaydın dairesine dokunup listene ekle.'];
 const NEARBY_TEXT = [
   'Yakındaki yerleri görmek için konumunu kullan',
-  'Konumun yalnızca mesafeleri hesaplamak ve yerini haritada göstermek için, uygulama açıkken kullanılır. Kaydedilmez, hiçbir yere gönderilmez.',
+  "Konumun yalnızca uygulama açıkken kullanılır: mesafeleri hesaplamak, yerini haritada göstermek, Rotam'ı sıralamak ve Yol üstü'nde başlangıç ilini seçmek için. Kaydedilmez, hiçbir yere gönderilmez.",
 ];
 const SEARCH_TEXT = ['Sonuç yok', 'Başka bir yazımla dene.'];
 const SEARCH_FILTERED_TEXT = ['Sonuç yok', 'Başka bir yazımla dene ya da süzgeçleri sıfırla.'];

@@ -44,6 +44,12 @@ describe('il komşulukları', () => {
     expect(neighborsOf(23)).toEqual([12, 21, 24, 44, 62]);
   });
 
+  it('İstanbul ile Kırklareli komşu değildir; ikisi de Tekirdağ ile komşudur', () => {
+    expect(neighborsOf(34)).toEqual([41, 59]);
+    expect(neighborsOf(39)).toEqual([22, 59]);
+    expect(neighborsOf(59)).toEqual([17, 22, 34, 39]);
+  });
+
   it('bilinmeyen plakada boş liste verir', () => {
     expect(neighborsOf(82)).toEqual([]);
   });

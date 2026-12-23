@@ -38,6 +38,37 @@ const HIGH_UI_PAIRS = [
   ['divider', 'paper-alt'],
 ];
 
+
+// Haritanın parçaları. Altlık "paper-alt", il sınırının dışı "paper"dır; iğnenin ve kümenin kendi dolgusu vardır.
+// Parçaların bu adları kullandığını src/components/mapView.test.tsx sınar.
+const GROUNDS = ['paper-alt', 'paper'];
+const onGrounds = (part, color) => GROUNDS.map((ground) => [part, color, ground]);
+// [parça, yazı, zemin]
+const MAP_TEXTS = [
+  ['küme sayısı', 'ink', 'paper-alt'],
+  ['durak numarası, gitmedim ve istiyorum', 'ink', 'paper'],
+  ['durak numarası, gittim', 'on-accent', 'accent'],
+  ...onGrounds('ilçe ve il adı', 'ink-muted'),
+  ['Harita sekmesinde boyasız ilin adı', 'ink', 'paper-alt'],
+  ['Harita sekmesinde boyalı ilin adı', 'on-accent', 'accent'],
+  ['ölçek yazısı', 'ink', 'paper'],
+];
+// [parça, renk, zemin]
+const MAP_SHAPES = [
+  ...onGrounds('gitmedim iğnesinin çerçevesi', 'ink'),
+  ['gitmedim ve istiyorum iğnesinin simgesi', 'ink', 'paper'],
+  ...onGrounds('istiyorum iğnesinin çerçevesi ve köşe noktası', 'accent'),
+  ...onGrounds('gittim iğnesinin dolgusu', 'accent'),
+  ['gittim iğnesinin simgesi', 'on-accent', 'accent'],
+  ...onGrounds('kümenin çerçevesi', 'ink'),
+  ...onGrounds('seçili halka', 'ink'),
+  ...onGrounds('konum noktası ve halkası', 'accent'),
+  ...onGrounds('kesikli çizgi ve daire', 'ink'),
+  ...onGrounds('ilin ve seçili ilçenin dış çizgisi', 'ink'),
+  ['il merkezinin karesi', 'ink', 'paper-alt'],
+  ['ölçek çubuğu', 'ink', 'paper'],
+];
+
 const cases = Object.keys(PALETTE_SELECTORS).flatMap((name) => {
   const high = name.endsWith('High');
   return [
@@ -45,6 +76,17 @@ const cases = Object.keys(PALETTE_SELECTORS).flatMap((name) => {
     ...[...UI_PAIRS, ...(high ? HIGH_UI_PAIRS : [])].map((pair) => [name, ...pair, 3]),
   ];
 });
+
+const mapCases = Object.keys(PALETTE_SELECTORS).flatMap((name) => [
+  ...MAP_TEXTS.map((item) => [name, ...item, name.endsWith('High') ? 7 : 4.5]),
+  ...MAP_SHAPES.map((item) => [name, ...item, 3]),
+]);
+
+function expectContrast(name, front, back, minimum) {
+  const palette = paletteOf(name);
+  const ratio = contrast(palette[front], palette[back]);
+  expect(ratio, `${name}: ${front} ${palette[front]} / ${back} ${palette[back]}`).toBeGreaterThanOrEqual(minimum);
+}
 
 describe('kontrast', () => {
   it('oran bilinen örneklerde doğrudur', () => {
@@ -55,8 +97,10 @@ describe('kontrast', () => {
   });
 
   it.each(cases)('%s: %s ile %s en az %s', (name, front, back, minimum) => {
-    const palette = paletteOf(name);
-    const ratio = contrast(palette[front], palette[back]);
-    expect(ratio, `${name}: ${front} ${palette[front]} / ${back} ${palette[back]}`).toBeGreaterThanOrEqual(minimum);
+    expectContrast(name, front, back, minimum);
+  });
+
+  it.each(mapCases)('harita, %s: %s (%s ile %s) en az %s', (name, _part, front, back, minimum) => {
+    expectContrast(name, front, back, minimum);
   });
 });

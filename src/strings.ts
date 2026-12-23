@@ -18,7 +18,9 @@ import type { NearbyFilters } from './data/atlas/nearby';
 import type { BackupError } from './lib/backup/backup';
 import type { JournalNotice, UndoLabel } from './lib/journal/controller';
 import type { JournalList } from './lib/journalViewState';
+import { groupThousands } from './lib/distance';
 import type { MarkAction } from './lib/map/zoom';
+import type { RouteStart } from './lib/prefs/savedRoute';
 import type { StatusFilter } from './lib/search';
 import type { MatchTier } from './lib/searchCore';
 import type { RecordType, Section } from './lib/route';
@@ -153,7 +155,7 @@ export const strings = {
     goToProvinces: 'İllere git',
     prompt: {
       title: 'Yakındaki yerleri görmek için konumunu kullan',
-      body: 'Konumun yalnızca mesafeleri hesaplamak ve yerini haritada göstermek için, uygulama açıkken kullanılır. Kaydedilmez, hiçbir yere gönderilmez.',
+      body: "Konumun yalnızca uygulama açıkken kullanılır: mesafeleri hesaplamak, yerini haritada göstermek, Rotam'ı sıralamak ve Yol üstü'nde başlangıç ilini seçmek için. Kaydedilmez, hiçbir yere gönderilmez.",
       action: 'Konumu kullan',
     },
     denied: {
@@ -451,6 +453,75 @@ export const strings = {
     // Ölçek çubuğu: "500 m", "5 km".
     scale: (meters: number) => (meters < 1000 ? `${meters} m` : `${meters / 1000} km`),
   },
+  // Rotam: isteklerden kurulan tek rota.
+  itinerary: {
+    title: 'Rotam',
+    // "6 durak · kuş uçuşu 204 km"; ekranın üst etiketinde büyük harfle. Tek durakta uzaklık yoktur (null).
+    summary: (stops: number, distance: string | null) =>
+      `${stops} durak${distance === null ? '' : `${SEPARATOR}kuş uçuşu ${distance}`}`,
+    // Harita sekmesindeki satırda, durak yokken.
+    none: 'Boş',
+    // Defterim'de İstediklerim'in başındaki bağlantı: "Rotam (6 durak)".
+    journalLink: (stops: number) => (stops === 0 ? 'Rotam' : `Rotam (${stops} durak)`),
+    startLabel: 'Başlangıç',
+    starts: { here: 'Bulunduğum yer', first: 'İlk durak' } satisfies Record<RouteStart, string>,
+    sort: 'Yeniden sırala',
+    listLabel: 'Duraklar',
+    // Durağın bir öncekine uzaklığı: "4,2 km sonra".
+    leg: (distance: string) => `${distance} sonra`,
+    moveUp: (name: string) => `${name}: yukarı taşı`,
+    moveDown: (name: string) => `${name}: aşağı taşı`,
+    openInMaps: "Google Haritalar'da aç",
+    // "1. bölüm: 1 ile 10. duraklar", "2. bölüm: 11. durak".
+    linkPart: (part: number, from: number, to: number) =>
+      `${part}. bölüm: ${from === to ? `${to}. durak` : `${from} ile ${to}. duraklar`}`,
+    addStops: 'İstediklerimden durak ekle',
+    removeVisited: 'Gidilenleri çıkar',
+    empty: 'Rotan boş. İstediklerinden durak ekle.',
+    straightLine: 'Uzaklıklar kuş uçuşudur. Yolu ve süreyi Google Haritalar hesaplar.',
+    lineNote: 'Kesikli çizgi durakları sırasıyla bağlar; yol değildir.',
+    // Durak seçimi sayfası.
+    sheetTitle: 'Durak seç',
+    // Başlığı büyük harfle yazılır: "ROTADAKİLER".
+    inRoute: 'Rotadakiler',
+    add: 'Ekle',
+    remove: 'Çıkar',
+    addLabel: (name: string) => `${name}: rotaya ekle`,
+    removeLabel: (name: string) => `${name}: rotadan çıkar`,
+    close: 'Kapat',
+    unlocated: 'Lezzetler ve haritada yeri olmayan mekânlar rotaya eklenemez.',
+    full: (max: number) => `Rota en çok ${max} durak alır.`,
+    noWishes:
+      "İstek listende haritada yeri olan kayıt yok. Bir yerin ya da mekânın dairesine dokunup İstiyorum'u seç.",
+  },
+  // Yol üstü (iki il arasındaki güzergâha yakın kayıtlar). Çiplerin metinleri Yakınımda'dakilerle ortaktır.
+  corridor: {
+    title: 'Yol üstü',
+    // Harita sekmesindeki giriş satırının ek bilgisi.
+    entryMeta: 'İki il arasında, yol boyunca kayıtlar',
+    // "74 KAYIT · YAKLAŞIK 636 KM".
+    countLabel: (count: number, km: number) => `${count} KAYIT${SEPARATOR}YAKLAŞIK ${groupThousands(Math.round(km))} KM`,
+    from: 'Nereden',
+    to: 'Nereye',
+    choose: 'İl seç',
+    prompt: 'Nereden nereye gittiğini seç; yol boyunca atlastaki kayıtları göstereyim.',
+    // Zincirdeki illerin listesinin erişilebilir adı.
+    chainLabel: 'Güzergâhtaki iller',
+    removeProvince: (name: string) => `${name}: güzergâhtan çıkar`,
+    addProvince: 'İl ekle',
+    backToSuggestion: 'Öneriye dön',
+    nearLabel: 'Güzergâha yakınlık',
+    nearOption: (km: number) => `${km} km`,
+    // Grup başlığı "MALATYA · 8", listesinin okunuşu "Yol üstü, Malatya".
+    groupLabel: (name: string, count: number) => `${toUpperTr(name)}${SEPARATOR}${count}`,
+    groupListLabel: (name: string) => `Yol üstü, ${name}`,
+    // "81. km · güzergâhtan 1,4 km · Tarihî alan ve yapı".
+    rowMeta: (km: number, distance: string, kindName: string) =>
+      `${km}. km${SEPARATOR}güzergâhtan ${distance}${SEPARATOR}${kindName}`,
+    note: 'Güzergâh, il merkezlerini birleştiren çizgidir; gerçek yol değildir.',
+    empty: 'Bu güzergâhta seçtiğin yakınlıkta kayıt yok.',
+    widen: 'Yakınlığı 50 km yap',
+  },
   journal: {
     title: 'Defterim',
     // "12 İŞARET · 4 İSTEK".
@@ -626,6 +697,16 @@ export const strings = {
           "Uygulamanın içinde sokak haritası yoktur; il ve ilçe sınırlarının çizimi ve üstünde kayıtlar vardır, bu yüzden internetsiz çalışır. Sokakları görmek için kayıt sayfasındaki “Haritalar'da aç” ya da “Başka harita uygulamasında aç”ı kullan.",
       },
       {
+        question: 'Rotam yedeğe giriyor mu?',
+        answer:
+          'Hayır. Rota yalnızca bu telefonda durur; yedek almak ya da geri yüklemek onu değiştirmez, uygulamayı silersen gider. İstek listen yedekte olduğu için rotayı yeniden kurabilirsin.',
+      },
+      {
+        question: 'Yol üstü gerçek yolu mu gösteriyor?',
+        answer:
+          'Hayır. Güzergâh il merkezlerini düz çizgiyle birleştirir; senin yolun başka illerden geçebilir. Geçmediğin ili çıkar, “İl ekle” ile geçtiğin ili ekle. Yolu ve süreyi Google Haritalar gösterir.',
+      },
+      {
         question: 'Bir bilgi yanlışsa ne yaparım?',
         answer: 'Kayıt sayfasının altındaki “Hata bildir”e dokun; bildirim için GitHub hesabı gerekir.',
       },
@@ -646,15 +727,15 @@ export const strings = {
     data: [
       {
         name: 'Natural Earth',
-        text: 'Türkiye haritasındaki il sınırlarının çizimi. Kamu malı.',
+        text: "Türkiye haritasında ve geniş görünümlerde il sınırlarının çizimi; Yol üstü'nün kullandığı il komşulukları. Kamu malı.",
       },
       {
         name: 'OpenStreetMap',
-        text: 'Yer ve mekânların bir kısmının koordinatı ve adresi; il haritalarındaki il ve ilçe sınırlarının çizimi. © OpenStreetMap katkıda bulunanlar, ODbL 1.0.',
+        text: 'Yer ve mekânların bir kısmının koordinatı ve adresi; yakın görünümlerde il ve ilçe sınırlarının çizimi. © OpenStreetMap katkıda bulunanlar, ODbL 1.0.',
       },
       {
         name: 'Wikidata',
-        text: 'Haritalardaki il merkezlerinin koordinatı. CC0 1.0.',
+        text: "Haritalardaki il merkezlerinin koordinatı; Yol üstü'nün güzergâhı bu noktalardan geçer. CC0 1.0.",
       },
     ],
     contentLabel: 'İÇERİK',
@@ -662,7 +743,7 @@ export const strings = {
       'Yer, lezzet ve mekân notları başka bir yerden kopyalanmadı; derlenen bilgiler kendi cümlelerimizle yazıldı.',
       'Her kaydın kaynakları, kaydın ayrıntısında “Kaynaklar” satırında yazar.',
       'Uygulamanın içinde sokak haritası yoktur; haritalar sınır çizimi ve kayıtların koordinatlarından oluşur.',
-      "Google Haritalar uygulamanın içinde kullanılmaz; “Haritalar'da aç” ve “Yol tarifi” yalnızca dış bağlantıdır ve Haritalar uygulamasında açılır. “Başka harita uygulamasında aç” da dış bağlantıdır; telefondaki harita uygulamana yalnızca kaydın adını ve koordinatını verir.",
+      "Google Haritalar uygulamanın içinde kullanılmaz; “Haritalar'da aç”, “Yol tarifi” ve Rotam'daki “Google Haritalar'da aç” yalnızca dış bağlantıdır ve Haritalar uygulamasında açılır. “Başka harita uygulamasında aç” da dış bağlantıdır; telefondaki harita uygulamana yalnızca kaydın adını ve koordinatını verir.",
     ],
     componentsLabel: 'AÇIK KAYNAK BİLEŞENLER',
     componentsListLabel: 'Açık kaynak bileşenler',

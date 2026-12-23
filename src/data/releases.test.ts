@@ -66,21 +66,30 @@ describe('releases.json', () => {
     });
   });
 
-  it('en üstte 1.11.1, altında 1.11.0 vardır; atlas verisi değişmediği için kayıt sayıları sıfırdır', () => {
-    expect(releases.slice(0, 2).map((release) => release.version)).toEqual(['1.11.1', '1.11.0']);
-    expect(releases[0]).toMatchObject({ version: '1.11.1', dataDate: '2026-12-22', added: 0, updated: 0 });
-    expect(releases[0].notes).toHaveLength(3);
+  it('en üstte 1.12.0, altında 1.11.1 vardır; atlas verisi değişmediği için kayıt sayıları sıfırdır', () => {
+    expect(releases.slice(0, 3).map((release) => release.version)).toEqual(['1.12.0', '1.11.1', '1.11.0']);
+    for (const release of releases.slice(0, 2)) {
+      expect(release).toMatchObject({ dataDate: '2026-12-22', added: 0, updated: 0 });
+      expect(release.notes).toHaveLength(3);
+    }
+  });
+
+  it('1.12.0 notları iki yeni ekranı adıyla anar; rotanın yedeğe girmediğini ve güzergâhın yol olmadığını söyler', () => {
+    const [{ notes }] = releases;
+    expect([strings.itinerary.title, strings.corridor.title].map((name, index) => notes[index].includes(`"${name}"`))).toEqual([true, true]);
+    expect(notes[0]).toMatch(/telefonda saklanır, yedeğe girmez/);
+    expect(notes[1]).toContain('gerçek yol değildir');
   });
 
   it('1.11.1 notları yeni düğmeleri ekrandaki adlarıyla anar', () => {
-    const [{ notes }] = releases;
+    const [, { notes }] = releases;
     const names = [strings.viewToggle.map, strings.map.openProvinceMap, strings.record.openInOtherMap];
     expect(names.map((name, index) => notes[index].includes(`"${name}"`))).toEqual([true, true, true]);
     expect(notes[0]).toContain('ilçe sınırları');
   });
 
   it('1.11.0 notları son aramaların telefonda saklandığını ve nasıl silindiğini söyler', () => {
-    const [, { notes }] = releases;
+    const [, , { notes }] = releases;
     expect(notes.filter((note) => note.includes(`son ${MAX_RECENT_SEARCHES} arama telefonda saklanır`))).toHaveLength(1);
     expect(notes.join(' ')).toContain(`"${strings.search.clearRecent}" ile silinir`);
   });

@@ -18,6 +18,7 @@ export class FakeNode {
   style = { setProperty: () => {} };
   listeners: { type: string; run: Listener; capture: boolean }[] = [];
   opener: FakeNode | null = null;
+  scrollTop = 0;
 
   constructor(nodeType: number, name: string) {
     this.nodeType = nodeType;
@@ -95,6 +96,9 @@ export class FakeNode {
     (bubbles ? path : [this]).forEach((node) => run(node, false));
     return event;
   }
+
+  // Yerleşim yoktur; kaydırmayı düzelten kodun testi yeri kendisi verir.
+  getBoundingClientRect() { return { top: 0 }; }
 
   // Kapalı <dialog>'un içi ve açık olanın dışı odaklanamaz.
   focus() {

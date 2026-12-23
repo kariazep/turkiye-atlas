@@ -43,7 +43,7 @@ interface MapViewProps<T extends MapEntry> {
   baseButton: { label: string; always?: boolean; onPress?: () => void };
   // İl haritasında çizgisi vurgulanacak ilçe; atlastaki adıyla.
   district?: string | null;
-  // İl çokgenli altlıkta adı önce yazılacak iller.
+  // İl çokgenli altlıkta adı önce yazılacak iller, öncelik sırasıyla.
   namedPlates?: readonly number[];
   // İşaretler simge yerine durak numarası taşır; entries durak sırasındadır.
   numbered?: boolean;
@@ -127,6 +127,16 @@ export function MapView<T extends MapEntry>({
       }
     }
   });
+  // Harita bütünüyle kalkınca da (yenilenen konumda kayıt kalmadı) odak görünüm düğmesine geçer. Ekran da kalkıyorsa
+  // düğme çoktan sökülmüştür; odağı yeni ekran alır.
+  useLayoutEffect(
+    () => () => {
+      if (focused.current !== null) {
+        returnFocusRef?.current?.focus({ preventScroll: true });
+      }
+    },
+    [returnFocusRef],
+  );
 
   // Duyuru yalnızca yaklaşma dokunuşundan gelir; bağlam değişince boşalır.
   const [announced, setAnnounced] = useState({ contextKey, text: '' });

@@ -91,6 +91,19 @@ describe('harita föyü', { timeout: SLOW }, () => {
     expect(svg).not.toMatch(/var\(|class=|undefined|NaN/);
   });
 
+  it("Rotam'ın haritasını çizer: durak sırasıyla numaralar, birleşen duraklar ve kesikli çizgi", () => {
+    const ids = ['harput-kalesi', 'buzluk-magarasi', 'keban-baraji', 'hazar-golu', 'palu-kalesi-ve-eski-palu', 'golan-kaplicalari'].map((id) => `23-${id}`);
+    const svg = sheet('--route', ids.join(','));
+    for (const text of ['6 KAYIT · 5 İŞARET', '>1+<', '>3<', '>4<', '>5<', '>6<']) {
+      expect(svg).toContain(text);
+    }
+    const [, points] = /<polyline points="([^"]+)"[^>]*stroke-dasharray/.exec(svg);
+    expect(points.split(' ')).toHaveLength(6);
+    expect(sheet('--route', ids[0])).not.toContain('<polyline');
+    expect(() => run('--route', `${ids[0]},23-yok`)).toThrow(/durak var: 23-yok/);
+    expect(() => run('23', '--route', ids[0])).toThrow(/Kullanım/);
+  });
+
   const near = ['--near', '38.6667,39.2167'];
 
   it('Yakınımda haritasını ekranın kayıtlarıyla çizer: konum noktası, yarıçap dairesi, il çokgenleri', () => {
@@ -115,9 +128,20 @@ describe('harita föyü', { timeout: SLOW }, () => {
     expect(svg).toContain(`d="${d}"`);
   });
 
+  it('Yol üstü haritasını ekranın zinciri ve kayıtlarıyla çizer: güzergâh çizgisi ve illerin adları', () => {
+    const svg = sheet('--corridor', '23,6');
+    for (const text of ['74 KAYIT · 4 İŞARET', '<polyline ', ...['Elazığ', 'Malatya', 'Sivas', 'Yozgat', 'Kırıkkale', 'Ankara'].map((name) => `>${name}<`)]) {
+      expect(svg).toContain(text);
+    }
+    expect(/points="([^"]+)"/.exec(svg)[1].split(' ')).toHaveLength(6);
+    // Çizgi adların altındadır: adı kesmez.
+    expect(svg.indexOf('<polyline ')).toBeLessThan(svg.indexOf('>Elazığ<'));
+    expect(svg).not.toMatch(/undefined|NaN/);
+  });
+
   it('bilinmeyen il ya da bölümde kullanımını söyler', async () => {
     const mixed = [['23', '--radius', '5'], ['23', '--neighbors', '--district', 'Palu'], [...near, '--neighbors'], [...near, '--district', 'Palu']];
-    for (const args of [['99'], ['99', '--neighbors'], ['23', 'lezzetler'], ['23', '--theme', 'mavi'], ['--near', '38.6'], ['--near', '38.6,39.2', '--radius', 'x'], ...mixed]) {
+    for (const args of [['99'], ['99', '--neighbors'], ['23', 'lezzetler'], ['23', '--theme', 'mavi'], ['--near', '38.6'], ['--near', '38.6,39.2', '--radius', 'x'], ['--corridor', '23'], ['--corridor', '23,99'], ['--corridor', '23,6', ...near], ['--corridor', '23,6', '--route', '23-harput-kalesi'], ...mixed]) {
       await expect(main(args), args.join(' ')).rejects.toThrow(/Kullanım: node scripts\/map-sheet\.ts/);
     }
   });

@@ -62,11 +62,10 @@ function segmentDistanceSq([px, py]: Point, [ax, ay]: Point, [bx, by]: Point): n
   return (ax + t * dx - px) ** 2 + (ay + t * dy - py) ** 2;
 }
 
-// Nokta çokgenin içinde mi (tek-çift kuralı) ve kenarlarına uzaklığının karesi ne?
-function measure(point: Point, rings: readonly Point[][]): { inside: boolean; distanceSq: number } {
-  const [px, py] = point;
+// Nokta halkaların içinde mi (tek-çift kuralı)? Harita adları çok sayıda alanı bununla dener; kenarlara uzaklık bu
+// yüzden ayrı hesaplanır.
+export function ringsContain(rings: readonly Point[][], [px, py]: Point): boolean {
   let inside = false;
-  let distanceSq = Infinity;
   for (const ring of rings) {
     for (let i = 0, j = ring.length - 1; i < ring.length; j = i, i += 1) {
       const [xi, yi] = ring[i];
@@ -74,14 +73,21 @@ function measure(point: Point, rings: readonly Point[][]): { inside: boolean; di
       if (yi > py !== yj > py && px < ((xj - xi) * (py - yi)) / (yj - yi) + xi) {
         inside = !inside;
       }
+    }
+  }
+  return inside;
+}
+
+// Noktanın halkaların kenarlarına uzaklığının karesi.
+function edgeDistanceSq(rings: readonly Point[][], point: Point): number {
+  let distanceSq = Infinity;
+  for (const ring of rings) {
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i, i += 1) {
       distanceSq = Math.min(distanceSq, segmentDistanceSq(point, ring[j], ring[i]));
     }
   }
-  return { inside, distanceSq };
+  return distanceSq;
 }
-
-// Nokta halkaların içinde mi?
-export const ringsContain = (rings: readonly Point[][], point: Point): boolean => measure(point, rings).inside;
 
 // Verilen harita için "koordinat bu ilin içinde mi" işlevini kurar. İl yolları ilk kullanımda bir kez çözülür.
 export function createProvinceContains({ projection, provinces }: ProvinceShapes): ProvinceContains {
@@ -94,8 +100,8 @@ export function createProvinceContains({ projection, provinces }: ProvinceShapes
       rings = parseRings(province.d);
       ringsByPlate.set(plate, rings);
     }
-    const { inside, distanceSq } = measure(projectPoint(projection, lat, lon), rings);
-    return inside || distanceSq <= toleranceUnits * toleranceUnits;
+    const point = projectPoint(projection, lat, lon);
+    return ringsContain(rings, point) || edgeDistanceSq(rings, point) <= toleranceUnits * toleranceUnits;
   };
 }
 
@@ -109,8 +115,8 @@ export function createProvinceAt({ projection, provinces }: ProvinceShapes): Pro
     let nearest: number | null = null;
     let nearestSq = DEFAULT_TOLERANCE_UNITS * DEFAULT_TOLERANCE_UNITS;
     for (const { plate, rings } of shapes) {
-      const { inside, distanceSq } = measure(point, rings);
-      if (inside) return plate;
+      if (ringsContain(rings, point)) return plate;
+      const distanceSq = edgeDistanceSq(rings, point);
       if (distanceSq <= nearestSq && (nearest === null || distanceSq < nearestSq)) {
         nearest = plate;
         nearestSq = distanceSq;

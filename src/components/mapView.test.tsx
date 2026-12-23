@@ -29,6 +29,7 @@ import {
 } from '../screens/a11yRules.testHelper';
 import { strings } from '../strings';
 import { KindIcon } from './KindIcon';
+import { MapMark } from './map/MapMark';
 import { MapView, type MapEntry } from './MapView';
 import { RecordRow } from './RecordRow';
 
@@ -226,6 +227,44 @@ describe('iğne', () => {
   });
 });
 
+describe('renkler', () => {
+  // Öğenin (ve içindekilerin) renk adları; kontrastları scripts/lib/contrast.test.mjs'te bu adlarla ölçülür.
+  const COLOR = /^(?:fill|stroke|border|bg|text)-(?:paper(?:-alt)?|divider|track|ink(?:-muted)?|accent|on-accent)$/;
+  const colorsOf = (...items: Element[]) => [...new Set(items.flatMap((item) => (item.attrs.class ?? '').split(' ').filter((name) => COLOR.test(name))))].sort();
+  const withAttr = (root: Element, name: string) => descendants(root).filter(({ attrs }) => attrs[name] !== undefined);
+
+  it('altlık, çizgiler, adlar, küme, halka, konum ve ölçek kontrastı ölçülen renkleri kullanır', () => {
+    // Konum, tek başına duran iğnenin altındadır: halkası da çizilir.
+    const at = pinEntry.found.record as { lat: number; lon: number };
+    const root = draw(places, { line: [centerOf(23), centerOf(44)], circle: { center: centerOf(23), radiusKm: 20 }, position: at });
+    const svg = ground(root);
+    const [area, outline] = [all(svg, 'path')[0], all(svg, 'path').at(-1) as Element];
+    expect(colorsOf(area)).toEqual(['fill-paper-alt', 'stroke-divider']);
+    expect(colorsOf(outline, ...all(svg, 'polyline'), ...all(svg, 'ellipse'))).toEqual(['stroke-ink']);
+    expect(colorsOf(...all(svg, 'rect'))).toEqual(['fill-ink']);
+    expect(colorsOf(...all(svg, 'text'))).toEqual(['fill-ink-muted', 'stroke-paper-alt']);
+    const cluster = markButtons(root).find(({ attrs }) => attrs['aria-label'] === DATA.elazigMarks[0]) as Element;
+    expect(colorsOf(...descendants(cluster))).toEqual(['bg-paper-alt', 'border-ink', 'text-ink']);
+    expect(colorsOf(...withAttr(root, 'data-map-position'))).toEqual(['bg-accent', 'border-paper']);
+    expect(colorsOf(...withAttr(root, 'data-map-position-ring'))).toEqual(['border-accent']);
+    const [scale] = withAttr(root, 'data-map-scale');
+    expect(colorsOf(scale, ...descendants(scale))).toEqual(['border-ink', 'text-ink']);
+  });
+
+  it('seçili işaretin halkası mürekkeptir; öteki işaretlerde görünmez', () => {
+    const rings = (selected: boolean) => {
+      const markup = renderToStaticMarkup(
+        <JournalProvider initialState={readyState({ schemaVersion: 2, entries: {} })}>
+          <MapMark left="50%" top="50%" found={[cave.found]} action="select" selected={selected} onTap={() => {}} />
+        </JournalProvider>,
+      );
+      return descendants(parseMarkup(markup))[1].attrs.class;
+    };
+    expect(rings(true)).toMatch(/border-2 .*border-ink$/);
+    expect(rings(false)).toMatch(/border-2 .*border-transparent$/);
+  });
+});
+
 describe('durakların haritası', () => {
   // Üç durak: ikisi aynı yerde, biri uzakta.
   const [far, near, twin] = [pinEntry, cave, { ...cave, found: { ...cave.found, record: { ...cave.found.record, id: 'ikiz', name: 'İkiz' } } as AtlasRecordRef }];
@@ -238,6 +277,19 @@ describe('durakların haritası', () => {
     expect(markButtons(merged).map(textOf).sort()).toEqual(['1', '2+']);
     expect(labels(merged)).toContain('2 durak, ilki 2. durak, listele');
     expect(labels(draw(places, { numbered: true })).filter((name) => /^14 durak, ilki \d+\. durak, yaklaş$/.test(name))).toHaveLength(1);
+  });
+
+  it('numaralı iğnede de durum yalnızca renkle ayrılmaz: istekte köşe noktası, gidilmişte dolgu vardır', () => {
+    const [none, wished, visited] = [{}, { wish: '2026-12-01' }, { visits: [{ date: '2026-12-01' }] }].map((state) => {
+      const [button] = markButtons(draw([cave], { numbered: true }, { journal: { [`yer:${DATA.cave}`]: state } }));
+      const circle = descendants(button).find(({ attrs }) => attrs.class?.includes('min-h-pin')) as Element;
+      return { filled: circle.attrs.class.split(' ').includes('bg-accent'), dots: descendants(circle).length, text: textOf(circle) };
+    });
+    expect([none, wished, visited]).toEqual([
+      { filled: false, dots: 0, text: '1' },
+      { filled: false, dots: 1, text: '1' },
+      { filled: true, dots: 0, text: '1' },
+    ]);
   });
 
   it('açıklama satırı sayılı daireyi küme diye anlatmaz', () => {
@@ -320,6 +372,17 @@ describe('çizgi, daire, konum ve ölçek', () => {
     expect(dot.attrs['aria-hidden']).toBe('true');
     expect(dot.attrs.style).toMatch(/^left:[\d.]+%;top:[\d.]+%$/);
     expect(marked(draw(places, { position: centerOf(34) }), 'data-map-position')).toEqual([]);
+  });
+
+  it('kesikli çizgi ve daire sınırların üstünde, yer adlarının ve il merkezlerinin altındadır', () => {
+    const center = centerOf(23);
+    const root = ground(draw(places, { line: [center, centerOf(44)], circle: { center, radiusKm: 20 } }));
+    const tags = descendants(root).map(({ tag }) => tag);
+    for (const tag of ['polyline', 'ellipse']) {
+      expect(tags.indexOf(tag), tag).toBeGreaterThan(tags.lastIndexOf('path'));
+      expect(tags.indexOf(tag), tag).toBeLessThan(Math.min(tags.indexOf('rect'), tags.indexOf('text')));
+    }
+    expect(tags).toEqual(expect.arrayContaining(['rect', 'text']));
   });
 
   it('konum işaretlerin altında çizilir; yalnızca bir işaretle çakışınca halkalanır, ikisi de dokunma almaz', () => {

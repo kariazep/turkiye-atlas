@@ -9,16 +9,20 @@ import { DeleteVisit, MarkSheetProvider } from '../components/MarkSheet';
 import type { SheetTarget } from '../components/markSheetLogic';
 import { RecordRow } from '../components/RecordRow';
 import { getAtlas, venuesForFood } from '../data/atlas/lookup';
+import { stopIndex } from '../data/atlas/stops';
 import type { AtlasFile } from '../data/atlas/types';
 import { provinces, type Province } from '../data/provinces';
 import { summarizeJournal } from '../lib/backup/backup';
+import { suggestChain } from '../lib/corridor';
 import { LOADING_STATE, readyState, type JournalState } from '../lib/journal/controller';
 import { EMPTY_JOURNAL, type Journal } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
 import { JournalViewProvider, createJournalViewStore } from '../lib/journalViewState';
 import { IDLE_STATE, type LocationState } from '../lib/location/controller';
+import { FROM_FIRST } from '../lib/itinerary.sample.testHelper';
 import { LocationProvider } from '../lib/location/react';
-import { MapViewProvider, createMapViewStore } from '../lib/mapViewState';
+import { emptyZoom } from '../lib/map/zoom';
+import { MapViewProvider, createMapViewStore, type CorridorChoices } from '../lib/mapViewState';
 import { EMPTY_PREFS, type Prefs } from '../lib/prefs/prefs';
 import { PrefsProvider } from '../lib/prefs/react';
 import { ProvinceViewProvider, createProvinceViewStore } from '../lib/provinceViewState';
@@ -54,8 +58,11 @@ import {
   widthProblems,
   type Element,
 } from './a11yRules.testHelper';
+import { CorridorScreen, EmptyCorridor } from './CorridorScreen';
 import { FaqScreen } from './FaqScreen';
 import { HelpScreen } from './HelpScreen';
+import { StopSheet } from './itinerary/StopSheet';
+import { ItineraryScreen } from './ItineraryScreen';
 import { JournalScreen } from './JournalScreen';
 import { MapScreen } from './MapScreen';
 import { NearbyScreen } from './NearbyScreen';
@@ -124,17 +131,25 @@ interface World {
   view?: 'visited' | 'wished';
   // Yakınımda'da harita seçili.
   nearbyMap?: boolean;
+  // Rotam'da harita seçili; numaralı bir iğnenin satırı açık.
+  itineraryMap?: boolean;
+  corridor?: Partial<CorridorChoices>;
   sheet?: SheetTarget;
 }
 
-function draw(node: ReactNode, { journal = withJournal, prefs, location = IDLE_STATE, search = {}, province = {}, mapProvince, view, nearbyMap = false, sheet }: World = {}) {
+function draw(node: ReactNode, { journal = withJournal, prefs, location = IDLE_STATE, search = {}, province = {}, mapProvince, view, nearbyMap = false, itineraryMap = false, corridor = {}, sheet }: World = {}) {
   const viewStore = createJournalViewStore();
   if (view) {
     viewStore.setSection(view);
   }
   const mapView = createMapViewStore();
   mapView.setNearbyView(nearbyMap ? 'map' : 'list');
+  mapView.setItineraryView(itineraryMap ? 'map' : 'list');
+  if (itineraryMap) {
+    mapView.setZoom('rotam', { ...emptyZoom(FROM_FIRST.join(' ')), selection: { type: 'record', key: FROM_FIRST[3] } });
+  }
   mapView.setMapProvince(mapProvince ?? null);
+  mapView.setCorridor(corridor);
   const provinceView = createProvinceViewStore();
   for (const section of ['gezilecek', 'lezzetler'] as const) {
     if (province.sort) {
@@ -209,7 +224,35 @@ const PROVINCE_MAPS: Case[] = [
   ['boş', openProvinceMap(44, 'mekanlar', [], 'Battalgazi')],
 ];
 
+// Rotam: rota ayar dosyasından gelir. Harita, bir iğnesi seçiliyken taranır.
+const rotam = (stops: readonly string[], world?: World) =>
+  draw(<ItineraryScreen />, { prefs: { ...EMPTY_PREFS, ...(stops.length > 0 ? { route: { stops } } : {}) }, ...world });
+const ROTAM: Case[] = [
+  ['boş', rotam([])],
+  ['altı durak, biri gidilmiş', rotam(FROM_FIRST)],
+  ['on bir durak', rotam([...stopIndex().keys()].slice(0, 11), { journal: emptyJournal })],
+  ['harita', rotam(FROM_FIRST, { itineraryMap: true })],
+];
+// Durak seçimi sayfası ekranın üstünde çizilir; istek listesinde konumlu bir yer ve bir lezzet vardır.
+const stopSheet = (keys: readonly string[], world?: World) =>
+  draw(
+    <>
+      <ItineraryScreen />
+      <StopSheet stops={[...stopIndex().values()].filter(({ key }) => keys.includes(key))} onAdd={() => {}} onRemove={() => {}} onClosing={() => {}} onClosed={() => {}} />
+    </>,
+    { prefs: EMPTY_PREFS, ...world },
+  );
+const STOP_SHEETS: Case[] = [
+  ['rota boş', stopSheet([])],
+  ['altı durak', stopSheet(FROM_FIRST)],
+  ['rota dolu', stopSheet([...stopIndex().keys()].slice(0, 30))],
+  ['istek yok', stopSheet([], { journal: emptyJournal })],
+];
+
 const record = (type: RecordType, id: string, world?: World) => draw(<RecordScreen province={elazig} type={type} id={id} />, world);
+
+// Yol üstü: Elazığ – Ankara, Sivas çıkarılmış.
+const CORRIDOR = { from: 23, to: 6, chain: suggestChain(23, 6).filter((plate) => plate !== 58) };
 
 // Rota adıyla: yeni bir rota eklenip taranmazsa derleme hata verir.
 const SCREENS: Record<Route['name'], Case[]> = {
@@ -233,6 +276,13 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ['yükleniyor', draw(<MapScreen />, { journal: LOADING_STATE })],
     ['il ve komşuları', draw(<MapScreen />, { mapProvince: 23 })],
     ['il ve komşuları, boş defter', draw(<MapScreen />, { journal: emptyJournal, mapProvince: 77 })],
+  ],
+  itinerary: ROTAM,
+  corridor: [
+    ['seçimsiz', draw(<CorridorScreen />)],
+    ['sonuçlu', draw(<CorridorScreen />, { corridor: CORRIDOR })],
+    ['süzgeçle sonuçsuz', draw(<CorridorScreen />, { journal: emptyJournal, corridor: { ...CORRIDOR, filters: { kind: 'all', status: 'wished' } } })],
+    ['harita', draw(<CorridorScreen />, { corridor: { ...CORRIDOR, view: 'map' } })],
   ],
   journal: [
     ['Gittiklerim', draw(<JournalScreen />)],
@@ -419,6 +469,7 @@ const PARTS: Case[] = [
     ),
   ],
   ['ziyaret silme onayı', draw(<DeleteVisit isArmed={() => true} now={() => 0} onDelete={noop} initialConfirming />)],
+  ['Yol üstü, kayıtsız güzergâh', draw(<EmptyCorridor onWiden={noop} />)],
   [
     'kapanan kaydın satırı',
     draw(
@@ -440,6 +491,7 @@ const FULL: Case[] = [
   ...Object.entries(SCREENS).flatMap(([name, cases]) => named(name, cases)),
   ...named('işaret sayfası', SHEETS),
   ...named('Süzgeçler sayfası', FILTER_SHEETS),
+  ...named('durak seçimi sayfası', STOP_SHEETS),
   ...named('tanıtım', INTRO),
 ];
 const ALL: Case[] = [...FULL, ...named('parça', PARTS)];
@@ -509,6 +561,10 @@ describe('taranan ekranlar', () => {
       const lists = descendants(rootOf(state)).filter(({ attrs }) => attrs['aria-label'] === strings.nearby.listLabel);
       expect(lists.map((list) => list.children.length > 0), state).toEqual([true]);
     }
+    // Üçüncü harita bağlantısı yer ve konumlu mekânda vardır, lezzette yoktur.
+    const others = (state: string) => descendants(rootOf(`record: ${state}`)).filter(({ attrs }) => attrs.href?.startsWith('geo:'));
+    expect(others('yer, gidilmiş').map(({ attrs }) => attrs['aria-label'])).toEqual([strings.record.openInOtherMapLabel('Harput Kalesi')]);
+    expect([others('mekân, yeme içme').length, others('lezzet, mekânlı').length]).toEqual([1, 0]);
   });
 
   it('il haritası: yaklaşma, seçili kayıt, küme listesi, konumsuz kayıtlar ve boş durum taramadadır', () => {
@@ -535,6 +591,28 @@ describe('taranan ekranlar', () => {
     expect(texts('map: il ve komşuları', 'button')).toEqual([backToTurkey, 'Bingöl', 'Diyarbakır', 'Erzincan', 'Malatya', 'Tunceli']);
     expect(texts('map: il ve komşuları, boş defter', 'button')).toEqual([backToTurkey, 'Bursa', 'Kocaeli']);
     expect(texts('map: dolu defter', 'h2')).toEqual([]);
+  });
+
+  it('Rotam: sıra düğmeleri, bölüm bağlantıları, seçili durak ve durak seçimi sayfasının notları taramadadır', () => {
+    const { itinerary, mapView } = strings;
+    expect(texts('itinerary: boş', 'p')).toEqual([itinerary.empty]);
+    expect(texts('itinerary: altı durak, biri gidilmiş', 'button')).toEqual(expect.arrayContaining([itinerary.sort, itinerary.removeVisited]));
+    expect(texts('itinerary: on bir durak', 'a')).toEqual(expect.arrayContaining([itinerary.linkPart(1, 1, 10), itinerary.linkPart(2, 11, 11)]));
+    expect(texts('itinerary: harita', 'p')).toEqual(expect.arrayContaining([mapView.selectedLabel, itinerary.lineNote]));
+    expect(mapMarks(rootOf('itinerary: harita'))).toHaveLength(5);
+    expect(texts('durak seçimi sayfası: rota dolu', 'p')).toEqual(expect.arrayContaining([itinerary.full(30), itinerary.unlocated]));
+    expect(texts('durak seçimi sayfası: istek yok', 'p')).toContain(itinerary.noWishes);
+    expect(texts('durak seçimi sayfası: altı durak', 'li').length).toBeGreaterThan(6);
+  });
+
+  it('Yol üstü: zincir, "Öneriye dön", uzun liste, sonuçsuz durumlar ve harita taramadadır', () => {
+    const { corridor, search } = strings;
+    expect(texts('corridor: seçimsiz', 'p')).toContain(corridor.prompt);
+    expect(texts('corridor: sonuçlu', 'button')).toEqual(expect.arrayContaining(['Malatya', corridor.backToSuggestion, expect.stringMatching(/^\d+ kayıt daha göster$/)]));
+    expect(texts('corridor: süzgeçle sonuçsuz', 'button')).toContain(search.resetFilters);
+    expect(texts('parça: Yol üstü, kayıtsız güzergâh', 'button')).toEqual([corridor.widen]);
+    expect(mapMarks(rootOf('corridor: harita')).length).toBeGreaterThan(1);
+    expect(texts('map: dolu defter', 'a').some((text) => text.startsWith(corridor.title))).toBe(true);
   });
 
   it('Süzgeçler sayfasının durumları birlikte bütün grupları ve bütün çipleri gösterir', () => {
@@ -576,11 +654,14 @@ const sheetOf = (state: string) =>
   descendants(rootOf(`Süzgeçler sayfası: ${state}`)).find(({ tag }) => tag === 'dialog') as Element;
 
 // Taramada karşılığı bulunan istisnalar; karşılığı kalmayan listede durmasın.
-function usedExceptions(scan: (root: Element, used: Set<string>) => string[]): string[] {
+function usedExceptions(scan: (root: Element, used: Set<string>) => string[], cases = ALL): string[] {
   const used = new Set<string>();
-  ALL.forEach(([, root]) => scan(root, used));
+  cases.forEach(([, root]) => scan(root, used));
   return [...used].sort();
 }
+
+// Haritalar, Rotam, durak seçimi ve Yol üstü.
+const MAP_CASES = ALL.filter(([state]) => /harita|^map: |^itinerary: |^corridor: |^durak seçimi|Yol üstü/.test(state));
 
 describe('dokunma hedefi', () => {
   it.each(ALL)('%s: her düğme, bağlantı ve form alanı en az 44 piksellik hedef sınıfı taşır', (_state, root) => {
@@ -601,6 +682,14 @@ describe('dokunma hedefi', () => {
       expect(reason.length, name).toBeGreaterThan(20);
     }
     expect(usedExceptions(touchProblems)).toEqual(TOUCH_EXCEPTIONS.map(({ name }) => name).sort());
+  });
+
+  it('harita ve güzergâh parçalarında tek istisna Harita sekmesindeki illerdir; işaretlerin istisnası yoktur', () => {
+    expect(MAP_CASES.length).toBeGreaterThan(20);
+    expect(usedExceptions(touchProblems, MAP_CASES)).toEqual(['Haritadaki il']);
+    const marks = MAP_CASES.flatMap(([, root]) => mapMarks(root));
+    expect(marks.length).toBeGreaterThan(30);
+    expect(marks.filter((mark) => [...TOUCH_EXCEPTIONS, ...TEXT_EXCEPTIONS].some(({ matches }) => matches(mark)))).toEqual([]);
   });
 });
 
@@ -661,6 +750,15 @@ describe('yazı boyu', () => {
     }
     expect(usedExceptions(textProblems)).toEqual(TEXT_EXCEPTIONS.map(({ name }) => name).sort());
   });
+
+  it('harita ve güzergâh parçaları yeni istisna istemez: liste satırları, bölüm sekmeleri ve alttan açılan sayfa', () => {
+    expect(usedExceptions(textProblems, MAP_CASES)).toEqual([
+      'Alttan açılan sayfa',
+      'Liste satırının ek bilgisi',
+      'Liste satırının etiketleri',
+      'İl sayfasının bölüm sekmeleri',
+    ]);
+  });
 });
 
 describe('taramaların kendisi eksikleri yakalar', () => {
@@ -703,6 +801,18 @@ describe('taramaların kendisi eksikleri yakalar', () => {
       `<div style="aspect-ratio:312 / 250"><button style="left:50%;top:50%">A</button><button style="left:${left}%;top:50%">B</button></div>`;
     expect(scan(markDistanceProblems, map(64))).toHaveLength(1);
     expect(scan(markDistanceProblems, map(64.2))).toEqual([]);
+    // 30 piksel uzaklık, çapraz da.
+    expect(scan(markDistanceProblems, map(50 + (30 / 312) * 100))).toHaveLength(1);
+    expect(scan(markDistanceProblems, map(50).replace('left:50%;top:50%">B', 'left:56.8%;top:58.5%">B'))).toHaveLength(1);
+  });
+
+  it('adsız ve hedef sınıfı olmayan harita işareti', () => {
+    const mark = (attrs: string) => `<div style="aspect-ratio:312 / 250"><button style="left:50%;top:50%" ${attrs}><span><svg aria-hidden="true"></svg></span></button></div>`;
+    const good = mark('class="absolute min-h-touch-min min-w-touch-min" aria-label="14 kayıt, yaklaş"');
+    expect(mapMarks(parseMarkup(good))).toHaveLength(1);
+    expect([scan(nameProblems, good), scan(touchProblems, good)]).toEqual([[], []]);
+    expect(scan(nameProblems, mark('class="min-h-touch-min min-w-touch-min"'))).toHaveLength(1);
+    expect(scan(touchProblems, mark('class="absolute size-pin" aria-label="14 kayıt, yaklaş"'))).toHaveLength(1);
   });
 
   it('adsız öğe ve çizim', () => {
