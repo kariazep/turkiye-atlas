@@ -96,6 +96,12 @@ export function isSelected({ selection }: ZoomState, members: readonly { readonl
   return members.length === keys.size && members.every(({ key }) => keys.has(key));
 }
 
+// Seçim, haritada onu gösteren işaret kaldıkça durur. Taban görünüm değişince (konum yenilendi) seçili iğne bir kümeye
+// girebilir, listelenen küme başkasıyla birleşebilir. Değişen bir şey yoksa aynı nesne döner.
+export function dropLostSelection(state: ZoomState, marks: readonly PlacedMark<unknown>[]): ZoomState {
+  return state.selection === null || marks.some(({ members }) => isSelected(state, members)) ? state : { ...state, selection: null };
+}
+
 export function zoomOut(state: ZoomState): ZoomState {
   return { ...state, levels: state.levels.slice(0, -1), selection: null };
 }

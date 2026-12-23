@@ -3,14 +3,14 @@
 // biriminde kalır ve "transform" ile çerçeveye taşınır; geri kalan her şey çerçevenin pikselindedir.
 import { findDistrict } from '../../data/districtMap.ts';
 import { centerOf } from '../../data/provinceGraph.ts';
-import { parseRings, type Point } from '../../data/provinceGeometry.ts';
+import { parseRings, ringsContain, type Point } from '../../data/provinceGeometry.ts';
 import { provinces } from '../../data/provinces.ts';
 import { toMapPoint, turkeyMap } from '../../data/turkeyMap.ts';
 import { distanceKm, type Coordinates } from '../distance.ts';
 import { compareTr } from '../turkish.ts';
 import { CLUSTER_SIZE, PIN_SIZE, POSITION_DOT_SIZE, POSITION_RING_SIZE } from './constants.ts';
 import type { Ground } from './ground.ts';
-import { placeNames, type NameAnchor, type PlacedName } from './names.ts';
+import { placeNames, type AreaAt, type NameAnchor, type PlacedName } from './names.ts';
 import { pathBox, toPixel, type Box, type Frame, type MapView, type XY } from './view.ts';
 
 interface Shape {
@@ -40,7 +40,9 @@ interface Drawing {
   readonly areas: readonly Shape[];
   readonly outlines: readonly Shape[];
   readonly anchors: readonly NameAnchor[];
-  // Seçili ilçenin çizgisi; öteki ilçelerin adı içine yazılmaz.
+  // Çizilen ilçeler ya da iller; birinin adı ötekinin içine yazılmaz.
+  readonly areaAt?: AreaAt;
+  // Seçili ilçenin çizgisi; areaAt'in verdiği anahtardır.
   readonly chosen?: string;
 }
 
@@ -105,6 +107,26 @@ function provinceCenter(plate: number, view: MapView): NameAnchor {
   return { key: centerKey(plate), text: provinceName(plate), square: true, ...coordinatesToPixel(view, centerOf(plate)) };
 }
 
+// Sınırların çözülmüş yolları; sınır başına bir kez.
+const shapeRings = new WeakMap<{ readonly d: string }, Point[][]>();
+
+function ringsOf(shape: { readonly d: string }): Point[][] {
+  let rings = shapeRings.get(shape);
+  if (!rings) {
+    rings = parseRings(shape.d);
+    shapeRings.set(shape, rings);
+  }
+  return rings;
+}
+
+// Çerçevedeki noktanın hangi alanın (ilçenin ya da ilin) içinde olduğu; anahtar alanın çizgisidir.
+export const areaFinder =
+  (shapes: readonly { readonly d: string }[], view: MapView): AreaAt =>
+  ({ x, y }) => {
+    const point: Point = [x / view.scale + view.x, y / view.scale + view.y];
+    return shapes.find((shape) => ringsContain(ringsOf(shape), point))?.d ?? null;
+  };
+
 // Sıra yerleşme önceliğidir: önce merkezler, sonra ilçeler; il çokgenlerinde önce istenen iller, sonra kaydı olanlar.
 function drawingOf({ ground, view, frame, points, district = null, namedPlates = [] }: SceneInput): Drawing {
   switch (ground.type) {
@@ -129,8 +151,9 @@ function drawingOf({ ground, view, frame, points, district = null, namedPlates =
           ...(chosen === null ? [] : [{ key: 'secili-ilce', d: chosen.d }]),
         ],
         chosen: chosen?.d,
+        areaAt: areaFinder(shapes.map(({ shape }) => shape), view),
         anchors: [
-          ...maps.map(({ plate }) => provinceCenter(plate, view)),
+          ...maps.map(({ plate }) => ({ ...provinceCenter(plate, view), area: centrals.get(plate)?.d })),
           ...shapes
             .sort((a, b) => Number(b.shape === chosen) - Number(a.shape === chosen))
             .map(({ key, plate, shape }) => ({
@@ -150,10 +173,11 @@ function drawingOf({ ground, view, frame, points, district = null, namedPlates =
       return {
         areas: visible.map(({ plate }) => provinceShape(plate)),
         outlines: [],
+        areaAt: areaFinder(visible, view),
         anchors: [...visible]
           .sort((a, b) => rank(a.plate) - rank(b.plate))
-          .map(({ plate, lx, ly }) => {
-            const center = provinceCenter(plate, view);
+          .map(({ plate, d, lx, ly }) => {
+            const center = { ...provinceCenter(plate, view), area: d };
             // Merkezi görünmeyen ilin adı, görünüyorsa çokgeninin iç noktasına yazılır.
             return isInFrame(center, frame) ? center : { ...center, square: false, ...toPixel(view, { x: lx, y: ly }) };
           }),
@@ -184,16 +208,10 @@ function placePosition({ position, view, frame, marks }: SceneInput): MapScene['
 
 export function mapScene(input: SceneInput): MapScene {
   const { view, frame, marks, textScale } = input;
-  const { areas, outlines, anchors, chosen = '' } = drawingOf(input);
+  const { areas, outlines, anchors, areaAt, chosen } = drawingOf(input);
   const position = placePosition(input);
   const obstacles = position?.ringed ? [...marks, { x: position.x, y: position.y, clearance: POSITION_RING_SIZE / 2 + 1 }] : marks;
-  const reserved = parseRings(chosen).map((ring) =>
-    ring.map(([x, y]): Point => {
-      const pixel = toPixel(view, { x, y });
-      return [pixel.x, pixel.y];
-    }),
-  );
-  const names = placeNames(anchors.filter((anchor) => isInFrame(anchor, frame)), obstacles, frame, textScale, reserved);
+  const names = placeNames(anchors.filter((anchor) => isInFrame(anchor, frame)), obstacles, frame, textScale, areaAt, chosen);
   const named = new Set(names.map(({ key }) => key));
   return {
     transform: viewTransform(view),

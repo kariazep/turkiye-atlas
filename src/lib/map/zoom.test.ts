@@ -4,7 +4,7 @@ import { MIN_MARK_DISTANCE } from './constants';
 import { provinceBaseBox, toMapItems, type LocatableRecord, type MapItem } from './items';
 import { fitBox, frameFor, scaleBar, type Box, type Frame } from './view';
 import {
-  clearZoom,
+  clearZoom, dropLostSelection,
   emptyZoom,
   layoutMap,
   syncZoom,
@@ -210,6 +210,27 @@ describe('yığının ömrü', () => {
     const listed: ZoomState = { ...second, selection: { type: 'list', keys: secondKeys.slice(0, 3) } };
     expect(syncZoom(listed, second.context, without(all, [secondKeys[0]])).selection).toEqual({ type: 'list', keys: secondKeys.slice(1, 3) });
     expect(syncZoom(listed, second.context, without(all, secondKeys.slice(0, 2))).selection).toBeNull();
+  });
+});
+
+describe('işareti kaybolan seçim', () => {
+  const base = draw(elazig, start);
+  const cluster = largest(base);
+  const pin = base.marks.find(({ members }) => members.length === 1);
+  if (!pin) throw new Error('iğne yok');
+  const recordSelected = tapMark(start, pin);
+  const listed: ZoomState = { ...start, selection: { type: 'list', keys: keysOf(cluster.members) } };
+
+  it('işareti haritada duran iğne ve liste seçili kalır, durum aynen döner', () => {
+    expect(dropLostSelection(recordSelected, base.marks)).toBe(recordSelected);
+    expect(dropLostSelection(listed, base.marks)).toBe(listed);
+    expect(dropLostSelection(start, base.marks)).toBe(start);
+  });
+
+  it('iğne kümeye girince ya da listelenen küme başka kayıtla birleşince seçim kalkar', () => {
+    const merged = [{ ...cluster, members: [...cluster.members, ...pin.members] }];
+    expect(dropLostSelection(recordSelected, merged)).toEqual(start);
+    expect(dropLostSelection(listed, merged)).toEqual(start);
   });
 });
 

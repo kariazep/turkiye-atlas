@@ -323,16 +323,21 @@ describe('yaklaşmanın ömrü', () => {
 });
 
 describe('ilçe çizimi', () => {
-  it('yüklenince boş çerçevenin yerine işaretler gelir', async () => {
+  it('yüklenince boş çerçevenin yerine işaretler, sayı ve ölçek gelir; o ana dek satırları boştur', async () => {
     const shape = { name: 'Palu', d: 'M560 200L600 200L600 230Z', lx: 580, ly: 205 };
     const sample = { plate: 23, source: 'x', osmBase: 'x', outline: shape.d, districts: [shape] };
     let finish = () => {};
     const file = new Promise((resolve) => (finish = () => resolve(sample)));
     files.reader = createDistrictReader({ './districts/23.json': () => file });
     start();
+    const scale = () => page.descendants().find((node) => node.attributes.has('data-map-scale'))?.textContent;
     expect(names()).not.toContain(CENTER);
+    expect(text()).not.toMatch(/\d+ KAYIT · \d+ İŞARET/);
+    expect(scale()).toBe('\u00a0');
     await act(async () => finish());
     expect(names()).toContain(CENTER);
+    expect(text()).toMatch(/\d+ KAYIT · \d+ İŞARET/);
+    expect(scale()).toMatch(/km/);
     expect(text()).toContain(strings.mapView.districtSource);
   });
 });

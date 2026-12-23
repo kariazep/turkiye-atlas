@@ -1,5 +1,6 @@
 // "Harita verisi çek" iş akışının ilçe kipi: illeri sırayla çeker ve işler (biri başarısız olsa da ötekiler sürer),
 // özet tablo, kaydedilecek dosyalar, kayıt iletisi ve iş sonucunu üretir. Ağ, bekleme ve dosya yazma dışarıdan verilir.
+import { expectedDistricts } from './district-counts.mjs';
 import { SIMPLIFY_TOLERANCE, buildDistrictMap, serializeDistrictMap } from './district-geometry.mjs';
 import { BETWEEN_PROVINCES_MS } from './map-batch.mjs';
 import { districtPaths, isoForPlate, provinceName } from './plates.mjs';
@@ -14,7 +15,7 @@ const byteLength = (text) => Buffer.byteLength(text, 'utf8');
 export const kilobytes = (bytes) => `${(bytes / 1024).toFixed(1).replace('.', ',')} KB`;
 
 /**
- * İlleri sırayla işler. Bir ilin çizimi ancak bütünüyle kurulursa iki dosyası da yazılır; hata nedeni sonuçta ve günlükte
+ * İlleri sırayla işler. Bir ilin çizimi ancak bütünüyle kurulur ve ilçe sayısı tutarsa iki dosyası da yazılır; hata nedeni sonuçta ve günlükte
  * kalır. Her ilden sonra onResult çağrılır (iş yarıda kesilse de işlenen iller kaybolmasın).
  * @param {{
  *   plates: number[],
@@ -49,6 +50,12 @@ export async function runDistrictBatch({
     try {
       const { data, server, queryMode } = await fetchRaw(plate);
       const { map, origin } = buildDistrictMap({ plate, data, projection });
+      // Eksik ilçe çizimde boşluk bırakmayabilir (il sınırındaysa); sayı tutmuyorsa il yazılmaz.
+      const expected = expectedDistricts(plate);
+      if (map.districts.length !== expected) {
+        const names = map.districts.map((district) => district.name).join(', ');
+        throw new Error([`ilçe sayısı ${map.districts.length}, beklenen ${expected}; gelenler: ${names}`, ...origin.warnings].join('; '));
+      }
       const text = serializeDistrictMap(map);
       const bytes = byteLength(text);
       const sizes = { [SIMPLIFY_TOLERANCE]: bytes };

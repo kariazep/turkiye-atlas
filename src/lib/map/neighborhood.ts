@@ -5,7 +5,7 @@ import { provinces } from '../../data/provinces.ts';
 import { turkeyMap, type TurkeyMapProvince } from '../../data/turkeyMap.ts';
 import { provinceBaseBox } from './items.ts';
 import { placeNames } from './names.ts';
-import { viewTransform, visibleProvinces } from './scene.ts';
+import { areaFinder, viewTransform, visibleProvinces } from './scene.ts';
 import { fitBox, frameFor, toPixel, unionBoxes, type Frame, type MapView, type XY } from './view.ts';
 
 export interface ProvinceName extends XY {
@@ -32,17 +32,19 @@ export function neighborhoodOf(plate: number, textScale: number): Neighborhood {
   const box = named.reduce((sum, item) => unionBoxes(sum, provinceBaseBox(item, [])), provinceBaseBox(plate, []));
   const frame = frameFor(box);
   const view = fitBox(box, frame);
-  // Ad ilin etiket noktasına yazılır; önce yerleşen bir adın üstüne binecekse noktanın hemen yanına geçer.
+  // Ad ilin etiket noktasına yazılır; önce yerleşen bir adın üstüne binecekse noktanın hemen yanına geçer, komşu ilin
+  // içine geçmez.
   const anchors = named.map((item) => {
     const { lx, ly } = turkeyMap.provinces[item - 1];
     return { key: String(item), text: provinces[item - 1].name, square: false, ...toPixel(view, { x: lx, y: ly }) };
   });
+  const visible = visibleProvinces(view);
   return {
     frame,
     view,
     transform: viewTransform(view),
-    provinces: visibleProvinces(view),
+    provinces: visible,
     outline: turkeyMap.provinces[plate - 1].d,
-    names: placeNames(anchors, [], frame, textScale).map(({ key, text, x, y }) => ({ plate: Number(key), text, x, y })),
+    names: placeNames(anchors, [], frame, textScale, areaFinder(visible, view)).map(({ key, text, x, y }) => ({ plate: Number(key), text, x, y })),
   };
 }

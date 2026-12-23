@@ -143,8 +143,10 @@ export function dataLinkReason(text, index, dataLinks) {
 }
 
 // Başka bir uygulamayı açan adresler. Uygulama böyle tek bir adres üretir: geo: (src/lib/maps.ts, buildGeoUri).
-// Bir dizginin başında aranır: bilinen şemalar iki noktayla, geri kalan her şema "ad://" biçimiyle. İki noktadan sonra
-// boşluk gelirse düz metindir ("Tel: …"). http ve https yukarıdaki adres kuralında, ws ve wss WebSocket kuralındadır.
+// Bir dizginin başında (boşlukla başlasa da) aranır: bilinen şemalar iki noktayla, geri kalan her şema "ad://" ya da
+// sorgulu "ad:?a=…", "ad:yol?a=…" biçimiyle. İki noktadan sonra boşluk gelirse düz metindir ("Tel: …"). http ve https
+// yukarıdaki adres kuralında, ws ve wss WebSocket kuralındadır. "javascript:" aranmaz: React'in kendi uyarı dizgileri
+// böyle başlar.
 const APP_SCHEMES = [
   'geo',
   'intent',
@@ -161,9 +163,11 @@ const APP_SCHEMES = [
   'file',
   'google\\.navigation',
   'google\\.streetview',
+  'maps',
+  'whatsapp',
 ];
 const APP_SCHEME_PATTERN = new RegExp(
-  `(?<=["'\`])(?!(?:https?|wss?):)(?:(?:${APP_SCHEMES.join('|')}):(?!\\s)|[a-z][a-z0-9+.-]*:(?=//))`,
+  `(?<=["'\`]\\s*)(?!(?:https?|wss?):)(?:(?:${APP_SCHEMES.join('|')}):(?!\\s)|[a-z][a-z0-9+.-]*:(?=//|[\\w/.-]*\\?[a-z]\\w*=))`,
   'gi',
 );
 

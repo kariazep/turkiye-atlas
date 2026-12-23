@@ -184,6 +184,10 @@ describe('başka uygulamayı açan adresler', () => {
     ['"google.navigation:q=1,2"', 'google.navigation:'],
     ['"waze://?ll=1,2"', 'waze:'],
     ['"yandexmaps://maps"', 'yandexmaps:'],
+    ['"maps:?q=1"', 'maps:'],
+    ['"whatsapp:send?text=1"', 'whatsapp:'],
+    ['`viber:chat?number=${n}`', 'viber:'],
+    ['" tel:112"', 'tel:'],
     ['JSON.parse("{\\"url\\":\\"tel:112\\"}")', 'tel:'],
   ])('başka şema ihlaldir: %s', (js, scheme) => {
     expect(found(js)).toEqual([['scheme', scheme]]);
