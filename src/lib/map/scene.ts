@@ -58,7 +58,7 @@ export interface SceneInput {
   readonly points: readonly ScenePoint[];
   // İl haritasında çizgisi vurgulanacak ilçe; atlastaki adıyla.
   readonly district?: string | null;
-  // Adı önce yerleştirilecek iller (ör. güzergâhtakiler).
+  // Adı önce yerleştirilecek iller (ör. güzergâhtakiler), öncelik sırasıyla.
   readonly namedPlates?: readonly number[];
   readonly position?: Coordinates | null;
   // Yazı boyu ayarının katsayısı.
@@ -146,7 +146,8 @@ function drawingOf({ ground, view, frame, points, district = null, namedPlates =
     case 'provinces': {
       const visible = visibleProvinces(view);
       const withRecords = new Set(points.map(({ plate }) => plate));
-      const rank = (plate: number) => (namedPlates.includes(plate) ? 0 : withRecords.has(plate) ? 1 : 2);
+      const order = new Map(namedPlates.map((plate, index) => [plate, index]));
+      const rank = (plate: number) => order.get(plate) ?? namedPlates.length + (withRecords.has(plate) ? 0 : 1);
       return {
         areas: visible.map(({ plate }) => provinceShape(plate)),
         outlines: [],

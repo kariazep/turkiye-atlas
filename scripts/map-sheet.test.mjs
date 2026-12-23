@@ -128,9 +128,18 @@ describe('harita föyü', { timeout: SLOW }, () => {
     expect(svg).toContain(`d="${d}"`);
   });
 
+  it('Yol üstü haritasını ekranın zinciri ve kayıtlarıyla çizer: güzergâh çizgisi ve illerin adları', () => {
+    const svg = sheet('--corridor', '23,6');
+    for (const text of ['74 KAYIT · 4 İŞARET', '<polyline ', ...['Elazığ', 'Malatya', 'Sivas', 'Yozgat', 'Kırıkkale', 'Ankara'].map((name) => `>${name}<`)]) {
+      expect(svg).toContain(text);
+    }
+    expect(/points="([^"]+)"/.exec(svg)[1].split(' ')).toHaveLength(6);
+    expect(svg).not.toMatch(/undefined|NaN/);
+  });
+
   it('bilinmeyen il ya da bölümde kullanımını söyler', async () => {
     const mixed = [['23', '--radius', '5'], ['23', '--neighbors', '--district', 'Palu'], [...near, '--neighbors'], [...near, '--district', 'Palu']];
-    for (const args of [['99'], ['99', '--neighbors'], ['23', 'lezzetler'], ['23', '--theme', 'mavi'], ['--near', '38.6'], ['--near', '38.6,39.2', '--radius', 'x'], ...mixed]) {
+    for (const args of [['99'], ['99', '--neighbors'], ['23', 'lezzetler'], ['23', '--theme', 'mavi'], ['--near', '38.6'], ['--near', '38.6,39.2', '--radius', 'x'], ['--corridor', '23'], ['--corridor', '23,99'], ['--corridor', '23,6', ...near], ['--corridor', '23,6', '--route', '23-harput-kalesi'], ...mixed]) {
       await expect(main(args), args.join(' ')).rejects.toThrow(/Kullanım: node scripts\/map-sheet\.ts/);
     }
   });

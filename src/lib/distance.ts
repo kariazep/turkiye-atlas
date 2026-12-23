@@ -11,6 +11,9 @@ const EARTH_RADIUS_KM = 6371.0088;
 
 const toRadians = (degrees: number) => (degrees * Math.PI) / 180;
 
+// Bir enlem derecesinin uzunluğu (km).
+export const KM_PER_DEGREE = toRadians(EARTH_RADIUS_KM);
+
 // İki nokta arası büyük daire mesafesi (haversine), km.
 export function distanceKm(a: Coordinates, b: Coordinates): number {
   const dLat = toRadians(b.lat - a.lat);
@@ -22,7 +25,7 @@ export function distanceKm(a: Coordinates, b: Coordinates): number {
 }
 
 // Binlik ayırıcı nokta: 1240 → "1.240".
-function groupThousands(value: number): string {
+export function groupThousands(value: number): string {
   return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 }
 

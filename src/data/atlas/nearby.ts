@@ -14,7 +14,7 @@ export interface NearbyItem {
   distanceKm: number;
 }
 
-// Sıralamanın ad karşılaştırması için kaydın adını ve koordinatını dışarı taşır.
+// Konumlu kayıt; sıralamanın ad karşılaştırması için kaydın adını ve koordinatını dışarı taşır.
 export interface LocatedEntry {
   name: string;
   lat: number;
@@ -22,7 +22,7 @@ export interface LocatedEntry {
   entry: NearbyRecord;
 }
 
-// Koordinatı olan ve kapanmamış bütün kayıtlar, il sırasıyla.
+// Koordinatı olan ve kapanmamış bütün kayıtlar, plaka sırasıyla: Yakınımda'nın, Yol üstü'nün ve Rotam'ın adayları.
 export function locatedEntries(source: Readonly<Record<number, AtlasFile>> = atlasByPlate): LocatedEntry[] {
   const result: LocatedEntry[] = [];
   for (const atlas of Object.values(source)) {
@@ -76,15 +76,27 @@ export interface NearbyFilters {
   readonly status: 'all' | 'unvisited' | 'wished';
 }
 
+// Süzgeç seçenekleri, ekrandaki sırayla.
+export const NEARBY_KINDS: readonly NearbyFilters['kind'][] = ['all', 'yer', 'mekan'];
+export const NEARBY_STATUSES: readonly NearbyFilters['status'][] = ['all', 'unvisited', 'wished'];
+export const DEFAULT_FILTERS: NearbyFilters = Object.freeze({ kind: 'all', status: 'all' });
+
+export function isDefaultFilters(filters: NearbyFilters): boolean {
+  return filters.kind === 'all' && filters.status === 'all';
+}
+
+// Kayıt süzgece uyuyor mu?
+export function matchesNearby({ type, record }: NearbyRecord, journal: Journal, { kind, status }: NearbyFilters): boolean {
+  if (kind !== 'all' && type !== kind) {
+    return false;
+  }
+  if (status === 'all') {
+    return true;
+  }
+  return status === 'wished' ? isWished(journal, type, record.id) : !isVisited(journal, type, record.id);
+}
+
 // Süzgece uyan kayıtlar, verilen sırayla.
-export function filterNearby(items: readonly NearbyItem[], journal: Journal, { kind, status }: NearbyFilters): NearbyItem[] {
-  return items.filter(({ entry: { type, record } }) => {
-    if (kind !== 'all' && type !== kind) {
-      return false;
-    }
-    if (status === 'all') {
-      return true;
-    }
-    return status === 'wished' ? isWished(journal, type, record.id) : !isVisited(journal, type, record.id);
-  });
+export function filterNearby(items: readonly NearbyItem[], journal: Journal, filters: NearbyFilters): NearbyItem[] {
+  return items.filter(({ entry }) => matchesNearby(entry, journal, filters));
 }

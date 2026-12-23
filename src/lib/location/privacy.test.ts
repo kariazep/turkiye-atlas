@@ -1,5 +1,5 @@
 // Konum hiçbir yere kaydedilmez: kaynak kodda tarayıcı depolaması yok, konum katmanı defter ya da dosya
-// katmanına, gezinme geçmişine ve günlüğe dokunmaz; il sayfası, kayıt ekranı, Ara ve Rotam konum istemez.
+// katmanına, gezinme geçmişine ve günlüğe dokunmaz; il sayfası, kayıt ekranı, Ara, Rotam ve Yol üstü konum istemez.
 import { describe, expect, it } from 'vitest';
 
 // Test dosyaları dışındaki bütün kaynak dosyaların metni (derleme sırasında okunur).
@@ -21,6 +21,7 @@ function importsOf(code: string): string[] {
 // Faz 13'te eklenen, ekran olmayan modüller; konum gerekiyorsa işleve dışarıdan verilir.
 const PURE_MODULES = [
   '/src/components/BottomSheet.tsx',
+  '/src/components/KindStatusChips.tsx',
   '/src/components/MapView.tsx',
   '/src/components/ViewToggle.tsx',
   '/src/components/filterText.ts',
@@ -36,11 +37,13 @@ const PURE_MODULES = [
   '/src/data/provinceGeometry.ts',
   '/src/data/provinceGraph.ts',
   '/src/data/turkeyMap.ts',
+  '/src/lib/corridor.ts',
   '/src/lib/discover.ts',
   '/src/lib/excerpt.ts',
   '/src/lib/itinerary.ts',
   '/src/lib/map/cluster.ts',
   '/src/lib/map/constants.ts',
+  '/src/lib/map/corridor.ts',
   '/src/lib/map/ground.ts',
   '/src/lib/map/items.ts',
   '/src/lib/map/names.ts',
@@ -129,8 +132,8 @@ describe('konum saklanmaz', () => {
     }
   });
 
-  it('il sayfası, kayıt ekranı, Ara ve Rotam konum istemez; yalnızca bellekteki konumu okur', () => {
-    for (const name of ['Province', 'Record', 'Search', 'Itinerary']) {
+  it('il sayfası, kayıt ekranı, Ara, Rotam ve Yol üstü konum istemez; yalnızca bellekteki konumu okur', () => {
+    for (const name of ['Province', 'Record', 'Search', 'Itinerary', 'Corridor']) {
       const path = `/src/screens/${name}Screen.tsx`;
       const body = stripComments(sources[path] ?? '');
       expect(body, path).toContain('useLocation()');

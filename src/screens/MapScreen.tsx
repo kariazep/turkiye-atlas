@@ -17,7 +17,7 @@ import { useMapView } from '../lib/mapViewState';
 import { Link } from '../lib/navigation';
 import { appearanceOf, routeOf } from '../lib/prefs/prefs';
 import { usePrefs } from '../lib/prefs/react';
-import { DEFAULT_SECTION, ITINERARY_ROUTE, type Route } from '../lib/route';
+import { CORRIDOR_ROUTE, DEFAULT_SECTION, ITINERARY_ROUTE, type Route } from '../lib/route';
 import { toUpperTr } from '../lib/turkish';
 import { strings } from '../strings';
 import { routeSummary } from './itinerary/routeText';
@@ -114,6 +114,7 @@ function Entries() {
   return (
     <ul className="mt-5 border-y border-divider">
       <RecordRow to={ITINERARY_ROUTE} name={strings.itinerary.title} meta={stops.length === 0 ? strings.itinerary.none : routeSummary(stops)} wrapMeta />
+      <RecordRow to={CORRIDOR_ROUTE} name={strings.corridor.title} meta={strings.corridor.entryMeta} wrapMeta />
     </ul>
   );
 }

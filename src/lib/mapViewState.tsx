@@ -1,11 +1,28 @@
-// Haritaların görünümü: Liste ya da Harita seçimi, yaklaşma yığını, seçili işaret ve seçili il; yalnızca bellekte,
-// uygulama açıkken.
+// Haritaların görünümü: Liste ya da Harita seçimi, yaklaşma yığını, seçili işaret, seçili il ve Yol üstü'nün seçimleri;
+// yalnızca bellekte, uygulama açıkken.
 // Bir kayda gidip geri dönünce kaybolmasın diye ekranın dışında tutulur; diske, tarayıcı deposuna ya da adrese yazılmaz.
 import { createContext, useContext, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { DEFAULT_FILTERS, type NearbyFilters } from '../data/atlas/nearby';
+import { DEFAULT_NEAR_KM, type NearKm } from './corridor';
 import type { ZoomState } from './map/zoom';
 import type { Section } from './route';
+import { ROW_STEP } from './searchState';
 
 export type ViewMode = 'list' | 'map';
+
+// Yol üstü'nün seçimleri.
+export interface CorridorChoices {
+  // Plaka; null: "İl seç". undefined: henüz seçim yapılmadı, bulunulan il önerilebilir.
+  readonly from: number | null | undefined;
+  readonly to: number | null;
+  // Güzergâhtaki iller; iki uç seçilmeden boş.
+  readonly chain: readonly number[];
+  readonly nearKm: NearKm;
+  readonly filters: NearbyFilters;
+  readonly view: ViewMode;
+  // Listede en çok kaç kayıt satırı çizilir.
+  readonly rowLimit: number;
+}
 
 export interface MapViewState {
   // Harita kimliğine göre (ör. il ve bölüm). Hiç dokunulmamış harita yer almaz.
@@ -18,6 +35,7 @@ export interface MapViewState {
   readonly itineraryView: ViewMode;
   // Harita sekmesinde seçili ilin plakası; null: Türkiye'nin tamamı.
   readonly mapProvince: number | null;
+  readonly corridor: CorridorChoices;
 }
 
 export const INITIAL_MAP_VIEW: MapViewState = Object.freeze({
@@ -26,6 +44,15 @@ export const INITIAL_MAP_VIEW: MapViewState = Object.freeze({
   nearbyView: 'list',
   itineraryView: 'list',
   mapProvince: null,
+  corridor: Object.freeze({
+    from: undefined,
+    to: null,
+    chain: [],
+    nearKm: DEFAULT_NEAR_KM,
+    filters: DEFAULT_FILTERS,
+    view: 'list',
+    rowLimit: ROW_STEP,
+  }),
 });
 
 export interface MapViewStore {
@@ -36,6 +63,8 @@ export interface MapViewStore {
   setNearbyView: (mode: ViewMode) => void;
   setItineraryView: (mode: ViewMode) => void;
   setMapProvince: (plate: number | null) => void;
+  // Yalnızca verilen alanlar değişir.
+  setCorridor: (patch: Partial<CorridorChoices>) => void;
 }
 
 export function createMapViewStore(): MapViewStore {
@@ -80,6 +109,7 @@ export function createMapViewStore(): MapViewStore {
         update({ ...state, mapProvince: plate });
       }
     },
+    setCorridor: (patch) => update({ ...state, corridor: { ...state.corridor, ...patch } }),
   };
 }
 
@@ -105,6 +135,6 @@ export type MapViewApi = MapViewState & Omit<MapViewStore, 'getState' | 'subscri
 export function useMapView(): MapViewApi {
   const store = useContext(MapViewContext);
   const state = useSyncExternalStore(store.subscribe, store.getState, store.getState);
-  const { setZoom, setSectionView, setNearbyView, setItineraryView, setMapProvince } = store;
-  return { ...state, setZoom, setSectionView, setNearbyView, setItineraryView, setMapProvince };
+  const { setZoom, setSectionView, setNearbyView, setItineraryView, setMapProvince, setCorridor } = store;
+  return { ...state, setZoom, setSectionView, setNearbyView, setItineraryView, setMapProvince, setCorridor };
 }

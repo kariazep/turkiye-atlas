@@ -43,7 +43,7 @@ interface MapViewProps<T extends MapEntry> {
   baseButton: { label: string; always?: boolean; onPress?: () => void };
   // İl haritasında çizgisi vurgulanacak ilçe; atlastaki adıyla.
   district?: string | null;
-  // İl çokgenli altlıkta adı önce yazılacak iller.
+  // İl çokgenli altlıkta adı önce yazılacak iller, öncelik sırasıyla.
   namedPlates?: readonly number[];
   // İşaretler simge yerine durak numarası taşır; entries durak sırasındadır.
   numbered?: boolean;

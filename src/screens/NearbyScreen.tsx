@@ -1,6 +1,7 @@
 import { useRef, type RefObject } from 'react';
 import { Chip, ChipGroup } from '../components/Chip';
 import { EmptyArt } from '../components/EmptyArt';
+import { EmptyFiltered, KindStatusChips } from '../components/KindStatusChips';
 import { useMapZoom } from '../components/map/useMapZoom';
 import { MapView } from '../components/MapView';
 import { RecordIcon } from '../components/RecordIcon';
@@ -8,7 +9,10 @@ import { RecordRow } from '../components/RecordRow';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
 import { ViewToggle } from '../components/ViewToggle';
 import {
+  NEARBY_KINDS,
+  NEARBY_STATUSES,
   filterNearby,
+  isDefaultFilters,
   nearbyRecords,
   nearestRecord,
   type NearbyFilters,
@@ -20,14 +24,7 @@ import { recordOfTheDay, type DiscoverRecord } from '../lib/discover';
 import { formatDistance } from '../lib/distance';
 import { entryKey, todayIso, visitCount } from '../lib/journal/model';
 import { useJournal } from '../lib/journal/react';
-import {
-  COARSE_ACCURACY_M,
-  NEARBY_KINDS,
-  NEARBY_STATUSES,
-  RADIUS_OPTIONS,
-  isDefaultFilters,
-  type LocationPosition,
-} from '../lib/location/controller';
+import { COARSE_ACCURACY_M, RADIUS_OPTIONS, type LocationPosition } from '../lib/location/controller';
 import { useLocation, type LocationApi } from '../lib/location/react';
 import { toMapItems } from '../lib/map/items';
 import { NEARBY_FRAME, nearbyBaseBox } from '../lib/map/nearby';
@@ -136,12 +133,19 @@ function NearbyList({ location, position, items, onResetFilters }: NearbyListPro
   return (
     <>
       <RadiusPicker location={location} />
-      <FilterPicker location={location} />
+      <KindStatusChips
+        filters={location.filters}
+        kinds={NEARBY_KINDS}
+        statuses={NEARBY_STATUSES}
+        onKind={location.setKind}
+        onStatus={location.setStatus}
+      />
       <div className="px-margin pb-4">
         <ViewToggle value={nearbyView} onChange={setNearbyView} ref={toggleRef} />
       </div>
       <PositionLine location={location} position={position} />
       {items.length === 0 ? (
+        // Süzgeç açıkken, yarıçapta kayıt olmasa da önce süzgeç sıfırlanır.
         isDefaultFilters(location.filters) ? (
           <EmptyRadius position={position} />
         ) : (
@@ -228,33 +232,6 @@ function RadiusPicker({ location }: { location: LocationApi }) {
   );
 }
 
-function kindLabel(kind: NearbyFilters['kind']): string {
-  return kind === 'all' ? strings.search.allKinds : strings.sections[sectionForType(kind)];
-}
-
-// Tür ve durum süzgeci; yarıçap gibi yalnızca bellekte durur.
-function FilterPicker({ location }: { location: LocationApi }) {
-  const { filters } = location;
-  return (
-    <div className="flex flex-col gap-3 px-margin pb-4">
-      <ChipGroup label={strings.search.kindLabel}>
-        {NEARBY_KINDS.map((kind) => (
-          <Chip key={kind} selected={kind === filters.kind} onClick={() => location.setKind(kind)}>
-            {kindLabel(kind)}
-          </Chip>
-        ))}
-      </ChipGroup>
-      <ChipGroup label={strings.search.statusLabel}>
-        {NEARBY_STATUSES.map((status) => (
-          <Chip key={status} selected={status === filters.status} onClick={() => location.setStatus(status)}>
-            {strings.nearby.statuses[status]}
-          </Chip>
-        ))}
-      </ChipGroup>
-    </div>
-  );
-}
-
 // Konumun ne zaman alındığı, yenileme ve yaklaşık konum uyarısı.
 function PositionLine({ location, position }: { location: LocationApi; position: LocationPosition }) {
   const time = formatClockTr(position.at);
@@ -289,18 +266,6 @@ function PositionLine({ location, position }: { location: LocationApi; position:
       {line}
       {position.accuracy > COARSE_ACCURACY_M ? <p className={BODY_MUTED}>{strings.nearby.coarse}</p> : null}
     </div>
-  );
-}
-
-// Süzgeç açıkken liste boş: yarıçapta kayıt olmasa da önce süzgeç sıfırlanır.
-function EmptyFiltered({ onReset }: { onReset: () => void }) {
-  return (
-    <section className="border-t border-divider px-margin pt-5">
-      <h2 className="font-serif text-item font-semibold text-ink">{strings.nearby.emptyFiltered}</h2>
-      <button type="button" onClick={onReset} className={TEXT_LINK}>
-        {strings.search.resetFilters}
-      </button>
-    </section>
   );
 }
 
