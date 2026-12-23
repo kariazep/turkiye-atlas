@@ -2,10 +2,8 @@
 // (overlay.ts). Seçimler dokunulduğu an uygulanır, sayfa yalnızca seçtirir; "Vazgeç" yoktur.
 import { useCallback, useId, useLayoutEffect, useRef, type ReactNode, type RefObject } from 'react';
 import { closeDialog, openDialog, registerOverlay, rescueFocus } from '../lib/overlay';
+import { SHEET_BODY, SHEET_BUTTON, SHEET_DIALOG, SHEET_FOOTER, SHEET_TITLE } from './sheetClasses';
 import { useTapGuard } from './useTapGuard';
-
-const GUTTERS =
-  'pr-[calc(var(--spacing-margin)+env(safe-area-inset-right))] pl-[calc(var(--spacing-margin)+env(safe-area-inset-left))]';
 
 const now = () => Date.now();
 
@@ -74,23 +72,17 @@ export function BottomSheet({ title, children, closeText, footerStart, onClosing
           close();
         }
       }}
-      className="mt-auto max-h-[85vh] w-full max-w-full flex-col overflow-hidden border-t border-divider bg-paper-alt text-ink wrap-break-word open:flex supports-[height:1dvh]:max-h-[85dvh]"
+      className={SHEET_DIALOG}
     >
-      <div ref={bodyRef} className={`flex min-h-0 flex-col gap-5 overflow-y-auto overscroll-contain pt-5 pb-5 ${GUTTERS}`}>
-        <h2 ref={headingRef} id={titleId} tabIndex={-1} className="font-serif text-item font-semibold text-ink outline-none">
+      <div ref={bodyRef} className={SHEET_BODY}>
+        <h2 ref={headingRef} id={titleId} tabIndex={-1} className={SHEET_TITLE}>
           {title}
         </h2>
         {children}
       </div>
-      <div
-        className={`flex shrink-0 flex-wrap items-center justify-between gap-x-inline gap-y-1 border-t border-divider pt-3 pb-[calc(var(--spacing-inline)+env(safe-area-inset-bottom))] ${GUTTERS}`}
-      >
+      <div className={SHEET_FOOTER}>
         {footerStart}
-        <button
-          type="button"
-          onClick={close}
-          className={`flex min-h-touch items-center justify-center rounded-full bg-accent px-margin py-2 font-sans text-body font-semibold text-on-accent${footerStart ? '' : ' w-full'}`}
-        >
+        <button type="button" onClick={close} className={`${SHEET_BUTTON}${footerStart ? '' : ' w-full'}`}>
           {closeText}
         </button>
       </div>

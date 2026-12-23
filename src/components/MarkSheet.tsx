@@ -56,6 +56,7 @@ import {
   type SheetTarget,
   type SheetView,
 } from './markSheetLogic';
+import { FIELD_LABEL as LABEL, LINE_INPUT, NOTE_INPUT } from './fieldClasses';
 import { RatingInput } from './Rating';
 import { useCloseGuard } from './useCloseGuard';
 import { useTapGuard } from './useTapGuard';
@@ -65,9 +66,6 @@ const BUTTON_BASE =
 const PRIMARY_BUTTON = `${BUTTON_BASE} bg-accent text-on-accent disabled:opacity-50`;
 const OUTLINE_BUTTON = `${BUTTON_BASE} border border-accent bg-transparent text-accent active:bg-paper`;
 const TEXT_BUTTON = 'min-h-touch min-w-touch-min font-sans text-body';
-const LABEL = 'font-sans text-label font-semibold tracking-label text-ink-muted';
-// Çizgi divider değil ink-muted: boş alan paper-alt zeminde seçilebilsin.
-const LINE_INPUT = 'min-h-touch w-full border-0 border-b border-ink-muted bg-transparent font-sans text-body text-ink';
 
 // Basılan dairenin işareti hareket bitince düşer (Mark.tsx); bitiş olayı gelmezse (ör. daire listede çizili değil) bu
 // süre sonunda. Hareketin kendisi çeyrek saniyedir (theme.css).
@@ -587,7 +585,7 @@ function VisitForm({
             setNoteDraft(event.target.value);
             update({ note: event.target.value });
           }}
-          className="min-h-touch w-full border border-ink-muted bg-transparent p-3 font-sans text-body text-ink placeholder:text-ink-muted"
+          className={NOTE_INPUT}
         />
       </div>
       <button

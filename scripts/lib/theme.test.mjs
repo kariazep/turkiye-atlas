@@ -13,6 +13,12 @@ const EXPECTED = {
     'ink-muted': '#5c5a4e',
     accent: '#a8321f',
     'on-accent': '#ffffff',
+    'list-navy': '#2f4f7f',
+    'list-pine': '#2f6b4a',
+    'list-mustard': '#8f6a12',
+    'list-purple': '#6f4a86',
+    'list-teal': '#1f6f78',
+    'list-brown': '#7a4b2e',
   },
   lightHigh: {
     paper: '#f3eddf',
@@ -23,6 +29,12 @@ const EXPECTED = {
     'ink-muted': '#3b3a31',
     accent: '#8a2414',
     'on-accent': '#ffffff',
+    'list-navy': '#1f3a63',
+    'list-pine': '#1f4f35',
+    'list-mustard': '#66490a',
+    'list-purple': '#53346a',
+    'list-teal': '#134e56',
+    'list-brown': '#5a341d',
   },
   dark: {
     paper: '#18201c',
@@ -33,6 +45,12 @@ const EXPECTED = {
     'ink-muted': '#aaa695',
     accent: '#e47c64',
     'on-accent': '#18201c',
+    'list-navy': '#8fb0e0',
+    'list-pine': '#86c49f',
+    'list-mustard': '#d9b45a',
+    'list-purple': '#c3a0dc',
+    'list-teal': '#74c3cc',
+    'list-brown': '#cfa07e',
   },
   darkHigh: {
     paper: '#0f1512',
@@ -43,6 +61,12 @@ const EXPECTED = {
     'ink-muted': '#d3cebd',
     accent: '#f39a85',
     'on-accent': '#0f1512',
+    'list-navy': '#a9c4ec',
+    'list-pine': '#a0d8b5',
+    'list-mustard': '#e6c776',
+    'list-purple': '#d6bbe9',
+    'list-teal': '#93d6dd',
+    'list-brown': '#e0b999',
   },
 };
 
@@ -51,7 +75,7 @@ describe('renk takımları', () => {
     expect(paletteOf('light')).toEqual(EXPECTED.light);
   });
 
-  it.each(['lightHigh', 'dark', 'darkHigh'])('%s takımı sekiz adın sekizini de tasarımdaki değerle yazar', (name) => {
+  it.each(['lightHigh', 'dark', 'darkHigh'])('%s takımı on dört adın hepsini tasarımdaki değerle yazar', (name) => {
     expect(paletteOf(name)).toEqual(EXPECTED[name]);
   });
 
@@ -59,7 +83,7 @@ describe('renk takımları', () => {
     const owners = readRules().filter((rule) => Object.keys(rule.declarations).some((property) => property.startsWith('--color-')));
     expect(owners.map((rule) => rule.selector).sort()).toEqual(Object.values(PALETTE_SELECTORS).sort());
     // Okuyucunun tanımadığı bir biçimde yazılmış renk de listeden kaçmasın.
-    expect(themeCss.match(/--color-[\w-]+\s*:/g)).toHaveLength(32);
+    expect(themeCss.match(/--color-[\w-]+\s*:/g)).toHaveLength(56);
   });
 
   it('görünüm öznitelikleri yalnızca bilinen değerleri alır', () => {
