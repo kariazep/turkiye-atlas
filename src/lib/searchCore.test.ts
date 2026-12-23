@@ -154,7 +154,7 @@ describe('searchAtlas: basamaklar', () => {
     expect(found.length).toBeGreaterThan(0);
     for (const { hit, match } of found) {
       expect([1, 2]).toContain(match?.tier);
-      const searched = [hit.record.name, hit.type === 'lezzet' ? '' : hit.record.district].map(foldTr);
+      const searched = [hit.record.name, hit.type === 'lezzet' ? '' : (hit.record.district ?? '')].map(foldTr);
       expect(searched.some((value) => value.includes('et')), hit.record.name).toBe(true);
     }
     const sample = {
@@ -250,7 +250,7 @@ describe('searchAtlas: ek satır bilgisi', () => {
     const everything = allHits(atlasByPlate);
     const fromTexts = everything
       .filter((_, index) => index % 60 === 0)
-      .flatMap(({ type, record }) => queryWords(type === 'lezzet' ? record.description : record.why))
+      .flatMap(({ type, record }) => queryWords(type === 'lezzet' ? record.description : (record.why ?? '')))
       .filter((word) => word.length >= 6)
       .filter((_, index) => index % 5 === 0);
     const words = ['köfte', 'selçuklu', 'ile', 'nın', 'dükkan', 'tarihi', ...fromTexts, ...fromTexts.map((word) => word.slice(2))];

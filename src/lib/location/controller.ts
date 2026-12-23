@@ -2,6 +2,8 @@
 // - init(): yalnızca izni yoklar; izin varsa sessizce konum alır, yoksa konum istemez (pencere açılmaz).
 // - request(): kullanıcı düğmeye bastı; konum istenir (izin penceresini Android'de eklenti açar).
 // - refresh(): elle yenileme.
+// - requestFresh(): bir noktayı yazmak için konum: 60 saniyeden yeni konum bellekteyse o, yoksa istenip alınan. Alınamazsa
+//   null döner; bellekteki eski konum hiçbir hâlde verilmez.
 // - handleVisible(): uygulama öne gelince izin yeniden yoklanır; izin geri alınmışsa konum silinir,
 //   izin varsa ve konum yoksa ya da 60 saniyeden eskiyse yeniden alınır.
 // - Aynı anda tek konum isteği çalışır; üst üste çağrılar onu bekler.
@@ -63,6 +65,7 @@ export interface LocationController {
   init(): Promise<void>;
   request(): Promise<void>;
   refresh(): Promise<void>;
+  requestFresh(): Promise<LocationPosition | null>;
   handleVisible(): Promise<void>;
   setRadius(radiusKm: RadiusKm): void;
   setKind(kind: NearbyFilters['kind']): void;
@@ -224,6 +227,16 @@ export function createLocationController({
     request: () => locate(),
 
     refresh: () => locate(),
+
+    async requestFresh() {
+      const before = state.position;
+      const age = before ? now() - before.at : Infinity;
+      if (age >= 0 && age < STALE_AFTER_MS) {
+        return before;
+      }
+      await locate();
+      return state.position === before ? null : state.position;
+    },
 
     async handleVisible() {
       if (locating) {

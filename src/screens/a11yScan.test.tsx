@@ -20,12 +20,15 @@ import { EMPTY_JOURNAL, type Journal } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
 import { SAMPLE_JOURNAL, SAMPLE_TRIP_IDS, SAMPLE_TRIP_JOURNAL, journalWith, visitsOf } from '../lib/journal/sampleJournal.testHelper';
 import { JournalViewProvider, createJournalViewStore } from '../lib/journalViewState';
-import { IDLE_STATE, type LocationState } from '../lib/location/controller';
+import { IDLE_STATE, createLocationController, type LocationState } from '../lib/location/controller';
+import { LocationSourceError } from '../lib/location/source';
 import { FROM_FIRST } from '../lib/itinerary.sample.testHelper';
 import { LocationProvider } from '../lib/location/react';
 import { emptyZoom } from '../lib/map/zoom';
 import { MapViewProvider, createMapViewStore, type CorridorChoices } from '../lib/mapViewState';
 import { closeOpenOverlay } from '../lib/overlay';
+import { NEW_PLACE, OwnDraftProvider, createOwnDraftStore } from '../lib/ownDrafts';
+import { EMPTY_OWN_FORM, type OwnFormValues } from '../lib/ownForm';
 import { DEFAULT_APPEARANCE, EMPTY_PREFS, type Prefs } from '../lib/prefs/prefs';
 import { PrefsProvider } from '../lib/prefs/react';
 import { ProvinceViewProvider, createProvinceViewStore } from '../lib/provinceViewState';
@@ -72,6 +75,7 @@ import { ListScreen } from './ListScreen';
 import { ListsScreen } from './ListsScreen';
 import { MapScreen } from './MapScreen';
 import { NearbyScreen } from './NearbyScreen';
+import { OwnPlaceScreen } from './OwnPlaceScreen';
 import { PassportScreen } from './PassportScreen';
 import { ProvincePassportScreen } from './ProvincePassportScreen';
 import { ProvinceScreen } from './ProvinceScreen';
@@ -365,6 +369,85 @@ function openListSheet(node: ReactNode, taps: readonly string[], { journal = lis
   freezeDate();
   return root;
 }
+// Kendi yerin formu: gerçek istemciyle; form taslağıyla açılır, konum sahte kaynaktan istenir, sonra düğmelere dokunulur.
+const OWN_ID = 'kmja3kb12';
+const ownJournal = readyState({
+  ...full,
+  own: { [`yer:${OWN_ID}`]: { name: 'Dedemin bağı', province: 23, district: 'Sivrice', kind: 'doga', note: 'Anahtar komşuda.' } },
+  entries: { ...full.entries, [`yer:${OWN_ID}`]: { visits: [{ date: '2026-10-05' }, {}] } },
+});
+const TARGET = { type: 'yer', id: OWN_ID } as const;
+interface OwnFormWorld {
+  target?: typeof TARGET;
+  draft?: Partial<OwnFormValues>;
+  status?: LocationState['status'];
+  // Verilmezse konum isteği sonuçlanmaz.
+  rejects?: 'denied' | 'off' | 'timeout';
+  taps?: readonly string[];
+}
+async function ownForm({ target, draft, status = 'idle', rejects, taps = [] }: OwnFormWorld = {}): Promise<Element> {
+  vi.useFakeTimers();
+  const store = createOwnDraftStore();
+  if (draft) {
+    store.edit(NEW_PLACE, EMPTY_OWN_FORM, draft);
+  }
+  const controller = createLocationController({
+    source: {
+      check: () => new Promise(() => {}),
+      locate: () => (rejects ? Promise.reject(new LocationSourceError(rejects)) : new Promise(() => {})),
+    },
+    initialState: { ...IDLE_STATE, status },
+  });
+  const unmount = mount(
+    <JournalProvider initialState={ownJournal}>
+      <LocationProvider controller={controller}>
+        <OwnDraftProvider store={store}>
+          <OwnPlaceScreen target={target} />
+        </OwnDraftProvider>
+      </LocationProvider>
+    </JournalProvider>,
+  );
+  for (const label of taps) {
+    const button = page.descendants().find((item) => item.nodeName === 'BUTTON' && item.textContent === label);
+    if (!button) {
+      throw new Error(`Düğme yok: ${label}`);
+    }
+    await act(async () => {
+      button.dispatch('click', true, 0);
+      await vi.advanceTimersByTimeAsync(400);
+    });
+  }
+  const root = fromFake(page.body);
+  unmount();
+  controller.dispose();
+  freezeDate();
+  return root;
+}
+const ownScreen = (journal: JournalState, target?: { type: 'yer' | 'mekan'; id: string }) => draw(<OwnPlaceScreen target={target} />, { journal });
+const { ownPlace: ownText } = strings;
+const WARNED = {
+  name: 'harput kalesi',
+  province: 23,
+  district: 'x'.repeat(40),
+  note: 'x'.repeat(500),
+  coordinates: '38.35000, 38.31000',
+  accuracy: 1850,
+};
+const OWN_FORMS: Case[] = [
+  ['boş', await ownForm()],
+  ['dolu ve uyarılı', await ownForm({ draft: WARNED })],
+  ['mekân, okunamayan koordinat', await ownForm({ draft: { type: 'mekan', name: 'Fırın', coordinates: 'https://maps.app.goo.gl/x' } })],
+  ['konum izni sorulmamış', await ownForm({ status: 'prompt' })],
+  ['konum beklerken', await ownForm({ status: 'prompt', taps: [ownText.point.locate] })],
+  ['konum izni kapalı', await ownForm({ rejects: 'denied', taps: [ownText.point.locate] })],
+  ['telefonun konumu kapalı', await ownForm({ rejects: 'off', taps: [ownText.point.locate] })],
+  ['konum alınamadı', await ownForm({ rejects: 'timeout', taps: [ownText.point.locate] })],
+  ['vazgeçme sorusu', await ownForm({ draft: WARNED, taps: [strings.formSheet.cancel] })],
+];
+const OWN_EDITS: Case[] = [
+  ['dolu', await ownForm({ target: TARGET })],
+  ['silme onayı', await ownForm({ target: TARGET, taps: [ownText.delete] })],
+];
 const recordScreen = <RecordScreen province={elazig} type="yer" id={PLACE} />;
 const { lists: listText } = strings;
 const LIST_SHEETS: Case[] = [
@@ -537,6 +620,17 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ...UNREAD.map(([state, journal]): Case => [state, listOf(LIST, journal)]),
     ...UNREAD.map(([state, journal]): Case => [`Tekrar giderim, ${state}`, listOf('tekrar', journal)]),
   ],
+  ownNew: [
+    ...OWN_FORMS,
+    ['sınır', ownScreen(readyState({ ...EMPTY_JOURNAL, own: Object.fromEntries(Array.from({ length: 500 }, (_, index) => [`yer:kmja3k${100 + index}`, { name: 'Yer', province: 1 }])) }))],
+    ['kaydetme kapalı', ownScreen(readyState(full, 'migration-blocked'))],
+    ...UNREAD.map(([state, journal]): Case => [state, ownScreen(journal)]),
+  ],
+  ownEdit: [
+    ...OWN_EDITS,
+    ['bulunamadı', ownScreen(ownJournal, { type: 'mekan', id: OWN_ID })],
+    ...UNREAD.map(([state, journal]): Case => [state, ownScreen(journal, TARGET)]),
+  ],
   search: [
     ['yönlendirme', draw(<SearchScreen />)],
     ['il ve kayıt sonuçları', draw(<SearchScreen />, { search: { query: 'elazığ' } })],
@@ -601,6 +695,8 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ['lezzet, tescilli', record('lezzet', '23-elazig-geven-bali')],
     ['mekân, yeme içme', record('mekan', VENUE.id)],
     ['mekân, satış', record('mekan', SHOP)],
+    ['kendi yerin', record('yer', OWN_ID, { journal: ownJournal })],
+    ['kendi yerin, yükleniyor', record('yer', OWN_ID, { journal: LOADING_STATE })],
     ['listeleriyle', record('yer', PLACE, { journal: listsJournal() })],
     ['bulunamadı', record('yer', 'yok')],
   ],
@@ -945,6 +1041,10 @@ describe('taranan ekranlar', () => {
       expect(texts(`${name}: okunamayan defter`, 'p'), name).toContain(notice);
       expect(texts(`${name}: yükleniyor`, 'p'), name).not.toContain(notice);
     }
+    for (const name of ['passport', 'passportProvince', 'stats', 'year', 'journal', 'lists', 'list', 'ownNew', 'ownEdit']) {
+      expect(texts(`${name}: okunamayan defter`, 'p'), name).toContain(notice);
+      expect(texts(`${name}: yükleniyor`, 'p'), name).not.toContain(notice);
+    }
   });
 
   it('il sayfasındaki damga satırının dört hâli taramadadır', () => {
@@ -999,6 +1099,39 @@ describe('taranan ekranlar', () => {
     has('düzenleme, değişmiş ve sorulu', strings.formSheet.discardQuestion);
     has('yeni gezi, tarihler uygunsuz', text.form.datesProblems['too-long']);
     has('silme onayı', text.form.deleteWarning);
+  });
+
+  it('kendi yerin formu ve sayfası: uyarılar, konumun hâlleri, vazgeçme sorusu, silme onayı ve bulunamama taramadadır', () => {
+    const { nearby, formSheet, mark } = strings;
+    const { point } = ownText;
+    const paragraphs = (state: string) => texts(`ownNew: ${state}`, 'p');
+    expect(paragraphs('dolu ve uyarılı')).toEqual(
+      expect.arrayContaining([
+        ownText.resumed,
+        ownText.sameName,
+        point.located(WARNED.coordinates, WARNED.accuracy),
+        point.coarse(WARNED.accuracy),
+        point.otherProvince('Malatya'),
+      ]),
+    );
+    expect(paragraphs('mekân, okunamayan koordinat')).toContain(point.errors.link);
+    expect(paragraphs('konum izni sorulmamış')).toContain(point.permission);
+    expect(paragraphs('konum beklerken')).toEqual(expect.arrayContaining([point.permission, nearby.locating]));
+    expect(paragraphs('konum izni kapalı')).toContain(point.denied);
+    expect(paragraphs('telefonun konumu kapalı')).toContain(nearby.off.body);
+    expect(paragraphs('konum alınamadı')).toContain(nearby.error.body);
+    expect(paragraphs('vazgeçme sorusu')).toContain(formSheet.discardQuestion);
+    expect(paragraphs('sınır')).toContain(ownText.limit(500));
+    expect(texts('ownEdit: silme onayı', 'p')).toContain(ownText.deleteQuestion('Dedemin bağı', 2));
+    expect(texts('ownEdit: bulunamadı', 'a')).toContain(ownText.openJournal);
+    for (const [state, root] of [...SCREENS.ownNew, ...SCREENS.ownEdit]) {
+      expect(textOf(root), state).not.toMatch(/[Kk]aydedilmez/);
+    }
+    for (const [state] of OWN_FORMS) {
+      expect(paragraphs(state), state).toContain(point.storage);
+    }
+    expect(texts('record: kendi yerin', 'h2')).toEqual([mark.sectionLabel]);
+    expect(texts('record: kendi yerin, yükleniyor', 'h1')).toEqual([ownText.unnamed]);
   });
 
   it('listeler: Listelerim, liste sayfası, form ve seçim sayfasının durumları taramadadır', () => {

@@ -66,6 +66,9 @@ function textFields({ type, record }: RecordHit): string[] {
   return fields.filter((field) => field !== undefined);
 }
 
+// Lezzette ilçe yoktur, kendi yerinde yazılmamış olabilir.
+const districtOf = (hit: RecordHit): string => (hit.type === 'lezzet' ? '' : (hit.record.district ?? ''));
+
 function buildIndex(source: AtlasSource): IndexedRecord[] {
   // Aynı kaynak adı yüzlerce kayıtta geçer; bir kez katlanır.
   const foldedSources = new Map<string, string>();
@@ -79,9 +82,9 @@ function buildIndex(source: AtlasSource): IndexedRecord[] {
     .map((hit) => ({
       hit,
       name: foldTr(hit.record.name),
-      district: hit.type === 'lezzet' ? '' : foldTr(hit.record.district),
+      district: foldTr(districtOf(hit)),
       texts: textFields(hit).map(foldTr),
-      sources: hit.record.sources.map(foldSource),
+      sources: (hit.record.sources ?? []).map(foldSource),
     }));
 }
 
@@ -133,13 +136,13 @@ function matchRecord(entry: IndexedRecord, words: readonly string[]): RecordMatc
     case 1:
       return { tier };
     case 2:
-      return { tier, district: hit.type === 'lezzet' ? '' : hit.record.district };
+      return { tier, district: districtOf(hit) };
     case 3: {
       const field = entry.texts.findIndex((text) => text.includes(weakest));
       return { tier, excerpt: excerptAround(textFields(hit)[field], entry.texts[field].indexOf(weakest)) };
     }
     case 4:
-      return { tier, source: hit.record.sources[entry.sources.findIndex((name) => name.includes(weakest))] };
+      return { tier, source: (hit.record.sources ?? [])[entry.sources.findIndex((name) => name.includes(weakest))] };
   }
 }
 

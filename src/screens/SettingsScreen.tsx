@@ -8,6 +8,7 @@ import { platformExporterDeps } from '../lib/backup/exporter';
 import { JOURNAL_SCHEMA_VERSION, isEmptyJournal, todayIso, type ParsedJournalFile } from '../lib/journal/model';
 import { useJournal } from '../lib/journal/react';
 import { Link } from '../lib/navigation';
+import { useOwnDrafts } from '../lib/ownDrafts';
 import { restoreAndRecord, takeBackup } from '../lib/prefs/backupActions';
 import { CONTRASTS, MOTIONS, TEXT_SIZES, THEMES, appearanceOf } from '../lib/prefs/prefs';
 import { usePrefs } from '../lib/prefs/react';
@@ -43,6 +44,7 @@ type RestoreState =
 export function SettingsScreen() {
   const journal = useJournal();
   const { prefs, recordBackup } = usePrefs();
+  const { clear: clearDrafts } = useOwnDrafts();
   const ready = journal.status === 'ready';
   const [backupWorking, setBackupWorking] = useState(false);
   const [backupStatus, setBackupStatus] = useState<StatusLine>(null);
@@ -97,6 +99,8 @@ export function SettingsScreen() {
     setRestore({ kind: 'working', parsed });
     try {
       const outcome = await restoreAndRecord(next, todayIso(new Date()), journal.replaceJournal, recordBackup);
+      // Yarım kalan formlar değişen defterin yerlerine aittir.
+      clearDrafts();
       setRestoreStatus({
         text: restoreOutcomeMessage(outcome, summarizeJournal(next).records),
         tone: outcome === 'saved' ? 'info' : 'error',

@@ -10,13 +10,15 @@
 //   defter değişmez. Sonra defter değiştirilir ve olağan kaydetme yoluyla yazılır.
 // - Geri al tek adımdır ve yalnızca bellektedir: geri alınabilir işlem önceki defteri undoable'da saklar, başka her
 //   değişiklik onu siler. Yeni eklenen ziyaretin (scope) ayrıntılarını girmek saklananı korur.
-import type { RecordType } from '../route';
+import type { OwnType, RecordType } from '../route';
 import {
   EMPTY_JOURNAL,
   addVisit,
   createList,
+  createOwn,
   createTrip,
   deleteList,
+  deleteOwn,
   deleteTrip,
   entryKey,
   getEntry,
@@ -31,6 +33,7 @@ import {
   setWish,
   todayIso,
   updateList,
+  updateOwn,
   updateTrip,
   updateVisit,
   visitCount,
@@ -38,6 +41,7 @@ import {
   type Journal,
   type ListInfo,
   type ListInput,
+  type OwnPlace,
   type StampThreshold,
   type TripInfo,
   type TripInput,
@@ -118,6 +122,12 @@ export interface JournalController {
   deleteList(id: string): void;
   // Kaydı (anahtarıyla) listeye ekler ya da listeden çıkarır.
   setListItem(id: string, key: string, on: boolean): void;
+  // Kendi yerini ya da mekânını ekler; yeni kimliği döndürür (eklenemediyse undefined).
+  createOwn(type: OwnType, info: OwnPlace): string | undefined;
+  // Bütün bilgiyi yeniden yazar; türü değişmez.
+  updateOwn(type: OwnType, id: string, info: OwnPlace): void;
+  // Yerle birlikte ziyaretleri, isteği, listelerdeki, sıralamalardaki ve rotalardaki yeri de silinir.
+  deleteOwn(type: OwnType, id: string): void;
   // Saklanan defteri geri koyar ve hemen kaydeder; saklanan yoksa bir şey yapmaz.
   undo(): void;
   // Saklananı siler; defter değişmez.
@@ -174,6 +184,8 @@ export function createJournalController({
   let dirty = false;
   let writeLoop: Promise<void> | undefined;
   let debounceTimer: ReturnType<typeof setTimeout> | undefined;
+  // Bu açılışta verilen son kimliklerin anı.
+  const lastIds: { g?: number; l?: number; k?: number } = {};
 
   function setState(patch: Partial<JournalState>) {
     state = { ...state, ...patch };
@@ -251,16 +263,18 @@ export function createJournalController({
     return scope?.key === key && scope.index === index ? state.undoable : null;
   }
 
-  // Yeni gezi ya da liste: kimliği anın kendisinden çıkar; eklenmediyse undefined.
-  function create(prefix: 'g' | 'l', add: (journal: Journal, id: string) => Journal): string | undefined {
+  // Yeni gezi, liste ya da kendi yerin: kimliği anın kendisinden çıkar; eklenmediyse undefined.
+  function create(prefix: 'g' | 'l' | 'k', add: (journal: Journal, id: string) => Journal): string | undefined {
     if (!ready()) {
       return undefined;
     }
-    const id = newId(state.journal, prefix, now().getTime());
+    // Aynı anda silinip yeniden açılanın kimliği de yenidir: silinen kimlik rotada ya da yedekte duruyor olabilir.
+    const id = newId(state.journal, prefix, Math.max(now().getTime(), (lastIds[prefix] ?? 0) + 1));
     const next = add(state.journal, id);
     if (next === state.journal) {
       return undefined;
     }
+    lastIds[prefix] = parseInt(id.slice(1), 36);
     change(next, false);
     return id;
   }
@@ -414,6 +428,22 @@ export function createJournalController({
     setListItem(id, key, on) {
       if (ready()) {
         change(setListItem(state.journal, id, key, on), false);
+      }
+    },
+
+    createOwn(type, info) {
+      return create('k', (journal, id) => createOwn(journal, entryKey(type, id), info));
+    },
+
+    updateOwn(type, id, info) {
+      if (ready()) {
+        change(updateOwn(state.journal, entryKey(type, id), info), false);
+      }
+    },
+
+    deleteOwn(type, id) {
+      if (ready()) {
+        change(deleteOwn(state.journal, entryKey(type, id)), false);
       }
     },
 

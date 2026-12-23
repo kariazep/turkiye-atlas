@@ -594,3 +594,51 @@ describe('süre sınırları', () => {
     }
   });
 });
+
+describe('nokta yazmak için konum (requestFresh)', () => {
+  const FIX: Fix = { lat: 38.5, lon: 39.25, accuracy: 12 };
+  // Bellekte verilen yaşta bir konumla başlar.
+  async function withPosition(ageMs: number) {
+    const world = setup('granted');
+    const first = world.controller.request();
+    world.fake.resolveNext(FIX);
+    await first;
+    world.clock.advance(ageMs);
+    return world;
+  }
+
+  it('60 saniyeden yeni konum yeniden istenmez, bellekteki verilir', async () => {
+    const { fake, controller } = await withPosition(STALE_AFTER_MS - 1);
+    await expect(controller.requestFresh()).resolves.toMatchObject(FIX);
+    expect(fake.pendingCount()).toBe(0);
+  });
+
+  it('60 saniyelik ya da saati ileride görünen konum yeniden istenir; yeni alınan verilir', async () => {
+    for (const age of [STALE_AFTER_MS, -1000]) {
+      const { fake, controller } = await withPosition(age);
+      const result = controller.requestFresh();
+      expect(fake.pendingCount()).toBe(1);
+      fake.resolveNext({ ...FIX, lat: 39 });
+      await expect(result).resolves.toMatchObject({ lat: 39 });
+    }
+  });
+
+  it('istek hata verir, reddedilir ya da zaman aşarsa null döner; bellekteki eski konum verilmez', async () => {
+    for (const kind of ['unavailable', 'off', 'denied', 'timeout'] as const) {
+      const { fake, controller } = await withPosition(3_600_000);
+      const result = controller.requestFresh();
+      fake.rejectNext(kind);
+      await expect(result, kind).resolves.toBeNull();
+      expect(controller.getState().position === null, kind).toBe(kind === 'denied');
+    }
+  });
+
+  it('süren istek varsa yenisi başlatılmaz, onun sonucu verilir', async () => {
+    const { fake, controller } = setup('granted');
+    void controller.request();
+    const result = controller.requestFresh();
+    expect(fake.pendingCount()).toBe(1);
+    fake.resolveNext(FIX);
+    await expect(result).resolves.toMatchObject(FIX);
+  });
+});

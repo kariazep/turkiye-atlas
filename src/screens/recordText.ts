@@ -2,16 +2,17 @@
 import type { RowTag } from '../components/RecordRow';
 import { isCentenarian, monthRanges } from '../data/atlas/derive';
 import { venuesForFood, type AtlasRecordRef } from '../data/atlas/lookup';
-import type { AtlasFile, AtlasFood, AtlasPlace, AtlasVenue, BuySource } from '../data/atlas/types';
+import type { AtlasFood, BuySource, Place, ProvinceRecords, Venue } from '../data/atlas/types';
 import { formatDistance } from '../lib/distance';
 import { sectionForType } from '../lib/route';
 import type { KindFilter } from '../lib/search';
 import { strings } from '../strings';
 
-const join = (parts: string[]) => parts.join(strings.separator);
+// Bilinmeyen parça atlanır.
+const join = (parts: readonly (string | undefined)[]) => parts.filter((part) => part !== undefined).join(strings.separator);
 
 // Yer: "Kale · Merkez" (liste ve ayrıntıda aynı).
-export function placeMeta(place: AtlasPlace): string {
+export function placeMeta(place: Place): string {
   return join([strings.placeKinds[place.kind], place.district]);
 }
 
@@ -34,7 +35,7 @@ export function foodDetailMeta(food: AtlasFood): string {
 }
 
 // Mekân listesi: "Merkez · Harput köftesi, İçli köfte".
-export function venueListMeta(venue: AtlasVenue, foods: readonly AtlasFood[]): string {
+export function venueListMeta(venue: Venue, foods: readonly AtlasFood[]): string {
   const parts = [venue.district];
   if (foods.length > 0) {
     parts.push(foods.map((food) => food.name).join(strings.listSeparator));
@@ -43,8 +44,8 @@ export function venueListMeta(venue: AtlasVenue, foods: readonly AtlasFood[]): s
 }
 
 // Mekân ayrıntısı: "Merkez · 1926'dan beri"; kuruluş yılı bilinmiyorsa yalnızca ilçe.
-export function venueDetailMeta(venue: AtlasVenue): string {
-  return venue.founded === undefined ? venue.district : join([venue.district, strings.record.since(venue.founded)]);
+export function venueDetailMeta(venue: Venue): string {
+  return join([venue.district, venue.founded === undefined ? undefined : strings.record.since(venue.founded)]);
 }
 
 // Liste satırının etiketleri; sırası öncelik, tescil ya da "Asırlık", durum. "Vakit varsa" ve "Meraklısına" yalnızca
@@ -68,7 +69,7 @@ export function listTags({ type, record }: AtlasRecordRef, today: string): RowTa
 
 // Lezzet satırının altı: "Nerede yenir: A, B"; yeme içme yeri yoksa "Nereden alınır: A"; ikisi de yoksa undefined.
 // Kapanan mekân hiç sayılmaz, geçici kapalı olan yazılır.
-export function foodVenuesLine(atlas: AtlasFile, foodId: string): string | undefined {
+export function foodVenuesLine(atlas: ProvinceRecords, foodId: string): string | undefined {
   const open = venuesForFood(atlas, foodId).filter((venue) => venue.status !== 'kapandi');
   const eat = open.filter((venue) => venue.role !== 'satis');
   const shown = eat.length > 0 ? eat : open;

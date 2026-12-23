@@ -6,6 +6,8 @@ import { strings } from '../strings';
 // Etkin öğe: Yakınımda ekranında "Yakınımda", Harita ve Rotam'da "Harita", Defterim'de, Pasaport'ta, ilin pasaport
 // sayfasında, İstatistik'te, yıl özetinde, Geziler'de, gezi sayfasında, Listelerim'de ve liste sayfasında "Defterim",
 // iller, il ve kayıt ekranlarında "İller". Arama ekranında hiçbiri (null).
+// sayfasında, İstatistik'te, yıl özetinde, Listelerim'de, liste sayfasında ve kendi yerin formunda "Defterim", iller, il ve kayıt ekranlarında
+// "İller". Arama ekranında hiçbiri (null).
 export type NavItem = 'nearby' | 'provinces' | 'map' | 'journal';
 
 // Konum simgesi: iç içe iki halka, öbür simgelerle aynı çizgi kalınlığında.

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { formatMonths } from '../../data/atlas/derive';
-import type { AtlasPlace } from '../../data/atlas/types';
+import type { Place } from '../../data/atlas/types';
 import { strings } from '../../strings';
 import { spokenMonths } from '../recordText';
 
@@ -59,7 +59,7 @@ function FactIconImage({ icon }: { icon: FactIcon }) {
 }
 
 // Yalnızca bilinen bilgiler, sabit sırayla: aylar, süre, ücret, Müzekart, çocukla, erişim.
-function placeFacts(place: AtlasPlace): Fact[] {
+function placeFacts(place: Place): Fact[] {
   const { record } = strings;
   const facts: Fact[] = [];
   if (place.bestMonths !== undefined) {
@@ -88,7 +88,7 @@ function placeFacts(place: AtlasPlace): Fact[] {
 }
 
 // Künye şeridi: satıra sığmayan öğe alta geçer. Ekran okuyucu kısa metin yerine tam cümleyi okur.
-export function PlaceFacts({ place }: { place: AtlasPlace }) {
+export function PlaceFacts({ place }: { place: Place }) {
   const facts = placeFacts(place);
   if (facts.length === 0) {
     return null;

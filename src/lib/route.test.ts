@@ -360,3 +360,25 @@ describe('Listelerim ve liste rotası', () => {
     }
   });
 });
+
+describe('kendi yerin rotaları', () => {
+  it('ekleme ve düzenleme adresleri gidiş dönüş güvenlidir', () => {
+    const routes: [hash: string, route: Route][] = [
+      ['#/yerim/yeni', { name: 'ownNew' }],
+      ['#/yerim/yer/kmja3kb12', { name: 'ownEdit', type: 'yer', id: 'kmja3kb12' }],
+      ['#/yerim/mekan/yok%2Fb%C3%B6yle', { name: 'ownEdit', type: 'mekan', id: 'yok/böyle' }],
+    ];
+    for (const [hash, route] of routes) {
+      expect(parseRoute(hash), hash).toEqual(route);
+      expect(formatRoute(route)).toBe(hash);
+      // Düzenlemenin üst ekranı kaydın sayfasıdır; ili adreste yazmadığı için onu ekran verir.
+      expect(parentRoute(route)).toEqual({ name: 'journal' });
+    }
+  });
+
+  it('lezzet eklenmez; bozuk adres ana ekrana düşer', () => {
+    for (const hash of ['#/yerim', '#/yerim/', '#/yerim/yer', '#/yerim/yer/', '#/yerim/lezzet/kmja3kb12', '#/yerim/yer/a/b', '#/yerim/yer/%E0%A4%A', '#/yerim/yeni/']) {
+      expect(parseRoute(hash), hash).toEqual(NEARBY);
+    }
+  });
+});

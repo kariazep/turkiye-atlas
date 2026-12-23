@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { provinces } from '../data/provinces';
 import {
   compareTr,
   formatDateRangeTr,
@@ -7,6 +8,7 @@ import {
   numberPossessive,
   ordinalWord,
   partitiveDativeWord,
+  placeLocative,
   toUpperTr,
   yearAblative,
   yearGenitive,
@@ -185,5 +187,21 @@ describe('formatDateRangeTr', () => {
     ['2026-07-12', '2027-07-11', '12.07.2026 – 11.07.2027'],
   ])('%s, %s → %s', (start, end, expected) => {
     expect(formatDateRangeTr(start, end)).toBe(expected);
+  });
+});
+
+describe('placeLocative', () => {
+  it('81 ilin bulunma eki', () => {
+    const expected = (
+      "Adana'da Adıyaman'da Afyonkarahisar'da Ağrı'da Amasya'da Ankara'da Antalya'da Artvin'de Aydın'da Balıkesir'de " +
+      "Bilecik'te Bingöl'de Bitlis'te Bolu'da Burdur'da Bursa'da Çanakkale'de Çankırı'da Çorum'da Denizli'de " +
+      "Diyarbakır'da Edirne'de Elazığ'da Erzincan'da Erzurum'da Eskişehir'de Gaziantep'te Giresun'da Gümüşhane'de Hakkâri'de " +
+      "Hatay'da Isparta'da Mersin'de İstanbul'da İzmir'de Kars'ta Kastamonu'da Kayseri'de Kırklareli'de Kırşehir'de " +
+      "Kocaeli'de Konya'da Kütahya'da Malatya'da Manisa'da Kahramanmaraş'ta Mardin'de Muğla'da Muş'ta Nevşehir'de " +
+      "Niğde'de Ordu'da Rize'de Sakarya'da Samsun'da Siirt'te Sinop'ta Sivas'ta Tekirdağ'da Tokat'ta " +
+      "Trabzon'da Tunceli'de Şanlıurfa'da Uşak'ta Van'da Yozgat'ta Zonguldak'ta Aksaray'da Bayburt'ta Karaman'da " +
+      "Kırıkkale'de Batman'da Şırnak'ta Bartın'da Ardahan'da Iğdır'da Yalova'da Karabük'te Kilis'te Osmaniye'de Düzce'de"
+    ).split(' ');
+    expect(provinces.map(({ name }) => placeLocative(name))).toEqual(expected);
   });
 });

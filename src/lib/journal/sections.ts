@@ -3,6 +3,7 @@
 // Karşılığı olmayan anahtar (atlasta ya da own'da bulunmayan kayıt, silinmiş liste) geçerlidir ve aynen korunur: dosya
 // başka bir sürümün içeriğine ait olabilir. Boş nesne, boş dizi, null ve boş metin geçersizdir; boş bölüm hiç yazılmaz.
 import { FOOD_CATEGORIES, PLACE_KINDS, type PlaceKind } from '../../data/atlas/types';
+import { isInTurkeyBox, roundCoordinates } from '../coordinates';
 import { dayNumber, isCalendarDate, isSummaryYear, yearOf } from './dates';
 import { parseEntryKey, type JournalKeyType } from './keys';
 import { JournalFormatError, hasOnlyKeys, isPlainObject, isTextWithin } from './parsing';
@@ -204,11 +205,17 @@ function readList(value: unknown): RecordList | undefined {
   return { name, color, ...(items && { items }) };
 }
 
-// Türkiye'yi kaplayan kutunun içinde, en çok beş ondalıklı derece.
-const isDegree = (value: unknown, min: number, max: number): value is number =>
-  typeof value === 'number' && value >= min && value <= max && Math.round(value * 1e5) / 1e5 === value;
+// Türkiye'yi kaplayan kutunun içinde, en çok beş ondalıklı nokta; değilse undefined.
+function ownPoint(lat: unknown, lon: unknown): Pick<Required<OwnPlace>, 'lat' | 'lon'> | undefined {
+  if (typeof lat !== 'number' || typeof lon !== 'number') {
+    return undefined;
+  }
+  const rounded = roundCoordinates({ lat, lon });
+  return isInTurkeyBox({ lat, lon }) && rounded.lat === lat && rounded.lon === lon ? { lat, lon } : undefined;
+}
 
-function readOwn(value: unknown, key: string): OwnPlace | undefined {
+// Kendi yer, yalnızca bilinen alanlarıyla; kurala uymuyorsa undefined.
+export function readOwn(value: unknown, key: string): OwnPlace | undefined {
   if (!isPlainObject(value) || !hasOnlyKeys(value, ['name', 'province', 'district', 'kind', 'lat', 'lon', 'note'])) {
     return undefined;
   }
@@ -223,8 +230,8 @@ function readOwn(value: unknown, key: string): OwnPlace | undefined {
   ) {
     return undefined;
   }
-  const hasPoint = lat !== undefined || lon !== undefined;
-  if (hasPoint && !(isDegree(lat, 35, 43) && isDegree(lon, 25, 46))) {
+  const point = lat === undefined && lon === undefined ? {} : ownPoint(lat, lon);
+  if (point === undefined) {
     return undefined;
   }
   return {
@@ -232,12 +239,13 @@ function readOwn(value: unknown, key: string): OwnPlace | undefined {
     province: province as number,
     ...(district !== undefined && { district }),
     ...(kind !== undefined && { kind: kind as PlaceKind }),
-    ...(hasPoint && { lat: lat as number, lon: lon as number }),
+    ...point,
     ...(note !== undefined && { note }),
   };
 }
 
-function isOwnKey(key: string): boolean {
+// Kendi yerin anahtarı mı ("yer:k…", "mekan:k…"); defterde bulunup bulunmadığına bakmaz.
+export function isOwnKey(key: string): boolean {
   const parsed = parseEntryKey(key);
   return parsed !== undefined && STOP_TYPES.includes(parsed.type) && isSectionId('k', parsed.id);
 }
@@ -293,7 +301,7 @@ export function tripForFile({ name, start, end, note, route }: Trip): Trip {
 
 const listForFile = ({ name, color, items }: RecordList): RecordList => ({ name, color, items: ifAny(items) });
 
-const ownForFile = ({ name, province, district, kind, lat, lon, note }: OwnPlace): OwnPlace => ({
+export const ownForFile = ({ name, province, district, kind, lat, lon, note }: OwnPlace): OwnPlace => ({
   name,
   province,
   district,

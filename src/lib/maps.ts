@@ -36,10 +36,10 @@ export function buildMapsRouteUrl(stops: readonly Coordinates[], fromFirst: bool
   ].join('&');
 }
 
-// Yer ya da mekân için arama metni: "<ad>, <ilçe>, <il>"; ilçe Merkez ise atlanır.
-export function mapsQueryFor(record: { name: string; district: string }, provinceName: string): string {
+// Yer ya da mekân için arama metni: "<ad>, <ilçe>, <il>"; ilçe Merkez ise ya da yoksa atlanır.
+export function mapsQueryFor(record: { name: string; district?: string }, provinceName: string): string {
   const parts = [record.name];
-  if (record.district !== CENTRAL_DISTRICT) {
+  if (record.district !== undefined && record.district !== CENTRAL_DISTRICT) {
     parts.push(record.district);
   }
   parts.push(provinceName);

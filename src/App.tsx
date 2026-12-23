@@ -8,6 +8,7 @@ import { JournalViewProvider } from './lib/journalViewState';
 import { LocationProvider } from './lib/location/react';
 import { MapViewProvider } from './lib/mapViewState';
 import { NavigationProvider, useNavigation } from './lib/navigation';
+import { OwnDraftProvider } from './lib/ownDrafts';
 import type { PrefsController } from './lib/prefs/controller';
 import { PrefsProvider } from './lib/prefs/react';
 import { ProvinceViewProvider } from './lib/provinceViewState';
@@ -21,6 +22,7 @@ import { ListScreen } from './screens/ListScreen';
 import { ListsScreen } from './screens/ListsScreen';
 import { MapScreen } from './screens/MapScreen';
 import { NearbyScreen } from './screens/NearbyScreen';
+import { OwnPlaceScreen } from './screens/OwnPlaceScreen';
 import { PassportScreen } from './screens/PassportScreen';
 import { ProvincePassportScreen } from './screens/ProvincePassportScreen';
 import { ProvinceScreen } from './screens/ProvinceScreen';
@@ -35,7 +37,7 @@ import { TripsScreen } from './screens/TripsScreen';
 import { WhatsNewScreen } from './screens/WhatsNewScreen';
 import { YearScreen } from './screens/YearScreen';
 
-// Uygulama kabuğu: defter, cihaz ayarları, konum, arama, Defterim, il sayfası ve harita durumu, gezinme, işaret sayfası ve tanıtım sağlayıcıları, durum çubuğu örtüsü ve geçerli ekran.
+// Uygulama kabuğu: defter, cihaz ayarları, konum, arama, Defterim, il sayfası ve harita durumu, kendi yerin taslakları, gezinme, işaret sayfası ve tanıtım sağlayıcıları, durum çubuğu örtüsü ve geçerli ekran.
 // prefsController: main.tsx'in açılışta okuduğu ayarlar; verilmezse (testler) sağlayıcı kendisi kurar.
 export function App({ prefsController }: { prefsController?: PrefsController }) {
   // Android geri tuşu; etkiler sunucu tarafı çizimde çalışmaz, StrictMode'un çift çağrısını temizlik karşılar.
@@ -48,14 +50,16 @@ export function App({ prefsController }: { prefsController?: PrefsController }) 
             <JournalViewProvider>
               <ProvinceViewProvider>
                 <MapViewProvider>
-                  <NavigationProvider>
-                    <MarkSheetProvider>
-                      <IntroProvider>
-                        <StatusBarScrim />
-                        <CurrentScreen />
-                      </IntroProvider>
-                    </MarkSheetProvider>
-                  </NavigationProvider>
+                  <OwnDraftProvider>
+                    <NavigationProvider>
+                      <MarkSheetProvider>
+                        <IntroProvider>
+                          <StatusBarScrim />
+                          <CurrentScreen />
+                        </IntroProvider>
+                      </MarkSheetProvider>
+                    </NavigationProvider>
+                  </OwnDraftProvider>
                 </MapViewProvider>
               </ProvinceViewProvider>
             </JournalViewProvider>
@@ -111,6 +115,12 @@ function CurrentScreen() {
   }
   if (route.name === 'list') {
     return <ListScreen key={route.id} id={route.id} />;
+  }
+  if (route.name === 'ownNew') {
+    return <OwnPlaceScreen key="new" />;
+  }
+  if (route.name === 'ownEdit') {
+    return <OwnPlaceScreen key={`${route.type}/${route.id}`} target={{ type: route.type, id: route.id }} />;
   }
   if (route.name === 'search') {
     return <SearchScreen />;

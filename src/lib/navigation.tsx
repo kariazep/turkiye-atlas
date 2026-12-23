@@ -25,8 +25,9 @@ export interface NavigateOptions {
 export interface Navigation {
   route: Route;
   navigate: (route: Route, options?: NavigateOptions) => void;
-  // Görünür geri düğmesi: önceki uygulama içi giriş varsa geri gider, yoksa mantıksal üst ekrana geçer.
-  back: () => void;
+  // Görünür geri düğmesi: önceki uygulama içi giriş varsa geri gider, yoksa mantıksal üst ekrana geçer. parent: üst
+  // ekranı adresinden bilinmeyen ekran (kendi yerini düzenleme) onu kendisi verir.
+  back: (parent?: Route) => void;
   // Silinen şeyin ekranından çıkış: önceki giriş verilen ekransa geri gider, değilse geçerli girişin yerine onu koyar.
   // Böylece silinen adres geçmişte kalmaz ve aynı ekran art arda iki kez bulunmaz.
   backTo: (route: Route) => void;
@@ -256,7 +257,7 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
     [commit, saveScroll],
   );
 
-  const back = useCallback(() => {
+  const back = useCallback((parent?: Route) => {
     const current = entryRef.current;
     if (current.depth > 0) {
       if (!historyFailedRef.current) {
@@ -278,7 +279,7 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
       }
     }
     // Doğrudan derin bağlantıyla açıldı: mantıksal üst ekrana geç (giriş eklemeden).
-    navigate(parentRoute(current.route), { replace: true });
+    navigate(parent ?? parentRoute(current.route), { replace: true });
   }, [commit, navigate, saveScroll]);
 
   const backTo = useCallback(

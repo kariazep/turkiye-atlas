@@ -1,7 +1,7 @@
 // Günün kaydı, "Bu ay" ve "Şansıma": adaylar, tarih özetinden seçim, ayın kayıtları, rastgele gidilmemiş kayıt.
 import { describe, expect, it } from 'vitest';
 import { atlasByPlate } from '../data/atlas/index';
-import type { AtlasFile, AtlasFood, AtlasPlace, AtlasVenue } from '../data/atlas/types';
+import type { AtlasFile, AtlasFood, AtlasPlace, AtlasVenue, ProvinceRecords } from '../data/atlas/types';
 import {
   discoverCandidates,
   randomUnvisited,
@@ -112,7 +112,7 @@ describe('adaylar', () => {
 
   it('sıra girdinin sırasından bağımsızdır', () => {
     const { 1: first, 10: second } = sample();
-    const flip = (file: AtlasFile): AtlasFile => ({
+    const flip = (file: ProvinceRecords): ProvinceRecords => ({
       ...file,
       places: [...file.places].reverse(),
       foods: [...file.foods].reverse(),
