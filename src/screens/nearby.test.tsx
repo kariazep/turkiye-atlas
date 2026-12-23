@@ -2,7 +2,7 @@
 // Yakınımda'nın tür ve durum çipleri: düğmelerin işleyicileri JSX üretilirken yakalanıp doğrudan çağrılır (DOM yok).
 import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { chipClass } from '../components/Chip';
 import { foodsForVenue, getAtlas, sortByName, venuesForFood } from '../data/atlas/lookup';
 import { filterNearby, nearbyRecords, nearestRecord, type NearbyFilters } from '../data/atlas/nearby';
@@ -107,11 +107,22 @@ function list(markup: string, label: string): { hrefs: string[]; metas: string[]
 
 const DISTANCE_PREFIX = /^\d[\d.]*(,\d)? k?m · /;
 
+// Yakınımda'daki günün kaydı tarihe bağlıdır.
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date(2026, 11, 22, 12));
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+});
+
 describe('Yakınımda: konum yokken durumlar', () => {
   it('idle: yalnızca başlık', () => {
     const main = mainRegion(render(<NearbyScreen />, IDLE_STATE));
     expect(main).toContain(`>${esc(strings.nearby.title)}</h1>`);
-    expect(main).not.toContain('<button');
+    // Tek düğme günün kaydının dairesidir.
+    expect(buttonTags(main)).toHaveLength(1);
     expect(main).not.toContain('<h2');
     expect(main).not.toContain('role="status"');
     expect(main).not.toContain('KM İÇİNDE');
@@ -136,7 +147,8 @@ describe('Yakınımda: konum yokken durumlar', () => {
       expect(button).toContain('bg-accent');
       expect(button).toContain('text-on-accent');
       expect(button).toContain('min-h-touch ');
-      expect(buttonTags(main)).toHaveLength(1);
+      // Öteki düğme günün kaydının dairesidir.
+      expect(buttonTags(main)).toHaveLength(2);
       expect(main).toContain(`href="#/iller"`);
       expect(main).toContain(`>${esc(strings.nearby.goToProvinces)}</a>`);
       expect(main).not.toContain('KM İÇİNDE');
@@ -159,7 +171,8 @@ describe('Yakınımda: konum yokken durumlar', () => {
     const main = mainRegion(render(<NearbyScreen />, { ...IDLE_STATE, status: 'locating' }));
     expect(main).toContain(`<p role="status"`);
     expect(main).toContain(`>${esc(strings.nearby.locating)}</p>`);
-    expect(main).not.toContain('<button');
+    // Tek düğme günün kaydının dairesidir.
+    expect(buttonTags(main)).toHaveLength(1);
   });
 });
 
@@ -507,8 +520,17 @@ describe('ölçüt 4: il sayfasında sıralama', () => {
     { section: 'mekanlar', label: strings.sections.mekanlar, type: 'mekan' as RecordType },
   ] as const;
 
+  // Sıralama listesi çizilince üst etiketin yerini seçili seçenek alır.
+  function expectSelectedSort(markup: string, name: string) {
+    const body = /<label [^>]*>Sırala<\/label><select [^>]*>([\s\S]*?)<\/select>/.exec(markup)?.[1] ?? '';
+    expect([...body.matchAll(/<option [^>]*selected=""[^>]*>([^<]*)<\/option>/g)].map((m) => m[1])).toEqual([name]);
+    for (const order of Object.values(strings.sortOrder)) {
+      expect(markup).not.toContain(`>${order}</p>`);
+    }
+  }
+
   for (const { section, label, type } of placeSections) {
-    it(`${section}: konumla yakından uzağa, her satırda mesafe; etiket YAKINDAN UZAĞA`, () => {
+    it(`${section}: konumla yakından uzağa, her satırda mesafe; seçili sıralama "Yakından uzağa"`, () => {
       const markup = render(<ProvinceScreen province={elazig} section={section} />, located());
       const items = section === 'gezilecek' ? atlas.places : atlas.venues;
       const sorted = sortByDistance<{ id: string; name: string; lat: number | null; lon: number | null }>(items, CENTER);
@@ -532,11 +554,10 @@ describe('ölçüt 4: il sayfasında sıralama', () => {
           expect(rows.metas[index]).toMatch(DISTANCE_PREFIX);
         }
       });
-      expect(markup).toContain(`>${strings.sortOrder.byDistance}</p>`);
-      expect(markup).not.toContain(`>${strings.sortOrder.byName}</p>`);
+      expectSelectedSort(markup, strings.sortOptions.byDistance);
     });
 
-    it(`${section}: konumsuz ada göre, hiçbir satırda mesafe yok; etiket ADA GÖRE`, () => {
+    it(`${section}: konumsuz ada göre, hiçbir satırda mesafe yok; seçili sıralama "Ada göre"`, () => {
       const markup = render(<ProvinceScreen province={elazig} section={section} />, IDLE_STATE);
       const items: readonly { id: string; name: string }[] = section === 'gezilecek' ? atlas.places : atlas.venues;
       const rows = list(markup, label);
@@ -546,8 +567,7 @@ describe('ölçüt 4: il sayfasında sıralama', () => {
         expect(meta).not.toMatch(DISTANCE_PREFIX);
         expect(meta).not.toMatch(/\d km|\d m\b/);
       }
-      expect(markup).toContain(`>${strings.sortOrder.byName}</p>`);
-      expect(markup).not.toContain(`>${strings.sortOrder.byDistance}</p>`);
+      expectSelectedSort(markup, strings.sortOptions.byName);
     });
   }
 
@@ -558,8 +578,7 @@ describe('ölçüt 4: il sayfasında sıralama', () => {
       sortByName(atlas.foods).map((food) => formatRoute({ name: 'record', plate: 23, type: 'lezzet', id: food.id })),
     );
     expect(rows.metas).toEqual(sortByName(atlas.foods).map((food) => esc(foodListMeta(food))));
-    expect(markup).toContain(`>${strings.sortOrder.byName}</p>`);
-    expect(markup).not.toContain(`>${strings.sortOrder.byDistance}</p>`);
+    expectSelectedSort(markup, strings.sortOptions.byName);
   });
 
   it('sıralama etiketi metinleri', () => {

@@ -3,6 +3,7 @@
 // react-dom özellik denetimini yüklenirken yapar: taklit önce kurulur, istemci sonra yüklenir.
 import { act, type ReactNode } from 'react';
 import { vi } from 'vitest';
+import { parseRoute, sameRoute } from '../lib/route';
 
 type Listener = (event: object) => void;
 
@@ -69,7 +70,8 @@ export class FakeNode {
   }
   path(): FakeNode[] { return [this, ...(this.parentNode?.path() ?? [])]; }
   // detail: dokunuşla gelen tıklamada 1, klavyeyle üretilende 0 (tarayıcıdaki gibi).
-  dispatch(type: string, bubbles = true, detail = type === 'click' ? 1 : 0) {
+  // fields: olaya özgü ek alanlar (ör. basılan tuş).
+  dispatch(type: string, bubbles = true, detail = type === 'click' ? 1 : 0, fields: object = {}) {
     const path = this.path();
     let stopped = false;
     const event = {
@@ -82,6 +84,7 @@ export class FakeNode {
       defaultPrevented: false,
       preventDefault() { event.defaultPrevented = true; },
       stopPropagation() { stopped = true; },
+      ...fields,
     };
     const run = (node: FakeNode, capture: boolean) => {
       if (!stopped) {
@@ -121,6 +124,19 @@ export class FakeNode {
   }
 }
 
+// Tek seçimli listenin seçeneği: biri seçilince ötekiler bırakılır (react-dom yalnızca yeni seçileni işaretler).
+class FakeOption extends FakeNode {
+  private chosen = false;
+  get value() { return this.attributes.get('value') ?? this.textContent; }
+  get selected() { return this.chosen; }
+  set selected(on: boolean) {
+    if (on) {
+      this.parentNode?.options.forEach((option) => Object.assign(option, { chosen: false }));
+    }
+    this.chosen = on;
+  }
+}
+
 class FakeDocument extends FakeNode {
   documentElement = new FakeNode(1, 'html');
   body = new FakeNode(1, 'body');
@@ -128,18 +144,54 @@ class FakeDocument extends FakeNode {
   visibilityState = 'visible';
   oninput = null;
   get defaultView() { return window; }
-  createElement(name: string) { return new FakeNode(1, name); }
+  createElement(name: string) { return name === 'option' ? new FakeOption(1, name) : new FakeNode(1, name); }
   createElementNS(_namespace: string, name: string) { return new FakeNode(1, name); }
   createTextNode(text: string) { return Object.assign(new FakeNode(3, '#text'), { nodeValue: text }); }
 }
 
 const fakeDocument: FakeDocument = new FakeDocument(9, '#document');
 fakeDocument.appendChild(fakeDocument.documentElement).appendChild(fakeDocument.body);
+
+// Oturum geçmişi tarayıcıdaki gibidir: her giriş kendi durumunu ve adresini tutar. pushState ve replaceState olay
+// üretmez; geri, ileri ve elle yazılan adres önce "popstate", sonra "hashchange" gönderir. Geri ve ileri eşzamansızdır.
+interface HistoryEntry {
+  state: unknown;
+  hash: string;
+}
+const fakeLocation = { hash: '' };
+let entries: HistoryEntry[] = [{ state: null, hash: '' }];
+let position = 0;
+const fakeHistory = {
+  get state() { return entries[position].state; },
+  pushState(state: unknown, _title: string, hash = fakeLocation.hash) {
+    entries = [...entries.slice(0, position + 1), { state: structuredClone(state), hash }];
+    position += 1;
+    fakeLocation.hash = hash;
+  },
+  replaceState(state: unknown, _title: string, hash = fakeLocation.hash) {
+    entries[position] = { state: structuredClone(state), hash };
+    fakeLocation.hash = hash;
+  },
+  back() { queueMicrotask(() => traverse(-1)); },
+  forward() { queueMicrotask(() => traverse(1)); },
+};
+function traverse(delta: number) {
+  if (entries[position + delta]) {
+    position += delta;
+    announceEntry();
+  }
+}
+function announceEntry() {
+  fakeLocation.hash = entries[position].hash;
+  fakeWindow.dispatchEvent(new Event('popstate'));
+  fakeWindow.dispatchEvent(new Event('hashchange'));
+}
+
 const fakeWindow = Object.assign(new EventTarget(), {
   document: fakeDocument,
   HTMLIFrameElement: class {},
-  location: { hash: '' },
-  history: { state: null, replaceState() {}, pushState() {} },
+  location: fakeLocation,
+  history: fakeHistory,
   scrollTo() {},
 });
 vi.stubGlobal('window', fakeWindow);
@@ -147,9 +199,11 @@ vi.stubGlobal('document', fakeDocument);
 vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
 const { createRoot } = await import('react-dom/client');
 
-// Ağacı adresle çizer; dönen işlev söker.
+// Ağacı yeni bir geçmişle ve adresle çizer; dönen işlev söker.
 export function mount(node: ReactNode, hash = ''): () => void {
-  fakeWindow.location.hash = hash;
+  entries = [{ state: null, hash }];
+  position = 0;
+  fakeLocation.hash = hash;
   const container = fakeDocument.body.appendChild(new FakeNode(1, 'div'));
   const root = createRoot(container as unknown as Element);
   act(() => root.render(node));
@@ -159,10 +213,25 @@ export function mount(node: ReactNode, hash = ''): () => void {
   };
 }
 
-// Tarayıcının geri düğmesi: adres değişir, "popstate" gelir.
+// Adres çubuğuna yazılan adres: durumu olmayan yeni bir giriş.
+export function enterAddress(hash: string) {
+  return act(async () => {
+    entries = [...entries.slice(0, position + 1), { state: null, hash }];
+    position += 1;
+    announceEntry();
+  });
+}
+
+// Tarayıcının geri düğmesi: verilen adres önceki girişinse o giriş durumuyla birlikte geri gelir; değilse adres elle
+// yazılmış sayılır (yeni giriş). Gezinme adresi kısa biçimiyle yazar; karşılaştırma rotaya göredir.
 export function browserBack(hash: string) {
-  fakeWindow.location.hash = hash;
-  return act(async () => void fakeWindow.dispatchEvent(new Event('popstate')));
+  const previous = entries[position - 1];
+  return previous && sameRoute(parseRoute(previous.hash), parseRoute(hash)) ? act(async () => fakeHistory.back()) : enterAddress(hash);
+}
+
+// Tarayıcının ileri düğmesi.
+export function browserForward() {
+  return act(async () => fakeHistory.forward());
 }
 
 export const page = fakeDocument;

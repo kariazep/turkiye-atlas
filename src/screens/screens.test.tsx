@@ -1,6 +1,6 @@
 // Ekranların sunucu tarafı çizimiyle kabul ölçütleri (02-urun.md: 1, 2, 5, 6), gerçek veride, bütün kayıtlarla.
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App';
 import { countRecords, getAtlas } from '../data/atlas/lookup';
 import type { AtlasFile } from '../data/atlas/types';
@@ -59,6 +59,16 @@ function recordHref(type: RecordType, id: string): string {
 function renderRecord(type: RecordType, id: string): string {
   return renderToStaticMarkup(<RecordScreen province={elazig} type={type} id={id} />);
 }
+
+// Yakınımda'daki günün kaydı tarihe bağlıdır.
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date(2026, 11, 22, 12));
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 describe('ön koşullar', () => {
   it('Elazığ içeriği beklenen boyutta', () => {

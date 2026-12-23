@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { MAX_RECENT_SEARCHES } from '../lib/prefs/prefs';
+import { strings } from '../strings';
 import { parseReleases, releases } from './releases';
 
 const entry = { version: '1.8.0', dataDate: '2026-12-25', added: 4, updated: 56, notes: ['Bir not.'] };
@@ -64,9 +66,15 @@ describe('releases.json', () => {
     });
   });
 
-  it('en üstte 1.10.0, altında 1.9.0 vardır; atlas verisi değişmediği için kayıt sayıları sıfırdır', () => {
-    expect(releases.slice(0, 2).map((release) => release.version)).toEqual(['1.10.0', '1.9.0']);
-    expect(releases[0]).toMatchObject({ version: '1.10.0', dataDate: '2026-12-22', added: 0, updated: 0 });
+  it('en üstte 1.11.0, altında 1.10.0 vardır; atlas verisi değişmediği için kayıt sayıları sıfırdır', () => {
+    expect(releases.slice(0, 2).map((release) => release.version)).toEqual(['1.11.0', '1.10.0']);
+    expect(releases[0]).toMatchObject({ version: '1.11.0', dataDate: '2026-12-22', added: 0, updated: 0 });
     expect(releases[0].notes).toHaveLength(3);
+  });
+
+  it('1.11.0 notları son aramaların telefonda saklandığını ve nasıl silindiğini söyler', () => {
+    const [{ notes }] = releases;
+    expect(notes.filter((note) => note.includes(`son ${MAX_RECENT_SEARCHES} arama telefonda saklanır`))).toHaveLength(1);
+    expect(notes.join(' ')).toContain(`"${strings.search.clearRecent}" ile silinir`);
   });
 });

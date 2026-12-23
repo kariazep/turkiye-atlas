@@ -4,11 +4,14 @@ import { EMPTY_JOURNAL, addVisit, setAgain, setWish, todayIso, updateVisit, type
 import {
   DEFAULT_APPEARANCE,
   EMPTY_PREFS,
+  addRecentSearch,
   appearanceOf,
   backupStatus,
+  clearRecentSearches,
   fingerprint,
   fnv1a,
   parsePrefs,
+  recentSearchesOf,
   serializePrefs,
   withAppearance,
   type Prefs,
@@ -126,6 +129,88 @@ describe('ayar dosyasının biçimi', () => {
     expect(withAppearance(prefs, { ...DEFAULT_APPEARANCE })).toStrictEqual({ schemaVersion: 1, introSeen: true });
     expect(appearanceOf(prefs).theme).toBe('dark');
     expect(appearanceOf(null)).toBe(DEFAULT_APPEARANCE);
+  });
+});
+
+describe('son aramalar', () => {
+  const others = {
+    backup: { on: TODAY, fingerprint: '0a1b2c3d' },
+    appearance: { theme: 'dark', textSize: 'normal', contrast: 'normal' },
+    introSeen: true,
+  } as const;
+  const read = (recentSearches: unknown) => parsePrefs(JSON.stringify({ schemaVersion: 1, ...others, recentSearches }));
+  const withList = (...recentSearches: string[]): Prefs => ({ schemaVersion: 1, recentSearches });
+  const letters = 'abcdefghij'.split('').map((letter) => letter.repeat(2));
+
+  it('alan yokken ve ayarlar okunmamışken liste boştur', () => {
+    expect(recentSearchesOf(null)).toEqual([]);
+    expect(recentSearchesOf(EMPTY_PREFS)).toEqual([]);
+    expect(read(undefined)).toStrictEqual({ schemaVersion: 1, ...others });
+  });
+
+  it('dizi olmayan alan atılır, öteki alanlar kalır', () => {
+    for (const broken of [null, 'harput', 1, true, {}, { 0: 'harput', length: 1 }, []]) {
+      expect(read(broken), JSON.stringify(broken)).toStrictEqual({ schemaVersion: 1, ...others });
+    }
+  });
+
+  it('geçersiz öğe tek başına atılır; katlanmış hâli aynı olanlardan ilki kalır; sekizden fazlası kesilir', () => {
+    const longest = 'x'.repeat(60);
+    expect(recentSearchesOf(read(['harput', 1, null, ['a'], '', ' a ', `${longest}y`, longest, '  palu ']))).toEqual([
+      'harput',
+      longest,
+      'palu',
+    ]);
+    expect(recentSearchesOf(read(['Köfte', 'palu', 'KOFTE', 'köfte', 'Palu']))).toEqual(['Köfte', 'palu']);
+    // Atılan ve yinelenen öğeler sekizden sayılmaz.
+    expect(recentSearchesOf(read([1, letters[0], ...letters]))).toEqual(letters.slice(0, 8));
+  });
+
+  it('boş liste yazılmaz, dolu liste sırasıyla yazılır; 1.10.0’ın dosyası aynen kalır', () => {
+    const old =
+      '{\n  "schemaVersion": 1,\n  "backup": {\n    "on": "2026-12-22",\n    "fingerprint": "0a1b2c3d"\n  },\n' +
+      '  "appearance": {\n    "theme": "dark"\n  },\n  "introSeen": true\n}\n';
+    expect(parsePrefs(old)).toStrictEqual({ schemaVersion: 1, ...others });
+    expect(serializePrefs(parsePrefs(old))).toBe(old);
+    expect(serializePrefs({ ...parsePrefs(old), recentSearches: [] })).toBe(old);
+    const prefs: Prefs = { schemaVersion: 1, ...others, recentSearches: ['palu', 'harput'] };
+    expect(JSON.parse(serializePrefs(prefs))).toStrictEqual({ ...JSON.parse(old), recentSearches: ['palu', 'harput'] });
+    expect(parsePrefs(serializePrefs(prefs))).toStrictEqual(prefs);
+  });
+
+  it('yeni arama başa gelir; aynısı başa taşınır ve son yazımıyla kalır; dokuzuncuda en eski düşer', () => {
+    const prefs = Object.freeze(withList('palu', 'Köfte', 'harput'));
+    expect(recentSearchesOf(addRecentSearch(prefs, ' hazar  '))).toEqual(['hazar', 'palu', 'Köfte', 'harput']);
+    expect(recentSearchesOf(addRecentSearch(prefs, 'KOFTE'))).toEqual(['KOFTE', 'palu', 'harput']);
+    expect(recentSearchesOf(prefs)).toEqual(['palu', 'Köfte', 'harput']);
+    const full = letters.slice(0, 8).reduce(addRecentSearch, EMPTY_PREFS);
+    expect(recentSearchesOf(full)).toEqual(letters.slice(0, 8).reverse());
+    expect(recentSearchesOf(addRecentSearch(full, letters[8]))).toEqual(letters.slice(1, 9).reverse());
+  });
+
+  it('iki karakterden kısa arama eklenmez, altmıştan uzunu kesilir', () => {
+    for (const short of ['', '  ', 'a', ' ş ']) {
+      expect(addRecentSearch(withList('palu'), short)).toStrictEqual(withList('palu'));
+    }
+    const added = (query: string) => recentSearchesOf(addRecentSearch(EMPTY_PREFS, query))[0];
+    expect(added('ab')).toBe('ab');
+    expect(added(`${'x'.repeat(60)}yz`)).toBe('x'.repeat(60));
+    // Kesilen yer boşluğa denk gelirse boşluk kalmaz; iki birimli karakter bölünmez.
+    expect(added(`${'x'.repeat(59)} yz`)).toBe('x'.repeat(59));
+    expect(added('🏰'.repeat(61))).toBe('🏰'.repeat(60));
+    const saved = addRecentSearch(EMPTY_PREFS, '🏰'.repeat(61));
+    expect(parsePrefs(serializePrefs(saved))).toStrictEqual(saved);
+  });
+
+  it('katlanınca aranacak sözcüğü kalmayan sorgu eklenmez', () => {
+    for (const query of ["''", '’‘', " ' ` ' "]) {
+      expect(addRecentSearch(withList('palu'), query), query).toStrictEqual(withList('palu'));
+    }
+    expect(recentSearchesOf(addRecentSearch(EMPTY_PREFS, "'a"))).toEqual(["'a"]);
+  });
+
+  it('temizleyince alan hiç kalmaz, ötekiler kalır', () => {
+    expect(clearRecentSearches(read(['palu']))).toStrictEqual({ schemaVersion: 1, ...others });
   });
 });
 

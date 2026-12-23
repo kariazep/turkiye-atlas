@@ -1,6 +1,6 @@
 // Ayar dosyasının okunması ve yazılması; yedek alma ve geri yüklemenin tarihi ne zaman yazdığı.
 // Ayar dosyasındaki hiçbir sorun deftere, yedeğe ya da geri yüklemeye yansımaz.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { BackupExporterDeps } from '../backup/exporter';
 import { createJournalController, readyState } from '../journal/controller';
 import { EMPTY_JOURNAL, addVisit, serializeJournal, updateVisit, type Journal } from '../journal/model';
@@ -62,15 +62,91 @@ describe('ayar dosyası', () => {
     }
   });
 
-  it('okunamayan dosya da boş ayar sayılır ve yazma yine çalışır', async () => {
+  it('okunamayan dosya boş ayar sayılır ve üstüne yazılmaz; değişiklikler bellekte kalır', async () => {
     for (const broken of [{ exists: failing }, { readText: failing }] as Partial<FileAdapter>[]) {
-      const memory = createMemoryAdapter({ [PREFS_FILE]: JSON.stringify(recorded) });
-      const prefs = createPrefsController({ ...memory, ...broken });
+      const text = JSON.stringify(recorded);
+      const memory = createMemoryAdapter({ [PREFS_FILE]: text });
+      const writeText = vi.fn(memory.writeText);
+      const prefs = createPrefsController({ ...memory, ...broken, writeText });
       await prefs.load();
       expect(prefs.getState()).toStrictEqual(EMPTY_PREFS);
+      await prefs.addRecentSearch('harput');
+      await prefs.setAppearance({ theme: 'dark' });
+      await prefs.markIntroSeen();
       await prefs.recordBackup(EMPTY_JOURNAL, TODAY);
-      expect(parsePrefs(memory.files.get(PREFS_FILE) ?? '').backup?.fingerprint).toBe(fingerprint(EMPTY_JOURNAL));
+      await prefs.load();
+      expect(prefs.getState()).toStrictEqual({
+        schemaVersion: 1,
+        backup: { on: TODAY, fingerprint: fingerprint(EMPTY_JOURNAL) },
+        appearance: { theme: 'dark', textSize: 'normal', contrast: 'normal' },
+        introSeen: true,
+        recentSearches: ['harput'],
+      });
+      expect(writeText).not.toHaveBeenCalled();
+      expect(memory.files.get(PREFS_FILE)).toBe(text);
     }
+  });
+
+  // Okuma, onarılana kadar hata verir.
+  const flaky = (saved: Prefs) => {
+    const memory = createMemoryAdapter({ [PREFS_FILE]: JSON.stringify(saved) });
+    const file = { broken: true };
+    const prefs = createPrefsController({
+      ...memory,
+      readText: (name) => (file.broken ? failing() : memory.readText(name)),
+    });
+    return { prefs, file, inFile: () => parsePrefs(memory.files.get(PREFS_FILE) ?? '') };
+  };
+  const old: Prefs = { ...recorded, recentSearches: ['palu', 'harput'] };
+
+  it('sonraki başarılı okumada bekleyen değişiklikler dosyadaki ayarın üstüne uygulanıp yazılır; son yedek kaybolmaz', async () => {
+    const expected = {
+      ...recorded,
+      appearance: { theme: 'dark', textSize: 'normal', contrast: 'normal' },
+      introSeen: true,
+      recentSearches: ['harput', 'palu'],
+    };
+    // Okumayı ya sonraki değişiklik ya da yeni bir load() yineler.
+    for (const retry of ['change', 'load'] as const) {
+      const { prefs, file, inFile } = flaky(old);
+      await prefs.load();
+      await prefs.setAppearance({ theme: 'dark' });
+      await prefs.addRecentSearch('harput');
+      if (retry === 'load') {
+        await prefs.markIntroSeen();
+      }
+      expect(inFile()).toStrictEqual(old);
+      file.broken = false;
+      await (retry === 'change' ? prefs.markIntroSeen() : prefs.load());
+      expect(prefs.getState(), retry).toStrictEqual(expected);
+      expect(inFile(), retry).toStrictEqual(expected);
+    }
+  });
+
+  it('okunamayan dosyada alınan yedeğin kaydı da bekler ve sonra yazılır', async () => {
+    const { prefs, file, inFile } = flaky(old);
+    await prefs.recordBackup(EMPTY_JOURNAL, '2026-12-23');
+    expect(inFile()).toStrictEqual(old);
+    file.broken = false;
+    await prefs.load();
+    const expected = { ...old, backup: { on: '2026-12-23', fingerprint: fingerprint(EMPTY_JOURNAL) } };
+    expect(prefs.getState()).toStrictEqual(expected);
+    expect(inFile()).toStrictEqual(expected);
+  });
+
+  it('bekleyen değişiklik yokken başarılı okuma dosyayı yazmaz', async () => {
+    const memory = createMemoryAdapter({ [PREFS_FILE]: JSON.stringify(old) });
+    const writeText = vi.fn(memory.writeText);
+    let reads = 0;
+    const prefs = createPrefsController({
+      ...memory,
+      writeText,
+      readText: (name) => ((reads += 1) === 1 ? failing() : memory.readText(name)),
+    });
+    await prefs.load();
+    await prefs.load();
+    expect(prefs.getState()).toStrictEqual(old);
+    expect(writeText).not.toHaveBeenCalled();
   });
 
   it('yazma hatası sessizdir; ayar eski hâliyle kalır', async () => {
@@ -202,6 +278,83 @@ describe('görünüm ve tanıtım', () => {
     expect(prefs.getState()).toStrictEqual(expected);
     await Promise.all(work);
     expect(parsePrefs(memory.files.get(PREFS_FILE) ?? '')).toStrictEqual(expected);
+  });
+});
+
+describe('son aramalar', () => {
+  const start = async (files: Record<string, string> = {}, overrides: Partial<FileAdapter> = {}) => {
+    const memory = createMemoryAdapter(files);
+    const writeText = vi.fn(overrides.writeText ?? memory.writeText);
+    const prefs = createPrefsController({ ...memory, writeText });
+    await prefs.load();
+    return { prefs, writeText, saved: () => JSON.parse(memory.files.get(PREFS_FILE) ?? 'null') };
+  };
+
+  it('ekleme önce durumu değiştirir, sonra dosyayı yazar; dosya yokken ilk yazma onu oluşturur', async () => {
+    const { prefs, saved } = await start();
+    const work = prefs.addRecentSearch(' köfte ');
+    expect(prefs.getState()?.recentSearches).toEqual(['köfte']);
+    expect(saved()).toBeNull();
+    await work;
+    expect(saved()).toStrictEqual({ schemaVersion: 1, recentSearches: ['köfte'] });
+  });
+
+  it('boş ya da çok kısa sorgu dosyayı da yazdırmaz', async () => {
+    const { prefs, writeText } = await start();
+    await prefs.addRecentSearch('');
+    await prefs.addRecentSearch(' k ');
+    expect(prefs.getState()).toStrictEqual(EMPTY_PREFS);
+    expect(writeText).not.toHaveBeenCalled();
+  });
+
+  it('dosya okunmadan eklenen arama okununca dosyadaki listenin başındadır', async () => {
+    const memory = createMemoryAdapter({ [PREFS_FILE]: JSON.stringify({ ...recorded, recentSearches: ['palu', 'KÖFTE'] }) });
+    const prefs = createPrefsController(memory);
+    const work = prefs.addRecentSearch('kofte');
+    expect(prefs.getState()?.recentSearches).toEqual(['kofte']);
+    await work;
+    const expected = { ...recorded, recentSearches: ['kofte', 'palu'] };
+    expect(prefs.getState()).toStrictEqual(expected);
+    expect(JSON.parse(memory.files.get(PREFS_FILE) ?? '')).toStrictEqual(expected);
+  });
+
+  it('yazılamasa da liste bu oturumda kalır, hata yukarı çıkmaz', async () => {
+    const { prefs, saved } = await start({}, { writeText: failing });
+    await expect(prefs.addRecentSearch('harput')).resolves.toBeUndefined();
+    expect(prefs.getState()?.recentSearches).toEqual(['harput']);
+    expect(saved()).toBeNull();
+    await expect(prefs.clearRecentSearches()).resolves.toBeUndefined();
+    expect(prefs.getState()).toStrictEqual(EMPTY_PREFS);
+  });
+
+  it('temizleme listeyi dosyadan da siler, öteki alanlara dokunmaz', async () => {
+    const others = { ...recorded, appearance: { theme: 'dark' }, introSeen: true };
+    const { prefs, saved } = await start({ [PREFS_FILE]: JSON.stringify({ ...others, recentSearches: ['palu'] }) });
+    await prefs.clearRecentSearches();
+    expect(prefs.getState()).not.toHaveProperty('recentSearches');
+    expect(saved()).toStrictEqual(others);
+  });
+
+  it('yedek dosyasında son aramalar yoktur; geri yükleme son aramaları değiştirmez', async () => {
+    const { prefs, saved } = await start({ [PREFS_FILE]: JSON.stringify({ schemaVersion: 1, recentSearches: ['gizli sorgu'] }) });
+    const { deps, written } = exporterDeps();
+    await takeBackup(journal, TODAY, TEXTS, deps, prefs.recordBackup);
+    expect(written).toEqual([serializeJournal(journal)]);
+    expect(written[0]).not.toMatch(/recentSearches|gizli sorgu/);
+
+    const book = createJournalController({
+      storage: createJournalStorage(createMemoryAdapter()),
+      initialState: readyState(EMPTY_JOURNAL),
+    });
+    const pending: Promise<void>[] = [];
+    await restoreAndRecord(journal, TODAY, book.replaceJournal, (of, on) => {
+      const work = prefs.recordBackup(of, on);
+      pending.push(work);
+      return work;
+    });
+    await Promise.all(pending);
+    expect(book.getState().journal).toStrictEqual(journal);
+    expect(saved()).toStrictEqual({ ...recorded, recentSearches: ['gizli sorgu'] });
   });
 });
 

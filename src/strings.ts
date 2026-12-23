@@ -18,8 +18,9 @@ import type { BackupError } from './lib/backup/backup';
 import type { JournalNotice, UndoLabel } from './lib/journal/controller';
 import type { JournalList } from './lib/journalViewState';
 import type { StatusFilter } from './lib/search';
+import type { MatchTier } from './lib/searchCore';
 import type { RecordType, Section } from './lib/route';
-import { yearAblative } from './lib/turkish';
+import { toUpperTr, yearAblative } from './lib/turkish';
 
 // İşaret sözcüğü: yer ve mekân "Gittim", lezzet "Yedim".
 const MARK_WORDS = { yer: 'Gittim', lezzet: 'Yedim', mekan: 'Gittim' } as const satisfies Record<RecordType, string>;
@@ -91,6 +92,32 @@ export const strings = {
     byDistance: 'YAKINDAN UZAĞA',
     byName: 'ADA GÖRE',
   },
+  // Sıralama listesinin görünen etiketi ve seçenekleri (il sayfası ve Ara).
+  sortLabel: 'Sırala',
+  sortOptions: {
+    byDistance: 'Yakından uzağa',
+    byName: 'Ada göre',
+    byDistrict: 'İlçeye göre',
+    byKind: 'Türe göre',
+    byPriority: 'Önerilen önce',
+    byRelevance: 'İlgiye göre',
+    byProvince: 'İle göre',
+  },
+  // İlçe listesinin görünen etiketi ve süzgeçsiz seçeneği.
+  districts: {
+    label: 'İlçe',
+    all: 'Tüm ilçeler',
+  },
+  // Günün kaydı (Yakınımda), "Bu ay" ve "Şansıma" (Ara, yazmadan önce).
+  discover: {
+    dailyLabel: 'GÜNÜN KAYDI',
+    dailyListLabel: 'Günün kaydı',
+    // Ay 1–12: "BU AY · TEMMUZ".
+    monthLabel: (month: number) => `BU AY${SEPARATOR}${toUpperTr(MONTH_FORMS[month - 1][0])}`,
+    showAll: (count: number) => `Tümünü gör (${count})`,
+    lucky: 'Şansıma',
+    luckyHint: 'Gitmediğin rastgele bir kaydı açar.',
+  },
   nearby: {
     title: 'Yakınımda',
     // "20 KM İÇİNDE 14 KAYIT".
@@ -157,6 +184,14 @@ export const strings = {
     progressWishes: (count: number) => `${SEPARATOR}İstek ${count}`,
     progressLabel: (provinceName: string) => `${provinceName} ilerlemesi`,
     whenToGo: (text: string) => `Ne zaman gidilir: ${text}`,
+    // İlçe seçeneği: "Palu (3)".
+    districtOption: (district: string, count: number) => `${district} (${count})`,
+    // Başlıklı listede grup başlığı "PALU · 1/3", okunuşu ve grubun liste adı "Gezilecek, Palu".
+    groupLabel: (name: string, marked: number, total: number) => `${toUpperTr(name)}${SEPARATOR}${marked}/${total}`,
+    groupSpoken: (name: string, marked: number, total: number) => `${name}: ${total} kayıt, ${marked} işaretli`,
+    groupListLabel: (sectionName: string, name: string) => `${sectionName}, ${name}`,
+    // "Önerilen önce"de önceliği yazılmamış kayıtların grubu.
+    otherPriority: 'Ötekiler',
     preparingTitle: 'Bu ilin içeriği hazırlanıyor',
     // İçeriği olan ilde bir bölüm boşsa (ör. henüz mekân eklenmemiş).
     emptySection: 'Bu bölümde henüz kayıt yok.',
@@ -181,6 +216,10 @@ export const strings = {
     whatToEat: 'Ne yenir',
     // Satış yerinde bağlı lezzetlerin başlığı.
     whatToBuy: 'Ne alınır',
+    // Yakındaki kayıtlar bölümü; listenin adı Yakınımda'dakiyle ortaktır (nearby.listLabel).
+    nearbyLabel: 'YAKINDAKİ KAYITLAR',
+    // "Merkez ilçesinde 23 kayıt daha".
+    moreInDistrict: (district: string, count: number) => `${district} ilçesinde ${count} kayıt daha`,
     // "1926'dan beri".
     since: (year: number) => `${yearAblative(year)} beri`,
     centenarian: 'Asırlık',
@@ -585,10 +624,14 @@ export const strings = {
   // Arama ve süzgeç (F1-07).
   search: {
     title: 'Ara',
-    inputLabel: 'Ad ile ara',
-    placeholder: 'Yer, lezzet, mekân ya da il',
+    inputLabel: 'Atlasta ara',
+    placeholder: 'Ad, ilçe ya da bir sözcük',
     clear: 'Aramayı temizle',
+    // Araç satırındaki düğme ve açtığı sayfanın başlığı; etkin süzgeç varsa sayısıyla: "Süzgeçler (2)".
     filtersLabel: 'Süzgeçler',
+    filtersWithCount: (count: number) => `Süzgeçler (${count})`,
+    // Süzgeç gruplarının adları; ekranda büyük harfle yazılır.
+    areaLabel: 'İl ve ilçe',
     provinceLabel: 'İl',
     allProvinces: 'Tüm iller',
     kindLabel: 'Tür',
@@ -601,15 +644,48 @@ export const strings = {
       unmarked: 'Gitmedim',
       wished: 'İstiyorum',
     } satisfies Record<StatusFilter, string>,
+    placeKindLabel: 'Yer türü',
+    foodCategoryLabel: 'Lezzet türü',
+    registrationLabel: 'Tescil',
+    registrations: {
+      menşe: 'Menşe adı',
+      mahreç: 'Mahreç işareti',
+      geleneksel: 'Geleneksel ürün adı',
+      unregistered: 'Tescilsiz',
+    } satisfies Record<RegistrationType | 'unregistered', string>,
+    practicalLabel: 'Mevsim ve pratik bilgi',
+    thisMonth: 'Bu ay',
+    withKids: 'Çocukla',
+    practicalNote: (count: number) => `Bu bilgiler ${count} kayıtta yazılı.`,
+    districtNote: 'İlçe seçilince lezzetler listelenmez.',
+    reset: 'Sıfırla',
+    showResults: (count: number) => `${count} sonucu göster`,
+    // Seçili süzgeç çipinin erişilebilir adı.
+    removeFilter: (value: string) => `${value} süzgecini kaldır`,
     // "12 SONUÇ".
     countLabel: (count: number) => `${count} SONUÇ`,
     provincesGroup: 'İLLER',
     recordsGroup: 'KAYITLAR',
     provincesListLabel: 'İl sonuçları',
     recordsListLabel: 'Kayıt sonuçları',
+    // Eşleşme basamağına göre gruplar: listenin adı; başlığı büyük harfle yazılır.
+    tierLists: {
+      1: 'Adında geçenler',
+      2: 'İlçesi tutanlar',
+      3: 'Metninde geçenler',
+      4: 'Kaynağı tutanlar',
+    } satisfies Record<MatchTier, string>,
+    // Kaydın neden bulunduğunu söyleyen ek satır.
+    districtLine: (district: string) => `İlçe: ${district}`,
+    textLine: (excerpt: string) => `Metninde: ${excerpt}`,
+    sourceLine: (source: string) => `Kaynak: ${source}`,
+    showMore: (count: number) => `${count} kayıt daha göster`,
     // "Gezilecek · Elazığ".
     rowMeta: (sectionName: string, provinceName: string) => `${sectionName}${SEPARATOR}${provinceName}`,
-    hint: 'Bir yer, lezzet, mekân ya da il adı yaz. Türkçe harfleri yazmasan da bulunur; süzgeçlerle listeyi daraltabilirsin.',
+    hint: 'Ad, ilçe, kayıt metni ya da kaynak adı yaz. Türkçe harfleri yazmasan da bulunur.',
+    // Bölümün ve düğme grubunun adı; başlığı büyük harfle yazılır: "SON ARAMALAR".
+    recentLabel: 'Son aramalar',
+    clearRecent: 'Temizle',
     emptyTitle: 'Sonuç yok',
     emptyBody: 'Başka bir yazımla dene.',
     emptyBodyWithFilters: 'Başka bir yazımla dene ya da süzgeçleri sıfırla.',

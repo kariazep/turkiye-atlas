@@ -15,6 +15,9 @@ export function chipClass(selected: boolean, surface: ChipSurface = 'paper'): st
   return `${CHIP_BASE} ${selected ? CHIP_SELECTED : CHIP_IDLE[surface]}`;
 }
 
+// Uzun yazı kesilmez, çipin içinde alt satıra geçer; dikey boşluk iki satırlı yazıyı çerçeveden ayırır.
+export const CHIP_WRAP = 'max-w-full py-1.5 text-left wrap-anywhere';
+
 interface ChipProps {
   // Verilmezse çip seçilen bir şey değil, dokunulan bir öneridir (aria-pressed yazılmaz).
   selected?: boolean;
@@ -22,17 +25,30 @@ interface ChipProps {
   // Pasif çip soluk çizilir ve dokunuşa yanıt vermez.
   disabled?: boolean;
   surface?: ChipSurface;
+  // Yazının solundaki simge; çipin yazı rengini alır. Anlamı yazıda geçtiği için gizli olmalıdır.
+  icon?: ReactNode;
   // Yalnızca yerleşim (genişlik, hizalama, satır kırma).
   className?: string;
   children: ReactNode;
 }
 
+const WITH_ICON = 'gap-2 [&>svg]:text-current';
+
 // Dokunulan seçim: yarıçap, süzgeç, bölüm seçici ve formdaki seçenekler.
-export function Chip({ selected, onClick, disabled, surface, className, children }: ChipProps) {
-  const look = [chipClass(selected === true, surface), disabled && 'disabled:opacity-50', className].filter(Boolean).join(' ');
+export function Chip({ selected, onClick, disabled, surface, icon, className, children }: ChipProps) {
+  const look = [chipClass(selected === true, surface), icon && WITH_ICON, disabled && 'disabled:opacity-50', className]
+    .filter(Boolean)
+    .join(' ');
   return (
     <button type="button" aria-pressed={selected} disabled={disabled} onClick={onClick} className={look}>
-      {children}
+      {icon ? (
+        <>
+          {icon}
+          {children}
+        </>
+      ) : (
+        children
+      )}
     </button>
   );
 }

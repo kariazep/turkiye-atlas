@@ -2,7 +2,7 @@
 // her ekrandaki dişli düğmesi ve Defterim'deki yedek bağlantısı. Sunucu tarafı çizimle, gerçek veriyle.
 import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getAtlas } from '../data/atlas/lookup';
 import type { AtlasFile } from '../data/atlas/types';
 import { provinces, type Province } from '../data/provinces';
@@ -72,6 +72,16 @@ function settingsLinks(markup: string): string[] {
 function gearLinks(markup: string): string[] {
   return settingsLinks(markup).filter((tag) => tag.includes(`aria-label="${esc(strings.nav.settings)}"`));
 }
+
+// Yakınımda'daki günün kaydı tarihe bağlıdır.
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date(2026, 11, 22, 12));
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 describe('dişli (Ayarlar) düğmesi', () => {
   const withGear: [string, ReactNode][] = [

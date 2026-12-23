@@ -11,6 +11,7 @@ import {
   useState,
   type MouseEvent,
   type ReactNode,
+  type Ref,
 } from 'react';
 import { NEARBY_ROUTE, formatRoute, parentRoute, parseRoute, sameRoute, type Route } from './route';
 
@@ -26,6 +27,8 @@ export interface Navigation {
   navigate: (route: Route, options?: NavigateOptions) => void;
   // Görünür geri düğmesi: önceki uygulama içi giriş varsa geri gider, yoksa mantıksal üst ekrana geçer.
   back: () => void;
+  // Geçerli ekrana geri ya da ileri ile mi gelindi; yeni gidişte, replace'te ve ilk açılışta false.
+  restored: boolean;
   // Sağlayıcı yokken (ör. sunucu tarafı test çizimi) false; bağlantılar o zaman tarayıcının kendi davranışına bırakılır.
   active: boolean;
 }
@@ -36,6 +39,7 @@ const inactiveNavigation: Navigation = {
   route: NEARBY_ROUTE,
   navigate: noop,
   back: noop,
+  restored: false,
   active: false,
 };
 
@@ -130,6 +134,7 @@ function readInitialEntry(): Entry {
 
 export function NavigationProvider({ children }: { children: ReactNode }) {
   const [entry, setEntry] = useState<Entry>(readInitialEntry);
+  const [restored, setRestored] = useState(false);
 
   // Olay işleyicilerinin her zaman güncel girişi görmesi için.
   const entryRef = useRef(entry);
@@ -143,7 +148,9 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
   const commit = useCallback((next: Entry, pending: PendingScroll | null) => {
     pendingScrollRef.current = pending;
     entryRef.current = next;
+    // İkisi aynı çizimde değişir.
     setEntry(next);
+    setRestored(pending?.kind === 'restore');
   }, []);
 
   const saveScroll = useCallback((key: string) => {
@@ -271,8 +278,8 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
   }, [commit, navigate, saveScroll]);
 
   const value = useMemo<Navigation>(
-    () => ({ route: entry.route, navigate, back, active: true }),
-    [entry.route, navigate, back],
+    () => ({ route: entry.route, navigate, back, restored, active: true }),
+    [entry.route, navigate, back, restored],
   );
 
   return <NavigationContext.Provider value={value}>{children}</NavigationContext.Provider>;
@@ -285,10 +292,13 @@ interface LinkProps {
   children: ReactNode;
   'aria-label'?: string;
   ariaCurrent?: 'page';
+  // Bağlantı uygulama içinde açılırken, ekran değişmeden hemen önce.
+  onOpen?: () => void;
+  ref?: Ref<HTMLAnchorElement>;
 }
 
 // Uygulama içi bağlantı: gerçek <a href="#/...">; tıklamada geçmişi kendimiz yönetiriz.
-export function Link({ to, replace, className, children, 'aria-label': ariaLabel, ariaCurrent }: LinkProps) {
+export function Link({ to, replace, className, children, 'aria-label': ariaLabel, ariaCurrent, onOpen, ref }: LinkProps) {
   const { navigate, active } = useNavigation();
   const onClick = (event: MouseEvent<HTMLAnchorElement>) => {
     if (
@@ -303,10 +313,18 @@ export function Link({ to, replace, className, children, 'aria-label': ariaLabel
       return;
     }
     event.preventDefault();
+    onOpen?.();
     navigate(to, { replace });
   };
   return (
-    <a href={formatRoute(to)} onClick={onClick} className={className} aria-label={ariaLabel} aria-current={ariaCurrent}>
+    <a
+      ref={ref}
+      href={formatRoute(to)}
+      onClick={onClick}
+      className={className}
+      aria-label={ariaLabel}
+      aria-current={ariaCurrent}
+    >
       {children}
     </a>
   );

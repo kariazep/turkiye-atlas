@@ -1,6 +1,6 @@
 // Kılavuz ne zaman ayrıştırılır: bozuk bir kılavuz uygulamanın açılışını değil, yalnızca yardım ekranını etkilesin.
 import { renderToStaticMarkup } from 'react-dom/server';
-import { expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { App } from '../App';
 import { parseHelpText } from '../lib/helpText';
 import { HelpScreen } from './HelpScreen';
@@ -12,6 +12,16 @@ vi.mock('../lib/helpText', async (importOriginal) => {
 
 // Vitest sayacı her testten önce sıfırlar; yükleme sırasındaki çağrılar burada okunur.
 const callsOnLoad = vi.mocked(parseHelpText).mock.calls.length;
+
+beforeEach(() => {
+  // Açılış ekranındaki günün kaydı tarihe bağlıdır.
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date(2026, 11, 22, 12));
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 it('kılavuz uygulama yüklenip çizilirken değil, yardım ekranının ilk çiziminde ve bir kez ayrıştırılır', () => {
   expect(callsOnLoad).toBe(0);

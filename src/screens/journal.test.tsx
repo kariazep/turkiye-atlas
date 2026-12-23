@@ -1,7 +1,7 @@
 // F1-04 ekranları: işaret düğmesi, Defterim, ilerleme, alt gezinme, kaydetme hatası.
 import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { countRecords, getAtlas, venuesForFood } from '../data/atlas/lookup';
 import type { AtlasFile } from '../data/atlas/types';
 import { provinces, type Province } from '../data/provinces';
@@ -85,6 +85,16 @@ function activeNavHref(markup: string): string[] {
     .filter((tag) => tag.includes('aria-current="page"'))
     .map((tag) => /href="([^"]*)"/.exec(tag)?.[1] ?? '');
 }
+
+// Yakınımda'daki günün kaydı tarihe bağlıdır.
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date(2026, 11, 22, 12));
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 describe('liste satırındaki işaret düğmesi', () => {
   const cases: { section: 'gezilecek' | 'lezzetler' | 'mekanlar'; type: RecordType; items: { id: string; name: string }[]; verb: string }[] = [

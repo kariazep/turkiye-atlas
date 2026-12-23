@@ -19,8 +19,12 @@ function mainRegion(markup: string): string {
   return markup.slice(start, end);
 }
 
+// Kayıt sayfasının altındaki ilçe bağlantısı da Ara'yı açar; arama düğmesi değildir, sayılmaz.
+const DISTRICT_LINK = /<a [^>]*>[^<]* ilçesinde \d+ kayıt daha<\/a>/g;
+
 function searchLinks(markup: string): string[] {
-  return [...markup.matchAll(/<a [^>]*>/g)].map((m) => m[0]).filter((tag) => tag.includes('href="#/ara"'));
+  const rest = markup.replace(DISTRICT_LINK, '');
+  return [...rest.matchAll(/<a [^>]*>/g)].map((m) => m[0]).filter((tag) => tag.includes('href="#/ara"'));
 }
 
 // Üstte tek arama bağlantısı (#/ara, adı "Ara", büyüteç, renk temadan), başlıktan önce; alt gezinme dört sekme.

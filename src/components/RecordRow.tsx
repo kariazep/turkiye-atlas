@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode, Ref } from 'react';
 import type { Route } from '../lib/route';
 import { Link } from '../lib/navigation';
 import { MarkButton } from './Mark';
@@ -25,16 +25,37 @@ interface RecordRowProps {
   markable?: boolean;
   // Ek bilgi tek satırda kesilmek yerine alt satıra geçsin (Defterim: tarih ve puan her zaman okunur).
   wrapMeta?: boolean;
+  // Satır açılırken, ekran değişmeden hemen önce.
+  onOpen?: () => void;
+  // Satırın bağlantısı (odak vermek için).
+  linkRef?: Ref<HTMLAnchorElement>;
 }
 
 // Liste satırı: solda simge; ad, ek bilgi (wrapMeta yoksa tek satır), etiketler, iki satıra kısaltılmış metin ve
 // ek satır; isteğe bağlı sağda durum dairesi. Metin bölümü tek büyük bağlantıdır; düğme bağlantının içinde değil,
 // onunla yan yanadır.
-export function RecordRow({ to, name, meta, icon, tags = [], text, extra, markable = false, wrapMeta = false }: RecordRowProps) {
+export function RecordRow({
+  to,
+  name,
+  meta,
+  icon,
+  tags = [],
+  text,
+  extra,
+  markable = false,
+  wrapMeta = false,
+  onOpen,
+  linkRef,
+}: RecordRowProps) {
   const showMark = markable && to.name === 'record';
   return (
     <li className="group flex items-stretch">
-      <Link to={to} className={`flex min-h-touch min-w-0 flex-1 pl-margin active:bg-paper-alt ${showMark ? '' : 'pr-margin'}`}>
+      <Link
+        to={to}
+        ref={linkRef}
+        onOpen={onOpen}
+        className={`flex min-h-touch min-w-0 flex-1 pl-margin active:bg-paper-alt ${showMark ? '' : 'pr-margin'}`}
+      >
         <span className="flex min-h-touch min-w-0 flex-1 gap-inline border-b border-divider py-3 group-last:border-b-0">
           {/* Kutu adın bir satırı kadar yüksektir; yazı boyu büyüse de simge ilk satırın ortasında kalır. */}
           {icon ? <span className="flex h-(--text-item--line-height) shrink-0 items-center">{icon}</span> : null}

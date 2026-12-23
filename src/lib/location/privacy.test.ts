@@ -1,5 +1,5 @@
 // Konum hiçbir yere kaydedilmez: kaynak kodda tarayıcı depolaması yok, konum katmanı defter ya da dosya
-// katmanına, gezinme geçmişine ve günlüğe dokunmaz; il sayfası ve kayıt ekranı konum istemez.
+// katmanına, gezinme geçmişine ve günlüğe dokunmaz; il sayfası, kayıt ekranı ve Ara konum istemez.
 import { describe, expect, it } from 'vitest';
 
 // Test dosyaları dışındaki bütün kaynak dosyaların metni (derleme sırasında okunur).
@@ -17,6 +17,18 @@ function stripComments(code: string): string {
 function importsOf(code: string): string[] {
   return [...code.matchAll(/(?:from|import)\s*\(?\s*['"]([^'"]+)['"]/g)].map((match) => match[1]);
 }
+
+// Faz 13'te eklenen, ekran olmayan modüller; konum gerekiyorsa işleve dışarıdan verilir.
+const PURE_MODULES = [
+  '/src/components/filterText.ts',
+  '/src/data/atlas/related.ts',
+  '/src/lib/discover.ts',
+  '/src/lib/excerpt.ts',
+  '/src/lib/provinceSort.ts',
+  '/src/lib/provinceViewState.tsx',
+  '/src/lib/searchCore.ts',
+  '/src/lib/searchFilters.ts',
+];
 
 const locationModules = Object.entries(sources).filter(([path]) => path.startsWith('/src/lib/location/'));
 
@@ -64,8 +76,17 @@ describe('konum saklanmaz', () => {
     }
   });
 
-  it('il sayfası ve kayıt ekranı konum istemez; yalnızca bellekteki konumu okur', () => {
-    for (const path of ['/src/screens/ProvinceScreen.tsx', '/src/screens/RecordScreen.tsx']) {
+  it('yeni saf modüller konum katmanını içe aktarmaz', () => {
+    for (const path of PURE_MODULES) {
+      expect(sources[path], path).toBeDefined();
+      for (const specifier of importsOf(sources[path])) {
+        expect(specifier, path).not.toMatch(/(^|\/)location(\/|$)/);
+      }
+    }
+  });
+
+  it('il sayfası, kayıt ekranı ve Ara konum istemez; yalnızca bellekteki konumu okur', () => {
+    for (const path of ['/src/screens/ProvinceScreen.tsx', '/src/screens/RecordScreen.tsx', '/src/screens/SearchScreen.tsx']) {
       const body = stripComments(sources[path] ?? '');
       expect(body, path).toContain('useLocation()');
       expect(body, path).not.toMatch(/\brequest\b|\brefresh\b|handleVisible|\binit\(/);

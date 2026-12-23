@@ -13,6 +13,7 @@ import {
   type NearbyRecord,
 } from '../data/atlas/nearby';
 import { provinces } from '../data/provinces';
+import { recordOfTheDay, type DiscoverRecord } from '../lib/discover';
 import { formatDistance } from '../lib/distance';
 import { todayIso, visitCount } from '../lib/journal/model';
 import { useJournal } from '../lib/journal/react';
@@ -41,7 +42,7 @@ function provinceName(plate: number): string {
   return provinces.find((province) => province.plate === plate)?.name ?? String(plate);
 }
 
-function recordRoute(entry: NearbyRecord): Route {
+function recordRoute(entry: NearbyRecord | DiscoverRecord): Route {
   return { name: 'record', plate: entry.plate, type: entry.type, id: entry.record.id };
 }
 
@@ -60,20 +61,50 @@ export function NearbyScreen() {
   return (
     <Screen nav="nearby">
       <ScreenHeader back={false}>
-        {/* Canlı bölge: süzgeç ya da yarıçap sayıyı değiştirince ekran okuyucu yeni metni duyurur. */}
-        {position ? (
+        <div>
+          {/* Canlı bölge: ekranla birlikte gelir ve konum yokken boştur; ilk sayı da, süzgeç ya da yarıçapla değişen
+              sayı da değişiklik olarak okunur. Aralık sayıyla birlikte içeridedir: boşken başlık aşağı kaymaz. */}
           <div ref={countRef} tabIndex={-1} aria-live="polite" className="outline-none">
-            <LabelLine>{strings.nearby.countLabel(location.radiusKm, items.length)}</LabelLine>
+            {position ? (
+              <div className="pb-2.5">
+                <LabelLine>{strings.nearby.countLabel(location.radiusKm, items.length)}</LabelLine>
+              </div>
+            ) : null}
           </div>
-        ) : null}
-        <h1 className="font-serif text-title font-semibold text-ink">{strings.nearby.title}</h1>
+          <h1 className="font-serif text-title font-semibold text-ink">{strings.nearby.title}</h1>
+        </div>
       </ScreenHeader>
+      <DailyRecord />
       {position ? (
         <NearbyList location={location} position={position} items={items} onResetFilters={resetFilters} />
       ) : (
         <NoPosition location={location} />
       )}
     </Screen>
+  );
+}
+
+// Günün kaydı: konumdan bağımsız tek satır; sonuç sayısına ve süzgeçlere girmez.
+function DailyRecord() {
+  const daily = recordOfTheDay(todayIso(new Date()));
+  if (!daily) {
+    return null;
+  }
+  return (
+    <section className="pb-5">
+      <div className="px-margin pb-2">
+        <LabelLine>{strings.discover.dailyLabel}</LabelLine>
+      </div>
+      <ul aria-label={strings.discover.dailyListLabel} className="border-y border-divider">
+        <RecordRow
+          to={recordRoute(daily)}
+          name={daily.record.name}
+          icon={<RecordIcon found={daily} />}
+          meta={strings.search.rowMeta(strings.sections[sectionForType(daily.type)], provinceName(daily.plate))}
+          markable
+        />
+      </ul>
+    </section>
   );
 }
 
@@ -239,7 +270,7 @@ function NoPosition({ location }: { location: LocationApi }) {
   switch (location.status) {
     case 'idle':
     case 'ready':
-      // Açılış yoklaması sürerken yalnızca başlık: bir durum bir an görünüp kaybolmasın.
+      // Açılış yoklaması sürerken durum yazılmaz: bir durum bir an görünüp kaybolmasın.
       return null;
     case 'locating':
       return (
