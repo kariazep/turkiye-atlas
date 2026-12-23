@@ -46,7 +46,7 @@ describe('haritadaki adların yeri', () => {
 
   // x = 130'un solunda "batı", sağında "doğu", 200'den sonra alansız (ör. deniz). "Zeytinburnu"nun yarısı yaklaşık 44 piksel.
   const areaAt: AreaAt = ({ x }) => (x < 130 ? 'batı' : x < 200 ? 'doğu' : null);
-  const place = (anchor: NameAnchor, marks: { x: number; y: number }[] = [], chosen?: string) =>
+  const place = (anchor: NameAnchor, marks: { x: number; y: number }[] = [], chosen?: readonly string[]) =>
     placeNames([anchor], marks, frame, 1, areaAt, chosen)[0];
 
   it('adın ortası komşu alana düşmez: kendi alanına ya da alansız yere kayar, yer yoksa yazılmaz', () => {
@@ -72,9 +72,31 @@ describe('haritadaki adların yeri', () => {
   it('başkasının adı seçili alana ucuyla da taşmaz; seçili alanınki serbesttir', () => {
     const beside = area('Zeytinburnu', 120, 100);
     expect(place(beside)?.x).toBe(120);
-    expect(place(beside, [], 'doğu').x + nameWidth('Zeytinburnu', NAME_SIZE) / 2).toBeLessThanOrEqual(130);
-    expect(place(area('Zeytinburnu', 60, 100), [], 'doğu')).toMatchObject({ x: 60, y: 100 });
-    expect(place(area('Fatih', 135, 100), [], 'doğu')).toMatchObject({ x: 135, y: 100 });
+    expect(place(beside, [], ['doğu']).x + nameWidth('Zeytinburnu', NAME_SIZE) / 2).toBeLessThanOrEqual(130);
+    expect(place(area('Zeytinburnu', 60, 100), [], ['doğu'])).toMatchObject({ x: 60, y: 100 });
+    expect(place(area('Fatih', 135, 100), [], ['doğu'])).toMatchObject({ x: 135, y: 100 });
+  });
+
+  it('ince bir şeridi de sayılır: adın ortası ve uçları dışarıda kalsa da kutusu seçili alana giremez', () => {
+    // Seçili alan, adın solundaki yarının ortasından geçen dikey şerittir.
+    const strip: AreaAt = ({ x }) => (x > 88 && x < 104 ? 'şerit' : 'batı');
+    const anchor = { ...area('Zeytinburnu', 120, 100), area: 'batı' };
+    expect(placeNames([anchor], [], frame, 1, strip)[0].x).toBe(120);
+    expect(placeNames([anchor], [], frame, 1, strip, ['şerit'])[0].x - nameWidth('Zeytinburnu', NAME_SIZE) / 2).toBeGreaterThanOrEqual(104);
+  });
+
+  it('kutusunun küçük bir köşesi seçili alana değen ad yerinde kalır', () => {
+    const corner: AreaAt = ({ x, y }) => (x > 160 && y > 105 ? 'köşe' : 'batı');
+    expect(placeNames([area('Zeytinburnu', 120, 100)], [], frame, 1, corner, ['köşe'])[0]).toMatchObject({ x: 120, y: 100 });
+  });
+
+  it('il merkezinin adı seçili komşu alana yazılmaz, başka yer yoksa hiç yazılmaz; merkezin alanı seçiliyse serbesttir', () => {
+    const crowded = [{ x: 112, y: 122 }, { x: 112, y: 78 }];
+    const bolu = center('Bolu', 125, 100);
+    expect(place(bolu, crowded).x).toBeGreaterThan(130);
+    expect(place(bolu, crowded, ['doğu'])).toBeUndefined();
+    expect(place(bolu, crowded, ['batı']).x).toBeGreaterThan(130);
+    expect(place(bolu, crowded, ['batı', 'doğu']).x).toBeGreaterThan(130);
   });
 
   it('ad çerçeveden taşmaz; büyük yazıda daha çok yer ister', () => {

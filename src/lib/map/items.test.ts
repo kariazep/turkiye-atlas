@@ -40,16 +40,21 @@ describe('ilçenin taban kutusu', () => {
   const drawing = { d: 'M700 200L720 200L720 215Z' };
 
   it('çizim varsa çizimin ve ilçedeki kayıtların birleşik kutusudur', () => {
-    expect(districtBaseBox(drawing, [{ x: 705, y: 205 }])).toEqual({ minX: 700, minY: 200, maxX: 720, maxY: 215 });
-    expect(districtBaseBox(drawing, [{ x: 698, y: 218 }])).toEqual({ minX: 698, minY: 200, maxX: 720, maxY: 218 });
-    expect(districtBaseBox(drawing, [])).toEqual({ minX: 700, minY: 200, maxX: 720, maxY: 215 });
+    expect(districtBaseBox([drawing], [{ x: 705, y: 205 }])).toEqual({ minX: 700, minY: 200, maxX: 720, maxY: 215 });
+    expect(districtBaseBox([drawing], [{ x: 698, y: 218 }])).toEqual({ minX: 698, minY: 200, maxX: 720, maxY: 218 });
+    expect(districtBaseBox([drawing], [])).toEqual({ minX: 700, minY: 200, maxX: 720, maxY: 215 });
+  });
+
+  it('birden çok ilçenin çizimi varsa hepsini kapsar', () => {
+    const drawings = [drawing, { d: 'M730 190L740 190L740 205Z' }, { d: 'M690 230L695 230L695 240Z' }];
+    expect(districtBaseBox(drawings, [{ x: 705, y: 205 }])).toEqual({ minX: 690, minY: 190, maxX: 740, maxY: 240 });
   });
 
   it('çizim yoksa kayıtların kutusudur, en az 5 km genişliktedir; kayıt da yoksa null', () => {
     const far = [{ x: 700, y: 200 }, { x: 712, y: 204 }];
-    expect(districtBaseBox(null, far)).toEqual({ minX: 700, minY: 200, maxX: 712, maxY: 204 });
-    expect(districtBaseBox(null, [{ x: 700, y: 200 }])).toEqual(atLeastWide({ minX: 700, minY: 200, maxX: 700, maxY: 200 }, 5));
-    expect(districtBaseBox(null, [])).toBeNull();
+    expect(districtBaseBox([], far)).toEqual({ minX: 700, minY: 200, maxX: 712, maxY: 204 });
+    expect(districtBaseBox([], [{ x: 700, y: 200 }])).toEqual(atLeastWide({ minX: 700, minY: 200, maxX: 700, maxY: 200 }, 5));
+    expect(districtBaseBox([], [])).toBeNull();
   });
 });
 

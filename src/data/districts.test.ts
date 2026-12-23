@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createDistrictReader, findDistrict, isValidDistrictPath, parseDistrictMap, type DistrictMap } from './districtMap';
+import { createDistrictReader, findDistrict, findDistricts, isValidDistrictPath, parseDistrictMap, type DistrictMap } from './districtMap';
 import { loadDistricts, peekDistricts } from './districts';
 import { provinces } from './provinces';
 
@@ -62,6 +62,28 @@ describe('ilçe adı eşleştirme', () => {
     expect(nameOf(withNames('Merkezefendi', 'Pamukkale'), 'Merkez', 'Denizli')).toBeNull();
     expect(nameOf(withNames('Tunceli Merkez', 'Ovacık'), 'Merkez / Ovacık', 'Tunceli')).toBeNull();
     expect(nameOf(withNames('Ağın'), '')).toBeNull();
+  });
+});
+
+describe('kaydın ilçe alanındaki ilçeler', () => {
+  const map = withNames('Tunceli Merkez', 'Ovacık', 'Pülümür', 'Tuşba', 'Edremit');
+  const namesOf = (value: string, source = map) => findDistricts(source, value, 'Tunceli').map(({ name }) => name);
+
+  it('tek ilçede findDistrict ile aynıdır', () => {
+    expect(namesOf('Ovacık')).toEqual(['Ovacık']);
+    expect(namesOf('Merkez')).toEqual(['Tunceli Merkez']);
+  });
+
+  it('“/” ve “,” ile ayrılan ilçelerin hepsini verir; çizimi olmayan atlanır, yinelenen bir kez gelir', () => {
+    expect(namesOf('Merkez / Ovacık')).toEqual(['Tunceli Merkez', 'Ovacık']);
+    expect(namesOf('Tuşba, Edremit, Gevaş')).toEqual(['Tuşba', 'Edremit']);
+    expect(namesOf('Ovacık/Ovacık')).toEqual(['Ovacık']);
+  });
+
+  it('adında ayraç geçen ilçe bölünmez; hiçbiri eşleşmezse boştur', () => {
+    expect(namesOf('Merkez / Ovacık', withNames('Merkez / Ovacık', 'Ovacık'))).toEqual(['Merkez / Ovacık']);
+    expect(namesOf('Şehir merkezi (ilçe doğrulanmadı)')).toEqual([]);
+    expect(namesOf('')).toEqual([]);
   });
 });
 

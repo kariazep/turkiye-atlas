@@ -79,6 +79,17 @@ export function findDistrict(map: DistrictMap, district: string, provinceName: s
   return central.length === 1 ? central[0] : null;
 }
 
+// Kaydın ilçe alanındaki bütün ilçelerin çizimleri, yazıldığı sırayla. Alan birden çok ilçe sayabilir ("Merkez / Ovacık",
+// "Tuşba, Edremit"); çizimi olmayan ad atlanır, hiçbiri yoksa boştur.
+export function findDistricts(map: DistrictMap, value: string, provinceName: string): DistrictShape[] {
+  const whole = findDistrict(map, value, provinceName);
+  if (whole) {
+    return [whole];
+  }
+  const shapes = value.split(/[/,]/).map((name) => findDistrict(map, name.trim(), provinceName));
+  return [...new Set(shapes.filter((shape) => shape !== null))];
+}
+
 export interface DistrictReader {
   // Dosya yoksa ya da bozuksa null; hata fırlatmaz.
   load: (plate: number) => Promise<DistrictMap | null>;

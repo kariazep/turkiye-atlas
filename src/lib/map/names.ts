@@ -82,16 +82,23 @@ const isOnSameSide = (mark: XY, point: XY, spot: XY) =>
 // Noktanın içinde durduğu alanın (ilçenin) anahtarı; hiçbirinin içinde değilse null.
 export type AreaAt = (point: XY) => string | null;
 
+// Başkasının adı seçili alana en çok bu payıyla girer; fazlasında okuyan onu seçili alanın adı sanır. Pay, adın kutusuna
+// eşit aralıkla dağılan (kenarları da kapsayan) noktalarla ölçülür.
+const MAX_SPILL = 0.1;
+const SPILL_COLUMNS = [-1, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1];
+const SPILL_ROWS = [-1, 0, 1];
+const SPILL_POINTS = SPILL_ROWS.flatMap((dy) => SPILL_COLUMNS.map((dx) => ({ dx, dy })));
+
 // Adlar verilen sırayla yerleşir; önceki ad yerini korur. textScale: yazı boyu ayarının katsayısı. areaAt: haritadaki
 // alanlar. Adın ortası, anlattığından başka bir alana düşmez: okuyan onu o alanın adı sanar.
-// chosen: seçili alan; başkasının adı ucuyla da oraya taşmaz.
+// chosen: seçili alanlar; başkasının adı, il merkezininki de, oraya taşmaz.
 export function placeNames(
   anchors: readonly NameAnchor[],
   marks: readonly Obstacle[],
   frame: Frame,
   textScale: number,
   areaAt: AreaAt = () => null,
-  chosen?: string,
+  chosen: readonly string[] = [],
 ): PlacedName[] {
   const size = NAME_SIZE * textScale;
   const halfHeight = size / 2 + 1;
@@ -124,12 +131,16 @@ export function placeNames(
       ),
     ];
     const own = area ?? areaAt({ x, y });
-    const isOwnPlace = (rect: Rect) =>
-      [null, own].includes(areaAt(rect)) &&
-      (own === chosen || ![-halfWidth, halfWidth].some((dx) => areaAt({ x: rect.x + dx, y: rect.y }) === chosen));
+    const isChosen = (point: XY) => chosen.includes(areaAt(point) ?? '');
+    const isForeign = chosen.length > 0 && !chosen.includes(own ?? '');
+    const spills = (rect: Rect) =>
+      isForeign &&
+      SPILL_POINTS.filter(({ dx, dy }) => isChosen({ x: rect.x + dx * halfWidth, y: rect.y + dy * halfHeight })).length >
+        MAX_SPILL * SPILL_POINTS.length;
+    const isOwnPlace = (rect: Rect) => [null, own].includes(areaAt(rect)) && !spills(rect);
     const free = candidates.map((point): Rect => ({ ...point, halfWidth, halfHeight })).filter(isFree);
-    // İl merkezinin karesi yerini kendisi gösterir; adı, başka yer yoksa komşu alana da yazılır.
-    const spot = free.find(isOwnPlace) ?? (square ? free[0] : undefined);
+    // İl merkezinin karesi yerini kendisi gösterir; adı, başka yer yoksa komşu alana da yazılır, seçili alana yazılmaz.
+    const spot = free.find(isOwnPlace) ?? (square ? free.find((rect) => !spills(rect)) : undefined);
     if (!spot) {
       return [];
     }
