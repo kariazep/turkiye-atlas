@@ -2,8 +2,8 @@
 // - init(): yalnızca izni yoklar; izin varsa sessizce konum alır, yoksa konum istemez (pencere açılmaz).
 // - request(): kullanıcı düğmeye bastı; konum istenir (izin penceresini Android'de eklenti açar).
 // - refresh(): elle yenileme.
-// - requestFresh(): bir noktayı yazmak için konum: 60 saniyeden yeni konum bellekteyse o, yoksa istenip alınan. Alınamazsa
-//   null döner; bellekteki eski konum hiçbir hâlde verilmez.
+// - requestFresh(): bir noktayı yazmak için konum: 60 saniyeden yeni ve kaba olmayan konum bellekteyse o, yoksa istenip
+//   alınan. Alınamazsa null döner; bellekteki eski ya da kaba konum hiçbir hâlde verilmez.
 // - handleVisible(): uygulama öne gelince izin yeniden yoklanır; izin geri alınmışsa konum silinir,
 //   izin varsa ve konum yoksa ya da 60 saniyeden eskiyse yeniden alınır.
 // - Aynı anda tek konum isteği çalışır; üst üste çağrılar onu bekler.
@@ -231,7 +231,8 @@ export function createLocationController({
     async requestFresh() {
       const before = state.position;
       const age = before ? now() - before.at : Infinity;
-      if (age >= 0 && age < STALE_AFTER_MS) {
+      // Kaba konumda ekran "yeniden dene" der: basış yeni istek olmalıdır.
+      if (before && before.accuracy <= COARSE_ACCURACY_M && age >= 0 && age < STALE_AFTER_MS) {
         return before;
       }
       await locate();

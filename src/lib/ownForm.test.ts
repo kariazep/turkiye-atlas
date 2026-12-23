@@ -3,12 +3,16 @@ import { describe, expect, it } from 'vitest';
 import { atlasByPlate } from '../data/atlas/index';
 import { atlasFor } from '../data/atlas/merged';
 import { provinceAt } from '../data/turkeyMap';
+import { formatCoordinates } from './coordinates';
 import { EMPTY_JOURNAL } from './journal/model';
-import { EMPTY_OWN_FORM, changeForm, ownFormOf, ownInfo, pointMismatch, readPoint, sameForm, sameNamedRecord, type OwnFormValues } from './ownForm';
+import { EMPTY_OWN_FORM, changeForm, ownFormOf, ownInfo, pointMismatch, pointOf, readPoint, sameForm, sameNamedRecord, type OwnFormValues } from './ownForm';
 
 // Gerçek veriye bağlı beklentiler (içerik ya da il çizimi değişince burası güncellenir).
 const REAL = {
   located: 1222,
+  locatedPlaces: 1168,
+  // Koordinatı rakam rakam yazılırken il alanı birden çok ili gösteren yerler.
+  detours: 31,
   // provinceAt'in başka il dediği kayıtlar ve 3 kilometrelik payla uyarı alanlar.
   otherProvince: 37,
   warned: 15,
@@ -66,6 +70,54 @@ describe('alanların birbirine etkisi', () => {
     expect(changeForm(form(), { coordinates: '38.7' }).province).toBeNull();
   });
 
+  it('koordinattan dolan il koordinatla birlikte değişir; okunamayan yarım metinde durur, alan boşalınca ya da nokta illerin dışındaysa boşalır', () => {
+    const elazig = changeForm(form(), { coordinates: '38.70550, 39.25550' });
+    expect(elazig.province).toBe(23);
+    const picked = changeForm(elazig, { district: 'Sivrice' });
+    expect(changeForm(picked, { coordinates: '38.70550, 39.2555' })).toMatchObject({ province: 23, district: 'Sivrice' });
+    expect(changeForm(picked, { coordinates: '38.70550' })).toMatchObject({ province: 23, district: 'Sivrice' });
+    expect(changeForm(picked, { coordinates: '38.35, 38.31' })).toMatchObject({ province: 44, district: '' });
+    expect(changeForm(picked, { coordinates: '36.20000, 37.16000' })).toMatchObject({ province: null, district: '' });
+    expect(changeForm(picked, { coordinates: '' })).toMatchObject({ province: null, district: '' });
+    // Telefonun verdiği nokta da aynı kurala uyar.
+    expect(changeForm(picked, { coordinates: '38.35000, 38.31000', accuracy: 12 }).province).toBe(44);
+  });
+
+  it('elle seçilen, kayıttan ya da başka ekrandan gelen il koordinatla değişmez; elle boşaltılan il yeniden dolar', () => {
+    const typed = ['38.70550', '38.70550, 39.25550', '36.20000, 37.16000', ''];
+    const last = (values: OwnFormValues) => typed.map((coordinates) => changeForm(values, { coordinates }).province);
+    const filled = changeForm(form(), { coordinates: '38.35, 38.31' });
+    expect(last(changeForm(filled, { province: 6 }))).toEqual([6, 6, 6, 6]);
+    expect(last(ownFormOf('yer', { name: 'Bağ', province: 6, lat: 38.35, lon: 38.31 }))).toEqual([6, 6, 6, 6]);
+    expect(last(form({ province: 6 }))).toEqual([6, 6, 6, 6]);
+    expect(changeForm(changeForm(filled, { province: null }), { coordinates: '38.70550, 39.25550' }).province).toBe(23);
+  });
+
+  // Yarım metnin gösterdiği nokta komşu ilde olabilir.
+  it('atlasın bütün konumlu yerlerinde rakam rakam yazmak ile yapıştırmak aynı sonucu verir', () => {
+    const texts = Object.values(atlasByPlate).flatMap(({ places }) =>
+      places.flatMap(({ lat, lon }) => (lat === null || lon === null ? [] : [formatCoordinates({ lat, lon })])),
+    );
+    expect(texts).toHaveLength(REAL.locatedPlaces);
+    let detours = 0;
+    const different = texts.filter((coordinates) => {
+      const pasted = changeForm(form(), { coordinates });
+      let typed = form();
+      const seen = new Set<number>();
+      for (let end = 1; end <= coordinates.length; end += 1) {
+        typed = changeForm(typed, { coordinates: coordinates.slice(0, end) });
+        if (typed.province !== null) {
+          seen.add(typed.province);
+        }
+      }
+      detours += seen.size > 1 ? 1 : 0;
+      return !sameForm(typed, pasted) || pasted.province === null || pointMismatch(typed.province, pointOf(readPoint(typed)) ?? { lat: 0, lon: 0 }) !== null;
+    });
+    expect(different).toEqual([]);
+    // Yolda il gerçekten değişiyor: sınama boşa geçmiyor.
+    expect(detours).toBe(REAL.detours);
+  }, 30_000);
+
   it('koordinat elle değişince telefonun doğruluğu düşer, öteki alanlar değişince durur', () => {
     const values = form({ coordinates: '38.70550, 39.25550', accuracy: 12 });
     expect(changeForm(values, { coordinates: '38.70550, 39.2555' }).accuracy).toBeNull();
@@ -99,7 +151,7 @@ describe('noktanın ili', () => {
       otherProvince: located.filter(({ province, lat, lon }) => ![province, null].includes(provinceAt(lat, lon))).length,
       warned: results.filter(({ mismatch }) => typeof mismatch === 'number').length,
       nowhere: results.filter(({ mismatch }) => mismatch === 'none').length,
-    }).toEqual(REAL);
+    }).toEqual({ located: REAL.located, otherProvince: REAL.otherProvince, warned: REAL.warned, nowhere: REAL.nowhere });
     const islands = results.filter(({ province, district }) => province === 34 && district === 'Adalar');
     expect(islands.length).toBeGreaterThan(0);
     expect(islands.map(({ mismatch }) => mismatch)).toEqual(islands.map(() => null));

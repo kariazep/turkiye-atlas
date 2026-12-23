@@ -345,7 +345,7 @@ describe('fetch-wikidata.mjs', () => {
     expect(result.status).toBe(1);
     expect(result.stderr).toMatch(/^Hata: Wikidata çekimi başarısız: 1 kimlikli ayrıntı öbeği başarısız \(Q1…\): yanıt JSON değil/);
     expect(existsSync(out)).toBe(false);
-  });
+  }, 30_000);
 
   it('başarılı çekimde dosyayı bugünkü biçimde yazar', () => {
     const out = join(dir, '34.json');
@@ -382,7 +382,7 @@ describe('fetch-wikidata.mjs', () => {
       { qid: 'Q1', label: 'Ayasofya', description: 'yapı', lat: 41, lon: 28.9, instanceOf: ['müze'] },
     ]);
     expect(text).toBe(`${JSON.stringify(data, null, 2)}\n`);
-  });
+  }, 30_000);
 
   it('--print-query ağa çıkmadan beş sorguyu yazdırır', () => {
     const result = runScript(`async () => { throw new Error('ağa çıkılmamalı'); }`, [

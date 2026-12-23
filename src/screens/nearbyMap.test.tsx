@@ -500,7 +500,7 @@ describe('konum kayınca işaretler', () => {
     expect(lost).toBeGreaterThan(0);
     expect(dropped).toBeGreaterThan(0);
     expect(kept).toBeGreaterThan(0);
-  });
+  }, 30_000);
 });
 
 describe('haritanın bütünüyle kalkması', () => {

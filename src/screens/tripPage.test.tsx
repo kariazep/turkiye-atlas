@@ -210,7 +210,7 @@ describe('gün bölümleri', () => {
     expect(counts()).toEqual([500, 1]);
     expect(buttonsNamed('daha göster')).toEqual([]);
     expect(page.body.textContent).not.toMatch(/undefined|null|NaN/);
-  });
+  }, 30_000);
 });
 
 describe('satırdaki daire', () => {

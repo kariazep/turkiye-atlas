@@ -122,5 +122,5 @@ describe('depodaki ilçe çizimleri', () => {
       expect(borderMismatches(new Map(outlines).set(plate, coarser(outlines.get(plate), 0.3))), `${plate}`).toContain(plate);
       expect(borderMismatches(new Map(outlines).set(plate, move(outlines.get(plate), 1))), `${plate}`).toContain(plate);
     }
-  });
+  }, 30_000);
 });

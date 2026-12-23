@@ -13,6 +13,7 @@ import { NavigationProvider, useNavigation } from '../lib/navigation';
 import { JournalScreen } from './JournalScreen';
 import { ListsScreen } from './ListsScreen';
 import { PassportScreen } from './PassportScreen';
+import { QuizScreen } from './QuizScreen';
 import { StatsScreen } from './StatsScreen';
 import { atlasByPlate } from '../data/atlas/index.ts';
 import { TripsScreen } from './TripsScreen';
@@ -38,6 +39,8 @@ function Current() {
       return <TripsScreen />;
     case 'lists':
       return <ListsScreen />;
+    case 'quiz':
+      return <QuizScreen />;
     default:
       return <JournalScreen />;
   }
@@ -205,6 +208,7 @@ describe('kutular', () => {
       ['2026, 8 yeni il', '2026'],
       ['Geziler, Boş', 'Geziler'],
       ['Listelerim, Boş', 'Listelerim'],
+      ['Yarışma, 10 soru', 'Yarışma'],
     ]) {
       await tap(box);
       expect(title()).toBe(screen);

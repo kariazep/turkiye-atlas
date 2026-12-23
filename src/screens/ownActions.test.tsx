@@ -135,6 +135,55 @@ describe('rotadaki kendi yerin', () => {
     expect(shown()).not.toContain(text.empty);
   });
 
+  const editing = () => [text.addStops, text.sort, text.removeVisited, strings.tripRoute.move].filter((name) => target(name));
+
+  it.each(['corrupt-set-aside', 'from-previous'] as const)(
+    'defter eksik açıldıysa (%s) ve rotada bilinmeyen kendi yerin varsa rota yalnızca okunur; yedek geri yüklenince durak yerinde, düğmeler geri gelir',
+    async (notice) => {
+      const { controller, prefsText, saved } = await open('#/rotam', { journal: EMPTY_JOURNAL, notice, route: { ...route, manual: true } });
+      const before = prefsText();
+      expect(shown()).toContain(strings.journal.notices[notice]);
+      expect(shown()).toContain('2 DURAK');
+      const buttons = all('main')[0].descendants().filter(({ nodeName }) => nodeName === 'BUTTON').map(nameOf);
+      expect(buttons.filter((name) => name !== strings.viewToggle.list && name !== strings.viewToggle.map && !name.startsWith('Geri'))).toEqual([]);
+      expect(all('select')).toEqual([]);
+      await wait(1000);
+      expect(prefsText()).toBe(before);
+
+      await act(async () => void (await controller.replaceJournal(journal)));
+      expect(shown()).toContain('3 DURAK');
+      expect(shown()).not.toContain(strings.journal.notices[notice]);
+      await tap(text.sort);
+      expect([...(saved()?.stops ?? [])].sort()).toEqual([...route.stops].sort());
+    },
+  );
+
+  it.each(['corrupt-set-aside', 'from-previous'] as const)('defter eksik açıldıysa (%s) bilinmeyen kendi yerin yokken Rotam bugünkü gibi değiştirilir', async (notice) => {
+    const atlasOnly = await open('#/rotam', { journal: EMPTY_JOURNAL, notice, route: { stops: [HARPUT, HAZAR] } });
+    expect(shown()).not.toContain(strings.journal.notices[notice]);
+    expect(editing()).toEqual([text.addStops, text.sort, strings.tripRoute.move]);
+    await tap(text.sort);
+    expect(atlasOnly.saved()?.stops).toHaveLength(2);
+    atlasOnly.close();
+
+    // Eski kopya yeri taşıyorsa durak bilinir ve durur.
+    const known = await open('#/rotam', { journal, notice, route });
+    expect(editing()).toEqual([text.addStops, text.sort, text.removeVisited, strings.tripRoute.move]);
+    await tap(text.sort);
+    expect(known.saved()?.stops).toContain(OWN);
+    known.close();
+
+    await open('#/rotam', { journal: EMPTY_JOURNAL, notice });
+    expect(shown()).toContain(text.empty);
+    expect(editing()).toEqual([text.addStops]);
+  });
+
+  it.each(['corrupt-set-aside', 'from-previous'] as const)('defter eksik açıldıysa (%s) yalnızca bilinmeyen kendi yerinden kurulu rota “boş” denmez', async (notice) => {
+    await open('#/rotam', { journal: EMPTY_JOURNAL, notice, route: { stops: [OWN] } });
+    expect(shown()).not.toContain(text.empty);
+    expect(editing()).toEqual([]);
+  });
+
   it('kaydetme kapalıyken (geçiş kopyası yazılamadı) kendi yerlerin bilinir: Rotam değiştirilebilir ve durak durur', async () => {
     const { saved } = await open('#/rotam', { journal, notice: 'migration-blocked', route });
     await tap(text.sort);
@@ -193,9 +242,10 @@ describe('gezideki kendi yerin', () => {
     expect(lists).toEqual(['Göller']);
   });
 
-  it('gezinin rotasında her işlemden sonra durur: ekle, çıkar, taşı, sırala, başlangıç, gidilenleri çıkar; defterin dosyasında da', async () => {
+  // Gezinin rotası ile kendi yerin aynı dosyadadır: yedek kopyadan açılan defterde de birlikte bilinirler.
+  it.each([undefined, 'from-new', 'from-previous', 'corrupt-set-aside'] as const)('gezinin rotasında her işlemden sonra durur (bildirim: %s): ekle, çıkar, taşı, sırala, başlangıç, gidilenleri çıkar; defterin dosyasında da', async (notice) => {
     const wished: Journal = { ...inTrip, entries: { ...inTrip.entries, [OWN]: { wish: '2026-12-01' } } };
-    const { journal, onDisk } = await open(`#/gezi/${TRIP}/rota`, { journal: wished });
+    const { journal, onDisk } = await open(`#/gezi/${TRIP}/rota`, { journal: wished, notice });
     const route = () => journal().trips?.[TRIP].route;
     const nameOfStop = (key: string) => stopIndex(atlasFor(wished)).get(key)?.name ?? key;
     expect(shown()).toContain('3 DURAK');
@@ -217,6 +267,13 @@ describe('gezideki kendi yerin', () => {
     await tap(text.removeVisited);
     expect([...(route()?.stops ?? [])].sort()).toEqual([KEBAN, OWN].sort());
     expect(onDisk()).toEqual(journal());
+  });
+
+  it.each(['load-failed', 'migration-blocked'] as const)('defter kaydedilemiyorsa (%s) gezinin rotası değiştirilemez, durak durur', async (notice) => {
+    const { journal } = await open(`#/gezi/${TRIP}/rota`, { journal: inTrip, notice });
+    expect([text.addStops, text.sort, text.removeVisited].filter((name) => target(name))).toEqual([]);
+    expect(all('select')).toEqual([]);
+    expect(journal()).toBe(inTrip);
   });
 
   it('Rotam’dan geziye taşınırken gider', async () => {

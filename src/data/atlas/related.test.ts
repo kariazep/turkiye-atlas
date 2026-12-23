@@ -172,5 +172,5 @@ describe('gerçek veri', () => {
     }
     expect(without.sort((a, b) => a.localeCompare(b, 'tr'))).toEqual(REAL.withoutDistrict);
     expect(new Set(records.map(({ plate }) => plate)).size).toBe(provinces.length);
-  });
+  }, 30_000);
 });

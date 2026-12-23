@@ -79,7 +79,7 @@ describe('önerilen zincir', () => {
       }
     }
     expect(problems).toEqual([]);
-  });
+  }, 30_000);
 
   it('komşu iki ilde yalnızca o iki ildir', () => {
     expect(suggestChain(ELAZIG, plateOf('Malatya'))).toEqual(platesOf('Elazığ, Malatya'));

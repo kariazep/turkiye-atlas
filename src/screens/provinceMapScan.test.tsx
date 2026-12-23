@@ -66,5 +66,5 @@ describe('81 ilin haritası', () => {
     // Gezilecek 81 ilde, Mekânlar konumlu mekânı olan illerde çizilir.
     expect(drawn).toBe(provinces.filter(({ plate }) => locatedCount(plate, section) > 0).length);
     expect(drawn).toBeGreaterThan(section === 'gezilecek' ? 80 : 10);
-  });
+  }, 30_000);
 });

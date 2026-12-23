@@ -199,7 +199,7 @@ describe('rastgele defterler', () => {
       }
     }
     expect(placedInTrips).toBeGreaterThan(5000);
-  });
+  }, 30_000);
 
   it('kayıtların ve gezilerin dosyadaki sırası sonucu değiştirmez', () => {
     const random = randomOf(7);

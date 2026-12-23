@@ -1,4 +1,5 @@
 import { JournalNotice } from '../components/JournalNotice';
+import { isOwnKey } from '../lib/journal/model';
 import { useEditableJournal, useJournal } from '../lib/journal/react';
 import { useLocation } from '../lib/location/react';
 import { routeOf } from '../lib/prefs/prefs';
@@ -12,15 +13,18 @@ import { routeContext } from './itinerary/routeContext';
 // "Rotam": adsız rota. Telefonda durur (ayarlar.json), yedeğe girmez; durakları bir geziye taşınabilir. Ekran konum
 // istemez; bellekte varsa yalnızca sıralamada kullanır, bağlantıya yazmaz.
 export function ItineraryScreen() {
-  const { status, notice } = useJournal();
+  const { status, notice, journal } = useJournal();
   const { prefs, editRoute } = usePrefs();
   const { position } = useLocation();
   // Defter kaydedilemiyorsa duraklar taşınamaz.
   const canMove = useEditableJournal();
-  // Dosyası okunamayan defterde kendi yerlerin bilinmez; bir rota işlemi onları ayar dosyasından kalıcı düşürürdü. Rota
-  // okunur, değiştiren düğmeler çizilmez.
-  const readable = notice !== 'load-failed';
   const route = routeOf(prefs);
+  // Dosyası okunamayan defterde kendi yerlerin bilinmez; boş ya da eski kopyadan açılan defterde rotadaki biri eksik
+  // olabilir ve yedekle geri gelebilir. Bir rota işlemi onu ayar dosyasından kalıcı düşürürdü: rota okunur, değiştiren
+  // düğmeler çizilmez.
+  const isPartial = notice === 'corrupt-set-aside' || notice === 'from-previous';
+  const readable =
+    notice !== 'load-failed' && !(isPartial && route.stops.some((key) => isOwnKey(key) && !journal.own?.[key]));
   const context = routeContext(position, useAtlas());
   return (
     <RouteEditor
@@ -35,7 +39,7 @@ export function ItineraryScreen() {
       route={route}
       context={context}
       onEdit={readable ? (edit) => void editRoute(edit) : undefined}
-      action={canMove ? <MoveToTrip route={route} context={context} /> : null}
+      action={canMove && readable ? <MoveToTrip route={route} context={context} /> : null}
     />
   );
 }

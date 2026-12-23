@@ -2,6 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   CHECK_TIMEOUT_MS,
+  COARSE_ACCURACY_M,
   LOCATE_TIMEOUT_MS,
   STALE_AFTER_MS,
   createLocationController,
@@ -598,10 +599,10 @@ describe('süre sınırları', () => {
 describe('nokta yazmak için konum (requestFresh)', () => {
   const FIX: Fix = { lat: 38.5, lon: 39.25, accuracy: 12 };
   // Bellekte verilen yaşta bir konumla başlar.
-  async function withPosition(ageMs: number) {
+  async function withPosition(ageMs: number, accuracy = FIX.accuracy) {
     const world = setup('granted');
     const first = world.controller.request();
-    world.fake.resolveNext(FIX);
+    world.fake.resolveNext({ ...FIX, accuracy });
     await first;
     world.clock.advance(ageMs);
     return world;
@@ -621,6 +622,27 @@ describe('nokta yazmak için konum (requestFresh)', () => {
       fake.resolveNext({ ...FIX, lat: 39 });
       await expect(result).resolves.toMatchObject({ lat: 39 });
     }
+  });
+
+  it('ekranın “kaba” dediği konum yeni olsa da yeniden istenir; eşiğin kendisi yeterlidir', async () => {
+    const enough = await withPosition(1000, COARSE_ACCURACY_M);
+    await expect(enough.controller.requestFresh()).resolves.toMatchObject({ accuracy: COARSE_ACCURACY_M });
+    expect(enough.fake.pendingCount()).toBe(0);
+
+    for (const accuracy of [COARSE_ACCURACY_M + 0.1, 2000]) {
+      const { fake, controller } = await withPosition(1000, accuracy);
+      const result = controller.requestFresh();
+      expect(fake.pendingCount(), String(accuracy)).toBe(1);
+      fake.resolveNext(FIX);
+      await expect(result).resolves.toMatchObject(FIX);
+    }
+  });
+
+  it('kaba konumdan sonraki istek başarısızsa null döner, kaba konum yeniden verilmez', async () => {
+    const { fake, controller } = await withPosition(1000, 2000);
+    const result = controller.requestFresh();
+    fake.rejectNext('timeout');
+    await expect(result).resolves.toBeNull();
   });
 
   it('istek hata verir, reddedilir ya da zaman aşarsa null döner; bellekteki eski konum verilmez', async () => {

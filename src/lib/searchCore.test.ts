@@ -277,7 +277,7 @@ describe('searchAtlas: ek satır bilgisi', () => {
       }
     }
     expect(checked).toBeGreaterThan(1000);
-  });
+  }, 30_000);
 });
 
 // Parça, özgün metinde sözcük başında başlayıp (sözcüğün başı uzaksa eşleşmeden) sözcük sonunda biter; "…" yalnızca

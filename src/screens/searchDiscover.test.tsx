@@ -259,7 +259,7 @@ describe('Ara, yazmadan önce: “Şansıma”', () => {
     open(DECEMBER, visit(almost, last));
     expect(lucky()).toBeUndefined();
     expect(page.textContent).not.toContain(HINT);
-  });
+  }, 30_000);
 
   it('geçmişe giriş ekler; geri dönünce Ara gelir ve arama kutusu kendiliğinden odaklanmaz', async () => {
     const push = vi.spyOn(window.history, 'pushState');

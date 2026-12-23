@@ -306,12 +306,15 @@ describe('koordinat alanı', () => {
     }
   });
 
-  it('yapıştırılan nokta beş ondalıkla kaydedilir; il boşken doldurur, tutmuyorsa haritadaki ili yazar', async () => {
+  it('yapıştırılan nokta beş ondalıkla kaydedilir; il boşken doldurur, elle seçilen ille tutmuyorsa haritadaki ili yazar', async () => {
     const { own } = open(NEW);
     await write('AD', 'Bağ');
     await write(point.paste, '38,4451234 39,3123987');
     expect(chosen('İL')).toBe('Elazığ');
     expect(shown()).not.toContain('Bu nokta haritada');
+    await choose('İL', 'Malatya');
+    expect(shown()).toContain("Bu nokta haritada Elazığ'da görünüyor.");
+    await choose('İL', 'Elazığ');
     await write(point.paste, '38.35, 38.31');
     expect(chosen('İL')).toBe('Elazığ');
     expect(shown()).toContain("Bu nokta haritada Malatya'da görünüyor.");
@@ -321,6 +324,30 @@ describe('koordinat alanı', () => {
     await write(point.paste, '38,4451234 39,3123987');
     await tap('Kaydet');
     expect(Object.values(own())).toStrictEqual([{ name: 'Bağ', province: 23, lat: 38.44512, lon: 39.3124 }]);
+  });
+
+  it('rakam rakam yazılan koordinatın ili, yarım metin komşu ili gösterse de bitince doğrudur ve kaydedilir', async () => {
+    const { own } = open(NEW);
+    await write('AD', 'Yayla');
+    const full = '37.24340, 34.97678';
+    const seen = new Set<string | undefined>();
+    for (let end = 1; end <= full.length; end += 1) {
+      await write(point.paste, full.slice(0, end));
+      seen.add(chosen('İL'));
+    }
+    expect([...seen]).toEqual(['Seçilmedi', 'Mersin', 'Adana']);
+    expect(shown()).not.toContain('Bu nokta haritada');
+    await tap('Kaydet');
+    expect(Object.values(own())).toStrictEqual([{ name: 'Yayla', province: 1, lat: 37.2434, lon: 34.97678 }]);
+  });
+
+  it('düzenlemede kayıtlı il, koordinat değişince de silinince de durur', async () => {
+    open(B_EDIT, { journal: withOwn });
+    await write(point.paste, FIELD);
+    expect(chosen('İL')).toBe('Malatya');
+    expect(shown()).toContain("Bu nokta haritada Elazığ'da görünüyor.");
+    await tap(point.remove);
+    expect(chosen('İL')).toBe('Malatya');
   });
 
   it('“Konumu sil” alanı boşaltır, odak konum düğmesine gelir; alan boşken düğme yoktur', async () => {
@@ -362,6 +389,24 @@ describe('“Bulunduğum yeri yaz”', () => {
     await tap(point.locate);
     expect(requests()).toBe(0);
     expect(shown()).toContain(FIELD);
+  });
+
+  it('kaba konumdan hemen sonraki basış yeniden ister ve daha iyi noktayı yazar; o da başarısızsa yazılı nokta durur', async () => {
+    const { requests, settle } = open(NEW);
+    await tap(point.locate);
+    await settle({ ...FIX, accuracy: 1850 });
+    expect(shown()).toContain('Konum kaba (yaklaşık 2 km).');
+    await tap(point.locate);
+    expect(requests()).toBe(1);
+    await settle('timeout');
+    expect(shown()).toContain('38.44512, 39.31240 · yaklaşık 2 km');
+    await tap(point.locate);
+    await settle(FIX);
+    expect(shown()).toContain('38.44512, 39.31240 · yaklaşık 12 m');
+    expect(shown()).not.toContain('Konum kaba');
+    // Yeterli konum 60 saniye yeniden kullanılır.
+    await tap(point.locate);
+    expect(requests()).toBe(0);
   });
 
   it('eski konum bellekteyken istek başarısızsa alan ve il değişmez; nedeni yazar, form yazılabilir kalır', async () => {

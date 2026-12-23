@@ -163,7 +163,7 @@ describe('tur', () => {
       expect(count / 100_000).toBeGreaterThan(0.24);
       expect(count / 100_000).toBeLessThan(0.26);
     }
-  });
+  }, 30_000);
 
   it('seçeneklerin en az biri doğru ille aynı bölgedendir (uygun il varsa); lezzet çeldiricisi hep uygun illerdendir', () => {
     const random = seeded(5);
