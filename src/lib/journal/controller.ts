@@ -27,6 +27,7 @@ import {
   newId,
   removeVisit,
   setAgain,
+  setClosed,
   setGoal,
   setListItem,
   setRanking,
@@ -133,12 +134,15 @@ export interface JournalController {
   // Kapsamın sırasını yazar (boş sıra siler) ve siler; kapsam rankedScopes.ts'ten gelir.
   setRanking(scope: string, keys: readonly string[]): void;
   deleteRanking(scope: string): void;
+  // Kaydın (anahtarıyla) kapandı notunu koyar ya da kaldırır.
+  setClosed(key: string, on: boolean): void;
   // Saklanan defteri geri koyar ve hemen kaydeder; saklanan yoksa bir şey yapmaz.
   undo(): void;
   // Saklananı siler; defter değişmez.
   dismissUndo(): void;
-  // Bekleyen değişikliği hemen yazar; süren yazmalar bitince çözülür.
-  flush(): Promise<void>;
+  // Bekleyen değişikliği hemen yazar; süren yazmalar bitince dosyadaki defteri döndürür. Kaydedilememiş değişiklik
+  // varsa, kaydetme kapalıysa ve defter yüklenmediyse null.
+  flush(): Promise<Journal | null>;
   retrySave(): void;
   // Defteri bütünüyle değiştirir (yedekten geri yükleme). Başarısızlıkta JournalReplaceError fırlatır.
   replaceJournal(next: Journal): Promise<ReplaceOutcome>;
@@ -187,6 +191,8 @@ export function createJournalController({
   let saveBlocked = false;
   // Kaydedilmemiş değişiklik var mı.
   let dirty = false;
+  // Dosyadaki defter; bilinmiyorsa null.
+  let written: Journal | null = state.status === 'ready' ? state.journal : null;
   let writeLoop: Promise<void> | undefined;
   let debounceTimer: ReturnType<typeof setTimeout> | undefined;
   // Bu açılışta verilen son kimliklerin anı.
@@ -213,6 +219,7 @@ export function createJournalController({
       const snapshot = state.journal;
       try {
         await storage.save(snapshot);
+        written = snapshot;
       } catch {
         // Değişiklik kaydedilemedi: bir sonraki denemede yeniden yazılsın.
         dirty = true;
@@ -284,7 +291,7 @@ export function createJournalController({
     return id;
   }
 
-  async function flush(): Promise<void> {
+  async function flush(): Promise<Journal | null> {
     if (debounceTimer !== undefined) {
       clearDebounce();
       requestSave();
@@ -292,6 +299,7 @@ export function createJournalController({
     while (writeLoop !== undefined) {
       await writeLoop;
     }
+    return dirty || saveBlocked ? null : written;
   }
 
   return {
@@ -309,6 +317,7 @@ export function createJournalController({
       loadPromise ??= storage.load().then(
         (result) => {
           saveBlocked = result.migration === 'copy-failed';
+          written = result.journal;
           setState({
             status: 'ready',
             journal: result.journal,
@@ -461,6 +470,12 @@ export function createJournalController({
     deleteRanking(scope) {
       if (ready()) {
         change(deleteRanking(state.journal, scope), false);
+      }
+    },
+
+    setClosed(key, on) {
+      if (ready()) {
+        change(setClosed(state.journal, key, on), false);
       }
     },
 

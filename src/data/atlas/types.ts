@@ -282,6 +282,8 @@ interface OwnFields {
   why?: string;
   sources?: string[];
   verifiedOn?: string;
+  // Kullanıcının kapandı notu; yanında status 'kapandi' yazar. Atlasın kendi "Kapandı"sında yoktur.
+  userClosed?: true;
 }
 
 export interface Place extends Omit<AtlasPlace, keyof OwnFields>, OwnFields {}

@@ -154,6 +154,12 @@ function toVisited(found: IndexedRecord & { key: string }, visits: readonly Visi
   };
 }
 
+// Kaydın ziyaretleriyle hâli; ziyareti yoksa boş dizi.
+function visitedOf(journal: Journal, found: IndexedRecord & { key: string }): VisitedRecord[] {
+  const visits = sortedVisits(journal, found.type, found.record.id).map(({ visit }) => visit);
+  return visits.length > 0 ? [toVisited(found, visits)] : [];
+}
+
 // Defter değişmez bir nesnedir: ziyaretler defter ve atlas başına bir kez dolaşılır, bütün hesaplar bunu paylaşır.
 const visitedCache = new WeakMap<Journal, WeakMap<AtlasSource, readonly VisitedRecord[]>>();
 
@@ -167,14 +173,20 @@ export function visitedRecords(journal: Journal, source: AtlasSource): readonly 
   let visited = bySource.get(source);
   if (!visited) {
     visited = Object.freeze(
-      resolveRecords(journal, source).flatMap((found) => {
-        const visits = sortedVisits(journal, found.type, found.record.id).map(({ visit }) => visit);
-        return visits.length > 0 ? [toVisited(found, visits)] : [];
-      }),
+      resolveRecords(journal, source).flatMap((found) => visitedOf(journal, found)),
     );
     bySource.set(source, visited);
   }
   return visited;
+}
+
+// Verilen anahtarlardan gidilmiş olanlar, verilen sırayla. Kısa bir liste için defterin bütün ziyaretlerini dolaşmaz.
+export function visitedAmong(journal: Journal, keys: readonly string[], source: AtlasSource): VisitedRecord[] {
+  const index = recordIndex(source);
+  return keys.flatMap((key) => {
+    const found = index.get(key);
+    return found ? visitedOf(journal, { key, ...found }) : [];
+  });
 }
 
 function resolveWished(journal: Journal, source: AtlasSource): WishEntry[] {

@@ -4,6 +4,7 @@
 import { createContext, useContext, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { atlasFor } from '../data/atlas/merged';
 import type { FoodCategory, PlaceKind } from '../data/atlas/types';
+import { listOptions } from './journal/lists';
 import { EMPTY_JOURNAL, todayIso, type Journal } from './journal/model';
 import { useJournalReader } from './journal/react';
 import type { KindFilter, ProvinceFilter, StatusFilter } from './search';
@@ -45,6 +46,8 @@ export interface SearchActions {
   setPlaceKind: (placeKind: 'all' | PlaceKind) => void;
   setFoodCategory: (foodCategory: 'all' | FoodCategory) => void;
   setStatus: (status: StatusFilter) => void;
+  // Kendi listenin kimliği; undefined: hepsi.
+  setList: (id: string | undefined) => void;
   setRegistration: (registration: RegistrationFilter) => void;
   setPractical: (filter: PracticalFilter, on: boolean) => void;
   // Tek süzgeci varsayılana döndürür.
@@ -64,7 +67,7 @@ export interface SearchStore extends SearchActions {
 
 const thisMonth = () => monthOf(todayIso(new Date()));
 
-// readJournal: o anki defter. Süzgeçlerin görünürlüğü, kendi eklediğin yerlere de bağlıdır.
+// readJournal: o anki defter. Süzgeçlerin görünürlüğü, kendi eklediğin yerlere ve listelerine de bağlıdır.
 export function createSearchStore(
   initialState: Partial<SearchState> = {},
   readJournal: () => Journal = () => EMPTY_JOURNAL,
@@ -83,8 +86,13 @@ export function createSearchStore(
   };
   // Sonuçları değiştiren her seçim satır sınırını başa döndürür.
   const refine = (patch: Partial<SearchState>) => update(patch, { rowLimit: ROW_STEP });
-  const setFilter = <K extends keyof AtlasFilters>(key: K, value: AtlasFilters[K]) =>
-    refine({ filters: changeFilter(state.filters, key, value, thisMonth(), atlasFor(readJournal())) });
+  const setFilter = <K extends keyof AtlasFilters>(key: K, value: AtlasFilters[K]) => {
+    const journal = readJournal();
+    const source = atlasFor(journal);
+    refine({
+      filters: changeFilter(state.filters, key, value, thisMonth(), source, (province) => listOptions(journal, province, source)),
+    });
+  };
   return {
     getState: () => state,
     subscribe: (listener) => {
@@ -100,6 +108,7 @@ export function createSearchStore(
     setPlaceKind: (placeKind) => setFilter('placeKind', placeKind),
     setFoodCategory: (foodCategory) => setFilter('foodCategory', foodCategory),
     setStatus: (status) => setFilter('status', status),
+    setList: (id) => setFilter('list', id),
     setRegistration: (registration) => setFilter('registration', registration),
     setPractical: (filter, on) => setFilter(filter, on),
     clearFilter: (key) => setFilter(key, DEFAULT_ATLAS_FILTERS[key]),

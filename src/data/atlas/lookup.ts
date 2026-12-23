@@ -69,6 +69,11 @@ export function venuesForFood(atlas: ProvinceRecords, foodId: string): Venue[] {
   return sortByName(atlas.venues.filter((venue) => venue.foods.includes(foodId)));
 }
 
+// Kapanmamış olanları: "Nerede yenir" ve "Nereden alınır" bunları önerir; geçici kapalı olan kalır.
+export function openVenuesForFood(atlas: ProvinceRecords, foodId: string): Venue[] {
+  return venuesForFood(atlas, foodId).filter((venue) => venue.status !== 'kapandi');
+}
+
 // Mekânda yenen lezzetler, mekân kaydındaki sırayla; bilinmeyen kimlikler sessizce atlanır.
 export function foodsForVenue(atlas: ProvinceRecords, venue: Venue): AtlasFood[] {
   const result: AtlasFood[] = [];

@@ -173,7 +173,8 @@ describe('ölçüt 1: yeni alanı olmayan kayıt bugünkü gibi', () => {
       expect(markup).not.toContain('text-hook');
       expect(listBody(markup, strings.record.factsLabel)).toBeNull();
       for (const heading of NEW_HEADINGS) {
-        expect(textOf(markup), heading).not.toContain(heading);
+        // Kapandı düğmesi etiket değildir.
+        expect(textOf(markup).replace(strings.record.closedNote.mark, ''), heading).not.toContain(heading);
       }
     }
     const footer = ['KAYNAKLAR', 'Kaynak A', 'Kaynak B', 'Son doğrulama: 01.12.2026'];
@@ -379,6 +380,17 @@ describe('ölçüt 6: öncelik ve durum', () => {
   it('durum etiketleri doğru metinle', () => {
     expect(textOf(renderVenue({ status: 'kapandi' }))).toContain('|Kapandı|');
     expect(textOf(renderVenue({ status: 'gecici-kapali' }))).toContain('|Geçici olarak kapalı|');
+  });
+
+  it('atlasın kapandı dediği kayıtta kapandı düğmesi ve “senin notun” yoktur; geçici kapalı olanda düğme vardır', () => {
+    const { mark, unmark, hint } = strings.record.closedNote;
+    for (const markup of [renderVenue({ status: 'kapandi' }), renderPlace({ status: 'kapandi' })]) {
+      expect(textOf(markup)).toContain('|Kapandı|');
+      for (const absent of [mark, unmark, hint, 'senin notun']) {
+        expect(textOf(markup), absent).not.toContain(absent);
+      }
+    }
+    expect(textOf(renderVenue({ status: 'gecici-kapali' }))).toContain(`|${mark}|`);
   });
 
   it("kapanan kayıt Yakınımda'da yok; il sayfasında ve aramada var, geçici kapalı üçünde de var", () => {

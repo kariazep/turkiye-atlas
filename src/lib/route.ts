@@ -13,6 +13,7 @@
 // #/ozet/<yıl>               → yıl özeti (1900–2100)
 // #/geziler                  → Geziler
 // #/gezi/<kimlik>            → gezi sayfası
+// #/gezi/<kimlik>/rota       → gezinin rotası
 // #/listeler                 → Listelerim
 // #/liste/<kimlik>           → liste sayfası (hazır listenin kimliği sabittir: "tekrar")
 // #/yerim/yeni               → kendi yerini ekleme
@@ -60,6 +61,7 @@ export type Route =
   | { name: 'year'; year: number }
   | { name: 'trips' }
   | { name: 'trip'; id: string }
+  | { name: 'tripRoute'; id: string }
   | { name: 'lists' }
   | { name: 'list'; id: string }
   | { name: 'ownNew' }
@@ -227,9 +229,9 @@ export function parseRoute(hash: string): Route {
     return year === undefined ? NEARBY_ROUTE : { name: 'year', year };
   }
   // Bilinmeyen kimlik de gezi ve liste sayfasını açar: silinmişe geri dönülebilir, sayfa bulunamadığını yazar.
-  if (parts[0] === 'gezi' && parts.length === 2) {
+  if (parts[0] === 'gezi' && (parts.length === 2 || (parts.length === 3 && parts[2] === 'rota'))) {
     const tripId = decodeId(parts[1]);
-    return tripId === undefined ? NEARBY_ROUTE : { name: 'trip', id: tripId };
+    return tripId === undefined ? NEARBY_ROUTE : { name: parts.length === 2 ? 'trip' : 'tripRoute', id: tripId };
   }
   if (parts[0] === 'liste' && parts.length === 2) {
     const listId = decodeId(parts[1]);
@@ -297,6 +299,8 @@ export function formatRoute(route: Route): string {
       return '#/geziler';
     case 'trip':
       return `#/gezi/${encodeURIComponent(route.id)}`;
+    case 'tripRoute':
+      return `#/gezi/${encodeURIComponent(route.id)}/rota`;
     case 'lists':
       return '#/listeler';
     case 'list':
@@ -364,6 +368,8 @@ export function parentRoute(route: Route): Route {
       return JOURNAL_ROUTE;
     case 'trip':
       return TRIPS_ROUTE;
+    case 'tripRoute':
+      return { name: 'trip', id: route.id };
     case 'list':
     case 'ranking':
     case 'listRanking':

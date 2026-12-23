@@ -35,6 +35,7 @@ import { SearchScreen } from './screens/SearchScreen';
 import { SettingsScreen } from './screens/SettingsScreen';
 import { SourcesScreen } from './screens/SourcesScreen';
 import { StatsScreen } from './screens/StatsScreen';
+import { TripRouteScreen } from './screens/TripRouteScreen';
 import { TripScreen } from './screens/TripScreen';
 import { TripsScreen } from './screens/TripsScreen';
 import { WhatsNewScreen } from './screens/WhatsNewScreen';
@@ -115,6 +116,9 @@ function CurrentScreen() {
   }
   if (route.name === 'trip') {
     return <TripScreen key={route.id} id={route.id} />;
+  }
+  if (route.name === 'tripRoute') {
+    return <TripRouteScreen key={route.id} id={route.id} />;
   }
   if (route.name === 'lists') {
     return <ListsScreen />;

@@ -1,33 +1,16 @@
 // Kendi yerinle yapılanlar: işaretleme, istek, puan, not, geri al, liste; rotadaki durağı; giriş yerlerinden form.
 // Gerçek react-dom istemcisi küçük bir DOM taklidiyle çalışır.
 import { act } from 'react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { FakeNode, browserBack, enterAddress, mount, page } from './dom.testHelper';
-import { MarkSheetProvider } from '../components/MarkSheet';
-import { UndoBar } from '../components/UndoBar';
+import { describe, expect, it, vi } from 'vitest';
+import { all, choose, nameOf, openApp, shown, tap, target, manageApps, values, wait, write } from './app.testHelper';
+import { browserBack, enterAddress, page } from './dom.testHelper';
 import { atlasByPlate } from '../data/atlas/index.ts';
 import { atlasFor } from '../data/atlas/merged';
 import { stopIndex } from '../data/atlas/stops';
-import { provinces } from '../data/provinces';
-import { createJournalController, readyState, type JournalNotice } from '../lib/journal/controller';
-import { EMPTY_JOURNAL, parseJournalFile, tripByDate, type Journal } from '../lib/journal/model';
-import { JournalProvider } from '../lib/journal/react';
+import { EMPTY_JOURNAL, tripByDate, type Journal } from '../lib/journal/model';
 import { SAMPLE_JOURNAL } from '../lib/journal/sampleJournal.testHelper';
-import { CURRENT_FILE, createJournalStorage, createMemoryAdapter } from '../lib/journal/storage';
-import { NavigationProvider, useNavigation } from '../lib/navigation';
-import { OwnDraftProvider } from '../lib/ownDrafts';
-import { PREFS_FILE, createPrefsController } from '../lib/prefs/controller';
-import { PrefsProvider } from '../lib/prefs/react';
 import type { SavedRoute } from '../lib/prefs/savedRoute';
-import { SearchProvider } from '../lib/searchState';
 import { strings } from '../strings';
-import { ItineraryScreen } from './ItineraryScreen';
-import { JournalScreen } from './JournalScreen';
-import { ListScreen } from './ListScreen';
-import { OwnPlaceScreen } from './OwnPlaceScreen';
-import { ProvinceScreen } from './ProvinceScreen';
-import { RecordScreen } from './RecordScreen';
-import { SearchScreen } from './SearchScreen';
 
 vi.mock('../data/districts', () => ({ loadDistricts: () => Promise.resolve(null), peekDistricts: () => null }));
 
@@ -38,107 +21,9 @@ const own = { [OWN]: { name: 'Dedemin bağı', province: 23, district: 'Sivrice'
 const LIST = 'lmja3k9z0';
 const TRIP = 'gmja3k2x1';
 
-let cleanup: (() => void)[] = [];
-beforeEach(() => {
-  vi.useFakeTimers({ now: new Date(2026, 11, 23, 12) });
-});
-afterEach(() => {
-  cleanup.forEach((run) => run());
-  cleanup = [];
-  vi.useRealTimers();
-});
+manageApps();
 
-function Current() {
-  const { route } = useNavigation();
-  switch (route.name) {
-    case 'record':
-      return <RecordScreen key={route.id} province={provinces[route.plate - 1]} type={route.type} id={route.id} />;
-    case 'province':
-      return <ProvinceScreen province={provinces[route.plate - 1]} section={route.section} />;
-    case 'itinerary':
-      return <ItineraryScreen />;
-    case 'search':
-      return <SearchScreen />;
-    case 'list':
-      return <ListScreen key={route.id} id={route.id} />;
-    case 'ownNew':
-      return <OwnPlaceScreen />;
-    default:
-      return <JournalScreen />;
-  }
-}
-
-async function open(hash: string, { journal = { ...EMPTY_JOURNAL, own }, notice, route }: { journal?: Journal; notice?: JournalNotice; route?: SavedRoute } = {}) {
-  const prefsFile = createMemoryAdapter({ [PREFS_FILE]: JSON.stringify({ schemaVersion: 1, introSeen: true, route }) });
-  const prefs = createPrefsController(prefsFile);
-  await prefs.load();
-  const files = createMemoryAdapter();
-  const controller = createJournalController({ storage: createJournalStorage(files), initialState: readyState(journal, notice) });
-  const unmount = mount(
-    <JournalProvider controller={controller}>
-      <PrefsProvider controller={prefs}>
-        <SearchProvider>
-          <OwnDraftProvider>
-            <NavigationProvider>
-              <MarkSheetProvider>
-                <Current />
-                <UndoBar />
-              </MarkSheetProvider>
-            </NavigationProvider>
-          </OwnDraftProvider>
-        </SearchProvider>
-      </PrefsProvider>
-    </JournalProvider>,
-    hash,
-  );
-  cleanup.push(unmount, controller.dispose);
-  return {
-    unmount,
-    controller,
-    journal: () => controller.getState().journal,
-    onDisk: () => parseJournalFile(files.files.get(CURRENT_FILE) ?? '').journal,
-    prefsText: () => prefsFile.files.get(PREFS_FILE),
-    saved: () => (JSON.parse(prefsFile.files.get(PREFS_FILE) ?? '{}') as { route?: SavedRoute }).route,
-  };
-}
-
-const wait = (ms: number) => act(async () => void (await vi.advanceTimersByTimeAsync(ms)));
-const all = (tag: string) => page.descendants().filter((node) => node.nodeName === tag.toUpperCase());
-const shown = () => page.textContent;
-const nameOf = (node: FakeNode) => node.attributes.get('aria-label') ?? node.textContent;
-const target = (name: string) => page.descendants().filter((node) => /^(BUTTON|A)$/.test(node.nodeName) && nameOf(node) === name).at(-1);
-async function tap(name: string) {
-  await wait(500);
-  const found = target(name);
-  expect(found, name).toBeDefined();
-  await act(async () => {
-    found?.focus();
-    found?.dispatch('click');
-  });
-  await wait(500);
-}
-async function choose(option: string) {
-  const select = all('select').find((node) => node.options.some((item) => item.textContent === option));
-  const found = select?.options.find((item) => item.textContent === option) as (FakeNode & { value: string }) | undefined;
-  expect(found, option).toBeDefined();
-  await act(async () => {
-    Object.assign(select ?? {}, { value: found?.value });
-    Object.assign(found ?? {}, { selected: true });
-    select?.dispatch('change');
-  });
-  await wait(500);
-}
-async function write(tag: 'input' | 'textarea', value: string, node = all(tag).at(-1)) {
-  await act(async () => {
-    Object.assign(node ?? {}, { value });
-    node?.dispatch('input');
-  });
-}
-const values = () => Object.fromEntries(all('label').map((label) => {
-  const field = page.descendants().find((node) => node.attributes.get('id') === label.attributes.get('for')) as (FakeNode & { value?: string }) | undefined;
-  const chosen = field?.options.find((option) => (option as FakeNode & { selected: boolean }).selected)?.textContent;
-  return [label.textContent, chosen ?? field?.value ?? ''];
-}));
+const open = (hash: string, world: Parameters<typeof openApp>[1] = {}) => openApp(hash, { journal: { ...EMPTY_JOURNAL, own }, ...world });
 
 describe('işaretleme', () => {
   it('“Gittim” formu açar: puan ve not yazılır, ziyaret diskte durur; “Geri al” yalnızca onu siler', async () => {
@@ -238,8 +123,7 @@ describe('rotadaki kendi yerin', () => {
     expect(target(text.addStops)).toBeUndefined();
     await wait(1000);
     expect(broken.prefsText()).toBe(before);
-    broken.unmount();
-    cleanup.shift();
+    broken.close();
 
     const fixed = await open('#/rotam', { journal, route: broken.saved() });
     expect(shown()).toContain('3 DURAK');
@@ -255,6 +139,95 @@ describe('rotadaki kendi yerin', () => {
     const { saved } = await open('#/rotam', { journal, notice: 'migration-blocked', route });
     await tap(text.sort);
     expect(saved()?.stops).toContain(OWN);
+  });
+});
+
+describe('gezideki kendi yerin', () => {
+  const BAKERY = 'mekan:kmja3kb13';
+  const TAG = `${ownPlace.tag} · `;
+  const places = { ...own, [BAKERY]: { name: 'Köşedeki fırın', province: 44 } };
+  const stops: string[] = [HARPUT, OWN, HAZAR];
+  const inTrip: Journal = {
+    ...EMPTY_JOURNAL,
+    own: places,
+    trips: { [TRIP]: { name: 'Aralık', start: '2026-12-20', end: '2026-12-25', route: { stops } } },
+    lists: { [LIST]: { name: 'Bağlar', color: 'pine', items: [OWN] }, lmja3k9z1: { name: 'Göller', color: 'navy', items: [HAZAR] } },
+    entries: { [OWN]: { visits: [{ date: '2026-12-21', rating: 5 }] }, [BAKERY]: { visits: [{}] }, [HARPUT]: { visits: [{ date: '2026-12-21' }] }, [KEBAN]: { wish: '2026-12-01' }, [HAZAR]: { wish: '2026-12-01' } },
+  };
+  const rowOf = (name: string) => all('li').find((node) => node.textContent.startsWith(name))?.textContent;
+
+  it('gezi sayfasında sayılır, gününde etiketiyle durur; tarihsizi bağlanıp çıkarılır', async () => {
+    const { journal } = await open(`#/gezi/${TRIP}`, { journal: inTrip });
+    const counters = () => page.querySelector('dl')?.textContent;
+    expect(counters()).toBe('Gün1İl1Yer2Lezzet0Mekân0');
+    expect(rowOf('Dedemin bağı')).toContain(`${TAG}Diğer · 5/5`);
+    await tap(strings.trips.undatedTitle);
+    expect(all('li').at(-1)?.textContent).toContain(`Köşedeki fırın${ownPlace.tag}`);
+    await tap(strings.trips.linkLabel('Köşedeki fırın'));
+    expect(journal().entries[BAKERY].visits).toEqual([{ trip: TRIP }]);
+    expect(counters()).toBe('Gün1İl2Yer2Lezzet0Mekân1');
+    await tap(strings.trips.unlinkLabel('Köşedeki fırın'));
+    expect(journal().entries[BAKERY].visits).toEqual([{}]);
+  });
+
+  it('takvimin gününde sayılır ve açılan listede etiketiyle görünür; tarihsizi notta sayılır', async () => {
+    const { calendar } = strings.trips;
+    await open('#/geziler', { journal: inTrip });
+    await tap(calendar.calendar);
+    expect(shown()).toContain(calendar.undated(1));
+    await tap(calendar.daySpoken(21, 12, 2026, 2, ['Aralık']));
+    expect(rowOf('Dedemin bağı')).toContain(`${TAG}Elazığ · Diğer`);
+  });
+
+  it('Ara’nın liste süzgecinde görünür ve listesiyle bulunur; ilinde kaydı kalmayan liste süzgeçten düşer', async () => {
+    const { search } = strings;
+    await open('#/ara', { journal: { ...inTrip, lists: { [LIST]: { name: 'Fırınlar', color: 'pine', items: [BAKERY] }, lmja3k9z1: inTrip.lists?.lmja3k9z1 ?? { name: 'Göller', color: 'navy' } } } });
+    await tap(search.filtersLabel);
+    await choose('Fırınlar');
+    expect(rowOf('Köşedeki fırın')).toContain(ownPlace.tag);
+    // Fırın Malatya'dadır.
+    await choose('Malatya');
+    expect(rowOf('Köşedeki fırın')).toBeDefined();
+    await choose('Elazığ');
+    const lists = all('option').map(({ textContent }) => textContent).filter((name) => /Fırınlar|Göller/.test(name));
+    expect(lists).toEqual(['Göller']);
+  });
+
+  it('gezinin rotasında her işlemden sonra durur: ekle, çıkar, taşı, sırala, başlangıç, gidilenleri çıkar; defterin dosyasında da', async () => {
+    const wished: Journal = { ...inTrip, entries: { ...inTrip.entries, [OWN]: { wish: '2026-12-01' } } };
+    const { journal, onDisk } = await open(`#/gezi/${TRIP}/rota`, { journal: wished });
+    const route = () => journal().trips?.[TRIP].route;
+    const nameOfStop = (key: string) => stopIndex(atlasFor(wished)).get(key)?.name ?? key;
+    expect(shown()).toContain('3 DURAK');
+    const holds = (step: string) => expect(route()?.stops, step).toContain(OWN);
+    await tap(text.addStops);
+    expect(target(text.removeLabel('Dedemin bağı'))).toBeDefined();
+    await tap(text.addLabel(nameOfStop(KEBAN)));
+    holds('ekle');
+    await tap(text.removeLabel(nameOfStop(HAZAR)));
+    holds('çıkar');
+    await tap(text.close);
+    await choose(text.starts.first);
+    holds('başlangıç');
+    await tap(text.sort);
+    holds('sırala');
+    await tap(text.moveDown(nameOfStop(route()?.stops[0] ?? '')));
+    expect(route()).toMatchObject({ manual: true, start: 'first' });
+    holds('taşı');
+    await tap(text.removeVisited);
+    expect([...(route()?.stops ?? [])].sort()).toEqual([KEBAN, OWN].sort());
+    expect(onDisk()).toEqual(journal());
+  });
+
+  it('Rotam’dan geziye taşınırken gider', async () => {
+    const empty: Journal = { ...inTrip, trips: { [TRIP]: { name: 'Aralık', start: '2026-12-20', end: '2026-12-25' } } };
+    const { journal, saved } = await open('#/rotam', { journal: empty, route: { stops: [HARPUT, OWN] } });
+    await tap(strings.tripRoute.move);
+    await act(async () => void all('button').find((node) => node.textContent.startsWith('Aralık'))?.dispatch('click', true, 0));
+    await wait(1000);
+    expect(journal().trips?.[TRIP].route?.stops).toEqual([HARPUT, OWN]);
+    expect(saved()?.stops ?? []).toEqual([]);
+    expect(window.location.hash).toBe(`#/gezi/${TRIP}/rota`);
   });
 });
 

@@ -14,6 +14,7 @@ import { migrateV1, readJournalV2, type JournalV2 } from './model.v2';
 import { migrateV2, readJournalV3, type JournalV3 } from './model.v3';
 import { JournalFormatError, hasExactKeys, hasOnlyKeys, isPlainObject, isTextWithin } from './parsing';
 import {
+  MAX_CLOSED,
   MAX_DISTRICT_LENGTH,
   MAX_LISTS,
   MAX_LIST_ITEMS,
@@ -26,6 +27,7 @@ import {
   MAX_TRIP_NAME_LENGTH,
   SECTION_NAMES,
   hasSections,
+  isClosable,
   isListColor,
   isListItem,
   isListItems,
@@ -550,6 +552,10 @@ function tripWithRoute(trip: Trip, route: TripRoute | undefined): Trip | undefin
 
 const sameTrip = (a: Trip, b: Trip): boolean => JSON.stringify(tripForFile(a)) === JSON.stringify(tripForFile(b));
 
+export function getTrip(journal: Journal, id: string): Trip | undefined {
+  return itemOf(journal.trips, id);
+}
+
 // id: newId'den. Gezi, duraklarıyla birlikte tek değişiklikte açılabilir.
 export function createTrip(journal: Journal, id: string, input: TripInput): Journal {
   const { trips = {} } = journal;
@@ -774,6 +780,18 @@ export function setRanking(journal: Journal, scope: string, keys: readonly strin
 export function deleteRanking(journal: Journal, scope: string): Journal {
   const { rankings } = journal;
   return rankings && itemOf(rankings, scope) ? withRootField(journal, 'rankings', withoutKey(rankings, scope)) : journal;
+}
+
+// Kapandı notunu koyar ya da kaldırır; yalnızca yer ve mekânda. Dolu listeye eklemez, son not kalkınca alan da silinir.
+// Ziyaretlere, puanlara ve listelere dokunmaz.
+export function setClosed(journal: Journal, key: string, on: boolean): Journal {
+  const { closed = [], own = {} } = journal;
+  const isUnknownOwn = isOwnKey(key) && !itemOf(own, key);
+  if (closed.includes(key) === on || (on && (!isClosable(key) || isUnknownOwn || closed.length >= MAX_CLOSED))) {
+    return journal;
+  }
+  const next = on ? [...closed, key].sort() : closed.filter((item) => item !== key);
+  return withRootField(journal, 'closed', next.length > 0 ? next : undefined);
 }
 
 function isGoalCount(value: unknown, kind: GoalKind): value is number {

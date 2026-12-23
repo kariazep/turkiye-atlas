@@ -1,6 +1,7 @@
-// Günün kaydı, "Bu ay" ve "Şansıma": saf işlevler. Yalnızca atlastan seçer; kendi eklediğin yerler aday olmaz. Gün, ay ve rastgele sayı dışarıdan verilir; hiçbir seçim saklanmaz.
+// Günün kaydı, "Bu ay" ve "Şansıma": saf işlevler. Yalnızca atlastan seçer; kendi eklediğin yerler aday olmaz,
+// kapandı dediğin kayıt önerilmez. Gün, ay ve rastgele sayı dışarıdan verilir; hiçbir seçim saklanmaz.
 import { PRIORITIES, type AtlasFiles } from '../data/atlas/types.ts';
-import { isVisited, type Journal } from './journal/model';
+import { entryKey, isVisited, type Journal } from './journal/model';
 import { fnv1a } from './prefs/prefs';
 import { compareHits, type RecordHit } from './search';
 import { matchesMonth } from './searchFilters';
@@ -33,10 +34,20 @@ export function discoverCandidates(atlas: AtlasFiles): readonly DiscoverRecord[]
   return candidates;
 }
 
-// today: YYYY-AA-GG (todayIso). Aynı gün ve aynı atlasla hep aynı kayıt; aday yoksa undefined.
-export function recordOfTheDay(today: string, atlas: AtlasFiles): DiscoverRecord | undefined {
+// Defterin kapandı listesi; kaydın orada olup olmadığını söyler.
+type Closed = NonNullable<Journal['closed']>;
+
+function isOpenIn(closed: Closed | undefined): (candidate: DiscoverRecord) => boolean {
+  const keys = new Set(closed);
+  return ({ type, record }) => !keys.has(entryKey(type, record.id));
+}
+
+// today: YYYY-AA-GG (todayIso). Aynı gün ve aynı atlasla hep aynı kayıt; aday yoksa undefined. Günün kaydına kapandı denmişse
+// sıradaki aday gelir: aday listesi kısalmadığı için öteki günlerin kaydı değişmez.
+export function recordOfTheDay(today: string, atlas: AtlasFiles, closed?: Closed): DiscoverRecord | undefined {
   const candidates = discoverCandidates(atlas);
-  return candidates[Number.parseInt(fnv1a(today), 16) % candidates.length];
+  const first = Number.parseInt(fnv1a(today), 16) % candidates.length;
+  return [...candidates.slice(first), ...candidates.slice(0, first)].find(isOpenIn(closed));
 }
 
 function priorityRank({ record: { priority } }: DiscoverRecord): number {
@@ -44,9 +55,10 @@ function priorityRank({ record: { priority } }: DiscoverRecord): number {
 }
 
 // Verilen ayda (1–12) gidilecek yerler ve mevsimi gelen lezzetler; önceliğe, sonra ada göre.
-export function recordsOfMonth(month: number, atlas: AtlasFiles): DiscoverRecord[] {
+export function recordsOfMonth(month: number, atlas: AtlasFiles, closed?: Closed): DiscoverRecord[] {
   return discoverCandidates(atlas)
     .filter((candidate) => matchesMonth(candidate, month))
+    .filter(isOpenIn(closed))
     .sort((a, b) => priorityRank(a) - priorityRank(b) || compareHits(a, b));
 }
 
@@ -56,6 +68,7 @@ export function randomUnvisited(
   random: number,
   atlas: AtlasFiles,
 ): DiscoverRecord | undefined {
-  const unvisited = discoverCandidates(atlas).filter(({ type, record }) => !isVisited(journal, type, record.id));
+  const isOpen = isOpenIn(journal.closed);
+  const unvisited = discoverCandidates(atlas).filter((candidate) => !isVisited(journal, candidate.type, candidate.record.id) && isOpen(candidate));
   return unvisited[Math.floor(random * unvisited.length)];
 }

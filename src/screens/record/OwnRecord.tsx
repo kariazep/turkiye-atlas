@@ -14,9 +14,10 @@ import { sectionForType, type RecordType } from '../../lib/route';
 import { toUpperTr } from '../../lib/turkish';
 import { useAtlas } from '../../lib/useAtlas';
 import { strings } from '../../strings';
-import { placeMeta, venueDetailMeta } from '../recordText';
+import { placeMeta, statusText, venueDetailMeta } from '../recordText';
 import { JournalSection } from './JournalSection';
 import { ListsSection } from './ListsSection';
+import { ClosedNote } from './ClosedNote';
 import { DistanceLine, MapsButtons } from './MapsButtons';
 import { RelatedRecords } from './RelatedRecords';
 
@@ -61,6 +62,7 @@ export function OwnRecord({ province, type, id, position }: OwnRecordProps) {
     );
   }
   const { name, why, lat, lon } = found.record;
+  const status = statusText(found.record);
   const meta = found.type === 'yer' ? placeMeta(found.record) : venueDetailMeta(found.record);
   return (
     <Screen>
@@ -74,6 +76,11 @@ export function OwnRecord({ province, type, id, position }: OwnRecordProps) {
           </div>
           <Tag>{strings.ownPlace.tag}</Tag>
         </div>
+        {status ? (
+          <div>
+            <Tag tone="accent">{status}</Tag>
+          </div>
+        ) : null}
         {editable ? (
           <Link
             to={{ name: 'ownEdit', type: found.type, id }}
@@ -92,6 +99,11 @@ export function OwnRecord({ province, type, id, position }: OwnRecordProps) {
           <ListsSection type={type} id={id} />
         </div>
         <RelatedRecords entry={{ ...found, plate }} />
+        {editable || status ? (
+          <div className="mx-margin mt-8 border-t border-divider pt-4">
+            <ClosedNote found={found} />
+          </div>
+        ) : null}
       </div>
     </Screen>
   );

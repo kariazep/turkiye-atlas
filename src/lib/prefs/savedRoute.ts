@@ -1,6 +1,6 @@
-// Rotam'ın ayar dosyasındaki hâli (saf işlevler): durakların kayıt anahtarları ve sırası, başlangıç seçimi, sıranın elle
-// değiştirildiği. Nereye gidileceğini gösterdiği için kişiseldir: yalnızca telefonda durur, yedeğe girmez; koordinat, ad
-// ve konum yazılmaz.
+// Rotanın saklanan hâli ve işlemleri (saf işlevler): durakların kayıt anahtarları ve sırası, başlangıç seçimi, sıranın
+// elle değiştirildiği. Rotam ayar dosyasında, gezinin rotası defterde (TripRoute, aynı alanlar) durur. Nereye
+// gidileceğini gösterdiği için kişiseldir: Rotam yedeğe girmez; ikisine de koordinat, ad ve konum yazılmaz.
 // Bu modül atlası tanımaz: geçerli anahtarları ve sıralamayı, işlemi başlatan ekran verir. Atlasta karşılığı kalmayan
 // anahtar dosyadan yalnızca bir rota işleminde düşer.
 import { parseEntryKey } from '../journal/model';
@@ -50,6 +50,29 @@ export function addStop(route: SavedRoute, key: string, context: RouteContext): 
 // Kalanların sırası değişmez.
 export function removeStops(route: SavedRoute, keys: readonly string[], context: RouteContext): SavedRoute {
   return { ...route, stops: validStops(route, context).filter((key) => !keys.includes(key)) };
+}
+
+const missingStops = (target: SavedRoute, source: SavedRoute, context: RouteContext) => {
+  const own = validStops(target, context);
+  return { own, missing: validStops(source, context).filter((key) => !own.includes(key)) };
+};
+
+// Kaynağın durakları hedefe eklenince sınır aşılmıyor mu. Ortak durak bir kez sayılır.
+export function canMergeRoutes(target: SavedRoute, source: SavedRoute, context: RouteContext): boolean {
+  const { own, missing } = missingStops(target, source, context);
+  return own.length + missing.length <= MAX_ROUTE_STOPS;
+}
+
+// Kaynağın bütün duraklarını hedefe ekler (Rotam'dan geziye taşıma). Boş hedefe rota başlangıcı ve elle sırasıyla geçer;
+// dolu hedefte addStop'un kuralı işler: hedefin başlangıcı ve elle işareti değişmez. Sınır aşılacaksa hedef aynen döner.
+export function mergeRoutes(target: SavedRoute, source: SavedRoute, context: RouteContext): SavedRoute {
+  const { own, missing } = missingStops(target, source, context);
+  if (missing.length === 0 || own.length + missing.length > MAX_ROUTE_STOPS) {
+    return target;
+  }
+  return own.length === 0
+    ? makeRoute(missing, startOf(source), source.manual === true)
+    : arranged([...own, ...missing], startOf(target), target.manual === true, context);
 }
 
 // Durağı bir yukarı (-1) ya da bir aşağı (1) taşır.

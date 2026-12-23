@@ -98,7 +98,8 @@ export function NearbyScreen() {
 
 // Günün kaydı: konumdan bağımsız tek satır; sonuç sayısına ve süzgeçlere girmez.
 function DailyRecord() {
-  const daily = recordOfTheDay(todayIso(new Date()), atlasByPlate);
+  const { journal } = useJournal();
+  const daily = recordOfTheDay(todayIso(new Date()), atlasByPlate, journal.closed);
   if (!daily) {
     return null;
   }

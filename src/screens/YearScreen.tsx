@@ -20,7 +20,7 @@ import { formatDateTr } from '../lib/turkish';
 import { useAtlas } from '../lib/useAtlas';
 import { useToday } from '../lib/useToday';
 import { strings } from '../strings';
-import { withOwnMeta } from './recordText';
+import { statusTags, withOwnMeta } from './recordText';
 import { GoalSheet } from './year/GoalSheet';
 import { YearMap } from './year/YearMap';
 
@@ -210,6 +210,7 @@ function DatedRow({ entry, rating }: { entry: DatedRecord; rating?: Rating }) {
       name={record.name}
       icon={<RecordIcon found={entry} />}
       meta={withOwnMeta(record, text.rowMeta(provinces[plate - 1].name, formatDateTr(date), rating))}
+      tags={statusTags(entry)}
       markable
       wrapMeta
     />

@@ -24,10 +24,10 @@ import { visitDateText } from '../lib/visitDate';
 import { strings } from '../strings';
 import { JournalBoxes } from './journal/JournalBoxes';
 import { OnThisDay } from './journal/OnThisDay';
-import { kindLabel, withOwnMeta } from './recordText';
+import { kindLabel, statusTags, withOwnMeta } from './recordText';
 
-// "Defterim": sayaçlar, Pasaport, İstatistik ve yıl kutuları, "BUGÜN GEÇMİŞTE", gidilen ve istenen kayıtların
-// listeleri. Üst düzey ekran; geri düğmesi yok.
+// "Defterim": sayaçlar, kutular (Pasaport, İstatistik, yıl, Geziler, Listelerim), "BUGÜN GEÇMİŞTE", gidilen ve istenen
+// kayıtların listeleri. Üst düzey ekran; geri düğmesi yok.
 // Açık bölüm ve tür çipi uygulama açıkken bellekte kalır (journalViewState).
 // today: saat; yalnızca testler verir.
 export function JournalScreen({ today: readToday }: { today?: () => Date }) {
@@ -157,6 +157,7 @@ function VisitedRow({ entry }: { entry: JournalEntry }) {
           entry.rating,
         ),
       )}
+      tags={statusTags(entry)}
       text={entry.latest.note}
       wrapMeta
     />
@@ -177,6 +178,7 @@ function WishedRow({ entry }: { entry: WishEntry }) {
           formatDateTr(entry.wish),
         ),
       )}
+      tags={statusTags(entry)}
       markable
       wrapMeta
     />

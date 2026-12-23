@@ -3,8 +3,8 @@
 // ziyareti olan kayıttır; ziyareti kalmayan ya da listeden çıkan kayıt dosyada dursa da sırada görünmez.
 // Kaynak zorunludur: kendi yerlerin ancak birleşik dizin verilirse sıralanır.
 import { RANKING_KINDS, type RankingKind } from '../route';
-import { compareRecords, recordIndex, visitedRecords, type AtlasSource, type VisitedRecord } from './derived';
-import { hasRanking, ownLists, type OwnList } from './lists';
+import { compareRecords, recordIndex, visitedAmong, visitedRecords, type AtlasSource, type VisitedRecord } from './derived';
+import { ownList, ownLists, type OwnList } from './lists';
 import { MAX_RANKED, type Journal } from './model';
 import { nextCandidate, startPlacement, type Placement } from './ranking';
 import { listScope } from './sections';
@@ -45,15 +45,11 @@ function obstacleOf(candidates: readonly VisitedRecord[]): RankingObstacle | nul
   return candidates.length < 2 ? 'few' : null;
 }
 
-function listCandidates(journal: Journal, { items = [] }: OwnList, source: AtlasSource): VisitedRecord[] {
-  const keys = new Set(items);
-  return visitedRecords(journal, source).filter(({ key }) => keys.has(key));
-}
 
 function candidatesOf(journal: Journal, scope: string, source: AtlasSource): VisitedRecord[] {
   const list = ownLists(journal).find(({ id }) => listScope(id) === scope);
   return list
-    ? listCandidates(journal, list, source)
+    ? visitedAmong(journal, list.items ?? [], source)
     : visitedRecords(journal, source).filter((found) => scopeOf(found) === scope);
 }
 
@@ -118,12 +114,8 @@ export function kindRankings(journal: Journal, source: AtlasSource): KindRanking
 
 // Listenin satırında "sıralı" yazsın mı: sırasında görünen kayıt var.
 export function isListRanked(journal: Journal, id: string, source: AtlasSource): boolean {
-  const scope = listScope(id);
-  if (!hasRanking(journal, id)) {
-    return false;
-  }
-  const visible = new Set(candidatesOf(journal, scope, source).map(({ key }) => key));
-  return storedKeys(journal, scope).some((key) => visible.has(key));
+  const items = new Set(ownList(journal, id)?.items);
+  return storedKeys(journal, listScope(id)).some((key) => items.has(key) && visitedAmong(journal, [key], source).length > 0);
 }
 
 export interface RankingChoices {
@@ -136,7 +128,9 @@ export interface RankingChoices {
 // "Yeni sıralama"da seçilebilecek kapsamlar.
 export function rankingChoices(journal: Journal, source: AtlasSource): RankingChoices {
   const counts = new Map<string, number>();
-  for (const found of visitedRecords(journal, source)) {
+  const visited = visitedRecords(journal, source);
+  const byKey = new Map(visited.map((found) => [found.key, found]));
+  for (const found of visited) {
     const scope = scopeOf(found);
     if (scope !== undefined) {
       counts.set(scope, (counts.get(scope) ?? 0) + 1);
@@ -145,7 +139,7 @@ export function rankingChoices(journal: Journal, source: AtlasSource): RankingCh
   return {
     kinds: RANKING_KINDS.map((kind) => ({ kind, count: counts.get(kindScope(kind)) ?? 0 })).filter(({ count }) => count >= 2),
     lists: ownLists(journal).map((list) => {
-      const candidates = listCandidates(journal, list, source);
+      const candidates = (list.items ?? []).flatMap((key) => byKey.get(key) ?? []);
       return { list, count: candidates.length, obstacle: obstacleOf(candidates) };
     }),
   };

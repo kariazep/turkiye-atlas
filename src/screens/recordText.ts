@@ -1,7 +1,7 @@
 // Kayıtların liste ve ayrıntı ekranındaki ek bilgi satırları (saf metin işleri).
 import type { RowTag } from '../components/RecordRow';
 import { isCentenarian, monthRanges } from '../data/atlas/derive';
-import { isOwnRecord, venuesForFood, type AtlasRecordRef } from '../data/atlas/lookup';
+import { isOwnRecord, openVenuesForFood, type AtlasRecordRef } from '../data/atlas/lookup';
 import type { AtlasFood, BuySource, Place, ProvinceRecords, Venue } from '../data/atlas/types';
 import { formatDistance } from '../lib/distance';
 import { sectionForType, type RankingKind } from '../lib/route';
@@ -50,7 +50,8 @@ export function venueDetailMeta(venue: Venue): string {
 
 // Liste satırının etiketleri; sırası öncelik, tescil ya da "Asırlık", durum. "Vakit varsa" ve "Meraklısına" yalnızca
 // kayıt sayfasında yazar. today: YYYY-AA-GG.
-export function listTags({ type, record }: AtlasRecordRef, today: string): RowTag[] {
+export function listTags(found: AtlasRecordRef, today: string): RowTag[] {
+  const { type, record } = found;
   const tags: RowTag[] = [];
   if (type !== 'mekan' && record.priority === 'mutlaka') {
     tags.push({ text: strings.record.priorities.mutlaka });
@@ -61,16 +62,27 @@ export function listTags({ type, record }: AtlasRecordRef, today: string): RowTa
   if (type === 'mekan' && record.founded !== undefined && isCentenarian(record.founded, today)) {
     tags.push({ text: strings.record.centenarian });
   }
-  if (type !== 'lezzet' && record.status) {
-    tags.push({ text: strings.record.statuses[record.status], tone: 'accent' });
+  return [...tags, ...statusTags(found)];
+}
+
+// Durumun yazısı: atlasın yazdığı ya da "Kapandı · senin notun".
+export function statusText(record: AtlasRecordRef['record']): string | undefined {
+  if ('userClosed' in record && record.userClosed) {
+    return strings.record.closedNote.tag;
   }
-  return tags;
+  return record.status && strings.record.statuses[record.status];
+}
+
+// Yalnızca durum etiketi, öteki etiketleri çizmeyen satırlar için (Ara, Defterim, gezi, listeler); lezzette yoktur.
+export function statusTags({ type, record }: AtlasRecordRef): RowTag[] {
+  const text = type === 'lezzet' ? undefined : statusText(record);
+  return text === undefined ? [] : [{ text, tone: 'accent' }];
 }
 
 // Lezzet satırının altı: "Nerede yenir: A, B"; yeme içme yeri yoksa "Nereden alınır: A"; ikisi de yoksa undefined.
 // Kapanan mekân hiç sayılmaz, geçici kapalı olan yazılır.
 export function foodVenuesLine(atlas: ProvinceRecords, foodId: string): string | undefined {
-  const open = venuesForFood(atlas, foodId).filter((venue) => venue.status !== 'kapandi');
+  const open = openVenuesForFood(atlas, foodId);
   const eat = open.filter((venue) => venue.role !== 'satis');
   const shown = eat.length > 0 ? eat : open;
   if (shown.length === 0) {

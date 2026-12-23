@@ -12,14 +12,17 @@ import { ResultRow } from './SearchResults';
 
 const MONTH_ROWS = 3;
 
-// "Bu ay": mevsimi gelen ilk üç kayıt; hepsi "Bu ay" süzgecindedir. Kayıt yoksa çizilmez.
+// "Bu ay": mevsimi gelen ilk üç kayıt, kapandı dediklerin dışında; hepsi "Bu ay" süzgecindedir. Kayıt yoksa çizilmez.
 export function ThisMonth({ filtersButtonRef }: { filtersButtonRef: RefObject<HTMLButtonElement | null> }) {
   const { setPractical } = useSearch();
+  const { journal } = useJournal();
   const month = monthOf(todayIso(new Date()));
-  const records = recordsOfMonth(month, atlasByPlate);
+  const records = recordsOfMonth(month, atlasByPlate, journal.closed);
   if (records.length === 0) {
     return null;
   }
+  // Düğme Ara'yı süzgeçle açar; orada kapandı dediklerin de etiketiyle sayılır.
+  const total = recordsOfMonth(month, atlasByPlate).length;
   return (
     <section className="pt-6">
       <div className="px-margin pb-2">
@@ -35,7 +38,7 @@ export function ThisMonth({ filtersButtonRef }: { filtersButtonRef: RefObject<HT
           />
         ))}
       </ul>
-      {records.length > MONTH_ROWS ? (
+      {total > MONTH_ROWS ? (
         <div className="px-margin">
           <button
             type="button"
@@ -46,7 +49,7 @@ export function ThisMonth({ filtersButtonRef }: { filtersButtonRef: RefObject<HT
             }}
             className="min-h-touch font-sans text-body font-semibold text-accent"
           >
-            {strings.discover.showAll(records.length)}
+            {strings.discover.showAll(total)}
           </button>
         </div>
       ) : null}

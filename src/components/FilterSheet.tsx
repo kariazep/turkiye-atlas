@@ -1,5 +1,6 @@
 // Süzgeçler sayfası: Ara'nın altından açılır.
 import type { ReactNode } from 'react';
+import type { OwnList } from '../lib/journal/lists';
 import { KIND_FILTERS, STATUS_FILTERS, provinceFilterOptions } from '../lib/search';
 import type { AtlasFilters, FilterScope } from '../lib/searchFilters';
 import type { SearchActions } from '../lib/searchState';
@@ -21,6 +22,8 @@ interface FilterSheetProps {
   // Görünmeyenleri ayıklanmış süzgeçler ve seçili ilin kapsamı.
   filters: AtlasFilters;
   scope: FilterScope;
+  // Seçili il ve türde kaydı olan kendi listelerin.
+  lists?: readonly OwnList[];
   // O anki il ve kayıt sonuçlarının toplamı.
   total: number;
   actions: SearchActions;
@@ -29,7 +32,7 @@ interface FilterSheetProps {
   onClosed: () => void;
 }
 
-export function FilterSheet({ filters, scope, total, actions, onClosing, onClosed }: FilterSheetProps) {
+export function FilterSheet({ filters, scope, lists = [], total, actions, onClosing, onClosed }: FilterSheetProps) {
   return (
     <BottomSheet
       title={text.filtersLabel}
@@ -46,12 +49,12 @@ export function FilterSheet({ filters, scope, total, actions, onClosing, onClose
         </button>
       }
     >
-      <FilterGroups filters={filters} scope={scope} actions={actions} />
+      <FilterGroups filters={filters} scope={scope} lists={lists} actions={actions} />
     </BottomSheet>
   );
 }
 
-function FilterGroups({ filters, scope, actions }: Pick<FilterSheetProps, 'filters' | 'scope' | 'actions'>) {
+function FilterGroups({ filters, scope, lists, actions }: Required<Pick<FilterSheetProps, 'filters' | 'scope' | 'lists' | 'actions'>>) {
   const source = useAtlas();
   const visible = scope.visible[filters.kind];
   return (
@@ -117,6 +120,15 @@ function FilterGroups({ filters, scope, actions }: Pick<FilterSheetProps, 'filte
         nameOf={FILTER_NAMES.status}
         onSelect={actions.setStatus}
       />
+      {lists.length > 0 ? (
+        <Picker
+          label={text.listLabel}
+          value={filters.list ?? ALL}
+          active={filters.list !== undefined}
+          onChange={(value) => actions.setList(value === ALL ? undefined : value)}
+          options={[{ value: ALL, text: text.allKinds }, ...lists.map(({ id, name }) => ({ value: id, text: name }))]}
+        />
+      ) : null}
       {visible.registrations.length > 0 ? (
         <ChoiceGroup
           label={text.registrationLabel}

@@ -115,6 +115,7 @@ function isKeyList(value: unknown, types: readonly JournalKeyType[], max: number
   );
 }
 
+export const isClosable = (value: unknown): value is string => isKeyOf(value, STOP_TYPES);
 export const isListItems = (value: unknown): value is string[] => isKeyList(value, ITEM_TYPES, MAX_LIST_ITEMS);
 export const isRankedKeys = (value: unknown): value is string[] => isKeyList(value, ITEM_TYPES, MAX_RANKED);
 

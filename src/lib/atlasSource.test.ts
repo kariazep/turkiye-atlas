@@ -41,7 +41,7 @@ const ATLAS_ONLY: Readonly<Record<string, readonly string[]>> = {
   // Pasaport kutusu; öteki kutuların ikinci kaynağı.
   '/src/screens/journal/JournalBoxes.tsx': ['journalStats', 'stampSummary', 'yearSummaries', 'yearSummary'],
   // "Bu ay" ve "Şansıma".
-  '/src/screens/search/Discover.tsx': ['randomUnvisited', 'randomUnvisited', 'recordsOfMonth'],
+  '/src/screens/search/Discover.tsx': ['randomUnvisited', 'randomUnvisited', 'recordsOfMonth', 'recordsOfMonth'],
 };
 
 // Atlası hangi adla olursa olsun içe aktaran dosyalar (dizinin kendisi dışında).

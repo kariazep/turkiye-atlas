@@ -1,11 +1,11 @@
-// Defterim'in başı: Pasaport, İstatistik ve yıl kutuları ile "BUGÜN GEÇMİŞTE". Bugün ekrana dışarıdan verilir; sayılar
+// Defterim'in başı: kutular (Pasaport, İstatistik, yıl, Geziler, Listelerim, Yarışma) ve "BUGÜN GEÇMİŞTE". Bugün ekrana dışarıdan verilir; sayılar
 // uydurma örnek defterindir.
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { LOADING_STATE, readyState, type JournalState } from '../lib/journal/controller';
-import { EMPTY_JOURNAL, addVisit, setWish, type Journal } from '../lib/journal/model';
+import { EMPTY_JOURNAL, MAX_LISTS, MAX_TRIPS, addVisit, setWish, type Journal } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
-import { SAMPLE_JOURNAL, SAMPLE_NAMES, SAMPLE_TODAY, fullJournal, journalWith, recordKeys, visitsOf } from '../lib/journal/sampleJournal.testHelper';
+import { SAMPLE_JOURNAL, SAMPLE_NAMES, SAMPLE_TODAY, SAMPLE_TRIP_JOURNAL, fullJournal, journalWith, recordKeys, visitsOf } from '../lib/journal/sampleJournal.testHelper';
 import { nameWidth } from '../lib/map/names';
 import { EMPTY_PREFS, TEXT_SIZES, type TextSize } from '../lib/prefs/prefs';
 import { PrefsProvider } from '../lib/prefs/react';
@@ -19,13 +19,14 @@ const texts = (root: Element, tag: string) => byTag(root, tag).map(textOf);
 interface Options {
   today?: string;
   textSize?: TextSize;
+  quizBest?: number;
 }
 
-function draw(journal: Journal | JournalState = SAMPLE_JOURNAL, { today = SAMPLE_TODAY, textSize = 'normal' }: Options = {}): Element {
+function draw(journal: Journal | JournalState = SAMPLE_JOURNAL, { today = SAMPLE_TODAY, textSize = 'normal', quizBest }: Options = {}): Element {
   const root = parseMarkup(
     renderToStaticMarkup(
       <JournalProvider initialState={'status' in journal ? journal : readyState(journal)}>
-        <PrefsProvider initialPrefs={{ ...EMPTY_PREFS, appearance: { theme: 'light', textSize, contrast: 'normal', motion: 'normal' } }}>
+        <PrefsProvider initialPrefs={{ ...EMPTY_PREFS, quizBest, appearance: { theme: 'light', textSize, contrast: 'normal', motion: 'normal' } }}>
           <JournalScreen today={() => new Date(`${today}T12:00:00`)} />
         </PrefsProvider>
       </JournalProvider>,
@@ -34,9 +35,11 @@ function draw(journal: Journal | JournalState = SAMPLE_JOURNAL, { today = SAMPLE
   return byTag(root, 'main')[0];
 }
 
-const BOX_ADDRESS = /^#\/(pasaport|istatistik|ozet\/\d+)$/;
+const BOX_ADDRESS = /^#\/(pasaport|istatistik|ozet\/\d+|geziler|listeler|yarisma)$/;
 const boxesOf = (root: Element) => byTag(root, 'a').filter(({ attrs }) => BOX_ADDRESS.test(attrs.href));
 const spoken = (root: Element) => boxesOf(root).map(({ attrs }) => attrs['aria-label']);
+// Pasaport, İstatistik ve yıl kutuları; ötekiler Geziler, Listelerim ve Yarışma.
+const firstThree = (root: Element) => spoken(root).slice(0, 3);
 const pastSection = (root: Element) => byTag(root, 'section').find((item) => texts(item, 'h2')[0] === 'BUGÜN GEÇMİŞTE');
 const pastRows = (root: Element) => byTag(pastSection(root) ?? { ...root, children: [] }, 'li');
 // Satırın adı ve ek bilgisi.
@@ -44,15 +47,22 @@ const linesOf = (row: Element) => byTag(row, 'span').filter(({ children }) => ch
 
 const undated = Array<undefined>(8).fill(undefined);
 const UNDATED = journalWith({ ...visitsOf(23, 'yer', undated), ...visitsOf(23, 'lezzet', undated) });
+const listsOf = (count: number): Journal['lists'] =>
+  Object.fromEntries(Array.from({ length: count }, (_, index) => [`lmja3k${100 + index}`, { name: `Liste ${index}`, color: 'navy' as const }]));
+// Örnek defter, üç gezi ve dört listeyle.
+const COLLECTED: Journal = { ...SAMPLE_TRIP_JOURNAL, lists: listsOf(4) };
 
-describe('üç kutu', () => {
-  it('örnek defterde damga, tarihli yıl ve bu yılın yeni ili; her biri kendi ekranına giden tek bağlantı', () => {
-    const boxes = boxesOf(draw());
-    expect(boxes.map(({ attrs }) => attrs.href)).toEqual(['#/pasaport', '#/istatistik', '#/ozet/2026']);
+describe('kutular', () => {
+  it('örnek defterde damga, tarihli yıl, bu yılın yeni ili, gezi ve liste sayısı, yarışmanın en iyi sonucu; altı kutu bu sırayladır, her biri kendi ekranına giden tek bağlantı', () => {
+    const boxes = boxesOf(draw(COLLECTED, { quizBest: 8 }));
+    expect(boxes.map(({ attrs }) => attrs.href)).toEqual(['#/pasaport', '#/istatistik', '#/ozet/2026', '#/geziler', '#/listeler', '#/yarisma']);
     expect(boxes.map(linesOf)).toEqual([
       ['Pasaport', '6 damga'],
       ['İstatistik', '2 yıl'],
       ['2026', '8 yeni il'],
+      ['Geziler', '3 gezi'],
+      ['Listelerim', '4 liste'],
+      ['Yarışma', 'en iyi 8/10'],
     ]);
     for (const box of boxes) {
       expect(classesOf(box)).toContain('min-h-touch');
@@ -61,11 +71,16 @@ describe('üç kutu', () => {
   });
 
   it('kutu tek adla okunur', () => {
-    expect(spoken(draw())).toEqual(['Pasaport, 6 damga', 'İstatistik, 2 yıl', '2026, 8 yeni il']);
+    expect(spoken(draw(COLLECTED))).toEqual(['Pasaport, 6 damga', 'İstatistik, 2 yıl', '2026, 8 yeni il', 'Geziler, 3 gezi', 'Listelerim, 4 liste', 'Yarışma, 10 soru']);
+  });
+
+  it('ızgarada yalnızca altı kutu vardır', () => {
+    const [box] = boxesOf(draw(COLLECTED));
+    expect((box.parent as Element).children).toHaveLength(6);
   });
 
   it('çerçeve ayırıcı çizgidir; gölge, dolgu ve yuvarlak köşe yoktur', () => {
-    for (const box of boxesOf(draw())) {
+    for (const box of boxesOf(draw(COLLECTED))) {
       const classes = (box.attrs.class ?? '').split(' ');
       expect(classes).toEqual(expect.arrayContaining(['border', 'border-divider']));
       expect(classes.filter((name) => /^(shadow|rounded|bg-)/.test(name))).toEqual([]);
@@ -73,18 +88,18 @@ describe('üç kutu', () => {
   });
 
   it('tarihli yıl yokken İstatistik kayıt sayısını yazar', () => {
-    expect(spoken(draw(UNDATED))).toEqual(['Pasaport, 1 damga', 'İstatistik, 16 kayıt', '2026, 0 yeni il']);
+    expect(firstThree(draw(UNDATED))).toEqual(['Pasaport, 1 damga', 'İstatistik, 16 kayıt', '2026, 0 yeni il']);
   });
 
-  it('boş defterde ve yalnızca istek varken “Boş”, “0 damga” ve “0 yeni il”', () => {
+  it('boş defterde ve yalnızca istek varken “Boş”, “0 damga” ve “0 yeni il”; gezi ve liste yokken ikisi de “Boş”', () => {
     for (const journal of [EMPTY_JOURNAL, setWish(EMPTY_JOURNAL, 'yer', '23-harput-kalesi', true, SAMPLE_TODAY)]) {
-      expect(spoken(draw(journal))).toEqual(['Pasaport, 0 damga', 'İstatistik, Boş', '2026, 0 yeni il']);
+      expect(spoken(draw(journal))).toEqual(['Pasaport, 0 damga', 'İstatistik, Boş', '2026, 0 yeni il', 'Geziler, Boş', 'Listelerim, Boş', 'Yarışma, 10 soru']);
     }
   });
 
   it('yıl kutusu verilen günün yılıdır', () => {
-    expect(spoken(draw(SAMPLE_JOURNAL, { today: '2027-01-01' })).at(-1)).toBe('2027, 0 yeni il');
-    expect(spoken(draw(SAMPLE_JOURNAL, { today: '2025-12-31' })).at(-1)).toBe('2025, 5 yeni il');
+    expect(spoken(draw(SAMPLE_JOURNAL, { today: '2027-01-01' }))[2]).toBe('2027, 0 yeni il');
+    expect(spoken(draw(SAMPLE_JOURNAL, { today: '2025-12-31' }))[2]).toBe('2025, 5 yeni il');
   });
 });
 
@@ -95,7 +110,7 @@ describe('Defterim’in sırası', () => {
     const notice = byTag(root, 'p').find((item) => textOf(item) === strings.journal.notices['migration-blocked']) as Element;
     const chips = byTag(root, 'div').find(({ attrs }) => attrs['aria-label'] === strings.journal.listPickerLabel) as Element;
     const parts = [byTag(root, 'dl')[0], ...boxesOf(root), notice, pastSection(root) as Element, chips].map((item) => order.indexOf(item));
-    expect(parts).toHaveLength(7);
+    expect(parts).toHaveLength(10);
     expect(parts).not.toContain(-1);
     expect(parts).toEqual([...parts].sort((a, b) => a - b));
   });
@@ -111,7 +126,7 @@ describe('Defterim’in sırası', () => {
   it.each(['migration-blocked', 'from-new', 'from-previous', 'corrupt-set-aside'] as const)('%s bildiriminde ikisi de vardır', (notice) => {
     const root = draw(readyState(SAMPLE_JOURNAL, notice));
     expect(texts(root, 'p')).toContain(strings.journal.notices[notice]);
-    expect(boxesOf(root)).toHaveLength(3);
+    expect(boxesOf(root)).toHaveLength(6);
     expect(pastRows(root)).toHaveLength(2);
   });
 });
@@ -166,8 +181,8 @@ describe('kutuların genişliği', () => {
   // 360 piksellik ekranda kenar boşluklarından kalan genişlik; theme.css'teki yazı ölçekleri.
   const CONTENT = 312;
   const SCALES: Record<TextSize, number> = { normal: 1, large: 1.15, largest: 1.3 };
-  const TITLES = ['Pasaport', 'İstatistik', '2026'];
-  const VALUES = ['81 damga', '22 yıl', '81 yeni il', '2.093 kayıt', '2093 kayıt', 'Boş'];
+  const TITLES = ['Pasaport', 'İstatistik', '2026', 'Geziler', 'Listelerim', 'Yarışma'];
+  const VALUES = ['81 damga', '22 yıl', '81 yeni il', '2.093 kayıt', '2093 kayıt', '200 gezi', '50 liste', 'en iyi 9/10', '10 soru', 'Boş'];
   // Tailwind aralığı: 1 birim 4 pikseldir.
   const spacing = (item: Element, prefix: string) => 4 * Number(classesOf(item).find((name) => name.startsWith(prefix))?.slice(prefix.length));
   const gridOf = (root: Element) => boxesOf(root)[0].parent as Element;
@@ -184,26 +199,38 @@ describe('kutuların genişliği', () => {
   }
 
   it('yazılar kutunun sınandığı boylarda çizilir', () => {
-    for (const box of boxesOf(draw())) {
+    for (const box of boxesOf(draw(COLLECTED))) {
       const [title, value] = byTag(box, 'span').map(classesOf);
       expect(title).toContain('text-body');
       expect(value).toContain('text-meta');
     }
   });
 
-  it.each(TEXT_SIZES)('%s yazıda üç başlık ve en uzun değerler kutuya sığar', (textSize) => {
+  it.each(TEXT_SIZES)('%s yazıda başlıklar ve en uzun değerler kutuya sığar', (textSize) => {
     const root = draw(SAMPLE_JOURNAL, { textSize });
-    const sideBySide = classesOf(gridOf(root)).includes('grid-cols-3');
-    expect(sideBySide).toBe(textSize !== 'largest');
-    expect(widest(textSize)).toBeLessThanOrEqual(innerWidth(root, sideBySide ? 3 : 1));
+    const columns = textSize === 'largest' ? 2 : 3;
+    expect(classesOf(gridOf(root)).filter((name) => name.startsWith('grid-cols-'))).toEqual([`grid-cols-${columns}`]);
+    expect(widest(textSize)).toBeLessThanOrEqual(innerWidth(root, columns));
   });
 
-  it('en büyük yazı yan yana kutulara sığmazdı', () => {
+  it('tam puan Büyük yazıda iki satıra geçer; sözcükleri kutuya sığar, öteki boylarda tek satırdır', () => {
+    const fits = (value: string, textSize: TextSize) =>
+      nameWidth(value, 13 * SCALES[textSize]) <= innerWidth(draw(SAMPLE_JOURNAL, { textSize }), textSize === 'largest' ? 2 : 3);
+    expect(TEXT_SIZES.map((textSize) => fits('en iyi 10/10', textSize))).toEqual(TEXT_SIZES.map((textSize) => textSize !== 'large'));
+    expect(fits('en iyi', 'large') && fits('10/10', 'large')).toBe(true);
+    const box = boxesOf(draw(SAMPLE_JOURNAL, { textSize: 'large', quizBest: 10 })).at(-1) as Element;
+    expect(linesOf(box)).toEqual(['Yarışma', 'en iyi 10/10']);
+    expect(byTag(box, 'span').flatMap(classesOf).filter((name) => /nowrap|truncate/.test(name))).toEqual([]);
+  });
+
+  it('en büyük yazı üç sütuna sığmazdı', () => {
     expect(widest('largest')).toBeGreaterThan(innerWidth(draw(), 3));
   });
 
   it('bütün atlası gidilmiş defterin değerleri sınanan sözlerdir', () => {
-    expect(spoken(draw(fullJournal(() => [undefined])))).toEqual(['Pasaport, 81 damga', 'İstatistik, 2093 kayıt', '2026, 0 yeni il']);
-    expect(spoken(draw(fullJournal(() => [SAMPLE_TODAY]))).at(-1)).toBe('2026, 81 yeni il');
+    expect(firstThree(draw(fullJournal(() => [undefined])))).toEqual(['Pasaport, 81 damga', 'İstatistik, 2093 kayıt', '2026, 0 yeni il']);
+    expect(spoken(draw(fullJournal(() => [SAMPLE_TODAY])))[2]).toBe('2026, 81 yeni il');
+    const trips = Object.fromEntries(Array.from({ length: MAX_TRIPS }, (_, index) => [`gmja3k${100 + index}`, { name: `Gezi ${index}` }]));
+    expect(spoken(draw({ ...EMPTY_JOURNAL, trips, lists: listsOf(MAX_LISTS) })).slice(3)).toEqual(['Geziler, 200 gezi', 'Listelerim, 50 liste', 'Yarışma, 10 soru']);
   });
 });

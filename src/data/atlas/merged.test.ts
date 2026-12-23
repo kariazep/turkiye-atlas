@@ -26,9 +26,9 @@ const own: Record<string, OwnPlace> = {
 const journal: Journal = { ...EMPTY_JOURNAL, own };
 
 describe('birleşik dizin', () => {
-  it('kendi yeri olmayan defterde atlasın kendisidir; kapandı notu bunu değiştirmez', () => {
+  it('kendi yeri ve kapandı notu olmayan defterde atlasın kendisidir; yalnızca bilinmeyen kaydın notu da bunu değiştirmez', () => {
     expect(atlasFor(EMPTY_JOURNAL)).toBe(atlasByPlate);
-    expect(atlasFor({ closed: ['yer:23-harput-kalesi'] })).toBe(atlasByPlate);
+    expect(atlasFor({ closed: ['mekan:23-sonraki-surumde', YER] })).toBe(atlasByPlate);
   });
 
   it('aynı own nesnesiyle aynı dizin döner, araya başka defter girse de; başka own yeni dizindir', () => {
@@ -96,5 +96,35 @@ describe('birleşik dizin', () => {
     expect(districtOf(12, 'Bingöl Merkez')).toBe('Merkez');
     expect(districtOf(23, 'Sivrice')).toBe('Sivrice');
     expect(districtOf(23, 'Bingöl Merkez')).toBe('Bingöl Merkez');
+  });
+});
+
+describe('kapandı notları', () => {
+  const PLACE = 'yer:23-harput-kalesi';
+  const venue = atlasByPlate[44].venues[0];
+
+  it('kaydı atlasın kapandı dediği gibi gösterir, notun sahibini ayrı yazar; yalnızca o illerin nesneleri yenidir', () => {
+    const merged = atlasFor({ closed: [`mekan:${venue.id}`, PLACE] });
+    const original = atlasByPlate[23].places.find(({ id }) => `yer:${id}` === PLACE);
+    expect(merged[23].places.find(({ id }) => `yer:${id}` === PLACE)).toEqual({ ...original, status: 'kapandi', userClosed: true });
+    expect(merged[44].venues[0]).toEqual({ ...venue, status: 'kapandi', userClosed: true });
+    expect(original).not.toHaveProperty('status');
+    for (const [plate, file] of Object.entries(atlasByPlate)) {
+      const mine = merged[Number(plate)];
+      expect(mine === file, plate).toBe(plate !== '23' && plate !== '44');
+      expect(mine.places.filter((place, index) => place !== file.places[index]).length, plate).toBe(plate === '23' ? 1 : 0);
+      expect(mine.foods).toBe(file.foods);
+    }
+  });
+
+  it('kendi yerine de konur; own ve closed aynıyken aynı dizindir, biri değişince yenidir', () => {
+    const closed = [YER];
+    const merged = atlasFor({ own, closed });
+    expect(findRecord(merged[23], 'yer', YER.slice(4))?.record).toMatchObject({ own: true, status: 'kapandi', userClosed: true });
+    expect(atlasFor({ own, closed })).toBe(merged);
+    expect(atlasFor({ own, closed: [MEKAN] })).not.toBe(merged);
+    expect(atlasFor({ own: { ...own }, closed })).not.toBe(merged);
+    expect(atlasFor({ own })).not.toBe(merged);
+    expect(findRecord(atlasFor({ own })[23], 'yer', YER.slice(4))?.record).not.toHaveProperty('status');
   });
 });

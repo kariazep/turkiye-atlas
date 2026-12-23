@@ -227,6 +227,35 @@ describe('rastgele gidilmemiş kayıt', () => {
   });
 });
 
+describe('kapandı dediğin kayıt', () => {
+  const keyOf = ({ type, record }: DiscoverRecord) => `${type}:${record.id}`;
+
+  it('günün kaydıysa o gün sıradaki aday gelir; 365 günde öteki günlerin kaydı değişmez', () => {
+    const candidates = discoverCandidates(atlasByPlate);
+    const year = days(365);
+    const before = year.map((day) => recordOfTheDay(day, atlasByPlate) as DiscoverRecord);
+    const closed = keyOf(before[0]);
+    const next = candidates[(candidates.indexOf(before[0]) + 1) % candidates.length];
+    year.forEach((day, index) => {
+      expect(recordOfTheDay(day, atlasByPlate, [closed]), day).toBe(before[index] === before[0] ? next : before[index]);
+    });
+    // Sıradaki de kapandıysa ondan sonraki; son adaydan sonra başa dönülür.
+    expect(recordOfTheDay(year[0], atlasByPlate, [closed, keyOf(next)])).toBe(candidates[(candidates.indexOf(next) + 1) % candidates.length]);
+    const lastDay = days(60).find((day) => recordOfTheDay(day, sample())?.record.id === '10-a') as string;
+    expect(recordOfTheDay(lastDay, sample(), ['lezzet:10-a'])?.record.id).toBe('01-a');
+    expect(recordOfTheDay(TODAY, sample(), discoverCandidates(sample()).map(keyOf))).toBeUndefined();
+  });
+
+  it('“Bu ay”da ve “Şansıma”da çıkmaz; ötekilerin sırası değişmez', () => {
+    const july = recordsOfMonth(7, atlasByPlate);
+    expect(recordsOfMonth(7, atlasByPlate, [keyOf(july[1])])).toEqual(july.filter((record) => record !== july[1]));
+    const [first, second] = discoverCandidates(sample());
+    expect(keyOf(randomUnvisited({ ...EMPTY_JOURNAL, closed: [keyOf(first)] }, 0, sample()) as DiscoverRecord)).toBe(keyOf(second));
+    const picked = Array.from({ length: 100 }, (_, index) => randomUnvisited({ ...EMPTY_JOURNAL, closed: [keyOf(second)] }, index / 100, sample()) as DiscoverRecord);
+    expect(new Set(picked.map(keyOf)).has(keyOf(second))).toBe(false);
+  });
+});
+
 describe('saflık', () => {
   it('girdiler değişmez', () => {
     const source = deepFreeze(sample());

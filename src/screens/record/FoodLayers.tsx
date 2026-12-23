@@ -1,5 +1,4 @@
-import { foodLayer } from '../../data/atlas/derive';
-import { venuesForFood } from '../../data/atlas/lookup';
+import { openVenuesForFood, venuesForFood } from '../../data/atlas/lookup';
 import type { AtlasFood, ProvinceRecords, Venue } from '../../data/atlas/types';
 import { RecordIcon } from '../../components/RecordIcon';
 import { RecordRow } from '../../components/RecordRow';
@@ -17,19 +16,23 @@ interface FoodLayersProps {
   position: Coordinates | null;
 }
 
-// Lezzete nasıl ulaşılır: "Nerede yenir", "Nereden alınır", "Nasıl bulunur". Üçü de boşsa mekân eklenmediği yazar.
+// Lezzete nasıl ulaşılır: "Nerede yenir", "Nereden alınır", "Nasıl bulunur". Kapanan mekân
+// önerilmez. Üçü de boşsa nedeni yazar.
 export function FoodLayers({ plate, atlas, food, position }: FoodLayersProps) {
-  if (foodLayer(atlas, food) === 'none') {
-    return (
-      <MatchSection title={strings.record.whereToEat}>
-        <p className="mt-2 px-margin font-sans text-body text-ink-muted">{strings.record.noVenues}</p>
-      </MatchSection>
-    );
-  }
-  const venues = venuesForFood(atlas, food.id);
+  const venues = openVenuesForFood(atlas, food.id);
   const eatVenues = venues.filter((venue) => venue.role !== 'satis');
   const buyVenues = venues.filter((venue) => venue.role === 'satis');
   const buySources = food.whereToBuy ?? [];
+  if (venues.length + buySources.length === 0 && !food.howToFind) {
+    const { allVenuesClosed, noVenues } = strings.record;
+    return (
+      <MatchSection title={strings.record.whereToEat}>
+        <p className="mt-2 px-margin font-sans text-body text-ink-muted">
+          {venuesForFood(atlas, food.id).length > 0 ? allVenuesClosed : noVenues}
+        </p>
+      </MatchSection>
+    );
+  }
   return (
     <>
       {eatVenues.length > 0 ? (

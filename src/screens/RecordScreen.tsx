@@ -15,6 +15,7 @@ import { sectionForType, type RecordType } from '../lib/route';
 import { toUpperTr } from '../lib/turkish';
 import { useAtlas } from '../lib/useAtlas';
 import { strings } from '../strings';
+import { ClosedNote } from './record/ClosedNote';
 import { FoodDetails } from './record/FoodDetails';
 import { FoodLayers } from './record/FoodLayers';
 import { Freshness } from './record/Freshness';
@@ -27,7 +28,7 @@ import { PlaceFacts } from './record/PlaceFacts';
 import { RecordTags } from './record/RecordTags';
 import { RelatedRecords } from './record/RelatedRecords';
 import { SourceList } from './record/SourceList';
-import { foodDetailMeta, placeMeta, venueDetailMeta } from './recordText';
+import { foodDetailMeta, placeMeta, statusText, venueDetailMeta } from './recordText';
 
 interface RecordScreenProps {
   province: Province;
@@ -52,6 +53,7 @@ function AtlasRecord({ province, type, id, position }: RecordScreenProps & { pos
 
   const { record } = found;
   const today = todayIso(new Date());
+  const status = statusText(record);
   const label = `${toUpperTr(province.name)}${strings.separator}${toUpperTr(strings.sections[sectionForType(type)])}`;
 
   let meta: string;
@@ -71,6 +73,17 @@ function AtlasRecord({ province, type, id, position }: RecordScreenProps & { pos
       break;
   }
 
+  const reportLink = (
+    <a
+      href={buildIssueUrl(province.name, record)}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="mt-1 inline-flex min-h-touch-min items-center font-semibold text-accent active:bg-paper-alt"
+    >
+      {strings.record.reportIssue}
+    </a>
+  );
+
   return (
     <Screen>
       <ScreenHeader>
@@ -83,9 +96,9 @@ function AtlasRecord({ province, type, id, position }: RecordScreenProps & { pos
           </div>
           <RecordTags found={found} today={today} />
         </div>
-        {record.status ? (
+        {status ? (
           <div>
-            <Tag tone="accent">{strings.record.statuses[record.status]}</Tag>
+            <Tag tone="accent">{status}</Tag>
           </div>
         ) : null}
       </ScreenHeader>
@@ -120,14 +133,13 @@ function AtlasRecord({ province, type, id, position }: RecordScreenProps & { pos
       <footer className="mx-margin mt-8 border-t border-divider pt-4 pb-margin font-sans text-meta text-ink-muted">
         <SourceList record={record} registry={getSourceRegistry()} />
         <Freshness found={found} today={today} />
-        <a
-          href={buildIssueUrl(province.name, record)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-1 inline-flex min-h-touch-min items-center font-semibold text-accent active:bg-paper-alt"
-        >
-          {strings.record.reportIssue}
-        </a>
+        {found.type === 'lezzet' ? (
+          reportLink
+        ) : (
+          <div className="mt-4">
+            <ClosedNote found={found}>{reportLink}</ClosedNote>
+          </div>
+        )}
       </footer>
     </Screen>
   );

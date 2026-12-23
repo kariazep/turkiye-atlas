@@ -8,7 +8,7 @@ import type { Journal } from '../../lib/journal/model';
 import { onThisDay } from '../../lib/journal/years';
 import { useAtlas } from '../../lib/useAtlas';
 import { strings } from '../../strings';
-import { withOwnMeta } from '../recordText';
+import { statusTags, withOwnMeta } from '../recordText';
 
 const FIRST_ROWS = 3;
 
@@ -47,6 +47,7 @@ export function OnThisDay({ journal, today }: { journal: Journal; today: string 
             name={entry.record.name}
             icon={<RecordIcon found={entry} />}
             meta={withOwnMeta(entry.record, strings.journal.onThisDayMeta(entry.yearsAgo, provinces[entry.plate - 1].name))}
+            tags={statusTags(entry)}
             markable
             wrapMeta
             linkRef={index === FIRST_ROWS ? addedRowRef : undefined}

@@ -397,6 +397,29 @@ describe('listeyi silme', () => {
     expect(texts('h1')).toEqual(['Listelerim']);
   });
 
+  it('onaya çift dokunuşun ikincisi açılan ekrandaki hiçbir düğmeye düşmez; süre geçince düğme çalışır', async () => {
+    const { lists: left, changes } = start(`#/liste/${A}`, lists, entries);
+    await tap(text.edit);
+    await tap(text.form.delete);
+    const confirm = target(text.form.delete);
+    await act(async () => {
+      confirm?.dispatch('click');
+      confirm?.dispatch('click');
+    });
+    await wait(0);
+    expect([texts('h1'), left().map(({ name }) => name), changes()]).toEqual([['Listelerim'], ['Öteki'], 1]);
+    // Parmağın altına "Yeni liste" ya da alt gezinme gelmiştir.
+    const [create, nav] = [target(text.create), target(strings.nav.journal)];
+    await act(async () => {
+      create?.dispatch('click');
+      nav?.dispatch('click');
+    });
+    expect([dialog(), texts('h1')]).toEqual([null, ['Listelerim']]);
+    await wait(350);
+    await act(async () => void create?.dispatch('click'));
+    expect(dialogTitle()).toBe(text.create);
+  });
+
   it('sıralaması olan listede uyarı onu da anar', async () => {
     open(`#/liste/${A}`, readyState({ ...journalOf(lists), rankings: { [`liste:${A}`]: [PLACE] } }));
     await tap(text.edit);

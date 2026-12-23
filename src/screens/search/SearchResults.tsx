@@ -14,7 +14,7 @@ import type { MatchTier, RecordMatch, SearchResult } from '../../lib/searchCore'
 import { ROW_STEP } from '../../lib/searchState';
 import { toUpperTr } from '../../lib/turkish';
 import { strings } from '../../strings';
-import { withDistanceMeta, withOwnMeta, withVisitsMeta } from '../recordText';
+import { statusTags, withDistanceMeta, withOwnMeta, withVisitsMeta } from '../recordText';
 
 const PROVINCE_NAMES = new Map(allProvinces.map(({ plate, name }) => [plate, name]));
 const TIERS: readonly MatchTier[] = [1, 2, 3, 4];
@@ -167,6 +167,7 @@ export function ResultRow({ hit, match, origin, onOpen, linkRef }: ResultRowProp
       name={record.name}
       icon={<RecordIcon found={hit} />}
       meta={withOwnMeta(record, withVisitsMeta(visitCount(journal, type, record.id), withDistanceMeta(distanceFrom(origin, hit), meta)))}
+      tags={statusTags(hit)}
       extra={matchLine(match)}
       markable
       onOpen={onOpen}

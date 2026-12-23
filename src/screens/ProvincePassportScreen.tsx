@@ -18,7 +18,7 @@ import { formatDateTr, formatPlate, toUpperTr } from '../lib/turkish';
 import { useAtlas } from '../lib/useAtlas';
 import { visitDateText } from '../lib/visitDate';
 import { strings } from '../strings';
-import { withOwnMeta } from './recordText';
+import { statusTags, withOwnMeta } from './recordText';
 
 const text = strings.passport;
 
@@ -114,6 +114,7 @@ function EntryRow({ entry }: { entry: JournalEntry }) {
       name={entry.record.name}
       icon={<RecordIcon found={entry} kindInText />}
       meta={withOwnMeta(entry.record, text.rowMeta(recordKindName(entry), visitDateText(entry.latest.date)))}
+      tags={statusTags(entry)}
       markable
       wrapMeta
     />

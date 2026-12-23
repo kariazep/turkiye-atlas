@@ -1,4 +1,4 @@
-// Durak seçimi sayfası: Rotam'ın altından açılır. Başta rotadaki duraklar, altında il başlıklarıyla istek listesindeki
+// Durak seçimi sayfası: Rotam'ın ve gezi rotasının altından açılır. Başta rotadaki duraklar, altında il başlıklarıyla istek listesindeki
 // konumlu yerler ve mekânlar. Hesabı bilmez; ekleme ve çıkarmayı ekran yapar.
 import { useLayoutEffect, useRef, type ReactNode, type Ref } from 'react';
 import { BottomSheet } from '../../components/BottomSheet';

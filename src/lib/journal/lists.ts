@@ -1,7 +1,7 @@
 // Liste hesabı (saf): kendi listelerin, hazır listeler ("Tekrar giderim", "Kendi yerlerin"), listelerin kayıtları ve sayıları. Hiçbiri
 // saklanmaz; defterden hesaplanır. Kaynakta (atlasta ve kendi yerlerinde) bulunmayan öğe dosyada durur, burada sayılmaz ve listelenmez.
 import { provinces } from '../../data/provinces';
-import type { KindFilter } from '../search';
+import type { KindFilter, ProvinceFilter } from '../search';
 import { compareTr, foldTr } from '../turkish';
 import { compareRecords, groupBy, recordIndex, type AtlasSource, type IndexedRecord } from './derived';
 import { LIST_COLORS, isVisited, type Journal, type ListColor, type RecordList } from './model';
@@ -73,6 +73,24 @@ export function summarizeList(journal: Journal, records: readonly ListRecord[]):
     plates: [...new Set(records.map(({ plate }) => plate))],
     mixed: new Set(records.map(({ type }) => type)).size > 1,
   };
+}
+
+// Ara'nın tür süzgecinin her değeri için liste süzgecinde görünen listeler, aynı sırayla.
+export type ListOptions = Readonly<Record<KindFilter, readonly OwnList[]>>;
+
+// Seçili ilde (il seçili değilse atlasta) o türden en az bir kaydı olan listeler.
+export function listOptions(
+  journal: Journal,
+  province: ProvinceFilter,
+  source: AtlasSource,
+): ListOptions {
+  const options = ownLists(journal).map((list) => {
+    const records = (listRecords(journal, list.id, source) ?? []).filter(({ plate }) => province === 'all' || plate === province);
+    return { list, types: records.map(({ type }) => type) };
+  });
+  const shownIn = (kind: KindFilter) =>
+    options.filter(({ types }) => (kind === 'all' ? types.length > 0 : types.includes(kind))).map(({ list }) => list);
+  return { all: shownIn('all'), yer: shownIn('yer'), lezzet: shownIn('lezzet'), mekan: shownIn('mekan') };
 }
 
 const provinceName = (plate: number) => provinces[plate - 1].name;

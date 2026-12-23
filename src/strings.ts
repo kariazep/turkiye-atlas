@@ -78,6 +78,15 @@ const MONTH_FORMS = [
   ['aralık', 'aralıktan', 'aralığa'],
 ] as const;
 
+// Ay 1–12: "Nisan".
+const monthName = (month: number) => {
+  const [name] = MONTH_FORMS[month - 1];
+  return `${toUpperTr(name[0])}${name.slice(1)}`;
+};
+
+// Takvimde günün kayıt sayısı.
+const dayRecords = (count: number) => (count === 0 ? 'kayıt yok' : `${count} kayıt`);
+
 // Hedefin türleri; düğmelerin okunuşunda da geçer.
 const GOAL_NAMES = { provinces: 'Yeni il', places: 'Yeni yer', foods: 'Yeni lezzet' } as const satisfies Record<GoalKind, string>;
 
@@ -275,6 +284,7 @@ export const strings = {
     distance: (distance: string) => `Kuş uçuşu ${distance}`,
     whereToEat: 'Nerede yenir',
     noVenues: 'Bu lezzet için henüz mekân eklenmedi.',
+    allVenuesClosed: 'Bu lezzetin atlastaki mekânları kapandı.',
     whereToBuy: 'Nereden alınır',
     // Lezzetin liste satırındaki ek satır; mekân adları virgülle birleşik gelir.
     whereToEatLine: (venues: string) => `Nerede yenir: ${venues}`,
@@ -299,6 +309,15 @@ export const strings = {
       kapandi: 'Kapandı',
       'gecici-kapali': 'Geçici olarak kapalı',
     } satisfies Record<Status, string>,
+    // Senin kapandı notun: etiket, açıklama, düğme. Kaldırılınca yalnızca ekran okuyucuya duyurulur.
+    closedNote: {
+      tag: 'Kapandı · senin notun',
+      hint: 'Yakınımda, Nerede yenir ve rotada artık önerilmez. Ziyaretlerin durur.',
+      mark: 'Kapandı olarak işaretle',
+      unmark: 'Kapandı işaretini kaldır',
+      unmarked: 'Kapandı işareti kaldırıldı.',
+      limit: (max: number) => `En çok ${max} kayıt kapandı olarak işaretlenebilir.`,
+    },
     // Künye şeridi (yer).
     factsLabel: 'Pratik bilgiler',
     bestMonthsSpoken: (months: string) => `En iyi aylar: ${months}`,
@@ -377,6 +396,10 @@ export const strings = {
     unknownDate: UNKNOWN_DATE,
     // Formda tarih alanının altındaki çip: seçiliyken ziyaretin tarihi bilinmiyordur.
     noDate: 'Tarihini hatırlamıyorum',
+    // Ziyaretin gezisi; yalnızca gezi varken. İlk seçenek tarihin verdiği gezidir, yoksa undefined.
+    tripLabel: 'GEZİ',
+    tripByDate: (name: string | undefined) => `${name ?? 'Geziye bağlı değil'} (tarihe göre)`,
+    noTrip: 'Hiçbiri',
     noteLabel: 'NOT',
     notePlaceholder: 'Kısa bir not düş',
     // İşaret sayfası.
@@ -567,6 +590,17 @@ export const strings = {
     noWishes:
       "İstek listende haritada yeri olan kayıt yok. Bir yerin ya da mekânın dairesine dokunup İstiyorum'u seç.",
   },
+  // Gezinin rotası (ekranın geri kalanı Rotam'la ortaktır) ve Rotam'dan geziye taşıma.
+  tripRoute: {
+    // Gezi sayfasındaki bağlantı; rota yoksa "Rota kur".
+    open: (stops: number) => `Rotayı aç${SEPARATOR}${stops} durak`,
+    create: 'Rota kur',
+    empty: 'Bu gezinin rotası boş. İstediklerinden durak ekle.',
+    // Rotam'daki düğme ve açtığı sayfanın başlığı.
+    move: 'Geziye taşı',
+    tooMany: (max: number) => `${max} duraktan fazla olur.`,
+    close: 'Kapat',
+  },
   // Yol üstü (iki il arasındaki güzergâha yakın kayıtlar). Çiplerin metinleri Yakınımda'dakilerle ortaktır.
   corridor: {
     title: 'Yol üstü',
@@ -607,12 +641,15 @@ export const strings = {
       provinces: 'İl',
       wishes: 'İstek',
     },
-    // Sayaçların altındaki kutular: başlığın altındaki değer. Tarihli yıl yokken kayıt sayısı yazar (stats.recordCount).
+    // Sayaçların altındaki kutular: başlığın altındaki değer. Tarihli yıl yokken kayıt sayısı yazar (stats.recordCount);
+    // geziler ve listeler yokken de "Boş".
     boxes: {
       stamps: (count: number) => `${count} damga`,
       years: (count: number) => `${count} yıl`,
       noRecords: 'Boş',
       newProvinces: (count: number) => `${count} yeni il`,
+      trips: (count: number) => `${count} gezi`,
+      lists: (count: number) => `${count} liste`,
       spoken: (title: string, value: string) => `${title}, ${value}`,
     },
     onThisDayLabel: 'BUGÜN GEÇMİŞTE',
@@ -740,11 +777,7 @@ export const strings = {
     rowMeta: (provinceName: string, date: string, rating?: number) =>
       [...(rating === undefined ? [] : [ratingOutOfFive(rating)]), provinceName, date].join(SEPARATOR),
     monthsLabel: 'AYLAR',
-    // Ay 1–12: "Nisan".
-    monthName: (month: number) => {
-      const [name] = MONTH_FORMS[month - 1];
-      return `${toUpperTr(name[0])}${name.slice(1)}`;
-    },
+    monthName,
     monthCount: (count: number) => `${count} kayıt`,
     emptyThisYear: 'Bu yıl henüz kaydın yok.',
     emptyPastYear: 'Bu yılda kaydın yok.',
@@ -788,6 +821,27 @@ export const strings = {
     // Bağlı olmayan gün satırının okunuşu.
     makeTrip: (dates: string, provinces: string, records: string) => `${dates}, ${provinces}, ${records}: gezi yap`,
     showMore: (count: number) => `${count} satır daha göster`,
+    calendar: {
+      // Görünüm düğmeleri.
+      timeline: 'Çizelge',
+      calendar: 'Takvim',
+      monthTitle: (month: number, year: number) => `${monthName(month)} ${year}`,
+      previousMonth: 'Önceki ay',
+      nextMonth: 'Sonraki ay',
+      year: 'Yıl',
+      weekdays: ['Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct', 'Pz'],
+      legend: 'Dolu gün: kaydın var. Alt çizgi: gezi günü.',
+      undated: (count: number) => `Tarihi bilinmeyen ${count} kaydın takvimde görünmez.`,
+      // Gün düğmesinin okunuşu: "14 Temmuz 2026, 8 kayıt, Karadeniz 2026".
+      daySpoken: (day: number, month: number, year: number, records: number, trips: readonly string[]) =>
+        [`${day} ${monthName(month)} ${year}`, dayRecords(records), ...trips].join(', '),
+      // Günün bölümü: "14 TEMMUZ · KARADENİZ 2026"; açılınca duyurulan "14 Temmuz, 8 kayıt".
+      dayLabel: (day: number, month: number, trips: readonly string[]) =>
+        toUpperTr([`${day} ${monthName(month)}`, ...(trips.length > 0 ? [trips.join(', ')] : [])].join(SEPARATOR)),
+      dayAnnounced: (day: number, month: number, records: number) => `${day} ${monthName(month)}, ${dayRecords(records)}`,
+      rowMeta: (provinceName: string, kindName: string) => `${provinceName}${SEPARATOR}${kindName}`,
+      emptyDay: 'Bu gün kaydın yok.',
+    },
     // Gezi sayfası.
     noDates: 'TARİHİ YOK',
     edit: 'Düzenle',
@@ -795,6 +849,32 @@ export const strings = {
     unnamed: 'Gezi',
     notFound: 'Bu gezi bulunamadı.',
     openTrips: "Geziler'i aç",
+    days: 'Gün',
+    // Gün bölümünün başlığı: "1. GÜN · 12.07.2026 · TRABZON"; gezinin aralığı dışındaki günde "20.07.2026 · RİZE".
+    // En çok üç il adı yazılır.
+    dayLabel: (dayOfTrip: number | undefined, date: string, provinceNames: readonly string[]) => {
+      const names = provinceNames.slice(0, 3).map(toUpperTr).join(', ');
+      const rest = provinceNames.length - 3;
+      return [
+        ...(dayOfTrip === undefined ? [] : [`${dayOfTrip}. GÜN`]),
+        date,
+        rest > 0 ? `${names} ve ${rest} il daha` : names,
+      ].join(SEPARATOR);
+    },
+    unknownDayLabel: 'TARİHİ BİLİNMEYEN',
+    noVisits: 'Bu gezide henüz kaydın yok.',
+    // Tarihsiz ziyaretleri bağlama: düğme ve açtığı sayfanın başlığı aynıdır.
+    undatedTitle: 'Tarihsiz ziyaret ekle',
+    // Başlığı büyük harfle yazılır: "BU GEZİDEKİLER".
+    linked: 'Bu gezidekiler',
+    link: 'Ekle',
+    unlink: 'Çıkar',
+    linkLabel: (name: string) => `${name}: geziye ekle`,
+    unlinkLabel: (name: string) => `${name}: geziden çıkar`,
+    // Aynı kaydın notsuz tarihsiz ziyaretlerini ayırır.
+    visitNumber: (number: number) => `${number}. ziyaret`,
+    noneToLink: 'Bağlanacak tarihsiz ziyaret kalmadı.',
+    close: 'Kapat',
     form: {
       editTitle: 'Geziyi düzenle',
       name: 'AD',
@@ -1300,6 +1380,7 @@ export const strings = {
       unmarked: 'Gitmedim',
       wished: 'İstiyorum',
     } satisfies Record<StatusFilter, string>,
+    listLabel: 'Liste',
     placeKindLabel: 'Yer türü',
     foodCategoryLabel: 'Lezzet türü',
     registrationLabel: 'Tescil',
