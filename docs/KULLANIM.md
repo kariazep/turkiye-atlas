@@ -26,16 +26,26 @@ Türkiye Atlası 81 ilin gezilecek yerlerini, lezzetlerini ve mekânlarını tel
 - **Harita**: en az bir kaydına “Gittim” ya da “Yedim” dediğin il kırmızıya boyanır, üstte “x/81 İL”. İstek ili boyamaz. Bir ile dokununca harita o ile ve komşularına yaklaşır.
   - Altında ilin ilerlemesi, haritadaki kayıt sayısı, “İl haritasını aç” ve “Türkiye'ye dön” durur. “İl haritasını aç” il sayfasını Gezilecek'in haritasıyla açar; seçili ile yeniden dokunmak da aynı işi yapar.
   - “KOMŞU İLLER” çiplerinden birine ya da haritada komşu ile dokununca o ile geçersin. Haritada küçük kalan ile (Yalova, Kilis gibi) önce büyük bir komşusunu, sonra çipini seçerek ulaşmak kolaydır.
-- **Defterim**: iki bölüm. “Gittiklerim” gittiğin yer ve mekânları, yediğin lezzetleri son tarih, puan ve notla; “İstediklerim” istek listeni gösterir. Tür çipleri (Hepsi, Gezilecek, Lezzetler, Mekânlar) ikisini de süzer. Üstte beş sayaç: Yer, Lezzet, Mekân, İl, İstek. En altta son yedeğin durumu yazar.
+  - Haritanın altında “Rotam” ve “Yol üstü” satırları durur.
+- **Rotam** (Harita sekmesindeki satırdan ya da Defterim'de “İstediklerim”in başındaki “Rotam (6 durak)” bağlantısından): istek listendeki yerleri ve mekânları bir rotaya dizer. Yolu ve süreyi hesaplamaz; onu Google Haritalar yapar.
+  - **Durak ekleme**: “İstediklerimden durak ekle” alttan bir sayfa açar; üstte rotadaki duraklar, altında isteklerin il il durur. “Ekle” ve “Çıkar” hemen uygulanır. Rota en çok 30 durak alır. Lezzet ve koordinatı bilinmeyen mekân durak olamaz.
+  - **Sıra**: duraklar toplam kuş uçuşu uzaklık kısa kalacak biçimde kendiliğinden dizilir. Satırdaki oklarla sırayı değiştirebilirsin; ondan sonra eklediğin durak sona gelir. “Yeniden sırala” rotayı baştan dizer.
+  - **“Başlangıç”**: “Bulunduğum yer” seçiliyken sıra, Yakınımda'da konum aldıysan senden, almadıysan ilk duraktan başlar. “İlk durak” rotanın başındaki durağı yerinde tutar.
+  - Gittiğin durak rotada kalır; “Gidilenleri çıkar” hepsini birden çıkarır. “Harita” durakları numaralarıyla gösterir; aralarındaki kesikli çizgi yalnızca sırayı anlatır.
+- **Yol üstü** (Harita sekmesinde, “Rotam”ın altında): “Nereden” ve “Nereye” illerini seçince yol boyunca kayıtları il il, yol sırasıyla listeler. Güzergâh yaklaşıktır: il merkezlerini düz çizgiyle birleştirir, gerçek yolu izlemez. Yazan kilometreler de bu çizginindir; süre hesaplanmaz.
+  - Aradaki illeri uygulama önerir. Geçmeyeceğin ile dokununca il çıkar, “İl ekle” seçtiğin ili güzergâhı en az uzatan yere koyar, “Öneriye dön” öneriyi geri getirir.
+  - “Güzergâha yakınlık” 10, 25 ya da 50 km'dir. Satırdaki “81. km · güzergâhtan 1,4 km”, kaydın çizginin kaçıncı kilometresinde ve çizgiden ne kadar uzakta olduğunu söyler.
+  - Tür ve durum çipleri, “Liste” ve “Harita” Yakınımda'daki gibi çalışır; seçimleri birbirini etkilemez.
+- **Defterim**: iki bölüm. “Gittiklerim” gittiğin yer ve mekânları, yediğin lezzetleri son tarih, puan ve notla; “İstediklerim” istek listeni gösterir; başında rotana giden bağlantı durur. Tür çipleri (Hepsi, Gezilecek, Lezzetler, Mekânlar) ikisini de süzer. Üstte beş sayaç: Yer, Lezzet, Mekân, İl, İstek. En altta son yedeğin durumu yazar.
 - **Ara** (sağ üstteki büyüteç) ve **Ayarlar** (yanındaki dişli) her ekrandan açılır. Ara'da yazmadan önce son aramaların, “BU AY” ve “Şansıma” durur; ayrıntısı “Arama” bölümünde. Ayarlar'da sırayla “YEDEK”, “GÖRÜNÜM”, “YARDIM”, “KAYNAKLAR”, “Yenilikler” ve “SÜRÜM” durur.
 - **Yenilikler** (Ayarlar'da, “SÜRÜM” satırının üstünde): her sürümün veri tarihi, yeni ve güncellenen kayıt sayısı, kısa notları.
 - Defterin ya da istek listen boşken, Yakınımda'da konum vermeden önce ve Ara'da sonuç çıkmayınca ekranda küçük bir çizim durur.
 
 ## Harita görünümü
-İl sayfasındaki ve Yakınımda'daki harita, atlasın içindeki sınır çizimidir: ilçe sınırları, geniş alanda il sınırları ve üstünde kayıtlar görünür. Sokak ve yol göstermez, internetsiz çalışır.
-- **İğne** tek kayıttır, içindeki simge türünü gösterir. Boş daire gitmediğin, köşesinde nokta olan daire istek listendeki, dolu daire gittiğin kayıttır. Dokununca haritanın altında “SEÇİLİ KAYIT” satırı çıkar; satıra dokununca kayıt açılır.
-- **Küme** birbirine yakın kayıtlardır; içindeki sayı kaç kayıt olduğunu söyler. Dokununca harita o kayıtlara yaklaşır. Aralarında 300 metre bile yoksa harita yaklaşmaz, altta “Bu noktada 3 kayıt” gibi bir liste açılır.
-- **Uzaklaş** bir adım geri, “Tüm il” (Yakınımda'da “Tümünü göster”) başa döner. “Tüm il” ilçe seçimini de kaldırır. Harita parmakla kaydırılmaz, iki parmakla büyütülmez. Telefonun geri tuşu yaklaşmayı geri almaz, önceki ekrana döner.
+İl sayfasındaki, Yakınımda'daki, Rotam'daki ve Yol üstü'ndeki harita, atlasın içindeki sınır çizimidir: ilçe sınırları, geniş alanda il sınırları ve üstünde kayıtlar görünür. Sokak ve yol göstermez, internetsiz çalışır.
+- **İğne** tek kayıttır, içindeki simge türünü gösterir. Boş daire gitmediğin, köşesinde nokta olan daire istek listendeki, dolu daire gittiğin kayıttır. Rotam'da simgenin yerinde durağın numarası yazar. Dokununca haritanın altında “SEÇİLİ KAYIT” satırı çıkar; satıra dokununca kayıt açılır.
+- **Küme** birbirine yakın kayıtlardır; içindeki sayı kaç kayıt olduğunu söyler; Rotam'da ise “1+” gibi, ilk durağın numarası yazar. Dokununca harita o kayıtlara yaklaşır. Aralarında 300 metre bile yoksa harita yaklaşmaz, altta “Bu noktada 3 kayıt” gibi bir liste açılır.
+- **Uzaklaş** bir adım geri, “Tüm il” (öteki haritalarda “Tümünü göster”) başa döner. “Tüm il” ilçe seçimini de kaldırır. Harita parmakla kaydırılmaz, iki parmakla büyütülmez. Telefonun geri tuşu yaklaşmayı geri almaz, önceki ekrana döner.
 - Üstteki satır görünen kayıtları ve işaretleri sayar: “27 KAYIT · 6 İŞARET”. Sol alttaki çubuk ölçektir.
 - **Haritada yeri yok (2)**: koordinatı bilinmeyen kayıtların sayısıdır; dokununca listeleri açılır.
 
@@ -65,13 +75,15 @@ Bir parça yalnızca bilgisi varsa görünür. “Nerede yenir”, “Ne yenir�
 
 ## Yakınımda ve konum izni
 - “Konumu kullan”a dokununca Android izin sorar; “Uygulamayı kullanırken”i seç. Konum yalnızca uygulama açıkken, mesafeleri hesaplamak ve yerini haritada göstermek için kullanılır.
-- Mesafeler kuş uçuşudur. İl sayfasında Gezilecek ve Mekânlar, konum alındıysa yakından uzağa, alınmadıysa ada göre açılır; “Sırala” ile değiştirirsin. Konumu yalnızca Yakınımda ister.
+- Mesafeler kuş uçuşudur. İl sayfasında Gezilecek ve Mekânlar, konum alındıysa yakından uzağa, alınmadıysa ada göre açılır; “Sırala” ile değiştirirsin. Konumu yalnızca Yakınımda ister; Rotam ve Yol üstü orada alınmış konumu kullanır, kendileri istemez.
 - İnternet yokken de çalışır; telefon konumu uydudan alır. Kapalı alanda bu 30 saniyeyi bulabilir; açık havada “Yeniden dene”ye dokun.
 
 ## Haritalar ve yol tarifi
 - Kayıt ayrıntısındaki “Haritalar'da aç” Google Haritalar'ı o kaydın aramasıyla, “Yol tarifi” bulunduğun yerden o kayda yol tarifiyle açar.
+- **Çok duraklı yol tarifi**: Rotam'daki “Google Haritalar'da aç” bütün durakları sırasıyla açar. On durağa kadar tek dokunuş yeter. Daha uzun rotada bölüm bölüm düğmeler çıkar: “1. bölüm: 1 ile 10. duraklar”, “2. bölüm: 11. durak”; ikinci ve sonraki bölümler o anda bulunduğun yerden başlar.
+  - Google'a durakların adı değil koordinatı gider. Başlangıç “Bulunduğum yer” ise bağlantıya başlangıç yazılmaz, “İlk durak” ise ilk durağın koordinatı yazılır. Bulunduğun yeri uygulama hiçbir durumda göndermez; Google Haritalar onu kendi konum izniyle bulur.
 - “Başka harita uygulamasında aç” kaydın adını ve koordinatını telefondaki bir harita uygulamasına verir; birden çoksa Android hangisini istediğini sorar. Senin konumun gönderilmez. Koordinatı olmayan mekânda ve lezzette bu bağlantı yoktur.
-- **İnternet isteyenler yalnızca dışarı açılan bağlantılardır**: “Haritalar'da aç” ve “Yol tarifi” Google Haritalar'da, “Başka harita uygulamasında aç” seçtiğin uygulamada; kaynak adları, kayıt bağlantıları ve “Hata bildir” telefonun tarayıcısında açılır. Hepsi yalnızca sen dokununca açılır.
+- **İnternet isteyenler yalnızca dışarı açılan bağlantılardır**: “Haritalar'da aç”, “Yol tarifi” ve Rotam'ın bağlantıları Google Haritalar'da, “Başka harita uygulamasında aç” seçtiğin uygulamada; kaynak adları, kayıt bağlantıları ve “Hata bildir” telefonun tarayıcısında açılır. Hepsi yalnızca sen dokununca açılır.
 - Uygulamanın kendisi hiçbir yere bağlanmaz; atlasın geri kalanı uçak modunda da çalışır.
 
 ## Arama
@@ -104,18 +116,19 @@ Ayarlar'daki “YARDIM” bölümünden açılır.
 - Ayarlar → **Yedek al**: bütün ziyaret, istek ve notların tek bir dosyaya konur; Android paylaşım sayfası açılır, dosyayı Drive'a ya da Dosyalar'a kaydet. Kaydettiğin yeri unutma.
 - Ayda bir ve her büyük gezinin sonunda yedek al. **Uygulamayı silmeden ya da telefon değiştirmeden önce mutlaka yedek al**: uygulama silinince kayıtlar da silinir, Google yedeğine gitmez.
 - Defterim'in altında ve Ayarlar'da **son yedek satırı** durur: hiç almadıysan “Henüz yedek almadın.”, aldıysan tarihi ya da kaç gün önce olduğu ve defterin o günden sonra değişip değişmediği. Defterin değişmişse ve yedeğin 30 günlük ya da daha eskiyse satır kırmızı olur. Uygulama dosyayı nereye kaydettiğini, dosyanın hâlâ durup durmadığını bilemez.
+- **Rotam yedeğe girmez.** Yedek almak ya da geri yüklemek telefondaki rotanı değiştirmez; ama rota yeni telefona taşınmaz ve uygulama silinince gider. İstek listen yedekte olduğu için rotayı ondan yeniden kurabilirsin.
 - **Geri yükle** dosyayı seçtirir ve önce ne değişeceğini gösterir; onaylamadan hiçbir şey değişmez. Geri yükleme birleştirmez, **değiştirir**: defterindekilerin yerine yedektekiler gelir. Bozuk dosya geri yüklenmez.
 - **1.9.0 ile defterin biçimi değişti.** 1.9.0'da aldığın yedeği 1.8.0 ve öncesi açamaz. Eski sürümde aldığın yedek 1.9.0'da açılır ve yeni biçime çevrilerek yüklenir.
 - 1.9.0 ilk açılışta eski defterini yeni biçime çevirir; önce eski dosyanın birebir kopyasını telefonda, uygulamanın kendi klasöründe saklar. Uygulamayı silersen bu kopya da silinir; yedeğin yerini tutmaz.
 
 ## Uygulamanın saklamadıkları
-Konumun saklanmaz, yalnızca o anki sıralama ve harita için bellekte durur. Süzgeçler, sıralama, ilçe seçimin, “Harita” görünümü, haritadaki yaklaşma ve Harita sekmesinde seçtiğin il uygulama kapanınca unutulur; yeniden açınca “Liste” gelir. Aramalardan yalnızca sonuç açtığın ya da arama tuşuna bastığın son 8'i telefonda kalır; Ara'daki “Temizle” ile silinir, yedek dosyasına girmez. Hesap, reklam ya da analitik yok; uygulamanın internet izni de yok.
+Konumun saklanmaz, yalnızca o anki sıralama ve harita için bellekte durur. Süzgeçler, sıralama, ilçe seçimin, “Harita” görünümü, haritadaki yaklaşma, Harita sekmesinde seçtiğin il ve Yol üstü seçimlerin uygulama kapanınca unutulur; yeniden açınca “Liste” gelir. Aramalardan yalnızca sonuç açtığın ya da arama tuşuna bastığın son 8'i telefonda kalır; Ara'daki “Temizle” ile silinir, yedek dosyasına girmez. Rotan telefonda kalır, uygulamayı kapatınca silinmez; ama yedeğe girmez ve uygulamayı silersen gider. Hesap, reklam ya da analitik yok; uygulamanın internet izni de yok.
 
 ## Sorun olursa
 - “Kaydedilemedi.” çubuğu çıkarsa “Yeniden dene”ye dokun; sürerse hemen yedek al.
 - Defterim'de “Kayıt dosyası okunamadı” uyarısı çıkarsa uygulamayı silme; eski dosya korunur. Durumu bildir.
 - Defterim'de “Defter yeni biçime geçirilemedi…” uyarısı çıkarsa uygulamayı silme; kayıtların duruyor ama yaptığın değişiklikler kaydedilmez. Uygulamayı kapatıp yeniden aç; uyarı sürerse bildir.
 - Konum gelmiyorsa telefonun Konum ayarının açık olduğuna ve izne bak; açık havada yeniden dene.
-- Haritalar açılmıyorsa telefonda Google Haritalar'ın kurulu olduğuna ve internetin açık olduğuna bak. “Başka harita uygulamasında aç” hiçbir şey açmıyorsa telefonda bu bağlantıyı açabilecek bir harita uygulaması yoktur.
+- Haritalar açılmıyorsa telefonda Google Haritalar'ın kurulu olduğuna ve internetin açık olduğuna bak. Rotam'ın bağlantısı tarayıcıda açılırsa durakların bir kısmı gelmeyebilir; uygulamanın kurulu olması gerekir. “Başka harita uygulamasında aç” hiçbir şey açmıyorsa telefonda bu bağlantıyı açabilecek bir harita uygulaması yoktur.
 - Bir kaydın bilgisi yanlış ya da eskiyse o kaydın altındaki “Hata bildir”e dokun.
 - Uygulamadaki bir sorunda ne olduğunu, hangi ekranda olduğunu ve sürüm numarasını bir ekran görüntüsüyle bildir.

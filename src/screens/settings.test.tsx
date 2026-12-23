@@ -310,14 +310,20 @@ describe('Kaynaklar ekranı', () => {
     }
   });
 
-  it('haritanın sokak haritası olmadığını ve üç dış bağlantıyı söyler', () => {
+  it('haritanın sokak haritası olmadığını ve dış harita bağlantılarını söyler', () => {
     const content = strings.sources.content.join(' ');
     expect(content).toContain('sokak haritası yoktur');
     const { openInMaps, directions, openInOtherMap } = strings.record;
-    for (const name of [openInMaps, directions, openInOtherMap]) {
+    for (const name of [openInMaps, directions, openInOtherMap, strings.itinerary.openInMaps]) {
       expect(content).toContain(`“${name}”`);
     }
     expect(strings.sources.data.map(({ name }) => name)).toEqual(['Natural Earth', 'OpenStreetMap', 'Wikidata']);
+  });
+
+  it('Yol üstü\'nün dayandığı veriyi söyler: il merkezleri Wikidata\'dan, il komşulukları Natural Earth çiziminden', () => {
+    const text = (name: string) => strings.sources.data.find((item) => item.name === name)?.text;
+    expect(text('Wikidata')).toMatch(/il merkezlerinin koordinatı[^.]*Yol üstü.*CC0 1\.0/);
+    expect(text('Natural Earth')).toMatch(/Yol üstü[^.]*komşulukları.*Kamu malı/);
   });
 
   it('içerikte OpenStreetMap kaynaklı kayıt olduğu için ODbL atfı var', () => {

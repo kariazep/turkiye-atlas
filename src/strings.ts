@@ -697,6 +697,16 @@ export const strings = {
           "Uygulamanın içinde sokak haritası yoktur; il ve ilçe sınırlarının çizimi ve üstünde kayıtlar vardır, bu yüzden internetsiz çalışır. Sokakları görmek için kayıt sayfasındaki “Haritalar'da aç” ya da “Başka harita uygulamasında aç”ı kullan.",
       },
       {
+        question: 'Rotam yedeğe giriyor mu?',
+        answer:
+          'Hayır. Rota yalnızca bu telefonda durur; yedek almak ya da geri yüklemek onu değiştirmez, uygulamayı silersen gider. İstek listen yedekte olduğu için rotayı yeniden kurabilirsin.',
+      },
+      {
+        question: 'Yol üstü gerçek yolu mu gösteriyor?',
+        answer:
+          'Hayır. Güzergâh il merkezlerini düz çizgiyle birleştirir; senin yolun başka illerden geçebilir. Geçmediğin ili çıkar, “İl ekle” ile geçtiğin ili ekle. Yolu ve süreyi Google Haritalar gösterir.',
+      },
+      {
         question: 'Bir bilgi yanlışsa ne yaparım?',
         answer: 'Kayıt sayfasının altındaki “Hata bildir”e dokun; bildirim için GitHub hesabı gerekir.',
       },
@@ -717,15 +727,15 @@ export const strings = {
     data: [
       {
         name: 'Natural Earth',
-        text: 'Türkiye haritasındaki il sınırlarının çizimi. Kamu malı.',
+        text: "Türkiye haritasında ve geniş görünümlerde il sınırlarının çizimi; Yol üstü'nün kullandığı il komşulukları. Kamu malı.",
       },
       {
         name: 'OpenStreetMap',
-        text: 'Yer ve mekânların bir kısmının koordinatı ve adresi; il haritalarındaki il ve ilçe sınırlarının çizimi. © OpenStreetMap katkıda bulunanlar, ODbL 1.0.',
+        text: 'Yer ve mekânların bir kısmının koordinatı ve adresi; yakın görünümlerde il ve ilçe sınırlarının çizimi. © OpenStreetMap katkıda bulunanlar, ODbL 1.0.',
       },
       {
         name: 'Wikidata',
-        text: 'Haritalardaki il merkezlerinin koordinatı. CC0 1.0.',
+        text: "Haritalardaki il merkezlerinin koordinatı; Yol üstü'nün güzergâhı bu noktalardan geçer. CC0 1.0.",
       },
     ],
     contentLabel: 'İÇERİK',
@@ -733,7 +743,7 @@ export const strings = {
       'Yer, lezzet ve mekân notları başka bir yerden kopyalanmadı; derlenen bilgiler kendi cümlelerimizle yazıldı.',
       'Her kaydın kaynakları, kaydın ayrıntısında “Kaynaklar” satırında yazar.',
       'Uygulamanın içinde sokak haritası yoktur; haritalar sınır çizimi ve kayıtların koordinatlarından oluşur.',
-      "Google Haritalar uygulamanın içinde kullanılmaz; “Haritalar'da aç” ve “Yol tarifi” yalnızca dış bağlantıdır ve Haritalar uygulamasında açılır. “Başka harita uygulamasında aç” da dış bağlantıdır; telefondaki harita uygulamana yalnızca kaydın adını ve koordinatını verir.",
+      "Google Haritalar uygulamanın içinde kullanılmaz; “Haritalar'da aç”, “Yol tarifi” ve Rotam'daki “Google Haritalar'da aç” yalnızca dış bağlantıdır ve Haritalar uygulamasında açılır. “Başka harita uygulamasında aç” da dış bağlantıdır; telefondaki harita uygulamana yalnızca kaydın adını ve koordinatını verir.",
     ],
     componentsLabel: 'AÇIK KAYNAK BİLEŞENLER',
     componentsListLabel: 'Açık kaynak bileşenler',
