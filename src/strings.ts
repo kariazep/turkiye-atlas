@@ -28,12 +28,18 @@ import { QUIZ_LENGTH, QUIZ_MIN_PROVINCES, type QuizKind } from './lib/quiz';
 import type { QuizScope } from './lib/quizState';
 import type { StatusFilter } from './lib/search';
 import type { MatchTier } from './lib/searchCore';
-import type { OwnType, RecordType, Section } from './lib/route';
-import { numberPossessive, ordinalWord, partitiveDativeWord, placeLocative, toUpperTr, yearAblative, yearGenitive, yearLocative } from './lib/turkish';
-import type { RankingKind, RecordType, Section } from './lib/route';
-import { numberPossessive, ordinalWord, partitiveDativeWord, toUpperTr, yearAblative, yearGenitive, yearLocative } from './lib/turkish';
-import type { RecordType, Section } from './lib/route';
-import { numberPossessive, ordinalWord, partitiveDativeWord, toLowerTr, toUpperTr, yearAblative, yearGenitive, yearLocative } from './lib/turkish';
+import type { OwnType, RankingKind, RecordType, Section } from './lib/route';
+import {
+  numberPossessive,
+  ordinalWord,
+  partitiveDativeWord,
+  placeLocative,
+  toLowerTr,
+  toUpperTr,
+  yearAblative,
+  yearGenitive,
+  yearLocative,
+} from './lib/turkish';
 
 // İşaret sözcüğü: yer ve mekân "Gittim", lezzet "Yedim".
 const MARK_WORDS = { yer: 'Gittim', lezzet: 'Yedim', mekan: 'Gittim' } as const satisfies Record<RecordType, string>;

@@ -59,21 +59,13 @@ export function App({ prefsController }: { prefsController?: PrefsController }) 
                       <MarkSheetProvider>
                         <IntroProvider>
                           <StatusBarScrim />
-                          <CurrentScreen />
+                          <QuizProvider>
+                            <CurrentScreen />
+                          </QuizProvider>
                         </IntroProvider>
                       </MarkSheetProvider>
                     </NavigationProvider>
                   </OwnDraftProvider>
-                  <NavigationProvider>
-                    <MarkSheetProvider>
-                      <IntroProvider>
-                        <StatusBarScrim />
-                        <QuizProvider>
-                          <CurrentScreen />
-                        </QuizProvider>
-                      </IntroProvider>
-                    </MarkSheetProvider>
-                  </NavigationProvider>
                 </MapViewProvider>
               </ProvinceViewProvider>
             </JournalViewProvider>
