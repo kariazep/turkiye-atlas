@@ -17,6 +17,7 @@ import { usePrefs } from '../lib/prefs/react';
 import { ITINERARY_ROUTE, PROVINCES_ROUTE, SETTINGS_ROUTE, sectionForType, type RecordType } from '../lib/route';
 import { KIND_FILTERS, type KindFilter } from '../lib/search';
 import { formatDateTr } from '../lib/turkish';
+import { visitDateText } from '../lib/visitDate';
 import { strings } from '../strings';
 import { kindLabel } from './recordText';
 
@@ -149,7 +150,7 @@ function VisitedRow({ entry }: { entry: JournalEntry }) {
       meta={strings.journal.entryMeta(
         provinceName(entry.plate),
         strings.sections[sectionForType(entry.type)],
-        formatDateTr(entry.latest.date),
+        visitDateText(entry.latest.date),
         entry.count,
         entry.rating,
       )}

@@ -83,7 +83,7 @@ function open(hash: string, { entries = {}, location = IDLE_STATE, content = <Cu
   const journal: JournalController = createJournalController({
     storage: createJournalStorage(adapter, () => NOW),
     now: () => NOW,
-    initialState: readyState({ schemaVersion: 2, entries }),
+    initialState: readyState({ schemaVersion: 3, entries }),
   });
   const locate = vi.fn(() => Promise.resolve({ ...CENTER, accuracy: 12, at: 0 }));
   const position = createLocationController({

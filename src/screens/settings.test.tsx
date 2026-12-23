@@ -7,10 +7,10 @@ import { getAtlas } from '../data/atlas/lookup';
 import type { AtlasFile } from '../data/atlas/types';
 import { provinces, type Province } from '../data/provinces';
 import { JournalReplaceError, LOADING_STATE, readyState, type JournalState } from '../lib/journal/controller';
-import { EMPTY_JOURNAL, addVisit, serializeJournal, type Journal } from '../lib/journal/model';
+import { EMPTY_JOURNAL, addVisit, serializeJournal, setGoal, setStampThreshold, type Journal } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
 import { readBackupFile, restorePanelInputs } from '../lib/backup/backup';
-import { v1FixtureText } from '../lib/journal/fixtures.testHelper';
+import { v1FixtureText, v2FixtureText } from '../lib/journal/fixtures.testHelper';
 import { appVersion } from '../lib/version';
 import { strings } from '../strings';
 import { JournalScreen } from './JournalScreen';
@@ -176,8 +176,16 @@ describe('Ayarlar ekranı', () => {
     expect(buttonWithText(main, strings.settings.backup)).toContain(' disabled=""');
     expect(main).toContain('>Yedeklenecek kayıt yok.</p>');
     expect(buttonWithText(main, strings.settings.restore)).not.toContain(' disabled=""');
-    const alone = renderToStaticMarkup(<BackupButton markCount={0} disabled={false} working={false} onBackup={() => {}} />);
+    const alone = renderToStaticMarkup(<BackupButton empty disabled={false} working={false} onBackup={() => {}} />);
     expect(alone).toContain(' disabled=""');
+  });
+
+  it('kaydı olmayan ama hedefi ya da eşiği olan defterde "Yedek al" etkin; "Yedeklenecek kayıt yok." yazmaz', () => {
+    for (const only of [setGoal(EMPTY_JOURNAL, 2027, 'foods', 5), setStampThreshold(EMPTY_JOURNAL, { places: 3, foods: 1 })]) {
+      const main = mainRegion(render(<SettingsScreen />, readyState(only)));
+      expect(buttonWithText(main, strings.settings.backup)).not.toContain(' disabled=""');
+      expect(main).not.toContain('Yedeklenecek kayıt yok.');
+    }
   });
 
   it('defter yüklenirken iki düğme de pasif', () => {
@@ -197,8 +205,9 @@ describe('geri yükleme onay paneli', () => {
     renderToStaticMarkup(
       <RestoreConfirmPanel
         backup={{ records: 12, visits: 14, wishes: 2, latestDate: '2026-11-03' }}
-        sourceVersion={2}
+        sourceVersion={3}
         currentCount={3}
+        replacesGoals={false}
         working={false}
         onConfirm={() => {}}
         onCancel={() => {}}
@@ -217,17 +226,26 @@ describe('geri yükleme onay paneli', () => {
     expect(buttonWithText(markup, strings.settings.cancel)).toBeDefined();
   });
 
-  it('eski biçimli yedekte çevrileceği de yazar', () => {
-    expect(panel({ sourceVersion: 1 })).toContain(`>${esc(OLD_FORMAT)}</p>`);
+  it('eski biçimli yedekte (sürüm 1 ve 2) çevrileceği de yazar', () => {
+    for (const sourceVersion of [1, 2] as const) {
+      expect(panel({ sourceVersion })).toContain(`>${esc(OLD_FORMAT)}</p>`);
+    }
+  });
+
+  const GOALS = 'Hedeflerin ve damga eşiğin de yedektekiyle değişir.';
+
+  it('hedeflerin ve eşiğin değişeceği yalnızca gerektiğinde yazar', () => {
+    expect(panel({ replacesGoals: true })).toContain(`>${esc(GOALS)}</p>`);
+    expect(panel({})).not.toContain(esc(GOALS));
   });
 
   // Seçilen dosyadan panele: ekranın izlediği yol (oku, panel girdilerini çıkar, çiz).
-  async function panelForFile(text: string): Promise<string> {
+  async function panelForFile(text: string, current = journal): Promise<string> {
     const result = await readBackupFile({ size: text.length, text: async () => text }, '2026-12-22');
     if (!result.ok) {
       throw new Error(result.error);
     }
-    return panel(restorePanelInputs(result, journal));
+    return panel(restorePanelInputs(result, current));
   }
 
   it('seçilen sürüm 1 dosyasında ek satır çıkar; özet ve defterdeki kayıt sayısı doğru', async () => {
@@ -237,7 +255,29 @@ describe('geri yükleme onay paneli', () => {
     expect(markup).toContain(esc('Defterindeki 2 kaydın yerine yedekteki 1 kayıt gelir.'));
   });
 
-  it('seçilen sürüm 2 dosyasında ek satır çıkmaz', async () => {
+  it('seçilen sürüm 2 dosyasında ek satır çıkar', async () => {
+    const markup = await panelForFile(v2FixtureText('s2-istekli.json'));
+    expect(markup).toContain(`>${esc(OLD_FORMAT)}</p>`);
+    expect(markup).toContain(esc('Yedekte: 4 kayıt, 1 ziyaret, 3 istek; en son 01.12.2026'));
+    expect(markup).not.toContain(esc(GOALS));
+  });
+
+  it('hedef cümlesi: şimdiki defterde ya da seçilen dosyada hedef veya eşik varsa', async () => {
+    const goal = setGoal(journal, 2027, 'provinces', 12);
+    const stamped = setStampThreshold(journal, { places: 3, foods: 1 });
+    for (const other of [goal, stamped]) {
+      expect(await panelForFile(serializeJournal(other))).toContain(`>${esc(GOALS)}</p>`);
+      expect(await panelForFile(serializeJournal(journal), other)).toContain(`>${esc(GOALS)}</p>`);
+    }
+    expect(await panelForFile(serializeJournal(journal))).not.toContain(esc(GOALS));
+  });
+
+  it('tarihsiz ziyaretli yedekte özet yalnızca bilinen tarihi yazar', async () => {
+    const undated: Journal = { schemaVersion: 3, entries: { 'yer:x': { visits: [{}, { rating: 5 }] } } };
+    expect(await panelForFile(serializeJournal(undated))).toContain(`>${esc('Yedekte: 1 kayıt, 2 ziyaret, 0 istek')}</p>`);
+  });
+
+  it('seçilen sürüm 3 dosyasında ek satır çıkmaz', async () => {
     const wished: Journal = { ...journal, entries: { ...journal.entries, 'yer:23-hazar-golu': { wish: '2026-12-01' } } };
     const markup = await panelForFile(serializeJournal(wished));
     expect(markup).not.toContain(esc(OLD_FORMAT));
@@ -265,6 +305,7 @@ describe('durum metinleri', () => {
     expect(restoreErrorMessage('not-json')).toBe('Bu dosya bir Türkiye Atlası yedeği değil. Hiçbir şey değişmedi.');
     expect(restoreErrorMessage('invalid-key')).toBe('Yedek bozuk: geçersiz kayıt. Hiçbir şey değişmedi.');
     expect(restoreErrorMessage('invalid-field')).toBe('Yedek bozuk: geçersiz ziyaret bilgisi. Hiçbir şey değişmedi.');
+    expect(restoreErrorMessage('invalid-goals')).toBe('Yedek bozuk: geçersiz hedef ya da damga eşiği. Hiçbir şey değişmedi.');
     expect(restoreErrorMessage('too-large')).toContain("5 MB'ı geçmez");
   });
 

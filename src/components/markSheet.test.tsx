@@ -59,7 +59,7 @@ function open(entries: Record<string, JournalRecord> = {}) {
   const controller = createJournalController({
     storage,
     now: () => NOW,
-    initialState: readyState({ schemaVersion: 2, entries }),
+    initialState: readyState({ schemaVersion: 3, entries }),
   });
   controllers.push(controller);
   return { controller, save, entries: () => controller.getState().journal.entries, undoable: () => controller.getState().undoable };
@@ -218,7 +218,7 @@ describe('durum dairesi', () => {
 
 describe('sayfanın görünümü (karar)', () => {
   const journal = {
-    schemaVersion: 2,
+    schemaVersion: 3,
     entries: {
       'yer:istek': { wish: '2026-12-01' },
       'yer:gidilen': { visits: [{ date: '2026-08-14', rating: 4 }, { date: '2025-05-03', note: 'n' }] },
@@ -542,6 +542,33 @@ describe('“Mekânı da Gittim olarak işaretle”', () => {
     expect(controller.getState()).toBe(before);
     form.step(() => click(OTHER_VENUE.name));
     expect(element('input', isBox).checked).toBe(true);
+  });
+
+  it('tarihi bilinmeyen ziyarette yalnızca mekânın hiç ziyareti yokken görünür; kapanışta mekâna tarihsiz ziyaret eklenir', () => {
+    const undated = { [foodKey]: { visits: [{ where: { venue: VENUE.id } }] } };
+    const boxIn = (entries: Record<string, JournalRecord>) =>
+      sheet(open(entries).controller, formOf('lezzet', FOOD)).markup.includes('type="checkbox"');
+    expect(boxIn(undated)).toBe(true);
+    expect(boxIn({ ...undated, [venueKey]: { wish: '2026-01-01' } })).toBe(true);
+    expect(boxIn({ ...undated, [venueKey]: visitsOf('2026-08-14') })).toBe(false);
+    expect(boxIn({ ...undated, [venueKey]: { visits: [{}] } })).toBe(false);
+    // Tarihli lezzet ziyaretinde mekânın tarihsiz ziyareti o günün ziyareti sayılmaz.
+    expect(boxIn({ ...chosen(VENUE.id), [venueKey]: { visits: [{}] } })).toBe(true);
+
+    const { controller, entries, undoable } = open({ ...undated, [venueKey]: { wish: '2026-01-01' } });
+    const form = foodForm(controller);
+    form.step(() => change('input', isBox, { checked: true }));
+    form.close();
+    expect(entries()).toStrictEqual({ ...undated, [venueKey]: { visits: [{}] } });
+    expect(undoable()?.label).toBe('visit-added');
+  });
+
+  it('tarihi bilinmeyen ziyarette mekân zaten ziyaretliyse kapanışta defter değişmez', () => {
+    const { controller, entries } = open({ [foodKey]: { visits: [{}] }, [venueKey]: visitsOf('2020-01-01') });
+    const form = foodForm(controller);
+    expect(form.step(() => click(VENUE.name))).not.toContain('type="checkbox"');
+    form.close();
+    expect(entries()[venueKey]).toEqual(visitsOf('2020-01-01'));
   });
 
   it('yanlış çipten sonra doğru çip: kapanınca yalnızca son seçilen mekân işaretlenir', () => {

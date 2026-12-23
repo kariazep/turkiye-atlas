@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 2,
+  "entries": {
+    "lezzet:23-harput-koftesi": {
+      "again": false,
+      "visits": [
+        {
+          "date": "2026-10-05",
+          "rating": 3,
+          "with": "Arkadaşlarla",
+          "where": {
+            "venue": "23-balakgazi-tesisleri"
+          },
+          "note": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+        },
+        {
+          "date": "2026-11-06",
+          "where": {
+            "text": "Evde"
+          }
+        }
+      ]
+    },
+    "mekan:23-balakgazi-tesisleri": {
+      "visits": [
+        {
+          "date": "2026-10-05"
+        }
+      ]
+    },
+    "yer:23-buzluk-magarasi": {
+      "wish": "2026-12-01"
+    },
+    "yer:23-harput-kalesi": {
+      "again": true,
+      "visits": [
+        {
+          "date": "2026-08-14",
+          "rating": 4,
+          "with": "Ailemle",
+          "note": "Örnek not: gün batımı.\nİkinci satır \"tırnaklı\", ığüşöç İĞÜŞÖÇ 🏰"
+        },
+        {
+          "date": "2025-05-03",
+          "rating": 5
+        },
+        {
+          "date": "2026-08-14",
+          "note": "Aynı gün ikinci kez."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 2,
+  "entries": {
+    "lezzet:81-ileride-gelecek": {
+      "visits": [
+        {
+          "date": "2026-02-04",
+          "where": {
+            "venue": "99-olmayan-mekan"
+          }
+        }
+      ]
+    },
+    "yer:99-hic-olmayan-yer": {
+      "again": false,
+      "visits": [
+        {
+          "date": "2026-02-03",
+          "note": "Atlasta yok."
+        }
+      ]
+    }
+  }
+}

@@ -1,4 +1,4 @@
-// Dosya doğrulamasının ortak parçaları: biçim hatası ve nesne denetimleri (iki sürümün ayrıştırıcısı da kullanır).
+// Dosya doğrulamasının ortak parçaları: biçim hatası ve nesne denetimleri (bütün sürümlerin ayrıştırıcıları kullanır).
 
 // Dosyanın neden reddedildiği. İletiler geliştirici içindir; kullanıcıya görünen metin strings.ts'tedir.
 export type JournalFormatErrorCode =
@@ -9,7 +9,9 @@ export type JournalFormatErrorCode =
   | 'invalid-mark'
   | 'invalid-date'
   | 'invalid-note'
-  | 'invalid-field';
+  | 'invalid-field'
+  // Hedefler ya da damga eşiği.
+  | 'invalid-goals';
 
 export class JournalFormatError extends Error {
   readonly code: JournalFormatErrorCode;

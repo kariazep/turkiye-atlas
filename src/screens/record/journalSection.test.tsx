@@ -52,7 +52,7 @@ function open(entries: Record<string, JournalRecord> = {}, state?: JournalState)
   const controller = createJournalController({
     storage: createJournalStorage(createMemoryAdapter(), () => NOW),
     now: () => NOW,
-    initialState: state ?? readyState({ schemaVersion: 2, entries }),
+    initialState: state ?? readyState({ schemaVersion: 3, entries }),
   });
   controllers.push(controller);
   return { controller, entries: () => controller.getState().journal.entries };

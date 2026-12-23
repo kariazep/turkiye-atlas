@@ -5,7 +5,7 @@ import { useIntro } from '../components/introContext';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
 import { readBackupFile, restorePanelInputs, summarizeJournal, type RestorePanelInputs } from '../lib/backup/backup';
 import { platformExporterDeps } from '../lib/backup/exporter';
-import { todayIso, type ParsedJournalFile } from '../lib/journal/model';
+import { JOURNAL_SCHEMA_VERSION, isEmptyJournal, todayIso, type ParsedJournalFile } from '../lib/journal/model';
 import { useJournal } from '../lib/journal/react';
 import { Link } from '../lib/navigation';
 import { restoreAndRecord, takeBackup } from '../lib/prefs/backupActions';
@@ -44,7 +44,6 @@ export function SettingsScreen() {
   const journal = useJournal();
   const { prefs, recordBackup } = usePrefs();
   const ready = journal.status === 'ready';
-  const markCount = Object.keys(journal.journal.entries).length;
   const [backupWorking, setBackupWorking] = useState(false);
   const [backupStatus, setBackupStatus] = useState<StatusLine>(null);
   const [restore, setRestore] = useState<RestoreState>({ kind: 'idle' });
@@ -118,7 +117,7 @@ export function SettingsScreen() {
         <LabelLine>{strings.settings.backupLabel}</LabelLine>
         <p className={BODY}>{strings.settings.backupIntro}</p>
         <BackupButton
-          markCount={markCount}
+          empty={isEmptyJournal(journal.journal)}
           loading={!ready}
           disabled={!ready || busy}
           working={backupWorking}
@@ -283,19 +282,19 @@ function ChoiceChips<T extends string>({
 // "Yedek al": defter boşsa pasif ve altında "Yedeklenecek kayıt yok." Defter yüklenirken düğme pasif ama bu metin
 // yazılmaz: yükleme bitmeden defter boş görünür, kayıt varken "kayıt yok" denmesin (F1-09).
 export function BackupButton({
-  markCount,
+  empty,
   loading = false,
   disabled,
   working,
   onBackup,
 }: {
-  markCount: number;
+  // Defterde kayıt, hedef ya da damga eşiği yok.
+  empty: boolean;
   loading?: boolean;
   disabled: boolean;
   working: boolean;
   onBackup: () => void;
 }) {
-  const empty = markCount === 0;
   return (
     <>
       <button type="button" disabled={disabled || empty} onClick={onBackup} className={`mt-2 ${PRIMARY_BUTTON}`}>
@@ -311,6 +310,7 @@ export function RestoreConfirmPanel({
   backup,
   sourceVersion,
   currentCount,
+  replacesGoals,
   working,
   onConfirm,
   onCancel,
@@ -331,7 +331,8 @@ export function RestoreConfirmPanel({
         )}
       </p>
       <p className={BODY}>{strings.settings.confirmBody(currentCount, backup.records)}</p>
-      {sourceVersion === 1 ? <p className={BODY}>{strings.settings.confirmOldFormat}</p> : null}
+      {replacesGoals ? <p className={BODY}>{strings.settings.confirmGoals}</p> : null}
+      {sourceVersion < JOURNAL_SCHEMA_VERSION ? <p className={BODY}>{strings.settings.confirmOldFormat}</p> : null}
       <p className={BODY_MUTED}>{strings.settings.confirmSafety}</p>
       <div className="flex items-center gap-6">
         <button type="button" disabled={working} onClick={onConfirm} className={`flex-1 ${PRIMARY_BUTTON}`}>

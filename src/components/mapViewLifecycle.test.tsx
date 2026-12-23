@@ -95,7 +95,7 @@ let controller: JournalController;
 function start(patch: Partial<View> = {}, store: MapViewStore = createMapViewStore()) {
   controller = createJournalController({
     storage: createJournalStorage(createMemoryAdapter()),
-    initialState: readyState({ schemaVersion: 2, entries: {} }),
+    initialState: readyState({ schemaVersion: 3, entries: {} }),
   });
   const unmount = mount(
     <JournalProvider controller={controller}>

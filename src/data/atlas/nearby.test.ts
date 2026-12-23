@@ -103,7 +103,7 @@ describe('Yakınımda derlemesi (sahte iki il)', () => {
 describe('Yakınımda süzgeci', () => {
   const items = nearbyRecords(ORIGIN, 20, fakeSource);
   const journal: Journal = {
-    schemaVersion: 2,
+    schemaVersion: 3,
     entries: {
       'yer:a-1km': { visits: [{ date: '2026-01-01' }] },
       'yer:b-2km': { wish: '2026-01-01' },

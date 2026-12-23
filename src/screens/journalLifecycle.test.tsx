@@ -56,7 +56,7 @@ function CaptureSheet() {
 function start(entries: Entries, hash: string, load = false) {
   const storage = createJournalStorage(createMemoryAdapter(), () => NOW);
   const save = vi.spyOn(storage, 'save');
-  const journal = { schemaVersion: 2, entries } as const;
+  const journal = { schemaVersion: 3, entries } as const;
   let resolveLoad = () => {};
   vi.spyOn(storage, 'load').mockReturnValue(
     new Promise((resolve) => {

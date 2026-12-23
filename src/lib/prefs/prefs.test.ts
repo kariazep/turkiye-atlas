@@ -1,6 +1,19 @@
 // Cihaz ayarları dosyasının saf işlevleri: alan alan okuma, defter özeti ve son yedeğin durumu.
 import { describe, expect, it } from 'vitest';
-import { EMPTY_JOURNAL, addVisit, setAgain, setWish, todayIso, updateVisit, type Journal } from '../journal/model';
+import { V2_FIXTURE_NAMES, v2FixtureText, type V2FixtureName } from '../journal/fixtures.testHelper';
+import {
+  EMPTY_JOURNAL,
+  addVisit,
+  parseJournalFile,
+  serializeJournal,
+  setAgain,
+  setGoal,
+  setStampThreshold,
+  setWish,
+  todayIso,
+  updateVisit,
+  type Journal,
+} from '../journal/model';
 import {
   DEFAULT_APPEARANCE,
   EMPTY_PREFS,
@@ -253,9 +266,49 @@ describe('defter özeti', () => {
       patch({ note: 'Örnek not.' }),
       setAgain(journal, 'lezzet', '23-harput-koftesi', true),
       setWish(journal, 'yer', '23-hazar-golu', true, TODAY),
+      patch({ date: null }),
+      setGoal(journal, 2026, 'foods', 5),
+      setStampThreshold(journal, { places: 3, foods: 1 }),
       EMPTY_JOURNAL,
     ];
     expect(new Set(variants.map(fingerprint)).size).toBe(variants.length);
+  });
+});
+
+// Son yedek kaydı 1.12.0'da yazılmış, defter sonradan yeni biçime geçmiş.
+describe('1.12.0 yedeğinin özeti', () => {
+  // 1.12.0'ın kendi fingerprint'inin bu örnek dosyalar için verdiği değerler.
+  const PRINTS: Record<V2FixtureName, string> = {
+    's2-bos.json': '5b805308',
+    's2-istekli.json': 'b9702bc8',
+    's2-cok-ziyaretli.json': '3b320682',
+    's2-ileri-tarih.json': 'b45fd5a9',
+    's2-atlasta-olmayan.json': 'f40e3e73',
+    's2-alinir.json': '43d8c00c',
+  };
+  // 1.12.0'ın yazdığı ayar dosyası.
+  const PREFS_TEXT = '{\n  "schemaVersion": 1,\n  "backup": {\n    "on": "2026-12-10",\n    "fingerprint": "3b320682"\n  }\n}\n';
+  // Geçiş görmüş, yeni biçimde kaydedilip yeniden açılmış defter.
+  const reopened = (name: V2FixtureName) => parseJournalFile(serializeJournal(parseJournalFile(v2FixtureText(name)).journal)).journal;
+
+  it('geçişten sonra da aynıdır: içerik değişmediyse defter “yedekle aynı”', () => {
+    for (const name of V2_FIXTURE_NAMES) {
+      expect(fingerprint(reopened(name)), name).toBe(PRINTS[name]);
+    }
+    expect(backupStatus(parsePrefs(PREFS_TEXT), reopened('s2-cok-ziyaretli.json'), TODAY)).toEqual({ kind: 'same', days: 12 });
+  });
+
+  it('hedef, eşik ya da silinen tarih “değişiklik var” yapar; hedef kalkınca yeniden aynıdır', () => {
+    const current = reopened('s2-cok-ziyaretli.json');
+    const withGoal = setGoal(current, 2027, 'provinces', 12);
+    for (const changed of [
+      withGoal,
+      setStampThreshold(current, { places: 3, foods: 3 }),
+      updateVisit(current, 'yer', '23-harput-kalesi', 0, { date: null }, TODAY),
+    ]) {
+      expect(backupStatus(parsePrefs(PREFS_TEXT), changed, TODAY).kind).toBe('changed');
+    }
+    expect(backupStatus(parsePrefs(PREFS_TEXT), setGoal(withGoal, 2027, 'provinces', null), TODAY).kind).toBe('same');
   });
 });
 

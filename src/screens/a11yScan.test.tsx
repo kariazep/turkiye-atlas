@@ -93,7 +93,7 @@ const SHOP = '23-elazig-kapali-carsi';
 const [VENUE] = venuesForFood(atlas, FOOD);
 
 const full: Journal = {
-  schemaVersion: 2,
+  schemaVersion: 3,
   entries: {
     [`yer:${PLACE}`]: {
       visits: [
@@ -376,7 +376,7 @@ const SHEETS: Case[] = [
   [
     'lezzet formu, mekân kutusuyla',
     draw(<JournalScreen />, {
-      journal: readyState({ schemaVersion: 2, entries: { [`lezzet:${FOOD}`]: full.entries[`lezzet:${FOOD}`] } }),
+      journal: readyState({ schemaVersion: 3, entries: { [`lezzet:${FOOD}`]: full.entries[`lezzet:${FOOD}`] } }),
       sheet: formOf('lezzet', FOOD, false, true),
     }),
   ],
@@ -465,7 +465,7 @@ const PARTS: Case[] = [
   [
     'geri yükleme onayı',
     draw(
-      <RestoreConfirmPanel backup={summarizeJournal(full)} sourceVersion={1} currentCount={3} working={false} onConfirm={noop} onCancel={noop} />,
+      <RestoreConfirmPanel backup={summarizeJournal(full)} sourceVersion={1} currentCount={3} replacesGoals working={false} onConfirm={noop} onCancel={noop} />,
     ),
   ],
   ['ziyaret silme onayı', draw(<DeleteVisit isArmed={() => true} now={() => 0} onDelete={noop} initialConfirming />)],
@@ -728,6 +728,11 @@ describe('adlar ve başlıklar', () => {
       expect(icon.attrs['aria-hidden']).toBe('true');
       expect(textOf(icon.parent as Element)).toBe(kind);
     }
+  });
+
+  it.each(ALL)('%s: hiçbir yazıda ve okunuşta eksik değerin izi yok', (_state, root) => {
+    const shown = [root, ...descendants(root)].flatMap(({ attrs, children }) => [...Object.values(attrs), ...children.filter((child) => typeof child === 'string')]);
+    expect(shown.filter((text) => /undefined|\bNaN\b|\bnull\b/.test(text))).toEqual([]);
   });
 
   it.each(FULL)('%s: tek h1 vardır, başlık düzeyi atlanmaz', (_state, root) => {

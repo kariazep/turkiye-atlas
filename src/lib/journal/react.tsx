@@ -86,6 +86,8 @@ export function useJournal(): JournalApi {
     removeVisit: controller.removeVisit,
     setAgain: controller.setAgain,
     setVisitVenue: controller.setVisitVenue,
+    setGoal: controller.setGoal,
+    setStampThreshold: controller.setStampThreshold,
     undo: controller.undo,
     dismissUndo: controller.dismissUndo,
     flush: controller.flush,

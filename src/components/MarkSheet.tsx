@@ -29,6 +29,7 @@ import { useNavigation } from '../lib/navigation';
 import { closeDialog, openDialog, registerOverlay, rescueFocus } from '../lib/overlay';
 import { sameRoute, type RecordType } from '../lib/route';
 import { formatDateTr } from '../lib/turkish';
+import { visitDateText } from '../lib/visitDate';
 import { strings } from '../strings';
 import { CHIP_WRAP, Chip } from './Chip';
 import {
@@ -327,7 +328,7 @@ export function RecordActions({ type, view, onVisit, onWish, onOpenRecord }: Rec
     return (
       <>
         <p className="mt-1 font-sans text-meta text-ink-muted">
-          {strings.mark.lastVisit(formatDateTr(view.date), view.rating, view.count)}
+          {strings.mark.lastVisit(visitDateText(view.date), view.rating, view.count)}
         </p>
         <div className="mt-4 flex flex-col gap-2">
           <button type="button" disabled={!view.canAdd} onClick={onVisit} className={PRIMARY_BUTTON}>
@@ -415,7 +416,7 @@ function VisitForm({
           id={`${baseId}-date`}
           type="date"
           max={today}
-          value={visit.date}
+          value={visit.date ?? ''}
           onChange={(event) => update({ date: event.target.value })}
           className={LINE_INPUT}
         />

@@ -2,7 +2,7 @@
 // seçimlerini, tanıtımın görüldüğünü, son aramaları ve Rotam'ı (savedRoute.ts) tutar. Son aramalar ve rota kişisel
 // içeriktir: yalnızca telefonda durur; dosya yedeğe girmez. Anlaşılmayan içerik hata değildir: geçersiz alan tek başına atılır, bozuk dosya boş ayar
 // sayılır, sonraki yazmada dosya baştan yazılır.
-import { isCalendarDate, serializeJournal, type Journal } from '../journal/model';
+import { isCalendarDate, journalContentText, type Journal } from '../journal/model';
 import { foldTr, queryWords } from '../search';
 import { EMPTY_ROUTE, parseSavedRoute, type SavedRoute } from './savedRoute';
 
@@ -218,9 +218,10 @@ export function fnv1a(text: string): string {
   return (hash >>> 0).toString(16).padStart(8, '0');
 }
 
-// Defterin özeti. Yalnızca "değişti mi" sorusu içindir; güvenlik amacı yoktur.
+// Defterin özeti. Yalnızca "değişti mi" sorusu içindir; güvenlik amacı yoktur. Dosya biçiminin sürümünden bağımsızdır:
+// uygulama güncellenince içeriği aynı kalan defter "değişmiş" görünmez.
 export function fingerprint(journal: Journal): string {
-  return fnv1a(serializeJournal(journal));
+  return fnv1a(journalContentText(journal));
 }
 
 export interface BackupStatus {

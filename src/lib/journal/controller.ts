@@ -19,11 +19,15 @@ import {
   linkVenueVisit,
   removeVisit,
   setAgain,
+  setGoal,
+  setStampThreshold,
   setWish,
   todayIso,
   updateVisit,
   visitCount,
+  type GoalKind,
   type Journal,
+  type StampThreshold,
   type VisitPatch,
 } from './model';
 import type { JournalStorage, Recovery } from './storage';
@@ -79,8 +83,12 @@ export interface JournalController {
   updateVisit(type: RecordType, id: string, index: number, patch: VisitPatch): void;
   removeVisit(type: RecordType, id: string, index: number): void;
   setAgain(type: RecordType, id: string, value: boolean | null): void;
-  // Lezzetin tadıldığı mekânı seçer; markVenue ise mekâna da aynı tarihle ziyaret ekler (tek değişiklik).
+  // Lezzetin tadıldığı mekânı seçer; markVenue ise mekâna da aynı tarihle (tarihsizse tarihsiz) ziyaret
+  // ekler (tek değişiklik).
   setVisitVenue(type: RecordType, id: string, index: number, venueId: string, markVenue: boolean): void;
+  // Yılın hedefini koyar ya da (null) kaldırır.
+  setGoal(year: number, kind: GoalKind, value: number | null): void;
+  setStampThreshold(threshold: StampThreshold): void;
   // Saklanan defteri geri koyar ve hemen kaydeder; saklanan yoksa bir şey yapmaz.
   undo(): void;
   // Saklananı siler; defter değişmez.
@@ -307,6 +315,18 @@ export function createJournalController({
       const next = markVenue ? linkVenueVisit(chosen, venueId, visit.date) : chosen;
       const added = next !== chosen ? undoableNow('visit-added') : null;
       change(next, false, undoableOfVisit(entryKey(type, id), index) ?? added);
+    },
+
+    setGoal(year, kind, value) {
+      if (ready()) {
+        change(setGoal(state.journal, year, kind, value), false);
+      }
+    },
+
+    setStampThreshold(threshold) {
+      if (ready()) {
+        change(setStampThreshold(state.journal, threshold), false);
+      }
     },
 
     undo() {

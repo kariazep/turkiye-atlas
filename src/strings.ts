@@ -318,6 +318,8 @@ export const strings = {
     wishedLabel: (name: string) => `${name}: istek listende, seçenekleri aç`,
     markedLabel: (name: string, type: RecordType) => `${name}: ${MARK_VERBS[type]} olarak işaretli, seçenekleri aç`,
     dateLabel: 'TARİH',
+    // Tarihi olmayan ziyarette tarihin yerine yazılır.
+    unknownDate: 'Tarihi bilinmiyor',
     noteLabel: 'NOT',
     notePlaceholder: 'Kısa bir not düş',
     // İşaret sayfası.
@@ -612,6 +614,7 @@ export const strings = {
       'future-date': 'Yedek bozuk: bugünden sonraki bir tarih var.',
       'invalid-note': 'Yedek bozuk: geçersiz not.',
       'invalid-field': 'Yedek bozuk: geçersiz ziyaret bilgisi.',
+      'invalid-goals': 'Yedek bozuk: geçersiz hedef ya da damga eşiği.',
     } satisfies Record<BackupError, string>,
     restoreRejected: 'Hiçbir şey değişmedi.',
     confirmTitle: 'Yedeği geri yükle',
@@ -621,7 +624,9 @@ export const strings = {
     // "Defterindeki 3 kaydın yerine yedekteki 12 kayıt gelir."
     confirmBody: (current: number, backup: number) =>
       `Defterindeki ${current} kaydın yerine yedekteki ${backup} kayıt gelir.`,
-    // Yalnızca sürüm 1 yedeğinde.
+    // Yalnızca şimdiki defterde ya da yedekte hedef veya damga eşiği varken.
+    confirmGoals: 'Hedeflerin ve damga eşiğin de yedektekiyle değişir.',
+    // Yalnızca önceki biçimlerde yazılmış yedekte.
     confirmOldFormat: 'Bu yedek eski biçimde; yeni biçime çevrilerek yüklenir.',
     confirmSafety: 'Şimdiki defterin ayrı bir kopya olarak uygulamada saklanır.',
     confirm: 'Geri yükle',

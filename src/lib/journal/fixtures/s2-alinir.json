@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "entries": {
+    "alinir:23-ornek-urun": {
+      "visits": [
+        {
+          "date": "2026-02-02",
+          "rating": 5,
+          "note": "Örnek."
+        }
+      ]
+    },
+    "yer:23-harput-kalesi": {
+      "visits": [
+        {
+          "date": "2026-02-02"
+        }
+      ]
+    }
+  }
+}

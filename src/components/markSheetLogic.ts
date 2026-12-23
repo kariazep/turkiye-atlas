@@ -4,8 +4,10 @@ import type { JournalController } from '../lib/journal/controller';
 import {
   MAX_VISITS,
   getEntry,
+  hasVenueVisit,
   lastRating,
   latestVisit,
+  visitCount,
   type Journal,
   type Rating,
   type Visit,
@@ -23,7 +25,8 @@ export interface SheetTarget {
 export type SheetView =
   | { kind: 'unmarked' }
   | { kind: 'wished'; wish: string }
-  | { kind: 'visited'; date: string; rating: Rating | undefined; count: number; canAdd: boolean }
+  // date yoksa ziyaretin tarihi bilinmiyordur.
+  | { kind: 'visited'; date: string | undefined; rating: Rating | undefined; count: number; canAdd: boolean }
   | { kind: 'form'; index: number; visit: Visit; isNew: boolean; markVenue?: boolean };
 
 // Formun ziyareti defterde yoksa kaydın durumu gösterilir.
@@ -57,18 +60,17 @@ export function toggledRating(current: Rating | undefined, tapped: Rating): Rati
 }
 
 // "Mekânı da Gittim olarak işaretle" kutusu yalnızca mekânın o tarihte ziyareti yoksa ve ziyaret sınırı dolmadıysa
-// görünür.
-export function showsVenueBox(journal: Journal, venueId: string, date: string): boolean {
-  const visits = getEntry(journal, 'mekan', venueId)?.visits ?? [];
-  return visits.length < MAX_VISITS && !visits.some((visit) => visit.date === date);
+// görünür. Lezzetin tarihi bilinmiyorsa (undefined) yalnızca mekânın hiç ziyareti yokken görünür.
+export function showsVenueBox(journal: Journal, venueId: string, date: string | undefined): boolean {
+  return visitCount(journal, 'mekan', venueId) < MAX_VISITS && !hasVenueVisit(journal, venueId, date);
 }
 
 export function withVenueMark(target: SheetTarget, on: boolean): SheetTarget {
   return target.form ? { ...target, form: { ...target.form, markVenue: on } } : target;
 }
 
-// Sayfa kapanırken: kutu görünür ve açıksa seçili mekân ziyaretin son tarihiyle işaretlenir. Seçim anında değil
-// kapanışta yapılır ki yanlış çip ya da sonradan değişen tarih mekânda yanlış ziyaret bırakmasın.
+// Sayfa kapanırken: kutu görünür ve açıksa seçili mekân ziyaretin son tarihiyle (tarihsizse tarihsiz) işaretlenir.
+// Seçim anında değil kapanışta yapılır ki yanlış çip ya da sonradan değişen tarih mekânda yanlış ziyaret bırakmasın.
 export function markVenueOnClose(
   api: Pick<JournalController, 'setVisitVenue'> & { journal: Journal },
   target: SheetTarget,

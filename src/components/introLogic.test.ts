@@ -5,7 +5,7 @@ import { EMPTY_PREFS, type Prefs } from '../lib/prefs/prefs';
 import { strings } from '../strings';
 import { shouldShowIntro } from './introLogic';
 
-const journalWith = (key: string, record: JournalRecord): Journal => ({ schemaVersion: 2, entries: { [key]: record } });
+const journalWith = (key: string, record: JournalRecord): Journal => ({ schemaVersion: 3, entries: { [key]: record } });
 const empty = readyState(EMPTY_JOURNAL);
 
 describe('tanıtım kendiliğinden açılsın mı', () => {

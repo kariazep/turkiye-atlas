@@ -1,4 +1,4 @@
-// Defter şeması sürüm 1 (uygulama 1.8.0 ve öncesi): yalnızca okunur, artık yazılmaz. Kurallar donmuştur; sürüm 2'nin
+// Defter şeması sürüm 1 (uygulama 1.8.0 ve öncesi): yalnızca okunur, artık yazılmaz. Kurallar donmuştur; sonraki sürümlerin
 // sabitleri ya da türleri değişse de eski dosya aynı kurallarla okunmalıdır, bu yüzden değerler burada ayrıca durur.
 // Dosya biçimi:
 // { "schemaVersion": 1, "marks": { "<tür>:<kimlik>": { "date": "YYYY-AA-GG", "note": "..." } } }

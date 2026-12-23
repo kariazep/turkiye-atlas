@@ -105,7 +105,7 @@ async function start({ route, entries = wishes(...FROM_FIRST), located = false, 
   await prefs.load();
   const journal: JournalController = createJournalController({
     storage: createJournalStorage(createMemoryAdapter()),
-    initialState: readyState({ schemaVersion: 2, entries }),
+    initialState: readyState({ schemaVersion: 3, entries }),
   });
   const source = { check: vi.fn(() => Promise.resolve('granted' as const)), locate: vi.fn(() => Promise.resolve({ ...CENTER, accuracy: 12 })) };
   const location = createLocationController({

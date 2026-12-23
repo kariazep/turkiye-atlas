@@ -7,6 +7,7 @@ import type { AtlasFile, AtlasFood, AtlasPlace, AtlasVenue } from '../../data/at
 import type { ProvinceProgress } from '../progress';
 import type { RecordType } from '../route';
 import { compareTr } from '../turkish';
+import { newestFirst } from './dates';
 import {
   getEntry,
   isVisited,
@@ -44,12 +45,12 @@ export type JournalEntry = IndexedRecord & { key: string; latest: Visit; count: 
 // İstekli kayıt. wish: isteğin eklendiği gün.
 export type WishEntry = IndexedRecord & { key: string; wish: string };
 
-// Bir mekânda tadılan lezzet. date: o mekândaki en yeni ziyaretin tarihi.
+// Bir mekânda tadılan lezzet. date: o mekândaki en yeni ziyaretin tarihi; hepsi tarihsizse undefined.
 export interface VenueTasting {
   key: string;
   plate: number;
   record: AtlasFood;
-  date: string;
+  date: string | undefined;
 }
 
 // Atlas kaynağı başına bir kez kurulan "tür:kimlik" → kayıt dizini.
@@ -125,12 +126,12 @@ function resolveWished(journal: Journal, source: AtlasSource): WishEntry[] {
   });
 }
 
-// Liste sırası: en yeni tarih önce, aynı günde ada göre Türkçe sıra.
-function byDateThenName<T extends { key: string; record: { name: string } }>(dateOf: (entry: T) => string) {
+// Liste sırası: en yeni tarih önce, tarihi bilinmeyenler sonda; aynı günde ve tarihsizler arasında ada göre Türkçe sıra.
+function byDateThenName<T extends { key: string; record: { name: string } }>(dateOf: (entry: T) => string | undefined) {
   return (a: T, b: T): number => {
-    const [dateA, dateB] = [dateOf(a), dateOf(b)];
-    if (dateA !== dateB) {
-      return dateA < dateB ? 1 : -1;
+    const byDate = newestFirst(dateOf(a), dateOf(b));
+    if (byDate !== 0) {
+      return byDate;
     }
     const byName = compareTr(a.record.name, b.record.name);
     return byName !== 0 ? byName : a.key < b.key ? -1 : a.key > b.key ? 1 : 0;
@@ -187,8 +188,8 @@ export function venueTastings(journal: Journal, venueId: string, source: AtlasSo
 
 const MAX_WITH_SUGGESTIONS = 6;
 
-// En son kullanılan farklı “kiminle” değerleri: ziyaret tarihine göre yeniden eskiye; aynı günde kayıt anahtarının
-// sırası, aynı kayıtta sonra eklenen önce.
+// En son kullanılan farklı “kiminle” değerleri: ziyaret tarihine göre yeniden eskiye, tarihi bilinmeyenler sonda; aynı
+// günde (ve tarihsizler arasında) kayıt anahtarının sırası, aynı kayıtta sonra eklenen önce.
 export function withSuggestions(journal: Journal): string[] {
   const values = Object.keys(journal.entries)
     .sort()
@@ -197,7 +198,7 @@ export function withSuggestions(journal: Journal): string[] {
       return parsed && parsed.type !== 'alinir' ? sortedVisits(journal, parsed.type, parsed.id) : [];
     })
     // Sıralama kararlıdır: eşit tarihte yukarıdaki düzen korunur.
-    .sort((a, b) => (a.visit.date === b.visit.date ? 0 : a.visit.date < b.visit.date ? 1 : -1))
+    .sort((a, b) => newestFirst(a.visit.date, b.visit.date))
     .flatMap(({ visit }) => visit.with ?? []);
   return [...new Set(values)].slice(0, MAX_WITH_SUGGESTIONS);
 }

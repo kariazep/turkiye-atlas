@@ -174,11 +174,11 @@ describe('durumlar: Ayarlar yüklenirken', () => {
 
   it('BackupButton: yüklenirken metin yok, yüklenmiş boş defterde var, dolu defterde yok', () => {
     const noop = () => {};
-    const loading = renderToStaticMarkup(<BackupButton markCount={0} loading disabled working={false} onBackup={noop} />);
+    const loading = renderToStaticMarkup(<BackupButton empty loading disabled working={false} onBackup={noop} />);
     expect(loading).not.toContain(esc(strings.settings.backupEmpty));
-    const empty = renderToStaticMarkup(<BackupButton markCount={0} disabled={false} working={false} onBackup={noop} />);
+    const empty = renderToStaticMarkup(<BackupButton empty disabled={false} working={false} onBackup={noop} />);
     expect(empty).toContain(esc(strings.settings.backupEmpty));
-    const full = renderToStaticMarkup(<BackupButton markCount={3} disabled={false} working={false} onBackup={noop} />);
+    const full = renderToStaticMarkup(<BackupButton empty={false} disabled={false} working={false} onBackup={noop} />);
     expect(full).not.toContain(esc(strings.settings.backupEmpty));
   });
 });
