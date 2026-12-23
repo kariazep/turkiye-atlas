@@ -1,6 +1,7 @@
 // Yalnızca testlerin kullandığı erişilebilirlik taramaları: çizilen ağaca ve sınıf adlarına bakar. Gerçek ekran
 // ölçüsünü, taşmayı ve ekran okuyucunun okuyuşunu ölçemez; onlar telefonda denenir.
 import { BUY_ICON_PATHS, FOOD_ICON_PATHS, PLACE_ICON_PATHS, VENUE_ICON_PATHS } from '../components/kindIconPaths';
+import { MIN_MARK_DISTANCE } from '../lib/map/constants';
 import { strings } from '../strings';
 import type { FakeNode } from './dom.testHelper';
 
@@ -57,9 +58,14 @@ export function parseMarkup(markup: string): Element {
   return root;
 }
 
-// Taklit belgedeki (dom.testHelper) ağacın aynı biçimdeki kopyası.
+// Taklit belgedeki (dom.testHelper) ağacın aynı biçimdeki kopyası; react-dom'un öğeye yazdığı stil de aktarılır.
 export function fromFake(node: FakeNode, parent: Element | null = null): Element {
-  const element: Element = { tag: node.nodeName.toLowerCase(), attrs: Object.fromEntries(node.attributes), children: [], parent };
+  const attrs = Object.fromEntries(node.attributes);
+  const style = Object.entries(node.style).filter(([, value]) => typeof value === 'string' && value !== '');
+  if (style.length > 0) {
+    attrs.style = style.map(([name, value]) => `${name}:${String(value)}`).join(';');
+  }
+  const element: Element = { tag: node.nodeName.toLowerCase(), attrs, children: [], parent };
   element.children = node.childNodes.map((child) => (child.nodeType === 3 ? child.textContent : fromFake(child, element)));
   return element;
 }
@@ -147,6 +153,25 @@ export function widthProblems(root: Element): string[] {
     return ['button', 'a'].includes(item.tag) && length > 0 && length <= SHORT_TEXT && !classesOf(item).some((name) => WIDTH_CLASS.test(name));
   });
   return narrow.map(describeElement);
+}
+
+// Haritadaki işaretler: çerçevede yüzdeyle konumlanan düğmeler. Merkezleri birbirine en az hedef kadar uzaktır.
+export function mapMarks(root: Element): Element[] {
+  return descendants(root).filter(({ tag, attrs }) => tag === 'button' && /^left:[\d.]+%;top:[\d.]+%$/.test(attrs.style ?? ''));
+}
+
+export function markDistanceProblems(root: Element): string[] {
+  const placed = mapMarks(root).map((mark) => {
+    const [width, height] = [...(mark.parent?.attrs.style ?? '').matchAll(/\d+/g)].map(Number);
+    const [left, top] = [...mark.attrs.style.matchAll(/[\d.]+/g)].map(Number);
+    return { mark, x: (left / 100) * width, y: (top / 100) * height };
+  });
+  return placed.flatMap((a, index) =>
+    placed
+      .slice(index + 1)
+      .filter((b) => !(Math.hypot(a.x - b.x, a.y - b.y) >= MIN_MARK_DISTANCE - 1e-6))
+      .map((b) => `${describeElement(a.mark)} · ${describeElement(b.mark)}`),
+  );
 }
 
 /* Adlar */

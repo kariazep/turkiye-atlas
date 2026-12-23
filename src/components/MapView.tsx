@@ -4,7 +4,7 @@ import type { Coordinates } from '../lib/distance';
 import { entryKey } from '../lib/journal/model';
 import { TEXT_SCALES } from '../lib/map/constants';
 import { groundPlates, resolveGround, type GroundRequest } from '../lib/map/ground';
-import { toMapItems, type MapItem } from '../lib/map/items';
+import { recordPosition, toMapItems, type MapItem } from '../lib/map/items';
 import { circleShape, coordinatesToPixel, isInFrame, linePoints, mapScene, type MapCircle } from '../lib/map/scene';
 import { scaleBar, type Box, type Frame, type MapView as View } from '../lib/map/view';
 import { clearZoom, emptyZoom, isSelected, layoutMap, syncZoom, tapMark, zoomOut, type PlacedMark, type ZoomState } from '../lib/map/zoom';
@@ -60,11 +60,8 @@ interface MapViewProps<T extends MapEntry> {
 const percent = (part: number, whole: number) => `${(part / whole) * 100}%`;
 const NOTE = 'font-sans text-meta text-ink-muted';
 
-// Lezzette konum alanı yoktur.
 function locate<T extends MapEntry>(entry: T) {
-  const { type, record } = entry.found;
-  const { lat, lon } = type === 'lezzet' ? { lat: null, lon: null } : record;
-  return { name: record.name, lat, lon, entry };
+  return { name: entry.found.record.name, ...recordPosition(entry.found), entry };
 }
 type Located<T extends MapEntry> = ReturnType<typeof locate<T>>;
 

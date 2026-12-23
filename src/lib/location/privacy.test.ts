@@ -21,6 +21,7 @@ function importsOf(code: string): string[] {
 // Faz 13'te eklenen, ekran olmayan modüller; konum gerekiyorsa işleve dışarıdan verilir.
 const PURE_MODULES = [
   '/src/components/MapView.tsx',
+  '/src/components/ViewToggle.tsx',
   '/src/components/filterText.ts',
   '/src/components/map/MapGround.tsx',
   '/src/components/map/MapLegend.tsx',
@@ -47,6 +48,7 @@ const PURE_MODULES = [
   '/src/lib/provinceViewState.tsx',
   '/src/lib/searchCore.ts',
   '/src/lib/searchFilters.ts',
+  '/src/screens/province/ProvinceMap.tsx',
 ];
 
 const locationModules = Object.entries(sources).filter(([path]) => path.startsWith('/src/lib/location/'));

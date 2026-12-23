@@ -17,8 +17,30 @@ describe('harita görünümü deposu', () => {
     unsubscribe();
     store.setZoom('bir', two);
     expect(listener).toHaveBeenCalledTimes(2);
-    expect(INITIAL_MAP_VIEW).toEqual({ zooms: {} });
+    expect(INITIAL_MAP_VIEW).toEqual({ zooms: {}, sectionViews: {}, nearbyView: 'list', mapProvince: null });
     expect(createMapViewStore().getState()).toEqual(INITIAL_MAP_VIEW);
+  });
+
+  it('görünüm seçimi bölüme göre ayrıdır; Yakınımda ve seçili il kendi alanındadır, değişmeyen yazım haber vermez', () => {
+    const store = createMapViewStore();
+    const listener = vi.fn();
+    store.subscribe(listener);
+    store.setSectionView('gezilecek', 'list');
+    store.setNearbyView('list');
+    store.setMapProvince(null);
+    expect(listener).not.toHaveBeenCalled();
+    expect(store.getState()).toEqual(INITIAL_MAP_VIEW);
+    for (let time = 0; time < 2; time += 1) {
+      store.setSectionView('gezilecek', 'map');
+      store.setNearbyView('map');
+      store.setMapProvince(23);
+    }
+    expect(listener).toHaveBeenCalledTimes(3);
+    expect(store.getState()).toEqual({ zooms: {}, sectionViews: { gezilecek: 'map' }, nearbyView: 'map', mapProvince: 23 });
+    store.setSectionView('mekanlar', 'map');
+    store.setSectionView('gezilecek', 'list');
+    store.setMapProvince(null);
+    expect(store.getState()).toMatchObject({ sectionViews: { gezilecek: 'list', mekanlar: 'map' }, mapProvince: null });
   });
 
   it('sağlayıcı olmadan boş depo gibi çalışır', () => {

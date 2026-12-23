@@ -128,8 +128,8 @@ function drawingOf({ ground, view, frame, points, district = null, namedPlates =
       return {
         areas: visible.map(({ plate }) => provinceShape(plate)),
         outlines: [],
-        anchors: visible
-          .toSorted((a, b) => rank(a.plate) - rank(b.plate))
+        anchors: [...visible]
+          .sort((a, b) => rank(a.plate) - rank(b.plate))
           .map(({ plate, lx, ly }) => {
             const center = provinceCenter(plate, view);
             // Merkezi görünmeyen ilin adı, görünüyorsa çokgeninin iç noktasına yazılır.

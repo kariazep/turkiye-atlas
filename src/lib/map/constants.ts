@@ -17,5 +17,7 @@ export const MIN_MARK_DISTANCE = 44;
 
 // Üyeleri birbirine bundan yakın kümeye yaklaşılmaz, üyeler listelenir (km).
 export const LIST_SPREAD_KM = 0.3;
+// Çizimi olmayan ilçenin haritası en az bu kadar geniştir (km).
+export const MIN_DISTRICT_KM = 5;
 // Görünüme sığdırılan kutunun en küçük kenarı (harita birimi; 1 birim yaklaşık 1,7 km).
 export const MIN_BOX_UNITS = 0.2;

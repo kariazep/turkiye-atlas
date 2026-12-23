@@ -1,7 +1,8 @@
 // Kayıtlardan harita öğeleri ve il haritasının taban kutusu (saf işlevler).
 import { toMapPoint, turkeyMap } from '../../data/turkeyMap.ts';
 import type { Locatable } from '../distance.ts';
-import { pathBox, pointsBox, unionBoxes, type Box, type XY } from './view.ts';
+import { MIN_DISTRICT_KM } from './constants.ts';
+import { atLeastWide, pathBox, pointsBox, unionBoxes, type Box, type XY } from './view.ts';
 
 export interface LocatableRecord extends Locatable {
   readonly id: string;
@@ -17,6 +18,15 @@ export interface MapItem<T = unknown> {
   readonly x: number;
   readonly y: number;
   readonly record: T;
+}
+
+// Atlas kaydı (AtlasRecordRef); lezzette konum alanı yoktur.
+interface RecordRef {
+  readonly record: { readonly name: string; readonly lat?: number | null; readonly lon?: number | null };
+}
+
+export function recordPosition({ record: { lat = null, lon = null } }: RecordRef): Pick<Locatable, 'lat' | 'lon'> {
+  return { lat, lon };
 }
 
 // Konumlu kayıtları harita öğesine çevirir, konumsuzları (verilen sırayla) ayırır.
@@ -38,6 +48,17 @@ export function toMapItems<T extends Locatable>(
   return { items, unlocated };
 }
 
+// Konumlu kayıtların harita birimindeki yerleri.
+export function recordPoints(records: readonly RecordRef[]): XY[] {
+  return records.map(recordPosition).flatMap(({ lat, lon }) => {
+    if (lat === null || lon === null) {
+      return [];
+    }
+    const [x, y] = toMapPoint(lat, lon);
+    return [{ x, y }];
+  });
+}
+
 // İl çokgeninin kutusu ile gösterilen kayıtların kutusunun birleşimi: kaba çizginin dışına düşen kayıt da sığar.
 export function provinceBaseBox(plate: number, points: readonly XY[]): Box {
   const province = turkeyMap.provinces.find((item) => item.plate === plate);
@@ -46,4 +67,15 @@ export function provinceBaseBox(plate: number, points: readonly XY[]): Box {
     throw new Error(`Haritada il yok: ${plate}`);
   }
   return unionBoxes(outline, pointsBox(points));
+}
+
+// Seçili ilçenin kutusu: çizimi varsa çizimin ve ilçedeki kayıtların birleşik kutusu, yoksa kayıtların kutusu. İkisi de
+// yoksa null.
+export function districtBaseBox(drawing: { readonly d: string } | null, points: readonly XY[]): Box | null {
+  const records = pointsBox(points);
+  const outline = drawing && pathBox(drawing.d);
+  if (outline) {
+    return unionBoxes(outline, records);
+  }
+  return records && atLeastWide(records, MIN_DISTRICT_KM);
 }

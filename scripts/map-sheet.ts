@@ -2,6 +2,7 @@
 // telefon olmadan iğne yerlerine, kümelere ve adlara bakmak içindir. Kullanım:
 //   node scripts/map-sheet.ts <plaka> [gezilecek|mekanlar] [seçenekler]
 //     --districts <klasör>  ilçe çizimlerinin klasörü (<plaka>.json); verilmezse yedek çizim
+//     --district <ilçe>     ilçe seçili görünüm; adı kayıtlardaki gibidir (ör. Palu)
 //     --theme light|dark    renk takımı (varsayılan light)
 //     --zoom <sayı>         en kalabalık kümeye bu kadar kez yaklaşılmış görünüm
 //     --states              iğneleri sırayla gitmedim, istiyorum, gittim diye boyar (varsayılan: hepsi gitmedim)
@@ -13,14 +14,16 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { PLACE_ICON_PATHS, VENUE_ICON_PATHS } from '../src/components/kindIconPaths.ts';
 import type { AtlasPlace, AtlasVenue } from '../src/data/atlas/types.ts';
-import { parseDistrictMap, type DistrictMap } from '../src/data/districtMap.ts';
+import { findDistrict, parseDistrictMap, type DistrictMap } from '../src/data/districtMap.ts';
+import { provinces } from '../src/data/provinces.ts';
 import { CLUSTER_SIZE, PIN_SIZE } from '../src/lib/map/constants.ts';
 import { resolveGround } from '../src/lib/map/ground.ts';
-import { provinceBaseBox, toMapItems, type MapItem } from '../src/lib/map/items.ts';
+import { districtBaseBox, provinceBaseBox, toMapItems, type MapItem } from '../src/lib/map/items.ts';
 import { NAME_SIZE, SQUARE_SIZE } from '../src/lib/map/names.ts';
 import { mapScene, type MapScene } from '../src/lib/map/scene.ts';
 import { frameFor, scaleBar, type Frame, type MapView } from '../src/lib/map/view.ts';
 import { emptyZoom, layoutMap, tapMark, type PlacedMark } from '../src/lib/map/zoom.ts';
+import { foldTr } from '../src/lib/turkish.ts';
 import { readAtlasDir } from './lib/atlas-dir.ts';
 
 type Item = AtlasPlace | AtlasVenue;
@@ -30,7 +33,7 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const SECTIONS = { gezilecek: 'places', mekanlar: 'venues' } as const;
 // theme.css'te takımın bloğunu açan satır.
 const THEMES: Readonly<Record<string, string>> = { light: '@theme {', dark: ":root[data-theme='dark'] {" };
-const USAGE = 'Kullanım: node scripts/map-sheet.ts <plaka> [gezilecek|mekanlar] [--districts <klasör>] [--theme light|dark] [--zoom <sayı>] [--states] [--out <klasör>]';
+const USAGE = 'Kullanım: node scripts/map-sheet.ts <plaka> [gezilecek|mekanlar] [--districts <klasör>] [--district <ilçe>] [--theme light|dark] [--zoom <sayı>] [--states] [--out <klasör>]';
 // Haritanın çevresindeki boşluk ve üstündeki sayı satırı.
 const MARGIN = 24;
 const HEADER = 28;
@@ -107,6 +110,7 @@ function main(): void {
     allowPositionals: true,
     options: {
       districts: { type: 'string' },
+      district: { type: 'string' },
       theme: { type: 'string', default: 'light' },
       zoom: { type: 'string', default: '0' },
       states: { type: 'boolean', default: false },
@@ -121,9 +125,20 @@ function main(): void {
     throw new Error(USAGE);
   }
 
-  const { items } = toMapItems<Item>(atlas[SECTIONS[section]], ({ id }) => id);
-  const baseBox = provinceBaseBox(plate, items);
-  const frame = frameFor(baseBox);
+  const records: readonly Item[] = atlas[SECTIONS[section]];
+  const { district = null } = values;
+  if (district !== null && !records.some((record) => record.district === district)) {
+    throw new Error(`Bu bölümde ilçenin kaydı yok: ${district}`);
+  }
+  const drawing = readDistricts(values.districts, plate);
+  const { items: all } = toMapItems<Item>(records, ({ id }) => id);
+  const items = all.filter(({ record }) => district === null || record.district === district);
+  // Çerçeve ilindir, ilçe seçilince değişmez.
+  const provinceBox = provinceBaseBox(plate, all);
+  const frame = frameFor(provinceBox);
+  const districtBox =
+    district === null ? null : districtBaseBox(drawing && findDistrict(drawing, district, provinces[plate - 1].name), items);
+  const baseBox = districtBox ?? provinceBox;
   let zoom = emptyZoom('');
   let layout = layoutMap<Item>(items, zoom, baseBox, frame);
   for (let step = 0; step < steps; step += 1) {
@@ -139,7 +154,8 @@ function main(): void {
   const request = { type: 'province', plate } as const;
   const point = ({ x, y, record }: MapItem<Item>) => ({ x, y, plate, district: record.district });
   const scene = mapScene({
-    ground: resolveGround(request, [readDistricts(values.districts, plate)]),
+    ground: resolveGround(request, [drawing]),
+    district,
     view,
     frame,
     marks,
@@ -167,6 +183,7 @@ function main(): void {
   const name = [
     `harita-${plate}-${section}`,
     ...(values.districts === undefined ? [] : ['ilce']),
+    ...(district === null ? [] : [foldTr(district).replace(/[^a-z0-9]+/g, '-')]),
     ...(steps === 0 ? [] : [`yakin${steps}`]),
     ...(values.states ? ['durumlar'] : []),
     ...(values.theme === 'light' ? [] : [values.theme]),

@@ -46,9 +46,9 @@ export function pointsBox(points: readonly XY[]): Box | null {
   return { minX, minY, maxX, maxY };
 }
 
-// Çizim yolunun ("M x y L x y … Z") kutusu.
+// Çizim yolunun ("M x y L x y … Z") kutusu; değerler eksi olabilir.
 export function pathBox(d: string): Box | null {
-  return pointsBox([...d.matchAll(/([\d.]+) ([\d.]+)/g)].map(([, x, y]) => ({ x: Number(x), y: Number(y) })));
+  return pointsBox([...d.matchAll(/(-?[\d.]+) (-?[\d.]+)/g)].map(([, x, y]) => ({ x: Number(x), y: Number(y) })));
 }
 
 export function unionBoxes(box: Box, other: Box | null): Box {
@@ -90,12 +90,23 @@ export function toPixel(view: MapView, { x, y }: XY): XY {
   return { x: (x - view.x) * view.scale, y: (y - view.y) * view.scale };
 }
 
-// Bir pikselin yatay uzunluğu (km), görünümün orta enleminde.
-export function kmPerPixel(view: MapView): number {
-  const x = view.x + view.width / 2;
-  const y = view.y + view.height / 2;
+// Bir harita biriminin noktadaki yatay uzunluğu (km).
+function kmPerUnit({ x, y }: XY): number {
   const { projection } = turkeyMap;
-  return distanceKm(unprojectPoint(projection, x, y), unprojectPoint(projection, x + 1, y)) / view.scale;
+  return distanceKm(unprojectPoint(projection, x, y), unprojectPoint(projection, x + 1, y));
+}
+
+// Bir pikselin yatay uzunluğu (km), görünümün orta enleminde.
+export function kmPerPixel({ x, y, width, height, scale }: MapView): number {
+  return kmPerUnit({ x: x + width / 2, y: y + height / 2 }) / scale;
+}
+
+// Dar kutuyu verilen genişliğe (km) açar; orta nokta ve yükseklik değişmez.
+export function atLeastWide(box: Box, km: number): Box {
+  const { minX, minY, maxX, maxY } = box;
+  const width = km / kmPerUnit({ x: (minX + maxX) / 2, y: (minY + maxY) / 2 });
+  const pad = Math.max(0, width - (maxX - minX)) / 2;
+  return { ...box, minX: minX - pad, maxX: maxX + pad };
 }
 
 // Görünümün genişliği (km), orta enleminde.
@@ -115,7 +126,7 @@ const MAX_SCALE_BAR_PIXELS = 100;
 // "100 pikseli geçmeyen en büyük değer"dir. 50 m bile sığmıyorsa çubuk yoktur.
 export function pickScaleBar(kmPerPx: number): ScaleBar | null {
   const pixelsOf = (meters: number) => meters / (kmPerPx * 1000);
-  const meters = SCALE_BAR_METERS.findLast((value) => pixelsOf(value) <= MAX_SCALE_BAR_PIXELS);
+  const meters = SCALE_BAR_METERS.filter((value) => pixelsOf(value) <= MAX_SCALE_BAR_PIXELS).pop();
   return meters === undefined ? null : { meters, pixels: pixelsOf(meters) };
 }
 

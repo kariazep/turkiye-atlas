@@ -110,6 +110,12 @@ export const strings = {
     label: 'İlçe',
     all: 'Tüm ilçeler',
   },
+  // Liste ya da harita seçimi; label düğme grubunun erişilebilir adıdır.
+  viewToggle: {
+    label: 'Görünüm',
+    list: 'Liste',
+    map: 'Harita',
+  },
   // Günün kaydı (Yakınımda), "Bu ay" ve "Şansıma" (Ara, yazmadan önce).
   discover: {
     dailyLabel: 'GÜNÜN KAYDI',

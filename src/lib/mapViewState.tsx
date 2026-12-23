@@ -1,21 +1,37 @@
-// Haritaların görünümü: yaklaşma yığını ve seçili işaret; yalnızca bellekte, uygulama açıkken.
+// Haritaların görünümü: Liste ya da Harita seçimi, yaklaşma yığını, seçili işaret ve seçili il; yalnızca bellekte,
+// uygulama açıkken.
 // Bir kayda gidip geri dönünce kaybolmasın diye ekranın dışında tutulur; diske, tarayıcı deposuna ya da adrese yazılmaz.
 import { createContext, useContext, useState, useSyncExternalStore, type ReactNode } from 'react';
 import type { ZoomState } from './map/zoom';
+import type { Section } from './route';
+
+export type ViewMode = 'list' | 'map';
 
 export interface MapViewState {
   // Harita kimliğine göre (ör. il ve bölüm). Hiç dokunulmamış harita yer almaz.
   readonly zooms: Readonly<Record<string, ZoomState>>;
+  // İl sayfasında bölüme göre, bütün illerde ortak. Seçim yapılmamış bölüm yer almaz: liste.
+  readonly sectionViews: Readonly<Partial<Record<Section, ViewMode>>>;
+  // Yakınımda'nın görünümü.
+  readonly nearbyView: ViewMode;
+  // Harita sekmesinde seçili ilin plakası.
+  readonly mapProvince: number | null;
 }
 
 export const INITIAL_MAP_VIEW: MapViewState = Object.freeze({
   zooms: Object.freeze({}),
+  sectionViews: Object.freeze({}),
+  nearbyView: 'list',
+  mapProvince: null,
 });
 
 export interface MapViewStore {
   getState: () => MapViewState;
   subscribe: (listener: () => void) => () => void;
   setZoom: (mapId: string, zoom: ZoomState) => void;
+  setSectionView: (section: Section, mode: ViewMode) => void;
+  setNearbyView: (mode: ViewMode) => void;
+  setMapProvince: (plate: number | null) => void;
 }
 
 export function createMapViewStore(): MapViewStore {
@@ -40,6 +56,21 @@ export function createMapViewStore(): MapViewStore {
         update({ ...state, zooms: { ...state.zooms, [mapId]: zoom } });
       }
     },
+    setSectionView: (section, mode) => {
+      if ((state.sectionViews[section] ?? 'list') !== mode) {
+        update({ ...state, sectionViews: { ...state.sectionViews, [section]: mode } });
+      }
+    },
+    setNearbyView: (mode) => {
+      if (state.nearbyView !== mode) {
+        update({ ...state, nearbyView: mode });
+      }
+    },
+    setMapProvince: (plate) => {
+      if (state.mapProvince !== plate) {
+        update({ ...state, mapProvince: plate });
+      }
+    },
   };
 }
 
@@ -60,10 +91,11 @@ export function MapViewProvider({ children, store }: MapViewProviderProps) {
   return <MapViewContext.Provider value={value}>{children}</MapViewContext.Provider>;
 }
 
-export type MapViewApi = MapViewState & Pick<MapViewStore, 'setZoom'>;
+export type MapViewApi = MapViewState & Omit<MapViewStore, 'getState' | 'subscribe'>;
 
 export function useMapView(): MapViewApi {
   const store = useContext(MapViewContext);
   const state = useSyncExternalStore(store.subscribe, store.getState, store.getState);
-  return { ...state, setZoom: store.setZoom };
+  const { setZoom, setSectionView, setNearbyView, setMapProvince } = store;
+  return { ...state, setZoom, setSectionView, setNearbyView, setMapProvince };
 }

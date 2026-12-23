@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { centerOf } from '../../data/provinceGraph';
 import { toMapPoint } from '../../data/turkeyMap';
 import { FRAME_MARGIN, FRAME_WIDTH, MIN_BOX_UNITS } from './constants';
-import { fitBox, frameFor, kmPerPixel, pathBox, pickScaleBar, pointsBox, scaleBar, toPixel, unionBoxes, viewWidthKm, type Box, type Frame } from './view';
+import { atLeastWide, fitBox, frameFor, kmPerPixel, pathBox, pickScaleBar, pointsBox, scaleBar, toPixel, unionBoxes, viewWidthKm, type Box, type Frame } from './view';
 
 const box = (minX: number, minY: number, maxX: number, maxY: number): Box => ({ minX, minY, maxX, maxY });
 const frame = (height: number): Frame => ({ width: FRAME_WIDTH, height });
@@ -12,6 +12,11 @@ describe('kutu', () => {
     expect(pointsBox([{ x: 3, y: 9 }, { x: 1, y: 4 }, { x: 2, y: 12 }])).toEqual(box(1, 4, 3, 12));
     expect(pointsBox([])).toBeNull();
     expect(pathBox('M10 20L30.5 20L30.5 41ZM5 25L6 25L6 26Z')).toEqual(box(5, 20, 30.5, 41));
+  });
+
+  it('çizim yolunda eksi değer eksi okunur (çizimin kutusundan taşan deniz sınırı)', () => {
+    expect(pathBox('M-1.5 2L4 -0.25L4 3Z')).toEqual(box(-1.5, -0.25, 4, 3));
+    expect(pathBox('M-8.25 -7L-2 -7L-2 -3.5Z')).toEqual(box(-8.25, -7, -2, -3.5));
   });
 
   it('birleşim iki kutuyu da kapsar; null olan atlanır', () => {
@@ -69,6 +74,23 @@ describe('sığdırma', () => {
       expect(view.x).toBeCloseTo(expected.x, 6);
       expect(view.y).toBeCloseTo(expected.y, 6);
     }
+  });
+});
+
+describe('en az genişlik', () => {
+  const widthKm = ({ minX, minY, maxX, maxY }: Box) => {
+    const size = frameFor(box(minX, minY, maxX, maxY));
+    const view = fitBox({ minX, minY, maxX, maxY }, size);
+    return kmPerPixel(view) * view.scale * (maxX - minX);
+  };
+
+  it('dar kutu verilen genişliğe açılır, ortası ve yüksekliği kalır; geniş kutu değişmez', () => {
+    const narrow = atLeastWide(box(700, 200, 700, 201), 5);
+    expect(widthKm(narrow)).toBeCloseTo(5, 3);
+    expect((narrow.minX + narrow.maxX) / 2).toBeCloseTo(700, 9);
+    expect([narrow.minY, narrow.maxY]).toEqual([200, 201]);
+    const wide = box(700, 200, 710, 201);
+    expect(atLeastWide(wide, 5)).toEqual(wide);
   });
 });
 
