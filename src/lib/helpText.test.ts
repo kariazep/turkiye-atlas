@@ -4,12 +4,14 @@ import guide from '../../docs/KULLANIM.md?raw';
 import { strings } from '../strings';
 import { parseHelpText, type HelpSpan } from './helpText';
 import { atlasByPlate } from '../data/atlas';
+import { parseCoordinates } from './coordinates';
 import { NEAR_OPTIONS } from './corridor';
-import { DEFAULT_STAMP_THRESHOLD, MAX_LISTS, MAX_LIST_ITEMS, MAX_TRIPS, STAMP_FOOD_OPTIONS, STAMP_PLACE_OPTIONS } from './journal/model';
+import { DEFAULT_STAMP_THRESHOLD, MAX_LISTS, MAX_LIST_ITEMS, MAX_OWN_PLACES, MAX_TRIPS, STAMP_FOOD_OPTIONS, STAMP_PLACE_OPTIONS } from './journal/model';
 import { LIST_SPREAD_KM } from './map/constants';
 import { MAX_STOPS_PER_LINK } from './maps';
 import { MAX_RECENT_SEARCHES } from './prefs/prefs';
 import { MAX_ROUTE_STOPS } from './prefs/savedRoute';
+import { QUIZ_LENGTH, QUIZ_MIN_PROVINCES } from './quiz';
 import { MIN_TEXT_WORD_LENGTH } from './searchCore';
 import { ROW_STEP } from './searchState';
 import { toUpperTr } from './turkish';
@@ -185,7 +187,7 @@ describe('docs/KULLANIM.md', () => {
     expect(section('Ekranlar')).toContain(`${NEAR_OPTIONS.slice(0, -1).join(', ')} ya da ${NEAR_OPTIONS.at(-1)} km`);
     expect(section('Ekranlar')).toMatch(/Güzergâh yaklaşıktır/);
     expect(missing('Haritalar ve yol tarifi', [itinerary.openInMaps, itinerary.linkPart(1, 1, MAX_STOPS_PER_LINK)])).toEqual([]);
-    expect(section('Haritalar ve yol tarifi')).toMatch(/Bulunduğun yeri uygulama hiçbir durumda göndermez/);
+    expect(section('Haritalar ve yol tarifi')).toMatch(/O anda bulunduğun yeri uygulama hiçbir durumda göndermez/);
     expect(section('Yedek alma alışkanlığı')).toMatch(/Rotam yedeğe girmez/);
     expect(section('Uygulamanın saklamadıkları')).toMatch(/Yol üstü seçimlerin uygulama kapanınca unutulur/);
     expect(section('Uygulamanın saklamadıkları')).toMatch(/rotan telefonda kalır[^.]*yedeğe girmez[^.]*silersen gider/);
@@ -247,7 +249,7 @@ describe('docs/KULLANIM.md', () => {
     }
     expect(screens).toContain(`En çok ${MAX_TRIPS} gezi`);
     expect(screens).toContain(`En çok ${MAX_LISTS} liste, bir listede en çok ${MAX_LIST_ITEMS} kayıt`);
-    expect(screens).toContain('beş kutu');
+    expect(screens).toContain('altı kutu');
     expect(section('Kayıt sayfasında ne var')).toContain(`“${lists.addToList}” ya da “${lists.editLists}”`);
     expect(section('Arama')).toMatch(/“Liste”: yalnızca seçtiğin listedeki kayıtları gösterir/);
   });
@@ -270,13 +272,50 @@ describe('docs/KULLANIM.md', () => {
     expect(answer).toMatch(/^Hayır\..*Bir gezinin rotası ise yedeğe girer/);
   });
 
-  it('yedek bölümü 1.14.0 biçimini, gezileri, listeleri, hedefi ve eşiği anlatır; eski biçim cümlesi kalmaz', () => {
+  it('kendi yerin: düğmelerin adları, koordinatın yazılışı, neye sayılıp neye sayılmadığı, noktanın ne zaman saklandığı', () => {
+    const { ownPlace, lists } = strings;
+    const rules = section('Kendi yerin');
+    const names = [ownPlace.add, ownPlace.addFromSearch, ...Object.values(ownPlace.types), ownPlace.point.locate, ownPlace.point.remove, ownPlace.edit, ownPlace.delete, lists.ownPlaces];
+    expect(names.filter((name) => !rules.includes(`“${name}”`))).toEqual([]);
+    expect(rules).toContain(`En çok ${MAX_OWN_PLACES} yer`);
+    const example = /“(\d[^”]*)” gibi yazılır/.exec(rules)?.[1] ?? '';
+    expect(parseCoordinates(example)).toMatchObject({ ok: true });
+    expect(rules).toMatch(/yalnızca “Kaydet”e basınca[^.]*defterine yazılır ve yedeğe girer/);
+    expect(rules).toMatch(/\*\*Neye sayılır\*\*[^.]*sayaçlarına[^.]*boyanmasına[^.]*yıl özetine, hedefe ve gezilere/);
+    expect(rules).toMatch(/\*\*Neye sayılmaz\*\*: damgaya, [^.]*ilerlemesine/);
+    expect(section('Damga, yıl ve hedef nasıl sayılır')).toMatch(/kendi eklediğin yerler[^.]*sayılmaz/);
+    expect(section('Haritalar ve yol tarifi')).toMatch(/Kendi eklediğin yerde Google'a adı değil, yazdığın koordinat gider/);
+  });
+
+  it('kapandı notu, sıralama ve yarışma: ekrandaki adlar, sınırlar ve doğru yanıtın dayanağı', () => {
+    const { ranking, quiz } = strings;
+    const { closedNote } = strings.record;
+    const missing = (title: string, names: string[]) => names.filter((name) => !section(title).includes(`“${name}”`));
+    expect(missing('Kapandı notu', [closedNote.mark, closedNote.unmark, closedNote.tag, strings.record.reportIssue])).toEqual([]);
+    expect(section('Kapandı notu')).toMatch(/Ziyaretlerin, puanların, sayıların ve damgaların değişmez/);
+    expect(
+      missing('Sıralama', [
+        ...[ranking.create, ranking.open, ranking.question, ranking.equal, ranking.later, ranking.topLabel, ranking.showAll],
+        ...[ranking.waiting(3), ranking.resume, ranking.askAgain, ranking.delete, ranking.obstacles.mixed],
+      ]),
+    ).toEqual([]);
+    expect(missing('Yarışma', [...Object.values(quiz.questions), ...Object.values(quiz.scopes), quiz.skip])).toEqual([]);
+    expect(section('Yarışma')).toContain(`${QUIZ_LENGTH} soru`);
+    expect(section('Yarışma')).toContain(`gittiğin il ${QUIZ_MIN_PROVINCES} olunca`);
+    expect(section('Yarışma')).toMatch(/Doğru yanıt, tescilin ve atlasın ilidir/);
+    expect(section('Yarışma')).toMatch(/telefonda saklanır, yedeğe girmez/);
+    expect(missing('Ekranlar', [strings.ownPlace.add, ranking.sectionLabel, quiz.title, closedNote.tag, strings.ownPlace.tag])).toEqual([]);
+  });
+
+  it('yedek bölümü hangi sürümün hangi yedeği açtığını, yedeğe girenleri anlatır; eski biçim cümlesi kalmaz', () => {
     const backup = section('Yedek alma alışkanlığı');
-    expect(backup).toContain("1.14.0'da aldığın yedeği 1.13.0 ve öncesi açamaz");
+    expect(backup).toMatch(/1\.15\.0'da aldığın yedeği 1\.14\.0 açar[^.]*göstermez ama silmez/);
+    expect(backup).toContain("1.13.0 ve öncesi, 1.14.0'da ve sonrasında aldığın yedeği açamaz");
+    expect(backup).toMatch(/Kendi yerlerin, sıralamaların ve kapandı notların da yedeğe girer\*\*[^.]*koordinatı da dosyadadır/);
     expect(backup).toMatch(/Gezilerin ve listelerin yedeğe girer\*\*, geri yükleme onları da değiştirir/);
     expect(backup).toMatch(/Hedeflerin ve damga eşiğin yedeğe girer/);
     expect(backup).toMatch(/geri yükleme onları da değiştirir/);
-    expect(backup).not.toContain("1.13.0'da aldığın yedeği");
+    expect(backup).not.toMatch(/1\.14\.0 ile defterin biçimi|1\.13\.0'da aldığın yedeği/);
   });
 
   it('Arama bölümü sonuç gruplarını, sıralamaları ve sayıları ekrandaki adlarıyla yazar', () => {

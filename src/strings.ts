@@ -99,6 +99,9 @@ interface FactText {
 // Ek bilgi satırında parçalar arasına konan ayraç.
 const SEPARATOR = ' · ';
 
+// Konumun ne zaman saklandığını söyleyen tek cümle; docs/KULLANIM.md'de de aynen yazar (src/lib/location/privacyText.test.ts).
+const LOCATION_EXCEPTION = 'Konumun saklanmaz; tek istisna, kendi eklediğin yer için senin yazdığın noktadır.';
+
 // Ortak günlerin ziyaretlerini alan geziler: "Karadeniz 2026 gezisine", "Karadeniz 2026, Kapadokya gezilerine"; null
 // adı henüz yazılmamış gezidir: "bu geziye".
 function intoTrips(winners: readonly (string | null)[]): string {
@@ -212,7 +215,7 @@ export const strings = {
     goToProvinces: 'İllere git',
     prompt: {
       title: 'Yakındaki yerleri görmek için konumunu kullan',
-      body: "Konumun yalnızca uygulama açıkken kullanılır: mesafeleri hesaplamak, yerini haritada göstermek, Rotam'ı sıralamak ve Yol üstü'nde başlangıç ilini seçmek için. Kaydedilmez, hiçbir yere gönderilmez.",
+      body: `Konumun yalnızca uygulama açıkken kullanılır: mesafeleri hesaplamak, yerini haritada göstermek, Rotam'ı sıralamak ve Yol üstü'nde başlangıç ilini seçmek için. Hiçbir yere gönderilmez. ${LOCATION_EXCEPTION}`,
       action: 'Konumu kullan',
     },
     denied: {
@@ -1283,6 +1286,20 @@ export const strings = {
           'Damga saklanmaz, her seferinde defterinden hesaplanır. Eşiği yükselttiysen damga kalkabilir; eşiği eski sayısına döndürünce aynı tarihle geri gelir. O ilde bir ziyareti sildiysen de kalkabilir.',
       },
       {
+        question: 'Eklediğim yer neden damgaya sayılmıyor?',
+        answer:
+          "Damga yalnızca atlastaki yer ve lezzetlerle kazanılır. “Gittim” dediğin kendi yerin Defterim'deki sayılara, haritaya, yıl özetine ve gezilerine girer; damgaya ve ilin ilerlemesine girmez.",
+      },
+      {
+        question: 'Konumum saklanıyor mu?',
+        answer: `${LOCATION_EXCEPTION} O nokta ancak formda “Kaydet”e basınca defterine yazılır ve yedeğe de girer.`,
+      },
+      {
+        question: 'Yarışmadaki doğru yanıt neye göre?',
+        answer:
+          'Atlastaki kayıtlara göre: kayıt atlasta hangi ildeyse doğru yanıt odur, lezzetler tescilli olanlardan sorulur. Aynı lezzet başka illerde de bilinebilir.',
+      },
+      {
         question: 'Mesafeler neden yoldakinden kısa?',
         answer: 'Mesafeler kuş uçuşudur. Yol için kayıt sayfasındaki “Yol tarifi”ni kullan.',
       },
@@ -1304,7 +1321,7 @@ export const strings = {
       {
         question: 'Geziyi silersem kayıtlarım gider mi?',
         answer:
-          'Hayır. Gezinin adı, notu ve rotası silinir; ziyaretlerin puanları ve notlarıyla yerinde kalır. Listeyi silince de yalnızca liste gider.',
+          'Hayır. Gezinin adı, notu ve rotası silinir; ziyaretlerin puanları ve notlarıyla yerinde kalır. Listeyi silince de yalnızca liste ve varsa sıralaması gider.',
       },
       {
         question: 'Hedefim yedeğe giriyor mu?',
