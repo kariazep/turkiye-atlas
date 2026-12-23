@@ -22,6 +22,7 @@ import type { TripDatesProblem } from './lib/journal/tripForm';
 import type { JournalList } from './lib/journalViewState';
 import type { CoordinateError } from './lib/coordinates';
 import { groupThousands } from './lib/distance';
+import type { SkipReason } from './lib/export/pointSets';
 import type { MarkAction } from './lib/map/zoom';
 import type { RouteStart } from './lib/prefs/savedRoute';
 import { QUIZ_LENGTH, QUIZ_MIN_PROVINCES, type QuizKind } from './lib/quiz';
@@ -104,6 +105,9 @@ const OWN_TAG = 'Senin eklediğin';
 
 // Konumun ne zaman saklandığını söyleyen tek cümle; docs/KULLANIM.md'de de aynen yazar (src/lib/location/privacyText.test.ts).
 const LOCATION_EXCEPTION = 'Konumun saklanmaz; tek istisna, kendi eklediğin yer için senin yazdığın noktadır.';
+
+// Dışa verilen dosyadaki atıf ve telif yazarı.
+const OSM_CONTRIBUTORS = 'OpenStreetMap katkıda bulunanlar';
 
 // Ortak günlerin ziyaretlerini alan geziler: "Karadeniz 2026 gezisine", "Karadeniz 2026, Kapadokya gezilerine"; null
 // adı henüz yazılmamış gezidir: "bu geziye".
@@ -1247,6 +1251,40 @@ export const strings = {
     // SÜRÜM satırının üstündeki bağlantı.
     whatsNewLink: 'Yenilikler',
     versionLabel: 'SÜRÜM',
+  },
+  // Dışa aktarma: harita noktalarının kümeleri ve özeti, dosyanın içine yazılan metinler.
+  exports: {
+    points: {
+      // Kümelerin adları, seçim listesinde ve dosyanın içinde. Öteki kümelerin adı ekranınki (Gittiklerim, Rotam) ya da
+      // listenin kendi adıdır.
+      yearSet: (year: number) => `${yearLocative(year)} gittiklerim`,
+      tripSet: (name: string) => `${name}: gidilenler`,
+      tripRouteSet: (name: string) => `${name}: rota`,
+      // Özet satırı: önce dosyaya giren nokta sayısı, sonra girmeyenler; sayısı sıfır olan neden yazılmaz.
+      count: (points: number) => (points === 0 ? 'Girecek nokta yok.' : `${points} nokta.`),
+      skipped: {
+        dropped: (count: number) => `Atlastan çıkmış ${count} kayıt girmez.`,
+        closed: (count: number) => `Kapandı dediğin ${count} durak girmez.`,
+        foods: (count: number) => `Konumu olmayan ${count} lezzet girmez.`,
+        unlocated: (count: number) => `Konumu olmayan ${count} kayıt girmez.`,
+        own: (count: number) => `Kendi eklediğin ${count} yer girmez.`,
+      } satisfies Record<SkipReason, (count: number) => string>,
+    },
+    gpx: {
+      // Dosyanın açıklaması; atıfın sözü NOTICE.md'dekidir. withOwn: kendi yerin noktası da girdi.
+      description: (withOwn: boolean) =>
+        `Türkiye Atlası'ndan. Konumlar: © ${OSM_CONTRIBUTORS} (ODbL 1.0), Wikidata ve Vikipedi. Bir kısmı yaklaşıktır.${
+          withOwn ? ' Kendi eklediğim yerlerin konumu bu kaynaklardan değildir.' : ''
+        }`,
+      // Yalnızca kendi yerlerin girdiyse.
+      ownDescription: "Türkiye Atlası'nda kendi eklediğim yerler.",
+      copyrightAuthor: OSM_CONTRIBUTORS,
+      // "Trabzon, Maçka"; ilçesi yazılmamış kendi yerinde yalnızca il.
+      place: (provinceName: string, district: string | undefined) => (district === undefined ? provinceName : `${provinceName}, ${district}`),
+      types: { yer: 'Yer', mekan: 'Mekân' } satisfies Record<OwnType, string>,
+      // Rotada: "1. Sümela Manastırı".
+      stopName: (number: number, name: string) => `${number}. ${name}`,
+    },
   },
   // Yenilikler ekranı: sürüm geçmişi.
   whatsNew: {

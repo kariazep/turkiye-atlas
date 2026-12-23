@@ -166,8 +166,9 @@ const compareTripNames = (a: Pick<TripSummary, 'id' | 'trip'>, b: Pick<TripSumma
   compareTr(a.trip.name, b.trip.name) || (a.id < b.id ? -1 : 1);
 
 // Başlangıca göre yeniden eskiye, tarihsizler sonda; eşitlikte ada göre.
-const newestTripFirst = (a: Pick<TripSummary, 'id' | 'trip'>, b: Pick<TripSummary, 'id' | 'trip'>): number =>
-  newestFirst(a.trip.start, b.trip.start) || compareTripNames(a, b);
+export function newestTripFirst(a: Pick<TripSummary, 'id' | 'trip'>, b: Pick<TripSummary, 'id' | 'trip'>): number {
+  return newestFirst(a.trip.start, b.trip.start) || compareTripNames(a, b);
+}
 
 // Başlangıca göre eskiden yeniye, tarihsizler sonda; eşitlikte ada göre.
 export function oldestTripFirst(a: Pick<TripSummary, 'id' | 'trip'>, b: Pick<TripSummary, 'id' | 'trip'>): number {
