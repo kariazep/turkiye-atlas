@@ -13,17 +13,18 @@ import { UndoBar } from './UndoBar';
 // geri al ve kaydetme hatası çubukları. Alttaki boşluk, içeriğin alt gezinmenin arkasında kalmamasını sağlar.
 // nav null ise alt gezinmede hiçbir sekme etkin görünmez (ör. arama ekranı; arama bir sekme değildir).
 // tabIndex: işaret sayfası kapanınca açan öğe artık yoksa odak buraya verilir (overlay.ts, rescueFocus).
+// print: baskıda yükseklik ve boşluk kalmaz (boş ikinci sayfa doğururdu); çubuklar, üst satır ve gezinme basılmaz.
 // wrap-break-word: satıra sığmayan tek bir uzun kelime (ad, adres, not) ekranı yana taşırmaz, bölünür (F1-09).
 export function Screen({ children, nav = 'provinces' }: { children: ReactNode; nav?: NavItem | null }) {
   return (
     <>
       <main
         tabIndex={-1}
-        className="min-h-dvh bg-paper text-ink outline-none wrap-break-word pt-[env(safe-area-inset-top)] pb-[calc(var(--spacing-bottom-nav)+env(safe-area-inset-bottom))] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]"
+        className="min-h-dvh bg-paper text-ink outline-none wrap-break-word pt-[env(safe-area-inset-top)] pb-[calc(var(--spacing-bottom-nav)+env(safe-area-inset-bottom))] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] print:min-h-0 print:p-0"
       >
         {children}
       </main>
-      <div data-bottom-bars="" className="fixed inset-x-0 z-30 flex flex-col">
+      <div data-bottom-bars="" className="fixed inset-x-0 z-30 flex flex-col print:hidden">
         <UndoBar />
         <SaveErrorBanner />
       </div>
@@ -67,7 +68,7 @@ export function TopBar({
   settings?: boolean;
 }) {
   return (
-    <div className="relative flex min-h-touch items-center justify-between pt-2">
+    <div className="relative flex min-h-touch items-center justify-between pt-2 print:hidden">
       {back ? <BackButton parent={parent} /> : <span aria-hidden="true" />}
       {search || settings ? (
         <div className="mr-3 flex items-center">

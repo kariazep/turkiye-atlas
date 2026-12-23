@@ -6,20 +6,24 @@ import { JournalNotice } from '../components/JournalNotice';
 import { RecordIcon } from '../components/RecordIcon';
 import { RecordRow } from '../components/RecordRow';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
+import { ShareSection } from '../components/ShareSection';
 import { StampGrid } from '../components/StampGrid';
 import { useCloseGuard } from '../components/useCloseGuard';
 import { useLostFocusRescue } from '../components/useLostFocusRescue';
 import { atlasByPlate } from '../data/atlas/index.ts';
 import { provinces } from '../data/provinces';
+import { yearSetId } from '../lib/export/setIds';
 import { yearOf } from '../lib/journal/dates';
 import { goalOf, type Journal, type Rating } from '../lib/journal/model';
 import { useReadableJournal } from '../lib/journal/react';
 import { goalProgress, yearChips, yearSummary, type DatedRecord, type GoalProgress, type YearSummary } from '../lib/journal/years';
-import { useNavigation } from '../lib/navigation';
+import { Link, useNavigation } from '../lib/navigation';
 import { formatDateTr } from '../lib/turkish';
 import { useAtlas } from '../lib/useAtlas';
 import { useToday } from '../lib/useToday';
 import { strings } from '../strings';
+import { PointsLink } from './export/PointsLink';
+import { OUTLINE_BUTTON } from './itinerary/buttonClasses';
 import { statusTags, withOwnMeta } from './recordText';
 import { GoalSheet } from './year/GoalSheet';
 import { YearMap } from './year/YearMap';
@@ -46,7 +50,7 @@ function periodLabel(phase: Phase, today: string): string {
   }
 }
 
-// "Yıl özeti": hedef, yılın haritası, sayıları, damgaları, öne çıkan kayıtları ve ayları; hepsi defterden hesaplanır.
+// "Yıl özeti": hedef, yılın haritası, sayıları, damgaları, öne çıkan kayıtları, ayları ve “PAYLAŞ”; hepsi defterden hesaplanır.
 // Ekran açıkken yıl değişirse sonraki çizim yeni "bu yıl"a göredir (useToday).
 export function YearScreen({ year, today: readToday }: { year: number; today?: () => Date }) {
   const journal = useReadableJournal();
@@ -177,7 +181,7 @@ function Summary({ summary, thisYear }: { summary: YearSummary; thisYear: boolea
           ))}
         </RecordSection>
       ) : null}
-      <section className="px-margin pt-6 pb-margin">
+      <section className="px-margin pt-6">
         <LabelLine heading>{text.monthsLabel}</LabelLine>
         <ul className="mt-2 flex flex-col gap-3">
           {months.map(({ month, count }) => (
@@ -187,6 +191,15 @@ function Summary({ summary, thisYear }: { summary: YearSummary; thisYear: boolea
           ))}
         </ul>
       </section>
+      <ShareSection>
+        <Link to={{ name: 'cardYear', year }} className={OUTLINE_BUTTON}>
+          {strings.card.fromSection}
+        </Link>
+        {places + venues > 0 ? <PointsLink set={yearSetId(year)} /> : null}
+        <Link to={{ name: 'bookYear', year }} className={OUTLINE_BUTTON}>
+          {strings.book.fromYear}
+        </Link>
+      </ShareSection>
     </>
   );
 }

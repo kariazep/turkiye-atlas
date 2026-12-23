@@ -16,12 +16,14 @@ import type {
 import type { MarkState } from './components/Mark';
 import type { NearbyFilters } from './data/atlas/nearby';
 import type { BackupError } from './lib/backup/backup';
+import type { TableColumn } from './lib/export/table';
 import type { JournalNotice, UndoLabel } from './lib/journal/controller';
-import type { GoalKind, ListColor } from './lib/journal/model';
+import type { GoalKind, JournalKeyType, ListColor } from './lib/journal/model';
 import type { TripDatesProblem } from './lib/journal/tripForm';
 import type { JournalList } from './lib/journalViewState';
 import type { CoordinateError } from './lib/coordinates';
 import { groupThousands } from './lib/distance';
+import type { SkipReason } from './lib/export/pointSets';
 import type { MarkAction } from './lib/map/zoom';
 import type { RouteStart } from './lib/prefs/savedRoute';
 import { QUIZ_LENGTH, QUIZ_MIN_PROVINCES, type QuizKind } from './lib/quiz';
@@ -104,6 +106,9 @@ const OWN_TAG = 'Senin eklediğin';
 
 // Konumun ne zaman saklandığını söyleyen tek cümle; docs/KULLANIM.md'de de aynen yazar (src/lib/location/privacyText.test.ts).
 const LOCATION_EXCEPTION = 'Konumun saklanmaz; tek istisna, kendi eklediğin yer için senin yazdığın noktadır.';
+
+// Dışa verilen dosyadaki atıf ve telif yazarı.
+const OSM_CONTRIBUTORS = 'OpenStreetMap katkıda bulunanlar';
 
 // Ortak günlerin ziyaretlerini alan geziler: "Karadeniz 2026 gezisine", "Karadeniz 2026, Kapadokya gezilerine"; null
 // adı henüz yazılmamış gezidir: "bu geziye".
@@ -790,6 +795,21 @@ export const strings = {
     emptyThisYear: 'Bu yıl henüz kaydın yok.',
     emptyPastYear: 'Bu yılda kaydın yok.',
   },
+  // Gezi kitabı ve yazdırma.
+  book: {
+    label: 'GEZİ KİTABIM',
+    // Yazdırma işinin adı; kaydedilen PDF'in adı olması beklenir.
+    jobName: (year: number) => `Türkiye Atlası ${year}`,
+    credit: 'Türkiye Atlası uygulamasındaki defterimden',
+    // Yıl özetindeki düğme.
+    fromYear: 'PDF olarak yazdır',
+    print: 'Yazdır ya da PDF kaydet',
+    hint: 'Yazdırma ekranında yazıcı yerine “PDF olarak kaydet”i seç.',
+    opened: 'Yazdırma ekranı açıldı.',
+    failed: 'Yazdırma ekranı açılamadı. Telefonunda yazdırma hizmeti kapalı olabilir.',
+    // Ekranın kodu yüklenemedi.
+    loadFailed: 'Dosya hazırlanamadı. Yeniden dene.',
+  },
   // Yıllık hedef: yıl özetindeki bölüm ve hedef sayfası.
   goal: {
     label: 'HEDEFİN',
@@ -1122,6 +1142,50 @@ export const strings = {
     recordCount: (count: number) => `${count} kayıt`,
     empty: 'İşaretledikçe burada sayılar birikir.',
   },
+  // Paylaşım kartı: görselin içindeki yazılar ve görselin okunuşu.
+  card: {
+    // "81 İLİN 15'İ".
+    mapKicker: (provinces: number) => `81 İLİN ${toUpperTr(numberPossessive(provinces))}`,
+    mapTitle: 'Haritam',
+    mapNote: 'Boyalı iller: gittiklerim.',
+    yearKicker: 'YILIM',
+    yearNote: (year: number) => `Boyalı iller: ${yearLocative(year)} gittiklerim.`,
+    tripKicker: 'GEZİM',
+    tripNote: 'Boyalı iller: bu gezide gittiklerim.',
+    // Sayıların adları; kitabın kapağı da bunları kullanır.
+    stats: {
+      days: 'gün',
+      provinces: 'il',
+      newProvinces: 'yeni il',
+      places: 'yer',
+      foods: 'lezzet',
+      venues: 'mekân',
+      stamps: 'damga',
+    },
+    // "Haritam kartı: 15 il, 65 yer, 44 lezzet, 4 mekân, 6 damga."
+    spoken: (title: string, stats: readonly { value: number; label: string }[]) =>
+      `${title} kartı: ${stats.map(({ value, label }) => `${value} ${label}`).join(', ')}.`,
+    // Kart ekranı: başlığı, kart seçimi, önizleme ve paylaşma.
+    screenTitle: 'PAYLAŞIM KARTI',
+    // Çiplerin erişilebilir adı.
+    kindsLabel: 'Kart',
+    kinds: { map: 'Haritam', year: 'Yılım', trip: 'Gezim' },
+    yearLabel: 'YIL',
+    tripLabel: 'GEZİ',
+    drawing: 'Kart hazırlanıyor…',
+    failed: 'Kart çizilemedi.',
+    retry: 'Yeniden dene',
+    // Kartta ne olduğu; kartın içeriği (cardContent.ts) değişirse bu cümleler de değişir.
+    carries: {
+      map: 'Kartta yer adı, not, tarih ve konum yok. Gördüğün görsel gider.',
+      year: 'Kartta yıl dışında tarih yok; yer adı, not ve konum da yok. Gördüğün görsel gider.',
+      trip: 'Kartta gezinin adı, illeri ve gün sayısı var; yer adı, not, tarih ve konum yok. Gördüğün görsel gider.',
+    },
+    share: 'Paylaş',
+    // Kart ekranına götüren düğmeler: Harita sekmesinde, yıl özetinin ve gezi sayfasının “PAYLAŞ” bölümünde.
+    fromMap: 'Haritamı paylaş',
+    fromSection: 'Kartını paylaş',
+  },
   // Yarışma: giriş, soru, yanıt ve bitiş.
   quiz: {
     title: 'Yarışma',
@@ -1158,6 +1222,21 @@ export const strings = {
     shapeMeta: 'İl biçimi',
     replay: 'Yeniden oyna',
   },
+  // Dosya paylaşma (kart, tablo, harita noktaları): paylaşma menüsünün başlıkları ve sonuç metinleri.
+  share: {
+    // Yıl özetinin ve gezi sayfasının sonundaki bölüm.
+    sectionLabel: 'PAYLAŞ',
+    // Kayıt yokken: kartın, tablonun ya da harita noktalarının yerinde.
+    empty: 'Paylaşılacak kaydın yok.',
+    // Paylaşma başlığı; e-postada konu olabilir. name: kartın, kümenin ya da “Defterim”in adı.
+    title: (name: string) => `Türkiye Atlası: ${name}`,
+    cardDialogTitle: 'Kartı nereye göndereceğini seç',
+    fileDialogTitle: 'Dosyayı nereye göndereceğini seç',
+    shared: 'Dosya, seçtiğin uygulamaya verildi.',
+    // Yalnızca geliştirmede, tarayıcıda.
+    downloaded: 'Dosya indirildi.',
+    failed: 'Dosya hazırlanamadı. Yeniden dene.',
+  },
   // Ayarlar (F1-08): yedek, geri yükleme, kaynaklar, sürüm.
   settings: {
     title: 'Ayarlar',
@@ -1175,12 +1254,14 @@ export const strings = {
       changed: (days: number) =>
         `Son yedek ${days === 0 ? 'bugün' : days === 1 ? 'dün' : `${days} gün önce`}. Sonrasında değişiklik var.`,
     },
-    // Paylaşım sayfasının başlığı ve paylaşılan dosyanın konusu.
+    // Paylaşma menüsünün başlığı ve paylaşılan dosyanın konusu.
     shareTitle: 'Türkiye Atlası yedeği',
     shareDialogTitle: 'Yedeği nereye kaydedeceğini seç',
     backupShared: 'Yedek hazırlandı. Kaydettiğin yeri unutma.',
     backupDownloaded: 'Yedek dosyası indirildi.',
     backupFailed: 'Yedek hazırlanamadı. Yeniden dene.',
+    // Dışa aktarma bölümü; bağlantısı ekranın başlığıdır (exports.title).
+    exportLabel: 'DIŞA AKTAR',
     restore: 'Geri yükle',
     restoreWorking: 'Geri yükleniyor…',
     restoreHint: 'Daha önce aldığın yedek dosyasını (.json) seç. Seçince önce ne değişeceğini gösteririm; onaylamadan hiçbir şey değişmez.',
@@ -1248,6 +1329,102 @@ export const strings = {
     whatsNewLink: 'Yenilikler',
     versionLabel: 'SÜRÜM',
   },
+  // Dışa verilen dosyalar.
+  // Dışa aktarma: ekranı, girişleri ve dosyalara yazılan metinler.
+  exports: {
+    title: 'Dışa aktar',
+    // Yedekle karıştırılmasın.
+    notBackup: 'Bu dosyalar yedek değildir; defterini yalnızca yedekten geri yükleyebilirsin.',
+    // Ekrandaki tablo bölümü.
+    tableSection: {
+      label: 'TABLO (EXCEL)',
+      intro: 'Ziyaretlerin ve isteklerin; tablo uygulamalarında açılır.',
+      // Yalnızca bunlardan biri dosyaya giriyorsa.
+      namedText: 'Gezi ve liste adların, “Nerede” yazdıkların da girer.',
+      notes: 'Notlarım',
+      notesOn: (count: number) => `${count} notun dosyaya girer`,
+      notesOff: 'Notların dosyaya girmez',
+      companions: 'Kiminle',
+      companionsOn: (visits: number) => `${visits} ziyarette yazılı`,
+      companionsOff: 'Kiminle bilgisi dosyaya girmez',
+      // "113 ziyaret, 12 istek. Konum girmez."; sıfır olan parça yazılmaz.
+      summary: (visits: number, wishes: number) =>
+        `${[...(visits > 0 ? [`${visits} ziyaret`] : []), ...(wishes > 0 ? [`${wishes} istek`] : [])].join(', ')}. Konum girmez.`,
+      share: 'Tabloyu paylaş',
+      // Paylaşma başlığında dosyanın adı.
+      shareName: 'Defterim',
+    },
+    // Ekrandaki harita noktaları bölümü; share öteki ekranlardaki girişlerin de adıdır.
+    pointsSection: {
+      label: 'HARİTA NOKTALARI (GPX)',
+      setLabel: 'NE GİTSİN',
+      own: 'Kendi yerlerimin konumu',
+      ownOn: (points: number) => `${points} noktan dosyaya girer`,
+      ownOff: (points: number) => `${points} noktan var; açmazsan girmez`,
+      // Anahtarın altında, açıkken de kapalıyken de.
+      ownWarning: "Evin gibi bir yerin noktası da gider. Google Haritalar'dan yapıştırdığın noktalar varsa açma.",
+      share: 'Noktaları paylaş',
+    },
+    // Tablonun içi: sayfanın adı, sütun adları ve hücrelere yazılan sözcükler.
+    table: {
+      // Excel'in kuralı: en çok 31 harf, []:*?/\ yok.
+      sheetName: 'Defterim',
+      columns: {
+        type: 'Tür',
+        kind: 'Alt tür',
+        name: 'Ad',
+        province: 'İl',
+        district: 'İlçe',
+        own: OWN_TAG,
+        status: 'Durum',
+        date: 'Tarih',
+        rating: 'Puan',
+        again: 'Tekrar gider miyim',
+        companions: 'Kiminle',
+        where: 'Nerede',
+        trip: 'Gezi',
+        lists: 'Listeler',
+        note: 'Not',
+      } satisfies Record<TableColumn, string>,
+      types: { yer: 'Yer', lezzet: 'Lezzet', mekan: 'Mekân', alinir: 'Ne alınır' } satisfies Record<JournalKeyType, string>,
+      visited: { ...MARK_WORDS, alinir: 'Aldım' } satisfies Record<JournalKeyType, string>,
+      wished: 'İstiyorum',
+      yes: 'Evet',
+      no: 'Hayır',
+    },
+    // Harita noktalarının kümeleri ve özeti, dosyanın içine yazılan metinler.
+    points: {
+      // Kümelerin adları, seçim listesinde ve dosyanın içinde. Öteki kümelerin adı ekranınki (Gittiklerim, Rotam) ya da
+      // listenin kendi adıdır.
+      yearSet: (year: number) => `${yearLocative(year)} gittiklerim`,
+      tripSet: (name: string) => `${name}: gidilenler`,
+      tripRouteSet: (name: string) => `${name}: rota`,
+      // Özet satırı: önce dosyaya giren nokta sayısı, sonra girmeyenler; sayısı sıfır olan neden yazılmaz.
+      count: (points: number) => (points === 0 ? 'Girecek nokta yok.' : `${points} nokta.`),
+      skipped: {
+        dropped: (count: number) => `Atlastan çıkmış ${count} kayıt girmez.`,
+        closed: (count: number) => `Kapandı dediğin ${count} durak girmez.`,
+        foods: (count: number) => `Konumu olmayan ${count} lezzet girmez.`,
+        unlocated: (count: number) => `Konumu olmayan ${count} kayıt girmez.`,
+        own: (count: number) => `Kendi eklediğin ${count} yer girmez.`,
+      } satisfies Record<SkipReason, (count: number) => string>,
+    },
+    gpx: {
+      // Dosyanın açıklaması; atıfın sözü NOTICE.md'dekidir. withOwn: kendi yerin noktası da girdi.
+      description: (withOwn: boolean) =>
+        `Türkiye Atlası'ndan. Konumlar: © ${OSM_CONTRIBUTORS} (ODbL 1.0), Wikidata ve Vikipedi. Bir kısmı yaklaşıktır.${
+          withOwn ? ' Kendi eklediğim yerlerin konumu bu kaynaklardan değildir.' : ''
+        }`,
+      // Yalnızca kendi yerlerin girdiyse.
+      ownDescription: "Türkiye Atlası'nda kendi eklediğim yerler.",
+      copyrightAuthor: OSM_CONTRIBUTORS,
+      // "Trabzon, Maçka"; ilçesi yazılmamış kendi yerinde yalnızca il.
+      place: (provinceName: string, district: string | undefined) => (district === undefined ? provinceName : `${provinceName}, ${district}`),
+      types: { yer: 'Yer', mekan: 'Mekân' } satisfies Record<OwnType, string>,
+      // Rotada: "1. Sümela Manastırı".
+      stopName: (number: number, name: string) => `${number}. ${name}`,
+    },
+  },
   // Yenilikler ekranı: sürüm geçmişi.
   whatsNew: {
     title: 'Yenilikler',
@@ -1277,6 +1454,16 @@ export const strings = {
         question: 'Telefon değiştirirsem ne olur?',
         answer:
           "Önce Ayarlar'dan yedek al ve dosyayı Drive'a ya da Dosyalar'a kaydet; yeni telefonda “Geri yükle” ile aç.",
+      },
+      {
+        question: 'Tabloyu geri yükleyebilir miyim?',
+        answer:
+          "Hayır. Tablo, harita noktaları ve PDF yedek değildir; uygulama onları geri okumaz. Defterini geri getirmek için Ayarlar'daki “Yedek al” ile aldığın dosya gerekir.",
+      },
+      {
+        question: 'Paylaştığım kartta ne görünüyor?',
+        answer:
+          'Gittiğin illerin haritası, sayıların ve damgaların. Yıl kartında yıl, gezi kartında gezinin ve illerinin adı da yazar. Yer adı, not, puan ve konum yoktur; önizlemede ne görüyorsan o gider.',
       },
       {
         question: 'Yanlışlıkla işaretledim, nasıl geri alırım?',

@@ -211,7 +211,7 @@ function nameOf(root: Element, element: Element): string {
 const isHidden = (element: Element) =>
   element.attrs['aria-hidden'] === 'true' || ancestor(element, (item) => item.attrs['aria-hidden'] === 'true') !== null;
 
-// Adsız düğme, bağlantı ve form alanı; ne gizli ne adlı svg.
+// Adsız düğme, bağlantı ve form alanı; ne gizli ne adlı svg; okunuşu olmayan görsel.
 export function nameProblems(root: Element): string[] {
   const unnamed = descendants(root).filter((item) => {
     if (isHidden(item)) {
@@ -221,6 +221,9 @@ export function nameProblems(root: Element): string[] {
       // İçinde bağlantı olan çizim "img" olamaz (içi okunmazdı); adlı bir gruptur.
       const role = descendants(item).some(({ tag }) => tag === 'a') ? 'group' : 'img';
       return item.attrs.role !== role || nameOf(root, item) === '';
+    }
+    if (item.tag === 'img') {
+      return (item.attrs.alt ?? '').trim() === '';
     }
     return (TARGET_TAGS.includes(item.tag) || item.tag === 'dialog') && nameOf(root, item) === '';
   });

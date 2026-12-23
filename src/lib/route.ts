@@ -11,6 +11,10 @@
 // #/pasaport/<plaka>         → ilin pasaport sayfası
 // #/istatistik               → İstatistik (yıllara, bölgelere ve türlere göre sayılar)
 // #/ozet/<yıl>               → yıl özeti (1900–2100)
+// #/kitap/yil/<yıl>          → yılın kitabı, baskı görünümü (1900–2100)
+// #/paylas/haritam           → paylaşım kartı, bütün defter
+// #/paylas/yil/<yıl>         → paylaşım kartı, yıl (1900–2100)
+// #/paylas/gezi/<kimlik>     → paylaşım kartı, gezi
 // #/geziler                  → Geziler
 // #/gezi/<kimlik>            → gezi sayfası
 // #/gezi/<kimlik>/rota       → gezinin rotası
@@ -23,6 +27,8 @@
 // #/yarisma                  → Yarışma (atlasın kayıtlarından 10 soru)
 // #/ara                      → Arama
 // #/ayarlar                  → Ayarlar (yedek, geri yükleme, sürüm)
+// #/aktar                    → Dışa aktarma (tablo ve harita noktaları)
+// #/aktar/<küme>             → Dışa aktarma, harita noktalarının o kümesiyle (kümeler: export/setIds.ts)
 // #/kaynaklar                → Kaynaklar (veri kaynakları ve lisans atıfları)
 // #/yenilikler               → Yenilikler (sürüm geçmişi)
 // #/yardim                   → Nasıl kullanılır (kullanım kılavuzu)
@@ -59,6 +65,10 @@ export type Route =
   | { name: 'passportProvince'; plate: number }
   | { name: 'stats' }
   | { name: 'year'; year: number }
+  | { name: 'bookYear'; year: number }
+  | { name: 'cardMap' }
+  | { name: 'cardYear'; year: number }
+  | { name: 'cardTrip'; id: string }
   | { name: 'trips' }
   | { name: 'trip'; id: string }
   | { name: 'tripRoute'; id: string }
@@ -71,12 +81,16 @@ export type Route =
   | { name: 'quiz' }
   | { name: 'search' }
   | { name: 'settings' }
+  | { name: 'export'; set?: string }
   | { name: 'sources' }
   | { name: 'whatsnew' }
   | { name: 'help' }
   | { name: 'faq' }
   | { name: 'province'; plate: number; section: Section }
   | { name: 'record'; plate: number; type: RecordType; id: string };
+
+// Paylaşım kartı ekranının adresleri.
+export type CardRoute = Extract<Route, { name: 'cardMap' | 'cardYear' | 'cardTrip' }>;
 
 export const NEARBY_ROUTE: Route = Object.freeze({ name: 'nearby' });
 export const PROVINCES_ROUTE: Route = Object.freeze({ name: 'provinces' });
@@ -86,12 +100,14 @@ export const CORRIDOR_ROUTE: Route = Object.freeze({ name: 'corridor' });
 export const JOURNAL_ROUTE: Route = Object.freeze({ name: 'journal' });
 export const PASSPORT_ROUTE: Route = Object.freeze({ name: 'passport' });
 export const STATS_ROUTE: Route = Object.freeze({ name: 'stats' });
+export const CARD_MAP_ROUTE: CardRoute = Object.freeze({ name: 'cardMap' });
 export const TRIPS_ROUTE: Route = Object.freeze({ name: 'trips' });
 export const LISTS_ROUTE: Route = Object.freeze({ name: 'lists' });
 export const OWN_NEW_ROUTE: Route = Object.freeze({ name: 'ownNew' });
 export const QUIZ_ROUTE: Route = Object.freeze({ name: 'quiz' });
 export const SEARCH_ROUTE: Route = Object.freeze({ name: 'search' });
 export const SETTINGS_ROUTE: Route = Object.freeze({ name: 'settings' });
+export const EXPORT_ROUTE: Route = Object.freeze({ name: 'export' });
 export const SOURCES_ROUTE: Route = Object.freeze({ name: 'sources' });
 export const WHATS_NEW_ROUTE: Route = Object.freeze({ name: 'whatsnew' });
 export const HELP_ROUTE: Route = Object.freeze({ name: 'help' });
@@ -195,6 +211,9 @@ export function parseRoute(hash: string): Route {
   if (raw === '/listeler') {
     return LISTS_ROUTE;
   }
+  if (raw === '/paylas/haritam') {
+    return CARD_MAP_ROUTE;
+  }
   if (raw === '/yerim/yeni') {
     return OWN_NEW_ROUTE;
   }
@@ -206,6 +225,9 @@ export function parseRoute(hash: string): Route {
   }
   if (raw === '/ayarlar') {
     return SETTINGS_ROUTE;
+  }
+  if (raw === '/aktar') {
+    return EXPORT_ROUTE;
   }
   if (raw === '/kaynaklar') {
     return SOURCES_ROUTE;
@@ -228,6 +250,18 @@ export function parseRoute(hash: string): Route {
     const year = parseYear(parts[1]);
     return year === undefined ? NEARBY_ROUTE : { name: 'year', year };
   }
+  if (parts[0] === 'kitap' && parts[1] === 'yil' && parts.length === 3) {
+    const bookYear = parseYear(parts[2]);
+    return bookYear === undefined ? NEARBY_ROUTE : { name: 'bookYear', year: bookYear };
+  }
+  if (parts[0] === 'paylas' && parts[1] === 'yil' && parts.length === 3) {
+    const cardYear = parseYear(parts[2]);
+    return cardYear === undefined ? NEARBY_ROUTE : { name: 'cardYear', year: cardYear };
+  }
+  if (parts[0] === 'paylas' && parts[1] === 'gezi' && parts.length === 3) {
+    const cardTrip = decodeId(parts[2]);
+    return cardTrip === undefined ? NEARBY_ROUTE : { name: 'cardTrip', id: cardTrip };
+  }
   // Bilinmeyen kimlik de gezi ve liste sayfasını açar: silinmişe geri dönülebilir, sayfa bulunamadığını yazar.
   if (parts[0] === 'gezi' && (parts.length === 2 || (parts.length === 3 && parts[2] === 'rota'))) {
     const tripId = decodeId(parts[1]);
@@ -236,6 +270,11 @@ export function parseRoute(hash: string): Route {
   if (parts[0] === 'liste' && parts.length === 2) {
     const listId = decodeId(parts[1]);
     return listId === undefined ? NEARBY_ROUTE : { name: 'list', id: listId };
+  }
+  // Boş ya da okunamayan küme de ekranı açar: ekran bilinmeyen kümede olduğu gibi ilk kümeyi gösterir.
+  if (parts[0] === 'aktar' && parts.length === 2) {
+    const set = decodeId(parts[1]);
+    return set === undefined ? EXPORT_ROUTE : { name: 'export', set };
   }
   if (parts[0] === 'yerim' && parts.length === 3 && (parts[1] === 'yer' || parts[1] === 'mekan')) {
     const ownId = decodeId(parts[2]);
@@ -295,6 +334,14 @@ export function formatRoute(route: Route): string {
       return '#/istatistik';
     case 'year':
       return `#/ozet/${route.year}`;
+    case 'bookYear':
+      return `#/kitap/yil/${route.year}`;
+    case 'cardMap':
+      return '#/paylas/haritam';
+    case 'cardYear':
+      return `#/paylas/yil/${route.year}`;
+    case 'cardTrip':
+      return `#/paylas/gezi/${encodeURIComponent(route.id)}`;
     case 'trips':
       return '#/geziler';
     case 'trip':
@@ -319,6 +366,8 @@ export function formatRoute(route: Route): string {
       return '#/ara';
     case 'settings':
       return '#/ayarlar';
+    case 'export':
+      return route.set === undefined ? '#/aktar' : `#/aktar/${encodeURIComponent(route.set)}`;
     case 'sources':
       return '#/kaynaklar';
     case 'whatsnew':
@@ -347,7 +396,9 @@ export function parentRoute(route: Route): Route {
     case 'settings':
       return NEARBY_ROUTE;
     case 'itinerary':
+    case 'cardMap':
       return MAP_ROUTE;
+    case 'export':
     case 'sources':
     case 'whatsnew':
     case 'help':
@@ -366,9 +417,13 @@ export function parentRoute(route: Route): Route {
     case 'ownEdit':
       // Üst ekranı kaydın sayfasıdır; ili adreste yazmadığı için onu ekran verir (OwnPlaceScreen).
       return JOURNAL_ROUTE;
+    case 'bookYear':
+    case 'cardYear':
+      return { name: 'year', year: route.year };
     case 'trip':
       return TRIPS_ROUTE;
     case 'tripRoute':
+    case 'cardTrip':
       return { name: 'trip', id: route.id };
     case 'list':
     case 'ranking':

@@ -34,13 +34,16 @@ const PURE_MODULES = [
   '/src/components/ListForm.tsx',
   '/src/components/ListSwatch.tsx',
   '/src/components/MapView.tsx',
+  '/src/components/ShareSection.tsx',
   '/src/components/Stamp.tsx',
   '/src/components/StampGrid.tsx',
+  '/src/components/Switch.tsx',
   '/src/components/TripForm.tsx',
   '/src/components/ViewToggle.tsx',
   '/src/components/celebrationLogic.ts',
   '/src/components/fieldClasses.ts',
   '/src/components/filterText.ts',
+  '/src/components/lazyScreen.tsx',
   '/src/components/map/MapGround.tsx',
   '/src/components/map/MapLegend.tsx',
   '/src/components/map/MapMark.tsx',
@@ -60,6 +63,13 @@ const PURE_MODULES = [
   '/src/lib/corridor.ts',
   '/src/lib/discover.ts',
   '/src/lib/excerpt.ts',
+  '/src/lib/export/gpx.ts',
+  '/src/lib/export/pointSets.ts',
+  '/src/lib/export/setIds.ts',
+  '/src/lib/export/table.ts',
+  '/src/lib/export/xlsx.ts',
+  '/src/lib/export/xml.ts',
+  '/src/lib/export/zip.ts',
   '/src/lib/itinerary.ts',
   '/src/lib/journal/keys.ts',
   '/src/lib/journal/lists.ts',
@@ -91,6 +101,7 @@ const PURE_MODULES = [
   '/src/lib/ownDrafts.tsx',
   '/src/lib/ownForm.ts',
   '/src/lib/prefs/savedRoute.ts',
+  '/src/lib/print/print.ts',
   '/src/lib/provinceSort.ts',
   '/src/lib/provinceViewState.tsx',
   '/src/lib/quiz.ts',
@@ -98,10 +109,22 @@ const PURE_MODULES = [
   '/src/lib/quizState.tsx',
   '/src/lib/searchCore.ts',
   '/src/lib/searchFilters.ts',
+  '/src/lib/share/cacheFiles.ts',
+  '/src/lib/share/cleanup.ts',
+  '/src/lib/share/fileName.ts',
+  '/src/lib/share/shareFile.ts',
+  '/src/lib/share/shareMenu.ts',
+  '/src/lib/share/useShare.ts',
+  '/src/lib/share/cardContent.ts',
+  '/src/lib/share/cardPainter.ts',
+  '/src/lib/share/cardScene.ts',
   '/src/lib/stampGeometry.ts',
   '/src/lib/useAtlas.ts',
   '/src/lib/useToday.ts',
   '/src/lib/visitDate.ts',
+  '/src/screens/BookScreen.tsx',
+  '/src/screens/CardScreen.tsx',
+  '/src/screens/ExportScreen.tsx',
   '/src/screens/ListScreen.tsx',
   '/src/screens/ListsScreen.tsx',
   '/src/screens/MapScreen.tsx',
@@ -113,6 +136,17 @@ const PURE_MODULES = [
   '/src/screens/TripScreen.tsx',
   '/src/screens/TripsScreen.tsx',
   '/src/screens/YearScreen.tsx',
+  '/src/screens/book/BookTitle.tsx',
+  '/src/screens/book/PrintPanel.tsx',
+  '/src/screens/book/YearCover.tsx',
+  '/src/screens/card/CardTitle.tsx',
+  '/src/screens/card/SharePanel.tsx',
+  '/src/screens/card/useCardImage.ts',
+  '/src/screens/export/ExportTitle.tsx',
+  '/src/screens/export/PointsLink.tsx',
+  '/src/screens/export/PointsSection.tsx',
+  '/src/screens/export/ShareButton.tsx',
+  '/src/screens/export/TableSection.tsx',
   '/src/screens/itinerary/ItineraryMap.tsx',
   '/src/screens/itinerary/MoveToTrip.tsx',
   '/src/screens/itinerary/RouteEditor.tsx',
@@ -226,8 +260,8 @@ describe('konum saklanmaz', () => {
     }
   });
 
-  it('pasaport, istatistik, yıl özeti ve Defterim klasörlerindeki her dosya saf modüller listesindedir', () => {
-    const paths = Object.keys(sources).filter((path) => /^\/src\/screens\/(?:journal|passport|year)\//.test(path));
+  it('pasaport, istatistik, yıl özeti, kitap, paylaşım kartı, dışa aktarma ve Defterim klasörlerindeki her dosya saf modüller listesindedir', () => {
+    const paths = Object.keys(sources).filter((path) => /^\/src\/screens\/(?:book|card|export|journal|passport|year)\//.test(path));
     expect(paths.length).toBeGreaterThan(4);
     expect(paths.filter((path) => !PURE_MODULES.includes(path))).toEqual([]);
   });
@@ -249,6 +283,17 @@ describe('konum saklanmaz', () => {
       const path = `/src/lib/journal/${name}.ts`;
       for (const specifier of importsOf(sources[path])) {
         expect(specifier, path).not.toMatch(/prefs|appearance|screens|components|react|capacitor|storage|controller/i);
+      }
+    }
+  });
+
+  it('dışa aktarmanın çekirdeği saf modüller listesindedir; ayarları, ekranları ve cihaz katmanını içe aktarmaz', () => {
+    const paths = Object.keys(sources).filter((path) => path.startsWith('/src/lib/export/') && !/\.testHelper\./.test(path));
+    expect(paths.length).toBeGreaterThan(2);
+    expect(paths.filter((path) => !PURE_MODULES.includes(path))).toEqual([]);
+    for (const path of paths) {
+      for (const specifier of importsOf(sources[path])) {
+        expect(specifier, path).not.toMatch(/prefs|location|screens|components|react|capacitor|storage|controller/i);
       }
     }
   });

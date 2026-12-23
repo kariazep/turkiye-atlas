@@ -116,6 +116,91 @@ describe('Wikidata ve OpenStreetMap bağlantıları', () => {
   });
 });
 
+describe('harita dosyasına yazılan adresler', () => {
+  const GPX = 'http://www.topografix.com/GPX/1/1';
+  const ODBL = 'https://opendatacommons.org/licenses/odbl/1-0/';
+  const found = (js) => violations(checkBuiltFile('dist/assets/a.js', js).findings).map((item) => item.value);
+
+  it.each([GPX, ODBL])('tek başına bir dizgiyken gerekçesiyle geçer: %s', (url) => {
+    for (const quote of ['"', "'", '`']) {
+      const { findings } = checkBuiltFile('dist/assets/a.js', `const n=${quote}${url}${quote};`);
+      expect(findings).toHaveLength(1);
+      expect(findings[0]).toMatchObject({ value: url, violation: false, reason: expect.stringMatching(/harita dosyasına/) });
+    }
+    expect(violations(checkSourceFile('src/lib/export/gpx.ts', `const URL = '${url}';`))).toEqual([]);
+  });
+
+  it.each([
+    `"${GPX}/gpx.xsd"`,
+    `"${GPX}?a=1"`,
+    `"${GPX}0"`,
+    `"${GPX}.kotu.com/"`,
+    `"${GPX} "`,
+    `\`${GPX}/\${n}\``,
+    `\`${GPX}\${n}\``,
+    `\`<gpx xmlns=${GPX}>\``,
+    `"xmlns=${GPX}"`,
+    '"http://www.topografix.com/GPX/1/0"',
+    '"http://www.topografix.com/"',
+    '"https://www.topografix.com/GPX/1/1"',
+    '"http://www.topografix.com.kotu.com/GPX/1/1"',
+    `"${ODBL}index.html"`,
+    `"${ODBL}?d="+d`,
+    `"${ODBL}#a"`,
+    `\`${ODBL}\${n}\``,
+    `\`<license>${ODBL}</license>\``,
+    '"https://opendatacommons.org/licenses/odbl/"',
+    '"https://opendatacommons.org/licenses/by/1-0/"',
+    '"https://opendatacommons.org/"',
+  ])('devamı olan, etiketle aynı dizgide yazılan ya da benzeyen adres ihlaldir: %s', (js) => {
+    expect(found(js)).toHaveLength(1);
+  });
+
+  it('dizgi bilgisi olmadan (CSS, düz metin) geçmez', () => {
+    expect(allowedUrlReason(GPX)).toBeNull();
+    expect(allowedUrlReason(ODBL)).toBeNull();
+  });
+});
+
+describe('Excel dosyasına yazılan ad alanları', () => {
+  const ROOT = 'http://schemas.openxmlformats.org/';
+  const RELATIONS = `${ROOT}officeDocument/2006/relationships`;
+  const found = (js) => violations(checkBuiltFile('dist/assets/a.js', js).findings).map((item) => item.value);
+
+  it.each([
+    `${ROOT}spreadsheetml/2006/main`,
+    `${ROOT}package/2006/content-types`,
+    `${ROOT}package/2006/relationships`,
+    RELATIONS,
+    ...['officeDocument', 'worksheet', 'styles', 'sharedStrings'].map((type) => `${RELATIONS}/${type}`),
+  ])('tek başına bir dizgiyken gerekçesiyle geçer: %s', (url) => {
+    for (const quote of ['"', "'", '`']) {
+      const { findings } = checkBuiltFile('dist/assets/a.js', `const n=${quote}${url}${quote};`);
+      expect(findings).toHaveLength(1);
+      expect(findings[0]).toMatchObject({ value: url, violation: false, reason: expect.stringMatching(/Excel dosyasına/) });
+    }
+    expect(violations(checkSourceFile('src/lib/export/xlsx.ts', `const URL = '${url}';`))).toEqual([]);
+    expect(allowedUrlReason(url)).toBeNull();
+  });
+
+  it.each([
+    `"${ROOT}"`,
+    `"${ROOT}spreadsheetml/2006/"`,
+    `"${ROOT}spreadsheetml/2006/main/"`,
+    `"${ROOT}spreadsheetml/2006/main?a=1"`,
+    `"${ROOT}drawingml/2006/main"`,
+    `"${RELATIONS}/"`,
+    `"${RELATIONS}/hyperlink"`,
+    `"${RELATIONS}/styles.kotu.com"`,
+    `\`${RELATIONS}/\${t}\``,
+    `"xmlns=${ROOT}spreadsheetml/2006/main"`,
+    '"https://schemas.openxmlformats.org/spreadsheetml/2006/main"',
+    '"http://schemas.openxmlformats.org.kotu.com/spreadsheetml/2006/main"',
+  ])('başka yol, etiketle aynı dizgi ya da benzeyen adres ihlaldir: %s', (js) => {
+    expect(found(js)).toHaveLength(1);
+  });
+});
+
 describe('protokolsüz ve büyük harfli adresler', () => {
   const found = (js, name = 'dist/assets/a.js') => violations(checkBuiltFile(name, js).findings).map((item) => item.value);
 

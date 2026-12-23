@@ -65,7 +65,7 @@ export function BottomNav({ active }: { active: NavItem | null }) {
     <nav
       data-bottom-nav=""
       aria-label={strings.nav.mainLabel}
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-divider bg-paper-alt pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]"
+      className="fixed inset-x-0 bottom-0 z-30 border-t border-divider bg-paper-alt pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] print:hidden"
     >
       <div className="grid grid-cols-4 px-2 py-2">
         <NavLink to={NEARBY_ROUTE} active={active === 'nearby'} icon={<LocationIcon />} label={strings.nav.nearby} />

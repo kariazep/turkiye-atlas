@@ -333,6 +333,87 @@ describe('Yardım ve Sık sorulanlar rotaları', () => {
   });
 });
 
+describe('kitap rotası', () => {
+  it('#/kitap/yil/<yıl> gidiş dönüş güvenlidir; mantıksal üstü yıl özetidir', () => {
+    for (const year of [1900, 2026, 2100]) {
+      const route: Route = { name: 'bookYear', year };
+      expect(formatRoute(route)).toBe(`#/kitap/yil/${year}`);
+      expect(parseRoute(formatRoute(route))).toEqual(route);
+      expect(parentRoute(route)).toEqual({ name: 'year', year });
+    }
+  });
+
+  it('aralık dışındaki yıl ve bozuk adres yıl özetindeki gibi ana ekrana düşer', () => {
+    for (const hash of ['#/kitap', '#/kitap/yil', '#/kitap/yil/', '#/kitap/yil/1899', '#/kitap/yil/2101', '#/kitap/yil/26', '#/kitap/yil/2026/', '#/kitap/yil/2026/x', '#/kitap/2026', '#/Kitap/yil/2026']) {
+      expect(parseRoute(hash), hash).toEqual(NEARBY);
+    }
+  });
+});
+
+describe('paylaşım kartının rotaları', () => {
+  it('üç adres gidiş dönüş güvenlidir; üstleri Harita, yıl özeti ve gezidir', () => {
+    const cases: [hash: string, route: Route, parent: Route][] = [
+      ['#/paylas/haritam', { name: 'cardMap' }, { name: 'map' }],
+      ['#/paylas/yil/1900', { name: 'cardYear', year: 1900 }, { name: 'year', year: 1900 }],
+      ['#/paylas/yil/2026', { name: 'cardYear', year: 2026 }, { name: 'year', year: 2026 }],
+      ['#/paylas/gezi/gmja3k2x1', { name: 'cardTrip', id: 'gmja3k2x1' }, { name: 'trip', id: 'gmja3k2x1' }],
+      ['#/paylas/gezi/yok%2Fb%C3%B6yle%3F', { name: 'cardTrip', id: 'yok/böyle?' }, { name: 'trip', id: 'yok/böyle?' }],
+    ];
+    for (const [hash, route, parent] of cases) {
+      expect(parseRoute(hash), hash).toEqual(route);
+      expect(formatRoute(route)).toBe(hash);
+      expect(parentRoute(route), hash).toEqual(parent);
+    }
+  });
+
+  it('özeti açılmayan yıl ve bozuk adres ana ekrana düşer', () => {
+    for (const hash of [
+      '#/paylas',
+      '#/paylas/',
+      '#/paylas/haritam/',
+      '#/Paylas/haritam',
+      '#/paylas/harita',
+      '#/paylas/yil',
+      '#/paylas/yil/1899',
+      '#/paylas/yil/2101',
+      '#/paylas/yil/26',
+      '#/paylas/yil/2026/x',
+      '#/paylas/gezi',
+      '#/paylas/gezi/',
+      '#/paylas/gezi/a/b',
+      '#/paylas/gezi/%E0%A4%A',
+      '#/paylas/2026',
+    ]) {
+      expect(parseRoute(hash), hash).toEqual(NEARBY);
+    }
+  });
+});
+
+describe('dışa aktarma rotası', () => {
+  it('#/aktar ve #/aktar/<küme> gidiş dönüş güvenlidir; mantıksal üstü Ayarlar’dır', () => {
+    for (const [hash, route] of [
+      ['#/aktar', { name: 'export' }],
+      ['#/aktar/gittiklerim', { name: 'export', set: 'gittiklerim' }],
+      ['#/aktar/yil-2026', { name: 'export', set: 'yil-2026' }],
+      ['#/aktar/gezi-gmja3k2x1', { name: 'export', set: 'gezi-gmja3k2x1' }],
+      ['#/aktar/liste-yok%2Fb%C3%B6yle%3F', { name: 'export', set: 'liste-yok/böyle?' }],
+    ] satisfies [string, Route][]) {
+      expect(parseRoute(hash), hash).toEqual(route);
+      expect(formatRoute(route)).toBe(hash);
+      expect(parentRoute(route)).toEqual({ name: 'settings' });
+    }
+  });
+
+  it('boş ya da okunamayan küme ekranı kümesiz açar; fazla parça ve başka yazım ana ekrana düşer', () => {
+    for (const hash of ['#/aktar/', '#/aktar/%E0%A4%A']) {
+      expect(parseRoute(hash), hash).toEqual({ name: 'export' });
+    }
+    for (const hash of ['#/aktar/rotam/', '#/aktar/rotam/x', '#/Aktar', '#aktar']) {
+      expect(parseRoute(hash), hash).toEqual(NEARBY);
+    }
+  });
+});
+
 describe('Geziler ve gezi rotası', () => {
   it('adresler gidiş dönüş güvenlidir; gezinin rotası → gezi → Geziler → Defterim', () => {
     expect(parseRoute('#/geziler')).toEqual({ name: 'trips' });

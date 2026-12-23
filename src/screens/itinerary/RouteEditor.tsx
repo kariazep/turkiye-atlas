@@ -27,6 +27,7 @@ import {
 import { toUpperTr } from '../../lib/turkish';
 import { useAtlas } from '../../lib/useAtlas';
 import { strings } from '../../strings';
+import { PointsLink } from '../export/PointsLink';
 import { ItineraryMap } from './ItineraryMap';
 import { OUTLINE_BUTTON, PLAIN_BUTTON, PRIMARY_BUTTON } from './buttonClasses';
 import { routeSummary } from './routeText';
@@ -66,13 +67,15 @@ interface RouteEditorProps {
   context: RouteContext;
   // Rotayı verilen işlemle değiştirip saklar; yoksa rota yalnızca okunur, değiştiren düğmeler çizilmez.
   onEdit?: (edit: (route: SavedRoute) => SavedRoute) => void;
+  // Durakların harita noktası kümesi (export/setIds.ts); yoksa “Noktaları paylaş” çizilmez.
+  pointsSet?: string;
   // Düğmelerin sonuna, yalnızca durak varken çizilir.
   action?: ReactNode;
 }
 
 // Rota ekranının tamamı: istek listesinden seçilen duraklar, kısa bir sırayla ve Google Haritalar bağlantısıyla. Rotanın
 // nerede durduğunu bilmez; Rotam da gezinin rotası da budur.
-export function RouteEditor({ nav, heading, emptyText, mapId, ready, notice, route, context, onEdit, action }: RouteEditorProps) {
+export function RouteEditor({ nav, heading, emptyText, mapId, ready, notice, route, context, onEdit, pointsSet, action }: RouteEditorProps) {
   const { journal } = useJournal();
   const source = useAtlas();
   const { itineraryView, setItineraryView } = useMapView();
@@ -189,6 +192,7 @@ export function RouteEditor({ nav, heading, emptyText, mapId, ready, notice, rou
             {/* Ekleme düğmesi boş ve dolu rotada aynı öğedir: sayfa kapanınca odak ona döner. */}
             <div className="flex flex-col gap-2 px-margin pt-5">
               {hasStops ? <MapsLinks key="links" stops={stops} fromFirst={start === 'first'} /> : null}
+              {hasStops && pointsSet !== undefined ? <PointsLink key="points" set={pointsSet} /> : null}
               {onEdit ? (
                 <button
                   key="add"

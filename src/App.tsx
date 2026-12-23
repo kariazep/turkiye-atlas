@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { IntroProvider } from './components/Intro';
+import { lazyScreen } from './components/lazyScreen';
 import { MarkSheetProvider } from './components/MarkSheet';
 import { provinces } from './data/provinces';
 import { registerBackButton } from './lib/backButton';
@@ -14,7 +15,10 @@ import { PrefsProvider } from './lib/prefs/react';
 import { ProvinceViewProvider } from './lib/provinceViewState';
 import { QuizProvider } from './lib/quizState';
 import { SearchProvider } from './lib/searchState';
+import { BookTitle } from './screens/book/BookTitle';
+import { CardTitle } from './screens/card/CardTitle';
 import { CorridorScreen } from './screens/CorridorScreen';
+import { ExportTitle } from './screens/export/ExportTitle';
 import { FaqScreen } from './screens/FaqScreen';
 import { HelpScreen } from './screens/HelpScreen';
 import { ItineraryScreen } from './screens/ItineraryScreen';
@@ -40,6 +44,21 @@ import { TripScreen } from './screens/TripScreen';
 import { TripsScreen } from './screens/TripsScreen';
 import { WhatsNewScreen } from './screens/WhatsNewScreen';
 import { YearScreen } from './screens/YearScreen';
+import { strings } from './strings';
+
+// Seyrek açılan ekranların kodu açılış parçasına girmez.
+const BookScreen = lazyScreen(async () => (await import('./screens/BookScreen')).BookScreen, {
+  title: ({ year }) => <BookTitle title={String(year)} />,
+  failed: strings.book.loadFailed,
+});
+const CardScreen = lazyScreen(async () => (await import('./screens/CardScreen')).CardScreen, {
+  title: () => <CardTitle />,
+  failed: strings.card.failed,
+});
+const ExportScreen = lazyScreen(async () => (await import('./screens/ExportScreen')).ExportScreen, {
+  title: () => <ExportTitle />,
+  failed: strings.share.failed,
+});
 
 // Uygulama kabuğu: defter, cihaz ayarları, konum, arama, Defterim, il sayfası, harita ve yarışma durumu, kendi yerin taslakları, gezinme, işaret sayfası ve tanıtım sağlayıcıları, durum çubuğu örtüsü ve geçerli ekran.
 // prefsController: main.tsx'in açılışta okuduğu ayarlar; verilmezse (testler) sağlayıcı kendisi kurar.
@@ -78,7 +97,7 @@ export function App({ prefsController }: { prefsController?: PrefsController }) 
 
 // Uygulama kenardan kenara çalışır; kaydırılan içerik Android durum çubuğu simgelerinin altında görünmesin.
 function StatusBarScrim() {
-  return <div aria-hidden="true" className="fixed inset-x-0 top-0 z-20 h-[env(safe-area-inset-top)] bg-paper" />;
+  return <div aria-hidden="true" className="fixed inset-x-0 top-0 z-20 h-[env(safe-area-inset-top)] bg-paper print:hidden" />;
 }
 
 function CurrentScreen() {
@@ -109,6 +128,13 @@ function CurrentScreen() {
   }
   if (route.name === 'year') {
     return <YearScreen year={route.year} />;
+  }
+  if (route.name === 'bookYear') {
+    return <BookScreen key={route.year} year={route.year} />;
+  }
+  if (route.name === 'cardMap' || route.name === 'cardYear' || route.name === 'cardTrip') {
+    // key yok: kart değişince ekran sökülmez, odak seçimin yapıldığı yerde kalır.
+    return <CardScreen route={route} />;
   }
   if (route.name === 'trips') {
     return <TripsScreen />;
@@ -145,6 +171,10 @@ function CurrentScreen() {
   }
   if (route.name === 'settings') {
     return <SettingsScreen />;
+  }
+  if (route.name === 'export') {
+    // Anahtarsız: küme değişince ekran yeniden kurulmaz.
+    return <ExportScreen set={route.set} />;
   }
   if (route.name === 'sources') {
     return <SourcesScreen />;

@@ -136,13 +136,12 @@ export interface StampShape {
   // Haritadaki yol, olduğu gibi; damga birimine transform getirir.
   readonly d: string;
   readonly transform: string;
-}
-
-interface ScaledShape extends StampShape {
+  // transform'un sayıları (canvas metnini okumaz): yol önce offset kadar kayar, sonra scale ile küçülür.
   readonly scale: number;
+  readonly offset: readonly [x: number, y: number];
 }
 
-function scaleShape(plate: number, diagonal: number): ScaledShape {
+function scaleShape(plate: number, diagonal: number): StampShape {
   const { d } = turkeyMap.provinces[plate - 1];
   let [left, top, right, bottom] = [Infinity, Infinity, -Infinity, -Infinity];
   for (const [, x, y] of d.matchAll(/([\d.]+) ([\d.]+)/g)) {
@@ -150,8 +149,8 @@ function scaleShape(plate: number, diagonal: number): ScaledShape {
     [top, bottom] = [Math.min(top, Number(y)), Math.max(bottom, Number(y))];
   }
   const scale = round(diagonal / Math.hypot(right - left, bottom - top), 4);
-  const center = `${round(-(left + right) / 2, 2)} ${round(-(top + bottom) / 2, 2)}`;
-  return { d, scale, transform: `scale(${scale}) translate(${center})` };
+  const offset = [round(-(left + right) / 2, 2), round(-(top + bottom) / 2, 2)] as const;
+  return { d, scale, offset, transform: `scale(${scale}) translate(${offset.join(' ')})` };
 }
 
 // Sonuç yalnızca ile (ve boya) bağlıdır; Pasaport 81'ini birden çizdiği için bir kez hesaplanıp saklanır.
@@ -164,7 +163,7 @@ function once<T>(compute: (plate: number) => T): (plate: number) => T {
   };
 }
 
-const shapeOf: Record<StampSize, (plate: number) => ScaledShape> = {
+const shapeOf: Record<StampSize, (plate: number) => StampShape> = {
   large: once((plate) => scaleShape(plate, SHAPE_DIAGONAL.large)),
   small: once((plate) => scaleShape(plate, SHAPE_DIAGONAL.small)),
 };

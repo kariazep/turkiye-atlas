@@ -1,4 +1,4 @@
-// Başlığın sağ üstündeki süs: eş yükselti çizgileri. Rengi ayırıcı çizgi renginden gelir.
+// Başlığın sağ üstündeki süs: eş yükselti çizgileri. Rengi ayırıcı çizgi renginden gelir; kâğıda basılmaz.
 export function ContourLines() {
   return (
     <svg
@@ -9,7 +9,7 @@ export function ContourLines() {
       fill="none"
       stroke="currentColor"
       strokeWidth="1.2"
-      className="pointer-events-none absolute -top-[30px] -right-[70px] text-divider"
+      className="pointer-events-none absolute -top-[30px] -right-[70px] text-divider print:hidden"
     >
       <path d="M130 20c50 0 100 30 100 80s-40 100-100 100S20 160 20 100 80 20 130 20z" />
       <path d="M132 44c38 0 76 22 76 58s-30 74-76 74-80-28-80-74 42-58 80-58z" />

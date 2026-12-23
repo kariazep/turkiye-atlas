@@ -335,10 +335,10 @@ describe('kayıt satırları', () => {
   it('“Geri al” kaydı kaldırınca sayılar ve bölümler birlikte güncellenir, odak ana bölgeye geçer', async () => {
     const { controller } = start(journalWith({ [first]: ['2026-05-01'] }), '#/ozet/2026');
     await act(async () => void controller.addVisit(type, id));
-    expect(headings()).toEqual(['YILIN İLK KAYDI', 'YILIN SON KAYDI', 'AYLAR']);
+    expect(headings()).toEqual(['YILIN İLK KAYDI', 'YILIN SON KAYDI', 'AYLAR', 'PAYLAŞ']);
     expect(page.textContent).toContain('Aralık1 kayıt');
     await tap('Geri al');
-    expect(headings()).toEqual(['YILIN İLK KAYDI', 'AYLAR']);
+    expect(headings()).toEqual(['YILIN İLK KAYDI', 'AYLAR', 'PAYLAŞ']);
     expect(page.textContent).not.toContain('Aralık1 kayıt');
     expect(page.activeElement === page.querySelector('main')).toBe(true);
   });

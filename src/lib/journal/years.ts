@@ -243,6 +243,12 @@ export function goalProgress(goal: YearGoal | undefined, summary: YearSummary): 
   });
 }
 
+// Tarihli ziyareti olan ve özeti açılabilen yıllar, yeniden eskiye.
+export function visitYears(journal: Journal, source: AtlasSource): number[] {
+  const dates = visitedRecords(journal, source).flatMap(({ visits }) => visits.flatMap(({ date }) => date ?? []));
+  return [...new Set(dates.map(yearOf))].filter(isSummaryYear).sort((a, b) => b - a);
+}
+
 const DECEMBER = '12';
 
 // Yıl özetindeki çipler, yeniden eskiye: tarihli ziyareti olan yıllar, hedefi olan yıllar, bu yıl, açık olan yıl ve
@@ -256,13 +262,7 @@ export function yearChips(journal: Journal, today: string, source: AtlasSource, 
   if (openYear !== undefined) {
     years.add(openYear);
   }
-  for (const { visits } of visitedRecords(journal, source)) {
-    for (const { date } of visits) {
-      if (date !== undefined) {
-        years.add(yearOf(date));
-      }
-    }
-  }
+  visitYears(journal, source).forEach((year) => years.add(year));
   return [...years].filter(isSummaryYear).sort((a, b) => b - a);
 }
 
