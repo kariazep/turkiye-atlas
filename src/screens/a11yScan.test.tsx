@@ -688,6 +688,23 @@ const lazyImport = (load: () => Promise<typeof ImportScreen>) => {
   const Lazy = lazyScreen(load, { title: () => <ImportTitle />, failed: strings.share.failed });
   return <Lazy />;
 };
+// Dışa aktarma ekranında son eklemenin sonucuna dönüş.
+const exportAfterImport = (journal: JournalState, prefs = EMPTY_PREFS) => {
+  const store = createImportStore();
+  store.open({ name: 'kaydettiklerim.gpx', points: IMPORT_POINTS, source: atlasFor(journal.journal) }, new Set());
+  store.change({ added: ADDED });
+  return draw(
+    <ImportProvider store={store}>
+      <ExportScreen />
+    </ImportProvider>,
+    { journal, prefs },
+  );
+};
+const EXPORT_AFTER_IMPORT: Case[] = [
+  ['içe alınanlarla', exportAfterImport(addedState())],
+  ['içe alınanlarla, en büyük yazı', exportAfterImport(addedState(), LARGEST)],
+  ['içe alınanlarla, silinecek yer kalmadı', exportAfterImport(addedState({ closed: ADDED.map(({ key }) => key) }))],
+];
 const IMPORTS: Case[] = [
   ['liste', importOf()],
   ['liste, en büyük yazı', importOf(undefined, { prefs: LARGEST })],
@@ -1310,6 +1327,7 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ['kaydetme kapalı', exportOf(undefined, { journal: closedState('migration-blocked') })],
     ...UNREAD.map(([state, journal]): Case => [state, exportOf(undefined, { journal })]),
     ...EXPORT_ACTIONS,
+    ...EXPORT_AFTER_IMPORT,
   ],
   import: IMPORTS,
   sources: [['liste', draw(<SourcesScreen />)]],
@@ -2079,6 +2097,9 @@ describe('taranan ekranlar', () => {
     }
     expect(texts('bookTrip: ekranın kodu yüklenemedi', 'p')).toEqual([text.label, '12 – 16 TEMMUZ 2026', text.loadFailed]);
     expect(texts('bookTrip: dolu', 'h2')).toHaveLength(3);
+    // Kapağın haritası ve damgaları birer resimdir.
+    const pictures = descendants(rootOf('bookTrip: dolu')).filter(({ attrs }) => attrs.role === 'img').map(({ attrs }) => attrs['aria-label']);
+    expect(pictures).toEqual([text.tripMapSpoken('Karadeniz 2026', 3), expect.stringMatching(/^Damgalar: /)]);
     expect(texts('bookTrip: uzun adlı, tarihsiz, en büyük yazı', 'h2')).toEqual([trips.unknownDayLabel]);
     expect(texts('bookTrip: kayıtsız', 'p')).toContain(trips.noVisits);
     expect(texts('bookTrip: bulunamadı', 'p')).toContain(trips.notFound);
@@ -2180,6 +2201,8 @@ describe('taranan ekranlar', () => {
     }
     expect([texts(at('boş'), 'button').includes(section.choose), texts(at('kaydetme kapalı'), 'button').includes(section.choose)]).toEqual([true, false]);
     expect(texts(at('kaydetme kapalı'), 'p').at(-1)).toBe(section.blocked);
+    const results = ['içe alınanlarla', 'içe alınanlarla, en büyük yazı', 'içe alınanlarla, silinecek yer kalmadı', 'dolu'].map((state) => texts(at(state), 'a').includes(importPlaces.showAdded(2)));
+    expect(results).toEqual([true, true, false, false]);
   });
 
   it('içe alma: her türden satır, seçim, sınır, sonuç, geri alma ve boş hâller taramadadır', () => {

@@ -188,6 +188,18 @@ describe('sayfa kırılması ve taşma', () => {
     expect(['BÜYÜK EGE TURU', 'Nemrut hafta sonu', 'M'.repeat(60)].map(sizeOf)).toEqual([['text-heading'], ['text-heading'], ['text-heading']]);
   });
 
+  it('damgaların illeri yalnızca gezinin kapağında okunur (yılın sayılarında “damga” vardır); yazı olarak basılmaz', () => {
+    const cover = { ...bookOf(YEAR, SAMPLE_TRIP_JOURNAL).cover, stamps: [61, 53] };
+    const drawn = (kind: 'year' | 'trip', stamps = cover.stamps) => parseMarkup(renderToStaticMarkup(<BookCover cover={{ ...cover, kind, stamps }} />));
+    const spoken = (root: Element) => byTag(root, 'div').filter(({ attrs }) => attrs.role !== undefined || attrs['aria-label'] !== undefined);
+    const [group, ...others] = spoken(drawn('trip'));
+    expect([group.attrs.role, group.attrs['aria-label'], others]).toEqual(['img', 'Damgalar: Trabzon, Rize', []]);
+    expect(byTag(group, 'svg').map(({ attrs }) => attrs['aria-hidden'])).toEqual(['true', 'true']);
+    expect([spoken(drawn('year')), spoken(drawn('trip', []))]).toEqual([[], []]);
+    expect(texts(drawn('year'), 'dt')).toContain('damga');
+    expect(textOf(drawn('trip'))).toBe(textOf(drawn('year')));
+  });
+
   it('gezinin kapağında damgalar yarı sayıda küçülür; hepsi basılır', () => {
     const classFor = (kind: 'year' | 'trip', count: number) => {
       const cover = { ...bookOf(YEAR, SAMPLE_TRIP_JOURNAL).cover, kind, stamps: Array.from({ length: count }, (_, index) => index + 1) };

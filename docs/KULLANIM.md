@@ -125,13 +125,13 @@ Atlasta olmayan bir yeri ya da mekânı kendin ekleyebilirsin. Yalnızca senin d
 - **Düzenleme ve silme**: yerin sayfasında “Düzenle”ye dokun; “Bu yeri sil” formun sonundadır. Silince ziyaretleri, puanı ve notu da silinir, geri gelmez.
 
 ## Başka uygulamadan yer alma
-Başka bir harita uygulamasında biriktirdiğin noktaları topluca kendi yerlerine ekleyebilirsin. O uygulamada noktalarını GPX dosyası olarak dışa ver, sonra Ayarlar'dan “Dışa ve içe aktar”ı aç ve en alttaki “GPX dosyası seç”e dokun.
+Başka bir harita uygulamasında biriktirdiğin noktaları topluca kendi yerlerine ekleyebilirsin. O uygulamada noktalarını GPX dosyası olarak dışa ver, sonra Ayarlar'dan “Dışa ve içe aktar”ı aç, en alttaki “İÇE AL” bölümünde “GPX dosyası seç”e dokun.
 - **Hangi biçim**: yalnızca GPX. Birçok harita ve yürüyüş uygulamasının ortak dosyasıdır. Bu uygulamanın “Noktaları paylaş” ile verdiği dosya da alınır, ama yedeğin yerini tutmaz; ayrıntısı “Paylaşma ve dışa aktarma” bölümünde. Dosya en çok 2 MB, içindeki nokta en çok 2.000 olabilir.
 - **Ne alınır, ne alınmaz**: noktanın adı ve yeri alınır, ilini ve ilçesini uygulama bulur. Rotalar, izler, notlar, tarihler ve bağlantılar alınmaz; ziyaret, puan ya da istek eklenmez.
-- **Seçme**: dosyayı seçmek deftere bir şey yazmaz, önce noktaların listesi açılır. İstediklerini işaretle, “Gezilecek yer” ya da “Mekân”ı seç, “9 yeri ekle” gibi sayıyı yazan düğmeye dokun. Seçtiğin tür hepsine uygulanır; adını, yer türünü ve notunu sonra her yerin kendi sayfasında değiştirirsin.
+- **Seçme**: dosyayı seçmek deftere bir şey yazmaz, önce noktaların listesi açılır. İstediklerini işaretle, “Gezilecek yer” ya da “Mekân”ı seç, “9 yeri ekle” gibi sayıyı yazan düğmeye dokun. Seçtiğin tür hepsine uygulanır ve sonra değiştirilemez. Adını, notunu ve gezilecek yerin kale ya da müze gibi türünü sonra her yerin kendi sayfasında değiştirirsin.
 - **Benzer noktalar**: atlasta ya da kendi yerlerinde aynı ilde aynı adlı bir kayıt veya 200 metre içinde bir yer ya da mekân varsa satırda yazar ve nokta seçili gelmez. İstersen yine de seçebilirsin.
 - **“Sınırda; ilini kontrol et”** yazan nokta kıyıda, adada ya da ülke sınırının ötesinde olabilir; ili yakınlığa göre yazılır. O da seçili gelmez. Türkiye'nin dışındaki nokta eklenemez.
-- **Geri alma**: ekledikten sonra çıkan “Bu 9 yeri geri al” gibi bir düğme eklediklerini siler. Arada düzenlediğin, işaretlediğin, listeye ya da rotaya koyduğun yer kalır. Düğme sen yeni bir dosya seçene, yedek geri yükleyene ya da uygulama kapanana kadar durur.
+- **Geri alma**: ekledikten sonra çıkan “Bu 9 yeri geri al” gibi bir düğme eklediklerini siler. Arada düzenlediğin, işaretlediğin, listeye ya da rotaya koyduğun yer kalır. O ekrandan çıktıysan aynı “İÇE AL” bölümündeki “Son eklediğin 9 yeri gör” seni düğmeye götürür. İkisi de sen yeni bir dosya seçene, yedek geri yükleyene ya da uygulama kapanana kadar durur; geri alınabilecek yer kalmadıysa çıkmaz.
 - **Nerede durur**: eklenen yerler noktalarıyla birlikte defterine yazılır ve yedeğe girer; elle eklediklerinle birlikte en çok 500 yerdir. Dosyanın kendisi ve adı saklanmaz.
 - **KML neden alınmaz**: Google My Maps haritalarını yalnızca KML ve KMZ olarak verir. İçlerindeki noktalar Google'dan gelmiş olabilir; Google'ın koordinatları topluca saklanmasın diye bu iki biçim açılmaz.
 

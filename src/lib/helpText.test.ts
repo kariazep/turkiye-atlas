@@ -293,7 +293,10 @@ describe('docs/KULLANIM.md', () => {
   it('dosyadan yer alma: ekrandaki adlar, biçim ve sınırlar, neyin alınmadığı, benzer noktalar, geri alma, yedek ve KML', () => {
     const { exports: exported, importPlaces, ownPlace } = strings;
     const rules = section('Başka uygulamadan yer alma');
-    const names = [exported.title, importPlaces.section.choose, ...Object.values(ownPlace.types), importPlaces.add(9), importPlaces.undo(9), importPlaces.atBorder];
+    const names = [
+      ...[exported.title, importPlaces.section.label, importPlaces.section.choose, ...Object.values(ownPlace.types)],
+      ...[importPlaces.add(9), importPlaces.undo(9), importPlaces.showAdded(9), importPlaces.atBorder],
+    ];
     expect(names.filter((name) => !rules.includes(`“${name}”`))).toEqual([]);
     expect(rules).toContain(`en çok ${MAX_GPX_BYTES / 1024 / 1024} MB`);
     expect(rules).toContain(`en çok ${groupThousands(MAX_GPX_POINTS)} olabilir`);
@@ -301,7 +304,11 @@ describe('docs/KULLANIM.md', () => {
     expect(rules).toMatch(/yalnızca GPX/);
     expect(rules).toMatch(/Rotalar, izler, notlar, tarihler ve bağlantılar alınmaz/);
     expect(rules).toMatch(/\*\*Benzer noktalar\*\*[^.]*aynı adlı[^.]*200 metre[^.]*seçili gelmez/);
+    // Ekrandaki cümleyle aynı: seçilen tür sonradan değişmez.
+    expect(importPlaces.typeHint).toMatch(/sonra değiştiremezsin/);
+    expect(rules).toMatch(/Seçtiğin tür hepsine uygulanır ve sonra değiştirilemez\./);
     expect(rules).toMatch(/Arada düzenlediğin, işaretlediğin, listeye ya da rotaya koyduğun yer kalır/);
+    expect(rules).toMatch(/İkisi de sen yeni bir dosya seçene, yedek geri yükleyene ya da uygulama kapanana kadar durur; geri alınabilecek yer kalmadıysa çıkmaz/);
     expect(rules).toMatch(/defterine yazılır ve yedeğe girer/);
     expect(rules).toMatch(/\*\*KML neden alınmaz\*\*: Google My Maps haritalarını yalnızca KML ve KMZ olarak verir/);
     // Hata metinlerindeki sınırlar da okuyucununkidir.

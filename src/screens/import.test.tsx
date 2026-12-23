@@ -11,6 +11,7 @@ import { loadDistricts } from '../data/districts';
 import { provinces } from '../data/provinces';
 import type { GpxPoint } from '../lib/import/gpx';
 import { encode, ourFile } from '../lib/import/gpx.testHelper';
+import { ImportProvider, createImportStore } from '../lib/importState';
 import { LOADING_STATE, readyState, type JournalState } from '../lib/journal/controller';
 import { EMPTY_JOURNAL, MAX_OWN_PLACES, parseEntryKey, serializeJournal, type Journal, type OwnPlace } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
@@ -108,6 +109,8 @@ const open = async (world: Parameters<typeof openApp>[1] = { journal }, address 
   return { ...app, own: () => Object.values(app.journal().own ?? {}) };
 };
 
+// Son eklemenin sonucuna dönen bağlantılar.
+const backLinks = () => all('a').filter(({ attributes }) => attributes.get('href') === '#/ice-al').map((node) => node.textContent);
 const boxes = () => page.descendants().filter(({ attributes }) => attributes.get('role') === 'checkbox');
 const byId = (id: string | undefined) => page.descendants().find(({ attributes }) => attributes.get('id') === id);
 const named = (box: FakeNode) => byId(box.attributes.get('aria-labelledby'))?.textContent ?? '';
@@ -262,7 +265,7 @@ describe('liste', () => {
     await open();
     await choose();
     expect([lines()[0], heading('h1'), all('h2')]).toEqual(['KAYDETTİKLERİM.GPX · 12 NOKTA', ['Yer ekle'], []]);
-    expect(lines()).toEqual(expect.arrayContaining(['Seçtiklerin “Kendi yerlerin”e eklenir.', 'Türlerini sonra tek tek değiştirebilirsin.']));
+    expect(lines()).toEqual(expect.arrayContaining(['Seçtiklerin “Kendi yerlerin”e eklenir.', 'Hepsi bu türde eklenir; bunu sonra değiştiremezsin.']));
     expect(rows()).toEqual(LISTED);
     expect(target('9 yeri ekle')?.attributes.has('disabled')).toBe(false);
     expect(lines().join()).not.toContain('En çok');
@@ -469,7 +472,12 @@ describe('ekleme', () => {
     expect(['Gezilecek yer', 'Mekân'].map((name) => target(name)?.attributes.get('aria-pressed'))).toEqual(['true', 'false']);
     await tap('Mekân');
     await tap('9 yeri ekle');
-    expect(Object.keys(app.journal().own ?? {}).slice(1).map((key) => parseEntryKey(key)?.type)).toEqual(Array(9).fill('mekan'));
+    const keys = Object.keys(app.journal().own ?? {}).slice(1);
+    expect(keys.map((key) => parseEntryKey(key)?.type)).toEqual(Array(9).fill('mekan'));
+    // Sonradan değişmez: düzenleme formunda tür seçilmez, yalnızca yazar.
+    await enterAddress(`#/yerim/mekan/${keys[0].slice(6)}`);
+    expect(page.descendants().some(({ attributes }) => attributes.has('aria-pressed'))).toBe(false);
+    expect(lines()).toContain('Mekân');
   });
 
   it('sonuç listenin yerindedir: metin ve iki düğme; odak başlığındadır', async () => {
@@ -673,6 +681,107 @@ describe('geri alma', () => {
     expect(app.imported.getState().file).toBeNull();
     await tap('Geri');
     expect([hash(), lines()]).toEqual(['#/ice-al', ['Önce bir dosya seç.']]);
+    await tap(EXPORT);
+    expect([hash(), backLinks()]).toEqual(['#/aktar', []]);
+  });
+});
+
+describe('sonuca dönüş', () => {
+  const LINK = 'Son eklediğin 9 yeri gör';
+  const addAndLeave = async (points = POINTS, count = 9) => {
+    await choose(points);
+    await tap(`${count} yeri ekle`);
+    await tap('Geri');
+    expect(hash()).toBe('#/aktar');
+  };
+
+  it('sonuçtan çıkınca “İÇE AL”da, düğmenin altındadır; sonucu ve geri alma düğmesini açar; geri alınca kalkar', async () => {
+    const app = await open();
+    expect(backLinks()).toEqual([]);
+    await choose();
+    await tap('Geri');
+    // Dosya seçili ama eklenmedi.
+    expect([hash(), backLinks()]).toEqual(['#/aktar', []]);
+    await choose();
+    await tap('9 yeri ekle');
+    await tap('Geri');
+    expect(backLinks()).toEqual([LINK]);
+    const controls = (all('section').at(-1) as FakeNode).descendants().filter(({ nodeName }) => /^(BUTTON|A)$/.test(nodeName));
+    expect(controls.map((node) => node.textContent)).toEqual([CHOOSE, LINK]);
+    expect(target(LINK)?.attributes.get('class')).toMatch(/\bmin-h-touch(?!-)/);
+    await tap(LINK);
+    expect([hash(), heading('h2'), target(OPEN_OWN) !== undefined]).toEqual(['#/ice-al', ['9 yer eklendi.'], true]);
+    await tap('Geri');
+    await tap(LINK);
+    await tap('Bu 9 yeri geri al');
+    expect(app.own()).toHaveLength(1);
+    await tap('Geri');
+    expect([hash(), backLinks()]).toEqual(['#/aktar', []]);
+  });
+
+  it('çift dokunuşun ikincisi açılan ekranda geri almaz', async () => {
+    const app = await open();
+    await addAndLeave();
+    await act(async () => void target(LINK)?.dispatch('click'));
+    await act(async () => void target('Bu 9 yeri geri al')?.dispatch('click'));
+    expect([hash(), app.own().length]).toEqual(['#/ice-al', 10]);
+    await tap('Bu 9 yeri geri al');
+    expect(app.own()).toHaveLength(1);
+  });
+
+  it('geri alınabilecek yer kalmadıysa yoktur: elle silinen, kullanılan ve Rotam’da durak olan sayılmaz', async () => {
+    const app = await open();
+    await addAndLeave(POINTS.slice(0, 4), 2);
+    expect(backLinks()).toEqual(['Son eklediğin 2 yeri gör']);
+    const [tepe, pazar] = Object.keys(app.journal().own ?? {}).slice(1);
+    await act(async () => app.controller.deleteOwn('yer', tepe.slice(4)));
+    // Sayı sonuç başlığınınkidir.
+    expect(backLinks()).toEqual(['Son eklediğin 2 yeri gör']);
+    await act(async () => void (await app.prefs.editRoute((route) => ({ ...route, stops: [pazar] }))));
+    expect(backLinks()).toEqual([]);
+    await act(async () => void (await app.prefs.editRoute((route) => ({ ...route, stops: [] }))));
+    expect(backLinks()).toHaveLength(1);
+    await act(async () => void app.controller.addVisit('yer', pazar.slice(4)));
+    expect(backLinks()).toEqual([]);
+  });
+
+  it('yeni dosya seçilir seçilmez kalkar; dosya okunamasa da geri gelmez', async () => {
+    const app = await open();
+    await addAndLeave();
+    let read: (buffer: ArrayBuffer) => void = () => {};
+    await pick('', { arrayBuffer: () => new Promise((resolve) => (read = resolve)) });
+    expect([statusLines(), backLinks()]).toEqual([expect.arrayContaining(['Dosya okunuyor…']), []]);
+    await act(async () => read(bufferOf('<kml/>')));
+    await wait(10);
+    expect([statusLines(), backLinks()]).toEqual([expect.arrayContaining(['Bu bir GPX dosyası değil.']), []]);
+    // Eklenenler defterde durur.
+    expect(app.own()).toHaveLength(10);
+  });
+
+  it('kaydetme kapalıyken ve okunamayan defterde yoktur', async () => {
+    const app = await open();
+    await addAndLeave();
+    const { own } = app.journal();
+    const [key] = Object.keys(own ?? {}).slice(1);
+    const added = [{ key, info: own?.[key] as OwnPlace, index: 0 }];
+    const file = { name: 'a.gpx', source: atlasFor(app.journal()), points: [] };
+    for (const [notice, links] of [[undefined, 1], ['from-previous', 1], ['migration-blocked', 0], ['load-failed', 0]] as const) {
+      const store = createImportStore();
+      store.open(file, new Set());
+      store.change({ added });
+      const root = parseMarkup(
+        renderToStaticMarkup(
+          <JournalProvider initialState={readyState(app.journal(), notice)}>
+            <PrefsProvider initialPrefs={EMPTY_PREFS}>
+              <ImportProvider store={store}>
+                <ExportScreen />
+              </ImportProvider>
+            </PrefsProvider>
+          </JournalProvider>,
+        ),
+      );
+      expect(descendants(root).filter(({ attrs }) => attrs.href === '#/ice-al').map(textOf), notice).toEqual(Array(links).fill('Son eklediğin 1 yeri gör'));
+    }
   });
 });
 

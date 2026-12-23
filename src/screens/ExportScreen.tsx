@@ -27,7 +27,7 @@ export function ExportScreen({ set }: { set?: string }) {
           <p className="px-margin pb-6 font-sans text-body text-ink">{strings.exports.notBackup}</p>
           <TableSection journal={journal} />
           <PointsSection journal={journal} itinerary={routeOf(prefs).stops} wanted={set} />
-          <ImportSection />
+          <ImportSection journal={journal} itinerary={routeOf(prefs).stops} />
         </>
       ) : null}
     </Screen>

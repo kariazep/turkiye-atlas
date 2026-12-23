@@ -164,6 +164,7 @@ const PURE_MODULES = [
   '/src/screens/import/ImportTitle.tsx',
   '/src/screens/import/PointList.tsx',
   '/src/screens/import/PointRow.tsx',
+  '/src/screens/import/ResultLink.tsx',
   '/src/screens/import/pointMeta.ts',
   '/src/screens/itinerary/ItineraryMap.tsx',
   '/src/screens/itinerary/MoveToTrip.tsx',

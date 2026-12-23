@@ -3,21 +3,24 @@ import { LabelLine } from '../../components/Screen';
 import type { GpxError } from '../../lib/import/gpx';
 import { defaultSelection, openGpxFile } from '../../lib/import/selection';
 import { useImport } from '../../lib/importState';
+import type { Journal } from '../../lib/journal/model';
 import { useEditableJournal } from '../../lib/journal/react';
 import { useNavigation } from '../../lib/navigation';
 import { IMPORT_ROUTE } from '../../lib/route';
 import { useAtlas } from '../../lib/useAtlas';
 import { strings } from '../../strings';
+import { ResultLink } from '../import/ResultLink';
 import { OUTLINE_BUTTON } from '../itinerary/buttonClasses';
 
 const text = strings.importPlaces;
 const BODY = 'font-sans text-body text-ink';
 
 // "İÇE AL": GPX dosyası seçme. Dosya yalnızca okunur; noktaları görmek, seçmek ve eklemek kendi ekranındadır
-// (ImportScreen). Boş defterde de vardır; kaydetme kapalıyken düğmenin yerinde nedeni yazar.
-export function ImportSection() {
+// (ImportScreen); son eklemenin sonucu bellekteyken ona dönüş de buradadır. Boş defterde de vardır; kaydetme kapalıyken
+// düğmenin yerinde nedeni yazar. itinerary: Rotam'ın durakları.
+export function ImportSection({ journal, itinerary }: { journal: Journal; itinerary: readonly string[] }) {
   const editable = useEditableJournal();
-  const { open, clear } = useImport();
+  const { added, open, clear } = useImport();
   const { navigate } = useNavigation();
   const source = useAtlas();
   const [status, setStatus] = useState<'idle' | 'reading' | GpxError>('idle');
@@ -89,6 +92,7 @@ export function ImportSection() {
           >
             {text.section.choose}
           </button>
+          {added ? <ResultLink journal={journal} itinerary={itinerary} added={added} /> : null}
           <p role="status" aria-live="polite" className={`font-sans text-body ${failed ? 'text-accent' : 'text-ink'}`}>
             {reading ? text.section.reading : failed ? text.errors[status] : ''}
           </p>

@@ -808,6 +808,8 @@ export const strings = {
     credit: 'Türkiye Atlası uygulamasındaki defterimden',
     // Gezi kitabının kapağındaki haritanın okunuşu (yılınki: yearSummary.mapSpoken).
     tripMapSpoken: (name: string, provinces: number) => `${name} haritası: ${provinces} il`,
+    // Gezi kitabının kapağındaki damgaların okunuşu: "Damgalar: Trabzon, Rize".
+    tripStampsSpoken: (provinceNames: readonly string[]) => `Damgalar: ${provinceNames.join(', ')}`,
     // "12 – 16 TEMMUZ 2026": gezi kitabının kapağında ve bölümün üst etiketinde.
     dates: (start: string, end: string) => formatDateRangeLabelTr(start, end, monthName),
     // Yıl kitabının kapağında: hangi yılda olduğu bilinmeyen ziyaretler.
@@ -1181,7 +1183,8 @@ export const strings = {
     // Dosya seçilmemişken; altında dışa aktarma ekranına bağlantı.
     noFile: 'Önce bir dosya seç.',
     intro: 'Seçtiklerin “Kendi yerlerin”e eklenir.',
-    typeHint: 'Türlerini sonra tek tek değiştirebilirsin.',
+    // Çiplerin altında: “Gezilecek yer” mi “Mekân” mı olduğu, eklenen yerin formunda değişmez.
+    typeHint: 'Hepsi bu türde eklenir; bunu sonra değiştiremezsin.',
     // Defterde hiç yer kalmadıysa ownPlace.limit yazılır.
     limit: (max: number, left: number) => `En çok ${max} yer eklenebilir; ${left} yer daha ekleyebilirsin.`,
     selectAll: 'Hepsini seç',
@@ -1201,6 +1204,8 @@ export const strings = {
     // Ekledikten sonra.
     added: (places: number) => `${places} yer eklendi.`,
     openOwn: "Kendi yerlerin'i aç",
+    // Sonucun ekranından çıkınca, “GPX dosyası seç”in altında.
+    showAdded: (places: number) => `Son eklediğin ${places} yeri gör`,
     undo: (places: number) => `Bu ${places} yeri geri al`,
     // "7 yer geri alındı. Bu arada kullandığın 2 yer kaldı."; kalan yoksa ikinci cümle yazılmaz.
     undone: (removed: number, kept: number) =>
