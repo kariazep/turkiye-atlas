@@ -11,6 +11,7 @@
 // #/pasaport/<plaka>         → ilin pasaport sayfası
 // #/istatistik               → İstatistik (yıllara, bölgelere ve türlere göre sayılar)
 // #/ozet/<yıl>               → yıl özeti (1900–2100)
+// #/yarisma                  → Yarışma (atlasın kayıtlarından 10 soru)
 // #/ara                      → Arama
 // #/ayarlar                  → Ayarlar (yedek, geri yükleme, sürüm)
 // #/kaynaklar                → Kaynaklar (veri kaynakları ve lisans atıfları)
@@ -41,6 +42,7 @@ export type Route =
   | { name: 'passportProvince'; plate: number }
   | { name: 'stats' }
   | { name: 'year'; year: number }
+  | { name: 'quiz' }
   | { name: 'search' }
   | { name: 'settings' }
   | { name: 'sources' }
@@ -58,6 +60,7 @@ export const CORRIDOR_ROUTE: Route = Object.freeze({ name: 'corridor' });
 export const JOURNAL_ROUTE: Route = Object.freeze({ name: 'journal' });
 export const PASSPORT_ROUTE: Route = Object.freeze({ name: 'passport' });
 export const STATS_ROUTE: Route = Object.freeze({ name: 'stats' });
+export const QUIZ_ROUTE: Route = Object.freeze({ name: 'quiz' });
 export const SEARCH_ROUTE: Route = Object.freeze({ name: 'search' });
 export const SETTINGS_ROUTE: Route = Object.freeze({ name: 'settings' });
 export const SOURCES_ROUTE: Route = Object.freeze({ name: 'sources' });
@@ -138,6 +141,9 @@ export function parseRoute(hash: string): Route {
   if (raw === '/istatistik') {
     return STATS_ROUTE;
   }
+  if (raw === '/yarisma') {
+    return QUIZ_ROUTE;
+  }
   if (raw === '/ara') {
     return SEARCH_ROUTE;
   }
@@ -216,6 +222,8 @@ export function formatRoute(route: Route): string {
       return '#/istatistik';
     case 'year':
       return `#/ozet/${route.year}`;
+    case 'quiz':
+      return '#/yarisma';
     case 'search':
       return '#/ara';
     case 'settings':
@@ -259,6 +267,7 @@ export function parentRoute(route: Route): Route {
     case 'passport':
     case 'stats':
     case 'year':
+    case 'quiz':
       return JOURNAL_ROUTE;
     case 'passportProvince':
       return PASSPORT_ROUTE;

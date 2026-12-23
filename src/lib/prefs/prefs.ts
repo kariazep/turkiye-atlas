@@ -1,8 +1,9 @@
 // Cihaz ayarları (ayarlar.json): saf işlevler. Dosya son yedeğin gününü ve o anki defterin özetini, görünüm
-// seçimlerini, tanıtımın görüldüğünü, son aramaları ve Rotam'ı (savedRoute.ts) tutar. Son aramalar ve rota kişisel
+// seçimlerini, tanıtımın görüldüğünü, son aramaları ve Rotam'ı (savedRoute.ts), yarışmanın en iyi sonucunu tutar. Son aramalar ve rota kişisel
 // içeriktir: yalnızca telefonda durur; dosya yedeğe girmez. Anlaşılmayan içerik hata değildir: geçersiz alan tek başına atılır, bozuk dosya boş ayar
 // sayılır, sonraki yazmada dosya baştan yazılır.
 import { isCalendarDate, journalContentText, type Journal } from '../journal/model';
+import { QUIZ_LENGTH } from '../quiz';
 import { foldTr, queryWords } from '../search';
 import { EMPTY_ROUTE, parseSavedRoute, type SavedRoute } from './savedRoute';
 
@@ -56,6 +57,8 @@ export interface Prefs {
   readonly recentSearches?: readonly string[];
   // Durağı yoksa alan da yoktur; okurken routeOf kullanılır.
   readonly route?: SavedRoute;
+  // Yarışmanın en iyi sonucu (0 – QUIZ_LENGTH); hiç bitmiş tur yoksa yoktur, okurken quizBestOf kullanılır.
+  readonly quizBest?: number;
 }
 
 export const EMPTY_PREFS: Prefs = Object.freeze({ schemaVersion: 1 });
@@ -150,6 +153,20 @@ export function withRoute(prefs: Prefs, route: SavedRoute): Prefs {
   return route.stops.length > 0 ? { ...next, route } : next;
 }
 
+// Yarışmanın en iyi sonucu; ayarlar okunmamışken (null) ve hiç oynanmamışken undefined.
+export function quizBestOf(prefs: Prefs | null): number | undefined {
+  return prefs?.quizBest;
+}
+
+function isQuizScore(value: unknown): value is number {
+  return typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= QUIZ_LENGTH;
+}
+
+// Biten turun sonucu; en iyiyi aşmıyorsa ayarlar aynı nesnedir.
+export function withQuizScore(prefs: Prefs, score: number): Prefs {
+  return isQuizScore(score) && (prefs.quizBest === undefined || score > prefs.quizBest) ? { ...prefs, quizBest: score } : prefs;
+}
+
 function parseBackupRecord(value: unknown): BackupRecord | null {
   if (!isObject(value)) {
     return null;
@@ -195,6 +212,7 @@ export function parsePrefs(text: string): Prefs {
     schemaVersion: 1,
     ...(backup ? { backup } : {}),
     ...(value.introSeen === true ? { introSeen: true } : {}),
+    ...(isQuizScore(value.quizBest) ? { quizBest: value.quizBest } : {}),
   };
   const chosen = withRecentSearches(withAppearance(prefs, parseAppearance(value.appearance)), parseRecentSearches(value.recentSearches));
   return withRoute(chosen, parseSavedRoute(value.route));
@@ -212,6 +230,7 @@ export function serializePrefs(prefs: Prefs): string {
     introSeen: prefs.introSeen,
     recentSearches: recentSearchesOf(prefs).length > 0 ? prefs.recentSearches : undefined,
     route: prefs.route,
+    quizBest: prefs.quizBest,
   };
   return `${JSON.stringify(file, null, 2)}\n`;
 }

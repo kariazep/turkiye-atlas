@@ -22,10 +22,12 @@ import type { JournalList } from './lib/journalViewState';
 import { groupThousands } from './lib/distance';
 import type { MarkAction } from './lib/map/zoom';
 import type { RouteStart } from './lib/prefs/savedRoute';
+import { QUIZ_LENGTH, QUIZ_MIN_PROVINCES, type QuizKind } from './lib/quiz';
+import type { QuizScope } from './lib/quizState';
 import type { StatusFilter } from './lib/search';
 import type { MatchTier } from './lib/searchCore';
 import type { RecordType, Section } from './lib/route';
-import { numberPossessive, ordinalWord, partitiveDativeWord, toUpperTr, yearAblative, yearGenitive, yearLocative } from './lib/turkish';
+import { numberPossessive, ordinalWord, partitiveDativeWord, toLowerTr, toUpperTr, yearAblative, yearGenitive, yearLocative } from './lib/turkish';
 
 // İşaret sözcüğü: yer ve mekân "Gittim", lezzet "Yedim".
 const MARK_WORDS = { yer: 'Gittim', lezzet: 'Yedim', mekan: 'Gittim' } as const satisfies Record<RecordType, string>;
@@ -757,6 +759,42 @@ export const strings = {
     topProvincesLabel: 'EN ÇOK KAYDIN OLAN İL',
     recordCount: (count: number) => `${count} kayıt`,
     empty: 'İşaretledikçe burada sayılar birikir.',
+  },
+  // Yarışma: giriş, soru, yanıt ve bitiş.
+  quiz: {
+    title: 'Yarışma',
+    // Defterim'deki kutunun değeri; best: en iyi sonuç, hiç oynanmadıysa undefined.
+    boxValue: (best: number | undefined) => (best === undefined ? `${QUIZ_LENGTH} soru` : `en iyi ${best}/${QUIZ_LENGTH}`),
+    intro: `Atlasın kayıtlarından ${QUIZ_LENGTH} soru. Süre yok.`,
+    scopeLabel: 'Sorulacak iller',
+    scopes: { all: 'Bütün Türkiye', visited: 'Gittiğim iller' } satisfies Record<QuizScope, string>,
+    visitedLocked: `Gittiğin il ${QUIZ_MIN_PROVINCES} olunca açılır.`,
+    best: (score: number) => `En iyi sonucun: ${score}/${QUIZ_LENGTH}`,
+    newBest: 'Yeni en iyi sonucun.',
+    start: 'Başla',
+    // "4/10 · 3 DOĞRU".
+    progress: (number: number, correct: number) => `${number}/${QUIZ_LENGTH}${SEPARATOR}${correct} DOĞRU`,
+    questions: {
+      lezzet: 'Bu lezzet hangi ilin?',
+      yer: 'Bu yer hangi ilde?',
+      il: 'Bu biçim hangi il?',
+    } satisfies Record<QuizKind, string>,
+    // "Tescilli tatlı"; tek başına söylenmeyen iki tür adı değişir.
+    foodMeta: (category: FoodCategory, categoryName: string) =>
+      `Tescilli ${category === 'diger' ? 'lezzet' : category === 'kiler' ? 'kiler ürünü' : toLowerTr(categoryName)}`,
+    shapeLabel: 'İl biçimi çizimi',
+    skip: 'Bu soruyu geç',
+    correctOption: (name: string) => `${name}${SEPARATOR}doğrusu bu`,
+    wrongOption: (name: string) => `${name}${SEPARATOR}senin yanıtın`,
+    // Yanıttan sonra ekran okuyucuya okunan sonuç.
+    resultSpoken: (correct: boolean, name: string) => (correct ? `Doğru: ${name}.` : `Yanlış. Doğrusu: ${name}.`),
+    next: 'Sonraki soru',
+    finish: 'Sonucu gör',
+    score: (score: number) => `${score}/${QUIZ_LENGTH}`,
+    recordsLabel: 'BU TURDA SORULANLAR',
+    // Bitişte il biçimi sorusunun satırındaki ek bilgi.
+    shapeMeta: 'İl biçimi',
+    replay: 'Yeniden oyna',
   },
   // Ayarlar (F1-08): yedek, geri yükleme, kaynaklar, sürüm.
   settings: {

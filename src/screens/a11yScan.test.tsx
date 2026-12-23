@@ -29,6 +29,9 @@ import { DEFAULT_APPEARANCE, EMPTY_PREFS, type Prefs } from '../lib/prefs/prefs'
 import { PrefsProvider } from '../lib/prefs/react';
 import { ProvinceViewProvider, createProvinceViewStore } from '../lib/provinceViewState';
 import type { ProvinceSort } from '../lib/provinceSort';
+import { answerQuestion, type QuizGame } from '../lib/quizGame';
+import { finishedGame, gameAtKind, optionFor } from '../lib/quizGame.testHelper';
+import { QuizProvider, createQuizStore } from '../lib/quizState';
 import { SECTIONS, type RecordType, type Route, type Section } from '../lib/route';
 import {
   DEFAULT_ATLAS_FILTERS,
@@ -72,6 +75,7 @@ import { PassportScreen } from './PassportScreen';
 import { ProvincePassportScreen } from './ProvincePassportScreen';
 import { ProvinceScreen } from './ProvinceScreen';
 import { ProvincesScreen } from './ProvincesScreen';
+import { QuizScreen } from './QuizScreen';
 import { RecordScreen } from './RecordScreen';
 import { SearchScreen } from './SearchScreen';
 import { RestoreConfirmPanel, SettingsScreen } from './SettingsScreen';
@@ -300,6 +304,17 @@ const sampleScreen = <JournalScreen today={sampleNow} />;
 const pastDays = readyState(journalWith(visitsOf(27, 'yer', Array<string>(5).fill('2025-12-23'))));
 const yearOf = (year: number, journal = sampleJournal) => draw(yearScreen(year), { journal });
 
+// Yarışma: verilen turla; tur yoksa giriş.
+const quizScreen = (game: QuizGame | null, world?: World) =>
+  draw(
+    <QuizProvider store={createQuizStore({ game })}>
+      <QuizScreen />
+    </QuizProvider>,
+    world,
+  );
+const QUIZ_KINDS = (['lezzet', 'yer', 'il'] as const).map((kind) => ({ kind, game: gameAtKind(kind) }));
+const answeredQuiz = (game: QuizGame, correct: boolean) => answerQuestion(game, game.index, optionFor(game.round, game.index, correct), undefined);
+
 // Ekranın bir düğmesinden açılan sayfa (damga eşiği, hedef): gerçek istemciyle.
 function openSheet(node: ReactNode, journal: JournalState): Element {
   const unmount = mount(<JournalProvider initialState={journal}>{node}</JournalProvider>);
@@ -400,6 +415,17 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ...UNREAD.map(([state, journal]): Case => [state, yearOf(2026, journal)]),
     ['hedef sayfası', openSheet(yearScreen(2026), yearJournal)],
     ['hedef sayfası, hedefsiz', openSheet(yearScreen(2026), emptyJournal)],
+  ],
+  quiz: [
+    ['giriş, gidilen il az', quizScreen(null, { journal: emptyJournal })],
+    ['giriş, en iyi sonuçla', quizScreen(null, { journal: sampleJournal, prefs: { ...EMPTY_PREFS, quizBest: 8 } })],
+    ...QUIZ_KINDS.flatMap(({ kind, game }): Case[] => [
+      [`soru, ${kind}`, quizScreen(game)],
+      [`yanıt, ${kind}, yanlış`, quizScreen(answeredQuiz(game, false))],
+      [`yanıt, ${kind}, doğru`, quizScreen(answeredQuiz(game, true))],
+    ]),
+    ['bitiş', quizScreen(finishedGame(7), { prefs: { ...EMPTY_PREFS, quizBest: 8 } })],
+    ...UNREAD.map(([state, journal]): Case => [state, quizScreen(null, { journal })]),
   ],
   search: [
     ['yönlendirme', draw(<SearchScreen />)],
@@ -840,6 +866,22 @@ describe('taranan ekranlar', () => {
     // "Yok"ta azaltma düğmesi pasiftir.
     const passive = (items: Element[]) => items.filter(({ attrs }) => attrs['aria-disabled'] === 'true').length;
     expect(sheets.map(passive)).toEqual([0, 3]);
+  });
+
+  it('Yarışma: giriş, üç türden soru, yanıtlar ve bitiş taramadadır', () => {
+    const { quiz } = strings;
+    expect(texts('quiz: giriş, gidilen il az', 'p')).toContain(quiz.visitedLocked);
+    expect(texts('quiz: giriş, en iyi sonuçla', 'p')).toContain(quiz.best(8));
+    for (const { kind } of QUIZ_KINDS) {
+      expect(texts(`quiz: soru, ${kind}`, 'h1')[0], kind).toContain(quiz.questions[kind]);
+      expect(texts(`quiz: soru, ${kind}`, 'button').includes(quiz.skip), kind).toBe(kind === 'il');
+      const labels = (state: string) => texts(`quiz: yanıt, ${kind}, ${state}`, 'button').filter((label) => /doğrusu bu$|senin yanıtın$/.test(label)).length;
+      expect([labels('yanlış'), labels('doğru')], kind).toEqual([2, 1]);
+      expect(texts(`quiz: yanıt, ${kind}, yanlış`, 'button').at(-1), kind).toMatch(/^(Sonraki soru|Sonucu gör)$/);
+    }
+    expect(texts('quiz: bitiş', 'h1')).toEqual(['7/10']);
+    expect(texts('quiz: bitiş', 'li')).toHaveLength(10);
+    expect(texts('quiz: okunamayan defter', 'p')).toEqual([strings.journal.notices['load-failed']]);
   });
 
   it('İstatistik’in bölümleri ikinci düzey başlıktır', () => {

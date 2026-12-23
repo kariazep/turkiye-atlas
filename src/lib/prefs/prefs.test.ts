@@ -34,9 +34,11 @@ import {
   fingerprint,
   fnv1a,
   parsePrefs,
+  quizBestOf,
   recentSearchesOf,
   serializePrefs,
   withAppearance,
+  withQuizScore,
   type Prefs,
 } from './prefs';
 
@@ -277,6 +279,41 @@ describe('son aramalar', () => {
 
   it('temizleyince alan hiç kalmaz, ötekiler kalır', () => {
     expect(clearRecentSearches(read(['palu']))).toStrictEqual({ schemaVersion: 1, ...others });
+  });
+});
+
+describe('yarışmanın en iyi sonucu', () => {
+  const read = (fields: object) => parsePrefs(JSON.stringify({ schemaVersion: 1, ...fields }));
+
+  it('0 ile 10 arasındaki tam sayı okunur ve yazılır; dosyanın sürümü 1 kalır', () => {
+    for (const quizBest of [0, 1, 8, 10]) {
+      expect(quizBestOf(read({ quizBest }))).toBe(quizBest);
+      expect(JSON.parse(serializePrefs({ schemaVersion: 1, quizBest }))).toStrictEqual({ schemaVersion: 1, quizBest });
+    }
+    expect([quizBestOf(null), quizBestOf(EMPTY_PREFS)]).toEqual([undefined, undefined]);
+  });
+
+  it('bozuk değer yok sayılır, öteki alanlar kalır', () => {
+    for (const quizBest of [11, -1, '8', 7.5, null, true, [], {}, [8]]) {
+      expect(read({ quizBest, introSeen: true }), JSON.stringify(quizBest)).toStrictEqual({ schemaVersion: 1, introSeen: true });
+    }
+  });
+
+  it('alanı tanımayan sürümün dosyası aynen açılır ve aynen yazılır; alan eklenince ötekiler durur', () => {
+    const text = `${JSON.stringify({ schemaVersion: 1, appearance: { theme: 'dark' }, introSeen: true, recentSearches: ['palu'], route: { stops: ['yer:a'] } }, null, 2)}\n`;
+    const prefs = parsePrefs(text);
+    expect(prefs).not.toHaveProperty('quizBest');
+    expect(serializePrefs(prefs)).toBe(text);
+    const scored = withQuizScore(prefs, 6);
+    expect(parsePrefs(serializePrefs(scored))).toStrictEqual({ ...prefs, quizBest: 6 });
+  });
+
+  it('yalnızca aşan sonuç değiştirir; ilk sonuç sıfır da olsa yazılır, aralık dışı sayı yazılmaz', () => {
+    const seven = withQuizScore(EMPTY_PREFS, 7);
+    expect([withQuizScore(seven, 7), withQuizScore(seven, 3), withQuizScore(seven, 11)].map((next) => next === seven)).toEqual([true, true, true]);
+    expect(quizBestOf(withQuizScore(seven, 8))).toBe(8);
+    expect(quizBestOf(withQuizScore(EMPTY_PREFS, 0))).toBe(0);
+    expect(withQuizScore(EMPTY_PREFS, Number.NaN)).toBe(EMPTY_PREFS);
   });
 });
 

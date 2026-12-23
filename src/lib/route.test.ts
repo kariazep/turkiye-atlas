@@ -228,6 +228,17 @@ describe('İstatistik ve yıl özeti rotaları', () => {
   });
 });
 
+describe('Yarışma rotası', () => {
+  it("#/yarisma ayrıştırılır ve yazılır; üstü Defterim'dir", () => {
+    expect(parseRoute('#/yarisma')).toEqual({ name: 'quiz' });
+    expect(formatRoute({ name: 'quiz' })).toBe('#/yarisma');
+    expect(parentRoute({ name: 'quiz' })).toEqual({ name: 'journal' });
+    for (const hash of ['#/yarisma/', '#/yarisma/3', '#/Yarisma', '#yarisma', '#/yarışma', '#/yarisma?x']) {
+      expect(parseRoute(hash), hash).toEqual(NEARBY);
+    }
+  });
+});
+
 describe('Rotam rotası', () => {
   it('#/rotam ayrıştırılır ve yazılır; mantıksal üstü Harita’dır', () => {
     expect(parseRoute('#/rotam')).toEqual({ name: 'itinerary' });

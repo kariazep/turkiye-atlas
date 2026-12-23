@@ -6,6 +6,7 @@ import {
   numberPossessive,
   ordinalWord,
   partitiveDativeWord,
+  toLowerTr,
   toUpperTr,
   yearAblative,
   yearGenitive,
@@ -33,6 +34,12 @@ describe('compareTr', () => {
   it('listeyi doğru sıralar', () => {
     const sorted = ['Şanlıurfa', 'İstanbul', 'Düzce', 'Iğdır', 'Çankırı', 'Sivas'].sort(compareTr);
     expect(sorted).toEqual(['Çankırı', 'Düzce', 'Iğdır', 'İstanbul', 'Sivas', 'Şanlıurfa']);
+  });
+});
+
+describe('toLowerTr', () => {
+  it('İ ve I Türkçe kurala göre küçülür', () => {
+    expect(['Tatlı', 'İçecek', 'IĞDIR'].map(toLowerTr)).toEqual(['tatlı', 'içecek', 'ığdır']);
   });
 });
 
