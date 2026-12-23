@@ -28,6 +28,7 @@ import {
   type VisitPatch,
 } from '../lib/journal/model';
 import { useJournal } from '../lib/journal/react';
+import { tripChoice, tripPatch, type TripOption } from '../lib/journal/trips';
 import { useNavigation } from '../lib/navigation';
 import { closeDialog, openDialog, registerOverlay, rescueFocus } from '../lib/overlay';
 import { sameRoute, type RecordType, type Route } from '../lib/route';
@@ -57,6 +58,7 @@ import {
   type SheetView,
 } from './markSheetLogic';
 import { FIELD_LABEL as LABEL, LINE_INPUT, NOTE_INPUT } from './fieldClasses';
+import { Picker } from './Picker';
 import { RatingInput } from './Rating';
 import { AppCloseGuardContext, useCloseGuard } from './useCloseGuard';
 import { useTapGuard } from './useTapGuard';
@@ -444,6 +446,17 @@ interface VisitFormProps {
   onDone: () => void;
 }
 
+function tripOptionText(option: TripOption): string {
+  switch (option.kind) {
+    case 'date':
+      return strings.mark.tripByDate(option.name);
+    case 'none':
+      return strings.mark.noTrip;
+    case 'trip':
+      return option.name;
+  }
+}
+
 // Ziyaret formu. Yeni açılan formda düğmeler çift dokunuşun ikincisini yok sayar; metin ve tarih alanları beklemez.
 // Tarih ve puan defterdeki değeri gösterir; metin alanları kendi taslağını tutar (kaydedilen metin sondaki boşluktan
 // arınır, yazarken boşluk kaybolmasın) ama her tuşta deftere de gider.
@@ -470,6 +483,8 @@ function VisitForm({
   const [lastDate, setLastDate] = useState<string>();
   const today = todayIso(new Date());
   const undated = visit.date === undefined;
+  // Hiç gezi yoksa undefined; alan çizilmez.
+  const trips = tripChoice(api.journal, visit);
   const update = (patch: VisitPatch) => api.updateVisit(type, id, index, patch);
   const changeWith = (value: string) => {
     setWithDraft(value);
@@ -516,6 +531,15 @@ function VisitForm({
           {strings.mark.noDate}
         </Chip>
       </div>
+      {trips ? (
+        <Picker
+          appearance="form"
+          label={strings.mark.tripLabel}
+          value={trips.value}
+          options={trips.options.map((option) => ({ value: option.value, text: tripOptionText(option) }))}
+          onChange={(value) => update({ trip: tripPatch(value) })}
+        />
+      ) : null}
       <div className="flex flex-col gap-1">
         <p id={`${baseId}-rating`} className={LABEL}>
           {strings.mark.ratingLabel}
