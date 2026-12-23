@@ -29,7 +29,6 @@ import { useNavigation } from '../lib/navigation';
 import { closeDialog, openDialog, registerOverlay, rescueFocus } from '../lib/overlay';
 import { sameRoute, type RecordType } from '../lib/route';
 import { formatDateTr } from '../lib/turkish';
-import { visitDateText } from '../lib/visitDate';
 import { strings } from '../strings';
 import { CHIP_WRAP, Chip } from './Chip';
 import {
@@ -40,6 +39,7 @@ import {
   type MarkSheetStatus,
 } from './markSheetContext';
 import {
+  dateToRestore,
   markVenueOnClose,
   sheetView,
   showsVenueBox,
@@ -328,7 +328,7 @@ export function RecordActions({ type, view, onVisit, onWish, onOpenRecord }: Rec
     return (
       <>
         <p className="mt-1 font-sans text-meta text-ink-muted">
-          {strings.mark.lastVisit(visitDateText(view.date), view.rating, view.count)}
+          {strings.mark.lastVisit(view.date && formatDateTr(view.date), view.rating, view.count)}
         </p>
         <div className="mt-4 flex flex-col gap-2">
           <button type="button" disabled={!view.canAdd} onClick={onVisit} className={PRIMARY_BUTTON}>
@@ -375,8 +375,9 @@ interface VisitFormProps {
   onDone: () => void;
 }
 
-// Ziyaret formu. Yeni açılan formda düğmeler çift dokunuşun ikincisini yok sayar; metin ve tarih alanları beklemez. Tarih ve puan defterdeki değeri gösterir; metin alanları kendi taslağını tutar (kaydedilen metin
-// sondaki boşluktan arınır, yazarken boşluk kaybolmasın) ama her tuşta deftere de gider.
+// Ziyaret formu. Yeni açılan formda düğmeler çift dokunuşun ikincisini yok sayar; metin ve tarih alanları beklemez.
+// Tarih ve puan defterdeki değeri gösterir; metin alanları kendi taslağını tutar (kaydedilen metin sondaki boşluktan
+// arınır, yazarken boşluk kaybolmasın) ama her tuşta deftere de gider.
 function VisitForm({
   type,
   id,
@@ -396,11 +397,22 @@ function VisitForm({
   const [noteDraft, setNoteDraft] = useState(visit.note ?? '');
   // Öneriler form açılırken bir kez hesaplanır: yazılmakta olan metin kendi önerisi olmasın.
   const [suggestions] = useState(() => withSuggestions(api.journal));
+  // Çip tarihi silerken alandaki tarih; form açık kaldıkça hatırlanır, deftere yazılmaz.
+  const [lastDate, setLastDate] = useState<string>();
   const today = todayIso(new Date());
+  const undated = visit.date === undefined;
   const update = (patch: VisitPatch) => api.updateVisit(type, id, index, patch);
   const changeWith = (value: string) => {
     setWithDraft(value);
     update({ with: value });
+  };
+  const toggleDate = () => {
+    if (undated) {
+      update({ date: dateToRestore(lastDate, todayIso(new Date())) });
+    } else {
+      setLastDate(visit.date);
+      update({ date: null });
+    }
   };
   return (
     <div className="mt-1 flex flex-col gap-5">
@@ -412,6 +424,8 @@ function VisitForm({
         <label htmlFor={`${baseId}-date`} className={LABEL}>
           {strings.mark.dateLabel}
         </label>
+        {/* Tarihsizken değer boş metindir: tanımsız olsaydı React alanı bırakır, eski tarih ekranda kalırdı. Seçicinin
+            boş değeri defterde yok sayılır; alan eski hâline döner. */}
         <input
           id={`${baseId}-date`}
           type="date"
@@ -420,6 +434,18 @@ function VisitForm({
           onChange={(event) => update({ date: event.target.value })}
           className={LINE_INPUT}
         />
+        <Chip
+          surface="paper-alt"
+          selected={undated}
+          onClick={() => {
+            if (isArmed()) {
+              toggleDate();
+            }
+          }}
+          className={`${CHIP_WRAP} mt-1 self-start`}
+        >
+          {strings.mark.noDate}
+        </Chip>
       </div>
       <div className="flex flex-col gap-1">
         <p id={`${baseId}-rating`} className={LABEL}>

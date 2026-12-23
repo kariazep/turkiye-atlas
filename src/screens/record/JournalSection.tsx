@@ -158,7 +158,11 @@ function VisitRow({ visit, onOpen }: { visit: Visit; onOpen: () => void }) {
       >
         <span className="flex flex-wrap items-center gap-x-inline">
           <span className="font-semibold">
-            {visitDateText(visit.date)} <span className="sr-only">{strings.mark.editVisitSpoken}</span>
+            {visitDateText(visit.date)}
+            {visit.date === undefined ? null : ' '}
+            <span className="sr-only">
+              {visit.date === undefined ? strings.mark.editUndatedVisitSpoken : strings.mark.editVisitSpoken}
+            </span>
           </span>
           {visit.rating === undefined ? null : <RatingDots rating={visit.rating} />}
         </span>

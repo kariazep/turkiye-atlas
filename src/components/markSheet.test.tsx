@@ -17,6 +17,7 @@ import { DeleteVisit, MarkSheetContent, MarkSheetProvider } from './MarkSheet';
 import { MarkSheetActionsContext, useMarkSheet, type MarkSheetActions } from './markSheetContext';
 import {
   SHEET_ARM_DELAY_MS,
+  dateToRestore,
   isSheetArmed,
   sheetView,
   startVisit,
@@ -147,6 +148,8 @@ function click(text: string) {
 function change(type: string, matches: (props: Props) => boolean, target: { value?: string; checked?: boolean }) {
   (element(type, matches).onChange as (event: unknown) => void)({ target });
 }
+
+const NO_DATE = 'Tarihini hatırlamıyorum';
 
 const isDate = (props: Props) => props.type === 'date';
 const isBox = (props: Props) => props.type === 'checkbox';
@@ -296,6 +299,17 @@ describe('kaydın durumuna göre sayfa', () => {
     expect(summary(visitsOf('2026-08-14', '2026-01-01'))).toContain('>Son: 14.08.2026 · 2 kez</p>');
   });
 
+  it('özet: tarihi bilinmeyende “Son:” yazılmaz; tarihli ziyaret de varsa o yazılır', () => {
+    const summary = (record: JournalRecord) => sheet(open({ [`yer:${PLACE}`]: record }).controller, { type: 'yer', id: PLACE }).markup;
+    expect(summary({ visits: [{ rating: 4 }, {}] })).toContain('>Tarihi bilinmiyor · 4/5 · 2 kez</p>');
+    expect(summary({ visits: [{}] })).toContain('>Tarihi bilinmiyor</p>');
+    for (const visits of [[{}, { date: '2026-08-14' }], [{ date: '2026-08-14' }, {}]]) {
+      const markup = summary({ visits });
+      expect(markup).toContain('>Son: 14.08.2026 · 2 kez</p>');
+      expect(markup).not.toContain('Tarihi bilinmiyor');
+    }
+  });
+
   it('“Kaydı aç” deftere dokunmadan sayfayı kapatır', () => {
     const { controller } = open({ [`yer:${PLACE}`]: visitsOf('2026-08-14') });
     const before = controller.getState();
@@ -363,7 +377,7 @@ describe('ziyaret formu', () => {
     for (const label of ['TARİH', 'PUAN', 'KİMİNLE', 'NOT']) {
       expect(markup).toContain(`>${label}</`);
     }
-    expect(buttonTexts(markup)).toEqual(['Bitti']);
+    expect(buttonTexts(markup)).toEqual([NO_DATE, 'Bitti']);
     expect(element('textarea', () => true).maxLength).toBe(500);
     click('Bitti');
     expect(onDone).toHaveBeenCalledTimes(1);
@@ -393,7 +407,7 @@ describe('ziyaret formu', () => {
     expect(markup).toContain('value="2026-08-14"');
     expect(element('input', isWith).value).toBe('Ailemle');
     expect(markup).toContain('>eski not</textarea>');
-    expect(buttonTexts(markup)).toEqual(['Ailemle', 'Bitti', 'Ziyareti sil']);
+    expect(buttonTexts(markup)).toEqual([NO_DATE, 'Ailemle', 'Bitti', 'Ziyareti sil']);
     click('Ziyareti sil');
     expect(entries()[placeKey].visits).toHaveLength(2);
     expect(onDone).not.toHaveBeenCalled();
@@ -425,6 +439,52 @@ describe('ziyaret formu', () => {
     expect(entries()[placeKey]).toEqual(visitsOf('2026-08-10'));
   });
 
+  it('“Tarihini hatırlamıyorum” yeni ve eski ziyarette tarih alanının altındadır; seçili olduğu okunur, 44 pikseldir', () => {
+    for (const isNew of [true, false]) {
+      for (const [date, pressed] of [[TODAY, 'false'], ['2020-08-14', 'false'], [undefined, 'true']] as const) {
+        const { controller } = open({ [placeKey]: { visits: [date === undefined ? {} : { date }] } });
+        const { markup } = sheet(controller, formOf('yer', PLACE, 0, isNew));
+        const [chip] = new RegExp(`<button [^>]*>${NO_DATE}</button>`).exec(markup) ?? [''];
+        expect(chip).toContain(`aria-pressed="${pressed}"`);
+        for (const name of ['min-h-touch-min', 'max-w-full', 'wrap-anywhere']) {
+          expect(chip).toContain(name);
+        }
+        const order = ['>TARİH</label>', 'type="date"', chip, '>PUAN</p>'].map((part) => markup.indexOf(part));
+        expect(order).toEqual([...order].sort((a, b) => a - b));
+        expect(order[0]).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it('çipe dokunmak yalnızca tarihi siler ve hemen kaydeder; tarih alanı boş metin gösterir', () => {
+    const details = { rating: 3, with: 'Ailemle', where: { venue: VENUE.id }, note: 'eski not' } as const;
+    const { controller, entries, save } = open({ [foodKey]: { visits: [{ date: '2026-08-14', ...details }, { date: '2025-01-01' }] } });
+    sheet(controller, formOf('lezzet', FOOD));
+    click(NO_DATE);
+    expect(entries()).toStrictEqual({ [foodKey]: { visits: [details, { date: '2025-01-01' }] } });
+    expect(save).toHaveBeenCalledTimes(1);
+    sheet(controller, formOf('lezzet', FOOD));
+    expect(element('input', isDate).value).toBe('');
+  });
+
+  it('tarihsiz ziyarette boş ya da ileri tarih yok sayılır; geçerli tarih yazılır', () => {
+    const { controller, entries } = open({ [placeKey]: { visits: [{ rating: 4 }] } });
+    sheet(controller, formOf('yer', PLACE));
+    for (const value of ['', '2026-12-14']) {
+      change('input', isDate, { value });
+      expect(entries()[placeKey]).toStrictEqual({ visits: [{ rating: 4 }] });
+    }
+    change('input', isDate, { value: '2020-08-14' });
+    expect(entries()[placeKey]).toStrictEqual({ visits: [{ date: '2020-08-14', rating: 4 }] });
+  });
+
+  it('geri gelecek tarih: hatırlanan; yoksa ya da ileri tarihliyse bugün', () => {
+    expect(dateToRestore('2020-08-14', TODAY)).toBe('2020-08-14');
+    expect(dateToRestore(TODAY, TODAY)).toBe(TODAY);
+    expect(dateToRestore('2026-12-14', TODAY)).toBe(TODAY);
+    expect(dateToRestore(undefined, TODAY)).toBe(TODAY);
+  });
+
   it('puan: beş düğme, dokunulan yazılır, seçili olana yeniden dokunmak siler', () => {
     const { controller } = open({ [placeKey]: visitsOf(TODAY) });
     const { markup } = sheet(controller, formOf('yer', PLACE));
@@ -451,7 +511,7 @@ describe('ziyaret formu', () => {
       'yer:b': { visits: [{ date: '2026-01-01', with: 'Ailemle' }, { date: '2026-02-01', with: 'Arkadaşlarla' }] },
     });
     const { markup } = sheet(controller, formOf('yer', PLACE));
-    expect(buttonTexts(markup).slice(0, 2)).toEqual(['Arkadaşlarla', 'Ailemle']);
+    expect(buttonTexts(markup).slice(0, 3)).toEqual([NO_DATE, 'Arkadaşlarla', 'Ailemle']);
     click('Ailemle');
     expect(visit(controller, placeKey)).toEqual({ date: TODAY, with: 'Ailemle' });
     sheet(controller, formOf('yer', PLACE));
@@ -477,7 +537,7 @@ describe('ziyaret formu', () => {
     }
     const { markup } = sheet(open({ [foodKey]: visitsOf(TODAY) }).controller, formOf('lezzet', FOOD));
     expect(markup).toContain('>NEREDE</label>');
-    expect(buttonTexts(markup)).toEqual([...VENUES.map((venue) => esc(venue.name)), 'Bitti', 'Ziyareti sil']);
+    expect(buttonTexts(markup)).toEqual([NO_DATE, ...VENUES.map((venue) => esc(venue.name)), 'Bitti', 'Ziyareti sil']);
     // Mekân seçilmeden kutu yok.
     expect(markup).not.toContain('type="checkbox"');
   });
@@ -754,6 +814,7 @@ describe('çift dokunuş koruması', () => {
     };
     const { controller, entries, clock, close } = openAt(start, formOf('lezzet', FOOD));
     const tapAll = () => {
+      click(NO_DATE);
       click('4 puan');
       click('Ailemle');
       click(OTHER_VENUE.name);
@@ -770,8 +831,7 @@ describe('çift dokunuş koruması', () => {
     expect(entries()[key].visits?.[0]).toEqual({ date: '2026-12-01', where: { venue: VENUE.id }, note: 'not' });
     clock.ms += 1;
     tapAll();
-    expect(entries()[key].visits?.[0]).toEqual({
-      date: '2026-12-01',
+    expect(entries()[key].visits?.[0]).toStrictEqual({
       rating: 4,
       with: 'Ailemle',
       where: { venue: OTHER_VENUE.id },

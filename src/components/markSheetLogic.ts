@@ -5,6 +5,7 @@ import {
   MAX_VISITS,
   getEntry,
   hasVenueVisit,
+  isValidMarkDate,
   lastRating,
   latestVisit,
   visitCount,
@@ -57,6 +58,12 @@ export function startVisit(
 // Puan dairesine dokunuş: seçili puana yeniden dokunmak puanı siler.
 export function toggledRating(current: Rating | undefined, tapped: Rating): Rating | null {
   return current === tapped ? null : tapped;
+}
+
+// "Tarihini hatırlamıyorum" kaldırılınca yazılacak tarih: alandaki son dolu tarih; hiç olmadıysa ya da ileri
+// tarihliyse (telefonun saati geri alınmışsa) bugün.
+export function dateToRestore(last: string | undefined, today: string): string {
+  return last !== undefined && isValidMarkDate(last, today) ? last : today;
 }
 
 // "Mekânı da Gittim olarak işaretle" kutusu yalnızca mekânın o tarihte ziyareti yoksa ve ziyaret sınırı dolmadıysa
