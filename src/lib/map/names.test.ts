@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Point } from '../../data/provinceGeometry';
-import { NAME_SIZE, nameWidth, placeNames, type NameAnchor } from './names';
+import { NAME_SIZE, nameWidth, placeNames, type AreaAt, type NameAnchor } from './names';
 
 const frame = { width: 312, height: 281 };
 const area = (text: string, x: number, y: number): NameAnchor => ({ key: text, text, x, y, square: false });
@@ -60,22 +59,37 @@ describe('haritadaki adların yeri', () => {
     expect(texts(crowd)[0]).toBe('Kovancılar 0');
   });
 
-  it('ayrılmış alanın dışındaki noktanın adı o alana girmez, kayar ya da yazılmaz; içindekinin adı serbesttir', () => {
-    // Alan x = 130'dan başlar; adın yarısı yaklaşık 44 piksel.
-    const reserved: Point[][] = [[[130, 0], [312, 0], [312, 281], [130, 281]]];
-    const place = (anchor: NameAnchor, rings?: Point[][]) => placeNames([anchor], [], frame, 1, rings)[0];
+  // x = 130'un solunda "batı", sağında "doğu", 200'den sonra alansız (ör. deniz). "Zeytinburnu"nun yarısı yaklaşık 44 piksel.
+  const areaAt: AreaAt = ({ x }) => (x < 130 ? 'batı' : x < 200 ? 'doğu' : null);
+  const place = (anchor: NameAnchor, marks: { x: number; y: number }[] = [], chosen?: string) =>
+    placeNames([anchor], marks, frame, 1, areaAt, chosen)[0];
+
+  it('adın ortası komşu alana düşmez: kendi alanına ya da alansız yere kayar, yer yoksa yazılmaz', () => {
+    // Nokta işaretin altında, solu da dolu: boş kalan yerler komşu alandadır.
+    const marks = [{ x: 122, y: 100 }, { x: 95, y: 62 }, { x: 80, y: 100 }, { x: 95, y: 138 }];
+    const anchor = area('Zeytinburnu', 122, 100);
+    expect(placeNames([anchor], marks, frame, 1)[0].x).toBeGreaterThan(130);
+    expect(place(anchor, marks)).toBeUndefined();
+    expect(place(anchor, marks.slice(0, 1)).x).toBeLessThan(130);
+    expect(place(area('Adalar', 195, 100), [{ x: 195, y: 100 }, { x: 180, y: 66 }, { x: 180, y: 134 }]).x).toBeGreaterThan(200);
+  });
+
+  it('il merkezinin adı da önce kendi alanını arar; bulamazsa komşuya yazılır, karesi yerini gösterir', () => {
+    const below = { x: 128, y: 110 };
+    const [free, named] = [center('Bolu', 125, 100), { ...center('Bolu', 125, 100), area: 'doğu' }];
+    expect(place(free, [below]).x).toBeLessThan(130);
+    // Alanı verilen merkezin noktası kendi alanının dışında olabilir (kıyı).
+    expect(place(named, [below]).x).toBeGreaterThan(130);
+    const crowded = [{ x: 112, y: 122 }, { x: 112, y: 78 }];
+    expect(place(free, crowded).x).toBeGreaterThan(130);
+  });
+
+  it('başkasının adı seçili alana ucuyla da taşmaz; seçili alanınki serbesttir', () => {
     const beside = area('Zeytinburnu', 120, 100);
     expect(place(beside)?.x).toBe(120);
-    expect(place(beside, reserved).x + nameWidth('Zeytinburnu', NAME_SIZE) / 2).toBeLessThanOrEqual(130);
-    expect(place(center('Zeytinburnu', 120, 100), reserved).x).toBeLessThan(120);
-    expect(place(area('Zeytinburnu', 60, 100), reserved)).toMatchObject({ x: 60, y: 100 });
-    expect(place(area('Fatih', 135, 100), reserved)).toMatchObject({ x: 135, y: 100 });
-    // Solda yer yok: ad ayrılmış alana kaçmaz, yazılmaz.
-    const wide: Point[][] = [[[60, 0], [312, 0], [312, 281], [60, 281]]];
-    expect(place(area('Zeytinburnu', 50, 100), wide)).toBeUndefined();
-    // Yazının içinde kalacak kadar küçük alan da korunur.
-    const small: Point[][] = [[[118, 98], [122, 98], [120, 102]]];
-    expect(place(area('Zeytinburnu', 100, 100), small)?.y).not.toBe(100);
+    expect(place(beside, [], 'doğu').x + nameWidth('Zeytinburnu', NAME_SIZE) / 2).toBeLessThanOrEqual(130);
+    expect(place(area('Zeytinburnu', 60, 100), [], 'doğu')).toMatchObject({ x: 60, y: 100 });
+    expect(place(area('Fatih', 135, 100), [], 'doğu')).toMatchObject({ x: 135, y: 100 });
   });
 
   it('ad çerçeveden taşmaz; büyük yazıda daha çok yer ister', () => {
@@ -86,6 +100,7 @@ describe('haritadaki adların yeri', () => {
       expect(name.x).toBeCloseTo(x === 0 ? half : frame.width - half, 9);
     }
     expect(texts([area('Kahramanmaraş '.repeat(5), 0, 140)])).toEqual([]);
+    expect(texts([area('Kahramanmaraş', 0, 140)], [{ x: 20, y: 140 }, { x: 60, y: 115 }, { x: 60, y: 165 }])).toEqual([]);
     const width = nameWidth('Şanlıurfa', NAME_SIZE);
     expect(texts([area('Şanlıurfa', width / 2 + 1, 140)])).toEqual(['Şanlıurfa']);
     expect(placeNames([area('Şanlıurfa', width / 2 + 1, 140)], [], frame, 1.3)[0]?.x).not.toBe(width / 2 + 1);

@@ -159,7 +159,7 @@ describe('Yakınımda: konum yokken durumlar', () => {
   it('durum metinleri karttaki gibi', () => {
     expect(strings.nearby.prompt.title).toBe('Yakındaki yerleri görmek için konumunu kullan');
     expect(strings.nearby.prompt.body).toBe(
-      'Konumun yalnızca mesafeleri hesaplamak için, uygulama açıkken kullanılır. Kaydedilmez, hiçbir yere gönderilmez.',
+      'Konumun yalnızca mesafeleri hesaplamak ve yerini haritada göstermek için, uygulama açıkken kullanılır. Kaydedilmez, hiçbir yere gönderilmez.',
     );
     expect(strings.nearby.denied.title).toBe('Konum izni kapalı');
     expect(strings.nearby.off.title).toBe('Telefonun konumu kapalı');

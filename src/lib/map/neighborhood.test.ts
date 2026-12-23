@@ -6,14 +6,15 @@ import { turkeyMap } from '../../data/turkeyMap';
 import { FRAME_MARGIN, FRAME_WIDTH, MIN_MARK_DISTANCE, TEXT_SCALES } from './constants';
 import { NAME_SIZE, nameWidth } from './names';
 import { neighborhoodOf } from './neighborhood';
+import { areaFinder } from './scene';
 import { pathBox, toPixel, type Box, type XY } from './view';
 
 // Harita verisine bağlı beklentiler; veri değişince yalnızca burası güncellenir.
 const ELAZIG = 23;
 const ELAZIG_NEIGHBORS = [12, 21, 24, 44, 62];
 const SMALL_WHEN_SELECTED = ['Kırıkkale', 'Yalova'];
-// Normal yazıda hiçbir yere sığmayan adlar: "seçili il: ad".
-const UNNAMED = ['Kahramanmaraş: Osmaniye'];
+// Normal yazıda kendi ilinde ya da illerin dışında yer bulamayan adlar: "seçili il: ad".
+const UNNAMED = ['Erzincan: Bayburt', 'Gaziantep: Osmaniye', 'Kahramanmaraş: Osmaniye'];
 
 const nameOf = (plate: number) => provinces[plate - 1].name;
 const boxOf = (plate: number) => pathBox(turkeyMap.provinces[plate - 1].d) as Box;
@@ -77,6 +78,18 @@ describe('il ve komşuları', () => {
             expect(apart, `${name}: ${item.text}, ${other.text}`).toBe(true);
           }
         });
+      }
+    }
+  });
+
+  it('81 ilde, üç yazı boyunda hiçbir adın ortası başka bir ilin içine düşmez', () => {
+    for (const textScale of Object.values(TEXT_SCALES)) {
+      for (const { plate, name } of provinces) {
+        const { names, view, provinces: drawn } = neighborhoodOf(plate, textScale);
+        const areaAt = areaFinder(drawn, view);
+        for (const item of names) {
+          expect([null, turkeyMap.provinces[item.plate - 1].d], `${name}: ${item.text}`).toContain(areaAt(item));
+        }
       }
     }
   });

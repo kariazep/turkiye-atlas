@@ -13,7 +13,7 @@ Dosya adlarında plaka baştaki sıfırsız yazılır (Ağrı: `osm/4.json`); IS
 - Harita: her il için `osm/<plaka>.json` ve `wikidata/<plaka>.json` ayrı yazılır, hepsi tek kayıtla aynı dala gönderilir. Bir ilin OSM ya da Wikidata adımı başarısız olsa da öteki iller sürer; özette il başına öğe sayısı ya da hata yazılır. Bir ilin bile OSM adımı başarısızsa iş kırmızı biter (o ana dek çekilenler yine kaydedilir); yalnız Wikidata başarısızsa sarı uyarı verilir. İller arasında Overpass sunucusu için 30 sn beklenir.
 
 ## İlçe sınırları
-Aynı iş akışı `mode` kutusunda `ilce` seçilerek başlatılır; plakalar yine `plates` ile verilir. İlgi noktası ve Wikidata çekilmez. Her ilin sınırı (admin_level 4) ve ilçeleri (admin_level 6) çekilir, aynı işte sadeleştirilir ve başarılı iller tek kayıtla dala gönderilir. Bir ilçenin halkası kapanmıyorsa o il yazılmaz; neden günlükte, eksik iller iş sonunda listelenir ve yalnızca onlar yeniden çalıştırılır.
+Aynı iş akışı `mode` kutusunda `ilce` seçilerek başlatılır; plakalar yine `plates` ile verilir. İlgi noktası ve Wikidata çekilmez. Her ilin sınırı (admin_level 4) ve ilçeleri (admin_level 6) çekilir, aynı işte sadeleştirilir ve başarılı iller tek kayıtla dala gönderilir. Bir ilçenin halkası kapanmıyorsa ya da ilçe sayısı beklenenle (`scripts/lib/district-counts.mjs`) tutmuyorsa o il yazılmaz; neden günlükte, eksik iller iş sonunda listelenir ve yalnızca onlar yeniden çalıştırılır.
 
 Sadeleştirme eşiği (`scripts/lib/district-geometry.mjs`, `SIMPLIFY_TOLERANCE`) bütün illerde aynı olmalıdır; komşu illerin ortak sınırı ancak böyle iki çizimde aynı kalır. Eşik 0,25 birimdir (il başına 60 KB, 81 il için 1,2 MB bütçesi). Değişirse 81 il yeniden çekilir. Günlük, 0,25 ve 0,30 birimde oluşacak boyutu yazar.
 

@@ -334,6 +334,7 @@ describe('Kaynaklar ekranı', () => {
     expect(entry?.text).toContain(attribution);
     expect(notice).toContain(attribution);
     expect(notice).toContain('`src/data/districts/`');
+    expect(notice).toContain('https://opendatacommons.org/licenses/odbl/1-0/');
   });
 
   it('package.json dependencies listesindeki her paket adı ve lisansıyla listede', () => {

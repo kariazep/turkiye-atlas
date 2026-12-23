@@ -5,7 +5,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, 
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { sampleResponse } from './district-sample.testHelper.mjs';
+import { relationOf, sampleResponse } from './district-sample.testHelper.mjs';
 
 // Her test birkaç süreç başlatır; bütün testler aynı anda koşarken bu saniyeler sürebilir.
 vi.setConfig({ testTimeout: 30_000, hookTimeout: 30_000 });
@@ -16,7 +16,10 @@ beforeEach(() => {
   cpSync('src/data', join(dir, 'src/data'), { recursive: true });
   rmSync(join(dir, 'src/data/districts'), { recursive: true, force: true });
   mkdirSync(join(dir, 'ham'));
-  writeFileSync(join(dir, 'ham/23.json'), JSON.stringify(sampleResponse()));
+  // Örnek dört ilçelidir; ilçe sayısı tutan bir ilin (79 Kilis) yerine geçer.
+  const data = sampleResponse();
+  relationOf(data, 100).tags['ISO3166-2'] = 'TR-79';
+  writeFileSync(join(dir, 'ham/79.json'), JSON.stringify(data));
 });
 afterEach(() => {
   rmSync(dir, { recursive: true, force: true });
@@ -28,10 +31,10 @@ const fetchDistricts = (plates, results = 'out/sonuc.json') =>
 
 describe('fetch-districts.mjs', () => {
   it('örnek girdiyle iki çalışma aynı dosyaları verir', () => {
-    expect(fetchDistricts('23').status).toBe(0);
-    const files = ['src/data/districts/23.json', 'data-raw/ilce/23.json'];
+    expect(fetchDistricts('79').status).toBe(0);
+    const files = ['src/data/districts/79.json', 'data-raw/ilce/79.json'];
     const first = files.map((path) => readFileSync(join(dir, path), 'utf8'));
-    expect(fetchDistricts('23').status).toBe(0);
+    expect(fetchDistricts('79').status).toBe(0);
     expect(files.map((path) => readFileSync(join(dir, path), 'utf8'))).toEqual(first);
   });
 
@@ -55,31 +58,31 @@ describe('district-outcome.mjs ve district-report.mjs', () => {
   const outcome = (mode, plates) => run('scripts/district-outcome.mjs', [mode, '--plates', plates, '--results', 'out/sonuc.json']);
 
   it('eksik il varken başarılı ilin dosyaları listelenir, check kırmızıdır ve eksikleri söyler', () => {
-    const fetched = fetchDistricts('23,34');
+    const fetched = fetchDistricts('79,34');
     expect(fetched.status).toBe(0);
     expect(fetched.stdout).toContain('Eksik iller (yalnızca bunları yeniden çalıştır): `34`');
-    expect(readdirSync(join(dir, 'src/data/districts'))).toEqual(['23.json']);
-    expect(outcome('paths', '23,34').stdout.trim().split('\n')).toEqual(['src/data/districts/23.json', 'data-raw/ilce/23.json']);
-    expect(outcome('commit-message', '23,34').stdout.trim()).toBe('İlçe sınırları: TR-23 [skip ci]');
-    expect(outcome('summary', '23,34').stdout).toContain('| 23 Elazığ | 4 |');
-    const check = outcome('check', '23,34');
+    expect(readdirSync(join(dir, 'src/data/districts'))).toEqual(['79.json']);
+    expect(outcome('paths', '79,34').stdout.trim().split('\n')).toEqual(['src/data/districts/79.json', 'data-raw/ilce/79.json']);
+    expect(outcome('commit-message', '79,34').stdout.trim()).toBe('İlçe sınırları: TR-79 [skip ci]');
+    expect(outcome('summary', '79,34').stdout).toContain('| 79 Kilis | 4 |');
+    const check = outcome('check', '79,34');
     expect(check.status).toBe(1);
     expect(check.stdout).toContain('Eksik iller; yalnızca bunları yeniden çalıştır: 34');
-    expect(outcome('check', '23').status).toBe(0);
+    expect(outcome('check', '79').status).toBe(0);
   });
 
   it('sonuç dosyası yoksa check kırmızıdır; bilinmeyen kip reddedilir', () => {
-    const check = outcome('check', '23');
+    const check = outcome('check', '79');
     expect(check.status).toBe(1);
-    expect(check.stdout).toContain('TR-23: il işlenmedi');
-    expect(outcome('sil', '23').status).toBe(1);
+    expect(check.stdout).toContain('TR-79: il işlenmedi');
+    expect(outcome('sil', '79').status).toBe(1);
   });
 
   it('rapor var olan çizimleri sayar, eksik illeri listeler', () => {
-    fetchDistricts('23');
-    const report = run('scripts/district-report.mjs', ['--plates', '23,34']);
+    fetchDistricts('79');
+    const report = run('scripts/district-report.mjs', ['--plates', '79,34']);
     expect(report.status).toBe(0);
-    expect(report.stdout).toMatch(/\| 23 Elazığ \| 4 \| \d+,\d KB \|/);
+    expect(report.stdout).toMatch(/\| 79 Kilis \| 4 \| \d+,\d KB \|/);
     expect(report.stdout).toContain('- 34 İstanbul: dosya yok');
     expect(run('scripts/district-report.mjs', []).stdout).toContain('Toplam: 1 il, 4 ilçe');
   });

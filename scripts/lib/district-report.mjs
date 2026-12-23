@@ -2,6 +2,7 @@
 // çokgenine uzaklığı. Saf işlevler; dosya okuma ve yazdırma scripts/district-report.mjs'dedir.
 import { findDistrict } from '../../src/data/districtMap.ts';
 import { createProvinceContains } from '../../src/data/provinceGeometry.ts';
+import { expectedDistricts } from './district-counts.mjs';
 import { signedArea } from '../build-turkey-map.mjs';
 import { MAX_FILE_BYTES, MAX_TOTAL_BYTES, kilobytes } from './district-batch.mjs';
 
@@ -13,16 +14,25 @@ const AREA_RATIO_RANGE = [0.9, 1.1];
 
 const decimal = (value, digits) => value.toFixed(digits).replace('.', ',');
 
-function pathArea(d) {
-  const areas = d
-    .split('Z')
-    .filter(Boolean)
-    .map((ring) => signedArea(ring.slice(1).split('L').map((pair) => pair.split(' ').map(Number))));
-  // İlçe çizimlerinde delikler ters yönlüdür ve düşülür; Türkiye çiziminde bütün halkalar dıştır.
-  return areas;
+const pathRings = (d) => d.split('Z').filter(Boolean).map((ring) => ring.slice(1).split('L').map((pair) => pair.split(' ').map(Number)));
+
+// Alan ve ağırlık merkezi. holes: ters yönlü halkalar deliktir ve düşülür (ilçe çizimleri); Türkiye çiziminde bütün
+// halkalar dıştır.
+function measurePath(d, { holes }) {
+  let [area, cx, cy] = [0, 0, 0];
+  for (const ring of pathRings(d)) {
+    const size = signedArea(ring);
+    const sign = !holes && size < 0 ? -1 : 1;
+    area += sign * size;
+    ring.forEach(([x, y], index) => {
+      const [px, py] = ring.at(index - 1);
+      const cross = (sign * (px * y - x * py)) / 6;
+      cx += (px + x) * cross;
+      cy += (py + y) * cross;
+    });
+  }
+  return { area: Math.abs(area), center: [cx / area, cy / area] };
 }
-const drawnArea = (d) => Math.abs(pathArea(d).reduce((total, area) => total + area, 0));
-const outerArea = (d) => pathArea(d).reduce((total, area) => total + Math.abs(area), 0);
 
 // Noktanın çokgene uzaklığı: içerme işlevinin payı büyütülerek 0,01 birim duyarlıkla bulunur.
 function distanceUnits(contains, index, record) {
@@ -81,12 +91,15 @@ export function reportProvince({ province, map, bytes, records, projection, prov
       });
     }
   }
+  const drawn = measurePath(map.outline, { holes: true });
+  const expected = measurePath(provincePath, { holes: false });
   return {
     plate: province.plate,
     name: province.name,
     districts: map.districts.length,
     bytes,
-    areaRatio: drawnArea(map.outline) / outerArea(provincePath),
+    areaRatio: drawn.area / expected.area,
+    centerOffset: Math.hypot(drawn.center[0] - expected.center[0], drawn.center[1] - expected.center[1]),
     matchedNames: [...names.values()].filter(Boolean).length,
     unmatchedNames: [...names].filter(([, shape]) => !shape).map(([name]) => name),
     located: located.length,
@@ -95,6 +108,28 @@ export function reportProvince({ province, map, bytes, records, projection, prov
     near,
     outside,
   };
+}
+
+// Eksik ya da kaymış çizimin sınırları (harita birimi). 23.12.2026'da 42 ilde ölçülen uç değerler: ağırlık merkezi farkı
+// 4,6 (İstanbul; deniz payı), alan oranı 0,79 (Bilecik) – 1,14 (Edirne), kaydın ilçesine uzaklığı 1,5 (Ağrı Dağı). Türkiye
+// çizimi kaba olduğu için fark sıfır olmaz.
+export const FILE_LIMITS = { centerOffset: 6, areaRatio: [0.7, 1.3], recordUnits: 2 };
+
+/**
+ * Çizimin yayına girmesini engelleyen sorunlar; sağlamsa boş.
+ * @param {ReturnType<typeof reportProvince>} report
+ * @returns {string[]}
+ */
+export function districtFileProblems({ plate, name, districts, centerOffset, areaRatio, outside }) {
+  const expected = expectedDistricts(plate);
+  const far = outside.filter(({ units }) => units > FILE_LIMITS.recordUnits);
+  const [least, most] = FILE_LIMITS.areaRatio;
+  return [
+    ...(districts === expected ? [] : [`ilçe sayısı ${districts}, beklenen ${expected}`]),
+    ...(centerOffset <= FILE_LIMITS.centerOffset ? [] : [`çizim Türkiye haritasındaki ilden ${decimal(centerOffset, 1)} birim uzakta`]),
+    ...(areaRatio >= least && areaRatio <= most ? [] : [`alan oranı ${decimal(areaRatio, 2)}`]),
+    ...far.map(({ id, units }) => `${id} kendi ilçesine ${decimal(units, 1)} birim uzakta`),
+  ].map((problem) => `${plate} ${name}: ${problem}`);
 }
 
 /**

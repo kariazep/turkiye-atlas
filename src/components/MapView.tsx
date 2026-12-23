@@ -1,4 +1,4 @@
-import { Fragment, useId, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { Fragment, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import type { AtlasRecordRef } from '../data/atlas/lookup';
 import type { Coordinates } from '../lib/distance';
 import { entryKey } from '../lib/journal/model';
@@ -6,8 +6,8 @@ import { TEXT_SCALES } from '../lib/map/constants';
 import { groundPlates, resolveGround, type GroundRequest } from '../lib/map/ground';
 import { recordPosition, toMapItems, type MapItem } from '../lib/map/items';
 import { circleShape, linePoints, mapScene, type MapCircle, type MapScene } from '../lib/map/scene';
-import { scaleBar, type Box, type Frame, type MapView as View } from '../lib/map/view';
-import { clearZoom, isSelected, layoutMap, tapMark, zoomOut, type PlacedMark, type ZoomState } from '../lib/map/zoom';
+import { scaleBar, type Box, type Frame } from '../lib/map/view';
+import { clearZoom, dropLostSelection, isSelected, layoutMap, tapMark, zoomOut, type PlacedMark, type ZoomState } from '../lib/map/zoom';
 import { focusMain } from '../lib/overlay';
 import { appearanceOf } from '../lib/prefs/prefs';
 import { usePrefs } from '../lib/prefs/react';
@@ -88,24 +88,38 @@ export function MapView<T extends MapEntry>({
   returnFocusRef,
 }: MapViewProps<T>) {
   const { items, unlocated } = toMapItems(entries.map(locate), ({ entry }) => keyOf(entry));
-  const [zoom, setZoom] = useMapZoom(mapId, contextKey, items.map(({ key }) => key));
+  const [kept, setZoom] = useMapZoom(mapId, contextKey, items.map(({ key }) => key));
   const { prefs } = usePrefs();
-  const layout = layoutMap(items, zoom, baseBox, frame);
+  const layout = layoutMap(items, kept, baseBox, frame);
   const { view, marks } = layout;
   const maps = useDistrictMaps(groundPlates(request, view, layout.items.map(({ record }) => record.entry.plate)));
   const ground = resolveGround(request, maps);
   // İl haritası, altlığı belli olunca bir kez yerleşir; öteki haritaların işaretleri altlığı beklemez.
   const waiting = request.type === 'province' && ground.type === 'pending';
 
+  // Altlık beklenirken taban kutu geçicidir; seçim ona göre düşürülmez.
+  const zoom = waiting ? kept : dropLostSelection(kept, marks);
+  useEffect(() => {
+    if (zoom !== kept) {
+      setZoom(zoom);
+    }
+  });
+
   const zoomOutRef = useRef<HTMLButtonElement>(null);
-  // Dokunuştan sonra odağın gideceği yer: "Uzaklaş" ya da (dokunulan düğme kaybolduysa) çağıranın öğesi.
-  const focusAfter = useRef<'zoom-out' | HTMLElement | null>(null);
+  // Kümeye dokununca odak "Uzaklaş"a geçer.
+  const zoomedIn = useRef(false);
+  // Haritada odaklı ya da son dokunulan öğe. Çizimden kalkarsa (dokunuşla ya da konum yenilenince) odak çağıranın
+  // öğesine verilir. React, öğeyi kaldırırken "blur" iletmez; o yüzden burada hâlâ yazılıdır.
+  const focused = useRef<Element | null>(null);
   useLayoutEffect(() => {
-    const target = focusAfter.current;
-    focusAfter.current = null;
-    if (target === 'zoom-out') {
+    const lost = focused.current !== null && !focused.current.isConnected;
+    if (lost) {
+      focused.current = null;
+    }
+    if (zoomedIn.current) {
+      zoomedIn.current = false;
       zoomOutRef.current?.focus({ preventScroll: true });
-    } else if (target && !target.isConnected) {
+    } else if (lost) {
       if (returnFocusRef?.current) {
         returnFocusRef.current.focus({ preventScroll: true });
       } else {
@@ -124,15 +138,15 @@ export function MapView<T extends MapEntry>({
     const next = layoutMap(items, state, baseBox, frame);
     return strings.mapView.countLabel(next.items.length, next.marks.length);
   };
-  const changeZoom = (next: ZoomState, focus: 'zoom-out' | HTMLElement) => {
-    focusAfter.current = focus;
+  const changeZoom = (next: ZoomState) => {
     setZoom(next);
     setAnnounced({ contextKey, text: countText(next) });
   };
   const tap = (mark: PlacedMark<Located<T>>) => {
     const next = tapMark(zoom, mark);
     if (mark.action === 'zoom') {
-      changeZoom(next, 'zoom-out');
+      zoomedIn.current = true;
+      changeZoom(next);
     } else {
       setZoom(next);
     }
@@ -154,7 +168,15 @@ export function MapView<T extends MapEntry>({
   const stopOf = numbered ? new Map(entries.map((entry, index) => [keyOf(entry), index + 1])) : null;
   const zoomed = zoom.levels.length > 0;
   return (
-    <div className="flex flex-col gap-3">
+    <div
+      className="flex flex-col gap-3"
+      onFocus={({ target }) => {
+        focused.current = target;
+      }}
+      onBlur={() => {
+        focused.current = null;
+      }}
+    >
       <p aria-live="polite" className="sr-only">
         {announced.text}
       </p>
@@ -162,7 +184,8 @@ export function MapView<T extends MapEntry>({
         <p className="px-margin font-sans text-body text-ink-muted">{strings.mapView.empty}</p>
       ) : (
         <div className="flex flex-col gap-2 px-margin">
-          <LabelLine>{strings.mapView.countLabel(layout.items.length, marks.length)}</LabelLine>
+          {/* Altlık beklenirken sayılar ve ölçek henüz belli değildir: satırları boş durur, sonra yerinden oynamaz. */}
+          <LabelLine>{waiting ? '\u00a0' : strings.mapView.countLabel(layout.items.length, marks.length)}</LabelLine>
           {/* Yalnızca en boy oranı: yükseklik genişlikten gelir, yaklaşınca değişmez. */}
           <div className="relative" style={{ aspectRatio: `${frame.width} / ${frame.height}` }}>
             {scene === null ? null : (
@@ -190,7 +213,7 @@ export function MapView<T extends MapEntry>({
               </>
             )}
           </div>
-          <ScaleBarLine view={view} frame={frame} />
+          <ScaleBarLine bar={waiting ? null : scaleBar(view)} frame={frame} />
         </div>
       )}
       {zoomed || baseButton.always ? (
@@ -199,7 +222,10 @@ export function MapView<T extends MapEntry>({
             <button
               ref={zoomOutRef}
               type="button"
-              onClick={(event) => changeZoom(zoomOut(zoom), event.currentTarget)}
+              onClick={(event) => {
+                focused.current = event.currentTarget;
+                changeZoom(zoomOut(zoom));
+              }}
               className={chipClass(false)}
             >
               {strings.mapView.zoomOut}
@@ -208,7 +234,8 @@ export function MapView<T extends MapEntry>({
           <button
             type="button"
             onClick={(event) => {
-              changeZoom(clearZoom(zoom), event.currentTarget);
+              focused.current = event.currentTarget;
+              changeZoom(clearZoom(zoom));
               baseButton.onPress?.();
             }}
             className={chipClass(false)}
@@ -257,8 +284,7 @@ function PositionDot({ position: { x, y, ringed }, frame }: { position: NonNulla
 }
 
 // Çerçevenin altında durur, işaretlerle çakışmaz. Çubuk yokken de satırı boş kalır: yaklaşınca altındakiler oynamaz.
-function ScaleBarLine({ view, frame }: { view: View; frame: Frame }) {
-  const bar = scaleBar(view);
+function ScaleBarLine({ bar, frame }: { bar: ReturnType<typeof scaleBar>; frame: Frame }) {
   return (
     <div aria-hidden="true" data-map-scale="" className="flex items-center gap-2 font-sans text-label text-ink">
       {/* Yalnızca uzunluk: çubuk görünümün ölçeğinden hesaplanır. */}

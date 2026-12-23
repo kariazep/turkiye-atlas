@@ -155,7 +155,7 @@ export const strings = {
     goToProvinces: 'İllere git',
     prompt: {
       title: 'Yakındaki yerleri görmek için konumunu kullan',
-      body: 'Konumun yalnızca mesafeleri hesaplamak için, uygulama açıkken kullanılır. Kaydedilmez, hiçbir yere gönderilmez.',
+      body: 'Konumun yalnızca mesafeleri hesaplamak ve yerini haritada göstermek için, uygulama açıkken kullanılır. Kaydedilmez, hiçbir yere gönderilmez.',
       action: 'Konumu kullan',
     },
     denied: {

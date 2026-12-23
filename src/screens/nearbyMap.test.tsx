@@ -459,6 +459,48 @@ describe('konumun yenilenmesi', () => {
   });
 });
 
+describe('konum kayınca işaretler', () => {
+  // Haritadaki işaretler: çerçevede yeri olan düğmeler.
+  const marks = () => nodes('BUTTON').filter((node) => 'left' in node.style);
+  const isOpen = (node: FakeNode) => node.attributes.get('aria-pressed') === 'true' || node.attributes.get('aria-expanded') === 'true';
+
+  it('odaktaki işaret kalkarsa odak görünüm düğmesine geçer; seçim satırı ancak işareti haritadayken durur', async () => {
+    let [lost, dropped, kept] = [0, 0, 0];
+    // 0,009 enlem derecesi yaklaşık 1 kilometredir.
+    for (const [dLat, dLon] of [[0.009, 0], [-0.027, 0], [0, 0.035], [0, -0.035]]) {
+      const pins = [PIN.name, ...nearbyRecords(ELAZIG, 20).map(({ entry }) => entry.record.name)];
+      for (const pin of new Set(pins)) {
+        const { controller } = start();
+        await tap(MAP);
+        const mark = marks().find((node) => nameOf(node).startsWith(`${pin}, `));
+        if (mark) {
+          await press(mark, pin);
+          // Taklit belge odak olayını göndermez.
+          mark.dispatch('focusin');
+          expect(isOpen(mark)).toBe(true);
+          locate.mockResolvedValue({ lat: ELAZIG.lat + dLat, lon: ELAZIG.lon + dLon, accuracy: 12 });
+          vi.advanceTimersByTime(60 * 60 * 1000);
+          await act(() => controller.handleVisible());
+          expect(controller.getState().position?.lat).toBe(ELAZIG.lat + dLat);
+          expect(paragraphs().includes(selectedLabel)).toBe(marks().some(isOpen));
+          if (marks().some(isOpen)) kept += 1;
+          else dropped += 1;
+          if (mark.isConnected) {
+            expect(page.activeElement).toBe(mark);
+          } else {
+            lost += 1;
+            expect(nameOf(page.activeElement)).toBe(MAP);
+          }
+        }
+        cleanup.splice(0).forEach((run) => run());
+      }
+    }
+    expect(lost).toBeGreaterThan(0);
+    expect(dropped).toBeGreaterThan(0);
+    expect(kept).toBeGreaterThan(0);
+  });
+});
+
 describe('görünüm seçiminin ömrü', () => {
   it('başka sekmeye gidip dönünce korunur, yeni depoda "Liste"dir; konum ve defter değişmez', async () => {
     const { controller, store } = start();
