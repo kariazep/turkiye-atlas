@@ -19,6 +19,7 @@ import {
   createTrip,
   deleteList,
   deleteOwn,
+  deleteRanking,
   deleteTrip,
   entryKey,
   getEntry,
@@ -28,6 +29,7 @@ import {
   setAgain,
   setGoal,
   setListItem,
+  setRanking,
   setStampThreshold,
   setTripRoute,
   setWish,
@@ -128,6 +130,9 @@ export interface JournalController {
   updateOwn(type: OwnType, id: string, info: OwnPlace): void;
   // Yerle birlikte ziyaretleri, isteği, listelerdeki, sıralamalardaki ve rotalardaki yeri de silinir.
   deleteOwn(type: OwnType, id: string): void;
+  // Kapsamın sırasını yazar (boş sıra siler) ve siler; kapsam rankedScopes.ts'ten gelir.
+  setRanking(scope: string, keys: readonly string[]): void;
+  deleteRanking(scope: string): void;
   // Saklanan defteri geri koyar ve hemen kaydeder; saklanan yoksa bir şey yapmaz.
   undo(): void;
   // Saklananı siler; defter değişmez.
@@ -444,6 +449,18 @@ export function createJournalController({
     deleteOwn(type, id) {
       if (ready()) {
         change(deleteOwn(state.journal, entryKey(type, id)), false);
+      }
+    },
+
+    setRanking(scope, keys) {
+      if (ready()) {
+        change(setRanking(state.journal, scope, keys), false);
+      }
+    },
+
+    deleteRanking(scope) {
+      if (ready()) {
+        change(deleteRanking(state.journal, scope), false);
       }
     },
 

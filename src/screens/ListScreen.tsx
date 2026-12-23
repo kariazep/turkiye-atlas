@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { useId, useMemo, useState, type ReactNode } from 'react';
 import { Chip, ChipGroup } from '../components/Chip';
 import type { FormResult } from '../components/FormSheet';
 import { JournalNotice } from '../components/JournalNotice';
@@ -9,9 +9,11 @@ import { RecordRow } from '../components/RecordRow';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
 import { useCloseGuard } from '../components/useCloseGuard';
 import { useLostFocusRescue } from '../components/useLostFocusRescue';
+import { atlasByPlate } from '../data/atlas/index.ts';
 import { provinces } from '../data/provinces';
 import { AGAIN_LIST, groupList, listRecords, ownList, summarizeList, type ListRecord } from '../lib/journal/lists';
 import { visitCount, type Journal, type ListColor } from '../lib/journal/model';
+import { listScope, rankingOf } from '../lib/journal/rankedScopes';
 import { useEditableJournal, useJournal, useReadableJournal } from '../lib/journal/react';
 import { useJournalView } from '../lib/journalViewState';
 import { Link, useNavigation } from '../lib/navigation';
@@ -23,6 +25,7 @@ import { foodListMeta, kindLabel, placeMeta, venueListMeta, withVisitsMeta } fro
 
 const text = strings.lists;
 const now = () => Date.now();
+const HEADER_ACTION = 'min-h-touch-min min-w-touch-min font-sans text-body font-semibold text-accent';
 
 // Liste sayfası: kendi listen ya da hazır "Tekrar giderim". Kimlik değişince ekran yeniden kurulur (App, key).
 export function ListScreen({ id }: { id: string }) {
@@ -62,16 +65,7 @@ export function ListScreen({ id }: { id: string }) {
     );
   }
   if (!own) {
-    return (
-      <Untitled title={text.unnamed}>
-        <div className="px-margin">
-          <p className="font-sans text-body text-ink-muted">{text.notFound}</p>
-          <Link to={LISTS_ROUTE} className="mt-2 inline-flex min-h-touch items-center font-sans text-body font-semibold text-accent">
-            {text.openLists}
-          </Link>
-        </div>
-      </Untitled>
-    );
+    return <MissingList />;
   }
   return (
     <>
@@ -90,8 +84,22 @@ export function ListScreen({ id }: { id: string }) {
   );
 }
 
-// Listenin kendisi gösterilemezken: yalnızca başlık ve altındaki açıklama.
-function Untitled({ title, children }: { title: string; children: ReactNode }) {
+// Kimliği bilinmeyen ya da silinmiş liste (sıralaması da).
+export function MissingList() {
+  return (
+    <Untitled title={text.unnamed}>
+      <div className="px-margin">
+        <p className="font-sans text-body text-ink-muted">{text.notFound}</p>
+        <Link to={LISTS_ROUTE} className="mt-2 inline-flex min-h-touch items-center font-sans text-body font-semibold text-accent">
+          {text.openLists}
+        </Link>
+      </div>
+    </Untitled>
+  );
+}
+
+// Listenin (ya da sıralamanın) kendisi gösterilemezken: yalnızca başlık ve altındaki açıklama.
+export function Untitled({ title, children }: { title: string; children: ReactNode }) {
   return (
     <Screen nav="journal">
       <ScreenHeader>
@@ -132,16 +140,14 @@ function ListPage({ journal, id, name, color, empty, onEdit }: ListPageProps) {
           </span>
           <span className="min-w-0 wrap-anywhere">{name}</span>
         </h1>
-        {onEdit ? (
-          <button
-            type="button"
-            aria-haspopup="dialog"
-            onClick={onEdit}
-            className="min-h-touch-min min-w-touch-min self-start font-sans text-body font-semibold text-accent"
-          >
-            {text.edit}
-          </button>
-        ) : null}
+        <div className="flex flex-wrap items-center gap-x-6 empty:hidden">
+          {onEdit ? (
+            <button type="button" aria-haspopup="dialog" onClick={onEdit} className={HEADER_ACTION}>
+              {text.edit}
+            </button>
+          ) : null}
+          {color !== null && count > 0 ? <RankAction journal={journal} id={id} /> : null}
+        </div>
       </ScreenHeader>
       {count === 0 ? <p className="px-margin pb-margin font-sans text-body text-ink-muted">{empty}</p> : null}
       {mixed ? (
@@ -175,6 +181,32 @@ function ListPage({ journal, id, name, color, empty, onEdit }: ListPageProps) {
       })}
     </Screen>
   );
+}
+
+// "Sırala": listenin sıralamasını açar. Sıralanamıyorsa ve gösterilecek sırası da yoksa pasiftir, nedeni yanında yazar;
+// kaydetme kapalıyken yalnızca var olan sıra açılabilir.
+function RankAction({ journal, id }: { journal: Journal; id: string }) {
+  const source = atlasByPlate;
+  const editable = useEditableJournal();
+  const noteId = useId();
+  const { ranked, obstacle } = useMemo(() => rankingOf(journal, listScope(id), source), [journal, id, source]);
+  if (ranked.length > 0 || (editable && obstacle === null)) {
+    return (
+      <Link to={{ name: 'listRanking', id }} className={`${HEADER_ACTION} inline-flex items-center`}>
+        {strings.ranking.open}
+      </Link>
+    );
+  }
+  return editable && obstacle ? (
+    <>
+      <button type="button" disabled aria-describedby={noteId} className={`${HEADER_ACTION} disabled:opacity-50`}>
+        {strings.ranking.open}
+      </button>
+      <p id={noteId} className="font-sans text-meta text-ink-muted">
+        {strings.ranking.obstacles[obstacle]}
+      </p>
+    </>
+  ) : null;
 }
 
 // "Kale · Merkez · 2 kez".

@@ -8,6 +8,8 @@ import { strings } from '../strings';
 // iller, il ve kayıt ekranlarında "İller". Arama ekranında hiçbiri (null).
 // sayfasında, İstatistik'te, yıl özetinde, Listelerim'de, liste sayfasında ve kendi yerin formunda "Defterim", iller, il ve kayıt ekranlarında
 // "İller". Arama ekranında hiçbiri (null).
+// sayfasında, İstatistik'te, yıl özetinde, Listelerim'de, liste sayfasında ve sıralamada "Defterim", iller, il ve kayıt
+// ekranlarında "İller". Arama ekranında hiçbiri (null).
 export type NavItem = 'nearby' | 'provinces' | 'map' | 'journal';
 
 // Konum simgesi: iç içe iki halka, öbür simgelerle aynı çizgi kalınlığında.

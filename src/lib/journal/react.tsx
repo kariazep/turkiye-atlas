@@ -113,6 +113,8 @@ export function useJournal(): JournalApi {
     createOwn: controller.createOwn,
     updateOwn: controller.updateOwn,
     deleteOwn: controller.deleteOwn,
+    setRanking: controller.setRanking,
+    deleteRanking: controller.deleteRanking,
     undo: controller.undo,
     dismissUndo: controller.dismissUndo,
     flush: controller.flush,

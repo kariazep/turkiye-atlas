@@ -116,6 +116,7 @@ function isKeyList(value: unknown, types: readonly JournalKeyType[], max: number
 }
 
 export const isListItems = (value: unknown): value is string[] => isKeyList(value, ITEM_TYPES, MAX_LIST_ITEMS);
+export const isRankedKeys = (value: unknown): value is string[] => isKeyList(value, ITEM_TYPES, MAX_RANKED);
 
 const isTripDay = (value: unknown): value is string =>
   typeof value === 'string' && isCalendarDate(value) && isSummaryYear(yearOf(value));
@@ -252,7 +253,7 @@ export function isOwnKey(key: string): boolean {
 
 export const listScope = (listId: string): string => `liste:${listId}`;
 
-function isRankingScope(key: string): boolean {
+export function isRankingScope(key: string): boolean {
   const index = key.indexOf(':');
   const id = key.slice(index + 1);
   switch (key.slice(0, index)) {
@@ -283,7 +284,7 @@ export function readSections(data: Record<string, unknown>): JournalSections {
     ...(has('own') && { own: readKeyed(data.own, 'kendi yer', MAX_OWN_PLACES, isOwnKey, readOwn) }),
     ...(has('rankings') && {
       rankings: readKeyed(data.rankings, 'sıralama', MAX_RANKINGS, isRankingScope, (keys) =>
-        isKeyList(keys, ITEM_TYPES, MAX_RANKED) ? keys : undefined,
+        isRankedKeys(keys) ? keys : undefined,
       ),
     }),
     ...(has('closed') && { closed: readClosed(data.closed) }),
