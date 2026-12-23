@@ -2,10 +2,10 @@
   "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
   "plate": 42,
   "iso": "TR-42",
-  "osmBase": "2026-12-23T07:12:04Z",
+  "osmBase": "2026-12-23T07:27:20Z",
   "provinceRelation": 223133,
   "districtCount": 31,
-  "tolerance": 0.15,
+  "tolerance": 0.25,
   "minRingArea": 0.05,
   "districts": [
     {
@@ -263,9 +263,8 @@
       "relation": 10012274
     }
   ],
-  "warnings": [
-    "dosya 61,9 KB; il başına sınır 60,0 KB"
-  ],
+  "warnings": [],
   "server": "overpass-api.de",
-  "bytes": 63424
+  "queryMode": "area",
+  "bytes": 43675
 }
