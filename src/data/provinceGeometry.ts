@@ -17,6 +17,7 @@ export interface ProvinceShapes {
 }
 
 export type ProvinceContains = (plate: number, lat: number, lon: number, toleranceUnits?: number) => boolean;
+export type ProvinceAt = (lat: number, lon: number) => number | null;
 
 type Point = readonly [x: number, y: number];
 
@@ -25,6 +26,16 @@ const VIEW_MARGIN = 8;
 // Harita sınırları kaba olduğu için dışarıya tanınan pay (1 birim yaklaşık 1,6 km). 22.12.2026 ölçümü: 3 birimde
 // doğru ildeki 13 kayıt dışarıda kalıyor, en uzağı 5,4 birim; 6 birimde hiçbiri kalmıyor.
 const DEFAULT_TOLERANCE_UNITS = 6;
+
+// Enlem ve boylamı harita birimine çevirir (y aşağı doğru artar). Haritanın tek izdüşüm hesabıdır.
+export function projectPoint({ minLon, maxLat, scale, lonScale }: MapProjection, lat: number, lon: number): Point {
+  return [VIEW_MARGIN + (lon - minLon) * lonScale * scale, VIEW_MARGIN + (maxLat - lat) * scale];
+}
+
+// projectPoint'in tersi.
+export function unprojectPoint({ minLon, maxLat, scale, lonScale }: MapProjection, x: number, y: number): { lat: number; lon: number } {
+  return { lat: maxLat - (y - VIEW_MARGIN) / scale, lon: minLon + (x - VIEW_MARGIN) / (lonScale * scale) };
+}
 
 // "M x y L x y … Z" yolunu halkalara ayırır (kapanış noktası olmadan).
 function parseRings(d: string): Point[][] {
@@ -51,8 +62,8 @@ function segmentDistanceSq([px, py]: Point, [ax, ay]: Point, [bx, by]: Point): n
   return (ax + t * dx - px) ** 2 + (ay + t * dy - py) ** 2;
 }
 
-// Nokta çokgenin içinde (tek-çift kuralı) ya da kenarlarından birine pay kadar yakın mı?
-function isInsideOrNear(point: Point, rings: readonly Point[][], tolerance: number): boolean {
+// Nokta çokgenin içinde mi (tek-çift kuralı) ve kenarlarına uzaklığının karesi ne?
+function measure(point: Point, rings: readonly Point[][]): { inside: boolean; distanceSq: number } {
   const [px, py] = point;
   let inside = false;
   let distanceSq = Infinity;
@@ -66,12 +77,11 @@ function isInsideOrNear(point: Point, rings: readonly Point[][], tolerance: numb
       distanceSq = Math.min(distanceSq, segmentDistanceSq(point, ring[j], ring[i]));
     }
   }
-  return inside || distanceSq <= tolerance * tolerance;
+  return { inside, distanceSq };
 }
 
 // Verilen harita için "koordinat bu ilin içinde mi" işlevini kurar. İl yolları ilk kullanımda bir kez çözülür.
 export function createProvinceContains({ projection, provinces }: ProvinceShapes): ProvinceContains {
-  const { minLon, maxLat, scale, lonScale } = projection;
   const ringsByPlate = new Map<number, Point[][]>();
   return (plate, lat, lon, toleranceUnits = DEFAULT_TOLERANCE_UNITS) => {
     let rings = ringsByPlate.get(plate);
@@ -81,7 +91,28 @@ export function createProvinceContains({ projection, provinces }: ProvinceShapes
       rings = parseRings(province.d);
       ringsByPlate.set(plate, rings);
     }
-    const point: Point = [VIEW_MARGIN + (lon - minLon) * lonScale * scale, VIEW_MARGIN + (maxLat - lat) * scale];
-    return isInsideOrNear(point, rings, toleranceUnits);
+    const { inside, distanceSq } = measure(projectPoint(projection, lat, lon), rings);
+    return inside || distanceSq <= toleranceUnits * toleranceUnits;
+  };
+}
+
+// Verilen harita için "koordinat hangi ilde" işlevini kurar: noktayı içeren il; yoksa payın içindeki en yakın il;
+// o da yoksa null. Paylı "içeriyor" sınır yakınında birden çok ilde doğru olduğu için bu soruya yanıt vermez.
+export function createProvinceAt({ projection, provinces }: ProvinceShapes): ProvinceAt {
+  let shapes: { plate: number; rings: Point[][] }[] | undefined;
+  return (lat, lon) => {
+    shapes ??= provinces.map(({ plate, d }) => ({ plate, rings: parseRings(d) }));
+    const point = projectPoint(projection, lat, lon);
+    let nearest: number | null = null;
+    let nearestSq = DEFAULT_TOLERANCE_UNITS * DEFAULT_TOLERANCE_UNITS;
+    for (const { plate, rings } of shapes) {
+      const { inside, distanceSq } = measure(point, rings);
+      if (inside) return plate;
+      if (distanceSq <= nearestSq && (nearest === null || distanceSq < nearestSq)) {
+        nearest = plate;
+        nearestSq = distanceSq;
+      }
+    }
+    return nearest;
   };
 }

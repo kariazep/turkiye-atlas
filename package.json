@@ -15,6 +15,7 @@
     "preview": "vite preview",
     "android:sync": "npm run build && cap sync android",
     "build:map": "node scripts/build-turkey-map.mjs",
+    "build:graph": "node scripts/build-province-graph.mjs",
     "check:offline": "node scripts/check-offline.mjs",
     "coverage": "node scripts/coverage.ts"
   },
