@@ -44,6 +44,17 @@ export function formatDateTr(value: string): string {
   return `${day}.${month}.${year}`;
 }
 
+// Tarih aralığı, ortak ay ve yıl bir kez yazılarak: "05.09.2026", "12 – 16.07.2026", "29.10 – 02.11.2026",
+// "30.12.2026 – 02.01.2027".
+export function formatDateRangeTr(start: string, end: string): string {
+  if (start === end) {
+    return formatDateTr(end);
+  }
+  // Yıl aynıysa başlangıçta yazılmaz; ay da aynıysa o da yazılmaz. "YYYY-AA" ilk yedi harftir.
+  const length = start.slice(0, 7) === end.slice(0, 7) ? 2 : start.slice(0, 4) === end.slice(0, 4) ? 5 : 10;
+  return `${formatDateTr(start).slice(0, length)} – ${formatDateTr(end)}`;
+}
+
 // Anı cihazın yerel saatiyle 24 saat biçiminde, noktayla yazar: "10.52", "09.05".
 export function formatClockTr(ms: number): string {
   const date = new Date(ms);

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   compareTr,
+  formatDateRangeTr,
   formatDateTr,
   formatPlate,
   numberPossessive,
@@ -171,5 +172,18 @@ describe('numberPossessive', () => {
       const expected = ending === 0 ? "'ü" : numberPossessive(ending).replace(/^\d+/, '');
       expect(numberPossessive(value)).toBe(`${value}${expected}`);
     }
+  });
+});
+
+describe('formatDateRangeTr', () => {
+  it.each([
+    ['2026-09-05', '2026-09-05', '05.09.2026'],
+    ['2026-07-12', '2026-07-16', '12 – 16.07.2026'],
+    ['2026-07-01', '2026-07-09', '01 – 09.07.2026'],
+    ['2026-10-29', '2026-11-02', '29.10 – 02.11.2026'],
+    ['2026-12-30', '2027-01-02', '30.12.2026 – 02.01.2027'],
+    ['2026-07-12', '2027-07-11', '12.07.2026 – 11.07.2027'],
+  ])('%s, %s → %s', (start, end, expected) => {
+    expect(formatDateRangeTr(start, end)).toBe(expected);
   });
 });

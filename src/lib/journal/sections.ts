@@ -3,7 +3,7 @@
 // Karşılığı olmayan anahtar (atlasta ya da own'da bulunmayan kayıt, silinmiş liste) geçerlidir ve aynen korunur: dosya
 // başka bir sürümün içeriğine ait olabilir. Boş nesne, boş dizi, null ve boş metin geçersizdir; boş bölüm hiç yazılmaz.
 import { FOOD_CATEGORIES, PLACE_KINDS, type PlaceKind } from '../../data/atlas/types';
-import { isCalendarDate, isSummaryYear, yearOf } from './dates';
+import { dayNumber, isCalendarDate, isSummaryYear, yearOf } from './dates';
 import { parseEntryKey, type JournalKeyType } from './keys';
 import { JournalFormatError, hasOnlyKeys, isPlainObject, isTextWithin } from './parsing';
 
@@ -116,8 +116,6 @@ function isKeyList(value: unknown, types: readonly JournalKeyType[], max: number
 
 export const isListItems = (value: unknown): value is string[] => isKeyList(value, ITEM_TYPES, MAX_LIST_ITEMS);
 
-const DAY_MS = 24 * 60 * 60 * 1000;
-
 const isTripDay = (value: unknown): value is string =>
   typeof value === 'string' && isCalendarDate(value) && isSummaryYear(yearOf(value));
 
@@ -129,7 +127,7 @@ export function tripRange(start: unknown, end: unknown): Pick<Trip, 'start' | 'e
   if (!isTripDay(start) || !isTripDay(end)) {
     return undefined;
   }
-  const days = (Date.parse(end) - Date.parse(start)) / DAY_MS + 1;
+  const days = dayNumber(end) - dayNumber(start) + 1;
   return days >= 1 && days <= MAX_TRIP_DAYS ? { start, end } : undefined;
 }
 

@@ -62,6 +62,9 @@ const PURE_MODULES = [
   '/src/lib/journal/sections.ts',
   '/src/lib/journal/stamps.ts',
   '/src/lib/journal/stats.ts',
+  '/src/lib/journal/tripCalendar.ts',
+  '/src/lib/journal/tripForm.ts',
+  '/src/lib/journal/trips.ts',
   '/src/lib/journal/years.ts',
   '/src/lib/map/cluster.ts',
   '/src/lib/map/constants.ts',
@@ -169,8 +172,8 @@ describe('konum saklanmaz', () => {
     expect(paths.filter((path) => !PURE_MODULES.includes(path) && !/\.testHelper\./.test(path))).toEqual([]);
   });
 
-  it('pasaport, istatistik ve yıl hesapları ayarları ve ekranları içe aktarmaz', () => {
-    for (const name of ['stamps', 'stats', 'years']) {
+  it('pasaport, istatistik, yıl ve gezi hesapları ayarları ve ekranları içe aktarmaz', () => {
+    for (const name of ['stamps', 'stats', 'years', 'trips', 'tripCalendar', 'tripForm']) {
       const path = `/src/lib/journal/${name}.ts`;
       for (const specifier of importsOf(sources[path])) {
         expect(specifier, path).not.toMatch(/prefs|appearance|screens|components|react|capacitor|storage|controller/i);

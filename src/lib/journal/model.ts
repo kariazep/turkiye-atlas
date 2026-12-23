@@ -198,23 +198,58 @@ function itemOf<T>(record: Readonly<Record<string, T>> | undefined, key: string)
   return record !== undefined && Object.hasOwn(record, key) ? record[key] : undefined;
 }
 
-// Tarihi aralığına (iki uç dahil) düşen gezinin kimliği: birden çoksa en geç başlayan, eşitse en erken biten, o da
-// eşitse kimliği küçük olan. Ziyaretin elle bağına (trip) bakmaz.
-export function tripByDate(journal: Journal, date: string): string | undefined {
-  let best: { id: string; start: string; end: string } | undefined;
-  for (const [id, { start, end }] of Object.entries(journal.trips ?? {})) {
-    if (start === undefined || end === undefined || date < start || date > end) {
-      continue;
-    }
-    const wins =
-      best === undefined ||
-      start > best.start ||
-      (start === best.start && (end < best.end || (end === best.end && id < best.id)));
-    if (wins) {
-      best = { id, start, end };
+interface DatedTrip {
+  readonly id: string;
+  readonly start: string;
+  readonly end: string;
+  // Bu gezi ile listede ondan sonra gelenlerin en geç bitişi: aranan gün bundan sonraysa daha ileriye bakılmaz.
+  readonly latestEnd: string;
+}
+
+// Gezi kümesi başına bir kez dizilir: büyük defterde her ziyaret için yeniden bakılır.
+const datedTripsCache = new WeakMap<NonNullable<Journal['trips']>, readonly DatedTrip[]>();
+
+// Tarihli geziler, çakışmada üstün olan önce: en geç başlayan, eşitse en erken biten, o da eşitse kimliği küçük olan.
+function datedTrips(trips: NonNullable<Journal['trips']>): readonly DatedTrip[] {
+  const cached = datedTripsCache.get(trips);
+  if (cached) {
+    return cached;
+  }
+  const compare = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
+  const dated = Object.entries(trips)
+    .flatMap(([id, { start, end }]) => (start === undefined || end === undefined ? [] : [{ id, start, end, latestEnd: end }]))
+    .sort((a, b) => compare(b.start, a.start) || compare(a.end, b.end) || compare(a.id, b.id));
+  for (let index = dated.length - 2; index >= 0; index -= 1) {
+    const { latestEnd } = dated[index + 1];
+    if (latestEnd > dated[index].end) {
+      dated[index].latestEnd = latestEnd;
     }
   }
-  return best?.id;
+  datedTripsCache.set(trips, dated);
+  return dated;
+}
+
+// Tarihi aralığına (iki uç dahil) düşen gezinin kimliği; birden çoksa üstün olan (datedTrips). Ziyaretin elle bağına
+// (trip) bakmaz.
+export function tripByDate({ trips }: Pick<Journal, 'trips'>, date: string): string | undefined {
+  const dated = trips ? datedTrips(trips) : [];
+  // İkili arama: o gün başlamış olan ilk gezi.
+  let low = 0;
+  let high = dated.length;
+  while (low < high) {
+    const middle = (low + high) >> 1;
+    if (dated[middle].start > date) {
+      low = middle + 1;
+    } else {
+      high = middle;
+    }
+  }
+  for (let index = low; index < dated.length && dated[index].latestEnd >= date; index += 1) {
+    if (dated[index].end >= date) {
+      return dated[index].id;
+    }
+  }
+  return undefined;
 }
 
 // Yeni gezinin, listenin ya da kendi yerinin kimliği: ön ek ile anın (ms) 36'lık yazımı; doluysa an bir artırılır.

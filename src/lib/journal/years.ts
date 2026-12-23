@@ -59,15 +59,22 @@ const MIN_TOP_RATING = 4;
 const MAX_TOP_RATED = 5;
 const TYPE_ORDER: Readonly<Record<RecordType, number>> = { yer: 0, lezzet: 1, mekan: 2 };
 
-const provinceNames = new Map(provinces.map(({ plate, name }) => [plate, name]));
+// Plaka → ilin ada göre sırası. Bir kez kurulur: ad karşılaştırması, her gezinin ve satırın illeri dizilirken pahalıdır.
+const provinceRanks = new Map([...provinces].sort((a, b) => compareTr(a.name, b.name)).map(({ plate }, rank) => [plate, rank]));
 
+// Ada göre; 81 ilde olmayan plaka en başa gelir.
 export function compareProvinces(a: number, b: number): number {
-  return compareTr(provinceNames.get(a) ?? '', provinceNames.get(b) ?? '') || a - b;
+  return (provinceRanks.get(a) ?? -1) - (provinceRanks.get(b) ?? -1) || a - b;
 }
 
-// Zaman sırası: eskiden yeniye; aynı günde yer, lezzet, mekân, sonra ad.
+// Gün içi sıra: yer, lezzet, mekân; içinde ad.
+export function compareWithinDay(a: IndexedRecord & { key: string }, b: IndexedRecord & { key: string }): number {
+  return TYPE_ORDER[a.type] - TYPE_ORDER[b.type] || compareRecords(a, b);
+}
+
+// Zaman sırası: eskiden yeniye, aynı günde gün içi sıra.
 function compareChronological(a: DatedRecord, b: DatedRecord): number {
-  return newestFirst(b.date, a.date) || TYPE_ORDER[a.type] - TYPE_ORDER[b.type] || compareRecords(a, b);
+  return newestFirst(b.date, a.date) || compareWithinDay(a, b);
 }
 
 // Puan, sonra puanı aldığı gün (yeni önce), sonra ad.
@@ -76,7 +83,7 @@ function compareRated(a: RatedRecord, b: RatedRecord): number {
 }
 
 // Kaydın sonuçlarda taşınan bölümü: ziyaretleri dışarıda kalır.
-function recordOf(entry: VisitedRecord): IndexedRecord & { key: string } {
+export function recordOf(entry: VisitedRecord): IndexedRecord & { key: string } {
   const { key, plate } = entry;
   // Tür ile kayıt birlikte daralsın diye her tür ayrı kurulur.
   switch (entry.type) {
