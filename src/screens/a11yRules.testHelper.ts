@@ -327,8 +327,13 @@ export const TEXT_EXCEPTIONS: readonly Exception[] = [
     matches: (element) => isRowLine(element) && isVenuesLine(element),
   },
   {
+    name: 'Büyük damga',
+    reason: 'Harfler çizimin parçasıdır, damgayla birlikte ölçülür; ekran okuyucudan gizlidir, ad ve tarih sayfada ayrıca yazar.',
+    matches: (element) => element.tag === 'svg' && element.attrs['aria-hidden'] === 'true' && hasClass(element, 'size-stamp'),
+  },
+  {
     name: 'Alttan açılan sayfa',
-    reason: 'İşaret sayfası, Süzgeçler ve durak seçimi ekranın en çok yüzde 85’ini kaplar; sığmayan içerik kesilmez, sayfanın içi kayar.',
+    reason: 'İşaret sayfası, Süzgeçler, durak seçimi ve damga eşiği ekranın en çok yüzde 85’ini kaplar; sığmayan içerik kesilmez, sayfanın içi kayar.',
     matches: (element) => element.tag === 'dialog' && !hasClass(element, 'h-full') && scrollsInside(element),
   },
   {

@@ -176,6 +176,29 @@ describe('Harita rotası', () => {
   });
 });
 
+describe('Pasaport rotaları', () => {
+  it("#/pasaport ve #/pasaport/<plaka> ayrıştırılır ve yazılır; üstleri Defterim ve Pasaport'tur", () => {
+    expect(parseRoute('#/pasaport')).toEqual({ name: 'passport' });
+    expect(formatRoute({ name: 'passport' })).toBe('#/pasaport');
+    expect(parentRoute({ name: 'passport' })).toEqual({ name: 'journal' });
+    for (const plate of [1, 9, 27, 81]) {
+      const route: Route = { name: 'passportProvince', plate };
+      expect(formatRoute(route)).toBe(`#/pasaport/${plate}`);
+      expect(parseRoute(`#/pasaport/${plate}`)).toEqual(route);
+      expect(parentRoute(route)).toEqual({ name: 'passport' });
+    }
+  });
+
+  it('geçersiz plaka ve bozuk adres ana ekrana düşer', () => {
+    for (const plate of ['', '0', '82', '100', '027', '01', '-1', '2.5', 'abc', ' 27', '27/', '27/yer']) {
+      expect(parseRoute(`#/pasaport/${plate}`), plate).toEqual(NEARBY);
+    }
+    for (const hash of ['#/Pasaport', '#pasaport', '#/pasaport?x']) {
+      expect(parseRoute(hash), hash).toEqual(NEARBY);
+    }
+  });
+});
+
 describe('Rotam rotası', () => {
   it('#/rotam ayrıştırılır ve yazılır; mantıksal üstü Harita’dır', () => {
     expect(parseRoute('#/rotam')).toEqual({ name: 'itinerary' });

@@ -98,7 +98,7 @@ describe('ölçüt 1: il sayfasının başı', () => {
     const markup = renderProvince(istanbul);
     // Addan hemen sonra ilerleme satırı, ilerleme çubuğundan hemen sonra sekmeler gelir.
     expect(markup).toMatch(/<\/h1><p class="font-sans text-body text-ink-muted">Gezilen /);
-    expect(markup).toMatch(/role="progressbar"[^>]*><div [^>]*><\/div><\/div><\/div><\/header><div aria-hidden="true"><\/div><nav /);
+    expect(markup).toMatch(/role="progressbar"[^>]*><div [^>]*><\/div><\/div><a href="#\/pasaport\/34"[^>]*>[^<]*<\/a><\/div><\/header><div aria-hidden="true"><\/div><nav /);
     expect(markup).not.toContain('text-hook');
     expect(markup).not.toContain('Ne zaman gidilir');
     expect(tabs(markup).map((tab) => tab.name)).toEqual(['Gezilecek', 'Lezzetler', 'Mekânlar']);

@@ -19,6 +19,8 @@ import { ItineraryScreen } from './screens/ItineraryScreen';
 import { JournalScreen } from './screens/JournalScreen';
 import { MapScreen } from './screens/MapScreen';
 import { NearbyScreen } from './screens/NearbyScreen';
+import { PassportScreen } from './screens/PassportScreen';
+import { ProvincePassportScreen } from './screens/ProvincePassportScreen';
 import { ProvinceScreen } from './screens/ProvinceScreen';
 import { ProvincesScreen } from './screens/ProvincesScreen';
 import { RecordScreen } from './screens/RecordScreen';
@@ -83,6 +85,9 @@ function CurrentScreen() {
   if (route.name === 'journal') {
     return <JournalScreen />;
   }
+  if (route.name === 'passport') {
+    return <PassportScreen />;
+  }
   if (route.name === 'search') {
     return <SearchScreen />;
   }
@@ -105,6 +110,9 @@ function CurrentScreen() {
   const province = provinces.find((item) => item.plate === route.plate);
   if (!province) {
     return <ProvincesScreen />;
+  }
+  if (route.name === 'passportProvince') {
+    return <ProvincePassportScreen key={province.plate} province={province} />;
   }
   if (route.name === 'province') {
     return <ProvinceScreen province={province} section={route.section} />;

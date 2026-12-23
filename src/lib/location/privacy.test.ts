@@ -20,10 +20,13 @@ function importsOf(code: string): string[] {
 
 // Faz 13'te eklenen, ekran olmayan modüller; konum gerekiyorsa işleve dışarıdan verilir.
 const PURE_MODULES = [
+  '/src/components/BarRow.tsx',
   '/src/components/BottomSheet.tsx',
+  '/src/components/JournalNotice.tsx',
   '/src/components/KindStatusChips.tsx',
   '/src/components/MapView.tsx',
   '/src/components/Stamp.tsx',
+  '/src/components/StampGrid.tsx',
   '/src/components/ViewToggle.tsx',
   '/src/components/filterText.ts',
   '/src/components/map/MapGround.tsx',
@@ -65,10 +68,13 @@ const PURE_MODULES = [
   '/src/lib/searchFilters.ts',
   '/src/lib/stampGeometry.ts',
   '/src/screens/MapScreen.tsx',
+  '/src/screens/PassportScreen.tsx',
+  '/src/screens/ProvincePassportScreen.tsx',
   '/src/screens/itinerary/ItineraryMap.tsx',
   '/src/screens/itinerary/StopRow.tsx',
   '/src/screens/itinerary/StopSheet.tsx',
   '/src/screens/itinerary/routeText.ts',
+  '/src/screens/passport/ThresholdSheet.tsx',
   '/src/screens/province/ProvinceMap.tsx',
 ];
 

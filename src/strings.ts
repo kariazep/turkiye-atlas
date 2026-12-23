@@ -24,7 +24,7 @@ import type { RouteStart } from './lib/prefs/savedRoute';
 import type { StatusFilter } from './lib/search';
 import type { MatchTier } from './lib/searchCore';
 import type { RecordType, Section } from './lib/route';
-import { toUpperTr, yearAblative } from './lib/turkish';
+import { numberPossessive, toUpperTr, yearAblative } from './lib/turkish';
 
 // İşaret sözcüğü: yer ve mekân "Gittim", lezzet "Yedim".
 const MARK_WORDS = { yer: 'Gittim', lezzet: 'Yedim', mekan: 'Gittim' } as const satisfies Record<RecordType, string>;
@@ -202,6 +202,11 @@ export const strings = {
     groupLabel: (name: string, marked: number, total: number) => `${toUpperTr(name)}${SEPARATOR}${marked}/${total}`,
     groupSpoken: (name: string, marked: number, total: number) => `${name}: ${total} kayıt, ${marked} işaretli`,
     groupListLabel: (sectionName: string, name: string) => `${sectionName}, ${name}`,
+    // İlerleme çubuğunun altında, damgaya kalan: "Damgaya 2 yer, 1 lezzet kaldı"; tamam olan yazılmaz.
+    stampLeft: (places: number, foods: number) =>
+      `Damgaya ${[...(places > 0 ? [`${places} yer`] : []), ...(foods > 0 ? [`${foods} lezzet`] : [])].join(', ')} kaldı`,
+    // "Damgalandı · 14.11.2026"; tarihi bilinmiyorsa yalnızca "Damgalandı".
+    stamped: (date: string | undefined) => (date === undefined ? 'Damgalandı' : `Damgalandı${SEPARATOR}${date}`),
     // "Önerilen önce"de önceliği yazılmamış kayıtların grubu.
     otherPriority: 'Ötekiler',
     preparingTitle: 'Bu ilin içeriği hazırlanıyor',
@@ -584,6 +589,54 @@ export const strings = {
     retrySave: 'Yeniden dene',
     // Defterim'in altında Ayarlar'a giden küçük bağlantı.
     backupLink: 'Yedek al ve geri yükle',
+  },
+  // Pasaport ve ilin pasaport sayfası. Tarihsiz damganın altında "Tarihi bilinmiyor" yazar (mark.unknownDate).
+  passport: {
+    title: 'Pasaport',
+    // "6/81 DAMGA".
+    countLabel: (stamped: number, total: number) => `${stamped}/${total} DAMGA`,
+    threshold: (places: number, foods: number) => `Damga için ${places} yer ve ${foods} lezzet.`,
+    changeThreshold: 'Eşiği değiştir',
+    // Bölge başlığı "İÇ ANADOLU · 2/13" ve okunuşu.
+    regionLabel: (region: string, stamped: number, total: number) => `${toUpperTr(region)}${SEPARATOR}${stamped}/${total}`,
+    regionSpoken: (region: string, stamped: number, total: number) =>
+      `${region}: ${total} ilin ${numberPossessive(stamped)} damgalı`,
+    // Başlanmış ilin hücresinde adın altı.
+    placesPart: (count: number, need: number) => `Yer ${count}/${need}`,
+    foodsPart: (count: number, need: number) => `Lezzet ${count}/${need}`,
+    // Hücrenin okunuşu: damgalı, başlanmış, kaydı olmayan il.
+    stampedSpoken: (name: string, date: string | undefined) => `${name}: damgalı, ${date ?? 'tarihi bilinmiyor'}`,
+    startedSpoken: (name: string, places: string, foods: string) => `${name}: yer ${places}, lezzet ${foods}`,
+    noneSpoken: (name: string) => `${name}: kaydın yok`,
+    // Eşik sayfası; grup etiketi aynı zamanda grubun ekran okuyucu adıdır.
+    sheet: {
+      title: 'Damga eşiği',
+      placesLabel: 'YER',
+      foodsLabel: 'LEZZET',
+      fewRecords: 'Bir ilde o kadar kayıt yoksa hepsi yeter.',
+      effect: 'Eşiği yükseltirsen bazı damgalar kalkar, düşürürsen aynı tarihle geri gelir.',
+      close: 'Kapat',
+    },
+    // İlin pasaport sayfası.
+    neededLabel: 'DAMGA İÇİN',
+    places: 'Yer',
+    foods: 'Lezzet',
+    // "6, gereken 5".
+    needed: (count: number, need: number) => `${count}, gereken ${need}`,
+    firstVisitLabel: 'İLK GİDİŞİN',
+    // "14.11.2026 · 2 gezi günü"; ilde tarihsiz ziyaret varsa "Tarihi bilinmiyor · bilinen ilk tarih 03.05.2025 ·
+    // 3 gezi günü", hiç tarihli ziyaret yoksa yalnızca "Tarihi bilinmiyor".
+    firstVisit: (earliest: string | undefined, undated: boolean, tripDays: number) =>
+      [
+        ...(undated || earliest === undefined ? [UNKNOWN_DATE] : [earliest]),
+        ...(undated && earliest !== undefined ? [`bilinen ilk tarih ${earliest}`] : []),
+        ...(tripDays > 0 ? [`${tripDays} gezi günü`] : []),
+      ].join(SEPARATOR),
+    recordsLabel: (count: number) => `BURADA ${count} KAYDIN`,
+    // "Müze · 14.11.2026".
+    rowMeta: (kindName: string, date: string) => `${kindName}${SEPARATOR}${date}`,
+    empty: 'Bu ilde henüz kaydın yok.',
+    openProvince: 'İl sayfasını aç',
   },
   // Ayarlar (F1-08): yedek, geri yükleme, kaynaklar, sürüm.
   settings: {

@@ -17,6 +17,7 @@ import { suggestChain } from '../lib/corridor';
 import { LOADING_STATE, readyState, type JournalState } from '../lib/journal/controller';
 import { EMPTY_JOURNAL, type Journal } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
+import { SAMPLE_JOURNAL } from '../lib/journal/sampleJournal.testHelper';
 import { JournalViewProvider, createJournalViewStore } from '../lib/journalViewState';
 import { IDLE_STATE, type LocationState } from '../lib/location/controller';
 import { FROM_FIRST } from '../lib/itinerary.sample.testHelper';
@@ -66,6 +67,8 @@ import { ItineraryScreen } from './ItineraryScreen';
 import { JournalScreen } from './JournalScreen';
 import { MapScreen } from './MapScreen';
 import { NearbyScreen } from './NearbyScreen';
+import { PassportScreen } from './PassportScreen';
+import { ProvincePassportScreen } from './ProvincePassportScreen';
 import { ProvinceScreen } from './ProvinceScreen';
 import { ProvincesScreen } from './ProvincesScreen';
 import { RecordScreen } from './RecordScreen';
@@ -263,6 +266,29 @@ const record = (type: RecordType, id: string, world?: World) => draw(<RecordScre
 // Yol üstü: Elazığ – Ankara, Sivas çıkarılmış.
 const CORRIDOR = { from: 23, to: 6, chain: suggestChain(23, 6).filter((plate) => plate !== 58) };
 
+// Örnek defter ve Pasaport'un ortak durumları.
+const sampleJournal = readyState(SAMPLE_JOURNAL);
+const UNREAD: [state: string, journal: JournalState][] = [
+  ['yükleniyor', LOADING_STATE],
+  ['okunamayan defter', readyState(EMPTY_JOURNAL, 'load-failed')],
+];
+const passportOf = (plate: number, journal = sampleJournal) =>
+  draw(<ProvincePassportScreen province={provinces[plate - 1]} />, { journal });
+
+// Damga eşiği sayfası: gerçek istemciyle, Pasaport'taki düğmesinden açılır.
+function openThresholdSheet(): Element {
+  const unmount = mount(
+    <JournalProvider initialState={sampleJournal}>
+      <PassportScreen />
+    </JournalProvider>,
+  );
+  const opener = page.descendants().find((node) => node.attributes.get('aria-haspopup') === 'dialog');
+  act(() => void opener?.dispatch('click'));
+  const root = fromFake(page.body);
+  unmount();
+  return root;
+}
+
 // Rota adıyla: yeni bir rota eklenip taranmazsa derleme hata verir.
 const SCREENS: Record<Route['name'], Case[]> = {
   nearby: [
@@ -310,6 +336,26 @@ const SCREENS: Record<Route['name'], Case[]> = {
       'geri al çubuğu',
       draw(<JournalScreen />, { journal: { ...withJournal, undoable: { journal: EMPTY_JOURNAL, label: 'wish-added', at: Date.now() } } }),
     ],
+  ],
+  passport: [
+    ['dolu', draw(<PassportScreen />, { journal: sampleJournal })],
+    [
+      'en büyük yazı',
+      draw(<PassportScreen />, {
+        journal: sampleJournal,
+        prefs: { ...EMPTY_PREFS, appearance: { theme: 'light', textSize: 'largest', contrast: 'normal' } },
+      }),
+    ],
+    ['boş defter', draw(<PassportScreen />, { journal: emptyJournal })],
+    ...UNREAD.map(([state, journal]): Case => [state, draw(<PassportScreen />, { journal })]),
+    ['eşik sayfası', openThresholdSheet()],
+  ],
+  passportProvince: [
+    ['damgalı', passportOf(27)],
+    ['tarihsiz damgalı', passportOf(23)],
+    ['başlanmış', passportOf(6)],
+    ['kaydı olmayan', passportOf(42)],
+    ...UNREAD.map(([state, journal]): Case => [state, passportOf(27, journal)]),
   ],
   search: [
     ['yönlendirme', draw(<SearchScreen />)],
@@ -634,6 +680,18 @@ describe('taranan ekranlar', () => {
     expect(texts('parça: Yol üstü, kayıtsız güzergâh', 'button')).toEqual([corridor.widen]);
     expect(mapMarks(rootOf('corridor: harita')).length).toBeGreaterThan(1);
     expect(texts('map: dolu defter', 'a').some((text) => text.startsWith(corridor.title))).toBe(true);
+  });
+
+  it('Pasaport, eşik sayfası ve ilin pasaport sayfası taramadadır', () => {
+    const { passport } = strings;
+    const cells = (state: string) =>
+      descendants(rootOf(`passport: ${state}`)).filter(({ attrs }) => attrs.href?.startsWith('#/pasaport/')).length;
+    expect(['dolu', 'en büyük yazı', 'boş defter', 'yükleniyor', 'okunamayan defter'].map(cells)).toEqual([81, 81, 81, 0, 0]);
+    expect(texts('passport: eşik sayfası', 'button').filter(Boolean)).toEqual([passport.changeThreshold, '3', '5', '10', '1', '3', '5', passport.sheet.close]);
+    const headings = (state: string) => texts(`passportProvince: ${state}`, 'h2');
+    expect(headings('damgalı')).toEqual([passport.neededLabel, passport.firstVisitLabel, passport.recordsLabel(13)]);
+    expect(headings('kaydı olmayan')).toEqual([passport.neededLabel]);
+    expect(headings('yükleniyor')).toEqual([]);
   });
 
   it('Süzgeçler sayfasının durumları birlikte bütün grupları ve bütün çipleri gösterir', () => {

@@ -2,6 +2,7 @@ import { useEffect, type ReactNode } from 'react';
 import { BackupStatusLine } from '../components/BackupStatusLine';
 import { Chip, ChipGroup } from '../components/Chip';
 import { EmptyArt } from '../components/EmptyArt';
+import { JournalNotice } from '../components/JournalNotice';
 import { RecordIcon } from '../components/RecordIcon';
 import { RecordRow } from '../components/RecordRow';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
@@ -58,11 +59,7 @@ export function JournalScreen() {
             <Counter value={counters.provinces} label={strings.journal.counters.provinces} />
             <Counter value={counters.wishes} label={strings.journal.counters.wishes} />
           </dl>
-          {notice ? (
-            <p className="mx-margin mb-5 border border-divider p-3 font-sans text-body text-ink">
-              {strings.journal.notices[notice]}
-            </p>
-          ) : null}
+          <JournalNotice />
           <div className="flex flex-col gap-3 px-margin pb-5">
             <ChipGroup label={strings.journal.listPickerLabel}>
               {JOURNAL_LISTS.map((item) => (
