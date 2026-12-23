@@ -10,7 +10,6 @@ import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
 import { stopsOf } from '../data/atlas/stops';
 import { provinces } from '../data/provinces';
 import { journalCounters, journalEntries, wishEntries, type JournalEntry, type WishEntry } from '../lib/journal/derived';
-import { todayIso } from '../lib/journal/model';
 import { useJournal, useReadableJournal } from '../lib/journal/react';
 import { JOURNAL_LISTS, openList, useJournalView } from '../lib/journalViewState';
 import { Link } from '../lib/navigation';
@@ -19,23 +18,22 @@ import { usePrefs } from '../lib/prefs/react';
 import { ITINERARY_ROUTE, PROVINCES_ROUTE, SETTINGS_ROUTE, sectionForType, type RecordType } from '../lib/route';
 import { KIND_FILTERS, type KindFilter } from '../lib/search';
 import { formatDateTr } from '../lib/turkish';
+import { useToday } from '../lib/useToday';
 import { visitDateText } from '../lib/visitDate';
 import { strings } from '../strings';
 import { JournalBoxes } from './journal/JournalBoxes';
 import { OnThisDay } from './journal/OnThisDay';
 import { kindLabel } from './recordText';
 
-const clock = () => new Date();
-
 // "Defterim": sayaçlar, Pasaport, İstatistik ve yıl kutuları, "BUGÜN GEÇMİŞTE", gidilen ve istenen kayıtların
 // listeleri. Üst düzey ekran; geri düğmesi yok.
 // Açık bölüm ve tür çipi uygulama açıkken bellekte kalır (journalViewState).
-// today: bugün; yalnızca testler verir.
-export function JournalScreen({ today: readToday = clock }: { today?: () => Date }) {
+// today: saat; yalnızca testler verir.
+export function JournalScreen({ today: readToday }: { today?: () => Date }) {
   const { status, journal, notice } = useJournal();
   // Dosya okunamadıysa null: boş görünen defterden sayı ve anı çıkmaz.
   const readable = useReadableJournal();
-  const today = todayIso(readToday());
+  const today = useToday(readToday);
   const { prefs } = usePrefs();
   const view = useJournalView();
   const ready = status === 'ready';

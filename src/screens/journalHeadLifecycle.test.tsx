@@ -2,7 +2,7 @@
 // Gerçek react-dom istemcisi küçük bir DOM taklidiyle çalışır.
 import { act } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { browserBack, mount, page, type FakeNode } from './dom.testHelper';
+import { browserBack, mount, page, returnFromBackground, type FakeNode } from './dom.testHelper';
 import { MarkSheetProvider } from '../components/MarkSheet';
 import { createJournalController, readyState } from '../lib/journal/controller';
 import { JournalProvider } from '../lib/journal/react';
@@ -32,7 +32,7 @@ function Current() {
     case 'year':
       return <YearScreen year={route.year} />;
     default:
-      return <JournalScreen today={() => TODAY} />;
+      return <JournalScreen />;
   }
 }
 
@@ -159,6 +159,32 @@ describe('satır', () => {
     const [, place] = SAMPLE_NAMES.onThisDay;
     await tap(`${place}: gittim olarak işaretli, seçenekleri aç`);
     expect(page.querySelector('dialog')?.querySelector('h2')?.textContent).toBe(place);
+  });
+});
+
+describe('gün değişimi', () => {
+  it('uygulama ertesi gün öne gelince o günün kayıtları ve yılı gelir', async () => {
+    const [first, second] = recordKeys(27, 'yer');
+    start(journalWith({ [first]: ['2025-12-23'], [second]: ['2025-12-24'] }));
+    const [today] = rowNames();
+    await returnFromBackground(() => {});
+    expect(rowNames()).toEqual([today]);
+    await returnFromBackground(() => vi.setSystemTime(new Date(2026, 11, 24, 8)));
+    expect(rowNames()).toHaveLength(1);
+    expect(rowNames()).not.toEqual([today]);
+    await returnFromBackground(() => vi.setSystemTime(new Date(2027, 0, 1, 8)));
+    expect(rowNames()).toEqual([]);
+    expect(targets('2027, 0 yeni il')).toHaveLength(1);
+  });
+
+  it('ekrandan çıkınca dinleyici kalmaz', () => {
+    const count = () => page.listeners.filter(({ type }) => type === 'visibilitychange').length;
+    const before = count();
+    start();
+    expect(count()).toBeGreaterThan(before);
+    cleanup.forEach((run) => run());
+    cleanup = [];
+    expect(count()).toBe(before);
   });
 });
 

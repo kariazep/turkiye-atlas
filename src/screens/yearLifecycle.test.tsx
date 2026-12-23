@@ -2,7 +2,7 @@
 // geri al. Gerçek react-dom istemcisi küçük bir DOM taklidiyle çalışır.
 import { act } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { FakeNode, enterAddress, mount, page } from './dom.testHelper';
+import { FakeNode, enterAddress, mount, page, returnFromBackground } from './dom.testHelper';
 import { MarkSheetProvider } from '../components/MarkSheet';
 import { backupText, parseBackup } from '../lib/backup/backup';
 import { createJournalController, readyState } from '../lib/journal/controller';
@@ -273,6 +273,21 @@ describe('hedef sayfası', () => {
     await wait(0);
     expect(targets('Hedefi değiştir')).toEqual([]);
     expect(page.activeElement === page.querySelector('main')).toBe(true);
+  });
+});
+
+describe('gün değişimi', () => {
+  const main = () => page.querySelector('main')?.textContent;
+
+  it('uygulama ertesi gün öne gelince dönem ve yılın yeri yeni güne göredir', async () => {
+    start(SAMPLE_JOURNAL, '#/ozet/2026');
+    expect(main()).toContain('1 OCAK – 23 ARALIK');
+    expect(targets('Hedef koy')).toHaveLength(1);
+    await returnFromBackground(() => vi.setSystemTime(new Date(2026, 11, 24, 8)));
+    expect(main()).toContain('1 OCAK – 24 ARALIK');
+    await returnFromBackground(() => vi.setSystemTime(new Date(2027, 0, 1, 8)));
+    expect(main()).toContain('1 OCAK – 31 ARALIK');
+    expect(targets('Hedef koy')).toEqual([]);
   });
 });
 

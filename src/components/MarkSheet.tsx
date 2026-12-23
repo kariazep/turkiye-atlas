@@ -43,6 +43,7 @@ import {
   useMarkSheet,
   type MarkSheetActions,
   type MarkSheetStatus,
+  type PressedMark,
 } from './markSheetContext';
 import {
   dateToRestore,
@@ -68,7 +69,8 @@ const LABEL = 'font-sans text-label font-semibold tracking-label text-ink-muted'
 // Çizgi divider değil ink-muted: boş alan paper-alt zeminde seçilebilsin.
 const LINE_INPUT = 'min-h-touch w-full border-0 border-b border-ink-muted bg-transparent font-sans text-body text-ink';
 
-// Basılan dairenin işareti bu kadar durur; hareketin kendisi çeyrek saniyedir (theme.css).
+// Basılan dairenin işareti hareket bitince düşer (Mark.tsx); bitiş olayı gelmezse (ör. daire listede çizili değil) bu
+// süre sonunda. Hareketin kendisi çeyrek saniyedir (theme.css).
 const PRESS_MARK_MS = 1000;
 
 interface MarkSheetProviderProps {
@@ -110,6 +112,11 @@ export function MarkSheetProvider({ children, initialTarget, now = Date.now }: M
     const timer = setTimeout(() => setPressed(null), PRESS_MARK_MS);
     return () => clearTimeout(timer);
   }, [pressed]);
+
+  const pressedMark = useMemo<PressedMark | null>(
+    () => pressed && { key: pressed.key, onEnd: () => setPressed(null) },
+    [pressed],
+  );
 
   // Son çizilen defter ve açık sayfanın açılmasından önceki defter (sayfa kapalıyken null). Ref'tedirler: açma işlevleri defter değişince yeniden
   // üretilmez (yoksa her tuşta bütün liste satırları yeniden çizilirdi).
@@ -190,7 +197,7 @@ export function MarkSheetProvider({ children, initialTarget, now = Date.now }: M
   return (
     <MarkSheetActionsContext.Provider value={actions}>
       <MarkSheetStatusContext.Provider value={status}>
-        <PressedMarkContext.Provider value={pressed?.key ?? null}>{children}</PressedMarkContext.Provider>
+        <PressedMarkContext.Provider value={pressedMark}>{children}</PressedMarkContext.Provider>
         {target ? (
           <MarkSheet target={target} now={now} onMarkVenue={onMarkVenue} onClosing={onClosing} onClosed={onClosed} />
         ) : celebration ? (

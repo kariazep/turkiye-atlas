@@ -752,7 +752,7 @@ export const strings = {
     title: 'Ayarlar',
     backupLabel: 'YEDEK',
     backupIntro:
-      "Yedek, bütün ziyaret, istek ve notlarını tek bir dosyaya koyar. Dosyayı Drive'a ya da Dosyalar'a kaydet; uygulamayı yeniden kurunca buradan geri yükleyebilirsin.",
+      "Yedek; bütün ziyaret, istek ve notlarını, hedeflerini ve damga eşiğini tek bir dosyaya koyar. Dosyayı Drive'a ya da Dosyalar'a kaydet; uygulamayı yeniden kurunca buradan geri yükleyebilirsin.",
     backup: 'Yedek al',
     backupWorking: 'Yedek hazırlanıyor…',
     backupEmpty: 'Yedeklenecek kayıt yok.',

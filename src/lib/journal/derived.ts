@@ -136,7 +136,8 @@ export function groupBy<T, K>(items: Iterable<T>, keyOf: (item: T) => K): Map<K,
 }
 
 function toVisited(found: IndexedRecord & { key: string }, visits: readonly Visit[]): VisitedRecord {
-  const earliest = visits.findLast(({ date }) => date !== undefined)?.date;
+  // Yeniden eskiye giden sıranın son bilinen tarihi.
+  const earliest = visits.reduce<string | undefined>((last, { date }) => date ?? last, undefined);
   const undated = visits[visits.length - 1].date === undefined;
   return {
     ...found,

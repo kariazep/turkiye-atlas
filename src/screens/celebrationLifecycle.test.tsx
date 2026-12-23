@@ -19,6 +19,7 @@ import { createJournalStorage, createMemoryAdapter } from '../lib/journal/storag
 import { JournalViewProvider, createJournalViewStore } from '../lib/journalViewState';
 import { NavigationProvider, useNavigation } from '../lib/navigation';
 import { closeOpenOverlay } from '../lib/overlay';
+import { ProvinceViewProvider } from '../lib/provinceViewState';
 import type { RecordType } from '../lib/route';
 import { JournalScreen } from './JournalScreen';
 import { ProvinceScreen } from './ProvinceScreen';
@@ -111,10 +112,12 @@ function start(journal: Journal, hash = LIST_HASH, { notice = undefined, load = 
       <JournalProvider controller={controller}>
         <JournalViewProvider store={createJournalViewStore()}>
           <NavigationProvider>
-            <MarkSheetProvider>
-              <CaptureSheet />
-              <Current />
-            </MarkSheetProvider>
+            <ProvinceViewProvider>
+              <MarkSheetProvider>
+                <CaptureSheet />
+                <Current />
+              </MarkSheetProvider>
+            </ProvinceViewProvider>
           </NavigationProvider>
         </JournalViewProvider>
       </JournalProvider>,
@@ -183,7 +186,19 @@ function circle(key: string): FakeNode {
 
 // Canlandırma sınıfını taşıyan öğeler: daireler ve damga.
 const animated = () => page.descendants().filter((node) => (node.attributes.get('class') ?? '').split(' ').includes('animate-stamp-press'));
+// Tarayıcı hareket bitince gönderir; "Azalt"ta da gönderir, yalnızca hemen.
+const endAnimation = (node: FakeNode) => act(async () => void node.dispatch('animationend'));
 const pressedNames = () => animated().map((node) => (node.nodeName === 'BUTTON' ? node.attributes.get('aria-label')?.split(': ')[0] : node.nodeName));
+
+// İl sayfasının "Sırala" listesi: ilçe listesinden sonra gelir.
+async function sortBy(text: string) {
+  const option = page.descendants().find((node) => node.nodeName === 'OPTION' && node.textContent === text) as FakeNode & { value: string };
+  const select = option.parentNode as FakeNode & { value: string };
+  await act(async () => {
+    select.value = option.value;
+    select.dispatch('change');
+  });
+}
 
 // Listeden: daire, "Gittim", "Bitti". done verilmezse form açık kalır.
 async function markFromList(key: string, { done = true, word = 'Gittim' } = {}) {
@@ -221,6 +236,32 @@ describe('daire basışı', () => {
     await wait(999);
     expect(pressedNames()).toEqual([nameOf(PLACES[1])]);
     await wait(1);
+    expect(pressedNames()).toEqual([]);
+  });
+
+  it('hareket bitince işaret hemen düşer; sıralama değişip satır yeniden kurulunca yinelenmez', async () => {
+    start(visited(1, 0));
+    await markFromList(PLACES[1]);
+    const pressed = circle(PLACES[1]);
+    expect(animated()[0] === pressed).toBe(true);
+    await endAnimation(pressed);
+    expect(pressedNames()).toEqual([]);
+    await wait(350);
+    await sortBy('Türe göre');
+    expect(circle(PLACES[1]) === pressed).toBe(false);
+    expect(Date.now() - NOW.getTime()).toBeLessThan(700 + 1000);
+    expect(pressedNames()).toEqual([]);
+    await sortBy('Ada göre');
+    expect(seenActions.size).toBe(1);
+  });
+
+  it('kayıt sayfasındaki dairede de hareketin bitişi işareti düşürür', async () => {
+    start(visited(1, 0), recordHash(PLACES[1]));
+    await tap('Gittim');
+    await tapLater('Bitti');
+    await wait(0);
+    expect(pressedNames()).toEqual(['SPAN']);
+    await endAnimation(animated()[0]);
     expect(pressedNames()).toEqual([]);
   });
 

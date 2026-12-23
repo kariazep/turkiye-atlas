@@ -142,7 +142,7 @@ describe('Ayarlar ekranı', () => {
     expect(main).toContain(`>${esc(strings.settings.title)}</h1>`);
     expect(main).toContain(
       esc(
-        "Yedek, bütün ziyaret, istek ve notlarını tek bir dosyaya koyar. Dosyayı Drive'a ya da Dosyalar'a kaydet; uygulamayı yeniden kurunca buradan geri yükleyebilirsin.",
+        "Yedek; bütün ziyaret, istek ve notlarını, hedeflerini ve damga eşiğini tek bir dosyaya koyar. Dosyayı Drive'a ya da Dosyalar'a kaydet; uygulamayı yeniden kurunca buradan geri yükleyebilirsin.",
       ),
     );
     const backup = buttonWithText(main, strings.settings.backup);

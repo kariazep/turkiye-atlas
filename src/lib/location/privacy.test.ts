@@ -72,6 +72,7 @@ const PURE_MODULES = [
   '/src/lib/searchCore.ts',
   '/src/lib/searchFilters.ts',
   '/src/lib/stampGeometry.ts',
+  '/src/lib/useToday.ts',
   '/src/lib/visitDate.ts',
   '/src/screens/MapScreen.tsx',
   '/src/screens/PassportScreen.tsx',

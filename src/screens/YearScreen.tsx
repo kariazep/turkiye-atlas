@@ -11,18 +11,18 @@ import { useCloseGuard } from '../components/useCloseGuard';
 import { useLostFocusRescue } from '../components/useLostFocusRescue';
 import { provinces } from '../data/provinces';
 import { yearOf } from '../lib/journal/dates';
-import { goalOf, todayIso, type Journal, type Rating } from '../lib/journal/model';
+import { goalOf, type Journal, type Rating } from '../lib/journal/model';
 import { useReadableJournal } from '../lib/journal/react';
 import { goalProgress, yearChips, yearSummary, type DatedRecord, type GoalProgress, type YearSummary } from '../lib/journal/years';
 import { useNavigation } from '../lib/navigation';
 import { formatDateTr } from '../lib/turkish';
+import { useToday } from '../lib/useToday';
 import { strings } from '../strings';
 import { GoalSheet } from './year/GoalSheet';
 import { YearMap } from './year/YearMap';
 
 const text = strings.yearSummary;
 const now = () => Date.now();
-const clock = () => new Date();
 
 // Açık olan yılın bugüne göre yeri.
 type Phase = 'past' | 'current' | 'future';
@@ -44,10 +44,10 @@ function periodLabel(phase: Phase, today: string): string {
 }
 
 // "Yıl özeti": hedef, yılın haritası, sayıları, damgaları, öne çıkan kayıtları ve ayları; hepsi defterden hesaplanır.
-// Bugün her çizimde yeniden okunur: ekran açıkken yıl değişirse sonraki çizim yeni "bu yıl"a göredir.
-export function YearScreen({ year, today: readToday = clock }: { year: number; today?: () => Date }) {
+// Ekran açıkken yıl değişirse sonraki çizim yeni "bu yıl"a göredir (useToday).
+export function YearScreen({ year, today: readToday }: { year: number; today?: () => Date }) {
   const journal = useReadableJournal();
-  const today = todayIso(readToday());
+  const today = useToday(readToday);
   return (
     <Screen nav="journal">
       <ScreenHeader>
