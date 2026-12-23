@@ -112,6 +112,38 @@ describe('kalan kayıtları göstermek', () => {
   });
 });
 
+describe('“Geri al”dan sonra odak', () => {
+  const onMain = () => page.activeElement === page.querySelector('main');
+
+  it('satırı kaldırınca ana bölgeye geçer; bölümün son satırı kalkınca da', async () => {
+    for (const [journal, left] of [[FIVE, 5], [journalWith({}), 0]] as const) {
+      const controller = start(journal);
+      const id = recordKeys(27, 'yer')[5].split(':')[1];
+      await act(async () => {
+        const index = controller.addVisit('yer', id) as number;
+        controller.updateVisit('yer', id, index, { date: '2025-12-23' });
+      });
+      expect(onThisDay(controller.getState().journal, '2026-12-23')).toHaveLength(left + 1);
+      expect(rowLinks().length).toBeGreaterThan(0);
+      await tap('Geri al');
+      expect(onThisDay(controller.getState().journal, '2026-12-23')).toHaveLength(left);
+      expect(rowLinks()).toHaveLength(Math.min(left, 3));
+      expect(onMain()).toBe(true);
+      cleanup.forEach((run) => run());
+      cleanup = [];
+    }
+  });
+
+  it('satır yerinde kalıyorsa da belgenin başına düşmez', async () => {
+    const controller = start();
+    const { type, record } = onThisDay(FIVE, '2026-12-23')[0];
+    await act(async () => void controller.addVisit(type, record.id));
+    await tap('Geri al');
+    expect(rowNames()).toEqual(NAMES.slice(0, 3));
+    expect(onMain()).toBe(true);
+  });
+});
+
 describe('satır', () => {
   it('aynı kayıt iki yıldan gelince iki ayrı satırdır', async () => {
     const error = vi.spyOn(console, 'error').mockImplementation(() => {});

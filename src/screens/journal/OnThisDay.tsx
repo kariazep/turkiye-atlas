@@ -2,6 +2,7 @@ import { useCallback, useMemo, useRef, useState } from 'react';
 import { RecordIcon } from '../../components/RecordIcon';
 import { RecordRow } from '../../components/RecordRow';
 import { LabelLine } from '../../components/Screen';
+import { useLostFocusRescue } from '../../components/useLostFocusRescue';
 import { provinces } from '../../data/provinces';
 import type { Journal } from '../../lib/journal/model';
 import { onThisDay } from '../../lib/journal/years';
@@ -13,6 +14,7 @@ const FIRST_ROWS = 3;
 // yeniden kapanır.
 export function OnThisDay({ journal, today }: { journal: Journal; today: string }) {
   const entries = useMemo(() => onThisDay(journal, today), [journal, today]);
+  useLostFocusRescue(journal, entries.length > 0);
   const [expanded, setExpanded] = useState(false);
   // Dokunulan düğme kalkar; odağı ilk yeni satır alır. İşaret bir kezliktir: sonradan bir satır eksilip dördüncünün
   // yerine başkası geçince odak kapılmasın.

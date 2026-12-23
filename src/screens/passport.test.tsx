@@ -96,6 +96,31 @@ describe('Pasaport', () => {
     expect(cell(root, 42)).toEqual({ lines: ['Konya'], spoken: 'Konya: kaydın yok', drawing: 'soluk çerçeve' });
   });
 
+  it('ilin durumu yalnızca renkle ayrılmaz: damga ile çerçevenin çizgisi, başlanmış ile gidilmemişin metni başkadır', () => {
+    const root = passport();
+    // Renk ve soluklukla ilgili her şey atılınca kalan çizim: halka sayısı, kesikli çizgi, dolu ya da boş biçim.
+    const lineStyle = (plate: number) => {
+      const [svg] = byTag(cells(root).find(({ attrs }) => attrs.href === `#/pasaport/${plate}`) as Element, 'svg');
+      return {
+        rings: byTag(svg, 'circle').length,
+        dashed: byTag(svg, 'circle').some(({ attrs }) => attrs['stroke-dasharray'] !== undefined),
+        solid: byTag(svg, 'path')[0].attrs.fill === 'currentColor',
+      };
+    };
+    const [stamped, started, none] = [27, 6, 42];
+    expect(lineStyle(stamped)).toEqual({ rings: 2, dashed: false, solid: true });
+    expect(lineStyle(started)).toEqual({ rings: 1, dashed: true, solid: false });
+    const under = (plate: number) => cell(root, plate).lines.slice(1);
+    expect([under(stamped), under(started), under(none)]).toEqual([['14.11.2026'], ['Yer 3/5', 'Lezzet 1/3'], []]);
+    // Bütün hücrelerde: metin ile çizim birbirini tutar.
+    for (const { plate } of provinces) {
+      const { lines, spoken, drawing } = cell(root, plate);
+      const kind = lines.length === 1 ? 'soluk çerçeve' : lines[1].startsWith('Yer ') ? 'çerçeve' : 'damga';
+      expect(drawing, spoken).toBe(kind);
+      expect(spoken).toMatch({ damga: /: damgalı, /, çerçeve: /: yer \d+\/\d+, lezzet /, 'soluk çerçeve': /: kaydın yok$/ }[kind]);
+    }
+  });
+
   it('pay gerekeni aşmaz; yalnızca mekânına gidilen il başlanmıştır', () => {
     const many = passport(journalWith(visitsOf(27, 'yer', Array<string>(8).fill('2026-01-02'))));
     expect(cell(many, 27).lines).toEqual(['Gaziantep', 'Yer 5/5', 'Lezzet 0/3']);

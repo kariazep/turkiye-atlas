@@ -277,6 +277,14 @@ const UNREAD: [state: string, journal: JournalState][] = [
 ];
 const passportOf = (plate: number, journal = sampleJournal) =>
   draw(<ProvincePassportScreen province={provinces[plate - 1]} />, { journal });
+const LARGEST: Prefs = { ...EMPTY_PREFS, appearance: { ...DEFAULT_APPEARANCE, textSize: 'largest' } };
+// İl sayfasındaki damga satırının dört hâli, örnek defterle.
+const STAMP_LINES: [state: string, plate: number, text: string][] = [
+  ['yer ve lezzet kaldı', 6, strings.province.stampLeft(2, 2)],
+  ['yalnızca yer kaldı', 61, strings.province.stampLeft(1, 0)],
+  ['damgalı', 53, strings.province.stamped('14.07.2026')],
+  ['tarihsiz damgalı', 23, strings.province.stamped(undefined)],
+];
 
 // Yıl özeti örnek defterin gününde açılır; bir kaydın puanı, 2026 ve 2027'nin hedefi vardır.
 const [RATED] = Object.keys(SAMPLE_JOURNAL.entries).filter((key) => SAMPLE_JOURNAL.entries[key].visits?.[0].date?.startsWith('2026'));
@@ -352,10 +360,7 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ['bugün geçmişte', draw(sampleScreen, { journal: sampleJournal })],
     [
       'bugün geçmişte, en büyük yazı',
-      draw(sampleScreen, {
-        journal: sampleJournal,
-        prefs: { ...EMPTY_PREFS, appearance: { theme: 'light', textSize: 'largest', contrast: 'normal', motion: 'normal' } },
-      }),
+      draw(sampleScreen, { journal: sampleJournal, prefs: LARGEST }),
     ],
     ['bugün geçmişte, fazlası', draw(sampleScreen, { journal: pastDays })],
   ],
@@ -363,11 +368,9 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ['dolu', draw(<PassportScreen />, { journal: sampleJournal })],
     [
       'en büyük yazı',
-      draw(<PassportScreen />, {
-        journal: sampleJournal,
-        prefs: { ...EMPTY_PREFS, appearance: { theme: 'light', textSize: 'largest', contrast: 'normal', motion: 'normal' } },
-      }),
+      draw(<PassportScreen />, { journal: sampleJournal, prefs: LARGEST }),
     ],
+    ['yalnızca tarihsiz ziyaretler', draw(<PassportScreen />, { journal: undatedJournal })],
     ['boş defter', draw(<PassportScreen />, { journal: emptyJournal })],
     ...UNREAD.map(([state, journal]): Case => [state, draw(<PassportScreen />, { journal })]),
     ['eşik sayfası', openSheet(<PassportScreen />, sampleJournal)],
@@ -375,6 +378,7 @@ const SCREENS: Record<Route['name'], Case[]> = {
   passportProvince: [
     ['damgalı', passportOf(27)],
     ['tarihsiz damgalı', passportOf(23)],
+    ['yalnızca tarihsiz ziyaretler', passportOf(23, undatedJournal)],
     ['başlanmış', passportOf(6)],
     ['kaydı olmayan', passportOf(42)],
     ...UNREAD.map(([state, journal]): Case => [state, passportOf(27, journal)]),
@@ -388,11 +392,14 @@ const SCREENS: Record<Route['name'], Case[]> = {
   year: [
     ['bu yıl, hedefli', yearOf(2026, yearJournal)],
     ['bu yıl, hedefsiz', yearOf(2026)],
+    ['bu yıl, en büyük yazı', draw(yearScreen(2026), { journal: yearJournal, prefs: LARGEST })],
+    ['bu yıl, yalnızca tarihsiz ziyaretler', yearOf(2026, undatedJournal)],
     ['bu yıl, boş', yearOf(2026, emptyJournal)],
     ['geçmiş yıl', yearOf(2025)],
     ['gelecek yıl', yearOf(2027, yearJournal)],
     ...UNREAD.map(([state, journal]): Case => [state, yearOf(2026, journal)]),
     ['hedef sayfası', openSheet(yearScreen(2026), yearJournal)],
+    ['hedef sayfası, hedefsiz', openSheet(yearScreen(2026), emptyJournal)],
   ],
   search: [
     ['yönlendirme', draw(<SearchScreen />)],
@@ -441,6 +448,11 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ],
     ['Elazığ lezzetler, türe göre', draw(<ProvinceScreen province={elazig} section="lezzetler" />, { province: { sort: 'byKind' } })],
     ['Adana, boş defter', draw(<ProvinceScreen province={adana} section="lezzetler" />, { journal: emptyJournal })],
+    ...STAMP_LINES.map(([state, plate]): Case => [
+      `damga satırı, ${state}`,
+      draw(<ProvinceScreen province={provinces[plate - 1]} section="gezilecek" />, { journal: sampleJournal }),
+    ]),
+    ['damga satırı, yalnızca tarihsiz ziyaretler', draw(<ProvinceScreen province={elazig} section="mekanlar" />, { journal: undatedJournal })],
     ...PROVINCE_MAPS.map(([state, root]): Case => [`harita, ${state}`, root]),
   ],
   record: [
@@ -772,10 +784,26 @@ describe('taranan ekranlar', () => {
       descendants(rootOf(`passport: ${state}`)).filter(({ attrs }) => attrs.href?.startsWith('#/pasaport/')).length;
     expect(['dolu', 'en büyük yazı', 'boş defter', 'yükleniyor', 'okunamayan defter'].map(cells)).toEqual([81, 81, 81, 0, 0]);
     expect(texts('passport: eşik sayfası', 'button').filter(Boolean)).toEqual([passport.changeThreshold, '3', '5', '10', '1', '3', '5', passport.sheet.close]);
+    expect(texts('passport: yalnızca tarihsiz ziyaretler', 'p')).toContain(passport.countLabel(0, 81));
     const headings = (state: string) => texts(`passportProvince: ${state}`, 'h2');
     expect(headings('damgalı')).toEqual([passport.neededLabel, passport.firstVisitLabel, passport.recordsLabel(13)]);
     expect(headings('kaydı olmayan')).toEqual([passport.neededLabel]);
-    expect(headings('yükleniyor')).toEqual([]);
+    expect(['tarihsiz damgalı', 'yalnızca tarihsiz ziyaretler'].map((state) => headings(state).length)).toEqual([3, 3]);
+    expect(texts('passportProvince: yalnızca tarihsiz ziyaretler', 'p')).toContain(strings.mark.unknownDate);
+    expect(['yükleniyor', 'okunamayan defter'].flatMap(headings)).toEqual([]);
+    const notice = strings.journal.notices['load-failed'];
+    for (const name of ['passport', 'passportProvince', 'stats', 'year', 'journal']) {
+      expect(texts(`${name}: okunamayan defter`, 'p'), name).toContain(notice);
+      expect(texts(`${name}: yükleniyor`, 'p'), name).not.toContain(notice);
+    }
+  });
+
+  it('il sayfasındaki damga satırının dört hâli taramadadır', () => {
+    const lines = (state: string) =>
+      descendants(rootOf(`province: damga satırı, ${state}`)).filter(({ attrs }) => attrs.href?.startsWith('#/pasaport/')).map(textOf);
+    expect(STAMP_LINES.map(([state]) => lines(state))).toEqual(STAMP_LINES.map(([, , text]) => [text]));
+    expect(new Set(STAMP_LINES.map(([, , text]) => text)).size).toBe(4);
+    expect(lines('yalnızca tarihsiz ziyaretler')).toEqual([strings.province.stampLeft(4, 2)]);
   });
 
   it('yıl özeti ve hedef sayfası taramadadır', () => {
@@ -793,8 +821,15 @@ describe('taranan ekranlar', () => {
     expect(texts('year: geçmiş yıl', 'h2')[0]).toBe(text.stampsLabel(2025, false));
     expect(texts('year: gelecek yıl', 'h2')).toEqual([goal.label]);
     expect(texts('year: yükleniyor', 'h2')).toEqual([]);
-    const sheet = descendants(rootOf('year: hedef sayfası')).find(({ tag }) => tag === 'dialog') as Element;
-    expect(descendants(sheet).filter(({ tag }) => tag === 'button')).toHaveLength(7);
+    expect(texts('year: bu yıl, yalnızca tarihsiz ziyaretler', 'p')).toContain(text.emptyThisYear);
+    expect(texts('year: bu yıl, en büyük yazı', 'h2')).toEqual(texts('year: bu yıl, hedefli', 'h2'));
+    const sheets = ['hedef sayfası', 'hedef sayfası, hedefsiz'].map((state) =>
+      descendants(descendants(rootOf(`year: ${state}`)).find(({ tag }) => tag === 'dialog') as Element),
+    );
+    expect(sheets.map((items) => items.filter(({ tag }) => tag === 'button').length)).toEqual([7, 7]);
+    // "Yok"ta azaltma düğmesi pasiftir.
+    const passive = (items: Element[]) => items.filter(({ attrs }) => attrs['aria-disabled'] === 'true').length;
+    expect(sheets.map(passive)).toEqual([0, 3]);
   });
 
   it('İstatistik’in bölümleri ikinci düzey başlıktır', () => {
@@ -885,6 +920,9 @@ describe('dokunma hedefi', () => {
   });
 });
 
+// Boş kalan değerin ekrana ya da okunuşa düşmüş izi.
+const MISSING_VALUE = /undefined|\bNaN\b|\bnull\b|Invalid Date/;
+
 describe('adlar ve başlıklar', () => {
   it.each(ALL)('%s: adsız düğme, bağlantı, form alanı ve ne gizli ne adlı çizim yok', (_state, root) => {
     expect(nameProblems(root)).toEqual([]);
@@ -924,7 +962,7 @@ describe('adlar ve başlıklar', () => {
 
   it.each(ALL)('%s: hiçbir yazıda ve okunuşta eksik değerin izi yok', (_state, root) => {
     const shown = [root, ...descendants(root)].flatMap(({ attrs, children }) => [...Object.values(attrs), ...children.filter((child) => typeof child === 'string')]);
-    expect(shown.filter((text) => /undefined|\bNaN\b|\bnull\b/.test(text))).toEqual([]);
+    expect(shown.filter((text) => MISSING_VALUE.test(text))).toEqual([]);
   });
 
   it.each(FULL)('%s: tek h1 vardır, başlık düzeyi atlanmaz', (_state, root) => {

@@ -495,6 +495,16 @@ describe('“Tarihini hatırlamıyorum”', () => {
     expect([dateField().value, chip()]).toEqual(['2026-08-14', 'false']);
   });
 
+  it('çip tarihi silip geri getirirken odak çipte kalır; üstteki “Bugünün tarihiyle kaydedildi” kalkıp gelse de', async () => {
+    start({}, RECORD_HASH);
+    await tap('Gittim');
+    for (const savedToday of [false, true]) {
+      await tapLater(NO_DATE);
+      expect(page.textContent.includes(SAVED_TODAY)).toBe(savedToday);
+      expect(page.activeElement === button(NO_DATE)).toBe(true);
+    }
+  });
+
   it('baştan tarihsiz ziyaret: yeniden dokununca bugün yazılır', async () => {
     const { entries } = await openVisit();
     expect([dateField().value, chip()]).toEqual(['', 'true']);

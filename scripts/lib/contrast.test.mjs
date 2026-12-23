@@ -69,11 +69,16 @@ const MAP_SHAPES = [
   ['ölçek çubuğu', 'ink', 'paper'],
 ];
 
-// Damga ve boş çerçeve; sayfada ikinci zeminin üstünde de çizilir. Gidilmemiş ilin soluk çerçevesi bilgi taşımaz
-// (durum metinle yazılıdır), eşik aranmaz.
+// Damga ve boş çerçeve (sayfada ve basılı hücrede ikinci zeminin üstünde de çizilir), çubuk ve yılın haritası.
+// Bilgi taşımayan çizgilerde eşik aranmaz: gidilmemiş ilin soluk çerçevesi (durum metinle yazılıdır), Defterim
+// kutularının çerçevesi ve haritadaki il sınırı. Parçaların bu adları kullandığını kendi testleri sınar (stamp, barRow,
+// year).
 const STAMP_SHAPES = [
   ...onGrounds('damga', 'accent'),
   ...onGrounds('başlanmış ilin boş çerçevesi', 'ink-muted'),
+  ['çubuğun dolu bölümü, boş bölümünün yanında', 'accent', 'track'],
+  ...onGrounds('çubuğun dolu bölümü', 'accent'),
+  ...onGrounds('yılın haritasında gidilen il', 'accent'),
 ];
 
 const cases = Object.keys(PALETTE_SELECTORS).flatMap((name) => {

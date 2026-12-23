@@ -67,6 +67,8 @@ describe('yıl özeti, bu yıl', () => {
     expect(drawing.attrs['aria-label']).toBe('2026 haritası: 10 il');
     expect(byTag(drawing, 'path')).toHaveLength(81);
     expect(painted(root)).toEqual(SAMPLE_PROVINCES_2026);
+    const fills = byTag(drawing, 'path').flatMap((path) => classesOf(path).filter((name) => name.startsWith('fill-')));
+    expect(fills.filter((name) => name !== 'fill-accent')).toEqual(Array(71).fill('fill-paper-alt'));
     for (const item of descendants(drawing)) {
       expect(item.tag).toBe('path');
       expect(Object.keys(item.attrs).filter((name) => /^(aria-|href|tabindex|role)/.test(name))).toEqual([]);

@@ -333,7 +333,7 @@ export const TEXT_EXCEPTIONS: readonly Exception[] = [
   },
   {
     name: 'Alttan açılan sayfa',
-    reason: 'İşaret sayfası, Süzgeçler, durak seçimi ve damga eşiği ekranın en çok yüzde 85’ini kaplar; sığmayan içerik kesilmez, sayfanın içi kayar.',
+    reason: 'İşaret sayfası, Süzgeçler, durak seçimi, damga eşiği, hedef ve kutlama ekranın en çok yüzde 85’ini kaplar; sığmayan içerik kesilmez, sayfanın içi kayar.',
     matches: (element) => element.tag === 'dialog' && !hasClass(element, 'h-full') && scrollsInside(element),
   },
   {

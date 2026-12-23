@@ -187,6 +187,22 @@ describe('ilin pasaport sayfasında kayıtlar', () => {
     expect(buttons.map((node) => node.textContent)).toEqual(['Bir ziyaret daha ekle', 'Kaydı aç']);
   });
 
+  it('bir ziyaret daha eklenince satır başa geçer; daire basılmaz (bütün satırlar zaten gidilmiştir), odak dairede kalır', async () => {
+    start(almost, '#/pasaport/23');
+    const rows = () => page.descendants().filter((node) => /^#\/il\/23\/(yer|lezzet)\//.test(node.attributes.get('href') ?? ''));
+    const last = rows().at(-1) as FakeNode;
+    const button = last.parentNode?.querySelector('button') as FakeNode;
+    const circle = button.attributes.get('aria-label') as string;
+    await tap(circle);
+    await tapLater('Bir ziyaret daha ekle');
+    await tapLater('Bitti');
+    await wait(0);
+    expect(sheetOpen()).toBe(false);
+    expect(rows()[0] === last).toBe(true);
+    expect(page.descendants().filter((node) => node.attributes.get('class')?.includes('animate-'))).toEqual([]);
+    expect(page.activeElement === button).toBe(true);
+  });
+
   it('“Geri al” kaydı kaldırınca damga ve sayılar birlikte güncellenir, odak ana bölgeye geçer', async () => {
     const { controller } = start(almost, '#/pasaport/23');
     await act(async () => void controller.addVisit(type, id));

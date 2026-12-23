@@ -18,7 +18,7 @@ function importsOf(code: string): string[] {
   return [...code.matchAll(/(?:from|import)\s*\(?\s*['"]([^'"]+)['"]/g)].map((match) => match[1]);
 }
 
-// Faz 13'te eklenen, ekran olmayan modüller; konum gerekiyorsa işleve dışarıdan verilir.
+// Konum katmanını içe aktarmayan modüller ve ekranlar; konum gerekiyorsa işleve dışarıdan verilir.
 const PURE_MODULES = [
   '/src/components/BarRow.tsx',
   '/src/components/BottomSheet.tsx',
@@ -37,6 +37,7 @@ const PURE_MODULES = [
   '/src/components/map/MapMark.tsx',
   '/src/components/map/useDistrictMaps.ts',
   '/src/components/map/useMapZoom.ts',
+  '/src/components/useLostFocusRescue.ts',
   '/src/data/atlas/related.ts',
   '/src/data/atlas/stops.ts',
   '/src/data/districtMap.ts',
@@ -48,6 +49,7 @@ const PURE_MODULES = [
   '/src/lib/discover.ts',
   '/src/lib/excerpt.ts',
   '/src/lib/itinerary.ts',
+  '/src/lib/journal/model.v2.ts',
   '/src/lib/journal/stamps.ts',
   '/src/lib/journal/stats.ts',
   '/src/lib/journal/years.ts',
@@ -70,6 +72,7 @@ const PURE_MODULES = [
   '/src/lib/searchCore.ts',
   '/src/lib/searchFilters.ts',
   '/src/lib/stampGeometry.ts',
+  '/src/lib/visitDate.ts',
   '/src/screens/MapScreen.tsx',
   '/src/screens/PassportScreen.tsx',
   '/src/screens/ProvincePassportScreen.tsx',
@@ -141,6 +144,12 @@ describe('konum saklanmaz', () => {
         expect(specifier, path).not.toMatch(/(^|\/)location(\/|$)/);
       }
     }
+  });
+
+  it('pasaport, istatistik, yıl özeti ve Defterim klasörlerindeki her dosya saf modüller listesindedir', () => {
+    const paths = Object.keys(sources).filter((path) => /^\/src\/screens\/(?:journal|passport|year)\//.test(path));
+    expect(paths.length).toBeGreaterThan(4);
+    expect(paths.filter((path) => !PURE_MODULES.includes(path))).toEqual([]);
   });
 
   it('harita ve rota klasörlerindeki her dosya saf modüller listesindedir', () => {
