@@ -9,6 +9,8 @@ import { createJournalController, readyState, type JournalNotice } from '../lib/
 import { EMPTY_JOURNAL, addVisit, type Journal } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
 import { createJournalStorage, createMemoryAdapter } from '../lib/journal/storage';
+import { NEW_PLACE, OwnDraftProvider, createOwnDraftStore } from '../lib/ownDrafts';
+import { EMPTY_OWN_FORM } from '../lib/ownForm';
 import { EMPTY_PREFS, fingerprint, type Prefs } from '../lib/prefs/prefs';
 import { PrefsProvider, usePrefs } from '../lib/prefs/react';
 import { SettingsScreen } from './SettingsScreen';
@@ -43,7 +45,7 @@ function CapturePrefs() {
   return null;
 }
 
-function start(notice: JournalNotice | null = null) {
+function start(notice: JournalNotice | null = null, drafts = createOwnDraftStore()) {
   const controller = createJournalController({
     storage: createJournalStorage(createMemoryAdapter(), () => NOW),
     now: () => NOW,
@@ -52,8 +54,10 @@ function start(notice: JournalNotice | null = null) {
   const unmount = mount(
     <JournalProvider controller={controller}>
       <PrefsProvider initialPrefs={EMPTY_PREFS}>
-        <CapturePrefs />
-        <SettingsScreen />
+        <OwnDraftProvider store={drafts}>
+          <CapturePrefs />
+          <SettingsScreen />
+        </OwnDraftProvider>
       </PrefsProvider>
     </JournalProvider>,
   );
@@ -134,6 +138,21 @@ describe('“Geri yükle”', () => {
     expect(page.textContent).toContain('Yedekten 1 kayıt geri yüklendi.');
     expect(page.textContent).toContain(SAME);
     expect(prefs?.backup).toEqual({ on: TODAY, fingerprint: fingerprint(other) });
+  });
+
+  it('kendi yerin yarım kalan formlarını siler; vazgeçilince ve başarısız olunca durur', async () => {
+    const drafts = createOwnDraftStore();
+    drafts.edit(NEW_PLACE, EMPTY_OWN_FORM, { name: 'Yarım' });
+    const controller = start(null, drafts);
+    await chooseFile(backupText(other));
+    await tap('Vazgeç');
+    vi.spyOn(controller, 'replaceJournal').mockRejectedValueOnce(new Error('kopya yazılamadı'));
+    await chooseFile(backupText(other));
+    await tap('Geri yükle');
+    expect(drafts.getState().drafts[NEW_PLACE]?.name).toBe('Yarım');
+    await chooseFile(backupText(other));
+    await tap('Geri yükle');
+    expect(drafts.getState().drafts).toEqual({});
   });
 
   it('sürüm numarası bozuk dosyada nedenini yazar, “okunuyor” durumunda kalmaz ve sağlam dosya yeniden seçilebilir', async () => {

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { useJournal } from '../lib/journal/react';
+import type { Route } from '../lib/route';
 import { strings } from '../strings';
 import { BackButton } from './BackButton';
 import { BottomNav, type NavItem } from './BottomNav';
@@ -56,16 +57,18 @@ function SaveErrorBanner() {
 // Durum çubuğu boşluğunu Screen'in üst dolgusu (env(safe-area-inset-top)) zaten bırakır.
 export function TopBar({
   back = true,
+  parent,
   search = true,
   settings = true,
 }: {
   back?: boolean;
+  parent?: Route;
   search?: boolean;
   settings?: boolean;
 }) {
   return (
     <div className="relative flex min-h-touch items-center justify-between pt-2">
-      {back ? <BackButton /> : <span aria-hidden="true" />}
+      {back ? <BackButton parent={parent} /> : <span aria-hidden="true" />}
       {search || settings ? (
         <div className="mr-3 flex items-center">
           {settings ? <SettingsButton /> : null}
@@ -80,18 +83,21 @@ export function TopBar({
 export function ScreenHeader({
   children,
   back = true,
+  parent,
   search = true,
   settings = true,
 }: {
   children: ReactNode;
   back?: boolean;
+  // Geri düğmesinin üst ekranı, adresten bilinmiyorsa.
+  parent?: Route;
   search?: boolean;
   settings?: boolean;
 }) {
   return (
     <header className="relative overflow-hidden pb-5">
       <ContourLines />
-      <TopBar back={back} search={search} settings={settings} />
+      <TopBar back={back} parent={parent} search={search} settings={settings} />
       <div className="relative flex flex-col gap-2.5 px-margin pt-1">{children}</div>
     </header>
   );

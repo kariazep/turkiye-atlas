@@ -49,7 +49,8 @@ interface Drawing {
 // Haritada gösterilen kaydın ili, ilçesi ve yeri; yedek çizimin ilçe adları buradan gelir.
 export interface ScenePoint extends XY {
   readonly plate: number;
-  readonly district: string;
+  // Kendi yerinde yazılmamış olabilir.
+  readonly district?: string;
 }
 
 export interface SceneInput {
@@ -93,7 +94,7 @@ const provinceShape = (plate: number): Shape => ({ key: `il-${plate}`, d: turkey
 
 // Yedek çizimde ilçe adının yeri: o ilçedeki kayıtların ortası.
 function recordDistricts(points: readonly ScenePoint[], view: MapView): NameAnchor[] {
-  return [...new Set(points.map(({ district }) => district))].sort(compareTr).map((text) => {
+  return [...new Set(points.flatMap(({ district }) => district ?? []))].sort(compareTr).map((text) => {
     const members = points.filter((point) => point.district === text);
     const x = members.reduce((sum, point) => sum + point.x, 0) / members.length;
     const y = members.reduce((sum, point) => sum + point.y, 0) / members.length;

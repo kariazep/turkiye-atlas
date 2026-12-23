@@ -175,7 +175,7 @@ export function filterScope(
   const hits = allHits(source).filter(({ plate }) => province === 'all' || plate === province);
   const visibleFor = (kind: KindFilter): FilterVisibility => {
     const listed = kind === 'all' ? hits : hits.filter(({ type }) => type === kind);
-    const districts = new Set(listed.flatMap((hit) => (hit.type === 'lezzet' ? [] : [hit.record.district])));
+    const districts = new Set(listed.flatMap((hit) => (hit.type === 'lezzet' ? [] : (hit.record.district ?? []))));
     // Alt türler yalnızca kendi türü seçiliyken çizilir.
     const placeKinds = new Set(listed.map((hit) => (kind === 'yer' && hit.type === 'yer' ? hit.record.kind : null)));
     const categories = new Set(

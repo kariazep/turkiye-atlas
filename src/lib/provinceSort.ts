@@ -1,6 +1,6 @@
 // İl sayfasının ilçe süzgeci ve sıralaması (saf işlevler). Konum dışarıdan verilir; konum katmanı içe aktarılmaz.
 import { sortByName, type AtlasRecordRef } from '../data/atlas/lookup';
-import { PRIORITIES, type AtlasFile } from '../data/atlas/types';
+import { PRIORITIES, type ProvinceRecords } from '../data/atlas/types';
 import { strings } from '../strings';
 import { sortByDistance, type Coordinates } from './distance';
 import type { Section } from './route';
@@ -32,7 +32,7 @@ export interface SectionGroup {
 }
 
 // Bölümün kayıtları türleriyle; "Ne alınır" kayıtlarının sırası ve süzgeci yoktur.
-export function sectionRecords(atlas: AtlasFile, section: Section): AtlasRecordRef[] {
+export function sectionRecords(atlas: ProvinceRecords, section: Section): AtlasRecordRef[] {
   switch (section) {
     case 'gezilecek':
       return atlas.places.map((record) => ({ type: 'yer', record }));
@@ -45,9 +45,9 @@ export function sectionRecords(atlas: AtlasFile, section: Section): AtlasRecordR
   }
 }
 
-// Lezzette ilçe alanı yoktur.
+// Lezzette ilçe alanı yoktur, kendi yerinde yazılmamış olabilir.
 function districtOf({ type, record }: AtlasRecordRef): string | null {
-  return type === 'lezzet' ? null : record.district;
+  return type === 'lezzet' ? null : (record.district ?? null);
 }
 
 interface GroupInfo {

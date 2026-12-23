@@ -4,18 +4,21 @@ import type { RecordIds, RecordLink } from '../../data/atlas/types';
 import { strings } from '../../strings';
 
 interface SourceListProps {
-  record: { sources: readonly string[]; ids?: RecordIds; links?: readonly RecordLink[] };
+  record: { sources?: readonly string[]; ids?: RecordIds; links?: readonly RecordLink[] };
   registry: ReadonlyMap<string, { url?: string }>;
 }
 
 // "KAYNAKLAR" etiketi ve kaynak adları. Adresi bilinen ad sistem tarayıcısında açılan bağlantıdır, bilinmeyen düz
-// metindir. Kaydın kendi bağlantıları (links) sonda, her biri kendi satırındadır.
-export function SourceList({ record, registry }: SourceListProps) {
+// metindir. Kaydın kendi bağlantıları (links) sonda, her biri kendi satırındadır. Kendi yerinde çizilmez.
+export function SourceList({ record: { sources, ids, links }, registry }: SourceListProps) {
+  if (sources === undefined) {
+    return null;
+  }
   return (
     <div>
       <LabelLine>{strings.record.sourcesLabel}</LabelLine>
       <ul aria-label={strings.record.sourcesListLabel} className="mt-1 flex flex-wrap gap-x-4 font-sans text-meta">
-        {sourceLinks(record, registry).map(({ name, url }) => (
+        {sourceLinks({ sources, ids }, registry).map(({ name, url }) => (
           <li key={name}>
             {url === null ? (
               <span className="flex min-h-touch-min items-center text-ink-muted">{name}</span>
@@ -24,7 +27,7 @@ export function SourceList({ record, registry }: SourceListProps) {
             )}
           </li>
         ))}
-        {record.links?.map((link) => (
+        {links?.map((link) => (
           <li key={link.url} className="basis-full">
             <ExternalLink href={link.url}>{link.label}</ExternalLink>
           </li>

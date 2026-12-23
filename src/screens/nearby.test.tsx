@@ -215,7 +215,7 @@ describe('Yakınımda: konum varken', () => {
     );
     expect(rows.metas[0]).toContain(esc(' · Elazığ · '));
     for (const item of expected) {
-      expect(main).toContain(esc(item.entry.record.why));
+      expect(main).toContain(esc(item.entry.record.why ?? ''));
       expect(main).toContain(esc(strings.mark.markLabel(item.entry.record.name)));
     }
 
@@ -620,7 +620,7 @@ describe('kayıt ayrıntısında mesafe', () => {
 
       const without = list(render(<RecordScreen province={elazig} type="lezzet" id={food.id} />, IDLE_STATE), strings.record.whereToEat);
       expect(without.hrefs).toEqual(venues.map((v) => formatRoute({ name: 'record', plate: 23, type: 'mekan', id: v.id })));
-      expect(without.metas).toEqual(venues.map((v) => esc(v.district)));
+      expect(without.metas).toEqual(venues.map((v) => esc(v.district ?? '')));
       checked += 1;
     }
     expect(checked).toBeGreaterThan(0);

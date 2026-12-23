@@ -5,9 +5,7 @@ import { compareTr } from '../../lib/turkish.ts';
 import { provinces } from '../provinces.ts';
 import { atlasByPlate } from './index.ts';
 import { locatedEntries, type NearbyRecord } from './nearby.ts';
-import type { AtlasFile } from './types.ts';
-
-type AtlasSource = Readonly<Record<number, AtlasFile>>;
+import type { AtlasSource } from './types.ts';
 
 export interface Stop {
   // Defterdeki kayıt anahtarı.
@@ -46,7 +44,7 @@ export function stopsOf(keys: readonly string[], source: AtlasSource = atlasByPl
 export interface WishedStops {
   // İl adına göre; içinde kayıt adına göre.
   readonly groups: readonly { readonly name: string; readonly plate: number; readonly stops: readonly Stop[] }[];
-  // İstekler arasında haritada yeri olmayan (lezzet ya da koordinatsız mekân) var.
+  // İstekler arasında haritada yeri olmayan (lezzet ya da koordinatsız yer ve mekân) var.
   readonly hasUnlocated: boolean;
 }
 
@@ -58,5 +56,5 @@ export function wishedStops(journal: Journal, source: AtlasSource = atlasByPlate
     .map(({ name, plate }) => ({ name, plate, stops: stops.filter((stop) => stop.plate === plate) }))
     .filter((group) => group.stops.length > 0)
     .sort((a, b) => compareTr(a.name, b.name));
-  return { groups, hasUnlocated: wishes.some(({ type, record }) => type === 'lezzet' || (type === 'mekan' && record.lat === null)) };
+  return { groups, hasUnlocated: wishes.some(({ type, record }) => type === 'lezzet' || record.lat === null) };
 }

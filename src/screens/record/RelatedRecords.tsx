@@ -19,6 +19,7 @@ function provinceName(plate: number): string {
 export function RelatedRecords({ entry: { type, plate, record } }: { entry: NearbyRecord }) {
   const { openDistrict } = useSearch();
   // Bütün atlas taranır; kayıt değişmedikçe bir kez.
+  const { district } = record;
   const { neighbors, districtCount } = useMemo(
     () => relatedRecords({ type, plate, record } as NearbyRecord),
     [type, plate, record],
@@ -49,14 +50,14 @@ export function RelatedRecords({ entry: { type, plate, record } }: { entry: Near
           ))}
         </ul>
       ) : null}
-      {districtCount > 0 ? (
+      {district !== undefined && districtCount > 0 ? (
         <div className="px-margin">
           <Link
             to={SEARCH_ROUTE}
-            onOpen={() => openDistrict(plate, record.district)}
+            onOpen={() => openDistrict(plate, district)}
             className="inline-flex min-h-touch items-center font-sans text-body font-semibold text-accent"
           >
-            {strings.record.moreInDistrict(record.district, districtCount)}
+            {strings.record.moreInDistrict(district, districtCount)}
           </Link>
         </div>
       ) : null}

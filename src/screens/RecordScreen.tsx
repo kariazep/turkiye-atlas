@@ -2,12 +2,12 @@ import { RecordIcon } from '../components/RecordIcon';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
 import { Tag } from '../components/Tag';
 import { findRecord, foodsForVenue, getAtlas } from '../data/atlas/lookup';
-import type { AtlasFile, AtlasFood, AtlasVenue } from '../data/atlas/types';
+import type { AtlasFood, ProvinceRecords, Venue } from '../data/atlas/types';
 import type { Province } from '../data/provinces';
 import { getSourceRegistry } from '../data/sources';
 import { distanceKm, formatDistance } from '../lib/distance';
 import { useLocation } from '../lib/location/react';
-import { todayIso } from '../lib/journal/model';
+import { entryKey, isOwnKey, todayIso } from '../lib/journal/model';
 import { buildGeoUri, buildMapsDirectionsUrl, buildMapsSearchUrl, mapsQueryFor } from '../lib/maps';
 import { Link } from '../lib/navigation';
 import { buildIssueUrl } from '../lib/report';
@@ -20,6 +20,7 @@ import { Freshness } from './record/Freshness';
 import { JournalSection } from './record/JournalSection';
 import { ListsSection } from './record/ListsSection';
 import { MatchSection } from './record/MatchSection';
+import { OwnRecord } from './record/OwnRecord';
 import { PlaceFacts } from './record/PlaceFacts';
 import { RecordTags } from './record/RecordTags';
 import { RelatedRecords } from './record/RelatedRecords';
@@ -34,6 +35,14 @@ interface RecordScreenProps {
 
 // Kayıt ayrıntısı: yer, lezzet ve mekân tek ekranda. İsteğe bağlı parçalar yalnızca kayıtta verisi varsa görünür.
 export function RecordScreen({ province, type, id }: RecordScreenProps) {
+  return isOwnKey(entryKey(type, id)) ? (
+    <OwnRecord province={province} type={type} id={id} />
+  ) : (
+    <AtlasRecord province={province} type={type} id={id} />
+  );
+}
+
+function AtlasRecord({ province, type, id }: RecordScreenProps) {
   const atlas = getAtlas(province.plate);
   const found = atlas ? findRecord(atlas, type, id) : undefined;
   if (!atlas || !found) {
@@ -45,7 +54,7 @@ export function RecordScreen({ province, type, id }: RecordScreenProps) {
   const label = `${toUpperTr(province.name)}${strings.separator}${toUpperTr(strings.sections[sectionForType(type)])}`;
 
   let meta: string;
-  let text: string;
+  let text: string | undefined;
   switch (found.type) {
     case 'yer':
       meta = placeMeta(found.record);
@@ -90,7 +99,7 @@ export function RecordScreen({ province, type, id }: RecordScreenProps) {
             <p className="mt-1 font-sans text-body text-ink">{found.record.address}</p>
           </div>
         ) : null}
-        <p className="font-sans text-body text-ink">{text}</p>
+        {text === undefined ? null : <p className="font-sans text-body text-ink">{text}</p>}
         {found.type === 'lezzet' ? <FoodDetails food={found.record} /> : null}
         {found.type !== 'lezzet' ? <DistanceLine lat={found.record.lat} lon={found.record.lon} /> : null}
         {found.type !== 'lezzet' ? (
@@ -183,13 +192,13 @@ function DistanceLine({ lat, lon }: { lat: number | null; lon: number | null }) 
 }
 
 // Lezzetten mekâna ve satış yerine; konum yalnızca bellekteyse sıralamada kullanılır.
-function FoodVenues({ plate, atlas, food }: { plate: number; atlas: AtlasFile; food: AtlasFood }) {
+function FoodVenues({ plate, atlas, food }: { plate: number; atlas: ProvinceRecords; food: AtlasFood }) {
   const { position } = useLocation();
   return <FoodLayers plate={plate} atlas={atlas} food={food} position={position} />;
 }
 
 // Mekândan lezzete: "Ne yenir" etiketleri; satış yerinde "Ne alınır".
-function VenueFoods({ plate, atlas, venue }: { plate: number; atlas: AtlasFile; venue: AtlasVenue }) {
+function VenueFoods({ plate, atlas, venue }: { plate: number; atlas: ProvinceRecords; venue: Venue }) {
   const foods = foodsForVenue(atlas, venue);
   const title = venue.role === 'satis' ? strings.record.whatToBuy : strings.record.whatToEat;
   return (

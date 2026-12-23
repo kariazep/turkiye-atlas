@@ -3,11 +3,11 @@
 import { sortByDistance, type Coordinates } from '../../lib/distance.ts';
 import { isVisited, isWished, type Journal } from '../../lib/journal/model';
 import { atlasByPlate } from './index.ts';
-import type { AtlasFile, AtlasPlace, AtlasVenue } from './types.ts';
+import type { AtlasSource, Place, Venue } from './types.ts';
 
 export type NearbyRecord =
-  | { type: 'yer'; plate: number; record: AtlasPlace }
-  | { type: 'mekan'; plate: number; record: AtlasVenue };
+  | { type: 'yer'; plate: number; record: Place }
+  | { type: 'mekan'; plate: number; record: Venue };
 
 export interface NearbyItem {
   entry: NearbyRecord;
@@ -23,12 +23,12 @@ export interface LocatedEntry {
 }
 
 // Koordinatı olan ve kapanmamış bütün kayıtlar, plaka sırasıyla: Yakınımda'nın, Yol üstü'nün ve Rotam'ın adayları.
-export function locatedEntries(source: Readonly<Record<number, AtlasFile>> = atlasByPlate): LocatedEntry[] {
+export function locatedEntries(source: AtlasSource = atlasByPlate): LocatedEntry[] {
   const result: LocatedEntry[] = [];
   for (const atlas of Object.values(source)) {
     const plate = atlas.province;
     for (const place of atlas.places) {
-      if (place.status !== 'kapandi') {
+      if (place.status !== 'kapandi' && place.lat !== null && place.lon !== null) {
         result.push({ name: place.name, lat: place.lat, lon: place.lon, entry: { type: 'yer', plate, record: place } });
       }
     }
@@ -44,7 +44,7 @@ export function locatedEntries(source: Readonly<Record<number, AtlasFile>> = atl
 // Koordinatı olan ve kapanmamış bütün kayıtlar, yakından uzağa (eşitlikte ada göre).
 export function recordsByDistance(
   origin: Coordinates,
-  source: Readonly<Record<number, AtlasFile>> = atlasByPlate,
+  source: AtlasSource = atlasByPlate,
 ): NearbyItem[] {
   return sortByDistance(locatedEntries(source), origin).map(({ item, distanceKm }) => ({
     entry: item.entry,
@@ -57,7 +57,7 @@ export function recordsByDistance(
 export function nearbyRecords(
   origin: Coordinates,
   radiusKm: number,
-  source: Readonly<Record<number, AtlasFile>> = atlasByPlate,
+  source: AtlasSource = atlasByPlate,
 ): NearbyItem[] {
   return recordsByDistance(origin, source).filter((item) => item.distanceKm <= radiusKm);
 }
@@ -65,7 +65,7 @@ export function nearbyRecords(
 // En yakın kayıt (yarıçapta kayıt yokken gösterilir); hiç kayıt yoksa undefined.
 export function nearestRecord(
   origin: Coordinates,
-  source: Readonly<Record<number, AtlasFile>> = atlasByPlate,
+  source: AtlasSource = atlasByPlate,
 ): NearbyItem | undefined {
   return recordsByDistance(origin, source)[0];
 }

@@ -1,6 +1,6 @@
 // Yarışma: soru havuzu ve 10 soruluk tur (saf işlevler). Sorular yalnızca atlastandır; gidilen iller ve rastgele sayı
 // dışarıdan verilir. Ekran metni içermez.
-import type { AtlasFood, AtlasPlace } from '../data/atlas/types.ts';
+import type { AtlasFood, Place } from '../data/atlas/types.ts';
 import { provinces } from '../data/provinces.ts';
 import type { AtlasSource } from './search';
 import { foldTr } from './turkish.ts';
@@ -23,7 +23,7 @@ interface QuestionBase {
 
 export type QuizQuestion =
   | (QuestionBase & { readonly type: 'lezzet'; readonly record: AtlasFood })
-  | (QuestionBase & { readonly type: 'yer'; readonly record: AtlasPlace })
+  | (QuestionBase & { readonly type: 'yer'; readonly record: Place })
   | (QuestionBase & { readonly type: 'il' });
 
 export type QuizKind = QuizQuestion['type'];
@@ -37,7 +37,7 @@ export interface QuizRound {
 // Sorulabilecek kayıt; rivals: çeldirici olabilecek iller, plaka sırasıyla.
 type CandidateBase = { readonly plate: number; readonly rivals: readonly number[] };
 type FoodCandidate = CandidateBase & { readonly type: 'lezzet'; readonly record: AtlasFood };
-type PlaceCandidate = CandidateBase & { readonly type: 'yer'; readonly record: AtlasPlace };
+type PlaceCandidate = CandidateBase & { readonly type: 'yer'; readonly record: Place };
 type ShapeCandidate = CandidateBase & { readonly type: 'il' };
 type Candidate = FoodCandidate | PlaceCandidate | ShapeCandidate;
 

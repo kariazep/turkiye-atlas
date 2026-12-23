@@ -349,7 +349,7 @@ describe('görünen seçenekler', () => {
     let shownCount = 0;
     for (const province of provinceOptions) {
       const hits = everything.filter(({ plate }) => province === 'all' || plate === province);
-      const districts = [...new Set(hits.flatMap((hit) => (hit.type === 'lezzet' ? [] : [hit.record.district])))];
+      const districts = [...new Set(hits.flatMap((hit) => (hit.type === 'lezzet' ? [] : (hit.record.district ?? []))))];
       for (let month = 1; month <= 12; month += 1) {
         const scope = filterScope(province, month);
         for (const kind of KIND_FILTERS) {

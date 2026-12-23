@@ -15,7 +15,7 @@ import {
   type RefObject,
 } from 'react';
 import { locateRecord, venuesForFood } from '../data/atlas/lookup';
-import type { AtlasVenue } from '../data/atlas/types';
+import type { Venue } from '../data/atlas/types';
 import { withSuggestions } from '../lib/journal/derived';
 import {
   MAX_NOTE_LENGTH,
@@ -433,7 +433,7 @@ interface VisitFormProps {
   visit: Visit;
   isNew: boolean;
   // Lezzete bağlı mekânlar; öteki türlerde boş.
-  venues: AtlasVenue[];
+  venues: Venue[];
   // "Mekânı da Gittim olarak işaretle" kutusunun değeri; deftere kapanışta işlenir.
   markVenue: boolean;
   isArmed: () => boolean;

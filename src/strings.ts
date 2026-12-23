@@ -19,13 +19,14 @@ import type { BackupError } from './lib/backup/backup';
 import type { JournalNotice, UndoLabel } from './lib/journal/controller';
 import type { GoalKind, ListColor } from './lib/journal/model';
 import type { JournalList } from './lib/journalViewState';
+import type { CoordinateError } from './lib/coordinates';
 import { groupThousands } from './lib/distance';
 import type { MarkAction } from './lib/map/zoom';
 import type { RouteStart } from './lib/prefs/savedRoute';
 import type { StatusFilter } from './lib/search';
 import type { MatchTier } from './lib/searchCore';
-import type { RecordType, Section } from './lib/route';
-import { numberPossessive, ordinalWord, partitiveDativeWord, toUpperTr, yearAblative, yearGenitive, yearLocative } from './lib/turkish';
+import type { OwnType, RecordType, Section } from './lib/route';
+import { numberPossessive, ordinalWord, partitiveDativeWord, placeLocative, toUpperTr, yearAblative, yearGenitive, yearLocative } from './lib/turkish';
 
 // İşaret sözcüğü: yer ve mekân "Gittim", lezzet "Yedim".
 const MARK_WORDS = { yer: 'Gittim', lezzet: 'Yedim', mekan: 'Gittim' } as const satisfies Record<RecordType, string>;
@@ -41,6 +42,12 @@ const CANCEL = 'Vazgeç';
 
 // Beş üzerinden puan: "4/5".
 const ratingOutOfFive = (rating: number) => `${rating}/5`;
+
+// Konumun doğruluğu tam sayıyla: "12 m"; bin metreden sonra "2 km".
+function accuracyText(meters: number): string {
+  const rounded = Math.max(1, Math.round(meters));
+  return rounded < 1000 ? `${rounded} m` : `${groupThousands(Math.round(rounded / 1000))} km`;
+}
 
 // Ayların "nisandan ekime" okunuşu için yalın, çıkma ve yönelme biçimleri (ocaktan aralığa).
 const MONTH_FORMS = [
@@ -784,6 +791,51 @@ export const strings = {
     close: 'Kapat',
   },
   // İstatistik; tür adları placeKinds ve foodCategories'ten gelir.
+  // Atlasta olmayan bir yeri kendi defterine ekleme.
+  ownPlace: {
+    label: 'KENDİ YERİN',
+    create: 'Yeni yer',
+    // Yüklenirken ve bilinmeyen kimlikte başlık.
+    unnamed: 'Kendi yerin',
+    notFound: 'Bu yer bulunamadı.',
+    openJournal: "Defterim'i aç",
+    resumed: 'Yarım kalan yerin duruyor.',
+    limit: (max: number) => `En çok ${max} yer eklenebilir.`,
+    typeLabel: 'Kaydın türü',
+    types: { yer: 'Gezilecek yer', mekan: 'Mekân' } satisfies Record<OwnType, string>,
+    name: 'AD',
+    sameName: 'Bu ilde bu adda bir kayıt var.',
+    province: 'İL',
+    district: 'İLÇE',
+    // İl ve ilçe listelerinin boş seçeneği.
+    notChosen: 'Seçilmedi',
+    kind: 'TÜR',
+    note: 'NOT',
+    point: {
+      label: 'HARİTADAKİ YERİ (İSTEĞE BAĞLI)',
+      locate: 'Bulunduğum yeri yaz',
+      storage: "Yalnızca bu yer için, Kaydet'e basınca defterine yazılır; yedeğe de girer.",
+      permission: 'Bulunduğun noktayı yazmak için konum izni gerekir.',
+      denied: 'Konum izni kapalı. Telefonun ayarlarından açabilir ya da koordinat yapıştırabilirsin.',
+      paste: 'ya da koordinat yapıştır: 38.44512, 39.31240',
+      // Telefonun verdiği nokta: "38.44512, 39.31240 · yaklaşık 12 m".
+      located: (coordinates: string, accuracy: number) => `${coordinates}${SEPARATOR}yaklaşık ${accuracyText(accuracy)}`,
+      coarse: (accuracy: number) =>
+        `Konum kaba (yaklaşık ${accuracyText(accuracy)}). Açık havada yeniden dene ya da böyle bırak.`,
+      remove: 'Konumu sil',
+      errors: {
+        link: "Bağlantı açılamıyor: uygulamanın internet izni yok. Google Haritalar'da yere uzun bas, çıkan koordinatı yapıştır.",
+        unreadable: 'Koordinat anlaşılmadı. Örnek: 38.44512, 39.31240',
+        outside: "Bu nokta Türkiye'nin dışında.",
+      } satisfies Record<CoordinateError, string>,
+      otherProvince: (provinceName: string) => `Bu nokta haritada ${placeLocative(provinceName)} görünüyor.`,
+      noProvince: 'Bu nokta haritada hiçbir ile düşmüyor.',
+    },
+    delete: 'Bu yeri sil',
+    // Ziyaret yoksa ortadaki cümle yazılmaz.
+    deleteQuestion: (name: string, visits: number) =>
+      `${name} silinsin mi? ${visits > 0 ? `${visits} ziyaretin, puanın ve notun da silinir. ` : ''}Geri alınamaz.`,
+  },
   stats: {
     title: 'İstatistik',
     // "113 KAYIT · 15 İL".

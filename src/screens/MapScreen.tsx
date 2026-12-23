@@ -4,7 +4,7 @@ import { RecordRow } from '../components/RecordRow';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
 import { countRecords, getAtlas, sortByName } from '../data/atlas/lookup';
 import { stopsOf } from '../data/atlas/stops';
-import type { AtlasFile } from '../data/atlas/types';
+import type { ProvinceRecords } from '../data/atlas/types';
 import { neighborsOf } from '../data/provinceGraph';
 import { provinces, type Province } from '../data/provinces';
 import { turkeyMap, type TurkeyMapProvince } from '../data/turkeyMap';
@@ -225,7 +225,7 @@ function SelectedProvince({ plate, headingRef, onOpen, onBack }: SelectedProvinc
 }
 
 // "Gezilen 1/27 · Tadılan 0/19 · Mekân 0/10 · haritada 37 kayıt".
-function ProvinceNumbers({ atlas }: { atlas: AtlasFile }) {
+function ProvinceNumbers({ atlas }: { atlas: ProvinceRecords }) {
   const { journal } = useJournal();
   const { visitedPlaces, tastedFoods, visitedVenues } = provinceProgress(journal, atlas);
   const { places, foods, venues } = countRecords(atlas);

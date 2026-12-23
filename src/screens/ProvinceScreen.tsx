@@ -6,7 +6,7 @@ import { RecordRow } from '../components/RecordRow';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
 import { ViewToggle } from '../components/ViewToggle';
 import { countRecords, foodsForVenue, getAtlas, sortByName, type AtlasRecordRef } from '../data/atlas/lookup';
-import type { AtlasBuy, AtlasFile } from '../data/atlas/types';
+import type { AtlasBuy, ProvinceRecords } from '../data/atlas/types';
 import type { Province } from '../data/provinces';
 import { useLocation } from '../lib/location/react';
 import { recordPoints } from '../lib/map/items';
@@ -50,7 +50,7 @@ interface ProvinceScreenProps {
 }
 
 // İldeki bölümler: "Ne alınır" yalnızca kaydı varsa görünür.
-function visibleSections(atlas: AtlasFile): Section[] {
+function visibleSections(atlas: ProvinceRecords): Section[] {
   return SECTIONS.filter((section) => section !== 'alinir' || sectionSize(atlas, section) > 0);
 }
 
@@ -76,7 +76,7 @@ export function ProvinceScreen({ province, section }: ProvinceScreenProps) {
 }
 
 // İlin giriş yazısı ve "Ne zaman gidilir" satırı; ikisi de yoksa hiçbir şey çizilmez.
-function ProvinceIntro({ atlas }: { atlas: AtlasFile }) {
+function ProvinceIntro({ atlas }: { atlas: ProvinceRecords }) {
   if (!atlas.intro && !atlas.whenToGo) {
     return null;
   }
@@ -88,7 +88,7 @@ function ProvinceIntro({ atlas }: { atlas: AtlasFile }) {
   );
 }
 
-function ProgressSummary({ province, atlas }: { province: Province; atlas: AtlasFile }) {
+function ProgressSummary({ province, atlas }: { province: Province; atlas: ProvinceRecords }) {
   const { journal } = useJournal();
   const progress = provinceProgress(journal, atlas);
   const counts = countRecords(atlas);
@@ -142,7 +142,7 @@ function StampLine({ plate }: { plate: number }) {
 
 interface ProvinceSectionsProps {
   province: Province;
-  atlas: AtlasFile;
+  atlas: ProvinceRecords;
   section: Section;
 }
 
@@ -218,7 +218,7 @@ function ProvinceSections({ province, atlas, section: requested }: ProvinceSecti
   );
 }
 
-function sectionSize(atlas: AtlasFile, section: Section): number {
+function sectionSize(atlas: ProvinceRecords, section: Section): number {
   switch (section) {
     case 'gezilecek':
       return atlas.places.length;
@@ -232,7 +232,7 @@ function sectionSize(atlas: AtlasFile, section: Section): number {
 }
 
 // Seçili bölümün listesi. Bölüm boşsa (içerik şeması boş diziye izin verir) kısa bir boş durum metni.
-export function SectionList({ plate, atlas, section }: { plate: number; atlas: AtlasFile; section: Section }) {
+export function SectionList({ plate, atlas, section }: { plate: number; atlas: ProvinceRecords; section: Section }) {
   if (sectionSize(atlas, section) === 0) {
     return (
       <p className="px-margin pt-5 font-sans text-body text-ink-muted">{strings.province.emptySection}</p>
@@ -267,7 +267,7 @@ function BuyList({ buys }: { buys: readonly AtlasBuy[] }) {
 }
 
 // Kayıtlı bölüm: seçim satırı ve altında seçilen sırayla düz ya da başlıklı liste, istenirse yerine harita.
-function RecordSection({ plate, atlas, section }: { plate: number; atlas: AtlasFile; section: Section }) {
+function RecordSection({ plate, atlas, section }: { plate: number; atlas: ProvinceRecords; section: Section }) {
   // İl sayfası konum istemez; yalnızca bellekteki son konumu kullanır.
   const { position } = useLocation();
   const view = useProvinceView();
@@ -396,7 +396,7 @@ const ALL_DISTRICTS = '';
 
 interface SectionRowProps {
   plate: number;
-  atlas: AtlasFile;
+  atlas: ProvinceRecords;
   item: SectionItem;
   today: string;
 }
@@ -418,7 +418,7 @@ function SectionRow({ plate, atlas, item: { found, distanceKm }, today }: Sectio
   );
 }
 
-function rowMeta(atlas: AtlasFile, { type, record }: AtlasRecordRef): string {
+function rowMeta(atlas: ProvinceRecords, { type, record }: AtlasRecordRef): string {
   switch (type) {
     case 'yer':
       return placeMeta(record);

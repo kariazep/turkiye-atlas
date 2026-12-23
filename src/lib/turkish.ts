@@ -147,6 +147,14 @@ export function yearGenitive(year: number): string {
   return `${year}'${digitSuffix(year, GENITIVE) ?? (year % 1000 === 0 ? 'in' : 'ün')}`;
 }
 
+// Yer adını bulunma ekiyle yazar: "Malatya'da", "Muş'ta", "Kilis'te". Ek, son ünlüye ve son harfin sertliğine göredir.
+export function placeLocative(name: string): string {
+  const folded = name.toLocaleLowerCase(TR_LOCALE);
+  const lastVowel = /([aâıioöuüe])[^aâıioöuüe]*$/.exec(folded)?.[1] ?? 'e';
+  const hard = /[fstkçşhp]$/.test(folded);
+  return `${name}'${hard ? 't' : 'd'}${/[aâıou]/.test(lastVowel) ? 'a' : 'e'}`;
+}
+
 // Rakamla yazılan sayıyı (0–999) iyelik ekiyle yazar: 2 → "2'si", 4 → "4'ü", 0 → "0'ı", 120 → "120'si", 500 → "500'ü".
 export function numberPossessive(value: number): string {
   return `${value}'${digitSuffix(value, POSSESSIVE) ?? (value === 0 ? 'ı' : 'ü')}`;

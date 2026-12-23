@@ -157,15 +157,16 @@ describe('gerçek veri', () => {
     const shown = new Map<string, number>();
     for (const item of records) {
       const { plate, record } = item;
-      if (/[,/()]/.test(record.district)) {
+      const { district = '' } = record;
+      if (/[,/()]/.test(district)) {
         without.push(record.name);
         expect(relatedRecords(item).districtCount, record.name).toBe(0);
         continue;
       }
-      const key = `${plate}:${record.district}`;
+      const key = `${plate}:${district}`;
       const count =
         shown.get(key) ??
-        searchAtlas('', { ...DEFAULT_ATLAS_FILTERS, province: plate, district: record.district }, EMPTY_JOURNAL, 12).length;
+        searchAtlas('', { ...DEFAULT_ATLAS_FILTERS, province: plate, district }, EMPTY_JOURNAL, 12).length;
       shown.set(key, count);
       expect(relatedRecords(item).districtCount + 1, record.name).toBe(count);
     }

@@ -3,7 +3,7 @@
 // İşaretli kayıt, en az bir ziyareti olandır; yalnızca istekli olan işaretli sayılmaz, wishes'ta ayrı sayılır.
 // Atlasta bulunmayan kayıtlar (ve “Ne alınır” kayıtları) dosyada aynen kalır; burada sayılmaz ve listelenmez.
 import { atlasByPlate } from '../../data/atlas/index.ts';
-import type { AtlasFile, AtlasFood, AtlasPlace, AtlasVenue } from '../../data/atlas/types.ts';
+import type { AtlasFood, AtlasSource, Place, ProvinceRecords, Venue } from '../../data/atlas/types.ts';
 import type { ProvinceProgress } from '../progress';
 import type { RecordType } from '../route';
 import { compareTr } from '../turkish';
@@ -19,7 +19,7 @@ import {
   type Visit,
 } from './model';
 
-export type AtlasSource = Readonly<Record<number, AtlasFile>>;
+export type { AtlasSource };
 
 export interface JournalCounters {
   places: number;
@@ -33,9 +33,9 @@ export interface JournalCounters {
 
 // Atlastaki yer, lezzet ya da mekân; türü ve iliyle.
 export type IndexedRecord =
-  | { type: 'yer'; plate: number; record: AtlasPlace }
+  | { type: 'yer'; plate: number; record: Place }
   | { type: 'lezzet'; plate: number; record: AtlasFood }
-  | { type: 'mekan'; plate: number; record: AtlasVenue };
+  | { type: 'mekan'; plate: number; record: Venue };
 
 // Gidilen kayıt. latest: en yeni ziyaret; count: ziyaret sayısı; rating: puanı olan en yeni ziyaretin puanı.
 export type JournalEntry = IndexedRecord & { key: string; latest: Visit; count: number; rating: Rating | undefined };
@@ -98,7 +98,7 @@ function countWished(journal: Journal, type: RecordType, records: readonly { id:
 }
 
 // Bir ilin ilerlemesi: o ilin atlasında bulunan işaretli kayıtlar ve istek sayısı.
-export function provinceProgress(journal: Journal, atlas: AtlasFile): ProvinceProgress {
+export function provinceProgress(journal: Journal, atlas: ProvinceRecords): ProvinceProgress {
   return {
     visitedPlaces: countMarked(journal, 'yer', atlas.places),
     tastedFoods: countMarked(journal, 'lezzet', atlas.foods),

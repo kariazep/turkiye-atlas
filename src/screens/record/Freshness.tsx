@@ -4,9 +4,12 @@ import type { AtlasRecordRef } from '../../data/atlas/lookup';
 import { formatDateTr } from '../../lib/turkish';
 import { strings } from '../../strings';
 
-// "Son doğrulama: 21.06.2026" ve raf ömrü dolmuşsa "Yeniden doğrulanacak". today: YYYY-AA-GG.
+// "Son doğrulama: 21.06.2026" ve raf ömrü dolmuşsa "Yeniden doğrulanacak". Kendi yerinde çizilmez. today: YYYY-AA-GG.
 export function Freshness({ found, today }: { found: AtlasRecordRef; today: string }) {
   const { verifiedOn } = found.record;
+  if (verifiedOn === undefined) {
+    return null;
+  }
   // Raf ömrü yalnızca yerde kaydın kendi bilgisine (tür, ücret) bakar.
   const months = shelfLifeMonths(found.type, found.type === 'yer' ? found.record : {});
   const stale = isStale(verifiedOn, months, today);
