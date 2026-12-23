@@ -85,6 +85,13 @@ const STAMP_SHAPES = [
 const LIST_COLORS = ['navy', 'pine', 'mustard', 'purple', 'teal', 'brown'];
 const LIST_SHAPES = [...LIST_COLORS.map((color) => `list-${color}`), 'ink-muted'].flatMap((color) => onGrounds('listenin karesi', color));
 
+// Anahtar: basılı satırın zemini "paper-alt"tır. Parçaların bu adları kullandığını src/components/switch.test.tsx sınar.
+const SWITCH_SHAPES = [
+  ...onGrounds('açık anahtarın oluğu', 'accent'),
+  ['açık anahtarın topuzu', 'on-accent', 'accent'],
+  ...onGrounds('kapalı anahtarın çerçevesi ve topuzu', 'ink-muted'),
+];
+
 const cases = Object.keys(PALETTE_SELECTORS).flatMap((name) => {
   const high = name.endsWith('High');
   return [
@@ -101,6 +108,8 @@ const mapCases = Object.keys(PALETTE_SELECTORS).flatMap((name) => [
 const stampCases = Object.keys(PALETTE_SELECTORS).flatMap((name) => STAMP_SHAPES.map((item) => [name, ...item, 3]));
 
 const listCases = Object.keys(PALETTE_SELECTORS).flatMap((name) => LIST_SHAPES.map((item) => [name, ...item, 3]));
+
+const switchCases = Object.keys(PALETTE_SELECTORS).flatMap((name) => SWITCH_SHAPES.map((item) => [name, ...item, 3]));
 
 function expectContrast(name, front, back, minimum) {
   const palette = paletteOf(name);
@@ -125,6 +134,10 @@ describe('kontrast', () => {
   });
 
   it.each(listCases)('liste, %s: %s (%s ile %s) en az %s', (name, _part, front, back, minimum) => {
+    expectContrast(name, front, back, minimum);
+  });
+
+  it.each(switchCases)('anahtar, %s: %s (%s ile %s) en az %s', (name, _part, front, back, minimum) => {
     expectContrast(name, front, back, minimum);
   });
 

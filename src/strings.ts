@@ -16,8 +16,9 @@ import type {
 import type { MarkState } from './components/Mark';
 import type { NearbyFilters } from './data/atlas/nearby';
 import type { BackupError } from './lib/backup/backup';
+import type { TableColumn } from './lib/export/csv';
 import type { JournalNotice, UndoLabel } from './lib/journal/controller';
-import type { GoalKind, ListColor } from './lib/journal/model';
+import type { GoalKind, JournalKeyType, ListColor } from './lib/journal/model';
 import type { TripDatesProblem } from './lib/journal/tripForm';
 import type { JournalList } from './lib/journalViewState';
 import type { CoordinateError } from './lib/coordinates';
@@ -1302,6 +1303,34 @@ export const strings = {
     // SÜRÜM satırının üstündeki bağlantı.
     whatsNewLink: 'Yenilikler',
     versionLabel: 'SÜRÜM',
+  },
+  // Dışa verilen dosyalar.
+  exports: {
+    // Tablonun içi: sütun adları ve hücrelere yazılan sözcükler.
+    table: {
+      columns: {
+        type: 'Tür',
+        kind: 'Alt tür',
+        name: 'Ad',
+        province: 'İl',
+        district: 'İlçe',
+        own: OWN_TAG,
+        status: 'Durum',
+        date: 'Tarih',
+        rating: 'Puan',
+        again: 'Tekrar gider miyim',
+        companions: 'Kiminle',
+        where: 'Nerede',
+        trip: 'Gezi',
+        lists: 'Listeler',
+        note: 'Not',
+      } satisfies Record<TableColumn, string>,
+      types: { yer: 'Yer', lezzet: 'Lezzet', mekan: 'Mekân', alinir: 'Ne alınır' } satisfies Record<JournalKeyType, string>,
+      visited: { ...MARK_WORDS, alinir: 'Aldım' } satisfies Record<JournalKeyType, string>,
+      wished: 'İstiyorum',
+      yes: 'Evet',
+      no: 'Hayır',
+    },
   },
   // Yenilikler ekranı: sürüm geçmişi.
   whatsNew: {
