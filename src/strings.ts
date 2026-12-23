@@ -585,12 +585,15 @@ export const strings = {
       provinces: 'İl',
       wishes: 'İstek',
     },
-    // Sayaçların altındaki kutular: başlığın altındaki değer. Tarihli yıl yokken kayıt sayısı yazar (stats.recordCount).
+    // Sayaçların altındaki kutular: başlığın altındaki değer. Tarihli yıl yokken kayıt sayısı yazar (stats.recordCount);
+    // geziler ve listeler yokken de "Boş".
     boxes: {
       stamps: (count: number) => `${count} damga`,
       years: (count: number) => `${count} yıl`,
       noRecords: 'Boş',
       newProvinces: (count: number) => `${count} yeni il`,
+      trips: (count: number) => `${count} gezi`,
+      lists: (count: number) => `${count} liste`,
       spoken: (title: string, value: string) => `${title}, ${value}`,
     },
     onThisDayLabel: 'BUGÜN GEÇMİŞTE',
@@ -1111,6 +1114,7 @@ export const strings = {
       unmarked: 'Gitmedim',
       wished: 'İstiyorum',
     } satisfies Record<StatusFilter, string>,
+    listLabel: 'Liste',
     placeKindLabel: 'Yer türü',
     foodCategoryLabel: 'Lezzet türü',
     registrationLabel: 'Tescil',

@@ -2,18 +2,22 @@
 // açıkken. Bir sonuca gidip geri dönünce kaybolmasın diye ekranın dışında tutulur; tarayıcı deposuna yazılmaz.
 // Diske yalnızca sonuç açılan ya da arama tuşuna basılan sorgu yazılır, onu da ekran ister (son aramalar, prefs/).
 import { createContext, useContext, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { atlasByPlate } from '../data/atlas/index.ts';
 import type { FoodCategory, PlaceKind } from '../data/atlas/types';
 import { todayIso } from './journal/model';
+import { useListOptions } from './journal/react';
 import type { KindFilter, ProvinceFilter, StatusFilter } from './search';
 import { DEFAULT_SEARCH_SORT, type SearchSort } from './searchCore';
 import {
   DEFAULT_ATLAS_FILTERS,
+  NO_LISTS,
   changeFilter,
   monthOf,
   sameFilters,
   type AtlasFilters,
   type PracticalFilter,
   type RegistrationFilter,
+  type VisibleLists,
 } from './searchFilters';
 
 // Kayıt satırları bu kadar bu kadar çizilir.
@@ -43,6 +47,8 @@ export interface SearchActions {
   setPlaceKind: (placeKind: 'all' | PlaceKind) => void;
   setFoodCategory: (foodCategory: 'all' | FoodCategory) => void;
   setStatus: (status: StatusFilter) => void;
+  // Kendi listenin kimliği; undefined: hepsi.
+  setList: (id: string | undefined) => void;
   setRegistration: (registration: RegistrationFilter) => void;
   setPractical: (filter: PracticalFilter, on: boolean) => void;
   // Tek süzgeci varsayılana döndürür.
@@ -62,7 +68,11 @@ export interface SearchStore extends SearchActions {
 
 const thisMonth = () => monthOf(todayIso(new Date()));
 
-export function createSearchStore(initialState: Partial<SearchState> = {}): SearchStore {
+// listsIn: ilde liste süzgecinde görünen listeler, o anki deftere göre.
+export function createSearchStore(
+  initialState: Partial<SearchState> = {},
+  listsIn: (province: ProvinceFilter) => VisibleLists = () => NO_LISTS,
+): SearchStore {
   let state: SearchState = { ...INITIAL_SEARCH_STATE, ...initialState };
   const listeners = new Set<() => void>();
   const update = (patch: Partial<SearchState>, reset: Partial<SearchState> = {}) => {
@@ -78,7 +88,7 @@ export function createSearchStore(initialState: Partial<SearchState> = {}): Sear
   // Sonuçları değiştiren her seçim satır sınırını başa döndürür.
   const refine = (patch: Partial<SearchState>) => update(patch, { rowLimit: ROW_STEP });
   const setFilter = <K extends keyof AtlasFilters>(key: K, value: AtlasFilters[K]) =>
-    refine({ filters: changeFilter(state.filters, key, value, thisMonth()) });
+    refine({ filters: changeFilter(state.filters, key, value, thisMonth(), atlasByPlate, listsIn) });
   return {
     getState: () => state,
     subscribe: (listener) => {
@@ -94,6 +104,7 @@ export function createSearchStore(initialState: Partial<SearchState> = {}): Sear
     setPlaceKind: (placeKind) => setFilter('placeKind', placeKind),
     setFoodCategory: (foodCategory) => setFilter('foodCategory', foodCategory),
     setStatus: (status) => setFilter('status', status),
+    setList: (id) => setFilter('list', id),
     setRegistration: (registration) => setFilter('registration', registration),
     setPractical: (filter, on) => setFilter(filter, on),
     clearFilter: (key) => setFilter(key, DEFAULT_ATLAS_FILTERS[key]),
@@ -130,7 +141,8 @@ interface SearchProviderProps {
 
 export function SearchProvider({ children, store }: SearchProviderProps) {
   // Depo uygulama açılışında bir kez kurulur; ekranlar değişse de yaşar.
-  const [value] = useState<SearchStore>(() => store ?? createSearchStore());
+  const listsIn = useListOptions();
+  const [value] = useState<SearchStore>(() => store ?? createSearchStore({}, listsIn));
   return <SearchContext.Provider value={value}>{children}</SearchContext.Provider>;
 }
 

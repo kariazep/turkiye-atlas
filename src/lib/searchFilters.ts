@@ -36,6 +36,8 @@ export interface AtlasFilters extends Readonly<Record<PracticalFilter, boolean>>
   readonly placeKind: 'all' | PlaceKind;
   readonly foodCategory: 'all' | FoodCategory;
   readonly status: StatusFilter;
+  // Kendi listenin kimliği; yoksa hepsi.
+  readonly list?: string;
   readonly registration: RegistrationFilter;
 }
 
@@ -46,6 +48,7 @@ export const DEFAULT_ATLAS_FILTERS: AtlasFilters = Object.freeze({
   placeKind: 'all',
   foodCategory: 'all',
   status: 'all',
+  list: undefined,
   registration: 'all',
   thisMonth: false,
   free: false,
@@ -128,7 +131,8 @@ export function matchesFilters(hit: RecordHit, filters: AtlasFilters, journal: J
     (filters.foodCategory === 'all' || (hit.type === 'lezzet' && hit.record.category === filters.foodCategory)) &&
     matchesRegistration(hit, filters.registration) &&
     PRACTICAL_FILTERS.every((filter) => !filters[filter] || PRACTICAL_MATCHERS[filter](hit, month)) &&
-    matchesStatus(journal, hit, filters.status)
+    matchesStatus(journal, hit, filters.status) &&
+    (filters.list === undefined || journal.lists?.[filters.list]?.items?.includes(`${hit.type}:${hit.record.id}`) === true)
   );
 }
 
@@ -201,8 +205,13 @@ export function filterScope(
   };
 }
 
+// Tür süzgecinin her değeri için liste süzgecinde görünen listeler (journal/lists.ts, listOptions). Kapsamdan ayrıdır:
+// atlasa değil deftere bağlıdır, defter değiştikçe değişir.
+export type VisibleLists = Readonly<Record<KindFilter, readonly { readonly id: string }[]>>;
+export const NO_LISTS: VisibleLists = { all: [], yer: [], lezzet: [], mekan: [] };
+
 // Görünmeyen süzgeçleri varsayılana döndürür; değişen yoksa aynı nesne döner.
-export function dropHiddenFilters(filters: AtlasFilters, scope: FilterScope): AtlasFilters {
+export function dropHiddenFilters(filters: AtlasFilters, scope: FilterScope, lists: VisibleLists = NO_LISTS): AtlasFilters {
   const visible = scope.visible[filters.kind];
   const keep = <T>(value: T | 'all', options: readonly T[]): T | 'all' =>
     value !== 'all' && options.includes(value) ? value : 'all';
@@ -212,6 +221,7 @@ export function dropHiddenFilters(filters: AtlasFilters, scope: FilterScope): At
     district: keep(filters.district, visible.districts),
     placeKind: keep(filters.placeKind, visible.placeKinds),
     foodCategory: keep(filters.foodCategory, visible.foodCategories),
+    list: lists[filters.kind].some(({ id }) => id === filters.list) ? filters.list : undefined,
     registration: keep(filters.registration, visible.registrations),
     thisMonth: shown('thisMonth'),
     free: shown('free'),
@@ -223,13 +233,14 @@ export function dropHiddenFilters(filters: AtlasFilters, scope: FilterScope): At
 }
 
 // Tek süzgeci değiştirir ve görünme koşulu bozulanları varsayılana döndürür. İl değişince ilçe her durumda
-// sıfırlanır (aynı adlı ilçe yeni ilde olsa da). Değişen yoksa aynı nesne döner.
+// sıfırlanır (aynı adlı ilçe yeni ilde olsa da). Değişen yoksa aynı nesne döner. listsIn: ilde görünen listeler.
 export function changeFilter<K extends keyof AtlasFilters>(
   filters: AtlasFilters,
   key: K,
   value: AtlasFilters[K],
   month: number,
   source: AtlasSource = atlasByPlate,
+  listsIn: (province: ProvinceFilter) => VisibleLists = () => NO_LISTS,
 ): AtlasFilters {
   let next = filters;
   if (filters[key] !== value) {
@@ -238,5 +249,5 @@ export function changeFilter<K extends keyof AtlasFilters>(
       next = { ...next, district: DEFAULT_ATLAS_FILTERS.district };
     }
   }
-  return dropHiddenFilters(next, filterScope(next.province, month, source));
+  return dropHiddenFilters(next, filterScope(next.province, month, source), listsIn(next.province));
 }

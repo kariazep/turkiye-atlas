@@ -1,5 +1,6 @@
 // Süzgeçlerin ekrandaki yazıları, tür çiplerinin sırası ve seçili süzgeçlerin listesi (saf metin işleri).
 import { provinces } from '../data/provinces';
+import type { OwnList } from '../lib/journal/lists';
 import { sectionForType } from '../lib/route';
 import {
   DEFAULT_ATLAS_FILTERS,
@@ -35,8 +36,8 @@ export interface SelectedFilter {
   readonly name: string;
 }
 
-// Süzgeç değerinin adı; varsayılan değerinki "Hepsi". Sıra, seçili süzgeç çiplerinin sırasıdır.
-export const FILTER_NAMES: { readonly [K in keyof AtlasFilters]: (value: AtlasFilters[K]) => string } = {
+// Süzgeç değerinin adı; varsayılan değerinki "Hepsi". Listenin adı defterdedir, burada yoktur.
+export const FILTER_NAMES: { readonly [K in keyof Omit<AtlasFilters, 'list'>]: (value: AtlasFilters[K]) => string } = {
   province: (plate) => provinces.find((province) => province.plate === plate)?.name ?? String(plate),
   district: (district) => district,
   kind: (kind) => (kind === 'all' ? search.allKinds : strings.sections[sectionForType(kind)]),
@@ -51,10 +52,14 @@ export const FILTER_NAMES: { readonly [K in keyof AtlasFilters]: (value: AtlasFi
   accessible: () => PRACTICAL_NAMES.accessible,
 };
 
-// Varsayılandan farklı süzgeçler, FILTER_NAMES sırasıyla.
-export function selectedFilters(filters: AtlasFilters): SelectedFilter[] {
-  const nameOf = <K extends keyof AtlasFilters>(key: K) => FILTER_NAMES[key](filters[key]);
-  return (Object.keys(FILTER_NAMES) as (keyof AtlasFilters)[])
-    .filter((key) => filters[key] !== DEFAULT_ATLAS_FILTERS[key])
-    .map((key) => ({ key, name: nameOf(key) }));
+// Varsayılandan farklı süzgeçler, Süzgeçler sayfasındaki sırayla. lists: seçili listenin aranacağı listeler.
+export function selectedFilters(filters: AtlasFilters, lists: readonly OwnList[] = []): SelectedFilter[] {
+  const nameOf = <K extends keyof typeof FILTER_NAMES>(key: K) => FILTER_NAMES[key](filters[key]);
+  const list = lists.find(({ id }) => id === filters.list);
+  return (Object.keys(DEFAULT_ATLAS_FILTERS) as (keyof AtlasFilters)[]).flatMap((key): SelectedFilter[] => {
+    if (key === 'list') {
+      return list ? [{ key, name: list.name }] : [];
+    }
+    return filters[key] === DEFAULT_ATLAS_FILTERS[key] ? [] : [{ key, name: nameOf(key) }];
+  });
 }

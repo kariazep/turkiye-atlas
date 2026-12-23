@@ -1,5 +1,6 @@
 // Defterin React bağlantısı: sağlayıcı ve useJournal kancası (useSyncExternalStore üzerine).
-import { createContext, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
+import type { ProvinceFilter } from '../search';
 import { createPlatformJournalStorage } from './capacitorStorage';
 import {
   createJournalController,
@@ -7,6 +8,7 @@ import {
   type JournalController,
   type JournalState,
 } from './controller';
+import { listOptions, type ListOptions } from './lists';
 import { EMPTY_JOURNAL, type Journal } from './model';
 import { createJournalStorage, createMemoryAdapter } from './storage';
 
@@ -87,6 +89,13 @@ export function useReadableJournal(): Journal | null {
 export function useEditableJournal(): boolean {
   const { status, notice } = useJournal();
   return status === 'ready' && notice !== 'load-failed' && notice !== 'migration-blocked';
+}
+
+// O anki defterin liste süzgecindeki listeleri. Defteri yalnızca çağrılınca okur; çağıran, defter değişince yeniden
+// çizilmez.
+export function useListOptions(): (province: ProvinceFilter) => ListOptions {
+  const { getState } = useContext(JournalContext);
+  return useCallback((province) => listOptions(getState().journal, province), [getState]);
 }
 
 export function useJournal(): JournalApi {
