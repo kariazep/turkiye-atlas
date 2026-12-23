@@ -76,7 +76,9 @@ import { RecordScreen } from './RecordScreen';
 import { SearchScreen } from './SearchScreen';
 import { RestoreConfirmPanel, SettingsScreen } from './SettingsScreen';
 import { SourcesScreen } from './SourcesScreen';
+import { StatsScreen } from './StatsScreen';
 import { WhatsNewScreen } from './WhatsNewScreen';
+import { YearScreen } from './YearScreen';
 
 // Haritalar yedek çizimle taranır: ilçe dosyası eşzamansız yüklenir, çizimi de ekran okuyucudan gizlidir.
 vi.mock('../data/districts', () => ({ loadDistricts: () => Promise.resolve(null), peekDistricts: () => null }));
@@ -358,6 +360,13 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ['kaydı olmayan', passportOf(42)],
     ...UNREAD.map(([state, journal]): Case => [state, passportOf(27, journal)]),
   ],
+  stats: [
+    ['dolu', draw(<StatsScreen />, { journal: sampleJournal })],
+    ['yalnızca tarihsiz ziyaretler', draw(<StatsScreen />, { journal: undatedJournal })],
+    ['boş defter', draw(<StatsScreen />, { journal: emptyJournal })],
+    ...UNREAD.map(([state, journal]): Case => [state, draw(<StatsScreen />, { journal })]),
+  ],
+  year: [['yalnızca başlık', draw(<YearScreen year={2026} />, { journal: sampleJournal })]],
   search: [
     ['yönlendirme', draw(<SearchScreen />)],
     ['il ve kayıt sonuçları', draw(<SearchScreen />, { search: { query: 'elazığ' } })],
@@ -728,6 +737,17 @@ describe('taranan ekranlar', () => {
     expect(headings('damgalı')).toEqual([passport.neededLabel, passport.firstVisitLabel, passport.recordsLabel(13)]);
     expect(headings('kaydı olmayan')).toEqual([passport.neededLabel]);
     expect(headings('yükleniyor')).toEqual([]);
+  });
+
+  it('İstatistik’in bölümleri ikinci düzey başlıktır; yıl özetinin başlığı yıldır', () => {
+    const { stats } = strings;
+    const headings = (state: string) => texts(`stats: ${state}`, 'h2');
+    const all = [stats.yearsLabel, stats.regionsLabel, stats.placeKindsLabel, stats.foodCategoriesLabel, stats.topProvincesLabel];
+    expect(headings('dolu')).toEqual(all);
+    expect(headings('yalnızca tarihsiz ziyaretler')).toEqual(all);
+    expect(['boş defter', 'yükleniyor', 'okunamayan defter'].flatMap(headings)).toEqual([]);
+    expect(texts('stats: boş defter', 'p')).toEqual([stats.empty]);
+    expect(texts('year: yalnızca başlık', 'h1')).toEqual(['2026']);
   });
 
   it('Süzgeçler sayfasının durumları birlikte bütün grupları ve bütün çipleri gösterir', () => {

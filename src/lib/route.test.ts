@@ -199,6 +199,35 @@ describe('Pasaport rotaları', () => {
   });
 });
 
+describe('İstatistik ve yıl özeti rotaları', () => {
+  it("#/istatistik ayrıştırılır ve yazılır; üstü Defterim'dir", () => {
+    expect(parseRoute('#/istatistik')).toEqual({ name: 'stats' });
+    expect(formatRoute({ name: 'stats' })).toBe('#/istatistik');
+    expect(parentRoute({ name: 'stats' })).toEqual({ name: 'journal' });
+    for (const hash of ['#/istatistik/', '#/istatistik/2026', '#/Istatistik', '#istatistik', '#/istatistik?x']) {
+      expect(parseRoute(hash), hash).toEqual(NEARBY);
+    }
+  });
+
+  it("#/ozet/<yıl> 1900 – 2100 arasında gidiş-dönüş güvenlidir; üstü Defterim'dir", () => {
+    for (const year of [1900, 1999, 2026, 2100]) {
+      const route: Route = { name: 'year', year };
+      expect(formatRoute(route)).toBe(`#/ozet/${year}`);
+      expect(parseRoute(`#/ozet/${year}`)).toEqual(route);
+      expect(parentRoute(route)).toEqual({ name: 'journal' });
+    }
+  });
+
+  it('aralık dışındaki yıl ve bozuk adres ana ekrana düşer', () => {
+    for (const year of ['26', '1899', '2101', '2026x', '02026', '', '0', '-2026', '2026.0', '2e3', ' 2026', '2026/', '2026/5']) {
+      expect(parseRoute(`#/ozet/${year}`), year).toEqual(NEARBY);
+    }
+    for (const hash of ['#/ozet', '#/Ozet/2026', '#ozet/2026', '#/özet/2026']) {
+      expect(parseRoute(hash), hash).toEqual(NEARBY);
+    }
+  });
+});
+
 describe('Rotam rotası', () => {
   it('#/rotam ayrıştırılır ve yazılır; mantıksal üstü Harita’dır', () => {
     expect(parseRoute('#/rotam')).toEqual({ name: 'itinerary' });

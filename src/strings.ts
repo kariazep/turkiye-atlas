@@ -647,6 +647,31 @@ export const strings = {
     empty: 'Bu ilde henüz kaydın yok.',
     openProvince: 'İl sayfasını aç',
   },
+  // İstatistik; tür adları placeKinds ve foodCategories'ten gelir.
+  stats: {
+    title: 'İstatistik',
+    // "113 KAYIT · 15 İL".
+    countLabel: (records: number, provinces: number) => `${records} KAYIT${SEPARATOR}${provinces} İL`,
+    yearsLabel: 'YILLARA GÖRE',
+    undated: 'Tarihi bilinmeyen',
+    // "8 yeni il · 37 yer · 25 lezzet · 2 mekân"; sıfır olan parça yazılmaz.
+    breakdown: ({ newProvinces = 0, places, foods, venues }: { newProvinces?: number; places: number; foods: number; venues: number }) =>
+      [
+        ...(newProvinces > 0 ? [`${newProvinces} yeni il`] : []),
+        ...(places > 0 ? [`${places} yer`] : []),
+        ...(foods > 0 ? [`${foods} lezzet`] : []),
+        ...(venues > 0 ? [`${venues} mekân`] : []),
+      ].join(SEPARATOR),
+    regionsLabel: 'BÖLGELERE GÖRE GİTTİĞİN İL',
+    placeKindsLabel: 'YER TÜRLERİ',
+    foodCategoriesLabel: 'LEZZET TÜRLERİ',
+    // "9/103"; satır "Kale, 9/103" okunur.
+    share: (count: number, total: number) => `${count}/${total}`,
+    spokenSeparator: ', ',
+    topProvincesLabel: 'EN ÇOK KAYDIN OLAN İL',
+    recordCount: (count: number) => `${count} kayıt`,
+    empty: 'İşaretledikçe burada sayılar birikir.',
+  },
   // Ayarlar (F1-08): yedek, geri yükleme, kaynaklar, sürüm.
   settings: {
     title: 'Ayarlar',

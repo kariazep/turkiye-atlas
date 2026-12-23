@@ -9,6 +9,8 @@
 // #/defterim                 → Defterim
 // #/pasaport                 → Pasaport (81 ilin damgası)
 // #/pasaport/<plaka>         → ilin pasaport sayfası
+// #/istatistik               → İstatistik (yıllara, bölgelere ve türlere göre sayılar)
+// #/ozet/<yıl>               → yıl özeti (1900–2100)
 // #/ara                      → Arama
 // #/ayarlar                  → Ayarlar (yedek, geri yükleme, sürüm)
 // #/kaynaklar                → Kaynaklar (veri kaynakları ve lisans atıfları)
@@ -17,6 +19,7 @@
 // #/sss                      → Sık sorulanlar
 
 import { PROVINCE_COUNT } from '../data/provinces';
+import { isSummaryYear } from './journal/dates';
 
 export const SECTIONS = ['gezilecek', 'lezzetler', 'mekanlar', 'alinir'] as const;
 export type Section = (typeof SECTIONS)[number];
@@ -36,6 +39,8 @@ export type Route =
   | { name: 'journal' }
   | { name: 'passport' }
   | { name: 'passportProvince'; plate: number }
+  | { name: 'stats' }
+  | { name: 'year'; year: number }
   | { name: 'search' }
   | { name: 'settings' }
   | { name: 'sources' }
@@ -52,6 +57,7 @@ export const ITINERARY_ROUTE: Route = Object.freeze({ name: 'itinerary' });
 export const CORRIDOR_ROUTE: Route = Object.freeze({ name: 'corridor' });
 export const JOURNAL_ROUTE: Route = Object.freeze({ name: 'journal' });
 export const PASSPORT_ROUTE: Route = Object.freeze({ name: 'passport' });
+export const STATS_ROUTE: Route = Object.freeze({ name: 'stats' });
 export const SEARCH_ROUTE: Route = Object.freeze({ name: 'search' });
 export const SETTINGS_ROUTE: Route = Object.freeze({ name: 'settings' });
 export const SOURCES_ROUTE: Route = Object.freeze({ name: 'sources' });
@@ -85,6 +91,12 @@ function parsePlate(value: string): number | undefined {
   }
   const plate = Number(value);
   return plate >= 1 && plate <= PROVINCE_COUNT ? plate : undefined;
+}
+
+// Yıl dört hanelidir ve özeti açılabilen aralıktadır.
+function parseYear(value: string): number | undefined {
+  const year = /^\d{4}$/.test(value) ? Number(value) : undefined;
+  return year !== undefined && isSummaryYear(year) ? year : undefined;
 }
 
 function decodeId(value: string): string | undefined {
@@ -123,6 +135,9 @@ export function parseRoute(hash: string): Route {
   if (raw === '/pasaport') {
     return PASSPORT_ROUTE;
   }
+  if (raw === '/istatistik') {
+    return STATS_ROUTE;
+  }
   if (raw === '/ara') {
     return SEARCH_ROUTE;
   }
@@ -145,6 +160,10 @@ export function parseRoute(hash: string): Route {
   if (parts[0] === 'pasaport' && parts.length === 2) {
     const passportPlate = parsePlate(parts[1]);
     return passportPlate === undefined ? NEARBY_ROUTE : { name: 'passportProvince', plate: passportPlate };
+  }
+  if (parts[0] === 'ozet' && parts.length === 2) {
+    const year = parseYear(parts[1]);
+    return year === undefined ? NEARBY_ROUTE : { name: 'year', year };
   }
   if (parts[0] !== 'il' || parts.length < 2 || parts.length > 4) {
     return NEARBY_ROUTE;
@@ -193,6 +212,10 @@ export function formatRoute(route: Route): string {
       return '#/pasaport';
     case 'passportProvince':
       return `#/pasaport/${route.plate}`;
+    case 'stats':
+      return '#/istatistik';
+    case 'year':
+      return `#/ozet/${route.year}`;
     case 'search':
       return '#/ara';
     case 'settings':
@@ -234,6 +257,8 @@ export function parentRoute(route: Route): Route {
     case 'corridor':
       return MAP_ROUTE;
     case 'passport':
+    case 'stats':
+    case 'year':
       return JOURNAL_ROUTE;
     case 'passportProvince':
       return PASSPORT_ROUTE;

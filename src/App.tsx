@@ -27,7 +27,9 @@ import { RecordScreen } from './screens/RecordScreen';
 import { SearchScreen } from './screens/SearchScreen';
 import { SettingsScreen } from './screens/SettingsScreen';
 import { SourcesScreen } from './screens/SourcesScreen';
+import { StatsScreen } from './screens/StatsScreen';
 import { WhatsNewScreen } from './screens/WhatsNewScreen';
+import { YearScreen } from './screens/YearScreen';
 
 // Uygulama kabuğu: defter, cihaz ayarları, konum, arama, Defterim, il sayfası ve harita durumu, gezinme, işaret sayfası ve tanıtım sağlayıcıları, durum çubuğu örtüsü ve geçerli ekran.
 // prefsController: main.tsx'in açılışta okuduğu ayarlar; verilmezse (testler) sağlayıcı kendisi kurar.
@@ -87,6 +89,12 @@ function CurrentScreen() {
   }
   if (route.name === 'passport') {
     return <PassportScreen />;
+  }
+  if (route.name === 'stats') {
+    return <StatsScreen />;
+  }
+  if (route.name === 'year') {
+    return <YearScreen year={route.year} />;
   }
   if (route.name === 'search') {
     return <SearchScreen />;
