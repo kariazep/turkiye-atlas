@@ -19,6 +19,7 @@
 // #/yerim/<tür>/<kimlik>     → kendi yerini düzenleme (tür: yer ya da mekan)
 // #/siralama/<tür>/<alt tür>  → türün sıralaması ("yer/kale", "lezzet/tatli")
 // #/siralama/liste/<kimlik>  → listenin sıralaması
+// #/yarisma                  → Yarışma (atlasın kayıtlarından 10 soru)
 // #/ara                      → Arama
 // #/ayarlar                  → Ayarlar (yedek, geri yükleme, sürüm)
 // #/kaynaklar                → Kaynaklar (veri kaynakları ve lisans atıfları)
@@ -65,6 +66,7 @@ export type Route =
   | { name: 'ownEdit'; type: OwnType; id: string }
   | ({ name: 'ranking' } & RankingKind)
   | { name: 'listRanking'; id: string }
+  | { name: 'quiz' }
   | { name: 'search' }
   | { name: 'settings' }
   | { name: 'sources' }
@@ -85,6 +87,7 @@ export const STATS_ROUTE: Route = Object.freeze({ name: 'stats' });
 export const TRIPS_ROUTE: Route = Object.freeze({ name: 'trips' });
 export const LISTS_ROUTE: Route = Object.freeze({ name: 'lists' });
 export const OWN_NEW_ROUTE: Route = Object.freeze({ name: 'ownNew' });
+export const QUIZ_ROUTE: Route = Object.freeze({ name: 'quiz' });
 export const SEARCH_ROUTE: Route = Object.freeze({ name: 'search' });
 export const SETTINGS_ROUTE: Route = Object.freeze({ name: 'settings' });
 export const SOURCES_ROUTE: Route = Object.freeze({ name: 'sources' });
@@ -192,6 +195,9 @@ export function parseRoute(hash: string): Route {
   }
   if (raw === '/yerim/yeni') {
     return OWN_NEW_ROUTE;
+  }
+  if (raw === '/yarisma') {
+    return QUIZ_ROUTE;
   }
   if (raw === '/ara') {
     return SEARCH_ROUTE;
@@ -303,6 +309,8 @@ export function formatRoute(route: Route): string {
       return `#/siralama/${route.kind}/${route.sub}`;
     case 'listRanking':
       return `#/siralama/liste/${encodeURIComponent(route.id)}`;
+    case 'quiz':
+      return '#/yarisma';
     case 'search':
       return '#/ara';
     case 'settings':
@@ -349,6 +357,7 @@ export function parentRoute(route: Route): Route {
     case 'trips':
     case 'lists':
     case 'ownNew':
+    case 'quiz':
       return JOURNAL_ROUTE;
     case 'ownEdit':
       // Üst ekranı kaydın sayfasıdır; ili adreste yazmadığı için onu ekran verir (OwnPlaceScreen).

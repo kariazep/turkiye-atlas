@@ -18,6 +18,11 @@ export function toUpperTr(value: string): string {
   return value.toLocaleUpperCase(TR_LOCALE);
 }
 
+// Türkçe kurala göre küçük harfe çevirir: İ → i, I → ı.
+export function toLowerTr(value: string): string {
+  return value.toLocaleLowerCase(TR_LOCALE);
+}
+
 // Karşılaştırma için katlanmış biçim. Türkçe kurala göre küçük harfe çevrilir (İ → i, I → ı), sonra ı → i;
 // böylece i, İ, ı, I aynı sayılır. Ayrıca ç, ğ, ö, ş, ü ve şapkalı â, î, û düz harfe iner (telefonda
 // "kofte" yazan "köfte"yi bulsun); kesme işaretleri atılır ("Amca'nın" → "amcanin"); baştaki ve sondaki

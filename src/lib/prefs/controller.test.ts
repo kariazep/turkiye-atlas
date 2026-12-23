@@ -430,6 +430,53 @@ describe('rota', () => {
   });
 });
 
+describe('yarışmanın en iyi sonucu', () => {
+  const start = async (saved: object, overrides: Partial<FileAdapter> = {}) => {
+    const memory = createMemoryAdapter({ [PREFS_FILE]: JSON.stringify(saved) });
+    const writeText = vi.fn(memory.writeText);
+    const prefs = createPrefsController({ ...memory, writeText, ...overrides });
+    return { prefs, writeText, saved: () => JSON.parse(memory.files.get(PREFS_FILE) ?? 'null') };
+  };
+
+  it('dosya yalnızca sonuç aşılınca yazılır; öteki alanlar durur', async () => {
+    const { prefs, writeText, saved } = await start({ ...recorded, quizBest: 7 });
+    await prefs.load();
+    await prefs.recordQuizScore(7);
+    await prefs.recordQuizScore(4);
+    expect(writeText).not.toHaveBeenCalled();
+    const work = prefs.recordQuizScore(9);
+    expect(prefs.getState()?.quizBest).toBe(9);
+    await work;
+    expect(writeText).toHaveBeenCalledTimes(1);
+    expect(saved()).toStrictEqual({ ...recorded, quizBest: 9 });
+  });
+
+  it('dosya okunmadan biten turun sonucu dosyadaki daha yüksek sonucu düşürmez', async () => {
+    const { prefs, saved } = await start({ ...recorded, quizBest: 8 });
+    await prefs.recordQuizScore(5);
+    expect(prefs.getState()?.quizBest).toBe(8);
+    expect(saved()).toStrictEqual({ ...recorded, quizBest: 8 });
+  });
+
+  it('yazılamasa da sonuç bu oturumda kalır, hata yukarı çıkmaz', async () => {
+    const { prefs } = await start(recorded, { writeText: failing });
+    await prefs.load();
+    await expect(prefs.recordQuizScore(6)).resolves.toBeUndefined();
+    expect(prefs.getState()?.quizBest).toBe(6);
+  });
+
+  it('yedek dosyasına girmez', async () => {
+    const { prefs, saved } = await start({ schemaVersion: 1, quizBest: 8 });
+    const { deps, written } = exporterDeps();
+    await takeBackup(journal, TODAY, TEXTS, deps, prefs.recordBackup);
+    expect(written).toEqual([serializeJournal(journal)]);
+    expect(written[0]).not.toContain('quizBest');
+    await prefs.load();
+    expect(prefs.getState()?.quizBest).toBe(8);
+    expect(saved().quizBest).toBe(8);
+  });
+});
+
 // Tarihi gerçek ayar denetleyicisiyle yazar; settle() bütün yazmaların bitmesini bekler.
 function recorder(overrides: Partial<FileAdapter> = {}) {
   const memory = createMemoryAdapter();

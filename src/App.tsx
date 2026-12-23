@@ -12,6 +12,7 @@ import { OwnDraftProvider } from './lib/ownDrafts';
 import type { PrefsController } from './lib/prefs/controller';
 import { PrefsProvider } from './lib/prefs/react';
 import { ProvinceViewProvider } from './lib/provinceViewState';
+import { QuizProvider } from './lib/quizState';
 import { SearchProvider } from './lib/searchState';
 import { CorridorScreen } from './screens/CorridorScreen';
 import { FaqScreen } from './screens/FaqScreen';
@@ -28,6 +29,7 @@ import { ProvincePassportScreen } from './screens/ProvincePassportScreen';
 import { ProvinceScreen } from './screens/ProvinceScreen';
 import { ProvincesScreen } from './screens/ProvincesScreen';
 import { ListRankingScreen, RankingScreen } from './screens/RankingScreen';
+import { QuizScreen } from './screens/QuizScreen';
 import { RecordScreen } from './screens/RecordScreen';
 import { SearchScreen } from './screens/SearchScreen';
 import { SettingsScreen } from './screens/SettingsScreen';
@@ -39,6 +41,7 @@ import { WhatsNewScreen } from './screens/WhatsNewScreen';
 import { YearScreen } from './screens/YearScreen';
 
 // Uygulama kabuğu: defter, cihaz ayarları, konum, arama, Defterim, il sayfası ve harita durumu, kendi yerin taslakları, gezinme, işaret sayfası ve tanıtım sağlayıcıları, durum çubuğu örtüsü ve geçerli ekran.
+// Uygulama kabuğu: defter, cihaz ayarları, konum, arama, Defterim, il sayfası, harita ve yarışma durumu, gezinme, işaret sayfası ve tanıtım sağlayıcıları, durum çubuğu örtüsü ve geçerli ekran.
 // prefsController: main.tsx'in açılışta okuduğu ayarlar; verilmezse (testler) sağlayıcı kendisi kurar.
 export function App({ prefsController }: { prefsController?: PrefsController }) {
   // Android geri tuşu; etkiler sunucu tarafı çizimde çalışmaz, StrictMode'un çift çağrısını temizlik karşılar.
@@ -61,6 +64,16 @@ export function App({ prefsController }: { prefsController?: PrefsController }) 
                       </MarkSheetProvider>
                     </NavigationProvider>
                   </OwnDraftProvider>
+                  <NavigationProvider>
+                    <MarkSheetProvider>
+                      <IntroProvider>
+                        <StatusBarScrim />
+                        <QuizProvider>
+                          <CurrentScreen />
+                        </QuizProvider>
+                      </IntroProvider>
+                    </MarkSheetProvider>
+                  </NavigationProvider>
                 </MapViewProvider>
               </ProvinceViewProvider>
             </JournalViewProvider>
@@ -128,6 +141,9 @@ function CurrentScreen() {
   }
   if (route.name === 'listRanking') {
     return <ListRankingScreen key={route.id} id={route.id} />;
+  }
+  if (route.name === 'quiz') {
+    return <QuizScreen />;
   }
   if (route.name === 'search') {
     return <SearchScreen />;

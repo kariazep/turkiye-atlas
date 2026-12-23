@@ -53,11 +53,12 @@ export interface PrefsApi {
   addRecentSearch: PrefsController['addRecentSearch'];
   clearRecentSearches: PrefsController['clearRecentSearches'];
   editRoute: PrefsController['editRoute'];
+  recordQuizScore: PrefsController['recordQuizScore'];
 }
 
 export function usePrefs(): PrefsApi {
   const controller = useContext(PrefsContext);
   const prefs = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState);
-  const { recordBackup, setAppearance, markIntroSeen, addRecentSearch, clearRecentSearches, editRoute } = controller;
-  return { prefs, recordBackup, setAppearance, markIntroSeen, addRecentSearch, clearRecentSearches, editRoute };
+  const { recordBackup, setAppearance, markIntroSeen, addRecentSearch, clearRecentSearches, editRoute, recordQuizScore } = controller;
+  return { prefs, recordBackup, setAppearance, markIntroSeen, addRecentSearch, clearRecentSearches, editRoute, recordQuizScore };
 }
