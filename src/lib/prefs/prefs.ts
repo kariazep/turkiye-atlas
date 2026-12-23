@@ -1,9 +1,10 @@
 // Cihaz ayarları (ayarlar.json): saf işlevler. Dosya son yedeğin gününü ve o anki defterin özetini, görünüm
-// seçimlerini, tanıtımın görüldüğünü ve son aramaları tutar. Son aramalar kişisel içeriktir: yalnızca telefonda
-// durur; dosya yedeğe girmez. Anlaşılmayan içerik hata değildir: geçersiz alan tek başına atılır, bozuk dosya boş ayar
+// seçimlerini, tanıtımın görüldüğünü, son aramaları ve Rotam'ı (savedRoute.ts) tutar. Son aramalar ve rota kişisel
+// içeriktir: yalnızca telefonda durur; dosya yedeğe girmez. Anlaşılmayan içerik hata değildir: geçersiz alan tek başına atılır, bozuk dosya boş ayar
 // sayılır, sonraki yazmada dosya baştan yazılır.
 import { isCalendarDate, serializeJournal, type Journal } from '../journal/model';
 import { foldTr, queryWords } from '../search';
+import { EMPTY_ROUTE, parseSavedRoute, type SavedRoute } from './savedRoute';
 
 export interface BackupRecord {
   // Yedeğin alındığı (ya da geri yüklendiği) yerel gün (YYYY-AA-GG).
@@ -48,6 +49,8 @@ export interface Prefs {
   readonly introSeen?: true;
   // En yenisi başta; boşsa yoktur, okurken recentSearchesOf kullanılır.
   readonly recentSearches?: readonly string[];
+  // Durağı yoksa alan da yoktur; okurken routeOf kullanılır.
+  readonly route?: SavedRoute;
 }
 
 export const EMPTY_PREFS: Prefs = Object.freeze({ schemaVersion: 1 });
@@ -129,6 +132,18 @@ function parseRecentSearches(value: unknown): string[] {
     : [];
 }
 
+// Rotam; ayarlar okunmamışken (null) ve durak yokken boş rota.
+export function routeOf(prefs: Prefs | null): SavedRoute {
+  return prefs?.route ?? EMPTY_ROUTE;
+}
+
+// Durağı kalmayan rota alanı bütünüyle kaldırır.
+export function withRoute(prefs: Prefs, route: SavedRoute): Prefs {
+  const next: Omit<Prefs, 'route'> & { route?: SavedRoute } = { ...prefs };
+  delete next.route;
+  return route.stops.length > 0 ? { ...next, route } : next;
+}
+
 function parseBackupRecord(value: unknown): BackupRecord | null {
   if (!isObject(value)) {
     return null;
@@ -174,10 +189,11 @@ export function parsePrefs(text: string): Prefs {
     ...(backup ? { backup } : {}),
     ...(value.introSeen === true ? { introSeen: true } : {}),
   };
-  return withRecentSearches(withAppearance(prefs, parseAppearance(value.appearance)), parseRecentSearches(value.recentSearches));
+  const chosen = withRecentSearches(withAppearance(prefs, parseAppearance(value.appearance)), parseRecentSearches(value.recentSearches));
+  return withRoute(chosen, parseSavedRoute(value.route));
 }
 
-// Varsayılan görünüm değerleri ve boş arama listesi yazılmaz (JSON.stringify undefined alanı atlar).
+// Varsayılan görünüm değerleri, boş arama listesi ve boş rota yazılmaz (JSON.stringify undefined alanı atlar).
 export function serializePrefs(prefs: Prefs): string {
   const chosen = Object.entries(appearanceOf(prefs)).filter(
     ([key, value]) => value !== DEFAULT_APPEARANCE[key as keyof Appearance],
@@ -188,6 +204,7 @@ export function serializePrefs(prefs: Prefs): string {
     appearance: chosen.length > 0 ? Object.fromEntries(chosen) : undefined,
     introSeen: prefs.introSeen,
     recentSearches: recentSearchesOf(prefs).length > 0 ? prefs.recentSearches : undefined,
+    route: prefs.route,
   };
   return `${JSON.stringify(file, null, 2)}\n`;
 }

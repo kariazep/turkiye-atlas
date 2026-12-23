@@ -5,14 +5,16 @@ import { EmptyArt } from '../components/EmptyArt';
 import { RecordIcon } from '../components/RecordIcon';
 import { RecordRow } from '../components/RecordRow';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
+import { stopsOf } from '../data/atlas/stops';
 import { provinces } from '../data/provinces';
 import { journalCounters, journalEntries, wishEntries, type JournalEntry, type WishEntry } from '../lib/journal/derived';
 import { todayIso } from '../lib/journal/model';
 import { useJournal } from '../lib/journal/react';
 import { JOURNAL_LISTS, openList, useJournalView } from '../lib/journalViewState';
 import { Link } from '../lib/navigation';
+import { routeOf } from '../lib/prefs/prefs';
 import { usePrefs } from '../lib/prefs/react';
-import { PROVINCES_ROUTE, SETTINGS_ROUTE, sectionForType, type RecordType } from '../lib/route';
+import { ITINERARY_ROUTE, PROVINCES_ROUTE, SETTINGS_ROUTE, sectionForType, type RecordType } from '../lib/route';
 import { KIND_FILTERS, type KindFilter } from '../lib/search';
 import { formatDateTr } from '../lib/turkish';
 import { strings } from '../strings';
@@ -81,9 +83,12 @@ export function JournalScreen() {
               {(entry) => <VisitedRow key={entry.key} entry={entry} />}
             </FilteredList>
           ) : (
-            <FilteredList items={wished} kind={view.kind} empty={<EmptyWishes />} label={strings.journal.lists.wished}>
-              {(entry) => <WishedRow key={entry.key} entry={entry} />}
-            </FilteredList>
+            <>
+              {wished.length > 0 ? <ItineraryLink stops={stopsOf(routeOf(prefs).stops).length} /> : null}
+              <FilteredList items={wished} kind={view.kind} empty={<EmptyWishes />} label={strings.journal.lists.wished}>
+                {(entry) => <WishedRow key={entry.key} entry={entry} />}
+              </FilteredList>
+            </>
           )}
           {/* Dosya okunamadıysa defter boş görünür; yedekle karşılaştırmak yanlış bilgi verir. */}
           {notice === 'load-failed' ? null : (
@@ -168,6 +173,20 @@ function WishedRow({ entry }: { entry: WishEntry }) {
       markable
       wrapMeta
     />
+  );
+}
+
+// İsteklerden kurulan rotaya giden bağlantı: "Rotam (6 durak)".
+function ItineraryLink({ stops }: { stops: number }) {
+  return (
+    <p className="px-margin pb-3">
+      <Link
+        to={ITINERARY_ROUTE}
+        className="inline-flex min-h-touch-min min-w-touch-min items-center font-sans text-body font-semibold text-accent"
+      >
+        {strings.itinerary.journalLink(stops)}
+      </Link>
+    </p>
   );
 }
 

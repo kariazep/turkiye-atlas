@@ -19,6 +19,7 @@ import type { BackupError } from './lib/backup/backup';
 import type { JournalNotice, UndoLabel } from './lib/journal/controller';
 import type { JournalList } from './lib/journalViewState';
 import type { MarkAction } from './lib/map/zoom';
+import type { RouteStart } from './lib/prefs/savedRoute';
 import type { StatusFilter } from './lib/search';
 import type { MatchTier } from './lib/searchCore';
 import type { RecordType, Section } from './lib/route';
@@ -450,6 +451,47 @@ export const strings = {
     mergedStopsMark: (first: number) => `${first}+`,
     // Ölçek çubuğu: "500 m", "5 km".
     scale: (meters: number) => (meters < 1000 ? `${meters} m` : `${meters / 1000} km`),
+  },
+  // Rotam: isteklerden kurulan tek rota.
+  itinerary: {
+    title: 'Rotam',
+    // "6 durak · kuş uçuşu 204 km"; ekranın üst etiketinde büyük harfle. Tek durakta uzaklık yoktur (null).
+    summary: (stops: number, distance: string | null) =>
+      `${stops} durak${distance === null ? '' : `${SEPARATOR}kuş uçuşu ${distance}`}`,
+    // Harita sekmesindeki satırda, durak yokken.
+    none: 'Boş',
+    // Defterim'de İstediklerim'in başındaki bağlantı: "Rotam (6 durak)".
+    journalLink: (stops: number) => (stops === 0 ? 'Rotam' : `Rotam (${stops} durak)`),
+    startLabel: 'Başlangıç',
+    starts: { here: 'Bulunduğum yer', first: 'İlk durak' } satisfies Record<RouteStart, string>,
+    sort: 'Yeniden sırala',
+    listLabel: 'Duraklar',
+    // Durağın bir öncekine uzaklığı: "4,2 km sonra".
+    leg: (distance: string) => `${distance} sonra`,
+    moveUp: (name: string) => `${name}: yukarı taşı`,
+    moveDown: (name: string) => `${name}: aşağı taşı`,
+    openInMaps: "Google Haritalar'da aç",
+    // "1. bölüm: 1 ile 10. duraklar", "2. bölüm: 11. durak".
+    linkPart: (part: number, from: number, to: number) =>
+      `${part}. bölüm: ${from === to ? `${to}. durak` : `${from} ile ${to}. duraklar`}`,
+    addStops: 'İstediklerimden durak ekle',
+    removeVisited: 'Gidilenleri çıkar',
+    empty: 'Rotan boş. İstediklerinden durak ekle.',
+    straightLine: 'Uzaklıklar kuş uçuşudur. Yolu ve süreyi Google Haritalar hesaplar.',
+    lineNote: 'Kesikli çizgi durakları sırasıyla bağlar; yol değildir.',
+    // Durak seçimi sayfası.
+    sheetTitle: 'Durak seç',
+    // Başlığı büyük harfle yazılır: "ROTADAKİLER".
+    inRoute: 'Rotadakiler',
+    add: 'Ekle',
+    remove: 'Çıkar',
+    addLabel: (name: string) => `${name}: rotaya ekle`,
+    removeLabel: (name: string) => `${name}: rotadan çıkar`,
+    close: 'Kapat',
+    unlocated: 'Lezzetler ve haritada yeri olmayan mekânlar rotaya eklenemez.',
+    full: (max: number) => `Rota en çok ${max} durak alır.`,
+    noWishes:
+      "İstek listende haritada yeri olan kayıt yok. Bir yerin ya da mekânın dairesine dokunup İstiyorum'u seç.",
   },
   journal: {
     title: 'Defterim',

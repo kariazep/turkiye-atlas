@@ -1,5 +1,6 @@
 // Google Haritalar bağlantıları (resmî "Maps URLs" arama ve yol tarifi biçimleri; API anahtarı gerekmez) ve
 // herhangi bir harita uygulamasının açabildiği ortak konum adresi. Uygulama bu adreslere istek yapmaz; bağlantı dokunulunca dış uygulamada ya da yeni sekmede açılır.
+import type { Coordinates } from './distance.ts';
 
 const MAPS_SEARCH_BASE = 'https://www.google.com/maps/search/?api=1&query=';
 const MAPS_DIRECTIONS_BASE = 'https://www.google.com/maps/dir/?api=1&destination=';
@@ -16,6 +17,23 @@ export function buildMapsSearchUrl(query: string): string {
 // Ulaşım türü (travelmode) da verilmez; seçim Haritalar'a bırakılır.
 export function buildMapsDirectionsUrl(query: string): string {
   return MAPS_DIRECTIONS_BASE + encodeURIComponent(query);
+}
+
+// Çok duraklı bağlantının taşıdığı en çok durak: varış ve 9 ara durak (Google'ın sınırı; mobil tarayıcıda 3 ara durak).
+export const MAX_STOPS_PER_LINK = 10;
+
+// Rotanın bir bölümü, verilen durak sırasıyla: sonuncusu varış, öncekiler ara duraktır. fromFirst: ilk durak başlangıçtır;
+// değilse başlangıç yazılmaz ve Google Haritalar cihazın kendi konumunu kullanır. Yalnızca durakların koordinatı yazılır;
+// uygulamanın bildiği konum bu işleve verilmez.
+export function buildMapsRouteUrl(stops: readonly Coordinates[], fromFirst: boolean): string {
+  const points = stops.map(({ lat, lon }) => `${coordinateText(lat)},${coordinateText(lon)}`);
+  const origin = fromFirst && points.length > 1 ? points.shift() : undefined;
+  const destination = points.pop() ?? '';
+  return [
+    MAPS_DIRECTIONS_BASE + encodeURIComponent(destination),
+    ...(points.length > 0 ? [`waypoints=${encodeURIComponent(points.join('|'))}`] : []),
+    ...(origin === undefined ? [] : [`origin=${encodeURIComponent(origin)}`]),
+  ].join('&');
 }
 
 // Yer ya da mekân için arama metni: "<ad>, <ilçe>, <il>"; ilçe Merkez ise atlanır.

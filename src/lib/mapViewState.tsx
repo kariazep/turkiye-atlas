@@ -14,6 +14,8 @@ export interface MapViewState {
   readonly sectionViews: Readonly<Partial<Record<Section, ViewMode>>>;
   // Yakınımda'nın görünümü.
   readonly nearbyView: ViewMode;
+  // Rotam'ın görünümü.
+  readonly itineraryView: ViewMode;
   // Harita sekmesinde seçili ilin plakası; null: Türkiye'nin tamamı.
   readonly mapProvince: number | null;
 }
@@ -22,6 +24,7 @@ export const INITIAL_MAP_VIEW: MapViewState = Object.freeze({
   zooms: Object.freeze({}),
   sectionViews: Object.freeze({}),
   nearbyView: 'list',
+  itineraryView: 'list',
   mapProvince: null,
 });
 
@@ -31,6 +34,7 @@ export interface MapViewStore {
   setZoom: (mapId: string, zoom: ZoomState) => void;
   setSectionView: (section: Section, mode: ViewMode) => void;
   setNearbyView: (mode: ViewMode) => void;
+  setItineraryView: (mode: ViewMode) => void;
   setMapProvince: (plate: number | null) => void;
 }
 
@@ -66,6 +70,11 @@ export function createMapViewStore(): MapViewStore {
         update({ ...state, nearbyView: mode });
       }
     },
+    setItineraryView: (mode) => {
+      if (state.itineraryView !== mode) {
+        update({ ...state, itineraryView: mode });
+      }
+    },
     setMapProvince: (plate) => {
       if (state.mapProvince !== plate) {
         update({ ...state, mapProvince: plate });
@@ -96,6 +105,6 @@ export type MapViewApi = MapViewState & Omit<MapViewStore, 'getState' | 'subscri
 export function useMapView(): MapViewApi {
   const store = useContext(MapViewContext);
   const state = useSyncExternalStore(store.subscribe, store.getState, store.getState);
-  const { setZoom, setSectionView, setNearbyView, setMapProvince } = store;
-  return { ...state, setZoom, setSectionView, setNearbyView, setMapProvince };
+  const { setZoom, setSectionView, setNearbyView, setItineraryView, setMapProvince } = store;
+  return { ...state, setZoom, setSectionView, setNearbyView, setItineraryView, setMapProvince };
 }

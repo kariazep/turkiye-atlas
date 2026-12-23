@@ -10,6 +10,7 @@ describe('parseRoute / formatRoute', () => {
       NEARBY,
       PROVINCES,
       { name: 'map' },
+      { name: 'itinerary' },
       { name: 'journal' },
       { name: 'search' },
       { name: 'settings' },
@@ -172,6 +173,17 @@ describe('Harita rotası', () => {
 
   it('Harita üst düzey ekrandır; mantıksal üstü ana ekrandır (Yakınımda)', () => {
     expect(parentRoute({ name: 'map' })).toEqual(NEARBY);
+  });
+});
+
+describe('Rotam rotası', () => {
+  it('#/rotam ayrıştırılır ve yazılır; mantıksal üstü Harita’dır', () => {
+    expect(parseRoute('#/rotam')).toEqual({ name: 'itinerary' });
+    expect(formatRoute({ name: 'itinerary' })).toBe('#/rotam');
+    expect(parentRoute({ name: 'itinerary' })).toEqual({ name: 'map' });
+    for (const hash of ['#/rotam/', '#/rotam/1', '#/Rotam', '#rotam']) {
+      expect(parseRoute(hash), hash).toEqual(NEARBY);
+    }
   });
 });
 

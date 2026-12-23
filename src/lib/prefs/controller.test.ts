@@ -8,6 +8,7 @@ import { CURRENT_FILE, createJournalStorage, createMemoryAdapter, type FileAdapt
 import { restoreAndRecord, takeBackup } from './backupActions';
 import { PREFS_FILE, createPrefsController } from './controller';
 import { EMPTY_PREFS, backupStatus, fingerprint, parsePrefs, type Prefs } from './prefs';
+import { addStop, moveStop, removeStops, type RouteContext } from './savedRoute';
 
 const TODAY = '2026-12-22';
 const NOTE = 'Örnek not.';
@@ -355,6 +356,77 @@ describe('son aramalar', () => {
     await Promise.all(pending);
     expect(book.getState().journal).toStrictEqual(journal);
     expect(saved()).toStrictEqual({ ...recorded, recentSearches: ['gizli sorgu'] });
+  });
+});
+
+describe('rota', () => {
+  const [A, B, C, GONE] = ['yer:a', 'yer:b', 'mekan:c', 'yer:artik-yok'];
+  const context: RouteContext = { valid: new Set([A, B, C]), sort: (stops) => [...stops].sort() };
+  const start = async (saved: object | null, overrides: Partial<FileAdapter> = {}) => {
+    const memory = createMemoryAdapter(saved ? { [PREFS_FILE]: JSON.stringify(saved) } : {});
+    const writeText = vi.fn(memory.writeText);
+    const prefs = createPrefsController({ ...memory, writeText, ...overrides });
+    await prefs.load();
+    return { prefs, writeText, saved: () => JSON.parse(memory.files.get(PREFS_FILE) ?? 'null') };
+  };
+
+  it('işlem durumu hemen değiştirir, sonra dosyayı yazar; son durak çıkınca alan dosyadan kalkar', async () => {
+    const { prefs, saved } = await start(recorded);
+    const work = prefs.editRoute((route) => addStop(route, B, context));
+    expect(prefs.getState()?.route).toStrictEqual({ stops: [B] });
+    expect(saved()).toStrictEqual(recorded);
+    await work;
+    await prefs.editRoute((route) => addStop(route, A, context));
+    expect(saved()).toStrictEqual({ ...recorded, route: { stops: [A, B] } });
+    await prefs.editRoute((route) => moveStop(route, B, -1, context));
+    expect(saved()).toStrictEqual({ ...recorded, route: { stops: [B, A], manual: true } });
+    await prefs.editRoute((route) => removeStops(route, [A, B], context));
+    expect(saved()).toStrictEqual(recorded);
+    expect(prefs.getState()).toStrictEqual(recorded);
+  });
+
+  it('atlasta kalmayan anahtarı yalnızca rota işlemi düşürür: tema, arama ve yedek kaydı dokunmaz', async () => {
+    const { prefs, saved } = await start({ schemaVersion: 1, route: { stops: [GONE, B] } });
+    await prefs.setAppearance({ theme: 'dark' });
+    await prefs.addRecentSearch('palu');
+    await prefs.recordBackup(journal, TODAY);
+    expect(saved().route).toStrictEqual({ stops: [GONE, B] });
+    await prefs.editRoute((route) => addStop(route, C, context));
+    expect(saved().route).toStrictEqual({ stops: [C, B] });
+  });
+
+  it('okunamayan dosyaya yazılmaz; okununca bekleyen işlem dosyadaki rotaya uygulanır', async () => {
+    const file = { broken: true };
+    const inFile = { ...recorded, route: { stops: [B], start: 'first' } };
+    const { prefs, writeText, saved } = await start(inFile, {
+      readText: () => (file.broken ? failing() : Promise.resolve(JSON.stringify(inFile))),
+    });
+    await prefs.editRoute((route) => addStop(route, A, context));
+    expect(prefs.getState()?.route).toStrictEqual({ stops: [A] });
+    expect(writeText).not.toHaveBeenCalled();
+    expect(saved()).toStrictEqual(inFile);
+    file.broken = false;
+    await prefs.load();
+    expect(prefs.getState()?.route).toStrictEqual({ stops: [A, B], start: 'first' });
+    expect(saved()).toStrictEqual({ ...recorded, route: { stops: [A, B], start: 'first' } });
+  });
+
+  it('yedek dosyasında rota yoktur; geri yükleme rotayı değiştirmez', async () => {
+    const { prefs, saved } = await start({ schemaVersion: 1, route: { stops: [B] } });
+    const { deps, written } = exporterDeps();
+    await takeBackup(journal, TODAY, TEXTS, deps, prefs.recordBackup);
+    expect(written).toEqual([serializeJournal(journal)]);
+    expect(written[0]).not.toMatch(/route|stops|yer:b/);
+
+    const book = createJournalController({ storage: createJournalStorage(createMemoryAdapter()), initialState: readyState(EMPTY_JOURNAL) });
+    const pending: Promise<void>[] = [];
+    await restoreAndRecord(journal, TODAY, book.replaceJournal, (of, on) => {
+      const work = prefs.recordBackup(of, on);
+      pending.push(work);
+      return work;
+    });
+    await Promise.all(pending);
+    expect(saved()).toStrictEqual({ ...recorded, route: { stops: [B] } });
   });
 });
 

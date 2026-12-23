@@ -15,14 +15,15 @@ export interface NearbyItem {
 }
 
 // Sıralamanın ad karşılaştırması için kaydın adını ve koordinatını dışarı taşır.
-interface LocatedEntry {
+export interface LocatedEntry {
   name: string;
   lat: number;
   lon: number;
   entry: NearbyRecord;
 }
 
-function locatedEntries(source: Readonly<Record<number, AtlasFile>>): LocatedEntry[] {
+// Koordinatı olan ve kapanmamış bütün kayıtlar, il sırasıyla.
+export function locatedEntries(source: Readonly<Record<number, AtlasFile>> = atlasByPlate): LocatedEntry[] {
   const result: LocatedEntry[] = [];
   for (const atlas of Object.values(source)) {
     const plate = atlas.province;
