@@ -364,6 +364,10 @@ export const strings = {
     unknownDate: UNKNOWN_DATE,
     // Formda tarih alanının altındaki çip: seçiliyken ziyaretin tarihi bilinmiyordur.
     noDate: 'Tarihini hatırlamıyorum',
+    // Ziyaretin gezisi; yalnızca gezi varken. İlk seçenek tarihin verdiği gezidir, yoksa undefined.
+    tripLabel: 'GEZİ',
+    tripByDate: (name: string | undefined) => `${name ?? 'Geziye bağlı değil'} (tarihe göre)`,
+    noTrip: 'Hiçbiri',
     noteLabel: 'NOT',
     notePlaceholder: 'Kısa bir not düş',
     // İşaret sayfası.
@@ -799,6 +803,32 @@ export const strings = {
     unnamed: 'Gezi',
     notFound: 'Bu gezi bulunamadı.',
     openTrips: "Geziler'i aç",
+    days: 'Gün',
+    // Gün bölümünün başlığı: "1. GÜN · 12.07.2026 · TRABZON"; gezinin aralığı dışındaki günde "20.07.2026 · RİZE".
+    // En çok üç il adı yazılır.
+    dayLabel: (dayOfTrip: number | undefined, date: string, provinceNames: readonly string[]) => {
+      const names = provinceNames.slice(0, 3).map(toUpperTr).join(', ');
+      const rest = provinceNames.length - 3;
+      return [
+        ...(dayOfTrip === undefined ? [] : [`${dayOfTrip}. GÜN`]),
+        date,
+        rest > 0 ? `${names} ve ${rest} il daha` : names,
+      ].join(SEPARATOR);
+    },
+    unknownDayLabel: 'TARİHİ BİLİNMEYEN',
+    noVisits: 'Bu gezide henüz kaydın yok.',
+    // Tarihsiz ziyaretleri bağlama: düğme ve açtığı sayfanın başlığı aynıdır.
+    undatedTitle: 'Tarihsiz ziyaret ekle',
+    // Başlığı büyük harfle yazılır: "BU GEZİDEKİLER".
+    linked: 'Bu gezidekiler',
+    link: 'Ekle',
+    unlink: 'Çıkar',
+    linkLabel: (name: string) => `${name}: geziye ekle`,
+    unlinkLabel: (name: string) => `${name}: geziden çıkar`,
+    // Aynı kaydın notsuz tarihsiz ziyaretlerini ayırır.
+    visitNumber: (number: number) => `${number}. ziyaret`,
+    noneToLink: 'Bağlanacak tarihsiz ziyaret kalmadı.',
+    close: 'Kapat',
     form: {
       editTitle: 'Geziyi düzenle',
       name: 'AD',

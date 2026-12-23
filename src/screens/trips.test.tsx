@@ -471,7 +471,7 @@ describe('formdan çıkış', () => {
 describe('gezi sayfası ve düzenleme', () => {
   it('tarih, ad ve “Düzenle”; Defterim sekmesi etkindir', () => {
     start(`#/gezi/${karadeniz}`);
-    expect([texts('h1'), shown()]).toEqual([['Karadeniz 2026'], '12 – 16.07.2026Karadeniz 2026Düzenle']);
+    expect([texts('h1'), all('header')[0].textContent]).toEqual([['Karadeniz 2026'], '12 – 16.07.2026Karadeniz 2026Düzenle']);
     const active = all('nav')[0].descendants().filter(({ attributes }) => attributes.get('aria-current') === 'page');
     expect(active.map(({ textContent }) => textContent)).toEqual(['Defterim']);
   });

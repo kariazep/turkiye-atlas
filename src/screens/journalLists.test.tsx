@@ -228,10 +228,10 @@ describe('bölüm seçici', () => {
     const view = createJournalViewStore();
     journalScreen(open(MIXED), view);
     clickText('İstediklerim');
-    expect(view.getState()).toEqual({ section: 'wished', kind: 'all', listKind: null, trips: { mode: 'timeline', month: null, rowLimit: 60 } });
+    expect(view.getState()).toEqual({ section: 'wished', kind: 'all', listKind: null, trips: { mode: 'timeline', month: null, rowLimit: 60 }, tripRows: {} });
     expect(storage.setItem).not.toHaveBeenCalled();
     expect(createJournalViewStore().getState()).toEqual(INITIAL_JOURNAL_VIEW);
-    expect(INITIAL_JOURNAL_VIEW).toEqual({ section: null, kind: 'all', listKind: null, trips: { mode: 'timeline', month: null, rowLimit: 60 } });
+    expect(INITIAL_JOURNAL_VIEW).toEqual({ section: null, kind: 'all', listKind: null, trips: { mode: 'timeline', month: null, rowLimit: 60 }, tripRows: {} });
   });
 
   it('depo yalnızca değişiklikte haber verir', () => {
