@@ -45,8 +45,8 @@ export function listsOfRecord(journal: Journal, key: string): OwnList[] {
   return ownLists(journal).filter(({ items = [] }) => items.includes(key));
 }
 
-// Listenin öğeleri; kimlik bilinmiyorsa undefined.
-function itemsOf(journal: Journal, id: string): readonly string[] | undefined {
+// Listenin öğelerinin anahtarları, kaynakta bulunmayanlar dahil; kimlik bilinmiyorsa undefined.
+export function itemsOf(journal: Journal, id: string): readonly string[] | undefined {
   if (id === AGAIN_LIST) {
     return Object.keys(journal.entries).filter((key) => journal.entries[key].again === true);
   }

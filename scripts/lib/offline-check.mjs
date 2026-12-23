@@ -41,6 +41,17 @@ export const ALLOWED_URLS = [
     prefix: 'https://github.com/kariazep/turkiye-atlas/issues/new',
     reason: '"Hata bildir" dış bağlantısı; yalnızca dokununca sistem tarayıcısında açılır (src/lib/report.ts)',
   },
+  // Aşağıdaki ikisinin devamı olamaz: dizgi adresin kendisidir.
+  {
+    prefix: 'http://www.topografix.com/GPX/1/1',
+    rest: /^$/,
+    reason: 'GPX 1.1 ad alanı adı; dışa verilen harita dosyasına metin olarak yazılır, istek yapılmaz (src/lib/export/gpx.ts)',
+  },
+  {
+    prefix: 'https://opendatacommons.org/licenses/odbl/1-0/',
+    rest: /^$/,
+    reason: 'ODbL lisansının adresi; dışa verilen harita dosyasına telif olarak yazılır, istek yapılmaz (src/lib/export/gpx.ts)',
+  },
 ];
 
 // Aranan ağ API'leri. Önünde tanımlayıcı harfi olmayan geçişler sayılır ("prefetch(" sayılmaz, "window.fetch(" sayılır).

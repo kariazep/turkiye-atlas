@@ -64,6 +64,9 @@ const PURE_MODULES = [
   '/src/lib/discover.ts',
   '/src/lib/excerpt.ts',
   '/src/lib/export/csv.ts',
+  '/src/lib/export/gpx.ts',
+  '/src/lib/export/pointSets.ts',
+  '/src/lib/export/setIds.ts',
   '/src/lib/itinerary.ts',
   '/src/lib/journal/keys.ts',
   '/src/lib/journal/lists.ts',
@@ -267,6 +270,17 @@ describe('konum saklanmaz', () => {
       const path = `/src/lib/journal/${name}.ts`;
       for (const specifier of importsOf(sources[path])) {
         expect(specifier, path).not.toMatch(/prefs|appearance|screens|components|react|capacitor|storage|controller/i);
+      }
+    }
+  });
+
+  it('dışa aktarmanın çekirdeği saf modüller listesindedir; ayarları, ekranları ve cihaz katmanını içe aktarmaz', () => {
+    const paths = Object.keys(sources).filter((path) => path.startsWith('/src/lib/export/') && !/\.testHelper\./.test(path));
+    expect(paths.length).toBeGreaterThan(2);
+    expect(paths.filter((path) => !PURE_MODULES.includes(path))).toEqual([]);
+    for (const path of paths) {
+      for (const specifier of importsOf(sources[path])) {
+        expect(specifier, path).not.toMatch(/prefs|location|screens|components|react|capacitor|storage|controller/i);
       }
     }
   });
