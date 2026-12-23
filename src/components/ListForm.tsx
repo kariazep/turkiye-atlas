@@ -26,9 +26,13 @@ export function ListForm({ list, onSave, onClosing, onClosed }: ListFormProps) {
   const [initial] = useState<ListInfo>(() => ({ name: list?.name ?? '', color: list?.color ?? nextListColor(journal) }));
   const [name, setName] = useState(initial.name);
   const [color, setColor] = useState(initial.color);
+  const [nameTouched, setNameTouched] = useState(false);
   const problemId = useId();
   const isBlank = name.trim() === '';
   const isTaken = !isBlank && isListNameTaken(journal, name, list?.id);
+  // Hiç dokunulmamış boş form uyarıyla açılmaz.
+  const isMissing = isBlank && (nameTouched || color !== initial.color);
+  const problem = isTaken ? text.form.nameTaken : isMissing ? text.form.nameMissing : undefined;
   return (
     <FormSheet
       title={list ? text.form.editTitle : text.create}
@@ -49,15 +53,20 @@ export function ListForm({ list, onSave, onClosing, onClosed }: ListFormProps) {
           label={text.form.name}
           value={name}
           maxLength={MAX_LIST_NAME_LENGTH}
-          onChange={setName}
-          invalid={isTaken}
-          describedBy={isTaken ? problemId : undefined}
+          onChange={(value) => {
+            setNameTouched(true);
+            setName(value);
+          }}
+          invalid={problem !== undefined}
+          describedBy={problem && problemId}
         />
-        {isTaken ? (
-          <p id={problemId} className="font-sans text-meta text-ink">
-            {text.form.nameTaken}
-          </p>
-        ) : null}
+        <div aria-live="polite">
+          {problem ? (
+            <p id={problemId} className="font-sans text-meta text-ink">
+              {problem}
+            </p>
+          ) : null}
+        </div>
       </div>
       <ColorPicker value={color} onChange={setColor} />
     </FormSheet>

@@ -66,6 +66,8 @@ export function TripScreen({ id }: { id: string }) {
             </button>
           ) : null}
         </ScreenHeader>
+        {/* Değiştiren düğmeler yoksa nedeni yazar. */}
+        {editable ? null : <JournalNotice />}
         <TripBody journal={journal} summary={summary} />
       </Screen>
       {formOpen ? (

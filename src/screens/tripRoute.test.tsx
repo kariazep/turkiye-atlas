@@ -328,7 +328,12 @@ describe('gezinin rotası', () => {
     const main = page.querySelector('main') as FakeNode;
     const buttons = () => main.descendants().filter(({ nodeName }) => /^(BUTTON|SELECT)$/.test(nodeName)).map(spoken);
     expect(buttons().filter((name) => name !== strings.nav.back)).toEqual([strings.viewToggle.list, strings.viewToggle.map]);
-    // Boş rota kurulamayacağı için bağlantısı da yoktur.
+    const notice = strings.journal.notices['migration-blocked'];
+    expect(shown()).toContain(notice);
+    // Boş rota olmayan düğmeye yönlendirmez.
+    await enterAddress(`#/gezi/${PAST}/rota`);
+    expect(texts('p')).toEqual([notice, 'Bu gezinin rotası boş.']);
+    // Kurulamayacağı için bağlantısı da yoktur.
     await enterAddress(`#/gezi/${PAST}`);
     expect(target(moveText.create)).toBeUndefined();
     await enterAddress(`#/gezi/${PLANNED}`);

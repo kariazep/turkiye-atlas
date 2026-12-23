@@ -81,7 +81,7 @@ export function ListScreen({ id }: { id: string }) {
         id={id}
         name={own.name}
         color={own.color}
-        empty={text.ownEmpty}
+        empty={editable ? text.ownEmpty : text.ownEmptyReadOnly}
         onEdit={editable ? () => setFormOpen(true) : undefined}
       />
       {formOpen ? (
@@ -131,6 +131,7 @@ interface ListPageProps {
 }
 
 function ListPage({ journal, id, name, color, empty, onEdit, footer }: ListPageProps) {
+  const editable = useEditableJournal();
   const { listKind, setListKind } = useJournalView();
   const source = useAtlas();
   const records = useMemo(() => listRecords(journal, id, source) ?? [], [journal, id, source]);
@@ -159,6 +160,8 @@ function ListPage({ journal, id, name, color, empty, onEdit, footer }: ListPageP
           {color !== null && count > 0 ? <RankAction journal={journal} id={id} /> : null}
         </div>
       </ScreenHeader>
+      {/* Değiştiren düğmeler yoksa nedeni yazar. */}
+      {editable ? null : <JournalNotice />}
       {count === 0 ? <p className="px-margin pb-margin font-sans text-body text-ink-muted">{empty}</p> : null}
       {mixed ? (
         <div className="px-margin pb-5">

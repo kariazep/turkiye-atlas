@@ -13,7 +13,7 @@ export function TripRouteLink({ summary: { id, stops } }: { summary: Pick<TripSu
     return null;
   }
   return (
-    <div className="px-margin">
+    <div className="px-margin pb-5">
       <Link to={{ name: 'tripRoute', id }} className={OUTLINE_BUTTON}>
         {stops === 0 ? text.create : text.open(stops)}
       </Link>

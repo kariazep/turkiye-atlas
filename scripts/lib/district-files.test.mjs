@@ -111,7 +111,7 @@ describe('depodaki ilçe çizimleri', () => {
     expect(sizes.reduce((sum, { bytes }) => sum + bytes, 0)).toBeLessThanOrEqual(MAX_TOTAL_BYTES);
   });
 
-  it('bütün iller aynı eşikle sadeleştirilmiştir: komşuların ortak sınırı aynı noktalardan geçer', () => {
+  it('bütün iller aynı eşikle sadeleştirilmiştir: komşuların ortak sınırı aynı noktalardan geçer', { timeout: 30_000 }, () => {
     for (const { plate } of provinces) {
       expect(readJson(`data-raw/ilce/${plate}.json`).tolerance, `${plate}`).toBe(SIMPLIFY_TOLERANCE);
     }
@@ -122,5 +122,5 @@ describe('depodaki ilçe çizimleri', () => {
       expect(borderMismatches(new Map(outlines).set(plate, coarser(outlines.get(plate), 0.3))), `${plate}`).toContain(plate);
       expect(borderMismatches(new Map(outlines).set(plate, move(outlines.get(plate), 1))), `${plate}`).toContain(plate);
     }
-  }, 30_000);
+  });
 });

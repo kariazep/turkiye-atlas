@@ -53,7 +53,7 @@ describe('önerilen zincir', () => {
     expect(suggestChain(plateOf('Kırklareli'), ISTANBUL)).toEqual(platesOf('Kırklareli, Tekirdağ, İstanbul'));
   });
 
-  it('bütün il çiftlerinde vardır: uçlar seçilen illerdir, ardışık iller komşudur, daha kısası yoktur', () => {
+  it('bütün il çiftlerinde vardır: uçlar seçilen illerdir, ardışık iller komşudur, daha kısası yoktur', { timeout: 30_000 }, () => {
     const plates = provinces.map(({ plate }) => plate);
     // Karşılaştırma: Floyd – Warshall.
     const shortest = plates.map((a) =>
@@ -79,7 +79,7 @@ describe('önerilen zincir', () => {
       }
     }
     expect(problems).toEqual([]);
-  }, 30_000);
+  });
 
   it('komşu iki ilde yalnızca o iki ildir', () => {
     expect(suggestChain(ELAZIG, plateOf('Malatya'))).toEqual(platesOf('Elazığ, Malatya'));

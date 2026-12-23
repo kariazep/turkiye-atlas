@@ -33,7 +33,9 @@ export function TripRouteScreen({ id }: { id: string }) {
     <RouteEditor
       nav="journal"
       heading={<h1 className="font-serif text-heading font-semibold text-ink wrap-anywhere">{name}</h1>}
-      emptyText={strings.tripRoute.empty}
+      // Değiştiren düğmeler yoksa nedeni yazar.
+      notice={editable ? undefined : <JournalNotice />}
+      emptyText={editable ? strings.tripRoute.empty : strings.tripRoute.emptyReadOnly}
       mapId={`gezi ${id}`}
       ready
       route={route}

@@ -91,6 +91,33 @@ describe('gezi ve liste işlemleri', () => {
     expect(controller.getState().journal).toBe(journal);
     expect(save).not.toHaveBeenCalled();
   });
+
+  it('silinen gezinin ya da listenin kimliği aynı milisaniyede de, saat geri alınınca da yeniden verilmez', () => {
+    let time = NOW().getTime();
+    const controller = createJournalController({
+      storage: createJournalStorage(createMemoryAdapter(), NOW),
+      now: () => new Date(time),
+      initialState: readyState(EMPTY_JOURNAL),
+    });
+    controllers.push(controller);
+    const kinds: [create: () => string | undefined, remove: (id: string) => void][] = [
+      [() => controller.createTrip({ name: 'A' }), controller.deleteTrip],
+      [() => controller.createList({ name: 'A', color: 'navy' }), controller.deleteList],
+    ];
+    for (const [create, remove] of kinds) {
+      time = NOW().getTime();
+      const ids = [0, 0, 0, -60_000, -60_000, 5].map((shift) => {
+        time = NOW().getTime() + shift;
+        const id = String(create());
+        remove(id);
+        return id;
+      });
+      expect(new Set(ids).size).toBe(ids.length);
+      // İlk kimlik ve ileri giden saatin kimliği anın kendisidir.
+      expect([ids[0], ids[5]].map((id) => Number.parseInt(id.slice(1), 36))).toEqual([NOW().getTime(), NOW().getTime() + 5]);
+    }
+    expect(controller.getState().journal).toStrictEqual(EMPTY_JOURNAL);
+  });
 });
 
 describe('ziyaretin gezi bağı', () => {

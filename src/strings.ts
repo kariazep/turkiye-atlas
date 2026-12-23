@@ -596,6 +596,8 @@ export const strings = {
     open: (stops: number) => `Rotayı aç${SEPARATOR}${stops} durak`,
     create: 'Rota kur',
     empty: 'Bu gezinin rotası boş. İstediklerinden durak ekle.',
+    // Kaydetme kapalıyken: durak eklenemez.
+    emptyReadOnly: 'Bu gezinin rotası boş.',
     // Rotam'daki düğme ve açtığı sayfanın başlığı.
     move: 'Geziye taşı',
     tooMany: (max: number) => `${max} duraktan fazla olur.`,
@@ -799,13 +801,14 @@ export const strings = {
       close: 'Kapat',
     },
   },
-  // Listelerim, liste sayfası, liste formu ve kayıt sayfasındaki "LİSTELERİN" bölümü.
   trips: {
     title: 'Geziler',
     // "3 GEZİ · 19 GEZİ GÜNÜ"; sıfır olan parça yazılmaz.
     countLabel: (trips: number, days: number) =>
       [...(trips > 0 ? [`${trips} GEZİ`] : []), ...(days > 0 ? [`${days} GEZİ GÜNÜ`] : [])].join(SEPARATOR),
     empty: 'Henüz gezin yok. Bir ad ve tarih aralığı yaz; o günlerin kayıtları kendiliğinden gelir.',
+    // Kaydetme kapalıyken: gezi eklenemez.
+    emptyReadOnly: 'Henüz gezin yok.',
     create: 'Yeni gezi',
     limit: (max: number) => `En çok ${max} gezi eklenebilir.`,
     // Çizelgenin bölümleri (yıllar dışında) ve satırlarının parçaları: "12 – 16.07.2026 · 3 il · 18 kayıt",
@@ -898,10 +901,13 @@ export const strings = {
       deleteWarning: 'Ziyaretlerin ve puanların durur; gezinin adı, notu ve rotası silinir.',
     },
   },
+  // Listelerim, liste sayfası, liste formu ve kayıt sayfasındaki "LİSTELERİN" bölümü.
   lists: {
     title: 'Listelerim',
     countLabel: (count: number) => `${count} LİSTE`,
     empty: 'Henüz listen yok. Kayıtlarını “Çocuklarla” ya da “Kebaplarım” gibi adlarla topla.',
+    // Kaydetme kapalıyken: liste ve öğesi eklenemez.
+    emptyReadOnly: 'Henüz listen yok.',
     // Satırın ek bilgisi: "7 kayıt · 5 il", tek ilde "5 kayıt · Elazığ"; kaydı yoksa "Boş".
     summary: (count: number, provinces: number, firstProvince: string) =>
       `${count} kayıt${SEPARATOR}${provinces === 1 ? firstProvince : `${provinces} il`}`,
@@ -923,6 +929,7 @@ export const strings = {
     // Liste sayfası: "7 KAYIT · 4'Ü GİDİLMİŞ".
     recordsLabel: (count: number, visited: number) => `${count} KAYIT${SEPARATOR}${toUpperTr(numberPossessive(visited))} GİDİLMİŞ`,
     ownEmpty: 'Bu liste boş. Bir kaydın sayfasında “Listeye ekle”ye dokun.',
+    ownEmptyReadOnly: 'Bu liste boş.',
     edit: 'Düzenle',
     // Yüklenirken ve kimliği bilinmeyen listede başlık.
     unnamed: 'Liste',
@@ -932,6 +939,7 @@ export const strings = {
       editTitle: 'Listeyi düzenle',
       name: 'AD',
       color: 'RENK',
+      nameMissing: 'Listeye bir ad yaz.',
       nameTaken: 'Bu adda bir listen var.',
       delete: 'Listeyi sil',
       deleteWarning: 'Kayıtların ve ziyaretlerin durur; yalnızca liste silinir.',
@@ -1286,7 +1294,17 @@ export const strings = {
       {
         question: 'Rotam yedeğe giriyor mu?',
         answer:
-          'Hayır. Rota yalnızca bu telefonda durur; yedek almak ya da geri yüklemek onu değiştirmez, uygulamayı silersen gider. İstek listen yedekte olduğu için rotayı yeniden kurabilirsin.',
+          "Hayır. Rotam yalnızca bu telefonda durur; yedek almak ya da geri yüklemek onu değiştirmez, uygulamayı silersen gider. Bir gezinin rotası ise yedeğe girer: Rotam'daki “Geziye taşı” durakları geziye geçirir.",
+      },
+      {
+        question: 'Ziyaretim neden yanlış gezide?',
+        answer:
+          'Ziyaret, tarihi hangi gezinin günlerine düşüyorsa o geziye girer; iki gezi çakışıyorsa geç başlayana. Kayıt sayfasında ziyarete dokunup “GEZİ” alanından başka bir gezi ya da “Hiçbiri”ni seçebilirsin.',
+      },
+      {
+        question: 'Geziyi silersem kayıtlarım gider mi?',
+        answer:
+          'Hayır. Gezinin adı, notu ve rotası silinir; ziyaretlerin puanları ve notlarıyla yerinde kalır. Listeyi silince de yalnızca liste gider.',
       },
       {
         question: 'Hedefim yedeğe giriyor mu?',
@@ -1399,6 +1417,8 @@ export const strings = {
     showResults: (count: number) => `${count} sonucu göster`,
     // Seçili süzgeç çipinin erişilebilir adı.
     removeFilter: (value: string) => `${value} süzgecini kaldır`,
+    // Listenin çipi: listenin adı bir ilin ya da türün adıyla aynı olabilir.
+    removeListFilter: (name: string) => `${name} listesinin süzgecini kaldır`,
     // "12 SONUÇ".
     countLabel: (count: number) => `${count} SONUÇ`,
     provincesGroup: 'İLLER',

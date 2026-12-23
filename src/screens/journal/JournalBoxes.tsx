@@ -6,7 +6,7 @@ import { ownLists } from '../../lib/journal/lists';
 import type { Journal } from '../../lib/journal/model';
 import { stampSummary } from '../../lib/journal/stamps';
 import { journalStats } from '../../lib/journal/stats';
-import { tripTimeline } from '../../lib/journal/trips';
+import { tripCount } from '../../lib/journal/trips';
 import { yearSummaries, yearSummary } from '../../lib/journal/years';
 import { Link } from '../../lib/navigation';
 import { appearanceOf, quizBestOf, type TextSize } from '../../lib/prefs/prefs';
@@ -46,11 +46,11 @@ export function JournalBoxes({ journal, today }: { journal: Journal; today: stri
       { to: PASSPORT_ROUTE, title: strings.passport.title, value: text.stamps(stampSummary(journal, atlasByPlate).stamped) },
       { to: STATS_ROUTE, title: strings.stats.title, value: statsValue(journal, source) },
       { to: { name: 'year', year }, title: String(year), value: text.newProvinces(yearSummary(journal, year, source, atlasByPlate).newProvinces.length) },
-      { to: TRIPS_ROUTE, title: strings.trips.title, value: countOrEmpty(tripTimeline(journal, today, source).trips, text.trips) },
+      { to: TRIPS_ROUTE, title: strings.trips.title, value: countOrEmpty(tripCount(journal), text.trips) },
       { to: LISTS_ROUTE, title: strings.lists.title, value: countOrEmpty(ownLists(journal).length, text.lists) },
       { to: QUIZ_ROUTE, title: strings.quiz.title, value: strings.quiz.boxValue(quizBest) },
     ],
-    [journal, source, year, today, quizBest],
+    [journal, source, year, quizBest],
   );
   return (
     <div className={`grid gap-1.5 px-margin pb-5 ${COLUMNS[appearanceOf(prefs).textSize]}`}>

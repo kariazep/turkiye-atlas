@@ -48,7 +48,7 @@ function locatedCount(plate: number, section: MapSection): number {
 }
 
 describe('81 ilin haritası', () => {
-  it.each(SECTIONS)('%s: iki işaret 44 pikselden yakın değildir; her işaret adlı, hedef sınıflı ve eksiksizdir', (section) => {
+  it.each(SECTIONS)('%s: iki işaret 44 pikselden yakın değildir; her işaret adlı, hedef sınıflı ve eksiksizdir', { timeout: 30_000 }, (section) => {
     let drawn = 0;
     for (const province of provinces) {
       const state = `${province.name}, ${section}`;
@@ -66,5 +66,5 @@ describe('81 ilin haritası', () => {
     // Gezilecek 81 ilde, Mekânlar konumlu mekânı olan illerde çizilir.
     expect(drawn).toBe(provinces.filter(({ plate }) => locatedCount(plate, section) > 0).length);
     expect(drawn).toBeGreaterThan(section === 'gezilecek' ? 80 : 10);
-  }, 30_000);
+  });
 });

@@ -57,7 +57,7 @@ export function ListsScreen() {
               ))}
             </ul>
           ) : (
-            <p className="px-margin font-sans text-body text-ink-muted">{text.empty}</p>
+            <p className="px-margin font-sans text-body text-ink-muted">{editable ? text.empty : text.emptyReadOnly}</p>
           )}
           {editable ? (
             <div className="px-margin pt-4">

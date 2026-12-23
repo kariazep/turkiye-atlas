@@ -60,7 +60,7 @@ export function Timeline({ journal, timeline, onCreate }: TimelineProps) {
   const isFull = timeline.trips >= MAX_TRIPS;
   return (
     <div className="flex flex-col gap-6 pb-margin">
-      {total === 0 ? <p className="px-margin font-sans text-body text-ink-muted">{text.empty}</p> : null}
+      {total === 0 ? <p className="px-margin font-sans text-body text-ink-muted">{onCreate ? text.empty : text.emptyReadOnly}</p> : null}
       {sections.map(({ label, first, rows }) =>
         first >= view.rowLimit ? null : (
           <section key={label}>
