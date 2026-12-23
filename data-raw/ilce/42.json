@@ -1,0 +1,271 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 42,
+  "iso": "TR-42",
+  "osmBase": "2026-12-23T07:12:04Z",
+  "provinceRelation": 223133,
+  "districtCount": 31,
+  "tolerance": 0.15,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Ahırlı",
+      "relation": 1250964
+    },
+    {
+      "name": "Akören",
+      "relation": 1250957
+    },
+    {
+      "name": "Akşehir",
+      "relation": 1250956
+    },
+    {
+      "name": "Altınekin",
+      "relation": 1250963
+    },
+    {
+      "name": "Beyşehir",
+      "relation": 1250954
+    },
+    {
+      "name": "Bozkır",
+      "relation": 1250955
+    },
+    {
+      "name": "Cihanbeyli",
+      "relation": 1250971
+    },
+    {
+      "name": "Çeltik",
+      "relation": 1250965
+    },
+    {
+      "name": "Çumra",
+      "relation": 280991
+    },
+    {
+      "name": "Derbent",
+      "relation": 1250966
+    },
+    {
+      "name": "Derebucak",
+      "relation": 1250970
+    },
+    {
+      "name": "Doğanhisar",
+      "relation": 1250968
+    },
+    {
+      "name": "Emirgazi",
+      "relation": 1250953
+    },
+    {
+      "name": "Ereğli",
+      "relation": 1250945
+    },
+    {
+      "name": "Güneysınır",
+      "relation": 1250948
+    },
+    {
+      "name": "Hadim",
+      "relation": 1250950
+    },
+    {
+      "name": "Halkapınar",
+      "relation": 1250949
+    },
+    {
+      "name": "Hüyük",
+      "relation": 1250974
+    },
+    {
+      "name": "Ilgın",
+      "relation": 1250973
+    },
+    {
+      "name": "Kadınhanı",
+      "relation": 1250962
+    },
+    {
+      "name": "Karapınar",
+      "relation": 1250961
+    },
+    {
+      "name": "Karatay",
+      "relation": 1250951
+    },
+    {
+      "name": "Kulu",
+      "relation": 1250969
+    },
+    {
+      "name": "Meram",
+      "relation": 1250958
+    },
+    {
+      "name": "Sarayönü",
+      "relation": 1250960
+    },
+    {
+      "name": "Selçuklu",
+      "relation": 1250972
+    },
+    {
+      "name": "Seydişehir",
+      "relation": 1250967
+    },
+    {
+      "name": "Taşkent",
+      "relation": 1250946
+    },
+    {
+      "name": "Tuzlukçu",
+      "relation": 1250959
+    },
+    {
+      "name": "Yalıhüyük",
+      "relation": 1250952
+    },
+    {
+      "name": "Yunak",
+      "relation": 1250947
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Günyüzü",
+      "relation": 1238928
+    },
+    {
+      "name": "Sivrihisar",
+      "relation": 1238931
+    },
+    {
+      "name": "Ulukışla",
+      "relation": 1249726
+    },
+    {
+      "name": "Bor",
+      "relation": 1249728
+    },
+    {
+      "name": "Altunhisar",
+      "relation": 1249729
+    },
+    {
+      "name": "Sultandağı",
+      "relation": 1263750
+    },
+    {
+      "name": "Emirdağ",
+      "relation": 1263757
+    },
+    {
+      "name": "Ermenek",
+      "relation": 1446437
+    },
+    {
+      "name": "Başyayla",
+      "relation": 1446934
+    },
+    {
+      "name": "Sarıveliler",
+      "relation": 1446935
+    },
+    {
+      "name": "Ayrancı",
+      "relation": 1477818
+    },
+    {
+      "name": "Karaman Merkez",
+      "relation": 1477819
+    },
+    {
+      "name": "Kazımkarabekir",
+      "relation": 1477820
+    },
+    {
+      "name": "Aksu",
+      "relation": 1601952
+    },
+    {
+      "name": "Çamlıyayla",
+      "relation": 1626475
+    },
+    {
+      "name": "Şereflikoçhisar",
+      "relation": 1713916
+    },
+    {
+      "name": "Eskil",
+      "relation": 1714007
+    },
+    {
+      "name": "Aksaray Merkez",
+      "relation": 1717633
+    },
+    {
+      "name": "Alanya",
+      "relation": 1726977
+    },
+    {
+      "name": "Gündoğmuş",
+      "relation": 1726981
+    },
+    {
+      "name": "Manavgat",
+      "relation": 1726993
+    },
+    {
+      "name": "Akseki",
+      "relation": 1726997
+    },
+    {
+      "name": "İbradı",
+      "relation": 1726998
+    },
+    {
+      "name": "Polatlı",
+      "relation": 1799855
+    },
+    {
+      "name": "Gölbaşı",
+      "relation": 1809464
+    },
+    {
+      "name": "Balâ",
+      "relation": 1809594
+    },
+    {
+      "name": "Haymana",
+      "relation": 1810229
+    },
+    {
+      "name": "Sütçüler",
+      "relation": 1827193
+    },
+    {
+      "name": "Yalvaç",
+      "relation": 1827195
+    },
+    {
+      "name": "Şarkikaraağaç",
+      "relation": 1827196
+    },
+    {
+      "name": "Sultanhanı",
+      "relation": 8100757
+    },
+    {
+      "name": "Yenişarbademli",
+      "relation": 10012274
+    }
+  ],
+  "warnings": [
+    "dosya 61,9 KB; il başına sınır 60,0 KB"
+  ],
+  "server": "overpass-api.de",
+  "bytes": 63424
+}

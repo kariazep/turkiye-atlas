@@ -1,0 +1,137 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 23,
+  "iso": "TR-23",
+  "osmBase": "2026-12-23T07:09:01Z",
+  "provinceRelation": 223443,
+  "districtCount": 11,
+  "tolerance": 0.15,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Ağın",
+      "relation": 1830505
+    },
+    {
+      "name": "Alacakaya",
+      "relation": 1829615
+    },
+    {
+      "name": "Arıcak",
+      "relation": 1829616
+    },
+    {
+      "name": "Baskil",
+      "relation": 1830506
+    },
+    {
+      "name": "Elâzığ Merkez",
+      "relation": 1830507
+    },
+    {
+      "name": "Karakoçan",
+      "relation": 1829562
+    },
+    {
+      "name": "Keban",
+      "relation": 1830508
+    },
+    {
+      "name": "Kovancılar",
+      "relation": 1829599
+    },
+    {
+      "name": "Maden",
+      "relation": 1830509
+    },
+    {
+      "name": "Palu",
+      "relation": 1829617
+    },
+    {
+      "name": "Sivrice",
+      "relation": 1830510
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Doğanyol",
+      "relation": 1246231
+    },
+    {
+      "name": "Ergani",
+      "relation": 1354885
+    },
+    {
+      "name": "Çüngüş",
+      "relation": 1665602
+    },
+    {
+      "name": "Kemaliye",
+      "relation": 1754246
+    },
+    {
+      "name": "Kale",
+      "relation": 1826120
+    },
+    {
+      "name": "Arapgir",
+      "relation": 1826363
+    },
+    {
+      "name": "Arguvan",
+      "relation": 1826364
+    },
+    {
+      "name": "Yazıhan",
+      "relation": 1826497
+    },
+    {
+      "name": "Battalgazi",
+      "relation": 1826542
+    },
+    {
+      "name": "Mazgirt",
+      "relation": 1829325
+    },
+    {
+      "name": "Nazımiye",
+      "relation": 1829326
+    },
+    {
+      "name": "Pertek",
+      "relation": 1829328
+    },
+    {
+      "name": "Çemişgezek",
+      "relation": 1829331
+    },
+    {
+      "name": "Bingöl Merkez",
+      "relation": 1836191
+    },
+    {
+      "name": "Genç",
+      "relation": 1836192
+    },
+    {
+      "name": "Kiğı",
+      "relation": 1836194
+    },
+    {
+      "name": "Yayladere",
+      "relation": 1836196
+    },
+    {
+      "name": "Dicle",
+      "relation": 1846360
+    },
+    {
+      "name": "Hani",
+      "relation": 1846362
+    }
+  ],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "bytes": 18847
+}
