@@ -1,8 +1,9 @@
-// Sürüm 1 dosyasının okunması ve sürüm 2'ye çevrilmesi: hiçbir işaret, tarih ya da not kaybolmaz.
+// Sürüm 1 dosyasının okunması ve bugünkü sürüme çevrilmesi: hiçbir işaret, tarih ya da not kaybolmaz.
 import { describe, expect, it } from 'vitest';
 import { V1_FIXTURE_NAMES, v1FixtureMarks, v1FixtureText } from './fixtures.testHelper';
-import { EMPTY_JOURNAL, MAX_NOTE_LENGTH, migrateV1, parseJournalFile, serializeJournal } from './model';
+import { EMPTY_JOURNAL, MAX_NOTE_LENGTH, migrateV2, parseJournalFile, serializeJournal } from './model';
 import { readJournalV1 } from './model.v1';
+import { migrateV1 } from './model.v2';
 import { JournalFormatError } from './parsing';
 
 describe('örnek sürüm 1 dosyaları', () => {
@@ -11,7 +12,7 @@ describe('örnek sürüm 1 dosyaları', () => {
       const marks = v1FixtureMarks(name);
       const { journal, sourceVersion } = parseJournalFile(v1FixtureText(name));
       expect(sourceVersion).toBe(1);
-      expect(journal.schemaVersion).toBe(2);
+      expect(journal.schemaVersion).toBe(3);
       expect(Object.keys(journal.entries).sort()).toEqual(Object.keys(marks).sort());
       for (const [key, mark] of Object.entries(marks)) {
         const visit = mark.note === '' ? { date: mark.date } : { date: mark.date, note: mark.note };
@@ -19,7 +20,7 @@ describe('örnek sürüm 1 dosyaları', () => {
       }
       const text = serializeJournal(journal);
       expect(text).not.toContain('"note": ""');
-      expect(parseJournalFile(text)).toStrictEqual({ journal, sourceVersion: 2 });
+      expect(parseJournalFile(text)).toStrictEqual({ journal, sourceVersion: 3 });
     });
   }
 
@@ -32,7 +33,7 @@ describe('örnek sürüm 1 dosyaları', () => {
 
   it('sondaki boşluğu olan ya da yalnızca boşluk olan eski not da aynen korunur', () => {
     const marks = { 'yer:a': { date: '2026-01-01', note: 'not  \n' }, 'yer:b': { date: '2026-01-02', note: '  ' } };
-    const journal = migrateV1({ schemaVersion: 1, marks });
+    const journal = migrateV2(migrateV1({ schemaVersion: 1, marks }));
     expect(journal.entries['yer:a'].visits?.[0].note).toBe('not  \n');
     expect(journal.entries['yer:b'].visits?.[0].note).toBe('  ');
     expect(parseJournalFile(serializeJournal(journal)).journal).toStrictEqual(journal);

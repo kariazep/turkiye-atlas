@@ -56,7 +56,7 @@ function CaptureSheet() {
 function start(entries: Entries, hash: string, load = false) {
   const storage = createJournalStorage(createMemoryAdapter(), () => NOW);
   const save = vi.spyOn(storage, 'save');
-  const journal = { schemaVersion: 2, entries } as const;
+  const journal = { schemaVersion: 3, entries } as const;
   let resolveLoad = () => {};
   vi.spyOn(storage, 'load').mockReturnValue(
     new Promise((resolve) => {
@@ -454,6 +454,138 @@ describe('“Kaydı aç”', () => {
     expect(sheetOpen()).toBe(false);
     expect(dispatch.mock.calls.filter(([name]) => name === 'close')).toHaveLength(1);
     expect(page.activeElement === page.querySelector('main')).toBe(true);
+  });
+});
+
+describe('“Tarihini hatırlamıyorum”', () => {
+  const NO_DATE = 'Tarihini hatırlamıyorum';
+  const SAVED_TODAY = 'Bugünün tarihiyle kaydedildi';
+  const visits = (entries: Entries) => entries[PLACE_KEY].visits;
+  // react-dom alanın türünü öznitelik olarak değil, öğenin alanı olarak yazar.
+  const dateField = () => {
+    const fields = page.descendants().filter((node) => (node as { type?: string }).type === 'date');
+    expect(fields).toHaveLength(1);
+    return fields[0] as FakeNode & { value: string };
+  };
+  // Tarih seçicisinden gelen değer; boş metin seçicinin "temizle"sidir.
+  const pick = (value: string) =>
+    act(async () => {
+      const field = dateField();
+      field.value = value;
+      field.dispatch('input');
+    });
+  const chip = () => button(NO_DATE).attributes.get('aria-pressed');
+
+  async function openVisit(date?: string) {
+    const opened = start({ [PLACE_KEY]: { visits: [date === undefined ? { rating: 4 } : { date, rating: 4 }] } }, RECORD_HASH);
+    await act(async () => sheet.openVisit('yer', PLACE, 0));
+    await wait(350);
+    return opened;
+  }
+
+  it('tarihli ziyaret: tarih silinir, alan boşalır, çip seçilir; yeniden dokununca aynı tarih geri gelir', async () => {
+    const { entries, save } = await openVisit('2026-08-14');
+    expect([dateField().value, chip()]).toEqual(['2026-08-14', 'false']);
+    await tap(NO_DATE);
+    expect(visits(entries())).toStrictEqual([{ rating: 4 }]);
+    expect([dateField().value, chip()]).toEqual(['', 'true']);
+    expect(save).toHaveBeenCalledTimes(1);
+    await tap(NO_DATE);
+    expect(visits(entries())).toEqual([{ date: '2026-08-14', rating: 4 }]);
+    expect([dateField().value, chip()]).toEqual(['2026-08-14', 'false']);
+  });
+
+  it('çip tarihi silip geri getirirken odak çipte kalır; üstteki “Bugünün tarihiyle kaydedildi” kalkıp gelse de', async () => {
+    start({}, RECORD_HASH);
+    await tap('Gittim');
+    for (const savedToday of [false, true]) {
+      await tapLater(NO_DATE);
+      expect(page.textContent.includes(SAVED_TODAY)).toBe(savedToday);
+      expect(page.activeElement === button(NO_DATE)).toBe(true);
+    }
+  });
+
+  it('baştan tarihsiz ziyaret: yeniden dokununca bugün yazılır', async () => {
+    const { entries } = await openVisit();
+    expect([dateField().value, chip()]).toEqual(['', 'true']);
+    await tap(NO_DATE);
+    expect(visits(entries())).toEqual([{ date: TODAY, rating: 4 }]);
+    expect([dateField().value, chip()]).toEqual([TODAY, 'false']);
+  });
+
+  it('yeni ziyaret: seçiciden seçilen tarih, çipe iki kez dokununca geri gelir', async () => {
+    const { entries } = start({}, RECORD_HASH);
+    await tap('Gittim');
+    await wait(350);
+    await pick('2020-08-14');
+    await tap(NO_DATE);
+    expect(visits(entries())).toStrictEqual([{}]);
+    await tap(NO_DATE);
+    expect(visits(entries())).toEqual([{ date: '2020-08-14' }]);
+    expect(dateField().value).toBe('2020-08-14');
+  });
+
+  it('ileri tarihli ziyaret: yeniden dokununca bugün yazılır', async () => {
+    const { entries } = await openVisit('2027-03-01');
+    await tap(NO_DATE);
+    expect(visits(entries())).toStrictEqual([{ rating: 4 }]);
+    await tap(NO_DATE);
+    expect(visits(entries())).toEqual([{ date: TODAY, rating: 4 }]);
+  });
+
+  it('tarihsizken seçilen tarih çipi kaldırır ve hatırlanan olur; seçicinin boş değeri bir şey değiştirmez', async () => {
+    const { entries, save } = await openVisit('2026-08-14');
+    await pick('');
+    expect([dateField().value, chip()]).toEqual(['2026-08-14', 'false']);
+    expect(save).not.toHaveBeenCalled();
+    await tap(NO_DATE);
+    await pick('');
+    expect([dateField().value, chip()]).toEqual(['', 'true']);
+    expect(visits(entries())).toStrictEqual([{ rating: 4 }]);
+    await pick('2025-05-03');
+    expect([dateField().value, chip()]).toEqual(['2025-05-03', 'false']);
+    await tap(NO_DATE);
+    await tap(NO_DATE);
+    expect(visits(entries())).toEqual([{ date: '2025-05-03', rating: 4 }]);
+  });
+
+  it('form gece yarısını geçerse yazılan bugün, dokunulan andaki gündür', async () => {
+    const { entries } = await openVisit();
+    vi.setSystemTime(new Date(2026, 11, 23, 0, 5));
+    await tap(NO_DATE);
+    expect(visits(entries())).toEqual([{ date: '2026-12-23', rating: 4 }]);
+  });
+
+  it('yeni ziyarette “Bugünün tarihiyle kaydedildi” kaybolur; “Geri al” ziyareti bütünüyle geri alır', async () => {
+    const { controller, entries } = start(wished, RECORD_HASH);
+    const before = controller.getState().journal;
+    await tapLater('Gittim');
+    expect(page.textContent).toContain(SAVED_TODAY);
+    await tapLater(NO_DATE);
+    expect(page.textContent).not.toContain(SAVED_TODAY);
+    expect(visits(entries())).toStrictEqual([{}]);
+    await tap('Bitti');
+    await wait(400);
+    expect(undoBar()).toBe('Gittim olarak işaretlendiGeri al');
+    await tap('Geri al');
+    expect(controller.getState().journal).toBe(before);
+  });
+
+  it('form ilk açılınca 350 ms içindeki dokunuş sayılmaz', async () => {
+    const { entries } = start({}, RECORD_HASH);
+    await tap('Gittim');
+    await wait(349);
+    await tap(NO_DATE);
+    expect(entries()).toEqual(visited(TODAY));
+    await wait(1);
+    await tap(NO_DATE);
+    expect(visits(entries())).toStrictEqual([{}]);
+  });
+
+  it('kayıt sayfasında satırın okunuşu “Tarihi bilinmiyor, ziyareti düzenle”dir ve formu açar', async () => {
+    start({ [PLACE_KEY]: { visits: [{}] } }, RECORD_HASH);
+    await tap('Tarihi bilinmiyor, ziyareti düzenle');
+    expect(chip()).toBe('true');
   });
 });
 

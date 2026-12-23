@@ -7,15 +7,13 @@ import type { AtlasFile, AtlasFood, AtlasPlace, AtlasVenue } from '../../data/at
 import type { ProvinceProgress } from '../progress';
 import type { RecordType } from '../route';
 import { compareTr } from '../turkish';
+import { newestFirst } from './dates';
 import {
   getEntry,
   isVisited,
   isWished,
-  lastRating,
-  latestVisit,
   parseEntryKey,
   sortedVisits,
-  visitCount,
   type Journal,
   type Rating,
   type Visit,
@@ -33,7 +31,8 @@ export interface JournalCounters {
   wishes: number;
 }
 
-type IndexedRecord =
+// Atlastaki yer, lezzet ya da mekân; türü ve iliyle.
+export type IndexedRecord =
   | { type: 'yer'; plate: number; record: AtlasPlace }
   | { type: 'lezzet'; plate: number; record: AtlasFood }
   | { type: 'mekan'; plate: number; record: AtlasVenue };
@@ -41,15 +40,28 @@ type IndexedRecord =
 // Gidilen kayıt. latest: en yeni ziyaret; count: ziyaret sayısı; rating: puanı olan en yeni ziyaretin puanı.
 export type JournalEntry = IndexedRecord & { key: string; latest: Visit; count: number; rating: Rating | undefined };
 
+// Gidilen kaydın bütün ziyaretleriyle hâli; pasaport, istatistik ve yıl özeti bundan hesaplanır (stamps.ts, stats.ts,
+// years.ts).
+export type VisitedRecord = JournalEntry & {
+  // Ekran sırasıyla: yeniden eskiye, tarihi bilinmeyenler sonda. Aynı günün, ayın ve yılın ziyaretleri yan yanadır.
+  readonly visits: readonly Visit[];
+  // Tarihi bilinen en eski ziyaretin günü; hepsi tarihsizse undefined.
+  readonly earliest: string | undefined;
+  // Kaydın ilk tarihi: tarihsiz ziyareti varsa undefined (bilinmiyor; her tarihten önce sayılır), yoksa earliest.
+  readonly firstDate: string | undefined;
+  // En az bir ziyaretinin tarihi bilinmiyor.
+  readonly undated: boolean;
+};
+
 // İstekli kayıt. wish: isteğin eklendiği gün.
 export type WishEntry = IndexedRecord & { key: string; wish: string };
 
-// Bir mekânda tadılan lezzet. date: o mekândaki en yeni ziyaretin tarihi.
+// Bir mekânda tadılan lezzet. date: o mekândaki en yeni ziyaretin tarihi; hepsi tarihsizse undefined.
 export interface VenueTasting {
   key: string;
   plate: number;
   record: AtlasFood;
-  date: string;
+  date: string | undefined;
 }
 
 // Atlas kaynağı başına bir kez kurulan "tür:kimlik" → kayıt dizini.
@@ -108,14 +120,59 @@ function resolveRecords(journal: Journal, source: AtlasSource): (IndexedRecord &
   });
 }
 
-function resolveVisited(journal: Journal, source: AtlasSource): JournalEntry[] {
-  return resolveRecords(journal, source).flatMap((found) => {
-    const { type, record } = found;
-    const latest = latestVisit(journal, type, record.id);
-    return latest
-      ? [{ ...found, latest, count: visitCount(journal, type, record.id), rating: lastRating(journal, type, record.id) }]
-      : [];
-  });
+// Öğeleri anahtarına göre toplar; grupların ve içlerinin sırası verilen sıradır.
+export function groupBy<T, K>(items: Iterable<T>, keyOf: (item: T) => K): Map<K, T[]> {
+  const groups = new Map<K, T[]>();
+  for (const item of items) {
+    const key = keyOf(item);
+    const group = groups.get(key);
+    if (group) {
+      group.push(item);
+    } else {
+      groups.set(key, [item]);
+    }
+  }
+  return groups;
+}
+
+function toVisited(found: IndexedRecord & { key: string }, visits: readonly Visit[]): VisitedRecord {
+  // Yeniden eskiye giden sıranın son bilinen tarihi.
+  const earliest = visits.reduce<string | undefined>((last, { date }) => date ?? last, undefined);
+  const undated = visits[visits.length - 1].date === undefined;
+  return {
+    ...found,
+    // latestVisit ve lastRating ile aynı kural (model.ts): ekran sırasının ilki, puanlıların ilki.
+    latest: visits[0],
+    count: visits.length,
+    rating: visits.find(({ rating }) => rating !== undefined)?.rating,
+    visits,
+    earliest,
+    firstDate: undated ? undefined : earliest,
+    undated,
+  };
+}
+
+// Defter değişmez bir nesnedir: ziyaretler defter ve atlas başına bir kez dolaşılır, bütün hesaplar bunu paylaşır.
+const visitedCache = new WeakMap<Journal, WeakMap<AtlasSource, readonly VisitedRecord[]>>();
+
+// Atlasta bulunan gidilmiş kayıtlar (sırasız).
+export function visitedRecords(journal: Journal, source: AtlasSource = atlasByPlate): readonly VisitedRecord[] {
+  let bySource = visitedCache.get(journal);
+  if (!bySource) {
+    bySource = new WeakMap();
+    visitedCache.set(journal, bySource);
+  }
+  let visited = bySource.get(source);
+  if (!visited) {
+    visited = Object.freeze(
+      resolveRecords(journal, source).flatMap((found) => {
+        const visits = sortedVisits(journal, found.type, found.record.id).map(({ visit }) => visit);
+        return visits.length > 0 ? [toVisited(found, visits)] : [];
+      }),
+    );
+    bySource.set(source, visited);
+  }
+  return visited;
 }
 
 function resolveWished(journal: Journal, source: AtlasSource): WishEntry[] {
@@ -125,27 +182,25 @@ function resolveWished(journal: Journal, source: AtlasSource): WishEntry[] {
   });
 }
 
-// Liste sırası: en yeni tarih önce, aynı günde ada göre Türkçe sıra.
-function byDateThenName<T extends { key: string; record: { name: string } }>(dateOf: (entry: T) => string) {
-  return (a: T, b: T): number => {
-    const [dateA, dateB] = [dateOf(a), dateOf(b)];
-    if (dateA !== dateB) {
-      return dateA < dateB ? 1 : -1;
-    }
-    const byName = compareTr(a.record.name, b.record.name);
-    return byName !== 0 ? byName : a.key < b.key ? -1 : a.key > b.key ? 1 : 0;
-  };
+// Ada göre Türkçe sıra; aynı adda kayıt anahtarı, böylece sıra defterdeki anahtar sırasına bağlı kalmaz.
+export function compareRecords(a: { key: string; record: { name: string } }, b: { key: string; record: { name: string } }): number {
+  return compareTr(a.record.name, b.record.name) || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0);
+}
+
+// Liste sırası: en yeni tarih önce, tarihi bilinmeyenler sonda; aynı günde ve tarihsizler arasında ada göre Türkçe sıra.
+function byDateThenName<T extends { key: string; record: { name: string } }>(dateOf: (entry: T) => string | undefined) {
+  return (a: T, b: T): number => newestFirst(dateOf(a), dateOf(b)) || compareRecords(a, b);
 }
 
 // Haritada boyanan iller: atlasta bulunan en az bir işaretli kaydı olan illerin plakaları.
 export function visitedProvincePlates(journal: Journal, source: AtlasSource = atlasByPlate): Set<number> {
-  return new Set(resolveVisited(journal, source).map((entry) => entry.plate));
+  return new Set(visitedRecords(journal, source).map((entry) => entry.plate));
 }
 
 export function journalCounters(journal: Journal, source: AtlasSource = atlasByPlate): JournalCounters {
   const counters: JournalCounters = { places: 0, foods: 0, venues: 0, provinces: 0, wishes: 0 };
   const plates = new Set<number>();
-  for (const entry of resolveVisited(journal, source)) {
+  for (const entry of visitedRecords(journal, source)) {
     plates.add(entry.plate);
     if (entry.type === 'yer') {
       counters.places += 1;
@@ -160,9 +215,14 @@ export function journalCounters(journal: Journal, source: AtlasSource = atlasByP
   return counters;
 }
 
+// Gittiklerim sırası: en yeni ziyarete göre.
+export function sortEntries<T extends JournalEntry>(entries: readonly T[]): T[] {
+  return [...entries].sort(byDateThenName((entry) => entry.latest.date));
+}
+
 // Gidilen kayıtlar, en yeni ziyarete göre.
 export function journalEntries(journal: Journal, source: AtlasSource = atlasByPlate): JournalEntry[] {
-  return resolveVisited(journal, source).sort(byDateThenName((entry) => entry.latest.date));
+  return sortEntries(visitedRecords(journal, source));
 }
 
 // İstekli kayıtlar, isteğin eklendiği güne göre.
@@ -187,8 +247,8 @@ export function venueTastings(journal: Journal, venueId: string, source: AtlasSo
 
 const MAX_WITH_SUGGESTIONS = 6;
 
-// En son kullanılan farklı “kiminle” değerleri: ziyaret tarihine göre yeniden eskiye; aynı günde kayıt anahtarının
-// sırası, aynı kayıtta sonra eklenen önce.
+// En son kullanılan farklı “kiminle” değerleri: ziyaret tarihine göre yeniden eskiye, tarihi bilinmeyenler sonda; aynı
+// günde (ve tarihsizler arasında) kayıt anahtarının sırası, aynı kayıtta sonra eklenen önce.
 export function withSuggestions(journal: Journal): string[] {
   const values = Object.keys(journal.entries)
     .sort()
@@ -197,7 +257,7 @@ export function withSuggestions(journal: Journal): string[] {
       return parsed && parsed.type !== 'alinir' ? sortedVisits(journal, parsed.type, parsed.id) : [];
     })
     // Sıralama kararlıdır: eşit tarihte yukarıdaki düzen korunur.
-    .sort((a, b) => (a.visit.date === b.visit.date ? 0 : a.visit.date < b.visit.date ? 1 : -1))
+    .sort((a, b) => newestFirst(a.visit.date, b.visit.date))
     .flatMap(({ visit }) => visit.with ?? []);
   return [...new Set(values)].slice(0, MAX_WITH_SUGGESTIONS);
 }

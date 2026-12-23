@@ -15,11 +15,11 @@
 // hata verir, hiçbir dosya yazılmaz, taşınmaz ya da kenara alınmaz; çağıran kaydetmeyi kapatır. Bu yüzden bozuk
 // dosya ancak gereken öteki dosyalar okunduktan sonra kenara alınır.
 //
-// Eski biçimli (sürüm 1) dosya: üç dosya da iki sürümde okunur. Sürüm 1 dosyası yüklenirse, başka hiçbir dosya
-// yazılmadan ya da taşınmadan önce metni bayt bayt aynı hâliyle defter.s1-<zaman>.json adıyla yazılır ve geri okunup
-// karşılaştırılır; bu kopya hiçbir zaman silinmez ya da üzerine yazılmaz. Kopya doğrulanamazsa var olan dosyalara
-// dokunulmaz; çağıran kaydetmeyi kapatır (migration: 'copy-failed').
-// İstisna: bu kural okunabilir dosyalar içindir. Bozuk defter.json, sürüm 1 kopyası yazılmadan önce
+// Eski biçimli (sürüm 1 ya da 2) dosya: üç dosya da bütün sürümlerde okunur. Eski biçimli dosya yüklenirse, başka
+// hiçbir dosya yazılmadan ya da taşınmadan önce metni olduğu gibi, dosyanın sürümünü taşıyan adla (defter.s1-<zaman>.json,
+// defter.s2-<zaman>.json) yazılır ve geri okunup karşılaştırılır; bu kopya hiçbir zaman silinmez ya da üzerine
+// yazılmaz. Kopya doğrulanamazsa var olan dosyalara dokunulmaz; çağıran kaydetmeyi kapatır (migration: 'copy-failed').
+// İstisna: bu kural okunabilir dosyalar içindir. Bozuk defter.json, eski biçimin kopyası yazılmadan önce
 // defter.bozuk-<zaman>.json adıyla kenara alınabilir; içeriği silinmez, yalnızca adı değişir.
 //
 // Yedekten geri yüklemeden önce (keepCopy) o anki defter aynı klasöre onceki-kayit-<zaman>.json adıyla ayrıca
@@ -30,6 +30,7 @@ import {
   parseJournalFile,
   serializeJournal,
   type Journal,
+  type JournalSourceVersion,
   type ParsedJournalFile,
 } from './model';
 
@@ -98,8 +99,9 @@ export function keptCopyFileName(time: number, attempt: number): string {
   return attempt === 0 ? `onceki-kayit-${time}.json` : `onceki-kayit-${time}-${attempt + 1}.json`;
 }
 
-export function v1CopyFileName(time: number, attempt: number): string {
-  return attempt === 0 ? `defter.s1-${time}.json` : `defter.s1-${time}-${attempt + 1}.json`;
+// Eski biçimli dosyanın kopyası; version: dosyanın yazıldığı sürüm.
+export function olderCopyFileName(version: JournalSourceVersion, time: number, attempt: number): string {
+  return attempt === 0 ? `defter.s${version}-${time}.json` : `defter.s${version}-${time}-${attempt + 1}.json`;
 }
 
 export function createJournalStorage(adapter: FileAdapter, now: () => Date = () => new Date()): JournalStorage {
@@ -120,11 +122,11 @@ export function createJournalStorage(adapter: FileAdapter, now: () => Date = () 
   }
 
   // Eski biçimli dosyanın birebir kopyasını boş bir ada yazar ve geri okuyup karşılaştırır.
-  async function keepV1Copy(text: string): Promise<Migration> {
+  async function keepOlderCopy({ text, sourceVersion }: ValidFile): Promise<Migration> {
     const time = now().getTime();
     try {
       for (let attempt = 0; attempt < 100; attempt += 1) {
-        const name = v1CopyFileName(time, attempt);
+        const name = olderCopyFileName(sourceVersion, time, attempt);
         if (!(await adapter.exists(name))) {
           await adapter.writeText(name, text);
           return (await adapter.readText(name)) === text ? 'done' : 'copy-failed';
@@ -138,7 +140,7 @@ export function createJournalStorage(adapter: FileAdapter, now: () => Date = () 
 
   // Yüklenen dosya eski biçimdeyse önce kopyası alınır; bugünkü biçimdeyse sonuç boştur.
   async function migrationOf(file: ValidFile): Promise<{ migration?: Migration }> {
-    return file.sourceVersion === JOURNAL_SCHEMA_VERSION ? {} : { migration: await keepV1Copy(file.text) };
+    return file.sourceVersion === JOURNAL_SCHEMA_VERSION ? {} : { migration: await keepOlderCopy(file) };
   }
 
   return {

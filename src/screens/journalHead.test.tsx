@@ -1,0 +1,209 @@
+// Defterim'in başı: Pasaport, İstatistik ve yıl kutuları ile "BUGÜN GEÇMİŞTE". Bugün ekrana dışarıdan verilir; sayılar
+// uydurma örnek defterindir.
+import { renderToStaticMarkup } from 'react-dom/server';
+import { describe, expect, it } from 'vitest';
+import { LOADING_STATE, readyState, type JournalState } from '../lib/journal/controller';
+import { EMPTY_JOURNAL, addVisit, setWish, type Journal } from '../lib/journal/model';
+import { JournalProvider } from '../lib/journal/react';
+import { SAMPLE_JOURNAL, SAMPLE_NAMES, SAMPLE_TODAY, fullJournal, journalWith, recordKeys, visitsOf } from '../lib/journal/sampleJournal.testHelper';
+import { nameWidth } from '../lib/map/names';
+import { EMPTY_PREFS, TEXT_SIZES, type TextSize } from '../lib/prefs/prefs';
+import { PrefsProvider } from '../lib/prefs/react';
+import { strings } from '../strings';
+import { classesOf, descendants, parseMarkup, textOf, type Element } from './a11yRules.testHelper';
+import { JournalScreen } from './JournalScreen';
+
+const byTag = (root: Element, tag: string) => descendants(root).filter((item) => item.tag === tag);
+const texts = (root: Element, tag: string) => byTag(root, tag).map(textOf);
+
+interface Options {
+  today?: string;
+  textSize?: TextSize;
+}
+
+function draw(journal: Journal | JournalState = SAMPLE_JOURNAL, { today = SAMPLE_TODAY, textSize = 'normal' }: Options = {}): Element {
+  const root = parseMarkup(
+    renderToStaticMarkup(
+      <JournalProvider initialState={'status' in journal ? journal : readyState(journal)}>
+        <PrefsProvider initialPrefs={{ ...EMPTY_PREFS, appearance: { theme: 'light', textSize, contrast: 'normal', motion: 'normal' } }}>
+          <JournalScreen today={() => new Date(`${today}T12:00:00`)} />
+        </PrefsProvider>
+      </JournalProvider>,
+    ),
+  );
+  return byTag(root, 'main')[0];
+}
+
+const BOX_ADDRESS = /^#\/(pasaport|istatistik|ozet\/\d+)$/;
+const boxesOf = (root: Element) => byTag(root, 'a').filter(({ attrs }) => BOX_ADDRESS.test(attrs.href));
+const spoken = (root: Element) => boxesOf(root).map(({ attrs }) => attrs['aria-label']);
+const pastSection = (root: Element) => byTag(root, 'section').find((item) => texts(item, 'h2')[0] === 'BUGÜN GEÇMİŞTE');
+const pastRows = (root: Element) => byTag(pastSection(root) ?? { ...root, children: [] }, 'li');
+// Satırın adı ve ek bilgisi.
+const linesOf = (row: Element) => byTag(row, 'span').filter(({ children }) => children.length === 1 && typeof children[0] === 'string').map(textOf);
+
+const undated = Array<undefined>(8).fill(undefined);
+const UNDATED = journalWith({ ...visitsOf(23, 'yer', undated), ...visitsOf(23, 'lezzet', undated) });
+
+describe('üç kutu', () => {
+  it('örnek defterde damga, tarihli yıl ve bu yılın yeni ili; her biri kendi ekranına giden tek bağlantı', () => {
+    const boxes = boxesOf(draw());
+    expect(boxes.map(({ attrs }) => attrs.href)).toEqual(['#/pasaport', '#/istatistik', '#/ozet/2026']);
+    expect(boxes.map(linesOf)).toEqual([
+      ['Pasaport', '6 damga'],
+      ['İstatistik', '2 yıl'],
+      ['2026', '8 yeni il'],
+    ]);
+    for (const box of boxes) {
+      expect(classesOf(box)).toContain('min-h-touch');
+      expect(descendants(box).filter(({ tag }) => tag === 'a' || tag === 'button')).toEqual([]);
+    }
+  });
+
+  it('kutu tek adla okunur', () => {
+    expect(spoken(draw())).toEqual(['Pasaport, 6 damga', 'İstatistik, 2 yıl', '2026, 8 yeni il']);
+  });
+
+  it('çerçeve ayırıcı çizgidir; gölge, dolgu ve yuvarlak köşe yoktur', () => {
+    for (const box of boxesOf(draw())) {
+      const classes = (box.attrs.class ?? '').split(' ');
+      expect(classes).toEqual(expect.arrayContaining(['border', 'border-divider']));
+      expect(classes.filter((name) => /^(shadow|rounded|bg-)/.test(name))).toEqual([]);
+    }
+  });
+
+  it('tarihli yıl yokken İstatistik kayıt sayısını yazar', () => {
+    expect(spoken(draw(UNDATED))).toEqual(['Pasaport, 1 damga', 'İstatistik, 16 kayıt', '2026, 0 yeni il']);
+  });
+
+  it('boş defterde ve yalnızca istek varken “Boş”, “0 damga” ve “0 yeni il”', () => {
+    for (const journal of [EMPTY_JOURNAL, setWish(EMPTY_JOURNAL, 'yer', '23-harput-kalesi', true, SAMPLE_TODAY)]) {
+      expect(spoken(draw(journal))).toEqual(['Pasaport, 0 damga', 'İstatistik, Boş', '2026, 0 yeni il']);
+    }
+  });
+
+  it('yıl kutusu verilen günün yılıdır', () => {
+    expect(spoken(draw(SAMPLE_JOURNAL, { today: '2027-01-01' })).at(-1)).toBe('2027, 0 yeni il');
+    expect(spoken(draw(SAMPLE_JOURNAL, { today: '2025-12-31' })).at(-1)).toBe('2025, 5 yeni il');
+  });
+});
+
+describe('Defterim’in sırası', () => {
+  it('sayaçlar, kutular, bildirim, “BUGÜN GEÇMİŞTE”, liste çipleri', () => {
+    const root = draw(readyState(SAMPLE_JOURNAL, 'migration-blocked'));
+    const order = descendants(root);
+    const notice = byTag(root, 'p').find((item) => textOf(item) === strings.journal.notices['migration-blocked']) as Element;
+    const chips = byTag(root, 'div').find(({ attrs }) => attrs['aria-label'] === strings.journal.listPickerLabel) as Element;
+    const parts = [byTag(root, 'dl')[0], ...boxesOf(root), notice, pastSection(root) as Element, chips].map((item) => order.indexOf(item));
+    expect(parts).toHaveLength(7);
+    expect(parts).not.toContain(-1);
+    expect(parts).toEqual([...parts].sort((a, b) => a - b));
+  });
+
+  it('yüklenirken ve dosya okunamadıysa kutular ve “BUGÜN GEÇMİŞTE” yoktur', () => {
+    for (const state of [LOADING_STATE, { ...LOADING_STATE, journal: SAMPLE_JOURNAL }, readyState(SAMPLE_JOURNAL, 'load-failed')]) {
+      const root = draw(state);
+      expect(boxesOf(root)).toEqual([]);
+      expect(pastSection(root)).toBeUndefined();
+    }
+  });
+
+  it.each(['migration-blocked', 'from-new', 'from-previous', 'corrupt-set-aside'] as const)('%s bildiriminde ikisi de vardır', (notice) => {
+    const root = draw(readyState(SAMPLE_JOURNAL, notice));
+    expect(texts(root, 'p')).toContain(strings.journal.notices[notice]);
+    expect(boxesOf(root)).toHaveLength(3);
+    expect(pastRows(root)).toHaveLength(2);
+  });
+});
+
+describe('“BUGÜN GEÇMİŞTE”', () => {
+  const [first, second, third, fourth, fifth] = recordKeys(27, 'yer');
+
+  it('bir yıl önce bugün gidilenler ada göre; satır kayda gider, yanında durum dairesi vardır', () => {
+    const rows = pastRows(draw());
+    expect(rows.map(linesOf)).toEqual(SAMPLE_NAMES.onThisDay.map((name) => [name, 'Bir yıl önce bugün · Elazığ']));
+    expect(rows.map((row) => byTag(row, 'a')[0].attrs.href)).toEqual([
+      expect.stringMatching(/^#\/il\/23\/lezzet\//),
+      expect.stringMatching(/^#\/il\/23\/yer\//),
+    ]);
+    expect(rows.map((row) => byTag(row, 'button').map(({ attrs }) => attrs['aria-label']))).toEqual([
+      [strings.mark.markedLabel(SAMPLE_NAMES.onThisDay[0], 'lezzet')],
+      [strings.mark.markedLabel(SAMPLE_NAMES.onThisDay[1], 'yer')],
+    ]);
+  });
+
+  it('iki yıl ve ötesi rakamla; yakın yıldan uzağa, aynı kayıt iki yılda iki satırdır', () => {
+    const rows = pastRows(draw(journalWith({ [first]: ['2023-12-23', '2025-12-23'], [second]: ['2024-12-23'] })));
+    expect(rows.map((row) => linesOf(row)[1])).toEqual(['Bir yıl önce bugün · Gaziantep', '2 yıl önce bugün · Gaziantep', '3 yıl önce bugün · Gaziantep']);
+    expect(linesOf(rows[0])[0]).toBe(linesOf(rows[2])[0]);
+  });
+
+  it('üç kayıtta düğme yoktur; dört ve üstünde üç satır ve kalanın sayısı', () => {
+    const days = (...keys: string[]) => journalWith(Object.fromEntries(keys.map((key) => [key, ['2025-12-23']])));
+    const more = (root: Element) => texts(root, 'button').filter((text) => / kayıt daha göster$/.test(text));
+    const three = draw(days(first, second, third));
+    expect([pastRows(three).length, more(three)]).toEqual([3, []]);
+    const four = draw(days(first, second, third, fourth));
+    expect([pastRows(four).length, more(four)]).toEqual([3, ['1 kayıt daha göster']]);
+    expect(more(draw(days(first, second, third, fourth, fifth)))).toEqual(['2 kayıt daha göster']);
+  });
+
+  it('o gün kayıt yoksa bölüm çizilmez; ekranın kalanı aynıdır', () => {
+    const without = draw(SAMPLE_JOURNAL, { today: '2026-12-22' });
+    expect(pastSection(without)).toBeUndefined();
+    expect(textOf(without)).not.toContain('GEÇMİŞTE');
+    const [withSection, chipsAfter] = [draw(), (root: Element) => byTag(root, 'div').filter(({ parent }) => parent === root).length];
+    expect(chipsAfter(without)).toBe(chipsAfter(withSection));
+  });
+
+  it('yalnızca bugün eklenen kayıt bölümü açmaz; ileri tarihli ve tarihsiz ziyaret de', () => {
+    expect(pastSection(draw(addVisit(EMPTY_JOURNAL, 'yer', '23-harput-kalesi', SAMPLE_TODAY)))).toBeUndefined();
+    expect(pastSection(draw(journalWith({ [first]: ['2027-12-23'], [second]: [undefined] })))).toBeUndefined();
+  });
+});
+
+describe('kutuların genişliği', () => {
+  // 360 piksellik ekranda kenar boşluklarından kalan genişlik; theme.css'teki yazı ölçekleri.
+  const CONTENT = 312;
+  const SCALES: Record<TextSize, number> = { normal: 1, large: 1.15, largest: 1.3 };
+  const TITLES = ['Pasaport', 'İstatistik', '2026'];
+  const VALUES = ['81 damga', '22 yıl', '81 yeni il', '2.093 kayıt', '2093 kayıt', 'Boş'];
+  // Tailwind aralığı: 1 birim 4 pikseldir.
+  const spacing = (item: Element, prefix: string) => 4 * Number(classesOf(item).find((name) => name.startsWith(prefix))?.slice(prefix.length));
+  const gridOf = (root: Element) => boxesOf(root)[0].parent as Element;
+
+  // Harf genişliği tahminiyle en geniş yazı: başlık gövde (14), değer ek bilgi (13) boyundadır.
+  const widest = (textSize: TextSize) =>
+    Math.max(...TITLES.map((text) => nameWidth(text, 14 * SCALES[textSize])), ...VALUES.map((text) => nameWidth(text, 13 * SCALES[textSize])));
+
+  function innerWidth(root: Element, columns: number): number {
+    const box = boxesOf(root)[0];
+    const width = (CONTENT - (columns - 1) * spacing(gridOf(root), 'gap-')) / columns;
+    // Çerçeve iki yanda birer piksel.
+    return width - 2 - 2 * spacing(box, 'px-');
+  }
+
+  it('yazılar kutunun sınandığı boylarda çizilir', () => {
+    for (const box of boxesOf(draw())) {
+      const [title, value] = byTag(box, 'span').map(classesOf);
+      expect(title).toContain('text-body');
+      expect(value).toContain('text-meta');
+    }
+  });
+
+  it.each(TEXT_SIZES)('%s yazıda üç başlık ve en uzun değerler kutuya sığar', (textSize) => {
+    const root = draw(SAMPLE_JOURNAL, { textSize });
+    const sideBySide = classesOf(gridOf(root)).includes('grid-cols-3');
+    expect(sideBySide).toBe(textSize !== 'largest');
+    expect(widest(textSize)).toBeLessThanOrEqual(innerWidth(root, sideBySide ? 3 : 1));
+  });
+
+  it('en büyük yazı yan yana kutulara sığmazdı', () => {
+    expect(widest('largest')).toBeGreaterThan(innerWidth(draw(), 3));
+  });
+
+  it('bütün atlası gidilmiş defterin değerleri sınanan sözlerdir', () => {
+    expect(spoken(draw(fullJournal(() => [undefined])))).toEqual(['Pasaport, 81 damga', 'İstatistik, 2093 kayıt', '2026, 0 yeni il']);
+    expect(spoken(draw(fullJournal(() => [SAMPLE_TODAY]))).at(-1)).toBe('2026, 81 yeni il');
+  });
+});

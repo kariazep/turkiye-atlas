@@ -1,6 +1,19 @@
 // Cihaz ayarları dosyasının saf işlevleri: alan alan okuma, defter özeti ve son yedeğin durumu.
 import { describe, expect, it } from 'vitest';
-import { EMPTY_JOURNAL, addVisit, setAgain, setWish, todayIso, updateVisit, type Journal } from '../journal/model';
+import { V2_FIXTURE_NAMES, v2FixtureText, type V2FixtureName } from '../journal/fixtures.testHelper';
+import {
+  EMPTY_JOURNAL,
+  addVisit,
+  parseJournalFile,
+  serializeJournal,
+  setAgain,
+  setGoal,
+  setStampThreshold,
+  setWish,
+  todayIso,
+  updateVisit,
+  type Journal,
+} from '../journal/model';
 import {
   DEFAULT_APPEARANCE,
   EMPTY_PREFS,
@@ -61,13 +74,13 @@ describe('ayar dosyasının biçimi', () => {
     const text = '{\n  "schemaVersion": 1,\n  "backup": {\n    "on": "2026-12-22",\n    "fingerprint": "0a1b2c3d"\n  }\n}\n';
     const prefs = parsePrefs(text);
     expect(prefs).toStrictEqual({ schemaVersion: 1, backup: { on: TODAY, fingerprint: '0a1b2c3d' } });
-    expect(appearanceOf(prefs)).toEqual({ theme: 'light', textSize: 'normal', contrast: 'normal' });
+    expect(appearanceOf(prefs)).toEqual({ theme: 'light', textSize: 'normal', contrast: 'normal', motion: 'normal' });
     expect(serializePrefs(prefs)).toBe(text);
   });
 
   it('geçersiz alan tek başına atılır, ötekiler kalır', () => {
     const backup = { on: TODAY, fingerprint: '0a1b2c3d' };
-    const appearance = { theme: 'dark', textSize: 'large', contrast: 'high' } as const;
+    const appearance = { theme: 'dark', textSize: 'large', contrast: 'high', motion: 'normal' } as const;
     const read = (fields: object) => parsePrefs(JSON.stringify({ schemaVersion: 1, ...fields }));
     for (const broken of [null, [], 'dark', 1, true]) {
       expect(read({ backup, appearance: broken, introSeen: true })).toStrictEqual({ schemaVersion: 1, backup, introSeen: true });
@@ -79,13 +92,56 @@ describe('ayar dosyasının biçimi', () => {
   });
 
   it('görünümdeki geçersiz tek değer varsayılana döner, ötekiler kalır', () => {
-    const appearance = { theme: 'dark', textSize: 'largest', contrast: 'high' };
+    const appearance = { theme: 'dark', textSize: 'largest', contrast: 'high', motion: 'normal' };
     const read = (patch: object) =>
       parsePrefs(JSON.stringify({ schemaVersion: 1, appearance: { ...appearance, ...patch } })).appearance;
     expect(read({ theme: 'gece' })).toStrictEqual({ ...appearance, theme: 'light' });
     expect(read({ textSize: 130 })).toStrictEqual({ ...appearance, textSize: 'normal' });
     expect(read({ contrast: null })).toStrictEqual({ ...appearance, contrast: 'normal' });
     expect(read({ theme: 'toString' })).toStrictEqual({ ...appearance, theme: 'light' });
+    for (const broken of ['azalt', 'REDUCED', true, 1, null, {}, ['reduced']]) {
+      expect(read({ motion: broken }), JSON.stringify(broken)).toStrictEqual(appearance);
+    }
+    expect(read({ motion: 'reduced' })).toStrictEqual({ ...appearance, motion: 'reduced' });
+  });
+
+  it('1.12.0 sürümünün yazdığı dosya aynen okunur ve aynen yazılır; hareket olağandır', () => {
+    const text = [
+      '{',
+      '  "schemaVersion": 1,',
+      '  "backup": {',
+      '    "on": "2026-12-22",',
+      '    "fingerprint": "0a1b2c3d"',
+      '  },',
+      '  "appearance": {',
+      '    "theme": "dark",',
+      '    "contrast": "high"',
+      '  },',
+      '  "introSeen": true,',
+      '  "recentSearches": [',
+      '    "palu"',
+      '  ],',
+      '  "route": {',
+      '    "stops": [',
+      '      "yer:23-harput-kalesi"',
+      '    ],',
+      '    "start": "first"',
+      '  }',
+      '}',
+      '',
+    ].join('\n');
+    const prefs = parsePrefs(text);
+    expect(prefs.appearance).toStrictEqual({ theme: 'dark', textSize: 'normal', contrast: 'high', motion: 'normal' });
+    expect(prefs.recentSearches).toEqual(['palu']);
+    expect(prefs.route).toEqual({ stops: ['yer:23-harput-kalesi'], start: 'first' });
+    expect(serializePrefs(prefs)).toBe(text);
+  });
+
+  it('“Azalt” yazılır, “Olağan” yazılmaz; yalnızca hareket seçiliyken görünüm varsayılan sayılmaz', () => {
+    const reduced = withAppearance(EMPTY_PREFS, { ...DEFAULT_APPEARANCE, motion: 'reduced' });
+    expect(JSON.parse(serializePrefs(reduced))).toStrictEqual({ schemaVersion: 1, appearance: { motion: 'reduced' } });
+    expect(parsePrefs(serializePrefs(reduced))).toStrictEqual(reduced);
+    expect(withAppearance(reduced, DEFAULT_APPEARANCE)).toStrictEqual(EMPTY_PREFS);
   });
 
   it('bilinmeyen anahtar üst düzeyde, son yedekte ve görünümde yok sayılır', () => {
@@ -99,7 +155,7 @@ describe('ayar dosyasının biçimi', () => {
     expect(parsePrefs(text)).toStrictEqual({
       schemaVersion: 1,
       backup,
-      appearance: { theme: 'system', textSize: 'normal', contrast: 'normal' },
+      appearance: { theme: 'system', textSize: 'normal', contrast: 'normal', motion: 'normal' },
     });
   });
 
@@ -118,7 +174,7 @@ describe('ayar dosyasının biçimi', () => {
     const prefs: Prefs = {
       schemaVersion: 1,
       backup: { on: TODAY, fingerprint: '0a1b2c3d' },
-      appearance: { theme: 'system', textSize: 'largest', contrast: 'normal' },
+      appearance: { theme: 'system', textSize: 'largest', contrast: 'normal', motion: 'normal' },
       introSeen: true,
     };
     expect(parsePrefs(serializePrefs(prefs))).toStrictEqual(prefs);
@@ -135,7 +191,7 @@ describe('ayar dosyasının biçimi', () => {
 describe('son aramalar', () => {
   const others = {
     backup: { on: TODAY, fingerprint: '0a1b2c3d' },
-    appearance: { theme: 'dark', textSize: 'normal', contrast: 'normal' },
+    appearance: { theme: 'dark', textSize: 'normal', contrast: 'normal', motion: 'normal' },
     introSeen: true,
   } as const;
   const read = (recentSearches: unknown) => parsePrefs(JSON.stringify({ schemaVersion: 1, ...others, recentSearches }));
@@ -253,9 +309,49 @@ describe('defter özeti', () => {
       patch({ note: 'Örnek not.' }),
       setAgain(journal, 'lezzet', '23-harput-koftesi', true),
       setWish(journal, 'yer', '23-hazar-golu', true, TODAY),
+      patch({ date: null }),
+      setGoal(journal, 2026, 'foods', 5),
+      setStampThreshold(journal, { places: 3, foods: 1 }),
       EMPTY_JOURNAL,
     ];
     expect(new Set(variants.map(fingerprint)).size).toBe(variants.length);
+  });
+});
+
+// Son yedek kaydı 1.12.0'da yazılmış, defter sonradan yeni biçime geçmiş.
+describe('1.12.0 yedeğinin özeti', () => {
+  // 1.12.0'ın kendi fingerprint'inin bu örnek dosyalar için verdiği değerler.
+  const PRINTS: Record<V2FixtureName, string> = {
+    's2-bos.json': '5b805308',
+    's2-istekli.json': 'b9702bc8',
+    's2-cok-ziyaretli.json': '3b320682',
+    's2-ileri-tarih.json': 'b45fd5a9',
+    's2-atlasta-olmayan.json': 'f40e3e73',
+    's2-alinir.json': '43d8c00c',
+  };
+  // 1.12.0'ın yazdığı ayar dosyası.
+  const PREFS_TEXT = '{\n  "schemaVersion": 1,\n  "backup": {\n    "on": "2026-12-10",\n    "fingerprint": "3b320682"\n  }\n}\n';
+  // Geçiş görmüş, yeni biçimde kaydedilip yeniden açılmış defter.
+  const reopened = (name: V2FixtureName) => parseJournalFile(serializeJournal(parseJournalFile(v2FixtureText(name)).journal)).journal;
+
+  it('geçişten sonra da aynıdır: içerik değişmediyse defter “yedekle aynı”', () => {
+    for (const name of V2_FIXTURE_NAMES) {
+      expect(fingerprint(reopened(name)), name).toBe(PRINTS[name]);
+    }
+    expect(backupStatus(parsePrefs(PREFS_TEXT), reopened('s2-cok-ziyaretli.json'), TODAY)).toEqual({ kind: 'same', days: 12 });
+  });
+
+  it('hedef, eşik ya da silinen tarih “değişiklik var” yapar; hedef kalkınca yeniden aynıdır', () => {
+    const current = reopened('s2-cok-ziyaretli.json');
+    const withGoal = setGoal(current, 2027, 'provinces', 12);
+    for (const changed of [
+      withGoal,
+      setStampThreshold(current, { places: 3, foods: 3 }),
+      updateVisit(current, 'yer', '23-harput-kalesi', 0, { date: null }, TODAY),
+    ]) {
+      expect(backupStatus(parsePrefs(PREFS_TEXT), changed, TODAY).kind).toBe('changed');
+    }
+    expect(backupStatus(parsePrefs(PREFS_TEXT), setGoal(withGoal, 2027, 'provinces', null), TODAY).kind).toBe('same');
   });
 });
 

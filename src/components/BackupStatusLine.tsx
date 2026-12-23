@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import type { Journal } from '../lib/journal/model';
+import { isEmptyJournal, type Journal } from '../lib/journal/model';
 import { Link } from '../lib/navigation';
 import { backupStatus, type Prefs } from '../lib/prefs/prefs';
 import { SETTINGS_ROUTE } from '../lib/route';
@@ -24,7 +24,7 @@ interface BackupStatusLineProps {
 export function BackupStatusLine({ prefs, journal, today, withLink }: BackupStatusLineProps) {
   // Özet bütün defteri dolaşır; yalnızca girdiler değişince hesaplanır.
   const status = useMemo(() => (prefs ? backupStatus(prefs, journal, today) : null), [prefs, journal, today]);
-  const empty = Object.keys(journal.entries).length === 0;
+  const empty = isEmptyJournal(journal);
   if (!status || (status.kind === 'never' && empty)) {
     return null;
   }

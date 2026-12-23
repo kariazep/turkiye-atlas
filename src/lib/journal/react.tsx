@@ -75,6 +75,13 @@ export function JournalProvider({ children, controller, initialJournal, initialS
   return <JournalContext.Provider value={value}>{children}</JournalContext.Provider>;
 }
 
+// Sayılarını defterden hesaplayan ekranlar için: defter yüklenirken ve dosyası okunamadıysa null. O durumda boş görünen
+// defterden yanlış sayı çıkmasın; ekran yalnızca başlığını ve JournalNotice'i çizer.
+export function useReadableJournal(): Journal | null {
+  const { status, notice, journal } = useJournal();
+  return status === 'ready' && notice !== 'load-failed' ? journal : null;
+}
+
 export function useJournal(): JournalApi {
   const controller = useContext(JournalContext);
   const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState);
@@ -86,6 +93,8 @@ export function useJournal(): JournalApi {
     removeVisit: controller.removeVisit,
     setAgain: controller.setAgain,
     setVisitVenue: controller.setVisitVenue,
+    setGoal: controller.setGoal,
+    setStampThreshold: controller.setStampThreshold,
     undo: controller.undo,
     dismissUndo: controller.dismissUndo,
     flush: controller.flush,

@@ -28,6 +28,30 @@ export function isCalendarDate(value: string): boolean {
   return year >= 1 && month >= 1 && month <= 12 && day >= 1 && day <= daysInMonth(year, month);
 }
 
+const MIN_SUMMARY_YEAR = 1900;
+const MAX_SUMMARY_YEAR = 2100;
+
+// Özeti açılabilen ve hedef konabilen yıl.
+export function isSummaryYear(year: number): boolean {
+  return Number.isInteger(year) && year >= MIN_SUMMARY_YEAR && year <= MAX_SUMMARY_YEAR;
+}
+
+// "YYYY-AA-GG" → yıl.
+export function yearOf(date: string): number {
+  return Number(date.slice(0, 4));
+}
+
+// Sıralama: yeniden eskiye; tarihi bilinmeyen (undefined) hepsinden sonra. Eşitse 0.
+export function newestFirst(a: string | undefined, b: string | undefined): number {
+  if (a === b) {
+    return 0;
+  }
+  if (a === undefined) {
+    return 1;
+  }
+  return b === undefined || a > b ? -1 : 1;
+}
+
 // Kullanıcının seçebileceği tarih: gerçek takvim günü ve bugünden sonra değil.
 // ISO biçiminde metin karşılaştırması tarih sırasıyla aynıdır.
 export function isValidMarkDate(value: string, today: string): boolean {

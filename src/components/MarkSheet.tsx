@@ -2,6 +2,7 @@
 // useMarkSheet() (markSheetContext.ts) ile açar. "Gittim" ve "Gitmek istiyorum" dokunulduğu an kaydedilir; form
 // alanları isteğe bağlıdır ve yazıldıkça kaydedilir. "Bitti" yalnızca sayfayı kapatır. Tek istisna mekânın
 // işaretlenmesidir: kutu açıksa sayfa kapanırken yapılır (markVenueOnClose).
+// Sayfa kapanınca, orada yapılan işaretle ilin damgası tamamlandıysa kutlama açılır (CelebrationSheet.tsx).
 import {
   useCallback,
   useEffect,
@@ -20,25 +21,33 @@ import {
   MAX_NOTE_LENGTH,
   MAX_WHERE_TEXT_LENGTH,
   MAX_WITH_LENGTH,
+  entryKey,
   todayIso,
+  type Journal,
   type Visit,
   type VisitPatch,
 } from '../lib/journal/model';
 import { useJournal } from '../lib/journal/react';
 import { useNavigation } from '../lib/navigation';
 import { closeDialog, openDialog, registerOverlay, rescueFocus } from '../lib/overlay';
-import { sameRoute, type RecordType } from '../lib/route';
+import { sameRoute, type RecordType, type Route } from '../lib/route';
 import { formatDateTr } from '../lib/turkish';
 import { strings } from '../strings';
+import { CelebrationSheet } from './CelebrationSheet';
+import { celebrationOf, type Celebration } from './celebrationLogic';
 import { CHIP_WRAP, Chip } from './Chip';
 import {
   MarkSheetActionsContext,
   MarkSheetStatusContext,
+  PressedMarkContext,
   useMarkSheet,
   type MarkSheetActions,
   type MarkSheetStatus,
+  type PressedMark,
 } from './markSheetContext';
 import {
+  dateToRestore,
+  isFirstVisit,
   markVenueOnClose,
   sheetView,
   showsVenueBox,
@@ -60,6 +69,10 @@ const LABEL = 'font-sans text-label font-semibold tracking-label text-ink-muted'
 // Çizgi divider değil ink-muted: boş alan paper-alt zeminde seçilebilsin.
 const LINE_INPUT = 'min-h-touch w-full border-0 border-b border-ink-muted bg-transparent font-sans text-body text-ink';
 
+// Basılan dairenin işareti hareket bitince düşer (Mark.tsx); bitiş olayı gelmezse (ör. daire listede çizili değil) bu
+// süre sonunda. Hareketin kendisi çeyrek saniyedir (theme.css).
+const PRESS_MARK_MS = 1000;
+
 interface MarkSheetProviderProps {
   children: ReactNode;
   // Testler ve sunucu tarafı çizim için: bu kaydın sayfası açık başlar.
@@ -69,7 +82,8 @@ interface MarkSheetProviderProps {
 }
 
 export function MarkSheetProvider({ children, initialTarget, now = Date.now }: MarkSheetProviderProps) {
-  const { journal, addVisit, setVisitVenue, flush } = useJournal();
+  const { journal, notice, addVisit, setVisitVenue, flush } = useJournal();
+  const { route } = useNavigation();
   const [target, setTarget] = useState<SheetTarget | null>(initialTarget ?? null);
   // Kapanış işleyicisi en son hedefi okur: aynı dokunuşta önce kutu değişip sonra sayfa kapanabilir (silme).
   const latestTarget = useRef(target);
@@ -85,15 +99,45 @@ export function MarkSheetProvider({ children, initialTarget, now = Date.now }: M
 
   const [openedAt, setOpenedAt] = useState<number | null>(null);
   const [closedAt, setClosedAt] = useState<number | null>(null);
+  const [celebration, setCelebration] = useState<Celebration | null>(null);
+  const [pressed, setPressed] = useState<{ key: string; route: Route } | null>(null);
+  // Ekran değişince işaret hemen düşer: aynı kaydın dairesi yeni ekranda da, geri dönülen ekranda da oynamaz.
+  if (pressed && !sameRoute(pressed.route, route)) {
+    setPressed(null);
+  }
+  useEffect(() => {
+    if (!pressed) {
+      return undefined;
+    }
+    const timer = setTimeout(() => setPressed(null), PRESS_MARK_MS);
+    return () => clearTimeout(timer);
+  }, [pressed]);
+
+  const pressedMark = useMemo<PressedMark | null>(
+    () => pressed && { key: pressed.key, onEnd: () => setPressed(null) },
+    [pressed],
+  );
+
+  // Son çizilen defter ve açık sayfanın açılmasından önceki defter (sayfa kapalıyken null). Ref'tedirler: açma işlevleri defter değişince yeniden
+  // üretilmez (yoksa her tuşta bütün liste satırları yeniden çizilirdi).
+  const latestJournal = useRef(journal);
+  useLayoutEffect(() => {
+    latestJournal.current = journal;
+  }, [journal]);
+  const journalBefore = useRef<Journal | null>(null);
 
   const actions = useMemo<MarkSheetActions>(() => {
     // Açılış anı hedef hesaplanmadan alınır: sayfayı ya da formu açan "Gittim" de sayfa açıkken yapılmış sayılır.
     const open = (makeTarget: () => SheetTarget | undefined) => {
       const at = Date.now();
+      // Açık sayfadaki "Gittim" de buradan geçer; önceki defter sayfanın ilk açıldığı andakidir.
+      const before = journalBefore.current ?? latestJournal.current;
       const next = makeTarget();
       if (next) {
+        journalBefore.current = before;
         show(next);
         setOpenedAt(at);
+        setPressed(null);
       }
     };
     const inAtlas = (type: RecordType, id: string) => locateRecord(type, id) !== undefined;
@@ -114,27 +158,50 @@ export function MarkSheetProvider({ children, initialTarget, now = Date.now }: M
     [show],
   );
 
-  // Sayfa nasıl kapanırsa kapansın buraya gelir: istenmişse mekân işaretlenir, bekleyen metin yazılır, geri al
-  // süresi başlar.
-  const onClosed = useCallback(() => {
-    if (latestTarget.current) {
-      markVenueOnClose({ journal, setVisitVenue }, latestTarget.current);
+  // Sayfa nasıl kapanırsa kapansın buraya gelir: istenmişse mekân işaretlenir, bekleyen metin yazılır; sonra ya kutlama
+  // açılır ya da geri al süresi başlar ve yeni gidilen kaydın dairesi basılır. Ekran değiştiği için kapanan sayfada
+  // ikisi de olmaz. Kapanışta işaretlenen mekân damgaya sayılmaz; hesap çizilmiş defterle yapılır.
+  const onClosed = useCallback((screenChanged: boolean) => {
+    const closed = latestTarget.current;
+    if (closed) {
+      markVenueOnClose({ journal, setVisitVenue }, closed);
     }
     show(null);
     onClosing();
-    setClosedAt(Date.now());
     void flush();
-  }, [journal, setVisitVenue, show, onClosing, flush]);
+    const before = journalBefore.current;
+    journalBefore.current = null;
+    const isFirst = closed !== null && before !== null && !screenChanged && isFirstVisit(before, journal, closed.type, closed.id);
+    // Okunamayan dosyanın yerindeki defter eksiktir; damga sayısı yanlış olurdu.
+    const completed = isFirst && notice !== 'load-failed' ? celebrationOf(before, journal, closed.type, closed.id) : null;
+    if (completed) {
+      setCelebration(completed);
+      return;
+    }
+    if (isFirst) {
+      setPressed({ key: entryKey(closed.type, closed.id), route });
+    }
+    setClosedAt(Date.now());
+  }, [journal, notice, route, setVisitVenue, show, onClosing, flush]);
 
-  const open = target !== null;
+  const onCelebrationClosed = useCallback(() => {
+    setCelebration(null);
+    onClosing();
+    setClosedAt(Date.now());
+  }, [onClosing]);
+
+  // Kutlama, işaret sayfası oturumunun devamıdır: geri al çubuğu o da kapanınca görünür.
+  const open = target !== null || celebration !== null;
   const status = useMemo<MarkSheetStatus>(() => ({ open, openedAt, closedAt }), [open, openedAt, closedAt]);
 
   return (
     <MarkSheetActionsContext.Provider value={actions}>
       <MarkSheetStatusContext.Provider value={status}>
-        {children}
+        <PressedMarkContext.Provider value={pressedMark}>{children}</PressedMarkContext.Provider>
         {target ? (
           <MarkSheet target={target} now={now} onMarkVenue={onMarkVenue} onClosing={onClosing} onClosed={onClosed} />
+        ) : celebration ? (
+          <CelebrationSheet celebration={celebration} now={now} onClosing={onClosing} onClosed={onCelebrationClosed} />
         ) : null}
       </MarkSheetStatusContext.Provider>
     </MarkSheetActionsContext.Provider>
@@ -147,7 +214,8 @@ interface MarkSheetProps {
   onMarkVenue: (on: boolean) => void;
   // Kapatma istendi; "close" olayı ve onClosed bundan hemen sonra gelir.
   onClosing: () => void;
-  onClosed: () => void;
+  // screenChanged: arkadaki ekran değiştiği için kapandı.
+  onClosed: (screenChanged: boolean) => void;
 }
 
 function MarkSheet({ target, now, onMarkVenue, onClosing, onClosed }: MarkSheetProps) {
@@ -161,10 +229,12 @@ function MarkSheet({ target, now, onMarkVenue, onClosing, onClosed }: MarkSheetP
   const { route } = useNavigation();
   const [openedRoute] = useState(route);
 
+  const screenChanged = !sameRoute(route, openedRoute);
+
   const finish = useCallback(() => {
     rescueFocus(openerRef.current);
-    onClosed();
-  }, [onClosed]);
+    onClosed(screenChanged);
+  }, [onClosed, screenChanged]);
 
   const close = useCallback(() => {
     if (dialogRef.current) {
@@ -191,10 +261,10 @@ function MarkSheet({ target, now, onMarkVenue, onClosing, onClosed }: MarkSheetP
 
   // Arkadaki ekran değişirse (tarayıcının geri düğmesi) sayfa eski kayıtla açık kalmaz.
   useEffect(() => {
-    if (!sameRoute(route, openedRoute)) {
+    if (screenChanged) {
       close();
     }
-  }, [route, openedRoute, close]);
+  }, [screenChanged, close]);
 
   return (
     // Dolgu içteki kaptadır: dialog öğesinin kendisine düşen tıklama yalnızca sayfanın dışından (arka plandan) gelir.
@@ -327,7 +397,7 @@ export function RecordActions({ type, view, onVisit, onWish, onOpenRecord }: Rec
     return (
       <>
         <p className="mt-1 font-sans text-meta text-ink-muted">
-          {strings.mark.lastVisit(formatDateTr(view.date), view.rating, view.count)}
+          {strings.mark.lastVisit(view.date && formatDateTr(view.date), view.rating, view.count)}
         </p>
         <div className="mt-4 flex flex-col gap-2">
           <button type="button" disabled={!view.canAdd} onClick={onVisit} className={PRIMARY_BUTTON}>
@@ -374,8 +444,9 @@ interface VisitFormProps {
   onDone: () => void;
 }
 
-// Ziyaret formu. Yeni açılan formda düğmeler çift dokunuşun ikincisini yok sayar; metin ve tarih alanları beklemez. Tarih ve puan defterdeki değeri gösterir; metin alanları kendi taslağını tutar (kaydedilen metin
-// sondaki boşluktan arınır, yazarken boşluk kaybolmasın) ama her tuşta deftere de gider.
+// Ziyaret formu. Yeni açılan formda düğmeler çift dokunuşun ikincisini yok sayar; metin ve tarih alanları beklemez.
+// Tarih ve puan defterdeki değeri gösterir; metin alanları kendi taslağını tutar (kaydedilen metin sondaki boşluktan
+// arınır, yazarken boşluk kaybolmasın) ama her tuşta deftere de gider.
 function VisitForm({
   type,
   id,
@@ -395,11 +466,22 @@ function VisitForm({
   const [noteDraft, setNoteDraft] = useState(visit.note ?? '');
   // Öneriler form açılırken bir kez hesaplanır: yazılmakta olan metin kendi önerisi olmasın.
   const [suggestions] = useState(() => withSuggestions(api.journal));
+  // Çip tarihi silerken alandaki tarih; form açık kaldıkça hatırlanır, deftere yazılmaz.
+  const [lastDate, setLastDate] = useState<string>();
   const today = todayIso(new Date());
+  const undated = visit.date === undefined;
   const update = (patch: VisitPatch) => api.updateVisit(type, id, index, patch);
   const changeWith = (value: string) => {
     setWithDraft(value);
     update({ with: value });
+  };
+  const toggleDate = () => {
+    if (undated) {
+      update({ date: dateToRestore(lastDate, todayIso(new Date())) });
+    } else {
+      setLastDate(visit.date);
+      update({ date: null });
+    }
   };
   return (
     <div className="mt-1 flex flex-col gap-5">
@@ -411,14 +493,28 @@ function VisitForm({
         <label htmlFor={`${baseId}-date`} className={LABEL}>
           {strings.mark.dateLabel}
         </label>
+        {/* Tarihsizken değer boş metindir: tanımsız olsaydı React alanı bırakır, eski tarih ekranda kalırdı. Seçicinin
+            boş değeri defterde yok sayılır; alan eski hâline döner. */}
         <input
           id={`${baseId}-date`}
           type="date"
           max={today}
-          value={visit.date}
+          value={visit.date ?? ''}
           onChange={(event) => update({ date: event.target.value })}
           className={LINE_INPUT}
         />
+        <Chip
+          surface="paper-alt"
+          selected={undated}
+          onClick={() => {
+            if (isArmed()) {
+              toggleDate();
+            }
+          }}
+          className={`${CHIP_WRAP} mt-1 self-start`}
+        >
+          {strings.mark.noDate}
+        </Chip>
       </div>
       <div className="flex flex-col gap-1">
         <p id={`${baseId}-rating`} className={LABEL}>

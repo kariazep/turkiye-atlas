@@ -3,8 +3,8 @@ import { Link } from '../lib/navigation';
 import { JOURNAL_ROUTE, MAP_ROUTE, NEARBY_ROUTE, PROVINCES_ROUTE, type Route } from '../lib/route';
 import { strings } from '../strings';
 
-// Etkin öğe: Yakınımda ekranında "Yakınımda", Harita ve Rotam'da "Harita", Defterim'de "Defterim", iller, il ve kayıt
-// ekranlarında "İller". Arama ekranında hiçbiri (null).
+// Etkin öğe: Yakınımda ekranında "Yakınımda", Harita ve Rotam'da "Harita", Defterim'de, Pasaport'ta, ilin pasaport
+// sayfasında, İstatistik'te ve yıl özetinde "Defterim", iller, il ve kayıt ekranlarında "İller". Arama ekranında hiçbiri (null).
 export type NavItem = 'nearby' | 'provinces' | 'map' | 'journal';
 
 // Konum simgesi: iç içe iki halka, öbür simgelerle aynı çizgi kalınlığında.

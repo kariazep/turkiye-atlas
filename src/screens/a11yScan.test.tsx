@@ -3,6 +3,7 @@ import { act, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { mount, page } from './dom.testHelper';
+import { CelebrationSheet } from '../components/CelebrationSheet';
 import { FilterSheet } from '../components/FilterSheet';
 import { IntroProvider } from '../components/Intro';
 import { DeleteVisit, MarkSheetProvider } from '../components/MarkSheet';
@@ -17,13 +18,14 @@ import { suggestChain } from '../lib/corridor';
 import { LOADING_STATE, readyState, type JournalState } from '../lib/journal/controller';
 import { EMPTY_JOURNAL, type Journal } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
+import { SAMPLE_JOURNAL, journalWith, visitsOf } from '../lib/journal/sampleJournal.testHelper';
 import { JournalViewProvider, createJournalViewStore } from '../lib/journalViewState';
 import { IDLE_STATE, type LocationState } from '../lib/location/controller';
 import { FROM_FIRST } from '../lib/itinerary.sample.testHelper';
 import { LocationProvider } from '../lib/location/react';
 import { emptyZoom } from '../lib/map/zoom';
 import { MapViewProvider, createMapViewStore, type CorridorChoices } from '../lib/mapViewState';
-import { EMPTY_PREFS, type Prefs } from '../lib/prefs/prefs';
+import { DEFAULT_APPEARANCE, EMPTY_PREFS, type Prefs } from '../lib/prefs/prefs';
 import { PrefsProvider } from '../lib/prefs/react';
 import { ProvinceViewProvider, createProvinceViewStore } from '../lib/provinceViewState';
 import type { ProvinceSort } from '../lib/provinceSort';
@@ -66,13 +68,17 @@ import { ItineraryScreen } from './ItineraryScreen';
 import { JournalScreen } from './JournalScreen';
 import { MapScreen } from './MapScreen';
 import { NearbyScreen } from './NearbyScreen';
+import { PassportScreen } from './PassportScreen';
+import { ProvincePassportScreen } from './ProvincePassportScreen';
 import { ProvinceScreen } from './ProvinceScreen';
 import { ProvincesScreen } from './ProvincesScreen';
 import { RecordScreen } from './RecordScreen';
 import { SearchScreen } from './SearchScreen';
 import { RestoreConfirmPanel, SettingsScreen } from './SettingsScreen';
 import { SourcesScreen } from './SourcesScreen';
+import { StatsScreen } from './StatsScreen';
 import { WhatsNewScreen } from './WhatsNewScreen';
+import { YearScreen } from './YearScreen';
 
 // Haritalar yedek çizimle taranır: ilçe dosyası eşzamansız yüklenir, çizimi de ekran okuyucudan gizlidir.
 vi.mock('../data/districts', () => ({ loadDistricts: () => Promise.resolve(null), peekDistricts: () => null }));
@@ -93,7 +99,7 @@ const SHOP = '23-elazig-kapali-carsi';
 const [VENUE] = venuesForFood(atlas, FOOD);
 
 const full: Journal = {
-  schemaVersion: 2,
+  schemaVersion: 3,
   entries: {
     [`yer:${PLACE}`]: {
       visits: [
@@ -111,6 +117,15 @@ const full: Journal = {
 };
 const withJournal = readyState(full);
 const emptyJournal = readyState(EMPTY_JOURNAL);
+// Bütün ziyaretlerinin tarihi bilinmeyen defter.
+const undatedJournal = readyState({
+  schemaVersion: 3,
+  entries: {
+    [`yer:${PLACE}`]: { visits: [{ rating: 4, with: 'Ailemle' }, {}] },
+    [`lezzet:${FOOD}`]: { visits: [{ where: { venue: VENUE.id } }] },
+    [`mekan:${VENUE.id}`]: { visits: [{}] },
+  },
+});
 
 const located = (patch: Partial<LocationState> = {}, lat = 38.6748, lon = 39.2225): LocationState => ({
   ...IDLE_STATE,
@@ -254,6 +269,47 @@ const record = (type: RecordType, id: string, world?: World) => draw(<RecordScre
 // Yol üstü: Elazığ – Ankara, Sivas çıkarılmış.
 const CORRIDOR = { from: 23, to: 6, chain: suggestChain(23, 6).filter((plate) => plate !== 58) };
 
+// Örnek defter ve Pasaport'un ortak durumları.
+const sampleJournal = readyState(SAMPLE_JOURNAL);
+const UNREAD: [state: string, journal: JournalState][] = [
+  ['yükleniyor', LOADING_STATE],
+  ['okunamayan defter', readyState(EMPTY_JOURNAL, 'load-failed')],
+];
+const passportOf = (plate: number, journal = sampleJournal) =>
+  draw(<ProvincePassportScreen province={provinces[plate - 1]} />, { journal });
+const LARGEST: Prefs = { ...EMPTY_PREFS, appearance: { ...DEFAULT_APPEARANCE, textSize: 'largest' } };
+// İl sayfasındaki damga satırının dört hâli, örnek defterle.
+const STAMP_LINES: [state: string, plate: number, text: string][] = [
+  ['yer ve lezzet kaldı', 6, strings.province.stampLeft(2, 2)],
+  ['yalnızca yer kaldı', 61, strings.province.stampLeft(1, 0)],
+  ['damgalı', 53, strings.province.stamped('14.07.2026')],
+  ['tarihsiz damgalı', 23, strings.province.stamped(undefined)],
+];
+
+// Yıl özeti örnek defterin gününde açılır; bir kaydın puanı, 2026 ve 2027'nin hedefi vardır.
+const [RATED] = Object.keys(SAMPLE_JOURNAL.entries).filter((key) => SAMPLE_JOURNAL.entries[key].visits?.[0].date?.startsWith('2026'));
+const yearJournal = readyState({
+  ...SAMPLE_JOURNAL,
+  goals: { 2026: { provinces: 8, places: 50, foods: 30 }, 2027: { provinces: 10 } },
+  entries: { ...SAMPLE_JOURNAL.entries, [RATED]: { visits: [{ date: '2026-04-22', rating: 5 }] } },
+});
+const sampleNow = () => new Date(2026, 11, 23, 12);
+const yearScreen = (year: number) => <YearScreen year={year} today={sampleNow} />;
+// Defterim, örnek defterin gününde: iki kayıt "bugün geçmişte"dir; ikinci defterde beş.
+const sampleScreen = <JournalScreen today={sampleNow} />;
+const pastDays = readyState(journalWith(visitsOf(27, 'yer', Array<string>(5).fill('2025-12-23'))));
+const yearOf = (year: number, journal = sampleJournal) => draw(yearScreen(year), { journal });
+
+// Ekranın bir düğmesinden açılan sayfa (damga eşiği, hedef): gerçek istemciyle.
+function openSheet(node: ReactNode, journal: JournalState): Element {
+  const unmount = mount(<JournalProvider initialState={journal}>{node}</JournalProvider>);
+  const opener = page.descendants().find((node) => node.attributes.get('aria-haspopup') === 'dialog');
+  act(() => void opener?.dispatch('click'));
+  const root = fromFake(page.body);
+  unmount();
+  return root;
+}
+
 // Rota adıyla: yeni bir rota eklenip taranmazsa derleme hata verir.
 const SCREENS: Record<Route['name'], Case[]> = {
   nearby: [
@@ -287,6 +343,7 @@ const SCREENS: Record<Route['name'], Case[]> = {
   journal: [
     ['Gittiklerim', draw(<JournalScreen />)],
     ['İstediklerim', draw(<JournalScreen />, { view: 'wished' })],
+    ['yalnızca tarihsiz ziyaretler', draw(<JournalScreen />, { journal: undatedJournal })],
     ['boş defter', draw(<JournalScreen />, { journal: emptyJournal })],
     ['boş istek listesi', draw(<JournalScreen />, { journal: emptyJournal, view: 'wished' })],
     ['yükleniyor', draw(<JournalScreen />, { journal: LOADING_STATE })],
@@ -300,6 +357,49 @@ const SCREENS: Record<Route['name'], Case[]> = {
       'geri al çubuğu',
       draw(<JournalScreen />, { journal: { ...withJournal, undoable: { journal: EMPTY_JOURNAL, label: 'wish-added', at: Date.now() } } }),
     ],
+    ['bugün geçmişte', draw(sampleScreen, { journal: sampleJournal })],
+    [
+      'bugün geçmişte, en büyük yazı',
+      draw(sampleScreen, { journal: sampleJournal, prefs: LARGEST }),
+    ],
+    ['bugün geçmişte, fazlası', draw(sampleScreen, { journal: pastDays })],
+  ],
+  passport: [
+    ['dolu', draw(<PassportScreen />, { journal: sampleJournal })],
+    [
+      'en büyük yazı',
+      draw(<PassportScreen />, { journal: sampleJournal, prefs: LARGEST }),
+    ],
+    ['yalnızca tarihsiz ziyaretler', draw(<PassportScreen />, { journal: undatedJournal })],
+    ['boş defter', draw(<PassportScreen />, { journal: emptyJournal })],
+    ...UNREAD.map(([state, journal]): Case => [state, draw(<PassportScreen />, { journal })]),
+    ['eşik sayfası', openSheet(<PassportScreen />, sampleJournal)],
+  ],
+  passportProvince: [
+    ['damgalı', passportOf(27)],
+    ['tarihsiz damgalı', passportOf(23)],
+    ['yalnızca tarihsiz ziyaretler', passportOf(23, undatedJournal)],
+    ['başlanmış', passportOf(6)],
+    ['kaydı olmayan', passportOf(42)],
+    ...UNREAD.map(([state, journal]): Case => [state, passportOf(27, journal)]),
+  ],
+  stats: [
+    ['dolu', draw(<StatsScreen />, { journal: sampleJournal })],
+    ['yalnızca tarihsiz ziyaretler', draw(<StatsScreen />, { journal: undatedJournal })],
+    ['boş defter', draw(<StatsScreen />, { journal: emptyJournal })],
+    ...UNREAD.map(([state, journal]): Case => [state, draw(<StatsScreen />, { journal })]),
+  ],
+  year: [
+    ['bu yıl, hedefli', yearOf(2026, yearJournal)],
+    ['bu yıl, hedefsiz', yearOf(2026)],
+    ['bu yıl, en büyük yazı', draw(yearScreen(2026), { journal: yearJournal, prefs: LARGEST })],
+    ['bu yıl, yalnızca tarihsiz ziyaretler', yearOf(2026, undatedJournal)],
+    ['bu yıl, boş', yearOf(2026, emptyJournal)],
+    ['geçmiş yıl', yearOf(2025)],
+    ['gelecek yıl', yearOf(2027, yearJournal)],
+    ...UNREAD.map(([state, journal]): Case => [state, yearOf(2026, journal)]),
+    ['hedef sayfası', openSheet(yearScreen(2026), yearJournal)],
+    ['hedef sayfası, hedefsiz', openSheet(yearScreen(2026), emptyJournal)],
   ],
   search: [
     ['yönlendirme', draw(<SearchScreen />)],
@@ -329,9 +429,10 @@ const SCREENS: Record<Route['name'], Case[]> = {
     [
       'koyu, en büyük, yüksek kontrast',
       draw(<SettingsScreen />, {
-        prefs: { schemaVersion: 1, appearance: { theme: 'dark', textSize: 'largest', contrast: 'high' }, introSeen: true },
+        prefs: { schemaVersion: 1, appearance: { theme: 'dark', textSize: 'largest', contrast: 'high', motion: 'normal' }, introSeen: true },
       }),
     ],
+    ['hareket azaltılmış', draw(<SettingsScreen />, { prefs: { schemaVersion: 1, appearance: { ...DEFAULT_APPEARANCE, motion: 'reduced' } } })],
   ],
   sources: [['liste', draw(<SourcesScreen />)]],
   whatsnew: [['liste', draw(<WhatsNewScreen />)]],
@@ -347,10 +448,17 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ],
     ['Elazığ lezzetler, türe göre', draw(<ProvinceScreen province={elazig} section="lezzetler" />, { province: { sort: 'byKind' } })],
     ['Adana, boş defter', draw(<ProvinceScreen province={adana} section="lezzetler" />, { journal: emptyJournal })],
+    ...STAMP_LINES.map(([state, plate]): Case => [
+      `damga satırı, ${state}`,
+      draw(<ProvinceScreen province={provinces[plate - 1]} section="gezilecek" />, { journal: sampleJournal }),
+    ]),
+    ['damga satırı, yalnızca tarihsiz ziyaretler', draw(<ProvinceScreen province={elazig} section="mekanlar" />, { journal: undatedJournal })],
     ...PROVINCE_MAPS.map(([state, root]): Case => [`harita, ${state}`, root]),
   ],
   record: [
     ['yer, gidilmiş', record('yer', PLACE, { location: located() })],
+    ['yer, tarihsiz ziyaretli', record('yer', PLACE, { journal: undatedJournal })],
+    ['mekân, tarihsiz ziyaretli', record('mekan', VENUE.id, { journal: undatedJournal })],
     ['yer, işaretsiz', record('yer', PLACE, { journal: emptyJournal })],
     ['yer, istekte', record('yer', '23-hazar-golu')],
     ['lezzet, mekânlı', record('lezzet', FOOD)],
@@ -373,13 +481,33 @@ const SHEETS: Case[] = [
   ['istekteki kayıt', draw(<JournalScreen />, { sheet: { type: 'yer', id: '23-hazar-golu' } })],
   ['gidilmiş kayıt', draw(<JournalScreen />, { sheet: { type: 'yer', id: PLACE } })],
   ['yeni ziyaret formu', draw(<JournalScreen />, { sheet: formOf('yer', PLACE, true) })],
+  ['tarihsiz kayıt', draw(<JournalScreen />, { journal: undatedJournal, sheet: { type: 'yer', id: PLACE } })],
+  ['tarihsiz ziyaretin formu', draw(<JournalScreen />, { journal: undatedJournal, sheet: formOf('yer', PLACE, false) })],
   [
     'lezzet formu, mekân kutusuyla',
     draw(<JournalScreen />, {
-      journal: readyState({ schemaVersion: 2, entries: { [`lezzet:${FOOD}`]: full.entries[`lezzet:${FOOD}`] } }),
+      journal: readyState({ schemaVersion: 3, entries: { [`lezzet:${FOOD}`]: full.entries[`lezzet:${FOOD}`] } }),
       sheet: formOf('lezzet', FOOD, false, true),
     }),
   ],
+];
+
+// Kutlama açıldığı ekranla birlikte çizilir; adı en uzun il.
+const celebration = (date: string | undefined) =>
+  draw(
+    <>
+      <JournalScreen />
+      <CelebrationSheet
+        celebration={{ plate: 46, date, places: 5, foods: 3, stamps: 81 }}
+        now={() => 0}
+        onClosing={() => {}}
+        onClosed={() => {}}
+      />
+    </>,
+  );
+const CELEBRATIONS: Case[] = [
+  ['tarihli damga', celebration('2026-12-22')],
+  ['tarihsiz damga', celebration(undefined)],
 ];
 
 // Süzgeçler sayfası: gerçek istemciyle, Ara'daki düğmesinden açılır (gerçek verinin kapsamı).
@@ -465,7 +593,7 @@ const PARTS: Case[] = [
   [
     'geri yükleme onayı',
     draw(
-      <RestoreConfirmPanel backup={summarizeJournal(full)} sourceVersion={1} currentCount={3} working={false} onConfirm={noop} onCancel={noop} />,
+      <RestoreConfirmPanel backup={summarizeJournal(full)} sourceVersion={1} currentCount={3} replacesGoals working={false} onConfirm={noop} onCancel={noop} />,
     ),
   ],
   ['ziyaret silme onayı', draw(<DeleteVisit isArmed={() => true} now={() => 0} onDelete={noop} initialConfirming />)],
@@ -490,6 +618,7 @@ const named = (group: string, cases: Case[]): Case[] => cases.map(([state, root]
 const FULL: Case[] = [
   ...Object.entries(SCREENS).flatMap(([name, cases]) => named(name, cases)),
   ...named('işaret sayfası', SHEETS),
+  ...named('kutlama', CELEBRATIONS),
   ...named('Süzgeçler sayfası', FILTER_SHEETS),
   ...named('durak seçimi sayfası', STOP_SHEETS),
   ...named('tanıtım', INTRO),
@@ -503,7 +632,7 @@ const texts = (name: string, tag: string) => descendants(rootOf(name)).filter((i
 describe('taranan ekranlar', () => {
   it('durumlar beklenen içeriği çizer: görünüm çipleri, yardım bağlantıları, tanıtım düğmeleri ve formlar taramadadır', () => {
     const { appearance, help } = strings.settings;
-    const chips = [appearance.themes, appearance.textSizes, appearance.contrasts].flatMap((names) => Object.values(names));
+    const chips = [appearance.themes, appearance.textSizes, appearance.contrasts, appearance.motions].flatMap((names) => Object.values(names));
     for (const state of ['settings: ayarlar okunmadı', 'settings: ayarlar okundu']) {
       expect(texts(state, 'button')).toEqual(expect.arrayContaining([...chips, help.introButton]));
       expect(texts(state, 'a')).toEqual(expect.arrayContaining([help.guideLink, help.faqLink]));
@@ -514,6 +643,13 @@ describe('taranan ekranlar', () => {
     expect(INTRO.map(([title]) => texts(`tanıtım: ${title}`, 'h2').at(-1))).toEqual(strings.intro.steps.map(({ title }) => title));
     expect(texts('işaret sayfası: lezzet formu, mekân kutusuyla', 'label')).toContain(strings.mark.markVenueToo);
     expect(texts('işaret sayfası: yeni ziyaret formu', 'textarea')).toHaveLength(1);
+    for (const [state, pressed] of [['yeni ziyaret formu', 'false'], ['tarihsiz ziyaretin formu', 'true']]) {
+      const chip = descendants(rootOf(`işaret sayfası: ${state}`)).find((item) => textOf(item) === strings.mark.noDate);
+      expect(chip?.attrs['aria-pressed'], state).toBe(pressed);
+    }
+    for (const state of ['journal: yalnızca tarihsiz ziyaretler', 'record: yer, tarihsiz ziyaretli', 'işaret sayfası: tarihsiz kayıt']) {
+      expect(textOf(rootOf(state)), state).toContain(strings.mark.unknownDate);
+    }
     for (const [state] of SCREENS.nearby) {
       expect(texts(`nearby: ${state}`, 'p'), state).toContain(strings.discover.dailyLabel);
     }
@@ -526,6 +662,21 @@ describe('taranan ekranlar', () => {
     expect(texts('nearby: süzgeçle boş', 'p')).toContain('20 KM İÇİNDE 0 KAYIT');
     const missing = SCREENS.record.filter(([state]) => texts(`record: ${state}`, 'h1')[0] === strings.record.notFoundTitle);
     expect(missing.map(([state]) => state)).toEqual(['bulunamadı']);
+  });
+
+  it('kutlama: damga, başlık ve iki düğme; Ayarlar’da “Azalt” seçili durum taramadadır', () => {
+    const { celebration: text, settings } = strings;
+    for (const [state] of CELEBRATIONS) {
+      const sheet = descendants(rootOf(`kutlama: ${state}`)).find(({ tag }) => tag === 'dialog') as Element;
+      const inside = (wanted: string) => descendants(sheet).filter(({ tag }) => tag === wanted);
+      expect(inside('h2').map(textOf)).toEqual([text.title('Kahramanmaraş')]);
+      expect(inside('button').map(textOf)).toEqual([text.openPassport, text.close]);
+      expect(inside('svg').map(({ attrs }) => attrs['aria-hidden'])).toEqual(['true']);
+      // Alt yaydaki tarih yalnızca tarihli damgada vardır.
+      expect(inside('text').some((letter) => /\d/.test(textOf(letter))), state).toBe(state === 'tarihli damga');
+    }
+    const pressed = descendants(rootOf('settings: hareket azaltılmış')).filter(({ attrs }) => attrs['aria-pressed'] === 'true');
+    expect(pressed.map(textOf)).toContain(settings.appearance.motions.reduced);
   });
 
   it('Ara: yazmadan önceki bölümler, seçili süzgeçler, sonuç grupları ve “daha göster” taramadadır', () => {
@@ -615,6 +766,82 @@ describe('taranan ekranlar', () => {
     expect(texts('map: dolu defter', 'a').some((text) => text.startsWith(corridor.title))).toBe(true);
   });
 
+  it('Defterim’in kutuları ve “BUGÜN GEÇMİŞTE” taramadadır', () => {
+    const { journal, search } = strings;
+    const boxes = (state: string) =>
+      descendants(rootOf(`journal: ${state}`)).filter(({ attrs }) => /^#\/(pasaport|istatistik|ozet\/\d+)$/.test(attrs.href ?? '')).length;
+    expect(['bugün geçmişte', 'boş defter', 'yalnızca tarihsiz ziyaretler', 'yükleniyor', 'okunamayan defter'].map(boxes)).toEqual([3, 3, 3, 0, 0]);
+    for (const state of ['bugün geçmişte', 'bugün geçmişte, en büyük yazı', 'bugün geçmişte, fazlası']) {
+      expect(texts(`journal: ${state}`, 'h2'), state).toEqual([journal.onThisDayLabel]);
+    }
+    expect(texts('journal: bugün geçmişte, fazlası', 'button')).toContain(search.showMore(2));
+    expect(texts('journal: Gittiklerim', 'h2')).toEqual([]);
+  });
+
+  it('Pasaport, eşik sayfası ve ilin pasaport sayfası taramadadır', () => {
+    const { passport } = strings;
+    const cells = (state: string) =>
+      descendants(rootOf(`passport: ${state}`)).filter(({ attrs }) => attrs.href?.startsWith('#/pasaport/')).length;
+    expect(['dolu', 'en büyük yazı', 'boş defter', 'yükleniyor', 'okunamayan defter'].map(cells)).toEqual([81, 81, 81, 0, 0]);
+    expect(texts('passport: eşik sayfası', 'button').filter(Boolean)).toEqual([passport.changeThreshold, '3', '5', '10', '1', '3', '5', passport.sheet.close]);
+    expect(texts('passport: yalnızca tarihsiz ziyaretler', 'p')).toContain(passport.countLabel(0, 81));
+    const headings = (state: string) => texts(`passportProvince: ${state}`, 'h2');
+    expect(headings('damgalı')).toEqual([passport.neededLabel, passport.firstVisitLabel, passport.recordsLabel(13)]);
+    expect(headings('kaydı olmayan')).toEqual([passport.neededLabel]);
+    expect(['tarihsiz damgalı', 'yalnızca tarihsiz ziyaretler'].map((state) => headings(state).length)).toEqual([3, 3]);
+    expect(texts('passportProvince: yalnızca tarihsiz ziyaretler', 'p')).toContain(strings.mark.unknownDate);
+    expect(['yükleniyor', 'okunamayan defter'].flatMap(headings)).toEqual([]);
+    const notice = strings.journal.notices['load-failed'];
+    for (const name of ['passport', 'passportProvince', 'stats', 'year', 'journal']) {
+      expect(texts(`${name}: okunamayan defter`, 'p'), name).toContain(notice);
+      expect(texts(`${name}: yükleniyor`, 'p'), name).not.toContain(notice);
+    }
+  });
+
+  it('il sayfasındaki damga satırının dört hâli taramadadır', () => {
+    const lines = (state: string) =>
+      descendants(rootOf(`province: damga satırı, ${state}`)).filter(({ attrs }) => attrs.href?.startsWith('#/pasaport/')).map(textOf);
+    expect(STAMP_LINES.map(([state]) => lines(state))).toEqual(STAMP_LINES.map(([, , text]) => [text]));
+    expect(new Set(STAMP_LINES.map(([, , text]) => text)).size).toBe(4);
+    expect(lines('yalnızca tarihsiz ziyaretler')).toEqual([strings.province.stampLeft(4, 2)]);
+  });
+
+  it('yıl özeti ve hedef sayfası taramadadır', () => {
+    const { yearSummary: text, goal } = strings;
+    expect(texts('year: bu yıl, hedefli', 'h2')).toEqual([
+      goal.label,
+      text.stampsLabel(2026, true),
+      text.firstLabel,
+      text.lastLabel,
+      text.topRatedLabel,
+      text.monthsLabel,
+    ]);
+    expect(texts('year: bu yıl, hedefsiz', 'button')).toContain(goal.set);
+    expect(texts('year: bu yıl, boş', 'p')).toContain(text.emptyThisYear);
+    expect(texts('year: geçmiş yıl', 'h2')[0]).toBe(text.stampsLabel(2025, false));
+    expect(texts('year: gelecek yıl', 'h2')).toEqual([goal.label]);
+    expect(texts('year: yükleniyor', 'h2')).toEqual([]);
+    expect(texts('year: bu yıl, yalnızca tarihsiz ziyaretler', 'p')).toContain(text.emptyThisYear);
+    expect(texts('year: bu yıl, en büyük yazı', 'h2')).toEqual(texts('year: bu yıl, hedefli', 'h2'));
+    const sheets = ['hedef sayfası', 'hedef sayfası, hedefsiz'].map((state) =>
+      descendants(descendants(rootOf(`year: ${state}`)).find(({ tag }) => tag === 'dialog') as Element),
+    );
+    expect(sheets.map((items) => items.filter(({ tag }) => tag === 'button').length)).toEqual([7, 7]);
+    // "Yok"ta azaltma düğmesi pasiftir.
+    const passive = (items: Element[]) => items.filter(({ attrs }) => attrs['aria-disabled'] === 'true').length;
+    expect(sheets.map(passive)).toEqual([0, 3]);
+  });
+
+  it('İstatistik’in bölümleri ikinci düzey başlıktır', () => {
+    const { stats } = strings;
+    const headings = (state: string) => texts(`stats: ${state}`, 'h2');
+    const all = [stats.yearsLabel, stats.regionsLabel, stats.placeKindsLabel, stats.foodCategoriesLabel, stats.topProvincesLabel];
+    expect(headings('dolu')).toEqual(all);
+    expect(headings('yalnızca tarihsiz ziyaretler')).toEqual(all);
+    expect(['boş defter', 'yükleniyor', 'okunamayan defter'].flatMap(headings)).toEqual([]);
+    expect(texts('stats: boş defter', 'p')).toEqual([stats.empty]);
+  });
+
   it('Süzgeçler sayfasının durumları birlikte bütün grupları ve bütün çipleri gösterir', () => {
     const labels = new Set<string>();
     const chips = new Set<string>();
@@ -693,6 +920,9 @@ describe('dokunma hedefi', () => {
   });
 });
 
+// Boş kalan değerin ekrana ya da okunuşa düşmüş izi.
+const MISSING_VALUE = /undefined|\bNaN\b|\bnull\b|Invalid Date/;
+
 describe('adlar ve başlıklar', () => {
   it.each(ALL)('%s: adsız düğme, bağlantı, form alanı ve ne gizli ne adlı çizim yok', (_state, root) => {
     expect(nameProblems(root)).toEqual([]);
@@ -728,6 +958,11 @@ describe('adlar ve başlıklar', () => {
       expect(icon.attrs['aria-hidden']).toBe('true');
       expect(textOf(icon.parent as Element)).toBe(kind);
     }
+  });
+
+  it.each(ALL)('%s: hiçbir yazıda ve okunuşta eksik değerin izi yok', (_state, root) => {
+    const shown = [root, ...descendants(root)].flatMap(({ attrs, children }) => [...Object.values(attrs), ...children.filter((child) => typeof child === 'string')]);
+    expect(shown.filter((text) => MISSING_VALUE.test(text))).toEqual([]);
   });
 
   it.each(FULL)('%s: tek h1 vardır, başlık düzeyi atlanmaz', (_state, root) => {

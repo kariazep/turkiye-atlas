@@ -105,7 +105,7 @@ function draw(entries: readonly MapEntry[], props: Props = {}, { journal = {}, z
   store.setZoom('harita', state);
   return parseMarkup(
     renderToStaticMarkup(
-      <JournalProvider initialState={readyState({ schemaVersion: 2, entries: journal })}>
+      <JournalProvider initialState={readyState({ schemaVersion: 3, entries: journal })}>
         <MapViewProvider store={store}>
           <MapView
             mapId="harita"
@@ -254,7 +254,7 @@ describe('renkler', () => {
   it('seçili işaretin halkası mürekkeptir; öteki işaretlerde görünmez', () => {
     const rings = (selected: boolean) => {
       const markup = renderToStaticMarkup(
-        <JournalProvider initialState={readyState({ schemaVersion: 2, entries: {} })}>
+        <JournalProvider initialState={readyState({ schemaVersion: 3, entries: {} })}>
           <MapMark left="50%" top="50%" found={[cave.found]} action="select" selected={selected} onTap={() => {}} />
         </JournalProvider>,
       );

@@ -19,13 +19,17 @@ import { ItineraryScreen } from './screens/ItineraryScreen';
 import { JournalScreen } from './screens/JournalScreen';
 import { MapScreen } from './screens/MapScreen';
 import { NearbyScreen } from './screens/NearbyScreen';
+import { PassportScreen } from './screens/PassportScreen';
+import { ProvincePassportScreen } from './screens/ProvincePassportScreen';
 import { ProvinceScreen } from './screens/ProvinceScreen';
 import { ProvincesScreen } from './screens/ProvincesScreen';
 import { RecordScreen } from './screens/RecordScreen';
 import { SearchScreen } from './screens/SearchScreen';
 import { SettingsScreen } from './screens/SettingsScreen';
 import { SourcesScreen } from './screens/SourcesScreen';
+import { StatsScreen } from './screens/StatsScreen';
 import { WhatsNewScreen } from './screens/WhatsNewScreen';
+import { YearScreen } from './screens/YearScreen';
 
 // Uygulama kabuğu: defter, cihaz ayarları, konum, arama, Defterim, il sayfası ve harita durumu, gezinme, işaret sayfası ve tanıtım sağlayıcıları, durum çubuğu örtüsü ve geçerli ekran.
 // prefsController: main.tsx'in açılışta okuduğu ayarlar; verilmezse (testler) sağlayıcı kendisi kurar.
@@ -83,6 +87,15 @@ function CurrentScreen() {
   if (route.name === 'journal') {
     return <JournalScreen />;
   }
+  if (route.name === 'passport') {
+    return <PassportScreen />;
+  }
+  if (route.name === 'stats') {
+    return <StatsScreen />;
+  }
+  if (route.name === 'year') {
+    return <YearScreen year={route.year} />;
+  }
   if (route.name === 'search') {
     return <SearchScreen />;
   }
@@ -105,6 +118,9 @@ function CurrentScreen() {
   const province = provinces.find((item) => item.plate === route.plate);
   if (!province) {
     return <ProvincesScreen />;
+  }
+  if (route.name === 'passportProvince') {
+    return <ProvincePassportScreen key={province.plate} province={province} />;
   }
   if (route.name === 'province') {
     return <ProvinceScreen province={province} section={route.section} />;

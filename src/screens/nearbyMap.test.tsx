@@ -73,7 +73,7 @@ const mapStore = () => {
 
 function draw(location: LocationState, { store = mapStore(), entries = {} }: { store?: MapViewStore; entries?: Record<string, JournalRecord> } = {}) {
   const markup = renderToStaticMarkup(
-    <JournalProvider initialState={readyState({ schemaVersion: 2, entries })}>
+    <JournalProvider initialState={readyState({ schemaVersion: 3, entries })}>
       <LocationProvider initialState={location}>
         <MapViewProvider store={store}>
           <NearbyScreen />
@@ -185,7 +185,7 @@ describe('harita görünümü', () => {
 
   it('tür ve durum çipleri haritayı da listeyi süzdüğü gibi süzer', () => {
     const entries = { [`yer:${PIN.id}`]: { visits: [{ date: '2026-12-01' }] }, 'yer:23-harput-kalesi': { wish: '2026-12-02' } };
-    const journal = { schemaVersion: 2, entries } as const;
+    const journal = { schemaVersion: 3, entries } as const;
     const all = nearbyRecords(ELAZIG, 20);
     for (const filters of [
       { kind: 'yer', status: 'all' },
@@ -294,7 +294,7 @@ function start(state: LocationState = located(), store = createMapViewStore()): 
   controller.init = () => Promise.resolve();
   journal = createJournalController({
     storage: createJournalStorage(createMemoryAdapter()),
-    initialState: readyState({ schemaVersion: 2, entries: {} }),
+    initialState: readyState({ schemaVersion: 3, entries: {} }),
   });
   cleanup.push(
     mount(

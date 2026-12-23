@@ -31,7 +31,7 @@ const STEP_DRAWINGS = (['map', 'mark', 'backup'] as const).map(
   (name) => / d="([^"]*)"/.exec(renderToStaticMarkup(<EmptyArt name={name} />))?.[1],
 );
 const SEEN_FILE = '{"schemaVersion":1,"introSeen":true}';
-const VISITED: Journal = { schemaVersion: 2, entries: { 'yer:23-harput-kalesi': { visits: [{ date: '2026-08-14' }] } } };
+const VISITED: Journal = { schemaVersion: 3, entries: { 'yer:23-harput-kalesi': { visits: [{ date: '2026-08-14' }] } } };
 
 let cleanup: (() => void)[] = [];
 

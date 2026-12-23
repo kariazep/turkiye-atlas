@@ -1,15 +1,16 @@
 import { useEffect, type ReactNode } from 'react';
 import { BackupStatusLine } from '../components/BackupStatusLine';
 import { Chip, ChipGroup } from '../components/Chip';
+import { Counter } from '../components/Counter';
 import { EmptyArt } from '../components/EmptyArt';
+import { JournalNotice } from '../components/JournalNotice';
 import { RecordIcon } from '../components/RecordIcon';
 import { RecordRow } from '../components/RecordRow';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
 import { stopsOf } from '../data/atlas/stops';
 import { provinces } from '../data/provinces';
 import { journalCounters, journalEntries, wishEntries, type JournalEntry, type WishEntry } from '../lib/journal/derived';
-import { todayIso } from '../lib/journal/model';
-import { useJournal } from '../lib/journal/react';
+import { useJournal, useReadableJournal } from '../lib/journal/react';
 import { JOURNAL_LISTS, openList, useJournalView } from '../lib/journalViewState';
 import { Link } from '../lib/navigation';
 import { routeOf } from '../lib/prefs/prefs';
@@ -17,13 +18,22 @@ import { usePrefs } from '../lib/prefs/react';
 import { ITINERARY_ROUTE, PROVINCES_ROUTE, SETTINGS_ROUTE, sectionForType, type RecordType } from '../lib/route';
 import { KIND_FILTERS, type KindFilter } from '../lib/search';
 import { formatDateTr } from '../lib/turkish';
+import { useToday } from '../lib/useToday';
+import { visitDateText } from '../lib/visitDate';
 import { strings } from '../strings';
+import { JournalBoxes } from './journal/JournalBoxes';
+import { OnThisDay } from './journal/OnThisDay';
 import { kindLabel } from './recordText';
 
-// "Defterim": sayaçlar, gidilen ve istenen kayıtların listeleri. Üst düzey ekran; geri düğmesi yok.
+// "Defterim": sayaçlar, Pasaport, İstatistik ve yıl kutuları, "BUGÜN GEÇMİŞTE", gidilen ve istenen kayıtların
+// listeleri. Üst düzey ekran; geri düğmesi yok.
 // Açık bölüm ve tür çipi uygulama açıkken bellekte kalır (journalViewState).
-export function JournalScreen() {
+// today: saat; yalnızca testler verir.
+export function JournalScreen({ today: readToday }: { today?: () => Date }) {
   const { status, journal, notice } = useJournal();
+  // Dosya okunamadıysa null: boş görünen defterden sayı ve anı çıkmaz.
+  const readable = useReadableJournal();
+  const today = useToday(readToday);
   const { prefs } = usePrefs();
   const view = useJournalView();
   const ready = status === 'ready';
@@ -57,11 +67,9 @@ export function JournalScreen() {
             <Counter value={counters.provinces} label={strings.journal.counters.provinces} />
             <Counter value={counters.wishes} label={strings.journal.counters.wishes} />
           </dl>
-          {notice ? (
-            <p className="mx-margin mb-5 border border-divider p-3 font-sans text-body text-ink">
-              {strings.journal.notices[notice]}
-            </p>
-          ) : null}
+          {readable ? <JournalBoxes journal={readable} today={today} /> : null}
+          <JournalNotice />
+          {readable ? <OnThisDay journal={readable} today={today} /> : null}
           <div className="flex flex-col gap-3 px-margin pb-5">
             <ChipGroup label={strings.journal.listPickerLabel}>
               {JOURNAL_LISTS.map((item) => (
@@ -93,22 +101,13 @@ export function JournalScreen() {
           {/* Dosya okunamadıysa defter boş görünür; yedekle karşılaştırmak yanlış bilgi verir. */}
           {notice === 'load-failed' ? null : (
             <div className="px-margin pt-3 empty:hidden">
-              <BackupStatusLine prefs={prefs} journal={journal} today={todayIso(new Date())} withLink />
+              <BackupStatusLine prefs={prefs} journal={journal} today={today} withLink />
             </div>
           )}
           <BackupLink />
         </>
       ) : null}
     </Screen>
-  );
-}
-
-function Counter({ value, label }: { value: number; label: string }) {
-  return (
-    <div className="flex flex-col">
-      <dt className="order-2 font-sans text-meta text-ink-muted">{label}</dt>
-      <dd className="order-1 font-serif text-item font-semibold tabular-nums text-ink">{value}</dd>
-    </div>
   );
 }
 
@@ -149,7 +148,7 @@ function VisitedRow({ entry }: { entry: JournalEntry }) {
       meta={strings.journal.entryMeta(
         provinceName(entry.plate),
         strings.sections[sectionForType(entry.type)],
-        formatDateTr(entry.latest.date),
+        visitDateText(entry.latest.date),
         entry.count,
         entry.rating,
       )}

@@ -5,13 +5,13 @@ import { EMPTY_PREFS, type Prefs } from '../lib/prefs/prefs';
 import { strings } from '../strings';
 import { shouldShowIntro } from './introLogic';
 
-const journalWith = (key: string, record: JournalRecord): Journal => ({ schemaVersion: 2, entries: { [key]: record } });
+const journalWith = (key: string, record: JournalRecord): Journal => ({ schemaVersion: 3, entries: { [key]: record } });
 const empty = readyState(EMPTY_JOURNAL);
 
 describe('tanıtım kendiliğinden açılsın mı', () => {
   it('ayarlar okunmuş, tanıtım görülmemiş, defter sorunsuz ve boşsa açılır; öteki ayarlar engel değildir', () => {
     expect(shouldShowIntro(EMPTY_PREFS, empty)).toBe(true);
-    const chosen: Prefs = { ...EMPTY_PREFS, appearance: { theme: 'dark', textSize: 'normal', contrast: 'normal' } };
+    const chosen: Prefs = { ...EMPTY_PREFS, appearance: { theme: 'dark', textSize: 'normal', contrast: 'normal', motion: 'normal' } };
     expect(shouldShowIntro(chosen, empty)).toBe(true);
   });
 

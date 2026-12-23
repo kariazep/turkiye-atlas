@@ -11,10 +11,11 @@ import type { Province } from '../data/provinces';
 import { useLocation } from '../lib/location/react';
 import { recordPoints } from '../lib/map/items';
 import { useMapView } from '../lib/mapViewState';
-import { useNavigation } from '../lib/navigation';
+import { Link, useNavigation } from '../lib/navigation';
 import { provinceProgress } from '../lib/journal/derived';
 import { entryKey, isVisited, todayIso, visitCount } from '../lib/journal/model';
-import { useJournal } from '../lib/journal/react';
+import { useJournal, useReadableJournal } from '../lib/journal/react';
+import { provinceStamp } from '../lib/journal/stamps';
 import { progressPercent } from '../lib/progress';
 import {
   activeSort,
@@ -29,7 +30,7 @@ import {
 } from '../lib/provinceSort';
 import { chosenDistrict, useProvinceView } from '../lib/provinceViewState';
 import { DEFAULT_SECTION, SECTIONS, type Section } from '../lib/route';
-import { formatPlate, toUpperTr } from '../lib/turkish';
+import { formatDateTr, formatPlate, toUpperTr } from '../lib/turkish';
 import { strings } from '../strings';
 import { BuyEntry } from './province/BuyEntry';
 import { ProvinceMap } from './province/ProvinceMap';
@@ -115,7 +116,27 @@ function ProgressSummary({ province, atlas }: { province: Province; atlas: Atlas
       >
         <div className="h-1 rounded-bar bg-accent" style={{ width: `${percent}%` }} />
       </div>
+      <StampLine plate={province.plate} />
     </>
+  );
+}
+
+// Damgaya kalan ya da damganın tarihi; ilin pasaport sayfasını açar. Defter okunamıyorken çizilmez.
+function StampLine({ plate }: { plate: number }) {
+  const journal = useReadableJournal();
+  if (!journal) {
+    return null;
+  }
+  const { state, date, places, foods } = provinceStamp(journal, plate);
+  return (
+    <Link
+      to={{ name: 'passportProvince', plate }}
+      className="inline-flex min-h-touch-min items-center self-start font-sans text-body font-semibold text-accent"
+    >
+      {state === 'stamped'
+        ? strings.province.stamped(date && formatDateTr(date))
+        : strings.province.stampLeft(places.left, foods.left)}
+    </Link>
   );
 }
 

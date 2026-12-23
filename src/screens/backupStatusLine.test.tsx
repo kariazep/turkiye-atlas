@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { BackupStatusLine } from '../components/BackupStatusLine';
 import { LOADING_STATE, readyState, type JournalState } from '../lib/journal/controller';
-import { EMPTY_JOURNAL, addVisit, setWish, todayIso, type Journal } from '../lib/journal/model';
+import { EMPTY_JOURNAL, addVisit, setGoal, setStampThreshold, setWish, todayIso, type Journal } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
 import { EMPTY_PREFS, fingerprint, type Prefs } from '../lib/prefs/prefs';
 import { PrefsProvider } from '../lib/prefs/react';
@@ -50,6 +50,16 @@ describe('satırın metni', () => {
       expect(markup).toContain('>Henüz yedek almadın.</p>');
       expect(markup).not.toContain('text-accent');
       expect(markup).not.toMatch(BACKUP_LINK);
+    }
+  });
+
+  it('kaydı olmayan ama hedefi ya da eşiği olan defterde satır çizilir; gecikmişse bağlantısıyla', () => {
+    for (const only of [setGoal(EMPTY_JOURNAL, 2027, 'foods', 5), setStampThreshold(EMPTY_JOURNAL, { places: 3, foods: 1 })]) {
+      expect(line(EMPTY_PREFS, only)).toContain('>Henüz yedek almadın.</p>');
+      expect(line(changedSince('2026-09-13'), only)).toMatch(BACKUP_LINK);
+      for (const screen of [<SettingsScreen />, <JournalScreen />]) {
+        expect(render(screen, EMPTY_PREFS, readyState(only))).toContain('>Henüz yedek almadın.</p>');
+      }
     }
   });
 

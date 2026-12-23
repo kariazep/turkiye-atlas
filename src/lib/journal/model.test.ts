@@ -34,7 +34,7 @@ function deepFreeze<T>(value: T): T {
 }
 
 const sample: Journal = deepFreeze({
-  schemaVersion: 2,
+  schemaVersion: 3,
   entries: {
     'yer:23-buzluk-magarasi': { wish: '2026-12-22' },
     'lezzet:23-elazig-orcigi': {
@@ -50,7 +50,7 @@ const sample: Journal = deepFreeze({
 });
 
 function fileOf(entries: unknown): string {
-  return JSON.stringify({ schemaVersion: 2, entries });
+  return JSON.stringify({ schemaVersion: 3, entries });
 }
 
 function rejection(text: string): string {
@@ -77,7 +77,7 @@ describe('anahtarlar ve sabitler', () => {
   });
 
   it('sınırlar', () => {
-    expect(JOURNAL_SCHEMA_VERSION).toBe(2);
+    expect(JOURNAL_SCHEMA_VERSION).toBe(3);
     expect(JOURNAL_KEY_TYPES).toEqual(['yer', 'lezzet', 'mekan', 'alinir']);
     expect([MAX_VISITS, MAX_NOTE_LENGTH, MAX_WITH_LENGTH, MAX_WHERE_TEXT_LENGTH, MAX_VENUE_ID_LENGTH]).toEqual([
       50, 500, 40, 60, 120,
@@ -107,7 +107,7 @@ describe('okuma işlevleri', () => {
 
   it('yeniden eskiye sıra; aynı günde sonra eklenen önce; dizideki sıra korunur', () => {
     const journal: Journal = deepFreeze({
-      schemaVersion: 2,
+      schemaVersion: 3,
       entries: {
         'yer:a': {
           visits: [
@@ -135,14 +135,14 @@ describe('okuma işlevleri', () => {
 describe('dosya biçimi', () => {
   it('gidiş-dönüş', () => {
     const text = serializeJournal(sample);
-    expect(parseJournalFile(text)).toStrictEqual({ journal: sample, sourceVersion: 2 });
+    expect(parseJournalFile(text)).toStrictEqual({ journal: sample, sourceVersion: 3 });
     expect(serializeJournal(parseJournalFile(text).journal)).toBe(text);
     expect(parseJournalFile(serializeJournal(EMPTY_JOURNAL)).journal).toEqual(EMPTY_JOURNAL);
   });
 
   it('yazım kararlı: anahtarlar ve alanlar sabit sırada, iki boşluk girinti, sonda satır sonu', () => {
     const shuffled: Journal = {
-      schemaVersion: 2,
+      schemaVersion: 3,
       entries: {
         'yer:b': { wish: '2026-01-02' },
         'lezzet:a': {
@@ -152,7 +152,7 @@ describe('dosya biçimi', () => {
       },
     };
     expect(serializeJournal(shuffled)).toBe(`{
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "entries": {
     "lezzet:a": {
       "again": false,
@@ -201,10 +201,10 @@ describe('dosya biçimi', () => {
     ['null', 'not-journal', 'null'],
     ['dizi', 'not-journal', '[]'],
     ['sürüm yok', 'not-journal', JSON.stringify({ entries: {} })],
-    ['başka sürüm', 'unsupported-version', JSON.stringify({ schemaVersion: 3, entries: {} })],
-    ['sürüm metin', 'unsupported-version', JSON.stringify({ schemaVersion: '2', entries: {} })],
-    ['kökte bilinmeyen anahtar', 'not-journal', JSON.stringify({ schemaVersion: 2, entries: {}, ek: 1 })],
-    ['entries yok', 'not-journal', JSON.stringify({ schemaVersion: 2 })],
+    ['başka sürüm', 'unsupported-version', JSON.stringify({ schemaVersion: 4, entries: {} })],
+    ['sürüm metin', 'unsupported-version', JSON.stringify({ schemaVersion: '3', entries: {} })],
+    ['kökte bilinmeyen anahtar', 'not-journal', JSON.stringify({ schemaVersion: 3, entries: {}, ek: 1 })],
+    ['entries yok', 'not-journal', JSON.stringify({ schemaVersion: 3 })],
     ['entries dizi', 'not-journal', fileOf([])],
     ['entries null', 'not-journal', fileOf(null)],
     ['geçersiz tür', 'invalid-key', fileOf({ 'sehir:x': { wish: '2026-01-01' } })],
@@ -220,7 +220,6 @@ describe('dosya biçimi', () => {
     ['wish ile again', 'invalid-mark', fileOf({ 'yer:x': { wish: '2026-01-01', again: true } })],
     ['ziyaret null', 'invalid-mark', fileOf({ 'yer:x': { visits: [null] } })],
     ['ziyarette bilinmeyen anahtar', 'invalid-mark', fileOf(visitOf({ ek: 1 }))],
-    ['ziyarette tarih yok', 'invalid-mark', fileOf({ 'yer:x': { visits: [{ note: 'n' }] } })],
     ['tarih null', 'invalid-date', fileOf(visitOf({ date: null }))],
     ['geçersiz takvim günü (ziyaret)', 'invalid-date', fileOf(visitOf({ date: '2026-02-30' }))],
     ['geçersiz takvim günü (istek)', 'invalid-date', fileOf({ 'yer:x': { wish: '2027-02-29' } })],

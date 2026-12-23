@@ -239,3 +239,14 @@ export function browserForward() {
 }
 
 export const page = fakeDocument;
+
+// Uygulama arka plana geçer; meanwhile çalışır (ör. saat ilerler) ve uygulama yeniden öne gelir.
+export function returnFromBackground(meanwhile: () => void) {
+  return act(async () => {
+    fakeDocument.visibilityState = 'hidden';
+    fakeDocument.dispatch('visibilitychange');
+    meanwhile();
+    fakeDocument.visibilityState = 'visible';
+    fakeDocument.dispatch('visibilitychange');
+  });
+}

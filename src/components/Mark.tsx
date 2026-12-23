@@ -1,8 +1,8 @@
 import { useJournal } from '../lib/journal/react';
-import { isVisited, isWished, type Journal } from '../lib/journal/model';
+import { entryKey, isVisited, isWished, type Journal } from '../lib/journal/model';
 import type { RecordType } from '../lib/route';
 import { strings } from '../strings';
-import { useMarkSheet } from './markSheetContext';
+import { useMarkSheet, usePressedMark } from './markSheetContext';
 
 // Kaydın defterdeki durumu: işaretsiz, istek listesinde ya da gidilmiş (yenmiş).
 export type MarkState = 'none' | 'wished' | 'visited';
@@ -48,10 +48,18 @@ function CircleContent({ state }: { state: MarkState }) {
   return state === 'wished' ? <span aria-hidden="true" className="size-[7px] rounded-full bg-accent" /> : null;
 }
 
+// Dolu dairenin sınıfı ve hareketinin bitişi; kayıt az önce ilk kez gidildiyse mühür gibi basılır.
+function useVisitedProps(type: RecordType, id: string): { className: string; onAnimationEnd?: () => void } {
+  const pressed = usePressedMark();
+  return pressed?.key === entryKey(type, id)
+    ? { className: `${CIRCLE_CLASS.visited} animate-stamp-press`, onAnimationEnd: pressed.onEnd }
+    : { className: CIRCLE_CLASS.visited };
+}
+
 // Düğme olmayan dolu daire (kayıt ayrıntısında gidilmiş kaydın başlığı).
-export function VisitedCircle() {
+export function VisitedCircle({ type, id }: { type: RecordType; id: string }) {
   return (
-    <span aria-hidden="true" className={CIRCLE_CLASS.visited}>
+    <span aria-hidden="true" {...useVisitedProps(type, id)}>
       <CircleContent state="visited" />
     </span>
   );
@@ -72,6 +80,7 @@ function circleLabel(state: MarkState, name: string, type: RecordType): string {
 export function MarkButton({ type, id, name }: { type: RecordType; id: string; name: string }) {
   const { status, journal } = useJournal();
   const { openRecord } = useMarkSheet();
+  const visitedProps = useVisitedProps(type, id);
   const state = markState(journal, type, id);
   return (
     <button
@@ -80,7 +89,7 @@ export function MarkButton({ type, id, name }: { type: RecordType; id: string; n
       aria-label={circleLabel(state, name, type)}
       disabled={status !== 'ready'}
       onClick={() => openRecord(type, id)}
-      className={state === 'visited' ? CIRCLE_CLASS.visited : `${CIRCLE_CLASS[state]} active:bg-paper-alt`}
+      {...(state === 'visited' ? visitedProps : { className: `${CIRCLE_CLASS[state]} active:bg-paper-alt` })}
     >
       <CircleContent state={state} />
     </button>

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "entries": {
+    "yer:23-harput-kalesi": {
+      "wish": "2099-01-02"
+    },
+    "yer:23-hazar-golu": {
+      "visits": [
+        {
+          "date": "2099-01-01",
+          "rating": 2
+        },
+        {
+          "date": "2026-01-01"
+        }
+      ]
+    }
+  }
+}

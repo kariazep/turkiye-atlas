@@ -14,7 +14,7 @@ function open(entries: Record<string, JournalRecord> = {}) {
   const memory = createMemoryAdapter();
   const storage = createJournalStorage(memory, NOW);
   const save = vi.spyOn(storage, 'save');
-  const initial: Journal = { schemaVersion: 2, entries };
+  const initial: Journal = { schemaVersion: 3, entries };
   const controller = createJournalController({ storage, now: NOW, initialState: readyState(initial) });
   controllers.push(controller);
   return {
@@ -315,7 +315,7 @@ describe('geri al', () => {
   it('yedekten geri yükleme saklananı siler', async () => {
     const { controller, undoable } = open();
     controller.addVisit('yer', 'a');
-    const next: Journal = { schemaVersion: 2, entries: { 'yer:z': { wish: '2026-01-01' } } };
+    const next: Journal = { schemaVersion: 3, entries: { 'yer:z': { wish: '2026-01-01' } } };
     await expect(controller.replaceJournal(next)).resolves.toBe('saved');
     expect(undoable()).toBeNull();
     controller.undo();

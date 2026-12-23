@@ -1,8 +1,10 @@
 // Yedek dosyası: saf işlevler (dosya adı, katı doğrulama, özet).
-// Yedek, kayıt dosyasının (defter.json) birebir aynısıdır: serializeJournal çıktısı, düz JSON. Eski biçimli (sürüm 1)
-// yedek de kabul edilir ve çevrilir. Geri yüklemede doğrulama parseJournalFile'dan da katıdır: ileri tarihli ziyaret
-// ya da istek de reddedilir ve en küçük uyumsuzlukta dosyanın tamamı geri çevrilir; hiçbir kayıt sessizce atlanmaz.
+// Yedek, kayıt dosyasının (defter.json) birebir aynısıdır: serializeJournal çıktısı, düz JSON; hedefler ve damga
+// eşiği de içindedir. Eski biçimli (sürüm 1 ve 2) yedek de kabul edilir ve çevrilir. Geri yüklemede doğrulama
+// parseJournalFile'dan da katıdır: ileri tarihli ziyaret ya da istek de reddedilir ve en küçük uyumsuzlukta dosyanın
+// tamamı geri çevrilir; hiçbir kayıt sessizce atlanmaz.
 import {
+  hasGoalsOrStamp,
   parseJournalFile,
   serializeJournal,
   type Journal,
@@ -18,7 +20,8 @@ export const MAX_BACKUP_BYTES = 5 * 1024 * 1024;
 export const BACKUP_MIME_TYPE = 'application/json';
 
 // Geri yüklemenin ret nedenleri; her birinin kullanıcıya görünen metni strings.ts'tedir.
-// invalid-mark: kayıt yapısı geçersiz; invalid-field: puan, kiminle, nerede, tekrar ya da ziyaret sayısı geçersiz.
+// invalid-mark: kayıt yapısı geçersiz; invalid-field: puan, kiminle, nerede, tekrar ya da ziyaret sayısı geçersiz;
+// invalid-goals: hedefler ya da damga eşiği geçersiz.
 export type BackupError =
   | 'too-large'
   | 'read-failed'
@@ -26,7 +29,7 @@ export type BackupError =
   | 'future-date'
   | Exclude<JournalFormatErrorCode, 'not-journal'>;
 
-// sourceVersion: yedeğin yazıldığı biçim; 1 ise defter çevrilmiştir.
+// sourceVersion: yedeğin yazıldığı biçim; bugünküden küçükse defter çevrilmiştir.
 export type BackupParseResult =
   | { ok: true; journal: Journal; sourceVersion: JournalSourceVersion }
   | { ok: false; error: BackupError };
@@ -43,11 +46,11 @@ export function backupText(journal: Journal): string {
 
 const fail = (error: BackupError): BackupParseResult => ({ ok: false, error });
 
-// Defterdeki bütün tarihler: ziyaretler ve istekler.
+// Defterdeki bütün tarihler: ziyaretler ve istekler. Tarihi bilinmeyen ziyaret atlanır.
 function allDates(journal: Journal): string[] {
   return Object.values(journal.entries).flatMap(({ wish, visits = [] }) => [
     ...(wish === undefined ? [] : [wish]),
-    ...visits.map((visit) => visit.date),
+    ...visits.flatMap((visit) => visit.date ?? []),
   ]);
 }
 
@@ -75,7 +78,7 @@ export interface BackupSummary {
   records: number;
   visits: number;
   wishes: number;
-  // En son ziyaret ya da istek tarihi (YYYY-AA-GG); kayıt yoksa null.
+  // En son ziyaret ya da istek tarihi (YYYY-AA-GG); tarihli kayıt yoksa null.
   latestDate: string | null;
 }
 
@@ -97,6 +100,8 @@ export interface RestorePanelInputs {
   backup: BackupSummary;
   sourceVersion: JournalSourceVersion;
   currentCount: number;
+  // Şimdiki defterde ya da yedekte hedef veya damga eşiği var: onlar da değişecek.
+  replacesGoals: boolean;
 }
 
 export function restorePanelInputs(parsed: ParsedJournalFile, current: Journal): RestorePanelInputs {
@@ -104,6 +109,7 @@ export function restorePanelInputs(parsed: ParsedJournalFile, current: Journal):
     backup: summarizeJournal(parsed.journal),
     sourceVersion: parsed.sourceVersion,
     currentCount: Object.keys(current.entries).length,
+    replacesGoals: hasGoalsOrStamp(current) || hasGoalsOrStamp(parsed.journal),
   };
 }
 

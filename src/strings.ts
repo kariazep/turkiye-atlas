@@ -17,6 +17,7 @@ import type { MarkState } from './components/Mark';
 import type { NearbyFilters } from './data/atlas/nearby';
 import type { BackupError } from './lib/backup/backup';
 import type { JournalNotice, UndoLabel } from './lib/journal/controller';
+import type { GoalKind } from './lib/journal/model';
 import type { JournalList } from './lib/journalViewState';
 import { groupThousands } from './lib/distance';
 import type { MarkAction } from './lib/map/zoom';
@@ -24,7 +25,7 @@ import type { RouteStart } from './lib/prefs/savedRoute';
 import type { StatusFilter } from './lib/search';
 import type { MatchTier } from './lib/searchCore';
 import type { RecordType, Section } from './lib/route';
-import { toUpperTr, yearAblative } from './lib/turkish';
+import { numberPossessive, ordinalWord, partitiveDativeWord, toUpperTr, yearAblative, yearGenitive, yearLocative } from './lib/turkish';
 
 // İşaret sözcüğü: yer ve mekân "Gittim", lezzet "Yedim".
 const MARK_WORDS = { yer: 'Gittim', lezzet: 'Yedim', mekan: 'Gittim' } as const satisfies Record<RecordType, string>;
@@ -32,6 +33,8 @@ const MARK_VERBS = { yer: 'gittim', lezzet: 'yedim', mekan: 'gittim' } as const 
 
 // Birden çok ziyarette sayı: "2 kez".
 const visitTimes = (count: number) => `${count} kez`;
+// Tarihi olmayan ziyaret: satırlarda ve işaret sayfasının özetinde.
+const UNKNOWN_DATE = 'Tarihi bilinmiyor';
 
 // Beş üzerinden puan: "4/5".
 const ratingOutOfFive = (rating: number) => `${rating}/5`;
@@ -51,6 +54,9 @@ const MONTH_FORMS = [
   ['kasım', 'kasımdan', 'kasıma'],
   ['aralık', 'aralıktan', 'aralığa'],
 ] as const;
+
+// Hedefin türleri; düğmelerin okunuşunda da geçer.
+const GOAL_NAMES = { provinces: 'Yeni il', places: 'Yeni yer', foods: 'Yeni lezzet' } as const satisfies Record<GoalKind, string>;
 
 // Künye şeridindeki kısa metin ve ekran okuyucunun okuduğu tam cümle.
 interface FactText {
@@ -200,6 +206,11 @@ export const strings = {
     groupLabel: (name: string, marked: number, total: number) => `${toUpperTr(name)}${SEPARATOR}${marked}/${total}`,
     groupSpoken: (name: string, marked: number, total: number) => `${name}: ${total} kayıt, ${marked} işaretli`,
     groupListLabel: (sectionName: string, name: string) => `${sectionName}, ${name}`,
+    // İlerleme çubuğunun altında, damgaya kalan: "Damgaya 2 yer, 1 lezzet kaldı"; tamam olan yazılmaz.
+    stampLeft: (places: number, foods: number) =>
+      `Damgaya ${[...(places > 0 ? [`${places} yer`] : []), ...(foods > 0 ? [`${foods} lezzet`] : [])].join(', ')} kaldı`,
+    // "Damgalandı · 14.11.2026"; tarihi bilinmiyorsa yalnızca "Damgalandı".
+    stamped: (date: string | undefined) => (date === undefined ? 'Damgalandı' : `Damgalandı${SEPARATOR}${date}`),
     // "Önerilen önce"de önceliği yazılmamış kayıtların grubu.
     otherPriority: 'Ötekiler',
     preparingTitle: 'Bu ilin içeriği hazırlanıyor',
@@ -318,6 +329,10 @@ export const strings = {
     wishedLabel: (name: string) => `${name}: istek listende, seçenekleri aç`,
     markedLabel: (name: string, type: RecordType) => `${name}: ${MARK_VERBS[type]} olarak işaretli, seçenekleri aç`,
     dateLabel: 'TARİH',
+    // Tarihi olmayan ziyarette tarihin yerine yazılır.
+    unknownDate: UNKNOWN_DATE,
+    // Formda tarih alanının altındaki çip: seçiliyken ziyaretin tarihi bilinmiyordur.
+    noDate: 'Tarihini hatırlamıyorum',
     noteLabel: 'NOT',
     notePlaceholder: 'Kısa bir not düş',
     // İşaret sayfası.
@@ -327,11 +342,14 @@ export const strings = {
     >,
     wishedOn: (date: string) => `İstek listende${SEPARATOR}${date}`,
     unwish: 'İstekten çıkar',
-    // "Son: 14.08.2026 · 4/5 · 2 kez"; puan yoksa ve tek ziyarette o parçalar yazılmaz.
-    lastVisit: (date: string, rating: number | undefined, count: number) =>
-      [`Son: ${date}`, ...(rating === undefined ? [] : [ratingOutOfFive(rating)]), ...(count > 1 ? [visitTimes(count)] : [])].join(
-        SEPARATOR,
-      ),
+    // "Son: 14.08.2026 · 4/5 · 2 kez"; puan yoksa ve tek ziyarette o parçalar yazılmaz. Tarihi olmayan ziyarette
+    // "Tarihi bilinmiyor · 4/5 · 2 kez".
+    lastVisit: (date: string | undefined, rating: number | undefined, count: number) =>
+      [
+        date === undefined ? UNKNOWN_DATE : `Son: ${date}`,
+        ...(rating === undefined ? [] : [ratingOutOfFive(rating)]),
+        ...(count > 1 ? [visitTimes(count)] : []),
+      ].join(SEPARATOR),
     addAnotherVisit: 'Bir ziyaret daha ekle',
     openRecord: 'Kaydı aç',
     savedToday: 'Bugünün tarihiyle kaydedildi',
@@ -355,6 +373,8 @@ export const strings = {
     visitsListLabel: 'Ziyaretler',
     // Ziyaret satırında tarihin ardından yalnızca ekran okuyucuya okunur: "14.08.2026 ziyaretini düzenle".
     editVisitSpoken: 'ziyaretini düzenle',
+    // Tarihi olmayan satırda: "Tarihi bilinmiyor, ziyareti düzenle".
+    editUndatedVisitSpoken: ', ziyareti düzenle',
     addVisit: 'Yeni ziyaret ekle',
     again: {
       yer: 'Tekrar gider miyim?',
@@ -364,6 +384,15 @@ export const strings = {
     againYes: 'Evet',
     againNo: 'Hayır',
     tastingsLabel: 'BURADA YEDİKLERİN',
+  },
+  // Kutlama: işaret sayfası kapanınca ilin damgası tamamlandıysa.
+  celebration: {
+    title: (provinceName: string) => `${provinceName} tamam`,
+    // Damga için gereken sayılar ve toplam damga: "5 yer ve 3 lezzete ulaştın. Bu, altıncı damgan."
+    body: (places: number, foods: number, stamps: number) =>
+      `${places} yer ve ${foods} lezzete ulaştın. Bu, ${ordinalWord(stamps)} damgan.`,
+    openPassport: 'Pasaport sayfasını aç',
+    close: 'Kapat',
   },
   // Geri al çubuğu.
   undo: {
@@ -534,6 +563,18 @@ export const strings = {
       provinces: 'İl',
       wishes: 'İstek',
     },
+    // Sayaçların altındaki kutular: başlığın altındaki değer. Tarihli yıl yokken kayıt sayısı yazar (stats.recordCount).
+    boxes: {
+      stamps: (count: number) => `${count} damga`,
+      years: (count: number) => `${count} yıl`,
+      noRecords: 'Boş',
+      newProvinces: (count: number) => `${count} yeni il`,
+      spoken: (title: string, value: string) => `${title}, ${value}`,
+    },
+    onThisDayLabel: 'BUGÜN GEÇMİŞTE',
+    // "Bir yıl önce bugün · Elazığ", "3 yıl önce bugün · Rize".
+    onThisDayMeta: (yearsAgo: number, provinceName: string) =>
+      `${yearsAgo === 1 ? 'Bir' : yearsAgo} yıl önce bugün${SEPARATOR}${provinceName}`,
     // Bölüm seçicinin erişilebilir adı ve seçenekleri.
     listPickerLabel: 'Bölüm',
     lists: {
@@ -574,12 +615,144 @@ export const strings = {
     // Defterim'in altında Ayarlar'a giden küçük bağlantı.
     backupLink: 'Yedek al ve geri yükle',
   },
+  // Pasaport ve ilin pasaport sayfası. Tarihsiz damganın altında "Tarihi bilinmiyor" yazar (mark.unknownDate).
+  passport: {
+    title: 'Pasaport',
+    // "6/81 DAMGA".
+    countLabel: (stamped: number, total: number) => `${stamped}/${total} DAMGA`,
+    threshold: (places: number, foods: number) => `Damga için ${places} yer ve ${foods} lezzet.`,
+    changeThreshold: 'Eşiği değiştir',
+    // Bölge başlığı "İÇ ANADOLU · 2/13" ve okunuşu.
+    regionLabel: (region: string, stamped: number, total: number) => `${toUpperTr(region)}${SEPARATOR}${stamped}/${total}`,
+    regionSpoken: (region: string, stamped: number, total: number) =>
+      `${region}: ${total} ilin ${numberPossessive(stamped)} damgalı`,
+    // Başlanmış ilin hücresinde adın altı.
+    placesPart: (count: number, need: number) => `Yer ${count}/${need}`,
+    foodsPart: (count: number, need: number) => `Lezzet ${count}/${need}`,
+    // Hücrenin okunuşu: damgalı, başlanmış, kaydı olmayan il.
+    stampedSpoken: (name: string, date: string | undefined) => `${name}: damgalı, ${date ?? 'tarihi bilinmiyor'}`,
+    startedSpoken: (name: string, places: string, foods: string) => `${name}: yer ${places}, lezzet ${foods}`,
+    noneSpoken: (name: string) => `${name}: kaydın yok`,
+    // Eşik sayfası; grup etiketi aynı zamanda grubun ekran okuyucu adıdır.
+    sheet: {
+      title: 'Damga eşiği',
+      placesLabel: 'YER',
+      foodsLabel: 'LEZZET',
+      fewRecords: 'Bir ilde o kadar kayıt yoksa hepsi yeter.',
+      effect: 'Eşiği yükseltirsen bazı damgalar kalkar, düşürürsen aynı tarihle geri gelir.',
+      close: 'Kapat',
+    },
+    // İlin pasaport sayfası.
+    neededLabel: 'DAMGA İÇİN',
+    places: 'Yer',
+    foods: 'Lezzet',
+    // "6, gereken 5".
+    needed: (count: number, need: number) => `${count}, gereken ${need}`,
+    firstVisitLabel: 'İLK GİDİŞİN',
+    // "14.11.2026 · 2 gezi günü"; ilde tarihsiz ziyaret varsa "Tarihi bilinmiyor · bilinen ilk tarih 03.05.2025 ·
+    // 3 gezi günü", hiç tarihli ziyaret yoksa yalnızca "Tarihi bilinmiyor".
+    firstVisit: (earliest: string | undefined, undated: boolean, tripDays: number) =>
+      [
+        ...(undated || earliest === undefined ? [UNKNOWN_DATE] : [earliest]),
+        ...(undated && earliest !== undefined ? [`bilinen ilk tarih ${earliest}`] : []),
+        ...(tripDays > 0 ? [`${tripDays} gezi günü`] : []),
+      ].join(SEPARATOR),
+    recordsLabel: (count: number) => `BURADA ${count} KAYDIN`,
+    // "Müze · 14.11.2026".
+    rowMeta: (kindName: string, date: string) => `${kindName}${SEPARATOR}${date}`,
+    empty: 'Bu ilde henüz kaydın yok.',
+    openProvince: 'İl sayfasını aç',
+  },
+  // Yıl özeti. thisYear: açık olan yıl bu yıl mı; geçmiş ve gelecek yılda yıl adıyla yazılır.
+  yearSummary: {
+    // "1 OCAK – 23 ARALIK"; 1 Ocak'ta yalnızca "1 OCAK".
+    period: (month: number, day: number) => {
+      const end = `${day} ${toUpperTr(MONTH_FORMS[month - 1][0])}`;
+      return end === '1 OCAK' ? end : `1 OCAK – ${end}`;
+    },
+    notStarted: 'HENÜZ BAŞLAMADI',
+    // Yıl çiplerinin erişilebilir adı.
+    yearsLabel: 'Yıl',
+    mapSpoken: (year: number, provinces: number) => `${year} haritası: ${provinces} il`,
+    // "Bu yıl 10 ile gittin; sekizine ilk kez."
+    provinces: (year: number, thisYear: boolean, count: number, newCount: number) => {
+      const visited = `${thisYear ? 'Bu yıl' : yearLocative(year)} ${count} ile gittin`;
+      if (newCount === 0) {
+        return `${visited}.`;
+      }
+      if (count === 1) {
+        return `${visited}, ilk kez.`;
+      }
+      return `${visited}; ${newCount === count ? 'hepsine' : partitiveDativeWord(newCount)} ilk kez.`;
+    },
+    tripDays: 'Gezi günü',
+    stampsLabel: (year: number, thisYear: boolean) => (thisYear ? 'BU YILIN DAMGALARI' : `${toUpperTr(yearGenitive(year))} DAMGALARI`),
+    // Damga ızgarasının ekran okuyucu adı.
+    stampsListLabel: 'Damgalar',
+    firstLabel: 'YILIN İLK KAYDI',
+    lastLabel: 'YILIN SON KAYDI',
+    topRatedLabel: 'EN YÜKSEK PUANLARIN',
+    // "Sivas · 22.04.2026"; puanlı satırda "5/5 · Sivas · 22.04.2026".
+    rowMeta: (provinceName: string, date: string, rating?: number) =>
+      [...(rating === undefined ? [] : [ratingOutOfFive(rating)]), provinceName, date].join(SEPARATOR),
+    monthsLabel: 'AYLAR',
+    // Ay 1–12: "Nisan".
+    monthName: (month: number) => {
+      const [name] = MONTH_FORMS[month - 1];
+      return `${toUpperTr(name[0])}${name.slice(1)}`;
+    },
+    monthCount: (count: number) => `${count} kayıt`,
+    emptyThisYear: 'Bu yıl henüz kaydın yok.',
+    emptyPastYear: 'Bu yılda kaydın yok.',
+  },
+  // Yıllık hedef: yıl özetindeki bölüm ve hedef sayfası.
+  goal: {
+    label: 'HEDEFİN',
+    set: 'Hedef koy',
+    change: 'Hedefi değiştir',
+    names: GOAL_NAMES,
+    // "8/10"; hedef aşılırsa "12/10".
+    progress: (value: number, goal: number) => `${value}/${goal}`,
+    reached: 'Hedef tamam',
+    sheet: {
+      title: (year: number) => `${year} hedefin`,
+      none: 'Yok',
+      increase: (kind: GoalKind) => `${GOAL_NAMES[kind]} hedefini artır`,
+      decrease: (kind: GoalKind) => `${GOAL_NAMES[kind]} hedefini azalt`,
+      close: 'Kapat',
+    },
+  },
+  // İstatistik; tür adları placeKinds ve foodCategories'ten gelir.
+  stats: {
+    title: 'İstatistik',
+    // "113 KAYIT · 15 İL".
+    countLabel: (records: number, provinces: number) => `${records} KAYIT${SEPARATOR}${provinces} İL`,
+    yearsLabel: 'YILLARA GÖRE',
+    undated: 'Tarihi bilinmeyen',
+    // "8 yeni il · 37 yer · 25 lezzet · 2 mekân"; sıfır olan parça yazılmaz.
+    breakdown: ({ newProvinces = 0, places, foods, venues }: { newProvinces?: number; places: number; foods: number; venues: number }) =>
+      [
+        ...(newProvinces > 0 ? [`${newProvinces} yeni il`] : []),
+        ...(places > 0 ? [`${places} yer`] : []),
+        ...(foods > 0 ? [`${foods} lezzet`] : []),
+        ...(venues > 0 ? [`${venues} mekân`] : []),
+      ].join(SEPARATOR),
+    regionsLabel: 'BÖLGELERE GÖRE GİTTİĞİN İL',
+    placeKindsLabel: 'YER TÜRLERİ',
+    foodCategoriesLabel: 'LEZZET TÜRLERİ',
+    // "9/103"; satır "Kale, 9/103" okunur.
+    share: (count: number, total: number) => `${count}/${total}`,
+    spokenSeparator: ', ',
+    topProvincesLabel: 'EN ÇOK KAYDIN OLAN İL',
+    recordCount: (count: number) => `${count} kayıt`,
+    empty: 'İşaretledikçe burada sayılar birikir.',
+  },
   // Ayarlar (F1-08): yedek, geri yükleme, kaynaklar, sürüm.
   settings: {
     title: 'Ayarlar',
     backupLabel: 'YEDEK',
     backupIntro:
-      "Yedek, bütün ziyaret, istek ve notlarını tek bir dosyaya koyar. Dosyayı Drive'a ya da Dosyalar'a kaydet; uygulamayı yeniden kurunca buradan geri yükleyebilirsin.",
+      "Yedek; bütün ziyaret, istek ve notlarını, hedeflerini ve damga eşiğini tek bir dosyaya koyar. Dosyayı Drive'a ya da Dosyalar'a kaydet; uygulamayı yeniden kurunca buradan geri yükleyebilirsin.",
     backup: 'Yedek al',
     backupWorking: 'Yedek hazırlanıyor…',
     backupEmpty: 'Yedeklenecek kayıt yok.',
@@ -612,6 +785,7 @@ export const strings = {
       'future-date': 'Yedek bozuk: bugünden sonraki bir tarih var.',
       'invalid-note': 'Yedek bozuk: geçersiz not.',
       'invalid-field': 'Yedek bozuk: geçersiz ziyaret bilgisi.',
+      'invalid-goals': 'Yedek bozuk: geçersiz hedef ya da damga eşiği.',
     } satisfies Record<BackupError, string>,
     restoreRejected: 'Hiçbir şey değişmedi.',
     confirmTitle: 'Yedeği geri yükle',
@@ -621,7 +795,9 @@ export const strings = {
     // "Defterindeki 3 kaydın yerine yedekteki 12 kayıt gelir."
     confirmBody: (current: number, backup: number) =>
       `Defterindeki ${current} kaydın yerine yedekteki ${backup} kayıt gelir.`,
-    // Yalnızca sürüm 1 yedeğinde.
+    // Yalnızca şimdiki defterde ya da yedekte hedef veya damga eşiği varken.
+    confirmGoals: 'Hedeflerin ve damga eşiğin de yedektekiyle değişir.',
+    // Yalnızca önceki biçimlerde yazılmış yedekte.
     confirmOldFormat: 'Bu yedek eski biçimde; yeni biçime çevrilerek yüklenir.',
     confirmSafety: 'Şimdiki defterin ayrı bir kopya olarak uygulamada saklanır.',
     confirm: 'Geri yükle',
@@ -640,6 +816,8 @@ export const strings = {
       textSizes: { normal: 'Normal', large: 'Büyük', largest: 'En büyük' },
       contrastLabel: 'YÜKSEK KONTRAST',
       contrasts: { normal: 'Kapalı', high: 'Açık' },
+      motionLabel: 'HAREKET',
+      motions: { normal: 'Olağan', reduced: 'Azalt' },
     },
     help: {
       label: 'YARDIM',
@@ -685,7 +863,18 @@ export const strings = {
       },
       {
         question: 'Yanlışlıkla işaretledim, nasıl geri alırım?',
-        answer: 'Altta 6 saniye duran “Geri al”a dokun. Süre geçtiyse kayıt sayfasındaki DEFTER bölümünden ziyareti sil.',
+        answer:
+          'Altta 6 saniye duran “Geri al”a dokun. Süre geçtiyse kayıt sayfasındaki DEFTER bölümünden ziyareti sil. İstek listene yanlışlıkla eklediysen kaydın dairesine dokunup “İstekten çıkar”ı seç.',
+      },
+      {
+        question: 'Eski gezilerimi nasıl işaretlerim?',
+        answer:
+          'Kaydın dairesine, sonra “Gittim”e dokun; açılan formda tarihi seç. Tarihi bilmiyorsan “Tarihini hatırlamıyorum”a dokun: ziyaret damgaya ve toplamlara sayılır, yıllara ve hedefe sayılmaz.',
+      },
+      {
+        question: 'Damgam neden kayboldu?',
+        answer:
+          'Damga saklanmaz, her seferinde defterinden hesaplanır. Eşiği yükselttiysen damga kalkabilir; eşiği eski sayısına döndürünce aynı tarihle geri gelir. O ilde bir ziyareti sildiysen de kalkabilir.',
       },
       {
         question: 'Mesafeler neden yoldakinden kısa?',
@@ -700,6 +889,11 @@ export const strings = {
         question: 'Rotam yedeğe giriyor mu?',
         answer:
           'Hayır. Rota yalnızca bu telefonda durur; yedek almak ya da geri yüklemek onu değiştirmez, uygulamayı silersen gider. İstek listen yedekte olduğu için rotayı yeniden kurabilirsin.',
+      },
+      {
+        question: 'Hedefim yedeğe giriyor mu?',
+        answer:
+          'Evet, damga eşiğin de girer. Geri yükleyince ikisi de yedektekiyle değişir; eski sürümde alınmış yedekte hedef yoktur.',
       },
       {
         question: 'Yol üstü gerçek yolu mu gösteriyor?',

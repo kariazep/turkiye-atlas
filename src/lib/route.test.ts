@@ -176,6 +176,58 @@ describe('Harita rotası', () => {
   });
 });
 
+describe('Pasaport rotaları', () => {
+  it("#/pasaport ve #/pasaport/<plaka> ayrıştırılır ve yazılır; üstleri Defterim ve Pasaport'tur", () => {
+    expect(parseRoute('#/pasaport')).toEqual({ name: 'passport' });
+    expect(formatRoute({ name: 'passport' })).toBe('#/pasaport');
+    expect(parentRoute({ name: 'passport' })).toEqual({ name: 'journal' });
+    for (const plate of [1, 9, 27, 81]) {
+      const route: Route = { name: 'passportProvince', plate };
+      expect(formatRoute(route)).toBe(`#/pasaport/${plate}`);
+      expect(parseRoute(`#/pasaport/${plate}`)).toEqual(route);
+      expect(parentRoute(route)).toEqual({ name: 'passport' });
+    }
+  });
+
+  it('geçersiz plaka ve bozuk adres ana ekrana düşer', () => {
+    for (const plate of ['', '0', '82', '100', '027', '01', '-1', '2.5', 'abc', ' 27', '27/', '27/yer']) {
+      expect(parseRoute(`#/pasaport/${plate}`), plate).toEqual(NEARBY);
+    }
+    for (const hash of ['#/Pasaport', '#pasaport', '#/pasaport?x']) {
+      expect(parseRoute(hash), hash).toEqual(NEARBY);
+    }
+  });
+});
+
+describe('İstatistik ve yıl özeti rotaları', () => {
+  it("#/istatistik ayrıştırılır ve yazılır; üstü Defterim'dir", () => {
+    expect(parseRoute('#/istatistik')).toEqual({ name: 'stats' });
+    expect(formatRoute({ name: 'stats' })).toBe('#/istatistik');
+    expect(parentRoute({ name: 'stats' })).toEqual({ name: 'journal' });
+    for (const hash of ['#/istatistik/', '#/istatistik/2026', '#/Istatistik', '#istatistik', '#/istatistik?x']) {
+      expect(parseRoute(hash), hash).toEqual(NEARBY);
+    }
+  });
+
+  it("#/ozet/<yıl> 1900 – 2100 arasında gidiş-dönüş güvenlidir; üstü Defterim'dir", () => {
+    for (const year of [1900, 1999, 2026, 2100]) {
+      const route: Route = { name: 'year', year };
+      expect(formatRoute(route)).toBe(`#/ozet/${year}`);
+      expect(parseRoute(`#/ozet/${year}`)).toEqual(route);
+      expect(parentRoute(route)).toEqual({ name: 'journal' });
+    }
+  });
+
+  it('aralık dışındaki yıl ve bozuk adres ana ekrana düşer', () => {
+    for (const year of ['26', '1899', '2101', '2026x', '02026', '', '0', '-2026', '2026.0', '2e3', ' 2026', '2026/', '2026/5']) {
+      expect(parseRoute(`#/ozet/${year}`), year).toEqual(NEARBY);
+    }
+    for (const hash of ['#/ozet', '#/Ozet/2026', '#ozet/2026', '#/özet/2026']) {
+      expect(parseRoute(hash), hash).toEqual(NEARBY);
+    }
+  });
+});
+
 describe('Rotam rotası', () => {
   it('#/rotam ayrıştırılır ve yazılır; mantıksal üstü Harita’dır', () => {
     expect(parseRoute('#/rotam')).toEqual({ name: 'itinerary' });

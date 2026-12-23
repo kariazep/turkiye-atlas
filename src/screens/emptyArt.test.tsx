@@ -53,7 +53,7 @@ function journalScreen(change: (view: JournalViewStore) => void = () => {}, entr
   change(view);
   const controller = createJournalController({
     storage: createJournalStorage(createMemoryAdapter()),
-    initialState: readyState({ schemaVersion: 2, entries }),
+    initialState: readyState({ schemaVersion: 3, entries }),
   });
   return renderToStaticMarkup(
     <JournalProvider controller={controller}>

@@ -11,6 +11,7 @@ import { useJournal } from '../../lib/journal/react';
 import { Link } from '../../lib/navigation';
 import type { RecordType } from '../../lib/route';
 import { formatDateTr } from '../../lib/turkish';
+import { visitDateText } from '../../lib/visitDate';
 import { strings } from '../../strings';
 
 const LABEL = 'font-sans text-label font-semibold tracking-label text-ink-muted';
@@ -115,7 +116,7 @@ function Visits({ type, id, isArmed }: GuardedProps) {
   return (
     <>
       <div className="flex min-h-touch items-center gap-inline">
-        <VisitedCircle />
+        <VisitedCircle type={type} id={id} />
         <p className="font-serif text-item font-semibold text-ink">{strings.mark.visited(type, visits.length)}</p>
       </div>
       <ul aria-label={strings.mark.visitsListLabel} className="border-t border-divider">
@@ -157,7 +158,11 @@ function VisitRow({ visit, onOpen }: { visit: Visit; onOpen: () => void }) {
       >
         <span className="flex flex-wrap items-center gap-x-inline">
           <span className="font-semibold">
-            {formatDateTr(visit.date)} <span className="sr-only">{strings.mark.editVisitSpoken}</span>
+            {visitDateText(visit.date)}
+            {visit.date === undefined ? null : ' '}
+            <span className="sr-only">
+              {visit.date === undefined ? strings.mark.editUndatedVisitSpoken : strings.mark.editVisitSpoken}
+            </span>
           </span>
           {visit.rating === undefined ? null : <RatingDots rating={visit.rating} />}
         </span>
@@ -227,7 +232,7 @@ function Tastings({ venueId }: { venueId: string }) {
               className="flex min-h-touch flex-wrap items-center justify-between gap-x-inline py-2 active:bg-paper-alt"
             >
               <span className="font-serif text-item font-semibold text-ink wrap-anywhere">{record.name}</span>
-              <span className="font-sans text-meta text-ink-muted">{formatDateTr(date)}</span>
+              <span className="font-sans text-meta text-ink-muted">{visitDateText(date)}</span>
             </Link>
           </li>
         ))}
