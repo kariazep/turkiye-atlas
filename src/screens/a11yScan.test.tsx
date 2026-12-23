@@ -15,7 +15,7 @@ import type { AtlasFile } from '../data/atlas/types';
 import { provinces, type Province } from '../data/provinces';
 import { summarizeJournal } from '../lib/backup/backup';
 import { suggestChain } from '../lib/corridor';
-import { LOADING_STATE, readyState, type JournalState } from '../lib/journal/controller';
+import { LOADING_STATE, readyState, type JournalNotice, type JournalState } from '../lib/journal/controller';
 import { EMPTY_JOURNAL, type Journal } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
 import { SAMPLE_JOURNAL, journalWith, visitsOf } from '../lib/journal/sampleJournal.testHelper';
@@ -44,6 +44,7 @@ import {
   TEXT_EXCEPTIONS,
   TOUCH_CLASSES,
   TOUCH_EXCEPTIONS,
+  ancestor,
   descendants,
   fromFake,
   headingProblems,
@@ -66,6 +67,8 @@ import { HelpScreen } from './HelpScreen';
 import { StopSheet } from './itinerary/StopSheet';
 import { ItineraryScreen } from './ItineraryScreen';
 import { JournalScreen } from './JournalScreen';
+import { ListScreen } from './ListScreen';
+import { ListsScreen } from './ListsScreen';
 import { MapScreen } from './MapScreen';
 import { NearbyScreen } from './NearbyScreen';
 import { PassportScreen } from './PassportScreen';
@@ -84,8 +87,11 @@ import { YearScreen } from './YearScreen';
 vi.mock('../data/districts', () => ({ loadDistricts: () => Promise.resolve(null), peekDistricts: () => null }));
 
 // Günün kaydı ve "Bu ay" tarihe bağlıdır; ekranlar dosya yüklenirken, "Bu ay"da kaydı olan bir ayda çizilir.
-vi.useFakeTimers({ toFake: ['Date'] });
-vi.setSystemTime(new Date(2027, 6, 15, 12));
+const freezeDate = () => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date(2027, 6, 15, 12));
+};
+freezeDate();
 afterAll(() => {
   vi.useRealTimers();
 });
@@ -310,6 +316,69 @@ function openSheet(node: ReactNode, journal: JournalState): Element {
   return root;
 }
 
+// Listeler: örnek defterin üstünde üç liste; ilki üç türden kayıt ve atlasta olmayan bir öğe taşır, sonuncusu boştur.
+const LIST = 'lmja3k9z0';
+const EMPTY_LIST = 'lmja3k9z2';
+const listsJournal = (patch: Partial<Journal> = {}, notice?: JournalNotice) =>
+  readyState(
+    {
+      ...full,
+      lists: {
+        [LIST]: { name: 'Çocuklarla', color: 'teal', items: [`yer:${PLACE}`, `lezzet:${FOOD}`, `mekan:${VENUE.id}`, 'yer:6-anitkabir', 'yer:23-yok'] },
+        lmja3k9z1: { name: 'x'.repeat(40), color: 'mustard', items: [`yer:${PLACE}`] },
+        [EMPTY_LIST]: { name: 'Bayramda gidilecek', color: 'purple' },
+      },
+      ...patch,
+    },
+    notice,
+  );
+const manyLists = Object.fromEntries(Array.from({ length: 50 }, (_, index) => [`lmja3k${100 + index}`, { name: `Liste ${index}`, color: 'navy' as const }]));
+const listOf = (id: string, journal = listsJournal()) => draw(<ListScreen id={id} />, { journal });
+
+// Listelerin sayfaları: gerçek istemciyle, düğmelere sırayla dokunulmuş hâliyle ("close" olayı zamanlayıcıyla gelir);
+// name verilirse formdaki ada yazılır.
+function openListSheet(node: ReactNode, taps: readonly string[], { journal = listsJournal(), name }: { journal?: JournalState; name?: string } = {}): Element {
+  vi.useFakeTimers();
+  const unmount = mount(<JournalProvider initialState={journal}>{node}</JournalProvider>);
+  for (const label of taps) {
+    const nodes = (page.querySelector('dialog') ?? page).descendants();
+    const target = nodes.find((item) => item.nodeName === 'BUTTON' && item.textContent === label);
+    if (!target) {
+      throw new Error(`Düğme yok: ${label}`);
+    }
+    act(() => void target.dispatch('click', true, 0));
+    act(() => void vi.runOnlyPendingTimers());
+  }
+  if (name !== undefined) {
+    const input = page.querySelector('input');
+    Object.assign(input ?? {}, { value: name });
+    act(() => void input?.dispatch('input'));
+  }
+  const root = fromFake(page.body);
+  unmount();
+  freezeDate();
+  return root;
+}
+const recordScreen = <RecordScreen province={elazig} type="yer" id={PLACE} />;
+const { lists: listText } = strings;
+const LIST_SHEETS: Case[] = [
+  ['yeni liste', openListSheet(<ListsScreen />, [listText.create])],
+  ['yeni liste, ad kullanılmış', openListSheet(<ListsScreen />, [listText.create], { name: 'çocuklarla' })],
+  ['düzenleme', openListSheet(<ListScreen id={LIST} />, [listText.edit])],
+  ['silme onayı', openListSheet(<ListScreen id={LIST} />, [listText.edit, listText.form.delete])],
+  ['seçim sayfası', openListSheet(recordScreen, [listText.editLists])],
+  ['seçim sayfası, liste yok', openListSheet(recordScreen, [listText.addToList], { journal: withJournal })],
+  [
+    'seçim sayfası, dolu liste ve sınır',
+    openListSheet(recordScreen, [listText.addToList], {
+      journal: listsJournal({
+        lists: { ...manyLists, lmja3k100: { name: 'Dolu', color: 'navy', items: Array.from({ length: 500 }, (_, index) => `yer:${index}`) } },
+      }),
+    }),
+  ],
+  ['kayıt sayfasından yeni liste', openListSheet(recordScreen, [listText.editLists, listText.create])],
+];
+
 // Rota adıyla: yeni bir rota eklenip taranmazsa derleme hata verir.
 const SCREENS: Record<Route['name'], Case[]> = {
   nearby: [
@@ -401,6 +470,24 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ['hedef sayfası', openSheet(yearScreen(2026), yearJournal)],
     ['hedef sayfası, hedefsiz', openSheet(yearScreen(2026), emptyJournal)],
   ],
+  lists: [
+    ['dolu', draw(<ListsScreen />, { journal: listsJournal() })],
+    ['en büyük yazı', draw(<ListsScreen />, { journal: listsJournal(), prefs: LARGEST })],
+    ['kendi listen yok', draw(<ListsScreen />, { journal: emptyJournal })],
+    ['50 liste', draw(<ListsScreen />, { journal: listsJournal({ lists: manyLists }) })],
+    ['kaydetme kapalı', draw(<ListsScreen />, { journal: listsJournal({}, 'migration-blocked') })],
+    ...UNREAD.map(([state, journal]): Case => [state, draw(<ListsScreen />, { journal })]),
+  ],
+  list: [
+    ['dolu', listOf(LIST)],
+    ['boş', listOf(EMPTY_LIST)],
+    ['Tekrar giderim', listOf('tekrar')],
+    ['boş Tekrar giderim', listOf('tekrar', emptyJournal)],
+    ['bulunamadı', listOf('kendi-yerlerin')],
+    ['kaydetme kapalı', listOf(LIST, listsJournal({}, 'migration-blocked'))],
+    ...UNREAD.map(([state, journal]): Case => [state, listOf(LIST, journal)]),
+    ...UNREAD.map(([state, journal]): Case => [`Tekrar giderim, ${state}`, listOf('tekrar', journal)]),
+  ],
   search: [
     ['yönlendirme', draw(<SearchScreen />)],
     ['il ve kayıt sonuçları', draw(<SearchScreen />, { search: { query: 'elazığ' } })],
@@ -465,6 +552,7 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ['lezzet, tescilli', record('lezzet', '23-elazig-geven-bali')],
     ['mekân, yeme içme', record('mekan', VENUE.id)],
     ['mekân, satış', record('mekan', SHOP)],
+    ['listeleriyle', record('yer', PLACE, { journal: listsJournal() })],
     ['bulunamadı', record('yer', 'yok')],
   ],
 };
@@ -631,6 +719,7 @@ const FULL: Case[] = [
   ...named('kutlama', CELEBRATIONS),
   ...named('Süzgeçler sayfası', FILTER_SHEETS),
   ...named('durak seçimi sayfası', STOP_SHEETS),
+  ...named('liste sayfaları', LIST_SHEETS),
   ...named('tanıtım', INTRO),
 ];
 const ALL: Case[] = [...FULL, ...named('parça', PARTS)];
@@ -802,7 +891,7 @@ describe('taranan ekranlar', () => {
     expect(texts('passportProvince: yalnızca tarihsiz ziyaretler', 'p')).toContain(strings.mark.unknownDate);
     expect(['yükleniyor', 'okunamayan defter'].flatMap(headings)).toEqual([]);
     const notice = strings.journal.notices['load-failed'];
-    for (const name of ['passport', 'passportProvince', 'stats', 'year', 'journal']) {
+    for (const name of ['passport', 'passportProvince', 'stats', 'year', 'journal', 'lists', 'list']) {
       expect(texts(`${name}: okunamayan defter`, 'p'), name).toContain(notice);
       expect(texts(`${name}: yükleniyor`, 'p'), name).not.toContain(notice);
     }
@@ -840,6 +929,46 @@ describe('taranan ekranlar', () => {
     // "Yok"ta azaltma düğmesi pasiftir.
     const passive = (items: Element[]) => items.filter(({ attrs }) => attrs['aria-disabled'] === 'true').length;
     expect(sheets.map(passive)).toEqual([0, 3]);
+  });
+
+  it('listeler: Listelerim, liste sayfası, form ve seçim sayfasının durumları taramadadır', () => {
+    const { lists: text, mark } = strings;
+    expect(texts('lists: dolu', 'a').filter((row) => /kayıt|Boş/.test(row))).toEqual([
+      'Çocuklarla4 kayıt · 2 il',
+      `${'x'.repeat(40)}1 kayıt · Elazığ`,
+      'Bayramda gidilecekBoş',
+      'Tekrar giderim1 kayıt · “Evet” dediklerin',
+    ]);
+    expect(texts('lists: kendi listen yok', 'p')).toContain(text.empty);
+    expect(texts('lists: 50 liste', 'p')).toContain(text.limit(50));
+    expect(texts('lists: kaydetme kapalı', 'button')).not.toContain(text.create);
+    expect(texts('list: dolu', 'h2')).toEqual(['ANKARA', 'ELAZIĞ']);
+    expect(texts('list: boş', 'p')).toContain(text.ownEmpty);
+    expect(texts('list: boş Tekrar giderim', 'p')).toContain(text.againEmpty);
+    expect(texts('list: bulunamadı', 'a')).toContain(text.openLists);
+    expect(texts('record: listeleriyle', 'h2')).toEqual(expect.arrayContaining([mark.sectionLabel, text.sectionLabel]));
+    const sheets = LIST_SHEETS.map(([, root]) => {
+      const sheet = descendants(root).find(({ tag }) => tag === 'dialog') as Element;
+      return descendants(sheet).filter(({ tag }) => tag === 'h2').map(textOf).join();
+    });
+    const { create, sheetTitle, form } = text;
+    expect(sheets).toEqual([create, create, form.editTitle, form.editTitle, sheetTitle, sheetTitle, sheetTitle, create]);
+    expect(texts('liste sayfaları: yeni liste, ad kullanılmış', 'p')).toContain(form.nameTaken);
+    expect(texts('liste sayfaları: silme onayı', 'p')).toContain(form.deleteWarning);
+    expect(texts('liste sayfaları: seçim sayfası, dolu liste ve sınır', 'p')).toEqual(expect.arrayContaining([text.full(500), text.limit(50)]));
+  });
+
+  it('liste karesinin yanında her yerde bir ad yazar; kare ekran okuyucudan gizlidir', () => {
+    const swatches = ALL.flatMap(([, root]) => descendants(root)).filter(
+      ({ attrs }) => /\bbg-list-/.test(attrs.class ?? '') || (attrs.class ?? '').includes('border border-ink-muted'),
+    );
+    const isSwatch = ({ attrs }: Element) => /\bsize-4\.5\b/.test(attrs.class ?? '');
+    expect(swatches.filter(isSwatch).length).toBeGreaterThan(60);
+    for (const swatch of swatches.filter(isSwatch)) {
+      expect(swatch.attrs['aria-hidden']).toBe('true');
+      const owner = ancestor(swatch, ({ tag }) => ['a', 'button', 'label', 'h1'].includes(tag));
+      expect(owner && textOf(owner).trim()).toBeTruthy();
+    }
   });
 
   it('İstatistik’in bölümleri ikinci düzey başlıktır', () => {

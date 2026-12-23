@@ -17,7 +17,7 @@ import type { MarkState } from './components/Mark';
 import type { NearbyFilters } from './data/atlas/nearby';
 import type { BackupError } from './lib/backup/backup';
 import type { JournalNotice, UndoLabel } from './lib/journal/controller';
-import type { GoalKind } from './lib/journal/model';
+import type { GoalKind, ListColor } from './lib/journal/model';
 import type { JournalList } from './lib/journalViewState';
 import { groupThousands } from './lib/distance';
 import type { MarkAction } from './lib/map/zoom';
@@ -732,6 +732,56 @@ export const strings = {
       decrease: (kind: GoalKind) => `${GOAL_NAMES[kind]} hedefini azalt`,
       close: 'Kapat',
     },
+  },
+  // Listelerim, liste sayfası, liste formu ve kayıt sayfasındaki "LİSTELERİN" bölümü.
+  lists: {
+    title: 'Listelerim',
+    countLabel: (count: number) => `${count} LİSTE`,
+    empty: 'Henüz listen yok. Kayıtlarını “Çocuklarla” ya da “Kebaplarım” gibi adlarla topla.',
+    // Satırın ek bilgisi: "7 kayıt · 5 il", tek ilde "5 kayıt · Elazığ"; kaydı yoksa "Boş".
+    summary: (count: number, provinces: number, firstProvince: string) =>
+      `${count} kayıt${SEPARATOR}${provinces === 1 ? firstProvince : `${provinces} il`}`,
+    againSummary: (count: number) => `${count} kayıt${SEPARATOR}“Evet” dediklerin`,
+    noRecords: 'Boş',
+    readyLabel: 'HAZIR LİSTELER',
+    readyListLabel: 'Hazır listeler',
+    // Tekrar sorusuna "Evet" denmiş kayıtların hazır listesi.
+    again: 'Tekrar giderim',
+    againEmpty: 'Bir ziyarette “Tekrar gider miyim?” sorusuna “Evet” deyince kayıt burada görünür.',
+    create: 'Yeni liste',
+    limit: (max: number) => `En çok ${max} liste eklenebilir.`,
+    // Liste sayfası: "7 KAYIT · 4'Ü GİDİLMİŞ".
+    recordsLabel: (count: number, visited: number) => `${count} KAYIT${SEPARATOR}${toUpperTr(numberPossessive(visited))} GİDİLMİŞ`,
+    ownEmpty: 'Bu liste boş. Bir kaydın sayfasında “Listeye ekle”ye dokun.',
+    edit: 'Düzenle',
+    // Yüklenirken ve kimliği bilinmeyen listede başlık.
+    unnamed: 'Liste',
+    notFound: 'Bu liste bulunamadı.',
+    openLists: "Listelerim'i aç",
+    form: {
+      editTitle: 'Listeyi düzenle',
+      name: 'AD',
+      color: 'RENK',
+      nameTaken: 'Bu adda bir listen var.',
+      delete: 'Listeyi sil',
+      deleteWarning: 'Kayıtların ve ziyaretlerin durur; yalnızca liste silinir.',
+      deleteRankedWarning: 'Kayıtların ve ziyaretlerin durur; liste ve sıralaması silinir.',
+    },
+    colors: {
+      navy: 'Lacivert',
+      pine: 'Çam yeşili',
+      mustard: 'Hardal',
+      purple: 'Mor',
+      teal: 'Turkuaz',
+      brown: 'Kahve',
+    } satisfies Record<ListColor, string>,
+    // Kayıt sayfasındaki bölüm ve seçim sayfası.
+    sectionLabel: 'LİSTELERİN',
+    sheetTitle: 'Listelerin',
+    addToList: 'Listeye ekle',
+    editLists: 'Listelerini düzenle',
+    full: (max: number) => `Liste dolu (${max} kayıt).`,
+    close: 'Kapat',
   },
   // İstatistik; tür adları placeKinds ve foodCategories'ten gelir.
   stats: {

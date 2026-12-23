@@ -82,6 +82,13 @@ export function useReadableJournal(): Journal | null {
   return status === 'ready' && notice !== 'load-failed' ? journal : null;
 }
 
+// Defteri değiştiren düğmeler çizilsin mi: yüklenirken, dosyası okunamadıysa ve geçiş kopyası yazılamadığı için kaydetme
+// kapalıysa false.
+export function useEditableJournal(): boolean {
+  const { status, notice } = useJournal();
+  return status === 'ready' && notice !== 'load-failed' && notice !== 'migration-blocked';
+}
+
 export function useJournal(): JournalApi {
   const controller = useContext(JournalContext);
   const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState);

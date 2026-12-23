@@ -59,6 +59,14 @@ export class FakeNode {
   }
   descendants(): FakeNode[] { return this.childNodes.flatMap((node) => [node, ...node.descendants()]); }
   querySelector(tag: string) { return this.descendants().find((node) => node.nodeName === tag.toUpperCase()) ?? null; }
+  // react-dom'un tek sorgusu: bir radyo seçilince aynı addaki ötekileri bulur (input[name="…"][type="radio"]).
+  querySelectorAll(selector: string) {
+    const name = /^input\[name="(.*)"\]\[type="radio"\]$/.exec(selector)?.[1];
+    return this.descendants().filter((node) => {
+      const input = node as FakeNode & { type?: string; name?: string };
+      return node.nodeName === 'INPUT' && input.type === 'radio' && input.name === name;
+    });
+  }
 
   setAttribute(name: string, value: string) { this.attributes.set(name.toLowerCase(), String(value)); }
   removeAttribute(name: string) { this.attributes.delete(name.toLowerCase()); }

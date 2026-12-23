@@ -4,7 +4,8 @@ import { JOURNAL_ROUTE, MAP_ROUTE, NEARBY_ROUTE, PROVINCES_ROUTE, type Route } f
 import { strings } from '../strings';
 
 // Etkin öğe: Yakınımda ekranında "Yakınımda", Harita ve Rotam'da "Harita", Defterim'de, Pasaport'ta, ilin pasaport
-// sayfasında, İstatistik'te ve yıl özetinde "Defterim", iller, il ve kayıt ekranlarında "İller". Arama ekranında hiçbiri (null).
+// sayfasında, İstatistik'te, yıl özetinde, Listelerim'de ve liste sayfasında "Defterim", iller, il ve kayıt ekranlarında
+// "İller". Arama ekranında hiçbiri (null).
 export type NavItem = 'nearby' | 'provinces' | 'map' | 'journal';
 
 // Konum simgesi: iç içe iki halka, öbür simgelerle aynı çizgi kalınlığında.
