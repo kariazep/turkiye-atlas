@@ -1,0 +1,84 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 39,
+  "iso": "TR-39",
+  "osmBase": "2026-12-23T08:04:05Z",
+  "provinceRelation": 223469,
+  "districtCount": 8,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Babaeski",
+      "relation": 1835616
+    },
+    {
+      "name": "Demirköy",
+      "relation": 1835617
+    },
+    {
+      "name": "Kırklareli Merkez",
+      "relation": 1834227
+    },
+    {
+      "name": "Kofçaz",
+      "relation": 1834226
+    },
+    {
+      "name": "Lüleburgaz",
+      "relation": 1835618
+    },
+    {
+      "name": "Pehlivanköy",
+      "relation": 1835619
+    },
+    {
+      "name": "Pınarhisar",
+      "relation": 1835620
+    },
+    {
+      "name": "Vize",
+      "relation": 1835621
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Hayrabolu",
+      "relation": 1771120
+    },
+    {
+      "name": "Muratlı",
+      "relation": 1771123
+    },
+    {
+      "name": "Saray",
+      "relation": 1771124
+    },
+    {
+      "name": "Lalapaşa",
+      "relation": 1833421
+    },
+    {
+      "name": "Süloğlu",
+      "relation": 1834222
+    },
+    {
+      "name": "Havsa",
+      "relation": 1834461
+    },
+    {
+      "name": "Uzunköprü",
+      "relation": 1834585
+    },
+    {
+      "name": "Ergene",
+      "relation": 3525530
+    }
+  ],
+  "warnings": [
+    "il sınırının %13.1 kadarı hiçbir ilçenin sınırında değil; ilçe eksik olabilir"
+  ],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 13539
+}

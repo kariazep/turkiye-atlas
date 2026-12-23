@@ -1,0 +1,174 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 25,
+  "iso": "TR-25",
+  "osmBase": "2026-12-23T07:52:49Z",
+  "provinceRelation": 186432,
+  "districtCount": 20,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Aşkale",
+      "relation": 1832853
+    },
+    {
+      "name": "Aziziye",
+      "relation": 1832781
+    },
+    {
+      "name": "Çat",
+      "relation": 1832479
+    },
+    {
+      "name": "Hınıs",
+      "relation": 1831341
+    },
+    {
+      "name": "Horasan",
+      "relation": 1832453
+    },
+    {
+      "name": "İspir",
+      "relation": 1832625
+    },
+    {
+      "name": "Karaçoban",
+      "relation": 1832452
+    },
+    {
+      "name": "Karayazı",
+      "relation": 1832451
+    },
+    {
+      "name": "Köprüköy",
+      "relation": 1832469
+    },
+    {
+      "name": "Narman",
+      "relation": 1832937
+    },
+    {
+      "name": "Oltu",
+      "relation": 1832682
+    },
+    {
+      "name": "Olur",
+      "relation": 1832462
+    },
+    {
+      "name": "Palandöken",
+      "relation": 1832938
+    },
+    {
+      "name": "Pasinler",
+      "relation": 1832939
+    },
+    {
+      "name": "Pazaryolu",
+      "relation": 1832624
+    },
+    {
+      "name": "Şenkaya",
+      "relation": 1832461
+    },
+    {
+      "name": "Tekman",
+      "relation": 1832940
+    },
+    {
+      "name": "Tortum",
+      "relation": 1832941
+    },
+    {
+      "name": "Uzundere",
+      "relation": 1832683
+    },
+    {
+      "name": "Yakutiye",
+      "relation": 1832942
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Yusufeli",
+      "relation": 1385155
+    },
+    {
+      "name": "Bayburt Merkez",
+      "relation": 1596962
+    },
+    {
+      "name": "Göle",
+      "relation": 1651532
+    },
+    {
+      "name": "İkizdere",
+      "relation": 1725548
+    },
+    {
+      "name": "Otlukbeli",
+      "relation": 1754247
+    },
+    {
+      "name": "Tercan",
+      "relation": 1754249
+    },
+    {
+      "name": "Çayırlı",
+      "relation": 1754250
+    },
+    {
+      "name": "Eleşkirt",
+      "relation": 1780207
+    },
+    {
+      "name": "Tutak",
+      "relation": 1780622
+    },
+    {
+      "name": "Bulanık",
+      "relation": 1831009
+    },
+    {
+      "name": "Malazgirt",
+      "relation": 1831012
+    },
+    {
+      "name": "Varto",
+      "relation": 1831014
+    },
+    {
+      "name": "Karlıova",
+      "relation": 1836193
+    },
+    {
+      "name": "Yedisu",
+      "relation": 1836197
+    },
+    {
+      "name": "Sarıkamış",
+      "relation": 1838394
+    },
+    {
+      "name": "Selim",
+      "relation": 1838395
+    },
+    {
+      "name": "Ardanuç",
+      "relation": 1838462
+    },
+    {
+      "name": "Artvin Merkez",
+      "relation": 1838464
+    },
+    {
+      "name": "Çamlıhemşin",
+      "relation": 1838683
+    }
+  ],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 31572
+}

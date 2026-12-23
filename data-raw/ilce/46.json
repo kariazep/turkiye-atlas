@@ -1,0 +1,126 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 46,
+  "iso": "TR-46",
+  "osmBase": "2026-12-23T08:10:05Z",
+  "provinceRelation": 223138,
+  "districtCount": 11,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Afşin",
+      "relation": 1341117
+    },
+    {
+      "name": "Andırın",
+      "relation": 1336189
+    },
+    {
+      "name": "Çağlayancerit",
+      "relation": 1340567
+    },
+    {
+      "name": "Dulkadiroğlu",
+      "relation": 3671448
+    },
+    {
+      "name": "Ekinözü",
+      "relation": 1341116
+    },
+    {
+      "name": "Elbistan",
+      "relation": 1341120
+    },
+    {
+      "name": "Göksun",
+      "relation": 1335884
+    },
+    {
+      "name": "Nurhak",
+      "relation": 1340568
+    },
+    {
+      "name": "Onikişubat",
+      "relation": 3671449
+    },
+    {
+      "name": "Pazarcık",
+      "relation": 1341119
+    },
+    {
+      "name": "Türkoğlu",
+      "relation": 1341115
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Bahçe",
+      "relation": 1248429
+    },
+    {
+      "name": "Kadirli",
+      "relation": 1248435
+    },
+    {
+      "name": "Düziçi",
+      "relation": 1248436
+    },
+    {
+      "name": "Saimbeyli",
+      "relation": 1249249
+    },
+    {
+      "name": "Tufanbeyli",
+      "relation": 1249258
+    },
+    {
+      "name": "Gölbaşı",
+      "relation": 1389197
+    },
+    {
+      "name": "Sarız",
+      "relation": 1731539
+    },
+    {
+      "name": "Gürün",
+      "relation": 1731766
+    },
+    {
+      "name": "Araban",
+      "relation": 1808031
+    },
+    {
+      "name": "Nurdağı",
+      "relation": 1808095
+    },
+    {
+      "name": "Yavuzeli",
+      "relation": 1808097
+    },
+    {
+      "name": "Şehitkamil",
+      "relation": 1808100
+    },
+    {
+      "name": "Besni",
+      "relation": 1825239
+    },
+    {
+      "name": "Doğanşehir",
+      "relation": 1825945
+    },
+    {
+      "name": "Akçadağ",
+      "relation": 1826235
+    },
+    {
+      "name": "Darende",
+      "relation": 1826260
+    }
+  ],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 16029
+}

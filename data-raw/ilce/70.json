@@ -1,0 +1,110 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 70,
+  "iso": "TR-70",
+  "osmBase": "2026-12-23T08:33:35Z",
+  "provinceRelation": 223137,
+  "districtCount": 6,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Ayrancı",
+      "relation": 1477818
+    },
+    {
+      "name": "Başyayla",
+      "relation": 1446934
+    },
+    {
+      "name": "Ermenek",
+      "relation": 1446437
+    },
+    {
+      "name": "Karaman Merkez",
+      "relation": 1477819
+    },
+    {
+      "name": "Kazımkarabekir",
+      "relation": 1477820
+    },
+    {
+      "name": "Sarıveliler",
+      "relation": 1446935
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Çumra",
+      "relation": 280991
+    },
+    {
+      "name": "Ereğli",
+      "relation": 1250945
+    },
+    {
+      "name": "Taşkent",
+      "relation": 1250946
+    },
+    {
+      "name": "Güneysınır",
+      "relation": 1250948
+    },
+    {
+      "name": "Halkapınar",
+      "relation": 1250949
+    },
+    {
+      "name": "Hadim",
+      "relation": 1250950
+    },
+    {
+      "name": "Karapınar",
+      "relation": 1250961
+    },
+    {
+      "name": "Silifke",
+      "relation": 1442334
+    },
+    {
+      "name": "Mut",
+      "relation": 1442351
+    },
+    {
+      "name": "Gülnar",
+      "relation": 1442756
+    },
+    {
+      "name": "Gazipaşa",
+      "relation": 1443174
+    },
+    {
+      "name": "Toroslar",
+      "relation": 1626398
+    },
+    {
+      "name": "Çamlıyayla",
+      "relation": 1626475
+    },
+    {
+      "name": "Alanya",
+      "relation": 1726977
+    },
+    {
+      "name": "Anamur",
+      "relation": 1827892
+    },
+    {
+      "name": "Bozyazı",
+      "relation": 1827894
+    },
+    {
+      "name": "Erdemli",
+      "relation": 1827895
+    }
+  ],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 11008
+}

@@ -1,7 +1,7 @@
 // Haritanın işaretler dışındaki çizimi (saf işlev): sınırlar, adlar, il merkezleri, çizgi ve daire. Hem ekran
 // (components/MapGround.tsx) hem de resme çevirme betiği (scripts/map-sheet.ts) aynı sonucu çizer. Sınır yolları harita
 // biriminde kalır ve "transform" ile çerçeveye taşınır; geri kalan her şey çerçevenin pikselindedir.
-import { findDistrict } from '../../data/districtMap.ts';
+import { findDistrict, findDistricts } from '../../data/districtMap.ts';
 import { centerOf } from '../../data/provinceGraph.ts';
 import { parseRings, ringsContain, type Point } from '../../data/provinceGeometry.ts';
 import { provinces } from '../../data/provinces.ts';
@@ -22,7 +22,7 @@ export interface MapScene {
   // Harita biriminden çerçevenin pikseline.
   readonly transform: string;
   readonly areas: readonly Shape[];
-  // Mürekkeple çizilenler: ilin dış çizgisi ve seçili ilçe.
+  // Mürekkeple çizilenler: ilin dış çizgisi ve seçili ilçe ya da ilçeler.
   readonly outlines: readonly Shape[];
   // İl merkezlerinin kareleri; adı sığmayan merkezin karesi de çizilmez.
   readonly centers: readonly XY[];
@@ -42,8 +42,8 @@ interface Drawing {
   readonly anchors: readonly NameAnchor[];
   // Çizilen ilçeler ya da iller; birinin adı ötekinin içine yazılmaz.
   readonly areaAt?: AreaAt;
-  // Seçili ilçenin çizgisi; areaAt'in verdiği anahtardır.
-  readonly chosen?: string;
+  // Seçili ilçenin (kayıt birden çok ilçe sayıyorsa ilçelerin) çizgisi; areaAt'in verdiği anahtardır.
+  readonly chosen?: readonly string[];
 }
 
 // Haritada gösterilen kaydın ili, ilçesi ve yeri; yedek çizimin ilçe adları buradan gelir.
@@ -138,7 +138,7 @@ function drawingOf({ ground, view, frame, points, district = null, namedPlates =
     }
     case 'districts': {
       const { maps, outlined } = ground;
-      const chosen = outlined && district !== null ? findDistrict(maps[0], district, provinceName(maps[0].plate)) : null;
+      const chosen = outlined && district !== null ? findDistricts(maps[0], district, provinceName(maps[0].plate)) : [];
       // Merkez ilçenin adı, il merkezi yazılıysa ayrıca yazılmaz.
       const centrals = new Map(maps.map((map) => [map.plate, findDistrict(map, 'Merkez', provinceName(map.plate))]));
       const shapes = maps.flatMap(({ plate, districts }) =>
@@ -148,14 +148,14 @@ function drawingOf({ ground, view, frame, points, district = null, namedPlates =
         areas: shapes.map(({ key, shape }) => ({ key, d: shape.d })),
         outlines: [
           ...(outlined ? [{ key: 'il', d: maps[0].outline }] : []),
-          ...(chosen === null ? [] : [{ key: 'secili-ilce', d: chosen.d }]),
+          ...chosen.map(({ d }, index) => ({ key: `secili-ilce-${index}`, d })),
         ],
-        chosen: chosen?.d,
+        chosen: chosen.map(({ d }) => d),
         areaAt: areaFinder(shapes.map(({ shape }) => shape), view),
         anchors: [
           ...maps.map(({ plate }) => ({ ...provinceCenter(plate, view), area: centrals.get(plate)?.d })),
           ...shapes
-            .sort((a, b) => Number(b.shape === chosen) - Number(a.shape === chosen))
+            .sort((a, b) => Number(chosen.includes(b.shape)) - Number(chosen.includes(a.shape)))
             .map(({ key, plate, shape }) => ({
               key,
               text: shape.name,

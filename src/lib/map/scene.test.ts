@@ -53,6 +53,14 @@ describe('il haritasının çizimi', () => {
     expect(names(scene)).toEqual(['Elazığ', 'Baskil', 'Palu']);
     expect(mapScene({ ...base, ground, district: 'Yok' }).outlines).toHaveLength(1);
   });
+
+  it('kaydın ilçe alanı birden çok ilçe sayıyorsa hepsi vurgulanır ve adları önce yerleşir', () => {
+    const ground = { type: 'districts', maps: [{ ...map, districts: [...map.districts, shape('Ağın', 50)] }], outlined: true } as const;
+    const scene = mapScene({ ...base, ground, district: 'Baskil / Ağın, Yok' });
+    expect(scene.outlines.map(({ d }) => d)).toEqual([map.outline, map.districts[2].d, shape('Ağın', 50).d]);
+    expect(new Set(scene.outlines.map(({ key }) => key)).size).toBe(3);
+    expect(names(scene)).toEqual(['Elazığ', 'Baskil', 'Ağın', 'Palu']);
+  });
 });
 
 describe('seçili ilçenin içi', () => {

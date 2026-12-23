@@ -1,0 +1,140 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 55,
+  "iso": "TR-55",
+  "osmBase": "2026-12-23T08:17:11Z",
+  "provinceRelation": 223451,
+  "districtCount": 17,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "19 Mayıs",
+      "relation": 1837369
+    },
+    {
+      "name": "Alaçam",
+      "relation": 1837360
+    },
+    {
+      "name": "Asarcık",
+      "relation": 1837361
+    },
+    {
+      "name": "Atakum",
+      "relation": 1837362
+    },
+    {
+      "name": "Ayvacık",
+      "relation": 1837363
+    },
+    {
+      "name": "Bafra",
+      "relation": 1837364
+    },
+    {
+      "name": "Canik",
+      "relation": 1837365
+    },
+    {
+      "name": "Çarşamba",
+      "relation": 1837374
+    },
+    {
+      "name": "Havza",
+      "relation": 1837366
+    },
+    {
+      "name": "İlkadım",
+      "relation": 1837375
+    },
+    {
+      "name": "Kavak",
+      "relation": 1837367
+    },
+    {
+      "name": "Ladik",
+      "relation": 1837368
+    },
+    {
+      "name": "Salıpazarı",
+      "relation": 1837370
+    },
+    {
+      "name": "Tekkeköy",
+      "relation": 1837371
+    },
+    {
+      "name": "Terme",
+      "relation": 1837372
+    },
+    {
+      "name": "Vezirköprü",
+      "relation": 1722709
+    },
+    {
+      "name": "Yakakent",
+      "relation": 1837373
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Osmancık",
+      "relation": 1331195
+    },
+    {
+      "name": "Durağan",
+      "relation": 1428706
+    },
+    {
+      "name": "Saraydüzü",
+      "relation": 1428708
+    },
+    {
+      "name": "Dikmen",
+      "relation": 1428710
+    },
+    {
+      "name": "Gümüşhacıköy",
+      "relation": 1724394
+    },
+    {
+      "name": "Erbaa",
+      "relation": 1802575
+    },
+    {
+      "name": "İkizce",
+      "relation": 1805920
+    },
+    {
+      "name": "Ünye",
+      "relation": 1806116
+    },
+    {
+      "name": "Amasya Merkez",
+      "relation": 1837141
+    },
+    {
+      "name": "Merzifon",
+      "relation": 1837143
+    },
+    {
+      "name": "Suluova",
+      "relation": 1837144
+    },
+    {
+      "name": "Taşova",
+      "relation": 1837145
+    },
+    {
+      "name": "Akkuş",
+      "relation": 1839057
+    }
+  ],
+  "warnings": [
+    "il sınırının %31.7 kadarı hiçbir ilçenin sınırında değil; ilçe eksik olabilir"
+  ],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 20399
+}

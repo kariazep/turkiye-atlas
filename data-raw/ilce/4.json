@@ -1,0 +1,110 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 4,
+  "iso": "TR-04",
+  "osmBase": "2026-12-23T07:31:26Z",
+  "provinceRelation": 186433,
+  "districtCount": 8,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Ağrı Merkez",
+      "relation": 1837704
+    },
+    {
+      "name": "Diyadin",
+      "relation": 1837705
+    },
+    {
+      "name": "Doğubayazıt",
+      "relation": 1837706
+    },
+    {
+      "name": "Eleşkirt",
+      "relation": 1780207
+    },
+    {
+      "name": "Hamur",
+      "relation": 1837707
+    },
+    {
+      "name": "Patnos",
+      "relation": 1780615
+    },
+    {
+      "name": "Taşlıçay",
+      "relation": 1837708
+    },
+    {
+      "name": "Tutak",
+      "relation": 1780622
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Tuzluca",
+      "relation": 1251328
+    },
+    {
+      "name": "Aralık",
+      "relation": 1251329
+    },
+    {
+      "name": "Iğdır Merkez",
+      "relation": 1251330
+    },
+    {
+      "name": "Erciş",
+      "relation": 1779032
+    },
+    {
+      "name": "Muradiye",
+      "relation": 1779033
+    },
+    {
+      "name": "Çaldıran",
+      "relation": 1779035
+    },
+    {
+      "name": "Malazgirt",
+      "relation": 1831012
+    },
+    {
+      "name": "Karayazı",
+      "relation": 1832451
+    },
+    {
+      "name": "Horasan",
+      "relation": 1832453
+    },
+    {
+      "name": "Adilcevaz",
+      "relation": 1836395
+    },
+    {
+      "name": "Kağızman",
+      "relation": 1838393
+    },
+    {
+      "name": "Sarıkamış",
+      "relation": 1838394
+    },
+    {
+      "name": "بخش بازرگان",
+      "relation": 6555360
+    },
+    {
+      "name": "بخش دشتک",
+      "relation": 6555503
+    },
+    {
+      "name": "بخش مرکزی",
+      "relation": 6556081
+    }
+  ],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 8632
+}

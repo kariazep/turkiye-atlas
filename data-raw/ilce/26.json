@@ -1,0 +1,130 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 26,
+  "iso": "TR-26",
+  "osmBase": "2026-12-23T07:53:52Z",
+  "provinceRelation": 223421,
+  "districtCount": 14,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Alpu",
+      "relation": 1238927
+    },
+    {
+      "name": "Beylikova",
+      "relation": 1238933
+    },
+    {
+      "name": "Çifteler",
+      "relation": 1238932
+    },
+    {
+      "name": "Günyüzü",
+      "relation": 1238928
+    },
+    {
+      "name": "Han",
+      "relation": 1238925
+    },
+    {
+      "name": "İnönü",
+      "relation": 1238922
+    },
+    {
+      "name": "Mahmudiye",
+      "relation": 1238923
+    },
+    {
+      "name": "Mihalgazi",
+      "relation": 1238929
+    },
+    {
+      "name": "Mihalıççık",
+      "relation": 1238921
+    },
+    {
+      "name": "Odunpazarı",
+      "relation": 1238924
+    },
+    {
+      "name": "Sarıcakaya",
+      "relation": 1238926
+    },
+    {
+      "name": "Seyitgazi",
+      "relation": 1238930
+    },
+    {
+      "name": "Sivrihisar",
+      "relation": 1238931
+    },
+    {
+      "name": "Tepebaşı",
+      "relation": 1687970
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Yenipazar",
+      "relation": 1238962
+    },
+    {
+      "name": "Bozüyük",
+      "relation": 1238965
+    },
+    {
+      "name": "Söğüt",
+      "relation": 1238966
+    },
+    {
+      "name": "İnhisar",
+      "relation": 1238967
+    },
+    {
+      "name": "Çeltik",
+      "relation": 1250965
+    },
+    {
+      "name": "İhsaniye",
+      "relation": 1263742
+    },
+    {
+      "name": "Bayat",
+      "relation": 1263745
+    },
+    {
+      "name": "İscehisar",
+      "relation": 1263752
+    },
+    {
+      "name": "Emirdağ",
+      "relation": 1263757
+    },
+    {
+      "name": "Göynük",
+      "relation": 1392574
+    },
+    {
+      "name": "Beypazarı",
+      "relation": 1738278
+    },
+    {
+      "name": "Nallıhan",
+      "relation": 1738279
+    },
+    {
+      "name": "Polatlı",
+      "relation": 1799855
+    },
+    {
+      "name": "Kütahya Merkez",
+      "relation": 1824951
+    }
+  ],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 15743
+}

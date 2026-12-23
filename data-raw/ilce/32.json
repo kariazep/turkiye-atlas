@@ -1,0 +1,126 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 32,
+  "iso": "TR-32",
+  "osmBase": "2026-12-23T08:00:01Z",
+  "provinceRelation": 223134,
+  "districtCount": 13,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Aksu",
+      "relation": 1601952
+    },
+    {
+      "name": "Atabey",
+      "relation": 1827186
+    },
+    {
+      "name": "Eğirdir",
+      "relation": 1827187
+    },
+    {
+      "name": "Gelendost",
+      "relation": 1827188
+    },
+    {
+      "name": "Gönen",
+      "relation": 1827189
+    },
+    {
+      "name": "Isparta Merkez",
+      "relation": 1827190
+    },
+    {
+      "name": "Keçiborlu",
+      "relation": 1827191
+    },
+    {
+      "name": "Senirkent",
+      "relation": 1827192
+    },
+    {
+      "name": "Sütçüler",
+      "relation": 1827193
+    },
+    {
+      "name": "Şarkikaraağaç",
+      "relation": 1827196
+    },
+    {
+      "name": "Uluborlu",
+      "relation": 1827194
+    },
+    {
+      "name": "Yalvaç",
+      "relation": 1827195
+    },
+    {
+      "name": "Yenişarbademli",
+      "relation": 10012274
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Beyşehir",
+      "relation": 1250954
+    },
+    {
+      "name": "Akşehir",
+      "relation": 1250956
+    },
+    {
+      "name": "Doğanhisar",
+      "relation": 1250968
+    },
+    {
+      "name": "Hüyük",
+      "relation": 1250974
+    },
+    {
+      "name": "Dinar",
+      "relation": 1263741
+    },
+    {
+      "name": "Çay",
+      "relation": 1263743
+    },
+    {
+      "name": "Başmakçı",
+      "relation": 1263748
+    },
+    {
+      "name": "Sultandağı",
+      "relation": 1263750
+    },
+    {
+      "name": "Şuhut",
+      "relation": 1263754
+    },
+    {
+      "name": "Ağlasun",
+      "relation": 1280041
+    },
+    {
+      "name": "Bucak",
+      "relation": 1280042
+    },
+    {
+      "name": "Burdur Merkez",
+      "relation": 1280048
+    },
+    {
+      "name": "Manavgat",
+      "relation": 1726993
+    },
+    {
+      "name": "Serik",
+      "relation": 1727536
+    }
+  ],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 9844
+}

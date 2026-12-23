@@ -1,0 +1,100 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 59,
+  "iso": "TR-59",
+  "osmBase": "2026-12-23T08:20:20Z",
+  "provinceRelation": 223470,
+  "districtCount": 11,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Çerkezköy",
+      "relation": 1771126
+    },
+    {
+      "name": "Çorlu",
+      "relation": 1771127
+    },
+    {
+      "name": "Ergene",
+      "relation": 3525530
+    },
+    {
+      "name": "Hayrabolu",
+      "relation": 1771120
+    },
+    {
+      "name": "Kapaklı",
+      "relation": 3527588
+    },
+    {
+      "name": "Malkara",
+      "relation": 1771121
+    },
+    {
+      "name": "Marmaraereğlisi",
+      "relation": 1771122
+    },
+    {
+      "name": "Muratlı",
+      "relation": 1771123
+    },
+    {
+      "name": "Saray",
+      "relation": 1771124
+    },
+    {
+      "name": "Süleymanpaşa",
+      "relation": 1771125
+    },
+    {
+      "name": "Şarköy",
+      "relation": 1771128
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Silivri",
+      "relation": 1275379
+    },
+    {
+      "name": "Çatalca",
+      "relation": 1275389
+    },
+    {
+      "name": "Keşan",
+      "relation": 1277696
+    },
+    {
+      "name": "Gelibolu",
+      "relation": 1815220
+    },
+    {
+      "name": "Uzunköprü",
+      "relation": 1834585
+    },
+    {
+      "name": "Babaeski",
+      "relation": 1835616
+    },
+    {
+      "name": "Lüleburgaz",
+      "relation": 1835618
+    },
+    {
+      "name": "Pehlivanköy",
+      "relation": 1835619
+    },
+    {
+      "name": "Vize",
+      "relation": 1835621
+    }
+  ],
+  "warnings": [
+    "il sınırının %24.5 kadarı hiçbir ilçenin sınırında değil; ilçe eksik olabilir"
+  ],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 15706
+}

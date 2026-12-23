@@ -2,7 +2,7 @@ import type { ReactNode, RefObject } from 'react';
 import { MapView, type MapEntry } from '../../components/MapView';
 import { useDistrictMaps } from '../../components/map/useDistrictMaps';
 import type { AtlasRecordRef } from '../../data/atlas/lookup';
-import { findDistrict } from '../../data/districtMap';
+import { findDistricts } from '../../data/districtMap';
 import { provinces } from '../../data/provinces';
 import type { Coordinates } from '../../lib/distance';
 import { districtBaseBox, provinceBaseBox, recordPoints } from '../../lib/map/items';
@@ -49,7 +49,7 @@ export function ProvinceMap({
   const districtBox =
     district === null
       ? null
-      : districtBaseBox(drawing ? findDistrict(drawing, district, provinces[plate - 1].name) : null, recordPoints(items.map(({ found }) => found)));
+      : districtBaseBox(drawing ? findDistricts(drawing, district, provinces[plate - 1].name) : [], recordPoints(items.map(({ found }) => found)));
   return (
     <MapView
       mapId={mapId}

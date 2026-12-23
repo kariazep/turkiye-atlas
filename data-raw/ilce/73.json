@@ -1,0 +1,102 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 73,
+  "iso": "TR-73",
+  "osmBase": "2026-12-23T08:36:35Z",
+  "provinceRelation": 223438,
+  "districtCount": 7,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Beytüşşebap",
+      "relation": 1751837
+    },
+    {
+      "name": "Cizre",
+      "relation": 1751838
+    },
+    {
+      "name": "Güçlükonak",
+      "relation": 1751839
+    },
+    {
+      "name": "İdil",
+      "relation": 1751842
+    },
+    {
+      "name": "Silopi",
+      "relation": 1751840
+    },
+    {
+      "name": "Şırnak Merkez",
+      "relation": 1751843
+    },
+    {
+      "name": "Uludere",
+      "relation": 1751841
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Pervari",
+      "relation": 1246474
+    },
+    {
+      "name": "Eruh",
+      "relation": 1246475
+    },
+    {
+      "name": "Dargeçit",
+      "relation": 1361267
+    },
+    {
+      "name": "Hakkari Merkez",
+      "relation": 1381572
+    },
+    {
+      "name": "Midyat",
+      "relation": 1692098
+    },
+    {
+      "name": "Nusaybin",
+      "relation": 1692099
+    },
+    {
+      "name": "Çukurca",
+      "relation": 1776630
+    },
+    {
+      "name": "Gürpınar",
+      "relation": 1778557
+    },
+    {
+      "name": "Çatak",
+      "relation": 1778679
+    },
+    {
+      "name": "قەزای ئامێدی",
+      "relation": 3376280
+    },
+    {
+      "name": "قەزای زاخۆ",
+      "relation": 3376283
+    },
+    {
+      "name": "ناحية مركز المالكية",
+      "relation": 11025898
+    },
+    {
+      "name": "ناحية الجوادية",
+      "relation": 11025899
+    },
+    {
+      "name": "قه‌زا باتیفا",
+      "relation": 11074989
+    }
+  ],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 8863
+}

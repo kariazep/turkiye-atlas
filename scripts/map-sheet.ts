@@ -23,7 +23,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { PLACE_ICON_PATHS, VENUE_ICON_PATHS } from '../src/components/kindIconPaths.ts';
 import type { AtlasPlace, AtlasVenue } from '../src/data/atlas/types.ts';
-import { findDistrict, parseDistrictMap, type DistrictMap } from '../src/data/districtMap.ts';
+import { findDistricts, parseDistrictMap, type DistrictMap } from '../src/data/districtMap.ts';
 import { provinces } from '../src/data/provinces.ts';
 import { centerOf } from '../src/data/provinceGraph.ts';
 import type { Coordinates } from '../src/lib/distance.ts';
@@ -247,8 +247,8 @@ function provinceSheet(plate: number, section: string, district: string | undefi
     throw new Error(`Bu bölümde ilçenin kaydı yok: ${district}`);
   }
   const items = all.filter(({ record: { record } }) => record.district === district);
-  const shape = drawing && findDistrict(drawing, district, provinces[plate - 1].name);
-  return { ...sheet, items, baseBox: districtBaseBox(shape, items) ?? provinceBox, district };
+  const shapes = drawing ? findDistricts(drawing, district, provinces[plate - 1].name) : [];
+  return { ...sheet, items, baseBox: districtBaseBox(shapes, items) ?? provinceBox, district };
 }
 
 // src/data/atlas/nearby.ts'in ve src/lib/corridor.ts'in burada kullanılan parçaları.

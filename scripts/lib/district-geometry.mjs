@@ -8,7 +8,7 @@ import { projectPoint } from '../../src/data/provinceGeometry.ts';
 import { douglasPeucker, pointInRing, signedArea } from '../build-turkey-map.mjs';
 import { isoForPlate } from './plates.mjs';
 
-// Harita birimi (1 birim yaklaşık 1,6 km). İl başına 60 KB ve 81 il için 1,2 MB bütçesine göre seçildi. Değişirse 81 ilin
+// Harita birimi (1 birim yaklaşık 1,6 km). İl başına 60 KB ve 81 il için 1,3 MB bütçesine göre seçildi. Değişirse 81 ilin
 // dosyası birlikte yenilenmelidir; farklı eşikle üretilmiş iki komşu ilin ortak sınırı çakışmaz.
 export const SIMPLIFY_TOLERANCE = 0.25;
 // Bu alanın (birim²) altındaki halkalar (küçük adalar) atılır; her ilçenin en büyük halkası kalır.

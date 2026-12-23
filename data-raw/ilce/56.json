@@ -1,0 +1,94 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 56,
+  "iso": "TR-56",
+  "osmBase": "2026-12-23T08:17:11Z",
+  "provinceRelation": 223543,
+  "districtCount": 7,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Baykan",
+      "relation": 1246478
+    },
+    {
+      "name": "Eruh",
+      "relation": 1246475
+    },
+    {
+      "name": "Kurtalan",
+      "relation": 1246476
+    },
+    {
+      "name": "Pervari",
+      "relation": 1246474
+    },
+    {
+      "name": "Siirt Merkez",
+      "relation": 1246473
+    },
+    {
+      "name": "Şirvan",
+      "relation": 1246472
+    },
+    {
+      "name": "Tillo",
+      "relation": 1246477
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Hasankeyf",
+      "relation": 1361162
+    },
+    {
+      "name": "Dargeçit",
+      "relation": 1361267
+    },
+    {
+      "name": "Hizan",
+      "relation": 1668092
+    },
+    {
+      "name": "Beytüşşebap",
+      "relation": 1751837
+    },
+    {
+      "name": "Güçlükonak",
+      "relation": 1751839
+    },
+    {
+      "name": "Şırnak Merkez",
+      "relation": 1751843
+    },
+    {
+      "name": "Bahçesaray",
+      "relation": 1778676
+    },
+    {
+      "name": "Çatak",
+      "relation": 1778679
+    },
+    {
+      "name": "Bitlis Merkez",
+      "relation": 1836397
+    },
+    {
+      "name": "Mutki",
+      "relation": 1836399
+    },
+    {
+      "name": "Beşiri",
+      "relation": 1842146
+    },
+    {
+      "name": "Kozluk",
+      "relation": 1842148
+    }
+  ],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 7297
+}

@@ -1,0 +1,90 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 36,
+  "iso": "TR-36",
+  "osmBase": "2026-12-23T08:03:05Z",
+  "provinceRelation": 186431,
+  "districtCount": 8,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Akyaka",
+      "relation": 1838389
+    },
+    {
+      "name": "Arpaçay",
+      "relation": 1838390
+    },
+    {
+      "name": "Digor",
+      "relation": 1838391
+    },
+    {
+      "name": "Kağızman",
+      "relation": 1838393
+    },
+    {
+      "name": "Kars Merkez",
+      "relation": 1838392
+    },
+    {
+      "name": "Sarıkamış",
+      "relation": 1838394
+    },
+    {
+      "name": "Selim",
+      "relation": 1838395
+    },
+    {
+      "name": "Susuz",
+      "relation": 1838396
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Tuzluca",
+      "relation": 1251328
+    },
+    {
+      "name": "Çıldır",
+      "relation": 1649770
+    },
+    {
+      "name": "Göle",
+      "relation": 1651532
+    },
+    {
+      "name": "Ardahan Merkez",
+      "relation": 1651536
+    },
+    {
+      "name": "Eleşkirt",
+      "relation": 1780207
+    },
+    {
+      "name": "Horasan",
+      "relation": 1832453
+    },
+    {
+      "name": "Şenkaya",
+      "relation": 1832461
+    },
+    {
+      "name": "Oltu",
+      "relation": 1832682
+    },
+    {
+      "name": "Narman",
+      "relation": 1832937
+    },
+    {
+      "name": "Ağrı Merkez",
+      "relation": 1837704
+    }
+  ],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 10907
+}

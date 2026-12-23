@@ -1,0 +1,164 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 37,
+  "iso": "TR-37",
+  "osmBase": "2026-12-23T08:03:05Z",
+  "provinceRelation": 223456,
+  "districtCount": 20,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Abana",
+      "relation": 1801985
+    },
+    {
+      "name": "Ağlı",
+      "relation": 1801988
+    },
+    {
+      "name": "Araç",
+      "relation": 1801986
+    },
+    {
+      "name": "Azdavay",
+      "relation": 1801987
+    },
+    {
+      "name": "Bozkurt",
+      "relation": 1801989
+    },
+    {
+      "name": "Cide",
+      "relation": 1801990
+    },
+    {
+      "name": "Çatalzeytin",
+      "relation": 1801998
+    },
+    {
+      "name": "Daday",
+      "relation": 1801991
+    },
+    {
+      "name": "Devrekani",
+      "relation": 1801992
+    },
+    {
+      "name": "Doğanyurt",
+      "relation": 1801993
+    },
+    {
+      "name": "Hanönü",
+      "relation": 1426790
+    },
+    {
+      "name": "İhsangazi",
+      "relation": 1801999
+    },
+    {
+      "name": "İnebolu",
+      "relation": 1802000
+    },
+    {
+      "name": "Kastamonu Merkez",
+      "relation": 1801994
+    },
+    {
+      "name": "Küre",
+      "relation": 1801995
+    },
+    {
+      "name": "Pınarbaşı",
+      "relation": 1801996
+    },
+    {
+      "name": "Seydiler",
+      "relation": 1801997
+    },
+    {
+      "name": "Şenpazar",
+      "relation": 1802001
+    },
+    {
+      "name": "Taşköprü",
+      "relation": 1426789
+    },
+    {
+      "name": "Tosya",
+      "relation": 1781114
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Eflani",
+      "relation": 1245156
+    },
+    {
+      "name": "Ovacık",
+      "relation": 1245157
+    },
+    {
+      "name": "Safranbolu",
+      "relation": 1245158
+    },
+    {
+      "name": "Kargı",
+      "relation": 1331194
+    },
+    {
+      "name": "İskilip",
+      "relation": 1331274
+    },
+    {
+      "name": "Bayat",
+      "relation": 1331277
+    },
+    {
+      "name": "Ulus",
+      "relation": 1423094
+    },
+    {
+      "name": "Kurucaşile",
+      "relation": 1423096
+    },
+    {
+      "name": "Bartın Merkez",
+      "relation": 1423097
+    },
+    {
+      "name": "Türkeli",
+      "relation": 1427183
+    },
+    {
+      "name": "Ayancık",
+      "relation": 1428702
+    },
+    {
+      "name": "Boyabat",
+      "relation": 1428709
+    },
+    {
+      "name": "Bayramören",
+      "relation": 1647148
+    },
+    {
+      "name": "Yapraklı",
+      "relation": 1647149
+    },
+    {
+      "name": "Ilgaz",
+      "relation": 1647151
+    },
+    {
+      "name": "Kurşunlu",
+      "relation": 1647155
+    }
+  ],
+  "warnings": [
+    "il sınırının %25.1 kadarı hiçbir ilçenin sınırında değil; ilçe eksik olabilir"
+  ],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 17447
+}

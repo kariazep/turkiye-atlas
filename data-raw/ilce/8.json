@@ -1,0 +1,116 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 8,
+  "iso": "TR-08",
+  "osmBase": "2026-12-23T07:35:35Z",
+  "provinceRelation": 223448,
+  "districtCount": 9,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Ardanuç",
+      "relation": 1838462
+    },
+    {
+      "name": "Arhavi",
+      "relation": 1838463
+    },
+    {
+      "name": "Artvin Merkez",
+      "relation": 1838464
+    },
+    {
+      "name": "Borçka",
+      "relation": 1838465
+    },
+    {
+      "name": "Hopa",
+      "relation": 1596278
+    },
+    {
+      "name": "Kemalpaşa",
+      "relation": 8101358
+    },
+    {
+      "name": "Murgul",
+      "relation": 1838466
+    },
+    {
+      "name": "Şavşat",
+      "relation": 1838467
+    },
+    {
+      "name": "Yusufeli",
+      "relation": 1385155
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Göle",
+      "relation": 1651532
+    },
+    {
+      "name": "Hanak",
+      "relation": 1651533
+    },
+    {
+      "name": "Posof",
+      "relation": 1651534
+    },
+    {
+      "name": "Ardahan Merkez",
+      "relation": 1651536
+    },
+    {
+      "name": "Ardeşen",
+      "relation": 1725592
+    },
+    {
+      "name": "Fındıklı",
+      "relation": 1725593
+    },
+    {
+      "name": "Olur",
+      "relation": 1832462
+    },
+    {
+      "name": "İspir",
+      "relation": 1832625
+    },
+    {
+      "name": "Oltu",
+      "relation": 1832682
+    },
+    {
+      "name": "Uzundere",
+      "relation": 1832683
+    },
+    {
+      "name": "Tortum",
+      "relation": 1832941
+    },
+    {
+      "name": "Çamlıhemşin",
+      "relation": 1838683
+    },
+    {
+      "name": "ხელვაჩაურის მუნიციპალიტეტი",
+      "relation": 2009238
+    },
+    {
+      "name": "ქედის მუნიციპალიტეტი",
+      "relation": 2009240
+    },
+    {
+      "name": "შუახევის მუნიციპალიტეტი",
+      "relation": 2009241
+    }
+  ],
+  "warnings": [
+    "il sınırının %13.9 kadarı hiçbir ilçenin sınırında değil; ilçe eksik olabilir"
+  ],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 8514
+}

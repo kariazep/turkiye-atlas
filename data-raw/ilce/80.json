@@ -1,0 +1,82 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 80,
+  "iso": "TR-80",
+  "osmBase": "2026-12-23T08:42:37Z",
+  "provinceRelation": 167232,
+  "districtCount": 7,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Bahçe",
+      "relation": 1248429
+    },
+    {
+      "name": "Düziçi",
+      "relation": 1248436
+    },
+    {
+      "name": "Hasanbeyli",
+      "relation": 1248432
+    },
+    {
+      "name": "Kadirli",
+      "relation": 1248435
+    },
+    {
+      "name": "Osmaniye Merkez",
+      "relation": 1248433
+    },
+    {
+      "name": "Sumbas",
+      "relation": 1248434
+    },
+    {
+      "name": "Toprakkale",
+      "relation": 1248430
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Erzin",
+      "relation": 1240894
+    },
+    {
+      "name": "Dörtyol",
+      "relation": 1240902
+    },
+    {
+      "name": "Ceyhan",
+      "relation": 1249250
+    },
+    {
+      "name": "Kozan",
+      "relation": 1249252
+    },
+    {
+      "name": "Andırın",
+      "relation": 1336189
+    },
+    {
+      "name": "Türkoğlu",
+      "relation": 1341115
+    },
+    {
+      "name": "Nurdağı",
+      "relation": 1808095
+    },
+    {
+      "name": "İslahiye",
+      "relation": 1808098
+    },
+    {
+      "name": "Onikişubat",
+      "relation": 3671449
+    }
+  ],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 7451
+}

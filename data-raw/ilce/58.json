@@ -1,0 +1,85 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 58,
+  "iso": "TR-58",
+  "osmBase": "2026-12-23T08:19:18Z",
+  "provinceRelation": 223425,
+  "districtCount": 17,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Akıncılar",
+      "relation": 1507008
+    },
+    {
+      "name": "Altınyayla",
+      "relation": 1742197
+    },
+    {
+      "name": "Divriği",
+      "relation": 1483861
+    },
+    {
+      "name": "Doğanşar",
+      "relation": 1843703
+    },
+    {
+      "name": "Gemerek",
+      "relation": 1335056
+    },
+    {
+      "name": "Gölova",
+      "relation": 1507010
+    },
+    {
+      "name": "Gürün",
+      "relation": 1731766
+    },
+    {
+      "name": "Hafik",
+      "relation": 1742198
+    },
+    {
+      "name": "İmranlı",
+      "relation": 1503860
+    },
+    {
+      "name": "Kangal",
+      "relation": 1482222
+    },
+    {
+      "name": "Koyulhisar",
+      "relation": 1493876
+    },
+    {
+      "name": "Sivas Merkez",
+      "relation": 1440079
+    },
+    {
+      "name": "Suşehri",
+      "relation": 1502459
+    },
+    {
+      "name": "Şarkışla",
+      "relation": 1335055
+    },
+    {
+      "name": "Ulaş",
+      "relation": 1742199
+    },
+    {
+      "name": "Yıldızeli",
+      "relation": 1438944
+    },
+    {
+      "name": "Zara",
+      "relation": 1493364
+    }
+  ],
+  "excludedNeighbors": [],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "subarea",
+  "bytes": 34536
+}

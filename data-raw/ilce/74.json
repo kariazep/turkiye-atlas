@@ -1,0 +1,68 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 74,
+  "iso": "TR-74",
+  "osmBase": "2026-12-23T08:37:36Z",
+  "provinceRelation": 223458,
+  "districtCount": 4,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Amasra",
+      "relation": 1423095
+    },
+    {
+      "name": "Bartın Merkez",
+      "relation": 1423097
+    },
+    {
+      "name": "Kurucaşile",
+      "relation": 1423096
+    },
+    {
+      "name": "Ulus",
+      "relation": 1423094
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Yenice",
+      "relation": 1245153
+    },
+    {
+      "name": "Karabük Merkez",
+      "relation": 1245154
+    },
+    {
+      "name": "Eflani",
+      "relation": 1245156
+    },
+    {
+      "name": "Safranbolu",
+      "relation": 1245158
+    },
+    {
+      "name": "Cide",
+      "relation": 1801990
+    },
+    {
+      "name": "Pınarbaşı",
+      "relation": 1801996
+    },
+    {
+      "name": "Çaycuma",
+      "relation": 1830383
+    },
+    {
+      "name": "Gökçebey",
+      "relation": 1840249
+    }
+  ],
+  "warnings": [
+    "il sınırının %36.5 kadarı hiçbir ilçenin sınırında değil; ilçe eksik olabilir"
+  ],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 5994
+}

@@ -1,0 +1,83 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 28,
+  "iso": "TR-28",
+  "osmBase": "2026-12-23T07:56:56Z",
+  "provinceRelation": 223449,
+  "districtCount": 16,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Alucra",
+      "relation": 1835980
+    },
+    {
+      "name": "Bulancak",
+      "relation": 1835981
+    },
+    {
+      "name": "Çamoluk",
+      "relation": 1806690
+    },
+    {
+      "name": "Çanakçı",
+      "relation": 1835993
+    },
+    {
+      "name": "Dereli",
+      "relation": 1835982
+    },
+    {
+      "name": "Doğankent",
+      "relation": 1835983
+    },
+    {
+      "name": "Espiye",
+      "relation": 1835984
+    },
+    {
+      "name": "Eynesil",
+      "relation": 1835985
+    },
+    {
+      "name": "Giresun Merkez",
+      "relation": 1835986
+    },
+    {
+      "name": "Görele",
+      "relation": 1835987
+    },
+    {
+      "name": "Güce",
+      "relation": 1835988
+    },
+    {
+      "name": "Keşap",
+      "relation": 1835989
+    },
+    {
+      "name": "Piraziz",
+      "relation": 1835990
+    },
+    {
+      "name": "Şebinkarahisar",
+      "relation": 1806620
+    },
+    {
+      "name": "Tirebolu",
+      "relation": 1835991
+    },
+    {
+      "name": "Yağlıdere",
+      "relation": 1835992
+    }
+  ],
+  "excludedNeighbors": [],
+  "warnings": [
+    "il sınırının %23.4 kadarı hiçbir ilçenin sınırında değil; ilçe eksik olabilir"
+  ],
+  "server": "overpass-api.de",
+  "queryMode": "subarea",
+  "bytes": 14086
+}

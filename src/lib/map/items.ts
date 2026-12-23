@@ -72,12 +72,12 @@ export function provinceBaseBox(plate: number, points: readonly XY[], drawing?: 
 }
 
 // Seçili ilçenin kutusu: çizimi varsa çizimin ve ilçedeki kayıtların birleşik kutusu, yoksa kayıtların kutusu. İkisi de
-// yoksa null.
-export function districtBaseBox(drawing: { readonly d: string } | null, points: readonly XY[]): Box | null {
+// yoksa null. Kaydın ilçe alanı birden çok ilçe sayıyorsa çizimlerin hepsi kutuya girer.
+export function districtBaseBox(drawings: readonly { readonly d: string }[], points: readonly XY[]): Box | null {
   const records = pointsBox(points);
-  const outline = drawing && pathBox(drawing.d);
-  if (outline) {
-    return unionBoxes(outline, records);
+  const [first, ...rest] = drawings.map(({ d }) => pathBox(d)).filter((box) => box !== null);
+  if (first) {
+    return unionBoxes(rest.reduce(unionBoxes, first), records);
   }
   return records && atLeastWide(records, MIN_DISTRICT_KM);
 }

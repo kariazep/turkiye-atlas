@@ -343,7 +343,7 @@ describe('ilçeye inme', () => {
     expect(transform()).toBe(transformOf(23, provinceBox));
     expect(outlines()).toEqual([turkeyMap.provinces[22].d]);
     await choose('İlçe', DATA.paluOption);
-    expect(transform()).toBe(transformOf(23, districtBaseBox({ d: PALU_SHAPE }, placePoints(23, 'Palu')) as Box));
+    expect(transform()).toBe(transformOf(23, districtBaseBox([{ d: PALU_SHAPE }], placePoints(23, 'Palu')) as Box));
     expect(outlines()).toEqual([turkeyMap.provinces[22].d, PALU_SHAPE]);
     expect(frameHeight()).toBe(height);
     expect(paragraphs()).toContain(districtSource);
@@ -367,7 +367,7 @@ describe('ilçeye inme', () => {
   });
 
   it('dosya yoksa ya da ad eşleşmiyorsa kutu kayıtlarındır, vurgu yoktur', async () => {
-    const recordBox = districtBaseBox(null, placePoints(23, 'Palu')) as Box;
+    const recordBox = districtBaseBox([], placePoints(23, 'Palu')) as Box;
     open(PLACES);
     await tap(map);
     const height = frameHeight();
@@ -386,7 +386,22 @@ describe('ilçeye inme', () => {
 
     await browserBack('#/il/62/gezilecek');
     await choose('İlçe', DATA.tunceliOption);
-    expect(transform()).toBe(transformOf(62, districtBaseBox(null, placePoints(62, DATA.tunceliDistrict)) as Box));
+    expect(transform()).toBe(transformOf(62, districtBaseBox([], placePoints(62, DATA.tunceliDistrict)) as Box));
+    expect(countLine()).toBe('1 KAYIT · 1 İŞARET');
+  });
+
+  it('kaydın ilçe alanı iki ilçe sayıyorsa harita ikisine birden gider ve ikisini de vurgular', async () => {
+    const shapes = ['M700 180L720 180L720 200L700 200Z', 'M715 160L745 160L745 178L715 178Z'];
+    const districts = ['Tunceli Merkez', 'Ovacık'].map((name, index) => ({ name, d: shapes[index], lx: 718, ly: 170 + 20 * index }));
+    const outline = turkeyMap.provinces[61].d;
+    files.reader = createDistrictReader({ './districts/62.json': async () => ({ ...districtFile(''), plate: 62, outline, districts }) });
+    await files.reader.load(62);
+    open('#/il/62/gezilecek');
+    await tap(map);
+    await choose('İlçe', DATA.tunceliOption);
+    const box = districtBaseBox(shapes.map((d) => ({ d })), placePoints(62, DATA.tunceliDistrict)) as Box;
+    expect(transform()).toBe(transformOf(62, box));
+    expect(outlines()).toEqual([outline, ...shapes]);
     expect(countLine()).toBe('1 KAYIT · 1 İŞARET');
   });
 
@@ -403,7 +418,7 @@ describe('ilçeye inme', () => {
     expect(drawing()).toBeUndefined();
     expect(marks()).toEqual([]);
     await act(async () => finish());
-    expect(transform()).toBe(transformOf(23, districtBaseBox({ d: PALU_SHAPE }, placePoints(23, 'Palu')) as Box));
+    expect(transform()).toBe(transformOf(23, districtBaseBox([{ d: PALU_SHAPE }], placePoints(23, 'Palu')) as Box));
     expect(marks().length).toBeGreaterThan(0);
   });
 

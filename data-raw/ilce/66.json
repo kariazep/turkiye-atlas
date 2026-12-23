@@ -1,0 +1,142 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 66,
+  "iso": "TR-66",
+  "osmBase": "2026-12-23T08:31:35Z",
+  "provinceRelation": 154450,
+  "districtCount": 14,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Akdağmadeni",
+      "relation": 1559325
+    },
+    {
+      "name": "Aydıncık",
+      "relation": 1561852
+    },
+    {
+      "name": "Boğazlıyan",
+      "relation": 1561855
+    },
+    {
+      "name": "Çandır",
+      "relation": 1561848
+    },
+    {
+      "name": "Çayıralan",
+      "relation": 1561853
+    },
+    {
+      "name": "Çekerek",
+      "relation": 1561851
+    },
+    {
+      "name": "Kadışehri",
+      "relation": 1561845
+    },
+    {
+      "name": "Saraykent",
+      "relation": 1561846
+    },
+    {
+      "name": "Sarıkaya",
+      "relation": 1561850
+    },
+    {
+      "name": "Sorgun",
+      "relation": 1561856
+    },
+    {
+      "name": "Şefaatli",
+      "relation": 1561854
+    },
+    {
+      "name": "Yenifakılı",
+      "relation": 1561847
+    },
+    {
+      "name": "Yerköy",
+      "relation": 1240430
+    },
+    {
+      "name": "Yozgat Merkez",
+      "relation": 1561849
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Kozaklı",
+      "relation": 281080
+    },
+    {
+      "name": "Avanos",
+      "relation": 281083
+    },
+    {
+      "name": "Delice",
+      "relation": 1251197
+    },
+    {
+      "name": "Ortaköy",
+      "relation": 1331276
+    },
+    {
+      "name": "Sungurlu",
+      "relation": 1331278
+    },
+    {
+      "name": "Alaca",
+      "relation": 1331281
+    },
+    {
+      "name": "Boğazkale",
+      "relation": 1331282
+    },
+    {
+      "name": "Şarkışla",
+      "relation": 1335055
+    },
+    {
+      "name": "Gemerek",
+      "relation": 1335056
+    },
+    {
+      "name": "Yıldızeli",
+      "relation": 1438944
+    },
+    {
+      "name": "Felahiye",
+      "relation": 1797399
+    },
+    {
+      "name": "Kocasinan",
+      "relation": 1797400
+    },
+    {
+      "name": "Sarıoğlan",
+      "relation": 1798520
+    },
+    {
+      "name": "Sulusaray",
+      "relation": 1804160
+    },
+    {
+      "name": "Zile",
+      "relation": 1804180
+    },
+    {
+      "name": "Çiçekdağı",
+      "relation": 1830539
+    },
+    {
+      "name": "Göynücek",
+      "relation": 1837142
+    }
+  ],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 17991
+}
