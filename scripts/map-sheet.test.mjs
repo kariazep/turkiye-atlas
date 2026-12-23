@@ -134,6 +134,8 @@ describe('harita föyü', { timeout: SLOW }, () => {
       expect(svg).toContain(text);
     }
     expect(/points="([^"]+)"/.exec(svg)[1].split(' ')).toHaveLength(6);
+    // Çizgi adların altındadır: adı kesmez.
+    expect(svg.indexOf('<polyline ')).toBeLessThan(svg.indexOf('>Elazığ<'));
     expect(svg).not.toMatch(/undefined|NaN/);
   });
 

@@ -4,6 +4,7 @@ import { useLayoutEffect, useRef, type ReactNode, type Ref } from 'react';
 import { BottomSheet } from '../../components/BottomSheet';
 import { chipClass } from '../../components/Chip';
 import { LabelLine } from '../../components/Screen';
+import { useTapGuard } from '../../components/useTapGuard';
 import { wishedStops, type Stop } from '../../data/atlas/stops';
 import { useJournal } from '../../lib/journal/react';
 import { MAX_ROUTE_STOPS } from '../../lib/prefs/savedRoute';
@@ -13,6 +14,7 @@ import { stopMeta } from './routeText';
 
 const text = strings.itinerary;
 const NOTE = 'font-sans text-meta text-ink-muted';
+const now = () => Date.now();
 
 interface StopSheetProps {
   // Rotadaki duraklar, sırasıyla.
@@ -29,6 +31,8 @@ export function StopSheet({ stops, onAdd, onRemove, onClosing, onClosed }: StopS
   const { groups, hasUnlocated } = wishedStops(journal);
   const inRoute = new Set(stops.map(({ key }) => key));
   const isFull = stops.length >= MAX_ROUTE_STOPS;
+  // Rota değişince satırlar kayar: çift dokunuşun ikincisi, parmağın altına gelen başka durağa işlemesin.
+  const isArmed = useTapGuard([...inRoute].join(' '), now, false);
 
   const titleRef = useRef<HTMLHeadingElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
@@ -61,7 +65,14 @@ export function StopSheet({ stops, onAdd, onRemove, onClosing, onClosed }: StopS
       closeText={text.close}
     >
       {/* Kaydırmayı yukarıdaki etki düzeltir; tarayıcı ayrıca düzeltmesin. */}
-      <div className="flex flex-col gap-5 [overflow-anchor:none]">
+      <div
+        onClickCapture={(event) => {
+          if (event.detail !== 0 && !isArmed()) {
+            event.stopPropagation();
+          }
+        }}
+        className="flex flex-col gap-5 [overflow-anchor:none]"
+      >
         {stops.length > 0 ? (
           <Group label={text.inRoute}>
             {stops.map((stop, index) => (

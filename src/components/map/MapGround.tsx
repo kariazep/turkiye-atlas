@@ -14,7 +14,7 @@ const SHAPE = 'stroke-divider stroke-1 fill-paper-alt';
 const OUTLINE = 'fill-none stroke-ink stroke-[1.5px]';
 const DASHED = 'fill-none stroke-ink stroke-[1.5px] [stroke-dasharray:5_4]';
 
-// Haritanın dokunulmayan çizimi: sınırlar, adlar, il merkezleri, çizgi ve daire. Ekran okuyucudan gizlidir; çerçeveye
+// Haritanın dokunulmayan çizimi: alttan üste sınırlar, kesikli daire ve çizgi, il merkezleri, adlar. Ekran okuyucudan gizlidir; çerçeveye
 // sığmayan kısmı kırpılır. Sınır çizgilerinin kalınlığı yaklaşmadan bağımsızdır.
 export function MapGround({ scene, frame, line, circle }: MapGroundProps) {
   return (
@@ -31,6 +31,9 @@ export function MapGround({ scene, frame, line, circle }: MapGroundProps) {
           <path key={key} d={d} vectorEffect="non-scaling-stroke" className={OUTLINE} />
         ))}
       </g>
+      {/* Adların altında: çizgi, üstünden geçtiği adı kesmez. */}
+      {circle ? <ellipse cx={circle.x} cy={circle.y} rx={circle.rx} ry={circle.ry} className={DASHED} /> : null}
+      {line ? <polyline points={line} className={DASHED} /> : null}
       {scene.centers.map(({ x, y }) => (
         <rect
           key={`${x} ${y}`}
@@ -41,7 +44,7 @@ export function MapGround({ scene, frame, line, circle }: MapGroundProps) {
           className="fill-ink"
         />
       ))}
-      {/* Zemin renginde kenar: ad, altından geçen sınır çizgisinin üstünde de okunur. */}
+      {/* Zemin renginde kenar: ad, altından geçen çizginin üstünde de okunur. */}
       {scene.names.map(({ key, text, x, y }) => (
         <text
           key={key}
@@ -54,8 +57,6 @@ export function MapGround({ scene, frame, line, circle }: MapGroundProps) {
           {text}
         </text>
       ))}
-      {circle ? <ellipse cx={circle.x} cy={circle.y} rx={circle.rx} ry={circle.ry} className={DASHED} /> : null}
-      {line ? <polyline points={line} className={DASHED} /> : null}
     </svg>
   );
 }

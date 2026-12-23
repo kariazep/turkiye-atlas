@@ -322,6 +322,17 @@ describe('çizgi, daire, konum ve ölçek', () => {
     expect(marked(draw(places, { position: centerOf(34) }), 'data-map-position')).toEqual([]);
   });
 
+  it('kesikli çizgi ve daire sınırların üstünde, yer adlarının ve il merkezlerinin altındadır', () => {
+    const center = centerOf(23);
+    const root = ground(draw(places, { line: [center, centerOf(44)], circle: { center, radiusKm: 20 } }));
+    const tags = descendants(root).map(({ tag }) => tag);
+    for (const tag of ['polyline', 'ellipse']) {
+      expect(tags.indexOf(tag), tag).toBeGreaterThan(tags.lastIndexOf('path'));
+      expect(tags.indexOf(tag), tag).toBeLessThan(Math.min(tags.indexOf('rect'), tags.indexOf('text')));
+    }
+    expect(tags).toEqual(expect.arrayContaining(['rect', 'text']));
+  });
+
   it('konum işaretlerin altında çizilir; yalnızca bir işaretle çakışınca halkalanır, ikisi de dokunma almaz', () => {
     // Elazığ merkezindeki küme konumu örter, uzaktaki tek iğne örtmez.
     const covered = draw(places, { position: centerOf(23) });

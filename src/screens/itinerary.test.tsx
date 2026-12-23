@@ -152,7 +152,11 @@ const press = (node: FakeNode | undefined, what: string) =>
     node?.focus();
     node?.dispatch('click');
   });
-const tap = (name: string) => press(named('BUTTON', name), name);
+// Ayrı bir dokunuş: öncekinin çift dokunuş koruması geçmiştir.
+const tap = (name: string) => {
+  later();
+  return press(named('BUTTON', name), name);
+};
 const follow = (name: string) => press(nodes('A').find((node) => node.textContent === name), name);
 const choose = (value: string) =>
   act(async () => {
@@ -367,6 +371,7 @@ describe('durak seçimi sayfası', () => {
     expect(order()).toEqual(namesOf(FROM_FIRST));
     // İsteklerdeki "Çıkar" (listede ikinci; ilki rotadakilerdedir).
     const [, inWishes] = nodes('BUTTON', sheet()).filter((node) => nameOf(node) === remove(SAMPLE.keban));
+    later();
     await press(inWishes, 'Keban');
     expect(saved()?.stops).toEqual(FROM_FIRST.filter((key) => key !== SAMPLE.keban));
     expect(page.activeElement).toBe(inWishes);
@@ -398,6 +403,24 @@ describe('durak seçimi sayfası', () => {
     await tap(remove(SAMPLE.harput));
     expect(focused()).toBe('Durak seç');
     expect(saved()).toBeUndefined();
+  });
+
+  it('hızlı çift dokunuş tek durağı çıkarır ya da ekler; yerine kayan satır ikinci dokunuşu almaz, klavye beklemez', async () => {
+    const { saved } = await start({ route: { stops: [SAMPLE.harput, SAMPLE.buzluk, SAMPLE.keban], manual: true }, entries: wishes(SAMPLE.hazar) });
+    await openSheet();
+    await tap(remove(SAMPLE.harput));
+    const next = named('BUTTON', remove(SAMPLE.buzluk));
+    await press(next, 'yerine kayan satır');
+    expect(saved()?.stops).toEqual([SAMPLE.buzluk, SAMPLE.keban]);
+    await act(async () => void next?.dispatch('click', true, 0));
+    expect(saved()?.stops).toEqual([SAMPLE.keban]);
+    // Rotadakiler bitince isteklerin ilk satırı da yukarı kayar.
+    await tap(remove(SAMPLE.keban));
+    await press(named('BUTTON', add(SAMPLE.hazar)), 'istek satırı');
+    expect(saved()).toBeUndefined();
+    await tap(add(SAMPLE.hazar));
+    await press(nodes('BUTTON', sheet()).filter((node) => nameOf(node) === remove(SAMPLE.hazar))[1], 'aynı satır');
+    expect(saved()?.stops).toEqual([SAMPLE.hazar]);
   });
 
   it('üstteki liste uzayınca dokunulan satır yerinde kalacak kadar kaydırılır', async () => {
@@ -616,6 +639,12 @@ describe('giriş yerleri ve geri dönüş', () => {
     expect(current()).toEqual([strings.nav.map]);
     await tap(strings.nav.back);
     expect(headings()).toEqual([strings.map.title]);
+  });
+
+  it('Harita sekmesindeki listede önce Rotam, altında Yol üstü vardır', async () => {
+    await start({ route: undefined, hash: '#/harita' });
+    const lists = nodes('UL').map((list) => nodes('A', list).map((node) => node.attributes.get('href')));
+    expect(lists).toContainEqual(['#/rotam', '#/yol-ustu']);
   });
 
   it('rota boşken Haritada "Boş", Defterimde yalnızca "Rotam" yazar', async () => {

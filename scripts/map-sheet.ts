@@ -96,13 +96,15 @@ function nameSvg({ x, y }: XY, text: string, fill: string, edge: string): string
   ];
 }
 
-function groundSvg({ transform, areas, outlines, centers, names }: MapScene, { scale }: MapView, colors: Palette): string[] {
+// lines: kesikli çizgi ve daire; sınırların üstünde, adların altında.
+function groundSvg({ transform, areas, outlines, centers, names }: MapScene, { scale }: MapView, colors: Palette, lines: readonly string[]): string[] {
   // Çizgi kalınlığı ölçeğe bölünür: her çizim programı "non-scaling-stroke"u tanımaz.
   return [
     `<g transform="${transform}">`,
     ...areas.map(({ d }) => `<path d="${d}" fill="${colors['paper-alt']}" stroke="${colors.divider}" stroke-width="${1 / scale}"/>`),
     ...outlines.map(({ d }) => `<path d="${d}" fill="none" stroke="${colors.ink}" stroke-width="${1.5 / scale}"/>`),
     '</g>',
+    ...lines,
     ...centers.map(
       ({ x, y }) =>
         `<rect x="${px(x - SQUARE_SIZE / 2)}" y="${px(y - SQUARE_SIZE / 2)}" width="${SQUARE_SIZE}" height="${SQUARE_SIZE}" fill="${colors.ink}"/>`,
@@ -418,12 +420,8 @@ export async function main(args: string[]): Promise<void> {
   const position = positionSvg(scene, colors);
   const stopsIn = ({ members }: PlacedMark<Entry>) =>
     isRoute ? members.map(({ key }) => items.findIndex((item) => item.key === key) + 1).sort((a, b) => a - b) : undefined;
-  const clipped = [
-    ...groundSvg(scene, view, colors),
-    ...(line ? [lineSvg(line, view, colors)] : []),
-    ...(circle ? [circleSvg(circle, view, colors)] : []),
-    ...position.ring,
-  ];
+  const lines = [...(circle ? [circleSvg(circle, view, colors)] : []), ...(line ? [lineSvg(line, view, colors)] : [])];
+  const clipped = [...groundSvg(scene, view, colors, lines), ...position.ring];
   const above = [
     ...position.dot,
     ...marks.flatMap((mark) => markSvg(mark, values.states && mark.members.length === 1 ? pins++ % 3 : 0, colors, stopsIn(mark))),
