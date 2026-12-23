@@ -22,6 +22,9 @@ describe('harita föyü', () => {
       expect(svg).toContain(text);
     }
     expect(svg.match(/<circle /g)).toHaveLength(6);
+    // Ölçek çubuğu çizimin altındadır: çerçeve 312 piksel genişliğinde, yazının yeri onun yüksekliğinden sonradır.
+    const height = Number(/<clipPath id="cerceve"><rect width="312" height="([\d.]+)"/.exec(svg)[1]);
+    expect(Number(/ y="([\d.]+)"[^>]*>50 km</.exec(svg)[1])).toBeGreaterThan(height);
     // Tema ve sınıf bağı yok: bütün renkler çözülmüştür.
     expect(svg).not.toMatch(/var\(|class=|undefined|NaN/);
     expect(svg).toContain(paletteOf('light').paper);
@@ -82,6 +85,11 @@ describe('harita föyü', () => {
     for (const text of ['70 KAYIT · 14 İŞARET', '<ellipse ', `fill="${paletteOf('light').accent}"`, '>Elazığ<', '>Malatya<']) {
       expect(svg).toContain(text);
     }
+    // Konum kümenin altında kalır: noktası ve halkası işaretlerden önce çizilir.
+    const { accent } = paletteOf('light');
+    const circles = svg.match(/<circle [^>]+>/g);
+    expect(circles[1]).toContain(`fill="${accent}"`);
+    expect(circles[0]).toContain(`fill="none" stroke="${accent}"`);
     expect(svg).not.toMatch(/undefined|NaN/);
   });
 

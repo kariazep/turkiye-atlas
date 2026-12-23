@@ -22,13 +22,13 @@ import type { AtlasPlace, AtlasVenue } from '../src/data/atlas/types.ts';
 import { findDistrict, parseDistrictMap, type DistrictMap } from '../src/data/districtMap.ts';
 import { provinces } from '../src/data/provinces.ts';
 import type { Coordinates } from '../src/lib/distance.ts';
-import { CLUSTER_SIZE, PIN_SIZE } from '../src/lib/map/constants.ts';
+import { CLUSTER_SIZE, PIN_SIZE, POSITION_DOT_SIZE, POSITION_RING_SIZE } from '../src/lib/map/constants.ts';
 import { groundPlates, resolveGround, type GroundRequest } from '../src/lib/map/ground.ts';
 import { districtBaseBox, provinceBaseBox, toMapItems, type MapItem } from '../src/lib/map/items.ts';
 import { NAME_SIZE, SQUARE_SIZE } from '../src/lib/map/names.ts';
 import { NEARBY_FRAME, nearbyBaseBox } from '../src/lib/map/nearby.ts';
 import { neighborhoodOf } from '../src/lib/map/neighborhood.ts';
-import { circleShape, coordinatesToPixel, isInFrame, mapScene, type MapCircle, type MapScene } from '../src/lib/map/scene.ts';
+import { circleShape, mapScene, type MapCircle, type MapScene } from '../src/lib/map/scene.ts';
 import { frameFor, scaleBar, type Box, type Frame, type MapView, type XY } from '../src/lib/map/view.ts';
 import { emptyZoom, layoutMap, tapMark, type PlacedMark } from '../src/lib/map/zoom.ts';
 import { foldTr } from '../src/lib/turkish.ts';
@@ -60,11 +60,10 @@ const SECTIONS = { gezilecek: 'places', mekanlar: 'venues' } as const;
 // theme.css'te takımın bloğunu açan satır.
 const THEMES: Readonly<Record<string, string>> = { light: '@theme {', dark: ":root[data-theme='dark'] {" };
 const USAGE = 'Kullanım: node scripts/map-sheet.ts <plaka> [gezilecek|mekanlar] [--district <ilçe>] | <plaka> --neighbors | --near <enlem>,<boylam> [--radius <km>] [--districts <klasör>] [--theme light|dark] [--zoom <sayı>] [--states] [--out <klasör>]';
-// Haritanın çevresindeki boşluk ve üstündeki sayı satırı.
+// Haritanın çevresindeki boşluk, üstündeki sayı satırı ve altındaki ölçek çubuğu.
 const MARGIN = 24;
 const HEADER = 28;
-// Konum noktasının çapı (theme.css, --spacing-map-dot).
-const DOT_SIZE = 14;
+const FOOTER = 26;
 
 function readPalette(theme: string): Palette {
   const css = readFileSync(join(root, 'src/theme.css'), 'utf8');
@@ -119,6 +118,7 @@ function markSvg({ x, y, members }: PlacedMark<Entry>, state: number, colors: Pa
   ];
 }
 
+// Ekrandaki gibi çerçevenin altında: solda çubuk, sağında yazısı.
 function scaleSvg(view: MapView, { height }: Frame, colors: Palette): string[] {
   const bar = scaleBar(view);
   if (bar === null) {
@@ -126,26 +126,32 @@ function scaleSvg(view: MapView, { height }: Frame, colors: Palette): string[] {
   }
   const text = bar.meters < 1000 ? `${bar.meters} m` : `${bar.meters / 1000} km`;
   return [
-    `<text x="4" y="${height - 12}" font-size="12" fill="${colors.ink}">${text}</text>`,
-    `<path d="M4 ${height - 8}V${height - 4}H${px(4 + bar.pixels)}V${height - 8}" fill="none" stroke="${colors.ink}" stroke-width="1"/>`,
+    `<path d="M0.5 ${px(height + 13)}V${px(height + 19)}H${px(bar.pixels - 0.5)}V${px(height + 13)}" fill="none" stroke="${colors.ink}" stroke-width="1"/>`,
+    `<text x="${px(bar.pixels + 8)}" y="${px(height + 20)}" font-size="12" fill="${colors.ink}">${text}</text>`,
   ];
 }
 
-// Yarıçap dairesi ve konum noktası; daire çerçevede kırpılır.
-function positionSvg(circle: MapCircle, view: MapView, frame: Frame, colors: Palette): { circle: string; dot: string } {
+// Yarıçap dairesi; çerçevede kırpılır.
+function circleSvg(circle: MapCircle, view: MapView, colors: Palette): string {
   const { x, y, rx, ry } = circleShape(view, circle);
-  const dot = coordinatesToPixel(view, circle.center);
+  return `<ellipse cx="${px(x)}" cy="${px(y)}" rx="${px(rx)}" ry="${px(ry)}" fill="none" stroke="${colors.ink}" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+}
+
+// Konum noktası ve (bir işaretin altındaysa) çerçevede kırpılan halkası.
+function positionSvg({ position }: MapScene, colors: Palette): { ring: string[]; dot: string[] } {
+  if (position === null) {
+    return { ring: [], dot: [] };
+  }
+  const center = `cx="${px(position.x)}" cy="${px(position.y)}"`;
   return {
-    circle: `<ellipse cx="${px(x)}" cy="${px(y)}" rx="${px(rx)}" ry="${px(ry)}" fill="none" stroke="${colors.ink}" stroke-width="1.5" stroke-dasharray="5 4"/>`,
-    dot: isInFrame(dot, frame)
-      ? `<circle cx="${px(dot.x)}" cy="${px(dot.y)}" r="${DOT_SIZE / 2 - 1}" fill="${colors.accent}" stroke="${colors.paper}" stroke-width="2"/>`
-      : '',
+    ring: position.ringed ? [`<circle ${center} r="${POSITION_RING_SIZE / 2 - 0.75}" fill="none" stroke="${colors.accent}" stroke-width="1.5"/>`] : [],
+    dot: [`<circle ${center} r="${POSITION_DOT_SIZE / 2 - 1}" fill="${colors.accent}" stroke="${colors.paper}" stroke-width="2"/>`],
   };
 }
 
-// Çerçevenin çevresine kâğıt zemin ve üst satır ekler, dosyaya yazar.
-function writeSheet(folder: string, name: string, frame: Frame, colors: Palette, title: string, clipped: string[], above: string[] = []): void {
-  const [width, height] = [frame.width + 2 * MARGIN, frame.height + 2 * MARGIN + HEADER];
+// Çerçevenin çevresine kâğıt zemin ve üst satır ekler, dosyaya yazar. footer: çerçevenin altında ayrılan yer.
+function writeSheet(folder: string, name: string, frame: Frame, colors: Palette, title: string, clipped: string[], above: string[] = [], footer = 0): void {
+  const [width, height] = [frame.width + 2 * MARGIN, frame.height + 2 * MARGIN + HEADER + footer];
   const svg = [
     `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" font-family="Inter, sans-serif">`,
     `<rect width="${width}" height="${height}" fill="${colors.paper}"/>`,
@@ -323,6 +329,7 @@ async function main(): Promise<void> {
   const scene = mapScene({
     ground: resolveGround(request, plates.map((plate) => readDistricts(values.districts, plate, request.type === 'province'))),
     district,
+    position: circle?.center,
     view,
     frame,
     marks,
@@ -330,7 +337,6 @@ async function main(): Promise<void> {
     textScale: 1,
   });
   const colors = readPalette(values.theme);
-  const position = circle && positionSvg(circle, view, frame, colors);
   let pins = 0;
   const name = [
     sheet.name,
@@ -340,11 +346,14 @@ async function main(): Promise<void> {
     ...(values.states ? ['durumlar'] : []),
     ...(values.theme === 'light' ? [] : [values.theme]),
   ].join('-');
-  writeSheet(values.out, name, frame, colors, `${layout.items.length} KAYIT · ${marks.length} İŞARET`, [...groundSvg(scene, view, colors), ...(position ? [position.circle] : [])], [
+  const position = positionSvg(scene, colors);
+  const clipped = [...groundSvg(scene, view, colors), ...(circle ? [circleSvg(circle, view, colors)] : []), ...position.ring];
+  const above = [
+    ...position.dot,
     ...marks.flatMap((mark) => markSvg(mark, values.states && mark.members.length === 1 ? pins++ % 3 : 0, colors)),
-    ...(position ? [position.dot] : []),
     ...scaleSvg(view, frame, colors),
-  ]);
+  ];
+  writeSheet(values.out, name, frame, colors, `${layout.items.length} KAYIT · ${marks.length} İŞARET`, clipped, above, FOOTER);
 }
 
 await main();

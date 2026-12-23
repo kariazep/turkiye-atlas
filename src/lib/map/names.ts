@@ -7,6 +7,13 @@ export interface NameAnchor extends XY {
   readonly key: string;
   readonly text: string;
   readonly square: boolean;
+  // Bu anahtarlı ad yazıldıysa bu ad yazılmaz: merkez ilçe, il merkeziyle aynı yeri anlatır.
+  readonly insteadOf?: string;
+}
+
+// Adların üstüne binemeyeceği daire: işaret ya da konumun halkası. clearance: ortasından adlara bırakılan boşluk.
+export interface Obstacle extends XY {
+  readonly clearance?: number;
 }
 
 // x ve y adın ortasıdır.
@@ -21,6 +28,7 @@ export const NAME_SIZE = 12;
 export const SQUARE_SIZE = 6;
 // İşaretin ortasından adlara bırakılan boşluk (seçili iğnenin halkası dahil).
 const MARK_CLEARANCE = 18;
+const clearanceOf = ({ clearance = MARK_CLEARANCE }: Obstacle) => clearance;
 const GAP = 2;
 
 // Inter'in harf genişlikleri (yazı boyuna oranla), biraz geniş tutulmuş. Yazı ölçülmez: sonuç her telefonda aynıdır.
@@ -63,31 +71,35 @@ const isOnSameSide = (mark: XY, point: XY, spot: XY) =>
   (point.x - mark.x) * (spot.x - mark.x) + (point.y - mark.y) * (spot.y - mark.y) >= -4 * Math.hypot(spot.x - mark.x, spot.y - mark.y);
 
 // Adlar verilen sırayla yerleşir; önceki ad yerini korur. textScale: yazı boyu ayarının katsayısı.
-export function placeNames(anchors: readonly NameAnchor[], marks: readonly XY[], frame: Frame, textScale: number): PlacedName[] {
+export function placeNames(anchors: readonly NameAnchor[], marks: readonly Obstacle[], frame: Frame, textScale: number): PlacedName[] {
   const size = NAME_SIZE * textScale;
   const halfHeight = size / 2 + 1;
   const squares = anchors
     .filter(({ square }) => square)
     .map(({ x, y }): Rect => ({ x, y, halfWidth: SQUARE_SIZE / 2, halfHeight: SQUARE_SIZE / 2 }));
   const taken: Rect[] = [];
+  const placed = new Set<string>();
   const isFree = (rect: Rect) =>
     rect.x - rect.halfWidth >= 0 &&
     rect.x + rect.halfWidth <= frame.width &&
     rect.y - rect.halfHeight >= 0 &&
     rect.y + rect.halfHeight <= frame.height &&
-    !marks.some((mark) => circleMeets(mark, MARK_CLEARANCE, rect)) &&
+    !marks.some((mark) => circleMeets(mark, clearanceOf(mark), rect)) &&
     !squares.some((square) => rectsMeet(square, rect)) &&
     !taken.some((other) => rectsMeet(other, rect));
 
-  return anchors.flatMap(({ key, text, x, y, square }) => {
+  return anchors.flatMap(({ key, text, x, y, square, insteadOf }) => {
+    if (insteadOf !== undefined && placed.has(insteadOf)) {
+      return [];
+    }
     const halfWidth = nameWidth(text, size) / 2;
     // Noktanın üstünü örten işaretler: ad onların altına, olmazsa üstüne ya da yanına geçer.
-    const covering = marks.filter((mark) => Math.hypot(mark.x - x, mark.y - y) < MARK_CLEARANCE + halfHeight);
+    const covering = marks.filter((mark) => Math.hypot(mark.x - x, mark.y - y) < clearanceOf(mark) + halfHeight);
     const candidates: XY[] = [
       ...(square ? [] : [{ x, y }]),
       ...around({ x, y }, halfWidth, halfHeight, SQUARE_SIZE / 2 + GAP),
       ...covering.flatMap((mark) =>
-        around(mark, halfWidth, halfHeight, MARK_CLEARANCE).filter((spot) => isOnSameSide(mark, { x, y }, spot)),
+        around(mark, halfWidth, halfHeight, clearanceOf(mark)).filter((spot) => isOnSameSide(mark, { x, y }, spot)),
       ),
     ];
     const spot = candidates.map((point): Rect => ({ ...point, halfWidth, halfHeight })).find(isFree);
@@ -95,6 +107,7 @@ export function placeNames(anchors: readonly NameAnchor[], marks: readonly XY[],
       return [];
     }
     taken.push(spot);
+    placed.add(key);
     return [{ key, text, x: spot.x, y: spot.y }];
   });
 }

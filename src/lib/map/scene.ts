@@ -7,6 +7,7 @@ import { provinces } from '../../data/provinces.ts';
 import { toMapPoint, turkeyMap } from '../../data/turkeyMap.ts';
 import { distanceKm, type Coordinates } from '../distance.ts';
 import { compareTr } from '../turkish.ts';
+import { CLUSTER_SIZE, PIN_SIZE, POSITION_DOT_SIZE, POSITION_RING_SIZE } from './constants.ts';
 import type { Ground } from './ground.ts';
 import { placeNames, type NameAnchor, type PlacedName } from './names.ts';
 import { pathBox, toPixel, type Box, type Frame, type MapView, type XY } from './view.ts';
@@ -25,6 +26,13 @@ export interface MapScene {
   // İl merkezlerinin kareleri; adı sığmayan merkezin karesi de çizilmez.
   readonly centers: readonly XY[];
   readonly names: readonly PlacedName[];
+  // Bulunulan yer, çerçevedeyse. ringed: bir işaretin altında kalıyor; yeri çevresindeki halkayla gösterilir.
+  readonly position: (XY & { readonly ringed: boolean }) | null;
+}
+
+// Haritadaki işaret: tek üyeli olan iğne, ötekiler kümedir.
+interface SceneMark extends XY {
+  readonly members: readonly unknown[];
 }
 
 interface Drawing {
@@ -43,12 +51,13 @@ export interface SceneInput {
   readonly ground: Ground;
   readonly view: MapView;
   readonly frame: Frame;
-  readonly marks: readonly XY[];
+  readonly marks: readonly SceneMark[];
   readonly points: readonly ScenePoint[];
   // İl haritasında çizgisi vurgulanacak ilçe; atlastaki adıyla.
   readonly district?: string | null;
   // Adı önce yerleştirilecek iller (ör. güzergâhtakiler).
   readonly namedPlates?: readonly number[];
+  readonly position?: Coordinates | null;
   // Yazı boyu ayarının katsayısı.
   readonly textScale: number;
 }
@@ -87,8 +96,10 @@ function recordDistricts(points: readonly ScenePoint[], view: MapView): NameAnch
   });
 }
 
+const centerKey = (plate: number) => `il-${plate}`;
+
 function provinceCenter(plate: number, view: MapView): NameAnchor {
-  return { key: `il-${plate}`, text: provinceName(plate), square: true, ...coordinatesToPixel(view, centerOf(plate)) };
+  return { key: centerKey(plate), text: provinceName(plate), square: true, ...coordinatesToPixel(view, centerOf(plate)) };
 }
 
 // Sıra yerleşme önceliğidir: önce merkezler, sonra ilçeler; il çokgenlerinde önce istenen iller, sonra kaydı olanlar.
@@ -103,6 +114,8 @@ function drawingOf({ ground, view, frame, points, district = null, namedPlates =
     case 'districts': {
       const { maps, outlined } = ground;
       const chosen = outlined && district !== null ? findDistrict(maps[0], district, provinceName(maps[0].plate)) : null;
+      // Merkez ilçenin adı, il merkezi yazılıysa ayrıca yazılmaz.
+      const centrals = new Map(maps.map((map) => [map.plate, findDistrict(map, 'Merkez', provinceName(map.plate))]));
       const shapes = maps.flatMap(({ plate, districts }) =>
         districts.map((shape, index) => ({ key: `ilce-${plate}-${index}`, plate, shape })),
       );
@@ -115,10 +128,14 @@ function drawingOf({ ground, view, frame, points, district = null, namedPlates =
         anchors: [
           ...maps.map(({ plate }) => provinceCenter(plate, view)),
           ...shapes
-            // İlin adını taşıyan merkez ilçenin adı il merkezinde zaten yazar.
-            .filter(({ plate, shape }) => shape.name !== provinceName(plate))
             .sort((a, b) => Number(b.shape === chosen) - Number(a.shape === chosen))
-            .map(({ key, shape }) => ({ key, text: shape.name, square: false, ...toPixel(view, { x: shape.lx, y: shape.ly }) })),
+            .map(({ key, plate, shape }) => ({
+              key,
+              text: shape.name,
+              square: false,
+              insteadOf: shape === centrals.get(plate) ? centerKey(plate) : undefined,
+              ...toPixel(view, { x: shape.lx, y: shape.ly }),
+            })),
         ],
       };
     }
@@ -146,10 +163,27 @@ export function viewTransform({ x, y, scale }: MapView): string {
   return `matrix(${scale} 0 0 ${scale} ${-x * scale} ${-y * scale})`;
 }
 
+// Konum noktası bir işaretle çakışıyor mu?
+const isCovered = (point: XY, marks: readonly SceneMark[]) =>
+  marks.some(({ x, y, members }) => {
+    const size = members.length > 1 ? CLUSTER_SIZE : PIN_SIZE;
+    return Math.hypot(x - point.x, y - point.y) < (size + POSITION_DOT_SIZE) / 2;
+  });
+
+function placePosition({ position, view, frame, marks }: SceneInput): MapScene['position'] {
+  if (!position) {
+    return null;
+  }
+  const point = coordinatesToPixel(view, position);
+  return isInFrame(point, frame) ? { ...point, ringed: isCovered(point, marks) } : null;
+}
+
 export function mapScene(input: SceneInput): MapScene {
   const { view, frame, marks, textScale } = input;
   const { areas, outlines, anchors } = drawingOf(input);
-  const names = placeNames(anchors.filter((anchor) => isInFrame(anchor, frame)), marks, frame, textScale);
+  const position = placePosition(input);
+  const obstacles = position?.ringed ? [...marks, { x: position.x, y: position.y, clearance: POSITION_RING_SIZE / 2 + 1 }] : marks;
+  const names = placeNames(anchors.filter((anchor) => isInFrame(anchor, frame)), obstacles, frame, textScale);
   const named = new Set(names.map(({ key }) => key));
   return {
     transform: viewTransform(view),
@@ -157,6 +191,7 @@ export function mapScene(input: SceneInput): MapScene {
     outlines,
     centers: anchors.filter(({ square, key }) => square && named.has(key)).map(({ x, y }) => ({ x, y })),
     names,
+    position,
   };
 }
 

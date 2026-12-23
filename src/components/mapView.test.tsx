@@ -322,10 +322,48 @@ describe('çizgi, daire, konum ve ölçek', () => {
     expect(marked(draw(places, { position: centerOf(34) }), 'data-map-position')).toEqual([]);
   });
 
+  it('konum işaretlerin altında çizilir; yalnızca bir işaretle çakışınca halkalanır, ikisi de dokunma almaz', () => {
+    // Elazığ merkezindeki küme konumu örter, uzaktaki tek iğne örtmez.
+    const covered = draw(places, { position: centerOf(23) });
+    const order = descendants(covered);
+    const [dot] = marked(covered, 'data-map-position');
+    const [ring] = marked(covered, 'data-map-position-ring');
+    for (const item of [dot, ring]) {
+      expect(order.indexOf(item)).toBeLessThan(order.indexOf(markButtons(covered)[0]));
+      expect(item.attrs.class).toContain('pointer-events-none');
+      expect(item.attrs['aria-hidden']).toBe('true');
+    }
+    expect(ring.attrs.style).toBe(dot.attrs.style);
+    expect(ring.parent?.attrs.class).toContain('overflow-hidden');
+    expect(ring.attrs.class).toContain('size-map-position-ring');
+    expect(ring.attrs.class).toContain('border-accent');
+
+    const alone = draw(places.filter(({ found }) => found.record.id === DATA.pin.id), { position: centerOf(23), baseBox: provinceBaseBox(23, []) });
+    expect(marked(alone, 'data-map-position')).toHaveLength(1);
+    expect(marked(alone, 'data-map-position-ring')).toEqual([]);
+  });
+
   it('ölçek çubuğu görünüme göre değişir', () => {
     const scaleOf = (zoom: number) => marked(draw(places, {}, { zoom }), 'data-map-scale').map(textOf);
     expect([scaleOf(0), scaleOf(1)]).toEqual([['50 km'], ['2 km']]);
     expect(strings.mapView.scale(500)).toBe('500 m');
+  });
+
+  it('ölçek çubuğu çerçevenin altındadır; çubuk çizilmeyen görünümde de yeri ayrılıdır', () => {
+    const scaleIn = (root: Element) => {
+      const frames = descendants(root).filter(({ attrs }) => attrs.style?.startsWith('aspect-ratio'));
+      expect(frames).toHaveLength(1);
+      expect(marked(frames[0], 'data-map-scale')).toEqual([]);
+      const [scale] = marked(root, 'data-map-scale');
+      expect(descendants(root).indexOf(scale)).toBeGreaterThan(descendants(root).indexOf(frames[0]));
+      return scale;
+    };
+    const bar = scaleIn(draw(places));
+    // 50 m bile sığmayacak kadar büyük ölçek; ekranların çerçevesinde olmaz.
+    const [{ x, y }] = itemsOf([cave]);
+    const none = scaleIn(draw([cave], { baseBox: { minX: x, maxX: x, minY: y, maxY: y }, frame: { width: 9000, height: 9000 } }));
+    expect(none.attrs.class).toBe(bar.attrs.class);
+    expect(textOf(none)).toBe('\u00a0');
   });
 });
 

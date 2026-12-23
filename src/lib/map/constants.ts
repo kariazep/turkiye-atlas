@@ -10,6 +10,10 @@ export const FRAME_MARGIN = 22;
 // İğne ve kümenin çapı.
 export const PIN_SIZE = 28;
 export const CLUSTER_SIZE = 32;
+// Konum noktasının ve bir işaretin altında kalınca çevresine çizilen halkanın çapı. Halka, seçili kümenin halkasının (40)
+// da dışında kalır.
+export const POSITION_DOT_SIZE = 14;
+export const POSITION_RING_SIZE = 48;
 // Yazı boyu ayarının katsayıları (theme.css, --text-scale): haritadaki adların yeri yazının boyuna göre hesaplanır.
 export const TEXT_SCALES = { normal: 1, large: 1.15, largest: 1.3 } as const;
 // İki işaretin merkezleri arasındaki en az uzaklık (dokunma hedefi).

@@ -3,9 +3,11 @@ import type { DistrictMap } from '../../data/districtMap';
 import { centerOf, neighborsOf } from '../../data/provinceGraph';
 import { turkeyMap } from '../../data/turkeyMap';
 import { distanceKm } from '../distance';
+import { POSITION_RING_SIZE } from './constants';
 import { provinceBaseBox } from './items';
+import { NAME_SIZE, nameWidth } from './names';
 import { circleShape, coordinatesToPixel, linePoints, mapScene, type ScenePoint } from './scene';
-import { fitBox, frameFor, kmPerPixel, unionBoxes } from './view';
+import { fitBox, frameFor, kmPerPixel, unionBoxes, type XY } from './view';
 
 const box = provinceBaseBox(23, []);
 const frame = frameFor(box);
@@ -50,6 +52,59 @@ describe('il haritasının çizimi', () => {
     expect(scene.outlines.map(({ d }) => d)).toEqual([map.outline, map.districts[2].d]);
     expect(names(scene)).toEqual(['Elazığ', 'Baskil', 'Palu']);
     expect(mapScene({ ...base, ground, district: 'Yok' }).outlines).toHaveLength(1);
+  });
+});
+
+describe('merkez ilçenin adı', () => {
+  const center = coordinatesToPixel(view, centerOf(23));
+  const namesWith = (name: string, input: Partial<Parameters<typeof mapScene>[0]> = {}) => {
+    const maps = [{ ...map, districts: [shape(name, 0), shape('Palu', 25)] }];
+    return names(mapScene({ ...base, ground: { type: 'districts', maps, outlined: true }, ...input }));
+  };
+
+  it.each(['Elâzığ Merkez', 'Merkez', 'Elazığ', 'Merkez Belediyesi'])('il merkezi yazılıyken ayrıca yazılmaz: %s', (name) => {
+    expect(namesWith(name)).toEqual(['Elazığ', 'Palu']);
+  });
+
+  it('merkez olmayan ilçe, adı benzese de yazılır', () => {
+    expect(namesWith('Merkezefendi')).toEqual(['Elazığ', 'Merkezefendi', 'Palu']);
+  });
+
+  it('il merkezinin adı görünümde değilse yazılır', () => {
+    // İl merkezi, görünümün solunda kalır; ilçenin etiketi görünür.
+    const { x, y } = { x: center.x / view.scale + view.x, y: center.y / view.scale + view.y };
+    const near = { ...map, districts: [{ ...shape('Elâzığ Merkez', 0), lx: x + 10, ly: y }] };
+    const ground = { type: 'districts', maps: [near], outlined: true } as const;
+    const closer = fitBox({ minX: x + 5, maxX: x + 15, minY: y - 5, maxY: y + 5 }, frame);
+    expect(names(mapScene({ ...base, ground, view: closer }))).toEqual(['Elâzığ Merkez']);
+  });
+});
+
+describe('konum', () => {
+  const position = centerOf(23);
+  const here = coordinatesToPixel(view, position);
+  const at = (dx: number, members: number) => ({ x: here.x + dx, y: here.y, members: Array.from({ length: members }) });
+  const positionWith = (...marks: ReturnType<typeof at>[]) => mapScene({ ...base, ground: { type: 'provinces' }, marks, position }).position;
+
+  it('işarete değmiyorsa halkasızdır; iğnenin ya da kümenin altında kalınca halkalanır', () => {
+    expect(positionWith()).toEqual({ ...here, ringed: false });
+    // Nokta 14, iğne 28, küme 32 piksel: iğneye 21, kümeye 23 pikselden yakınsa çakışır.
+    expect([at(0, 1), at(20, 1), at(22, 1), at(22, 5), at(24, 5)].map((mark) => positionWith(mark)?.ringed)).toEqual([true, true, false, true, false]);
+  });
+
+  it('verilmediyse ya da çerçevede değilse yoktur', () => {
+    const ground = { type: 'provinces' } as const;
+    expect(mapScene({ ...base, ground }).position).toBeNull();
+    expect(mapScene({ ...base, ground, position: centerOf(34) }).position).toBeNull();
+  });
+
+  it('halkanın çizgisi adların üstünden geçmez', () => {
+    const scene = mapScene({ ...base, ground: { type: 'provinces' }, marks: [at(0, 5)], position });
+    const name = scene.names.find(({ text }) => text === 'Elazığ') as XY;
+    expect(name).toBeDefined();
+    const [dx, dy] = [Math.abs(name.x - here.x), Math.abs(name.y - here.y)];
+    const gap = Math.hypot(Math.max(0, dx - nameWidth('Elazığ', NAME_SIZE) / 2), Math.max(0, dy - NAME_SIZE / 2));
+    expect(gap).toBeGreaterThan(POSITION_RING_SIZE / 2);
   });
 });
 

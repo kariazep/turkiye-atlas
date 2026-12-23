@@ -5,7 +5,7 @@ import { entryKey } from '../lib/journal/model';
 import { TEXT_SCALES } from '../lib/map/constants';
 import { groundPlates, resolveGround, type GroundRequest } from '../lib/map/ground';
 import { recordPosition, toMapItems, type MapItem } from '../lib/map/items';
-import { circleShape, coordinatesToPixel, isInFrame, linePoints, mapScene, type MapCircle } from '../lib/map/scene';
+import { circleShape, linePoints, mapScene, type MapCircle, type MapScene } from '../lib/map/scene';
 import { scaleBar, type Box, type Frame, type MapView as View } from '../lib/map/view';
 import { clearZoom, isSelected, layoutMap, tapMark, zoomOut, type PlacedMark, type ZoomState } from '../lib/map/zoom';
 import { focusMain } from '../lib/overlay';
@@ -138,6 +138,19 @@ export function MapView<T extends MapEntry>({
     }
   };
 
+  const scene = waiting
+    ? null
+    : mapScene({
+        ground,
+        view,
+        frame,
+        marks,
+        points: items.map(scenePoint),
+        district,
+        namedPlates,
+        position,
+        textScale: TEXT_SCALES[appearanceOf(prefs).textSize],
+      });
   const stopOf = numbered ? new Map(entries.map((entry, index) => [keyOf(entry), index + 1])) : null;
   const zoomed = zoom.levels.length > 0;
   return (
@@ -152,23 +165,16 @@ export function MapView<T extends MapEntry>({
           <LabelLine>{strings.mapView.countLabel(layout.items.length, marks.length)}</LabelLine>
           {/* Yalnızca en boy oranı: yükseklik genişlikten gelir, yaklaşınca değişmez. */}
           <div className="relative" style={{ aspectRatio: `${frame.width} / ${frame.height}` }}>
-            {waiting ? null : (
+            {scene === null ? null : (
               <>
                 <MapGround
-                  scene={mapScene({
-                    ground,
-                    view,
-                    frame,
-                    marks,
-                    points: items.map(scenePoint),
-                    district,
-                    namedPlates,
-                    textScale: TEXT_SCALES[appearanceOf(prefs).textSize],
-                  })}
+                  scene={scene}
                   frame={frame}
                   line={line ? linePoints(view, line) : null}
                   circle={circle ? circleShape(view, circle) : null}
                 />
+                {/* İşaretlerden önce: küme sayısının üstüne binmez. */}
+                {scene.position ? <PositionDot position={scene.position} frame={frame} /> : null}
                 {marks.map((mark) => (
                   <MapMark
                     key={`${mark.action} ${mark.members[0].key}`}
@@ -181,11 +187,10 @@ export function MapView<T extends MapEntry>({
                     onTap={() => tap(mark)}
                   />
                 ))}
-                {position ? <PositionDot position={position} view={view} frame={frame} /> : null}
-                <ScaleBarLine view={view} frame={frame} />
               </>
             )}
           </div>
+          <ScaleBarLine view={view} frame={frame} />
         </div>
       )}
       {zoomed || baseButton.always ? (
@@ -231,33 +236,34 @@ function scenePoint<T extends MapEntry>({ x, y, record: { entry } }: MapItem<Loc
   return { x, y, plate: entry.plate, district: type === 'lezzet' ? '' : record.district };
 }
 
-// Bulunulan yer: iğnelerden küçük, simgesiz, dolu nokta. Dokunulmaz; altındaki işarete dokunuş geçer.
-function PositionDot({ position, view, frame }: { position: Coordinates; view: View; frame: Frame }) {
-  const point = coordinatesToPixel(view, position);
-  if (!isInFrame(point, frame)) {
-    return null;
-  }
+const POSITION = 'pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full';
+
+// Bulunulan yer: iğnelerden küçük, simgesiz, dolu nokta. İşaretlerin altındadır; biri üstüne gelirse yerini halkası
+// gösterir. Seçili işaretin halkası mürekkep renginde ve daha küçüktür. Dokunulmaz.
+function PositionDot({ position: { x, y, ringed }, frame }: { position: NonNullable<MapScene['position']>; frame: Frame }) {
+  // Yalnızca konum (bkz. MapMark).
+  const style = { left: percent(x, frame.width), top: percent(y, frame.height) };
   return (
-    <span
-      aria-hidden="true"
-      data-map-position=""
-      className="pointer-events-none absolute size-map-dot -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-paper bg-accent"
-      // Yalnızca konum (bkz. MapMark).
-      style={{ left: percent(point.x, frame.width), top: percent(point.y, frame.height) }}
-    />
+    <>
+      {ringed ? (
+        // Kenara yakın halka çerçevede kırpılır; sayı satırına ve ölçek çubuğuna taşmaz.
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          <span aria-hidden="true" data-map-position-ring="" className={`${POSITION} size-map-position-ring border-[1.5px] border-accent`} style={style} />
+        </div>
+      ) : null}
+      <span aria-hidden="true" data-map-position="" className={`${POSITION} size-map-dot border-2 border-paper bg-accent`} style={style} />
+    </>
   );
 }
 
+// Çerçevenin altında durur, işaretlerle çakışmaz. Çubuk yokken de satırı boş kalır: yaklaşınca altındakiler oynamaz.
 function ScaleBarLine({ view, frame }: { view: View; frame: Frame }) {
   const bar = scaleBar(view);
-  if (bar === null) {
-    return null;
-  }
   return (
-    <div aria-hidden="true" data-map-scale="" className="pointer-events-none absolute inset-x-0 bottom-1 font-sans text-label text-ink">
-      <span className="ml-1">{strings.mapView.scale(bar.meters)}</span>
+    <div aria-hidden="true" data-map-scale="" className="flex items-center gap-2 font-sans text-label text-ink">
       {/* Yalnızca uzunluk: çubuk görünümün ölçeğinden hesaplanır. */}
-      <div className="ml-1 h-1 border-x border-b border-ink" style={{ width: percent(bar.pixels, frame.width) }} />
+      {bar ? <div className="h-1.5 shrink-0 border-x border-b border-ink" style={{ width: percent(bar.pixels, frame.width) }} /> : null}
+      <span>{bar ? strings.mapView.scale(bar.meters) : '\u00a0'}</span>
     </div>
   );
 }
