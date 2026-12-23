@@ -18,7 +18,7 @@ const GONE = 'yer:artik-yok';
 const others: Prefs = {
   schemaVersion: 1,
   backup: { on: '2026-12-22', fingerprint: '0a1b2c3d' },
-  appearance: { theme: 'dark', textSize: 'normal', contrast: 'normal' },
+  appearance: { theme: 'dark', textSize: 'normal', contrast: 'normal', motion: 'normal' },
   introSeen: true,
   recentSearches: ['harput'],
 };
@@ -76,7 +76,7 @@ describe('yazma', () => {
 
   it('başka bir ayarın yazılması rotaya dokunmaz: atlasta kalmamış anahtar da durur', () => {
     const prefs = parsePrefs(JSON.stringify({ schemaVersion: 1, route: { stops: [GONE, A] } }));
-    const next = addRecentSearch(withAppearance(prefs, { theme: 'dark', textSize: 'normal', contrast: 'normal' }), 'palu');
+    const next = addRecentSearch(withAppearance(prefs, { theme: 'dark', textSize: 'normal', contrast: 'normal', motion: 'normal' }), 'palu');
     expect(written(next).route).toStrictEqual({ stops: [GONE, A] });
   });
 
@@ -94,7 +94,8 @@ describe('yazma', () => {
     };
     const text = serializePrefs({ ...others, route: { stops: [A, C], start: 'first' } });
     expect(JSON.parse(text).schemaVersion).toBe(1);
-    expect(oldParse(text)).toStrictEqual(others);
+    // Hareket seçimini o sürüm bilmiyordu; varsayılanı dosyaya da yazılmaz.
+    expect(oldParse(text)).toStrictEqual({ ...others, appearance: { theme: 'dark', textSize: 'normal', contrast: 'normal' } });
   });
 });
 

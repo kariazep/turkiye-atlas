@@ -1,4 +1,4 @@
-// Ayarlar'daki GÖRÜNÜM bölümü: üç çip grubu saklanan ayarı gösterir, dokununca değiştirir. İlk bölüm sunucu tarafı
+// Ayarlar'daki GÖRÜNÜM bölümü: dört çip grubu saklanan ayarı gösterir, dokununca değiştirir. İlk bölüm sunucu tarafı
 // çizimle, ikincisi gerçek react-dom istemcisi ve küçük DOM taklidiyle; ayar dosyası bellektedir.
 import { act } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -15,6 +15,7 @@ const GROUPS: [name: string, options: string[]][] = [
   ['TEMA', ['Açık', 'Koyu', 'Telefonla aynı']],
   ['YAZI BOYU', ['Normal', 'Büyük', 'En büyük']],
   ['YÜKSEK KONTRAST', ['Kapalı', 'Açık']],
+  ['HAREKET', ['Olağan', 'Azalt']],
 ];
 
 // initialPrefs verilmezse sağlayıcı yoktur: ayarlar okunmamış sayılır.
@@ -54,7 +55,7 @@ describe('GÖRÜNÜM bölümü', () => {
     expect(labels).toEqual(['YEDEK', 'GÖRÜNÜM', 'YARDIM', 'KAYNAKLAR', 'Yenilikler', 'SÜRÜM']);
   });
 
-  it('üç grubun çipleri tasarımdaki metin ve sırayla', () => {
+  it('dört grubun çipleri tasarımdaki metin ve sırayla', () => {
     const markup = render(EMPTY_PREFS);
     expect([...markup.matchAll(/role="group" aria-label="([^"]*)"/g)].map((m) => m[1])).toEqual(GROUPS.map(([name]) => name));
     for (const [name, options] of GROUPS) {
@@ -72,18 +73,20 @@ describe('GÖRÜNÜM bölümü', () => {
     }
   });
 
-  it('seçim yokken “Açık”, “Normal”, “Kapalı”; varken saklanan değerler seçilidir', () => {
+  it('seçim yokken “Açık”, “Normal”, “Kapalı”, “Olağan”; varken saklanan değerler seçilidir', () => {
     const withAppearance = (appearance: Appearance): Prefs => ({ schemaVersion: 1, appearance });
-    expect(selected(render(EMPTY_PREFS))).toEqual([['Açık'], ['Normal'], ['Kapalı']]);
-    expect(selected(render(withAppearance({ theme: 'dark', textSize: 'large', contrast: 'high' })))).toEqual([
+    expect(selected(render(EMPTY_PREFS))).toEqual([['Açık'], ['Normal'], ['Kapalı'], ['Olağan']]);
+    expect(selected(render(withAppearance({ theme: 'dark', textSize: 'large', contrast: 'high', motion: 'reduced' })))).toEqual([
       ['Koyu'],
       ['Büyük'],
       ['Açık'],
+      ['Azalt'],
     ]);
-    expect(selected(render(withAppearance({ theme: 'system', textSize: 'largest', contrast: 'normal' })))).toEqual([
+    expect(selected(render(withAppearance({ theme: 'system', textSize: 'largest', contrast: 'normal', motion: 'normal' })))).toEqual([
       ['Telefonla aynı'],
       ['En büyük'],
       ['Kapalı'],
+      ['Olağan'],
     ]);
   });
 
@@ -162,12 +165,14 @@ describe('çipe dokunma', () => {
     const memory = createMemoryAdapter();
     const setAppearance = start(createPrefsController(memory, EMPTY_PREFS));
     const steps: [name: string, text: string, patch: Partial<Appearance>, after: string[]][] = [
-      ['TEMA', 'Koyu', { theme: 'dark' }, ['Koyu', 'Normal', 'Kapalı']],
-      ['TEMA', 'Telefonla aynı', { theme: 'system' }, ['Telefonla aynı', 'Normal', 'Kapalı']],
-      ['YAZI BOYU', 'Büyük', { textSize: 'large' }, ['Telefonla aynı', 'Büyük', 'Kapalı']],
-      ['YAZI BOYU', 'En büyük', { textSize: 'largest' }, ['Telefonla aynı', 'En büyük', 'Kapalı']],
-      ['YÜKSEK KONTRAST', 'Açık', { contrast: 'high' }, ['Telefonla aynı', 'En büyük', 'Açık']],
-      ['TEMA', 'Açık', { theme: 'light' }, ['Açık', 'En büyük', 'Açık']],
+      ['TEMA', 'Koyu', { theme: 'dark' }, ['Koyu', 'Normal', 'Kapalı', 'Olağan']],
+      ['TEMA', 'Telefonla aynı', { theme: 'system' }, ['Telefonla aynı', 'Normal', 'Kapalı', 'Olağan']],
+      ['YAZI BOYU', 'Büyük', { textSize: 'large' }, ['Telefonla aynı', 'Büyük', 'Kapalı', 'Olağan']],
+      ['YAZI BOYU', 'En büyük', { textSize: 'largest' }, ['Telefonla aynı', 'En büyük', 'Kapalı', 'Olağan']],
+      ['YÜKSEK KONTRAST', 'Açık', { contrast: 'high' }, ['Telefonla aynı', 'En büyük', 'Açık', 'Olağan']],
+      ['HAREKET', 'Azalt', { motion: 'reduced' }, ['Telefonla aynı', 'En büyük', 'Açık', 'Azalt']],
+      ['TEMA', 'Açık', { theme: 'light' }, ['Açık', 'En büyük', 'Açık', 'Azalt']],
+      ['HAREKET', 'Olağan', { motion: 'normal' }, ['Açık', 'En büyük', 'Açık', 'Olağan']],
     ];
     for (const [name, text, patch, after] of steps) {
       await tap(chip(name, text));
@@ -186,11 +191,12 @@ describe('çipe dokunma', () => {
     await tap(chip('TEMA', 'Açık'));
     await tap(chip('YAZI BOYU', 'Normal'));
     await tap(chip('YÜKSEK KONTRAST', 'Kapalı'));
+    await tap(chip('HAREKET', 'Olağan'));
     expect(setAppearance).not.toHaveBeenCalled();
     await tap(chip('TEMA', 'Koyu'));
     await tap(chip('TEMA', 'Koyu'));
     expect(setAppearance).toHaveBeenCalledTimes(1);
-    expect(pressed()).toEqual(['Koyu', 'Normal', 'Kapalı']);
+    expect(pressed()).toEqual(['Koyu', 'Normal', 'Kapalı', 'Olağan']);
   });
 
   it('ekran yeniden kurulmaz: odak dokunulan çipte kalır, durum metni çıkmaz', async () => {
@@ -224,7 +230,7 @@ describe('çipe dokunma', () => {
       release();
       await new Promise((resolve) => setTimeout(resolve, 0));
     });
-    expect(pressed()).toEqual(['Koyu', 'Normal', 'Kapalı']);
+    expect(pressed()).toEqual(['Koyu', 'Normal', 'Kapalı', 'Olağan']);
     await tap(chip('TEMA', 'Telefonla aynı'));
     expect(setAppearance).toHaveBeenCalledExactlyOnceWith({ theme: 'system' });
   });

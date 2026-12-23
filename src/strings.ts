@@ -24,7 +24,7 @@ import type { RouteStart } from './lib/prefs/savedRoute';
 import type { StatusFilter } from './lib/search';
 import type { MatchTier } from './lib/searchCore';
 import type { RecordType, Section } from './lib/route';
-import { numberPossessive, toUpperTr, yearAblative } from './lib/turkish';
+import { numberPossessive, ordinalWord, toUpperTr, yearAblative } from './lib/turkish';
 
 // İşaret sözcüğü: yer ve mekân "Gittim", lezzet "Yedim".
 const MARK_WORDS = { yer: 'Gittim', lezzet: 'Yedim', mekan: 'Gittim' } as const satisfies Record<RecordType, string>;
@@ -381,6 +381,15 @@ export const strings = {
     againNo: 'Hayır',
     tastingsLabel: 'BURADA YEDİKLERİN',
   },
+  // Kutlama: işaret sayfası kapanınca ilin damgası tamamlandıysa.
+  celebration: {
+    title: (provinceName: string) => `${provinceName} tamam`,
+    // Damga için gereken sayılar ve toplam damga: "5 yer ve 3 lezzete ulaştın. Bu, altıncı damgan."
+    body: (places: number, foods: number, stamps: number) =>
+      `${places} yer ve ${foods} lezzete ulaştın. Bu, ${ordinalWord(stamps)} damgan.`,
+    openPassport: 'Pasaport sayfasını aç',
+    close: 'Kapat',
+  },
   // Geri al çubuğu.
   undo: {
     action: 'Geri al',
@@ -707,6 +716,8 @@ export const strings = {
       textSizes: { normal: 'Normal', large: 'Büyük', largest: 'En büyük' },
       contrastLabel: 'YÜKSEK KONTRAST',
       contrasts: { normal: 'Kapalı', high: 'Açık' },
+      motionLabel: 'HAREKET',
+      motions: { normal: 'Olağan', reduced: 'Azalt' },
     },
     help: {
       label: 'YARDIM',

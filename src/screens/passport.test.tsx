@@ -26,7 +26,7 @@ function draw(node: ReactNode, journal: Journal | JournalState, textSize: TextSi
   return parseMarkup(
     renderToStaticMarkup(
       <JournalProvider initialState={'status' in journal ? journal : readyState(journal)}>
-        <PrefsProvider initialPrefs={{ ...EMPTY_PREFS, appearance: { theme: 'light', textSize, contrast: 'normal' } }}>
+        <PrefsProvider initialPrefs={{ ...EMPTY_PREFS, appearance: { theme: 'light', textSize, contrast: 'normal', motion: 'normal' } }}>
           {node}
         </PrefsProvider>
       </JournalProvider>,

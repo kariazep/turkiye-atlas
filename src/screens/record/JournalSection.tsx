@@ -116,7 +116,7 @@ function Visits({ type, id, isArmed }: GuardedProps) {
   return (
     <>
       <div className="flex min-h-touch items-center gap-inline">
-        <VisitedCircle />
+        <VisitedCircle type={type} id={id} />
         <p className="font-serif text-item font-semibold text-ink">{strings.mark.visited(type, visits.length)}</p>
       </div>
       <ul aria-label={strings.mark.visitsListLabel} className="border-t border-divider">

@@ -79,7 +79,7 @@ describe('ayar dosyası', () => {
       expect(prefs.getState()).toStrictEqual({
         schemaVersion: 1,
         backup: { on: TODAY, fingerprint: fingerprint(EMPTY_JOURNAL) },
-        appearance: { theme: 'dark', textSize: 'normal', contrast: 'normal' },
+        appearance: { theme: 'dark', textSize: 'normal', contrast: 'normal', motion: 'normal' },
         introSeen: true,
         recentSearches: ['harput'],
       });
@@ -103,7 +103,7 @@ describe('ayar dosyası', () => {
   it('sonraki başarılı okumada bekleyen değişiklikler dosyadaki ayarın üstüne uygulanıp yazılır; son yedek kaybolmaz', async () => {
     const expected = {
       ...recorded,
-      appearance: { theme: 'dark', textSize: 'normal', contrast: 'normal' },
+      appearance: { theme: 'dark', textSize: 'normal', contrast: 'normal', motion: 'normal' },
       introSeen: true,
       recentSearches: ['harput', 'palu'],
     };
@@ -189,7 +189,7 @@ describe('ayar dosyası', () => {
 });
 
 describe('görünüm ve tanıtım', () => {
-  const dark = { theme: 'dark', textSize: 'normal', contrast: 'normal' } as const;
+  const dark = { theme: 'dark', textSize: 'normal', contrast: 'normal', motion: 'normal' } as const;
   const start = async (files: Record<string, string> = {}, overrides: Partial<FileAdapter> = {}) => {
     const memory = createMemoryAdapter(files);
     const prefs = createPrefsController({ ...memory, ...overrides });
@@ -275,7 +275,7 @@ describe('görünüm ve tanıtım', () => {
     const work = [prefs.setAppearance({ theme: 'system' }), prefs.markIntroSeen()];
     expect(prefs.getState()).toStrictEqual({ schemaVersion: 1, appearance: { ...dark, theme: 'system' }, introSeen: true });
     await loading;
-    const expected = { ...recorded, appearance: { theme: 'system', textSize: 'normal', contrast: 'high' }, introSeen: true };
+    const expected = { ...recorded, appearance: { theme: 'system', textSize: 'normal', contrast: 'high', motion: 'normal' }, introSeen: true };
     expect(prefs.getState()).toStrictEqual(expected);
     await Promise.all(work);
     expect(parsePrefs(memory.files.get(PREFS_FILE) ?? '')).toStrictEqual(expected);

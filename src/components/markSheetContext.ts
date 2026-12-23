@@ -14,10 +14,11 @@ export interface MarkSheetActions {
 }
 
 export interface MarkSheetStatus {
+  // İşaret sayfası ya da ardından gelen kutlama açık; ikisi tek oturumdur.
   open: boolean;
   // Sayfanın son açıldığı an (ms); işlemin o sayfa açıkken yapılıp yapılmadığını ayırır.
   openedAt: number | null;
-  // Sayfanın son kapandığı an (ms); geri al çubuğunun süresi o an başlar.
+  // Oturumun son kapandığı an (ms); geri al çubuğunun süresi o an başlar.
   closedAt: number | null;
 }
 
@@ -32,10 +33,17 @@ export const MarkSheetActionsContext = createContext<MarkSheetActions>({
 
 export const MarkSheetStatusContext = createContext<MarkSheetStatus>({ open: false, openedAt: null, closedAt: null });
 
+// Az önce kapanan işaret sayfasında ilk kez gidilen kaydın anahtarı (entryKey): dairesi bir kez basılır. Yoksa null.
+export const PressedMarkContext = createContext<string | null>(null);
+
 export function useMarkSheet(): MarkSheetActions {
   return useContext(MarkSheetActionsContext);
 }
 
 export function useMarkSheetStatus(): MarkSheetStatus {
   return useContext(MarkSheetStatusContext);
+}
+
+export function usePressedMark(): string | null {
+  return useContext(PressedMarkContext);
 }
