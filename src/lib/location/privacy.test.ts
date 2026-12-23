@@ -22,6 +22,8 @@ function importsOf(code: string): string[] {
 const PURE_MODULES = [
   '/src/components/filterText.ts',
   '/src/data/atlas/related.ts',
+  '/src/data/districtMap.ts',
+  '/src/data/districts.ts',
   '/src/data/provinceGeometry.ts',
   '/src/data/provinceGraph.ts',
   '/src/data/turkeyMap.ts',

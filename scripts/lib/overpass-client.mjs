@@ -1,6 +1,11 @@
 // Overpass API istemcisi: sunucuları sırayla dener, geçici hatalarda aynı sunucuda yeniden dener.
 // Ağ ve bekleme dışarıdan verilebilir; testler sahte fetch ve sahte bekleme kullanır.
 
+// Sırayla denenen Overpass sunucuları. İkincisi, OSM vikisindeki herkese açık sunucular
+// listesinden alınan yedektir (anahtarsız, ücretsiz); ana sunucu yoğunken kullanılır.
+export const ENDPOINTS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
+export const USER_AGENT = 'turkiye-atlasi-veri/0.1';
+
 // Aynı sunucuda yeniden denenen HTTP durumları (yoğunluk, ağ geçidi hataları).
 const RETRY_STATUSES = new Set([429, 502, 503, 504]);
 

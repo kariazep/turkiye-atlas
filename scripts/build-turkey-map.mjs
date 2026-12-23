@@ -83,7 +83,7 @@ function segmentDistanceSq(p, a, b) {
 }
 
 // Douglas–Peucker: açık bir çoklu çizgide uçlar korunur, eşikten yakın ara noktalar atılır (yinelemeli).
-function douglasPeucker(points, tolerance) {
+export function douglasPeucker(points, tolerance) {
   if (points.length <= 2) {
     return points.slice();
   }
@@ -178,7 +178,7 @@ function roundRing(points) {
 }
 
 // İşaretli alan (ayakkabı bağı formülü).
-function signedArea(points) {
+export function signedArea(points) {
   let sum = 0;
   for (let i = 0; i < points.length; i += 1) {
     const [x1, y1] = points[i];
@@ -188,7 +188,7 @@ function signedArea(points) {
   return sum / 2;
 }
 
-function pointInRing([px, py], points) {
+export function pointInRing([px, py], points) {
   let inside = false;
   for (let i = 0, j = points.length - 1; i < points.length; j = i, i += 1) {
     const [xi, yi] = points[i];

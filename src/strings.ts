@@ -592,7 +592,7 @@ export const strings = {
       },
       {
         name: 'OpenStreetMap',
-        text: 'Yer ve mekânların bir kısmının koordinatı ve adresi. © OpenStreetMap katkıcıları, ODbL.',
+        text: 'Yer ve mekânların bir kısmının koordinatı ve adresi; ilçe sınırlarının çizimi. © OpenStreetMap katkıda bulunanlar, ODbL 1.0.',
       },
     ],
     contentLabel: 'İÇERİK',

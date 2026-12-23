@@ -4,7 +4,9 @@ import { atlasByPlate } from '../data/atlas/index.ts';
 import type { AtlasFile, AtlasFood, AtlasPlace, AtlasVenue } from '../data/atlas/types.ts';
 import { provinces as allProvinces, type Province } from '../data/provinces';
 import { RECORD_TYPES, type RecordType } from './route';
-import { compareTr } from './turkish';
+import { compareTr, foldTr } from './turkish';
+
+export { foldTr };
 
 export type AtlasSource = Readonly<Record<number, AtlasFile>>;
 
@@ -23,23 +25,6 @@ export type RecordHit =
   | { type: 'yer'; plate: number; record: AtlasPlace }
   | { type: 'lezzet'; plate: number; record: AtlasFood }
   | { type: 'mekan'; plate: number; record: AtlasVenue };
-
-const TR_LOCALE = 'tr-TR';
-
-// Karşılaştırma için katlanmış biçim. Türkçe kurala göre küçük harfe çevrilir (İ → i, I → ı), sonra ı → i;
-// böylece i, İ, ı, I aynı sayılır. Ayrıca ç, ğ, ö, ş, ü ve şapkalı â, î, û düz harfe iner (telefonda
-// "kofte" yazan "köfte"yi bulsun); kesme işaretleri atılır ("Amca'nın" → "amcanin"); baştaki ve sondaki
-// boşluk kırpılır, iç boşluklar teke iner.
-export function foldTr(value: string): string {
-  return value
-    .toLocaleLowerCase(TR_LOCALE)
-    .replace(/ı/g, 'i')
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .replace(/['’‘`]/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
 
 // Sorguyu katlanmış kelimelere böler; boş sorgu boş dizi verir.
 export function queryWords(query: string): string[] {

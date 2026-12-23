@@ -9,11 +9,23 @@
 # başarısızsa uyarı verilir. İller arasında Overpass sunucusunu yormamak için 30 sn beklenir.
 # Yalnızca elle başlatılır (workflow_dispatch); dal gönderiminde çalışmaz (K-025).
 # Bu veri uygulamaya paketlenmez.
+# "mode" girdisi "ilce" ise ilgi noktası ve Wikidata çekilmez; her ilin ilçe sınırları çekilir, aynı işte sadeleştirilir ve
+# src/data/districts/<plaka>.json (uygulamadaki çizim) ile data-raw/ilce/<plaka>.json (köken kaydı) kaydedilir; ham
+# geometri kaydedilmez. Bir ilin sınırı bozuksa o il yazılmaz, ötekiler sürer; eksik iller iş sonunda listelenir ve
+# yalnızca onlar "plates" ile yeniden çalıştırılır. Aynı dalda bu iş akışının iki çalışması birlikte yürümez, sıraya girer.
 name: Harita verisi çek
 
 on:
   workflow_dispatch:
     inputs:
+      mode:
+        description: "Ne çekilecek: poi (ilgi noktaları ve Wikidata) ya da ilce (ilçe sınırları)"
+        required: false
+        default: poi
+        type: choice
+        options:
+          - poi
+          - ilce
       plates:
         description: Plaka listesi, virgülle ayrılmış ve boşluksuz (ör. 44,62,12). Doluysa plate ve iso yok sayılır.
         required: false
@@ -46,6 +58,7 @@ jobs:
     timeout-minutes: 180
     # Girdiler betiklere doğrudan değil, ortam değişkeniyle geçer.
     env:
+      MODE_INPUT: ${{ inputs.mode }}
       PLATES_INPUT: ${{ inputs.plates }}
       PLATE_INPUT: ${{ inputs.plate }}
       ISO_INPUT: ${{ inputs.iso }}
@@ -67,6 +80,22 @@ jobs:
 
       - name: Girdileri denetle
         run: |
+          # Kipe göre çekim ve sonuç betikleri; ikisi de aynı girdileri alır, sonraki adımlar ortaktır.
+          case "${MODE_INPUT:-poi}" in
+            poi)
+              FETCH_SCRIPT=scripts/fetch-map-data.mjs
+              OUTCOME_SCRIPT=scripts/map-report.mjs
+              ;;
+            ilce)
+              FETCH_SCRIPT=scripts/fetch-districts.mjs
+              OUTCOME_SCRIPT=scripts/district-outcome.mjs
+              ;;
+            *)
+              echo "::error title=Geçersiz kip::Kip poi ya da ilce olmalı: $MODE_INPUT"
+              exit 1
+              ;;
+          esac
+          echo "Kip: ${MODE_INPUT:-poi}"
           if [[ -n "$PLATES_INPUT" ]]; then
             LIST="$PLATES_INPUT"
             echo "plates verildi; plate ve iso girdileri yok sayıldı."
@@ -110,7 +139,11 @@ jobs:
             PLATES+="${PLATES:+,}${N}"
           done
           echo "İller: ${PLATES}"
-          echo "PLATES=${PLATES}" >> "$GITHUB_ENV"
+          {
+            echo "PLATES=${PLATES}"
+            echo "FETCH_SCRIPT=${FETCH_SCRIPT}"
+            echo "OUTCOME_SCRIPT=${OUTCOME_SCRIPT}"
+          } >> "$GITHUB_ENV"
 
       - name: Harita verisini il il çek
         id: fetch
@@ -118,17 +151,17 @@ jobs:
         # Sonuç dosyası her ilden sonra yazılır; süre dolsa da o ana dek çekilen iller kaydedilir.
         continue-on-error: true
         timeout-minutes: 160
-        run: node scripts/fetch-map-data.mjs --plates "$PLATES" --results "$RESULTS"
+        run: node "$FETCH_SCRIPT" --plates "$PLATES" --results "$RESULTS"
 
       - name: Özet yaz
-        run: node scripts/map-report.mjs summary --plates "$PLATES" --results "$RESULTS" >> "$GITHUB_STEP_SUMMARY"
+        run: node "$OUTCOME_SCRIPT" summary --plates "$PLATES" --results "$RESULTS" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Değiştiyse kaydet ve gönder
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # Yalnızca bu çalıştırmada başarıyla çekilen dosyalar kaydedilir; bütün iller tek kayıtta.
-          mapfile -t FILES < <(node scripts/map-report.mjs paths --plates "$PLATES" --results "$RESULTS")
+          mapfile -t FILES < <(node "$OUTCOME_SCRIPT" paths --plates "$PLATES" --results "$RESULTS")
           if (( ${#FILES[@]} > 0 )); then
             git add -- "${FILES[@]}"
           fi
@@ -138,13 +171,19 @@ jobs:
             echo "Dosya değişmedi; kayıt yapılmadı." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          MESSAGE=$(node scripts/map-report.mjs commit-message --plates "$PLATES" --results "$RESULTS")
+          MESSAGE=$(node "$OUTCOME_SCRIPT" commit-message --plates "$PLATES" --results "$RESULTS")
           git commit -m "$MESSAGE"
           # Bu arada dala yeni kayıt geldiyse üstüne al.
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF}"
           echo "" >> "$GITHUB_STEP_SUMMARY"
           echo "Dosyalar tek kayıtla ${GITHUB_REF_NAME} dalına gönderildi." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: İlçe raporu
+        # Kaydedilen çizimlerin sayıları: ilçe sayısı, boyut, atlasla eşleşmeyen adlar, ilçesinin dışında kalan kayıtlar.
+        if: ${{ !cancelled() && env.MODE_INPUT == 'ilce' && env.PLATES != '' }}
+        continue-on-error: true
+        run: node scripts/district-report.mjs --plates "$PLATES" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Sonucu denetle
         # Çekilen veri kaydedildikten sonra: bir ilin bile OSM hatası işi kırmızıya çevirir,
@@ -160,7 +199,7 @@ jobs:
           if [[ "$FETCH_OUTCOME" != "success" ]]; then
             echo "::error title=Çekim adımı tamamlanmadı::Çekim adımının sonucu: ${FETCH_OUTCOME}; işlenmeyen iller aşağıda."
           fi
-          node scripts/map-report.mjs check --plates "$PLATES" --results "$RESULTS"
+          node "$OUTCOME_SCRIPT" check --plates "$PLATES" --results "$RESULTS"
           if [[ "$FETCH_OUTCOME" != "success" ]]; then
             exit 1
           fi

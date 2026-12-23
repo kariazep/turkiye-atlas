@@ -18,6 +18,21 @@ export function toUpperTr(value: string): string {
   return value.toLocaleUpperCase(TR_LOCALE);
 }
 
+// Karşılaştırma için katlanmış biçim. Türkçe kurala göre küçük harfe çevrilir (İ → i, I → ı), sonra ı → i;
+// böylece i, İ, ı, I aynı sayılır. Ayrıca ç, ğ, ö, ş, ü ve şapkalı â, î, û düz harfe iner (telefonda
+// "kofte" yazan "köfte"yi bulsun); kesme işaretleri atılır ("Amca'nın" → "amcanin"); baştaki ve sondaki
+// boşluk kırpılır, iç boşluklar teke iner.
+export function foldTr(value: string): string {
+  return value
+    .toLocaleLowerCase(TR_LOCALE)
+    .replace(/ı/g, 'i')
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/['’‘`]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 // ISO tarihi (YYYY-AA-GG) Türkçe biçimde yazar: "2026-12-12" → "12.12.2026".
 // Saat dilimi kaymasına düşmemek için Date kullanılmaz; biçim tutmazsa girdi aynen döner.
 export function formatDateTr(value: string): string {

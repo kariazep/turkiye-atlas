@@ -313,7 +313,17 @@ describe('Kaynaklar ekranı', () => {
   it('içerikte OpenStreetMap kaynaklı kayıt olduğu için ODbL atfı var', () => {
     const all = [...atlas.places, ...atlas.foods, ...atlas.venues];
     expect(all.some((record) => record.sources.includes('OpenStreetMap'))).toBe(true);
-    expect(main).toContain(esc('© OpenStreetMap katkıcıları, ODbL'));
+    expect(main).toContain(esc('© OpenStreetMap katkıda bulunanlar, ODbL 1.0'));
+  });
+
+  it('OpenStreetMap satırı ilçe sınırlarını da anar; atıf sözü NOTICE.md ile aynıdır', () => {
+    const notice = Object.values(import.meta.glob<string>('/NOTICE.md', { query: '?raw', import: 'default', eager: true }))[0];
+    const attribution = '© OpenStreetMap katkıda bulunanlar, ODbL 1.0';
+    const entry = strings.sources.data.find((item) => item.name === 'OpenStreetMap');
+    expect(entry?.text).toContain('ilçe sınırlarının çizimi');
+    expect(entry?.text).toContain(attribution);
+    expect(notice).toContain(attribution);
+    expect(notice).toContain('`src/data/districts/`');
   });
 
   it('package.json dependencies listesindeki her paket adı ve lisansıyla listede', () => {

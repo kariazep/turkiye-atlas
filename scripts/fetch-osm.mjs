@@ -21,12 +21,8 @@ import {
   mergeElements,
   runTagQueries,
 } from './lib/osm-query.mjs';
-import { runOverpassQuery } from './lib/overpass-client.mjs';
+import { ENDPOINTS, USER_AGENT, runOverpassQuery } from './lib/overpass-client.mjs';
 
-// Sırayla denenen Overpass sunucuları. İkincisi, OSM vikisindeki herkese açık sunucular
-// listesinden alınan yedektir (anahtarsız, ücretsiz); ana sunucu yoğunken kullanılır.
-const ENDPOINTS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
-const USER_AGENT = 'turkiye-atlasi-veri/0.1';
 // Herkese açık sunucuyu yormamak için iki istek arasında beklenir.
 const BETWEEN_QUERIES_MS = 5_000;
 const ATTRIBUTION = '© OpenStreetMap katkıda bulunanlar, ODbL 1.0';

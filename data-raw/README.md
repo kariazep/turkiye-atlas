@@ -3,6 +3,7 @@ Bu klasör, içerik hazırlarken başvurulan ham açık verileri tutar. Harita d
 - `osm/<plaka>.json`: OpenStreetMap'ten adlı ilgi noktaları.
 - `osm/<plaka>-aranan.txt`: OSM'de ada göre arama listesi (her satır bir düzenli ifade parçası; elle yazılır). İsteğe bağlıdır: yoksa yalnızca etiket sorgusu çalışır.
 - `wikidata/<plaka>.json`: Wikidata'dan koordinatlı öğeler.
+- `ilce/<plaka>.json`: ilçe sınırı çiziminin köken kaydı (OpenStreetMap veri zamanı, ilişki kimlikleri, ilçe sayısı, sadeleştirme eşiği, ayıklanan komşu ilçeler, uyarılar). Çizimin kendisi `src/data/districts/<plaka>.json`'dadır; ham geometri kaydedilmez.
 
 Dosya adlarında plaka baştaki sıfırsız yazılır (Ağrı: `osm/4.json`); ISO kodu iki hanelidir (`TR-04`).
 
@@ -10,6 +11,13 @@ Dosya adlarında plaka baştaki sıfırsız yazılır (Ağrı: `osm/4.json`); IS
 İş akışı yalnızca elle başlatılır; dal gönderiminde çalışmaz. GitHub'da Actions → “Harita verisi çek” → Run workflow → `plates` kutusuna virgülle ayrılmış, boşluksuz plakalar yazılır (ör. `44,62,12`). `plates` doluysa eski tek il girdileri (`plate` ve `iso`) yok sayılır; boşsa iş akışı bugünkü gibi tek il çalışır. Plakalar 1-81 arası olmalı ve listede tekrar etmemeli; değilse iş ilk adımda durur.
 
 - Harita: her il için `osm/<plaka>.json` ve `wikidata/<plaka>.json` ayrı yazılır, hepsi tek kayıtla aynı dala gönderilir. Bir ilin OSM ya da Wikidata adımı başarısız olsa da öteki iller sürer; özette il başına öğe sayısı ya da hata yazılır. Bir ilin bile OSM adımı başarısızsa iş kırmızı biter (o ana dek çekilenler yine kaydedilir); yalnız Wikidata başarısızsa sarı uyarı verilir. İller arasında Overpass sunucusu için 30 sn beklenir.
+
+## İlçe sınırları
+Aynı iş akışı `mode` kutusunda `ilce` seçilerek başlatılır; plakalar yine `plates` ile verilir. İlgi noktası ve Wikidata çekilmez. Her ilin sınırı (admin_level 4) ve ilçeleri (admin_level 6) çekilir, aynı işte sadeleştirilir ve başarılı iller tek kayıtla dala gönderilir. Bir ilçenin halkası kapanmıyorsa o il yazılmaz; neden günlükte, eksik iller iş sonunda listelenir ve yalnızca onlar yeniden çalıştırılır.
+
+Sadeleştirme eşiği (`scripts/lib/district-geometry.mjs`, `SIMPLIFY_TOLERANCE`) bütün illerde aynı olmalıdır; komşu illerin ortak sınırı ancak böyle iki çizimde aynı kalır. Eşik değişirse 81 il yeniden çekilir. Günlük, 0,15, 0,20 ve 0,25 birimde oluşacak boyutu yazar.
+
+Sayılar: `node scripts/district-report.mjs` (ilçe sayısı, boyut, eşleşmeyen adlar, ilçesinden uzak kayıtlar; `--plates 23,34` ile yalnızca o iller).
 
 YouTube terim eşleşmesi (`scripts/youtube/`) büyük-küçük harf ve i/İ/ı farkına duyarsızdır, sözcük başında olmalıdır ve ardından Türkçe ek gelebilir (“Elazığlı”, “Erzurumdaki”). 4 harf ve daha kısa terimlerde kesme işaretsiz yalnızca -lı ve -da/-dan ekleri kabul edilir; böylece “Muşamba”, “karşı”, “Vanilya” eşleşmez, “Muş'ta”, “Karslı”, “Vanlı” eşleşir.
 
