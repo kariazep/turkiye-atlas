@@ -7,6 +7,7 @@
 // #/rotam                    → Rotam (isteklerden kurulan rota)
 // #/yol-ustu                → Yol üstü (iki il arasındaki güzergâha yakın kayıtlar)
 // #/defterim                 → Defterim
+// #/pasaport/<plaka>         → ilin pasaport sayfası
 // #/ara                      → Arama
 // #/ayarlar                  → Ayarlar (yedek, geri yükleme, sürüm)
 // #/kaynaklar                → Kaynaklar (veri kaynakları ve lisans atıfları)
@@ -32,6 +33,7 @@ export type Route =
   | { name: 'itinerary' }
   | { name: 'corridor' }
   | { name: 'journal' }
+  | { name: 'passportProvince'; plate: number }
   | { name: 'search' }
   | { name: 'settings' }
   | { name: 'sources' }
@@ -134,6 +136,10 @@ export function parseRoute(hash: string): Route {
     return FAQ_ROUTE;
   }
   const parts = raw.slice(1).split('/');
+  if (parts[0] === 'pasaport' && parts.length === 2) {
+    const passportPlate = parsePlate(parts[1]);
+    return passportPlate === undefined ? NEARBY_ROUTE : { name: 'passportProvince', plate: passportPlate };
+  }
   if (parts[0] !== 'il' || parts.length < 2 || parts.length > 4) {
     return NEARBY_ROUTE;
   }
@@ -177,6 +183,8 @@ export function formatRoute(route: Route): string {
       return '#/yol-ustu';
     case 'journal':
       return '#/defterim';
+    case 'passportProvince':
+      return `#/pasaport/${route.plate}`;
     case 'search':
       return '#/ara';
     case 'settings':
@@ -217,6 +225,8 @@ export function parentRoute(route: Route): Route {
       return SETTINGS_ROUTE;
     case 'corridor':
       return MAP_ROUTE;
+    case 'passportProvince':
+      return JOURNAL_ROUTE;
     case 'province':
       return PROVINCES_ROUTE;
     case 'record':

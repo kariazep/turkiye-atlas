@@ -11,7 +11,7 @@ const empty = readyState(EMPTY_JOURNAL);
 describe('tanıtım kendiliğinden açılsın mı', () => {
   it('ayarlar okunmuş, tanıtım görülmemiş, defter sorunsuz ve boşsa açılır; öteki ayarlar engel değildir', () => {
     expect(shouldShowIntro(EMPTY_PREFS, empty)).toBe(true);
-    const chosen: Prefs = { ...EMPTY_PREFS, appearance: { theme: 'dark', textSize: 'normal', contrast: 'normal' } };
+    const chosen: Prefs = { ...EMPTY_PREFS, appearance: { theme: 'dark', textSize: 'normal', contrast: 'normal', motion: 'normal' } };
     expect(shouldShowIntro(chosen, empty)).toBe(true);
   });
 

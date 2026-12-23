@@ -9,7 +9,7 @@ import { JOURNAL_SCHEMA_VERSION, isEmptyJournal, todayIso, type ParsedJournalFil
 import { useJournal } from '../lib/journal/react';
 import { Link } from '../lib/navigation';
 import { restoreAndRecord, takeBackup } from '../lib/prefs/backupActions';
-import { CONTRASTS, TEXT_SIZES, THEMES, appearanceOf } from '../lib/prefs/prefs';
+import { CONTRASTS, MOTIONS, TEXT_SIZES, THEMES, appearanceOf } from '../lib/prefs/prefs';
 import { usePrefs } from '../lib/prefs/react';
 import { FAQ_ROUTE, HELP_ROUTE, SOURCES_ROUTE, WHATS_NEW_ROUTE } from '../lib/route';
 import { formatDateTr } from '../lib/turkish';
@@ -186,7 +186,7 @@ export function SettingsScreen() {
 // Görünüm: dokunulduğu an uygulanır ve kaydedilir; onay ya da durum metni yoktur. Ayarlar okunmadan çipler pasiftir.
 function AppearanceSection() {
   const { prefs, setAppearance } = usePrefs();
-  const { theme, textSize, contrast } = appearanceOf(prefs);
+  const { theme, textSize, contrast, motion } = appearanceOf(prefs);
   const text = strings.settings.appearance;
   const disabled = prefs === null;
   return (
@@ -215,6 +215,14 @@ function AppearanceSection() {
         value={contrast}
         disabled={disabled}
         onChoose={(next) => void setAppearance({ contrast: next })}
+      />
+      <ChoiceChips
+        label={text.motionLabel}
+        options={MOTIONS}
+        names={text.motions}
+        value={motion}
+        disabled={disabled}
+        onChoose={(next) => void setAppearance({ motion: next })}
       />
     </section>
   );

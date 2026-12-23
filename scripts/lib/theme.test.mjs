@@ -63,9 +63,10 @@ describe('renk takımları', () => {
   });
 
   it('görünüm öznitelikleri yalnızca bilinen değerleri alır', () => {
-    const used = new Set(themeCss.match(/\[data-(?:theme|contrast|text)[^\]]*\]/g));
+    const used = new Set(themeCss.match(/\[data-(?:theme|contrast|text|motion)[^\]]*\]/g));
     expect([...used].sort()).toEqual([
       "[data-contrast='high']",
+      "[data-motion='reduced']",
       "[data-text='large']",
       "[data-text='largest']",
       "[data-theme='dark']",
@@ -122,15 +123,43 @@ describe('yazı ölçeği', () => {
 });
 
 describe('hareket', () => {
+  const media = '@media (prefers-reduced-motion: reduce)';
+  const phoneRules = () => readRules().filter((item) => item.parents.includes(media));
+  const appRules = () => readRules().filter((item) => item.selector.includes('data-motion'));
+
   it('telefonda hareket azaltılmışsa bütün öğelerde canlandırma ve geçiş süresi sıfıra yakındır, kaydırma anidir', () => {
-    const media = '@media (prefers-reduced-motion: reduce)';
-    const rule = readRules().find((item) => item.parents.at(-1) === media);
-    expect(rule?.selector).toBe('*, ::before, ::after, ::backdrop');
-    expect(rule?.declarations).toEqual({
+    expect(phoneRules()).toHaveLength(1);
+    const [rule] = phoneRules();
+    expect(rule.selector).toBe('*, ::before, ::after, ::backdrop');
+    expect(rule.declarations).toEqual({
       'animation-duration': '0.01ms !important',
       'animation-iteration-count': '1 !important',
       'transition-duration': '0.01ms !important',
       'scroll-behavior': 'auto !important',
     });
+  });
+
+  it('“Azalt” seçiliyken aynı bildirimler kök öğeye ve içindeki her şeye uygulanır', () => {
+    expect(appRules()).toHaveLength(1);
+    const [rule] = appRules();
+    const root = ":root[data-motion='reduced']";
+    expect(rule.selector.split(', ')).toEqual([root, `${root} *`, `${root} ::before`, `${root} ::after`, `${root} ::backdrop`]);
+    expect(rule.parents).toEqual(['@layer base']);
+    expect(rule.declarations).toEqual(phoneRules()[0].declarations);
+  });
+
+  it('uygulamadaki “Olağan” telefonun azaltma kuralını kaldırmaz: kural hiçbir özniteliğe bakmaz', () => {
+    expect(phoneRules()[0].parents).toEqual(['@layer base', media]);
+    expect(themeCss).not.toMatch(/data-motion='normal'|:not\(\[data-motion|no-preference/);
+  });
+
+  it('tek canlandırma mühür basışıdır: 250 ms, bir kez, 1,25’ten 1’e, yüzde 20’den 100’e', () => {
+    const theme = ruleOf('@theme');
+    expect(Object.keys(theme).filter((name) => name.startsWith('--animate-'))).toEqual(['--animate-stamp-press']);
+    expect(theme['--animate-stamp-press']).toBe('stamp-press 250ms ease-out');
+    const frames = ['@theme', '@keyframes stamp-press'];
+    expect(readRules().filter(({ parents }) => parents.at(-1) === frames[1]).map(({ selector }) => selector)).toEqual(['from', 'to']);
+    expect(ruleOf('from', frames)).toEqual({ opacity: '0.2', transform: 'scale(1.25)' });
+    expect(ruleOf('to', frames)).toEqual({ opacity: '1', transform: 'scale(1)' });
   });
 });

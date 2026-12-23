@@ -63,34 +63,39 @@ describe('resolveAppearance', () => {
     ['system', false, 'light'],
     ['system', true, 'dark'],
   ] as const)('seçim %s, telefon koyu: %s → %s', (theme, systemDark, expected) => {
-    expect(resolveAppearance({ theme, textSize: 'large', contrast: 'high' }, systemDark)).toEqual({
+    expect(resolveAppearance({ theme, textSize: 'large', contrast: 'high', motion: 'normal' }, systemDark)).toEqual({
       theme: expected,
       textSize: 'large',
       contrast: 'high',
+      motion: 'normal',
     });
+  });
+
+  it('hareket seçimi olduğu gibi geçer', () => {
+    expect(resolveAppearance({ ...DEFAULT_APPEARANCE, motion: 'reduced' }, true).motion).toBe('reduced');
   });
 });
 
 describe('applyAppearance', () => {
   it('öznitelikleri yazar, varsayılana dönünce kaldırır', () => {
     const { root, attributes } = fakeRoot();
-    applyAppearance({ theme: 'dark', contrast: 'high', textSize: 'largest' }, root, () => 'renk');
+    applyAppearance({ theme: 'dark', contrast: 'high', textSize: 'largest', motion: 'normal' }, root, () => 'renk');
     expect(attributes()).toEqual({ 'data-theme': 'dark', 'data-contrast': 'high', 'data-text': 'largest' });
-    applyAppearance({ theme: 'light', contrast: 'normal', textSize: 'large' }, root, () => 'renk');
+    applyAppearance({ theme: 'light', contrast: 'normal', textSize: 'large', motion: 'normal' }, root, () => 'renk');
     expect(attributes()).toEqual({ 'data-text': 'large' });
-    applyAppearance({ theme: 'light', contrast: 'normal', textSize: 'normal' }, root, () => 'renk');
+    applyAppearance({ theme: 'light', contrast: 'normal', textSize: 'normal', motion: 'normal' }, root, () => 'renk');
     expect(attributes()).toEqual({});
   });
 
   it('theme-color etiketine, öznitelikler yazıldıktan sonra okunan zemin rengini yazar', () => {
     const { root, meta, attributes } = fakeRoot();
-    applyAppearance({ theme: 'dark', contrast: 'normal', textSize: 'normal' }, root, () => ` okunan-${attributes()['data-theme']} `);
+    applyAppearance({ theme: 'dark', contrast: 'normal', textSize: 'normal', motion: 'normal' }, root, () => ` okunan-${attributes()['data-theme']} `);
     expect(meta.content).toBe('okunan-dark');
   });
 
   it('zemin rengi okunamazsa etiket eski hâliyle kalır', () => {
     const { root, meta } = fakeRoot();
-    applyAppearance({ theme: 'dark', contrast: 'normal', textSize: 'normal' }, root, () => '');
+    applyAppearance({ theme: 'dark', contrast: 'normal', textSize: 'normal', motion: 'normal' }, root, () => '');
     expect(meta.content).toBe('#ilk');
   });
 });
@@ -125,6 +130,16 @@ describe('bindAppearance', () => {
     bindAppearance(controller, deps);
     void controller.setAppearance({ contrast: 'high' });
     expect(attributes()).toEqual({ 'data-theme': 'dark', 'data-contrast': 'high' });
+  });
+
+  it('yalnızca hareket değişince uygulanır; “Olağan”a dönünce öznitelik kalkar, çubuklara dokunulmaz', () => {
+    const { deps, controller, attributes, setStyle } = setup({ theme: 'dark' });
+    bindAppearance(controller, deps);
+    void controller.setAppearance({ motion: 'reduced' });
+    expect(attributes()).toEqual({ 'data-theme': 'dark', 'data-motion': 'reduced' });
+    void controller.setAppearance({ motion: 'normal' });
+    expect(attributes()).toEqual({ 'data-theme': 'dark' });
+    expect(setStyle).toHaveBeenCalledTimes(1);
   });
 
   it('görünümü değiştirmeyen ayar yazımı çubukları yeniden biçimlemez', async () => {

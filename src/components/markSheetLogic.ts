@@ -6,6 +6,7 @@ import {
   getEntry,
   hasVenueVisit,
   isValidMarkDate,
+  isVisited,
   lastRating,
   latestVisit,
   visitCount,
@@ -97,6 +98,11 @@ export function markVenueOnClose(
   if (inAtlas && showsVenueBox(api.journal, where.venue, date)) {
     api.setVisitVenue(type, id, view.index, where.venue, true);
   }
+}
+
+// Kayda bu iki defter arasında ilk kez gidilmiş mi.
+export function isFirstVisit(before: Journal, after: Journal, type: RecordType, id: string): boolean {
+  return !isVisited(before, type, id) && isVisited(after, type, id);
 }
 
 // Çift dokunuşun ikincisi yeni açılan sayfaya, forma ya da yer değiştiren düğmeye düşebilir: düğmeler ve dış

@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { IntroProvider } from './components/Intro';
 import { MarkSheetProvider } from './components/MarkSheet';
+import { Screen, ScreenHeader } from './components/Screen';
 import { provinces } from './data/provinces';
 import { registerBackButton } from './lib/backButton';
 import { JournalProvider } from './lib/journal/react';
@@ -105,6 +106,16 @@ function CurrentScreen() {
   const province = provinces.find((item) => item.plate === route.plate);
   if (!province) {
     return <ProvincesScreen />;
+  }
+  // Geçici: ilin pasaport sayfası yazılana kadar yalnızca adı.
+  if (route.name === 'passportProvince') {
+    return (
+      <Screen nav="journal">
+        <ScreenHeader>
+          <h1 className="font-serif text-title font-semibold text-ink">{province.name}</h1>
+        </ScreenHeader>
+      </Screen>
+    );
   }
   if (route.name === 'province') {
     return <ProvinceScreen province={province} section={route.section} />;

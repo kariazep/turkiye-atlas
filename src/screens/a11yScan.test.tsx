@@ -3,6 +3,7 @@ import { act, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { mount, page } from './dom.testHelper';
+import { CelebrationSheet } from '../components/CelebrationSheet';
 import { FilterSheet } from '../components/FilterSheet';
 import { IntroProvider } from '../components/Intro';
 import { DeleteVisit, MarkSheetProvider } from '../components/MarkSheet';
@@ -23,7 +24,7 @@ import { FROM_FIRST } from '../lib/itinerary.sample.testHelper';
 import { LocationProvider } from '../lib/location/react';
 import { emptyZoom } from '../lib/map/zoom';
 import { MapViewProvider, createMapViewStore, type CorridorChoices } from '../lib/mapViewState';
-import { EMPTY_PREFS, type Prefs } from '../lib/prefs/prefs';
+import { DEFAULT_APPEARANCE, EMPTY_PREFS, type Prefs } from '../lib/prefs/prefs';
 import { PrefsProvider } from '../lib/prefs/react';
 import { ProvinceViewProvider, createProvinceViewStore } from '../lib/provinceViewState';
 import type { ProvinceSort } from '../lib/provinceSort';
@@ -287,6 +288,8 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ['il ve komşuları, boş defter', draw(<MapScreen />, { journal: emptyJournal, mapProvince: 77 })],
   ],
   itinerary: ROTAM,
+  // Ekranı henüz yok; adresi kutlama açar.
+  passportProvince: [],
   corridor: [
     ['seçimsiz', draw(<CorridorScreen />)],
     ['sonuçlu', draw(<CorridorScreen />, { corridor: CORRIDOR })],
@@ -339,9 +342,10 @@ const SCREENS: Record<Route['name'], Case[]> = {
     [
       'koyu, en büyük, yüksek kontrast',
       draw(<SettingsScreen />, {
-        prefs: { schemaVersion: 1, appearance: { theme: 'dark', textSize: 'largest', contrast: 'high' }, introSeen: true },
+        prefs: { schemaVersion: 1, appearance: { theme: 'dark', textSize: 'largest', contrast: 'high', motion: 'normal' }, introSeen: true },
       }),
     ],
+    ['hareket azaltılmış', draw(<SettingsScreen />, { prefs: { schemaVersion: 1, appearance: { ...DEFAULT_APPEARANCE, motion: 'reduced' } } })],
   ],
   sources: [['liste', draw(<SourcesScreen />)]],
   whatsnew: [['liste', draw(<WhatsNewScreen />)]],
@@ -394,6 +398,24 @@ const SHEETS: Case[] = [
       sheet: formOf('lezzet', FOOD, false, true),
     }),
   ],
+];
+
+// Kutlama açıldığı ekranla birlikte çizilir; adı en uzun il.
+const celebration = (date: string | undefined) =>
+  draw(
+    <>
+      <JournalScreen />
+      <CelebrationSheet
+        celebration={{ plate: 46, date, places: 5, foods: 3, stamps: 81 }}
+        now={() => 0}
+        onClosing={() => {}}
+        onClosed={() => {}}
+      />
+    </>,
+  );
+const CELEBRATIONS: Case[] = [
+  ['tarihli damga', celebration('2026-12-22')],
+  ['tarihsiz damga', celebration(undefined)],
 ];
 
 // Süzgeçler sayfası: gerçek istemciyle, Ara'daki düğmesinden açılır (gerçek verinin kapsamı).
@@ -504,6 +526,7 @@ const named = (group: string, cases: Case[]): Case[] => cases.map(([state, root]
 const FULL: Case[] = [
   ...Object.entries(SCREENS).flatMap(([name, cases]) => named(name, cases)),
   ...named('işaret sayfası', SHEETS),
+  ...named('kutlama', CELEBRATIONS),
   ...named('Süzgeçler sayfası', FILTER_SHEETS),
   ...named('durak seçimi sayfası', STOP_SHEETS),
   ...named('tanıtım', INTRO),
@@ -517,7 +540,7 @@ const texts = (name: string, tag: string) => descendants(rootOf(name)).filter((i
 describe('taranan ekranlar', () => {
   it('durumlar beklenen içeriği çizer: görünüm çipleri, yardım bağlantıları, tanıtım düğmeleri ve formlar taramadadır', () => {
     const { appearance, help } = strings.settings;
-    const chips = [appearance.themes, appearance.textSizes, appearance.contrasts].flatMap((names) => Object.values(names));
+    const chips = [appearance.themes, appearance.textSizes, appearance.contrasts, appearance.motions].flatMap((names) => Object.values(names));
     for (const state of ['settings: ayarlar okunmadı', 'settings: ayarlar okundu']) {
       expect(texts(state, 'button')).toEqual(expect.arrayContaining([...chips, help.introButton]));
       expect(texts(state, 'a')).toEqual(expect.arrayContaining([help.guideLink, help.faqLink]));
@@ -547,6 +570,21 @@ describe('taranan ekranlar', () => {
     expect(texts('nearby: süzgeçle boş', 'p')).toContain('20 KM İÇİNDE 0 KAYIT');
     const missing = SCREENS.record.filter(([state]) => texts(`record: ${state}`, 'h1')[0] === strings.record.notFoundTitle);
     expect(missing.map(([state]) => state)).toEqual(['bulunamadı']);
+  });
+
+  it('kutlama: damga, başlık ve iki düğme; Ayarlar’da “Azalt” seçili durum taramadadır', () => {
+    const { celebration: text, settings } = strings;
+    for (const [state] of CELEBRATIONS) {
+      const sheet = descendants(rootOf(`kutlama: ${state}`)).find(({ tag }) => tag === 'dialog') as Element;
+      const inside = (wanted: string) => descendants(sheet).filter(({ tag }) => tag === wanted);
+      expect(inside('h2').map(textOf)).toEqual([text.title('Kahramanmaraş')]);
+      expect(inside('button').map(textOf)).toEqual([text.openPassport, text.close]);
+      expect(inside('svg').map(({ attrs }) => attrs['aria-hidden'])).toEqual(['true']);
+      // Alt yaydaki tarih yalnızca tarihli damgada vardır.
+      expect(inside('text').some((letter) => /\d/.test(textOf(letter))), state).toBe(state === 'tarihli damga');
+    }
+    const pressed = descendants(rootOf('settings: hareket azaltılmış')).filter(({ attrs }) => attrs['aria-pressed'] === 'true');
+    expect(pressed.map(textOf)).toContain(settings.appearance.motions.reduced);
   });
 
   it('Ara: yazmadan önceki bölümler, seçili süzgeçler, sonuç grupları ve “daha göster” taramadadır', () => {

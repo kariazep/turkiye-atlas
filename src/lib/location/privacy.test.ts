@@ -21,10 +21,12 @@ function importsOf(code: string): string[] {
 // Faz 13'te eklenen, ekran olmayan modüller; konum gerekiyorsa işleve dışarıdan verilir.
 const PURE_MODULES = [
   '/src/components/BottomSheet.tsx',
+  '/src/components/CelebrationSheet.tsx',
   '/src/components/KindStatusChips.tsx',
   '/src/components/MapView.tsx',
   '/src/components/Stamp.tsx',
   '/src/components/ViewToggle.tsx',
+  '/src/components/celebrationLogic.ts',
   '/src/components/filterText.ts',
   '/src/components/map/MapGround.tsx',
   '/src/components/map/MapLegend.tsx',

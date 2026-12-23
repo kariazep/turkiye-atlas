@@ -2,18 +2,19 @@
 // uygulanması. Renk değerleri yalnızca src/theme.css'tedir; burada yalnızca okunur.
 import { Capacitor, SystemBars, SystemBarsStyle } from '@capacitor/core';
 import type { PrefsController } from './prefs/controller';
-import { appearanceOf, type Appearance, type Contrast, type TextSize } from './prefs/prefs';
+import { appearanceOf, type Appearance, type Contrast, type Motion, type TextSize } from './prefs/prefs';
 
 export interface ResolvedAppearance {
   theme: 'light' | 'dark';
   contrast: Contrast;
   textSize: TextSize;
+  motion: Motion;
 }
 
 // systemDark: telefonun tercihi; yalnızca tema "system" iken etkilidir.
 export function resolveAppearance(appearance: Appearance, systemDark: boolean): ResolvedAppearance {
-  const { theme, contrast, textSize } = appearance;
-  return { theme: theme === 'system' ? (systemDark ? 'dark' : 'light') : theme, contrast, textSize };
+  const { theme, contrast, textSize, motion } = appearance;
+  return { theme: theme === 'system' ? (systemDark ? 'dark' : 'light') : theme, contrast, textSize, motion };
 }
 
 // <html> öğesinin kullanılan yüzü; testler küçük bir taklit verir.
@@ -26,6 +27,7 @@ export function applyAppearance(resolved: ResolvedAppearance, root: AppearanceRo
     ['data-theme', resolved.theme, 'light'],
     ['data-contrast', resolved.contrast, 'normal'],
     ['data-text', resolved.textSize, 'normal'],
+    ['data-motion', resolved.motion, 'normal'],
   ];
   for (const [name, value, initial] of attributes) {
     if (value === initial) {
@@ -77,7 +79,13 @@ export function bindAppearance(controller: Pick<PrefsController, 'getState' | 's
   function update() {
     const next = resolveAppearance(appearanceOf(controller.getState()), deps.systemDark.matches);
     // Ayarların başka alanı (ör. son yedek) değişince yapılacak iş yoktur.
-    if (applied && next.theme === applied.theme && next.contrast === applied.contrast && next.textSize === applied.textSize) {
+    if (
+      applied &&
+      next.theme === applied.theme &&
+      next.contrast === applied.contrast &&
+      next.textSize === applied.textSize &&
+      next.motion === applied.motion
+    ) {
       return;
     }
     const themeChanged = next.theme !== applied?.theme;

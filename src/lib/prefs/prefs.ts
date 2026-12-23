@@ -17,22 +17,27 @@ export interface BackupRecord {
 export const THEMES = ['light', 'dark', 'system'] as const;
 export const TEXT_SIZES = ['normal', 'large', 'largest'] as const;
 export const CONTRASTS = ['normal', 'high'] as const;
+export const MOTIONS = ['normal', 'reduced'] as const;
 
 // "system": telefonun tercihi (lib/appearance.ts çözer).
 export type ThemeChoice = (typeof THEMES)[number];
 export type TextSize = (typeof TEXT_SIZES)[number];
 export type Contrast = (typeof CONTRASTS)[number];
+// "normal" telefonun "animasyonları kaldır" ayarını geri açmaz (theme.css).
+export type Motion = (typeof MOTIONS)[number];
 
 export interface Appearance {
   readonly theme: ThemeChoice;
   readonly textSize: TextSize;
   readonly contrast: Contrast;
+  readonly motion: Motion;
 }
 
 export const DEFAULT_APPEARANCE: Appearance = Object.freeze({
   theme: THEMES[0],
   textSize: TEXT_SIZES[0],
   contrast: CONTRASTS[0],
+  motion: MOTIONS[0],
 });
 
 // Son aramalar: en çok bu kadar metin, her biri kırpılmış ve bu uzunluklar arasında (karakter).
@@ -43,7 +48,7 @@ export const MAX_RECENT_LENGTH = 60;
 export interface Prefs {
   readonly schemaVersion: 1;
   readonly backup?: BackupRecord;
-  // Üç değer de varsayılansa yoktur; okurken appearanceOf kullanılır.
+  // Bütün değerler varsayılansa yoktur; okurken appearanceOf kullanılır.
   readonly appearance?: Appearance;
   // İlk açılış tanıtımı görüldü.
   readonly introSeen?: true;
@@ -70,7 +75,8 @@ export function withAppearance(prefs: Prefs, appearance: Appearance): Prefs {
   const isDefault =
     appearance.theme === DEFAULT_APPEARANCE.theme &&
     appearance.textSize === DEFAULT_APPEARANCE.textSize &&
-    appearance.contrast === DEFAULT_APPEARANCE.contrast;
+    appearance.contrast === DEFAULT_APPEARANCE.contrast &&
+    appearance.motion === DEFAULT_APPEARANCE.motion;
   if (isDefault) {
     delete next.appearance;
   }
@@ -168,6 +174,7 @@ function parseAppearance(value: unknown): Appearance {
     theme: oneOf(value.theme, THEMES),
     textSize: oneOf(value.textSize, TEXT_SIZES),
     contrast: oneOf(value.contrast, CONTRASTS),
+    motion: oneOf(value.motion, MOTIONS),
   };
 }
 

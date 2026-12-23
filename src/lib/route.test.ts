@@ -116,6 +116,19 @@ describe('parseRoute / formatRoute', () => {
   });
 });
 
+describe('il pasaport sayfası rotası', () => {
+  it('plaka il adresindeki kuralla okunur; geçersiz adres ana ekrana düşer', () => {
+    for (const plate of [1, 9, 23, 81]) {
+      const route: Route = { name: 'passportProvince', plate };
+      expect(formatRoute(route)).toBe(`#/pasaport/${plate}`);
+      expect(parseRoute(formatRoute(route))).toEqual(route);
+    }
+    for (const hash of ['#/pasaport/0', '#/pasaport/82', '#/pasaport/023', '#/pasaport/', '#/pasaport/23/', '#/pasaport/23/yer', '#/pasaport/abc']) {
+      expect(parseRoute(hash), hash).toEqual(NEARBY);
+    }
+  });
+});
+
 describe('Defterim rotası', () => {
   it('#/defterim ayrıştırılır ve yazılır', () => {
     expect(parseRoute('#/defterim')).toEqual({ name: 'journal' });
