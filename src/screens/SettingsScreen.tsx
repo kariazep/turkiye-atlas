@@ -12,7 +12,7 @@ import { useOwnDrafts } from '../lib/ownDrafts';
 import { restoreAndRecord, takeBackup } from '../lib/prefs/backupActions';
 import { CONTRASTS, MOTIONS, TEXT_SIZES, THEMES, appearanceOf } from '../lib/prefs/prefs';
 import { usePrefs } from '../lib/prefs/react';
-import { FAQ_ROUTE, HELP_ROUTE, SOURCES_ROUTE, WHATS_NEW_ROUTE } from '../lib/route';
+import { EXPORT_ROUTE, FAQ_ROUTE, HELP_ROUTE, SOURCES_ROUTE, WHATS_NEW_ROUTE } from '../lib/route';
 import { formatDateTr } from '../lib/turkish';
 import { appVersion } from '../lib/version';
 import { strings } from '../strings';
@@ -39,7 +39,7 @@ type RestoreState =
   | { kind: 'reading' }
   | { kind: 'confirm' | 'working'; parsed: ParsedJournalFile };
 
-// "Ayarlar": yedek al, geri yükle, görünüm, yardım, kaynaklar, yenilikler ve sürüm. Alt gezinmede sekme değildir (hiçbir sekme etkin değil);
+// "Ayarlar": yedek al, geri yükle, dışa aktar, görünüm, yardım, kaynaklar, yenilikler ve sürüm. Alt gezinmede sekme değildir (hiçbir sekme etkin değil);
 // üst satırdaki dişliyle açılır. Son yedeğin günü cihaz ayarlarında durur; durum metinleri yalnızca ekran açıkken kalır.
 export function SettingsScreen() {
   const journal = useJournal();
@@ -167,6 +167,12 @@ export function SettingsScreen() {
           />
         ) : null}
         <Status line={restoreStatus} />
+      </section>
+      <section className="flex flex-col gap-1 border-t border-divider px-margin pt-5 pb-5">
+        <LabelLine>{strings.settings.exportLabel}</LabelLine>
+        <Link to={EXPORT_ROUTE} className="inline-flex min-h-touch items-center font-sans text-body font-semibold text-accent">
+          {strings.exports.title}
+        </Link>
       </section>
       <AppearanceSection />
       <HelpSection />

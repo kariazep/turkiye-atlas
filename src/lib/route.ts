@@ -27,6 +27,8 @@
 // #/yarisma                  → Yarışma (atlasın kayıtlarından 10 soru)
 // #/ara                      → Arama
 // #/ayarlar                  → Ayarlar (yedek, geri yükleme, sürüm)
+// #/aktar                    → Dışa aktarma (tablo ve harita noktaları)
+// #/aktar/<küme>             → Dışa aktarma, harita noktalarının o kümesiyle (kümeler: export/setIds.ts)
 // #/kaynaklar                → Kaynaklar (veri kaynakları ve lisans atıfları)
 // #/yenilikler               → Yenilikler (sürüm geçmişi)
 // #/yardim                   → Nasıl kullanılır (kullanım kılavuzu)
@@ -79,6 +81,7 @@ export type Route =
   | { name: 'quiz' }
   | { name: 'search' }
   | { name: 'settings' }
+  | { name: 'export'; set?: string }
   | { name: 'sources' }
   | { name: 'whatsnew' }
   | { name: 'help' }
@@ -104,6 +107,7 @@ export const OWN_NEW_ROUTE: Route = Object.freeze({ name: 'ownNew' });
 export const QUIZ_ROUTE: Route = Object.freeze({ name: 'quiz' });
 export const SEARCH_ROUTE: Route = Object.freeze({ name: 'search' });
 export const SETTINGS_ROUTE: Route = Object.freeze({ name: 'settings' });
+export const EXPORT_ROUTE: Route = Object.freeze({ name: 'export' });
 export const SOURCES_ROUTE: Route = Object.freeze({ name: 'sources' });
 export const WHATS_NEW_ROUTE: Route = Object.freeze({ name: 'whatsnew' });
 export const HELP_ROUTE: Route = Object.freeze({ name: 'help' });
@@ -222,6 +226,9 @@ export function parseRoute(hash: string): Route {
   if (raw === '/ayarlar') {
     return SETTINGS_ROUTE;
   }
+  if (raw === '/aktar') {
+    return EXPORT_ROUTE;
+  }
   if (raw === '/kaynaklar') {
     return SOURCES_ROUTE;
   }
@@ -263,6 +270,11 @@ export function parseRoute(hash: string): Route {
   if (parts[0] === 'liste' && parts.length === 2) {
     const listId = decodeId(parts[1]);
     return listId === undefined ? NEARBY_ROUTE : { name: 'list', id: listId };
+  }
+  // Boş ya da okunamayan küme de ekranı açar: ekran bilinmeyen kümede olduğu gibi ilk kümeyi gösterir.
+  if (parts[0] === 'aktar' && parts.length === 2) {
+    const set = decodeId(parts[1]);
+    return set === undefined ? EXPORT_ROUTE : { name: 'export', set };
   }
   if (parts[0] === 'yerim' && parts.length === 3 && (parts[1] === 'yer' || parts[1] === 'mekan')) {
     const ownId = decodeId(parts[2]);
@@ -354,6 +366,8 @@ export function formatRoute(route: Route): string {
       return '#/ara';
     case 'settings':
       return '#/ayarlar';
+    case 'export':
+      return route.set === undefined ? '#/aktar' : `#/aktar/${encodeURIComponent(route.set)}`;
     case 'sources':
       return '#/kaynaklar';
     case 'whatsnew':
@@ -384,6 +398,7 @@ export function parentRoute(route: Route): Route {
     case 'itinerary':
     case 'cardMap':
       return MAP_ROUTE;
+    case 'export':
     case 'sources':
     case 'whatsnew':
     case 'help':

@@ -3,6 +3,7 @@ import { Counter } from '../../components/Counter';
 import { ShareSection } from '../../components/ShareSection';
 import { useCloseGuard } from '../../components/useCloseGuard';
 import { useLostFocusRescue } from '../../components/useLostFocusRescue';
+import { tripSetId } from '../../lib/export/setIds';
 import type { Journal } from '../../lib/journal/model';
 import { useEditableJournal } from '../../lib/journal/react';
 import { undatedRecordCount, type TripSummary } from '../../lib/journal/trips';
@@ -10,6 +11,7 @@ import { Link } from '../../lib/navigation';
 import { useAtlas } from '../../lib/useAtlas';
 import { strings } from '../../strings';
 import { OUTLINE_BUTTON } from '../itinerary/buttonClasses';
+import { PointsLink } from '../export/PointsLink';
 import { TripDays } from './TripDays';
 import { TripRouteLink } from './TripRouteLink';
 import { UndatedSheet } from './UndatedSheet';
@@ -36,6 +38,7 @@ export function TripBody({ journal, summary }: TripBodyProps) {
           <Link to={{ name: 'cardTrip', id: summary.id }} className={OUTLINE_BUTTON}>
             {strings.card.fromSection}
           </Link>
+          {summary.places + summary.venues > 0 ? <PointsLink set={tripSetId(summary.id)} /> : null}
         </ShareSection>
       ) : null}
     </>

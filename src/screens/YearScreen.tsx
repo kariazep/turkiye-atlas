@@ -12,6 +12,7 @@ import { useCloseGuard } from '../components/useCloseGuard';
 import { useLostFocusRescue } from '../components/useLostFocusRescue';
 import { atlasByPlate } from '../data/atlas/index.ts';
 import { provinces } from '../data/provinces';
+import { yearSetId } from '../lib/export/setIds';
 import { yearOf } from '../lib/journal/dates';
 import { goalOf, type Journal, type Rating } from '../lib/journal/model';
 import { useReadableJournal } from '../lib/journal/react';
@@ -21,6 +22,7 @@ import { formatDateTr } from '../lib/turkish';
 import { useAtlas } from '../lib/useAtlas';
 import { useToday } from '../lib/useToday';
 import { strings } from '../strings';
+import { PointsLink } from './export/PointsLink';
 import { OUTLINE_BUTTON } from './itinerary/buttonClasses';
 import { statusTags, withOwnMeta } from './recordText';
 import { GoalSheet } from './year/GoalSheet';
@@ -193,6 +195,7 @@ function Summary({ summary, thisYear }: { summary: YearSummary; thisYear: boolea
         <Link to={{ name: 'cardYear', year }} className={OUTLINE_BUTTON}>
           {strings.card.fromSection}
         </Link>
+        {places + venues > 0 ? <PointsLink set={yearSetId(year)} /> : null}
         <Link to={{ name: 'bookYear', year }} className={OUTLINE_BUTTON}>
           {strings.book.fromYear}
         </Link>

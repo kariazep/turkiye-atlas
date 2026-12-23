@@ -1,6 +1,6 @@
 // Uçtan uca ekran testlerinin ortak düzeneği: birkaç ekran, bellekteki defter ve ayar dosyası, dokunma ve yazma. Gerçek
 // react-dom istemcisi küçük bir DOM taklidiyle çalışır. Kullanan test dosyası ilçe çizimlerini kendisi taklit eder.
-import { act } from 'react';
+import { act, type ReactNode } from 'react';
 import { afterEach, beforeEach, expect, vi } from 'vitest';
 import { FakeNode, mount, page } from './dom.testHelper';
 import { MarkSheetProvider } from '../components/MarkSheet';
@@ -17,6 +17,7 @@ import { PREFS_FILE, createPrefsController } from '../lib/prefs/controller';
 import { PrefsProvider } from '../lib/prefs/react';
 import type { SavedRoute } from '../lib/prefs/savedRoute';
 import { SearchProvider } from '../lib/searchState';
+import { ExportScreen } from './ExportScreen';
 import { ItineraryScreen } from './ItineraryScreen';
 import { JournalScreen } from './JournalScreen';
 import { ListScreen } from './ListScreen';
@@ -24,9 +25,11 @@ import { OwnPlaceScreen } from './OwnPlaceScreen';
 import { ProvinceScreen } from './ProvinceScreen';
 import { RecordScreen } from './RecordScreen';
 import { SearchScreen } from './SearchScreen';
+import { SettingsScreen } from './SettingsScreen';
 import { TripRouteScreen } from './TripRouteScreen';
 import { TripScreen } from './TripScreen';
 import { TripsScreen } from './TripsScreen';
+import { YearScreen } from './YearScreen';
 
 let cleanup: (() => void)[] = [];
 
@@ -63,6 +66,12 @@ function Current() {
       return <TripScreen key={route.id} id={route.id} />;
     case 'tripRoute':
       return <TripRouteScreen key={route.id} id={route.id} />;
+    case 'year':
+      return <YearScreen year={route.year} />;
+    case 'settings':
+      return <SettingsScreen />;
+    case 'export':
+      return <ExportScreen set={route.set} />;
     default:
       return <JournalScreen />;
   }
@@ -73,30 +82,35 @@ interface World {
   notice?: JournalNotice;
   // Rotam.
   route?: SavedRoute;
+  // Ekranları saran ek sağlayıcı (ör. bellekteki konum).
+  around?: (app: ReactNode) => ReactNode;
 }
 
 // Uygulamayı verilen adreste, bellekteki dosyalarla açar.
-export async function openApp(hash: string, { journal = EMPTY_JOURNAL, notice, route }: World = {}) {
+export async function openApp(hash: string, { journal = EMPTY_JOURNAL, notice, route, around = (app) => app }: World = {}) {
   const prefsFile = createMemoryAdapter({ [PREFS_FILE]: JSON.stringify({ schemaVersion: 1, introSeen: true, route }) });
   const prefs = createPrefsController(prefsFile);
   await prefs.load();
   const files = createMemoryAdapter();
   const controller = createJournalController({ storage: createJournalStorage(files), initialState: readyState(journal, notice) });
+  const app = (
+    <SearchProvider>
+      <OwnDraftProvider>
+        <JournalViewProvider>
+          <NavigationProvider>
+            <MarkSheetProvider>
+              <Current />
+              <UndoBar />
+            </MarkSheetProvider>
+          </NavigationProvider>
+        </JournalViewProvider>
+      </OwnDraftProvider>
+    </SearchProvider>
+  );
   const unmount = mount(
     <JournalProvider controller={controller}>
       <PrefsProvider controller={prefs}>
-        <SearchProvider>
-          <OwnDraftProvider>
-            <JournalViewProvider>
-              <NavigationProvider>
-                <MarkSheetProvider>
-                  <Current />
-                  <UndoBar />
-                </MarkSheetProvider>
-              </NavigationProvider>
-            </JournalViewProvider>
-          </OwnDraftProvider>
-        </SearchProvider>
+        {around(app)}
       </PrefsProvider>
     </JournalProvider>,
     hash,
