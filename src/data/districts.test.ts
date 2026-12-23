@@ -99,8 +99,11 @@ describe('ilçe çizimi okuyucusu', () => {
   it('depodaki her ilçe dosyası geçerlidir ve okuyucudan yüklenir', async () => {
     const files = import.meta.glob<unknown>('./districts/*.json', { eager: true, import: 'default' });
     const plates = Object.keys(files).map((path) => Number(/(\d+)\.json$/.exec(path)?.[1]));
+    expect(plates.length).toBeGreaterThan(0);
     for (const [index, data] of Object.values(files).entries()) {
-      expect(() => parseDistrictMap(data, plates[index])).not.toThrow();
+      const map = parseDistrictMap(data, plates[index]);
+      // Adlar tekildir: iki ilçe aynı adı taşırsa kayıt yanlış ilçede görünebilir.
+      expect(new Set(map.districts.map(({ name }) => name)).size, `plaka ${map.plate}`).toBe(map.districts.length);
     }
     for (const { plate } of provinces) {
       const map = await loadDistricts(plate);

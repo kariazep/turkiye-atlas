@@ -75,7 +75,7 @@ describe('runOverpassQuery', () => {
     expect(waits).toEqual([30_000, 60_000]);
     expect(calls.map((call) => call.url)).toEqual([MAIN, MAIN, MAIN, BACKUP]);
     expect(logs.some((line) => line.includes('ana.example') && line.includes('HTTP 502') && line.includes('30 sn'))).toBe(true);
-    expect(logs).toContain('ana.example vazgeçildi: HTTP 502; sıradaki sunucu deneniyor.');
+    expect(logs).toContain('ana.example vazgeçildi: HTTP 502: at capacity; sıradaki sunucu deneniyor.');
   });
 
   it('200 yanıtındaki "runtime error" notunda aynı sunucuda yeniden denemez, sıradakine geçer', async () => {
@@ -111,6 +111,46 @@ describe('runOverpassQuery', () => {
     const { promise } = run(fetchImpl, sleepImpl);
     await expect(promise).rejects.toThrow(/ana\.example: HTTP 400.*yedek\.example: yanıt JSON değil/);
     expect(waits).toEqual([]);
+  });
+
+  it('HTML hata sayfasından etiketleri ayıklar, sunucunun "Error" iletisini nedene yazar', async () => {
+    const page = (...errors) => `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+  <meta http-equiv="content-type" content="text/html; charset=utf-8" lang="en"/>
+  <title>OSM3S Response</title>
+</head>
+<body>
+
+<p>The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.</p>
+${errors.map((error) => `<p><strong style="color:#FF0000">Error</strong>: ${error} </p>`).join('\n')}
+
+</body>
+</html>`;
+    const { fetchImpl, calls } = fakeFetch({
+      [MAIN]: [reply(504, page('runtime error: open64: 0 Success\n /osm3s_osm_base.')), reply(502, '<html><head><title>502</title></head><body><h1>502 Bad Gateway</h1></body></html>')],
+      [BACKUP]: [reply(200, page('line 3: parse error: &quot;;&quot; expected.', 'line 4: static error: a &lt; b &amp;lt;'))],
+    });
+    const { sleepImpl, waits } = fakeSleep();
+    const { promise, logs } = run(fetchImpl, sleepImpl, { retryWaitsMs: [30_000] });
+    await expect(promise).rejects.toThrow(
+      'ana.example: HTTP 502: 502 Bad Gateway | yedek.example: yanıt JSON değil: Error: line 3: parse error: ";" expected. Error: line 4: static error: a < b &lt;',
+    );
+    expect(logs[0]).toBe('Overpass ana.example: HTTP 504: Error: runtime error: open64: 0 Success /osm3s_osm_base.; 30 sn sonra yeniden denenecek (1/1).');
+    // Hata sayfası yeniden deneme kuralını değiştirmez: 504 yeniden denenir, JSON olmayan 200 denenmez.
+    expect(waits).toEqual([30_000]);
+    expect(calls.map((call) => call.url)).toEqual([MAIN, MAIN, BACKUP]);
+  });
+
+  it('hata gövdesi okunamazsa durum kodu yeter ve yeniden denenir', async () => {
+    const broken = { ok: false, status: 502, text: () => Promise.reject(new Error('bağlantı koptu')) };
+    const { fetchImpl } = fakeFetch({ [MAIN]: [broken, reply(200, OK)] });
+    const { sleepImpl } = fakeSleep();
+    const { promise, logs } = run(fetchImpl, sleepImpl);
+    expect((await promise).endpoint).toBe(MAIN);
+    expect(logs[0]).toContain('ana.example: HTTP 502; 30 sn');
   });
 
   it('bütün sunucular başarısızsa her iki sunucuyu da sayan bir hatayla reddeder', async () => {

@@ -3,7 +3,7 @@ Bu klasör, içerik hazırlarken başvurulan ham açık verileri tutar. Harita d
 - `osm/<plaka>.json`: OpenStreetMap'ten adlı ilgi noktaları.
 - `osm/<plaka>-aranan.txt`: OSM'de ada göre arama listesi (her satır bir düzenli ifade parçası; elle yazılır). İsteğe bağlıdır: yoksa yalnızca etiket sorgusu çalışır.
 - `wikidata/<plaka>.json`: Wikidata'dan koordinatlı öğeler.
-- `ilce/<plaka>.json`: ilçe sınırı çiziminin köken kaydı (OpenStreetMap veri zamanı, ilişki kimlikleri, ilçe sayısı, sadeleştirme eşiği, ayıklanan komşu ilçeler, uyarılar). Çizimin kendisi `src/data/districts/<plaka>.json`'dadır; ham geometri kaydedilmez.
+- `ilce/<plaka>.json`: ilçe sınırı çiziminin köken kaydı (OpenStreetMap veri zamanı, ilişki kimlikleri, ilçe sayısı, sadeleştirme eşiği, tutan sorgu biçimi, ayıklanan komşu ilçeler, uyarılar). Çizimin kendisi `src/data/districts/<plaka>.json`'dadır; ham geometri kaydedilmez.
 
 Dosya adlarında plaka baştaki sıfırsız yazılır (Ağrı: `osm/4.json`); ISO kodu iki hanelidir (`TR-04`).
 
@@ -15,7 +15,14 @@ Dosya adlarında plaka baştaki sıfırsız yazılır (Ağrı: `osm/4.json`); IS
 ## İlçe sınırları
 Aynı iş akışı `mode` kutusunda `ilce` seçilerek başlatılır; plakalar yine `plates` ile verilir. İlgi noktası ve Wikidata çekilmez. Her ilin sınırı (admin_level 4) ve ilçeleri (admin_level 6) çekilir, aynı işte sadeleştirilir ve başarılı iller tek kayıtla dala gönderilir. Bir ilçenin halkası kapanmıyorsa o il yazılmaz; neden günlükte, eksik iller iş sonunda listelenir ve yalnızca onlar yeniden çalıştırılır.
 
-Sadeleştirme eşiği (`scripts/lib/district-geometry.mjs`, `SIMPLIFY_TOLERANCE`) bütün illerde aynı olmalıdır; komşu illerin ortak sınırı ancak böyle iki çizimde aynı kalır. Eşik değişirse 81 il yeniden çekilir. Günlük, 0,15, 0,20 ve 0,25 birimde oluşacak boyutu yazar.
+Sadeleştirme eşiği (`scripts/lib/district-geometry.mjs`, `SIMPLIFY_TOLERANCE`) bütün illerde aynı olmalıdır; komşu illerin ortak sınırı ancak böyle iki çizimde aynı kalır. Eşik 0,25 birimdir (il başına 60 KB, 81 il için 1,2 MB bütçesi). Değişirse 81 il yeniden çekilir. Günlük, 0,25 ve 0,30 birimde oluşacak boyutu yazar.
+
+Sorgunun üç biçimi vardır; bir il için biri bütün sunucularda düşerse 12 sn sonra sıradaki denenir. Tutan biçim günlüğe ve köken kaydının `queryMode` alanına yazılır:
+- `area`: tek istek; ilçeler ilin alanı ve il sınırındaki yollarla aranır.
+- `subarea`: tek istek; ilçeler il ilişkisinin `subarea` üyelerinden alınır.
+- `split`: önce il ilişkisinin üyeleri (`subarea` üyesi yoksa ilçe kimlikleri), sonra ilin ve sekizer ilçenin geometrisi ayrı isteklerle, aralarında 5 sn.
+
+Her sorgu sunucu başına en çok iki kez (15 sn arayla) denenir; bir ile yeniden denemeler dâhil en çok 24 istek gider (`scripts/lib/district-fetch.mjs`, `MAX_REQUESTS_PER_PROVINCE`). Sınır dolarsa il yazılmaz. İl sınırının bir bölümü hiçbir ilçenin sınırı değilse, il ilişkisinin bir `subarea` üyesi çizime girmediyse ya da il çiziminde boşluk varsa uyarı yazılır: ilçe eksik olabilir, dosya kullanılmadan önce bakılmalıdır. Sorguları görmek için: `node scripts/fetch-districts.mjs --plates 34 --print-query`.
 
 Sayılar: `node scripts/district-report.mjs` (ilçe sayısı, boyut, eşleşmeyen adlar, ilçesinden uzak kayıtlar; `--plates 23,34` ile yalnızca o iller).
 

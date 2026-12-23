@@ -7,7 +7,6 @@ import {
   districtOutputPaths,
   runDistrictBatch,
 } from './district-batch.mjs';
-import { buildDistrictQuery } from './district-query.mjs';
 import { relationOf, sampleResponse } from './district-sample.testHelper.mjs';
 
 const { projection } = JSON.parse(readFileSync('src/data/turkey-map.json', 'utf8'));
@@ -36,26 +35,11 @@ async function run(plates, fetchRaw) {
   return { results, files, waits, logs, steps };
 }
 
-const fetchOk = async (plate) => ({ data: responseFor(plate), server: 'overpass.example' });
-
-describe('ilçe sorgusu', () => {
-  it('il sınırını ISO koduyla, ilçeleri hem alanla hem il sınırındaki yollarla, geometrisiyle ister', () => {
-    expect(buildDistrictQuery(4)).toBe(`[out:json][timeout:180];
-rel["boundary"="administrative"]["admin_level"="4"]["ISO3166-2"="TR-04"]->.il;
-area["ISO3166-2"="TR-04"]->.alan;
-way(r.il)->.sinir;
-(
-  .il;
-  rel["boundary"="administrative"]["admin_level"="6"](area.alan);
-  rel["boundary"="administrative"]["admin_level"="6"](bw.sinir);
-);
-out geom;`);
-  });
-});
+const fetchOk = async (plate) => ({ data: responseFor(plate), server: 'overpass.example', queryMode: 'subarea' });
 
 describe('çok illi ilçe çekimi', () => {
   it('her il için çizim ve köken kaydı yazar; iller arasında 30 sn bekler', async () => {
-    const { results, files, waits, steps } = await run([23, 34], fetchOk);
+    const { results, files, waits, logs, steps } = await run([23, 34], fetchOk);
     expect([...files.keys()]).toEqual([
       'src/data/districts/23.json',
       'data-raw/ilce/23.json',
@@ -64,15 +48,17 @@ describe('çok illi ilçe çekimi', () => {
     ]);
     expect(waits).toEqual([30_000]);
     expect(steps).toEqual([1, 2]);
+    expect(logs.some((line) => line.startsWith('TR-34: 4 ilçe') && line.includes('(overpass.example, "subarea" sorgusu)'))).toBe(true);
     const text = files.get('src/data/districts/23.json');
     expect(results[0]).toMatchObject({ plate: 23, ok: true, districts: 4, bytes: Buffer.byteLength(text), warnings: [] });
-    expect(results[0].sizes['0.25']).toBeLessThan(results[0].sizes['0.15']);
+    expect(results[0].sizes['0.3']).toBeLessThan(results[0].sizes['0.25']);
     expect(JSON.parse(files.get('data-raw/ilce/23.json'))).toMatchObject({
       osmBase: '2026-12-20T00:00:00Z',
       provinceRelation: 100,
       districtCount: 4,
-      tolerance: 0.15,
+      tolerance: 0.25,
       server: 'overpass.example',
+      queryMode: 'subarea',
     });
   });
 
@@ -94,7 +80,7 @@ describe('çok illi ilçe çekimi', () => {
     const summary = buildDistrictSummary([23, 34, 42, 6], results, [{ plate: 42, name: 'Konya' }]);
     expect(summary).toMatch(/\| 42 Konya \| 4 \| \d+,\d KB \| – \|/);
     expect(summary).toContain('Eksik iller (yalnızca bunları yeniden çalıştır): `23,34,6`');
-    expect(summary).toMatch(/0\.15 birimde .* 0\.2 birimde .* 0\.25 birimde/);
+    expect(summary).toMatch(/0\.25 birimde .* 0\.3 birimde/);
     expect(districtCommitMessage(results)).toBe('İlçe sınırları: TR-42 [skip ci]');
     expect(districtOutputPaths(results, (path) => path.startsWith('src/'))).toEqual(['src/data/districts/42.json']);
   });

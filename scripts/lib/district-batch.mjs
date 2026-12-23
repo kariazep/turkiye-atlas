@@ -7,8 +7,8 @@ import { districtPaths, isoForPlate, provinceName } from './plates.mjs';
 // Boyut bütçesi (bayt). Aşım işi durdurmaz; çizim eşiğini büyütme kararı bu sayılarla verilir.
 export const MAX_FILE_BYTES = 60 * 1024;
 export const MAX_TOTAL_BYTES = Math.round(1.2 * 1024 * 1024);
-// Yalnızca boyutu ölçülen daha kaba eşikler: bütçe aşılırsa yeni bir çekim yapmadan hangisinin yeteceği görülür.
-export const TRIAL_TOLERANCES = [0.2, 0.25];
+// Yalnızca boyutu ölçülen daha kaba eşik: bütçe yine de aşılırsa yeni bir çekim yapmadan yetip yetmeyeceği görülür.
+export const TRIAL_TOLERANCES = [0.3];
 
 const byteLength = (text) => Buffer.byteLength(text, 'utf8');
 export const kilobytes = (bytes) => `${(bytes / 1024).toFixed(1).replace('.', ',')} KB`;
@@ -19,7 +19,7 @@ export const kilobytes = (bytes) => `${(bytes / 1024).toFixed(1).replace('.', ',
  * @param {{
  *   plates: number[],
  *   projection: object,
- *   fetchRaw: (plate: number) => Promise<{ data: object, server: string }>,
+ *   fetchRaw: (plate: number) => Promise<{ data: object, server: string, queryMode?: string }>,
  *   writeText: (path: string, text: string) => void,
  *   sleep: (ms: number) => Promise<void>,
  *   betweenMs?: number,
@@ -47,7 +47,7 @@ export async function runDistrictBatch({
     }
     log(`── ${iso} (plaka ${plate}) ──`);
     try {
-      const { data, server } = await fetchRaw(plate);
+      const { data, server, queryMode } = await fetchRaw(plate);
       const { map, origin } = buildDistrictMap({ plate, data, projection });
       const text = serializeDistrictMap(map);
       const bytes = byteLength(text);
@@ -59,9 +59,9 @@ export async function runDistrictBatch({
       if (bytes > MAX_FILE_BYTES) warnings.push(`dosya ${kilobytes(bytes)}; il başına sınır ${kilobytes(MAX_FILE_BYTES)}`);
       const { mapOut, originOut } = districtPaths(plate);
       writeText(mapOut, text);
-      writeText(originOut, `${JSON.stringify({ ...origin, server, bytes }, null, 2)}\n`);
+      writeText(originOut, `${JSON.stringify({ ...origin, server, queryMode, bytes }, null, 2)}\n`);
       log(
-        `${iso}: ${map.districts.length} ilçe, ${kilobytes(bytes)} (${server}); ayıklanan komşu ilçe ${origin.excludedNeighbors.length}; ` +
+        `${iso}: ${map.districts.length} ilçe, ${kilobytes(bytes)} (${server}${queryMode ? `, "${queryMode}" sorgusu` : ''}); ayıklanan komşu ilçe ${origin.excludedNeighbors.length}; ` +
           `eşiğe göre boyut ${Object.entries(sizes).map(([key, size]) => `${key} → ${kilobytes(size)}`).join(', ')}.`,
       );
       log(`${iso} ilçeleri: ${map.districts.map((district) => district.name).join(', ')}`);

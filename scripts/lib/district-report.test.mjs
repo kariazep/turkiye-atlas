@@ -17,6 +17,8 @@ const RECORDS = [
   { id: 'yanlis-ilce', district: 'Palu', lat: 38.55, lon: 39.15 },
   { id: 'adi-yok', district: 'Merkez / Ovacık', lat: 38.7, lon: 39.2 },
   { id: 'konumsuz', district: 'Ağın' },
+  // Koordinatı bulunamamış mekân: atlasta lat ve lon null'dur.
+  { id: 'koordinatsiz-mekan', district: 'Palu', lat: null, lon: null },
   { id: 'ilcesiz' },
 ];
 
