@@ -1,0 +1,102 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 75,
+  "iso": "TR-75",
+  "osmBase": "2026-12-23T08:37:36Z",
+  "provinceRelation": 1251450,
+  "districtCount": 6,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Ardahan Merkez",
+      "relation": 1651536
+    },
+    {
+      "name": "Çıldır",
+      "relation": 1649770
+    },
+    {
+      "name": "Damal",
+      "relation": 1651535
+    },
+    {
+      "name": "Göle",
+      "relation": 1651532
+    },
+    {
+      "name": "Hanak",
+      "relation": 1651533
+    },
+    {
+      "name": "Posof",
+      "relation": 1651534
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Şenkaya",
+      "relation": 1832461
+    },
+    {
+      "name": "Olur",
+      "relation": 1832462
+    },
+    {
+      "name": "Arpaçay",
+      "relation": 1838390
+    },
+    {
+      "name": "Kars Merkez",
+      "relation": 1838392
+    },
+    {
+      "name": "Selim",
+      "relation": 1838395
+    },
+    {
+      "name": "Susuz",
+      "relation": 1838396
+    },
+    {
+      "name": "Ardanuç",
+      "relation": 1838462
+    },
+    {
+      "name": "Şavşat",
+      "relation": 1838467
+    },
+    {
+      "name": "შუახევის მუნიციპალიტეტი",
+      "relation": 2009241
+    },
+    {
+      "name": "ხულოს მუნიციპალიტეტი",
+      "relation": 2009242
+    },
+    {
+      "name": "ადიგენის მუნიციპალიტეტი",
+      "relation": 2013747
+    },
+    {
+      "name": "ახალციხის მუნიციპალიტეტი",
+      "relation": 2013748
+    },
+    {
+      "name": "ასპინძის მუნიციპალიტეტი",
+      "relation": 2013749
+    },
+    {
+      "name": "ახალქალაქის მუნიციპალიტეტი",
+      "relation": 2013750
+    },
+    {
+      "name": "ნინოწმინდის მუნიციპალიტეტი",
+      "relation": 2013751
+    }
+  ],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 5580
+}

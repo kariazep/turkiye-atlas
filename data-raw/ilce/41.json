@@ -1,0 +1,67 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 41,
+  "iso": "TR-41",
+  "osmBase": "2026-12-23T08:06:06Z",
+  "provinceRelation": 223473,
+  "districtCount": 12,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Başiskele",
+      "relation": 1211497
+    },
+    {
+      "name": "Çayırova",
+      "relation": 1211204
+    },
+    {
+      "name": "Darıca",
+      "relation": 1211490
+    },
+    {
+      "name": "Derince",
+      "relation": 1211495
+    },
+    {
+      "name": "Dilovası",
+      "relation": 1211488
+    },
+    {
+      "name": "Gebze",
+      "relation": 1211496
+    },
+    {
+      "name": "Gölcük",
+      "relation": 1211494
+    },
+    {
+      "name": "İzmit",
+      "relation": 1211493
+    },
+    {
+      "name": "Kandıra",
+      "relation": 1211491
+    },
+    {
+      "name": "Karamürsel",
+      "relation": 1211489
+    },
+    {
+      "name": "Kartepe",
+      "relation": 1211033
+    },
+    {
+      "name": "Körfez",
+      "relation": 1211492
+    }
+  ],
+  "excludedNeighbors": [],
+  "warnings": [
+    "il sınırının %26.9 kadarı hiçbir ilçenin sınırında değil; ilçe eksik olabilir"
+  ],
+  "server": "overpass-api.de",
+  "queryMode": "subarea",
+  "bytes": 16087
+}

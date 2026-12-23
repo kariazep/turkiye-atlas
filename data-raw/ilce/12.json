@@ -1,0 +1,106 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 12,
+  "iso": "TR-12",
+  "osmBase": "2026-12-23T07:40:36Z",
+  "provinceRelation": 223444,
+  "districtCount": 8,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Adaklı",
+      "relation": 1836190
+    },
+    {
+      "name": "Bingöl Merkez",
+      "relation": 1836191
+    },
+    {
+      "name": "Genç",
+      "relation": 1836192
+    },
+    {
+      "name": "Karlıova",
+      "relation": 1836193
+    },
+    {
+      "name": "Kiğı",
+      "relation": 1836194
+    },
+    {
+      "name": "Solhan",
+      "relation": 1836195
+    },
+    {
+      "name": "Yayladere",
+      "relation": 1836196
+    },
+    {
+      "name": "Yedisu",
+      "relation": 1836197
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Tercan",
+      "relation": 1754249
+    },
+    {
+      "name": "Nazımiye",
+      "relation": 1829326
+    },
+    {
+      "name": "Pülümür",
+      "relation": 1829329
+    },
+    {
+      "name": "Karakoçan",
+      "relation": 1829562
+    },
+    {
+      "name": "Kovancılar",
+      "relation": 1829599
+    },
+    {
+      "name": "Arıcak",
+      "relation": 1829616
+    },
+    {
+      "name": "Palu",
+      "relation": 1829617
+    },
+    {
+      "name": "Muş Merkez",
+      "relation": 1831013
+    },
+    {
+      "name": "Varto",
+      "relation": 1831014
+    },
+    {
+      "name": "Çat",
+      "relation": 1832479
+    },
+    {
+      "name": "Tekman",
+      "relation": 1832940
+    },
+    {
+      "name": "Kulp",
+      "relation": 1842159
+    },
+    {
+      "name": "Hani",
+      "relation": 1846362
+    },
+    {
+      "name": "Lice",
+      "relation": 1846363
+    }
+  ],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 8627
+}

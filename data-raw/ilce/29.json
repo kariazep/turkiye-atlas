@@ -1,0 +1,126 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 29,
+  "iso": "TR-29",
+  "osmBase": "2026-12-23T07:58:01Z",
+  "provinceRelation": 223541,
+  "districtCount": 6,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Gümüşhane Merkez",
+      "relation": 1835700
+    },
+    {
+      "name": "Kelkit",
+      "relation": 1835701
+    },
+    {
+      "name": "Köse",
+      "relation": 1835702
+    },
+    {
+      "name": "Kürtün",
+      "relation": 1835703
+    },
+    {
+      "name": "Şiran",
+      "relation": 1835704
+    },
+    {
+      "name": "Torul",
+      "relation": 1835646
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Yomra",
+      "relation": 1236147
+    },
+    {
+      "name": "Tonya",
+      "relation": 1236148
+    },
+    {
+      "name": "Köprübaşı",
+      "relation": 1236149
+    },
+    {
+      "name": "Araklı",
+      "relation": 1236151
+    },
+    {
+      "name": "Maçka",
+      "relation": 1236152
+    },
+    {
+      "name": "Arsin",
+      "relation": 1236155
+    },
+    {
+      "name": "Çaykara",
+      "relation": 1236158
+    },
+    {
+      "name": "Şalpazarı",
+      "relation": 1236160
+    },
+    {
+      "name": "Bayburt Merkez",
+      "relation": 1596962
+    },
+    {
+      "name": "Demirözü",
+      "relation": 1596963
+    },
+    {
+      "name": "Aydıntepe",
+      "relation": 1596964
+    },
+    {
+      "name": "Erzincan Merkez",
+      "relation": 1754243
+    },
+    {
+      "name": "Refahiye",
+      "relation": 1754248
+    },
+    {
+      "name": "Çayırlı",
+      "relation": 1754250
+    },
+    {
+      "name": "Çamoluk",
+      "relation": 1806690
+    },
+    {
+      "name": "Alucra",
+      "relation": 1835980
+    },
+    {
+      "name": "Doğankent",
+      "relation": 1835983
+    },
+    {
+      "name": "Espiye",
+      "relation": 1835984
+    },
+    {
+      "name": "Görele",
+      "relation": 1835987
+    },
+    {
+      "name": "Güce",
+      "relation": 1835988
+    },
+    {
+      "name": "Çanakçı",
+      "relation": 1835993
+    }
+  ],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 7736
+}

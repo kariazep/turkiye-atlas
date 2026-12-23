@@ -1,0 +1,160 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 7,
+  "iso": "TR-07",
+  "osmBase": "2026-12-23T07:34:35Z",
+  "provinceRelation": 223132,
+  "districtCount": 19,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Akseki",
+      "relation": 1726997
+    },
+    {
+      "name": "Aksu",
+      "relation": 1727534
+    },
+    {
+      "name": "Alanya",
+      "relation": 1726977
+    },
+    {
+      "name": "Demre",
+      "relation": 1727262
+    },
+    {
+      "name": "Döşemealtı",
+      "relation": 1727454
+    },
+    {
+      "name": "Elmalı",
+      "relation": 1727263
+    },
+    {
+      "name": "Finike",
+      "relation": 1727264
+    },
+    {
+      "name": "Gazipaşa",
+      "relation": 1443174
+    },
+    {
+      "name": "Gündoğmuş",
+      "relation": 1726981
+    },
+    {
+      "name": "İbradı",
+      "relation": 1726998
+    },
+    {
+      "name": "Kaş",
+      "relation": 1727265
+    },
+    {
+      "name": "Kemer",
+      "relation": 1727292
+    },
+    {
+      "name": "Kepez",
+      "relation": 1727470
+    },
+    {
+      "name": "Konyaaltı",
+      "relation": 1727384
+    },
+    {
+      "name": "Korkuteli",
+      "relation": 1727032
+    },
+    {
+      "name": "Kumluca",
+      "relation": 1727186
+    },
+    {
+      "name": "Manavgat",
+      "relation": 1726993
+    },
+    {
+      "name": "Muratpaşa",
+      "relation": 1727535
+    },
+    {
+      "name": "Serik",
+      "relation": 1727536
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Hadim",
+      "relation": 1250950
+    },
+    {
+      "name": "Beyşehir",
+      "relation": 1250954
+    },
+    {
+      "name": "Bozkır",
+      "relation": 1250955
+    },
+    {
+      "name": "Ahırlı",
+      "relation": 1250964
+    },
+    {
+      "name": "Seydişehir",
+      "relation": 1250967
+    },
+    {
+      "name": "Derebucak",
+      "relation": 1250970
+    },
+    {
+      "name": "Bucak",
+      "relation": 1280042
+    },
+    {
+      "name": "Kemer",
+      "relation": 1280046
+    },
+    {
+      "name": "Burdur Merkez",
+      "relation": 1280048
+    },
+    {
+      "name": "Tefenni",
+      "relation": 1280049
+    },
+    {
+      "name": "Çavdır",
+      "relation": 1280050
+    },
+    {
+      "name": "Sarıveliler",
+      "relation": 1446935
+    },
+    {
+      "name": "Sütçüler",
+      "relation": 1827193
+    },
+    {
+      "name": "Anamur",
+      "relation": 1827892
+    },
+    {
+      "name": "Seydikemer",
+      "relation": 3671798
+    },
+    {
+      "name": "Περιφερειακή Ενότητα Ρόδου",
+      "relation": 5324258
+    }
+  ],
+  "warnings": [
+    "il sınırının %38.4 kadarı hiçbir ilçenin sınırında değil; ilçe eksik olabilir"
+  ],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 32827
+}

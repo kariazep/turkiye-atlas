@@ -1,0 +1,88 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 57,
+  "iso": "TR-57",
+  "osmBase": "2026-12-23T08:18:13Z",
+  "provinceRelation": 223457,
+  "districtCount": 9,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Ayancık",
+      "relation": 1428702
+    },
+    {
+      "name": "Boyabat",
+      "relation": 1428709
+    },
+    {
+      "name": "Dikmen",
+      "relation": 1428710
+    },
+    {
+      "name": "Durağan",
+      "relation": 1428706
+    },
+    {
+      "name": "Erfelek",
+      "relation": 1428707
+    },
+    {
+      "name": "Gerze",
+      "relation": 1428705
+    },
+    {
+      "name": "Saraydüzü",
+      "relation": 1428708
+    },
+    {
+      "name": "Sinop Merkez",
+      "relation": 1428703
+    },
+    {
+      "name": "Türkeli",
+      "relation": 1427183
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Kargı",
+      "relation": 1331194
+    },
+    {
+      "name": "Osmancık",
+      "relation": 1331195
+    },
+    {
+      "name": "Taşköprü",
+      "relation": 1426789
+    },
+    {
+      "name": "Hanönü",
+      "relation": 1426790
+    },
+    {
+      "name": "Vezirköprü",
+      "relation": 1722709
+    },
+    {
+      "name": "Çatalzeytin",
+      "relation": 1801998
+    },
+    {
+      "name": "Alaçam",
+      "relation": 1837360
+    },
+    {
+      "name": "Yakakent",
+      "relation": 1837373
+    }
+  ],
+  "warnings": [
+    "il sınırının %37.8 kadarı hiçbir ilçenin sınırında değil; ilçe eksik olabilir"
+  ],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 9086
+}

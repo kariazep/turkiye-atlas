@@ -1,0 +1,72 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 67,
+  "iso": "TR-67",
+  "osmBase": "2026-12-23T08:31:35Z",
+  "provinceRelation": 223459,
+  "districtCount": 8,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Alaplı",
+      "relation": 1793737
+    },
+    {
+      "name": "Çaycuma",
+      "relation": 1830383
+    },
+    {
+      "name": "Devrek",
+      "relation": 1840248
+    },
+    {
+      "name": "Ereğli",
+      "relation": 1840250
+    },
+    {
+      "name": "Gökçebey",
+      "relation": 1840249
+    },
+    {
+      "name": "Kilimli",
+      "relation": 3680552
+    },
+    {
+      "name": "Kozlu",
+      "relation": 3680519
+    },
+    {
+      "name": "Zonguldak Merkez",
+      "relation": 1840251
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Yenice",
+      "relation": 1245153
+    },
+    {
+      "name": "Yığılca",
+      "relation": 1393954
+    },
+    {
+      "name": "Akçakoca",
+      "relation": 1393955
+    },
+    {
+      "name": "Bartın Merkez",
+      "relation": 1423097
+    },
+    {
+      "name": "Mengen",
+      "relation": 1795634
+    }
+  ],
+  "warnings": [
+    "il sınırının %45.2 kadarı hiçbir ilçenin sınırında değil; ilçe eksik olabilir"
+  ],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 6969
+}

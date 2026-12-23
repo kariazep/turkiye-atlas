@@ -1,0 +1,142 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 44,
+  "iso": "TR-44",
+  "osmBase": "2026-12-23T08:09:06Z",
+  "provinceRelation": 223426,
+  "districtCount": 13,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Akçadağ",
+      "relation": 1826235
+    },
+    {
+      "name": "Arapgir",
+      "relation": 1826363
+    },
+    {
+      "name": "Arguvan",
+      "relation": 1826364
+    },
+    {
+      "name": "Battalgazi",
+      "relation": 1826542
+    },
+    {
+      "name": "Darende",
+      "relation": 1826260
+    },
+    {
+      "name": "Doğanşehir",
+      "relation": 1825945
+    },
+    {
+      "name": "Doğanyol",
+      "relation": 1246231
+    },
+    {
+      "name": "Hekimhan",
+      "relation": 1826311
+    },
+    {
+      "name": "Kale",
+      "relation": 1826120
+    },
+    {
+      "name": "Kuluncak",
+      "relation": 1826312
+    },
+    {
+      "name": "Pütürge",
+      "relation": 1246232
+    },
+    {
+      "name": "Yazıhan",
+      "relation": 1826497
+    },
+    {
+      "name": "Yeşilyurt",
+      "relation": 1826216
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Nurhak",
+      "relation": 1340568
+    },
+    {
+      "name": "Elbistan",
+      "relation": 1341120
+    },
+    {
+      "name": "Gölbaşı",
+      "relation": 1389197
+    },
+    {
+      "name": "Kangal",
+      "relation": 1482222
+    },
+    {
+      "name": "Divriği",
+      "relation": 1483861
+    },
+    {
+      "name": "Çüngüş",
+      "relation": 1665602
+    },
+    {
+      "name": "Gürün",
+      "relation": 1731766
+    },
+    {
+      "name": "Kemaliye",
+      "relation": 1754246
+    },
+    {
+      "name": "Gerger",
+      "relation": 1807479
+    },
+    {
+      "name": "Tut",
+      "relation": 1825241
+    },
+    {
+      "name": "Adıyaman Merkez",
+      "relation": 1825792
+    },
+    {
+      "name": "Kâhta",
+      "relation": 1825793
+    },
+    {
+      "name": "Sincik",
+      "relation": 1825795
+    },
+    {
+      "name": "Çelikhan",
+      "relation": 1825796
+    },
+    {
+      "name": "Ağın",
+      "relation": 1830505
+    },
+    {
+      "name": "Baskil",
+      "relation": 1830506
+    },
+    {
+      "name": "Keban",
+      "relation": 1830508
+    },
+    {
+      "name": "Sivrice",
+      "relation": 1830510
+    }
+  ],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 23346
+}

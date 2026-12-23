@@ -1,0 +1,86 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 78,
+  "iso": "TR-78",
+  "osmBase": "2026-12-23T08:41:36Z",
+  "provinceRelation": 223455,
+  "districtCount": 6,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Eflani",
+      "relation": 1245156
+    },
+    {
+      "name": "Eskipazar",
+      "relation": 1245155
+    },
+    {
+      "name": "Karabük Merkez",
+      "relation": 1245154
+    },
+    {
+      "name": "Ovacık",
+      "relation": 1245157
+    },
+    {
+      "name": "Safranbolu",
+      "relation": 1245158
+    },
+    {
+      "name": "Yenice",
+      "relation": 1245153
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Ulus",
+      "relation": 1423094
+    },
+    {
+      "name": "Bartın Merkez",
+      "relation": 1423097
+    },
+    {
+      "name": "Bayramören",
+      "relation": 1647148
+    },
+    {
+      "name": "Çerkeş",
+      "relation": 1647157
+    },
+    {
+      "name": "Gerede",
+      "relation": 1795632
+    },
+    {
+      "name": "Mengen",
+      "relation": 1795634
+    },
+    {
+      "name": "Araç",
+      "relation": 1801986
+    },
+    {
+      "name": "Daday",
+      "relation": 1801991
+    },
+    {
+      "name": "Pınarbaşı",
+      "relation": 1801996
+    },
+    {
+      "name": "Devrek",
+      "relation": 1840248
+    },
+    {
+      "name": "Gökçebey",
+      "relation": 1840249
+    }
+  ],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 6723
+}

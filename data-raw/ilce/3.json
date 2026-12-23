@@ -1,0 +1,186 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 3,
+  "iso": "TR-03",
+  "osmBase": "2026-12-23T07:30:27Z",
+  "provinceRelation": 223171,
+  "districtCount": 18,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Afyonkarahisar Merkez",
+      "relation": 1263753
+    },
+    {
+      "name": "Başmakçı",
+      "relation": 1263748
+    },
+    {
+      "name": "Bayat",
+      "relation": 1263745
+    },
+    {
+      "name": "Bolvadin",
+      "relation": 1263749
+    },
+    {
+      "name": "Çay",
+      "relation": 1263743
+    },
+    {
+      "name": "Çobanlar",
+      "relation": 1263747
+    },
+    {
+      "name": "Dazkırı",
+      "relation": 1263751
+    },
+    {
+      "name": "Dinar",
+      "relation": 1263741
+    },
+    {
+      "name": "Emirdağ",
+      "relation": 1263757
+    },
+    {
+      "name": "Evciler",
+      "relation": 1263746
+    },
+    {
+      "name": "Hocalar",
+      "relation": 1263744
+    },
+    {
+      "name": "İhsaniye",
+      "relation": 1263742
+    },
+    {
+      "name": "İscehisar",
+      "relation": 1263752
+    },
+    {
+      "name": "Kızılören",
+      "relation": 1824754
+    },
+    {
+      "name": "Sandıklı",
+      "relation": 1263755
+    },
+    {
+      "name": "Sinanpaşa",
+      "relation": 1263756
+    },
+    {
+      "name": "Sultandağı",
+      "relation": 1263750
+    },
+    {
+      "name": "Şuhut",
+      "relation": 1263754
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Han",
+      "relation": 1238925
+    },
+    {
+      "name": "Seyitgazi",
+      "relation": 1238930
+    },
+    {
+      "name": "Sivrihisar",
+      "relation": 1238931
+    },
+    {
+      "name": "Çifteler",
+      "relation": 1238932
+    },
+    {
+      "name": "Yunak",
+      "relation": 1250947
+    },
+    {
+      "name": "Akşehir",
+      "relation": 1250956
+    },
+    {
+      "name": "Tuzlukçu",
+      "relation": 1250959
+    },
+    {
+      "name": "Çeltik",
+      "relation": 1250965
+    },
+    {
+      "name": "Yeşilova",
+      "relation": 1280044
+    },
+    {
+      "name": "Burdur Merkez",
+      "relation": 1280048
+    },
+    {
+      "name": "Bozkurt",
+      "relation": 1606199
+    },
+    {
+      "name": "Çardak",
+      "relation": 1606202
+    },
+    {
+      "name": "Baklan",
+      "relation": 1606207
+    },
+    {
+      "name": "Çivril",
+      "relation": 1606210
+    },
+    {
+      "name": "Sivaslı",
+      "relation": 1609671
+    },
+    {
+      "name": "Banaz",
+      "relation": 1609673
+    },
+    {
+      "name": "Altıntaş",
+      "relation": 1824948
+    },
+    {
+      "name": "Dumlupınar",
+      "relation": 1824950
+    },
+    {
+      "name": "Kütahya Merkez",
+      "relation": 1824951
+    },
+    {
+      "name": "Gönen",
+      "relation": 1827189
+    },
+    {
+      "name": "Keçiborlu",
+      "relation": 1827191
+    },
+    {
+      "name": "Senirkent",
+      "relation": 1827192
+    },
+    {
+      "name": "Uluborlu",
+      "relation": 1827194
+    },
+    {
+      "name": "Yalvaç",
+      "relation": 1827195
+    }
+  ],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 19204
+}

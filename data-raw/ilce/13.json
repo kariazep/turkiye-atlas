@@ -1,0 +1,110 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 13,
+  "iso": "TR-13",
+  "osmBase": "2026-12-23T07:41:36Z",
+  "provinceRelation": 223441,
+  "districtCount": 7,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Adilcevaz",
+      "relation": 1836395
+    },
+    {
+      "name": "Ahlat",
+      "relation": 1836396
+    },
+    {
+      "name": "Bitlis Merkez",
+      "relation": 1836397
+    },
+    {
+      "name": "Güroymak",
+      "relation": 1836398
+    },
+    {
+      "name": "Hizan",
+      "relation": 1668092
+    },
+    {
+      "name": "Mutki",
+      "relation": 1836399
+    },
+    {
+      "name": "Tatvan",
+      "relation": 1836400
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Şirvan",
+      "relation": 1246472
+    },
+    {
+      "name": "Pervari",
+      "relation": 1246474
+    },
+    {
+      "name": "Baykan",
+      "relation": 1246478
+    },
+    {
+      "name": "Tuşba",
+      "relation": 1778550
+    },
+    {
+      "name": "Bahçesaray",
+      "relation": 1778676
+    },
+    {
+      "name": "Edremit",
+      "relation": 1778677
+    },
+    {
+      "name": "Gevaş",
+      "relation": 1778678
+    },
+    {
+      "name": "Erciş",
+      "relation": 1779032
+    },
+    {
+      "name": "Patnos",
+      "relation": 1780615
+    },
+    {
+      "name": "Bulanık",
+      "relation": 1831009
+    },
+    {
+      "name": "Hasköy",
+      "relation": 1831010
+    },
+    {
+      "name": "Korkut",
+      "relation": 1831011
+    },
+    {
+      "name": "Malazgirt",
+      "relation": 1831012
+    },
+    {
+      "name": "Muş Merkez",
+      "relation": 1831013
+    },
+    {
+      "name": "Kozluk",
+      "relation": 1842148
+    },
+    {
+      "name": "Sason",
+      "relation": 1842149
+    }
+  ],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 9170
+}

@@ -1,0 +1,164 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 16,
+  "iso": "TR-16",
+  "osmBase": "2026-12-23T07:44:38Z",
+  "provinceRelation": 223463,
+  "districtCount": 17,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Büyükorhan",
+      "relation": 1273944
+    },
+    {
+      "name": "Gemlik",
+      "relation": 1273958
+    },
+    {
+      "name": "Gürsu",
+      "relation": 1273957
+    },
+    {
+      "name": "Harmancık",
+      "relation": 1273945
+    },
+    {
+      "name": "İnegöl",
+      "relation": 1273938
+    },
+    {
+      "name": "İznik",
+      "relation": 1273931
+    },
+    {
+      "name": "Karacabey",
+      "relation": 1273950
+    },
+    {
+      "name": "Keles",
+      "relation": 1273941
+    },
+    {
+      "name": "Kestel",
+      "relation": 1273939
+    },
+    {
+      "name": "Mudanya",
+      "relation": 1273953
+    },
+    {
+      "name": "Mustafakemalpaşa",
+      "relation": 1273947
+    },
+    {
+      "name": "Nilüfer",
+      "relation": 1273952
+    },
+    {
+      "name": "Orhaneli",
+      "relation": 1273951
+    },
+    {
+      "name": "Orhangazi",
+      "relation": 1273933
+    },
+    {
+      "name": "Osmangazi",
+      "relation": 1273954
+    },
+    {
+      "name": "Yenişehir",
+      "relation": 1273936
+    },
+    {
+      "name": "Yıldırım",
+      "relation": 1273955
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Karamürsel",
+      "relation": 1211489
+    },
+    {
+      "name": "Gölcük",
+      "relation": 1211494
+    },
+    {
+      "name": "Başiskele",
+      "relation": 1211497
+    },
+    {
+      "name": "Osmaneli",
+      "relation": 1238963
+    },
+    {
+      "name": "Bozüyük",
+      "relation": 1238965
+    },
+    {
+      "name": "Pazaryeri",
+      "relation": 1238968
+    },
+    {
+      "name": "Bilecik Merkez",
+      "relation": 1238969
+    },
+    {
+      "name": "Domaniç",
+      "relation": 1671338
+    },
+    {
+      "name": "Dursunbey",
+      "relation": 1820649
+    },
+    {
+      "name": "Kepsut",
+      "relation": 1820708
+    },
+    {
+      "name": "Susurluk",
+      "relation": 1820788
+    },
+    {
+      "name": "Bandırma",
+      "relation": 1820912
+    },
+    {
+      "name": "Tavşanlı",
+      "relation": 1824952
+    },
+    {
+      "name": "Altınova",
+      "relation": 1840930
+    },
+    {
+      "name": "Armutlu",
+      "relation": 1840931
+    },
+    {
+      "name": "Termal",
+      "relation": 1840932
+    },
+    {
+      "name": "Yalova Merkez",
+      "relation": 1840933
+    },
+    {
+      "name": "Çiftlikköy",
+      "relation": 1840934
+    },
+    {
+      "name": "Çınarcık",
+      "relation": 1840935
+    }
+  ],
+  "warnings": [
+    "il sınırının %20.6 kadarı hiçbir ilçenin sınırında değil; ilçe eksik olabilir"
+  ],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 19011
+}

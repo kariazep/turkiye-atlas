@@ -1,0 +1,106 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 5,
+  "iso": "TR-05",
+  "osmBase": "2026-12-23T07:31:26Z",
+  "provinceRelation": 223452,
+  "districtCount": 7,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Amasya Merkez",
+      "relation": 1837141
+    },
+    {
+      "name": "Göynücek",
+      "relation": 1837142
+    },
+    {
+      "name": "Gümüşhacıköy",
+      "relation": 1724394
+    },
+    {
+      "name": "Hamamözü",
+      "relation": 1724395
+    },
+    {
+      "name": "Merzifon",
+      "relation": 1837143
+    },
+    {
+      "name": "Suluova",
+      "relation": 1837144
+    },
+    {
+      "name": "Taşova",
+      "relation": 1837145
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Osmancık",
+      "relation": 1331195
+    },
+    {
+      "name": "Laçin",
+      "relation": 1331275
+    },
+    {
+      "name": "Ortaköy",
+      "relation": 1331276
+    },
+    {
+      "name": "Çorum Merkez",
+      "relation": 1331279
+    },
+    {
+      "name": "Mecitözü",
+      "relation": 1331283
+    },
+    {
+      "name": "Çekerek",
+      "relation": 1561851
+    },
+    {
+      "name": "Aydıncık",
+      "relation": 1561852
+    },
+    {
+      "name": "Vezirköprü",
+      "relation": 1722709
+    },
+    {
+      "name": "Erbaa",
+      "relation": 1802575
+    },
+    {
+      "name": "Turhal",
+      "relation": 1804179
+    },
+    {
+      "name": "Zile",
+      "relation": 1804180
+    },
+    {
+      "name": "Asarcık",
+      "relation": 1837361
+    },
+    {
+      "name": "Ayvacık",
+      "relation": 1837363
+    },
+    {
+      "name": "Havza",
+      "relation": 1837366
+    },
+    {
+      "name": "Ladik",
+      "relation": 1837368
+    }
+  ],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 7595
+}

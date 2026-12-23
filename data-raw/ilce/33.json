@@ -1,0 +1,71 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 33,
+  "iso": "TR-33",
+  "osmBase": "2026-12-23T08:01:02Z",
+  "provinceRelation": 223131,
+  "districtCount": 13,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Akdeniz",
+      "relation": 1827891
+    },
+    {
+      "name": "Anamur",
+      "relation": 1827892
+    },
+    {
+      "name": "Aydıncık",
+      "relation": 1827893
+    },
+    {
+      "name": "Bozyazı",
+      "relation": 1827894
+    },
+    {
+      "name": "Çamlıyayla",
+      "relation": 1626475
+    },
+    {
+      "name": "Erdemli",
+      "relation": 1827895
+    },
+    {
+      "name": "Gülnar",
+      "relation": 1442756
+    },
+    {
+      "name": "Mezitli",
+      "relation": 1827896
+    },
+    {
+      "name": "Mut",
+      "relation": 1442351
+    },
+    {
+      "name": "Silifke",
+      "relation": 1442334
+    },
+    {
+      "name": "Tarsus",
+      "relation": 1586057
+    },
+    {
+      "name": "Toroslar",
+      "relation": 1626398
+    },
+    {
+      "name": "Yenişehir",
+      "relation": 1827897
+    }
+  ],
+  "excludedNeighbors": [],
+  "warnings": [
+    "il sınırının %31.4 kadarı hiçbir ilçenin sınırında değil; ilçe eksik olabilir"
+  ],
+  "server": "overpass-api.de",
+  "queryMode": "subarea",
+  "bytes": 20779
+}
