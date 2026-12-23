@@ -6,7 +6,7 @@
 - Kaynağı açık, ticari olmayan bir projedir: kod ve içerik herkese açıktır, herkes katkı verebilir, ticari kullanım yasaktır.
 - Capacitor 9 + React + Vite + TypeScript + Tailwind CSS ile yazılır.
 
-Uygulamanın ekranları, paylaşma, dışa aktarma ve yedek alma `docs/KULLANIM.md` dosyasında anlatılır.
+Uygulamanın ekranları, paylaşma, dışa ve içe aktarma ile yedek alma `docs/KULLANIM.md` dosyasında anlatılır.
 
 ## Telefona kurulum
 1. Telefonda bu deponun Releases sayfasını aç ve en yeni APK dosyasını indir.

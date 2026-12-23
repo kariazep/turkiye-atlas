@@ -84,10 +84,11 @@ describe('releases.json', () => {
     }
   });
 
-  it('1.16.0 notları kartı, dışa aktarmayı ve PDF’i ekrandaki adlarıyla anar; dosyaların yedek olmadığını söyler', () => {
+  it('1.16.0 notları kartı, dışa aktarmayı ve PDF’i o sürümün ekranındaki adlarıyla anar; dosyaların yedek olmadığını söyler', () => {
     const [{ notes }] = releases;
-    const { card, exports: exportText, book } = strings;
-    expect([card.fromMap, exportText.title, book.fromYear].map((name, index) => notes[index].includes(`"${name}"`))).toEqual([true, true, true]);
+    const { card, book } = strings;
+    // Ekranın adı o sürümde buydu; içe alma eklenince değişti.
+    expect([card.fromMap, 'Dışa aktar', book.fromYear].map((name, index) => notes[index].includes(`"${name}"`))).toEqual([true, true, true]);
     expect(notes[1]).toMatch(/tablo \(CSV\).*harita noktası \(GPX\).*yedek değildir/);
   });
 

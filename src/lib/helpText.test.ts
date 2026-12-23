@@ -338,7 +338,13 @@ describe('docs/KULLANIM.md', () => {
       ...[pointsSection.share, pointsSection.setLabel, pointsSection.own, book.fromYear, book.print],
     ];
     expect(names.filter((name) => !rules.includes(`“${name}”`))).toEqual([]);
-    expect(rules).toMatch(/\*\*Bu dosyalar yedek değildir\*\*[^.]*geri okumaz, dışa aktardığın dosya geri yüklenmez/);
+    expect(rules).toMatch(/\*\*Bu dosyalar yedek değildir\*\*: dışa aktardığın dosya geri yüklenmez, defterini geri getirmez\. Uygulama tabloyu, PDF'i ve kartı geri okumaz\./);
+    // Harita noktaları içe alınabilir, defter onunla geri gelmez; iki bölüm birbirini adıyla anar.
+    expect(rules).toMatch(/dosyasından yalnızca noktalar alınabilir[^.]*kendi yerin olarak eklenir; ziyaret, puan ve not gelmez\. Defterini geri getiren tek dosya yedektir/);
+    expect(rules).toContain('“Başka uygulamadan yer alma” bölümü');
+    expect(section('Başka uygulamadan yer alma')).toMatch(
+      new RegExp(`“${pointsSection.share}” ile verdiği dosya da alınır, ama yedeğin yerini tutmaz; ayrıntısı “Paylaşma ve dışa aktarma” bölümünde`),
+    );
     expect(rules).toMatch(/\*\*Gönderdiğin dosya geri alınamaz\*\*/);
     expect(rules).toMatch(/en çok altı damgan.*Yer adı, not, puan ve konum yoktur/);
     // Tabloda anahtarsız girenler ve hiç girmeyen.
@@ -350,7 +356,9 @@ describe('docs/KULLANIM.md', () => {
     expect(rules).toMatch(/“PDF olarak kaydet”i seç.*bulut hizmetidir/);
     expect(rules).toMatch(/\*\*Hiçbirine girmeyenler\*\*: kendi yerlerine ve gezilerine yazdığın notlar, o anda bulunduğun yer/);
     const { items } = strings.faq;
-    expect(items.find(({ question }) => question === 'Tabloyu geri yükleyebilir miyim?')?.answer).toMatch(/^Hayır\..*yedek değildir/);
+    expect(items.find(({ question }) => question === 'Tabloyu geri yükleyebilir miyim?')?.answer).toMatch(
+      /^Hayır\..*yedek değildir; uygulama tabloyu ve PDF'i geri okumaz\..*yalnızca noktalar alınabilir[^.]*ziyaret, puan ve not gelmez\..*“Yedek al”/,
+    );
     // Ekranlardaki girişler.
     const screens = section('Ekranlar');
     expect([card.fromMap, strings.share.sectionLabel, strings.settings.exportLabel].filter((name) => !screens.includes(`“${name}”`))).toEqual([]);

@@ -62,7 +62,7 @@ Türkiye Atlası 81 ilin gezilecek yerlerini, lezzetlerini ve mekânlarını tel
   - “HAZIR LİSTELER”deki “Tekrar giderim”, “Tekrar gider miyim?” ve “Tekrar yer miyim?” sorularına “Evet” dediğin kayıtları kendiliğinden toplar; “Kendi yerlerin” eklediğin yerleri gösterir. Hazır listeler düzenlenmez ve silinmez.
   - “SIRALAMALARIN”, gittiklerini iyiden kötüye dizdiğin sıralamalardır; nasıl yapıldığı “Sıralama” bölümünde.
 - **Yarışma** (Defterim'deki kutudan): atlasın kayıtlarından 10 soru; ayrıntısı “Yarışma” bölümünde.
-- **Ara** (sağ üstteki büyüteç) ve **Ayarlar** (yanındaki dişli) her ekrandan açılır. Ara'da yazmadan önce son aramaların, “BU AY” ve “Şansıma” durur; ayrıntısı “Arama” bölümünde. Ayarlar'da sırayla “YEDEK”, “DIŞA AKTAR”, “GÖRÜNÜM”, “YARDIM”, “KAYNAKLAR”, “Yenilikler” ve “SÜRÜM” durur.
+- **Ara** (sağ üstteki büyüteç) ve **Ayarlar** (yanındaki dişli) her ekrandan açılır. Ara'da yazmadan önce son aramaların, “BU AY” ve “Şansıma” durur; ayrıntısı “Arama” bölümünde. Ayarlar'da sırayla “YEDEK”, “DIŞA VE İÇE AKTAR”, “GÖRÜNÜM”, “YARDIM”, “KAYNAKLAR”, “Yenilikler” ve “SÜRÜM” durur.
 - **Yenilikler** (Ayarlar'da, “SÜRÜM” satırının üstünde): her sürümün veri tarihi, yeni ve güncellenen kayıt sayısı, kısa notları.
 - Defterin ya da istek listen boşken, Yakınımda'da konum vermeden önce ve Ara'da sonuç çıkmayınca ekranda küçük bir çizim durur.
 
@@ -126,7 +126,7 @@ Atlasta olmayan bir yeri ya da mekânı kendin ekleyebilirsin. Yalnızca senin d
 
 ## Başka uygulamadan yer alma
 Başka bir harita uygulamasında biriktirdiğin noktaları topluca kendi yerlerine ekleyebilirsin. O uygulamada noktalarını GPX dosyası olarak dışa ver, sonra Ayarlar'dan “Dışa ve içe aktar”ı aç ve en alttaki “GPX dosyası seç”e dokun.
-- **Hangi biçim**: yalnızca GPX. Birçok harita ve yürüyüş uygulamasının ortak dosyasıdır. Dosya en çok 2 MB, içindeki nokta en çok 2.000 olabilir.
+- **Hangi biçim**: yalnızca GPX. Birçok harita ve yürüyüş uygulamasının ortak dosyasıdır. Bu uygulamanın “Noktaları paylaş” ile verdiği dosya da alınır, ama yedeğin yerini tutmaz; ayrıntısı “Paylaşma ve dışa aktarma” bölümünde. Dosya en çok 2 MB, içindeki nokta en çok 2.000 olabilir.
 - **Ne alınır, ne alınmaz**: noktanın adı ve yeri alınır, ilini ve ilçesini uygulama bulur. Rotalar, izler, notlar, tarihler ve bağlantılar alınmaz; ziyaret, puan ya da istek eklenmez.
 - **Seçme**: dosyayı seçmek deftere bir şey yazmaz, önce noktaların listesi açılır. İstediklerini işaretle, “Gezilecek yer” ya da “Mekân”ı seç, “9 yeri ekle” gibi sayıyı yazan düğmeye dokun. Seçtiğin tür hepsine uygulanır; adını, yer türünü ve notunu sonra her yerin kendi sayfasında değiştirirsin.
 - **Benzer noktalar**: atlasta ya da kendi yerlerinde aynı ilde aynı adlı bir kayıt veya 200 metre içinde bir yer ya da mekân varsa satırda yazar ve nokta seçili gelmez. İstersen yine de seçebilirsin.
@@ -211,10 +211,10 @@ Ayarlar'daki “YARDIM” bölümünden açılır.
 
 ## Paylaşma ve dışa aktarma
 Defterinden dört şey çıkarabilirsin: paylaşım kartı, tablo, harita noktaları ve bir yılın tek sayfalık PDF'i. Hiçbiri kendiliğinden gitmez: sen dokununca Android'in paylaşma menüsü ya da yazdırma ekranı açılır, dosyanın nereye gideceğini sen seçersin.
-- **Bu dosyalar yedek değildir**: uygulama onları geri okumaz, dışa aktardığın dosya geri yüklenmez. Defterini geri getiren tek dosya yedektir; nasıl alındığı “Yedek alma alışkanlığı” bölümünde.
+- **Bu dosyalar yedek değildir**: dışa aktardığın dosya geri yüklenmez, defterini geri getirmez. Uygulama tabloyu, PDF'i ve kartı geri okumaz. Harita noktaları dosyasından yalnızca noktalar alınabilir (“Başka uygulamadan yer alma” bölümü): kendi yerin olarak eklenir; ziyaret, puan ve not gelmez. Defterini geri getiren tek dosya yedektir; nasıl alındığı “Yedek alma alışkanlığı” bölümünde.
 - **Gönderdiğin dosya geri alınamaz**: uygulama dosyanın kime ulaştığını bilmez, onu uzaktan silemez.
 - **Paylaşım kartı**: Harita sekmesindeki “Haritamı paylaş”, yıl özetinin ve gezi sayfasının sonundaki “Kartını paylaş” ile açılır. Görselde boyalı harita, sayıların ve en çok altı damgan durur; yılın kartında yıl, gezinin kartında gezinin ve illerinin adı da yazar. Yer adı, not, puan ve konum yoktur. Ekranda gördüğün görselin aynısı gider.
-- **Tablo** (Ayarlar'daki “Dışa aktar”da, “Tabloyu paylaş”): her ziyaretin ve her isteğin bir satırdır; kaydın adı, ili, ilçesi, tarihi, puanı ve “Tekrar gider miyim?” yanıtın yazar. Aynı yere üç kez gittiysen üç satır olur, bu yüzden sayısı Defterim'dekinden farklı olabilir.
+- **Tablo** (Ayarlar'daki “Dışa ve içe aktar”da, “Tabloyu paylaş”): her ziyaretin ve her isteğin bir satırdır; kaydın adı, ili, ilçesi, tarihi, puanı ve “Tekrar gider miyim?” yanıtın yazar. Aynı yere üç kez gittiysen üç satır olur, bu yüzden sayısı Defterim'dekinden farklı olabilir.
   - Notların ve kiminle gittiğin de girer. İstemiyorsan paylaşmadan önce “Notlarım” ve “Kiminle” anahtarlarını kapat; ekranı yeniden açınca ikisi de açık gelir.
   - Kendi yerlerinin adı ve ilçesi, gezilerinin ve listelerinin adı, lezzette “Nerede” bilgisi hep girer; bunların anahtarı yoktur. Konum tabloya hiç girmez.
   - **Excel'de açmak**: dosyayı Drive'a kaydet, Google E-Tablolar'da ya da bilgisayarda Excel'de aç. Sütunlar noktalı virgülle ayrılır. Excel hepsini tek sütuna yığarsa “Veri” sekmesinden metin dosyası olarak içe aktar, ayırıcı olarak noktalı virgülü seç.
@@ -243,7 +243,7 @@ Konumun saklanmaz; tek istisna, kendi eklediğin yer için senin yazdığın ya 
 
 ## Sorun olursa
 - “Kaydedilemedi.” çubuğu çıkarsa “Yeniden dene”ye dokun; sürerse hemen yedek al.
-- Defterim'de “Kayıt dosyası okunamadı” uyarısı çıkarsa uygulamayı silme; eski dosya korunur. Durumu bildir. Uyarı “değişiklikler kaydedilmiyor” diye bitiyorsa Pasaport, İstatistik, yıl özeti, Geziler, Listelerim, Yarışma ve “Dışa aktar” da yalnızca bu uyarıyı gösterir, Rotam değiştirilemez.
+- Defterim'de “Kayıt dosyası okunamadı” uyarısı çıkarsa uygulamayı silme; eski dosya korunur. Durumu bildir. Uyarı “değişiklikler kaydedilmiyor” diye bitiyorsa Pasaport, İstatistik, yıl özeti, Geziler, Listelerim, Yarışma ve “Dışa ve içe aktar” da yalnızca bu uyarıyı gösterir, Rotam değiştirilemez.
 - Defterim'de “Defter yeni biçime geçirilemedi…” uyarısı çıkarsa uygulamayı silme; kayıtların duruyor ama yaptığın değişiklikler kaydedilmez; gezi, liste, sıralama, kendi yer ve kapandı notu düğmeleri de çıkmaz. Uygulamayı kapatıp yeniden aç; uyarı sürerse bildir.
 - Konum gelmiyorsa telefonun Konum ayarının açık olduğuna ve izne bak; açık havada yeniden dene. Kendi yerini eklerken konum yerine koordinat da yapıştırabilirsin.
 - Haritalar açılmıyorsa telefonda Google Haritalar'ın kurulu olduğuna ve internetin açık olduğuna bak. Rotanın bağlantısı tarayıcıda açılırsa durakların bir kısmı gelmeyebilir; uygulamanın kurulu olması gerekir. “Başka harita uygulamasında aç” hiçbir şey açmıyorsa telefonda bu bağlantıyı açabilecek bir harita uygulaması yoktur.

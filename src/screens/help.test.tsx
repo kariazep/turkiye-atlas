@@ -20,7 +20,7 @@ const FAQ: [question: string, answer: string][] = [
   ['Telefon değiştirirsem ne olur?', "Önce Ayarlar'dan yedek al ve dosyayı Drive'a ya da Dosyalar'a kaydet; yeni telefonda “Geri yükle” ile aç."],
   [
     'Tabloyu geri yükleyebilir miyim?',
-    "Hayır. Tablo, harita noktaları ve PDF yedek değildir; uygulama onları geri okumaz. Defterini geri getirmek için Ayarlar'daki “Yedek al” ile aldığın dosya gerekir.",
+    "Hayır. Tablo, harita noktaları ve PDF yedek değildir; uygulama tabloyu ve PDF'i geri okumaz. Harita noktaları dosyasından yalnızca noktalar alınabilir: kendi yerin olarak eklenir; ziyaret, puan ve not gelmez. Defterini geri getirmek için Ayarlar'daki “Yedek al” ile aldığın dosya gerekir.",
   ],
   [
     'Paylaştığım kartta ne görünüyor?',
