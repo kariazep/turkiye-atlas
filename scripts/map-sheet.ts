@@ -39,13 +39,13 @@ import { frameFor, pointsBox, scaleBar, type Box, type Frame, type MapView, type
 import { emptyZoom, layoutMap, tapMark, type PlacedMark } from '../src/lib/map/zoom.ts';
 import { foldTr } from '../src/lib/turkish.ts';
 import { readAtlasDir } from './lib/atlas-dir.ts';
+import { readPalette, THEMES, type Palette } from './lib/palette.ts';
 
 type Item = AtlasPlace | AtlasVenue;
 interface Entry {
   readonly plate: number;
   readonly record: Item;
 }
-type Palette = Readonly<Record<string, string>>;
 
 // Haritanın ekrandan ekrana değişen yanı.
 interface Sheet {
@@ -69,20 +69,11 @@ interface Sheet {
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const SECTIONS = { gezilecek: 'places', mekanlar: 'venues' } as const;
-// theme.css'te takımın bloğunu açan satır.
-const THEMES: Readonly<Record<string, string>> = { light: '@theme {', dark: ":root[data-theme='dark'] {" };
 const USAGE = 'Kullanım: node scripts/map-sheet.ts <plaka> [gezilecek|mekanlar] [--district <ilçe>] | <plaka> --neighbors | --near <enlem>,<boylam> [--radius <km>] | --corridor <plaka>,<plaka> [--radius <km>] | --route <kimlik>,… [--districts <klasör>] [--theme light|dark] [--zoom <sayı>] [--states] [--out <klasör>]';
 // Haritanın çevresindeki boşluk, üstündeki sayı satırı ve altındaki ölçek çubuğu.
 const MARGIN = 24;
 const HEADER = 28;
 const FOOTER = 26;
-
-function readPalette(theme: string): Palette {
-  const css = readFileSync(join(root, 'src/theme.css'), 'utf8');
-  const start = css.indexOf(THEMES[theme]);
-  const block = css.slice(start, css.indexOf('}', start));
-  return Object.fromEntries([...block.matchAll(/--color-([\w-]+): (#\w{6});/g)].map(([, name, value]) => [name, value]));
-}
 
 const escapeXml = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const px = (value: number) => Number(value.toFixed(2));
