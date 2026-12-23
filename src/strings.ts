@@ -563,6 +563,18 @@ export const strings = {
       provinces: 'İl',
       wishes: 'İstek',
     },
+    // Sayaçların altındaki kutular: başlığın altındaki değer. Tarihli yıl yokken kayıt sayısı yazar (stats.recordCount).
+    boxes: {
+      stamps: (count: number) => `${count} damga`,
+      years: (count: number) => `${count} yıl`,
+      noRecords: 'Boş',
+      newProvinces: (count: number) => `${count} yeni il`,
+      spoken: (title: string, value: string) => `${title}, ${value}`,
+    },
+    onThisDayLabel: 'BUGÜN GEÇMİŞTE',
+    // "Bir yıl önce bugün · Elazığ", "3 yıl önce bugün · Rize".
+    onThisDayMeta: (yearsAgo: number, provinceName: string) =>
+      `${yearsAgo === 1 ? 'Bir' : yearsAgo} yıl önce bugün${SEPARATOR}${provinceName}`,
     // Bölüm seçicinin erişilebilir adı ve seçenekleri.
     listPickerLabel: 'Bölüm',
     lists: {

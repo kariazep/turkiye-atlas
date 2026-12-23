@@ -11,7 +11,7 @@ import { stopsOf } from '../data/atlas/stops';
 import { provinces } from '../data/provinces';
 import { journalCounters, journalEntries, wishEntries, type JournalEntry, type WishEntry } from '../lib/journal/derived';
 import { todayIso } from '../lib/journal/model';
-import { useJournal } from '../lib/journal/react';
+import { useJournal, useReadableJournal } from '../lib/journal/react';
 import { JOURNAL_LISTS, openList, useJournalView } from '../lib/journalViewState';
 import { Link } from '../lib/navigation';
 import { routeOf } from '../lib/prefs/prefs';
@@ -21,12 +21,21 @@ import { KIND_FILTERS, type KindFilter } from '../lib/search';
 import { formatDateTr } from '../lib/turkish';
 import { visitDateText } from '../lib/visitDate';
 import { strings } from '../strings';
+import { JournalBoxes } from './journal/JournalBoxes';
+import { OnThisDay } from './journal/OnThisDay';
 import { kindLabel } from './recordText';
 
-// "Defterim": sayaçlar, gidilen ve istenen kayıtların listeleri. Üst düzey ekran; geri düğmesi yok.
+const clock = () => new Date();
+
+// "Defterim": sayaçlar, Pasaport, İstatistik ve yıl kutuları, "BUGÜN GEÇMİŞTE", gidilen ve istenen kayıtların
+// listeleri. Üst düzey ekran; geri düğmesi yok.
 // Açık bölüm ve tür çipi uygulama açıkken bellekte kalır (journalViewState).
-export function JournalScreen() {
+// today: bugün; yalnızca testler verir.
+export function JournalScreen({ today: readToday = clock }: { today?: () => Date }) {
   const { status, journal, notice } = useJournal();
+  // Dosya okunamadıysa null: boş görünen defterden sayı ve anı çıkmaz.
+  const readable = useReadableJournal();
+  const today = todayIso(readToday());
   const { prefs } = usePrefs();
   const view = useJournalView();
   const ready = status === 'ready';
@@ -60,7 +69,9 @@ export function JournalScreen() {
             <Counter value={counters.provinces} label={strings.journal.counters.provinces} />
             <Counter value={counters.wishes} label={strings.journal.counters.wishes} />
           </dl>
+          {readable ? <JournalBoxes journal={readable} today={today} /> : null}
           <JournalNotice />
+          {readable ? <OnThisDay journal={readable} today={today} /> : null}
           <div className="flex flex-col gap-3 px-margin pb-5">
             <ChipGroup label={strings.journal.listPickerLabel}>
               {JOURNAL_LISTS.map((item) => (
@@ -92,7 +103,7 @@ export function JournalScreen() {
           {/* Dosya okunamadıysa defter boş görünür; yedekle karşılaştırmak yanlış bilgi verir. */}
           {notice === 'load-failed' ? null : (
             <div className="px-margin pt-3 empty:hidden">
-              <BackupStatusLine prefs={prefs} journal={journal} today={todayIso(new Date())} withLink />
+              <BackupStatusLine prefs={prefs} journal={journal} today={today} withLink />
             </div>
           )}
           <BackupLink />

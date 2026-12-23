@@ -79,6 +79,8 @@ const PURE_MODULES = [
   '/src/screens/itinerary/StopRow.tsx',
   '/src/screens/itinerary/StopSheet.tsx',
   '/src/screens/itinerary/routeText.ts',
+  '/src/screens/journal/JournalBoxes.tsx',
+  '/src/screens/journal/OnThisDay.tsx',
   '/src/screens/passport/ThresholdSheet.tsx',
   '/src/screens/province/ProvinceMap.tsx',
   '/src/screens/year/GoalSheet.tsx',

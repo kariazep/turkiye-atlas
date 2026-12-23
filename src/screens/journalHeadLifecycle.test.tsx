@@ -1,0 +1,144 @@
+// "BUGÜN GEÇMİŞTE"nin dokunuşla değişen yanları: kalan satırları açma, odak, ekrandan çıkıp dönme, işaret sayfası.
+// Gerçek react-dom istemcisi küçük bir DOM taklidiyle çalışır.
+import { act } from 'react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { browserBack, mount, page, type FakeNode } from './dom.testHelper';
+import { MarkSheetProvider } from '../components/MarkSheet';
+import { createJournalController, readyState } from '../lib/journal/controller';
+import { JournalProvider } from '../lib/journal/react';
+import { SAMPLE_NAMES, SAMPLE_JOURNAL, journalWith, recordKeys } from '../lib/journal/sampleJournal.testHelper';
+import { createJournalStorage, createMemoryAdapter } from '../lib/journal/storage';
+import { onThisDay } from '../lib/journal/years';
+import { NavigationProvider, useNavigation } from '../lib/navigation';
+import { JournalScreen } from './JournalScreen';
+import { PassportScreen } from './PassportScreen';
+import { StatsScreen } from './StatsScreen';
+import { YearScreen } from './YearScreen';
+
+const TODAY = new Date(2026, 11, 23, 12);
+const FIVE = journalWith(Object.fromEntries(recordKeys(27, 'yer').slice(0, 5).map((key) => [key, ['2025-12-23']])));
+const NAMES = onThisDay(FIVE, '2026-12-23').map(({ record }) => record.name);
+const MORE = '2 kayıt daha göster';
+
+let cleanup: (() => void)[] = [];
+
+function Current() {
+  const { route } = useNavigation();
+  switch (route.name) {
+    case 'passport':
+      return <PassportScreen />;
+    case 'stats':
+      return <StatsScreen />;
+    case 'year':
+      return <YearScreen year={route.year} />;
+    default:
+      return <JournalScreen today={() => TODAY} />;
+  }
+}
+
+function start(journal = FIVE) {
+  const controller = createJournalController({ storage: createJournalStorage(createMemoryAdapter()), initialState: readyState(journal) });
+  const unmount = mount(
+    <JournalProvider controller={controller}>
+      <NavigationProvider>
+        <MarkSheetProvider>
+          <Current />
+        </MarkSheetProvider>
+      </NavigationProvider>
+    </JournalProvider>,
+    '#/defterim',
+  );
+  cleanup.push(unmount, controller.dispose);
+  return controller;
+}
+
+beforeEach(() => {
+  vi.useFakeTimers({ now: TODAY });
+});
+
+afterEach(() => {
+  cleanup.forEach((run) => run());
+  cleanup = [];
+  vi.useRealTimers();
+});
+
+const nameOf = (node: FakeNode) => node.attributes.get('aria-label') ?? node.textContent;
+const targets = (text: string) => page.descendants().filter((node) => /^(BUTTON|A)$/.test(node.nodeName) && nameOf(node) === text);
+
+async function tap(text: string) {
+  expect(targets(text), text).toHaveLength(1);
+  await act(async () => {
+    targets(text)[0].focus();
+    targets(text)[0].dispatch('click');
+  });
+}
+
+// Bölümün satırlarının bağlantıları.
+function rowLinks(): FakeNode[] {
+  const section = page.descendants().find((node) => node.nodeName === 'SECTION' && node.querySelector('h2')?.textContent === 'BUGÜN GEÇMİŞTE');
+  return (section?.descendants() ?? []).filter((node) => node.nodeName === 'A');
+}
+const rowNames = () => rowLinks().map((link) => NAMES.find((name) => link.textContent.includes(name)));
+
+describe('kalan kayıtları göstermek', () => {
+  it('düğme hepsini açar ve kalkar; odak ilk yeni satıra geçer', async () => {
+    start();
+    expect(rowNames()).toEqual(NAMES.slice(0, 3));
+    await tap(MORE);
+    expect(rowNames()).toEqual(NAMES);
+    expect(targets(MORE)).toEqual([]);
+    expect(page.activeElement === rowLinks()[3]).toBe(true);
+  });
+
+  it('ekrandan çıkıp dönünce yeniden üç satırdır; odak satırlara gitmez', async () => {
+    start();
+    await tap(MORE);
+    await tap('İstatistik, 1 yıl');
+    expect(page.querySelector('h1')?.textContent).toBe('İstatistik');
+    await browserBack('#/defterim');
+    expect(rowNames()).toEqual(NAMES.slice(0, 3));
+    expect(targets(MORE)).toHaveLength(1);
+    expect(page.activeElement.nodeName).not.toBe('A');
+  });
+
+  it('açıkken bir satır eksilince odak kapılmaz', async () => {
+    const controller = start();
+    await tap(MORE);
+    await act(async () => targets('Gittiklerim')[0].focus());
+    const [{ type, record }] = onThisDay(FIVE, '2026-12-23');
+    await act(async () => void controller.removeVisit(type, record.id, 0));
+    expect(rowNames()).toEqual(NAMES.slice(1));
+    expect(page.activeElement.textContent).toBe('Gittiklerim');
+  });
+});
+
+describe('satır', () => {
+  it('aynı kayıt iki yıldan gelince iki ayrı satırdır', async () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    start(journalWith({ [recordKeys(27, 'yer')[0]]: ['2024-12-23', '2025-12-23'] }));
+    expect(rowLinks()).toHaveLength(2);
+    // Anahtarlar çakışsaydı react-dom uyarırdı.
+    expect(error).not.toHaveBeenCalled();
+    error.mockRestore();
+  });
+
+  it('daire işaret sayfasını açar', async () => {
+    start(SAMPLE_JOURNAL);
+    const [, place] = SAMPLE_NAMES.onThisDay;
+    await tap(`${place}: gittim olarak işaretli, seçenekleri aç`);
+    expect(page.querySelector('dialog')?.querySelector('h2')?.textContent).toBe(place);
+  });
+});
+
+describe('kutular', () => {
+  it('kendi ekranlarını açar, geri düğmesi Defterim’e döner', async () => {
+    start(SAMPLE_JOURNAL);
+    const title = () => page.querySelector('h1')?.textContent;
+    for (const [box, screen] of [['Pasaport, 6 damga', 'Pasaport'], ['İstatistik, 2 yıl', 'İstatistik'], ['2026, 8 yeni il', '2026']]) {
+      await tap(box);
+      expect(title()).toBe(screen);
+      await tap('Geri');
+      expect(title()).toBe('Defterim');
+    }
+  });
+});

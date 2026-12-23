@@ -18,7 +18,7 @@ import { suggestChain } from '../lib/corridor';
 import { LOADING_STATE, readyState, type JournalState } from '../lib/journal/controller';
 import { EMPTY_JOURNAL, type Journal } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
-import { SAMPLE_JOURNAL } from '../lib/journal/sampleJournal.testHelper';
+import { SAMPLE_JOURNAL, journalWith, visitsOf } from '../lib/journal/sampleJournal.testHelper';
 import { JournalViewProvider, createJournalViewStore } from '../lib/journalViewState';
 import { IDLE_STATE, type LocationState } from '../lib/location/controller';
 import { FROM_FIRST } from '../lib/itinerary.sample.testHelper';
@@ -287,6 +287,9 @@ const yearJournal = readyState({
 });
 const sampleNow = () => new Date(2026, 11, 23, 12);
 const yearScreen = (year: number) => <YearScreen year={year} today={sampleNow} />;
+// Defterim, örnek defterin gününde: iki kayıt "bugün geçmişte"dir; ikinci defterde beş.
+const sampleScreen = <JournalScreen today={sampleNow} />;
+const pastDays = readyState(journalWith(visitsOf(27, 'yer', Array<string>(5).fill('2025-12-23'))));
 const yearOf = (year: number, journal = sampleJournal) => draw(yearScreen(year), { journal });
 
 // Ekranın bir düğmesinden açılan sayfa (damga eşiği, hedef): gerçek istemciyle.
@@ -346,6 +349,15 @@ const SCREENS: Record<Route['name'], Case[]> = {
       'geri al çubuğu',
       draw(<JournalScreen />, { journal: { ...withJournal, undoable: { journal: EMPTY_JOURNAL, label: 'wish-added', at: Date.now() } } }),
     ],
+    ['bugün geçmişte', draw(sampleScreen, { journal: sampleJournal })],
+    [
+      'bugün geçmişte, en büyük yazı',
+      draw(sampleScreen, {
+        journal: sampleJournal,
+        prefs: { ...EMPTY_PREFS, appearance: { theme: 'light', textSize: 'largest', contrast: 'normal', motion: 'normal' } },
+      }),
+    ],
+    ['bugün geçmişte, fazlası', draw(sampleScreen, { journal: pastDays })],
   ],
   passport: [
     ['dolu', draw(<PassportScreen />, { journal: sampleJournal })],
@@ -740,6 +752,18 @@ describe('taranan ekranlar', () => {
     expect(texts('parça: Yol üstü, kayıtsız güzergâh', 'button')).toEqual([corridor.widen]);
     expect(mapMarks(rootOf('corridor: harita')).length).toBeGreaterThan(1);
     expect(texts('map: dolu defter', 'a').some((text) => text.startsWith(corridor.title))).toBe(true);
+  });
+
+  it('Defterim’in kutuları ve “BUGÜN GEÇMİŞTE” taramadadır', () => {
+    const { journal, search } = strings;
+    const boxes = (state: string) =>
+      descendants(rootOf(`journal: ${state}`)).filter(({ attrs }) => /^#\/(pasaport|istatistik|ozet\/\d+)$/.test(attrs.href ?? '')).length;
+    expect(['bugün geçmişte', 'boş defter', 'yalnızca tarihsiz ziyaretler', 'yükleniyor', 'okunamayan defter'].map(boxes)).toEqual([3, 3, 3, 0, 0]);
+    for (const state of ['bugün geçmişte', 'bugün geçmişte, en büyük yazı', 'bugün geçmişte, fazlası']) {
+      expect(texts(`journal: ${state}`, 'h2'), state).toEqual([journal.onThisDayLabel]);
+    }
+    expect(texts('journal: bugün geçmişte, fazlası', 'button')).toContain(search.showMore(2));
+    expect(texts('journal: Gittiklerim', 'h2')).toEqual([]);
   });
 
   it('Pasaport, eşik sayfası ve ilin pasaport sayfası taramadadır', () => {
