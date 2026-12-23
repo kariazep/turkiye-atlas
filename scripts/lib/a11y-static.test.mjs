@@ -60,12 +60,13 @@ const themeProblems = (css) =>
     .flatMap(({ selector, declarations }) => [selector, ...Object.entries(declarations).map(([name, value]) => (THEME_ALLOWED.includes(name) ? name : `${name}: ${value}`))])
     .filter((text) => !THEME_ALLOWED.includes(text) && motionIn(text).length > 0);
 
-describe('hareket', () => {
-  const sources = readdirSync(new URL('src/', root), { recursive: true })
-    .map((name) => name.replaceAll('\\', '/'))
-    .filter((name) => /\.(tsx?|css)$/.test(name) && !/\.(test|testHelper)\.tsx?$/.test(name) && name !== 'theme.css')
-    .map((name) => [name, readFileSync(new URL(`src/${name}`, root), 'utf8')]);
+// Uygulamanın kaynak dosyaları: theme.css ve testler dışında.
+const sources = readdirSync(new URL('src/', root), { recursive: true })
+  .map((name) => name.replaceAll('\\', '/'))
+  .filter((name) => /\.(tsx?|css)$/.test(name) && !/\.(test|testHelper)\.tsx?$/.test(name) && name !== 'theme.css')
+  .map((name) => [name, readFileSync(new URL(`src/${name}`, root), 'utf8')]);
 
+describe('hareket', () => {
   it('bileşenlerde mühür basışı dışında geçiş ve canlandırma yok; o da yalnızca izinli dosyalarda', () => {
     expect(sources.length).toBeGreaterThan(50);
     expect(sources.flatMap(([name, text]) => componentProblems(name, text))).toEqual([]);
@@ -127,5 +128,29 @@ describe('hareket', () => {
       expect(motionIn(text), text).toHaveLength(1);
     }
     expect(motionIn("scrollIntoView({ block: 'center' })")).toEqual([]);
+  });
+});
+
+// Liste renginin kullanımları: sınıf, değişken ya da adı çalışırken kurulan sınıf.
+const LIST_COLORS = ['navy', 'pine', 'mustard', 'purple', 'teal', 'brown'];
+const listColorsIn = (text) => text.match(new RegExp(`[\\w-]*\\blist-(?:${LIST_COLORS.join('|')}|\\$\\{)`, 'g')) ?? [];
+
+describe('liste renkleri', () => {
+  it('yalnızca listenin karesinde, zemin olarak kullanılır: yazıda, çizgide ve başka dosyada geçmez', () => {
+    const uses = sources.flatMap(([name, text]) => listColorsIn(text).map((use) => `${name}: ${use}`));
+    expect(uses).toEqual(LIST_COLORS.map((color) => `components/ListSwatch.tsx: bg-list-${color}`));
+    // theme.css'te de yalnızca tanımlanır, bir kuralda kullanılmaz.
+    expect(themeCss).not.toContain('var(--color-list-');
+  });
+
+  it('tarama başka kullanımları yakalar', () => {
+    for (const [text, found] of [
+      ['className="text-list-navy"', 'text-list-navy'],
+      ['className="active:border-list-teal/50"', 'border-list-teal'],
+      ["style={{ color: 'var(--color-list-pine)' }}", '--color-list-pine'],
+      ['className={`fill-list-${color}`}', 'fill-list-${'],
+    ]) {
+      expect(listColorsIn(text), text).toEqual([found]);
+    }
   });
 });

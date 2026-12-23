@@ -156,4 +156,20 @@ describe('numberPossessive', () => {
       "10'u", "11'i", "12'si", "13'ü", "14'ü", "15'i", "16'sı", "17'si", "18'i",
     ]);
   });
+
+  it('onlar ve yüzler: ek, okunan son sözcüğe uyar', () => {
+    const values = [20, 30, 40, 50, 60, 70, 80, 90, 99, 100, 101, 110, 120, 200, 230, 306, 400, 500, 540, 903, 999];
+    expect(values.map(numberPossessive)).toEqual([
+      "20'si", "30'u", "40'ı", "50'si", "60'ı", "70'i", "80'i", "90'ı", "99'u", "100'ü", "101'i", "110'u", "120'si",
+      "200'ü", "230'u", "306'sı", "400'ü", "500'ü", "540'ı", "903'ü", "999'u",
+    ]);
+  });
+
+  it('100–999: sonu sıfır olmayan sayı son iki basamağının ekini, yüzün katları “yüz”ünkini alır', () => {
+    for (let value = 100; value <= 999; value += 1) {
+      const ending = value % 100;
+      const expected = ending === 0 ? "'ü" : numberPossessive(ending).replace(/^\d+/, '');
+      expect(numberPossessive(value)).toBe(`${value}${expected}`);
+    }
+  });
 });

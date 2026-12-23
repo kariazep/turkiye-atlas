@@ -36,6 +36,9 @@ const visitTimes = (count: number) => `${count} kez`;
 // Tarihi olmayan ziyaret: satırlarda ve işaret sayfasının özetinde.
 const UNKNOWN_DATE = 'Tarihi bilinmiyor';
 
+// Onay sorularında ve formlarda geri dönen düğme.
+const CANCEL = 'Vazgeç';
+
 // Beş üzerinden puan: "4/5".
 const ratingOutOfFive = (rating: number) => `${rating}/5`;
 
@@ -123,6 +126,14 @@ export const strings = {
     label: 'Görünüm',
     list: 'Liste',
     map: 'Harita',
+  },
+  // Ortak form sayfası (FormSheet, ConfirmDelete): gezi, liste ve kendi yer.
+  formSheet: {
+    save: 'Kaydet',
+    cancel: CANCEL,
+    discardQuestion: 'Yazdıkların silinsin mi?',
+    discard: 'Yazdıklarımı sil',
+    backToForm: 'Forma dön',
   },
   // Günün kaydı (Yakınımda), "Bu ay" ve "Şansıma" (Ara, yazmadan önce).
   discover: {
@@ -364,7 +375,7 @@ export const strings = {
     deleteVisit: 'Ziyareti sil',
     deleteWarning: 'Puan ve not silinir.',
     deleteConfirm: 'Sil',
-    deleteCancel: 'Vazgeç',
+    deleteCancel: CANCEL,
     // Kayıt ayrıntısındaki Defter bölümü.
     sectionLabel: 'DEFTER',
     // "Gittim · 2 kez"; tek ziyarette yalnızca "Gittim".
@@ -807,7 +818,7 @@ export const strings = {
     confirmOldFormat: 'Bu yedek eski biçimde; yeni biçime çevrilerek yüklenir.',
     confirmSafety: 'Şimdiki defterin ayrı bir kopya olarak uygulamada saklanır.',
     confirm: 'Geri yükle',
-    cancel: 'Vazgeç',
+    cancel: CANCEL,
     restored: (count: number) => `Yedekten ${count} kayıt geri yüklendi.`,
     restoredUnsaved: (count: number) =>
       `Yedekteki ${count} kayıt yüklendi ama dosyaya kaydedilemedi; alttaki Yeniden dene düğmesine bas.`,

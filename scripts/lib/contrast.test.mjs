@@ -81,6 +81,10 @@ const STAMP_SHAPES = [
   ...onGrounds('yılın haritasında gidilen il', 'accent'),
 ];
 
+// Liste renkleri yalnızca karede kullanılır (a11y-static.test.mjs); kare iki zeminin üstünde de durur.
+const LIST_COLORS = ['navy', 'pine', 'mustard', 'purple', 'teal', 'brown'];
+const LIST_SHAPES = [...LIST_COLORS.map((color) => `list-${color}`), 'ink-muted'].flatMap((color) => onGrounds('listenin karesi', color));
+
 const cases = Object.keys(PALETTE_SELECTORS).flatMap((name) => {
   const high = name.endsWith('High');
   return [
@@ -95,6 +99,8 @@ const mapCases = Object.keys(PALETTE_SELECTORS).flatMap((name) => [
 ]);
 
 const stampCases = Object.keys(PALETTE_SELECTORS).flatMap((name) => STAMP_SHAPES.map((item) => [name, ...item, 3]));
+
+const listCases = Object.keys(PALETTE_SELECTORS).flatMap((name) => LIST_SHAPES.map((item) => [name, ...item, 3]));
 
 function expectContrast(name, front, back, minimum) {
   const palette = paletteOf(name);
@@ -115,6 +121,10 @@ describe('kontrast', () => {
   });
 
   it.each(stampCases)('pasaport, %s: %s (%s ile %s) en az %s', (name, _part, front, back, minimum) => {
+    expectContrast(name, front, back, minimum);
+  });
+
+  it.each(listCases)('liste, %s: %s (%s ile %s) en az %s', (name, _part, front, back, minimum) => {
     expectContrast(name, front, back, minimum);
   });
 

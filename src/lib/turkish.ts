@@ -136,7 +136,7 @@ export function yearGenitive(year: number): string {
   return `${year}'${digitSuffix(year, GENITIVE) ?? (year % 1000 === 0 ? 'in' : 'ün')}`;
 }
 
-// Rakamla yazılan sayıyı (0–99) iyelik ekiyle yazar: 2 → "2'si", 4 → "4'ü", 0 → "0'ı".
+// Rakamla yazılan sayıyı (0–999) iyelik ekiyle yazar: 2 → "2'si", 4 → "4'ü", 0 → "0'ı", 120 → "120'si", 500 → "500'ü".
 export function numberPossessive(value: number): string {
-  return `${value}'${digitSuffix(value, POSSESSIVE) ?? 'ı'}`;
+  return `${value}'${digitSuffix(value, POSSESSIVE) ?? (value === 0 ? 'ı' : 'ü')}`;
 }
