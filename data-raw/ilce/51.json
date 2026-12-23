@@ -1,0 +1,94 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 51,
+  "iso": "TR-51",
+  "osmBase": "2026-12-23T08:13:07Z",
+  "provinceRelation": 154456,
+  "districtCount": 6,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Altunhisar",
+      "relation": 1249729
+    },
+    {
+      "name": "Bor",
+      "relation": 1249728
+    },
+    {
+      "name": "Çamardı",
+      "relation": 1249727
+    },
+    {
+      "name": "Çiftlik",
+      "relation": 1249731
+    },
+    {
+      "name": "Niğde Merkez",
+      "relation": 1249730
+    },
+    {
+      "name": "Ulukışla",
+      "relation": 1249726
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Derinkuyu",
+      "relation": 281360
+    },
+    {
+      "name": "Aladağ",
+      "relation": 1249246
+    },
+    {
+      "name": "Pozantı",
+      "relation": 1249256
+    },
+    {
+      "name": "Ereğli",
+      "relation": 1250945
+    },
+    {
+      "name": "Halkapınar",
+      "relation": 1250949
+    },
+    {
+      "name": "Emirgazi",
+      "relation": 1250953
+    },
+    {
+      "name": "Tarsus",
+      "relation": 1586057
+    },
+    {
+      "name": "Çamlıyayla",
+      "relation": 1626475
+    },
+    {
+      "name": "Aksaray Merkez",
+      "relation": 1717633
+    },
+    {
+      "name": "Gülağaç",
+      "relation": 1717635
+    },
+    {
+      "name": "Güzelyurt",
+      "relation": 1717636
+    },
+    {
+      "name": "Yahyalı",
+      "relation": 1798543
+    },
+    {
+      "name": "Yeşilhisar",
+      "relation": 1798544
+    }
+  ],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 7488
+}

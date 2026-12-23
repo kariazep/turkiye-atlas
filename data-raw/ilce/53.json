@@ -1,0 +1,100 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 53,
+  "iso": "TR-53",
+  "osmBase": "2026-12-23T08:14:07Z",
+  "provinceRelation": 223542,
+  "districtCount": 12,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Ardeşen",
+      "relation": 1725592
+    },
+    {
+      "name": "Çamlıhemşin",
+      "relation": 1838683
+    },
+    {
+      "name": "Çayeli",
+      "relation": 1838684
+    },
+    {
+      "name": "Derepazarı",
+      "relation": 1838677
+    },
+    {
+      "name": "Fındıklı",
+      "relation": 1725593
+    },
+    {
+      "name": "Güneysu",
+      "relation": 1838678
+    },
+    {
+      "name": "Hemşin",
+      "relation": 1838679
+    },
+    {
+      "name": "İkizdere",
+      "relation": 1725548
+    },
+    {
+      "name": "İyidere",
+      "relation": 1838685
+    },
+    {
+      "name": "Kalkandere",
+      "relation": 1838680
+    },
+    {
+      "name": "Pazar",
+      "relation": 1838681
+    },
+    {
+      "name": "Rize Merkez",
+      "relation": 1838682
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Hayrat",
+      "relation": 1236143
+    },
+    {
+      "name": "Of",
+      "relation": 1236154
+    },
+    {
+      "name": "Çaykara",
+      "relation": 1236158
+    },
+    {
+      "name": "Yusufeli",
+      "relation": 1385155
+    },
+    {
+      "name": "Bayburt Merkez",
+      "relation": 1596962
+    },
+    {
+      "name": "Pazaryolu",
+      "relation": 1832624
+    },
+    {
+      "name": "İspir",
+      "relation": 1832625
+    },
+    {
+      "name": "Arhavi",
+      "relation": 1838463
+    }
+  ],
+  "warnings": [
+    "il sınırının %33.2 kadarı hiçbir ilçenin sınırında değil; ilçe eksik olabilir"
+  ],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 13846
+}

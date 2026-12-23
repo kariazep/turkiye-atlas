@@ -1,0 +1,106 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 50,
+  "iso": "TR-50",
+  "osmBase": "2026-12-23T08:12:06Z",
+  "provinceRelation": 154449,
+  "districtCount": 8,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Acıgöl",
+      "relation": 282353
+    },
+    {
+      "name": "Avanos",
+      "relation": 281083
+    },
+    {
+      "name": "Derinkuyu",
+      "relation": 281360
+    },
+    {
+      "name": "Gülşehir",
+      "relation": 282354
+    },
+    {
+      "name": "Hacıbektaş",
+      "relation": 281228
+    },
+    {
+      "name": "Kozaklı",
+      "relation": 281080
+    },
+    {
+      "name": "Nevşehir Merkez",
+      "relation": 282342
+    },
+    {
+      "name": "Ürgüp",
+      "relation": 281359
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Ortaköy",
+      "relation": 1246396
+    },
+    {
+      "name": "Niğde Merkez",
+      "relation": 1249730
+    },
+    {
+      "name": "Yenifakılı",
+      "relation": 1561847
+    },
+    {
+      "name": "Şefaatli",
+      "relation": 1561854
+    },
+    {
+      "name": "Boğazlıyan",
+      "relation": 1561855
+    },
+    {
+      "name": "Aksaray Merkez",
+      "relation": 1717633
+    },
+    {
+      "name": "Gülağaç",
+      "relation": 1717635
+    },
+    {
+      "name": "Mucur",
+      "relation": 1721351
+    },
+    {
+      "name": "İncesu",
+      "relation": 1797157
+    },
+    {
+      "name": "Kocasinan",
+      "relation": 1797400
+    },
+    {
+      "name": "Yeşilhisar",
+      "relation": 1798544
+    },
+    {
+      "name": "Boztepe",
+      "relation": 1830536
+    },
+    {
+      "name": "Kırşehir Merkez",
+      "relation": 1830538
+    },
+    {
+      "name": "Çiçekdağı",
+      "relation": 1830539
+    }
+  ],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 14373
+}

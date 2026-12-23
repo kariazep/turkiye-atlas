@@ -1,0 +1,150 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 63,
+  "iso": "TR-63",
+  "osmBase": "2026-12-23T08:27:25Z",
+  "provinceRelation": 223434,
+  "districtCount": 13,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Akçakale",
+      "relation": 1747576
+    },
+    {
+      "name": "Birecik",
+      "relation": 1747577
+    },
+    {
+      "name": "Bozova",
+      "relation": 1747578
+    },
+    {
+      "name": "Ceylanpınar",
+      "relation": 1747579
+    },
+    {
+      "name": "Eyyübiye",
+      "relation": 3677452
+    },
+    {
+      "name": "Halfeti",
+      "relation": 1747580
+    },
+    {
+      "name": "Haliliye",
+      "relation": 1747584
+    },
+    {
+      "name": "Harran",
+      "relation": 1747581
+    },
+    {
+      "name": "Hilvan",
+      "relation": 1747582
+    },
+    {
+      "name": "Karaköprü",
+      "relation": 3677455
+    },
+    {
+      "name": "Siverek",
+      "relation": 1596129
+    },
+    {
+      "name": "Suruç",
+      "relation": 1747583
+    },
+    {
+      "name": "Viranşehir",
+      "relation": 1694298
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Ergani",
+      "relation": 1354885
+    },
+    {
+      "name": "Çınar",
+      "relation": 1404649
+    },
+    {
+      "name": "Bağlar",
+      "relation": 1665230
+    },
+    {
+      "name": "Çermik",
+      "relation": 1665601
+    },
+    {
+      "name": "Derik",
+      "relation": 1694026
+    },
+    {
+      "name": "Kızıltepe",
+      "relation": 1694027
+    },
+    {
+      "name": "Gerger",
+      "relation": 1807479
+    },
+    {
+      "name": "Araban",
+      "relation": 1808031
+    },
+    {
+      "name": "Karkamış",
+      "relation": 1808093
+    },
+    {
+      "name": "Nizip",
+      "relation": 1808094
+    },
+    {
+      "name": "Yavuzeli",
+      "relation": 1808097
+    },
+    {
+      "name": "Besni",
+      "relation": 1825239
+    },
+    {
+      "name": "Adıyaman Merkez",
+      "relation": 1825792
+    },
+    {
+      "name": "Kâhta",
+      "relation": 1825793
+    },
+    {
+      "name": "Samsat",
+      "relation": 1825794
+    },
+    {
+      "name": "ناحية سلوك",
+      "relation": 11024169
+    },
+    {
+      "name": "ناحية مركز تل أبيض",
+      "relation": 11025603
+    },
+    {
+      "name": "ناحية مركز رأس العين",
+      "relation": 11026690
+    },
+    {
+      "name": "ناحية شيوخ تحتاني",
+      "relation": 11039304
+    },
+    {
+      "name": "ناحية مركز عين العرب",
+      "relation": 11039829
+    }
+  ],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 25236
+}

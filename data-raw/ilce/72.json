@@ -1,0 +1,86 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 72,
+  "iso": "TR-72",
+  "osmBase": "2026-12-23T08:35:36Z",
+  "provinceRelation": 223437,
+  "districtCount": 6,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Batman Merkez",
+      "relation": 1842145
+    },
+    {
+      "name": "Beşiri",
+      "relation": 1842146
+    },
+    {
+      "name": "Gercüş",
+      "relation": 1842147
+    },
+    {
+      "name": "Hasankeyf",
+      "relation": 1361162
+    },
+    {
+      "name": "Kozluk",
+      "relation": 1842148
+    },
+    {
+      "name": "Sason",
+      "relation": 1842149
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Siirt Merkez",
+      "relation": 1246473
+    },
+    {
+      "name": "Kurtalan",
+      "relation": 1246476
+    },
+    {
+      "name": "Baykan",
+      "relation": 1246478
+    },
+    {
+      "name": "Bismil",
+      "relation": 1357023
+    },
+    {
+      "name": "Dargeçit",
+      "relation": 1361267
+    },
+    {
+      "name": "Midyat",
+      "relation": 1692098
+    },
+    {
+      "name": "Muş Merkez",
+      "relation": 1831013
+    },
+    {
+      "name": "Mutki",
+      "relation": 1836399
+    },
+    {
+      "name": "Kulp",
+      "relation": 1842159
+    },
+    {
+      "name": "Silvan",
+      "relation": 1842160
+    },
+    {
+      "name": "Savur",
+      "relation": 1849197
+    }
+  ],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 9473
+}

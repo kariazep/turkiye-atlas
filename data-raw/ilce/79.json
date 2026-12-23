@@ -1,0 +1,78 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 79,
+  "iso": "TR-79",
+  "osmBase": "2026-12-23T08:41:36Z",
+  "provinceRelation": 223140,
+  "districtCount": 4,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Elbeyli",
+      "relation": 1240869
+    },
+    {
+      "name": "Kilis Merkez",
+      "relation": 1240868
+    },
+    {
+      "name": "Musabeyli",
+      "relation": 1240870
+    },
+    {
+      "name": "Polateli",
+      "relation": 1240867
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Nurdağı",
+      "relation": 1808095
+    },
+    {
+      "name": "Oğuzeli",
+      "relation": 1808096
+    },
+    {
+      "name": "İslahiye",
+      "relation": 1808098
+    },
+    {
+      "name": "Şahinbey",
+      "relation": 1808099
+    },
+    {
+      "name": "ناحية راجو",
+      "relation": 11039282
+    },
+    {
+      "name": "ناحية بلبل",
+      "relation": 11039283
+    },
+    {
+      "name": "ناحية شران",
+      "relation": 11039284
+    },
+    {
+      "name": "ناحية مركز أعزاز",
+      "relation": 11039285
+    },
+    {
+      "name": "ناحية صوران",
+      "relation": 11039288
+    },
+    {
+      "name": "ناحية أخترين",
+      "relation": 11039290
+    },
+    {
+      "name": "ناحية الراعي",
+      "relation": 11039293
+    }
+  ],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 5031
+}

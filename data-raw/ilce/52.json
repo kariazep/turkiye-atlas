@@ -1,0 +1,136 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 52,
+  "iso": "TR-52",
+  "osmBase": "2026-12-23T08:14:07Z",
+  "provinceRelation": 223450,
+  "districtCount": 19,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Akkuş",
+      "relation": 1839057
+    },
+    {
+      "name": "Altınordu",
+      "relation": 1839066
+    },
+    {
+      "name": "Aybastı",
+      "relation": 1839058
+    },
+    {
+      "name": "Çamaş",
+      "relation": 1839069
+    },
+    {
+      "name": "Çatalpınar",
+      "relation": 1839070
+    },
+    {
+      "name": "Çaybaşı",
+      "relation": 1806052
+    },
+    {
+      "name": "Fatsa",
+      "relation": 1839059
+    },
+    {
+      "name": "Gölköy",
+      "relation": 1839060
+    },
+    {
+      "name": "Gülyalı",
+      "relation": 1839061
+    },
+    {
+      "name": "Gürgentepe",
+      "relation": 1839062
+    },
+    {
+      "name": "İkizce",
+      "relation": 1805920
+    },
+    {
+      "name": "Kabadüz",
+      "relation": 1806539
+    },
+    {
+      "name": "Kabataş",
+      "relation": 1839063
+    },
+    {
+      "name": "Korgan",
+      "relation": 1839064
+    },
+    {
+      "name": "Kumru",
+      "relation": 1839065
+    },
+    {
+      "name": "Mesudiye",
+      "relation": 1806483
+    },
+    {
+      "name": "Perşembe",
+      "relation": 1839067
+    },
+    {
+      "name": "Ulubey",
+      "relation": 1839068
+    },
+    {
+      "name": "Ünye",
+      "relation": 1806116
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Koyulhisar",
+      "relation": 1493876
+    },
+    {
+      "name": "Erbaa",
+      "relation": 1802575
+    },
+    {
+      "name": "Başçiftlik",
+      "relation": 1802583
+    },
+    {
+      "name": "Reşadiye",
+      "relation": 1802584
+    },
+    {
+      "name": "Niksar",
+      "relation": 1804071
+    },
+    {
+      "name": "Bulancak",
+      "relation": 1835981
+    },
+    {
+      "name": "Piraziz",
+      "relation": 1835990
+    },
+    {
+      "name": "Ayvacık",
+      "relation": 1837363
+    },
+    {
+      "name": "Salıpazarı",
+      "relation": 1837370
+    },
+    {
+      "name": "Terme",
+      "relation": 1837372
+    }
+  ],
+  "warnings": [
+    "il sınırının %22.6 kadarı hiçbir ilçenin sınırında değil; ilçe eksik olabilir"
+  ],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 22966
+}

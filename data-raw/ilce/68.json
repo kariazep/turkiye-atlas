@@ -1,0 +1,102 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 68,
+  "iso": "TR-68",
+  "osmBase": "2026-12-23T08:32:35Z",
+  "provinceRelation": 154454,
+  "districtCount": 8,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Ağaçören",
+      "relation": 1717634
+    },
+    {
+      "name": "Aksaray Merkez",
+      "relation": 1717633
+    },
+    {
+      "name": "Eskil",
+      "relation": 1714007
+    },
+    {
+      "name": "Gülağaç",
+      "relation": 1717635
+    },
+    {
+      "name": "Güzelyurt",
+      "relation": 1717636
+    },
+    {
+      "name": "Ortaköy",
+      "relation": 1246396
+    },
+    {
+      "name": "Sarıyahşi",
+      "relation": 1713915
+    },
+    {
+      "name": "Sultanhanı",
+      "relation": 8100757
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Acıgöl",
+      "relation": 282353
+    },
+    {
+      "name": "Gülşehir",
+      "relation": 282354
+    },
+    {
+      "name": "Altunhisar",
+      "relation": 1249729
+    },
+    {
+      "name": "Niğde Merkez",
+      "relation": 1249730
+    },
+    {
+      "name": "Çiftlik",
+      "relation": 1249731
+    },
+    {
+      "name": "Karatay",
+      "relation": 1250951
+    },
+    {
+      "name": "Emirgazi",
+      "relation": 1250953
+    },
+    {
+      "name": "Karapınar",
+      "relation": 1250961
+    },
+    {
+      "name": "Altınekin",
+      "relation": 1250963
+    },
+    {
+      "name": "Cihanbeyli",
+      "relation": 1250971
+    },
+    {
+      "name": "Evren",
+      "relation": 1713914
+    },
+    {
+      "name": "Şereflikoçhisar",
+      "relation": 1713916
+    },
+    {
+      "name": "Kırşehir Merkez",
+      "relation": 1830538
+    }
+  ],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 8519
+}

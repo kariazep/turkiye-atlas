@@ -1,0 +1,98 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 64,
+  "iso": "TR-64",
+  "osmBase": "2026-12-23T08:29:28Z",
+  "provinceRelation": 223170,
+  "districtCount": 6,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Banaz",
+      "relation": 1609673
+    },
+    {
+      "name": "Eşme",
+      "relation": 1609670
+    },
+    {
+      "name": "Karahallı",
+      "relation": 1609674
+    },
+    {
+      "name": "Sivaslı",
+      "relation": 1609671
+    },
+    {
+      "name": "Ulubey",
+      "relation": 1609672
+    },
+    {
+      "name": "Uşak Merkez",
+      "relation": 1609669
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Hocalar",
+      "relation": 1263744
+    },
+    {
+      "name": "Sinanpaşa",
+      "relation": 1263756
+    },
+    {
+      "name": "Bekilli",
+      "relation": 1606203
+    },
+    {
+      "name": "Buldan",
+      "relation": 1606204
+    },
+    {
+      "name": "Çal",
+      "relation": 1606205
+    },
+    {
+      "name": "Güney",
+      "relation": 1606208
+    },
+    {
+      "name": "Çivril",
+      "relation": 1606210
+    },
+    {
+      "name": "Gediz",
+      "relation": 1668902
+    },
+    {
+      "name": "Şaphane",
+      "relation": 1669549
+    },
+    {
+      "name": "Kula",
+      "relation": 1821205
+    },
+    {
+      "name": "Selendi",
+      "relation": 1821206
+    },
+    {
+      "name": "Alaşehir",
+      "relation": 1822974
+    },
+    {
+      "name": "Sarıgöl",
+      "relation": 1822975
+    },
+    {
+      "name": "Dumlupınar",
+      "relation": 1824950
+    }
+  ],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 7595
+}

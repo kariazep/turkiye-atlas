@@ -1,0 +1,98 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 71,
+  "iso": "TR-71",
+  "osmBase": "2026-12-23T08:35:36Z",
+  "provinceRelation": 223423,
+  "districtCount": 9,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Bahşılı",
+      "relation": 1251200
+    },
+    {
+      "name": "Balışeyh",
+      "relation": 1251198
+    },
+    {
+      "name": "Çelebi",
+      "relation": 1251085
+    },
+    {
+      "name": "Delice",
+      "relation": 1251197
+    },
+    {
+      "name": "Karakeçili",
+      "relation": 1251090
+    },
+    {
+      "name": "Keskin",
+      "relation": 1251131
+    },
+    {
+      "name": "Kırıkkale Merkez",
+      "relation": 1251199
+    },
+    {
+      "name": "Sulakyurt",
+      "relation": 1251201
+    },
+    {
+      "name": "Yahşihan",
+      "relation": 1251196
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Yerköy",
+      "relation": 1240430
+    },
+    {
+      "name": "Sungurlu",
+      "relation": 1331278
+    },
+    {
+      "name": "Çankırı Merkez",
+      "relation": 1647154
+    },
+    {
+      "name": "Kızılırmak",
+      "relation": 1647156
+    },
+    {
+      "name": "Balâ",
+      "relation": 1809594
+    },
+    {
+      "name": "Elmadağ",
+      "relation": 1809674
+    },
+    {
+      "name": "Kalecik",
+      "relation": 1811252
+    },
+    {
+      "name": "Akpınar",
+      "relation": 1830534
+    },
+    {
+      "name": "Akçakent",
+      "relation": 1830535
+    },
+    {
+      "name": "Kaman",
+      "relation": 1830537
+    },
+    {
+      "name": "Çiçekdağı",
+      "relation": 1830539
+    }
+  ],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 9065
+}
