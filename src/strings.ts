@@ -1178,6 +1178,17 @@ export const strings = {
     shapeMeta: 'İl biçimi',
     replay: 'Yeniden oyna',
   },
+  // Dosya paylaşma (kart, tablo, harita noktaları): paylaşma menüsünün başlıkları ve sonuç metinleri.
+  share: {
+    // Paylaşma başlığı; e-postada konu olabilir. name: kartın, kümenin ya da “Defterim”in adı.
+    title: (name: string) => `Türkiye Atlası: ${name}`,
+    cardDialogTitle: 'Kartı nereye göndereceğini seç',
+    fileDialogTitle: 'Dosyayı nereye göndereceğini seç',
+    shared: 'Dosya, seçtiğin uygulamaya verildi.',
+    // Yalnızca geliştirmede, tarayıcıda.
+    downloaded: 'Dosya indirildi.',
+    failed: 'Dosya hazırlanamadı. Yeniden dene.',
+  },
   // Ayarlar (F1-08): yedek, geri yükleme, kaynaklar, sürüm.
   settings: {
     title: 'Ayarlar',
