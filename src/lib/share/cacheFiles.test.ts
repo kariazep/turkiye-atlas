@@ -8,7 +8,7 @@ it('yükleyici düz nesne döndürür, yöntemleri sonuçlanır', async () => {
   expect(Object.keys(files)).toEqual(['list', 'write', 'removeFolder', 'removeFile']);
   const settled = await Promise.allSettled([
     files.list(''),
-    files.write('paylas/1/a.csv', { kind: 'text', text: 'a', mimeType: 'text/csv' }),
+    files.write('paylas/1/a.gpx', { kind: 'text', text: 'a', mimeType: 'application/gpx+xml' }),
     files.removeFolder('paylas/1'),
     files.removeFile('a.json'),
   ]);

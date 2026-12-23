@@ -4,6 +4,7 @@ import { provinces } from '../../data/provinces';
 import { strings } from '../../strings';
 import { COORDINATE_DECIMALS } from '../coordinates';
 import type { MapPoint, PointSet } from './pointSets';
+import { XML_DECLARATION, escapeXml, openTag, type Attributes } from './xml';
 
 const text = strings.exports.gpx;
 
@@ -11,19 +12,6 @@ const text = strings.exports.gpx;
 // bu yüzden etiketle aynı şablonda yazılmaz, işleve ayrı değer olarak verilir.
 const GPX_NAMESPACE = 'http://www.topografix.com/GPX/1/1';
 const ODBL_URL = 'https://opendatacommons.org/licenses/odbl/1-0/';
-
-// XML 1.0'da yeri olmayan karakterler: denetim karakterleri, U+FFFE, U+FFFF ve tek kalmış vekil harfler (eşli olanlar u
-// bayrağıyla tek karakter sayılır).
-const INVALID_CHARACTERS = /[^\t\n\r\u{20}-\u{D7FF}\u{E000}-\u{FFFD}\u{10000}-\u{10FFFF}]/gu;
-// Satır başı çıplak yazılırsa okuyucu onu satır sonuna çevirir.
-const ESCAPES: Readonly<Record<string, string>> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', '\r': '&#13;' };
-
-const escapeXml = (value: string): string => value.replace(INVALID_CHARACTERS, '').replace(/[&<>"\r]/g, (char) => ESCAPES[char]);
-
-type Attributes = Readonly<Record<string, string>>;
-
-const openTag = (name: string, attributes: Attributes = {}): string =>
-  `<${[name, ...Object.entries(attributes).map(([key, value]) => `${key}="${escapeXml(value)}"`)].join(' ')}>`;
 
 // Öğe, satırlarının dizisidir. Girinti satırın başına eklenir; adın içindeki satır sonuna dokunulmaz.
 type Lines = readonly string[];
@@ -64,5 +52,5 @@ export function gpxText({ name, route }: Pick<PointSet, 'name' | 'route'>, point
     ...written.map((point) => pointElement('wpt', point)),
     ...(route ? [parent('rte', {}, [leaf('name', name), ...written.map((point) => pointElement('rtept', point))])] : []),
   ]);
-  return ['<?xml version="1.0" encoding="UTF-8"?>', ...gpx, ''].join('\n');
+  return [XML_DECLARATION, ...gpx, ''].join('\n');
 }

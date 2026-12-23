@@ -52,6 +52,12 @@ export const ALLOWED_URLS = [
     rest: /^$/,
     reason: 'ODbL lisansının adresi; dışa verilen harita dosyasına telif olarak yazılır, istek yapılmaz (src/lib/export/gpx.ts)',
   },
+  // Yalnızca yazıcının kullandığı sekiz ad; başka yol geçmez.
+  {
+    prefix: 'http://schemas.openxmlformats.org/',
+    rest: /^(?:spreadsheetml\/2006\/main|package\/2006\/(?:content-types|relationships)|officeDocument\/2006\/relationships(?:\/(?:officeDocument|worksheet|styles|sharedStrings))?)$/,
+    reason: 'Excel dosyasının (OOXML) ad alanı ve bağ türü adları; dışa verilen Excel dosyasına metin olarak yazılır, istek yapılmaz (src/lib/export/xlsx.ts)',
+  },
 ];
 
 // Aranan ağ API'leri. Önünde tanımlayıcı harfi olmayan geçişler sayılır ("prefetch(" sayılmaz, "window.fetch(" sayılır).

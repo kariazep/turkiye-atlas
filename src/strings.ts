@@ -16,7 +16,7 @@ import type {
 import type { MarkState } from './components/Mark';
 import type { NearbyFilters } from './data/atlas/nearby';
 import type { BackupError } from './lib/backup/backup';
-import type { TableColumn } from './lib/export/csv';
+import type { TableColumn } from './lib/export/table';
 import type { JournalNotice, UndoLabel } from './lib/journal/controller';
 import type { GoalKind, JournalKeyType, ListColor } from './lib/journal/model';
 import type { TripDatesProblem } from './lib/journal/tripForm';
@@ -1337,7 +1337,7 @@ export const strings = {
     notBackup: 'Bu dosyalar yedek değildir; defterini yalnızca yedekten geri yükleyebilirsin.',
     // Ekrandaki tablo bölümü.
     tableSection: {
-      label: 'TABLO (CSV)',
+      label: 'TABLO (EXCEL)',
       intro: 'Ziyaretlerin ve isteklerin; tablo uygulamalarında açılır.',
       // Yalnızca bunlardan biri dosyaya giriyorsa.
       namedText: 'Gezi ve liste adların, “Nerede” yazdıkların da girer.',
@@ -1365,8 +1365,10 @@ export const strings = {
       ownWarning: "Evin gibi bir yerin noktası da gider. Google Haritalar'dan yapıştırdığın noktalar varsa açma.",
       share: 'Noktaları paylaş',
     },
-    // Tablonun içi: sütun adları ve hücrelere yazılan sözcükler.
+    // Tablonun içi: sayfanın adı, sütun adları ve hücrelere yazılan sözcükler.
     table: {
+      // Excel'in kuralı: en çok 31 harf, []:*?/\ yok.
+      sheetName: 'Defterim',
       columns: {
         type: 'Tür',
         kind: 'Alt tür',

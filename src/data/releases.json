@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.16.1",
+    "dataDate": "2026-12-22",
+    "added": 0,
+    "updated": 0,
+    "notes": [
+      "Tablo artık Excel dosyası (.xlsx): Türkçe harfler, tarihler ve sütunlar düzgün açılır. 1.16.0'ın CSV dosyasında harfler bozuk çıkabiliyordu."
+    ]
+  },
+  {
     "version": "1.16.0",
     "dataDate": "2026-12-22",
     "added": 0,
