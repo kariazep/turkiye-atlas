@@ -68,10 +68,18 @@ describe('releases.json', () => {
     });
   });
 
+  it('verisi değişmeyen sürüm önceki sürümün veri tarihini taşır', () => {
+    const unchanged = releases.slice(0, -1).flatMap((release, index) => (release.added + release.updated === 0 ? [[release, releases[index + 1]]] : []));
+    expect(unchanged.map(([{ version }]) => version)).toContain('1.16.0');
+    for (const [release, previous] of unchanged) {
+      expect(release.dataDate, release.version).toBe(previous.dataDate);
+    }
+  });
+
   it('en üstte 1.16.0, altında 1.15.0 ve 1.14.0 vardır; atlas verisi değişmediği için kayıt sayıları sıfırdır', () => {
     expect(releases.slice(0, 6).map((release) => release.version)).toEqual(['1.16.0', '1.15.0', '1.14.0', '1.13.0', '1.12.0', '1.11.1']);
-    for (const [index, release] of releases.slice(0, 6).entries()) {
-      expect(release).toMatchObject({ dataDate: index === 0 ? '2026-12-23' : '2026-12-22', added: 0, updated: 0 });
+    for (const release of releases.slice(0, 6)) {
+      expect(release).toMatchObject({ dataDate: '2026-12-22', added: 0, updated: 0 });
       expect(release.notes).toHaveLength(3);
     }
   });
