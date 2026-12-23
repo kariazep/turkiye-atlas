@@ -1224,7 +1224,6 @@ export const strings = {
     kinds: { map: 'Haritam', year: 'Yılım', trip: 'Gezim' },
     yearLabel: 'YIL',
     tripLabel: 'GEZİ',
-    empty: 'Paylaşılacak kaydın yok.',
     drawing: 'Kart hazırlanıyor…',
     failed: 'Kart çizilemedi.',
     retry: 'Yeniden dene',
@@ -1279,6 +1278,8 @@ export const strings = {
   share: {
     // Yıl özetinin ve gezi sayfasının sonundaki bölüm.
     sectionLabel: 'PAYLAŞ',
+    // Kayıt yokken: kartın, tablonun ya da harita noktalarının yerinde.
+    empty: 'Paylaşılacak kaydın yok.',
     // Paylaşma başlığı; e-postada konu olabilir. name: kartın, kümenin ya da “Defterim”in adı.
     title: (name: string) => `Türkiye Atlası: ${name}`,
     cardDialogTitle: 'Kartı nereye göndereceğini seç',
@@ -1305,7 +1306,7 @@ export const strings = {
       changed: (days: number) =>
         `Son yedek ${days === 0 ? 'bugün' : days === 1 ? 'dün' : `${days} gün önce`}. Sonrasında değişiklik var.`,
     },
-    // Paylaşım sayfasının başlığı ve paylaşılan dosyanın konusu.
+    // Paylaşma menüsünün başlığı ve paylaşılan dosyanın konusu.
     shareTitle: 'Türkiye Atlası yedeği',
     shareDialogTitle: 'Yedeği nereye kaydedeceğini seç',
     backupShared: 'Yedek hazırlandı. Kaydettiğin yeri unutma.',
@@ -1386,8 +1387,6 @@ export const strings = {
     title: 'Dışa ve içe aktar',
     // Yedekle karıştırılmasın.
     notBackup: 'Bu dosyalar yedek değildir; defterini yalnızca yedekten geri yükleyebilirsin.',
-    // Bölümün yazacak kaydı yokken anahtarların ve düğmenin yerinde.
-    empty: 'Paylaşılacak kaydın yok.',
     // Ekrandaki tablo bölümü.
     tableSection: {
       label: 'TABLO (CSV)',
@@ -1505,6 +1504,16 @@ export const strings = {
         question: 'Telefon değiştirirsem ne olur?',
         answer:
           "Önce Ayarlar'dan yedek al ve dosyayı Drive'a ya da Dosyalar'a kaydet; yeni telefonda “Geri yükle” ile aç.",
+      },
+      {
+        question: 'Tabloyu geri yükleyebilir miyim?',
+        answer:
+          "Hayır. Tablo, harita noktaları ve PDF yedek değildir; uygulama onları geri okumaz. Defterini geri getirmek için Ayarlar'daki “Yedek al” ile aldığın dosya gerekir.",
+      },
+      {
+        question: 'Paylaştığım kartta ne görünüyor?',
+        answer:
+          'Gittiğin illerin haritası, sayıların ve damgaların. Yıl kartında yıl, gezi kartında gezinin ve illerinin adı da yazar. Yer adı, not, puan ve konum yoktur; önizlemede ne görüyorsan o gider.',
       },
       {
         question: 'Yanlışlıkla işaretledim, nasıl geri alırım?',

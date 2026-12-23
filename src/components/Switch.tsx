@@ -4,6 +4,8 @@ interface SwitchProps {
   label: string;
   // Şimdiki durumda ne olacağını söyleyen satır; çağıran, duruma göre değiştirir.
   description: string;
+  // Satırın dışında duran, açıklamadan sonra okunacak metnin (uyarının) kimliği.
+  describedBy?: string;
   checked: boolean;
   disabled?: boolean;
   onChange: (checked: boolean) => void;
@@ -11,7 +13,7 @@ interface SwitchProps {
 
 // Açık/kapalı anahtarı: solda ad ve açıklama, sağda oluk. Bütün satır tek düğmedir. Durum renge kalmaz: açıkken oluk dolu
 // ve topuz sağdadır, kapalıyken oluk yalnızca çerçevedir ve topuz soldadır.
-export function Switch({ label, description, checked, disabled, onChange }: SwitchProps) {
+export function Switch({ label, description, describedBy, checked, disabled, onChange }: SwitchProps) {
   const id = useId();
   return (
     <button
@@ -19,7 +21,7 @@ export function Switch({ label, description, checked, disabled, onChange }: Swit
       role="switch"
       aria-checked={checked}
       aria-labelledby={`${id}-label`}
-      aria-describedby={`${id}-description`}
+      aria-describedby={describedBy === undefined ? `${id}-description` : `${id}-description ${describedBy}`}
       disabled={disabled}
       onClick={() => onChange(!checked)}
       className="flex min-h-touch w-full items-center gap-inline px-margin py-3 text-left active:bg-paper-alt disabled:opacity-50"

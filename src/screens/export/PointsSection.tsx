@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Picker } from '../../components/Picker';
 import { Switch } from '../../components/Switch';
 import { gpxText } from '../../lib/export/gpx';
@@ -11,7 +11,9 @@ import { useAtlas } from '../../lib/useAtlas';
 import { strings } from '../../strings';
 import { ShareButton } from './ShareButton';
 
-const { empty, pointsSection: text } = strings.exports;
+const { pointsSection: text } = strings.exports;
+// Üste kaydırılan başlık durum çubuğunun altında, bölümün kendi üst boşluğuyla durur.
+const BELOW_STATUS_BAR = 'scroll-mt-[calc(var(--spacing-margin)+env(safe-area-inset-top))]';
 
 interface PointsSectionProps {
   journal: Journal;
@@ -27,17 +29,24 @@ export function PointsSection({ journal, itinerary, wanted }: PointsSectionProps
   const { navigate, restored } = useNavigation();
   const sets = useMemo(() => pointSets(journal, itinerary), [journal, itinerary]);
   const set = chooseSet(sets, wanted);
-  // Bir kümeyle açıldıysa odak bölümdedir; geri gelindiyse kaydırma yeri korunur.
+  // Bir kümeyle açıldıysa odak bölümdedir ve başlık ekranın üstüne kayar: yalnızca odaklanınca, altta zaten görünen başlık
+  // yerinde kalır, bölümün düğmesi alt gezinmenin arkasına düşerdi. Etki (useEffect) gezinmenin başa kaydırmasından
+  // (useLayoutEffect) sonra çalışır. Geri gelindiyse kaydırma yeri korunur.
   const headingRef = useRef<HTMLHeadingElement>(null);
   const [takesFocus] = useState(() => wanted !== undefined && !restored);
   useEffect(() => {
     if (takesFocus) {
-      headingRef.current?.focus();
+      headingRef.current?.focus({ preventScroll: true });
+      headingRef.current?.scrollIntoView({ block: 'start' });
     }
   }, [takesFocus]);
   return (
     <section className="pt-6 pb-margin">
-      <h2 ref={headingRef} tabIndex={-1} className="px-margin font-sans text-label font-semibold tracking-label text-ink-muted outline-none">
+      <h2
+        ref={headingRef}
+        tabIndex={-1}
+        className={`px-margin font-sans text-label font-semibold tracking-label text-ink-muted outline-none ${BELOW_STATUS_BAR}`}
+      >
         {text.label}
       </h2>
       {set ? (
@@ -54,7 +63,7 @@ export function PointsSection({ journal, itinerary, wanted }: PointsSectionProps
           <SetPoints key={set.id} set={set} />
         </>
       ) : (
-        <p className="px-margin pt-2 font-sans text-body text-ink-muted">{empty}</p>
+        <p className="px-margin pt-2 font-sans text-body text-ink-muted">{strings.share.empty}</p>
       )}
     </section>
   );
@@ -65,6 +74,7 @@ export function PointsSection({ journal, itinerary, wanted }: PointsSectionProps
 function SetPoints({ set }: { set: PointSet }) {
   const source = useAtlas();
   const [withOwn, setWithOwn] = useState(false);
+  const warningId = useId();
   // Özet, anahtarın açıklaması ve paylaşılan noktalar aynı seçimdendir.
   const selection = useMemo(() => selectPoints(set, source, withOwn), [set, source, withOwn]);
   const { points, ownPoints } = selection;
@@ -81,11 +91,20 @@ function SetPoints({ set }: { set: PointSet }) {
     <>
       {ownPoints > 0 ? (
         <div className="mt-4 border-y border-divider">
-          <Switch label={text.own} description={withOwn ? text.ownOn(ownPoints) : text.ownOff(ownPoints)} checked={withOwn} onChange={setWithOwn} />
-          <p className="px-margin pb-3 font-sans text-meta text-ink">{text.ownWarning}</p>
+          <Switch
+            label={text.own}
+            description={withOwn ? text.ownOn(ownPoints) : text.ownOff(ownPoints)}
+            describedBy={warningId}
+            checked={withOwn}
+            onChange={setWithOwn}
+          />
+          <p id={warningId} className="px-margin pb-3 font-sans text-meta text-ink">
+            {text.ownWarning}
+          </p>
         </div>
       ) : null}
-      <ShareButton label={text.share} summary={pointsSummary(selection)} disabled={points.length === 0} prepare={prepare} />
+      {/* key: anahtar değişince önceki dosyanın sonucu silinir. */}
+      <ShareButton key={String(withOwn)} label={text.share} summary={pointsSummary(selection)} disabled={points.length === 0} prepare={prepare} />
     </>
   );
 }

@@ -107,6 +107,7 @@ export class FakeNode {
 
   // Yerleşim yoktur; kaydırmayı düzelten kodun testi yeri kendisi verir.
   getBoundingClientRect() { return { top: 0 }; }
+  scrollIntoView() {}
 
   // Kapalı <dialog>'un içi ve açık olanın dışı odaklanamaz.
   focus() {

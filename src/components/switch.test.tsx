@@ -33,6 +33,19 @@ describe('çizim', () => {
     expect([attrs['aria-labelledby'], attrs['aria-describedby']].map((id) => byId(root, id).map(textOf))).toEqual([['Notlarım'], ['4 notun dosyaya girer']]);
   });
 
+  it('satırın dışındaki bir uyarı da açıklamasına bağlanabilir; önce kendi açıklaması okunur', () => {
+    const root = parseMarkup(
+      renderToStaticMarkup(
+        <>
+          <Switch label="Konum" description="2 noktan var" checked={false} describedBy="uyari" onChange={() => {}} />
+          <p id="uyari">Evin gibi bir yerin noktası da gider.</p>
+        </>,
+      ),
+    );
+    const ids = buttonOf(root).attrs['aria-describedby'].split(' ');
+    expect(ids.map((id) => byId(root, id).map(textOf))).toEqual([['2 noktan var'], ['Evin gibi bir yerin noktası da gider.']]);
+  });
+
   it('bütün satır dokunulur ve en az 48 yüksektir; yazı büyüyünce uzar', () => {
     const root = draw(true);
     expect(classesOf(buttonOf(root))).toEqual(expect.arrayContaining(['min-h-touch', 'w-full']));

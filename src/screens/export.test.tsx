@@ -2,10 +2,11 @@
 // ve önbellek sahtedir; dosyaların biçimi csv.test.ts ile gpx.test.ts'te denenir. Bugün 23.12.2026'dır.
 import { act, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { all, choose, manageApps, openApp, tap, target } from './app.testHelper';
 import { FakeNode, enterAddress, mount, page } from './dom.testHelper';
 import { App } from '../App';
+import { lazyScreen } from '../components/lazyScreen';
 import { atlasFor } from '../data/atlas/merged';
 import { journalTable } from '../lib/export/csv';
 import { gpxText } from '../lib/export/gpx';
@@ -17,6 +18,7 @@ import { SAMPLE_JOURNAL, SAMPLE_TRIP_IDS, SAMPLE_TRIP_JOURNAL, journalWith, reco
 import { CURRENT_FILE, createJournalStorage, createMemoryAdapter } from '../lib/journal/storage';
 import { IDLE_STATE } from '../lib/location/controller';
 import { LocationProvider } from '../lib/location/react';
+import { NavigationProvider, useNavigation } from '../lib/navigation';
 import { EMPTY_PREFS, type Prefs } from '../lib/prefs/prefs';
 import { PrefsProvider } from '../lib/prefs/react';
 import type { FileContent } from '../lib/share/shareFile';
@@ -121,6 +123,20 @@ const chosen = () => (all('option') as (FakeNode & { selected: boolean })[]).fin
 const hash = () => window.location.hash;
 const button = (name: string) => target(name) as FakeNode;
 const isOff = (name: string) => button(name).attributes.has('disabled') || button(name).attributes.get('aria-disabled') === 'true';
+// Kaydırmalar, sırayla: gezinmeninki sayfanın yeri, öğeninki öğenin metni ve hizası.
+const watchScrolls = () => {
+  const scrolls: unknown[] = [];
+  const spies = [
+    vi.spyOn(window, 'scrollTo').mockImplementation((...to: unknown[]) => void scrolls.push(to)),
+    vi.spyOn(FakeNode.prototype, 'scrollIntoView').mockImplementation(function (this: FakeNode, ...options: unknown[]) {
+      scrolls.push([this.textContent, ...options]);
+    }),
+  ];
+  onTestFinished(() => spies.forEach((spy) => spy.mockRestore()));
+  return scrolls;
+};
+const TO_TOP = [0, 0];
+const TO_POINTS = [POINTS, { block: 'start' }];
 const lastFile = () => {
   const file = phone.written.at(-1);
   if (file?.content.kind !== 'text') {
@@ -279,9 +295,11 @@ describe('anahtarlar', () => {
       const nodes = section(POINTS).descendants();
       return nodes.slice(nodes.indexOf(switchOf('Kendi') as FakeNode)).find(({ nodeName }) => nodeName === 'P')?.textContent;
     };
-    expect(wording()).toBe(WARNING);
+    // Ekran okuyucu anahtarda önce durumun açıklamasını, sonra uyarıyı okur.
+    const spoken = () => switchOf('Kendi')?.attributes.get('aria-describedby')?.split(' ').map((id) => page.descendants().find(({ attributes }) => attributes.get('id') === id)?.textContent);
+    expect([wording(), spoken()]).toEqual([WARNING, ['2 noktan var; açmazsan girmez', WARNING]]);
     await flip('Kendi');
-    expect(wording()).toBe(WARNING);
+    expect([wording(), spoken()]).toEqual([WARNING, ['2 noktan dosyaya girer', WARNING]]);
     for (const name of ['İstediklerim', 'Rotam', "2025'te gittiklerim"]) {
       await choose(name);
       expect(switchOf('Kendi'), name).toBeUndefined();
@@ -490,6 +508,33 @@ describe('paylaşılan dosya', () => {
     await choose('Çocuklarla');
     expect(lines(POINTS).at(-1)).toBe('');
   });
+
+  it('anahtar değişince o bölümde önceki dosyanın sonucu kalmaz, öteki bölümünki durur', async () => {
+    await openApp('#/aktar', { journal });
+    const results = () => [lines(TABLE).at(-1), lines(POINTS).at(-1)];
+    for (const [name, left] of [['Notlarım', ['', DONE]], ['Kiminle', ['', DONE]], ['Kendi', [DONE, '']]] as const) {
+      for (const isBack of [false, true]) {
+        await tap('Tabloyu paylaş');
+        await tap('Noktaları paylaş');
+        expect(results(), name).toEqual([DONE, DONE]);
+        switchOf(name)?.focus();
+        await flip(name);
+        expect(results(), `${name}, ${isBack ? 'geri' : 'öteki'}`).toEqual(left);
+        expect(page.activeElement).toBe(switchOf(name));
+      }
+    }
+  });
+
+  it('menü açıkken anahtar değişirse eski dosyanın sonucu yeni seçimin altına yazılmaz', async () => {
+    let close = () => {};
+    phone.menu = () => new Promise<void>((resolve) => (close = resolve));
+    await openApp('#/aktar', { journal });
+    await tap('Tabloyu paylaş');
+    await flip('Notlarım');
+    expect(isOff('Tabloyu paylaş')).toBe(true);
+    await act(async () => close());
+    expect([lines(TABLE).at(-1), isOff('Tabloyu paylaş')]).toEqual(['', false]);
+  });
 });
 
 describe('girişler', () => {
@@ -517,10 +562,34 @@ describe('girişler', () => {
     }
   });
 
+  it('bir kümeyle gelince bölümün başlığı ekranın üstüne, durum çubuğunun altına kayar; gezinmenin başa kaydırmasından sonra', async () => {
+    await openApp('#/ozet/2026', { journal, route: itinerary });
+    const scrolls = watchScrolls();
+    await tap(SHARE);
+    expect(scrolls).toEqual([TO_TOP, TO_POINTS]);
+    expect(page.activeElement.attributes.get('class')).toMatch(/(^| )scroll-mt-\[calc\(.*env\(safe-area-inset-top\)\)\]( |$)/);
+  });
+
+  it('ekranın kodu gezinmeden sonra gelse de başlığa kayar', async () => {
+    let finish = () => {};
+    const LazyExport = lazyScreen<{ set?: string }>(() => new Promise((resolve) => (finish = () => resolve(ExportScreen))), { title: () => null, failed: '' });
+    const Current = () => {
+      const { route } = useNavigation();
+      return route.name === 'export' ? <LazyExport set={route.set} /> : null;
+    };
+    await openApp('#/ozet/2026', { journal, around: () => <NavigationProvider><Current /></NavigationProvider> });
+    const scrolls = watchScrolls();
+    await enterAddress('#/aktar/yil-2026');
+    expect(scrolls).toEqual([TO_TOP]);
+    await act(async () => finish());
+    expect(scrolls).toEqual([TO_TOP, TO_POINTS]);
+    expect(page.activeElement?.textContent).toBe(POINTS);
+  });
+
   it('listeden küme seçmek yeni giriş eklemez: geri düğmesi yine geldiği ekrana döner; odak listede kalır, sayfa kaymaz', async () => {
     await openApp('#/ozet/2026', { journal, route: itinerary });
     await tap(SHARE);
-    const scroll = vi.spyOn(window, 'scrollTo');
+    const scrolls = watchScrolls();
     act(() => all('select')[0].setAttribute('tabindex', '0'));
     all('select')[0].focus();
     for (const [name, address] of [['Rotam', '#/aktar/rotam'], ['Çocuklarla', `#/aktar/liste-${LIST}`]]) {
@@ -528,19 +597,22 @@ describe('girişler', () => {
       expect([hash(), chosen()]).toEqual([address, name]);
       expect(page.activeElement).toBe(all('select')[0]);
     }
-    expect(scroll).not.toHaveBeenCalled();
-    scroll.mockRestore();
+    expect(scrolls).toEqual([]);
     await tap('Geri');
     expect(hash()).toBe('#/ozet/2026');
   });
 
-  it('başka ekrana gidip geri gelince seçili küme durur, odak yeniden bölüme taşınmaz', async () => {
+  it('başka ekrana gidip geri gelince seçili küme ve kaydırma yeri durur, odak yeniden bölüme taşınmaz', async () => {
     await openApp('#/ozet/2026', { journal, route: itinerary });
     await tap(SHARE);
     await choose('Rotam');
+    const scrolls = watchScrolls();
+    Object.assign(window, { scrollY: 640 });
     await tap(strings.nav.settings);
+    Object.assign(window, { scrollY: 0 });
     expect(hash()).toBe('#/ayarlar');
     await tap('Geri');
+    expect(scrolls).toEqual([TO_TOP, [0, 640]]);
     expect([hash(), chosen()]).toEqual(['#/aktar/rotam', 'Rotam']);
     expect(page.activeElement?.textContent).not.toBe(POINTS);
   });
@@ -558,7 +630,9 @@ describe('girişler', () => {
   it('Ayarlar’daki bağlantı kümesiz açar: odak bölüme taşınmaz; geri düğmesi Ayarlar’a döner', async () => {
     await openApp('#/ayarlar', { journal });
     expect(all('p').map((node) => node.textContent)).toContain('DIŞA VE İÇE AKTAR');
+    const scrolls = watchScrolls();
     await tap('Dışa ve içe aktar');
+    expect(scrolls).toEqual([TO_TOP]);
     expect([hash(), isExportOpen(), chosen()]).toEqual(['#/aktar', true, 'Gittiklerim']);
     expect(page.activeElement?.textContent).not.toBe(POINTS);
     await tap('Geri');

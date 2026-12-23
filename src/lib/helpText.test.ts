@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import guide from '../../docs/KULLANIM.md?raw';
 import { strings } from '../strings';
+import stringsSource from '../strings.ts?raw';
 import { parseHelpText, type HelpSpan } from './helpText';
 import { atlasByPlate } from '../data/atlas';
 import { parseCoordinates } from './coordinates';
@@ -328,8 +329,50 @@ describe('docs/KULLANIM.md', () => {
     expect(missing('Ekranlar', [strings.ownPlace.add, ranking.sectionLabel, quiz.title, closedNote.tag, strings.ownPlace.tag])).toEqual([]);
   });
 
+  it('paylaşma ve dışa aktarma: ekrandaki adlar; dosyanın yedek olmadığı, neyin nereye girdiği, nasıl açılacağı', () => {
+    const { card, exports: exportText, book } = strings;
+    const { tableSection, pointsSection } = exportText;
+    const rules = section('Paylaşma ve dışa aktarma');
+    const names = [
+      ...[card.fromMap, card.fromSection, exportText.title, tableSection.share, tableSection.notes, tableSection.companions],
+      ...[pointsSection.share, pointsSection.setLabel, pointsSection.own, book.fromYear, book.print],
+    ];
+    expect(names.filter((name) => !rules.includes(`“${name}”`))).toEqual([]);
+    expect(rules).toMatch(/\*\*Bu dosyalar yedek değildir\*\*[^.]*geri okumaz, dışa aktardığın dosya geri yüklenmez/);
+    expect(rules).toMatch(/\*\*Gönderdiğin dosya geri alınamaz\*\*/);
+    expect(rules).toMatch(/en çok altı damgan.*Yer adı, not, puan ve konum yoktur/);
+    // Tabloda anahtarsız girenler ve hiç girmeyen.
+    expect(rules).toMatch(/Kendi yerlerinin adı ve ilçesi, gezilerinin ve listelerinin adı, lezzette “Nerede” bilgisi hep girer; bunların anahtarı yoktur\. Konum tabloya hiç girmez\./);
+    expect(rules).toMatch(/\*\*Excel'de açmak\*\*.*Google E-Tablolar.*noktalı virgül/);
+    expect(rules).toMatch(/\*\*Noktaların bir kısmı yaklaşıktır\*\*/);
+    expect(rules).toMatch(/\*\*Kendi yerlerin\*\* yalnızca “[^”]*” anahtarını açarsan.*kapalı gelir.*evin gibi.*Google Haritalar'dan.*kapalı bırak/);
+    expect(rules).toMatch(/\*\*Haritada açmak\*\*.*Organic Maps ya da OsmAnd/);
+    expect(rules).toMatch(/“PDF olarak kaydet”i seç.*bulut hizmetidir/);
+    expect(rules).toMatch(/\*\*Hiçbirine girmeyenler\*\*: kendi yerlerine ve gezilerine yazdığın notlar, o anda bulunduğun yer/);
+    const { items } = strings.faq;
+    expect(items.find(({ question }) => question === 'Tabloyu geri yükleyebilir miyim?')?.answer).toMatch(/^Hayır\..*yedek değildir/);
+    // Ekranlardaki girişler.
+    const screens = section('Ekranlar');
+    expect([card.fromMap, strings.share.sectionLabel, strings.settings.exportLabel].filter((name) => !screens.includes(`“${name}”`))).toEqual([]);
+    expect(section('Uygulamanın saklamadıkları')).toMatch(/Paylaştığın dosyanın bir kopyası[^.]*geçici klasöründe kalır; bir günden eski kopyalar sonraki paylaşmada silinir/);
+  });
+
+  it('Ayarlar’ın bölümleri ekrandaki sırayla yazar', () => {
+    const { settings } = strings;
+    const labels = [settings.backupLabel, settings.exportLabel, settings.appearance.label, settings.help.label, settings.sourcesLabel, settings.whatsNewLink, settings.versionLabel];
+    expect(section('Ekranlar')).toContain(`Ayarlar'da sırayla ${labels.slice(0, -1).map((label) => `“${label}”`).join(', ')} ve “${labels.at(-1)}” durur`);
+  });
+
+  it('Android’in paylaşma menüsü her yerde aynı adla anılır', () => {
+    expect(section('Yedek alma alışkanlığı')).toContain("Android'in paylaşma menüsü açılır");
+    for (const text of [guide, stringsSource]) {
+      expect(text).not.toMatch(/payla(?:şım|şma) sayfası/i);
+    }
+  });
+
   it('yedek bölümü hangi sürümün hangi yedeği açtığını, yedeğe girenleri anlatır; eski biçim cümlesi kalmaz', () => {
     const backup = section('Yedek alma alışkanlığı');
+    expect(backup).toMatch(/1\.15\.0 ve 1\.16\.0 defterin biçimini değiştirmedi; ikisi birbirinin yedeğini açar/);
     expect(backup).toMatch(/1\.15\.0'da aldığın yedeği 1\.14\.0 açar[^.]*göstermez ama silmez/);
     expect(backup).toContain("1.13.0 ve öncesi, 1.14.0'da ve sonrasında aldığın yedeği açamaz");
     expect(backup).toMatch(/Kendi yerlerin, sıralamaların ve kapandı notların da yedeğe girer\*\*[^.]*koordinatı da dosyadadır/);
