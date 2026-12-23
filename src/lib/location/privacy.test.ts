@@ -122,6 +122,12 @@ describe('konum saklanmaz', () => {
     }
   });
 
+  it('harita ve rota klasörlerindeki her dosya saf modüller listesindedir', () => {
+    const paths = Object.keys(sources).filter((path) => /^\/src\/(?:components\/map|lib\/map|screens\/itinerary)\//.test(path));
+    expect(paths.length).toBeGreaterThan(15);
+    expect(paths.filter((path) => !PURE_MODULES.includes(path) && !/\.testHelper\./.test(path))).toEqual([]);
+  });
+
   it('harita çekirdeği defteri, ayarları ve ekran metinlerini içe aktarmaz', () => {
     const paths = Object.keys(sources).filter((path) => path.startsWith('/src/lib/map/') || path === '/src/data/provinceGraph.ts');
     expect(paths.length).toBeGreaterThan(4);

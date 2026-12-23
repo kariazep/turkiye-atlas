@@ -561,6 +561,10 @@ describe('taranan ekranlar', () => {
       const lists = descendants(rootOf(state)).filter(({ attrs }) => attrs['aria-label'] === strings.nearby.listLabel);
       expect(lists.map((list) => list.children.length > 0), state).toEqual([true]);
     }
+    // Üçüncü harita bağlantısı yer ve konumlu mekânda vardır, lezzette yoktur.
+    const others = (state: string) => descendants(rootOf(`record: ${state}`)).filter(({ attrs }) => attrs.href?.startsWith('geo:'));
+    expect(others('yer, gidilmiş').map(({ attrs }) => attrs['aria-label'])).toEqual([strings.record.openInOtherMapLabel('Harput Kalesi')]);
+    expect([others('mekân, yeme içme').length, others('lezzet, mekânlı').length]).toEqual([1, 0]);
   });
 
   it('il haritası: yaklaşma, seçili kayıt, küme listesi, konumsuz kayıtlar ve boş durum taramadadır', () => {
@@ -650,11 +654,14 @@ const sheetOf = (state: string) =>
   descendants(rootOf(`Süzgeçler sayfası: ${state}`)).find(({ tag }) => tag === 'dialog') as Element;
 
 // Taramada karşılığı bulunan istisnalar; karşılığı kalmayan listede durmasın.
-function usedExceptions(scan: (root: Element, used: Set<string>) => string[]): string[] {
+function usedExceptions(scan: (root: Element, used: Set<string>) => string[], cases = ALL): string[] {
   const used = new Set<string>();
-  ALL.forEach(([, root]) => scan(root, used));
+  cases.forEach(([, root]) => scan(root, used));
   return [...used].sort();
 }
+
+// Haritalar, Rotam, durak seçimi ve Yol üstü.
+const MAP_CASES = ALL.filter(([state]) => /harita|^map: |^itinerary: |^corridor: |^durak seçimi|Yol üstü/.test(state));
 
 describe('dokunma hedefi', () => {
   it.each(ALL)('%s: her düğme, bağlantı ve form alanı en az 44 piksellik hedef sınıfı taşır', (_state, root) => {
@@ -675,6 +682,14 @@ describe('dokunma hedefi', () => {
       expect(reason.length, name).toBeGreaterThan(20);
     }
     expect(usedExceptions(touchProblems)).toEqual(TOUCH_EXCEPTIONS.map(({ name }) => name).sort());
+  });
+
+  it('harita ve güzergâh parçalarında tek istisna Harita sekmesindeki illerdir; işaretlerin istisnası yoktur', () => {
+    expect(MAP_CASES.length).toBeGreaterThan(20);
+    expect(usedExceptions(touchProblems, MAP_CASES)).toEqual(['Haritadaki il']);
+    const marks = MAP_CASES.flatMap(([, root]) => mapMarks(root));
+    expect(marks.length).toBeGreaterThan(30);
+    expect(marks.filter((mark) => [...TOUCH_EXCEPTIONS, ...TEXT_EXCEPTIONS].some(({ matches }) => matches(mark)))).toEqual([]);
   });
 });
 
@@ -735,6 +750,15 @@ describe('yazı boyu', () => {
     }
     expect(usedExceptions(textProblems)).toEqual(TEXT_EXCEPTIONS.map(({ name }) => name).sort());
   });
+
+  it('harita ve güzergâh parçaları yeni istisna istemez: liste satırları, bölüm sekmeleri ve alttan açılan sayfa', () => {
+    expect(usedExceptions(textProblems, MAP_CASES)).toEqual([
+      'Alttan açılan sayfa',
+      'Liste satırının ek bilgisi',
+      'Liste satırının etiketleri',
+      'İl sayfasının bölüm sekmeleri',
+    ]);
+  });
 });
 
 describe('taramaların kendisi eksikleri yakalar', () => {
@@ -777,6 +801,18 @@ describe('taramaların kendisi eksikleri yakalar', () => {
       `<div style="aspect-ratio:312 / 250"><button style="left:50%;top:50%">A</button><button style="left:${left}%;top:50%">B</button></div>`;
     expect(scan(markDistanceProblems, map(64))).toHaveLength(1);
     expect(scan(markDistanceProblems, map(64.2))).toEqual([]);
+    // 30 piksel uzaklık, çapraz da.
+    expect(scan(markDistanceProblems, map(50 + (30 / 312) * 100))).toHaveLength(1);
+    expect(scan(markDistanceProblems, map(50).replace('left:50%;top:50%">B', 'left:56.8%;top:58.5%">B'))).toHaveLength(1);
+  });
+
+  it('adsız ve hedef sınıfı olmayan harita işareti', () => {
+    const mark = (attrs: string) => `<div style="aspect-ratio:312 / 250"><button style="left:50%;top:50%" ${attrs}><span><svg aria-hidden="true"></svg></span></button></div>`;
+    const good = mark('class="absolute min-h-touch-min min-w-touch-min" aria-label="14 kayıt, yaklaş"');
+    expect(mapMarks(parseMarkup(good))).toHaveLength(1);
+    expect([scan(nameProblems, good), scan(touchProblems, good)]).toEqual([[], []]);
+    expect(scan(nameProblems, mark('class="min-h-touch-min min-w-touch-min"'))).toHaveLength(1);
+    expect(scan(touchProblems, mark('class="absolute size-pin" aria-label="14 kayıt, yaklaş"'))).toHaveLength(1);
   });
 
   it('adsız öğe ve çizim', () => {

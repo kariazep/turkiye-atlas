@@ -514,6 +514,16 @@ describe('gidilenleri çıkarma', () => {
   });
 });
 
+describe('bütün durakların gidilmiş olması', () => {
+  it('“Gidilenleri çıkar” rotayı boşaltır; odak yine ekleme düğmesindedir', async () => {
+    const { saved } = await start({ route: { stops: [SAMPLE.harput, SAMPLE.keban] }, entries: { [SAMPLE.harput]: visit, [SAMPLE.keban]: visit } });
+    await tap(text.removeVisited);
+    expect(saved()?.stops ?? []).toEqual([]);
+    expect(paragraphs()).toContain(text.empty);
+    expect(focused()).toBe(text.addStops);
+  });
+});
+
 describe('boş rota ve açılış', () => {
   it('yalnızca kısa metin ve ekleme düğmesi vardır: araç satırı, bağlantı ve harita çizilmez', async () => {
     const { mapView } = await start({ route: undefined });

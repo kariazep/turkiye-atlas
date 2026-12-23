@@ -127,6 +127,16 @@ export function MapView<T extends MapEntry>({
       }
     }
   });
+  // Harita bütünüyle kalkınca da (yenilenen konumda kayıt kalmadı) odak görünüm düğmesine geçer. Ekran da kalkıyorsa
+  // düğme çoktan sökülmüştür; odağı yeni ekran alır.
+  useLayoutEffect(
+    () => () => {
+      if (focused.current !== null) {
+        returnFocusRef?.current?.focus({ preventScroll: true });
+      }
+    },
+    [returnFocusRef],
+  );
 
   // Duyuru yalnızca yaklaşma dokunuşundan gelir; bağlam değişince boşalır.
   const [announced, setAnnounced] = useState({ contextKey, text: '' });

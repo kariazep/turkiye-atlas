@@ -17,6 +17,7 @@ import { IDLE_STATE, createLocationController, type LocationController } from '.
 import { LocationProvider } from '../lib/location/react';
 import { MapViewProvider, createMapViewStore, type CorridorChoices, type MapViewStore } from '../lib/mapViewState';
 import { NavigationProvider, useNavigation } from '../lib/navigation';
+import { closeOpenOverlay } from '../lib/overlay';
 import { ROW_STEP } from '../lib/searchState';
 import { compareTr } from '../lib/turkish';
 import { strings } from '../strings';
@@ -444,6 +445,32 @@ describe('harita görünümü', () => {
     await choose(text.to, text.choose);
     await choose(text.to, 'Ankara');
     expect(hasButton(mapView.zoomOut)).toBe(false);
+  });
+
+  it('yaklaşmayı haritanın bölgesi, süzgeci ekranın bölgesi duyurur; aynı değişiklik iki kez okunmaz', async () => {
+    openMap();
+    const regions = () => page.descendants().filter((node) => node.attributes.get('aria-live') === 'polite');
+    const before = regions();
+    expect(live()).toEqual([COUNT.default, '']);
+    await tap(ZOOMABLE);
+    expect(live()).toEqual([COUNT.default, expect.stringMatching(/^36 KAYIT · \d+ İŞARET$/)]);
+    await choose(text.nearLabel, '10 km');
+    expect(live()).toEqual([COUNT.near, '']);
+    await chip(search.kindLabel, strings.sections.mekanlar);
+    expect(live()).toEqual([expect.not.stringMatching(COUNT.near), '']);
+    expect(regions().every((node, index) => node === before[index])).toBe(true);
+  });
+
+  it('haritadaki son kayıt satırından “Gittim” diye işaretlenip süzgeçten düşerse sayfa kapanınca odak ana bölgededir', async () => {
+    candidates.only = ROW.id;
+    openMap({ ...EAST, filters: { kind: 'all', status: 'unvisited' } });
+    await press(all('button').find((node) => nameOf(node).startsWith(`${ROW.name}, `)), ROW.name);
+    await tap(strings.mark.markLabel(ROW.name));
+    await act(async () => journal.addVisit('yer', ROW.id));
+    expect(headings()).toContain(nearby.emptyFiltered);
+    await act(async () => void closeOpenOverlay());
+    await act(() => new Promise((resolve) => setTimeout(resolve, 0)));
+    expect(page.activeElement.nodeName).toBe('MAIN');
   });
 
   it('"Tümünü göster" tabana döner, odak görünüm düğmesine geçer', async () => {

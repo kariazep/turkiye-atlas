@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { browserBack, mount, page, type FakeNode } from './dom.testHelper';
 import { MarkSheetProvider } from '../components/MarkSheet';
 import { createDistrictReader, type DistrictReader } from '../data/districtMap';
-import { filterNearby, nearbyRecords, type NearbyFilters } from '../data/atlas/nearby';
+import { filterNearby, locatedEntries, nearbyRecords, type NearbyFilters } from '../data/atlas/nearby';
 import { provinces } from '../data/provinces';
 import { formatDistance } from '../lib/distance';
 import { createJournalController, readyState, type JournalController } from '../lib/journal/controller';
@@ -17,6 +17,7 @@ import { IDLE_STATE, createLocationController, type LocationController, type Loc
 import { LocationProvider } from '../lib/location/react';
 import { MapViewProvider, createMapViewStore, type MapViewStore } from '../lib/mapViewState';
 import { NavigationProvider, useNavigation } from '../lib/navigation';
+import { closeOpenOverlay } from '../lib/overlay';
 import { strings } from '../strings';
 import { descendants, parseMarkup, textOf, type Element } from './a11yRules.testHelper';
 import { NearbyScreen } from './NearbyScreen';
@@ -498,6 +499,40 @@ describe('konum kayınca işaretler', () => {
     expect(lost).toBeGreaterThan(0);
     expect(dropped).toBeGreaterThan(0);
     expect(kept).toBeGreaterThan(0);
+  });
+});
+
+describe('haritanın bütünüyle kalkması', () => {
+  it('yenilenen konumda hiç kayıt kalmazsa haritadaki odak görünüm düğmesine geçer', async () => {
+    const { controller } = start();
+    await tap(MAP);
+    const mark = nodes('BUTTON').find((node) => nameOf(node) === PIN.label);
+    await press(mark, PIN.label);
+    // Taklit belge odak olayını göndermez.
+    mark?.dispatch('focusin');
+    locate.mockResolvedValue({ lat: 0, lon: 0, accuracy: 12 });
+    vi.advanceTimersByTime(60 * 60 * 1000);
+    await act(() => controller.handleVisible());
+    expect(mapCount()).toBeUndefined();
+    expect(nodes('H2').map(nameOf)).toContain(strings.nearby.emptyTitle);
+    expect(nameOf(page.activeElement)).toBe(MAP);
+  });
+
+  it('haritadaki son kayıt satırından “Gittim” diye işaretlenip süzgeçten düşerse sayfa kapanınca odak ana bölgededir', async () => {
+    // Çevresinde 5 km içinde başka kayıt olmayan bir yer.
+    const alone = locatedEntries().find(({ entry, lat, lon }) => entry.type === 'yer' && nearbyRecords({ lat, lon }, 5).length === 1);
+    const { type, record } = (alone as NonNullable<typeof alone>).entry;
+    start(located({ radiusKm: 5, filters: { kind: 'all', status: 'unvisited' } }, { lat: alone?.lat ?? 0, lon: alone?.lon ?? 0 }));
+    await tap(MAP);
+    await press(nodes('BUTTON').find((node) => nameOf(node).startsWith(`${record.name}, `)), record.name);
+    await tap(strings.mark.markLabel(record.name));
+    await act(async () => journal.addVisit(type, record.id));
+    expect(nodes('H2').map(nameOf)).toContain(strings.nearby.emptyFiltered);
+    await act(async () => {
+      closeOpenOverlay();
+      vi.advanceTimersByTime(1000);
+    });
+    expect(page.activeElement.nodeName).toBe('MAIN');
   });
 });
 
