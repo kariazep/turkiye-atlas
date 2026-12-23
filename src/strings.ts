@@ -545,6 +545,17 @@ export const strings = {
     noWishes:
       "İstek listende haritada yeri olan kayıt yok. Bir yerin ya da mekânın dairesine dokunup İstiyorum'u seç.",
   },
+  // Gezinin rotası (ekranın geri kalanı Rotam'la ortaktır) ve Rotam'dan geziye taşıma.
+  tripRoute: {
+    // Gezi sayfasındaki bağlantı; rota yoksa "Rota kur".
+    open: (stops: number) => `Rotayı aç${SEPARATOR}${stops} durak`,
+    create: 'Rota kur',
+    empty: 'Bu gezinin rotası boş. İstediklerinden durak ekle.',
+    // Rotam'daki düğme ve açtığı sayfanın başlığı.
+    move: 'Geziye taşı',
+    tooMany: (max: number) => `${max} duraktan fazla olur.`,
+    close: 'Kapat',
+  },
   // Yol üstü (iki il arasındaki güzergâha yakın kayıtlar). Çiplerin metinleri Yakınımda'dakilerle ortaktır.
   corridor: {
     title: 'Yol üstü',

@@ -5,6 +5,8 @@ import {
   EMPTY_ROUTE,
   MAX_ROUTE_STOPS,
   addStop,
+  canMergeRoutes,
+  mergeRoutes,
   moveStop,
   removeStops,
   setStart,
@@ -146,6 +148,37 @@ describe('rota işlemleri', () => {
     expect(sortStops({ stops: [D, B, A], manual: true, start: 'first' }, context())).toStrictEqual({ stops: [D, A, B], start: 'first' });
     expect(setStart({ stops: [D, B, A], start: 'first' }, 'here', context())).toStrictEqual({ stops: [A, B, D] });
     expect(setStart({ stops: [D, B, A], manual: true }, 'first', context())).toStrictEqual({ stops: [D, B, A], start: 'first', manual: true });
+  });
+
+  it('boş hedefe rota sırası, başlangıcı ve elle işaretiyle geçer; atlasta kalmayan anahtar geçmez', () => {
+    const sort = vi.fn(context().sort);
+    const source: SavedRoute = { stops: [D, GONE, A, C], start: 'first', manual: true };
+    expect(mergeRoutes(EMPTY_ROUTE, source, context(sort))).toStrictEqual({ stops: [D, A, C], start: 'first', manual: true });
+    expect(mergeRoutes(EMPTY_ROUTE, { stops: [D, A] }, context(sort))).toStrictEqual({ stops: [D, A] });
+    // Ekranda boş görünen, yalnızca karşılıksız anahtarlı rota da boştur.
+    expect(mergeRoutes({ stops: [GONE], start: 'first' }, { stops: [D, A], manual: true }, context(sort))).toStrictEqual({ stops: [D, A], manual: true });
+    expect(sort).not.toHaveBeenCalled();
+  });
+
+  it('dolu hedefte ortaklar yinelenmez, başlangıç ve elle işareti hedefindir; elle sıralıda yeniler sona, değilse rota yeniden dizilir', () => {
+    const source: SavedRoute = { stops: [D, B, A], start: 'first', manual: true };
+    expect(mergeRoutes({ stops: [C, B], manual: true }, source, context())).toStrictEqual({ stops: [C, B, D, A], manual: true });
+    expect(mergeRoutes({ stops: [C, B] }, source, context())).toStrictEqual({ stops: [C, A, B, D] });
+    expect(mergeRoutes({ stops: [B, C], start: 'first' }, { stops: [D, A] }, context())).toStrictEqual({ stops: [B, C, A, D], start: 'first' });
+    expect(mergeRoutes({ stops: [GONE, B], manual: true }, { stops: [A] }, context())).toStrictEqual({ stops: [B, A], manual: true });
+    const holdsAll: SavedRoute = { stops: [D, A, B] };
+    expect(mergeRoutes(holdsAll, source, context())).toBe(holdsAll);
+  });
+
+  it('30 durağı aşacak birleştirme yapılmaz; ortaklar ve karşılıksız anahtarlar sayılmaz', () => {
+    const numbered = (from: number, to: number) => Array.from({ length: to - from }, (_, index) => `yer:${from + index}`);
+    const target: SavedRoute = { stops: numbered(0, 28), manual: true };
+    const fits: SavedRoute = { stops: [...numbered(20, 30), GONE] };
+    expect(canMergeRoutes(target, fits, context())).toBe(true);
+    expect(mergeRoutes(target, fits, context()).stops).toEqual(numbered(0, 30));
+    const tooMany: SavedRoute = { stops: numbered(20, 31) };
+    expect(canMergeRoutes(target, tooMany, context())).toBe(false);
+    expect(mergeRoutes(target, tooMany, context())).toBe(target);
   });
 
   it('her işlem atlasta karşılığı kalmayan anahtarı düşürür', () => {

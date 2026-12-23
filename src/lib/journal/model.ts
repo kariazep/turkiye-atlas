@@ -539,6 +539,10 @@ function tripWithRoute(trip: Trip, route: TripRoute | undefined): Trip | undefin
 
 const sameTrip = (a: Trip, b: Trip): boolean => JSON.stringify(tripForFile(a)) === JSON.stringify(tripForFile(b));
 
+export function getTrip(journal: Journal, id: string): Trip | undefined {
+  return itemOf(journal.trips, id);
+}
+
 // id: newId'den. Gezi, duraklarıyla birlikte tek değişiklikte açılabilir.
 export function createTrip(journal: Journal, id: string, input: TripInput): Journal {
   const { trips = {} } = journal;

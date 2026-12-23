@@ -81,6 +81,7 @@ import { SearchScreen } from './SearchScreen';
 import { RestoreConfirmPanel, SettingsScreen } from './SettingsScreen';
 import { SourcesScreen } from './SourcesScreen';
 import { StatsScreen } from './StatsScreen';
+import { TripRouteScreen } from './TripRouteScreen';
 import { TripScreen } from './TripScreen';
 import { TripsScreen } from './TripsScreen';
 import { WhatsNewScreen } from './WhatsNewScreen';
@@ -412,6 +413,34 @@ const TRIP_SHEETS: Case[] = [
   ['silme onayı', openListSheet(tripScreen, [tripText.edit, tripText.form.delete], { journal: allTrips })],
 ];
 
+// Gezinin rotası ve Rotam'dan geziye taşıma: dolu rotalı bir gezi seçilemez.
+const FULL_TRIP = 'gmja3k2x7';
+const routedTrips = (notice?: JournalNotice) =>
+  tripsJournal(
+    {
+      trips: {
+        ...allTrips.journal.trips,
+        [SAMPLE_TRIP_IDS.karadeniz]: { name: 'Karadeniz 2026', start: '2026-07-12', end: '2026-07-16', route: { stops: FROM_FIRST } },
+        [FULL_TRIP]: { name: 'Uzun yol', route: { stops: [...stopIndex().keys()].slice(0, 30) } },
+      },
+      entries: { ...SAMPLE_JOURNAL.entries, [FROM_FIRST[1]]: { visits: [{ date: '2026-07-01' }] } },
+    },
+    notice,
+  );
+const tripRouteOf = (id: string, journal = routedTrips(), itineraryMap = false) => draw(<TripRouteScreen id={id} />, { journal, itineraryMap });
+const { tripRoute: moveText } = strings;
+const rotamScreen = (
+  <PrefsProvider initialPrefs={{ ...EMPTY_PREFS, route: { stops: FROM_FIRST } }}>
+    <ItineraryScreen />
+  </PrefsProvider>
+);
+const MOVE_SHEETS: Case[] = [
+  ['geziler, biri dolu', openListSheet(rotamScreen, [moveText.move], { journal: routedTrips() })],
+  ['gezi yok', openListSheet(rotamScreen, [moveText.move], { journal: emptyJournal })],
+  ['200 gezi', openListSheet(rotamScreen, [moveText.move], { journal: manyTrips })],
+  ['yeni gezi', openListSheet(rotamScreen, [moveText.move, tripText.create], { journal: routedTrips() })],
+];
+
 // Rota adıyla: yeni bir rota eklenip taranmazsa derleme hata verir.
 const SCREENS: Record<Route['name'], Case[]> = {
   nearby: [
@@ -518,6 +547,15 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ['bulunamadı', tripOf('gyoktur00')],
     ['kaydetme kapalı', tripOf(SAMPLE_TRIP_IDS.karadeniz, tripsJournal({}, 'migration-blocked'))],
     ...UNREAD.map(([state, journal]): Case => [state, tripOf(SAMPLE_TRIP_IDS.karadeniz, journal)]),
+  ],
+  tripRoute: [
+    ['altı durak, biri gidilmiş', tripRouteOf(SAMPLE_TRIP_IDS.karadeniz)],
+    ['harita', tripRouteOf(SAMPLE_TRIP_IDS.karadeniz, routedTrips(), true)],
+    ['30 durak', tripRouteOf(FULL_TRIP)],
+    ['boş, uzun adlı', tripRouteOf(LONG_TRIP)],
+    ['bulunamadı', tripRouteOf('gyoktur00')],
+    ['kaydetme kapalı', tripRouteOf(SAMPLE_TRIP_IDS.karadeniz, routedTrips('migration-blocked'))],
+    ...UNREAD.map(([state, journal]): Case => [state, tripRouteOf(SAMPLE_TRIP_IDS.karadeniz, journal)]),
   ],
   lists: [
     ['dolu', draw(<ListsScreen />, { journal: listsJournal() })],
@@ -770,6 +808,7 @@ const FULL: Case[] = [
   ...named('durak seçimi sayfası', STOP_SHEETS),
   ...named('liste sayfaları', LIST_SHEETS),
   ...named('gezi formu', TRIP_SHEETS),
+  ...named('geziye taşı', MOVE_SHEETS),
   ...named('tanıtım', INTRO),
 ];
 const ALL: Case[] = [...FULL, ...named('parça', PARTS)];
@@ -941,7 +980,7 @@ describe('taranan ekranlar', () => {
     expect(texts('passportProvince: yalnızca tarihsiz ziyaretler', 'p')).toContain(strings.mark.unknownDate);
     expect(['yükleniyor', 'okunamayan defter'].flatMap(headings)).toEqual([]);
     const notice = strings.journal.notices['load-failed'];
-    for (const name of ['passport', 'passportProvince', 'stats', 'year', 'journal', 'trips', 'trip', 'lists', 'list']) {
+    for (const name of ['passport', 'passportProvince', 'stats', 'year', 'journal', 'trips', 'trip', 'tripRoute', 'lists', 'list']) {
       expect(texts(`${name}: okunamayan defter`, 'p'), name).toContain(notice);
       expect(texts(`${name}: yükleniyor`, 'p'), name).not.toContain(notice);
     }
@@ -999,6 +1038,22 @@ describe('taranan ekranlar', () => {
     has('düzenleme, değişmiş ve sorulu', strings.formSheet.discardQuestion);
     has('yeni gezi, tarihler uygunsuz', text.form.datesProblems['too-long']);
     has('silme onayı', text.form.deleteWarning);
+  });
+
+  it('gezinin rotası ve geziye taşıma: dolu, boş, haritalı, kaydetmesi kapalı ve seçilemeyen gezi taramadadır', () => {
+    const { itinerary, tripRoute: text, trips } = strings;
+    expect(texts('trip: tarihli', 'a')).toContain(text.create);
+    expect(texts('tripRoute: altı durak, biri gidilmiş', 'button')).toEqual(expect.arrayContaining([itinerary.sort, itinerary.addStops, itinerary.removeVisited]));
+    expect(texts('tripRoute: 30 durak', 'a')).toContain(itinerary.linkPart(3, 21, 30));
+    expect(texts('tripRoute: boş, uzun adlı', 'p')).toEqual([text.empty]);
+    expect(texts('tripRoute: bulunamadı', 'p')).toEqual([trips.notFound]);
+    expect(mapMarks(rootOf('tripRoute: harita'))).toHaveLength(5);
+    expect(texts('tripRoute: kaydetme kapalı', 'button')).not.toContain(itinerary.sort);
+    expect(texts('itinerary: altı durak, biri gidilmiş', 'button')).toContain(text.move);
+    expect(texts('geziye taşı: geziler, biri dolu', 'p').filter((line) => line === text.tooMany(30))).toHaveLength(1);
+    expect(texts('geziye taşı: gezi yok', 'button')).toContain(trips.create);
+    expect(texts('geziye taşı: 200 gezi', 'p')).toContain(trips.limit(200));
+    expect(texts('geziye taşı: yeni gezi', 'h2')).toEqual([trips.create]);
   });
 
   it('listeler: Listelerim, liste sayfası, form ve seçim sayfasının durumları taramadadır', () => {
@@ -1097,7 +1152,7 @@ function usedExceptions(scan: (root: Element, used: Set<string>) => string[], ca
 }
 
 // Haritalar, Rotam, durak seçimi ve Yol üstü.
-const MAP_CASES = ALL.filter(([state]) => /harita|^map: |^itinerary: |^corridor: |^durak seçimi|Yol üstü/.test(state));
+const MAP_CASES = ALL.filter(([state]) => /harita|^map: |^itinerary: |^tripRoute: |^corridor: |^durak seçimi|Yol üstü/.test(state));
 
 describe('dokunma hedefi', () => {
   it.each(ALL)('%s: her düğme, bağlantı ve form alanı en az 44 piksellik hedef sınıfı taşır', (_state, root) => {
