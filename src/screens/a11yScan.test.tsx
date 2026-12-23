@@ -638,6 +638,7 @@ const SCREENS: Record<Route['name'], Case[]> = {
         },
       }),
     ],
+    ['liste seçili, adı bölünemiyor', draw(<SearchScreen />, { journal: listsJournal(), search: { filters: { list: 'lmja3k9z1' } } })],
     ['sonuç grupları', draw(<SearchScreen />, { search: { query: 'palu', filters: { province: 23 } } })],
     ['metninde geçenler', draw(<SearchScreen />, { search: { query: 'köfte', filters: { province: 23 } } })],
     ['daha göster', draw(<SearchScreen />, { location: located(), search: { sort: 'distance', filters: { kind: 'yer' } } })],
@@ -737,9 +738,9 @@ const CELEBRATIONS: Case[] = [
 ];
 
 // Süzgeçler sayfası: gerçek istemciyle, Ara'daki düğmesinden açılır (gerçek verinin kapsamı).
-function openFilterSheet(filters: Partial<AtlasFilters>): Element {
+function openFilterSheet(filters: Partial<AtlasFilters>, journal = emptyJournal): Element {
   const unmount = mount(
-    <JournalProvider initialState={emptyJournal}>
+    <JournalProvider initialState={journal}>
       <SearchProvider store={createSearchStore({ filters: { ...DEFAULT_ATLAS_FILTERS, ...filters } })}>
         <SearchScreen />
       </SearchProvider>
@@ -782,6 +783,7 @@ const FILTER_SHEETS: Case[] = [
   ['ilk açılış', openFilterSheet({})],
   ['yer, ilçe seçili', openFilterSheet({ province: 23, district: 'Merkez', kind: 'yer', placeKind: 'kale' })],
   ['lezzet', openFilterSheet({ province: 23, kind: 'lezzet' })],
+  ['liste seçili', openFilterSheet({ list: 'lmja3k9z1' }, listsJournal())],
   ['bütün çipler, hepsi', wideSheet({ district: 'Merkez', ...allOn }, 0)],
   ['bütün çipler, yer', wideSheet({ kind: 'yer', placeKind: 'kale', ...allOn }, 128)],
   ['bütün çipler, lezzet', wideSheet({ kind: 'lezzet', foodCategory: 'yemek', registration: 'geleneksel' }, 128)],

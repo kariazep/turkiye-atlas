@@ -3,6 +3,7 @@ import { FilterSheet } from '../components/FilterSheet';
 import { selectedFilters } from '../components/filterText';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
 import { useCloseGuard } from '../components/useCloseGuard';
+import { listOptions } from '../lib/journal/lists';
 import { todayIso } from '../lib/journal/model';
 import { useJournal } from '../lib/journal/react';
 import { useLocation } from '../lib/location/react';
@@ -50,8 +51,9 @@ export function SearchScreen() {
   const month = monthOf(todayIso(new Date()));
   const chosenProvince = search.filters.province;
   const scope = useMemo(() => filterScope(chosenProvince, month), [chosenProvince, month]);
-  // Ay değişince görünmez olan süzgeç daraltmasın.
-  const filters = useMemo(() => dropHiddenFilters(search.filters, scope), [search.filters, scope]);
+  const lists = useMemo(() => listOptions(journal, chosenProvince), [journal, chosenProvince]);
+  // Ay değişince ya da listesi silinince görünmez olan süzgeç daraltmasın.
+  const filters = useMemo(() => dropHiddenFilters(search.filters, scope, lists), [search.filters, scope, lists]);
   const sortContext = {
     hasLocation: position !== null,
     province: filters.province,
@@ -99,7 +101,7 @@ export function SearchScreen() {
         </ScreenHeader>
         <SearchBox search={search} inputRef={inputRef} autoFocus={autoFocus} onSearchKey={addRecentSearch} />
         <SearchTools
-          selected={selectedFilters(filters)}
+          selected={selectedFilters(filters, lists[filters.kind])}
           sort={sort}
           sorts={availableSorts(sortContext)}
           filtersButtonRef={filtersButtonRef}
@@ -135,6 +137,7 @@ export function SearchScreen() {
         <FilterSheet
           filters={filters}
           scope={scope}
+          lists={lists[filters.kind]}
           total={total}
           actions={search}
           onClosing={onSheetClosing}

@@ -7,7 +7,7 @@ import { ListSwatch } from '../components/ListSwatch';
 import { RecordIcon } from '../components/RecordIcon';
 import { RecordRow } from '../components/RecordRow';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
-import { useCloseGuard } from '../components/useCloseGuard';
+import { useAppCloseGuard } from '../components/useCloseGuard';
 import { useLostFocusRescue } from '../components/useLostFocusRescue';
 import { provinces } from '../data/provinces';
 import { AGAIN_LIST, groupList, listRecords, ownList, summarizeList, type ListRecord } from '../lib/journal/lists';
@@ -22,7 +22,6 @@ import { strings } from '../strings';
 import { foodListMeta, kindLabel, placeMeta, venueListMeta, withVisitsMeta } from './recordText';
 
 const text = strings.lists;
-const now = () => Date.now();
 
 // Liste sayfası: kendi listen ya da hazır "Tekrar giderim". Kimlik değişince ekran yeniden kurulur (App, key).
 export function ListScreen({ id }: { id: string }) {
@@ -33,7 +32,7 @@ export function ListScreen({ id }: { id: string }) {
   const [formOpen, setFormOpen] = useState(false);
   // Liste silindi, Listelerim açılıyor (geri gidiş eşzamansızdır): arada "bulunamadı" görünmesin.
   const [leaving, setLeaving] = useState(false);
-  const { start: onFormClosing } = useCloseGuard(now);
+  const onFormClosing = useAppCloseGuard();
   const own = journal ? ownList(journal, id) : undefined;
 
   const onFormClosed = (result: FormResult) => {
