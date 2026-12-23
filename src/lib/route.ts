@@ -13,6 +13,8 @@
 // #/ozet/<yıl>               → yıl özeti (1900–2100)
 // #/listeler                 → Listelerim
 // #/liste/<kimlik>           → liste sayfası (hazır listenin kimliği sabittir: "tekrar")
+// #/siralama/<tür>/<alt tür>  → türün sıralaması ("yer/kale", "lezzet/tatli")
+// #/siralama/liste/<kimlik>  → listenin sıralaması
 // #/ara                      → Arama
 // #/ayarlar                  → Ayarlar (yedek, geri yükleme, sürüm)
 // #/kaynaklar                → Kaynaklar (veri kaynakları ve lisans atıfları)
@@ -20,6 +22,7 @@
 // #/yardim                   → Nasıl kullanılır (kullanım kılavuzu)
 // #/sss                      → Sık sorulanlar
 
+import { FOOD_CATEGORIES, PLACE_KINDS, type FoodCategory, type PlaceKind } from '../data/atlas/types';
 import { PROVINCE_COUNT } from '../data/provinces';
 import { isSummaryYear } from './journal/dates';
 
@@ -31,6 +34,11 @@ export const DEFAULT_SECTION: Section = 'gezilecek';
 // Adresteki kayıt türleri: yer, lezzet, mekân.
 export const RECORD_TYPES = ['yer', 'lezzet', 'mekan'] as const;
 export type RecordType = (typeof RECORD_TYPES)[number];
+
+// Sıralanabilen yer ve lezzet türleri; "diğer" bir tür sayılmaz.
+export type RankingKind =
+  | { kind: 'yer'; sub: Exclude<PlaceKind, 'diger'> }
+  | { kind: 'lezzet'; sub: Exclude<FoodCategory, 'diger'> };
 
 export type Route =
   | { name: 'nearby' }
@@ -45,6 +53,8 @@ export type Route =
   | { name: 'year'; year: number }
   | { name: 'lists' }
   | { name: 'list'; id: string }
+  | ({ name: 'ranking' } & RankingKind)
+  | { name: 'listRanking'; id: string }
   | { name: 'search' }
   | { name: 'settings' }
   | { name: 'sources' }
@@ -113,6 +123,25 @@ function decodeId(value: string): string | undefined {
   }
 }
 
+const isPlaceSub = (sub: string): sub is Extract<RankingKind, { kind: 'yer' }>['sub'] =>
+  sub !== 'diger' && (PLACE_KINDS as readonly string[]).includes(sub);
+const isFoodSub = (sub: string): sub is Extract<RankingKind, { kind: 'lezzet' }>['sub'] =>
+  sub !== 'diger' && (FOOD_CATEGORIES as readonly string[]).includes(sub);
+
+export const RANKING_KINDS: readonly RankingKind[] = [
+  ...PLACE_KINDS.filter(isPlaceSub).map((sub): RankingKind => ({ kind: 'yer', sub })),
+  ...FOOD_CATEGORIES.filter(isFoodSub).map((sub): RankingKind => ({ kind: 'lezzet', sub })),
+];
+
+function parseRanking(kind: string, sub: string): Route {
+  if (kind === 'liste') {
+    const id = decodeId(sub);
+    return id === undefined ? NEARBY_ROUTE : { name: 'listRanking', id };
+  }
+  const found = RANKING_KINDS.find((item) => item.kind === kind && item.sub === sub);
+  return found ? { name: 'ranking', ...found } : NEARBY_ROUTE;
+}
+
 // Hash metnini rotaya çevirir; tanınmayan her biçim ana ekrana (Yakınımda) düşer.
 export function parseRoute(hash: string): Route {
   const raw = hash.startsWith('#') ? hash.slice(1) : hash;
@@ -178,6 +207,9 @@ export function parseRoute(hash: string): Route {
     const listId = decodeId(parts[1]);
     return listId === undefined ? NEARBY_ROUTE : { name: 'list', id: listId };
   }
+  if (parts[0] === 'siralama' && parts.length === 3) {
+    return parseRanking(parts[1], parts[2]);
+  }
   if (parts[0] !== 'il' || parts.length < 2 || parts.length > 4) {
     return NEARBY_ROUTE;
   }
@@ -233,6 +265,10 @@ export function formatRoute(route: Route): string {
       return '#/listeler';
     case 'list':
       return `#/liste/${encodeURIComponent(route.id)}`;
+    case 'ranking':
+      return `#/siralama/${route.kind}/${route.sub}`;
+    case 'listRanking':
+      return `#/siralama/liste/${encodeURIComponent(route.id)}`;
     case 'search':
       return '#/ara';
     case 'settings':
@@ -279,6 +315,8 @@ export function parentRoute(route: Route): Route {
     case 'lists':
       return JOURNAL_ROUTE;
     case 'list':
+    case 'ranking':
+    case 'listRanking':
       return LISTS_ROUTE;
     case 'passportProvince':
       return PASSPORT_ROUTE;

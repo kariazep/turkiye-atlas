@@ -24,7 +24,7 @@ import type { MarkAction } from './lib/map/zoom';
 import type { RouteStart } from './lib/prefs/savedRoute';
 import type { StatusFilter } from './lib/search';
 import type { MatchTier } from './lib/searchCore';
-import type { RecordType, Section } from './lib/route';
+import type { RankingKind, RecordType, Section } from './lib/route';
 import { numberPossessive, ordinalWord, partitiveDativeWord, toUpperTr, yearAblative, yearGenitive, yearLocative } from './lib/turkish';
 
 // İşaret sözcüğü: yer ve mekân "Gittim", lezzet "Yedim".
@@ -741,6 +741,8 @@ export const strings = {
     // Satırın ek bilgisi: "7 kayıt · 5 il", tek ilde "5 kayıt · Elazığ"; kaydı yoksa "Boş".
     summary: (count: number, provinces: number, firstProvince: string) =>
       `${count} kayıt${SEPARATOR}${provinces === 1 ? firstProvince : `${provinces} il`}`,
+    // Sıralaması olan listenin satırı: "7 kayıt · 5 il · sıralı".
+    rankedSummary: (summary: string) => `${summary}${SEPARATOR}sıralı`,
     againSummary: (count: number) => `${count} kayıt${SEPARATOR}“Evet” dediklerin`,
     noRecords: 'Boş',
     readyLabel: 'HAZIR LİSTELER',
@@ -782,6 +784,80 @@ export const strings = {
     editLists: 'Listelerini düzenle',
     full: (max: number) => `Liste dolu (${max} kayıt).`,
     close: 'Kapat',
+  },
+  // Sıralama: soru ve sonuç ekranı, Listelerim'deki "SIRALAMALARIN" ve kapsam seçimi.
+  ranking: {
+    sectionLabel: 'SIRALAMALARIN',
+    listLabel: 'Sıralamaların',
+    // "8 kaydın 8'i sıralı".
+    progress: (count: number, ranked: number) => `${count} kaydın ${numberPossessive(ranked)} sıralı`,
+    create: 'Yeni sıralama',
+    kindsLabel: 'Türler',
+    recordCount: (count: number) => `${count} kayıt`,
+    close: 'Kapat',
+    // Liste sayfasında.
+    open: 'Sırala',
+    // "KEBAPLARIM · 2. SORU, EN ÇOK 3".
+    questionLabel: (scope: string, question: number, max: number) => `${toUpperTr(scope)}${SEPARATOR}${question}. SORU, EN ÇOK ${max}`,
+    question: 'Hangisi daha iyiydi?',
+    // Kaydın ek bilgisi "Erzurum · 5/5 · 11.08.2025"; puan yoksa o parça yazılmaz. Düğmenin okunuşu:
+    // "Oltu Cağ Kebabı, Erzurum, 5 puan, 11.08.2025".
+    recordMeta: (provinceName: string, rating: number | undefined, date: string) =>
+      [provinceName, ...(rating === undefined ? [] : [ratingOutOfFive(rating)]), date].join(SEPARATOR),
+    recordSpoken: (name: string, provinceName: string, rating: number | undefined, date: string) =>
+      [name, provinceName, ...(rating === undefined ? [] : [`${rating} puan`]), date].join(', '),
+    equal: 'Eşit',
+    later: 'Sonra devam et',
+    currentLabel: 'ŞİMDİKİ SIRA',
+    topLabel: 'İLK 10',
+    showAll: 'Hepsini göster',
+    waiting: (count: number) => `${count} kayıt sırada değil`,
+    resume: 'Sıralamaya devam et',
+    askAgain: 'Yerini yeniden sor',
+    askAgainSpoken: (name: string) => `${name}: Yerini yeniden sor`,
+    delete: 'Sıralamayı sil',
+    deleteWarning: 'Yalnızca sıra silinir; kayıtların ve puanların durur.',
+    // Neden sıralanamadığı.
+    obstacles: {
+      mixed: 'Bu listede birden çok tür var.',
+      few: 'Sıralamak için aynı türden en az iki kaydın olmalı.',
+    },
+    // Sıralamanın adı: türün çoğulu.
+    places: {
+      kale: 'Kaleler',
+      cami: 'Camiler',
+      kilise: 'Kiliseler ve sinagoglar',
+      turbe: 'Türbeler',
+      muze: 'Müzeler',
+      magara: 'Mağaralar',
+      gol: 'Göller',
+      baraj: 'Barajlar',
+      kopru: 'Köprüler',
+      kaplica: 'Kaplıcalar',
+      kayak: 'Kayak merkezleri',
+      'tarihi-alan': 'Tarihî alanlar ve yapılar',
+      doga: 'Doğa',
+      kule: 'Kuleler ve fenerler',
+      anit: 'Anıtlar ve şehitlikler',
+      carsi: 'Çarşılar, hanlar ve pazarlar',
+      koy: 'Köyler ve tarihî yerleşimler',
+      park: 'Parklar ve bahçeler',
+      seyir: 'Seyir noktaları',
+    } satisfies Record<Extract<RankingKind, { kind: 'yer' }>['sub'], string>,
+    foods: {
+      yemek: 'Yemekler',
+      corba: 'Çorbalar',
+      ekmek: 'Ekmekler',
+      tatli: 'Tatlılar',
+      peynir: 'Peynir ve süt ürünleri',
+      meyve: 'Meyveler',
+      icecek: 'İçecekler',
+      'sebze-bakliyat': 'Sebze, bakliyat ve tahıl',
+      kiler: 'Kiler',
+      bal: 'Ballar',
+      kuruyemis: 'Kuruyemiş ve çerez',
+      'et-balik': 'Et ve balık ürünleri',
+    } satisfies Record<Extract<RankingKind, { kind: 'lezzet' }>['sub'], string>,
   },
   // İstatistik; tür adları placeKinds ve foodCategories'ten gelir.
   stats: {

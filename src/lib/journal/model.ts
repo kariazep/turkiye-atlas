@@ -17,6 +17,7 @@ import {
   MAX_LISTS,
   MAX_LIST_ITEMS,
   MAX_LIST_NAME_LENGTH,
+  MAX_RANKINGS,
   MAX_SECTION_NOTE_LENGTH,
   MAX_TRIPS,
   MAX_TRIP_NAME_LENGTH,
@@ -25,6 +26,8 @@ import {
   isListColor,
   isListItem,
   isListItems,
+  isRankedKeys,
+  isRankingScope,
   isSectionId,
   listScope,
   readSections,
@@ -649,6 +652,29 @@ export function setListItem(journal: Journal, id: string, key: string, on: boole
   }
   const next = on ? [...items, key] : items.filter((item) => item !== key);
   return withRootField(journal, 'lists', { ...journal.lists, [id]: next.length > 0 ? { ...info, items: next } : info });
+}
+
+// Kapsamın sırasını (iyiden kötüye) verildiği gibi yazar; boş sıra kapsamı siler. Hangi eski anahtarın düşeceği, hangisinin
+// korunacağı atlasa bağlıdır, onu çağıran hesaplar (rankedScopes.ts, rankingKeys). Puanlara dokunmaz.
+export function setRanking(journal: Journal, scope: string, keys: readonly string[]): Journal {
+  const { rankings = {}, lists = {} } = journal;
+  if (keys.length === 0) {
+    return deleteRanking(journal, scope);
+  }
+  const current = itemOf(rankings, scope);
+  const isOrphan = scope.startsWith(listScope('')) && !Object.keys(lists).some((id) => listScope(id) === scope);
+  const isFull = current === undefined && Object.keys(rankings).length >= MAX_RANKINGS;
+  const isSame = current?.length === keys.length && current.every((key, index) => key === keys[index]);
+  if (!isRankingScope(scope) || isOrphan || isFull || isSame || !isRankedKeys(keys)) {
+    return journal;
+  }
+  return withRootField(journal, 'rankings', { ...rankings, [scope]: [...keys] });
+}
+
+// Kapsamın sıralamasını siler; kayıtlar ve puanlar durur.
+export function deleteRanking(journal: Journal, scope: string): Journal {
+  const { rankings } = journal;
+  return rankings && itemOf(rankings, scope) ? withRootField(journal, 'rankings', withoutKey(rankings, scope)) : journal;
 }
 
 function isGoalCount(value: unknown, kind: GoalKind): value is number {

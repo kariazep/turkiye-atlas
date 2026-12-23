@@ -161,7 +161,7 @@ describe('Listelerim', () => {
     expect(texts('h1')).toEqual(['Listelerim']);
     expect(shown()).toContain('3 LİSTE');
     expect(texts('li')).toEqual(['Çocuklarla3 kayıt · 2 il', 'Kebaplarım1 kayıt · Elazığ', 'BayramdaBoş', 'Tekrar giderim1 kayıt · “Evet” dediklerin']);
-    expect(texts('h2')).toEqual(['HAZIR LİSTELER']);
+    expect(texts('h2')).toEqual(['HAZIR LİSTELER', 'SIRALAMALARIN']);
     expect(shown()).not.toContain('Kendi yerlerin');
     expect(all('nav')[0].descendants().filter(({ attributes }) => attributes.get('aria-current') === 'page').map(({ textContent }) => textContent)).toEqual(['Defterim']);
   });
@@ -505,7 +505,7 @@ describe('kayıt sayfasında LİSTELERİN', () => {
 
 describe('defter hazır değilken', () => {
   const lists = { [A]: { name: 'Çocuklarla', color: 'teal' as const, items: [PLACE] } };
-  const mutating = [text.create, text.edit, text.addToList, text.editLists];
+  const mutating = [text.create, text.edit, text.addToList, text.editLists, strings.ranking.create, strings.ranking.open];
   const drawn = () => mutating.filter((name) => target(name) !== undefined);
 
   it.each([['#/listeler', 'Listelerim'], [`#/liste/${A}`, 'Liste'], ['#/liste/tekrar', 'Tekrar giderim']])(

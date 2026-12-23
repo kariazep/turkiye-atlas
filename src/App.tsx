@@ -25,6 +25,7 @@ import { PassportScreen } from './screens/PassportScreen';
 import { ProvincePassportScreen } from './screens/ProvincePassportScreen';
 import { ProvinceScreen } from './screens/ProvinceScreen';
 import { ProvincesScreen } from './screens/ProvincesScreen';
+import { ListRankingScreen, RankingScreen } from './screens/RankingScreen';
 import { RecordScreen } from './screens/RecordScreen';
 import { SearchScreen } from './screens/SearchScreen';
 import { SettingsScreen } from './screens/SettingsScreen';
@@ -103,6 +104,12 @@ function CurrentScreen() {
   }
   if (route.name === 'list') {
     return <ListScreen key={route.id} id={route.id} />;
+  }
+  if (route.name === 'ranking') {
+    return <RankingScreen key={`${route.kind}/${route.sub}`} kind={route} />;
+  }
+  if (route.name === 'listRanking') {
+    return <ListRankingScreen key={route.id} id={route.id} />;
   }
   if (route.name === 'search') {
     return <SearchScreen />;

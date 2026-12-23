@@ -108,6 +108,12 @@ describe('kökteki alanların korunması', () => {
       (j) => model.setListItem(j, 'lmja3k9z0', 'lezzet:b', true),
       (j) => model.setListItem(j, 'lmja3k9z0', 'yer:a', false),
     ],
+    setRanking: [
+      (j) => model.setRanking(j, 'yer:kale', ['yer:d', 'yer:a']),
+      (j) => model.setRanking(j, 'lezzet:tatli', ['lezzet:b']),
+      (j) => model.setRanking(j, 'yer:kale', []),
+    ],
+    deleteRanking: [(j) => model.deleteRanking(j, 'liste:lmja3k9z0')],
   };
   // İşlevin değiştirdiği kök alanlar; yazılmayanlar yalnızca kayıtları (entries) değiştirir.
   const targets: Partial<Record<Changer, RootField[]>> = {
@@ -123,6 +129,8 @@ describe('kökteki alanların korunması', () => {
     // Listenin sıralaması da silinir.
     deleteList: ['lists', 'rankings'],
     setListItem: ['lists'],
+    setRanking: ['rankings'],
+    deleteRanking: ['rankings'],
   };
   // Defter değiştirmeyen dışa aktarılmış işlevler: okuyucular, dosya ve anahtar işlevleri.
   const others = [
@@ -234,6 +242,8 @@ describe('kökteki alanların korunması', () => {
       updateList: (c) => c.updateList('lmja3k9z0', { name: 'Yeni', color: 'navy' }),
       deleteList: (c) => c.deleteList('lmja3k9z0'),
       setListItem: (c) => c.setListItem('lmja3k9z0', 'lezzet:b', true),
+      setRanking: (c) => c.setRanking('yer:kale', ['yer:d']),
+      deleteRanking: (c) => c.deleteRanking('yer:kale'),
     };
     const own = ['setGoal', 'setStampThreshold', 'replaceJournal'];
     const passive = ['getState', 'subscribe', 'load', 'dismissUndo', 'flush', 'retrySave', 'dispose'];

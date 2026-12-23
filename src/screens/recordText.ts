@@ -4,7 +4,7 @@ import { isCentenarian, monthRanges } from '../data/atlas/derive';
 import { venuesForFood, type AtlasRecordRef } from '../data/atlas/lookup';
 import type { AtlasFile, AtlasFood, AtlasPlace, AtlasVenue, BuySource } from '../data/atlas/types';
 import { formatDistance } from '../lib/distance';
-import { sectionForType } from '../lib/route';
+import { sectionForType, type RankingKind } from '../lib/route';
 import type { KindFilter } from '../lib/search';
 import { strings } from '../strings';
 
@@ -108,4 +108,9 @@ export function withVisitsMeta(count: number, meta: string): string {
 // Tür çipinin yazısı (Ara ve Defterim): "Hepsi" ya da bölüm adı.
 export function kindLabel(kind: KindFilter): string {
   return kind === 'all' ? strings.search.allKinds : strings.sections[sectionForType(kind)];
+}
+
+// Türün sıralamasının adı: "Kaleler".
+export function rankingTitle(ranking: RankingKind): string {
+  return ranking.kind === 'yer' ? strings.ranking.places[ranking.sub] : strings.ranking.foods[ranking.sub];
 }
