@@ -349,7 +349,8 @@ describe('docs/KULLANIM.md', () => {
     expect(rules).toMatch(/en çok altı damgan.*Yer adı, not, puan ve konum yoktur/);
     // Tabloda anahtarsız girenler ve hiç girmeyen.
     expect(rules).toMatch(/Kendi yerlerinin adı ve ilçesi, gezilerinin ve listelerinin adı, lezzette “Nerede” bilgisi hep girer; bunların anahtarı yoktur\. Konum tabloya hiç girmez\./);
-    expect(rules).toMatch(/\*\*Excel'de açmak\*\*.*Google E-Tablolar.*noktalı virgül/);
+    expect(rules).toMatch(/\*\*Excel'de açmak\*\*: tablo bir Excel dosyasıdır \(\.xlsx\)\..*Google E-Tablolar.*süzer ve sıralarsın/);
+    expect(rules).not.toMatch(/CSV|noktalı virgül|ayırıcı/);
     expect(rules).toMatch(/\*\*Noktaların bir kısmı yaklaşıktır\*\*/);
     expect(rules).toMatch(/\*\*Kendi yerlerin\*\* yalnızca “[^”]*” anahtarını açarsan.*kapalı gelir.*evin gibi.*Google Haritalar'dan.*kapalı bırak/);
     expect(rules).toMatch(/\*\*Haritada açmak\*\*.*Organic Maps ya da OsmAnd/);
@@ -380,7 +381,7 @@ describe('docs/KULLANIM.md', () => {
 
   it('yedek bölümü hangi sürümün hangi yedeği açtığını, yedeğe girenleri anlatır; eski biçim cümlesi kalmaz', () => {
     const backup = section('Yedek alma alışkanlığı');
-    expect(backup).toMatch(/1\.15\.0 ve 1\.16\.0 defterin biçimini değiştirmedi; ikisi birbirinin yedeğini açar/);
+    expect(backup).toMatch(/1\.15\.0, 1\.16\.0 ve 1\.16\.1 defterin biçimini değiştirmedi; üçü birbirinin yedeğini açar/);
     expect(backup).toMatch(/1\.15\.0'da aldığın yedeği 1\.14\.0 açar[^.]*göstermez ama silmez/);
     expect(backup).toContain("1.13.0 ve öncesi, 1.14.0'da ve sonrasında aldığın yedeği açamaz");
     expect(backup).toMatch(/Kendi yerlerin, sıralamaların ve kapandı notların da yedeğe girer\*\*[^.]*koordinatı da dosyadadır/);

@@ -162,6 +162,45 @@ describe('harita dosyasına yazılan adresler', () => {
   });
 });
 
+describe('Excel dosyasına yazılan ad alanları', () => {
+  const ROOT = 'http://schemas.openxmlformats.org/';
+  const RELATIONS = `${ROOT}officeDocument/2006/relationships`;
+  const found = (js) => violations(checkBuiltFile('dist/assets/a.js', js).findings).map((item) => item.value);
+
+  it.each([
+    `${ROOT}spreadsheetml/2006/main`,
+    `${ROOT}package/2006/content-types`,
+    `${ROOT}package/2006/relationships`,
+    RELATIONS,
+    ...['officeDocument', 'worksheet', 'styles', 'sharedStrings'].map((type) => `${RELATIONS}/${type}`),
+  ])('tek başına bir dizgiyken gerekçesiyle geçer: %s', (url) => {
+    for (const quote of ['"', "'", '`']) {
+      const { findings } = checkBuiltFile('dist/assets/a.js', `const n=${quote}${url}${quote};`);
+      expect(findings).toHaveLength(1);
+      expect(findings[0]).toMatchObject({ value: url, violation: false, reason: expect.stringMatching(/Excel dosyasına/) });
+    }
+    expect(violations(checkSourceFile('src/lib/export/xlsx.ts', `const URL = '${url}';`))).toEqual([]);
+    expect(allowedUrlReason(url)).toBeNull();
+  });
+
+  it.each([
+    `"${ROOT}"`,
+    `"${ROOT}spreadsheetml/2006/"`,
+    `"${ROOT}spreadsheetml/2006/main/"`,
+    `"${ROOT}spreadsheetml/2006/main?a=1"`,
+    `"${ROOT}drawingml/2006/main"`,
+    `"${RELATIONS}/"`,
+    `"${RELATIONS}/hyperlink"`,
+    `"${RELATIONS}/styles.kotu.com"`,
+    `\`${RELATIONS}/\${t}\``,
+    `"xmlns=${ROOT}spreadsheetml/2006/main"`,
+    '"https://schemas.openxmlformats.org/spreadsheetml/2006/main"',
+    '"http://schemas.openxmlformats.org.kotu.com/spreadsheetml/2006/main"',
+  ])('başka yol, etiketle aynı dizgi ya da benzeyen adres ihlaldir: %s', (js) => {
+    expect(found(js)).toHaveLength(1);
+  });
+});
+
 describe('protokolsüz ve büyük harfli adresler', () => {
   const found = (js, name = 'dist/assets/a.js') => violations(checkBuiltFile(name, js).findings).map((item) => item.value);
 

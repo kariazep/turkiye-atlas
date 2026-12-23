@@ -11,7 +11,8 @@ export interface XmlElement {
 const DECLARATION = '<?xml version="1.0" encoding="UTF-8"?>\n';
 // XML 1.0'ın karakter kümesi; tek kalmış vekil harf bu kümede değildir.
 const VALID = /^[\t\n\r\u{20}-\u{D7FF}\u{E000}-\u{FFFD}\u{10000}-\u{10FFFF}]*$/u;
-const TOKEN = /<(\/?)([A-Za-z]+)((?:\s+[A-Za-z]+="[^"<]*")*)\s*(\/?)>|([^<]+)/y;
+// Öznitelik adının ad alanı ön eki olabilir (xml:space).
+const TOKEN = /<(\/?)([A-Za-z]+)((?:\s+[A-Za-z:]+="[^"<]*")*)\s*(\/?)>|([^<]+)/y;
 const NAMED: Readonly<Record<string, string>> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
 
 function decode(raw: string): string {
@@ -29,7 +30,7 @@ function decode(raw: string): string {
 
 function readAttributes(raw: string): Record<string, string> {
   const attributes: Record<string, string> = {};
-  for (const [, name, value] of raw.matchAll(/([A-Za-z]+)="([^"]*)"/g)) {
+  for (const [, name, value] of raw.matchAll(/([A-Za-z:]+)="([^"]*)"/g)) {
     if (Object.hasOwn(attributes, name)) {
       throw new Error(`Yinelenen öznitelik: ${name}`);
     }

@@ -37,7 +37,7 @@ describe('shareFileName', () => {
   it('uygulamanın adıyla başlar, uzantıyla biter', () => {
     expect(shareFileName('haritam-2026-12-23', 'png')).toBe('turkiye-atlasi-haritam-2026-12-23.png');
     expect(shareFileName(slug('Karadeniz 2026', 'gezi'), 'gpx')).toBe('turkiye-atlasi-karadeniz-2026.gpx');
-    expect(isShareFileName(shareFileName(slug('../..', 'liste'), 'csv'))).toBe(true);
+    expect(isShareFileName(shareFileName(slug('../..', 'liste'), 'gpx'))).toBe(true);
   });
 });
 

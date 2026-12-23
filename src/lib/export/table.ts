@@ -1,4 +1,4 @@
-// Defterin tablosu (saf): her ziyaret ve her istek ayrı satırdır. Dosyanın metni ile ekranın yazdığı sayılar tek hesaptan
+// Defterin tablosu (saf): her ziyaret ve her istek ayrı satırdır. Dosyanın satırları ile ekranın yazdığı sayılar tek hesaptan
 // çıkar. Defterde ne varsa yazılır: ekranların göstermediği “Ne alınır” kayıtları ve atlastan düşmüş kimlikler de.
 // Konum, kendi yerinin notu ve gezinin notu hiçbir hâlde yazılmaz.
 import type { AtlasSource } from '../../data/atlas/types';
@@ -10,26 +10,28 @@ import { ownLists } from '../journal/lists';
 import { entryKey, getTrip, isOwnKey, parseEntryKey, type Journal, type JournalKeyType, type Visit } from '../journal/model';
 import { tripOfVisit } from '../journal/trips';
 import { compareTr } from '../turkish';
+import { workbookBytes, type SheetColumn } from './xlsx';
 
-// Dosyadaki sırasıyla.
-const TABLE_COLUMNS = [
-  'type',
-  'kind',
-  'name',
-  'province',
-  'district',
-  'own',
-  'status',
-  'date',
-  'rating',
-  'again',
-  'companions',
-  'where',
-  'trip',
-  'lists',
-  'note',
-] as const;
-export type TableColumn = (typeof TABLE_COLUMNS)[number];
+// Sütunlar, dosyadaki sırasıyla. Genişlik sabittir; en az, sütunun adı ile süzgecin oku sığar.
+const COLUMNS = {
+  type: { kind: 'text', width: 11 },
+  kind: { kind: 'text', width: 24 },
+  name: { kind: 'text', width: 44 },
+  province: { kind: 'text', width: 16 },
+  district: { kind: 'text', width: 16 },
+  own: { kind: 'text', width: 19 },
+  status: { kind: 'text', width: 12 },
+  date: { kind: 'date', width: 12 },
+  rating: { kind: 'number', width: 9 },
+  again: { kind: 'text', width: 22 },
+  companions: { kind: 'text', width: 20 },
+  where: { kind: 'text', width: 28 },
+  trip: { kind: 'text', width: 24 },
+  lists: { kind: 'text', width: 28 },
+  note: { kind: 'longText', width: 60 },
+} as const satisfies Readonly<Record<string, Omit<SheetColumn, 'title'>>>;
+export type TableColumn = keyof typeof COLUMNS;
+const TABLE_COLUMNS = Object.keys(COLUMNS) as TableColumn[];
 type Cells = Readonly<Record<TableColumn, string>>;
 
 // Kapalı bilginin sütunu hiç yazılmaz.
@@ -39,7 +41,9 @@ export interface TableOptions {
 }
 
 export interface JournalTable {
-  readonly text: string;
+  readonly columns: readonly TableColumn[];
+  // Dosyadaki sırasıyla: önce ziyaretler, sonra istekler. Her satırda sütun sayısı kadar değer; bilinmeyen değer boştur.
+  readonly rows: readonly (readonly string[])[];
   // Dosyadaki ziyaret ve istek satırları.
   readonly visits: number;
   readonly wishes: number;
@@ -172,31 +176,29 @@ function tableRows(journal: Journal, source: AtlasSource): { visits: Row[]; wish
   return { visits: visitRows.sort(compareRows), wishes: wishRows.sort(compareRows) };
 }
 
-// Tablo uygulamaları dosyanın UTF-8 olduğunu bundan anlar.
-const BOM = '\uFEFF';
-const DELIMITER = ';';
-const LINE_END = '\r\n';
-
-// Tablo uygulamasının formül sayabileceği hücre, başına konan sekmeyle düz metin kalır; sekme taşıyan hücre tırnaklanır.
-// Boş hücre boş kalır.
-function csvCell(value: string): string {
-  const safe = /^[=+\-@\t\r]/.test(value) ? `\t${value}` : value;
-  return /[;"\t\r\n]/.test(safe) ? `"${safe.replaceAll('"', '""')}"` : safe;
-}
-
 // source: birleşik dizin (useAtlas); kendi yerlerinin adı ondan gelir.
 export function journalTable(journal: Journal, source: AtlasSource, options: TableOptions): JournalTable {
   const { visits, wishes } = tableRows(journal, source);
   const rows = [...visits, ...wishes].map(({ cells }) => cells);
   const columns = TABLE_COLUMNS.filter((name) => (name !== 'note' || options.notes) && (name !== 'companions' || options.companions));
-  const line = (cells: Cells): string => columns.map((name) => csvCell(cells[name])).join(DELIMITER) + LINE_END;
   const filled = (name: TableColumn): number => rows.filter((cells) => cells[name] !== '').length;
   return {
-    text: BOM + [strings.exports.table.columns, ...rows].map(line).join(''),
+    columns,
+    rows: rows.map((cells) => columns.map((name) => cells[name])),
     visits: visits.length,
     wishes: wishes.length,
     noteCount: filled('note'),
     companionCount: filled('companions'),
     hasNamedText: rows.some(({ trip, lists, where }) => trip !== '' || lists !== '' || where !== ''),
   };
+}
+
+// Tablonun Excel dosyası (.xlsx). Ekran sayıları her çizimde ister, dosyayı yalnızca paylaşırken üretir.
+export function tableWorkbook({ columns, rows }: JournalTable): Uint8Array<ArrayBuffer> {
+  const text = strings.exports.table;
+  return workbookBytes({
+    name: text.sheetName,
+    columns: columns.map((name) => ({ ...COLUMNS[name], title: text.columns[name] })),
+    rows,
+  });
 }

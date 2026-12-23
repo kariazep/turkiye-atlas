@@ -1,5 +1,5 @@
-// Tablo: satırlar, sütunlar, sıra, kaçış ve neyin girmediği. Dosya, burada ayrı yazılmış katı bir okuyucuyla geri okunur;
-// beklenen satırlar defterden ayrı bir yolla kurulur.
+// Tablo: satırlar, sütunlar, sıra ve neyin girmediği. Excel dosyası bağımsız bir okuyucuyla geri okunur; beklenen satırlar
+// defterden ayrı bir yolla kurulur. Dosyanın iç yapısı xlsx.test.ts'te denenir.
 import { describe, expect, it } from 'vitest';
 import { atlasByPlate } from '../../data/atlas/index.ts';
 import { atlasFor } from '../../data/atlas/merged';
@@ -17,7 +17,8 @@ import {
 } from '../journal/sampleJournal.testHelper';
 import { UNKNOWN_TRIP, randomOf, slowTripOf } from '../journal/tripJournals.testHelper';
 import { strings } from '../../strings';
-import { journalTable, type TableOptions } from './csv';
+import { journalTable, tableWorkbook, type TableOptions } from './table';
+import { readWorkbook, readZip } from './xlsx.testHelper';
 
 const ALL: TableOptions = { notes: true, companions: true };
 const NONE: TableOptions = { notes: false, companions: false };
@@ -43,56 +44,26 @@ const HEADER = [
 
 const table = (journal: Journal, options: TableOptions = ALL) => journalTable(journal, atlasFor(journal), options);
 
-// RFC 4180, ayırıcı ";": tırnaksız hücrede tırnak, sekme ve satır sonu; tırnaktan sonra başka harf; CRLF'siz satır hatadır.
-function readCsv(text: string): string[][] {
-  if (!text.startsWith('\uFEFF')) {
-    throw new Error('Dosya BOM ile başlamıyor');
+const workbook = (journal: Journal, options: TableOptions = ALL) => tableWorkbook(table(journal, options));
+
+// Dosyanın satırları, başlık da; yazılmamış hücre boş metin olur. Tarih "YYYY-AA-GG"dir. Sütunların türü burada denetlenir:
+// başlığın altında Tarih sütunu gerçek tarih, Puan sayı, ötekiler metindir.
+function readRows(journal: Journal, options: TableOptions = ALL): string[][] {
+  const { rows } = readWorkbook(workbook(journal, options));
+  const [header, ...body] = rows.map((row) => row.map((cell) => cell?.value ?? ''));
+  const wanted = header.map((name) => ({ Tarih: 'date', Puan: 'number' })[name] ?? 'text');
+  const wrong = rows.slice(1).flatMap((row) => row.filter((cell, index) => cell && cell.kind !== wanted[index]));
+  if (wrong.length > 0 || rows[0].some((cell) => cell?.kind !== 'text')) {
+    throw new Error(`Hücre türü yanlış: ${JSON.stringify(wrong)}`);
   }
-  const rows: string[][] = [];
-  let row: string[] = [];
-  let at = 1;
-  while (at < text.length) {
-    let cell: string;
-    if (text[at] === '"') {
-      const quoted = /"((?:[^"]|"")*)"/y;
-      quoted.lastIndex = at;
-      const match = quoted.exec(text);
-      if (!match) {
-        throw new Error('Tırnak kapanmıyor');
-      }
-      cell = match[1].replaceAll('""', '"');
-      at = quoted.lastIndex;
-    } else {
-      const plain = /[^;"\r\n\t]*/y;
-      plain.lastIndex = at;
-      cell = plain.exec(text)?.[0] ?? '';
-      at += cell.length;
-    }
-    row.push(cell);
-    if (text[at] === ';') {
-      at += 1;
-      if (at === text.length) {
-        throw new Error('Dosya satır ortasında bitiyor');
-      }
-    } else if (text.startsWith('\r\n', at)) {
-      at += 2;
-      rows.push(row);
-      row = [];
-    } else {
-      throw new Error(`Hücreden sonra ayırıcı yok: ${JSON.stringify(text.slice(at, at + 10))}`);
-    }
-  }
-  if (row.length > 0) {
-    throw new Error('Son satır CRLF ile bitmiyor');
-  }
-  return rows;
+  return [header, ...body];
 }
 
 type Cells = Record<string, string>;
 
 // Başlıktan sonraki satırlar, sütun adıyla.
 function rowsOf(journal: Journal, options: TableOptions = ALL): Cells[] {
-  const [header, ...rows] = readCsv(table(journal, options).text);
+  const [header, ...rows] = readRows(journal, options);
   return rows.map((row) => Object.fromEntries(row.map((cell, index) => [header[index], cell])));
 }
 const column = (journal: Journal, name: string) => rowsOf(journal).map((row) => row[name]);
@@ -113,7 +84,7 @@ const list = (name: string, items?: string[]): RecordList => ({ name, color: 'na
 
 describe('sütunlar', () => {
   it('başlık on beş sütundur; kapalı anahtarın sütunu hiç yoktur', () => {
-    expect(EVERY_OPTION.map((options) => readCsv(table(SAMPLE_JOURNAL, options).text)[0])).toEqual([
+    expect(EVERY_OPTION.map((options) => readRows(SAMPLE_JOURNAL, options)[0])).toEqual([
       HEADER,
       HEADER.filter((name) => name !== 'Kiminle'),
       HEADER.filter((name) => name !== 'Not'),
@@ -121,11 +92,18 @@ describe('sütunlar', () => {
     ]);
   });
 
-  it('her satırda başlıktaki kadar hücre vardır', () => {
+  it('sütunun genişliği, kapalı sütun olsa da kendisinindir; en az başlığı kadardır', () => {
+    const widthsOf = (options: TableOptions): Record<string, number> => {
+      const { rows, widths } = readWorkbook(workbook(SAMPLE_JOURNAL, options));
+      return Object.fromEntries(rows[0].map((cell, index) => [cell?.value ?? '', widths[index]]));
+    };
+    const every = widthsOf(ALL);
     for (const options of EVERY_OPTION) {
-      const [header, ...rows] = readCsv(table(SAMPLE_JOURNAL, options).text);
-      expect(rows.every((row) => row.length === header.length)).toBe(true);
+      const widths = widthsOf(options);
+      expect(widths).toEqual(Object.fromEntries(Object.keys(widths).map((name) => [name, every[name]])));
     }
+    // Başlığın yanında süzgecin oku da durur.
+    expect(Object.entries(every).filter(([name, width]) => width < name.length + 3 || width > 60)).toEqual([]);
   });
 
   it('bütün alanları dolu ziyaretin satırı', () => {
@@ -270,7 +248,7 @@ describe('satırlar', () => {
       [DROPPED]: { visits: [{}] },
     });
     for (const options of EVERY_OPTION) {
-      expect(table(journal, options).text).not.toMatch(/undefined|null|NaN|\[object/);
+      expect(readWorkbook(workbook(journal, options)).raw).not.toMatch(/undefined|null|NaN|\[object/);
     }
     expect(rowsOf(journal)).toHaveLength(7);
   });
@@ -341,87 +319,69 @@ describe('sıra', () => {
     expect(rowsOf(wishes).map((row) => [row['Tür'], row.Ad])).toEqual(ordered.filter(([, , index]) => index === '1').map(([type, name]) => [type, name]));
   });
 
-  it('defterin anahtar sırası ve ayrı günlerin ziyaret sırası metni değiştirmez', () => {
-    const { text } = table(SAMPLE_TRIP_JOURNAL);
-    expect(table(shuffled(SAMPLE_TRIP_JOURNAL)).text).toBe(text);
+  it('defterin anahtar sırası ve ayrı günlerin ziyaret sırası dosyayı değiştirmez', () => {
+    expect(workbook(shuffled(SAMPLE_TRIP_JOURNAL))).toEqual(workbook(SAMPLE_TRIP_JOURNAL));
     const dates = ['2026-01-01', '2026-01-02', undefined, '2025-12-31'];
-    expect(table(journalWith({ [KALE]: [...dates].reverse() })).text).toBe(table(journalWith({ [KALE]: dates })).text);
+    expect(workbook(journalWith({ [KALE]: [...dates].reverse() }))).toEqual(workbook(journalWith({ [KALE]: dates })));
   });
 });
 
-describe('dosya biçimi', () => {
-  const NASTY = [
-    'a;b',
-    '"tırnaklı"',
-    '"',
-    '""',
-    ';";\n"',
-    'ilk satır\nikinci satır\n\ndördüncü',
-    'sekme\tarada',
-    'CR\r\nLF',
-    'ığüşöç İĞÜŞÖÇ âîû 🏔️👨‍👩‍👧 “kıvrık” — son ',
-    '  baştaki boşluk',
-    "Elazığ'da, 5 km; %20'si",
-  ];
-
-  it('BOM ile başlar; her satır, sonuncusu da, CRLF ile biter', () => {
-    const { text } = table(SAMPLE_JOURNAL);
-    expect(text.startsWith('\uFEFFTür;Alt tür;Ad;')).toBe(true);
-    expect(text.split('\r\n')).toHaveLength(1 + 113 + 1);
-    expect(text.endsWith('\r\n')).toBe(true);
-    expect(text.replaceAll('\r\n', '')).not.toMatch(/[\r\n]/);
-    expect(table(journalWith({})).text).toBe(`\uFEFF${HEADER.join(';')}\r\n`);
-  });
-
-  it('tırnak, ayırıcı, satır sonu, sekme, emoji ve Türkçe harf okuyucudan aynen geçer', () => {
-    for (const text of NASTY) {
-      const journal = withEntries(
-        { [KOFTE]: { visits: [{ date: DAY, with: text, where: { text }, note: text }] }, [OWN]: { visits: [{}] } },
-        { trips: { [TRIP]: { name: text, start: DAY, end: DAY } }, lists: { lmja3k9z1: list(text, [KOFTE]) }, own: { [OWN]: { name: text, province: 23, district: text } } },
-      );
-      const [food, place] = rowsOf(journal);
-      expect([food.Kiminle, food.Nerede, food.Gezi, food.Listeler, food.Not, place.Ad, place['İlçe']], JSON.stringify(text)).toEqual(Array(7).fill(text));
-    }
-  });
-
-  it('nottaki satır sonu LF olarak kalır, hücre tırnaklıdır; gerekmeyen hücre tırnaklanmaz', () => {
-    const { text } = table(withEntries({ [KALE]: { visits: [{ date: DAY, rating: 5, note: 'bir "iki"\nüç' }] } }));
-    expect(text.split('\r\n')[1]).toMatch(/^Yer;[^"]*;Gittim;2026-07-12;5;;;;;;"bir ""iki""\nüç"$/);
-  });
-});
-
-describe('formül koruması', () => {
-  const STARTS = ['=', '+', '-', '@', '\t', '\r'];
-
-  it('bu işaretlerle başlayan dolu hücrenin başına sekme konur ve hücre tırnaklanır', () => {
-    for (const start of STARTS) {
-      const text = `${start}HYPERLINK("http://x";"y")`;
-      const journal = withEntries(
-        { [KOFTE]: { visits: [{ date: DAY, with: text, where: { text }, note: text }] }, [OWN]: { visits: [{}] } },
-        { trips: { [TRIP]: { name: text, start: DAY, end: DAY } }, lists: { lmja3k9z1: list(text, [KOFTE]) }, own: { [OWN]: { name: text, province: 23, district: text } } },
-      );
-      const [food, place] = rowsOf(journal);
-      expect([food.Kiminle, food.Nerede, food.Gezi, food.Listeler, food.Not, place.Ad, place['İlçe']], JSON.stringify(start)).toEqual(Array(7).fill(`\t${text}`));
-      // Hiçbir hücre, tırnaklı ya da tırnaksız, formül işaretiyle başlamaz.
-      expect(table(journal).text).not.toMatch(/(?:^|[;\n])(?:"?[=+\-@]|"\r)/);
-    }
-  });
-
-  it('tek işaretten oluşan hücre de korunur; düşmüş kaydın kimliği de', () => {
-    expect(column(withEntries({ [KALE]: { visits: [{ note: '-' }] } }), 'Not')).toEqual(['\t-']);
-    expect(column(journalWith({ 'yer:=1+1': [DAY] }), 'Ad')).toEqual(['\t=1+1']);
-  });
-
-  it('boş hücre boştur; ortada geçen işaret, tarih ve puan değişmez', () => {
+describe('hücrelerin metni', () => {
+  // Defterin yazılabilen bütün metin alanları aynı metinle dolu; dosyadan geri okunan değerleri.
+  const everywhere = (text: string): string[] => {
     const journal = withEntries(
-      { [KALE]: { visits: [{ date: DAY, rating: 1, note: 'a=b+c-d@e' }, {}] } },
-      { lists: { lmja3k9z1: list('Yaz', [KALE]), lmja3k9z2: list('=Kış', [KALE]) } },
+      { [KOFTE]: { visits: [{ date: DAY, with: text, where: { text }, note: text }] }, [OWN]: { visits: [{}] } },
+      { trips: { [TRIP]: { name: text, start: DAY, end: DAY } }, lists: { lmja3k9z1: list(text, [KOFTE]) }, own: { [OWN]: { name: text, province: 23, district: text } } },
     );
-    expect(rowsOf(journal).map((row) => [row.Tarih, row.Puan, row.Kiminle, row.Nerede, row.Gezi, row.Listeler, row.Not])).toEqual([
-      [DAY, '1', '', '', '', 'Yaz, =Kış', 'a=b+c-d@e'],
-      ['', '', '', '', '', 'Yaz, =Kış', ''],
-    ]);
-    expect(table(SAMPLE_JOURNAL).text).not.toMatch(/["\t]/);
+    const [food, place] = rowsOf(journal);
+    return [food.Kiminle, food.Nerede, food.Gezi, food.Listeler, food.Not, place.Ad, place['İlçe']];
+  };
+
+  it('tırnak, noktalı virgül, satır sonu, sekme, emoji ve Türkçe harf okuyucudan aynen geçer', () => {
+    for (const text of [
+      'a;b',
+      '"tırnaklı"',
+      '"',
+      '""',
+      ';";\n"',
+      'ilk satır\nikinci satır\n\ndördüncü',
+      'sekme\tarada',
+      'ığüşöç İĞÜŞÖÇ âîû 🏔️👨‍👩‍👧 “kıvrık” — son ',
+      '  baştaki boşluk',
+      "Elazığ'da, 5 km; %20'si",
+      '<b>&amp;</b>',
+    ]) {
+      expect(everywhere(text), JSON.stringify(text)).toEqual(Array(7).fill(text));
+    }
+    expect(everywhere('CR\r\nLF')).toEqual(Array(7).fill('CR\nLF'));
+  });
+
+  it('formüle benzeyen metin olduğu gibi metindir; başına hiçbir şey konmaz', () => {
+    for (const text of ['=1+1', '=HYPERLINK("http://x";"y")', '+90', '-', '@biri', '\tsekme', '12', '12.07.2026']) {
+      expect(everywhere(text), JSON.stringify(text)).toEqual(Array(7).fill(text));
+    }
+    expect(column(journalWith({ 'yer:=1+1': [DAY] }), 'Ad')).toEqual(['=1+1']);
+  });
+
+  it('tarih gerçek tarih, puan sayıdır; 01.03.1900’den önceki tarih metin olarak yazılır', () => {
+    const kinds = (visit: Visit) => {
+      const { rows } = readWorkbook(workbook(withEntries({ [KALE]: { visits: [visit] } })));
+      return [7, 8].map((index) => rows[1][index] && [rows[1][index].kind, rows[1][index].value]);
+    };
+    expect(kinds({ date: DAY, rating: 5 })).toEqual([['date', DAY], ['number', '5']]);
+    expect(kinds({ date: '1899-05-04' })).toEqual([['text', '04.05.1899'], undefined]);
+    expect(kinds({})).toEqual([undefined, undefined]);
+  });
+
+  it('boş defterin dosyası yalnızca başlıktır; örnek defterinki başlık ve 113 satırdır', () => {
+    expect(readRows(journalWith({}))).toEqual([HEADER]);
+    expect(readRows(SAMPLE_JOURNAL)).toHaveLength(1 + 113);
+  });
+
+  it('sayfanın adı Excel’in kurallarına uyar', () => {
+    const { sheetName } = readWorkbook(workbook(SAMPLE_JOURNAL));
+    expect(sheetName).toBe('Defterim');
+    expect(sheetName).toMatch(/^(?!')[^[\]:*?/\\]{1,31}(?<!')$/);
   });
 });
 
@@ -442,12 +402,16 @@ describe('ne girer, ne girmez', () => {
   );
 
   it('kapalı anahtarın metni dosyanın hiçbir yerinde geçmez', () => {
-    expect(EVERY_OPTION.map((options) => [NOTE, WITH].map((text) => table(journal, options).text.split(text).length - 1))).toEqual([
+    const cellCount = (options: TableOptions, text: string) => readRows(journal, options).flat().filter((cell) => cell.includes(text)).length;
+    expect(EVERY_OPTION.map((options) => [NOTE, WITH].map((text) => cellCount(options, text)))).toEqual([
       [4, 5],
       [4, 0],
       [0, 5],
       [0, 0],
     ]);
+    // Dosya sıkıştırılmaz: baytların bütününde aranabilir.
+    const isWritten = (options: TableOptions, text: string) => new TextDecoder().decode(workbook(journal, options)).includes(text);
+    expect(EVERY_OPTION.map((options) => [NOTE, WITH].map((text) => isWritten(options, text)))).toEqual(EVERY_OPTION.map(({ notes, companions }) => [notes, companions]));
   });
 
   it('kendi yerinin noktası ve notu, gezinin notu ve atlasın noktası hiçbir hâlde yazılmaz', () => {
@@ -455,17 +419,17 @@ describe('ne girer, ne girmez', () => {
     const numbers = [38.44512, 39.31247, 38.67891, 39.22222, lat, lon].map(String);
     const hidden = [OWN_NOTE, TRIP_NOTE, ...numbers, ...numbers.map((number) => number.replace('.', ','))];
     for (const options of EVERY_OPTION) {
-      const { text } = table(journal, options);
+      const text = new TextDecoder().decode(workbook(journal, options));
       expect(hidden.filter((value) => text.includes(value))).toEqual([]);
-      // Ondalıklı hiçbir sayı yok.
-      expect(text).not.toMatch(/\d[.,]\d/);
+      // Hücrelerde ondalıklı hiçbir sayı yok.
+      expect(readRows(journal, options).flat().filter((cell) => /\d[.,]\d/.test(cell))).toEqual([]);
     }
   });
 
   it('dışa verme defteri değiştirmez', () => {
     const before = JSON.stringify(journal);
-    table(deepFreeze(structuredClone(journal)));
-    table(journal);
+    workbook(deepFreeze(structuredClone(journal)));
+    workbook(journal);
     expect(JSON.stringify(journal)).toBe(before);
   });
 });
@@ -581,7 +545,7 @@ function randomJournal(random: () => number): Journal {
 // Beklenen satırlar: her hücre defterden elle kurulur, sıra ikili karşılaştırmayla bulunur.
 function expectedRows(journal: Journal): string[][] {
   const { own = {}, trips = {}, lists = {} } = journal;
-  const guard = (text: string) => (/^[=+\-@\t\r]/.test(text) ? `\t${text}` : text);
+  const plain = (text: string) => text.replaceAll('\r\n', '\n');
   const rows = Object.entries(journal.entries).flatMap(([key, { wish, again, visits = [] }]) => {
     const [type] = key.split(':');
     const mine = own[key];
@@ -621,7 +585,7 @@ function expectedRows(journal: Journal): string[][] {
   // Satırın yeri, ondan önce gelen satırların sayısıdır.
   const placed: string[][] = [];
   for (const row of rows) {
-    placed[rows.filter((other) => before(other, row)).length] = row.cells.map(guard);
+    placed[rows.filter((other) => before(other, row)).length] = row.cells.map(plain);
   }
   return placed;
 }
@@ -633,7 +597,7 @@ it('rastgele 200 defterde dosya geri okununca satırlar, sıraları ve sayılar�
     const journal = randomJournal(random);
     const expected = expectedRows(journal);
     const result = table(journal);
-    const [header, ...rows] = readCsv(result.text);
+    const [header, ...rows] = readRows(journal);
     expect(header).toEqual(HEADER);
     expect(rows, `${time}. defter`).toEqual(expected);
     const records = Object.values(journal.entries);
@@ -650,18 +614,25 @@ it('rastgele 200 defterde dosya geri okununca satırlar, sıraları ve sayılar�
   expect(seen).toBeGreaterThan(4000);
 });
 
-it('2.093 satırlık, 50 dolu listeli ve 200 gezili defterde tablo 100 ms’nin altındadır', () => {
+it('2.093 satırlık, 50 dolu listeli ve 200 gezili defterde tablo 100 ms’nin, Excel dosyası 300 ms’nin altındadır', () => {
   const keys = Object.keys(fullJournal(() => [DAY]).entries);
   const lists = Object.fromEntries(Array.from({ length: 50 }, (_, index) => [`lmja3k${100 + index}`, list(`Liste ${index}`, keys.slice(index * 30, index * 30 + 500))]));
   const trips = Object.fromEntries(Array.from({ length: 200 }, (_, index) => [`gmja3k${100 + index}`, { name: `Gezi ${index}`, start: DAY, end: dateOfDay(dayNumber(DAY) + index) }]));
-  const journal = fullJournal(() => [{ date: DAY, rating: 5, with: 'Ailecek', note: 'x'.repeat(60) }], { lists, trips });
+  // Notlar ayrıdır: ortak metinler onları birleştiremez.
+  const journal = fullJournal((index) => [{ date: DAY, rating: 5, with: 'Ailecek', note: `${index} ${'x'.repeat(60)}` }], { lists, trips });
   const run = () => {
     const start = performance.now();
     // Yeni nesne: gezi ve defter önbellekleri her ölçümde boştur.
     const result = table({ ...journal, trips: { ...trips } });
+    const middle = performance.now();
+    const bytes = tableWorkbook(result);
+    const times = [middle - start, performance.now() - middle];
     expect(result.visits).toBe(2093);
-    return performance.now() - start;
+    expect(readZip(bytes)).toHaveLength(7);
+    return times;
   };
   // En iyisi: makine o an yüklüyse tek ölçüm yanıltırdı.
-  expect(Math.min(run(), run(), run(), run(), run())).toBeLessThan(100);
+  const runs = Array.from({ length: 5 }, run);
+  expect(Math.min(...runs.map(([rows]) => rows))).toBeLessThan(100);
+  expect(Math.min(...runs.map(([, file]) => file))).toBeLessThan(300);
 });

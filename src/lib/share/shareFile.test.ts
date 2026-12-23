@@ -68,7 +68,7 @@ describe('telefonda yazma', () => {
   });
 
   it('sahte dosya sistemi, olmayan klasöre "recursive" verilmeden yazmayı eklenti gibi reddeder', async () => {
-    const options = { directory: 'CACHE', path: `paylas/${NOW}/a.csv`, data: 'a', encoding: 'utf8' };
+    const options = { directory: 'CACHE', path: `paylas/${NOW}/a.gpx`, data: 'a', encoding: 'utf8' };
     await expect(fake.plugin.writeFile(options)).rejects.toMatchObject({ code: 'OS-PLUG-FILE-0011' });
     await expect(fake.plugin.writeFile({ ...options, recursive: true })).resolves.toBeDefined();
   });
@@ -82,12 +82,11 @@ describe('telefonda yazma', () => {
     expect(fake.bytesAt(menus[1].files[0])).toEqual(new Uint8Array([9]));
   });
 
-  it('metin UTF-8 yazılır: Türkçe harfler, BOM ve satır sonları bayt bayt aynıdır', async () => {
-    const text = '\uFEFFAd;İl\r\nİğde Çiçeği;Şırnak\r\n“ığüşöç” 🏔️;=1+1\r\n';
-    const file: ShareFile = { ...CARD, name: 'turkiye-atlasi-tablo.csv', content: { kind: 'text', text, mimeType: 'text/csv' } };
+  it('metin UTF-8 yazılır: Türkçe harfler, emoji ve satır sonları bayt bayt aynıdır', async () => {
+    const text = '<name>İğde Çiçeği</name>\r\n<desc>“ığüşöç” 🏔️</desc>\n';
+    const file: ShareFile = { ...CARD, name: 'turkiye-atlasi-rotam.gpx', content: { kind: 'text', text, mimeType: 'application/gpx+xml' } };
     expect(await shareFile(file, deps())).toBe('shared');
     expect(shared[0]).toEqual(new TextEncoder().encode(text));
-    expect([...(shared[0] ?? [])].slice(0, 3)).toEqual([0xef, 0xbb, 0xbf]);
   });
 
   it('ikili dosya base64 ile yazılır: baytların hepsi, büyük dosyada da, aynıdır', async () => {
@@ -172,11 +171,11 @@ describe('tarayıcıda (geliştirme)', () => {
     vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
     try {
       expect(await shareFile(CARD, deps({ native: false }))).toBe('downloaded');
-      const text = '\uFEFFİl;Şırnak';
-      const table: ShareFile = { ...CARD, name: 'turkiye-atlasi-tablo.csv', content: { kind: 'text', text, mimeType: 'text/csv' } };
-      expect(await shareFile(table, deps({ native: false }))).toBe('downloaded');
-      expect(clicked.map(({ download, href }) => [download, href])).toEqual([[CARD.name, 'blob:1'], [table.name, 'blob:2']]);
-      expect(blobs.map((blob) => blob.type)).toEqual(['image/png', 'text/csv']);
+      const text = '<name>Şırnak</name>';
+      const points: ShareFile = { ...CARD, name: 'turkiye-atlasi-rotam.gpx', content: { kind: 'text', text, mimeType: 'application/gpx+xml' } };
+      expect(await shareFile(points, deps({ native: false }))).toBe('downloaded');
+      expect(clicked.map(({ download, href }) => [download, href])).toEqual([[CARD.name, 'blob:1'], [points.name, 'blob:2']]);
+      expect(blobs.map((blob) => blob.type)).toEqual(['image/png', 'application/gpx+xml']);
       expect(new Uint8Array(await blobs[0].arrayBuffer())).toEqual(new Uint8Array([1, 2, 3]));
       expect(new Uint8Array(await blobs[1].arrayBuffer())).toEqual(new TextEncoder().encode(text));
       expect(fake.calls).toEqual([]);

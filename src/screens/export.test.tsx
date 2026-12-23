@@ -1,5 +1,5 @@
 // Dışa aktarma ekranı: bölümleri, anahtarları, paylaşılan dosyanın içeriği ve öteki ekranlardaki girişleri. Paylaşma menüsü
-// ve önbellek sahtedir; dosyaların biçimi csv.test.ts ile gpx.test.ts'te denenir. Bugün 23.12.2026'dır.
+// ve önbellek sahtedir; dosyaların biçimi table.test.ts ile gpx.test.ts'te denenir. Bugün 23.12.2026'dır.
 import { act, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
@@ -8,9 +8,10 @@ import { FakeNode, enterAddress, mount, page } from './dom.testHelper';
 import { App } from '../App';
 import { lazyScreen } from '../components/lazyScreen';
 import { atlasFor } from '../data/atlas/merged';
-import { journalTable } from '../lib/export/csv';
 import { gpxText } from '../lib/export/gpx';
 import { pointSets, selectPoints } from '../lib/export/pointSets';
+import { journalTable, tableWorkbook } from '../lib/export/table';
+import { readWorkbook } from '../lib/export/xlsx.testHelper';
 import { LOADING_STATE, readyState, type JournalState } from '../lib/journal/controller';
 import { EMPTY_JOURNAL, serializeJournal, type Journal, type OwnPlace, type Visit } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
@@ -72,7 +73,7 @@ beforeEach(() => {
 });
 
 const { share: shareText, journal: journalText } = strings;
-const TABLE = 'TABLO (CSV)';
+const TABLE = 'TABLO (EXCEL)';
 const POINTS = 'HARİTA NOKTALARI (GPX)';
 const NOTHING = 'Paylaşılacak kaydın yok.';
 const WARNING = "Evin gibi bir yerin noktası da gider. Google Haritalar'dan yapıştırdığın noktalar varsa açma.";
@@ -139,10 +140,13 @@ const TO_TOP = [0, 0];
 const TO_POINTS = [POINTS, { block: 'start' }];
 const lastFile = () => {
   const file = phone.written.at(-1);
-  if (file?.content.kind !== 'text') {
-    throw new Error('Metin dosyası yazılmadı');
+  if (!file) {
+    throw new Error('Dosya yazılmadı');
   }
-  return { name: file.path.split('/').at(-1), text: file.content.text, mimeType: file.content.mimeType, request: phone.requests.at(-1) };
+  const { content } = file;
+  // Excel dosyası sıkıştırılmaz: metni baytların içinde okunur.
+  const text = content.kind === 'text' ? content.text : new TextDecoder().decode(content.bytes);
+  return { name: file.path.split('/').at(-1), content, text, mimeType: content.mimeType, request: phone.requests.at(-1) };
 };
 
 describe('ekran', () => {
@@ -409,11 +413,13 @@ describe('paylaşılan dosya', () => {
       }
       await tap('Tabloyu paylaş');
       const file = lastFile();
-      expect(file.text).toBe(journalTable(journal, source, { notes, companions }).text);
+      const bytes = tableWorkbook(journalTable(journal, source, { notes, companions }));
+      expect(file.content).toMatchObject({ kind: 'binary', bytes });
+      expect(readWorkbook(bytes).rows).toHaveLength(1 + 6);
       expect([/ZZNOT|ZZIKINCI/.test(file.text), file.text.includes('ZZKIMINLE')]).toEqual([notes, companions]);
       // Gezinin notu, kendi yerinin notu ve hiçbir konum dosyada yoktur.
       expect(file.text).not.toMatch(/ZZKENDINOT|ZZGEZINOTU|3[06][.,]\d{3}|41[.,]23|35[.,]65/);
-      expect([file.name, file.mimeType]).toEqual(['turkiye-atlasi-defter-2026-12-23.csv', 'text/csv']);
+      expect([file.name, file.mimeType]).toEqual(['turkiye-atlasi-defter-2026-12-23.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet']);
       expect(file.request).toMatchObject({ title: 'Türkiye Atlası: Defterim', dialogTitle: 'Dosyayı nereye göndereceğini seç' });
       expect(lines(TABLE).at(-1)).toBe(DONE);
     }
