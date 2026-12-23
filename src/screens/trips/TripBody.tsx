@@ -8,12 +8,11 @@ import { useEditableJournal } from '../../lib/journal/react';
 import { undatedRecordCount, type TripSummary } from '../../lib/journal/trips';
 import { strings } from '../../strings';
 import { TripDays } from './TripDays';
+import { TripRouteLink } from './TripRouteLink';
 import { UndatedSheet } from './UndatedSheet';
 
 const text = strings.trips;
 const now = () => Date.now();
-import type { TripSummary } from '../../lib/journal/trips';
-import { TripRouteLink } from './TripRouteLink';
 
 export interface TripBodyProps {
   journal: Journal;
@@ -26,7 +25,7 @@ export function TripBody({ journal, summary }: TripBodyProps) {
   return (
     <>
       <TripFacts summary={summary} />
-      {/* Rota satırı buraya gelir. */}
+      <TripRouteLink summary={summary} />
       <TripDays journal={journal} id={summary.id} />
       <LinkUndated journal={journal} id={summary.id} />
     </>
@@ -77,5 +76,3 @@ function LinkUndated({ journal, id }: { journal: Journal; id: string }) {
     </>
   );
 }
-// Gezi sayfasının başlığın altındaki bölümü: sayaçlar, not, rota ve günler buraya gelir.
-export const TripBody: (props: TripBodyProps) => ReactNode = ({ summary }) => <TripRouteLink summary={summary} />;
