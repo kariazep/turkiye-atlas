@@ -90,7 +90,7 @@ describe('releases.json', () => {
     const names = [[strings.book.fromSection], [strings.exports.title, strings.importPlaces.section.choose]];
     expect(names.map((list, index) => list.filter((name) => !notes[index].includes(`"${name}"`)))).toEqual([[], []]);
     expect(notes[0]).toMatch(/PDF.*Notların ve kiminle gittiğin de girer; istemezsen anahtarını kapat/);
-    expect(notes[1]).toMatch(/noktaları kendi yerlerine ekler/);
+    expect(notes[1]).toMatch(/seçtiklerini kendi yerlerine ekle\..*Ayarlar'da/);
   });
 
   it('1.16.1 notu tablonun Excel dosyası olduğunu ve neyin düzeldiğini söyler', () => {

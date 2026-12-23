@@ -19,6 +19,7 @@ import { provinces, type Province } from '../data/provinces';
 import { summarizeJournal } from '../lib/backup/backup';
 import { MARKS, markedJournal } from '../lib/book/book.testHelper';
 import { suggestChain } from '../lib/corridor';
+import { MAX_GPX_BYTES } from '../lib/import/gpx';
 import { encode } from '../lib/import/gpx.testHelper';
 import type { ImportPoint } from '../lib/import/points';
 import { defaultSelection } from '../lib/import/selection';
@@ -365,6 +366,21 @@ const YEAR_BOOK: BookRoute = { name: 'bookYear', year: 2026 };
 const TRIP_BOOK: BookRoute = { name: 'bookTrip', id: SAMPLE_TRIP_IDS.karadeniz };
 const MARKED_TRIP: BookRoute = { name: 'bookTrip', id: MARKS.tripId };
 const markedBook = readyState(markedJournal());
+// Kendi yerlerinden oluşan iki kitap: g1 notlu, g2 anahtarsızdır. g3'te aralığın dışından, başka yılın günü vardır.
+const OWN_BOOKS = readyState(
+  journalWith(
+    { 'yer:kmja3kc01': [{ date: '2026-05-01', note: 'Not' }, '2025-06-01'], [`yer:${PLACE}`]: [{ date: '2020-05-01', trip: 'g3' }] },
+    {
+      own: { 'yer:kmja3kc01': { name: 'Dedemin bağı', province: 23 } },
+      trips: {
+        g1: { name: 'Bahar', start: '2026-05-01', end: '2026-05-02' },
+        g2: { name: 'Yaz', start: '2025-06-01', end: '2025-06-02' },
+        g3: { name: 'Eski yol', start: '2026-07-10', end: '2026-07-14' },
+      },
+    },
+  ),
+);
+const tripBookOf = (id: string, prefs: Prefs = EMPTY_PREFS) => draw(bookScreen({ name: 'bookTrip', id }), { journal: OWN_BOOKS, prefs });
 const bookScreen = (route: BookRoute, print?: () => Promise<void>) => <BookScreen route={route} today={sampleNow} print={print} />;
 const bookOf = (route: BookRoute, journal = readyState(SAMPLE_TRIP_JOURNAL)) => draw(bookScreen(route), { journal });
 async function printedBook(print: () => Promise<void>): Promise<Element> {
@@ -595,7 +611,7 @@ async function openExport(node: ReactNode, taps: readonly string[] = [], menu = 
   return root;
 }
 // Dosya seçilmiş hâli; content verilmezse okuma bitmez.
-async function openedFile(content?: string): Promise<Element> {
+async function openedFile(content?: string, size = 10): Promise<Element> {
   const unmount = mount(
     <JournalProvider initialState={ownTrips}>
       <PrefsProvider initialPrefs={EXPORT_PREFS}>
@@ -606,7 +622,7 @@ async function openedFile(content?: string): Promise<Element> {
   await act(async () => {
     const input = page.querySelector('input');
     const buffer = content === undefined ? never() : Promise.resolve(encode(content).buffer);
-    Object.assign(input ?? {}, { files: [{ name: 'kaydettiklerim.gpx', size: 10, arrayBuffer: () => buffer }] });
+    Object.assign(input ?? {}, { files: [{ name: 'kaydettiklerim.gpx', size, arrayBuffer: () => buffer }] });
     input?.dispatch('change');
   });
   const root = fromFake(page.body);
@@ -627,6 +643,7 @@ const EXPORT_ACTIONS: Case[] = [
   ['noktasız dosya', await openedFile('<gpx/>')],
   ['yalnızca izli dosya', await openedFile('<gpx><trk/></gpx>')],
   ['çok noktalı dosya', await openedFile(`<gpx>${'<wpt lat="1" lon="1"/>'.repeat(2001)}</gpx>`)],
+  ['çok büyük dosya', await openedFile('<gpx/>', MAX_GPX_BYTES + 1)],
   ['menü açık', await openExport(<ExportScreen />, [pointsSection.share], menuStaysOpen)],
   ['ekranın kodu yükleniyor', await openExport(lazyExport(never))],
   ['ekranın kodu yüklenemedi', await openExport(lazyExport(() => Promise.reject(new Error('yok'))))],
@@ -676,6 +693,9 @@ const IMPORTS: Case[] = [
   ['liste, en büyük yazı', importOf(undefined, { prefs: LARGEST })],
   ['liste, uzun dosya adı', importOf(undefined, { name: `${'x'.repeat(200)}.gpx` })],
   ['mekân, hepsi seçili', importOf({ type: 'mekan', selected: new Set([0, 1, 2, 3, 4, 5]) })],
+  ['tek nokta', importOf(undefined, { points: IMPORT_POINTS.slice(0, 1) })],
+  ['hiçbiri eklenemez', importOf(undefined, { points: IMPORT_POINTS.slice(-1) })],
+  ['önceki kopyadan açılan defter', importOf(undefined, { journal: closedState('from-previous') })],
   ['seçim yok', importOf({ selected: new Set() })],
   ['uzun liste', importOf(undefined, { points: MANY_POINTS })],
   ['yeri kalmayan seçim', importOf(undefined, { journal: ownsOf(490), points: MANY_POINTS })],
@@ -1065,6 +1085,10 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ['notlu', bookOf(MARKED_TRIP, markedBook)],
     ['notlu, en büyük yazı', draw(bookScreen(MARKED_TRIP), { journal: markedBook, prefs: LARGEST })],
     ['anahtarların öteki durumu', switchedBook(MARKED_TRIP)],
+    ['yalnızca kendi yerin, notlu', tripBookOf('g1')],
+    ['yalnızca kendi yerin, anahtarsız', tripBookOf('g2')],
+    ['aralığın dışından gün', tripBookOf('g3')],
+    ['aralığın dışından gün, en büyük yazı', tripBookOf('g3', LARGEST)],
     ['uzun adlı, tarihsiz, en büyük yazı', draw(bookScreen({ name: 'bookTrip', id: LONG_TRIP }), { journal: allTrips, prefs: LARGEST })],
     ['kayıtsız', bookOf({ name: 'bookTrip', id: SAMPLE_TRIP_IDS.nemrut })],
     ['bulunamadı', bookOf({ name: 'bookTrip', id: 'gyoktur00' })],
@@ -1072,6 +1096,7 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ['kaydetme kapalı', bookOf(TRIP_BOOK, readyState(SAMPLE_TRIP_JOURNAL, 'migration-blocked'))],
     ...UNREAD.map(([state, journal]): Case => [state, bookOf(TRIP_BOOK, journal)]),
     ['ekranın kodu yükleniyor', await loadingBook(never, TRIP_BOOK)],
+    ['ekranın kodu yüklenemedi', await loadingBook(() => Promise.reject(new Error('yok')), TRIP_BOOK)],
   ],
   cardMap: [
     ...CARDS,
@@ -2046,6 +2071,13 @@ describe('taranan ekranlar', () => {
       expect(checked(`${name}: anahtarların öteki durumu`), name).toEqual(['false', 'false', 'true']);
       expect(checked(`${name}: dolu`), name).toEqual(['false']);
     }
+    // Kendi yerlerinden oluşan kitabın anlatım anahtarı, notu da yoksa hiçbir anahtarı yoktur.
+    expect([checked('bookTrip: yalnızca kendi yerin, notlu'), checked('bookTrip: yalnızca kendi yerin, anahtarsız')]).toEqual([['true'], []]);
+    expect(texts('bookTrip: yalnızca kendi yerin, anahtarsız', 'button')).toContain(text.print);
+    for (const state of ['aralığın dışından gün', 'aralığın dışından gün, en büyük yazı']) {
+      expect(textOf(rootOf(`bookTrip: ${state}`)), state).toContain('1 Mayıs 2020 · Elazığ');
+    }
+    expect(texts('bookTrip: ekranın kodu yüklenemedi', 'p')).toEqual([text.label, '12 – 16 TEMMUZ 2026', text.loadFailed]);
     expect(texts('bookTrip: dolu', 'h2')).toHaveLength(3);
     expect(texts('bookTrip: uzun adlı, tarihsiz, en büyük yazı', 'h2')).toEqual([trips.unknownDayLabel]);
     expect(texts('bookTrip: kayıtsız', 'p')).toContain(trips.noVisits);
@@ -2142,6 +2174,7 @@ describe('taranan ekranlar', () => {
       ['noktasız dosya', 'no-points'],
       ['yalnızca izli dosya', 'tracks-only'],
       ['çok noktalı dosya', 'too-many-points'],
+      ['çok büyük dosya', 'too-large'],
     ] as const) {
       expect(texts(at(state), 'p').at(-1), state).toBe(errors[error]);
     }
@@ -2162,6 +2195,9 @@ describe('taranan ekranlar', () => {
       expect(textOf(rootOf(at('liste'))), note).toContain(note);
     }
     expect([buttons('liste').includes(text.add(2)), buttons('seçim yok').includes(text.add(0))]).toEqual([true, true]);
+    expect([buttons('tek nokta').includes(text.add(1)), shown('tek nokta')[0]]).toEqual([true, 'KAYDETTİKLERİM.GPX · 1 NOKTA']);
+    expect([boxesOf('hiçbiri eklenemez').map(({ attrs }) => attrs.disabled !== undefined), buttons('hiçbiri eklenemez').includes(text.add(0))]).toEqual([[true], true]);
+    expect(boxesOf('önceki kopyadan açılan defter')).toHaveLength(7);
     expect(buttons('uzun liste')).toContain(text.showMore(60));
     expect([shown('yeri kalmayan seçim').includes(text.limit(500, 10)), checked('yeri kalmayan seçim')]).toEqual([true, 10]);
     expect(boxesOf('yeri kalmayan seçim').filter(({ attrs }) => attrs['aria-disabled'] === 'true')).toHaveLength(50);

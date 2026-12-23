@@ -358,6 +358,7 @@ describe('docs/KULLANIM.md', () => {
     // Kitap: iki giriş, anahtarların ilk hâli, tarihi bilinmeyen ziyaret ve hiç girmeyenler.
     expect(rules).toMatch(/\*\*Gezi kitabı\*\* \(yıl özetinin ve gezi sayfasının sonunda, “Kitabını hazırla”\)/);
     expect(rules).toMatch(/“Notlarım” ve “Kiminle” açık, “Atlasın anlatımı” kapalı gelir\. “Notlarım” gezinin notunu da kapsar[^.]*\. Kapattığın bilgi kitaba hiç girmez/);
+    expect(rules).toMatch(/Kitapta karşılığı olmayan anahtar çıkmaz: [^.]*yalnızca kendi yerlerin varsa “Atlasın anlatımı”\./);
     expect(rules).toMatch(/Tarihi bilinmeyen ziyaret yılın kitabına girmez, sayısı kapakta yazar; gezisinin kitabında en sondadır/);
     expect(rules).toMatch(/konumu ve formuna yazdığın not girmez\. Lezzetteki “Nerede” bilgisi de girmez/);
     expect(guide).not.toMatch(/tek sayfa|PDF olarak yazdır/);

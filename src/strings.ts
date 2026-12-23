@@ -1560,6 +1560,11 @@ export const strings = {
           'O yılın ya da gezinin kayıtları, gün gün; puanların, notların ve kiminle gittiğin. “Notlarım” ve “Kiminle” anahtarlarını kapatırsan o bilgiler kitaba hiç girmez. Kendi yerinin konumu ve formuna yazdığın not girmez. Tarihi bilinmeyen ziyaret yalnızca gezisinin kitabındadır, yılın kitabında yoktur.',
       },
       {
+        question: "Google Haritalar'daki yerlerimi alabilir miyim?",
+        answer:
+          "Hayır, topluca alınamaz. Uygulama yalnızca GPX dosyası açar; Google My Maps ise yalnızca KML ve KMZ verir. Google'ın koordinatları topluca saklanmasın diye bu ikisi bilerek açılmaz. Yerlerini tek tek ekleyebilirsin: Google Haritalar'da yere uzun bas, çıkan koordinatı kopyala, “Kendi yerini ekle” formuna yapıştır. Bağlantı yapıştırırsan açılamaz.",
+      },
+      {
         question: 'Yanlışlıkla işaretledim, nasıl geri alırım?',
         answer:
           'Altta 6 saniye duran “Geri al”a dokun. Süre geçtiyse kayıt sayfasındaki DEFTER bölümünden ziyareti sil. İstek listene yanlışlıkla eklediysen kaydın dairesine dokunup “İstekten çıkar”ı seç.',

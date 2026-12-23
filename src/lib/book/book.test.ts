@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { atlasByPlate } from '../../data/atlas/index.ts';
 import { atlasFor } from '../../data/atlas/merged';
 import { provinces } from '../../data/provinces';
-import { yearOf } from '../journal/dates';
+import { dateOfDay, dayNumber, yearOf } from '../journal/dates';
 import { NO_TRIP, parseEntryKey, type Journal, type Trip, type Visit } from '../journal/model';
 import {
   SAMPLE_JOURNAL,
@@ -355,7 +355,50 @@ describe('gezi kitabı', () => {
     });
 
     it('aralığı yazılı, günleri tek yılda olan gezide yazmaz', () => {
+      expect(titles(['2026-07-12', '2026-09-01'], { start: '2026-07-10', end: '2026-07-14' })[0]).toEqual(['12 Temmuz · Trabzon', '1 Eylül · Trabzon']);
       expect(titles(['2026-12-30', '2026-12-31'], RANGE)[0]).toEqual(['30 Aralık · Trabzon', '31 Aralık · Trabzon']);
+      expect(titles(['2027-01-01'], RANGE)[0]).toEqual(['1 Ocak · Trabzon']);
+    });
+
+    it('günün yılı kapaktaki aralığın yılı değilse tek gün de olsa yazar', () => {
+      expect(titles(['2020-05-01'], { start: '2026-07-10', end: '2026-07-14' })[0]).toEqual(['1 Mayıs 2020 · Trabzon']);
+      expect(titles(['2028-01-01'], RANGE)[0]).toEqual(['1 Ocak 2028 · Trabzon']);
+    });
+
+    it('yılbaşını aşan aralıkta, günün iki yıldan hangisinde olduğu anlaşılmıyorsa yazar', () => {
+      // Elle bağlanmış ziyaret: 1 Mayıs aralığın günlerinde yok, iki yılın da olabilir.
+      expect(titles(['2027-05-01'], RANGE)[0]).toEqual(['1 Mayıs 2027 · Trabzon']);
+      expect(titles(['2026-01-01'], RANGE)[0]).toEqual(['1 Ocak 2026 · Trabzon']);
+      // En uzun gezinin ilk ve son günü aynı ay ve gündür.
+      const longest = { start: '2026-07-01', end: '2027-07-01' };
+      expect(titles(['2027-07-01'], longest)[0]).toEqual(['1 Temmuz 2027 · Trabzon']);
+      expect(titles(['2027-06-30'], longest)[0]).toEqual(['30 Haziran · Trabzon']);
+    });
+
+    it('yılsız yazılan hiçbir gün kapaktaki aralığa bakınca başka yılda sanılamaz: rastgele geziler', () => {
+      const random = randomOf(7);
+      const day = () => dateOfDay(dayNumber('2025-06-01') + Math.floor(random() * 900));
+      let written = 0;
+      for (let round = 0; round < 300; round += 1) {
+        const start = day();
+        const range = { start, end: dateOfDay(dayNumber(start) + Math.floor(random() * 366)) };
+        const dates = [...new Set(Array.from({ length: 1 + Math.floor(random() * 2) }, () => (random() < 0.6 ? dateOfDay(dayNumber(start) + Math.floor(random() * 20)) : day())))];
+        const found = titles(dates, range)[0];
+        const withYear = found.filter((title) => /^\d+ \S+ \d{4} · /.test(title));
+        // Ya hepsinde ya hiçbirinde.
+        expect([0, found.length]).toContain(withYear.length);
+        written += Math.sign(withYear.length);
+        if (withYear.length === 0) {
+          for (const date of dates) {
+            // Okurun aklına gelebilecek yıllar: tek yıllı aralıkta o yıl, ikisinde o günü taşıyan yıllar.
+            const years = [...new Set([range.start, range.end].map(yearOf))];
+            const possible = years.length === 1 ? years : years.filter((year) => `${year}${date.slice(4)}` >= range.start && `${year}${date.slice(4)}` <= range.end);
+            expect(possible, `${date} ${range.start} ${range.end}`).toEqual([yearOf(date)]);
+          }
+        }
+      }
+      expect(written).toBeGreaterThan(50);
+      expect(written).toBeLessThan(250);
     });
 
     it('yıl kitabında hiçbir bölümde yazmaz: yıl kapaktadır', () => {
@@ -442,6 +485,23 @@ describe('seçenekler', () => {
         );
       }
     }
+  });
+
+  it('yalnızca kendi yerlerinden oluşan kitapta anlatım yoktur, açık olsa da lisans cümlesi yazmaz', () => {
+    const { trips, own, entries } = journal;
+    const ownOnly = journalWith(Object.fromEntries(Object.entries(entries).filter(([key]) => own && Object.hasOwn(own, key)).map(([key, { visits = [] }]) => [key, visits])), { trips, own });
+    for (const request of requests) {
+      for (const options of BOOK_OPTIONS) {
+        const book = contentOf(request, ownOnly, options) as Book;
+        expect(allRows(book)).toHaveLength(2);
+        expect([book.hasNarrative, book.colophon]).toEqual([false, contentOf(request, journal, DEFAULT_BOOK_OPTIONS)?.colophon]);
+        // Atlasın tek kaydı bile yeter; seçenek kapalıyken de bilinir.
+        expect(contentOf(request, journal, options)?.hasNarrative).toBe(true);
+      }
+    }
+    // Atlas kaydı defterde var ama bu kitapta yok: kitabın kendisine bakılır.
+    const lastYear = journalWith({ [Object.keys(own ?? {})[0]]: ['2026-05-01'], [place(TRA)]: ['2025-05-01'] }, { own });
+    expect([yearBook(2026, lastYear).hasNarrative, yearBook(2025, lastYear).hasNarrative]).toEqual([false, true]);
   });
 
   it('seçenekler satırları, günleri, sayıları ve puanları değiştirmez', () => {

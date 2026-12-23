@@ -8,7 +8,7 @@ import { mount, page } from './dom.testHelper';
 import { App } from '../App';
 import { stampDrawing } from '../lib/stampGeometry';
 import { LOADING_STATE, readyState, type JournalState } from '../lib/journal/controller';
-import { EMPTY_JOURNAL, serializeJournal, type Journal } from '../lib/journal/model';
+import { EMPTY_JOURNAL, serializeJournal, type Journal, type Visit } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
 import { tripSummary } from '../lib/journal/trips';
 import { SAMPLE_JOURNAL, SAMPLE_TRIP_IDS, SAMPLE_TRIP_JOURNAL, fullJournal, journalWith, recordKeys, visitsOf } from '../lib/journal/sampleJournal.testHelper';
@@ -183,6 +183,25 @@ describe('anahtarlar', () => {
       ['Notlarım', '1 notun kitaba girer', 'true'],
       ['Kiminle', '1 ziyarette yazılı', 'true'],
     ]);
+  });
+
+  it('kitapta yalnızca kendi yerlerin varsa “Atlasın anlatımı” çizilmez; hiç anahtar yoksa çizgili kutusu da yoktur', () => {
+    const own = { 'yer:kmja3kc01': { name: 'Dedemin bağı', province: 23, note: 'Yer notu' } };
+    const trips = { g1: { name: 'Bahar', start: '2026-05-01', end: '2026-05-02' } };
+    const books = (visit: Visit) => {
+      // Atlasın kaydı defterde var, bu kitaplarda yok.
+      const journal = journalWith({ 'yer:kmja3kc01': [visit], [recordKeys(42, 'yer')[0]]: ['2025-05-01'] }, { own, trips });
+      return [drawBook(2026, journal), drawTrip('g1', journal)];
+    };
+    for (const root of books({ date: '2026-05-01', note: 'Not' })) {
+      expect(switches(root)).toEqual([['Notlarım', '1 notun kitaba girer', 'true']]);
+    }
+    for (const root of books({ date: '2026-05-01' })) {
+      expect(switches(root)).toEqual([]);
+      expect(descendants(main(root)).filter(({ attrs }) => (attrs.class ?? '').includes('divide-y'))).toEqual([]);
+      expect(buttons(root)).toContain(book.print);
+      expect(textOf(root)).not.toContain('CC BY-NC-SA');
+    }
   });
 
   it('başlıkla kitabın arasında, yazdırma düğmesinin üstündedir', () => {

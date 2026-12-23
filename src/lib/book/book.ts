@@ -84,6 +84,8 @@ export interface Book {
   // Kitaptaki ziyaret ve gezi notları ile “kiminle” yazılı ziyaretler; seçenek kapalıyken de sayılır.
   readonly noteCount: number;
   readonly companionCount: number;
+  // Kitapta atlasın anlatımı olan bir kayıt var mı; yalnızca kendi yerlerinden oluşan kitapta yoktur.
+  readonly hasNarrative: boolean;
 }
 
 // Atlasın anlatımı; kendi yerinde yoktur.
@@ -158,12 +160,14 @@ function finished(
   options: BookOptions,
 ): Book {
   const count = (items: readonly (string | undefined)[]) => items.filter((item) => item !== undefined).length;
+  const hasNarrative = visits.some(({ entry }) => narrativeOf(entry) !== undefined);
   return {
     cover,
     sections,
-    colophon: text.colophon(options.narrative),
+    colophon: text.colophon(options.narrative && hasNarrative),
     noteCount: count([...visits.map(({ visit }) => visit.note), ...trips.map(({ note }) => note)]),
     companionCount: count(visits.map(({ visit }) => visit.with)),
+    hasNarrative,
   };
 }
 
@@ -233,6 +237,19 @@ function yearBook(year: number, journal: Journal, source: AtlasSource, atlas: At
   return finished(cover, sections, placed, parts.flatMap(({ trip }) => trip ?? []), options);
 }
 
+// Gün başlığındaki yılsız gün, kapaktaki aralığa bakınca doğru yılda mı okunur. Geziye elle bağlanan ziyaret aralığın
+// dışında olabilir: tek yıllı aralıkta o yıl, yılbaşını aşanda ise yalnızca aralığın içindeki gün anlaşılır. En uzun
+// gezinin (MAX_TRIP_DAYS) ilk ve son günü aynı ay ve gün olabilir.
+function isYearClear(date: string, { start, end }: Trip): boolean {
+  if (start === undefined || end === undefined) {
+    return false;
+  }
+  if (yearOf(start) === yearOf(end)) {
+    return yearOf(date) === yearOf(start);
+  }
+  return date >= start && date <= end && (date.slice(4) !== start.slice(4) || start.slice(4) !== end.slice(4));
+}
+
 function bookOfTrip(id: string, journal: Journal, source: AtlasSource, atlas: AtlasFiles, options: BookOptions): Book | null {
   const { summaries, byTrip } = tripBook(journal, source);
   const trip = summaries.get(id)?.trip;
@@ -242,10 +259,9 @@ function bookOfTrip(id: string, journal: Journal, source: AtlasSource, atlas: At
   }
   const { title, stats, stamps, provinces: painted } = card;
   const visits = byTrip.get(id) ?? [];
-  const dates = tripDates(trip);
-  const years = new Set(visits.flatMap(({ visit }) => (visit.date === undefined ? [] : [yearOf(visit.date)])));
-  // Kapakta aralığı yazan, günleri tek yılda olan gezinin gün başlıklarında yıl yinelenmez.
-  const withYear = dates === undefined || years.size > 1;
+  const visitDays = visits.flatMap(({ visit }) => visit.date ?? []);
+  // Yılı kapaktan anlaşılan gezinin gün başlıklarında yıl yinelenmez; bir günde bile anlaşılmıyorsa hepsinde yazar.
+  const withYear = new Set(visitDays.map(yearOf)).size > 1 || visitDays.some((date) => !isYearClear(date, trip));
   const dated = bookDays(visits.filter(({ visit }) => visit.date !== undefined), options, withYear);
   const undated = bookDays(visits.filter(({ visit }) => visit.date === undefined), options);
   const note = options.notes ? trip.note : undefined;
@@ -258,7 +274,7 @@ function bookOfTrip(id: string, journal: Journal, source: AtlasSource, atlas: At
   const cover: BookCover = {
     kind: 'trip',
     title,
-    dates,
+    dates: tripDates(trip),
     mapLabel: text.tripMapSpoken(title, painted.length),
     provinces: painted,
     stats,
