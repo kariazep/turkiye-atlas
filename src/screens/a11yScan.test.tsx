@@ -76,6 +76,7 @@ import { RecordScreen } from './RecordScreen';
 import { SearchScreen } from './SearchScreen';
 import { RestoreConfirmPanel, SettingsScreen } from './SettingsScreen';
 import { SourcesScreen } from './SourcesScreen';
+import { StatsScreen } from './StatsScreen';
 import { WhatsNewScreen } from './WhatsNewScreen';
 import { YearScreen } from './YearScreen';
 
@@ -365,6 +366,12 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ['başlanmış', passportOf(6)],
     ['kaydı olmayan', passportOf(42)],
     ...UNREAD.map(([state, journal]): Case => [state, passportOf(27, journal)]),
+  ],
+  stats: [
+    ['dolu', draw(<StatsScreen />, { journal: sampleJournal })],
+    ['yalnızca tarihsiz ziyaretler', draw(<StatsScreen />, { journal: undatedJournal })],
+    ['boş defter', draw(<StatsScreen />, { journal: emptyJournal })],
+    ...UNREAD.map(([state, journal]): Case => [state, draw(<StatsScreen />, { journal })]),
   ],
   year: [
     ['bu yıl, hedefli', yearOf(2026, yearJournal)],
@@ -764,6 +771,16 @@ describe('taranan ekranlar', () => {
     expect(texts('year: yükleniyor', 'h2')).toEqual([]);
     const sheet = descendants(rootOf('year: hedef sayfası')).find(({ tag }) => tag === 'dialog') as Element;
     expect(descendants(sheet).filter(({ tag }) => tag === 'button')).toHaveLength(7);
+  });
+
+  it('İstatistik’in bölümleri ikinci düzey başlıktır', () => {
+    const { stats } = strings;
+    const headings = (state: string) => texts(`stats: ${state}`, 'h2');
+    const all = [stats.yearsLabel, stats.regionsLabel, stats.placeKindsLabel, stats.foodCategoriesLabel, stats.topProvincesLabel];
+    expect(headings('dolu')).toEqual(all);
+    expect(headings('yalnızca tarihsiz ziyaretler')).toEqual(all);
+    expect(['boş defter', 'yükleniyor', 'okunamayan defter'].flatMap(headings)).toEqual([]);
+    expect(texts('stats: boş defter', 'p')).toEqual([stats.empty]);
   });
 
   it('Süzgeçler sayfasının durumları birlikte bütün grupları ve bütün çipleri gösterir', () => {

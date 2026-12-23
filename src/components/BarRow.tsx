@@ -5,6 +5,8 @@ interface BarRowProps {
   name: string;
   // Sağdaki sayı metni; bilgi buradadır, çubuk ekran okuyucudan gizlidir.
   value: string;
+  // Ad ile sayı arasında yalnızca ekran okuyucunun okuduğu ayraç ("Kale, 9/103"); verilmezse ikisi art arda okunur.
+  spokenSeparator?: string;
   // Çubuğun dolu bölümü, 0–1; aşan değer tam doludur.
   ratio: number;
   // Verilirse satır bağlantıdır.
@@ -12,11 +14,14 @@ interface BarRowProps {
 }
 
 // Çubuk satırı: solda ad, sağda sayı, altında 4 piksellik ince çubuk. Liste öğesini çağıran yazar.
-export function BarRow({ name, value, ratio, to }: BarRowProps) {
+export function BarRow({ name, value, spokenSeparator, ratio, to }: BarRowProps) {
   const content = (
     <>
       <span className="flex flex-wrap items-baseline justify-between gap-x-inline font-sans text-body text-ink">
-        <span className="min-w-0">{name}</span>
+        <span className="min-w-0">
+          {name}
+          {spokenSeparator ? <span className="sr-only">{spokenSeparator}</span> : null}
+        </span>
         <span className="tabular-nums">{value}</span>
       </span>
       <span aria-hidden="true" className="mt-1 block h-1 overflow-hidden rounded-bar bg-track">

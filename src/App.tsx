@@ -27,6 +27,7 @@ import { RecordScreen } from './screens/RecordScreen';
 import { SearchScreen } from './screens/SearchScreen';
 import { SettingsScreen } from './screens/SettingsScreen';
 import { SourcesScreen } from './screens/SourcesScreen';
+import { StatsScreen } from './screens/StatsScreen';
 import { WhatsNewScreen } from './screens/WhatsNewScreen';
 import { YearScreen } from './screens/YearScreen';
 
@@ -89,6 +90,12 @@ function CurrentScreen() {
   if (route.name === 'passport') {
     return <PassportScreen />;
   }
+  if (route.name === 'stats') {
+    return <StatsScreen />;
+  }
+  if (route.name === 'year') {
+    return <YearScreen year={route.year} />;
+  }
   if (route.name === 'search') {
     return <SearchScreen />;
   }
@@ -106,9 +113,6 @@ function CurrentScreen() {
   }
   if (route.name === 'faq') {
     return <FaqScreen />;
-  }
-  if (route.name === 'year') {
-    return <YearScreen year={route.year} />;
   }
   // parseRoute plakayı 1..81 ile sınırlar; yine de bulunamazsa listeye düşülür.
   const province = provinces.find((item) => item.plate === route.plate);

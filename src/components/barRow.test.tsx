@@ -12,6 +12,12 @@ describe('çubuk satırı', () => {
     expect(markup).toMatch(/<span aria-hidden="true" class="[^"]*\bh-1\b[^"]*\bbg-track\b[^"]*"><span class="[^"]*\bbg-accent\b/);
   });
 
+  it('ayraç verilirse ad ile sayı arasında yalnızca okunur', () => {
+    const markup = renderToStaticMarkup(<BarRow name="Kale" value="9/103" spokenSeparator=", " ratio={0.1} />);
+    expect(markup).toContain('Kale<span class="sr-only">, </span></span>');
+    expect(markup.replace(/<[^>]+>/g, '')).toBe('Kale, 9/103');
+  });
+
   it('dolu bölüm orana göredir, aşan değerde tamdır', () => {
     expect([0.25, 1, 1.2].map((ratio) => fill(draw(ratio)))).toEqual(['25%', '100%', '100%']);
   });
