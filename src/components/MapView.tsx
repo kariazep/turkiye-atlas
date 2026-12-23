@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { Fragment, useId, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import type { AtlasRecordRef } from '../data/atlas/lookup';
 import type { Coordinates } from '../lib/distance';
 import { entryKey } from '../lib/journal/model';
@@ -7,8 +7,7 @@ import { groundPlates, resolveGround, type GroundRequest } from '../lib/map/grou
 import { recordPosition, toMapItems, type MapItem } from '../lib/map/items';
 import { circleShape, coordinatesToPixel, isInFrame, linePoints, mapScene, type MapCircle } from '../lib/map/scene';
 import { scaleBar, type Box, type Frame, type MapView as View } from '../lib/map/view';
-import { clearZoom, emptyZoom, isSelected, layoutMap, syncZoom, tapMark, zoomOut, type PlacedMark, type ZoomState } from '../lib/map/zoom';
-import { useMapView } from '../lib/mapViewState';
+import { clearZoom, isSelected, layoutMap, tapMark, zoomOut, type PlacedMark, type ZoomState } from '../lib/map/zoom';
 import { focusMain } from '../lib/overlay';
 import { appearanceOf } from '../lib/prefs/prefs';
 import { usePrefs } from '../lib/prefs/react';
@@ -18,6 +17,7 @@ import { MapGround } from './map/MapGround';
 import { MapLegend } from './map/MapLegend';
 import { MapMark } from './map/MapMark';
 import { useDistrictMaps } from './map/useDistrictMaps';
+import { useMapZoom } from './map/useMapZoom';
 import { LabelLine } from './Screen';
 
 // Haritadaki kayıt. Çağıran, satırını çizerken gereken alanları (ör. uzaklık) ekleyebilir.
@@ -67,20 +67,6 @@ type Located<T extends MapEntry> = ReturnType<typeof locate<T>>;
 
 const keyOf = ({ found: { type, record } }: MapEntry) => entryKey(type, record.id);
 
-// Bellekteki yaklaşma durumu, ekranın bugünkü bağlamına ve kayıtlarına uydurulmuş hâliyle.
-function useZoom(mapId: string, contextKey: string, itemKeys: readonly string[]) {
-  const { zooms, setZoom } = useMapView();
-  const stored = zooms[mapId];
-  const zoom = syncZoom(stored ?? emptyZoom(contextKey), contextKey, itemKeys);
-  // Düşen yaklaşma ya da seçim depoya da yazılır; eski bağlam geri gelince dirilmesin.
-  useEffect(() => {
-    if (stored !== undefined && stored !== zoom) {
-      setZoom(mapId, zoom);
-    }
-  });
-  return [zoom, (next: ZoomState) => setZoom(mapId, next)] as const;
-}
-
 // Kayıtların haritası: sayı satırı, sınır çizimi, işaretler ve haritanın altı (denetimler, seçili kayıt, açıklama,
 // konumsuz kayıtlar, kaynak). Dört ekranda kullanılır. Kenar boşluğunu kendisi verir; yanına dolgu eklenmez.
 // Genişlik ölçülmez: yerler 312 piksellik çerçevede hesaplanır, çizim kapsayıcıya oranlanır.
@@ -102,7 +88,7 @@ export function MapView<T extends MapEntry>({
   returnFocusRef,
 }: MapViewProps<T>) {
   const { items, unlocated } = toMapItems(entries.map(locate), ({ entry }) => keyOf(entry));
-  const [zoom, setZoom] = useZoom(mapId, contextKey, items.map(({ key }) => key));
+  const [zoom, setZoom] = useMapZoom(mapId, contextKey, items.map(({ key }) => key));
   const { prefs } = usePrefs();
   const layout = layoutMap(items, zoom, baseBox, frame);
   const { view, marks } = layout;

@@ -1,6 +1,7 @@
-import { useEffect, useRef, type RefObject } from 'react';
+import { useRef, type RefObject } from 'react';
 import { Chip, ChipGroup } from '../components/Chip';
 import { EmptyArt } from '../components/EmptyArt';
+import { useMapZoom } from '../components/map/useMapZoom';
 import { MapView } from '../components/MapView';
 import { RecordIcon } from '../components/RecordIcon';
 import { RecordRow } from '../components/RecordRow';
@@ -30,7 +31,6 @@ import {
 import { useLocation, type LocationApi } from '../lib/location/react';
 import { toMapItems } from '../lib/map/items';
 import { NEARBY_FRAME, nearbyBaseBox } from '../lib/map/nearby';
-import { syncZoom } from '../lib/map/zoom';
 import { useMapView } from '../lib/mapViewState';
 import { Link } from '../lib/navigation';
 import { PROVINCES_ROUTE, sectionForType, type Route } from '../lib/route';
@@ -128,16 +128,11 @@ interface NearbyListProps {
 }
 
 function NearbyList({ location, position, items, onResetFilters }: NearbyListProps) {
-  const { nearbyView, setNearbyView, zooms, setZoom } = useMapView();
+  const { nearbyView, setNearbyView } = useMapView();
   const toggleRef = useRef<HTMLButtonElement>(null);
   const showsMap = nearbyView === 'map' && items.length > 0;
-  const zoom = zooms[MAP_ID];
-  // Harita çizilmezken de yarıçap ve çip değişimi yaklaşmayı boşaltır; değer geri alınınca eskisi dirilmesin.
-  useEffect(() => {
-    if (!showsMap && zoom !== undefined) {
-      setZoom(MAP_ID, syncZoom(zoom, mapContext(location.radiusKm, location.filters), items.map(itemKey)));
-    }
-  });
+  // Harita çizilmezken de yarıçap ve çip değişimi yaklaşmayı boşaltır.
+  useMapZoom(MAP_ID, mapContext(location.radiusKm, location.filters), items.map(itemKey));
   return (
     <>
       <RadiusPicker location={location} />

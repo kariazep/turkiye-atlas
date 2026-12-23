@@ -27,6 +27,7 @@ const PURE_MODULES = [
   '/src/components/map/MapLegend.tsx',
   '/src/components/map/MapMark.tsx',
   '/src/components/map/useDistrictMaps.ts',
+  '/src/components/map/useMapZoom.ts',
   '/src/data/atlas/related.ts',
   '/src/data/districtMap.ts',
   '/src/data/districts.ts',

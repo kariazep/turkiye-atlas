@@ -23,6 +23,7 @@ import { createPrefsController } from '../lib/prefs/controller';
 import { ProvinceViewProvider, createProvinceViewStore } from '../lib/provinceViewState';
 import { strings } from '../strings';
 import { classesOf, descendants, fromFake, headingProblems, nameProblems, textProblems, touchProblems, widthProblems } from './a11yRules.testHelper';
+import { MapScreen } from './MapScreen';
 import { ProvinceScreen, SectionList } from './ProvinceScreen';
 import { RecordScreen } from './RecordScreen';
 
@@ -76,6 +77,9 @@ afterEach(() => {
 
 function Current() {
   const { route } = useNavigation();
+  if (route.name === 'map') {
+    return <MapScreen />;
+  }
   if (route.name !== 'province' && route.name !== 'record') {
     return null;
   }
@@ -451,6 +455,36 @@ describe('seçimlerin ömrü', () => {
     expect(countLine()).toBe(DATA.elazigZoomed);
   });
 
+  it('listeye geçip dönmek ve sıralamayı değiştirmek yaklaşmayı korur', async () => {
+    open(PLACES);
+    await tap(map);
+    await tap(DATA.cluster);
+    await tap(list);
+    await choose('Sırala', 'Ada göre');
+    await tap(map);
+    expect(countLine()).toBe(DATA.elazigZoomed);
+  });
+
+  it('liste görünümündeyken değişip geri alınan ilçe de yaklaşmayı ve seçimi boşaltır', async () => {
+    const { mapView } = open(PLACES);
+    for (const [target, isKept] of [
+      [DATA.cluster, () => buttons().includes(zoomOut)],
+      [DATA.pin.label, () => paragraphs().includes(selectedLabel)],
+    ] as const) {
+      await tap(map);
+      await tap(target);
+      expect(isKept(), target).toBe(true);
+      await tap(list);
+      await choose('İlçe', DATA.paluOption);
+      await choose('İlçe', 'Tüm ilçeler');
+      await tap(map);
+      expect(isKept(), target).toBe(false);
+      expect(countLine(), target).toBe(DATA.elazig);
+      expect(mapView.getState().zooms['il/23/gezilecek'], target).toMatchObject({ levels: [], selection: null });
+      await tap(list);
+    }
+  });
+
   it('diske ve adrese yazılmaz; yeni depo boştur', async () => {
     const { write, mapView } = open(PLACES);
     const replace = vi.spyOn(window.history, 'replaceState');
@@ -475,6 +509,40 @@ describe('seçimlerin ömrü', () => {
     cleanup.push(start());
     expect(pressed()).toEqual([list]);
     await tap(map);
+    expect(countLine()).toBe(DATA.elazig);
+  });
+});
+
+describe('Harita sekmesinden gelmek', () => {
+  const { openProvinceMap } = strings.map;
+  const link = (matches: (node: FakeNode) => boolean) => all('a').find(matches) as FakeNode;
+  const byText = () => link((node) => node.textContent === openProvinceMap);
+  const onMap = () => link((node) => node.querySelector('path')?.attributes.get('data-plate') === '23');
+  const press = (find: () => FakeNode) => act(async () => find().dispatch('click'));
+  const address = () => (window as unknown as { location: { hash: string } }).location.hash;
+
+  it.each([
+    ['“İl haritasını aç”', byText],
+    ['seçili ile yeniden dokunmak', onMap],
+  ])('%s il sayfasını Gezilecek’in haritasıyla açar; “Liste”ye dönülmüş olsa da yeniden harita gelir', async (_name, opening) => {
+    open('#/harita');
+    await press(onMap);
+    expect(address()).toBe('#/harita');
+    await press(opening);
+    expect(address()).toBe('#/il/23');
+    expect(all('h1').map((node) => node.textContent)).toEqual(['Elazığ']);
+    expect(pressed()).toEqual([map]);
+    expect(countLine()).toBe(DATA.elazig);
+    expect(drawing()).toBeDefined();
+    expect(all('nav')[0].childNodes.filter((node) => node.attributes.get('aria-pressed') === 'true').map(nameOf)).toEqual([
+      strings.sections.gezilecek,
+    ]);
+
+    await tap(list);
+    expect(drawing()).toBeUndefined();
+    await browserBack('#/harita');
+    await press(opening);
+    expect(pressed()).toEqual([map]);
     expect(countLine()).toBe(DATA.elazig);
   });
 });

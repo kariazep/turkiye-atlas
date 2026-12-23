@@ -8,14 +8,15 @@ import type { Coordinates } from '../../lib/distance';
 import { districtBaseBox, provinceBaseBox, recordPoints } from '../../lib/map/items';
 import { frameFor } from '../../lib/map/view';
 import type { SectionItem } from '../../lib/provinceSort';
-import type { Section } from '../../lib/route';
 import { strings } from '../../strings';
 
 type ProvinceMapEntry = MapEntry & SectionItem;
 
 interface ProvinceMapProps {
+  // Yaklaşmanın bellekteki kimliği ve bağlam anahtarı (il, bölüm ve ilçe).
+  mapId: string;
+  contextKey: string;
   plate: number;
-  section: Section;
   // Bölümün bütün kayıtları: ilin kutusu ve çerçevenin yüksekliği ilçe seçilince değişmesin.
   records: readonly AtlasRecordRef[];
   // Listedeki kayıtlar, ilçe seçimiyle süzülmüş.
@@ -31,8 +32,9 @@ interface ProvinceMapProps {
 
 // Bölümün haritası: liste yerine çizilir. İlçe seçiliyse o ilçeye iner.
 export function ProvinceMap({
+  mapId,
+  contextKey,
   plate,
-  section,
   records,
   items,
   district,
@@ -48,12 +50,10 @@ export function ProvinceMap({
     district === null
       ? null
       : districtBaseBox(drawing ? findDistrict(drawing, district, provinces[plate - 1].name) : null, recordPoints(items.map(({ found }) => found)));
-  const mapId = `il/${plate}/${section}`;
   return (
     <MapView
-      key={mapId}
       mapId={mapId}
-      contextKey={`${mapId}/${district ?? ''}`}
+      contextKey={contextKey}
       entries={items.map((item): ProvinceMapEntry => ({ ...item, plate }))}
       renderRow={renderRow}
       baseBox={districtBox ?? provinceBox}

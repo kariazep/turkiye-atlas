@@ -43,6 +43,21 @@ describe('harita görünümü deposu', () => {
     expect(store.getState()).toMatchObject({ sectionViews: { gezilecek: 'list', mekanlar: 'map' }, mapProvince: null });
   });
 
+  it('bölümün görünümünü ve Harita sekmesinde seçili ili tutar; aynı seçim yeniden yazılınca haber vermez', () => {
+    const store = createMapViewStore();
+    const listener = vi.fn();
+    store.subscribe(listener);
+    store.setSectionView('gezilecek', 'map');
+    store.setSectionView('gezilecek', 'map');
+    store.setMapProvince(23);
+    store.setMapProvince(23);
+    expect(store.getState()).toEqual({ ...INITIAL_MAP_VIEW, sectionViews: { gezilecek: 'map' }, mapProvince: 23 });
+    expect(listener).toHaveBeenCalledTimes(2);
+    store.setSectionView('gezilecek', 'list');
+    store.setMapProvince(null);
+    expect(store.getState()).toEqual({ ...INITIAL_MAP_VIEW, sectionViews: { gezilecek: 'list' } });
+  });
+
   it('Yakınımda\'nın görünümü açılışta listedir; aynı seçim yeniden yazılınca haber vermez, yaklaşmaya dokunmaz', () => {
     const store = createMapViewStore();
     const listener = vi.fn();

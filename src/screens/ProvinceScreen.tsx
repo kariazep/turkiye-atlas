@@ -1,4 +1,5 @@
 import { Fragment, useLayoutEffect, useRef, type ReactNode } from 'react';
+import { useMapZoom } from '../components/map/useMapZoom';
 import { Picker } from '../components/Picker';
 import { RecordIcon } from '../components/RecordIcon';
 import { RecordRow } from '../components/RecordRow';
@@ -12,7 +13,7 @@ import { recordPoints } from '../lib/map/items';
 import { useMapView } from '../lib/mapViewState';
 import { useNavigation } from '../lib/navigation';
 import { provinceProgress } from '../lib/journal/derived';
-import { isVisited, todayIso, visitCount } from '../lib/journal/model';
+import { entryKey, isVisited, todayIso, visitCount } from '../lib/journal/model';
 import { useJournal } from '../lib/journal/react';
 import { progressPercent } from '../lib/progress';
 import {
@@ -264,6 +265,11 @@ function RecordSection({ plate, atlas, section }: { plate: number; atlas: AtlasF
   const mode = (mappable && sectionViews[section]) || 'list';
   // Haritada sıra yoktur: listelenen birkaç satır ada göredir.
   const groups = arrangeRecords(inDistrict(records, district), mode === 'map' ? 'byName' : sort, position);
+  const items = groups.flatMap((group) => group.items);
+  // Harita çizilmezken de ilçe değişimi yaklaşmayı boşaltır.
+  const mapId = `il/${plate}/${section}`;
+  const mapContext = `${mapId}/${district ?? ''}`;
+  useMapZoom(mapId, mapContext, items.map(({ found: { type, record } }) => entryKey(type, record.id)));
   const today = todayIso(new Date());
   const sectionName = strings.sections[section];
   const renderRow = (item: SectionItem) => (
@@ -308,10 +314,12 @@ function RecordSection({ plate, atlas, section }: { plate: number; atlas: AtlasF
       {mode === 'map' ? (
         <div className="pt-5">
           <ProvinceMap
+            key={mapId}
+            mapId={mapId}
+            contextKey={mapContext}
             plate={plate}
-            section={section}
             records={records}
-            items={groups.flatMap(({ items }) => items)}
+            items={items}
             district={district}
             onShowAll={() => view.setDistrict(plate, section, null)}
             position={position}
