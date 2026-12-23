@@ -17,6 +17,8 @@ import { FaqScreen } from './screens/FaqScreen';
 import { HelpScreen } from './screens/HelpScreen';
 import { ItineraryScreen } from './screens/ItineraryScreen';
 import { JournalScreen } from './screens/JournalScreen';
+import { ListScreen } from './screens/ListScreen';
+import { ListsScreen } from './screens/ListsScreen';
 import { MapScreen } from './screens/MapScreen';
 import { NearbyScreen } from './screens/NearbyScreen';
 import { PassportScreen } from './screens/PassportScreen';
@@ -28,6 +30,9 @@ import { SearchScreen } from './screens/SearchScreen';
 import { SettingsScreen } from './screens/SettingsScreen';
 import { SourcesScreen } from './screens/SourcesScreen';
 import { StatsScreen } from './screens/StatsScreen';
+import { TripRouteScreen } from './screens/TripRouteScreen';
+import { TripScreen } from './screens/TripScreen';
+import { TripsScreen } from './screens/TripsScreen';
 import { WhatsNewScreen } from './screens/WhatsNewScreen';
 import { YearScreen } from './screens/YearScreen';
 
@@ -95,6 +100,21 @@ function CurrentScreen() {
   }
   if (route.name === 'year') {
     return <YearScreen year={route.year} />;
+  }
+  if (route.name === 'trips') {
+    return <TripsScreen />;
+  }
+  if (route.name === 'trip') {
+    return <TripScreen key={route.id} id={route.id} />;
+  }
+  if (route.name === 'tripRoute') {
+    return <TripRouteScreen key={route.id} id={route.id} />;
+  }
+  if (route.name === 'lists') {
+    return <ListsScreen />;
+  }
+  if (route.name === 'list') {
+    return <ListScreen key={route.id} id={route.id} />;
   }
   if (route.name === 'search') {
     return <SearchScreen />;

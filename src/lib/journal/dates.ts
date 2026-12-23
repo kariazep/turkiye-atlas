@@ -8,7 +8,7 @@ export function todayIso(now: Date): string {
   return `${year}-${month}-${day}`;
 }
 
-function daysInMonth(year: number, month: number): number {
+export function daysInMonth(year: number, month: number): number {
   if (month === 2) {
     const leap = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
     return leap ? 29 : 28;
@@ -26,6 +26,18 @@ export function isCalendarDate(value: string): boolean {
   const month = Number(match[2]);
   const day = Number(match[3]);
   return year >= 1 && month >= 1 && month <= 12 && day >= 1 && day <= daysInMonth(year, month);
+}
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+// Takvim gününün sıra sayısı; iki günün farkı aradaki gün sayısıdır. ISO günü UTC'de okunur: yaz saati farkı bozmaz.
+export function dayNumber(date: string): number {
+  return Date.parse(date) / DAY_MS;
+}
+
+// dayNumber'ın tersi.
+export function dateOfDay(day: number): string {
+  return new Date(day * DAY_MS).toISOString().slice(0, 10);
 }
 
 const MIN_SUMMARY_YEAR = 1900;

@@ -1,7 +1,7 @@
 // Kapanış koruması: sayfayı (işaret sayfası, tanıtım) kapatan çift dokunuşun ikincisi, arkadan çıkan alt gezinmeye ya
 // da listeye düşmesin. Kapanıştan sonra kısa süre dokunma ve fare tıklaması, ekrandaki hiçbir öğeye ulaşmadan yok
 // sayılır. Klavyeyle üretilen tıklamanın (Enter, Space) detail'i 0'dır, o geçer; geri tuşu tıklama değildir.
-import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef } from 'react';
 import { isSheetArmed } from './markSheetLogic';
 
 interface CloseGuard {
@@ -34,4 +34,12 @@ export function useCloseGuard(now: () => number): CloseGuard {
     closingAt.current = null;
   }, []);
   return useMemo(() => ({ start, cancel }), [start, cancel]);
+}
+
+// Uygulama düzeyindeki koruma (MarkSheetProvider): sayfanın kapanışı ekranı da değiştiriyorsa ekranın kendi koruması
+// onunla sökülürdü (gezi kaydedilince ya da silinince). Sağlayıcı yokken korumaz.
+export const AppCloseGuardContext = createContext<() => void>(() => {});
+
+export function useAppCloseGuard(): () => void {
+  return useContext(AppCloseGuardContext);
 }

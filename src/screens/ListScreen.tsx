@@ -1,0 +1,206 @@
+import { useMemo, useState, type ReactNode } from 'react';
+import { Chip, ChipGroup } from '../components/Chip';
+import type { FormResult } from '../components/FormSheet';
+import { JournalNotice } from '../components/JournalNotice';
+import { ListForm } from '../components/ListForm';
+import { ListSwatch } from '../components/ListSwatch';
+import { RecordIcon } from '../components/RecordIcon';
+import { RecordRow } from '../components/RecordRow';
+import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
+import { useAppCloseGuard } from '../components/useCloseGuard';
+import { useLostFocusRescue } from '../components/useLostFocusRescue';
+import { provinces } from '../data/provinces';
+import { AGAIN_LIST, groupList, listRecords, ownList, summarizeList, type ListRecord } from '../lib/journal/lists';
+import { visitCount, type Journal, type ListColor } from '../lib/journal/model';
+import { useEditableJournal, useJournal, useReadableJournal } from '../lib/journal/react';
+import { useJournalView } from '../lib/journalViewState';
+import { Link, useNavigation } from '../lib/navigation';
+import { LISTS_ROUTE } from '../lib/route';
+import { KIND_FILTERS } from '../lib/search';
+import { toUpperTr } from '../lib/turkish';
+import { strings } from '../strings';
+import { foodListMeta, kindLabel, placeMeta, venueListMeta, withVisitsMeta } from './recordText';
+
+const text = strings.lists;
+
+// Liste sayfası: kendi listen ya da hazır "Tekrar giderim". Kimlik değişince ekran yeniden kurulur (App, key).
+export function ListScreen({ id }: { id: string }) {
+  const journal = useReadableJournal();
+  const { updateList, deleteList } = useJournal();
+  const editable = useEditableJournal();
+  const { backTo } = useNavigation();
+  const [formOpen, setFormOpen] = useState(false);
+  // Liste silindi, Listelerim açılıyor (geri gidiş eşzamansızdır): arada "bulunamadı" görünmesin.
+  const [leaving, setLeaving] = useState(false);
+  const onFormClosing = useAppCloseGuard();
+  const own = journal ? ownList(journal, id) : undefined;
+
+  const onFormClosed = (result: FormResult) => {
+    setFormOpen(false);
+    if (result === 'deleted') {
+      setLeaving(true);
+      deleteList(id);
+      backTo(LISTS_ROUTE);
+    }
+  };
+
+  if (id === AGAIN_LIST) {
+    return journal ? (
+      <ListPage journal={journal} id={id} name={text.again} color={null} empty={text.againEmpty} />
+    ) : (
+      <Untitled title={text.again}>
+        <JournalNotice />
+      </Untitled>
+    );
+  }
+  if (!journal || leaving) {
+    return (
+      <Untitled title={text.unnamed}>
+        <JournalNotice />
+      </Untitled>
+    );
+  }
+  if (!own) {
+    return (
+      <Untitled title={text.unnamed}>
+        <div className="px-margin">
+          <p className="font-sans text-body text-ink-muted">{text.notFound}</p>
+          <Link to={LISTS_ROUTE} className="mt-2 inline-flex min-h-touch items-center font-sans text-body font-semibold text-accent">
+            {text.openLists}
+          </Link>
+        </div>
+      </Untitled>
+    );
+  }
+  return (
+    <>
+      <ListPage
+        journal={journal}
+        id={id}
+        name={own.name}
+        color={own.color}
+        empty={editable ? text.ownEmpty : text.ownEmptyReadOnly}
+        onEdit={editable ? () => setFormOpen(true) : undefined}
+      />
+      {formOpen ? (
+        <ListForm list={own} onSave={(info) => updateList(id, info)} onClosing={onFormClosing} onClosed={onFormClosed} />
+      ) : null}
+    </>
+  );
+}
+
+// Listenin kendisi gösterilemezken: yalnızca başlık ve altındaki açıklama.
+function Untitled({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <Screen nav="journal">
+      <ScreenHeader>
+        <h1 className="font-serif text-heading font-semibold text-ink">{title}</h1>
+      </ScreenHeader>
+      {children}
+    </Screen>
+  );
+}
+
+interface ListPageProps {
+  journal: Journal;
+  id: string;
+  name: string;
+  // null: hazır liste.
+  color: ListColor | null;
+  empty: string;
+  // Verilmezse "Düzenle" çizilmez.
+  onEdit?: () => void;
+}
+
+function ListPage({ journal, id, name, color, empty, onEdit }: ListPageProps) {
+  const editable = useEditableJournal();
+  const { listKind, setListKind } = useJournalView();
+  const records = useMemo(() => listRecords(journal, id) ?? [], [journal, id]);
+  const { count, visited, mixed } = useMemo(() => summarizeList(journal, records), [journal, records]);
+  // Çipler yokken eski seçim listeyi süzmesin.
+  const kind = mixed && listKind?.id === id ? listKind.kind : 'all';
+  const groups = useMemo(() => groupList(records, kind), [records, kind]);
+  useLostFocusRescue(journal);
+  return (
+    <Screen nav="journal">
+      <ScreenHeader>
+        {count > 0 ? <LabelLine>{text.recordsLabel(count, visited)}</LabelLine> : null}
+        <h1 className="flex items-start gap-inline font-serif text-heading font-semibold text-ink">
+          {/* Kutu adın bir satırı kadar yüksektir; ad alt satıra geçse de kare ilk satırın ortasında kalır. */}
+          <span className="flex h-(--text-heading--line-height) shrink-0 items-center">
+            <ListSwatch color={color} />
+          </span>
+          <span className="min-w-0 wrap-anywhere">{name}</span>
+        </h1>
+        {onEdit ? (
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            onClick={onEdit}
+            className="min-h-touch-min min-w-touch-min self-start font-sans text-body font-semibold text-accent"
+          >
+            {text.edit}
+          </button>
+        ) : null}
+      </ScreenHeader>
+      {/* Değiştiren düğmeler yoksa nedeni yazar. */}
+      {editable ? null : <JournalNotice />}
+      {count === 0 ? <p className="px-margin pb-margin font-sans text-body text-ink-muted">{empty}</p> : null}
+      {mixed ? (
+        <div className="px-margin pb-5">
+          <ChipGroup label={strings.search.kindLabel}>
+            {KIND_FILTERS.map((item) => (
+              <Chip key={item} selected={item === kind} onClick={() => setListKind(id, item)}>
+                {kindLabel(item)}
+              </Chip>
+            ))}
+          </ChipGroup>
+        </div>
+      ) : null}
+      {count > 0 && groups.length === 0 ? (
+        <p className="px-margin font-sans text-body text-ink-muted">{strings.journal.emptyKind}</p>
+      ) : null}
+      {groups.map(({ plate, records: shown }) => {
+        const { name: provinceName } = provinces[plate - 1];
+        return (
+          <section key={plate} className="pb-5">
+            <div className="px-margin pb-2">
+              <LabelLine heading>{toUpperTr(provinceName)}</LabelLine>
+            </div>
+            <ul aria-label={provinceName} className="border-y border-divider">
+              {shown.map((entry) => (
+                <ListedRow key={entry.key} journal={journal} entry={entry} />
+              ))}
+            </ul>
+          </section>
+        );
+      })}
+    </Screen>
+  );
+}
+
+// "Kale · Merkez · 2 kez".
+function rowMeta(entry: ListRecord): string {
+  switch (entry.type) {
+    case 'yer':
+      return placeMeta(entry.record);
+    case 'lezzet':
+      return foodListMeta(entry.record);
+    case 'mekan':
+      return venueListMeta(entry.record, []);
+  }
+}
+
+function ListedRow({ journal, entry }: { journal: Journal; entry: ListRecord }) {
+  const { type, plate, record } = entry;
+  return (
+    <RecordRow
+      to={{ name: 'record', plate, type, id: record.id }}
+      name={record.name}
+      icon={<RecordIcon found={entry} kindInText />}
+      meta={withVisitsMeta(visitCount(journal, type, record.id), rowMeta(entry))}
+      markable
+      wrapMeta
+    />
+  );
+}

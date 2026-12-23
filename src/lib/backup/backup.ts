@@ -1,10 +1,11 @@
 // Yedek dosyası: saf işlevler (dosya adı, katı doğrulama, özet).
-// Yedek, kayıt dosyasının (defter.json) birebir aynısıdır: serializeJournal çıktısı, düz JSON; hedefler ve damga
-// eşiği de içindedir. Eski biçimli (sürüm 1 ve 2) yedek de kabul edilir ve çevrilir. Geri yüklemede doğrulama
-// parseJournalFile'dan da katıdır: ileri tarihli ziyaret ya da istek de reddedilir ve en küçük uyumsuzlukta dosyanın
-// tamamı geri çevrilir; hiçbir kayıt sessizce atlanmaz.
+// Yedek, kayıt dosyasının (defter.json) birebir aynısıdır: serializeJournal çıktısı, düz JSON; hedefler, damga eşiği,
+// geziler ve listeler de içindedir. Eski biçimli (sürüm 1 – 3) yedek de kabul edilir ve çevrilir. Geri yüklemede
+// doğrulama parseJournalFile'dan da katıdır: ileri tarihli ziyaret ya da istek de reddedilir (planlanan gezinin tarihi
+// ileri olabilir) ve en küçük uyumsuzlukta dosyanın tamamı geri çevrilir; hiçbir kayıt sessizce atlanmaz.
 import {
   hasGoalsOrStamp,
+  hasSections,
   parseJournalFile,
   serializeJournal,
   type Journal,
@@ -21,7 +22,7 @@ export const BACKUP_MIME_TYPE = 'application/json';
 
 // Geri yüklemenin ret nedenleri; her birinin kullanıcıya görünen metni strings.ts'tedir.
 // invalid-mark: kayıt yapısı geçersiz; invalid-field: puan, kiminle, nerede, tekrar ya da ziyaret sayısı geçersiz;
-// invalid-goals: hedefler ya da damga eşiği geçersiz.
+// invalid-goals: hedefler ya da damga eşiği geçersiz; invalid-section: gezi, liste ve kökteki öteki bölümler geçersiz.
 export type BackupError =
   | 'too-large'
   | 'read-failed'
@@ -46,7 +47,7 @@ export function backupText(journal: Journal): string {
 
 const fail = (error: BackupError): BackupParseResult => ({ ok: false, error });
 
-// Defterdeki bütün tarihler: ziyaretler ve istekler. Tarihi bilinmeyen ziyaret atlanır.
+// Defterdeki kayıtların bütün tarihleri: ziyaretler ve istekler (gezilerinki değil). Tarihi bilinmeyen ziyaret atlanır.
 function allDates(journal: Journal): string[] {
   return Object.values(journal.entries).flatMap(({ wish, visits = [] }) => [
     ...(wish === undefined ? [] : [wish]),
@@ -102,14 +103,21 @@ export interface RestorePanelInputs {
   currentCount: number;
   // Şimdiki defterde ya da yedekte hedef veya damga eşiği var: onlar da değişecek.
   replacesGoals: boolean;
+  // İkisinden birinde gezi, liste, kendi yerin, sıralama ya da kapandı notu var.
+  replacesSections: boolean;
+  // İkisinden birinde kendi eklediğin yer var.
+  replacesOwn: boolean;
 }
 
 export function restorePanelInputs(parsed: ParsedJournalFile, current: Journal): RestorePanelInputs {
+  const both = [current, parsed.journal];
   return {
     backup: summarizeJournal(parsed.journal),
     sourceVersion: parsed.sourceVersion,
     currentCount: Object.keys(current.entries).length,
-    replacesGoals: hasGoalsOrStamp(current) || hasGoalsOrStamp(parsed.journal),
+    replacesGoals: both.some(hasGoalsOrStamp),
+    replacesSections: both.some(hasSections),
+    replacesOwn: both.some(({ own }) => own !== undefined),
   };
 }
 

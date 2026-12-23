@@ -1,5 +1,5 @@
 // Eski sürümlerin örnek dosyaları, diskteki metinleriyle (bayt bayt karşılaştırma için). Yalnızca testler kullanır.
-// Sürüm 2 örneklerini 1.12.0'ın kendi serializeJournal'ı yazdı; elle değiştirilmez.
+// Sürüm 2 örneklerini 1.12.0'ın, sürüm 3 örneklerini 1.13.0'ın kendi serializeJournal'ı yazdı; elle değiştirilmez.
 const files = import.meta.glob<string>('./fixtures/s*-*.json', { query: '?raw', import: 'default', eager: true });
 
 function fixtureText(name: string): string {
@@ -46,11 +46,26 @@ export function v2FixtureEntries(name: V2FixtureName): Record<string, { wish?: s
   return JSON.parse(v2FixtureText(name)).entries;
 }
 
-// Aynı dosyanın bugünkü sürümle yazılmış hâlinden beklenen metin: yalnızca ilk satırdaki sürüm numarası değişir.
-export function asVersion3(v2Text: string): string {
-  const [head, version] = ['{\n  "schemaVersion": ', '2'];
-  if (!v2Text.startsWith(`${head}${version},\n`)) {
-    throw new Error('Sürüm 2 metni değil');
+export const V3_FIXTURE_NAMES = [
+  's3-bos.json',
+  's3-hedefli-esikli.json',
+  's3-tarihsiz.json',
+  's3-cok-ziyaretli.json',
+  's3-ileri-tarih.json',
+  's3-atlasta-olmayan.json',
+  's3-alinir.json',
+] as const;
+
+export type V3FixtureName = (typeof V3_FIXTURE_NAMES)[number];
+
+export const v3FixtureText = (name: V3FixtureName): string => fixtureText(name);
+
+// Sürüm 2 ya da 3 dosyasının bugünkü sürümle yazılmış hâlinden beklenen metin: yalnızca ilk satırdaki sürüm numarası
+// değişir.
+export function asCurrentVersion(olderText: string): string {
+  const head = '{\n  "schemaVersion": ';
+  if (!olderText.startsWith(head) || !/^[23],\n/.test(olderText.slice(head.length))) {
+    throw new Error('Sürüm 2 ya da 3 metni değil');
   }
-  return `${head}3${v2Text.slice(head.length + version.length)}`;
+  return `${head}4${olderText.slice(head.length + 1)}`;
 }

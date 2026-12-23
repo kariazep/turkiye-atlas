@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 3,
+  "stamp": {
+    "places": 10,
+    "foods": 5
+  },
+  "goals": {
+    "2026": {
+      "places": 60
+    },
+    "2027": {
+      "provinces": 12,
+      "foods": 40
+    }
+  },
+  "entries": {
+    "yer:23-harput-kalesi": {
+      "visits": [
+        {
+          "date": "2026-08-14",
+          "rating": 5
+        }
+      ]
+    },
+    "yer:23-hazar-golu": {
+      "wish": "2026-12-01"
+    }
+  }
+}

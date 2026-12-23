@@ -102,7 +102,7 @@ function open(hash: string, { entries = {}, location = IDLE_STATE, content = <Cu
   const write = vi.spyOn(adapter, 'writeText');
   const journal = createJournalController({
     storage: createJournalStorage(adapter),
-    initialState: readyState({ schemaVersion: 3, entries }),
+    initialState: readyState({ schemaVersion: 4, entries }),
   });
   const locate = vi.fn(() => Promise.resolve({ ...CENTER, accuracy: 12, at: 0 }));
   const position = createLocationController({

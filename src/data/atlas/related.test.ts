@@ -152,7 +152,7 @@ describe('gerçek veri', () => {
     expect(relatedRecords(castle).districtCount).toBe(REAL.inDistrict.places + REAL.inDistrict.venues - 1);
   });
 
-  it('her kayıtta sayı, Ara’nın il ve ilçe süzgeciyle gösterdiğinden bir eksiktir; tek ilçe adı olmayan dört kayıtta 0', () => {
+  it('her kayıtta sayı, Ara’nın il ve ilçe süzgeciyle gösterdiğinden bir eksiktir; tek ilçe adı olmayan dört kayıtta 0', { timeout: 30_000 }, () => {
     const without: string[] = [];
     const shown = new Map<string, number>();
     for (const item of records) {

@@ -60,7 +60,7 @@ function open(entries: Entries = {}): JournalController {
   const controller = createJournalController({
     storage: createJournalStorage(createMemoryAdapter(), () => NOW),
     now: () => NOW,
-    initialState: readyState({ schemaVersion: 3, entries }),
+    initialState: readyState({ schemaVersion: 4, entries }),
   });
   controllers.push(controller);
   return controller;
@@ -228,10 +228,10 @@ describe('bölüm seçici', () => {
     const view = createJournalViewStore();
     journalScreen(open(MIXED), view);
     clickText('İstediklerim');
-    expect(view.getState()).toEqual({ section: 'wished', kind: 'all' });
+    expect(view.getState()).toEqual({ section: 'wished', kind: 'all', listKind: null, trips: { mode: 'timeline', month: null, rowLimit: 60 }, tripRows: {} });
     expect(storage.setItem).not.toHaveBeenCalled();
     expect(createJournalViewStore().getState()).toEqual(INITIAL_JOURNAL_VIEW);
-    expect(INITIAL_JOURNAL_VIEW).toEqual({ section: null, kind: 'all' });
+    expect(INITIAL_JOURNAL_VIEW).toEqual({ section: null, kind: 'all', listKind: null, trips: { mode: 'timeline', month: null, rowLimit: 60 }, tripRows: {} });
   });
 
   it('depo yalnızca değişiklikte haber verir', () => {

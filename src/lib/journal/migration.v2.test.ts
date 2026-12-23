@@ -2,7 +2,7 @@
 // sürüm 2 olursa olsun ve hangi adımda kesilirse kesilsin hiçbir kayıt kaybolmaz.
 import { afterEach, describe, expect, it } from 'vitest';
 import { createJournalController, type JournalController } from './controller';
-import { V2_FIXTURE_NAMES, asVersion3, v1FixtureText, v2FixtureText } from './fixtures.testHelper';
+import { V2_FIXTURE_NAMES, asCurrentVersion, v1FixtureText, v2FixtureText } from './fixtures.testHelper';
 import { EMPTY_JOURNAL, addVisit, parseJournalFile, serializeJournal, type Journal } from './model';
 import {
   CURRENT_FILE,
@@ -21,7 +21,7 @@ const COPY = `defter.s2-${TIME}.json`;
 const V2 = v2FixtureText('s2-cok-ziyaretli.json');
 const OLDER_V2 = v2FixtureText('s2-istekli.json');
 const MIGRATED = parseJournalFile(V2).journal;
-const V3 = serializeJournal(addVisit(MIGRATED, 'yer', '23-yeni', '2026-12-23'));
+const V4 = serializeJournal(addVisit(MIGRATED, 'yer', '23-yeni', '2026-12-23'));
 
 type Memory = ReturnType<typeof createMemoryAdapter>;
 
@@ -55,7 +55,7 @@ describe('sürüm 2 dosyasıyla açılış', () => {
       const memory = createMemoryAdapter({ [CURRENT_FILE]: text });
       const controller = await openAndSettle(memory);
       expect(controller.getState()).toMatchObject({ status: 'ready', saveState: 'idle', notice: null });
-      expect(filesOf(memory)).toEqual({ [COPY]: text, [CURRENT_FILE]: asVersion3(text), [PREVIOUS_FILE]: text });
+      expect(filesOf(memory)).toEqual({ [COPY]: text, [CURRENT_FILE]: asCurrentVersion(text), [PREVIOUS_FILE]: text });
     });
   }
 
@@ -89,27 +89,27 @@ describe('sürüm 2 dosyasıyla açılış', () => {
 
 describe('üç dosyanın sürüm karışımları', () => {
   const corruptCopy = `defter.bozuk-${TIME}.json`;
-  const after = { [CURRENT_FILE]: asVersion3(V2), [PREVIOUS_FILE]: V2, [COPY]: V2 };
+  const after = { [CURRENT_FILE]: asCurrentVersion(V2), [PREVIOUS_FILE]: V2, [COPY]: V2 };
   const cases: [name: string, files: Record<string, string>, notice: string | null, expected: Record<string, string>][] = [
     ['yalnızca yeni dosya sürüm 2', { [NEW_FILE]: V2 }, 'from-new', after],
     ['yalnızca önceki dosya sürüm 2', { [PREVIOUS_FILE]: V2 }, 'from-previous', after],
     ['asıl sürüm 2, önceki sürüm 1', { [CURRENT_FILE]: V2, [PREVIOUS_FILE]: v1FixtureText('s1-uc-tur.json') }, null, after],
     ['yeni sürüm 2, önceki sürüm 2', { [NEW_FILE]: V2, [PREVIOUS_FILE]: OLDER_V2 }, 'from-new', after],
     [
-      'sürüm 3 asıl dosya bozuk, önceki sürüm 2',
-      { [CURRENT_FILE]: V3.slice(0, -20), [PREVIOUS_FILE]: V2 },
+      'sürüm 4 asıl dosya bozuk, önceki sürüm 2',
+      { [CURRENT_FILE]: V4.slice(0, -20), [PREVIOUS_FILE]: V2 },
       'from-previous',
-      { ...after, [corruptCopy]: V3.slice(0, -20) },
+      { ...after, [corruptCopy]: V4.slice(0, -20) },
     ],
     [
-      'yarım yazılmış sürüm 3 yeni dosya, asıl sürüm 2',
-      { [CURRENT_FILE]: V2, [NEW_FILE]: V3.slice(0, 40) },
+      'yarım yazılmış sürüm 4 yeni dosya, asıl sürüm 2',
+      { [CURRENT_FILE]: V2, [NEW_FILE]: V4.slice(0, 40) },
       null,
       after,
     ],
-    ['yarım yazılmış sürüm 3 yeni dosya, önceki sürüm 2', { [NEW_FILE]: V3.slice(0, 40), [PREVIOUS_FILE]: V2 }, 'from-previous', after],
+    ['yarım yazılmış sürüm 4 yeni dosya, önceki sürüm 2', { [NEW_FILE]: V4.slice(0, 40), [PREVIOUS_FILE]: V2 }, 'from-previous', after],
     [
-      'sürüm 3 asıl dosya bozuk, yeni dosya sürüm 2',
+      'sürüm 4 asıl dosya bozuk, yeni dosya sürüm 2',
       { [CURRENT_FILE]: 'bozuk', [NEW_FILE]: V2, [PREVIOUS_FILE]: OLDER_V2 },
       'from-new',
       { ...after, [corruptCopy]: 'bozuk' },
@@ -125,8 +125,8 @@ describe('üç dosyanın sürüm karışımları', () => {
     });
   }
 
-  it('asıl dosya sürüm 3 iken öteki dosyaların eski olması kopya ya da kayıt başlatmaz', async () => {
-    const files = { [CURRENT_FILE]: V3, [PREVIOUS_FILE]: V2 };
+  it('asıl dosya sürüm 4 iken öteki dosyaların eski olması kopya ya da kayıt başlatmaz', async () => {
+    const files = { [CURRENT_FILE]: V4, [PREVIOUS_FILE]: V2 };
     const memory = createMemoryAdapter(files);
     await openAndSettle(memory);
     expect(filesOf(memory)).toEqual(files);
@@ -210,7 +210,7 @@ describe('geçiş yarıda kesilirse', () => {
           interrupted += 1;
           const reopened = await openAndSettle(memory);
           expect(reopened.getState().journal, `işlem ${failAt + 1}`).toStrictEqual(MIGRATED);
-          expect(memory.files.get(CURRENT_FILE)).toBe(asVersion3(V2));
+          expect(memory.files.get(CURRENT_FILE)).toBe(asCurrentVersion(V2));
           expect([...memory.files].filter(([name]) => name.startsWith('defter.s2-')).map(([, text]) => text)).toContain(V2);
         }
         expect(interrupted).toBeGreaterThanOrEqual(3);
@@ -221,7 +221,7 @@ describe('geçiş yarıda kesilirse', () => {
 
 describe('hedefli ve tarihsiz ziyaretli defterin dosyası', () => {
   const journal: Journal = {
-    schemaVersion: 3,
+    schemaVersion: 4,
     stamp: { places: 10, foods: 5 },
     goals: { '2027': { provinces: 12, foods: 40 }, '2026': { provinces: 10 } },
     entries: {

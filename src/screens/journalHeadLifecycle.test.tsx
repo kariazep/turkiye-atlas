@@ -11,8 +11,10 @@ import { createJournalStorage, createMemoryAdapter } from '../lib/journal/storag
 import { onThisDay } from '../lib/journal/years';
 import { NavigationProvider, useNavigation } from '../lib/navigation';
 import { JournalScreen } from './JournalScreen';
+import { ListsScreen } from './ListsScreen';
 import { PassportScreen } from './PassportScreen';
 import { StatsScreen } from './StatsScreen';
+import { TripsScreen } from './TripsScreen';
 import { YearScreen } from './YearScreen';
 
 const TODAY = new Date(2026, 11, 23, 12);
@@ -31,6 +33,10 @@ function Current() {
       return <StatsScreen />;
     case 'year':
       return <YearScreen year={route.year} />;
+    case 'trips':
+      return <TripsScreen />;
+    case 'lists':
+      return <ListsScreen />;
     default:
       return <JournalScreen />;
   }
@@ -192,7 +198,13 @@ describe('kutular', () => {
   it('kendi ekranlarını açar, geri düğmesi Defterim’e döner', async () => {
     start(SAMPLE_JOURNAL);
     const title = () => page.querySelector('h1')?.textContent;
-    for (const [box, screen] of [['Pasaport, 6 damga', 'Pasaport'], ['İstatistik, 2 yıl', 'İstatistik'], ['2026, 8 yeni il', '2026']]) {
+    for (const [box, screen] of [
+      ['Pasaport, 6 damga', 'Pasaport'],
+      ['İstatistik, 2 yıl', 'İstatistik'],
+      ['2026, 8 yeni il', '2026'],
+      ['Geziler, Boş', 'Geziler'],
+      ['Listelerim, Boş', 'Listelerim'],
+    ]) {
       await tap(box);
       expect(title()).toBe(screen);
       await tap('Geri');

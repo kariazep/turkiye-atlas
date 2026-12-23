@@ -1,5 +1,6 @@
 // Defterin React bağlantısı: sağlayıcı ve useJournal kancası (useSyncExternalStore üzerine).
-import { createContext, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
+import type { ProvinceFilter } from '../search';
 import { createPlatformJournalStorage } from './capacitorStorage';
 import {
   createJournalController,
@@ -7,6 +8,7 @@ import {
   type JournalController,
   type JournalState,
 } from './controller';
+import { listOptions, type ListOptions } from './lists';
 import { EMPTY_JOURNAL, type Journal } from './model';
 import { createJournalStorage, createMemoryAdapter } from './storage';
 
@@ -82,6 +84,20 @@ export function useReadableJournal(): Journal | null {
   return status === 'ready' && notice !== 'load-failed' ? journal : null;
 }
 
+// Defteri değiştiren düğmeler çizilsin mi: yüklenirken, dosyası okunamadıysa ve geçiş kopyası yazılamadığı için kaydetme
+// kapalıysa false.
+export function useEditableJournal(): boolean {
+  const { status, notice } = useJournal();
+  return status === 'ready' && notice !== 'load-failed' && notice !== 'migration-blocked';
+}
+
+// O anki defterin liste süzgecindeki listeleri. Defteri yalnızca çağrılınca okur; çağıran, defter değişince yeniden
+// çizilmez.
+export function useListOptions(): (province: ProvinceFilter) => ListOptions {
+  const { getState } = useContext(JournalContext);
+  return useCallback((province) => listOptions(getState().journal, province), [getState]);
+}
+
 export function useJournal(): JournalApi {
   const controller = useContext(JournalContext);
   const state = useSyncExternalStore(controller.subscribe, controller.getState, controller.getState);
@@ -95,6 +111,14 @@ export function useJournal(): JournalApi {
     setVisitVenue: controller.setVisitVenue,
     setGoal: controller.setGoal,
     setStampThreshold: controller.setStampThreshold,
+    createTrip: controller.createTrip,
+    updateTrip: controller.updateTrip,
+    deleteTrip: controller.deleteTrip,
+    setTripRoute: controller.setTripRoute,
+    createList: controller.createList,
+    updateList: controller.updateList,
+    deleteList: controller.deleteList,
+    setListItem: controller.setListItem,
     undo: controller.undo,
     dismissUndo: controller.dismissUndo,
     flush: controller.flush,

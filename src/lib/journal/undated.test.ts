@@ -28,7 +28,7 @@ const TODAY = '2026-12-13';
 const elazig = getAtlas(23) as AtlasFile;
 const source: AtlasSource = { 23: elazig };
 
-const journalOf = (entries: Record<string, JournalRecord>): Journal => ({ schemaVersion: 3, entries });
+const journalOf = (entries: Record<string, JournalRecord>): Journal => ({ schemaVersion: 4, entries });
 const visitsOf = (...visits: Visit[]): JournalRecord => ({ visits });
 
 describe('dosya', () => {
@@ -38,7 +38,7 @@ describe('dosya', () => {
       'lezzet:b': { again: true, visits: [{ where: { text: 'Evde' } }] },
     });
     const text = serializeJournal(journal);
-    expect(parseJournalFile(text)).toStrictEqual({ journal, sourceVersion: 3 });
+    expect(parseJournalFile(text)).toStrictEqual({ journal, sourceVersion: 4 });
     expect(serializeJournal(parseJournalFile(text).journal)).toBe(text);
     expect(text.match(/"date"/g)).toHaveLength(1);
     expect(text).not.toMatch(/null|undefined|""/);
@@ -46,7 +46,7 @@ describe('dosya', () => {
 
   it('tarih null, boş ya da geçersizse dosya reddedilir', () => {
     for (const date of [null, '', '2026-02-30', 20260101, '2026']) {
-      const text = JSON.stringify({ schemaVersion: 3, entries: { 'yer:a': { visits: [{ date }] } } });
+      const text = JSON.stringify({ schemaVersion: 4, entries: { 'yer:a': { visits: [{ date }] } } });
       expect(() => parseJournalFile(text), String(date)).toThrow(expect.objectContaining({ code: 'invalid-date' }));
     }
   });

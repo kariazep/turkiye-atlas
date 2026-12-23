@@ -28,6 +28,7 @@ import {
   type VisitPatch,
 } from '../lib/journal/model';
 import { useJournal } from '../lib/journal/react';
+import { tripChoice, tripPatch, type TripOption } from '../lib/journal/trips';
 import { useNavigation } from '../lib/navigation';
 import { closeDialog, openDialog, registerOverlay, rescueFocus } from '../lib/overlay';
 import { sameRoute, type RecordType, type Route } from '../lib/route';
@@ -56,8 +57,10 @@ import {
   type SheetTarget,
   type SheetView,
 } from './markSheetLogic';
+import { FIELD_LABEL as LABEL, LINE_INPUT, NOTE_INPUT } from './fieldClasses';
+import { Picker } from './Picker';
 import { RatingInput } from './Rating';
-import { useCloseGuard } from './useCloseGuard';
+import { AppCloseGuardContext, useCloseGuard } from './useCloseGuard';
 import { useTapGuard } from './useTapGuard';
 
 const BUTTON_BASE =
@@ -65,9 +68,6 @@ const BUTTON_BASE =
 const PRIMARY_BUTTON = `${BUTTON_BASE} bg-accent text-on-accent disabled:opacity-50`;
 const OUTLINE_BUTTON = `${BUTTON_BASE} border border-accent bg-transparent text-accent active:bg-paper`;
 const TEXT_BUTTON = 'min-h-touch min-w-touch-min font-sans text-body';
-const LABEL = 'font-sans text-label font-semibold tracking-label text-ink-muted';
-// Çizgi divider değil ink-muted: boş alan paper-alt zeminde seçilebilsin.
-const LINE_INPUT = 'min-h-touch w-full border-0 border-b border-ink-muted bg-transparent font-sans text-body text-ink';
 
 // Basılan dairenin işareti hareket bitince düşer (Mark.tsx); bitiş olayı gelmezse (ör. daire listede çizili değil) bu
 // süre sonunda. Hareketin kendisi çeyrek saniyedir (theme.css).
@@ -197,7 +197,9 @@ export function MarkSheetProvider({ children, initialTarget, now = Date.now }: M
   return (
     <MarkSheetActionsContext.Provider value={actions}>
       <MarkSheetStatusContext.Provider value={status}>
-        <PressedMarkContext.Provider value={pressedMark}>{children}</PressedMarkContext.Provider>
+        <PressedMarkContext.Provider value={pressedMark}>
+          <AppCloseGuardContext.Provider value={onClosing}>{children}</AppCloseGuardContext.Provider>
+        </PressedMarkContext.Provider>
         {target ? (
           <MarkSheet target={target} now={now} onMarkVenue={onMarkVenue} onClosing={onClosing} onClosed={onClosed} />
         ) : celebration ? (
@@ -444,6 +446,17 @@ interface VisitFormProps {
   onDone: () => void;
 }
 
+function tripOptionText(option: TripOption): string {
+  switch (option.kind) {
+    case 'date':
+      return strings.mark.tripByDate(option.name);
+    case 'none':
+      return strings.mark.noTrip;
+    case 'trip':
+      return option.name;
+  }
+}
+
 // Ziyaret formu. Yeni açılan formda düğmeler çift dokunuşun ikincisini yok sayar; metin ve tarih alanları beklemez.
 // Tarih ve puan defterdeki değeri gösterir; metin alanları kendi taslağını tutar (kaydedilen metin sondaki boşluktan
 // arınır, yazarken boşluk kaybolmasın) ama her tuşta deftere de gider.
@@ -470,6 +483,8 @@ function VisitForm({
   const [lastDate, setLastDate] = useState<string>();
   const today = todayIso(new Date());
   const undated = visit.date === undefined;
+  // Hiç gezi yoksa undefined; alan çizilmez.
+  const trips = tripChoice(api.journal, visit);
   const update = (patch: VisitPatch) => api.updateVisit(type, id, index, patch);
   const changeWith = (value: string) => {
     setWithDraft(value);
@@ -516,6 +531,15 @@ function VisitForm({
           {strings.mark.noDate}
         </Chip>
       </div>
+      {trips ? (
+        <Picker
+          appearance="form"
+          label={strings.mark.tripLabel}
+          value={trips.value}
+          options={trips.options.map((option) => ({ value: option.value, text: tripOptionText(option) }))}
+          onChange={(value) => update({ trip: tripPatch(value) })}
+        />
+      ) : null}
       <div className="flex flex-col gap-1">
         <p id={`${baseId}-rating`} className={LABEL}>
           {strings.mark.ratingLabel}
@@ -587,7 +611,7 @@ function VisitForm({
             setNoteDraft(event.target.value);
             update({ note: event.target.value });
           }}
-          className="min-h-touch w-full border border-ink-muted bg-transparent p-3 font-sans text-body text-ink placeholder:text-ink-muted"
+          className={NOTE_INPUT}
         />
       </div>
       <button

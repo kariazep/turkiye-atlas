@@ -23,20 +23,29 @@ const PURE_MODULES = [
   '/src/components/BarRow.tsx',
   '/src/components/BottomSheet.tsx',
   '/src/components/CelebrationSheet.tsx',
+  '/src/components/CheckMark.tsx',
+  '/src/components/ConfirmDelete.tsx',
   '/src/components/Counter.tsx',
+  '/src/components/FormField.tsx',
+  '/src/components/FormSheet.tsx',
   '/src/components/JournalNotice.tsx',
   '/src/components/KindStatusChips.tsx',
+  '/src/components/ListForm.tsx',
+  '/src/components/ListSwatch.tsx',
   '/src/components/MapView.tsx',
   '/src/components/Stamp.tsx',
   '/src/components/StampGrid.tsx',
+  '/src/components/TripForm.tsx',
   '/src/components/ViewToggle.tsx',
   '/src/components/celebrationLogic.ts',
+  '/src/components/fieldClasses.ts',
   '/src/components/filterText.ts',
   '/src/components/map/MapGround.tsx',
   '/src/components/map/MapLegend.tsx',
   '/src/components/map/MapMark.tsx',
   '/src/components/map/useDistrictMaps.ts',
   '/src/components/map/useMapZoom.ts',
+  '/src/components/sheetClasses.ts',
   '/src/components/useLostFocusRescue.ts',
   '/src/data/atlas/related.ts',
   '/src/data/atlas/stops.ts',
@@ -49,9 +58,17 @@ const PURE_MODULES = [
   '/src/lib/discover.ts',
   '/src/lib/excerpt.ts',
   '/src/lib/itinerary.ts',
+  '/src/lib/journal/keys.ts',
+  '/src/lib/journal/lists.ts',
+  '/src/lib/journal/model.ts',
   '/src/lib/journal/model.v2.ts',
+  '/src/lib/journal/model.v3.ts',
+  '/src/lib/journal/sections.ts',
   '/src/lib/journal/stamps.ts',
   '/src/lib/journal/stats.ts',
+  '/src/lib/journal/tripCalendar.ts',
+  '/src/lib/journal/tripForm.ts',
+  '/src/lib/journal/trips.ts',
   '/src/lib/journal/years.ts',
   '/src/lib/map/cluster.ts',
   '/src/lib/map/constants.ts',
@@ -74,19 +91,39 @@ const PURE_MODULES = [
   '/src/lib/stampGeometry.ts',
   '/src/lib/useToday.ts',
   '/src/lib/visitDate.ts',
+  '/src/screens/ListScreen.tsx',
+  '/src/screens/ListsScreen.tsx',
   '/src/screens/MapScreen.tsx',
   '/src/screens/PassportScreen.tsx',
   '/src/screens/ProvincePassportScreen.tsx',
   '/src/screens/StatsScreen.tsx',
+  '/src/screens/TripScreen.tsx',
+  '/src/screens/TripsScreen.tsx',
   '/src/screens/YearScreen.tsx',
   '/src/screens/itinerary/ItineraryMap.tsx',
+  '/src/screens/itinerary/MoveToTrip.tsx',
+  '/src/screens/itinerary/RouteEditor.tsx',
   '/src/screens/itinerary/StopRow.tsx',
   '/src/screens/itinerary/StopSheet.tsx',
+  '/src/screens/itinerary/TripSheet.tsx',
+  '/src/screens/itinerary/buttonClasses.ts',
+  '/src/screens/itinerary/routeContext.ts',
   '/src/screens/itinerary/routeText.ts',
   '/src/screens/journal/JournalBoxes.tsx',
   '/src/screens/journal/OnThisDay.tsx',
   '/src/screens/passport/ThresholdSheet.tsx',
   '/src/screens/province/ProvinceMap.tsx',
+  '/src/screens/record/ListSheet.tsx',
+  '/src/screens/record/ListsSection.tsx',
+  '/src/screens/trips/Calendar.tsx',
+  '/src/screens/trips/DayButton.tsx',
+  '/src/screens/trips/Timeline.tsx',
+  '/src/screens/trips/TripBody.tsx',
+  '/src/screens/trips/TripDays.tsx',
+  '/src/screens/trips/TripNotFound.tsx',
+  '/src/screens/trips/UndatedSheet.tsx',
+  '/src/screens/trips/TripRouteLink.tsx',
+  '/src/screens/trips/tripText.ts',
   '/src/screens/year/GoalSheet.tsx',
   '/src/screens/year/YearMap.tsx',
   '/src/screens/year/goalSteps.ts',
@@ -159,8 +196,8 @@ describe('konum saklanmaz', () => {
     expect(paths.filter((path) => !PURE_MODULES.includes(path) && !/\.testHelper\./.test(path))).toEqual([]);
   });
 
-  it('pasaport, istatistik ve yıl hesapları ayarları ve ekranları içe aktarmaz', () => {
-    for (const name of ['stamps', 'stats', 'years']) {
+  it('pasaport, istatistik, yıl ve gezi hesapları ayarları ve ekranları içe aktarmaz', () => {
+    for (const name of ['stamps', 'stats', 'years', 'trips', 'tripCalendar', 'tripForm']) {
       const path = `/src/lib/journal/${name}.ts`;
       for (const specifier of importsOf(sources[path])) {
         expect(specifier, path).not.toMatch(/prefs|appearance|screens|components|react|capacitor|storage|controller/i);
@@ -178,8 +215,8 @@ describe('konum saklanmaz', () => {
     }
   });
 
-  it('il sayfası, kayıt ekranı, Ara, Rotam ve Yol üstü konum istemez; yalnızca bellekteki konumu okur', () => {
-    for (const name of ['Province', 'Record', 'Search', 'Itinerary', 'Corridor']) {
+  it('il sayfası, kayıt ekranı, Ara, Rotam, gezi rotası ve Yol üstü konum istemez; yalnızca bellekteki konumu okur', () => {
+    for (const name of ['Province', 'Record', 'Search', 'Itinerary', 'TripRoute', 'Corridor']) {
       const path = `/src/screens/${name}Screen.tsx`;
       const body = stripComments(sources[path] ?? '');
       expect(body, path).toContain('useLocation()');

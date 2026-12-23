@@ -36,7 +36,7 @@ function deepFreeze<T>(value: T): T {
 
 // Dondurulmuş defter: girdiyi değiştiren işlev hata fırlatır.
 function journalOf(entries: Record<string, JournalRecord>): Journal {
-  return deepFreeze({ schemaVersion: 3, entries });
+  return deepFreeze({ schemaVersion: 4, entries });
 }
 
 // İşlem sonucu her zaman katı doğrulamadan geçen bir defterdir.

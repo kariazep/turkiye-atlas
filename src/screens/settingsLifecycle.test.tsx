@@ -136,6 +136,20 @@ describe('“Geri yükle”', () => {
     expect(prefs?.backup).toEqual({ on: TODAY, fingerprint: fingerprint(other) });
   });
 
+  it('sürüm numarası bozuk dosyada nedenini yazar, “okunuyor” durumunda kalmaz ve sağlam dosya yeniden seçilebilir', async () => {
+    const controller = start();
+    for (const version of ['{"toString": 1}', '{"toString": 1, "valueOf": 1}', '[]', '"3"', '3.5', 'null']) {
+      await chooseFile(`{"schemaVersion": ${version}, "entries": {}}`);
+      expect(page.textContent, version).toContain('Bu yedek, uygulamanın bu sürümünün tanımadığı bir biçimde. Hiçbir şey değişmedi.');
+      expect(page.textContent, version).not.toContain('Geri yükleniyor…');
+      const open = page.descendants().find((node) => node.nodeName === 'BUTTON' && node.textContent === 'Geri yükle');
+      expect(open?.attributes.has('disabled'), version).toBe(false);
+    }
+    expect(controller.getState().journal).toBe(journal);
+    await chooseFile(backupText(other));
+    expect(page.textContent).toContain('Defterindeki 1 kaydın yerine yedekteki 1 kayıt gelir.');
+  });
+
   it('vazgeçilince defter ve son yedek kaydı değişmez', async () => {
     const controller = start();
     await chooseFile(backupText(other));

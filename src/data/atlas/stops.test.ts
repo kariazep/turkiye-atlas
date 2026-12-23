@@ -20,7 +20,7 @@ const source = {
   44: { ...malatya, places: [{ ...place, id: 'm', name: 'Müze' }], venues: [{ ...venue, id: 'm', name: 'Çarşı' }] },
 };
 const wishing = (...keys: string[]): Journal => ({
-  schemaVersion: 3,
+  schemaVersion: 4,
   entries: Object.fromEntries(keys.map((key): [string, JournalRecord] => [key, { wish: '2026-12-01' }])),
 });
 
@@ -59,7 +59,7 @@ describe('istek listesinden eklenebilecekler', () => {
   });
 
   it('gidilmiş kayıt istek değildir', () => {
-    const visited: Journal = { schemaVersion: 3, entries: { 'yer:z': { visits: [{ date: '2026-12-01' }] } } };
+    const visited: Journal = { schemaVersion: 4, entries: { 'yer:z': { visits: [{ date: '2026-12-01' }] } } };
     expect(wishedStops(visited, source).groups).toEqual([]);
   });
 });

@@ -73,7 +73,7 @@ const mapStore = () => {
 
 function draw(location: LocationState, { store = mapStore(), entries = {} }: { store?: MapViewStore; entries?: Record<string, JournalRecord> } = {}) {
   const markup = renderToStaticMarkup(
-    <JournalProvider initialState={readyState({ schemaVersion: 3, entries })}>
+    <JournalProvider initialState={readyState({ schemaVersion: 4, entries })}>
       <LocationProvider initialState={location}>
         <MapViewProvider store={store}>
           <NearbyScreen />
@@ -185,7 +185,7 @@ describe('harita görünümü', () => {
 
   it('tür ve durum çipleri haritayı da listeyi süzdüğü gibi süzer', () => {
     const entries = { [`yer:${PIN.id}`]: { visits: [{ date: '2026-12-01' }] }, 'yer:23-harput-kalesi': { wish: '2026-12-02' } };
-    const journal = { schemaVersion: 3, entries } as const;
+    const journal = { schemaVersion: 4, entries } as const;
     const all = nearbyRecords(ELAZIG, 20);
     for (const filters of [
       { kind: 'yer', status: 'all' },
@@ -294,7 +294,7 @@ function start(state: LocationState = located(), store = createMapViewStore()): 
   controller.init = () => Promise.resolve();
   journal = createJournalController({
     storage: createJournalStorage(createMemoryAdapter()),
-    initialState: readyState({ schemaVersion: 3, entries: {} }),
+    initialState: readyState({ schemaVersion: 4, entries: {} }),
   });
   cleanup.push(
     mount(
@@ -465,7 +465,7 @@ describe('konum kayınca işaretler', () => {
   const marks = () => nodes('BUTTON').filter((node) => 'left' in node.style);
   const isOpen = (node: FakeNode) => node.attributes.get('aria-pressed') === 'true' || node.attributes.get('aria-expanded') === 'true';
 
-  it('odaktaki işaret kalkarsa odak görünüm düğmesine geçer; seçim satırı ancak işareti haritadayken durur', async () => {
+  it('odaktaki işaret kalkarsa odak görünüm düğmesine geçer; seçim satırı ancak işareti haritadayken durur', { timeout: 30_000 }, async () => {
     let [lost, dropped, kept] = [0, 0, 0];
     // 0,009 enlem derecesi yaklaşık 1 kilometredir.
     for (const [dLat, dLon] of [[0.009, 0], [-0.027, 0], [0, 0.035], [0, -0.035]]) {

@@ -320,3 +320,47 @@ describe('Yardım ve Sık sorulanlar rotaları', () => {
     expect(parentRoute({ name: 'faq' })).toEqual({ name: 'settings' });
   });
 });
+
+describe('Geziler ve gezi rotası', () => {
+  it('adresler gidiş dönüş güvenlidir; gezinin rotası → gezi → Geziler → Defterim', () => {
+    expect(parseRoute('#/geziler')).toEqual({ name: 'trips' });
+    expect(formatRoute({ name: 'trips' })).toBe('#/geziler');
+    expect(parentRoute({ name: 'trips' })).toEqual({ name: 'journal' });
+    for (const id of ['gmja3k2x1', 'yok/böyle bir gezi?']) {
+      const route: Route = { name: 'trip', id };
+      expect(parseRoute(formatRoute(route)), id).toEqual(route);
+      expect(parentRoute(route)).toEqual({ name: 'trips' });
+      const itinerary: Route = { name: 'tripRoute', id };
+      expect(parseRoute(formatRoute(itinerary)), id).toEqual(itinerary);
+      expect(parentRoute(itinerary)).toEqual(route);
+    }
+    expect(formatRoute({ name: 'trip', id: 'gmja3k2x1' })).toBe('#/gezi/gmja3k2x1');
+    expect(formatRoute({ name: 'tripRoute', id: 'gmja3k2x1' })).toBe('#/gezi/gmja3k2x1/rota');
+  });
+
+  it('kimliksiz ve bozuk adresler ana ekrana düşer', () => {
+    for (const hash of ['#/gezi', '#/gezi/', '#/gezi/a/b', '#/gezi/a/rota/', '#/gezi//rota', '#/gezi/a/rota/b', '#/gezi/%E0%A4%A', '#/geziler/', '#/geziler/x', '#/Geziler']) {
+      expect(parseRoute(hash), hash).toEqual(NEARBY);
+    }
+  });
+});
+
+describe('Listelerim ve liste rotası', () => {
+  it('adresler gidiş dönüş güvenlidir; liste → Listelerim → Defterim', () => {
+    expect(parseRoute('#/listeler')).toEqual({ name: 'lists' });
+    expect(formatRoute({ name: 'lists' })).toBe('#/listeler');
+    expect(parentRoute({ name: 'lists' })).toEqual({ name: 'journal' });
+    for (const id of ['lmja3k9z0', 'tekrar', 'yok/böyle bir liste?']) {
+      const route: Route = { name: 'list', id };
+      expect(parseRoute(formatRoute(route)), id).toEqual(route);
+      expect(parentRoute(route)).toEqual({ name: 'lists' });
+    }
+    expect(formatRoute({ name: 'list', id: 'tekrar' })).toBe('#/liste/tekrar');
+  });
+
+  it('kimliksiz ve bozuk adresler ana ekrana düşer', () => {
+    for (const hash of ['#/liste', '#/liste/', '#/liste/a/b', '#/liste/%E0%A4%A', '#/listeler/', '#/listeler/x', '#/Listeler']) {
+      expect(parseRoute(hash), hash).toEqual(NEARBY);
+    }
+  });
+});

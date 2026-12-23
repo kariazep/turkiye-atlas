@@ -10,7 +10,8 @@ export const MAX_SHORT_TEXT_LENGTH = 140;
 export const MAX_INTRO_LENGTH = 500;
 export const MAX_WHEN_TO_GO_LENGTH = 200;
 
-// Gezilecek yer türleri.
+// Gezilecek yer türleri. Yalnızca büyür: defter dosyası bu değerleri taşır (kendi yerin, sıralamalar), silinen ya da adı
+// değişen değer eski defteri açılmaz yapar.
 export const PLACE_KINDS = [
   'kale',
   'cami',
@@ -36,7 +37,7 @@ export const PLACE_KINDS = [
 
 export type PlaceKind = (typeof PLACE_KINDS)[number];
 
-// Lezzet kategorileri.
+// Lezzet kategorileri. Yalnızca büyür: defter dosyasındaki sıralamalar bu değerleri taşır.
 export const FOOD_CATEGORIES = [
   'yemek',
   'corba',

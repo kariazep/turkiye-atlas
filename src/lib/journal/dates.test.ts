@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isCalendarDate, isValidMarkDate, todayIso } from './dates';
+import { dateOfDay, dayNumber, isCalendarDate, isValidMarkDate, todayIso } from './dates';
 
 const TODAY = '2026-12-13';
 
@@ -46,5 +46,12 @@ describe('tarihler', () => {
     const instant = new Date(Date.UTC(2026, 11, 12, 21, 30));
     const expected = `${instant.getFullYear()}-${String(instant.getMonth() + 1).padStart(2, '0')}-${String(instant.getDate()).padStart(2, '0')}`;
     expect(todayIso(instant)).toBe(expected);
+  });
+
+  it('günlerin sıra sayısı artık yılda ve saat değişen günlerde birer artar', () => {
+    const between = (start: string, end: string) => dayNumber(end) - dayNumber(start);
+    expect([between('2028-02-28', '2028-03-01'), between('2027-02-28', '2027-03-01'), between('2026-12-31', '2027-01-01')]).toEqual([2, 1, 1]);
+    expect([between('2015-03-28', '2015-03-30'), between('2015-01-01', '2016-01-01')]).toEqual([2, 365]);
+    expect(dateOfDay(dayNumber('2028-02-28') + 1)).toBe('2028-02-29');
   });
 });

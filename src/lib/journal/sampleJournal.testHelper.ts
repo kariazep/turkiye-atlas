@@ -71,6 +71,22 @@ export const SAMPLE_NAMES = {
   onThisDay: ['Elazığ Sırın Yemeği', 'Meryem Ana Kilisesi'],
 } as const;
 
+// Aynı deftere üç gezi: ikisi gidilmiş, biri planlanan (rotası var, ziyareti yok). SAMPLE_JOURNAL gezisiz kalır.
+export const SAMPLE_TRIP_IDS = { karadeniz: 'gmja3k2x1', kapadokya: 'gmja3k2x2', nemrut: 'gmja3k2x3' } as const;
+export const SAMPLE_TRIP_JOURNAL: Journal = {
+  ...SAMPLE_JOURNAL,
+  trips: {
+    [SAMPLE_TRIP_IDS.karadeniz]: { name: 'Karadeniz 2026', start: '2026-07-12', end: '2026-07-16' },
+    [SAMPLE_TRIP_IDS.kapadokya]: { name: 'Kapadokya', start: '2026-04-22', end: '2026-04-26' },
+    [SAMPLE_TRIP_IDS.nemrut]: {
+      name: 'Nemrut hafta sonu',
+      start: '2027-04-10',
+      end: '2027-04-11',
+      route: { stops: atlasByPlate[2].places.slice(0, 5).map(({ id }) => `yer:${id}`) },
+    },
+  },
+};
+
 // Kısa defter kurucu: kayıt anahtarı → ziyaretleri (eklenme sırasıyla). Metin tarihtir; undefined tarihsiz ziyarettir.
 export function journalWith(entries: Readonly<Record<string, readonly (string | undefined | Visit)[]>>, root: Partial<Journal> = {}): Journal {
   const records = Object.entries(entries).map(([key, visits]) => [

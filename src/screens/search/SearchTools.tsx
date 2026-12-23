@@ -53,7 +53,7 @@ export function SearchTools({ selected, sort, sorts, filtersButtonRef, onOpenFil
             <button
               key={key}
               type="button"
-              aria-label={strings.search.removeFilter(name)}
+              aria-label={key === 'list' ? strings.search.removeListFilter(name) : strings.search.removeFilter(name)}
               onClick={() => {
                 // Çip kaybolur; odak boşa düşmesin.
                 onClear(key);

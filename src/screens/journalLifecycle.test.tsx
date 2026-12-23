@@ -56,7 +56,7 @@ function CaptureSheet() {
 function start(entries: Entries, hash: string, load = false) {
   const storage = createJournalStorage(createMemoryAdapter(), () => NOW);
   const save = vi.spyOn(storage, 'save');
-  const journal = { schemaVersion: 3, entries } as const;
+  const journal = { schemaVersion: 4, entries } as const;
   let resolveLoad = () => {};
   vi.spyOn(storage, 'load').mockReturnValue(
     new Promise((resolve) => {
@@ -437,7 +437,8 @@ describe('kapanıştan sonraki çift dokunuş', () => {
   it('sağlayıcı sökülünce belgede tıklama dinleyicisi kalmaz', () => {
     const count = () => page.listeners.filter((item) => item.type === 'click').length;
     start({}, RECORD_HASH);
-    expect(count()).toBe(1);
+    // Sağlayıcınınki ve kayıt sayfasındaki liste sayfalarınınki.
+    expect(count()).toBe(2);
     cleanup.splice(0).forEach((run) => run());
     expect(count()).toBe(0);
   });

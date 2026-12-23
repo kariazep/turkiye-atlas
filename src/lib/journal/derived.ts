@@ -67,7 +67,7 @@ export interface VenueTasting {
 // Atlas kaynağı başına bir kez kurulan "tür:kimlik" → kayıt dizini.
 const indexCache = new WeakMap<AtlasSource, Map<string, IndexedRecord>>();
 
-function recordIndex(source: AtlasSource): Map<string, IndexedRecord> {
+export function recordIndex(source: AtlasSource): Map<string, IndexedRecord> {
   const cached = indexCache.get(source);
   if (cached) {
     return cached;

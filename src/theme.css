@@ -24,6 +24,13 @@
   --color-ink-muted: #5c5a4e; /* İkincil yazı */
   --color-accent: #a8321f; /* Vurgu (harita kırmızısı) */
   --color-on-accent: #ffffff; /* Vurgu üstü yazı */
+  /* Liste renkleri: yalnızca listenin karesinde kullanılır (ListSwatch.tsx) */
+  --color-list-navy: #2f4f7f; /* Lacivert */
+  --color-list-pine: #2f6b4a; /* Çam yeşili */
+  --color-list-mustard: #8f6a12; /* Hardal */
+  --color-list-purple: #6f4a86; /* Mor */
+  --color-list-teal: #1f6f78; /* Turkuaz */
+  --color-list-brown: #7a4b2e; /* Kahve */
 
   /* Yazı tipleri */
   --font-serif: "Source Serif 4 Variable", Georgia, serif; /* Başlık */
@@ -103,7 +110,7 @@
     --text-scale: 1.3;
   }
 
-  /* Ek renk takımları. Her blok sekiz adın sekizini de yazar (açık temayla aynı kalan dahil): takım tek yerde okunur. */
+  /* Ek renk takımları. Her blok on dört adın hepsini yazar (açık temayla aynı kalan dahil): takım tek yerde okunur. */
   :root[data-contrast='high'] {
     --color-paper: #f3eddf;
     --color-paper-alt: #ebe3d0;
@@ -113,6 +120,12 @@
     --color-ink-muted: #3b3a31;
     --color-accent: #8a2414;
     --color-on-accent: #ffffff;
+    --color-list-navy: #1f3a63;
+    --color-list-pine: #1f4f35;
+    --color-list-mustard: #66490a;
+    --color-list-purple: #53346a;
+    --color-list-teal: #134e56;
+    --color-list-brown: #5a341d;
   }
   :root[data-theme='dark'] {
     color-scheme: dark;
@@ -124,6 +137,12 @@
     --color-ink-muted: #aaa695;
     --color-accent: #e47c64;
     --color-on-accent: #18201c;
+    --color-list-navy: #8fb0e0;
+    --color-list-pine: #86c49f;
+    --color-list-mustard: #d9b45a;
+    --color-list-purple: #c3a0dc;
+    --color-list-teal: #74c3cc;
+    --color-list-brown: #cfa07e;
   }
   :root[data-theme='dark'][data-contrast='high'] {
     --color-paper: #0f1512;
@@ -134,6 +153,12 @@
     --color-ink-muted: #d3cebd;
     --color-accent: #f39a85;
     --color-on-accent: #0f1512;
+    --color-list-navy: #a9c4ec;
+    --color-list-pine: #a0d8b5;
+    --color-list-mustard: #e6c776;
+    --color-list-purple: #d6bbe9;
+    --color-list-teal: #93d6dd;
+    --color-list-brown: #e0b999;
   }
 
   html {

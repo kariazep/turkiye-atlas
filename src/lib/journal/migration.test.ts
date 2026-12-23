@@ -56,7 +56,7 @@ describe('sürüm 1 dosyasıyla açılış', () => {
   });
 
   for (const name of V1_FIXTURE_NAMES) {
-    it(`${name}: kopya özgün metinle aynı; ilk kayıttan sonra asıl dosya sürüm 3, önceki dosya sürüm 1`, async () => {
+    it(`${name}: kopya özgün metinle aynı; ilk kayıttan sonra asıl dosya sürüm 4, önceki dosya sürüm 1`, async () => {
       const text = v1FixtureText(name);
       const memory = createMemoryAdapter({ [CURRENT_FILE]: text });
       const expected = parseJournalFile(text).journal;

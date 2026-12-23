@@ -5,7 +5,7 @@ import { strings } from '../strings';
 import { parseHelpText, type HelpSpan } from './helpText';
 import { atlasByPlate } from '../data/atlas';
 import { NEAR_OPTIONS } from './corridor';
-import { DEFAULT_STAMP_THRESHOLD, STAMP_FOOD_OPTIONS, STAMP_PLACE_OPTIONS } from './journal/model';
+import { DEFAULT_STAMP_THRESHOLD, MAX_LISTS, MAX_LIST_ITEMS, MAX_TRIPS, STAMP_FOOD_OPTIONS, STAMP_PLACE_OPTIONS } from './journal/model';
 import { LIST_SPREAD_KM } from './map/constants';
 import { MAX_STOPS_PER_LINK } from './maps';
 import { MAX_RECENT_SEARCHES } from './prefs/prefs';
@@ -188,7 +188,7 @@ describe('docs/KULLANIM.md', () => {
     expect(section('Haritalar ve yol tarifi')).toMatch(/Bulunduğun yeri uygulama hiçbir durumda göndermez/);
     expect(section('Yedek alma alışkanlığı')).toMatch(/Rotam yedeğe girmez/);
     expect(section('Uygulamanın saklamadıkları')).toMatch(/Yol üstü seçimlerin uygulama kapanınca unutulur/);
-    expect(section('Uygulamanın saklamadıkları')).toMatch(/Rotan telefonda kalır[^.]*yedeğe girmez[^.]*silersen gider/);
+    expect(section('Uygulamanın saklamadıkları')).toMatch(/rotan telefonda kalır[^.]*yedeğe girmez[^.]*silersen gider/);
   });
 
   it('Pasaport, İstatistik ve yıl özeti: ekrandaki adlar, eşik basamakları; sayının atlasın kendisinden olduğu', () => {
@@ -234,12 +234,49 @@ describe('docs/KULLANIM.md', () => {
     expect(section('Görünüm')).toContain(`**${motionLabel}**: “${motions.normal}” ya da “${motions.reduced}”`);
   });
 
-  it('yedek bölümü 1.13.0 biçimini, hedefi ve eşiği anlatır; eski biçim cümlesi kalmaz', () => {
+  it('Geziler, gezi sayfası, gezinin rotası ve Listelerim: ekrandaki adlar ve sınırlar', () => {
+    const { trips, lists, tripRoute } = strings;
+    const screens = section('Ekranlar');
+    const names = [
+      ...[trips.title, trips.create, trips.calendar.timeline, trips.edit, trips.form.delete, strings.formSheet.save],
+      ...[tripRoute.create, tripRoute.move, lists.title, lists.again, lists.readyLabel],
+    ];
+    expect(names.filter((name) => !screens.includes(`“${name}”`))).toEqual([]);
+    for (const title of [trips.title, 'Gezi sayfası', lists.title]) {
+      expect(screens).toContain(`\n- **${title}**`);
+    }
+    expect(screens).toContain(`En çok ${MAX_TRIPS} gezi`);
+    expect(screens).toContain(`En çok ${MAX_LISTS} liste, bir listede en çok ${MAX_LIST_ITEMS} kayıt`);
+    expect(screens).toContain('beş kutu');
+    expect(section('Kayıt sayfasında ne var')).toContain(`“${lists.addToList}” ya da “${lists.editLists}”`);
+    expect(section('Arama')).toMatch(/“Liste”: yalnızca seçtiğin listedeki kayıtları gösterir/);
+  });
+
+  it('ziyaretin geziye nasıl girdiği, nasıl çıkarıldığı, çakışan geziler ve silinen geziden kalanlar açıkça yazar', () => {
+    const { mark, trips } = strings;
+    const rules = section('Geziler ve listeler');
+    expect(rules).toMatch(/geziye kendiliğinden girer\*\*: tarihi hangi gezinin günlerine düşüyorsa o gezidedir/);
+    expect([mark.tripLabel, mark.noTrip, trips.undatedTitle, trips.link, trips.unlink].filter((name) => !rules.includes(`“${name}”`))).toEqual([]);
+    expect(rules).toContain(mark.tripByDate('').trim());
+    expect(rules).toMatch(/bir ziyaret tek geziye girer[^:]*geç başlayan gezi alır; aynı gün başladılarsa erken biten/);
+    expect(rules).toMatch(/\*\*Geziyi silince\*\*[^.]*silinir; ziyaretlerin, puanların ve notların durur/);
+    expect(rules).toMatch(/Listeyi silince kayıtların ve ziyaretlerin durur/);
+  });
+
+  it('Rotam yedeğe girmez, gezinin rotası girer: üç yerde de aynı şey yazar', () => {
+    expect(section('Ekranlar')).toMatch(/Rotam tek rotadır ve yedeğe girmez, gezinin rotası[^.]*yedeğe girer/);
+    expect(section('Yedek alma alışkanlığı')).toMatch(/\*\*Rotam yedeğe girmez\.\*\*.*\*\*Gezinin rotası yedeğe girer\*\*/);
+    const answer = strings.faq.items.find(({ question }) => question === 'Rotam yedeğe giriyor mu?')?.answer;
+    expect(answer).toMatch(/^Hayır\..*Bir gezinin rotası ise yedeğe girer/);
+  });
+
+  it('yedek bölümü 1.14.0 biçimini, gezileri, listeleri, hedefi ve eşiği anlatır; eski biçim cümlesi kalmaz', () => {
     const backup = section('Yedek alma alışkanlığı');
-    expect(backup).toContain("1.13.0'da aldığın yedeği 1.12.0 ve öncesi açamaz");
+    expect(backup).toContain("1.14.0'da aldığın yedeği 1.13.0 ve öncesi açamaz");
+    expect(backup).toMatch(/Gezilerin ve listelerin yedeğe girer\*\*, geri yükleme onları da değiştirir/);
     expect(backup).toMatch(/Hedeflerin ve damga eşiğin yedeğe girer/);
     expect(backup).toMatch(/geri yükleme onları da değiştirir/);
-    expect(backup).not.toContain("1.9.0'da aldığın yedeği");
+    expect(backup).not.toContain("1.13.0'da aldığın yedeği");
   });
 
   it('Arama bölümü sonuç gruplarını, sıralamaları ve sayıları ekrandaki adlarıyla yazar', () => {
