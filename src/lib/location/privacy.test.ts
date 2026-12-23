@@ -110,6 +110,8 @@ const PURE_MODULES = [
   '/src/screens/province/ProvinceMap.tsx',
   '/src/screens/record/ListSheet.tsx',
   '/src/screens/record/ListsSection.tsx',
+  '/src/screens/trips/Calendar.tsx',
+  '/src/screens/trips/DayButton.tsx',
   '/src/screens/trips/Timeline.tsx',
   '/src/screens/trips/TripBody.tsx',
   '/src/screens/trips/TripNotFound.tsx',

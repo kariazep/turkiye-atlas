@@ -59,6 +59,15 @@ const MONTH_FORMS = [
   ['aralık', 'aralıktan', 'aralığa'],
 ] as const;
 
+// Ay 1–12: "Nisan".
+const monthName = (month: number) => {
+  const [name] = MONTH_FORMS[month - 1];
+  return `${toUpperTr(name[0])}${name.slice(1)}`;
+};
+
+// Takvimde günün kayıt sayısı.
+const dayRecords = (count: number) => (count === 0 ? 'kayıt yok' : `${count} kayıt`);
+
 // Hedefin türleri; düğmelerin okunuşunda da geçer.
 const GOAL_NAMES = { provinces: 'Yeni il', places: 'Yeni yer', foods: 'Yeni lezzet' } as const satisfies Record<GoalKind, string>;
 
@@ -718,11 +727,7 @@ export const strings = {
     rowMeta: (provinceName: string, date: string, rating?: number) =>
       [...(rating === undefined ? [] : [ratingOutOfFive(rating)]), provinceName, date].join(SEPARATOR),
     monthsLabel: 'AYLAR',
-    // Ay 1–12: "Nisan".
-    monthName: (month: number) => {
-      const [name] = MONTH_FORMS[month - 1];
-      return `${toUpperTr(name[0])}${name.slice(1)}`;
-    },
+    monthName,
     monthCount: (count: number) => `${count} kayıt`,
     emptyThisYear: 'Bu yıl henüz kaydın yok.',
     emptyPastYear: 'Bu yılda kaydın yok.',
@@ -766,6 +771,27 @@ export const strings = {
     // Bağlı olmayan gün satırının okunuşu.
     makeTrip: (dates: string, provinces: string, records: string) => `${dates}, ${provinces}, ${records}: gezi yap`,
     showMore: (count: number) => `${count} satır daha göster`,
+    calendar: {
+      // Görünüm düğmeleri.
+      timeline: 'Çizelge',
+      calendar: 'Takvim',
+      monthTitle: (month: number, year: number) => `${monthName(month)} ${year}`,
+      previousMonth: 'Önceki ay',
+      nextMonth: 'Sonraki ay',
+      year: 'Yıl',
+      weekdays: ['Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct', 'Pz'],
+      legend: 'Dolu gün: kaydın var. Alt çizgi: gezi günü.',
+      undated: (count: number) => `Tarihi bilinmeyen ${count} kaydın takvimde görünmez.`,
+      // Gün düğmesinin okunuşu: "14 Temmuz 2026, 8 kayıt, Karadeniz 2026".
+      daySpoken: (day: number, month: number, year: number, records: number, trips: readonly string[]) =>
+        [`${day} ${monthName(month)} ${year}`, dayRecords(records), ...trips].join(', '),
+      // Günün bölümü: "14 TEMMUZ · KARADENİZ 2026"; açılınca duyurulan "14 Temmuz, 8 kayıt".
+      dayLabel: (day: number, month: number, trips: readonly string[]) =>
+        toUpperTr([`${day} ${monthName(month)}`, ...(trips.length > 0 ? [trips.join(', ')] : [])].join(SEPARATOR)),
+      dayAnnounced: (day: number, month: number, records: number) => `${day} ${monthName(month)}, ${dayRecords(records)}`,
+      rowMeta: (provinceName: string, kindName: string) => `${provinceName}${SEPARATOR}${kindName}`,
+      emptyDay: 'Bu gün kaydın yok.',
+    },
     // Gezi sayfası.
     noDates: 'TARİHİ YOK',
     edit: 'Düzenle',

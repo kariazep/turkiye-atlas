@@ -19,6 +19,7 @@ import { LOADING_STATE, readyState, type JournalNotice, type JournalState } from
 import { EMPTY_JOURNAL, type Journal } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
 import { SAMPLE_JOURNAL, SAMPLE_TRIP_IDS, SAMPLE_TRIP_JOURNAL, journalWith, visitsOf } from '../lib/journal/sampleJournal.testHelper';
+import type { MonthId } from '../lib/journal/tripCalendar';
 import { JournalViewProvider, createJournalViewStore } from '../lib/journalViewState';
 import { IDLE_STATE, type LocationState } from '../lib/location/controller';
 import { FROM_FIRST } from '../lib/itinerary.sample.testHelper';
@@ -396,6 +397,17 @@ const allTrips = tripsJournal({
 const manyTrips = tripsJournal({ trips: Object.fromEntries(Array.from({ length: 200 }, (_, index) => [`gmja3k${100 + index}`, { name: `Gezi ${index}` }])) });
 const tripOf = (id: string, journal = allTrips) => draw(<TripScreen id={id} />, { journal });
 const { trips: tripText } = strings;
+// Takvim: ay verilmezse bugününki. Güne dokunulmuş hâli gerçek istemciyledir.
+const calendarScreen = (month: MonthId | null = null) => {
+  const store = createJournalViewStore();
+  store.setTrips({ mode: 'calendar', month });
+  return (
+    <JournalViewProvider store={store}>
+      <TripsScreen />
+    </JournalViewProvider>
+  );
+};
+const JULY_2026 = { year: 2026, month: 7 };
 const tripScreen = <TripScreen id={SAMPLE_TRIP_IDS.karadeniz} />;
 const TRIP_SHEETS: Case[] = [
   ['yeni gezi', openListSheet(<TripsScreen />, [tripText.create], { journal: allTrips })],
@@ -510,6 +522,12 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ['yalnızca tarihsiz ziyaretler', draw(<TripsScreen />, { journal: undatedJournal })],
     ['200 gezi', draw(<TripsScreen />, { journal: manyTrips })],
     ['kaydetme kapalı', draw(<TripsScreen />, { journal: tripsJournal({}, 'migration-blocked') })],
+    ['takvim, boş ay', draw(calendarScreen(), { journal: emptyJournal })],
+    ['takvim, dolu ay', draw(calendarScreen(JULY_2026), { journal: allTrips })],
+    ['takvim, en büyük yazı', draw(calendarScreen(JULY_2026), { journal: allTrips, prefs: LARGEST })],
+    ['takvim, ilk ay', draw(calendarScreen({ year: 1900, month: 1 }), { journal: allTrips })],
+    ['takvim, seçili gün', openListSheet(calendarScreen(JULY_2026), ['14 Temmuz 2026, 8 kayıt, Karadeniz 2026'], { journal: allTrips })],
+    ['takvim, seçili boş gün', openListSheet(calendarScreen(JULY_2026), ['15 Temmuz 2026, kayıt yok, Karadeniz 2026'], { journal: allTrips })],
     ...UNREAD.map(([state, journal]): Case => [state, draw(<TripsScreen />, { journal })]),
   ],
   trip: [
@@ -989,6 +1007,14 @@ describe('taranan ekranlar', () => {
     expect(texts('trips: 200 gezi', 'p')).toContain(text.limit(200));
     expect(texts('trips: 200 gezi', 'button')).toContain(text.showMore(ROW_STEP));
     expect(texts('trips: kaydetme kapalı', 'button')).not.toContain(text.create);
+    const { calendar } = text;
+    const daysOf = (state: string) =>
+      descendants(rootOf(`trips: takvim, ${state}`)).filter(({ tag, attrs }) => tag === 'button' && /^\d+ /.test(attrs['aria-label'] ?? '')).length;
+    expect(['boş ay', 'dolu ay', 'en büyük yazı', 'ilk ay', 'seçili gün', 'seçili boş gün'].map(daysOf)).toEqual(Array(6).fill(31));
+    expect(texts('trips: takvim, dolu ay', 'p')).toEqual(expect.arrayContaining([calendar.legend, calendar.undated(16)]));
+    expect(texts('trips: takvim, seçili gün', 'h2')).toEqual(['Temmuz 2026', '14 TEMMUZ · KARADENİZ 2026']);
+    expect(texts('trips: takvim, seçili gün', 'li')).toHaveLength(8);
+    expect(texts('trips: takvim, seçili boş gün', 'p')).toContain(calendar.emptyDay);
     expect(texts('trip: tarihli', 'p')).toContain('12 – 16.07.2026');
     expect(texts('trip: tarihsiz, uzun adlı', 'p')).toContain(text.noDates);
     expect(texts('trip: bulunamadı', 'a')).toContain(text.openTrips);

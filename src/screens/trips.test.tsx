@@ -171,8 +171,8 @@ describe('çizelge', () => {
         '03.05.2025Elazığ · 3 kayıt · geziye bağlı değil',
       ],
     ]);
-    // Takvim henüz yoktur, görünüm düğmeleri de.
-    expect(all('div').some(({ attributes }) => attributes.get('aria-label') === strings.viewToggle.label)).toBe(false);
+    // Açılışta görünüm çizelgedir.
+    expect([text.calendar.timeline, text.calendar.calendar].map((name) => target(name)?.attributes.get('aria-pressed'))).toEqual(['true', 'false']);
   });
 
   it('her satır tek bağlantı ya da düğmedir, en az 48 yüksektir ve tek okunuşu vardır', () => {
