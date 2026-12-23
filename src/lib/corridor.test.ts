@@ -28,6 +28,8 @@ const EAST = {
   counts: { 10: 62, 25: 74, 50: 102 },
 };
 const WEST = { chain: platesOf('İstanbul, Kocaeli, Sakarya, Bilecik, Kütahya, Afyonkarahisar, Isparta, Antalya'), km: 579, counts: { 10: 101, 25: 144, 50: 204 } };
+// Trakya'dan İstanbul'a giriş Tekirdağ'dandır; Kırklareli ile İstanbul komşu değildir.
+const THRACE = { chain: platesOf('Edirne, Tekirdağ, İstanbul'), km: 231, counts: { 10: 70, 25: 88, 50: 110 } };
 const WITH_KAYSERI = platesOf('Elazığ, Malatya, Sivas, Kayseri, Yozgat, Kırıkkale, Ankara');
 
 const line = (chain: readonly number[]) => chain.map(centerOf);
@@ -41,6 +43,13 @@ describe('önerilen zincir', () => {
     expect(suggestChain(ISTANBUL, ANTALYA)).toEqual(WEST.chain);
     expect(Math.round(chainLengthKm(EAST.chain))).toBe(EAST.km);
     expect(Math.round(chainLengthKm(WEST.chain))).toBe(WEST.km);
+  });
+
+  it('Edirne ile Kırklareli\'den İstanbul\'a Tekirdağ üzerinden gider', () => {
+    expect(suggestChain(plateOf('Edirne'), ISTANBUL)).toEqual(THRACE.chain);
+    expect(suggestChain(ISTANBUL, plateOf('Edirne'))).toEqual([...THRACE.chain].reverse());
+    expect(Math.round(chainLengthKm(THRACE.chain))).toBe(THRACE.km);
+    expect(suggestChain(plateOf('Kırklareli'), ISTANBUL)).toEqual(platesOf('Kırklareli, Tekirdağ, İstanbul'));
   });
 
   it('bütün il çiftlerinde vardır: uçlar seçilen illerdir, ardışık iller komşudur, daha kısası yoktur', () => {
@@ -150,7 +159,7 @@ describe('güzergâha uzaklık', () => {
 
 describe('kayıtların seçimi', () => {
   it('yakınlık büyüdükçe küme yalnızca genişler; sayılar bilinen güzergâhlarda sabittir', () => {
-    for (const { chain, counts } of [EAST, WEST]) {
+    for (const { chain, counts } of [EAST, WEST, THRACE]) {
       const found = NEAR_OPTIONS.map((nearKm) => corridorRecords(chain, nearKm));
       expect(Object.fromEntries(NEAR_OPTIONS.map((nearKm, index) => [nearKm, found[index].length]))).toEqual(counts);
       for (const [index, items] of found.entries()) {

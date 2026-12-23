@@ -6,7 +6,7 @@
 //
 // Kullanım:
 //   npm run build:graph               iki dosyayı yazar
-//   npm run build:graph -- --report   dosya yazmaz; merkez tablosunu ve tek noktada değen çiftleri basar
+//   npm run build:graph -- --report   dosya yazmaz; merkez tablosunu, tek noktada değen ve çıkarılan çiftleri basar
 //
 // Çıktı deterministiktir: aynı girdi her çalıştırmada bayt bayt aynı dosyaları üretir.
 
@@ -26,6 +26,16 @@ export const EXTRA_NEIGHBORS = [
   { plates: [25, 61], source: 'Erzurum İl Çevre Durum Raporu 2024 (webdosya.csb.gov.tr), 23.12.2026' },
   { plates: [47, 56], source: 'Siirt İl Çevre Durum Raporu 2023 (webdosya.csb.gov.tr), 23.12.2026' },
   { plates: [53, 69], source: 'Bayburt İl Çevre Durum Raporu 2023 (webdosya.csb.gov.tr), 23.12.2026' },
+];
+
+// Kaba Türkiye çiziminde ortak kenarı olan ama gerçekte değmeyen çiftlerden, Yol üstü'nün önerdiği güzergâhı yanlış
+// ilden geçirenler elle çıkarılır. Gerekçe yazılmadan çift çıkarılmaz.
+// Biçim: { plates: [küçük plaka, büyük plaka], reason: 'gerekçe' }
+export const REMOVED_NEIGHBORS = [
+  // Kaba çizim kıyıdaki dar şeridi yutar. İlçe çizimlerinde (src/data/districts/34.json, 39.json, 59.json) iki ilin ortak
+  // noktası yoktur; aralarında Tekirdağ'ın Saray ilçesi Karadeniz'e iner. Kenar kalırsa Edirne – İstanbul önerisi
+  // Tekirdağ yerine Kırklareli'den geçer.
+  { plates: [34, 39], reason: "Arada Tekirdağ'ın Saray ilçesi var (ilçe çizimleri, OpenStreetMap)" },
 ];
 
 // Merkez yerleşiminin adı il adından farklı olan iller.
@@ -85,7 +95,7 @@ export function touchingPairs(shapes) {
 }
 
 // Plaka → komşu plakalar (artan sırada, iki yönlü).
-export function buildNeighbors(shapes, extra = EXTRA_NEIGHBORS) {
+export function buildNeighbors(shapes, extra = EXTRA_NEIGHBORS, removed = REMOVED_NEIGHBORS) {
   const { neighbors, singlePoint } = touchingPairs(shapes);
   const added = extra.map(({ plates: [a, b], source }) => {
     if (!singlePoint.some(([x, y]) => x === a && y === b)) {
@@ -94,8 +104,17 @@ export function buildNeighbors(shapes, extra = EXTRA_NEIGHBORS) {
     if (typeof source !== 'string' || source.trim() === '') throw new Error(`Ekleme tablosu: ${a}-${b} için kaynak yazılmamış`);
     return [a, b];
   });
+  const dropped = new Set(
+    removed.map(({ plates: [a, b], reason }) => {
+      if (!neighbors.some(([x, y]) => x === a && y === b)) {
+        throw new Error(`Çıkarma tablosu: ${a}-${b} haritada komşu bir çift değil`);
+      }
+      if (typeof reason !== 'string' || reason.trim() === '') throw new Error(`Çıkarma tablosu: ${a}-${b} için gerekçe yazılmamış`);
+      return `${a}-${b}`;
+    }),
+  );
   const result = Object.fromEntries(shapes.map(({ plate }) => [plate, []]));
-  for (const [a, b] of [...neighbors, ...added]) {
+  for (const [a, b] of [...neighbors.filter((pair) => !dropped.has(pair.join('-'))), ...added]) {
     result[a].push(b);
     result[b].push(a);
   }
@@ -152,7 +171,7 @@ export function serializeCenters(centers) {
   return serialize(centers.map(({ plate, lat, lon }) => [plate, [lat, lon]]));
 }
 
-// Elle okunacak denetim: merkezler (il çokgeninin etiket noktasına kuş uçuşu uzaklıkla) ve tek noktada değen çiftler.
+// Elle okunacak denetim: merkezler (il çokgeninin etiket noktasına kuş uçuşu uzaklıkla), tek noktada değen ve çıkarılan çiftler.
 export function reportLines({ projection, shapes, provinces, wikidataItems }) {
   const nameOf = (plate) => provinces.find((province) => province.plate === plate)?.name;
   const rows = buildCenters(provinces, wikidataItems).map(({ plate, name, label, qid, lat, lon, candidates, picked }) => {
@@ -170,6 +189,7 @@ export function reportLines({ projection, shapes, provinces, wikidataItems }) {
     '',
     `En az ${MIN_SHARED_POINTS} ortak köşeyle komşu: ${neighbors.length} çift. Yalnızca tek noktada değen: ${singlePoint.length} çift.`,
     ...singlePoint.map(([a, b]) => `- ${nameOf(a)} (${a}) – ${nameOf(b)} (${b}): ${added.has(`${a}-${b}`) ? 'ekleme tablosunda' : 'eklenmedi'}`),
+    ...REMOVED_NEIGHBORS.map(({ plates: [a, b] }) => `- ${nameOf(a)} (${a}) – ${nameOf(b)} (${b}): çıkarma tablosunda`),
   ];
 }
 

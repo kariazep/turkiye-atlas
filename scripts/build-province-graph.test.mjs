@@ -7,6 +7,7 @@ import {
   EXTRA_NEIGHBORS,
   loadInputs,
   PICKED_CENTERS,
+  REMOVED_NEIGHBORS,
   reportLines,
   serializeCenters,
   serializeNeighbors,
@@ -30,19 +31,35 @@ const shapes = [square(1, 10, 10), square(2, 20, 10), square(3, 0, 20)];
 describe('komşuluk kuralı', () => {
   it('en az iki ortak köşe komşuluktur; tek nokta ayrıca bildirilir', () => {
     expect(touchingPairs(shapes)).toEqual({ neighbors: [[1, 2]], singlePoint: [[1, 3]] });
-    expect(buildNeighbors(shapes, [])).toEqual({ 1: [2], 2: [1], 3: [] });
+    expect(buildNeighbors(shapes, [], [])).toEqual({ 1: [2], 2: [1], 3: [] });
   });
 
   it('ekleme tablosu tek noktada değen çifti iki yönlü ekler; başka çifti ve kaynaksız satırı reddeder', () => {
-    expect(buildNeighbors(shapes, [{ plates: [1, 3], source: 'örnek' }])).toEqual({ 1: [2, 3], 2: [1], 3: [1] });
-    expect(() => buildNeighbors(shapes, [{ plates: [2, 3], source: 'örnek' }])).toThrow('2-3');
-    expect(() => buildNeighbors(shapes, [{ plates: [1, 3], source: '' }])).toThrow('kaynak');
+    expect(buildNeighbors(shapes, [{ plates: [1, 3], source: 'örnek' }], [])).toEqual({ 1: [2, 3], 2: [1], 3: [1] });
+    expect(() => buildNeighbors(shapes, [{ plates: [2, 3], source: 'örnek' }], [])).toThrow('2-3');
+    expect(() => buildNeighbors(shapes, [{ plates: [1, 3], source: '' }], [])).toThrow('kaynak');
   });
 
-  it('gerçek haritada tek noktada değen beş çift vardır; 394 yönlü çifte ekleme tablosu eklenir', () => {
+  it('çıkarma tablosu komşu çifti iki yönlü siler; komşu olmayan çifti ve gerekçesiz satırı reddeder', () => {
+    expect(buildNeighbors(shapes, [], [{ plates: [1, 2], reason: 'örnek' }])).toEqual({ 1: [], 2: [], 3: [] });
+    expect(() => buildNeighbors(shapes, [], [{ plates: [1, 3], reason: 'örnek' }])).toThrow('1-3');
+    expect(() => buildNeighbors(shapes, [], [{ plates: [1, 2], reason: ' ' }])).toThrow('gerekçe');
+  });
+
+  it('çıkarılan iller ilçe çizimlerinde de hiç değmez; İstanbul ile Kırklareli arasına Saray girer', () => {
+    const district = (plate) => JSON.parse(readFileSync(`src/data/districts/${plate}.json`, 'utf8'));
+    const pointsOf = (d) => new Set(d.match(/-?[\d.]+ -?[\d.]+/g));
+    const sharedPoints = (a, b) => [...pointsOf(a)].filter((point) => pointsOf(b).has(point)).length;
+    for (const { plates: [a, b] } of REMOVED_NEIGHBORS) expect(sharedPoints(district(a).outline, district(b).outline)).toBe(0);
+    expect(REMOVED_NEIGHBORS.map(({ plates }) => plates)).toEqual([[34, 39]]);
+    const saray = district(59).districts.find(({ name }) => name === 'Saray');
+    for (const plate of [34, 39]) expect(sharedPoints(saray.d, district(plate).outline)).toBeGreaterThan(1);
+  });
+
+  it('gerçek haritada tek noktada değen beş çift vardır; 394 yönlü çifte ekleme ve çıkarma tabloları uygulanır', () => {
     expect(touchingPairs(inputs.shapes).singlePoint).toEqual(SINGLE_POINT_PAIRS);
     const count = Object.values(buildNeighbors(inputs.shapes)).reduce((sum, list) => sum + list.length, 0);
-    expect(count).toBe(394 + 2 * EXTRA_NEIGHBORS.length);
+    expect(count).toBe(394 + 2 * EXTRA_NEIGHBORS.length - 2 * REMOVED_NEIGHBORS.length);
   });
 });
 
@@ -84,10 +101,11 @@ describe('çıktı', () => {
     );
   });
 
-  it('rapor 81 ilin satırını ve tek noktada değen çiftleri yazar', () => {
+  it('rapor 81 ilin satırını, tek noktada değen ve çıkarılan çiftleri yazar', () => {
     const lines = reportLines(inputs);
     expect(lines.filter((line) => /^\| \d+ \|/.test(line))).toHaveLength(81);
     expect(lines.find((line) => line.startsWith('| 23 |'))).toContain('Q174060');
-    expect(lines.filter((line) => line.startsWith('- '))).toHaveLength(SINGLE_POINT_PAIRS.length);
+    expect(lines.filter((line) => line.startsWith('- '))).toHaveLength(SINGLE_POINT_PAIRS.length + REMOVED_NEIGHBORS.length);
+    expect(lines).toContain('- İstanbul (34) – Kırklareli (39): çıkarma tablosunda');
   });
 });
