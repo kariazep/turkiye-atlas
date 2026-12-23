@@ -260,6 +260,34 @@ describe('kaydetme düzeni', () => {
     expect(latestVisit(reopened.getState().journal, 'yer', 'a')).toBeDefined();
   });
 
+  it('flush() dosyaya yazılmış defteri döndürür; yazılamayan değişiklik dururken ve kaydetme kapalıyken null', async () => {
+    const memory = createMemoryAdapter();
+    const counting = countingAdapter(memory);
+    const controller = track(open(counting.adapter));
+    expect(await controller.flush()).toBeNull();
+    await controller.load();
+    expect(await controller.flush()).toEqual(EMPTY_JOURNAL);
+    controller.addVisit('yer', 'a');
+    controller.addVisit('yer', 'b');
+    expect(await controller.flush()).toBe(controller.getState().journal);
+
+    counting.failWrites(1);
+    controller.addVisit('yer', 'c');
+    expect(await controller.flush()).toBeNull();
+    // Yeniden denenmeden de, değişmeyen bir işlemden sonra da yazılmamıştır.
+    controller.removeVisit('yer', 'yok', 0);
+    expect(await controller.flush()).toBeNull();
+    controller.retrySave();
+    const written = await controller.flush();
+    expect(written).toBe(controller.getState().journal);
+    expect(memory.files.get(CURRENT_FILE)).toBe(serializeJournal(written ?? EMPTY_JOURNAL));
+
+    const failing = track(open({ ...memory, readText: () => Promise.reject(new Error('okunamadı')) }));
+    await failing.load();
+    expect(failing.getState().notice).toBe('load-failed');
+    expect(await failing.flush()).toBeNull();
+  });
+
   it('hatadan sonraki başarılı değişiklik kaydı hatayı da kaldırır', async () => {
     const counting = countingAdapter(createMemoryAdapter());
     const controller = track(open(counting.adapter));

@@ -128,6 +128,7 @@ describe('kökteki alanların korunması', () => {
   const others = [
     'entryKey',
     'getEntry',
+    'getTrip',
     'goalOf',
     'hasGoalsOrStamp',
     'hasSections',

@@ -12,6 +12,8 @@ import { UndatedSheet } from './UndatedSheet';
 
 const text = strings.trips;
 const now = () => Date.now();
+import type { TripSummary } from '../../lib/journal/trips';
+import { TripRouteLink } from './TripRouteLink';
 
 export interface TripBodyProps {
   journal: Journal;
@@ -75,3 +77,5 @@ function LinkUndated({ journal, id }: { journal: Journal; id: string }) {
     </>
   );
 }
+// Gezi sayfasının başlığın altındaki bölümü: sayaçlar, not, rota ve günler buraya gelir.
+export const TripBody: (props: TripBodyProps) => ReactNode = ({ summary }) => <TripRouteLink summary={summary} />;

@@ -101,8 +101,13 @@ const PURE_MODULES = [
   '/src/screens/TripsScreen.tsx',
   '/src/screens/YearScreen.tsx',
   '/src/screens/itinerary/ItineraryMap.tsx',
+  '/src/screens/itinerary/MoveToTrip.tsx',
+  '/src/screens/itinerary/RouteEditor.tsx',
   '/src/screens/itinerary/StopRow.tsx',
   '/src/screens/itinerary/StopSheet.tsx',
+  '/src/screens/itinerary/TripSheet.tsx',
+  '/src/screens/itinerary/buttonClasses.ts',
+  '/src/screens/itinerary/routeContext.ts',
   '/src/screens/itinerary/routeText.ts',
   '/src/screens/journal/JournalBoxes.tsx',
   '/src/screens/journal/OnThisDay.tsx',
@@ -117,6 +122,7 @@ const PURE_MODULES = [
   '/src/screens/trips/TripDays.tsx',
   '/src/screens/trips/TripNotFound.tsx',
   '/src/screens/trips/UndatedSheet.tsx',
+  '/src/screens/trips/TripRouteLink.tsx',
   '/src/screens/trips/tripText.ts',
   '/src/screens/year/GoalSheet.tsx',
   '/src/screens/year/YearMap.tsx',
@@ -209,8 +215,8 @@ describe('konum saklanmaz', () => {
     }
   });
 
-  it('il sayfası, kayıt ekranı, Ara, Rotam ve Yol üstü konum istemez; yalnızca bellekteki konumu okur', () => {
-    for (const name of ['Province', 'Record', 'Search', 'Itinerary', 'Corridor']) {
+  it('il sayfası, kayıt ekranı, Ara, Rotam, gezi rotası ve Yol üstü konum istemez; yalnızca bellekteki konumu okur', () => {
+    for (const name of ['Province', 'Record', 'Search', 'Itinerary', 'TripRoute', 'Corridor']) {
       const path = `/src/screens/${name}Screen.tsx`;
       const body = stripComments(sources[path] ?? '');
       expect(body, path).toContain('useLocation()');

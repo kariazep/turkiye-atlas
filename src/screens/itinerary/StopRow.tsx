@@ -22,7 +22,8 @@ export interface RouteStop extends Stop {
 
 interface StopRowProps {
   stop: RouteStop;
-  onMove: (step: Step) => void;
+  // Yoksa rota yalnızca okunur; sıra düğmeleri çizilmez.
+  onMove?: (step: Step) => void;
   // Taşınca odağın geri verileceği düğmeler.
   buttonRef: (step: Step) => Ref<HTMLButtonElement>;
 }
@@ -36,7 +37,7 @@ export function StopRow({ stop, onMove, buttonRef }: StopRowProps) {
   const state = markState(journal, type, record.id);
   return (
     <li className="group flex items-stretch">
-      <Link to={{ name: 'record', plate, type, id: record.id }} className="flex min-h-touch min-w-0 flex-1 pl-margin active:bg-paper-alt">
+      <Link to={{ name: 'record', plate, type, id: record.id }} className={`flex min-h-touch min-w-0 flex-1 ${onMove ? 'pl-margin' : 'px-margin'} active:bg-paper-alt`}>
         <span className="flex min-w-0 flex-1 items-start gap-inline border-b border-divider py-3 group-last:border-b-0">
           <span className="shrink-0">
             <StateCircle state={state} size="min-h-pin min-w-pin">
@@ -53,12 +54,14 @@ export function StopRow({ stop, onMove, buttonRef }: StopRowProps) {
           </span>
         </span>
       </Link>
-      <div className="flex shrink-0 pr-margin">
-        <div className="flex items-center border-b border-divider pl-inline group-last:border-b-0">
-          <MoveButton step={-1} label={strings.itinerary.moveUp(name)} disabled={number === 1} onMove={onMove} ref={buttonRef(-1)} />
-          <MoveButton step={1} label={strings.itinerary.moveDown(name)} disabled={isLast} onMove={onMove} ref={buttonRef(1)} />
+      {onMove ? (
+        <div className="flex shrink-0 pr-margin">
+          <div className="flex items-center border-b border-divider pl-inline group-last:border-b-0">
+            <MoveButton step={-1} label={strings.itinerary.moveUp(name)} disabled={number === 1} onMove={onMove} ref={buttonRef(-1)} />
+            <MoveButton step={1} label={strings.itinerary.moveDown(name)} disabled={isLast} onMove={onMove} ref={buttonRef(1)} />
+          </div>
         </div>
-      </div>
+      ) : null}
     </li>
   );
 }
