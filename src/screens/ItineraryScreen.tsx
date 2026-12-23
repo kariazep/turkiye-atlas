@@ -1,9 +1,10 @@
-import { useCallback, useLayoutEffect, useRef, useState, type Ref } from 'react';
+import { useCallback, useLayoutEffect, useRef, useState, type MouseEvent, type Ref } from 'react';
 import { chipClass } from '../components/Chip';
 import { useMapZoom } from '../components/map/useMapZoom';
 import { Picker } from '../components/Picker';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
 import { useCloseGuard } from '../components/useCloseGuard';
+import { useTapGuard } from '../components/useTapGuard';
 import { ViewToggle } from '../components/ViewToggle';
 import { stopIndex, stopsOf, type Stop } from '../data/atlas/stops';
 import { legsOf, linkParts, orderStops } from '../lib/itinerary';
@@ -86,6 +87,11 @@ export function ItineraryScreen() {
   // satır haritada kapandıysa görünüm düğmesine.
   const moveButtons = useRef(new Map<string, HTMLButtonElement>());
   const moved = useRef<{ key: string; step: Step } | null>(null);
+  // Sırayı en son değiştiren işlem bir taşımaysa taşınan durak.
+  const lastMoved = useRef<string | null>(null);
+  useLayoutEffect(() => {
+    lastMoved.current = moved.current?.key ?? null;
+  }, [mapContext]);
   useLayoutEffect(() => {
     if (moved.current === null) {
       return;
@@ -101,6 +107,19 @@ export function ItineraryScreen() {
       moveButtons.current.set(id, node);
     } else {
       moveButtons.current.delete(id);
+    }
+  };
+
+  // Duraklar değişince satırlar ve alttaki düğmeler kayar: çift dokunuşun ikincisi parmağın altına gelene işlemesin.
+  // Taşınan durağın düğmeleri parmağın altından gitmiştir; onlara dokunuş bilerektir, arka arkaya taşınabilir.
+  const isArmed = useTapGuard(mapContext, now, false);
+  const isOnMoved = (target: Node) =>
+    ([-1, 1] as const).some((step) => moveButtons.current.get(`${lastMoved.current} ${step}`)?.contains(target));
+  const guardTap = (event: MouseEvent) => {
+    if (event.detail !== 0 && !isArmed() && !isOnMoved(event.target as Node)) {
+      // Bağlantıyı tarayıcı da açmasın.
+      event.preventDefault();
+      event.stopPropagation();
     }
   };
 
@@ -127,7 +146,7 @@ export function ItineraryScreen() {
           <h1 className="font-serif text-title font-semibold text-ink">{text.title}</h1>
         </ScreenHeader>
         {ready ? (
-          <>
+          <div onClickCapture={guardTap}>
             {hasStops ? (
               <>
                 <div className="flex flex-wrap items-end gap-x-inline gap-y-3 px-margin pb-5">
@@ -181,7 +200,7 @@ export function ItineraryScreen() {
               ) : null}
             </div>
             {hasStops ? <p className="px-margin pt-4 pb-margin font-sans text-meta text-ink-muted">{text.straightLine}</p> : null}
-          </>
+          </div>
         ) : null}
       </Screen>
       {sheetOpen ? (

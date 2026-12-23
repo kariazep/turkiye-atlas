@@ -7,6 +7,7 @@ import { Picker } from '../components/Picker';
 import { RecordIcon, recordKindName } from '../components/RecordIcon';
 import { RecordRow } from '../components/RecordRow';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
+import { useTapGuard } from '../components/useTapGuard';
 import { ViewToggle } from '../components/ViewToggle';
 import { sortByName } from '../data/atlas/lookup';
 import { DEFAULT_FILTERS, NEARBY_KINDS, NEARBY_STATUSES, matchesNearby } from '../data/atlas/nearby';
@@ -38,6 +39,7 @@ import { listTags, withVisitsMeta } from './recordText';
 
 const TEXT_BUTTON = 'min-h-touch font-sans text-body font-semibold text-accent';
 
+const now = () => Date.now();
 const provinceName = (plate: number) => provinces[plate - 1].name;
 const provincesByName = sortByName(provinces);
 // "İl seç" seçeneğinin değeri.
@@ -190,8 +192,17 @@ function ChainRow({ chain, onChange }: { chain: readonly number[]; onChange: (ch
   };
   const suggested = suggestChain(chain[0], chain[chain.length - 1]);
   const isSuggested = suggested.join() === chain.join();
+  // Zincir değişince çipler kayar: çift dokunuşun ikincisi, parmağın altına gelen başka ile işlemesin.
+  const isArmed = useTapGuard(chain.join(), now, false);
   return (
-    <div className="flex flex-col gap-3 px-margin pb-4">
+    <div
+      onClickCapture={(event) => {
+        if (event.detail !== 0 && !isArmed()) {
+          event.stopPropagation();
+        }
+      }}
+      className="flex flex-col gap-3 px-margin pb-4"
+    >
       <ol aria-label={strings.corridor.chainLabel} className="flex flex-wrap items-center gap-2">
         {chain.map((plate, index) => (
           <li key={plate} className="max-w-full">
@@ -306,6 +317,7 @@ function CorridorRow({ item: { entry, offKm, alongKm }, linkRef }: { item: Corri
         visitCount(journal, type, record.id),
         strings.corridor.rowMeta(Math.round(alongKm), formatDistance(offKm), recordKindName(entry)),
       )}
+      wrapMeta
       text={record.why}
       markable
       linkRef={linkRef}

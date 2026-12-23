@@ -74,7 +74,7 @@ Bir parça yalnızca bilgisi varsa görünür. “Nerede yenir”, “Ne yenir�
 - **Geri al**: işaretleme, ziyaret ekleme ya da silme ve istek değişikliğinden sonra altta 6 saniye “Geri al” çubuğu durur; işaret sayfası açıksa süre sayfa kapanınca başlar. Yalnızca son işlem geri alınır.
 
 ## Yakınımda ve konum izni
-- “Konumu kullan”a dokununca Android izin sorar; “Uygulamayı kullanırken”i seç. Konum yalnızca uygulama açıkken, mesafeleri hesaplamak ve yerini haritada göstermek için kullanılır.
+- “Konumu kullan”a dokununca Android izin sorar; “Uygulamayı kullanırken”i seç. Konum yalnızca uygulama açıkken kullanılır; mesafeler, haritadaki yerin, Rotam'ın sırası ve Yol üstü'nün ilk “Nereden” ili ondan bulunur.
 - Mesafeler kuş uçuşudur. İl sayfasında Gezilecek ve Mekânlar, konum alındıysa yakından uzağa, alınmadıysa ada göre açılır; “Sırala” ile değiştirirsin. Konumu yalnızca Yakınımda ister; Rotam ve Yol üstü orada alınmış konumu kullanır, kendileri istemez.
 - İnternet yokken de çalışır; telefon konumu uydudan alır. Kapalı alanda bu 30 saniyeyi bulabilir; açık havada “Yeniden dene”ye dokun.
 
@@ -122,7 +122,7 @@ Ayarlar'daki “YARDIM” bölümünden açılır.
 - 1.9.0 ilk açılışta eski defterini yeni biçime çevirir; önce eski dosyanın birebir kopyasını telefonda, uygulamanın kendi klasöründe saklar. Uygulamayı silersen bu kopya da silinir; yedeğin yerini tutmaz.
 
 ## Uygulamanın saklamadıkları
-Konumun saklanmaz, yalnızca o anki sıralama ve harita için bellekte durur. Süzgeçler, sıralama, ilçe seçimin, “Harita” görünümü, haritadaki yaklaşma, Harita sekmesinde seçtiğin il ve Yol üstü seçimlerin uygulama kapanınca unutulur; yeniden açınca “Liste” gelir. Aramalardan yalnızca sonuç açtığın ya da arama tuşuna bastığın son 8'i telefonda kalır; Ara'daki “Temizle” ile silinir, yedek dosyasına girmez. Rotan telefonda kalır, uygulamayı kapatınca silinmez; ama yedeğe girmez ve uygulamayı silersen gider. Hesap, reklam ya da analitik yok; uygulamanın internet izni de yok.
+Konumun saklanmaz, yalnızca uygulama açıkken bellekte durur. Süzgeçler, sıralama, ilçe seçimin, “Harita” görünümü, haritadaki yaklaşma, Harita sekmesinde seçtiğin il ve Yol üstü seçimlerin uygulama kapanınca unutulur; yeniden açınca “Liste” gelir. Aramalardan yalnızca sonuç açtığın ya da arama tuşuna bastığın son 8'i telefonda kalır; Ara'daki “Temizle” ile silinir, yedek dosyasına girmez. Rotan telefonda kalır, uygulamayı kapatınca silinmez; ama yedeğe girmez ve uygulamayı silersen gider. Hesap, reklam ya da analitik yok; uygulamanın internet izni de yok.
 
 ## Sorun olursa
 - “Kaydedilemedi.” çubuğu çıkarsa “Yeniden dene”ye dokun; sürerse hemen yedek al.

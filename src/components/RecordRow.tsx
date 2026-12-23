@@ -23,7 +23,8 @@ interface RecordRowProps {
   extra?: string;
   // Sağda durum dairesi gösterilsin mi (yalnızca kayıt rotasında).
   markable?: boolean;
-  // Ek bilgi tek satırda kesilmek yerine alt satıra geçsin (Defterim: tarih ve puan her zaman okunur).
+  // Ek bilgi tek satırda kesilmek yerine alt satıra geçsin (Defterim'de tarih ve puan, Yol üstü'nde uzaklıklar ve tür
+  // her zaman okunur).
   wrapMeta?: boolean;
   // Satır açılırken, ekran değişmeden hemen önce.
   onOpen?: () => void;

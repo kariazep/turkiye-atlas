@@ -261,6 +261,31 @@ describe('sırayı değiştirme', () => {
     expect(focused()).toBe(up(SAMPLE.palu));
   });
 
+  it('hızlı çift dokunuşta yalnızca ilk dokunuş işler: düğmenin yerine kayan öteki durak taşınmaz, klavye beklemez', async () => {
+    await start({ route: { stops: FROM_FIRST } });
+    const once = namesOf([SAMPLE.harput, SAMPLE.keban, SAMPLE.buzluk, SAMPLE.hazar]);
+    await tap(up(SAMPLE.keban));
+    expect(order().slice(0, 4)).toEqual(once);
+    // Keban'ın düğmesinin yerinde artık Buzluk Mağarası'nınki vardır.
+    const next = named('BUTTON', up(SAMPLE.buzluk));
+    await press(next, 'yerine kayan düğme');
+    expect(order().slice(0, 4)).toEqual(once);
+    await act(async () => void next?.dispatch('click', true, 0));
+    expect(order()).toEqual(namesOf(FROM_FIRST));
+  });
+
+  it('aynı durak arka arkaya iki basamak taşınır, beklemek gerekmez', async () => {
+    await start({ route: { stops: FROM_FIRST } });
+    await tap(up(SAMPLE.keban));
+    await press(named('BUTTON', up(SAMPLE.keban)), 'aynı durak');
+    expect(order().slice(0, 3)).toEqual(namesOf([SAMPLE.keban, SAMPLE.harput, SAMPLE.buzluk]));
+    // Sıra başka bir işlemle değişince ayrıcalık biter.
+    await tap(text.sort);
+    const sorted = order();
+    await press(named('BUTTON', down(SAMPLE.keban)), 'sıralamadan hemen sonra');
+    expect(order()).toEqual(sorted);
+  });
+
   it('"Yeniden sırala" en kısa sıraya döner ve elle işaretini kaldırır', async () => {
     const { saved } = await start({ route: { stops: [SAMPLE.harput, SAMPLE.golan, SAMPLE.keban, SAMPLE.palu, SAMPLE.hazar, SAMPLE.buzluk], manual: true } });
     await tap(text.sort);
@@ -606,6 +631,13 @@ describe('harita görünümü', () => {
     expect(named('UL', selectedListLabel)).toBeUndefined();
     expect(marks()).toContain('2. durak: Keban Barajı');
     expect(focused()).toBe(MAP);
+    // Satır kapanınca alttaki düğmeler yukarı kayar: çift dokunuşun ikincisi bağlantıyı ya da sayfayı açmaz.
+    const link = nodes('A').find((node) => node.textContent === text.openInMaps);
+    expect(link?.dispatch('click').defaultPrevented).toBe(true);
+    await press(named('BUTTON', text.addStops), text.addStops);
+    expect(sheet()).toBeUndefined();
+    later();
+    expect(link?.dispatch('click').defaultPrevented).toBe(false);
   });
 
   it('yaklaşma durak listesine bağlıdır: liste görünümünde değişip geri alınan sıra da onu boşaltır', async () => {

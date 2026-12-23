@@ -58,12 +58,14 @@ const locate = vi.fn();
 const check = vi.fn();
 let cleanup: (() => void)[] = [];
 beforeEach(() => {
+  vi.useFakeTimers({ now: new Date(2026, 11, 23, 12), toFake: ['Date'] });
   candidates.only = null;
 });
 afterEach(() => {
   cleanup.forEach((run) => run());
   cleanup = [];
   vi.restoreAllMocks();
+  vi.useRealTimers();
 });
 
 function Host() {
@@ -136,7 +138,11 @@ const press = (node: FakeNode | undefined, what: string) =>
     node?.focus();
     node?.dispatch('click');
   });
-const tap = (name: string) => press(named('button', name), name);
+// Ayrı bir dokunuş: öncekinin çift dokunuş koruması geçmiştir.
+const tap = (name: string) => {
+  vi.setSystemTime(Date.now() + 1000);
+  return press(named('button', name), name);
+};
 const chip = (group: string, name: string) =>
   press(page.descendants().find((node) => nameOf(node) === group)?.childNodes.find((node) => node.textContent === name), name);
 
@@ -248,6 +254,18 @@ describe('zincir satırı', () => {
     expect(focused()).toBe('Elazığ');
   });
 
+  it('hızlı çift dokunuş tek il çıkarır: yerine kayan çip ve "Öneriye dön" ikinci dokunuşu almaz, klavye beklemez', async () => {
+    start({ choices: EAST });
+    const once = SUGGESTED.filter((name) => name !== 'Malatya');
+    await tap(text.removeProvince('Malatya'));
+    const next = named('button', text.removeProvince('Sivas'));
+    await press(next, 'yerine kayan çip');
+    await press(named('button', 'Öneriye dön'), 'Öneriye dön');
+    expect(chainNames()).toEqual(once);
+    await act(async () => void next?.dispatch('click', true, 0));
+    expect(chainNames()).toEqual(once.filter((name) => name !== 'Sivas'));
+  });
+
   it('"İl ekle" zincirde olmayan illeri sunar; il en az uzatan yere girer, liste başa döner', async () => {
     start({ choices: EAST });
     expect(optionsOf(text.addProvince)).toHaveLength(1 + 81 - SUGGESTED.length);
@@ -343,6 +361,9 @@ describe('liste', () => {
     start({ choices: EAST });
     const row = rows().find((node) => node.textContent.includes(ROW.name));
     expect(row?.textContent).toContain(ROW.meta);
+    // Uzun ek bilgi kesilmez, alt satıra geçer.
+    const meta = row?.descendants().find((node) => node.nodeName === 'SPAN' && node.textContent === ROW.meta);
+    expect(meta?.attributes.get('class')).not.toContain('truncate');
     expect(row?.descendants().some((node) => node.nodeName === 'BUTTON' && nameOf(node).startsWith(ROW.name))).toBe(true);
     expect(row?.querySelector('svg')).not.toBeNull();
     const malatya = named('ul', text.groupListLabel('Malatya'));
