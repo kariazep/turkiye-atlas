@@ -15,10 +15,10 @@ import {
   EMPTY_JOURNAL,
   addVisit,
   createList,
-  createOwn,
+  createOwnMany,
   createTrip,
   deleteList,
-  deleteOwn,
+  deleteOwnMany,
   deleteRanking,
   deleteTrip,
   entryKey,
@@ -131,6 +131,11 @@ export interface JournalController {
   updateOwn(type: OwnType, id: string, info: OwnPlace): void;
   // Yerle birlikte ziyaretleri, isteği, listelerdeki, sıralamalardaki ve rotalardaki yeri de silinir.
   deleteOwn(type: OwnType, id: string): void;
+  // Hepsini tek değişiklikte ekler; anahtarlarını ("yer:k…") verilen sırayla döndürür. Biri bile eklenemiyorsa
+  // hiçbirini eklemez, undefined döndürür.
+  createOwnMany(type: OwnType, infos: readonly OwnPlace[]): string[] | undefined;
+  // Anahtarlarıyla tek değişiklikte siler; kendi yerin olmayan anahtar atlanır.
+  deleteOwnMany(keys: readonly string[]): void;
   // Kapsamın sırasını yazar (boş sıra siler) ve siler; kapsam rankedScopes.ts'ten gelir.
   setRanking(scope: string, keys: readonly string[]): void;
   deleteRanking(scope: string): void;
@@ -275,20 +280,38 @@ export function createJournalController({
     return scope?.key === key && scope.index === index ? state.undoable : null;
   }
 
-  // Yeni gezi, liste ya da kendi yerin: kimliği anın kendisinden çıkar; eklenmediyse undefined.
-  function create(prefix: 'g' | 'l' | 'k', add: (journal: Journal, id: string) => Journal): string | undefined {
+  // Yeni gezi, liste ya da kendi yerlerin: kimlikleri anın kendisinden, ardışık çıkar; eklenmediyse undefined.
+  function create(prefix: 'g' | 'l' | 'k', count: number, add: (journal: Journal, ids: readonly string[]) => Journal): string[] | undefined {
     if (!ready()) {
       return undefined;
     }
     // Aynı anda silinip yeniden açılanın kimliği de yenidir: silinen kimlik rotada ya da yedekte duruyor olabilir.
-    const id = newId(state.journal, prefix, Math.max(now().getTime(), (lastIds[prefix] ?? 0) + 1));
-    const next = add(state.journal, id);
+    const time = now().getTime();
+    let last = lastIds[prefix] ?? 0;
+    const ids = Array.from({ length: count }, () => {
+      const id = newId(state.journal, prefix, Math.max(time, last + 1));
+      last = parseInt(id.slice(1), 36);
+      return id;
+    });
+    const next = add(state.journal, ids);
     if (next === state.journal) {
       return undefined;
     }
-    lastIds[prefix] = parseInt(id.slice(1), 36);
+    lastIds[prefix] = last;
     change(next, false);
-    return id;
+    return ids;
+  }
+
+  function createOwnPlaces(type: OwnType, infos: readonly OwnPlace[]): string[] | undefined {
+    return create('k', infos.length, (journal, ids) =>
+      createOwnMany(journal, infos.map((info, index) => ({ key: entryKey(type, ids[index]), info }))),
+    );
+  }
+
+  function deleteOwnPlaces(keys: readonly string[]) {
+    if (ready()) {
+      change(deleteOwnMany(state.journal, keys), false);
+    }
   }
 
   async function flush(): Promise<Journal | null> {
@@ -402,7 +425,7 @@ export function createJournalController({
     },
 
     createTrip(input) {
-      return create('g', (journal, id) => createTrip(journal, id, input));
+      return create('g', 1, (journal, [id]) => createTrip(journal, id, input))?.[0];
     },
 
     updateTrip(id, info) {
@@ -424,7 +447,7 @@ export function createJournalController({
     },
 
     createList(input) {
-      return create('l', (journal, id) => createList(journal, id, input));
+      return create('l', 1, (journal, [id]) => createList(journal, id, input))?.[0];
     },
 
     updateList(id, info) {
@@ -446,7 +469,7 @@ export function createJournalController({
     },
 
     createOwn(type, info) {
-      return create('k', (journal, id) => createOwn(journal, entryKey(type, id), info));
+      return createOwnPlaces(type, [info])?.[0];
     },
 
     updateOwn(type, id, info) {
@@ -456,10 +479,14 @@ export function createJournalController({
     },
 
     deleteOwn(type, id) {
-      if (ready()) {
-        change(deleteOwn(state.journal, entryKey(type, id)), false);
-      }
+      deleteOwnPlaces([entryKey(type, id)]);
     },
+
+    createOwnMany(type, infos) {
+      return createOwnPlaces(type, infos)?.map((id) => entryKey(type, id));
+    },
+
+    deleteOwnMany: deleteOwnPlaces,
 
     setRanking(scope, keys) {
       if (ready()) {
