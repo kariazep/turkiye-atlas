@@ -372,10 +372,10 @@ describe('Yakınımda: tür ve durum çipleri', () => {
     [`mekan:${wishedVenue.entry.record.id}`]: { wish: '2026-12-04' },
   };
 
-  it('iki grup yarıçapın altında, adlarıyla ve yarıçap çiplerinin görünümüyle çizilir; açılışta "Hepsi" seçili', () => {
+  it('iki grup yarıçapın altında, görünüm düğmesinin üstünde, adlarıyla ve yarıçap çiplerinin görünümüyle çizilir; açılışta "Hepsi" seçili', () => {
     const main = draw(openLocation(), openJournal());
     const groups = [...main.matchAll(/role="group" aria-label="([^"]*)"/g)].map((m) => m[1]);
-    expect(groups).toEqual(['Yarıçap', 'Tür', 'Durum']);
+    expect(groups).toEqual(['Yarıçap', 'Tür', 'Durum', 'Görünüm']);
     for (const [group, options] of [
       ['Tür', KINDS],
       ['Durum', STATUSES],

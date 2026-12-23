@@ -1,9 +1,11 @@
-import { useRef } from 'react';
+import { useEffect, useRef, type RefObject } from 'react';
 import { Chip, ChipGroup } from '../components/Chip';
 import { EmptyArt } from '../components/EmptyArt';
+import { MapView } from '../components/MapView';
 import { RecordIcon } from '../components/RecordIcon';
 import { RecordRow } from '../components/RecordRow';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
+import { ViewToggle } from '../components/ViewToggle';
 import {
   filterNearby,
   nearbyRecords,
@@ -15,7 +17,7 @@ import {
 import { provinces } from '../data/provinces';
 import { recordOfTheDay, type DiscoverRecord } from '../lib/discover';
 import { formatDistance } from '../lib/distance';
-import { todayIso, visitCount } from '../lib/journal/model';
+import { entryKey, todayIso, visitCount } from '../lib/journal/model';
 import { useJournal } from '../lib/journal/react';
 import {
   COARSE_ACCURACY_M,
@@ -26,6 +28,10 @@ import {
   type LocationPosition,
 } from '../lib/location/controller';
 import { useLocation, type LocationApi } from '../lib/location/react';
+import { toMapItems } from '../lib/map/items';
+import { NEARBY_FRAME, nearbyBaseBox } from '../lib/map/nearby';
+import { syncZoom } from '../lib/map/zoom';
+import { useMapView } from '../lib/mapViewState';
 import { Link } from '../lib/navigation';
 import { PROVINCES_ROUTE, sectionForType, type Route } from '../lib/route';
 import { formatClockTr } from '../lib/turkish';
@@ -45,6 +51,12 @@ function provinceName(plate: number): string {
 function recordRoute(entry: NearbyRecord | DiscoverRecord): Route {
   return { name: 'record', plate: entry.plate, type: entry.type, id: entry.record.id };
 }
+
+const itemKey = ({ entry: { type, record } }: NearbyItem) => entryKey(type, record.id);
+
+// Haritanın bellekteki kimliği ve kayıtlarını seçen her şey: biri değişince yaklaşma ve seçim boşalır.
+const MAP_ID = 'yakinimda';
+const mapContext = (radiusKm: number, { kind, status }: NearbyFilters) => `${radiusKm}/${kind}/${status}`;
 
 // "Yakınımda": konuma en yakın yer ve mekânlar, il sınırına bakılmadan. Üst düzey ekran; geri düğmesi yok.
 export function NearbyScreen() {
@@ -116,12 +128,23 @@ interface NearbyListProps {
 }
 
 function NearbyList({ location, position, items, onResetFilters }: NearbyListProps) {
-  const { journal } = useJournal();
-  const today = todayIso(new Date());
+  const { nearbyView, setNearbyView, zooms, setZoom } = useMapView();
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const showsMap = nearbyView === 'map' && items.length > 0;
+  const zoom = zooms[MAP_ID];
+  // Harita çizilmezken de yarıçap ve çip değişimi yaklaşmayı boşaltır; değer geri alınınca eskisi dirilmesin.
+  useEffect(() => {
+    if (!showsMap && zoom !== undefined) {
+      setZoom(MAP_ID, syncZoom(zoom, mapContext(location.radiusKm, location.filters), items.map(itemKey)));
+    }
+  });
   return (
     <>
       <RadiusPicker location={location} />
       <FilterPicker location={location} />
+      <div className="px-margin pb-4">
+        <ViewToggle value={nearbyView} onChange={setNearbyView} ref={toggleRef} />
+      </div>
       <PositionLine location={location} position={position} />
       {items.length === 0 ? (
         isDefaultFilters(location.filters) ? (
@@ -129,26 +152,12 @@ function NearbyList({ location, position, items, onResetFilters }: NearbyListPro
         ) : (
           <EmptyFiltered onReset={onResetFilters} />
         )
+      ) : showsMap ? (
+        <NearbyMap location={location} position={position} items={items} toggleRef={toggleRef} />
       ) : (
         <ul aria-label={strings.nearby.listLabel} className="border-t border-divider">
-          {items.map(({ entry, distanceKm }) => (
-            <RecordRow
-              key={`${entry.type}:${entry.record.id}`}
-              to={recordRoute(entry)}
-              name={entry.record.name}
-              icon={<RecordIcon found={entry} />}
-              tags={listTags(entry, today)}
-              meta={withVisitsMeta(
-                visitCount(journal, entry.type, entry.record.id),
-                strings.nearby.rowMeta(
-                  formatDistance(distanceKm),
-                  provinceName(entry.plate),
-                  strings.sections[sectionForType(entry.type)],
-                ),
-              )}
-              text={entry.record.why}
-              markable
-            />
+          {items.map((item) => (
+            <NearbyRow key={itemKey(item)} item={item} />
           ))}
         </ul>
       )}
@@ -156,6 +165,56 @@ function NearbyList({ location, position, items, onResetFilters }: NearbyListPro
         <p className="font-sans text-meta text-ink-muted">{strings.nearby.straightLine}</p>
       </footer>
     </>
+  );
+}
+
+// Listenin satırı; haritada seçili kayıt da budur.
+function NearbyRow({ item: { entry, distanceKm } }: { item: NearbyItem }) {
+  const { journal } = useJournal();
+  return (
+    <RecordRow
+      to={recordRoute(entry)}
+      name={entry.record.name}
+      icon={<RecordIcon found={entry} />}
+      tags={listTags(entry, todayIso(new Date()))}
+      meta={withVisitsMeta(
+        visitCount(journal, entry.type, entry.record.id),
+        strings.nearby.rowMeta(
+          formatDistance(distanceKm),
+          provinceName(entry.plate),
+          strings.sections[sectionForType(entry.type)],
+        ),
+      )}
+      text={entry.record.why}
+      markable
+    />
+  );
+}
+
+interface NearbyMapProps {
+  location: LocationApi;
+  position: LocationPosition;
+  items: NearbyItem[];
+  toggleRef: RefObject<HTMLButtonElement | null>;
+}
+
+// Listedeki kayıtların haritası. Konumu ekran verir; harita konum istemez, yenilemez.
+function NearbyMap({ location: { radiusKm, filters }, position, items, toggleRef }: NearbyMapProps) {
+  const points = toMapItems(items.map(({ entry }) => entry.record), ({ id }) => id).items;
+  return (
+    <MapView
+      mapId={MAP_ID}
+      contextKey={mapContext(radiusKm, filters)}
+      entries={items.map((item) => ({ ...item, plate: item.entry.plate, found: item.entry }))}
+      renderRow={(item) => <NearbyRow item={item} />}
+      baseBox={nearbyBaseBox(position, points)}
+      frame={NEARBY_FRAME}
+      ground={{ type: 'auto' }}
+      baseButton={{ label: strings.mapView.showAll }}
+      circle={{ center: position, radiusKm }}
+      position={position}
+      returnFocusRef={toggleRef}
+    />
   );
 }
 

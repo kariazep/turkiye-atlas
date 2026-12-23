@@ -122,14 +122,19 @@ interface World {
   // Harita sekmesinde seçili il.
   mapProvince?: number;
   view?: 'visited' | 'wished';
+  // Yakınımda'da harita seçili.
+  nearbyMap?: boolean;
   sheet?: SheetTarget;
 }
 
-function draw(node: ReactNode, { journal = withJournal, prefs, location = IDLE_STATE, search = {}, province = {}, mapProvince, view, sheet }: World = {}) {
+function draw(node: ReactNode, { journal = withJournal, prefs, location = IDLE_STATE, search = {}, province = {}, mapProvince, view, nearbyMap = false, sheet }: World = {}) {
   const viewStore = createJournalViewStore();
   if (view) {
     viewStore.setSection(view);
   }
+  const mapView = createMapViewStore();
+  mapView.setNearbyView(nearbyMap ? 'map' : 'list');
+  mapView.setMapProvince(mapProvince ?? null);
   const provinceView = createProvinceViewStore();
   for (const section of ['gezilecek', 'lezzetler'] as const) {
     if (province.sort) {
@@ -137,8 +142,6 @@ function draw(node: ReactNode, { journal = withJournal, prefs, location = IDLE_S
     }
     provinceView.setDistrict(elazig.plate, section, province.district ?? null);
   }
-  const mapView = createMapViewStore();
-  mapView.setMapProvince(mapProvince ?? null);
   const store = createSearchStore({ ...search, filters: { ...DEFAULT_ATLAS_FILTERS, ...search.filters } });
   return parseMarkup(
     renderToStaticMarkup(
@@ -217,6 +220,7 @@ const SCREENS: Record<Route['name'], Case[]> = {
       draw(<NearbyScreen />, { location: { ...IDLE_STATE, status } }),
     ]),
     ['konum var', draw(<NearbyScreen />, { location: located() })],
+    ['harita', draw(<NearbyScreen />, { location: located(), nearbyMap: true })],
     ['konum yenilenemedi', draw(<NearbyScreen />, { location: located({ status: 'error' }) })],
     ['süzgeçli', draw(<NearbyScreen />, { location: located({ filters: { kind: 'mekan', status: 'unvisited' } }) })],
     ['süzgeçle boş', draw(<NearbyScreen />, { journal: emptyJournal, location: located({ filters: { kind: 'all', status: 'wished' } }) })],
@@ -462,6 +466,7 @@ describe('taranan ekranlar', () => {
       expect(texts(`nearby: ${state}`, 'p'), state).toContain(strings.discover.dailyLabel);
     }
     expect(texts('nearby: süzgeçle boş', 'button')).toContain(strings.search.resetFilters);
+    expect(texts('nearby: harita', 'p')).toEqual(expect.arrayContaining([expect.stringMatching(/^\d+ KAYIT · \d+ İŞARET$/)]));
     expect(texts('search: süzgeçle sonuç yok', 'button')).toContain(strings.search.resetFilters);
     expect(texts('journal: kaydetme hatası', 'button')).toContain(strings.journal.retrySave);
     expect(texts('journal: geri al çubuğu', 'button')).toContain(strings.undo.action);

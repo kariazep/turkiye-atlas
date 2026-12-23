@@ -7,6 +7,7 @@ import { chipClass } from '../components/Chip';
 import { FilterSheet } from '../components/FilterSheet';
 import { MarkSheetActionsContext, type MarkSheetActions } from '../components/markSheetContext';
 import { startVisit } from '../components/markSheetLogic';
+import { ViewToggle } from '../components/ViewToggle';
 import { getAtlas } from '../data/atlas/lookup';
 import type { AtlasFile } from '../data/atlas/types';
 import { provinces, type Province } from '../data/provinces';
@@ -413,12 +414,15 @@ describe('ortak çip görünümü', () => {
         <LocationProvider initialState={located}>
           <NearbyScreen />
         </LocationProvider>,
-        // Yarıçap, tür (3) ve durum (3).
+        // Yarıçap, tür (3) ve durum (3); görünüm düğmesi çip değildir, aşağıda ayrılır.
         RADIUS_OPTIONS.length + 6,
       ],
     ];
+    const toggle = renderToStaticMarkup(<ViewToggle value="list" onChange={noop} />);
+    expect(toggle.match(/<button /g)).toHaveLength(2);
+    expect(render(cases[2][0], controller).split(toggle)).toHaveLength(2);
     for (const [node, count, surface] of cases) {
-      const tags = [...render(node, controller).matchAll(/<button [^>]*aria-pressed="(true|false)"[^>]*>/g)];
+      const tags = [...render(node, controller).replace(toggle, '').matchAll(/<button [^>]*aria-pressed="(true|false)"[^>]*>/g)];
       expect(tags).toHaveLength(count);
       for (const [tag, pressed] of tags) {
         expect(tag).toContain(`class="${chipClass(pressed === 'true', surface)}"`);

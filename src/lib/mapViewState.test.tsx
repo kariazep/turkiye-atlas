@@ -43,6 +43,21 @@ describe('harita görünümü deposu', () => {
     expect(store.getState()).toMatchObject({ sectionViews: { gezilecek: 'list', mekanlar: 'map' }, mapProvince: null });
   });
 
+  it('Yakınımda\'nın görünümü açılışta listedir; aynı seçim yeniden yazılınca haber vermez, yaklaşmaya dokunmaz', () => {
+    const store = createMapViewStore();
+    const listener = vi.fn();
+    const zoom = emptyZoom('a');
+    store.setZoom('bir', zoom);
+    store.subscribe(listener);
+    store.setNearbyView('list');
+    expect(listener).not.toHaveBeenCalled();
+    store.setNearbyView('map');
+    store.setNearbyView('map');
+    expect(listener).toHaveBeenCalledTimes(1);
+    expect(store.getState()).toEqual({ ...INITIAL_MAP_VIEW, zooms: { bir: zoom }, nearbyView: 'map' });
+    expect(createMapViewStore().getState().nearbyView).toBe('list');
+  });
+
   it('sağlayıcı olmadan boş depo gibi çalışır', () => {
     const Names = () => <p>{Object.keys(useMapView().zooms).join(' ')}</p>;
     expect(renderToStaticMarkup(<Names />)).toBe('<p></p>');

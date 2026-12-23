@@ -73,8 +73,30 @@ describe('harita föyü', () => {
     expect(svg).not.toMatch(/var\(|class=|undefined|NaN/);
   });
 
+  // Ekranın kayıt işlevi Vite ile yüklenir; bütün testler aynı anda koşarken bu birkaç saniye sürebilir.
+  const SLOW = 30_000;
+  const near = ['--near', '38.6667,39.2167'];
+
+  it('Yakınımda haritasını ekranın kayıtlarıyla çizer: konum noktası, yarıçap dairesi, il çokgenleri', { timeout: SLOW }, () => {
+    const svg = sheet(...near, '--radius', '100');
+    for (const text of ['70 KAYIT · 14 İŞARET', '<ellipse ', `fill="${paletteOf('light').accent}"`, '>Elazığ<', '>Malatya<']) {
+      expect(svg).toContain(text);
+    }
+    expect(svg).not.toMatch(/undefined|NaN/);
+  });
+
+  it('Yakınımda haritasında yarıçap verilmezse 20 km; dosyası olan ilin ilçe çizimi kullanılır', { timeout: SLOW }, () => {
+    const d = 'M560 200L600 200L600 230Z';
+    const sample = { plate: 23, source: 'x', osmBase: 'x', outline: d, districts: [{ name: 'Örnek İlçe', d, lx: 710, ly: 260 }] };
+    writeFileSync(join(folder, '23.json'), JSON.stringify(sample));
+    const svg = sheet(...near, '--districts', folder);
+    expect(svg).toContain('24 KAYIT · 6 İŞARET');
+    expect(svg).toContain(`d="${d}"`);
+  });
+
   it('bilinmeyen il ya da bölümde kullanımını söyler', () => {
-    for (const args of [['99'], ['23', 'lezzetler'], ['23', '--theme', 'mavi']]) {
+    const mixed = [['23', '--radius', '5'], ['23', '--neighbors', '--district', 'Palu'], [...near, '--neighbors'], [...near, '--district', 'Palu']];
+    for (const args of [['99'], ['99', '--neighbors'], ['23', 'lezzetler'], ['23', '--theme', 'mavi'], ['--near', '38.6'], ['--near', '38.6,39.2', '--radius', 'x'], ...mixed]) {
       expect(() => run(...args)).toThrow(/Kullanım: node scripts\/map-sheet\.ts/);
     }
   });
