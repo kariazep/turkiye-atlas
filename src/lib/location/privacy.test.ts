@@ -138,6 +138,7 @@ const PURE_MODULES = [
   '/src/screens/trips/UndatedSheet.tsx',
   '/src/screens/trips/TripRouteLink.tsx',
   '/src/screens/trips/tripText.ts',
+  '/src/screens/record/ClosedNote.tsx',
   '/src/screens/record/MapsButtons.tsx',
   '/src/screens/record/OwnRecord.tsx',
   '/src/screens/quiz/ProvinceShape.tsx',
@@ -228,6 +229,12 @@ describe('konum saklanmaz', () => {
   it('pasaport, istatistik, yıl özeti ve Defterim klasörlerindeki her dosya saf modüller listesindedir', () => {
     const paths = Object.keys(sources).filter((path) => /^\/src\/screens\/(?:journal|passport|year)\//.test(path));
     expect(paths.length).toBeGreaterThan(4);
+    expect(paths.filter((path) => !PURE_MODULES.includes(path))).toEqual([]);
+  });
+
+  it('liste, gezi ve yarışma klasörlerindeki her dosya ile kayıt sayfasının kendi yerin ve kapandı notu parçaları saf modüller listesindedir', () => {
+    const paths = Object.keys(sources).filter((path) => /^\/src\/screens\/(?:lists|quiz|trips)\/|^\/src\/screens\/record\/(?:Closed|List|Own)/.test(path));
+    expect(paths.length).toBeGreaterThan(12);
     expect(paths.filter((path) => !PURE_MODULES.includes(path))).toEqual([]);
   });
 

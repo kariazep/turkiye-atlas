@@ -1,8 +1,10 @@
 // Yakınımda, Ara ve Yol üstü: sonuç sayısının (ilk sayı dahil) ekran okuyucuya duyurulması, "Süzgeçleri sıfırla"dan ve aramayı temizledikten
-// sonraki odak. Geziler, Rotam ve Listelerim: dokunuştan sonra odağın yeri. Gerçek react-dom istemcisi küçük bir DOM taklidiyle çalışır; ekran okuyucunun okuyuşu telefonda denenir.
+// sonraki odak. Geziler, Rotam, Listelerim, kendi yerin, kapandı notu, sıralama ve yarışma: dokunuştan sonra odağın yeri. Gerçek react-dom istemcisi küçük bir DOM taklidiyle çalışır; ekran okuyucunun okuyuşu telefonda denenir.
 import { act, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { mount, page, type FakeNode } from './dom.testHelper';
+import { atlasByPlate } from '../data/atlas/index.ts';
+import { provinces } from '../data/provinces';
 import { readyState } from '../lib/journal/controller';
 import { EMPTY_JOURNAL, type Journal } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
@@ -15,8 +17,13 @@ import type { LocationSource } from '../lib/location/source';
 import { MapViewProvider, createMapViewStore } from '../lib/mapViewState';
 import { suggestChain } from '../lib/corridor';
 import { NavigationProvider, useNavigation } from '../lib/navigation';
+import { OwnDraftProvider } from '../lib/ownDrafts';
 import { EMPTY_PREFS } from '../lib/prefs/prefs';
 import { PrefsProvider } from '../lib/prefs/react';
+import { QUIZ_LENGTH } from '../lib/quiz';
+import type { QuizGame } from '../lib/quizGame';
+import { SAMPLE_ROUND, gameAtKind, optionFor, playedGame, sampleRandom } from '../lib/quizGame.testHelper';
+import { QuizProvider, createQuizStore } from '../lib/quizState';
 import { DEFAULT_ATLAS_FILTERS, type AtlasFilters } from '../lib/searchFilters';
 import { ROW_STEP, SearchProvider, createSearchStore } from '../lib/searchState';
 import { strings } from '../strings';
@@ -26,6 +33,10 @@ import { ItineraryScreen } from './ItineraryScreen';
 import { ListScreen } from './ListScreen';
 import { ListsScreen } from './ListsScreen';
 import { NearbyScreen } from './NearbyScreen';
+import { OwnPlaceScreen } from './OwnPlaceScreen';
+import { QuizScreen } from './QuizScreen';
+import { RankingScreen } from './RankingScreen';
+import { RecordScreen } from './RecordScreen';
 import { SearchScreen } from './SearchScreen';
 import { TripScreen } from './TripScreen';
 import { TripsScreen } from './TripsScreen';
@@ -242,7 +253,7 @@ describe('Ara: metin temizlendikten sonra odak', () => {
   });
 });
 
-describe('Geziler, Rotam ve Listelerim: dokunuştan sonra odağın yeri', () => {
+describe('dokunuştan sonra odağın yeri', () => {
   const TRIP = `#/gezi/${SAMPLE_TRIP_IDS.karadeniz}`;
   const LIST_ID = 'lmja3k9z0';
   const LIST = `#/liste/${LIST_ID}`;
@@ -252,6 +263,8 @@ describe('Geziler, Rotam ve Listelerim: dokunuştan sonra odağın yeri', () => 
   const LONG = journalWith({
     'yer:23-harput-kalesi': Array.from({ length: ROW_STEP + 5 }, (_, index) => new Date(Date.UTC(2026, 0, 1 + 2 * index)).toISOString().slice(0, 10)),
   });
+
+  const random = sampleRandom();
 
   function Current() {
     const { route } = useNavigation();
@@ -264,11 +277,19 @@ describe('Geziler, Rotam ve Listelerim: dokunuştan sonra odağın yeri', () => 
         return <ListScreen key={route.id} id={route.id} />;
       case 'itinerary':
         return <ItineraryScreen />;
+      case 'ranking':
+        return <RankingScreen kind={route} />;
+      case 'ownEdit':
+        return <OwnPlaceScreen target={{ type: route.type, id: route.id }} />;
+      case 'record':
+        return <RecordScreen province={provinces[route.plate - 1]} type={route.type} id={route.id} />;
+      case 'quiz':
+        return <QuizScreen random={random} />;
       default:
         return <TripsScreen />;
     }
   }
-  const open = (hash: string, journal: Journal) =>
+  const open = (hash: string, journal: Journal, game: QuizGame | null = null) =>
     cleanup.push(
       mount(
         <JournalProvider initialState={readyState(journal)}>
@@ -276,7 +297,11 @@ describe('Geziler, Rotam ve Listelerim: dokunuştan sonra odağın yeri', () => 
             <JournalViewProvider>
               <NavigationProvider>
                 <MarkSheetProvider>
-                  <Current />
+                  <OwnDraftProvider>
+                    <QuizProvider store={createQuizStore({ game })}>
+                      <Current />
+                    </QuizProvider>
+                  </OwnDraftProvider>
                 </MarkSheetProvider>
               </NavigationProvider>
             </JournalViewProvider>
@@ -332,5 +357,75 @@ describe('Geziler, Rotam ve Listelerim: dokunuştan sonra odağın yeri', () => 
       await press(name);
     }
     expect(focused()).toBe(target);
+  });
+
+  // Kendi yerin, kapandı notu, sıralama ve yarışma.
+  const { ownPlace, ranking, quiz, record } = strings;
+  const OWN = 'yer:kmja3kb12';
+  const CASTLES = Object.values(atlasByPlate)
+    .flatMap(({ province, places }) => places.filter(({ kind }) => kind === 'kale').map(({ id, name }) => ({ id, name, province: provinces[province - 1].name })))
+    .slice(0, 12);
+  const RANKING = '#/siralama/yer/kale';
+  // On iki kale gidilmiş, ilk on birinin sırası yazılı; bir kendi yerin var.
+  const NEW: Journal = {
+    ...journalWith(Object.fromEntries(CASTLES.map(({ id }) => [`yer:${id}`, [undefined]]))),
+    own: { [OWN]: { name: 'Dedemin bağı', province: 23, lat: 38.44512, lon: 39.3124 } },
+    rankings: { 'yer:kale': CASTLES.slice(0, 11).map(({ id }) => `yer:${id}`) },
+  };
+  const UNRANKED: Journal = { ...NEW, rankings: undefined };
+  // Puansız kayıtlar ada göre sorulur: ilk sorunun seçeneklerinden birinin okunuşu.
+  const [asked] = [...CASTLES].sort((a, b) => a.name.localeCompare(b.name, 'tr'));
+  const askedOption = ranking.recordSpoken(asked.name, asked.province, undefined, strings.mark.unknownDate);
+  const EDIT = `#/yerim/yer/${OWN.slice(4)}`;
+  const provinceOf = (index: number, correct: boolean) => provinces[optionFor(SAMPLE_ROUND, index, correct) - 1].name;
+  const HARPUT = '#/il/23/yer/23-harput-kalesi';
+  const [firstQuestion] = SAMPLE_ROUND.questions;
+  const questionHeading = firstQuestion.type === 'il' ? quiz.questions.il : `${quiz.questions[firstQuestion.type]} ${firstQuestion.record.name}`;
+
+  it.each<[event: string, hash: string, taps: string[], target: string, journal?: Journal, game?: QuizGame]>([
+    ['sıralamada iki kayıttan biri seçilince', RANKING, [askedOption], `H1 ${ranking.question}`, UNRANKED],
+    ['sıralamada “Eşit” denince', RANKING, [ranking.equal], `H1 ${ranking.question}`, UNRANKED],
+    ['sıralama bırakılınca', RANKING, [ranking.resume, ranking.later], 'H1 Kaleler'],
+    ['sıralama sürdürülünce', RANKING, [ranking.resume], `H1 ${ranking.question}`],
+    ['“Yerini yeniden sor”dan sonra', RANKING, [ranking.askAgainSpoken(CASTLES[2].name)], `H1 ${ranking.question}`],
+    ['sıralamayı silme onayı açılınca', RANKING, [ranking.delete], `BUTTON ${formSheet.cancel}`],
+    ['sıralamayı silmekten vazgeçilince', RANKING, [ranking.delete, formSheet.cancel], `BUTTON ${ranking.delete}`],
+    ['sıralama silinince', RANKING, [ranking.delete, ranking.delete], 'BODY'],
+    ['kapandı işareti konunca', HARPUT, [record.closedNote.mark], `BUTTON ${record.closedNote.unmark}`],
+    ['kapandı işareti kalkınca', HARPUT, [record.closedNote.mark, record.closedNote.unmark], `BUTTON ${record.closedNote.mark}`],
+    ['kendi yerini silme onayı açılınca', EDIT, [ownPlace.delete], `BUTTON ${formSheet.cancel}`],
+    ['kendi yerini silmekten vazgeçilince', EDIT, [ownPlace.delete, formSheet.cancel], `BUTTON ${ownPlace.delete}`],
+    ['konum silinince', EDIT, [ownPlace.point.remove], `BUTTON ${ownPlace.point.locate}`],
+    ['konum silinip formdan vazgeçilince', EDIT, [ownPlace.point.remove, formSheet.cancel], `P ${formSheet.discardQuestion}`],
+    ['forma dönülünce', EDIT, [ownPlace.point.remove, formSheet.cancel, formSheet.backToForm], `BUTTON ${formSheet.cancel}`],
+    ['form kapanınca', EDIT, [formSheet.cancel], 'BODY'],
+    ['yarışma başlayınca', '#/yarisma', [quiz.start], `H1 ${questionHeading}`],
+    ['soru yanıtlanınca', '#/yarisma', [provinceOf(0, false)], `BUTTON ${quiz.next}`, NEW, playedGame([])],
+    ['tur bitince', '#/yarisma', [provinceOf(QUIZ_LENGTH - 1, true), quiz.finish], `H1 ${quiz.score(QUIZ_LENGTH)}`, NEW, playedGame(Array<boolean>(QUIZ_LENGTH - 1).fill(true))],
+  ])('%s', async (_event, hash, taps, target, journal = NEW, game) => {
+    open(hash, journal, game);
+    // Ekran açılırkenki çift dokunuş koruması biter.
+    await act(async () => void vi.advanceTimersByTime(400));
+    for (const name of taps) {
+      await press(name);
+    }
+    expect(focused()).toBe(target);
+  });
+
+  it('yarışmada sonraki soruya ve “Bu soruyu geç”ten sonra odak yeni sorunun başlığındadır', async () => {
+    open('#/yarisma', NEW, gameAtKind('il'));
+    const heading = () => all((node) => node.nodeName === 'H1')[0];
+    const before = heading().textContent;
+    await press(quiz.skip);
+    expect(heading().textContent).not.toBe(before);
+    expect(page.activeElement === heading()).toBe(true);
+    // Yeni sorunun ilk seçeneği.
+    const names = provinces.map(({ name }) => name);
+    await press(all((node) => node.nodeName === 'BUTTON' && names.includes(node.textContent))[0].textContent);
+    const answered = heading().textContent;
+    const forward = all((node) => node.nodeName === 'BUTTON' && (node.textContent === quiz.next || node.textContent === quiz.finish))[0].textContent;
+    await press(forward);
+    expect(heading().textContent).not.toBe(answered);
+    expect(page.activeElement === heading()).toBe(true);
   });
 });
