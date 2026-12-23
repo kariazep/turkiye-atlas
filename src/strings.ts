@@ -1087,7 +1087,17 @@ export const strings = {
       {
         question: 'Rotam yedeğe giriyor mu?',
         answer:
-          'Hayır. Rota yalnızca bu telefonda durur; yedek almak ya da geri yüklemek onu değiştirmez, uygulamayı silersen gider. İstek listen yedekte olduğu için rotayı yeniden kurabilirsin.',
+          "Hayır. Rotam yalnızca bu telefonda durur; yedek almak ya da geri yüklemek onu değiştirmez, uygulamayı silersen gider. Bir gezinin rotası ise yedeğe girer: Rotam'daki “Geziye taşı” durakları geziye geçirir.",
+      },
+      {
+        question: 'Ziyaretim neden yanlış gezide?',
+        answer:
+          'Ziyaret, tarihi hangi gezinin günlerine düşüyorsa o geziye girer; iki gezi çakışıyorsa geç başlayana. Kayıt sayfasında ziyarete dokunup “GEZİ” alanından başka bir gezi ya da “Hiçbiri”ni seçebilirsin.',
+      },
+      {
+        question: 'Geziyi silersem kayıtlarım gider mi?',
+        answer:
+          'Hayır. Gezinin adı, notu ve rotası silinir; ziyaretlerin puanları ve notlarıyla yerinde kalır. Listeyi silince de yalnızca liste gider.',
       },
       {
         question: 'Hedefim yedeğe giriyor mu?',
@@ -1200,6 +1210,8 @@ export const strings = {
     showResults: (count: number) => `${count} sonucu göster`,
     // Seçili süzgeç çipinin erişilebilir adı.
     removeFilter: (value: string) => `${value} süzgecini kaldır`,
+    // Listenin çipi: listenin adı bir ilin ya da türün adıyla aynı olabilir.
+    removeListFilter: (name: string) => `${name} listesinin süzgecini kaldır`,
     // "12 SONUÇ".
     countLabel: (count: number) => `${count} SONUÇ`,
     provincesGroup: 'İLLER',

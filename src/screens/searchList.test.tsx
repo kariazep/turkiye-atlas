@@ -118,7 +118,7 @@ describe('Süzgeçler sayfasında “Liste”', () => {
     const root = fromFake(page.body);
     expect([touchProblems(root), widthProblems(root), nameProblems(root), textProblems(root)]).toEqual([[], [], [], []]);
     await tap('3 sonucu göster');
-    expect([chips(), countLine(), rowCount()]).toEqual([['Çocuklarla süzgecini kaldır'], '3 SONUÇ', 3]);
+    expect([chips(), countLine(), rowCount()]).toEqual([['Çocuklarla listesinin süzgecini kaldır'], '3 SONUÇ', 3]);
     expect(all('button').map(nameOf)).toContain('Süzgeçler (1)');
   });
 
@@ -165,15 +165,24 @@ describe('seçili liste', () => {
   it('çipine dokununca kalkar, odak “Süzgeçler”dedir', async () => {
     open();
     await pickList();
-    await tap('Çocuklarla süzgecini kaldır');
+    await tap('Çocuklarla listesinin süzgecini kaldır');
     expect([chips(), countLine(), page.activeElement.textContent]).toEqual([[], '', 'Süzgeçler']);
+  });
+
+  it('adı bir ilin adıyla aynı olan listenin çipi, o il de seçiliyken okunuşta ayrılır', async () => {
+    const { controller } = open();
+    await act(async () => void controller.updateList(A, { name: 'Elazığ', color: 'teal' }));
+    await tap('Süzgeçler');
+    await choose('İl', 'Elazığ');
+    await choose('Liste', 'Elazığ');
+    expect(chips()).toEqual(['Elazığ süzgecini kaldır', 'Elazığ listesinin süzgecini kaldır']);
   });
 
   it('adı değişince çip yeni adı yazar; listeden çıkan kayıt sonuçlardan da çıkar', async () => {
     const { controller } = open();
     await pickList();
     await act(async () => void controller.updateList(A, { name: 'Torunlarla', color: 'teal' }));
-    expect(chips()).toEqual(['Torunlarla süzgecini kaldır']);
+    expect(chips()).toEqual(['Torunlarla listesinin süzgecini kaldır']);
     await act(async () => void controller.setListItem(A, PLACES[0], false));
     expect([countLine(), rowCount()]).toEqual(['2 SONUÇ', 2]);
   });
@@ -185,7 +194,7 @@ describe('seçili liste', () => {
     await tap('Gezilecek');
     await choose('Liste', 'Çocuklarla');
     await tap('2 sonucu göster');
-    expect(chips()).toEqual(['Elazığ', 'Gezilecek', 'Çocuklarla'].map(strings.search.removeFilter));
+    expect(chips()).toEqual([...['Elazığ', 'Gezilecek'].map(strings.search.removeFilter), strings.search.removeListFilter('Çocuklarla')]);
     await act(async () => void controller.deleteList(A));
     expect(chips()).toEqual(['Elazığ', 'Gezilecek'].map(strings.search.removeFilter));
     expect(countLine()).toBe(`${recordKeys(23, 'yer').length} SONUÇ`);

@@ -1,22 +1,34 @@
 // Yakınımda, Ara ve Yol üstü: sonuç sayısının (ilk sayı dahil) ekran okuyucuya duyurulması, "Süzgeçleri sıfırla"dan ve aramayı temizledikten
-// sonraki odak. Gerçek react-dom istemcisi küçük bir DOM taklidiyle çalışır; ekran okuyucunun okuyuşu telefonda denenir.
+// sonraki odak. Geziler, Rotam ve Listelerim: dokunuştan sonra odağın yeri. Gerçek react-dom istemcisi küçük bir DOM taklidiyle çalışır; ekran okuyucunun okuyuşu telefonda denenir.
 import { act, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { mount, page, type FakeNode } from './dom.testHelper';
 import { readyState } from '../lib/journal/controller';
-import { EMPTY_JOURNAL } from '../lib/journal/model';
+import { EMPTY_JOURNAL, type Journal } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
+import { SAMPLE_TRIP_IDS, SAMPLE_TRIP_JOURNAL, journalWith } from '../lib/journal/sampleJournal.testHelper';
+import { JournalViewProvider } from '../lib/journalViewState';
+import { FROM_FIRST } from '../lib/itinerary.sample.testHelper';
 import { IDLE_STATE, createLocationController, type LocationController, type LocationState } from '../lib/location/controller';
 import { LocationProvider } from '../lib/location/react';
 import type { LocationSource } from '../lib/location/source';
 import { MapViewProvider, createMapViewStore } from '../lib/mapViewState';
 import { suggestChain } from '../lib/corridor';
+import { NavigationProvider, useNavigation } from '../lib/navigation';
+import { EMPTY_PREFS } from '../lib/prefs/prefs';
+import { PrefsProvider } from '../lib/prefs/react';
 import { DEFAULT_ATLAS_FILTERS, type AtlasFilters } from '../lib/searchFilters';
-import { SearchProvider, createSearchStore } from '../lib/searchState';
+import { ROW_STEP, SearchProvider, createSearchStore } from '../lib/searchState';
 import { strings } from '../strings';
+import { MarkSheetProvider } from '../components/MarkSheet';
 import { CorridorScreen } from './CorridorScreen';
+import { ItineraryScreen } from './ItineraryScreen';
+import { ListScreen } from './ListScreen';
+import { ListsScreen } from './ListsScreen';
 import { NearbyScreen } from './NearbyScreen';
 import { SearchScreen } from './SearchScreen';
+import { TripScreen } from './TripScreen';
+import { TripsScreen } from './TripsScreen';
 
 let cleanup: (() => void)[] = [];
 
@@ -227,5 +239,98 @@ describe('Ara: metin temizlendikten sonra odak', () => {
     await tap(strings.search.clear);
     expect(all((node) => node.attributes.get('aria-label') === strings.search.clear)).toEqual([]);
     expect(page.activeElement === page.querySelector('input')).toBe(true);
+  });
+});
+
+describe('Geziler, Rotam ve Listelerim: dokunuştan sonra odağın yeri', () => {
+  const TRIP = `#/gezi/${SAMPLE_TRIP_IDS.karadeniz}`;
+  const LIST_ID = 'lmja3k9z0';
+  const LIST = `#/liste/${LIST_ID}`;
+  const { trips, tripRoute, lists, formSheet } = strings;
+  const JOURNAL: Journal = { ...SAMPLE_TRIP_JOURNAL, lists: { [LIST_ID]: { name: 'Çocuklarla', color: 'teal' } } };
+  // İki günde bir ziyaret: her biri ayrı satırdır.
+  const LONG = journalWith({
+    'yer:23-harput-kalesi': Array.from({ length: ROW_STEP + 5 }, (_, index) => new Date(Date.UTC(2026, 0, 1 + 2 * index)).toISOString().slice(0, 10)),
+  });
+
+  function Current() {
+    const { route } = useNavigation();
+    switch (route.name) {
+      case 'trip':
+        return <TripScreen key={route.id} id={route.id} />;
+      case 'lists':
+        return <ListsScreen />;
+      case 'list':
+        return <ListScreen key={route.id} id={route.id} />;
+      case 'itinerary':
+        return <ItineraryScreen />;
+      default:
+        return <TripsScreen />;
+    }
+  }
+  const open = (hash: string, journal: Journal) =>
+    cleanup.push(
+      mount(
+        <JournalProvider initialState={readyState(journal)}>
+          <PrefsProvider initialPrefs={{ ...EMPTY_PREFS, route: { stops: FROM_FIRST } }}>
+            <JournalViewProvider>
+              <NavigationProvider>
+                <MarkSheetProvider>
+                  <Current />
+                </MarkSheetProvider>
+              </NavigationProvider>
+            </JournalViewProvider>
+          </PrefsProvider>
+        </JournalProvider>,
+        hash,
+      ),
+    );
+  // Aynı adlı düğmelerden sonuncusu: silme onayının düğmeleri formunkilerden öncedir.
+  async function press(name: string) {
+    const inside = (page.querySelector('dialog') ?? page).descendants();
+    const button = inside.filter((node) => node.nodeName === 'BUTTON' && (node.attributes.get('aria-label') ?? node.textContent) === name).at(-1);
+    expect(button, name).toBeDefined();
+    await act(async () => {
+      button?.focus();
+      button?.dispatch('click');
+    });
+    // "close" olayı gelir, çift dokunuş korumaları biter.
+    await act(async () => void vi.advanceTimersByTime(0));
+    await act(async () => void vi.advanceTimersByTime(400));
+  }
+  const focused = () => {
+    const { activeElement: node } = page;
+    return `${node.nodeName} ${node === page.body ? '' : (node.attributes.get('aria-label') ?? node.textContent)}`.trim();
+  };
+
+  beforeEach(() => {
+    vi.useFakeTimers({ now: new Date(2026, 11, 23, 12) });
+  });
+
+  it.each<[event: string, hash: string, taps: string[], target: string, journal?: Journal]>([
+    ['gezi formu açılınca', '#/geziler', [trips.create], `H2 ${trips.create}`],
+    ['gezi formu kapanınca', '#/geziler', [trips.create, formSheet.cancel], `BUTTON ${trips.create}`],
+    ['geziyi silme onayı açılınca', TRIP, [trips.edit, trips.form.delete], `BUTTON ${formSheet.cancel}`],
+    // Yeni ekran, öteki ekran geçişleri gibi başından okunur.
+    ['gezi silinince', TRIP, [trips.edit, trips.form.delete, trips.form.delete], 'BODY'],
+    ['“daha göster”den sonra', '#/geziler', [trips.showMore(5)], 'BUTTON 09.01.2026, Elazığ, 1 kayıt: gezi yap', LONG],
+    ['görünüm değişince', '#/geziler', [trips.calendar.calendar], `BUTTON ${trips.calendar.calendar}`],
+    ['ay değişince', '#/geziler', [trips.calendar.calendar, trips.calendar.previousMonth], `BUTTON ${trips.calendar.previousMonth}`],
+    ['seçili gün açıkken ay değişince', '#/geziler', [trips.calendar.calendar, '1 Aralık 2026, kayıt yok', trips.calendar.nextMonth], `BUTTON ${trips.calendar.nextMonth}`],
+    ['bağlama sayfası açılınca', TRIP, [trips.undatedTitle], `H2 ${trips.undatedTitle}`],
+    ['bağlama sayfası kapanınca', TRIP, [trips.undatedTitle, trips.close], `BUTTON ${trips.undatedTitle}`],
+    ['taşıma sayfası açılınca', '#/rotam', [tripRoute.move], `H2 ${tripRoute.move}`],
+    ['taşıma sayfası kapanınca', '#/rotam', [tripRoute.move, tripRoute.close], `BUTTON ${tripRoute.move}`],
+    ['taşıma sayfasından yeni gezi formuna geçince', '#/rotam', [tripRoute.move, trips.create], `H2 ${trips.create}`],
+    ['o formdan vazgeçilince', '#/rotam', [tripRoute.move, trips.create, formSheet.cancel], `H2 ${tripRoute.move}`],
+    ['liste formu kapanınca', '#/listeler', [lists.create, formSheet.cancel], `BUTTON ${lists.create}`],
+    ['listeyi silme onayı açılınca', LIST, [lists.edit, lists.form.delete], `BUTTON ${formSheet.cancel}`],
+    ['liste silinince', LIST, [lists.edit, lists.form.delete, lists.form.delete], 'BODY'],
+  ])('%s', async (_event, hash, taps, target, journal = JOURNAL) => {
+    open(hash, journal);
+    for (const name of taps) {
+      await press(name);
+    }
+    expect(focused()).toBe(target);
   });
 });

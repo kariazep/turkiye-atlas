@@ -187,7 +187,7 @@ export type TimelineRow =
   | { readonly kind: 'loose'; readonly start: string; readonly days: LooseDays };
 
 export interface TripTimeline {
-  // Bütün geziler, planlananlar dahil.
+  // Gezi sayısı (tripCount).
   readonly trips: number;
   // Farklı ziyaret tarihi sayısı, bütün defterde.
   readonly tripDays: number;
@@ -210,6 +210,9 @@ function compareRows(a: TimelineRow, b: TimelineRow): number {
   return newestFirst(a.start, b.start) || (a.kind === 'trip' ? -1 : 1);
 }
 
+// Bütün geziler, planlananlar dahil. Defterim'in kutusu yalnızca bunu yazar; gezi hesabını beklemez.
+export const tripCount = ({ trips = {} }: Pick<Journal, 'trips'>): number => Object.keys(trips).length;
+
 export function tripTimeline(journal: Journal, today: string, source: AtlasSource): TripTimeline {
   const { summaries, byDay, loose } = tripBook(journal, source);
   const all = [...summaries.values()];
@@ -222,7 +225,7 @@ export function tripTimeline(journal: Journal, today: string, source: AtlasSourc
     ...loose.map((days): TimelineRow => ({ kind: 'loose', start: days.start, days })),
   ].sort(compareRows);
   return {
-    trips: all.length,
+    trips: tripCount(journal),
     tripDays: byDay.size,
     planned: all.filter((summary) => isPlanned(summary, today)).sort(oldestTripFirst),
     years: [...groupBy(rows, ({ start }) => yearOf(start))].map(([year, ofYear]) => ({ year, rows: ofYear })),

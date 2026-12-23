@@ -34,7 +34,15 @@ const FAQ: [question: string, answer: string][] = [
   ],
   [
     'Rotam yedeğe giriyor mu?',
-    'Hayır. Rota yalnızca bu telefonda durur; yedek almak ya da geri yüklemek onu değiştirmez, uygulamayı silersen gider. İstek listen yedekte olduğu için rotayı yeniden kurabilirsin.',
+    "Hayır. Rotam yalnızca bu telefonda durur; yedek almak ya da geri yüklemek onu değiştirmez, uygulamayı silersen gider. Bir gezinin rotası ise yedeğe girer: Rotam'daki “Geziye taşı” durakları geziye geçirir.",
+  ],
+  [
+    'Ziyaretim neden yanlış gezide?',
+    'Ziyaret, tarihi hangi gezinin günlerine düşüyorsa o geziye girer; iki gezi çakışıyorsa geç başlayana. Kayıt sayfasında ziyarete dokunup “GEZİ” alanından başka bir gezi ya da “Hiçbiri”ni seçebilirsin.',
+  ],
+  [
+    'Geziyi silersem kayıtlarım gider mi?',
+    'Hayır. Gezinin adı, notu ve rotası silinir; ziyaretlerin puanları ve notlarıyla yerinde kalır. Listeyi silince de yalnızca liste gider.',
   ],
   [
     'Hedefim yedeğe giriyor mu?',
