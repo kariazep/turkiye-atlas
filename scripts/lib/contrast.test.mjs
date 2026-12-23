@@ -69,6 +69,13 @@ const MAP_SHAPES = [
   ['ölçek çubuğu', 'ink', 'paper'],
 ];
 
+// Damga ve boş çerçeve; sayfada ikinci zeminin üstünde de çizilir. Gidilmemiş ilin soluk çerçevesi bilgi taşımaz
+// (durum metinle yazılıdır), eşik aranmaz.
+const STAMP_SHAPES = [
+  ...onGrounds('damga', 'accent'),
+  ...onGrounds('başlanmış ilin boş çerçevesi', 'ink-muted'),
+];
+
 const cases = Object.keys(PALETTE_SELECTORS).flatMap((name) => {
   const high = name.endsWith('High');
   return [
@@ -81,6 +88,8 @@ const mapCases = Object.keys(PALETTE_SELECTORS).flatMap((name) => [
   ...MAP_TEXTS.map((item) => [name, ...item, name.endsWith('High') ? 7 : 4.5]),
   ...MAP_SHAPES.map((item) => [name, ...item, 3]),
 ]);
+
+const stampCases = Object.keys(PALETTE_SELECTORS).flatMap((name) => STAMP_SHAPES.map((item) => [name, ...item, 3]));
 
 function expectContrast(name, front, back, minimum) {
   const palette = paletteOf(name);
@@ -97,6 +106,10 @@ describe('kontrast', () => {
   });
 
   it.each(cases)('%s: %s ile %s en az %s', (name, front, back, minimum) => {
+    expectContrast(name, front, back, minimum);
+  });
+
+  it.each(stampCases)('pasaport, %s: %s (%s ile %s) en az %s', (name, _part, front, back, minimum) => {
     expectContrast(name, front, back, minimum);
   });
 

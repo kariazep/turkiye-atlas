@@ -70,6 +70,10 @@
   --spacing-map-position-ring: 48px;
   --spacing-map-sample: 16px;
 
+  /* Damga: büyük (ilin pasaport sayfası, kutlama) ve küçük (ızgara); src/lib/stampGeometry.ts ile aynıdır */
+  --spacing-stamp: 200px;
+  --spacing-stamp-small: 72px;
+
   /* Köşe: çubuklar */
   --radius-bar: 2px;
 }
