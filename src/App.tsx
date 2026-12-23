@@ -30,6 +30,8 @@ import { SearchScreen } from './screens/SearchScreen';
 import { SettingsScreen } from './screens/SettingsScreen';
 import { SourcesScreen } from './screens/SourcesScreen';
 import { StatsScreen } from './screens/StatsScreen';
+import { TripScreen } from './screens/TripScreen';
+import { TripsScreen } from './screens/TripsScreen';
 import { WhatsNewScreen } from './screens/WhatsNewScreen';
 import { YearScreen } from './screens/YearScreen';
 
@@ -97,6 +99,12 @@ function CurrentScreen() {
   }
   if (route.name === 'year') {
     return <YearScreen year={route.year} />;
+  }
+  if (route.name === 'trips') {
+    return <TripsScreen />;
+  }
+  if (route.name === 'trip') {
+    return <TripScreen key={route.id} id={route.id} />;
   }
   if (route.name === 'lists') {
     return <ListsScreen />;

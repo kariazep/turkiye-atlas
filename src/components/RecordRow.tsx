@@ -26,12 +26,21 @@ interface RecordRowProps {
   // Ek bilgi tek satırda kesilmek yerine alt satıra geçsin (Defterim'de tarih ve puan, Yol üstü'nde uzaklıklar ve tür
   // her zaman okunur).
   wrapMeta?: boolean;
-  // Sağda ok: satır bir kaydı değil, başka bir ekranı açar (liste).
+  // Sağda ok: satır bir kaydı değil, başka bir ekranı açar (gezi, liste).
   arrow?: boolean;
   // Satır açılırken, ekran değişmeden hemen önce.
   onOpen?: () => void;
   // Satırın bağlantısı (odak vermek için).
   linkRef?: Ref<HTMLAnchorElement>;
+}
+
+// Satırın sağındaki ok.
+export function RowArrow() {
+  return (
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 self-center text-ink-muted">
+      <path d="M9 5l7 7-7 7" />
+    </svg>
+  );
 }
 
 // Liste satırı: solda simge; ad, ek bilgi (wrapMeta yoksa tek satır), etiketler, iki satıra kısaltılmış metin ve
@@ -78,11 +87,7 @@ export function RecordRow({
             {text ? <span className="line-clamp-2 font-sans text-body text-ink">{text}</span> : null}
             {extra ? <span className="mt-0.5 truncate font-sans text-meta text-ink-muted">{extra}</span> : null}
           </span>
-          {arrow ? (
-            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 self-center text-ink-muted">
-              <path d="M9 5l7 7-7 7" />
-            </svg>
-          ) : null}
+          {arrow ? <RowArrow /> : null}
         </span>
       </Link>
       {showMark && to.name === 'record' ? (

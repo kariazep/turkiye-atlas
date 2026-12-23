@@ -11,6 +11,8 @@
 // #/pasaport/<plaka>         → ilin pasaport sayfası
 // #/istatistik               → İstatistik (yıllara, bölgelere ve türlere göre sayılar)
 // #/ozet/<yıl>               → yıl özeti (1900–2100)
+// #/geziler                  → Geziler
+// #/gezi/<kimlik>            → gezi sayfası
 // #/listeler                 → Listelerim
 // #/liste/<kimlik>           → liste sayfası (hazır listenin kimliği sabittir: "tekrar")
 // #/ara                      → Arama
@@ -43,6 +45,8 @@ export type Route =
   | { name: 'passportProvince'; plate: number }
   | { name: 'stats' }
   | { name: 'year'; year: number }
+  | { name: 'trips' }
+  | { name: 'trip'; id: string }
   | { name: 'lists' }
   | { name: 'list'; id: string }
   | { name: 'search' }
@@ -62,6 +66,7 @@ export const CORRIDOR_ROUTE: Route = Object.freeze({ name: 'corridor' });
 export const JOURNAL_ROUTE: Route = Object.freeze({ name: 'journal' });
 export const PASSPORT_ROUTE: Route = Object.freeze({ name: 'passport' });
 export const STATS_ROUTE: Route = Object.freeze({ name: 'stats' });
+export const TRIPS_ROUTE: Route = Object.freeze({ name: 'trips' });
 export const LISTS_ROUTE: Route = Object.freeze({ name: 'lists' });
 export const SEARCH_ROUTE: Route = Object.freeze({ name: 'search' });
 export const SETTINGS_ROUTE: Route = Object.freeze({ name: 'settings' });
@@ -143,6 +148,9 @@ export function parseRoute(hash: string): Route {
   if (raw === '/istatistik') {
     return STATS_ROUTE;
   }
+  if (raw === '/geziler') {
+    return TRIPS_ROUTE;
+  }
   if (raw === '/listeler') {
     return LISTS_ROUTE;
   }
@@ -173,7 +181,11 @@ export function parseRoute(hash: string): Route {
     const year = parseYear(parts[1]);
     return year === undefined ? NEARBY_ROUTE : { name: 'year', year };
   }
-  // Bilinmeyen kimlik de liste sayfasını açar: silinmiş listeye geri dönülebilir, sayfa bulunamadığını yazar.
+  // Bilinmeyen kimlik de gezi ve liste sayfasını açar: silinmişe geri dönülebilir, sayfa bulunamadığını yazar.
+  if (parts[0] === 'gezi' && parts.length === 2) {
+    const tripId = decodeId(parts[1]);
+    return tripId === undefined ? NEARBY_ROUTE : { name: 'trip', id: tripId };
+  }
   if (parts[0] === 'liste' && parts.length === 2) {
     const listId = decodeId(parts[1]);
     return listId === undefined ? NEARBY_ROUTE : { name: 'list', id: listId };
@@ -229,6 +241,10 @@ export function formatRoute(route: Route): string {
       return '#/istatistik';
     case 'year':
       return `#/ozet/${route.year}`;
+    case 'trips':
+      return '#/geziler';
+    case 'trip':
+      return `#/gezi/${encodeURIComponent(route.id)}`;
     case 'lists':
       return '#/listeler';
     case 'list':
@@ -276,8 +292,11 @@ export function parentRoute(route: Route): Route {
     case 'passport':
     case 'stats':
     case 'year':
+    case 'trips':
     case 'lists':
       return JOURNAL_ROUTE;
+    case 'trip':
+      return TRIPS_ROUTE;
     case 'list':
       return LISTS_ROUTE;
     case 'passportProvince':

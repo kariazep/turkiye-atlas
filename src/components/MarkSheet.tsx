@@ -58,7 +58,7 @@ import {
 } from './markSheetLogic';
 import { FIELD_LABEL as LABEL, LINE_INPUT, NOTE_INPUT } from './fieldClasses';
 import { RatingInput } from './Rating';
-import { useCloseGuard } from './useCloseGuard';
+import { AppCloseGuardContext, useCloseGuard } from './useCloseGuard';
 import { useTapGuard } from './useTapGuard';
 
 const BUTTON_BASE =
@@ -195,7 +195,9 @@ export function MarkSheetProvider({ children, initialTarget, now = Date.now }: M
   return (
     <MarkSheetActionsContext.Provider value={actions}>
       <MarkSheetStatusContext.Provider value={status}>
-        <PressedMarkContext.Provider value={pressedMark}>{children}</PressedMarkContext.Provider>
+        <PressedMarkContext.Provider value={pressedMark}>
+          <AppCloseGuardContext.Provider value={onClosing}>{children}</AppCloseGuardContext.Provider>
+        </PressedMarkContext.Provider>
         {target ? (
           <MarkSheet target={target} now={now} onMarkVenue={onMarkVenue} onClosing={onClosing} onClosed={onClosed} />
         ) : celebration ? (

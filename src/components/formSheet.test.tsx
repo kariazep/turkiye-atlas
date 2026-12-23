@@ -283,6 +283,37 @@ describe('silme bölümü', () => {
     expect(log).toEqual([]);
   });
 
+  it.each([
+    ['geri tuşu', back],
+    ['tarayıcının kapatması', escape],
+  ])('onay açıkken %s yalnızca onayı kapatır, ikincisi formu', async (_name, leave) => {
+    await start({ initialName: 'Karadeniz', deletable: true });
+    await tap(DELETION.label);
+    await leave();
+    expect(sheetText()).not.toContain(DELETION.warning);
+    expect(dialog()?.open).toBe(true);
+    expect(focused()).toBe(`BUTTON ${DELETION.label}`);
+    expect(log).toEqual([]);
+    await leave();
+    expect(log).toEqual(['kapanıyor', 'cancelled']);
+  });
+
+  it('onayın üstünde soru açıldıysa geri tuşu önce soruyu, sonra onayı kapatır', async () => {
+    await start({ initialName: 'Karadeniz', deletable: true });
+    await type('Ege');
+    await tap(DELETION.label);
+    await wait(350);
+    const footer = dialog()?.childNodes[1];
+    await act(async () => void footer?.querySelector('button')?.dispatch('click'));
+    expect(sheetText()).toContain(QUESTION);
+    await back();
+    expect(sheetText()).not.toContain(QUESTION);
+    expect(sheetText()).toContain(DELETION.warning);
+    await back();
+    expect(sheetText()).not.toContain(DELETION.warning);
+    expect(log).toEqual([]);
+  });
+
   it('çift dokunuş onayı atlamaz; onaylanınca yazılanlar sorulmadan kapanır ve çağıran silmeyi kapanıştan sonra yapar', async () => {
     await start({ initialName: 'Karadeniz', deletable: true });
     await type('Ege');
@@ -355,6 +386,8 @@ describe('erişilebilirlik', () => {
     await tap(DELETION.label);
     expect(problems()).toEqual([]);
     await type('Ege');
+    // İlki silme onayını kapatır.
+    await back();
     await back();
     expect(sheetText()).toContain(QUESTION);
     expect(problems()).toEqual([]);

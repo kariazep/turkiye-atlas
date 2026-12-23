@@ -321,6 +321,26 @@ describe('Yardım ve Sık sorulanlar rotaları', () => {
   });
 });
 
+describe('Geziler ve gezi rotası', () => {
+  it('adresler gidiş dönüş güvenlidir; gezi → Geziler → Defterim', () => {
+    expect(parseRoute('#/geziler')).toEqual({ name: 'trips' });
+    expect(formatRoute({ name: 'trips' })).toBe('#/geziler');
+    expect(parentRoute({ name: 'trips' })).toEqual({ name: 'journal' });
+    for (const id of ['gmja3k2x1', 'yok/böyle bir gezi?']) {
+      const route: Route = { name: 'trip', id };
+      expect(parseRoute(formatRoute(route)), id).toEqual(route);
+      expect(parentRoute(route)).toEqual({ name: 'trips' });
+    }
+    expect(formatRoute({ name: 'trip', id: 'gmja3k2x1' })).toBe('#/gezi/gmja3k2x1');
+  });
+
+  it('kimliksiz ve bozuk adresler ana ekrana düşer', () => {
+    for (const hash of ['#/gezi', '#/gezi/', '#/gezi/a/b', '#/gezi/%E0%A4%A', '#/geziler/', '#/geziler/x', '#/Geziler']) {
+      expect(parseRoute(hash), hash).toEqual(NEARBY);
+    }
+  });
+});
+
 describe('Listelerim ve liste rotası', () => {
   it('adresler gidiş dönüş güvenlidir; liste → Listelerim → Defterim', () => {
     expect(parseRoute('#/listeler')).toEqual({ name: 'lists' });

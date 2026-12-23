@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useId, type Ref } from 'react';
 import { FIELD_LABEL, LINE_INPUT, NOTE_INPUT } from './fieldClasses';
 
 interface FormFieldProps {
@@ -17,10 +17,12 @@ interface FormFieldProps {
   invalid?: boolean;
   // Alanın geçersizlik nedenini ya da açıklamasını yazan öğenin kimliği.
   describedBy?: string;
+  // Metin ya da tarih alanının kendisi (odak vermek için).
+  inputRef?: Ref<HTMLInputElement>;
 }
 
 // Formun bir alanı: etiket ve altında metin, tarih ya da not. Değeri çağıran tutar.
-export function FormField({ label, type = 'text', value, onChange, invalid, describedBy, ...limits }: FormFieldProps) {
+export function FormField({ label, type = 'text', value, onChange, invalid, describedBy, inputRef, ...limits }: FormFieldProps) {
   const id = useId();
   const field = {
     ...limits,
@@ -39,6 +41,7 @@ export function FormField({ label, type = 'text', value, onChange, invalid, desc
       ) : (
         <input
           {...field}
+          ref={inputRef}
           type={type}
           autoComplete={type === 'text' ? 'off' : undefined}
           onChange={(event) => onChange(event.target.value)}

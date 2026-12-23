@@ -18,6 +18,7 @@ import type { NearbyFilters } from './data/atlas/nearby';
 import type { BackupError } from './lib/backup/backup';
 import type { JournalNotice, UndoLabel } from './lib/journal/controller';
 import type { GoalKind, ListColor } from './lib/journal/model';
+import type { TripDatesProblem } from './lib/journal/tripForm';
 import type { JournalList } from './lib/journalViewState';
 import { groupThousands } from './lib/distance';
 import type { MarkAction } from './lib/map/zoom';
@@ -69,6 +70,16 @@ interface FactText {
 
 // Ek bilgi satırında parçalar arasına konan ayraç.
 const SEPARATOR = ' · ';
+
+// Ortak günlerin ziyaretlerini alan geziler: "Karadeniz 2026 gezisine", "Karadeniz 2026, Kapadokya gezilerine"; null
+// adı henüz yazılmamış gezidir: "bu geziye".
+function intoTrips(winners: readonly (string | null)[]): string {
+  const names = winners.filter((name) => name !== null);
+  return [
+    ...(names.length < winners.length ? ['bu geziye'] : []),
+    ...(names.length > 0 ? [`${names.join(', ')} ${names.length === 1 ? 'gezisine' : 'gezilerine'}`] : []),
+  ].join(' ve ');
+}
 
 export const strings = {
   appName: 'Türkiye Atlası',
@@ -734,6 +745,57 @@ export const strings = {
     },
   },
   // Listelerim, liste sayfası, liste formu ve kayıt sayfasındaki "LİSTELERİN" bölümü.
+  trips: {
+    title: 'Geziler',
+    // "3 GEZİ · 19 GEZİ GÜNÜ"; sıfır olan parça yazılmaz.
+    countLabel: (trips: number, days: number) =>
+      [...(trips > 0 ? [`${trips} GEZİ`] : []), ...(days > 0 ? [`${days} GEZİ GÜNÜ`] : [])].join(SEPARATOR),
+    empty: 'Henüz gezin yok. Bir ad ve tarih aralığı yaz; o günlerin kayıtları kendiliğinden gelir.',
+    create: 'Yeni gezi',
+    limit: (max: number) => `En çok ${max} gezi eklenebilir.`,
+    // Çizelgenin bölümleri (yıllar dışında) ve satırlarının parçaları: "12 – 16.07.2026 · 3 il · 18 kayıt",
+    // "10 – 11.04.2027 · rotada 5 durak", "Gaziantep · 13 kayıt · geziye bağlı değil".
+    plannedLabel: 'PLANLADIKLARIN',
+    undatedLabel: 'TARİHİ YAZILMAMIŞ',
+    provinceCount: (count: number) => `${count} il`,
+    recordCount: (count: number) => `${count} kayıt`,
+    noRecords: 'kayıt yok',
+    routeStops: (count: number) => `rotada ${count} durak`,
+    noRoute: 'rota yok',
+    loose: 'geziye bağlı değil',
+    // Bağlı olmayan gün satırının okunuşu.
+    makeTrip: (dates: string, provinces: string, records: string) => `${dates}, ${provinces}, ${records}: gezi yap`,
+    showMore: (count: number) => `${count} satır daha göster`,
+    // Gezi sayfası.
+    noDates: 'TARİHİ YOK',
+    edit: 'Düzenle',
+    // Yüklenirken ve kimliği bilinmeyen gezide başlık.
+    unnamed: 'Gezi',
+    notFound: 'Bu gezi bulunamadı.',
+    openTrips: "Geziler'i aç",
+    form: {
+      editTitle: 'Geziyi düzenle',
+      name: 'AD',
+      start: 'BAŞLANGIÇ',
+      end: 'BİTİŞ',
+      note: 'NOT',
+      nameMissing: 'Geziye bir ad yaz.',
+      clearDates: 'Tarihleri kaldır',
+      datesProblems: {
+        incomplete: 'İki tarihi de yaz ya da ikisini de boş bırak.',
+        reversed: 'Bitiş, başlangıçtan önce olamaz.',
+        'too-long': 'Bir gezi en çok 366 gün olabilir.',
+        outside: 'Yıl 1900 ile 2100 arasında olmalı.',
+      } satisfies Record<TripDatesProblem, string>,
+      // Tarihlerin altında: kaydedilince geziye girecek ziyaretler ve başka gezilerle ortak günler.
+      visits: (count: number) =>
+        count === 0 ? 'Bu günlerde ziyaretin yok.' : `Bu günlerde ${count} ziyaretin var; geziye kendiliğinden girer.`,
+      overlap: (name: string, days: number, winners: readonly (string | null)[]) =>
+        `${name} ile ${days} ortak gün var; ${days === 1 ? 'o günün' : 'o günlerin'} ziyaretleri ${intoTrips(winners)} girer.`,
+      delete: 'Geziyi sil',
+      deleteWarning: 'Ziyaretlerin ve puanların durur; gezinin adı, notu ve rotası silinir.',
+    },
+  },
   lists: {
     title: 'Listelerim',
     countLabel: (count: number) => `${count} LİSTE`,

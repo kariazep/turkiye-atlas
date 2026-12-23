@@ -1,9 +1,14 @@
-import { useId, useState } from 'react';
+import { useId, useImperativeHandle, useState, type Ref } from 'react';
 import { strings } from '../strings';
 import { TEXT_BUTTON } from './sheetClasses';
 import { useTapGuard } from './useTapGuard';
 
 const now = () => Date.now();
+
+// Geri tuşu için: onay açıksa “Vazgeç” gibi kapatır ve true döndürür.
+export interface ConfirmDeleteHandle {
+  cancel: () => boolean;
+}
 
 interface ConfirmDeleteProps {
   // Silme düğmesinin ve onayının yazısı: "Geziyi sil".
@@ -11,14 +16,28 @@ interface ConfirmDeleteProps {
   // Neyin silindiği, neyin durduğu.
   warning: string;
   onDelete: () => void;
+  ref?: Ref<ConfirmDeleteHandle>;
 }
 
 // İki adımlı silme: düğmeye dokununca yerine açıklama, onay ve "Vazgeç" gelir. Onay ilk düğmenin yerine düşebilir;
 // çift dokunuş onu atlamasın diye düğmeler kısa süre bekler.
-export function ConfirmDelete({ label, warning, onDelete }: ConfirmDeleteProps) {
+export function ConfirmDelete({ label, warning, onDelete, ref }: ConfirmDeleteProps) {
   const [step, setStep] = useState<'idle' | 'confirming' | 'cancelled'>('idle');
   const isArmed = useTapGuard(step, now, false);
   const warningId = useId();
+  useImperativeHandle(
+    ref,
+    () => ({
+      cancel: () => {
+        if (step !== 'confirming') {
+          return false;
+        }
+        setStep('cancelled');
+        return true;
+      },
+    }),
+    [step],
+  );
   if (step !== 'confirming') {
     return (
       <button

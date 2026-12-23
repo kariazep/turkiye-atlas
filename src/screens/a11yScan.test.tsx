@@ -18,13 +18,14 @@ import { suggestChain } from '../lib/corridor';
 import { LOADING_STATE, readyState, type JournalNotice, type JournalState } from '../lib/journal/controller';
 import { EMPTY_JOURNAL, type Journal } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
-import { SAMPLE_JOURNAL, journalWith, visitsOf } from '../lib/journal/sampleJournal.testHelper';
+import { SAMPLE_JOURNAL, SAMPLE_TRIP_IDS, SAMPLE_TRIP_JOURNAL, journalWith, visitsOf } from '../lib/journal/sampleJournal.testHelper';
 import { JournalViewProvider, createJournalViewStore } from '../lib/journalViewState';
 import { IDLE_STATE, type LocationState } from '../lib/location/controller';
 import { FROM_FIRST } from '../lib/itinerary.sample.testHelper';
 import { LocationProvider } from '../lib/location/react';
 import { emptyZoom } from '../lib/map/zoom';
 import { MapViewProvider, createMapViewStore, type CorridorChoices } from '../lib/mapViewState';
+import { closeOpenOverlay } from '../lib/overlay';
 import { DEFAULT_APPEARANCE, EMPTY_PREFS, type Prefs } from '../lib/prefs/prefs';
 import { PrefsProvider } from '../lib/prefs/react';
 import { ProvinceViewProvider, createProvinceViewStore } from '../lib/provinceViewState';
@@ -80,6 +81,8 @@ import { SearchScreen } from './SearchScreen';
 import { RestoreConfirmPanel, SettingsScreen } from './SettingsScreen';
 import { SourcesScreen } from './SourcesScreen';
 import { StatsScreen } from './StatsScreen';
+import { TripScreen } from './TripScreen';
+import { TripsScreen } from './TripsScreen';
 import { WhatsNewScreen } from './WhatsNewScreen';
 import { YearScreen } from './YearScreen';
 
@@ -335,14 +338,14 @@ const listsJournal = (patch: Partial<Journal> = {}, notice?: JournalNotice) =>
 const manyLists = Object.fromEntries(Array.from({ length: 50 }, (_, index) => [`lmja3k${100 + index}`, { name: `Liste ${index}`, color: 'navy' as const }]));
 const listOf = (id: string, journal = listsJournal()) => draw(<ListScreen id={id} />, { journal });
 
-// Listelerin sayfaları: gerçek istemciyle, düğmelere sırayla dokunulmuş hâliyle ("close" olayı zamanlayıcıyla gelir);
-// name verilirse formdaki ada yazılır.
-function openListSheet(node: ReactNode, taps: readonly string[], { journal = listsJournal(), name }: { journal?: JournalState; name?: string } = {}): Element {
+// Liste ve gezi sayfaları: gerçek istemciyle, düğmelere sırayla dokunulmuş hâliyle ("close" olayı zamanlayıcıyla gelir);
+// name verilirse formdaki ada yazılır, sonra geri tuşuna basılabilir.
+function openListSheet(node: ReactNode, taps: readonly string[], { journal = listsJournal(), name, back = false }: { journal?: JournalState; name?: string; back?: boolean } = {}): Element {
   vi.useFakeTimers();
   const unmount = mount(<JournalProvider initialState={journal}>{node}</JournalProvider>);
   for (const label of taps) {
     const nodes = (page.querySelector('dialog') ?? page).descendants();
-    const target = nodes.find((item) => item.nodeName === 'BUTTON' && item.textContent === label);
+    const target = nodes.find((item) => item.nodeName === 'BUTTON' && [item.textContent, item.attributes.get('aria-label')].includes(label));
     if (!target) {
       throw new Error(`Düğme yok: ${label}`);
     }
@@ -353,6 +356,9 @@ function openListSheet(node: ReactNode, taps: readonly string[], { journal = lis
     const input = page.querySelector('input');
     Object.assign(input ?? {}, { value: name });
     act(() => void input?.dispatch('input'));
+  }
+  if (back) {
+    act(() => void closeOpenOverlay());
   }
   const root = fromFake(page.body);
   unmount();
@@ -377,6 +383,33 @@ const LIST_SHEETS: Case[] = [
     }),
   ],
   ['kayıt sayfasından yeni liste', openListSheet(recordScreen, [listText.editLists, listText.create])],
+];
+
+// Geziler: örnek defterin üç gezisi; ekrandaki bütün bölümler ve adı bölünemeyen, tarihsiz bir gezi eklenince.
+const LONG_TRIP = 'gmja3k2x9';
+const tripsJournal = (patch: Partial<Journal> = {}, notice?: JournalNotice) => readyState({ ...SAMPLE_TRIP_JOURNAL, ...patch }, notice);
+const [UNDATED_KEY] = Object.entries(SAMPLE_JOURNAL.entries).find(([, { visits = [] }]) => visits.length > 0 && visits[0].date === undefined) ?? [''];
+const allTrips = tripsJournal({
+  trips: { ...SAMPLE_TRIP_JOURNAL.trips, [LONG_TRIP]: { name: 'x'.repeat(60) }, gmja3k2x8: { name: 'Sivas', start: '2030-05-01', end: '2030-05-03' } },
+  entries: { ...SAMPLE_JOURNAL.entries, [UNDATED_KEY]: { visits: [{ trip: LONG_TRIP }] } },
+});
+const manyTrips = tripsJournal({ trips: Object.fromEntries(Array.from({ length: 200 }, (_, index) => [`gmja3k${100 + index}`, { name: `Gezi ${index}` }])) });
+const tripOf = (id: string, journal = allTrips) => draw(<TripScreen id={id} />, { journal });
+const { trips: tripText } = strings;
+const tripScreen = <TripScreen id={SAMPLE_TRIP_IDS.karadeniz} />;
+const TRIP_SHEETS: Case[] = [
+  ['yeni gezi', openListSheet(<TripsScreen />, [tripText.create], { journal: allTrips })],
+  ['günlerden yeni gezi, adsız', openListSheet(<TripsScreen />, ['05.09.2026, Malatya, 3 kayıt: gezi yap'], { journal: allTrips })],
+  ['düzenleme', openListSheet(tripScreen, [tripText.edit], { journal: allTrips })],
+  ['düzenleme, değişmiş ve sorulu', openListSheet(tripScreen, [tripText.edit], { journal: allTrips, name: 'Yeni ad', back: true })],
+  [
+    'yeni gezi, tarihler uygunsuz',
+    openListSheet(<TripsScreen />, ['01.01.2025 – 31.12.2026, Elazığ, 1 kayıt: gezi yap'], {
+      journal: readyState(journalWith({ [`yer:${PLACE}`]: Array.from({ length: 730 }, (_, index) => new Date(Date.UTC(2025, 0, 1 + index)).toISOString().slice(0, 10)) })),
+      name: 'Uzun gezi',
+    }),
+  ],
+  ['silme onayı', openListSheet(tripScreen, [tripText.edit, tripText.form.delete], { journal: allTrips })],
 ];
 
 // Rota adıyla: yeni bir rota eklenip taranmazsa derleme hata verir.
@@ -469,6 +502,22 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ...UNREAD.map(([state, journal]): Case => [state, yearOf(2026, journal)]),
     ['hedef sayfası', openSheet(yearScreen(2026), yearJournal)],
     ['hedef sayfası, hedefsiz', openSheet(yearScreen(2026), emptyJournal)],
+  ],
+  trips: [
+    ['dolu', draw(<TripsScreen />, { journal: allTrips })],
+    ['en büyük yazı', draw(<TripsScreen />, { journal: allTrips, prefs: LARGEST })],
+    ['boş', draw(<TripsScreen />, { journal: emptyJournal })],
+    ['yalnızca tarihsiz ziyaretler', draw(<TripsScreen />, { journal: undatedJournal })],
+    ['200 gezi', draw(<TripsScreen />, { journal: manyTrips })],
+    ['kaydetme kapalı', draw(<TripsScreen />, { journal: tripsJournal({}, 'migration-blocked') })],
+    ...UNREAD.map(([state, journal]): Case => [state, draw(<TripsScreen />, { journal })]),
+  ],
+  trip: [
+    ['tarihli', tripOf(SAMPLE_TRIP_IDS.karadeniz)],
+    ['tarihsiz, uzun adlı', tripOf(LONG_TRIP)],
+    ['bulunamadı', tripOf('gyoktur00')],
+    ['kaydetme kapalı', tripOf(SAMPLE_TRIP_IDS.karadeniz, tripsJournal({}, 'migration-blocked'))],
+    ...UNREAD.map(([state, journal]): Case => [state, tripOf(SAMPLE_TRIP_IDS.karadeniz, journal)]),
   ],
   lists: [
     ['dolu', draw(<ListsScreen />, { journal: listsJournal() })],
@@ -720,6 +769,7 @@ const FULL: Case[] = [
   ...named('Süzgeçler sayfası', FILTER_SHEETS),
   ...named('durak seçimi sayfası', STOP_SHEETS),
   ...named('liste sayfaları', LIST_SHEETS),
+  ...named('gezi formu', TRIP_SHEETS),
   ...named('tanıtım', INTRO),
 ];
 const ALL: Case[] = [...FULL, ...named('parça', PARTS)];
@@ -891,7 +941,7 @@ describe('taranan ekranlar', () => {
     expect(texts('passportProvince: yalnızca tarihsiz ziyaretler', 'p')).toContain(strings.mark.unknownDate);
     expect(['yükleniyor', 'okunamayan defter'].flatMap(headings)).toEqual([]);
     const notice = strings.journal.notices['load-failed'];
-    for (const name of ['passport', 'passportProvince', 'stats', 'year', 'journal', 'lists', 'list']) {
+    for (const name of ['passport', 'passportProvince', 'stats', 'year', 'journal', 'trips', 'trip', 'lists', 'list']) {
       expect(texts(`${name}: okunamayan defter`, 'p'), name).toContain(notice);
       expect(texts(`${name}: yükleniyor`, 'p'), name).not.toContain(notice);
     }
@@ -929,6 +979,26 @@ describe('taranan ekranlar', () => {
     // "Yok"ta azaltma düğmesi pasiftir.
     const passive = (items: Element[]) => items.filter(({ attrs }) => attrs['aria-disabled'] === 'true').length;
     expect(sheets.map(passive)).toEqual([0, 3]);
+  });
+
+  it('geziler: çizelge, gezi sayfası ve formun durumları taramadadır', () => {
+    const { trips: text } = strings;
+    expect(texts('trips: dolu', 'h2')).toEqual([text.plannedLabel, '2027', '2026', '2025', text.undatedLabel]);
+    expect(texts('trips: boş', 'p')).toContain(text.empty);
+    expect(texts('trips: yalnızca tarihsiz ziyaretler', 'p')).toContain(text.empty);
+    expect(texts('trips: 200 gezi', 'p')).toContain(text.limit(200));
+    expect(texts('trips: 200 gezi', 'button')).toContain(text.showMore(ROW_STEP));
+    expect(texts('trips: kaydetme kapalı', 'button')).not.toContain(text.create);
+    expect(texts('trip: tarihli', 'p')).toContain('12 – 16.07.2026');
+    expect(texts('trip: tarihsiz, uzun adlı', 'p')).toContain(text.noDates);
+    expect(texts('trip: bulunamadı', 'a')).toContain(text.openTrips);
+    const has = (state: string, wanted: string) => expect(texts(`gezi formu: ${state}`, 'p'), state).toContain(wanted);
+    expect(texts('gezi formu: yeni gezi', 'p')).not.toContain(text.form.nameMissing);
+    has('günlerden yeni gezi, adsız', text.form.nameMissing);
+    has('düzenleme', text.form.visits(18));
+    has('düzenleme, değişmiş ve sorulu', strings.formSheet.discardQuestion);
+    has('yeni gezi, tarihler uygunsuz', text.form.datesProblems['too-long']);
+    has('silme onayı', text.form.deleteWarning);
   });
 
   it('listeler: Listelerim, liste sayfası, form ve seçim sayfasının durumları taramadadır', () => {
