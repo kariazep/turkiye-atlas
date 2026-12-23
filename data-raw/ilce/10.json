@@ -1,0 +1,172 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 10,
+  "iso": "TR-10",
+  "osmBase": "2026-12-23T07:36:36Z",
+  "provinceRelation": 223464,
+  "districtCount": 20,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Altıeylül",
+      "relation": 1820740
+    },
+    {
+      "name": "Ayvalık",
+      "relation": 1814983
+    },
+    {
+      "name": "Balya",
+      "relation": 1588165
+    },
+    {
+      "name": "Bandırma",
+      "relation": 1820912
+    },
+    {
+      "name": "Bigadiç",
+      "relation": 1820741
+    },
+    {
+      "name": "Burhaniye",
+      "relation": 1820913
+    },
+    {
+      "name": "Dursunbey",
+      "relation": 1820649
+    },
+    {
+      "name": "Edremit",
+      "relation": 1815033
+    },
+    {
+      "name": "Erdek",
+      "relation": 1814782
+    },
+    {
+      "name": "Gömeç",
+      "relation": 1815034
+    },
+    {
+      "name": "Gönen",
+      "relation": 1820914
+    },
+    {
+      "name": "Havran",
+      "relation": 1819456
+    },
+    {
+      "name": "İvrindi",
+      "relation": 1815035
+    },
+    {
+      "name": "Karesi",
+      "relation": 3666900
+    },
+    {
+      "name": "Kepsut",
+      "relation": 1820708
+    },
+    {
+      "name": "Manyas",
+      "relation": 1820787
+    },
+    {
+      "name": "Marmara",
+      "relation": 1814783
+    },
+    {
+      "name": "Savaştepe",
+      "relation": 1819457
+    },
+    {
+      "name": "Sındırgı",
+      "relation": 1821207
+    },
+    {
+      "name": "Susurluk",
+      "relation": 1820788
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Büyükorhan",
+      "relation": 1273944
+    },
+    {
+      "name": "Harmancık",
+      "relation": 1273945
+    },
+    {
+      "name": "Mustafakemalpaşa",
+      "relation": 1273947
+    },
+    {
+      "name": "Karacabey",
+      "relation": 1273950
+    },
+    {
+      "name": "Yenice",
+      "relation": 1589927
+    },
+    {
+      "name": "Biga",
+      "relation": 1593709
+    },
+    {
+      "name": "Simav",
+      "relation": 1593755
+    },
+    {
+      "name": "Kırkağaç",
+      "relation": 1758898
+    },
+    {
+      "name": "Soma",
+      "relation": 1758899
+    },
+    {
+      "name": "Ayvacık",
+      "relation": 1815261
+    },
+    {
+      "name": "Bayramiç",
+      "relation": 1816956
+    },
+    {
+      "name": "Bergama",
+      "relation": 1819082
+    },
+    {
+      "name": "Dikili",
+      "relation": 1819083
+    },
+    {
+      "name": "Gördes",
+      "relation": 1820450
+    },
+    {
+      "name": "Demirci",
+      "relation": 1821131
+    },
+    {
+      "name": "Akhisar",
+      "relation": 1822655
+    },
+    {
+      "name": "Tavşanlı",
+      "relation": 1824952
+    },
+    {
+      "name": "Περιφερειακή Ενότητα Λέσβου",
+      "relation": 11274601
+    }
+  ],
+  "warnings": [
+    "il sınırının %25.4 kadarı hiçbir ilçenin sınırında değil; ilçe eksik olabilir"
+  ],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 29464
+}

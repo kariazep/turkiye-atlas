@@ -1,0 +1,110 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 11,
+  "iso": "TR-11",
+  "osmBase": "2026-12-23T07:38:36Z",
+  "provinceRelation": 223420,
+  "districtCount": 8,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Bilecik Merkez",
+      "relation": 1238969
+    },
+    {
+      "name": "Bozüyük",
+      "relation": 1238965
+    },
+    {
+      "name": "Gölpazarı",
+      "relation": 1238964
+    },
+    {
+      "name": "İnhisar",
+      "relation": 1238967
+    },
+    {
+      "name": "Osmaneli",
+      "relation": 1238963
+    },
+    {
+      "name": "Pazaryeri",
+      "relation": 1238968
+    },
+    {
+      "name": "Söğüt",
+      "relation": 1238966
+    },
+    {
+      "name": "Yenipazar",
+      "relation": 1238962
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Başiskele",
+      "relation": 1211497
+    },
+    {
+      "name": "İnönü",
+      "relation": 1238922
+    },
+    {
+      "name": "Sarıcakaya",
+      "relation": 1238926
+    },
+    {
+      "name": "Mihalgazi",
+      "relation": 1238929
+    },
+    {
+      "name": "Geyve",
+      "relation": 1252524
+    },
+    {
+      "name": "Taraklı",
+      "relation": 1252527
+    },
+    {
+      "name": "İznik",
+      "relation": 1273931
+    },
+    {
+      "name": "Yenişehir",
+      "relation": 1273936
+    },
+    {
+      "name": "İnegöl",
+      "relation": 1273938
+    },
+    {
+      "name": "Göynük",
+      "relation": 1392574
+    },
+    {
+      "name": "Domaniç",
+      "relation": 1671338
+    },
+    {
+      "name": "Tepebaşı",
+      "relation": 1687970
+    },
+    {
+      "name": "Pamukova",
+      "relation": 1775627
+    },
+    {
+      "name": "Kütahya Merkez",
+      "relation": 1824951
+    },
+    {
+      "name": "Tavşanlı",
+      "relation": 1824952
+    }
+  ],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 6136
+}

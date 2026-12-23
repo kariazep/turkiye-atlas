@@ -1,0 +1,74 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 69,
+  "iso": "TR-69",
+  "osmBase": "2026-12-23T08:32:35Z",
+  "provinceRelation": 223446,
+  "districtCount": 3,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Aydıntepe",
+      "relation": 1596964
+    },
+    {
+      "name": "Bayburt Merkez",
+      "relation": 1596962
+    },
+    {
+      "name": "Demirözü",
+      "relation": 1596963
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Çaykara",
+      "relation": 1236158
+    },
+    {
+      "name": "İkizdere",
+      "relation": 1725548
+    },
+    {
+      "name": "Otlukbeli",
+      "relation": 1754247
+    },
+    {
+      "name": "Çayırlı",
+      "relation": 1754250
+    },
+    {
+      "name": "Pazaryolu",
+      "relation": 1832624
+    },
+    {
+      "name": "İspir",
+      "relation": 1832625
+    },
+    {
+      "name": "Aziziye",
+      "relation": 1832781
+    },
+    {
+      "name": "Aşkale",
+      "relation": 1832853
+    },
+    {
+      "name": "Gümüşhane Merkez",
+      "relation": 1835700
+    },
+    {
+      "name": "Kelkit",
+      "relation": 1835701
+    },
+    {
+      "name": "Köse",
+      "relation": 1835702
+    }
+  ],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 5377
+}

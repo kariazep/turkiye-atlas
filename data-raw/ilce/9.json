@@ -1,0 +1,160 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 9,
+  "iso": "TR-09",
+  "osmBase": "2026-12-23T07:36:36Z",
+  "provinceRelation": 223166,
+  "districtCount": 17,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Bozdoğan",
+      "relation": 1813255
+    },
+    {
+      "name": "Buharkent",
+      "relation": 1246169
+    },
+    {
+      "name": "Çine",
+      "relation": 1812967
+    },
+    {
+      "name": "Didim",
+      "relation": 1814655
+    },
+    {
+      "name": "Efeler",
+      "relation": 1814654
+    },
+    {
+      "name": "Germencik",
+      "relation": 1812965
+    },
+    {
+      "name": "İncirliova",
+      "relation": 1814657
+    },
+    {
+      "name": "Karacasu",
+      "relation": 1701079
+    },
+    {
+      "name": "Karpuzlu",
+      "relation": 1622039
+    },
+    {
+      "name": "Koçarlı",
+      "relation": 1812966
+    },
+    {
+      "name": "Köşk",
+      "relation": 1813052
+    },
+    {
+      "name": "Kuşadası",
+      "relation": 1814656
+    },
+    {
+      "name": "Kuyucak",
+      "relation": 1246164
+    },
+    {
+      "name": "Nazilli",
+      "relation": 1813256
+    },
+    {
+      "name": "Söke",
+      "relation": 1612669
+    },
+    {
+      "name": "Sultanhisar",
+      "relation": 1813257
+    },
+    {
+      "name": "Yenipazar",
+      "relation": 1813273
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Tavas",
+      "relation": 1605440
+    },
+    {
+      "name": "Babadağ",
+      "relation": 1606200
+    },
+    {
+      "name": "Buldan",
+      "relation": 1606204
+    },
+    {
+      "name": "Sarayköy",
+      "relation": 1606212
+    },
+    {
+      "name": "Kale",
+      "relation": 1607200
+    },
+    {
+      "name": "Yatağan",
+      "relation": 1613889
+    },
+    {
+      "name": "Kavaklıdere",
+      "relation": 1624125
+    },
+    {
+      "name": "Alaşehir",
+      "relation": 1822974
+    },
+    {
+      "name": "Sarıgöl",
+      "relation": 1822975
+    },
+    {
+      "name": "Beydağ",
+      "relation": 1823316
+    },
+    {
+      "name": "Kiraz",
+      "relation": 1823317
+    },
+    {
+      "name": "Ödemiş",
+      "relation": 1823318
+    },
+    {
+      "name": "Milas",
+      "relation": 1827276
+    },
+    {
+      "name": "Menteşe",
+      "relation": 1827294
+    },
+    {
+      "name": "Selçuk",
+      "relation": 1841225
+    },
+    {
+      "name": "Tire",
+      "relation": 1841226
+    },
+    {
+      "name": "Περιφερειακή Ενότητα Σάμου",
+      "relation": 1845173
+    },
+    {
+      "name": "Περιφερειακή Ενότητα Καλύμνου",
+      "relation": 5324202
+    }
+  ],
+  "warnings": [
+    "il sınırının %18.7 kadarı hiçbir ilçenin sınırında değil; ilçe eksik olabilir"
+  ],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 19250
+}

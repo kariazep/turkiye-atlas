@@ -55,6 +55,16 @@ export function mapPaths(plate) {
 }
 
 /**
+ * İlçe çizimi için il başına dosya yolları: uygulamaya giren çizim ve paketlenmeyen köken kaydı.
+ * @param {number} plate
+ * @returns {{ mapOut: string, originOut: string }}
+ */
+export function districtPaths(plate) {
+  isoForPlate(plate);
+  return { mapOut: `src/data/districts/${plate}.json`, originOut: `data-raw/ilce/${plate}.json` };
+}
+
+/**
  * YouTube verisi için il başına dosya yolları: terim listesi ve çok illi çalışmadaki çıktı dosyası.
  * @param {number} plate
  * @param {{ termsDir?: string, outDir?: string }} [options]

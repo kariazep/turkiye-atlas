@@ -1,0 +1,53 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 24,
+  "iso": "TR-24",
+  "osmBase": "2026-12-23T07:51:52Z",
+  "provinceRelation": 223445,
+  "districtCount": 9,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Çayırlı",
+      "relation": 1754250
+    },
+    {
+      "name": "Erzincan Merkez",
+      "relation": 1754243
+    },
+    {
+      "name": "İliç",
+      "relation": 1754244
+    },
+    {
+      "name": "Kemah",
+      "relation": 1754245
+    },
+    {
+      "name": "Kemaliye",
+      "relation": 1754246
+    },
+    {
+      "name": "Otlukbeli",
+      "relation": 1754247
+    },
+    {
+      "name": "Refahiye",
+      "relation": 1754248
+    },
+    {
+      "name": "Tercan",
+      "relation": 1754249
+    },
+    {
+      "name": "Üzümlü",
+      "relation": 1754251
+    }
+  ],
+  "excludedNeighbors": [],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "subarea",
+  "bytes": 12322
+}

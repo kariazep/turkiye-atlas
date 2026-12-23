@@ -1,0 +1,80 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 81,
+  "iso": "TR-81",
+  "osmBase": "2026-12-23T08:42:37Z",
+  "provinceRelation": 223460,
+  "districtCount": 8,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Akçakoca",
+      "relation": 1393955
+    },
+    {
+      "name": "Cumayeri",
+      "relation": 1393949
+    },
+    {
+      "name": "Çilimli",
+      "relation": 1393950
+    },
+    {
+      "name": "Düzce Merkez",
+      "relation": 1393953
+    },
+    {
+      "name": "Gölyaka",
+      "relation": 1393951
+    },
+    {
+      "name": "Gümüşova",
+      "relation": 1393956
+    },
+    {
+      "name": "Kaynaşlı",
+      "relation": 1393952
+    },
+    {
+      "name": "Yığılca",
+      "relation": 1393954
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Hendek",
+      "relation": 1252530
+    },
+    {
+      "name": "Kocaali",
+      "relation": 1252532
+    },
+    {
+      "name": "Mudurnu",
+      "relation": 1392573
+    },
+    {
+      "name": "Alaplı",
+      "relation": 1793737
+    },
+    {
+      "name": "Bolu Merkez",
+      "relation": 1795630
+    },
+    {
+      "name": "Mengen",
+      "relation": 1795634
+    },
+    {
+      "name": "Devrek",
+      "relation": 1840248
+    }
+  ],
+  "warnings": [
+    "il sınırının %17.5 kadarı hiçbir ilçenin sınırında değil; ilçe eksik olabilir"
+  ],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 7392
+}

@@ -9,14 +9,15 @@ Required Notice: Copyright (c) 2026 kariazep (https://github.com/kariazep)
 | Kod: uygulama kodu, betikler, Android projesi, iş akışları | PolyForm Noncommercial 1.0.0 | `LICENSE.md` |
 | Atlas kayıt metinleri (`src/data/atlas/`) ve belgeler | Creative Commons BY-NC-SA 4.0 | `LICENSE-CONTENT.txt` |
 | `data-raw/osm/` ve OpenStreetMap'ten türeyen veri (atlas kayıtlarındaki OpenStreetMap kaynaklı koordinat ve adresler dahil) | ODbL 1.0 | © OpenStreetMap katkıda bulunanlar |
-| `data-raw/wikidata/` | CC0 1.0 | Wikidata |
+| `src/data/districts/` ve `data-raw/ilce/` (OpenStreetMap'ten sadeleştirilmiş ilçe sınırları ve köken kayıtları) | ODbL 1.0 | © OpenStreetMap katkıda bulunanlar |
+| `data-raw/wikidata/` ve ondan türeyen il merkezi koordinatları (`src/data/province-centers.json`) | CC0 1.0 | Wikidata |
 
 Koordinat ve harita verisi kendi lisanslarında kalır; bu depo onlara ek kısıt koymaz. Aşağıdaki üçüncü taraf bileşenler de kendi lisanslarındadır.
 
 ## Veri kaynakları
-- **OpenStreetMap:** yer ve mekânların bir kısmının koordinatı ve adresi. © OpenStreetMap katkıda bulunanlar, ODbL 1.0.
-- **Wikidata:** ham başvuru verisi. CC0 1.0.
-- **Natural Earth:** il sınırları ve harita çizimi (`src/data/turkey-map.json`; Natural Earth 10m Admin-1 verisinden `scripts/build-turkey-map.mjs` ile sadeleştirildi). Kamu malı.
+- **OpenStreetMap:** yer ve mekânların bir kısmının koordinatı ve adresi; ilçe sınırlarının çizimi (`src/data/districts/`; `scripts/fetch-districts.mjs` ile sadeleştirildi). © OpenStreetMap katkıda bulunanlar, ODbL 1.0 (lisans metni: <https://opendatacommons.org/licenses/odbl/1-0/>).
+- **Wikidata:** ham başvuru verisi ve il merkezlerinin koordinatı (`src/data/province-centers.json`; `scripts/build-province-graph.mjs` ile seçildi). CC0 1.0.
+- **Natural Earth:** il sınırları ve harita çizimi (`src/data/turkey-map.json`; Natural Earth 10m Admin-1 verisinden `scripts/build-turkey-map.mjs` ile sadeleştirildi). Kamu malı. İl komşulukları (`src/data/province-neighbors.json`) bu çizimden türetildi.
 
 Her atlas kaydının dayandığı kaynakların adları kaydın `sources` alanındadır.
 

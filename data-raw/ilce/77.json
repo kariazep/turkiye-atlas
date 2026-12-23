@@ -1,0 +1,43 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 77,
+  "iso": "TR-77",
+  "osmBase": "2026-12-23T08:41:36Z",
+  "provinceRelation": 223472,
+  "districtCount": 6,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Altınova",
+      "relation": 1840930
+    },
+    {
+      "name": "Armutlu",
+      "relation": 1840931
+    },
+    {
+      "name": "Çınarcık",
+      "relation": 1840935
+    },
+    {
+      "name": "Çiftlikköy",
+      "relation": 1840934
+    },
+    {
+      "name": "Termal",
+      "relation": 1840932
+    },
+    {
+      "name": "Yalova Merkez",
+      "relation": 1840933
+    }
+  ],
+  "excludedNeighbors": [],
+  "warnings": [
+    "il sınırının %60.9 kadarı hiçbir ilçenin sınırında değil; ilçe eksik olabilir"
+  ],
+  "server": "overpass-api.de",
+  "queryMode": "subarea",
+  "bytes": 4569
+}

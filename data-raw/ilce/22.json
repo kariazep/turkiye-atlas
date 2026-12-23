@@ -1,0 +1,88 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 22,
+  "iso": "TR-22",
+  "osmBase": "2026-12-23T07:50:52Z",
+  "provinceRelation": 223465,
+  "districtCount": 9,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Edirne Merkez",
+      "relation": 1834221
+    },
+    {
+      "name": "Enez",
+      "relation": 1834460
+    },
+    {
+      "name": "Havsa",
+      "relation": 1834461
+    },
+    {
+      "name": "İpsala",
+      "relation": 1834586
+    },
+    {
+      "name": "Keşan",
+      "relation": 1277696
+    },
+    {
+      "name": "Lalapaşa",
+      "relation": 1833421
+    },
+    {
+      "name": "Meriç",
+      "relation": 1834584
+    },
+    {
+      "name": "Süloğlu",
+      "relation": 1834222
+    },
+    {
+      "name": "Uzunköprü",
+      "relation": 1834585
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Περιφερειακή Ενότητα Έβρου",
+      "relation": 939217
+    },
+    {
+      "name": "Hayrabolu",
+      "relation": 1771120
+    },
+    {
+      "name": "Malkara",
+      "relation": 1771121
+    },
+    {
+      "name": "Gelibolu",
+      "relation": 1815220
+    },
+    {
+      "name": "Kofçaz",
+      "relation": 1834226
+    },
+    {
+      "name": "Kırklareli Merkez",
+      "relation": 1834227
+    },
+    {
+      "name": "Babaeski",
+      "relation": 1835616
+    },
+    {
+      "name": "Pehlivanköy",
+      "relation": 1835619
+    }
+  ],
+  "warnings": [
+    "il sınırının %13.5 kadarı hiçbir ilçenin sınırında değil; ilçe eksik olabilir"
+  ],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 12900
+}

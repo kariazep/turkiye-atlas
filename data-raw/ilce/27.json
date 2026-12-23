@@ -1,0 +1,130 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 27,
+  "iso": "TR-27",
+  "osmBase": "2026-12-23T07:53:52Z",
+  "provinceRelation": 223139,
+  "districtCount": 9,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Araban",
+      "relation": 1808031
+    },
+    {
+      "name": "İslahiye",
+      "relation": 1808098
+    },
+    {
+      "name": "Karkamış",
+      "relation": 1808093
+    },
+    {
+      "name": "Nizip",
+      "relation": 1808094
+    },
+    {
+      "name": "Nurdağı",
+      "relation": 1808095
+    },
+    {
+      "name": "Oğuzeli",
+      "relation": 1808096
+    },
+    {
+      "name": "Şahinbey",
+      "relation": 1808099
+    },
+    {
+      "name": "Şehitkamil",
+      "relation": 1808100
+    },
+    {
+      "name": "Yavuzeli",
+      "relation": 1808097
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Polateli",
+      "relation": 1240867
+    },
+    {
+      "name": "Kilis Merkez",
+      "relation": 1240868
+    },
+    {
+      "name": "Elbeyli",
+      "relation": 1240869
+    },
+    {
+      "name": "Musabeyli",
+      "relation": 1240870
+    },
+    {
+      "name": "Hassa",
+      "relation": 1240899
+    },
+    {
+      "name": "Dörtyol",
+      "relation": 1240902
+    },
+    {
+      "name": "Bahçe",
+      "relation": 1248429
+    },
+    {
+      "name": "Hasanbeyli",
+      "relation": 1248432
+    },
+    {
+      "name": "Osmaniye Merkez",
+      "relation": 1248433
+    },
+    {
+      "name": "Türkoğlu",
+      "relation": 1341115
+    },
+    {
+      "name": "Pazarcık",
+      "relation": 1341119
+    },
+    {
+      "name": "Birecik",
+      "relation": 1747577
+    },
+    {
+      "name": "Bozova",
+      "relation": 1747578
+    },
+    {
+      "name": "Halfeti",
+      "relation": 1747580
+    },
+    {
+      "name": "Besni",
+      "relation": 1825239
+    },
+    {
+      "name": "ناحية راجو",
+      "relation": 11039282
+    },
+    {
+      "name": "ناحية الراعي",
+      "relation": 11039293
+    },
+    {
+      "name": "ناحية الغندورة",
+      "relation": 11039295
+    },
+    {
+      "name": "ناحية مركز جرابلس",
+      "relation": 11039303
+    }
+  ],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 18139
+}

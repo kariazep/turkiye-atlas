@@ -8,6 +8,7 @@ import {
   contextAround,
   fileKind,
   findCssUrls,
+  findAppSchemes,
   findHtmlRefs,
   findNetworkApis,
   findUrls,
@@ -139,6 +140,69 @@ describe('protokolsüz ve büyük harfli adresler', () => {
 
   it('uygulama kodunda da ihlaldir', () => {
     expect(violations(checkSourceFile('src/a.ts', "const a = '//kotu.com/a.png'; // yorum"))).toHaveLength(1);
+  });
+});
+
+describe('başka uygulamayı açan adresler', () => {
+  const found = (js, name = 'dist/assets/a.js') => violations(checkBuiltFile(name, js).findings).map((item) => [item.kind, item.value]);
+
+  it('kurucunun ürettiği geo: biçimi gerekçeyle geçer', () => {
+    for (const js of [
+      'return`geo:${r}?q=${r}(${n})`',
+      'return`geo:${r}?q=${r}(${Kt(n)})`',
+      'return `geo:${point}?q=${point}(${encodeLabel(name)})`;',
+    ]) {
+      const { findings } = checkBuiltFile('dist/assets/a.js', js);
+      expect(findings).toHaveLength(1);
+      expect(findings[0]).toMatchObject({ kind: 'scheme', value: 'geo:', violation: false });
+      expect(findings[0].reason).toMatch(/Başka harita uygulamasında aç/);
+      expect(violations(checkSourceFile('src/lib/maps.ts', js))).toEqual([]);
+    }
+  });
+
+  it.each([
+    '`geo:${a}?q=${b}(${n})`',
+    '`geo:${r}?q=${r}`',
+    '`geo:${r}?q=${r}(${n})&z=${z}`',
+    '`geo:${r}?q=${r}(${n})${x}`',
+    '`geo:0,0?q=${n}`',
+    '"geo:"+r',
+    '"geo:38.7,39.2"',
+    '"GEO:38.7,39.2"',
+  ])('başka biçimde geo: ihlaldir: %s', (js) => {
+    expect(found(js)).toHaveLength(1);
+  });
+
+  it.each([
+    ['"intent://harita#Intent;end"', 'intent:'],
+    ['`intent:${x}`', 'intent:'],
+    ["'market://details?id=x'", 'market:'],
+    ['"market:"+x', 'market:'],
+    ['"tel:+904240000000"', 'tel:'],
+    ['"mailto:a@ornek.test"', 'mailto:'],
+    ['`sms:${n}`', 'sms:'],
+    ['"google.navigation:q=1,2"', 'google.navigation:'],
+    ['"waze://?ll=1,2"', 'waze:'],
+    ['"yandexmaps://maps"', 'yandexmaps:'],
+    ['"maps:?q=1"', 'maps:'],
+    ['"whatsapp:send?text=1"', 'whatsapp:'],
+    ['`viber:chat?number=${n}`', 'viber:'],
+    ['" tel:112"', 'tel:'],
+    ['JSON.parse("{\\"url\\":\\"tel:112\\"}")', 'tel:'],
+  ])('başka şema ihlaldir: %s', (js, scheme) => {
+    expect(found(js)).toEqual([['scheme', scheme]]);
+    expect(violations(checkSourceFile('src/a.ts', js)).map((item) => item.value)).toEqual([scheme]);
+  });
+
+  it('HTML bağlantısında da ihlaldir', () => {
+    expect(found('<a href="tel:112">', 'dist/index.html')).toEqual([['scheme', 'tel:']]);
+  });
+
+  it('http adresi, nesne anahtarı, sınıf adı ve düz metin sayılmaz', () => {
+    const js =
+      'a={tel:!0,geo:1};b="active:bg-paper-alt";c=`yer:${r.id}`;d="Tel: 0424";e="data:image/svg+xml,x";f="xlink:href";g="http://www.w3.org/2000/svg"';
+    expect(findAppSchemes(js)).toEqual([]);
+    expect(found(js)).toEqual([]);
   });
 });
 

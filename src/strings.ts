@@ -13,10 +13,12 @@ import type {
   Status,
   VenueRole,
 } from './data/atlas/types';
+import type { MarkState } from './components/Mark';
 import type { NearbyFilters } from './data/atlas/nearby';
 import type { BackupError } from './lib/backup/backup';
 import type { JournalNotice, UndoLabel } from './lib/journal/controller';
 import type { JournalList } from './lib/journalViewState';
+import type { MarkAction } from './lib/map/zoom';
 import type { StatusFilter } from './lib/search';
 import type { MatchTier } from './lib/searchCore';
 import type { RecordType, Section } from './lib/route';
@@ -108,6 +110,12 @@ export const strings = {
     label: 'İlçe',
     all: 'Tüm ilçeler',
   },
+  // Liste ya da harita seçimi; label düğme grubunun erişilebilir adıdır.
+  viewToggle: {
+    label: 'Görünüm',
+    list: 'Liste',
+    map: 'Harita',
+  },
   // Günün kaydı (Yakınımda), "Bu ay" ve "Şansıma" (Ara, yazmadan önce).
   discover: {
     dailyLabel: 'GÜNÜN KAYDI',
@@ -145,7 +153,7 @@ export const strings = {
     goToProvinces: 'İllere git',
     prompt: {
       title: 'Yakındaki yerleri görmek için konumunu kullan',
-      body: 'Konumun yalnızca mesafeleri hesaplamak için, uygulama açıkken kullanılır. Kaydedilmez, hiçbir yere gönderilmez.',
+      body: 'Konumun yalnızca mesafeleri hesaplamak ve yerini haritada göstermek için, uygulama açıkken kullanılır. Kaydedilmez, hiçbir yere gönderilmez.',
       action: 'Konumu kullan',
     },
     denied: {
@@ -204,6 +212,8 @@ export const strings = {
     openInMapsLabel: (name: string) => `${name} kaydını Google Haritalar'da aç`,
     directions: 'Yol tarifi',
     directionsLabel: (name: string) => `${name} için Google Haritalar'da yol tarifi al`,
+    openInOtherMap: 'Başka harita uygulamasında aç',
+    openInOtherMapLabel: (name: string) => `${name}: başka harita uygulamasında aç`,
     // "Kuş uçuşu 2,3 km".
     distance: (distance: string) => `Kuş uçuşu ${distance}`,
     whereToEat: 'Nerede yenir',
@@ -397,6 +407,49 @@ export const strings = {
     // İl şeklinin erişilebilir adı: "Elazığ, işaretli" ya da "Elazığ".
     provinceLabel: (name: string, visited: boolean) => (visited ? `${name}, işaretli` : name),
     source: 'Harita: Natural Earth (kamu malı)',
+    prompt: 'Bir ile dokun, harita o ile yaklaşsın.',
+    // Seçili il satırında ilerlemenin sonuna eklenir: " · haritada 37 kayıt".
+    locatedCount: (count: number) => `${SEPARATOR}haritada ${count} kayıt`,
+    openProvinceMap: 'İl haritasını aç',
+    // İçeriği hazır olmayan ilde, il haritası yerine.
+    openProvince: 'İl sayfasını aç',
+    backToTurkey: "Türkiye'ye dön",
+    // Çiplerin grup adı; üst etikette büyük harfle yazılır.
+    neighbors: 'Komşu iller',
+  },
+  // Kayıtların haritası (harita bileşeni).
+  mapView: {
+    // Haritanın üstündeki satır: konumlu kayıtlar ve çizilen işaretler, "27 KAYIT · 6 İŞARET".
+    countLabel: (records: number, marks: number) => `${records} KAYIT${SEPARATOR}${marks} İŞARET`,
+    zoomOut: 'Uzaklaş',
+    // Taban düğmesi: il sayfasında ve öteki haritalarda.
+    wholeProvince: 'Tüm il',
+    showAll: 'Tümünü göster',
+    selectedLabel: 'SEÇİLİ KAYIT',
+    // Seçili kaydın satırını taşıyan listenin erişilebilir adı.
+    selectedListLabel: 'Seçili kayıt',
+    hereLabel: (count: number) => `Bu noktada ${count} kayıt`,
+    unlocated: (count: number) => `Haritada yeri yok (${count})`,
+    empty: 'Bu seçimde haritada gösterilecek kayıt yok.',
+    // İlçe çizimli altlığın kaynağı; il çokgenlerininki map.source'tur.
+    districtSource: 'Sınırlar: © OpenStreetMap katkıda bulunanlar',
+    states: { none: 'gitmedim', wished: 'istiyorum', visited: 'gittim' } satisfies Record<MarkState, string>,
+    cluster: 'küme',
+    mergedStops: 'birleşen duraklar',
+    legendSpoken: 'Boş daire gitmedim, köşesi noktalı daire istiyorum, dolu daire gittim, sayılı daire küme.',
+    stopLegendSpoken:
+      'Boş daire gitmedim, köşesi noktalı daire istiyorum, dolu daire gittim, artı işaretli daire birleşen duraklar.',
+    // İşaretlerin okunuşu: "Buzluk Mağarası, Mağara, gitmedim"; "14 kayıt, yaklaş"; "2. durak: Buzluk Mağarası";
+    // "3 durak, ilki 1. durak, yaklaş".
+    pinLabel: (name: string, kind: string, state: string) => `${name}, ${kind}, ${state}`,
+    clusterActions: { zoom: 'yaklaş', list: 'listele' } satisfies Record<Exclude<MarkAction, 'select'>, string>,
+    clusterLabel: (count: number, action: string) => `${count} kayıt, ${action}`,
+    stopLabel: (stop: number, name: string) => `${stop}. durak: ${name}`,
+    mergedStopsLabel: (count: number, first: number, action: string) => `${count} durak, ilki ${first}. durak, ${action}`,
+    // Birleşen durakların işaretindeki yazı: en küçük numara ve artı.
+    mergedStopsMark: (first: number) => `${first}+`,
+    // Ölçek çubuğu: "500 m", "5 km".
+    scale: (meters: number) => (meters < 1000 ? `${meters} m` : `${meters / 1000} km`),
   },
   journal: {
     title: 'Defterim',
@@ -548,7 +601,7 @@ export const strings = {
       {
         question: 'İnternet olmadan çalışır mı?',
         answer:
-          'Evet. Atlasın tamamı telefondadır; yalnızca Haritalar, yol tarifi, kaynak bağlantıları ve “Hata bildir” İnternet ister.',
+          'Evet. Atlasın tamamı, içindeki haritalar da telefondadır; yalnızca Google Haritalar, yol tarifi, kaynak bağlantıları ve “Hata bildir” İnternet ister.',
       },
       {
         question: 'Kayıtlarım nerede duruyor?',
@@ -566,6 +619,11 @@ export const strings = {
       {
         question: 'Mesafeler neden yoldakinden kısa?',
         answer: 'Mesafeler kuş uçuşudur. Yol için kayıt sayfasındaki “Yol tarifi”ni kullan.',
+      },
+      {
+        question: 'Haritada neden sokaklar ve yollar yok?',
+        answer:
+          "Uygulamanın içinde sokak haritası yoktur; il ve ilçe sınırlarının çizimi ve üstünde kayıtlar vardır, bu yüzden internetsiz çalışır. Sokakları görmek için kayıt sayfasındaki “Haritalar'da aç” ya da “Başka harita uygulamasında aç”ı kullan.",
       },
       {
         question: 'Bir bilgi yanlışsa ne yaparım?',
@@ -588,18 +646,23 @@ export const strings = {
     data: [
       {
         name: 'Natural Earth',
-        text: 'İl sınırları ve harita çizimi. Kamu malı.',
+        text: 'Türkiye haritasındaki il sınırlarının çizimi. Kamu malı.',
       },
       {
         name: 'OpenStreetMap',
-        text: 'Yer ve mekânların bir kısmının koordinatı ve adresi. © OpenStreetMap katkıcıları, ODbL.',
+        text: 'Yer ve mekânların bir kısmının koordinatı ve adresi; il haritalarındaki il ve ilçe sınırlarının çizimi. © OpenStreetMap katkıda bulunanlar, ODbL 1.0.',
+      },
+      {
+        name: 'Wikidata',
+        text: 'Haritalardaki il merkezlerinin koordinatı. CC0 1.0.',
       },
     ],
     contentLabel: 'İÇERİK',
     content: [
       'Yer, lezzet ve mekân notları başka bir yerden kopyalanmadı; derlenen bilgiler kendi cümlelerimizle yazıldı.',
       'Her kaydın kaynakları, kaydın ayrıntısında “Kaynaklar” satırında yazar.',
-      "Google Haritalar uygulamanın içinde kullanılmaz; “Haritalar'da aç” ve “Yol tarifi” yalnızca dış bağlantıdır ve Haritalar uygulamasında açılır.",
+      'Uygulamanın içinde sokak haritası yoktur; haritalar sınır çizimi ve kayıtların koordinatlarından oluşur.',
+      "Google Haritalar uygulamanın içinde kullanılmaz; “Haritalar'da aç” ve “Yol tarifi” yalnızca dış bağlantıdır ve Haritalar uygulamasında açılır. “Başka harita uygulamasında aç” da dış bağlantıdır; telefondaki harita uygulamana yalnızca kaydın adını ve koordinatını verir.",
     ],
     componentsLabel: 'AÇIK KAYNAK BİLEŞENLER',
     componentsListLabel: 'Açık kaynak bileşenler',

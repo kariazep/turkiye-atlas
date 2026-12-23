@@ -1,0 +1,118 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 47,
+  "iso": "TR-47",
+  "osmBase": "2026-12-23T08:10:05Z",
+  "provinceRelation": 223436,
+  "districtCount": 10,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Artuklu",
+      "relation": 1693939
+    },
+    {
+      "name": "Dargeçit",
+      "relation": 1361267
+    },
+    {
+      "name": "Derik",
+      "relation": 1694026
+    },
+    {
+      "name": "Kızıltepe",
+      "relation": 1694027
+    },
+    {
+      "name": "Mazıdağı",
+      "relation": 1693976
+    },
+    {
+      "name": "Midyat",
+      "relation": 1692098
+    },
+    {
+      "name": "Nusaybin",
+      "relation": 1692099
+    },
+    {
+      "name": "Ömerli",
+      "relation": 1358708
+    },
+    {
+      "name": "Savur",
+      "relation": 1849197
+    },
+    {
+      "name": "Yeşilli",
+      "relation": 1693940
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Siirt Merkez",
+      "relation": 1246473
+    },
+    {
+      "name": "Eruh",
+      "relation": 1246475
+    },
+    {
+      "name": "Bismil",
+      "relation": 1357023
+    },
+    {
+      "name": "Hasankeyf",
+      "relation": 1361162
+    },
+    {
+      "name": "Çınar",
+      "relation": 1404649
+    },
+    {
+      "name": "Viranşehir",
+      "relation": 1694298
+    },
+    {
+      "name": "Ceylanpınar",
+      "relation": 1747579
+    },
+    {
+      "name": "Güçlükonak",
+      "relation": 1751839
+    },
+    {
+      "name": "İdil",
+      "relation": 1751842
+    },
+    {
+      "name": "Gercüş",
+      "relation": 1842147
+    },
+    {
+      "name": "ناحية القحطانية",
+      "relation": 11026676
+    },
+    {
+      "name": "ناحية مركز القامشلي",
+      "relation": 11026678
+    },
+    {
+      "name": "ناحية عامودا",
+      "relation": 11026681
+    },
+    {
+      "name": "ناحية الدرباسية",
+      "relation": 11026684
+    },
+    {
+      "name": "ناحية مركز رأس العين",
+      "relation": 11026690
+    }
+  ],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 18806
+}

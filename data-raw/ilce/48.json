@@ -1,0 +1,71 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 48,
+  "iso": "TR-48",
+  "osmBase": "2026-12-23T08:11:07Z",
+  "provinceRelation": 223136,
+  "districtCount": 13,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Bodrum",
+      "relation": 1827275
+    },
+    {
+      "name": "Dalaman",
+      "relation": 1827399
+    },
+    {
+      "name": "Datça",
+      "relation": 1645432
+    },
+    {
+      "name": "Fethiye",
+      "relation": 1827656
+    },
+    {
+      "name": "Kavaklıdere",
+      "relation": 1624125
+    },
+    {
+      "name": "Köyceğiz",
+      "relation": 1827377
+    },
+    {
+      "name": "Marmaris",
+      "relation": 1827293
+    },
+    {
+      "name": "Menteşe",
+      "relation": 1827294
+    },
+    {
+      "name": "Milas",
+      "relation": 1827276
+    },
+    {
+      "name": "Ortaca",
+      "relation": 1827378
+    },
+    {
+      "name": "Seydikemer",
+      "relation": 3671798
+    },
+    {
+      "name": "Ula",
+      "relation": 1827295
+    },
+    {
+      "name": "Yatağan",
+      "relation": 1613889
+    }
+  ],
+  "excludedNeighbors": [],
+  "warnings": [
+    "il sınırının %42.8 kadarı hiçbir ilçenin sınırında değil; ilçe eksik olabilir"
+  ],
+  "server": "overpass-api.de",
+  "queryMode": "subarea",
+  "bytes": 41590
+}

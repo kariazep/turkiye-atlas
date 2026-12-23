@@ -18,11 +18,12 @@ import { JournalProvider } from '../lib/journal/react';
 import { JournalViewProvider, createJournalViewStore } from '../lib/journalViewState';
 import { IDLE_STATE, type LocationState } from '../lib/location/controller';
 import { LocationProvider } from '../lib/location/react';
+import { MapViewProvider, createMapViewStore } from '../lib/mapViewState';
 import { EMPTY_PREFS, type Prefs } from '../lib/prefs/prefs';
 import { PrefsProvider } from '../lib/prefs/react';
 import { ProvinceViewProvider, createProvinceViewStore } from '../lib/provinceViewState';
 import type { ProvinceSort } from '../lib/provinceSort';
-import { SECTIONS, type RecordType, type Route } from '../lib/route';
+import { SECTIONS, type RecordType, type Route, type Section } from '../lib/route';
 import {
   DEFAULT_ATLAS_FILTERS,
   PRACTICAL_FILTERS,
@@ -42,6 +43,8 @@ import {
   headingProblems,
   kindIconProblems,
   kindIcons,
+  mapMarks,
+  markDistanceProblems,
   nameProblems,
   navProblems,
   parseMarkup,
@@ -63,6 +66,9 @@ import { SearchScreen } from './SearchScreen';
 import { RestoreConfirmPanel, SettingsScreen } from './SettingsScreen';
 import { SourcesScreen } from './SourcesScreen';
 import { WhatsNewScreen } from './WhatsNewScreen';
+
+// Haritalar yedek çizimle taranır: ilçe dosyası eşzamansız yüklenir, çizimi de ekran okuyucudan gizlidir.
+vi.mock('../data/districts', () => ({ loadDistricts: () => Promise.resolve(null), peekDistricts: () => null }));
 
 // Günün kaydı ve "Bu ay" tarihe bağlıdır; ekranlar dosya yüklenirken, "Bu ay"da kaydı olan bir ayda çizilir.
 vi.useFakeTimers({ toFake: ['Date'] });
@@ -113,15 +119,22 @@ interface World {
   search?: Partial<Omit<SearchState, 'filters'>> & { filters?: Partial<AtlasFilters> };
   // İl sayfasında Elazığ'ın Gezilecek ve Lezzetler listelerindeki seçim.
   province?: { sort?: ProvinceSort; district?: string };
+  // Harita sekmesinde seçili il.
+  mapProvince?: number;
   view?: 'visited' | 'wished';
+  // Yakınımda'da harita seçili.
+  nearbyMap?: boolean;
   sheet?: SheetTarget;
 }
 
-function draw(node: ReactNode, { journal = withJournal, prefs, location = IDLE_STATE, search = {}, province = {}, view, sheet }: World = {}) {
+function draw(node: ReactNode, { journal = withJournal, prefs, location = IDLE_STATE, search = {}, province = {}, mapProvince, view, nearbyMap = false, sheet }: World = {}) {
   const viewStore = createJournalViewStore();
   if (view) {
     viewStore.setSection(view);
   }
+  const mapView = createMapViewStore();
+  mapView.setNearbyView(nearbyMap ? 'map' : 'list');
+  mapView.setMapProvince(mapProvince ?? null);
   const provinceView = createProvinceViewStore();
   for (const section of ['gezilecek', 'lezzetler'] as const) {
     if (province.sort) {
@@ -138,7 +151,9 @@ function draw(node: ReactNode, { journal = withJournal, prefs, location = IDLE_S
             <SearchProvider store={store}>
               <JournalViewProvider store={viewStore}>
                 <ProvinceViewProvider store={provinceView}>
-                  <MarkSheetProvider initialTarget={sheet}>{node}</MarkSheetProvider>
+                  <MapViewProvider store={mapView}>
+                    <MarkSheetProvider initialTarget={sheet}>{node}</MarkSheetProvider>
+                  </MapViewProvider>
                 </ProvinceViewProvider>
               </JournalViewProvider>
             </SearchProvider>
@@ -151,6 +166,49 @@ function draw(node: ReactNode, { journal = withJournal, prefs, location = IDLE_S
 
 type Case = [state: string, root: Element];
 
+// İl sayfasının haritası: gerçek istemciyle, verilen adlardaki düğmelere sırayla dokunulmuş hâliyle.
+function openProvinceMap(plate: number, section: Section, taps: readonly (string | RegExp)[] = [], district: string | null = null): Element {
+  const provinceView = createProvinceViewStore();
+  provinceView.setDistrict(plate, section, district);
+  const mapView = createMapViewStore();
+  mapView.setSectionView(section, 'map');
+  const unmount = mount(
+    <JournalProvider initialState={withJournal}>
+      <LocationProvider initialState={located()}>
+        <ProvinceViewProvider store={provinceView}>
+          <MapViewProvider store={mapView}>
+            <ProvinceScreen province={provinces[plate - 1]} section={section} />
+          </MapViewProvider>
+        </ProvinceViewProvider>
+      </LocationProvider>
+    </JournalProvider>,
+  );
+  for (const name of taps) {
+    const target = page
+      .descendants()
+      .find((node) => node.nodeName === 'BUTTON' && (node.attributes.get('aria-label') ?? node.textContent).match(name) !== null);
+    if (!target) {
+      throw new Error(`Haritada düğme yok: ${String(name)}`);
+    }
+    act(() => void target.dispatch('click'));
+  }
+  const root = fromFake(page.body);
+  unmount();
+  return root;
+}
+
+// İl haritasının taranan durumları.
+const ZOOM_IN = /^14 kayıt, yaklaş$/;
+const PROVINCE_MAPS: Case[] = [
+  ['taban', openProvinceMap(23, 'gezilecek')],
+  ['yaklaşmış', openProvinceMap(23, 'gezilecek', [ZOOM_IN])],
+  ['tek iğne seçili', openProvinceMap(23, 'gezilecek', [ZOOM_IN, /, gitmedim$/])],
+  ['küme listesi açık', openProvinceMap(23, 'gezilecek', [ZOOM_IN, /^10 kayıt, yaklaş$/, /^3 kayıt, listele$/])],
+  ['ilçe seçili', openProvinceMap(23, 'gezilecek', [], 'Merkez')],
+  ['Haritada yeri yok açık', openProvinceMap(47, 'mekanlar', [/^Haritada yeri yok/])],
+  ['boş', openProvinceMap(44, 'mekanlar', [], 'Battalgazi')],
+];
+
 const record = (type: RecordType, id: string, world?: World) => draw(<RecordScreen province={elazig} type={type} id={id} />, world);
 
 // Rota adıyla: yeni bir rota eklenip taranmazsa derleme hata verir.
@@ -162,6 +220,7 @@ const SCREENS: Record<Route['name'], Case[]> = {
       draw(<NearbyScreen />, { location: { ...IDLE_STATE, status } }),
     ]),
     ['konum var', draw(<NearbyScreen />, { location: located() })],
+    ['harita', draw(<NearbyScreen />, { location: located(), nearbyMap: true })],
     ['konum yenilenemedi', draw(<NearbyScreen />, { location: located({ status: 'error' }) })],
     ['süzgeçli', draw(<NearbyScreen />, { location: located({ filters: { kind: 'mekan', status: 'unvisited' } }) })],
     ['süzgeçle boş', draw(<NearbyScreen />, { journal: emptyJournal, location: located({ filters: { kind: 'all', status: 'wished' } }) })],
@@ -172,6 +231,8 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ['dolu defter', draw(<MapScreen />)],
     ['boş defter', draw(<MapScreen />, { journal: emptyJournal })],
     ['yükleniyor', draw(<MapScreen />, { journal: LOADING_STATE })],
+    ['il ve komşuları', draw(<MapScreen />, { mapProvince: 23 })],
+    ['il ve komşuları, boş defter', draw(<MapScreen />, { journal: emptyJournal, mapProvince: 77 })],
   ],
   journal: [
     ['Gittiklerim', draw(<JournalScreen />)],
@@ -236,6 +297,7 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ],
     ['Elazığ lezzetler, türe göre', draw(<ProvinceScreen province={elazig} section="lezzetler" />, { province: { sort: 'byKind' } })],
     ['Adana, boş defter', draw(<ProvinceScreen province={adana} section="lezzetler" />, { journal: emptyJournal })],
+    ...PROVINCE_MAPS.map(([state, root]): Case => [`harita, ${state}`, root]),
   ],
   record: [
     ['yer, gidilmiş', record('yer', PLACE, { location: located() })],
@@ -404,6 +466,7 @@ describe('taranan ekranlar', () => {
       expect(texts(`nearby: ${state}`, 'p'), state).toContain(strings.discover.dailyLabel);
     }
     expect(texts('nearby: süzgeçle boş', 'button')).toContain(strings.search.resetFilters);
+    expect(texts('nearby: harita', 'p')).toEqual(expect.arrayContaining([expect.stringMatching(/^\d+ KAYIT · \d+ İŞARET$/)]));
     expect(texts('search: süzgeçle sonuç yok', 'button')).toContain(strings.search.resetFilters);
     expect(texts('journal: kaydetme hatası', 'button')).toContain(strings.journal.retrySave);
     expect(texts('journal: geri al çubuğu', 'button')).toContain(strings.undo.action);
@@ -446,6 +509,32 @@ describe('taranan ekranlar', () => {
       const lists = descendants(rootOf(state)).filter(({ attrs }) => attrs['aria-label'] === strings.nearby.listLabel);
       expect(lists.map((list) => list.children.length > 0), state).toEqual([true]);
     }
+  });
+
+  it('il haritası: yaklaşma, seçili kayıt, küme listesi, konumsuz kayıtlar ve boş durum taramadadır', () => {
+    const { mapView } = strings;
+    const rowsOf = (state: string) => texts(`province: harita, ${state}`, 'li').length;
+    const buttonsOf = (state: string) => texts(`province: harita, ${state}`, 'button');
+    expect(buttonsOf('taban')).toEqual(expect.arrayContaining([strings.viewToggle.list, strings.viewToggle.map]));
+    expect(buttonsOf('taban')).not.toContain(mapView.zoomOut);
+    expect(buttonsOf('yaklaşmış')).toEqual(expect.arrayContaining([mapView.zoomOut, mapView.wholeProvince]));
+    expect(texts('province: harita, tek iğne seçili', 'p')).toContain(mapView.selectedLabel);
+    expect(texts('province: harita, küme listesi açık', 'p')).toContain(mapView.hereLabel(3));
+    expect(buttonsOf('ilçe seçili')).toContain(mapView.wholeProvince);
+    expect(['tek iğne seçili', 'küme listesi açık', 'Haritada yeri yok açık'].map(rowsOf)).toEqual([1, 3, 2]);
+    expect(texts('province: harita, boş', 'p')).toContain(mapView.empty);
+    for (const [state, root] of PROVINCE_MAPS) {
+      expect(mapMarks(root).length > 0, state).toBe(state !== 'boş');
+    }
+  });
+
+  it('Harita sekmesinin il ve komşuları düzeyi taramadadır: seçili il, düğmeleri ve komşu çipleri', () => {
+    const { openProvinceMap, backToTurkey } = strings.map;
+    expect(texts('map: il ve komşuları', 'h2')).toEqual(['Elazığ']);
+    expect(texts('map: il ve komşuları', 'a')).toContain(openProvinceMap);
+    expect(texts('map: il ve komşuları', 'button')).toEqual([backToTurkey, 'Bingöl', 'Diyarbakır', 'Erzincan', 'Malatya', 'Tunceli']);
+    expect(texts('map: il ve komşuları, boş defter', 'button')).toEqual([backToTurkey, 'Bursa', 'Kocaeli']);
+    expect(texts('map: dolu defter', 'h2')).toEqual([]);
   });
 
   it('Süzgeçler sayfasının durumları birlikte bütün grupları ve bütün çipleri gösterir', () => {
@@ -500,6 +589,10 @@ describe('dokunma hedefi', () => {
 
   it.each(ALL)('%s: kısa yazılı düğme ve bağlantı en az 44 piksel genişliktedir', (_state, root) => {
     expect(widthProblems(root)).toEqual([]);
+  });
+
+  it.each(ALL)('%s: haritadaki iki işaretin merkezi 44 pikselden yakın değildir', (_state, root) => {
+    expect(markDistanceProblems(root)).toEqual([]);
   });
 
   it('en çok beş istisna vardır; her birinin nedeni yazılıdır ve ekranda karşılığı vardır', () => {
@@ -603,6 +696,13 @@ describe('taramaların kendisi eksikleri yakalar', () => {
     for (const markup of good) {
       expect(scan(widthProblems, markup), markup).toEqual([]);
     }
+  });
+
+  it('birbirine yakın iki harita işareti', () => {
+    const map = (left: number) =>
+      `<div style="aspect-ratio:312 / 250"><button style="left:50%;top:50%">A</button><button style="left:${left}%;top:50%">B</button></div>`;
+    expect(scan(markDistanceProblems, map(64))).toHaveLength(1);
+    expect(scan(markDistanceProblems, map(64.2))).toEqual([]);
   });
 
   it('adsız öğe ve çizim', () => {

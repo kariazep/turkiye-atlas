@@ -20,14 +20,39 @@ function importsOf(code: string): string[] {
 
 // Faz 13'te eklenen, ekran olmayan modüller; konum gerekiyorsa işleve dışarıdan verilir.
 const PURE_MODULES = [
+  '/src/components/MapView.tsx',
+  '/src/components/ViewToggle.tsx',
   '/src/components/filterText.ts',
+  '/src/components/map/MapGround.tsx',
+  '/src/components/map/MapLegend.tsx',
+  '/src/components/map/MapMark.tsx',
+  '/src/components/map/useDistrictMaps.ts',
+  '/src/components/map/useMapZoom.ts',
   '/src/data/atlas/related.ts',
+  '/src/data/districtMap.ts',
+  '/src/data/districts.ts',
+  '/src/data/provinceGeometry.ts',
+  '/src/data/provinceGraph.ts',
+  '/src/data/turkeyMap.ts',
   '/src/lib/discover.ts',
   '/src/lib/excerpt.ts',
+  '/src/lib/map/cluster.ts',
+  '/src/lib/map/constants.ts',
+  '/src/lib/map/ground.ts',
+  '/src/lib/map/items.ts',
+  '/src/lib/map/names.ts',
+  '/src/lib/map/nearby.ts',
+  '/src/lib/map/neighborhood.ts',
+  '/src/lib/map/scene.ts',
+  '/src/lib/map/view.ts',
+  '/src/lib/map/zoom.ts',
+  '/src/lib/mapViewState.tsx',
   '/src/lib/provinceSort.ts',
   '/src/lib/provinceViewState.tsx',
   '/src/lib/searchCore.ts',
   '/src/lib/searchFilters.ts',
+  '/src/screens/MapScreen.tsx',
+  '/src/screens/province/ProvinceMap.tsx',
 ];
 
 const locationModules = Object.entries(sources).filter(([path]) => path.startsWith('/src/lib/location/'));
@@ -81,6 +106,16 @@ describe('konum saklanmaz', () => {
       expect(sources[path], path).toBeDefined();
       for (const specifier of importsOf(sources[path])) {
         expect(specifier, path).not.toMatch(/(^|\/)location(\/|$)/);
+      }
+    }
+  });
+
+  it('harita çekirdeği defteri, ayarları ve ekran metinlerini içe aktarmaz', () => {
+    const paths = Object.keys(sources).filter((path) => path.startsWith('/src/lib/map/') || path === '/src/data/provinceGraph.ts');
+    expect(paths.length).toBeGreaterThan(4);
+    for (const path of paths) {
+      for (const specifier of importsOf(sources[path])) {
+        expect(specifier, path).not.toMatch(/journal|prefs|strings|react|capacitor/i);
       }
     }
   });

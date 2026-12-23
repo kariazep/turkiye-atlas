@@ -1,0 +1,162 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 38,
+  "iso": "TR-38",
+  "osmBase": "2026-12-23T08:04:05Z",
+  "provinceRelation": 154451,
+  "districtCount": 16,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Akkışla",
+      "relation": 1798518
+    },
+    {
+      "name": "Bünyan",
+      "relation": 1798519
+    },
+    {
+      "name": "Develi",
+      "relation": 1798542
+    },
+    {
+      "name": "Felahiye",
+      "relation": 1797399
+    },
+    {
+      "name": "Hacılar",
+      "relation": 1797158
+    },
+    {
+      "name": "İncesu",
+      "relation": 1797157
+    },
+    {
+      "name": "Kocasinan",
+      "relation": 1797400
+    },
+    {
+      "name": "Melikgazi",
+      "relation": 1797146
+    },
+    {
+      "name": "Özvatan",
+      "relation": 1798521
+    },
+    {
+      "name": "Pınarbaşı",
+      "relation": 1798306
+    },
+    {
+      "name": "Sarıoğlan",
+      "relation": 1798520
+    },
+    {
+      "name": "Sarız",
+      "relation": 1731539
+    },
+    {
+      "name": "Talas",
+      "relation": 1797260
+    },
+    {
+      "name": "Tomarza",
+      "relation": 1798307
+    },
+    {
+      "name": "Yahyalı",
+      "relation": 1798543
+    },
+    {
+      "name": "Yeşilhisar",
+      "relation": 1798544
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Avanos",
+      "relation": 281083
+    },
+    {
+      "name": "Ürgüp",
+      "relation": 281359
+    },
+    {
+      "name": "Derinkuyu",
+      "relation": 281360
+    },
+    {
+      "name": "Aladağ",
+      "relation": 1249246
+    },
+    {
+      "name": "Feke",
+      "relation": 1249248
+    },
+    {
+      "name": "Saimbeyli",
+      "relation": 1249249
+    },
+    {
+      "name": "Kozan",
+      "relation": 1249252
+    },
+    {
+      "name": "Tufanbeyli",
+      "relation": 1249258
+    },
+    {
+      "name": "Çamardı",
+      "relation": 1249727
+    },
+    {
+      "name": "Niğde Merkez",
+      "relation": 1249730
+    },
+    {
+      "name": "Şarkışla",
+      "relation": 1335055
+    },
+    {
+      "name": "Gemerek",
+      "relation": 1335056
+    },
+    {
+      "name": "Göksun",
+      "relation": 1335884
+    },
+    {
+      "name": "Afşin",
+      "relation": 1341117
+    },
+    {
+      "name": "Kangal",
+      "relation": 1482222
+    },
+    {
+      "name": "Çandır",
+      "relation": 1561848
+    },
+    {
+      "name": "Çayıralan",
+      "relation": 1561853
+    },
+    {
+      "name": "Boğazlıyan",
+      "relation": 1561855
+    },
+    {
+      "name": "Gürün",
+      "relation": 1731766
+    },
+    {
+      "name": "Altınyayla",
+      "relation": 1742197
+    }
+  ],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 28671
+}

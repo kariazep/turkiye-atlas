@@ -1,15 +1,19 @@
 import { Fragment, useLayoutEffect, useRef, type ReactNode } from 'react';
+import { useMapZoom } from '../components/map/useMapZoom';
 import { Picker } from '../components/Picker';
 import { RecordIcon } from '../components/RecordIcon';
 import { RecordRow } from '../components/RecordRow';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
+import { ViewToggle } from '../components/ViewToggle';
 import { countRecords, foodsForVenue, getAtlas, sortByName, type AtlasRecordRef } from '../data/atlas/lookup';
 import type { AtlasBuy, AtlasFile } from '../data/atlas/types';
 import type { Province } from '../data/provinces';
 import { useLocation } from '../lib/location/react';
+import { recordPoints } from '../lib/map/items';
+import { useMapView } from '../lib/mapViewState';
 import { useNavigation } from '../lib/navigation';
 import { provinceProgress } from '../lib/journal/derived';
-import { isVisited, todayIso, visitCount } from '../lib/journal/model';
+import { entryKey, isVisited, todayIso, visitCount } from '../lib/journal/model';
 import { useJournal } from '../lib/journal/react';
 import { progressPercent } from '../lib/progress';
 import {
@@ -20,6 +24,7 @@ import {
   sectionRecords,
   sortChoices,
   type ProvinceSort,
+  type SectionGroup,
   type SectionItem,
 } from '../lib/provinceSort';
 import { chosenDistrict, useProvinceView } from '../lib/provinceViewState';
@@ -27,6 +32,7 @@ import { DEFAULT_SECTION, SECTIONS, type Section } from '../lib/route';
 import { formatPlate, toUpperTr } from '../lib/turkish';
 import { strings } from '../strings';
 import { BuyEntry } from './province/BuyEntry';
+import { ProvinceMap } from './province/ProvinceMap';
 import {
   foodListMeta,
   foodVenuesLine,
@@ -239,12 +245,13 @@ function BuyList({ buys }: { buys: readonly AtlasBuy[] }) {
   );
 }
 
-// Kayıtlı bölüm: seçim satırı ve seçilen sırayla düz ya da başlıklı liste.
+// Kayıtlı bölüm: seçim satırı ve altında seçilen sırayla düz ya da başlıklı liste, istenirse yerine harita.
 function RecordSection({ plate, atlas, section }: { plate: number; atlas: AtlasFile; section: Section }) {
   // İl sayfası konum istemez; yalnızca bellekteki son konumu kullanır.
   const { position } = useLocation();
-  const { journal } = useJournal();
   const view = useProvinceView();
+  const { sectionViews, setSectionView } = useMapView();
+  const toggleRef = useRef<HTMLButtonElement>(null);
   const records = sectionRecords(atlas, section);
   // Seçenekler süzülmemiş listeye bakar; ilçe değişince kaybolmazlar.
   const sorts = sortChoices(records, position !== null);
@@ -253,12 +260,24 @@ function RecordSection({ plate, atlas, section }: { plate: number; atlas: AtlasF
   const chosen = chosenDistrict(view, plate, section);
   // Listede olmayan ilçe süzmez: görünmeyen süzgeç listeyi daraltmaz.
   const district = districts.some((option) => option.district === chosen) ? chosen : null;
-  const groups = arrangeRecords(inDistrict(records, district), sort, position);
+  // Konumlu kaydı olmayan bölümde (ör. Lezzetler) harita ve görünüm seçimi yoktur.
+  const mappable = recordPoints(records).length > 0;
+  const mode = (mappable && sectionViews[section]) || 'list';
+  // Haritada sıra yoktur: listelenen birkaç satır ada göredir.
+  const groups = arrangeRecords(inDistrict(records, district), mode === 'map' ? 'byName' : sort, position);
+  const items = groups.flatMap((group) => group.items);
+  // Harita çizilmezken de ilçe değişimi yaklaşmayı boşaltır.
+  const mapId = `il/${plate}/${section}`;
+  const mapContext = `${mapId}/${district ?? ''}`;
+  useMapZoom(mapId, mapContext, items.map(({ found: { type, record } }) => entryKey(type, record.id)));
   const today = todayIso(new Date());
   const sectionName = strings.sections[section];
+  const renderRow = (item: SectionItem) => (
+    <SectionRow key={item.found.record.id} plate={plate} atlas={atlas} item={item} today={today} />
+  );
   return (
     <>
-      {districts.length > 0 || sorts.length > 1 ? (
+      {districts.length > 0 || sorts.length > 1 || mappable ? (
         <div className="flex flex-wrap gap-x-inline gap-y-3 px-margin pt-4">
           {districts.length > 0 ? (
             <Picker
@@ -275,7 +294,7 @@ function RecordSection({ plate, atlas, section }: { plate: number; atlas: AtlasF
               ]}
             />
           ) : null}
-          {sorts.length > 1 ? (
+          {sorts.length > 1 && mode === 'list' ? (
             <Picker
               label={strings.sortLabel}
               value={sort}
@@ -283,13 +302,50 @@ function RecordSection({ plate, atlas, section }: { plate: number; atlas: AtlasF
               options={sorts.map((option) => ({ value: option, text: strings.sortOptions[option] }))}
             />
           ) : null}
+          {mappable ? (
+            // Listelerin etiketi üstte olduğu için onların alt kenarına hizalanır.
+            <div className="max-w-full self-end">
+              <ViewToggle ref={toggleRef} value={mode} onChange={(next) => setSectionView(section, next)} />
+            </div>
+          ) : null}
         </div>
       ) : null}
-      {sorts.length > 1 ? null : <SortLabel>{strings.sortOrder.byName}</SortLabel>}
+      {sorts.length > 1 || mode === 'map' ? null : <SortLabel>{strings.sortOrder.byName}</SortLabel>}
+      {mode === 'map' ? (
+        <div className="pt-5">
+          <ProvinceMap
+            key={mapId}
+            mapId={mapId}
+            contextKey={mapContext}
+            plate={plate}
+            records={records}
+            items={items}
+            district={district}
+            onShowAll={() => view.setDistrict(plate, section, null)}
+            position={position}
+            renderRow={renderRow}
+            returnFocusRef={toggleRef}
+          />
+        </div>
+      ) : (
+        <RecordGroups groups={groups} sectionName={sectionName} renderRow={renderRow} />
+      )}
+    </>
+  );
+}
+
+interface RecordGroupsProps {
+  groups: readonly SectionGroup[];
+  sectionName: string;
+  renderRow: (item: SectionItem) => ReactNode;
+}
+
+function RecordGroups({ groups, sectionName, renderRow }: RecordGroupsProps) {
+  const { journal } = useJournal();
+  return (
+    <>
       {groups.map(({ key, name, items }) => {
-        const rows = items.map((item) => (
-          <SectionRow key={item.found.record.id} plate={plate} atlas={atlas} item={item} today={today} />
-        ));
+        const rows = items.map(renderRow);
         if (name === null) {
           return (
             <ul key={key} aria-label={sectionName}>

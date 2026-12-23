@@ -1,0 +1,364 @@
+// Harita föyü: ilin, il ve komşularının ya da Yakınımda'nın haritasını, uygulamanın hesabıyla (src/lib/map/) tek başına
+// açılan bir SVG dosyasına çizer; telefon olmadan iğne yerlerine, kümelere ve adlara bakmak içindir. Kullanım:
+//   node scripts/map-sheet.ts <plaka> [gezilecek|mekanlar] [--district <ilçe>] [seçenekler]
+//   node scripts/map-sheet.ts <plaka> --neighbors [--states] [--theme …] [--out …]
+//   node scripts/map-sheet.ts --near <enlem>,<boylam> [--radius <km>] [seçenekler]
+//     --radius <km>         Yakınımda'nın yarıçapı (varsayılan 20)
+//     --districts <klasör>  ilçe çizimlerinin klasörü (<plaka>.json); verilmezse yedek çizim
+//     --district <ilçe>     ilçe seçili görünüm; adı kayıtlardaki gibidir (ör. Palu)
+//     --theme light|dark    renk takımı (varsayılan light)
+//     --zoom <sayı>         en kalabalık kümeye bu kadar kez yaklaşılmış görünüm
+//     --states              iğneleri sırayla gitmedim, istiyorum, gittim diye boyar (varsayılan: hepsi gitmedim)
+//     --neighbors           Harita sekmesindeki gibi: il ve komşuları, iğnesiz; bölüm yazılmaz. --states ile iller sırayla
+//                           boyasız ve boyalı çizilir (seçili il boyalı)
+//     --out <klasör>        varsayılan out/ (depoya girmez)
+// Ağa çıkmaz. Renkler src/theme.css'ten okunur. Yazılar kısadır: strings.ts Node ile doğrudan açılamaz.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
+import { PLACE_ICON_PATHS, VENUE_ICON_PATHS } from '../src/components/kindIconPaths.ts';
+import type { AtlasPlace, AtlasVenue } from '../src/data/atlas/types.ts';
+import { findDistricts, parseDistrictMap, type DistrictMap } from '../src/data/districtMap.ts';
+import { provinces } from '../src/data/provinces.ts';
+import type { Coordinates } from '../src/lib/distance.ts';
+import { CLUSTER_SIZE, PIN_SIZE, POSITION_DOT_SIZE, POSITION_RING_SIZE } from '../src/lib/map/constants.ts';
+import { groundPlates, resolveGround, type GroundRequest } from '../src/lib/map/ground.ts';
+import { districtBaseBox, provinceBaseBox, toMapItems, type MapItem } from '../src/lib/map/items.ts';
+import { NAME_SIZE, SQUARE_SIZE } from '../src/lib/map/names.ts';
+import { NEARBY_FRAME, nearbyBaseBox } from '../src/lib/map/nearby.ts';
+import { neighborhoodOf } from '../src/lib/map/neighborhood.ts';
+import { circleShape, mapScene, type MapCircle, type MapScene } from '../src/lib/map/scene.ts';
+import { frameFor, scaleBar, type Box, type Frame, type MapView, type XY } from '../src/lib/map/view.ts';
+import { emptyZoom, layoutMap, tapMark, type PlacedMark } from '../src/lib/map/zoom.ts';
+import { foldTr } from '../src/lib/turkish.ts';
+import { readAtlasDir } from './lib/atlas-dir.ts';
+
+type Item = AtlasPlace | AtlasVenue;
+interface Entry {
+  readonly plate: number;
+  readonly record: Item;
+}
+type Palette = Readonly<Record<string, string>>;
+
+// Haritanın ekrandan ekrana değişen yanı.
+interface Sheet {
+  // Çıktı dosyasının adı.
+  readonly name: string;
+  readonly items: readonly MapItem<Entry>[];
+  readonly baseBox: Box;
+  readonly frame: Frame;
+  readonly ground: GroundRequest;
+  // İl haritasında seçili ilçe; adı kayıtlardaki gibidir.
+  readonly district?: string;
+  // Yakınımda'nın konumu ve yarıçapı.
+  readonly circle?: MapCircle;
+}
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+const SECTIONS = { gezilecek: 'places', mekanlar: 'venues' } as const;
+// theme.css'te takımın bloğunu açan satır.
+const THEMES: Readonly<Record<string, string>> = { light: '@theme {', dark: ":root[data-theme='dark'] {" };
+const USAGE = 'Kullanım: node scripts/map-sheet.ts <plaka> [gezilecek|mekanlar] [--district <ilçe>] | <plaka> --neighbors | --near <enlem>,<boylam> [--radius <km>] [--districts <klasör>] [--theme light|dark] [--zoom <sayı>] [--states] [--out <klasör>]';
+// Haritanın çevresindeki boşluk, üstündeki sayı satırı ve altındaki ölçek çubuğu.
+const MARGIN = 24;
+const HEADER = 28;
+const FOOTER = 26;
+
+function readPalette(theme: string): Palette {
+  const css = readFileSync(join(root, 'src/theme.css'), 'utf8');
+  const start = css.indexOf(THEMES[theme]);
+  const block = css.slice(start, css.indexOf('}', start));
+  return Object.fromEntries([...block.matchAll(/--color-([\w-]+): (#\w{6});/g)].map(([, name, value]) => [name, value]));
+}
+
+const escapeXml = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const px = (value: number) => Number(value.toFixed(2));
+
+// Ekrandaki "paint-order" yerine kenar ayrı yazılır.
+function nameSvg({ x, y }: XY, text: string, fill: string, edge: string): string[] {
+  const place = `x="${px(x)}" y="${px(y + NAME_SIZE * 0.36)}" font-size="${NAME_SIZE}" text-anchor="middle"`;
+  return [
+    `<text ${place} fill="none" stroke="${edge}" stroke-width="3" stroke-linejoin="round">${escapeXml(text)}</text>`,
+    `<text ${place} fill="${fill}">${escapeXml(text)}</text>`,
+  ];
+}
+
+function groundSvg({ transform, areas, outlines, centers, names }: MapScene, { scale }: MapView, colors: Palette): string[] {
+  // Çizgi kalınlığı ölçeğe bölünür: her çizim programı "non-scaling-stroke"u tanımaz.
+  return [
+    `<g transform="${transform}">`,
+    ...areas.map(({ d }) => `<path d="${d}" fill="${colors['paper-alt']}" stroke="${colors.divider}" stroke-width="${1 / scale}"/>`),
+    ...outlines.map(({ d }) => `<path d="${d}" fill="none" stroke="${colors.ink}" stroke-width="${1.5 / scale}"/>`),
+    '</g>',
+    ...centers.map(
+      ({ x, y }) =>
+        `<rect x="${px(x - SQUARE_SIZE / 2)}" y="${px(y - SQUARE_SIZE / 2)}" width="${SQUARE_SIZE}" height="${SQUARE_SIZE}" fill="${colors.ink}"/>`,
+    ),
+    ...names.flatMap((name) => nameSvg(name, name.text, colors['ink-muted'], colors['paper-alt'])),
+  ];
+}
+
+const iconPath = (record: Item) => ('kind' in record ? PLACE_ICON_PATHS[record.kind] : VENUE_ICON_PATHS[record.role ?? 'yeme-icme']);
+
+function markSvg({ x, y, members }: PlacedMark<Entry>, state: number, colors: Palette): string[] {
+  const circle = (size: number, fill: string, stroke: string) =>
+    `<circle cx="${px(x)}" cy="${px(y)}" r="${size / 2 - 0.75}" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>`;
+  if (members.length > 1) {
+    return [
+      circle(CLUSTER_SIZE, colors['paper-alt'], colors.ink),
+      `<text x="${px(x)}" y="${px(y + 4.7)}" font-size="13" font-weight="600" text-anchor="middle" fill="${colors.ink}">${members.length}</text>`,
+    ];
+  }
+  const visited = state === 2;
+  return [
+    circle(PIN_SIZE, visited ? colors.accent : colors.paper, state === 0 ? colors.ink : colors.accent),
+    `<path transform="translate(${px(x - 10)} ${px(y - 10)})" d="${iconPath(members[0].record.record)}" fill="none" stroke="${visited ? colors['on-accent'] : colors.ink}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+    ...(state === 1 ? [`<circle cx="${px(x + 10.5)}" cy="${px(y - 10.5)}" r="4" fill="${colors.accent}"/>`] : []),
+  ];
+}
+
+// Ekrandaki gibi çerçevenin altında: solda çubuk, sağında yazısı.
+function scaleSvg(view: MapView, { height }: Frame, colors: Palette): string[] {
+  const bar = scaleBar(view);
+  if (bar === null) {
+    return [];
+  }
+  const text = bar.meters < 1000 ? `${bar.meters} m` : `${bar.meters / 1000} km`;
+  return [
+    `<path d="M0.5 ${px(height + 13)}V${px(height + 19)}H${px(bar.pixels - 0.5)}V${px(height + 13)}" fill="none" stroke="${colors.ink}" stroke-width="1"/>`,
+    `<text x="${px(bar.pixels + 8)}" y="${px(height + 20)}" font-size="12" fill="${colors.ink}">${text}</text>`,
+  ];
+}
+
+// Yarıçap dairesi; çerçevede kırpılır.
+function circleSvg(circle: MapCircle, view: MapView, colors: Palette): string {
+  const { x, y, rx, ry } = circleShape(view, circle);
+  return `<ellipse cx="${px(x)}" cy="${px(y)}" rx="${px(rx)}" ry="${px(ry)}" fill="none" stroke="${colors.ink}" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+}
+
+// Konum noktası ve (bir işaretin altındaysa) çerçevede kırpılan halkası.
+function positionSvg({ position }: MapScene, colors: Palette): { ring: string[]; dot: string[] } {
+  if (position === null) {
+    return { ring: [], dot: [] };
+  }
+  const center = `cx="${px(position.x)}" cy="${px(position.y)}"`;
+  return {
+    ring: position.ringed ? [`<circle ${center} r="${POSITION_RING_SIZE / 2 - 0.75}" fill="none" stroke="${colors.accent}" stroke-width="1.5"/>`] : [],
+    dot: [`<circle ${center} r="${POSITION_DOT_SIZE / 2 - 1}" fill="${colors.accent}" stroke="${colors.paper}" stroke-width="2"/>`],
+  };
+}
+
+// Çerçevenin çevresine kâğıt zemin ve üst satır ekler, dosyaya yazar. footer: çerçevenin altında ayrılan yer.
+function writeSheet(folder: string, name: string, frame: Frame, colors: Palette, title: string, clipped: string[], above: string[] = [], footer = 0): void {
+  const [width, height] = [frame.width + 2 * MARGIN, frame.height + 2 * MARGIN + HEADER + footer];
+  const svg = [
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" font-family="Inter, sans-serif">`,
+    `<rect width="${width}" height="${height}" fill="${colors.paper}"/>`,
+    `<text x="${MARGIN}" y="${MARGIN + 12}" font-size="12" font-weight="600" letter-spacing="1.44" fill="${colors['ink-muted']}">${title}</text>`,
+    `<clipPath id="cerceve"><rect width="${frame.width}" height="${frame.height}"/></clipPath>`,
+    `<g transform="translate(${MARGIN} ${MARGIN + HEADER})">`,
+    '<g clip-path="url(#cerceve)">',
+    ...clipped,
+    '</g>',
+    ...above,
+    '</g>',
+    '</svg>',
+  ].join('\n');
+  mkdirSync(folder, { recursive: true });
+  const path = join(folder, `${name}.svg`);
+  writeFileSync(path, `${svg}\n`);
+  console.log(path);
+}
+
+// Harita sekmesinin il ve komşuları düzeyi. states: seçili ilden başlayarak birer atlayarak boyalı.
+function writeNeighborhood(plate: number, states: boolean, theme: string, folder: string): void {
+  const { frame, view, transform, provinces, outline, names } = neighborhoodOf(plate, 1);
+  const colors = readPalette(theme);
+  const others = provinces.filter((province) => province.plate !== plate);
+  const visited = new Set(states ? [plate, ...others.filter((_, index) => index % 2 === 1).map((province) => province.plate)] : []);
+  const [paint, plain] = [colors.accent, colors['paper-alt']];
+  const name = ['harita', plate, 'komsular', ...(states ? ['durumlar'] : []), ...(theme === 'light' ? [] : [theme])].join('-');
+  writeSheet(folder, name, frame, colors, `${provinces.length} İL · ${names.length} AD`, [
+    `<g transform="${transform}">`,
+    ...provinces.map((shape) => `<path d="${shape.d}" fill="${visited.has(shape.plate) ? paint : plain}" stroke="${colors.divider}" stroke-width="${1 / view.scale}"/>`),
+    `<path d="${outline}" fill="none" stroke="${colors.ink}" stroke-width="${2 / view.scale}"/>`,
+    '</g>',
+    ...names.flatMap((label) => {
+      const [fill, edge] = visited.has(label.plate) ? [colors['on-accent'], paint] : [colors.ink, plain];
+      return nameSvg(label, label.text, fill, edge);
+    }),
+  ]);
+}
+
+// Dosyası olmayan il uygulamadaki gibi "yok"tur; il haritasında istenen dosyanın olmaması yanlış klasördür.
+function readDistricts(folder: string | undefined, plate: number, required: boolean): DistrictMap | null {
+  if (folder === undefined) {
+    return null;
+  }
+  const path = join(folder, `${plate}.json`);
+  return required || existsSync(path) ? parseDistrictMap(JSON.parse(readFileSync(path, 'utf8')), plate) : null;
+}
+
+const itemsOf = (entries: readonly Entry[]) =>
+  toMapItems(
+    entries.map((entry) => ({ name: entry.record.name, lat: entry.record.lat, lon: entry.record.lon, entry })),
+    ({ entry }) => entry.record.id,
+  ).items.map((item): MapItem<Entry> => ({ ...item, record: item.record.entry }));
+
+function provinceSheet(plate: number, section: string, district: string | undefined, folder: string | undefined): Sheet {
+  const atlas = readAtlasDir(join(root, 'src/data/atlas')).find((file) => file.province === plate);
+  if (!atlas || !(section === 'gezilecek' || section === 'mekanlar')) {
+    throw new Error(USAGE);
+  }
+  const all = itemsOf(atlas[SECTIONS[section]].map((record) => ({ plate, record })));
+  const drawing = readDistricts(folder, plate, true);
+  const provinceBox = provinceBaseBox(plate, all, drawing);
+  // Çerçeve ilindir; ilçe seçilince ve ilçe çizimiyle değişmez.
+  const frame = frameFor(provinceBaseBox(plate, all));
+  const sheet: Sheet = { name: `harita-${plate}-${section}`, items: all, baseBox: provinceBox, frame, ground: { type: 'province', plate } };
+  if (district === undefined) {
+    return sheet;
+  }
+  const records: readonly Item[] = atlas[SECTIONS[section]];
+  if (!records.some((record) => record.district === district)) {
+    throw new Error(`Bu bölümde ilçenin kaydı yok: ${district}`);
+  }
+  const items = all.filter(({ record: { record } }) => record.district === district);
+  const shapes = drawing ? findDistricts(drawing, district, provinces[plate - 1].name) : [];
+  return { ...sheet, items, baseBox: districtBaseBox(shapes, items) ?? provinceBox, district };
+}
+
+// src/data/atlas/nearby.ts'in burada kullanılan parçası.
+interface NearbyModule {
+  nearbyRecords: (origin: Coordinates, radiusKm: number) => readonly { entry: Entry }[];
+}
+
+// Kayıtları ekranın kendi işlevi seçer. O modül atlası Vite ile yüklediği için (import.meta.glob) Vite'tan geçer; sunucu
+// dinlemez, ağa çıkmaz.
+async function loadNearby(): Promise<NearbyModule> {
+  const { createServer } = await import('vite');
+  const server = await createServer({
+    root,
+    configFile: false,
+    logLevel: 'error',
+    appType: 'custom',
+    server: { middlewareMode: true, ws: false, watch: null },
+    optimizeDeps: { noDiscovery: true },
+  });
+  try {
+    return (await server.ssrLoadModule('/src/data/atlas/nearby.ts')) as NearbyModule;
+  } finally {
+    await server.close();
+  }
+}
+
+async function nearbySheet(near: string, radius: string): Promise<Sheet> {
+  const [lat, lon, ...rest] = near.split(',').map(Number);
+  const radiusKm = Number(radius);
+  if (!Number.isFinite(lat) || !Number.isFinite(lon) || rest.length > 0 || !(radiusKm > 0)) {
+    throw new Error(USAGE);
+  }
+  const center = { lat, lon };
+  const { nearbyRecords } = await loadNearby();
+  const items = itemsOf(nearbyRecords(center, radiusKm).map(({ entry }) => entry));
+  if (items.length === 0) {
+    throw new Error(`Bu yarıçapta kayıt yok: ${near}, ${radius} km`);
+  }
+  return {
+    name: `harita-yakinimda-${lat}-${lon}-${radiusKm}km`,
+    items,
+    baseBox: nearbyBaseBox(center, items),
+    frame: NEARBY_FRAME,
+    ground: { type: 'auto' },
+    circle: { center, radiusKm },
+  };
+}
+
+// args: komut satırının betik adından sonrası.
+export async function main(args: string[]): Promise<void> {
+  const { values, positionals } = parseArgs({
+    args,
+    allowPositionals: true,
+    options: {
+      near: { type: 'string' },
+      radius: { type: 'string' },
+      districts: { type: 'string' },
+      district: { type: 'string' },
+      theme: { type: 'string', default: 'light' },
+      zoom: { type: 'string', default: '0' },
+      states: { type: 'boolean', default: false },
+      neighbors: { type: 'boolean', default: false },
+      out: { type: 'string', default: join(root, 'out') },
+    },
+  });
+  const steps = Number(values.zoom);
+  const plate = Number(positionals[0]);
+  // Birbirine karışan kipler: yarıçap yalnızca Yakınımda'nın, ilçe yalnızca il haritasınındır.
+  const mixed =
+    values.near === undefined
+      ? values.radius !== undefined || (values.neighbors && values.district !== undefined)
+      : positionals.length > 0 || values.neighbors || values.district !== undefined;
+  if (mixed || !Object.hasOwn(THEMES, values.theme) || !Number.isInteger(steps)) {
+    throw new Error(USAGE);
+  }
+  if (values.neighbors) {
+    if (!provinces.some((province) => province.plate === plate)) {
+      throw new Error(USAGE);
+    }
+    writeNeighborhood(plate, values.states, values.theme, values.out);
+    return;
+  }
+
+  const sheet =
+    values.near === undefined
+      ? provinceSheet(plate, positionals[1] ?? 'gezilecek', values.district, values.districts)
+      : await nearbySheet(values.near, values.radius ?? '20');
+
+  const { items, baseBox, frame, ground: request, district, circle } = sheet;
+  let zoom = emptyZoom('');
+  let layout = layoutMap(items, zoom, baseBox, frame);
+  for (let step = 0; step < steps; step += 1) {
+    const [largest] = layout.marks.filter(({ action }) => action === 'zoom').sort((a, b) => b.members.length - a.members.length);
+    if (!largest) {
+      throw new Error(`Yaklaşılacak küme yok: ${step}. yaklaşmadan sonra`);
+    }
+    zoom = tapMark(zoom, largest);
+    layout = layoutMap(items, zoom, baseBox, frame);
+  }
+
+  const { view, marks } = layout;
+  const plates = groundPlates(request, view, layout.items.map(({ record }) => record.plate));
+  const scene = mapScene({
+    ground: resolveGround(request, plates.map((plate) => readDistricts(values.districts, plate, request.type === 'province'))),
+    district,
+    position: circle?.center,
+    view,
+    frame,
+    marks,
+    points: items.map(({ x, y, record: { plate, record } }) => ({ x, y, plate, district: record.district })),
+    textScale: 1,
+  });
+  const colors = readPalette(values.theme);
+  let pins = 0;
+  const name = [
+    sheet.name,
+    ...(values.districts === undefined ? [] : ['ilce']),
+    ...(district === undefined ? [] : [foldTr(district).replace(/[^a-z0-9]+/g, '-')]),
+    ...(steps === 0 ? [] : [`yakin${steps}`]),
+    ...(values.states ? ['durumlar'] : []),
+    ...(values.theme === 'light' ? [] : [values.theme]),
+  ].join('-');
+  const position = positionSvg(scene, colors);
+  const clipped = [...groundSvg(scene, view, colors), ...(circle ? [circleSvg(circle, view, colors)] : []), ...position.ring];
+  const above = [
+    ...position.dot,
+    ...marks.flatMap((mark) => markSvg(mark, values.states && mark.members.length === 1 ? pins++ % 3 : 0, colors)),
+    ...scaleSvg(view, frame, colors),
+  ];
+  writeSheet(values.out, name, frame, colors, `${layout.items.length} KAYIT · ${marks.length} İŞARET`, clipped, above, FOOTER);
+}
+
+if (process.argv[1] !== undefined && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  await main(process.argv.slice(2));
+}

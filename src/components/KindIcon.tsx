@@ -21,8 +21,16 @@ function iconPath(props: KindOfFamily): string {
   }
 }
 
+// Çizginin rengi: listelerde soluk mürekkep; haritadaki iğnede zemine göre mürekkep ya da vurgu üstü.
+export type IconTone = 'ink-muted' | 'ink' | 'on-accent';
+const TONE_CLASS: Readonly<Record<IconTone, string>> = {
+  'ink-muted': 'text-ink-muted',
+  ink: 'text-ink',
+  'on-accent': 'text-on-accent',
+};
+
 // Tür simgesi. Türün adı yanındaki yazıda geçmiyorsa label verilir; geçiyorsa verilmez ve simge gizlenir.
-export function KindIcon({ label, ...kind }: KindOfFamily & { label?: string }) {
+export function KindIcon({ label, tone = 'ink-muted', ...kind }: KindOfFamily & { label?: string; tone?: IconTone }) {
   return (
     <svg
       {...(label === undefined ? { 'aria-hidden': true } : { role: 'img', 'aria-label': label })}
@@ -34,7 +42,7 @@ export function KindIcon({ label, ...kind }: KindOfFamily & { label?: string }) 
       strokeWidth="1.5"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="shrink-0 text-ink-muted"
+      className={`shrink-0 ${TONE_CLASS[tone]}`}
     >
       <path d={iconPath(kind)} />
     </svg>

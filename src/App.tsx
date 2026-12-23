@@ -6,6 +6,7 @@ import { registerBackButton } from './lib/backButton';
 import { JournalProvider } from './lib/journal/react';
 import { JournalViewProvider } from './lib/journalViewState';
 import { LocationProvider } from './lib/location/react';
+import { MapViewProvider } from './lib/mapViewState';
 import { NavigationProvider, useNavigation } from './lib/navigation';
 import type { PrefsController } from './lib/prefs/controller';
 import { PrefsProvider } from './lib/prefs/react';
@@ -24,7 +25,7 @@ import { SettingsScreen } from './screens/SettingsScreen';
 import { SourcesScreen } from './screens/SourcesScreen';
 import { WhatsNewScreen } from './screens/WhatsNewScreen';
 
-// Uygulama kabuğu: defter, cihaz ayarları, konum, arama, Defterim ve il sayfası durumu, gezinme, işaret sayfası ve tanıtım sağlayıcıları, durum çubuğu örtüsü ve geçerli ekran.
+// Uygulama kabuğu: defter, cihaz ayarları, konum, arama, Defterim, il sayfası ve harita durumu, gezinme, işaret sayfası ve tanıtım sağlayıcıları, durum çubuğu örtüsü ve geçerli ekran.
 // prefsController: main.tsx'in açılışta okuduğu ayarlar; verilmezse (testler) sağlayıcı kendisi kurar.
 export function App({ prefsController }: { prefsController?: PrefsController }) {
   // Android geri tuşu; etkiler sunucu tarafı çizimde çalışmaz, StrictMode'un çift çağrısını temizlik karşılar.
@@ -36,14 +37,16 @@ export function App({ prefsController }: { prefsController?: PrefsController }) 
           <SearchProvider>
             <JournalViewProvider>
               <ProvinceViewProvider>
-                <NavigationProvider>
-                  <MarkSheetProvider>
-                    <IntroProvider>
-                      <StatusBarScrim />
-                      <CurrentScreen />
-                    </IntroProvider>
-                  </MarkSheetProvider>
-                </NavigationProvider>
+                <MapViewProvider>
+                  <NavigationProvider>
+                    <MarkSheetProvider>
+                      <IntroProvider>
+                        <StatusBarScrim />
+                        <CurrentScreen />
+                      </IntroProvider>
+                    </MarkSheetProvider>
+                  </NavigationProvider>
+                </MapViewProvider>
               </ProvinceViewProvider>
             </JournalViewProvider>
           </SearchProvider>

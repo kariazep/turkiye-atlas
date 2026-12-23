@@ -1,0 +1,93 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 20,
+  "iso": "TR-20",
+  "osmBase": "2026-12-23T07:49:50Z",
+  "provinceRelation": 223169,
+  "districtCount": 19,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Acıpayam",
+      "relation": 1605790
+    },
+    {
+      "name": "Babadağ",
+      "relation": 1606200
+    },
+    {
+      "name": "Baklan",
+      "relation": 1606207
+    },
+    {
+      "name": "Bekilli",
+      "relation": 1606203
+    },
+    {
+      "name": "Beyağaç",
+      "relation": 1606209
+    },
+    {
+      "name": "Bozkurt",
+      "relation": 1606199
+    },
+    {
+      "name": "Buldan",
+      "relation": 1606204
+    },
+    {
+      "name": "Çal",
+      "relation": 1606205
+    },
+    {
+      "name": "Çameli",
+      "relation": 1605791
+    },
+    {
+      "name": "Çardak",
+      "relation": 1606202
+    },
+    {
+      "name": "Çivril",
+      "relation": 1606210
+    },
+    {
+      "name": "Güney",
+      "relation": 1606208
+    },
+    {
+      "name": "Honaz",
+      "relation": 1606206
+    },
+    {
+      "name": "Kale",
+      "relation": 1607200
+    },
+    {
+      "name": "Merkezefendi",
+      "relation": 1606211
+    },
+    {
+      "name": "Pamukkale",
+      "relation": 1606201
+    },
+    {
+      "name": "Sarayköy",
+      "relation": 1606212
+    },
+    {
+      "name": "Serinhisar",
+      "relation": 3446022
+    },
+    {
+      "name": "Tavas",
+      "relation": 1605440
+    }
+  ],
+  "excludedNeighbors": [],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "subarea",
+  "bytes": 20189
+}

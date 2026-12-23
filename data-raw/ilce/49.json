@@ -1,0 +1,98 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 49,
+  "iso": "TR-49",
+  "osmBase": "2026-12-23T08:12:06Z",
+  "provinceRelation": 223440,
+  "districtCount": 6,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Bulanık",
+      "relation": 1831009
+    },
+    {
+      "name": "Hasköy",
+      "relation": 1831010
+    },
+    {
+      "name": "Korkut",
+      "relation": 1831011
+    },
+    {
+      "name": "Malazgirt",
+      "relation": 1831012
+    },
+    {
+      "name": "Muş Merkez",
+      "relation": 1831013
+    },
+    {
+      "name": "Varto",
+      "relation": 1831014
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Patnos",
+      "relation": 1780615
+    },
+    {
+      "name": "Tutak",
+      "relation": 1780622
+    },
+    {
+      "name": "Hınıs",
+      "relation": 1831341
+    },
+    {
+      "name": "Karayazı",
+      "relation": 1832451
+    },
+    {
+      "name": "Karaçoban",
+      "relation": 1832452
+    },
+    {
+      "name": "Tekman",
+      "relation": 1832940
+    },
+    {
+      "name": "Karlıova",
+      "relation": 1836193
+    },
+    {
+      "name": "Solhan",
+      "relation": 1836195
+    },
+    {
+      "name": "Adilcevaz",
+      "relation": 1836395
+    },
+    {
+      "name": "Ahlat",
+      "relation": 1836396
+    },
+    {
+      "name": "Güroymak",
+      "relation": 1836398
+    },
+    {
+      "name": "Mutki",
+      "relation": 1836399
+    },
+    {
+      "name": "Sason",
+      "relation": 1842149
+    },
+    {
+      "name": "Kulp",
+      "relation": 1842159
+    }
+  ],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 10305
+}

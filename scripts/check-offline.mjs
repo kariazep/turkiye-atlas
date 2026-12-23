@@ -2,6 +2,7 @@
 // dist/ altındaki .js, .css ve .html dosyalarını tarar:
 //   - http://, https:// ve dizgi başındaki protokolsüz (//sunucu) adresler yalnızca izin listesindeyse geçer (scripts/lib/offline-check.mjs);
 //     kaynak kütüğündeki ve kayıtların links alanındaki adresler de birebir aynıysa izinlidir (veri bağlantısı);
+//   - başka uygulamayı açan şemalardan (intent:, market:, tel: …) yalnızca geo:, o da src/lib/maps.ts'in ürettiği biçimde geçer;
 //   - ağ API'leri (fetch, XMLHttpRequest, WebSocket, navigator.sendBeacon, EventSource, RTCPeerConnection) gerekçeli izin yoksa ihlaldir;
 //   - CSS'te uzak url() ve HTML'de uzak src/href ihlaldir; yazı tipleri ve görseller yerelden gelmelidir.
 // Ayrıca uygulama kodunu (src/ testler hariç, capacitor.config.ts, index.html) tarar: ağ API'si ve izinli API geçişlerinin dayanağı olan
@@ -81,7 +82,7 @@ const fontFiles = distFiles.filter((path) => /\.(woff2?|ttf|otf)$/i.test(path));
 const imageFiles = distFiles.filter((path) => /\.(png|jpe?g|gif|webp|svg|ico)$/i.test(path));
 const localCssUrls = cssUrls.filter((entry) => !entry.remote);
 
-const label = { url: 'Adres', api: 'Ağ API', 'css-url': 'CSS url()', 'html-ref': 'HTML bağlantısı', 'source-name': 'Eklenti yolu' };
+const label = { url: 'Adres', scheme: 'Uygulama şeması', api: 'Ağ API', 'css-url': 'CSS url()', 'html-ref': 'HTML bağlantısı', 'source-name': 'Eklenti yolu' };
 
 console.log('İnternetsizlik denetimi');
 console.log(`Taranan derleme dosyası: ${counts.js} JS, ${counts.css} CSS, ${counts.html} HTML; uygulama kodu: ${sourceFiles.length} dosya (src/ testler hariç, capacitor.config.ts, index.html).`);

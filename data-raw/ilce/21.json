@@ -1,0 +1,162 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 21,
+  "iso": "TR-21",
+  "osmBase": "2026-12-23T07:49:50Z",
+  "provinceRelation": 223435,
+  "districtCount": 17,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Bağlar",
+      "relation": 1665230
+    },
+    {
+      "name": "Bismil",
+      "relation": 1357023
+    },
+    {
+      "name": "Çermik",
+      "relation": 1665601
+    },
+    {
+      "name": "Çınar",
+      "relation": 1404649
+    },
+    {
+      "name": "Çüngüş",
+      "relation": 1665602
+    },
+    {
+      "name": "Dicle",
+      "relation": 1846360
+    },
+    {
+      "name": "Eğil",
+      "relation": 1846361
+    },
+    {
+      "name": "Ergani",
+      "relation": 1354885
+    },
+    {
+      "name": "Hani",
+      "relation": 1846362
+    },
+    {
+      "name": "Hazro",
+      "relation": 1842158
+    },
+    {
+      "name": "Kayapınar",
+      "relation": 1665231
+    },
+    {
+      "name": "Kocaköy",
+      "relation": 1354018
+    },
+    {
+      "name": "Kulp",
+      "relation": 1842159
+    },
+    {
+      "name": "Lice",
+      "relation": 1846363
+    },
+    {
+      "name": "Silvan",
+      "relation": 1842160
+    },
+    {
+      "name": "Sur",
+      "relation": 1664708
+    },
+    {
+      "name": "Yenişehir",
+      "relation": 1665091
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Doğanyol",
+      "relation": 1246231
+    },
+    {
+      "name": "Pütürge",
+      "relation": 1246232
+    },
+    {
+      "name": "Siverek",
+      "relation": 1596129
+    },
+    {
+      "name": "Mazıdağı",
+      "relation": 1693976
+    },
+    {
+      "name": "Derik",
+      "relation": 1694026
+    },
+    {
+      "name": "Viranşehir",
+      "relation": 1694298
+    },
+    {
+      "name": "Gerger",
+      "relation": 1807479
+    },
+    {
+      "name": "Alacakaya",
+      "relation": 1829615
+    },
+    {
+      "name": "Arıcak",
+      "relation": 1829616
+    },
+    {
+      "name": "Maden",
+      "relation": 1830509
+    },
+    {
+      "name": "Sivrice",
+      "relation": 1830510
+    },
+    {
+      "name": "Muş Merkez",
+      "relation": 1831013
+    },
+    {
+      "name": "Genç",
+      "relation": 1836192
+    },
+    {
+      "name": "Solhan",
+      "relation": 1836195
+    },
+    {
+      "name": "Batman Merkez",
+      "relation": 1842145
+    },
+    {
+      "name": "Gercüş",
+      "relation": 1842147
+    },
+    {
+      "name": "Kozluk",
+      "relation": 1842148
+    },
+    {
+      "name": "Sason",
+      "relation": 1842149
+    },
+    {
+      "name": "Savur",
+      "relation": 1849197
+    }
+  ],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 22254
+}

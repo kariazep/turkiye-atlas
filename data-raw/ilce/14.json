@@ -1,0 +1,122 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 14,
+  "iso": "TR-14",
+  "osmBase": "2026-12-23T07:42:36Z",
+  "provinceRelation": 223461,
+  "districtCount": 9,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Bolu Merkez",
+      "relation": 1795630
+    },
+    {
+      "name": "Dörtdivan",
+      "relation": 1795631
+    },
+    {
+      "name": "Gerede",
+      "relation": 1795632
+    },
+    {
+      "name": "Göynük",
+      "relation": 1392574
+    },
+    {
+      "name": "Kıbrıscık",
+      "relation": 1795633
+    },
+    {
+      "name": "Mengen",
+      "relation": 1795634
+    },
+    {
+      "name": "Mudurnu",
+      "relation": 1392573
+    },
+    {
+      "name": "Seben",
+      "relation": 1795635
+    },
+    {
+      "name": "Yeniçağa",
+      "relation": 1795636
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Sarıcakaya",
+      "relation": 1238926
+    },
+    {
+      "name": "Yenipazar",
+      "relation": 1238962
+    },
+    {
+      "name": "Yenice",
+      "relation": 1245153
+    },
+    {
+      "name": "Eskipazar",
+      "relation": 1245155
+    },
+    {
+      "name": "Akyazı",
+      "relation": 1252522
+    },
+    {
+      "name": "Taraklı",
+      "relation": 1252527
+    },
+    {
+      "name": "Hendek",
+      "relation": 1252530
+    },
+    {
+      "name": "Gölyaka",
+      "relation": 1393951
+    },
+    {
+      "name": "Kaynaşlı",
+      "relation": 1393952
+    },
+    {
+      "name": "Düzce Merkez",
+      "relation": 1393953
+    },
+    {
+      "name": "Yığılca",
+      "relation": 1393954
+    },
+    {
+      "name": "Çerkeş",
+      "relation": 1647157
+    },
+    {
+      "name": "Beypazarı",
+      "relation": 1738278
+    },
+    {
+      "name": "Nallıhan",
+      "relation": 1738279
+    },
+    {
+      "name": "Çamlıdere",
+      "relation": 1811108
+    },
+    {
+      "name": "Kızılcahamam",
+      "relation": 1811128
+    },
+    {
+      "name": "Devrek",
+      "relation": 1840248
+    }
+  ],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 14178
+}

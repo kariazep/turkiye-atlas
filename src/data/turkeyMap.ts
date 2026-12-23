@@ -1,8 +1,16 @@
 // Türkiye il sınırları haritası: scripts/build-turkey-map.mjs ile Natural Earth verisinden hazırlanır
 // (src/data/turkey-map.json). Uygulamaya gömülüdür; internet gerektirmez.
-import rawTurkeyMap from './turkey-map.json';
-import { createProvinceContains, type MapProjection, type ProvinceContains } from './provinceGeometry';
-import { PROVINCE_COUNT } from './provinces';
+// JSON'un "type" özniteliği ve dosya uzantıları Node betikleri içindir (bkz. provinces.ts).
+import rawTurkeyMap from './turkey-map.json' with { type: 'json' };
+import {
+  createProvinceAt,
+  createProvinceContains,
+  projectPoint,
+  type MapProjection,
+  type ProvinceAt,
+  type ProvinceContains,
+} from './provinceGeometry.ts';
+import { PROVINCE_COUNT } from './provinces.ts';
 
 export interface TurkeyMapProvince {
   plate: number;
@@ -107,3 +115,12 @@ export const turkeyMap: TurkeyMap = parseTurkeyMap(rawTurkeyMap);
 
 // Koordinat, ilin sınırı içinde ya da sınıra toleranceUnits (varsayılan 6; 1 birim yaklaşık 1,6 km) kadar yakın mı?
 export const provinceContains: ProvinceContains = createProvinceContains(turkeyMap);
+
+// Koordinatın bulunduğu il: içeren il, yoksa 6 birime kadar en yakını, yoksa null. İl çizgisi kaba olduğu için yalnızca
+// "bulunulan il" gibi sorular içindir; bir kaydın ili her zaman kendi dosyasından okunur.
+export const provinceAt: ProvinceAt = createProvinceAt(turkeyMap);
+
+// Enlem ve boylamın Türkiye haritasındaki yeri (viewBox birimi).
+export function toMapPoint(lat: number, lon: number): readonly [x: number, y: number] {
+  return projectPoint(turkeyMap.projection, lat, lon);
+}

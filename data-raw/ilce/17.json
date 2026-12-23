@@ -1,0 +1,100 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 17,
+  "iso": "TR-17",
+  "osmBase": "2026-12-23T07:46:47Z",
+  "provinceRelation": 223471,
+  "districtCount": 12,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Ayvacık",
+      "relation": 1815261
+    },
+    {
+      "name": "Bayramiç",
+      "relation": 1816956
+    },
+    {
+      "name": "Biga",
+      "relation": 1593709
+    },
+    {
+      "name": "Bozcaada",
+      "relation": 1815262
+    },
+    {
+      "name": "Çan",
+      "relation": 1816958
+    },
+    {
+      "name": "Çanakkale Merkez",
+      "relation": 1816280
+    },
+    {
+      "name": "Eceabat",
+      "relation": 1815219
+    },
+    {
+      "name": "Ezine",
+      "relation": 1816957
+    },
+    {
+      "name": "Gelibolu",
+      "relation": 1815220
+    },
+    {
+      "name": "Gökçeada",
+      "relation": 1815263
+    },
+    {
+      "name": "Lapseki",
+      "relation": 1815245
+    },
+    {
+      "name": "Yenice",
+      "relation": 1589927
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Keşan",
+      "relation": 1277696
+    },
+    {
+      "name": "Balya",
+      "relation": 1588165
+    },
+    {
+      "name": "Malkara",
+      "relation": 1771121
+    },
+    {
+      "name": "Şarköy",
+      "relation": 1771128
+    },
+    {
+      "name": "Edremit",
+      "relation": 1815033
+    },
+    {
+      "name": "Havran",
+      "relation": 1819456
+    },
+    {
+      "name": "Gönen",
+      "relation": 1820914
+    },
+    {
+      "name": "Περιφερειακή Ενότητα Λέσβου",
+      "relation": 11274601
+    }
+  ],
+  "warnings": [
+    "il sınırının %60.8 kadarı hiçbir ilçenin sınırında değil; ilçe eksik olabilir"
+  ],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 15152
+}

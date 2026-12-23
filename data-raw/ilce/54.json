@@ -1,0 +1,132 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 54,
+  "iso": "TR-54",
+  "osmBase": "2026-12-23T08:15:08Z",
+  "provinceRelation": 223462,
+  "districtCount": 16,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Adapazarı",
+      "relation": 1252526
+    },
+    {
+      "name": "Akyazı",
+      "relation": 1252522
+    },
+    {
+      "name": "Arifiye",
+      "relation": 1775177
+    },
+    {
+      "name": "Erenler",
+      "relation": 1775571
+    },
+    {
+      "name": "Ferizli",
+      "relation": 1252528
+    },
+    {
+      "name": "Geyve",
+      "relation": 1252524
+    },
+    {
+      "name": "Hendek",
+      "relation": 1252530
+    },
+    {
+      "name": "Karapürçek",
+      "relation": 1252531
+    },
+    {
+      "name": "Karasu",
+      "relation": 4161128
+    },
+    {
+      "name": "Kaynarca",
+      "relation": 1252521
+    },
+    {
+      "name": "Kocaali",
+      "relation": 1252532
+    },
+    {
+      "name": "Pamukova",
+      "relation": 1775627
+    },
+    {
+      "name": "Sapanca",
+      "relation": 1775628
+    },
+    {
+      "name": "Serdivan",
+      "relation": 6989045
+    },
+    {
+      "name": "Söğütlü",
+      "relation": 1252523
+    },
+    {
+      "name": "Taraklı",
+      "relation": 1252527
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Kartepe",
+      "relation": 1211033
+    },
+    {
+      "name": "Kandıra",
+      "relation": 1211491
+    },
+    {
+      "name": "İzmit",
+      "relation": 1211493
+    },
+    {
+      "name": "Başiskele",
+      "relation": 1211497
+    },
+    {
+      "name": "Osmaneli",
+      "relation": 1238963
+    },
+    {
+      "name": "Gölpazarı",
+      "relation": 1238964
+    },
+    {
+      "name": "Mudurnu",
+      "relation": 1392573
+    },
+    {
+      "name": "Göynük",
+      "relation": 1392574
+    },
+    {
+      "name": "Cumayeri",
+      "relation": 1393949
+    },
+    {
+      "name": "Gölyaka",
+      "relation": 1393951
+    },
+    {
+      "name": "Akçakoca",
+      "relation": 1393955
+    },
+    {
+      "name": "Gümüşova",
+      "relation": 1393956
+    }
+  ],
+  "warnings": [
+    "il sınırının %16.1 kadarı hiçbir ilçenin sınırında değil; ilçe eksik olabilir"
+  ],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 14772
+}

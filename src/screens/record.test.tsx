@@ -9,6 +9,9 @@ import type { RecordType } from '../lib/route';
 import { searchAtlas } from '../lib/searchCore';
 import { DEFAULT_ATLAS_FILTERS } from '../lib/searchFilters';
 import { EMPTY_JOURNAL } from '../lib/journal/model';
+import { IDLE_STATE } from '../lib/location/controller';
+import { LocationProvider } from '../lib/location/react';
+import { buildGeoUri, buildMapsDirectionsUrl, buildMapsSearchUrl } from '../lib/maps';
 import { strings } from '../strings';
 import { ProvinceScreen } from './ProvinceScreen';
 import { RecordScreen } from './RecordScreen';
@@ -396,6 +399,66 @@ describe('ölçüt 6: öncelik ve durum', () => {
     expect(page('mekanlar')).toContain('Kapalı Mekân');
     const hits = searchAtlas('kapalı', DEFAULT_ATLAS_FILTERS, EMPTY_JOURNAL, 12, source).map(({ hit }) => hit.record.id);
     expect([...hits].sort()).toEqual(['23-kapali-mekan', '23-kapali-yer']);
+  });
+});
+
+describe('Başka harita uygulamasında aç', () => {
+  const OTHER_MAP = 'Başka harita uygulamasında aç';
+  // Haritalara giden bağlantıların href'leri, sayfadaki sırasıyla.
+  const mapLinks = (markup: string) =>
+    [...markup.matchAll(/<a href="((?:geo:|https:\/\/www\.google\.com\/maps\/)[^"]*)"/g)].map((match) =>
+      match[1].replace(/&amp;/g, '&'),
+    );
+
+  it('koordinatı olan yer ve mekânda, öteki iki düğmenin altında çizilir', () => {
+    expect(mapLinks(renderPlace())).toEqual([
+      buildMapsSearchUrl('Örnek Yer, Elazığ'),
+      buildMapsDirectionsUrl('Örnek Yer, Elazığ'),
+      buildGeoUri(38.7, 39.2, 'Örnek Yer'),
+    ]);
+    expect(mapLinks(renderVenue())).toEqual([
+      buildMapsSearchUrl('Örnek Mekân, Elazığ'),
+      buildMapsDirectionsUrl('Örnek Mekân, Elazığ'),
+      buildGeoUri(38.6, 39.2, 'Örnek Mekân'),
+    ]);
+  });
+
+  it('koordinatsız mekânda çizilmez, öteki iki düğme kalır; lezzette hiçbiri yoktur', () => {
+    const venue = renderVenue({ lat: null, lon: null });
+    expect(mapLinks(venue)).toEqual([
+      buildMapsSearchUrl('Örnek Mekân, Elazığ'),
+      buildMapsDirectionsUrl('Örnek Mekân, Elazığ'),
+    ]);
+    expect(textOf(venue)).not.toContain(OTHER_MAP);
+    const food = renderFood({}, [baseVenue]);
+    expect(mapLinks(food)).toEqual([]);
+    expect(textOf(food)).not.toContain(OTHER_MAP);
+  });
+
+  it('adı kayıt adıyla başlar, hedefi en az 44, metni sarabilir, öteki dış bağlantılar gibi açılır', () => {
+    const tag = anchor(renderPlace(), OTHER_MAP) ?? '';
+    expect(tag).toContain('aria-label="Örnek Yer: başka harita uygulamasında aç"');
+    expect(tag).toContain('target="_blank"');
+    expect(tag).toContain('rel="noopener noreferrer"');
+    const classes = classesOf(tag);
+    expect(classes).toEqual(expect.arrayContaining(['min-h-touch', 'w-full', 'text-center']));
+    expect(classes.filter((name) => /^(h-|size-|whitespace-nowrap|truncate)/.test(name))).toEqual([]);
+  });
+
+  it('konum bellekteyken de adreste yalnızca kaydın koordinatı ve adı vardır', () => {
+    setAtlas({ places: [basePlace] });
+    const position = { lat: 38.123456, lon: 39.654321, accuracy: 12, at: Date.now() };
+    const markup = renderToStaticMarkup(
+      <LocationProvider initialState={{ ...IDLE_STATE, status: 'ready', position }}>
+        <RecordScreen province={elazig} type="yer" id={basePlace.id} />
+      </LocationProvider>,
+    );
+    // Konum gerçekten bellekte: uzaklık satırı çizildi.
+    expect(textOf(markup)).toContain('Kuş uçuşu');
+    expect(mapLinks(markup)[2]).toBe('geo:38.7,39.2?q=38.7,39.2(%C3%96rnek%20Yer)');
+    for (const value of ['38.123', '39.654']) {
+      expect(markup).not.toContain(value);
+    }
   });
 });
 

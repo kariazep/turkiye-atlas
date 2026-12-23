@@ -1,0 +1,144 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 31,
+  "iso": "TR-31",
+  "osmBase": "2026-12-23T07:59:01Z",
+  "provinceRelation": 223122,
+  "districtCount": 15,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Altınözü",
+      "relation": 1240897
+    },
+    {
+      "name": "Antakya",
+      "relation": 1240898
+    },
+    {
+      "name": "Arsuz",
+      "relation": 3664512
+    },
+    {
+      "name": "Belen",
+      "relation": 1240901
+    },
+    {
+      "name": "Defne",
+      "relation": 3663389
+    },
+    {
+      "name": "Dörtyol",
+      "relation": 1240902
+    },
+    {
+      "name": "Erzin",
+      "relation": 1240894
+    },
+    {
+      "name": "Hassa",
+      "relation": 1240899
+    },
+    {
+      "name": "İskenderun",
+      "relation": 1240891
+    },
+    {
+      "name": "Kırıkhan",
+      "relation": 1240900
+    },
+    {
+      "name": "Kumlu",
+      "relation": 1240893
+    },
+    {
+      "name": "Payas",
+      "relation": 3664639
+    },
+    {
+      "name": "Reyhanlı",
+      "relation": 1240895
+    },
+    {
+      "name": "Samandağ",
+      "relation": 1240896
+    },
+    {
+      "name": "Yayladağı",
+      "relation": 1240892
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Toprakkale",
+      "relation": 1248430
+    },
+    {
+      "name": "Osmaniye Merkez",
+      "relation": 1248433
+    },
+    {
+      "name": "Ceyhan",
+      "relation": 1249250
+    },
+    {
+      "name": "İslahiye",
+      "relation": 1808098
+    },
+    {
+      "name": "ناحية ربيعة",
+      "relation": 11030773
+    },
+    {
+      "name": "ناحية كسب",
+      "relation": 11030777
+    },
+    {
+      "name": "ناحية بداما",
+      "relation": 11033443
+    },
+    {
+      "name": "ناحية الجانودية",
+      "relation": 11033445
+    },
+    {
+      "name": "ناحية دركوش",
+      "relation": 11033446
+    },
+    {
+      "name": "ناحية سلقين",
+      "relation": 11033451
+    },
+    {
+      "name": "ناحية قورقانيا",
+      "relation": 11033470
+    },
+    {
+      "name": "ناحية الدانا",
+      "relation": 11033471
+    },
+    {
+      "name": "ناحية مركز حارم",
+      "relation": 11033472
+    },
+    {
+      "name": "ناحية جنديرس",
+      "relation": 11039276
+    },
+    {
+      "name": "ناحية شيخ الحديد",
+      "relation": 11039281
+    },
+    {
+      "name": "ناحية راجو",
+      "relation": 11039282
+    }
+  ],
+  "warnings": [
+    "il sınırının %28.2 kadarı hiçbir ilçenin sınırında değil; ilçe eksik olabilir"
+  ],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 17655
+}

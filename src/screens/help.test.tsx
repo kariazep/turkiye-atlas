@@ -13,13 +13,17 @@ import { FaqScreen } from './FaqScreen';
 import { HelpScreen, HelpSections } from './HelpScreen';
 import { SettingsScreen } from './SettingsScreen';
 
-// Tasarımdaki tablo, birebir.
+// Sorular ve yanıtlar, birebir.
 const FAQ: [question: string, answer: string][] = [
-  ['İnternet olmadan çalışır mı?', 'Evet. Atlasın tamamı telefondadır; yalnızca Haritalar, yol tarifi, kaynak bağlantıları ve “Hata bildir” İnternet ister.'],
+  ['İnternet olmadan çalışır mı?', 'Evet. Atlasın tamamı, içindeki haritalar da telefondadır; yalnızca Google Haritalar, yol tarifi, kaynak bağlantıları ve “Hata bildir” İnternet ister.'],
   ['Kayıtlarım nerede duruyor?', 'Yalnızca bu telefonda, uygulamanın kendi klasöründe. Hiçbir yere gönderilmez; Google yedeğine de girmez.'],
   ['Telefon değiştirirsem ne olur?', "Önce Ayarlar'dan yedek al ve dosyayı Drive'a ya da Dosyalar'a kaydet; yeni telefonda “Geri yükle” ile aç."],
   ['Yanlışlıkla işaretledim, nasıl geri alırım?', 'Altta 6 saniye duran “Geri al”a dokun. Süre geçtiyse kayıt sayfasındaki DEFTER bölümünden ziyareti sil.'],
   ['Mesafeler neden yoldakinden kısa?', 'Mesafeler kuş uçuşudur. Yol için kayıt sayfasındaki “Yol tarifi”ni kullan.'],
+  [
+    'Haritada neden sokaklar ve yollar yok?',
+    "Uygulamanın içinde sokak haritası yoktur; il ve ilçe sınırlarının çizimi ve üstünde kayıtlar vardır, bu yüzden internetsiz çalışır. Sokakları görmek için kayıt sayfasındaki “Haritalar'da aç” ya da “Başka harita uygulamasında aç”ı kullan.",
+  ],
   ['Bir bilgi yanlışsa ne yaparım?', 'Kayıt sayfasının altındaki “Hata bildir”e dokun; bildirim için GitHub hesabı gerekir.'],
   ['Koyu tema ve yazı boyu nereden değişir?', "Ayarlar'daki GÖRÜNÜM bölümünden."],
   ['Yeni sürümü nasıl kurarım?', 'Yeni APK dosyasını indir ve “Güncelle”ye dokun; kayıtların yerinde kalır.'],
@@ -90,7 +94,7 @@ describe('kılavuz metninin çizimi', () => {
 describe('“Sık sorulanlar” ekranı', () => {
   const markup = renderToStaticMarkup(<FaqScreen />);
 
-  it('tek h1, sekiz soru h2, yanıtlar gövde yazısı; metinler tasarımdakiyle aynıdır', () => {
+  it('tek h1, sorular h2, yanıtlar gövde yazısı; metinler tablodakiyle aynıdır', () => {
     expect(tags(markup, 'h1').map(({ text }) => text)).toEqual(['Sık sorulanlar']);
     const questions = tags(markup, 'h2');
     const answers = tags(bodyOf(markup), 'p');

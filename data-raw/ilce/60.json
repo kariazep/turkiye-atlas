@@ -1,0 +1,138 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 60,
+  "iso": "TR-60",
+  "osmBase": "2026-12-23T08:22:21Z",
+  "provinceRelation": 223424,
+  "districtCount": 12,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Almus",
+      "relation": 1804073
+    },
+    {
+      "name": "Artova",
+      "relation": 1804176
+    },
+    {
+      "name": "Başçiftlik",
+      "relation": 1802583
+    },
+    {
+      "name": "Erbaa",
+      "relation": 1802575
+    },
+    {
+      "name": "Niksar",
+      "relation": 1804071
+    },
+    {
+      "name": "Pazar",
+      "relation": 1804177
+    },
+    {
+      "name": "Reşadiye",
+      "relation": 1802584
+    },
+    {
+      "name": "Sulusaray",
+      "relation": 1804160
+    },
+    {
+      "name": "Tokat Merkez",
+      "relation": 1804178
+    },
+    {
+      "name": "Turhal",
+      "relation": 1804179
+    },
+    {
+      "name": "Yeşilyurt",
+      "relation": 1804161
+    },
+    {
+      "name": "Zile",
+      "relation": 1804180
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Yıldızeli",
+      "relation": 1438944
+    },
+    {
+      "name": "Sivas Merkez",
+      "relation": 1440079
+    },
+    {
+      "name": "Koyulhisar",
+      "relation": 1493876
+    },
+    {
+      "name": "Akdağmadeni",
+      "relation": 1559325
+    },
+    {
+      "name": "Kadışehri",
+      "relation": 1561845
+    },
+    {
+      "name": "Çekerek",
+      "relation": 1561851
+    },
+    {
+      "name": "Hafik",
+      "relation": 1742198
+    },
+    {
+      "name": "Mesudiye",
+      "relation": 1806483
+    },
+    {
+      "name": "Amasya Merkez",
+      "relation": 1837141
+    },
+    {
+      "name": "Göynücek",
+      "relation": 1837142
+    },
+    {
+      "name": "Taşova",
+      "relation": 1837145
+    },
+    {
+      "name": "Ayvacık",
+      "relation": 1837363
+    },
+    {
+      "name": "Akkuş",
+      "relation": 1839057
+    },
+    {
+      "name": "Aybastı",
+      "relation": 1839058
+    },
+    {
+      "name": "Gölköy",
+      "relation": 1839060
+    },
+    {
+      "name": "Korgan",
+      "relation": 1839064
+    },
+    {
+      "name": "Kumru",
+      "relation": 1839065
+    },
+    {
+      "name": "Doğanşar",
+      "relation": 1843703
+    }
+  ],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 18571
+}

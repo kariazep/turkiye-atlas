@@ -1,0 +1,98 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 40,
+  "iso": "TR-40",
+  "osmBase": "2026-12-23T08:05:06Z",
+  "provinceRelation": 154452,
+  "districtCount": 7,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Akçakent",
+      "relation": 1830535
+    },
+    {
+      "name": "Akpınar",
+      "relation": 1830534
+    },
+    {
+      "name": "Boztepe",
+      "relation": 1830536
+    },
+    {
+      "name": "Çiçekdağı",
+      "relation": 1830539
+    },
+    {
+      "name": "Kaman",
+      "relation": 1830537
+    },
+    {
+      "name": "Kırşehir Merkez",
+      "relation": 1830538
+    },
+    {
+      "name": "Mucur",
+      "relation": 1721351
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Kozaklı",
+      "relation": 281080
+    },
+    {
+      "name": "Hacıbektaş",
+      "relation": 281228
+    },
+    {
+      "name": "Gülşehir",
+      "relation": 282354
+    },
+    {
+      "name": "Yerköy",
+      "relation": 1240430
+    },
+    {
+      "name": "Ortaköy",
+      "relation": 1246396
+    },
+    {
+      "name": "Çelebi",
+      "relation": 1251085
+    },
+    {
+      "name": "Keskin",
+      "relation": 1251131
+    },
+    {
+      "name": "Delice",
+      "relation": 1251197
+    },
+    {
+      "name": "Şefaatli",
+      "relation": 1561854
+    },
+    {
+      "name": "Evren",
+      "relation": 1713914
+    },
+    {
+      "name": "Sarıyahşi",
+      "relation": 1713915
+    },
+    {
+      "name": "Şereflikoçhisar",
+      "relation": 1713916
+    },
+    {
+      "name": "Balâ",
+      "relation": 1809594
+    }
+  ],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 9145
+}

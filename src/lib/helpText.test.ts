@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import guide from '../../docs/KULLANIM.md?raw';
 import { strings } from '../strings';
 import { parseHelpText, type HelpSpan } from './helpText';
+import { LIST_SPREAD_KM } from './map/constants';
 import { MAX_RECENT_SEARCHES } from './prefs/prefs';
 import { MIN_TEXT_WORD_LENGTH } from './searchCore';
 import { ROW_STEP } from './searchState';
@@ -152,6 +153,20 @@ describe('docs/KULLANIM.md', () => {
     const notKept = guide.slice(guide.indexOf('## Uygulamanın saklamadıkları'), guide.indexOf('## Sorun olursa'));
     expect(notKept).toContain(`son ${MAX_RECENT_SEARCHES}'i telefonda kalır`);
     expect(notKept).toContain(`“${strings.search.clearRecent}” ile silinir`);
+  });
+
+  it('haritayı bugünkü hâliyle anlatır: yaklaşma, düğmelerin adları, saklanmayanlar', () => {
+    expect(guide).not.toMatch(/Bir ile dokununca il sayfası açılır/i);
+    const section = (title: string) => guide.split(`## ${title}\n`)[1].split('\n## ')[0];
+    const { zoomOut, wholeProvince, showAll, selectedLabel, hereLabel, countLabel, unlocated } = strings.mapView;
+    const missing = (title: string, names: string[]) => names.filter((name) => !section(title).includes(name));
+    expect(missing('Harita görünümü', [zoomOut, wholeProvince, showAll, selectedLabel, hereLabel(3), countLabel(27, 6), unlocated(2)])).toEqual([]);
+    expect(section('Harita görünümü')).toContain(`${LIST_SPREAD_KM * 1000} metre`);
+    const { openProvinceMap, backToTurkey, neighbors } = strings.map;
+    const { list, map } = strings.viewToggle;
+    expect(missing('Ekranlar', [openProvinceMap, backToTurkey, toUpperTr(neighbors), `“${list}” ve “${map}”`])).toEqual([]);
+    expect(missing('Haritalar ve yol tarifi', [strings.record.openInOtherMap])).toEqual([]);
+    expect(section('Uygulamanın saklamadıkları')).toMatch(/“Harita” görünümü, haritadaki yaklaşma[^.]*unutulur/);
   });
 
   it('Arama bölümü sonuç gruplarını, sıralamaları ve sayıları ekrandaki adlarıyla yazar', () => {

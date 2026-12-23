@@ -1,0 +1,118 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 18,
+  "iso": "TR-18",
+  "osmBase": "2026-12-23T07:46:47Z",
+  "provinceRelation": 223454,
+  "districtCount": 12,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Atkaracalar",
+      "relation": 1647150
+    },
+    {
+      "name": "Bayramören",
+      "relation": 1647148
+    },
+    {
+      "name": "Çankırı Merkez",
+      "relation": 1647154
+    },
+    {
+      "name": "Çerkeş",
+      "relation": 1647157
+    },
+    {
+      "name": "Eldivan",
+      "relation": 1647153
+    },
+    {
+      "name": "Ilgaz",
+      "relation": 1647151
+    },
+    {
+      "name": "Kızılırmak",
+      "relation": 1647156
+    },
+    {
+      "name": "Korgun",
+      "relation": 1647147
+    },
+    {
+      "name": "Kurşunlu",
+      "relation": 1647155
+    },
+    {
+      "name": "Orta",
+      "relation": 1647152
+    },
+    {
+      "name": "Şabanözü",
+      "relation": 1647158
+    },
+    {
+      "name": "Yapraklı",
+      "relation": 1647149
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Eskipazar",
+      "relation": 1245155
+    },
+    {
+      "name": "Ovacık",
+      "relation": 1245157
+    },
+    {
+      "name": "Sulakyurt",
+      "relation": 1251201
+    },
+    {
+      "name": "Bayat",
+      "relation": 1331277
+    },
+    {
+      "name": "Sungurlu",
+      "relation": 1331278
+    },
+    {
+      "name": "Çubuk",
+      "relation": 1667201
+    },
+    {
+      "name": "Tosya",
+      "relation": 1781114
+    },
+    {
+      "name": "Gerede",
+      "relation": 1795632
+    },
+    {
+      "name": "Araç",
+      "relation": 1801986
+    },
+    {
+      "name": "Kastamonu Merkez",
+      "relation": 1801994
+    },
+    {
+      "name": "İhsangazi",
+      "relation": 1801999
+    },
+    {
+      "name": "Kızılcahamam",
+      "relation": 1811128
+    },
+    {
+      "name": "Kalecik",
+      "relation": 1811252
+    }
+  ],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 14785
+}

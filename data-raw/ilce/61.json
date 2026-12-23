@@ -1,0 +1,91 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 61,
+  "iso": "TR-61",
+  "osmBase": "2026-12-23T08:45:44Z",
+  "provinceRelation": 223447,
+  "districtCount": 18,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Akçaabat",
+      "relation": 1236156
+    },
+    {
+      "name": "Araklı",
+      "relation": 1236151
+    },
+    {
+      "name": "Arsin",
+      "relation": 1236155
+    },
+    {
+      "name": "Beşikdüzü",
+      "relation": 1236144
+    },
+    {
+      "name": "Çarşıbaşı",
+      "relation": 1236159
+    },
+    {
+      "name": "Çaykara",
+      "relation": 1236158
+    },
+    {
+      "name": "Dernekpazarı",
+      "relation": 1236146
+    },
+    {
+      "name": "Düzköy",
+      "relation": 1236145
+    },
+    {
+      "name": "Hayrat",
+      "relation": 1236143
+    },
+    {
+      "name": "Köprübaşı",
+      "relation": 1236149
+    },
+    {
+      "name": "Maçka",
+      "relation": 1236152
+    },
+    {
+      "name": "Of",
+      "relation": 1236154
+    },
+    {
+      "name": "Ortahisar",
+      "relation": 1236157
+    },
+    {
+      "name": "Sürmene",
+      "relation": 1236153
+    },
+    {
+      "name": "Şalpazarı",
+      "relation": 1236160
+    },
+    {
+      "name": "Tonya",
+      "relation": 1236148
+    },
+    {
+      "name": "Vakfıkebir",
+      "relation": 1236150
+    },
+    {
+      "name": "Yomra",
+      "relation": 1236147
+    }
+  ],
+  "excludedNeighbors": [],
+  "warnings": [
+    "il sınırının %29.5 kadarı hiçbir ilçenin sınırında değil; ilçe eksik olabilir"
+  ],
+  "server": "overpass-api.de",
+  "queryMode": "subarea",
+  "bytes": 13064
+}

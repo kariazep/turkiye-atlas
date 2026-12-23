@@ -8,7 +8,7 @@ import { getSourceRegistry } from '../data/sources';
 import { distanceKm, formatDistance } from '../lib/distance';
 import { useLocation } from '../lib/location/react';
 import { todayIso } from '../lib/journal/model';
-import { buildMapsDirectionsUrl, buildMapsSearchUrl, mapsQueryFor } from '../lib/maps';
+import { buildGeoUri, buildMapsDirectionsUrl, buildMapsSearchUrl, mapsQueryFor } from '../lib/maps';
 import { Link } from '../lib/navigation';
 import { buildIssueUrl } from '../lib/report';
 import { sectionForType, type RecordType } from '../lib/route';
@@ -92,7 +92,14 @@ export function RecordScreen({ province, type, id }: RecordScreenProps) {
         <p className="font-sans text-body text-ink">{text}</p>
         {found.type === 'lezzet' ? <FoodDetails food={found.record} /> : null}
         {found.type !== 'lezzet' ? <DistanceLine lat={found.record.lat} lon={found.record.lon} /> : null}
-        {found.type !== 'lezzet' ? <MapsButtons name={record.name} query={mapsQueryFor(found.record, province.name)} /> : null}
+        {found.type !== 'lezzet' ? (
+          <MapsButtons
+            name={record.name}
+            query={mapsQueryFor(found.record, province.name)}
+            lat={found.record.lat}
+            lon={found.record.lon}
+          />
+        ) : null}
         <JournalSection type={type} id={id} />
       </div>
       {found.type === 'lezzet' ? <FoodVenues plate={province.plate} atlas={atlas} food={found.record} /> : null}
@@ -120,7 +127,15 @@ const EXTERNAL_BUTTON_CLASS =
 // "Haritalar'da aç" ve altında "Yol tarifi": iki dış bağlantı; WebView'de sistem Google Haritalar'ı açar,
 // tarayıcıda yeni sekme açılır. Arama metni adla çalıştığı için kayıtta koordinat olmasa da görünürler.
 // Yol tarifinde başlangıç verilmez; Haritalar cihazın kendi konumunu kullanır.
-function MapsButtons({ name, query }: { name: string; query: string }) {
+// "Başka harita uygulamasında aç" koordinatla çalışır; koordinatı olmayan kayıtta çizilmez.
+interface MapsButtonsProps {
+  name: string;
+  query: string;
+  lat: number | null;
+  lon: number | null;
+}
+
+function MapsButtons({ name, query, lat, lon }: MapsButtonsProps) {
   return (
     <div className="flex flex-col gap-2">
       <a
@@ -141,6 +156,17 @@ function MapsButtons({ name, query }: { name: string; query: string }) {
       >
         {strings.record.directions}
       </a>
+      {lat !== null && lon !== null ? (
+        <a
+          href={buildGeoUri(lat, lon, name)}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={strings.record.openInOtherMapLabel(name)}
+          className={`${EXTERNAL_BUTTON_CLASS} bg-transparent text-center text-accent active:bg-paper-alt`}
+        >
+          {strings.record.openInOtherMap}
+        </a>
+      ) : null}
     </div>
   );
 }

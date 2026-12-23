@@ -1,0 +1,110 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 2,
+  "iso": "TR-02",
+  "osmBase": "2026-12-23T07:29:21Z",
+  "provinceRelation": 223141,
+  "districtCount": 9,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Adıyaman Merkez",
+      "relation": 1825792
+    },
+    {
+      "name": "Besni",
+      "relation": 1825239
+    },
+    {
+      "name": "Çelikhan",
+      "relation": 1825796
+    },
+    {
+      "name": "Gerger",
+      "relation": 1807479
+    },
+    {
+      "name": "Gölbaşı",
+      "relation": 1389197
+    },
+    {
+      "name": "Kâhta",
+      "relation": 1825793
+    },
+    {
+      "name": "Samsat",
+      "relation": 1825794
+    },
+    {
+      "name": "Sincik",
+      "relation": 1825795
+    },
+    {
+      "name": "Tut",
+      "relation": 1825241
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Pütürge",
+      "relation": 1246232
+    },
+    {
+      "name": "Çağlayancerit",
+      "relation": 1340567
+    },
+    {
+      "name": "Nurhak",
+      "relation": 1340568
+    },
+    {
+      "name": "Pazarcık",
+      "relation": 1341119
+    },
+    {
+      "name": "Siverek",
+      "relation": 1596129
+    },
+    {
+      "name": "Çermik",
+      "relation": 1665601
+    },
+    {
+      "name": "Çüngüş",
+      "relation": 1665602
+    },
+    {
+      "name": "Bozova",
+      "relation": 1747578
+    },
+    {
+      "name": "Hilvan",
+      "relation": 1747582
+    },
+    {
+      "name": "Araban",
+      "relation": 1808031
+    },
+    {
+      "name": "Doğanşehir",
+      "relation": 1825945
+    },
+    {
+      "name": "Yeşilyurt",
+      "relation": 1826216
+    },
+    {
+      "name": "Battalgazi",
+      "relation": 1826542
+    },
+    {
+      "name": "Karaköprü",
+      "relation": 3677455
+    }
+  ],
+  "warnings": [],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 11273
+}

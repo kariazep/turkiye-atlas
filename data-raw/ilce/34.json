@@ -1,0 +1,216 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "plate": 34,
+  "iso": "TR-34",
+  "osmBase": "2026-12-23T07:26:21Z",
+  "provinceRelation": 223474,
+  "districtCount": 39,
+  "tolerance": 0.25,
+  "minRingArea": 0.05,
+  "districts": [
+    {
+      "name": "Adalar",
+      "relation": 963209
+    },
+    {
+      "name": "Arnavutköy",
+      "relation": 1766093
+    },
+    {
+      "name": "Ataşehir",
+      "relation": 1276672
+    },
+    {
+      "name": "Avcılar",
+      "relation": 1766094
+    },
+    {
+      "name": "Bağcılar",
+      "relation": 1766098
+    },
+    {
+      "name": "Bahçelievler",
+      "relation": 1766095
+    },
+    {
+      "name": "Bakırköy",
+      "relation": 1766096
+    },
+    {
+      "name": "Başakşehir",
+      "relation": 1766099
+    },
+    {
+      "name": "Bayrampaşa",
+      "relation": 1766097
+    },
+    {
+      "name": "Beşiktaş",
+      "relation": 1765893
+    },
+    {
+      "name": "Beykoz",
+      "relation": 1276910
+    },
+    {
+      "name": "Beylikdüzü",
+      "relation": 1766100
+    },
+    {
+      "name": "Beyoğlu",
+      "relation": 1765892
+    },
+    {
+      "name": "Büyükçekmece",
+      "relation": 1275387
+    },
+    {
+      "name": "Çatalca",
+      "relation": 1275389
+    },
+    {
+      "name": "Çekmeköy",
+      "relation": 1276034
+    },
+    {
+      "name": "Esenler",
+      "relation": 1766101
+    },
+    {
+      "name": "Esenyurt",
+      "relation": 1766102
+    },
+    {
+      "name": "Eyüpsultan",
+      "relation": 1766103
+    },
+    {
+      "name": "Fatih",
+      "relation": 1766104
+    },
+    {
+      "name": "Gaziosmanpaşa",
+      "relation": 1766105
+    },
+    {
+      "name": "Güngören",
+      "relation": 1766106
+    },
+    {
+      "name": "Kadıköy",
+      "relation": 1276548
+    },
+    {
+      "name": "Kâğıthane",
+      "relation": 1765894
+    },
+    {
+      "name": "Kartal",
+      "relation": 1276013
+    },
+    {
+      "name": "Küçükçekmece",
+      "relation": 7786498
+    },
+    {
+      "name": "Maltepe",
+      "relation": 1276407
+    },
+    {
+      "name": "Pendik",
+      "relation": 1276011
+    },
+    {
+      "name": "Sancaktepe",
+      "relation": 1276014
+    },
+    {
+      "name": "Sarıyer",
+      "relation": 1765895
+    },
+    {
+      "name": "Silivri",
+      "relation": 1275379
+    },
+    {
+      "name": "Sultanbeyli",
+      "relation": 1276012
+    },
+    {
+      "name": "Sultangazi",
+      "relation": 1766108
+    },
+    {
+      "name": "Şile",
+      "relation": 1275310
+    },
+    {
+      "name": "Şişli",
+      "relation": 1765896
+    },
+    {
+      "name": "Tuzla",
+      "relation": 1276010
+    },
+    {
+      "name": "Ümraniye",
+      "relation": 1276890
+    },
+    {
+      "name": "Üsküdar",
+      "relation": 1276889
+    },
+    {
+      "name": "Zeytinburnu",
+      "relation": 1766109
+    }
+  ],
+  "excludedNeighbors": [
+    {
+      "name": "Çayırova",
+      "relation": 1211204
+    },
+    {
+      "name": "Kandıra",
+      "relation": 1211491
+    },
+    {
+      "name": "Körfez",
+      "relation": 1211492
+    },
+    {
+      "name": "Derince",
+      "relation": 1211495
+    },
+    {
+      "name": "Gebze",
+      "relation": 1211496
+    },
+    {
+      "name": "Marmaraereğlisi",
+      "relation": 1771122
+    },
+    {
+      "name": "Saray",
+      "relation": 1771124
+    },
+    {
+      "name": "Çerkezköy",
+      "relation": 1771126
+    },
+    {
+      "name": "Çorlu",
+      "relation": 1771127
+    },
+    {
+      "name": "Kapaklı",
+      "relation": 3527588
+    }
+  ],
+  "warnings": [
+    "il sınırının %59.2 kadarı hiçbir ilçenin sınırında değil; ilçe eksik olabilir"
+  ],
+  "server": "overpass-api.de",
+  "queryMode": "area",
+  "bytes": 30346
+}
