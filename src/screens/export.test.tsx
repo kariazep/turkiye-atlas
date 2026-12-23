@@ -684,8 +684,8 @@ describe('girişler', () => {
       close();
       return result;
     };
-    expect((await opened('#/ozet/2026')).slice(-3)).toEqual([strings.card.fromSection, SHARE, 'PDF olarak yazdır']);
-    expect((await opened(`#/gezi/${TRIP}`)).slice(-3)).toEqual([strings.trips.undatedTitle, strings.card.fromSection, SHARE]);
+    expect((await opened('#/ozet/2026')).slice(-3)).toEqual([strings.card.fromSection, SHARE, 'Kitabını hazırla']);
+    expect((await opened(`#/gezi/${TRIP}`)).slice(-4)).toEqual([strings.trips.undatedTitle, strings.card.fromSection, SHARE, 'Kitabını hazırla']);
     for (const address of ['#/rotam', `#/gezi/${TRIP}/rota`]) {
       const found = await opened(address);
       expect(found.slice(found.indexOf(strings.itinerary.openInMaps)).slice(0, 3), address).toEqual([strings.itinerary.openInMaps, SHARE, strings.itinerary.addStops]);

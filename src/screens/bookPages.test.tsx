@@ -122,14 +122,14 @@ describe('gizli kalanlar', () => {
     const screen = (parts?: Parameters<typeof markedJournal>[0]) =>
       renderToStaticMarkup(
         <JournalProvider initialState={readyState(markedJournal(parts))}>
-          <BookScreen year={2026} today={() => new Date(2026, 11, 23)} />
+          <BookScreen route={{ name: 'bookYear', year: 2026 }} today={() => new Date(2026, 11, 23)} />
         </JournalProvider>,
       );
     expect(screen()).toBe(screen({ secrets: false }));
     for (const secret of MARKS.never) {
       expect(screen()).not.toContain(secret);
     }
-    // Anahtarlar gelene kadar yıl kitabı varsayılan seçeneklerle çizilir.
+    // Kitap baştaki seçeneklerle açılır.
     expect(screen()).toContain(MARKS.visitNote);
     expect(screen()).toContain(MARKS.companion);
     expect(screen()).not.toContain(atlasByPlate[61].places[0].why);

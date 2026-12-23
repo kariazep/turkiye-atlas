@@ -13,6 +13,7 @@ import { dayRecords, tripBook, tripOfVisit, type PlacedVisit } from '../journal/
 import { compareProvinces, yearSummary } from '../journal/years';
 import { cardContent, statsOf, type CardRequest, type CardStat } from '../share/cardContent';
 import { compareTr } from '../turkish';
+import { tripDates } from './title';
 
 const text = strings.book;
 
@@ -96,7 +97,8 @@ function narrativeOf(found: IndexedRecord): string | undefined {
 const metaOf = ({ type, record }: IndexedRecord): string =>
   text.rowMeta(type, isOwnRecord(record), 'district' in record ? record.district : undefined);
 
-function bookDay(date: string | undefined, plate: number, placed: readonly PlacedVisit[], options: BookOptions): BookDay {
+// withYear: gün başlığında yıl da yazar.
+function bookDay(date: string | undefined, plate: number, placed: readonly PlacedVisit[], options: BookOptions, withYear: boolean): BookDay {
   const provinceName = provinces[plate - 1].name;
   // Kaydın ziyaretleri sonra eklenenden öncekine gelir (sortedVisits); kitapta eklenme sırasıyladır.
   const visitsOf = new Map<string, Visit[]>();
@@ -127,24 +129,25 @@ function bookDay(date: string | undefined, plate: number, placed: readonly Place
     key: `${date ?? ''} ${plate}`,
     date,
     plate,
-    title: date === undefined ? provinceName : text.day(Number(date.slice(8)), Number(date.slice(5, 7)), provinceName),
+    title:
+      date === undefined
+        ? provinceName
+        : text.day(Number(date.slice(8)), Number(date.slice(5, 7)), withYear ? yearOf(date) : undefined, provinceName),
     companions: companions.size === 0 ? undefined : [...companions].join(strings.listSeparator),
     rows,
   };
 }
 
 // Günler eskiden yeniye; aynı günün illeri ayrı başlıktır, ada göre.
-function bookDays(visits: readonly PlacedVisit[], options: BookOptions): BookDay[] {
+function bookDays(visits: readonly PlacedVisit[], options: BookOptions, withYear = false): BookDay[] {
   return [...groupBy(visits, ({ visit }) => visit.date)]
     .sort(([a], [b]) => newestFirst(b, a))
     .flatMap(([date, ofDay]) =>
       [...groupBy(ofDay, ({ entry }) => entry.plate)]
         .sort(([a], [b]) => compareProvinces(a, b))
-        .map(([plate, here]) => bookDay(date, plate, here, options)),
+        .map(([plate, here]) => bookDay(date, plate, here, options, withYear)),
     );
 }
-
-const tripDates = ({ start, end }: Trip): string | undefined => (start === undefined || end === undefined ? undefined : text.dates(start, end));
 
 // trips: notu kitaba giren geziler.
 function finished(
@@ -239,7 +242,11 @@ function bookOfTrip(id: string, journal: Journal, source: AtlasSource, atlas: At
   }
   const { title, stats, stamps, provinces: painted } = card;
   const visits = byTrip.get(id) ?? [];
-  const dated = bookDays(visits.filter(({ visit }) => visit.date !== undefined), options);
+  const dates = tripDates(trip);
+  const years = new Set(visits.flatMap(({ visit }) => (visit.date === undefined ? [] : [yearOf(visit.date)])));
+  // Kapakta aralığı yazan, günleri tek yılda olan gezinin gün başlıklarında yıl yinelenmez.
+  const withYear = dates === undefined || years.size > 1;
+  const dated = bookDays(visits.filter(({ visit }) => visit.date !== undefined), options, withYear);
   const undated = bookDays(visits.filter(({ visit }) => visit.date === undefined), options);
   const note = options.notes ? trip.note : undefined;
   const sections: BookSection[] = [
@@ -251,7 +258,7 @@ function bookOfTrip(id: string, journal: Journal, source: AtlasSource, atlas: At
   const cover: BookCover = {
     kind: 'trip',
     title,
-    dates: tripDates(trip),
+    dates,
     mapLabel: text.tripMapSpoken(title, painted.length),
     provinces: painted,
     stats,

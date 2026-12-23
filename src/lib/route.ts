@@ -12,6 +12,7 @@
 // #/istatistik               → İstatistik (yıllara, bölgelere ve türlere göre sayılar)
 // #/ozet/<yıl>               → yıl özeti (1900–2100)
 // #/kitap/yil/<yıl>          → yılın kitabı, baskı görünümü (1900–2100)
+// #/kitap/gezi/<kimlik>      → gezinin kitabı
 // #/paylas/haritam           → paylaşım kartı, bütün defter
 // #/paylas/yil/<yıl>         → paylaşım kartı, yıl (1900–2100)
 // #/paylas/gezi/<kimlik>     → paylaşım kartı, gezi
@@ -67,6 +68,7 @@ export type Route =
   | { name: 'stats' }
   | { name: 'year'; year: number }
   | { name: 'bookYear'; year: number }
+  | { name: 'bookTrip'; id: string }
   | { name: 'cardMap' }
   | { name: 'cardYear'; year: number }
   | { name: 'cardTrip'; id: string }
@@ -91,6 +93,8 @@ export type Route =
   | { name: 'province'; plate: number; section: Section }
   | { name: 'record'; plate: number; type: RecordType; id: string };
 
+// Kitap ekranının adresleri.
+export type BookRoute = Extract<Route, { name: 'bookYear' | 'bookTrip' }>;
 // Paylaşım kartı ekranının adresleri.
 export type CardRoute = Extract<Route, { name: 'cardMap' | 'cardYear' | 'cardTrip' }>;
 
@@ -260,6 +264,10 @@ export function parseRoute(hash: string): Route {
     const bookYear = parseYear(parts[2]);
     return bookYear === undefined ? NEARBY_ROUTE : { name: 'bookYear', year: bookYear };
   }
+  if (parts[0] === 'kitap' && parts[1] === 'gezi' && parts.length === 3) {
+    const bookTrip = decodeId(parts[2]);
+    return bookTrip === undefined ? NEARBY_ROUTE : { name: 'bookTrip', id: bookTrip };
+  }
   if (parts[0] === 'paylas' && parts[1] === 'yil' && parts.length === 3) {
     const cardYear = parseYear(parts[2]);
     return cardYear === undefined ? NEARBY_ROUTE : { name: 'cardYear', year: cardYear };
@@ -342,6 +350,8 @@ export function formatRoute(route: Route): string {
       return `#/ozet/${route.year}`;
     case 'bookYear':
       return `#/kitap/yil/${route.year}`;
+    case 'bookTrip':
+      return `#/kitap/gezi/${encodeURIComponent(route.id)}`;
     case 'cardMap':
       return '#/paylas/haritam';
     case 'cardYear':
@@ -433,6 +443,7 @@ export function parentRoute(route: Route): Route {
     case 'trip':
       return TRIPS_ROUTE;
     case 'tripRoute':
+    case 'bookTrip':
     case 'cardTrip':
       return { name: 'trip', id: route.id };
     case 'list':

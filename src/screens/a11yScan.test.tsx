@@ -45,7 +45,7 @@ import type { ProvinceSort } from '../lib/provinceSort';
 import { answerQuestion, type QuizGame } from '../lib/quizGame';
 import { SAMPLE_ROUND, finishedGame, gameAtKind, optionFor, playedGame } from '../lib/quizGame.testHelper';
 import { QuizProvider, createQuizStore, type QuizScope } from '../lib/quizState';
-import { SECTIONS, type CardRoute, type RecordType, type Route, type Section } from '../lib/route';
+import { SECTIONS, type BookRoute, type CardRoute, type RecordType, type Route, type Section } from '../lib/route';
 import {
   DEFAULT_ATLAS_FILTERS,
   PRACTICAL_FILTERS,
@@ -77,7 +77,7 @@ import {
   widthProblems,
   type Element,
 } from './a11yRules.testHelper';
-import { BookTitle } from './book/BookTitle';
+import { BookHeading } from './book/BookHeading';
 import { BookScreen } from './BookScreen';
 import { CardTitle } from './card/CardTitle';
 import type { DrawCard } from './card/useCardImage';
@@ -361,18 +361,33 @@ const pastDays = readyState(journalWith(visitsOf(27, 'yer', Array<string>(5).fil
 const yearOf = (year: number, journal = sampleJournal) => draw(yearScreen(year), { journal });
 
 // Kitap: yazdırma ekranının açılması sahtedir; düğmeye dokunulmuş hâli ve kodu yüklenen ekran gerçek istemciyledir.
-const bookScreen = (year: number, print?: () => Promise<void>) => <BookScreen year={year} today={sampleNow} print={print} />;
-const bookOf = (year: number, journal = sampleJournal) => draw(bookScreen(year), { journal });
+const YEAR_BOOK: BookRoute = { name: 'bookYear', year: 2026 };
+const TRIP_BOOK: BookRoute = { name: 'bookTrip', id: SAMPLE_TRIP_IDS.karadeniz };
+const MARKED_TRIP: BookRoute = { name: 'bookTrip', id: MARKS.tripId };
+const markedBook = readyState(markedJournal());
+const bookScreen = (route: BookRoute, print?: () => Promise<void>) => <BookScreen route={route} today={sampleNow} print={print} />;
+const bookOf = (route: BookRoute, journal = readyState(SAMPLE_TRIP_JOURNAL)) => draw(bookScreen(route), { journal });
 async function printedBook(print: () => Promise<void>): Promise<Element> {
-  const unmount = mount(<JournalProvider initialState={sampleJournal}>{bookScreen(2026, print)}</JournalProvider>);
+  const unmount = mount(<JournalProvider initialState={sampleJournal}>{bookScreen(YEAR_BOOK, print)}</JournalProvider>);
   await act(async () => void page.descendants().find((node) => node.textContent === strings.book.print && node.nodeName === 'BUTTON')?.dispatch('click'));
   const root = fromFake(page.body);
   unmount();
   return root;
 }
-async function loadingBook(load: () => Promise<typeof BookScreen>): Promise<Element> {
-  const Lazy = lazyScreen(load, { title: ({ year }) => <BookTitle title={String(year)} />, failed: strings.book.loadFailed });
-  const unmount = mount(<Lazy year={2026} />);
+// Üç anahtarın öteki durumu: notlar ve “kiminle” kapalı, atlasın anlatımı açık.
+function switchedBook(route: BookRoute): Element {
+  const unmount = mount(<JournalProvider initialState={markedBook}>{bookScreen(route)}</JournalProvider>);
+  page
+    .descendants()
+    .filter((node) => node.attributes.get('role') === 'switch')
+    .forEach((node) => act(() => void node.dispatch('click')));
+  const root = fromFake(page.body);
+  unmount();
+  return root;
+}
+async function loadingBook(load: () => Promise<typeof BookScreen>, route = YEAR_BOOK): Promise<Element> {
+  const Lazy = lazyScreen(load, { title: (props) => <BookHeading route={props.route} />, failed: strings.book.loadFailed });
+  const unmount = mount(<JournalProvider initialState={readyState(SAMPLE_TRIP_JOURNAL)}><Lazy route={route} /></JournalProvider>);
   await act(async () => {});
   const root = fromFake(page.body);
   unmount();
@@ -1032,17 +1047,31 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ['hedef sayfası, hedefsiz', openSheet(yearScreen(2026), emptyJournal)],
   ],
   bookYear: [
-    ['dolu', bookOf(2026)],
-    ['dolu, en büyük yazı', draw(bookScreen(2026), { journal: sampleJournal, prefs: LARGEST })],
-    ['gezili ve notlu', bookOf(2026, readyState(markedJournal()))],
-    ['gezili ve notlu, en büyük yazı', draw(bookScreen(2026), { journal: readyState(markedJournal()), prefs: LARGEST })],
-    ['bu yıl, boş', bookOf(2026, emptyJournal)],
-    ['geçmiş yıl, boş', bookOf(1999)],
-    ['kendi yerinle', bookOf(2026, mixed)],
-    ['önceki kopyadan açılan defter', bookOf(2026, readyState(SAMPLE_JOURNAL, 'from-previous'))],
-    ['kaydetme kapalı', bookOf(2026, readyState(SAMPLE_JOURNAL, 'migration-blocked'))],
-    ...UNREAD.map(([state, journal]): Case => [state, bookOf(2026, journal)]),
+    ['dolu', bookOf(YEAR_BOOK, sampleJournal)],
+    ['dolu, en büyük yazı', draw(bookScreen(YEAR_BOOK), { journal: sampleJournal, prefs: LARGEST })],
+    ['gezili ve notlu', bookOf(YEAR_BOOK, markedBook)],
+    ['gezili ve notlu, en büyük yazı', draw(bookScreen(YEAR_BOOK), { journal: markedBook, prefs: LARGEST })],
+    ['anahtarların öteki durumu', switchedBook(YEAR_BOOK)],
+    ['bu yıl, boş', bookOf(YEAR_BOOK, emptyJournal)],
+    ['geçmiş yıl, boş', bookOf({ name: 'bookYear', year: 1999 })],
+    ['kendi yerinle', bookOf(YEAR_BOOK, mixed)],
+    ['önceki kopyadan açılan defter', bookOf(YEAR_BOOK, readyState(SAMPLE_JOURNAL, 'from-previous'))],
+    ['kaydetme kapalı', bookOf(YEAR_BOOK, readyState(SAMPLE_JOURNAL, 'migration-blocked'))],
+    ...UNREAD.map(([state, journal]): Case => [state, bookOf(YEAR_BOOK, journal)]),
     ...BOOK_ACTIONS,
+  ],
+  bookTrip: [
+    ['dolu', bookOf(TRIP_BOOK)],
+    ['notlu', bookOf(MARKED_TRIP, markedBook)],
+    ['notlu, en büyük yazı', draw(bookScreen(MARKED_TRIP), { journal: markedBook, prefs: LARGEST })],
+    ['anahtarların öteki durumu', switchedBook(MARKED_TRIP)],
+    ['uzun adlı, tarihsiz, en büyük yazı', draw(bookScreen({ name: 'bookTrip', id: LONG_TRIP }), { journal: allTrips, prefs: LARGEST })],
+    ['kayıtsız', bookOf({ name: 'bookTrip', id: SAMPLE_TRIP_IDS.nemrut })],
+    ['bulunamadı', bookOf({ name: 'bookTrip', id: 'gyoktur00' })],
+    ['önceki kopyadan açılan defter', bookOf(TRIP_BOOK, readyState(SAMPLE_TRIP_JOURNAL, 'from-previous'))],
+    ['kaydetme kapalı', bookOf(TRIP_BOOK, readyState(SAMPLE_TRIP_JOURNAL, 'migration-blocked'))],
+    ...UNREAD.map(([state, journal]): Case => [state, bookOf(TRIP_BOOK, journal)]),
+    ['ekranın kodu yükleniyor', await loadingBook(never, TRIP_BOOK)],
   ],
   cardMap: [
     ...CARDS,
@@ -1519,7 +1548,8 @@ const drawnWith = (journal: Journal): Drawn[] => {
     ['passportProvince', 'Elazığ', <ProvincePassportScreen province={elazig} />],
     ['stats', 'sayılar', <StatsScreen />],
     ['year', '2026', yearScreen(2026)],
-    ['bookYear', '2026', bookScreen(2026)],
+    ['bookYear', '2026', bookScreen(YEAR_BOOK)],
+    ['bookTrip', 'gezi', bookScreen({ name: 'bookTrip', id: trip })],
     ['cardMap', 'Haritam', cardScreen({ name: 'cardMap' })],
     ['cardYear', '2026', cardScreen({ name: 'cardYear', year: 2026 })],
     ['cardTrip', 'gezi', cardScreen({ name: 'cardTrip', id: trip })],
@@ -2002,14 +2032,26 @@ describe('taranan ekranlar', () => {
     expect(at('boş, trips, çizelge')).toContain(trips.empty);
   });
 
-  it('kitap: kapak, sayfalar, boş yıl, yazdırmanın sonucu ve ekranın yüklenmesi taramadadır', () => {
-    const { book: text, journal, yearSummary } = strings;
+  it('kitap: kapak, sayfalar, anahtarların iki durumu, boş hâller, yazdırmanın sonucu ve ekranın yüklenmesi taramadadır', () => {
+    const { book: text, journal, trips, yearSummary } = strings;
     const shown = (state: string) => texts(`bookYear: ${state}`, 'p');
     expect(texts('bookYear: dolu', 'button')).toContain(text.print);
     expect(texts('bookYear: dolu', 'dt')).toHaveLength(6);
     expect(texts('bookYear: dolu', 'li')).toHaveLength(64);
     expect(texts('bookYear: gezili ve notlu', 'h2')).toEqual(['Doğu turu']);
     expect(shown('gezili ve notlu')).toEqual(expect.arrayContaining([MARKS.tripNote, MARKS.companion, MARKS.visitNote]));
+    const checked = (state: string) => descendants(rootOf(state)).filter(({ attrs }) => attrs.role === 'switch').map(({ attrs }) => attrs['aria-checked']);
+    for (const [name, full] of [['bookYear', 'gezili ve notlu'], ['bookTrip', 'notlu']]) {
+      expect(checked(`${name}: ${full}`), name).toEqual(['true', 'true', 'false']);
+      expect(checked(`${name}: anahtarların öteki durumu`), name).toEqual(['false', 'false', 'true']);
+      expect(checked(`${name}: dolu`), name).toEqual(['false']);
+    }
+    expect(texts('bookTrip: dolu', 'h2')).toHaveLength(3);
+    expect(texts('bookTrip: uzun adlı, tarihsiz, en büyük yazı', 'h2')).toEqual([trips.unknownDayLabel]);
+    expect(texts('bookTrip: kayıtsız', 'p')).toContain(trips.noVisits);
+    expect(texts('bookTrip: bulunamadı', 'p')).toContain(trips.notFound);
+    expect(texts('bookTrip: okunamayan defter', 'p')).toEqual([text.label, journal.notices['load-failed']]);
+    expect(texts('bookTrip: ekranın kodu yükleniyor', 'h1')).toEqual(['Karadeniz 2026']);
     expect(shown('bu yıl, boş')).toContain(yearSummary.emptyThisYear);
     expect(shown('geçmiş yıl, boş')).toContain(yearSummary.emptyPastYear);
     expect(shown('önceki kopyadan açılan defter')).toContain(journal.notices['from-previous']);
@@ -2053,11 +2095,11 @@ describe('taranan ekranlar', () => {
 
   it('paylaşma ve dışa aktarma girişleri, kaydı olan ekranlarda taramadadır; kaydı olmayanda yoktur', () => {
     const { card, book, exports: text } = strings;
-    const entries: string[] = [card.fromMap, card.fromSection, text.pointsSection.share, book.fromYear, text.title];
+    const entries: string[] = [card.fromMap, card.fromSection, text.pointsSection.share, book.fromSection, text.title];
     const shown = (state: string) => texts(state, 'a').filter((name) => entries.includes(name));
     expect(shown('map: dolu defter')).toEqual([card.fromMap]);
-    expect(shown('year: bu yıl, hedefsiz')).toEqual([card.fromSection, text.pointsSection.share, book.fromYear]);
-    expect(shown('trip: tarihli')).toEqual([card.fromSection, text.pointsSection.share]);
+    expect(shown('year: bu yıl, hedefsiz')).toEqual([card.fromSection, text.pointsSection.share, book.fromSection]);
+    expect(shown('trip: tarihli')).toEqual([card.fromSection, text.pointsSection.share, book.fromSection]);
     for (const state of ['itinerary: kendi yerin durakta', 'tripRoute: altı durak, biri gidilmiş', 'list: dolu', 'list: Kendi yerlerin']) {
       expect(shown(state), state).toEqual([text.pointsSection.share]);
     }

@@ -803,8 +803,8 @@ export const strings = {
   // Gezi kitabı ve yazdırma.
   book: {
     label: 'GEZİ KİTABIM',
-    // Yazdırma işinin adı; kaydedilen PDF'in adı olması beklenir.
-    jobName: (year: number) => `Türkiye Atlası ${year}`,
+    // Yıl kitabını yazdırma işinin adı; gezinin kitabında gezinin adıdır.
+    jobName: (year: string) => `Türkiye Atlası ${year}`,
     credit: 'Türkiye Atlası uygulamasındaki defterimden',
     // Gezi kitabının kapağındaki haritanın okunuşu (yılınki: yearSummary.mapSpoken).
     tripMapSpoken: (name: string, provinces: number) => `${name} haritası: ${provinces} il`,
@@ -816,8 +816,9 @@ export const strings = {
     // ay toplanır.
     tripKicker: (dates: string | undefined) => (dates === undefined ? 'GEZİ' : `GEZİ${SEPARATOR}${dates}`),
     looseKicker: 'GEZİYE BAĞLI DEĞİL',
-    // Gün başlığı: "12 Temmuz · Trabzon".
-    day: (day: number, month: number, provinceName: string) => `${day} ${monthName(month)}${SEPARATOR}${provinceName}`,
+    // Gün başlığı: "12 Temmuz · Trabzon"; yılı kitabın başka yerinden anlaşılmıyorsa "12 Temmuz 2026 · Trabzon".
+    day: (day: number, month: number, year: number | undefined, provinceName: string) =>
+      `${day} ${monthName(month)}${year === undefined ? '' : ` ${year}`}${SEPARATOR}${provinceName}`,
     // Satırın ek bilgisi: "Yer · Maçka", "Lezzet"; kendi yerinde ilçe yerine etiketi, "Yer · Senin eklediğin".
     rowMeta: (type: RecordType, isOwn: boolean, district: string | undefined) =>
       [RECORD_TYPES[type], ...(isOwn ? [OWN_TAG] : district === undefined ? [] : [district])].join(SEPARATOR),
@@ -828,8 +829,18 @@ export const strings = {
         ...(narrative ? ["Yer ve lezzet anlatımları Türkiye Atlası'ndandır, CC BY-NC-SA 4.0 lisanslıdır."] : []),
         'İl sınırları: Natural Earth (kamu malı).',
       ].join(' '),
-    // Yıl özetindeki düğme.
-    fromYear: 'PDF olarak yazdır',
+    // Yıl özetindeki ve gezi sayfasındaki düğme.
+    fromSection: 'Kitabını hazırla',
+    // Neyin basılacağını seçen anahtarlar; açıklama, anahtarın durumuna göre değişir.
+    notes: 'Notlarım',
+    notesOn: (count: number) => `${count} notun kitaba girer`,
+    notesOff: 'Notların kitaba girmez',
+    companions: 'Kiminle',
+    companionsOn: (visits: number) => `${visits} ziyarette yazılı`,
+    companionsOff: 'Kiminle bilgisi kitaba girmez',
+    narrative: 'Atlasın anlatımı',
+    narrativeOn: 'Kayıtların kısa anlatımı da basılır',
+    narrativeOff: 'Yalnızca kendi yazdıkların basılır',
     print: 'Yazdır ya da PDF kaydet',
     hint: 'Yazdırma ekranında yazıcı yerine “PDF olarak kaydet”i seç.',
     opened: 'Yazdırma ekranı açıldı.',
@@ -1542,6 +1553,11 @@ export const strings = {
         question: 'Paylaştığım kartta ne görünüyor?',
         answer:
           'Gittiğin illerin haritası, sayıların ve damgaların. Yıl kartında yıl, gezi kartında gezinin ve illerinin adı da yazar. Yer adı, not, puan ve konum yoktur; önizlemede ne görüyorsan o gider.',
+      },
+      {
+        question: 'Gezi kitabına ne giriyor?',
+        answer:
+          'O yılın ya da gezinin kayıtları, gün gün; puanların, notların ve kiminle gittiğin. “Notlarım” ve “Kiminle” anahtarlarını kapatırsan o bilgiler kitaba hiç girmez. Kendi yerinin konumu ve formuna yazdığın not girmez. Tarihi bilinmeyen ziyaret yalnızca gezisinin kitabındadır, yılın kitabında yoktur.',
       },
       {
         question: 'Yanlışlıkla işaretledim, nasıl geri alırım?',

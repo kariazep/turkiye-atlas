@@ -197,7 +197,7 @@ function Summary({ summary, thisYear }: { summary: YearSummary; thisYear: boolea
         </Link>
         {places + venues > 0 ? <PointsLink set={yearSetId(year)} /> : null}
         <Link to={{ name: 'bookYear', year }} className={OUTLINE_BUTTON}>
-          {strings.book.fromYear}
+          {strings.book.fromSection}
         </Link>
       </ShareSection>
     </>

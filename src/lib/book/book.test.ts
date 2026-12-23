@@ -338,6 +338,35 @@ describe('gezi kitabı', () => {
     expect(noted.sections[0]).toMatchObject({ note: 'Eski günler', days: [] });
   });
 
+  describe('gün başlığında yıl', () => {
+    const trip = 'gyil';
+    const at = (...dates: string[]) => Object.fromEntries(dates.map((date, index) => [place(TRA, index), [{ date, trip }, { trip }]]));
+    const titles = (dates: string[], info: Omit<Trip, 'name'>) =>
+      days(tripBookOf(trip, withTrips(at(...dates), { [trip]: { name: 'Gezi', ...info } })));
+    const RANGE = { start: '2026-12-30', end: '2027-01-02' };
+
+    it('aralığı yazılmamış gezide yazar', () => {
+      expect(titles(['2020-05-01'], {})).toEqual([['1 Mayıs 2020 · Trabzon'], ['Trabzon']]);
+    });
+
+    it('günleri birden çok yıla yayılan gezide her günde yazar', () => {
+      expect(titles(['2026-12-30', '2027-01-02'], RANGE)).toEqual([['30 Aralık 2026 · Trabzon', '2 Ocak 2027 · Trabzon'], ['Trabzon']]);
+      expect(titles(['2026-07-12', '2020-05-01'], { start: '2026-07-10', end: '2026-07-14' })[0]).toEqual(['1 Mayıs 2020 · Trabzon', '12 Temmuz 2026 · Trabzon']);
+    });
+
+    it('aralığı yazılı, günleri tek yılda olan gezide yazmaz', () => {
+      expect(titles(['2026-12-30', '2026-12-31'], RANGE)[0]).toEqual(['30 Aralık · Trabzon', '31 Aralık · Trabzon']);
+    });
+
+    it('yıl kitabında hiçbir bölümde yazmaz: yıl kapaktadır', () => {
+      for (const info of [{}, RANGE]) {
+        const journal = withTrips({ ...at('2026-12-30', '2027-01-02'), [place(RIZ)]: ['2026-03-01'] }, { [trip]: { name: 'Gezi', ...info } });
+        expect(days(yearBook(2026, journal))).toEqual([['1 Mart · Rize'], ['30 Aralık · Trabzon']]);
+        expect(days(yearBook(2027, journal))).toEqual([['2 Ocak · Trabzon']]);
+      }
+    });
+  });
+
   it('kaydı olmayan ve bilinmeyen gezi ile kaydı olmayan yıl için kitap yoktur', () => {
     expect(contentOf({ kind: 'trip', id: SAMPLE_TRIP_IDS.nemrut }, SAMPLE_TRIP_JOURNAL)).toBeNull();
     expect(contentOf({ kind: 'trip', id: 'constructor' }, SAMPLE_TRIP_JOURNAL)).toBeNull();

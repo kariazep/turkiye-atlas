@@ -15,8 +15,9 @@ import type { PrefsController } from './lib/prefs/controller';
 import { PrefsProvider } from './lib/prefs/react';
 import { ProvinceViewProvider } from './lib/provinceViewState';
 import { QuizProvider } from './lib/quizState';
+import { formatRoute } from './lib/route';
 import { SearchProvider } from './lib/searchState';
-import { BookTitle } from './screens/book/BookTitle';
+import { BookHeading } from './screens/book/BookHeading';
 import { CardTitle } from './screens/card/CardTitle';
 import { CorridorScreen } from './screens/CorridorScreen';
 import { ExportTitle } from './screens/export/ExportTitle';
@@ -50,7 +51,7 @@ import { strings } from './strings';
 
 // Seyrek açılan ekranların kodu açılış parçasına girmez.
 const BookScreen = lazyScreen(async () => (await import('./screens/BookScreen')).BookScreen, {
-  title: ({ year }) => <BookTitle title={String(year)} />,
+  title: ({ route }) => <BookHeading route={route} />,
   failed: strings.book.loadFailed,
 });
 const CardScreen = lazyScreen(async () => (await import('./screens/CardScreen')).CardScreen, {
@@ -137,8 +138,9 @@ function CurrentScreen() {
   if (route.name === 'year') {
     return <YearScreen year={route.year} />;
   }
-  if (route.name === 'bookYear') {
-    return <BookScreen key={route.year} year={route.year} />;
+  if (route.name === 'bookYear' || route.name === 'bookTrip') {
+    // key: başka kitapta anahtarlar baştaki hâline döner.
+    return <BookScreen key={formatRoute(route)} route={route} />;
   }
   if (route.name === 'cardMap' || route.name === 'cardYear' || route.name === 'cardTrip') {
     // key yok: kart değişince ekran sökülmez, odak seçimin yapıldığı yerde kalır.

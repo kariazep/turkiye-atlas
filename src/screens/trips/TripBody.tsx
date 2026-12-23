@@ -39,6 +39,9 @@ export function TripBody({ journal, summary }: TripBodyProps) {
             {strings.card.fromSection}
           </Link>
           {summary.places + summary.venues > 0 ? <PointsLink set={tripSetId(summary.id)} /> : null}
+          <Link to={{ name: 'bookTrip', id: summary.id }} className={OUTLINE_BUTTON}>
+            {strings.book.fromSection}
+          </Link>
         </ShareSection>
       ) : null}
     </>

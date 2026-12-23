@@ -335,7 +335,7 @@ describe('docs/KULLANIM.md', () => {
     const rules = section('Paylaşma ve dışa aktarma');
     const names = [
       ...[card.fromMap, card.fromSection, exportText.title, tableSection.share, tableSection.notes, tableSection.companions],
-      ...[pointsSection.share, pointsSection.setLabel, pointsSection.own, book.fromYear, book.print],
+      ...[pointsSection.share, pointsSection.setLabel, pointsSection.own, book.fromSection, book.notes, book.companions, book.narrative, book.print],
     ];
     expect(names.filter((name) => !rules.includes(`“${name}”`))).toEqual([]);
     expect(rules).toMatch(/\*\*Bu dosyalar yedek değildir\*\*: dışa aktardığın dosya geri yüklenmez, defterini geri getirmez\. Uygulama tabloyu, PDF'i ve kartı geri okumaz\./);
@@ -355,7 +355,13 @@ describe('docs/KULLANIM.md', () => {
     expect(rules).toMatch(/\*\*Kendi yerlerin\*\* yalnızca “[^”]*” anahtarını açarsan.*kapalı gelir.*evin gibi.*Google Haritalar'dan.*kapalı bırak/);
     expect(rules).toMatch(/\*\*Haritada açmak\*\*.*Organic Maps ya da OsmAnd/);
     expect(rules).toMatch(/“PDF olarak kaydet”i seç.*bulut hizmetidir/);
-    expect(rules).toMatch(/\*\*Hiçbirine girmeyenler\*\*: kendi yerlerine ve gezilerine yazdığın notlar, o anda bulunduğun yer/);
+    // Kitap: iki giriş, anahtarların ilk hâli, tarihi bilinmeyen ziyaret ve hiç girmeyenler.
+    expect(rules).toMatch(/\*\*Gezi kitabı\*\* \(yıl özetinin ve gezi sayfasının sonunda, “Kitabını hazırla”\)/);
+    expect(rules).toMatch(/“Notlarım” ve “Kiminle” açık, “Atlasın anlatımı” kapalı gelir\. “Notlarım” gezinin notunu da kapsar[^.]*\. Kapattığın bilgi kitaba hiç girmez/);
+    expect(rules).toMatch(/Tarihi bilinmeyen ziyaret yılın kitabına girmez, sayısı kapakta yazar; gezisinin kitabında en sondadır/);
+    expect(rules).toMatch(/konumu ve formuna yazdığın not girmez\. Lezzetteki “Nerede” bilgisi de girmez/);
+    expect(guide).not.toMatch(/tek sayfa|PDF olarak yazdır/);
+    expect(rules).toMatch(/\*\*Hiçbirine girmeyenler\*\*: kendi yerlerinin formuna yazdığın notlar, o anda bulunduğun yer/);
     const { items } = strings.faq;
     expect(items.find(({ question }) => question === 'Tabloyu geri yükleyebilir miyim?')?.answer).toMatch(
       /^Hayır\..*yedek değildir; uygulama tabloyu ve PDF'i geri okumaz\..*yalnızca noktalar alınabilir[^.]*ziyaret, puan ve not gelmez\..*“Yedek al”/,
@@ -381,7 +387,7 @@ describe('docs/KULLANIM.md', () => {
 
   it('yedek bölümü hangi sürümün hangi yedeği açtığını, yedeğe girenleri anlatır; eski biçim cümlesi kalmaz', () => {
     const backup = section('Yedek alma alışkanlığı');
-    expect(backup).toMatch(/1\.15\.0, 1\.16\.0 ve 1\.16\.1 defterin biçimini değiştirmedi; üçü birbirinin yedeğini açar/);
+    expect(backup).toMatch(/1\.15\.0, 1\.16\.0, 1\.16\.1 ve 1\.17\.0 defterin biçimini değiştirmedi; dördü birbirinin yedeğini açar/);
     expect(backup).toMatch(/1\.15\.0'da aldığın yedeği 1\.14\.0 açar[^.]*göstermez ama silmez/);
     expect(backup).toContain("1.13.0 ve öncesi, 1.14.0'da ve sonrasında aldığın yedeği açamaz");
     expect(backup).toMatch(/Kendi yerlerin, sıralamaların ve kapandı notların da yedeğe girer\*\*[^.]*koordinatı da dosyadadır/);

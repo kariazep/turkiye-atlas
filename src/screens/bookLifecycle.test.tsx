@@ -1,14 +1,24 @@
-// Kitap ekranının dokunuşları: yazdırma, sonucun yazılması, yıl özetinden gidiş ve dönüş. Gerçek react-dom istemcisi küçük
-// bir DOM taklidiyle çalışır; yazdırma ekranı sahtedir.
+// Kitap ekranının dokunuşları: anahtarlar, yazdırma anındaki belge, sonucun yazılması, girişler ve dönüş. Gerçek react-dom
+// istemcisi küçük bir DOM taklidiyle çalışır; yazdırma ekranı sahtedir.
 import { act } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { FakeNode, mount, page } from './dom.testHelper';
-import { readyState } from '../lib/journal/controller';
+import { atlasByPlate } from '../data/atlas/index.ts';
+import type { BookOptions } from '../lib/book/book';
+import { BOOK_OPTIONS, MARKS, markedJournal } from '../lib/book/book.testHelper';
+import { createJournalController, readyState } from '../lib/journal/controller';
+import { serializeJournal, type Journal } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
-import { SAMPLE_JOURNAL } from '../lib/journal/sampleJournal.testHelper';
+import { SAMPLE_JOURNAL, SAMPLE_TRIP_IDS, SAMPLE_TRIP_JOURNAL } from '../lib/journal/sampleJournal.testHelper';
+import { CURRENT_FILE, createJournalStorage, createMemoryAdapter } from '../lib/journal/storage';
 import { NavigationProvider, useNavigation } from '../lib/navigation';
+import { PREFS_FILE, createPrefsController } from '../lib/prefs/controller';
+import { PrefsProvider } from '../lib/prefs/react';
+import { formatRoute } from '../lib/route';
 import { strings } from '../strings';
+import { fromFake, type Element } from './a11yRules.testHelper';
 import { BookScreen } from './BookScreen';
+import { TripScreen } from './TripScreen';
 import { YearScreen } from './YearScreen';
 
 const text = strings.book;
@@ -27,12 +37,22 @@ type Print = (jobName: string) => Promise<void>;
 
 function Current({ print }: { print: Print }) {
   const { route } = useNavigation();
-  return route.name === 'bookYear' ? <BookScreen year={route.year} print={print} /> : <YearScreen year={2026} />;
+  switch (route.name) {
+    case 'bookYear':
+    case 'bookTrip':
+      return <BookScreen key={formatRoute(route)} route={route} print={print} />;
+    case 'trip':
+      return <TripScreen id={route.id} />;
+    default:
+      return <YearScreen year={2026} />;
+  }
 }
 
-function open(print: Print, hash = '#/kitap/yil/2026') {
+const YEAR_HASH = '#/kitap/yil/2026';
+
+function open(print: Print, hash = YEAR_HASH, journal: Journal = SAMPLE_JOURNAL) {
   cleanup = mount(
-    <JournalProvider initialState={readyState(SAMPLE_JOURNAL)}>
+    <JournalProvider initialState={readyState(journal)}>
       <NavigationProvider>
         <Current print={print} />
       </NavigationProvider>
@@ -108,19 +128,203 @@ describe('yazdırma', () => {
   });
 });
 
-describe('yıl özetinden', () => {
-  it('“PDF olarak yazdır” kapağı açar, geri düğmesi yıl özetine döner', async () => {
+const { karadeniz } = SAMPLE_TRIP_IDS;
+const TRIP_HASH = `#/kitap/gezi/${MARKS.tripId}`;
+const LABELS: Record<keyof BookOptions, string> = { notes: 'Notlarım', companions: 'Kiminle', narrative: 'Atlasın anlatımı' };
+const switches = () => page.descendants().filter(({ attributes }) => attributes.get('role') === 'switch');
+const switchOf = (label: string) => switches().find((node) => node.textContent.startsWith(label)) as FakeNode;
+const states = () => switches().map((node) => [node.attributes.get('aria-checked'), node.textContent]);
+const flip = (option: keyof BookOptions) =>
+  act(async () => {
+    switchOf(LABELS[option]).focus();
+    switchOf(LABELS[option]).dispatch('click');
+  });
+
+// Kâğıda giden öğeler, belgedeki sırayla: ad, bütün öznitelikler ve metin. Baskıda gizlenen öğe içindekilerle atlanır.
+const printed = (node: Element | string): string[] => {
+  if (typeof node === 'string') {
+    return [node];
+  }
+  const { tag, attrs, children } = node;
+  return (attrs.class ?? '').split(' ').includes('print:hidden') ? [] : [`<${tag} ${JSON.stringify(attrs)}>`, ...children.flatMap(printed)];
+};
+const printedPage = () => printed(fromFake(page.body)).join('\n');
+// Gizlenenler dahil belgenin tamamı.
+const wholePage = () => page.descendants().flatMap(({ nodeValue, attributes }) => [nodeValue ?? '', ...attributes.values()]).join('\n');
+
+const NOTES = [MARKS.visitNote, MARKS.secondNote, MARKS.ownVisitNote, MARKS.tripNote];
+const COMPANIONS = [MARKS.companion, MARKS.ownCompanion];
+const NARRATIVE = atlasByPlate[61].places[0].why;
+
+describe('anahtarlar', () => {
+  it('açıklaması durumla değişir, odak anahtarda kalır; sayısı kapanıp açılınca aynıdır', async () => {
+    for (const hash of [YEAR_HASH, TRIP_HASH]) {
+      open(async () => {}, hash, markedJournal());
+      const first = states();
+      expect(first).toEqual([
+        ['true', 'Notlarım4 notun kitaba girer'],
+        ['true', 'Kiminle3 ziyarette yazılı'],
+        ['false', 'Atlasın anlatımıYalnızca kendi yazdıkların basılır'],
+      ]);
+      await flip('notes');
+      expect(page.activeElement).toBe(switchOf('Notlarım'));
+      await flip('companions');
+      await flip('narrative');
+      expect(states()).toEqual([
+        ['false', 'NotlarımNotların kitaba girmez'],
+        ['false', 'KiminleKiminle bilgisi kitaba girmez'],
+        ['true', 'Atlasın anlatımıKayıtların kısa anlatımı da basılır'],
+      ]);
+      await flip('notes');
+      await flip('companions');
+      await flip('narrative');
+      expect(states()).toEqual(first);
+      cleanup();
+    }
+    cleanup = () => {};
+  });
+
+  it('yazdırma çağrısı anındaki belge son durumu taşır: kapalı anahtarın bilgisi belgenin hiçbir yerinde yoktur', async () => {
+    for (const hash of [YEAR_HASH, TRIP_HASH]) {
+      const documents: { paper: string; whole: string }[] = [];
+      open(async () => void documents.push({ paper: printedPage(), whole: wholePage() }), hash, markedJournal());
+      const shown = { notes: true, companions: true, narrative: false };
+      for (const wanted of BOOK_OPTIONS) {
+        for (const option of ['notes', 'companions', 'narrative'] as const) {
+          if (shown[option] !== wanted[option]) {
+            await flip(option);
+            shown[option] = wanted[option];
+          }
+        }
+        await tap(text.print);
+        const { paper, whole } = documents.at(-1) as (typeof documents)[number];
+        const at = `${hash} ${JSON.stringify(wanted)}`;
+        for (const [list, on] of [[NOTES, wanted.notes], [COMPANIONS, wanted.companions], [[NARRATIVE], wanted.narrative]] as const) {
+          for (const item of list) {
+            expect([paper.includes(item), whole.includes(item)], `${at} ${item}`).toEqual([on, on]);
+          }
+        }
+        expect(paper).toContain(text.colophon(wanted.narrative));
+        for (const secret of MARKS.never) {
+          expect(whole, at).not.toContain(secret);
+        }
+        // Anahtar, düğme ve açıklama kâğıda geçmez.
+        for (const hidden of [...Object.values(LABELS), text.print, text.hint]) {
+          expect([paper.includes(hidden), whole.includes(hidden)], hidden).toEqual([false, true]);
+        }
+      }
+      expect(documents).toHaveLength(8);
+      cleanup();
+    }
+    cleanup = () => {};
+  });
+
+  it('kapalı anahtarla basılan belge, o bilgi hiç yazılmamış defterinkiyle harfi harfine aynıdır', async () => {
+    const paperOf = async (hash: string, journal: Journal, off: (keyof BookOptions)[] = []) => {
+      let paper = '';
+      open(async () => void (paper = printedPage()), hash, journal);
+      for (const option of off) {
+        await flip(option);
+      }
+      await tap(text.print);
+      cleanup();
+      cleanup = () => {};
+      return paper;
+    };
+    for (const hash of [YEAR_HASH, TRIP_HASH]) {
+      const full = await paperOf(hash, markedJournal());
+      expect(full).toContain(MARKS.visitNote);
+      expect(await paperOf(hash, markedJournal(), ['notes'])).toBe(await paperOf(hash, markedJournal({ notes: false })));
+      expect(await paperOf(hash, markedJournal(), ['companions'])).toBe(await paperOf(hash, markedJournal({ companions: false })));
+      expect(await paperOf(hash, markedJournal(), ['notes', 'companions'])).toBe(await paperOf(hash, markedJournal({ notes: false, companions: false })));
+      expect(await paperOf(hash, markedJournal(), ['notes', 'notes', 'narrative', 'narrative'])).toBe(full);
+    }
+  });
+
+  it('saklanmaz: ekran yeniden açılınca baştaki hâliyle gelir, defterin ve ayarların dosyası değişmez', async () => {
+    const files = createMemoryAdapter({ [CURRENT_FILE]: serializeJournal(markedJournal()) });
+    const prefsFile = createMemoryAdapter({ [PREFS_FILE]: JSON.stringify({ schemaVersion: 1, introSeen: true }) });
+    const writes = [files, prefsFile].flatMap((adapter) => [vi.spyOn(adapter, 'writeText'), vi.spyOn(adapter, 'rename'), vi.spyOn(adapter, 'remove')]);
+    const contents = () => [files, prefsFile].map((adapter) => [...adapter.files]);
+    const before = contents();
+    const prefs = createPrefsController(prefsFile);
+    await prefs.load();
+    const controller = createJournalController({ storage: createJournalStorage(files), initialState: readyState(markedJournal()) });
+    const unmount = mount(
+      <JournalProvider controller={controller}>
+        <PrefsProvider controller={prefs}>
+          <NavigationProvider>
+            <Current print={async () => {}} />
+          </NavigationProvider>
+        </PrefsProvider>
+      </JournalProvider>,
+      '#/ozet/2026',
+    );
+    cleanup = () => {
+      unmount();
+      controller.dispose();
+    };
+    await tap('Kitabını hazırla');
+    const first = states();
+    for (const option of ['notes', 'companions', 'narrative'] as const) {
+      await flip(option);
+    }
+    expect(states()).not.toEqual(first);
+    await tap(text.print);
+    await tap('Geri');
+    await tap('Kitabını hazırla');
+    expect(states()).toEqual(first);
+    await act(async () => void (await vi.advanceTimersByTimeAsync(60_000)));
+    expect(contents()).toEqual(before);
+    expect(writes.map(({ mock }) => mock.calls.length)).toEqual(writes.map(() => 0));
+  });
+
+  it('anahtar değişince önceki yazdırmanın sonucu silinir; yazdırma sürerken değişse de ikinci iş açılmaz', async () => {
+    let finish = () => {};
+    const print = vi.fn<Print>(async () => {});
+    open(print, YEAR_HASH, markedJournal());
+    await tap(text.print);
+    expect(status()[0].textContent).toBe(text.opened);
+    await flip('narrative');
+    expect(status()[0].textContent).toBe('');
+    print.mockImplementationOnce(() => new Promise((resolve) => (finish = resolve)));
+    await tap(text.print);
+    await flip('notes');
+    await tap(text.print);
+    expect(print).toHaveBeenCalledTimes(2);
+    await act(async () => finish());
+    expect(status()[0].textContent).toBe(text.opened);
+  });
+});
+
+describe('girişler', () => {
+  it('yıl özetindeki “Kitabını hazırla” yılın kitabını açar, geri düğmesi yıl özetine döner', async () => {
     open(async () => {}, '#/ozet/2026');
-    await tap('PDF olarak yazdır');
-    expect(window.location.hash).toBe('#/kitap/yil/2026');
+    await tap('Kitabını hazırla');
+    expect(window.location.hash).toBe(YEAR_HASH);
     expect(target(text.print)).toBeDefined();
     await tap('Geri');
     expect(window.location.hash).toBe('#/ozet/2026');
   });
 
-  it('doğrudan adresle açılan kapağın geri düğmesi de yıl özetine çıkar', async () => {
-    open(async () => {});
+  it('gezi sayfasındaki “Kitabını hazırla” gezinin kitabını açar, geri düğmesi geziye döner; işin adı gezininkidir', async () => {
+    const print = vi.fn<Print>(async () => {});
+    open(print, `#/gezi/${karadeniz}`, SAMPLE_TRIP_JOURNAL);
+    await tap('Kitabını hazırla');
+    expect(window.location.hash).toBe(`#/kitap/gezi/${karadeniz}`);
+    await tap(text.print);
+    expect(print.mock.calls).toEqual([['Karadeniz 2026']]);
     await tap('Geri');
-    expect(window.location.hash).toBe('#/ozet/2026');
+    expect(window.location.hash).toBe(`#/gezi/${karadeniz}`);
+  });
+
+  it('doğrudan adresle açılan kitabın geri düğmesi yıl özetine ya da geziye çıkar', async () => {
+    for (const [hash, parent] of [[YEAR_HASH, '#/ozet/2026'], [`#/kitap/gezi/${karadeniz}`, `#/gezi/${karadeniz}`]]) {
+      open(async () => {}, hash, SAMPLE_TRIP_JOURNAL);
+      await tap('Geri');
+      expect(window.location.hash).toBe(parent);
+      cleanup();
+    }
+    cleanup = () => {};
   });
 });
