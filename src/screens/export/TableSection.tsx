@@ -9,7 +9,7 @@ import { useAtlas } from '../../lib/useAtlas';
 import { strings } from '../../strings';
 import { ShareButton } from './ShareButton';
 
-const { empty, tableSection: text } = strings.exports;
+const { tableSection: text } = strings.exports;
 const BODY = 'px-margin font-sans text-body text-ink';
 
 // "TABLO (CSV)": bütün ziyaretler ve istekler. Notlar ve “kiminle” her açılışta dosyaya girer durumda gelir; seçim
@@ -35,7 +35,7 @@ export function TableSection({ journal }: { journal: Journal }) {
       <p className={BODY}>{text.intro}</p>
       {table.hasNamedText ? <p className={BODY}>{text.namedText}</p> : null}
       {visits + wishes === 0 ? (
-        <p className="px-margin pt-3 font-sans text-body text-ink-muted">{empty}</p>
+        <p className="px-margin pt-3 font-sans text-body text-ink-muted">{strings.share.empty}</p>
       ) : (
         <>
           <div className="mt-4 divide-y divide-divider border-y border-divider empty:hidden">
@@ -51,7 +51,8 @@ export function TableSection({ journal }: { journal: Journal }) {
               />
             ) : null}
           </div>
-          <ShareButton label={text.share} summary={text.summary(visits, wishes)} prepare={prepare} />
+          {/* key: anahtar değişince önceki dosyanın sonucu silinir. */}
+          <ShareButton key={`${notes} ${companions}`} label={text.share} summary={text.summary(visits, wishes)} prepare={prepare} />
         </>
       )}
     </section>

@@ -38,7 +38,7 @@ function requestOf(route: CardRoute): CardRequest {
 function emptyText(route: CardRoute, trip: TripSummary | undefined, today: string): string {
   switch (route.name) {
     case 'cardMap':
-      return text.empty;
+      return strings.share.empty;
     case 'cardYear':
       return route.year === yearOf(today) ? strings.yearSummary.emptyThisYear : strings.yearSummary.emptyPastYear;
     case 'cardTrip':

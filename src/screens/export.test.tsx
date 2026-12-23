@@ -279,9 +279,11 @@ describe('anahtarlar', () => {
       const nodes = section(POINTS).descendants();
       return nodes.slice(nodes.indexOf(switchOf('Kendi') as FakeNode)).find(({ nodeName }) => nodeName === 'P')?.textContent;
     };
-    expect(wording()).toBe(WARNING);
+    // Ekran okuyucu anahtarda önce durumun açıklamasını, sonra uyarıyı okur.
+    const spoken = () => switchOf('Kendi')?.attributes.get('aria-describedby')?.split(' ').map((id) => page.descendants().find(({ attributes }) => attributes.get('id') === id)?.textContent);
+    expect([wording(), spoken()]).toEqual([WARNING, ['2 noktan var; açmazsan girmez', WARNING]]);
     await flip('Kendi');
-    expect(wording()).toBe(WARNING);
+    expect([wording(), spoken()]).toEqual([WARNING, ['2 noktan dosyaya girer', WARNING]]);
     for (const name of ['İstediklerim', 'Rotam', "2025'te gittiklerim"]) {
       await choose(name);
       expect(switchOf('Kendi'), name).toBeUndefined();
@@ -489,6 +491,33 @@ describe('paylaşılan dosya', () => {
     expect(lines(POINTS).at(-1)).toBe(DONE);
     await choose('Çocuklarla');
     expect(lines(POINTS).at(-1)).toBe('');
+  });
+
+  it('anahtar değişince o bölümde önceki dosyanın sonucu kalmaz, öteki bölümünki durur', async () => {
+    await openApp('#/aktar', { journal });
+    const results = () => [lines(TABLE).at(-1), lines(POINTS).at(-1)];
+    for (const [name, left] of [['Notlarım', ['', DONE]], ['Kiminle', ['', DONE]], ['Kendi', [DONE, '']]] as const) {
+      for (const isBack of [false, true]) {
+        await tap('Tabloyu paylaş');
+        await tap('Noktaları paylaş');
+        expect(results(), name).toEqual([DONE, DONE]);
+        switchOf(name)?.focus();
+        await flip(name);
+        expect(results(), `${name}, ${isBack ? 'geri' : 'öteki'}`).toEqual(left);
+        expect(page.activeElement).toBe(switchOf(name));
+      }
+    }
+  });
+
+  it('menü açıkken anahtar değişirse eski dosyanın sonucu yeni seçimin altına yazılmaz', async () => {
+    let close = () => {};
+    phone.menu = () => new Promise<void>((resolve) => (close = resolve));
+    await openApp('#/aktar', { journal });
+    await tap('Tabloyu paylaş');
+    await flip('Notlarım');
+    expect(isOff('Tabloyu paylaş')).toBe(true);
+    await act(async () => close());
+    expect([lines(TABLE).at(-1), isOff('Tabloyu paylaş')]).toEqual(['', false]);
   });
 });
 

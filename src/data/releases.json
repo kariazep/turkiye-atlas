@@ -1,5 +1,16 @@
 [
   {
+    "version": "1.16.0",
+    "dataDate": "2026-12-23",
+    "added": 0,
+    "updated": 0,
+    "notes": [
+      "\"Haritamı paylaş\" geldi: gittiğin illerin haritası ve sayıların görsel bir kart olur. Yılın ve gezinin de kendi kartı var.",
+      "Ayarlar'a \"Dışa aktar\" geldi: ziyaretlerin tablo (CSV), gittiğin yerler harita noktası (GPX) olur. Bu dosyalar yedek değildir.",
+      "Yıl özetindeki \"PDF olarak yazdır\" yılını tek sayfada toplar; telefonun yazdırma ekranından PDF olarak kaydedersin."
+    ]
+  },
+  {
     "version": "1.15.0",
     "dataDate": "2026-12-22",
     "added": 0,

@@ -110,7 +110,7 @@ import { YearScreen } from './YearScreen';
 vi.mock('../data/districts', () => ({ loadDistricts: () => Promise.resolve(null), peekDistricts: () => null }));
 
 // Paylaşma menüsü sahtedir: dosya verildi, verilemedi ya da menü açık.
-const share = vi.hoisted(() => ({ menu: () => Promise.resolve<unknown>({}) }));
+const share = vi.hoisted(() => ({ menu: () => Promise.resolve<unknown>({}), close: () => {} }));
 vi.mock('../lib/share/shareFile', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../lib/share/shareFile')>()),
   platformShareDeps: () => ({
@@ -121,6 +121,14 @@ vi.mock('../lib/share/shareFile', async (importOriginal) => ({
     download: () => {},
   }),
 }));
+
+const menuFails = () => Promise.reject(new Error('Unsupported url'));
+const menuStaysOpen = () => new Promise<unknown>((resolve) => (share.close = () => resolve({})));
+// Paylaşmanın kilidi uygulama genelidir: açık kalan menü, sonraki ekran çizilmeden kapanır.
+async function closeMenu() {
+  share.close();
+  await act(async () => {});
+}
 
 // Günün kaydı ve "Bu ay" tarihe bağlıdır; ekranlar dosya yüklenirken, "Bu ay"da kaydı olan bir ayda çizilir.
 const freezeDate = () => {
@@ -382,19 +390,43 @@ async function drawnCard(node: ReactNode, journal = readyState(SAMPLE_TRIP_JOURN
   return root;
 }
 const PNG: DrawCard = async () => new Uint8Array([137, 80, 78, 71]);
+const NO_CANVAS: DrawCard = () => Promise.reject(new Error('yok'));
+// Çizilmiş kartta “Paylaş”a dokunulmuş hâli.
+async function sharedCard(menu: () => Promise<unknown>): Promise<Element> {
+  share.menu = menu;
+  const unmount = mount(<JournalProvider initialState={readyState(SAMPLE_TRIP_JOURNAL)}>{cardScreen({ name: 'cardMap' }, PNG)}</JournalProvider>);
+  await act(async () => {});
+  await act(async () => void page.descendants().find((node) => node.nodeName === 'BUTTON' && node.textContent === strings.card.share)?.dispatch('click'));
+  const root = fromFake(page.body);
+  await closeMenu();
+  unmount();
+  return root;
+}
 const loadingCard = (load: () => Promise<typeof CardScreen>) => {
   const Lazy = lazyScreen(load, { title: () => <CardTitle />, failed: strings.card.failed });
   return drawnCard(<Lazy route={{ name: 'cardMap' }} />);
 };
+// Üç kartta da olabilen hâller.
+async function troubledCards(route: CardRoute): Promise<Case[]> {
+  return [
+    ['çizilemedi', await drawnCard(cardScreen(route, NO_CANVAS))],
+    ['önceki kopyadan açılan defter', await drawnCard(cardScreen(route, PNG), readyState(SAMPLE_TRIP_JOURNAL, 'from-previous'))],
+    ['kaydetme kapalı', await drawnCard(cardScreen(route, PNG), readyState(SAMPLE_TRIP_JOURNAL, 'migration-blocked'))],
+  ];
+}
 const CARDS: Case[] = [
   ['dolu', await drawnCard(cardScreen({ name: 'cardMap' }, PNG))],
-  ['çizilemedi', await drawnCard(cardScreen({ name: 'cardMap' }, () => Promise.reject(new Error('yok'))))],
-  ['önceki kopyadan açılan defter', await drawnCard(cardScreen({ name: 'cardMap' }, PNG), readyState(SAMPLE_JOURNAL, 'from-previous'))],
+  ...(await troubledCards({ name: 'cardMap' })),
+  ['görsel verildi', await sharedCard(() => Promise.resolve({}))],
+  ['görsel verilemedi', await sharedCard(menuFails)],
+  ['menü açık', await sharedCard(menuStaysOpen)],
   ['ekranın kodu yükleniyor', await loadingCard(never)],
   ['ekranın kodu yüklenemedi', await loadingCard(() => Promise.reject(new Error('yok')))],
 ];
-const YEAR_CARD: Case = ['dolu', await drawnCard(cardScreen({ name: 'cardYear', year: 2026 }, PNG))];
-const TRIP_CARD: Case = ['dolu', await drawnCard(cardScreen({ name: 'cardTrip', id: SAMPLE_TRIP_IDS.karadeniz }, PNG))];
+const YEAR_CARD: CardRoute = { name: 'cardYear', year: 2026 };
+const TRIP_CARD: CardRoute = { name: 'cardTrip', id: SAMPLE_TRIP_IDS.karadeniz };
+const YEAR_CARDS: Case[] = [['dolu', await drawnCard(cardScreen(YEAR_CARD, PNG))], ...(await troubledCards(YEAR_CARD))];
+const TRIP_CARDS: Case[] = [['dolu', await drawnCard(cardScreen(TRIP_CARD, PNG))], ...(await troubledCards(TRIP_CARD))];
 
 // Yarışma: verilen turla; tur yoksa giriş.
 const quizScreen = (game: QuizGame | null, world?: World, scope: QuizScope = 'all') =>
@@ -535,6 +567,7 @@ async function openExport(node: ReactNode, taps: readonly string[] = [], menu = 
     await act(async () => void page.descendants().find((item) => item.nodeName === 'BUTTON' && item.textContent.startsWith(label))?.dispatch('click'));
   }
   const root = fromFake(page.body);
+  await closeMenu();
   unmount();
   return root;
 }
@@ -542,17 +575,14 @@ const lazyExport = (load: () => Promise<typeof ExportScreen>) => {
   const Lazy = lazyScreen(load, { title: () => <ExportTitle />, failed: strings.share.failed });
   return <Lazy />;
 };
-let closeMenu = (): void => {};
 const EXPORT_ACTIONS: Case[] = [
   ['anahtarların öteki durumu', await openExport(<ExportScreen set="rotam" />, [tableSection.notes, tableSection.companions, pointsSection.own])],
   ['tablo verildi', await openExport(<ExportScreen />, [tableSection.share])],
-  ['noktalar verilemedi', await openExport(<ExportScreen />, [pointsSection.share], () => Promise.reject(new Error('Unsupported url')))],
-  ['menü açık', await openExport(<ExportScreen />, [pointsSection.share], () => new Promise((resolve) => (closeMenu = () => resolve({}))))],
+  ['noktalar verilemedi', await openExport(<ExportScreen />, [pointsSection.share], menuFails)],
+  ['menü açık', await openExport(<ExportScreen />, [pointsSection.share], menuStaysOpen)],
   ['ekranın kodu yükleniyor', await openExport(lazyExport(never))],
   ['ekranın kodu yüklenemedi', await openExport(lazyExport(() => Promise.reject(new Error('yok'))))],
 ];
-// Paylaşmanın kilidi uygulama genelidir: menü kapanınca açılır.
-closeMenu();
 interface OwnFormWorld {
   target?: { type: 'yer'; id: string };
   journal?: JournalState;
@@ -924,23 +954,22 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ['hazırlanıyor', cardOf({ name: 'cardMap' })],
     ['hazırlanıyor, en büyük yazı', draw(cardScreen({ name: 'cardMap' }), { journal: sampleJournal, prefs: LARGEST })],
     ['boş', cardOf({ name: 'cardMap' }, emptyJournal)],
-    ['kaydetme kapalı', cardOf({ name: 'cardMap' }, readyState(SAMPLE_JOURNAL, 'migration-blocked'))],
     ...UNREAD.map(([state, journal]): Case => [state, cardOf({ name: 'cardMap' }, journal)]),
   ],
   cardYear: [
-    YEAR_CARD,
+    ...YEAR_CARDS,
     ['hazırlanıyor, en büyük yazı', draw(cardScreen({ name: 'cardYear', year: 2025 }), { journal: sampleJournal, prefs: LARGEST })],
     ['bu yıl, boş', cardOf({ name: 'cardYear', year: 2026 }, undatedJournal)],
     ['geçmiş yıl, boş', cardOf({ name: 'cardYear', year: 1999 })],
     ['kendi yerinle', cardOf({ name: 'cardYear', year: 2026 }, mixed)],
-    ...UNREAD.map(([state, journal]): Case => [state, cardOf({ name: 'cardYear', year: 2026 }, journal)]),
+    ...UNREAD.map(([state, journal]): Case => [state, cardOf(YEAR_CARD, journal)]),
   ],
   cardTrip: [
-    TRIP_CARD,
+    ...TRIP_CARDS,
     ['uzun adlı, en büyük yazı', draw(cardScreen({ name: 'cardTrip', id: LONG_TRIP }), { journal: allTrips, prefs: LARGEST })],
     ['kayıtsız', cardOf({ name: 'cardTrip', id: SAMPLE_TRIP_IDS.nemrut })],
     ['bulunamadı', cardOf({ name: 'cardTrip', id: 'gyoktur00' })],
-    ...UNREAD.map(([state, journal]): Case => [state, cardOf({ name: 'cardTrip', id: SAMPLE_TRIP_IDS.karadeniz }, journal)]),
+    ...UNREAD.map(([state, journal]): Case => [state, cardOf(TRIP_CARD, journal)]),
   ],
   trips: [
     ['dolu', draw(<TripsScreen />, { journal: allTrips })],
@@ -1894,18 +1923,24 @@ describe('taranan ekranlar', () => {
   it('paylaşım kartı: görsel, hazırlanma, hata, boş hâller ve ekranın yüklenmesi taramadadır', () => {
     const { card: text, journal, trips, yearSummary } = strings;
     const shown = (state: string) => texts(state, 'p');
-    for (const state of ['cardMap: dolu', 'cardYear: dolu', 'cardTrip: dolu']) {
-      const [image] = descendants(rootOf(state)).filter(({ tag }) => tag === 'img');
-      expect(image.attrs.alt, state).toMatch(/ kartı: \d+ .+, \d+ (?:damga|lezzet)\.$/);
-      expect(texts(state, 'button'), state).toContain(text.share);
+    for (const card of ['cardMap', 'cardYear', 'cardTrip']) {
+      for (const state of ['dolu', 'önceki kopyadan açılan defter', 'kaydetme kapalı'].map((name) => `${card}: ${name}`)) {
+        const [image] = descendants(rootOf(state)).filter(({ tag }) => tag === 'img');
+        expect(image.attrs.alt, state).toMatch(/ kartı: \d+ .+, \d+ (?:damga|lezzet)\.$/);
+        expect(texts(state, 'button'), state).toContain(text.share);
+      }
+      expect(shown(`${card}: çizilemedi`)).toEqual([text.failed]);
+      expect(texts(`${card}: çizilemedi`, 'button')).toContain(text.retry);
+      expect(shown(`${card}: önceki kopyadan açılan defter`)).toContain(journal.notices['from-previous']);
+      expect(shown(`${card}: kaydetme kapalı`)).toContain(journal.notices['migration-blocked']);
     }
+    expect(shown('cardMap: görsel verildi')).toContain(strings.share.shared);
+    expect(shown('cardMap: görsel verilemedi')).toContain(strings.share.failed);
+    expect(descendants(rootOf('cardMap: menü açık')).filter(({ attrs }) => attrs['aria-disabled'] === 'true').map(textOf)).toEqual([text.share]);
     expect(texts('cardYear: dolu', 'label')).toEqual([text.yearLabel]);
     expect(texts('cardTrip: dolu', 'label')).toEqual([text.tripLabel]);
     expect(shown('cardMap: hazırlanıyor')).toContain(text.drawing);
-    expect(shown('cardMap: çizilemedi')).toEqual([text.failed]);
-    expect(texts('cardMap: çizilemedi', 'button')).toContain(text.retry);
-    expect(shown('cardMap: boş')).toEqual([text.empty]);
-    expect(shown('cardMap: önceki kopyadan açılan defter')).toContain(journal.notices['from-previous']);
+    expect(shown('cardMap: boş')).toEqual([strings.share.empty]);
     expect(shown('cardMap: okunamayan defter')).toEqual([journal.notices['load-failed']]);
     expect(shown('cardMap: ekranın kodu yükleniyor')).toEqual([]);
     expect(shown('cardMap: ekranın kodu yüklenemedi')).toEqual([text.failed]);
@@ -1913,6 +1948,22 @@ describe('taranan ekranlar', () => {
     expect(shown('cardYear: geçmiş yıl, boş')).toEqual([yearSummary.emptyPastYear]);
     expect(shown('cardTrip: kayıtsız')).toEqual([trips.noVisits]);
     expect(shown('cardTrip: bulunamadı')).toEqual([trips.notFound]);
+  });
+
+  it('paylaşma ve dışa aktarma girişleri, kaydı olan ekranlarda taramadadır; kaydı olmayanda yoktur', () => {
+    const { card, book, exports: text } = strings;
+    const entries: string[] = [card.fromMap, card.fromSection, text.pointsSection.share, book.fromYear, text.title];
+    const shown = (state: string) => texts(state, 'a').filter((name) => entries.includes(name));
+    expect(shown('map: dolu defter')).toEqual([card.fromMap]);
+    expect(shown('year: bu yıl, hedefsiz')).toEqual([card.fromSection, text.pointsSection.share, book.fromYear]);
+    expect(shown('trip: tarihli')).toEqual([card.fromSection, text.pointsSection.share]);
+    for (const state of ['itinerary: kendi yerin durakta', 'tripRoute: altı durak, biri gidilmiş', 'list: dolu', 'list: Kendi yerlerin']) {
+      expect(shown(state), state).toEqual([text.pointsSection.share]);
+    }
+    expect(shown('settings: ayarlar okundu')).toEqual([text.title]);
+    for (const state of ['map: boş defter', 'map: il ve komşuları', 'year: bu yıl, boş', 'trip: kayıtsız', 'tripRoute: boş, uzun adlı', 'list: boş', 'itinerary: okunamayan defter']) {
+      expect(shown(state), state).toEqual([]);
+    }
   });
 
   it('dışa aktarma: iki bölüm, anahtarların iki durumu, uyarı, boş hâller, sonuçlar ve ekranın yüklenmesi taramadadır', () => {
@@ -1931,7 +1982,7 @@ describe('taranan ekranlar', () => {
     expect(textOf(rootOf(at('rota kümesi, kapandı notlarıyla')))).toContain(text.points.skipped.closed(2));
     expect(off('girecek nokta yok')).toEqual([pointsSection.share]);
     expect(off('menü açık')).toEqual([tableSection.share, pointsSection.share]);
-    expect(texts(at('boş'), 'p').filter((line) => line === text.empty)).toHaveLength(2);
+    expect(texts(at('boş'), 'p').filter((line) => line === shareText.empty)).toHaveLength(2);
     expect(texts(at('önceki kopyadan açılan defter'), 'p')).toContain(journal.notices['from-previous']);
     const title = settings.title.toUpperCase();
     expect(texts(at('okunamayan defter'), 'p')).toEqual([title, journal.notices['load-failed']]);
