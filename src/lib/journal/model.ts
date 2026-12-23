@@ -5,7 +5,7 @@
 // Ziyaret: { "date"?, "rating"?, "with"?, "where"?, "note"? }. Tarih yoksa bilinmiyordur; hiç alanı olmayan ziyaret de
 // geçerlidir. Bilinmeyen alan dosyada hiç yer almaz (null, boş metin yok).
 // Eski dosyalar (sürüm 1 ve 2, model.v1.ts ve model.v2.ts) okunurken MIGRATIONS zinciriyle bugünkü biçime çevrilir.
-import { isCalendarDate, isValidMarkDate, newestFirst } from './dates';
+import { isCalendarDate, isSummaryYear, isValidMarkDate, newestFirst } from './dates';
 import { readJournalV1, type JournalV1 } from './model.v1';
 import { migrateV1, readJournalV2, type JournalV2 } from './model.v2';
 import { JournalFormatError, hasExactKeys, hasOnlyKeys, isPlainObject } from './parsing';
@@ -62,8 +62,6 @@ export const GOAL_KINDS = ['provinces', 'places', 'foods'] as const;
 export type GoalKind = (typeof GOAL_KINDS)[number];
 export type YearGoal = { readonly [K in GoalKind]?: number };
 export const GOAL_LIMITS: Readonly<Record<GoalKind, number>> = Object.freeze({ provinces: 81, places: 500, foods: 500 });
-const MIN_GOAL_YEAR = 1900;
-const MAX_GOAL_YEAR = 2100;
 
 export interface Journal {
   readonly schemaVersion: typeof JOURNAL_SCHEMA_VERSION;
@@ -357,14 +355,10 @@ function isGoalCount(value: unknown, kind: GoalKind): value is number {
   return Number.isInteger(value) && (value as number) >= 1 && (value as number) <= GOAL_LIMITS[kind];
 }
 
-function isGoalYear(year: number): boolean {
-  return Number.isInteger(year) && year >= MIN_GOAL_YEAR && year <= MAX_GOAL_YEAR;
-}
-
 // Yılın hedefini koyar ya da (null) kaldırır; son sayısı kalkan yıl ve son yılı kalkan alan da silinir.
 export function setGoal(journal: Journal, year: number, kind: GoalKind, value: number | null): Journal {
   const current = goalOf(journal, year);
-  const valid = isGoalYear(year) && (value === null || isGoalCount(value, kind));
+  const valid = isSummaryYear(year) && (value === null || isGoalCount(value, kind));
   if (!valid || (current?.[kind] ?? null) === value) {
     return journal;
   }
@@ -497,7 +491,7 @@ function readGoals(value: unknown): Record<string, YearGoal> {
   for (const [year, goal] of Object.entries(value)) {
     if (
       !/^\d{4}$/.test(year) ||
-      !isGoalYear(Number(year)) ||
+      !isSummaryYear(Number(year)) ||
       !isPlainObject(goal) ||
       !hasOnlyKeys(goal, GOAL_KINDS) ||
       Object.keys(goal).length === 0

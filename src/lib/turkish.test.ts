@@ -1,5 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { compareTr, formatDateTr, formatPlate, toUpperTr, yearAblative } from './turkish';
+import {
+  compareTr,
+  formatDateTr,
+  formatPlate,
+  numberPossessive,
+  ordinalWord,
+  partitiveDativeWord,
+  toUpperTr,
+  yearAblative,
+  yearGenitive,
+  yearLocative,
+} from './turkish';
 
 describe('formatPlate', () => {
   it('iki haneli yazar', () => {
@@ -52,6 +63,97 @@ describe('yearAblative', () => {
     expect([1920, 1926, 1927, 1923, 1950, 1960, 1970, 1940, 1980, 1990, 1910, 1930, 1900, 2000, 1921, 1929].map(yearAblative)).toEqual([
       "1920'den", "1926'dan", "1927'den", "1923'ten", "1950'den", "1960'tan", "1970'ten", "1940'tan", "1980'den", "1990'dan",
       "1910'dan", "1930'dan", "1900'den", "2000'den", "1921'den", "1929'dan",
+    ]);
+  });
+});
+
+describe('yazıyla sayı', () => {
+  const ones = ['', 'bir', 'iki', 'üç', 'dört', 'beş', 'altı', 'yedi', 'sekiz', 'dokuz'];
+  const tens = ['', 'on', 'yirmi', 'otuz', 'kırk', 'elli', 'altmış', 'yetmiş', 'seksen'];
+  const endings: Record<string, [ordinal: string, dative: string]> = {
+    bir: ['birinci', 'birine'],
+    iki: ['ikinci', 'ikisine'],
+    üç: ['üçüncü', 'üçüne'],
+    dört: ['dördüncü', 'dördüne'],
+    beş: ['beşinci', 'beşine'],
+    altı: ['altıncı', 'altısına'],
+    yedi: ['yedinci', 'yedisine'],
+    sekiz: ['sekizinci', 'sekizine'],
+    dokuz: ['dokuzuncu', 'dokuzuna'],
+    on: ['onuncu', 'onuna'],
+    yirmi: ['yirminci', 'yirmisine'],
+    otuz: ['otuzuncu', 'otuzuna'],
+    kırk: ['kırkıncı', 'kırkına'],
+    elli: ['ellinci', 'ellisine'],
+    altmış: ['altmışıncı', 'altmışına'],
+    yetmiş: ['yetmişinci', 'yetmişine'],
+    seksen: ['sekseninci', 'seksenine'],
+  };
+
+  it('1–81: ek yalnızca son sözcüğe gelir', () => {
+    for (let value = 1; value <= 81; value += 1) {
+      const words = [tens[Math.floor(value / 10)], ones[value % 10]].filter((word) => word !== '');
+      const last = words.pop() ?? '';
+      expect([ordinalWord(value), partitiveDativeWord(value)], String(value)).toEqual(
+        endings[last].map((ending) => [...words, ending].join(' ')),
+      );
+    }
+  });
+
+  it('örnekler', () => {
+    expect([1, 6, 20, 81].map(ordinalWord)).toEqual(['birinci', 'altıncı', 'yirminci', 'seksen birinci']);
+    expect([1, 5, 8, 20, 81].map(partitiveDativeWord)).toEqual(['birine', 'beşine', 'sekizine', 'yirmisine', 'seksen birine']);
+  });
+});
+
+describe('yılın ekleri', () => {
+  it('bulunma ve tamlayan eki, yılın okunuşuna uyar', () => {
+    const expected: [year: number, locative: string, genitive: string][] = [
+      [2021, 'de', 'in'],
+      [2022, 'de', 'nin'],
+      [2023, 'te', 'ün'],
+      [2024, 'te', 'ün'],
+      [2025, 'te', 'in'],
+      [2026, 'da', 'nın'],
+      [2027, 'de', 'nin'],
+      [2028, 'de', 'in'],
+      [2029, 'da', 'un'],
+      [2010, 'da', 'un'],
+      [2020, 'de', 'nin'],
+      [2030, 'da', 'un'],
+      [2040, 'ta', 'ın'],
+      [2050, 'de', 'nin'],
+      [2060, 'ta', 'ın'],
+      [2070, 'te', 'in'],
+      [2080, 'de', 'in'],
+      [2090, 'da', 'ın'],
+      [2000, 'de', 'in'],
+      [1900, 'de', 'ün'],
+      [2100, 'de', 'ün'],
+    ];
+    for (const [year, locative, genitive] of expected) {
+      expect([yearLocative(year), yearGenitive(year)]).toEqual([`${year}'${locative}`, `${year}'${genitive}`]);
+    }
+  });
+
+  it('1900–2100 arasında her yılın eki, yüzyıldan bağımsız son iki basamağına göredir', () => {
+    for (let year = 1900; year <= 2100; year += 1) {
+      expect(yearLocative(year)).toMatch(/^\d{4}'(?:de|da|te|ta)$/);
+      expect(yearGenitive(year)).toMatch(/^\d{4}'n?[ıiuü]n$/);
+      if (year % 100 !== 0) {
+        const sameEnding = 2000 + (year % 100);
+        expect(yearLocative(year).slice(4)).toBe(yearLocative(sameEnding).slice(4));
+        expect(yearGenitive(year).slice(4)).toBe(yearGenitive(sameEnding).slice(4));
+      }
+    }
+  });
+});
+
+describe('numberPossessive', () => {
+  it('0–18: ek, sayının okunuşuna uyar', () => {
+    expect(Array.from({ length: 19 }, (_, value) => numberPossessive(value))).toEqual([
+      "0'ı", "1'i", "2'si", "3'ü", "4'ü", "5'i", "6'sı", "7'si", "8'i", "9'u",
+      "10'u", "11'i", "12'si", "13'ü", "14'ü", "15'i", "16'sı", "17'si", "18'i",
     ]);
   });
 });

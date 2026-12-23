@@ -41,6 +41,9 @@ const PURE_MODULES = [
   '/src/lib/discover.ts',
   '/src/lib/excerpt.ts',
   '/src/lib/itinerary.ts',
+  '/src/lib/journal/stamps.ts',
+  '/src/lib/journal/stats.ts',
+  '/src/lib/journal/years.ts',
   '/src/lib/map/cluster.ts',
   '/src/lib/map/constants.ts',
   '/src/lib/map/corridor.ts',
@@ -126,6 +129,15 @@ describe('konum saklanmaz', () => {
     const paths = Object.keys(sources).filter((path) => /^\/src\/(?:components\/map|lib\/map|screens\/itinerary)\//.test(path));
     expect(paths.length).toBeGreaterThan(15);
     expect(paths.filter((path) => !PURE_MODULES.includes(path) && !/\.testHelper\./.test(path))).toEqual([]);
+  });
+
+  it('pasaport, istatistik ve yıl hesapları ayarları ve ekranları içe aktarmaz', () => {
+    for (const name of ['stamps', 'stats', 'years']) {
+      const path = `/src/lib/journal/${name}.ts`;
+      for (const specifier of importsOf(sources[path])) {
+        expect(specifier, path).not.toMatch(/prefs|appearance|screens|components|react|capacitor|storage|controller/i);
+      }
+    }
   });
 
   it('harita çekirdeği defteri, ayarları ve ekran metinlerini içe aktarmaz', () => {

@@ -61,3 +61,82 @@ export function yearAblative(year: number): string {
   const suffix = ONES_ABLATIVE[year % 10] || TENS_ABLATIVE[Math.floor(year / 10) % 10] || 'den';
   return `${year}'${suffix}`;
 }
+
+// Yazıyla sayılar ve ekli biçimleri: sıra (altıncı), iyelik + yönelme (altısına).
+const ONES_WORDS = [
+  ['', '', ''],
+  ['bir', 'birinci', 'birine'],
+  ['iki', 'ikinci', 'ikisine'],
+  ['üç', 'üçüncü', 'üçüne'],
+  ['dört', 'dördüncü', 'dördüne'],
+  ['beş', 'beşinci', 'beşine'],
+  ['altı', 'altıncı', 'altısına'],
+  ['yedi', 'yedinci', 'yedisine'],
+  ['sekiz', 'sekizinci', 'sekizine'],
+  ['dokuz', 'dokuzuncu', 'dokuzuna'],
+] as const;
+const TENS_WORDS = [
+  ['', '', ''],
+  ['on', 'onuncu', 'onuna'],
+  ['yirmi', 'yirminci', 'yirmisine'],
+  ['otuz', 'otuzuncu', 'otuzuna'],
+  ['kırk', 'kırkıncı', 'kırkına'],
+  ['elli', 'ellinci', 'ellisine'],
+  ['altmış', 'altmışıncı', 'altmışına'],
+  ['yetmiş', 'yetmişinci', 'yetmişine'],
+  ['seksen', 'sekseninci', 'seksenine'],
+  ['doksan', 'doksanıncı', 'doksanına'],
+] as const;
+
+// Ek yalnızca son sözcüğe gelir: 81 → "seksen birinci".
+function numberWords(value: number, form: 1 | 2): string {
+  const tens = TENS_WORDS[Math.floor(value / 10)];
+  const ones = ONES_WORDS[value % 10];
+  return value % 10 === 0 ? tens[form] : `${tens[0]} ${ones[form]}`.trimStart();
+}
+
+// Sıra sayısı, yazıyla (1–99): 6 → "altıncı", 81 → "seksen birinci".
+export function ordinalWord(value: number): string {
+  return numberWords(value, 1);
+}
+
+// “… ilin sekizine”: iyelik ve yönelme ekli sayı, yazıyla (1–99): 8 → "sekizine", 20 → "yirmisine".
+export function partitiveDativeWord(value: number): string {
+  return numberWords(value, 2);
+}
+
+// Rakamla yazılan sayının okunuşundaki son sözcüğe göre ekler; sırasıyla birler ve onlar basamağı.
+const LOCATIVE = [
+  ['', 'de', 'de', 'te', 'te', 'te', 'da', 'de', 'de', 'da'],
+  ['', 'da', 'de', 'da', 'ta', 'de', 'ta', 'te', 'de', 'da'],
+] as const;
+const GENITIVE = [
+  ['', 'in', 'nin', 'ün', 'ün', 'in', 'nın', 'nin', 'in', 'un'],
+  ['', 'un', 'nin', 'un', 'ın', 'nin', 'ın', 'in', 'in', 'ın'],
+] as const;
+const POSSESSIVE = [
+  ['', 'i', 'si', 'ü', 'ü', 'i', 'sı', 'si', 'i', 'u'],
+  ['', 'u', 'si', 'u', 'ı', 'si', 'ı', 'i', 'i', 'ı'],
+] as const;
+
+// Son iki basamağın eki; ikisi de sıfırsa undefined ("yüz" ya da "bin").
+function digitSuffix(value: number, [ones, tens]: readonly (readonly string[])[]): string | undefined {
+  return ones[value % 10] || tens[Math.floor(value / 10) % 10] || undefined;
+}
+
+// Yılı bulunma ekiyle yazar: 2025 → "2025'te", 2026 → "2026'da".
+export function yearLocative(year: number): string {
+  // "yüz" ve "bin" ikisi de 'de alır.
+  return `${year}'${digitSuffix(year, LOCATIVE) ?? 'de'}`;
+}
+
+// Yılı tamlayan ekiyle yazar: 2025 → "2025'in", 2026 → "2026'nın".
+export function yearGenitive(year: number): string {
+  // 2000 "iki bin"in, 1900 ve 2100 "yüz"ün.
+  return `${year}'${digitSuffix(year, GENITIVE) ?? (year % 1000 === 0 ? 'in' : 'ün')}`;
+}
+
+// Rakamla yazılan sayıyı (0–99) iyelik ekiyle yazar: 2 → "2'si", 4 → "4'ü", 0 → "0'ı".
+export function numberPossessive(value: number): string {
+  return `${value}'${digitSuffix(value, POSSESSIVE) ?? 'ı'}`;
+}
