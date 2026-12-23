@@ -1,5 +1,5 @@
 // Defterin React bağlantısı: sağlayıcı ve useJournal kancası (useSyncExternalStore üzerine).
-import { createContext, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { createPlatformJournalStorage } from './capacitorStorage';
 import {
   createJournalController,
@@ -87,6 +87,12 @@ export function useReadableJournal(): Journal | null {
 export function useEditableJournal(): boolean {
   const { status, notice } = useJournal();
   return status === 'ready' && notice !== 'load-failed' && notice !== 'migration-blocked';
+}
+
+// Defteri yalnızca gerektiğinde okuyan işlev: çağıran, defter değişince yeniden çizilmez.
+export function useJournalReader(): () => Journal {
+  const { getState } = useContext(JournalContext);
+  return useCallback(() => getState().journal, [getState]);
 }
 
 export function useJournal(): JournalApi {

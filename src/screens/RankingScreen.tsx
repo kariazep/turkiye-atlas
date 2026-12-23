@@ -5,7 +5,6 @@ import { TEXT_BUTTON } from '../components/sheetClasses';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
 import { useLostFocusRescue } from '../components/useLostFocusRescue';
 import { useTapGuard } from '../components/useTapGuard';
-import { atlasByPlate } from '../data/atlas/index.ts';
 import { provinces } from '../data/provinces';
 import type { VisitedRecord } from '../lib/journal/derived';
 import { ownList } from '../lib/journal/lists';
@@ -16,9 +15,10 @@ import { useEditableJournal, useJournal, useReadableJournal } from '../lib/journ
 import { Link, useNavigation } from '../lib/navigation';
 import { LISTS_ROUTE, type RankingKind, type Route } from '../lib/route';
 import { formatDateTr } from '../lib/turkish';
+import { useAtlas } from '../lib/useAtlas';
 import { strings } from '../strings';
 import { MissingList, Untitled } from './ListScreen';
-import { rankingTitle } from './recordText';
+import { rankingTitle, withOwnMeta } from './recordText';
 
 const text = strings.ranking;
 const now = () => Date.now();
@@ -67,7 +67,7 @@ interface RankingPageProps {
 
 // Soru ya da sonuç. Yerleşen kayıt hemen deftere yazılır; yarıdaki kaydın yanıtları yalnızca bu ekrandadır.
 function RankingPage({ journal, scope, title, upTo }: RankingPageProps) {
-  const source = atlasByPlate;
+  const source = useAtlas();
   const { setRanking, deleteRanking } = useJournal();
   const editable = useEditableJournal();
   const { backTo } = useNavigation();
@@ -184,7 +184,7 @@ function RankingPage({ journal, scope, title, upTo }: RankingPageProps) {
 
 const provinceName = ({ plate }: VisitedRecord) => provinces[plate - 1].name;
 const dateOf = ({ latest: { date } }: VisitedRecord) => (date === undefined ? strings.mark.unknownDate : formatDateTr(date));
-const metaOf = (found: VisitedRecord) => text.recordMeta(provinceName(found), found.rating, dateOf(found));
+const metaOf = (found: VisitedRecord) => withOwnMeta(found.record, text.recordMeta(provinceName(found), found.rating, dateOf(found)));
 
 interface QuestionViewProps {
   question: Question;

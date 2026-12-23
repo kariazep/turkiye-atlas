@@ -2,7 +2,7 @@
 // dışarıdan verilir. Ekran metni içermez.
 import type { AtlasFood, Place } from '../data/atlas/types.ts';
 import { provinces } from '../data/provinces.ts';
-import type { AtlasSource } from './search';
+import type { AtlasFiles } from '../data/atlas/types';
 import { foldTr } from './turkish.ts';
 
 // Bir turdaki soru sayısı.
@@ -81,7 +81,7 @@ function addTo<K, V>(map: Map<K, Set<V>>, key: K, value: V): void {
   }
 }
 
-function buildPool(source: AtlasSource): QuizPool {
+function buildPool(source: AtlasFiles): QuizPool {
   const plates = provinces.map(({ plate }) => plate);
   const files = Object.values(source).sort((a, b) => a.province - b.province);
   // Sözcük → adında o sözcük geçen lezzeti olan iller (tescilsiz lezzetler dahil).
@@ -123,9 +123,9 @@ function buildPool(source: AtlasSource): QuizPool {
 }
 
 // Atlas kaynağı başına bir kez kurulur.
-const cache = new WeakMap<AtlasSource, QuizPool>();
+const cache = new WeakMap<AtlasFiles, QuizPool>();
 
-export function quizPool(source: AtlasSource): QuizPool {
+export function quizPool(source: AtlasFiles): QuizPool {
   let pool = cache.get(source);
   if (!pool) {
     pool = buildPool(source);
@@ -193,7 +193,7 @@ function drawCandidate(
 
 // Yeni tur: 4 lezzet, 4 yer, 2 il biçimi, sırası karışık; yetmeyen türün yerini öteki türler doldurur.
 // plates: gidilen iller; null: bütün Türkiye. Kapsamda QUIZ_MIN_PROVINCES'tan az il varsa undefined.
-export function createRound(source: AtlasSource, plates: ReadonlySet<number> | null, random: Random): QuizRound | undefined {
+export function createRound(source: AtlasFiles, plates: ReadonlySet<number> | null, random: Random): QuizRound | undefined {
   const pool = quizPool(source);
   const used = new Set<number>();
   const candidates: Candidate[] = [];
@@ -220,7 +220,7 @@ export function createRound(source: AtlasSource, plates: ReadonlySet<number> | n
 
 // "Bu soruyu geç": o sıradaki sorunun yerine başka türden bir soru koyar; ötekiler aynı nesnelerdir. Geçilen sorunun
 // ili yeniden kullanılabilir. Uygun kayıt yoksa (atlasın bugünkü içeriğinde olmaz) ya da sıra yanlışsa aynı tur döner.
-export function skipQuestion(source: AtlasSource, round: QuizRound, index: number, random: Random): QuizRound {
+export function skipQuestion(source: AtlasFiles, round: QuizRound, index: number, random: Random): QuizRound {
   const skipped = round.questions[index];
   if (!skipped) {
     return round;

@@ -156,7 +156,7 @@ describe('giriş', () => {
   it('“Gittiğim iller” 9 ilde pasiftir ve nedeni yazar, 10 ilde açıktır; il sayısı Defterim’dekidir', async () => {
     for (const count of [9, 10]) {
       const journal = visitedIn(count);
-      expect(journalCounters(journal).provinces).toBe(count);
+      expect(journalCounters(journal, atlasByPlate).provinces).toBe(count);
       await start({ journal });
       expect(target('Gittiğim iller').attributes.has('disabled'), String(count)).toBe(count === 9);
       expect(texts('P').includes('Gittiğin il 10 olunca açılır.'), String(count)).toBe(count === 9);

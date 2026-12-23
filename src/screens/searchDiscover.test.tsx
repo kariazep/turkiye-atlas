@@ -15,6 +15,7 @@ import { SearchProvider, createSearchStore } from '../lib/searchState';
 import { strings } from '../strings';
 import { fromFake, nameProblems, textProblems, touchProblems, widthProblems } from './a11yRules.testHelper';
 import { Lucky } from './search/Discover';
+import { atlasByPlate } from '../data/atlas/index.ts';
 import { SearchScreen } from './SearchScreen';
 
 const ARA = '#/ara';
@@ -33,7 +34,7 @@ const HINT = 'Gitmediğin rastgele bir kaydı açar.';
 const visit = (journal: Journal, { type, record }: DiscoverRecord) => addVisit(journal, type, record.id, '2026-10-01');
 const routeOf = ({ type, plate, record }: DiscoverRecord): Route => ({ name: 'record', plate, type, id: record.id });
 const hashOf = (record: DiscoverRecord) => formatRoute(routeOf(record));
-const [JULY_FIRST] = recordsOfMonth(JULY + 1);
+const [JULY_FIRST] = recordsOfMonth(JULY + 1, atlasByPlate);
 
 let cleanup: (() => void)[] = [];
 
@@ -144,7 +145,7 @@ describe('Ara, yazmadan önce: “Bu ay”', () => {
   });
 
   it('satırlar sonuç listesindeki Ara satırının aynısıdır: adlı simge, ek bilgi, daire; etiket ve ek satır yok', async () => {
-    const [first] = recordsOfMonth(JULY + 1);
+    const [first] = recordsOfMonth(JULY + 1, atlasByPlate);
     open(JULY, visit(visit(EMPTY_JOURNAL, first), first));
     expect(rows().map((row) => line(row, 'truncate'))).toEqual([`${REAL.julyMetas[0]} · 2 kez`, ...REAL.julyMetas.slice(1)]);
     // Aynı kaydın iki listedeki çizimi, öğe öğe.
@@ -179,7 +180,7 @@ describe('Ara, yazmadan önce: “Bu ay”', () => {
     open(JULY);
     expect(page.activeElement).toBe(input());
     await tap(rows()[0].querySelector('a') as FakeNode);
-    expect(heading()).toBe(hashOf(recordsOfMonth(JULY + 1)[0]));
+    expect(heading()).toBe(hashOf(recordsOfMonth(JULY + 1, atlasByPlate)[0]));
     await browserBack(ARA);
     expect(names()).toEqual(REAL.july);
     expect(page.activeElement).toBe(page.body);
@@ -221,12 +222,12 @@ describe('işaret sayfasındaki “Kaydı aç”', () => {
 
 describe('Ara, yazmadan önce: “Şansıma”', () => {
   it.each([0, 0.42, 0.999999])('rastgele sayı %d: seçilen gidilmemiş kaydın sayfası açılır', async (random) => {
-    const [first, second] = discoverCandidates();
+    const [first, second] = discoverCandidates(atlasByPlate);
     // İlk aday gidilmiş, ikincisi istek listesinde: 0 ikinciyi verir.
     const journal = setWish(visit(EMPTY_JOURNAL, first), second.type, second.record.id, true, '2026-12-01');
     open(DECEMBER, journal, <Lucky random={() => random} />);
     await tap(lucky());
-    const chosen = randomUnvisited(journal, random) as DiscoverRecord;
+    const chosen = randomUnvisited(journal, random, atlasByPlate) as DiscoverRecord;
     expect(heading()).toBe(hashOf(chosen));
     if (random === 0) {
       expect(chosen).toBe(second);
@@ -250,7 +251,7 @@ describe('Ara, yazmadan önce: “Şansıma”', () => {
   });
 
   it('hepsi gidilmişse düğme ve açıklaması çizilmez; son aday kalınca yine vardır', () => {
-    const [last, ...rest] = discoverCandidates();
+    const [last, ...rest] = discoverCandidates(atlasByPlate);
     const almost = rest.reduce(visit, EMPTY_JOURNAL);
     open(DECEMBER, almost);
     expect(lucky()).toBeDefined();
@@ -265,7 +266,7 @@ describe('Ara, yazmadan önce: “Şansıma”', () => {
     vi.spyOn(Math, 'random').mockReturnValue(0);
     open(DECEMBER);
     await tap(lucky());
-    const [first] = discoverCandidates();
+    const [first] = discoverCandidates(atlasByPlate);
     expect(heading()).toBe(hashOf(first));
     expect(push.mock.calls.map(([, , hash]) => hash)).toEqual([hashOf(first)]);
     await browserBack(ARA);

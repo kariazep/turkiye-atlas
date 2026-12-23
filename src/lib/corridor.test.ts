@@ -1,5 +1,6 @@
 // Yol üstü: il zinciri, güzergâha uzaklık, kayıtların seçimi, il grupları ve sıra.
 import { describe, expect, it } from 'vitest';
+import { atlasByPlate } from '../data/atlas/index.ts';
 import { recordsByDistance } from '../data/atlas/nearby';
 import { centerOf, neighborsOf } from '../data/provinceGraph';
 import { provinces } from '../data/provinces';
@@ -160,7 +161,7 @@ describe('güzergâha uzaklık', () => {
 describe('kayıtların seçimi', () => {
   it('yakınlık büyüdükçe küme yalnızca genişler; sayılar bilinen güzergâhlarda sabittir', () => {
     for (const { chain, counts } of [EAST, WEST, THRACE]) {
-      const found = NEAR_OPTIONS.map((nearKm) => corridorRecords(chain, nearKm));
+      const found = NEAR_OPTIONS.map((nearKm) => corridorRecords(chain, nearKm, atlasByPlate));
       expect(Object.fromEntries(NEAR_OPTIONS.map((nearKm, index) => [nearKm, found[index].length]))).toEqual(counts);
       for (const [index, items] of found.entries()) {
         expect(items.every(({ offKm }) => offKm <= NEAR_OPTIONS[index])).toBe(true);
@@ -170,17 +171,17 @@ describe('kayıtların seçimi', () => {
   });
 
   it('seçili yakınlığa eşit uzaklıktaki kayıt da girer; adaylar Yakınımda\'nınkidir', () => {
-    const everything = corridorRecords(EAST.chain, Infinity);
-    expect(keysOf(everything)).toEqual(new Set(recordsByDistance(centerOf(ELAZIG)).map(({ entry }) => entry.record.id)));
+    const everything = corridorRecords(EAST.chain, Infinity, atlasByPlate);
+    expect(keysOf(everything)).toEqual(new Set(recordsByDistance(centerOf(ELAZIG), atlasByPlate).map(({ entry }) => entry.record.id)));
     const item = everything.find(({ offKm }) => offKm > 10) as CorridorItem;
-    expect(keysOf(corridorRecords(EAST.chain, item.offKm))).toContain(item.entry.record.id);
-    expect(keysOf(corridorRecords(EAST.chain, item.offKm - 1e-9))).not.toContain(item.entry.record.id);
+    expect(keysOf(corridorRecords(EAST.chain, item.offKm, atlasByPlate))).toContain(item.entry.record.id);
+    expect(keysOf(corridorRecords(EAST.chain, item.offKm - 1e-9, atlasByPlate))).not.toContain(item.entry.record.id);
   });
 });
 
 describe('il grupları ve sıra', () => {
   it('gruplar ilk kaydının yerine, kayıtlar yerine ve adına göre sıralıdır; her kayıt kendi ilindedir', () => {
-    const items = corridorRecords(EAST.chain, 50);
+    const items = corridorRecords(EAST.chain, 50, atlasByPlate);
     const groups = groupByProvince(items);
     expect(groups.flatMap((group) => group.items)).toHaveLength(items.length);
     const starts = groups.map((group) => Math.min(...group.items.map(({ alongKm }) => alongKm)));
@@ -198,7 +199,7 @@ describe('il grupları ve sıra', () => {
   it('en kalabalık örnekte zincir, seçim ve sıralama birlikte 30 ms\'nin altındadır', () => {
     const times = Array.from({ length: 9 }, () => {
       const start = performance.now();
-      groupByProvince(corridorRecords(suggestChain(ISTANBUL, ANTALYA), 50));
+      groupByProvince(corridorRecords(suggestChain(ISTANBUL, ANTALYA), 50, atlasByPlate));
       return performance.now() - start;
     });
     // Ortanca: aynı anda koşan testlerin duraklatması sayılmaz.
@@ -206,7 +207,7 @@ describe('il grupları ve sıra', () => {
   });
 
   it('aynı yerdeki kayıtlar ada göre sıralanır; verilen dizi değişmez', () => {
-    const [first] = corridorRecords(EAST.chain, 10);
+    const [first] = corridorRecords(EAST.chain, 10, atlasByPlate);
     const named = (name: string, alongKm: number): CorridorItem => ({
       ...first,
       alongKm,

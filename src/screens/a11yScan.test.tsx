@@ -111,7 +111,7 @@ afterAll(() => {
 
 const elazig = provinces[22] as Province;
 const adana = provinces[0] as Province;
-const atlas = getAtlas(23) as AtlasFile;
+const atlas = getAtlas(23, atlasByPlate) as AtlasFile;
 const PLACE = '23-harput-kalesi';
 const FOOD = '23-harput-koftesi';
 const SHOP = '23-elazig-kapali-carsi';
@@ -264,22 +264,23 @@ const rotam = (stops: readonly string[], world?: World) =>
 const ROTAM: Case[] = [
   ['boş', rotam([])],
   ['altı durak, biri gidilmiş', rotam(FROM_FIRST)],
-  ['on bir durak', rotam([...stopIndex().keys()].slice(0, 11), { journal: emptyJournal })],
+  ['on bir durak', rotam([...stopIndex(atlasByPlate).keys()].slice(0, 11), { journal: emptyJournal })],
   ['harita', rotam(FROM_FIRST, { itineraryMap: true })],
 ];
+const ownRoute = () => [`yer:${LOCATED}`, ...FROM_FIRST];
 // Durak seçimi sayfası ekranın üstünde çizilir; istek listesinde konumlu bir yer ve bir lezzet vardır.
 const stopSheet = (keys: readonly string[], world?: World) =>
   draw(
     <>
       <ItineraryScreen />
-      <StopSheet stops={[...stopIndex().values()].filter(({ key }) => keys.includes(key))} onAdd={() => {}} onRemove={() => {}} onClosing={() => {}} onClosed={() => {}} />
+      <StopSheet stops={[...stopIndex(atlasByPlate).values()].filter(({ key }) => keys.includes(key))} onAdd={() => {}} onRemove={() => {}} onClosing={() => {}} onClosed={() => {}} />
     </>,
     { prefs: EMPTY_PREFS, ...world },
   );
 const STOP_SHEETS: Case[] = [
   ['rota boş', stopSheet([])],
   ['altı durak', stopSheet(FROM_FIRST)],
-  ['rota dolu', stopSheet([...stopIndex().keys()].slice(0, 30))],
+  ['rota dolu', stopSheet([...stopIndex(atlasByPlate).keys()].slice(0, 30))],
   ['istek yok', stopSheet([], { journal: emptyJournal })],
 ];
 
@@ -394,6 +395,30 @@ const ownJournal = readyState({
   entries: { ...full.entries, [`yer:${OWN_ID}`]: { visits: [{ date: '2026-10-05' }, {}] } },
 });
 const TARGET = { type: 'yer', id: OWN_ID } as const;
+// Bütün ekranlarda görünsün diye üç kendi yer: konumlu, istekli ve bölünemeyen adlı; konumsuz ve ilçesiz; hiçbir atlas
+// kaydına gidilmemiş ilde.
+const [LOCATED, UNLOCATED, ALONE] = ['kmja3kc01', 'kmja3kc02', 'kmja3kc03'];
+const mixedState = (patch: Partial<Journal> = {}, notice?: JournalNotice) =>
+  readyState(
+    {
+      ...listsJournal().journal,
+      own: {
+        [`yer:${LOCATED}`]: { name: 'x'.repeat(80), province: 23, district: 'Elâzığ Merkez', kind: 'kale', lat: 38.7, lon: 39.25, note: 'y'.repeat(500) },
+        [`mekan:${UNLOCATED}`]: { name: 'Köşedeki fırın', province: 23 },
+        [`yer:${ALONE}`]: { name: 'Sahildeki bank', province: 42 },
+      },
+      entries: {
+        ...full.entries,
+        [`yer:${LOCATED}`]: { wish: '2026-10-07' },
+        [`mekan:${UNLOCATED}`]: { visits: [{ date: '2025-07-15' }, {}] },
+        [`yer:${ALONE}`]: { visits: [{ date: '2026-10-06', rating: 5 }] },
+      },
+      ...patch,
+    },
+    notice,
+  );
+const mixed = mixedState();
+const konya = provinces[41] as Province;
 interface OwnFormWorld {
   target?: typeof TARGET;
   draft?: Partial<OwnFormValues>;
@@ -551,6 +576,7 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ['süzgeçli', draw(<NearbyScreen />, { location: located({ filters: { kind: 'mekan', status: 'unvisited' } }) })],
     ['süzgeçle boş', draw(<NearbyScreen />, { journal: emptyJournal, location: located({ filters: { kind: 'all', status: 'wished' } }) })],
     ['yarıçapta kayıt yok', draw(<NearbyScreen />, { location: located({}, 0, 0) })],
+    ['kendi yerinle', draw(<NearbyScreen />, { journal: mixed, location: located() })],
   ],
   provinces: [['liste', draw(<ProvincesScreen />)]],
   map: [
@@ -560,12 +586,19 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ['il ve komşuları', draw(<MapScreen />, { mapProvince: 23 })],
     ['il ve komşuları, boş defter', draw(<MapScreen />, { journal: emptyJournal, mapProvince: 77 })],
   ],
-  itinerary: ROTAM,
+  itinerary: [
+    ...ROTAM,
+    ['kendi yerin durakta', rotam(ownRoute(), { journal: mixed })],
+    ['okunamayan defter', rotam(ownRoute(), { journal: readyState(EMPTY_JOURNAL, 'load-failed') })],
+    ['okunamayan defter, harita', rotam(FROM_FIRST, { journal: readyState(EMPTY_JOURNAL, 'load-failed'), itineraryMap: true })],
+    ['okunamayan defter, bilinen durak yok', rotam([`yer:${LOCATED}`], { journal: readyState(EMPTY_JOURNAL, 'load-failed') })],
+  ],
   corridor: [
     ['seçimsiz', draw(<CorridorScreen />)],
     ['sonuçlu', draw(<CorridorScreen />, { corridor: CORRIDOR })],
     ['süzgeçle sonuçsuz', draw(<CorridorScreen />, { journal: emptyJournal, corridor: { ...CORRIDOR, filters: { kind: 'all', status: 'wished' } } })],
     ['harita', draw(<CorridorScreen />, { corridor: { ...CORRIDOR, view: 'map' } })],
+    ['kendi yerinle', draw(<CorridorScreen />, { journal: mixed, corridor: CORRIDOR })],
   ],
   journal: [
     ['Gittiklerim', draw(<JournalScreen />)],
@@ -590,6 +623,8 @@ const SCREENS: Record<Route['name'], Case[]> = {
       draw(sampleScreen, { journal: sampleJournal, prefs: LARGEST }),
     ],
     ['bugün geçmişte, fazlası', draw(sampleScreen, { journal: pastDays })],
+    ['kendi yerinle', draw(<JournalScreen />, { journal: mixed })],
+    ['kendi yerinle, İstediklerim', draw(<JournalScreen />, { journal: mixed, view: 'wished' })],
   ],
   passport: [
     ['dolu', draw(<PassportScreen />, { journal: sampleJournal })],
@@ -608,6 +643,7 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ['yalnızca tarihsiz ziyaretler', passportOf(23, undatedJournal)],
     ['başlanmış', passportOf(6)],
     ['kaydı olmayan', passportOf(42)],
+    ['yalnızca kendi yerin', passportOf(42, mixed)],
     ...UNREAD.map(([state, journal]): Case => [state, passportOf(27, journal)]),
   ],
   stats: [
@@ -624,6 +660,7 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ['bu yıl, boş', yearOf(2026, emptyJournal)],
     ['geçmiş yıl', yearOf(2025)],
     ['gelecek yıl', yearOf(2027, yearJournal)],
+    ['kendi yerinle', yearOf(2026, mixed)],
     ...UNREAD.map(([state, journal]): Case => [state, yearOf(2026, journal)]),
     ['hedef sayfası', openSheet(yearScreen(2026), yearJournal)],
     ['hedef sayfası, hedefsiz', openSheet(yearScreen(2026), emptyJournal)],
@@ -658,7 +695,11 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ['boş', listOf(EMPTY_LIST)],
     ['Tekrar giderim', listOf('tekrar')],
     ['boş Tekrar giderim', listOf('tekrar', emptyJournal)],
-    ['bulunamadı', listOf('kendi-yerlerin')],
+    ['bulunamadı', listOf('lyoktur00')],
+    ['Kendi yerlerin', listOf('kendi-yerlerin', mixed)],
+    ['boş Kendi yerlerin', listOf('kendi-yerlerin', emptyJournal)],
+    ['Kendi yerlerin, kaydetme kapalı', listOf('kendi-yerlerin', mixedState({}, 'migration-blocked'))],
+    ...UNREAD.map(([state, journal]): Case => [`Kendi yerlerin, ${state}`, listOf('kendi-yerlerin', journal)]),
     ['kaydetme kapalı', listOf(LIST, listsJournal({}, 'migration-blocked'))],
     ...UNREAD.map(([state, journal]): Case => [state, listOf(LIST, journal)]),
     ...UNREAD.map(([state, journal]): Case => [`Tekrar giderim, ${state}`, listOf('tekrar', journal)]),
@@ -721,6 +762,7 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ],
     ['sonuç grupları', draw(<SearchScreen />, { search: { query: 'palu', filters: { province: 23 } } })],
     ['metninde geçenler', draw(<SearchScreen />, { search: { query: 'köfte', filters: { province: 23 } } })],
+    ['kendi yerin sonuçta', draw(<SearchScreen />, { journal: mixed, location: located(), search: { query: 'fırın', sort: 'distance' } })],
     ['daha göster', draw(<SearchScreen />, { location: located(), search: { sort: 'distance', filters: { kind: 'yer' } } })],
   ],
   settings: [
@@ -754,6 +796,9 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ]),
     ['damga satırı, yalnızca tarihsiz ziyaretler', draw(<ProvinceScreen province={elazig} section="mekanlar" />, { journal: undatedJournal })],
     ...PROVINCE_MAPS.map(([state, root]): Case => [`harita, ${state}`, root]),
+    ['kendi yerinle', draw(<ProvinceScreen province={elazig} section="gezilecek" />, { journal: mixed, location: located() })],
+    ['kendi yerinle, ilçeye göre', draw(<ProvinceScreen province={elazig} section="mekanlar" />, { journal: mixed })],
+    ['yalnızca kendi yerine gidilmiş il', draw(<ProvinceScreen province={konya} section="gezilecek" />, { journal: mixed })],
   ],
   record: [
     ['yer, gidilmiş', record('yer', PLACE, { location: located() })],
@@ -766,6 +811,9 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ['mekân, yeme içme', record('mekan', VENUE.id)],
     ['mekân, satış', record('mekan', SHOP)],
     ['kendi yerin', record('yer', OWN_ID, { journal: ownJournal })],
+    ['kendi yerin, konumlu', record('yer', LOCATED, { journal: mixed, location: located() })],
+    ['kendi yerin, konumsuz mekân', record('mekan', UNLOCATED, { journal: mixed, location: located() })],
+    ['kendi yerin, kaydetme kapalı', record('yer', LOCATED, { journal: mixedState({}, 'migration-blocked') })],
     ['kendi yerin, yükleniyor', record('yer', OWN_ID, { journal: LOADING_STATE })],
     ['listeleriyle', record('yer', PLACE, { journal: listsJournal() })],
     ['bulunamadı', record('yer', 'yok')],
@@ -785,6 +833,8 @@ const SHEETS: Case[] = [
   ['gidilmiş kayıt', draw(<JournalScreen />, { sheet: { type: 'yer', id: PLACE } })],
   ['yeni ziyaret formu', draw(<JournalScreen />, { sheet: formOf('yer', PLACE, true) })],
   ['tarihsiz kayıt', draw(<JournalScreen />, { journal: undatedJournal, sheet: { type: 'yer', id: PLACE } })],
+  ['kendi yerin', draw(<JournalScreen />, { journal: mixed, sheet: { type: 'yer', id: LOCATED } })],
+  ['kendi yerin, form', draw(<JournalScreen />, { journal: mixed, sheet: { type: 'mekan', id: UNLOCATED, form: { index: 0, isNew: true } } })],
   ['tarihsiz ziyaretin formu', draw(<JournalScreen />, { journal: undatedJournal, sheet: formOf('yer', PLACE, false) })],
   [
     'lezzet formu, mekân kutusuyla',
@@ -830,7 +880,7 @@ function openFilterSheet(filters: Partial<AtlasFilters>): Element {
 }
 
 // Bugünkü veride karşılığı olmayan çipler de görünür: örnek kapsam, sayfanın kendisi Ara'nın üstünde çizilir.
-const REAL_SCOPE = filterScope(23, 7);
+const REAL_SCOPE = filterScope(23, 7, atlasByPlate);
 const WIDE_SCOPE: FilterScope = {
   ...REAL_SCOPE,
   visible: {
@@ -1205,7 +1255,19 @@ describe('taranan ekranlar', () => {
     for (const [state] of OWN_FORMS) {
       expect(paragraphs(state), state).toContain(point.storage);
     }
-    expect(texts('record: kendi yerin', 'h2')).toEqual([mark.sectionLabel]);
+    expect(texts('record: kendi yerin', 'h2')).toEqual([mark.sectionLabel, strings.lists.sectionLabel, strings.record.nearbyLabel]);
+    expect(texts('record: kendi yerin, konumlu', 'a')).toEqual(expect.arrayContaining([ownText.edit, strings.record.openInMaps, strings.record.directions]));
+    expect(texts('record: kendi yerin, konumsuz mekân', 'a')).not.toContain(strings.record.openInMaps);
+    expect(texts('record: kendi yerin, kaydetme kapalı', 'a')).not.toContain(ownText.edit);
+    // Her listede kendi yerin yazıyla da ayrılır.
+    for (const state of ['nearby', 'corridor', 'journal', 'year', 'province', 'itinerary'].map((name) => `${name}: kendi yerin${name === 'itinerary' ? ' durakta' : 'le'}`)) {
+      expect(texts(state, 'span').some((line) => line.startsWith(`${ownText.tag} · `)), state).toBe(true);
+    }
+    expect(texts('province: yalnızca kendi yerine gidilmiş il', 'a')).toContain(ownText.add);
+    expect(texts('search: kendi yerin sonuçta', 'a')).toContain(ownText.addFromSearch);
+    expect(texts('list: boş Kendi yerlerin', 'p')).toContain(strings.lists.ownPlacesEmpty);
+    expect(texts('list: Kendi yerlerin, kaydetme kapalı', 'a')).not.toContain(ownText.add);
+    expect(texts('itinerary: okunamayan defter', 'button').filter((name) => !['', strings.viewToggle.list, strings.viewToggle.map].includes(name))).toEqual([]);
     expect(texts('record: kendi yerin, yükleniyor', 'h1')).toEqual([ownText.unnamed]);
   });
 
@@ -1216,6 +1278,7 @@ describe('taranan ekranlar', () => {
       `${'x'.repeat(40)}1 kayıt · Elazığ`,
       'Bayramda gidilecekBoş',
       'Tekrar giderim1 kayıt · “Evet” dediklerin',
+      'Kendi yerlerinBoş',
     ]);
     expect(texts('lists: kendi listen yok', 'p')).toContain(text.empty);
     expect(texts('lists: 50 liste', 'p')).toContain(text.limit(50));

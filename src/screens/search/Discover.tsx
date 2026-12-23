@@ -1,5 +1,6 @@
 import type { RefObject } from 'react';
 import { LabelLine } from '../../components/Screen';
+import { atlasByPlate } from '../../data/atlas/index.ts';
 import { randomUnvisited, recordsOfMonth } from '../../lib/discover';
 import { todayIso } from '../../lib/journal/model';
 import { useJournal } from '../../lib/journal/react';
@@ -15,7 +16,7 @@ const MONTH_ROWS = 3;
 export function ThisMonth({ filtersButtonRef }: { filtersButtonRef: RefObject<HTMLButtonElement | null> }) {
   const { setPractical } = useSearch();
   const month = monthOf(todayIso(new Date()));
-  const records = recordsOfMonth(month);
+  const records = recordsOfMonth(month, atlasByPlate);
   if (records.length === 0) {
     return null;
   }
@@ -57,11 +58,11 @@ export function ThisMonth({ filtersButtonRef }: { filtersButtonRef: RefObject<HT
 export function Lucky({ random = Math.random }: { random?: () => number }) {
   const { status, journal } = useJournal();
   const { navigate } = useNavigation();
-  if (randomUnvisited(journal, 0) === undefined) {
+  if (randomUnvisited(journal, 0, atlasByPlate) === undefined) {
     return null;
   }
   const openRandom = () => {
-    const chosen = randomUnvisited(journal, random());
+    const chosen = randomUnvisited(journal, random(), atlasByPlate);
     if (chosen) {
       navigate({ name: 'record', plate: chosen.plate, type: chosen.type, id: chosen.record.id });
     }

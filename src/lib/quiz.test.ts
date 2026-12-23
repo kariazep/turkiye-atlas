@@ -1,7 +1,7 @@
 // Yarışma: havuz kuralları, tur üretimi, gidilen iller, soruyu geçme.
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { atlasByPlate } from '../data/atlas/index';
-import type { AtlasFile, AtlasFood, AtlasPlace } from '../data/atlas/types';
+import type { AtlasFiles, AtlasFile, AtlasFood, AtlasPlace } from '../data/atlas/types';
 import { provinces } from '../data/provinces';
 import {
   createRound,
@@ -14,7 +14,6 @@ import {
   type QuizRound,
   type Random,
 } from './quiz';
-import type { AtlasSource } from './search';
 import { foldTr } from './turkish';
 
 // İçerik büyüyünce düşmesin diye yalnızca alt sınırlar.
@@ -34,7 +33,7 @@ function seeded(seed: number): Random {
   };
 }
 
-function roundOf(source: AtlasSource, plates: ReadonlySet<number> | null, random: Random): QuizRound {
+function roundOf(source: AtlasFiles, plates: ReadonlySet<number> | null, random: Random): QuizRound {
   const round = createRound(source, plates, random);
   if (!round) {
     throw new Error('Tur kurulamadı');
@@ -62,7 +61,7 @@ function brokenRule({ plates, questions }: QuizRound): string | null {
 // Uydurma küçük atlas: yalnızca yarışmanın okuduğu alanlar doludur.
 const food = (name: string, extra: Partial<AtlasFood> = {}) => ({ id: name, name, registered: true, ...extra }) as AtlasFood;
 const place = (name: string, extra: Partial<AtlasPlace> = {}) => ({ id: name, name, ...extra }) as AtlasPlace;
-function atlasOf(files: Record<number, { foods?: AtlasFood[]; places?: AtlasPlace[] }>): AtlasSource {
+function atlasOf(files: Record<number, { foods?: AtlasFood[]; places?: AtlasPlace[] }>): AtlasFiles {
   return Object.fromEntries(
     Object.entries(files).map(([plate, { foods = [], places = [] }]) => [
       plate,

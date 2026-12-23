@@ -11,6 +11,7 @@ import { useJournal } from '../../lib/journal/react';
 import { Link } from '../../lib/navigation';
 import type { RecordType } from '../../lib/route';
 import { formatDateTr } from '../../lib/turkish';
+import { useAtlas } from '../../lib/useAtlas';
 import { visitDateText } from '../../lib/visitDate';
 import { strings } from '../../strings';
 
@@ -146,7 +147,8 @@ function Visits({ type, id, isArmed }: GuardedProps) {
 // Atlasta bulunmayan mekân kimliği yazılmaz, ziyaret yine görünür.
 function VisitRow({ visit, onOpen }: { visit: Visit; onOpen: () => void }) {
   const { where } = visit;
-  const venue = where && 'venue' in where ? locateRecord('mekan', where.venue) : undefined;
+  const source = useAtlas();
+  const venue = where && 'venue' in where ? locateRecord('mekan', where.venue, source) : undefined;
   const details = [where && 'text' in where ? where.text : undefined, visit.with].filter((part) => part !== undefined).join(strings.separator);
   return (
     <li className="border-b border-divider">
@@ -215,7 +217,7 @@ function AgainQuestion({ type, id }: RecordProps) {
 function Tastings({ venueId }: { venueId: string }) {
   const { journal } = useJournal();
   const headingId = useId();
-  const tastings = venueTastings(journal, venueId);
+  const tastings = venueTastings(journal, venueId, useAtlas());
   if (tastings.length === 0) {
     return null;
   }

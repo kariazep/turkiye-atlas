@@ -20,6 +20,7 @@ function importsOf(code: string): string[] {
 
 // Konum katmanını içe aktarmayan modüller ve ekranlar; konum gerekiyorsa işleve dışarıdan verilir.
 const PURE_MODULES = [
+  '/src/components/AddOwnLink.tsx',
   '/src/components/BarRow.tsx',
   '/src/components/BottomSheet.tsx',
   '/src/components/CelebrationSheet.tsx',
@@ -98,6 +99,7 @@ const PURE_MODULES = [
   '/src/lib/searchCore.ts',
   '/src/lib/searchFilters.ts',
   '/src/lib/stampGeometry.ts',
+  '/src/lib/useAtlas.ts',
   '/src/lib/useToday.ts',
   '/src/lib/visitDate.ts',
   '/src/screens/ListScreen.tsx',
@@ -126,6 +128,7 @@ const PURE_MODULES = [
   '/src/screens/trips/TripBody.tsx',
   '/src/screens/trips/TripNotFound.tsx',
   '/src/screens/trips/tripText.ts',
+  '/src/screens/record/MapsButtons.tsx',
   '/src/screens/record/OwnRecord.tsx',
   '/src/screens/quiz/ProvinceShape.tsx',
   '/src/screens/year/GoalSheet.tsx',

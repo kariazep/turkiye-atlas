@@ -1,6 +1,5 @@
 // Ara'nın çekirdeği: adda, ilçede, kayıt metninde ve kaynak adında arama ile sıralama. Saf işlevlerdir; yalnızca
 // telefondaki atlası ve defteri okur. Ay ve konum dışarıdan verilir.
-import { atlasByPlate } from '../data/atlas/index.ts';
 import { PRIORITIES } from '../data/atlas/types.ts';
 import { provinces as allProvinces, type Province } from '../data/provinces';
 import { distanceKm, type Coordinates } from './distance';
@@ -152,7 +151,7 @@ export function searchAtlas(
   filters: AtlasFilters,
   journal: Journal,
   month: number,
-  source: AtlasSource = atlasByPlate,
+  source: AtlasSource,
 ): SearchResult[] {
   const words = queryWords(query);
   const results: SearchResult[] = [];

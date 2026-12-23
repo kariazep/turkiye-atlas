@@ -9,7 +9,6 @@ import { useDistrictMaps } from '../components/map/useDistrictMaps';
 import { Picker } from '../components/Picker';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
 import { useTapGuard } from '../components/useTapGuard';
-import { atlasFor } from '../data/atlas/merged';
 import { PLACE_KINDS } from '../data/atlas/types';
 import { provinces } from '../data/provinces';
 import { formatCoordinates, roundCoordinates } from '../lib/coordinates';
@@ -30,6 +29,7 @@ import { NEW_PLACE, useOwnDrafts } from '../lib/ownDrafts';
 import { EMPTY_OWN_FORM, ownFormOf, ownInfo, pointMismatch, pointOf, readPoint, sameNamedRecord, type OwnFormValues } from '../lib/ownForm';
 import { JOURNAL_ROUTE, sectionForType, type OwnType, type Route } from '../lib/route';
 import { compareTr } from '../lib/turkish';
+import { useAtlas } from '../lib/useAtlas';
 import { strings } from '../strings';
 
 const text = strings.ownPlace;
@@ -103,6 +103,7 @@ function OwnPlaceForm({ journal, target, own }: OwnPlaceFormProps) {
   const { createOwn, updateOwn, deleteOwn } = useJournal();
   const { navigate, back, backTo } = useNavigation();
   const { prefill, drafts, edit, discard } = useOwnDrafts();
+  const source = useAtlas();
   const { status: locationStatus, requestFresh } = useLocation();
 
   const draftKey = target ? entryKey(target.type, target.id) : NEW_PLACE;
@@ -212,7 +213,7 @@ function OwnPlaceForm({ journal, target, own }: OwnPlaceFormProps) {
   // Listede olmayan kayıtlı ilçe (ör. çizim okunamadı) sessizce silinmesin.
   const districtOptions = values.district === '' || districts.includes(values.district) ? districts : [values.district, ...districts];
 
-  const twin = sameNamedRecord(atlasFor(journal), values, target ? draftKey : null);
+  const twin = sameNamedRecord(source, values, target ? draftKey : null);
   const reading = readPoint(values);
   const point = pointOf(reading);
   const problem = reading && 'error' in reading ? text.point.errors[reading.error] : null;

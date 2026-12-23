@@ -1,6 +1,5 @@
 // Kayıt sayfasının bağları: kaydın en yakın komşuları ve aynı ilçedeki öteki kayıtların sayısı (saf işlev).
 // Uzaklık kayıttan kayda ölçülür; kullanıcının konumu bu hesaba girmez.
-import { atlasByPlate } from './index.ts';
 import { nearbyRecords, type NearbyItem, type NearbyRecord } from './nearby.ts';
 import type { AtlasSource } from './types.ts';
 
@@ -20,7 +19,7 @@ const NOT_ONE_DISTRICT = /[,/()]/;
 
 export function relatedRecords(
   { type, plate, record }: NearbyRecord,
-  source: AtlasSource = atlasByPlate,
+  source: AtlasSource,
 ): RelatedRecords {
   const { lat, lon, district } = record;
   const neighbors =

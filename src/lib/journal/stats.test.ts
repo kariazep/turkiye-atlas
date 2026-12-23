@@ -13,22 +13,22 @@ const text = (rows: readonly Share<string>[]) => rows.map(({ key, count, total }
 // Bütün hesaplar, ekranların isteyeceği gibi.
 function everything(journal: Journal) {
   return {
-    stamps: stampSummary(journal),
-    province: provinceStamp(journal, ELAZIG),
-    history: provinceHistory(journal, ELAZIG),
-    years: yearSummaries(journal),
-    year: yearSummary(journal, 2026),
-    chips: yearChips(journal, SAMPLE_TODAY),
-    past: onThisDay(journal, SAMPLE_TODAY),
-    stats: journalStats(journal),
+    stamps: stampSummary(journal, atlasByPlate),
+    province: provinceStamp(journal, ELAZIG, atlasByPlate),
+    history: provinceHistory(journal, ELAZIG, atlasByPlate),
+    years: yearSummaries(journal, atlasByPlate, atlasByPlate),
+    year: yearSummary(journal, 2026, atlasByPlate, atlasByPlate),
+    chips: yearChips(journal, SAMPLE_TODAY, atlasByPlate),
+    past: onThisDay(journal, SAMPLE_TODAY, atlasByPlate),
+    stats: journalStats(journal, atlasByPlate, atlasByPlate),
   };
 }
 
 describe('örnek defterin istatistiği', () => {
-  const stats = journalStats(SAMPLE_JOURNAL);
+  const stats = journalStats(SAMPLE_JOURNAL, atlasByPlate, atlasByPlate);
 
   it('113 kayıt, 15 il; tarihi bilinmeyen 8 yer, 7 lezzet, 1 mekân', () => {
-    expect(journalCounters(SAMPLE_JOURNAL)).toMatchObject({ places: 65, foods: 44, venues: 4, provinces: 15 });
+    expect(journalCounters(SAMPLE_JOURNAL, atlasByPlate)).toMatchObject({ places: 65, foods: 44, venues: 4, provinces: 15 });
     expect(stats).toMatchObject({ records: 113, provinces: 15, undated: { places: 8, foods: 7, venues: 1 } });
   });
 
@@ -64,7 +64,7 @@ describe('örnek defterin istatistiği', () => {
 
 describe('istatistiğin kuralları', () => {
   it('boş defterde sayılar sıfır, bölgeler ada göre yedi satır', () => {
-    const stats = journalStats(EMPTY_JOURNAL);
+    const stats = journalStats(EMPTY_JOURNAL, atlasByPlate, atlasByPlate);
     expect(stats).toMatchObject({ records: 0, provinces: 0, undated: { places: 0, foods: 0, venues: 0 }, placeKinds: [], foodCategories: [], topProvinces: [] });
     expect(stats.regions.map(({ key }) => key)).toEqual(['Akdeniz', 'Doğu Anadolu', 'Ege', 'Güneydoğu Anadolu', 'İç Anadolu', 'Karadeniz', 'Marmara']);
   });
@@ -72,12 +72,12 @@ describe('istatistiğin kuralları', () => {
   it('eşit sayılı iller ada göre; altıncı il yazılmaz', () => {
     const journal = journalWith(Object.fromEntries([42, 6, 1, 35, 34, 16].map((plate) => [recordKeys(plate, 'yer')[0], ['2026-05-01']])));
     // Adana, Ankara, Bursa, İstanbul, İzmir (Konya dışarıda).
-    expect(journalStats(journal).topProvinces.map(({ plate }) => plate)).toEqual([1, 6, 16, 34, 35]);
+    expect(journalStats(journal, atlasByPlate, atlasByPlate).topProvinces.map(({ plate }) => plate)).toEqual([1, 6, 16, 34, 35]);
   });
 
   it('tarihli ve tarihsiz ziyareti olan kayıt tarihi bilinmeyenlerdendir', () => {
     const [place, second] = recordKeys(ELAZIG, 'yer');
-    expect(journalStats(journalWith({ [place]: ['2026-05-01', undefined], [second]: ['2026-05-01'] })).undated.places).toBe(1);
+    expect(journalStats(journalWith({ [place]: ['2026-05-01', undefined], [second]: ['2026-05-01'] }), atlasByPlate, atlasByPlate).undated.places).toBe(1);
   });
 
   it('“Ne alınır” kayıtları, istekler ve atlasta olmayan kimlikler hiçbir sayıya girmez', () => {
@@ -120,18 +120,18 @@ describe('bütün hesaplar', () => {
   });
 
   it('değişen defter yeniden hesaplanır', () => {
-    const before = journalStats(SAMPLE_JOURNAL);
+    const before = journalStats(SAMPLE_JOURNAL, atlasByPlate, atlasByPlate);
     const next = addVisit(SAMPLE_JOURNAL, 'yer', recordKeys(42, 'yer')[0].slice('yer:'.length), SAMPLE_TODAY);
-    expect(journalStats(next)).toMatchObject({ records: before.records + 1, provinces: before.provinces + 1 });
-    expect(journalStats(SAMPLE_JOURNAL)).toEqual(before);
+    expect(journalStats(next, atlasByPlate, atlasByPlate)).toMatchObject({ records: before.records + 1, provinces: before.provinces + 1 });
+    expect(journalStats(SAMPLE_JOURNAL, atlasByPlate, atlasByPlate)).toEqual(before);
   });
 
   it('sayaçlar, harita ve istatistik aynı kaydı sayar', () => {
     for (const journal of [SAMPLE_JOURNAL, rated]) {
-      const stats = journalStats(journal);
-      const { places, foods, venues, provinces } = journalCounters(journal);
+      const stats = journalStats(journal, atlasByPlate, atlasByPlate);
+      const { places, foods, venues, provinces } = journalCounters(journal, atlasByPlate);
       expect([stats.records, stats.provinces]).toEqual([places + foods + venues, provinces]);
-      expect([stats.records, stats.provinces]).toEqual([journalEntries(journal).length, visitedProvincePlates(journal).size]);
+      expect([stats.records, stats.provinces]).toEqual([journalEntries(journal, atlasByPlate).length, visitedProvincePlates(journal, atlasByPlate).size]);
     }
   });
 

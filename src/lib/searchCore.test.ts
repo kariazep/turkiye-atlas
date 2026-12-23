@@ -443,7 +443,7 @@ describe('sıralama', () => {
     const context = (province: SortContext['province'], hasLocation: boolean): SortContext => ({
       hasLocation,
       province,
-      hasPriority: filterScope(province, MONTH).hasPriority,
+      hasPriority: filterScope(province, MONTH, atlasByPlate).hasPriority,
     });
     expect(availableSorts(context('all', false))).toEqual(['relevance', 'name', 'province']);
     expect(availableSorts(context('all', true))).toEqual(['relevance', 'name', 'distance', 'province']);
@@ -468,8 +468,8 @@ describe('saflık', () => {
     const journal = addVisit(EMPTY_JOURNAL, 'yer', '23-harput-kalesi', '2026-10-01');
     const used = filters({ province: ELAZIG, status: 'unmarked', thisMonth: true });
     const before = JSON.stringify([atlasByPlate, journal, used]);
-    sortResults(searchAtlas('harput', used, journal, MONTH), 'distance', { lat: 38, lon: 39 });
-    searchAtlas('ile', DEFAULT_ATLAS_FILTERS, journal, MONTH);
+    sortResults(searchAtlas('harput', used, journal, MONTH, atlasByPlate), 'distance', { lat: 38, lon: 39 });
+    searchAtlas('ile', DEFAULT_ATLAS_FILTERS, journal, MONTH, atlasByPlate);
     searchProvinceNames('a', used);
     expect(JSON.stringify([atlasByPlate, journal, used])).toBe(before);
   });

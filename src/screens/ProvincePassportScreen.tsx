@@ -6,6 +6,7 @@ import { RecordRow } from '../components/RecordRow';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
 import { Stamp, StampFrame } from '../components/Stamp';
 import { useLostFocusRescue } from '../components/useLostFocusRescue';
+import { atlasByPlate } from '../data/atlas/index.ts';
 import type { Province } from '../data/provinces';
 import type { JournalEntry } from '../lib/journal/derived';
 import type { Journal } from '../lib/journal/model';
@@ -14,8 +15,10 @@ import { provinceHistory, provinceStamp, type ProvinceHistory, type StampPart } 
 import { Link } from '../lib/navigation';
 import { DEFAULT_SECTION } from '../lib/route';
 import { formatDateTr, formatPlate, toUpperTr } from '../lib/turkish';
+import { useAtlas } from '../lib/useAtlas';
 import { visitDateText } from '../lib/visitDate';
 import { strings } from '../strings';
+import { withOwnMeta } from './recordText';
 
 const text = strings.passport;
 
@@ -38,8 +41,10 @@ export function ProvincePassportScreen({ province }: { province: Province }) {
 }
 
 function ProvincePassport({ plate, journal }: { plate: number; journal: Journal }) {
-  const stamp = useMemo(() => provinceStamp(journal, plate), [journal, plate]);
-  const history = useMemo(() => provinceHistory(journal, plate), [journal, plate]);
+  const source = useAtlas();
+  // Damga yalnızca atlastan; ilk gidiş, gezi günü ve liste kendi eklediğin yerlerle birlikte.
+  const stamp = useMemo(() => provinceStamp(journal, plate, atlasByPlate), [journal, plate]);
+  const history = useMemo(() => provinceHistory(journal, plate, source), [journal, plate, source]);
   useLostFocusRescue(journal);
   const visited = history.entries.length > 0;
   return (
@@ -108,7 +113,7 @@ function EntryRow({ entry }: { entry: JournalEntry }) {
       to={{ name: 'record', plate: entry.plate, type: entry.type, id: entry.record.id }}
       name={entry.record.name}
       icon={<RecordIcon found={entry} kindInText />}
-      meta={text.rowMeta(recordKindName(entry), visitDateText(entry.latest.date))}
+      meta={withOwnMeta(entry.record, text.rowMeta(recordKindName(entry), visitDateText(entry.latest.date)))}
       markable
       wrapMeta
     />

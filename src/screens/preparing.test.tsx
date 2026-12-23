@@ -90,9 +90,9 @@ describe('taklit atlas', () => {
   it('yalnızca Elazığ içerir', () => {
     expect(Object.keys(atlasByPlate)).toEqual(['23']);
     expect(Object.values(atlasFilesByPath).map((file) => file.province)).toEqual([23]);
-    expect(getAtlas(23)?.province).toBe(23);
-    expect(getAtlas(34)).toBeUndefined();
-    expect(getAtlas(6)).toBeUndefined();
+    expect(getAtlas(23, atlasByPlate)?.province).toBe(23);
+    expect(getAtlas(34, atlasByPlate)).toBeUndefined();
+    expect(getAtlas(6, atlasByPlate)).toBeUndefined();
     expect(istanbul.name).toBe('İstanbul');
   });
 });
@@ -166,12 +166,12 @@ describe('içeriği olmayan il: arama', () => {
       (province) =>
         province.plate !== 23 &&
         searchProvinceNames(province.name, DEFAULT_ATLAS_FILTERS).length === 1 &&
-        searchAtlas(province.name, DEFAULT_ATLAS_FILTERS, EMPTY_JOURNAL, 12).length === 0,
+        searchAtlas(province.name, DEFAULT_ATLAS_FILTERS, EMPTY_JOURNAL, 12, atlasByPlate).length === 0,
     );
     if (!target) {
       throw new Error('Adıyla aramada yalnızca kendisini bulan, kayıt sonucu vermeyen il seçilemedi');
     }
-    expect(getAtlas(target.plate)).toBeUndefined();
+    expect(getAtlas(target.plate, atlasByPlate)).toBeUndefined();
     const markup = render(<SearchScreen />, target.name);
     expect(listHrefs(markup, strings.search.provincesListLabel)).toEqual([`#/il/${target.plate}`]);
     expect(listHrefs(markup, strings.search.recordsListLabel)).toBeNull();

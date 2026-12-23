@@ -22,7 +22,7 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { PLACE_ICON_PATHS, VENUE_ICON_PATHS } from '../src/components/kindIconPaths.ts';
-import type { AtlasPlace, AtlasVenue } from '../src/data/atlas/types.ts';
+import type { AtlasPlace, AtlasSource, AtlasVenue } from '../src/data/atlas/types.ts';
 import { findDistricts, parseDistrictMap, type DistrictMap } from '../src/data/districtMap.ts';
 import { provinces } from '../src/data/provinces.ts';
 import { centerOf } from '../src/data/provinceGraph.ts';
@@ -244,12 +244,16 @@ function provinceSheet(plate: number, section: string, district: string | undefi
 
 // src/data/atlas/nearby.ts'in ve src/lib/corridor.ts'in burada kullanılan parçaları.
 interface NearbyModule {
-  nearbyRecords: (origin: Coordinates, radiusKm: number) => readonly { entry: Entry }[];
+  nearbyRecords: (origin: Coordinates, radiusKm: number, source: AtlasSource) => readonly { entry: Entry }[];
 }
 interface CorridorModule {
   suggestChain: (from: number, to: number) => number[];
-  corridorRecords: (chain: readonly number[], nearKm: number) => readonly { entry: Entry }[];
+  corridorRecords: (chain: readonly number[], nearKm: number, source: AtlasSource) => readonly { entry: Entry }[];
 }
+
+// Kayıtların kaynağı: atlasın dosyaları, plakaya göre.
+const atlasSource = (): AtlasSource =>
+  Object.fromEntries(readAtlasDir(join(root, 'src/data/atlas')).map((file) => [file.province, file]));
 
 // Kayıtları ekranın kendi işlevi seçer. O modüller atlası Vite ile yüklediği için (import.meta.glob) Vite'tan geçer;
 // sunucu dinlemez, ağa çıkmaz.
@@ -278,7 +282,7 @@ async function nearbySheet(near: string, radius: string): Promise<Sheet> {
   }
   const center = { lat, lon };
   const { nearbyRecords } = await loadModule<NearbyModule>('/src/data/atlas/nearby.ts');
-  const items = itemsOf(nearbyRecords(center, radiusKm).map(({ entry }) => entry));
+  const items = itemsOf(nearbyRecords(center, radiusKm, atlasSource()).map(({ entry }) => entry));
   if (items.length === 0) {
     throw new Error(`Bu yarıçapta kayıt yok: ${near}, ${radius} km`);
   }
@@ -314,7 +318,7 @@ async function corridorSheet(ends: string, near: string): Promise<Sheet> {
   }
   const { suggestChain, corridorRecords } = await loadModule<CorridorModule>('/src/lib/corridor.ts');
   const chain = suggestChain(from, to);
-  const items = itemsOf(corridorRecords(chain, nearKm).map(({ entry }) => entry));
+  const items = itemsOf(corridorRecords(chain, nearKm, atlasSource()).map(({ entry }) => entry));
   return {
     name: `harita-yol-ustu-${from}-${to}-${nearKm}km`,
     items,

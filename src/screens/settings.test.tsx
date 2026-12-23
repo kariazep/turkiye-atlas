@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { atlasByPlate } from '../data/atlas/index.ts';
 import { getAtlas } from '../data/atlas/lookup';
 import type { AtlasFile } from '../data/atlas/types';
 import { provinces, type Province } from '../data/provinces';
@@ -40,7 +41,7 @@ function esc(value: string): string {
 }
 
 const elazig = provinces[22] as Province;
-const atlas = getAtlas(23) as AtlasFile;
+const atlas = getAtlas(23, atlasByPlate) as AtlasFile;
 const KALE = '23-harput-kalesi';
 const journal: Journal = addVisit(addVisit(EMPTY_JOURNAL, 'yer', KALE, '2026-10-01'), 'lezzet', '23-harput-koftesi', '2026-10-05');
 

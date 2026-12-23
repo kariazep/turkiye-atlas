@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MarkSheetContent, MarkSheetProvider } from '../../components/MarkSheet';
 import { MarkSheetActionsContext, type MarkSheetActions } from '../../components/markSheetContext';
 import { undoText } from '../../components/undoLogic';
+import { atlasByPlate } from '../../data/atlas/index.ts';
 import { getAtlas, venuesForFood } from '../../data/atlas/lookup';
 import type { AtlasFile } from '../../data/atlas/types';
 import { provinces, type Province } from '../../data/provinces';
@@ -40,7 +41,7 @@ vi.mock('react/jsx-dev-runtime', async (importOriginal) => {
 const NOW = new Date(2026, 11, 22, 15, 30);
 const TODAY = '2026-12-22';
 const elazig = provinces[22] as Province;
-const atlas = getAtlas(23) as AtlasFile;
+const atlas = getAtlas(23, atlasByPlate) as AtlasFile;
 const PLACE = '23-harput-kalesi';
 const FOOD = '23-harput-koftesi';
 const VENUE = venuesForFood(atlas, FOOD)[0];

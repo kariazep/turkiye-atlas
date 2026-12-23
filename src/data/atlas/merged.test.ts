@@ -88,4 +88,13 @@ describe('birleşik dizin', () => {
     const atlasRecords: (AtlasPlace | AtlasVenue)[] = Object.values(atlasByPlate).flatMap(({ places, venues }) => [...places, ...venues]);
     expect(atlasRecords.some((record) => 'own' in record)).toBe(false);
   });
+
+  it('formun ilçe adı atlasınkiyle birleşir: “Elâzığ Merkez” atlasta “Merkez”dir; öteki adlar olduğu gibi kalır', () => {
+    const districtOf = (province: number, district: string) =>
+      atlasFor({ own: { [YER]: { name: 'Yer', province, district } } })[province].places.at(-1)?.district;
+    expect(districtOf(23, 'Elâzığ Merkez')).toBe('Merkez');
+    expect(districtOf(12, 'Bingöl Merkez')).toBe('Merkez');
+    expect(districtOf(23, 'Sivrice')).toBe('Sivrice');
+    expect(districtOf(23, 'Bingöl Merkez')).toBe('Bingöl Merkez');
+  });
 });

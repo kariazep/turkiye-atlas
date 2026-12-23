@@ -1,7 +1,8 @@
 // Yıllar: yılın sayıları, damgaları, öne çıkan kayıtları, hedefi, yıl çipleri ve “bugün geçmişte” (saf).
 // Yılın kaydı, o yıl tarihli en az bir ziyareti olan farklı kayıttır; tarihi bilinmeyen ziyaret hiçbir yıla sayılmaz.
-// Bugün parametredir (todayIso). Yalnızca atlasta bulunan kayıtlar sayılır (derived.ts).
-import { atlasByPlate } from '../../data/atlas/index.ts';
+// Bugün parametredir (todayIso). Sayılan kayıtlar birleşik dizindekilerdir
+// (derived.ts); damgalar yalnızca atlastan hesaplanır.
+import type { AtlasFiles } from '../../data/atlas/types.ts';
 import { provinces } from '../../data/provinces.ts';
 import type { RecordType } from '../route';
 import { compareTr } from '../turkish';
@@ -189,7 +190,8 @@ function firstYearsOfProvinces(visited: readonly VisitedRecord[]): Map<number, n
 }
 
 // Tarihli ziyareti olan yıllar, yeniden eskiye. 1900–2100 dışındaki yıllar da vardır (özetleri açılmaz: isSummaryYear).
-export function yearSummaries(journal: Journal, source: AtlasSource = atlasByPlate): YearSummary[] {
+// source: yılın kayıtları (birleşik dizin); atlas: yılın damgaları.
+export function yearSummaries(journal: Journal, source: AtlasSource, atlas: AtlasFiles): YearSummary[] {
   const visited = visitedRecords(journal, source);
   const tallies = new Map<number, YearTally>();
   for (const entry of visited) {
@@ -205,7 +207,7 @@ export function yearSummaries(journal: Journal, source: AtlasSource = atlasByPla
   }
   const newProvinces = groupBy(firstYearsOfProvinces(visited), ([, year]) => year);
   const stamps = groupBy(
-    stampSummary(journal, source).regions.flatMap(({ provinces: stamped }) => stamped),
+    stampSummary(journal, atlas).regions.flatMap(({ provinces: stamped }) => stamped),
     ({ date }) => (date === undefined ? undefined : yearOf(date)),
   );
   return [...tallies]
@@ -216,8 +218,8 @@ export function yearSummaries(journal: Journal, source: AtlasSource = atlasByPla
 }
 
 // Tek yılın özeti; o yıl tarihli kayıt yoksa sayıları sıfır, listeleri boştur.
-export function yearSummary(journal: Journal, year: number, source: AtlasSource = atlasByPlate): YearSummary {
-  return yearSummaries(journal, source).find((summary) => summary.year === year) ?? toSummary(year, emptyTally(), [], []);
+export function yearSummary(journal: Journal, year: number, source: AtlasSource, atlas: AtlasFiles): YearSummary {
+  return yearSummaries(journal, source, atlas).find((summary) => summary.year === year) ?? toSummary(year, emptyTally(), [], []);
 }
 
 export interface GoalProgress {
@@ -245,7 +247,7 @@ const DECEMBER = '12';
 
 // Yıl özetindeki çipler, yeniden eskiye: tarihli ziyareti olan yıllar, hedefi olan yıllar, bu yıl, açık olan yıl ve
 // aralıkta gelecek yıl. openYear: adresteki yıl.
-export function yearChips(journal: Journal, today: string, openYear?: number, source: AtlasSource = atlasByPlate): number[] {
+export function yearChips(journal: Journal, today: string, source: AtlasSource, openYear?: number): number[] {
   const thisYear = yearOf(today);
   const years = new Set([thisYear, ...Object.keys(journal.goals ?? {}).map(Number)]);
   if (today.slice(5, 7) === DECEMBER) {
@@ -269,7 +271,7 @@ export type PastDayRecord = DatedRecord & { readonly yearsAgo: number };
 
 // “Bugün geçmişte”: önceki yıllarda tam bugünün gününde gidilenler; yakın yıldan uzağa, sonra ada göre. Aynı kaydın
 // ayrı yılları ayrı satırdır, aynı gündeki ziyaretleri tek satırdır. 29 Şubat yalnızca 29 Şubat'ta çıkar.
-export function onThisDay(journal: Journal, today: string, source: AtlasSource = atlasByPlate): PastDayRecord[] {
+export function onThisDay(journal: Journal, today: string, source: AtlasSource): PastDayRecord[] {
   const thisYear = yearOf(today);
   const monthAndDay = today.slice(4);
   return visitedRecords(journal, source)

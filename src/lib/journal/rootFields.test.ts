@@ -221,7 +221,12 @@ describe('kökteki alanların korunması', () => {
       [...text.matchAll(RETURNS_JOURNAL), ...text.matchAll(COPIES_JOURNAL)].map(([match]) => `${path}: ${match}`),
     );
     // Denetleyicinin yeni gezi, liste ve kendi yer yardımcısı, model.ts'in işlevini parametre alır; defteri kendisi kurmaz.
-    expect(found).toEqual(['/src/lib/journal/controller.ts: ) => Journal']);
+    // Öteki ikisi o anki defteri yalnızca okur (Ara'nın süzgeçleri).
+    expect(found).toEqual([
+      '/src/lib/journal/controller.ts: ) => Journal',
+      '/src/lib/journal/react.tsx: ) => Journal',
+      '/src/lib/searchState.tsx: ) => Journal',
+    ]);
     // Taramanın kendisi: başka modüle yazılmış bir değiştirici bulunur.
     expect('export function f(j: Journal): Journal {'.match(RETURNS_JOURNAL)).toHaveLength(1);
     expect('return { ...journal, trips };'.match(COPIES_JOURNAL)).toHaveLength(1);

@@ -2,8 +2,10 @@
 // açıkken. Bir sonuca gidip geri dönünce kaybolmasın diye ekranın dışında tutulur; tarayıcı deposuna yazılmaz.
 // Diske yalnızca sonuç açılan ya da arama tuşuna basılan sorgu yazılır, onu da ekran ister (son aramalar, prefs/).
 import { createContext, useContext, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { atlasFor } from '../data/atlas/merged';
 import type { FoodCategory, PlaceKind } from '../data/atlas/types';
-import { todayIso } from './journal/model';
+import { EMPTY_JOURNAL, todayIso, type Journal } from './journal/model';
+import { useJournalReader } from './journal/react';
 import type { KindFilter, ProvinceFilter, StatusFilter } from './search';
 import { DEFAULT_SEARCH_SORT, type SearchSort } from './searchCore';
 import {
@@ -62,7 +64,11 @@ export interface SearchStore extends SearchActions {
 
 const thisMonth = () => monthOf(todayIso(new Date()));
 
-export function createSearchStore(initialState: Partial<SearchState> = {}): SearchStore {
+// readJournal: o anki defter. Süzgeçlerin görünürlüğü, kendi eklediğin yerlere de bağlıdır.
+export function createSearchStore(
+  initialState: Partial<SearchState> = {},
+  readJournal: () => Journal = () => EMPTY_JOURNAL,
+): SearchStore {
   let state: SearchState = { ...INITIAL_SEARCH_STATE, ...initialState };
   const listeners = new Set<() => void>();
   const update = (patch: Partial<SearchState>, reset: Partial<SearchState> = {}) => {
@@ -78,7 +84,7 @@ export function createSearchStore(initialState: Partial<SearchState> = {}): Sear
   // Sonuçları değiştiren her seçim satır sınırını başa döndürür.
   const refine = (patch: Partial<SearchState>) => update(patch, { rowLimit: ROW_STEP });
   const setFilter = <K extends keyof AtlasFilters>(key: K, value: AtlasFilters[K]) =>
-    refine({ filters: changeFilter(state.filters, key, value, thisMonth()) });
+    refine({ filters: changeFilter(state.filters, key, value, thisMonth(), atlasFor(readJournal())) });
   return {
     getState: () => state,
     subscribe: (listener) => {
@@ -102,8 +108,9 @@ export function createSearchStore(initialState: Partial<SearchState> = {}): Sear
     showMoreRows: () => update({ rowLimit: state.rowLimit + ROW_STEP }),
     openDistrict: (plate, district) => {
       const month = thisMonth();
-      const inProvince = changeFilter(DEFAULT_ATLAS_FILTERS, 'province', plate, month);
-      update({ ...INITIAL_SEARCH_STATE, filters: changeFilter(inProvince, 'district', district, month) });
+      const source = atlasFor(readJournal());
+      const inProvince = changeFilter(DEFAULT_ATLAS_FILTERS, 'province', plate, month, source);
+      update({ ...INITIAL_SEARCH_STATE, filters: changeFilter(inProvince, 'district', district, month, source) });
     },
   };
 }
@@ -130,7 +137,8 @@ interface SearchProviderProps {
 
 export function SearchProvider({ children, store }: SearchProviderProps) {
   // Depo uygulama açılışında bir kez kurulur; ekranlar değişse de yaşar.
-  const [value] = useState<SearchStore>(() => store ?? createSearchStore());
+  const readJournal = useJournalReader();
+  const [value] = useState<SearchStore>(() => store ?? createSearchStore({}, readJournal));
   return <SearchContext.Provider value={value}>{children}</SearchContext.Provider>;
 }
 

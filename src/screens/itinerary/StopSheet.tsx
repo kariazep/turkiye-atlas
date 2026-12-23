@@ -9,6 +9,7 @@ import { wishedStops, type Stop } from '../../data/atlas/stops';
 import { useJournal } from '../../lib/journal/react';
 import { MAX_ROUTE_STOPS } from '../../lib/prefs/savedRoute';
 import { toUpperTr } from '../../lib/turkish';
+import { useAtlas } from '../../lib/useAtlas';
 import { strings } from '../../strings';
 import { stopMeta } from './routeText';
 
@@ -28,7 +29,7 @@ interface StopSheetProps {
 
 export function StopSheet({ stops, onAdd, onRemove, onClosing, onClosed }: StopSheetProps) {
   const { journal } = useJournal();
-  const { groups, hasUnlocated } = wishedStops(journal);
+  const { groups, hasUnlocated } = wishedStops(journal, useAtlas());
   const inRoute = new Set(stops.map(({ key }) => key));
   const isFull = stops.length >= MAX_ROUTE_STOPS;
   // Rota değişince satırlar kayar: çift dokunuşun ikincisi, parmağın altına gelen başka durağa işlemesin.

@@ -5,9 +5,8 @@ import { ListSwatch } from '../components/ListSwatch';
 import { RecordRow } from '../components/RecordRow';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
 import { useCloseGuard } from '../components/useCloseGuard';
-import { atlasByPlate } from '../data/atlas/index.ts';
 import { provinces } from '../data/provinces';
-import { AGAIN_LIST, listRecords, ownLists, summarizeList, type ListSummary } from '../lib/journal/lists';
+import { AGAIN_LIST, OWN_PLACES_LIST, listRecords, ownLists, summarizeList, type ListSummary } from '../lib/journal/lists';
 import type { AtlasSource } from '../lib/journal/derived';
 import { MAX_LISTS, type Journal } from '../lib/journal/model';
 import { isListRanked, kindRankings, rankingChoices } from '../lib/journal/rankedScopes';
@@ -15,6 +14,7 @@ import { useEditableJournal, useJournal, useReadableJournal } from '../lib/journ
 import { useNavigation } from '../lib/navigation';
 import { closeOpenOverlay } from '../lib/overlay';
 import type { Route } from '../lib/route';
+import { useAtlas } from '../lib/useAtlas';
 import { strings } from '../strings';
 import { RankingSheet } from './lists/RankingSheet';
 import { rankingTitle } from './recordText';
@@ -24,7 +24,7 @@ const now = () => Date.now();
 
 // "Listelerim": kendi listelerin, "Yeni liste", hazır listeler ve türlerin sıralamaları.
 export function ListsScreen() {
-  const source = atlasByPlate;
+  const source = useAtlas();
   const journal = useReadableJournal();
   const { createList } = useJournal();
   const editable = useEditableJournal();
@@ -50,7 +50,7 @@ export function ListsScreen() {
                   to={{ name: 'list', id }}
                   name={name}
                   icon={<ListSwatch color={color} />}
-                  meta={ownMeta(summaryOf(journal, id), isListRanked(journal, id, source))}
+                  meta={ownMeta(summaryOf(journal, id, source), isListRanked(journal, id, source))}
                   arrow
                   wrapMeta
                 />
@@ -84,7 +84,15 @@ export function ListsScreen() {
                 to={{ name: 'list', id: AGAIN_LIST }}
                 name={text.again}
                 icon={<ListSwatch color={null} />}
-                meta={againMeta(summaryOf(journal, AGAIN_LIST))}
+                meta={againMeta(summaryOf(journal, AGAIN_LIST, source))}
+                arrow
+                wrapMeta
+              />
+              <RecordRow
+                to={{ name: 'list', id: OWN_PLACES_LIST }}
+                name={text.ownPlaces}
+                icon={<ListSwatch color={null} />}
+                meta={ownPlacesMeta(summaryOf(journal, OWN_PLACES_LIST, source))}
                 arrow
                 wrapMeta
               />
@@ -98,7 +106,7 @@ export function ListsScreen() {
   );
 }
 
-const summaryOf = (journal: Journal, id: string) => summarizeList(journal, listRecords(journal, id) ?? []);
+const summaryOf = (journal: Journal, id: string, source: AtlasSource) => summarizeList(journal, listRecords(journal, id, source) ?? []);
 
 function ownMeta({ count, plates }: ListSummary, ranked: boolean): string {
   if (count === 0) {
@@ -107,6 +115,8 @@ function ownMeta({ count, plates }: ListSummary, ranked: boolean): string {
   const summary = text.summary(count, plates.length, provinces[plates[0] - 1].name);
   return ranked ? text.rankedSummary(summary) : summary;
 }
+
+const ownPlacesMeta = ({ count }: ListSummary) => (count === 0 ? text.noRecords : text.ownPlacesSummary(count));
 
 const againMeta = ({ count }: ListSummary) => (count === 0 ? text.noRecords : text.againSummary(count));
 

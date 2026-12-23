@@ -148,7 +148,7 @@ async function closeByBack() {
 }
 
 describe('Listelerim', () => {
-  it('kendi listeler oluşturulma sırasıyla, sayıları ve illeriyle; sonra “Yeni liste” ve hazır liste', () => {
+  it('kendi listeler oluşturulma sırasıyla, sayıları ve illeriyle; sonra “Yeni liste” ve hazır listeler', () => {
     start(
       '#/listeler',
       {
@@ -160,18 +160,17 @@ describe('Listelerim', () => {
     );
     expect(texts('h1')).toEqual(['Listelerim']);
     expect(shown()).toContain('3 LİSTE');
-    expect(texts('li')).toEqual(['Çocuklarla3 kayıt · 2 il', 'Kebaplarım1 kayıt · Elazığ', 'BayramdaBoş', 'Tekrar giderim1 kayıt · “Evet” dediklerin']);
+    expect(texts('li')).toEqual(['Çocuklarla3 kayıt · 2 il', 'Kebaplarım1 kayıt · Elazığ', 'BayramdaBoş', 'Tekrar giderim1 kayıt · “Evet” dediklerin', 'Kendi yerlerinBoş']);
     expect(texts('h2')).toEqual(['HAZIR LİSTELER', 'SIRALAMALARIN']);
-    expect(shown()).not.toContain('Kendi yerlerin');
     expect(all('nav')[0].descendants().filter(({ attributes }) => attributes.get('aria-current') === 'page').map(({ textContent }) => textContent)).toEqual(['Defterim']);
   });
 
-  it('kendi listen yokken üst etiket yerine yol gösteren metin; hazır liste boşken de çizilir', () => {
+  it('kendi listen yokken üst etiket yerine yol gösteren metin; hazır listeler boşken de çizilir', () => {
     start('#/listeler');
     expect(shown()).toContain('Henüz listen yok. Kayıtlarını “Çocuklarla” ya da “Kebaplarım” gibi adlarla topla.');
     expect(shown()).not.toContain('LİSTELERİM');
     expect(shown()).not.toMatch(/\d LİSTE/);
-    expect(texts('li')).toEqual(['Tekrar giderimBoş']);
+    expect(texts('li')).toEqual(['Tekrar giderimBoş', 'Kendi yerlerinBoş']);
     expect(target(text.create)).toBeDefined();
   });
 
@@ -332,8 +331,8 @@ describe('liste sayfası', () => {
     expect(journal().lists).toBeUndefined();
   });
 
-  it.each(['lyoktur00', 'kendi-yerlerin'])('bilinmeyen kimlik (%s) bulunamadığını yazar, Listelerim’e bağlanır', async (id) => {
-    start(`#/liste/${id}`, lists);
+  it('bilinmeyen kimlik bulunamadığını yazar, Listelerim’e bağlanır', async () => {
+    start('#/liste/lyoktur00', lists);
     expect(texts('h1')).toEqual(['Liste']);
     expect(shown()).toContain('Bu liste bulunamadı.');
     await tap("Listelerim'i aç");

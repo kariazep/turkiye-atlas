@@ -50,7 +50,7 @@ function esc(value: string): string {
 }
 
 const elazig = provinces[22] as Province;
-const atlas = getAtlas(23) as AtlasFile;
+const atlas = getAtlas(23, atlasByPlate) as AtlasFile;
 const KALE = '23-harput-kalesi';
 const KOFTE = '23-harput-koftesi';
 const journal: Journal = addVisit(addVisit(EMPTY_JOURNAL, 'yer', KALE, '2026-10-01'), 'lezzet', KOFTE, '2026-10-05');

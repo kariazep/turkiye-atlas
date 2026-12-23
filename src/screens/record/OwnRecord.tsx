@@ -2,28 +2,39 @@ import { useLayoutEffect } from 'react';
 import { JournalNotice } from '../../components/JournalNotice';
 import { RecordIcon } from '../../components/RecordIcon';
 import { LabelLine, Screen, ScreenHeader } from '../../components/Screen';
+import { Tag } from '../../components/Tag';
 import { findRecord, getAtlas } from '../../data/atlas/lookup';
-import { atlasFor } from '../../data/atlas/merged';
 import type { Province } from '../../data/provinces';
+import type { Coordinates } from '../../lib/distance';
 import { entryKey } from '../../lib/journal/model';
-import { useReadableJournal } from '../../lib/journal/react';
-import { useNavigation } from '../../lib/navigation';
+import { useEditableJournal, useReadableJournal } from '../../lib/journal/react';
+import { mapsPointQuery } from '../../lib/maps';
+import { Link, useNavigation } from '../../lib/navigation';
 import { sectionForType, type RecordType } from '../../lib/route';
 import { toUpperTr } from '../../lib/turkish';
+import { useAtlas } from '../../lib/useAtlas';
 import { strings } from '../../strings';
 import { placeMeta, venueDetailMeta } from '../recordText';
 import { JournalSection } from './JournalSection';
+import { ListsSection } from './ListsSection';
+import { DistanceLine, MapsButtons } from './MapsButtons';
+import { RelatedRecords } from './RelatedRecords';
 
 interface OwnRecordProps {
   province: Province;
   type: RecordType;
   id: string;
+  // Bellekteki konum; kayıt ekranı verir.
+  position: Coordinates | null;
 }
 
-// Kendi eklediğin yerin sayfası. Geçmişteki eski adresi de düzeltir: yerin ili değiştiyse doğru adrese, yer silindiyse
+// Kendi eklediğin yerin sayfası: kaynağı, doğrulama tarihi, künyesi ve "Hata bildir"i yoktur; adı, notu ve konumu harita
+// düğmeleri dışında hiçbir adrese yazılmaz. Geçmişteki eski adresi de düzeltir: yerin ili değiştiyse doğru adrese, yer silindiyse
 // ilin o bölümüne geçilir. Defter yüklenirken ve dosyası okunamadığında yerin silinmiş olduğu bilinmez; adres değişmez.
-export function OwnRecord({ province, type, id }: OwnRecordProps) {
+export function OwnRecord({ province, type, id, position }: OwnRecordProps) {
   const journal = useReadableJournal();
+  const editable = useEditableJournal();
+  const source = useAtlas();
   const { navigate } = useNavigation();
   const section = sectionForType(type);
   const { plate } = province;
@@ -37,7 +48,7 @@ export function OwnRecord({ province, type, id }: OwnRecordProps) {
     }
   }, [isKnown, ownPlate, plate, section, type, id, navigate]);
 
-  const atlas = journal ? getAtlas(plate, atlasFor(journal)) : undefined;
+  const atlas = journal ? getAtlas(plate, source) : undefined;
   const found = atlas && findRecord(atlas, type, id);
   if (!found || found.type === 'lezzet') {
     return (
@@ -49,21 +60,38 @@ export function OwnRecord({ province, type, id }: OwnRecordProps) {
       </Screen>
     );
   }
-  const { name, why } = found.record;
+  const { name, why, lat, lon } = found.record;
   const meta = found.type === 'yer' ? placeMeta(found.record) : venueDetailMeta(found.record);
   return (
     <Screen>
       <ScreenHeader>
         <LabelLine>{`${toUpperTr(province.name)}${strings.separator}${toUpperTr(strings.sections[section])}`}</LabelLine>
         <h1 className="font-serif text-heading font-semibold text-ink wrap-anywhere">{name}</h1>
-        <div className="flex items-start gap-inline">
-          <RecordIcon found={found} kindInText />
-          {meta === '' ? null : <p className="min-w-0 font-sans text-meta text-ink-muted">{meta}</p>}
+        <div className="flex flex-wrap items-center gap-x-inline gap-y-1.5">
+          <div className="flex min-w-0 items-start gap-inline">
+            <RecordIcon found={found} kindInText />
+            {meta === '' ? null : <p className="min-w-0 font-sans text-meta text-ink-muted">{meta}</p>}
+          </div>
+          <Tag>{strings.ownPlace.tag}</Tag>
         </div>
+        {editable ? (
+          <Link
+            to={{ name: 'ownEdit', type: found.type, id }}
+            className="inline-flex min-h-touch-min min-w-touch-min items-center self-start font-sans text-body font-semibold text-accent"
+          >
+            {strings.ownPlace.edit}
+          </Link>
+        ) : null}
       </ScreenHeader>
-      <div className="flex flex-col gap-5 px-margin pb-margin">
-        {why === undefined ? null : <p className="font-sans text-body text-ink wrap-anywhere">{why}</p>}
-        <JournalSection type={type} id={id} />
+      <div className="pb-margin">
+        <div className="flex flex-col gap-5 px-margin">
+          {why === undefined ? null : <p className="font-sans text-body text-ink wrap-anywhere">{why}</p>}
+          <DistanceLine position={position} lat={lat} lon={lon} />
+          {lat === null || lon === null ? null : <MapsButtons name={name} query={mapsPointQuery({ lat, lon })} lat={lat} lon={lon} />}
+          <JournalSection type={type} id={id} />
+          <ListsSection type={type} id={id} />
+        </div>
+        <RelatedRecords entry={{ ...found, plate }} />
       </div>
     </Screen>
   );

@@ -299,6 +299,10 @@ export interface ProvinceRecords extends Omit<AtlasFile, 'places' | 'venues'> {
 // Plaka → ilin kayıtları: atlasın kendisi (atlasByPlate) ya da birleşik dizin (atlasFor).
 export type AtlasSource = Readonly<Record<number, ProvinceRecords>>;
 
+// Yalnızca atlasın kendisi. Kendi yerini saymaması gereken hesaplar (damga, "3/27", oranlar, günün kaydı, yarışma) bunu
+// ister: birleşik dizin bu türe uymaz, yanlışlıkla verilirse derleme düşer.
+export type AtlasFiles = Readonly<Record<number, AtlasFile>>;
+
 export interface AtlasValidationResult {
   errors: string[];
   warnings: string[];

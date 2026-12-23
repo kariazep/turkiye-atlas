@@ -1,7 +1,6 @@
 // Atlas içeriği üzerinde saf arama yardımcıları. Kaynak diziler hiçbir zaman değiştirilmez.
 import { compareTr } from '../../lib/turkish.ts';
 import type { RecordType } from '../../lib/route.ts';
-import { atlasByPlate } from './index.ts';
 import type { AtlasFood, AtlasSource, Place, ProvinceRecords, Venue } from './types.ts';
 
 // Türüyle birlikte bulunan kayıt.
@@ -9,6 +8,11 @@ export type AtlasRecordRef =
   | { type: 'yer'; record: Place }
   | { type: 'lezzet'; record: AtlasFood }
   | { type: 'mekan'; record: Venue };
+
+// Kullanıcının eklediği kayıt mı (birleşik dizin, merged.ts).
+export function isOwnRecord(record: AtlasRecordRef['record']): boolean {
+  return 'own' in record && record.own === true;
+}
 
 export interface AtlasCounts {
   places: number;
@@ -18,7 +22,7 @@ export interface AtlasCounts {
 }
 
 // Plakanın atlas içeriği; içerik henüz yoksa undefined.
-export function getAtlas(plate: number, source: AtlasSource = atlasByPlate): ProvinceRecords | undefined {
+export function getAtlas<T extends ProvinceRecords>(plate: number, source: Readonly<Record<number, T>>): T | undefined {
   return Object.hasOwn(source, plate) ? source[plate] : undefined;
 }
 
@@ -44,7 +48,7 @@ export function findRecord(atlas: ProvinceRecords, type: RecordType, id: string)
 export function locateRecord(
   type: RecordType,
   id: string,
-  source: AtlasSource = atlasByPlate,
+  source: AtlasSource,
 ): { atlas: ProvinceRecords; record: AtlasRecordRef['record'] } | undefined {
   for (const atlas of Object.values(source)) {
     const found = findRecord(atlas, type, id);

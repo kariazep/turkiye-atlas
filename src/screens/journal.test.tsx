@@ -2,6 +2,7 @@
 import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { atlasByPlate } from '../data/atlas/index.ts';
 import { countRecords, getAtlas, venuesForFood } from '../data/atlas/lookup';
 import type { AtlasFile } from '../data/atlas/types';
 import { provinces, type Province } from '../data/provinces';
@@ -27,7 +28,7 @@ function esc(value: string): string {
 }
 
 const elazig = provinces[22] as Province;
-const atlas = getAtlas(23) as AtlasFile;
+const atlas = getAtlas(23, atlasByPlate) as AtlasFile;
 // Elazığ atlasının toplam kayıt sayısı (yer, lezzet, mekân).
 const ELAZIG_TOTAL = countRecords(atlas).total;
 

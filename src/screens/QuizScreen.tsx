@@ -7,7 +7,7 @@ import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
 import { TEXT_BUTTON } from '../components/sheetClasses';
 import { useCloseGuard } from '../components/useCloseGuard';
 import { useLostFocusRescue } from '../components/useLostFocusRescue';
-import { atlasByPlate } from '../data/atlas/index';
+import { atlasByPlate } from '../data/atlas/index.ts';
 import { provinces } from '../data/provinces';
 import { visitedProvincePlates } from '../lib/journal/derived';
 import type { Journal } from '../lib/journal/model';
@@ -29,6 +29,7 @@ import {
 } from '../lib/quizGame';
 import { QUIZ_SCOPES, useQuiz, type QuizScope } from '../lib/quizState';
 import { DEFAULT_SECTION } from '../lib/route';
+import { useAtlas } from '../lib/useAtlas';
 import { strings } from '../strings';
 import { ProvinceShape } from './quiz/ProvinceShape';
 
@@ -73,7 +74,8 @@ function Quiz({ journal, random, now }: { journal: Journal; random: Random; now:
   const { restored } = useNavigation();
   const { prefs, recordQuizScore } = usePrefs();
   const { scope, game, setScope, editGame } = useQuiz();
-  const visited = useMemo(() => visitedProvincePlates(journal), [journal]);
+  const source = useAtlas();
+  const visited = useMemo(() => visitedProvincePlates(journal, source), [journal, source]);
   const best = quizBestOf(prefs);
   useLostFocusRescue(journal);
   // Her adımda düğmeler yer değiştirir: dokunuşun ikincisi yeni gelen seçeneğe, satıra ya da düğmeye düşmesin.

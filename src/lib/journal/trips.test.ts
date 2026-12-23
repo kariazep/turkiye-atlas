@@ -75,7 +75,7 @@ describe('örnek defter', () => {
     ]);
     const { trips, tripDays, planned } = tripTimeline(SAMPLE_TRIP_JOURNAL, SAMPLE_TODAY, SOURCE);
     expect([trips, tripDays, planned[0].stops, planned[0].visits]).toEqual([3, 19, 5, 0]);
-    expect(yearSummaries(SAMPLE_TRIP_JOURNAL).reduce((sum, year) => sum + year.tripDays, 0)).toBe(tripDays);
+    expect(yearSummaries(SAMPLE_TRIP_JOURNAL, atlasByPlate, atlasByPlate).reduce((sum, year) => sum + year.tripDays, 0)).toBe(tripDays);
   });
 
   it('gezilerin sayıları', () => {

@@ -2,23 +2,25 @@ import { RecordIcon } from '../components/RecordIcon';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
 import { Tag } from '../components/Tag';
 import { findRecord, foodsForVenue, getAtlas } from '../data/atlas/lookup';
-import type { AtlasFood, ProvinceRecords, Venue } from '../data/atlas/types';
+import type { ProvinceRecords, Venue } from '../data/atlas/types';
 import type { Province } from '../data/provinces';
 import { getSourceRegistry } from '../data/sources';
-import { distanceKm, formatDistance } from '../lib/distance';
+import type { Coordinates } from '../lib/distance';
 import { useLocation } from '../lib/location/react';
 import { entryKey, isOwnKey, todayIso } from '../lib/journal/model';
-import { buildGeoUri, buildMapsDirectionsUrl, buildMapsSearchUrl, mapsQueryFor } from '../lib/maps';
+import { mapsQueryFor } from '../lib/maps';
 import { Link } from '../lib/navigation';
 import { buildIssueUrl } from '../lib/report';
 import { sectionForType, type RecordType } from '../lib/route';
 import { toUpperTr } from '../lib/turkish';
+import { useAtlas } from '../lib/useAtlas';
 import { strings } from '../strings';
 import { FoodDetails } from './record/FoodDetails';
 import { FoodLayers } from './record/FoodLayers';
 import { Freshness } from './record/Freshness';
 import { JournalSection } from './record/JournalSection';
 import { ListsSection } from './record/ListsSection';
+import { DistanceLine, MapsButtons } from './record/MapsButtons';
 import { MatchSection } from './record/MatchSection';
 import { OwnRecord } from './record/OwnRecord';
 import { PlaceFacts } from './record/PlaceFacts';
@@ -34,16 +36,15 @@ interface RecordScreenProps {
 }
 
 // Kayıt ayrıntısı: yer, lezzet ve mekân tek ekranda. İsteğe bağlı parçalar yalnızca kayıtta verisi varsa görünür.
+// Bu ekran konum istemez; bellekteki son konumu yalnızca uzaklık için kullanır.
 export function RecordScreen({ province, type, id }: RecordScreenProps) {
-  return isOwnKey(entryKey(type, id)) ? (
-    <OwnRecord province={province} type={type} id={id} />
-  ) : (
-    <AtlasRecord province={province} type={type} id={id} />
-  );
+  const { position } = useLocation();
+  const Page = isOwnKey(entryKey(type, id)) ? OwnRecord : AtlasRecord;
+  return <Page province={province} type={type} id={id} position={position} />;
 }
 
-function AtlasRecord({ province, type, id }: RecordScreenProps) {
-  const atlas = getAtlas(province.plate);
+function AtlasRecord({ province, type, id, position }: RecordScreenProps & { position: Coordinates | null }) {
+  const atlas = getAtlas(province.plate, useAtlas());
   const found = atlas ? findRecord(atlas, type, id) : undefined;
   if (!atlas || !found) {
     return <NotFound province={province} type={type} />;
@@ -101,7 +102,7 @@ function AtlasRecord({ province, type, id }: RecordScreenProps) {
         ) : null}
         {text === undefined ? null : <p className="font-sans text-body text-ink">{text}</p>}
         {found.type === 'lezzet' ? <FoodDetails food={found.record} /> : null}
-        {found.type !== 'lezzet' ? <DistanceLine lat={found.record.lat} lon={found.record.lon} /> : null}
+        {found.type !== 'lezzet' ? <DistanceLine position={position} lat={found.record.lat} lon={found.record.lon} /> : null}
         {found.type !== 'lezzet' ? (
           <MapsButtons
             name={record.name}
@@ -113,7 +114,7 @@ function AtlasRecord({ province, type, id }: RecordScreenProps) {
         <JournalSection type={type} id={id} />
         <ListsSection type={type} id={id} />
       </div>
-      {found.type === 'lezzet' ? <FoodVenues plate={province.plate} atlas={atlas} food={found.record} /> : null}
+      {found.type === 'lezzet' ? <FoodLayers plate={province.plate} atlas={atlas} food={found.record} position={position} /> : null}
       {found.type === 'mekan' ? <VenueFoods plate={province.plate} atlas={atlas} venue={found.record} /> : null}
       {found.type !== 'lezzet' ? <RelatedRecords entry={{ ...found, plate: province.plate }} /> : null}
       <footer className="mx-margin mt-8 border-t border-divider pt-4 pb-margin font-sans text-meta text-ink-muted">
@@ -130,71 +131,6 @@ function AtlasRecord({ province, type, id }: RecordScreenProps) {
       </footer>
     </Screen>
   );
-}
-
-const EXTERNAL_BUTTON_CLASS =
-  'flex min-h-touch w-full items-center justify-center rounded-full px-margin font-sans text-body font-semibold';
-
-// "Haritalar'da aç" ve altında "Yol tarifi": iki dış bağlantı; WebView'de sistem Google Haritalar'ı açar,
-// tarayıcıda yeni sekme açılır. Arama metni adla çalıştığı için kayıtta koordinat olmasa da görünürler.
-// Yol tarifinde başlangıç verilmez; Haritalar cihazın kendi konumunu kullanır.
-// "Başka harita uygulamasında aç" koordinatla çalışır; koordinatı olmayan kayıtta çizilmez.
-interface MapsButtonsProps {
-  name: string;
-  query: string;
-  lat: number | null;
-  lon: number | null;
-}
-
-function MapsButtons({ name, query, lat, lon }: MapsButtonsProps) {
-  return (
-    <div className="flex flex-col gap-2">
-      <a
-        href={buildMapsSearchUrl(query)}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={strings.record.openInMapsLabel(name)}
-        className={`${EXTERNAL_BUTTON_CLASS} bg-accent text-on-accent`}
-      >
-        {strings.record.openInMaps}
-      </a>
-      <a
-        href={buildMapsDirectionsUrl(query)}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={strings.record.directionsLabel(name)}
-        className={`${EXTERNAL_BUTTON_CLASS} border border-accent bg-transparent text-accent active:bg-paper-alt`}
-      >
-        {strings.record.directions}
-      </a>
-      {lat !== null && lon !== null ? (
-        <a
-          href={buildGeoUri(lat, lon, name)}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={strings.record.openInOtherMapLabel(name)}
-          className={`${EXTERNAL_BUTTON_CLASS} bg-transparent text-center text-accent active:bg-paper-alt`}
-        >
-          {strings.record.openInOtherMap}
-        </a>
-      ) : null}
-    </div>
-  );
-}
-
-// "Kuş uçuşu 2,3 km": yalnızca bellekte konum ve kayıtta koordinat varsa. Bu ekran konum istemez.
-function DistanceLine({ lat, lon }: { lat: number | null; lon: number | null }) {
-  const { position } = useLocation();
-  if (position === null || lat === null || lon === null) {
-    return null;
-  }
-  return <p className="font-sans text-body text-ink-muted">{strings.record.distance(formatDistance(distanceKm(position, { lat, lon })))}</p>;
-}
-
-// Lezzetten mekâna ve satış yerine; konum yalnızca bellekteyse sıralamada kullanılır.
-function FoodVenues({ plate, atlas, food }: { plate: number; atlas: ProvinceRecords; food: AtlasFood }) {
-  const { position } = useLocation();
-  return <FoodLayers plate={plate} atlas={atlas} food={food} position={position} />;
 }
 
 // Mekândan lezzete: "Ne yenir" etiketleri; satış yerinde "Ne alınır".

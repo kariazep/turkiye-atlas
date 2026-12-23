@@ -3,11 +3,13 @@ import { BarRow } from '../components/BarRow';
 import { JournalNotice } from '../components/JournalNotice';
 import { RecordRow } from '../components/RecordRow';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
+import { atlasByPlate } from '../data/atlas/index.ts';
 import { provinces } from '../data/provinces';
 import { isSummaryYear } from '../lib/journal/dates';
 import { useReadableJournal } from '../lib/journal/react';
 import { journalStats, type JournalStats, type Share } from '../lib/journal/stats';
 import { yearSummaries, type YearSummary } from '../lib/journal/years';
+import { useAtlas } from '../lib/useAtlas';
 import { strings } from '../strings';
 
 const text = strings.stats;
@@ -15,8 +17,9 @@ const text = strings.stats;
 // "İstatistik": yıllara, bölgelere ve türlere göre sayılar. Hiçbiri saklanmaz, defterden hesaplanır.
 export function StatsScreen() {
   const journal = useReadableJournal();
-  const stats = useMemo(() => journal && journalStats(journal), [journal]);
-  const years = useMemo(() => (journal ? yearSummaries(journal) : []), [journal]);
+  const source = useAtlas();
+  const stats = useMemo(() => journal && journalStats(journal, source, atlasByPlate), [journal, source]);
+  const years = useMemo(() => (journal ? yearSummaries(journal, source, atlasByPlate) : []), [journal, source]);
   // Boş defterde (yalnızca istek varken de) sıfırlar yazılmaz.
   const filled = stats !== null && stats.records > 0;
   return (

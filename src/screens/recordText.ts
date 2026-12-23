@@ -1,7 +1,7 @@
 // Kayıtların liste ve ayrıntı ekranındaki ek bilgi satırları (saf metin işleri).
 import type { RowTag } from '../components/RecordRow';
 import { isCentenarian, monthRanges } from '../data/atlas/derive';
-import { venuesForFood, type AtlasRecordRef } from '../data/atlas/lookup';
+import { isOwnRecord, venuesForFood, type AtlasRecordRef } from '../data/atlas/lookup';
 import type { AtlasFood, BuySource, Place, ProvinceRecords, Venue } from '../data/atlas/types';
 import { formatDistance } from '../lib/distance';
 import { sectionForType, type RankingKind } from '../lib/route';
@@ -104,6 +104,11 @@ export function withDistanceMeta(distanceKm: number | null, meta: string): strin
 // Birden çok ziyarette ek bilginin sonuna eklenir: "Kale · Harput · 2 kez"; tek ziyarette ek bilgi aynen kalır.
 export function withVisitsMeta(count: number, meta: string): string {
   return count > 1 ? strings.withVisitCount(meta, count) : meta;
+}
+
+// Kendi eklediğin yerin satırında ek bilgi "Senin eklediğin" ile başlar.
+export function withOwnMeta(record: AtlasRecordRef['record'], meta: string): string {
+  return isOwnRecord(record) ? join([strings.ownPlace.tag, meta === '' ? undefined : meta]) : meta;
 }
 
 // Tür çipinin yazısı (Ara ve Defterim): "Hepsi" ya da bölüm adı.

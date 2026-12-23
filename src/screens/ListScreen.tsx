@@ -1,4 +1,5 @@
 import { useId, useMemo, useState, type ReactNode } from 'react';
+import { AddOwnLink } from '../components/AddOwnLink';
 import { Chip, ChipGroup } from '../components/Chip';
 import type { FormResult } from '../components/FormSheet';
 import { JournalNotice } from '../components/JournalNotice';
@@ -9,9 +10,8 @@ import { RecordRow } from '../components/RecordRow';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
 import { useCloseGuard } from '../components/useCloseGuard';
 import { useLostFocusRescue } from '../components/useLostFocusRescue';
-import { atlasByPlate } from '../data/atlas/index.ts';
 import { provinces } from '../data/provinces';
-import { AGAIN_LIST, groupList, listRecords, ownList, summarizeList, type ListRecord } from '../lib/journal/lists';
+import { AGAIN_LIST, OWN_PLACES_LIST, groupList, listRecords, ownList, summarizeList, type ListRecord } from '../lib/journal/lists';
 import { visitCount, type Journal, type ListColor } from '../lib/journal/model';
 import { listScope, rankingOf } from '../lib/journal/rankedScopes';
 import { useEditableJournal, useJournal, useReadableJournal } from '../lib/journal/react';
@@ -20,14 +20,21 @@ import { Link, useNavigation } from '../lib/navigation';
 import { LISTS_ROUTE } from '../lib/route';
 import { KIND_FILTERS } from '../lib/search';
 import { toUpperTr } from '../lib/turkish';
+import { useAtlas } from '../lib/useAtlas';
 import { strings } from '../strings';
-import { foodListMeta, kindLabel, placeMeta, venueListMeta, withVisitsMeta } from './recordText';
+import { foodListMeta, kindLabel, placeMeta, venueListMeta, withOwnMeta, withVisitsMeta } from './recordText';
 
 const text = strings.lists;
 const now = () => Date.now();
 const HEADER_ACTION = 'min-h-touch-min min-w-touch-min font-sans text-body font-semibold text-accent';
 
-// Liste sayfası: kendi listen ya da hazır "Tekrar giderim". Kimlik değişince ekran yeniden kurulur (App, key).
+// Kimlik → hazır listenin adı, boşken metni ve sonundaki bağlantı.
+const READY_LISTS: Readonly<Record<string, Pick<ListPageProps, 'name' | 'empty' | 'footer'>>> = {
+  [AGAIN_LIST]: { name: text.again, empty: text.againEmpty },
+  [OWN_PLACES_LIST]: { name: text.ownPlaces, empty: text.ownPlacesEmpty, footer: <AddOwnLink text={strings.ownPlace.add} prefill={{}} /> },
+};
+
+// Liste sayfası: kendi listen ya da hazır listelerden biri ("Tekrar giderim", "Kendi yerlerin"). Kimlik değişince ekran yeniden kurulur (App, key).
 export function ListScreen({ id }: { id: string }) {
   const journal = useReadableJournal();
   const { updateList, deleteList } = useJournal();
@@ -48,11 +55,12 @@ export function ListScreen({ id }: { id: string }) {
     }
   };
 
-  if (id === AGAIN_LIST) {
+  const ready = Object.hasOwn(READY_LISTS, id) ? READY_LISTS[id] : undefined;
+  if (ready) {
     return journal ? (
-      <ListPage journal={journal} id={id} name={text.again} color={null} empty={text.againEmpty} />
+      <ListPage journal={journal} id={id} color={null} {...ready} />
     ) : (
-      <Untitled title={text.again}>
+      <Untitled title={ready.name}>
         <JournalNotice />
       </Untitled>
     );
@@ -119,11 +127,14 @@ interface ListPageProps {
   empty: string;
   // Verilmezse "Düzenle" çizilmez.
   onEdit?: () => void;
+  // Kayıtların (ya da boş liste metninin) altında.
+  footer?: ReactNode;
 }
 
-function ListPage({ journal, id, name, color, empty, onEdit }: ListPageProps) {
+function ListPage({ journal, id, name, color, empty, onEdit, footer }: ListPageProps) {
   const { listKind, setListKind } = useJournalView();
-  const records = useMemo(() => listRecords(journal, id) ?? [], [journal, id]);
+  const source = useAtlas();
+  const records = useMemo(() => listRecords(journal, id, source) ?? [], [journal, id, source]);
   const { count, visited, mixed } = useMemo(() => summarizeList(journal, records), [journal, records]);
   // Çipler yokken eski seçim listeyi süzmesin.
   const kind = mixed && listKind?.id === id ? listKind.kind : 'all';
@@ -179,6 +190,7 @@ function ListPage({ journal, id, name, color, empty, onEdit }: ListPageProps) {
           </section>
         );
       })}
+      {footer}
     </Screen>
   );
 }
@@ -186,7 +198,7 @@ function ListPage({ journal, id, name, color, empty, onEdit }: ListPageProps) {
 // "Sırala": listenin sıralamasını açar. Sıralanamıyorsa ve gösterilecek sırası da yoksa pasiftir, nedeni yanında yazar;
 // kaydetme kapalıyken yalnızca var olan sıra açılabilir.
 function RankAction({ journal, id }: { journal: Journal; id: string }) {
-  const source = atlasByPlate;
+  const source = useAtlas();
   const editable = useEditableJournal();
   const noteId = useId();
   const { ranked, obstacle } = useMemo(() => rankingOf(journal, listScope(id), source), [journal, id, source]);
@@ -228,7 +240,7 @@ function ListedRow({ journal, entry }: { journal: Journal; entry: ListRecord }) 
       to={{ name: 'record', plate, type, id: record.id }}
       name={record.name}
       icon={<RecordIcon found={entry} kindInText />}
-      meta={withVisitsMeta(visitCount(journal, type, record.id), rowMeta(entry))}
+      meta={withOwnMeta(record, withVisitsMeta(visitCount(journal, type, record.id), rowMeta(entry)))}
       markable
       wrapMeta
     />

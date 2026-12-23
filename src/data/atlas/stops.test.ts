@@ -26,9 +26,9 @@ const wishing = (...keys: string[]): Journal => ({
 
 describe('durak olabilen kayıtlar', () => {
   it('gerçek atlasta Yakınımda ile aynı kayıtlardır; anahtar yer ile mekânı ayırır', () => {
-    expect(stopIndex().size).toBe(locatedEntries().length);
-    expect(stopIndex().size).toBeGreaterThan(1000);
-    expect(stopIndex()).toBe(stopIndex());
+    expect(stopIndex(atlasByPlate).size).toBe(locatedEntries(atlasByPlate).length);
+    expect(stopIndex(atlasByPlate).size).toBeGreaterThan(1000);
+    expect(stopIndex(atlasByPlate)).toBe(stopIndex(atlasByPlate));
     expect([...stopIndex(source).keys()]).toEqual(['yer:z', 'mekan:ada', 'yer:m', 'mekan:m']);
   });
 

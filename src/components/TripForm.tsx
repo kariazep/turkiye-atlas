@@ -1,9 +1,9 @@
 // Gezi formu: ad, tarihler ve not. Yeni gezi Geziler'den, düzenleme gezi sayfasından açılır.
 import { useId, useMemo, useRef, useState } from 'react';
-import { atlasByPlate } from '../data/atlas/index.ts';
 import { MAX_SECTION_NOTE_LENGTH, MAX_TRIP_NAME_LENGTH, type TripInfo } from '../lib/journal/model';
 import { useJournal } from '../lib/journal/react';
 import { tripDatesProblem, tripPreview } from '../lib/journal/tripForm';
+import { useAtlas } from '../lib/useAtlas';
 import { strings } from '../strings';
 import { FormField } from './FormField';
 import { FormSheet, type FormResult } from './FormSheet';
@@ -44,7 +44,8 @@ export function TripForm({ id, initial, onSave, onClosing, onClosed }: TripFormP
   const nameMissing = nameBlank && (nameTouched || start !== '' || end !== '' || note !== '');
   const datesProblem = tripDatesProblem({ start, end });
   // Ad ve not yazılırken yeniden hesaplanmaz.
-  const preview = useMemo(() => tripPreview(journal, id, { start, end }, atlasByPlate), [journal, id, start, end]);
+  const source = useAtlas();
+  const preview = useMemo(() => tripPreview(journal, id, { start, end }, source), [journal, id, start, end, source]);
   const dateField = { invalid: datesProblem !== undefined, describedBy: datesProblem && datesProblemId };
 
   return (

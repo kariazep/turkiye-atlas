@@ -1,19 +1,20 @@
 import { memo, useCallback, useRef, type ReactNode, type Ref } from 'react';
+import { AddOwnLink } from '../../components/AddOwnLink';
 import { EmptyArt } from '../../components/EmptyArt';
 import { RecordIcon } from '../../components/RecordIcon';
 import { RecordRow } from '../../components/RecordRow';
 import { LabelLine } from '../../components/Screen';
 import { provinces as allProvinces, type Province } from '../../data/provinces';
 import { distanceKm, type Coordinates } from '../../lib/distance';
-import { visitCount } from '../../lib/journal/model';
+import { MAX_OWN_NAME_LENGTH, visitCount } from '../../lib/journal/model';
 import { useJournal } from '../../lib/journal/react';
 import { DEFAULT_SECTION, sectionForType } from '../../lib/route';
-import type { RecordHit } from '../../lib/search';
+import type { ProvinceFilter, RecordHit } from '../../lib/search';
 import type { MatchTier, RecordMatch, SearchResult } from '../../lib/searchCore';
 import { ROW_STEP } from '../../lib/searchState';
 import { toUpperTr } from '../../lib/turkish';
 import { strings } from '../../strings';
-import { withDistanceMeta, withVisitsMeta } from '../recordText';
+import { withDistanceMeta, withOwnMeta, withVisitsMeta } from '../recordText';
 
 const PROVINCE_NAMES = new Map(allProvinces.map(({ plate, name }) => [plate, name]));
 const TIERS: readonly MatchTier[] = [1, 2, 3, 4];
@@ -33,6 +34,9 @@ interface SearchResultsProps {
   onResetFilters: () => void;
   // Bir sonuç açılırken, ekran değişmeden hemen önce.
   onOpenResult: () => void;
+  // "Kendi yerin olarak ekle" ile forma taşınanlar: bu sonuçları getiren sorgu ve il süzgeci.
+  query: string;
+  province: ProvinceFilter;
 }
 
 // Sonuç listesi. memo: yazarken ertelenen çizim sürerken eski liste yeniden çizilmez.
@@ -46,6 +50,8 @@ export const SearchResults = memo(function SearchResults({
   onShowMore,
   onResetFilters,
   onOpenResult,
+  query,
+  province,
 }: SearchResultsProps) {
   // "Daha göster"den sonra eklenen ilk satır çizilince odağı alır (dokunulan düğme kaybolabilir).
   const focusAdded = useRef(false);
@@ -126,6 +132,10 @@ export const SearchResults = memo(function SearchResults({
           </button>
         </div>
       ) : null}
+      <AddOwnLink
+        text={strings.ownPlace.addFromSearch}
+        prefill={{ name: query.trim().slice(0, MAX_OWN_NAME_LENGTH), ...(province !== 'all' && { province }) }}
+      />
     </>
   );
 });
@@ -156,7 +166,7 @@ export function ResultRow({ hit, match, origin, onOpen, linkRef }: ResultRowProp
       to={{ name: 'record', plate, type, id: record.id }}
       name={record.name}
       icon={<RecordIcon found={hit} />}
-      meta={withVisitsMeta(visitCount(journal, type, record.id), withDistanceMeta(distanceFrom(origin, hit), meta))}
+      meta={withOwnMeta(record, withVisitsMeta(visitCount(journal, type, record.id), withDistanceMeta(distanceFrom(origin, hit), meta)))}
       extra={matchLine(match)}
       markable
       onOpen={onOpen}

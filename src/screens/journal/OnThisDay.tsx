@@ -6,14 +6,17 @@ import { useLostFocusRescue } from '../../components/useLostFocusRescue';
 import { provinces } from '../../data/provinces';
 import type { Journal } from '../../lib/journal/model';
 import { onThisDay } from '../../lib/journal/years';
+import { useAtlas } from '../../lib/useAtlas';
 import { strings } from '../../strings';
+import { withOwnMeta } from '../recordText';
 
 const FIRST_ROWS = 3;
 
 // "BUGÜN GEÇMİŞTE": önceki yıllarda bugün gidilen kayıtlar. Yoksa hiçbir şey çizilmez. Açılan satırlar ekrandan çıkınca
 // yeniden kapanır.
 export function OnThisDay({ journal, today }: { journal: Journal; today: string }) {
-  const entries = useMemo(() => onThisDay(journal, today), [journal, today]);
+  const source = useAtlas();
+  const entries = useMemo(() => onThisDay(journal, today, source), [journal, today, source]);
   useLostFocusRescue(journal, entries.length > 0);
   const [expanded, setExpanded] = useState(false);
   // Dokunulan düğme kalkar; odağı ilk yeni satır alır. İşaret bir kezliktir: sonradan bir satır eksilip dördüncünün
@@ -43,7 +46,7 @@ export function OnThisDay({ journal, today }: { journal: Journal; today: string 
             to={{ name: 'record', plate: entry.plate, type: entry.type, id: entry.record.id }}
             name={entry.record.name}
             icon={<RecordIcon found={entry} />}
-            meta={strings.journal.onThisDayMeta(entry.yearsAgo, provinces[entry.plate - 1].name)}
+            meta={withOwnMeta(entry.record, strings.journal.onThisDayMeta(entry.yearsAgo, provinces[entry.plate - 1].name))}
             markable
             wrapMeta
             linkRef={index === FIRST_ROWS ? addedRowRef : undefined}

@@ -4,6 +4,7 @@ import { KIND_FILTERS, STATUS_FILTERS, provinceFilterOptions } from '../lib/sear
 import type { AtlasFilters, FilterScope } from '../lib/searchFilters';
 import type { SearchActions } from '../lib/searchState';
 import { toUpperTr } from '../lib/turkish';
+import { useAtlas } from '../lib/useAtlas';
 import { strings } from '../strings';
 import { BottomSheet } from './BottomSheet';
 import { Chip, ChipGroup } from './Chip';
@@ -51,6 +52,7 @@ export function FilterSheet({ filters, scope, total, actions, onClosing, onClose
 }
 
 function FilterGroups({ filters, scope, actions }: Pick<FilterSheetProps, 'filters' | 'scope' | 'actions'>) {
+  const source = useAtlas();
   const visible = scope.visible[filters.kind];
   return (
     <>
@@ -63,7 +65,7 @@ function FilterGroups({ filters, scope, actions }: Pick<FilterSheetProps, 'filte
             onChange={(value) => actions.setProvince(value === ALL ? ALL : Number(value))}
             options={[
               { value: ALL, text: text.allProvinces },
-              ...provinceFilterOptions().map((province) => ({ value: String(province.plate), text: province.name })),
+              ...provinceFilterOptions(source).map((province) => ({ value: String(province.plate), text: province.name })),
             ]}
           />
           {visible.districts.length > 0 ? (

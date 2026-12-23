@@ -32,6 +32,7 @@ import { useNavigation } from '../lib/navigation';
 import { closeDialog, openDialog, registerOverlay, rescueFocus } from '../lib/overlay';
 import { sameRoute, type RecordType, type Route } from '../lib/route';
 import { formatDateTr } from '../lib/turkish';
+import { useAtlas } from '../lib/useAtlas';
 import { strings } from '../strings';
 import { CelebrationSheet } from './CelebrationSheet';
 import { celebrationOf, type Celebration } from './celebrationLogic';
@@ -81,6 +82,8 @@ interface MarkSheetProviderProps {
 
 export function MarkSheetProvider({ children, initialTarget, now = Date.now }: MarkSheetProviderProps) {
   const { journal, notice, addVisit, setVisitVenue, flush } = useJournal();
+  // İşaret dokunuşuyla değişmez; yalnızca kendi yerlerin değişince yenidir.
+  const source = useAtlas();
   const { route } = useNavigation();
   const [target, setTarget] = useState<SheetTarget | null>(initialTarget ?? null);
   // Kapanış işleyicisi en son hedefi okur: aynı dokunuşta önce kutu değişip sonra sayfa kapanabilir (silme).
@@ -138,14 +141,14 @@ export function MarkSheetProvider({ children, initialTarget, now = Date.now }: M
         setPressed(null);
       }
     };
-    const inAtlas = (type: RecordType, id: string) => locateRecord(type, id) !== undefined;
+    const isKnown = (type: RecordType, id: string) => locateRecord(type, id, source) !== undefined;
     return {
-      openRecord: (type, id) => open(() => (inAtlas(type, id) ? { type, id } : undefined)),
-      openNewVisit: (type, id) => open(() => (inAtlas(type, id) ? startVisit({ addVisit }, type, id) : undefined)),
+      openRecord: (type, id) => open(() => (isKnown(type, id) ? { type, id } : undefined)),
+      openNewVisit: (type, id) => open(() => (isKnown(type, id) ? startVisit({ addVisit }, type, id) : undefined)),
       openVisit: (type, id, index) =>
-        open(() => (inAtlas(type, id) ? { type, id, form: { index, isNew: false } } : undefined)),
+        open(() => (isKnown(type, id) ? { type, id, form: { index, isNew: false } } : undefined)),
     };
-  }, [addVisit, show]);
+  }, [addVisit, show, source]);
 
   const onMarkVenue = useCallback(
     (on: boolean) => {
@@ -162,7 +165,7 @@ export function MarkSheetProvider({ children, initialTarget, now = Date.now }: M
   const onClosed = useCallback((screenChanged: boolean) => {
     const closed = latestTarget.current;
     if (closed) {
-      markVenueOnClose({ journal, setVisitVenue }, closed);
+      markVenueOnClose({ journal, setVisitVenue }, closed, source);
     }
     show(null);
     onClosing();
@@ -180,7 +183,7 @@ export function MarkSheetProvider({ children, initialTarget, now = Date.now }: M
       setPressed({ key: entryKey(closed.type, closed.id), route });
     }
     setClosedAt(Date.now());
-  }, [journal, notice, route, setVisitVenue, show, onClosing, flush]);
+  }, [journal, notice, route, setVisitVenue, show, onClosing, flush, source]);
 
   const onCelebrationClosed = useCallback(() => {
     setCelebration(null);
@@ -317,7 +320,7 @@ export function MarkSheetContent({
   const { openNewVisit } = useMarkSheet();
   const { navigate } = useNavigation();
   const { type, id } = target;
-  const located = locateRecord(type, id);
+  const located = locateRecord(type, id, useAtlas());
   const view = sheetView(journal, target);
   const formIndex = view.kind === 'form' ? view.index : null;
 

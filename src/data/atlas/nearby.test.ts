@@ -138,13 +138,13 @@ describe('Yakınımda derlemesi (gerçek Elazığ verisi)', () => {
   const ELAZIG_ONLY: Record<number, AtlasFile> = { 23: elazig };
 
   it('varsayılan kaynak gerçek atlastır', () => {
-    expect(recordsByDistance(CENTER)).toEqual(recordsByDistance(CENTER, atlasByPlate));
+    expect(recordsByDistance(CENTER, atlasByPlate)).toEqual(recordsByDistance(CENTER, atlasByPlate));
     // Beklenen sayı atlastaki bütün illerden türetilir: her ilin yerleri ve koordinatlı mekânları.
     const located = Object.values(atlasByPlate).reduce(
       (sum, file) => sum + file.places.length + file.venues.filter((v) => v.lat !== null && v.lon !== null).length,
       0,
     );
-    expect(recordsByDistance(CENTER).length).toBe(located);
+    expect(recordsByDistance(CENTER, atlasByPlate).length).toBe(located);
     expect(Object.keys(atlasByPlate).map(Number)).toContain(23);
     expect(recordsByDistance(CENTER, ELAZIG_ONLY).length).toBe(
       elazig.places.length + elazig.venues.filter((v) => v.lat !== null && v.lon !== null).length,

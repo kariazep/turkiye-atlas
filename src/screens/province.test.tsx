@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App';
+import { atlasByPlate } from '../data/atlas/index.ts';
 import { countRecords, getAtlas } from '../data/atlas/lookup';
 import { recordsByDistance } from '../data/atlas/nearby';
 import type { AtlasBuy, AtlasFile } from '../data/atlas/types';
@@ -34,7 +35,7 @@ vi.mock('../data/atlas/index.ts', async (importOriginal) => {
 
 const elazig = provinces[22] as Province;
 const istanbul = provinces[33] as Province;
-const atlas = getAtlas(23) as AtlasFile;
+const atlas = getAtlas(23, atlasByPlate) as AtlasFile;
 const buys = atlas.buys as AtlasBuy[];
 
 function esc(value: string): string {
@@ -217,21 +218,21 @@ describe('ölçüt 4: buys kayıtları öteki ekranlarda yoktur', () => {
 
   it('aramada yoktur', () => {
     for (const buy of buys) {
-      const hits = searchAtlas(buy.name, DEFAULT_ATLAS_FILTERS, EMPTY_JOURNAL, 12);
+      const hits = searchAtlas(buy.name, DEFAULT_ATLAS_FILTERS, EMPTY_JOURNAL, 12, atlasByPlate);
       expect(hits.filter(({ hit }) => ids.has(hit.record.id)), buy.id).toEqual([]);
       expect(render(<SearchScreen />, buy.name), buy.id).not.toContain(buy.id);
     }
   });
 
   it("Yakınımda'da yoktur", () => {
-    const nearby = recordsByDistance({ lat: 38.68, lon: 39.22 });
+    const nearby = recordsByDistance({ lat: 38.68, lon: 39.22 }, atlasByPlate);
     expect(nearby.length).toBeGreaterThan(0);
     expect(nearby.filter((item) => ids.has(item.entry.record.id))).toEqual([]);
   });
 
   it("Defterim'de ve sayaçlarda yoktur", () => {
-    expect(journalEntries(journal)).toEqual([]);
-    expect(journalCounters(journal)).toEqual({ places: 0, foods: 0, venues: 0, provinces: 0, wishes: 0 });
+    expect(journalEntries(journal, atlasByPlate)).toEqual([]);
+    expect(journalCounters(journal, atlasByPlate)).toEqual({ places: 0, foods: 0, venues: 0, provinces: 0, wishes: 0 });
     const markup = render(<JournalScreen />);
     for (const buy of buys) {
       expect(markup).not.toContain(esc(buy.name));

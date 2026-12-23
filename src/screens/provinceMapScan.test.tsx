@@ -2,6 +2,7 @@
 // işaretler birbirinden uzak, adlı ve hedef sınıflıdır, listedeki konumlu kayıtların hepsini taşır.
 import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { atlasByPlate } from '../data/atlas/index.ts';
 import { getAtlas } from '../data/atlas/lookup';
 import { loadDistricts } from '../data/districts';
 import { provinces, type Province } from '../data/provinces';
@@ -38,7 +39,7 @@ function drawMap(province: Province, section: MapSection) {
 }
 
 function locatedCount(plate: number, section: MapSection): number {
-  const atlas = getAtlas(plate);
+  const atlas = getAtlas(plate, atlasByPlate);
   const found =
     section === 'gezilecek'
       ? (atlas?.places ?? []).map((record) => ({ type: 'yer' as const, record }))

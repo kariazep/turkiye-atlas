@@ -4,11 +4,11 @@ import { JournalNotice } from '../components/JournalNotice';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
 import { TripForm } from '../components/TripForm';
 import { useAppCloseGuard } from '../components/useCloseGuard';
-import { atlasByPlate } from '../data/atlas/index.ts';
 import { useEditableJournal, useJournal, useReadableJournal } from '../lib/journal/react';
 import { tripSummary } from '../lib/journal/trips';
 import { useNavigation } from '../lib/navigation';
 import { TRIPS_ROUTE } from '../lib/route';
+import { useAtlas } from '../lib/useAtlas';
 import { strings } from '../strings';
 import { TripBody } from './trips/TripBody';
 import { TripNotFound, UnnamedTrip } from './trips/TripNotFound';
@@ -26,7 +26,8 @@ export function TripScreen({ id }: { id: string }) {
   // Gezi silindi, Geziler açılıyor (geri gidiş eşzamansızdır): arada "bulunamadı" görünmesin.
   const [leaving, setLeaving] = useState(false);
   const onFormClosing = useAppCloseGuard();
-  const summary = useMemo(() => (journal ? tripSummary(journal, id, atlasByPlate) : undefined), [journal, id]);
+  const source = useAtlas();
+  const summary = useMemo(() => (journal ? tripSummary(journal, id, source) : undefined), [journal, id, source]);
 
   const onFormClosed = (result: FormResult) => {
     setFormOpen(false);

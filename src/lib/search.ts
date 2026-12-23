@@ -1,6 +1,5 @@
 // Aramanın ortak parçaları: süzgeç değerleri, Türkçe katlama, ad eşleşmesi, kayıtların listesi ve ada göre sıra.
 // Saf işlevlerdir. Aramanın kendisi searchCore.ts'te, süzgeçler searchFilters.ts'tedir.
-import { atlasByPlate } from '../data/atlas/index.ts';
 import type { AtlasFood, AtlasSource, Place, Venue } from '../data/atlas/types.ts';
 import { provinces as allProvinces, type Province } from '../data/provinces';
 import { RECORD_TYPES, type RecordType } from './route';
@@ -43,7 +42,7 @@ export function matchesName(name: string, words: readonly string[]): boolean {
 
 // İl süzgecinin seçenekleri: yalnızca atlas içeriği olan iller, plaka sırasıyla.
 export function provinceFilterOptions(
-  source: AtlasSource = atlasByPlate,
+  source: AtlasSource,
   provinceList: readonly Province[] = allProvinces,
 ): Province[] {
   return provinceList.filter((province) => Object.hasOwn(source, province.plate));

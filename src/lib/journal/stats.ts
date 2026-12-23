@@ -1,7 +1,6 @@
 // İstatistik ekranının toplamları (saf): bölgeler, türler, en çok kaydın olduğu iller, tarihi bilinmeyenler. Yıl
-// satırları years.ts'tedir. Yalnızca atlasta bulunan kayıtlar sayılır (derived.ts).
-import { atlasByPlate } from '../../data/atlas/index.ts';
-import type { FoodCategory, PlaceKind } from '../../data/atlas/types.ts';
+// satırları years.ts'tedir. Tür oranları yalnızca atlasın kayıtlarını, ötekiler kendi eklediğin yerleri de sayar.
+import type { AtlasFiles, FoodCategory, PlaceKind } from '../../data/atlas/types.ts';
 import { provinces, type Region } from '../../data/provinces.ts';
 import { strings } from '../../strings';
 import { compareTr } from '../turkish';
@@ -30,7 +29,7 @@ export interface JournalStats {
   readonly undated: TypeCounts;
   // Yedi bölgenin hepsi; gidilen il / bölgenin ili.
   readonly regions: readonly Share<Region>[];
-  // Yalnızca kaydı olan türler; gidilen / atlastaki.
+  // Yalnızca atlasta kaydı olan türler; gidilen / atlastaki.
   readonly placeKinds: readonly Share<PlaceKind>[];
   readonly foodCategories: readonly Share<FoodCategory>[];
   // En çok 5 il: kayıt sayısına, sonra ada göre.
@@ -69,29 +68,31 @@ interface KindTotals {
 }
 
 // Atlas değişmez; tür toplamları kaynak başına bir kez sayılır.
-const totalsCache = new WeakMap<AtlasSource, KindTotals>();
+const totalsCache = new WeakMap<AtlasFiles, KindTotals>();
 
-function kindTotals(source: AtlasSource): KindTotals {
-  let totals = totalsCache.get(source);
+function kindTotals(atlas: AtlasFiles): KindTotals {
+  let totals = totalsCache.get(atlas);
   if (!totals) {
-    const files = Object.values(source);
+    const files = Object.values(atlas);
     totals = {
       placeKinds: tally(files.flatMap(({ places }) => places.map(({ kind }) => kind))),
       foodCategories: tally(files.flatMap(({ foods }) => foods.map(({ category }) => category))),
     };
-    totalsCache.set(source, totals);
+    totalsCache.set(atlas, totals);
   }
   return totals;
 }
 
 const regionTotals = tally(provinces.map(({ region }) => region));
 
-export function journalStats(journal: Journal, source: AtlasSource = atlasByPlate): JournalStats {
+// source: sayılan bütün kayıtlar (birleşik dizin); atlas: tür oranlarının pay ve paydası.
+export function journalStats(journal: Journal, source: AtlasSource, atlas: AtlasFiles): JournalStats {
   const visited = visitedRecords(journal, source);
   const undated = tally(visited.flatMap(({ undated, type }) => (undated ? [type] : [])));
   const provinceCounts = tally(visited.map(({ plate }) => plate));
   const regionCounts = tally(provinces.flatMap(({ plate, region }) => (provinceCounts.has(plate) ? [region] : [])));
-  const { placeKinds, foodCategories } = kindTotals(source);
+  const { placeKinds, foodCategories } = kindTotals(atlas);
+  const inAtlas = visitedRecords(journal, atlas);
   return {
     records: visited.length,
     provinces: provinceCounts.size,
@@ -101,12 +102,12 @@ export function journalStats(journal: Journal, source: AtlasSource = atlasByPlat
       (region) => region,
     ),
     placeKinds: shares(
-      tally(visited.flatMap((entry) => (entry.type === 'yer' ? [entry.record.kind] : []))),
+      tally(inAtlas.flatMap((entry) => (entry.type === 'yer' ? [entry.record.kind] : []))),
       placeKinds,
       (kind) => strings.placeKinds[kind],
     ),
     foodCategories: shares(
-      tally(visited.flatMap((entry) => (entry.type === 'lezzet' ? [entry.record.category] : []))),
+      tally(inAtlas.flatMap((entry) => (entry.type === 'lezzet' ? [entry.record.category] : []))),
       foodCategories,
       (category) => strings.foodCategories[category],
     ),

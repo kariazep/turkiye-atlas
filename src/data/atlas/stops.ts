@@ -3,7 +3,6 @@ import { wishEntries } from '../../lib/journal/derived';
 import { entryKey, type Journal } from '../../lib/journal/model';
 import { compareTr } from '../../lib/turkish.ts';
 import { provinces } from '../provinces.ts';
-import { atlasByPlate } from './index.ts';
 import { locatedEntries, type NearbyRecord } from './nearby.ts';
 import type { AtlasSource } from './types.ts';
 
@@ -20,7 +19,7 @@ export interface Stop {
 // Atlas kaynağı başına bir kez kurulur.
 const cache = new WeakMap<AtlasSource, ReadonlyMap<string, Stop>>();
 
-export function stopIndex(source: AtlasSource = atlasByPlate): ReadonlyMap<string, Stop> {
+export function stopIndex(source: AtlasSource): ReadonlyMap<string, Stop> {
   const cached = cache.get(source);
   if (cached) {
     return cached;
@@ -35,8 +34,8 @@ export function stopIndex(source: AtlasSource = atlasByPlate): ReadonlyMap<strin
   return index;
 }
 
-// Rotanın durakları, sırasıyla; atlasta karşılığı kalmayan anahtar atlanır.
-export function stopsOf(keys: readonly string[], source: AtlasSource = atlasByPlate): Stop[] {
+// Rotanın durakları, sırasıyla; kaynakta karşılığı kalmayan anahtar atlanır.
+export function stopsOf(keys: readonly string[], source: AtlasSource): Stop[] {
   const index = stopIndex(source);
   return keys.flatMap((key) => index.get(key) ?? []);
 }
@@ -49,7 +48,7 @@ export interface WishedStops {
 }
 
 // İstek listesinden rotaya eklenebilecekler.
-export function wishedStops(journal: Journal, source: AtlasSource = atlasByPlate): WishedStops {
+export function wishedStops(journal: Journal, source: AtlasSource): WishedStops {
   const wishes = wishEntries(journal, source);
   const stops = stopsOf(wishes.map(({ key }) => key), source).sort((a, b) => compareTr(a.name, b.name) || (a.key < b.key ? -1 : 1));
   const groups = provinces

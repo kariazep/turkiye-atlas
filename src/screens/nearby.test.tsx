@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { chipClass } from '../components/Chip';
+import { atlasByPlate } from '../data/atlas/index.ts';
 import { foodsForVenue, getAtlas, sortByName, venuesForFood } from '../data/atlas/lookup';
 import { filterNearby, nearbyRecords, nearestRecord, type NearbyFilters } from '../data/atlas/nearby';
 import type { AtlasFile } from '../data/atlas/types';
@@ -53,7 +54,7 @@ function esc(value: string): string {
 }
 
 const elazig = provinces[22] as Province;
-const atlas = getAtlas(23) as AtlasFile;
+const atlas = getAtlas(23, atlasByPlate) as AtlasFile;
 
 // Elazığ merkezi; 13 Aralık 2026 10.52 (cihazın yerel saati).
 const CENTER = { lat: 38.6748, lon: 39.2225 };
@@ -180,7 +181,7 @@ describe('Yakınımda: konum varken', () => {
   it('Elazığ merkezinde 20 km: sayı etiketi, yarıçap seçimi, sıralı ve mesafeli liste', () => {
     const markup = render(<NearbyScreen />, located());
     const main = mainRegion(markup);
-    const expected = nearbyRecords(CENTER, 20);
+    const expected = nearbyRecords(CENTER, 20, atlasByPlate);
     expect(expected.length).toBeGreaterThan(0);
     expect(main).toContain(`>${strings.nearby.countLabel(20, expected.length)}</p>`);
     expect(strings.nearby.countLabel(20, 14)).toBe('20 KM İÇİNDE 14 KAYIT');
@@ -232,7 +233,7 @@ describe('Yakınımda: konum varken', () => {
   it('her yarıçapta sayı ve liste derlemeyle aynı', () => {
     for (const radius of RADIUS_OPTIONS) {
       const main = mainRegion(render(<NearbyScreen />, located({ radiusKm: radius })));
-      const expected = nearbyRecords(CENTER, radius);
+      const expected = nearbyRecords(CENTER, radius, atlasByPlate);
       expect(main).toContain(`>${radius} KM İÇİNDE ${expected.length} KAYIT</p>`);
       expect(list(main, strings.nearby.listLabel).hrefs).toHaveLength(expected.length);
     }
@@ -264,9 +265,9 @@ describe('Yakınımda: konum varken', () => {
   it('yarıçapta kayıt yoksa: başlık, açıklama ve en yakın kayda bağlantı', () => {
     // En büyük yarıçap seçeneği 100 km.
     expect(Math.max(...RADIUS_OPTIONS)).toBe(100);
-    expect(nearbyRecords(FAR_FROM_TURKEY, 100)).toEqual([]);
+    expect(nearbyRecords(FAR_FROM_TURKEY, 100, atlasByPlate)).toEqual([]);
     const main = mainRegion(render(<NearbyScreen />, located({ radiusKm: 100 }, FAR_FROM_TURKEY)));
-    const nearest = nearestRecord(FAR_FROM_TURKEY);
+    const nearest = nearestRecord(FAR_FROM_TURKEY, atlasByPlate);
     expect(nearest).toBeDefined();
     expect(main).toContain('>100 KM İÇİNDE 0 KAYIT</p>');
     expect(main).toContain(`>${esc(strings.nearby.emptyTitle)}</h2>`);
@@ -362,7 +363,7 @@ describe('Yakınımda: tür ve durum çipleri', () => {
   const hrefs = (main: string) => list(main, strings.nearby.listLabel).hrefs;
 
   // Merkeze 20 km'deki ilk iki yer ve ilk iki mekân: biri gidilmiş, biri istekli.
-  const near = nearbyRecords(CENTER, 20);
+  const near = nearbyRecords(CENTER, 20, atlasByPlate);
   const [visitedPlace, wishedPlace] = near.filter((item) => item.entry.type === 'yer');
   const [visitedVenue, wishedVenue] = near.filter((item) => item.entry.type === 'mekan');
   const entries: Record<string, JournalRecord> = {
@@ -433,7 +434,7 @@ describe('Yakınımda: tür ve durum çipleri', () => {
     press('50 km', 'Yarıçap');
     draw(location, journal, <ProvinceScreen province={elazig} section="gezilecek" />);
     const main = draw(location, journal);
-    const expected = filterNearby(nearbyRecords(CENTER, 50), journal.getState().journal, { kind: 'mekan', status: 'unvisited' });
+    const expected = filterNearby(nearbyRecords(CENTER, 50, atlasByPlate), journal.getState().journal, { kind: 'mekan', status: 'unvisited' });
     expect(selected(main, 'Yarıçap')).toEqual(['50 km']);
     expect(selected(main, 'Tür')).toEqual(['Mekânlar']);
     expect(selected(main, 'Durum')).toEqual(['Gitmediklerim']);
@@ -461,7 +462,7 @@ describe('Yakınımda: tür ve durum çipleri', () => {
     expect(selected(main, 'Yarıçap')).toEqual(['50 km']);
     expect(selected(main, 'Tür')).toEqual(['Hepsi']);
     expect(selected(main, 'Durum')).toEqual(['Hepsi']);
-    expect(hrefs(main)).toEqual(nearbyRecords(CENTER, 50).map(hrefOf));
+    expect(hrefs(main)).toEqual(nearbyRecords(CENTER, 50, atlasByPlate).map(hrefOf));
     expect(main).not.toContain('Süzgeçleri sıfırla');
   });
 

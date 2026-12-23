@@ -2,9 +2,10 @@ import { useLayoutEffect, useRef, type RefObject } from 'react';
 import { Chip, ChipGroup } from '../components/Chip';
 import { RecordRow } from '../components/RecordRow';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
+import { atlasByPlate } from '../data/atlas/index.ts';
 import { countRecords, getAtlas, sortByName } from '../data/atlas/lookup';
 import { stopsOf } from '../data/atlas/stops';
-import type { ProvinceRecords } from '../data/atlas/types';
+import type { AtlasFile } from '../data/atlas/types';
 import { neighborsOf } from '../data/provinceGraph';
 import { provinces, type Province } from '../data/provinces';
 import { turkeyMap, type TurkeyMapProvince } from '../data/turkeyMap';
@@ -19,6 +20,7 @@ import { appearanceOf, routeOf } from '../lib/prefs/prefs';
 import { usePrefs } from '../lib/prefs/react';
 import { CORRIDOR_ROUTE, DEFAULT_SECTION, ITINERARY_ROUTE, type Route } from '../lib/route';
 import { toUpperTr } from '../lib/turkish';
+import { useAtlas } from '../lib/useAtlas';
 import { strings } from '../strings';
 import { routeSummary } from './itinerary/routeText';
 
@@ -33,8 +35,9 @@ const locatedCount = (records: readonly Locatable[]) => records.filter(({ lat, l
 export function MapScreen() {
   const { status, journal } = useJournal();
   const { mapProvince, setMapProvince, setSectionView } = useMapView();
+  const source = useAtlas();
   const ready = status === 'ready';
-  const visited = ready ? visitedProvincePlates(journal) : new Set<number>();
+  const visited = ready ? visitedProvincePlates(journal, source) : new Set<number>();
   const count = visited.size;
 
   const titleRef = useRef<HTMLHeadingElement>(null);
@@ -52,7 +55,7 @@ export function MapScreen() {
 
   // İl sayfası harita görünümünde açılsın; gösterecek kaydı yoksa seçim olduğu gibi kalır.
   const chooseMapView = (plate: number) => {
-    if (locatedCount(getAtlas(plate)?.places ?? []) > 0) {
+    if (locatedCount(getAtlas(plate, source)?.places ?? []) > 0) {
       setSectionView(DEFAULT_SECTION, 'map');
     }
   };
@@ -110,7 +113,7 @@ export function MapScreen() {
 // Haritanın altından açılan ekranlar; her satırda ekranın adı ve ek bilgisi.
 function Entries() {
   const { prefs } = usePrefs();
-  const stops = stopsOf(routeOf(prefs).stops);
+  const stops = stopsOf(routeOf(prefs).stops, useAtlas());
   return (
     <ul className="mt-5 border-y border-divider">
       <RecordRow to={ITINERARY_ROUTE} name={strings.itinerary.title} meta={stops.length === 0 ? strings.itinerary.none : routeSummary(stops)} wrapMeta />
@@ -207,13 +210,13 @@ interface SelectedProvinceProps {
 }
 
 function SelectedProvince({ plate, headingRef, onOpen, onBack }: SelectedProvinceProps) {
-  const atlas = getAtlas(plate);
+  const atlas = getAtlas(plate, atlasByPlate);
   return (
     <div className="flex flex-col gap-2">
       <h2 ref={headingRef} tabIndex={-1} className="font-serif text-item font-semibold text-ink outline-none">
         {provinceOf(plate).name}
       </h2>
-      <p className="font-sans text-body text-ink-muted">{atlas ? <ProvinceNumbers atlas={atlas} /> : strings.province.preparingTitle}</p>
+      <p className="font-sans text-body text-ink-muted">{atlas ? <ProvinceNumbers plate={plate} atlas={atlas} /> : strings.province.preparingTitle}</p>
       <Link to={provinceRoute(plate)} onOpen={onOpen} className={`${BUTTON} bg-accent text-on-accent`}>
         {atlas ? strings.map.openProvinceMap : strings.map.openProvince}
       </Link>
@@ -224,15 +227,17 @@ function SelectedProvince({ plate, headingRef, onOpen, onBack }: SelectedProvinc
   );
 }
 
-// "Gezilen 1/27 · Tadılan 0/19 · Mekân 0/10 · haritada 37 kayıt".
-function ProvinceNumbers({ atlas }: { atlas: ProvinceRecords }) {
+// "Gezilen 1/27 · Tadılan 0/19 · Mekân 0/10 · haritada 37 kayıt". İlerleme yalnızca atlastan; haritadaki kayıtlar kendi
+// eklediğin yerlerle birlikte, açılacak haritadaki kadar.
+function ProvinceNumbers({ plate, atlas }: { plate: number; atlas: AtlasFile }) {
   const { journal } = useJournal();
+  const shown = getAtlas(plate, useAtlas()) ?? atlas;
   const { visitedPlaces, tastedFoods, visitedVenues } = provinceProgress(journal, atlas);
   const { places, foods, venues } = countRecords(atlas);
   return (
     <>
       {strings.province.progress(visitedPlaces, places, tastedFoods, foods, visitedVenues, venues)}
-      {strings.map.locatedCount(locatedCount(atlas.places) + locatedCount(atlas.venues))}
+      {strings.map.locatedCount(locatedCount(shown.places) + locatedCount(shown.venues))}
     </>
   );
 }

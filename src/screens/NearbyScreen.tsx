@@ -8,6 +8,7 @@ import { RecordIcon } from '../components/RecordIcon';
 import { RecordRow } from '../components/RecordRow';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
 import { ViewToggle } from '../components/ViewToggle';
+import { atlasByPlate } from '../data/atlas/index.ts';
 import {
   NEARBY_KINDS,
   NEARBY_STATUSES,
@@ -32,8 +33,9 @@ import { useMapView } from '../lib/mapViewState';
 import { Link } from '../lib/navigation';
 import { PROVINCES_ROUTE, sectionForType, type Route } from '../lib/route';
 import { formatClockTr } from '../lib/turkish';
+import { useAtlas } from '../lib/useAtlas';
 import { strings } from '../strings';
-import { listTags, withVisitsMeta } from './recordText';
+import { listTags, withOwnMeta, withVisitsMeta } from './recordText';
 
 const BODY_MUTED = 'font-sans text-body text-ink-muted';
 const PRIMARY_BUTTON =
@@ -59,6 +61,7 @@ const mapContext = (radiusKm: number, { kind, status }: NearbyFilters) => `${rad
 export function NearbyScreen() {
   const location = useLocation();
   const { journal } = useJournal();
+  const source = useAtlas();
   const { position } = location;
   const countRef = useRef<HTMLDivElement>(null);
   // Dokunulan düğme kaybolur; odak, liste boşken de ekranda olan sonuç sayısına alınır.
@@ -66,7 +69,7 @@ export function NearbyScreen() {
     location.resetFilters();
     countRef.current?.focus();
   };
-  const items = position ? filterNearby(nearbyRecords(position, location.radiusKm), journal, location.filters) : [];
+  const items = position ? filterNearby(nearbyRecords(position, location.radiusKm, source), journal, location.filters) : [];
   return (
     <Screen nav="nearby">
       <ScreenHeader back={false}>
@@ -95,7 +98,7 @@ export function NearbyScreen() {
 
 // Günün kaydı: konumdan bağımsız tek satır; sonuç sayısına ve süzgeçlere girmez.
 function DailyRecord() {
-  const daily = recordOfTheDay(todayIso(new Date()));
+  const daily = recordOfTheDay(todayIso(new Date()), atlasByPlate);
   if (!daily) {
     return null;
   }
@@ -176,12 +179,15 @@ function NearbyRow({ item: { entry, distanceKm } }: { item: NearbyItem }) {
       name={entry.record.name}
       icon={<RecordIcon found={entry} />}
       tags={listTags(entry, todayIso(new Date()))}
-      meta={withVisitsMeta(
-        visitCount(journal, entry.type, entry.record.id),
-        strings.nearby.rowMeta(
-          formatDistance(distanceKm),
-          provinceName(entry.plate),
-          strings.sections[sectionForType(entry.type)],
+      meta={withOwnMeta(
+        entry.record,
+        withVisitsMeta(
+          visitCount(journal, entry.type, entry.record.id),
+          strings.nearby.rowMeta(
+            formatDistance(distanceKm),
+            provinceName(entry.plate),
+            strings.sections[sectionForType(entry.type)],
+          ),
         ),
       )}
       text={entry.record.why}
@@ -270,7 +276,7 @@ function PositionLine({ location, position }: { location: LocationApi; position:
 }
 
 function EmptyRadius({ position }: { position: LocationPosition }) {
-  const nearest = nearestRecord(position);
+  const nearest = nearestRecord(position, useAtlas());
   return (
     <section className="border-t border-divider px-margin pt-5">
       <h2 className="font-serif text-item font-semibold text-ink">{strings.nearby.emptyTitle}</h2>

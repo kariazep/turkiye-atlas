@@ -4,6 +4,7 @@
 import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { atlasByPlate } from '../data/atlas/index.ts';
 import { getAtlas, venuesForFood } from '../data/atlas/lookup';
 import type { AtlasFile } from '../data/atlas/types';
 import { createJournalController, readyState, type JournalController } from '../lib/journal/controller';
@@ -46,7 +47,7 @@ vi.mock('react/jsx-dev-runtime', async (importOriginal) => {
 
 const NOW = new Date(2026, 11, 13, 15, 30);
 const TODAY = '2026-12-13';
-const atlas = getAtlas(23) as AtlasFile;
+const atlas = getAtlas(23, atlasByPlate) as AtlasFile;
 const PLACE = '23-harput-kalesi';
 const FOOD = '23-harput-koftesi';
 const VENUES = venuesForFood(atlas, FOOD);

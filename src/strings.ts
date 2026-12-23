@@ -127,9 +127,10 @@ export const strings = {
     settings: 'Ayarlar',
   },
   // Mesafeli ek bilgi satırı: mesafe başta, "2,3 km · Kale · Harput".
-  withDistance: (distance: string, rest: string) => `${distance}${SEPARATOR}${rest}`,
+  // İlçesi yazılmamış kendi mekânının ek bilgisi (rest) boştur; ayraç yazılmaz.
+  withDistance: (distance: string, rest: string) => (rest === '' ? distance : `${distance}${SEPARATOR}${rest}`),
   // Birden çok ziyareti olan kaydın ek bilgisi: "Kale · Merkez · 2 kez".
-  withVisitCount: (rest: string, count: number) => `${rest}${SEPARATOR}${visitTimes(count)}`,
+  withVisitCount: (rest: string, count: number) => (rest === '' ? visitTimes(count) : `${rest}${SEPARATOR}${visitTimes(count)}`),
   // Listenin hangi sırayla dizildiğini gösteren üst etiket.
   sortOrder: {
     byDistance: 'YAKINDAN UZAĞA',
@@ -243,6 +244,8 @@ export const strings = {
     whenToGo: (text: string) => `Ne zaman gidilir: ${text}`,
     // İlçe seçeneği: "Palu (3)".
     districtOption: (district: string, count: number) => `${district} (${count})`,
+    // İlçeye göre sıralamada, ilçesi yazılmamış kendi yerlerinin başlığı.
+    noDistrict: 'İlçesi yazılmamış',
     // Başlıklı listede grup başlığı "PALU · 1/3", okunuşu ve grubun liste adı "Gezilecek, Palu".
     groupLabel: (name: string, marked: number, total: number) => `${toUpperTr(name)}${SEPARATOR}${marked}/${total}`,
     groupSpoken: (name: string, marked: number, total: number) => `${name}: ${total} kayıt, ${marked} işaretli`,
@@ -831,6 +834,10 @@ export const strings = {
     // Tekrar sorusuna "Evet" denmiş kayıtların hazır listesi.
     again: 'Tekrar giderim',
     againEmpty: 'Bir ziyarette “Tekrar gider miyim?” sorusuna “Evet” deyince kayıt burada görünür.',
+    // Kendi eklediğin yerlerin hazır listesi: "3 kayıt".
+    ownPlaces: 'Kendi yerlerin',
+    ownPlacesSummary: (count: number) => `${count} kayıt`,
+    ownPlacesEmpty: 'Atlasta olmayan bir yeri kendin ekleyebilirsin.',
     create: 'Yeni liste',
     limit: (max: number) => `En çok ${max} liste eklenebilir.`,
     // Liste sayfası: "7 KAYIT · 4'Ü GİDİLMİŞ".
@@ -981,6 +988,12 @@ export const strings = {
       otherProvince: (provinceName: string) => `Bu nokta haritada ${placeLocative(provinceName)} görünüyor.`,
       noProvince: 'Bu nokta haritada hiçbir ile düşmüyor.',
     },
+    // Kayıt sayfasındaki etiket; liste satırlarında ek bilginin başı.
+    tag: 'Senin eklediğin',
+    edit: 'Düzenle',
+    // Giriş yerleri: il sayfası ve "Kendi yerlerin"; Ara.
+    add: 'Kendi yerini ekle',
+    addFromSearch: 'Kendi yerin olarak ekle',
     delete: 'Bu yeri sil',
     // Ziyaret yoksa ortadaki cümle yazılmaz.
     deleteQuestion: (name: string, visits: number) =>

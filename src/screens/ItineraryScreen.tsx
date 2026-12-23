@@ -1,5 +1,6 @@
 import { useCallback, useLayoutEffect, useRef, useState, type MouseEvent, type Ref } from 'react';
 import { chipClass } from '../components/Chip';
+import { JournalNotice } from '../components/JournalNotice';
 import { useMapZoom } from '../components/map/useMapZoom';
 import { Picker } from '../components/Picker';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
@@ -26,6 +27,7 @@ import {
   type RouteStart,
 } from '../lib/prefs/savedRoute';
 import { toUpperTr } from '../lib/turkish';
+import { useAtlas } from '../lib/useAtlas';
 import { strings } from '../strings';
 import { ItineraryMap } from './itinerary/ItineraryMap';
 import { routeSummary } from './itinerary/routeText';
@@ -59,18 +61,22 @@ function toRouteStops(stops: readonly Stop[]): RouteStop[] {
 // "Rotam": istek listesinden seçilen duraklar, kısa bir sırayla ve Google Haritalar bağlantısıyla. Rota telefonda durur
 // (ayarlar.json). Ekran konum istemez; bellekte varsa yalnızca sıralamada kullanır, bağlantıya yazmaz.
 export function ItineraryScreen() {
-  const { status, journal } = useJournal();
+  const { status, notice, journal } = useJournal();
+  const source = useAtlas();
   const { prefs, editRoute } = usePrefs();
   const { position } = useLocation();
   const { itineraryView, setItineraryView } = useMapView();
 
+  // Dosyası okunamayan defterde kendi yerlerin bilinmez; bir rota işlemi onları ayar dosyasından kalıcı düşürürdü. Rota
+  // okunur, değiştiren düğmeler çizilmez.
+  const editable = notice !== 'load-failed';
   const route = routeOf(prefs);
   const start = startOf(route);
-  const stops = toRouteStops(stopsOf(route.stops));
+  const stops = toRouteStops(stopsOf(route.stops, source));
   const visited = stops.filter(({ found: { type, record } }) => isVisited(journal, type, record.id));
   const context: RouteContext = {
-    valid: stopIndex(),
-    sort: (keys, from) => orderStops(stopsOf(keys), from === 'here' ? position : null).map(keyOf),
+    valid: stopIndex(source),
+    sort: (keys, from) => orderStops(stopsOf(keys, source), from === 'here' ? position : null).map(keyOf),
   };
 
   // Harita çizilmezken de durak listesi değişince yaklaşma boşalır.
@@ -127,10 +133,14 @@ export function ItineraryScreen() {
     <StopRow
       key={stop.key}
       stop={stop}
-      onMove={(step) => {
-        moved.current = { key: stop.key, step };
-        void editRoute((saved) => moveStop(saved, stop.key, step, context));
-      }}
+      onMove={
+        editable
+          ? (step) => {
+              moved.current = { key: stop.key, step };
+              void editRoute((saved) => moveStop(saved, stop.key, step, context));
+            }
+          : undefined
+      }
       buttonRef={(step) => buttonRef(stop.key, step)}
     />
   );
@@ -145,20 +155,25 @@ export function ItineraryScreen() {
           {ready && hasStops ? <LabelLine>{toUpperTr(routeSummary(stops))}</LabelLine> : null}
           <h1 className="font-serif text-title font-semibold text-ink">{text.title}</h1>
         </ScreenHeader>
+        {ready && !editable ? <JournalNotice /> : null}
         {ready ? (
           <div onClickCapture={guardTap}>
             {hasStops ? (
               <>
                 <div className="flex flex-wrap items-end gap-x-inline gap-y-3 px-margin pb-5">
-                  <Picker
-                    label={text.startLabel}
-                    value={start}
-                    options={STARTS.map((value) => ({ value, text: text.starts[value] }))}
-                    onChange={(value) => void editRoute((saved) => setStart(saved, value as RouteStart, context))}
-                  />
-                  <button type="button" onClick={() => void editRoute((saved) => sortStops(saved, context))} className={chipClass(false)}>
-                    {text.sort}
-                  </button>
+                  {editable ? (
+                    <>
+                      <Picker
+                        label={text.startLabel}
+                        value={start}
+                        options={STARTS.map((value) => ({ value, text: text.starts[value] }))}
+                        onChange={(value) => void editRoute((saved) => setStart(saved, value as RouteStart, context))}
+                      />
+                      <button type="button" onClick={() => void editRoute((saved) => sortStops(saved, context))} className={chipClass(false)}>
+                        {text.sort}
+                      </button>
+                    </>
+                  ) : null}
                   <ViewToggle ref={toggleRef} value={itineraryView} onChange={setItineraryView} />
                 </div>
                 {itineraryView === 'map' ? (
@@ -169,23 +184,25 @@ export function ItineraryScreen() {
                   </ol>
                 )}
               </>
-            ) : (
+            ) : editable ? (
               <p className="px-margin font-sans text-body text-ink">{text.empty}</p>
-            )}
+            ) : null}
             {/* Ekleme düğmesi boş ve dolu rotada aynı öğedir: sayfa kapanınca odak ona döner. */}
             <div className="flex flex-col gap-2 px-margin pt-5">
               {hasStops ? <MapsLinks key="links" stops={stops} fromFirst={start === 'first'} /> : null}
-              <button
-                key="add"
-                ref={addRef}
-                type="button"
-                aria-haspopup="dialog"
-                onClick={() => setSheetOpen(true)}
-                className={hasStops ? OUTLINE : PRIMARY}
-              >
-                {text.addStops}
-              </button>
-              {visited.length > 0 ? (
+              {editable ? (
+                <button
+                  key="add"
+                  ref={addRef}
+                  type="button"
+                  aria-haspopup="dialog"
+                  onClick={() => setSheetOpen(true)}
+                  className={hasStops ? OUTLINE : PRIMARY}
+                >
+                  {text.addStops}
+                </button>
+              ) : null}
+              {editable && visited.length > 0 ? (
                 <button
                   type="button"
                   onClick={() => {
@@ -203,7 +220,7 @@ export function ItineraryScreen() {
           </div>
         ) : null}
       </Screen>
-      {sheetOpen ? (
+      {sheetOpen && editable ? (
         <StopSheet
           stops={stops}
           onAdd={(key) => void editRoute((saved) => addStop(saved, key, context))}

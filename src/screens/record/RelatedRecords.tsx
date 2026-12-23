@@ -8,7 +8,9 @@ import { formatDistance } from '../../lib/distance';
 import { Link } from '../../lib/navigation';
 import { SEARCH_ROUTE, sectionForType } from '../../lib/route';
 import { useSearch } from '../../lib/searchState';
+import { useAtlas } from '../../lib/useAtlas';
 import { strings } from '../../strings';
+import { withOwnMeta } from '../recordText';
 
 function provinceName(plate: number): string {
   return provinces.find((province) => province.plate === plate)?.name ?? String(plate);
@@ -18,11 +20,12 @@ function provinceName(plate: number): string {
 // koordinatından ölçülür. İkisi de yoksa bölüm çizilmez.
 export function RelatedRecords({ entry: { type, plate, record } }: { entry: NearbyRecord }) {
   const { openDistrict } = useSearch();
+  const source = useAtlas();
   // Bütün atlas taranır; kayıt değişmedikçe bir kez.
   const { district } = record;
   const { neighbors, districtCount } = useMemo(
-    () => relatedRecords({ type, plate, record } as NearbyRecord),
-    [type, plate, record],
+    () => relatedRecords({ type, plate, record } as NearbyRecord, source),
+    [type, plate, record, source],
   );
   if (neighbors.length === 0 && districtCount === 0) {
     return null;
@@ -40,10 +43,13 @@ export function RelatedRecords({ entry: { type, plate, record } }: { entry: Near
               to={{ name: 'record', plate: entry.plate, type: entry.type, id: entry.record.id }}
               name={entry.record.name}
               icon={<RecordIcon found={entry} />}
-              meta={strings.nearby.rowMeta(
-                formatDistance(distanceKm),
-                provinceName(entry.plate),
-                strings.sections[sectionForType(entry.type)],
+              meta={withOwnMeta(
+                entry.record,
+                strings.nearby.rowMeta(
+                  formatDistance(distanceKm),
+                  provinceName(entry.plate),
+                  strings.sections[sectionForType(entry.type)],
+                ),
               )}
               markable
             />

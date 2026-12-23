@@ -11,6 +11,7 @@ import { createMemoryAdapter } from '../lib/journal/storage';
 import { NavigationProvider, useNavigation, type Navigation } from '../lib/navigation';
 import { createPrefsController } from '../lib/prefs/controller';
 import { JOURNAL_ROUTE, MAP_ROUTE, SEARCH_ROUTE, formatRoute } from '../lib/route';
+import { atlasByPlate } from '../data/atlas/index.ts';
 import { strings } from '../strings';
 
 const ARA = '#/ara';
@@ -89,7 +90,7 @@ describe('yazmadan önceki Ara', () => {
   it('satır bağlantısıyla kayda gidip dönünce odaklanmaz', async () => {
     await open(ARA);
     await tapNode(monthRow().querySelector('a') as FakeNode);
-    expect(heading()).toBe(recordsOfMonth(7)[0].record.name);
+    expect(heading()).toBe(recordsOfMonth(7, atlasByPlate)[0].record.name);
     await browserBack(ARA);
     expectSearch(false);
   });
@@ -100,7 +101,7 @@ describe('yazmadan önceki Ara', () => {
     await tap(strings.nav.back);
     expectSearch(false);
     await browserForward();
-    expect(heading()).toBe(recordsOfMonth(7)[0].record.name);
+    expect(heading()).toBe(recordsOfMonth(7, atlasByPlate)[0].record.name);
     await browserBack(ARA);
     expectSearch(false);
   });
@@ -121,7 +122,7 @@ describe('yazmadan önceki Ara', () => {
     // "Kaydı aç" gidilmiş kaydın sayfasındadır.
     await circle();
     later();
-    await tap(strings.mark.word[recordsOfMonth(7)[0].type]);
+    await tap(strings.mark.word[recordsOfMonth(7, atlasByPlate)[0].type]);
     later();
     await tap(strings.mark.done);
     await settle();
@@ -130,7 +131,7 @@ describe('yazmadan önceki Ara', () => {
     later();
     await tap(strings.mark.openRecord);
     await settle();
-    expect(heading()).toBe(recordsOfMonth(7)[0].record.name);
+    expect(heading()).toBe(recordsOfMonth(7, atlasByPlate)[0].record.name);
     await browserBack(ARA);
     expectSearch(false);
   });
@@ -159,7 +160,7 @@ describe('yazmadan önceki Ara', () => {
 
 it.each([
   ['sorgu', () => type('harput')],
-  ['süzgeç', () => tap(strings.discover.showAll(recordsOfMonth(7).length))],
+  ['süzgeç', () => tap(strings.discover.showAll(recordsOfMonth(7, atlasByPlate).length))],
 ])('%s doluyken ne yeni girişte ne geri dönüşte kutu kendiliğinden odaklanır', async (_name, fill) => {
   await open(ARA);
   await fill();
