@@ -166,6 +166,12 @@ function tripPlace(members: readonly TurkeyMapProvince[]): MapPlace {
   };
 }
 
+// Gezi haritasının penceresi, harita biriminde (SVG viewBox); gezi kitabının kapağı aynı bölümü çizer.
+export function tripMapView(plates: readonly number[]): string {
+  const { x, y, scale } = tripPlace(plates.map((plate) => turkeyMap.provinces[plate - 1]));
+  return [FRAME.x - x, FRAME.y - y, FRAME.width, FRAME.height].map((length) => (length / scale).toFixed(2)).join(' ');
+}
+
 const isInFrame = (province: TurkeyMapProvince, { x, y, scale }: MapPlace): boolean => {
   const { minX, minY, maxX, maxY } = boxOf(province);
   return (

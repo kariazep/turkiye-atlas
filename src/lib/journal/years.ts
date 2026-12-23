@@ -189,14 +189,15 @@ function firstYearsOfProvinces(visited: readonly VisitedRecord[]): Map<number, n
   return new Map([...firstDates].flatMap(([plate, date]) => (date === undefined ? [] : [[plate, yearOf(date)] as const])));
 }
 
-// Tarihli ziyareti olan yıllar, yeniden eskiye. 1900–2100 dışındaki yıllar da vardır (özetleri açılmaz: isSummaryYear).
-// source: yılın kayıtları (birleşik dizin); atlas: yılın damgaları.
-export function yearSummaries(journal: Journal, source: AtlasSource, atlas: AtlasFiles): YearSummary[] {
+// only verilirse yalnızca o yıl toplanır: ekranı tek yıl bekleyen hesap ötekileri dolaşmaz.
+function summarizeYears(journal: Journal, source: AtlasSource, atlas: AtlasFiles, only?: number): YearSummary[] {
   const visited = visitedRecords(journal, source);
   const tallies = new Map<number, YearTally>();
   for (const entry of visited) {
     const byYear = groupBy(
-      entry.visits.flatMap(({ date, rating }) => (date === undefined ? [] : [{ date, rating }])),
+      entry.visits.flatMap(({ date, rating }) =>
+        date === undefined || (only !== undefined && yearOf(date) !== only) ? [] : [{ date, rating }],
+      ),
       ({ date }) => yearOf(date),
     );
     for (const [year, visits] of byYear) {
@@ -217,9 +218,15 @@ export function yearSummaries(journal: Journal, source: AtlasSource, atlas: Atla
     );
 }
 
+// Tarihli ziyareti olan yıllar, yeniden eskiye. 1900–2100 dışındaki yıllar da vardır (özetleri açılmaz: isSummaryYear).
+// source: yılın kayıtları (birleşik dizin); atlas: yılın damgaları.
+export function yearSummaries(journal: Journal, source: AtlasSource, atlas: AtlasFiles): YearSummary[] {
+  return summarizeYears(journal, source, atlas);
+}
+
 // Tek yılın özeti; o yıl tarihli kayıt yoksa sayıları sıfır, listeleri boştur.
 export function yearSummary(journal: Journal, year: number, source: AtlasSource, atlas: AtlasFiles): YearSummary {
-  return yearSummaries(journal, source, atlas).find((summary) => summary.year === year) ?? toSummary(year, emptyTally(), [], []);
+  return summarizeYears(journal, source, atlas, year)[0] ?? toSummary(year, emptyTally(), [], []);
 }
 
 export interface GoalProgress {

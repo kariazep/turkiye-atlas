@@ -60,6 +60,16 @@ export function formatDateRangeTr(start: string, end: string): string {
   return `${formatDateTr(start).slice(0, length)} – ${formatDateTr(end)}`;
 }
 
+// Tarih aralığı, ay adıyla ve büyük harfle, ortak ay ve yıl bir kez yazılarak: "12 TEMMUZ 2026", "12 – 16 TEMMUZ 2026",
+// "28 TEMMUZ – 2 AĞUSTOS 2026", "30 ARALIK 2026 – 2 OCAK 2027". monthName: ayın (1–12) adı; metinler strings.ts'tedir.
+export function formatDateRangeLabelTr(start: string, end: string, monthName: (month: number) => string): string {
+  // Tarihin ilk parçaları: gün, ay, yıl.
+  const words = (date: string, count: number) =>
+    [String(Number(date.slice(8))), monthName(Number(date.slice(5, 7))), date.slice(0, 4)].slice(0, count).join(' ');
+  const count = start.slice(0, 7) === end.slice(0, 7) ? 1 : start.slice(0, 4) === end.slice(0, 4) ? 2 : 3;
+  return toUpperTr(start === end ? words(end, 3) : `${words(start, count)} – ${words(end, 3)}`);
+}
+
 // Anı cihazın yerel saatiyle 24 saat biçiminde, noktayla yazar: "10.52", "09.05".
 export function formatClockTr(ms: number): string {
   const date = new Date(ms);

@@ -33,6 +33,7 @@ import type { StatusFilter } from './lib/search';
 import type { MatchTier } from './lib/searchCore';
 import type { OwnType, RankingKind, RecordType, Section } from './lib/route';
 import {
+  formatDateRangeLabelTr,
   numberPossessive,
   ordinalWord,
   partitiveDativeWord,
@@ -81,11 +82,11 @@ const MONTH_FORMS = [
   ['aralık', 'aralıktan', 'aralığa'],
 ] as const;
 
+// Bir kez kurulur: Türkçe büyük harf yavaştır, kitap her günün başlığında ay adı yazar.
+const MONTH_NAMES = MONTH_FORMS.map(([name]) => `${toUpperTr(name[0])}${name.slice(1)}`);
+
 // Ay 1–12: "Nisan".
-const monthName = (month: number) => {
-  const [name] = MONTH_FORMS[month - 1];
-  return `${toUpperTr(name[0])}${name.slice(1)}`;
-};
+const monthName = (month: number) => MONTH_NAMES[month - 1];
 
 // Takvimde günün kayıt sayısı.
 const dayRecords = (count: number) => (count === 0 ? 'kayıt yok' : `${count} kayıt`);
@@ -101,6 +102,9 @@ interface FactText {
 
 // Ek bilgi satırında parçalar arasına konan ayraç.
 const SEPARATOR = ' · ';
+
+// Kaydın türü, tabloda ve kitapta.
+const RECORD_TYPES = { yer: 'Yer', lezzet: 'Lezzet', mekan: 'Mekân' } as const satisfies Record<RecordType, string>;
 
 // Kendi eklediğin yerin etiketi; ek bilginin başında ve okunuşta da geçer.
 const OWN_TAG = 'Senin eklediğin';
@@ -802,6 +806,28 @@ export const strings = {
     // Yazdırma işinin adı; kaydedilen PDF'in adı olması beklenir.
     jobName: (year: number) => `Türkiye Atlası ${year}`,
     credit: 'Türkiye Atlası uygulamasındaki defterimden',
+    // Gezi kitabının kapağındaki haritanın okunuşu (yılınki: yearSummary.mapSpoken).
+    tripMapSpoken: (name: string, provinces: number) => `${name} haritası: ${provinces} il`,
+    // "12 – 16 TEMMUZ 2026": gezi kitabının kapağında ve bölümün üst etiketinde.
+    dates: (start: string, end: string) => formatDateRangeLabelTr(start, end, monthName),
+    // Yıl kitabının kapağında: hangi yılda olduğu bilinmeyen ziyaretler.
+    undated: (visits: number) => `Tarihi bilinmeyen ${visits} ziyaret kitapta yok.`,
+    // Bölümün üst etiketi: "GEZİ · 12 – 16 TEMMUZ 2026"; aralığı yazılmamış gezide "GEZİ". Geziye bağlı olmayan günler ay
+    // ay toplanır.
+    tripKicker: (dates: string | undefined) => (dates === undefined ? 'GEZİ' : `GEZİ${SEPARATOR}${dates}`),
+    looseKicker: 'GEZİYE BAĞLI DEĞİL',
+    // Gün başlığı: "12 Temmuz · Trabzon".
+    day: (day: number, month: number, provinceName: string) => `${day} ${monthName(month)}${SEPARATOR}${provinceName}`,
+    // Satırın ek bilgisi: "Yer · Maçka", "Lezzet"; kendi yerinde ilçe yerine etiketi, "Yer · Senin eklediğin".
+    rowMeta: (type: RecordType, isOwn: boolean, district: string | undefined) =>
+      [RECORD_TYPES[type], ...(isOwn ? [OWN_TAG] : district === undefined ? [] : [district])].join(SEPARATOR),
+    // Kitabın sonundaki künye. narrative: atlasın anlatımı da basıldı.
+    colophon: (narrative: boolean) =>
+      [
+        'Türkiye Atlası uygulamasından üretildi. Notlar ve puanlar bana aittir.',
+        ...(narrative ? ["Yer ve lezzet anlatımları Türkiye Atlası'ndandır, CC BY-NC-SA 4.0 lisanslıdır."] : []),
+        'İl sınırları: Natural Earth (kamu malı).',
+      ].join(' '),
     // Yıl özetindeki düğme.
     fromYear: 'PDF olarak yazdır',
     print: 'Yazdır ya da PDF kaydet',
@@ -1436,7 +1462,7 @@ export const strings = {
         lists: 'Listeler',
         note: 'Not',
       } satisfies Record<TableColumn, string>,
-      types: { yer: 'Yer', lezzet: 'Lezzet', mekan: 'Mekân', alinir: 'Ne alınır' } satisfies Record<JournalKeyType, string>,
+      types: { ...RECORD_TYPES, alinir: 'Ne alınır' } satisfies Record<JournalKeyType, string>,
       visited: { ...MARK_WORDS, alinir: 'Aldım' } satisfies Record<JournalKeyType, string>,
       wished: 'İstiyorum',
       yes: 'Evet',

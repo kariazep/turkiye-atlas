@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { provinces } from '../data/provinces';
+import { strings } from '../strings';
 import {
   compareTr,
+  formatDateRangeLabelTr,
   formatDateRangeTr,
   formatDateTr,
   formatPlate,
@@ -194,6 +196,21 @@ describe('formatDateRangeTr', () => {
     ['2026-07-12', '2027-07-11', '12.07.2026 – 11.07.2027'],
   ])('%s, %s → %s', (start, end, expected) => {
     expect(formatDateRangeTr(start, end)).toBe(expected);
+  });
+});
+
+describe('formatDateRangeLabelTr', () => {
+  it.each([
+    ['2026-07-12', '2026-07-12', '12 TEMMUZ 2026'],
+    ['2026-07-12', '2026-07-16', '12 – 16 TEMMUZ 2026'],
+    ['2026-07-28', '2026-08-02', '28 TEMMUZ – 2 AĞUSTOS 2026'],
+    ['2026-12-30', '2027-01-02', '30 ARALIK 2026 – 2 OCAK 2027'],
+    // Baştaki sıfır yazılmaz; ayın harfleri Türkçe kuralla büyür.
+    ['2026-04-01', '2026-04-09', '1 – 9 NİSAN 2026'],
+    ['2026-09-30', '2026-10-01', '30 EYLÜL – 1 EKİM 2026'],
+    ['2026-04-05', '2027-04-05', '5 NİSAN 2026 – 5 NİSAN 2027'],
+  ])('%s, %s → %s', (start, end, expected) => {
+    expect(formatDateRangeLabelTr(start, end, strings.yearSummary.monthName)).toBe(expected);
   });
 });
 

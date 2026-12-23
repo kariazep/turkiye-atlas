@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { atlasByPlate } from '../../data/atlas';
 import { addVisit, setGoal, EMPTY_JOURNAL, type Journal, type Rating } from './model';
 import { SAMPLE_JOURNAL, SAMPLE_NAMES, SAMPLE_TODAY, journalWith, recordKeys, visitsOf } from './sampleJournal.testHelper';
+import { randomOf, randomTripJournal } from './tripJournals.testHelper';
 import { goalProgress, onThisDay, visitYears, yearChips, yearSummaries, yearSummary, type YearSummary } from './years';
 
 const ANKARA = 6;
@@ -32,6 +33,16 @@ describe('örnek defterin yılları', () => {
   it('iki yıl, yeniden eskiye', () => {
     expect(yearSummaries(SAMPLE_JOURNAL, atlasByPlate, atlasByPlate).map(({ year }) => year)).toEqual([2026, 2025]);
     expect(yearSummaries(EMPTY_JOURNAL, atlasByPlate, atlasByPlate)).toEqual([]);
+  });
+
+  it('tek yılın özeti, bütün yılların hesabındaki o yılla aynıdır (rastgele 60 defter)', () => {
+    const random = randomOf(23);
+    const journals = [SAMPLE_JOURNAL, ...Array.from({ length: 60 }, () => randomTripJournal(random))];
+    const summaries = journals.flatMap((journal) => yearSummaries(journal, atlasByPlate, atlasByPlate).map((summary) => ({ journal, summary })));
+    expect(summaries.length).toBeGreaterThan(100);
+    for (const { journal, summary } of summaries) {
+      expect(yearSummary(journal, summary.year, atlasByPlate, atlasByPlate)).toEqual(summary);
+    }
   });
 
   it('2026: sayılar, iller ve damgalar', () => {

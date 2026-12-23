@@ -34,6 +34,7 @@ const PURE_MODULES = [
   '/src/components/ListForm.tsx',
   '/src/components/ListSwatch.tsx',
   '/src/components/MapView.tsx',
+  '/src/components/PaintedMap.tsx',
   '/src/components/ShareSection.tsx',
   '/src/components/Stamp.tsx',
   '/src/components/StampGrid.tsx',
@@ -59,6 +60,7 @@ const PURE_MODULES = [
   '/src/data/provinceGeometry.ts',
   '/src/data/provinceGraph.ts',
   '/src/data/turkeyMap.ts',
+  '/src/lib/book/book.ts',
   '/src/lib/coordinates.ts',
   '/src/lib/corridor.ts',
   '/src/lib/discover.ts',
@@ -139,9 +141,10 @@ const PURE_MODULES = [
   '/src/screens/TripScreen.tsx',
   '/src/screens/TripsScreen.tsx',
   '/src/screens/YearScreen.tsx',
+  '/src/screens/book/BookCover.tsx',
+  '/src/screens/book/BookPages.tsx',
   '/src/screens/book/BookTitle.tsx',
   '/src/screens/book/PrintPanel.tsx',
-  '/src/screens/book/YearCover.tsx',
   '/src/screens/card/CardTitle.tsx',
   '/src/screens/card/SharePanel.tsx',
   '/src/screens/card/useCardImage.ts',
@@ -302,8 +305,8 @@ describe('konum saklanmaz', () => {
     }
   });
 
-  it('dışa aktarmanın çekirdeği saf modüller listesindedir; ayarları, ekranları ve cihaz katmanını içe aktarmaz', () => {
-    const paths = Object.keys(sources).filter((path) => path.startsWith('/src/lib/export/') && !/\.testHelper\./.test(path));
+  it('dışa aktarmanın ve kitabın çekirdeği saf modüller listesindedir; ayarları, ekranları ve cihaz katmanını içe aktarmaz', () => {
+    const paths = Object.keys(sources).filter((path) => /^\/src\/lib\/(?:book|export)\//.test(path) && !/\.testHelper\./.test(path));
     expect(paths.length).toBeGreaterThan(2);
     expect(paths.filter((path) => !PURE_MODULES.includes(path))).toEqual([]);
     for (const path of paths) {

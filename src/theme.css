@@ -55,6 +55,12 @@
   --text-nav: 12px; /* Alt gezinme etiketi */
   --text-nav--line-height: 16px;
 
+  /* Kâğıtta, gezi kitabının bölüm ve gün başlığı (BookPages.tsx); ekranda ikisi ayrıntı başlığı ve kayıt adı boyundadır */
+  --text-print-section: 23pt;
+  --text-print-section--line-height: 26pt;
+  --text-print-day: 13.5pt;
+  --text-print-day--line-height: 17pt;
+
   /* Harf aralığı */
   --tracking-label: 0.12em;
 
@@ -80,7 +86,7 @@
   /* Damga: büyük (ilin pasaport sayfası, kutlama) ve küçük (ızgara); src/lib/stampGeometry.ts ile aynıdır */
   --spacing-stamp: 200px;
   --spacing-stamp-small: 72px;
-  /* Kâğıtta, damgası çok yılda küçük damga (YearCover.tsx); azken baskı kuralındaki --spacing-stamp-small geçerlidir */
+  /* Kâğıtta, damgası çok yılda küçük damga (BookCover.tsx); azken baskı kuralındaki --spacing-stamp-small geçerlidir */
   --spacing-stamp-print-many: 36pt;
   --spacing-stamp-print-most: 22pt;
 

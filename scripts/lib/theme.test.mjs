@@ -234,7 +234,8 @@ describe('baskı', () => {
     for (const name of ['--spacing', '--spacing-margin', '--spacing-stamp-small', '--text-title', '--text-title--line-height', '--text-heading', '--text-heading--line-height']) {
       expect(print.declarations[name], name).toMatch(POINTS);
     }
-    for (const name of ['--spacing-stamp-print-many', '--spacing-stamp-print-most']) {
+    const paperOnly = ['--spacing-stamp-print-many', '--spacing-stamp-print-most', ...['section', 'day'].flatMap((name) => [`--text-print-${name}`, `--text-print-${name}--line-height`])];
+    for (const name of paperOnly) {
       expect(theme[name], name).toMatch(POINTS);
     }
   });

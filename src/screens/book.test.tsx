@@ -1,4 +1,5 @@
-// Yılın kitap kapağı: sayılar, adresin hâlleri ve basılan içerik. Sayılar uydurma örnek defterindir; bugün 23.12.2026'dır.
+// Yılın kitabı: kapağın sayıları, adresin hâlleri ve basılan içerik. Kapaktan sonraki sayfalar bookPages.test.tsx'tedir.
+// Sayılar uydurma örnek defterindir; bugün 23.12.2026'dır.
 // Kâğıttaki görünüş yalnızca telefonda görülür; burada neyin basılacağı ve neyin gizleneceği denetlenir.
 import { act, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -43,19 +44,22 @@ const counts = (root: Element) =>
 const map = (root: Element) => byTag(main(root), 'svg').find(({ attrs }) => attrs.role === 'img');
 const painted = (root: Element) => descendants(map(root) as Element).filter((path) => classesOf(path).includes('fill-accent')).map(({ attrs }) => Number(attrs['data-plate']));
 const stampsOf = (root: Element) => byTag(main(root), 'svg').filter((item) => classesOf(item).includes('size-stamp-small'));
+// Kapağın başlığının altı: harita, sayılar, damgalar ve imza.
+const coverOf = (root: Element) => byTag(root, 'dl')[0].parent as Element;
 const buttons = (root: Element) => texts(main(root), 'button').filter((text) => text !== '');
 
 describe('kapak', () => {
   it('üst etiket, yıl, harita, sayılar, damgalar ve imza çizimdeki sıradadır', () => {
     const root = drawBook(2026);
-    expect(texts(main(root), 'p')).toEqual(['GEZİ KİTABIM', book.hint, '', 'Türkiye Atlası uygulamasındaki defterimden']);
+    expect(texts(main(root), 'p').slice(0, 3)).toEqual(['GEZİ KİTABIM', book.hint, '']);
+    expect(texts(coverOf(root), 'p')).toEqual(['Türkiye Atlası uygulamasındaki defterimden', 'Tarihi bilinmeyen 16 ziyaret kitapta yok.']);
     expect(texts(root, 'h1')).toEqual(['2026']);
     expect(map(root)?.attrs['aria-label']).toBe('2026 haritası: 10 il');
     expect(counts(root)).toEqual({ il: 10, 'yeni il': 8, yer: 37, lezzet: 25, mekân: 2, damga: 4 });
     expect(texts(main(root), 'dt')).toEqual(['il', 'yeni il', 'yer', 'lezzet', 'mekân', 'damga']);
     const order = descendants(main(root));
     const at = (item: Element | undefined) => order.indexOf(item as Element);
-    const places = [at(byTag(root, 'h1')[0]), at(map(root)), at(byTag(root, 'dl')[0]), at(stampsOf(root)[0]), at(byTag(main(root), 'p').at(-1))];
+    const places = [at(byTag(root, 'h1')[0]), at(map(root)), at(byTag(root, 'dl')[0]), at(stampsOf(root)[0]), at(byTag(coverOf(root), 'p')[0]), at(byTag(main(root), 'section')[0])];
     expect(places).toEqual([...places].sort((a, b) => a - b));
   });
 
@@ -145,17 +149,24 @@ describe('basılan içerik', () => {
     return root;
   }
 
-  it('uygulamanın bütününden kâğıda yalnızca kapak geçer: düğme, bağlantı, gezinme ve sabit konumlu öğe kalmaz', async () => {
+  it('uygulamanın bütününden kâğıda yalnızca kapak, günler ve künye geçer: düğme, bağlantı, gezinme ve sabit konumlu öğe kalmaz', async () => {
     const root = await openApp('#/kitap/yil/2026');
     const printed = descendants(root).filter((item) => !hiddenInPrint(item));
     expect(printed.filter((item) => ['button', 'a', 'nav', 'input', 'dialog'].includes(item.tag) || classesOf(item).some((name) => ['fixed', 'sticky'].includes(name)))).toEqual([]);
     const lines = printed.flatMap(({ children }) => children.filter((child): child is string => typeof child === 'string' && child.trim() !== ''));
     // Sayının adı belgede sayıdan öncedir, ekranda altındadır.
-    expect(lines).toEqual([
+    const printedCover = [
       'GEZİ KİTABIM', '2026',
       'il', '10', 'yeni il', '8', 'yer', '37', 'lezzet', '25', 'mekân', '2', 'damga', '4',
-      'Türkiye Atlası uygulamasındaki defterimden',
-    ]);
+      'Türkiye Atlası uygulamasındaki defterimden', 'Tarihi bilinmeyen 16 ziyaret kitapta yok.',
+    ];
+    expect(lines.slice(0, printedCover.length)).toEqual(printedCover);
+    // Bu defterde gezi yoktur: kitap aylara ayrılır.
+    expect(lines.slice(printedCover.length, printedCover.length + 3)).toEqual(['GEZİYE BAĞLI DEĞİL', 'Nisan 2026', '22 Nisan · Sivas']);
+    expect(lines.at(-1)).toBe(book.colophon(false));
+    const rows = printed.filter(({ tag }) => tag === 'li');
+    expect(rows).toHaveLength(64);
+    expect(textOf(rows[0])).toBe('Divriği Cam Seyir Terası Yer · Divriği');
     // Harita ve dört damga.
     expect(printed.filter(({ tag }) => tag === 'svg')).toHaveLength(5);
     // Aynı öğeler ekranda durur.
@@ -187,7 +198,9 @@ describe('basılan içerik', () => {
     const screen = main(drawBook(2026));
     expect(rawClasses(screen)).toEqual(expect.arrayContaining(['min-h-dvh', 'print:min-h-0', 'print:p-0']));
     const last = byTag(screen, 'p').at(-1)?.parent as Element;
-    expect(rawClasses(last)).toEqual(expect.arrayContaining(['pb-margin', 'print:pb-0']));
+    for (const block of [coverOf(screen), last]) {
+      expect(rawClasses(block)).toEqual(expect.arrayContaining(['pb-margin', 'print:pb-0']));
+    }
   });
 
   it('çok damgalı yılda damgalar küçülür, hepsi basılır', () => {

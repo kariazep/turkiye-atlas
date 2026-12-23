@@ -17,6 +17,7 @@ import { stopIndex } from '../data/atlas/stops';
 import type { AtlasFile } from '../data/atlas/types';
 import { provinces, type Province } from '../data/provinces';
 import { summarizeJournal } from '../lib/backup/backup';
+import { MARKS, markedJournal } from '../lib/book/book.testHelper';
 import { suggestChain } from '../lib/corridor';
 import { encode } from '../lib/import/gpx.testHelper';
 import type { ImportPoint } from '../lib/import/points';
@@ -1033,6 +1034,8 @@ const SCREENS: Record<Route['name'], Case[]> = {
   bookYear: [
     ['dolu', bookOf(2026)],
     ['dolu, en büyük yazı', draw(bookScreen(2026), { journal: sampleJournal, prefs: LARGEST })],
+    ['gezili ve notlu', bookOf(2026, readyState(markedJournal()))],
+    ['gezili ve notlu, en büyük yazı', draw(bookScreen(2026), { journal: readyState(markedJournal()), prefs: LARGEST })],
     ['bu yıl, boş', bookOf(2026, emptyJournal)],
     ['geçmiş yıl, boş', bookOf(1999)],
     ['kendi yerinle', bookOf(2026, mixed)],
@@ -1999,11 +2002,14 @@ describe('taranan ekranlar', () => {
     expect(at('boş, trips, çizelge')).toContain(trips.empty);
   });
 
-  it('kitap: kapak, boş yıl, yazdırmanın sonucu ve ekranın yüklenmesi taramadadır', () => {
+  it('kitap: kapak, sayfalar, boş yıl, yazdırmanın sonucu ve ekranın yüklenmesi taramadadır', () => {
     const { book: text, journal, yearSummary } = strings;
     const shown = (state: string) => texts(`bookYear: ${state}`, 'p');
     expect(texts('bookYear: dolu', 'button')).toContain(text.print);
     expect(texts('bookYear: dolu', 'dt')).toHaveLength(6);
+    expect(texts('bookYear: dolu', 'li')).toHaveLength(64);
+    expect(texts('bookYear: gezili ve notlu', 'h2')).toEqual(['Doğu turu']);
+    expect(shown('gezili ve notlu')).toEqual(expect.arrayContaining([MARKS.tripNote, MARKS.companion, MARKS.visitNote]));
     expect(shown('bu yıl, boş')).toContain(yearSummary.emptyThisYear);
     expect(shown('geçmiş yıl, boş')).toContain(yearSummary.emptyPastYear);
     expect(shown('önceki kopyadan açılan defter')).toContain(journal.notices['from-previous']);

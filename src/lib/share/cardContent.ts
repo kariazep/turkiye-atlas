@@ -36,7 +36,8 @@ export interface CardContent {
   readonly provinces: readonly number[];
 }
 
-const statsOf = (values: Partial<Record<keyof typeof text.stats, number>>): CardStat[] =>
+// Sıfır olan sayı yazılmaz; sıra verilen sıradır. Kitabın kapağı da kullanır.
+export const statsOf = (values: Partial<Record<keyof typeof text.stats, number>>): CardStat[] =>
   (Object.entries(values) as [keyof typeof text.stats, number][]).flatMap(([key, value]) =>
     value > 0 ? [{ value, label: text.stats[key] }] : [],
   );
