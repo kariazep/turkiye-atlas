@@ -1,17 +1,17 @@
-import { useLayoutEffect, useMemo, useRef } from 'react';
+import { useMemo } from 'react';
 import { BarRow } from '../components/BarRow';
 import { JournalNotice } from '../components/JournalNotice';
 import { RecordIcon, recordKindName } from '../components/RecordIcon';
 import { RecordRow } from '../components/RecordRow';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
 import { Stamp, StampFrame } from '../components/Stamp';
+import { useLostFocusRescue } from '../components/useLostFocusRescue';
 import type { Province } from '../data/provinces';
 import type { JournalEntry } from '../lib/journal/derived';
 import type { Journal } from '../lib/journal/model';
 import { useReadableJournal } from '../lib/journal/react';
 import { provinceHistory, provinceStamp, type ProvinceHistory, type StampPart } from '../lib/journal/stamps';
 import { Link } from '../lib/navigation';
-import { focusMain } from '../lib/overlay';
 import { DEFAULT_SECTION } from '../lib/route';
 import { formatDateTr, formatPlate, toUpperTr } from '../lib/turkish';
 import { visitDateText } from '../lib/visitDate';
@@ -69,19 +69,6 @@ function ProvincePassport({ plate, journal }: { plate: number; journal: Journal 
       </div>
     </>
   );
-}
-
-// "Geri al"a dokununca çubuk, bazen satır da kaybolur; odak boşa düştüyse ekranın ana bölgesine verilir.
-function useLostFocusRescue(journal: Journal) {
-  const previous = useRef(journal);
-  useLayoutEffect(() => {
-    if (previous.current !== journal) {
-      previous.current = journal;
-      if (document.activeElement === document.body) {
-        focusMain();
-      }
-    }
-  }, [journal]);
 }
 
 function PartRow({ name, part: { count, need, capped } }: { name: string; part: StampPart }) {

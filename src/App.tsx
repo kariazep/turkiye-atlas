@@ -28,6 +28,7 @@ import { SearchScreen } from './screens/SearchScreen';
 import { SettingsScreen } from './screens/SettingsScreen';
 import { SourcesScreen } from './screens/SourcesScreen';
 import { WhatsNewScreen } from './screens/WhatsNewScreen';
+import { YearScreen } from './screens/YearScreen';
 
 // Uygulama kabuğu: defter, cihaz ayarları, konum, arama, Defterim, il sayfası ve harita durumu, gezinme, işaret sayfası ve tanıtım sağlayıcıları, durum çubuğu örtüsü ve geçerli ekran.
 // prefsController: main.tsx'in açılışta okuduğu ayarlar; verilmezse (testler) sağlayıcı kendisi kurar.
@@ -105,6 +106,9 @@ function CurrentScreen() {
   }
   if (route.name === 'faq') {
     return <FaqScreen />;
+  }
+  if (route.name === 'year') {
+    return <YearScreen year={route.year} />;
   }
   // parseRoute plakayı 1..81 ile sınırlar; yine de bulunamazsa listeye düşülür.
   const province = provinces.find((item) => item.plate === route.plate);

@@ -17,6 +17,7 @@ import type { MarkState } from './components/Mark';
 import type { NearbyFilters } from './data/atlas/nearby';
 import type { BackupError } from './lib/backup/backup';
 import type { JournalNotice, UndoLabel } from './lib/journal/controller';
+import type { GoalKind } from './lib/journal/model';
 import type { JournalList } from './lib/journalViewState';
 import { groupThousands } from './lib/distance';
 import type { MarkAction } from './lib/map/zoom';
@@ -24,7 +25,7 @@ import type { RouteStart } from './lib/prefs/savedRoute';
 import type { StatusFilter } from './lib/search';
 import type { MatchTier } from './lib/searchCore';
 import type { RecordType, Section } from './lib/route';
-import { numberPossessive, ordinalWord, toUpperTr, yearAblative } from './lib/turkish';
+import { numberPossessive, ordinalWord, partitiveDativeWord, toUpperTr, yearAblative, yearGenitive, yearLocative } from './lib/turkish';
 
 // İşaret sözcüğü: yer ve mekân "Gittim", lezzet "Yedim".
 const MARK_WORDS = { yer: 'Gittim', lezzet: 'Yedim', mekan: 'Gittim' } as const satisfies Record<RecordType, string>;
@@ -53,6 +54,9 @@ const MONTH_FORMS = [
   ['kasım', 'kasımdan', 'kasıma'],
   ['aralık', 'aralıktan', 'aralığa'],
 ] as const;
+
+// Hedefin türleri; düğmelerin okunuşunda da geçer.
+const GOAL_NAMES = { provinces: 'Yeni il', places: 'Yeni yer', foods: 'Yeni lezzet' } as const satisfies Record<GoalKind, string>;
 
 // Künye şeridindeki kısa metin ve ekran okuyucunun okuduğu tam cümle.
 interface FactText {
@@ -646,6 +650,65 @@ export const strings = {
     rowMeta: (kindName: string, date: string) => `${kindName}${SEPARATOR}${date}`,
     empty: 'Bu ilde henüz kaydın yok.',
     openProvince: 'İl sayfasını aç',
+  },
+  // Yıl özeti. thisYear: açık olan yıl bu yıl mı; geçmiş ve gelecek yılda yıl adıyla yazılır.
+  yearSummary: {
+    // "1 OCAK – 23 ARALIK"; 1 Ocak'ta yalnızca "1 OCAK".
+    period: (month: number, day: number) => {
+      const end = `${day} ${toUpperTr(MONTH_FORMS[month - 1][0])}`;
+      return end === '1 OCAK' ? end : `1 OCAK – ${end}`;
+    },
+    notStarted: 'HENÜZ BAŞLAMADI',
+    // Yıl çiplerinin erişilebilir adı.
+    yearsLabel: 'Yıl',
+    mapSpoken: (year: number, provinces: number) => `${year} haritası: ${provinces} il`,
+    // "Bu yıl 10 ile gittin; sekizine ilk kez."
+    provinces: (year: number, thisYear: boolean, count: number, newCount: number) => {
+      const visited = `${thisYear ? 'Bu yıl' : yearLocative(year)} ${count} ile gittin`;
+      if (newCount === 0) {
+        return `${visited}.`;
+      }
+      if (count === 1) {
+        return `${visited}, ilk kez.`;
+      }
+      return `${visited}; ${newCount === count ? 'hepsine' : partitiveDativeWord(newCount)} ilk kez.`;
+    },
+    tripDays: 'Gezi günü',
+    stampsLabel: (year: number, thisYear: boolean) => (thisYear ? 'BU YILIN DAMGALARI' : `${toUpperTr(yearGenitive(year))} DAMGALARI`),
+    // Damga ızgarasının ekran okuyucu adı.
+    stampsListLabel: 'Damgalar',
+    firstLabel: 'YILIN İLK KAYDI',
+    lastLabel: 'YILIN SON KAYDI',
+    topRatedLabel: 'EN YÜKSEK PUANLARIN',
+    // "Sivas · 22.04.2026"; puanlı satırda "5/5 · Sivas · 22.04.2026".
+    rowMeta: (provinceName: string, date: string, rating?: number) =>
+      [...(rating === undefined ? [] : [ratingOutOfFive(rating)]), provinceName, date].join(SEPARATOR),
+    monthsLabel: 'AYLAR',
+    // Ay 1–12: "Nisan".
+    monthName: (month: number) => {
+      const [name] = MONTH_FORMS[month - 1];
+      return `${toUpperTr(name[0])}${name.slice(1)}`;
+    },
+    monthCount: (count: number) => `${count} kayıt`,
+    emptyThisYear: 'Bu yıl henüz kaydın yok.',
+    emptyPastYear: 'Bu yılda kaydın yok.',
+  },
+  // Yıllık hedef: yıl özetindeki bölüm ve hedef sayfası.
+  goal: {
+    label: 'HEDEFİN',
+    set: 'Hedef koy',
+    change: 'Hedefi değiştir',
+    names: GOAL_NAMES,
+    // "8/10"; hedef aşılırsa "12/10".
+    progress: (value: number, goal: number) => `${value}/${goal}`,
+    reached: 'Hedef tamam',
+    sheet: {
+      title: (year: number) => `${year} hedefin`,
+      none: 'Yok',
+      increase: (kind: GoalKind) => `${GOAL_NAMES[kind]} hedefini artır`,
+      decrease: (kind: GoalKind) => `${GOAL_NAMES[kind]} hedefini azalt`,
+      close: 'Kapat',
+    },
   },
   // Ayarlar (F1-08): yedek, geri yükleme, kaynaklar, sürüm.
   settings: {

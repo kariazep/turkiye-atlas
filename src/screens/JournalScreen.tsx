@@ -1,6 +1,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { BackupStatusLine } from '../components/BackupStatusLine';
 import { Chip, ChipGroup } from '../components/Chip';
+import { Counter } from '../components/Counter';
 import { EmptyArt } from '../components/EmptyArt';
 import { JournalNotice } from '../components/JournalNotice';
 import { RecordIcon } from '../components/RecordIcon';
@@ -98,15 +99,6 @@ export function JournalScreen() {
         </>
       ) : null}
     </Screen>
-  );
-}
-
-function Counter({ value, label }: { value: number; label: string }) {
-  return (
-    <div className="flex flex-col">
-      <dt className="order-2 font-sans text-meta text-ink-muted">{label}</dt>
-      <dd className="order-1 font-serif text-item font-semibold tabular-nums text-ink">{value}</dd>
-    </div>
   );
 }
 

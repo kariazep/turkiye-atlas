@@ -23,6 +23,7 @@ const PURE_MODULES = [
   '/src/components/BarRow.tsx',
   '/src/components/BottomSheet.tsx',
   '/src/components/CelebrationSheet.tsx',
+  '/src/components/Counter.tsx',
   '/src/components/JournalNotice.tsx',
   '/src/components/KindStatusChips.tsx',
   '/src/components/MapView.tsx',
@@ -72,12 +73,16 @@ const PURE_MODULES = [
   '/src/screens/MapScreen.tsx',
   '/src/screens/PassportScreen.tsx',
   '/src/screens/ProvincePassportScreen.tsx',
+  '/src/screens/YearScreen.tsx',
   '/src/screens/itinerary/ItineraryMap.tsx',
   '/src/screens/itinerary/StopRow.tsx',
   '/src/screens/itinerary/StopSheet.tsx',
   '/src/screens/itinerary/routeText.ts',
   '/src/screens/passport/ThresholdSheet.tsx',
   '/src/screens/province/ProvinceMap.tsx',
+  '/src/screens/year/GoalSheet.tsx',
+  '/src/screens/year/YearMap.tsx',
+  '/src/screens/year/goalSteps.ts',
 ];
 
 const locationModules = Object.entries(sources).filter(([path]) => path.startsWith('/src/lib/location/'));

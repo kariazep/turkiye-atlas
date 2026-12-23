@@ -9,6 +9,7 @@
 // #/defterim                 → Defterim
 // #/pasaport                 → Pasaport (81 ilin damgası)
 // #/pasaport/<plaka>         → ilin pasaport sayfası
+// #/ozet/<yıl>               → yıl özeti (1900–2100)
 // #/ara                      → Arama
 // #/ayarlar                  → Ayarlar (yedek, geri yükleme, sürüm)
 // #/kaynaklar                → Kaynaklar (veri kaynakları ve lisans atıfları)
@@ -17,6 +18,7 @@
 // #/sss                      → Sık sorulanlar
 
 import { PROVINCE_COUNT } from '../data/provinces';
+import { isSummaryYear } from './journal/dates';
 
 export const SECTIONS = ['gezilecek', 'lezzetler', 'mekanlar', 'alinir'] as const;
 export type Section = (typeof SECTIONS)[number];
@@ -36,6 +38,7 @@ export type Route =
   | { name: 'journal' }
   | { name: 'passport' }
   | { name: 'passportProvince'; plate: number }
+  | { name: 'year'; year: number }
   | { name: 'search' }
   | { name: 'settings' }
   | { name: 'sources' }
@@ -146,6 +149,10 @@ export function parseRoute(hash: string): Route {
     const passportPlate = parsePlate(parts[1]);
     return passportPlate === undefined ? NEARBY_ROUTE : { name: 'passportProvince', plate: passportPlate };
   }
+  if (parts[0] === 'ozet' && parts.length === 2) {
+    const year = /^[0-9]{4}$/.test(parts[1]) ? Number(parts[1]) : 0;
+    return isSummaryYear(year) ? { name: 'year', year } : NEARBY_ROUTE;
+  }
   if (parts[0] !== 'il' || parts.length < 2 || parts.length > 4) {
     return NEARBY_ROUTE;
   }
@@ -193,6 +200,8 @@ export function formatRoute(route: Route): string {
       return '#/pasaport';
     case 'passportProvince':
       return `#/pasaport/${route.plate}`;
+    case 'year':
+      return `#/ozet/${route.year}`;
     case 'search':
       return '#/ara';
     case 'settings':
@@ -234,6 +243,7 @@ export function parentRoute(route: Route): Route {
     case 'corridor':
       return MAP_ROUTE;
     case 'passport':
+    case 'year':
       return JOURNAL_ROUTE;
     case 'passportProvince':
       return PASSPORT_ROUTE;

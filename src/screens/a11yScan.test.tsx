@@ -77,6 +77,7 @@ import { SearchScreen } from './SearchScreen';
 import { RestoreConfirmPanel, SettingsScreen } from './SettingsScreen';
 import { SourcesScreen } from './SourcesScreen';
 import { WhatsNewScreen } from './WhatsNewScreen';
+import { YearScreen } from './YearScreen';
 
 // Haritalar yedek çizimle taranır: ilçe dosyası eşzamansız yüklenir, çizimi de ekran okuyucudan gizlidir.
 vi.mock('../data/districts', () => ({ loadDistricts: () => Promise.resolve(null), peekDistricts: () => null }));
@@ -276,13 +277,20 @@ const UNREAD: [state: string, journal: JournalState][] = [
 const passportOf = (plate: number, journal = sampleJournal) =>
   draw(<ProvincePassportScreen province={provinces[plate - 1]} />, { journal });
 
-// Damga eşiği sayfası: gerçek istemciyle, Pasaport'taki düğmesinden açılır.
-function openThresholdSheet(): Element {
-  const unmount = mount(
-    <JournalProvider initialState={sampleJournal}>
-      <PassportScreen />
-    </JournalProvider>,
-  );
+// Yıl özeti örnek defterin gününde açılır; bir kaydın puanı, 2026 ve 2027'nin hedefi vardır.
+const [RATED] = Object.keys(SAMPLE_JOURNAL.entries).filter((key) => SAMPLE_JOURNAL.entries[key].visits?.[0].date?.startsWith('2026'));
+const yearJournal = readyState({
+  ...SAMPLE_JOURNAL,
+  goals: { 2026: { provinces: 8, places: 50, foods: 30 }, 2027: { provinces: 10 } },
+  entries: { ...SAMPLE_JOURNAL.entries, [RATED]: { visits: [{ date: '2026-04-22', rating: 5 }] } },
+});
+const sampleNow = () => new Date(2026, 11, 23, 12);
+const yearScreen = (year: number) => <YearScreen year={year} today={sampleNow} />;
+const yearOf = (year: number, journal = sampleJournal) => draw(yearScreen(year), { journal });
+
+// Ekranın bir düğmesinden açılan sayfa (damga eşiği, hedef): gerçek istemciyle.
+function openSheet(node: ReactNode, journal: JournalState): Element {
+  const unmount = mount(<JournalProvider initialState={journal}>{node}</JournalProvider>);
   const opener = page.descendants().find((node) => node.attributes.get('aria-haspopup') === 'dialog');
   act(() => void opener?.dispatch('click'));
   const root = fromFake(page.body);
@@ -349,7 +357,7 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ],
     ['boş defter', draw(<PassportScreen />, { journal: emptyJournal })],
     ...UNREAD.map(([state, journal]): Case => [state, draw(<PassportScreen />, { journal })]),
-    ['eşik sayfası', openThresholdSheet()],
+    ['eşik sayfası', openSheet(<PassportScreen />, sampleJournal)],
   ],
   passportProvince: [
     ['damgalı', passportOf(27)],
@@ -357,6 +365,15 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ['başlanmış', passportOf(6)],
     ['kaydı olmayan', passportOf(42)],
     ...UNREAD.map(([state, journal]): Case => [state, passportOf(27, journal)]),
+  ],
+  year: [
+    ['bu yıl, hedefli', yearOf(2026, yearJournal)],
+    ['bu yıl, hedefsiz', yearOf(2026)],
+    ['bu yıl, boş', yearOf(2026, emptyJournal)],
+    ['geçmiş yıl', yearOf(2025)],
+    ['gelecek yıl', yearOf(2027, yearJournal)],
+    ...UNREAD.map(([state, journal]): Case => [state, yearOf(2026, journal)]),
+    ['hedef sayfası', openSheet(yearScreen(2026), yearJournal)],
   ],
   search: [
     ['yönlendirme', draw(<SearchScreen />)],
@@ -728,6 +745,25 @@ describe('taranan ekranlar', () => {
     expect(headings('damgalı')).toEqual([passport.neededLabel, passport.firstVisitLabel, passport.recordsLabel(13)]);
     expect(headings('kaydı olmayan')).toEqual([passport.neededLabel]);
     expect(headings('yükleniyor')).toEqual([]);
+  });
+
+  it('yıl özeti ve hedef sayfası taramadadır', () => {
+    const { yearSummary: text, goal } = strings;
+    expect(texts('year: bu yıl, hedefli', 'h2')).toEqual([
+      goal.label,
+      text.stampsLabel(2026, true),
+      text.firstLabel,
+      text.lastLabel,
+      text.topRatedLabel,
+      text.monthsLabel,
+    ]);
+    expect(texts('year: bu yıl, hedefsiz', 'button')).toContain(goal.set);
+    expect(texts('year: bu yıl, boş', 'p')).toContain(text.emptyThisYear);
+    expect(texts('year: geçmiş yıl', 'h2')[0]).toBe(text.stampsLabel(2025, false));
+    expect(texts('year: gelecek yıl', 'h2')).toEqual([goal.label]);
+    expect(texts('year: yükleniyor', 'h2')).toEqual([]);
+    const sheet = descendants(rootOf('year: hedef sayfası')).find(({ tag }) => tag === 'dialog') as Element;
+    expect(descendants(sheet).filter(({ tag }) => tag === 'button')).toHaveLength(7);
   });
 
   it('Süzgeçler sayfasının durumları birlikte bütün grupları ve bütün çipleri gösterir', () => {
