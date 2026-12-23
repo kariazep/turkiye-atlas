@@ -138,7 +138,7 @@ describe('gerçek veri', () => {
   const castle = records.find(({ record }) => record.name === REAL.castle) as NearbyRecord;
 
   it('Harput Kalesi: beş komşu, yakından uzağa; kendisi yok', () => {
-    const { neighbors } = relatedRecords(castle);
+    const { neighbors } = relatedRecords(castle, atlasByPlate);
     expect(neighbors.map((item) => [item.entry.record.name, formatDistance(item.distanceKm)])).toEqual(REAL.neighbors);
     const distances = neighbors.map((item) => item.distanceKm);
     expect(distances).toEqual([...distances].sort((a, b) => a - b));
@@ -149,7 +149,7 @@ describe('gerçek veri', () => {
     const inDistrict = (items: readonly { district: string }[]) =>
       items.filter(({ district }) => district === castle.record.district).length;
     expect({ places: inDistrict(file.places), venues: inDistrict(file.venues) }).toEqual(REAL.inDistrict);
-    expect(relatedRecords(castle).districtCount).toBe(REAL.inDistrict.places + REAL.inDistrict.venues - 1);
+    expect(relatedRecords(castle, atlasByPlate).districtCount).toBe(REAL.inDistrict.places + REAL.inDistrict.venues - 1);
   });
 
   it('her kayıtta sayı, Ara’nın il ve ilçe süzgeciyle gösterdiğinden bir eksiktir; tek ilçe adı olmayan dört kayıtta 0', { timeout: 30_000 }, () => {
@@ -157,17 +157,18 @@ describe('gerçek veri', () => {
     const shown = new Map<string, number>();
     for (const item of records) {
       const { plate, record } = item;
-      if (/[,/()]/.test(record.district)) {
+      const { district = '' } = record;
+      if (/[,/()]/.test(district)) {
         without.push(record.name);
-        expect(relatedRecords(item).districtCount, record.name).toBe(0);
+        expect(relatedRecords(item, atlasByPlate).districtCount, record.name).toBe(0);
         continue;
       }
-      const key = `${plate}:${record.district}`;
+      const key = `${plate}:${district}`;
       const count =
         shown.get(key) ??
-        searchAtlas('', { ...DEFAULT_ATLAS_FILTERS, province: plate, district: record.district }, EMPTY_JOURNAL, 12).length;
+        searchAtlas('', { ...DEFAULT_ATLAS_FILTERS, province: plate, district }, EMPTY_JOURNAL, 12, atlasByPlate).length;
       shown.set(key, count);
-      expect(relatedRecords(item).districtCount + 1, record.name).toBe(count);
+      expect(relatedRecords(item, atlasByPlate).districtCount + 1, record.name).toBe(count);
     }
     expect(without.sort((a, b) => a.localeCompare(b, 'tr'))).toEqual(REAL.withoutDistrict);
     expect(new Set(records.map(({ plate }) => plate)).size).toBe(provinces.length);

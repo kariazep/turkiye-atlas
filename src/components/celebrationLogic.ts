@@ -1,4 +1,5 @@
 // Kutlama kararı (saf): bir işaretle ilin damgası tamamlandı mı, tamamlandıysa kutlamada ne yazar.
+import { atlasByPlate } from '../data/atlas/index.ts';
 import { locateRecord } from '../data/atlas/lookup';
 import { stampThresholdOf, type Journal } from '../lib/journal/model';
 import { provinceStamp, stampSummary } from '../lib/journal/stamps';
@@ -16,19 +17,20 @@ export interface Celebration {
 }
 
 // before: işaretten önceki defter. Yalnızca işaretlenen kaydın iline bakılır; iki defter de sonrakinin eşiğiyle ölçülür.
-// Kutlama defterin önüne geçmez: hesap hata verirse yok sayılır.
+// Damga yalnızca atlasın kayıtlarını sayar: kendi eklediğin yer atlasta bulunmaz, kutlama açmaz. Kutlama defterin önüne
+// geçmez: hesap hata verirse yok sayılır.
 export function celebrationOf(before: Journal, after: Journal, type: RecordType, id: string): Celebration | null {
   try {
-    const plate = locateRecord(type, id)?.atlas.province;
+    const plate = locateRecord(type, id, atlasByPlate)?.atlas.province;
     if (plate === undefined) {
       return null;
     }
     const threshold = stampThresholdOf(after);
-    const { state, date, places, foods } = provinceStamp(after, plate, threshold);
-    if (state !== 'stamped' || provinceStamp(before, plate, threshold).state === 'stamped') {
+    const { state, date, places, foods } = provinceStamp(after, plate, atlasByPlate, threshold);
+    if (state !== 'stamped' || provinceStamp(before, plate, atlasByPlate, threshold).state === 'stamped') {
       return null;
     }
-    return { plate, date, places: places.need, foods: foods.need, stamps: stampSummary(after).stamped };
+    return { plate, date, places: places.need, foods: foods.need, stamps: stampSummary(after, atlasByPlate).stamped };
   } catch {
     return null;
   }

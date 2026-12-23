@@ -5,12 +5,12 @@ import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
 import { TripForm } from '../components/TripForm';
 import { useAppCloseGuard } from '../components/useCloseGuard';
 import { ViewToggle } from '../components/ViewToggle';
-import { atlasByPlate } from '../data/atlas/index.ts';
 import type { TripInfo } from '../lib/journal/model';
 import { useEditableJournal, useJournal, useReadableJournal } from '../lib/journal/react';
 import { tripTimeline } from '../lib/journal/trips';
 import { useJournalView, type TripsMode } from '../lib/journalViewState';
 import { useNavigation } from '../lib/navigation';
+import { useAtlas } from '../lib/useAtlas';
 import { useToday } from '../lib/useToday';
 import { strings } from '../strings';
 import { Calendar } from './trips/Calendar';
@@ -31,7 +31,8 @@ export function TripsScreen() {
   const { navigate } = useNavigation();
   const { trips: view, setTrips } = useJournalView();
   const today = useToday();
-  const timeline = useMemo(() => journal && tripTimeline(journal, today, atlasByPlate), [journal, today]);
+  const source = useAtlas();
+  const timeline = useMemo(() => journal && tripTimeline(journal, today, source), [journal, today, source]);
   // Açık formun başlangıç değerleri; null: form kapalı.
   const [draft, setDraft] = useState<Partial<TripInfo> | null>(null);
   const createdId = useRef<string | undefined>(undefined);

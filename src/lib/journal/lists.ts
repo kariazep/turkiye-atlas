@@ -1,6 +1,5 @@
-// Liste hesabı (saf): kendi listelerin, hazır "Tekrar giderim" listesi, listelerin kayıtları ve sayıları. Hiçbiri
-// saklanmaz; defterden hesaplanır. Atlasta bulunmayan öğe dosyada durur, burada sayılmaz ve listelenmez.
-import { atlasByPlate } from '../../data/atlas/index.ts';
+// Liste hesabı (saf): kendi listelerin, hazır listeler ("Tekrar giderim", "Kendi yerlerin"), listelerin kayıtları ve sayıları. Hiçbiri
+// saklanmaz; defterden hesaplanır. Kaynakta (atlasta ve kendi yerlerinde) bulunmayan öğe dosyada durur, burada sayılmaz ve listelenmez.
 import { provinces } from '../../data/provinces';
 import type { KindFilter, ProvinceFilter } from '../search';
 import { compareTr, foldTr } from '../turkish';
@@ -8,8 +7,9 @@ import { compareRecords, groupBy, recordIndex, type AtlasSource, type IndexedRec
 import { LIST_COLORS, isVisited, type Journal, type ListColor, type RecordList } from './model';
 import { listScope } from './sections';
 
-// Hazır listenin adresteki kimliği; listelerin kimliği "l" ile başladığı için karışmaz.
+// Hazır listelerin adresteki kimlikleri; listelerin kimliği "l" ile başladığı için karışmaz.
 export const AGAIN_LIST = 'tekrar';
+export const OWN_PLACES_LIST = 'kendi-yerlerin';
 
 export type OwnList = RecordList & { readonly id: string };
 export type ListRecord = IndexedRecord & { readonly key: string };
@@ -50,12 +50,15 @@ function itemsOf(journal: Journal, id: string): readonly string[] | undefined {
   if (id === AGAIN_LIST) {
     return Object.keys(journal.entries).filter((key) => journal.entries[key].again === true);
   }
+  if (id === OWN_PLACES_LIST) {
+    return Object.keys(journal.own ?? {});
+  }
   const list = ownList(journal, id);
   return list && (list.items ?? []);
 }
 
 // Listenin kayıtları (sırasız); kimlik bilinmiyorsa undefined.
-export function listRecords(journal: Journal, id: string, source: AtlasSource = atlasByPlate): ListRecord[] | undefined {
+export function listRecords(journal: Journal, id: string, source: AtlasSource): ListRecord[] | undefined {
   const index = recordIndex(source);
   return itemsOf(journal, id)?.flatMap((key) => {
     const found = index.get(key);
@@ -79,7 +82,7 @@ export type ListOptions = Readonly<Record<KindFilter, readonly OwnList[]>>;
 export function listOptions(
   journal: Journal,
   province: ProvinceFilter,
-  source: AtlasSource = atlasByPlate,
+  source: AtlasSource,
 ): ListOptions {
   const options = ownLists(journal).map((list) => {
     const records = (listRecords(journal, list.id, source) ?? []).filter(({ plate }) => province === 'all' || plate === province);

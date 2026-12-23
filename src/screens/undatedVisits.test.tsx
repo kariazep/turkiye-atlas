@@ -5,6 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { MarkSheetProvider } from '../components/MarkSheet';
 import type { SheetTarget } from '../components/markSheetLogic';
+import { atlasByPlate } from '../data/atlas/index.ts';
 import { getAtlas, venuesForFood } from '../data/atlas/lookup';
 import type { AtlasFile } from '../data/atlas/types';
 import { provinces, type Province } from '../data/provinces';
@@ -29,7 +30,7 @@ import { SearchScreen } from './SearchScreen';
 import { SettingsScreen } from './SettingsScreen';
 
 const elazig = provinces[22] as Province;
-const atlas = getAtlas(23) as AtlasFile;
+const atlas = getAtlas(23, atlasByPlate) as AtlasFile;
 const PLACE = '23-harput-kalesi';
 const FOOD = '23-harput-koftesi';
 const [VENUE] = venuesForFood(atlas, FOOD);

@@ -13,13 +13,15 @@ import { NavigationProvider, useNavigation } from '../lib/navigation';
 import { JournalScreen } from './JournalScreen';
 import { ListsScreen } from './ListsScreen';
 import { PassportScreen } from './PassportScreen';
+import { QuizScreen } from './QuizScreen';
 import { StatsScreen } from './StatsScreen';
+import { atlasByPlate } from '../data/atlas/index.ts';
 import { TripsScreen } from './TripsScreen';
 import { YearScreen } from './YearScreen';
 
 const TODAY = new Date(2026, 11, 23, 12);
 const FIVE = journalWith(Object.fromEntries(recordKeys(27, 'yer').slice(0, 5).map((key) => [key, ['2025-12-23']])));
-const NAMES = onThisDay(FIVE, '2026-12-23').map(({ record }) => record.name);
+const NAMES = onThisDay(FIVE, '2026-12-23', atlasByPlate).map(({ record }) => record.name);
 const MORE = '2 kayıt daha göster';
 
 let cleanup: (() => void)[] = [];
@@ -37,6 +39,8 @@ function Current() {
       return <TripsScreen />;
     case 'lists':
       return <ListsScreen />;
+    case 'quiz':
+      return <QuizScreen />;
     default:
       return <JournalScreen />;
   }
@@ -111,7 +115,7 @@ describe('kalan kayıtları göstermek', () => {
     const controller = start();
     await tap(MORE);
     await act(async () => targets('Gittiklerim')[0].focus());
-    const [{ type, record }] = onThisDay(FIVE, '2026-12-23');
+    const [{ type, record }] = onThisDay(FIVE, '2026-12-23', atlasByPlate);
     await act(async () => void controller.removeVisit(type, record.id, 0));
     expect(rowNames()).toEqual(NAMES.slice(1));
     expect(page.activeElement.textContent).toBe('Gittiklerim');
@@ -129,10 +133,10 @@ describe('“Geri al”dan sonra odak', () => {
         const index = controller.addVisit('yer', id) as number;
         controller.updateVisit('yer', id, index, { date: '2025-12-23' });
       });
-      expect(onThisDay(controller.getState().journal, '2026-12-23')).toHaveLength(left + 1);
+      expect(onThisDay(controller.getState().journal, '2026-12-23', atlasByPlate)).toHaveLength(left + 1);
       expect(rowLinks().length).toBeGreaterThan(0);
       await tap('Geri al');
-      expect(onThisDay(controller.getState().journal, '2026-12-23')).toHaveLength(left);
+      expect(onThisDay(controller.getState().journal, '2026-12-23', atlasByPlate)).toHaveLength(left);
       expect(rowLinks()).toHaveLength(Math.min(left, 3));
       expect(onMain()).toBe(true);
       cleanup.forEach((run) => run());
@@ -142,7 +146,7 @@ describe('“Geri al”dan sonra odak', () => {
 
   it('satır yerinde kalıyorsa da belgenin başına düşmez', async () => {
     const controller = start();
-    const { type, record } = onThisDay(FIVE, '2026-12-23')[0];
+    const { type, record } = onThisDay(FIVE, '2026-12-23', atlasByPlate)[0];
     await act(async () => void controller.addVisit(type, record.id));
     await tap('Geri al');
     expect(rowNames()).toEqual(NAMES.slice(0, 3));
@@ -204,6 +208,7 @@ describe('kutular', () => {
       ['2026, 8 yeni il', '2026'],
       ['Geziler, Boş', 'Geziler'],
       ['Listelerim, Boş', 'Listelerim'],
+      ['Yarışma, 10 soru', 'Yarışma'],
     ]) {
       await tap(box);
       expect(title()).toBe(screen);

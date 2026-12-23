@@ -108,6 +108,16 @@ describe('kökteki alanların korunması', () => {
       (j) => model.setListItem(j, 'lmja3k9z0', 'lezzet:b', true),
       (j) => model.setListItem(j, 'lmja3k9z0', 'yer:a', false),
     ],
+    createOwn: [(j) => model.createOwn(j, 'mekan:kmja3kb13', { name: 'Yeni', province: 23 })],
+    updateOwn: [(j) => model.updateOwn(j, 'yer:kmja3kb12', { name: 'Yeni', province: 44 })],
+    deleteOwn: [(j) => model.deleteOwn(j, 'yer:kmja3kb12')],
+    setRanking: [
+      (j) => model.setRanking(j, 'yer:kale', ['yer:d', 'yer:a']),
+      (j) => model.setRanking(j, 'lezzet:tatli', ['lezzet:b']),
+      (j) => model.setRanking(j, 'yer:kale', []),
+    ],
+    deleteRanking: [(j) => model.deleteRanking(j, 'liste:lmja3k9z0')],
+    setClosed: [(j) => model.setClosed(j, 'yer:a', true), (j) => model.setClosed(j, 'mekan:m', false)],
   };
   // İşlevin değiştirdiği kök alanlar; yazılmayanlar yalnızca kayıtları (entries) değiştirir.
   const targets: Partial<Record<Changer, RootField[]>> = {
@@ -123,6 +133,13 @@ describe('kökteki alanların korunması', () => {
     // Listenin sıralaması da silinir.
     deleteList: ['lists', 'rankings'],
     setListItem: ['lists'],
+    createOwn: ['own'],
+    updateOwn: ['own'],
+    // Silinen yerin bütün izi silinir (ownPlaces.test.ts); bu defterde başka yerde geçmez.
+    deleteOwn: ['own'],
+    setRanking: ['rankings'],
+    deleteRanking: ['rankings'],
+    setClosed: ['closed'],
   };
   // Defter değiştirmeyen dışa aktarılmış işlevler: okuyucular, dosya ve anahtar işlevleri.
   const others = [
@@ -135,6 +152,7 @@ describe('kökteki alanların korunması', () => {
     'hasVenueVisit',
     'isCalendarDate',
     'isEmptyJournal',
+    'isOwnKey',
     'isValidMarkDate',
     'isVisited',
     'isWished',
@@ -205,8 +223,13 @@ describe('kökteki alanların korunması', () => {
     const found = sources.flatMap(([path, text]) =>
       [...text.matchAll(RETURNS_JOURNAL), ...text.matchAll(COPIES_JOURNAL)].map(([match]) => `${path}: ${match}`),
     );
-    // Denetleyicinin yeni gezi ve liste yardımcısı, model.ts'in işlevini parametre alır; defteri kendisi kurmaz.
-    expect(found).toEqual(['/src/lib/journal/controller.ts: ) => Journal']);
+    // Denetleyicinin yeni gezi, liste ve kendi yer yardımcısı, model.ts'in işlevini parametre alır; defteri kendisi kurmaz.
+    // Öteki ikisi o anki defteri yalnızca okur (Ara'nın süzgeçleri).
+    expect(found).toEqual([
+      '/src/lib/journal/controller.ts: ) => Journal',
+      '/src/lib/journal/react.tsx: ) => Journal',
+      '/src/lib/searchState.tsx: ) => Journal',
+    ]);
     // Taramanın kendisi: başka modüle yazılmış bir değiştirici bulunur.
     expect('export function f(j: Journal): Journal {'.match(RETURNS_JOURNAL)).toHaveLength(1);
     expect('return { ...journal, trips };'.match(COPIES_JOURNAL)).toHaveLength(1);
@@ -235,6 +258,12 @@ describe('kökteki alanların korunması', () => {
       updateList: (c) => c.updateList('lmja3k9z0', { name: 'Yeni', color: 'navy' }),
       deleteList: (c) => c.deleteList('lmja3k9z0'),
       setListItem: (c) => c.setListItem('lmja3k9z0', 'lezzet:b', true),
+      createOwn: (c) => c.createOwn('mekan', { name: 'Yeni', province: 23 }),
+      updateOwn: (c) => c.updateOwn('yer', 'kmja3kb12', { name: 'Yeni', province: 44 }),
+      deleteOwn: (c) => c.deleteOwn('yer', 'kmja3kb12'),
+      setRanking: (c) => c.setRanking('yer:kale', ['yer:d']),
+      deleteRanking: (c) => c.deleteRanking('yer:kale'),
+      setClosed: (c) => c.setClosed('yer:a', true),
     };
     const own = ['setGoal', 'setStampThreshold', 'replaceJournal'];
     const passive = ['getState', 'subscribe', 'load', 'dismissUndo', 'flush', 'retrySave', 'dispose'];

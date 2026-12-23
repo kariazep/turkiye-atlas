@@ -1,0 +1,81 @@
+// Uygulamadaki ve belgelerdeki konum cümleleri: konumun hiçbir zaman saklanmadığını ya da yalnızca Yakınımda'da istendiğini
+// söyleyen cümle yoktur. Kendi yerin noktası saklandığı için doğru cümle tektir ve her yerde aynıdır.
+import { describe, expect, it } from 'vitest';
+import contributing from '../../../CONTRIBUTING.md?raw';
+import content from '../../../docs/ICERIK.md?raw';
+import guide from '../../../docs/KULLANIM.md?raw';
+import notice from '../../../NOTICE.md?raw';
+import readme from '../../../README.md?raw';
+import releases from '../../data/releases.json?raw';
+import { strings } from '../../strings';
+import stringsSource from '../../strings.ts?raw';
+
+const EXCEPTION = 'Konumun saklanmaz; tek istisna, kendi eklediğin yer için senin yazdığın noktadır.';
+
+const LOCATION = /konum|bulunduğun (?:yer|nokta)/i;
+const NEVER_STORED = /sakla(?:n)?m(?:az|ıyor)|kayded(?:il)?m(?:ez|iyor)|kaydetme(?:z|yiz)|tutulm(?:az|uyor)|depolanm(?:az|ıyor)|kalıcı değil/i;
+const ONLY_NEARBY = /yalnızca Yakınımda|Yakınımda(?:'da)? (?:dışında|yalnızca)/i;
+
+// Satır satır; bir cümlenin öznesi önceki cümlede kalabilir ("Konumun … kullanılır. Kaydedilmez."), bu yüzden ikisine
+// birlikte bakılır. Doğru cümle önce çıkarılır.
+function absoluteClaims(text: string): string[] {
+  return text.split('\n').flatMap((line) => {
+    const sentences = line.replaceAll(EXCEPTION, '').split(/(?<=[.!?;])\s+/);
+    return sentences.filter((sentence, index) => {
+      const context = `${sentences[index - 1] ?? ''} ${sentence}`;
+      return LOCATION.test(context) && (NEVER_STORED.test(sentence) || ONLY_NEARBY.test(sentence));
+    });
+  });
+}
+
+// Kod yorumları kullanıcı metni değildir.
+const withoutComments = (code: string) =>
+  code
+    .split('\n')
+    .filter((line) => !/^\s*\/\//.test(line))
+    .join('\n');
+
+const TEXTS: Readonly<Record<string, string>> = {
+  'src/strings.ts': withoutComments(stringsSource),
+  'src/data/releases.json': releases,
+  'docs/KULLANIM.md': guide,
+  'docs/ICERIK.md': content,
+  'README.md': readme,
+  'CONTRIBUTING.md': contributing,
+  'NOTICE.md': notice,
+};
+
+describe('konum cümleleri', () => {
+  it.each(Object.keys(TEXTS))('%s: konumun hiç saklanmadığını ya da yalnızca Yakınımda için istendiğini söylemez', (name) => {
+    expect(TEXTS[name].length).toBeGreaterThan(100);
+    expect(absoluteClaims(TEXTS[name])).toEqual([]);
+  });
+
+  it('istisna cümlesi izin metninde, sık sorulanlarda ve kılavuzun iki bölümünde birebir yazar', () => {
+    expect(strings.nearby.prompt.body).toContain(EXCEPTION);
+    expect(strings.faq.items.filter(({ answer }) => answer.includes(EXCEPTION)).map(({ question }) => question)).toEqual(['Konumum saklanıyor mu?']);
+    const sections = guide.split('\n## ').filter((section) => section.includes(EXCEPTION));
+    expect(sections.map((section) => section.split('\n')[0])).toEqual(['Yakınımda ve konum izni', 'Uygulamanın saklamadıkları']);
+  });
+
+  it('kendi yerin formundaki açıklama noktanın yazıldığını söyler', () => {
+    const { point } = strings.ownPlace;
+    expect(point.storage).toMatch(/defterine yazılır; yedeğe de girer/);
+    expect(absoluteClaims([point.storage, point.permission, point.denied].join('\n'))).toEqual([]);
+  });
+
+  it('tarama eskiyen cümleleri yakalar, doğru cümleyi ve başka şeylerin saklanmadığını söyleyeni geçirir', () => {
+    for (const text of [
+      'Konumun saklanmaz, yalnızca uygulama açıkken bellekte durur.',
+      'Konumun yalnızca uygulama açıkken kullanılır. Kaydedilmez, hiçbir yere gönderilmez.',
+      'Konumu yalnızca Yakınımda ister; Rotam orada alınmış konumu kullanır.',
+      'Uygulama konumunu saklamaz.',
+      `${EXCEPTION} Konumun hiçbir zaman kaydedilmez.`,
+    ]) {
+      expect(absoluteClaims(text), text).toHaveLength(1);
+    }
+    for (const text of [EXCEPTION, 'Damga saklanmaz, defterinden hesaplanır.', 'Konum uygulama açıkken bellekte durur, kapanınca gider.']) {
+      expect(absoluteClaims(text), text).toEqual([]);
+    }
+  });
+});

@@ -34,8 +34,9 @@ import { corridorBaseBox, corridorFrame, corridorNames } from '../lib/map/corrid
 import { recordPoints } from '../lib/map/items';
 import { useMapView, type CorridorChoices } from '../lib/mapViewState';
 import { ROW_STEP } from '../lib/searchState';
+import { useAtlas } from '../lib/useAtlas';
 import { strings } from '../strings';
-import { listTags, withVisitsMeta } from './recordText';
+import { listTags, withOwnMeta, withVisitsMeta } from './recordText';
 
 const TEXT_BUTTON = 'min-h-touch font-sans text-body font-semibold text-accent';
 
@@ -66,7 +67,8 @@ export function CorridorScreen() {
   const { to, chain, nearKm, filters, view, rowLimit } = corridor;
   const from = corridor.from === undefined ? position && provinceAt(position.lat, position.lon) : corridor.from;
 
-  const near = chain.length === 0 ? [] : corridorRecords(chain, nearKm);
+  const source = useAtlas();
+  const near = chain.length === 0 ? [] : corridorRecords(chain, nearKm, source);
   const groups = groupByProvince(near.filter(({ entry }) => matchesNearby(entry, journal, filters)));
   const items = groups.flatMap((group) => group.items);
 
@@ -313,9 +315,12 @@ function CorridorRow({ item: { entry, offKm, alongKm }, linkRef }: { item: Corri
       name={record.name}
       icon={<RecordIcon found={entry} kindInText />}
       tags={listTags(entry, todayIso(new Date()))}
-      meta={withVisitsMeta(
-        visitCount(journal, type, record.id),
-        strings.corridor.rowMeta(Math.round(alongKm), formatDistance(offKm), recordKindName(entry)),
+      meta={withOwnMeta(
+        record,
+        withVisitsMeta(
+          visitCount(journal, type, record.id),
+          strings.corridor.rowMeta(Math.round(alongKm), formatDistance(offKm), recordKindName(entry)),
+        ),
       )}
       wrapMeta
       text={record.why}

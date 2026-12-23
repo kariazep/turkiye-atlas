@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { RecordRow } from '../components/RecordRow';
+import { atlasByPlate } from '../data/atlas/index.ts';
 import { getAtlas } from '../data/atlas/lookup';
 import type { AtlasFile } from '../data/atlas/types';
 import { provinces, type Province } from '../data/provinces';
@@ -41,7 +42,7 @@ vi.mock('../data/atlas/lookup.ts', async (importOriginal) => {
 
 const elazig = provinces[22] as Province;
 const malatya = provinces[43] as Province;
-const atlas = getAtlas(23) as AtlasFile;
+const atlas = getAtlas(23, atlasByPlate) as AtlasFile;
 const place = atlas.places[0];
 const food = atlas.foods[0];
 const venue = atlas.venues[0];
@@ -202,7 +203,7 @@ describe('il sayfası', () => {
   });
 
   it('rolü yazılmamış mekânın simgesi "Yeme içme" adıyla bildirilir', () => {
-    const { venues } = getAtlas(44) as AtlasFile;
+    const { venues } = getAtlas(44, atlasByPlate) as AtlasFile;
     expect(venues.length).toBeGreaterThan(0);
     expect(venues.filter(({ role }) => role !== undefined)).toEqual([]);
     expect(section(malatya, 'mekanlar').map(iconLabel)).toEqual(venues.map(() => 'Yeme içme'));
@@ -230,7 +231,7 @@ describe('il sayfası', () => {
   });
 
   it('içerik düzeyi 1 olan ilde liste çizilir ve hiçbir satırda "Mutlaka" yoktur', () => {
-    const file = getAtlas(44) as AtlasFile;
+    const file = getAtlas(44, atlasByPlate) as AtlasFile;
     expect(file.contentLevel).toBe(1);
     const sizes = { gezilecek: file.places.length, lezzetler: file.foods.length, mekanlar: file.venues.length };
     for (const name of ['gezilecek', 'lezzetler', 'mekanlar'] as const) {

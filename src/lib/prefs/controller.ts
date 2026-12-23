@@ -1,5 +1,5 @@
-// Ayar dosyasının denetleyicisi: açılışta bir kez okur; son yedeği, görünümü, tanıtımın görüldüğünü, son aramaları ve
-// Rotam'ı yazar. Defterden bağımsızdır; buradaki hiçbir dosya hatası yukarı çıkmaz. Yazılamayan yedek kaydı duruma da
+// Ayar dosyasının denetleyicisi: açılışta bir kez okur; son yedeği, görünümü, tanıtımın görüldüğünü, son aramaları,
+// Rotam'ı ve yarışmanın en iyi sonucunu yazar. Defterden bağımsızdır; buradaki hiçbir dosya hatası yukarı çıkmaz. Yazılamayan yedek kaydı duruma da
 // yansımaz; yazılamayan öteki seçimler o oturumda geçerli kalır.
 // Okunamayan dosyaya hiçbir şey yazılmaz, yoksa içindeki ayarlar silinirdi: ekranlar boş ayarla sürer, değişiklikler
 // bellekte bekler. Her değişiklik ve her load() yeniden okumayı dener; okununca bekleyenler dosyadaki ayarın üstüne
@@ -17,6 +17,7 @@ import {
   routeOf,
   serializePrefs,
   withAppearance,
+  withQuizScore,
   withRoute,
   type Appearance,
   type Prefs,
@@ -43,6 +44,8 @@ export interface PrefsController {
   // Rotayı verilen işlemle (savedRoute.ts) hemen değiştirir, sonra yazar. Dosya sonradan okunursa işlem oradaki rotaya
   // yeniden uygulanır. Hiçbir zaman hata fırlatmaz.
   editRoute(edit: (route: SavedRoute) => SavedRoute): Promise<void>;
+  // Biten turun sonucunu, en iyiyi aşıyorsa hemen uygular, sonra yazar; aşmıyorsa hiçbir şey yapmaz. Hata fırlatmaz.
+  recordQuizScore(score: number): Promise<void>;
 }
 
 type Edit = (prefs: Prefs) => Prefs;
@@ -165,5 +168,10 @@ export function createPrefsController(adapter: FileAdapter, initialPrefs: Prefs 
     clearRecentSearches: () => change(clearRecentSearches),
 
     editRoute: (edit) => change((prefs) => withRoute(prefs, edit(routeOf(prefs)))),
+
+    recordQuizScore: (score) => {
+      const prefs = state ?? EMPTY_PREFS;
+      return withQuizScore(prefs, score) === prefs ? Promise.resolve() : change((current) => withQuizScore(current, score));
+    },
   };
 }

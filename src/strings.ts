@@ -20,13 +20,26 @@ import type { JournalNotice, UndoLabel } from './lib/journal/controller';
 import type { GoalKind, ListColor } from './lib/journal/model';
 import type { TripDatesProblem } from './lib/journal/tripForm';
 import type { JournalList } from './lib/journalViewState';
+import type { CoordinateError } from './lib/coordinates';
 import { groupThousands } from './lib/distance';
 import type { MarkAction } from './lib/map/zoom';
 import type { RouteStart } from './lib/prefs/savedRoute';
+import { QUIZ_LENGTH, QUIZ_MIN_PROVINCES, type QuizKind } from './lib/quiz';
+import type { QuizScope } from './lib/quizState';
 import type { StatusFilter } from './lib/search';
 import type { MatchTier } from './lib/searchCore';
-import type { RecordType, Section } from './lib/route';
-import { numberPossessive, ordinalWord, partitiveDativeWord, toUpperTr, yearAblative, yearGenitive, yearLocative } from './lib/turkish';
+import type { OwnType, RankingKind, RecordType, Section } from './lib/route';
+import {
+  numberPossessive,
+  ordinalWord,
+  partitiveDativeWord,
+  placeLocative,
+  toLowerTr,
+  toUpperTr,
+  yearAblative,
+  yearGenitive,
+  yearLocative,
+} from './lib/turkish';
 
 // İşaret sözcüğü: yer ve mekân "Gittim", lezzet "Yedim".
 const MARK_WORDS = { yer: 'Gittim', lezzet: 'Yedim', mekan: 'Gittim' } as const satisfies Record<RecordType, string>;
@@ -42,6 +55,12 @@ const CANCEL = 'Vazgeç';
 
 // Beş üzerinden puan: "4/5".
 const ratingOutOfFive = (rating: number) => `${rating}/5`;
+
+// Konumun doğruluğu tam sayıyla: "12 m"; bin metreden sonra "2 km".
+function accuracyText(meters: number): string {
+  const rounded = Math.max(1, Math.round(meters));
+  return rounded < 1000 ? `${rounded} m` : `${groupThousands(Math.round(rounded / 1000))} km`;
+}
 
 // Ayların "nisandan ekime" okunuşu için yalın, çıkma ve yönelme biçimleri (ocaktan aralığa).
 const MONTH_FORMS = [
@@ -80,6 +99,12 @@ interface FactText {
 // Ek bilgi satırında parçalar arasına konan ayraç.
 const SEPARATOR = ' · ';
 
+// Kendi eklediğin yerin etiketi; ek bilginin başında ve okunuşta da geçer.
+const OWN_TAG = 'Senin eklediğin';
+
+// Konumun ne zaman saklandığını söyleyen tek cümle; docs/KULLANIM.md'de de aynen yazar (src/lib/location/privacyText.test.ts).
+const LOCATION_EXCEPTION = 'Konumun saklanmaz; tek istisna, kendi eklediğin yer için senin yazdığın noktadır.';
+
 // Ortak günlerin ziyaretlerini alan geziler: "Karadeniz 2026 gezisine", "Karadeniz 2026, Kapadokya gezilerine"; null
 // adı henüz yazılmamış gezidir: "bu geziye".
 function intoTrips(winners: readonly (string | null)[]): string {
@@ -117,9 +142,10 @@ export const strings = {
     settings: 'Ayarlar',
   },
   // Mesafeli ek bilgi satırı: mesafe başta, "2,3 km · Kale · Harput".
-  withDistance: (distance: string, rest: string) => `${distance}${SEPARATOR}${rest}`,
+  // İlçesi yazılmamış kendi mekânının ek bilgisi (rest) boştur; ayraç yazılmaz.
+  withDistance: (distance: string, rest: string) => (rest === '' ? distance : `${distance}${SEPARATOR}${rest}`),
   // Birden çok ziyareti olan kaydın ek bilgisi: "Kale · Merkez · 2 kez".
-  withVisitCount: (rest: string, count: number) => `${rest}${SEPARATOR}${visitTimes(count)}`,
+  withVisitCount: (rest: string, count: number) => (rest === '' ? visitTimes(count) : `${rest}${SEPARATOR}${visitTimes(count)}`),
   // Listenin hangi sırayla dizildiğini gösteren üst etiket.
   sortOrder: {
     byDistance: 'YAKINDAN UZAĞA',
@@ -192,7 +218,7 @@ export const strings = {
     goToProvinces: 'İllere git',
     prompt: {
       title: 'Yakındaki yerleri görmek için konumunu kullan',
-      body: "Konumun yalnızca uygulama açıkken kullanılır: mesafeleri hesaplamak, yerini haritada göstermek, Rotam'ı sıralamak ve Yol üstü'nde başlangıç ilini seçmek için. Kaydedilmez, hiçbir yere gönderilmez.",
+      body: `Konumun yalnızca uygulama açıkken kullanılır: mesafeleri hesaplamak, yerini haritada göstermek, Rotam'ı sıralamak ve Yol üstü'nde başlangıç ilini seçmek için. Hiçbir yere gönderilmez. ${LOCATION_EXCEPTION}`,
       action: 'Konumu kullan',
     },
     denied: {
@@ -233,6 +259,8 @@ export const strings = {
     whenToGo: (text: string) => `Ne zaman gidilir: ${text}`,
     // İlçe seçeneği: "Palu (3)".
     districtOption: (district: string, count: number) => `${district} (${count})`,
+    // İlçeye göre sıralamada, ilçesi yazılmamış kendi yerlerinin başlığı.
+    noDistrict: 'İlçesi yazılmamış',
     // Başlıklı listede grup başlığı "PALU · 1/3", okunuşu ve grubun liste adı "Gezilecek, Palu".
     groupLabel: (name: string, marked: number, total: number) => `${toUpperTr(name)}${SEPARATOR}${marked}/${total}`,
     groupSpoken: (name: string, marked: number, total: number) => `${name}: ${total} kayıt, ${marked} işaretli`,
@@ -262,6 +290,7 @@ export const strings = {
     distance: (distance: string) => `Kuş uçuşu ${distance}`,
     whereToEat: 'Nerede yenir',
     noVenues: 'Bu lezzet için henüz mekân eklenmedi.',
+    allVenuesClosed: 'Bu lezzetin atlastaki mekânları kapandı.',
     whereToBuy: 'Nereden alınır',
     // Lezzetin liste satırındaki ek satır; mekân adları virgülle birleşik gelir.
     whereToEatLine: (venues: string) => `Nerede yenir: ${venues}`,
@@ -286,6 +315,15 @@ export const strings = {
       kapandi: 'Kapandı',
       'gecici-kapali': 'Geçici olarak kapalı',
     } satisfies Record<Status, string>,
+    // Senin kapandı notun: etiket, açıklama, düğme. Kaldırılınca yalnızca ekran okuyucuya duyurulur.
+    closedNote: {
+      tag: 'Kapandı · senin notun',
+      hint: 'Yakınımda, Nerede yenir ve rotada artık önerilmez. Ziyaretlerin durur.',
+      mark: 'Kapandı olarak işaretle',
+      unmark: 'Kapandı işaretini kaldır',
+      unmarked: 'Kapandı işareti kaldırıldı.',
+      limit: (max: number) => `En çok ${max} kayıt kapandı olarak işaretlenebilir.`,
+    },
     // Künye şeridi (yer).
     factsLabel: 'Pratik bilgiler',
     bestMonthsSpoken: (months: string) => `En iyi aylar: ${months}`,
@@ -879,6 +917,8 @@ export const strings = {
     // Satırın ek bilgisi: "7 kayıt · 5 il", tek ilde "5 kayıt · Elazığ"; kaydı yoksa "Boş".
     summary: (count: number, provinces: number, firstProvince: string) =>
       `${count} kayıt${SEPARATOR}${provinces === 1 ? firstProvince : `${provinces} il`}`,
+    // Sıralaması olan listenin satırı: "7 kayıt · 5 il · sıralı".
+    rankedSummary: (summary: string) => `${summary}${SEPARATOR}sıralı`,
     againSummary: (count: number) => `${count} kayıt${SEPARATOR}“Evet” dediklerin`,
     noRecords: 'Boş',
     readyLabel: 'HAZIR LİSTELER',
@@ -886,6 +926,10 @@ export const strings = {
     // Tekrar sorusuna "Evet" denmiş kayıtların hazır listesi.
     again: 'Tekrar giderim',
     againEmpty: 'Bir ziyarette “Tekrar gider miyim?” sorusuna “Evet” deyince kayıt burada görünür.',
+    // Kendi eklediğin yerlerin hazır listesi: "3 kayıt".
+    ownPlaces: 'Kendi yerlerin',
+    ownPlacesSummary: (count: number) => `${count} kayıt`,
+    ownPlacesEmpty: 'Atlasta olmayan bir yeri kendin ekleyebilirsin.',
     create: 'Yeni liste',
     limit: (max: number) => `En çok ${max} liste eklenebilir.`,
     // Liste sayfası: "7 KAYIT · 4'Ü GİDİLMİŞ".
@@ -923,6 +967,136 @@ export const strings = {
     full: (max: number) => `Liste dolu (${max} kayıt).`,
     close: 'Kapat',
   },
+  // Sıralama: soru ve sonuç ekranı, Listelerim'deki "SIRALAMALARIN" ve kapsam seçimi.
+  ranking: {
+    sectionLabel: 'SIRALAMALARIN',
+    listLabel: 'Sıralamaların',
+    // "8 kaydın 8'i sıralı".
+    progress: (count: number, ranked: number) => `${count} kaydın ${numberPossessive(ranked)} sıralı`,
+    create: 'Yeni sıralama',
+    kindsLabel: 'Türler',
+    recordCount: (count: number) => `${count} kayıt`,
+    close: 'Kapat',
+    // Liste sayfasında.
+    open: 'Sırala',
+    // "KEBAPLARIM · 2. SORU, EN ÇOK 3".
+    questionLabel: (scope: string, question: number, max: number) => `${toUpperTr(scope)}${SEPARATOR}${question}. SORU, EN ÇOK ${max}`,
+    question: 'Hangisi daha iyiydi?',
+    // Kaydın ek bilgisi "Erzurum · 5/5 · 11.08.2025"; puan yoksa o parça yazılmaz. Düğmenin okunuşu:
+    // "Oltu Cağ Kebabı, Erzurum, 5 puan, 11.08.2025"; kendi yerinde "Dedemin bağı, Senin eklediğin, Elazığ, …".
+    recordMeta: (provinceName: string, rating: number | undefined, date: string) =>
+      [provinceName, ...(rating === undefined ? [] : [ratingOutOfFive(rating)]), date].join(SEPARATOR),
+    recordSpoken: (name: string, provinceName: string, rating: number | undefined, date: string, isOwn = false) =>
+      [name, ...(isOwn ? [OWN_TAG] : []), provinceName, ...(rating === undefined ? [] : [`${rating} puan`]), date].join(', '),
+    equal: 'Eşit',
+    later: 'Sonra devam et',
+    currentLabel: 'ŞİMDİKİ SIRA',
+    topLabel: 'İLK 10',
+    showAll: 'Hepsini göster',
+    waiting: (count: number) => `${count} kayıt sırada değil`,
+    resume: 'Sıralamaya devam et',
+    askAgain: 'Yerini yeniden sor',
+    askAgainSpoken: (name: string) => `${name}: Yerini yeniden sor`,
+    delete: 'Sıralamayı sil',
+    deleteWarning: 'Yalnızca sıra silinir; kayıtların ve puanların durur.',
+    // Neden sıralanamadığı.
+    obstacles: {
+      mixed: 'Bu listede birden çok tür var.',
+      few: 'Sıralamak için aynı türden en az iki kaydın olmalı.',
+    },
+    // Sıralamanın adı: türün çoğulu.
+    places: {
+      kale: 'Kaleler',
+      cami: 'Camiler',
+      kilise: 'Kiliseler ve sinagoglar',
+      turbe: 'Türbeler',
+      muze: 'Müzeler',
+      magara: 'Mağaralar',
+      gol: 'Göller',
+      baraj: 'Barajlar',
+      kopru: 'Köprüler',
+      kaplica: 'Kaplıcalar',
+      kayak: 'Kayak merkezleri',
+      'tarihi-alan': 'Tarihî alanlar ve yapılar',
+      doga: 'Doğa',
+      kule: 'Kuleler ve fenerler',
+      anit: 'Anıtlar ve şehitlikler',
+      carsi: 'Çarşılar, hanlar ve pazarlar',
+      koy: 'Köyler ve tarihî yerleşimler',
+      park: 'Parklar ve bahçeler',
+      seyir: 'Seyir noktaları',
+    } satisfies Record<Extract<RankingKind, { kind: 'yer' }>['sub'], string>,
+    foods: {
+      yemek: 'Yemekler',
+      corba: 'Çorbalar',
+      ekmek: 'Ekmekler',
+      tatli: 'Tatlılar',
+      peynir: 'Peynir ve süt ürünleri',
+      meyve: 'Meyveler',
+      icecek: 'İçecekler',
+      'sebze-bakliyat': 'Sebze, bakliyat ve tahıl',
+      kiler: 'Kiler',
+      bal: 'Ballar',
+      kuruyemis: 'Kuruyemiş ve çerez',
+      'et-balik': 'Et ve balık ürünleri',
+    } satisfies Record<Extract<RankingKind, { kind: 'lezzet' }>['sub'], string>,
+  },
+  // Atlasta olmayan bir yeri kendi defterine ekleme.
+  ownPlace: {
+    label: 'KENDİ YERİN',
+    create: 'Yeni yer',
+    // Yüklenirken ve bilinmeyen kimlikte başlık.
+    unnamed: 'Kendi yerin',
+    notFound: 'Bu yer bulunamadı.',
+    openJournal: "Defterim'i aç",
+    resumed: 'Yarım kalan yerin duruyor.',
+    limit: (max: number) => `En çok ${max} yer eklenebilir.`,
+    typeLabel: 'Kaydın türü',
+    types: { yer: 'Gezilecek yer', mekan: 'Mekân' } satisfies Record<OwnType, string>,
+    name: 'AD',
+    // "Kaydet" kapalıyken eksik olan ilk alan.
+    nameMissing: { yer: 'Yere bir ad yaz.', mekan: 'Mekâna bir ad yaz.' } satisfies Record<OwnType, string>,
+    provinceMissing: 'İlini seç.',
+    sameName: 'Bu ilde bu adda bir kayıt var.',
+    province: 'İL',
+    district: 'İLÇE',
+    // İl ve ilçe listelerinin boş seçeneği.
+    notChosen: 'Seçilmedi',
+    kind: 'TÜR',
+    note: 'NOT',
+    point: {
+      label: 'HARİTADAKİ YERİ (İSTEĞE BAĞLI)',
+      locate: 'Bulunduğum yeri yaz',
+      storage: "Yalnızca bu yer için, Kaydet'e basınca defterine yazılır; yedeğe de girer.",
+      permission: 'Bulunduğun noktayı yazmak için konum izni gerekir.',
+      denied: 'Konum izni kapalı. Telefonun ayarlarından açabilir ya da koordinat yapıştırabilirsin.',
+      paste: 'ya da koordinat yapıştır: 38.44512, 39.31240',
+      // Telefonun verdiği nokta: "38.44512, 39.31240 · yaklaşık 12 m".
+      located: (coordinates: string, accuracy: number) => `${coordinates}${SEPARATOR}yaklaşık ${accuracyText(accuracy)}`,
+      coarse: (accuracy: number) =>
+        `Konum kaba (yaklaşık ${accuracyText(accuracy)}). Açık havada yeniden dene ya da böyle bırak.`,
+      remove: 'Konumu sil',
+      // Kayıtlı konumu olan yer düzenlenirken alan boşalınca.
+      removed: 'Konumsuz yer haritada ve rotalarda görünmez; durağı olduğu rotadan da çıkar.',
+      errors: {
+        link: "Bağlantı açılamıyor: uygulamanın internet izni yok. Google Haritalar'da yere uzun bas, çıkan koordinatı yapıştır.",
+        unreadable: 'Koordinat anlaşılmadı. Örnek: 38.44512, 39.31240',
+        outside: "Bu nokta Türkiye'nin dışında.",
+      } satisfies Record<CoordinateError, string>,
+      otherProvince: (provinceName: string) => `Bu nokta haritada ${placeLocative(provinceName)} görünüyor.`,
+      noProvince: 'Bu nokta haritada hiçbir ile düşmüyor.',
+    },
+    // Kayıt sayfasındaki etiket; liste satırlarında ek bilginin başı.
+    tag: OWN_TAG,
+    edit: 'Düzenle',
+    // Giriş yerleri: il sayfası ve "Kendi yerlerin"; Ara.
+    add: 'Kendi yerini ekle',
+    addFromSearch: 'Kendi yerin olarak ekle',
+    delete: 'Bu yeri sil',
+    // Ziyaret yoksa ortadaki cümle yazılmaz.
+    deleteQuestion: (name: string, visits: number) =>
+      `${name} silinsin mi? ${visits > 0 ? `${visits} ziyaretin, puanın ve notun da silinir. ` : ''}Geri alınamaz.`,
+  },
   // İstatistik; tür adları placeKinds ve foodCategories'ten gelir.
   stats: {
     title: 'İstatistik',
@@ -948,12 +1122,48 @@ export const strings = {
     recordCount: (count: number) => `${count} kayıt`,
     empty: 'İşaretledikçe burada sayılar birikir.',
   },
+  // Yarışma: giriş, soru, yanıt ve bitiş.
+  quiz: {
+    title: 'Yarışma',
+    // Defterim'deki kutunun değeri; best: en iyi sonuç, hiç oynanmadıysa undefined.
+    boxValue: (best: number | undefined) => (best === undefined ? `${QUIZ_LENGTH} soru` : `en iyi ${best}/${QUIZ_LENGTH}`),
+    intro: `Atlasın kayıtlarından ${QUIZ_LENGTH} soru. Süre yok.`,
+    scopeLabel: 'Sorulacak iller',
+    scopes: { all: 'Bütün Türkiye', visited: 'Gittiğim iller' } satisfies Record<QuizScope, string>,
+    visitedLocked: `Gittiğin il ${QUIZ_MIN_PROVINCES} olunca açılır.`,
+    best: (score: number) => `En iyi sonucun: ${score}/${QUIZ_LENGTH}`,
+    newBest: 'Yeni en iyi sonucun.',
+    start: 'Başla',
+    // "4/10 · 3 DOĞRU".
+    progress: (number: number, correct: number) => `${number}/${QUIZ_LENGTH}${SEPARATOR}${correct} DOĞRU`,
+    questions: {
+      lezzet: 'Bu lezzet hangi ilin?',
+      yer: 'Bu yer hangi ilde?',
+      il: 'Bu biçim hangi il?',
+    } satisfies Record<QuizKind, string>,
+    // "Tescilli tatlı"; tek başına söylenmeyen iki tür adı değişir.
+    foodMeta: (category: FoodCategory, categoryName: string) =>
+      `Tescilli ${category === 'diger' ? 'lezzet' : category === 'kiler' ? 'kiler ürünü' : toLowerTr(categoryName)}`,
+    shapeLabel: 'İl biçimi çizimi',
+    skip: 'Bu soruyu geç',
+    correctOption: (name: string) => `${name}${SEPARATOR}doğrusu bu`,
+    wrongOption: (name: string) => `${name}${SEPARATOR}senin yanıtın`,
+    // Yanıttan sonra ekran okuyucuya okunan sonuç.
+    resultSpoken: (correct: boolean, name: string) => (correct ? `Doğru: ${name}.` : `Yanlış. Doğrusu: ${name}.`),
+    next: 'Sonraki soru',
+    finish: 'Sonucu gör',
+    score: (score: number) => `${score}/${QUIZ_LENGTH}`,
+    recordsLabel: 'BU TURDA SORULANLAR',
+    // Bitişte il biçimi sorusunun satırındaki ek bilgi.
+    shapeMeta: 'İl biçimi',
+    replay: 'Yeniden oyna',
+  },
   // Ayarlar (F1-08): yedek, geri yükleme, kaynaklar, sürüm.
   settings: {
     title: 'Ayarlar',
     backupLabel: 'YEDEK',
     backupIntro:
-      "Yedek; bütün ziyaret, istek ve notlarını, hedeflerini ve damga eşiğini tek bir dosyaya koyar. Dosyayı Drive'a ya da Dosyalar'a kaydet; uygulamayı yeniden kurunca buradan geri yükleyebilirsin.",
+      "Yedek; bütün ziyaret, istek ve notlarını, gezilerini, listelerini, kendi yerlerini, hedeflerini ve damga eşiğini tek bir dosyaya koyar. Dosyayı Drive'a ya da Dosyalar'a kaydet; uygulamayı yeniden kurunca buradan geri yükleyebilirsin.",
     backup: 'Yedek al',
     backupWorking: 'Yedek hazırlanıyor…',
     backupEmpty: 'Yedeklenecek kayıt yok.',
@@ -1084,6 +1294,20 @@ export const strings = {
           'Damga saklanmaz, her seferinde defterinden hesaplanır. Eşiği yükselttiysen damga kalkabilir; eşiği eski sayısına döndürünce aynı tarihle geri gelir. O ilde bir ziyareti sildiysen de kalkabilir.',
       },
       {
+        question: 'Eklediğim yer neden damgaya sayılmıyor?',
+        answer:
+          "Damga yalnızca atlastaki yer ve lezzetlerle kazanılır. “Gittim” dediğin kendi yerin Defterim'deki sayılara, haritaya, yıl özetine ve gezilerine girer; damgaya ve ilin ilerlemesine girmez.",
+      },
+      {
+        question: 'Konumum saklanıyor mu?',
+        answer: `${LOCATION_EXCEPTION} O nokta ancak formda “Kaydet”e basınca defterine yazılır ve yedeğe de girer.`,
+      },
+      {
+        question: 'Yarışmadaki doğru yanıt neye göre?',
+        answer:
+          'Atlastaki kayıtlara göre: kayıt atlasta hangi ildeyse doğru yanıt odur, lezzetler tescilli olanlardan sorulur. Aynı lezzet başka illerde de bilinebilir.',
+      },
+      {
         question: 'Mesafeler neden yoldakinden kısa?',
         answer: 'Mesafeler kuş uçuşudur. Yol için kayıt sayfasındaki “Yol tarifi”ni kullan.',
       },
@@ -1105,7 +1329,7 @@ export const strings = {
       {
         question: 'Geziyi silersem kayıtlarım gider mi?',
         answer:
-          'Hayır. Gezinin adı, notu ve rotası silinir; ziyaretlerin puanları ve notlarıyla yerinde kalır. Listeyi silince de yalnızca liste gider.',
+          'Hayır. Gezinin adı, notu ve rotası silinir; ziyaretlerin puanları ve notlarıyla yerinde kalır. Listeyi silince de yalnızca liste ve varsa sıralaması gider.',
       },
       {
         question: 'Hedefim yedeğe giriyor mu?',
@@ -1152,7 +1376,7 @@ export const strings = {
     contentLabel: 'İÇERİK',
     content: [
       'Yer, lezzet ve mekân notları başka bir yerden kopyalanmadı; derlenen bilgiler kendi cümlelerimizle yazıldı.',
-      'Her kaydın kaynakları, kaydın ayrıntısında “Kaynaklar” satırında yazar.',
+      'Atlastaki her kaydın kaynakları, kaydın ayrıntısında “Kaynaklar” satırında yazar.',
       'Uygulamanın içinde sokak haritası yoktur; haritalar sınır çizimi ve kayıtların koordinatlarından oluşur.',
       "Google Haritalar uygulamanın içinde kullanılmaz; “Haritalar'da aç”, “Yol tarifi” ve Rotam'daki “Google Haritalar'da aç” yalnızca dış bağlantıdır ve Haritalar uygulamasında açılır. “Başka harita uygulamasında aç” da dış bağlantıdır; telefondaki harita uygulamana yalnızca kaydın adını ve koordinatını verir.",
     ],

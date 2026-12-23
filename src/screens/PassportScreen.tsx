@@ -3,6 +3,7 @@ import { JournalNotice } from '../components/JournalNotice';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
 import { StampGrid } from '../components/StampGrid';
 import { useCloseGuard } from '../components/useCloseGuard';
+import { atlasByPlate } from '../data/atlas/index.ts';
 import { stampThresholdOf } from '../lib/journal/model';
 import { useReadableJournal } from '../lib/journal/react';
 import { stampSummary } from '../lib/journal/stamps';
@@ -15,7 +16,7 @@ const now = () => Date.now();
 // "Pasaport": 81 ilin damgası ya da boş çerçevesi, bölge bölge. Damgalar saklanmaz, defterden hesaplanır.
 export function PassportScreen() {
   const journal = useReadableJournal();
-  const summary = useMemo(() => journal && stampSummary(journal), [journal]);
+  const summary = useMemo(() => journal && stampSummary(journal, atlasByPlate), [journal]);
   const threshold = journal && stampThresholdOf(journal);
   const [sheetOpen, setSheetOpen] = useState(false);
   const { start: onSheetClosing } = useCloseGuard(now);

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { compareTr } from '../../lib/turkish';
 import elazig from './23-elazig.json';
+import { atlasByPlate } from './index.ts';
 import { countRecords, findRecord, foodsForVenue, getAtlas, sortByName, venuesForFood } from './lookup';
 import type { AtlasFile, AtlasFood, AtlasVenue } from './types';
 
@@ -53,8 +54,8 @@ const realAtlas = elazig as AtlasFile;
 
 describe('getAtlas', () => {
   it('içeriği olan ili bulur, kaynakta olmayan plakada undefined döner', () => {
-    expect(getAtlas(23)?.province).toBe(23);
-    expect(getAtlas(0)).toBeUndefined();
+    expect(getAtlas(23, atlasByPlate)?.province).toBe(23);
+    expect(getAtlas(0, atlasByPlate)).toBeUndefined();
     expect(getAtlas(99, { 99: fixture() })?.province).toBe(99);
     // Kaynakta olmayan plaka açık kaynakla denenir; gerçek atlasa il eklendikçe değişmez.
     expect(getAtlas(34, { 23: realAtlas })).toBeUndefined();

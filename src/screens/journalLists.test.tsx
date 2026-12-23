@@ -8,6 +8,7 @@ import { FilterSheet } from '../components/FilterSheet';
 import { MarkSheetActionsContext, type MarkSheetActions } from '../components/markSheetContext';
 import { startVisit } from '../components/markSheetLogic';
 import { ViewToggle } from '../components/ViewToggle';
+import { atlasByPlate } from '../data/atlas/index.ts';
 import { getAtlas } from '../data/atlas/lookup';
 import type { AtlasFile } from '../data/atlas/types';
 import { provinces, type Province } from '../data/provinces';
@@ -48,7 +49,7 @@ vi.mock('react/jsx-dev-runtime', async (importOriginal) => {
 
 const NOW = new Date(2026, 11, 22, 15, 30);
 const elazig = provinces[22] as Province;
-const atlas = getAtlas(23) as AtlasFile;
+const atlas = getAtlas(23, atlasByPlate) as AtlasFile;
 const [PLACE, PLACE_2, PLACE_3] = atlas.places;
 const [FOOD, FOOD_2] = atlas.foods;
 const [VENUE] = atlas.venues;
@@ -400,7 +401,7 @@ describe('ortak çip görünümü', () => {
       [
         <FilterSheet
           filters={DEFAULT_ATLAS_FILTERS}
-          scope={filterScope('all', 12)}
+          scope={filterScope('all', 12, atlasByPlate)}
           total={1}
           actions={createSearchStore()}
           onClosing={noop}

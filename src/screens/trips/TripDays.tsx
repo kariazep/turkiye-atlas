@@ -2,21 +2,22 @@ import { useCallback, useMemo, useRef } from 'react';
 import { RecordIcon, recordKindName } from '../../components/RecordIcon';
 import { RecordRow } from '../../components/RecordRow';
 import { LabelLine } from '../../components/Screen';
-import { atlasByPlate } from '../../data/atlas/index.ts';
 import { provinces } from '../../data/provinces';
 import type { Journal } from '../../lib/journal/model';
 import { tripSections, type DayRecord, type TripSection } from '../../lib/journal/trips';
 import { useJournalView } from '../../lib/journalViewState';
 import { ROW_STEP } from '../../lib/searchState';
 import { formatDateTr } from '../../lib/turkish';
+import { useAtlas } from '../../lib/useAtlas';
 import { strings } from '../../strings';
-import { withVisitsMeta } from '../recordText';
+import { statusTags, withOwnMeta, withVisitsMeta } from '../recordText';
 
 const text = strings.trips;
 
 // Gezinin gün bölümleri; kaydı olmayan gezide tek cümle.
 export function TripDays({ journal, id }: { journal: Journal; id: string }) {
-  const sections = useMemo(() => tripSections(journal, id, atlasByPlate), [journal, id]);
+  const source = useAtlas();
+  const sections = useMemo(() => tripSections(journal, id, source), [journal, id, source]);
   if (sections.length === 0) {
     return <p className="px-margin pb-5 font-sans text-body text-ink-muted">{text.noVisits}</p>;
   }
@@ -83,7 +84,8 @@ function DayRow({ found, linkRef }: { found: DayRecord; linkRef: ((row: HTMLElem
       to={{ name: 'record', plate, type, id: record.id }}
       name={record.name}
       icon={<RecordIcon found={found} kindInText />}
-      meta={withVisitsMeta(count, rated)}
+      meta={withOwnMeta(record, withVisitsMeta(count, rated))}
+      tags={statusTags(found)}
       markable
       wrapMeta
       linkRef={linkRef}

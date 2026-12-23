@@ -30,7 +30,7 @@ const filters = (patch: Partial<AtlasFilters>): AtlasFilters => ({ ...DEFAULT_AT
 const keysOf = (patch: Partial<AtlasFilters>, journal = JOURNAL) =>
   everything.filter((hit) => matchesFilters(hit, filters(patch), journal, 12)).map(({ type, record }) => `${type}:${record.id}`);
 const namesIn = (province: ProvinceFilter, kind: AtlasFilters['kind'], journal = JOURNAL) =>
-  listOptions(journal, province)[kind].map(({ name }) => name);
+  listOptions(journal, province, atlasByPlate)[kind].map(({ name }) => name);
 
 describe('liste süzgeci', () => {
   it('yalnızca listedeki kayıtları getirir; öteki süzgeçlerle birlikte daraltır', () => {
@@ -40,7 +40,7 @@ describe('liste süzgeci', () => {
     const visited = addVisit(JOURNAL, 'yer', E_PLACE.slice('yer:'.length), '2026-10-01');
     expect(keysOf({ list: MIXED, status: 'marked' }, visited)).toEqual([E_PLACE]);
     expect(keysOf({ list: MIXED, status: 'unmarked' }, visited).sort()).toEqual([E_PLACE_2, E_FOOD].sort());
-    expect(searchAtlas('', filters({ list: FOODS }), JOURNAL, 12)).toHaveLength(2);
+    expect(searchAtlas('', filters({ list: FOODS }), JOURNAL, 12, atlasByPlate)).toHaveLength(2);
   });
 
   it('listede olmayan ve silinmiş kimlik kayıt getirmez', () => {
@@ -69,8 +69,8 @@ describe('liste süzgeci', () => {
     let shownCount = 0;
     for (const province of ['all', ...Object.keys(atlasByPlate).map(Number)] as ProvinceFilter[]) {
       const hits = everything.filter(({ plate }) => province === 'all' || plate === province);
-      const visible = listOptions(JOURNAL, province);
-      const scope = filterScope(province, 12);
+      const visible = listOptions(JOURNAL, province, atlasByPlate);
+      const scope = filterScope(province, 12, atlasByPlate);
       for (const kind of KIND_FILTERS) {
         for (const { id } of ownLists(JOURNAL)) {
           const used = filters({ province, kind, list: id });
@@ -88,17 +88,17 @@ describe('liste süzgeci', () => {
     const items = everything.slice(0, MAX_LIST_ITEMS).map(({ type, record }) => `${type}:${record.id}`);
     const lists = Object.fromEntries(Array.from({ length: MAX_LISTS }, (_, index) => [`lmja3k${100 + index}`, { name: `Liste ${index}`, color: 'navy' as const, items }]));
     const journal = { ...EMPTY_JOURNAL, lists };
-    searchAtlas('', filters({}), journal, 12);
+    searchAtlas('', filters({}), journal, 12, atlasByPlate);
     const start = performance.now();
-    expect(listOptions(journal, 'all').all).toHaveLength(MAX_LISTS);
-    expect(searchAtlas('', filters({ list: 'lmja3k100' }), journal, 12)).toHaveLength(MAX_LIST_ITEMS);
+    expect(listOptions(journal, 'all', atlasByPlate).all).toHaveLength(MAX_LISTS);
+    expect(searchAtlas('', filters({ list: 'lmja3k100' }), journal, 12, atlasByPlate)).toHaveLength(MAX_LIST_ITEMS);
     expect(performance.now() - start).toBeLessThan(1000);
   });
 });
 
 describe('süzgeç değişikliği', () => {
   const change = <K extends keyof AtlasFilters>(from: AtlasFilters, key: K, value: AtlasFilters[K], journal = JOURNAL) =>
-    changeFilter(from, key, value, 12, atlasByPlate, (province) => listOptions(journal, province));
+    changeFilter(from, key, value, 12, atlasByPlate, (province) => listOptions(journal, province, atlasByPlate));
 
   it('seçili il ve türde kaydı kalmayan liste bırakılır, kalan durur', () => {
     const from = filters({ list: MIXED });
@@ -115,7 +115,7 @@ describe('süzgeç değişikliği', () => {
 
   it('depo o anki deftere bakar: il değişip geri gelince seçim dönmez, silinen liste seçilemez, “Sıfırla” listeyi de sıfırlar', () => {
     let journal = JOURNAL;
-    const store = createSearchStore({}, (province) => listOptions(journal, province));
+    const store = createSearchStore({}, () => journal);
     store.setList(MIXED);
     expect(store.getState().filters.list).toBe(MIXED);
     store.setProvince(MALATYA);
@@ -137,7 +137,7 @@ describe('süzgeç değişikliği', () => {
   });
 
   it('seçim satır sınırını başa döndürür; ilçe bağlantısı listeyi sıfırlar', () => {
-    const store = createSearchStore({}, (province) => listOptions(JOURNAL, province));
+    const store = createSearchStore({}, () => JOURNAL);
     store.showMoreRows();
     const { rowLimit } = store.getState();
     store.setList(MIXED);

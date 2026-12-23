@@ -39,7 +39,7 @@ const withLists = (lists: Record<string, RecordList>, root: Partial<Journal> = {
   deepFreeze({ ...EMPTY_JOURNAL, lists, ...root });
 const listOfItems = (items: readonly string[], root: Partial<Journal> = {}) =>
   withLists({ [ID]: { name: 'Çocuklarla', color: 'teal', items } }, root);
-const recordsOf = (journal: Journal, id = ID) => listRecords(journal, id) as ListRecord[];
+const recordsOf = (journal: Journal, id = ID) => listRecords(journal, id, atlasByPlate) as ListRecord[];
 const keys = (records: readonly ListRecord[]) => records.map(({ key }) => key);
 
 describe('kendi listelerin', () => {
@@ -51,9 +51,9 @@ describe('kendi listelerin', () => {
   });
 
   it('bilinmeyen kimlikte liste ve kayıt yoktur; nesnelerin kendi adları liste sayılmaz', () => {
-    for (const id of ['lyoktur00', 'kendi-yerlerin', 'constructor', '__proto__', '']) {
+    for (const id of ['lyoktur00', 'constructor', '__proto__', '']) {
       expect(ownList(listOfItems([KALE]), id), id).toBeUndefined();
-      expect(listRecords(listOfItems([KALE]), id), id).toBeUndefined();
+      expect(listRecords(listOfItems([KALE]), id, atlasByPlate), id).toBeUndefined();
     }
     expect(ownList(listOfItems([KALE]), ID)?.name).toBe('Çocuklarla');
   });
@@ -69,7 +69,7 @@ describe('kendi listelerin', () => {
     expect(listsOfRecord(removed, KALE).map(({ name }) => name)).toEqual(['A', 'C']);
     expect(listsOfRecord(removed, KALE_2)).toEqual([]);
     expect(removed.entries).toBe(start.entries);
-    expect(journalCounters(removed)).toEqual(journalCounters(start));
+    expect(journalCounters(removed, atlasByPlate)).toEqual(journalCounters(start, atlasByPlate));
   });
 });
 

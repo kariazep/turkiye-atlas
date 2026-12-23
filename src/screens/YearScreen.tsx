@@ -9,6 +9,7 @@ import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
 import { StampGrid } from '../components/StampGrid';
 import { useCloseGuard } from '../components/useCloseGuard';
 import { useLostFocusRescue } from '../components/useLostFocusRescue';
+import { atlasByPlate } from '../data/atlas/index.ts';
 import { provinces } from '../data/provinces';
 import { yearOf } from '../lib/journal/dates';
 import { goalOf, type Journal, type Rating } from '../lib/journal/model';
@@ -16,8 +17,10 @@ import { useReadableJournal } from '../lib/journal/react';
 import { goalProgress, yearChips, yearSummary, type DatedRecord, type GoalProgress, type YearSummary } from '../lib/journal/years';
 import { useNavigation } from '../lib/navigation';
 import { formatDateTr } from '../lib/turkish';
+import { useAtlas } from '../lib/useAtlas';
 import { useToday } from '../lib/useToday';
 import { strings } from '../strings';
+import { statusTags, withOwnMeta } from './recordText';
 import { GoalSheet } from './year/GoalSheet';
 import { YearMap } from './year/YearMap';
 
@@ -61,8 +64,9 @@ export function YearScreen({ year, today: readToday }: { year: number; today?: (
 
 function Year({ year, today, journal }: { year: number; today: string; journal: Journal }) {
   const { navigate } = useNavigation();
-  const years = useMemo(() => yearChips(journal, today, year), [journal, today, year]);
-  const summary = useMemo(() => yearSummary(journal, year), [journal, year]);
+  const source = useAtlas();
+  const years = useMemo(() => yearChips(journal, today, source, year), [journal, today, source, year]);
+  const summary = useMemo(() => yearSummary(journal, year, source, atlasByPlate), [journal, year, source]);
   useLostFocusRescue(journal);
   const phase = phaseOf(year, today);
   return (
@@ -205,7 +209,8 @@ function DatedRow({ entry, rating }: { entry: DatedRecord; rating?: Rating }) {
       to={{ name: 'record', plate, type, id: record.id }}
       name={record.name}
       icon={<RecordIcon found={entry} />}
-      meta={text.rowMeta(provinces[plate - 1].name, formatDateTr(date), rating)}
+      meta={withOwnMeta(record, text.rowMeta(provinces[plate - 1].name, formatDateTr(date), rating))}
+      tags={statusTags(entry)}
       markable
       wrapMeta
     />

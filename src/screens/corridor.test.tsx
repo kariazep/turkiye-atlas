@@ -7,6 +7,7 @@ import { App } from '../App';
 import { MarkSheetProvider } from '../components/MarkSheet';
 import type * as Nearby from '../data/atlas/nearby';
 import { centerOf } from '../data/provinceGraph';
+import type { AtlasSource } from '../data/atlas/types';
 import { provinces } from '../data/provinces';
 import { suggestChain } from '../lib/corridor';
 import { createJournalController, readyState, type JournalController } from '../lib/journal/controller';
@@ -34,7 +35,7 @@ vi.mock('../data/atlas/nearby', async (importActual) => {
   const actual = await importActual<typeof Nearby>();
   return {
     ...actual,
-    locatedEntries: () => actual.locatedEntries().filter(({ entry }) => candidates.only === null || entry.record.id === candidates.only),
+    locatedEntries: (source: AtlasSource) => actual.locatedEntries(source).filter(({ entry }) => candidates.only === null || entry.record.id === candidates.only),
   };
 });
 

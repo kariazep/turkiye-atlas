@@ -1,4 +1,4 @@
-// Konum hiçbir yere kaydedilmez: kaynak kodda tarayıcı depolaması yok, konum katmanı defter ya da dosya
+// Konum saklanmaz; tek istisna, kendi eklediğin yer için senin yazdığın noktadır (OWN_PLACE_SCREEN). Kaynak kodda tarayıcı depolaması yok, konum katmanı defter ya da dosya
 // katmanına, gezinme geçmişine ve günlüğe dokunmaz; il sayfası, kayıt ekranı, Ara, Rotam ve Yol üstü konum istemez.
 import { describe, expect, it } from 'vitest';
 
@@ -20,6 +20,7 @@ function importsOf(code: string): string[] {
 
 // Konum katmanını içe aktarmayan modüller ve ekranlar; konum gerekiyorsa işleve dışarıdan verilir.
 const PURE_MODULES = [
+  '/src/components/AddOwnLink.tsx',
   '/src/components/BarRow.tsx',
   '/src/components/BottomSheet.tsx',
   '/src/components/CelebrationSheet.tsx',
@@ -47,6 +48,7 @@ const PURE_MODULES = [
   '/src/components/map/useMapZoom.ts',
   '/src/components/sheetClasses.ts',
   '/src/components/useLostFocusRescue.ts',
+  '/src/data/atlas/merged.ts',
   '/src/data/atlas/related.ts',
   '/src/data/atlas/stops.ts',
   '/src/data/districtMap.ts',
@@ -54,6 +56,7 @@ const PURE_MODULES = [
   '/src/data/provinceGeometry.ts',
   '/src/data/provinceGraph.ts',
   '/src/data/turkeyMap.ts',
+  '/src/lib/coordinates.ts',
   '/src/lib/corridor.ts',
   '/src/lib/discover.ts',
   '/src/lib/excerpt.ts',
@@ -64,6 +67,8 @@ const PURE_MODULES = [
   '/src/lib/journal/model.v2.ts',
   '/src/lib/journal/model.v3.ts',
   '/src/lib/journal/sections.ts',
+  '/src/lib/journal/rankedScopes.ts',
+  '/src/lib/journal/ranking.ts',
   '/src/lib/journal/stamps.ts',
   '/src/lib/journal/stats.ts',
   '/src/lib/journal/tripCalendar.ts',
@@ -83,12 +88,18 @@ const PURE_MODULES = [
   '/src/lib/map/zoom.ts',
   '/src/lib/mapViewState.tsx',
   '/src/lib/maps.ts',
+  '/src/lib/ownDrafts.tsx',
+  '/src/lib/ownForm.ts',
   '/src/lib/prefs/savedRoute.ts',
   '/src/lib/provinceSort.ts',
   '/src/lib/provinceViewState.tsx',
+  '/src/lib/quiz.ts',
+  '/src/lib/quizGame.ts',
+  '/src/lib/quizState.tsx',
   '/src/lib/searchCore.ts',
   '/src/lib/searchFilters.ts',
   '/src/lib/stampGeometry.ts',
+  '/src/lib/useAtlas.ts',
   '/src/lib/useToday.ts',
   '/src/lib/visitDate.ts',
   '/src/screens/ListScreen.tsx',
@@ -96,6 +107,8 @@ const PURE_MODULES = [
   '/src/screens/MapScreen.tsx',
   '/src/screens/PassportScreen.tsx',
   '/src/screens/ProvincePassportScreen.tsx',
+  '/src/screens/RankingScreen.tsx',
+  '/src/screens/QuizScreen.tsx',
   '/src/screens/StatsScreen.tsx',
   '/src/screens/TripScreen.tsx',
   '/src/screens/TripsScreen.tsx',
@@ -111,6 +124,7 @@ const PURE_MODULES = [
   '/src/screens/itinerary/routeText.ts',
   '/src/screens/journal/JournalBoxes.tsx',
   '/src/screens/journal/OnThisDay.tsx',
+  '/src/screens/lists/RankingSheet.tsx',
   '/src/screens/passport/ThresholdSheet.tsx',
   '/src/screens/province/ProvinceMap.tsx',
   '/src/screens/record/ListSheet.tsx',
@@ -124,9 +138,30 @@ const PURE_MODULES = [
   '/src/screens/trips/UndatedSheet.tsx',
   '/src/screens/trips/TripRouteLink.tsx',
   '/src/screens/trips/tripText.ts',
+  '/src/screens/record/ClosedNote.tsx',
+  '/src/screens/record/MapsButtons.tsx',
+  '/src/screens/record/OwnRecord.tsx',
+  '/src/screens/quiz/ProvinceShape.tsx',
   '/src/screens/year/GoalSheet.tsx',
   '/src/screens/year/YearMap.tsx',
   '/src/screens/year/goalSteps.ts',
+];
+
+// Konumu deftere yazabilen tek dosya: kendi yerin formu. Kullanıcı "Bulunduğum yeri yaz"a basınca noktayı forma alır,
+// "Kaydet"e basınca o yerin bilgisi olarak deftere geçirir. Konum katmanı yine deftere dokunmaz.
+const OWN_PLACE_SCREEN = '/src/screens/OwnPlaceScreen.tsx';
+
+// Konum katmanını içe aktaran ekranlar ve uygulama kabuğu.
+const LOCATION_USERS = [
+  '/src/App.tsx',
+  '/src/screens/CorridorScreen.tsx',
+  '/src/screens/ItineraryScreen.tsx',
+  '/src/screens/NearbyScreen.tsx',
+  OWN_PLACE_SCREEN,
+  '/src/screens/ProvinceScreen.tsx',
+  '/src/screens/RecordScreen.tsx',
+  '/src/screens/SearchScreen.tsx',
+  '/src/screens/TripRouteScreen.tsx',
 ];
 
 const locationModules = Object.entries(sources).filter(([path]) => path.startsWith('/src/lib/location/'));
@@ -167,12 +202,19 @@ describe('konum saklanmaz', () => {
   });
 
   it('konum katmanını yalnızca ekranlar ve uygulama kabuğu kullanır; defter katmanı konuma dokunmaz', () => {
-    for (const [path, code] of Object.entries(sources)) {
-      const usesLocation = importsOf(code).some((specifier) => /location\//.test(specifier));
-      if (usesLocation && !path.startsWith('/src/lib/location/')) {
-        expect(path).toMatch(/^\/src\/(App\.tsx|screens\/[A-Za-z]+Screen\.tsx)$/);
-      }
-    }
+    const users = Object.entries(sources)
+      .filter(([path, code]) => !path.startsWith('/src/lib/location/') && importsOf(code).some((specifier) => /location\//.test(specifier)))
+      .map(([path]) => path);
+    expect(users.sort()).toEqual([...LOCATION_USERS].sort());
+  });
+
+  it('nokta yazmak için konum isteyen ve defterin yer işlemlerini konumla aynı dosyada taşıyan tek ekran kendi yerin formudur', () => {
+    const usersOf = (pattern: RegExp) =>
+      Object.entries(sources)
+        .filter(([path, code]) => !/^\/src\/lib\/(?:location|journal)\//.test(path) && pattern.test(stripComments(code)))
+        .map(([path]) => path);
+    expect(usersOf(/\brequestFresh\b/)).toEqual([OWN_PLACE_SCREEN]);
+    expect(usersOf(/\b(?:createOwn|updateOwn)\b/)).toEqual([OWN_PLACE_SCREEN]);
   });
 
   it('yeni saf modüller konum katmanını içe aktarmaz', () => {
@@ -187,6 +229,12 @@ describe('konum saklanmaz', () => {
   it('pasaport, istatistik, yıl özeti ve Defterim klasörlerindeki her dosya saf modüller listesindedir', () => {
     const paths = Object.keys(sources).filter((path) => /^\/src\/screens\/(?:journal|passport|year)\//.test(path));
     expect(paths.length).toBeGreaterThan(4);
+    expect(paths.filter((path) => !PURE_MODULES.includes(path))).toEqual([]);
+  });
+
+  it('liste, gezi ve yarışma klasörlerindeki her dosya ile kayıt sayfasının kendi yerin ve kapandı notu parçaları saf modüller listesindedir', () => {
+    const paths = Object.keys(sources).filter((path) => /^\/src\/screens\/(?:lists|quiz|trips)\/|^\/src\/screens\/record\/(?:Closed|List|Own)/.test(path));
+    expect(paths.length).toBeGreaterThan(12);
     expect(paths.filter((path) => !PURE_MODULES.includes(path))).toEqual([]);
   });
 
@@ -220,7 +268,7 @@ describe('konum saklanmaz', () => {
       const path = `/src/screens/${name}Screen.tsx`;
       const body = stripComments(sources[path] ?? '');
       expect(body, path).toContain('useLocation()');
-      expect(body, path).not.toMatch(/\brequest\b|\brefresh\b|handleVisible|\binit\(/);
+      expect(body, path).not.toMatch(/\brequest(?:Fresh)?\b|\brefresh\b|handleVisible|\binit\(/);
     }
   });
 });

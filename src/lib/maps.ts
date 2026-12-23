@@ -26,7 +26,7 @@ export const MAX_STOPS_PER_LINK = 10;
 // değilse başlangıç yazılmaz ve Google Haritalar cihazın kendi konumunu kullanır. Yalnızca durakların koordinatı yazılır;
 // uygulamanın bildiği konum bu işleve verilmez.
 export function buildMapsRouteUrl(stops: readonly Coordinates[], fromFirst: boolean): string {
-  const points = stops.map(({ lat, lon }) => `${coordinateText(lat)},${coordinateText(lon)}`);
+  const points = stops.map(mapsPointQuery);
   const origin = fromFirst && points.length > 1 ? points.shift() : undefined;
   const destination = points.pop() ?? '';
   return [
@@ -36,14 +36,19 @@ export function buildMapsRouteUrl(stops: readonly Coordinates[], fromFirst: bool
   ].join('&');
 }
 
-// Yer ya da mekân için arama metni: "<ad>, <ilçe>, <il>"; ilçe Merkez ise atlanır.
-export function mapsQueryFor(record: { name: string; district: string }, provinceName: string): string {
+// Yer ya da mekân için arama metni: "<ad>, <ilçe>, <il>"; ilçe Merkez ise ya da yoksa atlanır.
+export function mapsQueryFor(record: { name: string; district?: string }, provinceName: string): string {
   const parts = [record.name];
-  if (record.district !== CENTRAL_DISTRICT) {
+  if (record.district !== undefined && record.district !== CENTRAL_DISTRICT) {
     parts.push(record.district);
   }
   parts.push(provinceName);
   return parts.join(', ');
+}
+
+// Kendi eklediğin yer için arama metni yalnızca koordinattır: adı Google'da bulunmaz, bağlantıya yazılmaz.
+export function mapsPointQuery({ lat, lon }: Coordinates): string {
+  return `${coordinateText(lat)},${coordinateText(lon)}`;
 }
 
 // En çok 6 ondalık (yaklaşık 10 cm); sondaki sıfırlar yazılmaz, bu yuvarlamadan sonra üstel yazım çıkmaz.
@@ -52,13 +57,14 @@ function coordinateText(value: number): string {
 }
 
 // Adın içindeki parantez etiketi erken kapatmasın: encodeURIComponent'in olduğu gibi bıraktığı ' ( ) da kodlanır.
+// Kullanıcının yazdığı adda yarım kalmış emoji (tek vekil birimi) olabilir; encodeURIComponent onda hata verir.
 function encodeLabel(name: string): string {
-  return encodeURIComponent(name).replace(/['()]/g, (sign) => `%${sign.charCodeAt(0).toString(16)}`);
+  return encodeURIComponent(name.replace(/\p{Surrogate}/gu, '\ufffd')).replace(/['()]/g, (sign) => `%${sign.charCodeAt(0).toString(16)}`);
 }
 
 // Ortak konum adresi: hangi uygulamada açılacağını Android sorar. Yalnızca kaydın koordinatı ve adı yazılır; uygulamanın
 // bildiği konum hiç yazılmaz. Biçimi çevrimdışı denetim de bilir (scripts/lib/offline-check.mjs).
 export function buildGeoUri(lat: number, lon: number, name: string): string {
-  const point = `${coordinateText(lat)},${coordinateText(lon)}`;
+  const point = mapsPointQuery({ lat, lon });
   return `geo:${point}?q=${point}(${encodeLabel(name)})`;
 }

@@ -19,6 +19,7 @@ import {
   type AtlasFilters,
 } from '../lib/searchFilters';
 import { useSearch, type SearchApi } from '../lib/searchState';
+import { useAtlas } from '../lib/useAtlas';
 import { strings } from '../strings';
 import { SearchIdle } from './search/SearchIdle';
 import { SearchResults } from './search/SearchResults';
@@ -48,10 +49,11 @@ export function SearchScreen() {
   const { start: onSheetClosing } = useCloseGuard(now);
   const onSheetClosed = useCallback(() => setSheetOpen(false), []);
 
+  const source = useAtlas();
   const month = monthOf(todayIso(new Date()));
   const chosenProvince = search.filters.province;
-  const scope = useMemo(() => filterScope(chosenProvince, month), [chosenProvince, month]);
-  const lists = useMemo(() => listOptions(journal, chosenProvince), [journal, chosenProvince]);
+  const scope = useMemo(() => filterScope(chosenProvince, month, source), [chosenProvince, month, source]);
+  const lists = useMemo(() => listOptions(journal, chosenProvince, source), [journal, chosenProvince, source]);
   // Ay değişince ya da listesi silinince görünmez olan süzgeç daraltmasın.
   const filters = useMemo(() => dropHiddenFilters(search.filters, scope, lists), [search.filters, scope, lists]);
   const sortContext = {
@@ -80,8 +82,8 @@ export function SearchScreen() {
     [needed, shownQuery, shownFilters],
   );
   const recordHits = useMemo(
-    () => (needed ? searchAtlas(shownQuery, shownFilters, journal, month) : []),
-    [needed, shownQuery, shownFilters, journal, month],
+    () => (needed ? searchAtlas(shownQuery, shownFilters, journal, month, source) : []),
+    [needed, shownQuery, shownFilters, journal, month, source],
   );
   const origin = shownSort === 'distance' ? position : null;
   const sortedHits = useMemo(() => sortResults(recordHits, shownSort, origin), [recordHits, shownSort, origin]);
@@ -130,6 +132,8 @@ export function SearchScreen() {
             onShowMore={search.showMoreRows}
             onResetFilters={onResetFilters}
             onOpenResult={onOpenResult}
+            query={shownQuery}
+            province={shownFilters.province}
           />
         )}
       </Screen>

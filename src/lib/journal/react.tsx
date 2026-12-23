@@ -1,6 +1,5 @@
 // Defterin React bağlantısı: sağlayıcı ve useJournal kancası (useSyncExternalStore üzerine).
 import { createContext, useCallback, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
-import type { ProvinceFilter } from '../search';
 import { createPlatformJournalStorage } from './capacitorStorage';
 import {
   createJournalController,
@@ -8,7 +7,6 @@ import {
   type JournalController,
   type JournalState,
 } from './controller';
-import { listOptions, type ListOptions } from './lists';
 import { EMPTY_JOURNAL, type Journal } from './model';
 import { createJournalStorage, createMemoryAdapter } from './storage';
 
@@ -91,11 +89,10 @@ export function useEditableJournal(): boolean {
   return status === 'ready' && notice !== 'load-failed' && notice !== 'migration-blocked';
 }
 
-// O anki defterin liste süzgecindeki listeleri. Defteri yalnızca çağrılınca okur; çağıran, defter değişince yeniden
-// çizilmez.
-export function useListOptions(): (province: ProvinceFilter) => ListOptions {
+// Defteri yalnızca gerektiğinde okuyan işlev: çağıran, defter değişince yeniden çizilmez.
+export function useJournalReader(): () => Journal {
   const { getState } = useContext(JournalContext);
-  return useCallback((province) => listOptions(getState().journal, province), [getState]);
+  return useCallback(() => getState().journal, [getState]);
 }
 
 export function useJournal(): JournalApi {
@@ -119,6 +116,12 @@ export function useJournal(): JournalApi {
     updateList: controller.updateList,
     deleteList: controller.deleteList,
     setListItem: controller.setListItem,
+    createOwn: controller.createOwn,
+    updateOwn: controller.updateOwn,
+    deleteOwn: controller.deleteOwn,
+    setRanking: controller.setRanking,
+    deleteRanking: controller.deleteRanking,
+    setClosed: controller.setClosed,
     undo: controller.undo,
     dismissUndo: controller.dismissUndo,
     flush: controller.flush,

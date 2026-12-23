@@ -13,6 +13,7 @@ export interface LocationApi
   extends LocationState, Pick<LocationController, 'setRadius' | 'setKind' | 'setStatus' | 'resetFilters'> {
   request: () => void;
   refresh: () => void;
+  requestFresh: LocationController['requestFresh'];
 }
 
 const noop = () => {};
@@ -22,6 +23,7 @@ const inertApi: LocationApi = {
   ...IDLE_STATE,
   request: noop,
   refresh: noop,
+  requestFresh: () => Promise.resolve(null),
   setRadius: noop,
   setKind: noop,
   setStatus: noop,
@@ -91,6 +93,7 @@ export function useLocation(): LocationApi {
     refresh: () => {
       void controller.refresh();
     },
+    requestFresh: controller.requestFresh,
     setRadius: controller.setRadius,
     setKind: controller.setKind,
     setStatus: controller.setStatus,

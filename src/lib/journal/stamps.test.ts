@@ -27,7 +27,7 @@ const YALOVA = 77;
 const OSMANIYE = 80;
 
 function allStamps(journal: Journal): ProvinceStamp[] {
-  return stampSummary(journal).regions.flatMap((region) => region.provinces);
+  return stampSummary(journal, atlasByPlate).regions.flatMap((region) => region.provinces);
 }
 
 function stampedPlates(journal: Journal): number[] {
@@ -49,11 +49,11 @@ const sampleStamps = [...SAMPLE_STAMPS].sort(([a], [b]) => a - b);
 describe('örnek defterin pasaportu', () => {
   it('altı damga, tarihleriyle; Elazığ tarihsiz', () => {
     expect(stampsWithDates(SAMPLE_JOURNAL)).toEqual(sampleStamps);
-    expect(stampSummary(SAMPLE_JOURNAL)).toMatchObject({ stamped: 6, total: 81 });
+    expect(stampSummary(SAMPLE_JOURNAL, atlasByPlate)).toMatchObject({ stamped: 6, total: 81 });
   });
 
   it('yedi bölge sabit sırayla, iller ada göre; damga ve il sayısı', () => {
-    const { regions } = stampSummary(SAMPLE_JOURNAL);
+    const { regions } = stampSummary(SAMPLE_JOURNAL, atlasByPlate);
     expect(regions.map(({ region }) => region)).toEqual(REGIONS);
     expect(regions.map(({ stamped, provinces: members }) => `${stamped}/${members.length}`)).toEqual([
       '0/8', '1/14', '0/8', '2/9', '2/13', '1/18', '0/11',
@@ -68,39 +68,39 @@ describe('örnek defterin pasaportu', () => {
 
   it('il durumu, sayılar, damgaya kalan', () => {
     const none = { count: 0, need: 5, capped: 0, left: 5 };
-    expect(provinceStamp(SAMPLE_JOURNAL, ANKARA)).toEqual({
+    expect(provinceStamp(SAMPLE_JOURNAL, ANKARA, atlasByPlate)).toEqual({
       plate: ANKARA,
       state: 'started',
       places: { count: 3, need: 5, capped: 3, left: 2 },
       foods: { count: 1, need: 3, capped: 1, left: 2 },
       date: undefined,
     });
-    expect(provinceStamp(SAMPLE_JOURNAL, TRABZON)).toMatchObject({ state: 'started', places: { left: 1 }, foods: { capped: 3, left: 0 } });
+    expect(provinceStamp(SAMPLE_JOURNAL, TRABZON, atlasByPlate)).toMatchObject({ state: 'started', places: { left: 1 }, foods: { capped: 3, left: 0 } });
     // Sayı gerekeni aşabilir; pay aşmaz.
-    expect(provinceStamp(SAMPLE_JOURNAL, GAZIANTEP)).toEqual({
+    expect(provinceStamp(SAMPLE_JOURNAL, GAZIANTEP, atlasByPlate)).toEqual({
       plate: GAZIANTEP,
       state: 'stamped',
       places: { count: 6, need: 5, capped: 5, left: 0 },
       foods: { count: 6, need: 3, capped: 3, left: 0 },
       date: '2026-11-14',
     });
-    expect(provinceStamp(SAMPLE_JOURNAL, KONYA)).toMatchObject({ state: 'none', places: none, date: undefined });
+    expect(provinceStamp(SAMPLE_JOURNAL, KONYA, atlasByPlate)).toMatchObject({ state: 'none', places: none, date: undefined });
   });
 
   it('tek ilin damgası, özettekiyle aynıdır', () => {
     for (const stamp of allStamps(SAMPLE_JOURNAL)) {
-      expect(provinceStamp(SAMPLE_JOURNAL, stamp.plate)).toEqual(stamp);
+      expect(provinceStamp(SAMPLE_JOURNAL, stamp.plate, atlasByPlate)).toEqual(stamp);
     }
   });
 
   it('boş defterde damga ve başlanmış il yoktur', () => {
-    expect(stampSummary(EMPTY_JOURNAL).stamped).toBe(0);
+    expect(stampSummary(EMPTY_JOURNAL, atlasByPlate).stamped).toBe(0);
     expect(allStamps(EMPTY_JOURNAL).every(({ state }) => state === 'none')).toBe(true);
   });
 });
 
 describe('damga eşiği', () => {
-  const visitedPlates = [...new Set(journalEntries(SAMPLE_JOURNAL).map(({ plate }) => plate))].sort((a, b) => a - b);
+  const visitedPlates = [...new Set(journalEntries(SAMPLE_JOURNAL, atlasByPlate).map(({ plate }) => plate))].sort((a, b) => a - b);
 
   it('yükselince damgalar kalkar, düşünce aynı tarihlerle gelir', () => {
     const strict = setStampThreshold(SAMPLE_JOURNAL, { places: 10, foods: 5 });
@@ -117,16 +117,16 @@ describe('damga eşiği', () => {
 
   it('ilde o kadar kayıt yoksa hepsi yeter', () => {
     const strict = setStampThreshold(EMPTY_JOURNAL, { places: 10, foods: 5 });
-    expect(provinceStamp(strict, OSMANIYE).places.need).toBe(5);
-    expect(provinceStamp(strict, YALOVA).foods.need).toBe(3);
-    expect(provinceStamp(strict, ELAZIG)).toMatchObject({ places: { need: 10 }, foods: { need: 5 } });
+    expect(provinceStamp(strict, OSMANIYE, atlasByPlate).places.need).toBe(5);
+    expect(provinceStamp(strict, YALOVA, atlasByPlate).foods.need).toBe(3);
+    expect(provinceStamp(strict, ELAZIG, atlasByPlate)).toMatchObject({ places: { need: 10 }, foods: { need: 5 } });
   });
 
   it('bütün kayıtlar gidilmişse dokuz bileşimin hepsinde 81 ilin hepsi damgalıdır', () => {
     const full = fullJournal(() => ['2026-05-01']);
     for (const places of STAMP_PLACE_OPTIONS) {
       for (const foods of STAMP_FOOD_OPTIONS) {
-        expect(stampSummary(setStampThreshold(full, { places, foods })).stamped, `${places} ve ${foods}`).toBe(81);
+        expect(stampSummary(setStampThreshold(full, { places, foods }), atlasByPlate).stamped, `${places} ve ${foods}`).toBe(81);
       }
     }
   });
@@ -135,13 +135,13 @@ describe('damga eşiği', () => {
     const day = '2026-01-01';
     const before = journalWith({ ...visitsOf(ANKARA, 'yer', Array(4).fill(day)), ...visitsOf(ANKARA, 'lezzet', Array(3).fill(day)) });
     const after = addVisit(before, 'yer', recordKeys(ANKARA, 'yer')[4].slice('yer:'.length), '2026-01-02');
-    expect([before, after].map((journal) => provinceStamp(journal, ANKARA).state)).toEqual(['started', 'stamped']);
+    expect([before, after].map((journal) => provinceStamp(journal, ANKARA, atlasByPlate).state)).toEqual(['started', 'stamped']);
     const other: StampThreshold = { places: 3, foods: 3 };
-    expect([before, after].map((journal) => provinceStamp(journal, ANKARA, other).state)).toEqual(['stamped', 'stamped']);
+    expect([before, after].map((journal) => provinceStamp(journal, ANKARA, atlasByPlate, other).state)).toEqual(['stamped', 'stamped']);
   });
 
   it('atlasta kaydı olmayan ilde damga kendiliğinden çıkmaz', () => {
-    expect(provinceStamp(EMPTY_JOURNAL, ANKARA, undefined, {})).toMatchObject({ state: 'none', places: { need: 0 } });
+    expect(provinceStamp(EMPTY_JOURNAL, ANKARA, {})).toMatchObject({ state: 'none', places: { need: 0 } });
     expect(stampSummary(EMPTY_JOURNAL, {}).stamped).toBe(0);
   });
 });
@@ -150,7 +150,7 @@ describe('damganın tarihi', () => {
   const placeDates = ['2026-05-02', '2026-05-10', '2026-05-01', '2026-05-04', '2026-05-03'];
   const foodDates = ['2026-05-12', '2026-05-01', '2026-05-02'];
   const dateOf = (places: readonly (string | undefined)[], foods: readonly (string | undefined)[]) => {
-    const stamp = provinceStamp(journalWith({ ...visitsOf(ANKARA, 'yer', places), ...visitsOf(ANKARA, 'lezzet', foods) }), ANKARA);
+    const stamp = provinceStamp(journalWith({ ...visitsOf(ANKARA, 'yer', places), ...visitsOf(ANKARA, 'lezzet', foods) }), ANKARA, atlasByPlate);
     expect(stamp.state).toBe('stamped');
     return stamp.date;
   };
@@ -179,8 +179,8 @@ describe('damganın tarihi', () => {
     const id = first.slice('lezzet:'.length);
     const journal = journalWith({ ...visitsOf(ANKARA, 'yer', placeDates), ...visitsOf(ANKARA, 'lezzet', foodDates) });
     const twice = addVisit(journal, 'lezzet', id, '2026-08-01');
-    expect(provinceStamp(twice, ANKARA).date).toBe('2026-05-12');
-    expect(provinceStamp(removeVisit(twice, 'lezzet', id, 0), ANKARA).date).toBe('2026-08-01');
+    expect(provinceStamp(twice, ANKARA, atlasByPlate).date).toBe('2026-05-12');
+    expect(provinceStamp(removeVisit(twice, 'lezzet', id, 0), ANKARA, atlasByPlate).date).toBe('2026-08-01');
   });
 });
 
@@ -189,7 +189,7 @@ describe('mekân ve atlas dışı kayıtlar', () => {
     const venues = recordKeys(ELAZIG, 'mekan');
     const journal = journalWith(Object.fromEntries(venues.map((key) => [key, ['2026-05-01']])));
     expect(venues.length).toBeGreaterThan(5);
-    expect(provinceStamp(journal, ELAZIG)).toMatchObject({ state: 'started', places: { count: 0, left: 5 }, foods: { count: 0, left: 3 } });
+    expect(provinceStamp(journal, ELAZIG, atlasByPlate)).toMatchObject({ state: 'started', places: { count: 0, left: 5 }, foods: { count: 0, left: 3 } });
   });
 
   it('“Ne alınır” kayıtları, istekler ve atlasta olmayan kimlikler ili başlatmaz', () => {
@@ -197,22 +197,22 @@ describe('mekân ve atlas dışı kayıtlar', () => {
     const journal = journalWith({ [`alinir:${buy}`]: ['2026-05-01'], 'yer:23-kaldirilan-yer': ['2026-05-01'] });
     const wished: Journal = { ...journal, entries: { ...journal.entries, [recordKeys(ELAZIG, 'yer')[0]]: { wish: '2026-05-01' } } };
     expect(buy).not.toBe('');
-    expect(provinceStamp(wished, ELAZIG).state).toBe('none');
-    expect(provinceHistory(wished, ELAZIG)).toEqual({ entries: [], earliest: undefined, undated: false, tripDays: 0 });
+    expect(provinceStamp(wished, ELAZIG, atlasByPlate).state).toBe('none');
+    expect(provinceHistory(wished, ELAZIG, atlasByPlate)).toEqual({ entries: [], earliest: undefined, undated: false, tripDays: 0 });
   });
 });
 
 describe('ilin geçmişi', () => {
   it('Gaziantep: ilk gidiş, gezi günü ve kayıtlar Gittiklerim sırasıyla', () => {
-    const history = provinceHistory(SAMPLE_JOURNAL, GAZIANTEP);
+    const history = provinceHistory(SAMPLE_JOURNAL, GAZIANTEP, atlasByPlate);
     expect(history).toMatchObject({ earliest: '2026-11-14', undated: false, tripDays: 2 });
     expect(history.entries).toHaveLength(13);
-    expect(history.entries).toEqual(journalEntries(SAMPLE_JOURNAL).filter(({ plate }) => plate === GAZIANTEP));
+    expect(history.entries).toEqual(journalEntries(SAMPLE_JOURNAL, atlasByPlate).filter(({ plate }) => plate === GAZIANTEP));
     expect(history.entries.map(({ latest }) => latest.date)).toEqual([...Array(3).fill('2026-11-15'), ...Array(10).fill('2026-11-14')]);
   });
 
   it('Elazığ: tarihsiz ziyaret vardır, bilinen ilk tarih ayrıca verilir', () => {
-    const history = provinceHistory(SAMPLE_JOURNAL, ELAZIG);
+    const history = provinceHistory(SAMPLE_JOURNAL, ELAZIG, atlasByPlate);
     expect(history).toMatchObject({ earliest: '2025-05-03', undated: true, tripDays: 3 });
     expect(history.entries).toHaveLength(21);
     expect(history.entries.at(-1)?.latest.date).toBeUndefined();
@@ -220,9 +220,9 @@ describe('ilin geçmişi', () => {
 
   it('bilinen ilk tarih en eski ziyarettir; aynı kaydın tarihli ve tarihsiz ziyaretleri birlikte sayılır', () => {
     const [place] = recordKeys(ANKARA, 'yer');
-    const history = provinceHistory(journalWith({ [place]: ['2026-05-02', undefined, '2024-03-01', '2024-03-01'] }), ANKARA);
+    const history = provinceHistory(journalWith({ [place]: ['2026-05-02', undefined, '2024-03-01', '2024-03-01'] }), ANKARA, atlasByPlate);
     expect(history).toMatchObject({ earliest: '2024-03-01', undated: true, tripDays: 2 });
-    const undatedOnly = provinceHistory(journalWith({ [place]: [undefined] }), ANKARA);
+    const undatedOnly = provinceHistory(journalWith({ [place]: [undefined] }), ANKARA, atlasByPlate);
     expect(undatedOnly).toMatchObject({ earliest: undefined, undated: true, tripDays: 0 });
   });
 });

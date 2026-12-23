@@ -1,35 +1,38 @@
-import { foodLayer } from '../../data/atlas/derive';
-import { venuesForFood } from '../../data/atlas/lookup';
-import type { AtlasFile, AtlasFood, AtlasVenue } from '../../data/atlas/types';
+import { openVenuesForFood, venuesForFood } from '../../data/atlas/lookup';
+import type { AtlasFood, ProvinceRecords, Venue } from '../../data/atlas/types';
 import { RecordIcon } from '../../components/RecordIcon';
 import { RecordRow } from '../../components/RecordRow';
 import { sortByDistance, type Coordinates } from '../../lib/distance';
 import { strings } from '../../strings';
-import { withDistanceMeta } from '../recordText';
+import { venueListMeta, withDistanceMeta } from '../recordText';
 import { BuySourceRow } from './BuySourceRow';
 import { MatchSection } from './MatchSection';
 
 interface FoodLayersProps {
   plate: number;
-  atlas: AtlasFile;
+  atlas: ProvinceRecords;
   food: AtlasFood;
   // Bellekteki konum; ekran verir (konum katmanını yalnızca ekranlar okur).
   position: Coordinates | null;
 }
 
-// Lezzete nasıl ulaşılır: "Nerede yenir", "Nereden alınır", "Nasıl bulunur". Üçü de boşsa mekân eklenmediği yazar.
+// Lezzete nasıl ulaşılır: "Nerede yenir", "Nereden alınır", "Nasıl bulunur". Kapanan mekân
+// önerilmez. Üçü de boşsa nedeni yazar.
 export function FoodLayers({ plate, atlas, food, position }: FoodLayersProps) {
-  if (foodLayer(atlas, food) === 'none') {
-    return (
-      <MatchSection title={strings.record.whereToEat}>
-        <p className="mt-2 px-margin font-sans text-body text-ink-muted">{strings.record.noVenues}</p>
-      </MatchSection>
-    );
-  }
-  const venues = venuesForFood(atlas, food.id);
+  const venues = openVenuesForFood(atlas, food.id);
   const eatVenues = venues.filter((venue) => venue.role !== 'satis');
   const buyVenues = venues.filter((venue) => venue.role === 'satis');
   const buySources = food.whereToBuy ?? [];
+  if (venues.length + buySources.length === 0 && !food.howToFind) {
+    const { allVenuesClosed, noVenues } = strings.record;
+    return (
+      <MatchSection title={strings.record.whereToEat}>
+        <p className="mt-2 px-margin font-sans text-body text-ink-muted">
+          {venuesForFood(atlas, food.id).length > 0 ? allVenuesClosed : noVenues}
+        </p>
+      </MatchSection>
+    );
+  }
   return (
     <>
       {eatVenues.length > 0 ? (
@@ -59,14 +62,14 @@ export function FoodLayers({ plate, atlas, food, position }: FoodLayersProps) {
 }
 
 // Konum varsa yakından uzağa ve mesafeli, yoksa ada göre.
-function VenueRows({ plate, venues, position }: { plate: number; venues: AtlasVenue[]; position: Coordinates | null }) {
+function VenueRows({ plate, venues, position }: { plate: number; venues: Venue[]; position: Coordinates | null }) {
   const rows = position ? sortByDistance(venues, position) : venues.map((item) => ({ item, distanceKm: null }));
   return rows.map(({ item: venue, distanceKm }) => (
     <RecordRow
       key={venue.id}
       to={{ name: 'record', plate, type: 'mekan', id: venue.id }}
       name={venue.name}
-      meta={withDistanceMeta(distanceKm, venue.district)}
+      meta={withDistanceMeta(distanceKm, venueListMeta(venue, []))}
       icon={<RecordIcon found={{ type: 'mekan', record: venue }} />}
       text={venue.why}
       markable

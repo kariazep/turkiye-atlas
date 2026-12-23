@@ -2,6 +2,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App';
+import { atlasByPlate } from '../data/atlas/index.ts';
 import { getAtlas } from '../data/atlas/lookup';
 import type { AtlasFile } from '../data/atlas/types';
 import { provinces } from '../data/provinces';
@@ -49,10 +50,10 @@ describe('Yenilikler ekranı', () => {
     expect(markup).toContain('1.7.0 · veri tarihi 21.12.2026 · 74 yeni, 0 güncellenen kayıt');
   });
 
-  it('en üstte 1.14.0, hemen altında 1.13.0 görünür', () => {
+  it('en üstte 1.15.0, hemen altında 1.14.0 görünür', () => {
     const markup = renderToStaticMarkup(<WhatsNewScreen />);
     const versions = [...markup.matchAll(/(\d+\.\d+\.\d+) · veri tarihi/g)].map((match) => match[1]);
-    expect(versions.slice(0, 2)).toEqual(['1.14.0', '1.13.0']);
+    expect(versions.slice(0, 2)).toEqual(['1.15.0', '1.14.0']);
   });
 
   it("Ayarlar'da SÜRÜM satırının üstündeki bağlantı ekranı açar; geri düğmesi Ayarlar'a döner", () => {
@@ -76,7 +77,7 @@ describe('Hata bildir', () => {
   const elazig = provinces[22];
   const adana = provinces[0];
   const pages: [string, (typeof provinces)[number], RecordType, { id: string; name: string }][] = [elazig, adana].flatMap((province) => {
-    const atlas = getAtlas(province.plate) as AtlasFile;
+    const atlas = getAtlas(province.plate, atlasByPlate) as AtlasFile;
     const page = (type: RecordType, record: { id: string; name: string }) =>
       [`${province.name} ${type}`, province, type, record] as [string, typeof province, RecordType, { id: string; name: string }];
     return [page('yer', atlas.places[0]), page('lezzet', atlas.foods[0]), page('mekan', atlas.venues[0])];

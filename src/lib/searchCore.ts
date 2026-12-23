@@ -1,6 +1,5 @@
 // Ara'nın çekirdeği: adda, ilçede, kayıt metninde ve kaynak adında arama ile sıralama. Saf işlevlerdir; yalnızca
 // telefondaki atlası ve defteri okur. Ay ve konum dışarıdan verilir.
-import { atlasByPlate } from '../data/atlas/index.ts';
 import { PRIORITIES } from '../data/atlas/types.ts';
 import { provinces as allProvinces, type Province } from '../data/provinces';
 import { distanceKm, type Coordinates } from './distance';
@@ -66,6 +65,15 @@ function textFields({ type, record }: RecordHit): string[] {
   return fields.filter((field) => field !== undefined);
 }
 
+// Lezzette ilçe yoktur, kendi yerinde yazılmamış olabilir.
+const districtOf = (hit: RecordHit): string => (hit.type === 'lezzet' ? '' : (hit.record.district ?? ''));
+
+type FoldedFields = Omit<IndexedRecord, 'hit'>;
+
+// Kayıt nesnesi başına katlanmış alanlar. Kendi yer ya da kapandı notu değişince kaynak yenilenir ama yalnızca değişen
+// kayıt yeni nesnedir (merged.ts); ötekiler yeniden katlanmaz.
+const foldedRecords = new WeakMap<RecordHit['record'], FoldedFields>();
+
 function buildIndex(source: AtlasSource): IndexedRecord[] {
   // Aynı kaynak adı yüzlerce kayıtta geçer; bir kez katlanır.
   const foldedSources = new Map<string, string>();
@@ -74,18 +82,25 @@ function buildIndex(source: AtlasSource): IndexedRecord[] {
     foldedSources.set(name, folded);
     return folded;
   };
+  const foldRecord = (hit: RecordHit): FoldedFields => {
+    let folded = foldedRecords.get(hit.record);
+    if (folded === undefined) {
+      folded = {
+        name: foldTr(hit.record.name),
+        district: foldTr(districtOf(hit)),
+        texts: textFields(hit).map(foldTr),
+        sources: (hit.record.sources ?? []).map(foldSource),
+      };
+      foldedRecords.set(hit.record, folded);
+    }
+    return folded;
+  };
   return allHits(source)
     .sort(compareHits)
-    .map((hit) => ({
-      hit,
-      name: foldTr(hit.record.name),
-      district: hit.type === 'lezzet' ? '' : foldTr(hit.record.district),
-      texts: textFields(hit).map(foldTr),
-      sources: hit.record.sources.map(foldSource),
-    }));
+    .map((hit) => ({ hit, ...foldRecord(hit) }));
 }
 
-// Dizin ilk aramada bir kez hazırlanır; atlas uygulama açıkken değişmez.
+// Dizin kaynağın ilk aramasında bir kez hazırlanır; kaynak yalnızca kendi yer ya da kapandı notu değişince yenilenir.
 const indexes = new WeakMap<AtlasSource, readonly IndexedRecord[]>();
 
 function indexOf(source: AtlasSource): readonly IndexedRecord[] {
@@ -133,13 +148,13 @@ function matchRecord(entry: IndexedRecord, words: readonly string[]): RecordMatc
     case 1:
       return { tier };
     case 2:
-      return { tier, district: hit.type === 'lezzet' ? '' : hit.record.district };
+      return { tier, district: districtOf(hit) };
     case 3: {
       const field = entry.texts.findIndex((text) => text.includes(weakest));
       return { tier, excerpt: excerptAround(textFields(hit)[field], entry.texts[field].indexOf(weakest)) };
     }
     case 4:
-      return { tier, source: hit.record.sources[entry.sources.findIndex((name) => name.includes(weakest))] };
+      return { tier, source: (hit.record.sources ?? [])[entry.sources.findIndex((name) => name.includes(weakest))] };
   }
 }
 
@@ -149,7 +164,7 @@ export function searchAtlas(
   filters: AtlasFilters,
   journal: Journal,
   month: number,
-  source: AtlasSource = atlasByPlate,
+  source: AtlasSource,
 ): SearchResult[] {
   const words = queryWords(query);
   const results: SearchResult[] = [];

@@ -8,9 +8,11 @@ import { JournalViewProvider } from './lib/journalViewState';
 import { LocationProvider } from './lib/location/react';
 import { MapViewProvider } from './lib/mapViewState';
 import { NavigationProvider, useNavigation } from './lib/navigation';
+import { OwnDraftProvider } from './lib/ownDrafts';
 import type { PrefsController } from './lib/prefs/controller';
 import { PrefsProvider } from './lib/prefs/react';
 import { ProvinceViewProvider } from './lib/provinceViewState';
+import { QuizProvider } from './lib/quizState';
 import { SearchProvider } from './lib/searchState';
 import { CorridorScreen } from './screens/CorridorScreen';
 import { FaqScreen } from './screens/FaqScreen';
@@ -21,10 +23,13 @@ import { ListScreen } from './screens/ListScreen';
 import { ListsScreen } from './screens/ListsScreen';
 import { MapScreen } from './screens/MapScreen';
 import { NearbyScreen } from './screens/NearbyScreen';
+import { OwnPlaceScreen } from './screens/OwnPlaceScreen';
 import { PassportScreen } from './screens/PassportScreen';
 import { ProvincePassportScreen } from './screens/ProvincePassportScreen';
 import { ProvinceScreen } from './screens/ProvinceScreen';
 import { ProvincesScreen } from './screens/ProvincesScreen';
+import { ListRankingScreen, RankingScreen } from './screens/RankingScreen';
+import { QuizScreen } from './screens/QuizScreen';
 import { RecordScreen } from './screens/RecordScreen';
 import { SearchScreen } from './screens/SearchScreen';
 import { SettingsScreen } from './screens/SettingsScreen';
@@ -36,7 +41,7 @@ import { TripsScreen } from './screens/TripsScreen';
 import { WhatsNewScreen } from './screens/WhatsNewScreen';
 import { YearScreen } from './screens/YearScreen';
 
-// Uygulama kabuğu: defter, cihaz ayarları, konum, arama, Defterim, il sayfası ve harita durumu, gezinme, işaret sayfası ve tanıtım sağlayıcıları, durum çubuğu örtüsü ve geçerli ekran.
+// Uygulama kabuğu: defter, cihaz ayarları, konum, arama, Defterim, il sayfası, harita ve yarışma durumu, kendi yerin taslakları, gezinme, işaret sayfası ve tanıtım sağlayıcıları, durum çubuğu örtüsü ve geçerli ekran.
 // prefsController: main.tsx'in açılışta okuduğu ayarlar; verilmezse (testler) sağlayıcı kendisi kurar.
 export function App({ prefsController }: { prefsController?: PrefsController }) {
   // Android geri tuşu; etkiler sunucu tarafı çizimde çalışmaz, StrictMode'un çift çağrısını temizlik karşılar.
@@ -49,14 +54,18 @@ export function App({ prefsController }: { prefsController?: PrefsController }) 
             <JournalViewProvider>
               <ProvinceViewProvider>
                 <MapViewProvider>
-                  <NavigationProvider>
-                    <MarkSheetProvider>
-                      <IntroProvider>
-                        <StatusBarScrim />
-                        <CurrentScreen />
-                      </IntroProvider>
-                    </MarkSheetProvider>
-                  </NavigationProvider>
+                  <OwnDraftProvider>
+                    <NavigationProvider>
+                      <MarkSheetProvider>
+                        <IntroProvider>
+                          <StatusBarScrim />
+                          <QuizProvider>
+                            <CurrentScreen />
+                          </QuizProvider>
+                        </IntroProvider>
+                      </MarkSheetProvider>
+                    </NavigationProvider>
+                  </OwnDraftProvider>
                 </MapViewProvider>
               </ProvinceViewProvider>
             </JournalViewProvider>
@@ -115,6 +124,21 @@ function CurrentScreen() {
   }
   if (route.name === 'list') {
     return <ListScreen key={route.id} id={route.id} />;
+  }
+  if (route.name === 'ownNew') {
+    return <OwnPlaceScreen key="new" />;
+  }
+  if (route.name === 'ownEdit') {
+    return <OwnPlaceScreen key={`${route.type}/${route.id}`} target={{ type: route.type, id: route.id }} />;
+  }
+  if (route.name === 'ranking') {
+    return <RankingScreen key={`${route.kind}/${route.sub}`} kind={route} />;
+  }
+  if (route.name === 'listRanking') {
+    return <ListRankingScreen key={route.id} id={route.id} />;
+  }
+  if (route.name === 'quiz') {
+    return <QuizScreen />;
   }
   if (route.name === 'search') {
     return <SearchScreen />;

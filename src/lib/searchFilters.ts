@@ -1,6 +1,5 @@
 // Ara'nın süzgeçleri: değerler, kapsam verisi, görünürlük ve süzgeç değişikliği. Hepsi saf işlevdir.
 // Ay (1–12) dışarıdan verilir. Bir süzgeç, baktığı bilgi yazılmamış kaydı listelemez.
-import { atlasByPlate } from '../data/atlas/index.ts';
 import {
   FOOD_CATEGORIES,
   PLACE_KINDS,
@@ -174,12 +173,12 @@ function hasPracticalInfo({ type, record }: RecordHit): boolean {
 export function filterScope(
   province: ProvinceFilter,
   month: number,
-  source: AtlasSource = atlasByPlate,
+  source: AtlasSource,
 ): FilterScope {
   const hits = allHits(source).filter(({ plate }) => province === 'all' || plate === province);
   const visibleFor = (kind: KindFilter): FilterVisibility => {
     const listed = kind === 'all' ? hits : hits.filter(({ type }) => type === kind);
-    const districts = new Set(listed.flatMap((hit) => (hit.type === 'lezzet' ? [] : [hit.record.district])));
+    const districts = new Set(listed.flatMap((hit) => (hit.type === 'lezzet' ? [] : (hit.record.district ?? []))));
     // Alt türler yalnızca kendi türü seçiliyken çizilir.
     const placeKinds = new Set(listed.map((hit) => (kind === 'yer' && hit.type === 'yer' ? hit.record.kind : null)));
     const categories = new Set(
@@ -239,7 +238,7 @@ export function changeFilter<K extends keyof AtlasFilters>(
   key: K,
   value: AtlasFilters[K],
   month: number,
-  source: AtlasSource = atlasByPlate,
+  source: AtlasSource,
   listsIn: (province: ProvinceFilter) => VisibleLists = () => NO_LISTS,
 ): AtlasFilters {
   let next = filters;

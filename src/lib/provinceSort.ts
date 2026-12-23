@@ -1,6 +1,6 @@
 // İl sayfasının ilçe süzgeci ve sıralaması (saf işlevler). Konum dışarıdan verilir; konum katmanı içe aktarılmaz.
 import { sortByName, type AtlasRecordRef } from '../data/atlas/lookup';
-import { PRIORITIES, type AtlasFile } from '../data/atlas/types';
+import { PRIORITIES, type ProvinceRecords } from '../data/atlas/types';
 import { strings } from '../strings';
 import { sortByDistance, type Coordinates } from './distance';
 import type { Section } from './route';
@@ -32,7 +32,7 @@ export interface SectionGroup {
 }
 
 // Bölümün kayıtları türleriyle; "Ne alınır" kayıtlarının sırası ve süzgeci yoktur.
-export function sectionRecords(atlas: AtlasFile, section: Section): AtlasRecordRef[] {
+export function sectionRecords(atlas: ProvinceRecords, section: Section): AtlasRecordRef[] {
   switch (section) {
     case 'gezilecek':
       return atlas.places.map((record) => ({ type: 'yer', record }));
@@ -45,9 +45,9 @@ export function sectionRecords(atlas: AtlasFile, section: Section): AtlasRecordR
   }
 }
 
-// Lezzette ilçe alanı yoktur.
+// Lezzette ilçe alanı yoktur, kendi yerinde yazılmamış olabilir.
 function districtOf({ type, record }: AtlasRecordRef): string | null {
-  return type === 'lezzet' ? null : record.district;
+  return type === 'lezzet' ? null : (record.district ?? null);
 }
 
 interface GroupInfo {
@@ -74,12 +74,12 @@ function kindGroup({ type, record }: AtlasRecordRef): GroupInfo {
   }
 }
 
-// Kaydın verilen sıralamadaki grubu; ilçesi olmayan kayıtta null.
-function groupOf(found: AtlasRecordRef, sort: GroupedSort): GroupInfo | null {
+// Kaydın verilen sıralamadaki grubu. İlçesi yazılmamış kayıtlar (yalnızca kendi eklediklerin) sonda tek gruptur.
+function groupOf(found: AtlasRecordRef, sort: GroupedSort): GroupInfo {
   switch (sort) {
     case 'byDistrict': {
       const district = districtOf(found);
-      return district === null ? null : { key: district, name: district, rank: 0 };
+      return district === null ? { key: '', name: strings.province.noDistrict, rank: 1 } : { key: district, name: district, rank: 0 };
     }
     case 'byKind':
       return kindGroup(found);
@@ -102,7 +102,7 @@ export function sortChoices(records: readonly AtlasRecordRef[], hasPosition: boo
       case 'byName':
         return true;
       default:
-        return new Set(records.map((found) => groupOf(found, sort)?.key)).size > 1;
+        return new Set(records.map((found) => groupOf(found, sort).key)).size > 1;
     }
   });
 }
@@ -138,9 +138,6 @@ function toGroups(items: readonly SectionItem[], sort: GroupedSort): SectionGrou
   const groups = new Map<string, { info: GroupInfo; items: SectionItem[] }>();
   for (const item of items) {
     const info = groupOf(item.found, sort);
-    if (info === null) {
-      continue;
-    }
     const group = groups.get(info.key);
     if (group) {
       group.items.push(item);

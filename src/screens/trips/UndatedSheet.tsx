@@ -7,12 +7,13 @@ import { chipClass } from '../../components/Chip';
 import { recordKindName } from '../../components/RecordIcon';
 import { LabelLine } from '../../components/Screen';
 import { useTapGuard } from '../../components/useTapGuard';
-import { atlasByPlate } from '../../data/atlas/index.ts';
 import { provinces } from '../../data/provinces';
 import { useJournal } from '../../lib/journal/react';
 import { undatedLinks, type UndatedVisit } from '../../lib/journal/trips';
 import { toUpperTr } from '../../lib/turkish';
+import { useAtlas } from '../../lib/useAtlas';
 import { strings } from '../../strings';
+import { withOwnMeta } from '../recordText';
 
 const text = strings.trips;
 const NOTE = 'font-sans text-meta text-ink-muted';
@@ -30,7 +31,7 @@ interface UndatedSheetProps {
 
 export function UndatedSheet({ id, onClosing, onClosed }: UndatedSheetProps) {
   const { journal, updateVisit } = useJournal();
-  const { linked, available } = undatedLinks(journal, id, atlasByPlate);
+  const { linked, available } = undatedLinks(journal, id, useAtlas());
   // Dokunulan satır yer değiştirir: çift dokunuşun ikincisi, parmağın altına gelen başka ziyarete işlemesin.
   const isArmed = useTapGuard(linked.map(visitId).join(' '), now, false);
 
@@ -136,11 +137,14 @@ function VisitChoice({ visit, linked, onToggle, ref }: VisitChoiceProps) {
   const { plate, record, note, number, total } = visit;
   const detailId = useId();
   const isOneOfMany = total > 1;
-  const meta = [
-    recordKindName(visit),
-    ...(linked ? [provinces[plate - 1].name] : []),
-    ...(isOneOfMany && note === undefined ? [text.visitNumber(number)] : []),
-  ].join(strings.separator);
+  const meta = withOwnMeta(
+    record,
+    [
+      recordKindName(visit),
+      ...(linked ? [provinces[plate - 1].name] : []),
+      ...(isOneOfMany && note === undefined ? [text.visitNumber(number)] : []),
+    ].join(strings.separator),
+  );
   return (
     <li className="flex items-center gap-inline border-b border-divider py-2 last:border-b-0">
       <span className="flex min-w-0 flex-1 flex-col">

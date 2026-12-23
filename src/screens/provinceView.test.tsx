@@ -4,6 +4,7 @@ import { act, type ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { browserBack, mount, page, type FakeNode } from './dom.testHelper';
 import { App } from '../App';
+import { atlasByPlate } from '../data/atlas/index.ts';
 import { getAtlas, sortByName } from '../data/atlas/lookup';
 import type { AtlasFile } from '../data/atlas/types';
 import { provinces, type Province } from '../data/provinces';
@@ -33,7 +34,7 @@ import { ProvinceScreen, SectionList } from './ProvinceScreen';
 import { RecordScreen } from './RecordScreen';
 
 const NOW = new Date(2026, 11, 22, 12);
-const atlas = getAtlas(23) as AtlasFile;
+const atlas = getAtlas(23, atlasByPlate) as AtlasFile;
 const CENTER = { lat: 38.6748, lon: 39.2225 };
 const LOCATED: LocationState = { ...IDLE_STATE, status: 'ready', position: { ...CENTER, accuracy: 12, at: 0 } };
 const [PALU_VISITED, PALU_WISHED] = sortByName(atlas.places.filter(({ district }) => district === 'Palu'));

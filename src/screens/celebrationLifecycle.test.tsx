@@ -6,6 +6,7 @@ import { FakeNode, browserBack, enterAddress, mount, page } from './dom.testHelp
 import { MarkSheetProvider } from '../components/MarkSheet';
 import { useMarkSheet, type MarkSheetActions } from '../components/markSheetContext';
 import { Screen } from '../components/Screen';
+import { atlasByPlate } from '../data/atlas/index.ts';
 import { getAtlas, locateRecord, venuesForFood } from '../data/atlas/lookup';
 import type { AtlasFile } from '../data/atlas/types';
 import { provinces, type Province } from '../data/provinces';
@@ -38,7 +39,7 @@ const LIST_HASH = `#/il/${PLATE}`;
 const PASSPORT_TITLE = 'Pasaport sayfası';
 
 const idOf = (key: string) => key.split(':') as [RecordType, string];
-const nameOf = (key: string) => locateRecord(...idOf(key))?.record.name ?? '';
+const nameOf = (key: string) => locateRecord(...idOf(key), atlasByPlate)?.record.name ?? '';
 const recordHash = (key: string) => `#/il/${PLATE}/${idOf(key).join('/')}`;
 const days = (count: number) => Array.from({ length: count }, () => EARLIER);
 const visited = (places: number, foods: number, extra: Record<string, JournalRecord> = {}, root: Partial<Journal> = {}): Journal => {
@@ -132,7 +133,7 @@ function start(journal: Journal, hash = LIST_HASH, { notice = undefined, load = 
     openings,
     finishLoad: () => act(async () => resolveLoad()),
     entry: (key: string) => controller.getState().journal.entries[key],
-    stampState: () => stamps.provinceStamp(controller.getState().journal, PLATE).state,
+    stampState: () => stamps.provinceStamp(controller.getState().journal, PLATE, atlasByPlate).state,
   };
 }
 
@@ -542,8 +543,8 @@ describe('sıra', () => {
   });
 
   it('mekân kutusu açıksa mekân kutlamadan önce işaretlenir; geri al ikisini birlikte kaldırır', async () => {
-    const food = FOODS.find((key) => venuesForFood(getAtlas(PLATE) as AtlasFile, idOf(key)[1]).length > 0) as string;
-    const [venue] = venuesForFood(getAtlas(PLATE) as AtlasFile, idOf(food)[1]);
+    const food = FOODS.find((key) => venuesForFood(getAtlas(PLATE, atlasByPlate) as AtlasFile, idOf(key)[1]).length > 0) as string;
+    const [venue] = venuesForFood(getAtlas(PLATE, atlasByPlate) as AtlasFile, idOf(food)[1]);
     const others = FOODS.filter((key) => key !== food).slice(0, 2);
     const before = visited(5, 0, Object.fromEntries(others.map((key) => [key, { visits: [{ date: EARLIER }] }])));
     const { controller, entry, showModal } = start(before, recordHash(food));

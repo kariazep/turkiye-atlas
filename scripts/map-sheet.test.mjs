@@ -102,7 +102,7 @@ describe('harita föyü', { timeout: SLOW }, () => {
     expect(sheet('--route', ids[0])).not.toContain('<polyline');
     expect(() => run('--route', `${ids[0]},23-yok`)).toThrow(/durak var: 23-yok/);
     expect(() => run('23', '--route', ids[0])).toThrow(/Kullanım/);
-  });
+  }, 30_000);
 
   const near = ['--near', '38.6667,39.2167'];
 

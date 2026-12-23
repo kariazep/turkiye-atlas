@@ -25,6 +25,7 @@ import {
   type SavedRoute,
 } from '../../lib/prefs/savedRoute';
 import { toUpperTr } from '../../lib/turkish';
+import { useAtlas } from '../../lib/useAtlas';
 import { strings } from '../../strings';
 import { ItineraryMap } from './ItineraryMap';
 import { OUTLINE_BUTTON, PLAIN_BUTTON, PRIMARY_BUTTON } from './buttonClasses';
@@ -53,13 +54,14 @@ interface RouteEditorProps {
   nav: NavItem;
   // Ekranın başlığı (h1).
   heading: ReactNode;
-  // Başlığın altındaki bildirim.
-  notice?: ReactNode;
-  emptyText: string;
+  // null: yazılmaz.
+  emptyText: string | null;
   // Haritanın bellekteki kimliği.
   mapId: string;
   // false: rota henüz okunmadı, yalnızca başlık çizilir.
   ready: boolean;
+  // Başlığın altında (ör. okunamayan defterin bildirimi).
+  notice?: ReactNode;
   route: SavedRoute;
   context: RouteContext;
   // Rotayı verilen işlemle değiştirip saklar; yoksa rota yalnızca okunur, değiştiren düğmeler çizilmez.
@@ -70,12 +72,13 @@ interface RouteEditorProps {
 
 // Rota ekranının tamamı: istek listesinden seçilen duraklar, kısa bir sırayla ve Google Haritalar bağlantısıyla. Rotanın
 // nerede durduğunu bilmez; Rotam da gezinin rotası da budur.
-export function RouteEditor({ nav, heading, notice, emptyText, mapId, ready, route, context, onEdit, action }: RouteEditorProps) {
+export function RouteEditor({ nav, heading, emptyText, mapId, ready, notice, route, context, onEdit, action }: RouteEditorProps) {
   const { journal } = useJournal();
+  const source = useAtlas();
   const { itineraryView, setItineraryView } = useMapView();
 
   const start = startOf(route);
-  const stops = toRouteStops(stopsOf(route.stops));
+  const stops = toRouteStops(stopsOf(route.stops, source));
   const visited = stops.filter(({ found: { type, record } }) => isVisited(journal, type, record.id));
 
   // Harita çizilmezken de durak listesi değişince yaklaşma boşalır.
@@ -151,7 +154,7 @@ export function RouteEditor({ nav, heading, notice, emptyText, mapId, ready, rou
           {ready && hasStops ? <LabelLine>{toUpperTr(routeSummary(stops))}</LabelLine> : null}
           {heading}
         </ScreenHeader>
-        {notice}
+        {ready ? notice : null}
         {ready ? (
           <div onClickCapture={guardTap}>
             {hasStops ? (
@@ -180,9 +183,9 @@ export function RouteEditor({ nav, heading, notice, emptyText, mapId, ready, rou
                   </ol>
                 )}
               </>
-            ) : (
+            ) : emptyText !== null ? (
               <p className="px-margin font-sans text-body text-ink">{emptyText}</p>
-            )}
+            ) : null}
             {/* Ekleme düğmesi boş ve dolu rotada aynı öğedir: sayfa kapanınca odak ona döner. */}
             <div className="flex flex-col gap-2 px-margin pt-5">
               {hasStops ? <MapsLinks key="links" stops={stops} fromFirst={start === 'first'} /> : null}

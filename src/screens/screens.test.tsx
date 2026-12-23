@@ -2,6 +2,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App';
+import { atlasByPlate } from '../data/atlas/index.ts';
 import { countRecords, getAtlas } from '../data/atlas/lookup';
 import type { AtlasFile } from '../data/atlas/types';
 import { provinces, type Province } from '../data/provinces';
@@ -48,7 +49,7 @@ function anchorTagsWithHref(markup: string, href: string): string[] {
 }
 
 const elazig = provinces[22] as Province;
-const atlas = getAtlas(23) as AtlasFile;
+const atlas = getAtlas(23, atlasByPlate) as AtlasFile;
 // Elazığ atlasının toplam kayıt sayısı (yer, lezzet, mekân).
 const ELAZIG_TOTAL = countRecords(atlas).total;
 
@@ -325,7 +326,7 @@ describe('kayıt ayrıntısı ayrıntıları', () => {
     }
     // Başka ilin kayıt kimliği, içeriği olan başka bir ilde de bulunamaz. İl çalışma anında seçilir: Elazığ dışında
     // içeriği olan ilk il.
-    const otherProvince = provinces.find((province) => province.plate !== 23 && getAtlas(province.plate) !== undefined);
+    const otherProvince = provinces.find((province) => province.plate !== 23 && getAtlas(province.plate, atlasByPlate) !== undefined);
     expect(otherProvince, 'Elazığ dışında içeriği olan il yok').toBeDefined();
     const other = renderToStaticMarkup(
       <RecordScreen province={otherProvince as Province} type="yer" id="23-harput-kalesi" />,

@@ -49,12 +49,12 @@ const LINK =
 const LINK_FROM_FIRST =
   'https://www.google.com/maps/dir/?api=1&destination=38.99365%2C39.88887&waypoints=38.73611%2C39.28276%7C38.80803%2C38.7567%7C38.48508%2C39.4043%7C38.70218%2C39.95351&origin=38.70343%2C39.25764';
 const FOOD = 'lezzet:23-harput-koftesi';
-const MALATYA = [...stopIndex().values()].find(({ plate }) => plate === 44)?.key ?? '';
+const MALATYA = [...stopIndex(atlasByPlate).values()].find(({ plate }) => plate === 44)?.key ?? '';
 
 const text = strings.itinerary;
 const { list: LIST, map: MAP } = strings.viewToggle;
 const { zoomOut, showAll, selectedLabel, selectedListLabel } = strings.mapView;
-const nameOfStop = (key: string) => stopIndex().get(key)?.name ?? key;
+const nameOfStop = (key: string) => stopIndex(atlasByPlate).get(key)?.name ?? key;
 const up = (key: string) => text.moveUp(nameOfStop(key));
 const down = (key: string) => text.moveDown(nameOfStop(key));
 
@@ -203,7 +203,7 @@ describe('duraklar', () => {
 
   it('başka ile geçilen durakta ilçenin yanında il de yazar', async () => {
     await start({ route: { stops: [SAMPLE.harput, MALATYA, SAMPLE.hazar, SAMPLE.palu] } });
-    const { record } = stopIndex().get(MALATYA)?.found ?? {};
+    const { record } = stopIndex(atlasByPlate).get(MALATYA)?.found ?? {};
     const metas = rows().map(([, , meta]) => meta.split(' · ')[1]);
     expect(metas).toEqual(['Merkez', `${record?.district}, Malatya`, 'Sivrice, Elazığ', 'Palu']);
   });
@@ -326,7 +326,7 @@ describe('sırayı değiştirme', () => {
 });
 
 describe('Google Haritalar bağlantısı', () => {
-  const many = [...stopIndex().keys()].slice(0, MAX_ROUTE_STOPS);
+  const many = [...stopIndex(atlasByPlate).keys()].slice(0, MAX_ROUTE_STOPS);
 
   it('bulunulan yerden: tek düğme, başlangıçsız; dış bağlantı olarak açılır', async () => {
     await start({ route: { stops: FROM_FIRST } });
@@ -357,7 +357,7 @@ describe('Google Haritalar bağlantısı', () => {
     const { adapter } = await start({ route: { stops: FROM_FIRST }, located: true });
     for (const step of [() => tap(text.sort), () => choose('first'), () => tap(down(SAMPLE.harput))]) {
       await step();
-      const coordinates = new Set(stopsOf(FROM_FIRST).flatMap(({ lat, lon }) => [lat, lon]));
+      const coordinates = new Set(stopsOf(FROM_FIRST, atlasByPlate).flatMap(({ lat, lon }) => [lat, lon]));
       const written = (decodeURIComponent(links().join(' ')).match(/\d+\.\d+/g) ?? []).map(Number);
       expect(written.length).toBeGreaterThan(0);
       expect(written.every((value) => coordinates.has(value))).toBe(true);
@@ -485,7 +485,7 @@ describe('durak seçimi sayfası', () => {
   });
 
   it('30 durak dolunca "Ekle" düğmeleri pasiftir ve not çizilir; bir durak çıkınca açılır', async () => {
-    const keys = [...stopIndex().keys()];
+    const keys = [...stopIndex(atlasByPlate).keys()];
     const full = keys.slice(0, MAX_ROUTE_STOPS);
     const other = keys[MAX_ROUTE_STOPS + 5];
     await start({ route: { stops: ['yer:23-artik-yok', ...full.slice(1)], manual: true }, entries: wishes(full[0], other) });
@@ -605,7 +605,7 @@ describe('harita görünümü', () => {
   });
 
   it('görünümü 121 km genişliktedir: ilçe çizimi varsa o, yoksa il çokgenleri çizilir', async () => {
-    const box = pointsBox(recordPoints(stopsOf(FROM_FIRST).map(({ found }) => found))) as Box;
+    const box = pointsBox(recordPoints(stopsOf(FROM_FIRST, atlasByPlate).map(({ found }) => found))) as Box;
     expect(viewWidthKm(fitBox(box, frameFor(box)))).toBeCloseTo(121, 0);
     await start({ route: { stops: FROM_FIRST } });
     await tap(MAP);

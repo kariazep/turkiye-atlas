@@ -1,11 +1,11 @@
 // "Geziye taşı" sayfası: Rotam'ın duraklarını alacak gezi seçilir. Taşımayı bilmez; seçimi MoveToTrip'e bildirir.
 import { useId } from 'react';
 import { BottomSheet } from '../../components/BottomSheet';
-import { atlasByPlate } from '../../data/atlas/index.ts';
 import { MAX_TRIPS } from '../../lib/journal/model';
 import { useJournal } from '../../lib/journal/react';
 import { tripsForRoute, type TripSummary } from '../../lib/journal/trips';
 import { EMPTY_ROUTE, MAX_ROUTE_STOPS, canMergeRoutes, type RouteContext, type SavedRoute } from '../../lib/prefs/savedRoute';
+import { useAtlas } from '../../lib/useAtlas';
 import { useToday } from '../../lib/useToday';
 import { strings } from '../../strings';
 import { plannedMeta } from '../trips/tripText';
@@ -27,7 +27,7 @@ interface TripSheetProps {
 
 export function TripSheet({ route, context, onChoose, onCreate, onClosing, onClosed }: TripSheetProps) {
   const { journal } = useJournal();
-  const trips = tripsForRoute(journal, useToday(), atlasByPlate);
+  const trips = tripsForRoute(journal, useToday(), useAtlas());
   return (
     <BottomSheet title={text.move} closeText={text.close} onClosing={onClosing} onClosed={onClosed}>
       <div className="flex flex-col gap-2">

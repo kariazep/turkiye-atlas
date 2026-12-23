@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import { atlasByPlate } from '../data/atlas/index.ts';
 import { stopIndex, stopsOf } from '../data/atlas/stops';
 import { linkParts } from './itinerary';
 import { CENTER, FROM_FIRST } from './itinerary.sample.testHelper';
-import { MAX_STOPS_PER_LINK, buildGeoUri, buildMapsDirectionsUrl, buildMapsRouteUrl, buildMapsSearchUrl, mapsQueryFor } from './maps';
+import { MAX_STOPS_PER_LINK, buildGeoUri, buildMapsDirectionsUrl, buildMapsRouteUrl, buildMapsSearchUrl, mapsPointQuery, mapsQueryFor } from './maps';
 import { MAX_ROUTE_STOPS } from './prefs/savedRoute';
 
 describe('buildMapsSearchUrl', () => {
@@ -109,7 +110,7 @@ describe('buildGeoUri', () => {
 });
 
 describe('buildMapsRouteUrl', () => {
-  const stops = stopsOf(FROM_FIRST);
+  const stops = stopsOf(FROM_FIRST, atlasByPlate);
   const BASE = 'https://www.google.com/maps/dir/?api=1&destination=38.99365%2C39.88887&waypoints=';
   const BETWEEN = '38.73611%2C39.28276%7C38.80803%2C38.7567%7C38.48508%2C39.4043%7C38.70218%2C39.95351';
 
@@ -131,7 +132,7 @@ describe('buildMapsRouteUrl', () => {
 
   it('en uzun rotanın hiçbir bölümü 9 ara durağı ve 2.048 karakteri geçmez; durakların hepsi bir kez yazılır', () => {
     // En uzun yazılan koordinatlar (6 ondalık).
-    const long = [...stopIndex().values()].slice(0, MAX_ROUTE_STOPS).map((stop, index) => ({ ...stop, lat: 38.123451 + index / 1000, lon: 39.654321 + index / 1000 }));
+    const long = [...stopIndex(atlasByPlate).values()].slice(0, MAX_ROUTE_STOPS).map((stop, index) => ({ ...stop, lat: 38.123451 + index / 1000, lon: 39.654321 + index / 1000 }));
     for (const fromFirst of [false, true]) {
       const urls = linkParts(long).map((part, index) => buildMapsRouteUrl(part.stops, fromFirst && index === 0));
       expect(urls).toHaveLength(Math.ceil(MAX_ROUTE_STOPS / MAX_STOPS_PER_LINK));
@@ -156,5 +157,22 @@ describe('buildMapsRouteUrl', () => {
       expect(url).not.toContain(String(CENTER.lon));
       expect(url).not.toContain('travelmode');
     }
+  });
+});
+
+describe('kendi eklediğin yer', () => {
+  it('Google bağlantıları yalnızca koordinat taşır; en çok 6 ondalık yazılır', () => {
+    expect(mapsPointQuery({ lat: 38.5, lon: 39.25 })).toBe('38.5,39.25');
+    expect(mapsPointQuery({ lat: 38.12345678, lon: 39 })).toBe('38.123457,39');
+    expect(buildMapsSearchUrl(mapsPointQuery({ lat: 38.5, lon: 39.25 }))).toBe('https://www.google.com/maps/search/?api=1&query=38.5%2C39.25');
+    expect(buildMapsDirectionsUrl(mapsPointQuery({ lat: 38.5, lon: 39.25 }))).toBe('https://www.google.com/maps/dir/?api=1&destination=38.5%2C39.25');
+  });
+
+  it('elle yazılmış ad konum adresini bozmaz: emoji, &, parantez, kesme, yarım kalmış emoji', () => {
+    const labelOf = (name: string) => /^geo:38\.5,39\.25\?q=38\.5,39\.25\(([^()&'#?\s]*)\)$/.exec(buildGeoUri(38.5, 39.25, name))?.[1];
+    for (const name of ['Çay 🍵 & simit', "Ali'nin yeri (yeni) #2?", '100% ev']) {
+      expect(decodeURIComponent(labelOf(name) ?? ''), name).toBe(name);
+    }
+    expect(decodeURIComponent(labelOf('Çay \ud83c') ?? '')).toBe('Çay \ufffd');
   });
 });

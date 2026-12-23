@@ -2,10 +2,10 @@ import { useCallback, useState } from 'react';
 import { Counter } from '../../components/Counter';
 import { useCloseGuard } from '../../components/useCloseGuard';
 import { useLostFocusRescue } from '../../components/useLostFocusRescue';
-import { atlasByPlate } from '../../data/atlas/index.ts';
 import type { Journal } from '../../lib/journal/model';
 import { useEditableJournal } from '../../lib/journal/react';
 import { undatedRecordCount, type TripSummary } from '../../lib/journal/trips';
+import { useAtlas } from '../../lib/useAtlas';
 import { strings } from '../../strings';
 import { TripDays } from './TripDays';
 import { TripRouteLink } from './TripRouteLink';
@@ -53,10 +53,11 @@ function TripFacts({ summary: { trip, days, provinces, places, foods, venues } }
 // "Tarihsiz ziyaret ekle" ve sayfası; defterde tarihsiz ziyaret yoksa ya da kaydetme kapalıysa çizilmez.
 function LinkUndated({ journal, id }: { journal: Journal; id: string }) {
   const editable = useEditableJournal();
+  const source = useAtlas();
   const [sheetOpen, setSheetOpen] = useState(false);
   const { start: onSheetClosing } = useCloseGuard(now);
   const onSheetClosed = useCallback(() => setSheetOpen(false), []);
-  const canLink = editable && undatedRecordCount(journal, atlasByPlate) > 0;
+  const canLink = editable && undatedRecordCount(journal, source) > 0;
   return (
     <>
       {canLink ? (

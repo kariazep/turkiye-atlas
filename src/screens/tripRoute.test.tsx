@@ -4,6 +4,7 @@ import { act } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { FakeNode, browserBack, enterAddress, mount, page } from './dom.testHelper';
 import { MarkSheetProvider } from '../components/MarkSheet';
+import { atlasByPlate } from '../data/atlas/index.ts';
 import { stopIndex, stopsOf } from '../data/atlas/stops';
 import { backupText, parseBackup } from '../lib/backup/backup';
 import { CENTER, FROM_FIRST, SAMPLE } from '../lib/itinerary.sample.testHelper';
@@ -33,7 +34,7 @@ const ROTAM = '#/rotam';
 const TRIP_ROUTE = `#/gezi/${PLANNED}/rota`;
 const GONE = 'yer:23-artik-yok';
 const { harput, buzluk, keban, hazar, palu, golan } = SAMPLE;
-const ALL_STOPS = [...stopIndex().keys()];
+const ALL_STOPS = [...stopIndex(atlasByPlate).keys()];
 const SAVE = 'Kaydet';
 
 let cleanup: (() => void)[] = [];
@@ -203,7 +204,7 @@ async function back() {
   await settle();
 }
 
-const nameOf = (key: string) => stopIndex().get(key)?.name ?? key;
+const nameOf = (key: string) => stopIndex(atlasByPlate).get(key)?.name ?? key;
 const order = () =>
   (page.descendants().find((node) => node.nodeName === 'OL' && spoken(node) === text.listLabel)?.childNodes ?? []).map((item) => item.querySelector('a')?.childNodes[0].childNodes[1].childNodes[0].textContent);
 const links = () => all('a').flatMap((node) => node.attributes.get('href') ?? []).filter((href) => href.startsWith('https://www.google.com/'));
@@ -289,7 +290,7 @@ describe('gezinin rotası', () => {
 
   it('Google Haritalar bağlantısı ve kaydedilen defter bulunulan yeri taşımaz', async () => {
     const { source, journalFile } = await start(TRIP_ROUTE, { trips: { [PLANNED]: trip({ stops: FROM_FIRST }) }, located: true });
-    const coordinates = new Set(stopsOf(FROM_FIRST).flatMap(({ lat, lon }) => [lat, lon]));
+    const coordinates = new Set(stopsOf(FROM_FIRST, atlasByPlate).flatMap(({ lat, lon }) => [lat, lon]));
     for (const step of [() => tap(text.sort), () => chooseStart('first'), () => tap(text.moveDown(nameOf(harput)))]) {
       await step();
       const written = (decodeURIComponent(links().join(' ')).match(/\d+\.\d+/g) ?? []).map(Number);

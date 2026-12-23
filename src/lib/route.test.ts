@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { formatRoute, parentRoute, parseRoute, RECORD_TYPES, SECTIONS, type Route } from './route';
+import { FOOD_CATEGORIES, PLACE_KINDS } from '../data/atlas/types';
+import { formatRoute, parentRoute, parseRoute, RANKING_KINDS, RECORD_TYPES, SECTIONS, type Route } from './route';
 
 const NEARBY: Route = { name: 'nearby' };
 const PROVINCES: Route = { name: 'provinces' };
@@ -228,6 +229,17 @@ describe('İstatistik ve yıl özeti rotaları', () => {
   });
 });
 
+describe('Yarışma rotası', () => {
+  it("#/yarisma ayrıştırılır ve yazılır; üstü Defterim'dir", () => {
+    expect(parseRoute('#/yarisma')).toEqual({ name: 'quiz' });
+    expect(formatRoute({ name: 'quiz' })).toBe('#/yarisma');
+    expect(parentRoute({ name: 'quiz' })).toEqual({ name: 'journal' });
+    for (const hash of ['#/yarisma/', '#/yarisma/3', '#/Yarisma', '#yarisma', '#/yarışma', '#/yarisma?x']) {
+      expect(parseRoute(hash), hash).toEqual(NEARBY);
+    }
+  });
+});
+
 describe('Rotam rotası', () => {
   it('#/rotam ayrıştırılır ve yazılır; mantıksal üstü Harita’dır', () => {
     expect(parseRoute('#/rotam')).toEqual({ name: 'itinerary' });
@@ -361,6 +373,51 @@ describe('Listelerim ve liste rotası', () => {
   it('kimliksiz ve bozuk adresler ana ekrana düşer', () => {
     for (const hash of ['#/liste', '#/liste/', '#/liste/a/b', '#/liste/%E0%A4%A', '#/listeler/', '#/listeler/x', '#/Listeler']) {
       expect(parseRoute(hash), hash).toEqual(NEARBY);
+    }
+  });
+});
+
+describe('kendi yerin rotaları', () => {
+  it('ekleme ve düzenleme adresleri gidiş dönüş güvenlidir', () => {
+    const routes: [hash: string, route: Route][] = [
+      ['#/yerim/yeni', { name: 'ownNew' }],
+      ['#/yerim/yer/kmja3kb12', { name: 'ownEdit', type: 'yer', id: 'kmja3kb12' }],
+      ['#/yerim/mekan/yok%2Fb%C3%B6yle', { name: 'ownEdit', type: 'mekan', id: 'yok/böyle' }],
+    ];
+    for (const [hash, route] of routes) {
+      expect(parseRoute(hash), hash).toEqual(route);
+      expect(formatRoute(route)).toBe(hash);
+      // Düzenlemenin üst ekranı kaydın sayfasıdır; ili adreste yazmadığı için onu ekran verir.
+      expect(parentRoute(route)).toEqual({ name: 'journal' });
+    }
+  });
+
+  it('lezzet eklenmez; bozuk adres ana ekrana düşer', () => {
+    for (const hash of ['#/yerim', '#/yerim/', '#/yerim/yer', '#/yerim/yer/', '#/yerim/lezzet/kmja3kb12', '#/yerim/yer/a/b', '#/yerim/yer/%E0%A4%A', '#/yerim/yeni/']) {
+      expect(parseRoute(hash), hash).toEqual(NEARBY);
+    }
+  });
+});
+
+describe('sıralama rotası', () => {
+  it('adresler gidiş dönüş güvenlidir; sıralama → Listelerim', () => {
+    expect(RANKING_KINDS).toHaveLength(PLACE_KINDS.length + FOOD_CATEGORIES.length - 2);
+    const routes: Route[] = [
+      ...RANKING_KINDS.map((kind): Route => ({ name: 'ranking', ...kind })),
+      { name: 'listRanking', id: 'lmja3k9z0' },
+      { name: 'listRanking', id: 'yok/böyle bir liste?' },
+    ];
+    for (const route of routes) {
+      expect(parseRoute(formatRoute(route))).toEqual(route);
+      expect(parentRoute(route)).toEqual({ name: 'lists' });
+    }
+    expect(parseRoute('#/siralama/yer/kale')).toEqual({ name: 'ranking', kind: 'yer', sub: 'kale' });
+    expect(formatRoute({ name: 'listRanking', id: 'lmja3k9z0' })).toBe('#/siralama/liste/lmja3k9z0');
+  });
+
+  it('“diğer”, bilinmeyen tür ve eksik adres ana ekrana düşer', () => {
+    for (const rest of ['', '/', '/yer', '/yer/', '/yer/diger', '/lezzet/diger', '/yer/yemek', '/lezzet/kale', '/mekan/satis', '/yer/kale/x', '/liste', '/liste/', '/liste/%E0%A4%A']) {
+      expect(parseRoute(`#/siralama${rest}`), rest).toEqual(NEARBY);
     }
   });
 });

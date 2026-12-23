@@ -4,13 +4,14 @@ import { RecordIcon, recordKindName } from '../../components/RecordIcon';
 import { RecordRow } from '../../components/RecordRow';
 import { LabelLine } from '../../components/Screen';
 import { useLostFocusRescue } from '../../components/useLostFocusRescue';
-import { atlasByPlate } from '../../data/atlas/index.ts';
 import { provinces } from '../../data/provinces';
 import type { Journal } from '../../lib/journal/model';
 import { calendarDay, calendarMonth, calendarYears, monthOf, shiftMonth, type MonthId } from '../../lib/journal/tripCalendar';
 import { undatedRecordCount, type DayRecord } from '../../lib/journal/trips';
 import { useJournalView } from '../../lib/journalViewState';
+import { useAtlas } from '../../lib/useAtlas';
 import { strings } from '../../strings';
+import { statusTags, withOwnMeta } from '../recordText';
 import { DayButton } from './DayButton';
 
 const text = strings.trips.calendar;
@@ -22,9 +23,10 @@ export function Calendar({ journal, today }: { journal: Journal; today: string }
   const { year, month } = view.month ?? monthOf(today);
   const [selected, setSelected] = useState<string | null>(null);
   const titleId = useId();
-  const grid = useMemo(() => calendarMonth(journal, { year, month }, atlasByPlate), [journal, year, month]);
-  const years = useMemo(() => calendarYears(journal, today, year, atlasByPlate), [journal, today, year]);
-  const undated = useMemo(() => undatedRecordCount(journal, atlasByPlate), [journal]);
+  const source = useAtlas();
+  const grid = useMemo(() => calendarMonth(journal, { year, month }, source), [journal, year, month, source]);
+  const years = useMemo(() => calendarYears(journal, today, year, source), [journal, today, year, source]);
+  const undated = useMemo(() => undatedRecordCount(journal, source), [journal, source]);
   // Hiç ay değiştirilmediyse gece yarısı ay kendiliğinden değişebilir: önceki ayın seçili günü çizilmez.
   const openDay = grid.days.find(({ date }) => date === selected);
   useLostFocusRescue(journal);
@@ -112,7 +114,7 @@ function MonthButton({ label, step, from, onShow }: MonthButtonProps) {
 }
 
 function DaySection({ journal, date, month }: { journal: Journal; date: string; month: number }) {
-  const { day, tripNames, rows } = calendarDay(journal, date, atlasByPlate);
+  const { day, tripNames, rows } = calendarDay(journal, date, useAtlas());
   return (
     <section className="pt-6">
       <div className="px-margin pb-3">
@@ -138,7 +140,8 @@ function DayRow({ entry }: { entry: DayRecord }) {
       to={{ name: 'record', plate, type, id: record.id }}
       name={record.name}
       icon={<RecordIcon found={entry} kindInText />}
-      meta={text.rowMeta(provinces[plate - 1].name, recordKindName(entry))}
+      meta={withOwnMeta(record, text.rowMeta(provinces[plate - 1].name, recordKindName(entry)))}
+      tags={statusTags(entry)}
       markable
       wrapMeta
     />

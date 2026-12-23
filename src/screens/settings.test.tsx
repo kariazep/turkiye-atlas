@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { atlasByPlate } from '../data/atlas/index.ts';
 import { getAtlas } from '../data/atlas/lookup';
 import type { AtlasFile } from '../data/atlas/types';
 import { provinces, type Province } from '../data/provinces';
@@ -40,7 +41,7 @@ function esc(value: string): string {
 }
 
 const elazig = provinces[22] as Province;
-const atlas = getAtlas(23) as AtlasFile;
+const atlas = getAtlas(23, atlasByPlate) as AtlasFile;
 const KALE = '23-harput-kalesi';
 const journal: Journal = addVisit(addVisit(EMPTY_JOURNAL, 'yer', KALE, '2026-10-01'), 'lezzet', '23-harput-koftesi', '2026-10-05');
 
@@ -142,7 +143,7 @@ describe('Ayarlar ekranı', () => {
     expect(main).toContain(`>${esc(strings.settings.title)}</h1>`);
     expect(main).toContain(
       esc(
-        "Yedek; bütün ziyaret, istek ve notlarını, hedeflerini ve damga eşiğini tek bir dosyaya koyar. Dosyayı Drive'a ya da Dosyalar'a kaydet; uygulamayı yeniden kurunca buradan geri yükleyebilirsin.",
+        "Yedek; bütün ziyaret, istek ve notlarını, gezilerini, listelerini, kendi yerlerini, hedeflerini ve damga eşiğini tek bir dosyaya koyar. Dosyayı Drive'a ya da Dosyalar'a kaydet; uygulamayı yeniden kurunca buradan geri yükleyebilirsin.",
       ),
     );
     const backup = buttonWithText(main, strings.settings.backup);
@@ -398,6 +399,8 @@ describe('Kaynaklar ekranı', () => {
 
   it('haritanın sokak haritası olmadığını ve dış harita bağlantılarını söyler', () => {
     const content = strings.sources.content.join(' ');
+    // Kendi eklediğin yerin kaynağı yoktur.
+    expect(content).toContain('Atlastaki her kaydın kaynakları, kaydın ayrıntısında');
     expect(content).toContain('sokak haritası yoktur');
     const { openInMaps, directions, openInOtherMap } = strings.record;
     for (const name of [openInMaps, directions, openInOtherMap, strings.itinerary.openInMaps]) {

@@ -8,7 +8,9 @@ import { formatDistance } from '../../lib/distance';
 import { Link } from '../../lib/navigation';
 import { SEARCH_ROUTE, sectionForType } from '../../lib/route';
 import { useSearch } from '../../lib/searchState';
+import { useAtlas } from '../../lib/useAtlas';
 import { strings } from '../../strings';
+import { withOwnMeta } from '../recordText';
 
 function provinceName(plate: number): string {
   return provinces.find((province) => province.plate === plate)?.name ?? String(plate);
@@ -18,10 +20,12 @@ function provinceName(plate: number): string {
 // koordinatından ölçülür. İkisi de yoksa bölüm çizilmez.
 export function RelatedRecords({ entry: { type, plate, record } }: { entry: NearbyRecord }) {
   const { openDistrict } = useSearch();
+  const source = useAtlas();
   // Bütün atlas taranır; kayıt değişmedikçe bir kez.
+  const { district } = record;
   const { neighbors, districtCount } = useMemo(
-    () => relatedRecords({ type, plate, record } as NearbyRecord),
-    [type, plate, record],
+    () => relatedRecords({ type, plate, record } as NearbyRecord, source),
+    [type, plate, record, source],
   );
   if (neighbors.length === 0 && districtCount === 0) {
     return null;
@@ -39,24 +43,27 @@ export function RelatedRecords({ entry: { type, plate, record } }: { entry: Near
               to={{ name: 'record', plate: entry.plate, type: entry.type, id: entry.record.id }}
               name={entry.record.name}
               icon={<RecordIcon found={entry} />}
-              meta={strings.nearby.rowMeta(
-                formatDistance(distanceKm),
-                provinceName(entry.plate),
-                strings.sections[sectionForType(entry.type)],
+              meta={withOwnMeta(
+                entry.record,
+                strings.nearby.rowMeta(
+                  formatDistance(distanceKm),
+                  provinceName(entry.plate),
+                  strings.sections[sectionForType(entry.type)],
+                ),
               )}
               markable
             />
           ))}
         </ul>
       ) : null}
-      {districtCount > 0 ? (
+      {district !== undefined && districtCount > 0 ? (
         <div className="px-margin">
           <Link
             to={SEARCH_ROUTE}
-            onOpen={() => openDistrict(plate, record.district)}
+            onOpen={() => openDistrict(plate, district)}
             className="inline-flex min-h-touch items-center font-sans text-body font-semibold text-accent"
           >
-            {strings.record.moreInDistrict(record.district, districtCount)}
+            {strings.record.moreInDistrict(district, districtCount)}
           </Link>
         </div>
       ) : null}

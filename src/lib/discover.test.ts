@@ -1,7 +1,7 @@
 // Günün kaydı, "Bu ay" ve "Şansıma": adaylar, tarih özetinden seçim, ayın kayıtları, rastgele gidilmemiş kayıt.
 import { describe, expect, it } from 'vitest';
 import { atlasByPlate } from '../data/atlas/index';
-import type { AtlasFile, AtlasFood, AtlasPlace, AtlasVenue } from '../data/atlas/types';
+import type { AtlasFiles, AtlasFile, AtlasFood, AtlasPlace, AtlasVenue, ProvinceRecords } from '../data/atlas/types';
 import {
   discoverCandidates,
   randomUnvisited,
@@ -11,7 +11,7 @@ import {
 } from './discover';
 import { EMPTY_JOURNAL, addVisit, setWish, todayIso, type Journal } from './journal/model';
 import { fnv1a } from './prefs/prefs';
-import { allHits, type AtlasSource } from './search';
+import { allHits } from './search';
 import { DEFAULT_ATLAS_FILTERS, matchesFilters } from './searchFilters';
 import { strings } from '../strings';
 
@@ -68,7 +68,7 @@ const atlas = (province: number, patch: Partial<AtlasFile> = {}): AtlasFile => (
 });
 
 // Örnek veride durum yazılı kayıt, mekân ve "Ne alınır" da vardır.
-const sample = (): AtlasSource => ({
+const sample = (): AtlasFiles => ({
   1: atlas(1, { places: [place('01-b'), place('01-a')], foods: [food('01-c')] }),
   10: atlas(10, {
     places: [place('10-kapali', { status: 'kapandi' }), place('10-z')],
@@ -79,7 +79,7 @@ const sample = (): AtlasSource => ({
 });
 const SAMPLE_IDS = ['01-a', '01-b', '01-c', '10-z', '10-a'];
 // Hepsi durumu yazılı ya da mekân: aday yok.
-const NONE: AtlasSource = { 1: atlas(1, { places: [place('01-a', { status: 'kapandi' })], venues: [venue('01-m')] }) };
+const NONE: AtlasFiles = { 1: atlas(1, { places: [place('01-a', { status: 'kapandi' })], venues: [venue('01-m')] }) };
 
 const ids = (records: readonly DiscoverRecord[]) => records.map(({ record }) => record.id);
 const names = (records: readonly DiscoverRecord[]) => records.map(({ record }) => record.name);
@@ -112,19 +112,19 @@ describe('adaylar', () => {
 
   it('sıra girdinin sırasından bağımsızdır', () => {
     const { 1: first, 10: second } = sample();
-    const flip = (file: AtlasFile): AtlasFile => ({
+    const flip = (file: ProvinceRecords): ProvinceRecords => ({
       ...file,
       places: [...file.places].reverse(),
       foods: [...file.foods].reverse(),
     });
     // Metin anahtarlar ekleme sırasıyla gezilir: iller de ters sırada gelir.
-    const shuffled = { b: flip(second), a: flip(first) } as unknown as AtlasSource;
+    const shuffled = { b: flip(second), a: flip(first) } as unknown as AtlasFiles;
     expect(ids(discoverCandidates(shuffled))).toEqual(SAMPLE_IDS);
   });
 
   it('gerçek veride bütün illerin durumu yazılmamış yer ve lezzetleridir', () => {
     const open = Object.values(atlasByPlate).flatMap(({ places, foods }) => [...places, ...foods].filter(({ status }) => !status));
-    const candidates = discoverCandidates();
+    const candidates = discoverCandidates(atlasByPlate);
     expect(candidates).toHaveLength(open.length);
     expect(new Set(candidates.map(({ plate }) => plate)).size).toBe(81);
   });
@@ -132,23 +132,23 @@ describe('adaylar', () => {
   it('aynı atlas için bir kez kurulur', () => {
     const source = sample();
     expect(discoverCandidates(source)).toBe(discoverCandidates(source));
-    expect(discoverCandidates()).toBe(discoverCandidates(atlasByPlate));
+    expect(discoverCandidates(atlasByPlate)).toBe(discoverCandidates(atlasByPlate));
   });
 });
 
 describe('günün kaydı', () => {
   it('tarih özetinin aday sayısına bölümünden kalandaki adaydır; aynı gün ve atlasla hep aynıdır', () => {
-    const candidates = discoverCandidates();
+    const candidates = discoverCandidates(atlasByPlate);
     for (const day of days(5)) {
-      const found = recordOfTheDay(day);
+      const found = recordOfTheDay(day, atlasByPlate);
       expect(found).toBe(candidates[Number.parseInt(fnv1a(day), 16) % candidates.length]);
-      expect(recordOfTheDay(day)).toBe(found);
+      expect(recordOfTheDay(day, atlasByPlate)).toBe(found);
     }
     expect(recordOfTheDay(TODAY, sample())).toEqual(recordOfTheDay(TODAY, sample()));
   });
 
   it('ardışık 30 günde en az 25 ayrı kayıt çıkar', () => {
-    const found = days(30).map((day) => recordOfTheDay(day));
+    const found = days(30).map((day) => recordOfTheDay(day, atlasByPlate));
     expect(new Set(found).size).toBeGreaterThanOrEqual(25);
     expect(found).not.toContain(undefined);
   });
@@ -161,15 +161,15 @@ describe('günün kaydı', () => {
 
 describe('bu ayın kayıtları', () => {
   it('gerçek veride aralık, temmuz ve nisan', () => {
-    expect(names(recordsOfMonth(12))).toEqual(REAL.december);
-    const july = names(recordsOfMonth(7));
+    expect(names(recordsOfMonth(12, atlasByPlate))).toEqual(REAL.december);
+    const july = names(recordsOfMonth(7, atlasByPlate));
     expect(july).toHaveLength(REAL.julyCount);
     expect(july.slice(0, 3)).toEqual(REAL.julyFirst);
-    expect(recordsOfMonth(4)).toEqual([]);
+    expect(recordsOfMonth(4, atlasByPlate)).toEqual([]);
   });
 
   it('yerde en iyi aylara, lezzette mevsime bakar; durumu yazılı kayıt girmez; sıra öncelik, sonra ad', () => {
-    const source: AtlasSource = {
+    const source: AtlasFiles = {
       1: atlas(1, {
         places: [
           place('yok', { name: 'Ada', bestMonths: [5] }),
@@ -194,7 +194,7 @@ describe('bu ayın kayıtları', () => {
       const filtered = allHits(atlasByPlate).filter(
         (hit) => !hit.record.status && matchesFilters(hit, { ...DEFAULT_ATLAS_FILTERS, thisMonth: true }, EMPTY_JOURNAL, month),
       );
-      expect(ids(recordsOfMonth(month)).sort(), String(month)).toEqual(filtered.map(({ record }) => record.id).sort());
+      expect(ids(recordsOfMonth(month, atlasByPlate)).sort(), String(month)).toEqual(filtered.map(({ record }) => record.id).sort());
     }
   });
 });
@@ -208,9 +208,9 @@ describe('rastgele gidilmemiş kayıt', () => {
     expect([0, 0.2, 0.5, 0.79, 0.8].map(pick)).toEqual(['01-a', '01-b', '01-c', '10-z', '10-a']);
     expect(pick(0.5)).toBe(pick(0.5));
     expect(pick(1 - Number.EPSILON / 2)).toBe('10-a');
-    const real = discoverCandidates();
-    expect(randomUnvisited(EMPTY_JOURNAL, 0)).toBe(real[0]);
-    expect(randomUnvisited(EMPTY_JOURNAL, 1 - Number.EPSILON / 2)).toBe(real.at(-1));
+    const real = discoverCandidates(atlasByPlate);
+    expect(randomUnvisited(EMPTY_JOURNAL, 0, atlasByPlate)).toBe(real[0]);
+    expect(randomUnvisited(EMPTY_JOURNAL, 1 - Number.EPSILON / 2, atlasByPlate)).toBe(real.at(-1));
   });
 
   it('ziyareti olan kayıt çıkmaz, istek listesindeki çıkar', () => {
@@ -224,6 +224,35 @@ describe('rastgele gidilmemiş kayıt', () => {
   it('hepsi gidilmişse ya da aday yoksa sonuç yoktur', () => {
     expect(randomUnvisited(visitAll(candidates), 0, source)).toBeUndefined();
     expect(randomUnvisited(EMPTY_JOURNAL, 0, NONE)).toBeUndefined();
+  });
+});
+
+describe('kapandı dediğin kayıt', () => {
+  const keyOf = ({ type, record }: DiscoverRecord) => `${type}:${record.id}`;
+
+  it('günün kaydıysa o gün sıradaki aday gelir; 365 günde öteki günlerin kaydı değişmez', () => {
+    const candidates = discoverCandidates(atlasByPlate);
+    const year = days(365);
+    const before = year.map((day) => recordOfTheDay(day, atlasByPlate) as DiscoverRecord);
+    const closed = keyOf(before[0]);
+    const next = candidates[(candidates.indexOf(before[0]) + 1) % candidates.length];
+    year.forEach((day, index) => {
+      expect(recordOfTheDay(day, atlasByPlate, [closed]), day).toBe(before[index] === before[0] ? next : before[index]);
+    });
+    // Sıradaki de kapandıysa ondan sonraki; son adaydan sonra başa dönülür.
+    expect(recordOfTheDay(year[0], atlasByPlate, [closed, keyOf(next)])).toBe(candidates[(candidates.indexOf(next) + 1) % candidates.length]);
+    const lastDay = days(60).find((day) => recordOfTheDay(day, sample())?.record.id === '10-a') as string;
+    expect(recordOfTheDay(lastDay, sample(), ['lezzet:10-a'])?.record.id).toBe('01-a');
+    expect(recordOfTheDay(TODAY, sample(), discoverCandidates(sample()).map(keyOf))).toBeUndefined();
+  });
+
+  it('“Bu ay”da ve “Şansıma”da çıkmaz; ötekilerin sırası değişmez', () => {
+    const july = recordsOfMonth(7, atlasByPlate);
+    expect(recordsOfMonth(7, atlasByPlate, [keyOf(july[1])])).toEqual(july.filter((record) => record !== july[1]));
+    const [first, second] = discoverCandidates(sample());
+    expect(keyOf(randomUnvisited({ ...EMPTY_JOURNAL, closed: [keyOf(first)] }, 0, sample()) as DiscoverRecord)).toBe(keyOf(second));
+    const picked = Array.from({ length: 100 }, (_, index) => randomUnvisited({ ...EMPTY_JOURNAL, closed: [keyOf(second)] }, index / 100, sample()) as DiscoverRecord);
+    expect(new Set(picked.map(keyOf)).has(keyOf(second))).toBe(false);
   });
 });
 

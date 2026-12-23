@@ -30,7 +30,7 @@ const [R1] = recordKeys(53, 'yer');
 const [P1, P2, P3] = recordKeys(6, 'yer');
 const nameOf = (key: string) => {
   const parsed = parseEntryKey(key);
-  return (parsed && parsed.type !== 'alinir' && locateRecord(parsed.type, parsed.id)?.record.name) || '';
+  return (parsed && parsed.type !== 'alinir' && locateRecord(parsed.type, parsed.id, atlasByPlate)?.record.name) || '';
 };
 // T1 ve TF1'in türleri.
 const PLACE_KIND = 'Kilise ve sinagog';

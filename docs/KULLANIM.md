@@ -19,19 +19,21 @@ Türkiye Atlası 81 ilin gezilecek yerlerini, lezzetlerini ve mekânlarını tel
   - **İlçe**: Gezilecek ve Mekânlar'da listeyi tek ilçeye indirir, haritayı o ilçeye yaklaştırır. Seçeneklerde ilçenin kayıt sayısı yazar: “Palu (3)”. Bölümde tek ilçe varsa çıkmaz; lezzetlerin ilçesi yoktur.
   - **Sırala**: “Ada göre”, “Türe göre”, Gezilecek ve Mekânlar'da “İlçeye göre”, konum alındıysa “Yakından uzağa”. “Önerilen önce” önce “Mutlaka” kayıtlarını dizer, şimdilik yalnızca içeriği tamamlanan illerde görünür. Listeye uymayan seçenek çıkmaz; haritada sıra olmadığı için bu seçim orada görünmez.
   - İlçeye, türe ya da öneriye göre sıralayınca liste başlıklara bölünür. “PALU · 1/3”, bölümün o ilçedeki üç kaydından birini işaretlediğini söyler.
+  - Gezilecek ve Mekânlar'ın sonundaki “Kendi yerini ekle”, atlasta olmayan bir yer için form açar; ayrıntısı “Kendi yerin” bölümünde.
 - **Liste satırı**: solda kaydın türünü gösteren simge durur; kale, göl, tatlı ya da lokanta bir bakışta ayrılır.
-  - İl sayfasında ve Yakınımda'da adın altında etiketler yazar: “Mutlaka”, “Coğrafi işaretli” (lezzette), “Asırlık” (yüz yılını dolduran mekânda), “Kapandı” ya da “Geçici olarak kapalı”. “Mutlaka” şimdilik yalnızca içeriği tamamlanan illerde görünür.
+  - İl sayfasında ve Yakınımda'da adın altında etiketler yazar: “Mutlaka”, “Coğrafi işaretli” (lezzette), “Asırlık” (yüz yılını dolduran mekânda), “Kapandı” ya da “Geçici olarak kapalı”. Senin işaretlediğinde “Kapandı · senin notun” yazar. “Mutlaka” şimdilik yalnızca içeriği tamamlanan illerde görünür.
   - İl sayfasında lezzetin altında “Nerede yenir: …” satırı mekânları yazar; yeme içme yeri yoksa satır “Nereden alınır: …” olur, ikisi de yoksa çıkmaz.
-  - Ara, Defterim, “GÜNÜN KAYDI” ve “YAKINDAKİ KAYITLAR” satırlarında etiket yazmaz. Ara'da, adında geçmeyen sonucun altında nerede bulunduğu yazar.
+  - Kendi yerinin satırı “Senin eklediğin” diye başlar.
+  - Ara ve Defterim satırlarında yalnızca kapanma etiketi yazar; “GÜNÜN KAYDI” ve “YAKINDAKİ KAYITLAR” satırlarında hiç etiket yoktur. Ara'da, adında geçmeyen sonucun altında nerede bulunduğu yazar.
 - **Kayıt ayrıntısı**: neden gidilir ya da ne olduğu, yer ve mekânda yakındaki kayıtlar, kaynaklar, son doğrulama tarihi. Parçaları aşağıda, “Kayıt sayfasında ne var” bölümünde.
 - **Harita**: en az bir kaydına “Gittim” ya da “Yedim” dediğin il kırmızıya boyanır, üstte “x/81 İL”. İstek ili boyamaz. Bir ile dokununca harita o ile ve komşularına yaklaşır.
   - Altında ilin ilerlemesi, haritadaki kayıt sayısı, “İl haritasını aç” ve “Türkiye'ye dön” durur. “İl haritasını aç” il sayfasını Gezilecek'in haritasıyla açar; seçili ile yeniden dokunmak da aynı işi yapar.
   - “KOMŞU İLLER” çiplerinden birine ya da haritada komşu ile dokununca o ile geçersin. Haritada küçük kalan ile (Yalova, Kilis gibi) önce büyük bir komşusunu, sonra çipini seçerek ulaşmak kolaydır.
   - Haritanın altında “Rotam” ve “Yol üstü” satırları durur.
 - **Rotam** (Harita sekmesindeki satırdan ya da Defterim'de “İstediklerim”in başındaki “Rotam (6 durak)” bağlantısından): istek listendeki yerleri ve mekânları bir rotaya dizer. Yolu ve süreyi hesaplamaz; onu Google Haritalar yapar.
-  - **Durak ekleme**: “İstediklerimden durak ekle” alttan bir sayfa açar; üstte rotadaki duraklar, altında isteklerin il il durur. “Ekle” ve “Çıkar” hemen uygulanır. Rota en çok 30 durak alır. Lezzet ve koordinatı bilinmeyen mekân durak olamaz.
+  - **Durak ekleme**: “İstediklerimden durak ekle” alttan bir sayfa açar; üstte rotadaki duraklar, altında isteklerin il il durur. “Ekle” ve “Çıkar” hemen uygulanır. Rota en çok 30 durak alır. Lezzet, haritada yeri olmayan kayıt ve kapandı dediğin kayıt durak olamaz.
   - **Sıra**: duraklar toplam kuş uçuşu uzaklık kısa kalacak biçimde kendiliğinden dizilir. Satırdaki oklarla sırayı değiştirebilirsin; ondan sonra eklediğin durak sona gelir. “Yeniden sırala” rotayı baştan dizer.
-  - **“Başlangıç”**: “Bulunduğum yer” seçiliyken sıra, Yakınımda'da konum aldıysan senden, almadıysan ilk duraktan başlar. “İlk durak” rotanın başındaki durağı yerinde tutar.
+  - **“Başlangıç”**: “Bulunduğum yer” seçiliyken sıra, konum alındıysa senden, alınmadıysa ilk duraktan başlar. “İlk durak” rotanın başındaki durağı yerinde tutar.
   - **“Geziye taşı”** durakları seçtiğin geziye ya da “Yeni gezi” ile açtığın geziye geçirir; Rotam boşalır. 30 durağı aşacak gezi seçilemez. Farkı: Rotam tek rotadır ve yedeğe girmez, gezinin rotası geziyle birlikte defterdedir ve yedeğe girer.
   - Gittiğin durak rotada kalır; “Gidilenleri çıkar” hepsini birden çıkarır. “Harita” durakları numaralarıyla gösterir; aralarındaki kesikli çizgi yalnızca sırayı anlatır.
 - **Yol üstü** (Harita sekmesinde, “Rotam”ın altında): “Nereden” ve “Nereye” illerini seçince yol boyunca kayıtları il il, yol sırasıyla listeler. Güzergâh yaklaşıktır: il merkezlerini düz çizgiyle birleştirir, gerçek yolu izlemez. Yazan kilometreler de bu çizginindir; süre hesaplanmaz.
@@ -39,7 +41,7 @@ Türkiye Atlası 81 ilin gezilecek yerlerini, lezzetlerini ve mekânlarını tel
   - “Güzergâha yakınlık” 10, 25 ya da 50 km'dir. Satırdaki “81. km · güzergâhtan 1,4 km”, kaydın çizginin kaçıncı kilometresinde ve çizgiden ne kadar uzakta olduğunu söyler.
   - Tür ve durum çipleri, “Liste” ve “Harita” Yakınımda'daki gibi çalışır; seçimleri birbirini etkilemez.
 - **Defterim**: iki bölüm. “Gittiklerim” gittiğin yer ve mekânları, yediğin lezzetleri son tarih, puan ve notla, tarihi bilinmeyenler en sonda; “İstediklerim” istek listeni gösterir; başında rotana giden bağlantı durur. Tür çipleri (Hepsi, Gezilecek, Lezzetler, Mekânlar) ikisini de süzer. Üstte beş sayaç: Yer, Lezzet, Mekân, İl, İstek. En altta son yedeğin durumu yazar.
-  - Sayaçların altındaki beş kutu “Pasaport”u, “İstatistik”i, bu yılın özetini, “Geziler”i ve “Listelerim”i açar. Kutularda damga sayın, kaydın olan yıl sayısı, bu yılki yeni il sayın, gezi ve liste sayın yazar.
+  - Sayaçların altındaki altı kutu “Pasaport”u, “İstatistik”i, bu yılın özetini, “Geziler”i, “Listelerim”i ve “Yarışma”yı açar. Kutularda damga sayın, kaydın olan yıl sayısı, bu yılki yeni il sayın, gezi ve liste sayın, yarışmadaki en iyi sonucun yazar.
   - **“BUGÜN GEÇMİŞTE”**: önceki yıllarda tam bugünün gününde gittiklerin. İlk üçü görünür, kalanı düğmeyle açılır. Öyle bir kaydın yoksa bölüm çıkmaz.
 - **Pasaport** (Defterim'deki kutudan): 81 il, bölge bölge. Damgalı ilde damganın tarihi, başladığın ilde “Yer 3/5” ve “Lezzet 1/3” yazar; hiç gitmediğin ilin çerçevesi soluktur. “Eşiği değiştir” damga için kaç yer ve kaç lezzet gerektiğini seçtirir.
 - **İlin pasaport sayfası** (Pasaport'ta ile, il sayfasında damga satırına dokununca): ilin büyük damgası ya da boş çerçevesi. “DAMGA İÇİN” kaç yer ve lezzet işaretlediğini, kaç tane gerektiğini yazar. Altında “İLK GİDİŞİN” ve o ildeki bütün kayıtların durur.
@@ -55,7 +57,9 @@ Türkiye Atlası 81 ilin gezilecek yerlerini, lezzetlerini ve mekânlarını tel
 - **Gezi sayfası**: gezinin tarihi, sayaçları, notu, rotası ve gün gün kayıtları. “Düzenle” adını, tarihlerini ve notunu değiştirir, “Geziyi sil” de oradadır. Geziye neyin girdiği “Geziler ve listeler” bölümünde.
   - **Gezinin rotası**: “Rota kur” ya da “Rotayı aç” ile açılır; Rotam gibi çalışır, durakları istek listenden seçersin. Her gezinin kendi rotası olur.
 - **Listelerim** (Defterim'deki kutudan): kayıtlarını “Çocuklarla” gibi, adını ve rengini kendin seçtiğin listelerde toplarsın. En çok 50 liste, bir listede en çok 500 kayıt olur. Listeye dokununca kayıtları il il açılır.
-  - “HAZIR LİSTELER”deki “Tekrar giderim”, “Tekrar gider miyim?” ve “Tekrar yer miyim?” sorularına “Evet” dediğin kayıtları kendiliğinden toplar; düzenlenmez ve silinmez.
+  - “HAZIR LİSTELER”deki “Tekrar giderim”, “Tekrar gider miyim?” ve “Tekrar yer miyim?” sorularına “Evet” dediğin kayıtları kendiliğinden toplar; “Kendi yerlerin” eklediğin yerleri gösterir. Hazır listeler düzenlenmez ve silinmez.
+  - “SIRALAMALARIN”, gittiklerini iyiden kötüye dizdiğin sıralamalardır; nasıl yapıldığı “Sıralama” bölümünde.
+- **Yarışma** (Defterim'deki kutudan): atlasın kayıtlarından 10 soru; ayrıntısı “Yarışma” bölümünde.
 - **Ara** (sağ üstteki büyüteç) ve **Ayarlar** (yanındaki dişli) her ekrandan açılır. Ara'da yazmadan önce son aramaların, “BU AY” ve “Şansıma” durur; ayrıntısı “Arama” bölümünde. Ayarlar'da sırayla “YEDEK”, “GÖRÜNÜM”, “YARDIM”, “KAYNAKLAR”, “Yenilikler” ve “SÜRÜM” durur.
 - **Yenilikler** (Ayarlar'da, “SÜRÜM” satırının üstünde): her sürümün veri tarihi, yeni ve güncellenen kayıt sayısı, kısa notları.
 - Defterin ya da istek listen boşken, Yakınımda'da konum vermeden önce ve Ara'da sonuç çıkmayınca ekranda küçük bir çizim durur.
@@ -69,7 +73,7 @@ Türkiye Atlası 81 ilin gezilecek yerlerini, lezzetlerini ve mekânlarını tel
 - **Haritada yeri yok (2)**: koordinatı bilinmeyen kayıtların sayısıdır; dokununca listeleri açılır.
 
 ## Kayıt sayfasında ne var
-Bir parça yalnızca bilgisi varsa görünür. “Nerede yenir”, “Ne yenir”, “YAKINDAKİ KAYITLAR”, kaynaklar, “Yeniden doğrulanacak”, “Hata bildir” ve listelerin bütün illerde var. Ötekiler, il sayfasının başındaki yazılar ve “Ne alınır” sekmesi şimdilik yalnızca içeriği tamamlanan illerde görünür; öteki iller tamamlandıkça eklenir.
+Bir parça yalnızca bilgisi varsa görünür. “Nerede yenir”, “Ne yenir”, “YAKINDAKİ KAYITLAR”, kaynaklar, “Yeniden doğrulanacak”, listelerin, kapandı notu ve “Hata bildir” bütün illerde var. Ötekiler, il sayfasının başındaki yazılar ve “Ne alınır” sekmesi şimdilik yalnızca içeriği tamamlanan illerde görünür; öteki iller tamamlandıkça eklenir.
 - **Kanca**: adın altında, neden gidildiğini ya da neden tadıldığını söyleyen eğik yazılı tek cümle.
 - **Künye şeridi** (yerde): en iyi aylar, gezme süresi, ücretli mi, Müzekart geçer mi, çocukla uygun mu, erişim kolay mı. Ücretin tutarı ve açılış saati yazmaz.
 - **Lezzet bölümleri**: ana malzemeler, köken ve adın öyküsü, ne zaman yenir, nasıl yenir, çeşitlemeler. Coğrafi işaretli lezzette “Tescil künyesi” tescil numarasını, tarihini ve sahibini gösterir.
@@ -79,6 +83,7 @@ Bir parça yalnızca bilgisi varsa görünür. “Nerede yenir”, “Ne yenir�
 - **Kaynaklar**: altı çizili kaynak adına ya da kaydın bağlantısına dokununca sayfası tarayıcıda açılır.
 - **Yeniden doğrulanacak**: bilginin son doğrulanmasının üzerinden uzun süre geçtiğini söyler (mekânda 6 ay, müzede ve ücretli yerde 12 ay, ötekilerde 24 ay). Gitmeden önce sor.
 - **Hata bildir**: tarayıcıda GitHub'ın bildirim sayfasını açar; ilin ve kaydın adı hazır gelir, sorunu sen yazıp gönderirsin. Göndermek için GitHub hesabı gerekir. Defterinden ya da konumundan hiçbir şey eklenmez.
+- **Kendi eklediğin yerde** “Senin eklediğin” etiketi, notun ve “Düzenle” durur; kaynak, doğrulama tarihi ve “Hata bildir” yoktur.
 
 ## İşaretleme ve not
 - Listede satırın sağındaki daire kaydın durumunu gösterir: boş daire işaretsiz, ortası noktalı daire istek listende, onay işaretli dolu daire gidilmiş ya da yenmiş.
@@ -103,10 +108,44 @@ Bir parça yalnızca bilgisi varsa görünür. “Nerede yenir”, “Ne yenir�
 - **Tarihini bilmediğin ziyaret** için gezi sayfasının sonundaki “Tarihsiz ziyaret ekle”ye dokun; “Ekle” ve “Çıkar” hemen uygulanır. Defterinde öyle bir ziyaret yoksa düğme çıkmaz.
 - **Çakışan geziler**: bir ziyaret tek geziye girer. Aynı gün iki gezideyse geç başlayan gezi alır; aynı gün başladılarsa erken biten.
 - **Geziyi silince** adı, tarihleri, notu ve rotası silinir; ziyaretlerin, puanların ve notların durur. Sildiğin gezi geri gelmez.
-- **Listeye eklemek** kaydı işaretlemez, istek listene de koymaz. Listeyi silince kayıtların ve ziyaretlerin durur, yalnızca liste silinir. Bir kayıt birden çok listede olabilir.
+- **Listeye eklemek** kaydı işaretlemez, istek listene de koymaz. Listeyi silince kayıtların ve ziyaretlerin durur, yalnızca liste ve varsa sıralaması silinir. Bir kayıt birden çok listede olabilir.
+
+## Kendi yerin
+Atlasta olmayan bir yeri ya da mekânı kendin ekleyebilirsin. Yalnızca senin defterinde durur, atlasa eklenmez. Kendi lezzetin eklenemez.
+- **Ekleme**: il sayfasında Gezilecek ve Mekânlar'ın, Listelerim'de “Kendi yerlerin”in sonundaki “Kendi yerini ekle”ye dokun. Ara'da sonuçların altındaki “Kendi yerin olarak ekle” yazdığın adı forma taşır. En çok 500 yer eklenebilir.
+- **Form**: “Gezilecek yer” ya da “Mekân” seç, adını yaz, ilini seç, “Kaydet”e dokun. İlçe, tür, not ve haritadaki yeri isteğe bağlıdır. Kaydetmeden başka ekrana geçersen yazdıkların uygulama açık kaldıkça durur.
+- **Oradaysan**: “Bulunduğum yeri yaz”a dokun. Form konumu yalnızca o zaman ister, gerekirse Android izin sorar. Koordinatın yanında yaklaşık kaç metre yanılabileceği yazar; kabaysa açık havada yeniden dokun.
+- **Orada değilsen**: Google Haritalar'da yere uzun bas, çıkan koordinatı kopyala, forma dönüp yapıştır. “38.44512, 39.31240” gibi yazılır. Haritalar bağlantısı yapıştırırsan açılamaz, çünkü uygulamanın internet izni yok.
+- **Nokta ne zaman saklanır**: yalnızca “Kaydet”e basınca, o yerin bilgisi olarak defterine yazılır ve yedeğe girer. “Konumu sil” deyip yeniden kaydedersen ya da yeri silersen defterinden kalkar; daha önce aldığın yedek dosyalarında durur.
+- **Neye sayılır**: “Gittim” deyince Defterim'in sayaçlarına, haritada ilin boyanmasına, yıl özetine, hedefe ve gezilere sayılır. Listelere ve sıralamaya girebilir.
+- **Neye sayılmaz**: damgaya, il sayfasındaki “Gezilen 3/27” ilerlemesine ve İstatistik'teki yer türü oranlarına. “GÜNÜN KAYDI”, “BU AY”, “Şansıma” ve yarışmanın soruları da yalnızca atlasın kayıtlarındandır.
+- **Haritadaki yeri yazılmamışsa** Yakınımda'da ve Yol üstü'nde çıkmaz, rotaya giremez; il sayfasında, Ara'da ve Defterim'de durur. Sonradan “Konumu sil” dersen rotalarından da çıkar.
+- **Düzenleme ve silme**: yerin sayfasında “Düzenle”ye dokun; “Bu yeri sil” formun sonundadır. Silince ziyaretleri, puanı ve notu da silinir, geri gelmez.
+
+## Kapandı notu
+- Kapandığını gördüğün yerin ya da mekânın sayfasının sonunda “Kapandı olarak işaretle”ye dokun. Hemen uygulanır; “Kapandı işaretini kaldır” geri alır.
+- **Artık önerilmez**: Yakınımda, “Nerede yenir”, “YAKINDAKİ KAYITLAR”, Yol üstü, “GÜNÜN KAYDI”, “BU AY” ve “Şansıma” onu göstermez, rotaya eklenemez.
+- **Yerinde kalır**: il sayfasında, Ara'da, Defterim'de, gezilerinde ve listelerinde “Kapandı · senin notun” etiketiyle durur. Ziyaretlerin, puanların, sayıların ve damgaların değişmez.
+- Rotandaki bir durağı kapandı diye işaretlersen durak rotada görünmez olur; rotayı bir kez daha değiştirince tümüyle çıkar.
+- Not yalnızca sende durur. Atlasın düzelmesi için aynı sayfadaki “Hata bildir”i kullan.
+
+## Sıralama
+- **Başlama**: Listelerim'de “Yeni sıralama”ya dokun; kaleler ya da tatlılar gibi bir tür veya kendi listeni seç. Listenin sayfasındaki “Sırala” da aynı işi yapar. Aynı türden, gittiğin ya da yediğin en az iki kayıt gerekir.
+- Gittiklerinin hepsi yer, hepsi lezzet ya da hepsi mekân olan liste sıralanır; karışık listede “Bu listede birden çok tür var.” yazar.
+- **Sorular**: “Hangisi daha iyiydi?” iki kaydı gösterir, birini seç. “Eşit” dersen yeni kayıt ötekinin hemen altına girer. “2. SORU, EN ÇOK 3”, o kaydın en çok üç soruda yerini bulacağını söyler.
+- **“Sonra devam et”**: yerini bulan kayıtlar saklanır. Yarım kalan kaydın soruları sonra baştan sorulur.
+- **Sonuç**: “İLK 10” ve daha çoksa “Hepsini göster”. Sonradan gittiklerin “3 kayıt sırada değil” diye yazar; “Sıralamaya devam et” onları sorar. “Yerini yeniden sor” bir kaydı sıradan çıkarıp yeniden sorar.
+- Puanın sırayı, sıra da puanını değiştirmez. “Sıralamayı sil” yalnızca sırayı siler.
+
+## Yarışma
+- Bir turda 10 soru vardır, her birinin dört seçeneği; süre yoktur. “Bu lezzet hangi ilin?”, “Bu yer hangi ilde?” ve il çizimine bakılan “Bu biçim hangi il?” karışık gelir.
+- “Bütün Türkiye” bütün illeri, “Gittiğim iller” yalnızca gittiklerini sorar; ikincisi gittiğin il 10 olunca açılır.
+- **Doğru yanıt, tescilin ve atlasın ilidir.** Bir lezzet başka illerde de bilinebilir. Yanlış bulduğun bir bilgi varsa kaydın sayfasındaki “Hata bildir”i kullan.
+- Çizim sorusunun yerine “Bu soruyu geç” ile başka soru gelir. Tur bitince sorulan kayıtlar listelenir; satırdaki daireden istek listene ekleyebilirsin.
+- Yarım bıraktığın tur uygulama açık kaldıkça bekler. En iyi sonucun telefonda saklanır, yedeğe girmez.
 
 ## Damga, yıl ve hedef nasıl sayılır
-- **Damga**: bir ilde 5 yere gidip 3 lezzet tadınca basılır. Mekânlar ve “Ne alınır” kayıtları sayılmaz. İlde o kadar kayıt yoksa olanların hepsi yeter.
+- **Damga**: bir ilde 5 yere gidip 3 lezzet tadınca basılır. Mekânlar, kendi eklediğin yerler ve “Ne alınır” kayıtları sayılmaz. İlde o kadar kayıt yoksa olanların hepsi yeter.
 - **Eşik**: Pasaport'taki “Eşiği değiştir” ile yer 3, 5 ya da 10, lezzet 1, 3 ya da 5 olur; bütün illerde aynıdır. Eşiği yükseltince bazı damgalar kalkabilir, eski sayısına döndürünce aynı tarihle geri gelir.
 - **Damganın tarihi** gereken sayıya ulaştığın gündür: 5 yer ve 3 lezzette, beşinci yere ilk gidişinle üçüncü lezzeti ilk yiyişinden geç olanı. Tarihi bilinmeyen kayıtlar en eski sayılır; gereken sayı yalnızca onlarla dolduysa damga tarihsizdir.
 - Damga ayrıca saklanmaz, her seferinde defterinden hesaplanır. Bir ziyareti silersen ya da tarihini değiştirirsen damga kalkabilir ya da tarihi değişebilir.
@@ -117,19 +156,20 @@ Bir parça yalnızca bilgisi varsa görünür. “Nerede yenir”, “Ne yenir�
 
 ## Yakınımda ve konum izni
 - “Konumu kullan”a dokununca Android izin sorar; “Uygulamayı kullanırken”i seç. Konum yalnızca uygulama açıkken kullanılır; mesafeler, haritadaki yerin, Rotam'ın sırası ve Yol üstü'nün ilk “Nereden” ili ondan bulunur.
-- Mesafeler kuş uçuşudur. İl sayfasında Gezilecek ve Mekânlar, konum alındıysa yakından uzağa, alınmadıysa ada göre açılır; “Sırala” ile değiştirirsin. Konumu yalnızca Yakınımda ister; Rotam ve Yol üstü orada alınmış konumu kullanır, kendileri istemez.
+- Konumun saklanmaz; tek istisna, kendi eklediğin yer için senin yazdığın noktadır. O nokta “Kaydet”e basınca defterine yazılır; ayrıntısı “Kendi yerin” bölümünde.
+- Mesafeler kuş uçuşudur. İl sayfasında Gezilecek ve Mekânlar, konum alındıysa yakından uzağa, alınmadıysa ada göre açılır; “Sırala” ile değiştirirsin. Konumu Yakınımda ve kendi yerinin formundaki “Bulunduğum yeri yaz” ister; Rotam ve Yol üstü alınmış konumu kullanır, kendileri istemez.
 - İnternet yokken de çalışır; telefon konumu uydudan alır. Kapalı alanda bu 30 saniyeyi bulabilir; açık havada “Yeniden dene”ye dokun.
 
 ## Haritalar ve yol tarifi
-- Kayıt ayrıntısındaki “Haritalar'da aç” Google Haritalar'ı o kaydın aramasıyla, “Yol tarifi” bulunduğun yerden o kayda yol tarifiyle açar.
+- Kayıt ayrıntısındaki “Haritalar'da aç” Google Haritalar'ı o kaydın aramasıyla, “Yol tarifi” bulunduğun yerden o kayda yol tarifiyle açar. Kendi eklediğin yerde Google'a adı değil, yazdığın koordinat gider; koordinat yazmadıysan bu düğmeler çıkmaz.
 - **Çok duraklı yol tarifi**: Rotam'daki ve gezi rotasındaki “Google Haritalar'da aç” bütün durakları sırasıyla açar. On durağa kadar tek dokunuş yeter. Daha uzun rotada bölüm bölüm düğmeler çıkar: “1. bölüm: 1 ile 10. duraklar”, “2. bölüm: 11. durak”; ikinci ve sonraki bölümler o anda bulunduğun yerden başlar.
-  - Google'a durakların adı değil koordinatı gider. Başlangıç “Bulunduğum yer” ise bağlantıya başlangıç yazılmaz, “İlk durak” ise ilk durağın koordinatı yazılır. Bulunduğun yeri uygulama hiçbir durumda göndermez; Google Haritalar onu kendi konum izniyle bulur.
-- “Başka harita uygulamasında aç” kaydın adını ve koordinatını telefondaki bir harita uygulamasına verir; birden çoksa Android hangisini istediğini sorar. Senin konumun gönderilmez. Koordinatı olmayan mekânda ve lezzette bu bağlantı yoktur.
+  - Google'a durakların adı değil koordinatı gider. Başlangıç “Bulunduğum yer” ise bağlantıya başlangıç yazılmaz, “İlk durak” ise ilk durağın koordinatı yazılır. O anda bulunduğun yeri uygulama hiçbir durumda göndermez; Google Haritalar onu kendi konum izniyle bulur.
+- “Başka harita uygulamasında aç” kaydın adını ve koordinatını telefondaki bir harita uygulamasına verir; birden çoksa Android hangisini istediğini sorar. O anda bulunduğun yer gönderilmez. Koordinatı olmayan kayıtta ve lezzette bu bağlantı yoktur.
 - **İnternet isteyenler yalnızca dışarı açılan bağlantılardır**: “Haritalar'da aç”, “Yol tarifi” ve rotaların bağlantıları Google Haritalar'da, “Başka harita uygulamasında aç” seçtiğin uygulamada; kaynak adları, kayıt bağlantıları ve “Hata bildir” telefonun tarayıcısında açılır. Hepsi yalnızca sen dokununca açılır.
 - Uygulamanın kendisi hiçbir yere bağlanmaz; atlasın geri kalanı uçak modunda da çalışır.
 
 ## Arama
-Büyütece dokun ve yaz. Türkçe harfleri yazmasan da bulunur (“kofte” yazınca “köfte” gelir; “i, İ, ı” fark etmez). Birden çok sözcük yazarsan hepsinin geçtiği kayıtlar gelir. Defterindeki notlar ve “Ne alınır” kayıtları aranmaz.
+Büyütece dokun ve yaz. Türkçe harfleri yazmasan da bulunur (“kofte” yazınca “köfte” gelir; “i, İ, ı” fark etmez). Birden çok sözcük yazarsan hepsinin geçtiği kayıtlar gelir. Ziyaret notların ve “Ne alınır” kayıtları aranmaz. Kendi yerlerin adıyla, ilçesiyle ve formuna yazdığın notla bulunur.
 - **Nerede aranır**: kaydın adında, ilçesinde, metninde ve kaynak adlarında. Metinde ve kaynak adında aramak için sözcük en az 3 harfli olmalı. İller adıyla aranır; ilden başka bir süzgeç açıkken il sonucu çıkmaz.
 - **Sonuçların sırası**: önce “İLLER”, sonra “ADINDA GEÇENLER”, “İLÇESİ TUTANLAR”, “METNİNDE GEÇENLER” ve “KAYNAĞI TUTANLAR”. Adında geçmeyen kaydın altında “İlçe: …”, “Metninde: …” ya da “Kaynak: …” yazar. Uzun listede ilk 60 kayıt gelir; kalanı için en alttaki “60 kayıt daha göster”e dokun.
 - **Süzgeçler**: kutunun altındaki düğme alttan bir sayfa açar. Seçim hemen uygulanır; “Sıfırla” hepsini kaldırır, “128 sonucu göster” gibi sayıyı yazan düğme sayfayı kapatır. Seçtiklerin kutunun altında çip olarak durur; çipe dokununca o süzgeç kalkar.
@@ -157,24 +197,25 @@ Ayarlar'daki “YARDIM” bölümünden açılır.
 - **Tanıtımı göster**: atlası üç adımda anlatır. Defterin boşsa ilk açılışta bir kez kendiliğinden çıkar; “Atla” ya da telefonun geri tuşuyla kapanır.
 
 ## Yedek alma alışkanlığı
-- Ayarlar → **Yedek al**: bütün ziyaret, istek ve notların, gezilerin, listelerin, hedeflerin ve damga eşiğin tek bir dosyaya konur; Android paylaşım sayfası açılır, dosyayı Drive'a ya da Dosyalar'a kaydet. Kaydettiğin yeri unutma.
+- Ayarlar → **Yedek al**: bütün ziyaret, istek ve notların, gezilerin, listelerin, kendi yerlerin, sıralamaların, kapandı notların, hedeflerin ve damga eşiğin tek bir dosyaya konur; Android paylaşım sayfası açılır, dosyayı Drive'a ya da Dosyalar'a kaydet. Kaydettiğin yeri unutma.
 - Ayda bir ve her büyük gezinin sonunda yedek al. **Uygulamayı silmeden ya da telefon değiştirmeden önce mutlaka yedek al**: uygulama silinince kayıtlar da silinir, Google yedeğine gitmez.
 - Defterim'in altında ve Ayarlar'da **son yedek satırı** durur: hiç almadıysan “Henüz yedek almadın.”, aldıysan tarihi ya da kaç gün önce olduğu ve defterin o günden sonra değişip değişmediği. Defterin değişmişse ve yedeğin 30 günlük ya da daha eskiyse satır kırmızı olur. Uygulama dosyayı nereye kaydettiğini, dosyanın hâlâ durup durmadığını bilemez.
 - **Rotam yedeğe girmez.** Yedek almak ya da geri yüklemek telefondaki rotanı değiştirmez; ama rota yeni telefona taşınmaz ve uygulama silinince gider. İstek listen yedekte olduğu için rotayı ondan yeniden kurabilirsin. **Gezinin rotası yedeğe girer**; saklamak istediğin rotayı “Geziye taşı” ile bir geziye geçir.
 - **Geri yükle** dosyayı seçtirir ve önce ne değişeceğini gösterir; onaylamadan hiçbir şey değişmez. Geri yükleme birleştirmez, **değiştirir**: defterindekilerin yerine yedektekiler gelir. Bozuk dosya geri yüklenmez.
 - **Hedeflerin ve damga eşiğin yedeğe girer**, geri yükleme onları da değiştirir. Yedekte hedef yoksa hedeflerin kalkar, eşik yoksa 5 yer ve 3 lezzete döner; 1.12.0 ve öncesinde aldığın yedeklerde ikisi de yoktur. Damgaların yedekten sonra kendiliğinden yeniden hesaplanır.
 - **Gezilerin ve listelerin yedeğe girer**, geri yükleme onları da değiştirir; onay istemeden önce bunu söyler. 1.13.0 ve öncesinde aldığın yedekte gezi ve liste yoktur, onu geri yüklersen gezilerin ve listelerin kalkar.
-- **1.14.0 ile defterin biçimi yeniden değişti.** 1.14.0'da aldığın yedeği 1.13.0 ve öncesi açamaz. Eski sürümde aldığın yedek 1.14.0'da açılır ve yeni biçime çevrilerek yüklenir.
-- 1.14.0 ilk açılışta eski defterini yeni biçime çevirir; ziyaretlerin, isteklerin, notların, hedeflerin ve damga eşiğin değişmez. Çevirmeden önce eski dosyanın birebir kopyasını telefonda, uygulamanın kendi klasöründe saklar. Uygulamayı silersen bu kopya da silinir; yedeğin yerini tutmaz.
+- **Kendi yerlerin, sıralamaların ve kapandı notların da yedeğe girer**; haritadaki yerini yazdığın kendi yerinin koordinatı da dosyadadır, dosyayı paylaşırken bunu unutma. 1.14.0 ve öncesinde aldığın yedekte bunlar yoktur, onu geri yüklersen kalkar.
+- 1.15.0 defterin biçimini değiştirmedi. 1.15.0'da aldığın yedeği 1.14.0 açar; kendi yerlerini, sıralamalarını ve kapandı notlarını göstermez ama silmez. **1.13.0 ve öncesi, 1.14.0'da ve sonrasında aldığın yedeği açamaz.**
+- 1.13.0'da ya da daha önce aldığın yedek bu sürümde açılır ve yeni biçime çevrilerek yüklenir. O sürümlerden güncellediysen uygulama ilk açılışta defterini de çevirir; ziyaretlerin, isteklerin, notların, hedeflerin ve damga eşiğin değişmez. Çevirmeden önce eski dosyanın birebir kopyasını telefonda, uygulamanın kendi klasöründe saklar. Uygulamayı silersen bu kopya da silinir; yedeğin yerini tutmaz.
 
 ## Uygulamanın saklamadıkları
-Konumun saklanmaz, yalnızca uygulama açıkken bellekte durur. Süzgeçler, sıralama, ilçe seçimin, “Harita” görünümü, haritadaki yaklaşma, Harita sekmesinde seçtiğin il, Geziler'de açtığın ay ve Yol üstü seçimlerin uygulama kapanınca unutulur; yeniden açınca “Liste”, Geziler'de “Çizelge” gelir. Aramalardan yalnızca sonuç açtığın ya da arama tuşuna bastığın son 8'i telefonda kalır; Ara'daki “Temizle” ile silinir, yedek dosyasına girmez. Rotam'daki rotan telefonda kalır, uygulamayı kapatınca silinmez; ama yedeğe girmez ve uygulamayı silersen gider. Damgaların, istatistiğin, yıl özetin ve bir gezinin sayıları saklanmaz, defterinden hesaplanır; gezilerin, listelerin, hedeflerin ve damga eşiğin ise defterinle birlikte telefonda durur. Hesap, reklam ya da analitik yok; uygulamanın internet izni de yok.
+Konumun saklanmaz; tek istisna, kendi eklediğin yer için senin yazdığın noktadır. Telefondan alınan konum uygulama açıkken bellekte durur, kapanınca gider. Süzgeçler, “Sırala” seçimin, ilçe seçimin, “Harita” görünümü, haritadaki yaklaşma, Harita sekmesinde seçtiğin il, Geziler'de açtığın ay, kaydetmediğin yer formu, yarım kalan yarışma turu ve Yol üstü seçimlerin uygulama kapanınca unutulur; yeniden açınca “Liste”, Geziler'de “Çizelge” gelir. Aramalardan yalnızca sonuç açtığın ya da arama tuşuna bastığın son 8'i telefonda kalır; Ara'daki “Temizle” ile silinir, yedek dosyasına girmez. Rotam'daki rotan telefonda kalır, uygulamayı kapatınca silinmez; ama yedeğe girmez ve uygulamayı silersen gider. Yarışmadaki en iyi sonucun da öyledir. Damgaların, istatistiğin, yıl özetin ve bir gezinin sayıları saklanmaz, defterinden hesaplanır; gezilerin, listelerin, kendi yerlerin, sıralamaların, kapandı notların, hedeflerin ve damga eşiğin ise defterinle birlikte telefonda durur. Hesap, reklam ya da analitik yok; uygulamanın internet izni de yok.
 
 ## Sorun olursa
 - “Kaydedilemedi.” çubuğu çıkarsa “Yeniden dene”ye dokun; sürerse hemen yedek al.
-- Defterim'de “Kayıt dosyası okunamadı” uyarısı çıkarsa uygulamayı silme; eski dosya korunur. Durumu bildir. Uyarı “değişiklikler kaydedilmiyor” diye bitiyorsa Pasaport, İstatistik, yıl özeti, Geziler ve Listelerim de sayı yerine bu uyarıyı gösterir.
-- Defterim'de “Defter yeni biçime geçirilemedi…” uyarısı çıkarsa uygulamayı silme; kayıtların duruyor ama yaptığın değişiklikler kaydedilmez; gezi ve liste düğmeleri de çıkmaz. Uygulamayı kapatıp yeniden aç; uyarı sürerse bildir.
-- Konum gelmiyorsa telefonun Konum ayarının açık olduğuna ve izne bak; açık havada yeniden dene.
+- Defterim'de “Kayıt dosyası okunamadı” uyarısı çıkarsa uygulamayı silme; eski dosya korunur. Durumu bildir. Uyarı “değişiklikler kaydedilmiyor” diye bitiyorsa Pasaport, İstatistik, yıl özeti, Geziler, Listelerim ve Yarışma da yalnızca bu uyarıyı gösterir, Rotam değiştirilemez.
+- Defterim'de “Defter yeni biçime geçirilemedi…” uyarısı çıkarsa uygulamayı silme; kayıtların duruyor ama yaptığın değişiklikler kaydedilmez; gezi, liste, sıralama, kendi yer ve kapandı notu düğmeleri de çıkmaz. Uygulamayı kapatıp yeniden aç; uyarı sürerse bildir.
+- Konum gelmiyorsa telefonun Konum ayarının açık olduğuna ve izne bak; açık havada yeniden dene. Kendi yerini eklerken konum yerine koordinat da yapıştırabilirsin.
 - Haritalar açılmıyorsa telefonda Google Haritalar'ın kurulu olduğuna ve internetin açık olduğuna bak. Rotanın bağlantısı tarayıcıda açılırsa durakların bir kısmı gelmeyebilir; uygulamanın kurulu olması gerekir. “Başka harita uygulamasında aç” hiçbir şey açmıyorsa telefonda bu bağlantıyı açabilecek bir harita uygulaması yoktur.
 - Bir kaydın bilgisi yanlış ya da eskiyse o kaydın altındaki “Hata bildir”e dokun.
 - Uygulamadaki bir sorunda ne olduğunu, hangi ekranda olduğunu ve sürüm numarasını bir ekran görüntüsüyle bildir.

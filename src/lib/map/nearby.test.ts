@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { atlasByPlate } from '../../data/atlas/index.ts';
 import { nearbyRecords } from '../../data/atlas/nearby';
 import { unprojectPoint } from '../../data/provinceGeometry';
 import { toMapPoint, turkeyMap } from '../../data/turkeyMap';
@@ -20,7 +21,7 @@ const EXPECTED = [
 
 const itemsAround = (origin: Coordinates, radiusKm: number) =>
   toMapItems(
-    nearbyRecords(origin, radiusKm).map(({ entry }) => ({ ...entry.record, key: `${entry.type}:${entry.record.id}` })),
+    nearbyRecords(origin, radiusKm, atlasByPlate).map(({ entry }) => ({ ...entry.record, key: `${entry.type}:${entry.record.id}` })),
     ({ key }) => key,
   ).items;
 

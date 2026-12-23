@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App';
+import { atlasByPlate } from '../data/atlas/index.ts';
 import { REGIONS, provinces } from '../data/provinces';
 import { LOADING_STATE, readyState, type JournalState } from '../lib/journal/controller';
 import { journalEntries } from '../lib/journal/derived';
@@ -214,7 +215,7 @@ describe('ilin pasaport sayfası', () => {
 
   it('satırlar Gittiklerim sırasıyladır; ek bilgide tür ve tarih, sağda durum dairesi vardır', () => {
     const root = provincePage(27);
-    const expected = journalEntries(SAMPLE_JOURNAL).filter(({ plate }) => plate === 27);
+    const expected = journalEntries(SAMPLE_JOURNAL, atlasByPlate).filter(({ plate }) => plate === 27);
     expect(rows(root).map((row) => byTag(row, 'a')[0].attrs.href)).toEqual(expected.map(({ type, record }) => `#/il/27/${type}/${record.id}`));
     expect(rows(root)).toHaveLength(13);
     for (const [index, row] of rows(root).entries()) {

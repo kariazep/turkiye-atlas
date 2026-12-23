@@ -1,14 +1,18 @@
 // Atlas içeriği üzerinde saf arama yardımcıları. Kaynak diziler hiçbir zaman değiştirilmez.
 import { compareTr } from '../../lib/turkish.ts';
 import type { RecordType } from '../../lib/route.ts';
-import { atlasByPlate } from './index.ts';
-import type { AtlasFile, AtlasFood, AtlasPlace, AtlasVenue } from './types.ts';
+import type { AtlasFood, AtlasSource, Place, ProvinceRecords, Venue } from './types.ts';
 
 // Türüyle birlikte bulunan kayıt.
 export type AtlasRecordRef =
-  | { type: 'yer'; record: AtlasPlace }
+  | { type: 'yer'; record: Place }
   | { type: 'lezzet'; record: AtlasFood }
-  | { type: 'mekan'; record: AtlasVenue };
+  | { type: 'mekan'; record: Venue };
+
+// Kullanıcının eklediği kayıt mı (birleşik dizin, merged.ts).
+export function isOwnRecord(record: AtlasRecordRef['record']): boolean {
+  return 'own' in record && record.own === true;
+}
 
 export interface AtlasCounts {
   places: number;
@@ -18,12 +22,12 @@ export interface AtlasCounts {
 }
 
 // Plakanın atlas içeriği; içerik henüz yoksa undefined.
-export function getAtlas(plate: number, source: Readonly<Record<number, AtlasFile>> = atlasByPlate): AtlasFile | undefined {
+export function getAtlas<T extends ProvinceRecords>(plate: number, source: Readonly<Record<number, T>>): T | undefined {
   return Object.hasOwn(source, plate) ? source[plate] : undefined;
 }
 
 // Türe ve kimliğe göre kayıt bulur.
-export function findRecord(atlas: AtlasFile, type: RecordType, id: string): AtlasRecordRef | undefined {
+export function findRecord(atlas: ProvinceRecords, type: RecordType, id: string): AtlasRecordRef | undefined {
   switch (type) {
     case 'yer': {
       const record = atlas.places.find((item) => item.id === id);
@@ -44,8 +48,8 @@ export function findRecord(atlas: AtlasFile, type: RecordType, id: string): Atla
 export function locateRecord(
   type: RecordType,
   id: string,
-  source: Readonly<Record<number, AtlasFile>> = atlasByPlate,
-): { atlas: AtlasFile; record: AtlasRecordRef['record'] } | undefined {
+  source: AtlasSource,
+): { atlas: ProvinceRecords; record: AtlasRecordRef['record'] } | undefined {
   for (const atlas of Object.values(source)) {
     const found = findRecord(atlas, type, id);
     if (found) {
@@ -61,12 +65,17 @@ export function sortByName<T extends { name: string }>(items: readonly T[]): T[]
 }
 
 // Lezzetin yendiği mekânlar, ada göre sıralı.
-export function venuesForFood(atlas: AtlasFile, foodId: string): AtlasVenue[] {
+export function venuesForFood(atlas: ProvinceRecords, foodId: string): Venue[] {
   return sortByName(atlas.venues.filter((venue) => venue.foods.includes(foodId)));
 }
 
+// Kapanmamış olanları: "Nerede yenir" ve "Nereden alınır" bunları önerir; geçici kapalı olan kalır.
+export function openVenuesForFood(atlas: ProvinceRecords, foodId: string): Venue[] {
+  return venuesForFood(atlas, foodId).filter((venue) => venue.status !== 'kapandi');
+}
+
 // Mekânda yenen lezzetler, mekân kaydındaki sırayla; bilinmeyen kimlikler sessizce atlanır.
-export function foodsForVenue(atlas: AtlasFile, venue: AtlasVenue): AtlasFood[] {
+export function foodsForVenue(atlas: ProvinceRecords, venue: Venue): AtlasFood[] {
   const result: AtlasFood[] = [];
   for (const foodId of venue.foods) {
     const food = atlas.foods.find((item) => item.id === foodId);
@@ -77,7 +86,7 @@ export function foodsForVenue(atlas: AtlasFile, venue: AtlasVenue): AtlasFood[] 
   return result;
 }
 
-export function countRecords(atlas: AtlasFile): AtlasCounts {
+export function countRecords(atlas: ProvinceRecords): AtlasCounts {
   const places = atlas.places.length;
   const foods = atlas.foods.length;
   const venues = atlas.venues.length;

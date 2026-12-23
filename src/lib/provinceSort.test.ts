@@ -1,8 +1,11 @@
 // İl sayfasının sıralama ve ilçe seçenekleri: gerçek veriyle (Elazığ, Malatya, Tunceli) ve küçük örneklerle.
 import { describe, expect, it } from 'vitest';
+import { atlasByPlate } from '../data/atlas/index.ts';
 import { getAtlas, sortByName } from '../data/atlas/lookup';
+import { atlasFor } from '../data/atlas/merged';
 import type { AtlasFile, AtlasFood, AtlasPlace, AtlasVenue } from '../data/atlas/types';
 import {
+  PROVINCE_SORTS,
   activeSort,
   arrangeRecords,
   districtChoices,
@@ -12,9 +15,9 @@ import {
   type SectionGroup,
 } from './provinceSort';
 
-const ELAZIG = getAtlas(23) as AtlasFile;
-const MALATYA = getAtlas(44) as AtlasFile;
-const TUNCELI = getAtlas(62) as AtlasFile;
+const ELAZIG = getAtlas(23, atlasByPlate) as AtlasFile;
+const MALATYA = getAtlas(44, atlasByPlate) as AtlasFile;
+const TUNCELI = getAtlas(62, atlasByPlate) as AtlasFile;
 const CENTER = { lat: 38.6748, lon: 39.2225 };
 
 const ELAZIG_DISTRICTS = [
@@ -198,5 +201,31 @@ describe('dizme', () => {
     arrangeRecords(records, 'byDistance', CENTER);
     arrangeRecords(records, 'byKind', null);
     expect(records).toEqual(before);
+  });
+});
+
+describe('ilçesi yazılmamış kayıt', () => {
+  // Atlasta ilçe zorunludur; yalnızca kullanıcının eklediği yerde boş olabilir.
+  const { places } = atlasFor({
+    own: { 'yer:kmja3kb12': { name: 'Dedemin bağı', province: 23 }, 'yer:kmja3kb13': { name: 'Ağaçlı tepe', province: 23 } },
+  })[23];
+  const records = sectionRecords({ ...ELAZIG, places }, 'gezilecek');
+
+  it('ilçeye göre sırada düşmez: sonda, kendi başlığı altında ada göre dizilir', () => {
+    const groups = arrangeRecords(records, 'byDistrict', null);
+    expect(sizes(groups)).toEqual([...sizes(arrangeRecords(sectionRecords(ELAZIG, 'gezilecek'), 'byDistrict', null)), ['İlçesi yazılmamış', 2]]);
+    expect(namesOf(groups).at(-1)).toEqual(['Ağaçlı tepe', 'Dedemin bağı']);
+  });
+
+  it('hiçbir sıralama kayıt düşürmez', () => {
+    for (const sort of PROVINCE_SORTS) {
+      expect(arrangeRecords(records, sort, CENTER).flatMap(({ items }) => items), sort).toHaveLength(records.length);
+    }
+  });
+
+  it('ilçe seçeneklerinde yer almaz; yalnızca “Tümü”nde görünür', () => {
+    expect(districtChoices(records)).toEqual(districtChoices(sectionRecords(ELAZIG, 'gezilecek')));
+    expect(inDistrict(records, null)).toHaveLength(records.length);
+    expect(inDistrict(records, 'Merkez')).toEqual(inDistrict(sectionRecords(ELAZIG, 'gezilecek'), 'Merkez'));
   });
 });

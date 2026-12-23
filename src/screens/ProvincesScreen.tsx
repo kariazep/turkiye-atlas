@@ -1,4 +1,5 @@
 import { Screen, TopBar } from '../components/Screen';
+import { atlasByPlate } from '../data/atlas/index.ts';
 import { countRecords, getAtlas } from '../data/atlas/lookup';
 import { provinces, type Province } from '../data/provinces';
 import { provinceProgress } from '../lib/journal/derived';
@@ -11,8 +12,9 @@ import { appVersion } from '../lib/version';
 import { strings } from '../strings';
 
 // İçeriği olan ilde bölge ve kayıt sayısı (işaretli kayıt varsa "6/56"), olmayanda yalnızca bölge.
+// Yalnızca atlastan: paydası atlasın kayıt sayısıdır.
 function secondaryLine(province: Province, journal: Journal): string {
-  const atlas = getAtlas(province.plate);
+  const atlas = getAtlas(province.plate, atlasByPlate);
   if (!atlas) {
     return province.region;
   }

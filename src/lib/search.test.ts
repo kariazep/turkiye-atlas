@@ -18,7 +18,7 @@ import { searchAtlas, searchProvinceNames } from './searchCore';
 import { DEFAULT_ATLAS_FILTERS, isDefaultAtlasFilters, type AtlasFilters } from './searchFilters';
 import { compareTr } from './turkish';
 
-const atlas = getAtlas(23) as AtlasFile;
+const atlas = getAtlas(23, atlasByPlate) as AtlasFile;
 const TOTAL = atlas.places.length + atlas.foods.length + atlas.venues.length;
 // Elazığ verisine bağlı beklentiler için yalnızca Elazığ dosyasından oluşan kaynak; atlasa il eklendikçe değişmez.
 const ELAZIG_ONLY: AtlasSource = { 23: atlas };
@@ -29,9 +29,9 @@ const journal: Journal = addVisit(addVisit(EMPTY_JOURNAL, 'yer', KALE, '2026-10-
 
 const filters = (patch: Partial<AtlasFilters>): AtlasFilters => ({ ...DEFAULT_ATLAS_FILTERS, ...patch });
 // Bulunan kayıtların hepsi ve yalnızca adında geçenler, ada göre.
-const searchRecords = (query: string, used: AtlasFilters, from: Journal, source?: AtlasSource): RecordHit[] =>
+const searchRecords = (query: string, used: AtlasFilters, from: Journal, source: AtlasSource = atlasByPlate): RecordHit[] =>
   searchAtlas(query, used, from, 12, source).map(({ hit }) => hit);
-const searchByName = (query: string, used: AtlasFilters, from: Journal, source?: AtlasSource): RecordHit[] =>
+const searchByName = (query: string, used: AtlasFilters, from: Journal, source: AtlasSource = atlasByPlate): RecordHit[] =>
   searchAtlas(query, used, from, 12, source)
     .filter(({ match }) => match?.tier === 1)
     .map(({ hit }) => hit);
@@ -266,8 +266,8 @@ describe('il araması', () => {
 
 describe('süzgeç yardımcıları', () => {
   it('il süzgeci seçenekleri yalnızca atlas içeriği olan illerdir (şimdilik Elazığ)', () => {
-    expect(provinceFilterOptions().map((p) => p.plate)).toEqual(Object.keys(atlasByPlate).map(Number).sort((a, b) => a - b));
-    expect(provinceFilterOptions().map((p) => p.name)).toContain('Elazığ');
+    expect(provinceFilterOptions(atlasByPlate).map((p) => p.plate)).toEqual(Object.keys(atlasByPlate).map(Number).sort((a, b) => a - b));
+    expect(provinceFilterOptions(atlasByPlate).map((p) => p.name)).toContain('Elazığ');
     expect(provinceFilterOptions({})).toEqual([]);
   });
 

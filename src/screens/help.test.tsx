@@ -27,6 +27,18 @@ const FAQ: [question: string, answer: string][] = [
     'Damgam neden kayboldu?',
     'Damga saklanmaz, her seferinde defterinden hesaplanır. Eşiği yükselttiysen damga kalkabilir; eşiği eski sayısına döndürünce aynı tarihle geri gelir. O ilde bir ziyareti sildiysen de kalkabilir.',
   ],
+  [
+    'Eklediğim yer neden damgaya sayılmıyor?',
+    "Damga yalnızca atlastaki yer ve lezzetlerle kazanılır. “Gittim” dediğin kendi yerin Defterim'deki sayılara, haritaya, yıl özetine ve gezilerine girer; damgaya ve ilin ilerlemesine girmez.",
+  ],
+  [
+    'Konumum saklanıyor mu?',
+    'Konumun saklanmaz; tek istisna, kendi eklediğin yer için senin yazdığın noktadır. O nokta ancak formda “Kaydet”e basınca defterine yazılır ve yedeğe de girer.',
+  ],
+  [
+    'Yarışmadaki doğru yanıt neye göre?',
+    'Atlastaki kayıtlara göre: kayıt atlasta hangi ildeyse doğru yanıt odur, lezzetler tescilli olanlardan sorulur. Aynı lezzet başka illerde de bilinebilir.',
+  ],
   ['Mesafeler neden yoldakinden kısa?', 'Mesafeler kuş uçuşudur. Yol için kayıt sayfasındaki “Yol tarifi”ni kullan.'],
   [
     'Haritada neden sokaklar ve yollar yok?',
@@ -42,7 +54,7 @@ const FAQ: [question: string, answer: string][] = [
   ],
   [
     'Geziyi silersem kayıtlarım gider mi?',
-    'Hayır. Gezinin adı, notu ve rotası silinir; ziyaretlerin puanları ve notlarıyla yerinde kalır. Listeyi silince de yalnızca liste gider.',
+    'Hayır. Gezinin adı, notu ve rotası silinir; ziyaretlerin puanları ve notlarıyla yerinde kalır. Listeyi silince de yalnızca liste ve varsa sıralaması gider.',
   ],
   [
     'Hedefim yedeğe giriyor mu?',
@@ -139,7 +151,10 @@ describe('“Sık sorulanlar” ekranı', () => {
 });
 
 describe('kılavuzun tek kopyası', () => {
-  it('kılavuzun cümleleri strings.ts içinde yinelenmez', () => {
+  // Konum cümlesi bilerek ortaktır: uygulamada ve belgelerde birebir aynı yazar (privacyText.test.ts).
+  const SHARED = 'tek istisna, kendi eklediğin yer için senin yazdığın noktadır.';
+
+  it('kılavuzun cümleleri strings.ts içinde yinelenmez; tek istisna konum cümlesidir', () => {
     const source = stringsSource.replaceAll("\\'", "'");
     const sentences = guide
       .replace(/\*\*|`/g, '')
@@ -148,7 +163,7 @@ describe('kılavuzun tek kopyası', () => {
       .flatMap((line) => line.split(/(?<=[.:;]) /))
       .filter((text) => text.length > 40);
     expect(sentences.length).toBeGreaterThan(0);
-    expect(sentences.filter((text) => source.includes(text))).toEqual([]);
+    expect([...new Set(sentences.filter((text) => source.includes(text)))]).toEqual([SHARED]);
   });
 });
 

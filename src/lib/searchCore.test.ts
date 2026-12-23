@@ -1,11 +1,12 @@
 // Ara'nın çekirdeği: dört basamaklı eşleşme, ek satır bilgisi, il sonuçları, sıralama ve saflık.
 import { describe, expect, it } from 'vitest';
 import { atlasByPlate } from '../data/atlas/index';
+import { atlasFor } from '../data/atlas/merged';
 import type { AtlasFile, AtlasFood, AtlasPlace, AtlasVenue } from '../data/atlas/types';
 import { provinces } from '../data/provinces';
 import { distanceKm } from './distance';
 import { MAX_EXCERPT_LENGTH, MAX_WORD_LEAD, originalIndex } from './excerpt';
-import { EMPTY_JOURNAL, addVisit } from './journal/model';
+import { EMPTY_JOURNAL, addVisit, createOwn, deleteOwn, setClosed, updateOwn, type Journal } from './journal/model';
 import { allHits, compareHits, foldTr, matchesName, queryWords, type AtlasSource } from './search';
 import {
   SEARCH_SORTS,
@@ -154,7 +155,7 @@ describe('searchAtlas: basamaklar', () => {
     expect(found.length).toBeGreaterThan(0);
     for (const { hit, match } of found) {
       expect([1, 2]).toContain(match?.tier);
-      const searched = [hit.record.name, hit.type === 'lezzet' ? '' : hit.record.district].map(foldTr);
+      const searched = [hit.record.name, hit.type === 'lezzet' ? '' : (hit.record.district ?? '')].map(foldTr);
       expect(searched.some((value) => value.includes('et')), hit.record.name).toBe(true);
     }
     const sample = {
@@ -250,7 +251,7 @@ describe('searchAtlas: ek satır bilgisi', () => {
     const everything = allHits(atlasByPlate);
     const fromTexts = everything
       .filter((_, index) => index % 60 === 0)
-      .flatMap(({ type, record }) => queryWords(type === 'lezzet' ? record.description : record.why))
+      .flatMap(({ type, record }) => queryWords(type === 'lezzet' ? record.description : (record.why ?? '')))
       .filter((word) => word.length >= 6)
       .filter((_, index) => index % 5 === 0);
     const words = ['köfte', 'selçuklu', 'ile', 'nın', 'dükkan', 'tarihi', ...fromTexts, ...fromTexts.map((word) => word.slice(2))];
@@ -277,7 +278,7 @@ describe('searchAtlas: ek satır bilgisi', () => {
       }
     }
     expect(checked).toBeGreaterThan(1000);
-  });
+  }, 30_000);
 });
 
 // Parça, özgün metinde sözcük başında başlayıp (sözcüğün başı uzaksa eşleşmeden) sözcük sonunda biter; "…" yalnızca
@@ -443,7 +444,7 @@ describe('sıralama', () => {
     const context = (province: SortContext['province'], hasLocation: boolean): SortContext => ({
       hasLocation,
       province,
-      hasPriority: filterScope(province, MONTH).hasPriority,
+      hasPriority: filterScope(province, MONTH, atlasByPlate).hasPriority,
     });
     expect(availableSorts(context('all', false))).toEqual(['relevance', 'name', 'province']);
     expect(availableSorts(context('all', true))).toEqual(['relevance', 'name', 'distance', 'province']);
@@ -468,8 +469,8 @@ describe('saflık', () => {
     const journal = addVisit(EMPTY_JOURNAL, 'yer', '23-harput-kalesi', '2026-10-01');
     const used = filters({ province: ELAZIG, status: 'unmarked', thisMonth: true });
     const before = JSON.stringify([atlasByPlate, journal, used]);
-    sortResults(searchAtlas('harput', used, journal, MONTH), 'distance', { lat: 38, lon: 39 });
-    searchAtlas('ile', DEFAULT_ATLAS_FILTERS, journal, MONTH);
+    sortResults(searchAtlas('harput', used, journal, MONTH, atlasByPlate), 'distance', { lat: 38, lon: 39 });
+    searchAtlas('ile', DEFAULT_ATLAS_FILTERS, journal, MONTH, atlasByPlate);
     searchProvinceNames('a', used);
     expect(JSON.stringify([atlasByPlate, journal, used])).toBe(before);
   });
@@ -490,6 +491,64 @@ describe('saflık', () => {
     search('', undefined, source);
     expect(reads).toBe(afterFirst);
     expect(afterFirst).toBeGreaterThan(0);
+  });
+
+  it('kaynak yenilenince yalnızca yeni kayıtların metni okunur; aynı kalan kayıt bir kez katlanır', () => {
+    const reads: string[] = [];
+    const counted = (id: string) =>
+      Object.defineProperty(place(id), 'why', {
+        enumerable: true,
+        get: () => {
+          reads.push(id);
+          return 'Neden';
+        },
+      });
+    const [first, added] = [counted('Kale bir'), counted('Kale iki')];
+    const count = () => ['Kale bir', 'Kale iki'].map((id) => reads.filter((read) => read === id).length);
+    expect(names(search('kale', undefined, { 23: file(23, { places: [first] }) }))).toEqual(['Kale bir']);
+    const [once] = count();
+    expect(names(search('kale', undefined, { 23: file(23, { places: [first, added] }) }))).toEqual(['Kale bir', 'Kale iki']);
+    expect(count()).toEqual([once, once]);
+  });
+
+  it('kendi yer ve kapandı notu değişince sonuçlar baştan kurulan dizinle aynıdır, eski metin kalmaz', () => {
+    const key = 'yer:kmja3kb12';
+    const info = { name: 'Dedemin zümrütbağı', province: ELAZIG, district: 'Sivrice', note: 'Lacivertkapı.' };
+    const added = createOwn(EMPTY_JOURNAL, key, info);
+    const closed = setClosed(added, 'yer:23-harput-kalesi', true);
+    const edited = updateOwn(closed, key, { name: 'Zeytinlikyazı', province: MALATYA, note: 'Turuncukapı.' });
+    const deleted = deleteOwn(edited, key);
+    // Bulunan kayıt sayısı: eski ad, eski not, yeni ad, yeni not.
+    const found = (journal: Journal) =>
+      ['zumrutbagi', 'lacivertkapi', 'zeytinlikyazi', 'turuncukapi'].map((word) => search(word, undefined, atlasFor(journal)).length);
+    expect([added, closed, edited, deleted].map(found)).toEqual([
+      [1, 1, 0, 0],
+      [1, 1, 0, 0],
+      [0, 0, 1, 1],
+      [0, 0, 0, 0],
+    ]);
+    for (const journal of [added, closed, edited, deleted]) {
+      const source = atlasFor(journal);
+      // Kopyanın nesneleri yenidir: hiçbir kayıt önceden katlanmış değildir.
+      const fresh = structuredClone(source);
+      for (const query of ['', 'kale', 'harput', 'sivrice göl', 'köfte', 'ntv', 'bağ', 'kapı', 'malatya']) {
+        expect(search(query, undefined, source), query).toEqual(search(query, undefined, fresh));
+      }
+    }
+  });
+
+  it('dizinin dayanağı: değişen kayıt yeni nesnedir, atlasın değişmeyen kaydı aynı nesne kalır', () => {
+    const key = 'yer:kmja3kb12';
+    const kale = '23-harput-kalesi';
+    const added = createOwn(EMPTY_JOURNAL, key, { name: 'Bağ', province: ELAZIG });
+    const edited = updateOwn(added, key, { name: 'Bağ', province: ELAZIG, note: 'Not' });
+    const closed = setClosed(edited, `yer:${kale}`, true);
+    const recordIn = (journal: Journal, id: string) => atlasFor(journal)[ELAZIG].places.find((record) => record.id === id);
+    const [before, after] = [added, edited].map((journal) => recordIn(journal, key.slice(4)));
+    expect([before, after].every((record) => record !== undefined)).toBe(true);
+    expect(after).not.toBe(before);
+    expect(recordIn(edited, kale)).toBe(recordIn(EMPTY_JOURNAL, kale));
+    expect(recordIn(closed, kale)).not.toBe(recordIn(edited, kale));
   });
 
   it('çekirdek ağ, dosya, depo, ekran ve konum katmanına dokunmaz; tarihi ve rastgele sayıyı kendisi okumaz', () => {

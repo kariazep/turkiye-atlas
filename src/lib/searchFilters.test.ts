@@ -1,6 +1,7 @@
 // Ara'nın süzgeçleri: eşleşme, kapsam verisi, görünürlük ve süzgeç değişikliği.
 import { describe, expect, it } from 'vitest';
 import { atlasByPlate } from '../data/atlas/index';
+import { atlasFor } from '../data/atlas/merged';
 import {
   FOOD_CATEGORIES,
   PLACE_KINDS,
@@ -10,7 +11,7 @@ import {
   type AtlasVenue,
 } from '../data/atlas/types';
 import { EMPTY_JOURNAL, addVisit } from './journal/model';
-import { KIND_FILTERS, allHits, type AtlasSource, type ProvinceFilter } from './search';
+import { KIND_FILTERS, allHits, type AtlasSource, type ProvinceFilter, type RecordHit } from './search';
 import {
   DEFAULT_ATLAS_FILTERS,
   PRACTICAL_FILTERS,
@@ -188,10 +189,10 @@ describe('varsayılan denetimi', () => {
 describe('filterScope', () => {
   it('Aralık: Bu ay ve Ücretsiz yalnızca Tüm iller ve Elazığ kapsamında eşleşir', () => {
     for (const province of ['all', ELAZIG] as const) {
-      const scope = filterScope(province, 12);
+      const scope = filterScope(province, 12, atlasByPlate);
       expect(scope.visible.all.practical).toEqual(['thisMonth', 'free']);
     }
-    const malatya = filterScope(MALATYA, 12).visible.all;
+    const malatya = filterScope(MALATYA, 12, atlasByPlate).visible.all;
     expect(malatya.practical).toEqual([]);
     expect(malatya.practicalCount).toBe(0);
   });
@@ -199,7 +200,7 @@ describe('filterScope', () => {
   it('Bu ay yalnızca seçili türde eşleşen kayıt varken görünür', () => {
     for (const province of ['all', ELAZIG] as const) {
       const shownIn = (month: number) => {
-        const { visible } = filterScope(province, month);
+        const { visible } = filterScope(province, month, atlasByPlate);
         return KIND_FILTERS.filter((kind) => visible[kind].practical.includes('thisMonth'));
       };
       // Aralık'ta yalnızca yer, Eylül'de yalnızca lezzet, Temmuz'da ikisi de vardır.
@@ -211,7 +212,7 @@ describe('filterScope', () => {
 
   it('bilgisi yazılı kayıtlar seçili türe göre sayılır', () => {
     for (const province of ['all', ELAZIG] as const) {
-      const { visible } = filterScope(province, 12);
+      const { visible } = filterScope(province, 12, atlasByPlate);
       expect(Object.fromEntries(KIND_FILTERS.map((kind) => [kind, visible[kind].practicalCount]))).toEqual(
         REAL.practicalCounts,
       );
@@ -232,7 +233,7 @@ describe('filterScope', () => {
   });
 
   it('Temmuz: Bu ay Elazığ’da altı kayıt bulur', () => {
-    expect(filterScope(ELAZIG, 7).visible.all.practical).toContain('thisMonth');
+    expect(filterScope(ELAZIG, 7, atlasByPlate).visible.all.practical).toContain('thisMonth');
     const found = allHits(atlasByPlate)
       .filter((hit) => matchesFilters(hit, filters({ province: ELAZIG, thisMonth: true }), EMPTY_JOURNAL, 7))
       .map((hit) => hit.record.name);
@@ -264,7 +265,7 @@ describe('filterScope', () => {
     for (const kind of KIND_FILTERS) {
       expect(filterScope('all', 1, sample).visible[kind].districts).toEqual([]);
     }
-    const tunceli = filterScope(TUNCELI, 1).visible.all.districts;
+    const tunceli = filterScope(TUNCELI, 1, atlasByPlate).visible.all.districts;
     expect(tunceli.filter((district) => district.startsWith('Merkez'))).toEqual(REAL.tunceliDistricts);
   });
 
@@ -273,8 +274,8 @@ describe('filterScope', () => {
     expect([...elazig.visible.yer.placeKinds].sort()).toEqual(['gol', 'kale', 'muze']);
     expect([...elazig.visible.lezzet.foodCategories].sort()).toEqual(['corba', 'yemek']);
     expect(filterScope(44, 1, SAMPLE).visible.yer.placeKinds).toEqual(['kale']);
-    expect(filterScope(ELAZIG, 1).hasPriority).toBe(true);
-    expect(filterScope(MALATYA, 1).hasPriority).toBe(false);
+    expect(filterScope(ELAZIG, 1, atlasByPlate).hasPriority).toBe(true);
+    expect(filterScope(MALATYA, 1, atlasByPlate).hasPriority).toBe(false);
     expect(filterScope(99, 1, SAMPLE).visible.yer).toMatchObject({ districts: [], placeKinds: [], practicalCount: 0 });
   });
 
@@ -338,7 +339,7 @@ describe('görünen seçenekler', () => {
     for (const type of ['menşe', 'mahreç', 'geleneksel'] as const) {
       expect(registrationsOf(food('a', { registered: true, registrationType: type }))).toEqual(['registered', type]);
     }
-    expect(filterScope('all', 12).visible.all.registrations).toEqual(['registered', 'menşe', 'mahreç', 'unregistered']);
+    expect(filterScope('all', 12, atlasByPlate).visible.all.registrations).toEqual(['registered', 'menşe', 'mahreç', 'unregistered']);
   });
 
   // Kural iki yönlü sınanır: görünen boş sonuç vermez, kayıt bulacak olan gizlenmez.
@@ -349,9 +350,9 @@ describe('görünen seçenekler', () => {
     let shownCount = 0;
     for (const province of provinceOptions) {
       const hits = everything.filter(({ plate }) => province === 'all' || plate === province);
-      const districts = [...new Set(hits.flatMap((hit) => (hit.type === 'lezzet' ? [] : [hit.record.district])))];
+      const districts = [...new Set(hits.flatMap((hit) => (hit.type === 'lezzet' ? [] : (hit.record.district ?? []))))];
       for (let month = 1; month <= 12; month += 1) {
-        const scope = filterScope(province, month);
+        const scope = filterScope(province, month, atlasByPlate);
         for (const kind of KIND_FILTERS) {
           const shown = scope.visible[kind];
           const candidates: [Partial<AtlasFilters>, boolean][] = [
@@ -402,7 +403,7 @@ describe('changeFilter', () => {
   const noPractical = { thisMonth: false, free: false, museumCard: false, kids: false, accessible: false };
 
   it('il değişince ilçe aynı adla yeni ilde olsa da sıfırlanır', () => {
-    const real = changeFilter(filters({ province: ELAZIG, district: 'Merkez' }), 'province', MALATYA, 12);
+    const real = changeFilter(filters({ province: ELAZIG, district: 'Merkez' }), 'province', MALATYA, 12, atlasByPlate);
     expect(real).toEqual(filters({ province: MALATYA }));
     expect(change(filters({ province: 23, district: 'Merkez' }), 'province', 44).district).toBe('all');
     expect(change(filters({ province: 23, district: 'Merkez' }), 'province', 'all').district).toBe('all');
@@ -457,7 +458,7 @@ describe('changeFilter', () => {
     expect(turn({ registration: 'unregistered' }, 'lezzet').registration).toBe('unregistered');
     // Gerçek veri: Aralık'ta Elazığ'da mevsimi gelen lezzet yok.
     const real = filters({ province: ELAZIG, thisMonth: true });
-    expect(changeFilter(real, 'kind', 'lezzet', 12)).toEqual(filters({ province: ELAZIG, kind: 'lezzet' }));
+    expect(changeFilter(real, 'kind', 'lezzet', 12, atlasByPlate)).toEqual(filters({ province: ELAZIG, kind: 'lezzet' }));
   });
 
   it('tür değişince yer türü ve lezzet türü sıfırlanır', () => {
@@ -516,5 +517,27 @@ describe('changeFilter', () => {
     const active = filters({ province: 23, thisMonth: true });
     expect(dropHiddenFilters(active, filterScope(23, 12, SAMPLE))).toBe(active);
     expect(dropHiddenFilters(active, filterScope(23, 1, SAMPLE))).toEqual(filters({ province: 23 }));
+  });
+});
+
+describe('kendi eklediğin yer', () => {
+  const source = atlasFor({ own: { 'yer:kmja3kb12': { name: 'Dedemin bağı', province: 23, district: 'Arıcak' } } });
+  const hit = allHits(source).find(({ record }) => record.id === 'kmja3kb12') as RecordHit;
+
+  it('tescil ve pratik süzgeçlerin hiçbirine uymaz; kapsamın mevsim ve pratik bilgisini değiştirmez', () => {
+    const matches = (patch: Partial<AtlasFilters>) => matchesFilters(hit, { ...DEFAULT_ATLAS_FILTERS, ...patch }, EMPTY_JOURNAL, 7);
+    expect(matches({ province: 23, district: 'Arıcak', kind: 'yer', placeKind: 'diger', status: 'unmarked' })).toBe(true);
+    expect(REGISTRATION_OPTIONS.filter((registration) => matches({ registration }))).toEqual([]);
+    expect(PRACTICAL_FILTERS.filter((filter) => matches({ [filter]: true }))).toEqual([]);
+    const [merged, atlasOnly] = [source, atlasByPlate].map((used) => filterScope(23, 7, used).visible.yer);
+    expect({ ...merged, districts: [], placeKinds: [] }).toEqual({ ...atlasOnly, districts: [], placeKinds: [] });
+    expect(merged.districts).toContain('Arıcak');
+    expect(atlasOnly.districts).not.toContain('Arıcak');
+  });
+
+  it('yalnızca kendi yerinin ilçesi seçilince süzgeç bırakılmaz', () => {
+    const inProvince = { ...DEFAULT_ATLAS_FILTERS, province: 23, kind: 'yer' as const };
+    expect(changeFilter(inProvince, 'district', 'Arıcak', 7, source).district).toBe('Arıcak');
+    expect(changeFilter(inProvince, 'district', 'Arıcak', 7, atlasByPlate).district).toBe('all');
   });
 });

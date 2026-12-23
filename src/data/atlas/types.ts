@@ -270,6 +270,41 @@ export interface AtlasFile {
   buys?: AtlasBuy[];
 }
 
+// Birleşik dizinin kaydı (merged.ts): atlasın kaydı ya da kullanıcının eklediği yer. Kendi yerinin ilçesi, konumu ve notu
+// (why) olmayabilir; kaynağı ve doğrulama tarihi hiç yoktur.
+interface OwnFields {
+  // Yalnızca kullanıcının eklediği kayıtta.
+  own?: true;
+  district?: string;
+  // İkisi birlikte sayı ya da ikisi birlikte null.
+  lat: number | null;
+  lon: number | null;
+  why?: string;
+  sources?: string[];
+  verifiedOn?: string;
+  // Kullanıcının kapandı notu; yanında status 'kapandi' yazar. Atlasın kendi "Kapandı"sında yoktur.
+  userClosed?: true;
+}
+
+export interface Place extends Omit<AtlasPlace, keyof OwnFields>, OwnFields {}
+
+export interface Venue extends Omit<AtlasVenue, keyof OwnFields | 'address'>, OwnFields {
+  address?: string;
+}
+
+// Bir ilin kayıtları, kendi yerlerinle birlikte. İçerik dosyası (AtlasFile) da bu biçime uyar.
+export interface ProvinceRecords extends Omit<AtlasFile, 'places' | 'venues'> {
+  readonly places: readonly Place[];
+  readonly venues: readonly Venue[];
+}
+
+// Plaka → ilin kayıtları: atlasın kendisi (atlasByPlate) ya da birleşik dizin (atlasFor).
+export type AtlasSource = Readonly<Record<number, ProvinceRecords>>;
+
+// Yalnızca atlasın kendisi. Kendi yerini saymaması gereken hesaplar (damga, "3/27", oranlar, günün kaydı, yarışma) bunu
+// ister: birleşik dizin bu türe uymaz, yanlışlıkla verilirse derleme düşer.
+export type AtlasFiles = Readonly<Record<number, AtlasFile>>;
+
 export interface AtlasValidationResult {
   errors: string[];
   warnings: string[];

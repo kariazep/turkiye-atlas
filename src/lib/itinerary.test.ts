@@ -1,5 +1,6 @@
 // Rotanın sıralaması, uzaklıkları ve bağlantı bölümleri. Kesin hesap, bütün sıraları deneyen karşılaştırmayla sınanır.
 import { describe, expect, it } from 'vitest';
+import { atlasByPlate } from '../data/atlas/index.ts';
 import { stopIndex, stopsOf } from '../data/atlas/stops';
 import { distanceKm, formatDistance, type Coordinates } from './distance';
 import { EXACT_STOPS, legsOf, linkParts, orderStops, totalKm, type RoutePoint } from './itinerary';
@@ -44,11 +45,11 @@ function greedy(stops: readonly RoutePoint[], origin: Coordinates | null): Route
 
 describe('örnek rota', () => {
   it('ilk durak yerinde kalır; ötekiler hangi sırayla eklenirse eklensin en kısa sıra aynıdır', () => {
-    const [first, ...others] = stopsOf(FROM_FIRST);
+    const [first, ...others] = stopsOf(FROM_FIRST, atlasByPlate);
     for (const rest of permutations(others)) {
       expect(keys(orderStops([first, ...rest], null))).toEqual(FROM_FIRST);
     }
-    const ordered = stopsOf(FROM_FIRST);
+    const ordered = stopsOf(FROM_FIRST, atlasByPlate);
     expect(legsOf(ordered).map((leg) => leg && formatDistance(leg))).toEqual([null, '4,2 km', '46,3 km', '66,7 km', '53,5 km', '32,9 km']);
     expect(totalKm(ordered)).toBeCloseTo(203.6, 1);
   });
@@ -56,9 +57,9 @@ describe('örnek rota', () => {
   it('bulunulan yerden: sıra konuma göre kurulur, toplam ilk durağa olan uzaklığı saymaz', () => {
     const next = seeded(5);
     for (let time = 0; time < 20; time += 1) {
-      expect(keys(orderStops(shuffled(stopsOf(FROM_FIRST), next), CENTER))).toEqual(FROM_CENTER);
+      expect(keys(orderStops(shuffled(stopsOf(FROM_FIRST, atlasByPlate), next), CENTER))).toEqual(FROM_CENTER);
     }
-    const ordered = stopsOf(FROM_CENTER);
+    const ordered = stopsOf(FROM_CENTER, atlasByPlate);
     expect(totalKm(ordered)).toBeCloseTo(164.3, 1);
     expect(distanceKm(CENTER, ordered[0])).toBeCloseTo(42.9, 1);
   });
@@ -126,7 +127,7 @@ describe('uzun rota', () => {
   });
 
   it('30 gerçek durakta ve kesin hesabın sınırında kısa sürer', () => {
-    const all = [...stopIndex().values()];
+    const all = [...stopIndex(atlasByPlate).values()];
     const pick = (count: number) => Array.from({ length: count }, (_, index) => all[index * 37]);
     const median = (stops: readonly RoutePoint[]) => {
       const times = Array.from({ length: 9 }, () => {
@@ -143,7 +144,7 @@ describe('uzun rota', () => {
 
 describe('kısa ve boş rota', () => {
   it('durak yokken ve tek durakta sıralanacak bir şey yoktur; verilen dizi değişmez', () => {
-    const [one, two] = stopsOf(FROM_FIRST);
+    const [one, two] = stopsOf(FROM_FIRST, atlasByPlate);
     expect(orderStops([], CENTER)).toEqual([]);
     expect(orderStops([], null)).toEqual([]);
     expect(orderStops([one], CENTER)).toEqual([one]);

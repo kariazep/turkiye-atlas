@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { atlasByPlate } from '../../data/atlas/index.ts';
 import { getAtlas } from '../../data/atlas/lookup';
 import type { AtlasFile } from '../../data/atlas/types';
 import { markedCount, progressPercent } from '../progress';
@@ -23,7 +24,7 @@ import {
 } from './model';
 import { createJournalStorage, createMemoryAdapter } from './storage';
 
-const elazig = getAtlas(23) as AtlasFile;
+const elazig = getAtlas(23, atlasByPlate) as AtlasFile;
 const source: AtlasSource = { 23: elazig };
 
 function journalOf(entries: [type: 'yer' | 'lezzet' | 'mekan', id: string, date: string][]): Journal {
@@ -67,7 +68,7 @@ describe('genel sayaçlar', () => {
   });
 
   it('gerçek atlas kaynağıyla varsayılan çalışır', () => {
-    expect(journalCounters(sample)).toEqual({ places: 2, foods: 1, venues: 1, provinces: 1, wishes: 0 });
+    expect(journalCounters(sample, atlasByPlate)).toEqual({ places: 2, foods: 1, venues: 1, provinces: 1, wishes: 0 });
   });
 });
 
@@ -84,7 +85,7 @@ describe('haritada boyanan iller', () => {
 
   it('hiç işaret yokken boş', () => {
     expect(visitedProvincePlates(EMPTY_JOURNAL, twoProvinces).size).toBe(0);
-    expect(visitedProvincePlates(EMPTY_JOURNAL).size).toBe(0);
+    expect(visitedProvincePlates(EMPTY_JOURNAL, atlasByPlate).size).toBe(0);
   });
 
   it('bir il: aynı ilde birden çok işaret tek il sayılır; her kayıt türü ili boyar', () => {
@@ -103,7 +104,7 @@ describe('haritada boyanan iller', () => {
     expect([...visitedProvincePlates(journal, twoProvinces)].sort((a, b) => a - b)).toEqual([6, 23]);
     // Varsayılan kaynak gerçek atlastır; sahte kimlik (06-sahte-yer) gerçek atlasta yoktur, o işaret sayılmaz.
     // Ankara'ya gerçek içerik gelse de bu beklenti değişmez: il, plakadan değil işaretli kaydın kimliğinden bulunur.
-    expect([...visitedProvincePlates(journal)]).toEqual([23]);
+    expect([...visitedProvincePlates(journal, atlasByPlate)]).toEqual([23]);
   });
 
   it('işaret kaldırılınca küme küçülür', () => {

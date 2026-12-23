@@ -1,14 +1,13 @@
 // Aramanın ortak parçaları: süzgeç değerleri, Türkçe katlama, ad eşleşmesi, kayıtların listesi ve ada göre sıra.
 // Saf işlevlerdir. Aramanın kendisi searchCore.ts'te, süzgeçler searchFilters.ts'tedir.
-import { atlasByPlate } from '../data/atlas/index.ts';
-import type { AtlasFile, AtlasFood, AtlasPlace, AtlasVenue } from '../data/atlas/types.ts';
+import type { AtlasFood, AtlasSource, Place, Venue } from '../data/atlas/types.ts';
 import { provinces as allProvinces, type Province } from '../data/provinces';
 import { RECORD_TYPES, type RecordType } from './route';
 import { compareTr, foldTr } from './turkish';
 
 export { foldTr };
 
-export type AtlasSource = Readonly<Record<number, AtlasFile>>;
+export type { AtlasSource };
 
 // İl süzgeci: hepsi ya da tek plaka.
 export type ProvinceFilter = 'all' | number;
@@ -22,9 +21,9 @@ export const KIND_FILTERS: readonly KindFilter[] = ['all', ...RECORD_TYPES];
 
 // Türüyle ve iliyle birlikte bulunan kayıt.
 export type RecordHit =
-  | { type: 'yer'; plate: number; record: AtlasPlace }
+  | { type: 'yer'; plate: number; record: Place }
   | { type: 'lezzet'; plate: number; record: AtlasFood }
-  | { type: 'mekan'; plate: number; record: AtlasVenue };
+  | { type: 'mekan'; plate: number; record: Venue };
 
 // Sorguyu katlanmış kelimelere böler; boş sorgu boş dizi verir.
 export function queryWords(query: string): string[] {
@@ -43,7 +42,7 @@ export function matchesName(name: string, words: readonly string[]): boolean {
 
 // İl süzgecinin seçenekleri: yalnızca atlas içeriği olan iller, plaka sırasıyla.
 export function provinceFilterOptions(
-  source: AtlasSource = atlasByPlate,
+  source: AtlasSource,
   provinceList: readonly Province[] = allProvinces,
 ): Province[] {
   return provinceList.filter((province) => Object.hasOwn(source, province.plate));

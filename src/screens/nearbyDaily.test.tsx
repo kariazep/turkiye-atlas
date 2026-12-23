@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { mount, page } from './dom.testHelper';
 import { MarkSheetActionsContext } from '../components/markSheetContext';
+import { atlasByPlate } from '../data/atlas/index.ts';
 import { nearbyRecords } from '../data/atlas/nearby';
 import { provinces } from '../data/provinces';
 import * as discover from '../lib/discover';
@@ -39,9 +40,9 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-const daily = (day = TODAY) => discover.recordOfTheDay(day) as DiscoverRecord;
+const daily = (day = TODAY) => discover.recordOfTheDay(day, atlasByPlate) as DiscoverRecord;
 const [firstPlace, firstFood] = (['yer', 'lezzet'] as const).map(
-  (type) => discover.discoverCandidates().find((item) => item.type === type) as DiscoverRecord,
+  (type) => discover.discoverCandidates(atlasByPlate).find((item) => item.type === type) as DiscoverRecord,
 );
 
 const tree = (location: LocationState, journal: Journal = EMPTY_JOURNAL) => (
@@ -133,7 +134,7 @@ describe('Yakınımda: günün kaydı', () => {
   });
 
   it('sonuç sayısına ve duyuru bölgesine girmez', () => {
-    const count = nearbyRecords(CENTER, 20).length;
+    const count = nearbyRecords(CENTER, 20, atlasByPlate).length;
     const [region, ...others] = descendants(parseMarkup(draw())).filter((item) => item.attrs['aria-live'] !== undefined);
     expect(others).toEqual([]);
     expect(textOf(region)).toBe(`20 KM İÇİNDE ${count} KAYIT`);

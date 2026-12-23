@@ -3,6 +3,7 @@ import { getTrip } from '../lib/journal/model';
 import { useEditableJournal, useJournal, useReadableJournal } from '../lib/journal/react';
 import { useLocation } from '../lib/location/react';
 import { EMPTY_ROUTE } from '../lib/prefs/savedRoute';
+import { useAtlas } from '../lib/useAtlas';
 import { strings } from '../strings';
 import { RouteEditor } from './itinerary/RouteEditor';
 import { routeContext } from './itinerary/routeContext';
@@ -15,6 +16,7 @@ export function TripRouteScreen({ id }: { id: string }) {
   const { setTripRoute } = useJournal();
   const editable = useEditableJournal();
   const { position } = useLocation();
+  const source = useAtlas();
   if (!journal) {
     return (
       <UnnamedTrip>
@@ -37,7 +39,7 @@ export function TripRouteScreen({ id }: { id: string }) {
       mapId={`gezi ${id}`}
       ready
       route={route}
-      context={routeContext(position)}
+      context={routeContext(position, source)}
       // Durağı kalmayan rotayı setTripRoute siler; gezi durur.
       onEdit={editable ? (edit) => setTripRoute(id, edit(route)) : undefined}
     />

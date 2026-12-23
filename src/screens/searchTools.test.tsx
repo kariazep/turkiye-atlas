@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { FakeNode, browserBack, enterAddress, mount, page } from './dom.testHelper';
 import { chipClass } from '../components/Chip';
 import { selectedFilters } from '../components/filterText';
+import { atlasByPlate } from '../data/atlas/index.ts';
 import { provinces } from '../data/provinces';
 import { distanceKm, formatDistance } from '../lib/distance';
 import { readyState } from '../lib/journal/controller';
@@ -203,7 +204,7 @@ const input = () => page.querySelector('input') as FakeNode;
 const isFocused = (node: FakeNode | null) => page.activeElement === node;
 
 const expected = (query: string, patch: Partial<AtlasFilters> = {}) =>
-  searchAtlas(query, filtersOf(patch), EMPTY_JOURNAL, 12);
+  searchAtlas(query, filtersOf(patch), EMPTY_JOURNAL, 12, atlasByPlate);
 
 describe('düzen ve araç satırı', () => {
   it('sırası: başlık, arama kutusu, “Süzgeçler”, “Sırala”, seçili süzgeçler, sonuçlar', () => {

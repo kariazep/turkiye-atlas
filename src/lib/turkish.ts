@@ -18,6 +18,11 @@ export function toUpperTr(value: string): string {
   return value.toLocaleUpperCase(TR_LOCALE);
 }
 
+// Türkçe kurala göre küçük harfe çevirir: İ → i, I → ı.
+export function toLowerTr(value: string): string {
+  return value.toLocaleLowerCase(TR_LOCALE);
+}
+
 // Karşılaştırma için katlanmış biçim. Türkçe kurala göre küçük harfe çevrilir (İ → i, I → ı), sonra ı → i;
 // böylece i, İ, ı, I aynı sayılır. Ayrıca ç, ğ, ö, ş, ü ve şapkalı â, î, û düz harfe iner (telefonda
 // "kofte" yazan "köfte"yi bulsun); kesme işaretleri atılır ("Amca'nın" → "amcanin"); baştaki ve sondaki
@@ -145,6 +150,14 @@ export function yearLocative(year: number): string {
 export function yearGenitive(year: number): string {
   // 2000 "iki bin"in, 1900 ve 2100 "yüz"ün.
   return `${year}'${digitSuffix(year, GENITIVE) ?? (year % 1000 === 0 ? 'in' : 'ün')}`;
+}
+
+// Yer adını bulunma ekiyle yazar: "Malatya'da", "Muş'ta", "Kilis'te". Ek, son ünlüye ve son harfin sertliğine göredir.
+export function placeLocative(name: string): string {
+  const folded = name.toLocaleLowerCase(TR_LOCALE);
+  const lastVowel = /([aâıioöuüe])[^aâıioöuüe]*$/.exec(folded)?.[1] ?? 'e';
+  const hard = /[fstkçşhp]$/.test(folded);
+  return `${name}'${hard ? 't' : 'd'}${/[aâıou]/.test(lastVowel) ? 'a' : 'e'}`;
 }
 
 // Rakamla yazılan sayıyı (0–999) iyelik ekiyle yazar: 2 → "2'si", 4 → "4'ü", 0 → "0'ı", 120 → "120'si", 500 → "500'ü".

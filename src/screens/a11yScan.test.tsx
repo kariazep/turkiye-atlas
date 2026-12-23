@@ -9,6 +9,7 @@ import { IntroProvider } from '../components/Intro';
 import { DeleteVisit, MarkSheetProvider } from '../components/MarkSheet';
 import type { SheetTarget } from '../components/markSheetLogic';
 import { RecordRow } from '../components/RecordRow';
+import { atlasByPlate } from '../data/atlas/index.ts';
 import { getAtlas, venuesForFood } from '../data/atlas/lookup';
 import { stopIndex } from '../data/atlas/stops';
 import type { AtlasFile } from '../data/atlas/types';
@@ -21,16 +22,22 @@ import { JournalProvider } from '../lib/journal/react';
 import { SAMPLE_JOURNAL, SAMPLE_TRIP_IDS, SAMPLE_TRIP_JOURNAL, journalWith, visitsOf } from '../lib/journal/sampleJournal.testHelper';
 import type { MonthId } from '../lib/journal/tripCalendar';
 import { JournalViewProvider, createJournalViewStore } from '../lib/journalViewState';
-import { IDLE_STATE, type LocationState } from '../lib/location/controller';
+import { IDLE_STATE, createLocationController, type LocationState } from '../lib/location/controller';
+import { LocationSourceError } from '../lib/location/source';
 import { FROM_FIRST } from '../lib/itinerary.sample.testHelper';
 import { LocationProvider } from '../lib/location/react';
 import { emptyZoom } from '../lib/map/zoom';
 import { MapViewProvider, createMapViewStore, type CorridorChoices } from '../lib/mapViewState';
 import { closeOpenOverlay } from '../lib/overlay';
-import { DEFAULT_APPEARANCE, EMPTY_PREFS, type Prefs } from '../lib/prefs/prefs';
+import { NEW_PLACE, OwnDraftProvider, createOwnDraftStore } from '../lib/ownDrafts';
+import { EMPTY_OWN_FORM, type OwnFormValues } from '../lib/ownForm';
+import { DEFAULT_APPEARANCE, EMPTY_PREFS, TEXT_SIZES, type Prefs } from '../lib/prefs/prefs';
 import { PrefsProvider } from '../lib/prefs/react';
 import { ProvinceViewProvider, createProvinceViewStore } from '../lib/provinceViewState';
 import type { ProvinceSort } from '../lib/provinceSort';
+import { answerQuestion, type QuizGame } from '../lib/quizGame';
+import { SAMPLE_ROUND, finishedGame, gameAtKind, optionFor, playedGame } from '../lib/quizGame.testHelper';
+import { QuizProvider, createQuizStore, type QuizScope } from '../lib/quizState';
 import { SECTIONS, type RecordType, type Route, type Section } from '../lib/route';
 import {
   DEFAULT_ATLAS_FILTERS,
@@ -73,10 +80,13 @@ import { ListScreen } from './ListScreen';
 import { ListsScreen } from './ListsScreen';
 import { MapScreen } from './MapScreen';
 import { NearbyScreen } from './NearbyScreen';
+import { OwnPlaceScreen } from './OwnPlaceScreen';
 import { PassportScreen } from './PassportScreen';
 import { ProvincePassportScreen } from './ProvincePassportScreen';
 import { ProvinceScreen } from './ProvinceScreen';
 import { ProvincesScreen } from './ProvincesScreen';
+import { ListRankingScreen, RankingScreen } from './RankingScreen';
+import { QuizScreen } from './QuizScreen';
 import { RecordScreen } from './RecordScreen';
 import { SearchScreen } from './SearchScreen';
 import { RestoreConfirmPanel, SettingsScreen } from './SettingsScreen';
@@ -103,7 +113,7 @@ afterAll(() => {
 
 const elazig = provinces[22] as Province;
 const adana = provinces[0] as Province;
-const atlas = getAtlas(23) as AtlasFile;
+const atlas = getAtlas(23, atlasByPlate) as AtlasFile;
 const PLACE = '23-harput-kalesi';
 const FOOD = '23-harput-koftesi';
 const SHOP = '23-elazig-kapali-carsi';
@@ -256,22 +266,23 @@ const rotam = (stops: readonly string[], world?: World) =>
 const ROTAM: Case[] = [
   ['boş', rotam([])],
   ['altı durak, biri gidilmiş', rotam(FROM_FIRST)],
-  ['on bir durak', rotam([...stopIndex().keys()].slice(0, 11), { journal: emptyJournal })],
+  ['on bir durak', rotam([...stopIndex(atlasByPlate).keys()].slice(0, 11), { journal: emptyJournal })],
   ['harita', rotam(FROM_FIRST, { itineraryMap: true })],
 ];
+const ownRoute = () => [`yer:${LOCATED}`, ...FROM_FIRST];
 // Durak seçimi sayfası ekranın üstünde çizilir; istek listesinde konumlu bir yer ve bir lezzet vardır.
 const stopSheet = (keys: readonly string[], world?: World) =>
   draw(
     <>
       <ItineraryScreen />
-      <StopSheet stops={[...stopIndex().values()].filter(({ key }) => keys.includes(key))} onAdd={() => {}} onRemove={() => {}} onClosing={() => {}} onClosed={() => {}} />
+      <StopSheet stops={[...stopIndex(atlasByPlate).values()].filter(({ key }) => keys.includes(key))} onAdd={() => {}} onRemove={() => {}} onClosing={() => {}} onClosed={() => {}} />
     </>,
     { prefs: EMPTY_PREFS, ...world },
   );
 const STOP_SHEETS: Case[] = [
   ['rota boş', stopSheet([])],
   ['altı durak', stopSheet(FROM_FIRST)],
-  ['rota dolu', stopSheet([...stopIndex().keys()].slice(0, 30))],
+  ['rota dolu', stopSheet([...stopIndex(atlasByPlate).keys()].slice(0, 30))],
   ['istek yok', stopSheet([], { journal: emptyJournal })],
 ];
 
@@ -289,6 +300,7 @@ const UNREAD: [state: string, journal: JournalState][] = [
 const passportOf = (plate: number, journal = sampleJournal) =>
   draw(<ProvincePassportScreen province={provinces[plate - 1]} />, { journal });
 const LARGEST: Prefs = { ...EMPTY_PREFS, appearance: { ...DEFAULT_APPEARANCE, textSize: 'largest' } };
+const LARGE: Prefs = { ...EMPTY_PREFS, appearance: { ...DEFAULT_APPEARANCE, textSize: 'large' } };
 // İl sayfasındaki damga satırının dört hâli, örnek defterle.
 const STAMP_LINES: [state: string, plate: number, text: string][] = [
   ['yer ve lezzet kaldı', 6, strings.province.stampLeft(2, 2)],
@@ -310,6 +322,18 @@ const yearScreen = (year: number) => <YearScreen year={year} today={sampleNow} /
 const sampleScreen = <JournalScreen today={sampleNow} />;
 const pastDays = readyState(journalWith(visitsOf(27, 'yer', Array<string>(5).fill('2025-12-23'))));
 const yearOf = (year: number, journal = sampleJournal) => draw(yearScreen(year), { journal });
+
+// Yarışma: verilen turla; tur yoksa giriş.
+const quizScreen = (game: QuizGame | null, world?: World, scope: QuizScope = 'all') =>
+  draw(
+    <QuizProvider store={createQuizStore({ game, scope })}>
+      <QuizScreen />
+    </QuizProvider>,
+    world,
+  );
+const QUIZ_KINDS = (['lezzet', 'yer', 'il'] as const).map((kind) => ({ kind, game: gameAtKind(kind) }));
+const answeredQuiz = (game: QuizGame, correct: boolean) => answerQuestion(game, game.index, optionFor(game.round, game.index, correct), undefined);
+const lastQuestion = playedGame(Array<boolean>(SAMPLE_ROUND.questions.length - 1).fill(true));
 
 // Ekranın bir düğmesinden açılan sayfa (damga eşiği, hedef): gerçek istemciyle.
 function openSheet(node: ReactNode, journal: JournalState): Element {
@@ -337,7 +361,7 @@ const listsJournal = (patch: Partial<Journal> = {}, notice?: JournalNotice) =>
     },
     notice,
   );
-// Gezi ve listeleri olan defter: Defterim'in beş kutusu da doludur.
+// Gezi ve listeleri olan defter: Defterim'in bütün kutuları doludur.
 const collected = (notice?: JournalNotice) => readyState({ ...SAMPLE_TRIP_JOURNAL, lists: listsJournal().journal.lists }, notice);
 const manyLists = Object.fromEntries(Array.from({ length: 50 }, (_, index) => [`lmja3k${100 + index}`, { name: `Liste ${index}`, color: 'navy' as const }]));
 const listOf = (id: string, journal = listsJournal()) => draw(<ListScreen id={id} />, { journal });
@@ -375,6 +399,127 @@ function openListSheet(node: ReactNode, taps: readonly string[], { journal = lis
   freezeDate();
   return root;
 }
+// Kendi yerin formu: gerçek istemciyle; form taslağıyla açılır, konum sahte kaynaktan istenir, sonra düğmelere dokunulur.
+const OWN_ID = 'kmja3kb12';
+const ownJournal = readyState({
+  ...full,
+  own: { [`yer:${OWN_ID}`]: { name: 'Dedemin bağı', province: 23, district: 'Sivrice', kind: 'doga', note: 'Anahtar komşuda.' } },
+  entries: { ...full.entries, [`yer:${OWN_ID}`]: { visits: [{ date: '2026-10-05' }, {}] } },
+});
+const TARGET = { type: 'yer', id: OWN_ID } as const;
+// Bütün ekranlarda görünsün diye üç kendi yer: konumlu, istekli ve bölünemeyen adlı; konumsuz ve ilçesiz; hiçbir atlas
+// kaydına gidilmemiş ilde.
+const [LOCATED, UNLOCATED, ALONE] = ['kmja3kc01', 'kmja3kc02', 'kmja3kc03'];
+const mixedState = (patch: Partial<Journal> = {}, notice?: JournalNotice) =>
+  readyState(
+    {
+      ...listsJournal().journal,
+      own: {
+        [`yer:${LOCATED}`]: { name: 'x'.repeat(80), province: 23, district: 'Elâzığ Merkez', kind: 'kale', lat: 38.7, lon: 39.25, note: 'y'.repeat(500) },
+        [`mekan:${UNLOCATED}`]: { name: 'Köşedeki fırın', province: 23 },
+        [`yer:${ALONE}`]: { name: 'Sahildeki bank', province: 42 },
+      },
+      entries: {
+        ...full.entries,
+        [`yer:${LOCATED}`]: { wish: '2026-10-07' },
+        [`mekan:${UNLOCATED}`]: { visits: [{ date: '2025-07-15' }, {}] },
+        [`yer:${ALONE}`]: { visits: [{ date: '2026-10-06', rating: 5 }] },
+      },
+      ...patch,
+    },
+    notice,
+  );
+const mixed = mixedState();
+const konya = provinces[41] as Province;
+// Atlasın ve kendi yerlerinden gidilmiş her yer ve mekân kapandı denmiş; hepsi bir gezidedir, rotada kendi yerin de var.
+const CLOSED_TRIP = 'gmja3k2x6';
+const CLOSED = [`yer:${PLACE}`, `mekan:${VENUE.id}`, `yer:${LOCATED}`, `mekan:${UNLOCATED}`, `yer:${ALONE}`];
+const closedState = (notice?: JournalNotice, patch: Partial<Journal> = {}) =>
+  mixedState(
+    {
+      closed: CLOSED,
+      trips: { [CLOSED_TRIP]: { name: 'Ekim', start: '2026-10-01', end: '2026-10-07', route: { stops: [`yer:${LOCATED}`, `yer:${PLACE}`, 'yer:23-hazar-golu'] } } },
+      ...patch,
+    },
+    notice,
+  );
+const closedMarks = closedState();
+const ownTrips = closedState(undefined, { closed: undefined });
+interface OwnFormWorld {
+  target?: { type: 'yer'; id: string };
+  journal?: JournalState;
+  draft?: Partial<OwnFormValues>;
+  status?: LocationState['status'];
+  // Verilmezse konum isteği sonuçlanmaz.
+  rejects?: 'denied' | 'off' | 'timeout';
+  taps?: readonly string[];
+}
+async function ownForm({ target, journal = ownJournal, draft, status = 'idle', rejects, taps = [] }: OwnFormWorld = {}): Promise<Element> {
+  vi.useFakeTimers();
+  const store = createOwnDraftStore();
+  if (draft) {
+    store.edit(NEW_PLACE, EMPTY_OWN_FORM, draft);
+  }
+  const controller = createLocationController({
+    source: {
+      check: () => new Promise(() => {}),
+      locate: () => (rejects ? Promise.reject(new LocationSourceError(rejects)) : new Promise(() => {})),
+    },
+    initialState: { ...IDLE_STATE, status },
+  });
+  const unmount = mount(
+    <JournalProvider initialState={journal}>
+      <LocationProvider controller={controller}>
+        <OwnDraftProvider store={store}>
+          <OwnPlaceScreen target={target} />
+        </OwnDraftProvider>
+      </LocationProvider>
+    </JournalProvider>,
+  );
+  for (const label of taps) {
+    const button = page.descendants().find((item) => item.nodeName === 'BUTTON' && item.textContent === label);
+    if (!button) {
+      throw new Error(`Düğme yok: ${label}`);
+    }
+    await act(async () => {
+      button.dispatch('click', true, 0);
+      await vi.advanceTimersByTimeAsync(400);
+    });
+  }
+  const root = fromFake(page.body);
+  unmount();
+  controller.dispose();
+  freezeDate();
+  return root;
+}
+const ownScreen = (journal: JournalState, target?: { type: 'yer' | 'mekan'; id: string }) => draw(<OwnPlaceScreen target={target} />, { journal });
+const { ownPlace: ownText } = strings;
+const WARNED = {
+  name: 'harput kalesi',
+  province: 23,
+  district: 'x'.repeat(40),
+  note: 'x'.repeat(500),
+  coordinates: '38.35000, 38.31000',
+  accuracy: 1850,
+};
+const OWN_FORMS: Case[] = [
+  ['boş', await ownForm()],
+  ['dolu ve uyarılı', await ownForm({ draft: WARNED })],
+  ['mekân, okunamayan koordinat', await ownForm({ draft: { type: 'mekan', name: 'Fırın', coordinates: 'https://maps.app.goo.gl/x' } })],
+  ['adı eksik', await ownForm({ draft: { type: 'mekan', note: 'Not' } })],
+  ['konum izni sorulmamış', await ownForm({ status: 'prompt' })],
+  ['konum beklerken', await ownForm({ status: 'prompt', taps: [ownText.point.locate] })],
+  ['konum izni kapalı', await ownForm({ rejects: 'denied', taps: [ownText.point.locate] })],
+  ['telefonun konumu kapalı', await ownForm({ rejects: 'off', taps: [ownText.point.locate] })],
+  ['konum alınamadı', await ownForm({ rejects: 'timeout', taps: [ownText.point.locate] })],
+  ['vazgeçme sorusu', await ownForm({ draft: WARNED, taps: [strings.formSheet.cancel] })],
+];
+const OWN_EDITS: Case[] = [
+  ['dolu', await ownForm({ target: TARGET })],
+  ['silme onayı', await ownForm({ target: TARGET, taps: [ownText.delete] })],
+  ['konumu silinen', await ownForm({ target: { type: 'yer', id: LOCATED }, journal: mixed, taps: [ownText.point.remove] })],
+];
+const largestForm = (target?: { type: 'yer'; id: string }) => draw(<OwnPlaceScreen target={target} />, { journal: mixed, prefs: LARGEST });
 const recordScreen = <RecordScreen province={elazig} type="yer" id={PLACE} />;
 const { lists: listText } = strings;
 const LIST_SHEETS: Case[] = [
@@ -473,6 +618,49 @@ const TRIP_SHEETS: Case[] = [
   ['yeni gezi, tek tarih', openListSheet(<TripsScreen />, [tripText.create], { journal: crossedTrips, name: 'Yayla', dates: ['2026-07-13', ''] })],
 ];
 
+// Sıralama: örnek defterin kaleleri, biri dışında puansız; ilk on birinin sırası yazılı.
+const CASTLES = Object.values(atlasByPlate)
+  .flatMap(({ places }) => places.filter(({ kind }) => kind === 'kale').map(({ id }) => `yer:${id}`))
+  .slice(0, 12);
+const rankingJournal = (ranked: number, visited = 12, patch: Partial<Journal> = {}, notice?: JournalNotice) =>
+  readyState(
+    {
+      ...listsJournal().journal,
+      rankings: { ...(ranked > 0 && { 'yer:kale': CASTLES.slice(0, ranked) }), [`liste:${LIST}`]: [`yer:${PLACE}`] },
+      entries: {
+        [`lezzet:${FOOD}`]: full.entries[`lezzet:${FOOD}`],
+        ...Object.fromEntries([`yer:${PLACE}`, ...CASTLES].slice(0, visited + 1).map((key, index) => [key, { visits: [index === 1 ? { rating: 5 as const, date: '2026-05-01' } : {}] }])),
+      },
+      ...patch,
+    },
+    notice,
+  );
+const CASTLE_RANKING = <RankingScreen kind={{ kind: 'yer', sub: 'kale' }} />;
+const rankingOf = (journal: JournalState, prefs?: Prefs) => draw(CASTLE_RANKING, { journal, prefs });
+const { ranking: rankingText } = strings;
+// Biri atlasın, ikisi kendi eklediğin üç kale; aynı kayıtlar bir listededir. Listenin gidilmiş kayıtları tek türdendir.
+const OWN_CASTLES = [`yer:${LOCATED}`, `yer:${ALONE}`];
+const RANKED_LIST = 'lmja3k9z1';
+const ownRanking = (ranked: number, notice?: JournalNotice) => {
+  const keys = [CASTLES[0], ...OWN_CASTLES];
+  const order = keys.slice(0, ranked);
+  return mixedState(
+    {
+      own: { [OWN_CASTLES[0]]: { name: 'x'.repeat(80), province: 23, kind: 'kale' }, [OWN_CASTLES[1]]: { name: 'Köyün kalesi', province: 42, kind: 'kale' } },
+      entries: Object.fromEntries(keys.map((key) => [key, { visits: [{}] }])),
+      lists: { ...listsJournal().journal.lists, [RANKED_LIST]: { name: 'x'.repeat(40), color: 'mustard', items: keys } },
+      ...(ranked > 0 && { rankings: { 'yer:kale': order, [`liste:${RANKED_LIST}`]: order } }),
+    },
+    notice,
+  );
+};
+const listRankingOf = (journal: JournalState, prefs?: Prefs) => draw(<ListRankingScreen id={RANKED_LIST} />, { journal, prefs });
+const firstCastle = getAtlas(Number(CASTLES[0].split(/[:-]/)[1]), atlasByPlate)?.places.find(({ id }) => `yer:${id}` === CASTLES[0])?.name ?? '';
+const RANKING_SHEETS: Case[] = [
+  ['tür ve listeler', openListSheet(<ListsScreen />, [rankingText.create], { journal: rankingJournal(0) })],
+  ['sıralanacak tür yok', openListSheet(<ListsScreen />, [rankingText.create], { journal: emptyJournal })],
+];
+
 // Gezinin rotası ve Rotam'dan geziye taşıma: dolu rotalı bir gezi seçilemez.
 const FULL_TRIP = 'gmja3k2x7';
 const routedTrips = (notice?: JournalNotice) =>
@@ -481,7 +669,7 @@ const routedTrips = (notice?: JournalNotice) =>
       trips: {
         ...allTrips.journal.trips,
         [SAMPLE_TRIP_IDS.karadeniz]: { name: 'Karadeniz 2026', start: '2026-07-12', end: '2026-07-16', route: { stops: FROM_FIRST } },
-        [FULL_TRIP]: { name: 'Uzun yol', route: { stops: [...stopIndex().keys()].slice(0, 30) } },
+        [FULL_TRIP]: { name: 'Uzun yol', route: { stops: [...stopIndex(atlasByPlate).keys()].slice(0, 30) } },
       },
       entries: { ...SAMPLE_JOURNAL.entries, [FROM_FIRST[1]]: { visits: [{ date: '2026-07-01' }] } },
     },
@@ -515,6 +703,7 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ['süzgeçli', draw(<NearbyScreen />, { location: located({ filters: { kind: 'mekan', status: 'unvisited' } }) })],
     ['süzgeçle boş', draw(<NearbyScreen />, { journal: emptyJournal, location: located({ filters: { kind: 'all', status: 'wished' } }) })],
     ['yarıçapta kayıt yok', draw(<NearbyScreen />, { location: located({}, 0, 0) })],
+    ['kendi yerinle', draw(<NearbyScreen />, { journal: mixed, location: located() })],
   ],
   provinces: [['liste', draw(<ProvincesScreen />)]],
   map: [
@@ -524,12 +713,19 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ['il ve komşuları', draw(<MapScreen />, { mapProvince: 23 })],
     ['il ve komşuları, boş defter', draw(<MapScreen />, { journal: emptyJournal, mapProvince: 77 })],
   ],
-  itinerary: ROTAM,
+  itinerary: [
+    ...ROTAM,
+    ['kendi yerin durakta', rotam(ownRoute(), { journal: mixed })],
+    ['okunamayan defter', rotam(ownRoute(), { journal: readyState(EMPTY_JOURNAL, 'load-failed') })],
+    ['okunamayan defter, harita', rotam(FROM_FIRST, { journal: readyState(EMPTY_JOURNAL, 'load-failed'), itineraryMap: true })],
+    ['okunamayan defter, bilinen durak yok', rotam([`yer:${LOCATED}`], { journal: readyState(EMPTY_JOURNAL, 'load-failed') })],
+  ],
   corridor: [
     ['seçimsiz', draw(<CorridorScreen />)],
     ['sonuçlu', draw(<CorridorScreen />, { corridor: CORRIDOR })],
     ['süzgeçle sonuçsuz', draw(<CorridorScreen />, { journal: emptyJournal, corridor: { ...CORRIDOR, filters: { kind: 'all', status: 'wished' } } })],
     ['harita', draw(<CorridorScreen />, { corridor: { ...CORRIDOR, view: 'map' } })],
+    ['kendi yerinle', draw(<CorridorScreen />, { journal: mixed, corridor: CORRIDOR })],
   ],
   journal: [
     ['Gittiklerim', draw(<JournalScreen />)],
@@ -554,7 +750,12 @@ const SCREENS: Record<Route['name'], Case[]> = {
       draw(sampleScreen, { journal: sampleJournal, prefs: LARGEST }),
     ],
     ['bugün geçmişte, fazlası', draw(sampleScreen, { journal: pastDays })],
+    ['kendi yerinle', draw(<JournalScreen />, { journal: mixed })],
+    ['kendi yerinle, İstediklerim', draw(<JournalScreen />, { journal: mixed, view: 'wished' })],
+    ['kapandı notlarıyla', draw(<JournalScreen />, { journal: closedMarks })],
+    ['kapandı notlarıyla, İstediklerim', draw(<JournalScreen />, { journal: closedMarks, view: 'wished' })],
     ['gezili ve listeli', draw(sampleScreen, { journal: collected() })],
+    ['gezili ve listeli, büyük yazı', draw(sampleScreen, { journal: collected(), prefs: LARGE })],
     ['gezili ve listeli, en büyük yazı', draw(sampleScreen, { journal: collected(), prefs: LARGEST })],
     ['kaydetme kapalı', draw(sampleScreen, { journal: collected('migration-blocked') })],
   ],
@@ -575,6 +776,8 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ['yalnızca tarihsiz ziyaretler', passportOf(23, undatedJournal)],
     ['başlanmış', passportOf(6)],
     ['kaydı olmayan', passportOf(42)],
+    ['yalnızca kendi yerin', passportOf(42, mixed)],
+    ['kapandı notuyla', passportOf(23, closedMarks)],
     ...UNREAD.map(([state, journal]): Case => [state, passportOf(27, journal)]),
   ],
   stats: [
@@ -591,6 +794,8 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ['bu yıl, boş', yearOf(2026, emptyJournal)],
     ['geçmiş yıl', yearOf(2025)],
     ['gelecek yıl', yearOf(2027, yearJournal)],
+    ['kendi yerinle', yearOf(2026, mixed)],
+    ['kapandı notlarıyla', yearOf(2026, closedMarks)],
     ...UNREAD.map(([state, journal]): Case => [state, yearOf(2026, journal)]),
     ['hedef sayfası', openSheet(yearScreen(2026), yearJournal)],
     ['hedef sayfası, hedefsiz', openSheet(yearScreen(2026), emptyJournal)],
@@ -605,6 +810,7 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ['takvim, boş ay', draw(calendarScreen(), { journal: emptyJournal })],
     ['takvim, dolu ay', draw(calendarScreen(JULY_2026), { journal: allTrips })],
     ['takvim, en büyük yazı', draw(calendarScreen(JULY_2026), { journal: allTrips, prefs: LARGEST })],
+    ['takvim, kendi yerinle ve kapandı notuyla', openListSheet(calendarScreen({ year: 2026, month: 10 }), ['6 Ekim 2026, 2 kayıt, Ekim'], { journal: closedMarks })],
     ['takvim, ilk ay', draw(calendarScreen({ year: 1900, month: 1 }), { journal: allTrips })],
     ['takvim, seçili gün', openListSheet(calendarScreen(JULY_2026), ['14 Temmuz 2026, 8 kayıt, Karadeniz 2026'], { journal: allTrips })],
     ['takvim, seçili boş gün', openListSheet(calendarScreen(JULY_2026), ['15 Temmuz 2026, kayıt yok, Karadeniz 2026'], { journal: allTrips })],
@@ -622,6 +828,7 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ['bütün parçaları', tripOf(RICH_TRIP, richTrip)],
     ['en büyük yazı', draw(richScreen, { journal: richTrip, prefs: LARGEST })],
     ['kayıtsız', tripOf('gmja3k2x8')],
+    ['kendi yerinle ve kapandı notlarıyla', tripOf(CLOSED_TRIP, closedMarks)],
     ['rotalı', tripOf(SAMPLE_TRIP_IDS.nemrut)],
     ['bulunamadı', tripOf('gyoktur00')],
     ['kaydetme kapalı', tripOf(SAMPLE_TRIP_IDS.karadeniz, tripsJournal({}, 'migration-blocked'))],
@@ -633,6 +840,7 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ['30 durak', tripRouteOf(FULL_TRIP)],
     ['en büyük yazı', draw(<TripRouteScreen id={SAMPLE_TRIP_IDS.karadeniz} />, { journal: routedTrips(), prefs: LARGEST })],
     ['boş, uzun adlı', tripRouteOf(LONG_TRIP)],
+    ['kendi yerin durakta', tripRouteOf(CLOSED_TRIP, ownTrips)],
     ['bulunamadı', tripRouteOf('gyoktur00')],
     ['kaydetme kapalı', tripRouteOf(SAMPLE_TRIP_IDS.karadeniz, routedTrips('migration-blocked'))],
     ...UNREAD.map(([state, journal]): Case => [state, tripRouteOf(SAMPLE_TRIP_IDS.karadeniz, journal)]),
@@ -641,6 +849,7 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ['dolu', draw(<ListsScreen />, { journal: listsJournal() })],
     ['en büyük yazı', draw(<ListsScreen />, { journal: listsJournal(), prefs: LARGEST })],
     ['kendi listen yok', draw(<ListsScreen />, { journal: emptyJournal })],
+    ['sıralamalarla', draw(<ListsScreen />, { journal: rankingJournal(4) })],
     ['50 liste', draw(<ListsScreen />, { journal: listsJournal({ lists: manyLists }) })],
     ['kaydetme kapalı', draw(<ListsScreen />, { journal: listsJournal({}, 'migration-blocked') })],
     ...UNREAD.map(([state, journal]): Case => [state, draw(<ListsScreen />, { journal })]),
@@ -653,16 +862,84 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ['boş', listOf(EMPTY_LIST)],
     ['Tekrar giderim', listOf('tekrar')],
     ['boş Tekrar giderim', listOf('tekrar', emptyJournal)],
-    ['bulunamadı', listOf('kendi-yerlerin')],
+    ['bulunamadı', listOf('lyoktur00')],
+    ['Kendi yerlerin', listOf('kendi-yerlerin', mixed)],
+    ['Kendi yerlerin, kapandı notlarıyla', listOf('kendi-yerlerin', closedMarks)],
+    ['boş Kendi yerlerin', listOf('kendi-yerlerin', emptyJournal)],
+    ['Kendi yerlerin, kaydetme kapalı', listOf('kendi-yerlerin', mixedState({}, 'migration-blocked'))],
+    ...UNREAD.map(([state, journal]): Case => [`Kendi yerlerin, ${state}`, listOf('kendi-yerlerin', journal)]),
     ['kaydetme kapalı', listOf(LIST, listsJournal({}, 'migration-blocked'))],
     ...UNREAD.map(([state, journal]): Case => [state, listOf(LIST, journal)]),
     ...UNREAD.map(([state, journal]): Case => [`Tekrar giderim, ${state}`, listOf('tekrar', journal)]),
+  ],
+  ownNew: [
+    ...OWN_FORMS,
+    ['en büyük yazı', largestForm()],
+    ['sınır', ownScreen(readyState({ ...EMPTY_JOURNAL, own: Object.fromEntries(Array.from({ length: 500 }, (_, index) => [`yer:kmja3k${100 + index}`, { name: 'Yer', province: 1 }])) }))],
+    ['kaydetme kapalı', ownScreen(readyState(full, 'migration-blocked'))],
+    ...UNREAD.map(([state, journal]): Case => [state, ownScreen(journal)]),
+  ],
+  ownEdit: [
+    ...OWN_EDITS,
+    ['konumlu, en büyük yazı', largestForm({ type: 'yer', id: LOCATED })],
+    ['bulunamadı', ownScreen(ownJournal, { type: 'mekan', id: OWN_ID })],
+    ...UNREAD.map(([state, journal]): Case => [state, ownScreen(journal, TARGET)]),
+  ],
+  ranking: [
+    ['soru', rankingOf(rankingJournal(0))],
+    ['soru, en büyük yazı', rankingOf(rankingJournal(0), LARGEST)],
+    ['yarım', rankingOf(rankingJournal(11))],
+    ['yarım, en büyük yazı', rankingOf(rankingJournal(11), LARGEST)],
+    ['bütün sıra', openListSheet(CASTLE_RANKING, [rankingText.showAll], { journal: rankingJournal(11) })],
+    ['yeri yeniden sorulan', openListSheet(CASTLE_RANKING, [rankingText.askAgainSpoken(firstCastle)], { journal: rankingJournal(4, 4) })],
+    ['kendi yerinle, soru', rankingOf(ownRanking(0))],
+    ['kendi yerinle, sonuç', rankingOf(ownRanking(3))],
+    ['tamam', rankingOf(rankingJournal(0, 4, { rankings: { 'yer:kale': [...CASTLES.slice(0, 4), `yer:${PLACE}`] } }))],
+    ['silme onayı', openListSheet(CASTLE_RANKING, [rankingText.delete], { journal: rankingJournal(4, 4) })],
+    ['tek aday', rankingOf(rankingJournal(0, 0))],
+    ['boş', rankingOf(emptyJournal)],
+    ['kaydetme kapalı', rankingOf(rankingJournal(3, 4, {}, 'migration-blocked'))],
+    ...UNREAD.map(([state, journal]): Case => [state, rankingOf(journal)]),
+  ],
+  listRanking: [
+    ['karışık, sırası var', draw(<ListRankingScreen id={LIST} />, { journal: rankingJournal(0) })],
+    ['soru', listRankingOf(ownRanking(0))],
+    ['yarım, en büyük yazı', listRankingOf(ownRanking(2), LARGEST)],
+    ['silme onayı', openListSheet(<ListRankingScreen id={RANKED_LIST} />, [rankingText.delete], { journal: ownRanking(3) })],
+    ['tek aday', listRankingOf(rankingJournal(0))],
+    ['kaydetme kapalı', listRankingOf(ownRanking(2, 'migration-blocked'))],
+    ['bulunamadı', draw(<ListRankingScreen id="lyoktur00" />, { journal: listsJournal() })],
+    ...UNREAD.map(([state, journal]): Case => [state, draw(<ListRankingScreen id={LIST} />, { journal })]),
+  ],
+  quiz: [
+    ['giriş, gidilen il az', quizScreen(null, { journal: emptyJournal })],
+    ['giriş, en iyi sonuçla', quizScreen(null, { journal: sampleJournal, prefs: { ...EMPTY_PREFS, quizBest: 8 } })],
+    ...QUIZ_KINDS.flatMap(({ kind, game }): Case[] => [
+      [`soru, ${kind}`, quizScreen(game)],
+      [`yanıt, ${kind}, yanlış`, quizScreen(answeredQuiz(game, false))],
+      [`yanıt, ${kind}, doğru`, quizScreen(answeredQuiz(game, true))],
+    ]),
+    ['bitiş', quizScreen(finishedGame(7), { prefs: { ...EMPTY_PREFS, quizBest: 8 } })],
+    ['giriş, Gittiğim iller seçili', quizScreen(null, { journal: sampleJournal }, 'visited')],
+    ['giriş, en büyük yazı', quizScreen(null, { journal: emptyJournal, prefs: { ...LARGEST, quizBest: 10 } })],
+    ['giriş, kaydetme kapalı', quizScreen(null, { journal: collected('migration-blocked') })],
+    ...QUIZ_KINDS.flatMap(({ kind, game }): Case[] => [
+      [`en büyük yazı, soru, ${kind}`, quizScreen(game, { prefs: LARGEST })],
+      [`en büyük yazı, yanıt, ${kind}`, quizScreen(answeredQuiz(game, false), { prefs: LARGEST })],
+    ]),
+    ['son sorunun yanıtı', quizScreen(answeredQuiz(lastQuestion, true))],
+    ['bitiş, yeni en iyi', quizScreen(finishedGame(10, 7), { journal: sampleJournal, prefs: { ...EMPTY_PREFS, quizBest: 10 } })],
+    ['bitiş, sıfır doğru, en büyük yazı', quizScreen(finishedGame(0), { prefs: { ...LARGEST, quizBest: 0 } })],
+    ...UNREAD.map(([state, journal]): Case => [state, quizScreen(null, { journal })]),
   ],
   search: [
     ['yönlendirme', draw(<SearchScreen />)],
     ['il ve kayıt sonuçları', draw(<SearchScreen />, { search: { query: 'elazığ' } })],
     ['süzgeçli', draw(<SearchScreen />, { search: { filters: { province: 23, kind: 'mekan' } } })],
     ['sonuç yok', draw(<SearchScreen />, { search: { query: 'qqqq' } })],
+    ['sonuç yok, uzun sorgu ve en büyük yazı', draw(<SearchScreen />, { journal: mixed, prefs: LARGEST, search: { query: 'q'.repeat(120) } })],
+    ['sonuç yok, kaydetme kapalı', draw(<SearchScreen />, { journal: readyState(full, 'migration-blocked'), search: { query: 'qqqq' } })],
+    ['sonuç yok, okunamayan defter', draw(<SearchScreen />, { journal: readyState(EMPTY_JOURNAL, 'load-failed'), search: { query: 'qqqq' } })],
     ['süzgeçle sonuç yok', draw(<SearchScreen />, { search: { query: 'qqqq', filters: { kind: 'yer' } } })],
     [
       'yazmadan önce, son aramalarla',
@@ -686,6 +963,8 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ],
     ['sonuç grupları', draw(<SearchScreen />, { search: { query: 'palu', filters: { province: 23 } } })],
     ['metninde geçenler', draw(<SearchScreen />, { search: { query: 'köfte', filters: { province: 23 } } })],
+    ['kapandı notu sonuçta', draw(<SearchScreen />, { journal: closedMarks, search: { query: 'harput' } })],
+    ['kendi yerin sonuçta', draw(<SearchScreen />, { journal: mixed, location: located(), search: { query: 'fırın', sort: 'distance' } })],
     ['daha göster', draw(<SearchScreen />, { location: located(), search: { sort: 'distance', filters: { kind: 'yer' } } })],
   ],
   settings: [
@@ -719,6 +998,9 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ]),
     ['damga satırı, yalnızca tarihsiz ziyaretler', draw(<ProvinceScreen province={elazig} section="mekanlar" />, { journal: undatedJournal })],
     ...PROVINCE_MAPS.map(([state, root]): Case => [`harita, ${state}`, root]),
+    ['kendi yerinle', draw(<ProvinceScreen province={elazig} section="gezilecek" />, { journal: mixed, location: located() })],
+    ['kendi yerinle, ilçeye göre', draw(<ProvinceScreen province={elazig} section="mekanlar" />, { journal: mixed })],
+    ['yalnızca kendi yerine gidilmiş il', draw(<ProvinceScreen province={konya} section="gezilecek" />, { journal: mixed })],
   ],
   record: [
     ['yer, gidilmiş', record('yer', PLACE, { location: located() })],
@@ -730,7 +1012,20 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ['lezzet, tescilli', record('lezzet', '23-elazig-geven-bali')],
     ['mekân, yeme içme', record('mekan', VENUE.id)],
     ['mekân, satış', record('mekan', SHOP)],
+    ['kendi yerin', record('yer', OWN_ID, { journal: ownJournal })],
+    ['kendi yerin, konumlu', record('yer', LOCATED, { journal: mixed, location: located() })],
+    ['kendi yerin, konumlu, en büyük yazı', record('yer', LOCATED, { journal: mixed, location: located(), prefs: LARGEST })],
+    ['kapandı denmiş, konumsuz kendi mekânın', record('mekan', UNLOCATED, { journal: closedMarks })],
+    ['kendi yerin, konumsuz mekân', record('mekan', UNLOCATED, { journal: mixed, location: located() })],
+    ['kendi yerin, kaydetme kapalı', record('yer', LOCATED, { journal: mixedState({}, 'migration-blocked') })],
+    ['kendi yerin, yükleniyor', record('yer', OWN_ID, { journal: LOADING_STATE })],
     ['listeleriyle', record('yer', PLACE, { journal: listsJournal() })],
+    ['kapandı denmiş', record('yer', PLACE, { journal: closedMarks, location: located() })],
+    ['kapandı denmiş, en büyük yazı', record('mekan', VENUE.id, { journal: closedMarks, prefs: LARGEST })],
+    ['kapandı denmiş, kaydetme kapalı', record('yer', PLACE, { journal: closedState('migration-blocked') })],
+    ['kapandı denmiş kendi yerin', record('yer', LOCATED, { journal: closedMarks })],
+    ['kapandı notu dolu', record('yer', PLACE, { journal: closedState(undefined, { closed: Array.from({ length: 500 }, (_, index) => `yer:x${index}`) }) })],
+    ['lezzet, mekânları kapanmış', record('lezzet', FOOD, { journal: closedState(undefined, { closed: venuesForFood(atlas, FOOD).map(({ id }) => `mekan:${id}`) }) })],
     ['listeleriyle, kaydetme kapalı', record('yer', PLACE, { journal: listsJournal({}, 'migration-blocked') })],
     ['bulunamadı', record('yer', 'yok')],
   ],
@@ -753,6 +1048,8 @@ const SHEETS: Case[] = [
   ['gidilmiş kayıt', draw(<JournalScreen />, { sheet: { type: 'yer', id: PLACE } })],
   ['yeni ziyaret formu', draw(<JournalScreen />, { sheet: formOf('yer', PLACE, true) })],
   ['tarihsiz kayıt', draw(<JournalScreen />, { journal: undatedJournal, sheet: { type: 'yer', id: PLACE } })],
+  ['kendi yerin', draw(<JournalScreen />, { journal: mixed, sheet: { type: 'yer', id: LOCATED } })],
+  ['kendi yerin, form', draw(<JournalScreen />, { journal: mixed, sheet: { type: 'mekan', id: UNLOCATED, form: { index: 0, isNew: true } } })],
   ['tarihsiz ziyaretin formu', draw(<JournalScreen />, { journal: undatedJournal, sheet: formOf('yer', PLACE, false) })],
   [
     'lezzet formu, mekân kutusuyla',
@@ -801,7 +1098,7 @@ function openFilterSheet(filters: Partial<AtlasFilters>, journal = emptyJournal)
 }
 
 // Bugünkü veride karşılığı olmayan çipler de görünür: örnek kapsam, sayfanın kendisi Ara'nın üstünde çizilir.
-const REAL_SCOPE = filterScope(23, 7);
+const REAL_SCOPE = filterScope(23, 7, atlasByPlate);
 const WIDE_SCOPE: FilterScope = {
   ...REAL_SCOPE,
   visible: {
@@ -899,6 +1196,83 @@ const PARTS: Case[] = [
   ],
 ];
 
+// Defteri okuyan her ekran dört defterle: örnek, kendi yerli, bütün ziyaretleri tarihsiz ve boş. Kendi yerli defterde
+// gezi, liste, sıralama ve kapandı notu da vardır; tarihsiz defter onun tarihi, puanı ve notu olmayan hâlidir.
+const ownFull = closedState(undefined, { rankings: { 'yer:kale': [`yer:${PLACE}`, `yer:${LOCATED}`] }, goals: { 2026: { provinces: 8 } } }).journal;
+const undatedFull: Journal = {
+  ...ownFull,
+  goals: undefined,
+  trips: { [CLOSED_TRIP]: { name: 'Eskiden', route: ownFull.trips?.[CLOSED_TRIP].route } },
+  entries: Object.fromEntries(
+    Object.entries({ ...ownFull.entries, [`yer:${LOCATED}`]: { visits: [{}] } }).flatMap(([key, { visits }]) =>
+      visits ? [[key, { visits: visits.map((_, index): Visit => (index === 0 ? { trip: CLOSED_TRIP } : {})) }]] : [],
+    ),
+  ),
+};
+const FOUR_JOURNALS: [name: string, journal: Journal][] = [
+  ['örnek', { ...collected().journal, lists: { [LIST]: { name: 'Gidilenler', color: 'teal', items: Object.keys(SAMPLE_JOURNAL.entries).slice(0, 20) } } }],
+  ['kendi yerli', ownFull],
+  ['yalnızca tarihsiz', undatedFull],
+  ['boş', EMPTY_JOURNAL],
+];
+type Drawn = [route: Route['name'], state: string, node: ReactNode, world?: World];
+const drawnWith = (journal: Journal): Drawn[] => {
+  // Olmayan gezi, liste ve yer "bulunamadı" sayfasını çizer.
+  const [trip = 'gyoktur00'] = Object.keys(journal.trips ?? {});
+  const [list = 'lyoktur00'] = Object.keys(journal.lists ?? {});
+  const quizOf = (game: QuizGame | null) => (
+    <QuizProvider store={createQuizStore({ game })}>
+      <QuizScreen />
+    </QuizProvider>
+  );
+  return [
+    ['nearby', 'liste', <NearbyScreen />],
+    ['nearby', 'harita', <NearbyScreen />, { nearbyMap: true }],
+    ['provinces', 'iller', <ProvincesScreen />],
+    ['map', 'Türkiye', <MapScreen />],
+    ['itinerary', 'rota', <ItineraryScreen />],
+    ['corridor', 'güzergâh', <CorridorScreen />, { corridor: CORRIDOR }],
+    ['journal', 'Gittiklerim', sampleScreen],
+    ['journal', 'İstediklerim', sampleScreen, { view: 'wished' }],
+    ['journal', 'yeni ziyaret formu', sampleScreen, { sheet: { type: 'yer', id: PLACE, form: { index: 0, isNew: true } } }],
+    ['passport', 'pasaport', <PassportScreen />],
+    ['passportProvince', 'Elazığ', <ProvincePassportScreen province={elazig} />],
+    ['stats', 'sayılar', <StatsScreen />],
+    ['year', '2026', yearScreen(2026)],
+    ['trips', 'çizelge', <TripsScreen />],
+    ['trips', 'takvim', calendarScreen({ year: 2026, month: 10 })],
+    ['trip', 'gezi', <TripScreen id={trip} />],
+    ['tripRoute', 'rota', <TripRouteScreen id={trip} />],
+    ['lists', 'listeler', <ListsScreen />],
+    ['list', 'liste', <ListScreen id={list} />],
+    ['list', 'Tekrar giderim', <ListScreen id="tekrar" />],
+    ['list', 'Kendi yerlerin', <ListScreen id="kendi-yerlerin" />],
+    ['ownNew', 'yeni yer', <OwnPlaceScreen />],
+    ['ownEdit', 'konumlu', <OwnPlaceScreen target={{ type: 'yer', id: LOCATED }} />],
+    ['ownEdit', 'konumsuz', <OwnPlaceScreen target={{ type: 'mekan', id: UNLOCATED }} />],
+    ['ranking', 'kaleler', CASTLE_RANKING],
+    ['listRanking', 'liste', <ListRankingScreen id={list} />],
+    ['quiz', 'giriş', quizOf(null)],
+    ['quiz', 'soru', quizOf(gameAtKind('yer'))],
+    ['quiz', 'bitiş', quizOf(finishedGame(7))],
+    ['search', 'sonuç', <SearchScreen />, { search: { query: 'kale' } }],
+    ['search', 'sonuç yok', <SearchScreen />, { search: { query: 'qqqq' } }],
+    ['province', 'gezilecek', <ProvinceScreen province={elazig} section="gezilecek" />],
+    ['province', 'mekanlar', <ProvinceScreen province={elazig} section="mekanlar" />],
+    ['record', 'yer', <RecordScreen province={elazig} type="yer" id={PLACE} />],
+    ['record', 'lezzet', <RecordScreen province={elazig} type="lezzet" id={FOOD} />],
+    ['record', 'kendi yerin', <RecordScreen province={elazig} type="yer" id={LOCATED} />],
+    ['record', 'konumsuz kendi mekânın', <RecordScreen province={elazig} type="mekan" id={UNLOCATED} />],
+  ];
+};
+const WITH_FOUR: [route: Route['name'], ...Case][] = FOUR_JOURNALS.flatMap(([name, journal]) =>
+  drawnWith(journal).map(([route, state, node, world]): [Route['name'], ...Case] => [
+    route,
+    `${name}, ${route}, ${state}`,
+    draw(node, { journal: readyState(journal), prefs: { ...EMPTY_PREFS, route: { stops: ownRoute() }, quizBest: 8 }, location: located(), ...world }),
+  ]),
+);
+
 const named = (group: string, cases: Case[]): Case[] => cases.map(([state, root]) => [`${group}: ${state}`, root]);
 const FULL: Case[] = [
   ...Object.entries(SCREENS).flatMap(([name, cases]) => named(name, cases)),
@@ -908,9 +1282,11 @@ const FULL: Case[] = [
   ...named('durak seçimi sayfası', STOP_SHEETS),
   ...named('liste sayfaları', LIST_SHEETS),
   ...named('gezi formu', TRIP_SHEETS),
+  ...named('sıralama kapsamı', RANKING_SHEETS),
   ...named('tarihsiz ziyaret sayfası', LINK_SHEETS),
   ...named('geziye taşı', MOVE_SHEETS),
   ...named('tanıtım', INTRO),
+  ...named('dört defter', WITH_FOUR.map(([, ...item]) => item)),
 ];
 const ALL: Case[] = [...FULL, ...named('parça', PARTS)];
 
@@ -1000,6 +1376,16 @@ describe('taranan ekranlar', () => {
     expect(texts('search: daha göster', 'li')).toHaveLength(ROW_STEP);
   });
 
+  it('Ara’nın sonuçsuz hâlleri taramadadır: ekleme bağlantısı yalnızca kaydedilebilirken vardır', () => {
+    const { search } = strings;
+    const states = ['sonuç yok', 'süzgeçle sonuç yok', 'sonuç yok, uzun sorgu ve en büyük yazı', 'sonuç yok, kaydetme kapalı', 'sonuç yok, okunamayan defter'];
+    for (const state of states) {
+      expect(texts(`search: ${state}`, 'p'), state).toContain(search.countLabel(0));
+      expect(textOf(rootOf(`search: ${state}`)), state).toContain(search.emptyTitle);
+    }
+    expect(states.map((state) => texts(`search: ${state}`, 'a').includes(ownText.addFromSearch))).toEqual([true, true, true, false, false]);
+  });
+
   it('il sayfasının seçim satırı ve başlıklı listesi, kayıt sayfasında yakındaki kayıtlar ve ilçe bağlantısı taramadadır', () => {
     const { districts, sortLabel, record: text } = strings;
     expect(texts('province: Elazığ, ilçeye göre', 'label')).toEqual([districts.label, sortLabel]);
@@ -1070,11 +1456,13 @@ describe('taranan ekranlar', () => {
   it('Defterim’in kutuları ve “BUGÜN GEÇMİŞTE” taramadadır', () => {
     const { journal, search } = strings;
     const boxes = (state: string) =>
-      descendants(rootOf(`journal: ${state}`)).filter(({ attrs }) => /^#\/(pasaport|istatistik|ozet\/\d+|geziler|listeler)$/.test(attrs.href ?? '')).map(({ attrs }) => attrs['aria-label']);
-    const states = ['gezili ve listeli', 'gezili ve listeli, en büyük yazı', 'kaydetme kapalı', 'bugün geçmişte', 'boş defter', 'yalnızca tarihsiz ziyaretler', 'yükleniyor', 'okunamayan defter'];
-    expect(states.map((state) => boxes(state).length)).toEqual([5, 5, 5, 5, 5, 5, 0, 0]);
-    expect(boxes('gezili ve listeli').slice(-2)).toEqual(['Geziler, 3 gezi', 'Listelerim, 3 liste']);
-    expect(boxes('boş defter').slice(-2)).toEqual(['Geziler, Boş', 'Listelerim, Boş']);
+      descendants(rootOf(`journal: ${state}`)).filter(({ attrs }) => /^#\/(pasaport|istatistik|ozet\/\d+|geziler|listeler|yarisma)$/.test(attrs.href ?? '')).map(({ attrs }) => attrs['aria-label']);
+    const states = ['gezili ve listeli', 'gezili ve listeli, büyük yazı', 'gezili ve listeli, en büyük yazı', 'kaydetme kapalı', 'bugün geçmişte', 'boş defter', 'yalnızca tarihsiz ziyaretler', 'yükleniyor', 'okunamayan defter'];
+    expect(states.map((state) => boxes(state).length)).toEqual([6, 6, 6, 6, 6, 6, 6, 0, 0]);
+    // Kutuların tarandığı yazı boyları: olağan, büyük, en büyük.
+    expect(TEXT_SIZES).toHaveLength(3);
+    expect(boxes('gezili ve listeli').slice(-3)).toEqual(['Geziler, 3 gezi', 'Listelerim, 3 liste', 'Yarışma, 10 soru']);
+    expect(boxes('boş defter').slice(-3)).toEqual(['Geziler, Boş', 'Listelerim, Boş', 'Yarışma, 10 soru']);
     for (const state of ['bugün geçmişte', 'bugün geçmişte, en büyük yazı', 'bugün geçmişte, fazlası']) {
       expect(texts(`journal: ${state}`, 'h2'), state).toEqual([journal.onThisDayLabel]);
     }
@@ -1096,7 +1484,7 @@ describe('taranan ekranlar', () => {
     expect(texts('passportProvince: yalnızca tarihsiz ziyaretler', 'p')).toContain(strings.mark.unknownDate);
     expect(['yükleniyor', 'okunamayan defter'].flatMap(headings)).toEqual([]);
     const notice = strings.journal.notices['load-failed'];
-    for (const name of ['passport', 'passportProvince', 'stats', 'year', 'journal', 'trips', 'trip', 'tripRoute', 'lists', 'list']) {
+    for (const name of ['passport', 'passportProvince', 'stats', 'year', 'journal', 'trips', 'trip', 'tripRoute', 'lists', 'list', 'ownNew', 'ownEdit', 'ranking', 'listRanking', 'quiz']) {
       expect(texts(`${name}: okunamayan defter`, 'p'), name).toContain(notice);
       expect(texts(`${name}: yükleniyor`, 'p'), name).not.toContain(notice);
     }
@@ -1170,6 +1558,83 @@ describe('taranan ekranlar', () => {
     expect(texts('trip: rotalı', 'a')).toContain(strings.tripRoute.open(5));
   });
 
+  it('kendi yerin formu ve sayfası: uyarılar, konumun hâlleri, vazgeçme sorusu, silme onayı ve bulunamama taramadadır', () => {
+    const { nearby, formSheet, mark } = strings;
+    const { point } = ownText;
+    const paragraphs = (state: string) => texts(`ownNew: ${state}`, 'p');
+    expect(paragraphs('dolu ve uyarılı')).toEqual(
+      expect.arrayContaining([
+        ownText.resumed,
+        ownText.sameName,
+        point.located(WARNED.coordinates, WARNED.accuracy),
+        point.coarse(WARNED.accuracy),
+        point.otherProvince('Malatya'),
+      ]),
+    );
+    expect(paragraphs('mekân, okunamayan koordinat')).toEqual(expect.arrayContaining([point.errors.link, ownText.provinceMissing]));
+    expect(paragraphs('adı eksik')).toContain(ownText.nameMissing.mekan);
+    expect(texts('ownEdit: konumu silinen', 'p')).toContain(point.removed);
+    expect(paragraphs('konum izni sorulmamış')).toContain(point.permission);
+    expect(paragraphs('konum beklerken')).toEqual(expect.arrayContaining([point.permission, nearby.locating]));
+    expect(paragraphs('konum izni kapalı')).toContain(point.denied);
+    expect(paragraphs('telefonun konumu kapalı')).toContain(nearby.off.body);
+    expect(paragraphs('konum alınamadı')).toContain(nearby.error.body);
+    expect(paragraphs('vazgeçme sorusu')).toContain(formSheet.discardQuestion);
+    expect(paragraphs('sınır')).toContain(ownText.limit(500));
+    expect(texts('ownEdit: silme onayı', 'p')).toContain(ownText.deleteQuestion('Dedemin bağı', 2));
+    expect(texts('ownEdit: bulunamadı', 'a')).toContain(ownText.openJournal);
+    for (const [state, root] of [...SCREENS.ownNew, ...SCREENS.ownEdit]) {
+      expect(textOf(root), state).not.toMatch(/[Kk]aydedilmez/);
+    }
+    for (const [state] of OWN_FORMS) {
+      expect(paragraphs(state), state).toContain(point.storage);
+    }
+    expect(texts('record: kendi yerin', 'h2')).toEqual([mark.sectionLabel, strings.lists.sectionLabel, strings.record.nearbyLabel]);
+    expect(texts('record: kendi yerin, konumlu', 'a')).toEqual(expect.arrayContaining([ownText.edit, strings.record.openInMaps, strings.record.directions]));
+    expect(texts('record: kendi yerin, konumsuz mekân', 'a')).not.toContain(strings.record.openInMaps);
+    expect(texts('record: kendi yerin, kaydetme kapalı', 'a')).not.toContain(ownText.edit);
+    // Her listede kendi yerin yazıyla da ayrılır.
+    for (const state of ['nearby', 'corridor', 'journal', 'year', 'province', 'itinerary'].map((name) => `${name}: kendi yerin${name === 'itinerary' ? ' durakta' : 'le'}`)) {
+      expect(texts(state, 'span').some((line) => line.startsWith(`${ownText.tag} · `)), state).toBe(true);
+    }
+    expect(texts('province: yalnızca kendi yerine gidilmiş il', 'a')).toContain(ownText.add);
+    expect(texts('search: kendi yerin sonuçta', 'a')).toContain(ownText.addFromSearch);
+    expect(texts('list: boş Kendi yerlerin', 'p')).toContain(strings.lists.ownPlacesEmpty);
+    expect(texts('list: Kendi yerlerin, kaydetme kapalı', 'a')).not.toContain(ownText.add);
+    expect(texts('itinerary: okunamayan defter', 'button').filter((name) => !['', strings.viewToggle.list, strings.viewToggle.map].includes(name))).toEqual([]);
+    expect(texts('record: kendi yerin, yükleniyor', 'h1')).toEqual([ownText.unnamed]);
+  });
+
+  it('kapandı notu: kayıt sayfasının iki hâli, sınırı ve etiketli satırlar taramadadır', () => {
+    const { tag, hint, mark, unmark, limit } = strings.record.closedNote;
+    expect(texts('record: yer, gidilmiş', 'button')).toContain(mark);
+    for (const state of ['kapandı denmiş', 'kapandı denmiş, en büyük yazı', 'kapandı denmiş kendi yerin', 'kapandı denmiş, konumsuz kendi mekânın']) {
+      expect(texts(`record: ${state}`, 'button'), state).toContain(unmark);
+      expect(texts(`record: ${state}`, 'span'), state).toContain(tag);
+      expect(texts(`record: ${state}`, 'p'), state).toContain(hint);
+    }
+    expect(texts('record: kapandı denmiş, kaydetme kapalı', 'span')).toContain(tag);
+    expect(texts('record: kapandı denmiş, kaydetme kapalı', 'button')).not.toContain(unmark);
+    expect(texts('record: kapandı notu dolu', 'p')).toContain(limit(500));
+    expect(texts('record: lezzet, mekânları kapanmış', 'p')).toContain(strings.record.allVenuesClosed);
+    const TAGGED = [
+      'journal: kapandı notlarıyla',
+      'journal: kapandı notlarıyla, İstediklerim',
+      'passportProvince: kapandı notuyla',
+      'year: kapandı notlarıyla',
+      'trips: takvim, kendi yerinle ve kapandı notuyla',
+      'trip: kendi yerinle ve kapandı notlarıyla',
+      'list: Kendi yerlerin, kapandı notlarıyla',
+      'search: kapandı notu sonuçta',
+    ];
+    for (const state of TAGGED) {
+      expect(texts(state, 'span'), state).toContain(tag);
+    }
+    for (const state of ['trips: takvim, kendi yerinle ve kapandı notuyla', 'trip: kendi yerinle ve kapandı notlarıyla', 'tripRoute: kendi yerin durakta']) {
+      expect(texts(state, 'span').some((line) => line.startsWith(`${ownText.tag} · `)), state).toBe(true);
+    }
+  });
+
   it('gezinin rotası ve geziye taşıma: dolu, boş, haritalı, kaydetmesi kapalı ve seçilemeyen gezi taramadadır', () => {
     const { itinerary, tripRoute: text, trips } = strings;
     expect(texts('trip: tarihli', 'a')).toContain(text.create);
@@ -1193,6 +1658,7 @@ describe('taranan ekranlar', () => {
       `${'x'.repeat(40)}1 kayıt · Elazığ`,
       'Bayramda gidilecekBoş',
       'Tekrar giderim1 kayıt · “Evet” dediklerin',
+      'Kendi yerlerinBoş',
     ]);
     expect(texts('lists: kendi listen yok', 'p')).toContain(text.empty);
     expect(texts('lists: 50 liste', 'p')).toContain(text.limit(50));
@@ -1219,6 +1685,71 @@ describe('taranan ekranlar', () => {
     expect(texts('liste sayfaları: seçim sayfası, dolu liste ve sınır', 'p')).toEqual(expect.arrayContaining([text.full(500), text.limit(50)]));
   });
 
+  it('defteri okuyan bütün ekranlar dört defterle de taranır; dolu defterlerde içerikleri gelir', () => {
+    const fixed: Route['name'][] = ['settings', 'sources', 'whatsnew', 'help', 'faq'];
+    const wanted = Object.keys(SCREENS).filter((name) => !(fixed as string[]).includes(name));
+    for (const [name] of FOUR_JOURNALS) {
+      const drawn = WITH_FOUR.filter(([, state]) => state.startsWith(`${name}, `));
+      expect([...new Set(drawn.map(([route]) => route))].sort(), name).toEqual([...wanted].sort());
+    }
+    const at = (state: string) => textOf(rootOf(`dört defter: ${state}`));
+    const { trips, lists, record, mark } = strings;
+    for (const name of ['örnek', 'kendi yerli', 'yalnızca tarihsiz']) {
+      expect(at(`${name}, trip, gezi`), name).not.toContain(trips.notFound);
+      expect(at(`${name}, list, liste`), name).not.toContain(lists.notFound);
+    }
+    for (const name of ['kendi yerli', 'yalnızca tarihsiz']) {
+      expect(at(`${name}, record, kendi yerin`), name).not.toContain(record.notFoundTitle);
+      expect(at(`${name}, record, kendi yerin`), name).toContain(record.closedNote.tag);
+      expect(at(`${name}, ranking, kaleler`), name).toContain('1.Harput Kalesi');
+    }
+    const undated = Object.values(undatedFull.entries).flatMap(({ visits = [] }) => visits);
+    expect(undated.length).toBeGreaterThan(6);
+    expect(undated.every((visit) => visit.date === undefined)).toBe(true);
+    for (const state of ['journal, Gittiklerim', 'record, yer', 'ranking, kaleler']) {
+      expect(at(`yalnızca tarihsiz, ${state}`), state).toContain(mark.unknownDate);
+    }
+    expect(at('yalnızca tarihsiz, trip, gezi')).toContain(trips.unknownDayLabel);
+    expect(at('boş, trips, çizelge')).toContain(trips.empty);
+  });
+
+  it('sıralama: soru, sonuç, silme onayı, engeller ve kapsam seçimi taramadadır', () => {
+    const { ranking: text, lists } = strings;
+    const names = (state: string) => texts(`ranking: ${state}`, 'button').filter(Boolean);
+    expect(texts('ranking: soru', 'h1')).toEqual([text.question]);
+    expect(names('soru').slice(-2)).toEqual([text.equal, text.later]);
+    expect(texts('ranking: yarım', 'button')).toEqual(expect.arrayContaining([text.showAll, text.resume, text.delete, text.askAgain]));
+    expect(texts('ranking: yarım', 'p')).toContain(text.waiting(2));
+    expect(names('tamam')).toEqual([...Array.from({ length: 5 }, () => text.askAgain), text.delete]);
+    expect(textOf(rootOf('ranking: tamam'))).not.toContain('sırada değil');
+    expect(texts('ranking: silme onayı', 'p')).toContain(text.deleteWarning);
+    for (const state of ['tek aday', 'boş']) {
+      expect(texts(`ranking: ${state}`, 'p'), state).toContain(text.obstacles.few);
+      expect(names(state), state).toEqual([]);
+    }
+    expect(names('kaydetme kapalı')).toEqual([]);
+    expect(texts('ranking: yarım, en büyük yazı', 'li')).toHaveLength(10);
+    expect(texts('ranking: bütün sıra', 'h2')).toEqual([text.currentLabel]);
+    expect(texts('ranking: bütün sıra', 'li')).toHaveLength(11);
+    expect(texts('ranking: yeri yeniden sorulan', 'h1')).toEqual([text.question]);
+    for (const state of ['ranking: kendi yerinle, soru', 'listRanking: soru']) {
+      expect(texts(state, 'h1'), state).toEqual([text.question]);
+      expect(texts(state, 'span').some((line) => line.startsWith(`${ownText.tag} · `)), state).toBe(true);
+    }
+    expect(texts('ranking: kendi yerinle, sonuç', 'li')).toHaveLength(3);
+    expect(texts('listRanking: yarım, en büyük yazı', 'p')).toContain(text.waiting(1));
+    expect(texts('listRanking: silme onayı', 'p')).toContain(text.deleteWarning);
+    expect(texts('listRanking: tek aday', 'p')).toContain(text.obstacles.few);
+    expect(texts('listRanking: kaydetme kapalı', 'li')).toHaveLength(2);
+    expect(texts('listRanking: kaydetme kapalı', 'button').filter(Boolean)).toEqual([]);
+    expect(texts('listRanking: karışık, sırası var', 'p')).toContain(text.obstacles.mixed);
+    expect(texts('listRanking: bulunamadı', 'p')).toContain(lists.notFound);
+    expect(texts('lists: sıralamalarla', 'a')).toContain("Kaleler13 kaydın 4'ü sıralı");
+    expect(texts('sıralama kapsamı: tür ve listeler', 'button').some((name) => name.startsWith('Kaleler'))).toBe(true);
+    expect(texts('sıralama kapsamı: tür ve listeler', 'p')).toEqual(expect.arrayContaining(Object.values(text.obstacles)));
+    expect(texts('list: dolu', 'p')).toContain(text.obstacles.mixed);
+  });
+
   it('liste karesinin yanında her yerde bir ad yazar; kare ekran okuyucudan gizlidir', () => {
     const swatches = ALL.flatMap(([, root]) => descendants(root)).filter(
       ({ attrs }) => /\bbg-list-/.test(attrs.class ?? '') || (attrs.class ?? '').includes('border border-ink-muted'),
@@ -1230,6 +1761,29 @@ describe('taranan ekranlar', () => {
       const owner = ancestor(swatch, ({ tag }) => ['a', 'button', 'label', 'h1'].includes(tag));
       expect(owner && textOf(owner).trim()).toBeTruthy();
     }
+  });
+
+  it('Yarışma: giriş, üç türden soru, yanıtlar ve bitiş taramadadır', () => {
+    const { quiz } = strings;
+    expect(texts('quiz: giriş, gidilen il az', 'p')).toContain(quiz.visitedLocked);
+    expect(texts('quiz: giriş, en iyi sonuçla', 'p')).toContain(quiz.best(8));
+    for (const { kind } of QUIZ_KINDS) {
+      expect(texts(`quiz: soru, ${kind}`, 'h1')[0], kind).toContain(quiz.questions[kind]);
+      expect(texts(`quiz: soru, ${kind}`, 'button').includes(quiz.skip), kind).toBe(kind === 'il');
+      const labels = (state: string) => texts(`quiz: yanıt, ${kind}, ${state}`, 'button').filter((label) => /doğrusu bu$|senin yanıtın$/.test(label)).length;
+      expect([labels('yanlış'), labels('doğru')], kind).toEqual([2, 1]);
+      expect(texts(`quiz: yanıt, ${kind}, yanlış`, 'button').at(-1), kind).toMatch(/^(Sonraki soru|Sonucu gör)$/);
+    }
+    expect(texts('quiz: bitiş', 'h1')).toEqual(['7/10']);
+    expect(texts('quiz: bitiş', 'li')).toHaveLength(10);
+    expect(texts('quiz: okunamayan defter', 'p')).toEqual([strings.journal.notices['load-failed']]);
+    const chosen = descendants(rootOf('quiz: giriş, Gittiğim iller seçili')).filter(({ attrs }) => attrs['aria-pressed'] === 'true');
+    expect(chosen.map(textOf)).toEqual([quiz.scopes.visited]);
+    expect(texts('quiz: giriş, en büyük yazı', 'p')).toEqual(expect.arrayContaining([quiz.visitedLocked, quiz.best(10)]));
+    expect(texts('quiz: giriş, kaydetme kapalı', 'button')).toContain(quiz.start);
+    expect(texts('quiz: son sorunun yanıtı', 'button')).toContain(quiz.finish);
+    expect(texts('quiz: bitiş, yeni en iyi', 'p')).toContain(quiz.newBest);
+    expect(texts('quiz: bitiş, sıfır doğru, en büyük yazı', 'h1')).toEqual(['0/10']);
   });
 
   it('İstatistik’in bölümleri ikinci düzey başlıktır', () => {

@@ -1,7 +1,7 @@
 // Pasaport: illerin damga durumu ve bir ilin geçmişi (saf). Hiçbiri saklanmaz; defterden ve atlastan hesaplanır.
 // Damga, ilde gidilen yer ve yenen lezzet sayısı gerekene ulaşınca vardır; mekân sayılmaz. İlde eşik kadar kayıt
-// yoksa hepsi yeter. Yalnızca atlasta bulunan kayıtlar sayılır (derived.ts).
-import { atlasByPlate } from '../../data/atlas/index.ts';
+// yoksa hepsi yeter. Damga yalnızca atlasın kayıtlarını sayar; ilin geçmişi kendi eklediğin yerleri de.
+import type { AtlasFiles } from '../../data/atlas/types.ts';
 import { REGIONS, provinces, type Province, type Region } from '../../data/provinces.ts';
 import { compareTr } from '../turkish';
 import { newestFirst } from './dates';
@@ -61,12 +61,12 @@ function stampPart(count: number, available: number, threshold: number): StampPa
 }
 
 // visited: ilin gidilmiş kayıtları.
-function stampOf(plate: number, visited: readonly VisitedRecord[], threshold: StampThreshold, source: AtlasSource): ProvinceStamp {
-  const atlas = Object.hasOwn(source, plate) ? source[plate] : undefined;
+function stampOf(plate: number, visited: readonly VisitedRecord[], threshold: StampThreshold, atlas: AtlasFiles): ProvinceStamp {
+  const file = Object.hasOwn(atlas, plate) ? atlas[plate] : undefined;
   const visitedPlaces = visited.filter(({ type }) => type === 'yer');
   const visitedFoods = visited.filter(({ type }) => type === 'lezzet');
-  const places = stampPart(visitedPlaces.length, atlas?.places.length ?? 0, threshold.places);
-  const foods = stampPart(visitedFoods.length, atlas?.foods.length ?? 0, threshold.foods);
+  const places = stampPart(visitedPlaces.length, file?.places.length ?? 0, threshold.places);
+  const foods = stampPart(visitedFoods.length, file?.foods.length ?? 0, threshold.foods);
   if (visited.length === 0) {
     return { plate, state: 'none', places, foods, date: undefined };
   }
@@ -83,11 +83,11 @@ function stampOf(plate: number, visited: readonly VisitedRecord[], threshold: St
 export function provinceStamp(
   journal: Journal,
   plate: number,
+  atlas: AtlasFiles,
   threshold: StampThreshold = stampThresholdOf(journal),
-  source: AtlasSource = atlasByPlate,
 ): ProvinceStamp {
-  const visited = visitedRecords(journal, source).filter((entry) => entry.plate === plate);
-  return stampOf(plate, visited, threshold, source);
+  const visited = visitedRecords(journal, atlas).filter((entry) => entry.plate === plate);
+  return stampOf(plate, visited, threshold, atlas);
 }
 
 const provincesByRegion = REGIONS.map((region): { region: Region; members: Province[] } => ({
@@ -96,11 +96,11 @@ const provincesByRegion = REGIONS.map((region): { region: Region; members: Provi
 }));
 
 // Bütün illerin damgası, bölge bölge.
-export function stampSummary(journal: Journal, source: AtlasSource = atlasByPlate): StampSummary {
+export function stampSummary(journal: Journal, atlas: AtlasFiles): StampSummary {
   const threshold = stampThresholdOf(journal);
-  const byPlate = groupBy(visitedRecords(journal, source), ({ plate }) => plate);
+  const byPlate = groupBy(visitedRecords(journal, atlas), ({ plate }) => plate);
   const regions = provincesByRegion.map(({ region, members }): RegionStamps => {
-    const stamps = members.map(({ plate }) => stampOf(plate, byPlate.get(plate) ?? [], threshold, source));
+    const stamps = members.map(({ plate }) => stampOf(plate, byPlate.get(plate) ?? [], threshold, atlas));
     return { region, stamped: stamps.filter(({ state }) => state === 'stamped').length, provinces: stamps };
   });
   return {
@@ -122,7 +122,7 @@ export interface ProvinceHistory {
 }
 
 // Bir ilde yapılanlar: yer, lezzet ve mekân.
-export function provinceHistory(journal: Journal, plate: number, source: AtlasSource = atlasByPlate): ProvinceHistory {
+export function provinceHistory(journal: Journal, plate: number, source: AtlasSource): ProvinceHistory {
   const visited = visitedRecords(journal, source).filter((entry) => entry.plate === plate);
   const days = new Set(visited.flatMap(({ visits }) => visits.flatMap(({ date }) => date ?? [])));
   return {

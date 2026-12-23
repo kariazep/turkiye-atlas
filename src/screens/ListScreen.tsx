@@ -1,4 +1,5 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { useId, useMemo, useState, type ReactNode } from 'react';
+import { AddOwnLink } from '../components/AddOwnLink';
 import { Chip, ChipGroup } from '../components/Chip';
 import type { FormResult } from '../components/FormSheet';
 import { JournalNotice } from '../components/JournalNotice';
@@ -10,20 +11,29 @@ import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
 import { useAppCloseGuard } from '../components/useCloseGuard';
 import { useLostFocusRescue } from '../components/useLostFocusRescue';
 import { provinces } from '../data/provinces';
-import { AGAIN_LIST, groupList, listRecords, ownList, summarizeList, type ListRecord } from '../lib/journal/lists';
+import { AGAIN_LIST, OWN_PLACES_LIST, groupList, listRecords, ownList, summarizeList, type ListRecord } from '../lib/journal/lists';
 import { visitCount, type Journal, type ListColor } from '../lib/journal/model';
+import { listScope, rankingOf } from '../lib/journal/rankedScopes';
 import { useEditableJournal, useJournal, useReadableJournal } from '../lib/journal/react';
 import { useJournalView } from '../lib/journalViewState';
 import { Link, useNavigation } from '../lib/navigation';
 import { LISTS_ROUTE } from '../lib/route';
 import { KIND_FILTERS } from '../lib/search';
 import { toUpperTr } from '../lib/turkish';
+import { useAtlas } from '../lib/useAtlas';
 import { strings } from '../strings';
-import { foodListMeta, kindLabel, placeMeta, venueListMeta, withVisitsMeta } from './recordText';
+import { foodListMeta, kindLabel, placeMeta, statusTags, venueListMeta, withOwnMeta, withVisitsMeta } from './recordText';
 
 const text = strings.lists;
+const HEADER_ACTION = 'min-h-touch-min min-w-touch-min font-sans text-body font-semibold text-accent';
 
-// Liste sayfası: kendi listen ya da hazır "Tekrar giderim". Kimlik değişince ekran yeniden kurulur (App, key).
+// Kimlik → hazır listenin adı, boşken metni ve sonundaki bağlantı.
+const READY_LISTS: Readonly<Record<string, Pick<ListPageProps, 'name' | 'empty' | 'footer'>>> = {
+  [AGAIN_LIST]: { name: text.again, empty: text.againEmpty },
+  [OWN_PLACES_LIST]: { name: text.ownPlaces, empty: text.ownPlacesEmpty, footer: <AddOwnLink text={strings.ownPlace.add} prefill={{}} /> },
+};
+
+// Liste sayfası: kendi listen ya da hazır listelerden biri ("Tekrar giderim", "Kendi yerlerin"). Kimlik değişince ekran yeniden kurulur (App, key).
 export function ListScreen({ id }: { id: string }) {
   const journal = useReadableJournal();
   const { updateList, deleteList } = useJournal();
@@ -44,11 +54,12 @@ export function ListScreen({ id }: { id: string }) {
     }
   };
 
-  if (id === AGAIN_LIST) {
+  const ready = Object.hasOwn(READY_LISTS, id) ? READY_LISTS[id] : undefined;
+  if (ready) {
     return journal ? (
-      <ListPage journal={journal} id={id} name={text.again} color={null} empty={text.againEmpty} />
+      <ListPage journal={journal} id={id} color={null} {...ready} />
     ) : (
-      <Untitled title={text.again}>
+      <Untitled title={ready.name}>
         <JournalNotice />
       </Untitled>
     );
@@ -61,16 +72,7 @@ export function ListScreen({ id }: { id: string }) {
     );
   }
   if (!own) {
-    return (
-      <Untitled title={text.unnamed}>
-        <div className="px-margin">
-          <p className="font-sans text-body text-ink-muted">{text.notFound}</p>
-          <Link to={LISTS_ROUTE} className="mt-2 inline-flex min-h-touch items-center font-sans text-body font-semibold text-accent">
-            {text.openLists}
-          </Link>
-        </div>
-      </Untitled>
-    );
+    return <MissingList />;
   }
   return (
     <>
@@ -89,8 +91,22 @@ export function ListScreen({ id }: { id: string }) {
   );
 }
 
-// Listenin kendisi gösterilemezken: yalnızca başlık ve altındaki açıklama.
-function Untitled({ title, children }: { title: string; children: ReactNode }) {
+// Kimliği bilinmeyen ya da silinmiş liste (sıralaması da).
+export function MissingList() {
+  return (
+    <Untitled title={text.unnamed}>
+      <div className="px-margin">
+        <p className="font-sans text-body text-ink-muted">{text.notFound}</p>
+        <Link to={LISTS_ROUTE} className="mt-2 inline-flex min-h-touch items-center font-sans text-body font-semibold text-accent">
+          {text.openLists}
+        </Link>
+      </div>
+    </Untitled>
+  );
+}
+
+// Listenin (ya da sıralamanın) kendisi gösterilemezken: yalnızca başlık ve altındaki açıklama.
+export function Untitled({ title, children }: { title: string; children: ReactNode }) {
   return (
     <Screen nav="journal">
       <ScreenHeader>
@@ -110,12 +126,15 @@ interface ListPageProps {
   empty: string;
   // Verilmezse "Düzenle" çizilmez.
   onEdit?: () => void;
+  // Kayıtların (ya da boş liste metninin) altında.
+  footer?: ReactNode;
 }
 
-function ListPage({ journal, id, name, color, empty, onEdit }: ListPageProps) {
+function ListPage({ journal, id, name, color, empty, onEdit, footer }: ListPageProps) {
   const editable = useEditableJournal();
   const { listKind, setListKind } = useJournalView();
-  const records = useMemo(() => listRecords(journal, id) ?? [], [journal, id]);
+  const source = useAtlas();
+  const records = useMemo(() => listRecords(journal, id, source) ?? [], [journal, id, source]);
   const { count, visited, mixed } = useMemo(() => summarizeList(journal, records), [journal, records]);
   // Çipler yokken eski seçim listeyi süzmesin.
   const kind = mixed && listKind?.id === id ? listKind.kind : 'all';
@@ -132,16 +151,14 @@ function ListPage({ journal, id, name, color, empty, onEdit }: ListPageProps) {
           </span>
           <span className="min-w-0 wrap-anywhere">{name}</span>
         </h1>
-        {onEdit ? (
-          <button
-            type="button"
-            aria-haspopup="dialog"
-            onClick={onEdit}
-            className="min-h-touch-min min-w-touch-min self-start font-sans text-body font-semibold text-accent"
-          >
-            {text.edit}
-          </button>
-        ) : null}
+        <div className="flex flex-wrap items-center gap-x-6 empty:hidden">
+          {onEdit ? (
+            <button type="button" aria-haspopup="dialog" onClick={onEdit} className={HEADER_ACTION}>
+              {text.edit}
+            </button>
+          ) : null}
+          {color !== null && count > 0 ? <RankAction journal={journal} id={id} /> : null}
+        </div>
       </ScreenHeader>
       {/* Değiştiren düğmeler yoksa nedeni yazar. */}
       {editable ? null : <JournalNotice />}
@@ -175,8 +192,35 @@ function ListPage({ journal, id, name, color, empty, onEdit }: ListPageProps) {
           </section>
         );
       })}
+      {footer}
     </Screen>
   );
+}
+
+// "Sırala": listenin sıralamasını açar. Sıralanamıyorsa ve gösterilecek sırası da yoksa pasiftir, nedeni yanında yazar;
+// kaydetme kapalıyken yalnızca var olan sıra açılabilir.
+function RankAction({ journal, id }: { journal: Journal; id: string }) {
+  const source = useAtlas();
+  const editable = useEditableJournal();
+  const noteId = useId();
+  const { ranked, obstacle } = useMemo(() => rankingOf(journal, listScope(id), source), [journal, id, source]);
+  if (ranked.length > 0 || (editable && obstacle === null)) {
+    return (
+      <Link to={{ name: 'listRanking', id }} className={`${HEADER_ACTION} inline-flex items-center`}>
+        {strings.ranking.open}
+      </Link>
+    );
+  }
+  return editable && obstacle ? (
+    <>
+      <button type="button" disabled aria-describedby={noteId} className={`${HEADER_ACTION} disabled:opacity-50`}>
+        {strings.ranking.open}
+      </button>
+      <p id={noteId} className="font-sans text-meta text-ink-muted">
+        {strings.ranking.obstacles[obstacle]}
+      </p>
+    </>
+  ) : null;
 }
 
 // "Kale · Merkez · 2 kez".
@@ -198,7 +242,8 @@ function ListedRow({ journal, entry }: { journal: Journal; entry: ListRecord }) 
       to={{ name: 'record', plate, type, id: record.id }}
       name={record.name}
       icon={<RecordIcon found={entry} kindInText />}
-      meta={withVisitsMeta(visitCount(journal, type, record.id), rowMeta(entry))}
+      meta={withOwnMeta(record, withVisitsMeta(visitCount(journal, type, record.id), rowMeta(entry)))}
+      tags={statusTags(entry)}
       markable
       wrapMeta
     />

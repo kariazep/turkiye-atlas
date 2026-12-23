@@ -14,19 +14,30 @@ import { migrateV1, readJournalV2, type JournalV2 } from './model.v2';
 import { migrateV2, readJournalV3, type JournalV3 } from './model.v3';
 import { JournalFormatError, hasExactKeys, hasOnlyKeys, isPlainObject, isTextWithin } from './parsing';
 import {
+  MAX_CLOSED,
+  MAX_DISTRICT_LENGTH,
   MAX_LISTS,
   MAX_LIST_ITEMS,
   MAX_LIST_NAME_LENGTH,
+  MAX_OWN_NAME_LENGTH,
+  MAX_OWN_PLACES,
+  MAX_RANKINGS,
   MAX_SECTION_NOTE_LENGTH,
   MAX_TRIPS,
   MAX_TRIP_NAME_LENGTH,
   SECTION_NAMES,
   hasSections,
+  isClosable,
   isListColor,
   isListItem,
   isListItems,
+  isOwnKey,
+  isRankedKeys,
+  isRankingScope,
   isSectionId,
   listScope,
+  ownForFile,
+  readOwn,
   readSections,
   sectionsForFile,
   tripForFile,
@@ -35,6 +46,7 @@ import {
   type IdPrefix,
   type JournalSections,
   type ListColor,
+  type OwnPlace,
   type RecordList,
   type Trip,
   type TripRoute,
@@ -59,6 +71,7 @@ export {
   MAX_TRIP_NAME_LENGTH,
   MAX_TRIP_STOPS,
   hasSections,
+  isOwnKey,
   type ListColor,
   type OwnPlace,
   type RecordList,
@@ -653,6 +666,132 @@ export function setListItem(journal: Journal, id: string, key: string, on: boole
   }
   const next = on ? [...items, key] : items.filter((item) => item !== key);
   return withRootField(journal, 'lists', { ...journal.lists, [id]: next.length > 0 ? { ...info, items: next } : info });
+}
+
+// Metinler kırpılır, boşları ve varsayılan tür ("diğer") yazılmaz; tür yalnızca yerde vardır. Kurala uymuyorsa undefined.
+function ownFrom({ name, province, district, kind, lat, lon, note }: OwnPlace, key: string): OwnPlace | undefined {
+  const optional = (text = '', max: number) => normalizeName(text, max) || undefined;
+  return readOwn(
+    {
+      name: normalizeName(name, MAX_OWN_NAME_LENGTH),
+      province,
+      district: optional(district, MAX_DISTRICT_LENGTH),
+      kind: key.startsWith('yer:') && kind !== 'diger' ? kind : undefined,
+      lat,
+      lon,
+      note: optional(note, MAX_SECTION_NOTE_LENGTH),
+    },
+    key,
+  );
+}
+
+// key: "yer:" ya da "mekan:" ile newId'nin "k" ön ekli kimliği.
+export function createOwn(journal: Journal, key: string, info: OwnPlace): Journal {
+  const { own = {} } = journal;
+  const place = ownFrom(info, key);
+  if (!place || !isOwnKey(key) || itemOf(own, key) || Object.keys(own).length >= MAX_OWN_PLACES) {
+    return journal;
+  }
+  return withRootField(journal, 'own', { ...own, [key]: place });
+}
+
+// Bütün bilgiyi yeniden yazar (verilmeyen alan silinir). Anahtar aynı kalır: ziyaretler, listeler ve rotalar kopmaz.
+export function updateOwn(journal: Journal, key: string, info: OwnPlace): Journal {
+  const place = itemOf(journal.own, key);
+  const next = ownFrom(info, key);
+  if (!place || !next || JSON.stringify(ownForFile(place)) === JSON.stringify(ownForFile(next))) {
+    return journal;
+  }
+  return withRootField(journal, 'own', { ...journal.own, [key]: next });
+}
+
+// Değişen öğeleriyle yeni nesne; hiçbiri değişmediyse aynısı, öğe kalmadıysa undefined. change undefined döndürürse öğe
+// silinir.
+function mapItems<T>(
+  record: Readonly<Record<string, T>> | undefined,
+  change: (item: T) => T | undefined,
+): Readonly<Record<string, T>> | undefined {
+  const items = Object.entries(record ?? {});
+  const next = items.flatMap(([key, item]): [string, T][] => {
+    const changed = change(item);
+    return changed === undefined ? [] : [[key, changed]];
+  });
+  if (next.length === items.length && next.every(([, item], index) => item === items[index][1])) {
+    return record;
+  }
+  return next.length > 0 ? Object.fromEntries(next) : undefined;
+}
+
+// Kendi yerini ve defterdeki bütün izini siler: ziyaretleri ve isteği, listelerdeki, sıralamalardaki, gezi
+// rotalarındaki yeri ve kapandı notu. Başka hiçbir kayıt değişmez.
+export function deleteOwn(journal: Journal, key: string): Journal {
+  const { own, closed } = journal;
+  if (!own || !itemOf(own, key)) {
+    return journal;
+  }
+  // Anahtarı çıkarılmış dizi (içinde yoksa aynısı); kalan yoksa undefined.
+  const without = (keys: readonly string[] = []) => {
+    const rest = keys.includes(key) ? keys.filter((item) => item !== key) : keys;
+    return rest.length > 0 ? rest : undefined;
+  };
+  const kept: JournalSections = {
+    trips: mapItems(journal.trips, (trip) =>
+      trip.route?.stops.includes(key) ? tripWithRoute(trip, { ...trip.route, stops: without(trip.route.stops) ?? [] }) : trip,
+    ),
+    lists: mapItems(journal.lists, (list) => {
+      if (!list.items?.includes(key)) {
+        return list;
+      }
+      const { items, ...info } = list;
+      const rest = without(items);
+      return rest ? { ...info, items: rest } : info;
+    }),
+    own: withoutKey(own, key),
+    rankings: mapItems(journal.rankings, without),
+    closed: closed && without(closed),
+  };
+  let next = itemOf(journal.entries, key) ? withRecord(journal, key, undefined) : journal;
+  for (const field of SECTION_NAMES) {
+    if (next[field] !== kept[field]) {
+      next = withRootField(next, field, kept[field]);
+    }
+  }
+  return next;
+}
+
+// Kapsamın sırasını (iyiden kötüye) verildiği gibi yazar; boş sıra kapsamı siler. Hangi eski anahtarın düşeceği, hangisinin
+// korunacağı atlasa bağlıdır, onu çağıran hesaplar (rankedScopes.ts, rankingKeys). Puanlara dokunmaz.
+export function setRanking(journal: Journal, scope: string, keys: readonly string[]): Journal {
+  const { rankings = {}, lists = {} } = journal;
+  if (keys.length === 0) {
+    return deleteRanking(journal, scope);
+  }
+  const current = itemOf(rankings, scope);
+  const isOrphan = scope.startsWith(listScope('')) && !Object.keys(lists).some((id) => listScope(id) === scope);
+  const isFull = current === undefined && Object.keys(rankings).length >= MAX_RANKINGS;
+  const isSame = current?.length === keys.length && current.every((key, index) => key === keys[index]);
+  if (!isRankingScope(scope) || isOrphan || isFull || isSame || !isRankedKeys(keys)) {
+    return journal;
+  }
+  return withRootField(journal, 'rankings', { ...rankings, [scope]: [...keys] });
+}
+
+// Kapsamın sıralamasını siler; kayıtlar ve puanlar durur.
+export function deleteRanking(journal: Journal, scope: string): Journal {
+  const { rankings } = journal;
+  return rankings && itemOf(rankings, scope) ? withRootField(journal, 'rankings', withoutKey(rankings, scope)) : journal;
+}
+
+// Kapandı notunu koyar ya da kaldırır; yalnızca yer ve mekânda. Dolu listeye eklemez, son not kalkınca alan da silinir.
+// Ziyaretlere, puanlara ve listelere dokunmaz.
+export function setClosed(journal: Journal, key: string, on: boolean): Journal {
+  const { closed = [], own = {} } = journal;
+  const isUnknownOwn = isOwnKey(key) && !itemOf(own, key);
+  if (closed.includes(key) === on || (on && (!isClosable(key) || isUnknownOwn || closed.length >= MAX_CLOSED))) {
+    return journal;
+  }
+  const next = on ? [...closed, key].sort() : closed.filter((item) => item !== key);
+  return withRootField(journal, 'closed', next.length > 0 ? next : undefined);
 }
 
 function isGoalCount(value: unknown, kind: GoalKind): value is number {

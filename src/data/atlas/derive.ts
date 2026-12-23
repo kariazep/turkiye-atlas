@@ -1,8 +1,8 @@
 // Kayıtlardan türetilen bilgiler (saf fonksiyonlar). Dosyaya yazılmaz; ekranlar ve doğrulayıcı aynı kodu kullanır.
-import type { AtlasFile, AtlasFood, Fee, RecordIds } from './types.ts';
+import type { AtlasFood, Fee, ProvinceRecords, RecordIds } from './types.ts';
 
 // Lezzete nasıl ulaşılır: yeme-içme mekânı, satın alma, tarif ya da hiçbiri (öncelik bu sırada).
-export function foodLayer(atlas: AtlasFile, food: AtlasFood): 'venue' | 'buy' | 'find' | 'none' {
+export function foodLayer(atlas: ProvinceRecords, food: AtlasFood): 'venue' | 'buy' | 'find' | 'none' {
   const linked = atlas.venues.filter((venue) => venue.foods.includes(food.id));
   // Rol yazılmamışsa mekân yeme-içme yeridir.
   if (linked.some((venue) => (venue.role ?? 'yeme-icme') === 'yeme-icme')) return 'venue';

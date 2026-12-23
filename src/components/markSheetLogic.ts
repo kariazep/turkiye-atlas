@@ -1,5 +1,6 @@
 // İşaret sayfasının kararları (saf): hangi durumda ne görünür, dokunuş deftere nasıl yazılır.
 import { locateRecord, venuesForFood } from '../data/atlas/lookup';
+import type { AtlasSource } from '../data/atlas/types';
 import type { JournalController } from '../lib/journal/controller';
 import {
   MAX_VISITS,
@@ -82,6 +83,7 @@ export function withVenueMark(target: SheetTarget, on: boolean): SheetTarget {
 export function markVenueOnClose(
   api: Pick<JournalController, 'setVisitVenue'> & { journal: Journal },
   target: SheetTarget,
+  source: AtlasSource,
 ): void {
   const { type, id } = target;
   const view = sheetView(api.journal, target);
@@ -89,7 +91,7 @@ export function markVenueOnClose(
     return;
   }
   const { where, date } = view.visit;
-  const located = locateRecord(type, id);
+  const located = locateRecord(type, id, source);
   if (!located || !where || !('venue' in where)) {
     return;
   }

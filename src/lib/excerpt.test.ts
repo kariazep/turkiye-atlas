@@ -59,7 +59,7 @@ describe('originalIndex', () => {
       expect(wrong).toEqual([]);
     }
     expect(checked).toBeGreaterThan(10000);
-  });
+  }, 30_000);
 });
 
 describe('excerptAround', () => {

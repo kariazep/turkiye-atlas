@@ -1,5 +1,6 @@
 // Tarihi bilinmeyen ziyaret: dosyada, işlemlerde, sıralamada ve türetilen listelerde.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { atlasByPlate } from '../../data/atlas/index.ts';
 import { getAtlas } from '../../data/atlas/lookup';
 import type { AtlasFile } from '../../data/atlas/types';
 import { compareTr } from '../turkish';
@@ -25,7 +26,7 @@ import { CURRENT_FILE, createJournalStorage, createMemoryAdapter } from './stora
 
 const NOW = () => new Date(2026, 11, 13, 15, 30);
 const TODAY = '2026-12-13';
-const elazig = getAtlas(23) as AtlasFile;
+const elazig = getAtlas(23, atlasByPlate) as AtlasFile;
 const source: AtlasSource = { 23: elazig };
 
 const journalOf = (entries: Record<string, JournalRecord>): Journal => ({ schemaVersion: 4, entries });

@@ -18,12 +18,13 @@ import { usePrefs } from '../lib/prefs/react';
 import { ITINERARY_ROUTE, PROVINCES_ROUTE, SETTINGS_ROUTE, sectionForType, type RecordType } from '../lib/route';
 import { KIND_FILTERS, type KindFilter } from '../lib/search';
 import { formatDateTr } from '../lib/turkish';
+import { useAtlas } from '../lib/useAtlas';
 import { useToday } from '../lib/useToday';
 import { visitDateText } from '../lib/visitDate';
 import { strings } from '../strings';
 import { JournalBoxes } from './journal/JournalBoxes';
 import { OnThisDay } from './journal/OnThisDay';
-import { kindLabel } from './recordText';
+import { kindLabel, statusTags, withOwnMeta } from './recordText';
 
 // "Defterim": sayaçlar, kutular (Pasaport, İstatistik, yıl, Geziler, Listelerim), "BUGÜN GEÇMİŞTE", gidilen ve istenen
 // kayıtların listeleri. Üst düzey ekran; geri düğmesi yok.
@@ -34,12 +35,13 @@ export function JournalScreen({ today: readToday }: { today?: () => Date }) {
   // Dosya okunamadıysa null: boş görünen defterden sayı ve anı çıkmaz.
   const readable = useReadableJournal();
   const today = useToday(readToday);
+  const source = useAtlas();
   const { prefs } = usePrefs();
   const view = useJournalView();
   const ready = status === 'ready';
-  const visited = ready ? journalEntries(journal) : [];
-  const wished = ready ? wishEntries(journal) : [];
-  const counters = journalCounters(journal);
+  const visited = ready ? journalEntries(journal, source) : [];
+  const wished = ready ? wishEntries(journal, source) : [];
+  const counters = journalCounters(journal, source);
   const { section, setSection } = view;
   const list = openList(section, visited.length, wished.length);
   // Kendiliğinden seçilen bölüm, listelenecek kayıt varken ilk gösterimde sabitlenir: istek listesinde "Gittim" denince
@@ -92,7 +94,7 @@ export function JournalScreen({ today: readToday }: { today?: () => Date }) {
             </FilteredList>
           ) : (
             <>
-              {wished.length > 0 ? <ItineraryLink stops={stopsOf(routeOf(prefs).stops).length} /> : null}
+              {wished.length > 0 ? <ItineraryLink stops={stopsOf(routeOf(prefs).stops, source).length} /> : null}
               <FilteredList items={wished} kind={view.kind} empty={<EmptyWishes />} label={strings.journal.lists.wished}>
                 {(entry) => <WishedRow key={entry.key} entry={entry} />}
               </FilteredList>
@@ -145,13 +147,17 @@ function VisitedRow({ entry }: { entry: JournalEntry }) {
       to={{ name: 'record', plate: entry.plate, type: entry.type, id: entry.record.id }}
       name={entry.record.name}
       icon={<RecordIcon found={entry} />}
-      meta={strings.journal.entryMeta(
-        provinceName(entry.plate),
-        strings.sections[sectionForType(entry.type)],
-        visitDateText(entry.latest.date),
-        entry.count,
-        entry.rating,
+      meta={withOwnMeta(
+        entry.record,
+        strings.journal.entryMeta(
+          provinceName(entry.plate),
+          strings.sections[sectionForType(entry.type)],
+          visitDateText(entry.latest.date),
+          entry.count,
+          entry.rating,
+        ),
       )}
+      tags={statusTags(entry)}
       text={entry.latest.note}
       wrapMeta
     />
@@ -164,11 +170,15 @@ function WishedRow({ entry }: { entry: WishEntry }) {
       to={{ name: 'record', plate: entry.plate, type: entry.type, id: entry.record.id }}
       name={entry.record.name}
       icon={<RecordIcon found={entry} />}
-      meta={strings.journal.wishMeta(
-        provinceName(entry.plate),
-        strings.sections[sectionForType(entry.type)],
-        formatDateTr(entry.wish),
+      meta={withOwnMeta(
+        entry.record,
+        strings.journal.wishMeta(
+          provinceName(entry.plate),
+          strings.sections[sectionForType(entry.type)],
+          formatDateTr(entry.wish),
+        ),
       )}
+      tags={statusTags(entry)}
       markable
       wrapMeta
     />
