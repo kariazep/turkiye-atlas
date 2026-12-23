@@ -40,6 +40,7 @@ const PURE_MODULES = [
   '/src/lib/map/ground.ts',
   '/src/lib/map/items.ts',
   '/src/lib/map/names.ts',
+  '/src/lib/map/neighborhood.ts',
   '/src/lib/map/scene.ts',
   '/src/lib/map/view.ts',
   '/src/lib/map/zoom.ts',
@@ -48,6 +49,7 @@ const PURE_MODULES = [
   '/src/lib/provinceViewState.tsx',
   '/src/lib/searchCore.ts',
   '/src/lib/searchFilters.ts',
+  '/src/screens/MapScreen.tsx',
   '/src/screens/province/ProvinceMap.tsx',
 ];
 

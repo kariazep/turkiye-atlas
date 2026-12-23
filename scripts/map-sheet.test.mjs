@@ -59,6 +59,20 @@ describe('harita föyü', () => {
     expect(() => run('23', 'gezilecek', '--district', 'Yok')).toThrow(/ilçenin kaydı yok: Yok/);
   });
 
+  it('Harita sekmesinin il ve komşuları düzeyini çizer: seçili ilin çizgisi, boyalı ve boyasız illerde adlar', () => {
+    const svg = sheet('23', '--neighbors', '--states');
+    const { accent, ink, ['on-accent']: onAccent } = paletteOf('light');
+    for (const name of ['Elazığ', 'Bingöl', 'Diyarbakır', 'Erzincan', 'Malatya', 'Tunceli']) {
+      expect(svg.match(new RegExp(`>${name}</text>`, 'g')), name).toHaveLength(2);
+    }
+    expect(svg).toMatch(new RegExp(`fill="${onAccent}">Elazığ<`));
+    expect(svg).toMatch(new RegExp(`fill="${ink}">[^<]+<`));
+    expect(svg.match(new RegExp(`fill="none" stroke="${ink}"`, 'g'))).toHaveLength(1);
+    expect(svg).toContain(`fill="${accent}"`);
+    expect(svg).not.toContain('<circle ');
+    expect(svg).not.toMatch(/var\(|class=|undefined|NaN/);
+  });
+
   it('bilinmeyen il ya da bölümde kullanımını söyler', () => {
     for (const args of [['99'], ['23', 'lezzetler'], ['23', '--theme', 'mavi']]) {
       expect(() => run(...args)).toThrow(/Kullanım: node scripts\/map-sheet\.ts/);

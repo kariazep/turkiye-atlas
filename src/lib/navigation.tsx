@@ -291,14 +291,16 @@ interface LinkProps {
   className?: string;
   children: ReactNode;
   'aria-label'?: string;
-  ariaCurrent?: 'page';
+  ariaCurrent?: 'page' | 'true';
+  // Dokunuşu ekran kendisi karşılayabilir: true dönerse gezinilmez. onOpen'dan önce çağrılır.
+  onActivate?: () => boolean;
   // Bağlantı uygulama içinde açılırken, ekran değişmeden hemen önce.
   onOpen?: () => void;
   ref?: Ref<HTMLAnchorElement>;
 }
 
 // Uygulama içi bağlantı: gerçek <a href="#/...">; tıklamada geçmişi kendimiz yönetiriz.
-export function Link({ to, replace, className, children, 'aria-label': ariaLabel, ariaCurrent, onOpen, ref }: LinkProps) {
+export function Link({ to, replace, className, children, 'aria-label': ariaLabel, ariaCurrent, onActivate, onOpen, ref }: LinkProps) {
   const { navigate, active } = useNavigation();
   const onClick = (event: MouseEvent<HTMLAnchorElement>) => {
     if (
@@ -313,6 +315,9 @@ export function Link({ to, replace, className, children, 'aria-label': ariaLabel
       return;
     }
     event.preventDefault();
+    if (onActivate?.()) {
+      return;
+    }
     onOpen?.();
     navigate(to, { replace });
   };

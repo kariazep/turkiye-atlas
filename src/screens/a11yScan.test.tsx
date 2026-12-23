@@ -119,11 +119,13 @@ interface World {
   search?: Partial<Omit<SearchState, 'filters'>> & { filters?: Partial<AtlasFilters> };
   // İl sayfasında Elazığ'ın Gezilecek ve Lezzetler listelerindeki seçim.
   province?: { sort?: ProvinceSort; district?: string };
+  // Harita sekmesinde seçili il.
+  mapProvince?: number;
   view?: 'visited' | 'wished';
   sheet?: SheetTarget;
 }
 
-function draw(node: ReactNode, { journal = withJournal, prefs, location = IDLE_STATE, search = {}, province = {}, view, sheet }: World = {}) {
+function draw(node: ReactNode, { journal = withJournal, prefs, location = IDLE_STATE, search = {}, province = {}, mapProvince, view, sheet }: World = {}) {
   const viewStore = createJournalViewStore();
   if (view) {
     viewStore.setSection(view);
@@ -135,6 +137,8 @@ function draw(node: ReactNode, { journal = withJournal, prefs, location = IDLE_S
     }
     provinceView.setDistrict(elazig.plate, section, province.district ?? null);
   }
+  const mapView = createMapViewStore();
+  mapView.setMapProvince(mapProvince ?? null);
   const store = createSearchStore({ ...search, filters: { ...DEFAULT_ATLAS_FILTERS, ...search.filters } });
   return parseMarkup(
     renderToStaticMarkup(
@@ -144,7 +148,9 @@ function draw(node: ReactNode, { journal = withJournal, prefs, location = IDLE_S
             <SearchProvider store={store}>
               <JournalViewProvider store={viewStore}>
                 <ProvinceViewProvider store={provinceView}>
-                  <MarkSheetProvider initialTarget={sheet}>{node}</MarkSheetProvider>
+                  <MapViewProvider store={mapView}>
+                    <MarkSheetProvider initialTarget={sheet}>{node}</MarkSheetProvider>
+                  </MapViewProvider>
                 </ProvinceViewProvider>
               </JournalViewProvider>
             </SearchProvider>
@@ -221,6 +227,8 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ['dolu defter', draw(<MapScreen />)],
     ['boş defter', draw(<MapScreen />, { journal: emptyJournal })],
     ['yükleniyor', draw(<MapScreen />, { journal: LOADING_STATE })],
+    ['il ve komşuları', draw(<MapScreen />, { mapProvince: 23 })],
+    ['il ve komşuları, boş defter', draw(<MapScreen />, { journal: emptyJournal, mapProvince: 77 })],
   ],
   journal: [
     ['Gittiklerim', draw(<JournalScreen />)],
@@ -513,6 +521,15 @@ describe('taranan ekranlar', () => {
     for (const [state, root] of PROVINCE_MAPS) {
       expect(mapMarks(root).length > 0, state).toBe(state !== 'boş');
     }
+  });
+
+  it('Harita sekmesinin il ve komşuları düzeyi taramadadır: seçili il, düğmeleri ve komşu çipleri', () => {
+    const { openProvinceMap, backToTurkey } = strings.map;
+    expect(texts('map: il ve komşuları', 'h2')).toEqual(['Elazığ']);
+    expect(texts('map: il ve komşuları', 'a')).toContain(openProvinceMap);
+    expect(texts('map: il ve komşuları', 'button')).toEqual([backToTurkey, 'Bingöl', 'Diyarbakır', 'Erzincan', 'Malatya', 'Tunceli']);
+    expect(texts('map: il ve komşuları, boş defter', 'button')).toEqual([backToTurkey, 'Bursa', 'Kocaeli']);
+    expect(texts('map: dolu defter', 'h2')).toEqual([]);
   });
 
   it('Süzgeçler sayfasının durumları birlikte bütün grupları ve bütün çipleri gösterir', () => {

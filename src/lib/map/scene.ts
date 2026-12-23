@@ -65,7 +65,8 @@ export function coordinatesToPixel(view: MapView, { lat, lon }: Coordinates): XY
 // İl çokgenlerinin kutuları; ilk gerektiğinde bir kez hesaplanır.
 let provinceBoxes: readonly (Box | null)[] | undefined;
 
-function visibleProvinces({ x, y, width, height }: MapView) {
+// Kutusu görünüme giren iller, plaka sırasıyla.
+export function visibleProvinces({ x, y, width, height }: MapView) {
   provinceBoxes ??= turkeyMap.provinces.map(({ d }) => pathBox(d));
   const boxes = provinceBoxes;
   return turkeyMap.provinces.filter((_, index) => {
@@ -140,13 +141,18 @@ function drawingOf({ ground, view, frame, points, district = null, namedPlates =
   }
 }
 
+// Harita biriminden çerçevenin pikseline çeviren svg "transform" değeri.
+export function viewTransform({ x, y, scale }: MapView): string {
+  return `matrix(${scale} 0 0 ${scale} ${-x * scale} ${-y * scale})`;
+}
+
 export function mapScene(input: SceneInput): MapScene {
   const { view, frame, marks, textScale } = input;
   const { areas, outlines, anchors } = drawingOf(input);
   const names = placeNames(anchors.filter((anchor) => isInFrame(anchor, frame)), marks, frame, textScale);
   const named = new Set(names.map(({ key }) => key));
   return {
-    transform: `matrix(${view.scale} 0 0 ${view.scale} ${-view.x * view.scale} ${-view.y * view.scale})`,
+    transform: viewTransform(view),
     areas,
     outlines,
     centers: anchors.filter(({ square, key }) => square && named.has(key)).map(({ x, y }) => ({ x, y })),

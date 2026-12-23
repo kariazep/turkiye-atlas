@@ -119,7 +119,7 @@ const TARGET_TAGS = ['button', 'a', 'input', 'textarea', 'select'];
 export const TOUCH_EXCEPTIONS: readonly Exception[] = [
   {
     name: 'Haritadaki il',
-    reason: 'Hedef ilin haritadaki biçimidir, boyu coğrafyadan gelir; aynı 81 il İller ekranında tam boy satırdır.',
+    reason: 'Hedef ilin haritadaki biçimidir, boyu coğrafyadan gelir; küçük kalan komşu il için haritanın altında çip vardır, 81 il İller ekranında tam boy satırdır.',
     matches: ({ tag, children }) =>
       tag === 'a' && children.length === 1 && typeof children[0] !== 'string' && children[0].attrs['data-plate'] !== undefined,
   },

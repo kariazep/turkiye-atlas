@@ -10,10 +10,12 @@ import { provinces, type Province } from '../data/provinces';
 import { readyState } from '../lib/journal/controller';
 import { EMPTY_JOURNAL, addVisit } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
+import { MapViewProvider, createMapViewStore } from '../lib/mapViewState';
 import { searchAtlas, searchProvinceNames } from '../lib/searchCore';
 import { DEFAULT_ATLAS_FILTERS } from '../lib/searchFilters';
 import { SearchProvider, createSearchStore } from '../lib/searchState';
 import { strings } from '../strings';
+import { MapScreen } from './MapScreen';
 import { ProvinceScreen } from './ProvinceScreen';
 import { RecordScreen } from './RecordScreen';
 import { SearchScreen } from './SearchScreen';
@@ -128,6 +130,24 @@ describe('içeriği olmayan il: il sayfası', () => {
 
   it('üstte tek arama bağlantısı (#/ara, adı "Ara", büyüteç, renk temadan), başlıktan önce', () => {
     expectSearchButton(render(<ProvinceScreen province={istanbul} section="gezilecek" />));
+  });
+});
+
+describe('içeriği olmayan il: Harita sekmesi', () => {
+  it('seçili il satırı sayılar yerine "hazırlanıyor" der ve il sayfasına bağlanır; komşular yerindedir', () => {
+    const store = createMapViewStore();
+    store.setMapProvince(34);
+    const markup = render(
+      <MapViewProvider store={store}>
+        <MapScreen />
+      </MapViewProvider>,
+    );
+    expect(markup).toContain('>İstanbul</h2>');
+    expect(markup).toContain(`>${esc(strings.province.preparingTitle)}</p>`);
+    expect(markup).toMatch(new RegExp(`<a href="#/il/34" class="[^"]*">${strings.map.openProvince}</a>`));
+    expect(markup).not.toContain(strings.map.openProvinceMap);
+    expect(markup).not.toContain('haritada');
+    expect(markup).toContain('>Kocaeli</button>');
   });
 });
 

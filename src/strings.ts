@@ -407,6 +407,15 @@ export const strings = {
     // İl şeklinin erişilebilir adı: "Elazığ, işaretli" ya da "Elazığ".
     provinceLabel: (name: string, visited: boolean) => (visited ? `${name}, işaretli` : name),
     source: 'Harita: Natural Earth (kamu malı)',
+    prompt: 'Bir ile dokun, harita o ile yaklaşsın.',
+    // Seçili il satırında ilerlemenin sonuna eklenir: " · haritada 37 kayıt".
+    locatedCount: (count: number) => `${SEPARATOR}haritada ${count} kayıt`,
+    openProvinceMap: 'İl haritasını aç',
+    // İçeriği hazır olmayan ilde, il haritası yerine.
+    openProvince: 'İl sayfasını aç',
+    backToTurkey: "Türkiye'ye dön",
+    // Çiplerin grup adı; üst etikette büyük harfle yazılır.
+    neighbors: 'Komşu iller',
   },
   // Kayıtların haritası (harita bileşeni).
   mapView: {

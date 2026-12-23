@@ -1,34 +1,101 @@
+import { useLayoutEffect, useRef, type RefObject } from 'react';
+import { Chip, ChipGroup } from '../components/Chip';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
-import { provinces } from '../data/provinces';
-import { turkeyMap } from '../data/turkeyMap';
-import { visitedProvincePlates } from '../lib/journal/derived';
+import { countRecords, getAtlas, sortByName } from '../data/atlas/lookup';
+import type { AtlasFile } from '../data/atlas/types';
+import { neighborsOf } from '../data/provinceGraph';
+import { provinces, type Province } from '../data/provinces';
+import { turkeyMap, type TurkeyMapProvince } from '../data/turkeyMap';
+import type { Locatable } from '../lib/distance';
+import { provinceProgress, visitedProvincePlates } from '../lib/journal/derived';
 import { useJournal } from '../lib/journal/react';
+import { TEXT_SCALES } from '../lib/map/constants';
+import { neighborhoodOf } from '../lib/map/neighborhood';
+import { useMapView } from '../lib/mapViewState';
 import { Link } from '../lib/navigation';
-import { DEFAULT_SECTION } from '../lib/route';
+import { appearanceOf } from '../lib/prefs/prefs';
+import { usePrefs } from '../lib/prefs/react';
+import { DEFAULT_SECTION, type Route } from '../lib/route';
+import { toUpperTr } from '../lib/turkish';
 import { strings } from '../strings';
 
-// "Harita": gezdikçe boyanan Türkiye haritası. Üst düzey ekran; geri düğmesi yok.
-// Harita uygulamaya gömülüdür (internet gerektirmez), konum istemez, defteri yalnızca okur.
+const BUTTON = 'flex min-h-touch w-full items-center justify-center rounded-full px-margin py-2 font-sans text-body font-semibold';
+
+const provinceOf = (plate: number): Province => provinces[plate - 1];
+const provinceRoute = (plate: number): Route => ({ name: 'province', plate, section: DEFAULT_SECTION });
+const locatedCount = (records: readonly Locatable[]) => records.filter(({ lat, lon }) => lat !== null && lon !== null).length;
+
+// "Harita": gezdikçe boyanan Türkiye haritası; ile dokununca o ile ve komşularına yaklaşır. Üst düzey ekran; geri
+// düğmesi yok. Harita uygulamaya gömülüdür (internet gerektirmez), konum istemez, defteri yalnızca okur.
 export function MapScreen() {
   const { status, journal } = useJournal();
+  const { mapProvince, setMapProvince, setSectionView } = useMapView();
   const ready = status === 'ready';
   const visited = ready ? visitedProvincePlates(journal) : new Set<number>();
   const count = visited.size;
+
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const provinceRef = useRef<HTMLHeadingElement>(null);
+  // Seçim değişince dokunulan öğe kaybolabilir; odak yeni düzeyin başlığına geçer.
+  const focusAfter = useRef<RefObject<HTMLHeadingElement | null> | null>(null);
+  useLayoutEffect(() => {
+    focusAfter.current?.current?.focus({ preventScroll: true });
+    focusAfter.current = null;
+  });
+  const select = (plate: number | null) => {
+    focusAfter.current = plate === null ? titleRef : provinceRef;
+    setMapProvince(plate);
+  };
+
+  // İl sayfası harita görünümünde açılsın; gösterecek kaydı yoksa seçim olduğu gibi kalır.
+  const chooseMapView = (plate: number) => {
+    if (locatedCount(getAtlas(plate)?.places ?? []) > 0) {
+      setSectionView(DEFAULT_SECTION, 'map');
+    }
+  };
+  // Seçili ilin bağlantısı izlenir; öteki iller sayfalarını açmaz, seçilir.
+  const activate = (plate: number): boolean => {
+    if (plate === mapProvince) {
+      chooseMapView(plate);
+      return false;
+    }
+    select(plate);
+    return true;
+  };
+
   return (
     <Screen nav="map">
       <ScreenHeader back={false}>
         {ready ? <LabelLine>{strings.map.countLabel(count)}</LabelLine> : null}
-        <h1 className="font-serif text-title font-semibold text-ink">{strings.map.title}</h1>
+        <h1 ref={titleRef} tabIndex={-1} className="font-serif text-title font-semibold text-ink outline-none">
+          {strings.map.title}
+        </h1>
       </ScreenHeader>
       {/* Yüklenirken yalnızca başlık: boyanmamış harita bir an görünüp değişmesin. */}
       {ready ? (
         <>
-          <p className="px-margin pb-5 font-sans text-body text-ink">
-            {count === 0 ? strings.map.empty : strings.map.summary(count)}
-          </p>
-          <div className="px-margin">
-            <ProvinceMap visited={visited} />
+          <div className="flex flex-col gap-2 px-margin pb-5 font-sans text-body text-ink">
+            <p>{count === 0 ? strings.map.empty : strings.map.summary(count)}</p>
+            {mapProvince === null ? <p>{strings.map.prompt}</p> : null}
           </div>
+          <div className="px-margin">
+            {mapProvince === null ? (
+              <TurkeyMap visited={visited} onActivate={activate} />
+            ) : (
+              <NeighborhoodMap plate={mapProvince} visited={visited} onActivate={activate} />
+            )}
+          </div>
+          {mapProvince === null ? null : (
+            <div className="flex flex-col gap-5 px-margin pt-4 pb-2">
+              <SelectedProvince
+                plate={mapProvince}
+                headingRef={provinceRef}
+                onOpen={() => chooseMapView(mapProvince)}
+                onBack={() => select(null)}
+              />
+              <Neighbors plate={mapProvince} onSelect={select} />
+            </div>
+          )}
           <p className="px-margin pt-3 font-sans text-meta text-ink-muted">{strings.map.source}</p>
         </>
       ) : null}
@@ -36,36 +103,136 @@ export function MapScreen() {
   );
 }
 
-function provinceName(plate: number): string {
-  return provinces.find((province) => province.plate === plate)?.name ?? String(plate);
+interface MapProps {
+  visited: ReadonlySet<number>;
+  // true dönerse il sayfası açılmaz.
+  onActivate: (plate: number) => boolean;
 }
 
-// 81 il, her biri il sayfasına giden bir bağlantı. Çizgi kalınlığı ekran ölçeğinden bağımsızdır.
-function ProvinceMap({ visited }: { visited: ReadonlySet<number> }) {
+// 81 il, her biri il sayfasının adresini taşıyan bir bağlantı.
+function TurkeyMap({ visited, onActivate }: MapProps) {
+  return (
+    <svg viewBox={turkeyMap.viewBox} role="group" aria-label={strings.map.title} className="block h-auto w-full">
+      {turkeyMap.provinces.map((shape) => (
+        <ProvinceShape key={shape.plate} shape={shape} visited={visited} onActivate={onActivate} />
+      ))}
+    </svg>
+  );
+}
+
+// Seçili il ve komşuları; görünüme giren öteki iller de çizilir ve seçilebilir.
+function NeighborhoodMap({ plate, visited, onActivate }: MapProps & { plate: number }) {
+  const { prefs } = usePrefs();
+  const { frame, transform, provinces: shapes, outline, names } = neighborhoodOf(plate, TEXT_SCALES[appearanceOf(prefs).textSize]);
   return (
     <svg
-      viewBox={turkeyMap.viewBox}
+      viewBox={`0 0 ${frame.width} ${frame.height}`}
       role="group"
       aria-label={strings.map.title}
-      className="block h-auto w-full"
+      className="block h-auto w-full overflow-hidden"
     >
-      {turkeyMap.provinces.map((province) => {
-        const isVisited = visited.has(province.plate);
-        return (
-          <Link
-            key={province.plate}
-            to={{ name: 'province', plate: province.plate, section: DEFAULT_SECTION }}
-            aria-label={strings.map.provinceLabel(provinceName(province.plate), isVisited)}
+      <g transform={transform}>
+        {shapes.map((shape) => (
+          <ProvinceShape key={shape.plate} shape={shape} visited={visited} current={shape.plate === plate} onActivate={onActivate} />
+        ))}
+      </g>
+      {/* Bağlantıların üstünde, dokunulmayan katman: komşunun çizgisi seçili ilinkini örtmesin; adlar bağlantılarda
+          zaten okunur. Adın zemin renginde kenarı, ilinden taşan adı da okunur tutar. */}
+      <g aria-hidden="true" className="pointer-events-none">
+        <path d={outline} transform={transform} vectorEffect="non-scaling-stroke" className="fill-none stroke-ink stroke-2" />
+        {names.map(({ plate: named, text, x, y }) => (
+          <text
+            key={named}
+            x={x}
+            y={y}
+            dy="0.36em"
+            textAnchor="middle"
+            className={`${visited.has(named) ? 'fill-on-accent stroke-accent' : 'fill-ink stroke-paper-alt'} stroke-[3px] font-sans text-label [paint-order:stroke] [stroke-linejoin:round]`}
           >
-            <path
-              d={province.d}
-              data-plate={province.plate}
-              vectorEffect="non-scaling-stroke"
-              className={`${isVisited ? 'fill-accent' : 'fill-paper-alt'} stroke-divider stroke-1`}
-            />
-          </Link>
-        );
-      })}
+            {text}
+          </text>
+        ))}
+      </g>
     </svg>
+  );
+}
+
+interface ProvinceShapeProps extends MapProps {
+  shape: TurkeyMapProvince;
+  current?: boolean;
+}
+
+// Çizgi kalınlığı ekran ölçeğinden bağımsızdır.
+function ProvinceShape({ shape: { plate, d }, visited, current, onActivate }: ProvinceShapeProps) {
+  const isVisited = visited.has(plate);
+  return (
+    <Link
+      to={provinceRoute(plate)}
+      aria-label={strings.map.provinceLabel(provinceOf(plate).name, isVisited)}
+      ariaCurrent={current ? 'true' : undefined}
+      onActivate={() => onActivate(plate)}
+    >
+      <path
+        d={d}
+        data-plate={plate}
+        vectorEffect="non-scaling-stroke"
+        className={`${isVisited ? 'fill-accent' : 'fill-paper-alt'} stroke-divider stroke-1`}
+      />
+    </Link>
+  );
+}
+
+interface SelectedProvinceProps {
+  plate: number;
+  headingRef: RefObject<HTMLHeadingElement | null>;
+  // İl haritası açılmadan hemen önce.
+  onOpen: () => void;
+  onBack: () => void;
+}
+
+function SelectedProvince({ plate, headingRef, onOpen, onBack }: SelectedProvinceProps) {
+  const atlas = getAtlas(plate);
+  return (
+    <div className="flex flex-col gap-2">
+      <h2 ref={headingRef} tabIndex={-1} className="font-serif text-item font-semibold text-ink outline-none">
+        {provinceOf(plate).name}
+      </h2>
+      <p className="font-sans text-body text-ink-muted">{atlas ? <ProvinceNumbers atlas={atlas} /> : strings.province.preparingTitle}</p>
+      <Link to={provinceRoute(plate)} onOpen={onOpen} className={`${BUTTON} bg-accent text-on-accent`}>
+        {atlas ? strings.map.openProvinceMap : strings.map.openProvince}
+      </Link>
+      <button type="button" onClick={onBack} className={`${BUTTON} border border-accent bg-transparent text-accent active:bg-paper-alt`}>
+        {strings.map.backToTurkey}
+      </button>
+    </div>
+  );
+}
+
+// "Gezilen 1/27 · Tadılan 0/19 · Mekân 0/10 · haritada 37 kayıt".
+function ProvinceNumbers({ atlas }: { atlas: AtlasFile }) {
+  const { journal } = useJournal();
+  const { visitedPlaces, tastedFoods, visitedVenues } = provinceProgress(journal, atlas);
+  const { places, foods, venues } = countRecords(atlas);
+  return (
+    <>
+      {strings.province.progress(visitedPlaces, places, tastedFoods, foods, visitedVenues, venues)}
+      {strings.map.locatedCount(locatedCount(atlas.places) + locatedCount(atlas.venues))}
+    </>
+  );
+}
+
+// Haritada küçük kalan komşuya da buradan geçilir.
+function Neighbors({ plate, onSelect }: { plate: number; onSelect: (plate: number) => void }) {
+  return (
+    <div className="flex flex-col gap-2">
+      <LabelLine>{toUpperTr(strings.map.neighbors)}</LabelLine>
+      <ChipGroup label={strings.map.neighbors}>
+        {sortByName(neighborsOf(plate).map(provinceOf)).map((neighbor) => (
+          <Chip key={neighbor.plate} onClick={() => onSelect(neighbor.plate)}>
+            {neighbor.name}
+          </Chip>
+        ))}
+      </ChipGroup>
+    </div>
   );
 }

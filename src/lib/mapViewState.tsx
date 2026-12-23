@@ -14,7 +14,7 @@ export interface MapViewState {
   readonly sectionViews: Readonly<Partial<Record<Section, ViewMode>>>;
   // Yakınımda'nın görünümü.
   readonly nearbyView: ViewMode;
-  // Harita sekmesinde seçili ilin plakası.
+  // Harita sekmesinde seçili ilin plakası; null: Türkiye'nin tamamı.
   readonly mapProvince: number | null;
 }
 
