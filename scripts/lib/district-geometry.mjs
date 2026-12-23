@@ -8,8 +8,9 @@ import { projectPoint } from '../../src/data/provinceGeometry.ts';
 import { douglasPeucker, pointInRing, signedArea } from '../build-turkey-map.mjs';
 import { isoForPlate } from './plates.mjs';
 
-// Harita birimi (1 birim yaklaşık 1,6 km).
-export const SIMPLIFY_TOLERANCE = 0.15;
+// Harita birimi (1 birim yaklaşık 1,6 km). İl başına 60 KB ve 81 il için 1,2 MB bütçesine göre seçildi. Değişirse 81 ilin
+// dosyası birlikte yenilenmelidir; farklı eşikle üretilmiş iki komşu ilin ortak sınırı çakışmaz.
+export const SIMPLIFY_TOLERANCE = 0.25;
 // Bu alanın (birim²) altındaki halkalar (küçük adalar) atılır; her ilçenin en büyük halkası kalır.
 export const MIN_RING_AREA = 0.05;
 export const SOURCE = '© OpenStreetMap katkıda bulunanlar, ODbL 1.0';
@@ -21,6 +22,8 @@ const BOUNDARY_ROLES = new Set(['', 'outer', 'inner', 'exclave', 'enclave']);
 const AREA_MISMATCH = 0.01;
 // İl çiziminin içinde bu alandan (birim²) büyük boşluk varsa uyarı verilir (eksik ilçe olabilir).
 const MAX_HOLE_AREA = 0.5;
+// İl sınırının bu orandan fazlası hiçbir ilçenin sınırı değilse uyarı verilir (sınırda eksik ilçe boşluk bırakmaz).
+const MAX_UNCOVERED_SHARE = 0.01;
 
 const collator = new Intl.Collator('tr-TR', { sensitivity: 'base' });
 
@@ -338,6 +341,21 @@ export function buildDistrictMap({
     warnings.push(
       `il çiziminin içinde ${holes.length} boşluk var (${sum(holes.map((ring) => -ring.area)).toFixed(1)} birim²); ilçe eksik olabilir`,
     );
+  }
+  const wayLength = (ref) => {
+    const points = projected.get(ref);
+    return sum(points.slice(1).map(([x, y], index) => Math.hypot(x - points[index][0], y - points[index][1])));
+  };
+  const lengthOf = (refs) => sum(refs.map(wayLength));
+  const borderRefs = [...provinceWays.keys()];
+  const uncovered = lengthOf(borderRefs.filter((ref) => !useCount.has(ref))) / lengthOf(borderRefs);
+  if (uncovered > MAX_UNCOVERED_SHARE) {
+    warnings.push(`il sınırının %${(uncovered * 100).toFixed(1)} kadarı hiçbir ilçenin sınırında değil; ilçe eksik olabilir`);
+  }
+  const drawn = new Set(own.map((district) => district.relation));
+  const undrawn = (province.members ?? []).filter((member) => member.type === 'relation' && member.role === 'subarea' && !drawn.has(member.ref));
+  if (undrawn.length > 0) {
+    warnings.push(`il ilişkisinin alt birimlerinden ${undrawn.length} tanesi çizimde yok (ilişki ${undrawn.map((member) => member.ref).join(', ')})`);
   }
   const outlineArea = sum(outlineRings.map((ring) => ring.area));
   const districtArea = sum(districts.map((district) => district.area));

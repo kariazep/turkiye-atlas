@@ -1,7 +1,7 @@
 // İlçe kipinin komut satırı betikleri, ağa çıkmadan: örnek yanıt --raw-dir ile okunur, çıktı geçici klasöre yazılır.
 // Ayrıca iş akışındaki girdi denetimi adımı bash ile çalıştırılır.
 import { spawnSync } from 'node:child_process';
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -30,6 +30,15 @@ describe('fetch-districts.mjs', () => {
     const first = files.map((path) => readFileSync(join(dir, path), 'utf8'));
     expect(fetchDistricts('23').status).toBe(0);
     expect(files.map((path) => readFileSync(join(dir, path), 'utf8'))).toEqual(first);
+  });
+
+  it('--print-query ilin üç sorgu biçimini de yazdırır, dosya yazmaz', () => {
+    const { status, stdout } = run('scripts/fetch-districts.mjs', ['--plates', '34', '--print-query']);
+    expect(status).toBe(0);
+    for (const part of ['1. biçim (area)', '(area.alan)', '2. biçim (subarea)', 'rel(r.il:"subarea");', '3. biçim (split)', 'out body;', 'out ids;', 'rel(id:']) {
+      expect(stdout).toContain(part);
+    }
+    expect(existsSync(join(dir, 'out'))).toBe(false);
   });
 
   it.each([['0'], ['23, 34'], ['']])('geçersiz plaka listesini reddeder: "%s"', (plates) => {

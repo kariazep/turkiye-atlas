@@ -4,7 +4,7 @@ import { createProvinceContains } from '../../src/data/provinceGeometry.ts';
 import { isValidDistrictPath, parseDistrictMap } from '../../src/data/districtMap.ts';
 import { isValidPathData } from '../../src/data/turkeyMap.ts';
 import { signedArea } from '../build-turkey-map.mjs';
-import { assembleRings, buildDistrictMap, labelPoint, serializeDistrictMap } from './district-geometry.mjs';
+import { SIMPLIFY_TOLERANCE, assembleRings, buildDistrictMap, labelPoint, serializeDistrictMap } from './district-geometry.mjs';
 import { SAMPLE_BASE, SAMPLE_PLATE, relationOf, sampleResponse } from './district-sample.testHelper.mjs';
 
 const { projection } = JSON.parse(readFileSync('src/data/turkey-map.json', 'utf8'));
@@ -69,6 +69,13 @@ describe('ilçe çizimi', () => {
     expect(corners(map.outline).length).toBeGreaterThanOrEqual(4);
     // 7 yol × 61 düğümden çok azı kalır.
     expect(points(map.outline).size).toBeLessThan(150);
+  });
+
+  it('eşik verilmezse 0,25 birimdir; köken kaydına yazılır', () => {
+    expect(SIMPLIFY_TOLERANCE).toBe(0.25);
+    expect(build().origin.tolerance).toBe(0.25);
+    expect(build().map).toEqual(build(sampleResponse(), { tolerance: 0.25 }).map);
+    expect(points(build().map.outline).size).toBeLessThan(points(build(sampleResponse(), { tolerance: 0.15 }).map.outline).size);
   });
 
   it('yol metni mutlak M, L, Z ve en çok iki ondalıktır', () => {
@@ -176,6 +183,22 @@ describe('bozuk veri', () => {
     expect(warnings).toContain('yol 7 3 ilçenin sınırında');
     expect(warnings).toContain('"Palu" adında birden çok ilçe var');
     expect(warnings.some((warning) => warning.includes('ilçeler bindirebilir'))).toBe(true);
+  });
+});
+
+describe('eksik ilçe uyarıları', () => {
+  it('il sınırındaki eksik ilçe boşluk bırakmasa da bildirilir', () => {
+    const data = sampleResponse();
+    data.elements = data.elements.filter((element) => element.id !== 202);
+    const { map, origin } = build(data);
+    expect(map.districts.map((item) => item.name)).toEqual(['Ağın', 'Elazığ Merkez', 'Keban']);
+    expect(origin.warnings).toEqual([expect.stringMatching(/^il sınırının %\d+\.\d kadarı hiçbir ilçenin sınırında değil; ilçe eksik olabilir$/)]);
+  });
+
+  it('il ilişkisinin alt birimi olup çizime girmeyen ilişki bildirilir', () => {
+    const data = sampleResponse();
+    relationOf(data, 100).members.push({ type: 'relation', ref: 777, role: 'subarea' });
+    expect(build(data).origin.warnings).toEqual(['il ilişkisinin alt birimlerinden 1 tanesi çizimde yok (ilişki 777)']);
   });
 });
 

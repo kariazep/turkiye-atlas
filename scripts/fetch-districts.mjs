@@ -4,14 +4,14 @@
 // Bir ilin hatası ötekileri durdurmaz ve hata kodu döndürmez; kırmızı kararını scripts/district-outcome.mjs check verir.
 // Kullanım: node scripts/fetch-districts.mjs --plates 23,34 --results out/harita/sonuc.json [--between-ms 30000]
 //   [--raw-dir klasör]   ağa çıkmaz; her ilin ham Overpass yanıtını <klasör>/<plaka>.json dosyasından okur
-//   [--print-query]      sorguları yazdırır ve çıkar
+//   [--print-query]      her ilin bütün sorgu biçimlerini denenme sırasıyla yazdırır ve çıkar
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { buildDistrictSummary, runDistrictBatch } from './lib/district-batch.mjs';
-import { DISTRICT_QUERY_TIMEOUT_S, buildDistrictQuery } from './lib/district-query.mjs';
+import { fetchDistrictData } from './lib/district-fetch.mjs';
+import { describeDistrictQueries } from './lib/district-query.mjs';
 import { BETWEEN_PROVINCES_MS } from './lib/map-batch.mjs';
-import { ENDPOINTS, USER_AGENT, runOverpassQuery } from './lib/overpass-client.mjs';
 import { parsePlateList } from './lib/plates.mjs';
 
 function fail(message) {
@@ -41,7 +41,7 @@ try {
   fail(`--plates: ${error.message}`);
 }
 if (values['print-query']) {
-  for (const plate of plates) console.log(buildDistrictQuery(plate));
+  for (const plate of plates) console.log(`${describeDistrictQueries(plate)}\n`);
   process.exit(0);
 }
 if (!values.results) fail('--results sonuç dosyası yolu verilmeli');
@@ -60,13 +60,7 @@ const writeResults = (results) => writeText(values.results, `${JSON.stringify({ 
 
 async function fetchRaw(plate) {
   if (rawDir !== undefined) return { data: readJson(join(rawDir, `${plate}.json`)), server: 'yerel dosya' };
-  const { data, endpoint } = await runOverpassQuery({
-    query: buildDistrictQuery(plate),
-    timeoutS: DISTRICT_QUERY_TIMEOUT_S,
-    endpoints: ENDPOINTS,
-    userAgent: USER_AGENT,
-  });
-  return { data, server: new URL(endpoint).host };
+  return fetchDistrictData({ plate });
 }
 
 // Hiçbir il işlenmeden kesilirse de sonuç dosyası bulunsun.

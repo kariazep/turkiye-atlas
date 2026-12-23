@@ -43,7 +43,7 @@ function distanceUnits(contains, index, record) {
  *   province: { plate: number, name: string },
  *   map: import('../../src/data/districtMap.ts').DistrictMap,
  *   bytes: number,
- *   records: Array<{ id: string, district?: string, lat?: number, lon?: number }>,
+ *   records: Array<{ id: string, district?: string, lat?: number | null, lon?: number | null }>,
  *   projection: object,
  *   provincePath: string,
  * }} options
@@ -57,7 +57,10 @@ export function reportProvince({ province, map, bytes, records, projection, prov
   for (const { district } of records) {
     if (district !== undefined && !names.has(district)) names.set(district, findDistrict(map, district, province.name));
   }
-  const located = records.filter((record) => record.district !== undefined && record.lat !== undefined && record.lon !== undefined);
+  // Koordinatı bulunamamış mekânlarda lat ve lon null'dur.
+  const located = records.filter(
+    (record) => record.district !== undefined && Number.isFinite(record.lat) && Number.isFinite(record.lon),
+  );
   const matched = located.filter((record) => names.get(record.district));
   let inside = 0;
   let near = 0;

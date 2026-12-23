@@ -20,6 +20,28 @@ function hostOf(endpoint) {
   }
 }
 
+const MAX_REASON_LENGTH = 300;
+const ENTITIES = { quot: '"', apos: "'", '#39': "'", nbsp: ' ', lt: '<', gt: '>', amp: '&' };
+
+// Hata yanıtının okunur nedeni, tek satırda. Overpass hatayı bir HTML sayfasındaki "Error: …" paragraflarında bildirir
+// (200 durum koduyla da gelebilir); öyle bir paragraf yoksa sayfanın bütün metni alınır.
+function errorText(body) {
+  let text = body;
+  if (/^\s*</.test(body)) {
+    const page = body.replace(/<!--[\s\S]*?-->|<(head|style|script)\b[\s\S]*?<\/\1>/gi, ' ');
+    const strip = (html) => html.replace(/<\/?(?:strong|b|em|i|a|span)\b[^>]*>/gi, '').replace(/<[^>]*>/g, ' ');
+    const paragraphs = [...page.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map((match) => strip(match[1]));
+    const errors = paragraphs.filter((paragraph) => /^\s*error\b/i.test(paragraph));
+    text = (errors.length > 0 ? errors.join(' ') : strip(page)).replace(/&(quot|apos|#39|nbsp|lt|gt|amp);/g, (_, name) => ENTITIES[name]);
+  }
+  return text.replace(/\s+/g, ' ').trim().slice(0, MAX_REASON_LENGTH);
+}
+
+const withDetail = (label, body) => {
+  const detail = errorText(body);
+  return detail === '' ? label : `${label}: ${detail}`;
+};
+
 // Tek bir sunucuya tek istek. Sonuç türleri:
 //   { ok: true, data }                         başarılı
 //   { ok: false, retryable: true, reason }     aynı sunucuda yeniden denenebilir
@@ -36,7 +58,9 @@ async function attemptOnce({ endpoint, query, timeoutS, userAgent, fetchImpl }) 
       signal: AbortSignal.timeout((timeoutS + 60) * 1000),
     });
     if (RETRY_STATUSES.has(response.status)) {
-      return { ok: false, retryable: true, reason: `HTTP ${response.status}` };
+      // Gövde yalnızca neden için okunur; okunamazsa durum kodu yeter.
+      const body = await response.text().catch(() => '');
+      return { ok: false, retryable: true, reason: withDetail(`HTTP ${response.status}`, body) };
     }
     text = await response.text();
   } catch (error) {
@@ -44,13 +68,13 @@ async function attemptOnce({ endpoint, query, timeoutS, userAgent, fetchImpl }) 
     return { ok: false, retryable: true, reason: `istek başarısız (${error?.message ?? String(error)})` };
   }
   if (!response.ok) {
-    return { ok: false, retryable: false, reason: `HTTP ${response.status}: ${text.slice(0, 300)}` };
+    return { ok: false, retryable: false, reason: withDetail(`HTTP ${response.status}`, text) };
   }
   let data;
   try {
     data = JSON.parse(text);
   } catch {
-    return { ok: false, retryable: false, reason: `yanıt JSON değil: ${text.slice(0, 300)}` };
+    return { ok: false, retryable: false, reason: withDetail('yanıt JSON değil', text) };
   }
   // Sunucu süre aşımı gibi hatalar 200 yanıtında "remark" olarak gelir.
   if (typeof data?.remark === 'string' && data.remark.includes('runtime error')) {
