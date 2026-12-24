@@ -12,6 +12,8 @@
       "lat": 38.48831,
       "lon": 28.04029,
       "why": "Sart köyündeki Lidya başkenti, ilk sikkelerin basıldığı yer olarak anılır. Hamam-gymnasium yapısı, yaklaşık 120 m uzunluğundaki sinagog ve Bizans dükkânları gezilebilir; kent 2025'te Bin Tepe ile birlikte UNESCO Dünya Mirası Listesi'ne girdi.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Wikipedia (en)",
         "UNESCO Dünya Mirası Merkezi",
@@ -19,7 +21,8 @@
         "Kültür ve Turizm Bakanlığı",
         "Wikidata",
         "OpenStreetMap",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -31,11 +34,14 @@
       "lat": 38.47986,
       "lon": 28.03128,
       "why": "Yapımına MÖ 3. yüzyılda başlanan, Roma döneminde sürdürülüp hiç tamamlanmayan dev tapınağın antikçağdan beri ayakta duran iki sütunu görülür. Doğu ucuna 5. yüzyılda küçük bir kilise eklendi.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Sardis Expedition (sardisexpedition.org)",
         "Kültür ve Turizm Bakanlığı",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -165,11 +171,14 @@
       "lat": 38.61485,
       "lon": 27.40106,
       "why": "Muradiye Külliyesi'ndeki eski yerinden taşınan müze Mayıs 2025'te Yunusemre'deki yeni binasında açıldı. 1.700'ü aşkın eser arasında Çakallar Yanardağı yakınında bulunan taşlaşmış insan ayak izi, Lidya kartal kabartmaları ve 2,6 m'lik Hestia heykeli var.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Daily Sabah",
         "Euronews",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -230,10 +239,13 @@
       "lat": 38.92002,
       "lon": 27.83611,
       "why": "Akhisar'ın merkezindeki ören yerinde Bizans bazilikası ve sütunlu cadde kalıntıları görülür. Kent, Vahiy kitabında adı geçen yedi kiliseden biridir; Roma döneminde boyacılık ve mor kumaş ticaretiyle tanınırdı.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Wikipedia (en)",
         "Kültür ve Turizm Bakanlığı",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -245,11 +257,13 @@
       "lat": 38.34931,
       "lon": 28.51731,
       "why": "Alaşehir'in ortasında, 600 yılı dolaylarına tarihlenen kubbeli St. Jean bazilikasından kalan duvar ayakları antik Philadelphia'nın başlıca kalıntısıdır. Kent, Vahiy kitabındaki yedi kiliseden biri olarak anılır. Gitmeden ziyarete açık olup olmadığına bakılmalı.",
+      "fee": "ucretsiz",
       "sources": [
         "Wikipedia (en)",
         "Kültür ve Turizm Bakanlığı",
         "goturkiye.com",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     }

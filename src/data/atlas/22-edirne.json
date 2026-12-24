@@ -99,12 +99,14 @@
       "lat": 41.6911916,
       "lon": 26.5551866,
       "why": "Tunca'daki Sarayiçi adasında, II. Murad'ın başlatıp Fatih'in bitirdiği sarayın kalıntıları; 1877-78 savaşında büyük ölçüde yıkıldı. Ayakta kalan Adalet Kasrı'nın yanında Kırkpınar güreşleri yapılır. Sarayda ihya çalışması sürüyor. Gitmeden bakılmalı.",
+      "fee": "ucretsiz",
       "sources": [
         "Wikipedia (en)",
         "Gazete Vatan",
         "TRT Haber",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -149,12 +151,15 @@
       "lat": 41.6779763,
       "lon": 26.5601215,
       "why": "Selimiye Külliyesi'nin medreselerinden birinde bulunan Türk ve İslam eserleri müzesi; külliyedeki ilk müze 1925'te açıldı. Gitmeden bakılmalı.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Wikipedia (en)",
         "TDV İslâm Ansiklopedisi",
         "Hürriyet",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },

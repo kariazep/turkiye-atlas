@@ -12,13 +12,16 @@
       "lat": 37.94096,
       "lon": 27.34252,
       "why": "Selçuk yakınındaki antik kentte yaklaşık 125 yılında yapılan ve cephesi 1970'lerde yeniden dikilen Celsus Kütüphanesi, 24-25 bin kişilik büyük tiyatro ve mozaikli Yamaç Evler gezilir. 2015'te UNESCO Dünya Mirası Listesi'ne girdi.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Wikipedia (en)",
         "Türkiye Müzeleri (turkishmuseums.com)",
         "İzmir İl Kültür ve Turizm Müdürlüğü",
         "goturkiye.com",
         "OpenStreetMap",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -62,12 +65,15 @@
       "lat": 37.95258,
       "lon": 27.36763,
       "why": "Ayasuluk Tepesi'nde, Havari Yuhanna'nın gömüldüğüne inanılan yerin üzerine Justinianus döneminde yapılıp 565'te tamamlanan büyük bazilikanın kalıntıları; tepedeki 15 kuleli kaleyle birlikte gezilir ve Efes'in Dünya Mirası alanına dahildir.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Wikipedia (en)",
         "Turkish Archaeological News",
         "İzmir İl Kültür ve Turizm Müdürlüğü",
         "goturkiye.com",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -79,12 +85,15 @@
       "lat": 39.13213,
       "lon": 27.18432,
       "why": "Pergamon Krallığı'nın tepedeki başkentinde yaklaşık 10.000 kişilik, antik dünyanın en dik tiyatrosu, Traianus Tapınağı ve 200.000 kitaplık olduğu aktarılan kütüphanenin kalıntıları gezilir. Zeus Sunağı'nın kabartmaları Berlin'de; alan 2014'te UNESCO listesine girdi.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Wikipedia (en)",
         "Türkiye Müzeleri (turkishmuseums.com)",
         "İzmir İl Kültür ve Turizm Müdürlüğü",
         "Lonely Planet",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -96,12 +105,15 @@
       "lat": 39.11888,
       "lon": 27.16561,
       "why": "Akropolün yaklaşık 3 km güneyindeki şifa merkezi MÖ 4. yüzyılda sağlık tanrısı Asklepios adına kuruldu; kalıntıların çoğu 2. yüzyıldan. Kutsal yol, kutsal su kaynağı, yaklaşık 3.500 kişilik tiyatro ve tedavi binası görülür; hekim Galenos burada yetişti.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Türkiye Müzeleri (turkishmuseums.com)",
         "Wikipedia (en)",
         "Lonely Planet",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -163,12 +175,15 @@
       "lat": 38.41898,
       "lon": 27.13841,
       "why": "Antik Smyrna'nın MÖ 4. yüzyılda kurulan pazar yeri, 178'deki depremden sonra İmparator Marcus Aurelius'un buyruğuyla yeniden yapıldı. 1933'ten beri kazılan alan Kemeraltı'nın hemen yukarısında açık hava müzesi olarak gezilir.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Wikipedia (en)",
         "Lonely Planet",
         "İzmir İl Kültür ve Turizm Müdürlüğü",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -197,12 +212,15 @@
       "lat": 38.32355,
       "lon": 26.30356,
       "why": "Limanın kıyısındaki kale, Venedik saldırılarına karşı II. Bayezid döneminde 1508'de yapıldı ya da onarıldı. Bugün içinde Çeşme Müzesi bulunur ve yaz festivallerine sahne olur; UNESCO Geçici Listesi'ndedir.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Wikipedia (en)",
         "Lonely Planet",
         "İzmir İl Kültür ve Turizm Müdürlüğü",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -214,12 +232,15 @@
       "lat": 38.25598,
       "lon": 28.06536,
       "why": "Aydınoğulları'nın ilk başkenti Birgi'deki 18. yüzyıl sonu konağı Birgili tüccar Şerif Ali Ağa'ya yaptırıldı; duvarlarındaki İstanbul ve İzmir panoramalarıyla bilinir, müze olarak gezilir. Köyde 1312 tarihli Ulu Camii var; Birgi UNESCO Geçici Listesi'nde.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Türkiye Müzeleri (turkishmuseums.com)",
         "Yeni Asır",
         "İzmir İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -231,12 +252,15 @@
       "lat": 38.17974,
       "lon": 26.78307,
       "why": "Sığacık'ın güneyindeki İon kentinde mimar Hermogenes'in tasarladığı Dionysos Tapınağı, tiyatro ve antik liman kalıntıları gezilir; şair Anakreon'la anılır. Hemen kuzeydeki Sığacık'ta yerleşim Osmanlı kalesinin surları içinde sürer.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Wikipedia (en)",
         "Lonely Planet",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },

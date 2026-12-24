@@ -30,6 +30,7 @@
       "lat": 38.74217,
       "lon": 42.45827,
       "why": "Yaklaşık 210 dekarlık alanda 12-15. yüzyıllardan kalma 8.000'i aşkın mezar ve oyma bezemeli, kûfî yazılı şahideler yer alır. 2000'den beri UNESCO Geçici Listesi'ndedir; 1 Haziran-1 Ekim arasında akşam 18.00-21.00'de ışıklandırılmış yollarla da gezilebiliyor.",
+      "fee": "ucretsiz",
       "sources": [
         "Bitlis İl Kültür ve Turizm Müdürlüğü",
         "UNESCO Dünya Mirası Merkezi",
@@ -37,7 +38,8 @@
         "Wikipedia (en)",
         "goturkiye.com",
         "OpenStreetMap",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -132,13 +134,16 @@
       "kind": "muze",
       "lat": 38.73899,
       "lon": 42.4545,
+      "status": "gecici-kapali",
       "why": "1971'de açılan müze 2014'te yeni binasına taşındı; Kalkolitik'ten Osmanlı'ya buluntular, Akkoyunlu koç biçimli mezar taşları ve Malazgirt Savaşı'na ayrılmış bir salon sergiler. 21 Temmuz 2025'ten beri çevre düzenlemesi için geçici olarak kapalı.",
       "sources": [
         "Bitlis İl Kültür ve Turizm Müdürlüğü",
         "Türkiye Müzeleri (Bakanlık)",
         "Küre Ansiklopedi",
         "Bengütürk",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Kültür Varlıkları ve Müzeler Genel Müdürlüğü (kapalı müzeler listesi)",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },

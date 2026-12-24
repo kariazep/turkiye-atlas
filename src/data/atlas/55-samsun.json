@@ -63,11 +63,13 @@
       "lat": 41.29017,
       "lon": 36.33239,
       "why": "1902'de otel olarak yapılan binada Mustafa Kemal ve arkadaşları 19 Mayıs 1919'da karaya çıktıktan sonra altı gün kaldı. Atatürk sonraki ziyaretlerinde de burada konakladı; yapı bugün müze olarak gezilir.",
+      "fee": "ucretsiz",
       "sources": [
         "Kültür ve Turizm Bakanlığı",
         "Kültür Envanteri",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -79,11 +81,14 @@
       "lat": 41.30685,
       "lon": 36.33428,
       "why": "Mart 2023'te Fuar Caddesi'ndeki yeni binasında açılan müzede en çok ilgi gören bölüm, Amisos'ta bir mezar odasında bulunan Helenistik altın takılar. Tunç Çağı'ndan ameliyat izli kafatasları ve ayrı bir etnografya bölümü de var.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Türkiye Müzeleri (turkishmuseums.com)",
         "Hürriyet Daily News",
         "goturkiye.com",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },

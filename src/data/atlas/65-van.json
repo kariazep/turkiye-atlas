@@ -12,13 +12,16 @@
       "lat": 38.50293,
       "lon": 43.34054,
       "why": "Urartu başkenti Tuşpa'nın, Van Gölü kıyısında yaklaşık 100 metre yükselen kalker kayalık üzerine kurulan kalesi MÖ 9. yüzyıla uzanır. Çivi yazılı kitabeleri, kaya mezarları ve tepeden göl manzarası vardır; 2016'dan beri UNESCO geçici listesindedir.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Küre Ansiklopedi",
         "Wikipedia (en)",
         "Habertürk",
         "goturkiye.com",
         "OpenStreetMap",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -30,12 +33,15 @@
       "lat": 38.34167,
       "lon": 43.03528,
       "why": "Vaspurakan Kralı I. Gagik'in 915-921'de yaptırdığı kilise, dış cephelerindeki Kitab-ı Mukaddes sahnelerini anlatan taş kabartmalarıyla bilinir. Gevaş'tan yaklaşık 20 dakikalık tekne yolculuğuyla gidilir; 2007'den beri anıt müzedir, 2010'dan bu yana eylülde ayin yapılır.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Küre Ansiklopedi",
         "Hürriyet Daily News",
         "goturkiye.com",
         "Wikidata",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -63,13 +69,14 @@
       "kind": "kale",
       "lat": 38.31715,
       "lon": 43.80177,
-      "why": "Hoşap Çayı kıyısındaki sarp kayalıkta yükselen kale, bugünkü biçimini 17. yüzyıl ortasında Mahmudi Beyi Sarı Süleyman Bey'in yaptırmasıyla aldı; iç kale girişindeki kitabe onu anar. Dış surların çoğu yıkıldı, gözetleme kulesi ve iç kale ayakta.",
+      "why": "Hoşap Çayı kıyısındaki sarp kayalıkta yükselen kale, bugünkü biçimini 17. yüzyıl ortasında Mahmudi Beyi Sarı Süleyman Bey'in yaptırmasıyla aldı; dış surların çoğu yıkıldı, gözetleme kulesi ve iç kale ayakta. Bakanlığın listesinde kapalı görünüyor. Gitmeden bakılmalı.",
       "sources": [
         "Wikipedia (en)",
         "Rudaw",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Kültür Varlıkları ve Müzeler Genel Müdürlüğü (kapalı müzeler listesi)"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -81,12 +88,14 @@
       "lat": 38.35269,
       "lon": 43.45982,
       "why": "Urartu Kralı II. Sarduri'nin MÖ 8. yüzyılda kurdurduğu kale iki tepeye yayılır; aşağı ve yukarı kale, iki tapınak, saray bölümleri ve çivi yazılı inşa kitabesi görülür. Kazılar 1961'de başladı, 2014'ten beri yeniden sürüyor.",
+      "fee": "ucretsiz",
       "sources": [
         "Küre Ansiklopedi",
         "Milliyet",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -97,6 +106,7 @@
       "kind": "muze",
       "lat": 38.50394,
       "lon": 43.34365,
+      "status": "gecici-kapali",
       "why": "Van Kalesi'nin yakınındaki yeni binasında 2019'dan beri hizmet veren müze, dünyanın en zengin Urartu koleksiyonlarından birini, Urartu takılarını ve Hakkâri stellerini sergiler. Ocak 2026'da yenileme için geçici kapandı; gitmeden açık mı bakılmalı.",
       "sources": [
         "Küre Ansiklopedi",
@@ -105,7 +115,9 @@
         "goturkiye.com",
         "OpenStreetMap",
         "Wikidata",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Kültür Varlıkları ve Müzeler Genel Müdürlüğü (kapalı müzeler listesi)",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },

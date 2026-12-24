@@ -144,12 +144,15 @@
       "lat": 39.7496672,
       "lon": 37.0137795,
       "why": "Vali Mehmet Memduh Bey'in 1892'de okul olarak yaptırdığı binada 4 Eylül 1919'da Sivas Kongresi toplandı. 1990'da müze olarak açıldı; kongre salonu, Atatürk'ün çalışma ve dinlenme odaları ile telgraf odası korunuyor.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Küre Ansiklopedi",
         "Kültür ve Turizm Bakanlığı",
         "YouTube: Alp Yollarda",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -261,11 +264,13 @@
       "lat": 39.461029653,
       "lon": 36.165266509,
       "why": "Şarkışla'nın Sivrialan köyünde, halk ozanı Âşık Veysel'in (ö. 1973) yaşadığı ev; bugün müze olarak kullanılıyor ve eşyaları sergileniyor. Mezarı da aynı köyde.",
+      "fee": "ucretsiz",
       "sources": [
         "Küre Ansiklopedi",
         "Gazete Vatan",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },

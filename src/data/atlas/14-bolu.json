@@ -146,12 +146,15 @@
       "lat": 40.7333,
       "lon": 31.60708,
       "why": "1981'de açılan müze 1999 depreminde zarar gördü, onarılıp 2006'da yeniden açıldı. Arkeoloji salonunda Neolitik'ten Bizans'a buluntular ve Seben Çeltikdere kazısından Asklepios ile Hygieia heykelleri, üst katta etnografya bölümü ve canlandırılmış bir Bolu evi var.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Türkiye Müzeleri (turkishmuseums.com)",
         "Wikipedia (en)",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },

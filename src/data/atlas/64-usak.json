@@ -12,12 +12,15 @@
       "lat": 38.66514,
       "lon": 29.40732,
       "why": "2018'de gar yakınındaki üç katlı yeni binasına taşınan müzenin bir katı, 1960'larda Güre yakınındaki Lidya tümülüslerinden kaçırılıp 1993'te geri getirilen Karun Hazinesi'ne ayrılır; en bilinen parçası kanatlı denizatı broşudur.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Uşak İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
         "Daily Sabah",
         "Uşak Belediyesi",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -29,11 +32,13 @@
       "lat": 38.68381,
       "lon": 29.40265,
       "why": "19. yüzyıldan kalma iki katlı evde Atatürk 2 Eylül 1922'de konuk edildi; ev, esir düşen Yunan başkomutanı Trikopis'le de anılır. 1978'de müze oldu: alt katta yöresel giysi, silah ve takılar, üst katta Atatürk'e ayrılan bölüm var.",
+      "fee": "ucretsiz",
       "sources": [
         "Uşak İl Kültür ve Turizm Müdürlüğü",
         "Uşak Belediyesi",
         "goturkiye.com",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -126,12 +131,14 @@
       "lat": 38.35736,
       "lon": 29.20908,
       "why": "Sülümenli köyü yakınında, derin vadilerle çevrili bir tepede Helenistik dönemde kurulan kent. Tiyatro, tapınaklar, stadyum, su kemeri ve kaya mezarları görülür; 2018'den beri Uşak Müzesi ve Uşak Üniversitesi kazı yapıyor.",
+      "fee": "ucretsiz",
       "sources": [
         "Uşak İl Kültür ve Turizm Müdürlüğü",
         "Daily Sabah",
         "Wikipedia (en)",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },

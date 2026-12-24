@@ -81,12 +81,14 @@
       "lat": 38.36056,
       "lon": 33.99384,
       "why": "Şehrin batısında, 2014'te yeni binasına taşınan il müzesi; koleksiyonu ilk kez 1969'da Zinciriye Medresesi'nde sergilenmişti. Aksaray yöresinde bulunan Bizans dönemi mumyalarının iklim denetimli ayrı bir bölümde sergilenmesiyle tanınır.",
+      "fee": "ucretsiz",
       "sources": [
         "Wikipedia (en)",
         "İstiklal",
         "YouTube: Alp Yollarda",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -163,12 +165,15 @@
       "lat": 38.2575,
       "lon": 34.29528,
       "why": "Melendiz Çayı'nın Ihlara ile Selime arasında açtığı derin kanyon; ortasında Belisırma köyü var. Vadi boyunca dere kenarında yürüyüş yolu ve çoğu Bizans dönemine tarihlenen freskli kaya kiliseleri (Ağaçaltı, Yılanlı, Kokar, Sümbüllü) bulunur. Girişte yüzlerce basamakla inilir.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Aksaray İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
         "Habertürk",
         "YouTube: Alp Yollarda",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -229,11 +234,13 @@
       "lat": 38.3493,
       "lon": 34.23025,
       "why": "Kızılkaya köyünde, Melendiz Çayı kıyısında, MÖ 9. binyıla uzanan çanak çömleksiz Neolitik köy yerleşimi. 1989'dan beri kazılıyor; aynı yere defalarca yeniden yapılmış kerpiç evler ve kafatası ameliyatı izleri taşıyan bir iskeletle bilinir. Ziyaret koşulları gitmeden bakılmalı.",
+      "fee": "ucretsiz",
       "sources": [
         "Aksaray İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -245,11 +252,14 @@
       "lat": 38.44503,
       "lon": 34.23232,
       "why": "Saratlı kasabasında, katları kayaya oyulmuş yeraltı şehri; yaklaşık 40 oda, ahırlar, kuyu, havalandırma bacaları ve içeriden kapanan sürgü taşı kapıları var. Bir kısmı temizlenip ışıklandırılarak ziyarete açıldı; aynı kasabada Aziz Mercurius Yeraltı Şehri de bulunur.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Aksaray İl Kültür ve Turizm Müdürlüğü",
         "Türkiye Müzeleri",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },

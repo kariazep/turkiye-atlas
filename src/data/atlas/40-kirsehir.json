@@ -200,6 +200,8 @@
       "lat": 39.34589,
       "lon": 33.79134,
       "why": "Kalehöyük kazı alanına yaklaşık 2 km uzaklıkta, Japon hükümetinin kültürel hibesiyle yapılıp 2010'da açılan müze. Höyük biçimli, çimen çatılı binada Kalehöyük, Büklükale ve Yassıhöyük kazılarının Kalkolitik Çağ'dan Osmanlı'ya buluntuları sergilenir.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Küre Ansiklopedi",
         "Wikipedia (en)",
@@ -207,7 +209,8 @@
         "Japonya Büyükelçiliği",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -234,13 +237,16 @@
       "kind": "tarihi-alan",
       "lat": 39.0621,
       "lon": 34.37579,
+      "status": "gecici-kapali",
       "why": "Mucur ilçe merkezinin altında, volkanik tüfe oyulmuş, 3-4. yüzyıla tarihlenen yeraltı yerleşimi. 2024'te nem ve çökme riski nedeniyle geçici kapatıldı; gitmeden bakılmalı.",
       "sources": [
         "Küre Ansiklopedi",
         "NTV",
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "goturkiye.com",
-        "Wikidata"
+        "Wikidata",
+        "Kültür Varlıkları ve Müzeler Genel Müdürlüğü (kapalı müzeler listesi)",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },

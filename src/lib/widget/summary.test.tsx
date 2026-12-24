@@ -2,6 +2,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { atlasByPlate } from '../../data/atlas/index.ts';
+import type { AtlasFiles } from '../../data/atlas/types';
 import { provinces } from '../../data/provinces.ts';
 import { MapScreen } from '../../screens/MapScreen';
 import { discoverCandidates, recordOfTheDay } from '../discover';
@@ -17,6 +18,22 @@ import { buildWidgetSummary, paintedPlates, summaryText } from './summary';
 afterEach(() => {
   vi.unstubAllEnvs();
 });
+
+// Özetin işlevi, atlasın yerine verilen örnekle. Özet atlası kendisi içe aktarır.
+async function summaryIn(atlas: AtlasFiles) {
+  vi.resetModules();
+  vi.doMock('../../data/atlas/index.ts', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('../../data/atlas/index.ts')>()),
+    atlasByPlate: atlas,
+  }));
+  try {
+    const { buildWidgetSummary: build } = await import('./summary');
+    return (journal: Journal, today = TODAY) => build({ journal, theme: 'light', today }, MAPS);
+  } finally {
+    vi.doUnmock('../../data/atlas/index.ts');
+    vi.resetModules();
+  }
+}
 
 const TODAY = '2026-12-24';
 const MAPS = { light: 'harita-acik-0a1b2c3d.png', dark: 'harita-koyu-4e5f6a7b.png' };
@@ -152,8 +169,12 @@ describe('günler', () => {
     expect(offsets.size).toBe(3);
   });
 
-  it('24.12.2026: Gümüşhane Kömesi', () => {
-    expect(summaryOf(EMPTY_JOURNAL).days[0]).toEqual({
+  // Günün kaydı aday sayısına bağlıdır; satırın yazımı atlas değiştikçe kaymayan tek adaylı örnekle denenir.
+  it('24.12.2026, tek aday Gümüşhane Kömesi: tarih, ad, türü ve ili, adres', async () => {
+    const file = atlasByPlate[29];
+    const foods = file.foods.filter(({ id }) => id === '29-gumushane-komesi');
+    const summary = await summaryIn({ 29: { ...file, places: [], foods } });
+    expect(summary(EMPTY_JOURNAL).days[0]).toEqual({
       date: TODAY,
       name: 'Gümüşhane Kömesi',
       meta: 'Tatlı · Gümüşhane',
@@ -176,13 +197,25 @@ describe('günler', () => {
     expect(summaryOf(JOURNALS['gidilmiş kendi yeri']).days).toEqual(summaryOf(EMPTY_JOURNAL).days);
   });
 
-  it('her satırın adresi kendi kaydına döner ve rotanın kendi yazımıdır; türü “diğer” olanın alt satırı yalnızca ilidir', () => {
+  it('her satırın adresi kendi kaydına döner ve rotanın kendi yazımıdır; türü “diğer” olanın alt satırı yalnızca ilidir', async () => {
+    // Atlasta “diğer” türünde kayıt yoktur: örnekte her ilin ilk yeri ve ilk lezzeti “diğer”dir.
+    const atlas: AtlasFiles = Object.fromEntries(
+      Object.entries(atlasByPlate).map(([plate, file]) => [
+        plate,
+        {
+          ...file,
+          places: file.places.map((place, index) => (index === 0 ? { ...place, kind: 'diger' as const } : place)),
+          foods: file.foods.map((food, index) => (index === 0 ? { ...food, category: 'diger' as const } : food)),
+        },
+      ]),
+    );
+    const summary = await summaryIn(atlas);
     // Bütün adaylar yerine uzun bir gün aralığı: “diğer” türündeki yer ve lezzet de içinde.
     const starts = Array.from({ length: 25 }, (_, index) => dateOfDay(dayNumber(TODAY) + index * 60));
     const others = new Set<string>();
-    for (const { date, name, meta, route } of starts.flatMap((start) => summaryOf(EMPTY_JOURNAL, start).days)) {
+    for (const { date, name, meta, route } of starts.flatMap((start) => summary(EMPTY_JOURNAL, start).days)) {
       const parsed = parseRoute(`#/${route}`);
-      const daily = recordOfTheDay(date, atlasByPlate);
+      const daily = recordOfTheDay(date, atlas);
       if (parsed.name !== 'record' || !daily) {
         throw new Error(`Kayıt adresi değil: ${route}`);
       }

@@ -396,19 +396,20 @@ describe('ortak çip görünümü', () => {
     const controller = open(MIXED);
     const located = { ...IDLE_STATE, status: 'ready' as const, position: { lat: 38.6748, lon: 39.2225, accuracy: 10, at: 0 } };
     const noop = () => {};
+    const scope = filterScope('all', 12, atlasByPlate);
     const cases: [ReactNode, number, ('paper' | 'paper-alt')?][] = [
       [<JournalScreen />, 6],
       [
         <FilterSheet
           filters={DEFAULT_ATLAS_FILTERS}
-          scope={filterScope('all', 12, atlasByPlate)}
+          scope={scope}
           total={1}
           actions={createSearchStore()}
           onClosing={noop}
           onClosed={noop}
         />,
-        // Tür (4), durum (4), tescil (5), mevsim ve pratik bilgi (2); sayfa ikinci zemindedir.
-        15,
+        // Tür (4), durum (4), tescil ("Hepsi" ve görünenler), mevsim ve pratik bilgi (görünenler); sayfa ikinci zemindedir.
+        4 + 4 + 1 + scope.visible.all.registrations.length + scope.visible.all.practical.length,
         'paper-alt',
       ],
       [

@@ -30,8 +30,6 @@ const MALATYA = 44;
 const TUNCELI = 62;
 // Gerçek veriye bağlı beklentiler (içerik değişince burası güncellenir).
 const REAL = {
-  // Bilgisi yazılı kayıtlar, türe göre (yalnızca Elazığ'da).
-  practicalCounts: { all: 14, yer: 8, lezzet: 6, mekan: 0 },
   july: [
     'Buzluk Mağarası',
     'Elazığ Tahannebi Üzümü',
@@ -187,14 +185,39 @@ describe('varsayılan denetimi', () => {
 });
 
 describe('filterScope', () => {
+  // Aralık'ta gidilen ücretsiz bir yer yalnızca Elazığ'dadır; Malatya'nın hiçbir kaydında bilgi yazılı değildir.
+  const partial: AtlasSource = {
+    [ELAZIG]: file(ELAZIG, { places: [place('kale', { bestMonths: [12], fee: 'ucretsiz' }), place('gol')], foods: [food('kofte', { months: [7] })] }),
+    [MALATYA]: file(MALATYA, { places: [place('han')], foods: [food('kayisi')] }),
+  };
+
   it('Aralık: Bu ay ve Ücretsiz yalnızca Tüm iller ve Elazığ kapsamında eşleşir', () => {
     for (const province of ['all', ELAZIG] as const) {
-      const scope = filterScope(province, 12, atlasByPlate);
+      const scope = filterScope(province, 12, partial);
       expect(scope.visible.all.practical).toEqual(['thisMonth', 'free']);
+      expect(scope.visible.all.practicalCount).toBe(2);
     }
-    const malatya = filterScope(MALATYA, 12, atlasByPlate).visible.all;
+    const malatya = filterScope(MALATYA, 12, partial).visible.all;
     expect(malatya.practical).toEqual([]);
     expect(malatya.practicalCount).toBe(0);
+  });
+
+  it('gerçek veride Ücretsiz ve Müzekart, tam olarak bilgisi il dosyasında yazan illerde görünür ve o kayıtları bulur', () => {
+    const files = Object.values(atlasByPlate);
+    const written = {
+      free: files.flatMap(({ places }) => places.filter(({ fee }) => fee === 'ucretsiz')),
+      museumCard: files.flatMap(({ places }) => places.filter(({ museumCard }) => museumCard === true)),
+    };
+    for (const filter of ['free', 'museumCard'] as const) {
+      const ids = new Set(written[filter].map(({ id }) => id));
+      const shownIn = files.map(({ province }) => province).filter((province) => filterScope(province, 12, atlasByPlate).visible.yer.practical.includes(filter));
+      expect(shownIn, filter).toEqual(files.filter(({ places }) => places.some(({ id }) => ids.has(id))).map(({ province }) => province));
+      // Ücret bilgisi içeriği tamamlanan ille sınırlı değildir.
+      expect(shownIn.filter((province) => province !== ELAZIG).length, filter).toBeGreaterThan(1);
+      expect(filterScope('all', 12, atlasByPlate).visible.all.practical, filter).toContain(filter);
+      const found = allHits(atlasByPlate).filter((hit) => matchesFilters(hit, filters({ [filter]: true }), EMPTY_JOURNAL, 12));
+      expect(new Set(found.map(({ record }) => record.id)), filter).toEqual(ids);
+    }
   });
 
   it('Bu ay yalnızca seçili türde eşleşen kayıt varken görünür', () => {
@@ -211,11 +234,20 @@ describe('filterScope', () => {
   });
 
   it('bilgisi yazılı kayıtlar seçili türe göre sayılır', () => {
-    for (const province of ['all', ELAZIG] as const) {
-      const { visible } = filterScope(province, 12, atlasByPlate);
-      expect(Object.fromEntries(KIND_FILTERS.map((kind) => [kind, visible[kind].practicalCount]))).toEqual(
-        REAL.practicalCounts,
-      );
+    const countsIn = (province: ProvinceFilter, source: AtlasSource) => {
+      const { visible } = filterScope(province, 12, source);
+      return Object.fromEntries(KIND_FILTERS.map((kind) => [kind, visible[kind].practicalCount]));
+    };
+    for (const province of ['all', 23] as const) {
+      expect(countsIn(province, SAMPLE)).toEqual({ all: 5, yer: 3, lezzet: 2, mekan: 0 });
+    }
+    // Gerçek veri: sayı doğrudan il dosyalarının alanlarından.
+    const isWritten = (record: object, fields: readonly string[]) => fields.some((field) => Object.hasOwn(record, field));
+    for (const province of ['all', ELAZIG, MALATYA] as const) {
+      const files = Object.values(atlasByPlate).filter((item) => province === 'all' || item.province === province);
+      const yer = files.flatMap(({ places }) => places.filter((item) => isWritten(item, ['bestMonths', 'fee', 'museumCard', 'kids', 'access']))).length;
+      const lezzet = files.flatMap(({ foods }) => foods.filter((item) => isWritten(item, ['months']))).length;
+      expect(countsIn(province, atlasByPlate), String(province)).toEqual({ all: yer + lezzet, yer, lezzet, mekan: 0 });
     }
     // Beş alanın her biri tek başına yeter; olumsuz değer de bilgidir.
     const infos: Partial<AtlasPlace>[] = [

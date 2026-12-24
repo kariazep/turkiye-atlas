@@ -12,10 +12,12 @@
       "lat": 37.8707,
       "lon": 32.50499,
       "why": "Mevlâna Celâleddin Rûmî'nin 1273'teki ölümünden sonra babasının yanına gömüldüğü türbe ve Mevlevî dergâhı; turkuaz çinili kubbesi şehrin simgesi. 1926'da müzeye dönüştürüldü. Semahanede ney, derviş giysileri ve eski Mesnevî yazmaları sergilenir.",
+      "fee": "ucretsiz",
       "sources": [
         "Konya İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -27,10 +29,13 @@
       "lat": 37.87503,
       "lon": 32.4929,
       "why": "Vezir Celâleddin Karatay'ın 1251'de yaptırdığı Selçuklu medresesi; kubbesi siyah ve turkuaz çini mozaik ile kûfî yazılarla kaplı. 1954'ten beri çini müzesi; Kubadabad Sarayı'ndan çıkan figürlü çiniler burada. Onarım durumu gitmeden bakılmalı.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Wikipedia (en)",
         "Konya İl Kültür ve Turizm Müdürlüğü",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -41,11 +46,14 @@
       "kind": "muze",
       "lat": 37.87289,
       "lon": 32.49001,
-      "why": "Vezir Sahip Ata'nın 1260'larda mimar Kölük bin Abdullah'a yaptırdığı medrese; taç kapısı mukarnas yerine iri yazı şeritleri ve bitki bezemeleriyle örülü. Adını veren çift şerefeli minare 1901'de yıldırımla yıkıldı. Bugün Taş ve Ahşap Eserler Müzesi.",
+      "status": "gecici-kapali",
+      "why": "Vezir Sahip Ata'nın 1260'larda mimar Kölük bin Abdullah'a yaptırdığı medrese; taç kapısı iri yazı şeritleri ve bitki bezemeleriyle örülü. Çift şerefeli minaresi 1901'de yıldırımla yıkıldı. Bugün Taş ve Ahşap Eserler Müzesi; onarım için geçici olarak kapalı. Gitmeden bakılmalı.",
       "sources": [
         "Konya İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Merhaba Haber"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -135,11 +143,14 @@
       "lat": 37.66677,
       "lon": 32.82523,
       "why": "Konya Ovası'nda MÖ yaklaşık 7100-5600 arasına tarihlenen Neolitik yerleşim; 1960'larda ve 1993'ten sonra kapsamlı kazılar yapıldı. 2012'de UNESCO Dünya Mirası Listesi'ne girdi. Alandaki 2023'te açılan ziyaretçi müzesinde buluntular ve bir ev canlandırması var.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Wikipedia (en)",
         "Konya İl Kültür ve Turizm Müdürlüğü",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },

@@ -30,12 +30,15 @@
       "lat": 40.76309,
       "lon": 29.92061,
       "why": "Sultan Abdülaziz döneminde, 1860'larda Garabet Amira Balyan'ın tasarladığı av köşkü ve saray. Atatürk 16 Ocak 1923'te basın toplantısını burada yaptı. Bugün saray müzesi olarak gezilir.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "Küre Ansiklopedi",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -47,11 +50,14 @@
       "lat": 40.76253,
       "lon": 29.91589,
       "why": "Tarihî İzmit garının yapılarında 2007'de açılan müze; bölgede bulunan arkeolojik eserler sergilenir. Sergi düzeni yenileniyor. Gitmeden bakılmalı.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "Wikipedia (en)",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -159,11 +165,13 @@
       "lat": 40.76931,
       "lon": 29.42684,
       "why": "Ressam ve müzeci Osman Hamdi Bey'in Eskihisar kıyısında 1884'te yapılan, yazlarını geçirip pek çok tablosunu çizdiği iki katlı evi. 1987'den beri müzedir; kişisel eşyaları ve eserlerinin kopyaları sergilenir. Restorasyon için kapatılmıştı. Gitmeden bakılmalı.",
+      "fee": "ucretsiz",
       "sources": [
         "Hürriyet Daily News",
         "İHA",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },

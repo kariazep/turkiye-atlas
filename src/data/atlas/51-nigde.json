@@ -81,13 +81,16 @@
       "kind": "muze",
       "lat": 37.96832,
       "lon": 34.67237,
-      "why": "Şehir merkezinde, ilin kazı buluntularının toplandığı müze: Köşk Höyük'ün Neolitik buluntuları, Porsuk kazısından çıkanlar ve Tyana'dan heykel ile mimari parçalar burada sergilenir. Tyana su kemerleri ve Köşk Höyük gezisinden önce görülebilir.",
+      "status": "gecici-kapali",
+      "why": "Şehir merkezinde, ilin kazı buluntularının toplandığı müze: Köşk Höyük'ün Neolitik buluntuları, Porsuk kazısından çıkanlar ve Tyana'dan heykel ile mimari parçalar burada sergilenir. Aralık 2023'ten beri güçlendirme için geçici olarak kapalı. Gitmeden bakılmalı.",
       "sources": [
         "Wikipedia (en)",
         "Niğde İl Kültür ve Turizm Müdürlüğü",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Kültür Varlıkları ve Müzeler Genel Müdürlüğü (kapalı müzeler listesi)",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -99,12 +102,15 @@
       "lat": 37.99834,
       "lon": 34.77202,
       "why": "Gümüşler beldesinde kayaya oyulmuş Bizans manastırı. Kilisesindeki duvar resimleri renklerini iyi korumuştur; Meryem ile çocuk İsa, İsa'nın doğuşu ve tapınağa sunuluşu sahneleri seçilir.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Niğde İl Kültür ve Turizm Müdürlüğü",
         "T.C. Kültür ve Turizm Bakanlığı",
         "Wikipedia (en)",
         "goturkiye.com",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -116,13 +122,16 @@
       "lat": 38.01876,
       "lon": 34.74091,
       "why": "Aktaş beldesinin yaklaşık 8 km kuzeydoğusunda, İstanbul'dan Kilikya'ya giden yol üzerindeki Geç Antik Çağ yerleşimi Andabalis'in kalıntıları. Ana yapı, Konstantin'in annesi Helena'ya adanan kilise; 1996'da başlayan onarımın ardından ziyarete açıldı.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Niğde İl Kültür ve Turizm Müdürlüğü",
         "Türkiye Müzeleri (turkishmuseums.com)",
         "Daily Sabah",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },

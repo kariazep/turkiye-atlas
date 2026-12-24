@@ -11,12 +11,13 @@
       "kind": "kilise",
       "lat": 36.20938,
       "lon": 36.17824,
-      "why": "Habib-i Neccar Dağı'nın yamacındaki doğal mağaradan oyulmuş kilise; geleneğe göre Havari Petrus burada vaaz verdi. Tabanda 4-5. yüzyıl mozaik izleri kalır. 2023 depremlerinde zarar görmedi, Aralık 2025'te ayin yapıldı; müze olarak her gün açık.",
+      "why": "Habib-i Neccar Dağı'nın yamacındaki doğal mağaradan oyulmuş kilise; geleneğe göre Havari Petrus burada vaaz verdi. Tabanda 4-5. yüzyıl mozaik izleri kalır. Aralık 2025'te ayin yapıldı; Bakanlığın ücret tablosunda kapalı görünüyor. Gitmeden bakılmalı.",
       "sources": [
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "NTV",
         "Greek City Times",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -28,12 +29,15 @@
       "lat": 36.21107,
       "lon": 36.1742,
       "why": "Bir otel inşaatında 2010'da ortaya çıkan, 1.050 m²'lik tek parça 6. yüzyıl taban mozaiği yerinde sergilenir; mozaikteki dalgalanmalar 526 ve 528 depremlerinden kalmadır. Haziran 2024'te yeniden açıldı.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Hürriyet Daily News",
         "Türkiye Today",
         "Türkiye Gazetesi",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -77,12 +81,15 @@
       "lat": 36.12242,
       "lon": 35.92854,
       "why": "Seleukeia Pieria limanını dağ sellerinin getirdiği moloztan korumak için MS 69-81 arasında kayaya oyulan yaklaşık 1.380 m'lik tünel içinden yürünerek gezilir. Deniz çıkışına yakın Beşikli Mağara'da Roma dönemi kaya mezarları vardır.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Gazete Vatan",
         "NTV",
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },

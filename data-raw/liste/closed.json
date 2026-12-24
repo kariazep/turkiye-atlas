@@ -1,0 +1,18 @@
+{
+  "sources": ["Kültür Varlıkları ve Müzeler Genel Müdürlüğü (kapalı müzeler listesi)", "DÖSİMM Müze ve Ören Yeri Ücretleri"],
+  "readOn": "2026-12-24",
+  "note": "Bütünüyle ve geçici olarak ziyarete kapalı yerler ve bunu söyleyen notları. Bir bölümü kapalı ya da her kış kapanan yer bu listede yoktur.",
+  "rows": [
+    {"id": "5-hazeranlar-konagi", "set": {"status": "gecici-kapali"}},
+    {"id": "13-ahlat-muzesi", "set": {"status": "gecici-kapali"}},
+    {"id": "27-gaziantep-kalesi", "set": {"status": "gecici-kapali", "why": "Şehir merkezindeki kalenin geçmişi 6. yüzyıla uzanır; içindeki galerilerde Gaziantep savunmasını anlatan panorama müzesi var. 2023 depreminde burç ve surları hasar gördü. Onarımı 2025 sonunda tamamlandı ama geçici olarak kapalı. Gitmeden bakılmalı."}, "sources": ["Kültür Varlıkları ve Müzeler Genel Müdürlüğü (kapalı müzeler listesi)", "Haberciyiz"]},
+    {"id": "40-mucur-yeralti-sehri", "set": {"status": "gecici-kapali"}},
+    {"id": "42-ince-minareli-medrese", "set": {"status": "gecici-kapali", "why": "Vezir Sahip Ata'nın 1260'larda mimar Kölük bin Abdullah'a yaptırdığı medrese; taç kapısı iri yazı şeritleri ve bitki bezemeleriyle örülü. Çift şerefeli minaresi 1901'de yıldırımla yıkıldı. Bugün Taş ve Ahşap Eserler Müzesi; onarım için geçici olarak kapalı. Gitmeden bakılmalı."}, "sources": ["DÖSİMM Müze ve Ören Yeri Ücretleri", "Merhaba Haber"]},
+    {"id": "50-urgup-muzesi", "set": {"status": "gecici-kapali", "why": "Ürgüp merkezinde; 1965'ten sonra toplanan eserler için yapılan bugünkü bina Temmuz 1971'de açıldı. Mamut dişi gibi fosiller, Neolitik'ten Bizans'a buluntular, sikkeler ve etnografya eşyası sergilenir. Aralık 2023'ten beri güçlendirme için geçici olarak kapalı. Gitmeden bakılmalı."}},
+    {"id": "51-nigde-muzesi", "set": {"status": "gecici-kapali", "why": "Şehir merkezinde, ilin kazı buluntularının toplandığı müze: Köşk Höyük'ün Neolitik buluntuları, Porsuk kazısından çıkanlar ve Tyana'dan heykel ile mimari parçalar burada sergilenir. Aralık 2023'ten beri güçlendirme için geçici olarak kapalı. Gitmeden bakılmalı."}},
+    {"id": "60-latifoglu-konagi", "set": {"status": "gecici-kapali", "why": "Ahşap çatkılı, iki katlı konak 18. yüzyıl Osmanlı sivil mimarisinin barok süslemeli örneklerindendir; Paşa Odası'nın oymalı tavanı öne çıkar. Bakanlık 1985'te satın aldı, 1989'dan beri müze evdir. Eylül 2026'dan beri bakım ve onarım için geçici olarak kapalı. Gitmeden bakılmalı."}},
+    {"id": "65-van-muzesi", "set": {"status": "gecici-kapali"}},
+    {"id": "66-yozgat-muzesi", "set": {"status": "gecici-kapali", "why": "Şehir merkezinde, 1871 tarihli Nizamoğlu Konağı'nda 1985'te açılan müze. Heykel, sikke ve mühür gibi arkeoloji buluntuları ile yöreye ait giysi, halı ve ev eşyası birlikte sergilenir. Aralık 2023'ten beri bakım ve onarım için geçici olarak kapalı. Gitmeden bakılmalı."}},
+    {"id": "79-kilis-muzesi", "set": {"status": "gecici-kapali", "why": "Akcurun Caddesi'ndeki müzenin arkeoloji bölümünde Paleolitik'ten Bizans'a, çoğu Oylum Höyük'ten gelen eserler, etnografya bölümünde Kilis evinin odaları ve bakır kaplı mutfağı görülür. Temmuz 2026'dan beri bakım ve onarım için geçici olarak kapalı. Gitmeden bakılmalı."}}
+  ]
+}

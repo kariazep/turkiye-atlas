@@ -60,10 +60,13 @@
       "lat": 39.76578,
       "lon": 30.51321,
       "why": "Binası ETİ şirketince yaptırılıp Bakanlığa bırakılan, 28 Mayıs 2011'de açılan arkeoloji müzesi. 20 binden fazla envanterli eserin yaklaşık 2.000'i sergide; Pessinus, Yazılıkaya, Şarhöyük ve Demircihöyük buluntuları dönem sırasıyla dizilir.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Eskişehir İl Kültür ve Turizm Müdürlüğü",
         "Türkiye Müzeleri",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -107,11 +110,13 @@
       "lat": 39.20012,
       "lon": 30.71346,
       "why": "Yazılıkaya köyü yanındaki tüf düzlükte, Frig ana tanrıçası Matar'a adanmış açık hava kült alanı. 17 m yüksekliğindeki oyma cephede Midas adını anan Frig yazıtı var; anıtların MÖ 8.-6. yüzyıllardan olduğu düşünülüyor. Giriş ücretsiz.",
+      "fee": "ucretsiz",
       "sources": [
         "Eskişehir İl Kültür ve Turizm Müdürlüğü",
         "Türkiye Müzeleri",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -169,10 +174,12 @@
       "lat": 39.33149,
       "lon": 31.58297,
       "why": "Sivrihisar'ın yaklaşık 13 km güneyinde, bugünkü Ballıhisar köyünün yerindeki antik kent; Frig ana tanrıçası Kybele'nin başlıca kült merkeziydi. Kazılar 1967'de başladı; taş buluntular 1988'de kurulan açık hava müzesinde, giriş ücretsiz.",
+      "fee": "ucretsiz",
       "sources": [
         "Eskişehir İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },

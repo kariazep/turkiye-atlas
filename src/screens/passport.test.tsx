@@ -213,13 +213,15 @@ describe('ilin pasaport sayfası', () => {
     expect(bars(root)).toEqual(['width:100%', 'width:100%']);
   });
 
-  it('satırlar Gittiklerim sırasıyladır; ek bilgide tür ve tarih, sağda durum dairesi vardır', () => {
+  it('satırlar Gittiklerim sırasıyladır; ek bilgide tür ve tarih, altında yalnızca kapalı yerin durumu, sağda durum dairesi vardır', () => {
     const root = provincePage(27);
     const expected = journalEntries(SAMPLE_JOURNAL, atlasByPlate).filter(({ plate }) => plate === 27);
     expect(rows(root).map((row) => byTag(row, 'a')[0].attrs.href)).toEqual(expected.map(({ type, record }) => `#/il/27/${type}/${record.id}`));
     expect(rows(root)).toHaveLength(13);
     for (const [index, row] of rows(root).entries()) {
-      expect(textOf(row)).toMatch(/[^ ] · 1[45]\.11\.2026$/);
+      const { type, record } = expected[index];
+      const status = type === 'lezzet' || !record.status ? '' : strings.record.statuses[record.status];
+      expect(textOf(row)).toMatch(new RegExp(`[^ ] · 1[45]\\.11\\.2026${status}$`));
       expect(byTag(row, 'button').map(({ attrs }) => attrs['aria-label'])).toEqual([
         strings.mark.markedLabel(expected[index].record.name, expected[index].type),
       ]);

@@ -272,22 +272,33 @@ describe('Ara ve Defterim: yalnızca simge', () => {
     mekan: strings.venueRoles[venue.role ?? 'yeme-icme'],
   };
 
+  // Bu ekranlarda tek etiket kapalı yerin ve mekânın durumudur; doğrudan il dosyalarından, satırın adresiyle.
+  const statuses = new Map<string, string>(
+    Object.values(atlasByPlate).flatMap(({ province, places, venues }) =>
+      ([['yer', places], ['mekan', venues]] as const).flatMap(([type, records]) =>
+        records.flatMap(({ id, status }) => (status ? [[`#/il/${province}/${type}/${id}`, strings.record.statuses[status]] as const] : [])),
+      ),
+    ),
+  );
+  const statusOf = (item: string) => statuses.get(/<a [^>]*href="([^"]*)"/.exec(item)?.[1] ?? '');
+
   function expectIconOnly(list: string[]) {
     for (const item of list) {
       expect(iconLabel(item)).not.toBeNull();
-      expect(tagsOf(item)).toEqual([]);
+      expect(tagsOf(item), nameOf(item)).toEqual([statusOf(item)].filter(Boolean));
       expect(item).not.toMatch(VENUE_LINE);
     }
     expect(calls.venuesForFood).toBe(0);
   }
 
-  it('bütün atlas listelenirken etiket ve boş sorguda ek satır yoktur, lezzet mekânları hesaplanmaz', () => {
+  it('bütün atlas listelenirken durum dışında etiket ve boş sorguda ek satır yoktur, lezzet mekânları hesaplanmaz', () => {
     const list = items(
       render(<SearchScreen />, { filters: { status: 'unmarked' }, rowLimit: Infinity }),
       strings.search.recordsListLabel,
     );
     expect(list.length).toBeGreaterThan(2000);
     expectIconOnly(list);
+    expect(list.filter((item) => tagsOf(item).length > 0)).toHaveLength(statuses.size);
     const row = (name: string) => list.find((item) => nameOf(item) === name && metaOf(item).endsWith('Elazığ')) as string;
     expect(iconLabel(row(place.name))).toBe(expected.yer);
     expect(iconLabel(row(food.name))).toBe(expected.lezzet);
@@ -296,7 +307,7 @@ describe('Ara ve Defterim: yalnızca simge', () => {
     expect(list.filter((item) => EXTRA_LINE.test(item))).toEqual([]);
   });
 
-  it("Ara'da ek satır yalnızca ad dışında eşleşen kayıttadır; etiket ve mekân hesabı yine yoktur", () => {
+  it("Ara'da ek satır yalnızca ad dışında eşleşen kayıttadır; durum dışında etiket ve mekân hesabı yine yoktur", () => {
     const markup = render(<SearchScreen />, { query: 'selçuklu', rowLimit: Infinity });
     const kinds = [undefined, 'İlçe', 'Metninde', 'Kaynak'];
     Object.values(strings.search.tierLists).forEach((label, index) => {

@@ -28,11 +28,13 @@
       "lat": 39.64585,
       "lon": 27.87957,
       "why": "Karesi sancağı defterdarı Giridizade Mehmet Paşa için 1840'ta yapılan konağın yerindeki iki katlı bina; Millî Mücadele'de kolordu karargâhı oldu. 1996'da açılan müzenin alt katı Kuvâ-yi Milliye'ye, üst katı Kyzikos, Daskyleion ve Antandros gibi yerlerden buluntulara ayrılmıştır.",
+      "fee": "ucretsiz",
       "sources": [
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "Wikipedia (en)",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -44,11 +46,14 @@
       "lat": 39.3198,
       "lon": 26.69489,
       "why": "İlk evresi 15. yüzyıla giden, bugünkü üç nefli bazilika biçimini 1844'te alan Rum Ortodoks kilisesi. Yapı Kültür ve Turizm Bakanlığı'nın 2012 onarımından sonra 2013'te anıt müze olarak açıldı; mermer ikonostaz, alçı kabartmalı ambon ve tavan resimleri görülür.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "Küre Ansiklopedi",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -220,10 +225,12 @@
       "lat": 40.34716,
       "lon": 27.95336,
       "why": "Müzede eserlerin çoğu Daskyleion ve Kyzikos kazılarından gelir; mühür baskıları, mezar stelleri ve sikkeler sergilenir. Gitmeden bakılmalı.",
+      "fee": "ucretsiz",
       "sources": [
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     }

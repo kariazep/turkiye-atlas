@@ -82,12 +82,15 @@
       "kind": "muze",
       "lat": 39.823333,
       "lon": 34.805,
-      "why": "Şehir merkezinde, 1871 tarihli Nizamoğlu Konağı'nda 1985'te açılan müze. Heykel, sikke ve mühür gibi arkeoloji buluntuları ile yöreye ait giysi, halı, el yazması ve ev eşyası birlikte sergilenir.",
+      "status": "gecici-kapali",
+      "why": "Şehir merkezinde, 1871 tarihli Nizamoğlu Konağı'nda 1985'te açılan müze. Heykel, sikke ve mühür gibi arkeoloji buluntuları ile yöreye ait giysi, halı ve ev eşyası birlikte sergilenir. Aralık 2023'ten beri bakım ve onarım için geçici olarak kapalı. Gitmeden bakılmalı.",
       "sources": [
         "Wikipedia (en)",
         "Küre Ansiklopedi",
         "goturkiye.com",
-        "Wikidata"
+        "Wikidata",
+        "Kültür Varlıkları ve Müzeler Genel Müdürlüğü (kapalı müzeler listesi)",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -146,6 +149,7 @@
       "lat": 39.4948656,
       "lon": 35.3763111,
       "why": "Sarıkaya'nın ortasında, MS 2. yüzyılda sıcak su kaynağı üzerine yapılan Roma hamamı; yaklaşık 23x13 m'lik büyük havuzu ve mermer cephe kalıntısı var. 2018'de UNESCO Dünya Mirası Geçici Listesi'ne girdi; çevre düzenlemesinden sonra ziyarete açıldı.",
+      "fee": "ucretsiz",
       "sources": [
         "UNESCO Dünya Mirası Merkezi",
         "Wikipedia (en)",
@@ -153,7 +157,8 @@
         "Hürriyet Daily News",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },
