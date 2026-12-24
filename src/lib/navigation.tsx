@@ -33,6 +33,8 @@ export interface Navigation {
   backTo: (route: Route) => void;
   // Geçerli ekrana geri ya da ileri ile mi gelindi; yeni gidişte, replace'te ve ilk açılışta false.
   restored: boolean;
+  // Çizimi beklemeden, o anki ekran ve açılıştan beri gezinilip gezinilmediği (widget'a dokunuş). Kimliği değişmez.
+  peek: () => { route: Route; moved: boolean };
   // Sağlayıcı yokken (ör. sunucu tarafı test çizimi) false; bağlantılar o zaman tarayıcının kendi davranışına bırakılır.
   active: boolean;
 }
@@ -45,6 +47,7 @@ const inactiveNavigation: Navigation = {
   back: noop,
   backTo: noop,
   restored: false,
+  peek: () => ({ route: NEARBY_ROUTE, moved: false }),
   active: false,
 };
 
@@ -149,10 +152,12 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
   const scrollPositionsRef = useRef(new Map<string, number>());
   const pendingScrollRef = useRef<PendingScroll | null>(null);
   const historyFailedRef = useRef(false);
+  const movedRef = useRef(false);
 
   const commit = useCallback((next: Entry, pending: PendingScroll | null) => {
     pendingScrollRef.current = pending;
     entryRef.current = next;
+    movedRef.current = true;
     // İkisi aynı çizimde değişir.
     setEntry(next);
     setRestored(pending?.kind === 'restore');
@@ -296,9 +301,11 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
     [back, navigate],
   );
 
+  const peek = useCallback(() => ({ route: entryRef.current.route, moved: movedRef.current }), []);
+
   const value = useMemo<Navigation>(
-    () => ({ route: entry.route, navigate, back, backTo, restored, active: true }),
-    [entry.route, navigate, back, backTo, restored],
+    () => ({ route: entry.route, navigate, back, backTo, restored, peek, active: true }),
+    [entry.route, navigate, back, backTo, restored, peek],
   );
 
   return <NavigationContext.Provider value={value}>{children}</NavigationContext.Provider>;

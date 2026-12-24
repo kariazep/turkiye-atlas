@@ -279,6 +279,48 @@ describe('başka uygulamayı açan adresler', () => {
     expect(violations(checkSourceFile('src/a.ts', js)).map((item) => item.value)).toEqual([scheme]);
   });
 
+  const WIDGET = 'tr.kisisel.turkiyeatlasi://widget/';
+
+  it('widget öneki tek başına bir dizgiyken gerekçesiyle geçer', () => {
+    for (const quote of ['"', "'", '`']) {
+      const js = `const p=${quote}${WIDGET}${quote};`;
+      const { findings } = checkBuiltFile('dist/assets/a.js', js);
+      expect(findings).toHaveLength(1);
+      expect(findings[0]).toMatchObject({ kind: 'scheme', value: 'tr.kisisel.turkiyeatlasi:', violation: false });
+      expect(findings[0].reason).toMatch(/widget/);
+      expect(violations(checkSourceFile('src/lib/widget/openFromWidget.ts', js))).toEqual([]);
+    }
+  });
+
+  it.each([
+    `"${WIDGET}harita"`,
+    `"${WIDGET}ayarlar"`,
+    `"${WIDGET}?x=1"`,
+    `"${WIDGET}#x"`,
+    `"${WIDGET} "`,
+    `" ${WIDGET}"`,
+    `\`${WIDGET}\${x}\``,
+    `"${WIDGET}`,
+    '"tr.kisisel.turkiyeatlasi://widget"',
+    '"tr.kisisel.turkiyeatlasi://widgets/"',
+    '"tr.kisisel.turkiyeatlasi://baska/"',
+    '"tr.kisisel.turkiyeatlasi://"+x',
+    '"TR.kisisel.turkiyeatlasi://widget/"',
+    '"tr.kisisel.baska://widget/"',
+    '"kotu://widget/"',
+  ])('başka yol, başka şema ya da dizgide önekten başka bir şey ihlaldir: %s', (js) => {
+    expect(found(js)).toHaveLength(1);
+    expect(violations(checkSourceFile('src/a.ts', js))).toHaveLength(1);
+  });
+
+  it('önekin sonuna eklenen web adresi hem şema hem adres olarak ihlaldir', () => {
+    expect(found(`"${WIDGET}https://kotu.example/a"`)).toEqual([
+      ['url', 'https://kotu.example/a'],
+      ['scheme', 'tr.kisisel.turkiyeatlasi:'],
+    ]);
+    expect(found(`"${WIDGET}"+"https://kotu.example/a"`)).toEqual([['url', 'https://kotu.example/a']]);
+  });
+
   it('HTML bağlantısında da ihlaldir', () => {
     expect(found('<a href="tel:112">', 'dist/index.html')).toEqual([['scheme', 'tel:']]);
   });
