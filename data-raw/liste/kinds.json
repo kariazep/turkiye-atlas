@@ -1,6 +1,6 @@
 {
   "readOn": "2026-12-24",
-  "note": "Türü “diger” olan kayıtların kapalı listedeki türü; atlasın kendi sınıflamasıdır.",
+  "note": "Türü sonradan düzeltilen kayıtların kapalı listedeki türü; atlasın kendi sınıflamasıdır.",
   "rows": [
     {"id": "1-buyuk-saat-kulesi", "set": {"kind": "kule"}},
     {"id": "2-kahta-bademi", "set": {"category": "kuruyemis"}},
@@ -27,6 +27,7 @@
     {"id": "12-guldar-domatesi", "set": {"category": "sebze-bakliyat"}},
     {"id": "12-sivan-dut-pekmezi", "set": {"category": "kiler"}},
     {"id": "12-yedisu-horoz-kuru-fasulyesi", "set": {"category": "sebze-bakliyat"}},
+    {"id": "13-adilcevaz-cevizi", "set": {"category": "kuruyemis"}},
     {"id": "13-bitlis-bali", "set": {"category": "bal"}},
     {"id": "14-bolu-manda-kaymagi", "set": {"category": "peynir"}},
     {"id": "15-karamanli-kisnisi", "set": {"category": "kiler"}},
@@ -52,10 +53,12 @@
     {"id": "22-buyuk-sinagog", "set": {"kind": "kilise"}},
     {"id": "22-ipsala-pirinci", "set": {"category": "sebze-bakliyat"}},
     {"id": "24-erzincan-geven-bali", "set": {"category": "bal"}},
+    {"id": "24-kemaliye-tarihi-kent", "set": {"kind": "koy"}},
     {"id": "24-otlukbeli-sehitler-aniti", "set": {"kind": "anit"}},
     {"id": "24-refahiye-bali", "set": {"category": "bal"}},
     {"id": "25-erzurum-kitlama-sekeri", "set": {"category": "kiler"}},
     {"id": "25-ispir-kuru-fasulyesi", "set": {"category": "sebze-bakliyat"}},
+    {"id": "25-rustem-pasa-bedesteni", "set": {"kind": "carsi"}},
     {"id": "26-sazova-parki", "set": {"kind": "park"}},
     {"id": "26-sivrihisar-dovme-sucugu", "set": {"category": "et-balik"}},
     {"id": "27-araban-sarimsagi", "set": {"category": "sebze-bakliyat"}},

@@ -160,7 +160,7 @@ describe('yazmadan önceki Ara', () => {
 
 it.each([
   ['sorgu', () => type('harput')],
-  ['süzgeç', () => tap(strings.discover.showAll(recordsOfMonth(7, atlasByPlate).length))],
+  ['süzgeç', () => tap(all('button').map(nameOf).find((name) => name.startsWith('Tümünü gör (')) ?? '')],
 ])('%s doluyken ne yeni girişte ne geri dönüşte kutu kendiliğinden odaklanır', async (_name, fill) => {
   await open(ARA);
   await fill();

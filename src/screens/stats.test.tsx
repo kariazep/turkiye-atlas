@@ -139,9 +139,10 @@ describe('İstatistik', () => {
     }
   });
 
-  it('çubuk ekran okuyucudan gizlidir; satır “Kale, 9/103” okunur', () => {
+  it('çubuk ekran okuyucudan gizlidir; satır “Kale, 9/<atlastaki kale sayısı>” okunur', () => {
+    const castles = Object.values(atlasByPlate).flatMap(({ places }) => places.filter((place) => place.kind === 'kale')).length;
     const [kale] = rowsOf(draw(), SECTIONS[2]).filter(({ text }) => text.startsWith('Kale'));
-    expect(kale.text).toBe('Kale, 9/103');
+    expect(kale.text).toBe(`Kale, 9/${castles}`);
     const inside = descendants(kale.row);
     expect(inside.filter((item) => item.children.some((child) => typeof child === 'string')).some(hidden)).toBe(false);
     expect(hidden(inside.find(({ attrs }) => attrs.style) ?? null)).toBe(true);

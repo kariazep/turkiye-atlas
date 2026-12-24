@@ -33,7 +33,14 @@ vi.mock('../data/districts', () => ({
   peekDistricts: (plate: number) => files.reader?.peek(plate),
 }));
 
-// Atlas kayıtlarına bağlı beklentiler; içerik değişince yalnızca burası güncellenir.
+// Malatya ve Tunceli burada değişmeyen örnek illerdir: atlasa içerik eklenmesi testleri kırmaz.
+vi.mock('../data/atlas/index.ts', async (importOriginal) => {
+  const original = await importOriginal<typeof import('../data/atlas/index.ts')>();
+  const { MALATYA_SAMPLE, TUNCELI_SAMPLE } = await import('../data/atlas/sampleProvinces.testHelper');
+  return { ...original, atlasByPlate: Object.freeze({ ...original.atlasByPlate, 44: MALATYA_SAMPLE, 62: TUNCELI_SAMPLE }) };
+});
+
+// Elazığ, Mardin ve örnek illerin kayıtlarına bağlı beklentiler.
 const DATA = {
   elazig: '27 KAYIT · 6 İŞARET',
   elazigZoomed: '14 KAYIT · 5 İŞARET',

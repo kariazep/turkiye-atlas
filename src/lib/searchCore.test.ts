@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { atlasByPlate } from '../data/atlas/index';
 import { atlasFor } from '../data/atlas/merged';
+import { MALATYA_SAMPLE } from '../data/atlas/sampleProvinces.testHelper';
 import type { AtlasFile, AtlasFood, AtlasPlace, AtlasVenue } from '../data/atlas/types';
 import { provinces } from '../data/provinces';
 import { distanceKm } from './distance';
@@ -441,10 +442,12 @@ describe('sıralama', () => {
   });
 
   it('sunulan seçenekler konuma, ile ve öncelik verisine bağlıdır', () => {
+    // Örnek Malatya'da öncelik yazılı değildir.
+    const source = { ...atlasByPlate, [MALATYA]: MALATYA_SAMPLE };
     const context = (province: SortContext['province'], hasLocation: boolean): SortContext => ({
       hasLocation,
       province,
-      hasPriority: filterScope(province, MONTH, atlasByPlate).hasPriority,
+      hasPriority: filterScope(province, MONTH, source).hasPriority,
     });
     expect(availableSorts(context('all', false))).toEqual(['relevance', 'name', 'province']);
     expect(availableSorts(context('all', true))).toEqual(['relevance', 'name', 'distance', 'province']);

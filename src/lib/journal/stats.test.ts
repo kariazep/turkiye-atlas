@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { atlasByPlate } from '../../data/atlas';
+import { RECORD_COUNT } from '../../data/atlas/atlasCount.testHelper';
 import { journalCounters, journalEntries, visitedProvincePlates } from './derived';
 import { EMPTY_JOURNAL, addVisit, type Journal } from './model';
 import { SAMPLE_JOURNAL, SAMPLE_TODAY, deepFreeze, fullJournal, journalWith, recordKeys, shuffled } from './sampleJournal.testHelper';
@@ -149,7 +150,7 @@ describe('bütün hesaplar', () => {
       everything(journal);
       return performance.now() - start;
     });
-    expect(Object.keys(rated.entries)).toHaveLength(2093);
+    expect(Object.keys(rated.entries)).toHaveLength(RECORD_COUNT);
     expect(Math.min(...times)).toBeLessThan(1000);
   });
 });

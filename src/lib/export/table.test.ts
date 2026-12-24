@@ -1,6 +1,7 @@
 // Tablo: satırlar, sütunlar, sıra ve neyin girmediği. Excel dosyası bağımsız bir okuyucuyla geri okunur; beklenen satırlar
 // defterden ayrı bir yolla kurulur. Dosyanın iç yapısı xlsx.test.ts'te denenir.
 import { describe, expect, it } from 'vitest';
+import { RECORD_COUNT } from '../../data/atlas/atlasCount.testHelper';
 import { atlasByPlate } from '../../data/atlas/index.ts';
 import { atlasFor } from '../../data/atlas/merged';
 import { provinces } from '../../data/provinces';
@@ -614,7 +615,7 @@ it('rastgele 200 defterde dosya geri okununca satırlar, sıraları ve sayılar�
   expect(seen).toBeGreaterThan(4000);
 });
 
-it('2.093 satırlık, 50 dolu listeli ve 200 gezili defterde tablo 100 ms’nin, Excel dosyası 300 ms’nin altındadır', () => {
+it('bütün atlası gidilmiş, 50 dolu listeli ve 200 gezili defterde tablo 100 ms’nin, Excel dosyası 300 ms’nin altındadır', () => {
   const keys = Object.keys(fullJournal(() => [DAY]).entries);
   const lists = Object.fromEntries(Array.from({ length: 50 }, (_, index) => [`lmja3k${100 + index}`, list(`Liste ${index}`, keys.slice(index * 30, index * 30 + 500))]));
   const trips = Object.fromEntries(Array.from({ length: 200 }, (_, index) => [`gmja3k${100 + index}`, { name: `Gezi ${index}`, start: DAY, end: dateOfDay(dayNumber(DAY) + index) }]));
@@ -627,7 +628,7 @@ it('2.093 satırlık, 50 dolu listeli ve 200 gezili defterde tablo 100 ms’nin,
     const middle = performance.now();
     const bytes = tableWorkbook(result);
     const times = [middle - start, performance.now() - middle];
-    expect(result.visits).toBe(2093);
+    expect(result.visits).toBe(RECORD_COUNT);
     expect(readZip(bytes)).toHaveLength(7);
     return times;
   };

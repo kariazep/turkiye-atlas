@@ -2,6 +2,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App';
+import { ELAZIG_COUNT } from '../data/atlas/elazigCount.testHelper';
 import { atlasByPlate } from '../data/atlas/index.ts';
 import { countRecords, getAtlas } from '../data/atlas/lookup';
 import type { AtlasFile } from '../data/atlas/types';
@@ -72,9 +73,9 @@ afterEach(() => {
 });
 
 describe('ön koşullar', () => {
-  it('Elazığ içeriği beklenen boyutta', () => {
+  it('Elazığ dosyasının bütün kayıtları yüklüdür', () => {
     expect(elazig.name).toBe('Elazığ');
-    expect(atlas.places.length + atlas.foods.length + atlas.venues.length).toBe(56);
+    expect(atlas.places.length + atlas.foods.length + atlas.venues.length).toBe(ELAZIG_COUNT.total);
   });
 
   it('uygulama kabuğu window olmadan çizilir; ana ekran Yakınımda', () => {
@@ -96,7 +97,8 @@ describe('ölçüt 1: il sayfaları', () => {
     const markup = renderToStaticMarkup(<ProvinceScreen province={elazig} section="gezilecek" />);
     expect(markup).toContain('23 · DOĞU ANADOLU');
     expect(markup).toContain('<h1');
-    expect(markup).toContain(esc('Gezilen 0/27 · Tadılan 0/19 · Mekân 0/10'));
+    const { places, foods, venues } = ELAZIG_COUNT;
+    expect(markup).toContain(esc(`Gezilen 0/${places} · Tadılan 0/${foods} · Mekân 0/${venues}`));
     expect(markup).toContain('role="progressbar"');
     expect(markup).toContain('aria-valuenow="0"');
     for (const name of Object.values(strings.sections)) {
@@ -128,7 +130,7 @@ describe('ölçüt 1: il sayfaları', () => {
 });
 
 describe('ölçüt 2: her kayıtta gerekçe', () => {
-  it('56 kaydın her birinin ayrıntısında tam gerekçe metni görünür', () => {
+  it('Elazığ’ın her kaydının ayrıntısında tam gerekçe metni görünür', () => {
     let checked = 0;
     for (const place of atlas.places) {
       expect(renderRecord('yer', place.id), place.id).toContain(esc(place.why));
@@ -144,7 +146,7 @@ describe('ölçüt 2: her kayıtta gerekçe', () => {
       expect(markup, venue.id).toContain(esc(venue.address));
       checked += 1;
     }
-    expect(checked).toBe(56);
+    expect(checked).toBe(ELAZIG_COUNT.total);
   });
 
   it('ayrıntıda kaynaklar ve son doğrulama tarihi görünür', () => {
@@ -254,9 +256,9 @@ describe('Yol tarifi', () => {
   const query = (name: string, district: string) =>
     district === 'Merkez' ? `${name}, Elazığ` : `${name}, ${district}, Elazığ`;
 
-  it('Elazığ verisi beklenen sayıda: 37 yer ve mekân, 19 lezzet', () => {
-    expect(atlas.places.length + atlas.venues.length).toBe(37);
-    expect(atlas.foods).toHaveLength(19);
+  it('Elazığ’ın yerleri, mekânları ve lezzetleri eksiksizdir', () => {
+    expect(atlas.places.length + atlas.venues.length).toBe(ELAZIG_COUNT.places + ELAZIG_COUNT.venues);
+    expect(atlas.foods).toHaveLength(ELAZIG_COUNT.foods);
   });
 
   it('her yer ve mekânda yol tarifi bağlantısı tam beklenen adresle bir kez vardır', () => {

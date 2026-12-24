@@ -2,6 +2,7 @@
 // uydurma örnek defterindir.
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
+import { RECORD_COUNT } from '../data/atlas/atlasCount.testHelper';
 import { LOADING_STATE, readyState, type JournalState } from '../lib/journal/controller';
 import { EMPTY_JOURNAL, MAX_LISTS, MAX_TRIPS, addVisit, setWish, type Journal } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
@@ -182,7 +183,8 @@ describe('kutuların genişliği', () => {
   const CONTENT = 312;
   const SCALES: Record<TextSize, number> = { normal: 1, large: 1.15, largest: 1.3 };
   const TITLES = ['Pasaport', 'İstatistik', '2026', 'Geziler', 'Listelerim', 'Yarışma'];
-  const VALUES = ['81 damga', '22 yıl', '81 yeni il', '2.093 kayıt', '2093 kayıt', '200 gezi', '50 liste', 'en iyi 9/10', '10 soru', 'Boş'];
+  // Kayıt sayısı atlasla büyür: bugünkü değer ve dört hanenin en genişi.
+  const VALUES = ['81 damga', '22 yıl', '81 yeni il', `${RECORD_COUNT} kayıt`, '9.999 kayıt', '200 gezi', '50 liste', 'en iyi 9/10', '10 soru', 'Boş'];
   // Tailwind aralığı: 1 birim 4 pikseldir.
   const spacing = (item: Element, prefix: string) => 4 * Number(classesOf(item).find((name) => name.startsWith(prefix))?.slice(prefix.length));
   const gridOf = (root: Element) => boxesOf(root)[0].parent as Element;
@@ -228,7 +230,7 @@ describe('kutuların genişliği', () => {
   });
 
   it('bütün atlası gidilmiş defterin değerleri sınanan sözlerdir', () => {
-    expect(firstThree(draw(fullJournal(() => [undefined])))).toEqual(['Pasaport, 81 damga', 'İstatistik, 2093 kayıt', '2026, 0 yeni il']);
+    expect(firstThree(draw(fullJournal(() => [undefined])))).toEqual(['Pasaport, 81 damga', `İstatistik, ${RECORD_COUNT} kayıt`, '2026, 0 yeni il']);
     expect(spoken(draw(fullJournal(() => [SAMPLE_TODAY])))[2]).toBe('2026, 81 yeni il');
     const trips = Object.fromEntries(Array.from({ length: MAX_TRIPS }, (_, index) => [`gmja3k${100 + index}`, { name: `Gezi ${index}` }]));
     expect(spoken(draw({ ...EMPTY_JOURNAL, trips, lists: listsOf(MAX_LISTS) })).slice(3)).toEqual(['Geziler, 200 gezi', 'Listelerim, 50 liste', 'Yarışma, 10 soru']);

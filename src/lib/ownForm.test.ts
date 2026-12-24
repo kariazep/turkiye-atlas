@@ -1,24 +1,20 @@
 // Kendi yerin formunun hesabı: alanların birbirine etkisi, kaydedilecek bilgi, il uyuşmazlığı ve aynı adlı kayıt.
 import { describe, expect, it } from 'vitest';
+import { LOCATED_ROWS } from '../data/atlas/atlasCount.testHelper';
 import { atlasByPlate } from '../data/atlas/index';
 import { atlasFor } from '../data/atlas/merged';
-import { provinceAt } from '../data/turkeyMap';
+import { kmToEdge } from '../data/shapeCheck.testHelper';
+import { provinceAt, turkeyMap } from '../data/turkeyMap';
 import { formatCoordinates } from './coordinates';
 import { EMPTY_JOURNAL } from './journal/model';
 import { EMPTY_OWN_FORM, changeForm, ownFormOf, ownInfo, pointMismatch, pointOf, readPoint, sameForm, sameNamedRecord, type OwnFormValues } from './ownForm';
 
-// Gerçek veriye bağlı beklentiler (içerik ya da il çizimi değişince burası güncellenir).
-const REAL = {
-  located: 1222,
-  locatedPlaces: 1168,
-  // Koordinatı rakam rakam yazılırken il alanı birden çok ili gösteren yerler.
-  detours: 31,
-  // provinceAt'in başka il dediği kayıtlar ve 3 kilometrelik payla uyarı alanlar.
-  otherProvince: 37,
-  warned: 15,
-  // Hiçbir ile düşmeyen kayıt yoktur.
-  nowhere: 0,
-};
+// Koordinat rakam rakam yazılırken boylamın 1'den 5 ondalığa kadar olan hâllerinin gösterdiği iller. Ondalıksız boylam okunmaz.
+function provincesOnTheWay(coordinates: string): Set<number> {
+  const [lat, lon] = coordinates.split(', ');
+  const point = lon.indexOf('.');
+  return new Set([1, 2, 3, 4, 5].flatMap((digits) => provinceAt(Number(lat), Number(lon.slice(0, point + 1 + digits))) ?? []));
+}
 
 const form = (patch: Partial<OwnFormValues> = {}): OwnFormValues => ({ ...EMPTY_OWN_FORM, ...patch });
 
@@ -98,7 +94,7 @@ describe('alanların birbirine etkisi', () => {
     const texts = Object.values(atlasByPlate).flatMap(({ places }) =>
       places.flatMap(({ lat, lon }) => (lat === null || lon === null ? [] : [formatCoordinates({ lat, lon })])),
     );
-    expect(texts).toHaveLength(REAL.locatedPlaces);
+    expect(texts).toHaveLength(LOCATED_ROWS.filter(({ key }) => key.startsWith('yer:')).length);
     let detours = 0;
     const different = texts.filter((coordinates) => {
       const pasted = changeForm(form(), { coordinates });
@@ -115,7 +111,8 @@ describe('alanların birbirine etkisi', () => {
     });
     expect(different).toEqual([]);
     // Yolda il gerçekten değişiyor: sınama boşa geçmiyor.
-    expect(detours).toBe(REAL.detours);
+    expect(detours).toBe(texts.filter((coordinates) => provincesOnTheWay(coordinates).size > 1).length);
+    expect(detours).toBeGreaterThan(0);
   }, 30_000);
 
   it('koordinat elle değişince telefonun doğruluğu düşer, öteki alanlar değişince durur', () => {
@@ -141,17 +138,20 @@ describe('noktanın ili', () => {
     }
   });
 
-  it('sınırdan 3 kilometreden az taşan ve adadaki nokta uyarı almaz; atlasın konumlu kayıtlarında uyarı sayısı', () => {
+  it('sınırdan 3 kilometreden az taşan ve adadaki nokta uyarı almaz; atlasın konumlu kayıtlarında uyarı yalnızca daha uzaktakinedir', () => {
     const located = Object.values(atlasByPlate).flatMap(({ province, places, venues }) =>
       [...places, ...venues].flatMap(({ name, district, lat, lon }) => (lat === null || lon === null ? [] : [{ province, name, district, lat, lon }])),
     );
     const results = located.map((item) => ({ ...item, mismatch: pointMismatch(item.province, item) }));
-    expect({
-      located: located.length,
-      otherProvince: located.filter(({ province, lat, lon }) => ![province, null].includes(provinceAt(lat, lon))).length,
-      warned: results.filter(({ mismatch }) => typeof mismatch === 'number').length,
-      nowhere: results.filter(({ mismatch }) => mismatch === 'none').length,
-    }).toEqual({ located: REAL.located, otherProvince: REAL.otherProvince, warned: REAL.warned, nowhere: REAL.nowhere });
+    expect(located).toHaveLength(LOCATED_ROWS.length);
+    // Haritanın başka ilde gösterdiği kayıtlardan yalnızca kendi iline 3 kilometreden uzak olanlar uyarı alır.
+    const elsewhere = located.filter(({ province, lat, lon }) => ![province, null].includes(provinceAt(lat, lon)));
+    const far = elsewhere.filter(({ province, lat, lon }) => kmToEdge(turkeyMap.provinces[province - 1].d, lat, lon) > 3);
+    expect(far.length).toBeGreaterThan(0);
+    expect(far.length).toBeLessThan(elsewhere.length);
+    expect(results.filter(({ mismatch }) => mismatch !== null).map(({ name, mismatch }) => [name, mismatch])).toEqual(
+      far.map(({ name, lat, lon }) => [name, provinceAt(lat, lon)]),
+    );
     const islands = results.filter(({ province, district }) => province === 34 && district === 'Adalar');
     expect(islands.length).toBeGreaterThan(0);
     expect(islands.map(({ mismatch }) => mismatch)).toEqual(islands.map(() => null));

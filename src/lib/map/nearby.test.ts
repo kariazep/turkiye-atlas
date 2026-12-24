@@ -9,19 +9,20 @@ import { NEARBY_FRAME, nearbyBaseBox } from './nearby';
 import { fitBox, viewWidthKm, type Box } from './view';
 import { emptyZoom, layoutMap } from './zoom';
 
-// Atlas kayıtlarına bağlı beklentiler (Elazığ il merkezi): yarıçap, kayıt, işaretlerin üye sayıları, görünüm (km).
-// İçerik değişince yalnızca burası güncellenir.
+// Elazığ kayıtlarına bağlı beklentiler (il merkezi): yarıçap, kayıt, işaretlerin üye sayıları, görünüm (km). Kaynak yalnızca
+// Elazığ dosyasıdır, öteki illere kayıt eklenince değişmez.
+const ELAZIG_ONLY = { 23: atlasByPlate[23] };
 const ELAZIG: Coordinates = { lat: 38.6667, lon: 39.2167 };
 const EXPECTED = [
   { radiusKm: 5, records: 13, marks: [5, 3, 2, 2, 1], widthKm: 7 },
   { radiusKm: 20, records: 24, marks: [13, 5, 2, 2, 1, 1], widthKm: 10 },
-  { radiusKm: 50, records: 33, marks: [24, 3, 2, 2, 2], widthKm: 94 },
-  { radiusKm: 100, records: 70, marks: 14, widthKm: 219 },
+  { radiusKm: 50, records: 28, marks: [24, 2, 1, 1], widthKm: 67 },
+  { radiusKm: 100, records: 37, marks: [24, 4, 3, 2, 2, 1, 1], widthKm: 147 },
 ];
 
 const itemsAround = (origin: Coordinates, radiusKm: number) =>
   toMapItems(
-    nearbyRecords(origin, radiusKm, atlasByPlate).map(({ entry }) => ({ ...entry.record, key: `${entry.type}:${entry.record.id}` })),
+    nearbyRecords(origin, radiusKm, ELAZIG_ONLY).map(({ entry }) => ({ ...entry.record, key: `${entry.type}:${entry.record.id}` })),
     ({ key }) => key,
   ).items;
 
@@ -48,11 +49,7 @@ describe('Yakınımda haritasının taban görünümü', () => {
     expect(items.every(({ x, y }) => contains(box, [x, y]))).toBe(true);
     expect(Math.round(viewWidthKm(fitBox(box, NEARBY_FRAME)))).toBe(widthKm);
     const sizes = layoutMap(items, emptyZoom(''), box, NEARBY_FRAME).marks.map(({ members }) => members.length);
-    if (typeof marks === 'number') {
-      expect(sizes).toHaveLength(marks);
-    } else {
-      expect(sizes.sort((a, b) => b - a)).toEqual(marks);
-    }
+    expect(sizes.sort((a, b) => b - a)).toEqual(marks);
   });
 
   const [x, y] = toMapPoint(ELAZIG.lat, ELAZIG.lon);

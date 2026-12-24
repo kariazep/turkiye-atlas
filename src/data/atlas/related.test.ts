@@ -4,6 +4,7 @@ import { distanceKm, formatDistance } from '../../lib/distance';
 import { EMPTY_JOURNAL } from '../../lib/journal/model';
 import { searchAtlas } from '../../lib/searchCore';
 import { DEFAULT_ATLAS_FILTERS } from '../../lib/searchFilters';
+import { findDistrict, parseDistrictMap } from '../districtMap';
 import { provinces } from '../provinces';
 import { atlasByPlate } from './index';
 import type { NearbyItem, NearbyRecord } from './nearby';
@@ -21,8 +22,6 @@ const REAL = {
     ['Şefik Gül Kültür Evi', '430 m'],
   ],
   inDistrict: { places: 14, venues: 10 },
-  // İlçe değeri tek ilçe adı olmayan kayıtlar.
-  withoutDistrict: ['Hacı Milcan Et Lokantası', 'Munzur Vadisi Milli Parkı', 'Pülümür Vadisi', 'Van Gölü'],
 };
 
 const BASE = { sources: ['test'], verifiedOn: '2026-12-13' };
@@ -136,6 +135,13 @@ it('girdiler değişmez', () => {
 describe('gerçek veri', () => {
   const records = realRecords();
   const castle = records.find(({ record }) => record.name === REAL.castle) as NearbyRecord;
+  // İlin ilçe çizimlerinde karşılığı olan değer tek ilçe adıdır.
+  const drawings = Object.values(import.meta.glob<{ plate: number }>('../districts/*.json', { eager: true, import: 'default' }));
+  const districtMaps = new Map(drawings.map((data) => [data.plate, parseDistrictMap(data, data.plate)]));
+  const isOneDistrict = (plate: number, district: string) => {
+    const map = districtMaps.get(plate);
+    return map !== undefined && findDistrict(map, district, provinces[plate - 1].name) !== null;
+  };
 
   it('Harput Kalesi: beş komşu, yakından uzağa; kendisi yok', () => {
     const { neighbors } = relatedRecords(castle, atlasByPlate);
@@ -152,14 +158,13 @@ describe('gerçek veri', () => {
     expect(relatedRecords(castle, atlasByPlate).districtCount).toBe(REAL.inDistrict.places + REAL.inDistrict.venues - 1);
   });
 
-  it('her kayıtta sayı, Ara’nın il ve ilçe süzgeciyle gösterdiğinden bir eksiktir; tek ilçe adı olmayan dört kayıtta 0', { timeout: 30_000 }, () => {
-    const without: string[] = [];
+  it('her kayıtta sayı, Ara’nın il ve ilçe süzgeciyle gösterdiğinden bir eksiktir; tek ilçe adı olmayan kayıtta 0', { timeout: 30_000 }, () => {
+    expect(districtMaps.size).toBe(provinces.length);
     const shown = new Map<string, number>();
     for (const item of records) {
       const { plate, record } = item;
       const { district = '' } = record;
-      if (/[,/()]/.test(district)) {
-        without.push(record.name);
+      if (!isOneDistrict(plate, district)) {
         expect(relatedRecords(item, atlasByPlate).districtCount, record.name).toBe(0);
         continue;
       }
@@ -170,7 +175,6 @@ describe('gerçek veri', () => {
       shown.set(key, count);
       expect(relatedRecords(item, atlasByPlate).districtCount + 1, record.name).toBe(count);
     }
-    expect(without.sort((a, b) => a.localeCompare(b, 'tr'))).toEqual(REAL.withoutDistrict);
     expect(new Set(records.map(({ plate }) => plate)).size).toBe(provinces.length);
   });
 });

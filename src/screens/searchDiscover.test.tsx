@@ -1,4 +1,4 @@
-// Ara'nın yazmadan önceki hâlinde "BU AY" bölümü ve "Şansıma" düğmesi: gerçek atlas verisiyle, küçük DOM taklidinde.
+// Ara'nın yazmadan önceki hâlinde "BU AY" bölümü ve "Şansıma" düğmesi: Elazığ'ın gerçek verisiyle, küçük DOM taklidinde.
 import { act, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { FakeNode, browserBack, enterAddress, mount, page } from './dom.testHelper';
@@ -18,11 +18,17 @@ import { Lucky } from './search/Discover';
 import { atlasByPlate } from '../data/atlas/index.ts';
 import { SearchScreen } from './SearchScreen';
 
+// Atlasta yalnızca Elazığ dosyası kalır: öteki illere ay yazılınca bölümün kayıtları değişmez.
+vi.mock('../data/atlas/index.ts', async (importOriginal) => {
+  const original = await importOriginal<typeof import('../data/atlas/index.ts')>();
+  return { ...original, atlasByPlate: Object.freeze({ 23: original.atlasByPlate[23] }) };
+});
+
 const ARA = '#/ara';
 const APRIL = 3;
 const JULY = 6;
 const DECEMBER = 11;
-// Gerçek veriye bağlı beklentiler (içerik değişince burası güncellenir).
+// Elazığ'ın verisine bağlı beklentiler (içeriği değişince burası güncellenir).
 const REAL = {
   july: ['Buzluk Mağarası', 'Hazar Gölü', 'Elazığ Vişnesi'],
   julyMetas: ['Gezilecek · Elazığ', 'Gezilecek · Elazığ', 'Lezzetler · Elazığ'],

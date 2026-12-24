@@ -17,7 +17,8 @@ import { searchAtlas } from './searchCore';
 import { DEFAULT_ATLAS_FILTERS, matchesFilters } from './searchFilters';
 import { strings } from '../strings';
 
-// Gerçek veriye bağlı beklentiler (içerik değişince burası güncellenir).
+// Elazığ'ın gerçek verisine bağlı beklentiler; kaynak yalnızca Elazığ dosyasıdır, öteki illere ay yazılınca değişmez.
+const ELAZIG_ONLY: AtlasFiles = { 23: atlasByPlate[23] };
 const REAL = {
   december: ['Hazarbaba Kayak Merkezi'],
   julyCount: 6,
@@ -163,11 +164,11 @@ describe('günün kaydı', () => {
 
 describe('bu ayın kayıtları', () => {
   it('gerçek veride aralık, temmuz ve nisan', () => {
-    expect(names(recordsOfMonth(12, atlasByPlate))).toEqual(REAL.december);
-    const july = names(recordsOfMonth(7, atlasByPlate));
+    expect(names(recordsOfMonth(12, ELAZIG_ONLY))).toEqual(REAL.december);
+    const july = names(recordsOfMonth(7, ELAZIG_ONLY));
     expect(july).toHaveLength(REAL.julyCount);
     expect(july.slice(0, 3)).toEqual(REAL.julyFirst);
-    expect(recordsOfMonth(4, atlasByPlate)).toEqual([]);
+    expect(recordsOfMonth(4, ELAZIG_ONLY)).toEqual([]);
   });
 
   it('yerde en iyi aylara, lezzette mevsime bakar; durumu yazılı kayıt girmez; sıra öncelik, sonra ad', () => {

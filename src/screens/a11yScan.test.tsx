@@ -120,6 +120,13 @@ import { YearScreen } from './YearScreen';
 
 // Haritalar yedek çizimle taranır: ilçe dosyası eşzamansız yüklenir, çizimi de ekran okuyucudan gizlidir.
 vi.mock('../data/districts', () => ({ loadDistricts: () => Promise.resolve(null), peekDistricts: () => null }));
+// Battalgazi'nin (Malatya) mekânlarının konumu burada hep boştur: il haritasının boş durumu taranır.
+vi.mock('../data/atlas/index.ts', async (importOriginal) => {
+  const original = await importOriginal<typeof import('../data/atlas/index.ts')>();
+  const file = original.atlasByPlate[44];
+  const venues = file.venues.map((venue) => (venue.district === 'Battalgazi' ? { ...venue, lat: null, lon: null } : venue));
+  return { ...original, atlasByPlate: Object.freeze({ ...original.atlasByPlate, 44: { ...file, venues } }) };
+});
 
 // Paylaşma menüsü sahtedir: dosya verildi, verilemedi ya da menü açık.
 const share = vi.hoisted(() => ({ menu: () => Promise.resolve<unknown>({}), close: () => {} }));
