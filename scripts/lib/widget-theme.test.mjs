@@ -15,10 +15,10 @@ const colors = Object.fromEntries(
 const variablesOf = (theme) => ({ ...ruleOf('@theme'), ...ruleOf(':root'), ...ruleOf(PALETTE_SELECTORS[theme]) });
 
 describe("widget'ın koyu haritası", () => {
-  it('zemin, ikincil zemin ve vurgu koyu takımınkidir; tek ek renk il sınırıdır', () => {
+  it('zemin, gidilmeyen il (çubuk zemini) ve vurgu koyu takımınkidir; tek ek renk il sınırıdır', () => {
     const { outline, ...shared } = colors;
-    const { paper, 'paper-alt': paperAlt, accent } = paletteOf('dark');
-    expect(shared).toEqual({ paper, 'paper-alt': paperAlt, accent });
+    const { paper, track, accent } = paletteOf('dark');
+    expect(shared).toEqual({ paper, 'paper-alt': track, accent });
     expect(outline).toBe('#55635b');
   });
 
