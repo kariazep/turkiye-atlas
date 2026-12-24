@@ -5,9 +5,12 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mount, page, type FakeNode } from './dom.testHelper';
 import guide from '../../docs/KULLANIM.md?raw';
 import { App } from '../App';
+import { parseCoordinates } from '../lib/coordinates';
+import { readGpx } from '../lib/import/gpx';
 import { createMemoryAdapter } from '../lib/journal/storage';
 import { parseHelpText } from '../lib/helpText';
 import { PREFS_FILE, createPrefsController } from '../lib/prefs/controller';
+import { strings } from '../strings';
 import stringsSource from '../strings.ts?raw';
 import { FaqScreen } from './FaqScreen';
 import { HelpScreen, HelpSections } from './HelpScreen';
@@ -20,11 +23,19 @@ const FAQ: [question: string, answer: string][] = [
   ['Telefon değiştirirsem ne olur?', "Önce Ayarlar'dan yedek al ve dosyayı Drive'a ya da Dosyalar'a kaydet; yeni telefonda “Geri yükle” ile aç."],
   [
     'Tabloyu geri yükleyebilir miyim?',
-    "Hayır. Tablo, harita noktaları ve PDF yedek değildir; uygulama onları geri okumaz. Defterini geri getirmek için Ayarlar'daki “Yedek al” ile aldığın dosya gerekir.",
+    "Hayır. Tablo, harita noktaları ve PDF yedek değildir; uygulama tabloyu ve PDF'i geri okumaz. Harita noktaları dosyasından yalnızca noktalar alınabilir: kendi yerin olarak eklenir; ziyaret, puan ve not gelmez. Defterini geri getirmek için Ayarlar'daki “Yedek al” ile aldığın dosya gerekir.",
   ],
   [
     'Paylaştığım kartta ne görünüyor?',
     'Gittiğin illerin haritası, sayıların ve damgaların. Yıl kartında yıl, gezi kartında gezinin ve illerinin adı da yazar. Yer adı, not, puan ve konum yoktur; önizlemede ne görüyorsan o gider.',
+  ],
+  [
+    'Gezi kitabına ne giriyor?',
+    'O yılın ya da gezinin kayıtları, gün gün; puanların, notların ve kiminle gittiğin. “Notlarım” ve “Kiminle” anahtarlarını kapatırsan o bilgiler kitaba hiç girmez. Kendi yerinin konumu ve formuna yazdığın not girmez. Tarihi bilinmeyen ziyaret yalnızca gezisinin kitabındadır, yılın kitabında yoktur.',
+  ],
+  [
+    "Google Haritalar'daki yerlerimi alabilir miyim?",
+    "Hayır, topluca alınamaz. Uygulama yalnızca GPX dosyası açar; Google My Maps ise haritaları KML ve KMZ olarak verir, GPX vermez. Google'ın koordinatları topluca saklanmasın diye bu ikisi bilerek açılmaz. Yerlerini tek tek ekleyebilirsin: Google Haritalar'da yere uzun bas, çıkan koordinatı kopyala, “Kendi yerini ekle” formuna yapıştır. Bağlantı yapıştırırsan açılamaz.",
   ],
   ['Yanlışlıkla işaretledim, nasıl geri alırım?', 'Altta 6 saniye duran “Geri al”a dokun. Süre geçtiyse kayıt sayfasındaki DEFTER bölümünden ziyareti sil. İstek listene yanlışlıkla eklediysen kaydın dairesine dokunup “İstekten çıkar”ı seç.'],
   [
@@ -41,7 +52,7 @@ const FAQ: [question: string, answer: string][] = [
   ],
   [
     'Konumum saklanıyor mu?',
-    'Konumun saklanmaz; tek istisna, kendi eklediğin yer için senin yazdığın noktadır. O nokta ancak formda “Kaydet”e basınca defterine yazılır ve yedeğe de girer.',
+    'Konumun saklanmaz; tek istisna, kendi eklediğin yer için senin yazdığın ya da dosyadan aldığın noktadır. O nokta ancak formda “Kaydet”e ya da içe alırken “ekle”ye basınca defterine yazılır ve yedeğe de girer.',
   ],
   [
     'Yarışmadaki doğru yanıt neye göre?',
@@ -153,6 +164,20 @@ describe('“Sık sorulanlar” ekranı', () => {
     expect(textOf(bodyOf(markup))).toBe(FAQ.flat().join(''));
   });
 
+  it('Google Haritalar yanıtı uygulamanın yaptığıyla aynıdır: KML açılmaz, koordinat forma yapıştırılır, bağlantı açılamaz', () => {
+    const [question, answer] = FAQ.find(([text]) => text.startsWith('Google Haritalar')) as [string, string];
+    expect([question.endsWith('?'), answer.startsWith('Hayır')]).toEqual([true, true]);
+    // Yanıtın andığı düğme ve formun okudukları.
+    expect(answer).toContain(`“${strings.ownPlace.add}”`);
+    expect(readGpx(new TextEncoder().encode('<?xml version="1.0"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document/></kml>'))).toEqual({ ok: false, error: 'not-gpx' });
+    expect(parseCoordinates('38.445123, 39.312401').ok).toBe(true);
+    expect(parseCoordinates('https://maps.app.goo.gl/uydurma')).toEqual({ ok: false, error: 'link' });
+    // Kılavuz aynı nedeni ve aynı yolu verir.
+    for (const claim of [/KML ve KMZ olarak verir, GPX vermez\./, /Google'ın koordinatları topluca saklanmasın diye/, /Google Haritalar'da yere uzun bas, çıkan koordinatı kopyala/]) {
+      expect([answer, guide].map((text) => claim.test(text))).toEqual([true, true]);
+    }
+  });
+
   it('açılır kapanır değildir', () => {
     expect(bodyOf(markup)).not.toMatch(/<button|<details|aria-expanded|hidden/);
   });
@@ -160,7 +185,7 @@ describe('“Sık sorulanlar” ekranı', () => {
 
 describe('kılavuzun tek kopyası', () => {
   // Konum cümlesi bilerek ortaktır: uygulamada ve belgelerde birebir aynı yazar (privacyText.test.ts).
-  const SHARED = 'tek istisna, kendi eklediğin yer için senin yazdığın noktadır.';
+  const SHARED = 'tek istisna, kendi eklediğin yer için senin yazdığın ya da dosyadan aldığın noktadır.';
 
   it('kılavuzun cümleleri strings.ts içinde yinelenmez; tek istisna konum cümlesidir', () => {
     const source = stringsSource.replaceAll("\\'", "'");

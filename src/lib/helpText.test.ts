@@ -7,6 +7,8 @@ import { parseHelpText, type HelpSpan } from './helpText';
 import { atlasByPlate } from '../data/atlas';
 import { parseCoordinates } from './coordinates';
 import { NEAR_OPTIONS } from './corridor';
+import { groupThousands } from './distance';
+import { MAX_GPX_BYTES, MAX_GPX_POINTS } from './import/gpx';
 import { DEFAULT_STAMP_THRESHOLD, MAX_LISTS, MAX_LIST_ITEMS, MAX_OWN_PLACES, MAX_TRIPS, STAMP_FOOD_OPTIONS, STAMP_PLACE_OPTIONS } from './journal/model';
 import { LIST_SPREAD_KM } from './map/constants';
 import { MAX_STOPS_PER_LINK } from './maps';
@@ -281,11 +283,37 @@ describe('docs/KULLANIM.md', () => {
     expect(rules).toContain(`En çok ${MAX_OWN_PLACES} yer`);
     const example = /“(\d[^”]*)” gibi yazılır/.exec(rules)?.[1] ?? '';
     expect(parseCoordinates(example)).toMatchObject({ ok: true });
-    expect(rules).toMatch(/yalnızca “Kaydet”e basınca[^.]*defterine yazılır ve yedeğe girer/);
+    expect(rules).toMatch(/yalnızca formda “Kaydet”e ya da içe alırken “ekle”ye basınca[^.]*defterine yazılır ve yedeğe girer/);
     expect(rules).toMatch(/\*\*Neye sayılır\*\*[^.]*sayaçlarına[^.]*boyanmasına[^.]*yıl özetine, hedefe ve gezilere/);
     expect(rules).toMatch(/\*\*Neye sayılmaz\*\*: damgaya, [^.]*ilerlemesine/);
     expect(section('Damga, yıl ve hedef nasıl sayılır')).toMatch(/kendi eklediğin yerler[^.]*sayılmaz/);
-    expect(section('Haritalar ve yol tarifi')).toMatch(/Kendi eklediğin yerde Google'a adı değil, yazdığın koordinat gider/);
+    expect(section('Haritalar ve yol tarifi')).toMatch(/Kendi eklediğin yerde Google'a adı değil, yazdığın ya da dosyadan aldığın koordinat gider/);
+  });
+
+  it('dosyadan yer alma: ekrandaki adlar, biçim ve sınırlar, neyin alınmadığı, benzer noktalar, geri alma, yedek ve KML', () => {
+    const { exports: exported, importPlaces, ownPlace } = strings;
+    const rules = section('Başka uygulamadan yer alma');
+    const names = [
+      ...[exported.title, importPlaces.section.label, importPlaces.section.choose, ...Object.values(ownPlace.types)],
+      ...[importPlaces.add(9), importPlaces.undo(9), importPlaces.showAdded(9), importPlaces.atBorder],
+    ];
+    expect(names.filter((name) => !rules.includes(`“${name}”`))).toEqual([]);
+    expect(rules).toContain(`en çok ${MAX_GPX_BYTES / 1024 / 1024} MB`);
+    expect(rules).toContain(`en çok ${groupThousands(MAX_GPX_POINTS)} olabilir`);
+    expect(rules).toContain(`en çok ${MAX_OWN_PLACES} yer`);
+    expect(rules).toMatch(/yalnızca GPX/);
+    expect(rules).toMatch(/Rotalar, izler, notlar, tarihler ve bağlantılar alınmaz/);
+    expect(rules).toMatch(/\*\*Benzer noktalar\*\*[^.]*aynı adlı[^.]*200 metre[^.]*seçili gelmez/);
+    // Ekrandaki cümleyle aynı: seçilen tür sonradan değişmez.
+    expect(importPlaces.typeHint).toMatch(/sonra değiştiremezsin/);
+    expect(rules).toMatch(/Seçtiğin tür hepsine uygulanır ve sonra değiştirilemez\./);
+    expect(rules).toMatch(/Arada düzenlediğin, işaretlediğin, listeye ya da rotaya koyduğun yer kalır/);
+    expect(rules).toMatch(/İkisi de sen yeni bir dosya seçene, yedek geri yükleyene ya da uygulama kapanana kadar durur; geri alınabilecek yer kalmadıysa çıkmaz/);
+    expect(rules).toMatch(/defterine yazılır ve yedeğe girer/);
+    expect(rules).toMatch(/\*\*KML neden alınmaz\*\*: Google My Maps haritalarını KML ve KMZ olarak verir, GPX vermez\./);
+    // Hata metinlerindeki sınırlar da okuyucununkidir.
+    expect(importPlaces.errors['too-large']).toContain(`${MAX_GPX_BYTES / 1024 / 1024} MB`);
+    expect(importPlaces.errors['too-many-points']).toContain(groupThousands(MAX_GPX_POINTS));
   });
 
   it('kapandı notu, sıralama ve yarışma: ekrandaki adlar, sınırlar ve doğru yanıtın dayanağı', () => {
@@ -314,10 +342,16 @@ describe('docs/KULLANIM.md', () => {
     const rules = section('Paylaşma ve dışa aktarma');
     const names = [
       ...[card.fromMap, card.fromSection, exportText.title, tableSection.share, tableSection.notes, tableSection.companions],
-      ...[pointsSection.share, pointsSection.setLabel, pointsSection.own, book.fromYear, book.print],
+      ...[pointsSection.share, pointsSection.setLabel, pointsSection.own, book.fromSection, book.notes, book.companions, book.narrative, book.print],
     ];
     expect(names.filter((name) => !rules.includes(`“${name}”`))).toEqual([]);
-    expect(rules).toMatch(/\*\*Bu dosyalar yedek değildir\*\*[^.]*geri okumaz, dışa aktardığın dosya geri yüklenmez/);
+    expect(rules).toMatch(/\*\*Bu dosyalar yedek değildir\*\*: dışa aktardığın dosya geri yüklenmez, defterini geri getirmez\. Uygulama tabloyu, PDF'i ve kartı geri okumaz\./);
+    // Harita noktaları içe alınabilir, defter onunla geri gelmez; iki bölüm birbirini adıyla anar.
+    expect(rules).toMatch(/dosyasından yalnızca noktalar alınabilir[^.]*kendi yerin olarak eklenir; ziyaret, puan ve not gelmez\. Defterini geri getiren tek dosya yedektir/);
+    expect(rules).toContain('“Başka uygulamadan yer alma” bölümü');
+    expect(section('Başka uygulamadan yer alma')).toMatch(
+      new RegExp(`“${pointsSection.share}” ile verdiği dosya da alınır, ama yedeğin yerini tutmaz; ayrıntısı “Paylaşma ve dışa aktarma” bölümünde`),
+    );
     expect(rules).toMatch(/\*\*Gönderdiğin dosya geri alınamaz\*\*/);
     expect(rules).toMatch(/en çok altı damgan.*Yer adı, not, puan ve konum yoktur/);
     // Tabloda anahtarsız girenler ve hiç girmeyen.
@@ -328,9 +362,18 @@ describe('docs/KULLANIM.md', () => {
     expect(rules).toMatch(/\*\*Kendi yerlerin\*\* yalnızca “[^”]*” anahtarını açarsan.*kapalı gelir.*evin gibi.*Google Haritalar'dan.*kapalı bırak/);
     expect(rules).toMatch(/\*\*Haritada açmak\*\*.*Organic Maps ya da OsmAnd/);
     expect(rules).toMatch(/“PDF olarak kaydet”i seç.*bulut hizmetidir/);
-    expect(rules).toMatch(/\*\*Hiçbirine girmeyenler\*\*: kendi yerlerine ve gezilerine yazdığın notlar, o anda bulunduğun yer/);
+    // Kitap: iki giriş, anahtarların ilk hâli, tarihi bilinmeyen ziyaret ve hiç girmeyenler.
+    expect(rules).toMatch(/\*\*Gezi kitabı\*\* \(yıl özetinin ve gezi sayfasının sonunda, “Kitabını hazırla”\)/);
+    expect(rules).toMatch(/“Notlarım” ve “Kiminle” açık, “Atlasın anlatımı” kapalı gelir\. “Notlarım” gezinin notunu da kapsar[^.]*\. Kapattığın bilgi kitaba hiç girmez/);
+    expect(rules).toMatch(/Kitapta karşılığı olmayan anahtar çıkmaz: [^.]*yalnızca kendi yerlerin varsa “Atlasın anlatımı”\./);
+    expect(rules).toMatch(/Tarihi bilinmeyen ziyaret yılın kitabına girmez, sayısı kapakta yazar; gezisinin kitabında en sondadır/);
+    expect(rules).toMatch(/konumu ve formuna yazdığın not girmez\. Lezzetteki “Nerede” bilgisi de girmez/);
+    expect(guide).not.toMatch(/tek sayfa|PDF olarak yazdır/);
+    expect(rules).toMatch(/\*\*Hiçbirine girmeyenler\*\*: kendi yerlerinin formuna yazdığın notlar, o anda bulunduğun yer/);
     const { items } = strings.faq;
-    expect(items.find(({ question }) => question === 'Tabloyu geri yükleyebilir miyim?')?.answer).toMatch(/^Hayır\..*yedek değildir/);
+    expect(items.find(({ question }) => question === 'Tabloyu geri yükleyebilir miyim?')?.answer).toMatch(
+      /^Hayır\..*yedek değildir; uygulama tabloyu ve PDF'i geri okumaz\..*yalnızca noktalar alınabilir[^.]*ziyaret, puan ve not gelmez\..*“Yedek al”/,
+    );
     // Ekranlardaki girişler.
     const screens = section('Ekranlar');
     expect([card.fromMap, strings.share.sectionLabel, strings.settings.exportLabel].filter((name) => !screens.includes(`“${name}”`))).toEqual([]);
@@ -352,7 +395,7 @@ describe('docs/KULLANIM.md', () => {
 
   it('yedek bölümü hangi sürümün hangi yedeği açtığını, yedeğe girenleri anlatır; eski biçim cümlesi kalmaz', () => {
     const backup = section('Yedek alma alışkanlığı');
-    expect(backup).toMatch(/1\.15\.0, 1\.16\.0 ve 1\.16\.1 defterin biçimini değiştirmedi; üçü birbirinin yedeğini açar/);
+    expect(backup).toMatch(/1\.15\.0, 1\.16\.0, 1\.16\.1 ve 1\.17\.0 defterin biçimini değiştirmedi; dördü birbirinin yedeğini açar/);
     expect(backup).toMatch(/1\.15\.0'da aldığın yedeği 1\.14\.0 açar[^.]*göstermez ama silmez/);
     expect(backup).toContain("1.13.0 ve öncesi, 1.14.0'da ve sonrasında aldığın yedeği açamaz");
     expect(backup).toMatch(/Kendi yerlerin, sıralamaların ve kapandı notların da yedeğe girer\*\*[^.]*koordinatı da dosyadadır/);

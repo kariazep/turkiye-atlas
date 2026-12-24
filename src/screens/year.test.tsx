@@ -263,13 +263,13 @@ describe('kaydı olmayan yıl ve okunamayan defter', () => {
 describe('“PAYLAŞ”', () => {
   const links = (root: Element) => byTag(section(root, 'PAYLAŞ'), 'a').map((link) => [link.attrs.href, textOf(link)]);
 
-  it('sayfanın sonundadır; o yılın kartını, harita noktalarını ve tek sayfalık özetini açar', () => {
+  it('sayfanın sonundadır; o yılın kartını, harita noktalarını ve kitabını açar', () => {
     for (const year of [2026, 2025]) {
       const root = draw(year);
       expect(links(root)).toEqual([
         [`#/paylas/yil/${year}`, 'Kartını paylaş'],
         [`#/aktar/yil-${year}`, 'Noktaları paylaş'],
-        [`#/kitap/yil/${year}`, 'PDF olarak yazdır'],
+        [`#/kitap/yil/${year}`, 'Kitabını hazırla'],
       ]);
       expect(headings(root).at(-1)).toBe('PAYLAŞ');
     }

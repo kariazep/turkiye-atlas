@@ -24,6 +24,7 @@ import type { JournalList } from './lib/journalViewState';
 import type { CoordinateError } from './lib/coordinates';
 import { groupThousands } from './lib/distance';
 import type { SkipReason } from './lib/export/pointSets';
+import type { GpxError } from './lib/import/gpx';
 import type { MarkAction } from './lib/map/zoom';
 import type { RouteStart } from './lib/prefs/savedRoute';
 import { QUIZ_LENGTH, QUIZ_MIN_PROVINCES, type QuizKind } from './lib/quiz';
@@ -32,6 +33,7 @@ import type { StatusFilter } from './lib/search';
 import type { MatchTier } from './lib/searchCore';
 import type { OwnType, RankingKind, RecordType, Section } from './lib/route';
 import {
+  formatDateRangeLabelTr,
   numberPossessive,
   ordinalWord,
   partitiveDativeWord,
@@ -80,11 +82,11 @@ const MONTH_FORMS = [
   ['aralık', 'aralıktan', 'aralığa'],
 ] as const;
 
+// Bir kez kurulur: Türkçe büyük harf yavaştır, kitap her günün başlığında ay adı yazar.
+const MONTH_NAMES = MONTH_FORMS.map(([name]) => `${toUpperTr(name[0])}${name.slice(1)}`);
+
 // Ay 1–12: "Nisan".
-const monthName = (month: number) => {
-  const [name] = MONTH_FORMS[month - 1];
-  return `${toUpperTr(name[0])}${name.slice(1)}`;
-};
+const monthName = (month: number) => MONTH_NAMES[month - 1];
 
 // Takvimde günün kayıt sayısı.
 const dayRecords = (count: number) => (count === 0 ? 'kayıt yok' : `${count} kayıt`);
@@ -101,11 +103,14 @@ interface FactText {
 // Ek bilgi satırında parçalar arasına konan ayraç.
 const SEPARATOR = ' · ';
 
+// Kaydın türü, tabloda ve kitapta.
+const RECORD_TYPES = { yer: 'Yer', lezzet: 'Lezzet', mekan: 'Mekân' } as const satisfies Record<RecordType, string>;
+
 // Kendi eklediğin yerin etiketi; ek bilginin başında ve okunuşta da geçer.
 const OWN_TAG = 'Senin eklediğin';
 
 // Konumun ne zaman saklandığını söyleyen tek cümle; docs/KULLANIM.md'de de aynen yazar (src/lib/location/privacyText.test.ts).
-const LOCATION_EXCEPTION = 'Konumun saklanmaz; tek istisna, kendi eklediğin yer için senin yazdığın noktadır.';
+const LOCATION_EXCEPTION = 'Konumun saklanmaz; tek istisna, kendi eklediğin yer için senin yazdığın ya da dosyadan aldığın noktadır.';
 
 // Dışa verilen dosyadaki atıf ve telif yazarı.
 const OSM_CONTRIBUTORS = 'OpenStreetMap katkıda bulunanlar';
@@ -798,11 +803,46 @@ export const strings = {
   // Gezi kitabı ve yazdırma.
   book: {
     label: 'GEZİ KİTABIM',
-    // Yazdırma işinin adı; kaydedilen PDF'in adı olması beklenir.
-    jobName: (year: number) => `Türkiye Atlası ${year}`,
+    // Yıl kitabını yazdırma işinin adı; gezinin kitabında gezinin adıdır.
+    jobName: (year: string) => `Türkiye Atlası ${year}`,
     credit: 'Türkiye Atlası uygulamasındaki defterimden',
-    // Yıl özetindeki düğme.
-    fromYear: 'PDF olarak yazdır',
+    // Gezi kitabının kapağındaki haritanın okunuşu (yılınki: yearSummary.mapSpoken).
+    tripMapSpoken: (name: string, provinces: number) => `${name} haritası: ${provinces} il`,
+    // Gezi kitabının kapağındaki damgaların okunuşu: "Damgalar: Trabzon, Rize".
+    tripStampsSpoken: (provinceNames: readonly string[]) => `Damgalar: ${provinceNames.join(', ')}`,
+    // "12 – 16 TEMMUZ 2026": gezi kitabının kapağında ve bölümün üst etiketinde.
+    dates: (start: string, end: string) => formatDateRangeLabelTr(start, end, monthName),
+    // Yıl kitabının kapağında: hangi yılda olduğu bilinmeyen ziyaretler.
+    undated: (visits: number) => `Tarihi bilinmeyen ${visits} ziyaret kitapta yok.`,
+    // Bölümün üst etiketi: "GEZİ · 12 – 16 TEMMUZ 2026"; aralığı yazılmamış gezide "GEZİ". Geziye bağlı olmayan günler ay
+    // ay toplanır.
+    tripKicker: (dates: string | undefined) => (dates === undefined ? 'GEZİ' : `GEZİ${SEPARATOR}${dates}`),
+    looseKicker: 'GEZİYE BAĞLI DEĞİL',
+    // Gün başlığı: "12 Temmuz · Trabzon"; yılı kitabın başka yerinden anlaşılmıyorsa "12 Temmuz 2026 · Trabzon".
+    day: (day: number, month: number, year: number | undefined, provinceName: string) =>
+      `${day} ${monthName(month)}${year === undefined ? '' : ` ${year}`}${SEPARATOR}${provinceName}`,
+    // Satırın ek bilgisi: "Yer · Maçka", "Lezzet"; kendi yerinde ilçe yerine etiketi, "Yer · Senin eklediğin".
+    rowMeta: (type: RecordType, isOwn: boolean, district: string | undefined) =>
+      [RECORD_TYPES[type], ...(isOwn ? [OWN_TAG] : district === undefined ? [] : [district])].join(SEPARATOR),
+    // Kitabın sonundaki künye. narrative: atlasın anlatımı da basıldı.
+    colophon: (narrative: boolean) =>
+      [
+        'Türkiye Atlası uygulamasından üretildi. Notlar ve puanlar bana aittir.',
+        ...(narrative ? ["Yer ve lezzet anlatımları Türkiye Atlası'ndandır, CC BY-NC-SA 4.0 lisanslıdır."] : []),
+        'İl sınırları: Natural Earth (kamu malı).',
+      ].join(' '),
+    // Yıl özetindeki ve gezi sayfasındaki düğme.
+    fromSection: 'Kitabını hazırla',
+    // Neyin basılacağını seçen anahtarlar; açıklama, anahtarın durumuna göre değişir.
+    notes: 'Notlarım',
+    notesOn: (count: number) => `${count} notun kitaba girer`,
+    notesOff: 'Notların kitaba girmez',
+    companions: 'Kiminle',
+    companionsOn: (visits: number) => `${visits} ziyarette yazılı`,
+    companionsOff: 'Kiminle bilgisi kitaba girmez',
+    narrative: 'Atlasın anlatımı',
+    narrativeOn: 'Kayıtların kısa anlatımı da basılır',
+    narrativeOff: 'Yalnızca kendi yazdıkların basılır',
     print: 'Yazdır ya da PDF kaydet',
     hint: 'Yazdırma ekranında yazıcı yerine “PDF olarak kaydet”i seç.',
     opened: 'Yazdırma ekranı açıldı.',
@@ -1117,6 +1157,60 @@ export const strings = {
     deleteQuestion: (name: string, visits: number) =>
       `${name} silinsin mi? ${visits > 0 ? `${visits} ziyaretin, puanın ve notun da silinir. ` : ''}Geri alınamaz.`,
   },
+  // Başka bir uygulamanın GPX dosyasındaki noktaları kendi yerlerine ekleme: dışa aktarma ekranının bölümü ve ekranı.
+  importPlaces: {
+    // Dosyada adı yazmayan nokta.
+    unnamed: 'Adsız nokta',
+    section: {
+      label: 'İÇE AL',
+      intro: 'Başka bir harita uygulamasından aldığın GPX dosyasındaki noktaları kendi yerlerine ekle.',
+      choose: 'GPX dosyası seç',
+      reading: 'Dosya okunuyor…',
+      // Kaydetme kapalıyken düğmenin yerinde.
+      blocked: 'Değişiklikler şu an kaydedilemediği için yer eklenemiyor. Uygulamayı kapatıp yeniden aç.',
+    },
+    errors: {
+      'too-large': 'Dosya çok büyük; en çok 2 MB olabilir.',
+      'too-many-points': 'Dosyada çok fazla nokta var; en çok 2.000 olabilir.',
+      'not-gpx': 'Bu bir GPX dosyası değil.',
+      malformed: 'Dosya bozuk ya da yarım; okunamadı.',
+      'no-points': 'Bu dosyada nokta yok.',
+      'tracks-only': 'Bu dosyada yalnızca rota ya da iz var; tek tek nokta yok.',
+    } satisfies Record<GpxError, string>,
+    title: 'Yer ekle',
+    // "KAYDETTİKLERİM.GPX · 12 NOKTA".
+    fileLabel: (fileName: string, points: number) => `${fileName}${SEPARATOR}${points} NOKTA`,
+    // Dosya seçilmemişken; altında dışa aktarma ekranına bağlantı.
+    noFile: 'Önce bir dosya seç.',
+    intro: 'Seçtiklerin “Kendi yerlerin”e eklenir.',
+    // Çiplerin altında: “Gezilecek yer” mi “Mekân” mı olduğu, eklenen yerin formunda değişmez.
+    typeHint: 'Hepsi bu türde eklenir; bunu sonra değiştiremezsin.',
+    // Defterde hiç yer kalmadıysa ownPlace.limit yazılır.
+    limit: (max: number, left: number) => `En çok ${max} yer eklenebilir; ${left} yer daha ekleyebilirsin.`,
+    selectAll: 'Hepsini seç',
+    selectNone: 'Hiçbirini seçme',
+    listLabel: 'Dosyadaki noktalar',
+    // Satırın ek bilgisi: "Elazığ, Sivrice", "Elazığ. Atlasta var".
+    place: (provinceName: string, district: string) => `${provinceName}, ${district}`,
+    noted: (provinceName: string, note: string) => `${provinceName}. ${note}`,
+    inAtlas: 'Atlasta var',
+    inOwn: 'Kendi yerlerinde var',
+    near: (distance: string, name: string) => `${distance} yakınında: ${name}`,
+    atBorder: 'Sınırda; ilini kontrol et',
+    outside: "Türkiye'nin dışında, eklenemez",
+    showMore: (points: number) => `${points} nokta daha göster`,
+    add: (places: number) => (places === 0 ? 'Yer seç' : `${places} yeri ekle`),
+    cancel: CANCEL,
+    // Ekledikten sonra.
+    added: (places: number) => `${places} yer eklendi.`,
+    openOwn: "Kendi yerlerin'i aç",
+    // Sonucun ekranından çıkınca, “GPX dosyası seç”in altında.
+    showAdded: (places: number) => `Son eklediğin ${places} yeri gör`,
+    undo: (places: number) => `Bu ${places} yeri geri al`,
+    // "7 yer geri alındı. Bu arada kullandığın 2 yer kaldı."; kalan yoksa ikinci cümle yazılmaz.
+    undone: (removed: number, kept: number) =>
+      `${removed} yer geri alındı.${kept > 0 ? ` Bu arada kullandığın ${kept} yer kaldı.` : ''}`,
+  },
   // İstatistik; tür adları placeKinds ve foodCategories'ten gelir.
   stats: {
     title: 'İstatistik',
@@ -1260,8 +1354,8 @@ export const strings = {
     backupShared: 'Yedek hazırlandı. Kaydettiğin yeri unutma.',
     backupDownloaded: 'Yedek dosyası indirildi.',
     backupFailed: 'Yedek hazırlanamadı. Yeniden dene.',
-    // Dışa aktarma bölümü; bağlantısı ekranın başlığıdır (exports.title).
-    exportLabel: 'DIŞA AKTAR',
+    // Dışa ve içe aktarma bölümü; bağlantısı ekranın başlığıdır (exports.title).
+    exportLabel: 'DIŞA VE İÇE AKTAR',
     restore: 'Geri yükle',
     restoreWorking: 'Geri yükleniyor…',
     restoreHint: 'Daha önce aldığın yedek dosyasını (.json) seç. Seçince önce ne değişeceğini gösteririm; onaylamadan hiçbir şey değişmez.',
@@ -1332,7 +1426,7 @@ export const strings = {
   // Dışa verilen dosyalar.
   // Dışa aktarma: ekranı, girişleri ve dosyalara yazılan metinler.
   exports: {
-    title: 'Dışa aktar',
+    title: 'Dışa ve içe aktar',
     // Yedekle karıştırılmasın.
     notBackup: 'Bu dosyalar yedek değildir; defterini yalnızca yedekten geri yükleyebilirsin.',
     // Ekrandaki tablo bölümü.
@@ -1386,7 +1480,7 @@ export const strings = {
         lists: 'Listeler',
         note: 'Not',
       } satisfies Record<TableColumn, string>,
-      types: { yer: 'Yer', lezzet: 'Lezzet', mekan: 'Mekân', alinir: 'Ne alınır' } satisfies Record<JournalKeyType, string>,
+      types: { ...RECORD_TYPES, alinir: 'Ne alınır' } satisfies Record<JournalKeyType, string>,
       visited: { ...MARK_WORDS, alinir: 'Aldım' } satisfies Record<JournalKeyType, string>,
       wished: 'İstiyorum',
       yes: 'Evet',
@@ -1458,12 +1552,22 @@ export const strings = {
       {
         question: 'Tabloyu geri yükleyebilir miyim?',
         answer:
-          "Hayır. Tablo, harita noktaları ve PDF yedek değildir; uygulama onları geri okumaz. Defterini geri getirmek için Ayarlar'daki “Yedek al” ile aldığın dosya gerekir.",
+          "Hayır. Tablo, harita noktaları ve PDF yedek değildir; uygulama tabloyu ve PDF'i geri okumaz. Harita noktaları dosyasından yalnızca noktalar alınabilir: kendi yerin olarak eklenir; ziyaret, puan ve not gelmez. Defterini geri getirmek için Ayarlar'daki “Yedek al” ile aldığın dosya gerekir.",
       },
       {
         question: 'Paylaştığım kartta ne görünüyor?',
         answer:
           'Gittiğin illerin haritası, sayıların ve damgaların. Yıl kartında yıl, gezi kartında gezinin ve illerinin adı da yazar. Yer adı, not, puan ve konum yoktur; önizlemede ne görüyorsan o gider.',
+      },
+      {
+        question: 'Gezi kitabına ne giriyor?',
+        answer:
+          'O yılın ya da gezinin kayıtları, gün gün; puanların, notların ve kiminle gittiğin. “Notlarım” ve “Kiminle” anahtarlarını kapatırsan o bilgiler kitaba hiç girmez. Kendi yerinin konumu ve formuna yazdığın not girmez. Tarihi bilinmeyen ziyaret yalnızca gezisinin kitabındadır, yılın kitabında yoktur.',
+      },
+      {
+        question: "Google Haritalar'daki yerlerimi alabilir miyim?",
+        answer:
+          "Hayır, topluca alınamaz. Uygulama yalnızca GPX dosyası açar; Google My Maps ise haritaları KML ve KMZ olarak verir, GPX vermez. Google'ın koordinatları topluca saklanmasın diye bu ikisi bilerek açılmaz. Yerlerini tek tek ekleyebilirsin: Google Haritalar'da yere uzun bas, çıkan koordinatı kopyala, “Kendi yerini ekle” formuna yapıştır. Bağlantı yapıştırırsan açılamaz.",
       },
       {
         question: 'Yanlışlıkla işaretledim, nasıl geri alırım?',
@@ -1487,7 +1591,7 @@ export const strings = {
       },
       {
         question: 'Konumum saklanıyor mu?',
-        answer: `${LOCATION_EXCEPTION} O nokta ancak formda “Kaydet”e basınca defterine yazılır ve yedeğe de girer.`,
+        answer: `${LOCATION_EXCEPTION} O nokta ancak formda “Kaydet”e ya da içe alırken “ekle”ye basınca defterine yazılır ve yedeğe de girer.`,
       },
       {
         question: 'Yarışmadaki doğru yanıt neye göre?',

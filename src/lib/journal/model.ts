@@ -510,12 +510,16 @@ export function linkVenueVisit(journal: Journal, venueId: string, date: string |
   });
 }
 
-// Anahtarı çıkarılmış kopya; kalan yoksa undefined (alan silinsin).
-function withoutKey<T>(record: Readonly<Record<string, T>>, key: string): Record<string, T> | undefined {
+// Anahtarları çıkarılmış kopya; kalan yoksa undefined (alan silinsin).
+function withoutKeys<T>(record: Readonly<Record<string, T>>, keys: Iterable<string>): Record<string, T> | undefined {
   const next = { ...record };
-  delete next[key];
+  for (const key of keys) {
+    delete next[key];
+  }
   return Object.keys(next).length > 0 ? next : undefined;
 }
+
+const withoutKey = <T>(record: Readonly<Record<string, T>>, key: string) => withoutKeys(record, [key]);
 
 // Ad iki yanından kırpılır, uzunsa kesilir; boşsa geçersizdir.
 const normalizeName = (name: string, max: number): string => normalizeText(name.trimStart(), max);
@@ -686,20 +690,43 @@ function ownFrom({ name, province, district, kind, lat, lon, note }: OwnPlace, k
 }
 
 // key: "yer:" ya da "mekan:" ile newId'nin "k" ön ekli kimliği.
-export function createOwn(journal: Journal, key: string, info: OwnPlace): Journal {
-  const { own = {} } = journal;
-  const place = ownFrom(info, key);
-  if (!place || !isOwnKey(key) || itemOf(own, key) || Object.keys(own).length >= MAX_OWN_PLACES) {
-    return journal;
+export interface OwnEntry {
+  readonly key: string;
+  readonly info: OwnPlace;
+}
+
+// Hepsini tek değişiklikte ekler. Sınır aşılıyorsa ya da tek bir öğe bile geçersizse (bilgisi, anahtarı; var olan ya da
+// yinelenen anahtar) hiçbirini eklemez.
+export function createOwnMany(journal: Journal, entries: readonly OwnEntry[]): Journal {
+  const own: Record<string, OwnPlace> = { ...journal.own };
+  for (const { key, info } of entries) {
+    const place = ownFrom(info, key);
+    if (!place || !isOwnKey(key) || itemOf(own, key)) {
+      return journal;
+    }
+    own[key] = place;
   }
-  return withRootField(journal, 'own', { ...own, [key]: place });
+  return entries.length === 0 || Object.keys(own).length > MAX_OWN_PLACES ? journal : withRootField(journal, 'own', own);
+}
+
+export function createOwn(journal: Journal, key: string, info: OwnPlace): Journal {
+  return createOwnMany(journal, [{ key, info }]);
+}
+
+const sameOwn = (a: OwnPlace, b: OwnPlace): boolean => JSON.stringify(ownForFile(a)) === JSON.stringify(ownForFile(b));
+
+// Defterdeki yerin bilgisi, verilen bilginin kaydedilecek hâliyle aynı mı.
+export function isSameOwn(journal: Journal, key: string, info: OwnPlace): boolean {
+  const place = itemOf(journal.own, key);
+  const given = ownFrom(info, key);
+  return place !== undefined && given !== undefined && sameOwn(place, given);
 }
 
 // Bütün bilgiyi yeniden yazar (verilmeyen alan silinir). Anahtar aynı kalır: ziyaretler, listeler ve rotalar kopmaz.
 export function updateOwn(journal: Journal, key: string, info: OwnPlace): Journal {
   const place = itemOf(journal.own, key);
   const next = ownFrom(info, key);
-  if (!place || !next || JSON.stringify(ownForFile(place)) === JSON.stringify(ownForFile(next))) {
+  if (!place || !next || sameOwn(place, next)) {
     return journal;
   }
   return withRootField(journal, 'own', { ...journal.own, [key]: next });
@@ -722,41 +749,48 @@ function mapItems<T>(
   return next.length > 0 ? Object.fromEntries(next) : undefined;
 }
 
-// Kendi yerini ve defterdeki bütün izini siler: ziyaretleri ve isteği, listelerdeki, sıralamalardaki, gezi
-// rotalarındaki yeri ve kapandı notu. Başka hiçbir kayıt değişmez.
-export function deleteOwn(journal: Journal, key: string): Journal {
+// Kendi yerlerini ve defterdeki bütün izlerini siler: ziyaretleri ve istekleri, listelerdeki, sıralamalardaki, gezi
+// rotalarındaki yerleri ve kapandı notları. Başka hiçbir kayıt değişmez; kendi yerin olmayan anahtar atlanır.
+export function deleteOwnMany(journal: Journal, keys: readonly string[]): Journal {
   const { own, closed } = journal;
-  if (!own || !itemOf(own, key)) {
+  const removed = new Set(keys.filter((key) => itemOf(own, key)));
+  if (!own || removed.size === 0) {
     return journal;
   }
-  // Anahtarı çıkarılmış dizi (içinde yoksa aynısı); kalan yoksa undefined.
-  const without = (keys: readonly string[] = []) => {
-    const rest = keys.includes(key) ? keys.filter((item) => item !== key) : keys;
+  const isRemoved = (key: string) => removed.has(key);
+  // Anahtarları çıkarılmış dizi (içinde yoksalar aynısı); kalan yoksa undefined.
+  const without = (items: readonly string[] = []) => {
+    const rest = items.some(isRemoved) ? items.filter((item) => !isRemoved(item)) : items;
     return rest.length > 0 ? rest : undefined;
   };
   const kept: JournalSections = {
     trips: mapItems(journal.trips, (trip) =>
-      trip.route?.stops.includes(key) ? tripWithRoute(trip, { ...trip.route, stops: without(trip.route.stops) ?? [] }) : trip,
+      trip.route?.stops.some(isRemoved) ? tripWithRoute(trip, { ...trip.route, stops: without(trip.route.stops) ?? [] }) : trip,
     ),
     lists: mapItems(journal.lists, (list) => {
-      if (!list.items?.includes(key)) {
+      if (!list.items?.some(isRemoved)) {
         return list;
       }
       const { items, ...info } = list;
       const rest = without(items);
       return rest ? { ...info, items: rest } : info;
     }),
-    own: withoutKey(own, key),
+    own: withoutKeys(own, removed),
     rankings: mapItems(journal.rankings, without),
     closed: closed && without(closed),
   };
-  let next = itemOf(journal.entries, key) ? withRecord(journal, key, undefined) : journal;
+  const hasRecord = [...removed].some((key) => itemOf(journal.entries, key));
+  let next = hasRecord ? { ...journal, entries: withoutKeys(journal.entries, removed) ?? {} } : journal;
   for (const field of SECTION_NAMES) {
     if (next[field] !== kept[field]) {
       next = withRootField(next, field, kept[field]);
     }
   }
   return next;
+}
+
+export function deleteOwn(journal: Journal, key: string): Journal {
+  return deleteOwnMany(journal, [key]);
 }
 
 // Kapsamın sırasını (iyiden kötüye) verildiği gibi yazar; boş sıra kapsamı siler. Hangi eski anahtarın düşeceği, hangisinin

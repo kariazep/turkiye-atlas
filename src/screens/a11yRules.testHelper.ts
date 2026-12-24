@@ -58,12 +58,17 @@ export function parseMarkup(markup: string): Element {
   return root;
 }
 
-// Taklit belgedeki (dom.testHelper) ağacın aynı biçimdeki kopyası; react-dom'un öğeye yazdığı stil de aktarılır.
+// Taklit belgedeki (dom.testHelper) ağacın aynı biçimdeki kopyası; react-dom'un öğeye öznitelik olarak değil doğrudan
+// yazdığı stil ve form alanının türü de aktarılır.
 export function fromFake(node: FakeNode, parent: Element | null = null): Element {
   const attrs = Object.fromEntries(node.attributes);
   const style = Object.entries(node.style).filter(([, value]) => typeof value === 'string' && value !== '');
   if (style.length > 0) {
     attrs.style = style.map(([name, value]) => `${name}:${String(value)}`).join(';');
+  }
+  const { type } = node as FakeNode & { type?: unknown };
+  if (typeof type === 'string') {
+    attrs.type = type;
   }
   const element: Element = { tag: node.nodeName.toLowerCase(), attrs, children: [], parent };
   element.children = node.childNodes.map((child) => (child.nodeType === 3 ? child.textContent : fromFake(child, element)));
@@ -124,8 +129,8 @@ export const TOUCH_EXCEPTIONS: readonly Exception[] = [
       tag === 'a' && children.length === 1 && typeof children[0] !== 'string' && children[0].attrs['data-plate'] !== undefined,
   },
   {
-    name: 'Yedek dosyası alanı',
-    reason: 'Ekranda çizilmez (hidden) ve odaklanmaz; ona "Geri yükle" düğmesi dokunur.',
+    name: 'Dosya alanı',
+    reason: 'Ekranda çizilmez (hidden) ve odaklanmaz; ona "Geri yükle" ya da "GPX dosyası seç" düğmesi dokunur.',
     matches: ({ attrs }) => attrs.type === 'file' && attrs.hidden !== undefined && attrs.tabindex === '-1',
   },
   {

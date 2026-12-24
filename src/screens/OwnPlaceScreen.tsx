@@ -58,8 +58,9 @@ interface OwnTarget {
 
 const recordRoute = ({ type, id }: OwnTarget, plate: number): Route => ({ name: 'record', plate, type, id });
 
-// Kendi yerini ekleme (target yok) ve düzenleme. Uygulamanın konum saklayan tek yeridir: konum yalnızca "Bulunduğum yeri
-// yaz"a basınca istenir, önce taslağa girer ve ancak "Kaydet" ile, bu yerin bilgisi olarak deftere geçer.
+// Kendi yerini ekleme (target yok) ve düzenleme. Telefonun konumu yalnızca buradan deftere geçebilir (içe alma dosyadaki
+// noktaları yazar): konum yalnızca "Bulunduğum yeri yaz"a basınca istenir, önce taslağa girer ve ancak "Kaydet" ile, bu
+// yerin bilgisi olarak yazılır.
 export function OwnPlaceScreen({ target }: { target?: OwnTarget }) {
   const journal = useReadableJournal();
   const editable = useEditableJournal();

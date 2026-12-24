@@ -343,8 +343,17 @@ describe('kitap rotası', () => {
     }
   });
 
+  it('#/kitap/gezi/<kimlik> gidiş dönüş güvenlidir; mantıksal üstü gezidir', () => {
+    for (const [hash, id] of [['#/kitap/gezi/gmja3k2x1', 'gmja3k2x1'], ['#/kitap/gezi/yok%2Fb%C3%B6yle%3F', 'yok/böyle?']]) {
+      const route: Route = { name: 'bookTrip', id };
+      expect(parseRoute(hash)).toEqual(route);
+      expect(formatRoute(route)).toBe(hash);
+      expect(parentRoute(route)).toEqual({ name: 'trip', id });
+    }
+  });
+
   it('aralık dışındaki yıl ve bozuk adres yıl özetindeki gibi ana ekrana düşer', () => {
-    for (const hash of ['#/kitap', '#/kitap/yil', '#/kitap/yil/', '#/kitap/yil/1899', '#/kitap/yil/2101', '#/kitap/yil/26', '#/kitap/yil/2026/', '#/kitap/yil/2026/x', '#/kitap/2026', '#/Kitap/yil/2026']) {
+    for (const hash of ['#/kitap/gezi', '#/kitap/gezi/', '#/kitap/gezi/a/b', '#/kitap/gezi/%E0%A4%A', '#/Kitap/gezi/a', '#/kitap', '#/kitap/yil', '#/kitap/yil/', '#/kitap/yil/1899', '#/kitap/yil/2101', '#/kitap/yil/26', '#/kitap/yil/2026/', '#/kitap/yil/2026/x', '#/kitap/2026', '#/Kitap/yil/2026']) {
       expect(parseRoute(hash), hash).toEqual(NEARBY);
     }
   });
@@ -409,6 +418,17 @@ describe('dışa aktarma rotası', () => {
       expect(parseRoute(hash), hash).toEqual({ name: 'export' });
     }
     for (const hash of ['#/aktar/rotam/', '#/aktar/rotam/x', '#/Aktar', '#aktar']) {
+      expect(parseRoute(hash), hash).toEqual(NEARBY);
+    }
+  });
+});
+
+describe('içe alma rotası', () => {
+  it('#/ice-al gidiş dönüş güvenlidir; mantıksal üstü dışa aktarma ekranıdır; başka yazım ana ekrana düşer', () => {
+    expect(parseRoute('#/ice-al')).toEqual({ name: 'import' });
+    expect(formatRoute({ name: 'import' })).toBe('#/ice-al');
+    expect(parentRoute({ name: 'import' })).toEqual({ name: 'export' });
+    for (const hash of ['#/ice-al/', '#/ice-al/kaydettiklerim.gpx', '#/içe-al', '#/Ice-al']) {
       expect(parseRoute(hash), hash).toEqual(NEARBY);
     }
   });

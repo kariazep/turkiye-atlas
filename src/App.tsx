@@ -4,6 +4,7 @@ import { lazyScreen } from './components/lazyScreen';
 import { MarkSheetProvider } from './components/MarkSheet';
 import { provinces } from './data/provinces';
 import { registerBackButton } from './lib/backButton';
+import { ImportProvider } from './lib/importState';
 import { JournalProvider } from './lib/journal/react';
 import { JournalViewProvider } from './lib/journalViewState';
 import { LocationProvider } from './lib/location/react';
@@ -14,13 +15,15 @@ import type { PrefsController } from './lib/prefs/controller';
 import { PrefsProvider } from './lib/prefs/react';
 import { ProvinceViewProvider } from './lib/provinceViewState';
 import { QuizProvider } from './lib/quizState';
+import { formatRoute } from './lib/route';
 import { SearchProvider } from './lib/searchState';
-import { BookTitle } from './screens/book/BookTitle';
+import { BookHeading } from './screens/book/BookHeading';
 import { CardTitle } from './screens/card/CardTitle';
 import { CorridorScreen } from './screens/CorridorScreen';
 import { ExportTitle } from './screens/export/ExportTitle';
 import { FaqScreen } from './screens/FaqScreen';
 import { HelpScreen } from './screens/HelpScreen';
+import { ImportTitle } from './screens/import/ImportTitle';
 import { ItineraryScreen } from './screens/ItineraryScreen';
 import { JournalScreen } from './screens/JournalScreen';
 import { ListScreen } from './screens/ListScreen';
@@ -48,7 +51,7 @@ import { strings } from './strings';
 
 // Seyrek açılan ekranların kodu açılış parçasına girmez.
 const BookScreen = lazyScreen(async () => (await import('./screens/BookScreen')).BookScreen, {
-  title: ({ year }) => <BookTitle title={String(year)} />,
+  title: ({ route }) => <BookHeading route={route} />,
   failed: strings.book.loadFailed,
 });
 const CardScreen = lazyScreen(async () => (await import('./screens/CardScreen')).CardScreen, {
@@ -59,8 +62,12 @@ const ExportScreen = lazyScreen(async () => (await import('./screens/ExportScree
   title: () => <ExportTitle />,
   failed: strings.share.failed,
 });
+const ImportScreen = lazyScreen(async () => (await import('./screens/ImportScreen')).ImportScreen, {
+  title: () => <ImportTitle />,
+  failed: strings.share.failed,
+});
 
-// Uygulama kabuğu: defter, cihaz ayarları, konum, arama, Defterim, il sayfası, harita ve yarışma durumu, kendi yerin taslakları, gezinme, işaret sayfası ve tanıtım sağlayıcıları, durum çubuğu örtüsü ve geçerli ekran.
+// Uygulama kabuğu: defter, cihaz ayarları, konum, arama, Defterim, il sayfası, harita ve yarışma durumu, kendi yerin taslakları, içe alınan dosya, gezinme, işaret sayfası ve tanıtım sağlayıcıları, durum çubuğu örtüsü ve geçerli ekran.
 // prefsController: main.tsx'in açılışta okuduğu ayarlar; verilmezse (testler) sağlayıcı kendisi kurar.
 export function App({ prefsController }: { prefsController?: PrefsController }) {
   // Android geri tuşu; etkiler sunucu tarafı çizimde çalışmaz, StrictMode'un çift çağrısını temizlik karşılar.
@@ -74,16 +81,18 @@ export function App({ prefsController }: { prefsController?: PrefsController }) 
               <ProvinceViewProvider>
                 <MapViewProvider>
                   <OwnDraftProvider>
-                    <NavigationProvider>
-                      <MarkSheetProvider>
-                        <IntroProvider>
-                          <StatusBarScrim />
-                          <QuizProvider>
-                            <CurrentScreen />
-                          </QuizProvider>
-                        </IntroProvider>
-                      </MarkSheetProvider>
-                    </NavigationProvider>
+                    <ImportProvider>
+                      <NavigationProvider>
+                        <MarkSheetProvider>
+                          <IntroProvider>
+                            <StatusBarScrim />
+                            <QuizProvider>
+                              <CurrentScreen />
+                            </QuizProvider>
+                          </IntroProvider>
+                        </MarkSheetProvider>
+                      </NavigationProvider>
+                    </ImportProvider>
                   </OwnDraftProvider>
                 </MapViewProvider>
               </ProvinceViewProvider>
@@ -129,8 +138,9 @@ function CurrentScreen() {
   if (route.name === 'year') {
     return <YearScreen year={route.year} />;
   }
-  if (route.name === 'bookYear') {
-    return <BookScreen key={route.year} year={route.year} />;
+  if (route.name === 'bookYear' || route.name === 'bookTrip') {
+    // key: başka kitapta anahtarlar baştaki hâline döner.
+    return <BookScreen key={formatRoute(route)} route={route} />;
   }
   if (route.name === 'cardMap' || route.name === 'cardYear' || route.name === 'cardTrip') {
     // key yok: kart değişince ekran sökülmez, odak seçimin yapıldığı yerde kalır.
@@ -175,6 +185,9 @@ function CurrentScreen() {
   if (route.name === 'export') {
     // Anahtarsız: küme değişince ekran yeniden kurulmaz.
     return <ExportScreen set={route.set} />;
+  }
+  if (route.name === 'import') {
+    return <ImportScreen />;
   }
   if (route.name === 'sources') {
     return <SourcesScreen />;

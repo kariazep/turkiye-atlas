@@ -49,4 +49,13 @@ describe('useJournal', () => {
     await controller.flush();
     expect(onDisk().stamp).toEqual({ places: 10, foods: 1 });
   });
+
+  it('createOwnMany yerleri birlikte ekler, dönen anahtarlarla deleteOwnMany birlikte siler', async () => {
+    const { api, controller, onDisk } = connect();
+    const keys = api.createOwnMany('yer', [{ name: 'Bağ', province: 23 }, { name: 'Bahçe', province: 44 }]) ?? [];
+    await controller.flush();
+    expect(keys.map((key) => onDisk().own?.[key]?.name)).toEqual(['Bağ', 'Bahçe']);
+    api.deleteOwnMany(keys);
+    expect(controller.getState().journal.own).toBeUndefined();
+  });
 });

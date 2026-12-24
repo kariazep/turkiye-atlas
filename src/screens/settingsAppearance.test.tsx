@@ -50,9 +50,9 @@ const selected = (markup: string) =>
   );
 
 describe('GÖRÜNÜM bölümü', () => {
-  it('bölümler sırayla: YEDEK, DIŞA AKTAR, GÖRÜNÜM, YARDIM, KAYNAKLAR, Yenilikler ve SÜRÜM', () => {
-    const labels = [...render(EMPTY_PREFS).matchAll(/>(YEDEK|DIŞA AKTAR|GÖRÜNÜM|KAYNAKLAR|Yenilikler|SÜRÜM|YARDIM)</g)].map((m) => m[1]);
-    expect(labels).toEqual(['YEDEK', 'DIŞA AKTAR', 'GÖRÜNÜM', 'YARDIM', 'KAYNAKLAR', 'Yenilikler', 'SÜRÜM']);
+  it('bölümler sırayla: YEDEK, DIŞA VE İÇE AKTAR, GÖRÜNÜM, YARDIM, KAYNAKLAR, Yenilikler ve SÜRÜM', () => {
+    const labels = [...render(EMPTY_PREFS).matchAll(/>(YEDEK|DIŞA VE İÇE AKTAR|GÖRÜNÜM|KAYNAKLAR|Yenilikler|SÜRÜM|YARDIM)</g)].map((m) => m[1]);
+    expect(labels).toEqual(['YEDEK', 'DIŞA VE İÇE AKTAR', 'GÖRÜNÜM', 'YARDIM', 'KAYNAKLAR', 'Yenilikler', 'SÜRÜM']);
   });
 
   it('dört grubun çipleri tasarımdaki metin ve sırayla', () => {
