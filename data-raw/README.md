@@ -6,12 +6,23 @@ Bu klasör, içerik hazırlarken başvurulan ham açık verileri tutar. Harita d
 - `ilce/<plaka>.json`: ilçe sınırı çiziminin köken kaydı (OpenStreetMap veri zamanı, ilişki kimlikleri, ilçe sayısı, sadeleştirme eşiği, tutan sorgu biçimi, ayıklanan komşu ilçeler, uyarılar). Çizimin kendisi `src/data/districts/<plaka>.json`'dadır; ham geometri kaydedilmez.
 - `kimlik/osm-adaylari.json`: atlastaki yer ve mekânların OpenStreetMap'teki karşılığı (aday). İş akışıyla çekilmez, `osm/` dosyalarından üretilir; aşağıda anlatılır.
 
+- `liste/*.json`: resmî listelerden okunup birçok ile birden işlenen alanlar (ör. tescil künyesi, ücret, uygun aylar); aşağıda anlatılır.
+
 Dosya adlarında plaka baştaki sıfırsız yazılır (Ağrı: `osm/4.json`); ISO kodu iki hanelidir (`TR-04`).
 
 ## Çok il tek çalışmada
 İş akışı yalnızca elle başlatılır; dal gönderiminde çalışmaz. GitHub'da Actions → “Harita verisi çek” → Run workflow → `plates` kutusuna virgülle ayrılmış, boşluksuz plakalar yazılır (ör. `44,62,12`). `plates` doluysa eski tek il girdileri (`plate` ve `iso`) yok sayılır; boşsa iş akışı bugünkü gibi tek il çalışır. Plakalar 1-81 arası olmalı ve listede tekrar etmemeli; değilse iş ilk adımda durur.
 
 - Harita: her il için `osm/<plaka>.json` ve `wikidata/<plaka>.json` ayrı yazılır, hepsi tek kayıtla aynı dala gönderilir. Bir ilin OSM ya da Wikidata adımı başarısız olsa da öteki iller sürer; özette il başına öğe sayısı ya da hata yazılır. Bir ilin bile OSM adımı başarısızsa iş kırmızı biter (o ana dek çekilenler yine kaydedilir); yalnız Wikidata başarısızsa sarı uyarı verilir. İller arasında Overpass sunucusu için 30 sn beklenir.
+
+## Listeler
+Tek listeden okunan bilgi atlasa elle değil, `liste/` klasöründeki dosyadan `npm run apply:lists` ile yazılır (ağa çıkmaz). Liste yenilenince, ör. ücret tarifesi değişince, yalnızca buradaki dosya düzeltilir ve komut yeniden çalıştırılır.
+
+- Dosyanın başında kaynağın adı (`source`, birden çoksa `sources`) ve okunduğu gün (`readOn`) yazar. Kaynağı olmayan liste, atlasın kendi sınıflamasıdır.
+- Her satırda hedef (kaydın kimliği `id` ya da ilin plakası `province`) ve yazılacak alanlar (`set`) bulunur. Silinecek alan `remove` ile açıkça yazılır; satırı listeden çıkarmak atlastaki alanı silmez.
+- Kayıt satırında kaynağın kütükteki adı kaydın `sources` listesine eklenir. Satırın kendi kaynağı varsa `sources`, ad eklenmeyecekse `"addSource": false` yazılır. İl satırının kaynağı yalnızca listede durur.
+- Kaynağın tablosu, metni ya da satır adresleri buraya kopyalanmaz; yalnızca hedef ve yazılacak alan vardır.
+- `npm run apply:lists -- --check` atlas ile listelerin ayrıldığı yeri gösterir, hiçbir dosyayı değiştirmez; `npm test` de buna bakar. Listede yazan bir alanı atlasta düzeltirken listeyi de düzelt.
 
 ## Kimlik adayları
 `kimlik/osm-adaylari.json`, `npm run match:osm` ile üretilir (ağa çıkmaz). Atlasın konumlu yer ve mekânları kendi ilinin `osm/<plaka>.json` dosyasıyla eşlenir: 3 metre içindeki öğe adaydır. Birden çok öğe varsa adı uyan tek öğe seçilir; seçilemeyen kayıt dosyaya girmez, komutun özetinde adıyla yazar. Kaydın `ids.osm` alanı doluysa o kimlik kullanılır. Bir il dosyasında yer ya da mekân, `osm/` klasöründe bir çekim değişince yeniden üretilir, yoksa `npm test` hata verir. `npm run match:osm -- --check` dosyanın güncel olduğunu denetler, dosyayı değiştirmez.

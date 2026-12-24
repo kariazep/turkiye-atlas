@@ -12,7 +12,7 @@ Bu belge atlas kayıtlarının nasıl yazıldığını anlatır: hangi alan ne d
 7. Doğrulayıcı
 
 ## 1. Temel kurallar
-- **Boş alan bilinmiyor demektir.** Bilmediğin alanı dosyaya hiç yazma: tahmin yok, `null` yok, boş metin yok, boş dizi yok.
+- **Boş alan bilinmiyor demektir.** Bilmediğin alanı dosyaya hiç yazma: tahmin yok, `null` yok, boş metin yok, boş dizi yok. Tek istisna, aranıp bulunamayan satış yerinin `howToFind` alanına yazılmasıdır (2.4).
 - `null` yalnızca iki yerde kullanılır: tescilsiz lezzetin `registrationType` alanı ve koordinatı bilinmeyen mekânın `lat` ile `lon` alanları. Boş metin yalnızca mekânın `address` alanında olabilir.
 - Puan ve yorum saklanmaz.
 - Lezzet adı olarak marka adı yazılmaz.
@@ -45,10 +45,12 @@ Tabloları okurken:
 | `buys` | Ne alınır: yiyecek dışındaki ürünler | Ürün kayıtları; kayıt yoksa bölüm hiç yazılmaz | hayır | 2.6 |
 
 **İçerik düzeyi.** `contentLevel`, ilin içeriğinin ne kadar dolduğunu gösterir.
-- `1`: ilin temel kayıtları var; bu belgedeki isteğe bağlı alanlar henüz taranmadı.
+- `1`: ilin temel kayıtları var; bu belgedeki isteğe bağlı alanlar henüz bütünüyle taranmadı. Resmî listelerden okunan alanlar (ör. tescil künyesi, ücret, uygun aylar) bu düzeyde de dolu olabilir.
 - `2`: ilin bütün kayıtları isteğe bağlı alanlar için de tarandı. Bu düzeyde doğrulayıcı daha sıkıdır (bölüm 7).
 
 Düzey 2, her alanın dolu olduğu anlamına gelmez. Kaynağı bulunamayan alan bu düzeyde de yazılmaz.
+
+**İl için uygun aylar.** İlin `bestMonths` alanı, Meteoroloji Genel Müdürlüğü'nün il istatistik sayfasında aylık ortalama en yüksek sıcaklığı 20,0 ile 30,0 derece arasında (iki sınır da içeride) olan aylardır. Sayfadaki sayı tablosu kopyalanmaz; dosyaya ay listesi, `whenToGo` alanına da kendi cümlemiz yazılır.
 
 ### 2.2 Her kayıtta bulunan alanlar
 Bu alanlar yer, lezzet, mekân ve ürün kayıtlarının hepsinde aynıdır.
@@ -86,6 +88,16 @@ Bu alanlar yer, lezzet, mekân ve ürün kayıtlarının hepsinde aynıdır.
 
 Açılış saati ve ücret tutarı için alan yoktur.
 
+**Ücret ve Müzekart.** Kültür ve Turizm Bakanlığı'na bağlı müze ve ören yerlerinde kaynak, DÖSİMM'in “Müze ve Ören Yeri Ücretleri” tablosudur:
+
+| Tabloda | `fee` | `museumCard` |
+|---|---|---|
+| Müzekart ile girilebilir | `ucretli` | `true` |
+| Müzekart yalnızca indirim sağlıyor ya da geçmiyor | `ucretli` | `false` |
+| Ücretsiz | `ucretsiz` | yazılmaz |
+
+Tablo her yıl tarife değişince yeniden okunur.
+
 ### 2.4 Lezzet (`foods`)
 | Alan | Anlamı | Biçimi ve sınırı | Zorunlu | Örnek |
 |---|---|---|---|---|
@@ -108,7 +120,9 @@ Düzey 2'deki ilde her lezzet için ona nasıl ulaşılacağı yazılır. Şu ü
 2. Lezzeti satan, `satis` rolünde bir mekân ya da `whereToBuy`.
 3. `howToFind`.
 
-**Tescil künyesi (`registration`).** Bilgiler Türk Patent'in sayfasından ya da tescil belgesinden okunur.
+Kaynaklar taranıp lezzetin satıldığı ya da yendiği yer bulunamadıysa `howToFind` alanına “Satıldığı bir yer kaynaklarda bulunamadı.” yazılır. Aranmadan yazılmaz.
+
+**Tescil künyesi (`registration`).** Tescil numarası, tarihi ve ürün grubu Türk Patent Coğrafi İşaretler Portalı'nın il sayfasından okunur; tescil ettiren ve coğrafi sınır tescil belgesindedir. Portalın sayfası elle, tek tek açılır; betikle ya da toplu çıktı düğmesiyle veri çekilmez.
 
 | Alan | Anlamı | Biçimi ve sınırı | Zorunlu | Örnek |
 |---|---|---|---|---|
@@ -126,6 +140,8 @@ Düzey 2'deki ilde her lezzet için ona nasıl ulaşılacağı yazılır. Şu ü
 | `kind` | Ne tür bir kaynak | Kapalı liste (2.7) | evet | `"carsi-pazar"` (biçim) |
 | `district` | İlçe | Metin, en çok 280 | hayır | `"Merkez"` (biçim) |
 | `note` | Kısa not | Metin, en çok 90 | hayır | `"Kısa bir açıklama."` (biçim) |
+
+`kind` alanına `tescil-ettiren`, ancak kurumun ürünü sattığını yazan bir kaynak varsa yazılır: tescili almış olmak satış yeri olmak demek değildir.
 
 ### 2.5 Mekân (`venues`)
 | Alan | Anlamı | Biçimi ve sınırı | Zorunlu | Örnek |
@@ -232,6 +248,8 @@ Bu alanlara yalnızca aşağıdaki değerler yazılır. Yeni bir değere gerek d
 | `kapandi` | Kapandı | Kayıt silinmez; Yakınımda listesinden düşer |
 | `gecici-kapali` | Geçici olarak kapalı | Kayıt Yakınımda listesinde kalır |
 
+`gecici-kapali`, Bakanlığın kapalı müzeler listesi ile ücret tablosunun ikisi de yerin bütününü kapalı gösteriyorsa yazılır. Yalnızca biri gösteriyorsa bağımsız ve son bir yılda yayımlanmış bir kaynak daha gerekir. Bir bölümü kapalı olan ya da her kış kapanan yere durum yazılmaz; gerekiyorsa nota yazılır.
+
 **Öteki listeler**
 
 | Alan | Değer | Anlamı |
@@ -294,9 +312,9 @@ Bu alanlara yalnızca aşağıdaki değerler yazılır. Yeni bir değere gerek d
 
 ### 3.2 Kurallar
 - Her kayıt birbirinden bağımsız en az iki kaynağa dayanır. Yer kaydında bunların en az biri sınıf 1 ya da 2'dir.
-- Mekân için son iki yıl içinde yayımlanmış en az iki yazılı kaynak gerekir.
+- Mekân için son iki yıl içinde yayımlanmış en az iki yazılı kaynak gerekir. Eski bir yazının “güncellendi” tarihi yayım tarihi sayılmaz. Aynı metni taşıyan iki sayfa tek kaynaktır.
 - Koordinat yalnızca OpenStreetMap, Wikidata ya da Vikipedi'den alınır. Google Haritalar'dan koordinat alınmaz.
-- `fee` ve `museumCard` yalnızca sınıf 1 kaynaktan yazılır. Böyle bir kaynak bulamazsan alanı yazma.
+- `fee` ve `museumCard` yalnızca sınıf 1 kaynaktan yazılır (ör. DÖSİMM tablosu, 2.3). Böyle bir kaynak bulamazsan alanı yazma.
 
 ### 3.3 Kaynak kütüğü
 Kayıtlarda geçen her kaynak `src/data/sources.json` dosyasındaki `sources` listesinde bir kez yer alır; kayıtlarda geçmeyen kaynak kütükte durmaz:
@@ -313,6 +331,7 @@ Kayıtlarda geçen her kaynak `src/data/sources.json` dosyasındaki `sources` li
 
 - Kütükte olmayan bir kaynak kullanıyorsan önce onu kütüğe ekle. Kaynak zaten varsa oradaki adı kullan, yeni bir yazım açma.
 - `url` kaynağın ana sayfası ya da ilgili bölümüdür. Doğrulayamadığın adresi yazma.
+- İl dosyasının kaynak alanı yoktur. İl alanlarının (uygun aylar, “Ne zaman gidilir”, il rozetleri) kaynağı yalnızca `data-raw/liste/` klasöründeki listede yazar; kütüğe eklenmez.
 - Tabloda olmayan alan yazılmaz. Bu kuralları `npm test` denetler; kütük bozuksa `npm run validate:atlas` da hatayla durur.
 - Adresi olan kaynağın adı kayıt sayfasında bağlantı olarak görünür. `Wikidata` ve `OpenStreetMap` adları, kaydın `ids` alanı doluysa doğrudan o kaydın sayfasına gider.
 
@@ -351,7 +370,7 @@ Her kaydın bir raf ömrü vardır. Süre `verifiedOn` tarihinden başlar.
 | Öteki yerler, lezzetler ve ne alınır kayıtları | 24 ay |
 
 - Süresi dolan kayıtta “Yeniden doğrulanacak” etiketi görünür. Etiket telefonun tarihinden hesaplanır, dosyaya yazılmaz.
-- `verifiedOn` tarihini yalnızca bilgiyi kaynaklarından yeniden kontrol ettiysen değiştir.
+- `verifiedOn` tarihini yalnızca kaydın bütününü kaynaklarından yeniden okuduysan değiştir. Listeden tek alan eklemek kaydı doğrulamak değildir: `verifiedOn` aynı kalır, dosyanın `updatedOn` tarihi değişir.
 - Kapanan mekânı ya da yeri silme; `status` alanını yaz.
 
 ## 7. Doğrulayıcı
