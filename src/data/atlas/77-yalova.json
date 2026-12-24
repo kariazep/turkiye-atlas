@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 77,
-  "updatedOn": "2026-12-21",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
   "places": [
     {
@@ -205,6 +205,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "İl genelinde kestane ormanlarının içine ya da en çok 600 metre yakınına konan kovanlardan haziranın ikinci yarısında süzülen bal; poleninin en az yüzde 74'ü kestaneden gelir. İçindeki ıhlamur poleni tadını yumuşatır; kahvaltıda da yenir.",
+      "registration": {
+        "no": 1525,
+        "date": "2024-01-23",
+        "group": "Bal"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Sabah",
@@ -219,6 +224,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Hayward çeşidi kivi: kahverengi-yeşil, kısa tüylü kabuğunun içi parlak yeşildir; tadı mayhoş ve suludur. Ekim sonu ile kasım başı arasında hasat edilir; Altınova'nın köylerinde de yetişir.",
+      "registration": {
+        "no": 851,
+        "date": "2021-08-17",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Cumhuriyet"
@@ -232,6 +242,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Viking ve Nero çeşitlerinden kara aronya; olgunlaştıkça pembeden mor-siyaha döner, buruk ve mayhoş bir tadı vardır. Ağustos sonu ile eylül ortası arasında hasat edilir; suyu, reçeli ve kurusu yapılır.",
+      "registration": {
+        "no": 786,
+        "date": "2021-06-24",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "DHA"

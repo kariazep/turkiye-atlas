@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 44,
-  "updatedOn": "2026-12-14",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
   "places": [
     {
@@ -204,6 +204,14 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Hacıhaliloğlu, Kabaaşı, Hasanbey gibi çeşitlerden oluşan, taze ve özellikle kuru tüketilen kayısı. Kükürtlenip kurutulanı sarı, kükürtsüz güneşte kurutulan gün kurusu kahverengidir. AB'de de korumalı menşe adıdır.",
+      "registration": {
+        "no": 32,
+        "date": "2002-02-26",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
+      "badges": [
+        "ab-tescil"
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -219,6 +227,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Malatya'nın aşılı kayısı çeşitlerinden çıkan tatlı çekirdek; kabuklu ya da iç olarak paketlenip satılır. Aşısız zerdali çekirdeğinden farklı olarak acı değildir.",
+      "registration": {
+        "no": 573,
+        "date": "2020-10-15",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -232,6 +245,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Beyaz üzüm şırası, buğday unu ve şekerle pişirilen karışımın uzun süre çırpılıp köpürtülmesi, sonra bez üzerine yayılıp güneşte kurutulmasıyla yapılan açık renkli pestil; yörede bastık diye de anılır.",
+      "registration": {
+        "no": 1014,
+        "date": "2022-01-26",
+        "group": "Çikolata, şekerleme ve türevi ürünler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -245,6 +263,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Bir gün dinlendirilen kuzu eti yağlı kâğıda sarılıp kuyruk yağıyla, isteğe göre patlıcan, domates ve biber üzerinde, odun ateşli taş fırında saatlerce pişirilir.",
+      "registration": {
+        "no": 696,
+        "date": "2021-03-18",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "goturkiye.com",
@@ -260,6 +283,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Bulgurdan yapılan iri içli köftelerle küçük içsiz köftelerin nohut ve et suyuyla birlikte pişirildiği sulu yemek; tiritli köfte adıyla da tescillidir.",
+      "registration": {
+        "no": 903,
+        "date": "2021-09-24",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "goturkiye.com",
@@ -275,6 +303,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Bulgur hamurunun içine kıymalı iç konularak yapılan köfte Malatya'da kızartılmaz; haşlanır ve üzerine kızgın yağ gezdirilerek sunulur.",
+      "registration": {
+        "no": 846,
+        "date": "2021-08-10",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "bizevdeyokuz",
@@ -290,6 +323,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kırma buğday hamurunun genç kiraz yapraklarına sarılıp haşlanması, sonra erik ekşili yoğurt sosunda pişirilip tereyağında kavrulmuş soğanla sunulmasıyla yapılır. Yapraklar nisan sonu ile haziran başı arasında toplanır.",
+      "registration": {
+        "no": 570,
+        "date": "2020-10-09",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -306,6 +344,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "İri, kalp biçimli ve sulu bir kiraz; olgunlaştıkça kırmızıdan siyaha döner. Hasadı haziran ortasında, sapıyla birlikte yapılır. Tescil başvurusunu Yeşilyurt Belediyesi yaptı.",
+      "registration": {
+        "no": 267,
+        "date": "2017-12-08",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -320,6 +363,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Tereyağı, pudra şekeri ve unla yoğrulan hamurdan yapılan, üstü pişerken çatlayan kurabiye; üzerine kayısı çekirdeği konur, hamuruna kayısı çekirdeği unu da katılabilir.",
+      "registration": {
+        "no": 965,
+        "date": "2021-12-07",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "CNN Türk",
@@ -335,6 +383,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Buğday ve kepekli unla açılan katların arasına kavurma konarak yapılan, üstüne yumurta sarısı sürülüp çörek otu serpilerek fırınlanan katmerli ekmek.",
+      "registration": {
+        "no": 726,
+        "date": "2021-04-16",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Sabah",
@@ -350,6 +403,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Arapgir köylerinde yaklaşık 1.250 metre yükseltide yetişen siyah üzüm; tanelerinde genellikle iki üç çekirdek bulunur, sofralık, şaraplık ve kurutmalık olarak kullanılır.",
+      "registration": {
+        "no": 96,
+        "date": "2008-06-24",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -364,6 +422,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Ayranın içine ince doğranmış acı biber ve semizotu (yörede pirpirim) katılarak hazırlanan içecek; pirpirimli ya da semizotlu acılı ayran adlarıyla tescillidir.",
+      "registration": {
+        "no": 1070,
+        "date": "2022-04-11",
+        "group": "Alkolsüz içecekler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "goturkiye.com",

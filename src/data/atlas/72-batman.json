@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 72,
-  "updatedOn": "2026-12-14",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
   "places": [
     {
@@ -200,6 +200,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Un, yumurta, yoğurt ve yağla yoğrulan hamur küçük yuvarlaklar hâlinde açılır, soğan ve maydanozla kavrulmuş baharatlı kıyma konup yarım ay biçiminde kapatılır ve tavada iki yüzü kızartılır.",
+      "registration": {
+        "no": 302,
+        "date": "2017-12-27",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Posta",
@@ -215,6 +220,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Köftelik ve ince bulgurun suyla yoğrulup küçük toplar hâlinde haşlanmasıyla yapılır; üzerine yoğurt ve sarımsaklı, pul biberli eritilmiş tereyağı dökülür. Tescilli tarifte et ve salça yoktur; bayram ve düğün sofralarında yer alır.",
+      "registration": {
+        "no": 1508,
+        "date": "2023-12-15",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Karar"
@@ -228,6 +238,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Hasankeyf'in killi topraklarında ekim-kasımda ekilip haziranda sökülen, beyaz kabuklu, kokusu ve tadı keskin yerel sarımsak; kuru başları 7-9 ay saklanabilir.",
+      "registration": {
+        "no": 1573,
+        "date": "2024-04-17",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -242,6 +257,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kozluk'ta yerel tohumdan yetiştirilen, iri ve dilimli, kırmızı ya da pembe domates. Ekşimsi tatlı ve yoğun aromalıdır; tek meyve 2 kg'a yaklaşabilir. Hasat ağustos sonundan aralığa kadar sürer.",
+      "registration": {
+        "no": 1507,
+        "date": "2023-12-07",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -255,6 +275,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Gercüş bağlarında yetişen, ince kabuklu, yeşilimsi sarı taneli şekerli üzüm. Sofralık yenir; daha çok pekmeze, cevizli sucuğa ve pestile işlenir.",
+      "registration": {
+        "no": 1499,
+        "date": "2023-11-22",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "NTV",
@@ -269,6 +294,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Sason Çayı çevresinin süzek topraklarında yetiştirilen, canlı renkli, hafif mayhoş aromalı çilek. 2000'lerde tütüne seçenek olarak başlayan üretim bugün yüzlerce aileyi geçindiriyor.",
+      "registration": {
+        "no": 667,
+        "date": "2021-02-10",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -283,6 +313,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Sason'un bitki çeşitliliği yüksek dağlık arazisinde üretilen bal; kalite göstergesi sayılan prolin değerinin yüksekliğiyle öne çıkar. 2025'te menşe adı olarak tescillendi.",
+      "registration": {
+        "no": 1765,
+        "date": "2025-09-01",
+        "group": "Bal"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Türkiye Today",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 39,
-  "updatedOn": "2026-12-21",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
   "places": [
     {
@@ -230,6 +230,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kırmızı üzüm, ezilmiş kara hardal tohumu ve vişne yaprağıyla mayalandırılan alkolsüz üzüm içeceği; mayalanma sonrası dinlendirilip süzülür, soğuk içilir.",
+      "registration": {
+        "no": 278,
+        "date": "2017-12-28",
+        "group": "Alkolsüz içecekler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -244,6 +249,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "İl meralarında otlayan hayvanların inek sütünden ya da koyun, keçi ve inek sütü karışımından, doğal mayayla yapılan salamura beyaz peynir; en az altı ay olgunlaştırılır. Aroması meralardaki bitkilere bağlanır.",
+      "registration": {
+        "no": 636,
+        "date": "2020-12-23",
+        "group": "Peynirler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "İstiklal"
@@ -257,6 +267,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Lüleburgaz'ın Ahmetbey beldesine özgü köfte: dana kaburga ve kol etine iç yağ, ekmek, tuz, kimyon ve karabiber katılır, katkısız harç küçük yuvarlaklar hâlinde kömür ateşinde pişirilir. 2026'da tescillendi.",
+      "registration": {
+        "no": 1828,
+        "date": "2026-03-10",
+        "group": "İşlenmiş ve işlenmemiş et ürünleri"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "NTV",
@@ -269,13 +284,19 @@
       "id": "39-kirklareli-koftesi",
       "name": "Kırklareli Köftesi",
       "category": "yemek",
-      "registered": false,
-      "registrationType": null,
-      "description": "Kaburga ve bacak etinin karıştırılmasıyla baharatsız yapılan ızgara köfte; yöre esnafı lezzetini yerel hayvanların etine bağlar. Coğrafi işaret başvurusu konuşulsa da tescilli değil.",
+      "registered": true,
+      "registrationType": "mahreç",
+      "description": "Kaburga ve bacak etinin karıştırılmasıyla baharatsız yapılan ızgara köfte; yöre esnafı lezzetini yerel hayvanların etine bağlar. Mart 2026'da coğrafi işaret olarak tescillendi.",
+      "registration": {
+        "no": 1827,
+        "date": "2026-03-09",
+        "group": "İşlenmiş ve işlenmemiş et ürünleri"
+      },
       "sources": [
         "Anadolu Ajansı",
         "yemek.com",
-        "YouTube: Ayaküstü Lezzetler"
+        "YouTube: Ayaküstü Lezzetler",
+        "Türk Patent Coğrafi İşaretler Portalı"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -286,6 +307,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Istranca ormanlarında arıların çiçekten değil meşe ağaçlarındaki böcek salgısından topladığı koyu renkli, yoğun kıvamlı salgı balı; yaz sonunda hasat edilir, geç kristalleşir.",
+      "registration": {
+        "no": 674,
+        "date": "2021-02-12",
+        "group": "Bal"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Haber Gazetesi"
@@ -299,6 +325,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "İlde yetiştirilen saf Kıvırcık ırkı kuzuların, anne sütü ve mera ile beslenip 3-6 aylıkken kesilen eti; kulak küpesiyle doğumdan kesime izlenir. Yöre köftecileri lezzeti bu ete bağlar. Gitmeden bakılmalı.",
+      "registration": {
+        "no": 680,
+        "date": "2021-02-18",
+        "group": "İşlenmiş ve işlenmemiş et ürünleri"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Anadolu Ajansı"
@@ -312,6 +343,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Babaeski'nin Büyükmandıra beldesinde Balkan göçmenlerinin yaptığı şerbetli tatlı: un helvası kıvamında pişirilen süt, yağ ve yumurtalı hamur yuvarlanıp ortası çukurlaştırılır, fırından sıcak çıkınca şerbetlenir.",
+      "registration": {
+        "no": 1494,
+        "date": "2023-11-13",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "yemek.com"

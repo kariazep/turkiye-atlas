@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 17,
-  "updatedOn": "2026-12-21",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
   "places": [
     {
@@ -398,6 +398,14 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Koyun, keçi ve inek sütünün karışımından, yalnız doğal mayayla yapılıp deniz tuzlu salamurada en az sekiz ay olgunlaştırılan tam yağlı beyaz peynir. 2007'de menşe adıyla tescillendi; 2023'te AB'de de korunan menşe adı oldu.",
+      "registration": {
+        "no": 86,
+        "date": "2007-04-10",
+        "group": "Peynirler"
+      },
+      "badges": [
+        "ab-tescil"
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Avrupa Birliği Türkiye Delegasyonu",
@@ -413,6 +421,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Tuzsuz ve mayasız taze peynir, biraz un ve şekerle karıştırılarak pişirilen, lif lif dağılan tatlı; irmik ve yumurta kullanılmaz. Çanakkale'nin bilinen tatlısıdır. Gelibolu adıyla 2024'te tescillendi.",
+      "registration": {
+        "no": 1566,
+        "date": "2024-04-15",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Sabah",
@@ -429,6 +442,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Tahin, şeker ve çöven kökü suyuyla yapılan helva; Bayramiç'te 19. yüzyıldan beri yapıldığı bilinir ve yöre susamıyla anılır. 2021'de tescillendi.",
+      "registration": {
+        "no": 843,
+        "date": "2021-08-09",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "CNN Türk",
@@ -443,6 +461,14 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Kaz Dağları eteğindeki Bayramiç'te yetişen, beyaz etli, tüysüz kabuklu nektarin; temmuz sonundan ağustos sonuna dek toplanır. Türkiye'de menşe adıyla tescillidir, AB'de de korunan menşe adıdır.",
+      "registration": {
+        "no": 157,
+        "date": "2012-01-01",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
+      "badges": [
+        "ab-tescil"
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "yemek.com",
@@ -457,6 +483,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Bozcaada bağlarında yetişen, iri, açık sarımsı yeşil taneli sofralık üzüm; ağustosta toplanır. Yalnız dişi çiçek açtığı için bağlara Kuntra ve Vasilaki gibi tozlayıcı çeşitler dikilir. 2020'de tescillendi.",
+      "registration": {
+        "no": 497,
+        "date": "2020-06-02",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -471,6 +502,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Batak Ovası'nda açıkta yetiştirilen, iri, basık yuvarlak, koyu kırmızı sofralık domates; hafif ekşimsi tadı ve kokusuyla bilinir. Merkez ve Ezine köylerinde yetişir; 2023'te tescillendi.",
+      "registration": {
+        "no": 1410,
+        "date": "2023-07-13",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "DHA",

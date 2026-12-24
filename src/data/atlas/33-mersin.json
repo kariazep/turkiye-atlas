@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 33,
-  "updatedOn": "2026-12-14",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
   "places": [
     {
@@ -264,6 +264,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Küçük doğranıp kısa süre haşlanan dana eti, sac tavada pamuk yağı, pul biber ve sumakla kavrulur; somun ya da lavaşa salatayla sarılıp limon veya turunç sıkılarak, yanında ayran ya da şalgamla sunulur.",
+      "registration": {
+        "no": 211,
+        "date": "2017-03-21",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -279,11 +284,17 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "İrmikli hamurun içine ceviz ya da Antep fıstığı konup odun fırınında pişirilen küçük kurabiye; üzerine çöven kökünün kaynatılıp şekerle çırpılmasıyla yapılan beyaz köpük konur. Eskiden ramazanda, bugün yıl boyu yenir.",
+      "registration": {
+        "no": 426,
+        "date": "2019-04-11",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Habertürk",
         "yemek.com",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Türk Patent Coğrafi İşaretler Portalı"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -294,6 +305,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Haşlanıp çekilen havucun şekerle jöle kıvamına gelene dek pişirilmesi, isteğe göre ceviz, fındık ya da fıstık katılıp kalıpta soğutulması ve dilimlenip çoğunlukla hindistancevizine bulanmasıyla yapılan tatlı.",
+      "registration": {
+        "no": 44,
+        "date": "2003-01-15",
+        "group": "Çikolata, şekerleme ve türevi ürünler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -308,6 +324,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Haşlanmış nohut bakır kapta tokmakla dövülüp tahin, limon, sarımsak ve baharatla karıştırılır; üzerine kızgın biberli yağ, isteğe göre pastırma konup sıcak olarak ana yemek gibi ekmekle yenir.",
+      "registration": {
+        "no": 226,
+        "date": "2017-11-01",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Habertürk",
@@ -322,6 +343,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Dana ve kuzu eti rendelenmiş soğan, sarımsak, salça ve baharatla yoğrulup dinlendirilir, şişe elle yapıştırılıp odun ya da mangal kömürü ateşinde pişirilir. Soğanlı harcıyla Adana kebabından ayrılır.",
+      "registration": {
+        "no": 539,
+        "date": "2020-09-17",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -338,6 +364,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Bardak altı büyüklüğündeki hamurlara soğan, domates ve biberle yoğrulmuş kıyma fındık iriliğinde konup taş fırında pişirilen küçük lahmacun; porsiyonu 12-15 adettir, yörede bardakaltı lahmacun da denir.",
+      "registration": {
+        "no": 538,
+        "date": "2020-09-17",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "memurlar.net",
@@ -352,9 +383,15 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Anamur ve Bozyazı'da örtü altında ve açık arazide yetişen, aroması ve ince kabuğuyla ithal muzdan ayrılan yerli muz; seralar sayesinde yıl boyu hasat edilir.",
+      "registration": {
+        "no": 56,
+        "date": "2003-07-09",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Küre Ansiklopedi",
-        "Milliyet"
+        "Milliyet",
+        "Türk Patent Coğrafi İşaretler Portalı"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -365,6 +402,14 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Ağırlıklı olarak keçi sütünden yapılan, geleneksel yönteminde süt odun ateşinde kaynatıldığı için hafif isli kokan, koyu kıvamlı beyaz yoğurt. Yörük mutfağının parçasıdır; AB'de de coğrafi işaretle korunur.",
+      "registration": {
+        "no": 1022,
+        "date": "2022-02-07",
+        "group": "Peynirler ve tereyağı dışında kalan süt ürünleri"
+      },
+      "badges": [
+        "ab-tescil"
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -379,6 +424,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Odun ateşinde sacda kavrulan buğdayın taş değirmende öğütülmesiyle elde edilen pişirmeden yenen un; su, pekmez ya da balla karıştırılır, pekmezle yoğrulup küçük toplar hâline de getirilir.",
+      "registration": {
+        "no": 530,
+        "date": "2020-09-03",
+        "group": "Çikolata, şekerleme ve türevi ürünler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"

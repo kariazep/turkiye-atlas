@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 27,
-  "updatedOn": "2026-12-14",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
   "places": [
     {
@@ -222,6 +222,14 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Nişastayla çok ince açılan yufka katlarının arasına sade yağ, kaymak ve bolca Antep fıstığı konup taş fırında pişirilir, üzerine sıcak şerbet dökülür. 2013'te AB'de de korumalı coğrafi işaret olarak tescillendi.",
+      "registration": {
+        "no": 95,
+        "date": "2008-01-04",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
+      "badges": [
+        "ab-tescil"
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Gaziantep Büyükşehir Belediyesi Coğrafi İşaret Portalı",
@@ -237,6 +245,14 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Erken hasat edilen yeşil Antep fıstığı (boziç) öğütülüp yaklaşık 118 °C'ye kadar kaynatılmış şekerle karıştırılır; mermer üzerinde soğutulup elle yoğrulduktan sonra dilimlenir. 2025'te AB'de de coğrafi işaret olarak tescillendi.",
+      "registration": {
+        "no": 237,
+        "date": "2017-11-20",
+        "group": "Çikolata, şekerleme ve türevi ürünler"
+      },
+      "badges": [
+        "ab-tescil"
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Gaziantep Büyükşehir Belediyesi Coğrafi İşaret Portalı",
@@ -251,6 +267,14 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "En çok 3 mm açılan hamura kuzu kıyması, maydanoz, domates, sarımsak ve biberle hazırlanan harç sürülür, taş fırında birkaç dakikada pişirilir. Tescil tanımına göre bu lahmacunda soğan kullanılmaz.",
+      "registration": {
+        "no": 236,
+        "date": "2017-11-20",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
+      "badges": [
+        "ab-tescil"
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Gaziantep Büyükşehir Belediyesi Coğrafi İşaret Portalı",
@@ -266,6 +290,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "İnce açılan hamura Antep fıstığı, şeker, tereyağı ve sahan kaymağı konup kare zarf gibi katlanır, fırında birkaç dakikada pişirilir. Sabah kahvaltısında yenir; düğünden sonra gelin evine gönderilmesi de gelenektir.",
+      "registration": {
+        "no": 264,
+        "date": "2017-12-07",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Gaziantep Büyükşehir Belediyesi Coğrafi İşaret Portalı",
@@ -280,6 +309,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kuzu incik ve boyun eti kemikleriyle 10-12 saat kaynatılır; didiklenen et, tuzsuz haşlanmış pilav, sarımsak ve pul biber bakır tasta sıcak et suyuyla kısa süre kaynatılıp sunulur. Genellikle sabahın erken saatlerinde içilir.",
+      "registration": {
+        "no": 207,
+        "date": "2017-01-13",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Gaziantep Büyükşehir Belediyesi Coğrafi İşaret Portalı",
@@ -295,6 +329,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Közlenip doğranan çekirdeksiz patlıcan sarımsaklı süzme yoğurtla kalaylı bakır kapta ısıtılır; üzerine közde pişen kuzu kıyma ya da kuşbaşı konur, en son biberli tereyağı gezdirilir.",
+      "registration": {
+        "no": 748,
+        "date": "2021-05-04",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Gaziantep Büyükşehir Belediyesi Coğrafi İşaret Portalı",
@@ -310,6 +349,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "İnce Antep bulguru kuzu kıymasıyla yoğrulup sarımsak, kimyon, pul biber ve çam fıstığıyla tatlandırılır; şişe dizilip odun kömüründe pişirilir. İnce pide, maydanoz salatası ve közlenmiş domates biberle sunulur.",
+      "registration": {
+        "no": 729,
+        "date": "2021-04-19",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Gaziantep Büyükşehir Belediyesi Coğrafi İşaret Portalı",
@@ -325,6 +369,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kuzunun sırtının iki yanından çıkan, yaklaşık 17-18 cm'lik yumuşak ve yağsız küşleme eti tuz ve zeytinyağıyla bekletilir; baharat kullanılmadan köşeli şişlerde közde orta pişirilir.",
+      "registration": {
+        "no": 664,
+        "date": "2021-02-09",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Gaziantep Büyükşehir Belediyesi Coğrafi İşaret Portalı",
@@ -340,6 +389,14 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "İlin dağlık kesimlerinde yabani yetişen menengiç meyvesi ekim-kasımda toplanıp güneşte kurutulur, kavrulup taş değirmende ezilerek macun hâline getirilir. Sütle bakır cezvede ağır ateşte pişirilir; kafein içermez.",
+      "registration": {
+        "no": 627,
+        "date": "2020-12-16",
+        "group": "Diğer ürünler"
+      },
+      "badges": [
+        "ab-tescil"
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Gaziantep Büyükşehir Belediyesi Coğrafi İşaret Portalı",
@@ -354,6 +411,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "On iki kat ince yufka kare kesilip içine irmikli süt kaymağı ve Antep fıstığı konarak üçgen biçiminde katlanır; taş fırında pişirilip sıcakken şerbetlenir, üzerine fıstık serpilir.",
+      "registration": {
+        "no": 1062,
+        "date": "2022-04-06",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Gaziantep Büyükşehir Belediyesi Coğrafi İşaret Portalı",
@@ -369,6 +431,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Haşlanıp baharatlanan nohudun tırnaklı Antep pidesine sarılmasıyla yapılan sokak yemeği; isteğe göre soğan, maydanoz, domates ya da kızarmış patates ve patlıcan eklenir. Kökeni 19. yüzyıla dayandırılır.",
+      "registration": {
+        "no": 631,
+        "date": "2020-12-17",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Gaziantep Büyükşehir Belediyesi Coğrafi İşaret Portalı",
@@ -384,6 +451,14 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Ekim-kasımda dikilip mayısta hasat edilen iri başlı, beyaz kabuklu sarımsak; başına 10-15 diş düşer, kokusu keskindir. Başvuruyu Araban Kaymakamlığı yaptı; 2024'te AB'de de menşe adıyla tescillendi.",
+      "registration": {
+        "no": 529,
+        "date": "2020-09-01",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
+      "badges": [
+        "ab-tescil"
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Gaziantep Büyükşehir Belediyesi Coğrafi İşaret Portalı"

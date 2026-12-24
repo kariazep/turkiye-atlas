@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 12,
-  "updatedOn": "2026-12-14",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
   "places": [
     {
@@ -184,6 +184,14 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "İl genelindeki yayla bitkilerinden toplanan, açık ile koyu kehribar arası renkte çok çiçekli bal; petek, kesme petek ve süzme olarak satılır. 2022'de menşe adıyla, ardından AB'de korumalı menşe adıyla tescillendi.",
+      "registration": {
+        "no": 1237,
+        "date": "2022-10-07",
+        "group": "Bal"
+      },
+      "badges": [
+        "ab-tescil"
+      ],
       "sources": [
         "Türk Patent tescil belgesi",
         "AB Türkiye Delegasyonu",
@@ -199,6 +207,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Meşe yaprağıyla beslenen bir-iki yaşındaki oğlakların kemikli etinin yalnızca kaya tuzu, su ve kendi yağıyla pişirildiği kavurma. Adını üretildiği Çobantaşı köyü Soğukçeşme mevkiinden alır.",
+      "registration": {
+        "no": 306,
+        "date": "2017-12-25",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent tescil belgesi",
         "DergiPark (Irmak, 2019)",
@@ -214,6 +227,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Genç ilçesinin Servi ve çevre köylerinde yetişen beyaz dutun suyunun kazanlarda kaynatılıp tepsilerde güneşte koyulaştırılmasıyla, katkısız yapılan pekmez.",
+      "registration": {
+        "no": 660,
+        "date": "2021-01-27",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent tescil belgesi",
         "Karar (AA)",
@@ -228,6 +246,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Yedisu'nun yüksek ovasında Peri Suyu ile sulanarak yerel tohumdan yetiştirilen iri, ince ve parlak beyaz kabuklu kuru fasulye. Kısa sürede pişer ve dağılmaz.",
+      "registration": {
+        "no": 670,
+        "date": "2021-02-12",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent tescil belgesi",
         "NTV (AA)"
@@ -241,6 +264,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Merkez ilçenin Akdurmuş ve çevre köylerinde yerel tohumdan yetiştirilen iri, dilimli, kırmızı domates. Kalın kabuğu sayesinde uzun dayanır; kesildiğinde kırağı gibi parlak bir görünüm verir.",
+      "registration": {
+        "no": 1422,
+        "date": "2023-07-26",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent tescil belgesi",
         "Mynet Finans (AA)"
@@ -254,6 +282,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Cevizli iç, tel kadayıfa sarılıp sarmal biçim verilerek tereyağı ve Sivan dut pekmezi sürülmüş tepsilerde pişirilir, sonra şerbetlenir. 2026'da mahreç işaretiyle tescillendi.",
+      "registration": {
+        "no": 1886,
+        "date": "2026-08-10",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent tescil belgesi",
         "Gerçek Gündem (gzt.com)",

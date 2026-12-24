@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 15,
-  "updatedOn": "2026-12-14",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
   "places": [
     {
@@ -256,13 +256,19 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Yalnızca kıyma ve tuzla yoğrulan, baharat ve soğan katılmayan köfte; ince şişlere dizilip mangalda dışı kızarık içi sulu pişirilir. İnce yumuşak pideyle, közlenmiş biberle sunulur; ardından kaymaklı kadayıf yenir.",
+      "registration": {
+        "no": 155,
+        "date": "2012-03-20",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Türkiye Gazetesi",
         "Wikipedia (en)",
         "yemek.com",
         "goturkiye.com",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Türk Patent Coğrafi İşaretler Portalı"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -273,12 +279,18 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Dövülmüş ceviz ve irmiğin şekerli şerbetle karıştırılıp pişirilmeden tepsiye bastırıldığı, pudra şekerine bulanıp baklava biçiminde kesilen tatlı; kesildikten sonra en az bir gün dinlendirilir.",
+      "registration": {
+        "no": 117,
+        "date": "2009-10-13",
+        "group": "Çikolata, şekerleme ve türevi ürünler"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Türkiye Gazetesi",
         "yemek.com",
         "Wikivoyage",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Türk Patent Coğrafi İşaretler Portalı"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -289,6 +301,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kavrulmuş sarı haşhaş tohumu, odun ateşinde koyulaştırılmış üzüm pekmezi, iri ceviz ve az miktarda unla yapılan helva; soğutulup ezilerek kalıplanır, küp ya da dilim hâlinde kesilir.",
+      "registration": {
+        "no": 1450,
+        "date": "2023-08-15",
+        "group": "Çikolata, şekerleme ve türevi ürünler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -304,6 +321,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Rendelenen beyaz kabağın su katılmadan kendi suyunda uzun süre pişirilip pudra şekeriyle koyulaştırıldığı, sonunda limon suyu ve tahin eklenen helva; soğuyunca dilimlenir.",
+      "registration": {
+        "no": 1279,
+        "date": "2022-12-08",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -318,6 +340,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "İnce yaprak gibi dilimlenen dana but eti, kızgın sacda küçükbaş iç yağı ve tuzla yaklaşık 7 saniye çevrilir. Domates, soğan ve biberle sıcak servis edilir; ilçede yarım yüzyılı aşkın geçmişi var.",
+      "registration": {
+        "no": 1309,
+        "date": "2023-01-09",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -334,6 +361,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Toroslarda mayıs-haziranda toplanan yabani orkide yumrularının haşlanıp aylarca güneşte kurutulduktan sonra taş değirmende öğütülmesiyle elde edilen toz; sütle kaynatılıp kış içeceği yapılır, dondurmaya da katılır.",
+      "registration": {
+        "no": 845,
+        "date": "2021-08-10",
+        "group": "Diğer ürünler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -348,6 +380,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Bucak'ın Kocaaliler çevresinde 300-700 metre yükseltide, çoğunlukla tarla sınırlarında yetişen yerel incir çeşidi; temmuz sonundan eylül ortasına kadar toplanır, taze ve kuru tüketilir.",
+      "registration": {
+        "no": 370,
+        "date": "2018-07-30",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -361,6 +398,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Karamanlı ilçesinin nemli ve mineralce zengin topraklarında yetiştirilen kişnişin kurutulmuş olgun tohumu; uçucu yağ ve linalol oranının yüksekliğiyle bilinir, kuru baharat olarak satılır.",
+      "registration": {
+        "no": 548,
+        "date": "2020-09-28",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"

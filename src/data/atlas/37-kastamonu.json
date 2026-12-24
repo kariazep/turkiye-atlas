@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 37,
-  "updatedOn": "2026-12-14",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
   "places": [
     {
@@ -246,6 +246,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kemiksiz dana sırt eti kaya tuzuyla tuzlanıp suyu bastırılarak alınır, yaklaşık bir ay Ilgaz'dan esen serin havada kurutulur, sonra Taşköprü sarımsağı katılan çemenle kaplanır. Çoğunlukla eylül ile nisan arasında yapılır.",
+      "registration": {
+        "no": 711,
+        "date": "2021-03-29",
+        "group": "İşlenmiş ve işlenmemiş et ürünleri"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -261,6 +266,14 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Taşköprü'de yetişen, dış kabuğu beyaz, diş zarı pembe, içi krem-sarı sarımsak; bir başta 10 ile 17 diş bulunur. AB'de de korumalı menşe adıdır; ilçede yaklaşık 4.000 aile geçimini bu üründen sağlar.",
+      "registration": {
+        "no": 135,
+        "date": "2010-06-15",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
+      "badges": [
+        "ab-tescil"
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Ekonomist",
@@ -276,6 +289,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Unun yağla saatlerce kavrulmasıyla hazırlanan kavut ile kaynatılıp soğutularak beyazlatılan şekerin birlikte yoğrulup çekilmesiyle yapılan lifli helva; küp, silindir ya da dilim biçiminde kesilir.",
+      "registration": {
+        "no": 388,
+        "date": "2018-10-17",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "yemek.com",
@@ -292,6 +310,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kuzu, tuğla örülü yaklaşık 180 cm derinlikteki kuyuda, çam çırasıyla kızdırılan duvarların sıcağında ve alttaki su kabının buharında yaklaşık üç saat pişirilir. Yeniden ısıtılmaz; taze olarak, çoğunlukla öğle saatlerinde satılır.",
+      "registration": {
+        "no": 197,
+        "date": "2016-07-28",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -308,6 +331,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Ekşi mayalı, çok ince açılan hamurun içine soğan ve baharatla yoğrulmuş çiğ dana kıyması konup yarım ay biçiminde kapatılır; meşe odunlu taş fırında birkaç dakikada pişirilip üzerine tereyağı sürülür.",
+      "registration": {
+        "no": 378,
+        "date": "2018-08-15",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -324,6 +352,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Yörede yetişen siyah hindinin haşlanıp didiklenen eti, sacda pişirilip kesilen yufka ve dövülmüş cevizle kat kat dizilir, hindi suyuyla ıslatılıp fırınlanır, üzerine eritilmiş tereyağı gezdirilir.",
+      "registration": {
+        "no": 440,
+        "date": "2019-06-26",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "yemek.com",
@@ -339,6 +372,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Elle parçalanan Kastamonu simidi incik kemiği suyuyla ıslatılır, üzerine sarımsaklı yoğurt ve kendi yağında kavrulmuş kıyma konur; isteğe göre tereyağı gezdirilir.",
+      "registration": {
+        "no": 474,
+        "date": "2019-12-16",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "yemek.com",
@@ -354,6 +392,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Ekmekten sert bir hamurdan halka yapılıp pekmezli suda haşlandıktan sonra fırınlanan susamsız simit; pekmez sayesinde birkaç gün bayatlamaz. Tiridin de ana malzemesidir.",
+      "registration": {
+        "no": 435,
+        "date": "2019-06-21",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "CNN Türk",
@@ -369,6 +412,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Tosya'da Devrez Çayı vadisindeki köylerde yetişen yerel Sarıkılçık çeltiğinden elde edilen orta taneli, kısa ve tombul pirinç; amiloz oranı düşüktür. Yaklaşık 900 hektarda ekilir.",
+      "registration": {
+        "no": 230,
+        "date": "2017-11-08",
+        "group": "Diğer ürünler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Yeni Birlik Gazetesi"
@@ -382,6 +430,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Tavuk, soğan, un ve tereyağıyla pişirilip doğadan toplanan kızamık (Berberis vulgaris) meyvesinden yapılan ekşiyle koyu renk ve tat verilen kış çorbası; yörede ağa çorbası diye de anılır.",
+      "registration": {
+        "no": 319,
+        "date": "2017-12-29",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "NTV"
@@ -395,6 +448,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Siyez bulguru tereyağında kavrulmuş soğan ve salçayla az suyla pişirilir; ısırgan, ebegümeci, dereotu, nane ve asma yaprağı gibi yeşillikler katılır, sunarken üzerine ekşi ayran eklenir.",
+      "registration": {
+        "no": 892,
+        "date": "2021-09-17",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Kastamonu Gazetesi",

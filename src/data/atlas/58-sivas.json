@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 58,
-  "updatedOn": "2026-12-21",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
   "places": [
     {
@@ -308,6 +308,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Yağlı dana kıyması yalnızca tuzla yoğrulur; soğan, baharat ya da ekmek içi girmez. Harç soğukta dinlendirilip ince, yassı parçalar hâlinde közde pişirilir; pide, közlenmiş biber ve domatesle verilir.",
+      "registration": {
+        "no": 140,
+        "date": "2011-01-31",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "yemek.com",
@@ -322,6 +327,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Un, su, maya ve tuzla yoğrulan hamur, araya katı yağ konarak defalarca açılıp katlanır; üstü çizilip yumurta sarısı sürülür, taş fırında pişirilir. Dışı gevrek, içi kat kat ayrılan tuzlu bir çörektir; fırınlarda sabah kahvaltısı için yapılır.",
+      "registration": {
+        "no": 402,
+        "date": "2018-12-26",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -336,6 +346,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Önceden haşlanıp didiklenen et, nohut ve Besni üzümüyle pişirilen, tereyağlı ve baharatlı pirinç pilavı. Divriği'de düğün ve bayram sofralarında yapılır; üzüm hoşafıyla verilir.",
+      "registration": {
+        "no": 564,
+        "date": "2020-10-09",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -351,6 +366,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Temizlenen kuzu ya da koyun kellesi ağzı kapatılmış tepside taş fırında saatlerce pişirilir. Özellikle soğuk havalarda sabah erken saatlerde, sıcak pide ya da lavaşla yenir. Coğrafi işaret tescilini 2026'da aldı.",
+      "registration": {
+        "no": 1818,
+        "date": "2026-02-06",
+        "group": "İşlenmiş ve işlenmemiş et ürünleri"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Haber Kenti",
@@ -405,6 +425,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Pancar bitkisinin saplarından kurulan, Sivas'a özgü turşu; köfte gibi et yemeklerinin yanında yenir. Gitmeden bakılmalı.",
+      "registration": {
+        "no": 492,
+        "date": "2020-03-12",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "NTV",
@@ -419,6 +444,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Tecer Dağı çevresinde otlayan sığırların sırt etinden yapılır: et bir gün önceden yöreye özgü sosla dinlendirilir, ince yapraklar hâlinde şişe dizilip yavaşça dönerek pişirilir. Gitmeden bakılmalı.",
+      "registration": {
+        "no": 503,
+        "date": "2020-07-14",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Ekonomist"
@@ -432,6 +462,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Gemerek'te yaklaşık 1.200 metrede yetişen gilaburunun nohut iriliğindeki kırmızı meyvesi; ekim-aralıkta elle toplanır. Taze meyve acı olduğundan bir ay kadar tuzlu suda bekletilir, sonra sıkılıp suyla seyreltilerek içilir. Gitmeden bakılmalı.",
+      "registration": {
+        "no": 241,
+        "date": "2017-11-23",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -445,6 +480,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Gürün'ün beyaz dutundan katkısız yapılır: dut sıkılır, suyu bakır kazanda köpüğü alınarak kaynatılır, tepsilerde birkaç gün güneşte koyulaştırılıp süzülür. Koyu kahverengidir. Gitmeden bakılmalı.",
+      "registration": {
+        "no": 906,
+        "date": "2021-09-30",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"

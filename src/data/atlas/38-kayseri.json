@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 38,
-  "updatedOn": "2026-12-21",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
   "places": [
     {
@@ -319,6 +319,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Tescilli (mahreç) mantı: hamur küçük karelere kesilir, soğanlı dana kıymasıyla bohça biçiminde kapatılır; bir kaşığa kırk tane sığacak kadar küçük yapılır. Haşlanıp sarımsaklı yoğurt ve tereyağında kızdırılmış salçayla yenir.",
+      "registration": {
+        "no": 113,
+        "date": "2009-06-10",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -333,6 +338,14 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Tescilli (mahreç) et ürünü: dana etinin büyük parçaları tuzlanır, preslenir ve açık havada kurutulur; sonra çemenotu tohumu, sarımsak ve baharatla yapılan çemene bulanır. 2026 Martı'nda AB coğrafi işareti de aldı.",
+      "registration": {
+        "no": 36,
+        "date": "2002-06-25",
+        "group": "İşlenmiş ve işlenmemiş et ürünleri"
+      },
+      "badges": [
+        "ab-tescil"
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -347,6 +360,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Tescilli (mahreç) sucuk: az yağlı sığır eti ve iç yağı bol sarımsak, kırmızı biber, karabiber ve yenibaharla yoğrulur, doğal bağırsağa doldurulup parmak boğumlarıyla asılır ve birkaç gün kurutulur. Gitmeden bakılmalı.",
+      "registration": {
+        "no": 35,
+        "date": "2002-06-25",
+        "group": "İşlenmiş ve işlenmemiş et ürünleri"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -360,6 +378,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Tescilli (mahreç) yemek: yoğurtlu mayalı hamurdan pişirilen ince şebitler kıymalı, domatesli, biberli harçla kat kat dizilir; dilimlenip sarımsaklı yoğurtla yenir.",
+      "registration": {
+        "no": 800,
+        "date": "2021-07-12",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -374,6 +397,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Tescilli (mahreç) tatlı: pekmez, tahin, ceviz ve unla yoğrulan hamur tepsiye bastırılıp fırınlanır, üzerine pekmezli şerbet dökülür. Bayram, düğün ve misafir sofralarında yapılır.",
+      "registration": {
+        "no": 951,
+        "date": "2021-11-22",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -388,6 +416,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Tescilli (mahreç) pide: koyun eti iki bıçakla ince kıyılıp soğan, biber ve maydanozla karıştırılır, açılmış hamura yayılıp taş fırında kısa sürede pişirilir. Adı, kıyma sırasında yumuşayan yağdan gelir.",
+      "registration": {
+        "no": 110,
+        "date": "2009-03-26",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -402,6 +435,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Tescilli (mahreç) kebap: kuzu kuşbaşı ve pirzola, kuyruk yağı, domates, biber ve sarımsakla bakır tepsiye dizilir, taş fırının serin kısmında saatlerce pişirilir. Ramazanda iftar sofralarında sık yapılır.",
+      "registration": {
+        "no": 1064,
+        "date": "2022-04-06",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -416,6 +454,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Tescilli (mahreç) çorba: irmik ve bulgurdan nohut büyüklüğünde köfteler kuzu eti, nohut ve yeşil mercimekle pişirilir; nane ve limonla sunulur. Adının kâsesinin ağırlığından geldiği anlatılır.",
+      "registration": {
+        "no": 950,
+        "date": "2021-11-22",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -430,6 +473,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Mart 2026'da tescil edilen (mahreç) yemek: sığırın kuyruk sokumundaki boğumlar (pöç) toprak çanağa dizilir, kubbeli taş fırında meşe közünde saatlerce, kendi suyunda pişirilir.",
+      "registration": {
+        "no": 1835,
+        "date": "2026-03-31",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "yemek.com",
@@ -444,6 +492,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Tescilli (menşe adı) meyve: eylül-ekimde toplanan kırmızı taneler suyla bidonlarda yaklaşık bir ay bekletilir, sonra sıkılıp suyu içilir. Tadı acı ve ekşidir. Akkışla gilaburusu ayrıca tescillidir.",
+      "registration": {
+        "no": 389,
+        "date": "2018-10-22",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "DHA",
@@ -458,6 +511,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Tescilli (mahreç) şekerleme: ipe dizilmiş cevizler unla koyulaştırılmış beyaz üzüm şırasına üç kez batırılıp güneşte kurutulur. Adını kedi bacağını andıran biçiminden alır. Gitmeden bakılmalı.",
+      "registration": {
+        "no": 561,
+        "date": "2020-10-08",
+        "group": "Çikolata, şekerleme ve türevi ürünler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -471,6 +529,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Tescilli (menşe adı) çerezlik kabak çekirdeği: Tomarza ve köylerinde volkanik tüflü kıraç topraklarda yetiştirilir, hasattan sonra güneşte kurutulur. Gitmeden bakılmalı.",
+      "registration": {
+        "no": 185,
+        "date": "2014-09-23",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -484,6 +547,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Tescilli (menşe adı) patlıcan: Kocasinan'da Yamula Barajı çevresinde yetişir; açık mor, beyaz çizgili, az çekirdekli ve acılıksızdır. Temmuz sonundan ekime dek toplanır. Gitmeden bakılmalı.",
+      "registration": {
+        "no": 138,
+        "date": "2010-02-25",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"

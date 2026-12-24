@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 35,
-  "updatedOn": "2026-12-14",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
   "places": [
     {
@@ -282,6 +282,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Un, su ve tuzla yoğrulan hamurun yağlanıp çok ince açılması ve rulo hâlinde sarılmasıyla katlanan, fırında üstü kızarana dek pişen hamur işi; kahvaltıda haşlanmış yumurta ve çayla yenir. 1492'den sonra gelen Sefarad Yahudilerinin getirdiği aktarılır.",
+      "registration": {
+        "no": 268,
+        "date": "2017-12-08",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -297,10 +302,16 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Uçları bükülmeden birleştirilen halka hamurun sıcak üzüm pekmezi şerbetine batırılıp bol kavrulmuş susama bulanması ve yüksek ısıda fırınlanmasıyla yapılan simit; dışı çıtır, içi yumuşaktır.",
+      "registration": {
+        "no": 905,
+        "date": "2021-09-28",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "İzmir İl Kültür ve Turizm Müdürlüğü",
-        "YouTube: Oğuz Yenihayat"
+        "YouTube: Oğuz Yenihayat",
+        "Türk Patent Coğrafi İşaretler Portalı"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -311,6 +322,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kumru kuşunu andıran biçimli, nohut mayalı ve bol susamlı ekmeğin arasına geleneksel olarak tulum peyniri, domates ve sivri biber; sıcak türünde ızgara sucuk ve salam konarak yapılan sandviç.",
+      "registration": {
+        "no": 262,
+        "date": "2017-12-07",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Yeni Asır",
@@ -327,6 +343,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Mayalı hamurun halka biçiminde ayçiçek yağında kızartılıp kısa süre limonlu şerbete batırılmasıyla yapılan tatlı; bir gün içinde çıtırlığını yitirdiği için taze yenir.",
+      "registration": {
+        "no": 210,
+        "date": "2017-03-21",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -341,6 +362,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "İrmik, şeker ve yoğurt ya da sütle hazırlanan hamurun tepside pişirilip şerbetlendiği tatlı; her dilimin üstüne badem ya da yer fıstığı konur, isteğe göre kaymakla sunulur.",
+      "registration": {
+        "no": 205,
+        "date": "2016-12-23",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "İzmir İl Kültür ve Turizm Müdürlüğü",
@@ -356,6 +382,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Dana ya da düve kıymasının irmik, tuz, kimyon, karabiber ve kekikle yoğrulup silindir biçiminde kesildiği, soğukta dinlendirildikten sonra mangalda pişirilen köfte; kalaylı bakır tabakta, tereyağlı ve tatlı biberli ekmekle sunulur.",
+      "registration": {
+        "no": 720,
+        "date": "2021-04-12",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "İzmir İl Kültür ve Turizm Müdürlüğü",
@@ -371,11 +402,17 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "İki kez çekilip yalnızca tuzla dinlendirilen dana kıymasının kalın şişlere sarılıp odun ya da kömür ateşinde pişirildiği köfte; tereyağında çevrilip domates sosu, maydanoz ve tercihen koyun yoğurduyla sunulur.",
+      "registration": {
+        "no": 671,
+        "date": "2021-02-12",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Yeni Asır",
         "Aydınlık",
-        "YouTube: Hatay Sandık İçi"
+        "YouTube: Hatay Sandık İçi",
+        "Türk Patent Coğrafi İşaretler Portalı"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -386,6 +423,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Zeytinyağında uzun süre yumuşatılan soğana sivri biber ve domates eklenip yumurtanın sarısı akışkan kalacak biçimde tavada pişirildiği menemen; tescil belgesine göre soğanlı yapılır ve sulu sunulur.",
+      "registration": {
+        "no": 1546,
+        "date": "2024-02-26",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Diken",
@@ -400,6 +442,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Urla, Çeşme, Karaburun ve Balçova'yı kapsayan yarımadada yetişen, kasımdan nisana erken hasat edilen yeşil enginar; silindir biçimli başı ve morumsu değil beyazımsı dibiyle öbür çeşitlerden ayrılır, taze tüketilir.",
+      "registration": {
+        "no": 245,
+        "date": "2017-11-24",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "İzmir İl Kültür ve Turizm Müdürlüğü",
@@ -414,6 +461,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Ödemiş'in Bozdağ köylerinde doğal yetişen akkoza, tekkoza ve karaaşı kestanelerinden yapılan şekerleme; tanelerinin iri, parlak ve kırılmamış olması aranır.",
+      "registration": {
+        "no": 28,
+        "date": "2000-11-22",
+        "group": "Çikolata, şekerleme ve türevi ürünler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "İzmir İl Kültür ve Turizm Müdürlüğü"

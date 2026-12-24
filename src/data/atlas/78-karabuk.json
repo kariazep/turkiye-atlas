@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 78,
-  "updatedOn": "2026-12-14",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
   "places": [
     {
@@ -194,6 +194,14 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "İlçeye adını veren safran çiğdeminin elle toplanıp kurutulan tepecikleri; çiçekler ekim-kasımda açar. 2024'te AB'de de korumalı menşe adı oldu, 2023 üretimi yalnızca 35 kg idi.",
+      "registration": {
+        "no": 144,
+        "date": "2011-03-18",
+        "group": "Yiyecekler için çeşni / lezzet vericiler, soslar ve tuz"
+      },
+      "badges": [
+        "ab-tescil"
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "NTV",
@@ -208,6 +216,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Şeker, nişasta ve suyun bakır kazanlarda saatlerce kaynatılmasıyla yapılan, hindistan ceviziyle kaplanan lokum; safranlı, güllü, sakızlı ve fındıklı çeşitleri vardır. Bütün üretim ilçe sınırları içinde yapılmalıdır.",
+      "registration": {
+        "no": 183,
+        "date": "2014-07-15",
+        "group": "Çikolata, şekerleme ve türevi ürünler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -223,6 +236,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Un, safran ve badem, fındık, yer fıstığı gibi kuruyemişlerle yapılan çıtır, kurutulmuş atıştırmalık; eski yolluk peksimetlerinden esinlenir ve aylarca bozulmadan saklanır.",
+      "registration": {
+        "no": 639,
+        "date": "2020-12-30",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "CNN Türk"
@@ -236,6 +254,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Eflani'de serbest dolaşarak beslenen siyah hindinin bütün olarak haşlanması, mayasız sac yufkalarının yağlı suyuna bandırılıp tepsiye dizilmesi ve üzerine didiklenmiş et konmasıyla yapılan tören yemeği.",
+      "registration": {
+        "no": 304,
+        "date": "2017-12-22",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Türk Patent tescil belgesi",
@@ -250,6 +273,14 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Yenice ormanlarındaki gümüşi ıhlamur ve Kafkas ıhlamuru çiçeklerinden arıların topladığı bal. Kasım 2025'te Türkiye'nin AB'de tescil edilen 43. coğrafi işaretli ürünü oldu.",
+      "registration": {
+        "no": 1456,
+        "date": "2023-08-22",
+        "group": "Bal"
+      },
+      "badges": [
+        "ab-tescil"
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Türk Patent haberi",
@@ -264,6 +295,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Atadan kalma tohumla yetiştirilen, iri, dilimli görünüşlü, ince kabuklu ve kokusu güçlü yerel domates; hasat temmuz sonunda başlar.",
+      "registration": {
+        "no": 1195,
+        "date": "2022-08-18",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "TRT Haber",
@@ -278,6 +314,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Safranbolu'da yetişen yuvarlak taneli, ince kabuklu, az çekirdekli ve tatlı sofralık üzüm; çoban, pembe ve misket çavuşu gibi türleri vardır.",
+      "registration": {
+        "no": 1302,
+        "date": "2022-12-26",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "TRT Haber",

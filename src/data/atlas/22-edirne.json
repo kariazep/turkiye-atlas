@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 22,
-  "updatedOn": "2026-12-21",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
   "places": [
     {
@@ -329,6 +329,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Zarı ve damarları alınan dana ciğeri çok ince dilimlenip una bulanır, kızgın ayçiçek yağında kısa sürede kızartılır; dışı çıtır, içi yumuşak olur. Yanında kızartılmış kuru Karaağaç biberi verilir. 2010'da tescillendi.",
+      "registration": {
+        "no": 128,
+        "date": "2010-02-25",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -344,6 +349,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Doğranmış kuzu ciğeri pirinç, soğan, kuş üzümü, dolmalık fıstık ve baharatla karıştırılır, kuzunun karın zarına sarılıp fırında kızarana dek pişirilir; sıcak yenir. Yapan usta azdır. 2022'de tescillendi.",
+      "registration": {
+        "no": 1186,
+        "date": "2022-08-03",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "TRT Haber"
@@ -357,6 +367,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "İlde toplanan inek, koyun ya da keçi sütünden, yalnızca maya ve tuzla yapılan beyaz peynir; salamura ve kuru tuzlamadan sonra en az 90 gün soğukta olgunlaşır. Dikdörtgen kalıplı, kremamsı dokuludur; kahvaltıların temelidir.",
+      "registration": {
+        "no": 93,
+        "date": "2007-10-23",
+        "group": "Peynirler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Habertürk"
@@ -370,6 +385,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kabuğu soyulup ince öğütülen badem şekerle yoğrulur, dinlendirildikten sonra silindir biçiminde kesilir; katkı maddesi kullanılmaz. Saray mutfağına dayandığı anlatılır; bedesten ve arasta dükkânlarında satılır. 2021'de tescillendi.",
+      "registration": {
+        "no": 656,
+        "date": "2021-01-25",
+        "group": "Çikolata, şekerleme ve türevi ürünler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -385,6 +405,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Şeker şurubuna çırpılmış yumurta akı ve baharatlar katılarak yapılan beyaz helva; Osmanlı'da şifa için yenildiği anlatılır. Sade ya da süte karıştırılarak tüketilir. 2021'de tescillendi.",
+      "registration": {
+        "no": 643,
+        "date": "2021-01-06",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "CNN Türk",
@@ -399,6 +424,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Yalnızca yöre sığırının kol, döş ve kaburga etinden, bayat ekmek, soğan ve baharatla iki kez çekilip elle şekillendirilen köfte; ızgarada sürekli çevrilerek pişirilir, koyun eti katılmaz. Eylül 2025'te tescillendi.",
+      "registration": {
+        "no": 1777,
+        "date": "2025-09-22",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Son Dakika"
@@ -412,6 +442,14 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Meriç kıyısındaki İpsala Ovası'nın tuzlu, alüvyonlu topraklarında yetişen, uzun, camsı ve mat taneli beyaz pirinç; pişince tanesi dağılmaz. 2016'da menşe adıyla tescillendi, 2025'te AB'de de koruma aldı.",
+      "registration": {
+        "no": 196,
+        "date": "2016-05-02",
+        "group": "Diğer ürünler"
+      },
+      "badges": [
+        "ab-tescil"
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Gazete Vatan",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 75,
-  "updatedOn": "2026-12-14",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
   "places": [
     {
@@ -170,6 +170,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Yazı yaylada otlayan, sonbaharda tahılla beslenen kazlar kış başında kesilir, tuzlanıp dondurucu soğukta günlerce kurutulur. Haşlanıp tandırda ya da fırında kendi yağıyla pişirilir, yağlı bulgur pilavıyla yenir.",
+      "registration": {
+        "no": 1008,
+        "date": "2022-01-24",
+        "group": "İşlenmiş ve işlenmemiş et ürünleri"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -185,6 +190,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Hanak'ta yalnızca haziran-eylül arası sağılan sütten yapılır; teleme sıcak peynir suyunda yoğrulup halka halka çekilerek ince tellere ayrılır, kaya tuzuyla hazırlanan salamurada bekletilir.",
+      "registration": {
+        "no": 1563,
+        "date": "2024-03-25",
+        "group": "Peynirler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -199,6 +209,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Kafkas arılarının Ardahan yaylalarındaki çok çeşitli bitkinin çiçeğinden topladığı, açık ve parlak renkli bal.",
+      "registration": {
+        "no": 213,
+        "date": "2017-06-01",
+        "group": "Bal"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "SERKA (Serhat Kalkınma Ajansı)",
@@ -215,6 +230,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Yalnızca Posof'ta yetişen, kabuğu gibi eti de kırmızı olan yerel elma; mevsiminde satılır.",
+      "registration": {
+        "no": 429,
+        "date": "2019-04-22",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Hürriyet",
@@ -231,6 +251,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Posof'un ilin geri kalanından ılıman ikliminde yetişen iri, beyaz, parlak fasulye; çabuk pişer ve pişerken kabuğunu atmaz. Yörede kuru ve taze fasulye yemeklerinde kullanılır.",
+      "registration": {
+        "no": 609,
+        "date": "2020-11-23",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Slow Food Lezzet Arşivi",
@@ -245,6 +270,10 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Yörede yüzyıllardır ekilen, unutulmaya yüz tutmuşken üretimi yeniden desteklenen eski bir buğday; taneleri sert ve ovaldir, yerel ekmek ve pilavlarda kullanılır.",
+      "registration": {
+        "no": 1537,
+        "date": "2024-02-07"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "NTV",

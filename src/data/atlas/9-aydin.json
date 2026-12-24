@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 9,
-  "updatedOn": "2026-12-14",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
   "places": [
     {
@@ -263,6 +263,14 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Büyük Menderes havzasında yetişen Sarılop çeşidi incir; olgunlaşınca kendiliğinden düşen meyve güneşte kurutulur, kabuğu kehribar sarısı, içi koyu pembedir. Taze ve kuru yenir; AB'de de korumalı menşe adıdır.",
+      "registration": {
+        "no": 90,
+        "date": "2007-08-20",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
+      "badges": [
+        "ab-tescil"
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -277,6 +285,14 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Nazilli, Köşk, Sultanhisar, Bozdoğan ve Yenipazar'ın dağ köylerinde yetişen, ince ve parlak kahverengi kabuklu, kolay soyulan kestane. Ekim sonu ile kasım arasında toplanır; haşlanır, közlenir, kestane şekerinde kullanılır.",
+      "registration": {
+        "no": 180,
+        "date": "2013-12-30",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
+      "badges": [
+        "ab-tescil"
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -291,6 +307,14 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Memecik zeytininden, çoğunlukla soğuk sıkımla elde edilen meyvemsi zeytinyağı; belirgin acılığı ve boğazda bıraktığı yakıcılıkla tanınır. Yağlık zeytin kasım-aralıkta toplanır; 2024'te AB'de de menşe adı aldı.",
+      "registration": {
+        "no": 535,
+        "date": "2020-09-17",
+        "group": "Tereyağı dâhil katı ve sıvı yağlar"
+      },
+      "badges": [
+        "ab-tescil"
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -305,6 +329,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Denizden yaklaşık 120 km içerideki Kuyucak'ta yetişen Washington Navel portakalı; kalınca kabuğu sayesinde sulu ve aromatik kalır. Kasım sonundan aralık ortasına dek elle toplanır.",
+      "registration": {
+        "no": 1487,
+        "date": "2023-10-18",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -319,6 +348,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Elle yoğrulan hamurdan, odunlu taş fırında birkaç dakikada pişirilen kalın kenarlı pide; kıymalı ve yumurtalı peynirli olanları kayık biçimli, kıymalı yuvarlağına Nazilli gülü denir. Tahinli olanı tatlı olarak yenir.",
+      "registration": {
+        "no": 594,
+        "date": "2020-11-18",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -334,6 +368,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Havada çevrilerek açılan hamurla odunlu taş fırında yapılan pide; yumurtalı peynirli ve tahinli olanları üzerine manda kaymağı konarak sunulur, kıymalı olanına tereyağı sürülür.",
+      "registration": {
+        "no": 1651,
+        "date": "2024-10-23",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -350,6 +389,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Zeytin ya da şeftali odunuyla ısıtılan taş fırında pişen uzun, oval pide; kıymalı, peynirli ve tahinli çeşitleri kapalı ya da kesik biçimde yapılır, fırından çıkınca tereyağı sürülür.",
+      "registration": {
+        "no": 1637,
+        "date": "2024-09-05",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -365,6 +409,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "İçine taş fırında kavrulmuş kıyma ile maydanozlu, yumurtalı çökelek karışımı konan, kalın kenarlı oval pide; meşe odunlu taş fırında pişer, kenarlarına eritilmiş tereyağı sürülüp dilimlenerek sıcak sunulur.",
+      "registration": {
+        "no": 1248,
+        "date": "2022-10-31",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -380,6 +429,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Hamuru çok ince açılan Karacasu pidesi kuşbaşılı, kıymalı, yumurtalı ya da kaşarlı yapılır ve fırında pişirilir.",
+      "registration": {
+        "no": 536,
+        "date": "2020-09-17",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "NTV",
@@ -394,6 +448,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Çine meralarında beslenen genç erkek sığırın döş ya da kol etinden, yalnızca hayvanın kendi yağı, soğan, tuz ve kimyonla yoğrulan küçük köfte; alevsiz kor üzerinde birkaç dakikada pişirilir, baharat ayrıca verilir.",
+      "registration": {
+        "no": 397,
+        "date": "2018-11-29",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -409,6 +468,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Haşlanıp zeytinyağında kızartılan köy tavuğu, salçalı domates sosunda koruk ekşisiyle pişirilir ve dinlendirildikten sonra sıcak sunulur. Ekşisi yöredeki yediveren üzümünün korukundan yapılır.",
+      "registration": {
+        "no": 607,
+        "date": "2020-11-23",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -423,6 +487,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Efeler'in Dalama mahallesinde süt kuzusu ya da oğlağın, saatlerce odunla ısıtılan taş kuyu tandırda ağzı kapatılarak yaklaşık bir buçuk saat pişirilmesiyle yapılır; sos ve baharat konmaz, tandır pidesi üzerinde sunulur.",
+      "registration": {
+        "no": 225,
+        "date": "2017-11-01",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
