@@ -3,6 +3,7 @@
 //   - http://, https:// ve dizgi başındaki protokolsüz (//sunucu) adresler yalnızca izin listesindeyse geçer (scripts/lib/offline-check.mjs);
 //     kaynak kütüğündeki ve kayıtların links alanındaki adresler de birebir aynıysa izinlidir (veri bağlantısı);
 //   - başka uygulamayı açan şemalardan (intent:, market:, tel: …) yalnızca geo:, o da src/lib/maps.ts'in ürettiği biçimde geçer;
+//     uygulamanın kendi şemasından yalnızca widget öneki, tek başına bir dizgi olarak geçer;
 //   - ağ API'leri (fetch, XMLHttpRequest, WebSocket, navigator.sendBeacon, EventSource, RTCPeerConnection) gerekçeli izin yoksa ihlaldir;
 //   - CSS'te uzak url() ve HTML'de uzak src/href ihlaldir; yazı tipleri ve görseller yerelden gelmelidir.
 // Ayrıca uygulama kodunu (src/ testler hariç, capacitor.config.ts, index.html) tarar: ağ API'si ve izinli API geçişlerinin dayanağı olan
