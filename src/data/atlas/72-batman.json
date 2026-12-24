@@ -2,7 +2,9 @@
   "schemaVersion": 2,
   "province": 72,
   "updatedOn": "2026-12-24",
-  "contentLevel": 1,
+  "contentLevel": 2,
+  "tagline": "Büyük bölümü su altında kalan eski Hasankeyf'i, taşınan anıtları ve Sason balıyla bilinir.",
+  "intro": "Batman gezisinin merkezinde Hasankeyf vardır. Ilısu Barajı 2019'da su tutunca eski kentin büyük bölümü sular altında kaldı; Zeynel Bey Türbesi ile Er-Rızk Camii gibi yapılar yeni yerleşime taşındı. Bugün kale, müze ve tekne turu bir arada gezilir. Beşiri'de onarılmış bir Süryani manastırı, Kozluk'ta iki eski cami, merkezde Başur Höyük'ün oyun taşlarını sergileyen müze vardır. Sofrada şam böreği ve piçik, ilçelerden gelen bal, çilek, üzüm, domates ve sarımsak yer alır.",
   "whenToGo": "Nisan, mayıs ve ekim gezmek için ılımandır. Haziran, temmuz, ağustos ve eylül sıcak geçer.",
   "bestMonths": [
     4,
@@ -17,6 +19,8 @@
       "kind": "kale",
       "lat": 37.71062,
       "lon": 41.40889,
+      "hook": "Bir kısmı baraj suyunda kaldı; gezilen üst bölümün gün batımı manzarası övülür.",
+      "priority": "mutlaka",
       "why": "Dicle'ye bakan yüksek kaya kütlesinin üstündeki kalede Ulu Cami ve Büyük Saray kalıntıları bulunur. 2012'den beri kapalı olan kale 2021'de yeniden açıldı; 2025 sonunda yamaçtaki 10 kaya oyma mağara onarılıp gezilir hâle getirildi.",
       "fee": "ucretli",
       "museumCard": true,
@@ -41,6 +45,8 @@
       "kind": "muze",
       "lat": 37.72702,
       "lon": 41.42921,
+      "hook": "Buluntuların yanında dioramalar, mum heykeller ve bir bilim merkezi de vardır.",
+      "priority": "mutlaka",
       "why": "Yeni Hasankeyf'teki müzede Paleolitik Çağ'dan Osmanlı'ya uzanan 4.000'i aşkın eser 14 salonda sergilenir. Çevresindeki parka baraj nedeniyle eski kentten taşınan türbe, minare ve kapılar yerleştirildi.",
       "fee": "ucretli",
       "museumCard": true,
@@ -61,6 +67,8 @@
       "kind": "turbe",
       "lat": 37.72499,
       "lon": 41.42267,
+      "hook": "Dış duvarında kûfi yazıyla Allah, Muhammed, Ahmet ve Ali adları okunur.",
+      "priority": "vakit-varsa",
       "why": "Uzun Hasan'ın 1473 Otlukbeli Savaşı'nda ölen oğlu Zeynel Bey için yapılan, dışı yuvarlak, içi sekizgen, sırlı tuğla ve çinili kümbet. Orta Asya geleneğindeki planıyla Anadolu'da eşsiz sayılır; 1.100 tonluk yapı 2017'de yeni yerine taşındı.",
       "ids": {
         "osm": "way/620821090",
@@ -74,7 +82,7 @@
         "Wikidata",
         "OpenStreetMap"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "72-er-rizk-camii",
@@ -83,6 +91,8 @@
       "kind": "cami",
       "lat": 37.72643,
       "lon": 41.42649,
+      "hook": "Minaresinin çift yolu vardır; çıkan ile inen birbirini görmez.",
+      "priority": "vakit-varsa",
       "why": "Eyyubi meliki Süleyman'ın 1409'da yaptırdığı caminin taş bezemeli minaresi önce, 1.700 tonluk gövdesi Aralık 2019'da yaklaşık 3 km taşınarak Kültür Parkı'na yerleştirildi; eski kentten taşınan son eser oldu.",
       "ids": {
         "osm": "way/756844219",
@@ -104,7 +114,10 @@
       "kind": "baraj",
       "lat": 37.72702,
       "lon": 41.42921,
+      "hook": "Yol üstünde koylar ve delikli mağara vardır; gün batımı da sudan izlenebilir.",
+      "priority": "vakit-varsa",
       "why": "Müze yanındaki iskeleden kalkan yaklaşık bir saatlik turlarda baraj gölüne gömülen eski yerleşimin üstünden geçilir; kale, kanyonlar ve kıyıdaki mağaralar sudan görülür. Turlar özellikle yaz aylarında yoğundur.",
+      "duration": "1sa",
       "sources": [
         "Daily Sabah",
         "Gazete Vatan",
@@ -120,15 +133,20 @@
       "kind": "muze",
       "lat": 37.89887,
       "lon": 41.14107,
+      "hook": "Oyun takımında domuz, köpek ve piramit biçimli parçalar vardır.",
+      "priority": "vakit-varsa",
       "why": "2010'da kültür merkezi binasında açılan arkeoloji müzesinde bölgedeki höyük kazılarından çıkan eserler sergilenir. En çok ilgi gören parçası Başur Höyük'ten çıkan 49 parçalı oyun taşları setidir.",
       "fee": "ucretsiz",
+      "kids": "uygun",
+      "access": "uygun",
       "sources": [
         "Küre Ansiklopedi",
         "etstur Let's Go",
         "goturkiye.com",
         "Wikidata",
         "OpenStreetMap",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Kültür ve Turizm Bakanlığı (turkishmuseums.com)"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -139,6 +157,8 @@
       "kind": "kilise",
       "lat": 37.88113,
       "lon": 41.2813,
+      "hook": "Süryanilerin kutsal saydığı yapı, Turabdin bölgesinin kuzeyindedir.",
+      "priority": "vakit-varsa",
       "why": "Kıra Dağı eteğindeki Ayrancı köyünde Süryanilerin 5. yüzyılda kurduğu iki katlı manastır, üç etaplık onarımın ardından Haziran 2025'te törenle ziyarete açıldı.",
       "fee": "ucretsiz",
       "ids": {
@@ -150,7 +170,8 @@
         "goturkiye.com",
         "Wikidata",
         "OpenStreetMap",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Aydınlık"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -161,6 +182,8 @@
       "kind": "cami",
       "lat": 38.19507,
       "lon": 41.48775,
+      "hook": "Süsü azdır; yörenin taş mimarisini sade bir yapıda gösterir.",
+      "priority": "vakit-varsa",
       "why": "Sason beyinin oğlu Hızır Bey'in 1512'de yaptırdığı cami Kozluk'un en büyük camisidir ve bugün de ibadete açıktır.",
       "sources": [
         "Haber7",
@@ -179,6 +202,8 @@
       "kind": "cami",
       "lat": 38.19356,
       "lon": 41.49047,
+      "hook": "Minaresinin merdivenlerinden biri 100, öteki 99 basamaklıdır.",
+      "priority": "vakit-varsa",
       "why": "Yapım tarihi bilinmeyen cami 1705'te Garzan aşiretinden İbrahim Bey'in onarımıyla bugünkü hâlini aldı. Geometrik motifli, kitabe kuşaklı minaresi ve iki ayrı merdiveni ilgi çeker.",
       "ids": {
         "osm": "way/688092756",
@@ -200,6 +225,8 @@
       "kind": "turbe",
       "lat": 37.60468,
       "lon": 41.56731,
+      "hook": "Eylüldeki anmada kurban kesilir, sofra kurulur; ağaçlara dilek bezi bağlanır.",
+      "priority": "meraklisina",
       "why": "Gercüş'ün Vergili (Becirman) köyündeki türbe, Hz. Muhammed'in soyundan geldiği kabul edilen Seyyid Bilal'e atfedilir; ilçenin başlıca inanç turizmi noktasıdır ve eylülde anma düzenlenir.",
       "ids": {
         "osm": "way/93869280"
@@ -208,7 +235,8 @@
         "etstur Let's Go",
         "Küre Ansiklopedi",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "DergiPark (akademik makale)"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -219,6 +247,8 @@
       "kind": "gol",
       "lat": 37.5769,
       "lon": 41.34575,
+      "hook": "Suyu 348 hektar araziyi sular; kıyısı ailece vakit geçirmek için önerilir.",
+      "priority": "vakit-varsa",
       "why": "Gercüş'e yaklaşık 8 km uzaklıktaki sulama göletinin kıyısı mesire alanı olarak düzenlendi; piknik, yürüyüş ve balık tutmak için gidilir, ilkbaharda çevresi yeşillenir.",
       "ids": {
         "osm": "way/172270097"
@@ -240,19 +270,34 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Hamuru yaklaşık 10 santim çapında açılır; harcına yenibahar da girer.",
+      "priority": "mutlaka",
       "description": "Un, yumurta, yoğurt ve yağla yoğrulan hamur küçük yuvarlaklar hâlinde açılır, soğan ve maydanozla kavrulmuş baharatlı kıyma konup yarım ay biçiminde kapatılır ve tavada iki yüzü kızartılır.",
+      "ingredients": [
+        "Un",
+        "Yumurta, yoğurt",
+        "Az yağlı kıyma",
+        "Soğan, maydanoz, pul biber",
+        "Karabiber, yenibahar, tuz",
+        "Sıvı yağ"
+      ],
+      "origin": "Güneydoğu Anadolu'da uzun yıllardır yapılan bir börektir. Hazırlanışı yöreden yöreye değişir; tescilli olan, Batman'daki yapılışıdır.",
+      "howEaten": "Kızarınca kâğıt havluda fazla yağı süzülür, sonra servis edilir.",
       "registration": {
         "no": 302,
         "date": "2017-12-27",
+        "holder": "Batman İl Kültür ve Turizm Müdürlüğü",
+        "area": "Batman ili.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Posta",
         "goturkiye.com",
         "CNN Türk"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "72-batman-picik-yemegi",
@@ -260,17 +305,34 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "İçli köfteden artan hamur boşa gitmesin diye ortaya çıkan bir ev yemeğidir.",
+      "priority": "vakit-varsa",
       "description": "Köftelik ve ince bulgurun suyla yoğrulup küçük toplar hâlinde haşlanmasıyla yapılır; üzerine yoğurt ve sarımsaklı, pul biberli eritilmiş tereyağı dökülür. Tescilli tarifte et ve salça yoktur; bayram ve düğün sofralarında yer alır.",
+      "ingredients": [
+        "Köftelik iri bulgur",
+        "İnce bulgur",
+        "Yoğurt",
+        "Tereyağı",
+        "Sarımsak, pul biber",
+        "Un, tuz"
+      ],
+      "origin": "Yörede Batman kütülk ya da kutilk adıyla da bilinir. Bulgurunun buğdayı, tescil belgesine göre Batman ilinde yetişmiş olmalıdır.",
+      "whenEaten": "Bayramlarda ve düğünlerde yapılır.",
+      "howEaten": "Sıcak servis edilir.",
+      "variants": "Sason'a bağlanan bir tarifte hamura irmik, soğan ve salça da girer, toplar salçalı suda pişer.",
       "registration": {
         "no": 1508,
         "date": "2023-12-15",
+        "holder": "Batman İl Kültür ve Turizm Müdürlüğü",
+        "area": "Batman ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Karar"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "72-hasankeyf-mehina-sarimsagi",
@@ -278,18 +340,34 @@
       "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Yağmur suyuyla yetişir; kuruyan başlar iple bağlanıp hevenk yapılır.",
+      "priority": "vakit-varsa",
       "description": "Hasankeyf'in killi topraklarında ekim-kasımda ekilip haziranda sökülen, beyaz kabuklu, kokusu ve tadı keskin yerel sarımsak; kuru başları 7-9 ay saklanabilir.",
+      "origin": "Hasankeyf'in Kayıklı köyünde otuz hanenin hepsi sarımsak yetiştirir; bir çiftçi, ailesinin üç kuşaktır ektiğini söyler. İlçenin tescil alan ilk ürünüdür.",
+      "whenEaten": "Yeşili 15 Mart ile 15 Nisan arasında sökülüp satılır; baş sarımsağın hasadı haziranda başlar, temmuza sarkabilir.",
+      "howEaten": "Genellikle sofralık kullanılır; kabuğunun kolay ayrılması sofrada da sanayide de aranan bir özelliktir.",
+      "months": [
+        3,
+        4,
+        6,
+        7
+      ],
       "registration": {
         "no": 1573,
         "date": "2024-04-17",
+        "holder": "Batman İl Tarım ve Orman Müdürlüğü",
+        "area": "Batman ili Hasankeyf ilçesi.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Yeşili baharda demetle, sebze hali gibi yerlerde satılır; kurusu yazın Kayıklı köyünde üreticiye sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "TRT Haber"
+        "TRT Haber",
+        "Bengütürk (Anadolu Ajansı)",
+        "Gazete Vatan (AA)"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "72-kozluk-domatesi",
@@ -297,17 +375,33 @@
       "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "İkiye bölününce etinde kırağıya benzer bir beyazlık görülür.",
+      "priority": "vakit-varsa",
       "description": "Kozluk'ta yerel tohumdan yetiştirilen, iri ve dilimli, kırmızı ya da pembe domates. Ekşimsi tatlı ve yoğun aromalıdır; tek meyve 2 kg'a yaklaşabilir. Hasat ağustos sonundan aralığa kadar sürer.",
+      "origin": "Fideler, bir önceki hasattan ayrılan tohumla yetiştirilir. 2025 tarihli habere göre ilçenin kuzeyindeki yüksek kesimde, 14 köyde ekilir; dağ köylerinde kaynak suyuyla sulanır.",
+      "whenEaten": "Ağustos sonundan aralık sonuna kadar 5-6 kez toplanır; depoda uzun dayanmaz.",
+      "howEaten": "Sofrada taze yenir; bazı üreticiler kurutur ya da konserve yapar.",
+      "months": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
       "registration": {
         "no": 1507,
         "date": "2023-12-07",
+        "holder": "Batman İl Tarım ve Orman Müdürlüğü",
+        "area": "Batman ili Kozluk ilçesi.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "2025 tarihli habere göre çiftçiler, evden artanı komşu il ve ilçelerde satar.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "Küre Ansiklopedi"
+        "Küre Ansiklopedi",
+        "Son Dakika"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "72-gercus-mezrune-uzumu",
@@ -315,18 +409,37 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Pekmezi imeceyle kaynatılır; düğün ve şenliklerde de yeri vardır.",
+      "priority": "vakit-varsa",
       "description": "Gercüş bağlarında yetişen, ince kabuklu, yeşilimsi sarı taneli şekerli üzüm. Sofralık yenir; daha çok pekmeze, cevizli sucuğa ve pestile işlenir.",
+      "origin": "Gercüş'te yaklaşık 40 bin dekarda yetişir ve Slow Food'un Nuh'un Ambarı listesindedir. Kuraklık, kırdan göç ve zayıf pazarlama, üretimi zorlayan nedenler arasında sayılır.",
+      "whenEaten": "Koruğu 20 Ağustos'tan, olgun üzüm 20 Eylül'den 30 Ekim'e kadar toplanır; sofralık olanı kahvaltıda da yenir.",
+      "howEaten": "Taze ya da kurutulmuş yenir; sirkesi ve şarabı da yapılır.",
+      "variants": "Adı mezrone ya da mazrona diye de yazılır.",
+      "months": [
+        8,
+        9,
+        10
+      ],
       "registration": {
         "no": 1499,
         "date": "2023-11-22",
+        "holder": "Batman Ticaret Borsası",
+        "area": "Batman ili Gercüş ilçesi.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Ekim 2025'te Kırkat'a bağlı Öteyaka mezrasından bir üretici, evden artan üzüm pekmezini sattığını söyledi; bağ bozumunda sorulmalı.",
+      "badges": [
+        "nuhun-ambari"
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "NTV",
-        "Küre Ansiklopedi"
+        "Küre Ansiklopedi",
+        "Slow Food Vakfı (Ark of Taste)",
+        "Gazete Vatan (AA)"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "72-sason-cilegi",
@@ -334,16 +447,36 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Tazesi soğukta en çok 5-7 gün dayanır; mevsiminde, yöresinde tadılır.",
+      "priority": "vakit-varsa",
       "description": "Sason Çayı çevresinin süzek topraklarında yetiştirilen, canlı renkli, hafif mayhoş aromalı çilek. 2000'lerde tütüne seçenek olarak başlayan üretim bugün yüzlerce aileyi geçindiriyor.",
+      "origin": "Üretim 2007'de dört aileyle, devlet desteğiyle başladı; 2025'te 400 aile bu işten geçiniyordu. Bir üretici, ailesinin daha önce tütün ektiğini anlatır.",
+      "whenEaten": "Açık bahçelerde mayıs ile ekim, örtü altında ocak ile temmuz arasında toplanır.",
+      "howEaten": "Taze yenir; kurusu, reçeli ve pestili de yapılır.",
+      "variants": "San Andreas, Kabarla ve Albion çeşitleri yetiştirilir.",
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
       "registration": {
         "no": 667,
         "date": "2021-02-10",
+        "holder": "Batman Ticaret ve Sanayi Odası",
+        "area": "Batman ili Sason ilçesi.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Batman'da ve komşu illerde satılır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "CNN Türk"
+        "CNN Türk",
+        "DHA",
+        "GZT",
+        "Yeni Birlik Gazetesi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -353,16 +486,32 @@
       "category": "bal",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Dağlık arazinin bitki çeşitliliğinden beslenir; karakovandan alınanı da vardır.",
+      "priority": "mutlaka",
       "description": "Sason'un bitki çeşitliliği yüksek dağlık arazisinde üretilen bal; kalite göstergesi sayılan prolin değerinin yüksekliğiyle öne çıkar. 2025'te menşe adı olarak tescillendi.",
+      "origin": "Mereto Dağı ve çevresinde, geven ve kekik gibi bitkilerin çiçeklerinden üretilir. Arıcılık bilgisi ilçede kuşaktan kuşağa geçer.",
+      "whenEaten": "Tescil belgesinde kovan balı ağustos sonu-eylül başı, karakovan eylül sonu-ekim başı alınır; Boğazkapı'da karakovan hasadı kasımdadır.",
+      "variants": "Süzme ya da petekli satılır; Boğazkapı köyünün yaylalarında karakovan balı da üretilir.",
+      "months": [
+        8,
+        9,
+        10,
+        11
+      ],
       "registration": {
         "no": 1765,
         "date": "2025-09-01",
+        "holder": "Sason Kaymakamlığı",
+        "area": "Batman ili.",
         "group": "Bal"
       },
+      "howToFind": "Sason'da bal, ceviz ve çilek festivali yapılır; dördüncüsü Ekim 2026 başındaydı, yerel ürün stantları kuruldu.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Türkiye Today",
-        "CNN Türk"
+        "CNN Türk",
+        "DHA",
+        "Gazete Vatan (İHA)"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -372,12 +521,24 @@
       "category": "yemek",
       "registered": false,
       "registrationType": null,
+      "hook": "Tanıtımını yürüten dernek, onun yalnızca Batman'da yenebileceğini söyler.",
+      "priority": "vakit-varsa",
       "description": "Kuzu zırh kıymasıyla yöresel domates, patlıcan, biber ve Kozluk mantarından hazırlanıp kendine özgü sosla sunulan kebap; 1998'den beri Batman lokantalarında yapılır, tescil çalışması 2026'da başladı.",
+      "ingredients": [
+        "Kuzu etinden zırh kıyması",
+        "Domates",
+        "Patlıcan",
+        "Biber",
+        "Kozluk mantarı"
+      ],
+      "origin": "Bir şef, 1998'den beri Beyzade Special adıyla yaptıklarını söyler. Eylül 2026 tarihli habere göre Gastronomi ve Kültür Turizmi Derneği reçetesi üzerinde çalıştı, yemeği tanıtmaya başladı.",
+      "howEaten": "Kendine özgü sosu ve garnitürüyle servis edilir.",
+      "howToFind": "Eylül 2026 tarihli habere göre kentteki restoranlarda sunulur; gitmeden sorulmalı.",
       "sources": [
         "DHA",
         "Gazete Vatan"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "72-batman-icli-koftesi",
@@ -385,13 +546,25 @@
       "category": "yemek",
       "registered": false,
       "registrationType": null,
+      "hook": "Hamurunun artanı da boşa gitmez; piçik yemeği ondan doğmuştur.",
+      "priority": "vakit-varsa",
       "description": "Bulgur, irmik ve salçalı hamurun içine kıyma, soğan ve cevizli iç konarak yapılan, kızgın yağda kızartılan köfte; Batman mutfağının en bilinen yemeklerindendir.",
+      "ingredients": [
+        "İnce köftelik bulgur",
+        "İrmik, un",
+        "Kıyma",
+        "Soğan, maydanoz, baharat",
+        "Ceviz",
+        "Salça, sıvı yağ, tuz"
+      ],
+      "howToFind": "Bir gezi rehberi, Batman'da bir et lokantasında sunulduğunu yazar; gitmeden sorulmalı.",
       "sources": [
         "Posta",
         "CNN Türk",
-        "Pegasus şehir rehberi"
+        "Pegasus şehir rehberi",
+        "Türk Patent Coğrafi İşaretler Portalı"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "72-ayran-corbasi",
@@ -399,13 +572,25 @@
       "category": "corba",
       "registered": false,
       "registrationType": null,
+      "hook": "Yarması ve nohudu zerdeçallı suda haşlanır, sofraya soğuk gelir.",
+      "priority": "vakit-varsa",
       "description": "Haşlanmış yarma, nohut ve buğdayın ayran ve süzme yoğurtla karıştırılıp nane, kişniş ve pul biberle tatlandırıldığı, soğuk yenen yaz çorbası.",
+      "ingredients": [
+        "Ayran",
+        "Süzme yoğurt",
+        "Yarma mısır, buğday",
+        "Nohut",
+        "Nane, kişniş, pul biber",
+        "Zerdeçal, zeytinyağı, tuz"
+      ],
+      "howEaten": "Buzdolabında soğutulur; zeytinyağıyla soğuk servis edilir.",
+      "howToFind": "Bir gezi rehberi, Batman'da bir et lokantasında sunulduğunu yazar; gitmeden sorulmalı.",
       "sources": [
         "Posta",
         "CNN Türk",
         "Pegasus şehir rehberi"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     }
   ],
   "venues": []
