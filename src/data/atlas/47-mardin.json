@@ -2,7 +2,9 @@
   "schemaVersion": 2,
   "province": 47,
   "updatedOn": "2026-12-24",
-  "contentLevel": 1,
+  "contentLevel": 2,
+  "tagline": "Taş konakları, medreseleri, Süryani manastırları ve meyveli et yemekleriyle bilinir.",
+  "intro": "Mardin'in eski kenti Mezopotamya Ovası'na bakar; Artuklu medreseleri, camileri ve Süryani kiliseleri aynı sokaklarda yan yana durur. Kent dışında Deyrulzafaran ile Mor Gabriel manastırları ve kayaya oyulmuş mezarlarıyla Dara gezilir; Midyat taş evleri ve telkârisiyle tanınır. Sofrada kaburga dolması, ikbebet ve sembusek yer alır; erik ve çağla etle pişirilir. Tatlı olarak harire yenir, hediyelik olarak mavi badem şekeri alınır.",
   "whenToGo": "Mayıs ve ekim gezmek için ılımandır. Haziran, temmuz, ağustos ve eylül sıcak geçer.",
   "bestMonths": [
     5,
@@ -16,6 +18,8 @@
       "kind": "tarihi-alan",
       "lat": 37.31419,
       "lon": 40.73989,
+      "hook": "Kentin müzesi bir zamanlar bu taş yapıdaydı.",
+      "priority": "vakit-varsa",
       "why": "Artuklu hükümdarı Sultan İsa'nın 1385'te yaptırdığı iki katlı yapıda medrese, cami ve türbe aynı avlu çevresinde toplanır. Uzaktan seçilen yüksek taç kapısı ve dilimli kubbeleriyle bilinir; Timur'a yenilen İsa'nın bir süre burada tutulduğu anlatılır.",
       "sources": [
         "Mardin İl Kültür ve Turizm Müdürlüğü",
@@ -23,7 +27,8 @@
         "goturkiye.com",
         "OpenStreetMap",
         "Wikidata",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "tatilbudur blog"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -34,6 +39,8 @@
       "kind": "tarihi-alan",
       "lat": 37.30762,
       "lon": 40.71998,
+      "hook": "Bir zamanlar tıp, astronomi ve kimya da okutulan 23 derslikli yapıdır.",
+      "priority": "vakit-varsa",
       "why": "Artuklu döneminde başlanıp Akkoyunlu Sultan Kasım zamanında 15. yüzyılda bitirilen medresenin avlusundaki havuz ve su yolu, yaygın anlatıya göre doğumdan ölüme insan ömrünü simgeler. 2020'den beri Mardin Artuklu Üniversitesi'nin bazı dersleri de burada yapılıyor.",
       "ids": {
         "osm": "relation/5694256",
@@ -57,6 +64,8 @@
       "kind": "cami",
       "lat": 37.31266,
       "lon": 40.7393,
+      "hook": "Akşam ışıklandırılan minaresi, Marangozlar Kahvesi'nin terasından da izlenir.",
+      "priority": "vakit-varsa",
       "why": "Eski çarşının içindeki 12. yüzyıl Artuklu camisinin minare kaidesinde 1176 tarihli kitabe bulunur; dilimli kubbesi şehrin simgelerindendir. Bugünkü tek minare 1888-1889'da yeniden yapıldı; cami ibadete açıktır.",
       "ids": {
         "osm": "way/377249224",
@@ -69,7 +78,8 @@
         "goturkiye.com",
         "OpenStreetMap",
         "Wikidata",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "oggusto"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -80,13 +90,16 @@
       "kind": "cami",
       "lat": 37.31253,
       "lon": 40.73461,
+      "hook": "Müzenin de bulunduğu Cumhuriyet Meydanı çevresinde, aynı yürüyüşte görülür.",
+      "priority": "vakit-varsa",
       "why": "Cumhuriyet Meydanı'nın güneyindeki cami 1371'de Artuklu sultanlarının hizmetindeki Abdüllatif tarafından yaptırıldı. İki renk taşla örülmüş, geometrik ve yıldız motifli taç kapısı şehrin iyi korunmuş Artuklu eserlerindendir; bugünkü minaresi 1845 tarihlidir.",
       "sources": [
         "Mardin İl Kültür ve Turizm Müdürlüğü",
         "Kültür ve Turizm Bakanlığı",
         "OpenStreetMap",
         "Wikidata",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "oggusto"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -97,13 +110,16 @@
       "kind": "kilise",
       "lat": 37.3135,
       "lon": 40.73282,
+      "hook": "2025'teki Noel ayininde dualar Süryanice ve Türkçe okundu.",
+      "priority": "vakit-varsa",
       "why": "6. yüzyıl ortasına tarihlenen ve Mor Behnam ile kız kardeşi Saro adına yapılan Süryani kilisesi halk arasında Kırklar Kilisesi diye anılır. 1293'ten sonra uzun süre patrikliğin yönetim merkezi oldu; bugün hem ibadet hem ziyaret yeridir.",
       "sources": [
         "Mardin İl Kültür ve Turizm Müdürlüğü",
         "Küre Ansiklopedi",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "haberler.com"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -114,6 +130,8 @@
       "kind": "muze",
       "lat": 37.31378,
       "lon": 40.73463,
+      "hook": "Koleksiyonunda hamam eşyaları, takılar, gümüş eşyalar ve kahve takımları da vardır.",
+      "priority": "vakit-varsa",
       "why": "1895'te Süryani Katolik Patrikhanesi olarak yapılan üç katlı taş binada 2000'den beri açık olan müzede bölge kazılarının buluntuları, mozaikler ve Kızıltepe'nin Sürekli köyünde bulunan 9-14. yüzyıl altın ve gümüş eşyası sergilenir.",
       "fee": "ucretli",
       "museumCard": true,
@@ -128,7 +146,8 @@
         "OpenStreetMap",
         "Wikidata",
         "YouTube: Alp Yollarda",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "tatilbudur blog"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -139,12 +158,15 @@
       "kind": "muze",
       "lat": 37.31449,
       "lon": 40.74612,
+      "hook": "Terasından Mezopotamya Ovası görünür.",
+      "priority": "vakit-varsa",
       "why": "19. yüzyıl sonunda süvari kışlası olarak yapılan taş binadaki müze, Mardin'in kent tarihini, bakırcılık, taş işçiliği ve sabunculuk gibi zanaatlarını, yerel giyimini ve inanç çeşitliliğini anlatır. Aynı binada Dilek Sabancı Sanat Galerisi de bulunur.",
       "sources": [
         "Mardin İl Kültür ve Turizm Müdürlüğü",
         "Küre Ansiklopedi",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "tatilbudur blog"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -155,6 +177,8 @@
       "kind": "kilise",
       "lat": 37.29944,
       "lon": 40.79262,
+      "hook": "Süryani Ortodoks patrikleri yüzyıllarca burada yaşadı.",
+      "priority": "mutlaka",
       "why": "Mardin'in birkaç kilometre doğusundaki Süryani Ortodoks manastırı 5. yüzyıldan beri kullanılır; 12. yüzyıldan 1932'ye kadar patriklik merkezi oldu ve burada çok sayıda patrik gömülüdür. Bugün Mardin metropolitinin makamıdır; rehber eşliğinde gezilir.",
       "sources": [
         "Mardin İl Kültür ve Turizm Müdürlüğü",
@@ -162,7 +186,8 @@
         "Wikipedia (en)",
         "goturkiye.com",
         "OpenStreetMap",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "tatilbudur blog"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -173,6 +198,8 @@
       "kind": "tarihi-alan",
       "lat": 37.18141,
       "lon": 40.95362,
+      "hook": "Pazar yerinde 1.500 yıllık su kanalının 30 metrelik bölümü ortaya çıkarıldı.",
+      "priority": "mutlaka",
       "why": "Doğu Roma İmparatoru Anastasius'un 6. yüzyıl başında Sasanilere karşı garnizon kenti olarak kurdurduğu Dara'da kayaya oyulmuş nekropol, halkın zindan dediği dev sarnıç, yaklaşık 4 km'lik surlar ve çarşı kalıntıları görülür. Kazılar sürüyor; giriş ücretsiz.",
       "fee": "ucretsiz",
       "sources": [
@@ -182,7 +209,8 @@
         "OpenStreetMap",
         "Wikidata",
         "YouTube: Alp Yollarda",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Karar"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -193,6 +221,8 @@
       "kind": "kilise",
       "lat": 37.32179,
       "lon": 41.53848,
+      "hook": "Meryem Ana Kilisesi'nde günde üç kez toplu dua edilir.",
+      "priority": "meraklisina",
       "why": "Midyat'ın güneydoğusunda, 397'de kurulan ve hâlâ etkin olan Süryani manastırı 6. yüzyıl mozaikleri ve Theodora Kubbesi ile bilinir. Rahipler, rahibeler ve Süryanice eğitim gören öğrenciler yaşar; ziyaret manastır rehberleriyle yapılır.",
       "sources": [
         "Mardin İl Kültür ve Turizm Müdürlüğü",
@@ -201,7 +231,8 @@
         "goturkiye.com",
         "OpenStreetMap",
         "Wikidata",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Habertürk"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -212,6 +243,8 @@
       "kind": "koy",
       "lat": 37.41771,
       "lon": 41.37659,
+      "hook": "Konukevinin en alt katındaki oda ana kaya oyularak yapılmıştır.",
+      "priority": "vakit-varsa",
       "why": "Midyat'ın eski mahallelerinde katori taşından süslü konaklar, abbaralar, kiliseler ve telkari ustalarının gümüşçüler çarşısı bulunur. Damından kasabanın görüldüğü Devlet Konukevi gezilebilir; Uzak Şehir dizisinin çekimleri ziyaretçi ilgisini artırdı.",
       "sources": [
         "Mardin İl Kültür ve Turizm Müdürlüğü",
@@ -230,19 +263,35 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Kimi lokantada en az dört kişilik ve önceden siparişle hazırlanır.",
+      "priority": "mutlaka",
       "description": "Bir yaşından küçük kuzunun kaburgası pirinç, kuyruk yağı, baharat ve isteğe göre badem ya da fıstıkla doldurulup dikilir; kısık ateşte saatlerce haşlandıktan sonra fırında kızarana dek pişirilir. Bayram ve düğün sofralarının başyemeğidir.",
+      "ingredients": [
+        "Kuzu kaburgası",
+        "Pirinç",
+        "Kuyruk yağı",
+        "Soğan",
+        "Karabiber, yenibahar, tuz",
+        "Badem ya da Antep fıstığı"
+      ],
+      "whenEaten": "Dinî bayramlarda, düğünlerde ve özel günlerde yapılır.",
+      "howEaten": "Dilimlenir; yanına ayran, yoğurt ya da salata konur.",
+      "variants": "Kimi tarifte iç pilavına kuşbaşı et de girer.",
       "registration": {
         "no": 123,
         "date": "2009-12-23",
+        "holder": "Mardin Valiliği",
         "group": "Yemekler ve çorbalar"
       },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "Türk Hava Yolları blogu",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "oggusto",
+        "tatilbudur blog"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "47-ikbebet",
@@ -250,10 +299,25 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Eski Mardin'de bir lokanta koyun yoğurdu ve domates sosuyla sunar.",
+      "priority": "mutlaka",
       "description": "İnce bulgur ve etle yoğrulan kabuğun içine kavrulmuş kıyma, soğan ve iç yağı konup elle kapatılan içli köfte. Mardin'de çoğunlukla haşlanarak sunulur; kızartılanı Irok adıyla ayrıca tescillidir.",
+      "ingredients": [
+        "İnce bulgur",
+        "Kıyma",
+        "Soğan",
+        "İç yağı",
+        "Maydanoz",
+        "Karabiber, pul biber, tuz"
+      ],
+      "whenEaten": "Hem günlük sofrada hem özel günlerde yenir.",
+      "howEaten": "Genellikle çorbadan sonra, ana yemekten önce gelir.",
+      "variants": "Kitel raha diye de anılır.",
       "registration": {
         "no": 121,
         "date": "2009-12-23",
+        "holder": "Mardin Valiliği",
+        "area": "Mardin ili sınırları.",
         "group": "Yemekler ve çorbalar"
       },
       "sources": [
@@ -271,19 +335,36 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Bulgurlu kabuğuna kişniş katılır; kızarınca sarıdan kahverengiye döner.",
+      "priority": "vakit-varsa",
       "description": "Mardin bulguru, kuyruk yağı ve etle hazırlanan hamura kıymalı iç konup hafif yassı yuvarlak biçim verilen, yağda kızartılan içli köfte; sıcak, isteğe göre yoğurt ya da ayranla yenir.",
+      "ingredients": [
+        "Mardin Bulguru",
+        "Dana eti ve kıyması",
+        "Kuyruk yağı",
+        "Soğan",
+        "Maydanoz",
+        "Salça, baharat, tuz"
+      ],
+      "origin": "Tescil belgesi, Mardin mutfağında köklü bir geçmişi olduğunu yazar. Kabuğunda kullanılan Mardin Bulguru'nun da ayrı coğrafi işareti vardır.",
+      "howEaten": "Sıcak yenir; yanına isteğe göre yoğurt konur, limonla yiyenler de vardır.",
       "registration": {
         "no": 1473,
         "date": "2023-09-25",
+        "holder": "Mardin Artuklu Üniversitesi",
+        "area": "Mardin ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Eski Mardin'deki bazı yöresel lokantaların menüsünde yer alır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Türk Hava Yolları blogu",
         "wowcappadocia.com",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "tatilbudur blog",
+        "oggusto"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "47-sembusek",
@@ -291,10 +372,26 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Kapalı lahmacun diye de anılır; ramazanda iftar sofralarına konur.",
+      "priority": "vakit-varsa",
       "description": "Hamur yuvarlakları kuzu kıyması, soğan, maydanoz, salça ve baharatla doldurulup yarım ay biçiminde kapatılır; sacda ya da taş tabanlı fırında iki yüzü kızarana dek pişirilir.",
+      "ingredients": [
+        "Buğday unu",
+        "Kuzu kıyması",
+        "Kuru soğan",
+        "Maydanoz",
+        "Yumurta",
+        "Salça, baharat, tuz"
+      ],
+      "origin": "Adı Arapçadan gelir; kapağı kapatılmış kaplar anlamını taşıdığı yazılır. Mardin'in Arapça konuşan halkı arasında yüzyıllardır bilinir.",
+      "whenEaten": "Dinî törenlerde, doğum ve ölüm gibi günlerde yapılır; ramazanda iftarda yenir.",
+      "howEaten": "Sıcakken yenmesi önerilir; genellikle yanında ayran olur.",
+      "variants": "Fırınlarda etsiz yapılanı da bulunur.",
       "registration": {
         "no": 120,
         "date": "2009-12-23",
+        "holder": "Mardin Valiliği",
+        "area": "Mardin ili sınırları.",
         "group": "Yemekler ve çorbalar"
       },
       "sources": [
@@ -302,7 +399,9 @@
         "Küre Ansiklopedi",
         "Türk Hava Yolları blogu",
         "yemek.com",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "CNN Türk",
+        "tatilbudur blog"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -312,18 +411,36 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Yanına yoğurt ve turşu konan bir özel gün yemeğidir.",
+      "priority": "vakit-varsa",
       "description": "Temizlenip kare parçalara kesilen kuzu işkembesi pirinç, kuşbaşı kuzu eti, kuyruk yağı, sarımsak ve baharatla doldurulup dikilir, sonra suda haşlanır; sıcak ya da soğuk yenir.",
+      "ingredients": [
+        "Kuzu işkembesi",
+        "Pirinç",
+        "Kuşbaşı kuzu eti",
+        "Kuyruk yağı",
+        "Sarımsak, maydanoz",
+        "Karabiber, yenibahar, tuz"
+      ],
+      "origin": "Adı Arapçadan gelir ve işkembe dolması demektir.",
+      "whenEaten": "Belirli bir saati yoktur; ağır sayıldığı için daha çok akşam yeğlenir. Özel günlerde de yapılır.",
+      "variants": "İç harcına isteğe göre pul biber ve kişniş katılır.",
       "registration": {
         "no": 122,
         "date": "2009-12-23",
+        "holder": "Mardin Valiliği",
+        "area": "Mardin ili sınırları.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "2024 tarihli bir rehber Mardin'deki birkaç lokantada sayar; gitmeden sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "Türk Hava Yolları blogu"
+        "Türk Hava Yolları blogu",
+        "enuygun",
+        "tatilbudur blog"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "47-incasiyye",
@@ -331,18 +448,35 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Mürdüm eriğiyle üzüm pekmezi aynı tencerede etle buluşur.",
+      "priority": "vakit-varsa",
       "description": "Yağlı kuzu eti kurutulmuş erik ve küçük soğanlarla pişirilip üzüm pekmezi ve şekerle tatlandırılan ekşi-tatlı et yemeği; Osmanlı saray mutfağıyla ilişkilendirilir.",
+      "ingredients": [
+        "Yağlı kuzu eti",
+        "Kuru mürdüm eriği",
+        "Üzüm pekmezi",
+        "Arpacık soğan",
+        "Limon suyu",
+        "Şeker, tuz"
+      ],
+      "origin": "Adını, Arapçada “incas” denen mürdüm eriğinden alır.",
+      "howEaten": "Sıcak sunulur.",
+      "variants": "Kimi tarifte kuru eriğin yanına kayısı da konur.",
       "registration": {
         "no": 1627,
         "date": "2024-08-08",
+        "holder": "Mardin Artuklu Üniversitesi",
+        "area": "Mardin ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Mardin'de birkaç yöresel lokantanın yemekleri arasında anılır; gitmeden sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "Türk Hava Yolları blogu",
         "yemek.com",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Yeni Birlik Gazetesi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -352,19 +486,35 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Taze erik yoksa bir yıl saklanabilen salamura erikle de pişirilir.",
+      "priority": "vakit-varsa",
       "description": "Kuyruk yağı serilen tencereye kuzu eti, taze soğan ve papaz eriği kat kat dizilip karıştırılmadan kısık ateşte yaklaşık iki saat pişirilir. Ekşimsi tadını veren erik yemeğe adını da verir.",
+      "ingredients": [
+        "Yağlı kuşbaşı kuzu eti",
+        "Papaz eriği",
+        "Taze soğan",
+        "Kuyruk yağı",
+        "Tuz",
+        "Maydanoz (isteğe bağlı)"
+      ],
+      "origin": "Papaz eriği Arapçada “alluc” diye geçer; yemeğin adı buradan gelir.",
+      "whenEaten": "Taze erikle ilkbaharda ya da yaz başında yapılır.",
+      "howEaten": "Sıcak sunulur; yanına pirinç ya da bulgur pilavı konur.",
       "registration": {
         "no": 1429,
         "date": "2023-07-28",
+        "holder": "Mardin Artuklu Üniversitesi",
+        "area": "Mardin ili.",
         "group": "Yemekler ve çorbalar"
       },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "Türk Hava Yolları blogu",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "enuygun"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "47-firkiye",
@@ -372,18 +522,35 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Çekirdeği alınıp haşlanan çağlalar tencereye son yirmi dakikada girer.",
+      "priority": "vakit-varsa",
       "description": "Kuşbaşı kuzu eti ve taze soğan kısık ateşte pişirilip et yumuşayınca haşlanmış çağla (taze yeşil badem) eklenen, üzerine limon sıkılarak sunulan bahar yemeği.",
+      "ingredients": [
+        "Yağlı kuşbaşı kuzu eti",
+        "Çağla",
+        "Taze soğan",
+        "Limon suyu",
+        "Tuz"
+      ],
+      "origin": "Çağlanın Arapçadaki karşılığı “firk”tir; yemek adını ondan alır.",
+      "whenEaten": "İlkbaharda, çağla mevsiminde yapılır.",
+      "howEaten": "Sıcak sunulur; üzerine limon sıkılır, kıyılmış maydanoz serpenler de vardır.",
       "registration": {
         "no": 1430,
         "date": "2023-07-28",
+        "holder": "Mardin Artuklu Üniversitesi",
+        "area": "Mardin ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Çağlanın çıktığı ilkbaharda aranır; 2026 tarihli bir haberde bir lokantanın yemekleri arasında sayılır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "Türk Hava Yolları blogu"
+        "Türk Hava Yolları blogu",
+        "tatilbudur blog",
+        "Yeni Birlik Gazetesi"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "47-mardin-kebabi",
@@ -391,18 +558,32 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Eti ve kuyruk yağı yaklaşık yarım saat zırhla çekilir.",
+      "priority": "vakit-varsa",
       "description": "Dana kaburga ve kuzu eti kuyruk yağıyla doğranıp tuz ve yeşil biberle yoğrulur, ince yassı şişlere dizilir ve alevsiz odun közünde pişirilir; lavaş, sumaklı soğan ve közlenmiş sebzeyle sunulur.",
+      "ingredients": [
+        "Dana kaburga eti",
+        "Kuzu boşluk eti",
+        "Kuyruk yağı",
+        "Yeşil biber",
+        "Tuz"
+      ],
+      "howEaten": "Sıcak yenir; bir porsiyonda dört şiş bulunur.",
+      "variants": "Acılı, fıstıklı, cevizli ve sarımsaklı yapan bir kebapçı vardır.",
       "registration": {
         "no": 1538,
         "date": "2024-02-08",
+        "holder": "Mardin Artuklu Üniversitesi",
+        "area": "Mardin ili.",
         "group": "Yemekler ve çorbalar"
       },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "Türk Hava Yolları blogu"
+        "Türk Hava Yolları blogu",
+        "oggusto"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "47-harire",
@@ -410,18 +591,39 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Muhallebiyi andırır ama tescilli tarifinde süt yoktur.",
+      "priority": "vakit-varsa",
       "description": "Üzüm pekmezi, un, şeker, tarçın ve yenibaharın koyulaşana dek pişirilip soğutulmasıyla yapılan, üzerine ceviz konan muhallebi kıvamında kış tatlısı.",
+      "ingredients": [
+        "Üzüm pekmezi",
+        "Buğday unu",
+        "Şeker",
+        "Su",
+        "Tarçın, yenibahar",
+        "Ceviz içi"
+      ],
+      "origin": "Pekmezi, ilin dağlık yerlerinde yetişen iri taneli, yeşilimsi sarı “mezrone” üzümünden yapılır.",
+      "whenEaten": "Daha çok kışın yenir; restoranlarda yemekten sonra ikram edilir.",
+      "howEaten": "Tescil belgesine göre soğuk sunulur; sıcak yendiğini yazan bir rehber de var.",
+      "variants": "Yalnızca pekmez ve unla yapılanı da vardır.",
       "registration": {
         "no": 1543,
         "date": "2024-02-19",
+        "holder": "Mardin Artuklu Üniversitesi",
+        "area": "Mardin ili.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Mardin'de bir kahvenin ve bir lokantanın tatlıları arasında anılır; daha çok kışın yapılır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "Türk Hava Yolları blogu"
+        "Türk Hava Yolları blogu",
+        "tatilbudur blog",
+        "enuygun",
+        "Yeni Birlik Gazetesi",
+        "oggusto"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "47-imlebbes",
@@ -429,18 +631,49 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Mavisi bekledikçe solar; beyazlayanına “hayalet badem” denir.",
+      "priority": "mutlaka",
       "description": "Kavrulmuş iri badem içlerinin dönen kazanda kırkı aşkın kez sıcak şeker şurubuyla kaplanmasıyla yapılan parlak, çıtır badem şekeri; çoğunlukla mavi rengiyle bilinir ve hediyelik alınır.",
+      "ingredients": [
+        "Badem içi",
+        "Şeker"
+      ],
+      "origin": "Adı, Arapçada örtmek ya da kaplamak anlamına gelen bir sözcükten türer; bademin şekerle kaplanmasını anlatır.",
+      "whenEaten": "Bayramlarda ve özel buluşmalarda ikram edilir.",
+      "howEaten": "Kahvenin yanında yenir, hediye olarak da götürülür.",
+      "variants": "Beyaz, açık mavi ve tarçınlı çeşitleri vardır; kimine kakule katılır.",
       "registration": {
         "no": 124,
         "date": "2009-12-23",
+        "holder": "Mardin Valiliği",
         "group": "Çikolata, şekerleme ve türevi ürünler"
       },
+      "whereToBuy": [
+        {
+          "name": "Davut Selim",
+          "kind": "satis-yeri",
+          "district": "Artuklu",
+          "note": "Cumhuriyet Meydanı'nda; mavi badem şekeri satar."
+        },
+        {
+          "name": "Tellallar Çarşısı",
+          "kind": "carsi-pazar",
+          "district": "Artuklu",
+          "note": "Revaklı Çarşı adıyla da bilinir."
+        }
+      ],
+      "badges": [
+        "nuhun-ambari"
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "Türk Hava Yolları blogu",
         "Mardin İl Kültür ve Turizm Müdürlüğü",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "enuygun",
+        "Slow Food Vakfı (Ark of Taste)",
+        "oggusto"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -450,19 +683,89 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Nişanda büyük ve bol bademli, vaftizde figürlü yapılır; biçimi törene göre değişir.",
+      "priority": "vakit-varsa",
       "description": "Un, tereyağı, şeker ve süte çörek otu, mahlep, rezene ve tarçın gibi baharatlar katılarak yapılan halka biçimli çörek; bayram, Noel, Paskalya, nişan, düğün ve vaftiz gibi özel günlerde pişirilir.",
+      "ingredients": [
+        "Buğday unu",
+        "Tereyağı ya da margarin",
+        "Şeker",
+        "Süt",
+        "Mahlep ve öteki baharatlar",
+        "Badem içi, yumurta"
+      ],
+      "origin": "Yörede kliçe, iklice, kuliçe ve külünçe adlarıyla da bilinir. Tescil belgesi onu, farklı toplulukların bir arada yaşadığı kentin kültür mirasından sayar.",
+      "whenEaten": "Bayram, nişan, düğün, Noel, Paskalya, vaftiz ve cenazelerde yapılır.",
+      "howEaten": "Baş sağlığına gelenlere ve mevlitten sonra davetlilere ikram edilir.",
+      "variants": "Mayalı ve mayasız yapılır; cenaze için olanına mahlep ve badem konmaz.",
       "registration": {
         "no": 776,
         "date": "2021-05-28",
+        "holder": "S.S. İpekyolu Kadın Çevre Kültür ve İşletme Kooperatifi",
+        "area": "Mardin ili.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "2023 tarihli bir rehbere göre fırın ve pastanelerde bulunur.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "yemek.com",
-        "Mardin İl Kültür ve Turizm Müdürlüğü"
+        "Mardin İl Kültür ve Turizm Müdürlüğü",
+        "tatilbudur blog"
       ],
       "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "47-kisk-corbasi",
+      "name": "Kişk Çorbası",
+      "category": "corba",
+      "registered": false,
+      "registrationType": null,
+      "hook": "Bulgur, nohut ve mercimekle pişen ekşi bir kış çorbasıdır.",
+      "priority": "vakit-varsa",
+      "description": "Köfteli tarhana diye de anılan çorba; kişk, bulgur, nohut ve mercimek birlikte pişirilerek yapılır, baharatla tatlandırılır.",
+      "ingredients": [
+        "Kişk",
+        "Bulgur",
+        "Nohut",
+        "Mercimek",
+        "Baharat"
+      ],
+      "whenEaten": "Kış aylarında içilir.",
+      "sources": [
+        "enuygun",
+        "oggusto",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "47-reyhan-serbeti",
+      "name": "Reyhan Şerbeti",
+      "category": "icecek",
+      "registered": false,
+      "registrationType": null,
+      "hook": "Eskiden nişanlarda dağıtılırdı; nişan şerbeti adıyla da bilinir.",
+      "priority": "vakit-varsa",
+      "description": "Kuru reyhana şeker ve tarçın, anason, zencefil gibi baharatlar katılarak hazırlanan, sıcak günlerde serinlemek için içilen şerbet.",
+      "ingredients": [
+        "Kuru reyhan",
+        "Şeker",
+        "Tarçın",
+        "Anason",
+        "Kişniş, zencefil",
+        "Tuz"
+      ],
+      "origin": "Kentte uzun yıllardır şerbet yapan bir usta, nişanda şerbet dağıtmanın atalardan kalan bir gelenek olduğunu söyler.",
+      "whenEaten": "En çok sıcak yaz aylarında içilir.",
+      "howToFind": "Mardin'deki kahvelerin bazılarında içilir; 2026 tarihli iki ayrı yazı iki kahveyi bu şerbetle anar.",
+      "sources": [
+        "CNN Türk",
+        "oggusto",
+        "Yeni Birlik Gazetesi",
+        "TGRT Haber"
+      ],
+      "verifiedOn": "2026-12-24"
     }
   ],
   "venues": [
@@ -473,12 +776,13 @@
       "address": "Şar Mahallesi, 1. Cadde No:517",
       "lat": 37.31281,
       "lon": 40.73376,
+      "role": "yeme-icme",
+      "hook": "2001'de açılan lokantada cumartesi akşamları fiks menü sunulur.",
       "foods": [
-        "47-kaburga-dolmasi",
         "47-ikbebet",
-        "47-kibe"
+        "47-kisk-corbasi"
       ],
-      "why": "Eski Mardin'de ana cadde üzerindeki tarihî konakta hizmet veren lokanta; 2025-2026 tarihli rehberlerde kaburga dolması, haşlanmış içli köfte ve kibe gibi yöresel yemekleriyle öneriliyor.",
+      "why": "Eski Mardin'de ana cadde üzerindeki tarihî konakta hizmet veren lokanta; haşlanmış içli köftesi (kitel raha) ve kişk çorbası için öneriliyor. Kaburga dolması ve kibe için de anılıyor. Gitmeden bakılmalı.",
       "ids": {
         "osm": "node/4898005721"
       },
@@ -488,7 +792,7 @@
         "enuygun",
         "OpenStreetMap"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "47-bagdadi-restaurant",
@@ -497,12 +801,13 @@
       "address": "Şar Mahallesi, 228. Sokak No:2",
       "lat": 37.31367,
       "lon": 40.73631,
+      "role": "yeme-icme",
+      "hook": "Kaburga dolmasıyla kuzu tandır önceden sipariş ister; yazın terasında oturulur.",
       "foods": [
         "47-alluciye",
-        "47-kaburga-dolmasi",
-        "47-harire"
+        "47-kaburga-dolmasi"
       ],
-      "why": "Eski Mardin'deki lokanta alluciye, harire ve önceden sipariş edilen (en az dört kişilik) kaburga dolmasıyla 2025-2026 tarihli rehberlerde anılıyor.",
+      "why": "Eski Mardin'deki lokanta alluciyesi ve önceden sipariş edilen (en az dört kişilik) kaburga dolmasıyla öneriliyor. Menüsünde harire de yazılıyor. Gitmeden bakılmalı.",
       "ids": {
         "osm": "node/4450738389"
       },
@@ -512,7 +817,7 @@
         "enuygun",
         "OpenStreetMap"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "47-kebapci-yusuf-usta",
@@ -521,10 +826,12 @@
       "address": "Yalım Mahallesi, Ümitköy Sitesi altı",
       "lat": 37.32211,
       "lon": 40.73101,
+      "role": "yeme-icme",
+      "hook": "Kıyma elde çekilir, kebap közde pişer; rezervasyon gerekmez.",
       "foods": [
         "47-mardin-kebabi"
       ],
-      "why": "Yeni şehirdeki dükkân, sade, acılı, fıstıklı, cevizli ve sarımsaklı çeşitleriyle Mardin kebabı için 2025-2026 tarihli rehberlerde öneriliyor.",
+      "why": "Yalım Mahallesi'ndeki dükkân; sade, acılı, fıstıklı, cevizli ve sarımsaklı çeşitleriyle Mardin kebabı için öneriliyor. Gitmeden bakılmalı.",
       "ids": {
         "osm": "node/8648589017"
       },
@@ -533,9 +840,10 @@
         "enuygun",
         "OpenStreetMap",
         "YouTube: Ayaküstü Lezzetler",
-        "YouTube: Milliyiyici"
+        "YouTube: Milliyiyici",
+        "yemek.com"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "47-doboo-restaurant",
@@ -544,18 +852,19 @@
       "address": "Teker Mahallesi, 1. Cadde (Emir Hamamı yanı)",
       "lat": null,
       "lon": null,
+      "role": "yeme-icme",
+      "hook": "İkbebet ve sembusek de yöresel yemekleri arasında sayılır.",
       "foods": [
-        "47-kaburga-dolmasi",
-        "47-kibe",
-        "47-alluciye"
+        "47-ikbebet",
+        "47-sembusek"
       ],
-      "why": "Emir Hamamı'nın yanındaki lokanta, adını aldığı fırında kuzu yemeği dobonun yanı sıra kaburga dolması, kibe ve alluciye için 2025-2026 tarihli rehberlerde öneriliyor.",
+      "why": "Saatlerce pişen kuzu yemeği dobo için öneriliyor; ikbebet ve sembusek için de anılıyor. 2024 tarihli bir rehber kaburga dolmasını da sayar. Gitmeden bakılmalı.",
       "sources": [
         "oggusto",
         "enuygun",
         "YouTube: Ayaküstü Lezzetler"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "47-al-hayaal",
@@ -564,6 +873,8 @@
       "address": "1. Cadde No:242 (Kasım Tuğmaner Camii karşısı)",
       "lat": null,
       "lon": null,
+      "role": "yeme-icme",
+      "hook": "Haşlanmış ve kızarmış içli köfte aynı yerde tadılabilir.",
       "foods": [
         "47-kaburga-dolmasi",
         "47-ikbebet",
@@ -584,12 +895,13 @@
       "address": "Estel, Cumhuriyet Caddesi No:16/H",
       "lat": 37.42406,
       "lon": 41.34113,
+      "role": "yeme-icme",
+      "hook": "İçli köfte, kaburga dolması ve sembusek tek bir Midyat tabağında gelir.",
       "foods": [
         "47-sembusek",
-        "47-mardin-kebabi",
-        "47-kaburga-dolmasi"
+        "47-ikbebet"
       ],
-      "why": "Midyat'ın Estel bölgesindeki lokanta sembusek, Mardin kebabı, içli köfte ve kaburga dolması için 2026 tarihli rehberlerde öneriliyor.",
+      "why": "Midyat'ın Estel bölgesinde, Cumhuriyet Caddesi'ndeki lokanta sembusek ve içli köfte için öneriliyor; Mardin kebabı ve günlük tencere yemekleri de yapıyor. Gitmeden bakılmalı.",
       "ids": {
         "osm": "node/4398917894"
       },
@@ -598,7 +910,127 @@
         "oggusto",
         "OpenStreetMap"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "47-seyr-i-merdin",
+      "name": "Seyr-i Merdin",
+      "district": "Artuklu",
+      "address": "Teker Mahallesi, 1. Cadde No:249",
+      "lat": 37.31335,
+      "lon": 40.73991,
+      "role": "yeme-icme",
+      "hook": "Zinciriye Medresesi'nin karşısında, terası Mezopotamya Ovası'na bakar.",
+      "foods": [
+        "47-sembusek"
+      ],
+      "why": "Kafe, çayevi ve lokantayı birkaç katta toplayan mekân, sembusek için öneriliyor. Manzaralı masa isteyenin bunu rezervasyonda söylemesi gerekiyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/4892678023"
+      },
+      "sources": [
+        "oggusto",
+        "yemek.com",
+        "enuygun",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "47-yay-konagi",
+      "name": "Yay Konağı",
+      "district": "Artuklu",
+      "address": "Medrese Mahallesi, 1. Cadde No:194/B",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "hook": "Üç katlı konağın iki terasından ova ve Mardin Kalesi görünür.",
+      "foods": [
+        "47-kaburga-dolmasi"
+      ],
+      "why": "Onarılmış taş konaktaki lokanta kaburga dolması için öneriliyor; içkili değildir, sabah kahvaltı da verir. Gitmeden bakılmalı.",
+      "sources": [
+        "oggusto",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "47-han-mutfak-sanatlari",
+      "name": "Han Mutfak Sanatları",
+      "district": "Artuklu",
+      "address": "Şar Mahallesi, 1. Cadde No:351 (Şahkulubey Konağı karşısı)",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "hook": "Salonu 200, terası 150 kişiliktir; kalabalık gruplar da sığar.",
+      "foods": [
+        "47-ikbebet"
+      ],
+      "why": "Eski Mardin'deki geniş lokanta, haşlanmış ve kızarmış içli köftesiyle öneriliyor; kebap ve tencere yemekleri de var. Kalabalık gelenlere rezervasyon öneriliyor. Gitmeden bakılmalı.",
+      "sources": [
+        "oggusto",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-24"
+    }
+  ],
+  "buys": [
+    {
+      "id": "47-midyat-telkarisi",
+      "name": "Midyat Telkârisi",
+      "kind": "el-sanati",
+      "hook": "Çok ince gümüş teller elde örülüp lehimlenerek takıya dönüşür.",
+      "description": "Midyat'ta usta-çırak yoluyla süren gümüş tel işçiliği. Yüzük, kolye, küpe, bilezik ve broş yapılır; ilçedeki dükkânlarda satılır.",
+      "registration": {
+        "no": 837,
+        "date": "2021-08-09"
+      },
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Hürriyet Daily News",
+        "TRT Haber"
+      ],
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "47-bittim-sabunu",
+      "name": "Bıttım Sabunu",
+      "kind": "hediyelik",
+      "hook": "Botan sabunu diye de bilinir; ana maddesi menengiçtir.",
+      "description": "Mardin'in geleneksel sabunlarından biri. Dört kuşaktır sabunculuk yapan bir aile, ürünlerini eczanelere de sattığını söylüyor.",
+      "whereToBuy": [
+        {
+          "name": "Mehmet Dede'nin Sabuncu Dükkânı",
+          "kind": "satis-yeri"
+        }
+      ],
+      "sources": [
+        "oggusto",
+        "Türkiye Gazetesi"
+      ],
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "47-bakir-isleri",
+      "name": "Mardin Bakır İşleri",
+      "kind": "el-sanati",
+      "hook": "Üzerine taş evler, tavus kuşu ve Şahmeran figürleri işlenir.",
+      "description": "Çekiçle dövülüp kazınarak süslenen cezve, tepsi, fincan takımı ve süs eşyası. Bir ustanın anlattığına göre kentte bir zamanlar 150 kadar bakırcı atölyesi vardı, çoğu kapandı.",
+      "whereToBuy": [
+        {
+          "name": "Bakırcılar Çarşısı",
+          "kind": "carsi-pazar",
+          "district": "Artuklu",
+          "note": "Ustalar çalışırken izlenebilir."
+        }
+      ],
+      "sources": [
+        "Hürriyet Daily News",
+        "oggusto",
+        "tatilbudur blog"
+      ],
+      "verifiedOn": "2026-12-24"
     }
   ]
 }
