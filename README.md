@@ -29,6 +29,8 @@ Node.js 24 ya da üstü gerekir.
 | `npm run preview` | Derlenmiş sürümü tarayıcıda gösterir |
 | `npm run android:sync` | Derler ve Android projesine aktarır |
 | `npm run check:offline` | Derlemeden sonra: `dist/` içinde izinsiz dış adres ya da ağ çağrısı olmadığını denetler |
+| `npm run check:monthly -- --out <klasör> --state <dosya>` | Eskiyen kayıtları arar ve sonucu `<klasör>/sonuc.json` dosyasına yazar; ağ ister, depoyu değiştirmez (aşağıda “Aylık kontrol”) |
+| `npm run match:osm` | Yer ve mekânların OpenStreetMap kimlik adaylarını (`data-raw/kimlik/osm-adaylari.json`) yeniden üretir |
 
 ## APK nasıl derlenir
 APK'yı GitHub Actions derler (`.github/workflows/apk.yml`, “APK derle”). `main` dalına gönderimde (yalnızca belge değişiklikleri dışında) ve elle başlatıldığında çalışır: lint, test, web derlemesi, Android derlemesi.
@@ -46,6 +48,18 @@ APK'yı GitHub Actions derler (`.github/workflows/apk.yml`, “APK derle”). `m
 - Her başarılı imzalı çalışma bir GitHub sürümü (Releases) yayımlar: `turkiye-atlasi-0.1.<çalışma no>.apk`.
 - Elle başlatırken (Actions → “APK derle” → Run workflow) isteğe bağlı **`version_name`** girilebilir, ör. `1.0.0`. Yalnızca `X.Y.Z` biçimi kabul edilir; başka bir biçimde ya da bu adla bir sürüm zaten yayımlanmışsa iş ilk adımda durur. Doluysa sürüm adı, sürüm etiketi (`v1.0.0`), yayın adı ve APK dosyasının adı bu değeri alır; boşsa sürüm adı `0.1.<çalışma no>` olur.
 - Sürüm kodu (versionCode) her durumda çalışma numarası + 1000'dir; bu yüzden her yeni APK öncekinin üzerine kurulur.
+
+## Aylık kontrol
+Atlasın hangi kayıtlarına yeniden bakmak gerektiğini “Aylık kontrol” iş akışı söyler (`.github/workflows/aylik-kontrol.yml`). Üç şeyi denetler:
+- OpenStreetMap'te silinen, kullanım dışı etiketi olan, yeri kayan ya da adı değişen öğeler,
+- iki ayrı ayda “sayfa yok” diyen ya da sunucusu bulunamayan kaynak adresleri,
+- raf ömrü dolan kayıtlar.
+
+Sonuç, `aylik-kontrol` etiketli tek konuya (Issues) yazılır; konuyu herkes okuyabilir. Bulgular betiğin çıktısıdır, denetlenmemiştir; kaydı insan düzeltir. İş akışı hiçbir dosyayı ya da dalı değiştirmez. Konuda bir satırın kutusu işaretlenirse o bulgu, nedeni değişene kadar yeniden listelenmez.
+
+- **Başlatma:** şimdilik yalnızca elle başlar: Actions → “Aylık kontrol” → Run workflow. Kipte `deneme` yalnızca çalışmanın özet sayfasına yazar, konuya dokunmaz; `yaz` konuyu günceller. Özet sayfası da herkese açıktır.
+- **Kırmızı biterse:** neden, çalışmanın sayfasında yazar. Aynı ay yeniden başlatılabilir: konu güncellenir, ayın yorumu yalnızca eksikse yazılır.
+- **Durdurma:** süren çalışma kendi sayfasında Cancel workflow ile durur. İş akışını kapatmak için Actions → “Aylık kontrol” → sağ üstteki “…” → Disable workflow; yeniden açmak için Enable workflow. Konuyu kapatmak kontrolü durdurmaz: sonraki çalışma yeni bir konu açar, işaretler kaybolmaz.
 
 ## Katkı
 Yanlış ya da eskimiş kayıt bildirimi, yeni kayıt önerisi ve kod düzeltmesi gönderebilirsin. Kurallar ve adımlar `CONTRIBUTING.md` dosyasındadır.

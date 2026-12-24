@@ -15,7 +15,7 @@ const MAX_MISSING_SHARE = 0.1;
 const MAX_SHIFT_M = 200;
 
 const TYPES = ['node', 'way', 'relation'];
-const OSM_ID = /^(node|way|relation)\/([1-9]\d*)$/;
+export const OSM_ID = /^(node|way|relation)\/([1-9]\d*)$/;
 
 // Kullanım dışı anlamına gelen etiketler: ön ek ("disused:amenity") ya da "=yes". ruins bilerek yok, ören yerinde olağandır.
 export const CLOSED_TAGS = ['disused', 'abandoned', 'demolished', 'razed', 'removed', 'was', 'destroyed'];
@@ -23,7 +23,7 @@ export const CLOSED_TAGS = ['disused', 'abandoned', 'demolished', 'razed', 'remo
 const NAME_TAG = /^([a-z]+_)?name(_\d+)?$/;
 
 // Sunucunun metni günlükte yeni satır açamasın: iş akışı günlüğünde satır başı komut sayılabilir.
-const oneLine = (text) => text.replace(/[\p{Cc}\u2028\u2029]+/gu, ' ');
+export const oneLine = (text) => text.replace(/[\p{Cc}\u2028\u2029]+/gu, ' ');
 
 // Kimlik dosyasını doğrular (elle düzeltilebilir bir dosyadır). Kimlikler sorguya ve bağlantıya girer; bozuk satır hatadır.
 export function parseCandidates(data) {
