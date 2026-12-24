@@ -2,7 +2,9 @@
   "schemaVersion": 2,
   "province": 49,
   "updatedOn": "2026-12-24",
-  "contentLevel": 1,
+  "contentLevel": 2,
+  "tagline": "Malazgirt'in savaş alanı, baharda lale açan ovası ve lahana turşulu yemekleriyle bilinir.",
+  "intro": "Muş Ovası'nda lale, karlı dağların eteğinde her bahar üç hafta kadar açar. Malazgirt'te 1071 savaşının anıldığı park ile Bizans döneminden bir kale, kent merkezinde eski camiler, Yıldızlı Han ve müze gezilir. Murat Nehri'ni Selçuklu dönemine tarihlenen bir köprü aşar; ilin göllerinde kuşlar görülür. Sofrada lahana öne çıkar: kışlık çorti turşusu ete ve yarmaya katılır, yaprağı da sarılır. Köfte, çorti aşı, çorti turşusu ve eski kaşar tescillidir.",
   "whenToGo": "Mayıs, haziran, eylül ve ekim gezmek için ılımandır. Mayısta sık sık yağmur yağar; temmuz ve ağustos sıcak, kış soğuk geçer.",
   "bestMonths": [
     5,
@@ -18,6 +20,8 @@
       "kind": "tarihi-alan",
       "lat": 39.13946,
       "lon": 42.51247,
+      "hook": "Yıl dönümü yürüyüşü 2026'da burada bitti; ilçedeki müzede savaşın bir minyatürü var.",
+      "priority": "mutlaka",
       "why": "1071 Malazgirt Muharebesi'nin anıldığı millî park; namazgah, tören alanı, Fetih Yolu ve Türk boylarını temsil eden otağ çadırları vardır. Zaferin yıl dönümü her yıl 24-26 Ağustos'ta burada atlı okçuluk, cirit ve güreş gösterileriyle kutlanır.",
       "ids": {
         "osm": "way/170242414",
@@ -27,7 +31,9 @@
         "Milliyet",
         "Haber7",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Aile ve Sosyal Hizmetler Bakanlığı",
+        "Kültür ve Turizm Bakanlığı (Türkiye Müzeleri)"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -38,6 +44,8 @@
       "kind": "kale",
       "lat": 39.147,
       "lon": 42.54521,
+      "hook": "İki paralel sur eski ilçeyi çevreler; bayrak direğinin durduğu burç sağlamdır.",
+      "priority": "mutlaka",
       "why": "İlçe merkezindeki kale Bizans döneminde siyah sert taş ve Horasan harcıyla örüldü; İslam kaynaklarında Berber Kalesi diye geçer. Tuğrul Bey'in kuşatmalarına dayandı. Ağustos 2026 tarihli bir habere göre restorasyonu tamamlandı ve gezilebiliyor.",
       "ids": {
         "osm": "node/1813955106"
@@ -47,7 +55,9 @@
         "Türkiye Today",
         "Küre Ansiklopedi",
         "Pegasus şehir rehberi",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "enuygun",
+        "Muş Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -58,15 +68,20 @@
       "kind": "muze",
       "lat": 38.73267,
       "lon": 41.4902,
+      "hook": "Bir bölümü Alparslan'a ve Malazgirt'e, bir köşesi çocuklara ayrılmıştır.",
+      "priority": "vakit-varsa",
       "why": "1937-1938'de yapılan Atatürk İlkokulu binasında 2021'de açıldı. Salonlarda Kalkolitik ve Tunç Çağı'ndan Roma, Selçuklu ve Osmanlı dönemlerine kadar bölgeden çıkan eserler ile Osmanlı dönemi etnografya eşyası sergilenir.",
       "fee": "ucretsiz",
+      "kids": "uygun",
       "sources": [
         "Kültür ve Turizm Bakanlığı (Türkiye Müzeleri)",
         "Pegasus şehir rehberi",
         "enuygun",
         "Wikidata",
         "OpenStreetMap",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Haber7",
+        "Aile ve Sosyal Hizmetler Bakanlığı"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -77,6 +92,8 @@
       "kind": "cami",
       "lat": 38.73011,
       "lon": 41.48796,
+      "hook": "Moloz duvarlı yapının önünde kesme taştan, üç kubbeli bir son cemaat yeri vardır.",
+      "priority": "vakit-varsa",
       "why": "Kentin eski bölümündeki dikdörtgen planlı, moloz taştan cami 14. yüzyılın ikinci yarısına tarihlenir; kitabesi yoktur. Depremde hasar gören minaresi 1968 ve 1972'de onarıldı.",
       "ids": {
         "osm": "way/709884839",
@@ -97,6 +114,8 @@
       "kind": "cami",
       "lat": 38.73087,
       "lon": 41.49007,
+      "hook": "Minareyi çınarı andıran bitki motifli bir kuşak sarar; kapısında kandil kabartmaları var.",
+      "priority": "vakit-varsa",
       "why": "Muş valisi Alaaddin Bey'in 18. yüzyıl başında yaptırdığı, büyük merkezî kubbeli ve iki renkli kesme taş minareli cami; Alaaddin Bey'in aynı dönemde yaptırdığı, kapısında kaplumbağa kabartması bulunan hamam da kentte ayaktadır.",
       "ids": {
         "osm": "way/709884836",
@@ -118,6 +137,8 @@
       "kind": "cami",
       "lat": 38.72992,
       "lon": 41.48912,
+      "hook": "Ortadaki kubbenin iki yanını basık kubbeler tamamlar; yuvarlak kemerli mihrabı sadedir.",
+      "priority": "vakit-varsa",
       "why": "Selçuklu dönemine ait Aslanlı (Arslanlı) Han'ın içinde yer alan, kare planlı ve büyük kubbeli cami; minaresi 20. yüzyıl başında eklendi. Ulu Camii ile aynı eski çarşı bölgesindedir.",
       "ids": {
         "osm": "way/247187873",
@@ -138,6 +159,8 @@
       "kind": "tarihi-alan",
       "lat": 38.73052,
       "lon": 41.48939,
+      "hook": "2024 tarihli bir rehbere göre kültür ve sanat merkezidir; sergi gezilir, kahve içilir.",
+      "priority": "vakit-varsa",
       "why": "Kent merkezindeki iki katlı tarihî han, cephesindeki yıldız motifleriyle adını alır; taş duvarları, ahşap ayrıntıları ve geniş avlusuyla Ulu Camii ve Hacı Şeref Camii'ye yürüme uzaklığındadır.",
       "sources": [
         "Muş Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü",
@@ -153,6 +176,8 @@
       "kind": "kopru",
       "lat": 38.86274,
       "lon": 41.51266,
+      "hook": "Hâlâ kullanılır: üzerinden yürüyerek geçilir, çevresinde piknik yapılır.",
+      "priority": "mutlaka",
       "why": "Murat Nehri üzerindeki yaklaşık 143 metre uzunluğunda, 12 gözlü taş köprü Selçuklu dönemine tarihlenir; Osmanlı döneminde 1871'de onarıldı. Muş merkezin kuzeyinde, ovanın ortasındadır.",
       "sources": [
         "Muş Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü",
@@ -170,6 +195,8 @@
       "kind": "kilise",
       "lat": 38.69585,
       "lon": 41.5195,
+      "hook": "Kent merkezine yakın, ortaçağdan kalma bir Ermeni yapı topluluğudur.",
+      "priority": "meraklisina",
       "why": "Muş'un yaklaşık 11 km güneydoğusunda, Kepenek köyündeki Ermeni manastırının kuruluşu geleneğe göre 4. yüzyıla dayanır; bugünkü kalıntılar 11. yüzyıl ve sonrasına aittir. Çan kulesinin alt katı ve şapel duvarları harabe hâlinde ayaktadır.",
       "ids": {
         "osm": "way/183044068",
@@ -191,6 +218,8 @@
       "kind": "gol",
       "lat": 39.13664,
       "lon": 41.73878,
+      "hook": "Berrak suyu dağların karıyla beslenir; kuş gözlemi için ilkbahar ve yaz önerilir.",
+      "priority": "meraklisina",
       "why": "Akdoğan Dağları'nda yaklaşık 2.150 metrede volkanik kökenli iki göl; büyüğü yöre halkınca Hamurpet diye anılır, küçüğü yeraltından onu besler. Çevresi sarp kayalıklarla çevrilidir; turna, kaz ve ördek görülür.",
       "sources": [
         "Wikipedia (en)",
@@ -208,6 +237,8 @@
       "kind": "gol",
       "lat": 39.02206,
       "lon": 42.30213,
+      "hook": "Suyu bulanık olduğundan Bulanık Gölü diye de anılır; kışın yüzeyi donar.",
+      "priority": "vakit-varsa",
       "why": "Bulanık'ın yaklaşık 10 km güneyinde, 1.600 metre dolayındaki platoda sığ bir set gölü; Bilican Dağları'nın kar suları ve küçük derelerle beslenir. Angut ve telli turna gibi kuşlar görülür; doğal sit alanıdır.",
       "ids": {
         "osm": "relation/2436693",
@@ -228,6 +259,8 @@
       "kind": "gol",
       "lat": 39.33674,
       "lon": 42.3228,
+      "hook": "Adı sularında yaşayan kazlardan gelir; bir gezi yazısı ilk kaydı 1665'e tarihler.",
+      "priority": "meraklisina",
       "why": "Malazgirt'in kuzeyinde, Aktuzla yakınlarında karstik kökenli küçük ve sığ göl; suyu tuzlu ve acıdır, çevresi sazlıktır. İlkbaharda göçmen kuşların uğrak yeridir; gün doğumu ve batımı fotoğrafları için önerilir.",
       "sources": [
         "Muş Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü",
@@ -245,6 +278,8 @@
       "kind": "cami",
       "lat": 38.95284,
       "lon": 42.06932,
+      "hook": "Medresenin iki büyük odası ve bir salonu vardır; odalarda kitaplık pencereler durur.",
+      "priority": "meraklisina",
       "why": "Mollakent köyündeki Selçuklu dönemi cami, Şeyh İbrahim'in 1290'da yaptırdığı kabul edilen, Ahlat taşından bir yapıdır. Yanındaki medrese, türbe ve eski mezarlık aynı köy içinde birlikte gezilir.",
       "ids": {
         "osm": "way/718798446",
@@ -265,6 +300,8 @@
       "kind": "cami",
       "lat": 39.01377,
       "lon": 42.09726,
+      "hook": "Yapıya iki kapıdan girilir, içerisi dört pencereden ışık alır.",
+      "priority": "meraklisina",
       "why": "Esenlik köyündeki Ahlat taşından, tek kubbeli küçük Selçuklu dönemi cami; 1985'te onarıldı. Yapım tarihi kaynaklarda 1194 ya da kitabeye göre 1325 olarak farklı verilir.",
       "sources": [
         "Muş Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü",
@@ -282,19 +319,37 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "İçli köfteyi andırır; bulgurlu hamuru en az yarım saat yoğrulur.",
+      "priority": "mutlaka",
       "description": "Satırla çekilmiş et ve ince bulgur hamurunun içine kavrulmuş yağlı kıyma ve soğan konur; köfteler haşlanır, pul biberli tereyağında çevrilip kekikli yağ sosuyla sunulur. Yörede hafta direği diye de anılır.",
+      "ingredients": [
+        "Yağsız ve yağlı kıyma",
+        "İnce bulgur",
+        "Kuru soğan",
+        "Tereyağı",
+        "Yumurta",
+        "Kekik, pul biber"
+      ],
+      "origin": "Geçmişi eskiye uzanır; yapılışı Mezopotamya ve Anadolu'nun içli köftelerine benzer. Yörede hafta direği de denir, ama bu adın nereden geldiği kaynaklarda açıklanmaz.",
+      "whenEaten": "Gündelik yemektir; düğün ve bayram sofralarına da çıkar, en çok kışın sevilir.",
+      "howEaten": "Yanına yoğurt, pilav ya da mevsim salatası konur.",
+      "variants": "İçine ceviz ve haşlanmış pirinç konan tarifi de vardır; tescilli tarifte bunlar yer almaz.",
       "registration": {
         "no": 966,
         "date": "2021-12-07",
+        "holder": "Muş İl Kültür ve Turizm Müdürlüğü",
+        "area": "Muş ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Tarihsiz bir şehir rehberi bir lokantada sunulduğunu yazar; bugün nerede bulunduğu yörede sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "Muş Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü",
-        "Pegasus şehir rehberi"
+        "Pegasus şehir rehberi",
+        "yemek.com"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "49-mus-corti-asi",
@@ -302,18 +357,33 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Ekşiliğini sirkesiz kurulmuş lahana turşusundan alır; et kemikten ayrılana dek pişer.",
+      "priority": "mutlaka",
       "description": "Tereyağında kavrulan kemikli kuzu eti, salça, çorti turşusu ve yarma buğdayla birlikte yaklaşık bir saat pişirilerek yapılan ekşimsi yemek.",
+      "ingredients": [
+        "Çorti turşusu",
+        "Kemikli kuzu kolu",
+        "Yarma",
+        "Tereyağı",
+        "Domates salçası"
+      ],
+      "origin": "Çorti, yörede kelem denen lahananın doğranıp kavanoza basılmasıyla kurulan turşunun adıdır. Turşu, yarma ve etle pişirilince yemek olur; Muş'ta uzun yıllardır yapılır.",
+      "variants": "Bir araştırmaya göre çorti yarma, buğday ya da etle birleştirilerek yemek yapılır.",
       "registration": {
         "no": 409,
         "date": "2019-01-10",
+        "holder": "Muş Sanayi ve Teknoloji İl Müdürlüğü",
+        "area": "Muş ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "Aydın Gastronomy (2025)"
+        "Aydın Gastronomy (2025)",
+        "DergiPark (akademik makale)"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "49-mus-corti-tursusu",
@@ -321,18 +391,36 @@
       "category": "kiler",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Kışı uzun geçen Muş'ta evlerin erzak hazırlığı güzden önce başlar; bu turşu da kışlıktır.",
+      "priority": "vakit-varsa",
       "description": "İnce doğranmış beyaz lahana (yörede kelem) tuz, pul biber, reyhan, limon ve nohutla karıştırılıp kavanoza basılarak yapılan sirkesiz turşu; bir iki haftada olgunlaşır, tek başına ya da çorti aşında kullanılır.",
+      "ingredients": [
+        "Beyaz lahana",
+        "Kaya tuzu",
+        "Pul biber",
+        "Reyhan",
+        "Limon",
+        "Nohut"
+      ],
+      "origin": "Çorti, Muş'ta lahanayı kışa saklamanın en yaygın yoludur. Tescil belgesinde, Lokman Hekim'in çok lahana yiyen yöre halkına baharda çıkan uçkun otunun iyi geldiğini fark ettiği anlatılır.",
+      "whenEaten": "Kışın yenmek üzere kurulur.",
+      "howEaten": "Yemeklerin yanında yenir.",
+      "variants": "Nohut yerine ekşitilmiş hamurla da kurulur; soğan eklenen tarifi de vardır.",
       "registration": {
         "no": 294,
         "date": "2017-12-25",
+        "holder": "Muş Sanayi ve Teknoloji İl Müdürlüğü",
+        "area": "Muş ili.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Evlerde kış hazırlığı olarak kurulur. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "Muş Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü"
+        "Muş Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü",
+        "Aydın Gastronomy (2025)"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "49-mus-eski-kasari",
@@ -340,17 +428,34 @@
       "category": "peynir",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Sütü, yazın yaylalarda otlatılan hayvanlardan gelir.",
+      "priority": "vakit-varsa",
       "description": "Koyun sütü ağırlıklı, inek ve keçi sütü katılarak yapılan kaşar; haşlanıp yoğrulduktan sonra yağlı kâğıda sarılır ve soğuk depoda aylarca olgunlaştırılır. 2023'te tescil edildi.",
+      "ingredients": [
+        "Koyun sütü",
+        "İnek sütü",
+        "Keçi sütü",
+        "Peynir mayası",
+        "Tuz"
+      ],
+      "origin": "Muş'ta geçmişi eskiye dayanır; bir aile işletmesi 1958'den beri üretir. 2024 tarihli bir habere göre ildeki sekiz süt işletmesinin altısı kaşar yapar.",
+      "variants": "Tescil belgesinde koyun sütü ağır basar; 2024 tarihli bir haberde ise karışımın yarısının inek sütü olduğu yazılıdır.",
       "registration": {
         "no": 1393,
         "date": "2023-06-22",
+        "holder": "Muş İl Tarım ve Orman Müdürlüğü",
+        "area": "Muş ili.",
         "group": "Peynirler"
       },
+      "howToFind": "Bir şehir rehberine göre semt pazarında bulunur; 2024'te İstanbul, İzmir ve Ankara'ya da gönderiliyordu.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "Daily Sabah"
+        "Daily Sabah",
+        "Politikam",
+        "Milliyet",
+        "Pegasus şehir rehberi"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "49-kircikli-kelem-sarmasi",
@@ -358,11 +463,27 @@
       "category": "yemek",
       "registered": false,
       "registrationType": null,
+      "hook": "Yaprağın sarmaya gelmeyen sert parçaları atılmaz, tencerenin dibine döşenir.",
+      "priority": "vakit-varsa",
       "description": "Lahana yaprakları bulgur, yağlı kıyma ve soğanla sarılır; lahananın sert kısımları (kırçik) domates, biber ve salçayla sos yapılıp sarmalarla kat kat dizilir. Kırkçikli kelem dolması adıyla da bilinir.",
+      "ingredients": [
+        "Lahana",
+        "Yağlı kıyma",
+        "Bulgur",
+        "Kuru soğan",
+        "Domates, biber, salça",
+        "Reyhan"
+      ],
+      "origin": "Kırçik, yörede lahananın sert kısmına verilen addır. Kimi köylerde kırçikli lahana dolması ya da kırçikli kelem dolması diye de bilinir.",
+      "whenEaten": "Dinî bayramlarda, özel günlerde ve kışın yapılır; lahana güzün yetişir, tazesiyle sarılanı daha lezzetli sayılır.",
+      "howEaten": "Sade ya da sarımsaklı yoğurtla yenir; Malazgirt'te üstüne suda ezilmiş kurut gezdirilir.",
+      "variants": "Bulgur yerine pirinçle de sarılır.",
+      "howToFind": "2025 tarihli bir araştırmaya göre Muş'taki işletmelerin menülerinde yer almaz. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Aydın Gastronomy (2025)",
         "Muş Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü",
-        "goturkiye.com"
+        "goturkiye.com",
+        "DergiPark (akademik makale)"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -372,12 +493,23 @@
       "category": "yemek",
       "registered": false,
       "registrationType": null,
+      "hook": "Kırık pirinçle hazırlanan içine bir tutam sumak katılır.",
+      "priority": "vakit-varsa",
       "description": "Lahana yapraklarına kuşbaşı et ve pirinçli iç doldurulup tencerede uzun süre ağır ateşte pişirilen dolma; yörede hasut dolması diye de geçer.",
+      "ingredients": [
+        "Lahana",
+        "Kuşbaşı et ya da yağlı kıyma",
+        "Kırık pirinç",
+        "Sumak"
+      ],
+      "variants": "Kuşbaşı et yerine yağlı kıymayla da doldurulur; adı hazüt dolması diye de geçer.",
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "ensonhaber",
         "Muş Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü",
         "goturkiye.com",
-        "Pegasus şehir rehberi"
+        "Pegasus şehir rehberi",
+        "DergiPark (akademik makale)"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -387,11 +519,23 @@
       "category": "yemek",
       "registered": false,
       "registrationType": null,
+      "hook": "Sofrası et ağırlıklı bir ilde, içinde et bulunmayan yemeklerdendir.",
+      "priority": "vakit-varsa",
       "description": "Yörede kurut denen kurutulmuş yoğurt, un, bulgur, sarımsak ve soğanla hazırlanan köy yemeği.",
+      "ingredients": [
+        "Kurut (kurutulmuş yoğurt)",
+        "Un",
+        "Bulgur",
+        "Sarımsak",
+        "Soğan"
+      ],
+      "variants": "Bulgur unu ve yoğurtla yapılan tarifi de vardır.",
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "ensonhaber",
         "Muş Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü",
-        "Pegasus şehir rehberi"
+        "Pegasus şehir rehberi",
+        "DergiPark (akademik makale)"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -401,13 +545,23 @@
       "category": "yemek",
       "registered": false,
       "registrationType": null,
+      "hook": "Kilerdeki üç malzeme yeter: un, yağ ve yumurta.",
+      "priority": "vakit-varsa",
       "description": "Un ve yağın karıştırılıp içine yumurta kırılarak kızartılmasıyla yapılan basit yöresel yemek.",
+      "ingredients": [
+        "Un",
+        "Yağ",
+        "Yumurta"
+      ],
+      "origin": "Muş yemeklerini inceleyen akademik bir yazıda adı mirtıge olarak geçer.",
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "ensonhaber",
         "Muş Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü",
-        "Pegasus şehir rehberi"
+        "Pegasus şehir rehberi",
+        "DergiPark (akademik makale)"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "49-herse",
@@ -415,13 +569,62 @@
       "category": "yemek",
       "registered": false,
       "registrationType": null,
+      "hook": "İlin iki temel ürününü, buğdayı ve eti tek yemekte buluşturur.",
+      "priority": "vakit-varsa",
       "description": "Haşlanıp kemikten ayrılan etin haşlanmış buğdayla birleştirilip üzerine kızdırılmış yağ gezdirilerek sunulduğu yemek.",
+      "ingredients": [
+        "Kemiksiz et",
+        "Buğday",
+        "Tereyağı",
+        "Tuz",
+        "Baharat"
+      ],
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "ensonhaber",
-        "Muş Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü"
+        "Muş Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü",
+        "DergiPark (akademik makale)"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "49-helimasi-corbasi",
+      "name": "Helimaşı Çorbası",
+      "category": "corba",
+      "registered": false,
+      "registrationType": null,
+      "hook": "İçinde hem et hem de iki çeşit bakliyat vardır.",
+      "priority": "vakit-varsa",
+      "description": "Haşlanıp kemiğinden ayrılan etin nohut, mercimek ve soğanla birlikte hazırlandığı çorba; Muş'un yöre yemekleri arasında sayılır.",
+      "ingredients": [
+        "Haşlanmış et",
+        "Nohut",
+        "Mercimek",
+        "Soğan"
+      ],
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
+      "sources": [
+        "ensonhaber",
+        "DergiPark (akademik makale)",
+        "yolcu360 blog"
+      ],
+      "verifiedOn": "2026-12-24"
     }
   ],
-  "venues": []
+  "venues": [],
+  "buys": [
+    {
+      "id": "49-mus-hali-ve-kilimi",
+      "name": "Muş El Dokuması Halı ve Kilim",
+      "kind": "el-sanati",
+      "hook": "Malazgirt'teki eski örneklerin yün ipliği elde, teşi denen aletle eğrilmiştir.",
+      "description": "Malazgirt dokumalarında yün ile geometrik ve bitki desenleri görülür; ucuz makine halısı gelince yenileri dokunmaz olmuştur. Muş'ta 2019'da kadınlar kurslarda halı ve kilim dokuyordu. Bir şehir rehberi merkezdeki mağazalarda el dokuması halı bulunduğunu yazar; gitmeden sorulmalı.",
+      "sources": [
+        "Marmara Üniversitesi Açık Erişim",
+        "Aile ve Sosyal Hizmetler Bakanlığı",
+        "Pegasus şehir rehberi"
+      ],
+      "verifiedOn": "2026-12-24"
+    }
+  ]
 }
