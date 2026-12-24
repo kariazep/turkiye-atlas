@@ -4,6 +4,7 @@ Bu klasör, içerik hazırlarken başvurulan ham açık verileri tutar. Harita d
 - `osm/<plaka>-aranan.txt`: OSM'de ada göre arama listesi (her satır bir düzenli ifade parçası; elle yazılır). İsteğe bağlıdır: yoksa yalnızca etiket sorgusu çalışır.
 - `wikidata/<plaka>.json`: Wikidata'dan koordinatlı öğeler.
 - `ilce/<plaka>.json`: ilçe sınırı çiziminin köken kaydı (OpenStreetMap veri zamanı, ilişki kimlikleri, ilçe sayısı, sadeleştirme eşiği, tutan sorgu biçimi, ayıklanan komşu ilçeler, uyarılar). Çizimin kendisi `src/data/districts/<plaka>.json`'dadır; ham geometri kaydedilmez.
+- `kimlik/osm-adaylari.json`: atlastaki yer ve mekânların OpenStreetMap'teki karşılığı (aday). İş akışıyla çekilmez, `osm/` dosyalarından üretilir; aşağıda anlatılır.
 
 Dosya adlarında plaka baştaki sıfırsız yazılır (Ağrı: `osm/4.json`); ISO kodu iki hanelidir (`TR-04`).
 
@@ -11,6 +12,13 @@ Dosya adlarında plaka baştaki sıfırsız yazılır (Ağrı: `osm/4.json`); IS
 İş akışı yalnızca elle başlatılır; dal gönderiminde çalışmaz. GitHub'da Actions → “Harita verisi çek” → Run workflow → `plates` kutusuna virgülle ayrılmış, boşluksuz plakalar yazılır (ör. `44,62,12`). `plates` doluysa eski tek il girdileri (`plate` ve `iso`) yok sayılır; boşsa iş akışı bugünkü gibi tek il çalışır. Plakalar 1-81 arası olmalı ve listede tekrar etmemeli; değilse iş ilk adımda durur.
 
 - Harita: her il için `osm/<plaka>.json` ve `wikidata/<plaka>.json` ayrı yazılır, hepsi tek kayıtla aynı dala gönderilir. Bir ilin OSM ya da Wikidata adımı başarısız olsa da öteki iller sürer; özette il başına öğe sayısı ya da hata yazılır. Bir ilin bile OSM adımı başarısızsa iş kırmızı biter (o ana dek çekilenler yine kaydedilir); yalnız Wikidata başarısızsa sarı uyarı verilir. İller arasında Overpass sunucusu için 30 sn beklenir.
+
+## Kimlik adayları
+`kimlik/osm-adaylari.json`, `npm run match:osm` ile üretilir (ağa çıkmaz). Atlasın konumlu yer ve mekânları kendi ilinin `osm/<plaka>.json` dosyasıyla eşlenir: 3 metre içindeki öğe adaydır. Birden çok öğe varsa adı uyan tek öğe seçilir; seçilemeyen kayıt dosyaya girmez, komutun özetinde adıyla yazar. Kaydın `ids.osm` alanı doluysa o kimlik kullanılır. Bir il dosyasında yer ya da mekân, `osm/` klasöründe bir çekim değişince yeniden üretilir, yoksa `npm test` hata verir. `npm run match:osm -- --check` dosyanın güncel olduğunu denetler, dosyayı değiştirmez.
+
+Her satırda kaydın anahtarı (`yer:<kimlik>` ya da `mekan:<kimlik>`), öğenin kimliği, çekim günü, öğenin o günkü adı ve noktası, adın kayıttakine uyup uymadığı (`nameMatches`), öğenin başka bir satırda da olup olmadığı (`shared`) ve varsa Wikidata kimliği bulunur. Eşleşme kanıt değil adaydır; atlas kaydına bakılmadan yazılmaz.
+
+Satıra elle iki işaret yazılabilir: `"kapali": true` yazılan aday izlenmez, `"elle": true` yazılan adayın kimliğini betik değiştirmez. İşaretli satır, kaydı atlasta durdukça olduğu gibi kalır; işaretsiz satırdaki elle değişiklik yeniden üretince silinir.
 
 ## İlçe sınırları
 Aynı iş akışı `mode` kutusunda `ilce` seçilerek başlatılır; plakalar yine `plates` ile verilir. İlgi noktası ve Wikidata çekilmez. Her ilin sınırı (admin_level 4) ve ilçeleri (admin_level 6) çekilir, aynı işte sadeleştirilir ve başarılı iller tek kayıtla dala gönderilir. Bir ilçenin halkası kapanmıyorsa ya da ilçe sayısı beklenenle (`scripts/lib/district-counts.mjs`) tutmuyorsa o il yazılmaz; neden günlükte, eksik iller iş sonunda listelenir ve yalnızca onlar yeniden çalıştırılır.
@@ -36,7 +44,7 @@ Liste sorgusu başarısız olursa il, doğrudan alt birimlerine (ilçelere, gere
 OSM'de birleşik etiket sorgusu iki sunucuda da başarısız olursa dokuz etiket ifadesi ayrı ayrı sorulup birleştirilir; parçalardan biri bile başarısızsa adım başarısız sayılır (eksik dosya yazılmaz).
 Dosya biçimleri aynı kalır; yalnızca OSM dosyasına `tagQueryMode` alanı eklenir (`single`: tek sorgu, `split`: ifade ifade). Bölünmüş sorguda `servers.tag` yanıt veren sunucuları virgülle sayar.
 
-OpenStreetMap verisi © OpenStreetMap katkıda bulunanlar; ODbL 1.0 lisansıyla kullanılır.
+OpenStreetMap verisi (`osm/`, `ilce/` ve ondan türeyen `kimlik/`) © OpenStreetMap katkıda bulunanlar; ODbL 1.0 lisansıyla kullanılır.
 Wikidata verisi CC0 1.0 lisanslıdır (Wikidata, CC0 1.0).
 Bu veri yalnızca başvuru içindir; atlas notları kendi cümlelerimizle yazılır.
 Bu klasör uygulamaya paketlenmez; uygulama kodu buradan hiçbir şey içe aktarmaz.
