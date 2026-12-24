@@ -24,10 +24,11 @@ import { encode } from '../lib/import/gpx.testHelper';
 import type { ImportPoint } from '../lib/import/points';
 import { defaultSelection } from '../lib/import/selection';
 import { ImportProvider, createImportStore, type ImportState } from '../lib/importState';
-import { LOADING_STATE, readyState, type JournalNotice, type JournalState } from '../lib/journal/controller';
+import { LOADING_STATE, createJournalController, readyState, type JournalNotice, type JournalState } from '../lib/journal/controller';
 import { EMPTY_JOURNAL, type Journal, type Visit } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
 import { SAMPLE_JOURNAL, SAMPLE_TRIP_IDS, SAMPLE_TRIP_JOURNAL, journalWith, visitsOf } from '../lib/journal/sampleJournal.testHelper';
+import { createJournalStorage, createMemoryAdapter } from '../lib/journal/storage';
 import type { MonthId } from '../lib/journal/tripCalendar';
 import { JournalViewProvider, createJournalViewStore } from '../lib/journalViewState';
 import { IDLE_STATE, createLocationController, type LocationState } from '../lib/location/controller';
@@ -982,7 +983,6 @@ const MOVE_SHEETS: Case[] = [
   ['yeni gezi', openListSheet(rotamScreen, [moveText.move, tripText.create], { journal: routedTrips() })],
 ];
 
-// Rota adıyla: yeni bir rota eklenip taranmazsa derleme hata verir.
 // Ayarlar'ın telefondaki hâlleri: “ANA EKRAN” bölümü; press verilirse düğmesine dokunulmuş hâli.
 interface HomeScreenWorld {
   status?: () => Promise<WidgetStatus>;
@@ -994,8 +994,10 @@ const canAdd = async () => ({ count: 0, canPin: true });
 async function phoneSettings({ status = canAdd, journal = withJournal, prefs = EMPTY_PREFS, press }: HomeScreenWorld): Promise<Element> {
   widget.api = { status, refresh: async () => {}, pin: async () => {} };
   widget.write = press ?? widget.write;
+  // Yüklenirken taranan defterin dosyası hiç gelmez.
+  const controller = journal.status === 'loading' ? createJournalController({ storage: { ...createJournalStorage(createMemoryAdapter()), load: never } }) : undefined;
   const unmount = mount(
-    <JournalProvider initialState={journal}>
+    <JournalProvider controller={controller} initialState={journal}>
       <PrefsProvider initialPrefs={prefs}>
         <SettingsScreen />
       </PrefsProvider>
@@ -1015,12 +1017,16 @@ const HOME_SCREENS: Case[] = [
   ['telefonda, eklenebilir', await phoneSettings({})],
   ['telefonda, elle eklenir', await phoneSettings({ status: async () => NO_WIDGET })],
   ['telefonda, widget var', await phoneSettings({ status: async () => ({ count: 1, canPin: true }) })],
+  ['telefonda, widget var, elle eklenir, en büyük yazı', await phoneSettings({ status: async () => ({ count: 1, canPin: false }), prefs: LARGEST })],
   ['telefonda, hazırlanıyor', await phoneSettings({ press: never })],
   ['telefonda, soru açıldı, en büyük yazı', await phoneSettings({ press: async () => {}, prefs: LARGEST })],
   ['telefonda, hazırlanamadı', await phoneSettings({ press: () => Promise.reject(new Error('yer yok')) })],
   ['telefonda, okunamayan defter', await phoneSettings({ journal: readyState(EMPTY_JOURNAL, 'load-failed') })],
+  ['telefonda, okunamayan defter, elle eklenir', await phoneSettings({ status: async () => NO_WIDGET, journal: readyState(EMPTY_JOURNAL, 'load-failed') })],
+  ['telefonda, defter yükleniyor', await phoneSettings({ journal: LOADING_STATE })],
 ];
 
+// Rota adıyla: yeni bir rota eklenip taranmazsa derleme hata verir.
 const SCREENS: Record<Route['name'], Case[]> = {
   nearby: [
     ['konum bekleniyor', draw(<NearbyScreen />)],
@@ -1739,7 +1745,7 @@ describe('taranan ekranlar', () => {
     expect(missing.map(([state]) => state)).toEqual(['bulunamadı']);
   });
 
-  it('Ayarlar’ın “ANA EKRAN” bölümü telefondaki sekiz hâliyle taramadadır; tarayıcıda yoktur', () => {
+  it('Ayarlar’ın “ANA EKRAN” bölümü telefondaki bütün hâlleriyle taramadadır; tarayıcıda yoktur', () => {
     const { homeScreen: text } = strings.settings;
     const known: string[] = Object.values(text);
     const shown = (state: string) => descendants(rootOf(`settings: ${state}`)).filter(({ children }) => children.length === 1 && typeof children[0] === 'string').map(textOf).filter((line) => known.includes(line));
@@ -1749,13 +1755,25 @@ describe('taranan ekranlar', () => {
       [...start, text.add],
       [...start, text.manual],
       [...start, text.added, text.add],
+      [...start, text.added, text.manual],
       [...start, text.add, text.working],
       [...start, text.add, text.asked],
       [...start, text.add, text.failed],
       [...start, text.add],
+      [...start, text.manual],
+      start,
     ]);
-    expect(texts('settings: telefonda, okunamayan defter', 'p')).toContain(strings.journal.notices['load-failed']);
+    const unreadable = HOME_SCREENS.map(([state]) => state).filter((state) => texts(`settings: ${state}`, 'p').includes(strings.journal.notices['load-failed']));
+    expect(unreadable).toEqual(['telefonda, okunamayan defter', 'telefonda, okunamayan defter, elle eklenir']);
     expect(shown('ayarlar okundu')).toEqual([]);
+  });
+
+  it('“Yeni sürüme bak” Ayarlar’ın her hâlinde taramadadır; tarayıcıda açılacağını söyleyen cümle bağlantının açıklamasıdır', () => {
+    const { link, hint } = strings.settings.newVersion;
+    for (const [state, root] of SCREENS.settings) {
+      const described = descendants(root).filter((item) => item.tag === 'a' && textOf(item) === link).map(({ attrs }) => attrs['aria-describedby']);
+      expect(described.map((id) => descendants(root).filter(({ attrs }) => attrs.id === id).map(textOf)), state).toEqual([[hint]]);
+    }
   });
 
   it('gezi sayfasının bölümleri, tarihsiz ziyaretleri bağlama ve formdaki GEZİ alanı taramadadır', () => {

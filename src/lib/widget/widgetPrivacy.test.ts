@@ -1,7 +1,8 @@
 // Defterden widget'a yalnızca il sayısı ve boyalı iller geçer: deftere yazılan hiçbir söz, tarih ya da nokta özetin
-// metninde, dosya adlarında ve resmin çizim çağrılarında yoktur.
+// metninde, dosya adlarında ve resmin çizim çağrılarında yoktur. Ters yönde de geçiş yoktur: yedekte widget'ın izi olmaz.
 import { expect, it } from 'vitest';
 import { atlasByPlate } from '../../data/atlas/index.ts';
+import { backupText, parseBackup } from '../backup/backup';
 import type { Journal, Visit } from '../journal/model';
 import { parseJournalFile, serializeJournal } from '../journal/model';
 import { journalWith, recordKeys } from '../journal/sampleJournal.testHelper';
@@ -70,4 +71,15 @@ it('özette, dosya adında ve çizimde defterin hiçbir sözü yoktur', async ()
       expect(text.includes(secret), `${name}: ${secret}`).toBe(false);
     }
   }
+});
+
+it('widget yazıldıktan sonra alınan yedekte widget alanı yoktur; böyle bir alan yedeği okunmaz yapar', async () => {
+  const { files } = memoryWidgetFiles();
+  await createWidgetWriter({ files, painter: () => fakePainter((name) => name).deps, refresh: async () => {} }).write({ journal, theme: 'dark', today: '2026-12-24' });
+  const text = backupText(journal);
+  const file = JSON.parse(text);
+  expect(Object.keys(file).sort()).toEqual(['closed', 'entries', 'goals', 'lists', 'own', 'rankings', 'schemaVersion', 'stamp', 'trips']);
+  expect(text).not.toMatch(/widget|harita-|ozet/i);
+  expect(parseBackup(text, '2026-12-24').ok).toBe(true);
+  expect(parseBackup(JSON.stringify({ ...file, widget: { count: 1 } }), '2026-12-24')).toEqual({ ok: false, error: 'not-backup' });
 });
