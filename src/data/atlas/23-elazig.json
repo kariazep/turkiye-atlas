@@ -1223,6 +1223,79 @@
         "Küre Ansiklopedi"
       ],
       "verifiedOn": "2026-12-22"
+    },
+    {
+      "id": "23-yagli-ekmek",
+      "name": "Yağlı Ekmek",
+      "category": "ekmek",
+      "registered": false,
+      "registrationType": null,
+      "hook": "İl dışından isteyenlere otobüsle, kargoyla yollanan bir çarşı lezzetidir.",
+      "priority": "vakit-varsa",
+      "description": "Un, süt, tereyağı ve ekşi mayayla yapılan, yağlı ve tuzlu bir ekmektir. Fırınlar onu peynirli ekmekle birlikte çıkarır; o ekmek ise şekerlidir.",
+      "ingredients": [
+        "Un",
+        "Süt",
+        "Tereyağı",
+        "Ekşi maya",
+        "Tuz"
+      ],
+      "origin": "Elazığ'a özgü sayılır. Kapalı Çarşı'da 1928'de kurulduğu anlatılan fırının iki ana ürününden biridir; öteki peynirli ekmektir.",
+      "whenEaten": "Sabah kahvaltısında yenir; ramazanda fırınlar onu pideyle birlikte çıkarır.",
+      "howEaten": "Çayla, zeytinle ve tulum peyniriyle yenmesi önerilir.",
+      "whereToBuy": [
+        {
+          "name": "Elazığ Kapalı Çarşı",
+          "kind": "carsi-pazar",
+          "district": "Merkez",
+          "note": "Çarşının içindeki eski fırın satar; bilgi 2021'den, gitmeden bakılmalı."
+        }
+      ],
+      "howToFind": "Ramazanda fırınlar özellikle öğleden sonra yoğun olur.",
+      "sources": [
+        "ART/icle Dergisi (Kardeş Delil ve ark., 2022)",
+        "Elazığ İl Kültür ve Turizm Müdürlüğü yemek kitabı",
+        "Posta",
+        "Harbi Yiyorum",
+        "Elazığ Online",
+        "Hürriyet Seyahat"
+      ],
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "23-badem-sekeri",
+      "name": "Badem Şekeri",
+      "category": "tatli",
+      "registered": false,
+      "registrationType": null,
+      "hook": "En makbulü ince kabuklusudur; tazesi yumuşaktır, ağızda hemen dağılır.",
+      "priority": "vakit-varsa",
+      "description": "Kavrulan badem, dönen kazanda üstüne azar azar şeker şerbeti dökülerek kaplanır; iş iki üç saati bulur. Ramazanda birçok çerezci kazanı dükkânının önüne kurar ve şekeri orada yapar.",
+      "ingredients": [
+        "Badem",
+        "Pancar şekeri"
+      ],
+      "origin": "Ustalar onu Osmanlı'dan gelen bir gelenek diye anlatır. Yerli badem Elazığ'dan, ayrıca Adıyaman, Şanlıurfa ve Tunceli'den toplanır.",
+      "whenEaten": "En çok ramazanda, iftardan sonraki çay saatinde yenir.",
+      "howEaten": "Çayın ya da kahvenin yanında çerez gibi atıştırılır.",
+      "variants": "Vişneli, limonlu ve Türk kahveli çeşitleri de yapılır.",
+      "whereToBuy": [
+        {
+          "name": "Elazığ Kapalı Çarşı",
+          "kind": "carsi-pazar",
+          "district": "Merkez",
+          "note": "Orcik ve Ağın leblebisi gibi yöre ürünleriyle birlikte satılır."
+        }
+      ],
+      "howToFind": "Ramazanda dükkân önlerindeki kazanlara bakılır; başka illere gönderen dükkânlar da vardır.",
+      "sources": [
+        "Habertürk (İHA)",
+        "NTV (İHA)",
+        "Posta",
+        "İstiklal",
+        "bizevdeyokuz"
+      ],
+      "verifiedOn": "2026-12-24"
     }
   ],
   "venues": [

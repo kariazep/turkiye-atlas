@@ -2,7 +2,9 @@
   "schemaVersion": 2,
   "province": 12,
   "updatedOn": "2026-12-24",
-  "contentLevel": 1,
+  "contentLevel": 2,
+  "tagline": "Yüzen adaları, kayaya oyulmuş odaları, oğlak kavurması ve yayla balıyla bilinir.",
+  "intro": "Bingöl, Murat Nehri ile Peri Suyu'nun geçtiği, meşe ormanları geniş yer tutan dağlık bir ildir. Gezginin aklına önce Solhan'daki Yüzen Adalar gelir; Zağ Mağaraları'na da aynı Muş yolundan sapılır. Genç'te iki kale kalıntısı, Kiğı'da 1402 tarihli bir cami ile tepedeki kale görülür; Hesarek'te bir kayak merkezi vardır. Sofrada oğlak kavurması, ayranla pişen mastuva ve dut pekmezli burma kadayıf öne çıkar. İlin adı, parçalanıp bin göle dönüşen bir göl söylencesiyle açıklanır.",
   "whenToGo": "Mayıs, haziran, eylül ve ekim gezmek için ılımandır. Mayısta sık sık yağmur yağar; temmuz ve ağustos sıcak, kış soğuk geçer.",
   "bestMonths": [
     5,
@@ -18,7 +20,12 @@
       "kind": "doga",
       "lat": 38.97235,
       "lon": 40.9452,
+      "hook": "Üstünde bodur dişbudaklar büyüyen kara parçaları suda sal gibi gezinir.",
+      "priority": "mutlaka",
       "why": "Hazarşah köyüne bağlı Aksakal mezrasındaki krater gölünde, bitki kökleriyle tutunan topraktan oluşmuş üç küçük ada rüzgârla ya da itilince yer değiştirir. 2003'ten beri tabiat anıtı olarak korunur.",
+      "duration": "1sa",
+      "kids": "dikkat",
+      "access": "uygun",
       "ids": {
         "osm": "way/507464104"
       },
@@ -29,7 +36,8 @@
         "Sözcü",
         "Yolcu360",
         "GoTürkiye",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Tatil Marketim blog"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -40,14 +48,18 @@
       "kind": "tarihi-alan",
       "lat": 38.86429,
       "lon": 40.80778,
+      "hook": "Vadinin yüzlerce metre üstündeki 26 odadan 17 kadarı bugün de ayaktadır.",
+      "priority": "mutlaka",
       "why": "Murat Nehri kıyısındaki yalçın kayaya oyulmuş, bacalarla birbirine bağlanan beş katlı oda topluluğu. Erken Hristiyanlık dönemine, MS 5. yüzyıla tarihlenir; tarihi kesin değildir.",
+      "access": "uygun-degil",
       "sources": [
         "Küre Ansiklopedi",
         "NTV (DHA)",
         "Sözcü",
         "GoTürkiye",
         "Yolcu360",
-        "Wikidata"
+        "Wikidata",
+        "Onedio"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -58,6 +70,8 @@
       "kind": "doga",
       "lat": 39.04389,
       "lon": 40.47639,
+      "hook": "Fotoğraf için gün batımı önerilir; bazı sütunların içinde boşluklar vardır.",
+      "priority": "vakit-varsa",
       "why": "Sancak beldesine bağlı Oğuldere (Buban) köyünde, sel ve rüzgârın aşındırdığı tüf kayalardan oluşmuş, boyları 30 cm ile 6 m arasında değişen sivri kaya sütunları.",
       "sources": [
         "Küre Ansiklopedi",
@@ -75,6 +89,8 @@
       "kind": "kale",
       "lat": 38.75247,
       "lon": 40.58341,
+      "hook": "Dört yanı çayla çevrili tepenin tek geçidi doğu yönündedir.",
+      "priority": "meraklisina",
       "why": "Genç'in birkaç kilometre doğusunda bir tepe üzerindeki kaleden yalnızca duvar kalıntıları kalmıştır. Söylenceye göre Pers hükümdarı Dara kızı için yaptırmış; ilçenin eski adı Darahini de buradan gelir.",
       "sources": [
         "Bingöl İl Kültür ve Turizm Müdürlüğü",
@@ -91,6 +107,8 @@
       "kind": "kale",
       "lat": 38.75167,
       "lon": 40.52784,
+      "hook": "Evliya Çelebi'nin beş köşeli diye anlattığı yapının bir kulesi nehre düşmüştür.",
+      "priority": "meraklisina",
       "why": "Murat vadisine bakan tepedeki bu Urartu kalesinin, Kral Menua döneminde yolları denetlemek için yapıldığı düşünülür. Nehrin aşındırdığı alanda duvar kalıntıları ve çanak çömlek parçaları görülür.",
       "sources": [
         "Bingöl İl Kültür ve Turizm Müdürlüğü",
@@ -107,7 +125,10 @@
       "kind": "kale",
       "lat": 39.32616,
       "lon": 40.37553,
+      "hook": "Halid bin Velid'in, çevredeki kaleleri aldıktan sonra buraya geldiği anlatılır.",
+      "priority": "meraklisina",
       "why": "Kiğı yakınında Görgeç Tepe'nin sarp yamaçlarında yer alan, Bizans dönemine bağlanan kalenin büyük bölümü yıkılmıştır; üç kemerli bir yapı ve duvar kalıntıları ayaktadır.",
+      "access": "uygun-degil",
       "sources": [
         "Bingöl İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
@@ -123,6 +144,8 @@
       "kind": "cami",
       "lat": 39.3164,
       "lon": 40.34928,
+      "hook": "Mihrap nişini yeşil zemine işlenmiş üç kırmızı lale süsler.",
+      "priority": "vakit-varsa",
       "why": "Kiğı'nın eski camisi; kapı kitabesine göre 1402'de Akkoyunlu beyi Pir Ali Bey yaptırmış. Kesme taş minaresi özgün hâlini korur; 2017-2018'de onarılıp yeniden ibadete açıldı.",
       "ids": {
         "osm": "way/1376652619",
@@ -145,6 +168,8 @@
       "kind": "kayak",
       "lat": 38.91222,
       "lon": 40.30944,
+      "hook": "Telesiyeji kayak bilmeyeni de yukarı çıkarır; çalışıp çalışmadığı önce sorulmalı.",
+      "priority": "meraklisina",
       "why": "Şehir merkezine yaklaşık 34 km uzaklıkta, Dikme köyü yakınındaki Hesarek Dağı'nda 2015 sonunda açılan kayak merkezi; telesiyej, teleski ve başlangıç pisti ile konaklama tesisi vardır. 2025 başında faaliyeti geçici olarak durduruldu; gitmeden açık olup olmadığına bakılmalı.",
       "sources": [
         "Bingöl İl Kültür ve Turizm Müdürlüğü",
@@ -162,7 +187,10 @@
       "kind": "anit",
       "lat": 38.92898,
       "lon": 40.36151,
+      "hook": "24 Mayıs'taki anma töreninde temsilî mezarlara karanfil bırakılır.",
+      "priority": "vakit-varsa",
       "why": "Bingöl-Elazığ yolunun 13. kilometresinde, 24 Mayıs 1993'te otobüsten indirilerek öldürülen 33 askerin anıldığı alan; 33 metrelik bayrak direği ve 33 temsilî mezar taşı bulunur.",
+      "access": "uygun",
       "ids": {
         "osm": "node/5930888087",
         "wikidata": "Q25473210"
@@ -183,6 +211,8 @@
       "kind": "doga",
       "lat": 39.25944,
       "lon": 40.01946,
+      "hook": "Eteklerinde piknik yapılır; doruğa tırmanmak ise deneyim ister.",
+      "priority": "meraklisina",
       "why": "Yayladere'nin kuzeyinde yaklaşık 2.884 m'ye yükselen, karın geç eridiği volkanik dağ. Yamaçları yayla olarak kullanılır, adı zirvedeki ziyaretten gelir ve bir aşk söylencesiyle anılır.",
       "sources": [
         "Sözcü",
@@ -201,12 +231,30 @@
       "category": "bal",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Kendine özgü tadını yüksek yaylalardaki geven ve kekiğe borçludur.",
+      "priority": "mutlaka",
       "description": "İl genelindeki yayla bitkilerinden toplanan, açık ile koyu kehribar arası renkte çok çiçekli bal; petek, kesme petek ve süzme olarak satılır. 2022'de menşe adıyla, ardından AB'de korumalı menşe adıyla tescillendi.",
+      "origin": "Avrupa Birliği'nin tescil ettiği ilk Türk balıdır; AB tescili 10 Temmuz 2024'te tamamlanır. Bingöl'de yaklaşık 1.700 bitki türü bulunur, bunların 300 kadarı endemiktir.",
+      "howEaten": "Elazığ yolu üzerindeki Kuruca köyünde kaymakla birlikte, sıcak lavaşa sarılarak kahvaltıda yenir.",
+      "variants": "Karakovanda yapılanı da tescil kapsamındadır.",
+      "months": [
+        8
+      ],
       "registration": {
         "no": 1237,
         "date": "2022-10-07",
+        "holder": "Bingöl Üniversitesi",
+        "area": "Bingöl ili.",
         "group": "Bal"
       },
+      "whereToBuy": [
+        {
+          "name": "Bal Satış Merkezi",
+          "kind": "satis-yeri",
+          "district": "Merkez"
+        }
+      ],
+      "howToFind": "Yeni bal ağustosta çıkar. Solhan ilçe merkezindeki balcılar da önerilir.",
       "badges": [
         "ab-tescil"
       ],
@@ -214,7 +262,13 @@
         "Türk Patent tescil belgesi",
         "AB Türkiye Delegasyonu",
         "TRT Haber",
-        "GoTürkiye"
+        "GoTürkiye",
+        "Küre Ansiklopedi",
+        "Habertürk",
+        "Hürriyet Seyahat",
+        "Fırat'ı Keşfet",
+        "Yolcu360",
+        "GZT"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -224,17 +278,33 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "1950'lerden beri yol kenarında satılır; yörenin en meşhur yemeği diye anılır.",
+      "priority": "mutlaka",
       "description": "Meşe yaprağıyla beslenen bir-iki yaşındaki oğlakların kemikli etinin yalnızca kaya tuzu, su ve kendi yağıyla pişirildiği kavurma. Adını üretildiği Çobantaşı köyü Soğukçeşme mevkiinden alır.",
+      "ingredients": [
+        "Kemikli oğlak eti",
+        "Kaya tuzu",
+        "Su"
+      ],
+      "origin": "Tescil belgesine göre 1700'lerden beri evlerde kışlık olarak yapılır. 1950'lerde yol kenarında satılmaya, 2007'de soğuk paketler hâlinde üretilmeye başlar.",
+      "whenEaten": "Pişince sıcak yenir ya da kendi yağıyla dondurulup kışa saklanır.",
+      "howEaten": "Tabağı, içinde sıcak su olan bir alt tabağa oturtulur; yanına dilimlenmiş domates ve soğan konur.",
+      "variants": "Kuyruk yağıyla yapılan tarifleri de vardır; tescilli olana yalnızca etin kendi yağı girer.",
       "registration": {
         "no": 306,
         "date": "2017-12-25",
+        "holder": "Bingöl Ticaret ve Sanayi Odası",
+        "area": "Bingöl ili Çobantaşı köyü, Soğukçeşme mevkii.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Çobantaşı köyünün Soğukçeşme mevkiinde aranır; aynı adı taşıyan kavurmacıların her biri ayrı işletmedir.",
       "sources": [
         "Türk Patent tescil belgesi",
         "DergiPark (Irmak, 2019)",
         "GoTürkiye",
-        "Pegasus şehir rehberi"
+        "Pegasus şehir rehberi",
+        "Hürriyet Seyahat",
+        "Fırat'ı Keşfet"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -244,18 +314,31 @@
       "category": "kiler",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Tescilli burma kadayıfın kızarmış rengi, tepsiye sürülen bu üründen gelir.",
+      "priority": "vakit-varsa",
       "description": "Genç ilçesinin Servi ve çevre köylerinde yetişen beyaz dutun suyunun kazanlarda kaynatılıp tepsilerde güneşte koyulaştırılmasıyla, katkısız yapılan pekmez.",
+      "ingredients": [
+        "Beyaz dut",
+        "Su"
+      ],
+      "origin": "Sivan, Genç ilçesinin Servi diye de anılan yöresidir. Tescil belgesi burada yüz yılı aşkın süredir dut yetiştirildiğini, yaklaşık 300 yaşında ağaçlar bulunduğunu yazar.",
+      "whenEaten": "Haziranın ilk haftasından başlayarak yaklaşık beş hafta boyunca kaynatılır.",
+      "howEaten": "Bingöl burma kadayıfı, sadeyağla karıştırılmış bu pekmezin sürüldüğü tepsiye dizilip pişirilir.",
       "registration": {
         "no": 660,
         "date": "2021-01-27",
+        "holder": "Bingöl İl Tarım ve Orman Müdürlüğü",
+        "area": "Genç ilçesinin Servi köyü ile çevresindeki köyler.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Genç'in Servi yöresindeki köylüler kendileri kaynatıp satar.",
       "sources": [
         "Türk Patent tescil belgesi",
         "Karar (AA)",
-        "İstiklal"
+        "İstiklal",
+        "Fırat'ı Keşfet"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "12-yedisu-horoz-kuru-fasulyesi",
@@ -263,17 +346,34 @@
       "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Üreticilerinin et tadına benzettiği, siparişlere yetişmeyen bir ata tohumudur.",
+      "priority": "vakit-varsa",
       "description": "Yedisu'nun yüksek ovasında Peri Suyu ile sulanarak yerel tohumdan yetiştirilen iri, ince ve parlak beyaz kabuklu kuru fasulye. Kısa sürede pişer ve dağılmaz.",
+      "origin": "Tescil belgesi, ilçede Cumhuriyet döneminden beri yetiştirildiğini yazar. Dinarbey köyünde bu fasulyeyi babasıyla 30 yıldır eken bir üretici, traktörle ekimi bırakıp tohumu yeniden elle serpmeye dönmüştür.",
+      "whenEaten": "Eylülün ikinci yarısından ekimin ortasına kadar hasat edilir.",
+      "howEaten": "16 saat ıslatıldıktan sonra 16-21 dakikada pişer.",
+      "variants": "Yedisu'da şeker ve dermason fasulyesi de yetişir; tescil yalnızca horoz çeşidi içindir.",
+      "months": [
+        9,
+        10
+      ],
       "registration": {
         "no": 670,
         "date": "2021-02-12",
+        "holder": "Bingöl İl Tarım ve Orman Müdürlüğü",
+        "area": "Bingöl ili Yedisu ilçesi.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Yedisu'daki üreticiler çoğunlukla perakende satar; yeni ürün sonbaharda çıkar.",
       "sources": [
         "Türk Patent tescil belgesi",
-        "NTV (AA)"
+        "NTV (AA)",
+        "Sözcü (AA)",
+        "Sabah",
+        "Fırat'ı Keşfet",
+        "DHA"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "12-guldar-domatesi",
@@ -281,17 +381,32 @@
       "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Sonbaharda toplananı saman ve kuru yaprak arasında üç ay kadar saklanır.",
+      "priority": "vakit-varsa",
       "description": "Merkez ilçenin Akdurmuş ve çevre köylerinde yerel tohumdan yetiştirilen iri, dilimli, kırmızı domates. Kalın kabuğu sayesinde uzun dayanır; kesildiğinde kırağı gibi parlak bir görünüm verir.",
+      "origin": "Adını, yörede Zazaca Guldar denen Akdurmuş köyünden alır. Tescil belgesine göre 130 yılı aşkın süredir ekilir, tohumu kuşaktan kuşağa geçer.",
+      "whenEaten": "Temmuzun son haftasından ekim sonuna kadar hasat edilir.",
+      "howEaten": "En çok taze, sofralık olarak yenir; kurutulur, salçası ve sosu da yapılır.",
+      "months": [
+        7,
+        8,
+        9,
+        10
+      ],
       "registration": {
         "no": 1422,
         "date": "2023-07-26",
+        "holder": "Bingöl İl Tarım ve Orman Müdürlüğü",
+        "area": "Merkez ilçenin Akdurmuş, Yeşilköy, Balpınar, Çiçekyayla, Az, Altınışık ve Haziran köyleri.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Temmuz sonu ile ekim sonu arasında Akdurmuş ve çevresindeki köylerde yetişir.",
       "sources": [
         "Türk Patent tescil belgesi",
-        "Mynet Finans (AA)"
+        "Mynet Finans (AA)",
+        "TRT Haber (AA)"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "12-bingol-burma-kadayifi",
@@ -299,17 +414,37 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Başka illerde bu tatlıyı yapan ustaların çoğunun da Bingöllü olduğu söylenir.",
+      "priority": "vakit-varsa",
       "description": "Cevizli iç, tel kadayıfa sarılıp sarmal biçim verilerek tereyağı ve Sivan dut pekmezi sürülmüş tepsilerde pişirilir, sonra şerbetlenir. 2026'da mahreç işaretiyle tescillendi.",
+      "ingredients": [
+        "Tel kadayıf",
+        "Ceviz içi",
+        "Sadeyağ",
+        "Sivan dut pekmezi",
+        "Şeker şerbeti",
+        "Limon suyu"
+      ],
+      "origin": "Tescil belgesi geçmişini 1850'lerin sonuna götürür; 1900'lerde kentteki Ermeni asıllı birinin buluşu olduğu da anlatılır. Bingöl ile Diyarbakır, tatlının hangisine ait olduğunu yıllarca tartışmıştır.",
+      "howEaten": "Şerbeti çeksin diye yaklaşık 40 dakika dinlendirilir, üstüne dövülmüş ceviz serpilerek sunulur.",
+      "variants": "Ceviz yerine fıstık konanı da yapılır.",
       "registration": {
         "no": 1886,
         "date": "2026-08-10",
+        "holder": "Bingöl Ticaret ve Sanayi Odası",
+        "area": "Bingöl ili.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Bingöl'deki künefe ve kadayıf salonlarında aranır; bulunan dükkân adları eski, gitmeden sorulmalı.",
       "sources": [
         "Türk Patent tescil belgesi",
         "Gerçek Gündem (gzt.com)",
         "DergiPark (Irmak, 2019)",
-        "Pegasus şehir rehberi"
+        "Pegasus şehir rehberi",
+        "Fırat'ı Keşfet",
+        "Dünya",
+        "haberler.com",
+        "obilet blog"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -319,14 +454,29 @@
       "category": "yemek",
       "registered": false,
       "registrationType": null,
+      "hook": "Bingöl mutfağının etsiz yalancı mantısı sayılır.",
+      "priority": "vakit-varsa",
       "description": "Pişmiş yufkaların rulo yapılıp dilimlenerek tepsiye dik dizilmesi ve üzerine sarımsaklı yoğurt ile kızgın tereyağı dökülmesiyle hazırlanan bir kış yemeği.",
+      "ingredients": [
+        "Yufka",
+        "Yoğurt",
+        "Sarımsak",
+        "Tereyağı",
+        "Tuz"
+      ],
+      "origin": "Benzeri başka yörelerde sirina, Karadeniz'de siron adıyla bilinir.",
+      "whenEaten": "En çok kış aylarında yapılır.",
+      "howEaten": "Sarımsaklı yoğurt ve kızgın tereyağıyla yenir.",
+      "howToFind": "Bingöl'de yöresel yemek yapan lokantalarda bulunur; kaynaklar lokanta adı vermez.",
       "sources": [
         "DergiPark (Irmak, 2019)",
         "enuygun blog",
         "GoTürkiye",
-        "Pegasus şehir rehberi"
+        "Pegasus şehir rehberi",
+        "Fırat'ı Keşfet",
+        "Hürriyet Seyahat"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "12-mastuva",
@@ -334,14 +484,30 @@
       "category": "yemek",
       "registered": false,
       "registrationType": null,
+      "hook": "Konuk ağırlanan Bingöl evlerinde, durmadan karıştırılarak pişirilen bir yemektir.",
+      "priority": "vakit-varsa",
       "description": "Ayran ile pirincin (eskiden darı ya da mısırın) koyulaşana dek karıştırılarak pişirildiği, ortasına bol tereyağı dökülerek sunulan lapa kıvamında yemek.",
+      "ingredients": [
+        "Ayran",
+        "Pirinç",
+        "Tereyağı",
+        "Un",
+        "Yumurta",
+        "Tuz"
+      ],
+      "whenEaten": "Ramazanda iftarda ve eve konuk geldiğinde yapılır.",
+      "howEaten": "Ortası çukurlaştırılıp üstüne kızgın tereyağı dökülür; iftar sofrasında keledoşla yan yana konur.",
+      "variants": "Yoğurt ve buğdayla yapılan tarifleri de vardır.",
+      "howToFind": "Restoranlarda her gün bulunmayabilir; gitmeden o gün yapılıp yapılmadığı sorulmalı.",
       "sources": [
         "DergiPark (Irmak, 2019)",
         "CNN Türk (AA)",
         "enuygun blog",
-        "GoTürkiye"
+        "GoTürkiye",
+        "Haber7 (AA)",
+        "Tatil Marketim blog"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "12-keledos",
@@ -349,13 +515,29 @@
       "category": "yemek",
       "registered": false,
       "registrationType": null,
+      "hook": "Mayasız ekmeği kısık ateşte iki saate yakın, ağır ağır pişer.",
+      "priority": "vakit-varsa",
       "description": "Mayasız, kalın bir ekmeğin közde ya da sacda pişirilip küçük parçalara bölünmesi ve üzerine sarımsaklı, sulandırılmış çökelek ile tereyağı dökülmesiyle yapılan yemek; ramazan sofralarında sık yer alır.",
+      "ingredients": [
+        "Un",
+        "Çökelek",
+        "Sarımsak",
+        "Tereyağı",
+        "Tuz"
+      ],
+      "origin": "Keldoş ve geledoş adlarıyla da anılır. Eskiden üstüne zerfet denen şerbetli bir tatlının konduğu anlatılır.",
+      "whenEaten": "Ramazanda iftar sofrasına konur, eve konuk geldiğinde de yapılır.",
+      "howEaten": "Doğranmış ekmeğin üstüne kaynar çökelek ayranı ve kızgın tereyağı dökülüp sıcak yenir.",
+      "variants": "Çökelek yerine sarımsaklı yoğurt ya da ayranla da yapılır.",
+      "howToFind": "Evlerde yapılır. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "DergiPark (Irmak, 2019)",
         "CNN Türk (AA)",
-        "Pegasus şehir rehberi"
+        "Pegasus şehir rehberi",
+        "Haber7 (AA)",
+        "Fırat'ı Keşfet"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "12-lol",
@@ -363,13 +545,28 @@
       "category": "ekmek",
       "registered": false,
       "registrationType": null,
+      "hook": "İki katlısı da yedi katlısı da yapılır; her birinin ayrı adı vardır.",
+      "priority": "vakit-varsa",
       "description": "Tereyağıyla katlanan ince hamur katlarının arasına çökelek, kavurma ve soğan konularak fırında pişirilen katmerli börek; bayram ve düğünlerde yapılır.",
+      "ingredients": [
+        "Mayalı hamur",
+        "Çökelek",
+        "Kavurma",
+        "Soğan",
+        "Tereyağı"
+      ],
+      "whenEaten": "Yapımı zahmetlidir; daha çok bayram, düğün ve kutlama günlerinde pişirilir.",
+      "howEaten": "Dilimlenir, fırından çıkınca sıcak yenir.",
+      "variants": "İki katlısına löla dı kat, yedi katlısına löla heft kat denir; peynirli, maydanozlu ve patatesli olanı da vardır.",
+      "howToFind": "Daha çok köylerde yapılır. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "DergiPark (Irmak, 2019)",
         "enuygun blog",
-        "GoTürkiye"
+        "GoTürkiye",
+        "Fırat'ı Keşfet",
+        "Yeni Birlik Gazetesi"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "12-ayran-corbasi",
@@ -377,14 +574,82 @@
       "category": "corba",
       "registered": false,
       "registrationType": null,
+      "hook": "Yabani naneyle lezzetlendirilen, içine et girmeyen bir çorbadır.",
+      "priority": "vakit-varsa",
       "description": "Ayranın un ve yumurta sarısıyla kaynatılıp haşlanmış nohut ve dövme ya da pirinçle pişirildiği, bayram arifesinde yapılan çorba; yanında yabani nane (pune) ile sunulur.",
+      "ingredients": [
+        "Ayran",
+        "Dövme ya da pirinç",
+        "Haşlanmış nohut",
+        "Un",
+        "Yumurta sarısı",
+        "Yabani nane (pune)"
+      ],
+      "whenEaten": "Yaz kış içilir; bayram hazırlığının yapıldığı arife günlerinde de pişirilir.",
+      "howEaten": "Yazın soğuk, kışın sıcak içilir; kâseye bir dal pune otu konur.",
+      "variants": "Kurutulmuş keşkle yapılanına germa keşk denir.",
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "DergiPark (Irmak, 2019)",
         "GoTürkiye",
-        "Pegasus şehir rehberi"
+        "Pegasus şehir rehberi",
+        "Fırat'ı Keşfet",
+        "Onedio"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "12-kuruca-bal-kaymak",
+      "name": "Kuruca Bal Kaymağı",
+      "category": "peynir",
+      "registered": false,
+      "registrationType": null,
+      "hook": "Yaprak yaprak ayrılan kaymak, köyün kendi balıyla aynı tabağa konur.",
+      "priority": "vakit-varsa",
+      "description": "Bingöl-Elazığ yolu üzerindeki Kuruca köyünde üretilen süt kaymağının balla sunulduğu kahvaltılık. Yol boyundaki kahvaltı salonları, bal ve kaymak üzerine kurulu sofralarıyla tanınır.",
+      "ingredients": [
+        "Süt kaymağı",
+        "Bal"
+      ],
+      "origin": "Eskiden yol kenarındaki küçük tezgâhlarda satılan bal ve kaymak, bugün kahvaltı salonlarında sunulur.",
+      "whenEaten": "Kahvaltıda yenir; kaymağın her gün taze toplandığı anlatılır.",
+      "howEaten": "Tabakta tandır ekmeğiyle ya da sıcak lavaşa sarılıp dürüm yapılarak yenir.",
+      "howToFind": "Bingöl'e 21 kilometre uzaktaki Kuruca köyünde, Elazığ yolu üzerindeki kahvaltı salonlarında bulunur.",
+      "sources": [
+        "Fırat'ı Keşfet",
+        "Hürriyet Seyahat",
+        "Rudaw",
+        "obilet blog"
+      ],
+      "verifiedOn": "2026-12-24"
     }
   ],
-  "venues": []
+  "venues": [],
+  "buys": [
+    {
+      "id": "12-bingol-kilimi",
+      "name": "Bingöl Halı ve Kilimi",
+      "kind": "el-sanati",
+      "hook": "Desenlerinde doğan güneş, hayvan ve bitki figürleri yan yana gelir.",
+      "description": "Yörenin el dokuması halı ve kilimleri. Simetrik ya da geometrik desenli kilimlerle oda süslenir, yatak örtülür, üstünde namaz kılınır.",
+      "sources": [
+        "Fırat'ı Keşfet",
+        "GoTürkiye",
+        "Pegasus şehir rehberi"
+      ],
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "12-heybe",
+      "name": "Heybe",
+      "kind": "el-sanati",
+      "hook": "Yük taşısın diye dokunduğundan oldukça sağlamdır.",
+      "description": "Kilim ve palas tezgâhlarında, yün ve keçi kılından çözgüyle dokunan taşıma torbası. Desenleri yörenin kilimlerine benzer.",
+      "sources": [
+        "Fırat'ı Keşfet",
+        "Pegasus şehir rehberi"
+      ],
+      "verifiedOn": "2026-12-24"
+    }
+  ]
 }

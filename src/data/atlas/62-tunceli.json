@@ -2,7 +2,9 @@
   "schemaVersion": 2,
   "province": 62,
   "updatedOn": "2026-12-24",
-  "contentLevel": 1,
+  "contentLevel": 2,
+  "tagline": "Munzur'un kaynakları, buzul gölleri, tek dişli sarımsağı ve çekirdeksiz dutuyla bilinir.",
+  "intro": "Tunceli, sarp dağların arasında Munzur ve Pülümür çaylarının vadilerine yayılır. Munzur Vadisi Milli Parkı kanyonları ve şelaleleriyle, Ovacık'taki gözeler kaynak sularıyla gezilir. Pertek'te baraj gölünün ortasında bir kale, sular altında kalmasın diye taşınmış iki Osmanlı camisi vardır; Çemişgezek ve Mazgirt'te 1200'lerden 1800'lere uzanan yapılar görülür. Sofrada patila, gulik ve kofik dolma yer alır; tek dişli sarımsak, Munzur balı ve Ulukale dutu tescillidir.",
   "whenToGo": "Mayıs ve ekim gezmek için ılımandır. Mayısta sık sık yağmur yağar; haziran, temmuz, ağustos ve eylül sıcak, kış soğuk geçer.",
   "bestMonths": [
     5,
@@ -16,6 +18,8 @@
       "kind": "doga",
       "lat": 39.30509,
       "lon": 39.40529,
+      "hook": "Arabadan pek azı görünür; kanyonlara ve şelalelere yürüyerek varılır.",
+      "priority": "mutlaka",
       "why": "1971'de milli park ilan edilen alan, Tunceli ile Ovacık arasında Munzur Dağları'nın güney yamaçlarına yayılır; kanyonları, şelaleleri, buzul gölleri ve zengin bitki örtüsüyle yürüyüş ve kamp için gidilir.",
       "ids": {
         "osm": "relation/5479644",
@@ -38,6 +42,8 @@
       "kind": "doga",
       "lat": 39.33083,
       "lon": 39.0625,
+      "hook": "Kırk kadar kaynak, irili ufaklı şelaleler yaparak çaya karışır.",
+      "priority": "vakit-varsa",
       "why": "Munzur Çayı'nın doğduğu, dağ eteğinden çıkan çok sayıda soğuk su kaynağıdır. Yöre halkının kutsal saydığı bir ziyaret yeri ve birinci derece doğal sit alanıdır; yazın valilik kararıyla piknik, kamp ve suya girme kısıtlanabiliyor.",
       "sources": [
         "Küre Ansiklopedi",
@@ -55,7 +61,10 @@
       "kind": "gol",
       "lat": 39.42432,
       "lon": 39.11236,
+      "hook": "Boz ayının ve yaban keçisinin yaşadığı Munzur Dağları'ndadır.",
+      "priority": "meraklisina",
       "why": "Munzur Dağları'nda yaklaşık 2.500 metrede, ilin en büyük buzul göllerinden biridir; Köseler köyünden başlayan yaklaşık üç saatlik zorlu bir yürüyüşle, genellikle yaz aylarında ulaşılır.",
+      "access": "uygun-degil",
       "ids": {
         "osm": "way/195726214"
       },
@@ -63,7 +72,8 @@
         "Wikipedia (en)",
         "İstiklal",
         "bizevdeyokuz",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "GZT"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -74,6 +84,8 @@
       "kind": "doga",
       "lat": 39.19028,
       "lon": 39.69278,
+      "hook": "Ağlayan Kayalar'da taştan sürekli su damlar, yamaçlarda yaban keçisi sürüleri gezer.",
+      "priority": "vakit-varsa",
       "why": "Pülümür Çayı boyunca yüksek ve sarp dağların arasından uzanan vadi; şelaleleri, kayalıkları ve bahar çiçekleriyle günübirlik gezi ve yürüyüş için tercih edilir, yazın dere kenarında yüzme yerleri kurulur.",
       "sources": [
         "CNN Türk",
@@ -89,6 +101,8 @@
       "kind": "kopru",
       "lat": 39.47119,
       "lon": 39.90769,
+      "hook": "Kayaya oyulmuş Gelin Odaları da köprü gibi Pülümür Vadisi'ndedir.",
+      "priority": "vakit-varsa",
       "why": "Pülümür Çayı üzerindeki tarihî köprü, Pülümür Vadisi boyunca yapılan gezide bir durak olarak anılır.",
       "sources": [
         "goturkiye.com",
@@ -104,13 +118,15 @@
       "kind": "turbe",
       "lat": 39.1243,
       "lon": 39.79116,
+      "hook": "Kutsal sayılan ayak izi işaretleriyle bilinir; bunlar Mayıs 2026'da tahrip edildi.",
+      "priority": "vakit-varsa",
       "why": "Nazımiye'deki Düzgün Baba Dağı'nda bulunan bu ziyaret yeri, Alevi inancında önemli bir yer tutar ve her yıl binlerce kişi tarafından ziyaret edilir.",
       "sources": [
         "DHA",
         "Kültür Envanteri",
         "Wikidata"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "62-tunceli-muzesi",
@@ -119,6 +135,8 @@
       "kind": "muze",
       "lat": 39.10442,
       "lon": 39.54749,
+      "hook": "Eğitime ve ziyaretçi deneyimine verilen 2026 DASA Ödülü'ne aday gösterildi.",
+      "priority": "mutlaka",
       "why": "1930'larda kışla olarak yapılan ve onarılan binada 2020 sonunda açılan müze; arkeoloji, sikke, etnografya ve inanç bölümlerinde yörenin geçmişini ve kültürünü tanıtır.",
       "fee": "ucretli",
       "museumCard": true,
@@ -131,7 +149,8 @@
         "Sözcü",
         "Küre Ansiklopedi",
         "OpenStreetMap",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "GZT"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -142,6 +161,8 @@
       "kind": "kale",
       "lat": 38.84376,
       "lon": 39.2717,
+      "hook": "Suyun altındaki nizamiyesi 51 yılda yalnızca iki kez, kuraklıkta ortaya çıktı.",
+      "priority": "mutlaka",
       "why": "Keban Baraj Gölü'nün yükselmesiyle bir adada kalan kaleye, belirli günlerde Pertek iskelesinden kalkan teknelerle yaklaşık 5 km'lik bir yolculukla gidilir.",
       "ids": {
         "osm": "way/209209101",
@@ -151,9 +172,10 @@
         "Wikipedia (en)",
         "NTV",
         "goturkiye.com",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "DHA"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "62-sungur-bey-camii",
@@ -162,6 +184,8 @@
       "kind": "cami",
       "lat": 38.8673,
       "lon": 39.32026,
+      "hook": "Süsü azdır; düzgün kesme taş duvarlarına sivri kemerli pencereler açılır.",
+      "priority": "vakit-varsa",
       "why": "Kitabesine göre 1573'te yapılan, kare planlı ve tek kubbeli Osmanlı camisi; Keban Barajı suları altında kalmaması için 1970'lerde taşları sökülerek ilçe merkezinde yeniden kuruldu.",
       "ids": {
         "osm": "way/301756825",
@@ -182,6 +206,8 @@
       "kind": "cami",
       "lat": 38.86752,
       "lon": 39.32551,
+      "hook": "Sökülürken taşlarına yazılan numaralar hâlâ görülebilir.",
+      "priority": "vakit-varsa",
       "why": "Kitabesine göre 1569'da tamamlanan, üç kubbeli son cemaat yeri ve avludaki şadırvanıyla bilinen cami; Keban Barajı yapılırken taşları numaralanıp bugünkü yerine taşındı.",
       "ids": {
         "osm": "way/338937335",
@@ -202,6 +228,8 @@
       "kind": "cami",
       "lat": 39.0626,
       "lon": 38.91358,
+      "hook": "Taçkapısı geometrik bezelidir; mihrabını yeşil çiniler çevreler, minaresi yoktur.",
+      "priority": "vakit-varsa",
       "why": "1400'lerin başında Timurlu döneminde medrese olarak yapılan, kesme taştan tek kubbeli yapı; girişin iki yanındaki dönebilen sütunlarıyla bilinir ve bugün cami olarak kullanılır.",
       "sources": [
         "Küre Ansiklopedi",
@@ -218,6 +246,8 @@
       "kind": "kopru",
       "lat": 39.0472,
       "lon": 38.91326,
+      "hook": "Üzerindeki dört işaret taşından birinde kabartma bir kavak ağacı vardır.",
+      "priority": "vakit-varsa",
       "why": "Kitabesine göre 1807'de Yusuf Ziya Paşa'nın yaptırdığı, Tahar Çayı üzerindeki tek ve sivri kemerli taş köprü; ilçe merkezine yaklaşık 3 km uzaklıktadır.",
       "sources": [
         "Küre Ansiklopedi",
@@ -226,7 +256,7 @@
         "goturkiye.com",
         "Wikidata"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "62-ferruh-sad-bey-turbesi",
@@ -235,12 +265,15 @@
       "kind": "turbe",
       "lat": 39.02914,
       "lon": 39.0516,
+      "hook": "1997'de çalınan kitabesi, yirmi yıl sonra ilçede boş bir arazide bulundu.",
+      "priority": "meraklisina",
       "why": "Ulukale köyündeki iki katlı türbe; kitabesi 1550-1551 tarihini verir, alt katı mezar odası, üst katı mescit olarak düzenlenmiştir.",
       "sources": [
         "yolcu360 blog",
         "Yeni Bakış",
         "goturkiye.com",
-        "Wikidata"
+        "Wikidata",
+        "CNN Türk"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -251,6 +284,8 @@
       "kind": "kale",
       "lat": 39.023,
       "lon": 39.60082,
+      "hook": "Kalan duvarların çoğu, ilçedeki ortaçağ camisi gibi koyu kırmızımsı mor taştandır.",
+      "priority": "meraklisina",
       "why": "İlçe merkezine hâkim kayalık üzerindeki kalenin duvarları yer yer ayaktadır; kayaya oyulmuş, işlevi bilinmeyen yuvarlak bir çukur da görülebilir.",
       "ids": {
         "osm": "way/372816120",
@@ -261,7 +296,7 @@
         "yolcu360 blog",
         "OpenStreetMap"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "62-elti-hatun-camii",
@@ -270,6 +305,8 @@
       "kind": "cami",
       "lat": 39.02169,
       "lon": 39.60419,
+      "hook": "Dışarıdaki çeşmesi yazın, içeride duvardaki su nişi kışın kullanılmış olmalı.",
+      "priority": "vakit-varsa",
       "why": "Kitabesine göre 1252'de Elti Hatun'un yaptırdığı, koyu renkli taştan cami; yanındaki sekizgen kümbetin daha sonraki bir döneme ait olduğu düşünülür.",
       "ids": {
         "osm": "way/1376392707",
@@ -292,18 +329,30 @@
       "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Yabanda yalnızca bu ilde yetişir; öteki sarımsaklardan daha tatlı, kokusu daha azdır.",
+      "priority": "mutlaka",
       "description": "Tunceli'ye özgü Allium tuncelianum türünden, tek dişli sarımsak. Dağlarda kayalık yerlerde doğal olarak yetişir; koruma amacıyla Ovacık'ta tarlada üretimi de başlatıldı.",
+      "origin": "1.000 ile 2.500 metre arasındaki kayalık yerlerde kendiliğinden yetişir. Başka sarımsaklardan farklı olarak çiçek açar, tohumla da çoğalır. Türkiye Bitkileri Kırmızı Kitabı'nda “zarar görebilir” sınıfındadır.",
+      "whenEaten": "Ağustosta sökülür, 8-12 gün gölgede kurutulduktan sonra tüketime sunulur.",
+      "variants": "Tescil, tarlada yetiştirileni kapsar; yabanisi koruma altındadır.",
+      "months": [
+        8
+      ],
       "registration": {
         "no": 471,
         "date": "2019-11-19",
+        "holder": "Tunceli İl Tarım ve Orman Müdürlüğü",
+        "area": "Tunceli ili.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Yabanisini sökmek ve satmak yasaktır; tarlada yetiştirileni ağustos hasadından sonra aranır.",
       "sources": [
         "Türk Patent tescil belgesi",
         "Hafıza dergisi (Çam, 2024)",
         "Küre Ansiklopedi",
         "TRT Haber",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Cumhuriyet"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -313,17 +362,31 @@
       "category": "bal",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Ağustosta alınanı daha akışkan, eylülde alınanı daha koyu kıvamlıdır.",
+      "priority": "vakit-varsa",
       "description": "Munzur Vadisi'nde Anadolu arısının yüksek rakımdaki çiçeklerden ürettiği bal; petek ve süzme olarak satılır.",
+      "origin": "Arıcılar yazı Munzur Dağları'nın 2.000 metre dolayındaki yaylalarında geçirir; kekik ve geven balın niteliğini artırır. Bir üreticinin Munzur balı 2025'te Londra'daki uluslararası yarışmada kalite dalında altın madalya aldı.",
+      "whenEaten": "Ağustos ile ekim arasında hasat edilir; ana hasat eylüldedir.",
+      "months": [
+        8,
+        9,
+        10
+      ],
       "registration": {
         "no": 1541,
         "date": "2024-02-19",
+        "holder": "Tunceli İl Tarım ve Orman Müdürlüğü",
+        "area": "Tunceli kentinin 8 km ötesinden Munzur Dağları'na uzanan Munzur Vadisi.",
         "group": "Bal"
       },
+      "howToFind": "Yeni bal ağustosla ekim arasında çıkar; Ovacık'ta bir arıcı yöreye gelen gezginlere de sattığını söyler.",
       "sources": [
         "Türk Patent tescil belgesi",
-        "NTV"
+        "NTV",
+        "DHA",
+        "Ensonhaber (AA)"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "62-tunceli-sorbik-corbasi",
@@ -331,17 +394,35 @@
       "category": "corba",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Kuşbaşı et ve nohut girer; çorba kadar sulu yemek olarak da yenir.",
+      "priority": "vakit-varsa",
       "description": "Dana eti, nohut ve tereyağıyla pişirilip süt ya da ayranla tamamlanan çorba; yörede geleneksel olarak düğünlerde yapılır.",
+      "ingredients": [
+        "Dana kuşbaşı",
+        "Haşlanmış nohut",
+        "Süt ya da ayran",
+        "Tereyağı",
+        "Kuru soğan",
+        "Tuz"
+      ],
+      "origin": "Tescil belgesi, uzun yıllardır bilinen bu yemeğin Tunceli ile özdeşleştiğini yazar. Düğün çorbası adıyla da anılır.",
+      "whenEaten": "Özellikle düğünlerde ikram edilir.",
+      "howEaten": "Süt eklendikten birkaç dakika sonra ocaktan alınıp sunulur; çorba ya da sulu yemek olarak yenir.",
+      "variants": "Süt yerine ayranla da yapılır; karabiberli ve sıvı yağlı tarifi de vardır.",
       "registration": {
         "no": 285,
         "date": "2017-12-18",
+        "holder": "Tunceli Esnaf ve Sanatkârlar Odaları Birliği Başkanlığı",
+        "area": "Tunceli ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Daha çok düğünlerde yapılır. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent tescil belgesi",
-        "Hafıza dergisi (Çam, 2024)"
+        "Hafıza dergisi (Çam, 2024)",
+        "yemek.com"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "62-cemisgezek-ulukale-dutu",
@@ -349,12 +430,33 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Olgun meyve, ağacın altına serilen filelere kendiliğinden düşer.",
+      "priority": "mutlaka",
       "description": "Çemişgezek'in Ulukale ve Bozağaç köylerinde yetişen çekirdeksiz, küçük taneli ve çok şekerli beyaz dut. Çoğunlukla güneşte kurutulup çerez olarak satılır; pekmez ve pestili de yapılır.",
+      "origin": "Ulukale, Çemişgezek'in bir köyüdür; Bozağaç ve yakın yerleşimlerle birlikte 350 kadar üretici yaklaşık 3.000 dekarda dut yetiştirir. Beyaz dut türündendir; meyvesi döllenmeden tutar.",
+      "whenEaten": "Mayısın üçüncü haftasından temmuz ortasına kadar toplanır, 2-3 gün güneşte kurutulur.",
+      "howEaten": "Daha çok kurusu, çerez olarak yenir.",
+      "variants": "Pekmez ve pestilin yanında şırası da çıkarılır.",
+      "months": [
+        5,
+        6,
+        7
+      ],
       "registration": {
         "no": 423,
         "date": "2019-03-08",
+        "holder": "Tunceli İl Tarım ve Orman Müdürlüğü",
+        "area": "Tunceli, Elazığ, Malatya ve Erzincan illeri.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "whereToBuy": [
+        {
+          "name": "Ulukale ve Bozağaç Köyleri Tarımsal Kalkınma Kooperatifi",
+          "kind": "uretici",
+          "district": "Çemişgezek",
+          "note": "Kuru dutu eleyip paketler, yurt içine ve dışına gönderir; yerinde satış sorulmalı."
+        }
+      ],
       "sources": [
         "Türk Patent tescil belgesi",
         "Hafıza dergisi (Çam, 2024)",
@@ -369,18 +471,38 @@
       "category": "kiler",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Kuyudan çekilen tuzlu su, güneşin altında bir hafta kadar bekletilerek tuza dönüşür.",
+      "priority": "vakit-varsa",
       "description": "Pülümür'ün Göneli, Hiver ve Balpayam köylerinde yer altından çıkan tuzlu kaynak suyunun buharlaştırılmasıyla elde edilen, kokusuz ve küp biçimli kristallerden oluşan tuz.",
+      "ingredients": [
+        "Yer altı tuzlu kaynak suyu"
+      ],
+      "origin": "Pülümür'de yüzyıllardır geleneksel yöntemle üretilir. 8-10 metre derinlikten çekilen su havuzlarda dinlendirilir; tuz fırça ve tahta kürekle toplanır, katkısız elenir.",
+      "whenEaten": "Haziran ile eylül arasındaki sıcak ve güneşli günlerde üretilir.",
+      "howEaten": "Şavak peynirinin tadının bu tuzdan geldiği söylenir.",
       "registration": {
         "no": 1793,
         "date": "2025-11-21",
+        "holder": "Tunceli Ticaret ve Sanayi Odası",
+        "area": "Pülümür ilçesinin Göneli, Hiver ve Balpayam köyleri.",
         "group": "Yiyecekler için çeşni / lezzet vericiler, soslar ve tuz"
       },
+      "whereToBuy": [
+        {
+          "name": "Pülümür Merkez Mahallesi Tarımsal Kalkınma Kooperatifi",
+          "kind": "satis-yeri",
+          "district": "Pülümür",
+          "note": "Yerinde, internetten ve telefonla satar."
+        }
+      ],
+      "howToFind": "Üreticiler bayiler aracılığıyla Türkiye'nin birçok iline de gönderir.",
       "sources": [
         "Türk Patent tescil belgesi",
         "Gazete Vatan",
-        "DHA"
+        "DHA",
+        "Küçük Dünya"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "62-kofik-dolma",
@@ -388,12 +510,25 @@
       "category": "yemek",
       "registered": false,
       "registrationType": null,
+      "hook": "Kurutulmuş sebze önce sıcak suda haşlanır, içine de önceden pişmiş pilav konur.",
+      "priority": "vakit-varsa",
       "description": "Kurutulmuş biber ve patlıcanın pirinç ve soğanla doldurulup pişirilmesiyle yapılan dolma.",
+      "ingredients": [
+        "Kuru dolmalık biber",
+        "Kuru patlıcan",
+        "Pirinç",
+        "Kuru soğan",
+        "Zeytinyağı",
+        "Tuz, karabiber, kırmızıbiber"
+      ],
+      "origin": "Kofik, yörede kurutulmuş dolmalık biber ve patlıcana verilen addır.",
+      "variants": "Etli çeşidi de yapılır.",
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Fırat Kalkınma Ajansı (Tunceli Mutfağı)",
         "goturkiye.com"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "62-halbur-hurmasi",
@@ -401,13 +536,24 @@
       "category": "tatli",
       "registered": false,
       "registrationType": null,
+      "hook": "Ceviz büyüklüğündeki hamur, ters çevrilmiş kalburun üstüne bastırılıp biçimlenir.",
+      "priority": "vakit-varsa",
       "description": "Un, yumurta, yoğurt ve sıvı yağla yoğrulan hamurdan kızartılıp şerbete batırılan tatlı.",
+      "ingredients": [
+        "Un, tuz",
+        "Yoğurt",
+        "Yumurta",
+        "Süt",
+        "Tereyağı ya da sıvı yağ",
+        "Şeker şerbeti"
+      ],
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Fırat Kalkınma Ajansı (Tunceli Mutfağı)",
         "Milli Gazete",
         "goturkiye.com"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "62-gulik",
@@ -415,13 +561,28 @@
       "category": "yemek",
       "registered": false,
       "registrationType": null,
+      "hook": "Kar çekilince yüksek yamaçlarda çıkan otun ömrü en çok 15 gündür.",
+      "priority": "vakit-varsa",
       "description": "Ovacık'ta baharda toplanan, ıspanağa benzeyen yabani bir bitkinin haşlanıp yumurta ve tereyağıyla kavrulmasıyla yapılan yemek; nisan ve mayıs aylarında yenir.",
+      "ingredients": [
+        "Gulik (çiriş otu)",
+        "Yumurta",
+        "Tereyağı",
+        "Tuz"
+      ],
+      "origin": "Gulik, çiriş otunun yöredeki adıdır; hellik de denir. Ovacık ve Nazımiye'nin yamaçlarında, en çok Düzgün Baba Dağı çevresinde yetişir.",
+      "whenEaten": "Ot nisan ortasından sonra toplanır; yemeği nisan ve mayısta yapılır.",
+      "howEaten": "Taze olarak da yenir.",
+      "variants": "İç harcı olarak da kullanılır.",
+      "howToFind": "Baharda pazarda ve tezgâhta ot olarak satılır; pişmişi Ovacık'ta lokantaya önceden sorulmalı.",
       "sources": [
         "Fırat Kalkınma Ajansı (Tunceli Mutfağı)",
         "Milli Gazete",
-        "bizevdeyokuz"
+        "bizevdeyokuz",
+        "NTV",
+        "Küçük Dünya"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "62-patila",
@@ -429,14 +590,27 @@
       "category": "ekmek",
       "registered": false,
       "registrationType": null,
+      "hook": "Pişen beş hamur üst üste dizilir, kare kare dilimlenir.",
+      "priority": "vakit-varsa",
       "description": "Kavurma ve soğanla doldurulup sacda pişirilen, gözlemeye benzer hamur işi.",
+      "ingredients": [
+        "Un",
+        "Kavurma",
+        "Kuru soğan",
+        "Tereyağı",
+        "Pul biber",
+        "Tuz"
+      ],
+      "howEaten": "Dilimlerin üstüne eritilmiş tereyağı gezdirilir.",
+      "howToFind": "2022 tarihli bir habere göre merkezde yöresel yemek yapan bir yerde sunulur; gitmeden sorulmalı.",
       "sources": [
         "Fırat Kalkınma Ajansı (Tunceli Mutfağı)",
         "CNN Türk",
         "yolcu360 blog",
-        "bizevdeyokuz"
+        "bizevdeyokuz",
+        "Diyarbakır Yenigün"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "62-dut-pestili",
@@ -444,13 +618,47 @@
       "category": "tatli",
       "registered": false,
       "registrationType": null,
+      "hook": "Bir dut üreticisi, pestili hem sattıklarını hem çocuklarının yediğini anlatır.",
+      "priority": "vakit-varsa",
       "description": "Yörede yetişen duttan yapılan pestil; Çemişgezek'te dut pekmeziyle birlikte üretilir ve hediyelik olarak alınır.",
+      "ingredients": [
+        "Dut"
+      ],
+      "origin": "Pestil, meyvenin şırasından yapılan bir yiyecektir. Çemişgezek, Hozat ve Pertek'te kuru dut ve orcikle birlikte festivallerde tanıtılır.",
+      "howToFind": "Ulukale dutu üzerine 2024 tarihli bir haberde bir üretici pestil de sattıklarını söyler; satış yeri belirtilmez, köyde sorulmalı.",
       "sources": [
         "goturkiye.com",
         "bizevdeyokuz",
-        "Cumhuriyet"
+        "Cumhuriyet",
+        "Fırat Kalkınma Ajansı (Tunceli Mutfağı)"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "62-savak-tulum-peyniri",
+      "name": "Şavak Tulum Peyniri",
+      "category": "peynir",
+      "registered": false,
+      "registrationType": null,
+      "hook": "Yağı alınmamış yayla sütünden yapılır, geleneksel olarak kıl keçisi derisine basılır.",
+      "priority": "vakit-varsa",
+      "description": "Pertek ile Çemişgezek arasındaki köylerde Şavak aşiretinin yaptığı tulum peyniri. Mayalanan süt bez torbada süzülür; peynir parçalanır, tuzlanır ve 15-30 gün olgunlaştıktan sonra tuluma ya da bidona doldurulur.",
+      "ingredients": [
+        "Koyun sütü",
+        "Peynir mayası",
+        "Tuz"
+      ],
+      "origin": "Yapanlar, Tunceli'nin Pertek ve Çemişgezek ilçeleri arasındaki köylerle Elazığ'ın bu yöreye komşu köylerinde yaşayan Şavak aşiretindendir.",
+      "whenEaten": "Yaylada yaz sonu ile sonbahar başında yapılır.",
+      "variants": "Sürüde keçi varsa keçi sütü de karışır; ailelerin kendi yaptığına yoğurt da eklenir.",
+      "howToFind": "Pertek ve Çemişgezek yöresinin peyniridir; genellikle sonbahar sonu ile kış başında satışa çıkar.",
+      "sources": [
+        "DergiPark (akademik makale)",
+        "Fırat Kalkınma Ajansı (Tunceli Mutfağı)",
+        "DHA",
+        "yolcu360 blog"
+      ],
+      "verifiedOn": "2026-12-24"
     }
   ],
   "venues": []
