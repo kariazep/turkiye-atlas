@@ -2,7 +2,9 @@
   "schemaVersion": 2,
   "province": 2,
   "updatedOn": "2026-12-24",
-  "contentLevel": 1,
+  "contentLevel": 2,
+  "tagline": "Nemrut'un dev heykelleri, Kommagene kalıntıları ve etsiz çiğ köftesiyle bilinir.",
+  "intro": "Adıyaman'ın gezisi Kommagene Krallığı'nın izini sürer. Nemrut'un zirvesindeki dev heykeller, Karakuş'un sütunları, Arsameia'nın kabartması ve Roma'dan kalan Cendere Köprüsü Kahta ilçesindedir; Perre'nin kaya mezarları il merkezine yakındır. Nemrut Ören Yeri aralık-mart aylarında kapalıdır. 2023 depremlerinden sonra Yeni Kale onarılıp yeniden açıldı. Sofrada etsiz çiğ köfte, kavurmalı hıtap ve Besni tava, tatlıda pekmezli tene helvası vardır; Besni üzümü, Kahta bademi ve Tut dutu tescillidir.",
   "whenToGo": "Nisan, mayıs ve ekim gezmek için ılımandır. Haziran, temmuz, ağustos ve eylül sıcak geçer.",
   "bestMonths": [
     4,
@@ -17,6 +19,8 @@
       "kind": "tarihi-alan",
       "lat": 37.98068,
       "lon": 38.7408,
+      "hook": "Dev heykellerin yanı sıra batı terasında aslanlı bir horoskop kabartması vardır.",
+      "priority": "mutlaka",
       "why": "Kommagene Kralı I. Antiochos'un MÖ 1. yüzyılda yaptırdığı yaklaşık 50 m yüksekliğindeki tümülüsün doğu ve batı teraslarında 8-10 m'lik tanrı ve kral heykelleri durur. 1987'de UNESCO listesine girdi; gün doğumu ve batımı için çıkılır, kışın yol kapanabilir.",
       "fee": "ucretli",
       "museumCard": true,
@@ -31,7 +35,8 @@
         "Gazete Vatan",
         "OpenStreetMap",
         "YouTube: Alp Yollarda",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Daily Sabah"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -42,6 +47,8 @@
       "kind": "tarihi-alan",
       "lat": 37.94322,
       "lon": 38.65469,
+      "hook": "Kült yazıtı kentin kuruluşunu, Kommagene yasalarını ve kral soyunu anlatır.",
+      "priority": "vakit-varsa",
       "why": "Kommagene'nin yazlık yönetim merkezi sayılan ören yerinde kralın Herakles'le el sıkıştığı kabartma, Anadolu'nun en uzun Yunanca yazıtı ve kayaya oyulmuş yaklaşık 158 m'lik dik bir geçit vardır. Depremdeki kaya düşmesi yüzünden 1 numaralı stel ve yanındaki mağara kapalı.",
       "fee": "ucretsiz",
       "ids": {
@@ -66,6 +73,8 @@
       "kind": "kale",
       "lat": 37.94754,
       "lon": 38.65314,
+      "hook": "Haberleşmede kullanılan posta güvercinlerinin 32 yuvalı barınağı buradadır.",
+      "priority": "vakit-varsa",
       "why": "Kâhta Çayı'na bakan sarp kayalıktaki kale Kommagene temelleri üzerinde Memlükler döneminde bugünkü biçimini aldı; içinde mescit, zindan, sarnıç ve güvercinlik var. 2023 depreminde zarar gördü, onarılıp Haziran 2024'te yeniden açıldı; cam bir seyir terası bulunur.",
       "fee": "ucretsiz",
       "ids": {
@@ -90,6 +99,8 @@
       "kind": "kopru",
       "lat": 37.93291,
       "lon": 38.6085,
+      "hook": "Roma'dan kalan yaklaşık 120 metrelik geçit, 92 taş bloktan kurulmuştur.",
+      "priority": "mutlaka",
       "why": "Cendere Çayı'nı yaklaşık MS 200'de tek kemerle aşan Roma köprüsünün açıklığı 34,2 m'dir. Septimius Severus ve ailesi için dikilen dört sütundan üçü ayakta; Geta'nınki sonradan kaldırıldı. Araçlara kapalıdır, yeni yol köprüsü yakınından geçer.",
       "sources": [
         "Wikipedia (en)",
@@ -98,7 +109,8 @@
         "Kültür ve Turizm Bakanlığı",
         "Wikidata",
         "OpenStreetMap",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Daily Sabah"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -109,6 +121,8 @@
       "kind": "tarihi-alan",
       "lat": 37.86941,
       "lon": 38.58798,
+      "hook": "Kraliçe mezarlarının höyükteki yeri radarla saptandı.",
+      "priority": "vakit-varsa",
       "why": "II. Mithridates'in annesi, kız kardeşi ve yeğeni için MÖ 1. yüzyılda yapılan höyük mezarın çevresinde boğa, aslan ve kartal heykelli yaklaşık 9 m'lik sütunlar durur; adı kartallı sütundan gelir. Depremde devrilen bir sütun 2023'te yeniden dikildi.",
       "ids": {
         "osm": "way/274793330",
@@ -132,6 +146,8 @@
       "kind": "tarihi-alan",
       "lat": 37.7923,
       "lon": 38.301,
+      "hook": "2026 kazılarında Roma döneminden kireç taşı bir erkek portre başı bulundu.",
+      "priority": "vakit-varsa",
       "why": "Şehrin yaklaşık 5 km kuzeybatısında, Örenli'deki Kommagene kentinde 200 kadar kaya mezarı, hâlâ su akan bir Roma çeşmesi ve kazılarda bulunan mozaikler görülür. 2023 depremlerini hasarsız atlattı; kazılar sürerken ziyarete açık.",
       "fee": "ucretli",
       "museumCard": true,
@@ -146,7 +162,8 @@
         "Gazete Vatan",
         "OpenStreetMap",
         "YouTube: Alp Yollarda",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Greek Reporter"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -157,6 +174,8 @@
       "kind": "gol",
       "lat": 37.74684,
       "lon": 37.57492,
+      "hook": "Göçmen kuşları izlemek için gidilir; Temmuz 2026'da göllerde suya girmek yasaklandı.",
+      "priority": "meraklisina",
       "why": "Gölbaşı ilçesinde İnekli ve Azaplı göllerini kapsayan yaklaşık 2.080 hektarlık tabiat parkı; göçmen kuşları izlemek, göl kıyısındaki yürüyüş yolu, iskele ve piknik alanları için gidilir.",
       "ids": {
         "osm": "relation/2125373",
@@ -167,7 +186,8 @@
         "Hukuki Haber",
         "goturkiye.com",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Medyascope"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -178,6 +198,8 @@
       "kind": "tarihi-alan",
       "lat": 37.62667,
       "lon": 37.98338,
+      "hook": "Kayaya oyulmuş merdiven, yerin yaklaşık 7 metre altındaki mezar girişine iner.",
+      "priority": "meraklisina",
       "why": "Besni'ye yaklaşık 16 km uzaklıktaki Sofraz (Üçgöz) köyünde, Roma döneminden kalma yaklaşık 15 ve 10 m yüksekliğinde iki tümülüs var; koridorlardan inilen mezar odalarında taş lahitler görülür. Onarım görmedi, özgün hâliyle durur.",
       "fee": "ucretsiz",
       "sources": [
@@ -196,18 +218,35 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Et yerine ceviz, nar ekşisi ve bol isot girer; yakıcı değil, isli bir acısı vardır.",
+      "priority": "mutlaka",
       "description": "İnce bulgurun isot, salça, soğan, sarımsak, ceviz, nar ekşisi ve sekiz baharatla tane kalmayıncaya dek yoğrulmasıyla yapılır; et girmez. Lavaşa sarılarak ya da marul yaprağıyla, yanında ayran veya şalgamla öğün olarak yenir.",
+      "ingredients": [
+        "İnce bulgur",
+        "İsot",
+        "Domates, biber salçası",
+        "Soğan, sarımsak, maydanoz",
+        "Ceviz, nar ekşisi",
+        "Bitkisel yağ, tuz, baharat"
+      ],
+      "origin": "Tescil belgesi çiğ köftenin geçmişini Kommagene bölgesinde yaşamış Kral Nemrut'a bağlar, ama buna bir dayanak göstermez. Etsiz yapılışı Adıyaman'la özdeşleşmiştir.",
+      "howEaten": "Yanına nane, roka, maydanoz ve yeşil soğan konur; turşu da eşlik eder.",
+      "variants": "Belgede iki yapılış vardır: bulgur ya yoğrulmuş harca sonradan katılır ya da leğene en başta konur.",
       "registration": {
         "no": 366,
         "date": "2018-07-12",
+        "holder": "Adıyaman Ticaret ve Sanayi Odası",
+        "area": "Adıyaman ili",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Kent merkezinde Atatürk ve Karapınar caddelerinde birden çok çiğ köfteci vardır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "Gazete Vatan",
         "yemek.com",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Adıyaman Belediyesi Coğrafi İşaret Portalı"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -217,16 +256,39 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Kuruyunca altın sarısına döner; kış boyunca yemiş gibi yenir.",
+      "priority": "mutlaka",
       "description": "Besni'nin Suvarlı, Oyalı, Beşkoz gibi köylerinde yetişen, ince sarı-yeşil kabuklu, 2-3 çekirdekli iri tane üzüm. Ağustos-eylülde elle toplanır, çoğunlukla kurutulup altın-kehribar renkli kuru üzüm olarak satılır.",
+      "origin": "Peygamber üzümü adıyla da bilinir. Bağlar eskiden odun çeliğiyle çoğaltılırdı; filoksera zararlısı yüzünden Amerikan asma anacına aşılamaya geçildi.",
+      "whenEaten": "Hasadı ağustosun ikinci haftasından sonra başlar, eylülün ikinci haftasına dek sürer; kurusu kışın yenir.",
+      "howEaten": "Taze olarak sofralık, kurutulunca çerez gibi yenir.",
+      "months": [
+        8,
+        9
+      ],
       "registration": {
         "no": 357,
         "date": "2018-06-08",
+        "holder": "Besni Belediyesi",
+        "area": "Adıyaman ili Besni ilçesinin Suvarlı, Çorak, Karalar, Yayıklı, Sarıyaprak, Pınarbaşı, Beşkoz, Burunçayır ve Oyalı köyleri",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "whereToBuy": [
+        {
+          "name": "Atmalı Kadın Girişimi Üretim ve İşletme Kooperatifi",
+          "kind": "uretici",
+          "district": "Besni",
+          "note": "Besni üzümü de satar; ürünlerini kargoyla gönderir."
+        }
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "Medyascope"
+        "Medyascope",
+        "Cumhuriyet",
+        "Adıyaman Belediyesi Coğrafi İşaret Portalı",
+        "Gazete Vatan",
+        "GAP Bölge Kalkınma İdaresi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -236,15 +298,28 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Bir meyvesi 700 grama varabilir, taneleri bol suludur.",
+      "priority": "vakit-varsa",
       "description": "Katırbaşı çeşidinden gelen, 350-700 gram ağırlığında iri nar; kabuğu sarı üzerine kırmızı, taneleri koyu pembe ile açık kırmızı arasındadır. Bol sulu meyve ağustostan kasıma kadar toplanır.",
+      "origin": "Adıyaman'da yüzlerce yıldır nar yetiştirildiği bilinir; bu nar Kahta ilçesinin adıyla tanınmıştır. Fidanları sağlıklı ağaçlardan alınan çeliklerle üretilir.",
+      "months": [
+        8,
+        9,
+        10,
+        11
+      ],
       "registration": {
         "no": 699,
         "date": "2021-03-24",
+        "holder": "Kahta Kaymakamlığı",
+        "area": "Adıyaman ili",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Tazesi ağustos ile kasım arasında toplanır. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "Küre Ansiklopedi"
+        "Küre Ansiklopedi",
+        "Adıyaman Belediyesi Coğrafi İşaret Portalı"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -254,16 +329,28 @@
       "category": "kuruyemis",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Yağlı bir bademdir: içinin yüzde 40 ile 60'ı yağdan oluşur.",
+      "priority": "vakit-varsa",
       "description": "Kahta'da yetişen, uzun Ferragnes ve yuvarlak Ferraduel çeşitlerinden oluşan geç çiçeklenen badem. Eylül ortasından ekim başına kadar toplanır, yeşil kabuğu ayrılıp gölgede kurutulur; iç oranı yaklaşık yüzde 40'tır.",
+      "origin": "Kahta'da badem yoğun olarak yetiştirilir. Kahta Ziraat Odası başkanına göre 2025'te ilçede yaklaşık 5.000 dönüm bahçe söküldü.",
+      "variants": "Ferragnes ana çeşittir; tozlaşma için yanına Ferraduel, Tuono ya da Texas dikilir.",
+      "months": [
+        9,
+        10
+      ],
       "registration": {
         "no": 712,
         "date": "2021-04-05",
+        "holder": "Kahta Kaymakamlığı",
+        "area": "Adıyaman ili",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Yeni ürün eylül ortasından sonra toplanır. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "Medyascope"
+        "Medyascope",
+        "Adıyaman Belediyesi Coğrafi İşaret Portalı"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -273,15 +360,26 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Kurutması toprak üstünde tamamlandığından toprak aroması taşır.",
+      "priority": "vakit-varsa",
       "description": "Tut ilçesinde ağaç altına serilen büyük örtülere düşen dutların önce gölgede buruşturulup sonra birkaç gün çevrilerek kurutulmasıyla elde edilen yumuşak dokulu, koyu sarı kuru dut.",
+      "origin": "Tut ilçesinde dut yetiştiriciliği uzun yıllardır sürer. 2025'te zirai don ürünü sıfıra yaklaştırdı.",
+      "months": [
+        6
+      ],
       "registration": {
         "no": 612,
         "date": "2020-11-30",
+        "holder": "Tut İlçe Tarım ve Orman Müdürlüğü",
+        "area": "Adıyaman ili Tut ilçesi",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Tut'ta haziranda toplanır, yaz günlerinde kurutulur. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "Küre Ansiklopedi"
+        "Küre Ansiklopedi",
+        "Adıyaman Belediyesi Coğrafi İşaret Portalı",
+        "Yeni Birlik Gazetesi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -291,16 +389,33 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Bulgur tavuğun kendi suyunda pişer, üstüne sarımsaklı tirit gezdirilir.",
+      "priority": "vakit-varsa",
       "description": "Bütün tavuğun haşlama suyunda pişirilen iri bulgurun üzerine sarımsaklı et suyundan tirit dökülür, tereyağında çevrilmiş didiklenmiş tavuk konur. Düğün ve bayram sofralarının yemeğidir.",
+      "ingredients": [
+        "İri taneli pilavlık bulgur",
+        "Bütün tavuk",
+        "Sarımsak",
+        "Tereyağı",
+        "Karabiber",
+        "Tuz"
+      ],
+      "origin": "Ne zamandan beri yapıldığı kesin bilinmez; Cumhuriyet'ten çok önce de evlerde ve düğünlerde pişirildiği aktarılır.",
+      "whenEaten": "Daha çok bayram, düğün ve benzeri özel günlerde yapılır.",
+      "howEaten": "Kavrulmuş tavuk etleri pilavın üstüne dizilerek sunulur.",
       "registration": {
         "no": 701,
         "date": "2021-03-24",
+        "holder": "Kahta Kaymakamlığı",
+        "area": "Adıyaman ili",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Bayram ve düğün sofraları dışında, yemek satan bazı yerlerde de yapılır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "Gazete Vatan"
+        "Gazete Vatan",
+        "Adıyaman Belediyesi Coğrafi İşaret Portalı"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -310,15 +425,32 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Sarı rengini, tadını ve kokusunu bademden, kaşar peynirinden ve yapılışından alır.",
+      "priority": "vakit-varsa",
       "description": "İrmiğin şekerli suda pişirilip yağla çevrilmesi, ardından tuzsuz peynir ve kavrulup dövülmüş Kahta bademi katılmasıyla yapılan helva; ılık, dilimlenerek sunulur.",
+      "ingredients": [
+        "İrmik",
+        "Toz şeker",
+        "Kaşar peyniri",
+        "Kahta bademi içi",
+        "Tereyağı",
+        "Sıvı yağ"
+      ],
+      "origin": "Kahta ilçesiyle özdeşleşmiş bir helvadır; ününü yapılışına ve içine katılan bademe borçludur.",
+      "whenEaten": "Daha çok kışın, ama yazın da yenir.",
+      "howEaten": "Üstü badem içiyle süslenir; dilimlenip sunulur.",
       "registration": {
         "no": 700,
         "date": "2021-03-24",
+        "holder": "Kahta Kaymakamlığı",
+        "area": "Adıyaman ili Kahta ilçesi",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "yemek.com"
+        "yemek.com",
+        "Adıyaman Belediyesi Coğrafi İşaret Portalı"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -328,12 +460,28 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Un ya da şeker girmez; tadını üzüm pekmezinden alır.",
+      "priority": "vakit-varsa",
       "description": "Üzüm pekmezi, buğday nişastası ve suyun kısık ateşte pişirilip tereyağıyla tanelenene dek karıştırılmasıyla yapılan helva; yörede tane helvası da denir. Üstüne ceviz serpilip ılık yenir, taziye ve bayram sofralarında da çıkar.",
+      "ingredients": [
+        "Üzüm pekmezi",
+        "Buğday nişastası",
+        "Tereyağı ya da sadeyağ",
+        "Su",
+        "Ceviz (isteğe bağlı)"
+      ],
+      "origin": "Adı, pekmezle nişasta karışımının pişerken tane tane olmasından gelir; “tene hevlâsı” diye de söylenir.",
+      "whenEaten": "Günlük tatlı olarak yenir; konuk ağırlarken, davetlerde ve festivallerde de çıkar.",
+      "howEaten": "Tabakta, sıcak ya da ılık sunulur.",
+      "variants": "Ceviz yerine fıstık içi, fındık içi ya da hindistan cevizi rendesi konabilir.",
       "registration": {
         "no": 1853,
         "date": "2026-05-05",
+        "holder": "Adıyaman Ticaret ve Sanayi Odası",
+        "area": "Adıyaman ili",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "goturkiye.com",
@@ -347,12 +495,29 @@
       "category": "corba",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Yumuşayan patlıcan ezilip ayranlı çorbaya katılır; soğuk ya da ılık içilir.",
+      "priority": "vakit-varsa",
       "description": "Keçi sütü yoğurdundan yapılan ayran kısık ateşte yarma ya da bulgur, patlıcan ve biberle koyulaşana dek pişirilir, bakır kapta soğutulur. Yörede mehir ya da ayran aşı diye de bilinir; yaz kış yenir.",
+      "ingredients": [
+        "Ayran",
+        "Patlıcan",
+        "Bulgur",
+        "Soğan, tereyağı",
+        "Yumurta, buğday unu",
+        "Tuz"
+      ],
+      "origin": "Kahta mutfağında önemli yeri olan, geçmişi uzun bir yemektir. Yörede patlıcana “balcan” da denir; çorbanın öteki adı buradan gelir.",
+      "whenEaten": "Yaz kış, her öğünde yenir.",
+      "howEaten": "Sunulmadan önce üstüne tereyağında kavrulmuş doğranmış soğan konur.",
+      "variants": "Yeşil biber isteğe bağlıdır; üstüne maydanoz, nane ya da pul biber konabilir.",
       "registration": {
         "no": 1857,
         "date": "2026-05-13",
+        "holder": "Kahta Kaymakamlığı",
+        "area": "Adıyaman ili",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Günlük sofrada yenir; düğün, bayram ve festivallerde konuklara da ikram edilir. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Medyascope"
@@ -365,16 +530,35 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Bir araştırmaya göre mahalle fırınında en çok pişirilenlerden; içi kavurma doludur.",
+      "priority": "mutlaka",
       "description": "Yaklaşık 25 cm açılan hamur, kendi yağında susuz kavrulmuş sığır eti, soğan, sarımsak, maydanoz, biber ve salçayla doldurulup yarım ay biçiminde kapatılır; odun ateşinde sacda iki yüzü pişirilir, sıcak yenir.",
+      "ingredients": [
+        "Dana eti",
+        "Soğan, sarımsak",
+        "Maydanoz",
+        "Domates, biber salçası",
+        "Pul biber, tuz",
+        "Ekmeklik un, su"
+      ],
+      "origin": "Adıyaman mutfağına özgü sayılır. Bir Adıyamanlı, buzdolabı yokken kavurmanın serin odanın tavanına asıldığını anlatır.",
+      "whenEaten": "Kış aylarında en çok yeğlenen yemeklerdendir.",
+      "howEaten": "Bütün ya da dilimlenmiş yenir; yanına ayran önerilir.",
+      "variants": "Fırın tipinde soğan harca çiğ konur ve hıtap yaklaşık 15 dakika fırınlanır.",
       "registration": {
         "no": 1895,
         "date": "2026-09-02",
+        "holder": "Adıyaman Ticaret ve Sanayi Odası",
+        "area": "Adıyaman ili",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Adıyaman'da evlerin yanı sıra mahalle fırınlarında pişirilir.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Adıyaman Üniversitesi SBE Dergisi (Özdemir ve Şahan, 2026)",
+        "CNN Türk"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -384,7 +568,21 @@
       "category": "yemek",
       "registered": false,
       "registrationType": null,
+      "hook": "Et ve sebze bütün sarımsaklarla odun ya da taş fırında ağır ağır pişer.",
+      "priority": "vakit-varsa",
       "description": "Kuzu ya da dana eti patlıcan, domates, biber ve bütün sarımsakla tepside kat kat dizilip odun ya da taş fırında bir buçuk saat kadar pişirilir; tepsiyle masaya gelir, düğün ve bayramlarda yapılır.",
+      "ingredients": [
+        "Kuzu ya da dana eti",
+        "Domates",
+        "Biber",
+        "Sarımsak",
+        "Tuz, baharat"
+      ],
+      "origin": "Besni ilçesine özgü bir fırın yemeğidir. Baharatları arasında ilçede üretilen kırmızı biber de vardır.",
+      "whenEaten": "Düğün, bayram ve toplu sofraların yanında günlük öğünlerde de yenir.",
+      "howEaten": "Yanına lavaş, sumaklı soğan salatası ya da mevsim yeşilliği konur.",
+      "variants": "Patlıcan ve soğan katılan yapılışı da vardır.",
+      "howToFind": "Besni'deki geleneksel fırınlarda, yerel lokantalarda ve evlerde yapılır.",
       "sources": [
         "Küre Ansiklopedi",
         "yemek.com",
@@ -398,7 +596,18 @@
       "category": "tatli",
       "registered": false,
       "registrationType": null,
+      "hook": "Sıcakken peyniri uzar, tatlı ile tuzlu aynı lokmada buluşur.",
+      "priority": "vakit-varsa",
       "description": "Tereyağında kavrulan una şeker ve tuzsuz peynir katılarak yapılır; eriyen peynirle uzayan, tuzlu-tatlı yumuşak bir tatlıdır. Kışın ve özel günlerde sıcak olarak çayla yenir.",
+      "ingredients": [
+        "Un",
+        "Tereyağı",
+        "Şeker",
+        "Tuzsuz peynir"
+      ],
+      "howEaten": "Üstüne istenirse tarçın ya da Antep fıstığı konur.",
+      "variants": "Un yerine irmik ve şekerli suyla yapılan tarifi de vardır.",
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Gazete Vatan",
         "yemek.com"
@@ -414,16 +623,36 @@
       "address": "Adıyaman şehir merkezi; açık adres okunan kaynaklarda yok",
       "lat": null,
       "lon": null,
+      "role": "yeme-icme",
+      "hook": "Ekşili köfte, otlu katma ve bumbar gibi yöre yemeklerini aynı sofrada toplar.",
       "foods": [
-        "2-adiyaman-etsiz-cig-kofte",
-        "2-kahta-balcani-dev-corbasi"
+        "2-adiyaman-etsiz-cig-kofte"
       ],
-      "why": "Michelin Rehberi Türkiye 2027 seçkisine önerilen restoranlar arasında giren tek Adıyaman lokantası. Yöresel mutfak sunuyor; ayranlı meyir çorbası, ekşili köfte, içli köfte, bumbar ve çiğ köfte öne çıkıyor.",
+      "why": "Michelin Rehberi Türkiye 2027 seçkisine önerilen restoranlar arasında giren tek Adıyaman lokantası. Yöresel mutfak sunuyor; ayranlı meyir çorbası, ekşili köfte, içli köfte, bumbar ve çiğ köfte öne çıkıyor. Gitmeden bakılmalı.",
       "sources": [
         "Medyascope",
         "yemek.com"
       ],
       "verifiedOn": "2026-12-14"
+    }
+  ],
+  "buys": [
+    {
+      "id": "2-sincik-el-dokuma-halisi",
+      "name": "Sincik El Dokuma Halısı",
+      "kind": "el-sanati",
+      "hook": "Dört yıldızlı desen kırmızı, siyah, gri ve sarı ağırlıklı renklerle simetrik yinelenir.",
+      "description": "Sincik ilçesinde pamuk çözgü üzerine koyun yünüyle dokunan halı. Son 40-45 yıldır “rapurtlu” denen yıldızlı desen işlenir; gri ipliği boyanmamış keçi yünüdür. Yan halı denen türünün boyu 5-5,20 metredir, seccade boyu da dokunur.",
+      "registration": {
+        "no": 494,
+        "date": "2020-04-03",
+        "area": "Adıyaman ili Sincik ilçesi"
+      },
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-24"
     }
   ]
 }
