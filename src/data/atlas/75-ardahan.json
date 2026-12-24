@@ -2,7 +2,9 @@
   "schemaVersion": 2,
   "province": 75,
   "updatedOn": "2026-12-24",
-  "contentLevel": 1,
+  "contentLevel": 2,
+  "tagline": "Kışın buz tutan gölü, sarp kayalıktaki kalesi, kaz eti ve Damal bebeğiyle bilinir.",
+  "intro": "Ardahan, Gürcistan sınırında, kışı soğuk geçen yüksek bir yayla ilidir. Kentin ortasında, Kura kıyısında Kanuni döneminde bugünkü biçimini alan kale durur. Çıldır Gölü kışın donar, üstünde atlı kızakla gezilir; Şeytan Kalesi bir kanyonun ortasındaki kayalıkta yükselir. Damal'da yaz başında bir tepenin gölgesi Atatürk'ün profilini andırır. Sofrada kaz eti, hıngel ve ayran aşı vardır; Göle kaşarı, Hanak'ın tel peyniri, çiçek balı ve Posof'un içi de kırmızı elması yörenin öteki lezzetleridir.",
   "whenToGo": "Hava haziran başından eylül sonuna kadar gezmek için ılımandır. Haziranda sık sık yağmur yağar; kış soğuk geçer.",
   "bestMonths": [
     6,
@@ -18,7 +20,13 @@
       "kind": "gol",
       "lat": 41.0446,
       "lon": 43.2556,
+      "hook": "Buz en kalın hâline martta ulaşır, çözülmesi nisanı bulur.",
+      "priority": "mutlaka",
       "why": "Yaklaşık 1.960 m yükseklikteki 123 km²'lik göl Doğu Anadolu'nun en büyük tatlı su göllerindendir. Kışın yüzeyi donar; buz üstünde atlı kızakla gezilir, buz delinerek ağla balık tutulur. En büyük adası Akçakale'de Neolitik dönem kalıntıları vardır.",
+      "bestMonths": [
+        1,
+        2
+      ],
       "sources": [
         "Wikipedia (en)",
         "Küre Ansiklopedi",
@@ -27,7 +35,9 @@
         "SERKA (Serhat Kalkınma Ajansı)",
         "goturkiye.com",
         "Wikidata",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "yolcu360",
+        "bizevdeyokuz"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -38,6 +48,8 @@
       "kind": "kale",
       "lat": 41.15406,
       "lon": 43.13201,
+      "hook": "Savunma için yapılmış kalenin bir de gizli giriş kapısı vardır.",
+      "priority": "mutlaka",
       "why": "Çıldır'ın hemen doğusunda, Karaçay Kanyonu'nun ortasındaki sarp kayalığın tepesine kurulmuş kale; içinde 14. yüzyıla tarihlenen tek nefli bir kilise kalıntısı bulunur. Araçtan sonra kısa bir patikayla çıkılır; 2026'da onarım ve çevre düzenlemesi sürüyor.",
       "ids": {
         "osm": "way/120306806",
@@ -60,6 +72,8 @@
       "kind": "kale",
       "lat": 41.11808,
       "lon": 42.70371,
+      "hook": "Merkezden köprüyü geçip 5-10 dakikada yürünür; gün batımında gitmek önerilir.",
+      "priority": "vakit-varsa",
       "why": "Şehrin ortasında, Kura Nehri kıyısındaki kale 16. yüzyıl ortasında Kanuni Sultan Süleyman'ın emriyle bugünkü biçimini aldı. Yaklaşık 745 m'lik surları kare ve çokgen kulelerle desteklenir; duvarlarda Gürcüce yazıtlı taşlar görülür.",
       "ids": {
         "osm": "node/1352202740",
@@ -72,7 +86,8 @@
         "Habertürk",
         "Bursa Hakimiyet",
         "goturkiye.com",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "yolcu360"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -83,6 +98,8 @@
       "kind": "kale",
       "lat": 41.06359,
       "lon": 42.37566,
+      "hook": "Tarihî yolu korumak için yapılmıştır; Bülbülan Yaylası'ndan başlayan parkurdan görülür.",
+      "priority": "meraklisina",
       "why": "Ardahan'ın yaklaşık 30 km batısında, Bağdaşen köyünün üstündeki sırtta duran 17x25 metrelik küçük dikdörtgen kale; Urartu dönemine tarihlenir. Köyden yürüyerek çıkılır, kalıntılar serbestçe gezilir.",
       "ids": {
         "osm": "way/311144894",
@@ -105,7 +122,13 @@
       "kind": "doga",
       "lat": 41.36584,
       "lon": 42.80977,
+      "hook": "Hava bulutsuzsa 17.50 ile 18.10 arasında, ilçedeki seyir alanından izlenir.",
+      "priority": "meraklisina",
       "why": "Haziran ve temmuzda açık havalı akşamlarda bir tepenin gölgesi Karadağ yamacına Atatürk'ün profili gibi düşer. 1954'te bir çobanın fark ettiği görüntü için 1995'ten beri her temmuz Damal'da şenlik düzenlenir.",
+      "bestMonths": [
+        6,
+        7
+      ],
       "ids": {
         "osm": "node/4893542259"
       },
@@ -113,7 +136,8 @@
         "NTV",
         "SERKA (Serhat Kalkınma Ajansı)",
         "yolcu360",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "DHA"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -124,6 +148,8 @@
       "kind": "kale",
       "lat": 41.44159,
       "lon": 42.6307,
+      "hook": "Vadideki ana yolu denetlerdi; batı ve güney dış duvarlarının bir bölümü ayaktadır.",
+      "priority": "meraklisina",
       "why": "Posof'un yaklaşık 6 km batısında, Kol köyü üstündeki yüksek tepede kurulu Orta Çağ kalesi; Gürcü kaynaklarında 10. yüzyıl başında anılır ve 914'te 28 günlük bir kuşatmaya dayandığı yazılır. Bugün büyük bölümü yıkıktır.",
       "ids": {
         "osm": "way/1096773631",
@@ -133,7 +159,8 @@
         "Wikipedia (en)",
         "SERKA (Serhat Kalkınma Ajansı)",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DergiPark (akademik makale)"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -144,6 +171,8 @@
       "kind": "tarihi-alan",
       "lat": 41.15197,
       "lon": 42.71364,
+      "hook": "6 km'lik kolay bir parkurla çıkılır; 2025'te turizme açılması plan aşamasındaydı.",
+      "priority": "meraklisina",
       "why": "Şehrin yaklaşık 5 km kuzeyinde, Yıldızlı Dağ'daki savunma yapısı 1877-1878 Osmanlı-Rus Savaşı'nda önemli rol oynadı. Birbirine bağlı tonozlu hücrelerden oluşan U planlı tabyadan şehir, kale ve Kura ovası görülür.",
       "ids": {
         "osm": "way/121261431"
@@ -164,6 +193,8 @@
       "kind": "kale",
       "lat": 41.16051,
       "lon": 42.88182,
+      "hook": "Harap durumdadır ve az ziyaretçi görür; sakinlik arayana uyar.",
+      "priority": "meraklisina",
       "why": "Ardahan-Hanak yolu üzerindeki Altaş köyünün yanında yükselen kale kalıntısı; daha eski bir yapının üzerine kurulduğu düşünülür. Özel araçla ulaşılır.",
       "sources": [
         "SERKA (Serhat Kalkınma Ajansı)",
@@ -180,6 +211,8 @@
       "kind": "kale",
       "lat": 41.20017,
       "lon": 42.83997,
+      "hook": "Hanak yolunun çayı aştığı yeri gözettiği düşünülür; tepesinden çevredeki ova görünür.",
+      "priority": "meraklisina",
       "why": "Ardahan-Hanak yolu üzerinde, Hanak'a yaklaşık 5 km uzaklıktaki alçak tepede yüksek surlu kale; kabaca üçgen planlıdır. Duvar tekniği Ardahan Kalesi'ne benzediği için 16. yüzyıl Osmanlı yapısı olabileceği düşünülür; serbestçe gezilir.",
       "ids": {
         "osm": "way/121514433"
@@ -201,19 +234,35 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Tandırda demire asılarak pişer; damlayan yağı pilava karışır.",
+      "priority": "mutlaka",
       "description": "Yazı yaylada otlayan, sonbaharda tahılla beslenen kazlar kış başında kesilir, tuzlanıp dondurucu soğukta günlerce kurutulur. Haşlanıp tandırda ya da fırında kendi yağıyla pişirilir, yağlı bulgur pilavıyla yenir.",
+      "ingredients": [
+        "Kaz",
+        "Kaya tuzu",
+        "Kavılca bulguru"
+      ],
+      "origin": "Kazlar meralarda otlar, sonbaharda yaklaşık bir ay arpayla beslenir. Yerli kazların yanında Linda ve Çin kazları da yetiştirilir. Kaz yetiştirmek yöredeki kadınlar için ek gelirdir.",
+      "whenEaten": "İlk kar yağınca kesilir; lokantalarda en çok kışın istenir.",
+      "howEaten": "Sofraya bütün ya da parçalanmış olarak, kavılca bulguru pilavıyla gelir.",
+      "variants": "Kaz etli içli pilavı da yapılır.",
       "registration": {
         "no": 1008,
         "date": "2022-01-24",
+        "holder": "Ardahan Ticaret ve Sanayi Odası",
+        "area": "Ardahan ili.",
         "group": "İşlenmiş ve işlenmemiş et ürünleri"
       },
+      "howToFind": "Görüşülen bir lokantaya göre üreticisi az, fiyatı yüksektir. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "SERKA (Serhat Kalkınma Ajansı)",
-        "Habertürk"
+        "Habertürk",
+        "DergiPark (akademik makale)",
+        "Ensonhaber"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "75-hanak-tel-peyniri",
@@ -221,18 +270,32 @@
       "category": "peynir",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Telleri 6 metreye kadar uzar, yine de birbirine yapışmaz.",
+      "priority": "vakit-varsa",
       "description": "Hanak'ta yalnızca haziran-eylül arası sağılan sütten yapılır; teleme sıcak peynir suyunda yoğrulup halka halka çekilerek ince tellere ayrılır, kaya tuzuyla hazırlanan salamurada bekletilir.",
+      "ingredients": [
+        "İnek sütü",
+        "Peynir mayası",
+        "Kaya tuzu"
+      ],
+      "origin": "Süt, Doğu Anadolu Kırmızısı ile Montofon melezi olan Anadolu Esmeri ineklerden gelir. Tel peyniri daha çok Kars ve Ardahan'ın Türkmen köylerinde yapılır; Kars'ta Türkmen saçak peyniri, Ağrı'da Tutak tel peyniri diye bilinir.",
+      "whenEaten": "Haziran-eylül arasında yapılır; tazesi salamurada en az beş gün bekletilip yenir.",
+      "variants": "Hamurun ikişer kiloluk parçaları halka yapılır, her halkadan bir saçak peynir çıkar.",
       "registration": {
         "no": 1563,
         "date": "2024-03-25",
+        "holder": "Ardahan Ticaret ve Sanayi Odası",
+        "area": "Ardahan ilinin Hanak ilçesi.",
         "group": "Peynirler"
       },
+      "howToFind": "Salamurasıyla birlikte kapalı kaplarda satışa sunulur. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "TRT Haber"
+        "TRT Haber",
+        "SERKA (Serhat Kalkınma Ajansı)"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "75-ardahan-cicek-bali",
@@ -240,12 +303,31 @@
       "category": "bal",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Boğazda hafif bir yanma bırakır; iki ayda krema gibi kristalleşir.",
+      "priority": "vakit-varsa",
       "description": "Kafkas arılarının Ardahan yaylalarındaki çok çeşitli bitkinin çiçeğinden topladığı, açık ve parlak renkli bal.",
+      "origin": "Uzun dilli Kafkas arısı derin tüplü çiçeklerden de yararlanır ve soğukta çalışabilir. Arıcılık sabittir; kovanlar sarıçam tahtasındandır. İlde yaklaşık 1.150 bitki türü bulunur.",
+      "whenEaten": "Hasadı temmuz ortasında başlar, ağustosta biter.",
+      "howEaten": "Ballı tel helvası yapımında da kullanılır.",
+      "variants": "Rengi, mevsimin kurak ya da yağışlı geçmesine ve çiçeğe göre açık amberden koyu ambere değişir.",
+      "months": [
+        7,
+        8
+      ],
       "registration": {
         "no": 213,
         "date": "2017-06-01",
+        "holder": "Ardahan İli Arı Yetiştiricileri Birliği",
+        "area": "Ardahan ili ve ilçeleri.",
         "group": "Bal"
       },
+      "whereToBuy": [
+        {
+          "name": "Bülbülan Yaylası cumartesi pazarı",
+          "kind": "carsi-pazar",
+          "note": "Yazın taze bal ve peynir bulunur; kışın yayla yolu kapanabilir."
+        }
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "SERKA (Serhat Kalkınma Ajansı)",
@@ -261,20 +343,34 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Kırağı ve güneşle kızarır; bazı ağaçları 150 yaşını geçmiştir.",
+      "priority": "mutlaka",
       "description": "Yalnızca Posof'ta yetişen, kabuğu gibi eti de kırmızı olan yerel elma; mevsiminde satılır.",
+      "origin": "Badele, Posof'taki Türkgözü köyünün eski adıdır; elmanın ilk olarak burada ortaya çıktığı anlatılır. Bugün ilçenin dokuz köyünde yetişir, yabani elma ve armut ağaçlarına aşılanarak çoğaltılır.",
+      "whenEaten": "Tescil belgesine göre ağustos sonu ile eylül başında, haberlere göre eylül sonuna doğru toplanır.",
+      "howEaten": "Ardahan'ın elma dolması çoğunlukla Posof'un yerli elmalarıyla yapılır.",
+      "variants": "Tam olgunu koyu şarap kırmızısı ve tatlıdır; az olgununun eti açık kırmızı ve ekşidir.",
+      "months": [
+        8,
+        9
+      ],
       "registration": {
         "no": 429,
         "date": "2019-04-22",
+        "holder": "Ardahan Ticaret ve Sanayi Odası",
+        "area": "Ardahan ilinin Posof ilçesi.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Toplandıktan sonra iki hafta kadar serinde dinlendirilir. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Hürriyet",
         "SERKA (Serhat Kalkınma Ajansı)",
         "Habertürk",
-        "Daily Sabah"
+        "Daily Sabah",
+        "Posta"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "75-posof-fasulyesi",
@@ -282,16 +378,30 @@
       "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Baklaları elle tek tek toplanır; hasadı ilk kırağıya kadar sürer.",
+      "priority": "vakit-varsa",
       "description": "Posof'un ilin geri kalanından ılıman ikliminde yetişen iri, beyaz, parlak fasulye; çabuk pişer ve pişerken kabuğunu atmaz. Yörede kuru ve taze fasulye yemeklerinde kullanılır.",
+      "origin": "Posof'un 1.200-1.600 metre yüksekliğindeki tarla ve bahçelerinde yetişir. Mayıs sonu ile haziran başında ekilir, toprağına sonbaharda hayvan gübresi verilir.",
+      "whenEaten": "Ağustosun ilk haftasından sonra olgunlaşır, kırağıya kadar toplanıp güneşte kurutulur.",
+      "variants": "Yörede tatlısı da yapılır.",
+      "months": [
+        8,
+        9
+      ],
       "registration": {
         "no": 609,
         "date": "2020-11-23",
+        "holder": "Ardahan Ticaret ve Sanayi Odası",
+        "area": "Ardahan ilinin Posof ilçesi.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Bazı üreticiler yalnızca kendi sofrası için eker. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Slow Food Lezzet Arşivi",
-        "TRT Haber"
+        "TRT Haber",
+        "SERKA (Serhat Kalkınma Ajansı)",
+        "goturkiye.com"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -301,16 +411,31 @@
       "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Kimyasal gübre, ilaç ve sulama görmeden 95-100 günde olgunlaşır.",
+      "priority": "vakit-varsa",
       "description": "Yörede yüzyıllardır ekilen, unutulmaya yüz tutmuşken üretimi yeniden desteklenen eski bir buğday; taneleri sert ve ovaldir, yerel ekmek ve pilavlarda kullanılır.",
+      "origin": "Latince adı Triticum dicoccum olan, gernik diye de bilinen bir buğday türüdür. Daneyi saran kalın, katmanlı kabuk onu hasada kadar soğuktan, dondan ve zararlılardan korur.",
+      "whenEaten": "15 Ağustos-10 Eylül arasında biçilir; kabuğu değirmende ayrılır.",
+      "howEaten": "Bulgurundan yapılan pilav kaz etinin yanında yenir.",
+      "variants": "Unundan ekmek, makarna ve un helvası da yapılır.",
+      "months": [
+        8,
+        9
+      ],
       "registration": {
         "no": 1537,
-        "date": "2024-02-07"
+        "date": "2024-02-07",
+        "holder": "Ardahan Ticaret ve Sanayi Odası",
+        "area": "Ardahan ili."
       },
+      "howToFind": "10 ve 50 kiloluk ambalajda satılır; 2024'te bir üreticinin ununu iki ulusal firma ekmek ve bisküvide kullanıyordu.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "NTV",
         "Küre Ansiklopedi",
-        "Cumhuriyet"
+        "Cumhuriyet",
+        "SERKA (Serhat Kalkınma Ajansı)",
+        "DHA"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -320,12 +445,17 @@
       "category": "peynir",
       "registered": false,
       "registrationType": null,
+      "hook": "İlçesinde adına festival yapılır; 2026'da tek elle kaşar tutma yarışı düzenlendi.",
+      "priority": "vakit-varsa",
       "description": "Yayla otlarıyla beslenen ineklerin sütünden yapılan sarı kaşar; teleme sıcak suda yoğrulup şekillendirilir, çam tezgâhlarda serin depolarda olgunlaştırılır. Ardahan, Kars Kaşarı menşe adının coğrafi sınırı içindedir.",
+      "origin": "Bir üretici peynire katkı koymadıklarını ve onu kuzey rüzgârlarıyla olgunlaştırdıklarını anlatır. İlçede bu peyniri tanıtan Ulusal Kaşar ve Kültür Festivali düzenlenir.",
+      "howToFind": "Göle'de 2026'daki Ulusal Kaşar ve Kültür Festivali'nde stantlarda konuklara ikram edildi.",
       "sources": [
         "SERKA (Serhat Kalkınma Ajansı)",
         "Habertürk",
         "goturkiye.com",
-        "Küre Ansiklopedi"
+        "Küre Ansiklopedi",
+        "DHA"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -335,12 +465,27 @@
       "category": "yemek",
       "registered": false,
       "registrationType": null,
+      "hook": "Mantıyı andırır ama parçaları daha geniştir.",
+      "priority": "vakit-varsa",
       "description": "Yumurtalı hamurdan kesilen yuvarlaklar biberli patates püresiyle doldurulup kapatılır, tuzlu suda haşlanır ve üstüne kızdırılmış tereyağı dökülerek sunulur.",
+      "ingredients": [
+        "Un",
+        "Yumurta",
+        "Patates",
+        "Tereyağı",
+        "Kırmızıbiber",
+        "Karabiber, tuz"
+      ],
+      "howEaten": "Sarımsaklı yoğurtla da sunulur.",
+      "variants": "Etli yapılanı da vardır.",
+      "howToFind": "Bir araştırma, etlisini ildeki lokantaların öne çıkan yemekleri arasında sayar. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "SERKA (Serhat Kalkınma Ajansı)",
-        "yolcu360"
+        "yolcu360",
+        "Ensonhaber",
+        "DergiPark (akademik makale)"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "75-ayran-asi",
@@ -348,12 +493,24 @@
       "category": "corba",
       "registered": false,
       "registrationType": null,
+      "hook": "Kışın yapılan bu çorba pişince soğumaya bırakılır, istenirse naneyle süslenir.",
+      "priority": "vakit-varsa",
       "description": "Bir gece ıslatılıp haşlanan yarma buğday ve nohut, tuzlanmış süzme yoğurtla birleştirilir; sıcak ya da soğuk yenir, isteğe göre nane eklenir.",
+      "ingredients": [
+        "Yarma buğday",
+        "Nohut",
+        "Süzme yoğurt",
+        "Nane",
+        "Tuz"
+      ],
+      "whenEaten": "Daha çok yılın soğuk günlerinde yapılır.",
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "SERKA (Serhat Kalkınma Ajansı)",
-        "Habertürk"
+        "Habertürk",
+        "Ensonhaber"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "75-cildir-golu-baligi",
@@ -361,15 +518,78 @@
       "category": "yemek",
       "registered": false,
       "registrationType": null,
+      "hook": "Soğuk suyun balığı kışın daha yağlı ve lezzetli olur, ama kılçıklıdır.",
+      "priority": "vakit-varsa",
       "description": "Kışın donmuş Çıldır Gölü'nde buz delinerek ağla tutulan göl balığı; mısır ununa bulanıp kızartılır.",
+      "ingredients": [
+        "Sarı balık (sazan)",
+        "Mısır unu"
+      ],
+      "origin": "Yörede sarı balık denen tür sazandır; yöre halkı ve balıkçılar en çok bunu sever.",
+      "whenEaten": "Kışın yenir; yazın gölde av yasağı olduğundan bir göl lokantası onun yerine alabalık sunar.",
+      "howToFind": "Göl çevresindeki lokantalarda yenir; 2021'de bir balıkçı avını çarşı ve pazarda da sattığını söylüyordu.",
       "sources": [
         "Habertürk",
         "SERKA (Serhat Kalkınma Ajansı)",
         "Küre Ansiklopedi",
-        "YouTube: Hatay Sandık İçi"
+        "YouTube: Hatay Sandık İçi",
+        "bizevdeyokuz",
+        "CNN Türk",
+        "Turkey from the Inside",
+        "Gezi Bülteni",
+        "Pegasus blog"
       ],
       "verifiedOn": "2026-12-14"
     }
   ],
-  "venues": []
+  "venues": [
+    {
+      "id": "75-atalayin-yeri",
+      "name": "Atalay'ın Yeri",
+      "district": "Çıldır",
+      "address": "Çıldır Gölü kıyısı, ilçe merkezine 5 km",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "hook": "Duvarları burada yemek yemiş film yıldızlarının fotoğraflarıyla doludur.",
+      "foods": [
+        "75-cildir-golu-baligi"
+      ],
+      "why": "Göl kıyısında, kütük evde hizmet veren küçük bir lokanta; kışın gölden taze tutulmuş sarı balık, gölde avın yasak olduğu yazın alabalık sunar. Kış hafta sonlarında atlı kızaklar kapısında bekler. Gitmeden bakılmalı.",
+      "sources": [
+        "Gezi Bülteni",
+        "Seymen Bozaslan",
+        "Turkey from the Inside"
+      ],
+      "verifiedOn": "2026-12-24"
+    }
+  ],
+  "buys": [
+    {
+      "id": "75-damal-bebegi",
+      "name": "Damal Bebeği",
+      "kind": "el-sanati",
+      "hook": "Önlüğünden fesine her parçası, bir Türkmen kadınının giysisinin küçüğüdür.",
+      "description": "Damal'daki Türkmen kadınlarının üç etek, önlük, cepken ve fes gibi giysileri tahta ya da plastik bebeklere göre küçültülüp elde işlenir; başlık boncuk, altın ve gümüş süs taşır. Seyitveren köyünden bir usta bu bebekleri 1970'lerde annesinin giysilerine bakarak yapmaya başladı.",
+      "registration": {
+        "no": 48,
+        "date": "2003-04-08",
+        "holder": "Damal Köylere Hizmet Götürme Birliği",
+        "group": "Halılar, kilimler ve dokumalar dışında kalan el sanatı ürünleri"
+      },
+      "whereToBuy": [
+        {
+          "name": "Ardahan Valiliği Damal Bebek Evi",
+          "kind": "satis-yeri",
+          "note": "Üretim, eğitim ve satış aynı yerde yapılır."
+        }
+      ],
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "SERKA (Serhat Kalkınma Ajansı)",
+        "DHA"
+      ],
+      "verifiedOn": "2026-12-24"
+    }
+  ]
 }

@@ -2899,6 +2899,17 @@
       "wikidata": "Q107330417"
     },
     {
+      "key": "yer:25-erzurum-muzesi",
+      "osm": "way/1112955574",
+      "fetchedOn": "2026-12-14",
+      "name": "Erzurum Muzesi",
+      "lat": 39.9034458,
+      "lon": 41.2775327,
+      "nameMatches": true,
+      "shared": false,
+      "wikidata": "Q130755454"
+    },
+    {
       "key": "yer:25-haho-manastiri",
       "osm": "way/712533633",
       "fetchedOn": "2026-12-14",
@@ -4654,6 +4665,16 @@
       "lat": 40.3219633,
       "lon": 42.6141853,
       "nameMatches": false,
+      "shared": false
+    },
+    {
+      "key": "mekan:36-han-i-hanedan",
+      "osm": "node/11010939272",
+      "fetchedOn": "2026-12-14",
+      "name": "Han-ı Hanedan",
+      "lat": 40.6052261,
+      "lon": 43.0971332,
+      "nameMatches": true,
       "shared": false
     },
     {
