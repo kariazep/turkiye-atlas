@@ -212,7 +212,7 @@
       "kind": "gol",
       "lat": 38.87009,
       "lon": 42.28032,
-      "hook": "Aynalı sazanıyla tanınır; balık tutan köylülere rastlanırsa taze balık alınabilir.",
+      "hook": "Aynalı sazanıyla tanınır; koruma altındadır, gezi ve balık kuralları önce sorulmalı.",
       "priority": "meraklisina",
       "why": "Ahlat'ın kuzeybatısında, yaklaşık 1.876 metre yükseklikte 40 km²'lik tatlı su gölü; aynalı sazan ve inci kefali yetiştirilir. 2020'de kesin korunacak hassas alan ilan edildi; kışın yüzeyi donar.",
       "ids": {
@@ -235,7 +235,7 @@
       "kind": "doga",
       "lat": 38.92983,
       "lon": 42.82959,
-      "hook": "Dört mevsim tırmanılır; yaz sıcağında yürüyüş gece başlar, kar üstünde biter.",
+      "hook": "Dağcılar dört mevsim tırmanır; yaz sıcağında yürüyüş gece başlar, kar üstünde biter.",
       "priority": "meraklisina",
       "why": "Adilcevaz'ın kuzeyindeki 4.058 metrelik stratovolkan Türkiye'nin üçüncü yüksek dağı olarak anılır; iki zirvesi arasındaki çanakta küçük göller vardır. Eteğinde 2005'te ilan edilen yaklaşık 30.000 hektarlık yaban hayatı geliştirme sahası bulunur.",
       "sources": [
@@ -328,7 +328,7 @@
       "kind": "cami",
       "lat": 38.39953,
       "lon": 42.1072,
-      "hook": "Taçkapısının kemeri iki renk taşla örülü, mihrabı yazılarla süslüdür.",
+      "hook": "Taç kapısının kemeri iki renk taşla örülü, mihrabı yazılarla süslüdür.",
       "priority": "mutlaka",
       "why": "IV. Şerefhan'ın 1529'da yaptırdığı külliyede cami, medrese, imaret, türbe ve hâlâ çalışan bir hamam bulunur. Kesme taş cami bezemeli taç kapısıyla, minaresi kûfî yazı kuşağıyla bilinir.",
       "sources": [
@@ -349,7 +349,7 @@
       "kind": "tarihi-alan",
       "lat": 38.40651,
       "lon": 42.10656,
-      "hook": "Taçkapısı geometrik ve bitkisel bezelidir; bahçesinde eski mezar taşları durur.",
+      "hook": "Taç kapısı geometrik ve bitkisel bezelidir; bahçesinde eski mezar taşları durur.",
       "priority": "vakit-varsa",
       "why": "Kitabesine göre 1589'da V. Şerefhan'ın yeniden yaptırdığı, iki katlı, açık avlulu ve dört eyvanlı medrese; bahçesinde Şerefhanlara ait türbeler bulunur. Vakıflar Genel Müdürlüğü'nce onarıldı; Bitlis Kalesi'nin karşısındadır.",
       "ids": {
@@ -397,7 +397,7 @@
       "kind": "kaplica",
       "lat": 38.63889,
       "lon": 42.04083,
-      "hook": "Şifa arayanlar çevre il ve ilçelerden gelir; soğukta da açık havada suya girilir.",
+      "hook": "Çevre il ve ilçelerden gelenler, soğukta da açık havada bu suya girer.",
       "priority": "meraklisina",
       "why": "Güroymak'ın Budaklı köyünde, Nemrut Dağı eteğinde yerden çıkan yaklaşık 35-37 derecelik su açık havada doğal göletler oluşturur. Tesis yoktur; kışın kar ortasında köylülerin mandalarını yıkadığı, ziyaretçilerin de girdiği bir yer olarak bilinir.",
       "sources": [
@@ -459,7 +459,7 @@
       "priority": "mutlaka",
       "description": "Büryan yapılırken kuyuda toplanan yağ ile büryanın kemikli kol ve but etinin kaynatılmasıyla hazırlanan, salça ve pul biberle tatlandırılan çorba; sabah erken saatte büryandan önce içilir.",
       "ingredients": [
-        "Kemiksiz büryan eti",
+        "Büryan eti",
         "Büryan yağı",
         "Domates salçası",
         "Biber salçası",
@@ -505,7 +505,6 @@
         "Tuz, kara ya da kırmızıbiber"
       ],
       "origin": "Tescil belgesi, yemeğin ilde uzun bir geçmişi olduğunu ve yöre mutfağında önemli bir yer tuttuğunu yazar.",
-      "howEaten": "Suyun yüzüne çıkınca tencereden alınır, tabağa dizilir.",
       "registration": {
         "no": 1653,
         "date": "2024-10-23",
@@ -589,7 +588,7 @@
         "area": "Bitlis ili.",
         "group": "Yemekler ve çorbalar"
       },
-      "howToFind": "Çorti kışlık bir turşudur, yemek daha çok kışın yapılır. Satıldığı bir yer kaynaklarda bulunamadı.",
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Bitlis İl Kültür ve Turizm Müdürlüğü",
@@ -641,7 +640,7 @@
       "hook": "İçinde 20 familyadan 43 bitki cinsinin poleni bulunur.",
       "priority": "vakit-varsa",
       "description": "Yaylalarda çok çeşitli çiçeklerden toplanan, altın-kehribar renkli çiçek balı; Kafkas arısı ve melezleriyle üretilir, petek, karakovan ya da süzme olarak satılır. İlde Mutki'nin karakovan balı da ayrıca anılır.",
-      "origin": "Arıcılığın çoğu gezgincidir: 1.900 metre dolayında çiçek azalınca kovanlar çiçeği bol yerlere götürülür, hava soğuyunca daha alçağa indirilir. Kara kovan ve sepetle yapılan yerleşik arıcılık da sürer.",
+      "origin": "Arıcılığın çoğu gezgincidir: 1.900 metre dolayında çiçek azalınca kovanlar çiçeği bol yerlere götürülür, hava soğuyunca daha alçağa indirilir. Karakovan ve sepetle yapılan yerleşik arıcılık da sürer.",
       "whenEaten": "Yılda bir kez hasat edilir; karakovan hasadı ekim ve kasıma kadar sürebilir.",
       "variants": "Karakovan balı, söğüt dalından yapılıp kil ve gübreyle sıvanan sepet kovanlarda üretilir.",
       "registration": {

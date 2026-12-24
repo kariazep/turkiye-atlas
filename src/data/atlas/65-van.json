@@ -240,7 +240,7 @@
       "kind": "seyir",
       "lat": 38.41969,
       "lon": 43.26637,
-      "hook": "Gölü yukarıdan gösterir; aşağıdaki Edremit kıyısı sakin bir mola yeri diye anılır.",
+      "hook": "Aşağıdaki Edremit kıyısı sakin bir mola yeri diye anılır.",
       "priority": "vakit-varsa",
       "why": "Edremit Kalesi'nin bulunduğu tepede belediyenin yaptırdığı ve 2019 başında açılan seyir terası, Van Gölü kıyısını ve gün batımını yukarıdan izlemek için kullanılır.",
       "ids": {
@@ -487,7 +487,7 @@
         "area": "Van ili.",
         "group": "Yemekler ve çorbalar"
       },
-      "howToFind": "Van kahvaltısının zorunlu ürünlerindendir; kentteki kimi kahvaltı salonlarında da sunulur.",
+      "howToFind": "Van kahvaltısının zorunlu ürünlerindendir; kentteki kahvaltı salonlarında aranır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -578,7 +578,7 @@
         "Kuyruk yağı",
         "Salça"
       ],
-      "whenEaten": "Günlük öğünlerde de, düğün, davet, bayram ve festivallerde de yenir.",
+      "whenEaten": "Hem günlük öğünlerde hem de düğün, davet, bayram ve festivallerde yenir.",
       "howEaten": "Fırından çıkınca tabaklara alınır, sıcak yenir.",
       "variants": "Kuyruk yağıyla, tereyağıyla ya da ikisi birlikte kullanılarak yapılır.",
       "registration": {
@@ -739,7 +739,7 @@
       "foods": [
         "65-van-kahvaltisi"
       ],
-      "why": "Eski Van'daki Hüsrev Paşa Parkı içindeki lokanta, malzemesini ilçelerdeki yerel üreticilerden alır. Van kahvaltısıyla anılır; işletmecisi Temmuz 2026'da konuklara keledoşu önerdi. Gitmeden bakılmalı.",
+      "why": "Eski Van'daki Hüsrev Paşa Parkı içindeki lokanta, malzemesini ilçelerdeki yerel üreticilerden alır. Van kahvaltısıyla anılır. Gitmeden bakılmalı.",
       "ids": {
         "osm": "way/1279419338"
       },

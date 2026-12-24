@@ -102,7 +102,7 @@
       "kind": "kopru",
       "lat": 39.47119,
       "lon": 39.90769,
-      "hook": "Kayaya oyulmuş Gelin Odaları da köprü gibi Pülümür Vadisi'ndedir.",
+      "hook": "Pülümür Vadisi'ndeki kayaya oyulmuş Gelin Odaları da aynı gezide görülür.",
       "priority": "vakit-varsa",
       "why": "Pülümür Çayı üzerindeki tarihî köprü, Pülümür Vadisi boyunca yapılan gezide bir durak olarak anılır.",
       "sources": [
@@ -229,7 +229,7 @@
       "kind": "cami",
       "lat": 39.0626,
       "lon": 38.91358,
-      "hook": "Taçkapısı geometrik bezelidir; mihrabını yeşil çiniler çevreler, minaresi yoktur.",
+      "hook": "Taç kapısı geometrik bezelidir; mihrabını yeşil çiniler çevreler, minaresi yoktur.",
       "priority": "vakit-varsa",
       "why": "1400'lerin başında Timurlu döneminde medrese olarak yapılan, kesme taştan tek kubbeli yapı; girişin iki yanındaki dönebilen sütunlarıyla bilinir ve bugün cami olarak kullanılır.",
       "sources": [
@@ -285,7 +285,7 @@
       "kind": "kale",
       "lat": 39.023,
       "lon": 39.60082,
-      "hook": "Kalan duvarların çoğu, ilçedeki ortaçağ camisi gibi koyu kırmızımsı mor taştandır.",
+      "hook": "Kalan duvarların çoğu, ilçedeki Orta Çağ camisi gibi koyu kırmızımsı mor taştandır.",
       "priority": "meraklisina",
       "why": "İlçe merkezine hâkim kayalık üzerindeki kalenin duvarları yer yer ayaktadır; kayaya oyulmuş, işlevi bilinmeyen yuvarlak bir çukur da görülebilir.",
       "ids": {
@@ -334,7 +334,7 @@
       "priority": "mutlaka",
       "description": "Tunceli'ye özgü Allium tuncelianum türünden, tek dişli sarımsak. Dağlarda kayalık yerlerde doğal olarak yetişir; koruma amacıyla Ovacık'ta tarlada üretimi de başlatıldı.",
       "origin": "1.000 ile 2.500 metre arasındaki kayalık yerlerde kendiliğinden yetişir. Başka sarımsaklardan farklı olarak çiçek açar, tohumla da çoğalır. Türkiye Bitkileri Kırmızı Kitabı'nda “zarar görebilir” sınıfındadır.",
-      "whenEaten": "Ağustosta sökülür, 8-12 gün gölgede kurutulduktan sonra tüketime sunulur.",
+      "whenEaten": "Tarlada yetiştirileni ağustosta sökülür, 8-12 gün gölgede kurutulduktan sonra tüketime sunulur.",
       "variants": "Tescil, tarlada yetiştirileni kapsar; yabanisi koruma altındadır.",
       "months": [
         8
@@ -395,7 +395,7 @@
       "category": "corba",
       "registered": true,
       "registrationType": "mahreç",
-      "hook": "Kuşbaşı et ve nohut girer; çorba kadar sulu yemek olarak da yenir.",
+      "hook": "Kuşbaşı et ve nohut girer; çorba olarak da sulu yemek olarak da yenir.",
       "priority": "vakit-varsa",
       "description": "Dana eti, nohut ve tereyağıyla pişirilip süt ya da ayranla tamamlanan çorba; yörede geleneksel olarak düğünlerde yapılır.",
       "ingredients": [
@@ -573,7 +573,7 @@
       ],
       "origin": "Gulik, çiriş otunun yöredeki adıdır; hellik de denir. Ovacık ve Nazımiye'nin yamaçlarında, en çok Düzgün Baba Dağı çevresinde yetişir.",
       "whenEaten": "Ot nisan ortasından sonra toplanır; yemeği nisan ve mayısta yapılır.",
-      "howEaten": "Taze olarak da yenir.",
+      "howEaten": "Tazeyken haşlanır, yumurta ve tereyağıyla kavrulup yenir.",
       "variants": "İç harcı olarak da kullanılır.",
       "howToFind": "Baharda pazarda ve tezgâhta ot olarak satılır; pişmişi Ovacık'ta lokantaya önceden sorulmalı.",
       "sources": [
@@ -619,14 +619,14 @@
       "category": "tatli",
       "registered": false,
       "registrationType": null,
-      "hook": "Bir dut üreticisi, pestili hem sattıklarını hem çocuklarının yediğini anlatır.",
+      "hook": "Çemişgezek, Hozat ve Pertek'teki festivallerde kuru dut ve orcikle birlikte tanıtılır.",
       "priority": "vakit-varsa",
       "description": "Yörede yetişen duttan yapılan pestil; Çemişgezek'te dut pekmeziyle birlikte üretilir ve hediyelik olarak alınır.",
       "ingredients": [
         "Dut"
       ],
-      "origin": "Pestil, meyvenin şırasından yapılan bir yiyecektir. Çemişgezek, Hozat ve Pertek'te kuru dut ve orcikle birlikte festivallerde tanıtılır.",
-      "howToFind": "Ulukale dutu üzerine 2024 tarihli bir haberde bir üretici pestil de sattıklarını söyler; satış yeri belirtilmez, köyde sorulmalı.",
+      "origin": "Pestil, meyvenin şırasından yapılan bir yiyecektir.",
+      "howToFind": "Ulukale dutu yetiştiren bir üretici 2024'te pestil de sattıklarını söyledi; satış yeri Ulukale köyünde sorulmalı.",
       "sources": [
         "goturkiye.com",
         "bizevdeyokuz",

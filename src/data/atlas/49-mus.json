@@ -195,7 +195,7 @@
       "kind": "kilise",
       "lat": 38.69585,
       "lon": 41.5195,
-      "hook": "Kent merkezine yakın, ortaçağdan kalma bir Ermeni yapı topluluğudur.",
+      "hook": "Orta Çağ'dan kalma Ermeni yapı topluluğundan bugün harabe hâlinde bölümler görülür.",
       "priority": "meraklisina",
       "why": "Muş'un yaklaşık 11 km güneydoğusunda, Kepenek köyündeki Ermeni manastırının kuruluşu geleneğe göre 4. yüzyıla dayanır; bugünkü kalıntılar 11. yüzyıl ve sonrasına aittir. Çan kulesinin alt katı ve şapel duvarları harabe hâlinde ayaktadır.",
       "ids": {
@@ -259,7 +259,7 @@
       "kind": "gol",
       "lat": 39.33674,
       "lon": 42.3228,
-      "hook": "Adı sularında yaşayan kazlardan gelir; bir gezi yazısı ilk kaydı 1665'e tarihler.",
+      "hook": "Adı sularındaki kazlardan gelir; bir gezi yazısına göre kaynaklarda ilk 1665'te geçer.",
       "priority": "meraklisina",
       "why": "Malazgirt'in kuzeyinde, Aktuzla yakınlarında karstik kökenli küçük ve sığ göl; suyu tuzlu ve acıdır, çevresi sazlıktır. İlkbaharda göçmen kuşların uğrak yeridir; gün doğumu ve batımı fotoğrafları için önerilir.",
       "sources": [
@@ -278,7 +278,7 @@
       "kind": "cami",
       "lat": 38.95284,
       "lon": 42.06932,
-      "hook": "Medresenin iki büyük odası ve bir salonu vardır; odalarda kitaplık pencereler durur.",
+      "hook": "Medresesi iki büyük oda ile bir salondan oluşur.",
       "priority": "meraklisina",
       "why": "Mollakent köyündeki Selçuklu dönemi cami, Şeyh İbrahim'in 1290'da yaptırdığı kabul edilen, Ahlat taşından bir yapıdır. Yanındaki medrese, türbe ve eski mezarlık aynı köy içinde birlikte gezilir.",
       "ids": {
@@ -330,7 +330,7 @@
         "Yumurta",
         "Kekik, pul biber"
       ],
-      "origin": "Geçmişi eskiye uzanır; yapılışı Mezopotamya ve Anadolu'nun içli köftelerine benzer. Yörede hafta direği de denir, ama bu adın nereden geldiği kaynaklarda açıklanmaz.",
+      "origin": "Yapılışı Mezopotamya ve Anadolu'nun içli köftelerine benzer. Hafta direği adının nereden geldiği kaynaklarda açıklanmaz.",
       "whenEaten": "Gündelik yemektir; düğün ve bayram sofralarına da çıkar, en çok kışın sevilir.",
       "howEaten": "Yanına yoğurt, pilav ya da mevsim salatası konur.",
       "variants": "İçine ceviz ve haşlanmış pirinç konan tarifi de vardır; tescilli tarifte bunlar yer almaz.",
@@ -358,7 +358,7 @@
       "registered": true,
       "registrationType": "mahreç",
       "hook": "Ekşiliğini sirkesiz kurulmuş lahana turşusundan alır; et kemikten ayrılana dek pişer.",
-      "priority": "mutlaka",
+      "priority": "vakit-varsa",
       "description": "Tereyağında kavrulan kemikli kuzu eti, salça, çorti turşusu ve yarma buğdayla birlikte yaklaşık bir saat pişirilerek yapılan ekşimsi yemek.",
       "ingredients": [
         "Çorti turşusu",
@@ -368,7 +368,7 @@
         "Domates salçası"
       ],
       "origin": "Çorti, yörede kelem denen lahananın doğranıp kavanoza basılmasıyla kurulan turşunun adıdır. Turşu, yarma ve etle pişirilince yemek olur; Muş'ta uzun yıllardır yapılır.",
-      "variants": "Bir araştırmaya göre çorti yarma, buğday ya da etle birleştirilerek yemek yapılır.",
+      "variants": "Bir araştırmaya göre çorti turşusuna yarma, buğday ya da et katılarak başka yemekler de yapılır.",
       "registration": {
         "no": 409,
         "date": "2019-01-10",
@@ -402,7 +402,7 @@
         "Limon",
         "Nohut"
       ],
-      "origin": "Çorti, Muş'ta lahanayı kışa saklamanın en yaygın yoludur. Tescil belgesinde, Lokman Hekim'in çok lahana yiyen yöre halkına baharda çıkan uçkun otunun iyi geldiğini fark ettiği anlatılır.",
+      "origin": "Çorti, Muş'ta lahanayı kışa saklamanın en yaygın yoludur.",
       "whenEaten": "Kışın yenmek üzere kurulur.",
       "howEaten": "Yemeklerin yanında yenir.",
       "variants": "Nohut yerine ekşitilmiş hamurla da kurulur; soğan eklenen tarifi de vardır.",
@@ -474,7 +474,7 @@
         "Domates, biber, salça",
         "Reyhan"
       ],
-      "origin": "Kırçik, yörede lahananın sert kısmına verilen addır. Kimi köylerde kırçikli lahana dolması ya da kırçikli kelem dolması diye de bilinir.",
+      "origin": "Kırçik, yörede lahananın sert kısmına verilen addır. Kimi köylerde yemeğe kırçikli lahana dolması da denir.",
       "whenEaten": "Dinî bayramlarda, özel günlerde ve kışın yapılır; lahana güzün yetişir, tazesiyle sarılanı daha lezzetli sayılır.",
       "howEaten": "Sade ya da sarımsaklı yoğurtla yenir; Malazgirt'te üstüne suda ezilmiş kurut gezdirilir.",
       "variants": "Bulgur yerine pirinçle de sarılır.",
@@ -502,7 +502,7 @@
         "Kırık pirinç",
         "Sumak"
       ],
-      "variants": "Kuşbaşı et yerine yağlı kıymayla da doldurulur; adı hazüt dolması diye de geçer.",
+      "variants": "Kuşbaşı et yerine yağlı kıymayla da doldurulur; hasut ve hazüt dolması adlarıyla da anılır.",
       "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "ensonhaber",

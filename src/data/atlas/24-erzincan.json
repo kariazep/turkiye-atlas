@@ -412,7 +412,7 @@
         "area": "Erzincan ili.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
-      "howToFind": "Kentteki bir yufka atölyesi üretir; talep ramazanda artar. Satıldığı bir yer kaynaklarda bulunamadı.",
+      "howToFind": "Kentteki bir yufka atölyesi üretip başka illere de gönderir; satış adresi kaynaklarda yazmaz, yörede sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Posta",
@@ -481,7 +481,7 @@
           "name": "Lökhane",
           "kind": "uretici",
           "district": "Kemaliye",
-          "note": "2021 ve 2022 kaynaklarında üretim ve tadım yeri; satış için önceden sorulmalı."
+          "note": "2021 ve 2022'de lök yapılıp tadılan yerdi; satış için önceden sorulmalı."
         }
       ],
       "howToFind": "Ambalajlısı serin yerde altı ay dayanır; Kemaliye'deki üretici başka illere de gönderir.",
@@ -541,7 +541,6 @@
         "Karbondioksit"
       ],
       "origin": "Halk arasında ekşi su diye bilinir; kaynağı kent merkezine 11 kilometre uzaktaki Ekşisu mevkiindedir.",
-      "whenEaten": "Ramazanda talebi artar.",
       "registration": {
         "no": 1808,
         "date": "2025-12-24",
@@ -624,7 +623,7 @@
       "category": "ekmek",
       "registered": false,
       "registrationType": null,
-      "hook": "Yurt dışından gelenler, köye varınca doğrudan bunun pişirildiği fırına uğrar.",
+      "hook": "Yurt dışından Apçağa köyüne gelenler, önce bu ekmeğin pişirildiği fırına uğrar.",
       "priority": "vakit-varsa",
       "description": "Kepekli buğday unu ve çok az mayayla yapılan hamur uzun süre mayalanıp yoğrulur, ince açılıp odun ateşinde pişirilir. Kurutulunca yaklaşık altı ay saklanır. Kemaliye'nin Apçağa köyünde hâlâ yapılır; tescil için başvuru yapıldı.",
       "ingredients": [
@@ -651,13 +650,13 @@
       "registrationType": null,
       "hook": "Ayranı kesilmesin diye çorba ılıdıktan sonra azar azar katılır.",
       "priority": "vakit-varsa",
-      "description": "Ev eriştesinin yoğurt ya da ayranla pişirildiği çorba. Soğanı yağda kavrulur, sarımsak ve baharatla tatlandırılır; bir tarifte içine nohut büyüklüğünde köfteler de girer.",
+      "description": "Ev eriştesiyle pişirilip yoğurt ya da ayran katılan çorba. Soğanı yağda kavrulur, sarımsak ve baharatla tatlandırılır; bir tarifte içine nohut büyüklüğünde köfteler de girer.",
       "ingredients": [
         "Erişte",
         "Ayran ya da yoğurt",
         "Soğan",
         "Sarımsak",
-        "Kıyma",
+        "Kıyma (isteğe bağlı)",
         "Tereyağı"
       ],
       "whenEaten": "Ramazanda sık pişirilir.",

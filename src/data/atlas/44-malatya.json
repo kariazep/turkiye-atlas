@@ -4,7 +4,7 @@
   "updatedOn": "2026-12-24",
   "contentLevel": 2,
   "tagline": "Kayısısı, Arslantepe'nin kerpiç sarayı ve kâğıda sarılıp pişen kuzusuyla bilinir.",
-  "intro": "Malatya'nın en önemli tarım ürünü kayısıdır. Kurusu, 2023 depremlerinde yıkılan ve büyük bölümü yeniden yapılan Şire Pazarı'nda satılır. Merkeze 7 kilometre kadar uzaktaki Arslantepe'de kerpiç saray gezilir; çıkan eserlerin bir bölümü, Ağustos 2026'da yeniden açılan Malatya Müzesi'ndedir. Darende'de Somuncu Baba Külliyesi ile Tohma Kanyonu yan yana, Akçadağ'da Levent Vadisi vardır. Burada köfte denince akla bulgur gelir: analı kızlı, haşlanan içli köfte ve yoğurtlu kiraz yaprağı sarması.",
+  "intro": "Malatya'nın en önemli tarım ürünü kayısıdır. Kurusu, 2023 depremlerinde yıkılan ve büyük bölümü yeniden yapılan Şire Pazarı'nda satılır. Merkeze 7 kilometre kadar uzaktaki Arslantepe'de kerpiç saray gezilir; çıkan eserlerin bir bölümü, Ağustos 2026'da yeniden açılan Malatya Müzesi'ndedir. Darende'de Somuncu Baba Külliyesi ile Tohma Kanyonu yan yana, Akçadağ'da Levent Vadisi vardır. Burada köfte denince akla bulgur gelir: analı kızlı ve haşlanan içli köfte. Kiraz yaprağı sarması yoğurtlu yapılır.",
   "whenToGo": "Mayıs, haziran, eylül ve ekim gezmek için ılımandır. Temmuz ve ağustos sıcak, kış soğuk geçer.",
   "bestMonths": [
     5,
@@ -126,7 +126,7 @@
       "kind": "cami",
       "lat": 38.4205,
       "lon": 38.36685,
-      "hook": "Avludaki çinilerde Malatyalı usta Yakup bin Ebubekir'in adı okunur.",
+      "hook": "Avludaki çinilerde usta Yakup bin Ebubekir'in adı okunur; açık mı, önce sorulmalı.",
       "priority": "vakit-varsa",
       "why": "Eski Malatya'daki 13. yüzyıl Selçuklu camisi, eyvan ve kubbesindeki tuğla ve çini bezemeleriyle İran'daki Büyük Selçuklu cami geleneğinin Anadolu'daki seyrek örneklerinden sayılır. 2020 ve 2023 depremlerinde hasar gördü; onarımı sürüyor.",
       "ids": {
@@ -216,7 +216,7 @@
       "kind": "doga",
       "lat": 39.06919,
       "lon": 38.48419,
-      "hook": "Her yıl binlerce kişi gezer; yürüyüş yolları taşkında su altında kalabilir.",
+      "hook": "Her yıl binlerce kişi gezer; sağanaktan sonra yolların durumu önce sorulmalı.",
       "priority": "meraklisina",
       "why": "Arapgir'de Kozluk Çayı'nın geçtiği kanyon, yürüyüş yolları ve sonbaharda renklenen bitki örtüsüyle doğa gezginlerinin uğrak yeridir. Sağanak sonrası taşkınlar yürüyüş yollarını zaman zaman kullanılamaz hâle getiriyor.",
       "sources": [
@@ -380,7 +380,7 @@
         "area": "Malatya ili.",
         "group": "Çikolata, şekerleme ve türevi ürünler"
       },
-      "howToFind": "2019'da, depremden önce, Şire Pazarı'ndaki kuruyemişçiden pestil alınması öneriliyordu; köpüklüsü ayrıca sorulmalı.",
+      "howToFind": "Şire Pazarı'ndaki kuruyemişçilerde aranır; çarşı 2023'te yıkılıp büyük ölçüde yeniden yapıldı, köpüklüsü ayrıca sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -430,7 +430,7 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
-      "hook": "Adı iş bölümünden gelir: irilerini anneler doldurur, ufaklarını kızlar yuvarlar.",
+      "hook": "Ad iş bölümüyle açıklanır: irilerini anneler doldurur, ufaklarını kızlar yuvarlar.",
       "priority": "vakit-varsa",
       "description": "Bulgurdan yapılan iri içli köftelerle küçük içsiz köftelerin nohut ve et suyuyla birlikte pişirildiği sulu yemek; tiritli köfte adıyla da tescillidir.",
       "ingredients": [
@@ -443,7 +443,7 @@
       ],
       "origin": "Tescil belgesinde ceviz büyüklüğündeki dolu köfteler 'anne', misket kadar olan içsizler 'kız' diye anılır. Nohutlu, salçalı suyuna tirit dendiğinden tiritli köfte adı da kullanılır.",
       "howEaten": "Sıcak yenir; bir porsiyona beş iri köfte, bir kaşık küçük köfte ve bir kepçe tirit suyu konur.",
-      "variants": "Gaziantep'te çorba kıvamında yapılır; Malatya'dakine et ve nohut da konabilir.",
+      "variants": "Gaziantep'te çorba kıvamında yapılır; Malatya'dakinin nohutlu suyuna et de konabilir.",
       "registration": {
         "no": 903,
         "date": "2021-09-24",
@@ -515,7 +515,7 @@
         "Tereyağı"
       ],
       "origin": "Yaprağı, yörenin yine tescilli olan dalbastı kirazından gelir; körpeyken, genellikle sabah serinliğinde toplanır.",
-      "whenEaten": "Taze yaprak mayısta ve haziran başında toplanır; kurutulanı ya da salamurası sonraki aylara saklanır.",
+      "whenEaten": "Taze yaprakla nisan sonundan haziran başına kadar yapılır; kurutulan ya da salamura yaprak sonraki aylara saklanır.",
       "howEaten": "Yoğurtlu sosla sunulur, üstüne tereyağında kavrulmuş soğan gezdirilir; kimi tarifte soğana toz kırmızı biber katılır.",
       "variants": "İçine bulgurla kıyma konanı da vardır; erik ekşisi yerine koruk suyu kullanılabilir.",
       "registration": {
@@ -583,7 +583,7 @@
       ],
       "origin": "1982'den beri bu işi yapan bir aile, geleneksel kurabiyenin hamuruna öğütülmüş kayısı çekirdeğini birkaç denemeden sonra kattığını anlatır. Çekirdek unu bugün tescilli tarifte de vardır.",
       "whenEaten": "Özel günlerde yapılır, konuğa ikram edilir.",
-      "howEaten": "Ağızda dağılan gevrek bir kurabiyedir; paketlisi oda sıcaklığında altı ay kadar dayanır.",
+      "howEaten": "Paketlisi oda sıcaklığında altı ay kadar dayanır.",
       "registration": {
         "no": 965,
         "date": "2021-12-07",
@@ -621,7 +621,7 @@
       "origin": "Unu, Akçadağ'da yetişen ve kunduru denen buğdaydan gelir; taş değirmende kabuğu ayrılmadan öğütülür. Hıdırellez'de yapılıp komşulara dağıtılması tescil belgesine geçmiş bir gelenektir.",
       "whenEaten": "Hıdırellez'de, kışın ve büyük aile toplantılarında yapılır.",
       "howEaten": "6x6 ya da 6x8 santimlik dilimler hâlinde sunulur.",
-      "variants": "Cevizlisi ve kavurma yerine kıymayla yapılanı vardır; tescilli tarifte üstüne domates salçalı su sürülür.",
+      "variants": "Cevizlisi ve kavurma yerine kıymayla yapılanı vardır.",
       "registration": {
         "no": 726,
         "date": "2021-04-16",
@@ -660,7 +660,7 @@
         "area": "Malatya ili Arapgir ilçesine bağlı köyler.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
-      "howToFind": "Arapgir köylerindeki bağlarda yetişir, eylülde olgunlaşır.",
+      "howToFind": "Arapgir köylerindeki bağlarda yetişir; satış yeri yörede sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -721,7 +721,6 @@
         "Tuz"
       ],
       "howEaten": "Soğuk yenir; koyulaşırsa eşit ölçüde yoğurt ve sudan yapılan ayranla sulandırılır.",
-      "variants": "Yarpuz yerine taze naneyle de yapılır.",
       "registration": {
         "no": 1369,
         "date": "2023-05-29",
@@ -804,7 +803,7 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
-      "hook": "Kağıt kebabıyla anılır; depremden sonraki adresi kaynaklarda yok, sorulmalı.",
+      "hook": "Depremden önce kağıt kebabıyla anılan et lokantalarındandır.",
       "foods": [
         "44-malatya-kagit-kebabi"
       ],

@@ -90,7 +90,7 @@
       "kind": "cami",
       "lat": 39.52121,
       "lon": 44.13232,
-      "hook": "1687'de onarıldığı kitabesinden bilinir; kubbesi riskli olduğu için denetimli gezilir.",
+      "hook": "1687'de onarıldığı kitabesinden bilinir; kubbesi riskli, içeri girmeden önce sorulmalı.",
       "priority": "vakit-varsa",
       "why": "Kalenin güney eteğinde, saraya çıkan yamaçtaki tek kubbeli taş cami 16. yüzyıla tarihlenir ve Yavuz Sultan Selim dönemine bağlanır. Kahverengi, sarı, kırmızı ve beyaz kesme taşla örülen yapı 2012'de onarıldı; ibadete kapalıdır, saray gezisiyle birlikte görülür.",
       "ids": {
@@ -205,7 +205,7 @@
       "kind": "kaplica",
       "lat": 39.49305,
       "lon": 43.65008,
-      "hook": "Cilt ve romatizma yakınmalarına iyi geldiği söylenir; her mevsim gelen olur.",
+      "hook": "Cilt ve romatizma yakınmalarıyla gelenler olur; tedavi yerine geçmez.",
       "priority": "vakit-varsa",
       "why": "Diyadin'in yaklaşık 5 km güneyinde, Murat Nehri vadisine dağılmış Davut, Köprü ve Yılanlı gibi kaynaklardan oluşan sıcak su alanı; sıcaklık kaynağa göre 40 ile 78 derece arasında verilir. Açık ve kapalı havuzlar ve konaklama yerleri vardır; yakında doğal bir kaya köprü bulunur.",
       "ids": {
@@ -336,7 +336,7 @@
         "Tuz"
       ],
       "origin": "Eti Ağrı'dan gelir, bütün işlemler ilde yapılır. Hayvanlar yazın merada taze otla, kışın saman, arpa ve fabrika yemiyle beslenir; silaj verilmez. Tescil belgesi dönerin ildeki geçmişinin eskiye uzandığını yazar.",
-      "variants": "Odun ateşinde pişirildiğini yazan bir gezi yazısı da vardır.",
+      "variants": "Bir gezi yazısına göre odun ateşinde de pişirilir.",
       "registration": {
         "no": 1271,
         "date": "2022-12-07",
@@ -344,7 +344,7 @@
         "area": "Ağrı ili.",
         "group": "Yemekler ve çorbalar"
       },
-      "howToFind": "2024 tarihli bir gezi yazısı bir lokanta önerir; ikinci bir kaynak bulunamadığı için adı yazılmadı, ilde sorulmalı.",
+      "howToFind": "2024 tarihli bir gezi yazısına göre ilde bunu sunan bir lokanta var; nerede yenebileceği ilde sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -369,7 +369,7 @@
         "Tuz",
         "Çiriş otu (isteğe bağlı)"
       ],
-      "origin": "Tescil belgesi yemeğin geçmişinin eskiye dayandığını yazar. İçine, yörede gulik de denen çiriş otunun eklenmesi Ağrı'ya özgü sayılır.",
+      "origin": "Tescil belgesi yemeğin geçmişinin eskiye dayandığını yazar. İçine çiriş otu eklenmesi Ağrı'ya özgü sayılır.",
       "whenEaten": "Taze çiriş otuyla yapılanı nisan ve mayısta olur.",
       "howEaten": "Ortasındaki çukura tereyağı, kenarlarına sarımsaklı yoğurt konur; herkes aynı tabaktan yer.",
       "variants": "Yoğurt yerine pekmezle de yenir.",
@@ -380,7 +380,7 @@
         "area": "Ağrı ili.",
         "group": "Yemekler ve çorbalar"
       },
-      "howToFind": "2024 tarihli bir gezi yazısı bir lokanta önerir; ikinci bir kaynak bulunamadığı için adı yazılmadı, ilde sorulmalı.",
+      "howToFind": "2024 tarihli bir gezi yazısına göre ilde bunu sunan bir lokanta var; nerede yenebileceği ilde sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -415,7 +415,7 @@
         "area": "Ağrı ili.",
         "group": "Peynirler"
       },
-      "howToFind": "Belgeye göre 250, 500 ve 1.000 gramlık paketlere girer. Satıldığı bir yer kaynaklarda bulunamadı.",
+      "howToFind": "Tescil belgesine göre 250, 500 ve 1.000 gramlık paketlere girer. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -501,6 +501,7 @@
       "ingredients": [
         "Buğday unu",
         "Sarımsaklı yoğurt",
+        "Kurut",
         "Tereyağı",
         "Soğan"
       ],
@@ -555,12 +556,12 @@
       "ingredients": [
         "Buğday yarması",
         "Kuzu ya da dana eti",
-        "Sade yağ",
+        "Sadeyağ",
         "Tuz"
       ],
       "origin": "Helise de denir. Birliği simgelediği düşünülür; küskünleri barıştırdığına inanılır.",
       "whenEaten": "Bayram ve düğün yemeğidir.",
-      "howEaten": "Üstüne kızgın sade yağ gezdirilir; kıvamı sakız gibidir.",
+      "howEaten": "Üstüne kızgın sadeyağ gezdirilir; kıvamı sakız gibidir.",
       "howToFind": "Daha çok bayramlarda ve düğünlerde yapılır. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "SERKA",

@@ -4,7 +4,7 @@
   "updatedOn": "2026-12-24",
   "contentLevel": 2,
   "tagline": "Ani'nin surları, sarıçamlar arasında kayak, gravyer ve kurutulmuş kaz etiyle bilinir.",
-  "intro": "Kars, ortalama yüksekliği 1.971 metre olan ve kışı ekimden nisana uzanan bir platodadır. Kent merkezinde bazalt kale, eteğinde Kümbet Camii ile Taşköprü ve Rus döneminden kalma yapılar görülür. Arpaçay kıyısındaki Ani, surları ve kiliseleriyle UNESCO Dünya Mirası Listesi'ndedir. Sarıkamış'ta sarıçam ormanında kayılır, şehitlikler ziyaret edilir. Sofrada kaz eti, piti, hangel ve kete vardır; kaşar, gravyer ve bal tescillidir.",
+  "intro": "Kars, ortalama yüksekliği 1.971 metre olan ve kışı ekimden nisana uzanan bir platodadır. Kent merkezinde bazalt kale, eteğinde Kümbet Camii ile Taşköprü ve Rus döneminden kalma yapılar görülür. Arpaçay kıyısındaki Ani, surları ve kiliseleriyle UNESCO Dünya Mirası Listesi'ndedir. Sarıkamış'ta sarıçam ormanında kayılır, şehitlikler ziyaret edilir. Sofrada piti ve hangel vardır; kaz eti, kete, kaşar, gravyer ve bal tescillidir.",
   "whenToGo": "Hava haziran başından eylül sonuna kadar gezmek için ılımandır. Haziranda sık sık yağmur yağar; kış soğuk geçer.",
   "bestMonths": [
     6,
@@ -73,7 +73,7 @@
       "kind": "cami",
       "lat": 40.61132,
       "lon": 43.09151,
-      "hook": "Konik külahlı kesme taş yapı, Ekim 2026'da onarım için ibadete kapalıydı.",
+      "hook": "Konik külahlı kesme taş yapının açılıp açılmadığı gitmeden sorulmalı.",
       "priority": "vakit-varsa",
       "why": "Kalenin güney eteğindeki yapıyı 930'larda Bagratlı Kralı I. Abbas kilise olarak yaptırdı; on iki kemerli kasnağında havari kabartmaları vardır. Cami, Rus kilisesi ve müze olarak kullanıldıktan sonra 1993'ten beri yeniden camidir.",
       "sources": [
@@ -262,7 +262,7 @@
       "kind": "tarihi-alan",
       "lat": 40.32664,
       "lon": 42.57431,
-      "hook": "Yörede Çar Nikola'nın Av Köşkü diye anılır; bugün büyük ölçüde haraptır.",
+      "hook": "Yörede Çar Nikola'nın Av Köşkü diye anılır; içine girmeden önce sorulmalı.",
       "priority": "vakit-varsa",
       "why": "Çar II. Nikola için 1896'da Sarıkamış'ın sarıçam ormanında yapılan av köşkü, çivi kullanılmadan geçmeli ahşapla örülmüş duvarlarıyla Baltık mimarisinin örneklerindendir. 1994'e dek askerî amaçla kullanıldı; restorasyon bekliyor, şimdilik dışarıdan görülür.",
       "sources": [
@@ -535,8 +535,8 @@
       "hook": "Çabuk donar; krema kıvamına gelince tereyağı gibi sürülür.",
       "priority": "vakit-varsa",
       "description": "Kafkas arısının il genelindeki yaylalardan, özellikle üçgül ve korunga çiçeklerinden topladığı, açık sarıdan altın sarısına uzanan renkte, keskin olmayan aromalı bal; yılda bir kez, temmuz sonu ile ağustos ortası arasında ısıtılmadan süzülür.",
-      "origin": "Kafkas arısı ya da melezleri yapar. Tescil belgesi, çağdaş tip kovanların I. Dünya Savaşı yıllarında ilk kez Kars'ta kullanılıp ülkeye yayıldığını yazar; Osmanlı sarayının sofrasına girdiği anlatılır.",
-      "whenEaten": "Hasadı 20 temmuz ile ağustos ortası arasındadır; sofraya kahvaltıda gelir.",
+      "origin": "Kafkas arısı ya da melezleri yapar. Balın Osmanlı sarayının sofrasına girdiği anlatılır. Tescil belgesi, çağdaş tip kovanların I. Dünya Savaşı yıllarında ilk kez Kars'ta kullanılıp ülkeye yayıldığını yazar.",
+      "whenEaten": "Hasadı 20 Temmuz ile ağustos ortası arasındadır; sofraya kahvaltıda gelir.",
       "howEaten": "Kaymak ya da tereyağı sürülmüş kızarmış ekmeğin üstüne gezdirilir; peynir tabağının yanında da sunulur.",
       "variants": "Süzmesi de peteklisi de sofraya gelir.",
       "months": [
@@ -579,7 +579,7 @@
       "priority": "vakit-varsa",
       "description": "Aras vadisinde yetişen, 10-12 cm boyunda silindir biçimli, güneş gören ortası kırmızı, iki ucu beyaz, oldukça tatlı bir güzlük elma; ekim başında elle toplanır, soğuk depoda hazirana dek saklanabilir.",
       "origin": "Kağızman, Aras vadisinde kışın sert soğuklarından kısmen korunur; Kars, Ağrı ve Erzurum'un meyve bahçesi sayılır. Dikine büyüyen ağaç 4-6 metreyi aşar ve 80-100 kg elma verir.",
-      "whenEaten": "Hasadı 1 ekim dolayındadır; serin yerde hazirana kadar çürümeden durur ama büzüşür.",
+      "whenEaten": "Hasadı 1 Ekim dolayındadır; serin yerde hazirana kadar çürümeden durur ama büzüşür.",
       "months": [
         10
       ],
@@ -613,7 +613,7 @@
         "Kuyruk yağı",
         "Lavaş"
       ],
-      "origin": "Kars'ın Azerbaycan'la ortak yemeklerindendir. Sarı rengini, zerdeçala benzeyen sarıkökten alır.",
+      "origin": "Kars'ın Azerbaycan'la ortak yemeklerindendir. Sarı rengini sarıkökten alır.",
       "howEaten": "Önce suyu lavaşın üstüne dökülür, ardından et ve nohut tahta tokmakla ezilip yenir.",
       "variants": "Toprak kap yerine derin tencerede de pişer; safranla renklendireni vardır.",
       "sources": [
@@ -644,7 +644,7 @@
       ],
       "origin": "Azeri mantısı adıyla da anılır.",
       "howEaten": "Ortaya konan tek tabaktan paylaşılarak ya da yemeğe başlangıç olarak yenir.",
-      "variants": "Hamuru kare ya da yaprak biçiminde kesilir; geniş tepside, üstü sarımsaklı yoğurt ve soğanlı tereyağıyla kaplanarak da gelir.",
+      "variants": "Geniş tepside, üstü sarımsaklı yoğurt ve soğanlı tereyağıyla kaplanarak da gelir.",
       "sources": [
         "CNN Türk",
         "bizevdeyokuz",
@@ -673,7 +673,7 @@
         "Salça",
         "Et suyu"
       ],
-      "origin": "Adını, yörede baharda yetişen ve tadı ekşi olan yabani evelik otundan alır.",
+      "origin": "Adını içindeki evelik otundan alır.",
       "whenEaten": "Daha çok kış aylarında yapılır.",
       "howEaten": "Kâsede, yemeğe başlangıç olarak içilir.",
       "variants": "İçine küçük hamur parçaları katan da vardır; sonunda reyhan ve sarımsak eklenir.",
@@ -812,7 +812,7 @@
       "foods": [
         "36-kars-kaz-eti"
       ],
-      "why": "Kars mutfağını güncel bir yorumla sunan lokanta; kaz tandır ve kaz pilavı için öneriliyor. Dayandığı iki yazıdan biri 2017 tarihlidir. Gitmeden bakılmalı.",
+      "why": "Kars mutfağını güncel bir yorumla sunan lokanta; biri 2017 tarihli iki yazıda kaz tandır ve kaz pilavı için öneriliyor. Gitmeden bakılmalı.",
       "ids": {
         "osm": "node/11010939272"
       },
