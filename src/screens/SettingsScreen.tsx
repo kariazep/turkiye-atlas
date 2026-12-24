@@ -1,4 +1,4 @@
-import { useRef, useState, type ChangeEvent } from 'react';
+import { useId, useRef, useState, type ChangeEvent } from 'react';
 import { BackupStatusLine } from '../components/BackupStatusLine';
 import { Chip, ChipGroup } from '../components/Chip';
 import { useIntro } from '../components/introContext';
@@ -13,10 +13,14 @@ import { useOwnDrafts } from '../lib/ownDrafts';
 import { restoreAndRecord, takeBackup } from '../lib/prefs/backupActions';
 import { CONTRASTS, MOTIONS, TEXT_SIZES, THEMES, appearanceOf } from '../lib/prefs/prefs';
 import { usePrefs } from '../lib/prefs/react';
+import { LATEST_RELEASE_URL } from '../lib/release';
 import { EXPORT_ROUTE, FAQ_ROUTE, HELP_ROUTE, SOURCES_ROUTE, WHATS_NEW_ROUTE } from '../lib/route';
 import { formatDateTr } from '../lib/turkish';
 import { appVersion } from '../lib/version';
 import { strings } from '../strings';
+import { HomeScreenSection } from './settings/HomeScreenSection';
+import { PRIMARY_BUTTON, SECONDARY_BUTTON } from './settings/buttonClasses';
+import { Status, type StatusLine } from './settings/Status';
 import {
   backupOutcomeMessage,
   restoreErrorMessage,
@@ -24,23 +28,16 @@ import {
   restoreOutcomeMessage,
 } from './settingsText';
 
-const PRIMARY_BUTTON =
-  'flex min-h-touch w-full items-center justify-center rounded-full bg-accent px-margin font-sans text-body font-semibold text-on-accent disabled:opacity-50';
-const SECONDARY_BUTTON =
-  'flex min-h-touch w-full items-center justify-center rounded-full border border-ink px-margin font-sans text-body font-semibold text-ink active:bg-paper-alt disabled:opacity-50';
 const TEXT_BUTTON = 'min-h-touch min-w-touch-min font-sans text-body font-medium text-ink-muted';
 const BODY = 'font-sans text-body text-ink';
 const BODY_MUTED = 'font-sans text-body text-ink-muted';
-
-// Kısa durum metni; tone 'error' vurgu renginde yazılır.
-type StatusLine = { text: string; tone: 'info' | 'error' } | null;
 
 type RestoreState =
   | { kind: 'idle' }
   | { kind: 'reading' }
   | { kind: 'confirm' | 'working'; parsed: ParsedJournalFile };
 
-// "Ayarlar": yedek al, geri yükle, dışa ve içe aktar, görünüm, yardım, kaynaklar, yenilikler ve sürüm. Alt gezinmede sekme değildir (hiçbir sekme etkin değil);
+// "Ayarlar": yedek al, geri yükle, dışa ve içe aktar, görünüm, telefonda ana ekran widget'ı, yardım, kaynaklar, yenilikler ve sürüm. Alt gezinmede sekme değildir (hiçbir sekme etkin değil);
 // üst satırdaki dişliyle açılır. Son yedeğin günü cihaz ayarlarında durur; durum metinleri yalnızca ekran açıkken kalır.
 export function SettingsScreen() {
   const journal = useJournal();
@@ -178,6 +175,7 @@ export function SettingsScreen() {
         </Link>
       </section>
       <AppearanceSection />
+      <HomeScreenSection />
       <HelpSection />
       <section className="flex flex-col gap-1 border-t border-divider px-margin pt-5 pb-5">
         <LabelLine>{strings.settings.sourcesLabel}</LabelLine>
@@ -191,6 +189,7 @@ export function SettingsScreen() {
         </Link>
         <LabelLine>{strings.settings.versionLabel}</LabelLine>
         <p className="font-sans text-meta text-ink-muted">{strings.app.versionLabel(appVersion)}</p>
+        <NewVersionLink />
       </section>
     </Screen>
   );
@@ -258,6 +257,28 @@ function HelpSection() {
         {text.introButton}
       </button>
     </section>
+  );
+}
+
+// "Yeni sürüme bak": "Hata bildir" gibi sistem tarayıcısında açılan dış bağlantı. Uygulama yeni sürüm olup olmadığını
+// bilmez; numaraları kullanıcı karşılaştırır.
+function NewVersionLink() {
+  const hintId = useId();
+  return (
+    <>
+      <a
+        href={LATEST_RELEASE_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-describedby={hintId}
+        className="inline-flex min-h-touch items-center font-sans text-body font-semibold text-accent active:bg-paper-alt"
+      >
+        {strings.settings.newVersion.link}
+      </a>
+      <p id={hintId} className="font-sans text-meta text-ink-muted">
+        {strings.settings.newVersion.hint}
+      </p>
+    </>
   );
 }
 
@@ -367,14 +388,5 @@ export function RestoreConfirmPanel({
         </button>
       </div>
     </section>
-  );
-}
-
-// Durum metni için her zaman yerinde duran canlı bölge: ekran okuyucu değişikliği duyurur.
-function Status({ line }: { line: StatusLine }) {
-  return (
-    <p role="status" aria-live="polite" className={`font-sans text-body ${line?.tone === 'error' ? 'text-accent' : 'text-ink'}`}>
-      {line?.text ?? ''}
-    </p>
   );
 }

@@ -1,0 +1,5 @@
+// Ayarlar'ın tam genişlikteki düğmeleri.
+export const PRIMARY_BUTTON =
+  'flex min-h-touch w-full items-center justify-center rounded-full bg-accent px-margin font-sans text-body font-semibold text-on-accent disabled:opacity-50';
+export const SECONDARY_BUTTON =
+  'flex min-h-touch w-full items-center justify-center rounded-full border border-ink px-margin font-sans text-body font-semibold text-ink active:bg-paper-alt disabled:opacity-50';

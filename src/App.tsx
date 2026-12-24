@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { IntroProvider } from './components/Intro';
 import { lazyScreen } from './components/lazyScreen';
 import { MarkSheetProvider } from './components/MarkSheet';
+import { WidgetSync } from './components/WidgetSync';
 import { provinces } from './data/provinces';
 import { registerBackButton } from './lib/backButton';
 import { ImportProvider } from './lib/importState';
@@ -67,7 +68,7 @@ const ImportScreen = lazyScreen(async () => (await import('./screens/ImportScree
   failed: strings.share.failed,
 });
 
-// Uygulama kabuğu: defter, cihaz ayarları, konum, arama, Defterim, il sayfası, harita ve yarışma durumu, kendi yerin taslakları, içe alınan dosya, gezinme, işaret sayfası ve tanıtım sağlayıcıları, durum çubuğu örtüsü ve geçerli ekran.
+// Uygulama kabuğu: defter, cihaz ayarları, konum, arama, Defterim, il sayfası, harita ve yarışma durumu, kendi yerin taslakları, içe alınan dosya, gezinme, işaret sayfası ve tanıtım sağlayıcıları, ana ekran widget'ının ucu, durum çubuğu örtüsü ve geçerli ekran.
 // prefsController: main.tsx'in açılışta okuduğu ayarlar; verilmezse (testler) sağlayıcı kendisi kurar.
 export function App({ prefsController }: { prefsController?: PrefsController }) {
   // Android geri tuşu; etkiler sunucu tarafı çizimde çalışmaz, StrictMode'un çift çağrısını temizlik karşılar.
@@ -83,6 +84,7 @@ export function App({ prefsController }: { prefsController?: PrefsController }) 
                   <OwnDraftProvider>
                     <ImportProvider>
                       <NavigationProvider>
+                        <WidgetSync />
                         <MarkSheetProvider>
                           <IntroProvider>
                             <StatusBarScrim />

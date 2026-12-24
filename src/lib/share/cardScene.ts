@@ -132,8 +132,9 @@ interface MapPlace {
 
 type ProvincePath = Extract<CardShape, { kind: 'path' }>;
 
-// Boyalı iller sonda: kâğıt rengi sınırları komşunun çizgisinin altında kalmasın.
-function provincePaths(shown: readonly TurkeyMapProvince[], painted: readonly number[], { x, y, scale }: MapPlace, lineWidth: number): ProvincePath[] {
+// Boyalı iller sonda: kâğıt rengi sınırları komşunun çizgisinin altında kalmasın. Widget'ın harita resmi de bu yolları
+// çizer (src/lib/widget/mapImage.ts).
+export function provincePaths(shown: readonly TurkeyMapProvince[], painted: readonly number[], { x, y, scale }: MapPlace, lineWidth: number): ProvincePath[] {
   const pathOf = ({ plate, d }: TurkeyMapProvince): ProvincePath => ({
     kind: 'path',
     d,

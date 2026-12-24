@@ -6,7 +6,10 @@ Türkiye Atlası 81 ilin gezilecek yerlerini, lezzetlerini ve mekânlarını tel
 - Uygulama bir APK dosyasıyla gelir. APK, Android uygulamasının kurulum dosyasıdır. GitHub deposunun Releases sayfasından en yeni dosyayı (`turkiye-atlasi-….apk`) telefona indir ve dokun.
 - İlk kurulumda Android, dosyayı açtığın uygulama (tarayıcı ya da Dosyalar) için “bilinmeyen uygulamaları yükle” iznini sorar; bir kez izin ver.
 - Yeni sürüm çıkınca aynı şekilde indir ve “Güncelle”ye dokun. Her sürüm aynı imzayla gelir; imza, dosyanın aynı yerden geldiğini gösteren dijital mühürdür. İmza aynı kaldıkça güncelleme eskisinin üzerine kurulur, işaretlerin ve notların yerinde kalır.
-- Hangi sürümde olduğunu Ayarlar'ın en altındaki “Sürüm” satırında görürsün.
+- Hangi sürümde olduğunu Ayarlar'ın en altındaki “Sürüm” satırında görürsün. Onun altındaki “Yeni sürüme bak” aynı deponun en yeni sürümünü tarayıcıda açar. Sayfadaki numara Ayarlar'dakinden büyükse yeni dosyayı indirip kur. Uygulama internete bağlanmadığı için yeni sürüm çıktığını bilmez, haber vermez.
+- **Telefonun kurulumu ya da güncellemeyi engellerse** uygulamayı silme, kayıtların da silinir. İlk iş yedek al; sonra uyarının ekran görüntüsünü alıp durumu bildir.
+  - Nedeni Android'in yeni kuralı olabilir: Google, kimliğini doğrulatmamış geliştiricilerin uygulamalarının kurulmasını ve güncellenmesini kısıtlıyor. Kural Ocak 2027'de yedi mağazayla başlar, Mart 2027'ye kadar öteki mağazalara, sonraki aylarda bütün kurulum kaynaklarına yayılır. Türkiye için gün açıklanmadı.
+  - Google'ın açıklamasında telefonda kurulu uygulamanın duracağı yazmıyor. Bu bilgi 24.12.2026 tarihlidir, kural değişebilir.
 
 ## Ekranlar
 - **Yakınımda** (açılış ekranı): bulunduğun yere yakın yerler ve mekânlar, il sınırına bakmadan, yakından uzağa. Konum gelince yarıçap (5, 20, 50, 100 km) ve iki süzgeç çıkar: tür (Hepsi, Gezilecek, Mekânlar) ve durum (Hepsi, Gitmediklerim, İstediklerim).
@@ -62,7 +65,7 @@ Türkiye Atlası 81 ilin gezilecek yerlerini, lezzetlerini ve mekânlarını tel
   - “HAZIR LİSTELER”deki “Tekrar giderim”, “Tekrar gider miyim?” ve “Tekrar yer miyim?” sorularına “Evet” dediğin kayıtları kendiliğinden toplar; “Kendi yerlerin” eklediğin yerleri gösterir. Hazır listeler düzenlenmez ve silinmez.
   - “SIRALAMALARIN”, gittiklerini iyiden kötüye dizdiğin sıralamalardır; nasıl yapıldığı “Sıralama” bölümünde.
 - **Yarışma** (Defterim'deki kutudan): atlasın kayıtlarından 10 soru; ayrıntısı “Yarışma” bölümünde.
-- **Ara** (sağ üstteki büyüteç) ve **Ayarlar** (yanındaki dişli) her ekrandan açılır. Ara'da yazmadan önce son aramaların, “BU AY” ve “Şansıma” durur; ayrıntısı “Arama” bölümünde. Ayarlar'da sırayla “YEDEK”, “DIŞA VE İÇE AKTAR”, “GÖRÜNÜM”, “YARDIM”, “KAYNAKLAR”, “Yenilikler” ve “SÜRÜM” durur.
+- **Ara** (sağ üstteki büyüteç) ve **Ayarlar** (yanındaki dişli) her ekrandan açılır. Ara'da yazmadan önce son aramaların, “BU AY” ve “Şansıma” durur; ayrıntısı “Arama” bölümünde. Ayarlar'da sırayla “YEDEK”, “DIŞA VE İÇE AKTAR”, “GÖRÜNÜM”, “ANA EKRAN”, “YARDIM”, “KAYNAKLAR”, “Yenilikler” ve “SÜRÜM” durur.
 - **Yenilikler** (Ayarlar'da, “SÜRÜM” satırının üstünde): her sürümün veri tarihi, yeni ve güncellenen kayıt sayısı, kısa notları.
 - Defterin ya da istek listen boşken, Yakınımda'da konum vermeden önce ve Ara'da sonuç çıkmayınca ekranda küçük bir çizim durur.
 
@@ -178,7 +181,7 @@ Başka bir harita uygulamasında biriktirdiğin noktaları topluca kendi yerleri
 - **Çok duraklı yol tarifi**: Rotam'daki ve gezi rotasındaki “Google Haritalar'da aç” bütün durakları sırasıyla açar. On durağa kadar tek dokunuş yeter. Daha uzun rotada bölüm bölüm düğmeler çıkar: “1. bölüm: 1 ile 10. duraklar”, “2. bölüm: 11. durak”; ikinci ve sonraki bölümler o anda bulunduğun yerden başlar.
   - Google'a durakların adı değil koordinatı gider. Başlangıç “Bulunduğum yer” ise bağlantıya başlangıç yazılmaz, “İlk durak” ise ilk durağın koordinatı yazılır. O anda bulunduğun yeri uygulama hiçbir durumda göndermez; Google Haritalar onu kendi konum izniyle bulur.
 - “Başka harita uygulamasında aç” kaydın adını ve koordinatını telefondaki bir harita uygulamasına verir; birden çoksa Android hangisini istediğini sorar. O anda bulunduğun yer gönderilmez. Koordinatı olmayan kayıtta ve lezzette bu bağlantı yoktur.
-- **İnternet isteyenler yalnızca dışarı açılan bağlantılardır**: “Haritalar'da aç”, “Yol tarifi” ve rotaların bağlantıları Google Haritalar'da, “Başka harita uygulamasında aç” seçtiğin uygulamada; kaynak adları, kayıt bağlantıları ve “Hata bildir” telefonun tarayıcısında açılır. Hepsi yalnızca sen dokununca açılır.
+- **İnternet isteyenler yalnızca dışarı açılan bağlantılardır**: “Haritalar'da aç”, “Yol tarifi” ve rotaların bağlantıları Google Haritalar'da, “Başka harita uygulamasında aç” seçtiğin uygulamada; kaynak adları, kayıt bağlantıları, “Hata bildir” ve “Yeni sürüme bak” telefonun tarayıcısında açılır. Hepsi yalnızca sen dokununca açılır.
 - Uygulamanın kendisi hiçbir yere bağlanmaz; atlasın geri kalanı uçak modunda da çalışır.
 
 ## Arama
@@ -203,6 +206,17 @@ Ayarlar'daki “GÖRÜNÜM” bölümünde dört seçim var. Dokununca hemen uyg
 - **HAREKET**: “Olağan” ya da “Azalt”. Olağanda, ilk kez işaretlediğin kaydın dairesi ve kutlamadaki damga kısa bir an basılır; “Azalt” seçiliyken ikisi de kıpırdamaz. Telefonunda animasyonlar kapalıysa “Olağan” onları açmaz.
 - Koyu tema seçiliyken açılışta kısa bir an açık zemin görebilirsin; seçimin telefondan okununca ekran koyulaşır.
 - Görünüm seçimlerin yedeğe girmez; uygulamayı silersen sıfırlanır.
+
+## Ana ekran widget'ı
+Widget, uygulamayı açmadan telefonun ana ekranında duran küçük bir penceredir. Gittiğin illerin haritasını, il sayını ve “GÜNÜN KAYDI”nı gösterir.
+- **Ekleme**: Ayarlar'daki “ANA EKRAN” bölümünde “Ana ekrana ekle”ye dokun, telefonun sorusunu onayla. Telefonun bunu desteklemiyorsa düğmenin yerinde elle ekleme tarifi yazar; adımlar telefondan telefona biraz değişebilir. Elle eklediğin widget “Hazırlamak için uygulamayı aç.” diyorsa uygulamayı bir kez aç.
+- **İki boy**: küçük boyda harita ve “15 / 81 il” gibi il sayın durur; geniş boyda günün kaydı da vardır. Widget geniş gelir, boyunu ana ekranda değiştirirsin. Alçak kalırsa günün kaydının yalnızca adı yazar.
+- **Dokununca**: harita ve sayı Harita sekmesini, günün kaydı kendi sayfasını açar. Uygulamada alttan açılan bir sayfa açıksa yalnızca uygulama öne gelir, yazdığın durur.
+- **Ne zaman yenilenir**: uygulamayı açınca ve defterin değişince hemen. Uygulama kapalıyken kendi kendine yaklaşık üç saatte bir yenilenir; bu yüzden yeni günün kaydı gece yarısından birkaç saat sonra gelebilir.
+- **60 gün**: widget'ın elinde, uygulamayı son açtığın günden başlayarak 60 günün kaydı vardır. O kadar süre hiç açmazsan günün kaydının yerinde “Yeni kayıtlar için uygulamayı aç.” yazar; harita ve il sayın durur.
+- **Ana ekranını gören herkes** gittiğin illeri ve günün kaydını görebilir. Ziyaret tarihi, puan, not, kiminle gittiğin ve konum widget'a hiç girmez.
+- **Görünüş**: TEMA seçimini izler; YAZI BOYU ve YÜKSEK KONTRAST onu değiştirmez, yazıları telefonun kendi yazı boyuna uyar.
+- **Kaldırma**: widget'ı telefonun ana ekranından kaldır; defterin değişmez. Widget için hazırlanan dosyalar uygulamanın sonraki açılışında silinir.
 
 ## Yardım ve tanıtım
 Ayarlar'daki “YARDIM” bölümünden açılır.
@@ -239,11 +253,11 @@ Defterinden dört şey çıkarabilirsin: paylaşım kartı, tablo, harita noktal
 - **Hedeflerin ve damga eşiğin yedeğe girer**, geri yükleme onları da değiştirir. Yedekte hedef yoksa hedeflerin kalkar, eşik yoksa 5 yer ve 3 lezzete döner; 1.12.0 ve öncesinde aldığın yedeklerde ikisi de yoktur. Damgaların yedekten sonra kendiliğinden yeniden hesaplanır.
 - **Gezilerin ve listelerin yedeğe girer**, geri yükleme onları da değiştirir; onay istemeden önce bunu söyler. 1.13.0 ve öncesinde aldığın yedekte gezi ve liste yoktur, onu geri yüklersen gezilerin ve listelerin kalkar.
 - **Kendi yerlerin, sıralamaların ve kapandı notların da yedeğe girer**; haritadaki yerini yazdığın ya da dosyadan aldığın kendi yerinin koordinatı da dosyadadır, dosyayı paylaşırken bunu unutma. 1.14.0 ve öncesinde aldığın yedekte bunlar yoktur, onu geri yüklersen kalkar.
-- 1.15.0, 1.16.0, 1.16.1 ve 1.17.0 defterin biçimini değiştirmedi; dördü birbirinin yedeğini açar. 1.17.0'da, 1.16.1'de, 1.16.0'da ya da 1.15.0'da aldığın yedeği 1.14.0 açar; kendi yerlerini, sıralamalarını ve kapandı notlarını göstermez ama silmez. **1.13.0 ve öncesi, 1.14.0'da ve sonrasında aldığın yedeği açamaz.**
+- 1.15.0, 1.16.0, 1.16.1, 1.17.0 ve 1.18.0 defterin biçimini değiştirmedi; beşi birbirinin yedeğini açar. 1.18.0'da, 1.17.0'da, 1.16.1'de, 1.16.0'da ya da 1.15.0'da aldığın yedeği 1.14.0 açar; kendi yerlerini, sıralamalarını ve kapandı notlarını göstermez ama silmez. **1.13.0 ve öncesi, 1.14.0'da ve sonrasında aldığın yedeği açamaz.**
 - 1.13.0'da ya da daha önce aldığın yedek bu sürümde açılır ve yeni biçime çevrilerek yüklenir. O sürümlerden güncellediysen uygulama ilk açılışta defterini de çevirir; ziyaretlerin, isteklerin, notların, hedeflerin ve damga eşiğin değişmez. Çevirmeden önce eski dosyanın birebir kopyasını telefonda, uygulamanın kendi klasöründe saklar. Uygulamayı silersen bu kopya da silinir; yedeğin yerini tutmaz.
 
 ## Uygulamanın saklamadıkları
-Konumun saklanmaz; tek istisna, kendi eklediğin yer için senin yazdığın ya da dosyadan aldığın noktadır. Telefondan alınan konum uygulama açıkken bellekte durur, kapanınca gider. Süzgeçler, “Sırala” seçimin, ilçe seçimin, “Harita” görünümü, haritadaki yaklaşma, Harita sekmesinde seçtiğin il, Geziler'de açtığın ay, kaydetmediğin yer formu, yarım kalan yarışma turu, içe almak için açtığın dosyanın noktaları ve Yol üstü seçimlerin uygulama kapanınca unutulur; yeniden açınca “Liste”, Geziler'de “Çizelge” gelir. “Dışa ve içe aktar” ve gezi kitabı ekranlarındaki anahtarlar ekran kapanınca baştaki hâline döner. Paylaştığın dosyanın bir kopyası telefonda, uygulamanın geçici klasöründe kalır; bir günden eski kopyalar sonraki paylaşmada silinir. Aramalardan yalnızca sonuç açtığın ya da arama tuşuna bastığın son 8'i telefonda kalır; Ara'daki “Temizle” ile silinir, yedek dosyasına girmez. Rotam'daki rotan telefonda kalır, uygulamayı kapatınca silinmez; ama yedeğe girmez ve uygulamayı silersen gider. Yarışmadaki en iyi sonucun da öyledir. Damgaların, istatistiğin, yıl özetin ve bir gezinin sayıları saklanmaz, defterinden hesaplanır; gezilerin, listelerin, kendi yerlerin, sıralamaların, kapandı notların, hedeflerin ve damga eşiğin ise defterinle birlikte telefonda durur. Hesap, reklam ya da analitik yok; uygulamanın internet izni de yok.
+Konumun saklanmaz; tek istisna, kendi eklediğin yer için senin yazdığın ya da dosyadan aldığın noktadır. Telefondan alınan konum uygulama açıkken bellekte durur, kapanınca gider. Süzgeçler, “Sırala” seçimin, ilçe seçimin, “Harita” görünümü, haritadaki yaklaşma, Harita sekmesinde seçtiğin il, Geziler'de açtığın ay, kaydetmediğin yer formu, yarım kalan yarışma turu, içe almak için açtığın dosyanın noktaları ve Yol üstü seçimlerin uygulama kapanınca unutulur; yeniden açınca “Liste”, Geziler'de “Çizelge” gelir. “Dışa ve içe aktar” ve gezi kitabı ekranlarındaki anahtarlar ekran kapanınca baştaki hâline döner. Paylaştığın dosyanın bir kopyası telefonda, uygulamanın geçici klasöründe kalır; bir günden eski kopyalar sonraki paylaşmada silinir. Aramalardan yalnızca sonuç açtığın ya da arama tuşuna bastığın son 8'i telefonda kalır; Ara'daki “Temizle” ile silinir, yedek dosyasına girmez. Rotam'daki rotan telefonda kalır, uygulamayı kapatınca silinmez; ama yedeğe girmez ve uygulamayı silersen gider. Yarışmadaki en iyi sonucun da öyledir. Ana ekranda widget varken gittiğin illerin haritası, sayısı ve 60 günün kayıtları telefonda, uygulamanın kendi klasöründe ayrıca durur; “Ana ekrana ekle”ye bastığında da hazırlanır. Yedeğe girmez, widget'ı kaldırdıktan sonraki açılışta silinir. Damgaların, istatistiğin, yıl özetin ve bir gezinin sayıları saklanmaz, defterinden hesaplanır; gezilerin, listelerin, kendi yerlerin, sıralamaların, kapandı notların, hedeflerin ve damga eşiğin ise defterinle birlikte telefonda durur. Hesap, reklam ya da analitik yok; uygulamanın internet izni de yok.
 
 ## Sorun olursa
 - “Kaydedilemedi.” çubuğu çıkarsa “Yeniden dene”ye dokun; sürerse hemen yedek al.

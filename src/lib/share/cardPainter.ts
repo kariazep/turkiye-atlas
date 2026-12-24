@@ -1,5 +1,6 @@
 // Paylaşım kartını canvas'a çizen ve PNG veren ince katman. Renkler ve yazı tipleri theme.css'teki değişkenlerden okunur;
-// ölçü ve yerleşim sahneden gelir (cardScene.ts). Uygulamada yalnızca burası canvas'a dokunur; testler taklidini verir.
+// ölçü ve yerleşim sahneden gelir (cardScene.ts). Widget'ın harita resimleri de buradan çizilir. Uygulamada yalnızca
+// burası canvas'a dokunur; testler taklidini verir.
 import { provinces } from '../../data/provinces.ts';
 import { strings } from '../../strings';
 import type { CardContent } from './cardContent';
@@ -41,6 +42,11 @@ function variable(name: string, deps: PainterDeps): string {
   return value;
 }
 
+// Renklerin theme.css'teki öneki: paylaşım kartınınkiler ya da widget'ın koyu haritasınınkiler (yalnızca haritanın dört adı).
+export type ColorSet = 'card' | 'widget-dark';
+
+export const colorOf = (name: CardColor, colors: ColorSet, deps: PainterDeps): string => variable(`--${colors}-${name}`, deps);
+
 const fontOf = (font: CardFont, size: number, deps: PainterDeps): string =>
   `${FONTS[font].weight} ${size}px ${variable(FONTS[font].family, deps)}`;
 
@@ -59,11 +65,11 @@ async function waitForFonts(text: string, deps: PainterDeps): Promise<void> {
   clearTimeout(timer);
 }
 
-function drawShape(context: CanvasRenderingContext2D, shape: CardShape, deps: PainterDeps): void {
-  const colorOf = (name: CardColor) => variable(`--card-${name}`, deps);
+function drawShape(context: CanvasRenderingContext2D, shape: CardShape, deps: PainterDeps, colors: ColorSet): void {
+  const color = (name: CardColor) => colorOf(name, colors, deps);
   switch (shape.kind) {
     case 'rect':
-      context.fillStyle = colorOf(shape.fill);
+      context.fillStyle = color(shape.fill);
       context.fillRect(shape.x, shape.y, shape.width, shape.height);
       return;
     case 'path': {
@@ -76,9 +82,9 @@ function drawShape(context: CanvasRenderingContext2D, shape: CardShape, deps: Pa
       context.translate(x, y);
       context.scale(scale, scale);
       const path = deps.createPath(d);
-      context.fillStyle = colorOf(fill);
+      context.fillStyle = color(fill);
       context.fill(path);
-      context.strokeStyle = colorOf(stroke);
+      context.strokeStyle = color(stroke);
       context.lineWidth = lineWidth / scale;
       context.lineJoin = 'round';
       context.stroke(path);
@@ -90,11 +96,11 @@ function drawShape(context: CanvasRenderingContext2D, shape: CardShape, deps: Pa
       context.letterSpacing = `${shape.spacing ?? 0}px`;
       context.textAlign = shape.align ?? 'left';
       context.textBaseline = 'alphabetic';
-      context.fillStyle = colorOf(shape.color);
+      context.fillStyle = color(shape.color);
       context.fillText(shape.text, shape.x, shape.y);
       return;
     case 'line':
-      context.fillStyle = colorOf(shape.color);
+      context.fillStyle = color(shape.color);
       context.fillRect(shape.x, shape.y - shape.lineWidth / 2, shape.width, shape.lineWidth);
       return;
     case 'stamp': {
@@ -102,7 +108,7 @@ function drawShape(context: CanvasRenderingContext2D, shape: CardShape, deps: Pa
       context.translate(shape.x, shape.y);
       context.rotate((tilt * Math.PI) / 180);
       context.scale(shape.scale, shape.scale);
-      context.strokeStyle = colorOf(shape.color);
+      context.strokeStyle = color(shape.color);
       for (const { radius, width } of rings) {
         context.beginPath();
         context.arc(0, 0, radius, 0, 2 * Math.PI);
@@ -111,7 +117,7 @@ function drawShape(context: CanvasRenderingContext2D, shape: CardShape, deps: Pa
       }
       context.scale(province.scale, province.scale);
       context.translate(...province.offset);
-      context.fillStyle = colorOf(shape.color);
+      context.fillStyle = color(shape.color);
       context.fill(deps.createPath(province.d));
     }
   }
@@ -126,11 +132,12 @@ function openCanvas(width: number, height: number, deps: PainterDeps) {
   return { canvas, context };
 }
 
-async function draw({ width, height, shapes }: CardScene, deps: PainterDeps): Promise<Uint8Array> {
+// Sahneyi hemen çizer; yazısı olan sahnede yazı tipleri önceden beklenmiş olmalıdır.
+export async function paintScene({ width, height, shapes }: CardScene, deps: PainterDeps, colors: ColorSet = 'card'): Promise<Uint8Array> {
   const { canvas, context } = openCanvas(width, height, deps);
   for (const shape of shapes) {
     context.save();
-    drawShape(context, shape, deps);
+    drawShape(context, shape, deps, colors);
     context.restore();
   }
   const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
@@ -143,7 +150,7 @@ async function draw({ width, height, shapes }: CardScene, deps: PainterDeps): Pr
 // Sahneyi çizer; sonuç PNG baytlarıdır.
 export async function paintCard(scene: CardScene, deps: PainterDeps = platformPainterDeps()): Promise<Uint8Array> {
   await waitForFonts(scene.shapes.flatMap((shape) => (shape.kind === 'text' ? [shape.text] : [])).join(' '), deps);
-  return draw(scene, deps);
+  return paintScene(scene, deps);
 }
 
 // İçerikten görsele. Başlığın, sayıların ve il adlarının boyu yazının gerçek genişliğine göre seçildiği için sahne, yazı
@@ -158,5 +165,5 @@ export async function renderCard(content: CardContent, deps: PainterDeps = platf
     context.font = fontOf(font, size, deps);
     return context.measureText(text).width;
   };
-  return draw(cardScene(content, measure), deps);
+  return paintScene(cardScene(content, measure), deps);
 }

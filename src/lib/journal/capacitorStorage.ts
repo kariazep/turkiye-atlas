@@ -22,6 +22,9 @@ function errorCode(error: unknown): unknown {
   return error !== null && typeof error === 'object' && 'code' in error ? (error as { code: unknown }).code : undefined;
 }
 
+// Eklenti dosyayı ya da klasörü bulamadı mı.
+export const isMissing = (error: unknown): boolean => errorCode(error) === DOES_NOT_EXIST;
+
 export function createCapacitorAdapter(): FileAdapter {
   return {
     async readText(name) {
@@ -50,7 +53,7 @@ export function createCapacitorAdapter(): FileAdapter {
         await Filesystem.stat({ path: name, directory: Directory.Data });
         return true;
       } catch (error) {
-        if (errorCode(error) === DOES_NOT_EXIST) {
+        if (isMissing(error)) {
           return false;
         }
         // Başka bir hata "yok" sayılmaz; yoksa var olan dosyanın üzerine yazılabilirdi.

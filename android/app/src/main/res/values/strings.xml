@@ -4,4 +4,10 @@
     <string name="title_activity_main">Türkiye Atlası</string>
     <string name="package_name">tr.kisisel.turkiyeatlasi</string>
     <string name="custom_url_scheme">tr.kisisel.turkiyeatlasi</string>
+    <!-- Ana ekran widget'ı: seçicideki adı ve açıklaması; özet henüz yokken ve günün kaydı listesi bitince görünen cümleler.
+         Öteki yazılarını uygulama hazırlar (src/strings.ts). -->
+    <string name="widget_label">Türkiye Atlası</string>
+    <string name="widget_description">Gittiğin iller ve günün kaydı</string>
+    <string name="widget_prepare">Hazırlamak için uygulamayı aç.</string>
+    <string name="widget_renew">Yeni kayıtlar için uygulamayı aç.</string>
 </resources>

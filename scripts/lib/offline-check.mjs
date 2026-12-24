@@ -41,7 +41,12 @@ export const ALLOWED_URLS = [
     prefix: 'https://github.com/kariazep/turkiye-atlas/issues/new',
     reason: '"Hata bildir" dış bağlantısı; yalnızca dokununca sistem tarayıcısında açılır (src/lib/report.ts)',
   },
-  // Aşağıdaki ikisinin devamı olamaz: dizgi adresin kendisidir.
+  // Aşağıdaki üçünün devamı olamaz: dizgi adresin kendisidir.
+  {
+    prefix: 'https://github.com/kariazep/turkiye-atlas/releases/latest',
+    rest: /^$/,
+    reason: '"Yeni sürüme bak" dış bağlantısı; yalnızca dokununca sistem tarayıcısında açılır, sürüm denetlenmez (src/lib/release.ts)',
+  },
   {
     prefix: 'http://www.topografix.com/GPX/1/1',
     rest: /^$/,
@@ -159,7 +164,8 @@ export function dataLinkReason(text, index, dataLinks) {
   return literal !== null && dataLinks.has(literal) ? DATA_LINK_REASON : null;
 }
 
-// Başka bir uygulamayı açan adresler. Uygulama böyle tek bir adres üretir: geo: (src/lib/maps.ts, buildGeoUri).
+// Başka bir uygulamayı açan adresler. Uygulama böyle tek bir adres üretir: geo: (src/lib/maps.ts, buildGeoUri). Kendi
+// şemasının ise yalnızca widget öneki vardır; o da gelen adresi tanımak içindir.
 // Bir dizginin başında (boşlukla başlasa da) aranır: bilinen şemalar iki noktayla, geri kalan her şema "ad://" ya da
 // sorgulu "ad:?a=…", "ad:yol?a=…" biçimiyle. İki noktadan sonra boşluk gelirse düz metindir ("Tel: …"). http ve https
 // yukarıdaki adres kuralında, ws ve wss WebSocket kuralındadır. "javascript:" aranmaz: React'in kendi uyarı dizgileri
@@ -193,6 +199,19 @@ const GEO_TEMPLATE = /^geo:(\$\{[^{}]+\})\?q=\1\(\$\{[^{}]+\}\)$/;
 const GEO_REASON =
   '"Başka harita uygulamasında aç" dış bağlantısı; dokununca telefondaki harita uygulaması açılır, uygulama istek yapmaz (src/lib/maps.ts)';
 
+// Uygulamanın kendi şeması: dizginin tamamı bu önektir, devamı olamaz.
+const WIDGET_PREFIX = 'tr.kisisel.turkiyeatlasi://widget/';
+const WIDGET_REASON =
+  "Ana ekrandaki widget'tan gelen dokunuşun adresinin başı; yalnızca gelen adresle karşılaştırılır, uygulama onu açmaz ve istek yapmaz " +
+  '(src/lib/widget/openFromWidget.ts)';
+
+function allowedSchemeReason(literal) {
+  if (literal === WIDGET_PREFIX) {
+    return WIDGET_REASON;
+  }
+  return GEO_TEMPLATE.test(literal ?? '') ? GEO_REASON : null;
+}
+
 // Metindeki uygulama şemaları (konumlarıyla).
 export function findAppSchemes(text) {
   return [...text.matchAll(APP_SCHEME_PATTERN)].map((match) => ({ scheme: match[0].toLowerCase(), index: match.index }));
@@ -200,7 +219,7 @@ export function findAppSchemes(text) {
 
 function checkAppSchemes(name, text) {
   return findAppSchemes(text).map(({ scheme, index }) => {
-    const reason = GEO_TEMPLATE.test(literalAt(text, index) ?? '') ? GEO_REASON : null;
+    const reason = allowedSchemeReason(literalAt(text, index));
     return { file: name, kind: 'scheme', value: scheme, context: contextAround(text, index), reason, violation: reason === null };
   });
 }

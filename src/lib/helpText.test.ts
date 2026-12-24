@@ -382,8 +382,41 @@ describe('docs/KULLANIM.md', () => {
 
   it('Ayarlar’ın bölümleri ekrandaki sırayla yazar', () => {
     const { settings } = strings;
-    const labels = [settings.backupLabel, settings.exportLabel, settings.appearance.label, settings.help.label, settings.sourcesLabel, settings.whatsNewLink, settings.versionLabel];
+    const labels = [settings.backupLabel, settings.exportLabel, settings.appearance.label, settings.homeScreen.label, settings.help.label, settings.sourcesLabel, settings.whatsNewLink, settings.versionLabel];
     expect(section('Ekranlar')).toContain(`Ayarlar'da sırayla ${labels.slice(0, -1).map((label) => `“${label}”`).join(', ')} ve “${labels.at(-1)}” durur`);
+  });
+
+  it('widget: ekleme, iki boy, ne zaman yenilendiği, 60 gün, ana ekranı gören herkes, kaldırma; ekrandaki adlarla', () => {
+    const { homeScreen, appearance } = strings.settings;
+    const widget = section("Ana ekran widget'ı");
+    expect([homeScreen.label, homeScreen.add, strings.discover.dailyLabel].filter((name) => !widget.includes(`“${name}”`))).toEqual([]);
+    for (const title of ['Ekleme', 'İki boy', 'Ne zaman yenilenir', '60 gün', 'Kaldırma']) {
+      expect(widget).toContain(`- **${title}**: `);
+    }
+    expect(widget).toMatch(/elle ekleme tarifi yazar; adımlar telefondan telefona biraz değişebilir/);
+    expect(widget).toMatch(/uygulamayı açınca ve defterin değişince hemen\. .*yaklaşık üç saatte bir/);
+    expect(widget).toMatch(/uygulamayı son açtığın günden başlayarak 60 günün kaydı/);
+    expect(widget).toMatch(/\*\*Ana ekranını gören herkes\*\* gittiğin illeri ve günün kaydını görebilir\./);
+    expect(widget).toMatch(/Ziyaret tarihi, puan, not, kiminle gittiğin ve konum widget'a hiç girmez/);
+    expect(widget).toMatch(/kaldır; defterin değişmez\. [^.]*sonraki açılışında silinir/);
+    expect([appearance.themeLabel, appearance.textSizeLabel, appearance.contrastLabel].filter((name) => !widget.includes(name))).toEqual([]);
+    // Saklama satırı.
+    expect(section('Uygulamanın saklamadıkları')).toMatch(/Ana ekranda widget varken[^.]*uygulamanın kendi klasöründe ayrıca durur[^.]*\. Yedeğe girmez, widget'ı kaldırdıktan sonraki açılışta silinir\./);
+  });
+
+  it('kurulum: sürüm sayfasının yeri; telefon engellerse uygulama silinmez, önce yedek alınır; Android kuralı tarihiyle', () => {
+    const install = section('Kurma ve güncelleme');
+    expect(install).toMatch(new RegExp(`“${strings.settings.newVersion.link}” [^.]*tarayıcıda açar\\. Sayfadaki numara [^.]*büyükse`));
+    expect(install).toMatch(/yeni sürüm çıktığını bilmez, haber vermez/);
+    expect(install).toMatch(/engellerse\*\* uygulamayı silme, kayıtların da silinir\. İlk iş yedek al;/);
+    expect(install).toMatch(/Ocak 2027'de yedi mağazayla[^.]*Mart 2027'ye kadar[^.]*bütün kurulum kaynaklarına[^.]*\. Türkiye için gün açıklanmadı\./);
+    expect(install).toContain('24.12.2026');
+    const answer = strings.faq.items.find(({ question }) => question === 'Telefonum güncellemeyi engellerse ne yapayım?')?.answer;
+    expect(answer).toMatch(/^Uygulamayı silme, .*Önce Ayarlar'dan yedek al.*Türkiye için gün açıklanmadı\. .*“Kurma ve güncelleme”/);
+    // Telefon ayarı ya da Google hesabı için yönlendirme yoktur.
+    for (const text of [install, answer]) {
+      expect(text).not.toMatch(/Geliştirici seçenekleri|Google hesabı|Play Protect/i);
+    }
   });
 
   it('Android’in paylaşma menüsü her yerde aynı adla anılır', () => {
@@ -395,8 +428,8 @@ describe('docs/KULLANIM.md', () => {
 
   it('yedek bölümü hangi sürümün hangi yedeği açtığını, yedeğe girenleri anlatır; eski biçim cümlesi kalmaz', () => {
     const backup = section('Yedek alma alışkanlığı');
-    expect(backup).toMatch(/1\.15\.0, 1\.16\.0, 1\.16\.1 ve 1\.17\.0 defterin biçimini değiştirmedi; dördü birbirinin yedeğini açar/);
-    expect(backup).toMatch(/1\.15\.0'da aldığın yedeği 1\.14\.0 açar[^.]*göstermez ama silmez/);
+    expect(backup).toMatch(/1\.15\.0, 1\.16\.0, 1\.16\.1, 1\.17\.0 ve 1\.18\.0 defterin biçimini değiştirmedi; beşi birbirinin yedeğini açar/);
+    expect(backup).toMatch(/1\.18\.0'da, 1\.17\.0'da, 1\.16\.1'de, 1\.16\.0'da ya da 1\.15\.0'da aldığın yedeği 1\.14\.0 açar[^.]*göstermez ama silmez/);
     expect(backup).toContain("1.13.0 ve öncesi, 1.14.0'da ve sonrasında aldığın yedeği açamaz");
     expect(backup).toMatch(/Kendi yerlerin, sıralamaların ve kapandı notların da yedeğe girer\*\*[^.]*koordinatı da dosyadadır/);
     expect(backup).toMatch(/Gezilerin ve listelerin yedeğe girer\*\*, geri yükleme onları da değiştirir/);

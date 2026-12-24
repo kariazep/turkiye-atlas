@@ -24,6 +24,8 @@ const ATLAS_ONLY: Readonly<Record<string, readonly string[]>> = {
   '/src/screens/MapScreen.tsx': ['getAtlas'],
   // Günün kaydı.
   '/src/screens/NearbyScreen.tsx': ['recordOfTheDay'],
+  // Widget'taki günün kaydı.
+  '/src/lib/widget/summary.ts': ['recordOfTheDay'],
   // Damgalar.
   '/src/screens/PassportScreen.tsx': ['stampSummary'],
   // "DAMGA İÇİN".
@@ -95,10 +97,10 @@ describe('kayıtların kaynağı', () => {
     expect(importsAtlas("import { atlasByPlate } from '../../data/atlas/index.ts';")).toBe(true);
   });
 
-  it('birleşik dizini kuran tek yer useAtlas’tır; Ara’nın deposu dokunuş anındaki defterden alır', () => {
+  it('birleşik dizini ekranlara tek yer, useAtlas verir; Ara’nın deposu dokunuş anındaki, widget’ın özeti yazılacak defterden alır', () => {
     const users = sources.filter(([, text]) => /\batlasFor\(/.test(text)).map(([path]) => path);
     expect(users.sort()).toEqual(
-      ['/src/data/atlas/merged.ts', '/src/lib/searchState.tsx', '/src/lib/useAtlas.ts'].sort(),
+      ['/src/data/atlas/merged.ts', '/src/lib/searchState.tsx', '/src/lib/useAtlas.ts', '/src/lib/widget/summary.ts'].sort(),
     );
   });
 

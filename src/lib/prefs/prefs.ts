@@ -235,11 +235,13 @@ export function serializePrefs(prefs: Prefs): string {
   return `${JSON.stringify(file, null, 2)}\n`;
 }
 
-// FNV-1a 32 bit: metnin UTF-8 baytları üzerinden, 8 küçük onaltılık hane.
+// FNV-1a 32 bit: metnin UTF-8 baytları üzerinden, 8 küçük onaltılık hane. Baytlar sıra numarasıyla okunur: uzun metinde
+// (defterin bütünü, haritanın çizimi) dizinin üzerinde for…of birkaç kat yavaştır.
 export function fnv1a(text: string): string {
+  const bytes = new TextEncoder().encode(text);
   let hash = 0x811c9dc5;
-  for (const byte of new TextEncoder().encode(text)) {
-    hash = Math.imul(hash ^ byte, 0x01000193);
+  for (let index = 0; index < bytes.length; index += 1) {
+    hash = Math.imul(hash ^ bytes[index], 0x01000193);
   }
   return (hash >>> 0).toString(16).padStart(8, '0');
 }

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Widget'ın iki sabit renk takımı: src/theme.css'teki açık ve koyu takımın aynısı (test karşılaştırır). -->
+    <color name="widget_acik_paper">#f3eddf</color>
+    <color name="widget_acik_divider">#d9cdb4</color>
+    <color name="widget_acik_ink">#22302a</color>
+    <color name="widget_acik_ink_muted">#5c5a4e</color>
+    <color name="widget_koyu_paper">#18201c</color>
+    <color name="widget_koyu_divider">#38443d</color>
+    <color name="widget_koyu_ink">#ece5d5</color>
+    <color name="widget_koyu_ink_muted">#aaa695</color>
+
+    <!-- Telefonun temasını izleyen ortak adlar; gece karşılıkları values-night'tadır. -->
+    <color name="widget_paper">@color/widget_acik_paper</color>
+    <color name="widget_divider">@color/widget_acik_divider</color>
+    <color name="widget_ink">@color/widget_acik_ink</color>
+    <color name="widget_ink_muted">@color/widget_acik_ink_muted</color>
+</resources>
