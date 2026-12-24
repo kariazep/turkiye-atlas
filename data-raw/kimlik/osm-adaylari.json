@@ -9005,13 +9005,14 @@
     },
     {
       "key": "yer:78-cinci-hani",
-      "osm": "way/1088181508",
-      "fetchedOn": "2026-12-14",
+      "osm": "relation/23126953",
+      "fetchedOn": "2026-12-24",
       "name": "Cinci Hanı",
       "lat": 41.2446017,
       "lon": 32.6934619,
       "nameMatches": true,
-      "shared": false
+      "shared": false,
+      "elle": true
     },
     {
       "key": "yer:78-hadrianopolis-antik-kenti",

@@ -19,10 +19,19 @@ export const MAX_SHIFT_M = 200;
 const TYPES = ['node', 'way', 'relation'];
 export const OSM_ID = /^(node|way|relation)\/([1-9]\d*)$/;
 
-// Kullanım dışı anlamına gelen etiketler: ön ek ("disused:amenity") ya da "=yes". ruins bilerek yok, ören yerinde olağandır.
+// Kullanım dışı anlamına gelen etiketler: "=yes" ya da ön ek ("disused:amenity"). ruins bilerek yok, ören yerinde olağandır.
 export const CLOSED_TAGS = ['disused', 'abandoned', 'demolished', 'razed', 'removed', 'was', 'destroyed'];
-// Ön ekin yalnızca eski adı taşıdığı alt etiketler: name, name:tr, old_name, alt_name_1 …
-const NAME_TAG = /^([a-z]+_)?name(_\d+)?$/;
+// Bunların ön eki, STRUCTURE_KEYS'te yapının kendisinin yıkıldığını söyler.
+const DESTROYED_TAGS = ['demolished', 'razed', 'removed', 'destroyed'];
+const STRUCTURE_KEYS = ['building', 'historic', 'man_made', 'bridge'];
+// Yapının anahtarı bu değerlerdeyse yapı ayakta sayılmaz.
+const NOT_REBUILT = ['construction', 'ruins', 'collapsed'];
+// Öğenin bugünkü işlevini söyleyen anahtarlar. Gezi noktası olan bir handaki lokanta kapanabilir; mekânda tourism ve
+// leisure bu yüzden sayılmaz.
+const VENUE_KEYS = ['amenity', 'shop', 'craft'];
+const FUNCTION_KEYS = [...VENUE_KEYS, 'tourism', 'leisure'];
+// Ön ekin yalnızca bunlarda kapanma sayıldığı anahtarlar; "was:religion", "disused:railway" ya da "abandoned:place" yeri anlatmaz.
+const PLACE_KEYS = [...FUNCTION_KEYS, 'historic'];
 
 // Kimlik dosyasını doğrular (elle düzeltilebilir bir dosyadır). Kimlikler sorguya ve bağlantıya girer; bozuk satır hatadır.
 export function parseCandidates(data) {
@@ -60,12 +69,19 @@ export function buildIdQueries(osmIds) {
   return queries;
 }
 
-// Öğedeki ilk kullanım dışı etiketi (CLOSED_TAGS sırasıyla); yoksa null. Yalnızca adla ilgili ön ek sayılmaz.
-export function closedTag(tags) {
-  const keys = Object.keys(tags);
+// Öğedeki ilk kullanım dışı etiketi (CLOSED_TAGS sırasıyla); yoksa null. type: kaydın türü.
+// "=yes" her zaman sayılır. Ön ek, öğenin bugün başka bir işlevi yoksa sayılır. Yıkım ön eki yapıdaysa işleve bakılmaz, çünkü
+// depremden sonra haritada yalnızca yapı etiketi değiştirilmiş olabilir; aynı anahtar yeniden yazıldıysa sayılmaz.
+export function closedTag(tags, type) {
+  const has = (key) => tags[key] !== undefined && tags[key] !== 'no';
+  const standing = (key) => has(key) && !NOT_REBUILT.includes(tags[key]);
+  const working = (type === 'mekan' ? VENUE_KEYS : FUNCTION_KEYS).some(has);
   return (
     CLOSED_TAGS.find(
-      (tag) => tags[tag] === 'yes' || keys.some((key) => key.startsWith(`${tag}:`) && !NAME_TAG.test(key.split(':')[1])),
+      (tag) =>
+        tags[tag] === 'yes' ||
+        (!working && PLACE_KEYS.some((key) => has(`${tag}:${key}`))) ||
+        (DESTROYED_TAGS.includes(tag) && STRUCTURE_KEYS.some((key) => has(`${tag}:${key}`) && !standing(key))),
     ) ?? null
   );
 }
@@ -75,7 +91,7 @@ export function compareElement(candidate, element, atlasName) {
   if (element === undefined) return [{ reason: 'missing' }];
   const findings = [];
   const tags = element.tags ?? {};
-  const tag = closedTag(tags);
+  const tag = closedTag(tags, parseEntryKey(candidate.key).type);
   if (tag !== null) findings.push({ reason: 'closed', tag });
   const lat = element.lat ?? element.center?.lat;
   const lon = element.lon ?? element.center?.lon;

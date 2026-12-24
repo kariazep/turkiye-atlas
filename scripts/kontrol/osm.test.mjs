@@ -44,6 +44,12 @@ describe('OpenStreetMap bulguları', () => {
     expect(await findingsOf(candidate('kale', 'way/1'), element)).toEqual([{ record: 'yer:23-kale', reason: 'closed', tag: 'disused' }]);
   });
 
+  it('kapanma, kaydın türüne göre ölçülür', async () => {
+    const element = same('way/1', { 'disused:amenity': 'restaurant', tourism: 'attraction' });
+    expect(await findingsOf(candidate('han', 'way/1', { key: 'mekan:23-han' }), element)).toEqual([{ record: 'mekan:23-han', reason: 'closed', tag: 'disused' }]);
+    expect(await findingsOf(candidate('han', 'way/1'), element)).toEqual([]);
+  });
+
   it('200 metreden çok kayan öğe metresiyle bulgudur, daha az kayan değildir', async () => {
     const row = candidate('kale', 'way/1');
     const moved = (degrees) => osmElement('way/1', { ...north(degrees), tags: { name: 'Harput Kalesi' } });
@@ -78,19 +84,70 @@ describe('OpenStreetMap bulguları', () => {
 });
 
 describe('kullanım dışı etiketleri', () => {
+  const yer = (tags) => closedTag(tags, 'yer');
+  const mekan = (tags) => closedTag(tags, 'mekan');
+
   it.each(['disused', 'abandoned', 'demolished', 'razed', 'removed', 'was', 'destroyed'])('%s hem ön ek hem =yes olarak yakalanır', (tag) => {
-    expect(closedTag({ [`${tag}:amenity`]: 'cafe' })).toBe(tag);
-    expect(closedTag({ [tag]: 'yes' })).toBe(tag);
-    expect(closedTag({ [tag]: 'no' })).toBeNull();
+    expect(yer({ [`${tag}:tourism`]: 'museum', building: 'yes', name: 'Müze' })).toBe(tag);
+    expect(mekan({ [`${tag}:amenity`]: 'cafe' })).toBe(tag);
+    expect(yer({ [tag]: 'yes', tourism: 'museum' })).toBe(tag);
+    expect(yer({ [tag]: 'no', [`${tag}:tourism`]: 'no' })).toBeNull();
+  });
+
+  it('işlevi değişen yer kapanmış sayılmaz', () => {
+    expect(yer({ 'was:amenity': 'prison', tourism: 'museum' })).toBeNull();
+    expect(yer({ 'disused:amenity': 'school', amenity: 'place_of_worship' })).toBeNull();
+    expect(yer({ 'disused:amenity': 'school', tourism: 'no' })).toBe('disused');
+  });
+
+  it('müzesi kapanan tarihî yapı bulgudur', () => {
+    expect(yer({ 'disused:tourism': 'museum', historic: 'building', building: 'yes' })).toBe('disused');
+  });
+
+  it('gezi noktası olan yapıdaki lokanta kapanırsa mekânda bulgudur, yerde değildir', () => {
+    const tags = { 'disused:amenity': 'restaurant', tourism: 'attraction', historic: 'yes' };
+    expect(mekan(tags)).toBe('disused');
+    expect(yer(tags)).toBeNull();
+  });
+
+  it('yerin kendisini anlatmayan alt etiketler sayılmaz', () => {
+    expect(yer({ 'was:religion': 'christian', 'disused:railway': 'rail', 'was:website': 'https://ornek.com', 'abandoned:place': 'village' })).toBeNull();
+    expect(yer({ 'was:name': 'Eski Ad', 'disused:old_name': 'Eski Ad', 'abandoned:building': 'house', 'was:building': 'church' })).toBeNull();
+    expect(yer({ 'disused:amenity:end_date': '1923' })).toBeNull();
+  });
+
+  it('yıkılan yapı, öteki etiketleri dursa da bulgudur; yerine yenisi çizildiyse değildir', () => {
+    const tags = { amenity: 'place_of_worship', tourism: 'attraction' };
+    for (const tag of ['demolished', 'razed', 'removed', 'destroyed']) {
+      for (const key of ['building', 'historic', 'man_made', 'bridge']) {
+        expect(yer({ ...tags, [`${tag}:${key}`]: 'yes' })).toBe(tag);
+        expect(yer({ ...tags, [`${tag}:${key}`]: 'yes', [key]: 'yeni' })).toBeNull();
+      }
+    }
+    for (const value of ['construction', 'ruins', 'collapsed', 'no']) {
+      expect(yer({ ...tags, 'destroyed:building': 'mosque', building: value })).toBe('destroyed');
+    }
+    expect(yer({ ...tags, 'disused:building': 'yes', 'was:historic': 'yes' })).toBeNull();
+  });
+
+  it.each(['amenity', 'shop', 'craft', 'tourism', 'leisure', 'historic'])('%s kapanabilir; işlev sayılması kaydın türüne bağlıdır', (key) => {
+    expect(yer({ [`disused:${key}`]: 'yes' })).toBe('disused');
+    expect(mekan({ [`disused:${key}`]: 'yes' })).toBe('disused');
+    const working = { 'disused:amenity': 'restaurant', [key]: 'yes' };
+    expect(yer(working)).toBe(key === 'historic' ? 'disused' : null);
+    expect(mekan(working)).toBe(['amenity', 'shop', 'craft'].includes(key) ? null : 'disused');
   });
 
   it('ruins ve historic=ruins kullanım dışı sayılmaz', () => {
-    expect(closedTag({ ruins: 'yes', historic: 'ruins', 'ruins:building': 'yes' })).toBeNull();
+    expect(yer({ ruins: 'yes', historic: 'ruins', 'ruins:building': 'yes' })).toBeNull();
   });
 
-  it('yalnızca adla ilgili ön ek sayılmaz', () => {
-    expect(closedTag({ 'was:name': 'Eski Ad', 'was:name:tr': 'Eski Ad', 'disused:old_name': 'Eski Ad', 'removed:alt_name_1': 'Eski' })).toBeNull();
-    expect(closedTag({ 'was:name': 'Eski Ad', 'was:amenity': 'restaurant' })).toBe('was');
+  // 24 Aralık 2026'daki deneme çalışmasının dört bulgusu; etiketler haritadakilerin ilgili bölümüdür.
+  it('denemede yanlış alarm veren üç yer bulgu değildir, yıkıldı yazan dördüncüsü bulgudur', () => {
+    expect(yer({ amenity: 'place_of_worship', building: 'church', historic: 'church', 'was:religion': 'christian' })).toBeNull();
+    expect(yer({ bridge: 'aqueduct', historic: 'aqueduct', man_made: 'bridge', tourism: 'attraction', 'was:waterway': 'canal' })).toBeNull();
+    expect(yer({ 'abandoned:place': 'village', 'abandoned:village:end_date': '1923', tourism: 'attraction' })).toBeNull();
+    expect(yer({ amenity: 'place_of_worship', historic: 'yes', 'destroyed:building': 'yes', 'earthquake:damage': 'yes' })).toBe('destroyed');
   });
 });
 
