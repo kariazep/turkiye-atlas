@@ -58,6 +58,12 @@ describe('parseReleases', () => {
 });
 
 describe('releases.json', () => {
+  const releaseOf = (version: string) => {
+    const release = releases.find((item) => item.version === version);
+    if (release === undefined) throw new Error(`${version} yok`);
+    return release;
+  };
+
   it('geçerlidir ve 1.7.0 satırını içerir', () => {
     expect(releases.find((release) => release.version === '1.7.0')).toEqual({
       version: '1.7.0',
@@ -76,17 +82,33 @@ describe('releases.json', () => {
     }
   });
 
-  it('en üstte 1.18.0, altında 1.17.0 ve 1.16.1 vardır; atlas verisi değişmediği için kayıt sayıları sıfırdır', () => {
-    expect(releases.slice(0, 9).map((release) => release.version)).toEqual(['1.18.0', '1.17.0', '1.16.1', '1.16.0', '1.15.0', '1.14.0', '1.13.0', '1.12.0', '1.11.1']);
-    for (const release of releases.slice(0, 9)) {
+  it('en üstte 1.19.0 vardır: yeni kayıt yok, güncellenen kayıt var', () => {
+    const { notes, ...counts } = releases[0];
+    expect(counts).toEqual({ version: '1.19.0', dataDate: '2026-12-24', added: 0, updated: 1455 });
+    expect(notes).toHaveLength(3);
+  });
+
+  it('1.19.0 notları ekrandaki adları anar; ücretin tutarını yazmadığını ve işaretlerin durduğunu söyler', () => {
+    const { notes } = releaseOf('1.19.0');
+    expect(notes[0]).toMatch(/^711 lezzete tescil numarası ve tarihi yazıldı\. Avrupa Birliği'nde tescilli 36 lezzette/);
+    expect(notes[1]).toContain(strings.record.museumCardAccepted.text);
+    expect(notes[1]).toMatch(/Tutar yazmaz, gitmeden bak\.$/);
+    expect(notes[2]).toContain(`"${strings.province.whenToGo('').replace(': ', '')}"`);
+    expect(notes[2]).toContain(`"${strings.placeKinds.diger}"`);
+    expect(notes[2]).toMatch(/işaretlerin olduğu gibi durur\.$/);
+  });
+
+  it('1.18.0 – 1.11.1 atlas verisini değiştirmedi: kayıt sayıları sıfırdır', () => {
+    expect(releases.slice(1, 10).map((release) => release.version)).toEqual(['1.18.0', '1.17.0', '1.16.1', '1.16.0', '1.15.0', '1.14.0', '1.13.0', '1.12.0', '1.11.1']);
+    for (const release of releases.slice(1, 10)) {
       expect(release).toMatchObject({ dataDate: '2026-12-22', added: 0, updated: 0 });
     }
     // 1.18.0'ın ve 1.17.0'ın ikişer yeniliği vardır; düzeltme sürümünün tek notu vardır.
-    expect(releases.slice(0, 9).map(({ notes }) => notes.length)).toEqual([2, 2, 1, 3, 3, 3, 3, 3, 3]);
+    expect(releases.slice(1, 10).map(({ notes }) => notes.length)).toEqual([2, 2, 1, 3, 3, 3, 3, 3, 3]);
   });
 
   it("1.18.0 notları widget'ı ve sürüm bağlantısını anar; ana ekranı görenin illeri de gördüğünü ve sayfanın tarayıcıda açıldığını söyler", () => {
-    const [{ notes }] = releases;
+    const { notes } = releaseOf('1.18.0');
     const { homeScreen, newVersion } = strings.settings;
     expect(notes[0]).toMatch(/^Ana ekran widget'ı geldi: gittiğin illerin haritası ve günün kaydı\. Ayarlar'dan eklenir;/);
     // Ayarlar'daki açıklamayla aynı uyarı.
@@ -101,7 +123,7 @@ describe('releases.json', () => {
   });
 
   it('1.17.0 notları kitabı ve yer almayı ekrandaki adlarıyla anar; notların girdiğini ve anahtarla kapandığını söyler', () => {
-    const [, { notes }] = releases;
+    const { notes } = releaseOf('1.17.0');
     const names = [[strings.book.fromSection], [strings.exports.title, strings.importPlaces.section.choose]];
     expect(names.map((list, index) => list.filter((name) => !notes[index].includes(`"${name}"`)))).toEqual([[], []]);
     expect(notes[0]).toMatch(/PDF.*Notların ve kiminle gittiğin de girer; istemezsen anahtarını kapat/);
@@ -109,19 +131,19 @@ describe('releases.json', () => {
   });
 
   it('1.16.1 notu tablonun Excel dosyası olduğunu ve neyin düzeldiğini söyler', () => {
-    const [, , { notes }] = releases;
+    const { notes } = releaseOf('1.16.1');
     expect(notes[0]).toMatch(/^Tablo artık Excel dosyası \(\.xlsx\): Türkçe harfler, tarihler ve sütunlar düzgün açılır\. 1\.16\.0'ın CSV dosyasında/);
   });
 
   it('1.16.0 notları kartı, dışa aktarmayı ve PDF’i o sürümün ekranındaki adlarıyla anar; dosyaların yedek olmadığını söyler', () => {
-    const [, , , { notes }] = releases;
+    const { notes } = releaseOf('1.16.0');
     // Son iki ad o sürümün ekranındaydı; içe alma ve kitap eklenince değişti.
     expect([strings.card.fromMap, 'Dışa aktar', 'PDF olarak yazdır'].map((name, index) => notes[index].includes(`"${name}"`))).toEqual([true, true, true]);
     expect(notes[1]).toMatch(/tablo \(CSV\).*harita noktası \(GPX\).*yedek değildir/);
   });
 
   it('1.15.0 notları yeni düğmeleri ve yarışmayı ekrandaki adlarıyla anar; en iyi sonucun yedeğe girmediğini söyler', () => {
-    const [, , , , { notes }] = releases;
+    const { notes } = releaseOf('1.15.0');
     const names = [[strings.ownPlace.add, strings.record.closedNote.mark], [strings.ranking.create], [strings.quiz.title]];
     expect(names.map((list, index) => list.filter((name) => !notes[index].includes(`"${name}"`)))).toEqual([[], [], []]);
     expect(notes[0]).toContain('istersen konumuyla defterine yaz');
@@ -130,7 +152,7 @@ describe('releases.json', () => {
   });
 
   it('1.14.0 notları yeni ekranları adıyla anar; gezi rotasının yedeğe girdiğini, yeni yedeğin eski sürümde açılmadığını söyler', () => {
-    const [, , , , , { notes }] = releases;
+    const { notes } = releaseOf('1.14.0');
     const names = [[strings.trips.title, strings.trips.calendar.calendar], [strings.lists.title]];
     expect(names.map((list, index) => list.filter((name) => !notes[index].includes(`"${name}"`)))).toEqual([[], []]);
     expect(notes[1]).toMatch(/rotası olur ve yedeğe girer/);
@@ -138,7 +160,7 @@ describe('releases.json', () => {
   });
 
   it('1.13.0 notları yenilikleri ekrandaki adlarıyla anar; varsayılan eşiği ve yeni yedeğin eski sürümde açılmadığını söyler', () => {
-    const [, , , , , , { notes }] = releases;
+    const { notes } = releaseOf('1.13.0');
     const { passport, stats, mark } = strings;
     const names = [[passport.title, passport.changeThreshold], [stats.title, 'BUGÜN GEÇMİŞTE'], [mark.noDate]];
     expect(names.map((list, index) => list.filter((name) => !notes[index].includes(`"${name}"`)))).toEqual([[], [], []]);
@@ -147,21 +169,21 @@ describe('releases.json', () => {
   });
 
   it('1.12.0 notları iki yeni ekranı adıyla anar; rotanın yedeğe girmediğini ve güzergâhın yol olmadığını söyler', () => {
-    const [, , , , , , , { notes }] = releases;
+    const { notes } = releaseOf('1.12.0');
     expect([strings.itinerary.title, strings.corridor.title].map((name, index) => notes[index].includes(`"${name}"`))).toEqual([true, true]);
     expect(notes[0]).toMatch(/telefonda saklanır, yedeğe girmez/);
     expect(notes[1]).toContain('gerçek yol değildir');
   });
 
   it('1.11.1 notları yeni düğmeleri ekrandaki adlarıyla anar', () => {
-    const [, , , , , , , , { notes }] = releases;
+    const { notes } = releaseOf('1.11.1');
     const names = [strings.viewToggle.map, strings.map.openProvinceMap, strings.record.openInOtherMap];
     expect(names.map((name, index) => notes[index].includes(`"${name}"`))).toEqual([true, true, true]);
     expect(notes[0]).toContain('ilçe sınırları');
   });
 
   it('1.11.0 notları son aramaların telefonda saklandığını ve nasıl silindiğini söyler', () => {
-    const [, , , , , , , , , { notes }] = releases;
+    const { notes } = releaseOf('1.11.0');
     expect(notes.filter((note) => note.includes(`son ${MAX_RECENT_SEARCHES} arama telefonda saklanır`))).toHaveLength(1);
     expect(notes.join(' ')).toContain(`"${strings.search.clearRecent}" ile silinir`);
   });
