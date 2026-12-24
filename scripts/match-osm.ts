@@ -50,6 +50,11 @@ function summary({ candidates, located, near, nearNamed, nearMultiple, skipped }
 
 // Komutun kendisi; çıkış kodunu döndürür. Bozuk dosyada hata verir: elle yazılmış satırlar sessizce ezilmez.
 export function run(args: readonly string[], path: string, pairs: readonly ProvincePair[]): number {
+  const unknown = args.find((arg) => arg !== '--check');
+  if (unknown !== undefined) {
+    console.error(`Tanınmayan argüman: ${unknown}. Kullanım: npm run match:osm [-- --check]`);
+    return 1;
+  }
   const current = existsSync(path) ? readFileSync(path, 'utf8') : null;
   const previous = current === null ? [] : (JSON.parse(current) as CandidatesFile).records;
   const report = matchOsm(pairs, previous);

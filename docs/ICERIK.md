@@ -332,6 +332,7 @@ Kayıtlarda geçen her kaynak `src/data/sources.json` dosyasındaki `sources` li
 - Kütükte olmayan bir kaynak kullanıyorsan önce onu kütüğe ekle. Kaynak zaten varsa oradaki adı kullan, yeni bir yazım açma.
 - `url` kaynağın ana sayfası ya da ilgili bölümüdür. Doğrulayamadığın adresi yazma.
 - İl dosyasının kaynak alanı yoktur. İl alanlarının (uygun aylar, “Ne zaman gidilir”, il rozetleri) kaynağı yalnızca `data-raw/liste/` klasöründeki listede yazar; kütüğe eklenmez.
+- Künye, ücret, Müzekart, durum, tür ve öteki alanlar, `data-raw/liste/` klasöründe satırları varsa listeden yönetilir: birini atlasta düzelten, listedeki değeri de düzeltir (`data-raw/README.md`), yoksa `npm run apply:lists` eski değeri geri yazar.
 - Tabloda olmayan alan yazılmaz. Bu kuralları `npm test` denetler; kütük bozuksa `npm run validate:atlas` da hatayla durur.
 - Adresi olan kaynağın adı kayıt sayfasında bağlantı olarak görünür. `Wikidata` ve `OpenStreetMap` adları, kaydın `ids` alanı doluysa doğrudan o kaydın sayfasına gider.
 

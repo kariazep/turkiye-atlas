@@ -78,7 +78,7 @@ Türkiye Atlası 81 ilin gezilecek yerlerini, lezzetlerini ve mekânlarını tel
 - **Haritada yeri yok (2)**: koordinatı bilinmeyen kayıtların sayısıdır; dokununca listeleri açılır.
 
 ## Kayıt sayfasında ne var
-Bir parça yalnızca bilgisi varsa görünür. “Nerede yenir”, “Ne yenir”, “YAKINDAKİ KAYITLAR”, kaynaklar, “Yeniden doğrulanacak”, listelerin, kapandı notu ve “Hata bildir” bütün illerde var. Tescil künyesi, ücret ve Müzekart bilgisi, rozetler ve il sayfasındaki “Ne zaman gidilir” de her ilde çıkabilir. Ötekiler, il sayfasının başındaki tanıtım yazıları ve “Ne alınır” sekmesi şimdilik yalnızca içeriği tamamlanan illerde görünür; öteki iller tamamlandıkça eklenir.
+Bir parça yalnızca bilgisi varsa görünür. “Nerede yenir”, “Ne yenir”, “YAKINDAKİ KAYITLAR”, kaynaklar, “Yeniden doğrulanacak”, listelerin, kapandı notu ve “Hata bildir” bütün illerde var. Tescil künyesi, ücret ve Müzekart bilgisi, rozetler, “Geçici olarak kapalı” etiketi ve il sayfasındaki “Ne zaman gidilir” de her ilde çıkabilir. Ötekiler, il sayfasının başındaki tanıtım yazıları ve “Ne alınır” sekmesi şimdilik yalnızca içeriği tamamlanan illerde görünür; öteki iller tamamlandıkça eklenir.
 - **Rozetler**: uluslararası bir listeye girmiş kaydı ve ili gösterir; kayıtta adın altında “Avrupa Birliği'nde tescilli”, “Jeopark alanında” ya da “Turizm köyü seçilmiş”, il sayfasının başında “Gastronomi şehri” ya da “İlde jeopark var” yazar.
 - **Kanca**: adın altında, neden gidildiğini ya da neden tadıldığını söyleyen eğik yazılı tek cümle.
 - **Künye şeridi** (yerde): en iyi aylar, gezme süresi, ücretli mi, Müzekart geçer mi, çocukla uygun mu, erişim kolay mı. Ücretin tutarı ve açılış saati yazmaz.

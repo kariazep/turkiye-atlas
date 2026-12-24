@@ -56,6 +56,12 @@ describe('npm run match:osm', () => {
   };
   afterAll(() => rmSync(dir, { recursive: true }));
 
+  it('tanınmayan argümanda hata verir, dosya yazmaz', () => {
+    expect(run(['--chek'], path, pairs)).toBe(1);
+    expect(console.error).toHaveBeenCalledWith('Tanınmayan argüman: --chek. Kullanım: npm run match:osm [-- --check]');
+    expect(() => read()).toThrow();
+  });
+
   it('dosya yokken denetim hata verir ve dosya yazmaz; iki çalıştırma aynı dosyayı verir', () => {
     expect(run(['--check'], path, pairs)).toBe(1);
     expect(() => read()).toThrow();

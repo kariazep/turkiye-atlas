@@ -19,6 +19,8 @@ Yeni kayıt eklerken:
 4. `npm run validate:atlas` ile denetle.
 5. `npm run coverage` ile `docs/KAPSAM.md` dosyasını yeniden üret ve değişikliğine ekle. İl dosyası değişip bu tablo eski kalırsa `npm test` hata verir.
 
+Var olan bir kaydı düzeltirken alanın `data-raw/liste/` klasöründe satırı varsa listeyi de düzelt (`docs/ICERIK.md`, 3.3).
+
 Şema `src/data/atlas/types.ts`, denetim kuralları `src/data/atlas/validate.ts` dosyasındadır.
 
 ## Kod kuralları

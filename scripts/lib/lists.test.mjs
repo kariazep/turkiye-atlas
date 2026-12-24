@@ -250,6 +250,14 @@ describe('silme', () => {
     expect(applyLists(atlas, shorter)).toEqual(UNCHANGED);
   });
 
+  it('kimlik alanı silinemez: aday boş alanı yeniden doldururdu', () => {
+    expect(rowErrors({ id: '38-ornek-muze', remove: ['ids'] })).toBe(
+      'liste-1.json, 1. satır (38-ornek-muze): ids listeyle silinmez; ' +
+        `adayı data-raw/kimlik/osm-adaylari.json'da "kapali" ile işaretle, atlastaki alanı elle düzelt`,
+    );
+    expect(rowErrors({ province: 38, remove: ['ids'] })).toContain('(38): ids bu hedefe listeyle yazılamaz');
+  });
+
   it('zorunlu alan silinemez', () => {
     expect(rowErrors({ id: '38-ornek-kale', remove: ['why'] })).toContain('(38-ornek-kale).why: metin olmalı');
   });
@@ -320,16 +328,14 @@ describe('kimlik adayları', () => {
   it('dolu alandan ayrılan aday uyarıdır: alan değişmez, ayrılık sayılmaz', () => {
     const warning = { file: '38-kayseri.json', target: '38-ornek-muze', field: 'ids.osm', list: 'way/9', atlas: 'way/1' };
     expect(applyIds(candidate(MUZE, { osm: 'way/9' }))).toEqual({ ...UNCHANGED, warnings: [warning] });
-    // Aynı satırın boş alanı yine dolar.
-    const { warnings, ...result } = applyIds(candidate(MUZE, { osm: 'way/9', wikidata: 'Q2' }));
-    expect(warnings).toEqual([warning]);
-    expect(written(result).places[1].ids).toEqual({ osm: 'way/1', wikidata: 'Q2' });
+    // Öğe başkaysa aynı satırın Wikidata kimliği de o öğenindir; boş alana yazılmaz.
+    expect(applyIds(candidate(MUZE, { osm: 'way/9', wikidata: 'Q2' }))).toEqual({ ...UNCHANGED, warnings: [warning] });
   });
 
   it('listenin yazdığı kimlik adaydan önce gelir', () => {
     const ids = asFiles([list([{ id: '38-ornek-kale', set: { ids: { osm: 'way/5' } }, addSource: false }])]);
     const { warnings, ...result } = applyLists(sampleAtlas(), ids, [candidate(KALE, { wikidata: 'Q5' })]);
-    expect(written(result).places[0].ids).toEqual({ osm: 'way/5', wikidata: 'Q5' });
+    expect(written(result).places[0].ids).toEqual({ osm: 'way/5' });
     expect(warnings.map(({ field, list: value }) => [field, value])).toEqual([['ids.osm', 'way/10']]);
   });
 
@@ -339,6 +345,14 @@ describe('kimlik adayları', () => {
     expect(updatedOn(candidate(KALE, { fetchedOn: '2026-12-23' }))).toBe('2026-12-23');
     // Değişiklik getirmeyen aday sayılmaz.
     expect(updatedOn(candidate(KALE), candidate(MUZE, { osm: 'way/1', fetchedOn: '2026-12-23' }))).toBe('2026-12-21');
+  });
+
+  it('bugünden ileri çekim günü hatadır; hiçbir dosya yazılmaz', () => {
+    const applyOn = (today) => applyLists(sampleAtlas(), [], [candidate(KALE, { fetchedOn: '2026-12-24' })], today);
+    expect(written(applyOn('2026-12-24')).places[0].ids).toEqual({ osm: 'way/10' });
+    const { errors, files } = applyOn('2026-12-23');
+    expect(errors).toEqual(['yer:38-ornek-kale kimlik adayının çekim günü bugünden ileri: 2026-12-24']);
+    expect(files).toEqual([]);
   });
 
   it('atlasta olmayan kayıt ve bozuk kimlik hatadır; hiçbir dosya yazılmaz', () => {
@@ -464,6 +478,14 @@ describe('liste biçimi', () => {
     [{ rows: {} }, '"rows" dizi olmalı'],
   ])('liste: %j', (patch, message) => {
     expect(rowErrors(row, patch)).toContain(message);
+  });
+
+  it('bugünden ileri okuma günü hatadır; bugün geçerlidir', () => {
+    const lists = asFiles([list([row])]);
+    expect(applyLists(sampleAtlas(), lists, [], '2026-12-24').errors).toEqual([]);
+    const { errors, files } = applyLists(sampleAtlas(), lists, [], '2026-12-23');
+    expect(errors).toEqual(['liste-1.json: "readOn" bugünden ileri: 2026-12-24']);
+    expect(files).toEqual([]);
   });
 
   it.each([

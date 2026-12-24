@@ -322,9 +322,10 @@ describe('docs/KULLANIM.md', () => {
     const badges = rules.split('\n').find((line) => line.startsWith('- **Rozetler**')) ?? '';
     const names = [record.badges['ab-tescil'], record.badges.jeopark, record.badges['turizm-koyu'], ...Object.values(province.badges)];
     expect(names.filter((name) => !badges.includes(`“${name}”`))).toEqual([]);
-    // Bölümün başı: tescil künyesi, ücret, rozet ve ilin mevsimi her ilde olabilir; ötekiler tamamlanan illerdedir.
+    // Bölümün başı: tescil künyesi, ücret, rozet, geçici kapalılık ve ilin mevsimi her ilde olabilir; ötekiler
+    // tamamlanan illerdedir.
     const everywhere = rules.split('.').find((sentence) => sentence.includes('her ilde')) ?? '';
-    for (const part of ['Tescil künyesi', 'ücret', 'Müzekart', 'rozetler', '“Ne zaman gidilir”']) {
+    for (const part of ['Tescil künyesi', 'ücret', 'Müzekart', 'rozetler', `“${record.statuses['gecici-kapali']}”`, '“Ne zaman gidilir”']) {
       expect(everywhere, part).toContain(part);
     }
     const practical = section('Arama').split('\n').find((line) => line.includes('“MEVSİM VE PRATİK BİLGİ”')) ?? '';

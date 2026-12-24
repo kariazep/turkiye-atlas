@@ -5,7 +5,6 @@ Bu klasör, içerik hazırlarken başvurulan ham açık verileri tutar. Harita d
 - `wikidata/<plaka>.json`: Wikidata'dan koordinatlı öğeler.
 - `ilce/<plaka>.json`: ilçe sınırı çiziminin köken kaydı (OpenStreetMap veri zamanı, ilişki kimlikleri, ilçe sayısı, sadeleştirme eşiği, tutan sorgu biçimi, ayıklanan komşu ilçeler, uyarılar). Çizimin kendisi `src/data/districts/<plaka>.json`'dadır; ham geometri kaydedilmez.
 - `kimlik/osm-adaylari.json`: atlastaki yer ve mekânların OpenStreetMap'teki karşılığı (aday). İş akışıyla çekilmez, `osm/` dosyalarından üretilir; aşağıda anlatılır.
-
 - `liste/*.json`: resmî listelerden okunup birçok ile birden işlenen alanlar (ör. tescil künyesi, ücret, uygun aylar); aşağıda anlatılır.
 
 Dosya adlarında plaka baştaki sıfırsız yazılır (Ağrı: `osm/4.json`); ISO kodu iki hanelidir (`TR-04`).
@@ -18,8 +17,8 @@ Dosya adlarında plaka baştaki sıfırsız yazılır (Ağrı: `osm/4.json`); IS
 ## Listeler
 Tek listeden okunan bilgi atlasa elle değil, `liste/` klasöründeki dosyadan `npm run apply:lists` ile yazılır (ağa çıkmaz). Liste yenilenince, ör. ücret tarifesi değişince, yalnızca buradaki dosya düzeltilir ve komut yeniden çalıştırılır.
 
-- Dosyanın başında kaynağın adı (`source`, birden çoksa `sources`) ve okunduğu gün (`readOn`) yazar. Kaynağı olmayan liste, atlasın kendi sınıflamasıdır.
-- Her satırda hedef (kaydın kimliği `id` ya da ilin plakası `province`) ve yazılacak alanlar (`set`) bulunur. Silinecek alan `remove` ile açıkça yazılır; satırı listeden çıkarmak atlastaki alanı silmez.
+- Dosyanın başında kaynağın adı (`source`, birden çoksa `sources`) ve okunduğu gün (`readOn`) yazar. Başında kaynak yoksa kaynak ya satırlarda yazar ya da liste atlasın kendi sınıflamasıdır.
+- Her satırda hedef (kaydın kimliği `id` ya da ilin plakası `province`) ve yazılacak alanlar (`set`) bulunur. Silinecek alan `remove` ile açıkça yazılır (`ids` dışında; yanlış kimlik için “Kimlik adayları”na bak); satırı listeden çıkarmak atlastaki alanı silmez.
 - Kayıt satırında kaynağın kütükteki adı kaydın `sources` listesine eklenir. Satırın kendi kaynağı varsa `sources`, ad eklenmeyecekse `"addSource": false` yazılır. İl satırının kaynağı yalnızca listede durur.
 - Kaynağın tablosu, metni ya da satır adresleri buraya kopyalanmaz; yalnızca hedef ve yazılacak alan vardır.
 - `npm run apply:lists -- --check` atlas ile listelerin ayrıldığı yeri gösterir, hiçbir dosyayı değiştirmez; `npm test` de buna bakar. Listede yazan bir alanı atlasta düzeltirken listeyi de düzelt.
@@ -29,7 +28,7 @@ Tek listeden okunan bilgi atlasa elle değil, `liste/` klasöründeki dosyadan `
 
 Her satırda kaydın anahtarı (`yer:<kimlik>` ya da `mekan:<kimlik>`), öğenin kimliği, çekim günü, öğenin o günkü adı ve noktası, adın kayıttakine uyup uymadığı (`nameMatches`), öğenin başka bir satırda da olup olmadığı (`shared`) ve varsa Wikidata kimliği bulunur. Eşleşme kanıt değil adaydır: adı uymayan ya da öğesi ortak olan aday, elle bakılmadan atlas kaydına yazılmaz.
 
-Adı uyan ve öğesi ortak olmayan adayları `npm run apply:lists` uygular: OpenStreetMap ve varsa Wikidata kimliği kaydın `ids` alanına, yalnızca o alt alan boşsa yazılır; kaynak adı eklenmez. Atlasta dolu olup adaydan ayrılan kimlik değişmez, komut onu uyarı olarak yazar. Yanlış çıkan adayı `kapali` ile işaretle; yalnızca Wikidata kimliği yanlışsa satıra `elle` yazıp o kimliği düzelt ya da sil. İkisinde de kaydın `ids` alanını elle düzelt: komut dolu alanı değiştirmez, işaretsiz satırın boş alanını yeniden doldurur.
+Adı uyan ve öğesi ortak olmayan adayları `npm run apply:lists` uygular: OpenStreetMap ve varsa Wikidata kimliği kaydın `ids` alanına, yalnızca o alt alan boşsa yazılır; kaynak adı eklenmez. Atlasta dolu olup adaydan ayrılan kimlik değişmez, komut onu uyarı olarak yazar; ayrılan OpenStreetMap kimliğiyse adayın Wikidata kimliği de yazılmaz. Yanlış çıkan adayı `kapali` ile işaretle; yalnızca Wikidata kimliği yanlışsa satıra `elle` yazıp o kimliği düzelt ya da sil. İkisinde de kaydın `ids` alanını elle düzelt: komut dolu alanı değiştirmez, işaretsiz satırın boş alanını yeniden doldurur.
 
 Satıra elle iki işaret yazılabilir: `"kapali": true` yazılan aday izlenmez ve uygulanmaz, `"elle": true` yazılan adayın kimliğini betik değiştirmez. İşaretli satır, kaydı atlasta durdukça olduğu gibi kalır; işaretsiz satırdaki elle değişiklik yeniden üretince silinir.
 

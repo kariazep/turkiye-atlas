@@ -8,8 +8,8 @@
 // eklenmez. Rozet var olanlara eklenir, künye ve dış kimlik alt alanlarıyla birleşir, öteki alanlar değişir. Satırı
 // listeden çıkarmak atlastaki alanı silmez.
 // Listelerden sonra OpenStreetMap kimlik adayları (data-raw/kimlik/osm-adaylari.json) uygulanır: uygun adayın kimlikleri
-// kaydın yalnızca boş kimlik alanlarına yazılır. Kimlik bulmak kaydın bilgisini o kaynaktan almak değildir; kaynak adı
-// eklenmez.
+// kaydın yalnızca boş kimlik alanlarına yazılır. Öğesi atlastakinden ayrılan adayın Wikidata kimliği de yazılmaz: o
+// kimlik başka bir öğenindir. Kimlik bulmak kaydın bilgisini o kaynaktan almak değildir; kaynak adı eklenmez.
 import {
   PROVINCE_BADGES,
   RECORD_BADGES,
@@ -281,10 +281,12 @@ function readSources(rec: Rec, report: (message: string) => void): string[] | nu
   return names;
 }
 
+// today verilirse ondan ileri okuma ve çekim günü hatadır: updatedOn geri gitmez, ileri bir gün orada kalırdı.
 export function applyLists(
   atlas: readonly TextFile[],
   lists: readonly TextFile[],
   candidates: readonly OsmCandidate[] = [],
+  today?: string,
 ): ApplyResult {
   const errors: string[] = [];
   const differences: Difference[] = [];
@@ -297,6 +299,7 @@ export function applyLists(
   );
   // Hedefin alanı → onu ilk yazan satır.
   const writers = new Map<string, string>();
+  const isFuture = (day: string) => today !== undefined && day > today;
 
   for (const { name, text } of lists) applyList(name, text);
   for (const candidate of candidates.filter(isApplicable)) applyCandidate(candidate);
@@ -334,6 +337,7 @@ export function applyLists(
     }
     const sources = readSources(list, report);
     if (typeof readOn !== 'string' || !isCalendarDate(readOn)) report('"readOn" YYYY-AA-GG biçiminde bir gün olmalı');
+    else if (isFuture(readOn)) report(`"readOn" bugünden ileri: ${readOn}`);
     if (note !== undefined && typeof note !== 'string') report('"note" metin olmalı');
     if (!Array.isArray(rows)) report('"rows" dizi olmalı');
     if (errors.length > before) return;
@@ -383,7 +387,14 @@ export function applyLists(
       if (claim(field, badges)) setField(target, field, value, readOn);
     }
     for (const field of removed) {
-      if (claim(field, field === 'badges' ? target.badgeOrder : null)) removeField(target, field, readOn);
+      if (!claim(field, field === 'badges' ? target.badgeOrder : null)) continue;
+      // Silinen kimliği aday her çalıştırmada yeniden doldururdu.
+      if (field === 'ids') {
+        report(
+          `ids listeyle silinmez; adayı data-raw/kimlik/osm-adaylari.json'da "kapali" ile işaretle, ` +
+            'atlastaki alanı elle düzelt',
+        );
+      } else removeField(target, field, readOn);
     }
     // İl dosyasında kaynak alanı yoktur; ilin kaynağı yalnızca listede durur.
     if (isProvince || !addSource) return;
@@ -419,12 +430,18 @@ export function applyLists(
       errors.push(`${key} kimlik adayının kaydı atlasta yok; "npm run match:osm" ile adayları yenile`);
       return;
     }
+    if (isFuture(fetchedOn)) {
+      errors.push(`${key} kimlik adayının çekim günü bugünden ileri: ${fetchedOn}`);
+      return;
+    }
     const current = (target.get().ids ?? {}) as RecordIds;
+    const isOtherItem = current.osm !== undefined && current.osm !== osm;
     for (const [part, value] of Object.entries({ osm, wikidata })) {
       const known = current[part as keyof RecordIds];
       if (value === undefined || value === known) continue;
-      if (known === undefined) setField(target, 'ids', { [part]: value }, fetchedOn);
-      else warnings.push({ file: target.file.name, target: target.label, field: `ids.${part}`, list: value, atlas: known });
+      if (known !== undefined) {
+        warnings.push({ file: target.file.name, target: target.label, field: `ids.${part}`, list: value, atlas: known });
+      } else if (!isOtherItem) setField(target, 'ids', { [part]: value }, fetchedOn);
     }
   }
 
