@@ -21,7 +21,7 @@
       "lon": 38.7408,
       "hook": "Dev heykellerin yanı sıra batı terasında aslanlı bir horoskop kabartması vardır.",
       "priority": "mutlaka",
-      "why": "Kommagene Kralı I. Antiochos'un MÖ 1. yüzyılda yaptırdığı yaklaşık 50 m yüksekliğindeki tümülüsün doğu ve batı teraslarında 8-10 m'lik tanrı ve kral heykelleri durur. 1987'de UNESCO listesine girdi; gün doğumu ve batımı için çıkılır, kışın yol kapanabilir.",
+      "why": "Kommagene Kralı I. Antiochos'un MÖ 1. yüzyılda yaptırdığı yaklaşık 50 m yüksekliğindeki tümülüsün doğu ve batı teraslarında 8-10 m'lik tanrı ve kral heykelleri durur. 1987'de UNESCO listesine girdi; gün doğumu ve batımı için çıkılır. Aralık-mart aylarında kapalıdır.",
       "fee": "ucretli",
       "museumCard": true,
       "ids": {
@@ -36,9 +36,10 @@
         "OpenStreetMap",
         "YouTube: Alp Yollarda",
         "DÖSİMM Müze ve Ören Yeri Ücretleri",
-        "Daily Sabah"
+        "Daily Sabah",
+        "Kültür Varlıkları ve Müzeler Genel Müdürlüğü (kapalı müzeler listesi)"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "2-arsameia",
@@ -75,7 +76,7 @@
       "lon": 38.65314,
       "hook": "Haberleşmede kullanılan posta güvercinlerinin 32 yuvalı barınağı buradadır.",
       "priority": "vakit-varsa",
-      "why": "Kâhta Çayı'na bakan sarp kayalıktaki kale Kommagene temelleri üzerinde Memlükler döneminde bugünkü biçimini aldı; içinde mescit, zindan, sarnıç ve güvercinlik var. 2023 depreminde zarar gördü, onarılıp Haziran 2024'te yeniden açıldı; cam bir seyir terası bulunur.",
+      "why": "Kahta Çayı'na bakan sarp kayalıktaki kale Kommagene temelleri üzerinde Memlükler döneminde bugünkü biçimini aldı; içinde mescit, zindan, sarnıç ve güvercinlik var. 2023 depreminde zarar gördü, onarılıp Haziran 2024'te yeniden açıldı; cam bir seyir terası bulunur.",
       "fee": "ucretsiz",
       "ids": {
         "osm": "way/274793331",
@@ -90,7 +91,7 @@
         "YouTube: Alp Yollarda",
         "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "2-cendere-koprusu",
@@ -391,7 +392,7 @@
       "registrationType": "mahreç",
       "hook": "Bulgur tavuğun kendi suyunda pişer, üstüne sarımsaklı tirit gezdirilir.",
       "priority": "vakit-varsa",
-      "description": "Bütün tavuğun haşlama suyunda pişirilen iri bulgurun üzerine sarımsaklı et suyundan tirit dökülür, tereyağında çevrilmiş didiklenmiş tavuk konur. Düğün ve bayram sofralarının yemeğidir.",
+      "description": "Bütün tavuğun haşlama suyunda pişirilen iri bulgurun üzerine sarımsaklı tavuk suyundan tirit dökülür, tereyağında çevrilmiş didiklenmiş tavuk konur. Düğün ve bayram sofralarının yemeğidir.",
       "ingredients": [
         "İri taneli pilavlık bulgur",
         "Bütün tavuk",
@@ -417,7 +418,7 @@
         "Gazete Vatan",
         "Adıyaman Belediyesi Coğrafi İşaret Portalı"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "2-kahta-bademli-irmik-helvasi",
@@ -427,7 +428,7 @@
       "registrationType": "mahreç",
       "hook": "Sarı rengini, tadını ve kokusunu bademden, kaşar peynirinden ve yapılışından alır.",
       "priority": "vakit-varsa",
-      "description": "İrmiğin şekerli suda pişirilip yağla çevrilmesi, ardından tuzsuz peynir ve kavrulup dövülmüş Kahta bademi katılmasıyla yapılan helva; ılık, dilimlenerek sunulur.",
+      "description": "İrmiğin şekerli suda pişirilip yağla çevrilmesi, ardından kaşar peyniri ve kavrulup dövülmüş Kahta bademi katılmasıyla yapılan helva; ılık, dilimlenerek sunulur.",
       "ingredients": [
         "İrmik",
         "Toz şeker",
@@ -452,7 +453,7 @@
         "yemek.com",
         "Adıyaman Belediyesi Coğrafi İşaret Portalı"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "2-adiyaman-tene-helvasi",
@@ -570,7 +571,7 @@
       "registrationType": null,
       "hook": "Et ve sebze bütün sarımsaklarla odun ya da taş fırında ağır ağır pişer.",
       "priority": "vakit-varsa",
-      "description": "Kuzu ya da dana eti patlıcan, domates, biber ve bütün sarımsakla tepside kat kat dizilip odun ya da taş fırında bir buçuk saat kadar pişirilir; tepsiyle masaya gelir, düğün ve bayramlarda yapılır.",
+      "description": "Kuzu ya da dana eti domates, biber ve bütün sarımsakla tepside kat kat dizilip odun ya da taş fırında bir buçuk saat kadar pişirilir; tepsiyle masaya gelir, düğün ve bayramlarda yapılır.",
       "ingredients": [
         "Kuzu ya da dana eti",
         "Domates",
@@ -588,7 +589,7 @@
         "yemek.com",
         "YouTube: Hatay Sandık İçi"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "2-adiyaman-peynir-helvasi",
@@ -620,7 +621,7 @@
       "id": "2-adiyaman-sofrasi",
       "name": "Adıyaman Sofrası (Muzaffer Şef)",
       "district": "Merkez",
-      "address": "Adıyaman şehir merkezi; açık adres okunan kaynaklarda yok",
+      "address": "",
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
@@ -633,7 +634,7 @@
         "Medyascope",
         "yemek.com"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     }
   ],
   "buys": [

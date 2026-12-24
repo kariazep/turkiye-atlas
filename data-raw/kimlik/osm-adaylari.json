@@ -2362,6 +2362,16 @@
       "wikidata": "Q28806346"
     },
     {
+      "key": "mekan:21-kadayifci-haci-levent",
+      "osm": "node/6075698394",
+      "fetchedOn": "2026-12-14",
+      "name": "Hacı Levent",
+      "lat": 37.9073474,
+      "lon": 40.1742794,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
       "key": "mekan:21-saray-kapi-kahvalti",
       "osm": "node/4891953121",
       "fetchedOn": "2026-12-14",
@@ -3307,6 +3317,36 @@
       "shared": false
     },
     {
+      "key": "mekan:27-kebapci-halil-usta",
+      "osm": "node/6622563286",
+      "fetchedOn": "2026-12-14",
+      "name": "Kababçi Halil Usta",
+      "lat": 37.0774667,
+      "lon": 37.3854867,
+      "nameMatches": false,
+      "shared": false
+    },
+    {
+      "key": "mekan:27-kocak-baklava",
+      "osm": "node/5896767885",
+      "fetchedOn": "2026-12-14",
+      "name": "Koçak baklava",
+      "lat": 37.0698958,
+      "lon": 37.3665711,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:27-kusleme-kebaphan",
+      "osm": "node/14094137301",
+      "fetchedOn": "2026-12-14",
+      "name": "Küşleme Kebaphan",
+      "lat": 37.1320421,
+      "lon": 37.3043162,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
       "key": "mekan:27-metanet-lokantasi",
       "osm": "node/4461677893",
       "fetchedOn": "2026-12-14",
@@ -3323,6 +3363,16 @@
       "name": "Tahmis Kahvesi",
       "lat": 37.0612185,
       "lon": 37.3877181,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:27-zeki-inal",
+      "osm": "node/10695844101",
+      "fetchedOn": "2026-12-14",
+      "name": "Zeki Inal",
+      "lat": 37.0622962,
+      "lon": 37.3730107,
       "nameMatches": true,
       "shared": false
     },
@@ -5993,6 +6043,16 @@
       "shared": false
     },
     {
+      "key": "mekan:47-seyr-i-merdin",
+      "osm": "node/4892678023",
+      "fetchedOn": "2026-12-14",
+      "name": "Seyr-i Merdin",
+      "lat": 37.3133484,
+      "lon": 40.7399129,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
       "key": "yer:48-bodrum-kalesi",
       "osm": "way/29094795",
       "fetchedOn": "2026-12-14",
@@ -7946,6 +8006,56 @@
       "name": "Cevahir Konukevi Sira Gecesi",
       "lat": 37.1556224,
       "lon": 38.7881738,
+      "nameMatches": false,
+      "shared": false
+    },
+    {
+      "key": "mekan:63-cigerci-aziz-usta",
+      "osm": "node/2013818148",
+      "fetchedOn": "2026-12-14",
+      "name": "Ciğerci Aziz Usta",
+      "lat": 37.1478032,
+      "lon": 38.7920107,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:63-culcuoglu",
+      "osm": "node/5598152321",
+      "fetchedOn": "2026-12-14",
+      "name": "Çolcuoğlu Restaurant",
+      "lat": 37.1674509,
+      "lon": 38.7986126,
+      "nameMatches": false,
+      "shared": false
+    },
+    {
+      "key": "mekan:63-dedecan-ocakbasi",
+      "osm": "node/4453489491",
+      "fetchedOn": "2026-12-14",
+      "name": "Dedecan Ocakbaşı",
+      "lat": 37.1796721,
+      "lon": 38.8039363,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:63-gulbaba-lokantasi",
+      "osm": "way/1307469821",
+      "fetchedOn": "2026-12-14",
+      "name": "GülBaba",
+      "lat": 37.0252634,
+      "lon": 37.9754637,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:63-gulhan-restoran",
+      "osm": "node/5598146621",
+      "fetchedOn": "2026-12-14",
+      "name": "Gülhan Restaurant",
+      "lat": 37.1589374,
+      "lon": 38.7913822,
       "nameMatches": false,
       "shared": false
     },

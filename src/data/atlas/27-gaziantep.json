@@ -124,8 +124,7 @@
       "lon": 37.38322,
       "hook": "İçinde 12. yüzyıldan kalma tüneller bulunur.",
       "priority": "mutlaka",
-      "status": "gecici-kapali",
-      "why": "Şehir merkezindeki kalenin geçmişi 6. yüzyıla uzanır; içindeki galerilerde Gaziantep savunmasını anlatan panorama müzesi var. 2023 depreminde burç ve surları hasar gördü. Onarımı 2025 sonunda tamamlandı ama geçici olarak kapalı. Gitmeden bakılmalı.",
+      "why": "Şehir merkezindeki kalenin geçmişi 6. yüzyıla uzanır; içindeki galerilerde Gaziantep savunmasını anlatan panorama müzesi var. 2023 depreminde hasar gördü, onarımı 2025 sonunda bitti. Kimi kaynak 2026'da açıldığını yazıyor, Bakanlık listesi kapalı gösteriyor. Gitmeden bakılmalı.",
       "ids": {
         "osm": "way/237058550",
         "wikidata": "Q6026101"
@@ -139,9 +138,10 @@
         "Wikidata",
         "Kültür Varlıkları ve Müzeler Genel Müdürlüğü (kapalı müzeler listesi)",
         "Haberciyiz",
-        "Ayıntab Gazetesi"
+        "Ayıntab Gazetesi",
+        "oggusto"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "27-duluk-antik-kenti",
@@ -310,7 +310,7 @@
       "registrationType": "mahreç",
       "hook": "Ağırlığının onda biri Antep fıstığı, üçte birinden çoğu şerbettir.",
       "priority": "mutlaka",
-      "description": "Nişastayla çok ince açılan yufka katlarının arasına sade yağ, kaymak ve bolca Antep fıstığı konup taş fırında pişirilir, üzerine sıcak şerbet dökülür. 2013'te AB'de de korumalı coğrafi işaret olarak tescillendi.",
+      "description": "Nişastayla çok ince açılan yufka katlarının arasına sadeyağ, kaymak ve bolca Antep fıstığı konup taş fırında pişirilir, üzerine sıcak şerbet dökülür. 2013'te AB'de de korumalı coğrafi işaret olarak tescillendi.",
       "ingredients": [
         "Sert buğday unu",
         "Yumurta, tuz",
@@ -337,7 +337,7 @@
         "yemek.com",
         "bizevdeyokuz"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "27-antep-fistik-ezmesi",
@@ -459,7 +459,7 @@
       "registrationType": "mahreç",
       "hook": "Hazırlığı bir gün önceden başlar, eti genellikle gece boyunca pişer.",
       "priority": "mutlaka",
-      "description": "Kuzu incik ve boyun eti kemikleriyle 10-12 saat kaynatılır; didiklenen et, tuzsuz haşlanmış pilav, sarımsak ve pul biber bakır tasta sıcak et suyuyla kısa süre kaynatılıp sunulur. Genellikle sabahın erken saatlerinde içilir.",
+      "description": "Genç koyunun kol ve boyun eti kemikleriyle 10-12 saat kaynatılır; didiklenen et, tuzsuz haşlanmış pilav, sarımsak ve pul biber bakır sahanda sıcak et suyuyla kısa süre kaynatılıp sunulur. Genellikle sabahın erken saatlerinde içilir.",
       "ingredients": [
         "Koyun eti, ilikli kemik",
         "Pirinç",
@@ -485,7 +485,7 @@
         "bizevdeyokuz",
         "yemek.com"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "27-gaziantep-alenazigi",
@@ -495,7 +495,7 @@
       "registrationType": "mahreç",
       "hook": "Patlıcanının tohumsuz olması istenir, sarımsağı isteğe bağlıdır.",
       "priority": "vakit-varsa",
-      "description": "Közlenip doğranan çekirdeksiz patlıcan sarımsaklı süzme yoğurtla kalaylı bakır kapta ısıtılır; üzerine közde pişen kuzu kıyma ya da kuşbaşı konur, en son biberli tereyağı gezdirilir.",
+      "description": "Közlenip doğranan çekirdeksiz patlıcan süzme yoğurt ve isteğe göre sarımsakla kalaylı bakır kapta ısıtılır; üzerine közde pişen koyun kıyması ya da kuşbaşı konur, en son biberli tereyağı gezdirilir.",
       "ingredients": [
         "Közlenmiş patlıcan",
         "Süzme yoğurt",
@@ -518,7 +518,7 @@
         "bizevdeyokuz",
         "yemek.com"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "27-gaziantep-simit-kebabi",
@@ -528,7 +528,7 @@
       "registrationType": "mahreç",
       "hook": "Adındaki simit, kıymaya katılan ince bulgurdur.",
       "priority": "vakit-varsa",
-      "description": "İnce Antep bulguru kuzu kıymasıyla yoğrulup sarımsak, kimyon, pul biber ve çam fıstığıyla tatlandırılır; şişe dizilip odun kömüründe pişirilir. İnce pide, maydanoz salatası ve közlenmiş domates biberle sunulur.",
+      "description": "İnce Antep bulguru koyun kıymasıyla yoğrulup sarımsak, kimyon, pul biber ve çam fıstığıyla tatlandırılır; şişe dizilip odun kömüründe pişirilir.",
       "ingredients": [
         "Koyun kıyması",
         "İnce bulgur (simit)",
@@ -553,7 +553,7 @@
         "YouTube: Alp Yollarda",
         "oggusto"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "27-gaziantep-kusleme-kebabi",
@@ -659,7 +659,7 @@
       "registrationType": "mahreç",
       "hook": "Bir pideye 200-300 gram nohut konur; öğün yerine geçen bir sokak yemeğidir.",
       "priority": "vakit-varsa",
-      "description": "Haşlanıp baharatlanan nohudun tırnaklı Antep pidesine sarılmasıyla yapılan sokak yemeği; isteğe göre soğan, maydanoz, domates ya da kızarmış patates ve patlıcan eklenir. Kökeni 19. yüzyıla dayandırılır.",
+      "description": "Haşlanıp baharatlanan nohudun tırnaklı Antep pidesine sarılmasıyla yapılan sokak yemeği; isteğe göre soğan, maydanoz, domates ya da kızarmış patates ve patlıcan eklenir.",
       "ingredients": [
         "Koçbaşı nohut",
         "Antep tırnaklı pidesi",
@@ -684,7 +684,7 @@
         "bizevdeyokuz",
         "YouTube: Milliyiyici"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "27-araban-sarimsagi",
@@ -694,7 +694,7 @@
       "registrationType": "menşe",
       "hook": "Tescil belgesine göre soğukta ve uygun nemde 5-10 ay saklanabilir.",
       "priority": "vakit-varsa",
-      "description": "Ekim-kasımda dikilip mayısta hasat edilen iri başlı, beyaz kabuklu sarımsak; başına 10-15 diş düşer, kokusu keskindir. Başvuruyu Araban Kaymakamlığı yaptı; 2024'te AB'de de menşe adıyla tescillendi.",
+      "description": "Ekim-kasımda dikilip mayısta hasat edilen iri başlı, beyaz kabuklu sarımsak; başına 10-15 diş düşer, kokusu keskindir. 2024'te AB'de de menşe adıyla tescillendi.",
       "origin": "Araban Ovası'nın killi-tınlı, humusu bol toprağında yetişir. Sökülen sarımsak toprağa serilerek 5-8 gün kurutulur.",
       "whenEaten": "Mayıstan başlayarak pazara çıkar.",
       "months": [
@@ -716,7 +716,7 @@
         "Gaziantep Büyükşehir Belediyesi Coğrafi İşaret Portalı",
         "Gazete Vatan"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "27-antep-peyniri",
@@ -774,7 +774,7 @@
         "27-antep-baklavasi",
         "27-antep-lahmacunu"
       ],
-      "why": "Uzun Çarşı'daki kebap ve baklava salonu; alinazik, lahmacun, baklava ve şöbiyet için öneriliyor. 2026'da Alp Yollarda ve Oğuz Yenihayat'ın Gaziantep bölümlerinde de yer aldı.",
+      "why": "Uzun Çarşı'daki kebap ve baklava salonu; alinazik, lahmacun ve baklava için öneriliyor. 2026'da Alp Yollarda ve Oğuz Yenihayat'ın Gaziantep bölümlerinde de yer aldı.",
       "ids": {
         "osm": "node/3485983758"
       },
@@ -788,13 +788,13 @@
         "oggusto",
         "yolcu360 blog"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "27-elmacipazari-gulluoglu",
       "name": "Tarihi Elmacıpazarı Güllüoğlu Baklava",
       "district": "Şahinbey",
-      "address": "Alaybey Mahallesi, Elmacı Çıkmazı No:4",
+      "address": "Karatarla Mahallesi, Elmacı Çıkmazı No:4/A",
       "lat": 37.06126,
       "lon": 37.38674,
       "role": "yeme-icme",
@@ -814,13 +814,13 @@
         "oggusto",
         "Gaziantep Büyükşehir Belediyesi Coğrafi İşaret Portalı"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "27-metanet-lokantasi",
       "name": "Metanet Lokantası",
       "district": "Şahinbey",
-      "address": "Kozluca Mahallesi, Tabakhane",
+      "address": "Kozluca Mahallesi No:11, Tabakhane",
       "lat": 37.06092,
       "lon": 37.38825,
       "role": "yeme-icme",
@@ -842,13 +842,13 @@
         "yolcu360 blog",
         "Posta"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "27-katmerci-zekeriya-usta",
       "name": "Katmerci Zekeriya Usta",
       "district": "Şahinbey",
-      "address": "Alaybey Mahallesi, Bay Hilmi Geçidi No:16/C-D",
+      "address": "Bay Hilmi Geçidi No:16/C-D (Körükçü Sokak)",
       "lat": 37.06235,
       "lon": 37.38273,
       "role": "yeme-icme",
@@ -869,7 +869,7 @@
         "yolcu360 blog",
         "Posta"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "27-tahmis-kahvesi",

@@ -91,7 +91,7 @@
       "lon": 38.78495,
       "hook": "Göl kıyısındaki gezintiye bir Osmanlı medresesi ve şadırvanlı bir avlu ekler.",
       "priority": "vakit-varsa",
-      "why": "Rakka valisi Rıdvan Ahmed Paşa'nın 1736'da Balıklıgöl kıyısına yaptırdığı cami, revaklı avlusu, şadırvanı ve U biçimli medresesiyle gölün en çok fotoğraflanan yapısıdır; cephesi suya yansır.",
+      "why": "Rakka valisi Rıdvan Ahmed Paşa'nın 1736'da Balıklıgöl kıyısına yaptırdığı caminin revaklı avlusu, şadırvanı ve U biçimli medresesi vardır; cephesi suya yansır.",
       "ids": {
         "osm": "way/193065801",
         "wikidata": "Q106192196"
@@ -102,7 +102,7 @@
         "NTV",
         "OpenStreetMap"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "63-gumruk-hani",
@@ -165,6 +165,8 @@
       "hook": "Selden sonra on bir ay bakımda kaldı, Şubat 2024'te yeniden açıldı.",
       "priority": "vakit-varsa",
       "why": "2007-2009 kazılarında çıkan Roma dönemi villa mozaikleri, 82 metre çaplı bir kubbenin altında bulundukları yerde sergilenir. Aslan ve leopar avlayan Amazon kraliçeleri ile Akhilleus'un hayatını anlatan panolar en bilinenleridir.",
+      "fee": "ucretli",
+      "museumCard": true,
       "ids": {
         "osm": "way/193118073",
         "wikidata": "Q109520896"
@@ -175,7 +177,8 @@
         "goturkiye.com",
         "OpenStreetMap",
         "YouTube: Alp Yollarda",
-        "Urfanatik"
+        "Urfanatik",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -188,7 +191,7 @@
       "lon": 39.03093,
       "hook": "Caminin 25 kapısı sayılır; at nalı biçimli olanı kalıntılar arasında seçilir.",
       "priority": "vakit-varsa",
-      "why": "Şehrin yaklaşık 40 km güneydoğusundaki Harran'da Emevi halifesi II. Mervan'ın 744-750 arasında yaptırdığı Ulu Camii'nin 33 metrelik minaresi ve tuğla kalesi ayaktadır. 2000'den beri UNESCO geçici listesinde. Bakanlığın ücret tablosunda kapalı görünüyor. Gitmeden bakılmalı.",
+      "why": "Şehrin yaklaşık 40 km güneydoğusundaki Harran'da Emevi halifesi II. Mervan'ın 744-750 arasında yaptırdığı Ulu Camii'nin 33 metrelik minaresiyle kentin tuğla kalesi ayaktadır. 2000'den beri UNESCO geçici listesinde. Bakanlığın ücret tablosunda kapalı görünüyor. Gitmeden bakılmalı.",
       "sources": [
         "Wikipedia (en)",
         "Anadolu Ajansı (haberler.com)",
@@ -198,7 +201,7 @@
         "DÖSİMM Müze ve Ören Yeri Ücretleri",
         "Daily Sabah"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "63-harran-kumbet-evleri",
@@ -288,7 +291,7 @@
       "lon": 37.86869,
       "hook": "Tekne turu yaklaşık bir buçuk saat sürer.",
       "priority": "vakit-varsa",
-      "why": "Birecik Barajı'nın 2000'de doldurduğu Fırat kıyısındaki ilçenin alt mahalleleri su altında kaldı. Halfeti iskelesinden kalkan teknelerle minaresi sudan çıkan Savaşan köyü gezilir; 2025'te 950 bini aşkın ziyaretçi geldi. Su düşükken teknelere bakılmalı.",
+      "why": "Birecik Barajı'nın 2000'de doldurduğu Fırat kıyısındaki ilçenin alt mahalleleri su altında kaldı. Halfeti iskelesinden kalkan teknelerle minaresi sudan çıkan Savaşan köyü gezilir; 2025'te 950 bini aşkın ziyaretçi geldi. Su düşükken teknelerin kalkıp kalkmadığı sorulmalı.",
       "sources": [
         "Habertürk",
         "Hürriyet Daily News",
@@ -297,7 +300,7 @@
         "OpenStreetMap",
         "hohhoyyt"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     }
   ],
   "foods": [
@@ -690,7 +693,7 @@
       "registrationType": "menşe",
       "hook": "Yumuşak etli ve az çekirdeklidir; yörenin kebabı da söğürmesi de bununla yapılır.",
       "priority": "vakit-varsa",
-      "description": "Birecik'te Fırat kıyısındaki alüvyonlu topraklarda yetişen, 25-30 cm boyunda, ince kabuklu ve az çekirdekli mor patlıcan. Yaz boyunca toplanır; patlıcan kebabının asıl malzemesidir.",
+      "description": "Birecik'te Fırat kıyısındaki alüvyonlu topraklarda yetişen, 25-30 cm boyunda, ince kabuklu ve az çekirdekli mor patlıcan. Temmuz sonundan ekim sonuna kadar toplanır; patlıcan kebabının asıl malzemesidir.",
       "origin": "Birecik'in güneyindeki Fırat kıyısında, en çok Mezra Mahallesi'nde ve ev bahçelerinde uzun süredir yetiştirilen tek bir yerel çeşittir.",
       "whenEaten": "Hasat temmuz sonunda başlar, ekim sonuna kadar 7-10 günde bir yinelenir.",
       "howEaten": "Patlıcanlı kebaba girer; közlenip kıymalı söğürme de yapılır.",
@@ -713,7 +716,7 @@
         "Posta",
         "Küçük Oteller"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "63-siverek-tavasi",

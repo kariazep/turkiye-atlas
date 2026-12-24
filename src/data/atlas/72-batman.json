@@ -21,7 +21,7 @@
       "lon": 41.40889,
       "hook": "Bir kısmı baraj suyunda kaldı; gezilen üst bölümün gün batımı manzarası övülür.",
       "priority": "mutlaka",
-      "why": "Dicle'ye bakan yüksek kaya kütlesinin üstündeki kalede Ulu Cami ve Büyük Saray kalıntıları bulunur. 2012'den beri kapalı olan kale 2021'de yeniden açıldı; 2025 sonunda yamaçtaki 10 kaya oyma mağara onarılıp gezilir hâle getirildi.",
+      "why": "Dicle'ye bakan yüksek kaya kütlesinin üstündeki kalede Ulu Cami ve Büyük Saray kalıntıları bulunur. 2012'den beri kapalı olan kale 2021'de yeniden açıldı; 2025 sonunda 10 kaya oyma mağara onarılıp gezilir hâle getirildi.",
       "fee": "ucretli",
       "museumCard": true,
       "ids": {
@@ -36,7 +36,7 @@
         "OpenStreetMap",
         "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "72-hasankeyf-muzesi",
@@ -69,7 +69,7 @@
       "lon": 41.42267,
       "hook": "Dış duvarında kûfi yazıyla Allah, Muhammed, Ahmet ve Ali adları okunur.",
       "priority": "vakit-varsa",
-      "why": "Uzun Hasan'ın 1473 Otlukbeli Savaşı'nda ölen oğlu Zeynel Bey için yapılan, dışı yuvarlak, içi sekizgen, sırlı tuğla ve çinili kümbet. Orta Asya geleneğindeki planıyla Anadolu'da eşsiz sayılır; 1.100 tonluk yapı 2017'de yeni yerine taşındı.",
+      "why": "Uzun Hasan'ın 1473 Otlukbeli Savaşı'nda ölen oğlu Zeynel Bey için yapılan, dışı yuvarlak, içi sekizgen, sırlı tuğla ve çinili kümbet. Orta Asya geleneğindeki planıyla Anadolu'daki tek örnek sayılır; 1.100 tonluk yapı 2017'de yeni yerine taşındı.",
       "ids": {
         "osm": "way/620821090",
         "wikidata": "Q31192398"
@@ -523,7 +523,7 @@
       "registrationType": null,
       "hook": "Tanıtımını yürüten dernek, onun yalnızca Batman'da yenebileceğini söyler.",
       "priority": "vakit-varsa",
-      "description": "Kuzu zırh kıymasıyla yöresel domates, patlıcan, biber ve Kozluk mantarından hazırlanıp kendine özgü sosla sunulan kebap; 1998'den beri Batman lokantalarında yapılır, tescil çalışması 2026'da başladı.",
+      "description": "Kuzu zırh kıymasıyla yöresel domates, patlıcan, biber ve Kozluk mantarından hazırlanıp kendine özgü sosla sunulan kebap.",
       "ingredients": [
         "Kuzu etinden zırh kıyması",
         "Domates",
@@ -574,7 +574,7 @@
       "registrationType": null,
       "hook": "Yarması ve nohudu zerdeçallı suda haşlanır, sofraya soğuk gelir.",
       "priority": "vakit-varsa",
-      "description": "Haşlanmış yarma, nohut ve buğdayın ayran ve süzme yoğurtla karıştırılıp nane, kişniş ve pul biberle tatlandırıldığı, soğuk yenen yaz çorbası.",
+      "description": "Haşlanmış mısır yarması, nohut ve buğdayın ayran ve süzme yoğurtla karıştırılıp nane, kişniş ve pul biberle tatlandırıldığı, soğuk yenen yaz çorbası.",
       "ingredients": [
         "Ayran",
         "Süzme yoğurt",

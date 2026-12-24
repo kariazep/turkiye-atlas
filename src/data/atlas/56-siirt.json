@@ -20,7 +20,7 @@
       "lon": 41.97244,
       "hook": "Derin kanyon yalnızca tepeden değil, tekne turuyla sudan da izlenir.",
       "priority": "mutlaka",
-      "why": "Botan Çayı'nın kentin hemen güneyinde açtığı derin vadi 2019'da Türkiye'nin 45. millî parkı oldu. Merkez, Tillo ve Eruh'a yayılan yaklaşık 29 km'lik parkurda yürüyüş, rafting ve yamaç paraşütü yapılabiliyor.",
+      "why": "Botan Çayı'nın kentin hemen güneyinde açtığı derin vadi 2019'da Türkiye'nin 45. millî parkı oldu. Merkez, Tillo ve Eruh'a yayılan yaklaşık 29 km'lik parkurda yürüyüş, rafting ve yamaç paraşütü yapılabiliyor. Yazın ormanlara giriş yasaklanabilir; gitmeden sorulmalı.",
       "ids": {
         "osm": "relation/11201845",
         "wikidata": "Q85969042"
@@ -32,9 +32,10 @@
         "OpenStreetMap",
         "Wikidata",
         "YouTube: Alp Yollarda",
-        "DHA"
+        "DHA",
+        "Karar"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "56-rasil-hacar",
@@ -45,7 +46,7 @@
       "lon": 41.95248,
       "hook": "Botan Çayı'na yaklaşık 350 metre yüksekten bakar; yanındaki Taşbaşı Mağarası ücretsizdir.",
       "priority": "vakit-varsa",
-      "why": "Kent merkezine yaklaşık 4 km uzaklıktaki kayalık tepeden Botan Vadisi ve çayı yukarıdan izlenir. Yanında içi gezilebilen Taşbaşı Mağarası ve gençlerin iki kaya arasında atladığı atlama taşı var; alan 2019'da yenilendi.",
+      "why": "Kent merkezine yaklaşık 4 km uzaklıktaki kayalık tepeden Botan Vadisi ve çayı yukarıdan izlenir. Yanında içi gezilebilen Taşbaşı Mağarası var; alan 2019'da yenilendi. Kayaların kenarına yaklaşılmamalı; gençlerin iki kaya arasında atladığı nokta düşme tehlikesi taşır.",
       "sources": [
         "Küre Ansiklopedi",
         "Habertürk",
@@ -53,7 +54,7 @@
         "OpenStreetMap",
         "YouTube: Alp Yollarda"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "56-ismail-fakirullah-turbesi",
@@ -90,7 +91,7 @@
       "lon": 42.04198,
       "hook": "Kaleye aynı anda en çok 30 kişi alınır; terasında 1,30 metrelik çelik korkuluk vardır.",
       "priority": "vakit-varsa",
-      "why": "Tillo'nun doğusundaki tepede onarılıp ziyarete açılan kalenin cam zeminli seyir terasından ilçe ve çevresindeki vadiler görülür. Bir gezi rehberi her gün 09.00-17.00 arası ücretsiz açık olduğunu yazıyor.",
+      "why": "Tillo'nun doğusundaki tepede onarılıp ziyarete açılan kalenin cam zeminli seyir terasından ilçe ve çevresindeki vadiler görülür. Gitmeden bakılmalı.",
       "ids": {
         "osm": "node/4829465690"
       },
@@ -100,7 +101,7 @@
         "OpenStreetMap",
         "YouTube: Alp Yollarda"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "56-siirt-ulu-camii",
@@ -445,7 +446,7 @@
       "registrationType": "mahreç",
       "hook": "Yabani bıttım ve menengiç ağaçlarına aşı yapılarak yetiştirilir.",
       "priority": "vakit-varsa",
-      "description": "Antep fıstığı türünün Siirt çeşidinden elde edilen, kırmızımsı turuncu kabuklu iri fıstık; yüz tanesi 125-155 g gelir ve çoğunlukla kavrulup çerez olarak yenir. Tescilin coğrafi sınırı komşu beş ili de kapsar.",
+      "description": "Antep fıstığı türünün Siirt çeşidinden elde edilen, kırmızımsı turuncu kabuklu iri fıstık; yüz tanesi 125-155 g gelir ve çoğunlukla kavrulup çerez olarak yenir. Tescilin coğrafi sınırı Siirt dışında beş ili daha kapsar.",
       "origin": "Tescil belgesine göre 1900'lerin başında yöredeki bıttım ve menengiç ağaçları, İran'dan kervanlarla gelen aşı kalemleriyle aşılanır; yöre insanı fıstığı ilk kez böyle tanır.",
       "howEaten": "Tuzlu suda 5-10 dakika bekletilip kavrulur; en yaygın yenişi kavrulmuş ve tuzlu olanıdır.",
       "registration": {
@@ -463,7 +464,7 @@
         "YouTube: Alp Yollarda",
         "NTV"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "56-zivzik-nari",
@@ -515,7 +516,7 @@
       "registrationType": "menşe",
       "hook": "Karakovandan alınanı amber, petekli olanı açık amber rengindedir.",
       "priority": "vakit-varsa",
-      "description": "Pervari'nin dağ eteklerindeki ve yaylalarındaki yonca, adaçayı, kekik gibi bitkilerden toplanan nektarla yapılan koyu kıvamlı bal; karakovan, petekli ve süzme olarak satılır. 2025'te AB tescili için başvuru hazırlandı.",
+      "description": "Pervari'nin dağ eteklerindeki ve yaylalarındaki yonca, adaçayı, kekik gibi bitkilerden toplanan nektarla yapılan koyu kıvamlı bal; karakovan, petekli ve süzme olarak satılır.",
       "origin": "Üretim yerlerinden Çemikari Yaylası, Herekol Dağı'nın eteğinde 2.047 metre yükseltidedir.",
       "variants": "Tescil belgesi üç çeşit sayar: karakovan, petekli ve süzme.",
       "registration": {
@@ -539,7 +540,7 @@
         "enuygun",
         "goturkiye.com"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "56-siirt-koyun-peyniri",
