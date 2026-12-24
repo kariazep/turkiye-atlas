@@ -19,7 +19,8 @@
     "check:offline": "node scripts/check-offline.mjs",
     "coverage": "node scripts/coverage.ts",
     "check:monthly": "node scripts/kontrol/run.mjs",
-    "match:osm": "node scripts/match-osm.ts"
+    "match:osm": "node scripts/match-osm.ts",
+    "apply:lists": "node scripts/apply-lists.ts"
   },
   "dependencies": {
     "@capacitor/android": "9.2.0",
