@@ -3,11 +3,13 @@ import { execFile } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { deflateRawSync } from 'node:zlib';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { getSourceRegistry } from '../../src/data/sources.ts';
 import { fakeClock } from './fakeClock.testHelper.mjs';
 import { REPOSITORY, TOKEN, botIssue, startFakeGitHub } from './fakeGitHub.testHelper.mjs';
 import { fakeOverpass, osmElement } from './fakeOverpass.testHelper.mjs';
+import { pickIssues } from './github.mjs';
 import { resolveMode, runIssueCommand } from './issue-command.mjs';
 import { issueBody, tickedMarks } from './issue.mjs';
 import { runMonthlyCheck } from './run.mjs';
@@ -40,12 +42,19 @@ async function read(env) {
   const lines = await step(['read', '--state', path], env);
   return { input: JSON.parse(readFileSync(path, 'utf8')), lines };
 }
-function save(result) {
-  const path = join(dir, `sonuc-${(files += 1)}.json`);
-  writeFileSync(path, JSON.stringify(result));
+function save(data) {
+  const path = join(dir, `veri-${(files += 1)}.json`);
+  writeFileSync(path, JSON.stringify(data));
   return path;
 }
-const write = (result, env) => step(['write', '--result', save(result)], env);
+// Okuma adımının sunucunun şimdiki hâlinde göreceği konu.
+function issueNow() {
+  const { open, closed } = pickIssues(server?.issues ?? []);
+  const issue = open ?? closed;
+  return issue === null ? null : { number: issue.number, open: open !== null };
+}
+const writeArgs = (result, issue = issueNow()) => ['write', '--state', save({ state: null, checked: [], issue }), '--result', save(result)];
+const write = (result, env) => step(writeArgs(result), env);
 
 const OSM = osmFinding();
 const LINK = linkFinding();
@@ -78,7 +87,7 @@ describe('konuyu okuma', () => {
     const body = tick(issueBody(RESULT), OSM);
     server = await startFakeGitHub({ issues: [botIssue(4, { body }), botIssue(5, { state: 'closed', body: 'eski' })] });
     const { input, lines } = await read();
-    expect(input).toEqual({ state: findStateLine(body), checked: [shortKey(OSM.key)] });
+    expect(input).toEqual({ state: findStateLine(body), checked: [shortKey(OSM.key)], issue: { number: 4, open: true } });
     expect(lines).toEqual(['Önceki durum okundu; işaretli kutu: 1']);
     expect(server.writes()).toEqual([]);
     // Yorumlar okunmaz.
@@ -89,12 +98,12 @@ describe('konuyu okuma', () => {
     const body = tick(issueBody(RESULT), LINK);
     const closed = (number, text) => botIssue(number, { state: 'closed', body: text });
     server = await startFakeGitHub({ issues: [closed(2, 'eski'), closed(7, body), botIssue(8, { body: 'başkasının', user: { login: 'biri', type: 'User' } })] });
-    expect((await read()).input).toEqual({ state: findStateLine(body), checked: [shortKey(LINK.key)] });
+    expect((await read()).input).toEqual({ state: findStateLine(body), checked: [shortKey(LINK.key)], issue: { number: 7, open: false } });
   });
 
   it('konu yoksa boş durumla başlar', async () => {
     server = await startFakeGitHub();
-    expect(await read()).toEqual({ input: { state: null, checked: [] }, lines: ['Önceki durum yok; işaretli kutu: 0'] });
+    expect(await read()).toEqual({ input: { state: null, checked: [], issue: null }, lines: ['Önceki durum yok; işaretli kutu: 0'] });
   });
 
   it('deneme kipinde de durumu okur', async () => {
@@ -191,7 +200,7 @@ describe('konuyu yazma', () => {
     server = await startFakeGitHub({ issues: [botIssue(6)], fail: () => failure });
     // Süre dolması beklenmez: sahte sunucu isteği yanıtsız bırakır, istek kısa sınırla kesilir.
     const fetchImpl = (url, init) => fetch(url, { ...init, signal: AbortSignal.timeout(200) });
-    const run = runIssueCommand(['write', '--result', save(RESULT)], { env: { ...ENV, GITHUB_API_URL: server.apiUrl }, fetchImpl, log: () => {} });
+    const run = runIssueCommand(writeArgs(RESULT), { env: { ...ENV, GITHUB_API_URL: server.apiUrl }, fetchImpl, log: () => {} });
     await expect(run).rejects.toThrow(failure === 'timeout' ? 'süre doldu' : String(failure));
     expect(server.writes()).toEqual([]);
   });
@@ -207,6 +216,44 @@ describe('konuyu yazma', () => {
     server = await startFakeGitHub({ issues: [botIssue(6, { body: tick(issueBody(RESULT), LINK) })] });
     await write(RESULT);
     expect(tickedMarks(server.issues[0].body)).toEqual(new Set([shortKey(LINK.key)]));
+  });
+});
+
+describe('okuma ile yazma arasında değişen konu', () => {
+  const body = issueBody(RESULT);
+  const closed = (number, text = body) => botIssue(number, { state: 'closed', body: text });
+
+  it.each([
+    ['okunmamış açık konu var', null, [botIssue(6, { body })], 'okunan: yok, şimdi: açık #6'],
+    ['kapalıdan okundu, şimdi açık konu var', { number: 5, open: false }, [closed(5), botIssue(6, { body })], 'okunan: kapalı #5, şimdi: açık #6'],
+    ['kapalı konu yeniden açılmış', { number: 5, open: false }, [botIssue(5, { body })], 'okunan: kapalı #5, şimdi: açık #5'],
+    ['okunmamış kapalı konu var', null, [closed(5)], 'okunan: yok, şimdi: kapalı #5'],
+    ['okunan açık konu kapatılmış', { number: 6, open: true }, [closed(6)], 'okunan: açık #6, şimdi: kapalı #6'],
+    ['okunan açık konu listede yok', { number: 6, open: true }, [], 'okunan: açık #6, şimdi: yok'],
+    ['okunan açık konunun yerinde başkası var', { number: 6, open: true }, [closed(6), botIssue(7, { body: 'boş' })], 'okunan: açık #6, şimdi: açık #7'],
+  ])('%s: hiçbir şey yazılmaz, çalışma ne yapılacağını söyleyerek durur', async (_, issue, issues, what) => {
+    server = await startFakeGitHub({ issues });
+    await expect(step(writeArgs(RESULT, issue))).rejects.toThrow(
+      `Konu, önceki durum okunduktan sonra değişti (${what}). Hiçbir şey yazılmadı. Çalışmayı yeniden başlat: durum baştan okunur.`,
+    );
+    expect(server.writes()).toEqual([]);
+  });
+
+  it.each([
+    ['okunmamış açık konuda durum satırı yoksa ona yazılır', null, [botIssue(6, { body: 'elle silinmiş' })], 6],
+    ['okunan kapalı konu artık yoksa yenisi açılır', { number: 5, open: false }, [], 1],
+  ])('kaybolacak bir durum yoksa yazılır: %s', async (_, issue, issues, number) => {
+    server = await startFakeGitHub({ issues });
+    await step(writeArgs(RESULT, issue));
+    expect(server.comments.map((comment) => comment.number)).toEqual([number]);
+  });
+
+  it.each([undefined, 6, { number: '6', open: true }, { number: 6 }])('okunan konu durum dosyasında yazmıyorsa (%j) GitHub’a istek gitmez', async (issue) => {
+    server = await startFakeGitHub();
+    // writeArgs undefined için sunucudaki konuyu yazardı.
+    const args = ['write', '--state', save({ state: null, checked: [], issue }), '--result', save(RESULT)];
+    await expect(step(args)).rejects.toThrow('--state dosyasında okunan konu yazmıyor');
+    expect(server.calls).toEqual([]);
   });
 });
 
@@ -292,8 +339,8 @@ describe('komut', () => {
     const env = { GITHUB_API_URL: server.apiUrl };
     const reading = await run(['read', '--state', path], env);
     expect(reading).toMatchObject({ code: 0, stderr: '' });
-    expect(readFileSync(path, 'utf8')).toBe('{"state":null,"checked":[]}\n');
-    const writing = await run(['write', '--result', save(RESULT)], env);
+    expect(readFileSync(path, 'utf8')).toBe('{"state":null,"checked":[],"issue":null}\n');
+    const writing = await run(['write', '--state', path, '--result', save(RESULT)], env);
     expect(writing).toMatchObject({ code: 0, stderr: '', stdout: 'Konu açıldı: #1\nAyın yorumu yazıldı.\n' });
     expect(server.calls.every(({ headers }) => headers.authorization === `Bearer ${TOKEN}`)).toBe(true);
     expect(server.calls.map(({ payload }) => JSON.stringify(payload ?? null)).join()).not.toContain(TOKEN);
@@ -305,8 +352,20 @@ describe('komut', () => {
     expect(failed).toEqual({ code: 1, stdout: '', stderr: '::error title=Aylık kontrol::GitHub isteği başarısız: GET depo → 403\n' });
   });
 
+  it('hatanın metni günlükte yeni satır açamaz', async () => {
+    const failed = await run(['summary', '--result', 'yok\n::error::sahte\u2028x.json']);
+    expect(failed.code).toBe(1);
+    expect(failed.stderr).toMatch(/^::error title=Aylık kontrol::[^\n\u2028]*yok ::error::sahte x\.json[^\n\u2028]*\n$/);
+  });
+
+  it('yazma adımı sonuç dosyasını da ister', async () => {
+    server = await startFakeGitHub();
+    await expect(step(['write', '--state', save({ state: null, checked: [], issue: null })])).rejects.toThrow('--result verilmeli');
+    expect(server.calls).toEqual([]);
+  });
+
   it.each([
-    [['write'], '--result verilmeli'],
+    [['write'], '--state verilmeli'],
     [['read'], '--state verilmeli'],
     [['baska'], 'Adım mode, read, summary, write ya da check olmalı'],
     [[], 'Adım mode, read, summary, write ya da check olmalı'],
@@ -325,8 +384,9 @@ describe('aydan aya, bütün adımlar', () => {
   const [DEAD] = [...getSourceRegistry().values()].flatMap(({ url }) => url ?? []);
   const ROW = 'Harput Kalesi';
 
-  // İş akışının bir çalışması: oku, denetle, özetle, yaz. tags: kalenin haritadaki etiketleri; dead: DEAD'in durum kodu.
-  async function month(day, { tags = {}, dead = 200, mode = 'yaz' } = {}) {
+  // İş akışının bir çalışması: oku, denetle, özetle, yaz. tags: kalenin haritadaki etiketleri; dead: DEAD'in durum kodu;
+  // between: yazma adımından önce olan biten.
+  async function month(day, { tags = {}, dead = 200, mode = 'yaz', between = () => {} } = {}) {
     const out = mkdtempSync(join(dir, 'ay-'));
     const candidatesPath = join(out, 'kimlik.json');
     writeFileSync(candidatesPath, JSON.stringify({ records: [CASTLE, ...FILLER] }));
@@ -338,7 +398,8 @@ describe('aydan aya, bütün adımlar', () => {
     await run(runMonthlyCheck(['--out', out, '--state', join(out, 'durum.json')], { clock, fetchImpl: overpass.fetchImpl, request, candidatesPath, log: () => {} }));
     const result = join(out, 'sonuc.json');
     const [summary] = await step(['summary', '--result', result], env);
-    await step(['write', '--result', result], env);
+    between();
+    await step(['write', '--state', join(out, 'durum.json'), '--result', result], env);
     return { summary, body: server.issues.at(-1)?.body };
   }
   const tickRow = (text) => {
@@ -383,6 +444,52 @@ describe('aydan aya, bütün adımlar', () => {
       [2, 'Nisan 2027: yeni 0, düzelen 1, süren 0.'],
       [2, 'Mayıs 2027: yeni 1, düzelen 0, süren 0.'],
     ]);
+  });
+
+  it('denetimler sürerken kapatılan konu çalışmayı durdurur; yeniden başlatılınca durum kapalı konudan okunur, yenisi açılır', async () => {
+    server = await startFakeGitHub();
+    await month('2027-02-03', { tags: { disused: 'yes' } });
+    tickRow(ROW);
+    const close = () => {
+      server.issues[0].state = 'closed';
+    };
+    await expect(month('2027-03-03', { tags: { disused: 'yes' }, between: close })).rejects.toThrow('Çalışmayı yeniden başlat');
+    expect(server.issues).toHaveLength(1);
+    expect(server.comments).toHaveLength(1);
+
+    const again = await month('2027-03-03', { tags: { disused: 'yes' } });
+    expect(server.issues).toHaveLength(2);
+    expect(counts(again.body)).toBe('Bu ay yeni 0 bulgu · düzelen 0 · geçen aydan süren 0 · baktıkların 1');
+    expect(server.comments.map(({ number }) => number)).toEqual([1, 2]);
+  });
+
+  it('GitHub okumada yanlışlıkla boş liste verirse “baktım” ezilmez', async () => {
+    server = await startFakeGitHub();
+    await month('2027-02-03', { tags: { disused: 'yes' } });
+    tickRow(ROW);
+    const before = structuredClone(server.issues);
+    server.fail = ({ path }) => (path === '/issues' ? '[]' : undefined);
+    const between = () => {
+      server.fail = () => undefined;
+    };
+    await expect(month('2027-03-03', { tags: { disused: 'yes' }, between })).rejects.toThrow('okunan: yok, şimdi: açık #1');
+    expect(server.issues).toEqual(before);
+  });
+
+  it('elle bozulmuş durum satırı bir sonraki çalışmayı düşürmez: sıfırdan başlar, işaretler uygulanır, satır yenilenir', async () => {
+    server = await startFakeGitHub();
+    await month('2027-02-03', { tags: { disused: 'yes' } });
+    tickRow(ROW);
+    // Biçimi doğru, metresi olmayan bir kayma.
+    const rows = ['2027-02', '2027-02', [[`osm|moved|${CASTLE.key}`, '2027-02', 0, 0, 0]], []];
+    const [issue] = server.issues;
+    issue.body = issue.body.replace(findStateLine(issue.body), `<!-- aylik-kontrol-durum:1 ${deflateRawSync(JSON.stringify(rows)).toString('base64')} -->`);
+    const march = await month('2027-03-03', { tags: { disused: 'yes' } });
+    expect(march.summary).toContain('durum satırı okunamadı, kontrol sıfırdan başladı');
+    expect(counts(march.body)).toBe('Bu ay yeni 0 bulgu · düzelen 0 · geçen aydan süren 0 · baktıkların 1');
+    const april = await month('2027-04-03', { tags: { disused: 'yes' } });
+    expect(april.summary).not.toContain('sıfırdan');
+    expect(counts(april.body)).toBe(counts(march.body));
   });
 
   it('aynı ay ikinci çalışma gövdeyi yeniler, ikinci yorum yazmaz; deneme hiçbir şeyi değiştirmez', async () => {

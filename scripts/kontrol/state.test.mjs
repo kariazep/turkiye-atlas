@@ -54,10 +54,33 @@ describe('durum satırı', () => {
     ['http olmayan adres', [null, null, [], [['javascript:alert(1)', '2027-01-03', 404, 0]]]],
     ['satır taşıyan adres', [null, null, [['links|gone|https://a.example/ <!--', '2027-01', 0, 0, 0]], []]],
     ['bozuk ay', ['2027-13', null, [], []]],
-    ['yinelenen bulgu', [null, null, [[MOVED, '2027-01', 0, 0, 0], [MOVED, '2027-01', 0, 0, 0]], []]],
+    ['yinelenen bulgu', [null, null, [[MOVED, '2027-01', 0, 0, 350], [MOVED, '2027-01', 0, 0, 350]], []]],
     ['tanınmayan kod', [null, null, [], [['https://a.example/', '2027-01-03', 'metin', 0]]]],
   ])('elle değiştirilmiş durum (%s) bozuk sayılır', (_, rows) => {
     expect(readStateLine(pack(rows)).reset).toBe('broken');
+  });
+
+  // Biçimi doğru ama alanları birbirini tutmayan satır: kabul edilseydi bulgunun cümlesi kurulamazdı.
+  const GONE_ROW = ['https://a.example/sayfa?x=1', '2027-01-03', 404, 1];
+  it.each([
+    ['kaymanın metresi yok', [[MOVED, '2027-01', 0, 0, 0]], []],
+    ['kaymanın metresi eşiği aşmıyor', [[MOVED, '2027-01', 0, 0, 200]], []],
+    ['düzelen kaymanın metresi yok', [[MOVED, '2027-01', '2027-02', 0, 0]], []],
+    ['kayma olmayan bulguda metre var', [[CLOSED, '2027-01', 0, 0, 350]], []],
+    ['süren bağlantı bulgusunun adresi yok', [[LINK, '2027-01', 0, 0, 0]], []],
+    ['bakılan bağlantı bulgusunun adresi yok', [[LINK, '2027-01', 0, 1, 0]], []],
+    ['bağlantı bulgusunun adresi hâlâ bekliyor', [[LINK, '2027-01', 0, 0, 0]], [[...GONE_ROW.slice(0, 3), 0]]],
+    ['bağlantı bulgusunun yalnızca başka adresi var', [[LINK, '2027-01', 0, 0, 0]], [['https://a.example/', ...GONE_ROW.slice(1)]]],
+  ])('içeriği tutarsız durum (%s) bozuk sayılır', (_, findings, gone) => {
+    expect(readStateLine(pack(['2027-02', null, findings, gone]))).toEqual({ state: emptyState(), reset: 'broken' });
+  });
+
+  it.each([
+    ['eşiği aşan kayma', [[MOVED, '2027-01', 0, 0, 201]], []],
+    ['iki ayda da açılmayan adresin bulgusu', [[LINK, '2027-01', 0, 1, 0]], [GONE_ROW]],
+    ['düzelen bağlantı bulgusunun adresi kalmaz', [[LINK, '2027-01', '2027-02', 0, 0]], []],
+  ])('tutarlı durum okunur: %s', (_, findings, gone) => {
+    expect(readStateLine(pack(['2027-02', null, findings, gone])).reset).toBeNull();
   });
 
   it('küçük satırdan açılan dev veri okunmaz', () => {
@@ -147,6 +170,37 @@ describe('bulgunun ömrü', () => {
 
   it('okunamayan ayda da geçen ay düzelen artık listelenmez', () => {
     expect(play(['2027-02', osm(CLOSED)], ['2027-03', {}], ['2027-04', { osm: null }]).at(-1)).toEqual({});
+  });
+
+  describe('artık izlenmeyen hedef', () => {
+    const OTHER = 'osm|missing|yer:23-baska';
+    const advance = (findings, { marks = [], ...current }) =>
+      advanceFindings({
+        findings,
+        marks: new Set(marks),
+        reset: null,
+        month: '2027-03',
+        current: { osm: [], links: [], shelf: [], ...current },
+        isTracked: (check, target) => !['osm yer:23-harput-kalesi', 'links https://a.example/sayfa?x=1', 'shelf mekan:23-a'].includes(`${check} ${target}`),
+      });
+    const entry = (key, extra = {}) => ({ key, since: '2027-02', fixed: null, checked: false, meters: null, ...extra });
+
+    it('eski bulgusu durumdan düşer, düzelen sayılmaz; izlenen hedefin kaybolan bulgusu düzelir', () => {
+      const before = [entry(CLOSED), entry(LINK, { checked: true }), entry(OTHER)];
+      expect(advance(before, {})).toEqual([entry(OTHER, { fixed: '2027-03' })]);
+    });
+
+    it('denetim o ay okunamadıysa ya da bulgu bu ay düzelmişse de düşer', () => {
+      expect(advance([entry(CLOSED), entry(OTHER)], { osm: null })).toEqual([entry(OTHER)]);
+      expect(advance([entry(CLOSED, { fixed: '2027-03' })], {})).toEqual([]);
+    });
+
+    it('raf ömrü satırının işareti, satırdan çıkan kayda karşın kalanları kapsar', () => {
+      const [a, b] = ['shelf|stale|mekan:23-a', 'shelf|stale|mekan:23-b'];
+      const before = [entry(a), entry(b)];
+      const [{ short }] = findingRows(before);
+      expect(advance(before, { marks: [short], shelf: [{ key: b }] })).toEqual([entry(b, { checked: true })]);
+    });
   });
 
   it('kaymanın metresi son okunan değerdir', () => {

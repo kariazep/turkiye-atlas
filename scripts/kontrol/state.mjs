@@ -6,7 +6,7 @@
 // Bulgu anahtarı "denetim|neden|hedef"tir: osm|closed:disused|yer:23-x, links|gone|https://…, shelf|stale|mekan:23-y.
 import { createHash } from 'node:crypto';
 import { deflateRawSync, inflateRawSync } from 'node:zlib';
-import { CLOSED_TAGS } from './osm.mjs';
+import { CLOSED_TAGS, MAX_SHIFT_M } from './osm.mjs';
 
 const VERSION = 1;
 const LINE_START = '<!-- aylik-kontrol-durum:';
@@ -66,6 +66,8 @@ const isAddress = (value) => typeof value === 'string' && WEB_ADDRESS.test(value
 const isKey = (value) =>
   typeof value === 'string' &&
   (RECORD_KEY.test(value) || (value.startsWith(LINK_KEY_START) && isAddress(value.slice(LINK_KEY_START.length))));
+// Metre yalnızca kaymada vardır ve bulgu sayılan eşiği aşar.
+const isMeters = (value, key) => Number.isInteger(value) && (parseFindingKey(key).reason === 'moved' ? value > MAX_SHIFT_M : value === 0);
 const isFinding = (row) =>
   Array.isArray(row) &&
   row.length === 5 &&
@@ -73,8 +75,7 @@ const isFinding = (row) =>
   isMonth(row[1]) &&
   (row[2] === 0 || isMonth(row[2])) &&
   isFlag(row[3]) &&
-  Number.isInteger(row[4]) &&
-  row[4] >= 0;
+  isMeters(row[4], row[0]);
 const isGone = (row) =>
   Array.isArray(row) &&
   row.length === 4 &&
@@ -86,9 +87,18 @@ const isGone = (row) =>
 const isListOf = (value, isRow) =>
   Array.isArray(value) && value.every(isRow) && new Set(value.map(([id]) => id)).size === value.length;
 
+// Süren bağlantı bulgusunun cümlesi, adresin iki ayda sayılmış satırındaki koddan kurulur; o satır yoksa durum tutarsızdır.
+function linksHaveRows(findings, gone) {
+  const confirmed = new Set(gone.filter((row) => row[3] === 1).map(([url]) => url));
+  return findings
+    .filter(([key, , fixed]) => fixed === 0 && key.startsWith(LINK_KEY_START))
+    .every(([key]) => confirmed.has(key.slice(LINK_KEY_START.length)));
+}
+
 /**
  * Satırı okur. Satır yoksa ('missing') ya da bozuksa ('broken') durum sıfırdan başlar ve reset bunu söyler; yoksa reset null.
- * Konuyu düzenleyebilen biri satırı değiştirebilir; bu yüzden her alan denetlenir, açılan boyut sınırlıdır.
+ * Konuyu düzenleyebilen biri satırı değiştirebilir; bu yüzden her alan ve alanların birbirini tuttuğu denetlenir, açılan boyut
+ * sınırlıdır. Kabul edilen durum konunun yazılmasını durdurmamalıdır: yoksa satır hiç yenilenmez, her çalışma yarıda kalırdı.
  */
 export function readStateLine(line) {
   if (line === null) return { state: emptyState(), reset: 'missing' };
@@ -104,7 +114,7 @@ export function readStateLine(line) {
   if (!Array.isArray(rows) || rows.length !== 4) return broken;
   const [month, commented, findings, gone] = rows;
   if (![month, commented].every((value) => value === null || isMonth(value))) return broken;
-  if (!isListOf(findings, isFinding) || !isListOf(gone, isGone)) return broken;
+  if (!isListOf(findings, isFinding) || !isListOf(gone, isGone) || !linksHaveRows(findings, gone)) return broken;
   return {
     state: {
       month,
@@ -155,14 +165,19 @@ const tick = (findings, marks) => {
  * Bulguların bu ayki hâli. current: denetim → bugünkü bulgular ({ key, meters? } listesi) ya da okunamadıysa null.
  * marks: gövdede işaretli kutuların kısa özetleri. Karşılaştırma önceki ayladır: aynı ay ikinci çalışma "yeni"yi "süren"e
  * çevirmez, düzeleni düşürmez. Okunamayan denetimin bulguları olduğu gibi kalır.
+ * isTracked(denetim, hedef): hedef hâlâ izleniyor mu. İzlenmeyen hedefe bakılmamıştır; bulgusu düzeldi diye yazılmaz, düşer.
  */
-export function advanceFindings({ findings, marks, reset, month, current }) {
+export function advanceFindings({ findings, marks, reset, month, current, isTracked = () => true }) {
   const found = new Map(
     Object.values(current).flatMap((list) => (list ?? []).map(({ key, meters = null }) => [key, meters])),
   );
   const isUnread = ({ key }) => current[parseFindingKey(key).check] === null;
-  // Geçmiş aylarda düzelenler listeden çıkar.
-  const previous = tick(findings, marks).filter(({ fixed }) => fixed === null || fixed === month);
+  // İşaretler önce uygulanır: il satırının kısa özeti, önceki listedeki bütün kayıtlardan kuruludur.
+  const previous = tick(findings, marks).filter(({ key, fixed }) => {
+    const { check, target } = parseFindingKey(key);
+    // Geçmiş aylarda düzelenler listeden çıkar.
+    return isTracked(check, target) && (fixed === null || fixed === month);
+  });
   const kept = previous.flatMap((entry) => {
     if (isUnread(entry)) return entry;
     if (found.has(entry.key)) return { ...entry, fixed: null, meters: found.get(entry.key) };

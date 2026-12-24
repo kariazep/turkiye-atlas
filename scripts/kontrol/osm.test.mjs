@@ -168,12 +168,16 @@ describe('OpenStreetMap okunamadığında', () => {
     expect(result).toMatchObject({ status: 'unread', reason: 'time-limit', answered: false, findings: [] });
   });
 
-  it('sunucunun metni günlükte yeni satır açamaz', async () => {
+  it.each([
+    ['hata sayfası', { status: 504, body: '<p>Error: ##[error]SUNUCU METNİ</p>' }, 'HTTP 504'],
+    ['yarım yanıt', { body: '{"elements": [{"tags": {"name": "SUNUCU METNİ' }, 'yanıt JSON değil'],
+    ['yarıda kalan sorgu', { body: { elements: [], remark: 'runtime error: SUNUCU METNİ\n::error::sahte' } }, 'sorgu yarıda kaldı'],
+    ['not', { body: { elements: [], remark: 'SUNUCU METNİ\n::error::sahte' } }, 'yanıtta not var'],
+  ])('sunucunun metni günlüğe girmez, nedeni sabit sözle yazar: %s', async (_, answer, reason) => {
     const lines = [];
-    const remark = 'uyarı\n::error::sahte';
-    await run(rows, elements, { answer: () => ({ body: { elements, remark } }), log: (line) => lines.push(line) });
-    expect(lines.some((line) => line.includes('::error::'))).toBe(true);
-    expect(lines.join('')).not.toMatch(/[\r\n]/);
+    await run(rows, elements, { answer: () => answer, log: (line) => lines.push(line) });
+    expect(lines.some((line) => line.includes(reason))).toBe(true);
+    expect(lines.join('\n')).not.toMatch(/SUNUCU|##|::/);
   });
 });
 

@@ -2,7 +2,8 @@
 // açılmayan kaynak adresi, raf ömrü dolan kayıt. Depodaki dosyaları yalnızca okur; tek çıktısı <klasör>/sonuc.json'dır.
 // Kullanım: npm run check:monthly -- --out <klasör> --state <dosya>
 //   --state: { "state": "<!-- aylik-kontrol-durum:… -->" | null, "checked": ["<kısa özet>", …] }
-//   state: konunun gövdesindeki durum satırı (yoksa null); checked: işaretli kutuların kısa özetleri.
+//   state: konunun gövdesindeki durum satırı (yoksa null); checked: işaretli kutuların kısa özetleri. Dosyada okuma adımının
+//   yazma adımına bıraktığı bir alan daha olabilir (issue); burada kullanılmaz.
 // Okunamayan denetim hata değildir, sonuçta yazar; çıkış kodu yalnızca betik ya da girdi hatasında 1'dir.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';

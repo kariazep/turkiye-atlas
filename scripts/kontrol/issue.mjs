@@ -109,18 +109,17 @@ function sentenceOf(finding) {
 // Bulgunun kalın yazılan adı, yanındaki kısa bilgi ve alt satırı.
 const DESCRIBE = {
   osm(finding) {
-    const name = plainText(finding.name);
-    const title = finding.osm === null ? name : link(name, `https://www.openstreetmap.org/${known(finding.osm, (value) => OSM_ID.test(value), 'öğe')}`);
-    return { title, aside: finding.province === null ? '' : ` · ${plainText(finding.province)}`, detail: sentenceOf(finding) };
+    const osm = known(finding.osm, (value) => OSM_ID.test(value), 'öğe');
+    const title = link(plainText(finding.name), `https://www.openstreetmap.org/${osm}`);
+    return { title, aside: ` · ${plainText(finding.province)}`, detail: sentenceOf(finding) };
   },
   links(finding) {
     const { shown, rest } = nameList(finding.sources, finding.sources.length, 'kaynak');
-    // Kütükten çıkan adresin adı kalmaz; adresin kendisi yazılır.
-    return { title: link(shown || plainText(finding.url), finding.url), aside: rest, detail: sentenceOf(finding) };
+    return { title: link(shown, finding.url), aside: rest, detail: sentenceOf(finding) };
   },
-  shelf({ province, plate, recordCount, names }) {
+  shelf({ province, recordCount, names }) {
     const { shown, rest } = nameList(names, recordCount, 'kayıt');
-    return { title: `${plainText(province ?? String(plate))}: ${groupThousands(recordCount)} kayıt`, aside: '', detail: `${shown}${rest}` };
+    return { title: `${plainText(province)}: ${groupThousands(recordCount)} kayıt`, aside: '', detail: `${shown}${rest}` };
   },
 };
 
@@ -275,7 +274,7 @@ function countLines({ osm, links, shelf }) {
 
 const pendingRow = ({ url, sources, code, firstOn }) => {
   const { shown, rest } = nameList(sources, sources.length, 'kaynak');
-  return `- ${link(shown || plainText(url), url)}${rest} · ${goneText(code) ?? 'sunucu bulunamadı'}, ilk kez ${formatDateTr(firstOn)}`;
+  return `- ${link(shown, url)}${rest} · ${goneText(code) ?? 'sunucu bulunamadı'}, ilk kez ${formatDateTr(firstOn)}`;
 };
 
 /**

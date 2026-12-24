@@ -25,26 +25,28 @@ const [DEAD, BLOCKED] = urls;
 let dir;
 beforeAll(() => {
   dir = mkdtempSync(join(tmpdir(), 'kontrol-'));
-  writeFileSync(join(dir, 'kimlik.json'), JSON.stringify({ records: CANDIDATES }));
 });
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
-// Bir çalışma. input: --state dosyasının içeriği; sites: adres → durum kodu ya da hata kodu (kalanı 200).
-async function run(day, { input = { state: null, checked: [] }, elements = SAME, sites = {}, overpass } = {}) {
+// Bir çalışma. input: --state dosyasının içeriği; sites: adres → durum kodu, yanıt ya da hata kodu (kalanı 200); message:
+// site hatalarının metni.
+async function run(day, { input = { state: null, checked: [] }, candidates = CANDIDATES, elements = SAME, sites = {}, overpass, message = 'ağ' } = {}) {
   const { clock, run: play } = fakeClock(`${day}T05:17:00Z`);
   const server = fakeOverpass(elements, { answer: overpass });
   const out = mkdtempSync(join(dir, 'cikti-'));
   const stateFile = join(out, 'girdi.json');
   writeFileSync(stateFile, JSON.stringify(input));
+  const candidatesPath = join(out, 'kimlik.json');
+  writeFileSync(candidatesPath, JSON.stringify({ records: candidates }));
   const request = async ({ url }) => {
     const answer = sites[url] ?? sites.all ?? 200;
-    if (typeof answer === 'string') throw Object.assign(new Error('ağ'), { code: answer });
-    return { status: answer };
+    if (typeof answer === 'string') throw Object.assign(new Error(message), { code: answer });
+    return typeof answer === 'number' ? { status: answer } : answer;
   };
   const args = ['--out', out, '--state', stateFile];
   const lines = [];
   await play(
-    runMonthlyCheck(args, { clock, fetchImpl: server.fetchImpl, request, candidatesPath: join(dir, 'kimlik.json'), log: (line) => lines.push(line) }),
+    runMonthlyCheck(args, { clock, fetchImpl: server.fetchImpl, request, candidatesPath, log: (line) => lines.push(line) }),
   );
   return { result: JSON.parse(readFileSync(join(out, RESULT_FILE), 'utf8')), files: readdirSync(out).sort(), calls: server.calls, lines };
 }
@@ -55,7 +57,7 @@ const after = ({ result }, checked = []) => ({ state: writeStateLine(result.stat
 describe('aylık kontrol komutu', () => {
   it('bulguları, sayıları ve yeni durumu tek dosyaya yazar', async () => {
     const { result, files } = await run('2027-02-03', { elements: CASTLE_CLOSED, sites: { [DEAD]: 404, [BLOCKED]: 403 } });
-    expect(files).toEqual(['girdi.json', 'sonuc.json']);
+    expect(files).toEqual(['girdi.json', 'kimlik.json', 'sonuc.json']);
     expect(result).toMatchObject({
       version: 1,
       today: '2027-02-03',
@@ -149,6 +151,48 @@ describe('aylık kontrol komutu', () => {
     expect(silent.result.nothingAnswered).toBe(true);
   });
 
+  describe('artık izlenmeyen hedefin eski bulgusu', () => {
+    const KEY = `osm|closed:disused|${CASTLE.key}`;
+    const nothingLeft = ({ result }) => {
+      expect(result.findings).toEqual([]);
+      expect(result.pending).toEqual([]);
+      expect(result.totals).toEqual({ new: 0, ongoing: 0, fixed: 0, checked: 0 });
+      expect(result.state.next).toMatchObject({ findings: [], gone: [] });
+    };
+
+    it.each([
+      ['kapalı işaretlenen aday', [{ ...CASTLE, kapali: true }, ...FILLER]],
+      ['kimlik dosyasından çıkan kayıt', FILLER],
+    ])('%s: düzeldi yazılmaz, sayılmaz', async (_, candidates) => {
+      const february = await run('2027-02-03', { elements: CASTLE_CLOSED });
+      expect(february.result.totals.new).toBe(1);
+      nothingLeft(await run('2027-03-03', { input: after(february), candidates }));
+      // Bakılmış bulgu ve okunamayan denetim de fark etmez.
+      nothingLeft(await run('2027-03-03', { input: after(february, [shortKey(KEY)]), candidates }));
+      nothingLeft(await run('2027-03-03', { input: after(february), candidates, overpass: () => ({ status: 504, body: '' }) }));
+    });
+
+    it('atlastan çıkan kayıt ve kütükten çıkan adres: düzeldi yazılmaz, sayılmaz', async () => {
+      const entry = (key) => ({ key, since: '2027-02', fixed: null, checked: false, meters: null });
+      const row = (url, confirmed) => ({ url, firstOn: '2027-01-03', code: 404, confirmed });
+      const state = writeStateLine({
+        month: '2027-02',
+        commented: '2027-02',
+        findings: ['osm|missing|yer:23-silinen-kayit', 'shelf|stale|mekan:23-silinen-kayit', 'links|gone|https://eski.example/'].map(entry),
+        gone: [row('https://eski.example/', true), row('https://bekleyen.example/', false)],
+      });
+      const input = { state, checked: [] };
+      nothingLeft(await run('2027-03-03', { input }));
+      nothingLeft(await run('2027-03-03', { input, sites: { all: 'ECONNREFUSED' } }));
+    });
+
+    it('izlenen öğenin kalkan etiketi düzelendir', async () => {
+      const february = await run('2027-02-03', { elements: CASTLE_CLOSED });
+      const { result } = await run('2027-03-03', { input: after(february) });
+      expect(result.findings).toMatchObject([{ key: KEY, status: 'fixed' }]);
+    });
+  });
+
   it('bozuk durum satırı sıfırdan başlatır ve bunu yazar', async () => {
     const { result } = await run('2027-03-03', { input: { state: '<!-- aylik-kontrol-durum:1 bozuk -->', checked: [] } });
     expect(result.state.reset).toBe('broken');
@@ -157,9 +201,19 @@ describe('aylık kontrol komutu', () => {
   it('haritanın ve sunucunun metni sonuca girmez', async () => {
     const evil = 'KOTU-METIN';
     const elements = [osmElement(CASTLE.osm, { ...POINT, tags: { name: evil, 'was:tourism': evil, note: evil } }), ...SAME.slice(1)];
-    const { result } = await run('2027-02-03', { elements });
+    const { result, lines } = await run('2027-02-03', { elements });
     expect(result.findings.map(({ reason }) => reason)).toEqual(['closed', 'renamed']);
-    expect(JSON.stringify(result)).not.toContain(evil);
+    expect(JSON.stringify([result, lines])).not.toContain(evil);
+  });
+
+  it('günlüğe Overpass hatasının ve sitelerin metni girmez', async () => {
+    const evil = 'KOTU-METIN';
+    const sites = { [DEAD]: 'ENOTFOUND', [BLOCKED]: { status: 302, location: `http://${evil}.example/` }, [`http://${evil.toLowerCase()}.example/`]: 'ECONNRESET' };
+    const { lines, calls } = await run('2027-02-03', { sites, message: evil, overpass: () => ({ status: 504, body: evil }) });
+    // Yedek sunucuya geçiş ve son hata da yazılmıştır.
+    expect(calls.length).toBeGreaterThan(1);
+    expect(lines.join('\n')).toMatch(/HTTP 504/);
+    expect(lines.join('\n')).not.toMatch(/kotu/i);
   });
 
   it('gün Türkiye saatine göredir', () => {

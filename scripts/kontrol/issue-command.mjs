@@ -1,10 +1,12 @@
 // İş akışının adımları: aylık kontrolün konusunu okur ve yazar. Denetimler bu iki adımın arasında, belirteçsiz çalışır (run.mjs).
 // Kullanım: node scripts/kontrol/issue-command.mjs <adım>
-//   mode                      kipi yazar: "mode=deneme" ya da "mode=yaz"
-//   read --state <dosya>      konudan önceki durumu ve işaretli kutuları alır, denetimlerin girdisini yazar
-//   summary --result <dosya>  çalışmanın özet sayfasını yazar
-//   write --result <dosya>    konuyu günceller ya da açar, ayın yorumunu ekler; yalnızca "yaz" kipinde
-//   check --result <dosya>    iki ağ denetimi de hiç yanıt almadıysa hata verir
+//   mode                                      kipi yazar: "mode=deneme" ya da "mode=yaz"
+//   read --state <dosya>                      konudan önceki durumu ve işaretli kutuları alır, denetimlerin girdisini yazar;
+//                                             hangi konuyu gördüğünü yazma adımı için aynı dosyaya ekler
+//   summary --result <dosya>                  çalışmanın özet sayfasını yazar
+//   write --state <dosya> --result <dosya>    konuyu günceller ya da açar, ayın yorumunu ekler; yalnızca "yaz" kipinde.
+//                                             Okuma adımının gördüğü konu değiştiyse hiçbir şey yazmaz, hata verir
+//   check --result <dosya>                    iki ağ denetimi de hiç yanıt almadıysa hata verir
 // Ortam: GITHUB_EVENT_NAME, MODE_INPUT; read ve write için ayrıca GITHUB_API_URL, GITHUB_REPOSITORY, GITHUB_TOKEN.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -12,7 +14,10 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { createGitHub } from './github.mjs';
 import { issueBody, issueComment, issueTitle, runSummary, stateInput, tickedMarks } from './issue.mjs';
-import { oneLine } from './osm.mjs';
+import { findStateLine } from './state.mjs';
+
+// Hatanın metni günlükte yeni satır açamasın: iş akışı günlüğünde satır başı komut sayılabilir.
+const oneLine = (text) => text.replace(/[\p{Cc}\u2028\u2029]+/gu, ' ');
 
 // Takvimli çalışmada girdi yoktur, konu yazılır. Elle başlatmada yalnızca tam "yaz" yazar; başka her şey denemedir.
 export function resolveMode({ event, input }) {
@@ -20,21 +25,42 @@ export function resolveMode({ event, input }) {
   return event === 'workflow_dispatch' && input === 'yaz' ? 'yaz' : 'deneme';
 }
 
-// Önceki durum: açık konudan; yoksa en son kapatılandan, yalnızca okunarak.
+// Durumun okunduğu konu: açık olan; yoksa en son kapatılan, yalnızca okunarak. ref: konunun durum dosyasındaki izi.
+function sourceOf({ open, closed }) {
+  const issue = open ?? closed;
+  return issue === null ? { body: null, ref: null } : { body: issue.body, ref: { number: issue.number, open: open !== null } };
+}
+
+// { state, checked, issue }: ilk ikisi denetimlerin girdisi, issue yazma adımınındır.
 export async function readIssue(github) {
   if (!(await github.hasIssues())) throw new Error('Depoda konular (Issues) kapalı. Settings → General → Features altından açılır.');
-  const { open, closed } = await github.findIssues();
-  return stateInput((open ?? closed)?.body ?? null);
+  const { body, ref } = sourceOf(await github.findIssues());
+  return { ...stateInput(body), issue: ref };
+}
+
+const refText = (ref) => (ref === null ? 'yok' : `${ref.open ? 'açık' : 'kapalı'} #${ref.number}`);
+
+// Sonuç, okuma adımının gördüğü konunun durumundan kurulmuştur. O açık konu artık yoksa ya da durumu hiç okunmamış bir konu
+// varsa (kapatılmış ya da yeniden açılmış olabilir, GitHub listeyi eksik vermiş olabilir) yazmak "baktım"ları ezerdi.
+function requireSameIssue(seen, found) {
+  const { body, ref } = sourceOf(found);
+  if (ref?.number === seen?.number && ref?.open === seen?.open) return;
+  const nothingToLose = !seen?.open && (body === null || findStateLine(body) === null);
+  if (nothingToLose) return;
+  throw new Error(
+    `Konu, önceki durum okunduktan sonra değişti (okunan: ${refText(seen)}, şimdi: ${refText(ref)}). Hiçbir şey yazılmadı. Çalışmayı yeniden başlat: durum baştan okunur.`,
+  );
 }
 
 /**
  * Sonucu konuya yazar: önce gövde, sonra yorum, sonra "yorum yazıldı" işaretli gövde. Bir adım başarısızsa sonrakiler yapılmaz;
- * aynı ay yeniden başlatılınca yorum yalnızca eksikse yazılır.
+ * aynı ay yeniden başlatılınca yorum yalnızca eksikse yazılır. seen: okuma adımının gördüğü konu (readIssue, issue).
  */
-export async function writeIssue(github, result, log) {
-  // Konu yeniden okunur: denetimler sürerken kapatılmış ya da yeni kutu işaretlenmiş olabilir. O işaretler korunur, gelecek
-  // çalışma onları gövdeden okur.
-  const { open } = await github.findIssues();
+export async function writeIssue(github, seen, result, log) {
+  const found = await github.findIssues();
+  requireSameIssue(seen, found);
+  const { open } = found;
+  // Denetimler sürerken işaretlenen kutular korunur, gelecek çalışma onları gövdeden okur.
   const ticked = open === null ? new Set() : tickedMarks(open.body);
   const { month, state } = result;
   const title = issueTitle(result);
@@ -79,7 +105,14 @@ export async function runIssueCommand(argv, { env = process.env, fetchImpl = fet
     if (!values[name]) throw new Error(`--${name} verilmeli`);
     return values[name];
   };
-  const readResult = () => JSON.parse(readFileSync(required('result'), 'utf8'));
+  const readJson = (name) => JSON.parse(readFileSync(required(name), 'utf8'));
+  const readResult = () => readJson('result');
+  const readSeenIssue = () => {
+    const { issue } = readJson('state');
+    const valid = issue === null || (Number.isInteger(issue?.number) && typeof issue.open === 'boolean');
+    if (!valid) throw new Error('--state dosyasında okunan konu yazmıyor');
+    return issue;
+  };
   const github = () =>
     createGitHub({ apiUrl: env.GITHUB_API_URL, repository: env.GITHUB_REPOSITORY, token: env.GITHUB_TOKEN, fetchImpl });
 
@@ -103,7 +136,7 @@ export async function runIssueCommand(argv, { env = process.env, fetchImpl = fet
         log('Deneme: konuya dokunulmadı.');
         return;
       }
-      await writeIssue(github(), readResult(), log);
+      await writeIssue(github(), readSeenIssue(), readResult(), log);
       return;
     case 'check':
       if (readResult().nothingAnswered) {

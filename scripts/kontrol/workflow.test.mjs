@@ -37,9 +37,10 @@ describe('“Aylık kontrol” iş akışı', () => {
   it('belirteç yalnızca konuyu okuyan ve yazan adımdadır; yazan adım yalnızca “yaz” kipinde çalışır', () => {
     const withToken = steps.filter((item) => item.includes('github.token')).map((item) => item.split('\n')[0]);
     expect(withToken).toEqual(['name: Önceki durumu oku', 'name: Konuyu yaz']);
-    expect(step('Önceki durumu oku')).toMatch(/issue-command\.mjs read /);
+    expect(step('Önceki durumu oku')).toMatch(/issue-command\.mjs read --state "\$OUT\/durum\.json"/);
     expect(step('Konuyu yaz')).toMatch(/^ {8}if: steps\.kip\.outputs\.mode == 'yaz'$/m);
-    expect(step('Konuyu yaz')).toMatch(/issue-command\.mjs write /);
+    // Yazan adım, okuyan adımın hangi konuyu gördüğünü aynı dosyadan bilir.
+    expect(step('Konuyu yaz')).toMatch(/issue-command\.mjs write --state "\$OUT\/durum\.json" --result "\$OUT\/sonuc\.json"/);
     expect(code.match(/issue-command\.mjs write /g)).toHaveLength(1);
     expect(step('Kipi belirle')).toMatch(/^ {8}id: kip$/m);
   });

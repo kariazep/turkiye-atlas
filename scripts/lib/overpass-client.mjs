@@ -46,7 +46,9 @@ const withDetail = (label, body) => {
 //   { ok: true, data }                         başarılı
 //   { ok: false, retryable: true, reason }     aynı sunucuda yeniden denenebilir
 //   { ok: false, retryable: false, reason }    bu sunucudan vazgeçilir, sıradaki denenir
-async function attemptOnce({ endpoint, query, timeoutS, userAgent, fetchImpl }) {
+async function attemptOnce({ endpoint, query, timeoutS, userAgent, fetchImpl, serverText }) {
+  // serverText kapalıysa neden yalnızca buradaki sabit sözler ve durum kodudur.
+  const explain = serverText ? withDetail : (label) => label;
   let response;
   let text;
   try {
@@ -60,25 +62,26 @@ async function attemptOnce({ endpoint, query, timeoutS, userAgent, fetchImpl }) 
     if (RETRY_STATUSES.has(response.status)) {
       // Gövde yalnızca neden için okunur; okunamazsa durum kodu yeter.
       const body = await response.text().catch(() => '');
-      return { ok: false, retryable: true, reason: withDetail(`HTTP ${response.status}`, body) };
+      return { ok: false, retryable: true, reason: explain(`HTTP ${response.status}`, body) };
     }
     text = await response.text();
   } catch (error) {
     // Ağ hatası, süre aşımı ya da gövde okunurken hata.
-    return { ok: false, retryable: true, reason: `istek başarısız (${error?.message ?? String(error)})` };
+    const message = serverText ? ` (${error?.message ?? String(error)})` : '';
+    return { ok: false, retryable: true, reason: `istek başarısız${message}` };
   }
   if (!response.ok) {
-    return { ok: false, retryable: false, reason: withDetail(`HTTP ${response.status}`, text) };
+    return { ok: false, retryable: false, reason: explain(`HTTP ${response.status}`, text) };
   }
   let data;
   try {
     data = JSON.parse(text);
   } catch {
-    return { ok: false, retryable: false, reason: withDetail('yanıt JSON değil', text) };
+    return { ok: false, retryable: false, reason: explain('yanıt JSON değil', text) };
   }
   // Sunucu süre aşımı gibi hatalar 200 yanıtında "remark" olarak gelir.
   if (typeof data?.remark === 'string' && data.remark.includes('runtime error')) {
-    return { ok: false, retryable: false, reason: `sorgu yarıda kaldı: ${data.remark}` };
+    return { ok: false, retryable: false, reason: serverText ? `sorgu yarıda kaldı: ${data.remark}` : 'sorgu yarıda kaldı' };
   }
   if (!data || !Array.isArray(data.elements)) {
     return { ok: false, retryable: false, reason: 'yanıtta "elements" dizisi yok' };
@@ -88,6 +91,7 @@ async function attemptOnce({ endpoint, query, timeoutS, userAgent, fetchImpl }) 
 
 // Sorguyu sunucularda sırayla çalıştırır. Başarıda { data, endpoint } döner;
 // hiçbir sunucu yanıt vermezse her sunucunun son hata nedenini sayan bir Error fırlatır.
+// serverText: false verilirse sunucudan gelen metin (hata sayfası, not) günlüğe ve hataya hiç yazılmaz.
 export async function runOverpassQuery({
   query,
   timeoutS,
@@ -97,6 +101,7 @@ export async function runOverpassQuery({
   sleepImpl = realSleep,
   retryWaitsMs = [30_000, 60_000],
   log = console.log,
+  serverText = true,
 }) {
   if (!Array.isArray(endpoints) || endpoints.length === 0) {
     throw new Error('Overpass: en az bir sunucu adresi verilmeli');
@@ -107,9 +112,9 @@ export async function runOverpassQuery({
     const host = hostOf(endpoint);
     let reason;
     for (let attempt = 0; ; attempt += 1) {
-      const result = await attemptOnce({ endpoint, query, timeoutS, userAgent, fetchImpl });
+      const result = await attemptOnce({ endpoint, query, timeoutS, userAgent, fetchImpl, serverText });
       if (result.ok) {
-        if (result.data.remark) log(`Overpass notu (${host}): ${result.data.remark}`);
+        if (result.data.remark) log(serverText ? `Overpass notu (${host}): ${result.data.remark}` : `Overpass ${host}: yanıtta not var.`);
         return { data: result.data, endpoint };
       }
       reason = result.reason;

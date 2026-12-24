@@ -139,14 +139,6 @@ describe('konunun gövdesi', () => {
     ]);
   });
 
-  it('kayıt atlastan ya da adres kütükten çıktıysa elde kalan yazılır', () => {
-    const osm = osmFinding({ name: '23-eski-kayit', province: null, plate: null, osm: null, status: 'fixed' });
-    const link = linkFinding({ sources: [], status: 'fixed', code: null });
-    const body = issueBody(sampleResult({ findings: [osm, link] }));
-    expect(section(body, OSM)[1]).toBe(`- **23-eski-kayit** · \`düzeldi\` ${mark(osm)}  `);
-    expect(section(body, LINKS)[1]).toBe(`- **[https:\u200B//gazete.example/](https://gazete.example/)** · \`düzeldi\` ${mark(link)}  `);
-  });
-
   it('aynı adresi paylaşan kaynakların en çok beşi yazılır', () => {
     const finding = linkFinding({ sources: ['A', 'B', 'C', 'D', 'E', 'F', 'G'] });
     expect(section(issueBody(sampleResult({ findings: [finding] })), LINKS)[1]).toContain('**[A, B, C, D, E](https://gazete.example/)** ve 2 kaynak daha · ');

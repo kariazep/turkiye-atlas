@@ -1,14 +1,12 @@
-// Üç denetimin sonucunu önceki durumla birleştirir (saf işlev). Çıktı, konuyu yazan adımın tek girdisidir: cümle yoktur,
+// Üç denetimin sonucunu önceki durumla birleştirir (saf işlev). Konu ve özet yalnızca bu çıktıdan yazılır: cümle yoktur,
 // yalnızca atlasın ve kütüğün kendi adları, kimlikler, sayılar ve kodlar vardır.
 import { advanceGone, countOutcomes } from './links.mjs';
+import { watchedCandidates } from './osm.mjs';
 import { nextStale, staleRecords } from './stale.ts';
 import { advanceFindings, findingKey, findingRows, parseFindingKey, readStateLine, statusOf } from './state.mjs';
 
 const RESULT_VERSION = 1;
 const SHELF_NAMES = 5;
-
-// Durumdan gelen eski bir kaydın adı atlasta kalmadıysa kimliği yazılır.
-const idOf = (record) => record.slice(record.indexOf(':') + 1);
 
 /**
  * today: YYYY-AA-GG. records: atlasRecords; addresses: collectAddresses; osm: checkOsm; links: checkLinks.
@@ -18,7 +16,16 @@ export function buildResult({ today, records, candidates, addresses, osm, links,
   const month = today.slice(0, 7);
   const { state, reset } = readStateLine(stateLine);
   const stale = staleRecords(records, today);
-  const gone = links.status === 'read' ? advanceGone(state.gone, links.outcomes, today) : state.gone;
+
+  // İzlenen hedefler. Durumda kalmış eski bir hedef burada yoksa (atlastan çıkan kayıt, kapalı işaretlenen aday, kütükten çıkan
+  // adres) bulgusu ve bekleyen satırı sessizce düşer; aşağıdaki aramalar bu yüzden hep bulur.
+  const recordByKey = new Map(records.map((record, index) => [record.key, { ...record, index }]));
+  const candidateByKey = new Map(watchedCandidates(candidates, recordByKey).map((candidate) => [candidate.key, candidate]));
+  const addressByUrl = new Map(addresses.map((address, index) => [address.url, { ...address, index }]));
+  const tracked = { osm: candidateByKey, links: addressByUrl, shelf: recordByKey };
+
+  const pastGone = state.gone.filter(({ url }) => addressByUrl.has(url));
+  const gone = links.status === 'read' ? advanceGone(pastGone, links.outcomes, today) : pastGone;
 
   const current = {
     osm:
@@ -32,40 +39,41 @@ export function buildResult({ today, records, candidates, addresses, osm, links,
       links.status === 'read' ? gone.filter(({ confirmed }) => confirmed).map(({ url }) => ({ key: findingKey('links', 'gone', url) })) : null,
     shelf: stale.map(({ key }) => ({ key: findingKey('shelf', 'stale', key) })),
   };
-  const findings = advanceFindings({ findings: state.findings, marks: new Set(marks), reset, month, current });
-
-  const recordByKey = new Map(records.map((record, index) => [record.key, { ...record, index }]));
-  const candidateByKey = new Map(candidates.map((candidate) => [candidate.key, candidate]));
-  const addressByUrl = new Map(addresses.map((address, index) => [address.url, { ...address, index }]));
+  const findings = advanceFindings({
+    findings: state.findings,
+    marks: new Set(marks),
+    reset,
+    month,
+    current,
+    isTracked: (check, target) => tracked[check].has(target),
+  });
   const goneByUrl = new Map(gone.map((entry) => [entry.url, entry]));
-  const place = (record) => recordByKey.get(record) ?? { name: idOf(record), plate: null, province: null, index: Infinity };
 
   const describe = {
     osm(row, { reason, target }) {
-      const { name, plate, province, index } = place(target);
+      const { name, plate, province, index } = recordByKey.get(target);
       const [kind, tag = null] = reason.split(':');
-      const osmId = candidateByKey.get(target)?.osm ?? null;
-      return [index, { reason: kind, record: target, name, plate, province, osm: osmId, tag, meters: row.entries[0].meters }];
+      return [index, { reason: kind, record: target, name, plate, province, osm: candidateByKey.get(target).osm, tag, meters: row.entries[0].meters }];
     },
     links(row, { reason, target }) {
-      const { sources = [], recordCount = 0, index = Infinity } = addressByUrl.get(target) ?? {};
+      const { sources, recordCount, index } = addressByUrl.get(target);
       return [index, { reason, url: target, code: goneByUrl.get(target)?.code ?? null, sources, recordCount }];
     },
     shelf(row, { reason }) {
       const covered = row.entries
-        .map(({ key, since, fixed }) => ({ record: parseFindingKey(key).target, isNew: fixed === null && since === month }))
-        .sort((a, b) => place(a.record).index - place(b.record).index || a.record.localeCompare(b.record));
-      const plate = Number.parseInt(idOf(covered[0].record), 10);
+        .map(({ key, since, fixed }) => ({ ...recordByKey.get(parseFindingKey(key).target), isNew: fixed === null && since === month }))
+        .sort((a, b) => a.index - b.index);
+      const [{ plate, province }] = covered;
       return [
         plate,
         {
           reason,
           plate,
-          province: records.find((record) => record.plate === plate)?.province ?? null,
+          province,
           recordCount: covered.length,
           newRecordCount: covered.filter(({ isNew }) => isNew).length,
-          names: covered.slice(0, SHELF_NAMES).map(({ record }) => place(record).name),
-          records: covered.map(({ record }) => record),
+          names: covered.slice(0, SHELF_NAMES).map(({ name }) => name),
+          records: covered.map(({ key }) => key),
         },
       ];
     },
@@ -83,13 +91,13 @@ export function buildResult({ today, records, candidates, addresses, osm, links,
       const base = { key: row.key, short: row.short, check: parsed.check, status, since, unread: current[parsed.check] === null };
       return { index, finding: { ...base, ...fields } };
     })
-    .sort((a, b) => checkOrder.indexOf(a.finding.check) - checkOrder.indexOf(b.finding.check) || (a.index === b.index ? 0 : a.index - b.index))
+    .sort((a, b) => checkOrder.indexOf(a.finding.check) - checkOrder.indexOf(b.finding.check) || a.index - b.index)
     .map(({ finding }) => finding);
 
   const countStatus = (status) => listed.filter((finding) => finding.status === status).length;
   // "Baktıkların": işaretlenmiş ve hâlâ süren bulgular; raf ömründe satır gibi il başına bir sayılır.
   const seen = findings.filter(({ checked, fixed }) => checked && fixed === null).map(({ key }) => parseFindingKey(key));
-  const seenShelf = new Set(seen.filter(({ check }) => check === 'shelf').map(({ target }) => Number.parseInt(idOf(target), 10)));
+  const seenShelf = new Set(seen.filter(({ check }) => check === 'shelf').map(({ target }) => recordByKey.get(target).plate));
 
   return {
     version: RESULT_VERSION,
@@ -134,7 +142,7 @@ export function buildResult({ today, records, candidates, addresses, osm, links,
     pending: gone
       .filter(({ confirmed }) => !confirmed)
       .map(({ url, firstOn, code }) => {
-        const { sources = [], recordCount = 0 } = addressByUrl.get(url) ?? {};
+        const { sources, recordCount } = addressByUrl.get(url);
         return { url, firstOn, month: firstOn.slice(0, 7), code, sources, recordCount };
       }),
     state: { reset, next: { month, commented: state.commented, findings, gone } },

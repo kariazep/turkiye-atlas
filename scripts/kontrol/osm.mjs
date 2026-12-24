@@ -12,7 +12,9 @@ const BLOCK_SIZE = 300;
 const BETWEEN_BLOCKS_MS = 10_000;
 // Bundan çoğu yanıtta yoksa yanıta güvenilmez.
 const MAX_MISSING_SHARE = 0.1;
-const MAX_SHIFT_M = 200;
+// Durum satırı da bununla denetlenir (state.mjs): eşik yükseltilirse o arada kalan eski kaymalar satırı bozuk saydırır, "baktım"lar
+// gider.
+export const MAX_SHIFT_M = 200;
 
 const TYPES = ['node', 'way', 'relation'];
 export const OSM_ID = /^(node|way|relation)\/([1-9]\d*)$/;
@@ -21,9 +23,6 @@ export const OSM_ID = /^(node|way|relation)\/([1-9]\d*)$/;
 export const CLOSED_TAGS = ['disused', 'abandoned', 'demolished', 'razed', 'removed', 'was', 'destroyed'];
 // Ön ekin yalnızca eski adı taşıdığı alt etiketler: name, name:tr, old_name, alt_name_1 …
 const NAME_TAG = /^([a-z]+_)?name(_\d+)?$/;
-
-// Sunucunun metni günlükte yeni satır açamasın: iş akışı günlüğünde satır başı komut sayılabilir.
-export const oneLine = (text) => text.replace(/[\p{Cc}\u2028\u2029]+/gu, ' ');
 
 // Kimlik dosyasını doğrular (elle düzeltilebilir bir dosyadır). Kimlikler sorguya ve bağlantıya girer; bozuk satır hatadır.
 export function parseCandidates(data) {
@@ -40,6 +39,9 @@ export function parseCandidates(data) {
     return row;
   });
 }
+
+// İzlenen adaylar: kaydı atlasta olan ve elle kapalı işaretlenmemiş olanlar. atlas: anahtarları kayıt anahtarı olan Map.
+export const watchedCandidates = (candidates, atlas) => candidates.filter(({ key, kapali }) => atlas.has(key) && kapali !== true);
 
 // Öğeleri kimlikle soran sorgular, 300'lük öbeklerle. Nokta, çekim dosyasındakiyle aynı biçimde istenir (out center tags).
 export function buildIdQueries(osmIds) {
@@ -92,14 +94,14 @@ export function compareElement(candidate, element, atlasName) {
  * Okunamadıysa status 'unread' olur ve findings boştur. answered: en az bir öbek yanıtlandı mı.
  */
 export async function checkOsm({ candidates, names, clock, fetchImpl, log = () => {} }) {
-  const known = candidates.filter(({ key }) => names.has(key));
-  const watched = known.filter(({ kapali }) => kapali !== true);
+  const watched = watchedCandidates(candidates, names);
+  const skippedUnknown = candidates.filter(({ key }) => !names.has(key)).length;
   const ids = new Set(watched.map(({ osm }) => osm));
   const counts = {
     records: watched.length,
     elements: ids.size,
-    skippedClosed: known.length - watched.length,
-    skippedUnknown: candidates.length - known.length,
+    skippedClosed: candidates.length - skippedUnknown - watched.length,
+    skippedUnknown,
     missingElements: null,
   };
   const elements = new Map();
@@ -117,10 +119,12 @@ export async function checkOsm({ candidates, names, clock, fetchImpl, log = () =
         userAgent: USER_AGENT,
         fetchImpl: (url, init) => fetchImpl(url, { ...init, signal: AbortSignal.any([init.signal, signal]) }),
         sleepImpl: (ms) => pause(clock, ms, signal),
-        log: (line) => log(oneLine(line)),
+        log,
+        // İş akışının günlüğü herkese açıktır.
+        serverText: false,
       }).catch((error) => {
         signal.throwIfAborted();
-        log(`OpenStreetMap: ${oneLine(error.message)}`);
+        log(`OpenStreetMap: ${error.message}`);
         return null;
       });
       if (result === null) return 'request-failed';

@@ -3,7 +3,8 @@
 # Bulgular denetlenmemiştir. Hiçbir dosyayı ya da dalı değiştirmez; yetkisi konu yazmakla sınırlıdır, gizli değişken kullanmaz.
 # Yalnızca elle başlatılır: Actions → "Aylık kontrol" → Run workflow. "deneme" kipi yalnızca çalışmanın özet sayfasına yazar.
 # Depo herkese açık olduğu için konu, özet sayfası ve günlük de herkese açıktır.
-# Çalışma yalnızca betik hatasında ya da iki ağ denetimi de hiç yanıt almadığında kırmızı biter; bulgu olması hata değildir.
+# Çalışma yalnızca betik hatasında, iki ağ denetimi de hiç yanıt almadığında ya da çalışma sürerken konu değiştiğinde (ör.
+# kapatıldığında) kırmızı biter; bulgu olması hata değildir. Aynı ay yeniden başlatılabilir.
 name: Aylık kontrol
 
 on:
@@ -72,7 +73,7 @@ jobs:
         if: steps.kip.outputs.mode == 'yaz'
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: node scripts/kontrol/issue-command.mjs write --result "$OUT/sonuc.json"
+        run: node scripts/kontrol/issue-command.mjs write --state "$OUT/durum.json" --result "$OUT/sonuc.json"
 
       - name: Sonucu denetle
         run: node scripts/kontrol/issue-command.mjs check --result "$OUT/sonuc.json"
