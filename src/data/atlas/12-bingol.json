@@ -145,7 +145,7 @@
       "id": "12-33-sehit-aniti",
       "name": "33 Şehit Anıtı",
       "district": "Merkez",
-      "kind": "diger",
+      "kind": "anit",
       "lat": 38.92898,
       "lon": 40.36151,
       "why": "Bingöl-Elazığ yolunun 13. kilometresinde, 24 Mayıs 1993'te otobüsten indirilerek öldürülen 33 askerin anıldığı alan; 33 metrelik bayrak direği ve 33 temsilî mezar taşı bulunur.",
@@ -180,7 +180,7 @@
     {
       "id": "12-bingol-bali",
       "name": "Bingöl Balı",
-      "category": "diger",
+      "category": "bal",
       "registered": true,
       "registrationType": "menşe",
       "description": "İl genelindeki yayla bitkilerinden toplanan, açık ile koyu kehribar arası renkte çok çiçekli bal; petek, kesme petek ve süzme olarak satılır. 2022'de menşe adıyla, ardından AB'de korumalı menşe adıyla tescillendi.",
@@ -223,7 +223,7 @@
     {
       "id": "12-sivan-dut-pekmezi",
       "name": "Sivan Dut Pekmezi",
-      "category": "diger",
+      "category": "kiler",
       "registered": true,
       "registrationType": "mahreç",
       "description": "Genç ilçesinin Servi ve çevre köylerinde yetişen beyaz dutun suyunun kazanlarda kaynatılıp tepsilerde güneşte koyulaştırılmasıyla, katkısız yapılan pekmez.",
@@ -242,7 +242,7 @@
     {
       "id": "12-yedisu-horoz-kuru-fasulyesi",
       "name": "Yedisu Horoz Kuru Fasulyesi",
-      "category": "diger",
+      "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
       "description": "Yedisu'nun yüksek ovasında Peri Suyu ile sulanarak yerel tohumdan yetiştirilen iri, ince ve parlak beyaz kabuklu kuru fasulye. Kısa sürede pişer ve dağılmaz.",
@@ -260,7 +260,7 @@
     {
       "id": "12-guldar-domatesi",
       "name": "Guldar Domatesi",
-      "category": "diger",
+      "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
       "description": "Merkez ilçenin Akdurmuş ve çevre köylerinde yerel tohumdan yetiştirilen iri, dilimli, kırmızı domates. Kalın kabuğu sayesinde uzun dayanır; kesildiğinde kırağı gibi parlak bir görünüm verir.",

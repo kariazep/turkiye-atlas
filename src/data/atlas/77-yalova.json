@@ -56,7 +56,7 @@
       "id": "77-yalova-deprem-aniti",
       "name": "Yalova Deprem Anıtı",
       "district": "Merkez",
-      "kind": "diger",
+      "kind": "anit",
       "lat": 40.6578571,
       "lon": 29.2535304,
       "why": "17 Ağustos 1999 depreminde Yalova'da yaşamını yitirenler için kıyıdaki parkta yapılan anıt; adları mermer bloklara yazılıdır. Her yıl 17 Ağustos'ta, depremin saati olan 03.02'de burada anma yapılır.",
@@ -201,7 +201,7 @@
     {
       "id": "77-yalova-kestane-bali",
       "name": "Yalova Kestane Balı",
-      "category": "diger",
+      "category": "bal",
       "registered": true,
       "registrationType": "mahreç",
       "description": "İl genelinde kestane ormanlarının içine ya da en çok 600 metre yakınına konan kovanlardan haziranın ikinci yarısında süzülen bal; poleninin en az yüzde 74'ü kestaneden gelir. İçindeki ıhlamur poleni tadını yumuşatır; kahvaltıda da yenir.",

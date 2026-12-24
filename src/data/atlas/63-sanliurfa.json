@@ -150,7 +150,7 @@
       "id": "63-harran-kumbet-evleri",
       "name": "Harran Kümbet Evleri",
       "district": "Harran",
-      "kind": "diger",
+      "kind": "tarihi-alan",
       "lat": 36.86168,
       "lon": 39.03216,
       "why": "Kerpiçten örülmüş konik kubbeli evler kalın duvarları ve tepedeki havalandırma deliği sayesinde yazın serin kalır. Eski kentte yalnızca birkaç düzinesi kaldı; bir kısmı kültür evi olarak gezilebiliyor.",
@@ -235,7 +235,7 @@
     {
       "id": "63-sanliurfa-biberi",
       "name": "Şanlıurfa Biberi (İsot)",
-      "category": "diger",
+      "category": "kiler",
       "registered": true,
       "registrationType": "menşe",
       "description": "Yazın toplanan kırmızı biberler dilimlenip güneşte kurutulur, sonra torbalarda güneşe bırakılıp geceleri örtülerek terletilir; koyu mor ve siyaha çalan renk bu aşamada çıkar. Az tuzla çekilip isot adıyla satılır.",
@@ -392,7 +392,7 @@
     {
       "id": "63-sanliurfa-sadeyagi",
       "name": "Şanlıurfa Sadeyağı (Urfa Yağı)",
-      "category": "diger",
+      "category": "peynir",
       "registered": true,
       "registrationType": "menşe",
       "description": "İvesi koyun sütünden yapılan yoğurt yayıkta tereyağına çevrilir, bir süre bekletilip düşük ısıda eritilerek süzülür. Beyazımsı, genellikle tuzsuz yağ; tirit, şıllık ve kadayıf gibi yöresel yemeklerin temelidir.",
@@ -450,7 +450,7 @@
     {
       "id": "63-birecik-patlicani",
       "name": "Birecik Patlıcanı",
-      "category": "diger",
+      "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
       "description": "Birecik'te Fırat kıyısındaki alüvyonlu topraklarda yetişen, 25-30 cm boyunda, ince kabuklu ve az çekirdekli mor patlıcan. Yaz boyunca toplanır; patlıcan kebabının asıl malzemesidir.",

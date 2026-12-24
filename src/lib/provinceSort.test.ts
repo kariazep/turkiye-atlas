@@ -43,6 +43,9 @@ const place = (id: string, patch: Partial<AtlasPlace> = {}): AtlasPlace => ({
   ...patch,
 });
 const withPlaces = (...places: AtlasPlace[]) => sectionRecords({ ...ELAZIG, places }, 'gezilecek');
+// Verilen türlerde birer lezzet.
+const withFoods = (...categories: AtlasFood['category'][]) =>
+  sectionRecords({ ...ELAZIG, foods: categories.map((category) => ({ ...ELAZIG.foods[0], id: category, name: category, category })) }, 'lezzetler');
 
 const sizes = (groups: SectionGroup[]) => groups.map(({ name, items }) => [name, items.length]);
 const namesOf = (groups: SectionGroup[]) => groups.map(({ items }) => items.map(({ found }) => found.record.name));
@@ -154,7 +157,7 @@ describe('dizme', () => {
       ['Türbe', 1],
       ['Diğer', 1],
     ]);
-    const foods = arrangeRecords(sectionRecords(MALATYA, 'lezzetler'), 'byKind', null).map(({ name }) => name);
+    const foods = arrangeRecords(withFoods('diger', 'yemek', 'tatli', 'meyve', 'icecek', 'ekmek'), 'byKind', null).map(({ name }) => name);
     expect(foods).toEqual(['Ekmek', 'İçecek', 'Meyve', 'Tatlı', 'Yemek', 'Diğer']);
   });
 

@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 4,
+  "trips": {
+    "gmja3k2x9": {
+      "name": "Marmara hafta sonu",
+      "start": "2027-05-08",
+      "end": "2027-05-09",
+      "route": {
+        "stops": [
+          "yer:11-metristepe-zafer-aniti"
+        ]
+      }
+    }
+  },
+  "lists": {
+    "lmja3k9z9": {
+      "name": "Yeniden gidilecekler",
+      "color": "brown",
+      "items": [
+        "yer:6-anitkabir",
+        "lezzet:3-afyon-sucugu"
+      ]
+    }
+  },
+  "closed": [
+    "yer:12-33-sehit-aniti"
+  ],
+  "entries": {
+    "lezzet:10-ayvalik-zeytinyagi": {
+      "visits": [
+        {
+          "date": "2026-08-15"
+        }
+      ]
+    },
+    "lezzet:3-afyon-sucugu": {
+      "again": true,
+      "visits": [
+        {
+          "date": "2026-08-14",
+          "rating": 4,
+          "where": {
+            "text": "Çarşıdaki dükkân"
+          },
+          "note": "Yanına ekmek al"
+        }
+      ]
+    },
+    "lezzet:7-hibes": {
+      "wish": "2026-12-02"
+    },
+    "yer:1-buyuk-saat-kulesi": {
+      "visits": [
+        {}
+      ]
+    },
+    "yer:12-33-sehit-aniti": {
+      "visits": [
+        {
+          "date": "2025-07-20"
+        }
+      ]
+    },
+    "yer:6-anitkabir": {
+      "visits": [
+        {
+          "date": "2025-10-29",
+          "rating": 5,
+          "with": "Ailem",
+          "note": "Tören günüydü"
+        },
+        {
+          "date": "2026-04-26"
+        }
+      ]
+    },
+    "yer:8-atatepe": {
+      "wish": "2026-12-01"
+    }
+  }
+}

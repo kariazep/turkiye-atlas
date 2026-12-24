@@ -59,7 +59,7 @@
       "id": "37-saat-kulesi",
       "name": "Kastamonu Saat Kulesi",
       "district": "Merkez",
-      "kind": "diger",
+      "kind": "kule",
       "lat": 41.37461,
       "lon": 33.77877,
       "why": "Vali Abdurrahman Paşa'nın 1885'te yaptırdığı yaklaşık 13 metrelik kule, hükümet konağının arkasındaki Sarayüstü Tepesi'ndedir; Cumhuriyet Meydanı'ndan merdivenle çıkılır. Saati Fransa'dan getirildi, kule 2002'de onarıldı.",
@@ -242,7 +242,7 @@
     {
       "id": "37-kastamonu-pastirmasi",
       "name": "Kastamonu Pastırması",
-      "category": "diger",
+      "category": "et-balik",
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kemiksiz dana sırt eti kaya tuzuyla tuzlanıp suyu bastırılarak alınır, yaklaşık bir ay Ilgaz'dan esen serin havada kurutulur, sonra Taşköprü sarımsağı katılan çemenle kaplanır. Çoğunlukla eylül ile nisan arasında yapılır.",
@@ -262,7 +262,7 @@
     {
       "id": "37-taskopru-sarimsagi",
       "name": "Taşköprü Sarımsağı",
-      "category": "diger",
+      "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
       "description": "Taşköprü'de yetişen, dış kabuğu beyaz, diş zarı pembe, içi krem-sarı sarımsak; bir başta 10 ile 17 diş bulunur. AB'de de korumalı menşe adıdır; ilçede yaklaşık 4.000 aile geçimini bu üründen sağlar.",
@@ -408,7 +408,7 @@
     {
       "id": "37-tosya-pirinci",
       "name": "Tosya Pirinci",
-      "category": "diger",
+      "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
       "description": "Tosya'da Devrez Çayı vadisindeki köylerde yetişen yerel Sarıkılçık çeltiğinden elde edilen orta taneli, kısa ve tombul pirinç; amiloz oranı düşüktür. Yaklaşık 900 hektarda ekilir.",

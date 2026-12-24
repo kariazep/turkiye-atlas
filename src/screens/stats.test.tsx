@@ -2,6 +2,8 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App';
+import { atlasByPlate } from '../data/atlas/index.ts';
+import type { PlaceKind } from '../data/atlas/types';
 import { LOADING_STATE, readyState, type JournalState } from '../lib/journal/controller';
 import { EMPTY_JOURNAL, setWish, type Journal } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
@@ -95,7 +97,14 @@ describe('İstatistik', () => {
   it('türlerde yalnızca kaydı olanlar, sayıya göre çoktan aza; payda atlastaki sayıdır', () => {
     const root = draw();
     const kinds = rowsOf(root, SECTIONS[2]).map(({ text }) => text);
-    expect(kinds.slice(0, 4)).toEqual(['Cami, 14/158', 'Doğa, 11/160', 'Tarihî alan ve yapı, 11/263', 'Kale, 9/103']);
+    const places = Object.values(atlasByPlate).flatMap((file) => file.places);
+    const inAtlas = (kind: PlaceKind) => places.filter((place) => place.kind === kind).length;
+    expect(kinds.slice(0, 4)).toEqual([
+      `Cami, 14/${inAtlas('cami')}`,
+      `Doğa, 11/${inAtlas('doga')}`,
+      `Tarihî alan ve yapı, 11/${inAtlas('tarihi-alan')}`,
+      `Kale, 9/${inAtlas('kale')}`,
+    ]);
     const counts = (rows: string[]) => rows.map((row) => Number(/, (\d+)\/\d+$/.exec(row)?.[1]));
     for (const [rows, total] of [[kinds, 65], [rowsOf(root, SECTIONS[3]).map(({ text }) => text), 44]] as const) {
       expect(counts(rows)).toEqual([...counts(rows)].sort((a, b) => b - a));
@@ -119,7 +128,8 @@ describe('İstatistik', () => {
     const widths = [1, 2, 3].flatMap((index) => rowsOf(root, SECTIONS[index]));
     expect(widths.length).toBeGreaterThan(15);
     for (const { text, width, row } of widths) {
-      const [count, total] = (/, (.+)$/.exec(text)?.[1] ?? '').split('/').map(Number);
+      // Türün adında da virgül olabilir ("Sebze, bakliyat ve tahıl, 1/39"): sayı son virgülden sonradır.
+      const [count, total] = (/, (\d+\/\d+)$/.exec(text)?.[1] ?? '').split('/').map(Number);
       if (count === 0) {
         expect(width, text).toBeUndefined();
       } else {

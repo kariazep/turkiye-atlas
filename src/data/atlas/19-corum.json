@@ -108,7 +108,7 @@
       "id": "19-corum-saat-kulesi",
       "name": "Çorum Saat Kulesi",
       "district": "Merkez",
-      "kind": "diger",
+      "kind": "kule",
       "lat": 40.54989,
       "lon": 34.95372,
       "why": "1894'te Yedi Sekiz Hasan Paşa'nın yaptırdığı, sarı kesme taştan yaklaşık 27,5 m yüksekliğindeki kule şehrin simgesidir; 81 basamaklı merdiveni üst balkona çıkar. Belediye 2019'da kadranları özgün görünümüne döndürdü.",
@@ -254,7 +254,7 @@
     {
       "id": "19-corum-leblebisi",
       "name": "Çorum Leblebisi",
-      "category": "diger",
+      "category": "kuruyemis",
       "registered": true,
       "registrationType": "mahreç",
       "description": "Damla biçimli nohudun arada günlerce dinlendirilerek üç kez kavrulması, kabuğunun bakır sacda ayrılması ve son bir kavurmayla hazırlanan çerez. Süreç yaklaşık bir buçuk ay sürer; tuzlu, biberli ya da karanfilli de yapılır.",
@@ -414,7 +414,7 @@
     {
       "id": "19-alaca-yanic-boregi",
       "name": "Alaca Yanıç Böreği",
-      "category": "diger",
+      "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
       "description": "Un, su ve tuzla yoğrulan mayasız hamur 20-40 cm açılır, yarısına peynir, kıyma, ıspanak ya da domates-soğan konup yarım ay biçiminde kapatılır ve sacda iki yüzü çevrilerek pişirilir.",

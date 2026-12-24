@@ -8,7 +8,7 @@
       "id": "41-izmit-saat-kulesi",
       "name": "İzmit Saat Kulesi",
       "district": "İzmit",
-      "kind": "diger",
+      "kind": "kule",
       "lat": 40.76284,
       "lon": 29.91961,
       "why": "II. Abdülhamid'in tahta çıkışının 25. yılı için 1900'lerin başında yapılan dört katlı taş saat kulesi. Son onarımında kurşun kaplı çatısı, saati ve cephesi yenilendi.",
@@ -366,7 +366,7 @@
     {
       "id": "41-kandira-manda-yogurdu",
       "name": "Kandıra Manda Yoğurdu",
-      "category": "diger",
+      "category": "peynir",
       "registered": true,
       "registrationType": "menşe",
       "description": "Kandıra köylerinde yetiştirilen mandaların sütünden yapılan yoğurt. Mandacılık yörede eskiden beri yapılır; yoğurt köy pazarlarında satılır. 2023'te menşe adıyla tescillendi. Gitmeden bakılmalı.",
@@ -385,7 +385,7 @@
     {
       "id": "41-kandira-dartisi",
       "name": "Kandıra Dartısı",
-      "category": "diger",
+      "category": "peynir",
       "registered": true,
       "registrationType": "mahreç",
       "description": "Çiğ inek sütünün kaymağının saatlerce karıştırılarak pişirilip yağından ayrılmasıyla elde edilen koyu, tortu kıvamında süt ürünü. Kahvaltıda ekmeğe sürülür, yemeklere de katılır. 2022'de tescillendi.",

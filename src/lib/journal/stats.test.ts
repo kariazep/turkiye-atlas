@@ -45,7 +45,11 @@ describe('örnek defterin istatistiği', () => {
   });
 
   it('yer türleri; payda atlastaki sayıdır, kaydı olmayan tür yoktur', () => {
-    expect(text(stats.placeKinds).slice(0, 4)).toEqual(['cami 14/158', 'doga 11/160', 'tarihi-alan 11/263', 'kale 9/103']);
+    const places = Object.values(atlasByPlate).flatMap((file) => file.places);
+    const inAtlas = (key: string) => places.filter(({ kind }) => kind === key).length;
+    expect(text(stats.placeKinds).slice(0, 4)).toEqual(
+      ['cami 14', 'doga 11', 'tarihi-alan 11', 'kale 9'].map((row) => `${row}/${inAtlas(row.split(' ')[0])}`),
+    );
     expect(stats.placeKinds.every(({ count }) => count > 0)).toBe(true);
     expect(stats.placeKinds.reduce((sum, { count }) => sum + count, 0)).toBe(65);
   });

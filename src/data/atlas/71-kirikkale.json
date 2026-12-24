@@ -144,7 +144,7 @@
       "id": "71-tas-mektep-keskin",
       "name": "Taş Mektep (Hacı Taşan Kültür Merkezi)",
       "district": "Keskin",
-      "kind": "diger",
+      "kind": "tarihi-alan",
       "lat": 39.67187,
       "lon": 33.61333,
       "why": "Keskin ilçe merkezinde kırmızı Ankara taşından yapılmış eski okul binası; bugün Hacı Taşan Kültür Merkezi adıyla Keskin'in bozlak ve abdallık geleneğiyle anılır. Yapım yılı okunan kaynaklarda yok; içerinin gezilip gezilemediği gitmeden bakılmalı.",
@@ -201,7 +201,7 @@
     {
       "id": "71-kirikkale-kiliclar-sogani",
       "name": "Kırıkkale Kılıçlar Soğanı",
-      "category": "diger",
+      "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
       "description": "Yahşihan'a bağlı Kılıçlar köyünde yaklaşık yüz yıldır köylülerin sakladığı yerel tohumdan yetiştirilen, basık, kahverengi-kırmızı kabuklu, hafif acımsı soğan; yaz sonunda tarladan sökülür, şubata kadar saklanabilir.",
@@ -221,7 +221,7 @@
     {
       "id": "71-delice-dogal-kaynak-tuzu",
       "name": "Delice Doğal Kaynak Tuzu",
-      "category": "diger",
+      "category": "kiler",
       "registered": true,
       "registrationType": "menşe",
       "description": "Delice'de dağlık alandan çıkan kaynak suyunun sera tipi havuzlarda güneşle buharlaştırılmasıyla, kimyasal işlem görmeden elde edilen tuz; magnezyumca zengin olduğu belirtilir. Avrupa Birliği coğrafi işaret sürecinde de ilerliyor.",

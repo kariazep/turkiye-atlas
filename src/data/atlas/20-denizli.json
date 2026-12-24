@@ -182,7 +182,7 @@
       "id": "20-buldan-tarihi-evleri",
       "name": "Buldan Tarihi Evleri ve Çarşısı",
       "district": "Buldan",
-      "kind": "diger",
+      "kind": "koy",
       "lat": 38.045,
       "lon": 28.83056,
       "why": "Yüzyıllardır el dokumasıyla, özellikle ince Buldan beziyle tanınan ilçede renkli boyalı tescilli evler ve hanlarla dolu eski çarşı sokakları gezilir. Belediye 2002'den beri 30'u aşkın sokakta yaklaşık 250 tescilli yapıyı onarıyor.",
@@ -284,7 +284,7 @@
     {
       "id": "20-denizli-leblebisi",
       "name": "Denizli Leblebisi",
-      "category": "diger",
+      "category": "kuruyemis",
       "registered": true,
       "registrationType": "mahreç",
       "description": "İri taneli nohudun haftalarca aralıklı ısıtılıp dinlendirilmesi, nemlendirilip yeniden kavrulması ve kabuğunun ayrılmasıyla yapılan leblebi. Üretim Serinhisar'da yoğunlaşır; Kaleiçi Çarşısı'ndaki kuruyemişçilerde satılır.",
@@ -304,7 +304,7 @@
     {
       "id": "20-kale-biberi",
       "name": "Kale Biberi",
-      "category": "diger",
+      "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
       "description": "Kale ilçesine özgü, üç loblu, etli, hafif acıdan tatlıya uzanan biber. Yazın toplanıp ipe dizilerek kurutulur; pul ve toz biber yapılır, kızartılıp sarımsaklı yoğurtla biber tatarı olarak da yenir.",
@@ -325,7 +325,7 @@
     {
       "id": "20-cameli-fasulyesi",
       "name": "Çameli Fasulyesi",
-      "category": "diger",
+      "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
       "description": "Çameli'de 1.350 metreye kadar yetiştirilen yerli horoz, gıcık ve çalıbasan tiplerinden kuru fasulye. Hasattan sonra güneşte kurutulur; kabuğu dağılmadan çabuk pişmesiyle bilinir.",
@@ -383,7 +383,7 @@
     {
       "id": "20-tavas-yanik-koyun-yogurdu",
       "name": "Tavas Yanık Koyun Yoğurdu",
-      "category": "diger",
+      "category": "peynir",
       "registered": true,
       "registrationType": "mahreç",
       "description": "Koyun sütü odun ateşinde bakır kazanda kaynatılırken dibi hafifçe tutturulur; yoğurda bu yüzden yanık kokusu ve tadı geçer. Önceki günün mayasıyla mayalanır, katkısız ve koyu kıvamlıdır; süzme olarak da yapılır.",

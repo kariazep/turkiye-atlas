@@ -156,7 +156,7 @@
       "id": "59-hora-feneri",
       "name": "Hora Feneri",
       "district": "Şarköy",
-      "kind": "diger",
+      "kind": "kule",
       "lat": 40.70292,
       "lon": 27.30681,
       "why": "Hoşköy kıyısındaki tepede, Sultan Abdülmecid'in buyruğuyla 1861'de Fransız mühendislerin Fransa'dan getirilen malzemeyle yaptığı deniz feneri; bugün de Marmara'ya ışık tutar. Kulenin içinin ziyarete açık olup olmadığı gitmeden bakılmalı.",
@@ -355,7 +355,7 @@
     {
       "id": "59-bulama",
       "name": "Bulama",
-      "category": "diger",
+      "category": "kiler",
       "registered": true,
       "registrationType": "mahreç",
       "description": "Üzüm şırasının odun ateşinde uzun süre kaynatılıp çöğen suyu katılarak büyük sopalarla karıştırılmasıyla koyulaşan tatlı üzüm ürünü; Trakya'da kahvaltı sofralarında yenir. Süleymanpaşa Belediyesi'nin başvurusuyla 2024'te tescillendi.",
@@ -373,7 +373,7 @@
     {
       "id": "59-yapincak-salamura-asma-yapragi",
       "name": "Tekirdağ Yapıncak Salamura Asma Yaprağı",
-      "category": "diger",
+      "category": "kiler",
       "registered": true,
       "registrationType": "menşe",
       "description": "Süleymanpaşa ve Şarköy bağlarında mayıs-haziranda tek tek toplanan ince, az dilimli Yapıncak asma yaprağının tuzlu suda birkaç hafta bekletilmesiyle yapılan salamura; zeytinyağlı sarma için aranır. 2020'de tescillendi.",

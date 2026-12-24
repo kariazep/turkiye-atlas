@@ -1,5 +1,6 @@
 // Eski sürümlerin örnek dosyaları, diskteki metinleriyle (bayt bayt karşılaştırma için). Yalnızca testler kullanır.
-// Sürüm 2 örneklerini 1.12.0'ın, sürüm 3 örneklerini 1.13.0'ın kendi serializeJournal'ı yazdı; elle değiştirilmez.
+// Sürüm 2 örneklerini 1.12.0'ın, sürüm 3 örneklerini 1.13.0'ın, sürüm 4 örneğini 1.18.0'ın kendi serializeJournal'ı
+// yazdı; elle değiştirilmez.
 const files = import.meta.glob<string>('./fixtures/s*-*.json', { query: '?raw', import: 'default', eager: true });
 
 function fixtureText(name: string): string {
@@ -59,6 +60,9 @@ export const V3_FIXTURE_NAMES = [
 export type V3FixtureName = (typeof V3_FIXTURE_NAMES)[number];
 
 export const v3FixtureText = (name: V3FixtureName): string => fixtureText(name);
+
+// 1.18.0'da türü “Diğer” olan, sonra kendi türünü alan kayıtların işaretlendiği defter.
+export const formerlyOtherText = (): string => fixtureText('s4-turu-diger.json');
 
 // Sürüm 2 ya da 3 dosyasının bugünkü sürümle yazılmış hâlinden beklenen metin: yalnızca ilk satırdaki sürüm numarası
 // değişir.
