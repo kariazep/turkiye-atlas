@@ -106,7 +106,7 @@
       "lon": 39.0381,
       "hook": "Üstünde durduğu kaya kütlesinden nehrin kıvrımları izlenir.",
       "priority": "vakit-varsa",
-      "why": "Yaklaşık 8.000 m²'lik kale 1080-1228 arasında Mengücek Beyliği'nin merkeziydi; kazılarda Bey Camii, evler ve Tanasur Deresi'ne inen 350 m'lik su tüneli çıktı. Geceleri ışıklandırılır. Eteğindeki sekizgen türbenin Melik Gazi'ye ait olduğu kabul edilir.",
+      "why": "Yaklaşık 8.000 m²'lik kale 1080-1228 arasında Mengücek Beyliği'nin merkeziydi; kazılarda Bey Camii, evler ve Tanasur Deresi'ne inen 350 m'lik su tüneli çıktı. Eteğindeki sekizgen türbenin Melik Gazi'ye ait olduğu kabul edilir; türbe Eylül 2026'da onarımdaydı, gitmeden sorulmalı.",
       "ids": {
         "osm": "node/2968016744"
       },
@@ -116,9 +116,10 @@
         "goturkiye.com",
         "OpenStreetMap",
         "Wikidata",
-        "Yolcu360"
+        "Yolcu360",
+        "Türkiye Today"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "24-mama-hatun-kulliyesi",
@@ -129,7 +130,7 @@
       "lon": 40.3856,
       "hook": "Eski yol konağı bugün de kullanılıyor: 2026'da kervansarayda bir fotoğraf sergisi açıldı.",
       "priority": "vakit-varsa",
-      "why": "Saltuklu hükümdar kızı Mama Hatun adına yapılan külliyenin kümbeti, dilimli gövdesini çevreleyen dairesel duvarıyla benzersiz sayılır; 51x51 m'lik kervansaray ve hamam da vardır. 2018'de onarıma alındı; gitmeden açık olup olmadığına bakılmalı.",
+      "why": "Saltuklu hükümdar kızı Mama Hatun adına yapılan külliyenin kümbeti, dilimli gövdesini çevreleyen dairesel duvarıyla benzersiz sayılır; 51x51 m'lik kervansaray ve hamam da vardır. 2018'de onarıma alındı; hangi bölümlerin gezilebildiği gitmeden sorulmalı.",
       "sources": [
         "Küre Ansiklopedi",
         "NTV",
@@ -138,7 +139,7 @@
         "Wikidata",
         "Aile ve Sosyal Hizmetler Bakanlığı"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "24-altintepe",
@@ -189,14 +190,15 @@
       "lon": 39.4954,
       "hook": "Telesiyejle çıkarken şehir izlenir, eteğinde Ardıçlı Gölü vardır; sezonda servis kalkar.",
       "priority": "meraklisina",
-      "why": "Şehir merkezine yaklaşık 12 km uzaklıktaki merkez 2.970 metre dolayına çıkar; uzunluğu 2.500 m'yi aşan pistlere teleferik ve telesiyejle ulaşılır, gece kayağı da yapılabilir.",
+      "why": "Şehre yakın kayak merkezinin pistlerine teleferik ve telesiyejle çıkılır, gece kayağı da yapılabilir. Aralık 2026'da sezon açılırken 13 pist bulunduğu ve pistlerin toplam uzunluğunun 50 kilometre olduğu açıklandı.",
       "sources": [
         "NTV",
         "yolcu360",
         "Küre Ansiklopedi",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Politikam"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "24-eksisu-mesire-alani",
@@ -357,7 +359,7 @@
       "registrationType": "mahreç",
       "hook": "Tadı yalnızca üzümle cevizden gelir, ayrıca şeker katılmaz.",
       "priority": "vakit-varsa",
-      "description": "İri Cimin üzümleri ikiye bölünüp çekirdeği çıkarılarak kurutulur, her parça bir ceviz içini sarar; sonra ince pamuk ipe dizilip güneşte yeniden kurutulur. Kışın kuru yemiş gibi yenir, üzüm basmacası da denir.",
+      "description": "İri Cimin üzümleri koparılmadan ortadan yarılır, çekirdeği çıkarılıp kurutulur; üst üste konan üç üzüm yarım ceviz içinin çevresine sarılır, ince pamuk ipe dizilip güneşte yeniden kurutulur. Kışın kuru yemiş gibi yenir, üzüm basmacası da denir.",
       "ingredients": [
         "Kuru Cimin üzümü",
         "Taze ceviz içi"
@@ -383,7 +385,7 @@
         "Türk Patent Coğrafi İşaretler Portalı",
         "yemek.com"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "24-erzincan-kesme-kadayifi",

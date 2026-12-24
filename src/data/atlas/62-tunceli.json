@@ -14,7 +14,7 @@
     {
       "id": "62-munzur-vadisi-milli-parki",
       "name": "Munzur Vadisi Milli Parkı",
-      "district": "Merkez / Ovacık",
+      "district": "Merkez, Ovacık",
       "kind": "doga",
       "lat": 39.30509,
       "lon": 39.40529,
@@ -33,7 +33,7 @@
         "yolcu360 blog",
         "OpenStreetMap"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "62-munzur-gozeleri",
@@ -81,7 +81,7 @@
     {
       "id": "62-pulumur-vadisi",
       "name": "Pülümür Vadisi",
-      "district": "Merkez / Pülümür",
+      "district": "Merkez, Pülümür",
       "kind": "doga",
       "lat": 39.19028,
       "lon": 39.69278,
@@ -93,7 +93,7 @@
         "bizevdeyokuz",
         "Wikidata"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "62-hatun-koprusu",
@@ -164,7 +164,7 @@
       "lon": 39.2717,
       "hook": "Suyun altındaki nizamiyesi 51 yılda yalnızca iki kez, kuraklıkta ortaya çıktı.",
       "priority": "mutlaka",
-      "why": "Keban Baraj Gölü'nün yükselmesiyle bir adada kalan kaleye, belirli günlerde Pertek iskelesinden kalkan teknelerle yaklaşık 5 km'lik bir yolculukla gidilir.",
+      "why": "Keban Baraj Gölü'nün yükselmesiyle bir adada kalan kaleye, belirli günlerde Pertek iskelesinden kalkan teknelerle yaklaşık 5 km'lik bir yolculukla gidilir. Sefer günü gitmeden sorulmalı.",
       "ids": {
         "osm": "way/209209101",
         "wikidata": "Q6025389"
@@ -209,7 +209,7 @@
       "lon": 39.32551,
       "hook": "Sökülürken taşlarına yazılan numaralar hâlâ görülebilir.",
       "priority": "vakit-varsa",
-      "why": "Kitabesine göre 1569'da tamamlanan, üç kubbeli son cemaat yeri ve avludaki şadırvanıyla bilinen cami; Keban Barajı yapılırken taşları numaralanıp bugünkü yerine taşındı.",
+      "why": "Kitabesine göre 1569'da tamamlanan cami, üç kubbeli son cemaat yeri ve buradaki eyvan biçimli çeşmesiyle bilinir; Keban Barajı yapılırken taşları numaralanıp bugünkü yerine taşındı.",
       "ids": {
         "osm": "way/338937335",
         "wikidata": "Q127635144"
@@ -220,7 +220,7 @@
         "goturkiye.com",
         "OpenStreetMap"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "62-yelmaniye-camii",
@@ -268,7 +268,7 @@
       "lon": 39.0516,
       "hook": "1997'de çalınan kitabesi, yirmi yıl sonra ilçede boş bir arazide bulundu.",
       "priority": "meraklisina",
-      "why": "Ulukale köyündeki iki katlı türbe; kitabesi 1550-1551 tarihini verir, alt katı mezar odası, üst katı mescit olarak düzenlenmiştir.",
+      "why": "Ulukale köyündeki iki katlı türbe; alt katı mezar odası, üst katı mescit olarak düzenlenmiştir. 1550-1551 tarihini veren kitabesi, bulunduktan sonra koruma altına alındı.",
       "sources": [
         "yolcu360 blog",
         "Yeni Bakış",
@@ -276,7 +276,7 @@
         "Wikidata",
         "CNN Türk"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "62-mazgirt-kalesi",
@@ -332,7 +332,7 @@
       "registrationType": "menşe",
       "hook": "Yabanda yalnızca bu ilde yetişir; öteki sarımsaklardan daha tatlı, kokusu daha azdır.",
       "priority": "mutlaka",
-      "description": "Tunceli'ye özgü Allium tuncelianum türünden, tek dişli sarımsak. Dağlarda kayalık yerlerde doğal olarak yetişir; koruma amacıyla Ovacık'ta tarlada üretimi de başlatıldı.",
+      "description": "Tunceli'ye özgü Allium tuncelianum türünden, tek dişli sarımsak. Dağlarda kayalık yerlerde doğal olarak yetişir; koruma amacıyla Ovacık'ta tarlada üretimi de başlatıldı. Yabanisini sökmek ve satmak yasaktır.",
       "origin": "1.000 ile 2.500 metre arasındaki kayalık yerlerde kendiliğinden yetişir. Başka sarımsaklardan farklı olarak çiçek açar, tohumla da çoğalır. Türkiye Bitkileri Kırmızı Kitabı'nda “zarar görebilir” sınıfındadır.",
       "whenEaten": "Tarlada yetiştirileni ağustosta sökülür, 8-12 gün gölgede kurutulduktan sonra tüketime sunulur.",
       "variants": "Tescil, tarlada yetiştirileni kapsar; yabanisi koruma altındadır.",
@@ -355,7 +355,7 @@
         "goturkiye.com",
         "Cumhuriyet"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "62-munzur-bali",
@@ -433,7 +433,7 @@
       "registrationType": "menşe",
       "hook": "Olgun meyve, ağacın altına serilen filelere kendiliğinden düşer.",
       "priority": "mutlaka",
-      "description": "Çemişgezek'in Ulukale ve Bozağaç köylerinde yetişen çekirdeksiz, küçük taneli ve çok şekerli beyaz dut. Çoğunlukla güneşte kurutulup çerez olarak satılır; pekmez ve pestili de yapılır.",
+      "description": "Çemişgezek'in Ulukale ve Bozağaç köylerinde yetişen çekirdeksiz, küçük taneli beyaz dut. Çoğunlukla güneşte kurutulup çerez olarak satılır; pekmez ve pestili de yapılır.",
       "origin": "Ulukale, Çemişgezek'in bir köyüdür; Bozağaç ve yakın yerleşimlerle birlikte 350 kadar üretici yaklaşık 3.000 dekarda dut yetiştirir. Beyaz dut türündendir; meyvesi döllenmeden tutar.",
       "whenEaten": "Mayısın üçüncü haftasından temmuz ortasına kadar toplanır, 2-3 gün güneşte kurutulur.",
       "howEaten": "Daha çok kurusu, çerez olarak yenir.",
@@ -464,7 +464,7 @@
         "DHA",
         "Cumhuriyet"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "62-pulumur-yer-alti-kaynak-tuzu",
@@ -539,7 +539,7 @@
       "registrationType": null,
       "hook": "Ceviz büyüklüğündeki hamur, ters çevrilmiş kalburun üstüne bastırılıp biçimlenir.",
       "priority": "vakit-varsa",
-      "description": "Un, yumurta, yoğurt ve sıvı yağla yoğrulan hamurdan kızartılıp şerbete batırılan tatlı.",
+      "description": "Un, yumurta, yoğurt ve yağla yoğrulan hamurdan kızartılıp şerbete batırılan tatlı.",
       "ingredients": [
         "Un, tuz",
         "Yoğurt",

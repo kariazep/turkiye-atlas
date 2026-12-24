@@ -197,7 +197,7 @@
       "lon": 41.5195,
       "hook": "Orta Çağ'dan kalma Ermeni yapı topluluğundan bugün harabe hâlinde bölümler görülür.",
       "priority": "meraklisina",
-      "why": "Muş'un yaklaşık 11 km güneydoğusunda, Kepenek köyündeki Ermeni manastırının kuruluşu geleneğe göre 4. yüzyıla dayanır; bugünkü kalıntılar 11. yüzyıl ve sonrasına aittir. Çan kulesinin alt katı ve şapel duvarları harabe hâlinde ayaktadır.",
+      "why": "Muş'un yaklaşık 11 km güneydoğusunda, Kepenek köyü yakınındaki Ermeni manastırının kuruluşu geleneğe göre 4. yüzyıla dayanır; bugünkü kalıntılar 11. yüzyıl ve sonrasına aittir. Çan kulesinin alt katı ve şapel duvarları harabe hâlinde ayaktadır.",
       "ids": {
         "osm": "way/183044068",
         "wikidata": "Q2062428"
@@ -209,7 +209,7 @@
         "enuygun",
         "OpenStreetMap"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "49-akdogan-golleri",
@@ -321,7 +321,7 @@
       "registrationType": "mahreç",
       "hook": "İçli köfteyi andırır; bulgurlu hamuru en az yarım saat yoğrulur.",
       "priority": "mutlaka",
-      "description": "Satırla çekilmiş et ve ince bulgur hamurunun içine kavrulmuş yağlı kıyma ve soğan konur; köfteler haşlanır, pul biberli tereyağında çevrilip kekikli yağ sosuyla sunulur. Yörede hafta direği diye de anılır.",
+      "description": "Satırla kıyılmış et ve ince bulgur hamurunun içine kavrulmuş yağlı kıyma ve soğan konur; köfteler haşlanır, pul biberli tereyağında çevrilip kekikli yağ sosuyla sunulur. Yörede hafta direği diye de anılır.",
       "ingredients": [
         "Yağsız ve yağlı kıyma",
         "İnce bulgur",
@@ -465,7 +465,7 @@
       "registrationType": null,
       "hook": "Yaprağın sarmaya gelmeyen sert parçaları atılmaz, tencerenin dibine döşenir.",
       "priority": "vakit-varsa",
-      "description": "Lahana yaprakları bulgur, yağlı kıyma ve soğanla sarılır; lahananın sert kısımları (kırçik) domates, biber ve salçayla sos yapılıp sarmalarla kat kat dizilir. Kırkçikli kelem dolması adıyla da bilinir.",
+      "description": "Lahana yaprakları bulgur, yağlı kıyma ve soğanla sarılır; lahananın sert kısımları (kırçik) domates, biber ve salçayla sos yapılıp sarmalarla kat kat dizilir. Kırçikli (kimi kaynakta kırkçikli) kelem dolması diye de bilinir.",
       "ingredients": [
         "Lahana",
         "Yağlı kıyma",
@@ -485,7 +485,7 @@
         "goturkiye.com",
         "DergiPark (akademik makale)"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "49-hez-dolmasi",

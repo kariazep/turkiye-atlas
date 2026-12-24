@@ -73,7 +73,7 @@
       "lon": 44.13467,
       "hook": "Yörede “baba” diye anılan şairin mezarında dua edilir, huzur ve şifa dilenir.",
       "priority": "vakit-varsa",
-      "why": "Mem û Zîn mesnevisinin yazarı, 1651 doğumlu şair ve mutasavvıf Ahmed-i Hânî'nin anıt mezarı, İshak Paşa Sarayı'nın yaklaşık 500 metre doğusundaki yamaçtadır. Yanında sonradan yapılmış bir cami ve hazire bulunur; saraydan da görülür.",
+      "why": "Mem û Zîn mesnevisinin yazarı, 1651 doğumlu şair ve mutasavvıf Ahmed-i Hani'nin anıt mezarı, İshak Paşa Sarayı'nın yaklaşık 500 metre doğusundaki yamaçtadır. Yanında sonradan yapılmış bir cami ve hazire bulunur; saraydan da görülür.",
       "sources": [
         "Küre Ansiklopedi",
         "Kültür ve Turizm Bakanlığı",
@@ -81,7 +81,7 @@
         "goturkiye.com",
         "OpenStreetMap"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "4-eski-bayezid-camii",
@@ -92,7 +92,7 @@
       "lon": 44.13232,
       "hook": "1687'de onarıldığı kitabesinden bilinir; kubbesi riskli, içeri girmeden önce sorulmalı.",
       "priority": "vakit-varsa",
-      "why": "Kalenin güney eteğinde, saraya çıkan yamaçtaki tek kubbeli taş cami 16. yüzyıla tarihlenir ve Yavuz Sultan Selim dönemine bağlanır. Kahverengi, sarı, kırmızı ve beyaz kesme taşla örülen yapı 2012'de onarıldı; ibadete kapalıdır, saray gezisiyle birlikte görülür.",
+      "why": "Kalenin güney eteğinde, saraya çıkan yamaçtaki tek kubbeli taş cami 16. yüzyıla tarihlenir ve Yavuz Sultan Selim dönemine bağlanır. 2012'de onarıldı; ibadete kapalıdır. Temmuz 2025'te kubbesinin çökme riski yüzünden ziyaret denetimliydi; girilip girilmediği sarayda sorulmalı.",
       "ids": {
         "osm": "way/304043708",
         "wikidata": "Q127787917"
@@ -160,7 +160,7 @@
       "lon": 43.5672,
       "hook": "Adasında tarihî kalıntılar bulunur; kadife ördek kolonisiyle önemli bir kuş alanıdır.",
       "priority": "vakit-varsa",
-      "why": "Taşlıçay ile Doğubayazıt arasında, yaklaşık 2.240 metre yükseklikte bir lav akıntısının önünü kesmesiyle oluşan göl, Türkiye'nin en yüksek göllerindendir. Doğal üreyen kırmızı benekli alabalığı ve adacığıyla bilinir; kışın donan yüzeyinde buz balıkçılığı ve kızak yapılır.",
+      "why": "Taşlıçay ile Doğubayazıt arasında, yaklaşık 2.240 metre yükseklikteki göl, lav akıntısının suyun önünü kesmesiyle oluştu; Türkiye'nin en yüksek göllerindendir. Doğal üreyen kırmızı benekli alabalığı ve adacığıyla bilinir; kışın donan yüzeyinde buz balıkçılığı ve kızak yapılır.",
       "ids": {
         "osm": "relation/2861302",
         "wikidata": "Q3675845"
@@ -173,7 +173,7 @@
         "OpenStreetMap",
         "Wikidata"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "4-tendurek-dagi",
@@ -184,7 +184,7 @@
       "lon": 43.86699,
       "hook": "Kraterinde çamur kaynar; gaz çıkan bazı bacalarda 84 derece ölçülmüştür.",
       "priority": "meraklisina",
-      "why": "Doğubayazıt'ın güneyinde, Van sınırındaki 3.533 metrelik kalkan volkanın yaklaşık 1,1 km genişliğinde bir krateri ve hâlâ gaz ve buhar çıkaran bacaları vardır. 1855'teki gaz ve kül patlaması Türkiye'deki en genç kayıtlı patlama sayılır; eteklerine lav akıntıları yayılır.",
+      "why": "Doğubayazıt'ın güneyinde, Van sınırındaki 3.533 metrelik kalkan volkanın yaklaşık 1,1 km genişliğinde bir krateri ve hâlâ gaz ve buhar çıkaran bacaları vardır. 1855'teki gaz ve kül patlaması Türkiye'deki en genç kayıtlı patlama sayılır. Kratere çıkmadan yol ve izin sorulmalı.",
       "ids": {
         "osm": "node/883963518",
         "wikidata": "Q1125445"
@@ -196,7 +196,7 @@
         "OpenStreetMap",
         "Wikidata"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "4-diyadin-kaplicalari",
@@ -268,14 +268,15 @@
       "lon": 44.07234,
       "hook": "Turna, büyük ak balıkçıl ve tepeli patka gibi kuşlar görülür.",
       "priority": "meraklisina",
-      "why": "Ağrı Dağı'ndan inen sularla beslenen ovadaki tatlı su gölleri ve sazlıklarda 111 kuş türü kaydedilmiştir; göçmen kuşlar için önemli bir duraktır. Sazlıkların bir bölümü yazın kurur.",
+      "why": "Ağrı Dağı'ndan inen sularla beslenen ovadaki tatlı su gölleri ve sazlıklarda 100'den çok kuş türü kaydedilmiştir; göçmen kuşlar için önemli bir duraktır. Sazlıkların bir bölümü yazın kurur.",
       "sources": [
         "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı",
         "Kültür ve Turizm Bakanlığı",
         "SERKA",
-        "Wikidata"
+        "Wikidata",
+        "TRT Haber"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     }
   ],
   "foods": [
@@ -287,7 +288,7 @@
       "registrationType": "mahreç",
       "hook": "Yapımı yarım günü bulur; mideyi yormayan et yemeği diye bilinir.",
       "priority": "mutlaka",
-      "description": "Genç danaların yağsız but eti taş üzerinde tahta tokmakla yaklaşık iki saat dövülüp hamur kıvamına getirilir, soğan ve tuzla yoğrulup iri köfteler hâlinde haşlanır; aynı suda pişen pilavla, üzerine eritilmiş tereyağı dökülerek sunulur.",
+      "description": "Genç danaların yağsız but eti taş üzerinde tahta tokmakla bir iki saat dövülüp hamur kıvamına getirilir, soğan, yumurta, az un ve tuzla yoğrulup iri köfteler hâlinde haşlanır; aynı suda pişen pilavla, üzerine eritilmiş tereyağı dökülerek sunulur.",
       "ingredients": [
         "Yağsız sığır but eti",
         "Kuru soğan",
@@ -362,7 +363,7 @@
       "registrationType": "mahreç",
       "hook": "İsteyen içine çiriş otu katar; baharda tazesi, öteki aylarda dondurulmuşu kullanılır.",
       "priority": "vakit-varsa",
-      "description": "Islatılmış bulgur ya da kırma buğday tereyağıyla, ne çok sulu ne çok katı bir kıvama gelene dek karıştırılarak pişirilir; sıcak sunulur, üstüne eritilmiş tereyağı gezdirilir. İsteğe göre yörede gulik otu denen bir yaprak katılır.",
+      "description": "Islatılmış bulgur ya da kırma buğday tereyağıyla, ne çok sulu ne çok katı bir kıvama gelene dek karıştırılarak pişirilir; sıcak sunulur, üstüne eritilmiş tereyağı gezdirilir. İsteğe göre, yörede gulik denen çiriş otu katılır.",
       "ingredients": [
         "Bulgur ya da yarma",
         "Tereyağı",
@@ -552,7 +553,7 @@
       "registrationType": null,
       "hook": "Akşamdan tandıra konur, sabaha kadar pişer; sonra ahşap tokmakla dövülür.",
       "priority": "vakit-varsa",
-      "description": "Buğday ile etin tuzsuz olarak tandırdaki kaplarda saatlerce kaynatılması, pişince tuz ve yağ eklenmesiyle yapılan yemek; Ağrı tarifinde tavşan eti geçer.",
+      "description": "Buğday yarması ile kuzu ya da dana etinin tandırdaki kazanda gece boyu pişirilip dövülmesiyle yapılan yemek; tavşan etiyle yapıldığını yazanlar da vardır.",
       "ingredients": [
         "Buğday yarması",
         "Kuzu ya da dana eti",
@@ -604,7 +605,7 @@
       "registrationType": null,
       "hook": "Çirişi hamura konmadan önce soğanla birlikte tereyağında kavrulur.",
       "priority": "vakit-varsa",
-      "description": "Dinlendirilen buğday unu hamuru ince açılır, içine çiriş otu konup sac üzerinde pişirilir; dinlendikten sonra tereyağı sürülerek sunulur.",
+      "description": "Dinlendirilen mayalı buğday unu hamuru açılır, içine soğanla sotelenmiş çiriş otu konup sac üzerinde pişirilir; üstüne tereyağı sürülerek yenir.",
       "ingredients": [
         "Buğday unu",
         "Maya",

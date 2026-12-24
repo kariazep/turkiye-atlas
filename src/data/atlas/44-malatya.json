@@ -152,7 +152,7 @@
       "lon": 38.36475,
       "hook": "Avlu ve iç han kapısında birer kitabe vardır; giriş üstündeki bölüm mescit sanılır.",
       "priority": "vakit-varsa",
-      "why": "IV. Murat'ın silahtarı Mustafa Paşa'nın 1637'de Eski Malatya'da yaptırdığı, açık avlulu ve kapalı bölümlü kervansaray yaklaşık 68x76 metre boyutundadır; 2007-2010 arasında onarıldı.",
+      "why": "IV. Murat'ın silahtarı Mustafa Paşa'nın 1637'de Eski Malatya'da yaptırdığı, açık avlulu ve kapalı bölümlü kervansaray 2007-2010 arasında onarıldı. 2023 depreminde hasar gördü; il müdürlüğüne göre ziyarete kapalı, Ağustos 2025 tarihli bir habere göre açık. Gitmeden sorulmalı.",
       "ids": {
         "osm": "relation/10075548"
       },
@@ -164,7 +164,7 @@
         "OpenStreetMap",
         "YouTube: Alp Yollarda"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "44-fotograf-makinesi-muzesi",
@@ -432,7 +432,7 @@
       "registrationType": "mahreç",
       "hook": "Ad iş bölümüyle açıklanır: irilerini anneler doldurur, ufaklarını kızlar yuvarlar.",
       "priority": "vakit-varsa",
-      "description": "Bulgurdan yapılan iri içli köftelerle küçük içsiz köftelerin nohut ve et suyuyla birlikte pişirildiği sulu yemek; tiritli köfte adıyla da tescillidir.",
+      "description": "Bulgurdan yapılan iri içli köftelerle küçük içsiz köftelerin nohutlu, salçalı bir suda pişirildiği sulu yemek; tiritli köfte adıyla da tescillidir.",
       "ingredients": [
         "Orta bulgur",
         "Dana kıyma",
@@ -458,7 +458,7 @@
         "Sabah",
         "bizevdeyokuz"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "44-malatya-icli-koftesi",
@@ -573,7 +573,7 @@
       "registrationType": "mahreç",
       "hook": "Hamuruna öğütülmüş kayısı çekirdeği girer, ağızda dağılır, konuğa ikram edilir.",
       "priority": "vakit-varsa",
-      "description": "Tereyağı, pudra şekeri ve unla yoğrulan hamurdan yapılan, üstü pişerken çatlayan kurabiye; üzerine kayısı çekirdeği konur, hamuruna kayısı çekirdeği unu da katılabilir.",
+      "description": "Tereyağı, pudra şekeri ve unla yoğrulan hamurdan yapılan, üstü pişerken çatlayan kurabiye; hamuruna kayısı çekirdeği unu katılır, üzerine kayısı çekirdeği konur.",
       "ingredients": [
         "Buğday unu",
         "Tereyağı",
@@ -600,7 +600,7 @@
         "Küre Ansiklopedi",
         "Ensonhaber (AA)"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "44-akcadag-kombesi",
@@ -610,7 +610,7 @@
       "registrationType": "mahreç",
       "hook": "Hıdırellez'de çapı bir metreyi bulan bakır leğende pişer, komşulara dağıtılır.",
       "priority": "vakit-varsa",
-      "description": "Buğday ve kepekli unla açılan katların arasına kavurma konarak yapılan, üstüne yumurta sarısı sürülüp çörek otu serpilerek fırınlanan katmerli ekmek.",
+      "description": "Kepekli esmer undan açılan iki yufkanın arasına kavurma ya da kavrulmuş kıyma konup bakır leğende, odun közünde pişirilen hamur işi. Tescilli tarifte üstüne salçalı su sürülür; Malatya'dan bir kömbe tarifinde bunun yerine yumurta sarısı ve çörek otu var.",
       "ingredients": [
         "Kunduru buğdayının unu",
         "Kavurma ya da kavrulmuş kıyma",
@@ -637,7 +637,7 @@
         "Pegasus şehir rehberi",
         "Fırat Kalkınma Ajansı"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "44-arapgir-kohnu-uzumu",
@@ -677,7 +677,7 @@
       "registrationType": "mahreç",
       "hook": "Toprak küpte 15-18 gün bekler, kulplu bakır kupayla sunulur.",
       "priority": "vakit-varsa",
-      "description": "Ayranın içine ince doğranmış acı biber ve semizotu (yörede pirpirim) katılarak hazırlanan içecek; pirpirimli ya da semizotlu acılı ayran adlarıyla tescillidir.",
+      "description": "Ayranın içine boylamasına kesilmiş acı kırmızıbiber ve semizotu (yörede pirpirim) katılarak hazırlanan içecek; pirpirimli ya da semizotlu acılı ayran adlarıyla tescillidir.",
       "ingredients": [
         "Yoğurt ya da süzme yoğurt",
         "Semizotu (pirpirim)",
@@ -702,7 +702,7 @@
         "bizevdeyokuz",
         "Fırat Kalkınma Ajansı"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "44-malatya-ayranli-soguk-corba",
@@ -784,7 +784,7 @@
         "44-malatya-icli-koftesi",
         "44-yesilyurt-kiraz-yapragi-sarmasi"
       ],
-      "why": "Fotoğraf Makinesi Müzesi ile aynı sokaktaki taş fırınlı lokanta; 2026 Kültür Yolu Festivali'nin lezzet noktalarından biri oldu, kağıt kebabı ve haşlama içli köfte için öneriliyor, hafta sonu kahvaltısı da biliniyor.",
+      "why": "Fotoğraf Makinesi Müzesi ile aynı sokaktaki taş fırınlı lokanta; 2026 Kültür Yolu Festivali'nin lezzet noktalarından biri oldu, kağıt kebabı ve haşlama içli köfte için öneriliyor, hafta sonu kahvaltısı da biliniyor. Bu yemekler gitmeden sorulmalı.",
       "sources": [
         "Habertürk",
         "Hürriyet Daily News",
@@ -793,7 +793,7 @@
         "OpenStreetMap",
         "GZT (AA)"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "44-tarihi-haci-baba-lokantasi",
@@ -807,14 +807,14 @@
       "foods": [
         "44-malatya-kagit-kebabi"
       ],
-      "why": "Kağıt kebabıyla en çok anılan et lokantalarından; 2023 depreminde dükkânları zarar gördü, 2026 Kültür Yolu Festivali'nin lezzet noktaları arasında yeniden yer aldı.",
+      "why": "2023 depreminde dükkânları zarar gördü; adı 2026 Kültür Yolu Festivali'nin lezzet noktaları arasında geçiyor. Bugünkü adresi doğrulanamadı; gitmeden sorulmalı.",
       "sources": [
         "bizevdeyokuz",
         "Pegasus şehir rehberi",
         "Hürriyet",
         "Hürriyet Daily News"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     }
   ],
   "buys": [
