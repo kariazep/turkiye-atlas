@@ -10,6 +10,7 @@ Required Notice: Copyright (c) 2026 kariazep (https://github.com/kariazep)
 | Atlas kayıt metinleri (`src/data/atlas/`) ve belgeler | Creative Commons BY-NC-SA 4.0 | `LICENSE-CONTENT.txt` |
 | `data-raw/osm/` ve OpenStreetMap'ten türeyen veri (atlas kayıtlarındaki OpenStreetMap kaynaklı koordinat ve adresler dahil) | ODbL 1.0 | © OpenStreetMap katkıda bulunanlar |
 | `src/data/districts/` ve `data-raw/ilce/` (OpenStreetMap'ten sadeleştirilmiş ilçe sınırları ve köken kayıtları) | ODbL 1.0 | © OpenStreetMap katkıda bulunanlar |
+| `data-raw/kimlik/` (atlas kayıtlarının OpenStreetMap'teki karşılıkları; `data-raw/osm/` dosyalarından türetildi) | ODbL 1.0 | © OpenStreetMap katkıda bulunanlar |
 | `data-raw/wikidata/` ve ondan türeyen il merkezi koordinatları (`src/data/province-centers.json`) | CC0 1.0 | Wikidata |
 
 Koordinat ve harita verisi kendi lisanslarında kalır; bu depo onlara ek kısıt koymaz. Aşağıdaki üçüncü taraf bileşenler de kendi lisanslarındadır.

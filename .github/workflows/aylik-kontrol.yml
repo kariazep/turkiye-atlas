@@ -1,0 +1,79 @@
+# Türkiye Atlası: atlasın hangi kayıtlarına yeniden bakmak gerektiğini söyler. OpenStreetMap'te silinen ya da değişen öğeleri,
+# açılmayan kaynak adreslerini ve raf ömrü dolan kayıtları arar; sonucu "aylik-kontrol" etiketli tek konuya (issue) yazar.
+# Bulgular denetlenmemiştir. Hiçbir dosyayı ya da dalı değiştirmez; yetkisi konu yazmakla sınırlıdır, gizli değişken kullanmaz.
+# Yalnızca elle başlatılır: Actions → "Aylık kontrol" → Run workflow. "deneme" kipi yalnızca çalışmanın özet sayfasına yazar.
+# Depo herkese açık olduğu için konu, özet sayfası ve günlük de herkese açıktır.
+# Çalışma yalnızca betik hatasında, iki ağ denetimi de hiç yanıt almadığında ya da çalışma sürerken konu değiştiğinde (ör.
+# kapatıldığında) kırmızı biter; bulgu olması hata değildir. Aynı ay yeniden başlatılabilir.
+name: Aylık kontrol
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Kip: deneme (yalnızca bu çalışmanın özet sayfasına yazar) ya da yaz (konuyu günceller)"
+        required: false
+        default: deneme
+        type: choice
+        options:
+          - deneme
+          - yaz
+
+permissions:
+  contents: read
+  issues: write
+
+# Aynı anda tek çalışma: iki çalışma aynı konuyu yazmasın.
+concurrency:
+  group: aylik-kontrol
+  cancel-in-progress: false
+
+jobs:
+  kontrol:
+    name: Kayıtları denetle ve konuyu yaz
+    runs-on: ubuntu-latest
+    # Denetimlerin kendi süre bütçesi en çok 20 dakikadır; okunamayan denetim ötekileri durdurmaz.
+    timeout-minutes: 45
+    # Girdi betiğe doğrudan değil, ortam değişkeniyle geçer. Kip kararını betik verir (resolveMode).
+    env:
+      MODE_INPUT: ${{ inputs.mode }}
+      OUT: out/kontrol
+    defaults:
+      run:
+        shell: bash
+    # Hazır adımlar sürüm adıyla değil tam SHA ile sabittir. Paket kurulmaz; betikler yalnızca Node'un kendi parçalarını kullanır.
+    steps:
+      - name: Kodu al
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Node.js 24 kur
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Kipi belirle
+        id: kip
+        run: node scripts/kontrol/issue-command.mjs mode | tee -a "$GITHUB_OUTPUT"
+
+      # Belirteç yalnızca konuyu okuyan ve yazan adımdadır; denetimler arada, belirteçsiz çalışır.
+      - name: Önceki durumu oku
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/kontrol/issue-command.mjs read --state "$OUT/durum.json"
+
+      - name: Kayıtları denetle
+        run: npm run check:monthly -- --out "$OUT" --state "$OUT/durum.json"
+
+      - name: Özet yaz
+        run: node scripts/kontrol/issue-command.mjs summary --result "$OUT/sonuc.json" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Konuyu yaz
+        if: steps.kip.outputs.mode == 'yaz'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/kontrol/issue-command.mjs write --state "$OUT/durum.json" --result "$OUT/sonuc.json"
+
+      - name: Sonucu denetle
+        run: node scripts/kontrol/issue-command.mjs check --result "$OUT/sonuc.json"

@@ -176,4 +176,33 @@ ${errors.map((error) => `<p><strong style="color:#FF0000">Error</strong>: ${erro
     await promise;
     expect(logs).toContain('Overpass notu (ana.example): bilgi notu');
   });
+
+  describe('sunucunun metni istenmediğinde', () => {
+    const TEXT = '##[error]SUNUCU METNİ\n::error::x';
+    const quiet = async (answer) => {
+      const { fetchImpl } = fakeFetch({ [MAIN]: [answer, answer], [BACKUP]: [answer, answer] });
+      const { sleepImpl } = fakeSleep();
+      const { promise, logs } = run(fetchImpl, sleepImpl, { retryWaitsMs: [30_000], serverText: false });
+      const error = await promise.catch((caught) => caught);
+      return { logs, message: error.message };
+    };
+
+    it.each([
+      ['yeniden denenen hata', reply(504, `<p>Error: ${TEXT}</p>`), 'HTTP 504'],
+      ['başka hata', reply(400, TEXT), 'HTTP 400'],
+      ['yarım yanıt', reply(200, `{"elements": [{"name": "${TEXT}`), 'yanıt JSON değil'],
+      ['yarıda kalan sorgu', reply(200, { remark: `runtime error: ${TEXT}`, elements: [] }), 'sorgu yarıda kaldı'],
+      ['ağ hatası', new TypeError(TEXT), 'istek başarısız'],
+    ])('%s: günlükte ve hatada yalnızca sunucu adı ve sabit neden vardır', async (_, answer, reason) => {
+      const { logs, message } = await quiet(answer);
+      expect(message).toBe(`Overpass sunucularının hiçbiri yanıt veremedi — ana.example: ${reason} | yedek.example: ${reason}`);
+      expect(logs).toContain(`ana.example vazgeçildi: ${reason}; sıradaki sunucu deneniyor.`);
+      expect(logs.join('\n')).not.toMatch(/SUNUCU|##|::|error/);
+    });
+
+    it('hata olmayan notun yalnızca varlığı yazılır', async () => {
+      const { logs } = await quiet(reply(200, { remark: TEXT, elements: [] }));
+      expect(logs).toEqual(['Overpass ana.example: yanıtta not var.']);
+    });
+  });
 });
