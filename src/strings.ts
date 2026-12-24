@@ -1419,6 +1419,19 @@ export const strings = {
       motionLabel: 'HAREKET',
       motions: { normal: 'Olağan', reduced: 'Azalt' },
     },
+    // Ana ekran widget'ını ekleme; yalnızca telefonda. Android soruya ne yanıt verildiğini bildirmez: hiçbir cümle
+    // eklendiğini söylemez, added ekrandaki widget sayısına dayanır.
+    homeScreen: {
+      label: 'ANA EKRAN',
+      intro: 'Gittiğin illerin haritası ve günün kaydı telefonunun ana ekranında durur. Ana ekranı gören herkes bunları görebilir.',
+      add: 'Ana ekrana ekle',
+      added: 'Widget ana ekranında.',
+      working: 'Widget hazırlanıyor…',
+      asked: 'Eklemek için telefonunun sorusunu onayla.',
+      failed: 'Widget hazırlanamadı. Yeniden dene.',
+      // Telefonun ana ekranı uygulamadan eklemeyi desteklemiyorsa düğmenin yerinde.
+      manual: "Ana ekranda boş bir yere basılı tut, widget listesinden Türkiye Atlası'nı seç.",
+    },
     help: {
       label: 'YARDIM',
       guideLink: 'Nasıl kullanılır',
@@ -1430,6 +1443,11 @@ export const strings = {
     // SÜRÜM satırının üstündeki bağlantı.
     whatsNewLink: 'Yenilikler',
     versionLabel: 'SÜRÜM',
+    // Sürüm satırının altındaki dış bağlantı ve açıklaması.
+    newVersion: {
+      link: 'Yeni sürüme bak',
+      hint: 'Sürüm sayfası tarayıcıda açılır. Oradaki numara buradakinden büyükse yenisini indirip kurabilirsin.',
+    },
   },
   // Dışa verilen dosyalar.
   // Dışa aktarma: ekranı, girişleri ve dosyalara yazılan metinler.
@@ -1546,7 +1564,7 @@ export const strings = {
       {
         question: 'İnternet olmadan çalışır mı?',
         answer:
-          'Evet. Atlasın tamamı, içindeki haritalar da telefondadır; yalnızca Google Haritalar, yol tarifi, kaynak bağlantıları ve “Hata bildir” İnternet ister.',
+          'Evet. Atlasın tamamı, içindeki haritalar da telefondadır; yalnızca dışarı açılan bağlantılar İnternet ister: Google Haritalar, yol tarifi, “Başka harita uygulamasında aç”, kaynak ve kayıt bağlantıları, “Hata bildir” ve “Yeni sürüme bak”.',
       },
       {
         question: 'Kayıtlarım nerede duruyor?',
@@ -1649,8 +1667,19 @@ export const strings = {
         answer: "Ayarlar'daki GÖRÜNÜM bölümünden.",
       },
       {
+        question: 'Widget neden hemen değişmedi?',
+        answer:
+          'Widget uygulamayı açınca hemen yenilenir. Uygulama kapalıyken yaklaşık üç saatte bir kendini yeniler; gün değişince yeni kaydın görünmesi bu yüzden birkaç saat sürebilir. Beklemek istemezsen uygulamayı aç.',
+      },
+      {
         question: 'Yeni sürümü nasıl kurarım?',
-        answer: 'Yeni APK dosyasını indir ve “Güncelle”ye dokun; kayıtların yerinde kalır.',
+        answer:
+          "Ayarlar'ın sonundaki “Yeni sürüme bak” sürüm sayfasını tarayıcıda açar. Oradan yeni APK dosyasını indir ve “Güncelle”ye dokun; kayıtların yerinde kalır.",
+      },
+      {
+        question: 'Telefonum güncellemeyi engellerse ne yapayım?',
+        answer:
+          "Uygulamayı silme, kayıtların da silinir. Önce Ayarlar'dan yedek al, sonra çıkan uyarıyı ekran görüntüsüyle bildir. Nedeni Android'in 2027'de başlayan kurulum kuralı olabilir; Türkiye için gün açıklanmadı. Ayrıntısı kılavuzun “Kurma ve güncelleme” bölümünde.",
       },
     ],
   },

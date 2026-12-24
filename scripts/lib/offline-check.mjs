@@ -41,7 +41,12 @@ export const ALLOWED_URLS = [
     prefix: 'https://github.com/kariazep/turkiye-atlas/issues/new',
     reason: '"Hata bildir" dış bağlantısı; yalnızca dokununca sistem tarayıcısında açılır (src/lib/report.ts)',
   },
-  // Aşağıdaki ikisinin devamı olamaz: dizgi adresin kendisidir.
+  // Aşağıdaki üçünün devamı olamaz: dizgi adresin kendisidir.
+  {
+    prefix: 'https://github.com/kariazep/turkiye-atlas/releases/latest',
+    rest: /^$/,
+    reason: '"Yeni sürüme bak" dış bağlantısı; yalnızca dokununca sistem tarayıcısında açılır, sürüm denetlenmez (src/lib/release.ts)',
+  },
   {
     prefix: 'http://www.topografix.com/GPX/1/1',
     rest: /^$/,
