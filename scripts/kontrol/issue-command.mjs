@@ -60,7 +60,8 @@ export async function writeIssue(github, seen, result, log) {
   const found = await github.findIssues();
   requireSameIssue(seen, found);
   const { open } = found;
-  // Denetimler sürerken işaretlenen kutular korunur, gelecek çalışma onları gövdeden okur.
+  // Denetimler sürerken işaretlenen kutular, satırları yeni gövdede de aynıysa korunur; gelecek çalışma onları gövdeden okur.
+  // Satır bu ay değiştiyse ya da sınırın dışında kaldıysa işaret düşer, satır yeniden sorulur.
   const ticked = open === null ? new Set() : tickedMarks(open.body);
   const { month, state } = result;
   const title = issueTitle(result);
