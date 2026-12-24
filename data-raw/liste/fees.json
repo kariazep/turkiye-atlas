@@ -1,7 +1,7 @@
 {
   "source": "DÖSİMM Müze ve Ören Yeri Ücretleri",
   "readOn": "2026-12-24",
-  "note": "Bakanlığa bağlı müze ve ören yerlerinde giriş ücretli mi, Müzekart geçiyor mu. Tutar yazılmaz; tabloda kapalı görünen ya da değeri çelişen yer bu listede yoktur.",
+  "note": "Bakanlığa bağlı müze ve ören yerlerinde giriş ücretli mi, Müzekart geçiyor mu. Tutar yazılmaz; tabloda kapalı görünen ya da değeri çelişen yer bu listede yoktur. Karabük'teki iki yer (Hadrianopolis, Safranbolu Kent Tarihi Müzesi) tabloya göre 1 Ocak 2027'ye kadar ücretsizdir; o günden sonraki değerleri yazıldı.",
   "rows": [
     {"id": "1-adana-muze-kompleksi", "set": {"fee": "ucretli", "museumCard": true}},
     {"id": "1-anavarza-antik-kenti", "set": {"fee": "ucretsiz"}},

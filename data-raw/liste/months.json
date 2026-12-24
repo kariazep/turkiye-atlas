@@ -1,7 +1,7 @@
 {
   "source": "Meteoroloji Genel Müdürlüğü",
   "readOn": "2026-12-24",
-  "note": "Aylar, docs/ICERIK.md'deki uygun ay kuralıyla kurumun il istatistik sayfalarından çıkarıldı; cümleler kendi sözcüklerimizdir, sayfalardaki sayılar burada tutulmaz.",
+  "note": "Aylar, docs/ICERIK.md'deki uygun ay kuralıyla kurumun il istatistik sayfalarından çıkarıldı; cümleler kendi sözcüklerimizdir, sayfalardaki sayılar burada tutulmaz. Cümlede kış, ocak ortalaması 5 derecenin altındaysa soğuk yazar; uygun ayda 12 ya da daha çok yağışlı gün varsa sık sık yağmur yazar; en yüksek sıcaklık ortalaması 30 derecenin üstündeki aylar sıcak sayılır.",
   "rows": [
     {"province": 1, "set": {"bestMonths": [4, 5, 10, 11], "whenToGo": "Nisan, mayıs, ekim ve kasım gezmek için ılımandır. Haziran, temmuz, ağustos ve eylül sıcak geçer."}},
     {"province": 2, "set": {"bestMonths": [4, 5, 10], "whenToGo": "Nisan, mayıs ve ekim gezmek için ılımandır. Haziran, temmuz, ağustos ve eylül sıcak geçer."}},
