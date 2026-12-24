@@ -2,10 +2,11 @@
 // Kaynaktan alınanlar: klasörü olmayan yola "recursive" verilmeden yazılamaz; kodlama verilmezse içerik base64'tür;
 // rmdir ve deleteFile aynı silme işlevine gider, yani rmdir dosyayı, deleteFile boş klasörü de siler; dolu klasör
 // "recursive" olmadan silinmez. Yollar gerçek dosya sistemindeki gibi çözülür: ".." önbellekten çıkabilir.
+// Kaynaktan bilinmeyen: hedefi var olan ad değiştirme. Sahtesi hata verir; kullanan o duruma düşmemelidir.
 // Her çağrı, sonucu ne olursa olsun, kayda geçer.
 const ROOTS: Record<string, string> = { CACHE: '/data/user/0/app/cache', DATA: '/data/user/0/app/files' };
 
-export type FakeMethod = 'writeFile' | 'readdir' | 'rmdir' | 'deleteFile' | 'getUri';
+export type FakeMethod = 'writeFile' | 'readFile' | 'readdir' | 'rename' | 'rmdir' | 'deleteFile' | 'getUri';
 
 export interface FakeCall {
   method: FakeMethod;
@@ -94,6 +95,28 @@ export function createFakeFilesystem(scheme = '') {
       const bytes = options.encoding === 'utf8' ? new TextEncoder().encode(options.data) : decodeBase64(options.data);
       entries.set(target, { bytes, mtime: 0 });
       return { uri: `${scheme}${target}` };
+    },
+    async readFile(options: CallOptions & { encoding?: string }) {
+      const target = begin('readFile', options);
+      const bytes = entries.get(target)?.bytes;
+      if (!bytes) {
+        throw pluginError('0008', `'readFile' failed because file at '${target}' does not exist.`);
+      }
+      return { data: options.encoding === 'utf8' ? new TextDecoder().decode(bytes) : btoa(String.fromCharCode(...bytes)) };
+    },
+    // Kayda iki yol da girer.
+    async rename({ from, to, directory, toDirectory }: { from: string; to: string; directory: string; toDirectory: string }) {
+      const source = begin('rename', { path: from, directory });
+      const target = begin('rename', { path: to, directory: toDirectory });
+      const entry = entries.get(source);
+      if (!entry) {
+        throw pluginError('0008', `'rename' failed because file at '${source}' does not exist.`);
+      }
+      if (entries.has(target)) {
+        throw pluginError('0013', `'rename' failed with: '${target}' exists`);
+      }
+      entries.delete(source);
+      entries.set(target, entry);
     },
     async readdir(options: CallOptions) {
       const target = begin('readdir', options);

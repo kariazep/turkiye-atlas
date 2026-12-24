@@ -26,7 +26,7 @@ export interface CacheFiles {
 // Baytlar parça parça çevrilir: uzun dizi tek çağrının bağımsız değişkeni olamaz.
 const CHUNK_LENGTH = 0x8000;
 
-function toBase64(bytes: Uint8Array): string {
+export function toBase64(bytes: Uint8Array): string {
   let binary = '';
   for (let start = 0; start < bytes.length; start += CHUNK_LENGTH) {
     binary += String.fromCharCode(...bytes.subarray(start, start + CHUNK_LENGTH));

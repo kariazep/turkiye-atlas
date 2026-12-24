@@ -128,6 +128,13 @@
     --card-accent: #a8321f;
     --card-on-accent: #ffffff;
     --card-outline: #b9ab8d; /* İl sınırı */
+
+    /* Widget'ın koyu harita resmi (src/lib/widget/mapImage.ts): açık resim kartın renkleriyle çizilir. İki resim de telefon
+       hangi temada olursa olsun yazılır; bu yüzden değerler koyu takımınkidir ama takımla değişmez. Ek renk il sınırıdır. */
+    --widget-dark-paper: #18201c;
+    --widget-dark-paper-alt: #212a25;
+    --widget-dark-accent: #e47c64;
+    --widget-dark-outline: #55635b; /* İl sınırı */
   }
   :root[data-text='large'] {
     --text-scale: 1.15;

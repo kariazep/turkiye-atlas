@@ -531,6 +531,14 @@ export const strings = {
     // Çiplerin grup adı; üst etikette büyük harfle yazılır.
     neighbors: 'Komşu iller',
   },
+  // Ana ekran widget'ının özetle giden metinleri (src/lib/widget/summary.ts); günün etiketi discover'dan, sayının okunuşu
+  // map'ten gelir. Android'in kendi metinleri strings.xml'dedir.
+  widget: {
+    // Sayının yanında: "15 / 81", altında "ilde iz bıraktın"; küçük boyda "15 / 81 il".
+    total: '/ 81',
+    totalShort: '/ 81 il',
+    caption: 'ilde iz bıraktın',
+  },
   // Kayıtların haritası (harita bileşeni).
   mapView: {
     // Haritanın üstündeki satır: konumlu kayıtlar ve çizilen işaretler, "27 KAYIT · 6 İŞARET".
