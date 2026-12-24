@@ -82,8 +82,21 @@ describe('releases.json', () => {
     }
   });
 
-  it('en üstte 1.19.0 vardır: yeni kayıt yok, güncellenen kayıt var', () => {
+  it('en üstte 1.20.0 vardır: yeni ve güncellenen kayıtlar var', () => {
     const { notes, ...counts } = releases[0];
+    expect(counts).toEqual({ version: '1.20.0', dataDate: '2026-12-24', added: 33, updated: 306 });
+    expect(notes).toHaveLength(3);
+  });
+
+  it('1.20.0 notları 13 ili ve "Ne alınır"ı anar; açık olduğu doğrulanamayan yere gitmeden sormayı söyler', () => {
+    const { notes } = releaseOf('1.20.0');
+    expect(notes[0]).toMatch(/^Doğu Anadolu'nun 13 ilinde 309 kayda/);
+    expect(notes[1]).toContain(`"${strings.sections.alinir}"`);
+    expect(notes[2]).toMatch(/"Gitmeden bakılmalı" yazan yere gitmeden sor/);
+  });
+
+  it('1.19.0 yeni kayıt eklemedi, var olanları güncelledi', () => {
+    const { notes, ...counts } = releaseOf('1.19.0');
     expect(counts).toEqual({ version: '1.19.0', dataDate: '2026-12-24', added: 0, updated: 1455 });
     expect(notes).toHaveLength(3);
   });
@@ -99,12 +112,12 @@ describe('releases.json', () => {
   });
 
   it('1.18.0 – 1.11.1 atlas verisini değiştirmedi: kayıt sayıları sıfırdır', () => {
-    expect(releases.slice(1, 10).map((release) => release.version)).toEqual(['1.18.0', '1.17.0', '1.16.1', '1.16.0', '1.15.0', '1.14.0', '1.13.0', '1.12.0', '1.11.1']);
-    for (const release of releases.slice(1, 10)) {
+    expect(releases.slice(2, 11).map((release) => release.version)).toEqual(['1.18.0', '1.17.0', '1.16.1', '1.16.0', '1.15.0', '1.14.0', '1.13.0', '1.12.0', '1.11.1']);
+    for (const release of releases.slice(2, 11)) {
       expect(release).toMatchObject({ dataDate: '2026-12-22', added: 0, updated: 0 });
     }
     // 1.18.0'ın ve 1.17.0'ın ikişer yeniliği vardır; düzeltme sürümünün tek notu vardır.
-    expect(releases.slice(1, 10).map(({ notes }) => notes.length)).toEqual([2, 2, 1, 3, 3, 3, 3, 3, 3]);
+    expect(releases.slice(2, 11).map(({ notes }) => notes.length)).toEqual([2, 2, 1, 3, 3, 3, 3, 3, 3]);
   });
 
   it("1.18.0 notları widget'ı ve sürüm bağlantısını anar; ana ekranı görenin illeri de gördüğünü ve sayfanın tarayıcıda açıldığını söyler", () => {
