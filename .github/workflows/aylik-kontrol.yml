@@ -1,7 +1,8 @@
 # Türkiye Atlası: atlasın hangi kayıtlarına yeniden bakmak gerektiğini söyler. OpenStreetMap'te silinen ya da değişen öğeleri,
 # açılmayan kaynak adreslerini ve raf ömrü dolan kayıtları arar; sonucu "aylik-kontrol" etiketli tek konuya (issue) yazar.
 # Bulgular denetlenmemiştir. Hiçbir dosyayı ya da dalı değiştirmez; yetkisi konu yazmakla sınırlıdır, gizli değişken kullanmaz.
-# Yalnızca elle başlatılır: Actions → "Aylık kontrol" → Run workflow. "deneme" kipi konuya dokunmaz.
+# Her ayın 3'ünde kendiliğinden başlar ve konuyu günceller. Elle de başlatılır: Actions → "Aylık kontrol" → Run workflow;
+# "deneme" kipi konuya dokunmaz.
 # Özet hem çalışmanın özet sayfasına hem günlüğe yazılır: özet sayfası GitHub'ın arayüzünden okunur, günlük betikle de.
 # Depo herkese açık olduğu için konu, özet sayfası ve günlük de herkese açıktır.
 # Çalışma yalnızca betik hatasında, iki ağ denetimi de hiç yanıt almadığında ya da çalışma sürerken konu değiştiğinde (ör.
@@ -9,6 +10,9 @@
 name: Aylık kontrol
 
 on:
+  # Ayın 3'ü, 05.17 UTC (Türkiye 08.17). Tam saatlerde GitHub'da gecikme çok olduğu için dakika 17'dir.
+  schedule:
+    - cron: '17 5 3 * *'
   workflow_dispatch:
     inputs:
       mode:

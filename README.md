@@ -57,9 +57,9 @@ Atlasın hangi kayıtlarına yeniden bakmak gerektiğini “Aylık kontrol” i�
 
 Sonuç, `aylik-kontrol` etiketli tek konuya (Issues) yazılır; konuyu herkes okuyabilir. Bulgular betiğin çıktısıdır, denetlenmemiştir; kaydı insan düzeltir. İş akışı hiçbir dosyayı ya da dalı değiştirmez. Konuda bir satırın kutusu işaretlenirse o bulgu, nedeni değişene kadar yeniden listelenmez.
 
-- **Başlatma:** şimdilik yalnızca elle başlar: Actions → “Aylık kontrol” → Run workflow. Kipte `deneme` yalnızca çalışmanın özet sayfasına ve günlüğüne yazar, konuya dokunmaz; `yaz` konuyu günceller. Özet sayfası ve günlük de herkese açıktır.
+- **Başlatma:** her ayın 3'ünde, sabah 8 sularında kendiliğinden başlar ve konuyu günceller. Elle başlatmak için: Actions → “Aylık kontrol” → Run workflow. Kipte `deneme` yalnızca çalışmanın özet sayfasına ve günlüğüne yazar, konuya dokunmaz; `yaz` konuyu günceller. Özet sayfası ve günlük de herkese açıktır.
 - **Kırmızı biterse:** neden, çalışmanın sayfasında yazar. Aynı ay yeniden başlatılabilir: konu güncellenir, ayın yorumu yalnızca eksikse yazılır. Çalışma sürerken konu kapatılırsa hiçbir şey yazılmaz ve çalışma kırmızı biter; yeniden başlatmak yeter.
-- **Durdurma:** süren çalışma kendi sayfasında Cancel workflow ile durur. İş akışını kapatmak için Actions → “Aylık kontrol” → sağ üstteki “…” → Disable workflow; yeniden açmak için Enable workflow. Konuyu kapatmak kontrolü durdurmaz: sonraki çalışma yeni bir konu açar, işaretler kaybolmaz.
+- **Durdurma:** süren çalışma kendi sayfasında Cancel workflow ile durur. İş akışını kapatmak için Actions → “Aylık kontrol” → sağ üstteki “…” → Disable workflow; yeniden açmak için Enable workflow. Depoda 60 gün hiçbir hareket olmazsa GitHub takvimi kendisi kapatır; aynı yerden açılır. Konuyu kapatmak kontrolü durdurmaz: sonraki çalışma yeni bir konu açar, işaretler kaybolmaz.
 
 ## Katkı
 Yanlış ya da eskimiş kayıt bildirimi, yeni kayıt önerisi ve kod düzeltmesi gönderebilirsin. Kurallar ve adımlar `CONTRIBUTING.md` dosyasındadır.

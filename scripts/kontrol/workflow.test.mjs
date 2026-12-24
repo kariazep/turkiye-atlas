@@ -16,9 +16,12 @@ describe('“Aylık kontrol” iş akışı', () => {
     expect(code.match(/permissions:/g)).toHaveLength(1);
   });
 
-  it('yalnızca elle başlar; takvim, gönderim, PR ya da yorum tetiklemesi yoktur', () => {
-    expect(block('on').match(/^ {2}\S.*$/gm)).toEqual(['  workflow_dispatch:']);
-    expect(code).not.toMatch(/schedule|cron|push|pull_request|issue_comment|workflow_run/);
+  it('ayda bir ve elle başlar; gönderim, PR ya da yorum tetiklemesi yoktur', () => {
+    expect(block('on').match(/^ {2}\S.*$/gm)).toEqual(['  schedule:', '  workflow_dispatch:']);
+    // Tek takvim satırı: ayın 3'ü, 05.17 UTC.
+    expect(block('on')).toMatch(/^ {2}schedule:\n {4}- cron: '17 5 3 \* \*'\n {2}workflow_dispatch:$/m);
+    expect(code.match(/schedule|cron/g)).toHaveLength(2);
+    expect(code).not.toMatch(/push|pull_request|issue_comment|workflow_run/);
   });
 
   it('kip girdisi seçmelidir ve varsayılanı denemedir', () => {

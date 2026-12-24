@@ -1,5 +1,5 @@
-// Veri çekimi dosyalarının denetimi: veri çeken ve denetleyen iş akışlarında push tetiklemesi yok (K-025); 13 ilin YouTube terim
-// listeleri biçimde, ilin adıyla başlıyor ve çok genel terim içermiyor.
+// Veri çekimi dosyalarının denetimi: veri çeken ve denetleyen iş akışlarında push tetiklemesi yok (K-025), takvim yalnızca aylık
+// kontroldedir; 13 ilin YouTube terim listeleri biçimde, ilin adıyla başlıyor ve çok genel terim içermiyor.
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parseTerms, foldTr } from '../youtube/youtube.mjs';
@@ -11,12 +11,12 @@ const EAST = [4, 12, 13, 24, 25, 30, 36, 44, 49, 62, 65, 75, 76];
 const TOO_GENERAL = ['merkez', 'gol', 'dag', 'kale', 'saray', 'genc', 'olur', 'cat', 'aralik', 'gole', 'bulanik', 'hamur', 'susuz', 'selim', 'ani'];
 
 describe('iş akışları', () => {
-  it.each(['osm-veri.yml', 'aylik-kontrol.yml'])('%s yalnızca elle başlatılır (push tetiklemesi yok)', (file) => {
+  it.each(['osm-veri.yml', 'aylik-kontrol.yml'])('%s elle başlatılır; push tetiklemesi yok, takvim yalnızca aylık kontroldedir', (file) => {
     const text = readFileSync(`.github/workflows/${file}`, 'utf8');
     expect(text).toMatch(/^ {2}workflow_dispatch:$/m);
     expect(text).not.toMatch(/^ {2}push:/m);
     expect(text).not.toMatch(/^ {2}pull_request/m);
-    expect(text).not.toMatch(/^ {2}schedule:/m);
+    expect(/^ {2}schedule:/m.test(text)).toBe(file === 'aylik-kontrol.yml');
   });
 
   it.each(['osm-veri.yml', 'aylik-kontrol.yml'])('%s girdileri run bloklarına doğrudan yazmaz', (file) => {
