@@ -44,18 +44,22 @@ describe('ana etkinlik', () => {
     expect(body.indexOf('super.onCreate(savedInstanceState);')).toBeGreaterThan(registered);
   });
 
-  it('uygulamanın kendi Java dosyaları yalnızca ikisidir', () => {
+  it('uygulamanın kendi Java dosyaları bilinenlerdir: yazdırma, widget ve ana etkinlik', () => {
     expect(readdirSync(new URL('java/', main), { recursive: true }).filter((name) => /\.\w+$/.test(name)).map((name) => name.split(/[\\/]/).at(-1)).sort()).toEqual([
       'AtlasPrintPlugin.java',
+      'AtlasWidgetPlugin.java',
+      'AtlasWidgetProvider.java',
       'MainActivity.java',
+      'WidgetRules.java',
     ]);
   });
 });
 
 describe('uygulamanın bildirimi', () => {
   // Bilerek yapılan bir değişiklikte özet de burada yenilenir: izinler ve paylaşılan klasörler fark edilmeden değişmesin.
-  it('bildirim ve paylaşılan klasörler yazdırma için değişmedi', () => {
-    expect(digest('AndroidManifest.xml')).toBe('bb6fa9ff0c24587284f66e6ff68325dccc88fd0253bc82d9dd3b373f17d07cb4');
+  // Son değişiklik ana ekran widget'ının alıcısıdır; tek fark olduğunu android-widget.test.mjs denetler.
+  it('bildirim ve paylaşılan klasörler fark edilmeden değişmedi', () => {
+    expect(digest('AndroidManifest.xml')).toBe('bd4ce9ff3a7ef87175eba2b5728cf3c1e07a84aaf306d36cbb221513b05d506c');
     expect(digest('res/xml/file_paths.xml')).toBe('a46ed43ef65c90cb6778f4581decf3556e3f0055aad8f36d69dae16f9a0e99aa');
   });
 });

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ana ekran widget'ı. Hücre sayıları Android 12 ve üstünde, minWidth ile minHeight eskisinde başlangıç boyudur.
+     Üç saatte bir yenilenir: gün değişince günün kaydı uygulama açılmadan da değişir. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/widget_description"
+    android:initialLayout="@layout/widget_small"
+    android:minHeight="110dp"
+    android:minResizeHeight="110dp"
+    android:minResizeWidth="110dp"
+    android:minWidth="250dp"
+    android:previewImage="@drawable/widget_preview"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellHeight="2"
+    android:targetCellWidth="4"
+    android:updatePeriodMillis="10800000"
+    android:widgetCategory="home_screen" />

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Telefon koyu temadayken koyu harita görünür (values/widget_styles.xml). -->
+    <style name="AtlasWidgetMapLight">
+        <item name="android:visibility">gone</item>
+    </style>
+
+    <style name="AtlasWidgetMapDark">
+        <item name="android:visibility">visible</item>
+    </style>
+</resources>
