@@ -75,4 +75,10 @@ describe('“Aylık kontrol” iş akışı', () => {
     ]);
     expect(code).not.toMatch(/continue-on-error|always\(\)/);
   });
+
+  it('özet, özet sayfasına ve günlüğe birlikte yazılır; betiğin hatası adımı düşürür', () => {
+    expect(step('Özet yaz')).toMatch(/issue-command\.mjs summary --result "\$OUT\/sonuc\.json" \| tee -a "\$GITHUB_STEP_SUMMARY"$/m);
+    // shell: bash, boru hattının ilk komutunun hatasını da sayar (pipefail).
+    expect(block('jobs')).toMatch(/^ {8}shell: bash$/m);
+  });
 });
