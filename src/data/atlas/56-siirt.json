@@ -2,7 +2,9 @@
   "schemaVersion": 2,
   "province": 56,
   "updatedOn": "2026-12-24",
-  "contentLevel": 1,
+  "contentLevel": 2,
+  "tagline": "Kuyu tandırda pişen büryanı, fıstığı, Botan Vadisi ve Tillo'daki ışık olayıyla bilinir.",
+  "intro": "Siirt'in hemen güneyinde Botan Çayı derin bir vadi açar; vadi millî parktır ve Rasıl Hacar tepesinden izlenir. Merkezde Selçuklu döneminden Ulu Cami, Tillo'da ekinoks sabahları gün ışığının sandukaya düştüğü İsmail Fakirullah Türbesi, Baykan'da Veysel Karani Türbesi vardır. Büryan daha çok kahvaltıda yenir; sofrada perde pilavı, kitel ve pırtike çorbası yer alır. Siirt fıstığı, Zivzik narı ve Pervari balı tescillidir; tiftik battaniye ile şal şepik tezgâhta dokunur.",
   "whenToGo": "Mayıs ve ekim gezmek için ılımandır. Haziran, temmuz, ağustos ve eylül sıcak geçer.",
   "bestMonths": [
     5,
@@ -16,7 +18,9 @@
       "kind": "doga",
       "lat": 37.89353,
       "lon": 41.97244,
-      "why": "Botan Çayı'nın kentin hemen güneyinde açtığı derin vadi 2019'da Türkiye'nin 45. millî parkı oldu. Merkez, Tillo ve Eruh'a yayılan yaklaşık 29 km'lik parkurda yürüyüş, rafting ve yamaç paraşütü yapılabiliyor.",
+      "hook": "Derin kanyon yalnızca tepeden değil, tekne turuyla sudan da izlenir.",
+      "priority": "mutlaka",
+      "why": "Botan Çayı'nın kentin hemen güneyinde açtığı derin vadi 2019'da Türkiye'nin 45. millî parkı oldu. Merkez, Tillo ve Eruh'a yayılan yaklaşık 29 km'lik parkurda yürüyüş, rafting ve yamaç paraşütü yapılabiliyor. Yazın ormanlara giriş yasaklanabilir; gitmeden sorulmalı.",
       "ids": {
         "osm": "relation/11201845",
         "wikidata": "Q85969042"
@@ -27,9 +31,11 @@
         "goturkiye.com",
         "OpenStreetMap",
         "Wikidata",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "DHA",
+        "Karar"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "56-rasil-hacar",
@@ -38,7 +44,9 @@
       "kind": "doga",
       "lat": 37.89861,
       "lon": 41.95248,
-      "why": "Kent merkezine yaklaşık 4 km uzaklıktaki kayalık tepeden Botan Vadisi ve çayı yukarıdan izlenir. Yanında içi gezilebilen Taşbaşı Mağarası ve gençlerin iki kaya arasında atladığı atlama taşı var; alan 2019'da yenilendi.",
+      "hook": "Botan Çayı'na yaklaşık 350 metre yüksekten bakar; yanındaki Taşbaşı Mağarası ücretsizdir.",
+      "priority": "vakit-varsa",
+      "why": "Kent merkezine yaklaşık 4 km uzaklıktaki kayalık tepeden Botan Vadisi ve çayı yukarıdan izlenir. Yanında içi gezilebilen Taşbaşı Mağarası var; alan 2019'da yenilendi. Kayaların kenarına yaklaşılmamalı; gençlerin iki kaya arasında atladığı nokta düşme tehlikesi taşır.",
       "sources": [
         "Küre Ansiklopedi",
         "Habertürk",
@@ -46,7 +54,7 @@
         "OpenStreetMap",
         "YouTube: Alp Yollarda"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "56-ismail-fakirullah-turbesi",
@@ -55,6 +63,8 @@
       "kind": "turbe",
       "lat": 37.94913,
       "lon": 42.00971,
+      "hook": "Işık olayı ekinoks sabahları, gün doğarken görülür ve 5 dakika kadar sürer.",
+      "priority": "mutlaka",
       "why": "Marifetname yazarı Erzurumlu İbrahim Hakkı'nın hocası İsmail Fakirullah için yaptırdığı türbede ikisi birlikte yatar. Her yıl 21 Mart ve 23 Eylül sabahı güneş ışığı bir pencere ve kuleden yansıyıp sandukaya düşer; düzenek 2011'de yeniden işler hâle getirildi.",
       "ids": {
         "osm": "way/1379093736"
@@ -67,7 +77,8 @@
         "goturkiye.com",
         "OpenStreetMap",
         "Wikidata",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "NTV"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -78,7 +89,9 @@
       "kind": "kale",
       "lat": 37.94595,
       "lon": 42.04198,
-      "why": "Tillo'nun doğusundaki tepede onarılıp ziyarete açılan kalenin cam zeminli seyir terasından ilçe ve çevresindeki vadiler görülür. Bir gezi rehberi her gün 09.00-17.00 arası ücretsiz açık olduğunu yazıyor.",
+      "hook": "Kaleye aynı anda en çok 30 kişi alınır; terasında 1,30 metrelik çelik korkuluk vardır.",
+      "priority": "vakit-varsa",
+      "why": "Tillo'nun doğusundaki tepede onarılıp ziyarete açılan kalenin cam zeminli seyir terasından ilçe ve çevresindeki vadiler görülür. Gitmeden bakılmalı.",
       "ids": {
         "osm": "node/4829465690"
       },
@@ -88,7 +101,7 @@
         "OpenStreetMap",
         "YouTube: Alp Yollarda"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "56-siirt-ulu-camii",
@@ -97,6 +110,8 @@
       "kind": "cami",
       "lat": 37.92507,
       "lon": 41.94533,
+      "hook": "Minaresinde Hz. Muhammed ile dört halifenin adları kûfi yazıyla yer alır.",
+      "priority": "vakit-varsa",
       "why": "Kayıtlara göre 1129'da Selçuklu hükümdarı Muğisüddin Mahmud döneminde yapılan cami, turkuaz sırlı tuğla ve çinilerle bezeli minaresiyle tanınır. Zemini çevreden birkaç metre aşağıdadır; 2024'te önü açılsın diye çevresindeki binalar yıkıldı.",
       "ids": {
         "osm": "way/700302482",
@@ -120,6 +135,8 @@
       "kind": "kule",
       "lat": 37.92928,
       "lon": 41.94031,
+      "hook": "İki renkli kesme taşla örülmüş altı katlı yapı, Vilayet Konağı'nın karşısındadır.",
+      "priority": "vakit-varsa",
       "why": "Hükümet Caddesi'ndeki kare planlı kesme taş kule, 1905'te yapılan ilk saat kulesinin yerine 1975'te tamamlandı ve kent meydanının simgesi oldu.",
       "sources": [
         "Milliyet",
@@ -136,6 +153,8 @@
       "kind": "turbe",
       "lat": 38.13142,
       "lon": 41.71592,
+      "hook": "Çiçeklerle donatılmış geniş bir bahçesi vardır, ziyareti ücretsizdir.",
+      "priority": "vakit-varsa",
       "why": "Diyarbakır-Bitlis yolundaki Ziyaret beldesinde, cas denen yöresel alçıyla 1901'de yapılan kubbeli türbe 1967'de çöktü, yerine yenisi yapıldı ve 2001'de onarıldı. Her yıl 16-17 Mayıs'ta anma yapılır; ziyaretçi en çok ilkbaharda gelir.",
       "ids": {
         "osm": "way/317673777",
@@ -159,6 +178,8 @@
       "kind": "kaplica",
       "lat": 37.82528,
       "lon": 41.88333,
+      "hook": "Ana kaynağı 34,5 derecedir; Nisan 2025'te hijyenik havuzu yoktu, girmeden bakılmalı.",
+      "priority": "meraklisina",
       "why": "Siirt-Eruh yolunda, kente yaklaşık 15-17 km uzaklıkta Botan Çayı kıyısındaki doğal bir mağarada 30-36 derece arası sıcak su çıkar. Tesisleri basittir, konaklama yoktur.",
       "sources": [
         "Küre Ansiklopedi",
@@ -176,18 +197,33 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Gün ağarmadan satışa çıkar; daha çok kahvaltı saatlerinde yenir.",
+      "priority": "mutlaka",
       "description": "Sütten kesilmiş, yaylada otlamış kuzunun eti yaklaşık 3 m derinliğindeki kuyu tandırda asılarak, kemikli kısımları alttaki bakır kazanda pişirilir. Gece pişirilip şafakta satılır; Bitlis büryanından ayrı tescillidir.",
+      "ingredients": [
+        "Kuzu ya da toklu eti",
+        "Tuz",
+        "Su"
+      ],
+      "origin": "Yaklaşık bir asırlık geçmişi olduğu söylenir. Eskiden Siirt'te konaklayan kervan yolcularının bu yemeği sabah namazından sonra yediği anlatılır.",
+      "whenEaten": "Daha çok sabah kahvaltısında yenir; ramazanda iftar için de pişirilir.",
+      "howEaten": "Pide arasında sunulur; yanında domates, soğan ve biberli salata verilir.",
+      "variants": "Mevsime göre kuzu ya da toklu etiyle yapılır.",
       "registration": {
         "no": 68,
         "date": "2005-06-14",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "2021 tarihli bir araştırmaya göre sabah 5'ten akşamüstü 5'e kadar sunulur; bir ustaya göre ramazanda 5-6 saat önceden yer ayırtılır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Hürriyet",
         "NTV",
         "İstiklal",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Gazete Vatan",
+        "Folklor/Edebiyat Dergisi",
+        "Türkiye Gazetesi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -197,12 +233,27 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Yeni geline, evin sırrını hamurun pilavı sakladığı gibi saklasın diye sunulur.",
+      "priority": "mutlaka",
       "description": "Tavuklu, bademli ve kuş üzümlü pilav yoğurtlu bir hamurla kaplanıp kubbe biçimli kapta fırınlanır; ters çevrilip hamur kesilerek sunulur. Misafir sofrasının yemeği olarak bilinir.",
+      "ingredients": [
+        "Pirinç",
+        "Tavuk",
+        "Badem, kuş fıstığı, kuş üzümü",
+        "Un",
+        "Yoğurt, yumurta, yağ",
+        "Karabiber, baharat"
+      ],
+      "origin": "Pirincin bolluğu, bademin kız evladı simgelediği anlatılır.",
+      "whenEaten": "Yeni gelin için ve misafir sofrasında yapılır.",
+      "howEaten": "Ters çevrilen kubbe dilimlenir, tepside sunulur.",
+      "variants": "Eskiden tavuk yerine keklikle yapıldığı anlatılır.",
       "registration": {
         "no": 58,
         "date": "2004-07-15",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Bianet",
@@ -218,17 +269,33 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Hamurunun ince bulguru, Siirt'te yetişen durum buğdayından yapılır.",
+      "priority": "vakit-varsa",
       "description": "İnce bulgur hamurunun içine kuzu kıyması, haşlanmış pirinç ve fesleğenli iç konup köfte suda haşlanır, üzerine pul biberli tereyağı dökülür. Geleneksel olarak pırtike çorbasından sonra yenir.",
+      "ingredients": [
+        "Kitellik ince bulgur",
+        "Kuzu kıyması",
+        "Haşlanmış pirinç",
+        "Kuru soğan",
+        "Reyhan ya da maydanoz",
+        "Tereyağı, baharat, tuz"
+      ],
+      "howEaten": "Sıcak servis edilir.",
+      "variants": "Tescilli tarifte iç harç çiğ konur; bir gazete yazısı kavrulmuş içle yapılanını da anar.",
       "registration": {
         "no": 1574,
         "date": "2024-04-17",
+        "holder": "Siirt İl Tarım ve Orman Müdürlüğü",
+        "area": "Siirt ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "CNN Türk",
         "goturkiye.com",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "İstiklal"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -238,16 +305,34 @@
       "category": "corba",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Kırmızı rengini ve ekşiliğini sumak tanelerinden alır.",
+      "priority": "vakit-varsa",
       "description": "Ispanak, pirinç, soğan ve salçayla pişirilen çorba, suda bekletilen sumak tanelerinin ekşi suyuyla tatlandırılır. Daha çok kışın yapılır ve kitelle birlikte sofraya gelir.",
+      "ingredients": [
+        "Ispanak",
+        "Tane sumak",
+        "Pirinç",
+        "Kuru soğan",
+        "Salça, ayçiçek yağı",
+        "Tuz, karabiber, pul biber"
+      ],
+      "origin": "Tescil belgesine göre adı, Arapçada sebze çorbası anlamına gelir.",
+      "whenEaten": "Genellikle kış aylarında içilir.",
+      "howEaten": "Piştikten sonra 15 dakika dinlendirilir, sıcak servis edilir.",
+      "variants": "Nohutlu ve ilikli kemik suyuyla yapılanı da vardır.",
       "registration": {
         "no": 1817,
         "date": "2026-02-06",
+        "holder": "Siirt İl Tarım ve Orman Müdürlüğü",
+        "area": "Siirt ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "CNN Türk",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "İstiklal"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -257,16 +342,32 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Hamuru yazın daha sert, kışın kulak memesi yumuşaklığında yoğrulur.",
+      "priority": "vakit-varsa",
       "description": "Kepekli undan yoğrulan sert hamur halka yapılıp yumurta ve susamla kaplanır, odun ateşli toprak tandırda yaklaşık 8 saat kurutularak pişirilir. Altı aya kadar bozulmaz; hafifçe suya batırılıp yumuşatılarak yenir.",
+      "ingredients": [
+        "Tam buğday unu",
+        "Kaya tuzu",
+        "Yaş maya",
+        "Margarin, zeytinyağı",
+        "Yumurta",
+        "Susam"
+      ],
+      "origin": "Yörede iğbeys keek de denir. Eskiden annelerin ve ninelerin tandırda yaptığı anlatılır.",
+      "howEaten": "Hafifçe suya batırılıp yumuşatılarak yenir.",
       "registration": {
         "no": 1398,
         "date": "2023-07-03",
+        "holder": "Siirt İl Tarım ve Orman Müdürlüğü",
+        "area": "Siirt ili.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Şubat 2024 tarihli habere göre Aydınlar Caddesi ile Kooperatif Mahallesi'nde yapılır; öteki illerden de istenir.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "Aydınlık"
+        "Aydınlık",
+        "Türkiye Gazetesi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -276,15 +377,33 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Karıştırırken dilek tutulur; eve bereket getirdiğine inanılır.",
+      "priority": "vakit-varsa",
       "description": "Un, süt ve şekerle sürekli karıştırılarak koyulaştırılan hamur soğuyunca dilimlenir, üzerine üzüm pekmezi ve ceviz konur. Geleneksel olarak 14 Şubat ile 14 Mart arasında yedi kez yapılır; lohusalara da verilir.",
+      "ingredients": [
+        "Un",
+        "Süt",
+        "Şeker",
+        "Tereyağı, tuz",
+        "Üzüm pekmezi",
+        "Ceviz"
+      ],
+      "origin": "Yöredeki Arapların 14 Şubat'ı gebole günü, dilek ve bereket günü saydığı anlatılır.",
+      "whenEaten": "Geleneğe göre 14 Şubat ile 14 Mart arasında yedi kez yapılır.",
+      "howEaten": "Baklava ya da kare biçiminde kesilir; ılık da yenir, soğuk da.",
+      "variants": "Pekmezin yanında tahinle de sunulabilir; ceviz, fındık gibi yemişler kullanılabilir.",
       "registration": {
         "no": 1675,
         "date": "2024-12-23",
+        "holder": "Siirt İl Tarım ve Orman Müdürlüğü",
+        "area": "Siirt ili.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "Türkgün"
+        "Türkgün",
+        "yemek.com"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -294,17 +413,30 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Uzun süre dayandığı için eskiden yolculuklarda azık olarak taşınırdı.",
+      "priority": "vakit-varsa",
       "description": "Tillo bağlarının bineytati ve sinceri üzümlerinden çıkan şıra beyaz toprakla durultulup unla kaynatılır, tepsilere yayılıp güneşte kurutulur. Şeker katılmayan yumuşak bir üzüm pestilidir.",
+      "ingredients": [
+        "Üzüm şırası",
+        "Buğday unu",
+        "Beyaz toprak"
+      ],
+      "origin": "Herire, Tillo'da üzüm pestiline verilen addır.",
+      "whenEaten": "Özel günlerde ikram edilir.",
+      "variants": "Sinep köyünde beyaz üzümden yapılır.",
       "registration": {
         "no": 1347,
         "date": "2023-04-17",
+        "holder": "Siirt İl Tarım ve Orman Müdürlüğü",
+        "area": "Siirt ilinin Tillo ilçesi.",
         "group": "Çikolata, şekerleme ve türevi ürünler"
       },
+      "howToFind": "Ekim 2023 tarihli habere göre Tillo'nun Sinep köyünde yapılıp piyasaya sürülür; gitmeden sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Habertürk"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "56-siirt-fistigi",
@@ -312,19 +444,27 @@
       "category": "kuruyemis",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Antep fıstığı türünün Siirt çeşidinden elde edilen, kırmızımsı turuncu kabuklu iri fıstık; yüz tanesi 125-155 g gelir ve çoğunlukla kavrulup çerez olarak yenir. Tescilin coğrafi sınırı komşu beş ili de kapsar.",
+      "hook": "Yabani bıttım ve menengiç ağaçlarına aşı yapılarak yetiştirilir.",
+      "priority": "vakit-varsa",
+      "description": "Antep fıstığı türünün Siirt çeşidinden elde edilen, kırmızımsı turuncu kabuklu iri fıstık; yüz tanesi 125-155 g gelir ve çoğunlukla kavrulup çerez olarak yenir. Tescilin coğrafi sınırı Siirt dışında beş ili daha kapsar.",
+      "origin": "Tescil belgesine göre 1900'lerin başında yöredeki bıttım ve menengiç ağaçları, İran'dan kervanlarla gelen aşı kalemleriyle aşılanır; yöre insanı fıstığı ilk kez böyle tanır.",
+      "howEaten": "Tuzlu suda 5-10 dakika bekletilip kavrulur; en yaygın yenişi kavrulmuş ve tuzlu olanıdır.",
       "registration": {
         "no": 1770,
         "date": "2025-09-04",
+        "holder": "Siirt İl Tarım ve Orman Müdürlüğü",
+        "area": "Siirt, Batman, Şanlıurfa, Şırnak, Diyarbakır ve Mardin illeri.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Nisan 2026 tarihli bir haber yaklaşık 14 bin yetiştiriciden söz eder. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "goturkiye.com",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "NTV"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "56-zivzik-nari",
@@ -332,17 +472,39 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Bir üreticiye göre soğuk hava deposu olmadan 7 ay kadar taze kalır.",
+      "priority": "vakit-varsa",
       "description": "Adını Şirvan'ın Zivzik (Dişlinar) köyünden alan yerel nar, Botan Çayı boyunca 900-1.400 m'deki yamaçlarda yetişir. İnce kabuklu, iri ve sulu taneli, ekşiliği düşüktür; hasat ekim başından kasım ortasına sürer.",
+      "origin": "Siirt Ziraat Odası Başkanı, Türkiye'de yalnızca bu ilde yetiştiğini söyler. Merkeze uzak köylerde üreticiler narı serin yerlerde tavana asarak saklar.",
+      "whenEaten": "Ekim başından kasım ortasına kadar toplanır; bir satıcıya göre mart sonuna kadar tezgâhta kalır.",
+      "howEaten": "İri ve sulu taneleri nar suyu için de aranır.",
+      "months": [
+        10,
+        11
+      ],
       "registration": {
         "no": 1861,
         "date": "2026-05-20",
+        "holder": "Siirt İl Tarım ve Orman Müdürlüğü",
+        "area": "Siirt'in Şirvan ve Pervari ilçeleri.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "whereToBuy": [
+        {
+          "name": "Siirt Sebze ve Meyve Hali",
+          "kind": "carsi-pazar",
+          "district": "Merkez",
+          "note": "2024 başındaki habere göre komisyoncular kasayla satar."
+        }
+      ],
+      "howToFind": "Ocak 2025 tarihli bir haberde pazar tezgâhlarında kiloyla satıldığı yazılır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "goturkiye.com",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "TRT Haber",
+        "Posta"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -352,20 +514,136 @@
       "category": "bal",
       "registered": true,
       "registrationType": "menşe",
-      "description": "Pervari'nin dağ eteklerindeki ve yaylalarındaki yonca, adaçayı, kekik gibi bitkilerden toplanan nektarla yapılan koyu kıvamlı bal; karakovan, petekli ve süzme olarak satılır. 2025'te AB tescili için başvuru hazırlandı.",
+      "hook": "Karakovandan alınanı amber, petekli olanı açık amber rengindedir.",
+      "priority": "vakit-varsa",
+      "description": "Pervari'nin dağ eteklerindeki ve yaylalarındaki yonca, adaçayı, kekik gibi bitkilerden toplanan nektarla yapılan koyu kıvamlı bal; karakovan, petekli ve süzme olarak satılır.",
+      "origin": "Üretim yerlerinden Çemikari Yaylası, Herekol Dağı'nın eteğinde 2.047 metre yükseltidedir.",
+      "variants": "Tescil belgesi üç çeşit sayar: karakovan, petekli ve süzme.",
       "registration": {
         "no": 59,
         "date": "2004-08-19",
+        "holder": "Pervari Köylere Hizmet Götürme Birliği",
+        "area": "Siirt'in Pervari ilçesi.",
         "group": "Bal"
       },
+      "whereToBuy": [
+        {
+          "name": "Pervari Tarımsal Kalkınma Kooperatifi",
+          "kind": "uretici",
+          "district": "Pervari",
+          "note": "Balı paketleyip internetten satar; yerinde satış önceden sorulmalı."
+        }
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "haberler.com",
         "enuygun",
         "goturkiye.com"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "56-siirt-koyun-peyniri",
+      "name": "Siirt Koyun Peyniri",
+      "category": "peynir",
+      "registered": false,
+      "registrationType": null,
+      "hook": "İlkbaharda yapılıp tuzlanır, soğuk depoda kışa saklanır.",
+      "priority": "vakit-varsa",
+      "description": "Göçerlerin koyun sütünden yaptığı sade peynir. Tuzlandıktan sonra kıvamını bulana kadar aylarca soğuk hava deposunda bekletilir; yöre halkı kış için çok miktarda alır.",
+      "ingredients": [
+        "Koyun sütü",
+        "Tuz"
+      ],
+      "whenEaten": "Kışın kahvaltıda yenir.",
+      "howToFind": "Kasım 2024 tarihli habere göre kışın Siirt'te tezgâhlarda satılır; peynir mevsiminde önceden sipariş gerekebilir.",
+      "sources": [
+        "NTV",
+        "TGRT Haber"
+      ],
+      "verifiedOn": "2026-12-24"
     }
   ],
-  "venues": []
+  "venues": [],
+  "buys": [
+    {
+      "id": "56-siirt-battaniyesi",
+      "name": "Siirt Battaniyesi",
+      "kind": "el-sanati",
+      "hook": "Yüzeyi demir taraklarla kabartılır; konuklara armağan edilmesi gelenektir.",
+      "description": "Tiftik keçisinin tüyünden eğrilen iplikle el tezgâhında dokunur. Bir tezgâhtan günde ancak tek kişilik bir battaniye çıkar. Beyaz, siyah, kahverengi, gri ve deve tüyü renkleri vardır.",
+      "registration": {
+        "no": 57,
+        "date": "2004-07-15"
+      },
+      "whereToBuy": [
+        {
+          "name": "Siirt ve Yöresi El Sanatları Araştırma ve Uygulama Merkezi",
+          "kind": "uretici",
+          "district": "Merkez",
+          "note": "Siirt Üniversitesi'ne bağlı; 2021 haberinde siparişle yurt dışına satış var, sorulmalı."
+        }
+      ],
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "İstiklal"
+      ],
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "56-sal-sepik-kumasi",
+      "name": "Şal Şepik Kumaşı",
+      "kind": "el-sanati",
+      "hook": "Yalnızca çözgüsünü hazırlamak için ustalar 12 bin adım kadar yürür.",
+      "description": "Keçi tiftiğinden, 33 santimetre eninde dokunan sık ilmekli kumaş. Yörenin şal denen altlığı ile şepik denen üstlüğü bundan dikilir; bugün ceket, kravat ve fular da yapılır. Tescil sınırı on bir ili kapsar.",
+      "registration": {
+        "no": 1240,
+        "date": "2022-10-14",
+        "holder": "Eruh Belediyesi",
+        "area": "Ağrı, Batman, Bitlis, Diyarbakır, Hakkâri, Mardin, Muş, Siirt, Şırnak, Tunceli ve Van illeri.",
+        "group": "Dokumalar"
+      },
+      "whereToBuy": [
+        {
+          "name": "Siirt Olgunlaşma Enstitüsü",
+          "kind": "uretici",
+          "district": "Merkez",
+          "note": "İstenen renkte dokuyabilir; satış için önceden sorulmalı."
+        }
+      ],
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "CNN Türk"
+      ],
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "56-siirt-bittim-sabunu",
+      "name": "Siirt Bıttım Sabunu",
+      "kind": "hediyelik",
+      "hook": "Geniş yuvarlak kalıplara dökülür, düzensiz parçalar hâlinde tartıyla satılır.",
+      "description": "Yabani fıstık ağacının meyvesinden sıkılan yağ, meşe külü suyu ve kuyu tuzuyla odun ateşinde kaynatılır; kalıpta kurutulup yaklaşık yedi gün dinlendirilir. Renklendirilmez, parlatılmaz; çeyizlerde de yer alır.",
+      "registration": {
+        "no": 1741,
+        "date": "2025-05-20",
+        "holder": "Siirt İl Tarım ve Orman Müdürlüğü",
+        "area": "Siirt ili.",
+        "group": "Diğer ürünler"
+      },
+      "whereToBuy": [
+        {
+          "name": "Tillo Üreten Eller Kadın Kooperatifi",
+          "kind": "uretici",
+          "district": "Tillo",
+          "note": "Eylül 2025 haberine göre üretir; satış için önceden sorulmalı."
+        }
+      ],
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Gazete Vatan"
+      ],
+      "verifiedOn": "2026-12-24"
+    }
+  ]
 }

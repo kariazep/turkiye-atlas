@@ -3,11 +3,10 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App';
 import { atlasByPlate } from '../data/atlas/index.ts';
-import type { PlaceKind } from '../data/atlas/types';
 import { LOADING_STATE, readyState, type JournalState } from '../lib/journal/controller';
 import { EMPTY_JOURNAL, setWish, type Journal } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
-import { SAMPLE_JOURNAL, journalWith, recordKeys, visitsOf } from '../lib/journal/sampleJournal.testHelper';
+import { SAMPLE_JOURNAL, SAMPLE_PLACE_KINDS, journalWith, recordKeys, visitsOf } from '../lib/journal/sampleJournal.testHelper';
 import { strings } from '../strings';
 import { classesOf, descendants, parseMarkup, textOf, type Element } from './a11yRules.testHelper';
 import { StatsScreen } from './StatsScreen';
@@ -97,14 +96,7 @@ describe('İstatistik', () => {
   it('türlerde yalnızca kaydı olanlar, sayıya göre çoktan aza; payda atlastaki sayıdır', () => {
     const root = draw();
     const kinds = rowsOf(root, SECTIONS[2]).map(({ text }) => text);
-    const places = Object.values(atlasByPlate).flatMap((file) => file.places);
-    const inAtlas = (kind: PlaceKind) => places.filter((place) => place.kind === kind).length;
-    expect(kinds.slice(0, 4)).toEqual([
-      `Cami, 14/${inAtlas('cami')}`,
-      `Doğa, 11/${inAtlas('doga')}`,
-      `Tarihî alan ve yapı, 11/${inAtlas('tarihi-alan')}`,
-      `Kale, 9/${inAtlas('kale')}`,
-    ]);
+    expect(kinds).toEqual(SAMPLE_PLACE_KINDS.map(({ kind, count, total }) => `${strings.placeKinds[kind]}, ${count}/${total}`));
     const counts = (rows: string[]) => rows.map((row) => Number(/, (\d+)\/\d+$/.exec(row)?.[1]));
     for (const [rows, total] of [[kinds, 65], [rowsOf(root, SECTIONS[3]).map(({ text }) => text), 44]] as const) {
       expect(counts(rows)).toEqual([...counts(rows)].sort((a, b) => b - a));

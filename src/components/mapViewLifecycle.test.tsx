@@ -3,6 +3,7 @@ import { act, useLayoutEffect, useRef, useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { mount, page, type FakeNode } from '../screens/dom.testHelper';
 import { atlasByPlate } from '../data/atlas';
+import { venueCount } from '../data/atlas/atlasCount.testHelper';
 import type { AtlasRecordRef } from '../data/atlas/lookup';
 import { createDistrictReader, type DistrictReader } from '../data/districtMap';
 import { createJournalController, readyState, type JournalController } from '../lib/journal/controller';
@@ -274,10 +275,12 @@ describe('seçim', () => {
 describe('konumsuz kayıtlar', () => {
   it('düğme satırları açar ve kapatır', async () => {
     start({ records: venues.map((record) => ({ type: 'mekan', record })) });
-    const label = strings.mapView.unlocated(2);
+    const { unlocated } = venueCount(47);
+    expect(unlocated).toBeGreaterThan(0);
+    const label = strings.mapView.unlocated(unlocated);
     await tap(label);
     expect(button(label).attributes.get('aria-expanded')).toBe('true');
-    expect(rows()).toHaveLength(2);
+    expect(rows()).toHaveLength(unlocated);
     await tap(label);
     expect(rows()).toEqual([]);
   });

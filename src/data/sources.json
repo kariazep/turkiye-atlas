@@ -27,6 +27,16 @@
       "url": "https://www.eeas.europa.eu/delegations/t%C3%BCrkiye_tr"
     },
     {
+      "name": "Adıyaman Belediyesi Coğrafi İşaret Portalı",
+      "class": 1,
+      "url": "https://ci.adiyaman.bel.tr/"
+    },
+    {
+      "name": "Adıyaman Üniversitesi SBE Dergisi (Özdemir ve Şahan, 2026)",
+      "class": 2,
+      "url": "https://dergipark.org.tr/tr/pub/adyusbd"
+    },
+    {
       "name": "Afyonkarahisar Belediyesi",
       "class": 1,
       "url": "https://www.afyon.bel.tr/"
@@ -164,6 +174,11 @@
       "name": "Aydınlık",
       "class": 3,
       "url": "https://www.aydinlik.com.tr/"
+    },
+    {
+      "name": "Ayıntab Gazetesi",
+      "class": 3,
+      "url": "https://www.ayintabgazetesi.com/"
     },
     {
       "name": "Ağrı İl Kültür ve Turizm Müdürlüğü (2026 faaliyet planı)",
@@ -521,6 +536,11 @@
       "url": "https://tr.euronews.com/"
     },
     {
+      "name": "Folklor/Edebiyat Dergisi",
+      "class": 2,
+      "url": "https://folkloredebiyat.org/"
+    },
+    {
       "name": "Fırat Kalkınma Ajansı",
       "class": 1,
       "url": "https://fka.gov.tr/"
@@ -539,6 +559,11 @@
       "name": "Fırat'ı Keşfet",
       "class": 3,
       "url": "https://firatikesfet.com/"
+    },
+    {
+      "name": "GAP Bölge Kalkınma İdaresi",
+      "class": 1,
+      "url": "https://en.gap.gov.tr/"
     },
     {
       "name": "Gazete Kars",
@@ -624,6 +649,11 @@
       "name": "Greek City Times",
       "class": 3,
       "url": "https://greekcitytimes.com/"
+    },
+    {
+      "name": "Greek Reporter",
+      "class": 3,
+      "url": "https://greekreporter.com/"
     },
     {
       "name": "GZT",
@@ -809,6 +839,16 @@
       "name": "Hittite Monuments",
       "class": 3,
       "url": "https://www.hittitemonuments.com/"
+    },
+    {
+      "name": "hohhoyyt",
+      "class": 3,
+      "url": "https://hohhoyyt.com/"
+    },
+    {
+      "name": "Holiway Travel",
+      "class": 3,
+      "url": "https://holiwaytravel.com/"
     },
     {
       "name": "Hukuki Haber",
@@ -1044,6 +1084,11 @@
       "name": "Küçük Dünya",
       "class": 3,
       "url": "https://kucukdunya.com/"
+    },
+    {
+      "name": "Küçük Oteller",
+      "class": 3,
+      "url": "https://www.kucukoteller.com.tr/"
     },
     {
       "name": "Le Petit Journal",
@@ -1589,6 +1634,11 @@
       "url": "https://trabzon.ktb.gov.tr/"
     },
     {
+      "name": "tripuck",
+      "class": 3,
+      "url": "https://www.tripuck.com/"
+    },
+    {
       "name": "TRT Haber",
       "class": 3,
       "url": "https://www.trthaber.com/"
@@ -1764,6 +1814,11 @@
       "url": "https://whc.unesco.org/"
     },
     {
+      "name": "Urfa Haber Merkezi",
+      "class": 3,
+      "url": "https://www.urfahabermerkezi.com/"
+    },
+    {
       "name": "Urfanatik",
       "class": 3,
       "url": "https://www.urfanatik.com/"
@@ -1797,6 +1852,11 @@
       "name": "Visit Karabük",
       "class": 1,
       "url": "https://visitkarabuk.com/"
+    },
+    {
+      "name": "wasuberalles",
+      "class": 3,
+      "url": "https://wasuberalles.com/"
     },
     {
       "name": "Wikidata",
@@ -2046,6 +2106,11 @@
       "name": "Şırnak İl Kültür ve Turizm Müdürlüğü",
       "class": 1,
       "url": "https://sirnak.ktb.gov.tr/"
+    },
+    {
+      "name": "Şırnak Üniversitesi",
+      "class": 2,
+      "url": "https://turizm.sirnak.edu.tr/"
     }
   ]
 }

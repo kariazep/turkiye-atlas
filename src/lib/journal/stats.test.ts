@@ -3,7 +3,7 @@ import { atlasByPlate } from '../../data/atlas';
 import { RECORD_COUNT } from '../../data/atlas/atlasCount.testHelper';
 import { journalCounters, journalEntries, visitedProvincePlates } from './derived';
 import { EMPTY_JOURNAL, addVisit, type Journal } from './model';
-import { SAMPLE_JOURNAL, SAMPLE_TODAY, deepFreeze, fullJournal, journalWith, recordKeys, shuffled } from './sampleJournal.testHelper';
+import { SAMPLE_JOURNAL, SAMPLE_PLACE_KINDS, SAMPLE_TODAY, deepFreeze, fullJournal, journalWith, recordKeys, shuffled } from './sampleJournal.testHelper';
 import { provinceHistory, provinceStamp, stampSummary } from './stamps';
 import { journalStats, type Share } from './stats';
 import { onThisDay, yearChips, yearSummaries, yearSummary } from './years';
@@ -46,11 +46,7 @@ describe('örnek defterin istatistiği', () => {
   });
 
   it('yer türleri; payda atlastaki sayıdır, kaydı olmayan tür yoktur', () => {
-    const places = Object.values(atlasByPlate).flatMap((file) => file.places);
-    const inAtlas = (key: string) => places.filter(({ kind }) => kind === key).length;
-    expect(text(stats.placeKinds).slice(0, 4)).toEqual(
-      ['cami 14', 'doga 11', 'tarihi-alan 11', 'kale 9'].map((row) => `${row}/${inAtlas(row.split(' ')[0])}`),
-    );
+    expect(text(stats.placeKinds)).toEqual(SAMPLE_PLACE_KINDS.map(({ kind, count, total }) => `${kind} ${count}/${total}`));
     expect(stats.placeKinds.every(({ count }) => count > 0)).toBe(true);
     expect(stats.placeKinds.reduce((sum, { count }) => sum + count, 0)).toBe(65);
   });

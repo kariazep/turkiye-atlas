@@ -2,6 +2,8 @@
 // satırlar sırayla işlenir, her satır ilin dosyasındaki sırayla daha önce alınmamış ilk kayıtları alır ve her kayda o
 // tarihle tek ziyaret yazar. Puan yoktur. Atlas içeriği değişince beklenen sayılar ve adlar yalnızca burada güncellenir.
 import { atlasByPlate } from '../../data/atlas/index.ts';
+import type { PlaceKind } from '../../data/atlas/types';
+import { strings } from '../../strings';
 import type { RecordType } from '../route';
 import { EMPTY_JOURNAL, type Journal, type JournalRecord, type Visit } from './model';
 
@@ -53,6 +55,17 @@ function buildSample(): Journal {
 
 export const SAMPLE_JOURNAL: Journal = buildSample();
 export const SAMPLE_TODAY = '2026-12-23';
+
+// Örnek defterde gidilen yerlerin türleri ve atlastaki sayıları: sayıya göre çoktan aza; eşitlikte atlasta az olan, sonra
+// ada göre. Yerin türü atlasta düzeltilince beklenti de değişir.
+export const SAMPLE_PLACE_KINDS: readonly { readonly kind: PlaceKind; readonly count: number; readonly total: number }[] = (() => {
+  const places = Object.values(atlasByPlate).flatMap((file) => file.places);
+  const visited = places.filter(({ id }) => Object.hasOwn(SAMPLE_JOURNAL.entries, `yer:${id}`));
+  const countOf = (records: typeof places, wanted: PlaceKind) => records.filter(({ kind }) => kind === wanted).length;
+  return [...new Set(visited.map(({ kind }) => kind))]
+    .map((kind) => ({ kind, count: countOf(visited, kind), total: countOf(places, kind) }))
+    .sort((a, b) => b.count - a.count || a.total - b.total || strings.placeKinds[a.kind].localeCompare(strings.placeKinds[b.kind], 'tr'));
+})();
 
 // Beklenen damgalar (5 yer, 3 lezzet), tarih sırasıyla; tarihi bilinmeyen başta.
 export const SAMPLE_STAMPS: readonly [plate: number, date: string | undefined][] = [

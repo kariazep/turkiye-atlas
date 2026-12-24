@@ -2,7 +2,9 @@
   "schemaVersion": 2,
   "province": 21,
   "updatedOn": "2026-12-24",
-  "contentLevel": 1,
+  "contentLevel": 2,
+  "tagline": "Bazalt surları, sabah ciğeri, burma kadayıfı ve Hevsel Bahçeleri'yle bilinir.",
+  "intro": "Diyarbakır'ın eski kenti, Dicle'ye bakan bazalt surların içindedir; surlar ve Hevsel Bahçeleri UNESCO Dünya Mirası Listesi'ndedir. Sur ilçesinde Ulu Cami, İçkale'deki müzeler, hanlar ve kiliseler bulunur. Çınar'daki Zerzevan Kalesi, Silvan'daki Malabadi Köprüsü ve Ergani'deki Çayönü merkezin dışındadır. Sofrada ciğer kebabı, kaburga dolması, meftune ve duvaklı pilav öne çıkar; tatlıda burma kadayıf vardır. Kentin hasır bileziği ve kişnişli kolyesi de tescillidir.",
   "whenToGo": "Nisan, mayıs ve ekim gezmek için ılımandır. Haziran, temmuz, ağustos ve eylül sıcak geçer.",
   "bestMonths": [
     4,
@@ -17,16 +19,19 @@
       "kind": "kale",
       "lat": 37.91086,
       "lon": 40.22728,
-      "why": "Eski şehri yaklaşık 5,8 km boyunca saran bazalt surlarda 82 burç, dört ana kapı ve 60'ı aşkın kitabe bulunur. Bugünkü biçimi büyük ölçüde 4. yüzyıla dayanır; Ulu Beden ve Yedi Kardeş burçları Artuklu dönemi figür kabartmalarıyla bilinir.",
+      "hook": "Bir habere göre bilinen 101 burçtan 98'i hâlâ ayaktadır.",
+      "priority": "mutlaka",
+      "why": "Eski şehri yaklaşık 5,8 km boyunca saran bazalt surlarda dört ana kapı ve 60'ı aşkın kitabe bulunur; burç sayısı kaynaklarda 82 ile 101 arasındadır. Bugünkü biçimi büyük ölçüde 4. yüzyıla dayanır; Ulu Beden ve Yedi Kardeş burçları Artuklu dönemi figür kabartmalarıyla bilinir.",
       "sources": [
         "UNESCO Dünya Mirası Merkezi",
         "Wikipedia (en)",
         "Daily Sabah",
         "goturkiye.com",
         "Wikidata",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Habertürk"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "21-hevsel-bahceleri",
@@ -35,6 +40,8 @@
       "kind": "doga",
       "lat": 37.9075,
       "lon": 40.2475,
+      "hook": "Kuş gözlemek isteyenler için eski kentin hemen dibindeki yeşil alandır.",
+      "priority": "vakit-varsa",
       "why": "Surlarla Dicle arasındaki yaklaşık 700 hektarlık bahçelerde sebze, meyve ağaçları ve kavaklık bulunur; yüzlerce kuş türünün konakladığı yeşil kuşak, 2015'te surlarla birlikte UNESCO Dünya Mirası Listesi'ne girdi.",
       "sources": [
         "UNESCO Dünya Mirası Merkezi",
@@ -54,6 +61,8 @@
       "kind": "cami",
       "lat": 37.91249,
       "lon": 40.23579,
+      "hook": "Avlusundaki 800 yıllık taş güneş saati hâlâ çalışır.",
+      "priority": "mutlaka",
       "why": "Anadolu'nun en eski camilerinden sayılan yapının 1091-1092 tarihli kitabesi Selçuklu Sultanı Melikşah'ı anar. Avlusu ve harim planı Şam Emevi Camii'ni andırır; avlu cephelerinde Bizans yapılarından gelen sütun ve başlıklar kullanılmıştır.",
       "ids": {
         "osm": "relation/7840464",
@@ -65,7 +74,8 @@
         "goturkiye.com",
         "OpenStreetMap",
         "YouTube: Alp Yollarda",
-        "YouTube: Atakan & Cemile"
+        "YouTube: Atakan & Cemile",
+        "Sabah"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -76,6 +86,8 @@
       "kind": "muze",
       "lat": 37.91548,
       "lon": 40.24271,
+      "hook": "Saint George Kilisesi ile eski cezaevi aynı alanda yer alır.",
+      "priority": "vakit-varsa",
       "why": "Surların kuzeydoğu köşesindeki iç kalede eski hükümet binaları, bir kilise ve eski cezaevi dahil 14 tarihî yapı onarılıp 2014'te müze olarak açıldı. Arkeoloji müzesi de buradadır; 2024'ün ilk 11 ayında 187 bin kişi gezdi.",
       "fee": "ucretli",
       "museumCard": true,
@@ -85,7 +97,8 @@
         "goturkiye.com",
         "Wikidata",
         "OpenStreetMap",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "DHA"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -96,6 +109,8 @@
       "kind": "kopru",
       "lat": 37.88717,
       "lon": 40.22889,
+      "hook": "Taşıta kapalı olduğu için Dicle'nin üzerinden yürüyerek geçilir.",
+      "priority": "mutlaka",
       "why": "Mardinkapı'nın yaklaşık 3 km güneyinde Dicle'yi on kemerle geçen 178 metrelik Mervani köprüsü 1065'te tamamlandı. 2009'dan beri taşıt trafiğine kapalıdır; surlar ve Hevsel ile birlikte UNESCO Dünya Mirası alanının parçasıdır.",
       "sources": [
         "Kültür Envanteri",
@@ -103,7 +118,8 @@
         "UNESCO Dünya Mirası Merkezi",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Sabah"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -111,9 +127,11 @@
       "id": "21-hasan-pasa-hani",
       "name": "Hasan Paşa Hanı",
       "district": "Sur",
-      "kind": "tarihi-alan",
+      "kind": "carsi",
       "lat": 37.91273,
       "lon": 40.23727,
+      "hook": "Girişindeki kahvaltı salonu sabah 06.00'da açılır, kavurmalı yumurta sunar.",
+      "priority": "vakit-varsa",
       "why": "Sokullu Mehmet Paşa'nın oğlu Hasan Paşa'nın 1573-1575'te Ulu Camii'nin karşısına yaptırdığı han, iki katlı revaklı avlusuyla bilinir. 2006'dan sonraki onarımla kahvaltı salonları ve dükkânlarla dolu bir buluşma yerine döndü.",
       "ids": {
         "osm": "relation/1749254",
@@ -136,6 +154,8 @@
       "kind": "cami",
       "lat": 37.9107,
       "lon": 40.23778,
+      "hook": "Minarenin altından, sütunların arasından yürünerek geçilebilir.",
+      "priority": "vakit-varsa",
       "why": "Akkoyunlu Kasım Bey döneminde 1500'de yapılan caminin minaresi yapıdan ayrı durur ve dört tek parça taş sütunun üzerinde yükselir. Sütunların arasından yedi kez geçenin dileğinin olacağına inanılır.",
       "ids": {
         "osm": "node/3350765397"
@@ -155,6 +175,8 @@
       "kind": "kilise",
       "lat": 37.90892,
       "lon": 40.23065,
+      "hook": "Yapının geçirdiği onarımlar duvarlarındaki yazıtlardan izlenir.",
+      "priority": "vakit-varsa",
       "why": "Süryani Ortodoks cemaatinin hâlâ kullandığı kilise 3. yüzyıla tarihlenir; 1297 ve 1648 yangınlarından sonra defalarca onarıldı, duvarlarında 14 onarım kitabesi vardır. Bugünkü hâlini 2004-2005 restorasyonunda aldı; ziyarete açıktır.",
       "sources": [
         "Wikipedia (en)",
@@ -171,6 +193,8 @@
       "kind": "kilise",
       "lat": 37.91083,
       "lon": 40.23872,
+      "hook": "Yedi sunağı bir arada görmek için gidilir.",
+      "priority": "vakit-varsa",
       "why": "Yedi sunaklı kilise Ortadoğu'nun en büyük Ermeni kilisesi olarak anılır. 2011'de yeniden ibadete açıldı, 2015'teki çatışmalarda ağır hasar gördü; yedi yıllık onarımın ardından Mayıs 2022'de yeniden açıldı.",
       "sources": [
         "Hürriyet Daily News",
@@ -187,7 +211,11 @@
       "kind": "muze",
       "lat": 37.91323,
       "lon": 40.23566,
-      "why": "Ulu Camii yakınındaki 1733 yapımı iki katlı bazalt ev, avlu çevresindeki 14 odasıyla geleneksel Diyarbakır evinin örneğidir. Şair 1910'da burada doğdu; ev 1973'te müze oldu, kalemi ve pasaportu gibi kişisel eşyaları sergilenir.",
+      "hook": "Şairin doğduğu ev, Diyarbakır'ın bazalt konut mimarisinden bir örnektir.",
+      "priority": "vakit-varsa",
+      "why": "Ulu Camii yakınındaki 1733 yapımı iki katlı bazalt ev, geleneksel Diyarbakır evinin örneğidir. Şair 1910'da burada doğdu; ev 1973'te müze oldu. Ekim 2025'te sergi ağırladı; Bakanlığın ücret tablosunda ise kapalı görünüyor. Gitmeden bakılmalı.",
+      "fee": "ucretli",
+      "museumCard": true,
       "ids": {
         "osm": "node/8250864317",
         "wikidata": "Q30624100"
@@ -197,9 +225,11 @@
         "Wikipedia (en)",
         "goturkiye.com",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "DHA",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "21-zerzevan-kalesi",
@@ -208,6 +238,8 @@
       "kind": "kale",
       "lat": 37.60861,
       "lon": 40.499,
+      "hook": "Roma sınır yerleşiminin suru, tapınağı ve yeraltı kilisesi aynı tepededir.",
+      "priority": "vakit-varsa",
       "why": "Diyarbakır-Mardin yolu üzerindeki tepede Roma'nın doğu sınırını koruyan askerî yerleşim kalıntıları vardır: yaklaşık 1.200 m sur, kayaya oyulmuş Mithras tapınağı, yeraltı kilisesi ve 63 sarnıç. Kazılar 2014'te başladı; 2020'de UNESCO geçici listesine girdi.",
       "ids": {
         "osm": "way/312453832",
@@ -230,6 +262,8 @@
       "kind": "kopru",
       "lat": 38.1536,
       "lon": 41.20355,
+      "hook": "Batman Çayı'nı tek kemerle aşan bir Artuklu yapısını görmek için gidilir.",
+      "priority": "meraklisina",
       "why": "Batman Çayı üzerindeki Artuklu köprüsüne 1146-1147'de başlandı, yaklaşık 1154'te bitirildi. 38,6 metrelik tek sivri kemeri olan 150 m uzunluğundaki köprünün kemer yanlarındaki küçük odalar yolcuların dinlenmesi içindi.",
       "ids": {
         "osm": "way/274295779",
@@ -250,7 +284,9 @@
       "kind": "turbe",
       "lat": 38.25365,
       "lon": 40.09915,
-      "why": "İl merkezine 52 km uzaklıktaki Eğil'de Hz. Zülkifl ve Hz. Elyesa'ya atfedilen kabirler baraj gölüne bakan tepededir. Yanı başındaki kalede Asur kralı III. Salmanasar'a atfedilen kabartma ve Arsaklı dönemi kral mezarları bulunur; gölde tekne turları yapılır.",
+      "hook": "Hz. Elyesa'ya atfedilen kabrin eski türbesi bugün baraj gölünün altındadır.",
+      "priority": "meraklisina",
+      "why": "İl merkezine 52 km uzaklıktaki Eğil'de Hz. Zülkifl ve Hz. Elyesa'ya atfedilen kabirler Dicle Baraj Gölü'ne bakan tepededir. Yanı başındaki kalede Asur kralı III. Salmanasar'a atfedilen kabartma ve Arsaklı dönemi kral mezarları bulunur; gölde tekne turları yapılır.",
       "sources": [
         "Küre Ansiklopedi",
         "NTV",
@@ -258,7 +294,7 @@
         "OpenStreetMap",
         "Wikidata"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "21-cermik-kaplicalari",
@@ -267,6 +303,8 @@
       "kind": "kaplica",
       "lat": 38.14015,
       "lon": 39.47927,
+      "hook": "Konaklamalı bir termal tatil için çevre illerden de gelinir.",
+      "priority": "meraklisina",
       "why": "İl merkezinin yaklaşık 90 km batısındaki kaplıcanın 48 °C civarındaki suyu hem içme hem banyo için kullanılır. Bölgenin bilinen termal merkezlerindendir; çevredeki illerden de ziyaretçi alır, tesislerde konaklama vardır.",
       "sources": [
         "Kültür ve Turizm Bakanlığı",
@@ -282,7 +320,11 @@
       "kind": "tarihi-alan",
       "lat": 38.21398,
       "lon": 39.72849,
-      "why": "Ergani yakınındaki kaya mezarları MS 100-325 yıllarında kullanıldı; 2024'te Diyarbakır'ın ilk ören yeri olarak tescil edildi. 500 m kuzeydeki Çayönü höyüğünde MÖ 10.000 dolayından kalma yerleşim, ilk buğday-arpa tarımı ve hayvan evcilleştirme izleri bulundu.",
+      "hook": "Kaya mezarlarıyla ilk çiftçilerin yerleşimi birbirine 500 metre uzaktadır.",
+      "priority": "meraklisina",
+      "why": "Ergani yakınındaki kaya mezarları MS 100-325 yıllarında kullanıldı; 2024'te ören yeri olarak tescil edildi. 500 m kuzeydeki Çayönü höyüğünde MÖ 10.000 dolayından kalma yerleşim ve ilk tarım izleri bulundu. Mağaralar Bakanlığın ücret tablosunda kapalı görünür. Gitmeden bakılmalı.",
+      "fee": "ucretli",
+      "museumCard": true,
       "ids": {
         "osm": "way/500313617"
       },
@@ -290,9 +332,33 @@
         "Kültür ve Turizm Bakanlığı (Türkiye Müzeleri)",
         "NTV",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "21-ziya-gokalp-muzesi",
+      "name": "Ziya Gökalp Müzesi",
+      "district": "Sur",
+      "kind": "muze",
+      "lat": 37.91138889,
+      "lon": 40.23416667,
+      "hook": "Havuzlu eyvanıyla avlulu eski bir kent evini içeriden görmek için gidilir.",
+      "priority": "vakit-varsa",
+      "why": "Yazar ve toplumbilimci Ziya Gökalp 1876'da bu evde doğdu. 1824'te ailenin olan yapı avlu çevresinde üç kanatlıdır; 1956'da kamulaştırıldı, aile bölümü sonradan müze olarak açıldı.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "wikidata": "Q30624138"
+      },
+      "sources": [
+        "Kültür ve Turizm Bakanlığı (Türkiye Müzeleri)",
+        "DHA",
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+      ],
+      "verifiedOn": "2026-12-24"
     }
   ],
   "foods": [
@@ -302,20 +368,39 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Kuzu ciğeri kuyruk yağıyla şişe dizilip pul biber ve kişnişle tatlandırılır, közde pişirilip lavaşla yenir. Şehirde günde birkaç öğün, sabah kahvaltısında bile yenen bir sokak lezzetidir.",
+      "hook": "Şişte ciğerlerin arasına kuyruk yağı girer, harsız ateşte çevrile çevrile pişer.",
+      "priority": "mutlaka",
+      "description": "Kuzu ciğeri kuyruk yağıyla şişe dizilip toz biber, kekik, kişniş ve sumakla tatlandırılır, közde pişirilip lavaşla yenir. Şehirde günde birkaç öğün, sabah kahvaltısında bile yenen bir sokak lezzetidir.",
+      "ingredients": [
+        "Kuzu ciğeri",
+        "Kuzu kuyruk yağı",
+        "Kırmızı toz biber",
+        "Kurutulmuş kekik, kişniş",
+        "Dövülmüş sumak",
+        "Tuz"
+      ],
+      "whenEaten": "Sur'da akşamdan sabaha kadar yenir; sabah erken saatte de mangaldan alınır.",
+      "howEaten": "Şişiyle birlikte lavaşın üstünde gelir, soğumasın diye üzeri de lavaşla örtülür; közlenmiş domates ve biber eklenebilir.",
+      "variants": "Diyarbakır Perdeli Ciğer Kebabı ayrıca tescillidir.",
       "registration": {
         "no": 1130,
         "date": "2022-05-31",
+        "holder": "Diyarbakır Ticaret ve Sanayi Odası",
+        "area": "Diyarbakır ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Ciğerciler sabah erkenden açılır; eski rehberler Yenişehir'deki Umut Ciğercisi'ni önerir, gitmeden sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Turkish Airlines blog",
         "goturkiye.com",
         "NTV",
-        "YouTube: Milliyiyici"
+        "YouTube: Milliyiyici",
+        "Sabah",
+        "bizevdeyokuz",
+        "enuygun"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "21-diyarbakir-burma-kadayifi",
@@ -323,10 +408,24 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Turuncu rengini, tepsiye yağla karıştırılıp sürülen üzüm pekmezinden alır.",
+      "priority": "mutlaka",
       "description": "Tel kadayıf ceviz ya da fıstıkla doldurulup burularak yağlanmış tepsiye dizilir, kısık ateşte altı üstü kızartılıp şerbetlenir. Nişan ve söz gibi günlerde ikram edilir.",
+      "ingredients": [
+        "Tel kadayıf (un, su)",
+        "Ceviz içi ya da Antep fıstığı",
+        "Sadeyağ",
+        "Ayçiçek yağı",
+        "Üzüm pekmezi",
+        "Şeker"
+      ],
+      "origin": "Tescil belgesine göre üretimi 19. yüzyılda Diyarbakır'da başlar; ustadan çırağa aktarılarak bugüne gelir, zamanla başka bölgelere de yayılır.",
+      "howEaten": "Piştikten sonra 10-15 dakika dinlendirilir, şerbeti dökülünce servise hazır olur.",
       "registration": {
         "no": 220,
         "date": "2017-10-30",
+        "holder": "Diyarbakır Ticaret ve Sanayi Odası",
+        "area": "Diyarbakır.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
       "sources": [
@@ -344,19 +443,38 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Kuzu kaburgası Karacadağ pirinci, kıyma, badem ve baharatla doldurulup dikilir, saatlerce kısık ateşte pişirilip sonunda kızartılır.",
+      "hook": "Dört saat kısık ateşte pişer, bir saat daha ateşte kalıp üstü kızarır.",
+      "priority": "mutlaka",
+      "description": "Kuzu kaburgası Karacadağ pirinci, küçük doğranmış kuzu eti, badem ve baharatla doldurulup dikilir, saatlerce kısık ateşte pişirilip sonunda kızartılır.",
+      "ingredients": [
+        "Kuzu kaburga",
+        "Kuzu eti",
+        "Pirinç",
+        "Badem içi",
+        "Tereyağı, domates salçası",
+        "Karabiber, yenibahar, tuz"
+      ],
+      "whenEaten": "Düğünlerde, özel günlerde ve kalabalık sofralarda yapılır.",
+      "howEaten": "Kendi suyuyla birlikte servis edilir.",
+      "variants": "Diyarbakır reyhanı katılanı bir ev yemeği olarak anlatılır.",
       "registration": {
         "no": 974,
         "date": "2021-12-20",
+        "holder": "Diyarbakır Ticaret ve Sanayi Odası",
+        "area": "Diyarbakır ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "İki yemek rehberi Kayapınar'da bir et lokantasını önerir; yeni kaynak yok, gitmeden sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Turkish Airlines blog",
         "Rudaw",
-        "yemek.com"
+        "yemek.com",
+        "Sabah",
+        "Dünya",
+        "enuygun"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "21-diyarbakir-icli-koftesi",
@@ -364,18 +482,35 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Bulgur hamurunun içine sade yağla zenginleştirilmiş baharatlı kuzu kıyması konur; köfteler kızartılmaz, tuzlu suda haşlanıp limonla servis edilir.",
+      "hook": "Hamuruna dövme buğdayın ufağı ve kişniş girer.",
+      "priority": "vakit-varsa",
+      "description": "Bulgur hamurunun içine sadeyağla zenginleştirilmiş baharatlı kuzu kıyması konur; köfteler kızartılmaz, tuzlu suda haşlanıp limonla servis edilir.",
+      "ingredients": [
+        "Köftelik ince bulgur",
+        "Dövme ufağı (simindirik)",
+        "Kuzu kıyması",
+        "Soğan, maydanoz",
+        "Sadeyağ, biber salçası",
+        "Kişniş, kimyon, pul biber, tuz"
+      ],
+      "whenEaten": "Özel günlerde de gündelik sofralarda da yenir.",
+      "howEaten": "Haşlanınca sıcak servis edilir; istenirse yoğurdun üstüne konur, salçalı ya da biberli tereyağı gezdirilir.",
       "registration": {
         "no": 856,
         "date": "2021-08-20",
+        "holder": "Diyarbakır Ticaret ve Sanayi Odası",
+        "area": "Diyarbakır ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Turkish Airlines blog",
-        "YouTube: Ayaküstü Lezzetler"
+        "YouTube: Ayaküstü Lezzetler",
+        "enuygun",
+        "Dünya"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "21-diyarbakir-kibe-mumbar",
@@ -383,16 +518,34 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "İçine pirinçle birlikte yağlı kuzu eti ve kuru nane girer.",
+      "priority": "vakit-varsa",
       "description": "Kuzunun işkembesinden kibe, bağırsağından mumbar yapılır; ikisi de baharatlı pirinç içle doldurulup saatlerce pişirilir.",
+      "ingredients": [
+        "İşkembe (kibe)",
+        "Kuzu bağırsağı (mumbar)",
+        "Yağlı kuzu eti",
+        "Karacadağ pirinci",
+        "Soğan, biber salçası, sadeyağ",
+        "Nane, biber, karabiber, tuz"
+      ],
+      "origin": "Kibe, kuzu işkembesinin ince bölümünden bohça gibi hazırlanıp doldurulan parçanın yöredeki adıdır.",
+      "whenEaten": "Bir gezi yazısı kış yemekleri arasında anar.",
+      "howEaten": "Sıcak servis edilir.",
       "registration": {
         "no": 1157,
         "date": "2022-06-28",
+        "holder": "Diyarbakır Ticaret ve Sanayi Odası",
+        "area": "Diyarbakır ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "İki yemek rehberi Bağlar'da bir sofra salonunu önerir; yeni kaynak yok, gitmeden sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Turkish Airlines blog",
-        "YouTube: Hatay Sandık İçi"
+        "YouTube: Hatay Sandık İçi",
+        "enuygun",
+        "yemek.com"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -402,19 +555,46 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Kuzu eti, patlıcan, domates ve biber aynı tencerede pişirilir; sumak suyu ve sade yağla ekşi bir tat kazanır. Kabak, bakla ve kenger gibi sebzelerle yapılan meftuneler de ayrıca tescillidir.",
+      "hook": "Ekşisi, ılık suyla hazırlanan tane sumaktan gelir.",
+      "priority": "vakit-varsa",
+      "description": "Kuzu eti, patlıcan, domates ve biber aynı tencerede pişirilir; sumak suyu ve sadeyağla ekşi bir tat kazanır. Kabak, bakla ve kenger gibi sebzelerle yapılan meftuneler de ayrıca tescillidir.",
+      "ingredients": [
+        "Kuzu eti",
+        "Patlıcan",
+        "Domates, sivri biber",
+        "Tane sumak",
+        "Sadeyağ, domates salçası",
+        "Sarımsak, pul biber, tuz"
+      ],
+      "howEaten": "Çoğunlukla bulgur pilavı ya da lavaşla sunulur; isteyen sarımsaklı sos ekler.",
+      "variants": "Hırçikli meftune kurutulmuş sebzeyle yapılır.",
       "registration": {
         "no": 1144,
         "date": "2022-06-07",
+        "holder": "Diyarbakır Ticaret ve Sanayi Odası",
+        "area": "Diyarbakır ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "whereToBuy": [
+        {
+          "name": "Hevsel Kadın Kooperatifi",
+          "kind": "uretici",
+          "note": "Meftune de hazırlar; satış için önceden sorulmalı."
+        },
+        {
+          "name": "Key Ma Kadın Kooperatifi",
+          "kind": "uretici",
+          "note": "Farklı sebzelerle meftune yapar; satış için önceden sorulmalı."
+        }
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Turkish Airlines blog",
         "Rudaw",
-        "Dünya"
+        "Dünya",
+        "enuygun"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "21-diyarbakir-duvakli-pilavi",
@@ -422,18 +602,35 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Tereyağlı Karacadağ pirinci, baharatlı et ve bademle hazırlanan pilav; Diyarbakır mutfağına ilk kez gelenlere önerilen yemeklerin başında gelir.",
+      "hook": "Bademi kavrulur, kıymasına tarçın ve yenibahar girer.",
+      "priority": "vakit-varsa",
+      "description": "Tereyağlı Karacadağ pirinci, baharatlı kıyma ve bademle hazırlanan pilav.",
+      "ingredients": [
+        "Karacadağ pirinci",
+        "Kuzu kıyması",
+        "Badem",
+        "Tereyağı",
+        "Karabiber, yenibahar, tarçın",
+        "Tuz"
+      ],
+      "origin": "Pilavın üzerine yayılan kıymalı harç duvağı andırır.",
+      "whenEaten": "Kız istemede, düğünde ve mevlitte ikram edilir.",
+      "howEaten": "Ana yemeğin yanında ya da tek başına yenir.",
       "registration": {
         "no": 1140,
         "date": "2022-06-07",
+        "holder": "Diyarbakır Ticaret ve Sanayi Odası",
+        "area": "Diyarbakır ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Ekim 2024 tarihli bir yazı bir kebapçıyla bir ciğerciyi önerir; gitmeden sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Turkish Airlines blog",
-        "Rudaw"
+        "Rudaw",
+        "enuygun"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "21-diyarbakir-orgu-peyniri",
@@ -441,17 +638,32 @@
       "category": "peynir",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Bileşimiyle beyaz peyniri, yapılışıyla kaşarı andırır.",
+      "priority": "vakit-varsa",
       "description": "Geleneksel olarak ilkbahar koyun sütüyle yapılır; mayalanan teleme sıcak tuzlu suda haşlanıp yoğrulur, çekilip saç örgüsü biçiminde örülür. Taze ya da salamurada olgunlaştırılarak yenir.",
+      "ingredients": [
+        "Koyun sütü",
+        "Şirden mayası",
+        "Tuz"
+      ],
+      "whenEaten": "Geleneksel olarak ilkbahar sütüyle yapılır; salamurada bekletileni ortalama 90 gün olgunlaşır.",
+      "howEaten": "Sur'daki kahvaltı sofralarına konur.",
+      "variants": "Koyun sütü azalınca keçi ve inek sütüyle ya da bunların karışımıyla da yapılır.",
       "registration": {
         "no": 170,
         "date": "2013-02-22",
+        "holder": "Diyarbakır Ticaret ve Sanayi Odası",
+        "area": "Diyarbakır ili ve ilçeleri.",
         "group": "Peynirler"
       },
+      "howToFind": "Sur'daki kahvaltıcılarda sunulur; ilçedeki peynirciler pazarında da sorulabilir.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "The National",
-        "YouTube: Milliyiyici"
+        "YouTube: Milliyiyici",
+        "yemek.com",
+        "Ekonomist"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -461,18 +673,36 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Dicle kıyısındaki çakıllı-tınlı topraklarda yetişen iri karpuz; genellikle 20-30 kg gelir, kuyu yöntemiyle ve güvercin gübresiyle yetiştirilenler 50 kg'ı aşabilir. Hasadı eylül-kasım arasındadır.",
+      "hook": "Kırmızı eti tatlıdır, pazar değerini uzun süre korur.",
+      "priority": "vakit-varsa",
+      "description": "Dicle kıyısındaki çakıllı-tınlı topraklarda yetişen iri karpuz; genellikle 20-30 kg gelir, kuyu yöntemiyle ve güvercin gübresiyle yetiştirilenler 50 kg'ı aşabilir. Hasadı temmuzda başlar; kasıma kadar bulunabilir.",
+      "origin": "Tescil belgesi, karpuzun tadı ve iriliğiyle eskiden beri anıldığını yazar. İlk festival 1967'de düzenlenir, sonra aralıklarla sürer; karpuz yarışması ise 1995'te başlar.",
+      "whenEaten": "Hasadı temmuzda başlar; eylül, ekim ve kasımda da manavlarda bulunabilir.",
+      "howEaten": "Bir gezi yazısı, yemeğin sonunda burma kadayıfla birlikte önerir.",
+      "variants": "Belge Sürme, Pembe, Beyaz Kış, Kara Kış ve Ferik tiplerini sayar; yalnızca Sürme'nin yetiştirildiğini yazar.",
+      "months": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
       "registration": {
         "no": 111,
         "date": "2009-04-06",
+        "holder": "Diyarbakır Ticaret ve Sanayi Odası",
+        "area": "Dicle kıyısındaki köy ve ilçeler; Diyarbakır merkezi, Bismil ve Çınar sayılır.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Temmuzdan kasıma kadar manavlarda aranır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "goturkiye.com"
+        "goturkiye.com",
+        "GZT",
+        "bizevdeyokuz"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "21-karacadag-pirinci",
@@ -480,16 +710,29 @@
       "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Pişerken suyu iyi çeker; kokusunu içindeki uçucu yağ asitlerinden alır.",
+      "priority": "vakit-varsa",
       "description": "Karacadağ'ın volkanik, taşlı topraklarında kar ve kaynak sularıyla salma sulanarak yetişen yerel pirinç; hasadı eylül sonundan ekim ortasına kadar sürer. Kaburga dolması ve duvaklı pilavın pirincidir.",
+      "origin": "Kimi yörelerde sarı çeltik, kimi yörelerde karakılçık diye anılır. Karacadağ'da bir çiftçi, toprağı dinlendirmek için aynı tarlayı yedi yılda bir ektiklerini söyler.",
+      "whenEaten": "Hasadı eylül sonunda başlar, ekimde biter; tazeyken tüketilmesi daha uygundur.",
+      "howEaten": "Kaburga dolması, ekşili dolma ve duvaklı pilavda kullanılır.",
+      "months": [
+        9,
+        10
+      ],
       "registration": {
         "no": 337,
         "date": "2018-03-28",
+        "holder": "Diyarbakır Ticaret ve Sanayi Odası",
+        "area": "Karacadağ Havzası, Çınar, Hazro, Çermik, Kocaköy; Şanlıurfa'nın Siverek ve Viranşehir, Mardin'in Derik ilçeleri.",
         "group": "Diğer ürünler"
       },
+      "howToFind": "Bir gezi yazısı, eve götürmek için kentteki pazarlardan alınmasını önerir.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "Turkish Airlines blog"
+        "Turkish Airlines blog",
+        "NTV"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -499,12 +742,25 @@
       "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Acıdır ama acısı ağzı rahatsız edecek kadar değildir.",
+      "priority": "vakit-varsa",
       "description": "Yalnızca Çermik'te yetişen ince kabuklu, acı biber; taze olarak kahvaltıda ve turşuda, kızarınca güneşte kurutulup pul biber, toz biber ve salça olarak kullanılır.",
+      "whenEaten": "İlk ürün haziran ortasında çıkar, hasat ekimin ortasına doğru biter.",
+      "months": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
       "registration": {
         "no": 717,
         "date": "2021-04-12",
+        "holder": "Çermik Kaymakamlığı",
+        "area": "Diyarbakır ili Çermik ilçesi.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Tazesi haziranla ekim ortası arasında çıkar. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -518,7 +774,16 @@
       "category": "yemek",
       "registered": false,
       "registrationType": null,
+      "hook": "Sur'da sabah 06.00'da açılan kahvaltıcılarda bile bulunur.",
+      "priority": "vakit-varsa",
       "description": "Kavurmanın üzerine kırılan yumurtanın sahan ya da bakır kapta pişirildiği, sıcak pideyle yenen yemek; peynirler ve otlarla kurulan Diyarbakır kahvaltısının ana parçasıdır.",
+      "ingredients": [
+        "Kavurma",
+        "Yumurta"
+      ],
+      "whenEaten": "Kahvaltıda yenir.",
+      "variants": "Kavurması kuzu ya da sığır etinden olabilir; acı biberlisi de yapılır.",
+      "howToFind": "Hasan Paşa Hanı'ndaki kahvaltı salonlarında ve han girişindeki Han Kapısı'nda sunulur.",
       "sources": [
         "yemek.com",
         "The National",
@@ -537,17 +802,19 @@
       "address": "Dabanoğlu Mahallesi, Çiftehan Sokak (Ulu Camii karşısı)",
       "lat": null,
       "lon": null,
+      "role": "yeme-icme",
+      "hook": "Kavurması acı biberli de yapılır, yanında sıcak pide gelir.",
       "foods": [
         "21-kavurmali-yumurta"
       ],
-      "why": "Ulu Camii'nin karşısındaki sokakta sabah 05.30'da açılan kahvaltıcı; kavurmalı yumurta, yöresel peynirler ve koyun yoğurdu için öneriliyor, masalar sokağa taşar.",
+      "why": "Ulu Camii'nin karşısındaki sokakta sabah 05.30'da açılan kahvaltıcı; kavurmalı yumurta, yöresel peynirler ve koyun yoğurdu için öneriliyor, masalar sokağa taşar. Gitmeden bakılmalı.",
       "sources": [
         "yemek.com",
         "YouTube: Atakan & Cemile",
         "YouTube: Ayaküstü Lezzetler",
         "YouTube: Milliyiyici"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "21-saray-kapi-kahvalti",
@@ -556,11 +823,13 @@
       "address": "Cevat Paşa Mahallesi, Kozlu Sokak No:19 (bir kaynakta Doğru Sokak)",
       "lat": 37.91524,
       "lon": 40.23913,
+      "role": "yeme-icme",
+      "hook": "Taş duvarlı avluda serpme kahvaltının yanında tek kişilik tabak da verilir.",
       "foods": [
         "21-kavurmali-yumurta",
         "21-diyarbakir-orgu-peyniri"
       ],
-      "why": "Surlardaki Saray Kapı'nın yakınında, eski bir taş evdeki kafe 2014'ten beri serpme kahvaltı veriyor; kavurmalı yumurta, örgü peyniri ve reyhan şerbeti sofranın parçası.",
+      "why": "Surlardaki Saray Kapı'nın yakınında, eski bir taş evdeki kafe 2014'ten beri serpme kahvaltı veriyor; kavurmalı yumurta, örgü peyniri ve reyhan şerbeti sofranın parçası. Gitmeden bakılmalı.",
       "ids": {
         "osm": "node/4891953121"
       },
@@ -570,7 +839,7 @@
         "bizevdeyokuz",
         "OpenStreetMap"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "21-umut-cigercisi",
@@ -579,10 +848,12 @@
       "address": "Yenişehir Mahallesi, Lise Caddesi 4. Sokak, Yeşim Apartmanı altı",
       "lat": 37.91865,
       "lon": 40.22966,
+      "role": "yeme-icme",
+      "hook": "Ciğerin yanında yeşillik ve sıcak ekmek gelir; çay ya da ayran içilir.",
       "foods": [
         "21-diyarbakir-ciger-kebabi"
       ],
-      "why": "Sabah 07.30'dan itibaren şişte ciğer ve soslu soğanla bilinen ciğerci; Diyarbakır'da güne ciğerle başlama alışkanlığının bilinen adreslerinden. Kayapınar'da ikinci şubesi var.",
+      "why": "Sabah 07.30'dan itibaren şişte ciğer ve soslu soğanla bilinen ciğerci; Diyarbakır'da güne ciğerle başlama alışkanlığının bilinen adreslerinden. Kayapınar'da ikinci şubesi var. Gitmeden bakılmalı.",
       "ids": {
         "osm": "node/7195993125"
       },
@@ -590,9 +861,80 @@
         "yemek.com",
         "bizevdeyokuz",
         "OpenStreetMap",
-        "YouTube: Ayaküstü Lezzetler"
+        "YouTube: Ayaküstü Lezzetler",
+        "enuygun"
       ],
       "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "21-kadayifci-haci-levent",
+      "name": "Kadayıfçı Hacı Levent",
+      "district": "Bağlar",
+      "address": "",
+      "lat": 37.9073474,
+      "lon": 40.1742794,
+      "role": "satis",
+      "hook": "Kadayıfı kuşaktan kuşağa aynı aile yapıyor.",
+      "foods": [
+        "21-diyarbakir-burma-kadayifi"
+      ],
+      "why": "Burma kadayıf için iki ayrı haberde anılan aile işletmesi; bir habere göre tek yerde üretip 10 şubesinde satar. Haritadaki nokta Bağlar'dadır; açık adresi kaynaklarda yazmaz, gitmeden sorulmalı.",
+      "ids": {
+        "osm": "node/6075698394"
+      },
+      "sources": [
+        "Dünya",
+        "Ekonomist",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-24"
+    }
+  ],
+  "buys": [
+    {
+      "id": "21-diyarbakir-hasir-bilezigi",
+      "name": "Diyarbakır Hasır Bileziği",
+      "kind": "el-sanati",
+      "hook": "180-200 parçası kaynaksız, elle iç içe geçirilir.",
+      "description": "24, 22 ve 18 ayar altın telden örülür, güneş ya da gül motifi taşır; yalnızca örgüsü 3-5 saat sürer. Gümüşten yapılanı da vardır.",
+      "registration": {
+        "no": 1386,
+        "date": "2023-06-13",
+        "holder": "Diyarbakır Ticaret ve Sanayi Odası",
+        "area": "Diyarbakır ili.",
+        "group": "Halılar, kilimler ve dokumalar dışında kalan el sanatı ürünleri"
+      },
+      "whereToBuy": [
+        {
+          "name": "Hasır Evi",
+          "kind": "uretici",
+          "note": "Hasır takı yapan atölye; sipariş alır, ürünü adrese gönderir."
+        }
+      ],
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Karar"
+      ],
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "21-diyarbakir-kisnisli-kolye",
+      "name": "Diyarbakır Kişnişli Kolye",
+      "kind": "el-sanati",
+      "hook": "Eskiden gelinlik giyen kızlara takılır, varlıklı ailelerde çeyiz sandığına konurdu.",
+      "description": "Yaklaşık 700 parçası elde işlenip kaynakla birleştirilir; toplardan, altı köşeli yıldızlardan ve pullardan oluşur. Tescillisi 14 ya da 22 ayar altındır; Olgunlaşma Enstitüsü'nün atölyesinde bakır, tunç ve gümüşten de yapılır.",
+      "registration": {
+        "no": 1615,
+        "date": "2024-07-12",
+        "holder": "Diyarbakır Ticaret ve Sanayi Odası",
+        "area": "Diyarbakır ili.",
+        "group": "Halılar, kilimler ve dokumalar dışında kalan el sanatı ürünleri"
+      },
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "DHA"
+      ],
+      "verifiedOn": "2026-12-24"
     }
   ]
 }

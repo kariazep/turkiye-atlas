@@ -2,7 +2,9 @@
   "schemaVersion": 2,
   "province": 73,
   "updatedOn": "2026-12-24",
-  "contentLevel": 1,
+  "contentLevel": 2,
+  "tagline": "Cizre'nin medreseleri ve türbeleri, Dicle kıyıları, şımşıpesi ve kilimiyle bilinir.",
+  "intro": "Şırnak'ın gezilecek yerlerinin önemli bir bölümü Cizre'dedir: Ulu Cami, Kırmızı Medrese, Hz. Nuh'a ve Mem ile Zîn'e ait olduğuna inanılan türbeler. Dicle boyunca Finik'in kaya odaları ve Belkısana'nın sıcak suyu, İdil yönünde Cehennem Deresi ile Haberli'nin Süryani kilisesi vardır. Sofrada şımşıpe, meyre ve luzine, yazın sütlü limonata bulunur. Kırsala çıkmadan valiliğin duyurularına bakılmalıdır: 2025'te bazı dağlık alanlara giriş 15 gün izne bağlandı, 2026 yazında ormanlara giriş yasaklandı.",
   "whenToGo": "Mayıs, haziran, eylül ve ekim gezmek için ılımandır. Temmuz ve ağustos sıcak geçer.",
   "bestMonths": [
     5,
@@ -18,6 +20,8 @@
       "kind": "turbe",
       "lat": 37.32407,
       "lon": 42.18807,
+      "hook": "Tufan anlatısının Cizre'deki durağıdır.",
+      "priority": "vakit-varsa",
       "why": "Cizre'nin Dağkapı Mahallesi'ndeki cami ve türbe, tufandan sonra Hz. Nuh'un burada yaşayıp öldüğü inancıyla anılır; mezarın caminin alt katında olduğuna inanılır. İlçeye gelen gezi kafilelerinin en çok ilgi gösterdiği yerdir.",
       "ids": {
         "osm": "way/285872108"
@@ -29,7 +33,8 @@
         "enuygun",
         "OpenStreetMap",
         "Wikidata",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "haberler.com (İHA)"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -40,6 +45,8 @@
       "kind": "cami",
       "lat": 37.32155,
       "lon": 42.19115,
+      "hook": "Ejderhalı kapı tokmaklarıyla tanınır; özgün kapısı bugün İstanbul'dadır.",
+      "priority": "mutlaka",
       "why": "Kitabelerine göre 12. yüzyılda Musul Atabeyleri döneminde biçimlenen cami, ejderha figürlü kapı tokmaklarıyla tanınır; özgün metal kapısı bugün İstanbul'da sergilenir. Onarımı 2023'te tamamlandı; ibadete açık.",
       "sources": [
         "Şırnak İl Kültür ve Turizm Müdürlüğü",
@@ -59,6 +66,8 @@
       "kind": "tarihi-alan",
       "lat": 37.32515,
       "lon": 42.18815,
+      "hook": "Eski sur çizgisindeki bu avluda hem ders mekânları hem bir türbe görülür.",
+      "priority": "mutlaka",
       "why": "Batı sur kalıntıları üzerine kurulan, yaklaşık 28x38 m'lik avlulu ve iki eyvanlı medresede Molla Ahmed-i Cizîrî ders verdi; güney cephesinde Şeyh Ahmed El-Cezeri'nin türbesi bulunur. Vakıflar onarımından sonra ziyarete açıldı.",
       "ids": {
         "osm": "way/285872103",
@@ -81,6 +90,8 @@
       "kind": "turbe",
       "lat": 37.32154,
       "lon": 42.18662,
+      "hook": "Bir aşk mesnevisinin kahramanlarına ait olduğuna inanılan mezarlar için gelinir.",
+      "priority": "vakit-varsa",
       "why": "Cizre beyi Emir Abdal'ın 1437'de yaptırdığı medresenin alt katındaki türbede Ahmed-i Hânî'nin mesnevisiyle bilinen Mem ile Zîn'e ve aralarına giren Beko'ya ait olduğuna inanılan üç mezar vardır. Medresenin büyük bölümü yıkık.",
       "ids": {
         "osm": "way/951495109",
@@ -92,7 +103,8 @@
         "turna.com",
         "OpenStreetMap",
         "Wikidata",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Rudaw"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -103,7 +115,9 @@
       "kind": "kale",
       "lat": 37.40849,
       "lon": 42.07459,
-      "why": "Cizre'den Dicle boyunca yaklaşık 14 km yukarıda nehre bakan sarp kayalıklardaki ören yeri, antik Pinaka kentiyle eşleştirilir. İç ve dış kale kalıntıları, kaya odaları ve Partlar dönemine tarihlenen bir kaya kabartması vardır; yolu patika.",
+      "hook": "Patikayla çıkılan kayalıklarda Dicle'ye bakan odalar ve eski bir kabartma vardır.",
+      "priority": "meraklisina",
+      "why": "Cizre'den Dicle boyunca yaklaşık 14 km yukarıdaki sarp kayalıklarda, antik Pinaka kentiyle eşleştirilen ören yeri. Kale kalıntıları, kaya odaları ve Partlar dönemine tarihlenen bir kabartma vardır. Yolu patikadır, dikkat ister; gitmeden valilik duyurularına bakılmalı.",
       "sources": [
         "Şırnak İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
@@ -111,7 +125,7 @@
         "Wikidata",
         "OpenStreetMap"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "73-kasrik-bogazi-ve-koprusu",
@@ -120,6 +134,8 @@
       "kind": "kopru",
       "lat": 37.3958,
       "lon": 42.17694,
+      "hook": "Şırnak ile Cizre arasındaki yolda, akarsu üstünde üç kemerli eski bir geçit görülür.",
+      "priority": "vakit-varsa",
       "why": "Şırnak-Cizre yolunun Dicle'ye kavuştuğu kesimdeki boğaz 2020'de kesin korunacak hassas alan ilan edildi. Güneş Deresi üzerindeki üç kemerli taş köprünün 16. yüzyılda Cizre beylerince yaptırıldığı sanılır; kısmen yıkık.",
       "sources": [
         "Şırnak İl Kültür ve Turizm Müdürlüğü",
@@ -135,14 +151,16 @@
       "kind": "doga",
       "lat": 37.42223,
       "lon": 41.95884,
-      "why": "Sulak köyü yakınındaki kanyonun üzerine il özel idaresi yaklaşık 365 m²'lik çelik ve cam bir seyir terası yaptırdı; köy yolu asfaltlandı. Mağaralı, dik yamaçlı vadi yürüyüş grupları için de bir rota oldu. Gitmeden terasın açık olup olmadığına bakılmalı.",
+      "hook": "Mağaralı ve dik yamaçlı vadi, yürüyüş gruplarının da rotasıdır.",
+      "priority": "vakit-varsa",
+      "why": "Sulak köyü yakınındaki kanyonun üzerine il özel idaresi yaklaşık 365 m²'lik çelik ve cam bir seyir terası yaptırdı; köy yolu asfaltlandı. Vadide yürümeden önce valiliğin duyurularına, gitmeden terasın açık olup olmadığına bakılmalı.",
       "sources": [
         "Türkiye Gazetesi",
         "İstiklal",
         "OpenStreetMap",
         "YouTube: Alp Yollarda"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "73-belkisana-kaplicalari",
@@ -151,12 +169,15 @@
       "kind": "kaplica",
       "lat": 37.52097,
       "lon": 41.84607,
+      "hook": "Dicle kıyısındaki kaynakta sıcak suya girilir.",
+      "priority": "vakit-varsa",
       "why": "Düğünyurdu köyü yakınında Dicle kıyısındaki sıcak su kaynağı Hista ya da Nebi Süleyman adlarıyla da bilinir. Eski hamam binasına yeni bir bina eklendi; çevresinde pansiyon ve termal otel var, yaz aylarında kalabalık olur.",
       "sources": [
         "Şırnak İl Kültür ve Turizm Müdürlüğü",
         "CNN Türk",
         "turna.com",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Şırnak Üniversitesi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -167,6 +188,8 @@
       "kind": "kilise",
       "lat": 37.31047,
       "lon": 41.6199,
+      "hook": "Süryani ve Kürt ailelerin komşu olduğu bir köyde, yüksek bir noktada durur.",
+      "priority": "meraklisina",
       "why": "Süryanice adı Bsorino olan Haberli köyünün yüksek bir noktasındaki kilise, geniş duvarlı avlusu ve giriş revağıyla köyün eski kiliselerindendir; 1936'da onarıldı. Köyde Süryani ve Kürt aileler birlikte yaşar.",
       "ids": {
         "osm": "way/1456741887"
@@ -188,18 +211,35 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Soğan, kabak, patlıcan, biber ve domates dolmalarının pazı, ebegümeci ya da asma yaprağı sarmalarıyla aynı tencereye dizildiği karışık dolma; içi çiğ koyun kıyması ve pirinçtir, sumak suyunda üstüne taş konarak pişer.",
+      "hook": "Davet ve düğün sofralarına da çıkar; onu öteki dolmalardan sumak suyu ayırır.",
+      "priority": "mutlaka",
+      "description": "Soğan, kabak, patlıcan, biber ve domates dolmalarının pancar, ebegümeci ya da asma yaprağı sarmalarıyla aynı tencereye dizildiği karışık dolma; içi çiğ koyun kıyması ve pirinçtir, sumak suyunda üstüne taş konarak pişer.",
+      "ingredients": [
+        "Koyun kıyması, pirinç",
+        "Soğan, kabak, patlıcan",
+        "Biber, domates, maydanoz",
+        "Pancar ya da asma yaprağı",
+        "Ebegümeci yaprağı, sumak",
+        "Salça, tuz, karabiber, yağ"
+      ],
+      "origin": "Tescil belgesi yemeğin önce yalnızca soğan dolması olduğunu, sebzelerin sonradan eklendiğini anlatır. İri domatesin 1840'larda Emir Bedirhan Bey'in Fransa'ya gönderdiği öğrencilerle geldiği yazılır.",
+      "whenEaten": "Özel günlerde, davetlerde ve düğünlerde yapılır; daha çok akşam sofrasına konur.",
+      "variants": "Oyulan patlıcan, kabak ve domatesin içi harca katılabilir. Cizre'de eprox u dulma da denir.",
       "registration": {
         "no": 301,
         "date": "2017-12-22",
+        "holder": "Şırnak Bilim, Sanayi ve Teknoloji İl Müdürlüğü",
+        "area": "Şırnak ili.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Bir haberde haftada bir yapıldığı anlatılır; bir gezi yazısı Şırnak lokantalarında da bulunduğunu söyler.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "enuygun",
-        "Şırnak İl Kültür ve Turizm Müdürlüğü"
+        "Şırnak İl Kültür ve Turizm Müdürlüğü",
+        "Mynet"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "73-cizre-meyre",
@@ -207,12 +247,28 @@
       "category": "corba",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Kahvaltıda da yenir; sıcak günlerde içine buz atılıp serinlemek için içilir.",
+      "priority": "vakit-varsa",
       "description": "Uzun süre çırpılan yoğurdun haşlanmış dövme buğday, doğranmış kabak ve yabani nane (pünk) ile pişirildiği yemek; sıcak, soğuk ya da buzla serinletilerek, özellikle yazın yenir.",
+      "ingredients": [
+        "Yoğurt",
+        "Dövme buğday",
+        "Dolmalık kabak",
+        "Yarpuz (yabani nane)",
+        "Tuz",
+        "Yumurta (isteğe bağlı)"
+      ],
+      "whenEaten": "Başta kahvaltı olmak üzere her öğünde yenir; yazın ana yemeğin ardından da içilir.",
+      "howEaten": "Sıcak, soğuk ya da buz eklenerek sunulur.",
+      "variants": "Kabak konmadan, yalnızca buğday ve ayranla yapılan sade türü de vardır.",
       "registration": {
         "no": 1465,
         "date": "2023-09-08",
+        "holder": "Cizre Kaymakamlığı",
+        "area": "Şırnak ilinin Cizre ilçesi.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "enuygun",
@@ -226,12 +282,28 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Rengini baharatından alır: safranla sarı, zerdeçalla turuncu olur.",
+      "priority": "vakit-varsa",
       "description": "Adı yörede sarı pirinç anlamına gelen, pirinç, bol şeker ve tarçınla pişirilip zerdeçal ya da safranla renklendirilen koyu kıvamlı tatlı; kâselere dökülüp soğutulur, tarçın serpilerek soğuk yenir.",
+      "ingredients": [
+        "Pirinç",
+        "Şeker",
+        "Tarçın",
+        "Zerdeçal ya da safran",
+        "Ayçiçek yağı (isteğe bağlı)"
+      ],
+      "origin": "Cizre'de pirince bırınc, sarıya zer denir; ad bu iki sözcükten gelir.",
+      "whenEaten": "Yazın ve bayram gibi toplu kutlamalarda sevilir; kışın evlerde de yapılır.",
+      "howEaten": "Kâsede, 5-6 saat dinlendirilip soğutulduktan sonra yenir.",
+      "variants": "Ayçiçek yağı ve üstüne serpilen tarçın isteğe bağlıdır.",
       "registration": {
         "no": 1509,
         "date": "2023-12-22",
+        "holder": "Cizre Kaymakamlığı",
+        "area": "Şırnak ilinin Cizre ilçesi.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Evlerde yapılır; 2025 tarihli bir gezi yazısı Şırnak pastane ve kafelerinde de bulunduğunu söyler.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -245,17 +317,32 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "İrmik, un, şeker ve suyla pişirilen çekişli hamurun tepsiye yayılıp ceviz içiyle kaplandığı, soğuyunca baklava biçiminde kesilen tatlı; Ramazan'da büyük tepsilerle yapılıp sokak tezgâhlarında satılır.",
+      "hook": "Bir ramazan geleneğidir; sokak tezgâhlarında tepsiyle satılır.",
+      "priority": "vakit-varsa",
+      "description": "İrmik, un, şeker ve suyla pişirilen çekişli hamurun tepsiye yayılıp ceviz içiyle kaplandığı, soğuyunca baklava biçiminde kesilen tatlı; ramazanda büyük tepsilerle yapılıp sokak tezgâhlarında satılır.",
+      "ingredients": [
+        "İrmik",
+        "Şeker",
+        "Ceviz içi",
+        "Buğday unu",
+        "Su",
+        "Margarin"
+      ],
+      "whenEaten": "En çok ramazan ayında yapılır.",
+      "howEaten": "Eşkenar dörtgen dilimlenir, oda sıcaklığında yenir.",
       "registration": {
         "no": 939,
         "date": "2021-10-27",
+        "holder": "Cizre Kaymakamlığı",
+        "area": "Şırnak ilinin Cizre ilçesi.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "2023 tarihli habere göre ramazanda Cizre'de sokak tezgâhlarında satılır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "CNN Türk"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "73-cizre-leyminete",
@@ -263,17 +350,34 @@
       "category": "icecek",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Limon suyu, süt, şeker, su ve vanilyayla hazırlanan, yörede sütlü limonata olarak da bilinen soğuk içecek; en az yüzde 10 limon içerir. Yaz sıcağında ve Ramazan'da bardakla satılır.",
+      "hook": "İçindeki süt, şeker ve limon ona hafif mayhoş bir tat, sarı bir renk verir.",
+      "priority": "vakit-varsa",
+      "description": "Limon suyu, süt, şeker, su ve vanilyayla hazırlanan, yörede sütlü limonata olarak da bilinen soğuk içecek; en az yüzde 10 limon içerir. Yaz sıcağında ve ramazanda bardakla satılır.",
+      "ingredients": [
+        "Su",
+        "Süt",
+        "Şeker",
+        "Limon suyu",
+        "Vanilin",
+        "Limon tuzu"
+      ],
+      "origin": "Önce Cizre'de üretilip halk arasında yayıldığı yazılır. Cizreli bir usta, tarifi amcasından öğrendiğini, amcasının bu limonatayı 1955'ten beri yaptığını söyler.",
+      "whenEaten": "Daha çok yaz sıcağında ve ramazanda içilir.",
+      "howEaten": "Soğuk, bardakta sunulur.",
+      "variants": "Limon suyu konsantresiyle de yapılabilir; aspir çiçeği ya da kurkuminle renklendirilebilir.",
       "registration": {
         "no": 1742,
         "date": "2025-05-20",
+        "holder": "Cizre Kaymakamlığı",
+        "area": "Şırnak ili.",
         "group": "Alkolsüz içecekler"
       },
+      "howToFind": "Yazın ve ramazanda Cizre'de bardakla satılır; bir ustaya göre dondurulup kargoyla da gönderilir.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Gazete Vatan"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "73-sirnak-soryaz",
@@ -281,12 +385,26 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Yörede kendiliğinden yetişen bir bitkinin salamurası soğan ve yumurtayla pişer.",
+      "priority": "vakit-varsa",
       "description": "İlkbaharda toplanıp salamura edilen yabani bir soğan türü olan soryazın, kızdırılmış soğan ve yumurtayla birkaç dakikada pişirildiği sıcak yemek; salamurası sayesinde yıl boyu yapılır.",
+      "ingredients": [
+        "Salamura soryaz",
+        "Soğan",
+        "Yumurta",
+        "Ayçiçek yağı"
+      ],
+      "whenEaten": "Dört mevsim, her öğünde yenebilir.",
+      "howEaten": "Sıcak servis edilir.",
+      "variants": "Yumurta yerine kavurmayla yapılan tarifi de vardır.",
       "registration": {
         "no": 1679,
         "date": "2024-12-25",
+        "holder": "Şırnak Belediyesi",
+        "area": "Şırnak ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "2025 tarihli bir gezi yazısına göre evlerde ve Şırnak merkezindeki lokantalarda sunulur.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -301,15 +419,27 @@
       "category": "kiler",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Bir değirmende tahin kışın yapılır; yazın su azalınca taşlar yalnızca un öğütür.",
+      "priority": "vakit-varsa",
       "description": "Merkeze bağlı Kumçatı'da (eski adı Dergul) yetişen susamın kabuğu ıslatılıp ayrıldıktan sonra taş ocakta kavrulması ve su gücüyle dönen taş değirmende katkısız öğütülmesiyle yapılan tahin.",
+      "ingredients": [
+        "Susam",
+        "Tuz"
+      ],
+      "origin": "Dergul, Kumçatı beldesinin eski adıdır. Beldeden geçen derenin çevresinde birçok su değirmeni kurulmuştur; tescil belgesi bunlardan üç tarihî değirmeni sayar.",
       "registration": {
         "no": 1460,
         "date": "2023-08-29",
+        "holder": "Şırnak İl Tarım ve Orman Müdürlüğü",
+        "area": "Şırnak Merkez ilçesinin Kumçatı beldesi.",
         "group": "Diğer ürünler"
       },
+      "howToFind": "Kumçatı'da bir değirmenci 2024'te internetten sipariş aldığını, bir başkası 2025'te 81 ile yolladığını söyledi.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "Küre Ansiklopedi"
+        "Küre Ansiklopedi",
+        "Sözcü (AA)",
+        "NTV (İHA)"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -319,16 +449,35 @@
       "category": "bal",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Kovanlar aylarca yaylada kalır; bal yılda bir kez alınır.",
+      "priority": "vakit-varsa",
       "description": "Beytüşşebap'ın yaklaşık 1.700-3.000 m yükseklikteki yaylalarında, kantaron, sığırkuyruğu, uyuz otu ve maydanozgiller gibi bitkilerden toplanan açık-koyu amber renkli çiçek balı; yılda bir kez süzme ya da petek olarak alınır.",
+      "whenEaten": "Genellikle ağustos sonunda ya da eylül başında hasat edilir.",
+      "variants": "Petekli, karakovan ve süzme olarak üretilir.",
+      "months": [
+        8,
+        9
+      ],
       "registration": {
         "no": 1738,
         "date": "2025-05-08",
+        "holder": "Beytüşşebap İlçe Tarım ve Orman Müdürlüğü",
+        "area": "Şırnak ilinin Beytüşşebap ilçesi.",
         "group": "Bal"
       },
+      "whereToBuy": [
+        {
+          "name": "Beytüşşebap Bal Kooperatifi",
+          "kind": "uretici",
+          "district": "Beytüşşebap",
+          "note": "Başkanı 2026'da karakovan balı sattıklarını söyledi; önceden sorulmalı."
+        }
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "Slow Food Lezzet Arşivi"
+        "Slow Food Lezzet Arşivi",
+        "Haber Kenti"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -338,12 +487,26 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Meyve tam olgunken elle toplanır, taze yenir.",
+      "priority": "vakit-varsa",
       "description": "Silopi'de yetişen, ince sarı kabuklu, içi pembe-kırmızı ve çok tatlı taze incir; temmuz ortasından ekim başına kadar elle toplanıp incir ya da asma yaprağı serilmiş sepetlerde satılır.",
+      "origin": "Adını, artık terk edilmiş olan Behnat köyünden alır.",
+      "whenEaten": "Temmuz ortasından ekim başına kadar hasat edilir.",
+      "howEaten": "Taze, sofralık olarak yenir.",
+      "months": [
+        7,
+        8,
+        9,
+        10
+      ],
       "registration": {
         "no": 1587,
         "date": "2024-05-09",
+        "holder": "Silopi İlçe Tarım ve Orman Müdürlüğü",
+        "area": "Şırnak ilinin Silopi ilçesi.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Temmuz ortasından ekim başına kadar taze bulunur. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "memurlar.net"
@@ -356,10 +519,24 @@
       "category": "yemek",
       "registered": false,
       "registrationType": null,
+      "hook": "Şırnak sokaklarında seyyar satıcıların da sattığı, içi baharatlı etli bir lokmadır.",
+      "priority": "vakit-varsa",
       "description": "Baharat ve yöre otlarıyla hazırlanan kuzu etinin bulgur hamuruna sarılıp pişirildiği, içli köfteye benzeyen yemek; Mardin ve Hakkâri'de de yapılır.",
+      "ingredients": [
+        "Kuzu eti",
+        "Bulgur",
+        "Baharat",
+        "Yöre otları"
+      ],
+      "origin": "Bir gezi yazısı onu Şırnak mutfağının en eski yemeklerinden biri sayar.",
+      "howEaten": "Limonla ya da acı sosla sunulur.",
+      "variants": "Dışı bulgur ve yarmayla yoğrulan, içi kıymalı harçla doldurulan tarifi de vardır.",
+      "howToFind": "Bir şehir yazısı Şırnak sokaklarındaki seyyar satıcılarda ve lokantalarda bulunduğunu söyler.",
       "sources": [
         "Şırnak İl Kültür ve Turizm Müdürlüğü",
-        "enuygun"
+        "enuygun",
+        "Haber Gazetesi",
+        "Yeni Bakış Haber"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -369,13 +546,65 @@
       "category": "yemek",
       "registered": false,
       "registrationType": null,
+      "hook": "Ortası çukur açılan buğdayın içine kurut dolar, üstünü kızgın tereyağı boyar.",
+      "priority": "vakit-varsa",
       "description": "Haşlanmış buğday yarmasının üzerine kurut (keş) ile yapılan koyu bir sos ve kızdırılmış tereyağı dökülerek hazırlanan yemek; şehirde ve köylerde yapılır.",
+      "ingredients": [
+        "Buğday yarması",
+        "Kurut",
+        "Tereyağı",
+        "Tuz"
+      ],
+      "howEaten": "Tepsiye yayılıp ortasında kurut, üstünde tereyağıyla sunulur.",
+      "variants": "Buğday yarmasına kurut suyu ve yağın yanında kavurma da katılan tarifi vardır.",
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Şırnak İl Kültür ve Turizm Müdürlüğü",
-        "enuygun"
+        "enuygun",
+        "Haber Gazetesi"
       ],
       "verifiedOn": "2026-12-14"
     }
   ],
-  "venues": []
+  "venues": [],
+  "buys": [
+    {
+      "id": "73-beytussebap-jirki-kilimi",
+      "name": "Beytüşşebap Jirki Kilimi",
+      "kind": "el-sanati",
+      "hook": "Yünü kök boyayla renklenir; akrep, kurt ayağı, hayat ağacı gibi motifler taşır.",
+      "description": "Beytüşşebap'ta dik tezgâhlarda saf yünden dokunan kilim. Ana renkleri siyah, beyaz, lacivert, kahverengi ve bordoya çalan kırmızıdır; yere serilir, seccade olur, gelin çeyizine girer. 2025'te Şırnak'ta iki atölyede yaklaşık 100 kadın dokuyordu.",
+      "registration": {
+        "no": 1568,
+        "date": "2024-04-15",
+        "holder": "Beytüşşebap İlçe Tarım ve Orman Müdürlüğü",
+        "area": "Şırnak ilinin Beytüşşebap ilçesi.",
+        "group": "Halılar ve kilimler"
+      },
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Gazete Vatan (İHA)"
+      ],
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "73-sal-sepik-kumasi",
+      "name": "Şal Şepik Kumaşı",
+      "kind": "el-sanati",
+      "hook": "Keçi tiftiğinden, yalnızca 33 santim eninde dokunan yöresel giysi kumaşıdır.",
+      "description": "Ayak pedallı tezgâhta dokunup doğal kök boyayla renklendirilen kumaş; şal pantolonun, şepik üste giyilenin adıdır. Tescilin sınırı Şırnak'ı da kapsayan on bir ildir. 2022'de Şırnak Üniversitesi yerleşkesinde kadın ustalar ve meslek lisesi öğrencileri dokuyordu.",
+      "registration": {
+        "no": 1240,
+        "date": "2022-10-14",
+        "holder": "Eruh Belediyesi",
+        "area": "Ağrı, Batman, Bitlis, Diyarbakır, Hakkâri, Mardin, Muş, Siirt, Şırnak, Tunceli ve Van illeri.",
+        "group": "Dokumalar"
+      },
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "TRT Haber (AA)"
+      ],
+      "verifiedOn": "2026-12-24"
+    }
+  ]
 }

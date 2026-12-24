@@ -1,7 +1,7 @@
 {
   "source": "DÖSİMM Müze ve Ören Yeri Ücretleri",
   "readOn": "2026-12-24",
-  "note": "Bakanlığa bağlı müze ve ören yerlerinde giriş ücretli mi, Müzekart geçiyor mu. Tutar yazılmaz; tabloda kapalı görünen ya da değeri çelişen yer bu listede yoktur. Karabük'teki iki yer (Hadrianopolis, Safranbolu Kent Tarihi Müzesi) tabloya göre 1 Ocak 2027'ye kadar ücretsizdir; o günden sonraki değerleri yazıldı.",
+  "note": "Bakanlığa bağlı müze ve ören yerlerinde giriş ücretli mi, Müzekart geçiyor mu. Tutar yazılmaz; tabloda kapalı görünen ya da değeri çelişen yer bu listede yoktur; tabloda kapalı görünen Cahit Sıtkı Tarancı Müzesi ile Hilar Mağaraları ayrıktır, uyarıları notlar listesindedir. Karabük'teki iki yer (Hadrianopolis, Safranbolu Kent Tarihi Müzesi) tabloya göre 1 Ocak 2027'ye kadar ücretsizdir; o günden sonraki değerleri yazıldı.",
   "rows": [
     {"id": "1-adana-muze-kompleksi", "set": {"fee": "ucretli", "museumCard": true}},
     {"id": "1-anavarza-antik-kenti", "set": {"fee": "ucretsiz"}},
@@ -68,7 +68,10 @@
     {"id": "20-laodikeia", "set": {"fee": "ucretli", "museumCard": true}},
     {"id": "20-pamukkale-travertenleri", "set": {"fee": "ucretli", "museumCard": true}},
     {"id": "20-tripolis", "set": {"fee": "ucretsiz"}},
+    {"id": "21-cahit-sitki-taranci-muzesi", "set": {"fee": "ucretli", "museumCard": true}},
+    {"id": "21-hilar-magaralari-cayonu", "set": {"fee": "ucretli", "museumCard": true}},
     {"id": "21-ickale-muze-kompleksi", "set": {"fee": "ucretli", "museumCard": true}},
+    {"id": "21-ziya-gokalp-muzesi", "set": {"fee": "ucretli", "museumCard": true}},
     {"id": "22-edirne-sarayi-ve-sarayici", "set": {"fee": "ucretsiz"}},
     {"id": "22-turk-ve-islam-eserleri-muzesi", "set": {"fee": "ucretli", "museumCard": true}},
     {"id": "23-harput-kalesi", "set": {"fee": "ucretsiz"}},
@@ -179,6 +182,7 @@
     {"id": "62-tunceli-muzesi", "set": {"fee": "ucretli", "museumCard": true}},
     {"id": "63-arkeoloji-muzesi", "set": {"fee": "ucretli", "museumCard": true}},
     {"id": "63-gobeklitepe", "set": {"fee": "ucretli", "museumCard": true}},
+    {"id": "63-haleplibahce-mozaik-muzesi", "set": {"fee": "ucretli", "museumCard": true}},
     {"id": "64-ataturk-ve-etnografya-muzesi", "set": {"fee": "ucretsiz"}},
     {"id": "64-blaundos", "set": {"fee": "ucretsiz"}},
     {"id": "64-usak-arkeoloji-muzesi", "set": {"fee": "ucretli", "museumCard": true}},
