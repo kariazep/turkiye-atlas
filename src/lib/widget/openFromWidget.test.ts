@@ -107,6 +107,13 @@ describe('widget adresinin çözülmesi', () => {
     expect(routeFromWidgetUrl(url)).toBeNull();
   });
 
+  it('eşi olmayan vekil karakter taşıyan adres hata vermez, reddedilir', () => {
+    // Böyle bir metin adrese çevrilirken encodeURIComponent hata fırlatır.
+    for (const path of ['il/29/lezzet/\ud800', 'il/29/lezzet/\udc00', 'il/29/lezzet/29-gumushane\ud83c-komesi', 'il/\ud800/yer/x', 'harita\ud800', '\udfff']) {
+      expect(routeFromWidgetUrl(WIDGET_URL_PREFIX + path), JSON.stringify(path)).toBeNull();
+    }
+  });
+
   it('adres metin değilse hiçbir şey açılmaz', () => {
     for (const url of [undefined, null, 7, {}, [MAP_URL]]) {
       expect(routeFromWidgetUrl(url)).toBeNull();
@@ -219,7 +226,7 @@ describe('dokunuşun açtığı ekran', () => {
 
   it('tanınmayan adres hiçbir şey açmaz', () => {
     const { entries } = start();
-    for (const url of ['', `${WIDGET_URL_PREFIX}ayarlar`, 'https://example.com/']) {
+    for (const url of ['', `${WIDGET_URL_PREFIX}ayarlar`, `${WIDGET_URL_PREFIX}il/29/lezzet/\ud800`, 'https://example.com/']) {
       send(url);
     }
     expect(entries).toEqual(['#/']);

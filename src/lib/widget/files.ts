@@ -2,7 +2,6 @@
 // yalnızca aşağıdaki adlar kabul edilir, başka ad hiçbir dosyaya dokunmadan hata verir. Android tarafı bu klasörü yalnızca
 // okur.
 import { isMissing } from '../journal/capacitorStorage';
-import { toBase64 } from '../share/cacheFiles';
 
 const FOLDER = 'widget';
 export const SUMMARY_FILE = 'ozet.json';
@@ -33,25 +32,49 @@ function pathOf(name: string): string {
   return `${FOLDER}/${name}`;
 }
 
-// Eksik klasör ya da dosya hata sayılmaz.
-async function unlessMissing<T>(call: Promise<T>, missing: T): Promise<T> {
-  try {
-    return await call;
-  } catch (error) {
-    if (isMissing(error)) {
-      return missing;
-    }
-    throw error;
+// Baytlar parça parça çevrilir: uzun dizi tek çağrının bağımsız değişkeni olamaz. Dizi yayılmadan (…) verilir; her yeni ilde
+// iki resim çevrildiği için fark ana iş parçacığında görülür.
+const CHUNK_LENGTH = 0x8000;
+
+function imageToBase64(png: Uint8Array): string {
+  let binary = '';
+  for (let start = 0; start < png.length; start += CHUNK_LENGTH) {
+    binary += Reflect.apply(String.fromCharCode, null, png.subarray(start, start + CHUNK_LENGTH));
   }
+  return btoa(binary);
 }
 
 // Eklenti ilk işlemde yüklenir. Yalnızca telefonda çağrılır: eklentinin web sürümü tarayıcı deposunu kullanır.
 const load = () => import('@capacitor/filesystem');
 
+// Üst klasöre yalnızca "widget klasörü var mı" diye bakılır; oradaki dosyalara dokunulmaz. Bakılamıyorsa yok denmez.
+async function isFolderAbsent(): Promise<boolean> {
+  try {
+    const { Filesystem, Directory } = await load();
+    const { files } = await Filesystem.readdir({ path: '', directory: Directory.Data });
+    return files.every(({ name }) => name !== FOLDER);
+  } catch {
+    return false;
+  }
+}
+
+// Klasörün olmaması hata sayılmaz. Eklentinin "yok" kodu klasör işlemlerinde telefonda görülmedi: hata başka kodla gelirse
+// yokluğu üst klasörün listesi söyler. Yalnızca koda güvenilseydi ve kod farklı olsaydı ilk özet hiç yazılamazdı.
+async function unlessAbsent<T>(call: Promise<T>, absent: T): Promise<T> {
+  try {
+    return await call;
+  } catch (error) {
+    if (isMissing(error) || (await isFolderAbsent())) {
+      return absent;
+    }
+    throw error;
+  }
+}
+
 export const phoneWidgetFiles: WidgetFiles = {
   async list() {
     const { Filesystem, Directory } = await load();
-    const { files } = await unlessMissing(Filesystem.readdir({ path: FOLDER, directory: Directory.Data }), { files: [] });
+    const { files } = await unlessAbsent(Filesystem.readdir({ path: FOLDER, directory: Directory.Data }), { files: [] });
     return files.map(({ name }) => name).filter(isWidgetFile);
   },
   async readText(name) {
@@ -72,7 +95,7 @@ export const phoneWidgetFiles: WidgetFiles = {
     const path = pathOf(name);
     const { Filesystem, Directory } = await load();
     // Kodlama verilmezse eklenti base64 bekler ve baytları yazar.
-    await Filesystem.writeFile({ path, data: toBase64(png), directory: Directory.Data, recursive: true });
+    await Filesystem.writeFile({ path, data: imageToBase64(png), directory: Directory.Data, recursive: true });
   },
   async rename(from, to) {
     const paths = { from: pathOf(from), to: pathOf(to) };
@@ -86,6 +109,6 @@ export const phoneWidgetFiles: WidgetFiles = {
   },
   async removeFolder() {
     const { Filesystem, Directory } = await load();
-    await unlessMissing(Filesystem.rmdir({ path: FOLDER, directory: Directory.Data, recursive: true }), undefined);
+    await unlessAbsent(Filesystem.rmdir({ path: FOLDER, directory: Directory.Data, recursive: true }), undefined);
   },
 };

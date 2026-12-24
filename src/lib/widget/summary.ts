@@ -38,9 +38,30 @@ function dayOf(date: string, daily: DiscoverRecord): WidgetDay {
   return { date, name: record.name, meta: metaOf(daily), route };
 }
 
+interface DayList {
+  readonly today: string;
+  readonly closed: Journal['closed'];
+  readonly days: readonly WidgetDay[];
+}
+
+// Son kurulan liste. Atlas değişmez; işaret dokunuşu da kapandı listesinin nesnesini değiştirmez, o yüzden art arda gelen
+// işaretlerde 60 gün baştan hesaplanmaz.
+let lastDays: DayList | null = null;
+
+function daysFrom(today: string, closed: Journal['closed']): readonly WidgetDay[] {
+  if (lastDays === null || lastDays.today !== today || lastDays.closed !== closed) {
+    const first = dayNumber(today);
+    const days = Array.from({ length: DAY_COUNT }, (_, index) => dateOfDay(first + index)).flatMap((date) => {
+      const daily = recordOfTheDay(date, atlasByPlate, closed);
+      return daily ? [dayOf(date, daily)] : [];
+    });
+    lastDays = { today, closed, days: Object.freeze(days) };
+  }
+  return lastDays.days;
+}
+
 export function buildWidgetSummary({ journal, theme, today }: WidgetRequest, maps: MapNames): WidgetSummary {
   const count = paintedPlates(journal).length;
-  const first = dayNumber(today);
   const { total, caption, totalShort } = strings.widget;
   return {
     v: 1,
@@ -53,10 +74,7 @@ export function buildWidgetSummary({ journal, theme, today }: WidgetRequest, map
     mapLight: maps.light,
     mapDark: maps.dark,
     dayLabel: strings.discover.dailyLabel,
-    days: Array.from({ length: DAY_COUNT }, (_, index) => dateOfDay(first + index)).flatMap((date) => {
-      const daily = recordOfTheDay(date, atlasByPlate, journal.closed);
-      return daily ? [dayOf(date, daily)] : [];
-    }),
+    days: daysFrom(today, journal.closed),
   };
 }
 

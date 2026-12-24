@@ -44,6 +44,14 @@ describe('widget klasörü', () => {
     expect(fake.has('DATA', 'widget')).toBe(false);
   });
 
+  it('resmin baytları her uzunlukta aynen yazılır', async () => {
+    for (const length of [0, 1, 2, 3, 0x7fff, 0x8000, 0x8001, 3 * 0x8000 + 1]) {
+      const png = Uint8Array.from({ length }, (_, index) => (index * 7919 + (index >> 8)) % 256);
+      await files.writeImage(MAP, png);
+      expect(fake.bytesAt(`${DATA}/widget/${MAP}`), String(length)).toEqual(png);
+    }
+  });
+
   it('listede yalnızca bize ait adlar vardır', async () => {
     ['ozet.json', MAP, 'baska.txt', 'harita-acik-.png', 'defter.json'].forEach((name) => fake.seedFile('DATA', `widget/${name}`));
     expect((await files.list()).sort()).toEqual([MAP, SUMMARY_FILE]);
@@ -54,6 +62,52 @@ describe('widget klasörü', () => {
     fake.failWhen(({ method }) => method === 'readdir' || method === 'rmdir');
     await expect(files.list()).rejects.toThrow('sahte hata');
     await expect(files.removeFolder()).rejects.toThrow('sahte hata');
+  });
+});
+
+// Telefondaki dosya kitaplığının klasör işlemlerinde hangi kodu verdiği burada doğrulanamıyor: karar yalnızca koda bağlı
+// kalırsa "yok" ile "okunamadı" karışabilir. Sahte hatanın kodu "yok" değildir.
+describe("klasör işlemi, kodu \"yok\" olmayan bir hata verirse", () => {
+  const failOnFolder = () => fake.failWhen(({ method, path }) => (method === 'readdir' || method === 'rmdir') && path === 'widget');
+
+  it('üst klasörde widget klasörü yoksa liste boştur, silme bir şey yapmaz', async () => {
+    failOnFolder();
+    expect(await files.list()).toEqual([]);
+    await expect(files.removeFolder()).resolves.toBeUndefined();
+  });
+
+  it('widget klasörü yerindeyse hata çağırana gider, klasör durur', async () => {
+    fake.seedFile('DATA', `widget/${MAP}`);
+    failOnFolder();
+    await expect(files.list()).rejects.toThrow('sahte hata');
+    await expect(files.removeFolder()).rejects.toThrow('sahte hata');
+    expect(fake.has('DATA', `widget/${MAP}`)).toBe(true);
+  });
+
+  it('üst klasör de okunamıyorsa ilk hata çağırana gider', async () => {
+    fake.failWhen(({ method }) => method === 'readdir' || method === 'rmdir');
+    await expect(files.list()).rejects.toThrow("'readdir' failed with: sahte hata");
+    await expect(files.removeFolder()).rejects.toThrow("'rmdir' failed with: sahte hata");
+  });
+
+  it('üst klasöre yalnızca bakılır: oradaki hiçbir dosya okunmaz, yazılmaz, silinmez', async () => {
+    failOnFolder();
+    await files.list();
+    await files.removeFolder();
+    expect(fake.calls).toEqual([
+      { method: 'readdir', directory: 'DATA', path: 'widget' },
+      { method: 'readdir', directory: 'DATA', path: '' },
+      { method: 'rmdir', directory: 'DATA', path: 'widget' },
+      { method: 'readdir', directory: 'DATA', path: '' },
+    ]);
+    for (const name of JOURNAL_FILES) {
+      expect(new TextDecoder().decode(fake.bytesAt(`${DATA}/${name}`))).toBe(name);
+    }
+  });
+
+  it('kod "yok" diyorsa üst klasöre bakılmaz', async () => {
+    await files.list();
+    expect(fake.calls.map(({ path }) => path)).toEqual(['widget']);
   });
 });
 

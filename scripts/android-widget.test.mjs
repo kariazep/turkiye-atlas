@@ -194,6 +194,21 @@ describe('yerleşimler', () => {
     expect(ids('widget_wide')).toEqual([...shared, 'widget_caption', 'widget_day', 'widget_day_label', 'widget_divider', 'widget_meta', 'widget_name'].sort());
   });
 
+  it("kaydın adının satır sayısı boya göre her çizimde yazılır: alçalan ya da yükselen widget'ta öncekinin sayısı kalmaz", () => {
+    const draw = method(provider, 'private static RemoteViews oneSize(');
+    expect(provider.match(/"setMaxLines"/g)).toHaveLength(1);
+    // Günün kaydının alanı varsa koşulsuz: aynı girintide, ayrı bir if'in içinde değil.
+    expect(draw).toMatch(/\n {8}if \(screen\.dayArea\) \{[\s\S]*?\n {12}views\.setInt\(R\.id\.widget_name, "setMaxLines", screen\.nameLines\);/);
+    // Tek satır yalnızca kaydın adı içindir; yerine geçen cümle bölünür. Adın iki satırı yalnızca en yüksek boya sığar.
+    expect(rules).toContain('nameLines = day != null && size != Size.WIDE_TALL ? 1 : 2;');
+  });
+
+  it("alçak boyda günün kaydının dokunma alanı en az 44 dp'dir", () => {
+    const area = xml('res/layout/widget_wide_low.xml').match(/<LinearLayout\s+android:id="@\+id\/widget_day"[^>]*>/)?.[0] ?? '';
+    expect(area).toContain('android:minHeight="44dp"');
+    expect(area).toContain('android:paddingTop="10dp"');
+  });
+
   it('kaydın adı genişte iki, alçakta tek satırdır ve "…" ile biter; başlık ve sayı serif, yazı boyları sp\'dir', () => {
     const view = (layout, id) => xml(`res/layout/${layout}.xml`).match(new RegExp(`<TextView\\s+android:id="@\\+id/${id}"[^>]*>`))?.[0] ?? '';
     expect(view('widget_wide', 'widget_name')).toMatch(/ellipsize="end"[\s\S]*maxLines="2"/);
@@ -286,16 +301,16 @@ describe('özeti okuyan kod', () => {
     }
   });
 
-  it("Android 12'den beri üç boy birden verilir; eskisinde boy, telefonun iki tutuluşu için ölçüden seçilir", () => {
+  it("Android 12'den beri bütün boylar birden verilir; eskisinde boy, telefonun iki tutuluşu için ölçüden seçilir", () => {
     const sizes = method(provider, 'private static RemoteViews everySize(');
     expect(sizes).toMatch(/SDK_INT >= Build\.VERSION_CODES\.S\) \{[\s\S]*WidgetRules\.Size\.values\(\)[\s\S]*new SizeF\(size\.minWidth, size\.minHeight\)/);
     expect(sizes).toMatch(/portrait = WidgetRules\.size\([^;]*MIN_WIDTH[^;]*MAX_HEIGHT/);
     expect(sizes).toMatch(/landscape = WidgetRules\.size\([^;]*MAX_WIDTH[^;]*MIN_HEIGHT/);
   });
 
-  it('kurallar Android sınıfı kullanmaz; eşikler 250 ve 150 dp', () => {
+  it('kurallar Android sınıfı kullanmaz; eşikler genişlikte 250, yükseklikte 150 ve 176 dp', () => {
     expect(names(rules, /import ([\w.]+);/g).filter((name) => !name.startsWith('java.util.'))).toEqual([]);
-    expect(rules).toMatch(/SMALL\(1, 1\),\s*WIDE_LOW\(250, 1\),\s*WIDE\(250, 150\);/);
+    expect(rules).toMatch(/SMALL\(1, 1\),\s*WIDE_LOW\(250, 1\),\s*WIDE\(250, 150\),\s*WIDE_TALL\(250, 176\);/);
   });
 });
 

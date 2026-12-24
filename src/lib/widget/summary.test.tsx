@@ -206,6 +206,36 @@ describe('günler', () => {
   });
 });
 
+// Özet her işaretten sonra yeniden kurulur; işaretin değiştirmediği günler baştan hesaplanmaz.
+describe('60 günün belleği', () => {
+  const marked = journalWith({ [castle]: ['2026-12-01'] });
+
+  it('gün ve kapandı listesi aynıysa 60 günün listesi yeniden kurulmaz', () => {
+    const { days } = summaryOf(EMPTY_JOURNAL);
+    expect(summaryOf(marked).days).toBe(days);
+    expect(buildWidgetSummary({ journal: SAMPLE_JOURNAL, theme: 'dark', today: TODAY }, { light: 'a', dark: 'b' }).days).toBe(days);
+    const closed = setClosed(marked, castle, true);
+    const withVisit = { ...closed, entries: SAMPLE_JOURNAL.entries };
+    expect(summaryOf(withVisit).days).toBe(summaryOf(closed).days);
+  });
+
+  it('saklanan liste başka güne ya da başka kapandı listesine verilmez, hangi sırayla sorulursa sorulsun', () => {
+    const [first, second] = summaryOf(EMPTY_JOURNAL).days.map(({ route }) => parseRoute(`#/${route}`) as { type: 'yer' | 'lezzet'; id: string });
+    const closings = [undefined, [entryKey(first.type, first.id)], [entryKey(first.type, first.id), entryKey(second.type, second.id)], []];
+    const requests = closings.flatMap((closed) => [TODAY, '2026-12-25', '2027-06-01'].map((today) => ({ closed, today })));
+    for (const { closed, today } of [...requests, ...requests.toReversed(), ...requests]) {
+      const journal: Journal = closed ? { ...marked, closed } : marked;
+      expect(summaryOf(journal, today).days.map(({ name }) => name), `${today} ${closed}`).toEqual(
+        calendarFrom(today, 60).map((date) => recordOfTheDay(date, atlasByPlate, closed)?.record.name),
+      );
+    }
+  });
+
+  it('saklanan liste değiştirilemez', () => {
+    expect(Object.isFrozen(summaryOf(marked).days)).toBe(true);
+  });
+});
+
 describe('dosyanın metni', () => {
   const sizeOf = (text: string) => new TextEncoder().encode(text).length;
 

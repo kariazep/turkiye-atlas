@@ -142,10 +142,7 @@ public class AtlasWidgetProvider extends AppWidgetProvider {
                 R.id.widget_day,
                 day == null ? openApp(context) : openAddress(context, REQUEST_DAY, WidgetRules.ADDRESS_PREFIX + day.route)
             );
-            if (!screen.details) {
-                // Kaydın adı alçak boyda tek satırdır; onun yerine geçen cümle bölünebilir ki sonu görünsün.
-                views.setInt(R.id.widget_name, "setMaxLines", day == null ? 2 : 1);
-            }
+            views.setInt(R.id.widget_name, "setMaxLines", screen.nameLines);
         }
         if (screen.details) {
             views.setTextViewText(R.id.widget_caption, summary.caption);
@@ -159,7 +156,7 @@ public class AtlasWidgetProvider extends AppWidgetProvider {
         return views;
     }
 
-    // Özet yokken seçili tema da bilinmez; renkler telefonun temasından gelir. Üç boyda aynı yerleşim kullanılır.
+    // Özet yokken seçili tema da bilinmez; renkler telefonun temasından gelir. Bütün boylarda aynı yerleşim kullanılır.
     private static RemoteViews unprepared(Context context) {
         RemoteViews views = new RemoteViews(context.getPackageName(), layout(WidgetRules.Size.SMALL, false));
         views.setViewVisibility(R.id.widget_map, View.GONE);
@@ -176,6 +173,7 @@ public class AtlasWidgetProvider extends AppWidgetProvider {
     private static int layout(WidgetRules.Size size, boolean fixed) {
         switch (size) {
             case WIDE:
+            case WIDE_TALL:
                 return fixed ? R.layout.widget_wide_fixed : R.layout.widget_wide;
             case WIDE_LOW:
                 return fixed ? R.layout.widget_wide_low_fixed : R.layout.widget_wide_low;

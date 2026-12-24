@@ -20,8 +20,13 @@ export function routeFromWidgetUrl(url: unknown): Route | null {
     return null;
   }
   const hash = `#/${url.slice(WIDGET_URL_PREFIX.length)}`;
-  const route = parseRoute(hash);
-  return (route.name === 'map' || route.name === 'record') && formatRoute(route) === hash ? route : null;
+  try {
+    const route = parseRoute(hash);
+    return (route.name === 'map' || route.name === 'record') && formatRoute(route) === hash ? route : null;
+  } catch {
+    // Yazıya çevrilemeyen adres (eşi olmayan vekil karakter) geri yazılırken hata verir.
+    return null;
+  }
 }
 
 // Gelen adresleri dinler; dönen işlev dinleyiciyi kaldırır.

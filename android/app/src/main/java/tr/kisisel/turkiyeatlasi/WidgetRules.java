@@ -25,14 +25,16 @@ final class WidgetRules {
     private WidgetRules() {}
 
     /**
-     * Üç yerleşim ve sığdıkları en küçük ölçü (dp). Android 12 ve üstü, bu ölçülerden widget'a sığanlar içinde ölçüsü
+     * Boylar ve sığdıkları en küçük ölçü (dp). Android 12 ve üstü, bu ölçülerden widget'a sığanlar içinde ölçüsü
      * widget'ınkine en yakın olanı seçer; hiçbiri sığmazsa alanı en küçük olanı. Yalnızca eşiklerin kendisi yazılır,
-     * öteki yön 1'dir: böylece yan çevrilmiş telefonda çok alçalan widget da genişliğine göre seçilir.
+     * öteki yön 1'dir: böylece yan çevrilmiş telefonda çok alçalan widget da genişliğine göre seçilir. Son ikisinin
+     * yerleşimi aynıdır: kaydın adının ikinci satırı ancak 176 dp'den sonra, altındaki satırı kırpmadan sığar.
      */
     enum Size {
         SMALL(1, 1),
         WIDE_LOW(250, 1),
-        WIDE(250, 150);
+        WIDE(250, 150),
+        WIDE_TALL(250, 176);
 
         final int minWidth;
         final int minHeight;
@@ -51,7 +53,10 @@ final class WidgetRules {
         if (widthDp < Size.WIDE.minWidth) {
             return Size.SMALL;
         }
-        return heightDp < Size.WIDE.minHeight ? Size.WIDE_LOW : Size.WIDE;
+        if (heightDp < Size.WIDE.minHeight) {
+            return Size.WIDE_LOW;
+        }
+        return heightDp < Size.WIDE_TALL.minHeight ? Size.WIDE : Size.WIDE_TALL;
     }
 
     enum Theme {
@@ -150,6 +155,8 @@ final class WidgetRules {
         /** Günün kaydının alanı ve bugünün satırı. Alan var, satır yoksa adın yerinde uygulamayı açtıran cümle durur. */
         final boolean dayArea;
         final Day day;
+        /** Adın en çok kaç satır olduğu. Onun yerine geçen cümle her boyda bölünebilir ki sonu görünsün. */
+        final int nameLines;
         /** Geniş boyun ayrıntıları: "ilde iz bıraktın", çizgi, üst etiket ve kaydın alt satırı. */
         final boolean details;
         final boolean meta;
@@ -160,7 +167,8 @@ final class WidgetRules {
             total = unprepared ? "" : size == Size.SMALL ? summary.totalShort : summary.total;
             dayArea = !unprepared && size != Size.SMALL;
             this.day = dayArea ? day : null;
-            details = !unprepared && size == Size.WIDE;
+            nameLines = day != null && size != Size.WIDE_TALL ? 1 : 2;
+            details = !unprepared && (size == Size.WIDE || size == Size.WIDE_TALL);
             meta = details && day != null;
         }
     }
