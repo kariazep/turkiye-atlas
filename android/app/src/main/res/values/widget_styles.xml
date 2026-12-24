@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- İki harita resmi üst üste durur, biri görünür. Tema "Telefonla aynı"yken hangisi olduğunu bu iki biçimin gündüz ve
+         gece (values-night) değeri belirler: telefon koyuya geçince kod çalışmadan değişir. -->
+    <style name="AtlasWidgetMapLight">
+        <item name="android:visibility">visible</item>
+    </style>
+
+    <style name="AtlasWidgetMapDark">
+        <item name="android:visibility">gone</item>
+    </style>
+
+    <!-- Seçili tema "Açık" ya da "Koyu"yken kullanılan yerleşim kimlikleri: aynı dosyalar, ayrı adlar (AtlasWidgetProvider). -->
+    <item name="widget_small_fixed" type="layout">@layout/widget_small</item>
+    <item name="widget_wide_low_fixed" type="layout">@layout/widget_wide_low</item>
+    <item name="widget_wide_fixed" type="layout">@layout/widget_wide</item>
+</resources>

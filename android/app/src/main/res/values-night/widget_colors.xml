@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Telefon koyu temadayken widget'ın ortak renk adları koyu takımı gösterir. -->
+    <color name="widget_paper">@color/widget_koyu_paper</color>
+    <color name="widget_divider">@color/widget_koyu_divider</color>
+    <color name="widget_ink">@color/widget_koyu_ink</color>
+    <color name="widget_ink_muted">@color/widget_koyu_ink_muted</color>
+</resources>

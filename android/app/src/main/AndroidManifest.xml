@@ -25,6 +25,21 @@
 
         </activity>
 
+        <!-- Ana ekran widget'ı. Dışa kapalıdır: yenileme yayınını sistem gönderir, öteki uygulamalar gönderemez. -->
+        <receiver
+            android:name=".AtlasWidgetProvider"
+            android:label="@string/widget_label"
+            android:exported="false">
+
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/atlas_widget" />
+        </receiver>
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
