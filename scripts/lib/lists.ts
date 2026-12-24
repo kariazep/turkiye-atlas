@@ -7,6 +7,9 @@
 // Satırın kendi sources listesi, listenin kaynağının yerine geçer; addSource: false yazan satırda kaynak adı kayda
 // eklenmez. Rozet var olanlara eklenir, künye ve dış kimlik alt alanlarıyla birleşir, öteki alanlar değişir. Satırı
 // listeden çıkarmak atlastaki alanı silmez.
+// Listelerden sonra OpenStreetMap kimlik adayları (data-raw/kimlik/osm-adaylari.json) uygulanır: uygun adayın kimlikleri
+// kaydın yalnızca boş kimlik alanlarına yazılır. Kimlik bulmak kaydın bilgisini o kaynaktan almak değildir; kaynak adı
+// eklenmez.
 import {
   PROVINCE_BADGES,
   RECORD_BADGES,
@@ -22,9 +25,11 @@ import { validateAtlas } from '../../src/data/atlas/validate.ts';
 import { provinces } from '../../src/data/provinces.ts';
 import { getSourceRegistry } from '../../src/data/sources.ts';
 import { isCalendarDate } from '../../src/lib/journal/dates.ts';
+import { parseEntryKey } from '../../src/lib/journal/keys.ts';
 import type { TextFile } from './atlas-dir.ts';
+import { isApplicable, type OsmCandidate } from './osm-match.ts';
 
-// Listenin atlastan ayrıldığı yer.
+// Listenin ya da kimlik adayının atlastan ayrıldığı yer.
 export interface Difference {
   // İl dosyasının adı.
   file: string;
@@ -32,7 +37,7 @@ export interface Difference {
   target: string;
   // Alt alan noktayla yazılır: "registration.no".
   field: string;
-  // Listedeki değer; silinecek alanda undefined.
+  // Listedeki ya da adaydaki değer; silinecek alanda undefined.
   list: unknown;
   // Atlastaki değer; alan yoksa undefined.
   atlas: unknown;
@@ -41,6 +46,8 @@ export interface Difference {
 export interface ApplyResult {
   errors: string[];
   differences: Difference[];
+  // Atlasta dolu olan ve adaydan ayrılan kimlikler: atlastaki değer kalır, hata sayılmaz.
+  warnings: Difference[];
   // Yalnızca değişen il dosyaları; hata varsa boştur.
   files: TextFile[];
 }
@@ -208,7 +215,7 @@ interface AtlasState {
   name: string;
   text: string;
   data: Rec;
-  // Dosyayı değiştiren listelerin en yeni okunma günü; değişmediyse null.
+  // Dosyayı değiştiren listelerin ve adayların en yeni okunma günü; değişmediyse null.
   changedOn: string | null;
 }
 
@@ -274,9 +281,14 @@ function readSources(rec: Rec, report: (message: string) => void): string[] | nu
   return names;
 }
 
-export function applyLists(atlas: readonly TextFile[], lists: readonly TextFile[]): ApplyResult {
+export function applyLists(
+  atlas: readonly TextFile[],
+  lists: readonly TextFile[],
+  candidates: readonly OsmCandidate[] = [],
+): ApplyResult {
   const errors: string[] = [];
   const differences: Difference[] = [];
+  const warnings: Difference[] = [];
   const sourceNames = new Set(getSourceRegistry().keys());
   const states: AtlasState[] = atlas.map((file) => ({ ...file, data: JSON.parse(file.text) as Rec, changedOn: null }));
   const provinceByPlate = new Map<unknown, Target>(states.map((file) => [file.data.province, provinceTarget(file)]));
@@ -287,6 +299,7 @@ export function applyLists(atlas: readonly TextFile[], lists: readonly TextFile[
   const writers = new Map<string, string>();
 
   for (const { name, text } of lists) applyList(name, text);
+  for (const candidate of candidates.filter(isApplicable)) applyCandidate(candidate);
 
   const files: TextFile[] = [];
   for (const { name, text, data, changedOn } of states) {
@@ -299,7 +312,7 @@ export function applyLists(atlas: readonly TextFile[], lists: readonly TextFile[
     errors.push(...result.errors.map((message) => `${name}, ${message}`));
     files.push({ name, text: toText(updated) });
   }
-  return { errors, differences, files: errors.length === 0 ? files : [] };
+  return { errors, differences, warnings, files: errors.length === 0 ? files : [] };
 
   function applyList(listName: string, text: string) {
     const report = (message: string) => errors.push(`${listName}: ${message}`);
@@ -397,6 +410,21 @@ export function applyLists(atlas: readonly TextFile[], lists: readonly TextFile[
         writers.set(key, place);
       }
       return true;
+    }
+  }
+
+  function applyCandidate({ key, osm, wikidata, fetchedOn }: OsmCandidate) {
+    const target = recordById.get(parseEntryKey(key)?.id);
+    if (target === undefined) {
+      errors.push(`${key} kimlik adayının kaydı atlasta yok; "npm run match:osm" ile adayları yenile`);
+      return;
+    }
+    const current = (target.get().ids ?? {}) as RecordIds;
+    for (const [part, value] of Object.entries({ osm, wikidata })) {
+      const known = current[part as keyof RecordIds];
+      if (value === undefined || value === known) continue;
+      if (known === undefined) setField(target, 'ids', { [part]: value }, fetchedOn);
+      else warnings.push({ file: target.file.name, target: target.label, field: `ids.${part}`, list: value, atlas: known });
     }
   }
 

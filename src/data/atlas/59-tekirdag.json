@@ -20,6 +20,10 @@
       "lat": 40.97412,
       "lon": 27.50995,
       "why": "Macar bağımsızlık önderi II. Ferenc Rákóczi'nin sürgünde, 1720'den 1735'teki ölümüne dek yaşadığı Ertuğrul Mahallesi'ndeki ahşap evin yeniden yapılmış hâli. Macar devletine ait müzede Rákóczi ve dönemine ait portreler, belgeler ve eşyalar sergilenir.",
+      "ids": {
+        "osm": "way/614302702",
+        "wikidata": "Q7385867"
+      },
       "sources": [
         "Wikipedia (en)",
         "Süleymanpaşa Belediyesi",
@@ -36,6 +40,9 @@
       "lat": 40.97902,
       "lon": 27.51672,
       "why": "Vatan şairi Namık Kemal'e (1840-1888) adanmış, 19. yüzyıl Tekirdağ evi düzenindeki müze ev; onarımdan sonra 1990'ların başında açıldı. Eserleri, yayımladığı gazeteler, kişisel eşyası, aile fotoğrafları ve eski Tekirdağ evlerinden ev eşyaları görülür.",
+      "ids": {
+        "osm": "way/614303339"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "NTV",
@@ -54,6 +61,10 @@
       "lon": 27.51268,
       "why": "Mimar Kazım Tahsin'in tasarladığı, 1927'de bitirilen eski Vali Konağı'nda; 1967'de kurulan müzeye bina 1976'da ayrıldı. İl topraklarından Helenistik, Roma, Bizans ve Osmanlı dönemi buluntuları ile yöre halkının eski ev ve giyim eşyaları sergilenir.",
       "fee": "ucretsiz",
+      "ids": {
+        "osm": "way/614306141",
+        "wikidata": "Q20988528"
+      },
       "sources": [
         "Wikipedia (en)",
         "Küre Ansiklopedi",
@@ -71,6 +82,10 @@
       "lat": 40.97774,
       "lon": 27.51628,
       "why": "Sadrazam Rüstem Paşa adına 16. yüzyılın ortasında yapılan, Mimar Sinan'ın eserleri arasında sayılan külliye; caminin giriş kitabesinde 1553 yazar. Bugün en iyi korunan bölümü camidir; bedesten de ayaktadır.",
+      "ids": {
+        "osm": "way/1285347300",
+        "wikidata": "Q126015438"
+      },
       "sources": [
         "TDV İslâm Ansiklopedisi",
         "Wikipedia (en)",
@@ -119,6 +134,9 @@
       "lat": 40.96559,
       "lon": 27.95646,
       "why": "Samoslu kolonicilerin MÖ 600 dolaylarında kurduğu, sonra Herakleia adını alan antik kent. 2021'den beri kazılan akropolde büyük bir tiyatro ortaya çıkarılıyor; kentten mimari parçalar ilçedeki açık hava müzesinde görülür. Kazı alanına giriş için gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/180232827"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "DHA",
@@ -411,6 +429,9 @@
         "59-hayrabolu-tatlisi"
       ],
       "why": "Çarşıdaki küçük köfteci; köfteyi az sayıda getirip sıcak tutar, yanında piyaz ya da manda yoğurdu istenir, tatlı olarak Hayrabolu tatlısı verilir. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/1163746302"
+      },
       "sources": [
         "yemek.com",
         "Oggusto",

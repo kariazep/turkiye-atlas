@@ -21,6 +21,10 @@
       "why": "Urartu başkenti Tuşpa'nın, Van Gölü kıyısında yaklaşık 100 metre yükselen kalker kayalık üzerine kurulan kalesi MÖ 9. yüzyıla uzanır. Çivi yazılı kitabeleri, kaya mezarları ve tepeden göl manzarası vardır; 2016'dan beri UNESCO geçici listesindedir.",
       "fee": "ucretli",
       "museumCard": true,
+      "ids": {
+        "osm": "way/135564251",
+        "wikidata": "Q3187042"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Wikipedia (en)",
@@ -60,6 +64,10 @@
       "lat": 39.05665,
       "lon": 43.75678,
       "why": "Bendimahi Çayı'nın Muradiye yakınında oluşturduğu şelale, adını Bağdat seferinde buradan geçtiği anlatılan IV. Murat'tan alır. Akıntının üzerindeki asma köprüden izlenir; kışın donan suyuyla ayrı bir görünüme bürünür.",
+      "ids": {
+        "osm": "node/2148113269",
+        "wikidata": "Q31190849"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "NTV",
@@ -77,6 +85,10 @@
       "lat": 38.31715,
       "lon": 43.80177,
       "why": "Hoşap Çayı kıyısındaki sarp kayalıkta yükselen kale, bugünkü biçimini 17. yüzyıl ortasında Mahmudi Beyi Sarı Süleyman Bey'in yaptırmasıyla aldı; dış surların çoğu yıkıldı, gözetleme kulesi ve iç kale ayakta. Bakanlığın listesinde kapalı görünüyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/1449289710",
+        "wikidata": "Q1420248"
+      },
       "sources": [
         "Wikipedia (en)",
         "Rudaw",
@@ -96,6 +108,10 @@
       "lon": 43.45982,
       "why": "Urartu Kralı II. Sarduri'nin MÖ 8. yüzyılda kurdurduğu kale iki tepeye yayılır; aşağı ve yukarı kale, iki tapınak, saray bölümleri ve çivi yazılı inşa kitabesi görülür. Kazılar 1961'de başladı, 2014'ten beri yeniden sürüyor.",
       "fee": "ucretsiz",
+      "ids": {
+        "osm": "way/184072597",
+        "wikidata": "Q272699"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Milliyet",
@@ -115,6 +131,10 @@
       "lon": 43.34365,
       "status": "gecici-kapali",
       "why": "Van Kalesi'nin yakınındaki yeni binasında 2019'dan beri hizmet veren müze, dünyanın en zengin Urartu koleksiyonlarından birini, Urartu takılarını ve Hakkâri stellerini sergiler. Ocak 2026'da yenileme için geçici kapandı; gitmeden açık mı bakılmalı.",
+      "ids": {
+        "osm": "way/895580700",
+        "wikidata": "Q4103428"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "İşçi Haber",
@@ -136,6 +156,10 @@
       "lat": 38.65628,
       "lon": 42.97326,
       "why": "Türkiye'nin en büyük gölü (yaklaşık 3.713 km²), Nemrut Yanardağı'nın lavlarının akışı kesmesiyle oluşmuş sodalı bir set gölüdür. Tuzlu ve bazik suyunda yalnızca endemik inci kefali yaşar; kıyı ilçelerinden gün batımı izlenir.",
+      "ids": {
+        "osm": "relation/36995",
+        "wikidata": "Q126307"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Hürriyet",
@@ -153,6 +177,10 @@
       "lat": 38.66693,
       "lon": 43.5826,
       "why": "Van'ın doğusundaki bu set gölü kesin korunacak hassas alan ilan edilmiş bir sulak alandır. Türkiye'de görülen kuş türlerinin yaklaşık yarısı burada kaydedildi; flamingolar ilkbahardan ekim-kasıma kadar kıyılarında toplanır.",
+      "ids": {
+        "osm": "relation/1808092",
+        "wikidata": "Q1366366"
+      },
       "sources": [
         "Milliyet",
         "DHA",
@@ -169,6 +197,9 @@
       "lat": 38.57549,
       "lon": 43.281,
       "why": "Van Yüzüncü Yıl Üniversitesi'nin Van Kedisi Araştırma ve Uygulama Merkezi'nde, farklı renkte gözleri ve suyu sevmesiyle bilinen Van kedileri üretilip korunur. Ziyaretçiler kedileri yakından görebilir; yaz aylarında kalabalık artar.",
+      "ids": {
+        "osm": "node/5358434923"
+      },
       "sources": [
         "Gazete Vatan",
         "NTV",
@@ -185,6 +216,9 @@
       "lat": 38.41969,
       "lon": 43.26637,
       "why": "Edremit Kalesi'nin bulunduğu tepede belediyenin yaptırdığı ve 2019 başında açılan seyir terası, Van Gölü kıyısını ve gün batımını yukarıdan izlemek için kullanılır.",
+      "ids": {
+        "osm": "node/7040619085"
+      },
       "sources": [
         "TRT Haber",
         "goturkiye.com",
@@ -220,6 +254,10 @@
       "lat": 38.70839,
       "lon": 43.21121,
       "why": "Van Gölü'nün doğu kıyısında, gölden yaklaşık 250 m yüksekteki tepede Urartu Kralı II. Rusa'nın MÖ 7. yüzyılda yaptırdığı kale; Haldi tapınağı ve kabartmalı duvarlarıyla bilinir. 1989'dan beri kesintisiz kazı yapılıyor.",
+      "ids": {
+        "osm": "way/185622364",
+        "wikidata": "Q54571"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "NTV",
@@ -237,6 +275,9 @@
       "lat": 38.31065,
       "lon": 43.11723,
       "why": "Melik İzzeddin'in kızı Halime Hatun için 1335'te yaptırılan iki katlı kümbet, binden fazla mezar taşının bulunduğu Gevaş Selçuklu Mezarlığı'nın doğu ucundadır. Mezarlıkta 2022'den beri kazı ve koruma çalışması sürüyor.",
+      "ids": {
+        "osm": "way/1120968850"
+      },
       "sources": [
         "gzt",
         "Habertürk",
@@ -491,6 +532,9 @@
         "65-van-keledosu"
       ],
       "why": "Eski Van'daki Hüsrev Paşa Parkı içindeki lokanta, malzemesini ilçelerdeki yerel üreticilerden alır; 2026 Kültür Yolu Festivali'nin lezzet noktalarından biri oldu. Van kahvaltısı ve tescilli keledoş için öneriliyor.",
+      "ids": {
+        "osm": "way/1279419338"
+      },
       "sources": [
         "gzt",
         "yemek.com",

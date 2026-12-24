@@ -479,6 +479,7 @@ describe('ölçüt 7: kaynaklar', () => {
     ['Adresli', { url: 'https://ornek.test/' }],
     ['Adressiz', {}],
     ['Wikidata', { url: 'https://www.wikidata.org/' }],
+    ['OpenStreetMap', { url: 'https://www.openstreetmap.org/' }],
   ]);
   const record = {
     sources: ['Adresli', 'Adressiz', 'Wikidata'],
@@ -498,11 +499,25 @@ describe('ölçüt 7: kaynaklar', () => {
     }
   });
 
-  it("Wikidata adı öğenin kendi sayfasına, kimlik yoksa kütükteki adrese gider", () => {
-    const withId = renderToStaticMarkup(<SourceList record={record} registry={registry} />);
+  it('Wikidata ve OpenStreetMap adı öğenin kendi sayfasına, kimlik yoksa kütükteki adrese gider', () => {
+    const sources = ['Wikidata', 'OpenStreetMap'];
+    const ids = { wikidata: 'Q42', osm: 'way/7' };
+    const withId = renderToStaticMarkup(<SourceList record={{ sources, ids }} registry={registry} />);
     expect(anchor(withId, 'Wikidata')).toContain('href="https://www.wikidata.org/wiki/Q42"');
-    const withoutId = renderToStaticMarkup(<SourceList record={{ sources: ['Wikidata'] }} registry={registry} />);
+    expect(anchor(withId, 'OpenStreetMap')).toContain('href="https://www.openstreetmap.org/way/7"');
+    const withoutId = renderToStaticMarkup(<SourceList record={{ sources }} registry={registry} />);
     expect(anchor(withoutId, 'Wikidata')).toContain('href="https://www.wikidata.org/"');
+    expect(anchor(withoutId, 'OpenStreetMap')).toContain('href="https://www.openstreetmap.org/"');
+  });
+
+  it('kimliği olan kayıtta ad kaynaklarda yoksa ne ad ne bağlantı görünür', () => {
+    const ids = { wikidata: 'Q42', osm: 'way/7' };
+    const markup = renderToStaticMarkup(<SourceList record={{ sources: ['Adresli', 'Wikidata'], ids }} registry={registry} />);
+    expect(anchor(markup, 'Wikidata')).toContain('/wiki/Q42"');
+    expect(markup.toLowerCase()).not.toContain('openstreetmap');
+    const neither = renderToStaticMarkup(<SourceList record={{ sources: ['Adresli'], ids }} registry={registry} />);
+    expect(neither.match(/<a /g)).toHaveLength(1);
+    expect(neither).not.toContain('Q42');
   });
 
   it('links satırları listenin sonunda', () => {

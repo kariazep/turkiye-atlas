@@ -36,6 +36,9 @@
       "lat": 41.2446,
       "lon": 32.69346,
       "why": "Sultan İbrahim döneminin kazaskeri Cinci Hoca'nın 17. yüzyıl ortasında yaptırdığı, 63 odalı iki katlı kesme taş han; avlusundaki havuz özgün hâliyle duruyor. 2004'ten beri otel olarak çalışıyor; birkaç adım ötede aynı kişinin çifte hamamı var.",
+      "ids": {
+        "osm": "relation/23126953"
+      },
       "sources": [
         "Habertürk",
         "NTV",
@@ -65,6 +68,10 @@
       "lat": 41.24383,
       "lon": 32.69312,
       "why": "Safranbolulu sadrazam İzzet Mehmet Paşa'nın 1794-1798 arasında yaptırdığı cami, eğimli ve altından su geçen zemin yüzünden kemerler üzerine oturur. Minberinde III. Selim'in tuğrası bulunur; görünüşü İstanbul'daki Nuruosmaniye'ye benzetilir.",
+      "ids": {
+        "osm": "way/303761202",
+        "wikidata": "Q8080272"
+      },
       "sources": [
         "Wikipedia (en)",
         "Küre Ansiklopedi"
@@ -97,6 +104,9 @@
       "lat": 41.24413,
       "lon": 32.69423,
       "why": "Selamlık ve harem bölümleri ile ikisi arasında yemek geçiren döner dolabı olan geleneksel bir Safranbolu evi; içinde hamam ve düğün sahneleri canlandırılır. 1979'da kamulaştırılıp onarıldı, bugün müze ev; son onarımı 2021'de bitti.",
+      "ids": {
+        "osm": "node/4460520394"
+      },
       "sources": [
         "Haber7",
         "Posta",
@@ -143,6 +153,10 @@
       "lat": 41.28214,
       "lon": 32.68503,
       "why": "Tokatlı Kanyonu'nu yaklaşık 60 metre yükseklikte geçen, 116 metre uzunluğundaki taş su kemeri; Safranbolu'ya su taşımak için sadrazam İzzet Mehmet Paşa yaptırdı. Yöre halkı taşıdığı suya paşa suyu der.",
+      "ids": {
+        "osm": "way/179078940",
+        "wikidata": "Q39060309"
+      },
       "sources": [
         "Wikipedia (en)",
         "NTV",
@@ -174,6 +188,9 @@
       "lat": 41.2738,
       "lon": 32.62457,
       "why": "Safranbolu sınırındaki Bulak köyünde, kayalık bir vadide yaklaşık 150 basamakla çıkılan üç katlı mağara. Birkaç kilometrelik uzunluğunun yaklaşık 400 metresi aydınlatılmış yürüyüş yoluyla gezilir; en alt katta yer altı deresi akar.",
+      "ids": {
+        "osm": "node/4338039591"
+      },
       "sources": [
         "Visit Karabük",
         "Küre Ansiklopedi",
@@ -191,6 +208,10 @@
       "why": "Eskipazar'ın yaklaşık 3 km batısındaki ören yerinde 2003'ten beri kazı sürüyor; kilise tabanlarındaki kuş, geyik ve cennet nehirleri mozaikleri yüzünden Karadeniz'in Zeugması diye anılır. Hamam, tiyatro ve sur kalıntıları açık alanda gezilir.",
       "fee": "ucretli",
       "museumCard": true,
+      "ids": {
+        "osm": "node/1461413594",
+        "wikidata": "Q1301195"
+      },
       "sources": [
         "NTV",
         "Wikipedia (en)",
@@ -413,6 +434,9 @@
         "78-safranbolu-bukmesi"
       ],
       "why": "Arasta Sokağı'ndaki konak lokantası; rehberler kuyu kebabı için öneriyor, şehzade pilavı ve bükme pide de menüde anılıyor.",
+      "ids": {
+        "osm": "node/9697997817"
+      },
       "sources": [
         "lezzet.com.tr",
         "çok gezen adam",
@@ -433,6 +457,9 @@
         "78-safranli-zerde"
       ],
       "why": "Eski Çarşı'daki yöresel lokanta; peruhi, bükme pide, soslu yaprak sarması ve safranlı zerde için öneriliyor.",
+      "ids": {
+        "osm": "node/9735559774"
+      },
       "sources": [
         "lezzet.com.tr",
         "biletbayi",

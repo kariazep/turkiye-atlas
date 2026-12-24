@@ -20,6 +20,10 @@
       "lat": 36.20938,
       "lon": 36.17824,
       "why": "Habib-i Neccar Dağı'nın yamacındaki doğal mağaradan oyulmuş kilise; geleneğe göre Havari Petrus burada vaaz verdi. Tabanda 4-5. yüzyıl mozaik izleri kalır. Aralık 2025'te ayin yapıldı; Bakanlığın ücret tablosunda kapalı görünüyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/364696567",
+        "wikidata": "Q516472"
+      },
       "sources": [
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "NTV",
@@ -57,6 +61,10 @@
       "lat": 36.20155,
       "lon": 36.16553,
       "why": "Kurtuluş Caddesi'ndeki, Anadolu'nun ilk camisi sayılan yapı 2023 depreminde ağır yıkıldı. Vakıflar ile Konya Büyükşehir Belediyesi'nin çalışmasıyla kurtarılan taşlar kullanılarak yeniden yapıldı; 27 Aralık 2025'te ibadete açıldı.",
+      "ids": {
+        "osm": "way/102165117",
+        "wikidata": "Q6064113"
+      },
       "sources": [
         "Timeturk",
         "GZT",
@@ -391,6 +399,9 @@
         "31-hatay-humusu"
       ],
       "why": "Depremde dükkânı yıkılan lokantacılar için Eylül 2024'te eski Antakya mimarisine göre kurulan 18 lokantalı çarşı; künefe, humus, kaytaz böreği ve kömbe bir arada bulunur. 2025-2026'da da lezzet rehberlerinin ilk durağı.",
+      "ids": {
+        "osm": "node/13817189495"
+      },
       "sources": [
         "Hürriyet Daily News",
         "yemek.com",
@@ -412,6 +423,9 @@
         "31-antakya-kunefesi"
       ],
       "why": "Depremden önce Uzun Çarşı'da çınar altında odun ateşinde künefe yapan dükkân, depremden sonra Gastronomi Çarşısı'na taşınarak yeniden açıldı; 2025 ve 2026 lezzet rehberlerinde künefe için öneriliyor.",
+      "ids": {
+        "osm": "node/12567656151"
+      },
       "sources": [
         "yemek.com",
         "YouTube: Oğuz Yenihayat",

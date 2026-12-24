@@ -17,7 +17,7 @@ export const CANDIDATES_PATH = join(root, FILE_NAME);
 
 const ATTRIBUTION = '© OpenStreetMap katkıda bulunanlar, ODbL 1.0';
 
-interface CandidatesFile {
+export interface CandidatesFile {
   attribution: string;
   records: OsmCandidate[];
 }

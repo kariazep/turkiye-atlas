@@ -21,6 +21,10 @@
       "why": "Orduzu'daki höyükte yaklaşık 7.000 yıl geriye giden yerleşim katmanları, kerpiç bir saray kalıntısı ve erken dönem metal kılıçlar bulundu. 2021'de UNESCO Dünya Mirası Listesi'ne girdi; Ekim 2025'te yeni karşılama merkezi açıldı.",
       "fee": "ucretli",
       "museumCard": true,
+      "ids": {
+        "osm": "way/183451728",
+        "wikidata": "Q705132"
+      },
       "sources": [
         "Malatya İl Kültür ve Turizm Müdürlüğü",
         "Kültür ve Turizm Bakanlığı",
@@ -110,6 +114,10 @@
       "lat": 38.4205,
       "lon": 38.36685,
       "why": "Eski Malatya'daki 13. yüzyıl Selçuklu camisi, eyvan ve kubbesindeki tuğla ve çini bezemeleriyle İran'daki Büyük Selçuklu cami geleneğinin Anadolu'daki seyrek örneklerinden sayılır. 2020 ve 2023 depremlerinde hasar gördü; onarımı sürüyor.",
+      "ids": {
+        "osm": "way/301886882",
+        "wikidata": "Q127643177"
+      },
       "sources": [
         "Kültür Envanteri",
         "Wikipedia (en)",
@@ -128,6 +136,9 @@
       "lat": 38.42441,
       "lon": 38.36475,
       "why": "IV. Murat'ın silahtarı Mustafa Paşa'nın 1637'de Eski Malatya'da yaptırdığı, açık avlulu ve kapalı bölümlü kervansaray yaklaşık 68x76 metre boyutundadır; 2007-2010 arasında onarıldı.",
+      "ids": {
+        "osm": "relation/10075548"
+      },
       "sources": [
         "Malatya İl Kültür ve Turizm Müdürlüğü",
         "Gazete Vatan",
@@ -146,6 +157,10 @@
       "lat": 38.34832,
       "lon": 38.29179,
       "why": "Büyükşehir belediyesinin 2017'de Sanat Sokağı'nda açtığı müzede 1876'dan bugüne üretilmiş 2.000'i aşkın fotoğraf makinesi ve binlerce aksesuar sergilenir; Türkiye'nin bu alandaki en büyük koleksiyonu olarak tanıtılır.",
+      "ids": {
+        "osm": "way/1520639830",
+        "wikidata": "Q107027021"
+      },
       "sources": [
         "Malatya İl Kültür ve Turizm Müdürlüğü",
         "NTV",

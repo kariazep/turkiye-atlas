@@ -57,6 +57,10 @@
       "lat": 37.87607,
       "lon": 30.85308,
       "why": "Göle uzanan yarımadanın girişindeki kalenin iç ve dış bölümleri ile üzerine ev yapılmış surları görülür; yapım tarihi kesin bilinmiyor, bugünkü kalıntıların Bizans dönemine ait olduğu düşünülür.",
+      "ids": {
+        "osm": "node/9766455960",
+        "wikidata": "Q66686334"
+      },
       "sources": [
         "Tatil Budur",
         "goturkiye.com",
@@ -74,6 +78,10 @@
       "lat": 37.87489,
       "lon": 30.85064,
       "why": "Hamitoğlu Dündar Bey'in 1301'de medreseye çevirdiği yapının taç kapısı II. Keyhüsrev dönemi bir handan gelir; bugün içi çarşı olarak kullanılır. Hemen yanındaki Hızır Bey Camii ile birlikte gezilir.",
+      "ids": {
+        "osm": "relation/5545486",
+        "wikidata": "Q66622443"
+      },
       "sources": [
         "Wikipedia (en)",
         "Biz Evde Yokuz",
@@ -91,6 +99,9 @@
       "lat": 37.77232,
       "lon": 30.75169,
       "why": "Şehir merkezine yaklaşık 26 km uzaklıktaki merkezde pistler 1.650 ile 2.150 metre arasında uzanır; sezon genellikle aralıktan nisana sürer. Teleferik ve telesiyejlerin yanında yazın yürüyüş ve yamaç paraşütü yapılır.",
+      "ids": {
+        "osm": "way/1475538765"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı",
         "Yolcu360",
@@ -108,6 +119,9 @@
       "lat": 37.46344,
       "lon": 30.90999,
       "why": "Sütçüler yolundan sapınca ulaşılan kanyonda çam ve çınar gölgesinde yürüyüş yolu, soğuk pınar ve piknik alanları vardır; adını kaya üzerindeki antik yazıttan alır. En uygun dönem nisan-ekim arasıdır.",
+      "ids": {
+        "osm": "node/7383511685"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı",
         "Biz Evde Yokuz",
@@ -125,6 +139,10 @@
       "lat": 37.81191,
       "lon": 31.08457,
       "why": "Aksu'nun yaklaşık 2 km kuzeydoğusundaki mağaraya tarihî Roma köprüsünden geçilerek girilir; yaklaşık 760 metrelik yatay bölümü ışıklandırılmış yürüyüş yoluyla gezilir. Roma döneminden beri kutsal yer olarak kullanıldığı biliniyor.",
+      "ids": {
+        "osm": "node/1347867493",
+        "wikidata": "Q61076964"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı",
         "Karar",
@@ -143,6 +161,10 @@
       "lat": 37.5728,
       "lon": 30.98406,
       "why": "Sağrak köyü yakınındaki dağ yamacında, Roma döneminde parlayan kentin tapınakları, forumu, bazilikası ve küçük tiyatrosu oldukça iyi korunmuş durumda; kalabalıktan uzak bir ören yeridir.",
+      "ids": {
+        "osm": "node/2427988663",
+        "wikidata": "Q346649"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Biz Evde Yokuz",
@@ -459,6 +481,9 @@
         "32-isparta-firin-kebabi"
       ],
       "why": "Hükûmet Meydanı yanındaki Kebapçılar Arastası'nda; rehberlerde Isparta usulü fırın kebabı ve kuzu şiş için öneriliyor. 2026 tarihli bir yemek rehberinde de yer alıyor.",
+      "ids": {
+        "osm": "node/12844181845"
+      },
       "sources": [
         "yemek.com",
         "enuygun",

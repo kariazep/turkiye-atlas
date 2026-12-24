@@ -20,6 +20,10 @@
       "lat": 40.65521,
       "lon": 35.82745,
       "why": "Şehrin kuzeyindeki Harşena Dağı'nın tepesinde, Yeşilırmak'tan yaklaşık 300 metre yüksekte duran kale Pontus dönemine dayandırılır; Türk döneminde onarılıp kullanıldı. Kayaya oyulmuş merdivenli tüneli ve su sarnıçlarıyla bilinir, şehre tepeden bakar.",
+      "ids": {
+        "osm": "node/3055260675",
+        "wikidata": "Q21524009"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "CNN Türk",
@@ -56,6 +60,10 @@
       "lon": 35.82979,
       "status": "gecici-kapali",
       "why": "Yeşilırmak kıyısındaki yalıboyu evlerinin en bilineni; 19. yüzyıl ortasında yapılan, harem ve selamlık bölümlü konak 1984'ten beri etnografya müzesi. Bakanlığın müze sayfasına göre Kasım 2024'ten beri onarım ve teşhir çalışması için kapalı. Gitmeden açılıp açılmadığına bakılmalı.",
+      "ids": {
+        "osm": "node/5363404321",
+        "wikidata": "Q109521001"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı (Türkiye Müzeleri)",
         "Küre Ansiklopedi",
@@ -130,6 +138,9 @@
       "why": "1980'den beri bugünkü binasında olan müzede Kalkolitik çağdan Osmanlı'ya uzanan eserler sergilenir; Fırtına Tanrısı Teşup heykelciği öne çıkar. Bahçedeki Sultan Mesud Türbesi'nde İlhanlı dönemine ait mumyalar görülür.",
       "fee": "ucretli",
       "museumCard": true,
+      "ids": {
+        "osm": "way/499528118"
+      },
       "sources": [
         "Amasya İl Kültür ve Turizm Müdürlüğü",
         "Küre Ansiklopedi",
@@ -215,6 +226,10 @@
       "lat": 40.87252,
       "lon": 35.46406,
       "why": "Merzifon'un merkezindeki cami 1666'da sadrazam Merzifonlu Kara Mustafa Paşa tarafından yaptırıldı. Avlusundaki ahşap şadırvanın tavanında İstanbul, Amasya ve Viyana kuşatmasını gösteren 19. yüzyıl resimleri, yanında caminin yaşıtı sayılan iki çınar vardır.",
+      "ids": {
+        "osm": "way/188280147",
+        "wikidata": "Q14089145"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "NTV",
@@ -232,6 +247,9 @@
       "lat": 40.78931,
       "lon": 35.56195,
       "why": "Suluova ile Merzifon arasındaki baraj gölü ve çevresi 1989'dan beri koruma altında ve önemli kuş alanları arasında sayılır. Kışın kuzeyden gelen ötücü kuğular ve başka göçmen kuşlar gözlenir; kıyısında piknik alanı bulunur.",
+      "ids": {
+        "osm": "relation/4015036"
+      },
       "sources": [
         "Amasya İl Kültür ve Turizm Müdürlüğü",
         "CNN Türk",

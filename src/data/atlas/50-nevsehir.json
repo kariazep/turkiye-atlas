@@ -22,6 +22,10 @@
       "why": "Göreme'nin 2 km doğusunda, 4-13. yüzyıllarda manastır yaşamının yoğun olduğu kaya yerleşimi. Elmalı, Yılanlı, Çarıklı ve Karanlık kiliseler gibi kayaya oyulmuş kilise ve yemekhanelerde İncil sahneleri boyalı. 1967'de ziyarete açıldı; 1985'ten beri UNESCO mirası alanında.",
       "fee": "ucretli",
       "museumCard": true,
+      "ids": {
+        "osm": "way/26045752",
+        "wikidata": "Q115453100"
+      },
       "sources": [
         "T.C. Kültür ve Turizm Bakanlığı (Türkiye Müzeleri)",
         "UNESCO Dünya Mirası Merkezi",
@@ -39,6 +43,10 @@
       "lat": 38.63044,
       "lon": 34.80532,
       "why": "Uçhisar beldesinin tepesinde yükselen, içi oda ve geçitlerle oyulmuş doğal tüf kaya; örülmüş bir kale değil. Zirvesi ziyarete açık; çevredeki vadileri her yönden gören bir seyir noktası.",
+      "ids": {
+        "osm": "node/707408836",
+        "wikidata": "Q112865630"
+      },
       "sources": [
         "Wikipedia (en)",
         "Küre Ansiklopedi",
@@ -57,6 +65,9 @@
       "lat": 38.62963,
       "lon": 34.81408,
       "why": "Uçhisar ile Göreme arasında, yürüyerek yaklaşık iki saatte geçilen vadi. Yamaçlara oyulmuş güvercinliklerden toplanan gübre 1970'lere dek bağ ve bahçelerde kullanıldı. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/1082486619"
+      },
       "sources": [
         "Wikipedia (en)",
         "OpenStreetMap"
@@ -73,6 +84,10 @@
       "why": "Kaymaklı beldesinde tüfe oyulmuş, sekiz katlı yeraltı şehri; ışıklandırılmış dört katı geziliyor. Dar koridorlarla bağlı odalar, ahır, kilise, şarap ve erzak bölümleri, havalandırma bacaları ve kapıyı içeriden kapatan sürgü taşları var. 1964'te ziyarete açıldı.",
       "fee": "ucretli",
       "museumCard": true,
+      "ids": {
+        "osm": "node/27151654",
+        "wikidata": "Q118948370"
+      },
       "sources": [
         "T.C. Kültür ve Turizm Bakanlığı (Türkiye Müzeleri)",
         "Wikipedia (en)",
@@ -109,6 +124,9 @@
       "lat": 38.62209,
       "lon": 34.71426,
       "why": "Sadrazam Damat İbrahim Paşa'nın doğduğu Muşkara köyünde yaptırdığı, 1726-1727'de tamamlanan külliye: cami, medrese, sıbyan mektebi, imaret, kervansaray, hamam ve çeşmeler. Köy bu yapılarla Nevşehir, yani 'yeni şehir' adını aldı.",
+      "ids": {
+        "osm": "relation/9594233"
+      },
       "sources": [
         "TDV İslâm Ansiklopedisi",
         "Wikipedia (en)",
@@ -126,6 +144,10 @@
       "lat": 38.61981,
       "lon": 34.86443,
       "why": "Ortahisar beldesinin ortasında yükselen, içi katlar halinde oda, tünel ve merdivenlerle oyulmuş büyük tüf kaya; sığınak ve depo olarak kullanıldı. Göçme tehlikesiyle yıllarca kapalı kaldı, onarımdan sonra 2013'te yeniden açıldı. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/306877927",
+        "wikidata": "Q95640040"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Hürriyet Daily News",
@@ -143,6 +165,9 @@
       "lat": 38.63547,
       "lon": 34.89036,
       "why": "Ürgüp merkezine birkaç dakika uzaklıkta, biri küçük ikisi büyük üç bitişik peribacası; halk arasında anne, baba ve çocuk diye anılır. Kapadokya'nın en tanınan görüntülerinden; çevresi bir seyir ve fotoğraf alanı olarak düzenlendi.",
+      "ids": {
+        "osm": "node/417913277"
+      },
       "sources": [
         "Milliyet",
         "Haber7",
@@ -176,6 +201,10 @@
       "lon": 34.91283,
       "status": "gecici-kapali",
       "why": "Ürgüp merkezinde; 1965'ten sonra toplanan eserler için yapılan bugünkü bina Temmuz 1971'de açıldı. Mamut dişi gibi fosiller, Neolitik'ten Bizans'a buluntular, sikkeler ve etnografya eşyası sergilenir. Aralık 2023'ten beri güçlendirme için geçici olarak kapalı. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/133728196",
+        "wikidata": "Q109530966"
+      },
       "sources": [
         "Nevşehir İl Kültür ve Turizm Müdürlüğü",
         "Milliyet",
@@ -233,6 +262,10 @@
       "lat": 38.80687,
       "lon": 34.84073,
       "why": "Avanos'un yaklaşık 14 km kuzeyinde, Özkonak'ta İdiş Dağı yamacındaki yeraltı şehri; 1972'de ortaya çıktı. Katlar arasında haberleşme ve havalandırma delikleri, girişleri kapatan sürgü taşları ve bir şaraphane var; gezilen bölüm dört kat.",
+      "ids": {
+        "osm": "node/1628116735",
+        "wikidata": "Q139437311"
+      },
       "sources": [
         "Wikipedia (en)",
         "Küre Ansiklopedi",
@@ -249,6 +282,10 @@
       "lat": 38.71181,
       "lon": 34.90939,
       "why": "Avanos'a 6-7 km uzaklıkta, Ürgüp yolu üzerindeki 13. yüzyıl Selçuklu kervansarayı; avlulu yazlık bölüm ve kapalı kışlık salondan oluşan sultan hanı planında. Yapım yılı kaynaklara göre 1238 ya da 1249.",
+      "ids": {
+        "osm": "relation/7655709",
+        "wikidata": "Q2225271"
+      },
       "sources": [
         "T.C. Kültür ve Turizm Bakanlığı",
         "Turkish Archaeological News",
@@ -267,6 +304,10 @@
       "why": "Derinkuyu'nun altında yaklaşık 85 m derine inen yeraltı şehri. Ahır, mahzen, mutfak, kilise ve beşik tonozlu bir salon içeriyor; 55 m'lik bir baca hem havalandırma hem kuyu işi görüyor. Kazıldığı dönem kaynaklara göre değişiyor; yalnızca bir bölümü geziliyor.",
       "fee": "ucretli",
       "museumCard": true,
+      "ids": {
+        "osm": "node/281777097",
+        "wikidata": "Q1328958"
+      },
       "sources": [
         "T.C. Kültür ve Turizm Bakanlığı (Türkiye Müzeleri)",
         "Wikipedia (en)",
@@ -287,6 +328,10 @@
       "why": "Gülşehir'in kenarında bir peribacasına iki kat olarak oyulmuş kilise. Alttaki eski kilisede kırmızı aşı boyasıyla geometrik ve hayvan motifleri, üst katta İsa'nın vaftizi ve Son Akşam Yemeği gibi sahneleri gösteren duvar resimleri var.",
       "fee": "ucretli",
       "museumCard": true,
+      "ids": {
+        "osm": "node/800022238",
+        "wikidata": "Q1297810"
+      },
       "sources": [
         "T.C. Kültür ve Turizm Bakanlığı (Türkiye Müzeleri)",
         "Wikipedia (en)",
@@ -305,6 +350,10 @@
       "lon": 34.66241,
       "why": "Gülşehir'e bağlı, tüf kayalara oyulmuş kilise, şapel ve geniş odalardan oluşan ören yeri; 10-11. yüzyıllara tarihlendiği düşünülüyor, Roma dönemi kaya mezarları da var. Az bilinen, yürüyüş rotası üzerinde bir alan. Gitmeden bakılmalı.",
       "fee": "ucretsiz",
+      "ids": {
+        "osm": "node/800022437",
+        "wikidata": "Q289015"
+      },
       "sources": [
         "Posta",
         "T.C. Kültür ve Turizm Bakanlığı (Türkiye Müzeleri)",
@@ -341,6 +390,9 @@
       "lon": 34.48223,
       "why": "Acıgöl'e bağlı Tatlarin'de köylülerin 'Kale' dediği tepenin altındaki yeraltı şehri; 1975'te bulundu, 1991'de bir bölümü açıldı. Asıl giriş çöktüğü için yaklaşık 15 m'lik bir tünelden girilir; iki katı gezilebiliyor.",
       "fee": "ucretsiz",
+      "ids": {
+        "osm": "node/13114159767"
+      },
       "sources": [
         "T.C. Kültür ve Turizm Bakanlığı (Türkiye Müzeleri)",
         "Küre Ansiklopedi",

@@ -18,6 +18,8 @@ const keys = new Set(records.map(({ key }) => key));
 const candidates = JSON.parse(readFileSync('data-raw/kimlik/osm-adaylari.json', 'utf8'))
   .records.filter(({ key }) => keys.has(key))
   .map((row, index) => (index === 0 ? { ...row, kapali: true } : row));
+// Denetim kapalı işaretli adaya bakmaz: sayılmaz, bulgu da vermez. Eski durum satırında ise geçebilir.
+const watched = candidates.filter(({ kapali }) => kapali !== true);
 const addresses = collectAddresses([...getSourceRegistry().values()], records).slice(0, 10);
 
 // Sabit tohumlu üreteç (mulberry32).
@@ -85,9 +87,9 @@ function randomChecks({ chance, pick }) {
     return { record: key, reason, ...(tag && { tag }), ...(reason === 'moved' && { meters: pick([201, 350, 12_400]) }) };
   };
   const outcome = () => pick([{ outcome: 'ok' }, { outcome: 'unreachable', kind: 'refused' }, ...CODES.map((code) => ({ outcome: 'gone', code }))]);
-  const counts = { records: candidates.length - 1, elements: candidates.length - 1, missingElements: 0 };
+  const counts = { records: watched.length, elements: watched.length, missingElements: 0 };
   return {
-    osm: chance(0.4) ? { ...unread, counts, findings: [] } : { status: 'read', reason: null, answered: true, counts, findings: candidates.slice(1).filter(() => chance(0.2)).map(finding) },
+    osm: chance(0.4) ? { ...unread, counts, findings: [] } : { status: 'read', reason: null, answered: true, counts, findings: watched.filter(() => chance(0.2)).map(finding) },
     links: chance(0.4) ? { ...unread, outcomes: new Map() } : { status: 'read', reason: null, answered: true, outcomes: new Map(addresses.map(({ url }) => [url, outcome()])) },
   };
 }

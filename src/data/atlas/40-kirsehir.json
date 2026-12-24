@@ -75,6 +75,9 @@
       "lat": 39.15129,
       "lon": 34.16945,
       "why": "Eski bir mezarlık içinde, 1332'de ölen şair Âşık Paşa için yapılan, tümüyle mermer, kare planlı kubbeli türbe. Bezemeli güney cephesi ve taçkapısıyla dikkat çeker; öteki cepheleri yalındır. Onarım planlanıyor; gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/2061583971"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Wikipedia (en)",
@@ -108,6 +111,10 @@
       "lat": 39.14407,
       "lon": 34.16285,
       "why": "Melik Gazi Kümbeti'nin yanındaki, yapım tarihi bilinmeyen cami. Planının kervansaraya benzemesiyle bilinir; İlhanlılar döneminde darphane olarak kullanıldığı aktarılır.",
+      "ids": {
+        "osm": "way/448810227",
+        "wikidata": "Q132134118"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı",
         "TDV İslâm Ansiklopedisi",

@@ -19,6 +19,10 @@
       "lat": 41.8427415,
       "lon": 27.9684516,
       "why": "İğneada kıyısında, 2007'de millî park ilan edilen yaklaşık 3.155 hektarlık su basar orman; ağaçların kökleri suyun içinde durur. Erikli, Mert, Saka, Hamam ve Pedina gölleri park içinde; Mert Gölü'nde kano yapılır.",
+      "ids": {
+        "osm": "relation/1715854",
+        "wikidata": "Q19931239"
+      },
       "sources": [
         "Wikipedia (en)",
         "NTV",
@@ -35,6 +39,10 @@
       "lat": 41.8405795,
       "lon": 27.5558656,
       "why": "Sarpdere köyü yakınında, iki kat ve üç bölümden oluşan, içinden yeraltı suyu akan mağara; binlerce yarasaya ev sahipliği yapar. Yarasaların üreme döneminde bir bölümü her yıl ziyarete kapatılır. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/3077789524",
+        "wikidata": "Q3658667"
+      },
       "sources": [
         "Anadolu Ajansı",
         "NTV",
@@ -52,6 +60,10 @@
       "lat": 41.5762871,
       "lon": 27.7674062,
       "why": "Bizans döneminde kilise olarak yapılan, bugünkü kubbeli biçimini Geç Bizans'ta alan yapı; 1453'ten sonra camiye çevrildiği kabul edilir. Kuruluş tarihi ve camiye kimin çevirdiği kesin bilinmiyor. Bugün cami olarak kullanılıyor.",
+      "ids": {
+        "osm": "way/1193161561",
+        "wikidata": "Q52790862"
+      },
       "sources": [
         "TDV İslâm Ansiklopedisi",
         "Küre Ansiklopedi",
@@ -70,6 +82,9 @@
       "lat": 41.5771587,
       "lon": 27.7679332,
       "why": "Trak Astların merkezi olan antik Bizye'nin tepesindeki kale; Roma döneminde kurulup Bizans'ta onarıldı. İç içe iki sur hattının bir bölümü ilçe merkezinde ayakta.",
+      "ids": {
+        "osm": "node/3266774951"
+      },
       "sources": [
         "Wikipedia (en)",
         "NTV",
@@ -104,6 +119,10 @@
       "lat": 41.6341061,
       "lon": 28.0844878,
       "why": "Kıyıköy'ün yaklaşık 800 metre güneybatısında, kayaya oyulmuş Bizans manastırı; 6. yüzyıla tarihlenir. Kilise, ayazma ve keşiş odaları iki kotta yer alır. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/2241731686",
+        "wikidata": "Q6020905"
+      },
       "sources": [
         "Wikipedia (en)",
         "Anadolu Ajansı",
@@ -137,6 +156,10 @@
       "lat": 41.4281275,
       "lon": 27.0971579,
       "why": "Sadrazam Semiz Ali Paşa'nın 1560'larda yaptırdığı, Mimar Sinan'ın eseri olarak bilinen cami; ana kubbe altı payeye oturur, yanlarda yarım kubbeler var. Balkan Savaşı'nda yıkılan minaresi yeniden yapıldı. Bugün ibadete açık.",
+      "ids": {
+        "osm": "way/280691731",
+        "wikidata": "Q127788070"
+      },
       "sources": [
         "TDV İslâm Ansiklopedisi",
         "TRT Haber",
@@ -154,6 +177,10 @@
       "lat": 41.4281742,
       "lon": 27.0988536,
       "why": "Babaeski'nin doğusunda, Ergene'nin bir kolu üzerindeki Osmanlı taş köprüsü; kitabesine göre IV. Murad döneminde, 1633-34'te yapıldı. Ortasında kitabe köşkü ve taş korkulukları var; banisi kesin bilinmiyor.",
+      "ids": {
+        "osm": "way/1354926455",
+        "wikidata": "Q6051682"
+      },
       "sources": [
         "TDV İslâm Ansiklopedisi",
         "Küre Ansiklopedi",
@@ -171,6 +198,10 @@
       "lon": 27.2248335,
       "why": "1894'te yapılan tarihî binada doğa tarihi, arkeoloji ve etnografya bölümleri var. Aşağıpınar ve Kanlıgeçit höyüklerinin buluntuları ile Vize Antik Tiyatrosu'nun sahne kabartmaları burada sergileniyor.",
       "fee": "ucretsiz",
+      "ids": {
+        "osm": "way/584248875",
+        "wikidata": "Q20988467"
+      },
       "sources": [
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "Wikipedia (en)",
@@ -222,6 +253,9 @@
       "lat": 41.6293813,
       "lon": 27.514991,
       "why": "Antik adı Brysis olan Pınarhisar'ın tepesindeki Bizans kalesi; Osmanlılar 1368'de aldı. Bugün iki yuvarlak ve bir dörtgen kule kalıntısı duruyor; tepe park olarak düzenlenmiş. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/1022109885"
+      },
       "sources": [
         "Wikipedia (en)",
         "castles.nl",

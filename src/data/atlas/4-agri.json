@@ -38,6 +38,10 @@
       "why": "Doğubayazıt'a bakan bir tepede yapımı 1685'te başlayıp 1784'te biten saray; Osmanlı, Selçuklu ve İran etkilerini taş işçiliğinde birleştirir, cami, hamam, harem ve türbe bölümleri vardır. 2000'den beri UNESCO geçici listesinde; 2024'te 258 binden çok ziyaretçi aldı.",
       "fee": "ucretli",
       "museumCard": true,
+      "ids": {
+        "osm": "relation/1382693",
+        "wikidata": "Q1501534"
+      },
       "sources": [
         "Müzeler (turkishmuseums.com)",
         "Kültür ve Turizm Bakanlığı",
@@ -75,6 +79,10 @@
       "lat": 39.52121,
       "lon": 44.13232,
       "why": "Kalenin güney eteğinde, saraya çıkan yamaçtaki tek kubbeli taş cami 16. yüzyıla tarihlenir ve Yavuz Sultan Selim dönemine bağlanır. Kahverengi, sarı, kırmızı ve beyaz kesme taşla örülen yapı 2012'de onarıldı; ibadete kapalıdır, saray gezisiyle birlikte görülür.",
+      "ids": {
+        "osm": "way/304043708",
+        "wikidata": "Q127787917"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Kültür ve Turizm Bakanlığı",
@@ -92,6 +100,10 @@
       "lat": 39.52131,
       "lon": 44.13286,
       "why": "İshak Paşa Sarayı'nın hemen yanındaki sarp kayalıkta yükselen kalenin kökeni, içindeki kabartmalı kaya mezarına dayanılarak Urartulara bağlanır; Osmanlılar Çaldıran seferi sırasında aldı. Eteğinde eski Doğubayazıt kentinin kalıntıları uzanır.",
+      "ids": {
+        "osm": "node/1502162942",
+        "wikidata": "Q112845176"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı",
         "goturkiye.com",
@@ -127,6 +139,10 @@
       "lat": 39.78101,
       "lon": 43.5672,
       "why": "Taşlıçay ile Doğubayazıt arasında, yaklaşık 2.240 metre yükseklikte bir lav akıntısının önünü kesmesiyle oluşan göl, Türkiye'nin en yüksek göllerindendir. Doğal üreyen kırmızı benekli alabalığı ve adacığıyla bilinir; kışın donan yüzeyinde buz balıkçılığı ve kızak yapılır.",
+      "ids": {
+        "osm": "relation/2861302",
+        "wikidata": "Q3675845"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı",
         "NTV",
@@ -145,6 +161,10 @@
       "lat": 39.35484,
       "lon": 43.86699,
       "why": "Doğubayazıt'ın güneyinde, Van sınırındaki 3.533 metrelik kalkan volkanın yaklaşık 1,1 km genişliğinde bir krateri ve hâlâ gaz ve buhar çıkaran bacaları vardır. 1855'teki gaz ve kül patlaması Türkiye'deki en genç kayıtlı patlama sayılır; eteklerine lav akıntıları yayılır.",
+      "ids": {
+        "osm": "node/883963518",
+        "wikidata": "Q1125445"
+      },
       "sources": [
         "MTA Türkiye Volkanları",
         "DHA",
@@ -162,6 +182,9 @@
       "lat": 39.49305,
       "lon": 43.65008,
       "why": "Diyadin'in yaklaşık 5 km güneyinde, Murat Nehri vadisine dağılmış Davut, Köprü ve Yılanlı gibi kaynaklardan oluşan sıcak su alanı; sıcaklık kaynağa göre 40 ile 78 derece arasında verilir. Açık ve kapalı havuzlar ve konaklama yerleri vardır; yakında doğal bir kaya köprü bulunur.",
+      "ids": {
+        "osm": "way/1058316079"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "SERKA",

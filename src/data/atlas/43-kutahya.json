@@ -22,6 +22,10 @@
       "why": "Çavdarhisar'daki Frig ve Roma kentinin simgesi Anadolu'nun en iyi korunmuş Zeus tapınaklarından biri sayılan tapınaktır. Birbirine bitişik tiyatro ve stadyum, Diocletianus'un fiyat fermanının duvarına yazıldığı yuvarlak pazar binası ve Penkalas üzerindeki Roma köprüleri gezilir.",
       "fee": "ucretli",
       "museumCard": true,
+      "ids": {
+        "osm": "relation/2317446",
+        "wikidata": "Q411571"
+      },
       "sources": [
         "Kütahya İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
@@ -41,6 +45,9 @@
       "lat": 39.4191,
       "lon": 29.97106,
       "why": "Şehre tepeden bakan kalenin temeli Bizans dönemine uzanır; Selçuklu, Germiyan ve Osmanlı dönemlerinde onarıldı. Yukarı, iç ve aşağı kale bölümlerinden oluşur, Evliya Çelebi 72 burç saydığını yazar. İçinde Germiyan dönemi Kale-i Bala Mescidi var; gün batımı manzarası önerilir.",
+      "ids": {
+        "osm": "way/192214684"
+      },
       "sources": [
         "Kütahya İl Kültür ve Turizm Müdürlüğü",
         "Küre Ansiklopedi",
@@ -58,6 +65,10 @@
       "lat": 39.41715,
       "lon": 29.97573,
       "why": "1381'de başlanıp 1410'da tamamlanan cami, şehrin en geniş iç mekânlı camisidir. Mimar Sinan'ın onardığı, 1893'te yeniden elden geçirilen yapının iç sütunlarının Aizanoi'den getirildiği belirtilir. Hemen yanında Vacidiye Medresesi ve Yakup Çelebi İmareti bulunur.",
+      "ids": {
+        "osm": "way/192214685",
+        "wikidata": "Q20470665"
+      },
       "sources": [
         "Kütahya İl Kültür ve Turizm Müdürlüğü",
         "Lonely Planet",
@@ -94,6 +105,9 @@
       "why": "Eylül 2026'da açılan yaklaşık 16.000 m²'lik yeni müzede 62 bini aşan eserin 3.300 kadarı sergilenir. MS 160 dolaylarına tarihlenen, Aizanoi'de bulunan Amazon lahdi ve Seyitömer kazısı buluntuları öne çıkar; 1999'da kurulan çini müzesinin koleksiyonu da buraya taşındı.",
       "fee": "ucretli",
       "museumCard": true,
+      "ids": {
+        "osm": "way/1564688595"
+      },
       "sources": [
         "Hürriyet Daily News",
         "Daily Sabah",
@@ -112,6 +126,9 @@
       "lon": 29.9737,
       "why": "Macar bağımsızlık önderi Lajos Kossuth'un 1850-1851'de sürgünde kaldığı bahçeli, iki katlı 18. yüzyıl Türk evi 1982'den beri müzedir. Kossuth'un eşyaları ve klasik bir ev döşemesi sergilenir; Macar anayasa taslağını bu evde hazırladığı anlatılır.",
       "fee": "ucretsiz",
+      "ids": {
+        "osm": "node/2967996766"
+      },
       "sources": [
         "Kütahya İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
@@ -129,6 +146,9 @@
       "lat": 39.41616,
       "lon": 29.98847,
       "why": "Seyyah Evliya Çelebi'nin doğduğu evin yerinde yeniden yapılan konak, dedesi Kara Ahmet Bey'in türbesinin hemen yanındadır. Yakınında bir el sanatları merkezi bulunur; şehrin Eskişehir girişinde de seyyah için 2002'de dikilen bir anıt vardır.",
+      "ids": {
+        "osm": "node/3776547694"
+      },
       "sources": [
         "Kütahya İl Kültür ve Turizm Müdürlüğü",
         "Aydınlık",
@@ -145,6 +165,10 @@
       "lat": 39.41711,
       "lon": 29.97672,
       "why": "14. yüzyılda Mevlevi semahanesi olarak yapılıp sonradan camiye çevrilen yapıda Mevlana'nın torunu Ergun Çelebi'nin kabri bulunur. Ulu Camii'ye yakındır; önündeki kavşakta dönen bir semazen heykeli durur.",
+      "ids": {
+        "osm": "way/374250683",
+        "wikidata": "Q127642897"
+      },
       "sources": [
         "Kütahya İl Kültür ve Turizm Müdürlüğü",
         "Aydınlık",
@@ -177,6 +201,9 @@
       "lat": 38.85353,
       "lon": 29.97912,
       "why": "Mustafa Kemal'in Kurtuluş Savaşı'nda karargâh olarak kullandığı ev aslına uygun biçimde yeniden yapılıp 30 Ağustos 2003'te ziyarete açıldı. Kütahya-Uşak yolu üzerindeki Dumlupınar'da, şehitliğe yaklaşık 2 km uzaklıktadır.",
+      "ids": {
+        "osm": "way/1395662128"
+      },
       "sources": [
         "Kütahya İl Kültür ve Turizm Müdürlüğü",
         "Aydınlık",
@@ -241,6 +268,10 @@
       "lat": 39.74995,
       "lon": 29.50011,
       "why": "Ertuğrul Gazi'nin annesi, Osman Gazi'nin babaannesi Hayme Ana'nın Domaniç'e bağlı Çarşamba köyündeki türbesi II. Abdülhamid döneminde yaptırıldı. Her yıl düzenlenen anma törenlerinde mehter, kılıç kalkan ve atlı gösteriler yapılır.",
+      "ids": {
+        "osm": "way/122267644",
+        "wikidata": "Q131390463"
+      },
       "sources": [
         "Kütahya İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
@@ -257,6 +288,9 @@
       "lat": 39.16841,
       "lon": 29.08378,
       "why": "Simav'ın Söğüt köyü yakınında, yaklaşık 1.450 metre yükseklikte karaçam ormanıyla çevrili bir krater gölü. Gölün çevresinde 3 km'lik yürüyüş ve bisiklet yolu, lavanta bahçesi ve taş konak evleri bulunur; bayramlarda kalabalıklaşır.",
+      "ids": {
+        "osm": "way/442699736"
+      },
       "sources": [
         "Aydınlık",
         "haberler.com",

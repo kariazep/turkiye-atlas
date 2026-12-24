@@ -18,6 +18,10 @@
       "lat": 37.58698,
       "lon": 36.92542,
       "why": "Şehir merkezindeki höyüğün üstüne kurulu, kuzey-güney yaklaşık 150 m uzunluğundaki kale Milli Mücadele'deki Bayrak Olayı ile anılır. 2023 depremlerinde hasar gördü; onarımı bitince Eylül 2026'da yeniden ziyarete açıldı.",
+      "ids": {
+        "osm": "way/183209238",
+        "wikidata": "Q6044520"
+      },
       "sources": [
         "Gazete Vatan (AA)",
         "Hürriyet Daily News",
@@ -36,6 +40,10 @@
       "lat": 37.58452,
       "lon": 36.92705,
       "why": "Dulkadiroğulları döneminde 1442-1454 arasında yapılan, 1500'lerde genişletilen cami 2023 depremlerinde ağır hasar gördü. Yaklaşık 1,5 yıllık onarımın ardından 16 Mart 2026'da yeniden ibadete açıldı.",
+      "ids": {
+        "osm": "way/304881768",
+        "wikidata": "Q48843322"
+      },
       "sources": [
         "NTV",
         "DHA",
@@ -90,6 +98,9 @@
       "lat": 37.74467,
       "lon": 36.79143,
       "why": "Şehre yaklaşık 20 km uzaklıktaki Bulutoğlu'nda, gölün yaklaşık 160 m üstündeki kayalığa yapılan cam zeminli terastan Menzelet Baraj Gölü ve Güredil Kalesi izlenir. 2025 Ramazan Bayramı'nda üç günde yaklaşık 50 bin kişi geldi.",
+      "ids": {
+        "osm": "node/13137738266"
+      },
       "sources": [
         "NTV",
         "Türkiye Today",
@@ -122,6 +133,9 @@
       "lat": 37.56662,
       "lon": 36.58385,
       "why": "Şehir merkezine yaklaşık 50 km uzaklıktaki çam, göknar, meşe ve sedir ormanlarıyla kaplı yayla yürüyüş, kamp ve piknik için gidilir. Bungalov evler, kır lokantası ve çadır-karavan alanı vardır; kışın kar etkinlikleri yapılır.",
+      "ids": {
+        "osm": "node/4418360891"
+      },
       "sources": [
         "NTV",
         "CNN Türk",
@@ -171,6 +185,9 @@
       "lat": 38.18342,
       "lon": 37.21749,
       "why": "Ceyhan Nehri'nin kaynağı sayılan Pınarbaşı'nda Nurhak dağlarının eteğinden çıkan sular bir gölet oluşturur. Çevresindeki geniş yeşil alan piknik ve akşam gezintisi için kullanılır; sonbaharda renklenir.",
+      "ids": {
+        "osm": "way/321959948"
+      },
       "sources": [
         "Timeturk",
         "Kültür ve Turizm Bakanlığı (Kahramanmaraş broşürü, 2025)",

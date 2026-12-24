@@ -21,6 +21,9 @@
       "lat": 40.76284,
       "lon": 29.91961,
       "why": "II. Abdülhamid'in tahta çıkışının 25. yılı için 1900'lerin başında yapılan dört katlı taş saat kulesi. Son onarımında kurşun kaplı çatısı, saati ve cephesi yenilendi.",
+      "ids": {
+        "osm": "node/1364314632"
+      },
       "sources": [
         "Wikipedia (en)",
         "Küre Ansiklopedi",
@@ -78,6 +81,9 @@
       "lat": 40.76401,
       "lon": 29.92136,
       "why": "İzmit'te yedek asker (redif) dairesi olarak kullanılan, bugünkü biçimini 1889-1890'da alan kâgir bina. 1999 depreminden sonra onarılıp 2012'de müze oldu; Atatürk'ün 1923 İzmit ziyaretine ayrılan bölümün yanında yöresel etnografya eserleri sergilenir.",
+      "ids": {
+        "osm": "way/1080801378"
+      },
       "sources": [
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "Küre Ansiklopedi",
@@ -94,6 +100,10 @@
       "lat": 40.76273,
       "lon": 29.93103,
       "why": "Vezir Pertev Mehmed Paşa adına kurulan külliyenin camisi; Mimar Sinan'ın eseridir ve 1570'lerin sonunda tamamlandı. Halk arasında Yeni Cuma Camii diye anılır. 1999 depreminde minaresi hasar gördü.",
+      "ids": {
+        "osm": "way/144047018",
+        "wikidata": "Q18209673"
+      },
       "sources": [
         "TDV İslâm Ansiklopedisi",
         "Wikipedia (en)",
@@ -159,6 +169,10 @@
       "lat": 40.771,
       "lon": 29.43205,
       "why": "Gebze'nin Eskihisar kıyısında, İzmit Körfezi'ne bakan tepedeki Bizans dönemi kalesi; geçişi ve limanı denetlemek için yapıldığı düşünülür. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/372680297",
+        "wikidata": "Q114742350"
+      },
       "sources": [
         "DHA",
         "Wikidata",
@@ -209,6 +223,10 @@
       "lat": 40.78433,
       "lon": 29.61287,
       "why": "Hereke'de körfeze bakan tepedeki 7. yüzyıla tarihlenen küçük Bizans kalesi; kale onarıldı. Kasaba, 1843'te kurulan saray dokuma fabrikası ve Hereke halılarıyla bilinir. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/1291245620",
+        "wikidata": "Q106858944"
+      },
       "sources": [
         "NTV",
         "Daily Sabah",
@@ -243,6 +261,9 @@
       "lat": 40.64779,
       "lon": 30.12395,
       "why": "Samanlı Dağları'nda, kayak alanının yakınındaki yayladaki tabiat parkı. Kışın karla kaplanan alanda kızak ve kar yürüyüşü, öteki mevsimlerde doğa yürüyüşü için gidilir.",
+      "ids": {
+        "osm": "way/1081156428"
+      },
       "sources": [
         "İHA",
         "Wikipedia (en)",
@@ -260,6 +281,10 @@
       "lat": 40.74372,
       "lon": 30.16941,
       "why": "Kartepe'de, Kocaeli Büyükşehir Belediyesi'ne bağlı geniş orman alanındaki doğal yaşam parkı. Yaban hayvanlarının gözlendiği alanlar, doğa yürüyüş yolları ve kamp alanları var.",
+      "ids": {
+        "osm": "way/635508365",
+        "wikidata": "Q105340772"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "İHA",
@@ -276,6 +301,9 @@
       "lat": 40.60387,
       "lon": 29.90597,
       "why": "Kirazdere ile Sıcakdere'nin birleştiği yerde, adını veren yüksek kayalar ve vadilerden oluşan tabiat parkı. Karaçam, köknar, kayın ve kestane ormanı içinde yürüyüş yolları var. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "relation/2125130"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı",
         "Wikipedia (en)",

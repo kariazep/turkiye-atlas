@@ -19,6 +19,10 @@
       "why": "Nizip'teki Zeugma antik kentinden kurtarılan yaklaşık 2.448 m² Roma dönemi mozaiği 2011'de açılan bu müzede toplandı. Simgesi, parçaları ABD'den geri getirilen Çingene Kızı mozaiği; bronz Mars heykeli de burada. 2025'te 616 bin kişi ziyaret etti.",
       "fee": "ucretli",
       "museumCard": true,
+      "ids": {
+        "osm": "way/322631331",
+        "wikidata": "Q196982"
+      },
       "sources": [
         "Gaziantep İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
@@ -39,6 +43,9 @@
       "why": "Belkıs yakınında Fırat kıyısındaki kenti MÖ 300'den kısa süre sonra I. Seleukos, Seleukeia adıyla kurdu; Roma döneminde lejyon üssü oldu. Birecik Barajı 2000'de alt kesimlerini su altında bıraktı; villalarından çıkan mozaikler müzede sergileniyor.",
       "fee": "ucretli",
       "museumCard": true,
+      "ids": {
+        "osm": "way/692162182"
+      },
       "sources": [
         "Wikipedia (en)",
         "Kültür ve Turizm Bakanlığı",
@@ -58,6 +65,10 @@
       "lat": 37.2724,
       "lon": 37.83797,
       "why": "Fırat ile Merzimen Çayı'nın birleştiği sarp kayalıklardaki kale; 12. yüzyılda kazılan hendeği, 1173 tarihli Aziz Nerses Kilisesi ve Fırat seviyesine inen derin su kuyusuyla bilinir. Çoğunlukla tekne turuyla görülür. Bakanlığın listesinde kapalı görünüyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/1065022600",
+        "wikidata": "Q1477613"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Gazete Vatan",
@@ -97,6 +108,10 @@
       "lon": 37.38322,
       "status": "gecici-kapali",
       "why": "Şehir merkezindeki kalenin geçmişi 6. yüzyıla uzanır; içindeki galerilerde Gaziantep savunmasını anlatan panorama müzesi var. 2023 depreminde burç ve surları hasar gördü. Onarımı 2025 sonunda tamamlandı ama geçici olarak kapalı. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/237058550",
+        "wikidata": "Q6026101"
+      },
       "sources": [
         "Hürriyet Daily News",
         "Gazete Vatan",
@@ -153,6 +168,9 @@
       "lat": 37.0629,
       "lon": 37.38538,
       "why": "Darendeli Hüseyin Paşa'nın 1718'de yaptırdığı L planlı bedesten uzun süre kasap ve sebzecilerin çarşısıydı. 73 dükkânında bugün el sanatı, baharat ve yöresel ürün satılıyor; deprem onarımından sonra Eylül 2025'te yeniden açıldı.",
+      "ids": {
+        "osm": "way/237176143"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Yeni Birlik Gazetesi",
@@ -170,6 +188,10 @@
       "lat": 37.06025,
       "lon": 37.37562,
       "why": "Tepebaşı'ndaki yapı 1892'de Meryem Ana kilisesi olarak tamamlandı, bir dönem cezaevi oldu, 1980'lerde camiye çevrildi. Siyah beyaz kesme taş cephesiyle bilinir; 2023 depreminde yıkılan kubbe ve minareleri onarıldı, Mayıs 2025'te yeniden açıldı.",
+      "ids": {
+        "osm": "way/300646387",
+        "wikidata": "Q22083679"
+      },
       "sources": [
         "DHA",
         "Küre Ansiklopedi",
@@ -187,6 +209,10 @@
       "lat": 37.06488,
       "lon": 37.38283,
       "why": "Lala Mustafa Paşa külliyesine ait, vakfiyesine göre 1577 tarihli hamam büyükşehir belediyesinin onarımıyla 2015'te müzeye dönüştü. Soğukluk, ılıklık ve sıcaklık bölümlerinde balmumu figürler ve maketlerle eski hamam gelenekleri canlandırılıyor.",
+      "ids": {
+        "osm": "relation/8263842",
+        "wikidata": "Q127605760"
+      },
       "sources": [
         "Gaziantep İl Kültür ve Turizm Müdürlüğü",
         "Wikidata",
@@ -501,6 +527,9 @@
         "27-gaziantep-sobiyeti"
       ],
       "why": "Uzun Çarşı'daki kebap ve baklava salonu; alinazik, lahmacun, baklava ve şöbiyet için öneriliyor. 2026'da Alp Yollarda ve Oğuz Yenihayat'ın Gaziantep bölümlerinde de yer aldı.",
+      "ids": {
+        "osm": "node/3485983758"
+      },
       "sources": [
         "yemek.com",
         "bizevdeyokuz",
@@ -544,6 +573,9 @@
         "27-antep-beyrani"
       ],
       "why": "Tabakhane'deki lokanta beyran için en çok önerilen adreslerden; beyran burada sabahın erken saatlerinden itibaren içiliyor. Hemen yanındaki Metanet Katmer salonunda katmer de yapılıyor.",
+      "ids": {
+        "osm": "node/4461677893"
+      },
       "sources": [
         "bizevdeyokuz",
         "Hürriyet",
@@ -564,6 +596,9 @@
         "27-antep-katmeri"
       ],
       "why": "Katmer rehberlerinde ilk anılan salonlardan; Antep usulü fıstıklı ve kaymaklı katmer kahvaltıda yeniyor. Eski bir rehber öğle saatlerinde kapandığını yazıyor, erken gitmek gerekebilir.",
+      "ids": {
+        "osm": "node/5470750221"
+      },
       "sources": [
         "yemek.com",
         "bizevdeyokuz",
@@ -583,6 +618,9 @@
         "27-antep-menengic-kahvesi"
       ],
       "why": "Türkmen ağası Mustafa Ağa'nın Mevlevihaneye gelir sağlamak için yaptırdığı, 1635'ten beri işleyen iki katlı kahvehane. Bakırcılar Çarşısı'ndaki bu durakta menengiç kahvesi, damla sakızlı kahve ve zahter çayı içilir.",
+      "ids": {
+        "osm": "way/237176907"
+      },
       "sources": [
         "Yeni Birlik Gazetesi",
         "bizevdeyokuz",

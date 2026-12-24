@@ -20,6 +20,10 @@
       "lat": 38.75673,
       "lon": 30.53167,
       "why": "Şehrin ortasında yaklaşık 226 metre yükselen volkanik kayanın tepesindeki kale Hitit çağından beri kullanılır; Selçuklularla Karahisar adını aldı. Basamaklarla çıkılan zirvede sarnıç ve sur kalıntıları vardır; gitmeden açık olup olmadığına bakılmalı.",
+      "ids": {
+        "osm": "way/1081351248",
+        "wikidata": "Q1014726"
+      },
       "sources": [
         "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Afyonkarahisar tanıtımı (2026)",
         "Wikipedia (en)",
@@ -37,6 +41,10 @@
       "lat": 38.75504,
       "lon": 30.52957,
       "why": "Nusretüddin Hasan Bey'in 1272-1277 arasında yaptırdığı Selçuklu camisinin düz ahşap tavanı, başlıkları birbirinden farklı 40 ahşap direğe oturur. 2023'te Anadolu'nun ahşap direkli camileri arasında UNESCO Dünya Mirası Listesi'ne girdi.",
+      "ids": {
+        "osm": "way/310906499",
+        "wikidata": "Q54860576"
+      },
       "sources": [
         "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Afyonkarahisar tanıtımı (2026)",
         "TRT Haber",
@@ -88,6 +96,10 @@
       "why": "Eski arkeoloji müzesinin yerini alan beş katlı yeni bina 2023'te açıldı. Taş Devri'nden Bizans'a uzanan eserler arasında Çavdarlı'da bulunan Roma dönemi heykel grubu ve Dinar'dan Apameia lahdi öne çıkar; ikinci katta Mevlevilik bölümü vardır.",
       "fee": "ucretli",
       "museumCard": true,
+      "ids": {
+        "osm": "way/1370713107",
+        "wikidata": "Q6034872"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "NTV",
@@ -204,6 +216,9 @@
       "lat": 38.07095,
       "lon": 30.17692,
       "why": "Dinar'ın içinde kayaların dibinden çıkan kaynak Büyük Menderes'in ana kaynağı sayılır; Karakuyu Gölü'nün yer altına süzülen suyunun burada yeniden çıktığı anlatılır. Gölet ve şelaleli park Marsyas söylencesiyle anılır.",
+      "ids": {
+        "osm": "node/4692937690"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "CNN Türk",
@@ -481,6 +496,9 @@
         "3-afyon-kaymakli-ekmek-kadayifi"
       ],
       "why": "Yeni Saraçlar Çarşısı'ndaki lokanta tandır ve uzun pişen kuzu yemekleriyle anılıyor, kaymaklı ekmek kadayıfı da sunuyor; 2025 ve 2026 rehberlerinde yer aldı.",
+      "ids": {
+        "osm": "node/13715906001"
+      },
       "sources": [
         "yemek.com",
         "Oggusto",

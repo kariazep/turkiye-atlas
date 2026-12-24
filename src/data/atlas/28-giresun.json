@@ -70,6 +70,10 @@
       "lat": 41.00756,
       "lon": 38.82102,
       "why": "İki koy arasında denize uzanan burundaki kale, eski kaynaklarda Saint Jean diye geçer; Trabzon Komnenosları onardı. İçinde sarnıçlar ve 1875'te camiye çevrilen bir şapel bulunur, 120 basamaklı merdivenle çıkılır.",
+      "ids": {
+        "osm": "way/213202971",
+        "wikidata": "Q6035004"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "goturkiye.com",
@@ -86,6 +90,9 @@
       "lat": 40.28475,
       "lon": 38.42913,
       "why": "Kelkit havzasına bakan sarp kayalığın üstündeki eski adıyla Koloneia kalesi, Bizans, Mengücek, Selçuklu ve Osmanlı dönemlerinden izler taşır. Selçuklu kapısı, kayaya oyulmuş sarnıçlar ve Kırk Badal su tüneli öne çıkar; bir bölümü yıkıktır.",
+      "ids": {
+        "osm": "way/172680535"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Wikipedia (en)",
@@ -103,6 +110,10 @@
       "lon": 38.50719,
       "why": "Şebinkarahisar'ın 11 km kadar doğusunda, sarp bir kaya yüzüne dört kat hâlinde oyulan manastırda merdivenlerle bağlanan 32 oda vardır. 2013-2014'te onarılıp ziyarete açıldı; Sümela'ya benzerliğiyle anılır.",
       "fee": "ucretsiz",
+      "ids": {
+        "osm": "node/2351822486",
+        "wikidata": "Q12810831"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Wikipedia (en)",
@@ -138,6 +149,9 @@
       "lat": 40.63542,
       "lon": 38.3824,
       "why": "Kuzalan Tabiat Parkı içinde, Göksu Deresi üzerindeki küçük göller; kireçtaşı ve sodalı su suya turkuaz renk verir. 2015 dolaylarında tanınıp kısa sürede ilin en çok ziyaret edilen doğa noktalarından biri oldu. Suyu bulanmış olabilir; gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/6635095985"
+      },
       "sources": [
         "CNN Türk",
         "memurlar.net",
@@ -186,6 +200,9 @@
       "lat": 40.93943,
       "lon": 38.69226,
       "why": "Espiye'nin 2-3 km batısında, Yağlıdere'ye bakan yaklaşık 250 metrelik sarp tepedeki küçük kale; iki yarım yuvarlak kuleyle korunan bir girişi ve sarnıç ya da mezar olduğu düşünülen tonozlu bir yapısı vardır. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/307110349"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "OpenStreetMap",

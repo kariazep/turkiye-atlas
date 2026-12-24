@@ -94,3 +94,16 @@ export const sampleAtlas = () => [
 ];
 
 export const list = (rows, patch = {}) => ({ source: 'Wikipedia (en)', readOn: '2026-12-24', rows, ...patch });
+
+// Uygulanabilir bir kimlik adayı: adı uyar, öğesi ortak değildir.
+export const candidate = (key, patch = {}) => ({
+  key,
+  osm: 'way/10',
+  fetchedOn: '2026-12-14',
+  name: 'Örnek',
+  lat: 38.7,
+  lon: 35.5,
+  nameMatches: true,
+  shared: false,
+  ...patch,
+});

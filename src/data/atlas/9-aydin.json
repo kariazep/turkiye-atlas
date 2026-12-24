@@ -42,6 +42,10 @@
       "why": "Güllübahçe'nin üstünde, Mykale yamacına MÖ 4. yüzyılda dik açılı sokak düzeniyle kurulan kent. Büyük İskender'in adadığı Athena Tapınağı, iyi korunmuş tiyatrosu ve küçük bir tiyatroyu andıran meclis binası gezilir.",
       "fee": "ucretli",
       "museumCard": true,
+      "ids": {
+        "osm": "way/32255943",
+        "wikidata": "Q142819"
+      },
       "sources": [
         "Wikipedia (en)",
         "Aydın İl Kültür ve Turizm Müdürlüğü",
@@ -61,6 +65,10 @@
       "why": "Balat yakınında, Thales ve Anaksimandros'un yetiştiği İyon kenti; Büyük Menderes'in getirdiği alüvyonla limanı dolup kıyıdan uzaklaştı. Tiyatro, Faustina Hamamı ve 1403 tarihli İlyas Bey Camii görülür; bilet Milet Müzesi'ni de kapsar.",
       "fee": "ucretli",
       "museumCard": true,
+      "ids": {
+        "osm": "way/32255827",
+        "wikidata": "Q169460"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı (muze.gov.tr)",
         "Wikipedia (en)",
@@ -82,6 +90,10 @@
       "why": "Antik çağın önemli kehanet merkezlerinden; çift sıra İon sütunlarıyla çevrili dev tapınak yüzyıllar süren yapımına karşın hiç bitirilemedi. Frizindeki anıtsal Medusa başları ünlüdür; Milet'e kutsal bir yolla bağlanırdı.",
       "fee": "ucretli",
       "museumCard": true,
+      "ids": {
+        "osm": "way/183316994",
+        "wikidata": "Q5805723"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı (muze.gov.tr)",
         "Wikipedia (en)",
@@ -117,6 +129,10 @@
       "lat": 37.71119,
       "lon": 27.21581,
       "why": "Güzelçamlı'da, millî parkın girişine yakın, içi soğuk ve berrak suyla dolu küçük mağara. Söylenceye göre Zeus, kardeşi Poseidon'un öfkesinden burada saklandı; dağdan gelen tatlı su denizden sızan suyla karışır.",
+      "ids": {
+        "osm": "node/1920922126",
+        "wikidata": "Q20988330"
+      },
       "sources": [
         "Kuşadası Belediyesi",
         "NTV",
@@ -133,6 +149,10 @@
       "lat": 37.86357,
       "lon": 27.24768,
       "why": "Kuşadası'nın simgesi sayılan adacıktaki kale; ilk yapısı 13-14. yüzyıl Cenevizlilerine, sonraki surları Osmanlı dönemine dayanır. 1950'lerde yapılan yaklaşık 50 metrelik yolla karaya bağlandı.",
+      "ids": {
+        "osm": "way/740168986",
+        "wikidata": "Q126915860"
+      },
       "sources": [
         "Wikipedia (en)",
         "goturkiye.com",
@@ -151,6 +171,10 @@
       "why": "Malgaç Dağı eteğinde, bir dere yatağının üstünü 100 metre boyunca örten tünel biçimli köprü üzerine kurulu kent. Yaklaşık 12.000 kişilik tiyatrosu ve Efes'tekinden sonra en iyi korunmuş sayılan antik kütüphanesi vardır; Strabon burada okudu.",
       "fee": "ucretli",
       "museumCard": true,
+      "ids": {
+        "osm": "node/1482502689",
+        "wikidata": "Q1779332"
+      },
       "sources": [
         "Wikipedia (en)",
         "Aydın İl Kültür ve Turizm Müdürlüğü",
@@ -170,6 +194,9 @@
       "why": "Ortaklar yakınındaki kentin en ünlü yapısı, Prieneli Hermogenes'in tasarladığı Artemis Leukophryene Tapınağı'dır. 1984'ten beri süren kazılarla tiyatro, stadyum ve agoralar açığa çıkarıldı; bulguların bir kısmı Berlin ve Paris'te.",
       "fee": "ucretli",
       "museumCard": true,
+      "ids": {
+        "osm": "way/183275603"
+      },
       "sources": [
         "Wikipedia (en)",
         "Aydın İl Kültür ve Turizm Müdürlüğü",
@@ -189,6 +216,10 @@
       "lon": 27.82508,
       "why": "Karpuzlu'ya tepeden bakan Karya kenti; sürgündeki Kraliçe Ada'nın MÖ 334'te Büyük İskender'i karşıladığı yer. Büyük ölçüde ayakta kalmış çarşı binası, yaklaşık 5.000 kişilik tiyatro ve su kemeri görülür.",
       "fee": "ucretsiz",
+      "ids": {
+        "osm": "way/117330810",
+        "wikidata": "Q1848789"
+      },
       "sources": [
         "Wikipedia (en)",
         "Aydın İl Kültür ve Turizm Müdürlüğü",
@@ -207,6 +238,10 @@
       "lon": 27.9847,
       "why": "Çine'nin yaklaşık 8 km batısında, Doğanyurt köyünün yanındaki Karya kenti; adının Karca at ve zafer sözcüklerinden geldiği düşünülür. Meclis binası ve tiyatro kalıntıları görülür.",
       "fee": "ucretsiz",
+      "ids": {
+        "osm": "way/116960340",
+        "wikidata": "Q778224"
+      },
       "sources": [
         "Wikipedia (en)",
         "Aydın İl Kültür ve Turizm Müdürlüğü",
@@ -225,6 +260,10 @@
       "lat": 37.85322,
       "lon": 27.83975,
       "why": "Aydın merkezinde, Cihanoğulları ailesinden Abdülaziz Efendi'nin 1756-57'de yaptırdığı cami; Osmanlı barokunun parlak örneklerinden sayılır. Medrese odaları, şadırvan, türbe-sebil ve çeşmeyle bir külliye oluşturur.",
+      "ids": {
+        "osm": "way/1315211060",
+        "wikidata": "Q132134445"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Wikipedia (en)",
@@ -244,6 +283,10 @@
       "why": "2012'de açılan binada Tralleis, Magnesia, Alabanda ve Nysa kazılarının buluntuları sergilenir; 29 Roma imparatorunun gümüş sikkelerini içeren Kızıldere Definesi öne çıkar. Bakımdan sonra Aralık 2026'da yeniden açıldı.",
       "fee": "ucretli",
       "museumCard": true,
+      "ids": {
+        "osm": "way/517638951",
+        "wikidata": "Q20988313"
+      },
       "sources": [
         "Wikipedia (en)",
         "Türkiye Müzeleri (turkishmuseums.com)",
@@ -545,6 +588,9 @@
         "9-nazilli-pidesi"
       ],
       "why": "Nazilli pidesi için en çok anılan pidecilerden; Nazilli gülü denen yuvarlak kıymalı pide ve tahinli pide için öneriliyor.",
+      "ids": {
+        "osm": "node/5511452821"
+      },
       "sources": [
         "yemek.com",
         "YouTube: Ayaküstü Lezzetler",

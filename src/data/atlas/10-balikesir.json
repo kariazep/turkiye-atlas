@@ -18,6 +18,10 @@
       "lat": 39.64877,
       "lon": 27.87998,
       "why": "Fatih'in veziri Zağanos Paşa'nın 1460'ların başında kurdurduğu külliyenin camisi. 1897 depreminde hasar gören caminin yerine bugünkü yapıyı 20. yüzyılın başında Mutasarrıf Ömer Ali Bey yaptırdı. Avluda şadırvan ve güneş saati, güneyinde paşanın türbesi, yakınında çifte hamam var.",
+      "ids": {
+        "osm": "way/211424804",
+        "wikidata": "Q6043606"
+      },
       "sources": [
         "TDV İslâm Ansiklopedisi",
         "Wikipedia (en)",
@@ -35,6 +39,10 @@
       "lon": 27.87957,
       "why": "Karesi sancağı defterdarı Giridizade Mehmet Paşa için 1840'ta yapılan konağın yerindeki iki katlı bina; Millî Mücadele'de kolordu karargâhı oldu. 1996'da açılan müzenin alt katı Kuvâ-yi Milliye'ye, üst katı Kyzikos, Daskyleion ve Antandros gibi yerlerden buluntulara ayrılmıştır.",
       "fee": "ucretsiz",
+      "ids": {
+        "osm": "way/232389727",
+        "wikidata": "Q28221080"
+      },
       "sources": [
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "Wikipedia (en)",
@@ -87,6 +95,10 @@
       "lat": 39.28917,
       "lon": 26.64322,
       "why": "Ayvalık merkezine yaklaşık 8 km uzaklıkta, Sarımsaklı'nın üstündeki volkanik tepe. Kayadaki, halkın şeytanın ayak izi dediği çukur demir kafesle korunur. Ayvalık Adaları Tabiat Parkı içindeki tepeden adalar ve körfez üstünde gün batımı izlenir; tepeye araçla çıkılır.",
+      "ids": {
+        "osm": "node/419853167",
+        "wikidata": "Q6076838"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Daily Sabah",
@@ -119,6 +131,10 @@
       "lat": 39.57154,
       "lon": 26.78615,
       "why": "Altınoluk yakınında, Edremit Körfezi'ne bakan yamaçtaki antik kent. Ege Üniversitesi'nin 2001'den beri kazdığı kesimde duvar resimli ve mozaikli bir Roma villası ortaya çıkarıldı; çevresinde hamam ve nekropol kalıntıları var. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/1149159289",
+        "wikidata": "Q571082"
+      },
       "sources": [
         "TRT Haber",
         "Milliyet",
@@ -135,6 +151,10 @@
       "lat": 39.49861,
       "lon": 26.93605,
       "why": "Burhaniye'nin Ören kıyısındaki antik kent Adramytteion. Süren kazılarda Roma dönemine ait, hayvan betimli mozaikleri olan bir konut ortaya çıkarıldı. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/522119273",
+        "wikidata": "Q3605584"
+      },
       "sources": [
         "Milliyet",
         "Hürriyet Daily News",
@@ -232,6 +252,10 @@
       "lon": 27.95336,
       "why": "Müzede eserlerin çoğu Daskyleion ve Kyzikos kazılarından gelir; mühür baskıları, mezar stelleri ve sikkeler sergilenir. Gitmeden bakılmalı.",
       "fee": "ucretsiz",
+      "ids": {
+        "osm": "way/1111718273",
+        "wikidata": "Q30329756"
+      },
       "sources": [
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "OpenStreetMap",
@@ -463,6 +487,9 @@
         "10-susurluk-ayrani"
       ],
       "why": "Susurluk tostuyla anılan tostçu; ekmeğe salça sürülüp kelle peyniri ve isteğe göre sucukla basılan tost, domates salatası ve acı biberle gelir.",
+      "ids": {
+        "osm": "node/9921997771"
+      },
       "sources": [
         "yemek.com",
         "Politikam",

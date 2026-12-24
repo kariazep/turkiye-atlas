@@ -19,6 +19,10 @@
       "lat": 39.90566,
       "lon": 41.27838,
       "why": "Doğu cephesinde iki oluklu tuğla minare taşıyan dört eyvanlı Selçuklu medresesi şehrin simgesidir; kitabesi Alaeddin Keykubad'ın kızı Hüdavent Hatun'u anar. 2011-2016 onarımından sonra vakıf eserleri sergilenen bir müzeye dönüştü.",
+      "ids": {
+        "osm": "relation/11788485",
+        "wikidata": "Q8077698"
+      },
       "sources": [
         "Erzurum İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
@@ -40,6 +44,10 @@
       "why": "İlhanlı döneminde 1310'da Hoca Yakut'un yaptırdığı medrese, figürlü ve geometrik bezemeli taç kapısıyla bilinir. 1994'ten beri Türk-İslam Eserleri ve Etnografya Müzesi olarak yöresel takı, giysi, bakır eşya ve silahları sergiliyor.",
       "fee": "ucretli",
       "museumCard": true,
+      "ids": {
+        "osm": "way/1042989946",
+        "wikidata": "Q15818405"
+      },
       "sources": [
         "Erzurum İl Kültür ve Turizm Müdürlüğü",
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
@@ -59,6 +67,9 @@
       "lat": 39.90394,
       "lon": 41.27868,
       "why": "Çifte Minareli Medrese'nin güneyinde bir arada duran üç mezar anıtının en büyüğü, 12. yüzyıla tarihlenen sekizgen gövdeli Emir Saltuk Kümbeti'dir; nişlerinde boğa, yılan ve kartal kabartmaları görülür. Öteki ikisinin kime ait olduğu bilinmiyor.",
+      "ids": {
+        "osm": "node/10765088083"
+      },
       "sources": [
         "Erzurum İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
@@ -78,6 +89,10 @@
       "why": "Şehrin en eski yapısı sayılan kale 5. yüzyılda Bizans döneminde kuruldu, Saltuklular elden geçirdi. İç kaledeki tuğla Tepsi Minare 12. yüzyılda gözetleme kulesi ve mescit minaresi olarak yapıldı; 19. yüzyılda saat kulesine dönüştü.",
       "fee": "ucretli",
       "museumCard": true,
+      "ids": {
+        "osm": "relation/15310579",
+        "wikidata": "Q107330417"
+      },
       "sources": [
         "Erzurum İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
@@ -96,6 +111,10 @@
       "lat": 39.90603,
       "lon": 41.27772,
       "why": "Saltuklu hükümdarı Melik Muhammed'in 1179'da yaptırdığı, Atabey Camii adıyla da bilinen çok ayaklı geniş cami; 1639 ve 1860'ta onarıldı. Çifte Minareli Medrese ile yan yanadır.",
+      "ids": {
+        "osm": "way/230100864",
+        "wikidata": "Q6104508"
+      },
       "sources": [
         "Erzurum İl Kültür ve Turizm Müdürlüğü",
         "Kültür Envanteri",
@@ -146,6 +165,9 @@
       "lat": 39.84577,
       "lon": 41.28761,
       "why": "Şehir merkezine birkaç kilometre uzaklıktaki kayak merkezi 2011 Dünya Üniversiteler Kış Oyunları'nda yarışlara ev sahipliği yaptı. 2026-27 sezonunda Snowboard Dünya Kupası ve FIS Avrupa Kupası yarışları takvimde.",
+      "ids": {
+        "osm": "way/1476486723"
+      },
       "sources": [
         "Erzurum İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
@@ -182,6 +204,10 @@
       "lat": 40.62577,
       "lon": 41.63599,
       "why": "1700'lü yıllarda dağdan kopan bir heyelanın vadiyi kapatmasıyla oluşan, 8-10 km uzunluğundaki set gölü; kıyısındaki yoldan izlenir, sandal gezintisi yapılabilir. Suyu hidroelektrik üretiminde de kullanılıyor.",
+      "ids": {
+        "osm": "relation/10166504",
+        "wikidata": "Q49313576"
+      },
       "sources": [
         "Erzurum İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
@@ -232,6 +258,10 @@
       "lat": 39.96988,
       "lon": 41.88863,
       "why": "Aras Nehri üzerindeki yaklaşık 130 metrelik taş köprü, 13. yüzyıl sonunda İlhanlı emiri Çoban'a atfedilir ve Erzurum'u doğuya bağlayan eski kervan yolu üzerindedir. Yedi gözünden biri bugün görünmüyor.",
+      "ids": {
+        "osm": "way/1239468777",
+        "wikidata": "Q6471500"
+      },
       "sources": [
         "Erzurum İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
@@ -472,6 +502,9 @@
         "25-oltu-cag-kebabi"
       ],
       "why": "Gürcükapı Camii yakınındaki cağ kebabı salonu; 2026 tarihli şehir rehberlerinde cağ kebabı için önerilen adresler arasında yer alıyor. Terminal Caddesi'nde ikinci bir şubesi de var.",
+      "ids": {
+        "osm": "node/5931893485"
+      },
       "sources": [
         "yemek.com",
         "Pegasus şehir rehberi",
@@ -491,6 +524,9 @@
         "25-erzurum-kadayif-dolmasi"
       ],
       "why": "Tarihi Erzurum evlerinde yöresel yemek sunan restoran; 2026 rehberlerinde su böreği ve kadayıf dolması için anılıyor, Aralık 2026'da yayımlanan bir gezi bölümünde de uğranan yerlerden.",
+      "ids": {
+        "osm": "node/3764382833"
+      },
       "sources": [
         "yemek.com",
         "Pegasus şehir rehberi",

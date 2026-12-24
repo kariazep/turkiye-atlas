@@ -20,6 +20,9 @@
       "why": "Kommagene Kralı I. Antiochos'un MÖ 1. yüzyılda yaptırdığı yaklaşık 50 m yüksekliğindeki tümülüsün doğu ve batı teraslarında 8-10 m'lik tanrı ve kral heykelleri durur. 1987'de UNESCO listesine girdi; gün doğumu ve batımı için çıkılır, kışın yol kapanabilir.",
       "fee": "ucretli",
       "museumCard": true,
+      "ids": {
+        "osm": "way/274793641"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı (Türkiye Müzeleri)",
         "Wikipedia (en)",
@@ -41,6 +44,10 @@
       "lon": 38.65469,
       "why": "Kommagene'nin yazlık yönetim merkezi sayılan ören yerinde kralın Herakles'le el sıkıştığı kabartma, Anadolu'nun en uzun Yunanca yazıtı ve kayaya oyulmuş yaklaşık 158 m'lik dik bir geçit vardır. Depremdeki kaya düşmesi yüzünden 1 numaralı stel ve yanındaki mağara kapalı.",
       "fee": "ucretsiz",
+      "ids": {
+        "osm": "node/2428195154",
+        "wikidata": "Q704167"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı (Türkiye Müzeleri)",
         "Wikipedia (en)",
@@ -61,6 +68,10 @@
       "lon": 38.65314,
       "why": "Kâhta Çayı'na bakan sarp kayalıktaki kale Kommagene temelleri üzerinde Memlükler döneminde bugünkü biçimini aldı; içinde mescit, zindan, sarnıç ve güvercinlik var. 2023 depreminde zarar gördü, onarılıp Haziran 2024'te yeniden açıldı; cam bir seyir terası bulunur.",
       "fee": "ucretsiz",
+      "ids": {
+        "osm": "way/274793331",
+        "wikidata": "Q131901839"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı (Türkiye Müzeleri)",
         "İstiklal",
@@ -99,6 +110,10 @@
       "lat": 37.86941,
       "lon": 38.58798,
       "why": "II. Mithridates'in annesi, kız kardeşi ve yeğeni için MÖ 1. yüzyılda yapılan höyük mezarın çevresinde boğa, aslan ve kartal heykelli yaklaşık 9 m'lik sütunlar durur; adı kartallı sütundan gelir. Depremde devrilen bir sütun 2023'te yeniden dikildi.",
+      "ids": {
+        "osm": "way/274793330",
+        "wikidata": "Q1728921"
+      },
       "sources": [
         "Wikipedia (en)",
         "Turkish Archaeological News",
@@ -120,6 +135,9 @@
       "why": "Şehrin yaklaşık 5 km kuzeybatısında, Örenli'deki Kommagene kentinde 200 kadar kaya mezarı, hâlâ su akan bir Roma çeşmesi ve kazılarda bulunan mozaikler görülür. 2023 depremlerini hasarsız atlattı; kazılar sürerken ziyarete açık.",
       "fee": "ucretli",
       "museumCard": true,
+      "ids": {
+        "osm": "way/274903350"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı (Türkiye Müzeleri)",
         "Küre Ansiklopedi",
@@ -140,6 +158,10 @@
       "lat": 37.74684,
       "lon": 37.57492,
       "why": "Gölbaşı ilçesinde İnekli ve Azaplı göllerini kapsayan yaklaşık 2.080 hektarlık tabiat parkı; göçmen kuşları izlemek, göl kıyısındaki yürüyüş yolu, iskele ve piknik alanları için gidilir.",
+      "ids": {
+        "osm": "relation/2125373",
+        "wikidata": "Q94578308"
+      },
       "sources": [
         "Gazete Vatan",
         "Hukuki Haber",

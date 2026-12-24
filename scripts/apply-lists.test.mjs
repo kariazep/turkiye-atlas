@@ -4,18 +4,23 @@ import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ATLAS_DIR, LISTS_DIR, run } from './apply-lists.ts';
 import { readAtlasTexts } from './lib/atlas-dir.ts';
-import { list, sampleAtlas } from './lib/lists-sample.testHelper.mjs';
+import { applyLists } from './lib/lists.ts';
+import { candidate, list, sampleAtlas, toText } from './lib/lists-sample.testHelper.mjs';
+import { CANDIDATES_PATH } from './match-osm.ts';
 
+let logLines;
 let errorLines;
 beforeEach(() => {
+  logLines = [];
   errorLines = [];
-  vi.spyOn(console, 'log').mockImplementation(() => {});
+  vi.spyOn(console, 'log').mockImplementation((line) => logLines.push(line));
   vi.spyOn(console, 'error').mockImplementation((line) => errorLines.push(line));
 });
+const warningLines = () => logLines.filter((line) => line.startsWith('UYARI  '));
 
 describe('data-raw/liste', () => {
-  it('atlas listelerle aynıdır (değilse: npm run apply:lists)', () => {
-    const code = run(['--check'], LISTS_DIR, ATLAS_DIR);
+  it('atlas listelerle ve kimlik adaylarıyla aynıdır (değilse: npm run apply:lists)', () => {
+    const code = run(['--check'], LISTS_DIR, ATLAS_DIR, CANDIDATES_PATH);
     expect(errorLines).toEqual([]);
     expect(code).toBe(0);
   });
@@ -24,6 +29,65 @@ describe('data-raw/liste', () => {
     const files = readdirSync('src', { recursive: true }).filter((name) => /\.(tsx?|css)$/.test(name));
     expect(files.length).toBeGreaterThan(0);
     expect(files.filter((name) => readFileSync(join('src', name), 'utf8').includes('data-raw'))).toEqual([]);
+  });
+});
+
+describe('data-raw/kimlik/osm-adaylari.json', () => {
+  const { records: candidates } = JSON.parse(readFileSync(CANDIDATES_PATH, 'utf8'));
+  // Kaydın anahtarı → atlastaki kimlikleri.
+  const idsByKey = new Map(
+    readAtlasTexts(ATLAS_DIR).flatMap(({ text }) => {
+      const { places, venues } = JSON.parse(text);
+      return [...places.map((record) => [`yer:${record.id}`, record.ids]), ...venues.map((record) => [`mekan:${record.id}`, record.ids])];
+    }),
+  );
+  const applicable = candidates.filter((row) => row.nameMatches === true && row.shared === false && row.kapali === undefined);
+
+  it('adı uyan ve öğesi ortak olmayan her adayın kimliği kaydında yazılıdır', () => {
+    // Satırlar boşalırsa aşağıdaki denetimler sessizce geçerdi.
+    expect(applicable.length).toBeGreaterThan(candidates.length / 2);
+    const empty = applicable.filter(({ key, wikidata }) => {
+      const ids = idsByKey.get(key);
+      return ids?.osm === undefined || (wikidata !== undefined && ids.wikidata === undefined);
+    });
+    expect(empty.map(({ key }) => key)).toEqual([]);
+  });
+
+  it('atlasta dolu olup adaydan ayrılan her kimlik uyarıdır, hata değildir', () => {
+    const differing = applicable.flatMap((row) =>
+      ['osm', 'wikidata']
+        .filter((part) => row[part] !== undefined && idsByKey.get(row.key)[part] !== row[part])
+        .map((part) => `${row.key.split(':')[1]}  ids.${part}: adayda "${row[part]}", atlasta "${idsByKey.get(row.key)[part]}"`),
+    );
+    expect(run(['--check'], LISTS_DIR, ATLAS_DIR, CANDIDATES_PATH)).toBe(0);
+    expect(warningLines()).toHaveLength(differing.length);
+    expect(warningLines().map((line) => line.split('  ').slice(2).join('  ')).sort()).toEqual(differing.sort());
+  });
+
+  it('adaylardan gelen kimlikler silinip yeniden uygulanınca atlas bayt bayt aynıdır: başka hiçbir kimlik değişmez', () => {
+    const atlas = readAtlasTexts(ATLAS_DIR);
+    const rowById = new Map(applicable.map((row) => [row.key.split(':')[1], row]));
+    let removed = 0;
+    const stripped = atlas.map(({ name, text }) => {
+      const data = JSON.parse(text);
+      for (const record of [...data.places, ...data.venues]) {
+        for (const part of ['osm', 'wikidata']) {
+          const value = rowById.get(record.id)?.[part];
+          if (value === undefined || record.ids?.[part] !== value) continue;
+          delete record.ids[part];
+          removed += 1;
+        }
+        if (record.ids !== undefined && Object.keys(record.ids).length === 0) delete record.ids;
+      }
+      return { name, text: toText(data) };
+    });
+    // Çekim günü eski verilir: yeniden çekilen il, kimliği değişmese de updatedOn'u kaydırırdı.
+    const old = candidates.map((row) => ({ ...row, fetchedOn: '2026-01-01' }));
+    const { errors, differences, files } = applyLists(stripped, [], old);
+    expect(errors).toEqual([]);
+    expect(differences).toHaveLength(removed);
+    const applied = new Map(files.map(({ name, text }) => [name, text]));
+    expect(stripped.map(({ name, text }) => ({ name, text: applied.get(name) ?? text }))).toEqual(atlas);
   });
 });
 
@@ -86,6 +150,33 @@ describe('npm run apply:lists', () => {
     expect(errorLines[0]).toBe('38-kayseri.json  38  bestMonths: listede [5,6], atlasta yok');
     writeList('months.json', { readOn: '2026-12-30', rows: [{ id: '38-ornek-kale', set: { kind: 'kale' } }] });
     expect(run(['--check'], lists, atlas)).toBe(0);
+  });
+
+  it('kimlik adaylarını da uygular; dolu alandan ayrılan aday uyarıdır, çıkış kodunu değiştirmez', () => {
+    writeAtlas(sampleAtlas());
+    const path = join(dir, 'osm-adaylari.json');
+    const records = [candidate('yer:38-ornek-kale'), candidate('yer:38-ornek-muze'), candidate('yer:44-ornek-kopru', { shared: true })];
+    writeFileSync(path, JSON.stringify({ records }));
+    const warning = 'UYARI  38-kayseri.json  38-ornek-muze  ids.osm: adayda "way/10", atlasta "way/1"';
+
+    expect(run(['--check'], lists, atlas, path)).toBe(1);
+    expect(errorLines).toEqual([
+      '38-kayseri.json  38-ornek-kale  ids.osm: listede "way/10", atlasta yok',
+      'Atlas listelerden 1 yerde ayrılıyor. "npm run apply:lists" ile uygula.',
+    ]);
+    expect(warningLines()).toEqual([warning]);
+    expect(readAtlasTexts(atlas)).toEqual(sampleAtlas());
+
+    expect(run([], lists, atlas, path)).toBe(0);
+    const [kayseri, malatya] = readAtlasTexts(atlas);
+    expect(JSON.parse(kayseri.text).places.map(({ ids }) => ids)).toEqual([{ osm: 'way/10' }, { osm: 'way/1' }]);
+    expect(malatya).toEqual(sampleAtlas()[1]);
+
+    logLines = [];
+    errorLines = [];
+    expect(run(['--check'], lists, atlas, path)).toBe(0);
+    expect(errorLines).toEqual([]);
+    expect(warningLines()).toEqual([warning]);
   });
 
   it('bir listede hata varsa hiçbir il dosyası yazılmaz', () => {

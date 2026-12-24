@@ -55,6 +55,10 @@
       "lat": 37.91249,
       "lon": 40.23579,
       "why": "Anadolu'nun en eski camilerinden sayılan yapının 1091-1092 tarihli kitabesi Selçuklu Sultanı Melikşah'ı anar. Avlusu ve harim planı Şam Emevi Camii'ni andırır; avlu cephelerinde Bizans yapılarından gelen sütun ve başlıklar kullanılmıştır.",
+      "ids": {
+        "osm": "relation/7840464",
+        "wikidata": "Q3675546"
+      },
       "sources": [
         "Wikipedia (en)",
         "Archnet",
@@ -111,6 +115,10 @@
       "lat": 37.91273,
       "lon": 40.23727,
       "why": "Sokullu Mehmet Paşa'nın oğlu Hasan Paşa'nın 1573-1575'te Ulu Camii'nin karşısına yaptırdığı han, iki katlı revaklı avlusuyla bilinir. 2006'dan sonraki onarımla kahvaltı salonları ve dükkânlarla dolu bir buluşma yerine döndü.",
+      "ids": {
+        "osm": "relation/1749254",
+        "wikidata": "Q6098185"
+      },
       "sources": [
         "Wikipedia (en)",
         "Kültür Envanteri",
@@ -129,6 +137,9 @@
       "lat": 37.9107,
       "lon": 40.23778,
       "why": "Akkoyunlu Kasım Bey döneminde 1500'de yapılan caminin minaresi yapıdan ayrı durur ve dört tek parça taş sütunun üzerinde yükselir. Sütunların arasından yedi kez geçenin dileğinin olacağına inanılır.",
+      "ids": {
+        "osm": "node/3350765397"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Wikipedia (en)",
@@ -177,6 +188,10 @@
       "lat": 37.91323,
       "lon": 40.23566,
       "why": "Ulu Camii yakınındaki 1733 yapımı iki katlı bazalt ev, avlu çevresindeki 14 odasıyla geleneksel Diyarbakır evinin örneğidir. Şair 1910'da burada doğdu; ev 1973'te müze oldu, kalemi ve pasaportu gibi kişisel eşyaları sergilenir.",
+      "ids": {
+        "osm": "node/8250864317",
+        "wikidata": "Q30624100"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı (Türkiye Müzeleri)",
         "Wikipedia (en)",
@@ -194,6 +209,10 @@
       "lat": 37.60861,
       "lon": 40.499,
       "why": "Diyarbakır-Mardin yolu üzerindeki tepede Roma'nın doğu sınırını koruyan askerî yerleşim kalıntıları vardır: yaklaşık 1.200 m sur, kayaya oyulmuş Mithras tapınağı, yeraltı kilisesi ve 63 sarnıç. Kazılar 2014'te başladı; 2020'de UNESCO geçici listesine girdi.",
+      "ids": {
+        "osm": "way/312453832",
+        "wikidata": "Q28806346"
+      },
       "sources": [
         "Dicle Üniversitesi",
         "NTV",
@@ -212,6 +231,10 @@
       "lat": 38.1536,
       "lon": 41.20355,
       "why": "Batman Çayı üzerindeki Artuklu köprüsüne 1146-1147'de başlandı, yaklaşık 1154'te bitirildi. 38,6 metrelik tek sivri kemeri olan 150 m uzunluğundaki köprünün kemer yanlarındaki küçük odalar yolcuların dinlenmesi içindi.",
+      "ids": {
+        "osm": "way/274295779",
+        "wikidata": "Q3397053"
+      },
       "sources": [
         "Wikipedia (en)",
         "goturkiye.com",
@@ -260,6 +283,9 @@
       "lat": 38.21398,
       "lon": 39.72849,
       "why": "Ergani yakınındaki kaya mezarları MS 100-325 yıllarında kullanıldı; 2024'te Diyarbakır'ın ilk ören yeri olarak tescil edildi. 500 m kuzeydeki Çayönü höyüğünde MÖ 10.000 dolayından kalma yerleşim, ilk buğday-arpa tarımı ve hayvan evcilleştirme izleri bulundu.",
+      "ids": {
+        "osm": "way/500313617"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı (Türkiye Müzeleri)",
         "NTV",
@@ -535,6 +561,9 @@
         "21-diyarbakir-orgu-peyniri"
       ],
       "why": "Surlardaki Saray Kapı'nın yakınında, eski bir taş evdeki kafe 2014'ten beri serpme kahvaltı veriyor; kavurmalı yumurta, örgü peyniri ve reyhan şerbeti sofranın parçası.",
+      "ids": {
+        "osm": "node/4891953121"
+      },
       "sources": [
         "The National",
         "yemek.com",
@@ -554,6 +583,9 @@
         "21-diyarbakir-ciger-kebabi"
       ],
       "why": "Sabah 07.30'dan itibaren şişte ciğer ve soslu soğanla bilinen ciğerci; Diyarbakır'da güne ciğerle başlama alışkanlığının bilinen adreslerinden. Kayapınar'da ikinci şubesi var.",
+      "ids": {
+        "osm": "node/7195993125"
+      },
       "sources": [
         "yemek.com",
         "bizevdeyokuz",

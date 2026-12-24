@@ -36,6 +36,10 @@
       "lat": 36.99175,
       "lon": 35.33405,
       "why": "Seyhan kıyısında, Merkez Park'ın yanında 1988-1998 arasında yapılan altı minareli cami; 28.500 kişilik kapasitesi ve 32 metre çaplı ana kubbesiyle Türkiye'nin en büyük camileri arasında anılır, kentin simgelerindendir.",
+      "ids": {
+        "osm": "relation/1653339",
+        "wikidata": "Q1381468"
+      },
       "sources": [
         "Wikipedia (en)",
         "Gazete Vatan",
@@ -53,6 +57,9 @@
       "lat": 36.98387,
       "lon": 35.33018,
       "why": "1882'de tamamlanan 32 metrelik kesme taş saat kulesi, yapıldığı dönemde Osmanlı kentlerindeki saat kulelerinin en yükseğiydi. Tarihî çarşının ve ciğercilerin bulunduğu eski kent merkezinin ortasında durur.",
+      "ids": {
+        "osm": "way/1193995628"
+      },
       "sources": [
         "Wikipedia (en)",
         "Habertürk",
@@ -70,6 +77,10 @@
       "lat": 36.98485,
       "lon": 35.33089,
       "why": "Ramazanoğulları beyi Halil Bey'in 1513'te başlattığı, oğlu Piri Mehmet Paşa'nın 1541'de bitirdiği cami; medrese ve türbesiyle bir külliyedir. Memluk, Selçuklu ve Osmanlı izleri taşır, mihrap duvarı İznik çinileriyle kaplıdır.",
+      "ids": {
+        "osm": "way/989830261",
+        "wikidata": "Q4022219"
+      },
       "sources": [
         "Wikipedia (en)",
         "Habertürk",
@@ -141,6 +152,9 @@
       "lat": 37.25433,
       "lon": 35.00661,
       "why": "Çakıt Çayı'nın Karaisalı'da açtığı kanyon boyunca 7 km'yi aşan bir yürüyüş yolu uzanır; sarp duvarlarında 100'den fazla tırmanış rotası vardır. 2022'de kesin korunacak hassas alan ilan edildi; Varda Köprüsü'ne yakındır.",
+      "ids": {
+        "osm": "way/1214072175"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Habertürk",
@@ -157,6 +171,10 @@
       "lat": 37.01489,
       "lon": 35.7478,
       "why": "Ceyhan Nehri'nin doğu kıyısında kayalık bir tepeye kurulu 12-13. yüzyıl Kilikya Ermeni kalesi; üç avlusu, at nalı biçimli kuleleri ve kabartmalı giriş kapısıyla bölgenin en iyi korunmuş kalelerinden sayılır. Halk onu Şahmeran'la anar.",
+      "ids": {
+        "osm": "node/1301162534",
+        "wikidata": "Q1432697"
+      },
       "sources": [
         "Wikipedia (en)",
         "Kültür Envanteri",
@@ -211,6 +229,10 @@
       "lat": 36.95674,
       "lon": 35.6259,
       "why": "Ceyhan Nehri üzerindeki dokuz kemerli taş köprü, antik Mopsuestia kentinin höyüğü, 1542 tarihli Havraniye Kervansarayı ve 4. yüzyıla tarihlenen kilise mozaikleri bir aradadır; mozaiklerin bir bölümü bulunduğu yerde korunur.",
+      "ids": {
+        "osm": "way/57849335",
+        "wikidata": "Q6041512"
+      },
       "sources": [
         "Habertürk",
         "Wikipedia (en)",
@@ -487,6 +509,9 @@
         "1-adana-salgami"
       ],
       "why": "Sabah ciğeri için öne çıkan kent merkezindeki ciğerci; ciğer her sabah taze hazırlanır, yanında şalgam verilir, Adana kebabı ve kuzu şiş de pişirilir. 2025 ve 2026 tarihli iki rehberde adresiyle yer alıyor.",
+      "ids": {
+        "osm": "node/7083752987"
+      },
       "sources": [
         "yemek.com",
         "Oggusto",

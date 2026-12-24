@@ -21,6 +21,10 @@
       "why": "Arpaçay kıyısındaki surlu kent 961-1045 arasında Bagratlı başkentiydi, 1064'te Alparslan'a geçti. Ani Katedrali, freskli Tigran Honents Kilisesi ve Anadolu'nun ilk Türk camisi sayılan Ebul Menuçehr Camii burada; 2016'da UNESCO Dünya Mirası Listesi'ne girdi.",
       "fee": "ucretli",
       "museumCard": true,
+      "ids": {
+        "osm": "way/157441696",
+        "wikidata": "Q546010"
+      },
       "sources": [
         "Wikipedia (en)",
         "Kültür ve Turizm Bakanlığı",
@@ -39,6 +43,10 @@
       "lat": 40.61341,
       "lon": 43.09002,
       "why": "Şehrin üstündeki kayalık tepede yükselen bazalt kale 1153'te Saltuklular döneminde yeniden yapıldı, 1579'da III. Murat'ın emriyle Lala Mustafa Paşa tarafından onarıldı. Surlardan Kars Çayı vadisi ve eski şehir görülür.",
+      "ids": {
+        "osm": "way/189989602",
+        "wikidata": "Q5050393"
+      },
       "sources": [
         "Wikipedia (en)",
         "Lonely Planet",
@@ -91,6 +99,10 @@
       "lat": 40.601,
       "lon": 43.09931,
       "why": "Rus yönetimi döneminde 19. yüzyılın sonlarında Aleksandr Nevski Ortodoks katedrali olarak yapılan bazalt yapı; soğan kubbeleri kaldırılıp iki minare eklenerek camiye çevrildi. Şehirdeki Rus dönemi yapılarının örneklerindendir.",
+      "ids": {
+        "osm": "way/547018532",
+        "wikidata": "Q56244780"
+      },
       "sources": [
         "Lonely Planet",
         "SALT Araştırma",
@@ -127,6 +139,9 @@
       "why": "1803'te yapılan Kanlı Tabya 2017'de müzeye dönüştürüldü. Kafkas Cephesi ve Sarıkamış Harekâtı belgeler, silikon mankenli sahra hastanesi canlandırmaları, ses ve ışık düzenekleriyle anlatılır; bahçede Kazım Karabekir'e verilen beyaz vagon durur.",
       "fee": "ucretli",
       "museumCard": true,
+      "ids": {
+        "osm": "way/1058901042"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Gazete Vatan",
@@ -145,6 +160,9 @@
       "lat": 40.60158,
       "lon": 43.09049,
       "why": "1734 tarihli Süvari (Dere) Tabyası'nda 2022'de açılan tematik müze, gravyer ve Kars kaşarının sütten tekerleğe yapılışını, yayla yaşamını ve peynire tat veren endemik bitkileri anlatır. 2025'in ilk 11 ayında 82 bini aşkın ziyaretçi geldi.",
+      "ids": {
+        "osm": "node/9860883418"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Gazete Vatan",
@@ -230,6 +248,10 @@
       "lat": 40.74164,
       "lon": 43.45111,
       "why": "1.627 m yükseltideki göl 2009'da Ramsar alanı ilan edildi; 200'ü aşkın kuş türü kaydedildi ve Kars'ın ilk kuş halkalama istasyonu burada kuruldu. 2019'da tamamen kuruyan göl sondajla yeniden su tuttu; su düzeyi yıldan yıla değişiyor.",
+      "ids": {
+        "osm": "relation/1715028",
+        "wikidata": "Q17515431"
+      },
       "sources": [
         "Wikipedia (en)",
         "NTV",
@@ -491,6 +513,9 @@
         "36-evelik-asi"
       ],
       "why": "Kars ev yemeklerini sunan lokanta; kaz eti, piti, hangel ve yeşil mercimekli erişte pilavı için öneriliyor. 2026 tarihli iki rehberde kaz ve piti için anılıyor; bazı akşamlar âşık atışması yapıldığı yazılıyor.",
+      "ids": {
+        "osm": "node/6274157795"
+      },
       "sources": [
         "muthisyerler",
         "yolcu360",

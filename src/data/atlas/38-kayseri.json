@@ -19,6 +19,10 @@
       "lat": 38.72114,
       "lon": 35.48901,
       "why": "Şehir merkezinde, iç ve dış kale olarak iki bölümden oluşan kale. İç kalede bugün Kayseri Arkeoloji Müzesi var: Kültepe'nin kil tabletleri ve Herakles lahdi burada sergileniyor.",
+      "ids": {
+        "osm": "relation/15045959",
+        "wikidata": "Q6104716"
+      },
       "sources": [
         "Kayseri İl Kültür ve Turizm Müdürlüğü",
         "Habertürk",
@@ -37,6 +41,10 @@
       "lat": 38.72087,
       "lon": 35.49102,
       "why": "Kalenin doğusunda, Selçuklu Sultanı I. Alâeddin Keykubad'ın eşi Mahperi Hunat Hatun'un 13. yüzyılda yaptırdığı külliye. Cami, medrese, Hunat Hatun'un türbesi ve hamamdan oluşur.",
+      "ids": {
+        "osm": "node/10980675711",
+        "wikidata": "Q6053376"
+      },
       "sources": [
         "Kayseri İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
@@ -71,6 +79,9 @@
       "lat": 38.71411,
       "lon": 35.49575,
       "why": "Talas yolu üzerinde, kitabesine göre Şah Cihan Hatun adlı bir hanım için 13. yüzyılda yapılan kümbet. On iki kenarlı gövdesi konik külahla örtülü; kapı çevresinde hayvan ve insan başı kabartmaları ile hayat ağacı motifi var.",
+      "ids": {
+        "osm": "way/411678772"
+      },
       "sources": [
         "TDV İslâm Ansiklopedisi",
         "Kayseri İl Kültür ve Turizm Müdürlüğü",
@@ -105,6 +116,10 @@
       "lat": 38.7222,
       "lon": 35.48508,
       "why": "Gevher Nesibe ile Ulu Cami arasında, planı Mimar Sinan'a bağlanan Osmanlı camisi. 16. yüzyılın son çeyreğinde yapıldı; kesin yıl kaynaklarda 1573 ile 1585 arasında değişiyor.",
+      "ids": {
+        "osm": "way/253029266",
+        "wikidata": "Q6029740"
+      },
       "sources": [
         "Kayseri İl Kültür ve Turizm Müdürlüğü",
         "Daily Sabah",
@@ -123,6 +138,10 @@
       "lon": 35.63457,
       "why": "Şehrin yaklaşık 20 km kuzeydoğusunda, MÖ 2. binyılın başında Asurlu tüccarların ticaret merkezi olan Kaniş-Karum. 1948'den beri kazılıyor; çıkan yaklaşık 23.500 kil tablet ve zarf Anadolu'nun en eski yazılı belgeleri arasında. 2014'ten beri UNESCO Geçici Listesi'nde.",
       "fee": "ucretsiz",
+      "ids": {
+        "osm": "way/13858887",
+        "wikidata": "Q538605"
+      },
       "sources": [
         "UNESCO Dünya Mirası Merkezi",
         "Kayseri İl Kültür ve Turizm Müdürlüğü",
@@ -159,6 +178,9 @@
       "lat": 38.81537,
       "lon": 35.71425,
       "why": "Koramaz Vadisi'ndeki Ağırnas'ta, Mimar Sinan'ın doğduğu ev olarak tanıtılan ve onarılıp ziyarete açılan yapı; kayaya oyulmuş galeri ve depolarıyla eski yerleşimin dokusunu gösterir. Koramaz Vadisi 2020'den beri UNESCO Dünya Mirası Geçici Listesi'nde.",
+      "ids": {
+        "osm": "way/537125574"
+      },
       "sources": [
         "Kayseri İl Kültür ve Turizm Müdürlüğü",
         "Gazete Vatan",
@@ -177,6 +199,9 @@
       "lat": 38.78173,
       "lon": 35.65752,
       "why": "Gesi ve Koramaz Vadisi çevresinde kayaya oyulmuş ya da taştan yapılmış güvercinlikler; bağlarda gübre için güvercin besleme geleneğinin izleri. Bir bölümü yıkık, bir bölümü koruma altında. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/5204878709"
+      },
       "sources": [
         "Milliyet",
         "Kayseri İl Kültür ve Turizm Müdürlüğü",
@@ -193,6 +218,10 @@
       "lat": 38.68784,
       "lon": 35.56477,
       "why": "Talas'ın tarihî mahallelerinde, 1886'da Rum kilisesi olarak yapılan, 1924'te camiye çevrilen yapı; 2006'da onarıldı. Çevresindeki taş konaklar Talas'ın eski dokusunu gösterir. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/255046567",
+        "wikidata": "Q132134361"
+      },
       "sources": [
         "Talas Belediyesi",
         "goturkiye.com",
@@ -260,6 +289,10 @@
       "lat": 38.36098,
       "lon": 35.49158,
       "why": "Develi merkezinde, Sivasi Hatun'un 1281'de yaptırdığı Selçuklu dönemi camisi; halk arasında Sivasi Hatun Camii diye de anılır ve bugün de ibadete açık.",
+      "ids": {
+        "osm": "way/370184337",
+        "wikidata": "Q133803353"
+      },
       "sources": [
         "Kayseri İl Kültür ve Turizm Müdürlüğü",
         "Habertürk",

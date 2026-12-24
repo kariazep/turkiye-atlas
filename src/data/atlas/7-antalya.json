@@ -36,6 +36,10 @@
       "lat": 36.85095,
       "lon": 30.7835,
       "why": "Düden Çayı, Lara kıyısındaki Düden Parkı'nda yaklaşık 40 metre yükseklikten doğrudan denize dökülür; park gece gündüz açık ve ücretsizdir. Aynı çayın Yukarı Düden Şelalesi kentin kuzeyinde, Kepez'deki ücretli parkta gezilir.",
+      "ids": {
+        "osm": "node/27597250",
+        "wikidata": "Q2666468"
+      },
       "sources": [
         "Wikipedia (en)",
         "NTV",
@@ -113,6 +117,10 @@
       "why": "Denize uzanan yarımadadaki antik kent bugünkü tatil kasabasıyla iç içedir; burnun ucundaki Apollon Tapınağı'nın sütunları, sütunlu cadde ve agora gezilir. 2. yüzyıl tiyatrosu Kasım 2024'ten beri onarım nedeniyle ziyarete kapalıdır.",
       "fee": "ucretli",
       "museumCard": true,
+      "ids": {
+        "osm": "way/134921850",
+        "wikidata": "Q152405"
+      },
       "sources": [
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "Pegasus gezi rehberi",
@@ -130,6 +138,10 @@
       "lat": 36.81354,
       "lon": 31.45444,
       "why": "Manavgat Çayı ilçe merkezinin yaklaşık 3 km kuzeyinde alçak ama geniş bir basamaktan güçlü akışla dökülür; çevresinde gölgelik çay bahçeleri ve piknik yerleri vardır. 1968-1983 arasında 5 liralık banknotların arka yüzünde yer aldı.",
+      "ids": {
+        "osm": "node/964660111",
+        "wikidata": "Q2574216"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Wikipedia (en)",
@@ -145,6 +157,10 @@
       "lat": 37.18769,
       "lon": 31.18045,
       "why": "Köprüçay'ın Bolasan ile Beşkonak arasında açtığı, duvarları 100 metreyi aşan yaklaşık 14 km'lik kanyon 1973'te milli park oldu. Tarihî Oluk Köprü, 400 hektarlık doğal servi ormanı ve rafting parkurları buradadır; Selge antik kenti yakındadır.",
+      "ids": {
+        "osm": "node/311043250",
+        "wikidata": "Q2090725"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Kültür ve Turizm Bakanlığı",
@@ -163,6 +179,10 @@
       "why": "Denize uzanan kayalık yarımadayı saran, surları yaklaşık 6,5 km'yi bulan kale bugünkü hâlini büyük ölçüde I. Alaeddin Keykubad döneminde, 13. yüzyılda aldı. İç kalede saray kalıntıları, sarnıçlar ve şapel gezilir; 2009'da UNESCO Geçici Listesi'ne girdi.",
       "fee": "ucretli",
       "museumCard": true,
+      "ids": {
+        "osm": "node/475024457",
+        "wikidata": "Q81593"
+      },
       "sources": [
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "Wikipedia (en)",
@@ -181,6 +201,10 @@
       "lat": 36.54187,
       "lon": 31.98879,
       "why": "1948'de liman yapımı için taş ocağı açılırken bulunan mağara, Türkiye'de turizme açılan ilk mağara olarak anılır. İçi yıl boyu yaklaşık 22 °C ve yüzde 95 nemlidir; damlataşlarının yanında astım şikâyeti olanların ziyaret ettiği bir yer olarak da bilinir.",
+      "ids": {
+        "osm": "node/719113468",
+        "wikidata": "Q1158600"
+      },
       "sources": [
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "Wikipedia (en)",
@@ -255,6 +279,10 @@
       "why": "Demre'deki Likya kentinin Roma tiyatrosunun iki yanındaki kayalıklara, ahşap Likya evlerini taklit eden kabartmalı kaya mezarları oyulmuştur. Kentin limanı olan Andriake, bölgenin deniz ticaretini yürütüyordu.",
       "fee": "ucretli",
       "museumCard": true,
+      "ids": {
+        "osm": "way/28320690",
+        "wikidata": "Q652024"
+      },
       "sources": [
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "Pegasus gezi rehberi",
@@ -275,6 +303,10 @@
       "why": "Myra piskoposu Aziz Nikolaos adına yapılan Bizans kilisesi Orta Çağ'da bir hac durağıydı. Azizin yaşamını anlatan 12. yüzyıl duvar resimleri korunur; kemikleri 1087'de Barili tüccarlarca İtalya'ya götürüldü. Bugün anıt müze olarak gezilir.",
       "fee": "ucretli",
       "museumCard": true,
+      "ids": {
+        "osm": "way/1418062505",
+        "wikidata": "Q3671440"
+      },
       "sources": [
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "Pegasus gezi rehberi",
@@ -543,6 +575,9 @@
         "7-antalya-kabak-tatlisi"
       ],
       "why": "Atatürk Kültür Parkı'nda kıyıya bakan tepedeki köklü restoran; Akdeniz ve Türk mutfağı, zeytinyağlılar, mezeler ve odun fırınında pişen kabak tatlısı için öneriliyor. 2025 tarihli bir gezi yazısında ve Ekim 2026 tarihli bir lezzet videosunda yer aldı.",
+      "ids": {
+        "osm": "node/3569129293"
+      },
       "sources": [
         "National Geographic",
         "yemek.com",

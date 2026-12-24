@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { getSourceRegistry } from '../sources';
 import { foodLayer, formatMonths, isCentenarian, isStale, shelfLifeMonths, sourceLinks } from './derive';
+import { atlasByPlate } from './index';
 import type { AtlasFile, AtlasFood, AtlasVenue } from './types';
 
 // Uydurma, test amaçlı kayıtlar; gerçek içerik değildir.
@@ -137,6 +139,33 @@ describe('sourceLinks', () => {
     expect(sourceLinks({ sources: ['OpenStreetMap'], ids: { wikidata: 'Q1' } }, registry)).toEqual([
       { name: 'OpenStreetMap', url: 'https://www.openstreetmap.org/' },
     ]);
+  });
+
+  it('atlasın kimlikli kayıtlarında: kaynaklarında adı geçen kayıt kendi sayfasına gider, geçmeyende bağlantı yoktur', () => {
+    const registered = getSourceRegistry();
+    const records = Object.values(atlasByPlate).flatMap((file) => [
+      ...(file?.places ?? []),
+      ...(file?.foods ?? []),
+      ...(file?.venues ?? []),
+      ...(file?.buys ?? []),
+    ]);
+    const sites = [
+      { name: 'OpenStreetMap', id: 'osm', pages: 'https://www.openstreetmap.org/' },
+      { name: 'Wikidata', id: 'wikidata', pages: 'https://www.wikidata.org/wiki/' },
+    ] as const;
+    for (const { name, id, pages } of sites) {
+      const linked = { named: 0, unnamed: 0 };
+      for (const record of records) {
+        const value = record.ids?.[id];
+        if (value === undefined) continue;
+        const named = record.sources.includes(name);
+        linked[named ? 'named' : 'unnamed'] += 1;
+        const urls = sourceLinks(record, registered).flatMap(({ url }) => (url?.startsWith(pages) ? [url] : []));
+        expect(urls, record.id).toEqual(named ? [`${pages}${value}`] : []);
+      }
+      expect(linked.named).toBeGreaterThan(0);
+      expect(linked.unnamed).toBeGreaterThan(0);
+    }
   });
 
   it('kütükte adresi olmayan ya da kütükte bulunmayan adın bağlantısı yoktur', () => {

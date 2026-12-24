@@ -21,6 +21,9 @@
       "why": "2018'de gar yakınındaki üç katlı yeni binasına taşınan müzenin bir katı, 1960'larda Güre yakınındaki Lidya tümülüslerinden kaçırılıp 1993'te geri getirilen Karun Hazinesi'ne ayrılır; en bilinen parçası kanatlı denizatı broşudur.",
       "fee": "ucretli",
       "museumCard": true,
+      "ids": {
+        "osm": "way/1038716853"
+      },
       "sources": [
         "Uşak İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
@@ -72,6 +75,10 @@
       "lat": 38.67955,
       "lon": 29.40497,
       "why": "Germiyanoğulları döneminden kalan, beş kubbeli son cemaat yeri ve büyük kubbeli harimiyle şehrin en eski camilerinden. Avludaki çeşmenin kitabesi 1419 tarihlidir; yapı 19. yüzyılda Osmanlı üslubunda yenilendi. Gitmeden onarım için kapalı olup olmadığına bakılmalı.",
+      "ids": {
+        "osm": "way/116016802",
+        "wikidata": "Q6048068"
+      },
       "sources": [
         "Uşak İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
@@ -89,6 +96,10 @@
       "lat": 38.67948,
       "lon": 29.40645,
       "why": "Ulu Cami'nin birkaç adım ötesindeki cami adını kırmızı tuğladan, yivli ve burmalı minaresinden alır. Kapı kitabesi 1769'daki bir onarımı gösterir; ilk yapılış tarihi bilinmiyor.",
+      "ids": {
+        "osm": "way/492793630",
+        "wikidata": "Q6051659"
+      },
       "sources": [
         "Uşak İl Kültür ve Turizm Müdürlüğü",
         "Uşak Belediyesi",
@@ -174,6 +185,10 @@
       "lat": 38.40673,
       "lon": 29.44761,
       "why": "Karayakuplu köyü yakınındaki kent, 2. yüzyıldan 6. yüzyıla kadar kadınların da din görevlisi olabildiği Montanist hareketin merkeziydi. Uzun süre aranan yeri arkeologlarca belirlendi; Bizans döneminden kayaya oyulmuş bir manastır da vardır.",
+      "ids": {
+        "osm": "node/2533821387",
+        "wikidata": "Q1293474"
+      },
       "sources": [
         "Wikipedia (en)",
         "Uşak İl Kültür ve Turizm Müdürlüğü",
@@ -191,6 +206,9 @@
       "lat": 38.49445,
       "lon": 29.65821,
       "why": "Sivaslı'nın yaklaşık 2 km güneybatısında, Selçikler köyündeki Roma kenti Bizans döneminde piskoposluk merkezi oldu. Alanda biri büyük, biri küçük iki kilisenin kalıntıları vardır.",
+      "ids": {
+        "osm": "way/1549620551"
+      },
       "sources": [
         "Uşak İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
@@ -207,6 +225,10 @@
       "lat": 38.53791,
       "lon": 29.53108,
       "why": "Hacı Bektaş-ı Veli'nin velâyetnamesinde adı geçen dervişlerden Hacım Sultan'ın türbesi 1321'de Germiyanoğlu Yakub Bey'e yaptırılmıştır; Uşak'taki bilinen en eski Bektaşi zaviyesinden günümüze kalan tek yapıdır.",
+      "ids": {
+        "osm": "node/12112277973",
+        "wikidata": "Q131391391"
+      },
       "sources": [
         "Uşak İl Kültür ve Turizm Müdürlüğü",
         "Dumlupınar Üniversitesi Sosyal Bilimler Dergisi",

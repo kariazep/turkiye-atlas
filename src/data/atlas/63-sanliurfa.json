@@ -38,6 +38,10 @@
       "lat": 37.1477,
       "lon": 38.78445,
       "why": "Söylenceye göre Hz. İbrahim'in atıldığı ateşin göle, odunların balığa dönüştüğü yer; kutsal sayılan sazan balıkları avlanmaz. Yaklaşık 150 metre uzunluğundaki gölün hemen yanında küçük Ayn-ı Zeliha gölü ve çay bahçeleri bulunur.",
+      "ids": {
+        "osm": "way/188098897",
+        "wikidata": "Q805908"
+      },
       "sources": [
         "Şanlıurfa Büyükşehir Belediyesi",
         "goturkiye.com",
@@ -55,6 +59,10 @@
       "lat": 37.14663,
       "lon": 38.78628,
       "why": "Hz. İbrahim'in doğduğuna inanılan mağaranın yanındaki cami 1523'te yapıldı; mağara ile ibadet bölümünü ayıran duvarın üzerinde minaresi yükselir. Mağaradaki suyun şifalı olduğuna inanılır; mağara camiden ayrı gezilebilir.",
+      "ids": {
+        "osm": "relation/8281200",
+        "wikidata": "Q127787105"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Madain Project",
@@ -72,6 +80,10 @@
       "lat": 37.14777,
       "lon": 38.78495,
       "why": "Rakka valisi Rıdvan Ahmed Paşa'nın 1736'da Balıklıgöl kıyısına yaptırdığı cami, revaklı avlusu, şadırvanı ve U biçimli medresesiyle gölün en çok fotoğraflanan yapısıdır; cephesi suya yansır.",
+      "ids": {
+        "osm": "way/193065801",
+        "wikidata": "Q127788002"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Madain Project",
@@ -88,6 +100,9 @@
       "lat": 37.14872,
       "lon": 38.7895,
       "why": "Urfa sancakbeyi Behram Paşa'nın 1563'te yaptırdığı revaklı han bugün de çarşının kalbidir: avlusunda çay ocakları ve tespihçiler, üst katında terziler çalışır. Bedesten, Sipahi Pazarı ve isotçular hemen yanındadır.",
+      "ids": {
+        "osm": "relation/13773181"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Haber7",
@@ -108,6 +123,10 @@
       "why": "2015'te Haleplibahçe'de açılan müze, yaklaşık MÖ 9000'e tarihlenen ve bilinen en eski insan boyutlu heykel sayılan Urfa Adamı'nı sergiler; Göbeklitepe ve çevre kazılarının buluntuları da buradadır.",
       "fee": "ucretli",
       "museumCard": true,
+      "ids": {
+        "osm": "relation/7745955",
+        "wikidata": "Q637126"
+      },
       "sources": [
         "Wikipedia (en)",
         "NTV",
@@ -126,6 +145,10 @@
       "lat": 37.15094,
       "lon": 38.78249,
       "why": "2007-2009 kazılarında çıkan Roma dönemi villa mozaikleri, 82 metre çaplı bir kubbenin altında bulundukları yerde sergilenir. Aslan ve leopar avlayan Amazon kraliçeleri ile Akhilleus'un hayatını anlatan panolar en bilinenleridir.",
+      "ids": {
+        "osm": "way/193118073",
+        "wikidata": "Q109520896"
+      },
       "sources": [
         "Kültür Envanteri",
         "Haber7",

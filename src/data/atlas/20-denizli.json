@@ -20,6 +20,10 @@
       "why": "Sıcak kaynak sularındaki kirecin çökelmesiyle oluşan bembeyaz basamaklı havuzlar yaklaşık 2,7 km boyunca yamaçtan iner. Hierapolis ile birlikte 1988'den beri UNESCO Dünya Mirası Listesi'ndedir; bazı bölümler yenilenmesi için dönüşümlü kapatılır.",
       "fee": "ucretli",
       "museumCard": true,
+      "ids": {
+        "osm": "way/15494594",
+        "wikidata": "Q123014534"
+      },
       "sources": [
         "Wikipedia (en)",
         "NTV",
@@ -40,6 +44,10 @@
       "why": "Travertenlerin üstüne Seleukoslar döneminde kurulan kaplıca kentinde yaklaşık 15.000 kişilik Roma tiyatrosu, Plutonion (Cehennem Kapısı), 1.200 kadar mezarlı nekropol ve Roma hamamındaki arkeoloji müzesi gezilir. 2024'te gece ziyareti de başlatıldı.",
       "fee": "ucretli",
       "museumCard": true,
+      "ids": {
+        "osm": "way/116720710",
+        "wikidata": "Q7428276"
+      },
       "sources": [
         "Wikipedia (en)",
         "NTV",
@@ -59,6 +67,10 @@
       "why": "MÖ 3. yüzyılda kurulan, Vahiy Kitabı'ndaki yedi kiliseden birinin bulunduğu kent. Pamukkale Üniversitesi'nin 2000'lerin başından beri süren kazılarıyla sütunlu caddeler, iki tiyatro ve agoralar ayağa kalktı; 2025'te meclis binası ortaya çıkarıldı.",
       "fee": "ucretli",
       "museumCard": true,
+      "ids": {
+        "osm": "way/145583478",
+        "wikidata": "Q849709"
+      },
       "sources": [
         "Wikipedia (en)",
         "Daily Sabah",
@@ -92,6 +104,10 @@
       "lat": 37.8182,
       "lon": 29.13539,
       "why": "Denizli-Afyon yolu üzerinde, kitabesine göre 1253'te Seyfeddin Karasungur'un yaptırdığı Selçuklu hanı. Taç kapısındaki geyik, sfenks ve aslan kabartmalarıyla bilinir; 2009-2011 onarımından sonra etkinlik ve yemek mekânı olarak kullanılıyor.",
+      "ids": {
+        "osm": "relation/2370401",
+        "wikidata": "Q6020580"
+      },
       "sources": [
         "Denizli İl Kültür ve Turizm Müdürlüğü",
         "DergiPark (Akhan makalesi)",
@@ -140,6 +156,10 @@
       "lat": 37.85587,
       "lon": 29.38574,
       "why": "Tavanı çökerek açığa çıkmış, içinde termal suyun basamaklı traverten havuzları ördüğü mağara; bu yüzden yer altındaki Pamukkale diye anılır. 2002'de turizme açıldı, 2024'te 134 bin kişi ziyaret etti. Mağaranın dışında kükürtlü bir kaynak çıkar.",
+      "ids": {
+        "osm": "way/236460665",
+        "wikidata": "Q69048047"
+      },
       "sources": [
         "NTV",
         "Denizli İl Kültür ve Turizm Müdürlüğü",
@@ -174,6 +194,10 @@
       "lon": 28.95121,
       "why": "Büyük Menderes kıyısında, Yenicekent'teki Lidya, Karya ve Frigya sınırındaki antik kent. 2012'den beri süren kazılarda tiyatro, hamamlar, 1.500 yıllık kilise, freskli villalar ve anıtsal çeşme ortaya çıkarıldı; 2025'te balık havuzlu bir villa bulundu.",
       "fee": "ucretsiz",
+      "ids": {
+        "osm": "way/183386552",
+        "wikidata": "Q117411"
+      },
       "sources": [
         "Wikipedia (en)",
         "Küre Ansiklopedi",
@@ -208,6 +232,10 @@
       "lat": 38.11963,
       "lon": 29.06103,
       "why": "Güney ilçesine yaklaşık 4 km uzaklıkta, Cindere yakınında kireçli suyun yatağında basamaklar ördüğü şelale. Tabiat anıtı olarak tescillidir ve birinci derece doğal sit alanında kalır; suyu Cindere Barajı'na akar.",
+      "ids": {
+        "osm": "node/9628704717",
+        "wikidata": "Q27876674"
+      },
       "sources": [
         "Denizli İl Kültür ve Turizm Müdürlüğü",
         "Gazete Vatan",

@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { readAtlasTexts } from './atlas-dir.ts';
 import { applyLists, RECORD_ORDER } from './lists.ts';
-import { kayseri, list, malatya, sampleAtlas, toText } from './lists-sample.testHelper.mjs';
+import { candidate, kayseri, list, malatya, sampleAtlas, toText } from './lists-sample.testHelper.mjs';
 
 const REGISTRATION = { no: 113, date: '2009-06-10', group: 'Yemekler ve çorbalar' };
 const NEW_SOURCE = 'Wikipedia (en)';
+const UNCHANGED = { errors: [], differences: [], warnings: [], files: [] };
 
 const asFiles = (lists) => lists.map((data, i) => ({ name: `liste-${i + 1}.json`, text: JSON.stringify(data) }));
 const apply = (...lists) => applyLists(sampleAtlas(), asFiles(lists));
@@ -141,7 +142,7 @@ describe('rozet ve iç içe alan', () => {
     ]);
     expect(JSON.parse(files[0].text).foods[1].registration).toEqual({ ...kayseri().foods[1].registration, no: 8 });
     const same = row({ registration: { date: '2001-02-03', no: 7 }, badges: ['turizm-koyu'] });
-    expect(applyRow(same)).toEqual({ errors: [], differences: [], files: [] });
+    expect(applyRow(same)).toEqual(UNCHANGED);
   });
 });
 
@@ -246,7 +247,7 @@ describe('silme', () => {
     );
     const atlas = [first.files[0], sampleAtlas()[1]];
     const shorter = asFiles([list([{ id: '38-ornek-kale', set: { fee: 'ucretsiz' } }])]);
-    expect(applyLists(atlas, shorter)).toEqual({ errors: [], differences: [], files: [] });
+    expect(applyLists(atlas, shorter)).toEqual(UNCHANGED);
   });
 
   it('zorunlu alan silinemez', () => {
@@ -267,7 +268,7 @@ describe('ikinci çalıştırma', () => {
     const { errors, files } = applyLists(sampleAtlas(), lists);
     expect(errors).toEqual([]);
     expect(files).toHaveLength(2);
-    expect(applyLists(files, lists)).toEqual({ errors: [], differences: [], files: [] });
+    expect(applyLists(files, lists)).toEqual(UNCHANGED);
   });
 
   it('rozetlerin kayıttaki sırası liste sırasından farklıysa dokunulmaz', () => {
@@ -275,6 +276,88 @@ describe('ikinci çalıştırma', () => {
     data.foods[1].badges = ['turizm-koyu', 'ab-tescil'];
     const lists = asFiles([list([{ id: '38-ornek-pastirma', set: { badges: ['ab-tescil'] }, addSource: false }])]);
     expect(applyLists([{ name: '38-kayseri.json', text: toText(data) }], lists).files).toEqual([]);
+  });
+});
+
+describe('kimlik adayları', () => {
+  const KALE = 'yer:38-ornek-kale';
+  const MUZE = 'yer:38-ornek-muze';
+  const applyIds = (...candidates) => applyLists(sampleAtlas(), [], candidates);
+
+  it('adı uyan, ortak olmayan adayın kimlikleri boş alana yazılır; kaynak adı eklenmez, öteki baytlar aynıdır', () => {
+    const { errors, warnings, files } = applyIds(
+      candidate(KALE, { osm: 'relation/5', wikidata: 'Q5' }),
+      candidate('mekan:38-ornek-lokanta', { osm: 'node/6' }),
+    );
+    expect(errors).toEqual([]);
+    expect(warnings).toEqual([]);
+    const expected = kayseri();
+    const withIds = ({ sources, verifiedOn, ...rest }, ids) => ({ ...rest, ids, sources, verifiedOn });
+    expected.places[0] = withIds(expected.places[0], { osm: 'relation/5', wikidata: 'Q5' });
+    expected.venues[0] = withIds(expected.venues[0], { osm: 'node/6' });
+    expect(files).toEqual([{ name: '38-kayseri.json', text: toText(expected) }]);
+  });
+
+  it.each([[{ nameMatches: false }], [{ shared: true }], [{ kapali: true }]])('%j satırı yazılmaz', (patch) => {
+    expect(applyIds(candidate(KALE, { wikidata: 'Q5', ...patch }))).toEqual(UNCHANGED);
+    // Atlasta olmayan kayıt ve ayrılan kimlik için de bir şey denmez.
+    expect(applyIds(candidate('yer:38-olmayan', patch), candidate(MUZE, patch))).toEqual(UNCHANGED);
+  });
+
+  it('elle düzeltilmiş aday da yazılır', () => {
+    expect(written(applyIds(candidate(KALE, { elle: true }))).places[0].ids).toEqual({ osm: 'way/10' });
+  });
+
+  it('kimliğin yalnızca boş alt alanı dolar', () => {
+    const { warnings, ...result } = applyIds(candidate(MUZE, { osm: 'way/1', wikidata: 'Q2' }));
+    expect(warnings).toEqual([]);
+    expect(result.differences).toEqual([
+      { file: '38-kayseri.json', target: '38-ornek-muze', field: 'ids.wikidata', list: 'Q2', atlas: undefined },
+    ]);
+    expect(written(result).places[1].ids).toEqual({ osm: 'way/1', wikidata: 'Q2' });
+  });
+
+  it('dolu alandan ayrılan aday uyarıdır: alan değişmez, ayrılık sayılmaz', () => {
+    const warning = { file: '38-kayseri.json', target: '38-ornek-muze', field: 'ids.osm', list: 'way/9', atlas: 'way/1' };
+    expect(applyIds(candidate(MUZE, { osm: 'way/9' }))).toEqual({ ...UNCHANGED, warnings: [warning] });
+    // Aynı satırın boş alanı yine dolar.
+    const { warnings, ...result } = applyIds(candidate(MUZE, { osm: 'way/9', wikidata: 'Q2' }));
+    expect(warnings).toEqual([warning]);
+    expect(written(result).places[1].ids).toEqual({ osm: 'way/1', wikidata: 'Q2' });
+  });
+
+  it('listenin yazdığı kimlik adaydan önce gelir', () => {
+    const ids = asFiles([list([{ id: '38-ornek-kale', set: { ids: { osm: 'way/5' } }, addSource: false }])]);
+    const { warnings, ...result } = applyLists(sampleAtlas(), ids, [candidate(KALE, { wikidata: 'Q5' })]);
+    expect(written(result).places[0].ids).toEqual({ osm: 'way/5', wikidata: 'Q5' });
+    expect(warnings.map(({ field, list: value }) => [field, value])).toEqual([['ids.osm', 'way/10']]);
+  });
+
+  it('updatedOn, dosyayı değiştiren adayın çekim günü olur ama geri gitmez', () => {
+    const updatedOn = (...candidates) => written(applyIds(...candidates)).updatedOn;
+    expect(updatedOn(candidate(KALE))).toBe('2026-12-21');
+    expect(updatedOn(candidate(KALE, { fetchedOn: '2026-12-23' }))).toBe('2026-12-23');
+    // Değişiklik getirmeyen aday sayılmaz.
+    expect(updatedOn(candidate(KALE), candidate(MUZE, { osm: 'way/1', fetchedOn: '2026-12-23' }))).toBe('2026-12-21');
+  });
+
+  it('atlasta olmayan kayıt ve bozuk kimlik hatadır; hiçbir dosya yazılmaz', () => {
+    const missing = applyIds(candidate('yer:38-olmayan'), candidate('38-ornek-kale'), candidate(KALE));
+    expect(missing.errors).toEqual([
+      'yer:38-olmayan kimlik adayının kaydı atlasta yok; "npm run match:osm" ile adayları yenile',
+      '38-ornek-kale kimlik adayının kaydı atlasta yok; "npm run match:osm" ile adayları yenile',
+    ]);
+    expect(missing.files).toEqual([]);
+    const broken = applyIds(candidate(KALE, { osm: 'yol/1' }));
+    expect(broken.errors.join()).toContain('(38-ornek-kale).ids.osm:');
+    expect(broken.files).toEqual([]);
+  });
+
+  it('ikinci çalıştırma hiçbir şey değiştirmez', () => {
+    const candidates = [candidate(KALE, { wikidata: 'Q5' }), candidate('yer:44-ornek-kopru', { osm: 'way/11' })];
+    const { files } = applyIds(...candidates);
+    expect(files).toHaveLength(2);
+    expect(applyLists(files, [], candidates)).toEqual(UNCHANGED);
   });
 });
 

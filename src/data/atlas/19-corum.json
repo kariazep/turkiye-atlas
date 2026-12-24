@@ -46,6 +46,10 @@
       "why": "Hattuşa'ya yaklaşık 2 km uzaklıktaki kaya oyma Hitit tapınağı. Büyük galeride tanrı ve tanrıçaların karşılıklı alayı, küçük galeride Kral IV. Tuthalya ile kılıç tanrının kabartmaları vardır; kabartmaların çoğu MÖ 13. yüzyıla tarihlenir.",
       "fee": "ucretli",
       "museumCard": true,
+      "ids": {
+        "osm": "node/610607807",
+        "wikidata": "Q529923"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı",
         "Wikipedia (en)",
@@ -66,6 +70,10 @@
       "why": "Kalkolitikten Frig dönemine uzanan katmanları olan höyükte kabartmalı kuleleriyle Sfenksli Kapı ve Erken Tunç Çağı'ndan 13 kral mezarı bulundu. Kazılar 1935'te Türk arkeologlarca başladı; alanın yanında bir müze vardır.",
       "fee": "ucretli",
       "museumCard": true,
+      "ids": {
+        "osm": "way/171691586",
+        "wikidata": "Q558861"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı",
         "Çorum İl Kültür ve Turizm Müdürlüğü",
@@ -84,6 +92,10 @@
       "lat": 40.25401,
       "lon": 35.23737,
       "why": "Ortaköy'ün yaklaşık 3 km güneybatısındaki Hitit kenti bir dönem başkent işlevi gördü. 1990'dan beri süren kazılarda yaklaşık 4.000 çivi yazılı tablet ve parça çıktı; 2024 araştırmalarında işlevi henüz çözülmemiş anıtsal bir yapı bulundu.",
+      "ids": {
+        "osm": "way/242232762",
+        "wikidata": "Q3620"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Hürriyet Daily News",
@@ -103,6 +115,10 @@
       "why": "1968'de kurulan müzede Kalkolitikten Osmanlı'ya uzanan buluntular sırayla sergilenir. Alacahöyük kral mezarlarının güneş kursları, Boğazköy tabletleri, MÖ 16. yüzyıldan kabartmalı Hüseyindede vazosu ve Hitit kraliyet mühür baskıları öne çıkar.",
       "fee": "ucretli",
       "museumCard": true,
+      "ids": {
+        "osm": "way/100647354",
+        "wikidata": "Q637119"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Türkiye Müzeleri (turkishmuseums.com)",
@@ -137,6 +153,10 @@
       "lat": 40.55125,
       "lon": 34.95261,
       "why": "Selçuklu döneminde kurulan cami depremlerden sonra birkaç kez yeniden yapıldı; bugünkü tek kubbeli hâli 1810'da tamamlandı. 1306 tarihli abanoz minberi depremlerden sağlam çıktı. 2022-2024 onarımından sonra Mart 2024'te yeniden açıldı.",
+      "ids": {
+        "osm": "way/100653142",
+        "wikidata": "Q61072563"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Çorum İl Kültür ve Turizm Müdürlüğü",
@@ -154,6 +174,10 @@
       "lat": 40.54954,
       "lon": 34.95288,
       "why": "Ahşap karkaslı, taş döşeli avlulu 19. yüzyıl hanı 1914 yangınından sonra yeniden yapıldı. Belediyenin 2022'de bitirdiği onarımdan sonra üst katta Çorum Şehir Müzesi, alt katta yöresel yemek lokantası ve kahvehane bulunuyor.",
+      "ids": {
+        "osm": "way/1367377749",
+        "wikidata": "Q118957855"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Çorum İl Kültür ve Turizm Müdürlüğü",
@@ -171,6 +195,10 @@
       "lat": 40.73584,
       "lon": 34.47383,
       "why": "Üç yanı sarp bir kayanın üstündeki kalenin güney yamacında, sütunlu girişleri ve hayvan figürleriyle dört kaya mezarı sıralanır. Mezarlar Paflagonya ya da Roma dönemine tarihlenir ve ilçenin birçok yerinden görülür.",
+      "ids": {
+        "osm": "way/283437503",
+        "wikidata": "Q131901887"
+      },
       "sources": [
         "Çorum İl Kültür ve Turizm Müdürlüğü",
         "Küre Ansiklopedi",
@@ -188,6 +216,10 @@
       "lat": 40.97025,
       "lon": 34.8006,
       "why": "II. Bayezid döneminde 1484-1489 arasında Kızılırmak üzerine yapılan yaklaşık 250 m uzunluğundaki taş köprünün 19 sivri kemeri var; bir bölümü alüvyon altında kaldığı için 15'i görülür. 2014-2017 onarımında gece ışıklandırması eklendi.",
+      "ids": {
+        "osm": "node/11154438778",
+        "wikidata": "Q55616233"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Wikipedia (en)",
@@ -220,6 +252,9 @@
       "lat": 40.69125,
       "lon": 34.8119,
       "why": "Çorum-Laçin yolunda, şehre yaklaşık 20 km uzaklıktaki 387 hektarlık çam ormanı 1984'te tabiat parkı olarak korumaya alındı. Yürüyüş yolları, piknik ve oyun alanları bulunur.",
+      "ids": {
+        "osm": "way/158755522"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı",
         "Küre Ansiklopedi",

@@ -20,6 +20,9 @@
       "lat": 40.9915,
       "lon": 37.85923,
       "why": "Kentin hemen üstündeki yaklaşık 500 metrelik tepeye 2012'de açılan 2,35 km'lik teleferikle ya da karayoluyla çıkılır. Şehri ve kıyıyı tepeden gösteren seyir alanı, yöresel ürün tezgâhları ve yamaç paraşütü kalkış noktasıyla bilinir.",
+      "ids": {
+        "osm": "node/5332999824"
+      },
       "sources": [
         "Wikipedia (en)",
         "memurlar.net",
@@ -56,6 +59,10 @@
       "lat": 40.99196,
       "lon": 37.87519,
       "why": "Ortodoks Rumların 1853'te deniz kıyısında yaptığı kilise 1937-1977 arasında cezaevi olarak kullanıldı. Bakanlığın onarımından sonra 2000'de kültür merkezi olarak açıldı; sergi ve konser gibi etkinliklere ev sahipliği yapıyor.",
+      "ids": {
+        "osm": "way/421947936",
+        "wikidata": "Q25474761"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Pontos World",
@@ -73,6 +80,9 @@
       "lat": 40.90229,
       "lon": 37.91588,
       "why": "Kente yaklaşık 13 km uzaklıktaki tepe kalesi VI. Mithridates dönemine tarihlenir. 2010'da başlayan kazılarda yaklaşık 2.100 yıllık, oturur biçimde mermer bir Kibele heykeli ve binlerce eser bulundu; çevresinde yürüyüş yolları ve seyir terasları var. Gitmeden açık mı bakılmalı.",
+      "ids": {
+        "osm": "way/242182072"
+      },
       "sources": [
         "CNN Türk",
         "Milliyet",
@@ -90,6 +100,9 @@
       "lat": 41.13523,
       "lon": 37.68256,
       "why": "Adını Argonotların önderi Yason'dan alan burun, eski çağda denizcileri koruduğuna inanılan bir tapınağın yeri sayılır. Deniz fenerinin yanındaki 1868-1869 tarihli Rum kilisesi onarılıp ziyarete açıldı; alan arkeolojik ve doğal sit.",
+      "ids": {
+        "osm": "node/5329589607"
+      },
       "sources": [
         "Wikipedia (en)",
         "Habertürk",
@@ -109,6 +122,9 @@
       "lat": 40.62693,
       "lon": 37.96297,
       "why": "Ordu merkezine yaklaşık 54 km uzaklıkta, 1.850-2.000 metre yükseltideki yayla; 2017'de açılan kayak merkezi denize en yakın kayak merkezlerinden biri olarak tanıtılır. Yazın yayla gezisi ve yaz kızağı, kışın kayak ve kızak için gidilir.",
+      "ids": {
+        "osm": "node/12670836511"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "DHA",
@@ -128,6 +144,9 @@
       "lat": 41.09713,
       "lon": 37.24013,
       "why": "Ünye-Niksar yolu üzerinde yaklaşık 300 metrelik kayalık tepedeki kalenin Pontus Kralı II. Mithridates dönemine uzandığı kabul edilir. Girişteki kaya mezarı ve 2025'teki onarımdan sonra raylı vagonla gezilen 234 metrelik eğimli tünel görülür.",
+      "ids": {
+        "osm": "node/5765684754"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Gazete Vatan",
@@ -161,6 +180,10 @@
       "lat": 41.03669,
       "lon": 37.59157,
       "why": "Bolaman'da denize uzanan kayalık burundaki kale kalıntısının içinde 18. yüzyılda yapılmış iki katlı ahşap bir konak ve bitişiğinde şapel bulunur. Konak 2025'te kent müzesine dönüştürülmek üzere yeniden onarıma alındı. Onarım bitti mi, gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/813552549",
+        "wikidata": "Q4938906"
+      },
       "sources": [
         "Wikipedia (en)",
         "Gazete Vatan",
@@ -178,6 +201,10 @@
       "lat": 40.97282,
       "lon": 37.50355,
       "why": "Fatsa-Aybastı yolu üzerinde, ilçeye yaklaşık 10 km uzaklıkta heyelanla oluşmuş, ortasında küçük bir adacık bulunan doğal sit gölü. 2024'teki düzenlemeden sonra çevresinde yürüyüş ve piknik yapılıyor; 2025'in ilk dokuz ayında yaklaşık 200 bin kişi geldi.",
+      "ids": {
+        "osm": "way/83034147",
+        "wikidata": "Q6043333"
+      },
       "sources": [
         "CNN Türk",
         "Habertürk",
@@ -197,6 +224,9 @@
       "lat": 40.62659,
       "lon": 37.29823,
       "why": "Aybastı'ya yaklaşık 17 km uzaklıkta, 1.500 metre dolayındaki yayla, çayırlar arasında kıvrılarak akan derenin menderesleriyle bilinir. Her temmuz burada yapılan yağlı güreş ve kültür festivali 2025'te 917. kez düzenlendi.",
+      "ids": {
+        "osm": "node/1819903937"
+      },
       "sources": [
         "NTV",
         "CNN Türk",
@@ -214,6 +244,9 @@
       "lat": 40.63026,
       "lon": 37.54579,
       "why": "Gölköy'e yaklaşık 15-17 km uzaklıkta, 1.200 metre yükseltide ormanla çevrili göl; Türkiye'nin 36. tabiat parkıdır. Sonbaharda yaprak renkleriyle kalabalıklaşır; 2023'ün ilk on ayında 300 bini aşkın kişi ziyaret etti.",
+      "ids": {
+        "osm": "way/224616801"
+      },
       "sources": [
         "CNN Türk",
         "Sözcü",
@@ -350,7 +383,7 @@
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "24 Saat Gazetesi",
-        "YÖK Açık Bilim"
+        "Akademik Ziraat Dergisi (İslam ve Çayan, 2019)"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -459,6 +492,9 @@
         "52-ordu-pidesi"
       ],
       "why": "1967'de açılan, bugün dördüncü kuşağın işlettiği pideci; taş fırında kıymalı pidesiyle 2026 Kültür Yolu Festivali yazılarında ve Ordu pide rehberlerinde öne çıkıyor.",
+      "ids": {
+        "osm": "node/7185063762"
+      },
       "sources": [
         "İstiklal",
         "yemek.com",

@@ -20,6 +20,9 @@
       "lat": 41.31919,
       "lon": 36.32355,
       "why": "Kentin kuzeybatısındaki tepede Helenistik döneme tarihlenen iki tümülüs ve boyalı mezar odaları gezilir; 1995'te yol yapımında çıkan altın takılar Samsun Müzesi'nde. Batıpark'tan 320 metrelik teleferikle çıkılır, bazı mezar odaları göçük riski yüzünden kapalı.",
+      "ids": {
+        "osm": "node/4261615588"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Wikipedia (en)",
@@ -72,6 +75,10 @@
       "lon": 36.33239,
       "why": "1902'de otel olarak yapılan binada Mustafa Kemal ve arkadaşları 19 Mayıs 1919'da karaya çıktıktan sonra altı gün kaldı. Atatürk sonraki ziyaretlerinde de burada konakladı; yapı bugün müze olarak gezilir.",
       "fee": "ucretsiz",
+      "ids": {
+        "osm": "way/497867612",
+        "wikidata": "Q6099676"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı",
         "Kültür Envanteri",
@@ -91,6 +98,9 @@
       "why": "Mart 2023'te Fuar Caddesi'ndeki yeni binasında açılan müzede en çok ilgi gören bölüm, Amisos'ta bir mezar odasında bulunan Helenistik altın takılar. Tunç Çağı'ndan ameliyat izli kafatasları ve ayrı bir etnografya bölümü de var.",
       "fee": "ucretli",
       "museumCard": true,
+      "ids": {
+        "osm": "way/1340524257"
+      },
       "sources": [
         "Türkiye Müzeleri (turkishmuseums.com)",
         "Hürriyet Daily News",
@@ -126,6 +136,10 @@
       "lat": 41.19812,
       "lon": 36.74322,
       "why": "Hasbahçe'deki mezarlık içindeki ahşap cami, ağaç örneklerine göre 1206 dolayında yapıldı. Karaağaç, dişbudak ve kestane kalaslar çivisiz, birbirine geçme tekniğiyle kurulmuş; Selçuklu döneminden ayakta kalan seyrek ahşap yapılardandır.",
+      "ids": {
+        "osm": "way/280420044",
+        "wikidata": "Q19611362"
+      },
       "sources": [
         "NTV",
         "Wikipedia (en)",
@@ -142,6 +156,9 @@
       "lat": 41.27079,
       "lon": 35.40571,
       "why": "Kızılırmak üzerindeki Altınkaya Baraj Gölü'nü bölen kanyonun duvarları yaklaşık 340 metre yükselir. Türkmen Köyü ve Vezirsuyu Tabiat Parkı'ndan kalkan teknelerle gezilir; 2024 yazında yaklaşık 100 bin ziyaretçi geldi.",
+      "ids": {
+        "osm": "node/7775637586"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "İstiklal",
@@ -158,6 +175,10 @@
       "lat": 40.90649,
       "lon": 36.01462,
       "why": "İlçe merkezine yakın, yaklaşık 900 metre yükseltideki göl, yüzen sazlık adacıklarıyla ve göçmen kuşların konakladığı bir alan olmasıyla bilinir. Son yıllarda kuraklık yüzünden suyu çok azaldı; gitmeden su durumuna bakılmalı.",
+      "ids": {
+        "osm": "relation/4015031",
+        "wikidata": "Q6587092"
+      },
       "sources": [
         "NTV",
         "Ondokuz Mayıs Üniversitesi",
@@ -189,6 +210,9 @@
       "lat": 41.20472,
       "lon": 36.46171,
       "why": "1940'larda başlayan kazılarda mağara ve kaya sığınaklarında Paleolitik'ten Erken Tunç Çağı'na uzanan yaşam izleri bulundu. Mağaralara ahşap yürüyüş yollarıyla çıkılır; buluntuların kopyaları 2014'te açılan müze evde sergilenir.",
+      "ids": {
+        "osm": "node/1937990960"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "İstiklal",
@@ -206,6 +230,10 @@
       "lat": 41.30063,
       "lon": 36.92262,
       "why": "Terme'de denize çok yakın, yaklaşık 19 km²lik sığ kıyı gölü sazlık ve bataklıklarla çevrilidir. Akgöl ile birlikte yaban hayatı geliştirme sahası olan alan kuş göç yolu üzerindedir; gün batımı manzarasıyla da bilinir.",
+      "ids": {
+        "osm": "way/1168275944",
+        "wikidata": "Q20470550"
+      },
       "sources": [
         "Wikipedia (en)",
         "Bengütürk",
@@ -499,6 +527,9 @@
         "55-cakalli-menemeni"
       ],
       "why": "Çakallı yöresindeki menemencilerin en eskilerinden ve en bilinenlerinden sayılan yol üstü lokanta; menemeni bakır tavada sade ya da sucuklu, kavurmalı, pastırmalı olarak sunuyor, kuymak ve pişi de var.",
+      "ids": {
+        "osm": "way/504037781"
+      },
       "sources": [
         "Haber Gazetesi",
         "yemek.com",

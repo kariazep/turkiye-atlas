@@ -35,6 +35,10 @@
       "lat": 37.30762,
       "lon": 40.71998,
       "why": "Artuklu döneminde başlanıp Akkoyunlu Sultan Kasım zamanında 15. yüzyılda bitirilen medresenin avlusundaki havuz ve su yolu, yaygın anlatıya göre doğumdan ölüme insan ömrünü simgeler. 2020'den beri Mardin Artuklu Üniversitesi'nin bazı dersleri de burada yapılıyor.",
+      "ids": {
+        "osm": "relation/5694256",
+        "wikidata": "Q6051874"
+      },
       "sources": [
         "Mardin İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
@@ -54,6 +58,10 @@
       "lat": 37.31266,
       "lon": 40.7393,
       "why": "Eski çarşının içindeki 12. yüzyıl Artuklu camisinin minare kaidesinde 1176 tarihli kitabe bulunur; dilimli kubbesi şehrin simgelerindendir. Bugünkü tek minare 1888-1889'da yeniden yapıldı; cami ibadete açıktır.",
+      "ids": {
+        "osm": "way/377249224",
+        "wikidata": "Q65220334"
+      },
       "sources": [
         "Mardin İl Kültür ve Turizm Müdürlüğü",
         "Archnet",
@@ -109,6 +117,10 @@
       "why": "1895'te Süryani Katolik Patrikhanesi olarak yapılan üç katlı taş binada 2000'den beri açık olan müzede bölge kazılarının buluntuları, mozaikler ve Kızıltepe'nin Sürekli köyünde bulunan 9-14. yüzyıl altın ve gümüş eşyası sergilenir.",
       "fee": "ucretli",
       "museumCard": true,
+      "ids": {
+        "osm": "node/11980754538",
+        "wikidata": "Q28136311"
+      },
       "sources": [
         "Mardin İl Kültür ve Turizm Müdürlüğü",
         "Küre Ansiklopedi",
@@ -467,6 +479,9 @@
         "47-kibe"
       ],
       "why": "Eski Mardin'de ana cadde üzerindeki tarihî konakta hizmet veren lokanta; 2025-2026 tarihli rehberlerde kaburga dolması, haşlanmış içli köfte ve kibe gibi yöresel yemekleriyle öneriliyor.",
+      "ids": {
+        "osm": "node/4898005721"
+      },
       "sources": [
         "yemek.com",
         "oggusto",
@@ -488,6 +503,9 @@
         "47-harire"
       ],
       "why": "Eski Mardin'deki lokanta alluciye, harire ve önceden sipariş edilen (en az dört kişilik) kaburga dolmasıyla 2025-2026 tarihli rehberlerde anılıyor.",
+      "ids": {
+        "osm": "node/4450738389"
+      },
       "sources": [
         "yemek.com",
         "oggusto",
@@ -507,6 +525,9 @@
         "47-mardin-kebabi"
       ],
       "why": "Yeni şehirdeki dükkân, sade, acılı, fıstıklı, cevizli ve sarımsaklı çeşitleriyle Mardin kebabı için 2025-2026 tarihli rehberlerde öneriliyor.",
+      "ids": {
+        "osm": "node/8648589017"
+      },
       "sources": [
         "oggusto",
         "enuygun",
@@ -569,6 +590,9 @@
         "47-kaburga-dolmasi"
       ],
       "why": "Midyat'ın Estel bölgesindeki lokanta sembusek, Mardin kebabı, içli köfte ve kaburga dolması için 2026 tarihli rehberlerde öneriliyor.",
+      "ids": {
+        "osm": "node/4398917894"
+      },
       "sources": [
         "yemek.com",
         "oggusto",

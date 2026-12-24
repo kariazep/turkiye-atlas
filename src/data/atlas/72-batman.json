@@ -20,6 +20,10 @@
       "why": "Dicle'ye bakan yüksek kaya kütlesinin üstündeki kalede Ulu Cami ve Büyük Saray kalıntıları bulunur. 2012'den beri kapalı olan kale 2021'de yeniden açıldı; 2025 sonunda yamaçtaki 10 kaya oyma mağara onarılıp gezilir hâle getirildi.",
       "fee": "ucretli",
       "museumCard": true,
+      "ids": {
+        "osm": "node/2455148438",
+        "wikidata": "Q131901864"
+      },
       "sources": [
         "NTV",
         "DHA",
@@ -58,6 +62,10 @@
       "lat": 37.72499,
       "lon": 41.42267,
       "why": "Uzun Hasan'ın 1473 Otlukbeli Savaşı'nda ölen oğlu Zeynel Bey için yapılan, dışı yuvarlak, içi sekizgen, sırlı tuğla ve çinili kümbet. Orta Asya geleneğindeki planıyla Anadolu'da eşsiz sayılır; 1.100 tonluk yapı 2017'de yeni yerine taşındı.",
+      "ids": {
+        "osm": "way/620821090",
+        "wikidata": "Q31192398"
+      },
       "sources": [
         "NTV",
         "CNN Türk",
@@ -76,6 +84,10 @@
       "lat": 37.72643,
       "lon": 41.42649,
       "why": "Eyyubi meliki Süleyman'ın 1409'da yaptırdığı caminin taş bezemeli minaresi önce, 1.700 tonluk gövdesi Aralık 2019'da yaklaşık 3 km taşınarak Kültür Parkı'na yerleştirildi; eski kentten taşınan son eser oldu.",
+      "ids": {
+        "osm": "way/756844219",
+        "wikidata": "Q127642986"
+      },
       "sources": [
         "CNN Türk",
         "Küre Ansiklopedi",
@@ -129,6 +141,9 @@
       "lon": 41.2813,
       "why": "Kıra Dağı eteğindeki Ayrancı köyünde Süryanilerin 5. yüzyılda kurduğu iki katlı manastır, üç etaplık onarımın ardından Haziran 2025'te törenle ziyarete açıldı.",
       "fee": "ucretsiz",
+      "ids": {
+        "osm": "way/397273297"
+      },
       "sources": [
         "TRT Haber",
         "etstur Let's Go",
@@ -165,6 +180,10 @@
       "lat": 38.19356,
       "lon": 41.49047,
       "why": "Yapım tarihi bilinmeyen cami 1705'te Garzan aşiretinden İbrahim Bey'in onarımıyla bugünkü hâlini aldı. Geometrik motifli, kitabe kuşaklı minaresi ve iki ayrı merdiveni ilgi çeker.",
+      "ids": {
+        "osm": "way/688092756",
+        "wikidata": "Q132134132"
+      },
       "sources": [
         "Haber7",
         "etstur Let's Go",
@@ -182,6 +201,9 @@
       "lat": 37.60468,
       "lon": 41.56731,
       "why": "Gercüş'ün Vergili (Becirman) köyündeki türbe, Hz. Muhammed'in soyundan geldiği kabul edilen Seyyid Bilal'e atfedilir; ilçenin başlıca inanç turizmi noktasıdır ve eylülde anma düzenlenir.",
+      "ids": {
+        "osm": "way/93869280"
+      },
       "sources": [
         "etstur Let's Go",
         "Küre Ansiklopedi",
@@ -198,6 +220,9 @@
       "lat": 37.5769,
       "lon": 41.34575,
       "why": "Gercüş'e yaklaşık 8 km uzaklıktaki sulama göletinin kıyısı mesire alanı olarak düzenlendi; piknik, yürüyüş ve balık tutmak için gidilir, ilkbaharda çevresi yeşillenir.",
+      "ids": {
+        "osm": "way/172270097"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Yeni Bakış Haber",
