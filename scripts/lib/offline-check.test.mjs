@@ -37,7 +37,7 @@ describe('findUrls ve allowedUrlReason', () => {
     expect(allowedUrlReason(ISSUE_URL)).toMatch(/Hata bildir/);
   });
 
-  it("GitHub'da yalnızca bildirim açma adresi geçer", () => {
+  it("GitHub'da bildirim açma adresinin benzerleri ve deponun başka sayfaları geçmez", () => {
     for (const url of [
       'https://github.com/',
       'https://github.com/kariazep/turkiye-atlas',
@@ -113,6 +113,45 @@ describe('Wikidata ve OpenStreetMap bağlantıları', () => {
     expect(source(`${WIKI}\${wikidata}`)).toEqual([]);
     expect(source(`${OSM}\${osm}`)).toEqual([]);
     expect(source(`${OSM}export/\${osm}`)).toHaveLength(1);
+  });
+});
+
+describe('sürüm sayfasının adresi', () => {
+  const LATEST = 'https://github.com/kariazep/turkiye-atlas/releases/latest';
+  const found = (js) => violations(checkBuiltFile('dist/assets/a.js', js).findings).map((item) => item.value);
+
+  it('tek başına bir dizgiyken gerekçesiyle geçer', () => {
+    for (const quote of ['"', "'", '`']) {
+      const { findings } = checkBuiltFile('dist/assets/a.js', `const n=${quote}${LATEST}${quote};`);
+      expect(findings).toHaveLength(1);
+      expect(findings[0]).toMatchObject({ value: LATEST, violation: false, reason: expect.stringMatching(/Yeni sürüme bak/) });
+    }
+    expect(violations(checkSourceFile('src/lib/release.ts', `const URL = '${LATEST}';`))).toEqual([]);
+  });
+
+  it.each([
+    `"${LATEST}/"`,
+    `"${LATEST}/download/atlas.apk"`,
+    `"${LATEST}?v=1.18.0"`,
+    `"${LATEST}#a"`,
+    `"${LATEST}.kotu.com"`,
+    `"${LATEST}er"`,
+    `"${LATEST} "`,
+    `\`${LATEST}/\${v}\``,
+    `\`${LATEST}?v=\${v}\``,
+    `"<a href=${LATEST}>"`,
+    '"https://github.com/kariazep/turkiye-atlas/releases"',
+    '"https://github.com/kariazep/turkiye-atlas/releases/download/v1/atlas.apk"',
+    '"https://github.com/baska/depo/releases/latest"',
+    '"https://api.github.com/repos/kariazep/turkiye-atlas/releases/latest"',
+    '"http://github.com/kariazep/turkiye-atlas/releases/latest"',
+  ])('devamı olan ya da benzeyen adres ihlaldir: %s', (js) => {
+    expect(found(js)).toHaveLength(1);
+    expect(violations(checkSourceFile('src/a.ts', js))).toHaveLength(1);
+  });
+
+  it('dizgi bilgisi olmadan geçmez', () => {
+    expect(allowedUrlReason(LATEST)).toBeNull();
   });
 });
 

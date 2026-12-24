@@ -18,7 +18,7 @@ import { SettingsScreen } from './SettingsScreen';
 
 // Sorular ve yanıtlar, birebir.
 const FAQ: [question: string, answer: string][] = [
-  ['İnternet olmadan çalışır mı?', 'Evet. Atlasın tamamı, içindeki haritalar da telefondadır; yalnızca Google Haritalar, yol tarifi, kaynak bağlantıları ve “Hata bildir” İnternet ister.'],
+  ['İnternet olmadan çalışır mı?', 'Evet. Atlasın tamamı, içindeki haritalar da telefondadır; yalnızca dışarı açılan bağlantılar İnternet ister: Google Haritalar, yol tarifi, “Başka harita uygulamasında aç”, kaynak ve kayıt bağlantıları, “Hata bildir” ve “Yeni sürüme bak”.'],
   ['Kayıtlarım nerede duruyor?', 'Yalnızca bu telefonda, uygulamanın kendi klasöründe. Hiçbir yere gönderilmez; Google yedeğine de girmez.'],
   ['Telefon değiştirirsem ne olur?', "Önce Ayarlar'dan yedek al ve dosyayı Drive'a ya da Dosyalar'a kaydet; yeni telefonda “Geri yükle” ile aç."],
   [
@@ -85,7 +85,18 @@ const FAQ: [question: string, answer: string][] = [
   ],
   ['Bir bilgi yanlışsa ne yaparım?', 'Kayıt sayfasının altındaki “Hata bildir”e dokun; bildirim için GitHub hesabı gerekir.'],
   ['Koyu tema ve yazı boyu nereden değişir?', "Ayarlar'daki GÖRÜNÜM bölümünden."],
-  ['Yeni sürümü nasıl kurarım?', 'Yeni APK dosyasını indir ve “Güncelle”ye dokun; kayıtların yerinde kalır.'],
+  [
+    'Widget neden hemen değişmedi?',
+    'Widget uygulamayı açınca hemen yenilenir. Uygulama kapalıyken yaklaşık üç saatte bir kendini yeniler; gün değişince yeni kaydın görünmesi bu yüzden birkaç saat sürebilir. Beklemek istemezsen uygulamayı aç.',
+  ],
+  [
+    'Yeni sürümü nasıl kurarım?',
+    "Ayarlar'ın sonundaki “Yeni sürüme bak” sürüm sayfasını tarayıcıda açar. Oradan yeni APK dosyasını indir ve “Güncelle”ye dokun; kayıtların yerinde kalır.",
+  ],
+  [
+    'Telefonum güncellemeyi engellerse ne yapayım?',
+    "Uygulamayı silme, kayıtların da silinir. Önce Ayarlar'dan yedek al, sonra çıkan uyarıyı ekran görüntüsüyle bildir. Nedeni Android'in 2027'de başlayan kurulum kuralı olabilir; Türkiye için gün açıklanmadı. Ayrıntısı kılavuzun “Kurma ve güncelleme” bölümünde.",
+  ],
 ];
 
 const textOf = (markup: string) =>
