@@ -1700,6 +1700,10 @@ export const strings = {
         name: 'Wikidata',
         text: "Haritalardaki il merkezlerinin koordinatı; Yol üstü'nün güzergâhı bu noktalardan geçer. CC0 1.0.",
       },
+      {
+        name: 'Meteoroloji Genel Müdürlüğü',
+        text: 'İllerin “Ne zaman gidilir” ayları; kurumun il istatistik sayfalarındaki aylık ortalama en yüksek sıcaklık ve yağışlı gün sayısından çıkarıldı.',
+      },
     ],
     contentLabel: 'İÇERİK',
     content: [

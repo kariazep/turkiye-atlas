@@ -406,7 +406,24 @@ describe('Kaynaklar ekranı', () => {
     for (const name of [openInMaps, directions, openInOtherMap, strings.itinerary.openInMaps]) {
       expect(content).toContain(`“${name}”`);
     }
-    expect(strings.sources.data.map(({ name }) => name)).toEqual(['Natural Earth', 'OpenStreetMap', 'Wikidata']);
+    expect(strings.sources.data.map(({ name }) => name)).toEqual([
+      'Natural Earth',
+      'OpenStreetMap',
+      'Wikidata',
+      'Meteoroloji Genel Müdürlüğü',
+    ]);
+  });
+
+  it('illerin aylarının kaynağını söyler; il dosyasının kaynak alanı olmadığı için adı NOTICE.md ile bu ekrandadır', () => {
+    const notice = Object.values(import.meta.glob<string>('/NOTICE.md', { query: '?raw', import: 'default', eager: true }))[0];
+    const name = 'Meteoroloji Genel Müdürlüğü';
+    const text = strings.sources.data.find((item) => item.name === name)?.text ?? '';
+    expect(text).toMatch(/“Ne zaman gidilir” ayları.*ortalama en yüksek sıcaklık ve yağışlı gün sayısından çıkarıldı/);
+    expect(main).toContain(`>${name}</h2>`);
+    expect(main).toContain(esc(text));
+    // İki yerde de yapılan iş aynı sözle yazar.
+    const derived = text.slice(text.indexOf('kurumun'), -1);
+    expect(notice).toMatch(new RegExp(`- \\*\\*${name}:\\*\\* [^\\n]*“Ne zaman gidilir”[^\\n]*${derived}`));
   });
 
   it('Yol üstü\'nün dayandığı veriyi söyler: il merkezleri Wikidata\'dan, il komşulukları Natural Earth çiziminden', () => {

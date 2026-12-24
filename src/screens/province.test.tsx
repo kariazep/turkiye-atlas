@@ -1,5 +1,6 @@
 // F10-06: il sayfasının başı ve "Ne alınır" bölümü (tasarım 8.2). Elazığ (23) gerçek verisiyle, yeni alanları
-// taşımayan il ise alanları atılmış İstanbul (34) ile denenir; öteki illere içerik eklenmesi testleri kırmaz.
+// taşımayan il alanları atılmış İstanbul (34), yalnızca "Ne zaman gidilir" yazılan il Malatya (44) ile denenir; öteki
+// illere içerik eklenmesi testleri kırmaz.
 import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -18,23 +19,35 @@ import { searchAtlas } from '../lib/searchCore';
 import { DEFAULT_ATLAS_FILTERS } from '../lib/searchFilters';
 import { SearchProvider, createSearchStore } from '../lib/searchState';
 import { strings } from '../strings';
+import { headingProblems, parseMarkup, textProblems, widthProblems } from './a11yRules.testHelper';
 import { JournalScreen } from './JournalScreen';
 import { ProvinceScreen, SectionList } from './ProvinceScreen';
 import { SearchScreen } from './SearchScreen';
 
+// Aylar listesinin en uzun metni.
+const WHEN_TO_GO = vi.hoisted(
+  () => 'Nisan, mayıs, haziran, eylül ve ekim gezmek için ılımandır. Nisan ve mayısta sık sık yağmur yağar; temmuz ve ağustos sıcak geçer.',
+);
+
 vi.mock('../data/atlas/index.ts', async (importOriginal) => {
   const original = await importOriginal<typeof import('../data/atlas/index.ts')>();
-  const bare = { ...original.atlasByPlate[34], contentLevel: 1 as const };
-  delete bare.tagline;
-  delete bare.intro;
-  delete bare.whenToGo;
-  delete bare.bestMonths;
-  delete bare.buys;
-  return { ...original, atlasByPlate: Object.freeze({ ...original.atlasByPlate, 34: bare }) };
+  const bareFile = (plate: number) => {
+    const bare = { ...original.atlasByPlate[plate], contentLevel: 1 as const };
+    delete bare.tagline;
+    delete bare.intro;
+    delete bare.whenToGo;
+    delete bare.bestMonths;
+    delete bare.buys;
+    delete bare.badges;
+    return bare;
+  };
+  const monthsOnly = { ...bareFile(44), whenToGo: WHEN_TO_GO, bestMonths: [4, 5, 6, 9, 10] };
+  return { ...original, atlasByPlate: Object.freeze({ ...original.atlasByPlate, 34: bareFile(34), 44: monthsOnly }) };
 });
 
 const elazig = provinces[22] as Province;
 const istanbul = provinces[33] as Province;
+const malatya = provinces[43] as Province;
 const atlas = getAtlas(23, atlasByPlate) as AtlasFile;
 const buys = atlas.buys as AtlasBuy[];
 
@@ -103,6 +116,20 @@ describe('ölçüt 1: il sayfasının başı', () => {
     expect(markup).not.toContain('text-hook');
     expect(markup).not.toContain('Ne zaman gidilir');
     expect(tabs(markup).map((tab) => tab.name)).toEqual(['Gezilecek', 'Lezzetler', 'Mekânlar']);
+  });
+
+  it('yalnızca "Ne zaman gidilir" yazılan ilde satır ilerleme ile sekmelerin arasında tek başınadır; boş parça çizilmez, metin kesilmez', () => {
+    const markup = renderProvince(malatya);
+    // Kapak cümlesinin yeri boş kalmaz: addan hemen sonra ilerleme satırı gelir.
+    expect(markup).toMatch(/<\/h1><p class="font-sans text-body text-ink-muted">Gezilen /);
+    expect(markup).not.toContain('text-hook');
+    const [, box, line] = /<\/header><div class="([^"]*)">(.*?)<\/div><div aria-hidden="true"><\/div><nav /.exec(markup) ?? [];
+    expect(line).toBe(`<p>${esc(`Ne zaman gidilir: ${WHEN_TO_GO}`)}</p>`);
+    expect(box.split(' ')).toEqual(expect.arrayContaining(['px-margin', 'pb-5', 'text-body', 'text-ink']));
+    // Uzun metin alt satıra geçer.
+    expect(box.split(' ').filter((name) => /^(truncate|line-clamp|whitespace|overflow|h-|max-h-)/.test(name))).toEqual([]);
+    const root = parseMarkup(markup);
+    expect([...widthProblems(root), ...textProblems(root), ...headingProblems(root)]).toEqual([]);
   });
 
   it('verisi olan ilde kapak cümlesi adın, giriş ve "Ne zaman gidilir" ilerlemenin altındadır', () => {

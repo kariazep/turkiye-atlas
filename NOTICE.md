@@ -19,6 +19,7 @@ Koordinat ve harita verisi kendi lisanslarında kalır; bu depo onlara ek kısı
 - **OpenStreetMap:** yer ve mekânların bir kısmının koordinatı ve adresi; ilçe sınırlarının çizimi (`src/data/districts/`; `scripts/fetch-districts.mjs` ile sadeleştirildi). © OpenStreetMap katkıda bulunanlar, ODbL 1.0 (lisans metni: <https://opendatacommons.org/licenses/odbl/1-0/>).
 - **Wikidata:** ham başvuru verisi ve il merkezlerinin koordinatı (`src/data/province-centers.json`; `scripts/build-province-graph.mjs` ile seçildi). CC0 1.0.
 - **Natural Earth:** il sınırları ve harita çizimi (`src/data/turkey-map.json`; Natural Earth 10m Admin-1 verisinden `scripts/build-turkey-map.mjs` ile sadeleştirildi). Kamu malı. İl komşulukları (`src/data/province-neighbors.json`) bu çizimden türetildi.
+- **Meteoroloji Genel Müdürlüğü:** illerin “Ne zaman gidilir” ayları (`src/data/atlas/`); kurumun il istatistik sayfalarındaki aylık ortalama en yüksek sıcaklık ve yağışlı gün sayısından çıkarıldı, sayfalardaki sayılar bu depoda tutulmaz.
 
 Her atlas kaydının dayandığı kaynakların adları kaydın `sources` alanındadır.
 
