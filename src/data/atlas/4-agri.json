@@ -2,7 +2,9 @@
   "schemaVersion": 2,
   "province": 4,
   "updatedOn": "2026-12-24",
-  "contentLevel": 1,
+  "contentLevel": 2,
+  "tagline": "Türkiye'nin en yüksek dağı, İshak Paşa Sarayı ve taşta dövülen abdigör köftesiyle bilinir.",
+  "intro": "Ağrı, dağlarla çevrili ovaların ve arıların yazı geçirdiği yüksek yaylaların ilidir. Gezilecek yerlerin çoğu Doğubayazıt'tadır: Ağrı Dağı, İshak Paşa Sarayı, Ahmed-i Hani Türbesi, eski cami ile kale ve gemi biçimli Durupınar tepesi. Diyadin'de sıcak su kaynakları ve kayaya oyulmuş Meya yerleşimi, Taşlıçay'da 2.241 metredeki Balık Gölü vardır. Sofrada abdigör köftesi, yaprak döner ve çirişli haşıl öne çıkar; geven balı ile tulum peyniri de tescillidir.",
   "whenToGo": "Haziran, temmuz ve eylül gezmek için ılımandır. Ağustos sıcak, kış soğuk geçer.",
   "bestMonths": [
     6,
@@ -17,6 +19,8 @@
       "kind": "doga",
       "lat": 39.70194,
       "lon": 44.29833,
+      "hook": "Önce 3.200, sonra 4.200 metrede kamp kurulur; gece yürünür, doruğa gün doğarken varılır.",
+      "priority": "mutlaka",
       "why": "Türkiye'nin en yüksek dağı (5.137 m) olan volkanın zirvesi yaz kış buzla örtülüdür; bilinen son etkinliği 1840'taydı. Nuh tufanı söylencesiyle anılır ve 2004'ten beri millî park içindedir. Zirve tırmanışı izinle, yerel rehber eşliğinde yapılır.",
       "sources": [
         "Wikipedia (en)",
@@ -24,7 +28,8 @@
         "Kültür ve Turizm Bakanlığı",
         "haberler.com (İHA)",
         "Ağrı İl Kültür ve Turizm Müdürlüğü (2026 faaliyet planı)",
-        "Wikidata"
+        "Wikidata",
+        "Habertürk"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -35,7 +40,10 @@
       "kind": "tarihi-alan",
       "lat": 39.52038,
       "lon": 44.1291,
+      "hook": "Üç avlu birbiri ardına açılır; en içtekinde aile odaları, mutfak ve sekizgen hamam var.",
+      "priority": "mutlaka",
       "why": "Doğubayazıt'a bakan bir tepede yapımı 1685'te başlayıp 1784'te biten saray; Osmanlı, Selçuklu ve İran etkilerini taş işçiliğinde birleştirir, cami, hamam, harem ve türbe bölümleri vardır. 2000'den beri UNESCO geçici listesinde; 2024'te 258 binden çok ziyaretçi aldı.",
+      "duration": "2sa",
       "fee": "ucretli",
       "museumCard": true,
       "ids": {
@@ -50,7 +58,9 @@
         "Ağrı İl Kültür ve Turizm Müdürlüğü (2026 faaliyet planı)",
         "OpenStreetMap",
         "YouTube: Alp Yollarda",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Turkey from the Inside",
+        "yolcu360 blog"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -61,6 +71,8 @@
       "kind": "turbe",
       "lat": 39.5202,
       "lon": 44.13467,
+      "hook": "Yörede “baba” diye anılan şairin mezarında dua edilir, huzur ve şifa dilenir.",
+      "priority": "vakit-varsa",
       "why": "Mem û Zîn mesnevisinin yazarı, 1651 doğumlu şair ve mutasavvıf Ahmed-i Hânî'nin anıt mezarı, İshak Paşa Sarayı'nın yaklaşık 500 metre doğusundaki yamaçtadır. Yanında sonradan yapılmış bir cami ve hazire bulunur; saraydan da görülür.",
       "sources": [
         "Küre Ansiklopedi",
@@ -78,6 +90,8 @@
       "kind": "cami",
       "lat": 39.52121,
       "lon": 44.13232,
+      "hook": "1687'de onarıldığı kitabesinden bilinir; kubbesi riskli olduğu için denetimli gezilir.",
+      "priority": "vakit-varsa",
       "why": "Kalenin güney eteğinde, saraya çıkan yamaçtaki tek kubbeli taş cami 16. yüzyıla tarihlenir ve Yavuz Sultan Selim dönemine bağlanır. Kahverengi, sarı, kırmızı ve beyaz kesme taşla örülen yapı 2012'de onarıldı; ibadete kapalıdır, saray gezisiyle birlikte görülür.",
       "ids": {
         "osm": "way/304043708",
@@ -90,7 +104,7 @@
         "DHA",
         "OpenStreetMap"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "4-dogubayazit-kalesi",
@@ -99,6 +113,8 @@
       "kind": "kale",
       "lat": 39.52131,
       "lon": 44.13286,
+      "hook": "Saraydan yürüyerek inenler yanından geçer; altındaki kayaya oyulmuş bir mezar seçilir.",
+      "priority": "vakit-varsa",
       "why": "İshak Paşa Sarayı'nın hemen yanındaki sarp kayalıkta yükselen kalenin kökeni, içindeki kabartmalı kaya mezarına dayanılarak Urartulara bağlanır; Osmanlılar Çaldıran seferi sırasında aldı. Eteğinde eski Doğubayazıt kentinin kalıntıları uzanır.",
       "ids": {
         "osm": "node/1502162942",
@@ -109,7 +125,8 @@
         "goturkiye.com",
         "Ağrı İl Kültür ve Turizm Müdürlüğü (2026 faaliyet planı)",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Turkey from the Inside"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -120,6 +137,8 @@
       "kind": "doga",
       "lat": 39.44056,
       "lon": 44.23484,
+      "hook": "Geminin burada kaldığına inanılır; beş ülkeden bir ekip 2026'da çalıştı, kanıt henüz yok.",
+      "priority": "vakit-varsa",
       "why": "Telçeker ile Üzengili köyleri arasındaki yaklaşık 164 metre uzunluğunda gemi biçimli tepe 1959'da bir hava fotoğrafında fark edildi. Jeologlar doğal bir oluşum sayar; koruma altındaki alan açık hava müzesi olarak gezilir ve burada aşure şenliği düzenlenir.",
       "sources": [
         "Wikipedia (en)",
@@ -127,7 +146,8 @@
         "Hürriyet Daily News",
         "DHA",
         "SERKA",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Gazete Oksijen"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -138,6 +158,8 @@
       "kind": "gol",
       "lat": 39.78101,
       "lon": 43.5672,
+      "hook": "Adasında tarihî kalıntılar bulunur; kadife ördek kolonisiyle önemli bir kuş alanıdır.",
+      "priority": "vakit-varsa",
       "why": "Taşlıçay ile Doğubayazıt arasında, yaklaşık 2.240 metre yükseklikte bir lav akıntısının önünü kesmesiyle oluşan göl, Türkiye'nin en yüksek göllerindendir. Doğal üreyen kırmızı benekli alabalığı ve adacığıyla bilinir; kışın donan yüzeyinde buz balıkçılığı ve kızak yapılır.",
       "ids": {
         "osm": "relation/2861302",
@@ -160,6 +182,8 @@
       "kind": "doga",
       "lat": 39.35484,
       "lon": 43.86699,
+      "hook": "Kraterinde çamur kaynar; gaz çıkan bazı bacalarda 84 derece ölçülmüştür.",
+      "priority": "meraklisina",
       "why": "Doğubayazıt'ın güneyinde, Van sınırındaki 3.533 metrelik kalkan volkanın yaklaşık 1,1 km genişliğinde bir krateri ve hâlâ gaz ve buhar çıkaran bacaları vardır. 1855'teki gaz ve kül patlaması Türkiye'deki en genç kayıtlı patlama sayılır; eteklerine lav akıntıları yayılır.",
       "ids": {
         "osm": "node/883963518",
@@ -181,6 +205,8 @@
       "kind": "kaplica",
       "lat": 39.49305,
       "lon": 43.65008,
+      "hook": "Cilt ve romatizma yakınmalarına iyi geldiği söylenir; her mevsim gelen olur.",
+      "priority": "vakit-varsa",
       "why": "Diyadin'in yaklaşık 5 km güneyinde, Murat Nehri vadisine dağılmış Davut, Köprü ve Yılanlı gibi kaynaklardan oluşan sıcak su alanı; sıcaklık kaynağa göre 40 ile 78 derece arasında verilir. Açık ve kapalı havuzlar ve konaklama yerleri vardır; yakında doğal bir kaya köprü bulunur.",
       "ids": {
         "osm": "way/1058316079"
@@ -201,13 +227,16 @@
       "kind": "magara",
       "lat": 39.4836,
       "lon": 43.55184,
+      "hook": "Dik kayalıkların arasındaki bu oyma yerleşim henüz az tanınır.",
+      "priority": "meraklisina",
       "why": "Diyadin'e yaklaşık 12 km uzaklıktaki Günbuldu köyünde kayalara oyulmuş konut, tapınak ve odalardan oluşan yerleşim; mihrap, haç işlenmiş taşlar ve mezarlar burada farklı inançların izlerini bir arada gösterir.",
       "sources": [
         "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı",
         "SERKA",
         "goturkiye.com",
         "Ağrı İl Kültür ve Turizm Müdürlüğü (2026 faaliyet planı)",
-        "Wikidata"
+        "Wikidata",
+        "NTV"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -218,6 +247,8 @@
       "kind": "turbe",
       "lat": 39.61063,
       "lon": 42.99314,
+      "hook": "Yörede Doğubayazıt'taki sarayla bağı anlatılır; onarımda özgün mimarisi korundu.",
+      "priority": "vakit-varsa",
       "why": "Hamur girişindeki eski mezarlıkta, İshak Paşa'nın torunu İbrahim Paşa'nın ailesi için yaptırdığı aktarılan 19. yüzyıl başı kümbeti; beyaz kesme taş gövdesi siyah bazalt şeritlerle çevrilidir. Kapsamlı onarımdan sonra 2025'te yeniden ziyarete açıldı.",
       "sources": [
         "Küre Ansiklopedi",
@@ -235,6 +266,8 @@
       "kind": "doga",
       "lat": 39.67311,
       "lon": 44.07234,
+      "hook": "Turna, büyük ak balıkçıl ve tepeli patka gibi kuşlar görülür.",
+      "priority": "meraklisina",
       "why": "Ağrı Dağı'ndan inen sularla beslenen ovadaki tatlı su gölleri ve sazlıklarda 111 kuş türü kaydedilmiştir; göçmen kuşlar için önemli bir duraktır. Sazlıkların bir bölümü yazın kurur.",
       "sources": [
         "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı",
@@ -252,20 +285,38 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Yapımı yarım günü bulur; mideyi yormayan et yemeği diye bilinir.",
+      "priority": "mutlaka",
       "description": "Genç danaların yağsız but eti taş üzerinde tahta tokmakla yaklaşık iki saat dövülüp hamur kıvamına getirilir, soğan ve tuzla yoğrulup iri köfteler hâlinde haşlanır; aynı suda pişen pilavla, üzerine eritilmiş tereyağı dökülerek sunulur.",
+      "ingredients": [
+        "Yağsız sığır but eti",
+        "Kuru soğan",
+        "Yumurta",
+        "Un",
+        "Tuz",
+        "Pirinç pilavı"
+      ],
+      "origin": "Adının, İshak Paşa Sarayı'nın yapımında görev alan Çolak Abdi Paşa'dan geldiği söylenir. Anlatıya göre et dokunduğu için sıkıntı çeken paşaya sarayın aşçıları bu yemeği hazırlamıştır.",
+      "whenEaten": "Daha çok kışın yenir; bayramlarda ve düğünlerde de yapılır.",
+      "howEaten": "Sade pirinç pilavıyla sıcak sunulur.",
+      "variants": "Bir tarifte kuzu but eti kullanılır, pilavın üstüne isteğe göre kavrulmuş badem ya da fıstık serpilir.",
       "registration": {
         "no": 310,
         "date": "2017-12-25",
+        "holder": "Doğubayazıt Ticaret ve Sanayi Odası",
+        "area": "Ağrı ili, Doğubayazıt ilçesi.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Eylül 2026 tarihli bir yazı Doğubayazıt'ta bunu yapan iki lokanta kaldığını yazar, adlarını vermez; ilçede sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "NTV",
         "CNN Türk",
         "Türkiye Today",
-        "SERKA"
+        "SERKA",
+        "Yeni Bakış Haber"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "4-agri-yaprak-doneri",
@@ -273,19 +324,35 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Üç dört kat ete bir kat kuyruk yağı gelir; pişince 2-3 milimetrelik şeritler kesilir.",
+      "priority": "vakit-varsa",
       "description": "Bir yaşına kadar dana but etinden 5 milimetreyi geçmeyen yapraklar kesilir, yoğurt ya da süt, kuru soğan, karabiber ve tuzla üç gün bekletilir; kuyruk yağıyla şişe dizilip dikey ocakta pişirilir.",
+      "ingredients": [
+        "Dana but eti",
+        "Kuyruk yağı",
+        "Yoğurt ya da süt",
+        "Kuru soğan",
+        "Karabiber",
+        "Tuz"
+      ],
+      "origin": "Eti Ağrı'dan gelir, bütün işlemler ilde yapılır. Hayvanlar yazın merada taze otla, kışın saman, arpa ve fabrika yemiyle beslenir; silaj verilmez. Tescil belgesi dönerin ildeki geçmişinin eskiye uzandığını yazar.",
+      "variants": "Odun ateşinde pişirildiğini yazan bir gezi yazısı da vardır.",
       "registration": {
         "no": 1271,
         "date": "2022-12-07",
+        "holder": "Ağrı İl Özel İdaresi",
+        "area": "Ağrı ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "2024 tarihli bir gezi yazısı bir lokanta önerir; ikinci bir kaynak bulunamadığı için adı yazılmadı, ilde sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "NTV",
-        "Ağrı İl Kültür ve Turizm Müdürlüğü (2026 faaliyet planı)"
+        "Ağrı İl Kültür ve Turizm Müdürlüğü (2026 faaliyet planı)",
+        "turna.com"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "4-agri-hasil-yemegi",
@@ -293,19 +360,35 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "İsteyen içine çiriş otu katar; baharda tazesi, öteki aylarda dondurulmuşu kullanılır.",
+      "priority": "vakit-varsa",
       "description": "Islatılmış bulgur ya da kırma buğday tereyağıyla, ne çok sulu ne çok katı bir kıvama gelene dek karıştırılarak pişirilir; sıcak sunulur, üstüne eritilmiş tereyağı gezdirilir. İsteğe göre yörede gulik otu denen bir yaprak katılır.",
+      "ingredients": [
+        "Bulgur ya da yarma",
+        "Tereyağı",
+        "Tuz",
+        "Çiriş otu (isteğe bağlı)"
+      ],
+      "origin": "Tescil belgesi yemeğin geçmişinin eskiye dayandığını yazar. İçine, yörede gulik de denen çiriş otunun eklenmesi Ağrı'ya özgü sayılır.",
+      "whenEaten": "Taze çiriş otuyla yapılanı nisan ve mayısta olur.",
+      "howEaten": "Ortasındaki çukura tereyağı, kenarlarına sarımsaklı yoğurt konur; herkes aynı tabaktan yer.",
+      "variants": "Yoğurt yerine pekmezle de yenir.",
       "registration": {
         "no": 1260,
         "date": "2022-11-22",
+        "holder": "Ağrı İl Özel İdaresi",
+        "area": "Ağrı ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "2024 tarihli bir gezi yazısı bir lokanta önerir; ikinci bir kaynak bulunamadığı için adı yazılmadı, ilde sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "NTV",
-        "SERKA"
+        "SERKA",
+        "turna.com"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "4-agri-tulum-peyniri",
@@ -313,18 +396,33 @@
       "category": "peynir",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Dili ısırır gibi bir his bırakır; aroması meyveyi ve tereyağını andırır.",
+      "priority": "vakit-varsa",
       "description": "Çoğu Akkaraman ve Morkaraman koyun sütü, azı inek sütü olan çiğ sütten yapılır; tuzlanan peynir keçi derisi tulumlara ya da dar ağızlı kaplara basılıp sıfırın biraz altında en az dört ay olgunlaştırılır.",
+      "ingredients": [
+        "Koyun sütü",
+        "İnek sütü",
+        "Şirden mayası",
+        "Tuz"
+      ],
+      "origin": "Süt, dağlarla çevrili Ağrı ve Patnos ovalarındaki meralarda serbest otlayan hayvanlardan gelir. Pastörize edilmez, içine hazır kültür katılmaz; mayalanmadan önce sütün kendiliğinden ekşimesi beklenir.",
+      "whenEaten": "Sütü mayısla ağustos arasında sağılır; peynir en az dört ay olgunlaşır.",
+      "variants": "Keçi derisi tulumda ya da plastik bidonda olgunlaştırılanı vardır.",
       "registration": {
         "no": 1565,
         "date": "2024-03-29",
+        "holder": "Ağrı İl Özel İdaresi",
+        "area": "Ağrı ili.",
         "group": "Peynirler"
       },
+      "howToFind": "Belgeye göre 250, 500 ve 1.000 gramlık paketlere girer. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "Ağrı İl Kültür ve Turizm Müdürlüğü (2026 faaliyet planı)"
+        "Ağrı İl Kültür ve Turizm Müdürlüğü (2026 faaliyet planı)",
+        "SERKA"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "4-agri-geven-bali",
@@ -332,12 +430,24 @@
       "category": "bal",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Boğazda yanma bırakır; içindeki polenin en az yarısı tek bir bitkiden gelir.",
+      "priority": "vakit-varsa",
       "description": "Ağrı'nın ortalama 2.000 metre yükseklikteki yaylalarında, ağırlıklı olarak geven çiçeklerinden toplanan, açık sarıdan turuncuya değişen renkte bal; yılda bir kez, ağustos ortasıyla eylül başı arasında hasat edilir.",
+      "origin": "Uzun dilli Kafkas arısı yapar. Arıcılar çiçeği izleyerek il içinde yer değiştirir; kovanlar bal mevsiminde il dışına çıkarılmaz. Kışın arılara şeker şurubu verilmez, kovanda kendi balları bırakılır.",
+      "whenEaten": "Yılda tek hasat yapılır; yeni bal 15 Ağustos ile 10 Eylül arasında alınır.",
+      "variants": "Tescil süzme balı kapsar.",
+      "months": [
+        8,
+        9
+      ],
       "registration": {
         "no": 1050,
         "date": "2022-03-17",
+        "holder": "Ağrı İli Arı Yetiştiricileri Birliği",
+        "area": "Ağrı ili.",
         "group": "Bal"
       },
+      "howToFind": "Kavanozunda balın tescilli adı ve menşe adı amblemi bulunur. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -351,18 +461,33 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Baharat ve meyveler beze bağlanıp tencereye salınır, kırk dakika kadar koku verir.",
+      "priority": "vakit-varsa",
       "description": "Yörede Aşure-i Nuh diye anılır: fasulye, nohut, buğday ve pirinç süt ve nişastayla pişirilir; kuru meyve, ceviz, tarçın, karanfil, kakule ve Ağrı geven balı eklenir. Soğuk olarak, üstüne nar ve fıstık serpilerek sunulur.",
+      "ingredients": [
+        "Fasulye, nohut",
+        "Buğday, pirinç",
+        "Süt, nişasta",
+        "İncir, kayısı, üzüm, elma, nar",
+        "Ceviz, fındık, badem, fıstık",
+        "Geven balı, baharat"
+      ],
+      "origin": "Yerel inanış, tatlının geçmişini Hz. Nuh'un zamanına götürür; yöredeki “Aşure-i Nuh” adı bununla açıklanır.",
+      "whenEaten": "Ramazanda, dinî bayramlarda, davetlerde ve özel günlerde yapılıp dağıtılır.",
       "registration": {
         "no": 1699,
         "date": "2025-02-13",
+        "holder": "Doğubayazıt Ticaret ve Sanayi Odası",
+        "area": "Ağrı ili.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Ramazanda ve bayramlarda dağıtılır. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "DHA",
         "Ağrı İl Kültür ve Turizm Müdürlüğü (2026 faaliyet planı)"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "4-hengel",
@@ -370,13 +495,25 @@
       "category": "yemek",
       "registered": false,
       "registrationType": null,
+      "hook": "Mantının tersine içi boştur; tepsiye serilen hamur soğumadan yenir.",
+      "priority": "vakit-varsa",
       "description": "İnce açılıp kare kesilen hamur haşlanıp tepsiye dizilir; üzerine sarımsaklı yoğurt ve ezilmiş kurut sürülür, kızartılmış soğanlı tereyağı dökülerek hemen sunulur.",
+      "ingredients": [
+        "Buğday unu",
+        "Sarımsaklı yoğurt",
+        "Tereyağı",
+        "Soğan"
+      ],
+      "origin": "Kars, Ardahan ve Iğdır'da da yapılır; hangel ve kayıtma adlarıyla da bilinir.",
+      "variants": "Üstüne kıyma konanı da vardır.",
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "SERKA",
         "yemek.com",
-        "Pegasus şehir rehberi"
+        "Pegasus şehir rehberi",
+        "tatilbudur blog"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "4-ayranasi",
@@ -384,12 +521,27 @@
       "category": "corba",
       "registered": false,
       "registrationType": null,
+      "hook": "Patnos'ta gırar diye bilinir; hem yaz sıcağında hem kışın sofraya gelir.",
+      "priority": "vakit-varsa",
       "description": "Haşlanan buğdaya ayran, nane ve lahana katılıp yeniden kaynatılarak yapılan ayranlı çorba.",
+      "ingredients": [
+        "Buğday",
+        "Ayran",
+        "Nane",
+        "Lahana"
+      ],
+      "origin": "Ağrı'nın yanı sıra Kars, Ardahan ve Iğdır'da da yapılır. Patnos'ta kuşaktan kuşağa geçen tariflerle pişirildiği anlatılır.",
+      "whenEaten": "Yaz kış yapılır.",
+      "howEaten": "Sıcak da soğuk da içilir.",
+      "variants": "Yoğurt, yumurta ve unla pişirileni de vardır; isteyen nohut katar. Üstüne naneli tereyağı gezdirilir, aş otu (kişniş) eklenebilir.",
+      "howToFind": "Patnos'ta evlerde ve yerel etkinliklerde yapılır. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "SERKA",
-        "yemek.com"
+        "yemek.com",
+        "GZT",
+        "tatilbudur blog"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "4-halise",
@@ -397,13 +549,25 @@
       "category": "yemek",
       "registered": false,
       "registrationType": null,
+      "hook": "Akşamdan tandıra konur, sabaha kadar pişer; sonra ahşap tokmakla dövülür.",
+      "priority": "vakit-varsa",
       "description": "Buğday ile etin tuzsuz olarak tandırdaki kaplarda saatlerce kaynatılması, pişince tuz ve yağ eklenmesiyle yapılan yemek; Ağrı tarifinde tavşan eti geçer.",
+      "ingredients": [
+        "Buğday yarması",
+        "Kuzu ya da dana eti",
+        "Sade yağ",
+        "Tuz"
+      ],
+      "origin": "Helise de denir. Birliği simgelediği düşünülür; küskünleri barıştırdığına inanılır.",
+      "whenEaten": "Bayram ve düğün yemeğidir.",
+      "howEaten": "Üstüne kızgın sade yağ gezdirilir; kıvamı sakız gibidir.",
+      "howToFind": "Daha çok bayramlarda ve düğünlerde yapılır. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "SERKA",
         "yemek.com",
         "Pegasus şehir rehberi"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "4-hasude",
@@ -411,12 +575,25 @@
       "category": "tatli",
       "registered": false,
       "registrationType": null,
+      "hook": "Akıcı kıvamlıdır; ocağa konduktan beş on dakika sonra yenmeye hazırdır.",
+      "priority": "vakit-varsa",
       "description": "Şerbete az miktar un karıştırılır, karışım kızdırılmış yağa eklenip birkaç dakika karıştırılarak pişirilir.",
+      "ingredients": [
+        "Un",
+        "Tereyağı",
+        "Şeker",
+        "Su"
+      ],
+      "origin": "Yalnızca Ağrı'nın değildir; hasuda adıyla bölgenin başka illerinde de yapılır.",
+      "whenEaten": "Kahvaltıda ya da akşam yemeğinden sonra çayla yenir.",
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "SERKA",
-        "yemek.com"
+        "yemek.com",
+        "turna.com",
+        "tatilbudur blog"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "4-ciris-ketesi",
@@ -424,13 +601,51 @@
       "category": "ekmek",
       "registered": false,
       "registrationType": null,
+      "hook": "Çirişi hamura konmadan önce soğanla birlikte tereyağında kavrulur.",
+      "priority": "vakit-varsa",
       "description": "Dinlendirilen buğday unu hamuru ince açılır, içine çiriş otu konup sac üzerinde pişirilir; dinlendikten sonra tereyağı sürülerek sunulur.",
+      "ingredients": [
+        "Buğday unu",
+        "Maya",
+        "Çiriş otu",
+        "Soğan",
+        "Tereyağı",
+        "Baharat"
+      ],
+      "origin": "Adını içindeki çiriş otundan alır; bu ota yörede gulik de denir.",
+      "whenEaten": "Otun yetiştiği ilkbahar ve yaz aylarında yapılır; genellikle kahvaltıda yenir.",
+      "howEaten": "Çayın yanında yenir.",
+      "variants": "Sacın yanı sıra tandırda, fırında ve tavada da pişirilir.",
+      "howToFind": "İlkbaharda ve yazın yapılır. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "SERKA",
-        "Pegasus şehir rehberi"
+        "Pegasus şehir rehberi",
+        "tatilbudur blog"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     }
   ],
-  "venues": []
+  "venues": [],
+  "buys": [
+    {
+      "id": "4-agri-hali-ve-kilimi",
+      "name": "Ağrı Halı ve Kilimi",
+      "kind": "el-sanati",
+      "hook": "Hardal sarısı, yörede sarı ot denen sütleğenden elde edilir.",
+      "description": "Doğubayazıt'ın dokuma geçmişi eskidir; Eleşkirt'te ve köylerde de yün dokumalar saptanmıştır. Geometrik şekillere bitki ve hayvan motifleri eşlik eder; hardal sarısı ile gri öne çıkar. Tutak'ta 2026'da açılan kursta 14 kadın halı, heybe, yolluk ve seccade dokudu.",
+      "whereToBuy": [
+        {
+          "name": "Tutak Aile Destek Merkezi'ndeki kadın kooperatifi",
+          "kind": "uretici",
+          "district": "Tutak",
+          "note": "Kursta dokunanlar satılır, sipariş de alınır (Kasım 2026)."
+        }
+      ],
+      "sources": [
+        "SERKA",
+        "Haber Kenti"
+      ],
+      "verifiedOn": "2026-12-24"
+    }
+  ]
 }

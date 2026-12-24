@@ -18,7 +18,7 @@ Bu dosya `npm run coverage` ile atlas dosyalarından üretilir; elle düzenlenme
 | 1 | Adana | 1 | 12 | 13 | 2 | 0 | 23 | 3 / 0 / 0 / 10 | 16 | 0 | 100 | 25 | 0 |
 | 2 | Adıyaman | 1 | 8 | 12 | 1 | 0 | 16 | 2 / 0 / 0 / 10 | 62 | 0 | 100 | 28 | 0 |
 | 3 | Afyonkarahisar | 1 | 12 | 12 | 5 | 0 | 41 | 5 / 0 / 0 / 7 | 8 | 0 | 100 | 17 | 0 |
-| 4 | Ağrı | 1 | 12 | 11 | 0 | 0 | 0 | 0 / 0 / 0 / 11 | 8 | 0 | 100 | 26 | 0 |
+| 4 | Ağrı | 2 | 12 | 11 | 0 | 1 | 0 | 0 / 0 / 11 / 0 | 8 | 100 | 100 | 25 | 0 |
 | 5 | Amasya | 1 | 14 | 12 | 0 | 0 | 0 | 0 / 0 / 0 / 12 | 7 | 0 | 100 | 19 | 0 |
 | 6 | Ankara | 1 | 19 | 9 | 2 | 0 | 22 | 2 / 0 / 0 / 7 | 21 | 0 | 100 | 50 | 0 |
 | 7 | Antalya | 1 | 19 | 8 | 2 | 0 | 37 | 3 / 0 / 0 / 5 | 63 | 0 | 100 | 31 | 0 |
@@ -44,7 +44,7 @@ Bu dosya `npm run coverage` ile atlas dosyalarından üretilir; elle düzenlenme
 | 27 | Gaziantep | 1 | 12 | 12 | 5 | 0 | 58 | 7 / 0 / 0 / 5 | 33 | 0 | 100 | 37 | 0 |
 | 28 | Giresun | 1 | 13 | 11 | 0 | 0 | 0 | 0 / 0 / 0 / 11 | 23 | 0 | 100 | 20 | 0 |
 | 29 | Gümüşhane | 1 | 14 | 8 | 0 | 0 | 0 | 0 / 0 / 0 / 8 | 0 | 0 | 100 | 22 | 0 |
-| 30 | Hakkâri | 1 | 9 | 13 | 0 | 0 | 0 | 0 / 0 / 0 / 13 | 0 | 0 | 100 | 4 | 0 |
+| 30 | Hakkâri | 2 | 9 | 15 | 0 | 1 | 0 | 0 / 1 / 14 / 0 | 0 | 100 | 100 | 4 | 0 |
 | 31 | Hatay | 1 | 7 | 12 | 2 | 0 | 41 | 5 / 0 / 0 / 7 | 28 | 0 | 100 | 19 | 0 |
 | 32 | Isparta | 1 | 12 | 13 | 1 | 0 | 7 | 1 / 0 / 0 / 12 | 8 | 0 | 100 | 26 | 0 |
 | 33 | Mersin | 1 | 15 | 9 | 2 | 0 | 22 | 2 / 0 / 0 / 7 | 80 | 0 | 100 | 46 | 0 |
@@ -90,18 +90,18 @@ Bu dosya `npm run coverage` ile atlas dosyalarından üretilir; elle düzenlenme
 | 73 | Şırnak | 1 | 9 | 11 | 0 | 0 | 0 | 0 / 0 / 0 / 11 | 0 | 0 | 100 | 20 | 0 |
 | 74 | Bartın | 1 | 11 | 11 | 0 | 0 | 0 | 0 / 0 / 0 / 11 | 9 | 0 | 100 | 22 | 0 |
 | 75 | Ardahan | 2 | 9 | 10 | 1 | 1 | 10 | 1 / 1 / 8 / 0 | 22 | 100 | 100 | 33 | 0 |
-| 76 | Iğdır | 1 | 10 | 9 | 0 | 0 | 0 | 0 / 0 / 0 / 9 | 0 | 0 | 100 | 0 | 0 |
+| 76 | Iğdır | 2 | 10 | 9 | 0 | 2 | 0 | 0 / 2 / 7 / 0 | 10 | 100 | 100 | 0 | 0 |
 | 77 | Yalova | 1 | 12 | 3 | 0 | 0 | 0 | 0 / 0 / 0 / 3 | 0 | 0 | 100 | 40 | 0 |
 | 78 | Karabük | 1 | 12 | 11 | 4 | 0 | 45 | 5 / 0 / 0 / 6 | 16 | 0 | 100 | 29 | 0 |
 | 79 | Kilis | 1 | 8 | 13 | 2 | 0 | 23 | 3 / 0 / 0 / 10 | 0 | 0 | 100 | 21 | 0 |
 | 80 | Osmaniye | 1 | 5 | 8 | 0 | 0 | 0 | 0 / 0 / 0 / 8 | 40 | 0 | 100 | 15 | 0 |
 | 81 | Düzce | 1 | 11 | 13 | 1 | 0 | 7 | 1 / 0 / 0 / 12 | 0 | 0 | 100 | 24 | 0 |
-|  | Toplam |  | 1170 | 838 | 99 | 16 | 14 | 118 / 22 / 90 / 608 | 18 | 15 | 100 | 29 | 0 |
+|  | Toplam |  | 1170 | 840 | 99 | 20 | 14 | 118 / 25 / 122 / 575 | 18 | 18 | 100 | 29 | 0 |
 
 ## Asgari hedefler
 
 Ayraç içindeki sayı, birinci hedefte ildeki mekân, ötekilerde eksik kalan kayıt sayısıdır.
 
 - **Her ilde en az 3 mekân.** Tutmayan 69 il: Adana (2), Adıyaman (1), Ağrı (0), Amasya (0), Ankara (2), Antalya (2), Artvin (0), Aydın (1), Bilecik (0), Bingöl (0), Bitlis (0), Bolu (1), Burdur (1), Bursa (1), Çanakkale (0), Çankırı (0), Çorum (2), Denizli (0), Edirne (0), Erzincan (0), Giresun (0), Gümüşhane (0), Hakkâri (0), Hatay (2), Isparta (1), Mersin (2), İstanbul (2), İzmir (2), Kastamonu (0), Kayseri (0), Kırklareli (0), Kırşehir (0), Kocaeli (0), Konya (2), Kütahya (0), Malatya (2), Manisa (1), Kahramanmaraş (1), Muğla (1), Muş (0), Nevşehir (1), Niğde (0), Ordu (2), Rize (1), Sakarya (0), Siirt (0), Sivas (0), Tekirdağ (1), Tokat (1), Trabzon (1), Tunceli (0), Şanlıurfa (2), Uşak (0), Van (2), Yozgat (0), Zonguldak (0), Aksaray (1), Bayburt (0), Karaman (0), Kırıkkale (0), Batman (0), Şırnak (0), Bartın (0), Ardahan (1), Iğdır (0), Yalova (0), Kilis (2), Osmaniye (0), Düzce (1).
-- **Ulaşma yolu boş lezzet yok.** Tutmayan 70 il: Adana (10), Adıyaman (10), Afyonkarahisar (7), Ağrı (11), Amasya (12), Ankara (7), Antalya (5), Artvin (8), Aydın (11), Balıkesir (7), Bilecik (6), Bolu (8), Burdur (8), Bursa (10), Çanakkale (7), Çankırı (11), Çorum (7), Denizli (9), Diyarbakır (9), Edirne (7), Eskişehir (5), Gaziantep (5), Giresun (11), Gümüşhane (8), Hakkâri (13), Hatay (7), Isparta (12), Mersin (7), İstanbul (7), İzmir (6), Kastamonu (11), Kayseri (13), Kırklareli (7), Kırşehir (9), Kocaeli (7), Konya (4), Kütahya (13), Manisa (9), Kahramanmaraş (13), Mardin (4), Muğla (8), Nevşehir (9), Niğde (7), Ordu (9), Rize (9), Sakarya (8), Samsun (8), Siirt (10), Sinop (7), Sivas (11), Tekirdağ (8), Tokat (11), Trabzon (7), Şanlıurfa (10), Uşak (11), Yozgat (8), Zonguldak (12), Aksaray (6), Bayburt (12), Karaman (10), Kırıkkale (6), Batman (10), Şırnak (11), Bartın (11), Iğdır (9), Yalova (3), Karabük (6), Kilis (10), Osmaniye (8), Düzce (12).
+- **Ulaşma yolu boş lezzet yok.** Tutmayan 67 il: Adana (10), Adıyaman (10), Afyonkarahisar (7), Amasya (12), Ankara (7), Antalya (5), Artvin (8), Aydın (11), Balıkesir (7), Bilecik (6), Bolu (8), Burdur (8), Bursa (10), Çanakkale (7), Çankırı (11), Çorum (7), Denizli (9), Diyarbakır (9), Edirne (7), Eskişehir (5), Gaziantep (5), Giresun (11), Gümüşhane (8), Hatay (7), Isparta (12), Mersin (7), İstanbul (7), İzmir (6), Kastamonu (11), Kayseri (13), Kırklareli (7), Kırşehir (9), Kocaeli (7), Konya (4), Kütahya (13), Manisa (9), Kahramanmaraş (13), Mardin (4), Muğla (8), Nevşehir (9), Niğde (7), Ordu (9), Rize (9), Sakarya (8), Samsun (8), Siirt (10), Sinop (7), Sivas (11), Tekirdağ (8), Tokat (11), Trabzon (7), Şanlıurfa (10), Uşak (11), Yozgat (8), Zonguldak (12), Aksaray (6), Bayburt (12), Karaman (10), Kırıkkale (6), Batman (10), Şırnak (11), Bartın (11), Yalova (3), Karabük (6), Kilis (10), Osmaniye (8), Düzce (12).
 - **“Diğer” türünde kayıt yok.** Bütün iller tutuyor.
