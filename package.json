@@ -17,7 +17,8 @@
     "build:map": "node scripts/build-turkey-map.mjs",
     "build:graph": "node scripts/build-province-graph.mjs",
     "check:offline": "node scripts/check-offline.mjs",
-    "coverage": "node scripts/coverage.ts"
+    "coverage": "node scripts/coverage.ts",
+    "check:monthly": "node scripts/kontrol/run.mjs"
   },
   "dependencies": {
     "@capacitor/android": "9.2.0",
