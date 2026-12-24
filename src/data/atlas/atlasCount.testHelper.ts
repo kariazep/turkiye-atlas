@@ -13,6 +13,13 @@ const files = Object.values(atlasByPlate);
 // Atlastaki yer, lezzet ve mekânların sayısı ("Ne alınır" kayıtları deftere girmez).
 export const RECORD_COUNT = files.reduce((sum, { places, foods, venues }) => sum + places.length + foods.length + venues.length, 0);
 
+// İlin mekânları: hepsi, konumu yazılı olanlar ve olmayanlar.
+export function venueCount(plate: number): { total: number; located: number; unlocated: number } {
+  const { venues } = atlasByPlate[plate];
+  const unlocated = venues.filter(({ lat, lon }) => lat === null && lon === null).length;
+  return { total: venues.length, located: venues.length - unlocated, unlocated };
+}
+
 export interface LocatedRow extends Point {
   readonly key: string;
   readonly plate: number;

@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { AtlasRecordRef } from '../data/atlas/lookup';
 import { atlasByPlate } from '../data/atlas';
+import { venueCount } from '../data/atlas/atlasCount.testHelper';
 import { createDistrictReader, type DistrictReader } from '../data/districtMap';
 import { centerOf } from '../data/provinceGraph';
 import { turkeyMap } from '../data/turkeyMap';
@@ -43,13 +44,15 @@ beforeEach(() => {
   files.reader = noFiles();
 });
 
-// Atlas kayıtlarına bağlı beklentiler; içerik değişince yalnızca burası güncellenir.
+const MARDIN_VENUES = venueCount(47);
+// Atlas kayıtlarına bağlı beklentiler; Elazığ'ın içeriği değişince yalnızca burası güncellenir.
 const DATA = {
   elazigMarks: ['14 kayıt, yaklaş', '6 kayıt, yaklaş', '3 kayıt, yaklaş', '2 kayıt, yaklaş'],
   elazigCount: '27 KAYIT · 6 İŞARET',
   elazigZoomed: '14 KAYIT · 5 İŞARET',
   elazigVenues: ['10 kayıt, yaklaş'],
-  mardinCount: /^4 KAYIT · \d İŞARET$/,
+  mardinCount: new RegExp(`^${MARDIN_VENUES.located} KAYIT · \\d İŞARET$`),
+  mardinUnlocated: `Haritada yeri yok (${MARDIN_VENUES.unlocated})`,
   // Taban görünümde tek başına duran iğne.
   pin: { id: '23-golan-kaplicalari', label: 'Golan Kaplıcaları, Kaplıca, ' },
   cave: '23-buzluk-magarasi',
@@ -150,7 +153,7 @@ describe('işaretler ve sayı satırı', () => {
   it('konumsuz kayıtlar sayılmaz, kapalı bir düğmede bekler; yoksa düğme de yoktur', () => {
     const root = draw(entriesOf(47, 'venues'));
     expect(paragraphs(root)).toContainEqual(expect.stringMatching(DATA.mardinCount));
-    const button = all(root, 'button').find((item) => textOf(item) === 'Haritada yeri yok (2)');
+    const button = all(root, 'button').find((item) => textOf(item) === DATA.mardinUnlocated);
     expect(button?.attrs['aria-expanded']).toBe('false');
     expect(all(root, 'li')).toEqual([]);
     expect(all(draw(places), 'button').some((item) => textOf(item).startsWith('Haritada yeri yok'))).toBe(false);
@@ -161,7 +164,7 @@ describe('işaretler ve sayı satırı', () => {
     const root = draw(missing);
     expect(paragraphs(root)).toEqual(['', strings.mapView.empty]);
     expect(all(root, 'svg')).toEqual([]);
-    expect(all(root, 'button').map(textOf)).toEqual(['Haritada yeri yok (2)']);
+    expect(all(root, 'button').map(textOf)).toEqual([DATA.mardinUnlocated]);
   });
 
   it('işaretin satır içi stili yalnızca yüzdeyle konumdur; çerçevenin yalnızca en boy oranı yazılır', () => {

@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { browserBack, mount, page, type FakeNode } from './dom.testHelper';
 import { App } from '../App';
 import { atlasByPlate } from '../data/atlas';
+import { venueCount } from '../data/atlas/atlasCount.testHelper';
 import type { AtlasFile } from '../data/atlas/types';
 import { createDistrictReader, type DistrictReader } from '../data/districtMap';
 import { provinces } from '../data/provinces';
@@ -40,7 +41,8 @@ vi.mock('../data/atlas/index.ts', async (importOriginal) => {
   return { ...original, atlasByPlate: Object.freeze({ ...original.atlasByPlate, 44: MALATYA_SAMPLE, 62: TUNCELI_SAMPLE }) };
 });
 
-// Elazığ, Mardin ve örnek illerin kayıtlarına bağlı beklentiler.
+const MARDIN_VENUES = venueCount(47);
+// Elazığ, Mardin ve örnek illerin kayıtlarına bağlı beklentiler; Mardin'inkiler atlastan sayılır.
 const DATA = {
   elazig: '27 KAYIT · 6 İŞARET',
   elazigZoomed: '14 KAYIT · 5 İŞARET',
@@ -49,9 +51,9 @@ const DATA = {
   palu: /^3 KAYIT · \d İŞARET$/,
   paluOption: 'Palu (3)',
   elazigVenues: /^10 KAYIT · \d İŞARET$/,
-  mardinVenues: /^4 KAYIT · \d İŞARET$/,
-  mardinTotal: 6,
-  mardinUnlocated: 2,
+  mardinVenues: new RegExp(`^${MARDIN_VENUES.located} KAYIT · \\d İŞARET$`),
+  mardinTotal: MARDIN_VENUES.total,
+  mardinUnlocated: MARDIN_VENUES.unlocated,
   tunceliDistrict: 'Merkez / Ovacık',
   tunceliOption: 'Merkez / Ovacık (1)',
   // Tek mekânının konumu olmayan ilçe (Malatya, Mekânlar).
@@ -298,6 +300,7 @@ describe('haritadaki kayıtlar', () => {
   it('konumsuz mekânlar ayrıca sayılır, ikisinin toplamı bölümün kayıt sayısıdır; hepsi konumluysa düğme yoktur', async () => {
     open('#/il/47/mekanlar');
     expect(rows()).toBe(DATA.mardinTotal);
+    expect(DATA.mardinUnlocated).toBeGreaterThan(0);
     await tap(map);
     expect(countLine()).toMatch(DATA.mardinVenues);
     expect(Number.parseInt(countLine() ?? '', 10) + DATA.mardinUnlocated).toBe(DATA.mardinTotal);

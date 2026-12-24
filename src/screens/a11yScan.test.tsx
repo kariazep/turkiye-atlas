@@ -10,6 +10,7 @@ import { lazyScreen } from '../components/lazyScreen';
 import { DeleteVisit, MarkSheetProvider } from '../components/MarkSheet';
 import type { SheetTarget } from '../components/markSheetLogic';
 import { RecordRow } from '../components/RecordRow';
+import { venueCount } from '../data/atlas/atlasCount.testHelper';
 import { atlasByPlate } from '../data/atlas/index.ts';
 import { atlasFor } from '../data/atlas/merged';
 import { getAtlas, venuesForFood } from '../data/atlas/lookup';
@@ -1869,7 +1870,7 @@ describe('taranan ekranlar', () => {
     expect(texts('province: harita, tek iğne seçili', 'p')).toContain(mapView.selectedLabel);
     expect(texts('province: harita, küme listesi açık', 'p')).toContain(mapView.hereLabel(3));
     expect(buttonsOf('ilçe seçili')).toContain(mapView.wholeProvince);
-    expect(['tek iğne seçili', 'küme listesi açık', 'Haritada yeri yok açık'].map(rowsOf)).toEqual([1, 3, 2]);
+    expect(['tek iğne seçili', 'küme listesi açık', 'Haritada yeri yok açık'].map(rowsOf)).toEqual([1, 3, venueCount(47).unlocated]);
     expect(texts('province: harita, boş', 'p')).toContain(mapView.empty);
     for (const [state, root] of PROVINCE_MAPS) {
       expect(mapMarks(root).length > 0, state).toBe(state !== 'boş');
