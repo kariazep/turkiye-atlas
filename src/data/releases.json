@@ -1,5 +1,16 @@
 [
   {
+    "version": "1.20.0",
+    "dataDate": "2026-12-24",
+    "added": 33,
+    "updated": 306,
+    "notes": [
+      "Doğu Anadolu'nun 13 ilinde 309 kayda kısa giriş ve öncelik; lezzetlere malzeme, köken, ne zaman ve nasıl yenir bilgisi yazıldı.",
+      "13 il sayfasında kapak cümlesi ve tanıtım, Damal bebeği gibi 17 ürünle \"Ne alınır\" var. Elazığ'a yağlı ekmek ve badem şekeri eklendi.",
+      "İki yer, on lezzet, dört mekân yeni. \"Gitmeden bakılmalı\" yazan yere gitmeden sor: açık olduğunu yazan yeni kaynak az."
+    ]
+  },
+  {
     "version": "1.19.0",
     "dataDate": "2026-12-24",
     "added": 0,
@@ -154,6 +165,8 @@
     "dataDate": "2026-12-21",
     "added": 74,
     "updated": 0,
-    "notes": ["İstanbul eklendi; atlas 81 il ve 2.093 kayıt oldu."]
+    "notes": [
+      "İstanbul eklendi; atlas 81 il ve 2.093 kayıt oldu."
+    ]
   }
 ]

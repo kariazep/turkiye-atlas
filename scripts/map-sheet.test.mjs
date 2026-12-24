@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterAll, describe, expect, it } from 'vitest';
+import { rowsAlong, rowsWithin } from '../src/data/atlas/atlasCount.testHelper.ts';
 import { paletteOf } from './lib/themeCss.testHelper.mjs';
 import { main } from './map-sheet.ts';
 
@@ -14,6 +15,19 @@ afterAll(() => rmSync(folder, { recursive: true }));
 
 const run = (...args) => execFileSync(process.execPath, [script, ...args, '--out', folder], { encoding: 'utf8', stdio: 'pipe' }).trim();
 const sheet = (...args) => readFileSync(run(...args), 'utf8');
+
+// Çizilen kayıt işaretleri: kümede üye sayısı, tek kayıtta 1. Konum noktasının ve halkasının çizgisi başka renktedir.
+function memberCounts(svg) {
+  const marks = svg.match(new RegExp(`<circle [^>]+ stroke="${paletteOf('light').ink}"`, 'g'));
+  const clusters = [...svg.matchAll(/font-size="13" font-weight="600"[^>]*>(\d+)</g)].map(([, count]) => Number(count));
+  return [...clusters, ...Array(marks.length - clusters.length).fill(1)];
+}
+// Sayı satırı verilen kayıtlarındır ve işaretler bütün kayıtları gösterir.
+function expectCounts(svg, rows) {
+  const members = memberCounts(svg);
+  expect(members.reduce((sum, count) => sum + count, 0)).toBe(rows.length);
+  expect(svg).toContain(`>${rows.length} KAYIT · ${members.length} İŞARET<`);
+}
 
 // Süreç başlatmak, bütün testler aynı anda koşarken birkaç saniye sürebilir; Yakınımda ayrıca Vite yükler.
 const SLOW = 30_000;
@@ -108,7 +122,8 @@ describe('harita föyü', { timeout: SLOW }, () => {
 
   it('Yakınımda haritasını ekranın kayıtlarıyla çizer: konum noktası, yarıçap dairesi, il çokgenleri', () => {
     const svg = sheet(...near, '--radius', '100');
-    for (const text of ['70 KAYIT · 14 İŞARET', '<ellipse ', `fill="${paletteOf('light').accent}"`, '>Elazığ<', '>Malatya<']) {
+    expectCounts(svg, rowsWithin({ lat: 38.6667, lon: 39.2167 }, 100));
+    for (const text of ['<ellipse ', `fill="${paletteOf('light').accent}"`, '>Elazığ<', '>Malatya<']) {
       expect(svg).toContain(text);
     }
     // Konum kümenin altında kalır: noktası ve halkası işaretlerden önce çizilir.
@@ -130,7 +145,9 @@ describe('harita föyü', { timeout: SLOW }, () => {
 
   it('Yol üstü haritasını ekranın zinciri ve kayıtlarıyla çizer: güzergâh çizgisi ve illerin adları', () => {
     const svg = sheet('--corridor', '23,6');
-    for (const text of ['74 KAYIT · 4 İŞARET', '<polyline ', ...['Elazığ', 'Malatya', 'Sivas', 'Yozgat', 'Kırıkkale', 'Ankara'].map((name) => `>${name}<`)]) {
+    // Zincir: Elazığ, Malatya, Sivas, Yozgat, Kırıkkale, Ankara; yakınlık verilmezse 25 km.
+    expectCounts(svg, rowsAlong([23, 44, 58, 66, 71, 6], 25));
+    for (const text of ['<polyline ', ...['Elazığ', 'Malatya', 'Sivas', 'Yozgat', 'Kırıkkale', 'Ankara'].map((name) => `>${name}<`)]) {
       expect(svg).toContain(text);
     }
     expect(/points="([^"]+)"/.exec(svg)[1].split(' ')).toHaveLength(6);

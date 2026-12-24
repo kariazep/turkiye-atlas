@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { atlasByPlate } from '../data/atlas/index';
 import { atlasFor } from '../data/atlas/merged';
+import { TUNCELI_SAMPLE } from '../data/atlas/sampleProvinces.testHelper';
 import {
   FOOD_CATEGORIES,
   PLACE_KINDS,
@@ -38,7 +39,6 @@ const REAL = {
     'Karaleylek Kanyonu',
     'Keban Biberi',
   ],
-  tunceliDistricts: ['Merkez', 'Merkez / Ovacık', 'Merkez / Pülümür'],
 };
 
 const base = { sources: ['Örnek'], verifiedOn: '2026-12-22' };
@@ -221,9 +221,11 @@ describe('filterScope', () => {
   });
 
   it('Bu ay yalnızca seçili türde eşleşen kayıt varken görünür', () => {
+    // Yalnızca Elazığ dosyası: öteki illere ay yazılınca değişmez.
+    const elazigOnly = { [ELAZIG]: atlasByPlate[ELAZIG] };
     for (const province of ['all', ELAZIG] as const) {
       const shownIn = (month: number) => {
-        const { visible } = filterScope(province, month, atlasByPlate);
+        const { visible } = filterScope(province, month, elazigOnly);
         return KIND_FILTERS.filter((kind) => visible[kind].practical.includes('thisMonth'));
       };
       // Aralık'ta yalnızca yer, Eylül'de yalnızca lezzet, Temmuz'da ikisi de vardır.
@@ -297,8 +299,8 @@ describe('filterScope', () => {
     for (const kind of KIND_FILTERS) {
       expect(filterScope('all', 1, sample).visible[kind].districts).toEqual([]);
     }
-    const tunceli = filterScope(TUNCELI, 1, atlasByPlate).visible.all.districts;
-    expect(tunceli.filter((district) => district.startsWith('Merkez'))).toEqual(REAL.tunceliDistricts);
+    const tunceli = filterScope(TUNCELI, 1, { [TUNCELI]: TUNCELI_SAMPLE }).visible.all.districts;
+    expect(tunceli).toEqual(['Merkez', 'Merkez / Ovacık', 'Merkez / Pülümür', 'Ovacık', 'Pülümür']);
   });
 
   it('türler ve öncelik kapsamdan okunur', () => {
@@ -307,7 +309,7 @@ describe('filterScope', () => {
     expect([...elazig.visible.lezzet.foodCategories].sort()).toEqual(['corba', 'yemek']);
     expect(filterScope(44, 1, SAMPLE).visible.yer.placeKinds).toEqual(['kale']);
     expect(filterScope(ELAZIG, 1, atlasByPlate).hasPriority).toBe(true);
-    expect(filterScope(MALATYA, 1, atlasByPlate).hasPriority).toBe(false);
+    expect(filterScope(MALATYA, 1, SAMPLE).hasPriority).toBe(false);
     expect(filterScope(99, 1, SAMPLE).visible.yer).toMatchObject({ districts: [], placeKinds: [], practicalCount: 0 });
   });
 

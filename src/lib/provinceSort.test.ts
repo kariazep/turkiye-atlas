@@ -1,8 +1,9 @@
-// İl sayfasının sıralama ve ilçe seçenekleri: gerçek veriyle (Elazığ, Malatya, Tunceli) ve küçük örneklerle.
+// İl sayfasının sıralama ve ilçe seçenekleri: Elazığ'ın gerçek verisiyle ve küçük örneklerle.
 import { describe, expect, it } from 'vitest';
 import { atlasByPlate } from '../data/atlas/index.ts';
 import { getAtlas, sortByName } from '../data/atlas/lookup';
 import { atlasFor } from '../data/atlas/merged';
+import { MALATYA_SAMPLE, TUNCELI_SAMPLE } from '../data/atlas/sampleProvinces.testHelper';
 import type { AtlasFile, AtlasFood, AtlasPlace, AtlasVenue } from '../data/atlas/types';
 import {
   PROVINCE_SORTS,
@@ -16,8 +17,6 @@ import {
 } from './provinceSort';
 
 const ELAZIG = getAtlas(23, atlasByPlate) as AtlasFile;
-const MALATYA = getAtlas(44, atlasByPlate) as AtlasFile;
-const TUNCELI = getAtlas(62, atlasByPlate) as AtlasFile;
 const CENTER = { lat: 38.6748, lon: 39.2225 };
 
 const ELAZIG_DISTRICTS = [
@@ -63,8 +62,8 @@ describe('sunulan sıralamalar', () => {
     expect(sortChoices(venues, true)).toEqual(['byDistance', 'byName', 'byKind']);
   });
 
-  it('önceliği yazılmamış ilde (Malatya) "Önerilen önce" yoktur', () => {
-    expect(sortChoices(sectionRecords(MALATYA, 'gezilecek'), false)).toEqual(['byName', 'byDistrict', 'byKind']);
+  it('önceliği yazılmamış ilde "Önerilen önce" yoktur', () => {
+    expect(sortChoices(sectionRecords(MALATYA_SAMPLE, 'gezilecek'), false)).toEqual(['byName', 'byDistrict', 'byKind']);
   });
 
   it('tek grup oluşturan sıralama sunulmaz', () => {
@@ -102,8 +101,8 @@ describe('ilçeler', () => {
     expect(districtChoices(sectionRecords(ELAZIG, 'mekanlar'))).toEqual([]);
   });
 
-  it('Tunceli: ilçe değeri kayıtta yazıldığı gibi ayrı seçenek ve ayrı gruptur', () => {
-    const records = sectionRecords(TUNCELI, 'gezilecek');
+  it('iki ilçe sayan ilçe değeri kayıtta yazıldığı gibi ayrı seçenek ve ayrı gruptur', () => {
+    const records = sectionRecords(TUNCELI_SAMPLE, 'gezilecek');
     const options = districtChoices(records).map(({ district }) => district);
     expect(options).toEqual(expect.arrayContaining(['Merkez', 'Merkez / Ovacık', 'Merkez / Pülümür', 'Ovacık', 'Pülümür']));
     expect(arrangeRecords(records, 'byDistrict', null).map(({ name }) => name)).toEqual(options);

@@ -4,6 +4,7 @@ import { act, StrictMode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { browserBack, mount, page, type FakeNode } from './dom.testHelper';
 import { atlasByPlate } from '../data/atlas';
+import { ELAZIG_COUNT } from '../data/atlas/elazigCount.testHelper';
 import type { AtlasFile } from '../data/atlas/types';
 import { createJournalController, LOADING_STATE, readyState, type JournalState } from '../lib/journal/controller';
 import { EMPTY_JOURNAL, addVisit } from '../lib/journal/model';
@@ -18,7 +19,8 @@ import { MapScreen } from './MapScreen';
 
 // Atlas kayıtlarına ve il komşuluklarına bağlı beklentiler; veri değişince yalnızca burası güncellenir.
 const MARKED = '23-harput-kalesi';
-const NUMBERS = 'Gezilen 1/27 · Tadılan 0/19 · Mekân 0/10 · haritada 37 kayıt';
+const { places, foods, venues, located } = ELAZIG_COUNT;
+const NUMBERS = `Gezilen 1/${places} · Tadılan 0/${foods} · Mekân 0/${venues} · haritada ${located} kayıt`;
 const ELAZIG = ['Bingöl', 'Diyarbakır', 'Erzincan', 'Malatya', 'Tunceli'];
 const YALOVA = ['Bursa', 'Kocaeli'];
 const MALATYA = ['Adıyaman', 'Diyarbakır', 'Elazığ', 'Erzincan', 'Kahramanmaraş', 'Sivas'];

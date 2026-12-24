@@ -1,11 +1,13 @@
 // Dosyadaki noktanın ili, ilçesi ve benzer kaydı. İl, noktayı içeren ilçe çiziminden bulunur; gerçek atlas ve gerçek
 // çizimlerle sınanır.
 import { beforeAll, describe, expect, it, vi } from 'vitest';
+import { LOCATED_ROWS } from '../../data/atlas/atlasCount.testHelper';
 import { atlasByPlate } from '../../data/atlas/index';
 import { atlasFor } from '../../data/atlas/merged';
 import { loadDistricts } from '../../data/districts';
 import { provinces } from '../../data/provinces';
 import { parseRings, ringsContain } from '../../data/provinceGeometry';
+import { isInShape, kmToEdge } from '../../data/shapeCheck.testHelper';
 import { provinceAt, provinceContains, toMapPoint } from '../../data/turkeyMap';
 import { strings } from '../../strings';
 import { KM_PER_DEGREE, distanceKm, type Coordinates } from '../distance';
@@ -31,24 +33,36 @@ const located = [...recordIndex(atlasByPlate)].flatMap(([key, { type, plate, rec
 const KALE = 'yer:23-harput-kalesi';
 const castle = located.find(({ key }) => key === KALE) ?? located[0];
 
+// Bütün illerin ilçe çizimleri.
+const drawings = Object.values(
+  import.meta.glob<{ plate: number; districts: { d: string }[] }>('../../data/districts/*.json', { eager: true, import: 'default' }),
+);
+// Noktayı içeren ilçe çiziminin ili; hiçbiri içermiyorsa undefined.
+const drawnIn = (lat: number, lon: number) => drawings.find(({ districts }) => districts.some(({ d }) => isInShape(d, lat, lon)))?.plate;
+const kmToProvince = (plate: number, lat: number, lon: number) =>
+  Math.min(...(drawings.find((drawing) => drawing.plate === plate)?.districts ?? []).map(({ d }) => kmToEdge(d, lat, lon)));
+
 describe('ilin bulunması', () => {
   let placed: ImportPoint[];
   beforeAll(async () => {
     placed = await place(located.map(({ name, lat, lon }) => at(lat, lon, name)));
   });
 
-  it('atlasın konumlu bütün kayıtlarında yalnızca il sınırındaki beş kaydın ili başkadır', () => {
-    // Gerçek veriye bağlı beklenti: içerik ya da çizim değişince burası güncellenir.
-    expect(located).toHaveLength(1222);
-    const wrong = located.flatMap(({ plate, name }, index) => (placed[index].province === plate ? [] : [name]));
-    expect(wrong.sort()).toEqual(['Ağrı Dağı', 'Dumlupınar Şehitliği', 'Golan Kaplıcaları', 'Saklıkent Kanyonu', 'Tuzla Köprüsü (Sekili Köprüsü)']);
+  it('atlasın konumlu bütün kayıtlarında yalnızca il sınırında olup çizimi öteki ilde kalan kaydın ili başkadır', () => {
+    expect(located).toHaveLength(LOCATED_ROWS.length);
+    const wrong = located.filter(({ plate }, index) => placed[index].province !== plate);
+    expect(wrong.map(({ name }) => name)).toContain('Ağrı Dağı');
+    expect(wrong).toEqual(located.filter(({ plate, lat, lon }) => ![plate, undefined].includes(drawnIn(lat, lon))));
+    // Daha uzaktaki kaydın konumu ya da ili yanlış yazılmıştır.
+    expect(wrong.filter(({ plate, lat, lon }) => kmToProvince(plate, lat, lon) > 3)).toEqual([]);
     const underground = located.findIndex(({ name }) => name.startsWith('Derinkuyu'));
     expect(where(placed[underground])).toBe('Nevşehir, Derinkuyu');
   });
 
   it('hiçbir ilçe çizimine düşmeyen kayıtların (kıyı, ada) ili doğrudur ve sınırda sayılır', () => {
     const border = located.filter((_, index) => isAtBorder(placed[index]));
-    expect(border).toHaveLength(30);
+    expect(border.length).toBeGreaterThan(0);
+    expect(border.map(({ key }) => key)).toEqual(located.filter(({ lat, lon }) => drawnIn(lat, lon) === undefined).map(({ key }) => key));
     for (const { plate, lat, lon, name } of border) {
       expect(provinceAt(lat, lon), name).toBe(plate);
     }
@@ -203,8 +217,9 @@ describe('benzer kayıt', () => {
       expect(placed).toHaveLength(points.length);
       expect(placed.filter(({ similar }) => similar === null)).toEqual([]);
       if (!isRoute) {
-        // Ad eşleşmeyenler ili sınırda başka çıkan beş kayıttır; onlar da yakınlıkla bulunur.
-        expect(placed.filter(({ similar }) => similar?.by !== 'name')).toHaveLength(5);
+        // Ad eşleşmeyenler, çizimi öteki ilde kalan sınırdaki kayıtlardır; onlar da yakınlıkla bulunur.
+        const elsewhere = located.filter(({ plate, lat, lon }) => ![plate, undefined].includes(drawnIn(lat, lon)));
+        expect(located.filter((_, index) => placed[index].similar?.by !== 'name')).toEqual(elsewhere);
       }
     }
   });

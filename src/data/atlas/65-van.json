@@ -2,7 +2,9 @@
   "schemaVersion": 2,
   "province": 65,
   "updatedOn": "2026-12-24",
-  "contentLevel": 1,
+  "contentLevel": 2,
+  "tagline": "Tuşpa'nın kalesi, Akdamar'ın taş kabartmaları, otlu peyniri ve kahvaltısıyla bilinir.",
+  "intro": "Van, Türkiye'nin en büyük gölünün kıyısında, Urartu başkenti Tuşpa'nın kurulduğu yerdedir. Van Kalesi, Çavuştepe ve Ayanis Urartu çağını; Gevaş'taki kümbet ve mezarlık ile Hoşap Kalesi sonraki yüzyılları anlatır. Akdamar'a tekneyle geçilir, Muradiye'de şelale, Erçek'te flamingolar izlenir. Sabah otlu peynir, murtuğa ve kavutla başlar; keledoş, sengeser ve inci kefali öteki bilinen yemeklerdir. Savatlı gümüş işlemesi ile keçi kılından reşik tescilli el sanatlarındandır.",
   "whenToGo": "Hava haziran başından eylül sonuna kadar gezmek için ılımandır. Kış soğuk geçer.",
   "bestMonths": [
     6,
@@ -18,6 +20,8 @@
       "kind": "kale",
       "lat": 38.50293,
       "lon": 43.34054,
+      "hook": "Yukarıdan bakınca şehirle gölün yanında uzaktaki Nemrut Dağı da görülebilir.",
+      "priority": "mutlaka",
       "why": "Urartu başkenti Tuşpa'nın, Van Gölü kıyısında yaklaşık 100 metre yükselen kalker kayalık üzerine kurulan kalesi MÖ 9. yüzyıla uzanır. Çivi yazılı kitabeleri, kaya mezarları ve tepeden göl manzarası vardır; 2016'dan beri UNESCO geçici listesindedir.",
       "fee": "ucretli",
       "museumCard": true,
@@ -43,6 +47,8 @@
       "kind": "kilise",
       "lat": 38.34167,
       "lon": 43.03528,
+      "hook": "Adadaki badem ağaçları nisan ve mayısta çiçek açar.",
+      "priority": "mutlaka",
       "why": "Vaspurakan Kralı I. Gagik'in 915-921'de yaptırdığı kilise, dış cephelerindeki Kitab-ı Mukaddes sahnelerini anlatan taş kabartmalarıyla bilinir. Gevaş'tan yaklaşık 20 dakikalık tekne yolculuğuyla gidilir; 2007'den beri anıt müzedir, 2010'dan bu yana eylülde ayin yapılır.",
       "fee": "ucretli",
       "museumCard": true,
@@ -63,6 +69,8 @@
       "kind": "doga",
       "lat": 39.05665,
       "lon": 43.75678,
+      "hook": "Yaz sıcağında bile serindir; çevresinde piknik ve kamp yapılabilecek yerler vardır.",
+      "priority": "vakit-varsa",
       "why": "Bendimahi Çayı'nın Muradiye yakınında oluşturduğu şelale, adını Bağdat seferinde buradan geçtiği anlatılan IV. Murat'tan alır. Akıntının üzerindeki asma köprüden izlenir; kışın donan suyuyla ayrı bir görünüme bürünür.",
       "ids": {
         "osm": "node/2148113269",
@@ -73,7 +81,8 @@
         "NTV",
         "OpenStreetMap",
         "Wikidata",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Turna"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -84,6 +93,8 @@
       "kind": "kale",
       "lat": 38.31715,
       "lon": 43.80177,
+      "hook": "Taç kapısının üzerinde aslan kabartmaları, iç kale girişinde Farsça kitabe vardır.",
+      "priority": "meraklisina",
       "why": "Hoşap Çayı kıyısındaki sarp kayalıkta yükselen kale, bugünkü biçimini 17. yüzyıl ortasında Mahmudi Beyi Sarı Süleyman Bey'in yaptırmasıyla aldı; dış surların çoğu yıkıldı, gözetleme kulesi ve iç kale ayakta. Bakanlığın listesinde kapalı görünüyor. Gitmeden bakılmalı.",
       "ids": {
         "osm": "node/1449289710",
@@ -95,9 +106,10 @@
         "goturkiye.com",
         "OpenStreetMap",
         "Wikidata",
-        "Kültür Varlıkları ve Müzeler Genel Müdürlüğü (kapalı müzeler listesi)"
+        "Kültür Varlıkları ve Müzeler Genel Müdürlüğü (kapalı müzeler listesi)",
+        "Ensonhaber"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "65-cavustepe-kalesi",
@@ -106,6 +118,8 @@
       "kind": "kale",
       "lat": 38.35269,
       "lon": 43.45982,
+      "hook": "Tapınağın doğusundaki depoda omuzlarına kadar gömülü yüz kadar büyük küp bulundu.",
+      "priority": "meraklisina",
       "why": "Urartu Kralı II. Sarduri'nin MÖ 8. yüzyılda kurdurduğu kale iki tepeye yayılır; aşağı ve yukarı kale, iki tapınak, saray bölümleri ve çivi yazılı inşa kitabesi görülür. Kazılar 1961'de başladı, 2014'ten beri yeniden sürüyor.",
       "fee": "ucretsiz",
       "ids": {
@@ -129,6 +143,8 @@
       "kind": "muze",
       "lat": 38.50394,
       "lon": 43.34365,
+      "hook": "Paleolitik Çağ'dan Osmanlı'ya uzanan eserler 23 salona zaman sırasıyla dizilir.",
+      "priority": "vakit-varsa",
       "status": "gecici-kapali",
       "why": "Van Kalesi'nin yakınındaki yeni binasında 2019'dan beri hizmet veren müze, dünyanın en zengin Urartu koleksiyonlarından birini, Urartu takılarını ve Hakkâri stellerini sergiler. Ocak 2026'da yenileme için geçici kapandı; gitmeden açık mı bakılmalı.",
       "ids": {
@@ -155,7 +171,9 @@
       "kind": "gol",
       "lat": 38.65628,
       "lon": 42.97326,
-      "why": "Türkiye'nin en büyük gölü (yaklaşık 3.713 km²), Nemrut Yanardağı'nın lavlarının akışı kesmesiyle oluşmuş sodalı bir set gölüdür. Tuzlu ve bazik suyunda yalnızca endemik inci kefali yaşar; kıyı ilçelerinden gün batımı izlenir.",
+      "hook": "İnci kefali mayıs ve haziranda buradan derelere göç eder, engelleri sıçrayarak aşar.",
+      "priority": "mutlaka",
+      "why": "Türkiye'nin en büyük gölü (yaklaşık 3.713 km²), Nemrut Yanardağı'nın lavlarının akışı kesmesiyle oluşmuş sodalı bir set gölüdür. Tuzlu ve bazik suyunda balık olarak yalnızca endemik inci kefali yaşar; kıyı ilçelerinden gün batımı izlenir.",
       "ids": {
         "osm": "relation/36995",
         "wikidata": "Q126307"
@@ -165,9 +183,10 @@
         "Hürriyet",
         "OpenStreetMap",
         "Wikidata",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Türk Patent Coğrafi İşaretler Portalı"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "65-ercek-golu",
@@ -176,6 +195,8 @@
       "kind": "gol",
       "lat": 38.66693,
       "lon": 43.5826,
+      "hook": "İnci kefali yalnız Van Gölü'nde değil, bu gölde de yaşar.",
+      "priority": "meraklisina",
       "why": "Van'ın doğusundaki bu set gölü kesin korunacak hassas alan ilan edilmiş bir sulak alandır. Türkiye'de görülen kuş türlerinin yaklaşık yarısı burada kaydedildi; flamingolar ilkbahardan ekim-kasıma kadar kıyılarında toplanır.",
       "ids": {
         "osm": "relation/1808092",
@@ -185,7 +206,8 @@
         "Milliyet",
         "DHA",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Türk Patent Coğrafi İşaretler Portalı"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -196,6 +218,8 @@
       "kind": "park",
       "lat": 38.57549,
       "lon": 43.281,
+      "hook": "Kedilerin tüyü beyazdır; bir gözü mavi, öteki kehribar renginde olabilir.",
+      "priority": "vakit-varsa",
       "why": "Van Yüzüncü Yıl Üniversitesi'nin Van Kedisi Araştırma ve Uygulama Merkezi'nde, farklı renkte gözleri ve suyu sevmesiyle bilinen Van kedileri üretilip korunur. Ziyaretçiler kedileri yakından görebilir; yaz aylarında kalabalık artar.",
       "ids": {
         "osm": "node/5358434923"
@@ -204,7 +228,8 @@
         "Gazete Vatan",
         "NTV",
         "OpenStreetMap",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Turna"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -215,6 +240,8 @@
       "kind": "seyir",
       "lat": 38.41969,
       "lon": 43.26637,
+      "hook": "Aşağıdaki Edremit kıyısı sakin bir mola yeri diye anılır.",
+      "priority": "vakit-varsa",
       "why": "Edremit Kalesi'nin bulunduğu tepede belediyenin yaptırdığı ve 2019 başında açılan seyir terası, Van Gölü kıyısını ve gün batımını yukarıdan izlemek için kullanılır.",
       "ids": {
         "osm": "node/7040619085"
@@ -224,7 +251,8 @@
         "goturkiye.com",
         "OpenStreetMap",
         "Wikidata",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Turna"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -235,6 +263,8 @@
       "kind": "cami",
       "lat": 38.49816,
       "lon": 43.3387,
+      "hook": "Cami koyu ve açık iki renk taştandır; aynı renkler minarede kuşak kuşak döner.",
+      "priority": "vakit-varsa",
       "why": "Eski Van'da cami, medrese ve türbeden oluşan 16. yüzyıl külliyesi; caminin kitabesi 1567-68 tarihlidir ve yapı Mimar Sinan'ın eser listesinde anılır. Birinci Dünya Savaşı'nda harap oldu, onarılan camide 2011'de 97 yıl sonra ilk teravih kılındı.",
       "sources": [
         "Küre Ansiklopedi",
@@ -242,7 +272,8 @@
         "goturkiye.com",
         "OpenStreetMap",
         "Wikidata",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "TDV İslâm Ansiklopedisi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -253,6 +284,8 @@
       "kind": "kale",
       "lat": 38.70839,
       "lon": 43.21121,
+      "hook": "Kaleye, eski demiryolu traverslerinden yapılmış yaklaşık 1 kilometrelik patikayla çıkılır.",
+      "priority": "meraklisina",
       "why": "Van Gölü'nün doğu kıyısında, gölden yaklaşık 250 m yüksekteki tepede Urartu Kralı II. Rusa'nın MÖ 7. yüzyılda yaptırdığı kale; Haldi tapınağı ve kabartmalı duvarlarıyla bilinir. 1989'dan beri kesintisiz kazı yapılıyor.",
       "ids": {
         "osm": "way/185622364",
@@ -263,7 +296,8 @@
         "NTV",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "gzt"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -274,6 +308,8 @@
       "kind": "turbe",
       "lat": 38.31065,
       "lon": 43.11723,
+      "hook": "Mezar taşlarının boyu 2,5 metreyi bulur; kiminde şamdan, ikisinde çevgan motifi var.",
+      "priority": "vakit-varsa",
       "why": "Melik İzzeddin'in kızı Halime Hatun için 1335'te yaptırılan iki katlı kümbet, binden fazla mezar taşının bulunduğu Gevaş Selçuklu Mezarlığı'nın doğu ucundadır. Mezarlıkta 2022'den beri kazı ve koruma çalışması sürüyor.",
       "ids": {
         "osm": "way/1120968850"
@@ -294,6 +330,8 @@
       "kind": "carsi",
       "lat": 38.50136,
       "lon": 43.39503,
+      "hook": "Masalar sokağın ortasına, gölgeliğin altına kurulur; ilk salonlar sabah beşte açılır.",
+      "priority": "vakit-varsa",
       "why": "Şehir merkezindeki bu yaya sokağı sabahın erken saatlerinden itibaren Van kahvaltısı sunan salonlarla doludur; aralarında kuşaklardır aynı ailenin işlettiği eski kahvaltı evleri bulunur.",
       "sources": [
         "NPR",
@@ -310,19 +348,43 @@
       "category": "peynir",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "İçine altı yabani ot girmek zorundadır; Evliya Çelebi kentte otlu bir peynir anar.",
+      "priority": "mutlaka",
       "description": "Çoğunlukla koyun sütünden yapılan, sirmo, heliz, mendo, siyabo ve kekik gibi yayla otları katılan peynir. Kuru tuzlanıp küplere basılarak toprak altında aylarca olgunlaştırılan türü ile taze yenen salamura türü vardır.",
+      "ingredients": [
+        "Koyun (inek, keçi) sütü",
+        "Sirmo, mendo, heliz, siyabo",
+        "Yabani nane ve kekik",
+        "Peynir mayası",
+        "Tuz"
+      ],
+      "origin": "Van ve Hakkâri'de 200 yılı aşkın süredir yapılır. Tescil belgesi geleneği konargöçer hayvancılığa ve yörenin zengin bitki örtüsüne bağlar.",
+      "whenEaten": "En çok nisan-haziranda yapılır, salamura otla sonraki aylara da uzar; yörede her öğünde yenir.",
+      "howEaten": "Kahvaltıda yenir; lavaşla birlikte tavada pişirilenine zıvırçe denir.",
+      "variants": "Salamurada 30-60 gün bekleyeni taze yenir; kuru tuzlananı 4-7 ay toprak altında olgunlaşır.",
       "registration": {
         "no": 405,
         "date": "2018-12-31",
+        "holder": "Van Ticaret ve Sanayi Odası",
+        "area": "Van ve Hakkâri illeri.",
         "group": "Peynirler"
       },
+      "whereToBuy": [
+        {
+          "name": "Tarihi Peynirciler Çarşısı",
+          "kind": "carsi-pazar",
+          "district": "İpekyolu"
+        }
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "NTV",
-        "Hürriyet"
+        "Hürriyet",
+        "yemek.com",
+        "Takvim"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "65-van-kahvaltisi",
@@ -330,17 +392,36 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "2014'te 51.793 kişi aynı sofrada buluştu, kahvaltı rekorlar kitabına girdi.",
+      "priority": "mutlaka",
       "description": "Otlu peynir, murtuğa, kavut, kavurmalı yumurta, cacık, kaymak ve karakovan balını bir araya getiren kahvaltı sofrası. Tescil başvurusunu Van Yüzüncü Yıl Üniversitesi yaptı.",
+      "ingredients": [
+        "Van otlu peyniri",
+        "Murtuğa ve kavut",
+        "Kaymak ve tereyağı",
+        "Bal ve gül reçeli",
+        "Cacık",
+        "Yumurta"
+      ],
+      "origin": "Tescil belgesi geleneği, sabah namazından sonra dükkânını açıp eve dönmeden şehirde kahvaltı eden esnafa bağlar. Belgeye göre ilk süt evi 1947'de açıldı, sonra süt evlerinin yerine kahvaltı salonları geçti.",
+      "whenEaten": "Salonlar sabah beş sularında açılır, öğleden sonraya kadar kahvaltı sunar.",
+      "howEaten": "Serpme kurulur; tescil belgesine göre patates kızartması, salam, sosis ve börek sofrada yer almaz.",
+      "variants": "Yumurta haşlanmış, sahanda, sucuklu, kavurmalı ya da menemen olur; cacık çökelek ya da süzme yoğurtla yapılır.",
       "registration": {
         "no": 504,
         "date": "2020-07-16",
+        "holder": "Van Yüzüncü Yıl Üniversitesi",
+        "area": "Van ili.",
         "group": "Diğer ürünler"
       },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "NTV",
         "gzt",
-        "goturkiye.com"
+        "goturkiye.com",
+        "CNN Travel",
+        "NPR",
+        "Turna"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -350,19 +431,36 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Yapımı zahmetlidir; pişirilen evden en az dört beş eve daha pay çıkar.",
+      "priority": "vakit-varsa",
       "description": "Et, nohut, yeşil mercimek ve aşurelik buğdayın, adını veren keledoş otu ve kurutla birlikte pişirildiği, üzerine tereyağı gezdirilerek sunulan yemek; kalabalık aile sofraları ve özel günler için yapılır.",
+      "ingredients": [
+        "Kuşbaşı koyun eti",
+        "Nohut ve yeşil mercimek",
+        "Aşurelik buğday",
+        "Keledoş otu",
+        "Kurut",
+        "Tereyağı"
+      ],
+      "origin": "Tescil belgesine göre bilinen en eski hâli 1800'lerin sonunda Van'da yapılıyordu. Kadınlar bir araya gelip tandırda pişirir.",
+      "whenEaten": "Özel günlerde yapılır; eskiden kente gelen önemli konuklara öğle ya da akşam yemeğinde ikram edilirdi.",
+      "howEaten": "Ortasına tereyağı konur, üstüne yağda kızdırılmış pul biber gezdirilir.",
+      "variants": "Sarımsak isteğe bağlıdır.",
       "registration": {
         "no": 229,
         "date": "2017-11-08",
+        "holder": "Van Ticaret ve Sanayi Odası",
+        "area": "Van ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Temmuz 2026'da Şehr-i Van Sofrası'nın işletmecisi bu yemeği önerdi; gitmeden sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "gzt",
         "goturkiye.com"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "65-murtuga",
@@ -370,19 +468,34 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Un, tereyağı ve yumurta yeter; savaş yıllarının kıtlığından doğduğu anlatılır.",
+      "priority": "vakit-varsa",
       "description": "Tereyağında kavrulan una çırpılmış yumurta katılarak yapılan, Van kahvaltısında sıcak yenen tabak; sade ya da bal ve reçelle tüketilir.",
+      "ingredients": [
+        "Tam buğday unu",
+        "Tereyağı",
+        "Yumurta",
+        "Tuz"
+      ],
+      "origin": "Tescil belgesinde, savaş dönemlerinde eldeki az malzemeyle doyurucu bir yiyecek yapma ihtiyacından doğduğu anlatılır. Yumurta katılmadan önceki kavrulmuş una çörek içi denir.",
+      "whenEaten": "Kahvaltıda yenir.",
+      "howEaten": "Ocaktan alınınca sıcak sunulur; sade, tuzlu, balla ya da reçelle yenir.",
       "registration": {
         "no": 243,
         "date": "2017-11-23",
+        "holder": "Van Ticaret ve Sanayi Odası",
+        "area": "Van ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Van kahvaltısının zorunlu ürünlerindendir; kentteki kahvaltı salonlarında aranır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "NTV",
-        "Hürriyet"
+        "Hürriyet",
+        "yemek.com"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "65-van-kavut",
@@ -390,19 +503,34 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Sütte bekletilip kurutulan buğdayın el değirmeninde öğütülmesiyle elde edilen unun yağda kavrulup bal, şeker ya da pekmezle tatlandırıldığı koyu kahvaltılık.",
+      "hook": "Buğday 12 saat sütte bekletilir, kuruyunca bazalt el değirmeninde iri öğütülür.",
+      "priority": "vakit-varsa",
+      "description": "İri öğütülmüş buğday ununun yağda kavrulup bal, pekmez ya da gül reçeliyle tatlandırıldığı koyu kahvaltılık.",
+      "ingredients": [
+        "Tir buğdayı unu",
+        "Süt",
+        "Tereyağı",
+        "Pekmez, bal ya da gül reçeli"
+      ],
+      "origin": "Urartulardan kaldığı, uzun savaşlarda askerleri doyurduğu anlatılır. 16. yüzyılda Şeref Han, 17. yüzyılda Evliya Çelebi ondan söz eder. Yörede gavut ve pohin adları da kullanılır.",
+      "whenEaten": "Kahvaltıda ve sahurda yenir.",
+      "howEaten": "Üzerine pekmez, gül reçeli ya da bal dökülür, açık ekmekle yenir.",
+      "variants": "Elmalı kavut eskiden yapılan bir çeşittir; bugün üretilmez.",
       "registration": {
         "no": 390,
         "date": "2018-10-25",
+        "holder": "Van Ticaret ve Sanayi Odası",
+        "area": "Van ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Kahvaltı sofralarında aranır; Tarihi Peynirciler Çarşısı çevresinde sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Hürriyet",
         "yemek.com",
         "gzt"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "65-van-golu-inci-kefali",
@@ -410,18 +538,28 @@
       "category": "et-balik",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "1900'lerin başında avın bir bölümü tuzlanıp Erzurum, Bitlis ve İran'a yollanırdı.",
+      "priority": "vakit-varsa",
       "description": "Van Gölü havzasına özgü, gölün sodalı suyuna uyum sağlamış tek balık. Üremek için ilkbaharda göle dökülen derelere göç eder; 15 Nisan-15 Temmuz arası avı yasaktır. Taze, kurutularak ya da kızartılarak yenir.",
+      "origin": "Dünyada yalnızca Van Gölü havzasında yaşar. Yakuti'nin Mu'cemü'l-Büldan'ında gölde tutulup tuzlanarak satılan bir balık geçer; Lynch 1890'larda gölde tek balık türü bulunduğunu yazar.",
+      "whenEaten": "Üreme göçü nedeniyle 15 Nisan-15 Temmuz arasında avlanması yasaktır; tazesi bu dönemin dışında yenir.",
+      "howEaten": "Kılçığı azdır; tandırda kurutulmuşu ya da yağda pişirilen tazesi yenir.",
+      "variants": "Van balığı, Van kefali ve Van uçan balığı adlarıyla da bilinir.",
       "registration": {
         "no": 1719,
         "date": "2025-04-10",
+        "holder": "Doğu Anadolu Kalkınma Ajansı",
+        "area": "Van Gölü.",
         "group": "İşlenmiş ve işlenmemiş et ürünleri"
       },
+      "howToFind": "Yasağın bittiği 15 Temmuz'dan sonra kentteki balıkçı tezgâhlarında taze satılır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "gzt"
+        "gzt",
+        "haberler.com (İHA)"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "65-van-tava-yemegi",
@@ -429,12 +567,28 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Eskiden bayram ve düğünlerde, odun ateşinde yüzlerce kişilik kazanlarda yapılırdı.",
+      "priority": "vakit-varsa",
       "description": "Kemikli kuzu ya da dana eti, kuyruk yağı, biber, sarımsak ve domatesin derin tavada kat kat dizilip su eklenmeden fırında ağır ateşte pişirildiği yemek; esnaf tavası diye de anılır.",
+      "ingredients": [
+        "Kemikli kuzu ya da sığır eti",
+        "Domates",
+        "Kuru soğan",
+        "Biber ve sarımsak",
+        "Kuyruk yağı",
+        "Salça"
+      ],
+      "whenEaten": "Hem günlük öğünlerde hem de düğün, davet, bayram ve festivallerde yenir.",
+      "howEaten": "Fırından çıkınca tabaklara alınır, sıcak yenir.",
+      "variants": "Kuyruk yağıyla, tereyağıyla ya da ikisi birlikte kullanılarak yapılır.",
       "registration": {
         "no": 1711,
         "date": "2025-03-05",
+        "holder": "Van Ticaret ve Sanayi Odası",
+        "area": "Van ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -448,18 +602,33 @@
       "category": "corba",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Adında ayran geçse de içecek değildir; buğdaylı, kabaklı sıcak bir yemektir.",
+      "priority": "vakit-varsa",
       "description": "Un, yoğurt ve yumurtayla bağlanan çorbaya dövme buğday, sakız kabağı ve mevsimine göre evelik otu ya da ıspanak katılır; tereyağıyla pişirilip taze kişnişle sunulur.",
+      "ingredients": [
+        "Dövme buğday",
+        "Yoğurt",
+        "Sakız kabağı",
+        "Evelik otu ya da ıspanak",
+        "Un ve yumurta",
+        "Tereyağı"
+      ],
+      "howEaten": "Üstüne kıyılmış taze kişniş serpilip sıcak yenir.",
+      "variants": "İlkbahar ve yazda evelik otuyla, öteki mevsimlerde ıspanakla yapılır.",
       "registration": {
         "no": 1107,
         "date": "2022-05-11",
+        "holder": "Van Ticaret ve Sanayi Odası",
+        "area": "Van ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "goturkiye.com"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "65-van-sengeseri",
@@ -467,19 +636,34 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Kuşbaşı kuzu eti ve yeşil mercimeğin soğan ve salçayla pişirildikten sonra suda eritilen kurutla kaynatıldığı, özellikle kışın sıcak yenen yemek.",
+      "hook": "Koyun sütünden kurut ılık suda ezilir, süzülüp en son tencereye katılır.",
+      "priority": "vakit-varsa",
+      "description": "Kuşbaşı koyun eti ve yeşil mercimeğin soğan ve salçayla pişirildikten sonra suda eritilen kurutla kaynatıldığı, özellikle kışın sıcak yenen yemek.",
+      "ingredients": [
+        "Kuşbaşı koyun eti",
+        "Yeşil mercimek",
+        "Koyun sütünden kurut",
+        "Soğan ve sarımsak",
+        "Salça",
+        "Tereyağı"
+      ],
+      "whenEaten": "Daha çok kışın yapılır.",
+      "howEaten": "Kurut katılıp bir taşım kaynayınca sıcak yenir.",
       "registration": {
         "no": 958,
         "date": "2021-11-26",
+        "holder": "Van Ticaret ve Sanayi Odası",
+        "area": "Van ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "goturkiye.com",
         "Hürriyet"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "65-ercis-uzumu",
@@ -487,12 +671,23 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Kabuğu ince olduğundan uzun dayanmaz; hasattan hemen sonra kasalarla satılır.",
+      "priority": "vakit-varsa",
       "description": "Erciş'te yetişen morumsu siyah, ince kabuklu üzüm; eylülde hasat edilir. Sofralık, salamura yaprak ve şıra için kullanılır, pestili ve pekmezi de yapılır. Tescil başvurusunu Van Ticaret Borsası yaptı.",
+      "origin": "Erciş'in yerli çeşididir; bağlar kendi kökü üzerinde büyüyen yaşlı omcalardan oluşur. Tescil belgesi niteliğini gölün yumuşattığı havaya, yüksek rakıma ve gece-gündüz sıcaklık farkına bağlar.",
+      "whenEaten": "Eylül boyunca toplanır; tazesi hasadın ardından yenir.",
+      "howEaten": "Daha çok sofralık yenir; yaprağı salamura edilir, kimi zaman şırası çıkarılır.",
+      "months": [
+        9
+      ],
       "registration": {
         "no": 601,
         "date": "2020-11-20",
+        "holder": "Van Ticaret Borsası",
+        "area": "Van ili Erciş ilçesi.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Eylülde, bağ bozumunun hemen ardından kasalarla satışa çıkar.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -506,17 +701,29 @@
       "category": "kuruyemis",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Kabuğunun kalınlığı 1-2 milimetredir; içinin en az yüzde 60'ı yağdır.",
+      "priority": "vakit-varsa",
       "description": "Çatak'ta 1.500 metreyi aşan dağlık alanda yetişen ceviz; içi kabuğundan kolay ayrılır, çoğunlukla beyaz ya da açık sarıdır ve yağ oranı yüksektir. Hasadı eylül ortasından ekim sonuna kadar sürer.",
+      "origin": "Çatak'taki ağaçların çoğu tohumdan, kendiliğinden yetişir. Kar sularının beslediği dereler ve Botan Çayı genellikle ek sulamaya gerek bırakmaz.",
+      "whenEaten": "Eylül ortasından ekim sonuna kadar toplanır, kurutulduktan sonra yenir.",
+      "variants": "Kabuklu ya da ceviz içi olarak satılır.",
+      "months": [
+        9,
+        10
+      ],
       "registration": {
         "no": 823,
         "date": "2021-08-06",
+        "holder": "Van İl Tarım ve Orman Müdürlüğü",
+        "area": "Van ili Çatak ilçesi.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Yeni ürün, eylül ortasında başlayan hasadın ardından kurutulup çıkar. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     }
   ],
   "venues": [
@@ -527,11 +734,12 @@
       "address": "Buzhane Mahallesi, Eski Kale Yolu, Hüsrev Paşa Parkı içi",
       "lat": 38.49609,
       "lon": 43.33603,
+      "role": "yeme-icme",
+      "hook": "Van Kalesi'ni gezenler ve kalabalık gruplar için uygun bir duraktır.",
       "foods": [
-        "65-van-kahvaltisi",
-        "65-van-keledosu"
+        "65-van-kahvaltisi"
       ],
-      "why": "Eski Van'daki Hüsrev Paşa Parkı içindeki lokanta, malzemesini ilçelerdeki yerel üreticilerden alır; 2026 Kültür Yolu Festivali'nin lezzet noktalarından biri oldu. Van kahvaltısı ve tescilli keledoş için öneriliyor.",
+      "why": "Eski Van'daki Hüsrev Paşa Parkı içindeki lokanta, malzemesini ilçelerdeki yerel üreticilerden alır. Van kahvaltısıyla anılır. Gitmeden bakılmalı.",
       "ids": {
         "osm": "way/1279419338"
       },
@@ -540,7 +748,79 @@
         "yemek.com",
         "OpenStreetMap"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "65-sutcu-fevzi",
+      "name": "Sütçü Fevzi",
+      "district": "İpekyolu",
+      "address": "Kahvaltıcılar Sokağı",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "hook": "Kaymağı almak için aşçılar sabah dört buçukta işbaşı yapar.",
+      "foods": [
+        "65-van-kahvaltisi"
+      ],
+      "why": "Kahvaltıcılar Sokağı'nda yaklaşık 80 yıllık bir salon. Kaymağını kendisi yapar: kaynayan süt gece boyunca dinlenir, üstü sabah alınır. Sofraya otlu peynir, bal, zeytin ve yumurta da gelir. Gitmeden bakılmalı.",
+      "sources": [
+        "NPR",
+        "Pegasus şehir rehberi"
+      ],
+      "verifiedOn": "2026-12-24"
+    }
+  ],
+  "buys": [
+    {
+      "id": "65-van-savatli-gumus-islemesi",
+      "name": "Van Savatlı Gümüş İşlemesi",
+      "kind": "el-sanati",
+      "hook": "Oyulan desenin içi bakır, kurşun, gümüş ve kükürtten siyah bir karışımla dolar.",
+      "description": "Gümüşe çelik uçlu kalemle desen açılır, oyuklara savat denen siyah karışım doldurulup ateşe tutulur, sonra yüzey parlatılır. Yüzük, kolye, kemer ve broş yapılır; motifler arasında Van Kalesi, Van kedisi, inci kefali ve ters lale vardır. Kentte birkaç usta sürdürür.",
+      "registration": {
+        "no": 242,
+        "date": "2017-11-23",
+        "holder": "Van Ticaret ve Sanayi Odası",
+        "area": "Van ili.",
+        "group": "Halılar, kilimler ve dokumalar dışında kalan el sanatı ürünleri"
+      },
+      "whereToBuy": [
+        {
+          "name": "Bedesten Çarşısı",
+          "kind": "carsi-pazar",
+          "note": "Van merkezde; kilim, takı ve hediyelik de satılır."
+        }
+      ],
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Rudaw",
+        "Gazete Vatan"
+      ],
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "65-resik",
+      "name": "Reşik",
+      "kind": "el-sanati",
+      "hook": "Keçi kılından elde dokunan ayakkabının bugün spor ve kundura tabanlısı da yapılır.",
+      "description": "Van'ın Urartu, Selçuklu ve Osmanlı motifleri taşıyan geleneksel ayakkabısı. Unutulmaya yüz tutmuşken bir usta yeniden üretmeye başladı; Eylül 2026'da tescillendi. Yurt içinden ve dışından siparişle de alınır.",
+      "registration": {
+        "no": 1902,
+        "date": "2026-09-21"
+      },
+      "whereToBuy": [
+        {
+          "name": "Bedesten Çarşısı",
+          "kind": "carsi-pazar",
+          "note": "Ustaya ayrılan yerde üretilip satılır; sipariş de alınır."
+        }
+      ],
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Gazete Vatan (İHA)",
+        "Haber Kenti"
+      ],
+      "verifiedOn": "2026-12-24"
     }
   ]
 }

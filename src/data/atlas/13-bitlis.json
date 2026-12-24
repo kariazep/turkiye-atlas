@@ -2,7 +2,9 @@
   "schemaVersion": 2,
   "province": 13,
   "updatedOn": "2026-12-24",
-  "contentLevel": 1,
+  "contentLevel": 2,
+  "tagline": "Nemrut'un krater gölü, Ahlat'ın Selçuklu mezar taşları ve kuyuda pişen büryanıyla bilinir.",
+  "intro": "Bitlis, Van Gölü'nün batısında, dağların arasında uzanır; kent merkezi “Vadideki Güzel Şehir” diye anılır. Kale, Ulu Cami ve Şerefiye Külliyesi merkezdedir. Ahlat'ta Selçuklu Meydan Mezarlığı ile kümbetler, Tatvan'da Nemrut'un krater gölleri, Adilcevaz'da Süphan Dağı vardır. Sofranın başında kuyuda buharla pişen büryan ile onun etinden yapılan avşor çorbası gelir. Bitlis balı ile Ahlat ve Adilcevaz bastonları tescillidir.",
   "whenToGo": "Hava haziran başından eylül sonuna kadar gezmek için ılımandır. Kış soğuk geçer.",
   "bestMonths": [
     6,
@@ -18,16 +20,20 @@
       "kind": "doga",
       "lat": 38.62142,
       "lon": 42.22522,
-      "why": "Son patlaması 1692'de kaydedilen volkanın yaklaşık 8x7 km'lik kalderasında Türkiye'nin en büyük krater gölü, sıcak kaynaklı küçük Ilı Gölü ve buhar çıkışları bulunur. Göl yaklaşık 2.250 metrededir; kaldera 2013'te Ramsar alanı oldu.",
+      "hook": "Tatvan'dan 15-20 kilometrelik bir tırmanışla sıcak ve soğuk göllerin yanına varılır.",
+      "priority": "mutlaka",
+      "why": "Son patlaması 1692'de kaydedilen volkanın yaklaşık 8x7 km'lik kalderasında Türkiye'nin en büyük krater gölü, sıcak kaynaklı küçük Ilı Gölü ve buhar çıkışları bulunur. Göl yaklaşık 2.250 metrededir; kaldera 2013'te Ramsar alanı oldu. Karla kaplı yolu 2026'da 13 Mayıs'ta açıldı.",
       "sources": [
         "Bitlis İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
         "Ramsar Sites Information Service",
         "Daily Sabah",
         "haber7",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "yolcu360 blog",
+        "DHA"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "13-ahlat-selcuklu-meydan-mezarligi",
@@ -36,6 +42,8 @@
       "kind": "tarihi-alan",
       "lat": 38.74217,
       "lon": 42.45827,
+      "hook": "Türkiye'nin en büyük Türk-İslam mezarlığı sayılır; taşları çiçek ve geometrik desenlidir.",
+      "priority": "mutlaka",
       "why": "Yaklaşık 210 dekarlık alanda 12-15. yüzyıllardan kalma 8.000'i aşkın mezar ve oyma bezemeli, kûfî yazılı şahideler yer alır. 2000'den beri UNESCO Geçici Listesi'ndedir; 1 Haziran-1 Ekim arasında akşam 18.00-21.00'de ışıklandırılmış yollarla da gezilebiliyor.",
       "fee": "ucretsiz",
       "sources": [
@@ -57,7 +65,9 @@
       "kind": "turbe",
       "lat": 38.73673,
       "lon": 42.45772,
-      "why": "Ahlat Müzesi'nin karşısındaki, kentin en büyük kümbeti: yaklaşık 20 metre yüksekliğindedir, altta mezar odası, üstte mescit bölümü vardır. Kitabesi olmadığından 13. yüzyıla tarihlenir; halk arasında usta-çırak söylencesiyle anılır.",
+      "hook": "Mescidine çift merdiven çıkar; hemen yanında yıkık bir kümbet daha durur.",
+      "priority": "vakit-varsa",
+      "why": "Ahlat Müzesi'nin karşısındaki, kentin en büyük kümbeti: yaklaşık 20 metre yüksekliğindedir, altta mezar odası, üstte mescit bölümü vardır. Kitabesi yoktur, 13. yüzyıla tarihlenir; halk arasında usta-çırak söylencesiyle anılır.",
       "ids": {
         "osm": "way/1562271207"
       },
@@ -68,7 +78,7 @@
         "Wikidata",
         "OpenStreetMap"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "13-cifte-kumbet",
@@ -77,6 +87,8 @@
       "kind": "turbe",
       "lat": 38.74912,
       "lon": 42.4718,
+      "hook": "Kısa arayla ölen iki çifti yan yana anar; Ahlat'ın merkezine yakındır.",
+      "priority": "vakit-varsa",
       "why": "Yan yana iki kümbetten biri Hüseyin Timur ile Esen Tekin Hatun'a, öbürü Bugatay Aka ile Şirin Hatun'a yapıldı; kitabeler 1279-1281 tarihlerini verir. On iki panelli silindir gövdeler konik külahla örtülüdür, geometrik frizleri birbirinden farklıdır.",
       "sources": [
         "Bitlis İl Kültür ve Turizm Müdürlüğü",
@@ -94,6 +106,8 @@
       "kind": "turbe",
       "lat": 38.7471,
       "lon": 42.45886,
+      "hook": "İlçenin simgesi sayılır; sütunlarının başlıkları mukarnas oymalıdır.",
+      "priority": "mutlaka",
       "why": "Meydan Mezarlığı'nın kuzey ucundaki kümbetin silindir gövdesinin yarısı sütunlu, kemerli açık bir revakla çevrilidir; yanında küçük bir mescit vardır. Kitabesi 1481'de ölen Bayındır Bey'i anar; Ahlat kümbetlerinin en dikkat çekeni sayılır.",
       "ids": {
         "osm": "way/1358000923",
@@ -116,6 +130,8 @@
       "kind": "turbe",
       "lat": 38.74588,
       "lon": 42.45211,
+      "hook": "Eski Ahlat vadisini görür; 1906'daki yangına dek içinde iki mumyalanmış naaş vardı.",
+      "priority": "vakit-varsa",
       "why": "Meydan Mezarlığı'na yukarıdan bakan, yaklaşık 19 metrelik kümbet Ulu Kümbet'ten sonra Ahlat'ın ikinci önemli kümbeti sayılır; 13. yüzyıl sonunda yerel bir yönetici için yapıldığı yazılır. Yanında gövdesi yarım kalmış bir kümbet daha durur.",
       "sources": [
         "Kültür ve Turizm Bakanlığı",
@@ -131,6 +147,8 @@
       "kind": "tarihi-alan",
       "lat": 38.74694,
       "lon": 42.45501,
+      "hook": "Mağara odalarından birinde lotus çiçeği ve tavus kuşu oymaları seçilir.",
+      "priority": "vakit-varsa",
       "why": "Keş Deresi vadisinin kayalıklarına oyulmuş mağara evler, Ahlat'ın ilk yerleşim yeri kabul edilir. Çevrede iç kale ve sur izleri, Selçuklu hamamı ve köprü kalıntıları bulunur; mağaralardan birinde kabartmalı bezemeli bir oda vardır.",
       "sources": [
         "Bitlis İl Kültür ve Turizm Müdürlüğü",
@@ -148,6 +166,8 @@
       "kind": "muze",
       "lat": 38.73899,
       "lon": 42.4545,
+      "hook": "Urartu ve Selçuklu dönemlerinden seramik, kandil ve takılar da koleksiyonundadır.",
+      "priority": "vakit-varsa",
       "status": "gecici-kapali",
       "why": "1971'de açılan müze 2014'te yeni binasına taşındı; Kalkolitik'ten Osmanlı'ya buluntular, Akkoyunlu koç biçimli mezar taşları ve Malazgirt Savaşı'na ayrılmış bir salon sergiler. 21 Temmuz 2025'ten beri çevre düzenlemesi için geçici olarak kapalı.",
       "ids": {
@@ -161,7 +181,8 @@
         "Bengütürk",
         "OpenStreetMap",
         "Kültür Varlıkları ve Müzeler Genel Müdürlüğü (kapalı müzeler listesi)",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "yolcu360 blog"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -172,13 +193,16 @@
       "kind": "kale",
       "lat": 38.74151,
       "lon": 42.47455,
+      "hook": "İç kalesinde Selçuklu bezemeli eski taşlar yeniden kullanılmıştır.",
+      "priority": "vakit-varsa",
       "why": "Van Gölü kıyısındaki kale Kanuni Sultan Süleyman döneminde, 1550'lerde yeniden yapıldı. İçindeki İskender Paşa Camii, Van beylerbeyi İskender Paşa'nın 16. yüzyılın ikinci yarısında yaptırdığı, yaklaşık 13 metrelik tek kubbeli bir Osmanlı camisidir.",
       "sources": [
         "Bitlis İl Kültür ve Turizm Müdürlüğü",
         "Küre Ansiklopedi",
         "goturkiye.com",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Art of Wayfaring"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -189,6 +213,8 @@
       "kind": "gol",
       "lat": 38.87009,
       "lon": 42.28032,
+      "hook": "Aynalı sazanıyla tanınır; koruma altındadır, gezi ve balık kuralları önce sorulmalı.",
+      "priority": "meraklisina",
       "why": "Ahlat'ın kuzeybatısında, yaklaşık 1.876 metre yükseklikte 40 km²'lik tatlı su gölü; aynalı sazan ve inci kefali yetiştirilir. 2020'de kesin korunacak hassas alan ilan edildi; kışın yüzeyi donar.",
       "ids": {
         "osm": "relation/3546627",
@@ -198,7 +224,8 @@
         "NTV",
         "Küre Ansiklopedi",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "yolcu360 blog"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -209,12 +236,15 @@
       "kind": "doga",
       "lat": 38.92983,
       "lon": 42.82959,
+      "hook": "Dağcılar dört mevsim tırmanır; yaz sıcağında yürüyüş gece başlar, kar üstünde biter.",
+      "priority": "meraklisina",
       "why": "Adilcevaz'ın kuzeyindeki 4.058 metrelik stratovolkan Türkiye'nin üçüncü yüksek dağı olarak anılır; iki zirvesi arasındaki çanakta küçük göller vardır. Eteğinde 2005'te ilan edilen yaklaşık 30.000 hektarlık yaban hayatı geliştirme sahası bulunur.",
       "sources": [
         "Wikipedia (en)",
         "Küre Ansiklopedi",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Habertürk (AA)"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -225,6 +255,8 @@
       "kind": "cami",
       "lat": 38.79928,
       "lon": 42.73099,
+      "hook": "Adilcevaz ile Ahlat arasındaki yolun üzerinde, göl kıyısında durulacak bir yerdir.",
+      "priority": "vakit-varsa",
       "why": "Adilcevaz Kalesi'nin hemen altında, göle yakın cami Ahlat'ın kırmızı ve krem kesme taşıyla örülüdür; çatısı on iki küçük kubbeyle örtülüdür. 16. yüzyılda Zal Paşa'nın yeniden yaptırdığı kabul edilir.",
       "ids": {
         "osm": "way/402399484",
@@ -236,7 +268,8 @@
         "haber7",
         "goturkiye.com",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Gazete Vatan"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -247,7 +280,9 @@
       "kind": "kale",
       "lat": 38.40169,
       "lon": 42.10751,
-      "why": "Kent merkezinde iki çayın arasındaki sarp kayanın üzerindeki kale, söylenceye göre Büyük İskender'in komutanı Bedlis'e atfedilir. 2004'ten beri süren kazılarda Osmanlı dönemine ait cami, hamam, sarnıç ve okul kalıntıları çıktı; tepesinden kent görülür.",
+      "hook": "Surları ayaktadır; içindeki kazı bitince onarılıp turizme açılması planlanıyor.",
+      "priority": "vakit-varsa",
+      "why": "Kent merkezinde iki çay arasındaki sarp kayadaki kale, söylenceye göre Büyük İskender'in komutanı Bedlis'e atfedilir. Kazılarda Osmanlı döneminden cami, hamam, sarnıç ve okul kalıntıları çıktı. Temmuz 2026'da kazı bitmek üzereydi; içinin gezilip gezilemediği gitmeden sorulmalı.",
       "ids": {
         "osm": "way/344737956",
         "wikidata": "Q6052467"
@@ -257,9 +292,11 @@
         "Küre Ansiklopedi",
         "Gazete Vatan",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "yolcu360 blog",
+        "DHA"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "13-bitlis-ulu-camii",
@@ -268,6 +305,8 @@
       "kind": "cami",
       "lat": 38.40096,
       "lon": 42.10912,
+      "hook": "Yörenin kızıl kesme taşı, süse kaçmayan bu eski yapıda yakından görülür.",
+      "priority": "vakit-varsa",
       "why": "Yapım tarihi bilinmeyen caminin kitabesi 1150'deki bir onarımı kaydeder; Anadolu'nun erken Türk dönemi camilerinden sayılır. Kıble yönünde konik külahlı bir kubbe örtüsü vardır; ayrı duran kule biçimli minaresi 1492 tarihlidir.",
       "ids": {
         "osm": "way/364610435",
@@ -290,6 +329,8 @@
       "kind": "cami",
       "lat": 38.39953,
       "lon": 42.1072,
+      "hook": "Taç kapısının kemeri iki renk taşla örülü, mihrabı yazılarla süslüdür.",
+      "priority": "mutlaka",
       "why": "IV. Şerefhan'ın 1529'da yaptırdığı külliyede cami, medrese, imaret, türbe ve hâlâ çalışan bir hamam bulunur. Kesme taş cami bezemeli taç kapısıyla, minaresi kûfî yazı kuşağıyla bilinir.",
       "sources": [
         "Bitlis İl Kültür ve Turizm Müdürlüğü",
@@ -297,7 +338,8 @@
         "haber7",
         "Wikidata",
         "OpenStreetMap",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "TDV İslâm Ansiklopedisi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -308,6 +350,8 @@
       "kind": "tarihi-alan",
       "lat": 38.40651,
       "lon": 42.10656,
+      "hook": "Taç kapısı geometrik ve bitkisel bezelidir; bahçesinde eski mezar taşları durur.",
+      "priority": "vakit-varsa",
       "why": "Kitabesine göre 1589'da V. Şerefhan'ın yeniden yaptırdığı, iki katlı, açık avlulu ve dört eyvanlı medrese; bahçesinde Şerefhanlara ait türbeler bulunur. Vakıflar Genel Müdürlüğü'nce onarıldı; Bitlis Kalesi'nin karşısındadır.",
       "ids": {
         "osm": "way/364610428",
@@ -330,7 +374,9 @@
       "kind": "tarihi-alan",
       "lat": 38.49065,
       "lon": 42.19312,
-      "why": "Bitlis-Tatvan yolunda Rahva düzlüğündeki 16. yüzyıl kervansarayı Van Beylerbeyi Hüsrev Paşa'ya atfedilir; yaklaşık 90x70 metrelik yapıda cami, hamam ve dükkânlar vardır. Bitlis Eren Üniversitesi'ne verildi; onarımı 2026'da sürüyordu, gitmeden açık mı bakılmalı.",
+      "hook": "Büyüklüğüyle Anadolu kervansarayları arasında öne çıkarılır.",
+      "priority": "vakit-varsa",
+      "why": "Bitlis-Tatvan yolunda Rahva düzlüğündeki 16. yüzyıl kervansarayı Van Beylerbeyi Hüsrev Paşa'ya atfedilir; yaklaşık 90x70 metrelik yapıda cami, hamam ve dükkânlar vardır. Bitlis Eren Üniversitesi'ne verildi; onarımı Eylül 2026'da sürüyordu, tam açılış hedefi 2027 yazı.",
       "ids": {
         "osm": "way/364633978"
       },
@@ -340,9 +386,11 @@
         "Daily Sabah",
         "DHA",
         "OpenStreetMap",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "yolcu360 blog",
+        "Haber Kenti"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "13-budakli-kaplicasi",
@@ -351,6 +399,8 @@
       "kind": "kaplica",
       "lat": 38.63889,
       "lon": 42.04083,
+      "hook": "Çevre il ve ilçelerden gelenler, soğukta da açık havada bu suya girer.",
+      "priority": "meraklisina",
       "why": "Güroymak'ın Budaklı köyünde, Nemrut Dağı eteğinde yerden çıkan yaklaşık 35-37 derecelik su açık havada doğal göletler oluşturur. Tesis yoktur; kışın kar ortasında köylülerin mandalarını yıkadığı, ziyaretçilerin de girdiği bir yer olarak bilinir.",
       "sources": [
         "NTV",
@@ -367,19 +417,37 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Bir büryancının işi gece ikide başlar, sofrası gün doğarken açılır.",
+      "priority": "mutlaka",
       "description": "Tuzlanan erkek oğlak (hevur) eti, yaklaşık 2,5 metre derinliğindeki odun ateşli kuyuya asılır; dipteki su kabının buharıyla pişer. Gün ağarırken hazır olur, pide üstünde yenir ve öğleden sonra tükenir.",
+      "ingredients": [
+        "Erkek oğlak eti",
+        "Tuz"
+      ],
+      "origin": "Geçmişinin IV. Murat dönemine uzandığı anlatılır.",
+      "whenEaten": "Kahvaltıda ve öğlen yenir; erken bitebildiği için 14.00'ten sonraya kalmamak iyi olur.",
+      "howEaten": "Avşor çorbasıyla birlikte yenir; yanında lavaş ve yeşillik olur.",
+      "variants": "Siirt'te de yapılır; Bitlis Ticaret ve Sanayi Odası başkanı 2021'de pişirme ve sunumlarının ayrı olduğunu söyledi.",
       "registration": {
         "no": 658,
         "date": "2021-01-26",
+        "holder": "Bitlis Ticaret ve Sanayi Odası",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Bitlis çarşısındaki büryancılarda sabahtan öğleye kadar aranır; bir 2021 haberi mevsimini ilkbahar-sonbahar arası diye verir.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Bitlis İl Kültür ve Turizm Müdürlüğü",
         "Küre Ansiklopedi",
         "Daily Sabah",
         "NTV",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "tatilbudur blog",
+        "Gezimanya",
+        "yolcu360 blog",
+        "Gazete Vatan",
+        "obilet blog",
+        "Milliyet"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -389,16 +457,35 @@
       "category": "corba",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Büryancılar günün ilk servisini bu çorbayla açar.",
+      "priority": "mutlaka",
       "description": "Büryan yapılırken kuyuda toplanan yağ ile büryanın kemikli kol ve but etinin kaynatılmasıyla hazırlanan, salça ve pul biberle tatlandırılan çorba; sabah erken saatte büryandan önce içilir.",
+      "ingredients": [
+        "Büryan eti",
+        "Büryan yağı",
+        "Domates salçası",
+        "Biber salçası",
+        "Pul biber",
+        "Tuz"
+      ],
+      "origin": "Etini ve yağını tescilli Bitlis Büryan Kebabı'ndan alır; büryan yapılmadan bu çorba da olmaz. Tescil belgesi, yöre mutfağında uzun bir geçmişi olduğunu yazar.",
+      "whenEaten": "Gün ağarırken, büryandan önce içilir.",
+      "howEaten": "Bir saat kısık ateşte piştikten sonra sıcak içilir.",
+      "variants": "Taze fasulye, yeşil biber ya da domates eklenenleri de vardır.",
       "registration": {
         "no": 1758,
         "date": "2025-08-14",
+        "holder": "Bitlis Eren Üniversitesi",
+        "area": "Bitlis ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Bitlis ve Tatvan'daki büryancılarda, büryanla birlikte aranır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Bitlis İl Kültür ve Turizm Müdürlüğü",
-        "Milliyet"
+        "Milliyet",
+        "NTV",
+        "obilet blog"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -408,12 +495,26 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "İçindeki yağ eriyince köfte suyun yüzüne çıkar; tabağa o zaman alınır.",
+      "priority": "vakit-varsa",
       "description": "İki kez çekilmiş yağsız kıyma ve ince bulgurdan yoğrulan kabuğun içine böbrek yağı, soğan ve ekşi nar tanesiyle hazırlanan iç konur; ceviz büyüklüğündeki köfteler tuzlu suda haşlanır.",
+      "ingredients": [
+        "Yağsız dana kıyma",
+        "Köftelik bulgur",
+        "Böbrek yağı",
+        "Kuru soğan",
+        "Ekşi nar",
+        "Tuz, kara ya da kırmızıbiber"
+      ],
+      "origin": "Tescil belgesi, yemeğin ilde uzun bir geçmişi olduğunu ve yöre mutfağında önemli bir yer tuttuğunu yazar.",
       "registration": {
         "no": 1653,
         "date": "2024-10-23",
+        "holder": "Bitlis Eren Üniversitesi",
+        "area": "Bitlis ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Bitlis İl Kültür ve Turizm Müdürlüğü",
@@ -428,18 +529,36 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Her biri 5 gram kadar olan köftelere reyhan, kimyon ve karabiber koku verir.",
+      "priority": "vakit-varsa",
       "description": "Kuzu ciğeri, soğan ve acı biberin ince bulgur, irmik ve yumurtayla yoğrulup küçük yassı köfteler hâlinde haşlanmasıyla yapılır; tereyağında kızdırılmış pul biberle sıcak sunulur. Yörede taplama köfte demektir.",
+      "ingredients": [
+        "Kuzu ya da koyun karaciğeri",
+        "Köftelik bulgur ve irmik",
+        "Soğan ve sivri biber",
+        "Yumurta",
+        "Reyhan, kimyon, karabiber",
+        "Tereyağı ve pul biber"
+      ],
+      "origin": "Tescil belgesi, yemeğin ilde uzun bir geçmişi olduğunu ve yöre mutfağında önemli bir yer tuttuğunu yazar.",
+      "whenEaten": "Daha çok kışın yapılır.",
+      "howEaten": "Süzülüp tabağa alınır, sosu üstüne dökülür ve sıcak yenir.",
+      "variants": "Dana ciğeriyle yapılan tarifi de vardır.",
       "registration": {
         "no": 1652,
         "date": "2024-10-23",
+        "holder": "Bitlis Eren Üniversitesi",
+        "area": "Bitlis ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "Bitlis İl Kültür ve Turizm Müdürlüğü",
         "Posta",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "tatilbudur blog"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -449,12 +568,29 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Et girmez; ekşisini, içinde kaynadığı lahana turşusundan alır.",
+      "priority": "vakit-varsa",
       "description": "Ekşi lahana turşusu çortinin suyunda haşlanan, ince bulgur, un ve irmikten yapılmış küçük yassı köfteler; sarımsaklı suyu ve tereyağlı pul biberle sıcak yenir. Çorti kışlık olduğundan daha çok kışın pişirilir.",
+      "ingredients": [
+        "Çorti (lahana turşusu)",
+        "Köftelik bulgur",
+        "Buğday unu ve irmik",
+        "Yumurta",
+        "Sarımsak",
+        "Tereyağı ve pul biber"
+      ],
+      "origin": "Çorti lahana turşusu, taplama ise bastırılarak yassılaştırılmış köfte demektir. Tescil belgesi, yemeğin ilde uzun bir geçmişi olduğunu yazar.",
+      "whenEaten": "Turşusu kışlık olduğundan daha çok kışın yenir.",
+      "howEaten": "Tabakta önce sarımsaklı pişirme suyu, sonra tereyağlı pul biber sosu gezdirilir.",
+      "variants": "Çok ekşi gelirse turşunun kaynadığı suya biraz daha su eklenir.",
       "registration": {
         "no": 1743,
         "date": "2025-05-23",
+        "holder": "Bitlis Eren Üniversitesi",
+        "area": "Bitlis ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Bitlis İl Kültür ve Turizm Müdürlüğü",
@@ -468,19 +604,34 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Tuzlanıp bir gün bekletilen ince kış kabağı şeritlerine kıyma, ince bulgur ve fesleğenli iç sarılır; dolmalar dik dizilip haşlanır. Sarımsaklı yoğurt (katık) ve kızdırılmış biberli tereyağıyla sunulur.",
+      "hook": "Başparmak kalınlığındaki harç, yaprağa değil ince kabak şeridine sarılır.",
+      "priority": "vakit-varsa",
+      "description": "Tuzlanıp bir gün bekletilen ince kış kabağı şeritlerine kıyma, ince bulgur ve reyhanlı iç sarılır; dolmalar dik dizilip haşlanır. Sarımsaklı yoğurt (katık) ve kızdırılmış biberli tereyağıyla sunulur.",
+      "ingredients": [
+        "Kış kabağı",
+        "Kuzu eti ve köftelik bulgur",
+        "Soğan ve yeşil biber",
+        "Yumurta, kuru reyhan",
+        "Yoğurt ve sarımsak",
+        "Tereyağı ve pul biber"
+      ],
+      "origin": "Yörede yoğurda katık denir; yemeğe “katıklı” denmesi üstüne dökülen sarımsaklı yoğurttandır. Tescil belgesi, ilde köklü bir geçmişi olduğunu yazar.",
+      "howEaten": "Suyu süzülür; sarımsaklı yoğurt ve pul biberli tereyağıyla yenir.",
       "registration": {
         "no": 1614,
         "date": "2024-07-11",
+        "holder": "Bitlis Eren Üniversitesi",
+        "area": "Bitlis ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Bitlis İl Kültür ve Turizm Müdürlüğü",
         "Küre Ansiklopedi",
         "YouTube: Alp Yollarda"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "13-bitlis-bali",
@@ -488,18 +639,36 @@
       "category": "bal",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "İçinde 20 familyadan 43 bitki cinsinin poleni bulunur.",
+      "priority": "vakit-varsa",
       "description": "Yaylalarda çok çeşitli çiçeklerden toplanan, altın-kehribar renkli çiçek balı; Kafkas arısı ve melezleriyle üretilir, petek, karakovan ya da süzme olarak satılır. İlde Mutki'nin karakovan balı da ayrıca anılır.",
+      "origin": "Arıcılığın çoğu gezgincidir: 1.900 metre dolayında çiçek azalınca kovanlar çiçeği bol yerlere götürülür, hava soğuyunca daha alçağa indirilir. Karakovan ve sepetle yapılan yerleşik arıcılık da sürer.",
+      "whenEaten": "Yılda bir kez hasat edilir; karakovan hasadı ekim ve kasıma kadar sürebilir.",
+      "variants": "Karakovan balı, söğüt dalından yapılıp kil ve gübreyle sıvanan sepet kovanlarda üretilir.",
       "registration": {
         "no": 1686,
         "date": "2025-01-08",
+        "holder": "Bitlis Ticaret ve Sanayi Odası",
+        "area": "Bitlis ili.",
         "group": "Bal"
       },
+      "whereToBuy": [
+        {
+          "name": "Bitlis Çarşısı",
+          "kind": "carsi-pazar",
+          "district": "Merkez",
+          "note": "Yöresel ürünler arasında bal da satılır."
+        }
+      ],
+      "howToFind": "Tescilli ürünün ambalajında mahreç işareti amblemi ile Bitlis Balı yazısı ve logosu bulunur.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "CNN Türk",
         "goturkiye.com",
         "Bitlis İl Kültür ve Turizm Müdürlüğü",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "yolcu360 blog",
+        "DHA"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -509,30 +678,94 @@
       "category": "corba",
       "registered": false,
       "registrationType": null,
+      "hook": "Ekşi sevenlere, bildikleri sulu köftenin nar ekşili hâlini tattırır.",
+      "priority": "vakit-varsa",
       "description": "İrmik, ince bulgur ve yumurtayla yoğrulan küçük kıyma köftelerinin salçalı et suyunda pişirildiği, sonunda nar ekşisiyle ekşitilen sulu köfte.",
+      "ingredients": [
+        "Yağsız kıyma",
+        "İnce bulgur ve irmik",
+        "Yumurta, tuz",
+        "Domates ve biber salçası",
+        "Soğan, sıvı yağ",
+        "Et suyu, nar ekşisi"
+      ],
+      "howEaten": "Yanında pirinç pilavıyla yenmesi önerilir.",
+      "variants": "Nohutlu bir yapılışı da anılır.",
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "yemek.com",
         "Bitlis İl Kültür ve Turizm Müdürlüğü",
         "Ensonhaber",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "obilet blog"
       ],
       "verifiedOn": "2026-12-14"
     },
     {
       "id": "13-adilcevaz-cevizi",
       "name": "Adilcevaz Cevizi",
-      "category": "meyve",
+      "category": "kuruyemis",
       "registered": false,
       "registrationType": null,
+      "hook": "İlçedeki kadın kooperatifi onu reçele ve ezmeye dönüştürmek için tesis işletir.",
+      "priority": "vakit-varsa",
       "description": "Van Gölü kıyısındaki Adilcevaz, Bitlis'in yılda yaklaşık 7.900 tonluk ceviz üretiminin 2.800 tonunu karşılar. İnce kabuklu, iri içli ve yağlı olarak tanıtılır; Kazankaya ve Adilcevaz13 adlı tescilli çeşitleri vardır.",
+      "whenEaten": "Hasadı ekimde yapılır.",
+      "months": [
+        10
+      ],
+      "howToFind": "Adilcevaz Kadın Kooperatifi'nin 2025'te açılışı duyurulan tesisi, ceviz reçeli ve ezmesi üretip satmak için kuruldu.",
       "sources": [
         "Dünya",
         "Bitlis İl Kültür ve Turizm Müdürlüğü",
         "goturkiye.com",
-        "Hürriyet"
+        "Hürriyet",
+        "Aile ve Sosyal Hizmetler Bakanlığı",
+        "DHA"
       ],
       "verifiedOn": "2026-12-14"
     }
   ],
-  "venues": []
+  "venues": [],
+  "buys": [
+    {
+      "id": "13-ahlat-bastonu",
+      "name": "Ahlat Bastonu",
+      "kind": "el-sanati",
+      "hook": "Ceviz gövdesine ebru, tezhip ve minyatür elle işlenir.",
+      "description": "Ahlat'ta yetiştirilen ceviz ağacından yapılır; kereste en az iki yıl kurutulur. Süsü kakma, yakma, boyama ya da oymadır; sapın süsünde manda boynuzu ve gümüş kullanılabilir, ucu pirinç ya da kemiktendir. İlçedeki atölyeler gezilebilir, hediyelik baston alınabilir.",
+      "registration": {
+        "no": 298,
+        "date": "2017-12-26",
+        "holder": "Ahlat Kaymakamlığı",
+        "area": "Ahlat ilçesi.",
+        "group": "Halılar, kilimler ve dokumalar dışında kalan el sanatı ürünleri"
+      },
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "yolcu360 blog"
+      ],
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "13-adilcevaz-bastonu",
+      "name": "Adilcevaz Bastonu",
+      "kind": "el-sanati",
+      "hook": "Oyulan yerleri değerli taş, gümüş ve bakır telle doldurulur.",
+      "description": "Adilcevaz'da yetişen cevizden yapılır; ağaç en az bir yıl gölgede, bir yıl da güneşte kurutulur. Urartu, Selçuklu ve Osmanlı'dan esinlenen motifler oyma, yakma ya da boyamayla işlenir. Bir 2024 haberi, ilçedeki bir atölyenin ziyaretçi ağırladığını ve satış yaptığını yazar.",
+      "registration": {
+        "no": 428,
+        "date": "2019-04-22",
+        "holder": "Adilcevaz Köylere Hizmet Götürme Birliği Başkanlığı",
+        "area": "Bitlis ili Adilcevaz ilçesi.",
+        "group": "Halılar, kilimler ve dokumalar dışında kalan el sanatı ürünleri"
+      },
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "TRT Haber (AA)",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-24"
+    }
+  ]
 }

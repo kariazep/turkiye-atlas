@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { compareTr } from '../../lib/turkish';
 import elazig from './23-elazig.json';
+import { ELAZIG_COUNT } from './elazigCount.testHelper';
 import { atlasByPlate } from './index.ts';
 import { countRecords, findRecord, foodsForVenue, getAtlas, sortByName, venuesForFood } from './lookup';
 import type { AtlasFile, AtlasFood, AtlasVenue } from './types';
@@ -131,6 +132,7 @@ describe('sortByName', () => {
 describe('countRecords', () => {
   it('sayar', () => {
     expect(countRecords(fixture())).toEqual({ places: 0, foods: 3, venues: 3, total: 6 });
-    expect(countRecords(realAtlas)).toEqual({ places: 27, foods: 19, venues: 10, total: 56 });
+    const { places, foods, venues, total } = ELAZIG_COUNT;
+    expect(countRecords(realAtlas)).toEqual({ places, foods, venues, total });
   });
 });

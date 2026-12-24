@@ -331,7 +331,8 @@ describe('Arama ekranı: süzgeçler', () => {
     expect(plain).toContain(`>${esc(strings.search.countLabel(0))}</p>`);
     expect(plain).not.toContain(esc(strings.search.resetFilters));
 
-    const filtered = renderSearch('kofte', { kind: 'yer' });
+    // Elazığ'da köfte yalnızca lezzetlerde ve mekânlarda geçer.
+    const filtered = renderSearch('kofte', { province: 23, kind: 'yer' });
     expect(filtered).toContain(`>${esc(strings.search.emptyTitle)}</h2>`);
     expect(filtered).toContain(esc(strings.search.emptyBodyWithFilters));
     const reset = buttonTags(filtered).find((tag) => tag.endsWith(`>${esc(strings.search.resetFilters)}</button>`));

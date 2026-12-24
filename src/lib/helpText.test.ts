@@ -199,9 +199,11 @@ describe('docs/KULLANIM.md', () => {
   it('Pasaport, İstatistik ve yıl özeti: ekrandaki adlar, eşik basamakları; sayının atlasın kendisinden olduğu', () => {
     const { passport, stats, goal, yearSummary, province } = strings;
     const screens = section('Ekranlar');
+    // Örnekteki payda atlastaki kale sayısıdır; atlasa kale eklenince kılavuzdaki iki sayı da değiştirilir.
+    const castles = Object.values(atlasByPlate).flatMap(({ places }) => places).filter(({ kind }) => kind === 'kale').length;
     const names = [
       ...[passport.changeThreshold, passport.placesPart(3, 5), passport.foodsPart(1, 3), passport.neededLabel, passport.firstVisitLabel],
-      ...[stats.undated, stats.share(9, 103), goal.set, goal.reached, goal.names.provinces, goal.names.places, goal.names.foods],
+      ...[stats.undated, stats.share(9, castles), goal.set, goal.reached, goal.names.provinces, goal.names.places, goal.names.foods],
       ...[yearSummary.topRatedLabel, province.stampLeft(2, 1), province.stamped('14.11.2026')],
     ];
     expect(names.filter((name) => !screens.includes(`“${name}”`))).toEqual([]);
@@ -210,10 +212,7 @@ describe('docs/KULLANIM.md', () => {
     }
     // Defterim'in başındaki kutular ve bölüm.
     expect(screens).toContain('“BUGÜN GEÇMİŞTE”');
-    // Örnekteki payda atlastaki kale sayısıdır; atlas büyürse kılavuz da değişir.
-    const castles = Object.values(atlasByPlate).flatMap(({ places }) => places).filter(({ kind }) => kind === 'kale');
-    expect(castles).toHaveLength(103);
-    expect(screens).toMatch(/103, atlastaki kale sayısıdır; Türkiye'deki bütün kalelerin sayısı değildir/);
+    expect(screens).toContain(`${castles}, atlastaki kale sayısıdır; Türkiye'deki bütün kalelerin sayısı değildir`);
   });
 
   it('damganın, yılın ve hedefin sayım kuralları açıkça yazar', () => {

@@ -5,10 +5,12 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { browserBack, mount, page, type FakeNode } from './dom.testHelper';
 import { MarkSheetProvider } from '../components/MarkSheet';
+import { arcKm, rowsWithin } from '../data/atlas/atlasCount.testHelper';
 import { atlasByPlate } from '../data/atlas/index.ts';
 import { createDistrictReader, type DistrictReader } from '../data/districtMap';
 import { filterNearby, locatedEntries, nearbyRecords, type NearbyFilters } from '../data/atlas/nearby';
 import { provinces } from '../data/provinces';
+import { turkeyMap } from '../data/turkeyMap';
 import { formatDistance } from '../lib/distance';
 import { createJournalController, readyState, type JournalController } from '../lib/journal/controller';
 import type { JournalRecord } from '../lib/journal/model';
@@ -31,10 +33,9 @@ vi.mock('../data/districts', () => ({
   peekDistricts: (plate: number) => files.reader?.peek(plate),
 }));
 
-// Atlas kayıtlarına bağlı beklentiler (Elazığ il merkezi); içerik değişince yalnızca burası güncellenir.
+// Elazığ kayıtlarına bağlı beklentiler (il merkezi, 20 km'ye kadar yalnızca Elazığ'dır); içerik değişince burası güncellenir.
 const ELAZIG = { lat: 38.6667, lon: 39.2167 };
-const COUNTS = { 5: '13 KAYIT · 5 İŞARET', 20: '24 KAYIT · 6 İŞARET', 50: '33 KAYIT · 5 İŞARET', 100: '70 KAYIT · 14 İŞARET' } as const;
-const WIDTH_KM = { 5: 7.34, 20: 10.2, 50: 93.74, 100: 219.3 } as const;
+const COUNTS: Readonly<Record<number, string>> = { 5: '13 KAYIT · 5 İŞARET', 20: '24 KAYIT · 6 İŞARET' };
 const CLUSTER = '13 kayıt, yaklaş';
 const ZOOMED = /^13 KAYIT · \d+ İŞARET$/;
 // 20 km'de tabanda tek başına duran bir kayıt.
@@ -101,6 +102,12 @@ function ellipse(root: Element) {
   const { cx, cy, rx, ry } = byTag(root, 'ellipse')[0].attrs;
   return { cx: Number(cx), cy: Number(cy), rx: Number(rx), ry: Number(ry) };
 }
+// Bir pikselin konumdaki yatay uzunluğu: çizimin ölçeği (harita birimi başına piksel) ve birimin boylam karşılığı.
+function kmPerPixel(root: Element): number {
+  const transforms = byTag(mapSvg(root) as Element, 'g').map(({ attrs }) => /^matrix\(([\d.]+) /.exec(attrs.transform ?? '')?.[1]);
+  const { lonScale, scale } = turkeyMap.projection;
+  return arcKm(ELAZIG, { lat: ELAZIG.lat, lon: ELAZIG.lon + 1 / (lonScale * scale) }) / Number(transforms.find((value) => value !== undefined));
+}
 // Dairenin çerçevede kalan payı.
 function visibleShare(root: Element): number {
   const { cx, cy, rx, ry } = ellipse(root);
@@ -166,14 +173,21 @@ describe('harita görünümü', () => {
 
   it.each([5, 20, 50, 100] as const)('%i km: kayıtlar listenin kayıtlarıdır; konum noktası çerçevededir', (radiusKm) => {
     const root = draw(located({ radiusKm }));
-    expect(texts(root)).toEqual(expect.arrayContaining([COUNTS[radiusKm], strings.nearby.countLabel(radiusKm, nearbyRecords(ELAZIG, radiusKm, atlasByPlate).length)]));
+    // Öteki illerin de girdiği yarıçaplarda sayılar il dosyalarından ve çizilen işaretlerden gelir.
+    const records = rowsWithin(ELAZIG, radiusKm).length;
+    const sizes = markLabels(root).map((label) => Number(/^(\d+) kayıt, /.exec(label)?.[1] ?? 1));
+    expect(sizes.reduce((sum, size) => sum + size, 0)).toBe(records);
+    expect(texts(root)).toEqual(expect.arrayContaining([`${records} KAYIT · ${sizes.length} İŞARET`, `${radiusKm} KM İÇİNDE ${records} KAYIT`]));
+    if (radiusKm <= 20) {
+      expect(texts(root)).toContain(COUNTS[radiusKm]);
+    }
     const [left, top] = ['left', 'top'].map((side) => Number(new RegExp(`${side}:([\\d.-]+)%`).exec(positionDot(root)?.attrs.style ?? '')?.[1]));
     for (const value of [left, top]) {
       expect(value).toBeGreaterThan(0);
       expect(value).toBeLessThan(100);
     }
-    // Dairenin yarıçapı seçili yarıçap, ortası konumdur.
-    expect(Math.abs((ellipse(root).rx / 312) * WIDTH_KM[radiusKm] - radiusKm) / radiusKm).toBeLessThan(0.01);
+    // Dairenin yarıçapı seçili yarıçap, ortası konumdur. Pikselin uzunluğu haritanın çizildiği ölçekten bulunur.
+    expect(Math.abs(ellipse(root).rx * kmPerPixel(root) - radiusKm) / radiusKm).toBeLessThan(0.01);
     expect((left / 100) * 312).toBeCloseTo(ellipse(root).cx);
     expect((top / 100) * 281).toBeCloseTo(ellipse(root).cy);
   });

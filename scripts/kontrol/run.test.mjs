@@ -9,6 +9,7 @@ import { turkeyDate } from './clock.mjs';
 import { fakeClock } from './fakeClock.testHelper.mjs';
 import { fakeOverpass, osmElement } from './fakeOverpass.testHelper.mjs';
 import { RESULT_FILE, runMonthlyCheck } from './run.mjs';
+import { countBy, firstToExpire, quietMonth, staleBy } from './shelf.testHelper.mjs';
 import { shortKey, writeStateLine } from './state.mjs';
 
 const POINT = { lat: 38.7, lon: 39.25 };
@@ -70,7 +71,7 @@ describe('aylık kontrol komutu', () => {
       status: 'read',
       counts: { addresses: urls.length, ok: urls.length - 2, gone: 1, unreachable: 1, unreachableBy: { refused: 1 }, refusedHosts: 1 },
     });
-    expect(result.checks.shelf).toMatchObject({ counts: { stale: 0 }, next: { month: '2027-06', count: 95, byType: { mekan: 95 } } });
+    expect(result.checks.shelf).toMatchObject({ counts: { stale: 0 }, next: firstToExpire('2027-02-03') });
     const key = 'osm|closed:disused|yer:23-harput-kalesi';
     expect(result.findings).toEqual([
       {
@@ -115,9 +116,11 @@ describe('aylık kontrol komutu', () => {
   });
 
   it('raf ömrü il başına tek satırdır: sayı, en çok beş ad ve kayıtlar', async () => {
-    const { result } = await run('2027-07-01');
+    // İki çalışmanın arasında yeni dolan kayıt yoktur: ikincisi birincinin satırlarını görür.
+    const [first, second] = quietMonth('2027-07-01');
+    const { result } = await run(first);
     const rows = result.findings.filter(({ check }) => check === 'shelf');
-    expect(rows.reduce((sum, { recordCount }) => sum + recordCount, 0)).toBe(95);
+    expect(Object.fromEntries(rows.map(({ plate, recordCount }) => [plate, recordCount]))).toEqual(countBy(staleBy(first), 'plate'));
     expect(new Set(rows.map(({ plate }) => plate)).size).toBe(rows.length);
     expect(rows.map(({ plate }) => plate)).toEqual(rows.map(({ plate }) => plate).sort((a, b) => a - b));
     const crowded = rows.find(({ recordCount }) => recordCount > 5);
@@ -125,9 +128,9 @@ describe('aylık kontrol komutu', () => {
     expect(crowded.records).toHaveLength(crowded.recordCount);
     expect(result.totals.new).toBe(rows.length);
 
-    const august = await run('2027-08-01', { input: after({ result }, [crowded.short]) });
-    expect(august.result.findings.some(({ plate }) => plate === crowded.plate)).toBe(false);
-    expect(august.result.totals).toMatchObject({ new: 0, ongoing: rows.length - 1, checked: 1 });
+    const later = await run(second, { input: after({ result }, [crowded.short]) });
+    expect(later.result.findings.some(({ plate }) => plate === crowded.plate)).toBe(false);
+    expect(later.result.totals).toMatchObject({ new: 0, ongoing: rows.length - 1, checked: 1 });
   });
 
   it('OpenStreetMap yanıt vermezse eski bulguları notuyla durur, bağlantı sonucu yine yazılır', async () => {

@@ -13,6 +13,13 @@ import { SearchProvider, createSearchStore } from '../lib/searchState';
 import { strings } from '../strings';
 import { SearchScreen } from './SearchScreen';
 
+// Malatya burada içerik düzeyi 1 olan, değişmeyen örnek ildir: atlasa içerik eklenmesi testleri kırmaz.
+vi.mock('../data/atlas/index.ts', async (importOriginal) => {
+  const original = await importOriginal<typeof import('../data/atlas/index.ts')>();
+  const { MALATYA_SAMPLE } = await import('../data/atlas/sampleProvinces.testHelper');
+  return { ...original, atlasByPlate: Object.freeze({ ...original.atlasByPlate, 44: MALATYA_SAMPLE }) };
+});
+
 const ELAZIG = 23;
 const MALATYA = 44;
 // Gerçek veriye bağlı beklentiler (içerik değişince burası güncellenir).
@@ -116,7 +123,7 @@ it('Süzgeçler’de il seçiliyken il listesi vurgu rengindedir, “Tüm iller�
 });
 
 it('görünmez olan “Bu ay” il sonucunu gizlemez', () => {
-  // Malatya'da bu ay hiçbir kayıt yok: ay dönüp eşleşme kalmadığında da durum budur.
+  // Örnek Malatya'da bu ay hiçbir kayıt yok: ay dönüp eşleşme kalmadığında da durum budur.
   open('malatya', { province: MALATYA, thisMonth: true });
   expect(listNames()[0]).toBe(strings.search.provincesListLabel);
 });

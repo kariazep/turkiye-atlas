@@ -2899,6 +2899,17 @@
       "wikidata": "Q107330417"
     },
     {
+      "key": "yer:25-erzurum-muzesi",
+      "osm": "way/1112955574",
+      "fetchedOn": "2026-12-14",
+      "name": "Erzurum Muzesi",
+      "lat": 39.9034458,
+      "lon": 41.2775327,
+      "nameMatches": true,
+      "shared": false,
+      "wikidata": "Q130755454"
+    },
+    {
       "key": "yer:25-haho-manastiri",
       "osm": "way/712533633",
       "fetchedOn": "2026-12-14",
@@ -4657,6 +4668,16 @@
       "shared": false
     },
     {
+      "key": "mekan:36-han-i-hanedan",
+      "osm": "node/11010939272",
+      "fetchedOn": "2026-12-14",
+      "name": "Han-ı Hanedan",
+      "lat": 40.6052261,
+      "lon": 43.0971332,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
       "key": "mekan:36-hanimeli-kars-mutfagi",
       "osm": "node/6274157795",
       "fetchedOn": "2026-12-14",
@@ -5643,6 +5664,17 @@
       "lon": 37.9236576,
       "nameMatches": false,
       "shared": false
+    },
+    {
+      "key": "yer:44-malatya-muzesi",
+      "osm": "way/729254849",
+      "fetchedOn": "2026-12-14",
+      "name": "Malatya Müzesi",
+      "lat": 38.3428785,
+      "lon": 38.3247025,
+      "nameMatches": true,
+      "shared": false,
+      "wikidata": "Q18410359"
     },
     {
       "key": "yer:44-silahtar-mustafa-pasa-kervansarayi",

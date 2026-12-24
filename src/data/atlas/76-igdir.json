@@ -2,7 +2,9 @@
   "schemaVersion": 2,
   "province": 76,
   "updatedOn": "2026-12-24",
-  "contentLevel": 1,
+  "contentLevel": 2,
+  "tagline": "Tuz mağaraları, renkli toprak tepeleri, iri kayısısı ve maşrapada bozbaşıyla bilinir.",
+  "intro": "Iğdır, dağlarla çevrili, yaklaşık 850 metre yükseklikte bir ovadadır; Ermenistan, Nahçıvan ve İran'a komşudur. Ova, Doğu Anadolu'nun sert karasal ikliminden daha az etkilenir; kayısı ve üzüm yetişir. Tuzluca'da yer altındaki tuz galerileri ve renkli tepeler, Karakoyunlu'da koç başlı mezar taşları, Harmandöven'de Orta Çağ'dan kalma kervansaray gezilir. Sofrada maşrapada pişen bozbaş, taşta dövülen etle yapılan köfte, ekşi omaç çorbası ve patlıcan reçeli vardır.",
   "whenToGo": "Mayıs, haziran, eylül ve ekim gezmek için ılımandır. Mayısta sık sık yağmur yağar; temmuz ve ağustos sıcak, kış soğuk geçer.",
   "bestMonths": [
     5,
@@ -18,6 +20,8 @@
       "kind": "muze",
       "lat": 39.93698,
       "lon": 44.07942,
+      "hook": "Beş kılıcın kabzası Hunlardan Cumhuriyet'e beş dönemi simgeler; altında müze vardır.",
+      "priority": "vakit-varsa",
       "why": "1915-1920 yıllarında bölgede öldürülen Türkler için 1997'de yapımına başlanıp 1999'da açılan 43,5 metrelik beş kılıçlı anıt. Altındaki tümülüs biçimli müzede dönemin belgeleri, fotoğraflar, kazı buluntuları ve bir Kazım Karabekir odası bulunur.",
       "sources": [
         "Wikipedia (en)",
@@ -25,7 +29,8 @@
         "Serhat Kalkınma Ajansı",
         "Haber7",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Küre Ansiklopedi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -36,13 +41,16 @@
       "kind": "muze",
       "lat": 39.97063,
       "lon": 44.17618,
+      "hook": "Koç figürü yiğitliği simgeler; taşlar savaşçılar ve genç yaşta ölenler için dikilirdi.",
+      "priority": "vakit-varsa",
       "why": "Karakoyunlu ilçe merkezindeki açık hava müzesinde Ağrı Dağı bazaltından oyulmuş koç başlı mezar taşları sergilenir. Taşlar Karakoyunlu dönemine bağlanır; benzerleri Yaycı, Küllük ve Hakmehmet köylerinin mezarlıklarında da durur.",
       "sources": [
         "Küre Ansiklopedi",
         "Yeni Birlik Gazetesi",
         "Serhat Kalkınma Ajansı",
         "goturkiye.com",
-        "Wikidata"
+        "Wikidata",
+        "Yeni Şafak"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -53,15 +61,19 @@
       "kind": "magara",
       "lat": 40.04926,
       "lon": 43.66878,
-      "why": "Tuz Dağı'nın içinde, yaklaşık 80 metre derinlikteki galeriler 2021'den beri tuz terapi merkezi olarak gezilir. İçerisi yıl boyu 12 derecedir ve madende tuz üretimi sürer; astım ve KOAH hastalarının uğrak yeri olarak tanıtılır.",
+      "hook": "1923'te işletmeye açılan kaya tuzu ocağına yaz sıcağında serinlemek için de inilir.",
+      "priority": "mutlaka",
+      "why": "Tuz Dağı'nın içinde, yaklaşık 80 metre derinlikteki galeriler 2021'den beri tuz terapi merkezi olarak gezilir. İçerisi yıl boyu 12 derecedir ve madende tuz üretimi sürer. Astım ve KOAH hastalarının uğrak yeri diye tanıtılır; tedavi yerine geçmez, hasta olan önce hekimine sormalı.",
       "sources": [
         "Küre Ansiklopedi",
         "CNN Türk",
         "Haber7",
         "tatilbudur.com",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Serhat Kalkınma Ajansı",
+        "Habertürk"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "76-gokkusagi-tepeleri",
@@ -70,7 +82,15 @@
       "kind": "doga",
       "lat": 40.04022,
       "lon": 43.66379,
+      "hook": "Ziyaretçiler Mars'a benzetir; sonbahar güneşinde renkler daha belirgin olur.",
+      "priority": "mutlaka",
       "why": "Tuzluca'nın batısındaki geniş tepelerde kırmızı, kahverengi, gri, sarı ve yeşil toprak katmanları şeritler hâlinde uzanır. 2025'te Türkiye'nin jeolojik miras listesine alındı; yürüyüş yolu, otopark ve kafeterya için proje hazırlandı.",
+      "bestMonths": [
+        9,
+        10,
+        11
+      ],
+      "duration": "1sa",
       "sources": [
         "Hürriyet Daily News",
         "Habertürk",
@@ -78,7 +98,8 @@
         "Türkiye Today",
         "Küre Ansiklopedi",
         "goturkiye.com",
-        "Wikidata"
+        "Wikidata",
+        "Cumhuriyet"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -89,16 +110,19 @@
       "kind": "tarihi-alan",
       "lat": 39.83684,
       "lon": 43.83916,
-      "why": "Harmandöven köyü yakınında, İpek Yolu'nun Tebriz'e uzanan kolundaki Selçuklu dönemi kervansaray. Avlusuz, dikdörtgen planlı yapının dış duvarlarında kuleler vardır; Vakıflar Genel Müdürlüğü 2010'da onarıp ziyarete açtı.",
+      "hook": "Taş bezemesinde sekiz ve on iki kollu yıldızlar vardır; köylüler Aynalı Han da der.",
+      "priority": "vakit-varsa",
+      "why": "Harmandöven köyü yakınında, İpek Yolu üzerindeki 13. yüzyıl kervansarayı. Avlusuz, dikdörtgen planlı yapının dış duvarlarında kuleler vardır; Vakıflar Genel Müdürlüğü 2010'a doğru onarıp ziyarete açtı.",
       "sources": [
         "Serhat Kalkınma Ajansı",
         "Haber7",
         "goturkiye.com",
         "tatilbudur.com",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "DergiPark (akademik makale)"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "76-uckaya-golu",
@@ -107,6 +131,8 @@
       "kind": "gol",
       "lat": 39.95833,
       "lon": 43.66056,
+      "hook": "Suyun çevresini meyve ağaçları ve sazlık sarar; tesisler 2024'te henüz plandaydı.",
+      "priority": "vakit-varsa",
       "why": "Tuzluca'dan Üçkaya köyüne uzanan yaklaşık 26 km'lik vadi sonbaharda sarı ve kahverengiye bürünür. Köydeki, yaklaşık 1.500 metre yükseklikteki 11 dönümlük gölün yüzeyinde 35 kadar yüzen adacık yer değiştirir.",
       "sources": [
         "Daily Sabah",
@@ -125,15 +151,18 @@
       "kind": "doga",
       "lat": 40.11917,
       "lon": 43.58472,
-      "why": "Yukarı Çıyrıklı'daki Aras kıyısı sulak alanda KuzeyDoğa Derneği 2006'dan beri kuş halkalama araştırması yürütür. Alanda 210 kuş türü kaydedildi; 2026'da 200 bininci kuş halkalandı.",
+      "hook": "2024'te burada halkalanan bir saz delicesi, 30 bin kilometre uçup geri döndü.",
+      "priority": "meraklisina",
+      "why": "Yukarı Çıyrıklı'daki Aras kıyısı sulak alanda KuzeyDoğa Derneği 2006'dan beri kuş halkalama araştırması yürütür. Alanda 210 kuş türü kaydedildi; 2026'da 200 bininci kuş halkalandı. Ziyaret edilip edilemediği ve izin gerekip gerekmediği gitmeden sorulmalı.",
       "sources": [
         "Yeniçağ (AA)",
         "goturkiye.com",
         "Serhat Kalkınma Ajansı",
         "tatilbudur.com",
-        "Wikidata"
+        "Wikidata",
+        "Dünya"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "76-kul-yusuf-kumbeti",
@@ -142,12 +171,15 @@
       "kind": "turbe",
       "lat": 40.02027,
       "lon": 44.07113,
+      "hook": "Bulunduğu köyün mezarlığında koç biçimli mezar taşları da görülür.",
+      "priority": "meraklisina",
       "why": "Çakırtaş (Amarat) köyünde, şehir merkezine yaklaşık 11 km uzaklıktaki sekizgen planlı kümbet iki katlı piramit külahla örtülüdür. Akkoyunlu dönemine, 1485 yılına tarihlenir.",
       "sources": [
         "DergiPark (akademik makale)",
         "Serhat Kalkınma Ajansı",
         "goturkiye.com",
-        "Wikidata"
+        "Wikidata",
+        "Yeni Şafak"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -158,13 +190,15 @@
       "kind": "turbe",
       "lat": 39.90429,
       "lon": 44.36348,
+      "hook": "Kızılımsı yöre taşından yapıldı; yaptıranın torunu ile eşi onarım parasını karşıladı.",
+      "priority": "meraklisina",
       "why": "Karahacılı köyü mezarlığındaki kümbeti Ali Eşref Bey 1905'te babası için yaptırdı. Kapısız ve süslemesiz sekizgen yapı Kul Yusuf Kümbeti'ne benzer; onarımı 2021'de tamamlandı.",
       "sources": [
         "DergiPark (akademik makale)",
         "Serhat Kalkınma Ajansı",
         "Wikidata"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "76-tekelti-dagi",
@@ -173,15 +207,18 @@
       "kind": "doga",
       "lat": 40.0318,
       "lon": 43.5524,
-      "why": "Aras Vadisi'nin güneyinde tek başına yükselen yaklaşık 2.550 metrelik sivri dağ, görünüşü yüzünden K2'ye benzetilir. Dağcılara teknik ve yarı teknik tırmanış, kışın buz ve kar tırmanışı sunar.",
+      "hook": "Iğdır'ın her yanından görünür; dağdaki etkinlikler 2024'te Valilik iznine bağlandı.",
+      "priority": "meraklisina",
+      "why": "Aras Vadisi'nin güneyinde tek başına yükselen yaklaşık 2.550 metrelik sivri dağ K2'ye benzetilir; teknik, yarı teknik ve kışın buz tırmanışı yapılır. Valilik 2024'te etkinlikleri izne bağladı: en az iki kişi, önceden Tuzluca Kaymakamlığı'na ve ilçe jandarmasına bildirim.",
       "sources": [
         "İstiklal",
         "CNN Türk",
         "goturkiye.com",
         "Serhat Kalkınma Ajansı",
-        "Wikidata"
+        "Wikidata",
+        "Dünya"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     }
   ],
   "foods": [
@@ -191,19 +228,39 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "menşe",
-      "description": "Ağırlıkla Şalak çeşidinden oluşan, eliptik, sarı kabuklu ve sarı etli kayısı; çekirdeği tatlıdır ve etinden kolay ayrılır. Hasadı temmuzdadır; tescil alanına Kars'ın Kağızman ilçesi de girer.",
+      "hook": "İri ve suludur; ortalama ağırlığı 53 ile 78 gram arasında değişir.",
+      "priority": "mutlaka",
+      "description": "Ağırlıkla Şalak çeşidinden oluşan, eliptik, sarı kabuklu ve sarı etli kayısı; çekirdeği tatlıdır ve etinden kolay ayrılır. Hasadı haziran sonunda başlar, temmuzda biter; tescil alanına Kars'ın Kağızman ilçesi de girer.",
+      "howEaten": "Daha çok sofralık olarak taze yenir; bir kadın kooperatifi güneşte kurutur, reçelini de yapar.",
+      "variants": "Bölgede hâkim çeşit Şalak'tır; Teberze ve Ordubat, tozlaşma için aralarına dikilir.",
+      "months": [
+        6,
+        7
+      ],
       "registration": {
         "no": 385,
         "date": "2018-09-17",
+        "holder": "Iğdır Ticaret ve Sanayi Odası",
+        "area": "Iğdır ili ve ilçeleri ile Kars'ın Kağızman ilçesi",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "whereToBuy": [
+        {
+          "name": "Ayyıldız Kadın Girişimi Üretim ve İşletme Kooperatifi",
+          "kind": "uretici",
+          "note": "Güneşte kuruttuğunu satış noktalarında ve internetten satar (2026)."
+        }
+      ],
+      "howToFind": "Tazesi haziran sonu ile temmuzda aranır; Nisan 2026 donundan sonra o yıl için yüzde 70-80 kayıp bekleniyordu.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "Haber7",
-        "Pegasus şehir rehberi"
+        "Pegasus şehir rehberi",
+        "DHA",
+        "Gazete Vatan"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "76-igdir-beyaz-uzumu-miskali",
@@ -211,17 +268,30 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "menşe",
-      "description": "Sarı, orta iri taneli ve konik salkımlı yerel üzüm. Asmalar kışın soğuktan korunmak için toprağa gömülür (kümbetleme), ilkbaharda açılıp budanır; hasat temmuz sonundan eylül ortasına uzanır.",
+      "hook": "Alçaktaki ovanın iklimi, toprağı ve bitki örtüsü taneyi daha sulu yapar.",
+      "priority": "vakit-varsa",
+      "description": "Sarı, orta iri taneli ve konik salkımlı yerel üzüm. Asmalar kışın soğuktan korunmak için toprağa gömülür (kümbetleme), ilkbaharda açılıp budanır; hasat temmuzun ikinci yarısından eylülün üçüncü haftasına uzanır.",
+      "howEaten": "Sofralık olarak taze yenir.",
+      "variants": "İlde haçabaş, kişmişi, inek emceği, elhakkı ve asgeri adlı yerel üzümler de yetişir.",
+      "months": [
+        7,
+        8,
+        9
+      ],
       "registration": {
         "no": 829,
         "date": "2021-08-09",
+        "holder": "Iğdır Ticaret ve Sanayi Odası",
+        "area": "Iğdır ili",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Hasat temmuzun ikinci yarısında başlar, eylülün üçüncü haftasında biter. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "Küre Ansiklopedi"
+        "Küre Ansiklopedi",
+        "Timeturk"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "76-igdir-bozbas",
@@ -229,21 +299,42 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Kuzu inciği, azkan nohudu, kuyruk yağı, soğan ve zerdeçalın tek kişilik toprak maşrapalarda taş fırında yaklaşık altı saat piştiği yemek. Önce suyu lavaşla, ardından eti yenir.",
+      "hook": "Herkese kendi maşrapası gelir; et ile nohut sofrada tokmakla ezilir.",
+      "priority": "mutlaka",
+      "description": "Kuzu ya da genç koyun inciği, azkan nohudu, kuyruk yağı, soğan ve zerdeçalın tek kişilik maşrapalarda taş fırında yaklaşık altı saat piştiği yemek. Önce suyu lavaşla, ardından eti yenir.",
+      "ingredients": [
+        "Koyun inciği",
+        "Nohut",
+        "Kuyruk yağı",
+        "Soğan",
+        "Domates",
+        "Zerdeçal (sarı kök)"
+      ],
+      "origin": "Bir bozbaş ustası, adın çok eskiden yaşamış Bozkır kabilesinden geldiğini anlatır. 2026 tarihli bir gazete yazısına göre köye ansızın konuk gelince suyu artırılır, yemek daha çok kişiye yeterdi. Azerbaycan ve İran mutfaklarında da yapılır.",
+      "whenEaten": "Genellikle akşam yemeğinde yenir; kışın ve özel günlerde sofraya gelir.",
+      "howEaten": "Doğranmış lavaş, yemeğin suyuyla ıslatılıp yenir; ezilen et ile nohuda soğan ya da salata eşlik eder.",
+      "variants": "Yağ bozbaşı tereyağı, pirinç, patates ve yumurtayla yapılır.",
       "registration": {
         "no": 792,
         "date": "2021-07-02",
+        "holder": "Iğdır Ticaret ve Sanayi Odası",
+        "area": "Iğdır ili",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Iğdır merkezindeki esnaf lokantalarında bulunur.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "CNN Türk",
         "Habertürk",
         "Haber7",
         "Serhat Kalkınma Ajansı",
-        "goturkiye.com"
+        "goturkiye.com",
+        "tatilbudur.com",
+        "DergiPark (akademik makale)",
+        "İstiklal",
+        "yolcu360.com"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "76-igdir-tas-kofte",
@@ -251,19 +342,35 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Et, kesimden sonra iki ila dört gün 4 derecede dinlendirilir, ardından taşta dövülür.",
+      "priority": "vakit-varsa",
       "description": "Kuzu ya da koyun eti taş üzerinde tokmakla dövülüp kıymaya çevrilir; lepe, pirinç, yumurta ve sarı kökle yoğrulup patates iriliğinde köfte yapılır ve salçalı suda patatesle pişirilir.",
+      "ingredients": [
+        "Koyun ya da kuzu eti",
+        "Lepe (kırık nohut), pirinç",
+        "Yumurta, patates",
+        "Soğan, maydanoz",
+        "Salça, yağ",
+        "Sarı kök, karabiber, tuz"
+      ],
+      "variants": "Dana etiyle yapılanına alça kurusu, merze otu ve yeşil biber de girer.",
       "registration": {
         "no": 276,
         "date": "2017-12-14",
+        "holder": "Iğdır Ticaret ve Sanayi Odası",
+        "area": "Iğdır ili",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "2024 tarihli bir gezi yazısı ildeki lokanta ve dükkânlarda bulunduğunu söyler, ama yer adı vermez.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Serhat Kalkınma Ajansı",
         "Haber7",
-        "goturkiye.com"
+        "goturkiye.com",
+        "DergiPark (akademik makale)",
+        "tatilbudur.com"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "76-igdir-omac-asi",
@@ -271,19 +378,37 @@
       "category": "corba",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Un, su ve tuzla yapılıp kurutulan küçük hamur parçaları (omaç), evelik otu, karnıkara mercimeği ve alça eriğiyle pişirilen ekşimsi çorba.",
+      "hook": "Yoğun ekşiliğini kurutulmuş yeşil erik ile evelik otu verir.",
+      "priority": "vakit-varsa",
+      "description": "Un, su ve tuzla yapılıp kurutulan küçük hamur parçaları (omaç), evelik otu, karnıkara börülcesi ve kurutulmuş yeşil erikle (alça) pişirilen ekşimsi çorba.",
+      "ingredients": [
+        "Omaç (un, su, tuz)",
+        "Evelik otu",
+        "Alça (kuru yeşil erik)",
+        "Karnıkara börülce",
+        "Soğan, salça, ayçiçek yağı",
+        "Acı biber, pul biber, tuz"
+      ],
+      "origin": "Tescil belgesi, omaç hamurunun geçmişini Orta Asya'ya dayandırır.",
+      "whenEaten": "Daha çok kışın yenir.",
+      "howEaten": "Sıcak servis edilir; yanında çoğu kez ekmek bulunur.",
+      "variants": "Domates suyu isteğe bağlıdır; bulgur eklenen tarifi de vardır.",
       "registration": {
         "no": 876,
         "date": "2021-08-26",
+        "holder": "Iğdır Ticaret ve Sanayi Odası",
+        "area": "Iğdır ili",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "Serhat Kalkınma Ajansı",
-        "goturkiye.com"
+        "goturkiye.com",
+        "tatilbudur.com"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "76-igdir-patlican-receli",
@@ -291,20 +416,48 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Altın ya da bal sarısıdır; şerbeti az, en az dörtte üçü patlıcandır.",
+      "priority": "vakit-varsa",
       "description": "Sonbahar soğuğunda sertleşmiş küçük, çekirdeksiz patlıcanlar soyulup tuzlu suda bekletilir, haşlanıp şekerli şurupta ağır ateşte bütün olarak pişirilir.",
+      "ingredients": [
+        "Küçük çekirdeksiz patlıcan",
+        "Şeker",
+        "Su",
+        "Tuz",
+        "Limon ya da sitrik asit"
+      ],
+      "origin": "Iğdır Ovası'nda ekimin ikinci yarısında gündüz ortalama 24, gece 5 derecedir; soğuk, patlıcanın kabuğunu kalınlaştırıp sertleştirir. Satışa uygun boya gelmeyen küçükler reçelde değerlendirilir.",
+      "whenEaten": "Sonbaharda yapılır, kışın yenmek üzere saklanır.",
+      "variants": "Başka yörelerin çoğunlukla yazın yapılan patlıcan reçelleri daha koyudur; bunun rengi açık, patlıcanları serttir.",
       "registration": {
         "no": 975,
         "date": "2021-12-20",
+        "holder": "Iğdır İl Tarım ve Orman Müdürlüğü",
+        "area": "Iğdır ili",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "whereToBuy": [
+        {
+          "name": "Aras Doğa Köyü",
+          "kind": "uretici",
+          "note": "Küllük köyündeki tesis 2020'de internetten satıyordu; önceden sorulmalı."
+        },
+        {
+          "name": "Iğdır Girişimci Kadınlar Kooperatifi",
+          "kind": "uretici",
+          "note": "2021'de bu reçeli yapıyordu; satış için önceden sorulmalı."
+        }
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Serhat Kalkınma Ajansı",
         "goturkiye.com",
         "Pegasus şehir rehberi",
-        "Haber7"
+        "Haber7",
+        "İstiklal",
+        "Para Ajansı"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "76-lepeli-eksili-pilav",
@@ -312,13 +465,27 @@
       "category": "yemek",
       "registered": false,
       "registrationType": null,
+      "hook": "Ekşiliğini limon tuzu verir; tabak kızarmış lavaşla süslenir.",
+      "priority": "vakit-varsa",
       "description": "Haşlanan et, salça, zerdeçal, lepe (kırık nohut), yeşillik ve limon tuzuyla ekşili bir sos olarak pişirilir; kızarmış lavaş döşenmiş tencerede demlenen pilavın üstüne dökülerek sunulur.",
+      "ingredients": [
+        "Yağsız dana eti",
+        "Pirinç, lavaş",
+        "Lepe (kırık nohut)",
+        "Soğan, yeşillik, salça",
+        "Zerdeçal, limon tuzu",
+        "Margarin, tuz"
+      ],
+      "howEaten": "Et pilavın üstüne konur, suyu gezdirilir; tabak kızarmış lavaşla süslenir.",
+      "variants": "Basmati pirinci ve domatesle yapılanı da vardır.",
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Sabah",
         "Haber7",
-        "goturkiye.com"
+        "goturkiye.com",
+        "DergiPark (akademik makale)"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "76-katik-asi",
@@ -326,14 +493,28 @@
       "category": "corba",
       "registered": false,
       "registrationType": null,
-      "description": "Yoğurdun haşlanmış pirinç ya da bulgur ve ıspanak, dereotu, maydanoz gibi yeşilliklerle karıştırıldığı soğuk yoğurt çorbası; lepe eklenerek de yapılır.",
+      "hook": "Bir derlemeye göre ot içeriği öteki Iğdır çorbalarından daha zengindir.",
+      "priority": "vakit-varsa",
+      "description": "Yoğurdun haşlanmış pirinç ve ıspanak, dereotu, maydanoz gibi yeşilliklerle karıştırıldığı soğuk yoğurt çorbası; lepe eklenerek de yapılır.",
+      "ingredients": [
+        "Yoğurt, su, tuz",
+        "Pirinç",
+        "Lepe (kırık nohut)",
+        "Ispanak",
+        "Maydanoz, dereotu",
+        "Kereviz yaprağı ya da pazı"
+      ],
+      "whenEaten": "Günün her saatinde yenebilir.",
+      "variants": "Yarma buğday ve soğuk et suyuyla yapılanı vardır; semizotu, kişniş, yarpuz ve kazayağı da girer.",
+      "howToFind": "Genellikle evlerde yapılır; yöresel yemek sunan lokantalarda da bulunur.",
       "sources": [
         "Sabah",
         "tatilbudur.com",
         "Serhat Kalkınma Ajansı",
-        "Haber7"
+        "Haber7",
+        "DergiPark (akademik makale)"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "76-helise",
@@ -341,14 +522,55 @@
       "category": "yemek",
       "registered": false,
       "registrationType": null,
+      "hook": "Keşkeğe benzer; düğün ve özel gün sofraları için uzun uzun dövülür.",
+      "priority": "vakit-varsa",
       "description": "Tavuk ya da hindi etinin dövme buğdayla (çiğden) tandırda yaklaşık iki saat pişirilip sıcak tereyağıyla karıştırıldığı yemek.",
+      "ingredients": [
+        "Tavuk ya da hindi",
+        "Dövme buğday (çiğden)",
+        "Su",
+        "Tuz",
+        "Tereyağı"
+      ],
+      "whenEaten": "Düğünlerde ve özel günlerde yenir.",
+      "howEaten": "Üstüne kızdırılmış tereyağı gezdirilir.",
+      "variants": "Dana etiyle yapılanı da vardır.",
+      "howToFind": "Daha çok evlerde yapılır; 2026 tarihli bir gezi yazısı bazı yerel lokantaların haftalık mönüsünde de bulunduğunu söyler, ad vermez.",
       "sources": [
         "Sabah",
         "Serhat Kalkınma Ajansı",
-        "yolcu360.com"
+        "yolcu360.com",
+        "DergiPark (akademik makale)"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     }
   ],
-  "venues": []
+  "venues": [],
+  "buys": [
+    {
+      "id": "76-el-dokumasi-hali-ve-kilim",
+      "name": "Iğdır El Dokuması Halı ve Kilimi",
+      "kind": "el-sanati",
+      "hook": "Karabağ, Kafkas ve Osmanlı saray motifleriyle dokunur.",
+      "description": "Eğrilmiş yünden dokunur, kök boyayla renklendirilir. Bölgenin 2013 tarihli gezi rehberi, Ahıska Türklerinin atölyelerinde halı, kilim, çanta ve çorap satıldığını yazar. 2021'de Karaağaç'taki bir atölyede kadınlar Selçuklu ve Memluk üslubunda küçük halılar dokuyordu.",
+      "sources": [
+        "Serhat Kalkınma Ajansı",
+        "Daily Sabah",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "76-uzerlik-susu",
+      "name": "Üzerlik Süsü",
+      "kind": "el-sanati",
+      "hook": "Köylü kadınların topladığı tomurcuklardan elde hazırlanan bir ev süsüdür.",
+      "description": "Kent merkezinde hazırlanır. Bu işi üç dört arkadaşıyla yapan bir öğretmen, Almanya, Hollanda, Belçika, İsviçre ve Kanada'daki gurbetçilerden sipariş aldığını söyler. 2013 tarihli gezi rehberi üzerliği el sanatları arasında sayar.",
+      "sources": [
+        "Halk TV",
+        "Serhat Kalkınma Ajansı"
+      ],
+      "verifiedOn": "2026-12-24"
+    }
+  ]
 }

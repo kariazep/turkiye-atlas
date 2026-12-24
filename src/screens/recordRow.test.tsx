@@ -1,4 +1,4 @@
-// Liste satırı (Faz 12 tasarımı, 9): düzen, ekrana göre simge, etiket ve ek satır. Gerçek atlas verisiyle.
+// Liste satırı (Faz 12 tasarımı, 9): düzen, ekrana göre simge, etiket ve ek satır. Gerçek atlas verisiyle; yalnızca Malatya örnektir.
 import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -26,6 +26,13 @@ import { NearbyScreen } from './NearbyScreen';
 import { ProvinceScreen, SectionList } from './ProvinceScreen';
 import { RecordScreen } from './RecordScreen';
 import { SearchScreen } from './SearchScreen';
+
+// Malatya burada içerik düzeyi 1 olan, değişmeyen örnek ildir: atlasa içerik eklenmesi testleri kırmaz.
+vi.mock('../data/atlas/index.ts', async (importOriginal) => {
+  const original = await importOriginal<typeof import('../data/atlas/index.ts')>();
+  const { MALATYA_SAMPLE } = await import('../data/atlas/sampleProvinces.testHelper');
+  return { ...original, atlasByPlate: Object.freeze({ ...original.atlasByPlate, 44: MALATYA_SAMPLE }) };
+});
 
 // venuesForFood kaç kez çağrıldı: uzun listelerde satır başına hesap yapılmadığını gösterir.
 const calls = vi.hoisted(() => ({ venuesForFood: 0 }));

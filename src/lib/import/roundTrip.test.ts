@@ -1,5 +1,6 @@
 // Uygulamanın yazdığı harita dosyası geri okunur: adlar ve noktalar aynı gelir, atlasın her kaydı kendisine benzer çıkar.
 import { describe, expect, it } from 'vitest';
+import { LOCATED_ROWS } from '../../data/atlas/atlasCount.testHelper';
 import { atlasByPlate } from '../../data/atlas/index';
 import { atlasFor } from '../../data/atlas/merged';
 import { gpxText } from '../export/gpx';
@@ -62,17 +63,20 @@ describe('yazılan dosyanın geri okunması', () => {
     expect(readBack(exported(own, 'liste-kendi-yerlerin', true).text)).toEqual([{ name: 'Bağ <evi>', lat: 38.44512, lon: 39.3124 }]);
   });
 
-  it('atlasın konumlu bütün kayıtları aynı ad ve noktayla gelir; her biri kendisine benzer, beşi yalnızca yakınlıkla', async () => {
+  it('atlasın konumlu bütün kayıtları aynı ad ve noktayla gelir; her biri kendisine benzer, başka ilde görünen yalnızca yakınlıkla', async () => {
     const records = [...recordIndex(atlasByPlate)].flatMap(([key, { type, plate, record }]) =>
       type === 'lezzet' || record.lat === null || record.lon === null
         ? []
         : [{ key, point: { type, name: record.name, plate, district: record.district, lat: record.lat, lon: record.lon, own: false } satisfies MapPoint }],
     );
-    expect(records).toHaveLength(1222);
+    expect(records.map(({ key }) => key).sort()).toEqual(LOCATED_ROWS.map(({ key }) => key).sort());
     const points = readBack(gpxText(SET, records.map(({ point }) => point)));
     expect(points).toEqual(records.map(({ point }) => pointOf(point)));
     const placed = await placePoints(points, atlasByPlate);
     expect(placed.map(({ similar }) => similar?.key)).toEqual(records.map(({ key }) => key));
-    expect(placed.filter(({ similar }) => similar?.by === 'near')).toHaveLength(5);
+    // Ad yalnızca noktanın ilinde aranır.
+    const elsewhere = records.filter(({ point }, index) => placed[index].province !== point.plate);
+    expect(elsewhere.length).toBeGreaterThan(0);
+    expect(records.filter((_, index) => placed[index].similar?.by === 'near')).toEqual(elsewhere);
   });
 });

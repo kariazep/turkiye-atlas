@@ -2,6 +2,7 @@
 import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { ELAZIG_COUNT } from '../data/atlas/elazigCount.testHelper';
 import { atlasByPlate } from '../data/atlas/index.ts';
 import { countRecords, getAtlas, venuesForFood } from '../data/atlas/lookup';
 import type { AtlasFile } from '../data/atlas/types';
@@ -250,10 +251,12 @@ describe('Defterim ekranı', () => {
 describe('ilerleme', () => {
   it('il sayfası gerçek sayıları ve çubuğu gösterir', () => {
     const markup = render(<ProvinceScreen province={elazig} section="gezilecek" />);
-    expect(markup).toContain(esc('Gezilen 1/27 · Tadılan 1/19 · Mekân 1/10'));
-    // 3 / 56 = %5
-    expect(markup).toContain('aria-valuenow="5"');
-    expect(markup).toContain('width:5%');
+    const { places, foods, venues, total } = ELAZIG_COUNT;
+    expect(markup).toContain(esc(`Gezilen 1/${places} · Tadılan 1/${foods} · Mekân 1/${venues}`));
+    // Üç kaydın payı, en yakın tam yüzde: 3 / 56 = %5.
+    const percent = Math.round(300 / total);
+    expect(markup).toContain(`aria-valuenow="${percent}"`);
+    expect(markup).toContain(`width:${percent}%`);
   });
 
   it('iller listesi: işaret varsa "6/56" biçimi, yoksa kayıt sayısı', () => {

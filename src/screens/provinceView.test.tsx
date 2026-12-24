@@ -33,6 +33,13 @@ import {
 import { ProvinceScreen, SectionList } from './ProvinceScreen';
 import { RecordScreen } from './RecordScreen';
 
+// Malatya ve Tunceli burada değişmeyen örnek illerdir: atlasa içerik eklenmesi testleri kırmaz.
+vi.mock('../data/atlas/index.ts', async (importOriginal) => {
+  const original = await importOriginal<typeof import('../data/atlas/index.ts')>();
+  const { MALATYA_SAMPLE, TUNCELI_SAMPLE } = await import('../data/atlas/sampleProvinces.testHelper');
+  return { ...original, atlasByPlate: Object.freeze({ ...original.atlasByPlate, 44: MALATYA_SAMPLE, 62: TUNCELI_SAMPLE }) };
+});
+
 const NOW = new Date(2026, 11, 22, 12);
 const atlas = getAtlas(23, atlasByPlate) as AtlasFile;
 const CENTER = { lat: 38.6748, lon: 39.2225 };

@@ -2,16 +2,17 @@ import { describe, expect, it } from 'vitest';
 import { isStale } from '../../src/data/atlas/derive.ts';
 import { readAtlasDir } from '../lib/atlas-dir.ts';
 import { atlasRecords } from './records.ts';
+import { firstToExpire, staleBy } from './shelf.testHelper.mjs';
 import { nextStale, staleRecords } from './stale.ts';
 
 const records = atlasRecords(readAtlasDir('src/data/atlas'));
 const record = (type, verifiedOn, shelfMonths) => ({ key: `${type}:23-${verifiedOn}`, type, verifiedOn, shelfMonths });
 
 describe('raf ömrü', () => {
-  it('bugünkü veride 24.12.2026da dolan yok, 01.07.2027de 95 mekân dolmuş', () => {
+  it('gerçek veride 24.12.2026da dolan yok, 01.07.2027de yalnızca mekânlar dolmuş; kayıtlar il dosyalarından hesaplananlardır', () => {
     expect(staleRecords(records, '2026-12-24')).toEqual([]);
     const stale = staleRecords(records, '2027-07-01');
-    expect(stale).toHaveLength(95);
+    expect(stale.map(({ key }) => key).sort()).toEqual(staleBy('2027-07-01').map(({ key }) => key).sort());
     expect(new Set(stale.map(({ type }) => type))).toEqual(new Set(['mekan']));
   });
 
@@ -43,8 +44,10 @@ describe('raf ömrü', () => {
 });
 
 describe('ilk dolacaklar', () => {
-  it('bugünkü veride Haziran 2027de 95 mekândır', () => {
-    expect(nextStale(records, '2026-12-24')).toEqual({ month: '2027-06', count: 95, byType: { mekan: 95 } });
+  it('gerçek veride ay, sayı ve türler il dosyalarından hesaplananlardır; ilk dolacaklar mekândır', () => {
+    const next = nextStale(records, '2026-12-24');
+    expect(next).toEqual(firstToExpire('2026-12-24'));
+    expect(Object.keys(next.byType)).toEqual(['mekan']);
   });
 
   it('ay, kaydın dolu sayıldığı ilk gündedir: ayın son gününde dolan sonraki aya yazılır', () => {

@@ -2,7 +2,9 @@
   "schemaVersion": 2,
   "province": 25,
   "updatedOn": "2026-12-24",
-  "contentLevel": 1,
+  "contentLevel": 2,
+  "tagline": "Medrese ve kümbetleri, kayak pistleri, Oltu taşı ve yatık şişteki cağ kebabıyla bilinir.",
+  "intro": "Erzurum'un eski merkezi Yakutiye'de kale, Ulu Cami, medreseler ve kümbetler birbirine yakındır; Taşhan'da Oltu taşı satılır. Şehrin yanı başındaki Palandöken kışın kayak merkezidir. Kuzeyde Tortum Gölü'nün suyu şelaleden dökülür, vadilerde 10. yüzyıldan kalma Gürcü kiliseleri durur; Narman'da kızıl peribacaları yükselir. Sofrada cağ kebabı, su böreği, civil peyniri ve kadayıf dolması yer alır; çay, ağızda eritilen kıtlama şekeriyle içilir.",
   "whenToGo": "Hava haziran başından eylül sonuna kadar gezmek için ılımandır. Kış soğuk geçer.",
   "bestMonths": [
     6,
@@ -18,7 +20,9 @@
       "kind": "tarihi-alan",
       "lat": 39.90566,
       "lon": 41.27838,
-      "why": "Doğu cephesinde iki oluklu tuğla minare taşıyan dört eyvanlı Selçuklu medresesi şehrin simgesidir; kitabesi Alaeddin Keykubad'ın kızı Hüdavent Hatun'u anar. 2011-2016 onarımından sonra vakıf eserleri sergilenen bir müzeye dönüştü.",
+      "hook": "Sağ yanının bezemesi sade, sol yanınınki ince işlidir; yapı bir ara kışla olmuştur.",
+      "priority": "mutlaka",
+      "why": "Ön cephesinde oluklu tuğladan iki minare taşıyan dört eyvanlı Selçuklu medresesi şehrin simgesidir; adı Alaeddin Keykubad'ın kızı Hüdavent Hatun'la anılır, yapım kitabesi yoktur. 2011-2016 onarımından sonra vakıf eserleri sergilenen bir müzeye dönüştü.",
       "ids": {
         "osm": "relation/11788485",
         "wikidata": "Q8077698"
@@ -32,7 +36,7 @@
         "OpenStreetMap",
         "YouTube: Alp Yollarda"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "25-yakutiye-medresesi",
@@ -41,6 +45,8 @@
       "kind": "muze",
       "lat": 39.90641,
       "lon": 41.27207,
+      "hook": "Avlusunun üstü örtülüdür; girişinde Selçuklu izleri taşıyan bir türbe durur.",
+      "priority": "vakit-varsa",
       "why": "İlhanlı döneminde 1310'da Hoca Yakut'un yaptırdığı medrese, figürlü ve geometrik bezemeli taç kapısıyla bilinir. 1994'ten beri Türk-İslam Eserleri ve Etnografya Müzesi olarak yöresel takı, giysi, bakır eşya ve silahları sergiliyor.",
       "fee": "ucretli",
       "museumCard": true,
@@ -66,6 +72,8 @@
       "kind": "turbe",
       "lat": 39.90394,
       "lon": 41.27868,
+      "hook": "Birinin bir kadına ait olduğu düşünülür; yanlarındaki kare yapı mescit sayılır.",
+      "priority": "vakit-varsa",
       "why": "Çifte Minareli Medrese'nin güneyinde bir arada duran üç mezar anıtının en büyüğü, 12. yüzyıla tarihlenen sekizgen gövdeli Emir Saltuk Kümbeti'dir; nişlerinde boğa, yılan ve kartal kabartmaları görülür. Öteki ikisinin kime ait olduğu bilinmiyor.",
       "ids": {
         "osm": "node/10765088083"
@@ -86,6 +94,8 @@
       "kind": "kale",
       "lat": 39.90773,
       "lon": 41.27685,
+      "hook": "İç kalede sekiz burç vardır; taşlarının bir bölümü 19. yüzyılda tabyalara taşınmıştır.",
+      "priority": "vakit-varsa",
       "why": "Şehrin en eski yapısı sayılan kale 5. yüzyılda Bizans döneminde kuruldu, Saltuklular elden geçirdi. İç kaledeki tuğla Tepsi Minare 12. yüzyılda gözetleme kulesi ve mescit minaresi olarak yapıldı; 19. yüzyılda saat kulesine dönüştü.",
       "fee": "ucretli",
       "museumCard": true,
@@ -110,6 +120,8 @@
       "kind": "cami",
       "lat": 39.90603,
       "lon": 41.27772,
+      "hook": "Yedi sahınlı geniş iç mekânını 47 paye taşır.",
+      "priority": "vakit-varsa",
       "why": "Saltuklu hükümdarı Melik Muhammed'in 1179'da yaptırdığı, Atabey Camii adıyla da bilinen çok ayaklı geniş cami; 1639 ve 1860'ta onarıldı. Çifte Minareli Medrese ile yan yanadır.",
       "ids": {
         "osm": "way/230100864",
@@ -127,9 +139,11 @@
       "id": "25-rustem-pasa-bedesteni",
       "name": "Rüstem Paşa Bedesteni (Taşhan)",
       "district": "Yakutiye",
-      "kind": "tarihi-alan",
+      "kind": "carsi",
       "lat": 39.90889,
       "lon": 41.27389,
+      "hook": "Odalar alt katta büyük avluyu çevirir; üst kat avluya kapalıdır.",
+      "priority": "vakit-varsa",
       "why": "Sadrazam Rüstem Paşa'ya atfedilen, 1561 tarihli iki katlı avlulu han; dükkânlarında bugün Oltu taşı işleyen ve satan ustalar çalışır; şehrin Oltu taşı çarşısı olarak bilinir.",
       "sources": [
         "Erzurum İl Kültür ve Turizm Müdürlüğü",
@@ -147,6 +161,8 @@
       "kind": "tarihi-alan",
       "lat": 39.91383,
       "lon": 41.30906,
+      "hook": "Üç tabyadan ikincisi 1877 baskınında ilk düşen, sonra geri alınan yerdir.",
+      "priority": "vakit-varsa",
       "why": "Sultan Abdülaziz döneminde şehrin doğusuna yapılan tabyalar, 1877-78 Osmanlı-Rus Savaşı'ndaki Aziziye savunmasına sahne oldu. Savunmanın simgesi Nene Hatun'un kabri ve bir anıt buradadır; alan Nene Hatun Tarihi Milli Parkı içindedir.",
       "sources": [
         "Erzurum İl Kültür ve Turizm Müdürlüğü",
@@ -164,6 +180,8 @@
       "kind": "kayak",
       "lat": 39.84577,
       "lon": 41.28761,
+      "hook": "Gece de kayılabilir; merkeze şehirden yaklaşık on dakikada varılır.",
+      "priority": "mutlaka",
       "why": "Şehir merkezine birkaç kilometre uzaklıktaki kayak merkezi 2011 Dünya Üniversiteler Kış Oyunları'nda yarışlara ev sahipliği yaptı. 2026-27 sezonunda Snowboard Dünya Kupası ve FIS Avrupa Kupası yarışları takvimde.",
       "ids": {
         "osm": "way/1476486723"
@@ -184,6 +202,8 @@
       "kind": "doga",
       "lat": 40.65664,
       "lon": 41.65967,
+      "hook": "Suyun düştüğü yerde dev bir kazan oluşmuştur; ahşap köprüden izlenebilir.",
+      "priority": "mutlaka",
       "why": "Tortum Gölü'nün fazla suyunun yaklaşık 48 metreden döküldüğü şelale Türkiye'nin en büyükleri arasında sayılır. Göl suyu santrale alındığı için en gür aktığı dönem mayıs-hazirandır; çevresinde seyir terasları ve yürüyüş yolları var.",
       "sources": [
         "Erzurum İl Kültür ve Turizm Müdürlüğü",
@@ -203,6 +223,8 @@
       "kind": "gol",
       "lat": 40.62577,
       "lon": 41.63599,
+      "hook": "Karşı yakasındaki elma ve kayısı bahçelerine yalnızca sandalla geçilir.",
+      "priority": "vakit-varsa",
       "why": "1700'lü yıllarda dağdan kopan bir heyelanın vadiyi kapatmasıyla oluşan, 8-10 km uzunluğundaki set gölü; kıyısındaki yoldan izlenir, sandal gezintisi yapılabilir. Suyu hidroelektrik üretiminde de kullanılıyor.",
       "ids": {
         "osm": "relation/10166504",
@@ -225,14 +247,17 @@
       "kind": "kilise",
       "lat": 40.614,
       "lon": 41.54272,
-      "why": "Çamlıyamaç köyündeki 10. yüzyıl Gürcü manastırının Vaftizci Yahya'ya adanmış büyük kilisesi, Tao bölgesinin önde gelen Orta Çağ yapılarındandır; kitabesinde mimar Grigol'un adı geçer, iç duvarlarında fresk kalıntıları bulunur.",
+      "hook": "Renkli taş bezemeleri vardır; belediye başkanı 2026'da içeri girmeyi tehlikeli buldu.",
+      "priority": "meraklisina",
+      "why": "Çamlıyamaç köyündeki 10. yüzyıl Gürcü manastırının Vaftizci Yahya'ya adanmış büyük kilisesi, Tao bölgesinin önde gelen Orta Çağ yapılarındandır. Haziran 2026 haberine göre ana apsisin tavanı çökük, onarım başlamadı; içeri girmek tehlikeli, dışarıdan görülmeli.",
       "sources": [
         "Erzurum İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Türkiye Today"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "25-haho-manastiri",
@@ -241,6 +266,8 @@
       "kind": "kilise",
       "lat": 40.51245,
       "lon": 41.45513,
+      "hook": "İçindeki hayvan figürleri arasında kartal, aslan ve boğa seçilir.",
+      "priority": "meraklisina",
       "why": "Bağbaşı köyünde, Tortum Çayı vadisindeki 10. yüzyıl sonu Gürcü manastırı; III. David Kuropalat'ın kurdurduğu ana kilisesi 19. yüzyılda camiye çevrildi ve bugün Taş Cami adıyla kullanılıyor.",
       "sources": [
         "Erzurum İl Kültür ve Turizm Müdürlüğü",
@@ -257,7 +284,9 @@
       "kind": "kopru",
       "lat": 39.96988,
       "lon": 41.88863,
-      "why": "Aras Nehri üzerindeki yaklaşık 130 metrelik taş köprü, 13. yüzyıl sonunda İlhanlı emiri Çoban'a atfedilir ve Erzurum'u doğuya bağlayan eski kervan yolu üzerindedir. Yedi gözünden biri bugün görünmüyor.",
+      "hook": "Ayaklarının altına, batmasın diye ardıç ağaçları döşenmiştir.",
+      "priority": "vakit-varsa",
+      "why": "Aras Nehri üzerindeki yaklaşık 130 metrelik taş köprünün 13. yüzyıl sonunda İlhanlı emiri Çoban tarafından yaptırıldığı kabul edilir; köprü Erzurum'u doğuya bağlayan eski kervan yolu üzerindedir. Yedi gözünden biri bugün görünmüyor.",
       "ids": {
         "osm": "way/1239468777",
         "wikidata": "Q6471500"
@@ -269,7 +298,7 @@
         "OpenStreetMap",
         "YouTube: Alp Yollarda"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "25-narman-peribacalari",
@@ -278,6 +307,8 @@
       "kind": "doga",
       "lat": 40.30031,
       "lon": 41.87309,
+      "hook": "Rüzgârla suyun aşındırdığı vadi Colorado Kanyonu'na benzetilir.",
+      "priority": "meraklisina",
       "why": "İlçe merkezine yaklaşık 7 km uzaklıktaki kızıl peribacaları ve vadiler rengini kayaçlardaki demirin oksitlenmesinden alır; 'kırmızı periler diyarı' diye anılır. 2018'de tabiat anıtı ilan edildi, atlı gezi turları düzenleniyor.",
       "sources": [
         "Erzurum İl Kültür ve Turizm Müdürlüğü",
@@ -288,6 +319,32 @@
         "YouTube: Alp Yollarda"
       ],
       "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "25-erzurum-muzesi",
+      "name": "Erzurum Müzesi",
+      "district": "Yakutiye",
+      "kind": "muze",
+      "lat": 39.90345,
+      "lon": 41.27753,
+      "hook": "Pasinler'den çıkarılan mamut fosilinin yaşı 500 bin yıl dolayındadır.",
+      "priority": "vakit-varsa",
+      "why": "Koleksiyonu Paleolitik Çağ'dan Cumhuriyet'e uzanır; Roma sikkeleri, Urartu takıları ve etnografya parçaları sergilenir. Üç Kümbetler'in yanındaki yeni binası 2023'te açıldı; salonları geniş ve yüksek tavanlıdır.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "way/1112955574",
+        "wikidata": "Q130755454"
+      },
+      "sources": [
+        "Erzurum İl Kültür ve Turizm Müdürlüğü",
+        "Habertürk",
+        "yolcu360 blog",
+        "Wikidata",
+        "OpenStreetMap",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+      ],
+      "verifiedOn": "2026-12-24"
     }
   ],
   "foods": [
@@ -297,19 +354,38 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Bayramın ilk sabahı Oltu çarşısının başında seyyar ocaklar kurulur, kahvaltıda yenir.",
+      "priority": "mutlaka",
       "description": "Tuzlanıp bir gün dinlendirilen koyun eti soğan ve karabiberle harmanlanır, yatay şişe dizilip odun ateşinde döndürülerek pişirilir; ince dilimler cağ denen küçük şişlerle sunulur. Şehirde kısaca cağ kebabı diye bilinir.",
+      "ingredients": [
+        "Koyun eti",
+        "Kuru soğan",
+        "Karabiber",
+        "Tuz"
+      ],
+      "origin": "Türk Dil Kurumu sözlüğünün 1945'teki ilk baskısında “Oltu kebabı” diye geçer. Oltu da Tortum da yemeği kendinin sayar; tescil, Oltu ustalarının yapışını esas alır.",
+      "whenEaten": "Oltu'da bayramın ilk sabahı kahvaltıda da yenir; çarşı başında seyyar ocaklar kurulur.",
+      "howEaten": "Bir cağı ortalama 80 gramdır; cağsız tabak porsiyonu 100 gram gelir. Yanına mevsimine göre soğan ve domates konur.",
+      "variants": "Keçi ya da kuzu etiyle yapılanı da vardır; Tortum usulü ayrı anılır.",
       "registration": {
         "no": 127,
         "date": "2010-02-22",
+        "holder": "Oltu Ticaret ve Sanayi Odası",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Oltu Ticaret ve Sanayi Odası 2026'da satıcılara yetki belgesi ve tabelada Oltu adı şartını duyurdu; gidilen yerde belge sorulabilir.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "Erzurum İl Kültür ve Turizm Müdürlüğü",
         "İHA (haberler.com)",
         "yemek.com",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Dünya",
+        "Yeni Birlik Gazetesi",
+        "Posta",
+        "Hürriyet",
+        "haberler.com"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -319,18 +395,38 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Kesilince kadayıf telleri seçilir; iyi yapılanı hamurlaşmaz.",
+      "priority": "mutlaka",
       "description": "Tel kadayıfın içine dövülmüş ceviz konup sarılır, yumurtaya bulanıp yağda kızartılır ve soğuk şerbete batırılır. Ramazan sofralarının ve misafir ağırlamanın yaygın tatlısıdır.",
+      "ingredients": [
+        "Tel kadayıf",
+        "Ceviz içi",
+        "Yumurta",
+        "Kızartma yağı",
+        "Şeker şerbeti",
+        "Limon suyu"
+      ],
+      "origin": "Tescil belgesi onu ünü Türkiye'ye yayılmış, yapımı ustalık isteyen bir Erzurum tatlısı olarak tanıtır.",
+      "whenEaten": "Cağ kebabının ardından, ramazanda da iftar sonrasında yenir.",
+      "howEaten": "Soğuk şerbeti iyice çekince çıkarılıp yenir.",
+      "variants": "Cevizin yanına fıstık konanı da vardır.",
       "registration": {
         "no": 161,
         "date": "2012-06-26",
+        "holder": "Erzurum Ticaret Borsası",
+        "area": "Erzurum ili.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "2025 tarihli bir habere göre tatlıcılar kargoyla şehir dışına da gönderir; ramazanda sipariş artar.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "Erzurum İl Kültür ve Turizm Müdürlüğü",
         "yemek.com",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Pegasus şehir rehberi",
+        "Dünya",
+        "Gazete Vatan"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -340,10 +436,26 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Haşlanıp soğuk sudan geçirilen ince yufkalar kat kat dizilir, ortaya beyaz peynirli ya da kıymalı iç konur, üstüne tereyağı sürülerek pişirilir; kahvaltı sofrasının başlıca yiyeceklerindendir.",
+      "hook": "Fırına girmez; tepsi kısık ateşte çevrile çevrile kızarır.",
+      "priority": "vakit-varsa",
+      "description": "Haşlanıp soğuk sudan geçirilen ince yufkalar kat kat dizilir, ortaya civil peyniriyle maydanoz konur, üstüne tereyağı sürülerek pişirilir; kahvaltı sofrasının başlıca yiyeceklerindendir.",
+      "ingredients": [
+        "Un",
+        "Yumurta",
+        "Erzurum civil peyniri",
+        "Maydanoz",
+        "Tereyağı",
+        "Limon suyu"
+      ],
+      "origin": "Tescil belgesi, böreğin kentte uzun yıllardır yapıldığını ve ününü bu adla kazandığını yazar.",
+      "whenEaten": "Kahvaltıda yenir.",
+      "howEaten": "Sıcağı da soğuğu da yenir.",
+      "variants": "Kentte kıymalısı da satılır; kaşarla birlikte mantar ya da patates konanı da vardır.",
       "registration": {
         "no": 514,
         "date": "2020-07-28",
+        "holder": "Erzurum Ticaret Borsası",
+        "area": "Erzurum ili.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
       "sources": [
@@ -351,9 +463,10 @@
         "Küre Ansiklopedi",
         "yemek.com",
         "goturkiye.com",
-        "Pegasus şehir rehberi"
+        "Pegasus şehir rehberi",
+        "Dünya"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "25-erzurum-civil-peyniri",
@@ -361,19 +474,33 @@
       "category": "peynir",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Yağsız ya da az yağlı inek sütünden yalnızca maya ve tuzla yapılan, çekilip askılanarak tel tel ayrılan beyaz peynir; yağı düşük, proteini yüksektir. Yörede çeçil diye de anılır.",
+      "hook": "Sıcak pıhtı tahta kepçenin çevresine sarılır, sonra yoğrulup çekilir.",
+      "priority": "vakit-varsa",
+      "description": "Yağsız ya da az yağlı inek sütünden yalnızca maya ve tuzla yapılan, çekilip askılanarak tel tel ayrılan beyaz peynir; yağı düşük, proteini yüksektir.",
+      "ingredients": [
+        "Yağı alınmış inek sütü",
+        "Şirden mayası",
+        "Tuz"
+      ],
+      "origin": "Göğermiş peynirin tescil belgesi, civilin Erzurum'da doğup komşu illere yayıldığını yazar. Sütün, ilin yüksek dağ meralarında otlayan ineklerden gelmesi istenir.",
+      "howEaten": "Taze yenir; olgunlaştırılacak olanı salamuraya konur ya da kuru tuzlanır.",
+      "variants": "Taze, salamura, basma ve yağsız lorla basılmış çeşitleri vardır.",
       "registration": {
         "no": 116,
         "date": "2009-09-11",
+        "holder": "Erzurum Ticaret Borsası",
+        "area": "Erzurum ili ve ilçeleri.",
         "group": "Peynirler"
       },
+      "howToFind": "Üretim haziranla ağustos arasında yoğunlaşır. Bir listeye göre Palandöken'deki Has Börek taze civil satar; gitmeden sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "goturkiye.com",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "yemek.com"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "25-erzurum-kuflu-civil-peyniri",
@@ -381,16 +508,31 @@
       "category": "peynir",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Bidona basılıp suyu süzülür, 8-12 derecede beklerken kendiliğinden göverir.",
+      "priority": "vakit-varsa",
       "description": "Civil peyniri tek başına ya da lorla karıştırılıp kaplara bastırılır ve en az iki ay kendiliğinden küflenmeye bırakılır; oluşan mavi-yeşil küf ona keskin bir tat verir. Yörede yeşil peynir de denir.",
+      "ingredients": [
+        "Erzurum civil peyniri",
+        "Lor",
+        "Tuz"
+      ],
+      "origin": "Göğermiş, yörede bu küflenmiş peynire verilen addır.",
+      "whenEaten": "Özellikle kahvaltıda yenir.",
+      "howEaten": "Yörede lavaş ve çayla birlikte sevilir.",
+      "variants": "Lorla yapılanında civilin payı yüzde 70-75 dolayındadır.",
       "registration": {
         "no": 164,
         "date": "2012-11-30",
+        "holder": "Erzurum Ticaret Borsası",
+        "area": "Erzurum ili ve ilçeleri.",
         "group": "Peynirler"
       },
+      "howToFind": "Bir listeye göre Palandöken ilçesindeki Has Börek'in sattığı ürünler arasında göğermiş peynir de vardır; gitmeden sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "yemek.com"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -400,16 +542,24 @@
       "category": "kiler",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Kelle şekeri makas ve kerpetenle kırmak, çay sohbetinin bir parçasıdır.",
+      "priority": "vakit-varsa",
       "description": "Şeker pancarından elde edilen şurubun kristalleştirilip kalıplarda kesilmesiyle yapılan sert şeker. Çaya atılmaz; ağızda tutulup çay yudumlanırken yavaşça eritilir.",
+      "ingredients": [
+        "Pancar şekeri"
+      ],
       "registration": {
         "no": 1125,
         "date": "2022-05-25",
         "group": "Diğer ürünler"
       },
+      "howToFind": "Paketlenip satılır, hediyelik de sayılır. Tarihi Erzurum Evleri'nde çay kıtlama usulü içilir; gitmeden sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "YouTube: Atakan & Cemile"
+        "YouTube: Atakan & Cemile",
+        "Dünya",
+        "yolcu360 blog"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -419,17 +569,34 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Kahvaltıda yenen, tatlıya yakın, meyveli bir yumurta yemeğidir.",
+      "priority": "vakit-varsa",
       "description": "Sıcak suda yumuşatılan kuru dut tereyağında çevrilir, üzerine çırpılmış yumurta dökülerek pişirilir; isteğe göre cevizle sunulur. Özellikle kış kahvaltılarında yapılan tatlımsı bir yemektir.",
+      "ingredients": [
+        "Kuru dut",
+        "Tereyağı",
+        "Yumurta",
+        "Şeker",
+        "Ceviz içi (isteğe bağlı)"
+      ],
+      "whenEaten": "Daha çok kış aylarında yapılır.",
+      "howEaten": "Yumurtası pişer pişmez, sıcakken yenir.",
+      "variants": "Pestil çullaması ve su çullaması da yapılır.",
       "registration": {
         "no": 1036,
         "date": "2022-02-23",
+        "holder": "Erzurum Ticaret Borsası",
+        "area": "Erzurum ili.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Bir listeye göre Yakutiye'deki Farkı Şahane'nin kahvaltısında bulunur; 2022'de Tarihi Erzurum Evleri'nde de vardı. Gitmeden sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "yemek.com",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Dünya",
+        "Timeturk"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -439,18 +606,35 @@
       "category": "corba",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Köfteleri bir santim kadardır, çorbaya girmeden önce ayrıca kızartılır.",
+      "priority": "vakit-varsa",
       "description": "Aşurelik buğday ile unla çırpılmış yoğurt pişirilir, küçük kıyma köfteleri ve tereyağında kavrulmuş soğan eklenir; ocaktan almadan önce aşotu (kişniş) katılarak sıcak sunulur.",
+      "ingredients": [
+        "Aşurelik buğday",
+        "Yoğurt",
+        "Yağsız kıyma",
+        "Tereyağı",
+        "Kuru soğan",
+        "Aşotu (kişniş)"
+      ],
+      "origin": "Tescil belgesi, çorbanın kent mutfağında uzun bir geçmişi olduğunu yazar.",
+      "variants": "Aşotu taze de konur, salamura da.",
       "registration": {
         "no": 1074,
         "date": "2022-04-13",
+        "holder": "Erzurum Ticaret Borsası",
+        "area": "Erzurum ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Haberlerde Gel Gör'ün (2026) ve Tarihi Erzurum Evleri'nin (2022) yemekleri arasında geçer; gitmeden sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "Pegasus şehir rehberi"
+        "Pegasus şehir rehberi",
+        "Dünya",
+        "Timeturk"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "25-ispir-kuru-fasulyesi",
@@ -458,17 +642,28 @@
       "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Eflatun çiçek açan bitkisi 150-170 santime uzar, 40-50 bakla verir.",
+      "priority": "vakit-varsa",
       "description": "Yalnızca İspir ilçesinde yetiştirilen, şeker fasulyesi diye de bilinen yuvarlağa yakın taneli kuru fasulye; her baklada dört beş tane bulunur. Tescil başvurusunu İspir Esnaf ve Sanatkârlar Odası yaptı.",
+      "origin": "Tohum, ilkbahar donları bitince ekilir; hızlı çimlenmesi için toprak en az 15 derece olmalıdır. Biçilen bitkiler küçük demetler hâlinde 5-6 gün kurutulur; harman elle, sopayla, traktörle ya da makineyle yapılır.",
+      "whenEaten": "Hasadı ağustosun ikinci yarısından eylül sonuna kadar sürer.",
+      "months": [
+        8,
+        9
+      ],
       "registration": {
         "no": 141,
         "date": "2011-01-31",
+        "holder": "İspir Esnaf ve Sanatkârlar Odası",
+        "area": "Erzurum'un İspir ilçesi.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Yeni ürün, eylül sonunda biten hasadın ardından aranmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "25-erzurum-paca-corbasi",
@@ -476,16 +671,34 @@
       "category": "corba",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Koyun, sığır ya da ikisinin paçasıyla yapılır; nohut ve pirinç isteğe bağlıdır.",
+      "priority": "vakit-varsa",
       "description": "Yayla hayvanlarının ayak paçalarının gece boyunca kaynatılmasıyla hazırlanan çorba; kış aylarında, özellikle sabahın erken saatlerinde içilir. 2026'da Büyükşehir Belediyesi'nin başvurusuyla tescillendi.",
+      "ingredients": [
+        "Koyun ya da sığır paçası",
+        "Sarımsak",
+        "Tuz",
+        "İsteğe göre nohut ya da pirinç",
+        "İsteğe göre sirke ya da limon",
+        "İsteğe göre pul biber, nane"
+      ],
+      "origin": "Halk arasında ayak paça çorbası diye de bilinir. Tescil belgesi onu kent mutfağının yaygın yapılan yemeklerinden sayar.",
+      "whenEaten": "Daha çok kışın içilir; günlük öğünlerde ve özel günlerde sunulur.",
+      "howEaten": "Sıcak ya da ılık içilir; sirke, limon, nane ve pul biber tabakta eklenir.",
       "registration": {
         "no": 1839,
         "date": "2026-04-03",
+        "holder": "Erzurum Büyükşehir Belediyesi",
+        "area": "Erzurum ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Tarihi Paçacı Sülfettin Usta, 2025 tarihli bir öğrenci çalışmasında bu çorbayla anılır; adresi ve açık olup olmadığı önceden sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "gzt (İHA)",
-        "YouTube: Ayaküstü Lezzetler"
+        "YouTube: Ayaküstü Lezzetler",
+        "NTV",
+        "Bilkent Üniversitesi Kurumsal Arşivi"
       ],
       "verifiedOn": "2026-12-14"
     }
@@ -498,19 +711,22 @@
       "address": "Kazım Karabekir Paşa Mahallesi, Orhan Şerifsoy Caddesi (Gürcükapı)",
       "lat": 39.91114,
       "lon": 41.27347,
+      "hook": "Kebabın ardından aynı masada kadayıf dolması da yenir.",
       "foods": [
-        "25-oltu-cag-kebabi"
+        "25-oltu-cag-kebabi",
+        "25-erzurum-kadayif-dolmasi"
       ],
-      "why": "Gürcükapı Camii yakınındaki cağ kebabı salonu; 2026 tarihli şehir rehberlerinde cağ kebabı için önerilen adresler arasında yer alıyor. Terminal Caddesi'nde ikinci bir şubesi de var.",
+      "why": "Gürcükapı Camii yakınındaki cağ kebabı salonu; şehir rehberlerinde ve Ağustos 2026 tarihli bir festival haberinde cağ kebabıyla anılıyor. Terminal Caddesi'nde ikinci bir şubesi de var. Gitmeden bakılmalı.",
       "ids": {
         "osm": "node/5931893485"
       },
       "sources": [
         "yemek.com",
         "Pegasus şehir rehberi",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Dünya"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "25-erzurum-evleri",
@@ -519,11 +735,11 @@
       "address": "İbrahim Paşa Mahallesi, Yüzbaşı Reşit Bey Sokak",
       "lat": 39.90555,
       "lon": 41.27567,
+      "hook": "On bir taş evle bir han birleştirilmiştir; içinde tandırbaşı ve sekili bölümler vardır.",
       "foods": [
-        "25-erzurum-su-boregi",
         "25-erzurum-kadayif-dolmasi"
       ],
-      "why": "Tarihi Erzurum evlerinde yöresel yemek sunan restoran; 2026 rehberlerinde su böreği ve kadayıf dolması için anılıyor, Aralık 2026'da yayımlanan bir gezi bölümünde de uğranan yerlerden.",
+      "why": "Tarihi Erzurum evlerinde yöresel yemek sunan restoran; gezi rehberlerinde kadayıf dolması ve kıtlama çayıyla anılıyor, Aralık 2026'da yayımlanan bir gezi videosunda da uğranan yerlerden. Gitmeden bakılmalı.",
       "ids": {
         "osm": "node/3764382833"
       },
@@ -531,9 +747,53 @@
         "yemek.com",
         "Pegasus şehir rehberi",
         "OpenStreetMap",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Timeturk",
+        "yolcu360 blog",
+        "Hürriyet"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "25-tepsi-su-boregi",
+      "name": "Tepsi Su Böreği",
+      "district": "Aziziye",
+      "address": "Prof. Dr. Necmettin Erbakan Bulvarı, Kayı Evler No:146/B",
+      "lat": null,
+      "lon": null,
+      "role": "satis",
+      "hook": "Böreği tepsisiyle alınır; değişik iç harçlı olanları da vardır.",
+      "foods": [
+        "25-erzurum-su-boregi"
+      ],
+      "why": "Aziziye'deki bu imalatçının satış mağazasında civil peynirli, maydanozlu su böreği satılır; mantı da bulunur. Gitmeden bakılmalı.",
+      "sources": [
+        "Dünya",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-24"
+    }
+  ],
+  "buys": [
+    {
+      "id": "25-oltu-tasi",
+      "name": "Oltu Taşı",
+      "kind": "el-sanati",
+      "hook": "Tespihten yüzüğe, pipodan kravat iğnesine elde işlenir.",
+      "description": "Siyah kehribar ve Erzurum taşı diye de anılan, tespih ile takıya dönüştürülen taş. İşçiliği babadan oğula geçer; kolye, gerdanlık ve yüzüğü de yapılır.",
+      "whereToBuy": [
+        {
+          "name": "Rüstem Paşa Bedesteni (Taşhan)",
+          "kind": "carsi-pazar",
+          "district": "Yakutiye",
+          "note": "Tespih ve takı satan dükkânlar bir aradadır."
+        }
+      ],
+      "sources": [
+        "Erzurum İl Kültür ve Turizm Müdürlüğü",
+        "yolcu360 blog"
+      ],
+      "verifiedOn": "2026-12-24"
     }
   ]
 }

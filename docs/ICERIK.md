@@ -312,7 +312,7 @@ Bu alanlara yalnızca aşağıdaki değerler yazılır. Yeni bir değere gerek d
 
 ### 3.2 Kurallar
 - Her kayıt birbirinden bağımsız en az iki kaynağa dayanır. Yer kaydında bunların en az biri sınıf 1 ya da 2'dir.
-- Mekân için son iki yıl içinde yayımlanmış en az iki yazılı kaynak gerekir. Eski bir yazının “güncellendi” tarihi yayım tarihi sayılmaz. Aynı metni taşıyan iki sayfa tek kaynaktır.
+- Mekân için birbirinden bağımsız en az iki yazılı kaynak gerekir; en az biri son iki yıl içinde yayımlanmış olmalıdır. Eski bir yazının “güncellendi” tarihi yayım tarihi sayılmaz. Yayım günü yazmayan sayfa yeni sayılmaz, ama ikinci kaynak olabilir. Aynı metni taşıyan iki sayfa tek kaynaktır; lezzeti o mekânda adıyla anmayan sayfa ve işletmenin kendi sitesi sayılmaz. Kapandığını yazan güncel bir kaynak mekânı eler. Kaynaklarından yalnızca biri yeniyse mekânın notu “Gitmeden bakılmalı.” ile biter.
 - Koordinat yalnızca OpenStreetMap, Wikidata ya da Vikipedi'den alınır. Google Haritalar'dan koordinat alınmaz.
 - `fee` ve `museumCard` yalnızca sınıf 1 kaynaktan yazılır (ör. DÖSİMM tablosu, 2.3). Böyle bir kaynak bulamazsan alanı yazma.
 

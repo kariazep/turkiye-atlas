@@ -1,5 +1,6 @@
 // Yol üstü: il zinciri, güzergâha uzaklık, kayıtların seçimi, il grupları ve sıra.
 import { describe, expect, it } from 'vitest';
+import { rowsAlong } from '../data/atlas/atlasCount.testHelper';
 import { atlasByPlate } from '../data/atlas/index.ts';
 import { recordsByDistance } from '../data/atlas/nearby';
 import { centerOf, neighborsOf } from '../data/provinceGraph';
@@ -22,15 +23,14 @@ const plateOf = (name: string) => provinces.find((province) => province.name ===
 const platesOf = (names: string) => names.split(', ').map(plateOf);
 const [ELAZIG, ANKARA, ISTANBUL, ANTALYA, SIVAS, KAYSERI] = platesOf('Elazığ, Ankara, İstanbul, Antalya, Sivas, Kayseri');
 
-// Atlas kayıtlarına ve il merkezlerine bağlı beklentiler; içerik değişince yalnızca burası güncellenir.
+// İl merkezlerine bağlı beklentiler.
 const EAST = {
   chain: platesOf('Elazığ, Malatya, Sivas, Yozgat, Kırıkkale, Ankara'),
   km: 636,
-  counts: { 10: 62, 25: 74, 50: 102 },
 };
-const WEST = { chain: platesOf('İstanbul, Kocaeli, Sakarya, Bilecik, Kütahya, Afyonkarahisar, Isparta, Antalya'), km: 579, counts: { 10: 101, 25: 144, 50: 204 } };
+const WEST = { chain: platesOf('İstanbul, Kocaeli, Sakarya, Bilecik, Kütahya, Afyonkarahisar, Isparta, Antalya'), km: 579 };
 // Trakya'dan İstanbul'a giriş Tekirdağ'dandır; Kırklareli ile İstanbul komşu değildir.
-const THRACE = { chain: platesOf('Edirne, Tekirdağ, İstanbul'), km: 231, counts: { 10: 70, 25: 88, 50: 110 } };
+const THRACE = { chain: platesOf('Edirne, Tekirdağ, İstanbul'), km: 231 };
 const WITH_KAYSERI = platesOf('Elazığ, Malatya, Sivas, Kayseri, Yozgat, Kırıkkale, Ankara');
 
 const line = (chain: readonly number[]) => chain.map(centerOf);
@@ -159,11 +159,13 @@ describe('güzergâha uzaklık', () => {
 });
 
 describe('kayıtların seçimi', () => {
-  it('yakınlık büyüdükçe küme yalnızca genişler; sayılar bilinen güzergâhlarda sabittir', () => {
-    for (const { chain, counts } of [EAST, WEST, THRACE]) {
+  it('yakınlık büyüdükçe küme yalnızca genişler; bilinen güzergâhlarda bağımsız hesabın bulduğu kayıtlardır', () => {
+    for (const { chain } of [EAST, WEST, THRACE]) {
       const found = NEAR_OPTIONS.map((nearKm) => corridorRecords(chain, nearKm, atlasByPlate));
-      expect(Object.fromEntries(NEAR_OPTIONS.map((nearKm, index) => [nearKm, found[index].length]))).toEqual(counts);
       for (const [index, items] of found.entries()) {
+        const expected = rowsAlong(chain, NEAR_OPTIONS[index]);
+        expect(expected.length).toBeGreaterThan(index === 0 ? 0 : found[index - 1].length);
+        expect(items.map(({ entry }) => `${entry.type}:${entry.record.id}`).sort()).toEqual(expected.map(({ key }) => key).sort());
         expect(items.every(({ offKm }) => offKm <= NEAR_OPTIONS[index])).toBe(true);
         expect([...keysOf(items)].every((id) => index === 2 || keysOf(found[index + 1]).has(id))).toBe(true);
       }

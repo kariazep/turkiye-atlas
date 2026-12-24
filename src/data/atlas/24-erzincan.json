@@ -2,7 +2,9 @@
   "schemaVersion": 2,
   "province": 24,
   "updatedOn": "2026-12-24",
-  "contentLevel": 1,
+  "contentLevel": 2,
+  "tagline": "Tulum peyniri, Girlevik'in suları, Karanlık Kanyon ve iki tokmaklı kapılarıyla bilinir.",
+  "intro": "Erzincan'ın görülecek yerlerinin çoğu ilçelerdedir. Ekşisu, Altıntepe ve Girlevik şehirden 11 ile 35 kilometre uzaktadır. Ergan'da kışın kayak yapılır. Kemaliye ayrı bir yolculuk ister: merkezden iki ile iki buçuk saat sürer, taş ve ahşap evleri ile kayaya oyulan Taş Yol orada görülür. Kemah'ta Mengüceklerin merkezi olan kale, Tercan'da Mama Hatun'un külliyesi vardır. Sofrada tulum peyniri, kesme kadayıf ve dutla ceviz dövülerek yapılan lök öne çıkar.",
   "whenToGo": "Mayıs, haziran, eylül ve ekim gezmek için ılımandır. Mayısta sık sık yağmur yağar; temmuz ve ağustos sıcak, kış soğuk geçer.",
   "bestMonths": [
     5,
@@ -18,6 +20,8 @@
       "kind": "doga",
       "lat": 39.56719,
       "lon": 39.73733,
+      "hook": "Kıyısındaki lokantalarda taze alabalık yenir, çevresinde yürünüp piknik yapılır.",
+      "priority": "mutlaka",
       "why": "Çağlayan beldesinin Kalecik köyünde dokuz gözeden çıkan sular birleşip traverten bir set üzerinden üç kademe hâlinde dökülür. 2020'de tabiatı koruma alanı oldu. Yazın serinlemek, kışın buz sarkıtlarını görmek için gidilir.",
       "sources": [
         "Küre Ansiklopedi",
@@ -25,7 +29,9 @@
         "Wikipedia (en)",
         "goturkiye.com",
         "OpenStreetMap",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Yolcu360",
+        "Ensonhaber (İHA)"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -36,6 +42,8 @@
       "kind": "doga",
       "lat": 39.28477,
       "lon": 38.4881,
+      "hook": "Dibinde tekne turu yapılır; kışın tünellerdeki buz sarkıtları fotoğrafçıları çeker.",
+      "priority": "mutlaka",
       "why": "Fırat'ın Kemaliye'de açtığı kanyonun yer yer 400-500 metrelik dik duvarlarına, yöre halkının 1870'te başlayıp 2002'de bitirdiği yaklaşık 7 km'lik, 38 tünelli Taş Yol oyulmuştur. Yol bugün daha çok manzara ve macera için kullanılır. Yağışta ve kışın yolun durumuna bakılmalı.",
       "sources": [
         "NTV",
@@ -43,7 +51,10 @@
         "Hürriyet",
         "Küre Ansiklopedi",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Yolcu360",
+        "NTV (İHA)",
+        "İletişim Başkanlığı"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -51,15 +62,18 @@
       "id": "24-kemaliye-tarihi-kent",
       "name": "Kemaliye (Eğin) Tarihi Kent Dokusu",
       "district": "Kemaliye",
-      "kind": "tarihi-alan",
+      "kind": "koy",
       "lat": 39.26083,
       "lon": 38.49667,
+      "hook": "Bazı evler müze ya da kafe olarak açık olduğu için içleri de gezilir.",
+      "priority": "mutlaka",
       "why": "Eski adı Eğin olan kasabanın taş ve ahşap geleneksel evleri, kapılarındaki kadın ve erkek konuklar için ayrı sesli iki tokmakla tanınır. Kemaliye 2021'de UNESCO Dünya Mirası Geçici Listesi'ne girdi, 2022'de Sakin Şehir ağına katıldı.",
       "sources": [
         "goturkiye.com",
         "Hürriyet",
         "Türk Patent Coğrafi İşaretler Portalı (Kemaliye Kapı Tokmağı)",
-        "Wikidata"
+        "Wikidata",
+        "Yolcu360"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -70,12 +84,16 @@
       "kind": "muze",
       "lat": 39.26083,
       "lon": 38.4975,
+      "hook": "Haftanın her günü açık tutulan, çocuklu ailelere de önerilen bir duraktır.",
+      "priority": "vakit-varsa",
       "why": "Biyolog Ali Demirsoy'un katkısıyla Kemaliye'de bir lise yerleşkesinde kurulan müzede yöreden fosiller, mineral ve kayaçlar, doldurulmuş memeliler ve geniş bir herbaryum sergilenir; Ankara Hayvanat Bahçesi'nden gelen bir fil iskeleti de vardır.",
+      "kids": "uygun",
       "sources": [
         "Wikipedia (en)",
         "Türkiye Today",
         "Hürriyet",
-        "Wikidata"
+        "Wikidata",
+        "Yolcu360"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -86,7 +104,9 @@
       "kind": "kale",
       "lat": 39.60437,
       "lon": 39.0381,
-      "why": "Yaklaşık 8.000 m²'lik kale 1080-1228 arasında Mengücek Beyliği'nin merkeziydi; kazılarda Bey Camii, evler ve Tanasur Deresi'ne inen 350 m'lik su tüneli çıktı. Geceleri ışıklandırılır. Eteğindeki sekizgen türbenin Melik Gazi'ye ait olduğu kabul edilir.",
+      "hook": "Üstünde durduğu kaya kütlesinden nehrin kıvrımları izlenir.",
+      "priority": "vakit-varsa",
+      "why": "Yaklaşık 8.000 m²'lik kale 1080-1228 arasında Mengücek Beyliği'nin merkeziydi; kazılarda Bey Camii, evler ve Tanasur Deresi'ne inen 350 m'lik su tüneli çıktı. Eteğindeki sekizgen türbenin Melik Gazi'ye ait olduğu kabul edilir; türbe Eylül 2026'da onarımdaydı, gitmeden sorulmalı.",
       "ids": {
         "osm": "node/2968016744"
       },
@@ -95,9 +115,11 @@
         "Küre Ansiklopedi",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Yolcu360",
+        "Türkiye Today"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "24-mama-hatun-kulliyesi",
@@ -106,15 +128,18 @@
       "kind": "turbe",
       "lat": 39.77742,
       "lon": 40.3856,
-      "why": "Saltuklu hükümdar kızı Mama Hatun adına yapılan külliyenin kümbeti, dilimli gövdesini çevreleyen dairesel duvarıyla benzersiz sayılır; 51x51 m'lik kervansaray ve hamam da vardır. 2018'de onarıma alındı; gitmeden açık olup olmadığına bakılmalı.",
+      "hook": "Eski yol konağı bugün de kullanılıyor: 2026'da kervansarayda bir fotoğraf sergisi açıldı.",
+      "priority": "vakit-varsa",
+      "why": "Saltuklu hükümdar kızı Mama Hatun adına yapılan külliyenin kümbeti, dilimli gövdesini çevreleyen dairesel duvarıyla benzersiz sayılır; 51x51 m'lik kervansaray ve hamam da vardır. 2018'de onarıma alındı; hangi bölümlerin gezilebildiği gitmeden sorulmalı.",
       "sources": [
         "Küre Ansiklopedi",
         "NTV",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Aile ve Sosyal Hizmetler Bakanlığı"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "24-altintepe",
@@ -123,13 +148,17 @@
       "kind": "tarihi-alan",
       "lat": 39.69641,
       "lon": 39.64667,
+      "hook": "Kazılarda ortaya çıkarılan kanalizasyon düzeninin izleri bugün de görülür.",
+      "priority": "vakit-varsa",
       "why": "Ovadan yaklaşık 60 m yükselen volkanik tepedeki MÖ 9-7. yüzyıl Urartu kalesinde tapınak, apadana, depo ve güney yamaçta yer altı oda mezarları bulundu. 1938'de demiryolu yapımında keşfedildi; buluntuları Erzincan Müzesi'ndedir.",
       "sources": [
         "Wikipedia (en)",
         "NTV",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Ensonhaber",
+        "Yolcu360"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -140,12 +169,15 @@
       "kind": "turbe",
       "lat": 39.71702,
       "lon": 39.49928,
+      "hook": "Çevresindeki mezarlıkta Osmanlı döneminden kalma mezar taşları da görülür.",
+      "priority": "vakit-varsa",
       "why": "Terzilik yaptığı için Terzibaba diye anılan mutasavvıf Muhammed Vehbi (ölümü 1848) şehrin en büyük mezarlığında yatar ve mezarlık onun adını aldı. Yangından sonra 1980'lerde yeniden yapılan sekizgen türbe yıl boyu ziyaretçi alır.",
       "sources": [
         "Küre Ansiklopedi",
         "Yeni Ankara",
         "goturkiye.com",
-        "Wikidata"
+        "Wikidata",
+        "Yolcu360"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -156,14 +188,17 @@
       "kind": "kayak",
       "lat": 39.60955,
       "lon": 39.4954,
-      "why": "Şehir merkezine yaklaşık 12 km uzaklıktaki merkez 2.970 metre dolayına çıkar; uzunluğu 2.500 m'yi aşan pistlere teleferik ve telesiyejle ulaşılır, gece kayağı da yapılabilir.",
+      "hook": "Telesiyejle çıkarken şehir izlenir, eteğinde Ardıçlı Gölü vardır; sezonda servis kalkar.",
+      "priority": "meraklisina",
+      "why": "Şehre yakın kayak merkezinin pistlerine teleferik ve telesiyejle çıkılır, gece kayağı da yapılabilir. Aralık 2026'da sezon açılırken 13 pist bulunduğu ve pistlerin toplam uzunluğunun 50 kilometre olduğu açıklandı.",
       "sources": [
         "NTV",
         "yolcu360",
         "Küre Ansiklopedi",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Politikam"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "24-eksisu-mesire-alani",
@@ -172,6 +207,8 @@
       "kind": "doga",
       "lat": 39.73343,
       "lon": 39.61336,
+      "hook": "Göletlerin çevresinde yürünür; şehirden belediye otobüsüyle 15 dakikada varılır.",
+      "priority": "vakit-varsa",
       "why": "Şehrin doğusundaki yaklaşık 100 dekarlık mesire alanında ekşi, kükürtlü, sıcak ve maden suları yan yana çıkar; çeşmelerden ücretsiz su alınır. Yanındaki sazlık ulusal öneme sahip sulak alandır, 149 kuş türü kaydedildi.",
       "ids": {
         "osm": "way/223155030"
@@ -181,7 +218,8 @@
         "Haber7",
         "NTV",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Yolcu360"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -192,6 +230,8 @@
       "kind": "muze",
       "lat": 39.75053,
       "lon": 39.4942,
+      "hook": "Koleksiyon, onarılıp müzeye dönüştürülen eski bir kütüphane binasındadır.",
+      "priority": "vakit-varsa",
       "why": "Mayıs 2023'te açılan yaklaşık 2.000 m²'lik müzede Paleolitikten Osmanlı'ya uzanan eserler sergilenir; öne çıkanlar Altıntepe'nin Urartu metal eserleri, apadana maketi ve Doğu Roma dönemi kilise mozaiğidir. Pazartesi kapalıdır.",
       "fee": "ucretli",
       "museumCard": true,
@@ -200,7 +240,8 @@
         "Daily Sabah",
         "NTV",
         "Wikidata",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Yolcu360"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -211,11 +252,14 @@
       "kind": "anit",
       "lat": 40.0187,
       "lon": 39.9798,
+      "hook": "Savaşın yıl dönümünde burada anma töreni düzenlenir.",
+      "priority": "meraklisina",
       "why": "Fatih Sultan Mehmet ile Uzun Hasan'ın orduları arasındaki 11 Ağustos 1473 savaşının 535. yılında Küçükotlukbeli yakınında açılan anıt, iki taraftan ölen askerleri anar ve iki hükümdarın kabartmalarını taşır.",
       "sources": [
         "Wikipedia (en)",
         "Küre Ansiklopedi",
-        "Wikidata"
+        "Wikidata",
+        "Yolcu360"
       ],
       "verifiedOn": "2026-12-14"
     }
@@ -227,21 +271,48 @@
       "category": "peynir",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Bir kilosu için yayladaki koyunlardan dört beş litre süt sağılır.",
+      "priority": "mutlaka",
       "description": "Akkaraman koyunu sütünden yapılan, beyazdan kremaya renkli, yarı sert ve ekşimsi peynir; Kemah tuzuyla tuzlanıp keçi ya da koyun derisi tulumlara basılır, en az dört ay soğukta olgunlaşır. 2025'te AB'de de korumalı menşe adı oldu.",
+      "ingredients": [
+        "Çiğ koyun sütü",
+        "Şirden mayası",
+        "Kemah kaynak tuzu"
+      ],
+      "origin": "Şavak aşiretinden üreticiler geleneksel yöntemle yapar; sürüler yaylaya çıkınca üretim yaz boyunca orada sürer. 2026'da Cimin üzümüyle birlikte Slow Food'un Nuh'un Ambarı listesine girdiği duyuruldu.",
+      "whenEaten": "Kahvaltıda yenir.",
+      "howEaten": "Fırın ketesiyle ya da sıcak Eğin ekmeğiyle birlikte yenir.",
+      "variants": "Akkaraman sütüne en çok yüzde 5 oranında Morkaraman koyunu ya da keçi sütü katılabilir.",
       "registration": {
         "no": 30,
         "date": "2001-08-29",
+        "holder": "Erzincan Ticaret ve Sanayi Odası",
+        "area": "Erzincan ilinin 1.500 metre ve üzerindeki yaylaları.",
         "group": "Peynirler"
       },
+      "whereToBuy": [
+        {
+          "name": "Erzincan Yeraltı Çarşısı",
+          "kind": "carsi-pazar",
+          "district": "Merkez",
+          "note": "Cumhuriyet Meydanı yakınındadır."
+        }
+      ],
       "badges": [
-        "ab-tescil"
+        "ab-tescil",
+        "nuhun-ambari"
       ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Daily Sabah",
         "TÜRKPATENT",
         "NTV",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Posta",
+        "Karar",
+        "Hürriyet Daily News",
+        "Yolcu360",
+        "Sözcü (AA)"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -251,16 +322,32 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Kurusu cevize sarılıp saruç yapılır; pekmezi ve pestili de vardır.",
+      "priority": "vakit-varsa",
       "description": "Üzümlü ilçesinde iki yüz yıllık bağlarda yetişen siyah, çekirdekli sofralık üzüm; kendine has kokusu ve hafif mayhoş tadı vardır, öteki üzümlerden daha az şekerlidir. Hasadı eylül başında başlar.",
+      "origin": "Üzümlü ilçesinin eski adı Cimin'dir. Yörede bağcılık yüzyıllardır küçük aile bağlarında sürer; üzüm, kışa saklanacak besleyici yiyecekler için de yetiştirilir.",
+      "whenEaten": "Eylül ve ekimde taze yenir; kurusu ve pekmezi kışa saklanır.",
+      "howEaten": "Sofralık olarak taze yenir; bağ bozumunda konuklarla paylaşılır.",
+      "variants": "Kuru üzümü, pekmezi, pestili ve cevizli sarucu yapılır.",
+      "months": [
+        9,
+        10
+      ],
       "registration": {
         "no": 37,
         "date": "2002-06-25",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Eylül ve ekimde taze bulunur; marketlerde satılır, Erzincan'dan başka illere de gönderilir.",
+      "badges": [
+        "nuhun-ambari"
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Dünya",
-        "Küre Ansiklopedi"
+        "Küre Ansiklopedi",
+        "Slow Food Vakfı (Ark of Taste)",
+        "Ensonhaber (İHA)"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -270,17 +357,35 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "İri Cimin üzümleri ikiye bölünüp çekirdeği çıkarılarak kurutulur, her parça bir ceviz içini sarar; sonra ince pamuk ipe dizilip güneşte yeniden kurutulur. Kışın kuru yemiş gibi yenir, üzüm basmacası da denir.",
+      "hook": "Tadı yalnızca üzümle cevizden gelir, ayrıca şeker katılmaz.",
+      "priority": "vakit-varsa",
+      "description": "İri Cimin üzümleri koparılmadan ortadan yarılır, çekirdeği çıkarılıp kurutulur; üst üste konan üç üzüm yarım ceviz içinin çevresine sarılır, ince pamuk ipe dizilip güneşte yeniden kurutulur. Kışın kuru yemiş gibi yenir, üzüm basmacası da denir.",
+      "ingredients": [
+        "Kuru Cimin üzümü",
+        "Taze ceviz içi"
+      ],
+      "origin": "Üzümlü'nün mutfak geleneğinden gelir; üzümü hazırlayıp kurutmak ustalık ister, cevizi üzümün içine koyup ipe dizmek ise aktarılan bir bilgidir.",
+      "whenEaten": "Bağ bozumundan sonra hazırlanır, en çok sonbahar ve kışın yenir.",
+      "howEaten": "Pişirilmez; çerez ve kuru meyvelerle birlikte atıştırmalık olarak sunulur.",
       "registration": {
         "no": 1208,
         "date": "2022-09-05",
+        "holder": "Üzümlü Köylere Hizmet Götürme Birliği",
+        "area": "Erzincan ili Üzümlü ilçesi.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "whereToBuy": [
+        {
+          "name": "Erzincan Buğday Pazarı",
+          "kind": "carsi-pazar"
+        }
+      ],
+      "howToFind": "Üzüm hasadından sonra Erzincan ve Üzümlü'deki yöresel ürün satış noktalarında aranır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "yemek.com"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "24-erzincan-kesme-kadayifi",
@@ -288,18 +393,35 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Şerbetine karşın hafif bulunur; şerbetsizi buzdolabında üç ay kadar dayanır.",
+      "priority": "vakit-varsa",
       "description": "Yoğurt, süt, yumurta ve yağla yoğrulan sert hamur ince açılıp bıçakla elde kesilir; ceviz içiyle kat kat tepsiye dizilip tereyağıyla fırınlanır, sonra şerbetlenir. Özellikle ramazanda iftardan sonra yenir.",
+      "ingredients": [
+        "Un",
+        "Yoğurt, süt",
+        "Yumurta",
+        "Ceviz içi",
+        "Tereyağı",
+        "Şeker"
+      ],
+      "origin": "Kadınların evde kestiği bir tatlıdır; kentteki bir yufka atölyesi de üretir, 2021'de başka illere ve yurt dışına gönderdiğini anlatır.",
+      "whenEaten": "En çok iftardan sonra yenir; talep ramazanda ve bayrama yakın artar.",
+      "howEaten": "Soğuyan tatlı sıcak şerbeti çekince kare dilimler hâlinde yenir; Erzincan sütlacının üstüne de konur.",
       "registration": {
         "no": 760,
         "date": "2021-05-21",
+        "holder": "Erzincan İl Kültür ve Turizm Müdürlüğü",
+        "area": "Erzincan ili.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Kentteki bir yufka atölyesi üretip başka illere de gönderir; satış adresi kaynaklarda yazmaz, yörede sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Posta",
-        "Küre Ansiklopedi"
+        "Küre Ansiklopedi",
+        "Timeturk"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "24-erzincan-sutlaci",
@@ -307,17 +429,32 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "İki tescilli Erzincan tatlısını tek kâsede buluşturur.",
+      "priority": "vakit-varsa",
       "description": "Pirinç, süt, şeker ve yumurta sarısıyla koyulaştırılan sütlaç fırında kısa süre pişirilir, üzerine kesme kadayıf konarak soğuk ya da ılık sunulur. Ocak 2026'da tescil edildi.",
+      "ingredients": [
+        "Süt",
+        "Pirinç",
+        "Kesme kadayıf",
+        "Şeker",
+        "Pirinç unu ya da nişasta",
+        "Yumurta sarısı"
+      ],
+      "whenEaten": "Günlük öğünlerde yenir; konuğa, düğünde ve bayramda da ikram edilir.",
+      "howEaten": "Üstüne isteğe göre fıstık, ceviz, nar taneleri, bal ya da pekmez eklenir.",
       "registration": {
         "no": 1813,
         "date": "2026-01-21",
+        "holder": "Erzincan Gıda Kontrol Laboratuvar Müdürlüğü",
+        "area": "Erzincan ili.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Ensonhaber"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "24-kemaliye-lok-tatlisi",
@@ -325,18 +462,39 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Eskiden oyunda kaybedene ceza olarak dövdürüldüğü anlatılır.",
+      "priority": "mutlaka",
       "description": "Kurutulmuş Kemaliye dutu ile ceviz içinin taş, demir ya da tunç havanlarda binlerce kez dövülüp macun kıvamına getirilmesiyle yapılan, şeker katılmayan tatlı. Yörede padişah tatlısı da denir; lökhane denen atölyelerde yapılır.",
+      "ingredients": [
+        "Kuru Kemaliye dutu",
+        "Ceviz içi"
+      ],
+      "origin": "Geçmişi Osmanlı dönemine götürülür; padişahlara ikram edildiği anlatılır. Bir haberde yaklaşık 300 yıllık olduğu yazılır. İlçenin eski adından ötürü Eğin lökü de denir; dövmeç adıyla da anılır.",
+      "whenEaten": "Konuk sofralarında ikram edilir.",
       "registration": {
         "no": 1452,
         "date": "2023-08-21",
+        "holder": "Kemaliye Belediyesi",
+        "area": "Erzincan ili Kemaliye ilçesi.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "whereToBuy": [
+        {
+          "name": "Lökhane",
+          "kind": "uretici",
+          "district": "Kemaliye",
+          "note": "2021 ve 2022'de lök yapılıp tadılan yerdi; satış için önceden sorulmalı."
+        }
+      ],
+      "howToFind": "Ambalajlısı serin yerde altı ay dayanır; Kemaliye'deki üretici başka illere de gönderir.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Hürriyet",
-        "Küre Ansiklopedi"
+        "Küre Ansiklopedi",
+        "Haber7 (AA)",
+        "goturkiye.com"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "24-kemaliye-dutu",
@@ -344,16 +502,30 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Ağaç altına gerilen fileye düşer, birkaç günde bir toplanıp güneşte kurutulur.",
+      "priority": "vakit-varsa",
       "description": "Kemaliye'de bahçe kenarlarında tek tek yetiştirilen beyaz dut; tazesi beyaz, kurusu sarımtırak kahverengidir. Haziran başından itibaren yaklaşık üç ay toplanır, taze ya da güneşte kurutulmuş yenir; lökün ana malzemesidir.",
+      "origin": "Adını yetiştiği ilçeden alır; ilçenin eski adıyla Eğin dutu da denir. Tek bir çeşit değil, özellikleri birbirine benzeyen birçok dut tipinin ortak adıdır.",
+      "whenEaten": "Haziranın ilk haftasından başlayarak yaklaşık üç ay olgunlaşır; kurutmalığı 21 Haziran'dan sonra toplanır.",
+      "howEaten": "Kurusu cevizle dövülüp lök yapılır; dutun pekmezi de kaynatılır.",
+      "months": [
+        6,
+        7,
+        8
+      ],
       "registration": {
         "no": 813,
         "date": "2021-07-27",
+        "holder": "Kemaliye Belediyesi",
+        "area": "Erzincan ili Kemaliye ilçesi.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "Hürriyet"
+        "Hürriyet",
+        "NTV"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -363,18 +535,29 @@
       "category": "icecek",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Kaynağından Hollanda'ya, Belçika'ya ve Suudi Arabistan'a kadar gönderilir.",
+      "priority": "vakit-varsa",
       "description": "Ekşisu'daki kaynaktan 10-15 °C'de çıkan, litresinde yaklaşık 525-533 mg magnezyum bulunan doğal maden suyu; kaynağın yanındaki tesiste süzülüp gazlandırılarak şişelenir. Ramazanda talebi artar.",
+      "ingredients": [
+        "Doğal maden suyu",
+        "Karbondioksit"
+      ],
+      "origin": "Halk arasında ekşi su diye bilinir; kaynağı kent merkezine 11 kilometre uzaktaki Ekşisu mevkiindedir.",
       "registration": {
         "no": 1808,
         "date": "2025-12-24",
+        "holder": "Erzincan Belediyesi",
+        "area": "Erzincan ilinde, Ekşisu mevkiindeki kaynağın koordinatlarla çizilen alanı.",
         "group": "Alkolsüz içecekler"
       },
+      "howToFind": "Şişelisi bayilerde satılır; Ekşisu Mesire Alanı'ndaki çeşmelerden de maden suyu içilir.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "TGRT Haber (AA)",
-        "Haber7"
+        "Haber7",
+        "Yolcu360"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "24-refahiye-bali",
@@ -382,16 +565,28 @@
       "category": "bal",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "İlçede onun adına festival yapılır; 2026'daki on dokuzuncusudur.",
+      "priority": "vakit-varsa",
       "description": "Refahiye'nin 1.500-2.500 metredeki yaylalarında Kafkas arısı ve melezlerinin ürettiği, mevsime göre su beyazından koyu kehribara değişen bal; yüksek prolin içeriğiyle ayrılır. Hasat ağustos sonu ile eylül ortası arasındadır.",
+      "origin": "Refahiye, İç Anadolu ile Doğu Anadolu'nun Doğu Karadeniz'e kavuştuğu yerde, geçiş ikliminde kalır. Çayır ve meralarındaki bitki çeşitliliği balın aromasını zenginleştirir.",
+      "variants": "Petekli ve süzme olarak iki biçimde satışa hazırlanır.",
+      "months": [
+        8,
+        9
+      ],
       "registration": {
         "no": 457,
         "date": "2019-09-18",
+        "holder": "Refahiye Ziraat Odası Başkanlığı",
+        "area": "Erzincan ili Refahiye ilçesi.",
         "group": "Bal"
       },
+      "howToFind": "Hasadı ağustos sonu ile eylül ortası arasında yapılır. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Haberkenti"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -401,12 +596,23 @@
       "category": "bal",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Çiçeğin derinindeki nektara Kafkas ve Anadolu arıları ulaşır.",
+      "priority": "vakit-varsa",
       "description": "Polenlerinin en az yarısı bozkırdaki geven bitkisinden gelen, açık sarıdan kehribara renkli, hafif kokulu ve boğazı yakmayan yumuşak tatlı bal; geç kristalleşir. Mart 2026'da tescil edildi.",
+      "origin": "Geven, Erzincan bozkırında yastık gibi kümeler hâlinde büyür; çiçeği pembe, mor, sarı ya da beyaz olur. Alçakta çiçeği haziranda geçer, yüksek kesimlerde ağustosa kadar sürer.",
+      "variants": "Petekli ve süzme olarak sunulur.",
+      "months": [
+        8,
+        9
+      ],
       "registration": {
         "no": 1831,
         "date": "2026-03-18",
+        "holder": "Erzincan İli Arı Yetiştiricileri Birliği",
+        "area": "Erzincan ili.",
         "group": "Bal"
       },
+      "howToFind": "Hasadı ağustos ve eylülde yapılır, bazı yıllar temmuzda başlar. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -419,14 +625,99 @@
       "category": "ekmek",
       "registered": false,
       "registrationType": null,
+      "hook": "Yurt dışından Apçağa köyüne gelenler, önce bu ekmeğin pişirildiği fırına uğrar.",
+      "priority": "vakit-varsa",
       "description": "Kepekli buğday unu ve çok az mayayla yapılan hamur uzun süre mayalanıp yoğrulur, ince açılıp odun ateşinde pişirilir. Kurutulunca yaklaşık altı ay saklanır. Kemaliye'nin Apçağa köyünde hâlâ yapılır; tescil için başvuru yapıldı.",
+      "ingredients": [
+        "Kepekli buğday unu",
+        "Maya"
+      ],
+      "origin": "Osmanlı döneminden kalma bir gelenek olarak anlatılır; adı Kemaliye'nin eski adından gelir. Apçağa köyünde eskiden dört fırın çalışırken bugün üretimi yalnızca biri sürdürür.",
+      "whenEaten": "Kahvaltıda yenir.",
+      "howEaten": "Sıcakken tulum peyniri, tereyağı ve balla yenir; kurusu hafifçe nemlendirilip ısıtılır.",
+      "howToFind": "Kemaliye'nin Apçağa köyündeki tek fırında satılır; yoğun günlerde önceden sipariş vermek gerekir.",
       "sources": [
         "Gazete Vatan (AA)",
         "Sözcü (AA)",
-        "Erzincan İl Tarım ve Orman Müdürlüğü"
+        "Erzincan İl Tarım ve Orman Müdürlüğü",
+        "Karar (AA)"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "24-kesme-corbasi",
+      "name": "Erzincan Kesme Çorbası",
+      "category": "corba",
+      "registered": false,
+      "registrationType": null,
+      "hook": "Ayranı kesilmesin diye çorba ılıdıktan sonra azar azar katılır.",
+      "priority": "vakit-varsa",
+      "description": "Ev eriştesiyle pişirilip yoğurt ya da ayran katılan çorba. Soğanı yağda kavrulur, sarımsak ve baharatla tatlandırılır; bir tarifte içine nohut büyüklüğünde köfteler de girer.",
+      "ingredients": [
+        "Erişte",
+        "Ayran ya da yoğurt",
+        "Soğan",
+        "Sarımsak",
+        "Kıyma (isteğe bağlı)",
+        "Tereyağı"
+      ],
+      "whenEaten": "Ramazanda sık pişirilir.",
+      "variants": "Köfteli yapılanı da, etsiz, yoğurt ve naneli yapılanı da vardır.",
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
+      "sources": [
+        "yemek.com",
+        "Milliyet",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-24"
     }
   ],
-  "venues": []
+  "venues": [],
+  "buys": [
+    {
+      "id": "24-erzincan-bakir-islemeciligi",
+      "name": "Erzincan Bakır İşlemeciliği",
+      "kind": "el-sanati",
+      "hook": "Çarşıda esnafla konuşup eşyanın nasıl işlendiğini izleyerek alınır.",
+      "description": "Usta elinden çıkan bakır tabak, ibrik, cezve, tepsi, kazan ve vazolar. Kıvrık dal, rumi, hatayi ve geometrik desenler kazıma, kabartma ve ajurla işlenir. Çarşıda semaver, tepsi ve süs eşyası satılır.",
+      "registration": {
+        "no": 38,
+        "date": "2002-08-29",
+        "holder": "Erzincan Ticaret ve Sanayi Odası"
+      },
+      "whereToBuy": [
+        {
+          "name": "Tarihi Bakırcılar Çarşısı",
+          "kind": "carsi-pazar",
+          "district": "Merkez"
+        }
+      ],
+      "sources": [
+        "Küre Ansiklopedi",
+        "Yolcu360",
+        "Pegasus şehir rehberi"
+      ],
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "24-kemaliye-kapi-tokmagi",
+      "name": "Kemaliye Kapı Tokmağı",
+      "kind": "el-sanati",
+      "hook": "Kapıya takılmasa da çerçevelenip duvara asılabilir.",
+      "description": "Demirden elle yapılan, yılan, kuş, narçiçeği ya da koçbaşı gibi motifler taşıyan tokmak. Kalın ses erkek, ince ses kadın konuğu haber verir. Yapımı motife göre iki ile yedi gün sürer. Güncel bir satış yeri kaynaklarda yazmaz.",
+      "registration": {
+        "no": 1768,
+        "date": "2025-09-02",
+        "holder": "Kemaliye Belediyesi",
+        "area": "Erzincan ili Kemaliye ilçesi.",
+        "group": "Halılar, kilimler ve dokumalar dışında kalan el sanatı ürünleri"
+      },
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı (Kemaliye Kapı Tokmağı)",
+        "Habertürk (İHA)",
+        "Haber7"
+      ],
+      "verifiedOn": "2026-12-24"
+    }
+  ]
 }

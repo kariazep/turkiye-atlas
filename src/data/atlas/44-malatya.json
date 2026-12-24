@@ -2,7 +2,9 @@
   "schemaVersion": 2,
   "province": 44,
   "updatedOn": "2026-12-24",
-  "contentLevel": 1,
+  "contentLevel": 2,
+  "tagline": "Kayısısı, Arslantepe'nin kerpiç sarayı ve kâğıda sarılıp pişen kuzusuyla bilinir.",
+  "intro": "Malatya'nın en önemli tarım ürünü kayısıdır. Kurusu, 2023 depremlerinde yıkılan ve büyük bölümü yeniden yapılan Şire Pazarı'nda satılır. Merkeze 7 kilometre kadar uzaktaki Arslantepe'de kerpiç saray gezilir; çıkan eserlerin bir bölümü, Ağustos 2026'da yeniden açılan Malatya Müzesi'ndedir. Darende'de Somuncu Baba Külliyesi ile Tohma Kanyonu yan yana, Akçadağ'da Levent Vadisi vardır. Burada köfte denince akla bulgur gelir: analı kızlı ve haşlanan içli köfte. Kiraz yaprağı sarması yoğurtlu yapılır.",
   "whenToGo": "Mayıs, haziran, eylül ve ekim gezmek için ılımandır. Temmuz ve ağustos sıcak, kış soğuk geçer.",
   "bestMonths": [
     5,
@@ -18,6 +20,8 @@
       "kind": "tarihi-alan",
       "lat": 38.38212,
       "lon": 38.36122,
+      "hook": "Kralın taht odası, 8 Ağustos 2026'dan beri ziyaretçilere açıktır.",
+      "priority": "mutlaka",
       "why": "Orduzu'daki höyükte yaklaşık 7.000 yıl geriye giden yerleşim katmanları, kerpiç bir saray kalıntısı ve erken dönem metal kılıçlar bulundu. 2021'de UNESCO Dünya Mirası Listesi'ne girdi; Ekim 2025'te yeni karşılama merkezi açıldı.",
       "fee": "ucretli",
       "museumCard": true,
@@ -32,7 +36,8 @@
         "goturkiye.com",
         "OpenStreetMap",
         "YouTube: Alp Yollarda",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Habertürk"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -43,6 +48,8 @@
       "kind": "doga",
       "lat": 38.40832,
       "lon": 37.92366,
+      "hook": "Yürüyüşe ve tırmanışa elverişlidir; UNESCO Dünya Mirası için çalışma yürütülür.",
+      "priority": "vakit-varsa",
       "why": "Akçadağ'daki yaklaşık 28 km uzunluğundaki kanyonun kayalıkları 65 milyon yıl öncesine giden oluşumlar barındırır. Valilik desteğiyle yapılan cam zeminli seyir terasından vadinin geniş bir bölümü görülür.",
       "sources": [
         "Küre Ansiklopedi",
@@ -61,6 +68,8 @@
       "kind": "turbe",
       "lat": 38.57694,
       "lon": 37.49214,
+      "hook": "Külliyenin müzesi caminin bodrum katındadır, çevresinde mesire yerleri vardır.",
+      "priority": "mutlaka",
       "why": "Tohma Çayı kıyısındaki külliyede 1412'de öldüğü kabul edilen Somuncu Baba'nın türbesi, minaresi 1686 tarihli cami, kaynak suyuyla beslenen balıklı havuz ve 2005'te açılan tanıtım müzesi bir arada bulunur.",
       "sources": [
         "Malatya İl Kültür ve Turizm Müdürlüğü",
@@ -79,6 +88,8 @@
       "kind": "doga",
       "lat": 38.56907,
       "lon": 37.49311,
+      "hook": "Kudret Havuzu'nun kaynak suyuyla dolan üç havuzu 80, 120 ve 150 santim derindir.",
+      "priority": "vakit-varsa",
       "why": "Tohma Çayı'nın Darende'de açtığı sarp kanyon, Somuncu Baba Külliyesi'nden yürünerek gezilir. Yol boyunca ahşap köprüler, çay bahçeleri ve yıl boyu yaklaşık 22 derece kaynak suyuyla dolan Kudret Havuzu vardır.",
       "sources": [
         "Wikipedia (en)",
@@ -97,6 +108,8 @@
       "kind": "doga",
       "lat": 38.55614,
       "lon": 37.42258,
+      "hook": "Piknik alanı ve yemek yeri vardır; suyun çıktığı yere doğru 1,5 kilometre yürünebilir.",
+      "priority": "vakit-varsa",
       "why": "Darende'ye birkaç kilometre uzaklıktaki Günpınar köyü vadisinde yaklaşık 40 metreden dökülen şelale tabiat parkı olarak korunur. Vadide küçük çağlayanlar, gölet ve kaynağa uzanan bir yürüyüş yolu bulunur.",
       "sources": [
         "TRT Haber",
@@ -113,6 +126,8 @@
       "kind": "cami",
       "lat": 38.4205,
       "lon": 38.36685,
+      "hook": "Avludaki çinilerde usta Yakup bin Ebubekir'in adı okunur; açık mı, önce sorulmalı.",
+      "priority": "vakit-varsa",
       "why": "Eski Malatya'daki 13. yüzyıl Selçuklu camisi, eyvan ve kubbesindeki tuğla ve çini bezemeleriyle İran'daki Büyük Selçuklu cami geleneğinin Anadolu'daki seyrek örneklerinden sayılır. 2020 ve 2023 depremlerinde hasar gördü; onarımı sürüyor.",
       "ids": {
         "osm": "way/301886882",
@@ -135,7 +150,9 @@
       "kind": "tarihi-alan",
       "lat": 38.42441,
       "lon": 38.36475,
-      "why": "IV. Murat'ın silahtarı Mustafa Paşa'nın 1637'de Eski Malatya'da yaptırdığı, açık avlulu ve kapalı bölümlü kervansaray yaklaşık 68x76 metre boyutundadır; 2007-2010 arasında onarıldı.",
+      "hook": "Avlu ve iç han kapısında birer kitabe vardır; giriş üstündeki bölüm mescit sanılır.",
+      "priority": "vakit-varsa",
+      "why": "IV. Murat'ın silahtarı Mustafa Paşa'nın 1637'de Eski Malatya'da yaptırdığı, açık avlulu ve kapalı bölümlü kervansaray 2007-2010 arasında onarıldı. 2023 depreminde hasar gördü; il müdürlüğüne göre ziyarete kapalı, Ağustos 2025 tarihli bir habere göre açık. Gitmeden sorulmalı.",
       "ids": {
         "osm": "relation/10075548"
       },
@@ -147,7 +164,7 @@
         "OpenStreetMap",
         "YouTube: Alp Yollarda"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "44-fotograf-makinesi-muzesi",
@@ -156,6 +173,8 @@
       "kind": "muze",
       "lat": 38.34832,
       "lon": 38.29179,
+      "hook": "En çok ilgiyi casus ve dedektif fotoğraf makinelerinin bölümü çeker.",
+      "priority": "meraklisina",
       "why": "Büyükşehir belediyesinin 2017'de Sanat Sokağı'nda açtığı müzede 1876'dan bugüne üretilmiş 2.000'i aşkın fotoğraf makinesi ve binlerce aksesuar sergilenir; Türkiye'nin bu alandaki en büyük koleksiyonu olarak tanıtılır.",
       "ids": {
         "osm": "way/1520639830",
@@ -178,6 +197,8 @@
       "kind": "tarihi-alan",
       "lat": 38.81519,
       "lon": 37.9342,
+      "hook": "Üç dilli kitabesinin Süryanice bölümünde, hanı Malatyalı bir hekimin yaptırdığı yazar.",
+      "priority": "meraklisina",
       "why": "İlçeye adını veren 1218 tarihli Selçuklu hanı, aynı kitabede Arapça, Süryanice ve Ermenice yazıların bir arada bulunmasıyla bilinir.",
       "sources": [
         "Wikipedia (en)",
@@ -195,12 +216,15 @@
       "kind": "doga",
       "lat": 39.06919,
       "lon": 38.48419,
+      "hook": "Her yıl binlerce kişi gezer; sağanaktan sonra yolların durumu önce sorulmalı.",
+      "priority": "meraklisina",
       "why": "Arapgir'de Kozluk Çayı'nın geçtiği kanyon, yürüyüş yolları ve sonbaharda renklenen bitki örtüsüyle doğa gezginlerinin uğrak yeridir. Sağanak sonrası taşkınlar yürüyüş yollarını zaman zaman kullanılamaz hâle getiriyor.",
       "sources": [
         "Habertürk",
         "Yeni Birlik Gazetesi",
         "goturkiye.com",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "İşçi Haber"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -211,6 +235,8 @@
       "kind": "doga",
       "lat": 38.3528,
       "lon": 38.38501,
+      "hook": "Pınar suyunun önü kesilerek yapılan gölette kayıkla dolaşılır.",
+      "priority": "vakit-varsa",
       "why": "Arslantepe'ye komşu Orduzu'daki tabiat parkı, kaynak suyuyla beslenen göleti ve yeşil alanıyla şehrin dinlenme yerlerindendir; aynı mahalledeki anıt çınar Battalgazi söylencesiyle anılır.",
       "sources": [
         "Malatya İl Kültür ve Turizm Müdürlüğü",
@@ -219,6 +245,32 @@
         "YouTube: Alp Yollarda"
       ],
       "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "44-malatya-muzesi",
+      "name": "Malatya Müzesi",
+      "district": "Battalgazi",
+      "kind": "muze",
+      "lat": 38.34288,
+      "lon": 38.3247,
+      "hook": "Baraj gölünün altında kalan höyüklerden kurtarılan buluntular burada görülür.",
+      "priority": "vakit-varsa",
+      "why": "2023 depremlerinde hasar gören arkeoloji müzesi onarılıp 8 Ağustos 2026'da yeniden açıldı. Alt katta Arslantepe buluntularıyla sikkeler, üst katta Yukarı Fırat kazılarından çıkanlar ve Darende'deki Maşattepe Tümülüsü'nün canlandırması vardır. Arslantepe Höyüğü başka yerdedir.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "way/729254849",
+        "wikidata": "Q18410359"
+      },
+      "sources": [
+        "Habertürk",
+        "Dünya",
+        "Türkiye Today",
+        "Wikidata",
+        "OpenStreetMap",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+      ],
+      "verifiedOn": "2026-12-24"
     }
   ],
   "foods": [
@@ -228,12 +280,31 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Lokumu, reçeli, pestili ve baharatla kuru meyve katılan 'döner'i yapılır.",
+      "priority": "mutlaka",
       "description": "Hacıhaliloğlu, Kabaaşı, Hasanbey gibi çeşitlerden oluşan, taze ve özellikle kuru tüketilen kayısı. Kükürtlenip kurutulanı sarı, kükürtsüz güneşte kurutulan gün kurusu kahverengidir. AB'de de korumalı menşe adıdır.",
+      "origin": "Yetiştirme bilgisinin yörede yüzyıllardır kuşaktan kuşağa geçtiği anlatılır. Avrupa Birliği'nde coğrafi işaret tescili için 2014'te Malatya Ticaret ve Sanayi Odası başvurur; tescil Temmuz 2017'de tamamlanır.",
+      "whenEaten": "Tazesi haziran ve temmuzda dalından yenir.",
+      "howEaten": "Gün kurusu kayısı cevizle doldurulup tereyağıyla fırınlanır, kaymakla yenir; kuzu etli kebabı ve yahnisi de yapılır.",
+      "variants": "Hacıhaliloğlu, Hasanbey, Kabaaşı, Soğancı, Çataloğlu ve Çöloğlu başlıca çeşitleridir.",
+      "months": [
+        6,
+        7
+      ],
       "registration": {
         "no": 32,
         "date": "2002-02-26",
+        "area": "Malatya ili ile Elazığ'ın Baskil, Sivas'ın Gürün, Adıyaman'ın Gölbaşı ve Kahramanmaraş'ın Elbistan ilçeleri.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "whereToBuy": [
+        {
+          "name": "Şire Pazarı",
+          "kind": "carsi-pazar",
+          "district": "Battalgazi",
+          "note": "2023'te yıkıldı; büyük bölümü yeniden yapıldı, esnaf 2026'da dönmeye başladı."
+        }
+      ],
       "badges": [
         "ab-tescil"
       ],
@@ -241,7 +312,12 @@
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "goturkiye.com",
-        "Malatya İl Kültür ve Turizm Müdürlüğü"
+        "Malatya İl Kültür ve Turizm Müdürlüğü",
+        "Fırat Kalkınma Ajansı",
+        "CNN Türk",
+        "Türkgün",
+        "Daily Sabah",
+        "bizevdeyokuz"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -251,15 +327,34 @@
       "category": "kuruyemis",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Tadı acı olmayan içi çerezdir; öğütülmüşü Malatya Kurabiyesi'nin hamuruna girer.",
+      "priority": "vakit-varsa",
       "description": "Malatya'nın aşılı kayısı çeşitlerinden çıkan tatlı çekirdek; kabuklu ya da iç olarak paketlenip satılır. Aşısız zerdali çekirdeğinden farklı olarak acı değildir.",
+      "howEaten": "Çerez olarak yenir; bitter ya da sütlü çikolatayla kaplananı da vardır.",
+      "variants": "Hacıhaliloğlu, Kabaaşı, Çataloğlu, Çöloğlu, Hasanbey ve Soğancı kayısılarından çıkarılır.",
       "registration": {
         "no": 573,
         "date": "2020-10-15",
+        "holder": "Malatya Ticaret Borsası",
+        "area": "Malatya ili ile Kahramanmaraş'ın Elbistan, Adıyaman'ın Gölbaşı, Sivas'ın Gürün ve Elazığ'ın Baskil ilçeleri.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "whereToBuy": [
+        {
+          "name": "Şire Pazarı",
+          "kind": "carsi-pazar",
+          "district": "Battalgazi",
+          "note": "2023'te yıkıldı; büyük bölümü yeniden yapıldı, esnaf 2026'da dönmeye başladı."
+        }
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "Küre Ansiklopedi"
+        "Küre Ansiklopedi",
+        "Fırat Kalkınma Ajansı",
+        "Malatya İl Kültür ve Turizm Müdürlüğü",
+        "Türkgün",
+        "Daily Sabah",
+        "bizevdeyokuz"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -269,17 +364,30 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Unlu üzüm şırası uzun uzun çırpılıp köpürtülür, kuruyunca beyaz ve kıtır olur.",
+      "priority": "vakit-varsa",
       "description": "Beyaz üzüm şırası, buğday unu ve şekerle pişirilen karışımın uzun süre çırpılıp köpürtülmesi, sonra bez üzerine yayılıp güneşte kurutulmasıyla yapılan açık renkli pestil; yörede bastık diye de anılır.",
+      "ingredients": [
+        "Beyaz üzüm şırası",
+        "Buğday unu",
+        "Beyaz şeker"
+      ],
+      "variants": "Yörede dut, kayısı ve erik pestili de yapılır; köpüklü olanı ötekilerden daha az şekerlidir.",
       "registration": {
         "no": 1014,
         "date": "2022-01-26",
+        "holder": "Malatya Ticaret Borsası",
+        "area": "Malatya ili.",
         "group": "Çikolata, şekerleme ve türevi ürünler"
       },
+      "howToFind": "Şire Pazarı'ndaki kuruyemişçilerde aranır; çarşı 2023'te yıkılıp büyük ölçüde yeniden yapıldı, köpüklüsü ayrıca sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "Küre Ansiklopedi"
+        "Küre Ansiklopedi",
+        "Fırat Kalkınma Ajansı",
+        "bizevdeyokuz"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "44-malatya-kagit-kebabi",
@@ -287,17 +395,32 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Kutlama sofrasının yemeğidir; taş fırından çıkması yaklaşık 12 saati bulur.",
+      "priority": "mutlaka",
       "description": "Bir gün dinlendirilen kuzu eti yağlı kâğıda sarılıp kuyruk yağıyla, isteğe göre patlıcan, domates ve biber üzerinde, odun ateşli taş fırında saatlerce pişirilir.",
+      "ingredients": [
+        "Kuzu eti",
+        "Kuyruk yağı",
+        "Kaya tuzu"
+      ],
+      "origin": "Tescil belgesi onu, yörenin tava yemeklerini taş fırında pişirme geleneğine bağlar. 1942'den beri çalışan bir lokantanın sahibi, tarifin Osmanlı döneminden kaldığını anlatır.",
+      "whenEaten": "Kutlama yemeklerinde ve ramazanda iftar sofralarında yenir.",
+      "howEaten": "Sıcak yenir; kalabalık sofraya topluca ya da tek kişilik porsiyonla sunulur.",
+      "variants": "Sade olanının yanında sebzelisi de yapılır; tescilli tarifte sebze yoktur.",
       "registration": {
         "no": 696,
         "date": "2021-03-18",
+        "holder": "Malatya Ticaret ve Sanayi Odası",
+        "area": "Malatya ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Taş fırını olan et lokantalarında, sade ya da sebzeli porsiyon olarak bulunur.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "goturkiye.com",
         "İstiklal",
-        "CNN Türk"
+        "CNN Türk",
+        "GZT (AA)"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -307,19 +430,35 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Bulgurdan yapılan iri içli köftelerle küçük içsiz köftelerin nohut ve et suyuyla birlikte pişirildiği sulu yemek; tiritli köfte adıyla da tescillidir.",
+      "hook": "Ad iş bölümüyle açıklanır: irilerini anneler doldurur, ufaklarını kızlar yuvarlar.",
+      "priority": "vakit-varsa",
+      "description": "Bulgurdan yapılan iri içli köftelerle küçük içsiz köftelerin nohutlu, salçalı bir suda pişirildiği sulu yemek; tiritli köfte adıyla da tescillidir.",
+      "ingredients": [
+        "Orta bulgur",
+        "Dana kıyma",
+        "Haşlanmış nohut",
+        "Soğan",
+        "Biber ve domates salçası",
+        "Kuru reyhan"
+      ],
+      "origin": "Tescil belgesinde ceviz büyüklüğündeki dolu köfteler 'anne', misket kadar olan içsizler 'kız' diye anılır. Nohutlu, salçalı suyuna tirit dendiğinden tiritli köfte adı da kullanılır.",
+      "howEaten": "Sıcak yenir; bir porsiyona beş iri köfte, bir kaşık küçük köfte ve bir kepçe tirit suyu konur.",
+      "variants": "Gaziantep'te çorba kıvamında yapılır; Malatya'dakinin nohutlu suyuna et de konabilir.",
       "registration": {
         "no": 903,
         "date": "2021-09-24",
+        "holder": "Yeşilyurt Belediyesi",
+        "area": "Malatya ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Ev yemeği yapan lokantalarda, içli köfte ve kiraz yaprağı sarmasının yanında bulunur.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "goturkiye.com",
         "Sabah",
         "bizevdeyokuz"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "44-malatya-icli-koftesi",
@@ -327,19 +466,36 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Harcına salça girmez; orta bulgurlu hamuruna yağsız dana kıyma da katılır.",
+      "priority": "vakit-varsa",
       "description": "Bulgur hamurunun içine kıymalı iç konularak yapılan köfte Malatya'da kızartılmaz; haşlanır ve üzerine kızgın yağ gezdirilerek sunulur.",
+      "ingredients": [
+        "Orta bulgur",
+        "Dana kıyma",
+        "Soğan",
+        "Tereyağı",
+        "Kırmızı pul biber",
+        "Karabiber"
+      ],
+      "whenEaten": "Düğünlerde, törenlerde, bayramlarda ve özel günlerde ikram edilir.",
+      "howEaten": "Suda yaklaşık beş dakika haşlanır, tabakta üstüne kızartılmış tereyağı dökülür.",
+      "variants": "İçine ceviz konanı ve kızartılanı da anlatılır; tescilli tarifte ikisi de yoktur.",
       "registration": {
         "no": 846,
         "date": "2021-08-10",
+        "holder": "Yeşilyurt Belediyesi",
+        "area": "Malatya ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Ev yemeği yapan lokantalarda bulunur; kimisi bir iki gün önceden sipariş ister.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "bizevdeyokuz",
         "Habertürk",
-        "goturkiye.com"
+        "goturkiye.com",
+        "yemek.com"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "44-yesilyurt-kiraz-yapragi-sarmasi",
@@ -347,20 +503,38 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Eski adı avrat köftesidir; baharat konmaz, ekşiliği yaprakla erik ekşisinden gelir.",
+      "priority": "mutlaka",
       "description": "Kırma buğday hamurunun genç kiraz yapraklarına sarılıp haşlanması, sonra erik ekşili yoğurt sosunda pişirilip tereyağında kavrulmuş soğanla sunulmasıyla yapılır. Yapraklar nisan sonu ile haziran başı arasında toplanır.",
+      "ingredients": [
+        "Kiraz yaprağı",
+        "Kırma buğday",
+        "Yoğurt",
+        "Erik ekşisi",
+        "Kuru soğan",
+        "Tereyağı"
+      ],
+      "origin": "Yaprağı, yörenin yine tescilli olan dalbastı kirazından gelir; körpeyken, genellikle sabah serinliğinde toplanır.",
+      "whenEaten": "Taze yaprakla nisan sonundan haziran başına kadar yapılır; kurutulan ya da salamura yaprak sonraki aylara saklanır.",
+      "howEaten": "Yoğurtlu sosla sunulur, üstüne tereyağında kavrulmuş soğan gezdirilir; kimi tarifte soğana toz kırmızı biber katılır.",
+      "variants": "İçine bulgurla kıyma konanı da vardır; erik ekşisi yerine koruk suyu kullanılabilir.",
       "registration": {
         "no": 570,
         "date": "2020-10-09",
+        "holder": "Yeşilyurt Belediyesi",
+        "area": "Malatya ili Yeşilyurt ilçesi.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Malatya'nın ev yemeği yapan lokantalarında bulunur; kimisi bir iki gün önceden sipariş ister.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "Sabah",
         "Hürriyet Daily News",
-        "bizevdeyokuz"
+        "bizevdeyokuz",
+        "Karar"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "44-malatya-dalbasti-kirazi",
@@ -368,16 +542,26 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Yeşilyurt'un tescilli yaprak sarması, bu kirazın körpe yaprağıyla yapılır.",
+      "priority": "vakit-varsa",
       "description": "İri, kalp biçimli ve sulu bir kiraz; olgunlaştıkça kırmızıdan siyaha döner. Hasadı haziran ortasında, sapıyla birlikte yapılır. Tescil başvurusunu Yeşilyurt Belediyesi yaptı.",
+      "whenEaten": "Haziran ortasında, günün erken saatlerinde toplanır.",
+      "months": [
+        6
+      ],
       "registration": {
         "no": 267,
         "date": "2017-12-08",
+        "holder": "Yeşilyurt Belediyesi",
+        "area": "Malatya ili.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Yeşilyurt ve Gündüzbey'de yetişir; en uygun zaman haziran ortasındaki hasattır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Fırat Kalkınma Ajansı"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -387,19 +571,36 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Tereyağı, pudra şekeri ve unla yoğrulan hamurdan yapılan, üstü pişerken çatlayan kurabiye; üzerine kayısı çekirdeği konur, hamuruna kayısı çekirdeği unu da katılabilir.",
+      "hook": "Hamuruna öğütülmüş kayısı çekirdeği girer, ağızda dağılır, konuğa ikram edilir.",
+      "priority": "vakit-varsa",
+      "description": "Tereyağı, pudra şekeri ve unla yoğrulan hamurdan yapılan, üstü pişerken çatlayan kurabiye; hamuruna kayısı çekirdeği unu katılır, üzerine kayısı çekirdeği konur.",
+      "ingredients": [
+        "Buğday unu",
+        "Tereyağı",
+        "Pudra şekeri",
+        "Kayısı çekirdeği unu",
+        "Kayısı çekirdeği"
+      ],
+      "origin": "1982'den beri bu işi yapan bir aile, geleneksel kurabiyenin hamuruna öğütülmüş kayısı çekirdeğini birkaç denemeden sonra kattığını anlatır. Çekirdek unu bugün tescilli tarifte de vardır.",
+      "whenEaten": "Özel günlerde yapılır, konuğa ikram edilir.",
+      "howEaten": "Paketlisi oda sıcaklığında altı ay kadar dayanır.",
       "registration": {
         "no": 965,
         "date": "2021-12-07",
+        "holder": "Yeşilyurt Belediyesi",
+        "area": "Malatya ili.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Malatya'daki kurabiyecilerde satılır; başka illere kargoyla gönderen aile işletmesi vardır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "CNN Türk",
         "bizevdeyokuz",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Küre Ansiklopedi",
+        "Ensonhaber (AA)"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "44-akcadag-kombesi",
@@ -407,19 +608,36 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Buğday ve kepekli unla açılan katların arasına kavurma konarak yapılan, üstüne yumurta sarısı sürülüp çörek otu serpilerek fırınlanan katmerli ekmek.",
+      "hook": "Hıdırellez'de çapı bir metreyi bulan bakır leğende pişer, komşulara dağıtılır.",
+      "priority": "vakit-varsa",
+      "description": "Kepekli esmer undan açılan iki yufkanın arasına kavurma ya da kavrulmuş kıyma konup bakır leğende, odun közünde pişirilen hamur işi. Tescilli tarifte üstüne salçalı su sürülür; Malatya'dan bir kömbe tarifinde bunun yerine yumurta sarısı ve çörek otu var.",
+      "ingredients": [
+        "Kunduru buğdayının unu",
+        "Kavurma ya da kavrulmuş kıyma",
+        "Tereyağı",
+        "Ceviz içi (isteğe bağlı)",
+        "Domates salçası"
+      ],
+      "origin": "Unu, Akçadağ'da yetişen ve kunduru denen buğdaydan gelir; taş değirmende kabuğu ayrılmadan öğütülür. Hıdırellez'de yapılıp komşulara dağıtılması tescil belgesine geçmiş bir gelenektir.",
+      "whenEaten": "Hıdırellez'de, kışın ve büyük aile toplantılarında yapılır.",
+      "howEaten": "6x6 ya da 6x8 santimlik dilimler hâlinde sunulur.",
+      "variants": "Cevizlisi ve kavurma yerine kıymayla yapılanı vardır.",
       "registration": {
         "no": 726,
         "date": "2021-04-16",
+        "holder": "Akçadağ Belediyesi",
+        "area": "Malatya ili Akçadağ ilçesi.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Akçadağ'da odun közünde ya da büyük odun fırınında pişirilip dilimle satılır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Sabah",
         "goturkiye.com",
-        "Pegasus şehir rehberi"
+        "Pegasus şehir rehberi",
+        "Fırat Kalkınma Ajansı"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "44-arapgir-kohnu-uzumu",
@@ -427,16 +645,27 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Sofralık olanı bağdan birkaç seferde, şaraplık olanı tek seferde toplanır.",
+      "priority": "vakit-varsa",
       "description": "Arapgir köylerinde yaklaşık 1.250 metre yükseltide yetişen siyah üzüm; tanelerinde genellikle iki üç çekirdek bulunur, sofralık, şaraplık ve kurutmalık olarak kullanılır.",
+      "origin": "Köhnü sözcüğü, iyice olgunlaşıp içi esmerleşen meyveyi anlatır. Arapgir'de bağcılığın uzun yıllardır sürdüğü yazılır.",
+      "whenEaten": "Eylülde olgunlaşır.",
+      "months": [
+        9
+      ],
       "registration": {
         "no": 96,
         "date": "2008-06-24",
+        "holder": "Arapgir Belediyesi",
+        "area": "Malatya ili Arapgir ilçesine bağlı köyler.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Arapgir köylerindeki bağlarda yetişir; satış yeri yörede sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Fırat Kalkınma Ajansı"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -446,18 +675,98 @@
       "category": "icecek",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Ayranın içine ince doğranmış acı biber ve semizotu (yörede pirpirim) katılarak hazırlanan içecek; pirpirimli ya da semizotlu acılı ayran adlarıyla tescillidir.",
+      "hook": "Toprak küpte 15-18 gün bekler, kulplu bakır kupayla sunulur.",
+      "priority": "vakit-varsa",
+      "description": "Ayranın içine boylamasına kesilmiş acı kırmızıbiber ve semizotu (yörede pirpirim) katılarak hazırlanan içecek; pirpirimli ya da semizotlu acılı ayran adlarıyla tescillidir.",
+      "ingredients": [
+        "Yoğurt ya da süzme yoğurt",
+        "Semizotu (pirpirim)",
+        "Acı kırmızıbiber",
+        "Su",
+        "Tuz"
+      ],
+      "origin": "Yörede yandım çavuş ayranı diye de bilinir. Tescil belgesi, acı kırmızıbiberle semizotunun birlikte kullanılmasını Malatya'ya özgü sayar.",
+      "howEaten": "Kulplu bakır kupayla sunulur; istenirse biraz suyla açılır.",
+      "variants": "Semizotu çiğ ya da haşlanmış konur. İki gün bekletilip içileni ve yeşil biberle yapılanı da vardır.",
       "registration": {
         "no": 1070,
         "date": "2022-04-11",
+        "holder": "Battalgazi Belediyesi",
+        "area": "Malatya ili.",
         "group": "Alkolsüz içecekler"
       },
+      "howToFind": "Her kebapçıda bulunmaz; istenirse dışarıdan getirten de vardır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "goturkiye.com",
-        "bizevdeyokuz"
+        "bizevdeyokuz",
+        "Fırat Kalkınma Ajansı"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "44-malatya-ayranli-soguk-corba",
+      "name": "Malatya Ayranlı Soğuk Çorba",
+      "category": "corba",
+      "registered": true,
+      "registrationType": "mahreç",
+      "hook": "Yarpuz kokusu ağır basar; bekledikçe koyulaşır, ayranla yeniden açılır.",
+      "priority": "vakit-varsa",
+      "description": "Dövme buğdayla nohut kısık ateşte bir buçuk saat pişirilir, taze yarpuz ya da nane eklenip soğutulur, sonra yoğurtla karıştırılır. Yörede gendime denen buğday bekledikçe şişer, çorbaya koyu bir kıvam verir.",
+      "ingredients": [
+        "Gendime (dövme buğday)",
+        "Nohut",
+        "Yoğurt",
+        "Taze yarpuz ya da nane",
+        "Tuz"
+      ],
+      "howEaten": "Soğuk yenir; koyulaşırsa eşit ölçüde yoğurt ve sudan yapılan ayranla sulandırılır.",
+      "registration": {
+        "no": 1369,
+        "date": "2023-05-29",
+        "holder": "Yeşilyurt Belediyesi",
+        "area": "Malatya ili.",
+        "group": "Yemekler ve çorbalar"
+      },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "44-malatya-peyniri",
+      "name": "Malatya Peyniri",
+      "category": "peynir",
+      "registered": true,
+      "registrationType": "mahreç",
+      "hook": "Sıcak suda haşlandığı için çiğnerken ses çıkarır, tavada da pişirilebilir.",
+      "priority": "vakit-varsa",
+      "description": "Kamışlar arasında baskılanıp sıcak suda haşlanan, yarı sert, beyaz ya da hafif sarımsı peynir. Yassı ve yuvarlaktır, üstünde kamışların bıraktığı oluklar görülür. Taze satılır ya da salamurada 90 güne kadar olgunlaştırılır.",
+      "ingredients": [
+        "İnek ya da koyun sütü",
+        "Peynir mayası",
+        "Tuz"
+      ],
+      "origin": "Tescil belgesi geçmişini yüz yıldan eskiye götürür. Üretim bölgesi yalnızca Malatya değildir; Çelikhan ve Kahta gibi Adıyaman ilçeleri de sınırın içindedir.",
+      "whenEaten": "Kahvaltıda yenir.",
+      "howEaten": "Kahvaltı sofrasına konur, tavada ya da ateşte de pişirilir.",
+      "variants": "Tazesi, olgunlaştırılmışı ve çiğ sütten yapılıp 90 gün bekletilen gelenekseli vardır.",
+      "registration": {
+        "no": 1164,
+        "date": "2022-07-06",
+        "holder": "Malatya Ticaret ve Sanayi Odası",
+        "area": "Malatya'da Merkez ve yedi ilçe; Adıyaman'da Merkez, Çelikhan, Sincik, Kahta ve Gerger.",
+        "group": "Peynirler"
+      },
+      "howToFind": "Malatya'da yöresel kahvaltı sofralarında tulum ve çökelekle birlikte bulunur.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Fırat Kalkınma Ajansı",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-24"
     }
   ],
   "venues": [
@@ -468,20 +777,23 @@
       "address": "İnönü Mahallesi, Sanat Sokağı No:1",
       "lat": 38.34805,
       "lon": 38.29181,
+      "role": "yeme-icme",
+      "hook": "Kebabın ardından kaymaklı kayısı tatlısı da servis edilir.",
       "foods": [
         "44-malatya-kagit-kebabi",
         "44-malatya-icli-koftesi",
         "44-yesilyurt-kiraz-yapragi-sarmasi"
       ],
-      "why": "Fotoğraf Makinesi Müzesi ile aynı sokaktaki taş fırınlı lokanta; 2026 Kültür Yolu Festivali'nin lezzet noktalarından biri oldu, kağıt kebabı ve haşlama içli köfte için öneriliyor, hafta sonu kahvaltısı da biliniyor.",
+      "why": "Fotoğraf Makinesi Müzesi ile aynı sokaktaki taş fırınlı lokanta; 2026 Kültür Yolu Festivali'nin lezzet noktalarından biri oldu, kağıt kebabı ve haşlama içli köfte için öneriliyor, hafta sonu kahvaltısı da biliniyor. Bu yemekler gitmeden sorulmalı.",
       "sources": [
         "Habertürk",
         "Hürriyet Daily News",
         "yemek.com",
         "bizevdeyokuz",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "GZT (AA)"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
     },
     {
       "id": "44-tarihi-haci-baba-lokantasi",
@@ -490,17 +802,41 @@
       "address": "Depremden önce Halfettin Mahallesi, Halfettin Sokak; güncel adres doğrulanmadı",
       "lat": null,
       "lon": null,
+      "role": "yeme-icme",
+      "hook": "Depremden önce kağıt kebabıyla anılan et lokantalarındandır.",
       "foods": [
         "44-malatya-kagit-kebabi"
       ],
-      "why": "Kağıt kebabıyla en çok anılan et lokantalarından; 2023 depreminde dükkânları zarar gördü, 2026 Kültür Yolu Festivali'nin lezzet noktaları arasında yeniden yer aldı.",
+      "why": "2023 depreminde dükkânları zarar gördü; adı 2026 Kültür Yolu Festivali'nin lezzet noktaları arasında geçiyor. Bugünkü adresi doğrulanamadı; gitmeden sorulmalı.",
       "sources": [
         "bizevdeyokuz",
         "Pegasus şehir rehberi",
         "Hürriyet",
         "Hürriyet Daily News"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-24"
+    }
+  ],
+  "buys": [
+    {
+      "id": "44-malatya-bakir-isi",
+      "name": "Malatya Bakır İşi",
+      "kind": "el-sanati",
+      "hook": "Bakırcıların çarşısı depremden sonra yeniden yapıldı, Temmuz 2026'da açıldı.",
+      "description": "Bakır cezve ve tepsi, Malatya'dan alınacak yöresel ürünler arasında sayılır. Bakırcılar Çarşısı'nda esnaf dükkânlarına dönmeye başlamıştır.",
+      "whereToBuy": [
+        {
+          "name": "Bakırcılar Çarşısı",
+          "kind": "carsi-pazar",
+          "note": "Depremden sonra yeniden yapılıp Temmuz 2026'da açıldı."
+        }
+      ],
+      "sources": [
+        "Türkgün",
+        "İstiklal",
+        "Daily Sabah"
+      ],
+      "verifiedOn": "2026-12-24"
     }
   ]
 }

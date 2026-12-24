@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { browserBack, mount, page, type FakeNode } from './dom.testHelper';
 import { App } from '../App';
 import { MarkSheetProvider } from '../components/MarkSheet';
+import { rowsAlong } from '../data/atlas/atlasCount.testHelper';
 import type * as Nearby from '../data/atlas/nearby';
 import { centerOf } from '../data/provinceGraph';
 import type { AtlasSource } from '../data/atlas/types';
@@ -20,7 +21,7 @@ import { MapViewProvider, createMapViewStore, type CorridorChoices, type MapView
 import { NavigationProvider, useNavigation } from '../lib/navigation';
 import { closeOpenOverlay } from '../lib/overlay';
 import { ROW_STEP } from '../lib/searchState';
-import { compareTr } from '../lib/turkish';
+import { compareTr, toUpperTr } from '../lib/turkish';
 import { strings } from '../strings';
 import { fromFake, mapMarks } from './a11yRules.testHelper';
 import { CorridorScreen } from './CorridorScreen';
@@ -39,19 +40,27 @@ vi.mock('../data/atlas/nearby', async (importActual) => {
   };
 });
 
-// Atlas kayıtlarına bağlı beklentiler; içerik değişince yalnızca burası güncellenir.
-const COUNT = { default: '74 KAYIT · YAKLAŞIK 636 KM', near: '62 KAYIT · YAKLAŞIK 636 KM', far: '102 KAYIT · YAKLAŞIK 636 KM' };
-const HEADINGS = ['ELAZIĞ · 25', 'TUNCELİ · 3', 'MALATYA · 8', 'SİVAS · 8', 'TOKAT · 1', 'YOZGAT · 11', 'ÇORUM · 2', 'KIRIKKALE · 4', 'ANKARA · 12'];
-const ROW = { id: '44-arslantepe-hoyugu', name: 'Arslantepe Höyüğü', meta: '81. km · güzergâhtan 1,4 km · Tarihî alan ve yapı' };
-const MAP_COUNT = '74 KAYIT · 4 İŞARET';
-const ZOOMABLE = '36 kayıt, yaklaş';
-const WEST_FAR = '204 KAYIT · YAKLAŞIK 579 KM';
-// Elazığ – Ankara güzergâhına 25 ile 50 km arasında uzak bir kayıt.
-const FAR_RECORD = '23-hazarbaba-kayak-merkezi';
-
 const { corridor: text, search, nearby, mapView, viewToggle, map: mapText } = strings;
 const plateOf = (name: string) => provinces.find((province) => province.name === name)?.plate ?? 0;
 const SUGGESTED = ['Elazığ', 'Malatya', 'Sivas', 'Yozgat', 'Kırıkkale', 'Ankara'];
+const WEST = ['İstanbul', 'Kocaeli', 'Sakarya', 'Bilecik', 'Kütahya', 'Afyonkarahisar', 'Isparta', 'Antalya'];
+
+// Beklenen kayıtlar il dosyalarından, güzergâh hesabından bağımsız bulunur: atlasa kayıt eklenince beklenti de değişir.
+const [EAST_NEAR, EAST_ROWS, EAST_FAR] = [10, 25, 50].map((nearKm) => rowsAlong(SUGGESTED.map(plateOf), nearKm));
+const WEST_ROWS = rowsAlong(WEST.map(plateOf), 50);
+const COUNT = {
+  default: `${EAST_ROWS.length} KAYIT · YAKLAŞIK 636 KM`,
+  near: `${EAST_NEAR.length} KAYIT · YAKLAŞIK 636 KM`,
+  far: `${EAST_FAR.length} KAYIT · YAKLAŞIK 636 KM`,
+};
+const WEST_FAR = `${WEST_ROWS.length} KAYIT · YAKLAŞIK 579 KM`;
+// Yol sırasındaki iller; başlıklarında kayıt sayıları.
+const EAST_NAMES = [...new Set(EAST_ROWS.map(({ plate }) => provinces[plate - 1].name))];
+const HEADINGS = EAST_NAMES.map((name) => `${toUpperTr(name)} · ${EAST_ROWS.filter(({ plate }) => plate === plateOf(name)).length}`);
+// Değişmeyen örnek kayıt.
+const ROW = { id: '44-arslantepe-hoyugu', name: 'Arslantepe Höyüğü', meta: '81. km · güzergâhtan 1,4 km · Tarihî alan ve yapı' };
+// Elazığ – Ankara güzergâhına 25 ile 50 km arasında uzak bir kayıt.
+const FAR_RECORD = '23-hazarbaba-kayak-merkezi';
 
 let journal: JournalController;
 let location: LocationController;
@@ -171,6 +180,18 @@ const lists = () => all('ul').map(nameOf);
 const focused = () => nameOf(page.activeElement);
 const svgLines = () => all('polyline').map((node) => node.attributes.get('points') ?? '');
 const hasButton = (name: string) => named('button', name) !== undefined;
+// Haritadaki işaretlerin üye sayıları: kümede adındaki sayı, tek kayıtta 1.
+const markSizes = () => mapMarks(fromFake(page.body)).map(({ attrs }) => Number(/^(\d+) kayıt/.exec(attrs['aria-label'])?.[1] ?? 1));
+// Haritanın sayı satırı, çizilen işaretlerden.
+const mapCount = () => `${markSizes().reduce((sum, size) => sum + size, 0)} KAYIT · ${markSizes().length} İŞARET`;
+// En kalabalık kümenin düğmesi.
+const biggestCluster = () => `${Math.max(...markSizes())} kayıt, yaklaş`;
+// Bütün satırlar çizilene kadar “daha göster”.
+async function showAllRows(total: number) {
+  for (let shown = ROW_STEP; shown < total; shown += ROW_STEP) {
+    await tap(search.showMore(Math.min(ROW_STEP, total - shown)));
+  }
+}
 
 describe('Nereden ve Nereye', () => {
   it('seçimsiz: 81 il ada göre, "İl seç" önce; kısa metin yazar, sonuç bölgesi boştur', () => {
@@ -310,7 +331,8 @@ describe('yakınlık ve çipler', () => {
     await chip(search.kindLabel, strings.sections.mekanlar);
     const venues = countOf();
     await chip(search.kindLabel, strings.sections.gezilecek);
-    expect(venues + countOf()).toBe(74);
+    expect(venues + countOf()).toBe(EAST_ROWS.length);
+    expect(venues).toBe(EAST_ROWS.filter(({ key }) => key.startsWith('mekan:')).length);
     expect(venues).toBeGreaterThan(0);
     await chip(search.statusLabel, nearby.statuses.wished);
     expect(countOf()).toBe(1);
@@ -351,10 +373,9 @@ describe('liste', () => {
     const first = headings();
     expect(first).toEqual(HEADINGS.slice(0, first.length));
     expect(first.length).toBeLessThan(HEADINGS.length);
-    await tap(search.showMore(74 - ROW_STEP));
+    await showAllRows(EAST_ROWS.length);
     expect(headings()).toEqual(HEADINGS);
-    expect(lists()).toHaveLength(HEADINGS.length);
-    expect(lists().slice(0, 3)).toEqual(['Yol üstü, Elazığ', 'Yol üstü, Tunceli', 'Yol üstü, Malatya']);
+    expect(lists()).toEqual(EAST_NAMES.map((name) => `Yol üstü, ${name}`));
     expect(texts('p')).toContain('Güzergâh, il merkezlerini birleştiren çizgidir; gerçek yol değildir.');
   });
 
@@ -368,27 +389,33 @@ describe('liste', () => {
     expect(row?.descendants().some((node) => node.nodeName === 'BUTTON' && nameOf(node).startsWith(ROW.name))).toBe(true);
     expect(row?.querySelector('svg')).not.toBeNull();
     const malatya = named('ul', text.groupListLabel('Malatya'));
-    const places = malatya?.childNodes.map((node) => Number(/(\d+)\. km · /.exec(node.textContent)?.[1])) ?? [];
-    expect(places).toHaveLength(8);
+    // Ad rakamla bitebilir: yer, adın değil ek bilginin başındadır.
+    const metaOf = (item: FakeNode) => item.descendants().find((node) => node.nodeName === 'SPAN' && /^\d+\. km · /.test(node.textContent));
+    const places = malatya?.childNodes.map((node) => Number.parseInt(metaOf(node)?.textContent ?? '', 10)) ?? [];
+    expect(places).toHaveLength(EAST_ROWS.filter(({ plate }) => plate === plateOf('Malatya')).length);
     expect(places).toEqual([...places].sort((a, b) => a - b));
   });
 
   it("60'ar çizilir: düğme kalanı doğru yazar, odak ilk yeni satırdadır, bitince düğme kaybolur; seçim değişince başa döner", async () => {
     start({ choices: { ...ends('İstanbul', 'Antalya'), nearKm: 50 } });
     expect(live()).toEqual([WEST_FAR]);
-    for (const [shown, next] of [[60, 60], [120, 60], [180, 24]]) {
+    const total = WEST_ROWS.length;
+    expect(total).toBeGreaterThan(3 * ROW_STEP);
+    for (let shown = 60; shown < total; shown += 60) {
       expect(rows()).toHaveLength(shown);
-      await tap(`${next} kayıt daha göster`);
+      await tap(`${Math.min(60, total - shown)} kayıt daha göster`);
       expect(page.activeElement).toBe(rows()[shown].childNodes[0]);
     }
-    expect(rows()).toHaveLength(204);
+    expect(rows()).toHaveLength(total);
     expect(texts('button').filter((name) => name.endsWith('daha göster'))).toEqual([]);
     await choose(text.nearLabel, '25 km');
     expect(rows()).toHaveLength(60);
   });
 
   it('satır kaydı açar; dönünce seçimler, açılmış satırlar ve kaydırma yeri korunur', async () => {
-    const store = start({ choices: { ...EAST, rowLimit: 2 * ROW_STEP } });
+    const rowLimit = ROW_STEP * Math.ceil(EAST_ROWS.length / ROW_STEP);
+    expect(rowLimit).toBeGreaterThan(ROW_STEP);
+    const store = start({ choices: { ...EAST, rowLimit } });
     const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
     Object.assign(window, { scrollY: 1234 });
     const before = store.getState().corridor;
@@ -398,7 +425,7 @@ describe('liste', () => {
     expect(texts('h1')).toEqual([ROW.name]);
     await browserBack('#/yol-ustu');
     expect(live()).toEqual([COUNT.default]);
-    expect(rows()).toHaveLength(74);
+    expect(rows()).toHaveLength(EAST_ROWS.length);
     expect(scrollTo).toHaveBeenLastCalledWith(0, 1234);
     expect(store.getState().corridor).toBe(before);
   });
@@ -409,7 +436,8 @@ describe('harita görünümü', () => {
 
   it('listenin bütün kayıtları, kesikli güzergâh çizgisi, zincirdeki illerin adları ve not', () => {
     openMap();
-    expect(texts('p')).toEqual(expect.arrayContaining([MAP_COUNT, mapText.source, text.note]));
+    expect(mapCount()).toMatch(new RegExp(`^${EAST_ROWS.length} KAYIT · `));
+    expect(texts('p')).toEqual(expect.arrayContaining([mapCount(), mapText.source, text.note]));
     expect(live()[0]).toBe(COUNT.default);
     const points = svgLines()[0].split(' ').map((point) => point.split(',').map(Number));
     expect(svgLines()).toHaveLength(1);
@@ -428,14 +456,18 @@ describe('harita görünümü', () => {
 
   it("60'lık sınır haritaya uygulanmaz", () => {
     openMap({ ...ends('İstanbul', 'Antalya'), nearKm: 50 });
-    const total = mapMarks(fromFake(page.body)).reduce((sum, { attrs }) => sum + Number(/^(\d+) kayıt/.exec(attrs['aria-label'])?.[1] ?? 1), 0);
-    expect(total).toBe(204);
+    expect(markSizes().reduce((sum, size) => sum + size, 0)).toBe(WEST_ROWS.length);
   });
 
   it('seçili işaretin satırı listenin satırıdır', async () => {
     openMap();
-    await tap(ZOOMABLE);
-    const pin = all('button').find((node) => /, gitmedim$/.test(nameOf(node))) as FakeNode;
+    const findPin = () => all('button').find((node) => /, gitmedim$/.test(nameOf(node)));
+    await tap(biggestCluster());
+    // Tek başına duran işaret çıkana kadar yaklaşır.
+    for (let step = 0; step < 10 && !findPin(); step += 1) {
+      await tap(biggestCluster());
+    }
+    const pin = findPin() as FakeNode;
     const name = nameOf(pin).split(',')[0];
     await press(pin, name);
     const selected = named('ul', mapView.selectedListLabel)?.childNodes[0].textContent;
@@ -474,8 +506,10 @@ describe('harita görünümü', () => {
     const regions = () => page.descendants().filter((node) => node.attributes.get('aria-live') === 'polite');
     const before = regions();
     expect(live()).toEqual([COUNT.default, '']);
-    await tap(ZOOMABLE);
-    expect(live()).toEqual([COUNT.default, expect.stringMatching(/^36 KAYIT · \d+ İŞARET$/)]);
+    const members = Math.max(...markSizes());
+    await tap(biggestCluster());
+    expect(live()).toEqual([COUNT.default, mapCount()]);
+    expect(mapCount()).toMatch(new RegExp(`^${members} KAYIT · `));
     await choose(text.nearLabel, '10 km');
     expect(live()).toEqual([COUNT.near, '']);
     await chip(search.kindLabel, strings.sections.mekanlar);
@@ -497,9 +531,11 @@ describe('harita görünümü', () => {
 
   it('"Tümünü göster" tabana döner, odak görünüm düğmesine geçer', async () => {
     openMap();
-    await tap(ZOOMABLE);
+    const before = mapCount();
+    await tap(biggestCluster());
+    expect(texts('p')).not.toContain(before);
     await tap(mapView.showAll);
-    expect(texts('p')).toContain(MAP_COUNT);
+    expect(texts('p')).toContain(before);
     expect(focused()).toBe(viewToggle.map);
   });
 });

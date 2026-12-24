@@ -43,20 +43,21 @@ import {
 } from './a11yRules.testHelper';
 import { SearchScreen } from './SearchScreen';
 
-// Malatya burada mevsim ve pratik bilgisi hiç yazılmamış ildir; ilk yeri ve ilk lezzeti de atlasta artık bulunmayan
+// Malatya burada önceliği, mevsimi ve pratik bilgisi hiç yazılmamış ildir; ilk yeri ve ilk lezzeti de atlasta artık bulunmayan
 // “Diğer” türündedir. Böylece illere içerik eklenmesi testleri kırmaz.
 vi.mock('../data/atlas/index.ts', async (importOriginal) => {
   const original = await importOriginal<typeof import('../data/atlas/index.ts')>();
   const file = original.atlasByPlate[44];
   const places = file.places.map((record, index) => {
     const bare = { ...record, ...(index === 0 && { kind: 'diger' as const }) };
-    for (const field of ['bestMonths', 'fee', 'museumCard', 'kids', 'access'] as const) {
+    for (const field of ['priority', 'bestMonths', 'fee', 'museumCard', 'kids', 'access'] as const) {
       delete bare[field];
     }
     return bare;
   });
   const foods = file.foods.map((record, index) => {
     const bare = { ...record, ...(index === 0 && { category: 'diger' as const }) };
+    delete bare.priority;
     delete bare.months;
     return bare;
   });
@@ -220,6 +221,13 @@ const labels = () =>
   all('p')
     .filter((node) => node.attributes.get('class')?.includes('tracking-label'))
     .map((node) => node.textContent);
+// Kalan sonuç sayısına göre düğmenin yazısı; en çok 60 satır eklenir.
+const showMore = (total: number, shown: number) => `${Math.min(ROW_STEP, total - shown)} kayıt daha göster`;
+async function showAllRows(total: number) {
+  for (let shown = recordRows().length; shown < total; shown = recordRows().length) {
+    await tap(showMore(total, shown));
+  }
+}
 const live = () => page.descendants().filter((node) => node.attributes.get('aria-live') === 'polite');
 const input = () => page.querySelector('input') as FakeNode;
 const isFocused = (node: FakeNode | null) => page.activeElement === node;
@@ -276,6 +284,8 @@ describe('düzen ve araç satırı', () => {
     await choose('Sırala', 'Yakından uzağa');
     const results = sortResults(expected('harput'), 'distance', CENTER);
     expect(recordRows().map(({ name }) => name)).toEqual(results.slice(0, ROW_STEP).map(({ hit }) => hit.record.name));
+    // Koordinatı olmayanlar sondadır.
+    await showAllRows(results.length);
     const metas = recordRows().map(({ meta }) => meta ?? '');
     const [first] = results;
     const { lat, lon } = first.hit.record as { lat: number; lon: number };
@@ -664,12 +674,13 @@ describe('60’ar çizim', () => {
     const { store } = open({ filters: filtersOf({ kind: 'mekan' }) });
     const total = expected('', { kind: 'mekan' }).length;
     expect(total).toBeGreaterThan(ROW_STEP);
-    expect(total).toBeLessThan(2 * ROW_STEP);
     expect(recordRows()).toHaveLength(ROW_STEP);
     expect(live()[0].textContent).toBe(`${total} SONUÇ`);
-    await tap(`${total - ROW_STEP} kayıt daha göster`);
-    expect(recordRows()).toHaveLength(total);
+    await tap(showMore(total, ROW_STEP));
+    expect(recordRows()).toHaveLength(Math.min(2 * ROW_STEP, total));
     expect(isFocused(all('li')[ROW_STEP].querySelector('a'))).toBe(true);
+    await showAllRows(total);
+    expect(recordRows()).toHaveLength(total);
     expect(all('button').filter((node) => /daha göster$/.test(node.textContent))).toEqual([]);
     // Bir kayda gidip dönünce açılmış satırlar kalır, odak alınmaz.
     await tapNode(all('li')[70].querySelector('a') as FakeNode);
@@ -702,7 +713,7 @@ describe('60’ar çizim', () => {
     const byName = results.filter(({ match }) => match?.tier === 1).length;
     expect(byName).toBeLessThan(ROW_STEP);
     open({ query: 'köfte' });
-    await tap(`${results.length - ROW_STEP} kayıt daha göster`);
+    await tap(showMore(results.length, ROW_STEP));
     expect(page.activeElement.attributes.get('href')).toContain(results[ROW_STEP].hit.record.id);
   });
 });

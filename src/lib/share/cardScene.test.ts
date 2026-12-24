@@ -1,5 +1,6 @@
 // Paylaşım kartının sahnesi: hangi yazıların girdiği, başlığın ve sayıların boyu, gezi haritası ve damgalar.
 import { describe, expect, it } from 'vitest';
+import { RECORD_COUNT } from '../../data/atlas/atlasCount.testHelper';
 import { atlasByPlate } from '../../data/atlas/index.ts';
 import { atlasFor } from '../../data/atlas/merged';
 import { parseRings, ringsContain, type Point } from '../../data/provinceGeometry';
@@ -130,7 +131,7 @@ describe('kenar boşluğu', () => {
     const journal = fullJournal((index) => [`2026-05-${10 + (index % 20)}`]);
     const content = contentOf(REQUESTS.Haritam, journal);
     expect(content.kicker).toBe("81 İLİN 81'İ");
-    expect(content.stats.slice(1, 4).reduce((sum, { value }) => sum + value, 0)).toBe(2093);
+    expect(content.stats.slice(1, 4).reduce((sum, { value }) => sum + value, 0)).toBe(RECORD_COUNT);
     expect(overflowing(cardScene(content, measureText))).toEqual([]);
     expect(overflowing(sceneOf(REQUESTS.Yılım, journal))).toEqual([]);
   });
