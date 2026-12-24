@@ -326,13 +326,17 @@
       "why": "Kekova Adası'nın kuzey kıyısında depremlerle suya gömülen yapı kalıntıları 4-5 metre derinliğe dek görülür; tekneyle gezilir, üzerinde yüzmek yasaktır. Yalnızca denizden ulaşılan Kaleköy'de (Simena) kale ve kayaya oyulmuş küçük tiyatro vardır.",
       "fee": "ucretli",
       "museumCard": true,
+      "badges": [
+        "turizm-koyu"
+      ],
       "sources": [
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "Pegasus gezi rehberi",
         "goturkiye.com",
         "Wikidata",
         "OpenStreetMap",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "UN Tourism (Best Tourism Villages)"
       ],
       "verifiedOn": "2026-12-14"
     },

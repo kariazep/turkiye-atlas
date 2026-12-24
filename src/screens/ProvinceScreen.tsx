@@ -5,6 +5,7 @@ import { Picker } from '../components/Picker';
 import { RecordIcon } from '../components/RecordIcon';
 import { RecordRow } from '../components/RecordRow';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
+import { Tag } from '../components/Tag';
 import { ViewToggle } from '../components/ViewToggle';
 import { atlasByPlate } from '../data/atlas/index.ts';
 import { countRecords, foodsForVenue, getAtlas, isOwnRecord, sortByName, type AtlasRecordRef } from '../data/atlas/lookup';
@@ -58,7 +59,8 @@ function visibleSections(atlas: ProvinceRecords): Section[] {
   return SECTIONS.filter((section) => section !== 'alinir' || sectionSize(atlas, section) > 0);
 }
 
-// İl sayfası: başlık ve ilerleme, varsa giriş yazısı, bölüm sekmeleri, seçili bölümün listesi.
+// İl sayfası: başlık, varsa kapak cümlesi ve rozetler, ilerleme, varsa giriş yazısı, bölüm sekmeleri, seçili bölümün
+// listesi.
 export function ProvinceScreen({ province, section }: ProvinceScreenProps) {
   const atlas = getAtlas(province.plate, useAtlas());
   // İlerleme ve damga satırı yalnızca atlasın kayıtlarını sayar; listelerde kendi eklediğin yerler de vardır.
@@ -73,6 +75,13 @@ export function ProvinceScreen({ province, section }: ProvinceScreenProps) {
         </LabelLine>
         <h1 className="font-serif text-title font-semibold text-ink wrap-anywhere">{province.name}</h1>
         {atlas?.tagline ? <p className="font-serif text-hook text-ink italic">{atlas.tagline}</p> : null}
+        {atlas?.badges ? (
+          <div className="flex flex-wrap gap-x-inline gap-y-1.5">
+            {atlas.badges.map((badge) => (
+              <Tag key={badge}>{strings.province.badges[badge]}</Tag>
+            ))}
+          </div>
+        ) : null}
         {file ? <ProgressSummary province={province} atlas={file} /> : null}
       </ScreenHeader>
       {atlas ? <ProvinceIntro atlas={atlas} /> : null}

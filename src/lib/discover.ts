@@ -1,9 +1,9 @@
 // Günün kaydı, "Bu ay" ve "Şansıma": saf işlevler. Yalnızca atlastan seçer; kendi eklediğin yerler aday olmaz,
 // kapandı dediğin kayıt önerilmez. Gün, ay ve rastgele sayı dışarıdan verilir; hiçbir seçim saklanmaz.
-import { PRIORITIES, type AtlasFiles } from '../data/atlas/types.ts';
+import { PRIORITIES, type AtlasFiles, type AtlasSource } from '../data/atlas/types.ts';
 import { entryKey, isVisited, type Journal } from './journal/model';
 import { fnv1a } from './prefs/prefs';
-import { compareHits, type RecordHit } from './search';
+import { allHits, compareHits, type RecordHit } from './search';
 import { matchesMonth } from './searchFilters';
 
 // Yer ya da lezzet; mekân ve "Ne alınır" aday olmaz.
@@ -60,6 +60,12 @@ export function recordsOfMonth(month: number, atlas: AtlasFiles, closed?: Closed
     .filter((candidate) => matchesMonth(candidate, month))
     .filter(isOpenIn(closed))
     .sort((a, b) => priorityRank(a) - priorityRank(b) || compareHits(a, b));
+}
+
+// "Tümünü gör (N)"deki N: Ara'nın "Bu ay" süzgecinin listeleyeceği kayıtlar. Süzgeç kapalı kaydı etiketiyle listeler; bu
+// yüzden önerilmeyenler (durumu yazılı olanlar, kapandı dediklerin) de sayılır.
+export function countOfMonth(month: number, source: AtlasSource): number {
+  return allHits(source).filter((hit) => matchesMonth(hit, month)).length;
 }
 
 // Ziyareti olmayan adaylardan (istek listesindekiler dahil) biri. random: [0, 1); aday kalmadıysa undefined.

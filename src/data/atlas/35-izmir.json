@@ -65,10 +65,14 @@
       "lat": 37.94139,
       "lon": 27.43306,
       "why": "Selçuk'a yaklaşık 8-10 km uzaklıktaki dağ köyü; taş evleri, taş döşeli dar sokakları ve şarapevleriyle bilinir. 19. yüzyılda büyük bir Rum kasabasıydı, mübadeleden sonra yeni sakinler yerleşti. Eski adı Çirkince'ydi, 1926'da Şirince yapıldı.",
+      "badges": [
+        "turizm-koyu"
+      ],
       "sources": [
         "Wikipedia (en)",
         "Cumhuriyet",
-        "Wikidata"
+        "Wikidata",
+        "UN Tourism (Best Tourism Villages)"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -268,13 +272,17 @@
         "osm": "way/1289268763",
         "wikidata": "Q6037478"
       },
+      "badges": [
+        "turizm-koyu"
+      ],
       "sources": [
         "Türkiye Müzeleri (turkishmuseums.com)",
         "Yeni Asır",
         "İzmir İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
         "OpenStreetMap",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "UN Tourism (Best Tourism Villages)"
       ],
       "verifiedOn": "2026-12-14"
     },

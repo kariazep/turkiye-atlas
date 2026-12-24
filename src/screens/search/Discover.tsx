@@ -1,28 +1,30 @@
 import type { RefObject } from 'react';
 import { LabelLine } from '../../components/Screen';
 import { atlasByPlate } from '../../data/atlas/index.ts';
-import { randomUnvisited, recordsOfMonth } from '../../lib/discover';
+import { countOfMonth, randomUnvisited, recordsOfMonth } from '../../lib/discover';
 import { todayIso } from '../../lib/journal/model';
 import { useJournal } from '../../lib/journal/react';
 import { useNavigation } from '../../lib/navigation';
 import { monthOf } from '../../lib/searchFilters';
 import { useSearch } from '../../lib/searchState';
+import { useAtlas } from '../../lib/useAtlas';
 import { strings } from '../../strings';
 import { ResultRow } from './SearchResults';
 
 const MONTH_ROWS = 3;
 
-// "Bu ay": mevsimi gelen ilk üç kayıt, kapandı dediklerin dışında; hepsi "Bu ay" süzgecindedir. Kayıt yoksa çizilmez.
+// "Bu ay": mevsimi gelen ilk üç kayıt, kapalı olanların dışında; hepsi "Bu ay" süzgecindedir. Kayıt yoksa çizilmez.
 export function ThisMonth({ filtersButtonRef }: { filtersButtonRef: RefObject<HTMLButtonElement | null> }) {
   const { setPractical } = useSearch();
   const { journal } = useJournal();
+  const source = useAtlas();
   const month = monthOf(todayIso(new Date()));
   const records = recordsOfMonth(month, atlasByPlate, journal.closed);
   if (records.length === 0) {
     return null;
   }
-  // Düğme Ara'yı süzgeçle açar; orada kapandı dediklerin de etiketiyle sayılır.
-  const total = recordsOfMonth(month, atlasByPlate).length;
+  // Düğme Ara'yı süzgeçle açar; sayı, orada etiketiyle duran kapalı kayıtları da kapsar.
+  const total = countOfMonth(month, source);
   return (
     <section className="pt-6">
       <div className="px-margin pb-2">

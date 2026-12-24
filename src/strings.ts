@@ -9,6 +9,8 @@ import type {
   Kids,
   PlaceKind,
   Priority,
+  ProvinceBadge,
+  RecordBadge,
   RegistrationType,
   Status,
   VenueRole,
@@ -267,6 +269,11 @@ export const strings = {
     progressWishes: (count: number) => `${SEPARATOR}İstek ${count}`,
     progressLabel: (provinceName: string) => `${provinceName} ilerlemesi`,
     whenToGo: (text: string) => `Ne zaman gidilir: ${text}`,
+    // Kapak cümlesinin altındaki etiketler.
+    badges: {
+      'gastronomi-sehri': 'Gastronomi şehri',
+      jeopark: 'İlde jeopark var',
+    } satisfies Record<ProvinceBadge, string>,
     // İlçe seçeneği: "Palu (3)".
     districtOption: (district: string, count: number) => `${district} (${count})`,
     // İlçeye göre sıralamada, ilçesi yazılmamış kendi yerlerinin başlığı.
@@ -325,6 +332,13 @@ export const strings = {
       kapandi: 'Kapandı',
       'gecici-kapali': 'Geçici olarak kapalı',
     } satisfies Record<Status, string>,
+    // Kaydın girdiği uluslararası liste; öncelik etiketinin yanında yazar.
+    badges: {
+      'ab-tescil': "Avrupa Birliği'nde tescilli",
+      'nuhun-ambari': "Slow Food'un Nuh'un Ambarı listesinde",
+      jeopark: 'Jeopark alanında',
+      'turizm-koyu': 'Turizm köyü seçilmiş',
+    } satisfies Record<RecordBadge, string>,
     // Senin kapandı notun: etiket, açıklama, düğme. Kaldırılınca yalnızca ekran okuyucuya duyurulur.
     closedNote: {
       tag: 'Kapandı · senin notun',

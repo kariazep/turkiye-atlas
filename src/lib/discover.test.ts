@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { atlasByPlate } from '../data/atlas/index';
 import type { AtlasFiles, AtlasFile, AtlasFood, AtlasPlace, AtlasVenue, ProvinceRecords } from '../data/atlas/types';
 import {
+  countOfMonth,
   discoverCandidates,
   randomUnvisited,
   recordOfTheDay,
@@ -12,6 +13,7 @@ import {
 import { EMPTY_JOURNAL, addVisit, setWish, todayIso, type Journal } from './journal/model';
 import { fnv1a } from './prefs/prefs';
 import { allHits } from './search';
+import { searchAtlas } from './searchCore';
 import { DEFAULT_ATLAS_FILTERS, matchesFilters } from './searchFilters';
 import { strings } from '../strings';
 
@@ -195,6 +197,36 @@ describe('bu ayın kayıtları', () => {
         (hit) => !hit.record.status && matchesFilters(hit, { ...DEFAULT_ATLAS_FILTERS, thisMonth: true }, EMPTY_JOURNAL, month),
       );
       expect(ids(recordsOfMonth(month, atlasByPlate)).sort(), String(month)).toEqual(filtered.map(({ record }) => record.id).sort());
+    }
+  });
+});
+
+describe('bu ayın kayıt sayısı', () => {
+  // "Tümünü gör"ün açtığı sonuç listesi.
+  const listed = (month: number, source: AtlasFiles) =>
+    searchAtlas('', { ...DEFAULT_ATLAS_FILTERS, thisMonth: true }, EMPTY_JOURNAL, month, source).length;
+
+  it('durumu yazılı kayıtlar da sayılır; önerilenlerin arasında yokturlar', () => {
+    const source: AtlasFiles = {
+      1: atlas(1, {
+        places: [
+          place('acik', { bestMonths: [5] }),
+          place('kapali', { bestMonths: [5], status: 'kapandi' }),
+          place('gecici', { bestMonths: [4, 5], status: 'gecici-kapali' }),
+          place('aysiz', { status: 'kapandi' }),
+        ],
+        foods: [food('mevsimi', { months: [5] })],
+        venues: [venue('mekan')],
+      }),
+    };
+    expect([3, 4, 5].map((month) => countOfMonth(month, source))).toEqual([0, 1, 4]);
+    expect([3, 4, 5].map((month) => listed(month, source))).toEqual([0, 1, 4]);
+    expect(ids(recordsOfMonth(5, source))).toEqual(['acik', 'mevsimi']);
+  });
+
+  it('gerçek veride her ay sonuç listesinin sayısıdır', () => {
+    for (let month = 1; month <= 12; month += 1) {
+      expect(countOfMonth(month, atlasByPlate), String(month)).toBe(listed(month, atlasByPlate));
     }
   });
 });
