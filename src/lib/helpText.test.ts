@@ -316,6 +316,22 @@ describe('docs/KULLANIM.md', () => {
     expect(importPlaces.errors['too-many-points']).toContain(groupThousands(MAX_GPX_POINTS));
   });
 
+  it('rozetler ekrandaki adlarla yazar; listelerden gelen bilgi yalnızca içeriği tamamlanan illerle sınırlı anlatılmaz', () => {
+    const { record, province } = strings;
+    const rules = section('Kayıt sayfasında ne var');
+    const badges = rules.split('\n').find((line) => line.startsWith('- **Rozetler**')) ?? '';
+    const names = [record.badges['ab-tescil'], record.badges.jeopark, record.badges['turizm-koyu'], ...Object.values(province.badges)];
+    expect(names.filter((name) => !badges.includes(`“${name}”`))).toEqual([]);
+    // Bölümün başı: tescil künyesi, ücret, rozet, geçici kapalılık ve ilin mevsimi her ilde olabilir; ötekiler
+    // tamamlanan illerdedir.
+    const everywhere = rules.split('.').find((sentence) => sentence.includes('her ilde')) ?? '';
+    for (const part of ['Tescil künyesi', 'ücret', 'Müzekart', 'rozetler', `“${record.statuses['gecici-kapali']}”`, '“Ne zaman gidilir”']) {
+      expect(everywhere, part).toContain(part);
+    }
+    const practical = section('Arama').split('\n').find((line) => line.includes('“MEVSİM VE PRATİK BİLGİ”')) ?? '';
+    expect(practical).toContain(`“${record.fees.ucretsiz.text}” ve “${record.museumCardAccepted.text}” her ilde çıkabilir`);
+  });
+
   it('kapandı notu, sıralama ve yarışma: ekrandaki adlar, sınırlar ve doğru yanıtın dayanağı', () => {
     const { ranking, quiz } = strings;
     const { closedNote } = strings.record;

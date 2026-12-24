@@ -57,7 +57,7 @@ export interface OsmCandidate {
   // Aynı öğe başka bir satırda da var.
   shared: boolean;
   wikidata?: string;
-  // Elle yazılan işaretler: izlenmez; kimliği betik değiştirmez. İkisi de satırı korur.
+  // Elle yazılan işaretler: izlenmez ve uygulanmaz; kimliği betik değiştirmez. İkisi de satırı korur.
   kapali?: true;
   elle?: true;
 }
@@ -74,6 +74,9 @@ export interface OsmMatchReport {
   // Öğesi olduğu hâlde biri seçilemeyen kayıtlar; options aynı noktadaki öğelerdir.
   skipped: { key: string; name: string; options: OsmElement[] }[];
 }
+
+// Atlasa kendiliğinden yazılabilir mi (npm run apply:lists): adı uyan, öğesi yalnızca onun olan ve elle kapatılmamış aday.
+export const isApplicable = ({ nameMatches, shared, kapali }: OsmCandidate): boolean => nameMatches && !shared && kapali !== true;
 
 const byId = (a: { id: string }, b: { id: string }): number => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 

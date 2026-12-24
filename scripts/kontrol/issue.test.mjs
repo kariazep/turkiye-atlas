@@ -196,7 +196,8 @@ describe('gövdenin sınırı', () => {
   // Gerçek atlas, kütük ve kimlikler.
   const records = atlasRecords(readAtlasDir('src/data/atlas'));
   const addresses = collectAddresses([...getSourceRegistry().values()], records);
-  const candidates = JSON.parse(readFileSync('data-raw/kimlik/osm-adaylari.json', 'utf8')).records;
+  // Denetim kapalı işaretli adaya bakmaz, onlardan bulgu gelmez.
+  const candidates = JSON.parse(readFileSync('data-raw/kimlik/osm-adaylari.json', 'utf8')).records.filter(({ kapali }) => kapali !== true);
   const sites = new Map(addresses.map(({ url }) => [url, { outcome: 'gone', code: 'ENOTFOUND' }]));
   const build = (today, stateLine) =>
     buildResult({

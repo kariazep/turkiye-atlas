@@ -30,6 +30,7 @@ Node.js 24 ya da üstü gerekir.
 | `npm run android:sync` | Derler ve Android projesine aktarır |
 | `npm run check:offline` | Derlemeden sonra: `dist/` içinde izinsiz dış adres ya da ağ çağrısı olmadığını denetler |
 | `npm run check:monthly -- --out <klasör> --state <dosya>` | Eskiyen kayıtları arar ve sonucu `<klasör>/sonuc.json` dosyasına yazar; ağ ister, depoyu değiştirmez (aşağıda “Aylık kontrol”) |
+| `npm run apply:lists` | Resmî listelerden okunan alanları (`data-raw/liste/*.json`) atlasa yazar; `-- --check` yalnızca ayrılıkları gösterir |
 | `npm run match:osm` | Yer ve mekânların OpenStreetMap kimlik adaylarını (`data-raw/kimlik/osm-adaylari.json`) yeniden üretir |
 
 ## APK nasıl derlenir

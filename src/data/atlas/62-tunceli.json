@@ -1,8 +1,13 @@
 {
   "schemaVersion": 2,
   "province": 62,
-  "updatedOn": "2026-12-14",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
+  "whenToGo": "Mayıs ve ekim gezmek için ılımandır. Mayısta sık sık yağmur yağar; haziran, temmuz, ağustos ve eylül sıcak, kış soğuk geçer.",
+  "bestMonths": [
+    5,
+    10
+  ],
   "places": [
     {
       "id": "62-munzur-vadisi-milli-parki",
@@ -12,6 +17,10 @@
       "lat": 39.30509,
       "lon": 39.40529,
       "why": "1971'de milli park ilan edilen alan, Tunceli ile Ovacık arasında Munzur Dağları'nın güney yamaçlarına yayılır; kanyonları, şelaleleri, buzul gölleri ve zengin bitki örtüsüyle yürüyüş ve kamp için gidilir.",
+      "ids": {
+        "osm": "relation/5479644",
+        "wikidata": "Q1682878"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı",
         "Wikipedia (en)",
@@ -47,6 +56,9 @@
       "lat": 39.42432,
       "lon": 39.11236,
       "why": "Munzur Dağları'nda yaklaşık 2.500 metrede, ilin en büyük buzul göllerinden biridir; Köseler köyünden başlayan yaklaşık üç saatlik zorlu bir yürüyüşle, genellikle yaz aylarında ulaşılır.",
+      "ids": {
+        "osm": "way/195726214"
+      },
       "sources": [
         "Wikipedia (en)",
         "İstiklal",
@@ -89,7 +101,7 @@
       "id": "62-duzgun-baba",
       "name": "Düzgün Baba Ziyaret Yeri",
       "district": "Nazımiye",
-      "kind": "diger",
+      "kind": "turbe",
       "lat": 39.1243,
       "lon": 39.79116,
       "why": "Nazımiye'deki Düzgün Baba Dağı'nda bulunan bu ziyaret yeri, Alevi inancında önemli bir yer tutar ve her yıl binlerce kişi tarafından ziyaret edilir.",
@@ -108,11 +120,18 @@
       "lat": 39.10442,
       "lon": 39.54749,
       "why": "1930'larda kışla olarak yapılan ve onarılan binada 2020 sonunda açılan müze; arkeoloji, sikke, etnografya ve inanç bölümlerinde yörenin geçmişini ve kültürünü tanıtır.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "relation/6680755",
+        "wikidata": "Q109530766"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı (Türkiye Müzeleri)",
         "Sözcü",
         "Küre Ansiklopedi",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -124,6 +143,10 @@
       "lat": 38.84376,
       "lon": 39.2717,
       "why": "Keban Baraj Gölü'nün yükselmesiyle bir adada kalan kaleye, belirli günlerde Pertek iskelesinden kalkan teknelerle yaklaşık 5 km'lik bir yolculukla gidilir.",
+      "ids": {
+        "osm": "way/209209101",
+        "wikidata": "Q6025389"
+      },
       "sources": [
         "Wikipedia (en)",
         "NTV",
@@ -140,6 +163,10 @@
       "lat": 38.8673,
       "lon": 39.32026,
       "why": "Kitabesine göre 1573'te yapılan, kare planlı ve tek kubbeli Osmanlı camisi; Keban Barajı suları altında kalmaması için 1970'lerde taşları sökülerek ilçe merkezinde yeniden kuruldu.",
+      "ids": {
+        "osm": "way/301756825",
+        "wikidata": "Q97222381"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Haber7",
@@ -156,6 +183,10 @@
       "lat": 38.86752,
       "lon": 39.32551,
       "why": "Kitabesine göre 1569'da tamamlanan, üç kubbeli son cemaat yeri ve avludaki şadırvanıyla bilinen cami; Keban Barajı yapılırken taşları numaralanıp bugünkü yerine taşındı.",
+      "ids": {
+        "osm": "way/338937335",
+        "wikidata": "Q127635144"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Haber7",
@@ -221,6 +252,10 @@
       "lat": 39.023,
       "lon": 39.60082,
       "why": "İlçe merkezine hâkim kayalık üzerindeki kalenin duvarları yer yer ayaktadır; kayaya oyulmuş, işlevi bilinmeyen yuvarlak bir çukur da görülebilir.",
+      "ids": {
+        "osm": "way/372816120",
+        "wikidata": "Q131901873"
+      },
       "sources": [
         "Wikipedia (en)",
         "yolcu360 blog",
@@ -236,6 +271,10 @@
       "lat": 39.02169,
       "lon": 39.60419,
       "why": "Kitabesine göre 1252'de Elti Hatun'un yaptırdığı, koyu renkli taştan cami; yanındaki sekizgen kümbetin daha sonraki bir döneme ait olduğu düşünülür.",
+      "ids": {
+        "osm": "way/1376392707",
+        "wikidata": "Q111529932"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Wikipedia (en)",
@@ -250,10 +289,15 @@
     {
       "id": "62-tunceli-sarimsagi",
       "name": "Tunceli Sarımsağı",
-      "category": "diger",
+      "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
       "description": "Tunceli'ye özgü Allium tuncelianum türünden, tek dişli sarımsak. Dağlarda kayalık yerlerde doğal olarak yetişir; koruma amacıyla Ovacık'ta tarlada üretimi de başlatıldı.",
+      "registration": {
+        "no": 471,
+        "date": "2019-11-19",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent tescil belgesi",
         "Hafıza dergisi (Çam, 2024)",
@@ -266,10 +310,15 @@
     {
       "id": "62-munzur-bali",
       "name": "Munzur Balı",
-      "category": "diger",
+      "category": "bal",
       "registered": true,
       "registrationType": "menşe",
       "description": "Munzur Vadisi'nde Anadolu arısının yüksek rakımdaki çiçeklerden ürettiği bal; petek ve süzme olarak satılır.",
+      "registration": {
+        "no": 1541,
+        "date": "2024-02-19",
+        "group": "Bal"
+      },
       "sources": [
         "Türk Patent tescil belgesi",
         "NTV"
@@ -283,6 +332,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Dana eti, nohut ve tereyağıyla pişirilip süt ya da ayranla tamamlanan çorba; yörede geleneksel olarak düğünlerde yapılır.",
+      "registration": {
+        "no": 285,
+        "date": "2017-12-18",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent tescil belgesi",
         "Hafıza dergisi (Çam, 2024)"
@@ -296,6 +350,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Çemişgezek'in Ulukale ve Bozağaç köylerinde yetişen çekirdeksiz, küçük taneli ve çok şekerli beyaz dut. Çoğunlukla güneşte kurutulup çerez olarak satılır; pekmez ve pestili de yapılır.",
+      "registration": {
+        "no": 423,
+        "date": "2019-03-08",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent tescil belgesi",
         "Hafıza dergisi (Çam, 2024)",
@@ -307,10 +366,15 @@
     {
       "id": "62-pulumur-yer-alti-kaynak-tuzu",
       "name": "Tunceli Pülümür Yer Altı Kaynak Tuzu",
-      "category": "diger",
+      "category": "kiler",
       "registered": true,
       "registrationType": "menşe",
       "description": "Pülümür'ün Göneli, Hiver ve Balpayam köylerinde yer altından çıkan tuzlu kaynak suyunun buharlaştırılmasıyla elde edilen, kokusuz ve küp biçimli kristallerden oluşan tuz.",
+      "registration": {
+        "no": 1793,
+        "date": "2025-11-21",
+        "group": "Yiyecekler için çeşni / lezzet vericiler, soslar ve tuz"
+      },
       "sources": [
         "Türk Patent tescil belgesi",
         "Gazete Vatan",

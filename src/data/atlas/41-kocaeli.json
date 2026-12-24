@@ -1,17 +1,29 @@
 {
   "schemaVersion": 2,
   "province": 41,
-  "updatedOn": "2026-12-21",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
+  "whenToGo": "Hava mayıs başından ekim sonuna kadar gezmek için ılımandır.",
+  "bestMonths": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
   "places": [
     {
       "id": "41-izmit-saat-kulesi",
       "name": "İzmit Saat Kulesi",
       "district": "İzmit",
-      "kind": "diger",
+      "kind": "kule",
       "lat": 40.76284,
       "lon": 29.91961,
       "why": "II. Abdülhamid'in tahta çıkışının 25. yılı için 1900'lerin başında yapılan dört katlı taş saat kulesi. Son onarımında kurşun kaplı çatısı, saati ve cephesi yenilendi.",
+      "ids": {
+        "osm": "node/1364314632"
+      },
       "sources": [
         "Wikipedia (en)",
         "Küre Ansiklopedi",
@@ -30,12 +42,15 @@
       "lat": 40.76309,
       "lon": 29.92061,
       "why": "Sultan Abdülaziz döneminde, 1860'larda Garabet Amira Balyan'ın tasarladığı av köşkü ve saray. Atatürk 16 Ocak 1923'te basın toplantısını burada yaptı. Bugün saray müzesi olarak gezilir.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "Küre Ansiklopedi",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -47,11 +62,14 @@
       "lat": 40.76253,
       "lon": 29.91589,
       "why": "Tarihî İzmit garının yapılarında 2007'de açılan müze; bölgede bulunan arkeolojik eserler sergilenir. Sergi düzeni yenileniyor. Gitmeden bakılmalı.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "Wikipedia (en)",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -63,6 +81,9 @@
       "lat": 40.76401,
       "lon": 29.92136,
       "why": "İzmit'te yedek asker (redif) dairesi olarak kullanılan, bugünkü biçimini 1889-1890'da alan kâgir bina. 1999 depreminden sonra onarılıp 2012'de müze oldu; Atatürk'ün 1923 İzmit ziyaretine ayrılan bölümün yanında yöresel etnografya eserleri sergilenir.",
+      "ids": {
+        "osm": "way/1080801378"
+      },
       "sources": [
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "Küre Ansiklopedi",
@@ -79,6 +100,10 @@
       "lat": 40.76273,
       "lon": 29.93103,
       "why": "Vezir Pertev Mehmed Paşa adına kurulan külliyenin camisi; Mimar Sinan'ın eseridir ve 1570'lerin sonunda tamamlandı. Halk arasında Yeni Cuma Camii diye anılır. 1999 depreminde minaresi hasar gördü.",
+      "ids": {
+        "osm": "way/144047018",
+        "wikidata": "Q18209673"
+      },
       "sources": [
         "TDV İslâm Ansiklopedisi",
         "Wikipedia (en)",
@@ -144,6 +169,10 @@
       "lat": 40.771,
       "lon": 29.43205,
       "why": "Gebze'nin Eskihisar kıyısında, İzmit Körfezi'ne bakan tepedeki Bizans dönemi kalesi; geçişi ve limanı denetlemek için yapıldığı düşünülür. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/372680297",
+        "wikidata": "Q114742350"
+      },
       "sources": [
         "DHA",
         "Wikidata",
@@ -159,11 +188,13 @@
       "lat": 40.76931,
       "lon": 29.42684,
       "why": "Ressam ve müzeci Osman Hamdi Bey'in Eskihisar kıyısında 1884'te yapılan, yazlarını geçirip pek çok tablosunu çizdiği iki katlı evi. 1987'den beri müzedir; kişisel eşyaları ve eserlerinin kopyaları sergilenir. Restorasyon için kapatılmıştı. Gitmeden bakılmalı.",
+      "fee": "ucretsiz",
       "sources": [
         "Hürriyet Daily News",
         "İHA",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -192,6 +223,10 @@
       "lat": 40.78433,
       "lon": 29.61287,
       "why": "Hereke'de körfeze bakan tepedeki 7. yüzyıla tarihlenen küçük Bizans kalesi; kale onarıldı. Kasaba, 1843'te kurulan saray dokuma fabrikası ve Hereke halılarıyla bilinir. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/1291245620",
+        "wikidata": "Q106858944"
+      },
       "sources": [
         "NTV",
         "Daily Sabah",
@@ -226,6 +261,9 @@
       "lat": 40.64779,
       "lon": 30.12395,
       "why": "Samanlı Dağları'nda, kayak alanının yakınındaki yayladaki tabiat parkı. Kışın karla kaplanan alanda kızak ve kar yürüyüşü, öteki mevsimlerde doğa yürüyüşü için gidilir.",
+      "ids": {
+        "osm": "way/1081156428"
+      },
       "sources": [
         "İHA",
         "Wikipedia (en)",
@@ -243,6 +281,10 @@
       "lat": 40.74372,
       "lon": 30.16941,
       "why": "Kartepe'de, Kocaeli Büyükşehir Belediyesi'ne bağlı geniş orman alanındaki doğal yaşam parkı. Yaban hayvanlarının gözlendiği alanlar, doğa yürüyüş yolları ve kamp alanları var.",
+      "ids": {
+        "osm": "way/635508365",
+        "wikidata": "Q105340772"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "İHA",
@@ -259,6 +301,9 @@
       "lat": 40.60387,
       "lon": 29.90597,
       "why": "Kirazdere ile Sıcakdere'nin birleştiği yerde, adını veren yüksek kayalar ve vadilerden oluşan tabiat parkı. Karaçam, köknar, kayın ve kestane ormanı içinde yürüyüş yolları var. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "relation/2125130"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı",
         "Wikipedia (en)",
@@ -323,6 +368,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Kaynatılan şekerden elde edilen kütleyle tereyağında kavrulmuş unun birlikte defalarca çekilip katlanmasıyla oluşan ince tel tel tatlı. 2002'de menşe adıyla tescillendi.",
+      "registration": {
+        "no": 34,
+        "date": "2002-05-21",
+        "group": "Çikolata, şekerleme ve türevi ürünler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -338,6 +388,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "İnce uzun büküp küçük halka yapılan mayalı hamurun pekmeze batırılıp susama bulandığı, taş fırında kısa sürede pişen simit. Koyu renkli, çıtır kabuğuyla bilinir. 2019'da tescillendi.",
+      "registration": {
+        "no": 453,
+        "date": "2019-09-10",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -348,10 +403,15 @@
     {
       "id": "41-kandira-manda-yogurdu",
       "name": "Kandıra Manda Yoğurdu",
-      "category": "diger",
+      "category": "peynir",
       "registered": true,
       "registrationType": "menşe",
       "description": "Kandıra köylerinde yetiştirilen mandaların sütünden yapılan yoğurt. Mandacılık yörede eskiden beri yapılır; yoğurt köy pazarlarında satılır. 2023'te menşe adıyla tescillendi. Gitmeden bakılmalı.",
+      "registration": {
+        "no": 1474,
+        "date": "2023-09-26",
+        "group": "Peynirler ve tereyağı dışında kalan süt ürünleri"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "DHA",
@@ -362,10 +422,15 @@
     {
       "id": "41-kandira-dartisi",
       "name": "Kandıra Dartısı",
-      "category": "diger",
+      "category": "peynir",
       "registered": true,
       "registrationType": "mahreç",
       "description": "Çiğ inek sütünün kaymağının saatlerce karıştırılarak pişirilip yağından ayrılmasıyla elde edilen koyu, tortu kıvamında süt ürünü. Kahvaltıda ekmeğe sürülür, yemeklere de katılır. 2022'de tescillendi.",
+      "registration": {
+        "no": 1099,
+        "date": "2022-05-06",
+        "group": "Peynirler ve tereyağı dışında kalan süt ürünleri"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Diken",
@@ -380,6 +445,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Buğday ve çavdar unu, ekşi maya, anason, tarçın, karanfil ve damla sakızıyla yoğrulup elle şekil verilen, üstü cevizle süslenen çörek. Dinî bayramların arifesinde yapılır; parmaklı çörek de denir. 2021'de tescillendi.",
+      "registration": {
+        "no": 777,
+        "date": "2021-05-28",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Timeturk",
@@ -394,6 +464,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Taş fırında açık renkli pişirilen uzun, simit biçimli pide parçalara ayrılıp yarılır; peynir, kıyma ya da ekşimekle doldurulur, süte ve yumurtaya batırılıp tereyağında kızartılır. Ramazanda sahur ve iftarda yenir. 2023'te tescillendi.",
+      "registration": {
+        "no": 1407,
+        "date": "2023-07-10",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Anadolu Ajansı",
@@ -409,6 +484,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Gölcük kıyısında yetişen yassı, badem tipi fındık. Temmuz sonunda kabuğu henüz yeşilken elle toplanır ve taze tüketilir; acılık bırakmayan hafif bir tadı vardır. 2025'te tescillendi. Gitmeden bakılmalı.",
+      "registration": {
+        "no": 1704,
+        "date": "2025-02-21",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"

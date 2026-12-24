@@ -1,8 +1,14 @@
 {
   "schemaVersion": 2,
   "province": 2,
-  "updatedOn": "2026-12-14",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
+  "whenToGo": "Nisan, mayıs ve ekim gezmek için ılımandır. Haziran, temmuz, ağustos ve eylül sıcak geçer.",
+  "bestMonths": [
+    4,
+    5,
+    10
+  ],
   "places": [
     {
       "id": "2-nemrut-dagi",
@@ -12,6 +18,11 @@
       "lat": 37.98068,
       "lon": 38.7408,
       "why": "Kommagene Kralı I. Antiochos'un MÖ 1. yüzyılda yaptırdığı yaklaşık 50 m yüksekliğindeki tümülüsün doğu ve batı teraslarında 8-10 m'lik tanrı ve kral heykelleri durur. 1987'de UNESCO listesine girdi; gün doğumu ve batımı için çıkılır, kışın yol kapanabilir.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "way/274793641"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı (Türkiye Müzeleri)",
         "Wikipedia (en)",
@@ -19,7 +30,8 @@
         "goturkiye.com",
         "Gazete Vatan",
         "OpenStreetMap",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -31,13 +43,19 @@
       "lat": 37.94322,
       "lon": 38.65469,
       "why": "Kommagene'nin yazlık yönetim merkezi sayılan ören yerinde kralın Herakles'le el sıkıştığı kabartma, Anadolu'nun en uzun Yunanca yazıtı ve kayaya oyulmuş yaklaşık 158 m'lik dik bir geçit vardır. Depremdeki kaya düşmesi yüzünden 1 numaralı stel ve yanındaki mağara kapalı.",
+      "fee": "ucretsiz",
+      "ids": {
+        "osm": "node/2428195154",
+        "wikidata": "Q704167"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı (Türkiye Müzeleri)",
         "Wikipedia (en)",
         "Gazete Vatan",
         "goturkiye.com",
         "OpenStreetMap",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -49,13 +67,19 @@
       "lat": 37.94754,
       "lon": 38.65314,
       "why": "Kâhta Çayı'na bakan sarp kayalıktaki kale Kommagene temelleri üzerinde Memlükler döneminde bugünkü biçimini aldı; içinde mescit, zindan, sarnıç ve güvercinlik var. 2023 depreminde zarar gördü, onarılıp Haziran 2024'te yeniden açıldı; cam bir seyir terası bulunur.",
+      "fee": "ucretsiz",
+      "ids": {
+        "osm": "way/274793331",
+        "wikidata": "Q126823917"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı (Türkiye Müzeleri)",
         "İstiklal",
         "Daily Sabah",
         "Wikipedia (en)",
         "OpenStreetMap",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -86,6 +110,10 @@
       "lat": 37.86941,
       "lon": 38.58798,
       "why": "II. Mithridates'in annesi, kız kardeşi ve yeğeni için MÖ 1. yüzyılda yapılan höyük mezarın çevresinde boğa, aslan ve kartal heykelli yaklaşık 9 m'lik sütunlar durur; adı kartallı sütundan gelir. Depremde devrilen bir sütun 2023'te yeniden dikildi.",
+      "ids": {
+        "osm": "way/274793330",
+        "wikidata": "Q1728921"
+      },
       "sources": [
         "Wikipedia (en)",
         "Turkish Archaeological News",
@@ -105,6 +133,11 @@
       "lat": 37.7923,
       "lon": 38.301,
       "why": "Şehrin yaklaşık 5 km kuzeybatısında, Örenli'deki Kommagene kentinde 200 kadar kaya mezarı, hâlâ su akan bir Roma çeşmesi ve kazılarda bulunan mozaikler görülür. 2023 depremlerini hasarsız atlattı; kazılar sürerken ziyarete açık.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "way/274903350"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı (Türkiye Müzeleri)",
         "Küre Ansiklopedi",
@@ -112,7 +145,8 @@
         "Euronews",
         "Gazete Vatan",
         "OpenStreetMap",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -124,6 +158,10 @@
       "lat": 37.74684,
       "lon": 37.57492,
       "why": "Gölbaşı ilçesinde İnekli ve Azaplı göllerini kapsayan yaklaşık 2.080 hektarlık tabiat parkı; göçmen kuşları izlemek, göl kıyısındaki yürüyüş yolu, iskele ve piknik alanları için gidilir.",
+      "ids": {
+        "osm": "relation/2125373",
+        "wikidata": "Q94578308"
+      },
       "sources": [
         "Gazete Vatan",
         "Hukuki Haber",
@@ -141,10 +179,12 @@
       "lat": 37.62667,
       "lon": 37.98338,
       "why": "Besni'ye yaklaşık 16 km uzaklıktaki Sofraz (Üçgöz) köyünde, Roma döneminden kalma yaklaşık 15 ve 10 m yüksekliğinde iki tümülüs var; koridorlardan inilen mezar odalarında taş lahitler görülür. Onarım görmedi, özgün hâliyle durur.",
+      "fee": "ucretsiz",
       "sources": [
         "Küre Ansiklopedi",
         "İstiklal",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     }
@@ -157,6 +197,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "İnce bulgurun isot, salça, soğan, sarımsak, ceviz, nar ekşisi ve sekiz baharatla tane kalmayıncaya dek yoğrulmasıyla yapılır; et girmez. Lavaşa sarılarak ya da marul yaprağıyla, yanında ayran veya şalgamla öğün olarak yenir.",
+      "registration": {
+        "no": 366,
+        "date": "2018-07-12",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -173,6 +218,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Besni'nin Suvarlı, Oyalı, Beşkoz gibi köylerinde yetişen, ince sarı-yeşil kabuklu, 2-3 çekirdekli iri tane üzüm. Ağustos-eylülde elle toplanır, çoğunlukla kurutulup altın-kehribar renkli kuru üzüm olarak satılır.",
+      "registration": {
+        "no": 357,
+        "date": "2018-06-08",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -187,6 +237,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Katırbaşı çeşidinden gelen, 350-700 gram ağırlığında iri nar; kabuğu sarı üzerine kırmızı, taneleri koyu pembe ile açık kırmızı arasındadır. Bol sulu meyve ağustostan kasıma kadar toplanır.",
+      "registration": {
+        "no": 699,
+        "date": "2021-03-24",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -196,10 +251,15 @@
     {
       "id": "2-kahta-bademi",
       "name": "Kahta Bademi",
-      "category": "diger",
+      "category": "kuruyemis",
       "registered": true,
       "registrationType": "menşe",
       "description": "Kahta'da yetişen, uzun Ferragnes ve yuvarlak Ferraduel çeşitlerinden oluşan geç çiçeklenen badem. Eylül ortasından ekim başına kadar toplanır, yeşil kabuğu ayrılıp gölgede kurutulur; iç oranı yaklaşık yüzde 40'tır.",
+      "registration": {
+        "no": 712,
+        "date": "2021-04-05",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -214,6 +274,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Tut ilçesinde ağaç altına serilen büyük örtülere düşen dutların önce gölgede buruşturulup sonra birkaç gün çevrilerek kurutulmasıyla elde edilen yumuşak dokulu, koyu sarı kuru dut.",
+      "registration": {
+        "no": 612,
+        "date": "2020-11-30",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -227,6 +292,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Bütün tavuğun haşlama suyunda pişirilen iri bulgurun üzerine sarımsaklı et suyundan tirit dökülür, tereyağında çevrilmiş didiklenmiş tavuk konur. Düğün ve bayram sofralarının yemeğidir.",
+      "registration": {
+        "no": 701,
+        "date": "2021-03-24",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -241,6 +311,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "İrmiğin şekerli suda pişirilip yağla çevrilmesi, ardından tuzsuz peynir ve kavrulup dövülmüş Kahta bademi katılmasıyla yapılan helva; ılık, dilimlenerek sunulur.",
+      "registration": {
+        "no": 700,
+        "date": "2021-03-24",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "yemek.com"
@@ -254,6 +329,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Üzüm pekmezi, buğday nişastası ve suyun kısık ateşte pişirilip tereyağıyla tanelenene dek karıştırılmasıyla yapılan helva; yörede tane helvası da denir. Üstüne ceviz serpilip ılık yenir, taziye ve bayram sofralarında da çıkar.",
+      "registration": {
+        "no": 1853,
+        "date": "2026-05-05",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "goturkiye.com",
@@ -268,6 +348,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Keçi sütü yoğurdundan yapılan ayran kısık ateşte yarma ya da bulgur, patlıcan ve biberle koyulaşana dek pişirilir, bakır kapta soğutulur. Yörede mehir ya da ayran aşı diye de bilinir; yaz kış yenir.",
+      "registration": {
+        "no": 1857,
+        "date": "2026-05-13",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Medyascope"
@@ -281,6 +366,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Yaklaşık 25 cm açılan hamur, kendi yağında susuz kavrulmuş sığır eti, soğan, sarımsak, maydanoz, biber ve salçayla doldurulup yarım ay biçiminde kapatılır; odun ateşinde sacda iki yüzü pişirilir, sıcak yenir.",
+      "registration": {
+        "no": 1895,
+        "date": "2026-09-02",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",

@@ -1,8 +1,16 @@
 {
   "schemaVersion": 2,
   "province": 51,
-  "updatedOn": "2026-12-21",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
+  "whenToGo": "Hava mayıs başından eylül sonuna kadar gezmek için ılımandır.",
+  "bestMonths": [
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
   "places": [
     {
       "id": "51-nigde-kalesi",
@@ -12,6 +20,10 @@
       "lat": 37.96834,
       "lon": 34.67944,
       "why": "Eski şehrin ortasındaki tepede, kökeni kesin bilinmeyen ve sonraki dönemlerde onarılan kale. İç kalenin köşesinde 20. yüzyıl başında yapılan saat kulesi durur; kale tepesi bugün belediyenin düzenlediği bir park.",
+      "ids": {
+        "osm": "node/1757257426",
+        "wikidata": "Q93392457"
+      },
       "sources": [
         "Niğde İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
@@ -47,6 +59,10 @@
       "lat": 37.96568,
       "lon": 34.67737,
       "why": "Kalenin güneybatısında, İlhanlı döneminde Niğde valisi Sungur Bey'in 1335 dolaylarında yaptırdığı cami; inşa kitabesi yok. Doğu ve kuzeyde iki ana girişi var; kuzey kapısının özgün ahşap oymalı kanatları yapının en dikkat çeken parçasıdır.",
+      "ids": {
+        "osm": "way/235332098",
+        "wikidata": "Q132134184"
+      },
       "sources": [
         "Niğde İl Kültür ve Turizm Müdürlüğü",
         "T.C. Kültür ve Turizm Bakanlığı",
@@ -81,13 +97,16 @@
       "kind": "muze",
       "lat": 37.96832,
       "lon": 34.67237,
-      "why": "Şehir merkezinde, ilin kazı buluntularının toplandığı müze: Köşk Höyük'ün Neolitik buluntuları, Porsuk kazısından çıkanlar ve Tyana'dan heykel ile mimari parçalar burada sergilenir. Tyana su kemerleri ve Köşk Höyük gezisinden önce görülebilir.",
+      "status": "gecici-kapali",
+      "why": "Şehir merkezinde, ilin kazı buluntularının toplandığı müze: Köşk Höyük'ün Neolitik buluntuları, Porsuk kazısından çıkanlar ve Tyana'dan heykel ile mimari parçalar burada sergilenir. Aralık 2023'ten beri güçlendirme için geçici olarak kapalı. Gitmeden bakılmalı.",
       "sources": [
         "Wikipedia (en)",
         "Niğde İl Kültür ve Turizm Müdürlüğü",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Kültür Varlıkları ve Müzeler Genel Müdürlüğü (kapalı müzeler listesi)",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -99,12 +118,15 @@
       "lat": 37.99834,
       "lon": 34.77202,
       "why": "Gümüşler beldesinde kayaya oyulmuş Bizans manastırı. Kilisesindeki duvar resimleri renklerini iyi korumuştur; Meryem ile çocuk İsa, İsa'nın doğuşu ve tapınağa sunuluşu sahneleri seçilir.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Niğde İl Kültür ve Turizm Müdürlüğü",
         "T.C. Kültür ve Turizm Bakanlığı",
         "Wikipedia (en)",
         "goturkiye.com",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -116,13 +138,16 @@
       "lat": 38.01876,
       "lon": 34.74091,
       "why": "Aktaş beldesinin yaklaşık 8 km kuzeydoğusunda, İstanbul'dan Kilikya'ya giden yol üzerindeki Geç Antik Çağ yerleşimi Andabalis'in kalıntıları. Ana yapı, Konstantin'in annesi Helena'ya adanan kilise; 1996'da başlayan onarımın ardından ziyarete açıldı.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Niğde İl Kültür ve Turizm Müdürlüğü",
         "Türkiye Müzeleri (turkishmuseums.com)",
         "Daily Sabah",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -168,6 +193,10 @@
       "lat": 37.84781,
       "lon": 34.61191,
       "why": "Bahçeli yakınında, Tyana'nın kuzeyindeki Neolitik ve Erken Kalkolitik yerleşim. Sıvanıp boyanmış kafatasları ve ev tabanlarına gömülmüş çocuklar bulundu; buluntular Niğde Müzesi'nde. Ankara Üniversitesi 1981'den beri kazıyor. Gezilebilirliği gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/208067093",
+        "wikidata": "Q1796799"
+      },
       "sources": [
         "Niğde İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
@@ -184,6 +213,10 @@
       "lat": 38.17209,
       "lon": 34.49379,
       "why": "Çiftlik ilçe merkezi yakınında, Neolitik ve Kalkolitik katmanları olan höyük; obsidyen aletler ve bezemeli çanak çömlek bulundu. 2000'den bu yana İstanbul Üniversitesi'nden Erhan Bıçakçı başkanlığında kazılıyor. Alanın gezilebilirliği gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/982231396",
+        "wikidata": "Q2404102"
+      },
       "sources": [
         "Niğde İl Kültür ve Turizm Müdürlüğü",
         "New York Üniversitesi (Tepecik-Çiftlik Projesi)",
@@ -217,6 +250,10 @@
       "lat": 37.403,
       "lon": 34.55801,
       "why": "Bolkar Dağları'nda, Darboğaz üzerinden Meydan Yaylası'nın ilerisinden ulaşılan, 2.600 metreyi aşan yükseklikteki iki göl; Çiniligöl'e Karagöl'den patikayla yürünür. Kışın donar. Yolun son bölümünün durumu gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/28978253",
+        "wikidata": "Q15233611"
+      },
       "sources": [
         "Memurlar.net",
         "Yeni Şafak",
@@ -250,6 +287,10 @@
       "lat": 37.81227,
       "lon": 34.91628,
       "why": "Celaller köyü yakınında, Tunç Çağı'nda kalay cevheri çıkarıldığı düşünülen maden galerileri ve yakınındaki surlu Göltepe yerleşimi. Kazıları Aslıhan Yener yürüttü. Alanın ziyarete açık olup olmadığı gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/12384993365",
+        "wikidata": "Q33268537"
+      },
       "sources": [
         "Niğde İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
@@ -266,6 +307,10 @@
       "lat": 38.0623,
       "lon": 34.09743,
       "why": "Aynı adlı beldenin yanındaki eski volkanik doruğa kurulu Bizans kalesi; zirvenin biçimini izleyen sur duvarı ayakta, içinde başka yapı kalmamış. Köyden uzun bir toprak yol kaleye yaklaşır. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/504155018",
+        "wikidata": "Q131902053"
+      },
       "sources": [
         "Castles.nl",
         "Wikipedia (en)",
@@ -283,6 +328,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Koyun ya da kuzu eti, kuyruk yağı, domates, sivri biber ve sarımsağın tepsiye çiğ olarak kat kat dizilip odun ateşli taş fırında pişirildiği yemek; sıcak pideyle sunulur. 2023'te Niğde Ticaret ve Sanayi Odası adına tescillendi.",
+      "registration": {
+        "no": 1421,
+        "date": "2023-07-25",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Güncel Turizm Araştırmaları Dergisi (2024)",
@@ -298,6 +348,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Bor'a özgü, kemikli kuzu ya da koyun eti, kuyruk yağı ve sivri biberle taş fırında pişirilen et yemeği; birkaç kişilik paylaşılan porsiyonlarla sunulur. 2017'de tescillendi.",
+      "registration": {
+        "no": 317,
+        "date": "2017-12-29",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Güncel Turizm Araştırmaları Dergisi (2024)",
@@ -313,6 +368,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Haşlanan kuzu kellesinden ayrılan yanak, dil ve beynin doğranıp soğan, maydanoz ve baharatla soğuk sunulduğu yemek; ekmek arası ya da porsiyon olarak yenir. 2024'te tescillendi. Gitmeden bakılmalı.",
+      "registration": {
+        "no": 1596,
+        "date": "2024-06-05",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Güncel Turizm Araştırmaları Dergisi (2024)"
@@ -326,6 +386,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Mayalı hamura susam tahini sürülüp sarılarak fırınlanan çörek; şekerli ve sade iki türü var, sıcak ya da soğuk yenir. Ramazanda iftar ve sahur sofralarında yaygındır; 2020'de tescillendi.",
+      "registration": {
+        "no": 583,
+        "date": "2020-10-27",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Habertürk (DHA, 2026)",
@@ -340,6 +405,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Ceviz içli, çok ince açılan hamurun oklavaya sarılıp büzülerek tepsiye dizildiği, tereyağıyla fırınlanıp soğuk şerbet dökülen tatlı; bayram, düğün ve ramazan sofralarında yapılır. 2025'te tescillendi. Gitmeden bakılmalı.",
+      "registration": {
+        "no": 1715,
+        "date": "2025-03-17",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -349,10 +419,15 @@
     {
       "id": "51-nigde-geven-bali",
       "name": "Niğde Geven Balı",
-      "category": "diger",
+      "category": "bal",
       "registered": true,
       "registrationType": "menşe",
       "description": "Niğde kırsalında üretilen, genellikle ağustos ve eylülde hasat edilen, süzme ve petek olarak satılan bal. Niğde Arı Yetiştiricileri Birliği'nin başvurusuyla 12 Aralık 2025'te menşe adıyla tescillendi. Gitmeden bakılmalı.",
+      "registration": {
+        "no": 1800,
+        "date": "2025-12-12",
+        "group": "Bal"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Haberler.com (2025)"
@@ -366,6 +441,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Ulukışla'nın Darboğaz yöresinde yüksek bahçelerde yetişen, haziran sonundan ağustosa dek toplanan kiraz; iri, sert ve çatlamaya dayanıklı meyvesiyle bilinir. 2020'de menşe adıyla tescillendi. Gitmeden bakılmalı.",
+      "registration": {
+        "no": 550,
+        "date": "2020-09-28",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Güncel Turizm Araştırmaları Dergisi (2024)"

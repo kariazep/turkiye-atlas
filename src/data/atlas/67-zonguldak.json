@@ -1,8 +1,15 @@
 {
   "schemaVersion": 2,
   "province": 67,
-  "updatedOn": "2026-12-14",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
+  "whenToGo": "Hava haziran başından eylül sonuna kadar gezmek için ılımandır.",
+  "bestMonths": [
+    6,
+    7,
+    8,
+    9
+  ],
   "places": [
     {
       "id": "67-gokgol-magarasi",
@@ -12,6 +19,10 @@
       "lat": 41.44063,
       "lon": 31.83297,
       "why": "Şehrin güneydoğusunda, Erçek Deresi kıyısındaki 3.350 metrelik mağaranın 875 metresi ışıklandırılmış yürüyüş yolu ve köprülerle gezilir. Sarkıt ve dikitlerin yanında yeraltı deresi ve mercan fosilleri görülür; 2001'den beri ziyarete açık.",
+      "ids": {
+        "osm": "node/4763076034",
+        "wikidata": "Q5626477"
+      },
       "sources": [
         "Zonguldak İl Kültür ve Turizm Müdürlüğü",
         "Gazete Vatan",
@@ -28,12 +39,18 @@
       "lat": 41.44737,
       "lon": 31.81471,
       "why": "Baştarla'da, 2016 sonunda açılan müzede 1840'tan bu yana havzada kullanılan aletler, ocak maketleri ve madenci yaşamına dair belgeler sergilenir. Rehberli Kömür Deneyim Ocağı için gitmeden kayıt koşuluna bakılmalı.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "way/1303447544"
+      },
       "sources": [
         "Zonguldak İl Kültür ve Turizm Müdürlüğü",
         "24 Saat Gazetesi",
         "Küre Ansiklopedi",
         "enuygun",
-        "goturkiye.com"
+        "goturkiye.com",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -41,7 +58,7 @@
       "id": "67-uzun-mehmet-aniti",
       "name": "Uzun Mehmet Anıtı",
       "district": "Merkez",
-      "kind": "diger",
+      "kind": "anit",
       "lat": 41.45639,
       "lon": 31.79861,
       "why": "Şehrin batısında, denizi gören tepede TTK'nın 1973'te diktiği anıt; 1829'da taşkömürünü bulduğu kabul edilen Ereğlili Uzun Mehmet'i bir asker ve bir madenciyle birlikte gösterir. 1983'te eklenen seyir teraslarından kıyı izlenir.",
@@ -77,12 +94,15 @@
       "lat": 41.29211,
       "lon": 31.41424,
       "why": "Antik çağda Akheron Vadisi denen yerdeki yan yana üç oyuk; söylenceye göre Herakles üç başlı Kerberos'u yeraltından buradan çıkardı. Birinde sütunlu, mozaik tabanlı bir erken Hristiyan ibadet yeri vardır; 2001'den beri ışıklandırılmış yolla gezilir.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Zonguldak İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
         "CNN Türk",
         "enuygun",
-        "goturkiye.com"
+        "goturkiye.com",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -94,12 +114,18 @@
       "lat": 41.28211,
       "lon": 31.41665,
       "why": "Yalı Caddesi'ndeki 19. yüzyıl sonu Halil Paşa Konağı 1998'den beri müzedir: Filyos buluntuları, Helenistik, Roma ve Bizans mezar taşları, sikkeler, yöreye özgü elpek bezi ve eski bir Ereğli evi gibi döşenmiş üst kat gezilir. Pazartesi kapalıdır.",
+      "fee": "ucretsiz",
+      "ids": {
+        "osm": "way/232652640",
+        "wikidata": "Q6005169"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı (turkishmuseums.com)",
         "Wikipedia (en)",
         "Zonguldak İl Kültür ve Turizm Müdürlüğü",
         "enuygun",
-        "goturkiye.com"
+        "goturkiye.com",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -143,12 +169,17 @@
       "lat": 41.57089,
       "lon": 32.03174,
       "why": "MÖ 7. yüzyılda Miletoslu göçmenlerin kurduğu kentte 2006'dan beri kazı sürüyor. Karadeniz kıyısında bugüne kalan tek antik tiyatro, Roma hamamı, su kemeri ve kısmen denize gömülü iki liman mendireği görülür; alan yaklaşık 60 hektardır.",
+      "fee": "ucretsiz",
+      "ids": {
+        "osm": "way/375464877"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "İstiklal",
         "Zonguldak İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
-        "enuygun"
+        "enuygun",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -160,6 +191,9 @@
       "lat": 41.57342,
       "lon": 32.03089,
       "why": "Antik Tios'un akropolü olan, denize ve Filyos Çayı'nın ağzına bakan tepedeki kale; Helenistik ve Roma surları, 1261'den sonra kenti tutan Cenevizliler döneminde yeniden kullanıldı. 2003'te onarıldı, girişi ücretsizdir.",
+      "ids": {
+        "osm": "way/225603956"
+      },
       "sources": [
         "enuygun",
         "Küre Ansiklopedi",
@@ -189,7 +223,7 @@
       "id": "67-devrek-bastoncular-carsisi",
       "name": "Devrek Bastoncular Çarşısı",
       "district": "Devrek",
-      "kind": "diger",
+      "kind": "carsi",
       "lat": 41.22528,
       "lon": 31.96028,
       "why": "Devrek'in yüz yılı aşkın bastonculuk geleneğini süren atölye ve dükkânlar burada toplanır; yapımı izlenebilir. Bastonlar çoğunlukla bir yıl kurutulan kızılcık dalından yapılır, sapları yılan ve kuş gibi figürlerle oyulur. Devrek Bastonu 2005'ten beri tescillidir.",
@@ -222,10 +256,15 @@
     {
       "id": "67-caycuma-manda-yogurdu",
       "name": "Çaycuma Manda Yoğurdu",
-      "category": "diger",
+      "category": "peynir",
       "registered": true,
       "registrationType": "menşe",
       "description": "Çaycuma meralarında otlayan Anadolu mandalarının sütü dörtte biri azalana dek kaynatılır, ılıtılıp mayalanır ve satıştan önce bir gün soğutulur. Yağı ve kuru maddesi yüksek, koyu bir yoğurttur.",
+      "registration": {
+        "no": 496,
+        "date": "2020-05-08",
+        "group": "Peynirler ve tereyağı dışında kalan süt ürünleri"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Hürriyet"
@@ -239,6 +278,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Elde açılan elli kadar ince yufkanın arasına bol Devrek cevizi serilir, tereyağı dökülüp kızartılmadan pişirildiği için üstü açık renkli kalır; şerbeti sonra dökülür. Devrek'te yaklaşık iki yüzyıllık bir gelenektir.",
+      "registration": {
+        "no": 515,
+        "date": "2020-07-30",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "İstiklal",
@@ -255,6 +299,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Yerel buğday unuyla yoğrulan hamur ince açılıp ince kabuklu Devrek cevizinden yapılan içle sarılır, bakır tepside helezon biçiminde dizilir; yumurta sarısı ve çörek otu sürülüp fırınlanır. Bayram, nişan ve düğün sofralarının çöreğidir.",
+      "registration": {
+        "no": 516,
+        "date": "2020-07-30",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "yemek.com",
@@ -269,6 +318,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Ereğli'nin güneye bakan yamaçlarında ilaçsız yetiştirilen küçük, yuvarlak, beyaz etli yerel çilek; güneş gören yüzü açık pembe, gerisi krem rengidir. Güçlü kokusuyla bilinir, mayıstan itibaren yaklaşık bir ay elle toplanır; reçel ve şurubu da yapılır.",
+      "registration": {
+        "no": 794,
+        "date": "2021-07-05",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Gazete Vatan",
@@ -283,6 +337,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Devrek'te yabani ya da aşılı olarak yetişen kızılcık; sarıdan kırmızıya dönen ekşi ve kokusuz küçük meyvesi temmuz ortasından ekime dek toplanır. Şurup, marmelat, reçel ve ekşi yapımında kullanılır.",
+      "registration": {
+        "no": 1299,
+        "date": "2022-12-21",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Zonguldak Bülent Ecevit Üniversitesi"
@@ -296,6 +355,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kaynar tuzlu suya mısır unu ve biraz buğday unu katılıp karıştırılarak koyu bir hamur yapılır, kaşıkla parçalanıp tabağa dizilir; üstüne kaymak kavurması, tereyağında keş ya da ceviz konur. Bir zamanlar madenci sofralarının doyurucu yemeğiydi.",
+      "registration": {
+        "no": 1443,
+        "date": "2023-08-07",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Haber7",
@@ -312,6 +376,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "İlkbaharda toplanan yabani zılbıt otunun yaprak ve çiçekleri haşlanıp sıkılır, soğan ve sarımsakla kavrulup isteğe göre kıyma eklenir; sonunda yumurta kırılarak pişirilir ve pul biberle sıcak sunulur.",
+      "registration": {
+        "no": 1444,
+        "date": "2023-08-07",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "NTV"
@@ -321,10 +390,15 @@
     {
       "id": "67-zonguldak-kestane-bali",
       "name": "Zonguldak Kestane Balı",
-      "category": "diger",
+      "category": "bal",
       "registered": true,
       "registrationType": "menşe",
       "description": "İlin kestane ormanlarında yaz aylarında hasat edilen koyu renkli, keskin aromalı bal; Ağustos 2026'da coğrafi işaret aldı. Arıcılar birliği kestane balı diye paketlenecek balda yüksek kestane poleni oranı arıyor.",
+      "registration": {
+        "no": 1889,
+        "date": "2026-08-21",
+        "group": "Bal"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Halk TV",

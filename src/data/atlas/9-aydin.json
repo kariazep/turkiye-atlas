@@ -1,8 +1,15 @@
 {
   "schemaVersion": 2,
   "province": 9,
-  "updatedOn": "2026-12-14",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
+  "whenToGo": "Nisan, mayıs, ekim ve kasım gezmek için ılımandır. Haziran, temmuz, ağustos ve eylül sıcak geçer.",
+  "bestMonths": [
+    4,
+    5,
+    10,
+    11
+  ],
   "places": [
     {
       "id": "9-afrodisias",
@@ -12,13 +19,16 @@
       "lat": 37.7087,
       "lon": 28.72426,
       "why": "Geyre'deki Afrodit kentinin yanındaki ocakların mermeriyle beslenen heykel okulu Roma dünyasında ün kazandı. Yaklaşık 30.000 kişilik stadyum, anıtsal kapı ve girişteki müze görülür; 2017'de UNESCO Dünya Mirası Listesi'ne girdi.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Kültür ve Turizm Bakanlığı (muze.gov.tr)",
         "Wikipedia (en)",
         "Aydın İl Kültür ve Turizm Müdürlüğü",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -30,11 +40,18 @@
       "lat": 37.66107,
       "lon": 27.29689,
       "why": "Güllübahçe'nin üstünde, Mykale yamacına MÖ 4. yüzyılda dik açılı sokak düzeniyle kurulan kent. Büyük İskender'in adadığı Athena Tapınağı, iyi korunmuş tiyatrosu ve küçük bir tiyatroyu andıran meclis binası gezilir.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "way/32255943",
+        "wikidata": "Q142819"
+      },
       "sources": [
         "Wikipedia (en)",
         "Aydın İl Kültür ve Turizm Müdürlüğü",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -46,13 +63,20 @@
       "lat": 37.53192,
       "lon": 27.27961,
       "why": "Balat yakınında, Thales ve Anaksimandros'un yetiştiği İyon kenti; Büyük Menderes'in getirdiği alüvyonla limanı dolup kıyıdan uzaklaştı. Tiyatro, Faustina Hamamı ve 1403 tarihli İlyas Bey Camii görülür; bilet Milet Müzesi'ni de kapsar.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "way/32255827",
+        "wikidata": "Q169460"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı (muze.gov.tr)",
         "Wikipedia (en)",
         "Aydın İl Kültür ve Turizm Müdürlüğü",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -64,13 +88,20 @@
       "lat": 37.38494,
       "lon": 27.25636,
       "why": "Antik çağın önemli kehanet merkezlerinden; çift sıra İon sütunlarıyla çevrili dev tapınak yüzyıllar süren yapımına karşın hiç bitirilemedi. Frizindeki anıtsal Medusa başları ünlüdür; Milet'e kutsal bir yolla bağlanırdı.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "way/183316994",
+        "wikidata": "Q5805723"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı (muze.gov.tr)",
         "Wikipedia (en)",
         "Aydın İl Kültür ve Turizm Müdürlüğü",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -98,6 +129,10 @@
       "lat": 37.71119,
       "lon": 27.21581,
       "why": "Güzelçamlı'da, millî parkın girişine yakın, içi soğuk ve berrak suyla dolu küçük mağara. Söylenceye göre Zeus, kardeşi Poseidon'un öfkesinden burada saklandı; dağdan gelen tatlı su denizden sızan suyla karışır.",
+      "ids": {
+        "osm": "node/1920922126",
+        "wikidata": "Q20988330"
+      },
       "sources": [
         "Kuşadası Belediyesi",
         "NTV",
@@ -114,6 +149,10 @@
       "lat": 37.86357,
       "lon": 27.24768,
       "why": "Kuşadası'nın simgesi sayılan adacıktaki kale; ilk yapısı 13-14. yüzyıl Cenevizlilerine, sonraki surları Osmanlı dönemine dayanır. 1950'lerde yapılan yaklaşık 50 metrelik yolla karaya bağlandı.",
+      "ids": {
+        "osm": "way/740168986",
+        "wikidata": "Q126915860"
+      },
       "sources": [
         "Wikipedia (en)",
         "goturkiye.com",
@@ -130,11 +169,18 @@
       "lat": 37.90312,
       "lon": 28.14565,
       "why": "Malgaç Dağı eteğinde, bir dere yatağının üstünü 100 metre boyunca örten tünel biçimli köprü üzerine kurulu kent. Yaklaşık 12.000 kişilik tiyatrosu ve Efes'tekinden sonra en iyi korunmuş sayılan antik kütüphanesi vardır; Strabon burada okudu.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "node/1482502689",
+        "wikidata": "Q1779332"
+      },
       "sources": [
         "Wikipedia (en)",
         "Aydın İl Kültür ve Turizm Müdürlüğü",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -146,12 +192,18 @@
       "lat": 37.84981,
       "lon": 27.5229,
       "why": "Ortaklar yakınındaki kentin en ünlü yapısı, Prieneli Hermogenes'in tasarladığı Artemis Leukophryene Tapınağı'dır. 1984'ten beri süren kazılarla tiyatro, stadyum ve agoralar açığa çıkarıldı; bulguların bir kısmı Berlin ve Paris'te.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "way/183275603"
+      },
       "sources": [
         "Wikipedia (en)",
         "Aydın İl Kültür ve Turizm Müdürlüğü",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -163,11 +215,17 @@
       "lat": 37.55913,
       "lon": 27.82508,
       "why": "Karpuzlu'ya tepeden bakan Karya kenti; sürgündeki Kraliçe Ada'nın MÖ 334'te Büyük İskender'i karşıladığı yer. Büyük ölçüde ayakta kalmış çarşı binası, yaklaşık 5.000 kişilik tiyatro ve su kemeri görülür.",
+      "fee": "ucretsiz",
+      "ids": {
+        "osm": "way/117330810",
+        "wikidata": "Q1848789"
+      },
       "sources": [
         "Wikipedia (en)",
         "Aydın İl Kültür ve Turizm Müdürlüğü",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -179,12 +237,18 @@
       "lat": 37.5943,
       "lon": 27.9847,
       "why": "Çine'nin yaklaşık 8 km batısında, Doğanyurt köyünün yanındaki Karya kenti; adının Karca at ve zafer sözcüklerinden geldiği düşünülür. Meclis binası ve tiyatro kalıntıları görülür.",
+      "fee": "ucretsiz",
+      "ids": {
+        "osm": "way/116960340",
+        "wikidata": "Q778224"
+      },
       "sources": [
         "Wikipedia (en)",
         "Aydın İl Kültür ve Turizm Müdürlüğü",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -196,6 +260,10 @@
       "lat": 37.85322,
       "lon": 27.83975,
       "why": "Aydın merkezinde, Cihanoğulları ailesinden Abdülaziz Efendi'nin 1756-57'de yaptırdığı cami; Osmanlı barokunun parlak örneklerinden sayılır. Medrese odaları, şadırvan, türbe-sebil ve çeşmeyle bir külliye oluşturur.",
+      "ids": {
+        "osm": "way/1315211060",
+        "wikidata": "Q132134445"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Wikipedia (en)",
@@ -212,13 +280,21 @@
       "kind": "muze",
       "lat": 37.84693,
       "lon": 27.86281,
-      "why": "2012'de açılan binada Tralleis, Magnesia, Alabanda ve Nysa kazılarının buluntuları sergilenir; 29 Roma imparatorunun gümüş sikkelerini içeren Kızıldere Definesi öne çıkar. Aralık 2026'da bakım için kapalıydı; gitmeden açık olup olmadığına bakılmalı.",
+      "why": "2012'de açılan binada Tralleis, Magnesia, Alabanda ve Nysa kazılarının buluntuları sergilenir; 29 Roma imparatorunun gümüş sikkelerini içeren Kızıldere Definesi öne çıkar. Bakımdan sonra Aralık 2026'da yeniden açıldı.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "way/517638951",
+        "wikidata": "Q20988313"
+      },
       "sources": [
         "Wikipedia (en)",
         "Türkiye Müzeleri (turkishmuseums.com)",
         "Aydın İl Kültür ve Turizm Müdürlüğü",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Yeni Asır"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -263,6 +339,14 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Büyük Menderes havzasında yetişen Sarılop çeşidi incir; olgunlaşınca kendiliğinden düşen meyve güneşte kurutulur, kabuğu kehribar sarısı, içi koyu pembedir. Taze ve kuru yenir; AB'de de korumalı menşe adıdır.",
+      "registration": {
+        "no": 90,
+        "date": "2007-08-20",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
+      "badges": [
+        "ab-tescil"
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -277,6 +361,14 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Nazilli, Köşk, Sultanhisar, Bozdoğan ve Yenipazar'ın dağ köylerinde yetişen, ince ve parlak kahverengi kabuklu, kolay soyulan kestane. Ekim sonu ile kasım arasında toplanır; haşlanır, közlenir, kestane şekerinde kullanılır.",
+      "registration": {
+        "no": 180,
+        "date": "2013-12-30",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
+      "badges": [
+        "ab-tescil"
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -287,10 +379,18 @@
     {
       "id": "9-aydin-memecik-zeytinyagi",
       "name": "Aydın Memecik Zeytinyağı",
-      "category": "diger",
+      "category": "kiler",
       "registered": true,
       "registrationType": "menşe",
       "description": "Memecik zeytininden, çoğunlukla soğuk sıkımla elde edilen meyvemsi zeytinyağı; belirgin acılığı ve boğazda bıraktığı yakıcılıkla tanınır. Yağlık zeytin kasım-aralıkta toplanır; 2024'te AB'de de menşe adı aldı.",
+      "registration": {
+        "no": 535,
+        "date": "2020-09-17",
+        "group": "Tereyağı dâhil katı ve sıvı yağlar"
+      },
+      "badges": [
+        "ab-tescil"
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -305,6 +405,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Denizden yaklaşık 120 km içerideki Kuyucak'ta yetişen Washington Navel portakalı; kalınca kabuğu sayesinde sulu ve aromatik kalır. Kasım sonundan aralık ortasına dek elle toplanır.",
+      "registration": {
+        "no": 1487,
+        "date": "2023-10-18",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -319,6 +424,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Elle yoğrulan hamurdan, odunlu taş fırında birkaç dakikada pişirilen kalın kenarlı pide; kıymalı ve yumurtalı peynirli olanları kayık biçimli, kıymalı yuvarlağına Nazilli gülü denir. Tahinli olanı tatlı olarak yenir.",
+      "registration": {
+        "no": 594,
+        "date": "2020-11-18",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -334,6 +444,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Havada çevrilerek açılan hamurla odunlu taş fırında yapılan pide; yumurtalı peynirli ve tahinli olanları üzerine manda kaymağı konarak sunulur, kıymalı olanına tereyağı sürülür.",
+      "registration": {
+        "no": 1651,
+        "date": "2024-10-23",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -350,6 +465,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Zeytin ya da şeftali odunuyla ısıtılan taş fırında pişen uzun, oval pide; kıymalı, peynirli ve tahinli çeşitleri kapalı ya da kesik biçimde yapılır, fırından çıkınca tereyağı sürülür.",
+      "registration": {
+        "no": 1637,
+        "date": "2024-09-05",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -365,6 +485,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "İçine taş fırında kavrulmuş kıyma ile maydanozlu, yumurtalı çökelek karışımı konan, kalın kenarlı oval pide; meşe odunlu taş fırında pişer, kenarlarına eritilmiş tereyağı sürülüp dilimlenerek sıcak sunulur.",
+      "registration": {
+        "no": 1248,
+        "date": "2022-10-31",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -380,6 +505,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Hamuru çok ince açılan Karacasu pidesi kuşbaşılı, kıymalı, yumurtalı ya da kaşarlı yapılır ve fırında pişirilir.",
+      "registration": {
+        "no": 536,
+        "date": "2020-09-17",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "NTV",
@@ -394,6 +524,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Çine meralarında beslenen genç erkek sığırın döş ya da kol etinden, yalnızca hayvanın kendi yağı, soğan, tuz ve kimyonla yoğrulan küçük köfte; alevsiz kor üzerinde birkaç dakikada pişirilir, baharat ayrıca verilir.",
+      "registration": {
+        "no": 397,
+        "date": "2018-11-29",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -409,6 +544,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Haşlanıp zeytinyağında kızartılan köy tavuğu, salçalı domates sosunda koruk ekşisiyle pişirilir ve dinlendirildikten sonra sıcak sunulur. Ekşisi yöredeki yediveren üzümünün korukundan yapılır.",
+      "registration": {
+        "no": 607,
+        "date": "2020-11-23",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -423,6 +563,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Efeler'in Dalama mahallesinde süt kuzusu ya da oğlağın, saatlerce odunla ısıtılan taş kuyu tandırda ağzı kapatılarak yaklaşık bir buçuk saat pişirilmesiyle yapılır; sos ve baharat konmaz, tandır pidesi üzerinde sunulur.",
+      "registration": {
+        "no": 225,
+        "date": "2017-11-01",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -443,6 +588,9 @@
         "9-nazilli-pidesi"
       ],
       "why": "Nazilli pidesi için en çok anılan pidecilerden; Nazilli gülü denen yuvarlak kıymalı pide ve tahinli pide için öneriliyor.",
+      "ids": {
+        "osm": "node/5511452821"
+      },
       "sources": [
         "yemek.com",
         "YouTube: Ayaküstü Lezzetler",

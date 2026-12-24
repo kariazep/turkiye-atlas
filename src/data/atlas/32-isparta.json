@@ -1,8 +1,15 @@
 {
   "schemaVersion": 2,
   "province": 32,
-  "updatedOn": "2026-12-14",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
+  "whenToGo": "Mayıs, haziran, eylül ve ekim gezmek için ılımandır. Temmuz ve ağustos sıcak geçer.",
+  "bestMonths": [
+    5,
+    6,
+    9,
+    10
+  ],
   "places": [
     {
       "id": "32-pisidia-antiokheia",
@@ -12,13 +19,16 @@
       "lat": 38.30432,
       "lon": 31.1906,
       "why": "Yalvaç'ın hemen kuzeydoğusundaki tepede, MÖ 3. yüzyılda Selevkoslar döneminde kurulan kentin Augustus Tapınağı, tiyatrosu, su kemerleri ve Aziz Pavlus'un vaaz verdiği kabul edilen kilise kalıntıları gezilir; Hristiyan hacıların uğrak yeridir.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Küre Ansiklopedi",
         "goturkiye.com",
         "Biz Evde Yokuz",
         "Tatil Budur",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -47,6 +57,10 @@
       "lat": 37.87607,
       "lon": 30.85308,
       "why": "Göle uzanan yarımadanın girişindeki kalenin iç ve dış bölümleri ile üzerine ev yapılmış surları görülür; yapım tarihi kesin bilinmiyor, bugünkü kalıntıların Bizans dönemine ait olduğu düşünülür.",
+      "ids": {
+        "osm": "node/9766455960",
+        "wikidata": "Q66686334"
+      },
       "sources": [
         "Tatil Budur",
         "goturkiye.com",
@@ -64,6 +78,10 @@
       "lat": 37.87489,
       "lon": 30.85064,
       "why": "Hamitoğlu Dündar Bey'in 1301'de medreseye çevirdiği yapının taç kapısı II. Keyhüsrev dönemi bir handan gelir; bugün içi çarşı olarak kullanılır. Hemen yanındaki Hızır Bey Camii ile birlikte gezilir.",
+      "ids": {
+        "osm": "relation/5545486",
+        "wikidata": "Q66622443"
+      },
       "sources": [
         "Wikipedia (en)",
         "Biz Evde Yokuz",
@@ -81,6 +99,9 @@
       "lat": 37.77232,
       "lon": 30.75169,
       "why": "Şehir merkezine yaklaşık 26 km uzaklıktaki merkezde pistler 1.650 ile 2.150 metre arasında uzanır; sezon genellikle aralıktan nisana sürer. Teleferik ve telesiyejlerin yanında yazın yürüyüş ve yamaç paraşütü yapılır.",
+      "ids": {
+        "osm": "way/1475538765"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı",
         "Yolcu360",
@@ -98,6 +119,9 @@
       "lat": 37.46344,
       "lon": 30.90999,
       "why": "Sütçüler yolundan sapınca ulaşılan kanyonda çam ve çınar gölgesinde yürüyüş yolu, soğuk pınar ve piknik alanları vardır; adını kaya üzerindeki antik yazıttan alır. En uygun dönem nisan-ekim arasıdır.",
+      "ids": {
+        "osm": "node/7383511685"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı",
         "Biz Evde Yokuz",
@@ -115,6 +139,10 @@
       "lat": 37.81191,
       "lon": 31.08457,
       "why": "Aksu'nun yaklaşık 2 km kuzeydoğusundaki mağaraya tarihî Roma köprüsünden geçilerek girilir; yaklaşık 760 metrelik yatay bölümü ışıklandırılmış yürüyüş yoluyla gezilir. Roma döneminden beri kutsal yer olarak kullanıldığı biliniyor.",
+      "ids": {
+        "osm": "node/1347867493",
+        "wikidata": "Q61076964"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı",
         "Karar",
@@ -133,6 +161,10 @@
       "lat": 37.5728,
       "lon": 30.98406,
       "why": "Sağrak köyü yakınındaki dağ yamacında, Roma döneminde parlayan kentin tapınakları, forumu, bazilikası ve küçük tiyatrosu oldukça iyi korunmuş durumda; kalabalıktan uzak bir ören yeridir.",
+      "ids": {
+        "osm": "node/2427988663",
+        "wikidata": "Q346649"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Biz Evde Yokuz",
@@ -217,6 +249,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Haşlanıp didiklenen et, nohut ve soğanla katman katman pişirilen, üzerine tereyağı eklenen pirinç pilavı; Isparta düğünlerinde bahçelerde büyük kazanlarda yapılır.",
+      "registration": {
+        "no": 355,
+        "date": "2018-05-30",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "yemek.com",
@@ -232,6 +269,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kemikli kuzu eti bütün soğanla Üyüllü kaynak suyunda odun ateşinde saatlerce haşlanır; bir gün dinlendirilmiş pide dilimleri sıcak suyla ıslatılıp üzerine et ve karabiber konarak banak tabağında sunulur.",
+      "registration": {
+        "no": 327,
+        "date": "2018-02-15",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -247,6 +289,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "İnce açılan yufkanın yarısına satırla kıyılmış koyun eti ve soğan konup yarım ay biçiminde kapatılır, sacda pişirilir. İçin suyu pişerken kenardan sızdığı için bu adı alır.",
+      "registration": {
+        "no": 1247,
+        "date": "2022-10-28",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -260,6 +307,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Mayasız hamur açılıp tahin, yağ ve haşlanmış patatesle sarılır, kıvrılıp yumurta ve susam ya da çörek otuyla odun ateşli taş fırında pişirilir; çayla yenir.",
+      "registration": {
+        "no": 487,
+        "date": "2020-02-27",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "yemek.com",
@@ -274,6 +326,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "İnce hamur, ufalanmış kuru yufka, ceviz ve üzüm pekmeziyle doldurulup muska biçiminde kapatılır, kızartılıp soğuk şerbete atılır.",
+      "registration": {
+        "no": 1098,
+        "date": "2022-05-05",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -288,6 +345,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Senirkent bağlarında yetişen mor-siyah dimrit üzümü; ağustos sonu ile eylül başında toplanır, sofralık yenir ve şıra ile pekmez yapımında kullanılır.",
+      "registration": {
+        "no": 1030,
+        "date": "2022-02-10",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -297,10 +359,15 @@
     {
       "id": "32-senirkent-uzum-pekmezi",
       "name": "Senirkent Üzüm Pekmezi",
-      "category": "diger",
+      "category": "kiler",
       "registered": true,
       "registrationType": "mahreç",
       "description": "Yalnızca Senirkent dimrit üzümünün şırasından yapılır; ekşiliği gidermek için şıraya pekmez toprağı katılıp kaynatılır, çökeltisi ayrıldıktan sonra koyulaşana dek pişirilir.",
+      "registration": {
+        "no": 1051,
+        "date": "2022-03-17",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -314,6 +381,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Starking, Golden, Granny Smith gibi çeşitlerden oluşan, sapından ucuna doğru incelen uzunca elma; uç kısmındaki beş belirgin çıkıntı ayırt edici özelliğidir. Hasat ağustos sonundan kasım ortasına sürer.",
+      "registration": {
+        "no": 1431,
+        "date": "2023-08-02",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -323,10 +395,15 @@
     {
       "id": "32-isparta-gul-suyu",
       "name": "Isparta Gül Suyu",
-      "category": "diger",
+      "category": "kiler",
       "registered": true,
       "registrationType": "menşe",
       "description": "Sabah erken saatlerde elle toplanan yağ gülü (Rosa damascena) yapraklarının damıtılmasıyla, gül yağı ayrıldıktan sonra kalan renksiz ve hafif kokulu su; tatlılarda ve şerbetlerde de kullanılır.",
+      "registration": {
+        "no": 899,
+        "date": "2021-09-20",
+        "group": "Diğer ürünler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -404,6 +481,9 @@
         "32-isparta-firin-kebabi"
       ],
       "why": "Hükûmet Meydanı yanındaki Kebapçılar Arastası'nda; rehberlerde Isparta usulü fırın kebabı ve kuzu şiş için öneriliyor. 2026 tarihli bir yemek rehberinde de yer alıyor.",
+      "ids": {
+        "osm": "node/12844181845"
+      },
       "sources": [
         "yemek.com",
         "enuygun",

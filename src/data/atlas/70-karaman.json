@@ -1,8 +1,15 @@
 {
   "schemaVersion": 2,
   "province": 70,
-  "updatedOn": "2026-12-21",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
+  "whenToGo": "Mayıs, haziran, eylül ve ekim gezmek için ılımandır. Temmuz ve ağustos sıcak geçer.",
+  "bestMonths": [
+    5,
+    6,
+    9,
+    10
+  ],
   "places": [
     {
       "id": "70-karaman-kalesi",
@@ -12,6 +19,10 @@
       "lat": 37.18203,
       "lon": 33.20616,
       "why": "Şehir merkezinde, Bronz Çağı'ndan Bizans'a izler taşıyan bir höyüğün üstündeki iç kale; 11. yüzyıl sonu ile 12. yüzyıl başında yapıldığı düşünülüyor. Selçuklu ve Karamanoğulları döneminde yenilendi, Osmanlılar 1460'larda onardı. Dört yuvarlak, beş dört köşeli burcu var.",
+      "ids": {
+        "osm": "relation/2344934",
+        "wikidata": "Q14623443"
+      },
       "sources": [
         "Karaman İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
@@ -29,6 +40,10 @@
       "lat": 37.18285,
       "lon": 33.21151,
       "why": "Karamanoğlu Alâeddin Bey'in eşi, I. Murad'ın kızı Nefise Sultan'ın 1381-1382'de yaptırdığı medrese; kitabede mimar olarak Hoca Ahmed oğlu Nûman geçer. Mermer taçkapısı geometrik, bitkisel bezeme ve yazı kuşaklarıyla işlenmiş; revaklı avluyu öğrenci odaları çevreler.",
+      "ids": {
+        "osm": "way/1350635300",
+        "wikidata": "Q6018254"
+      },
       "sources": [
         "Karaman İl Kültür ve Turizm Müdürlüğü",
         "TDV İslâm Ansiklopedisi",
@@ -64,6 +79,10 @@
       "lat": 37.1825,
       "lon": 33.22036,
       "why": "Kirişçi Mahallesi'nde cami, türbe ve hazireden oluşan, 14. yüzyıla tarihlenen külliye. Türbedeki dört sandukanın Yunus Emre, şeyhi Taptuk Emre ve Yunus'un iki çocuğuna ait olduğuna inanılır; Yunus Emre'ye mezar atfedilen birçok yerden biridir. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/658653249",
+        "wikidata": "Q132134423"
+      },
       "sources": [
         "T.C. Kültür ve Turizm Bakanlığı",
         "OpenStreetMap",
@@ -79,6 +98,9 @@
       "lat": 37.43844,
       "lon": 33.16743,
       "why": "Karaman'ın kuzeyinde, sönmüş Karadağ volkanının yamaçlarında Madenşehri, Üçkuyu ve Değle köyleri çevresinde elliye yakın Bizans kilisesinin kalıntıları. Gertrude Bell 1905-1907'de belgeledi; o günden bu yana taşları sökülerek çok yıprandı, bugün çoğu yıkık.",
+      "ids": {
+        "osm": "way/244499577"
+      },
       "sources": [
         "Karaman İl Kültür ve Turizm Müdürlüğü",
         "T.C. Kültür ve Turizm Bakanlığı",
@@ -129,6 +151,9 @@
       "lat": 37.0872,
       "lon": 33.66338,
       "why": "Taşkale'nin yaklaşık 9 km güneyinde, İncesu Deresi vadisinin doğu yamacındaki 1.356 m uzunluğunda mağara; sarkıt, dikit ve traverten havuzları var. Aydınlatma ve yürüyüş yolunu MTA yaptı, 2013'ten beri ziyarete açık. 1992'den beri birinci derece doğal sit.",
+      "ids": {
+        "osm": "node/5555860821"
+      },
       "sources": [
         "Karaman İl Kültür ve Turizm Müdürlüğü",
         "Küre Ansiklopedi",
@@ -146,6 +171,10 @@
       "lat": 36.63901,
       "lon": 32.88785,
       "why": "Ermenek'in Çınarlı Mahallesi'nde, Karamanoğlu Bedreddin Mahmud Bey'in oğlu Emir Musa Bey'in 1339'da yaptırdığı, beyliğin ilk büyük medresesi. Revaklı açık avlusu ve güney eyvanı var; eyvanın sağındaki odada Musa Bey ve ailesinin mezarları bulunur.",
+      "ids": {
+        "osm": "way/993683702",
+        "wikidata": "Q131741411"
+      },
       "sources": [
         "Karaman İl Kültür ve Turizm Müdürlüğü",
         "T.C. Kültür ve Turizm Bakanlığı",
@@ -164,6 +193,10 @@
       "lat": 36.64141,
       "lon": 32.89025,
       "why": "Ermenek'in eski çarşısında, kitabesine göre 1302-1303'te Karamanoğulları döneminde yapılan cami; şehrin en eski ve en büyük Karamanoğlu yapılarından. Yaklaşık yedi yüzyıldır ibadete açık, taş ve ahşap işçiliği korunuyor.",
+      "ids": {
+        "osm": "way/1214603184",
+        "wikidata": "Q97947288"
+      },
       "sources": [
         "T.C. Kültür ve Turizm Bakanlığı",
         "Wikipedia (en)",
@@ -177,10 +210,13 @@
       "id": "70-zeyve-pazari",
       "name": "Zeyve Pazarı",
       "district": "Ermenek",
-      "kind": "diger",
+      "kind": "carsi",
       "lat": 36.49379,
       "lon": 32.94084,
       "why": "Ermenek'te İkizçınar ile Yaylapazarı köyleri arasında, dere kenarında tescilli yaşlı çınarların altında kurulan açık hava pazarı. Çevre köylüler sebze, meyve, pekmez ve el işi satar; tarihî su değirmenleri de var. Hangi gün ve aylarda kurulduğu gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/4930981142"
+      },
       "sources": [
         "Karaman İl Kültür ve Turizm Müdürlüğü",
         "NTV (Anadolu Ajansı)",
@@ -212,6 +248,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kaymak köpürene dek ısıtılır, un katılıp pembeleşene kadar kavrulur; koyu karışım tabağa yayılıp üstüne petek balı konur. Karadağ eteğindeki Kılbasan'la anılır; ilde unlu, sütlü ve şerbetli fırın türü de yapılır.",
+      "registration": {
+        "no": 1419,
+        "date": "2023-07-25",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -228,6 +269,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Ayrancı'nın Divle (Üçharman) köyünde koyun ve keçi sütünden yapılan tulum peyniri; deri tulumlara basılıp 36 m derinlikteki obruk mağarasında aylarca olgunlaştırılır. Mağara yıl boyu yaklaşık 4 °C'de kalır.",
+      "registration": {
+        "no": 270,
+        "date": "2017-12-08",
+        "group": "Peynirler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -244,6 +290,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Pişirilmeyen bir bulgur yemeği: ince bulgur rendelenmiş domates, kuru soğan ve maydanozla yoğrulur, dövülmüş ceviz, fesleğen ve tuz katılıp suyla açılır. Haşlanmış asma yaprağı ya da lahanayla hemen yenir.",
+      "registration": {
+        "no": 1506,
+        "date": "2023-11-27",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -258,6 +309,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Tahin ve üzüm pekmeziyle, şeker katılmadan yapılan helva; içine çöven suyu girer. Ermenek'te birkaç küçük üretici yapar, düğün ve bayramlarda ikram edilir. Gitmeden bakılmalı.",
+      "registration": {
+        "no": 1223,
+        "date": "2022-09-14",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -272,6 +328,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Karaman tipi bulgur nohut, domates ve biberle et suyunda pişirilir, üstüne tereyağı ve salçayla kavrulmuş kuzu eti konur. Sacda odun ateşinde pişen ince şebit ekmeğine sarılıp ayranla yenir; düğün, bayram ve yağmur dualarında yapılır.",
+      "registration": {
+        "no": 1464,
+        "date": "2023-09-07",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -286,6 +347,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Adını Yollarbaşı köyünün eski adı İlisıra'dan alır: şeritli soyulup dilimlenen patlıcanın arasına kıyma, iri bulgur, domates ve maydanoz harcı konur, salçalı tereyağlı suda pişirilir; sarımsaklı süzme yoğurtla sunulur.",
+      "registration": {
+        "no": 1457,
+        "date": "2023-08-23",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -295,10 +361,15 @@
     {
       "id": "70-basyayla-karin-kaymagi",
       "name": "Başyayla Karın Kaymağı",
-      "category": "diger",
+      "category": "peynir",
       "registered": true,
       "registrationType": "mahreç",
       "description": "Başyayla'da inek sütünden alınan kaymak, keçi karnına (işkembesine) basılıp yaklaşık altı ay olgunlaştırılır. Yerel üreticiler küçük ölçekte yapar.",
+      "registration": {
+        "no": 1333,
+        "date": "2023-02-07",
+        "group": "Peynirler ve tereyağı dışında kalan süt ürünleri"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Gıda Dergisi (Turkal ve ark., 2026)"
@@ -312,6 +383,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Un, maya, tuz ve sudan yoğrulan hamur mayalanınca 20-25 cm'lik ince yuvarlaklar halinde açılır, kızgın sacda bir-üç dakikada pişer; ortası kabarıp iner. Daha çok kahvaltıda, sıcak ya da soğuk yenir.",
+      "registration": {
+        "no": 1517,
+        "date": "2024-01-08",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -325,6 +401,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Mayalı hamur tahin ve eritilmiş tereyağıyla sıvanıp rulo yapılır, sarmal disk biçiminde açılır, isteğe göre ceviz katılır; taş fırında odun ateşinde yaklaşık beş dakika pişer. 25-30 cm çapında, kabuğu çıtır, içi liflidir.",
+      "registration": {
+        "no": 1518,
+        "date": "2024-01-09",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"

@@ -1,8 +1,14 @@
 {
   "schemaVersion": 2,
   "province": 46,
-  "updatedOn": "2026-12-14",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
+  "whenToGo": "Nisan, mayıs ve ekim gezmek için ılımandır. Haziran, temmuz, ağustos ve eylül sıcak geçer.",
+  "bestMonths": [
+    4,
+    5,
+    10
+  ],
   "places": [
     {
       "id": "46-kahramanmaras-kalesi",
@@ -12,6 +18,10 @@
       "lat": 37.58698,
       "lon": 36.92542,
       "why": "Şehir merkezindeki höyüğün üstüne kurulu, kuzey-güney yaklaşık 150 m uzunluğundaki kale Milli Mücadele'deki Bayrak Olayı ile anılır. 2023 depremlerinde hasar gördü; onarımı bitince Eylül 2026'da yeniden ziyarete açıldı.",
+      "ids": {
+        "osm": "way/183209238",
+        "wikidata": "Q6044520"
+      },
       "sources": [
         "Gazete Vatan (AA)",
         "Hürriyet Daily News",
@@ -30,6 +40,10 @@
       "lat": 37.58452,
       "lon": 36.92705,
       "why": "Dulkadiroğulları döneminde 1442-1454 arasında yapılan, 1500'lerde genişletilen cami 2023 depremlerinde ağır hasar gördü. Yaklaşık 1,5 yıllık onarımın ardından 16 Mart 2026'da yeniden ibadete açıldı.",
+      "ids": {
+        "osm": "way/304881768",
+        "wikidata": "Q48843322"
+      },
       "sources": [
         "NTV",
         "DHA",
@@ -47,11 +61,14 @@
       "lat": 37.573889,
       "lon": 36.926111,
       "why": "Depremde hasar görüp geçici olarak kapanan müze, 2025'te yenilenmiş sergisiyle açıldı. Yedi salonda fil fosilleri, Direkli Mağarası'nın birebir canlandırması, Gurgum Krallığı eserleri ve Germanicia mozaikleri görülür.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Hürriyet Daily News",
         "Kültür ve Turizm Bakanlığı (Kahramanmaraş broşürü, 2025)",
         "goturkiye.com",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -81,6 +98,9 @@
       "lat": 37.74467,
       "lon": 36.79143,
       "why": "Şehre yaklaşık 20 km uzaklıktaki Bulutoğlu'nda, gölün yaklaşık 160 m üstündeki kayalığa yapılan cam zeminli terastan Menzelet Baraj Gölü ve Güredil Kalesi izlenir. 2025 Ramazan Bayramı'nda üç günde yaklaşık 50 bin kişi geldi.",
+      "ids": {
+        "osm": "node/13137738266"
+      },
       "sources": [
         "NTV",
         "Türkiye Today",
@@ -113,6 +133,9 @@
       "lat": 37.56662,
       "lon": 36.58385,
       "why": "Şehir merkezine yaklaşık 50 km uzaklıktaki çam, göknar, meşe ve sedir ormanlarıyla kaplı yayla yürüyüş, kamp ve piknik için gidilir. Bungalov evler, kır lokantası ve çadır-karavan alanı vardır; kışın kar etkinlikleri yapılır.",
+      "ids": {
+        "osm": "node/4418360891"
+      },
       "sources": [
         "NTV",
         "CNN Türk",
@@ -162,6 +185,9 @@
       "lat": 38.18342,
       "lon": 37.21749,
       "why": "Ceyhan Nehri'nin kaynağı sayılan Pınarbaşı'nda Nurhak dağlarının eteğinden çıkan sular bir gölet oluşturur. Çevresindeki geniş yeşil alan piknik ve akşam gezintisi için kullanılır; sonbaharda renklenir.",
+      "ids": {
+        "osm": "way/321959948"
+      },
       "sources": [
         "Timeturk",
         "Kültür ve Turizm Bakanlığı (Kahramanmaraş broşürü, 2025)",
@@ -178,6 +204,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Yöredeki dağ bitkileriyle beslenen keçilerin sütü, salep ve şekerle yapılan, dövülerek kıvam verilen dondurma. Parlak beyaz, hafif çiğnenen, esnek ve geç eriyen bir dokusu vardır; Osmanlı dönemindeki karsambaç adlı buzlu tatlıdan türediği anlatılır.",
+      "registration": {
+        "no": 344,
+        "date": "2018-04-18",
+        "group": "Dondurmalar ve yenilebilir buzlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Kahramanmaraş Büyükşehir Belediyesi (coğrafi işaretli ürünler bülteni, 2026)",
@@ -191,10 +222,15 @@
     {
       "id": "46-maras-biberi",
       "name": "Maraş Biberi",
-      "category": "diger",
+      "category": "kiler",
       "registered": true,
       "registrationType": "menşe",
       "description": "İnce etli, ince kabuklu, konik yöre biberinin kurutulup işlenmesiyle yapılır: öğütülüp yağlanan toz biber, tuz ve yağla tavlanan pul biber ve fermente edilip koyulaşan isot. Yöre yemeklerinin üstüne kızdırılıp dökülür.",
+      "registration": {
+        "no": 43,
+        "date": "2003-01-08",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Kahramanmaraş Büyükşehir Belediyesi (coğrafi işaretli ürünler bülteni, 2026)",
@@ -210,6 +246,14 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Pişirilen buğday dövmesine yoğurt ve kekik katılıp ince tabakalar hâlinde kurutulmasıyla yapılır; isteğe göre çörek otu ve cevizle zenginleşir. Çorbası yapılır, kurusu çerez gibi kırılarak yenir. AB'de de tescillidir.",
+      "registration": {
+        "no": 154,
+        "date": "2012-02-23",
+        "group": "Yemekler ve çorbalar"
+      },
+      "badges": [
+        "ab-tescil"
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Kahramanmaraş Büyükşehir Belediyesi (coğrafi işaretli ürünler bülteni, 2026)",
@@ -221,10 +265,18 @@
     {
       "id": "46-caglayancerit-cevizi",
       "name": "Çağlayancerit Cevizi",
-      "category": "diger",
+      "category": "kuruyemis",
       "registered": true,
       "registrationType": "menşe",
       "description": "Çağlayancerit'in yüksek kesimlerinde yetişen, iri, açık sarı içli, yağı bol ve kolay kırılan ceviz. Ağaç yaklaşık yedi yaşında meyve vermeye başlar. 2023'te AB'de de coğrafi işaret aldı.",
+      "registration": {
+        "no": 175,
+        "date": "2013-07-30",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
+      "badges": [
+        "ab-tescil"
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Kahramanmaraş Büyükşehir Belediyesi (coğrafi işaretli ürünler bülteni, 2026)",
@@ -239,6 +291,14 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Çörek otlu hamurun yivli merdaneyle çok ince açılıp meşe odunu yanan taş fırında pişirildiği, en fazla 15 cm çaplı gevrek çörek. Ramazan Bayramı'nın vazgeçilmez ikramıdır, pastanelerde de satılır.",
+      "registration": {
+        "no": 361,
+        "date": "2018-06-13",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
+      "badges": [
+        "ab-tescil"
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Kahramanmaraş Büyükşehir Belediyesi (coğrafi işaretli ürünler bülteni, 2026)",
@@ -253,6 +313,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kuzu eti (özellikle kaburga), domates, yeşil biber ve sarımsağın tepside yan yana dizilip taş fırında kısa sürede pişirildiği yemek; lavaş ve ayranla yenir. Tuz ve karabiber dışında baharat kullanılmaz.",
+      "registration": {
+        "no": 1250,
+        "date": "2022-11-04",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Kahramanmaraş Büyükşehir Belediyesi (coğrafi işaretli ürünler bülteni, 2026)",
@@ -269,6 +334,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kelle ve paça etiyle pişirilen çorbaya sumak ekşisi akıtı ile sarımsak katılır, üstüne kızdırılmış Maraş biberi dökülür. Bakır kaplarda sıcak servis edilir, her gün taze yapılır.",
+      "registration": {
+        "no": 945,
+        "date": "2021-11-05",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Kahramanmaraş Büyükşehir Belediyesi (coğrafi işaretli ürünler bülteni, 2026)",
@@ -285,6 +355,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Mercimek, buğday dövmesi ve nohutla pişen, mevsimine göre pancar ya da patlıcan eklenen, sumak ekşisiyle ekşitilen çorba. Üstüne yağda kavrulmuş sarımsak, nane ve pul biber dökülür.",
+      "registration": {
+        "no": 1387,
+        "date": "2023-06-15",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Kahramanmaraş Büyükşehir Belediyesi (coğrafi işaretli ürünler bülteni, 2026)",
@@ -300,6 +375,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Yağlı kuzu but ya da dana sırt eti, domates, yeşil biber ve Afşin Koçovası sarımsağıyla fırında pişirilen tava; soğan ve baharat girmez. Tırnaklı pide ve ayranla, doğrudan tavasından yenir.",
+      "registration": {
+        "no": 1570,
+        "date": "2024-04-17",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Kahramanmaraş Büyükşehir Belediyesi (coğrafi işaretli ürünler bülteni, 2026)"
@@ -313,6 +393,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Andırın'da yabani pancar denen bitkinin ince kıyılıp yoğurt, su ve yarma ya da nohut unuyla en az 10 saat mayalandırıldıktan sonra odun ateşinde saatlerce pişirilmesiyle yapılır. Soğuk, sarımsakla yenir.",
+      "registration": {
+        "no": 172,
+        "date": "2013-04-25",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Kahramanmaraş Büyükşehir Belediyesi (coğrafi işaretli ürünler bülteni, 2026)",
@@ -327,6 +412,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Üzüm suyu, nişasta ve unla kaynatılıp ince bezlere yayılarak kurutulan bastık şeritlerinin, öğütülmüş ceviz ya da fıstıkla üçgen biçiminde sarılıp baskıda bekletilmesiyle yapılan kuru tatlı.",
+      "registration": {
+        "no": 1335,
+        "date": "2023-02-07",
+        "group": "Çikolata, şekerleme ve türevi ürünler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Kahramanmaraş Büyükşehir Belediyesi (coğrafi işaretli ürünler bülteni, 2026)",
@@ -337,10 +427,15 @@
     {
       "id": "46-maras-sumak-eksisi-akiti",
       "name": "Maraş Sumak Ekşisi Akıtı",
-      "category": "diger",
+      "category": "kiler",
       "registered": true,
       "registrationType": "mahreç",
       "description": "Dağlarda kendiliğinden yetişen sumak meyvelerinin suyunun çıkarılıp güneşte koyulaştırılmasıyla yaz sonunda yapılan ekşi. Ekşili çorba, dolma ve kelle paçaya tat verir.",
+      "registration": {
+        "no": 343,
+        "date": "2018-04-13",
+        "group": "Yiyecekler için çeşni / lezzet vericiler, soslar ve tuz"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Kahramanmaraş Büyükşehir Belediyesi (coğrafi işaretli ürünler bülteni, 2026)",
@@ -355,6 +450,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Çoğunlukla inek ve koyun sütünün karışımından yapılan, haşlanıp tuzlandıktan sonra bezlerde kelle biçimi verilip salamurada olgunlaştırılan sert ya da yarı sert peynir; katkı maddesi kullanılmaz.",
+      "registration": {
+        "no": 1500,
+        "date": "2023-11-22",
+        "group": "Peynirler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Kahramanmaraş Büyükşehir Belediyesi (coğrafi işaretli ürünler bülteni, 2026)"
@@ -368,6 +468,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Bağ bozumundan kalan üzümlerin ezilip ot kaplı bez torbalardan süzülmesi ve birkaç gün güneşte koyulaştırılmasıyla yapılan mayhoş şerbet; katkı ve aroma eklenmez, serin yerde bir yıl saklanır.",
+      "registration": {
+        "no": 1079,
+        "date": "2022-04-15",
+        "group": "Alkolsüz içecekler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Kahramanmaraş Büyükşehir Belediyesi (coğrafi işaretli ürünler bülteni, 2026)",

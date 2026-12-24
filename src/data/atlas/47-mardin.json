@@ -1,8 +1,13 @@
 {
   "schemaVersion": 2,
   "province": 47,
-  "updatedOn": "2026-12-14",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
+  "whenToGo": "Mayıs ve ekim gezmek için ılımandır. Haziran, temmuz, ağustos ve eylül sıcak geçer.",
+  "bestMonths": [
+    5,
+    10
+  ],
   "places": [
     {
       "id": "47-zinciriye-medresesi",
@@ -30,6 +35,10 @@
       "lat": 37.30762,
       "lon": 40.71998,
       "why": "Artuklu döneminde başlanıp Akkoyunlu Sultan Kasım zamanında 15. yüzyılda bitirilen medresenin avlusundaki havuz ve su yolu, yaygın anlatıya göre doğumdan ölüme insan ömrünü simgeler. 2020'den beri Mardin Artuklu Üniversitesi'nin bazı dersleri de burada yapılıyor.",
+      "ids": {
+        "osm": "relation/5694256",
+        "wikidata": "Q6051874"
+      },
       "sources": [
         "Mardin İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
@@ -49,6 +58,10 @@
       "lat": 37.31266,
       "lon": 40.7393,
       "why": "Eski çarşının içindeki 12. yüzyıl Artuklu camisinin minare kaidesinde 1176 tarihli kitabe bulunur; dilimli kubbesi şehrin simgelerindendir. Bugünkü tek minare 1888-1889'da yeniden yapıldı; cami ibadete açıktır.",
+      "ids": {
+        "osm": "way/377249224",
+        "wikidata": "Q65220334"
+      },
       "sources": [
         "Mardin İl Kültür ve Turizm Müdürlüğü",
         "Archnet",
@@ -102,13 +115,20 @@
       "lat": 37.31378,
       "lon": 40.73463,
       "why": "1895'te Süryani Katolik Patrikhanesi olarak yapılan üç katlı taş binada 2000'den beri açık olan müzede bölge kazılarının buluntuları, mozaikler ve Kızıltepe'nin Sürekli köyünde bulunan 9-14. yüzyıl altın ve gümüş eşyası sergilenir.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "node/11980754538",
+        "wikidata": "Q28136311"
+      },
       "sources": [
         "Mardin İl Kültür ve Turizm Müdürlüğü",
         "Küre Ansiklopedi",
         "goturkiye.com",
         "OpenStreetMap",
         "Wikidata",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -154,13 +174,15 @@
       "lat": 37.18141,
       "lon": 40.95362,
       "why": "Doğu Roma İmparatoru Anastasius'un 6. yüzyıl başında Sasanilere karşı garnizon kenti olarak kurdurduğu Dara'da kayaya oyulmuş nekropol, halkın zindan dediği dev sarnıç, yaklaşık 4 km'lik surlar ve çarşı kalıntıları görülür. Kazılar sürüyor; giriş ücretsiz.",
+      "fee": "ucretsiz",
       "sources": [
         "Mardin İl Kültür ve Turizm Müdürlüğü",
         "Türkiye Müzeleri (turkishmuseums.com)",
         "goturkiye.com",
         "OpenStreetMap",
         "Wikidata",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -209,6 +231,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Bir yaşından küçük kuzunun kaburgası pirinç, kuyruk yağı, baharat ve isteğe göre badem ya da fıstıkla doldurulup dikilir; kısık ateşte saatlerce haşlandıktan sonra fırında kızarana dek pişirilir. Bayram ve düğün sofralarının başyemeğidir.",
+      "registration": {
+        "no": 123,
+        "date": "2009-12-23",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -224,6 +251,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "İnce bulgur ve etle yoğrulan kabuğun içine kavrulmuş kıyma, soğan ve iç yağı konup elle kapatılan içli köfte. Mardin'de çoğunlukla haşlanarak sunulur; kızartılanı Irok adıyla ayrıca tescillidir.",
+      "registration": {
+        "no": 121,
+        "date": "2009-12-23",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -240,6 +272,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Mardin bulguru, kuyruk yağı ve etle hazırlanan hamura kıymalı iç konup hafif yassı yuvarlak biçim verilen, yağda kızartılan içli köfte; sıcak, isteğe göre yoğurt ya da ayranla yenir.",
+      "registration": {
+        "no": 1473,
+        "date": "2023-09-25",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Türk Hava Yolları blogu",
@@ -255,6 +292,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Hamur yuvarlakları kuzu kıyması, soğan, maydanoz, salça ve baharatla doldurulup yarım ay biçiminde kapatılır; sacda ya da taş tabanlı fırında iki yüzü kızarana dek pişirilir.",
+      "registration": {
+        "no": 120,
+        "date": "2009-12-23",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -271,6 +313,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Temizlenip kare parçalara kesilen kuzu işkembesi pirinç, kuşbaşı kuzu eti, kuyruk yağı, sarımsak ve baharatla doldurulup dikilir, sonra suda haşlanır; sıcak ya da soğuk yenir.",
+      "registration": {
+        "no": 122,
+        "date": "2009-12-23",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -285,6 +332,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Yağlı kuzu eti kurutulmuş erik ve küçük soğanlarla pişirilip üzüm pekmezi ve şekerle tatlandırılan ekşi-tatlı et yemeği; Osmanlı saray mutfağıyla ilişkilendirilir.",
+      "registration": {
+        "no": 1627,
+        "date": "2024-08-08",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -301,6 +353,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kuyruk yağı serilen tencereye kuzu eti, taze soğan ve papaz eriği kat kat dizilip karıştırılmadan kısık ateşte yaklaşık iki saat pişirilir. Ekşimsi tadını veren erik yemeğe adını da verir.",
+      "registration": {
+        "no": 1429,
+        "date": "2023-07-28",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -316,6 +373,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kuşbaşı kuzu eti ve taze soğan kısık ateşte pişirilip et yumuşayınca haşlanmış çağla (taze yeşil badem) eklenen, üzerine limon sıkılarak sunulan bahar yemeği.",
+      "registration": {
+        "no": 1430,
+        "date": "2023-07-28",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -330,6 +392,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Dana kaburga ve kuzu eti kuyruk yağıyla doğranıp tuz ve yeşil biberle yoğrulur, ince yassı şişlere dizilir ve alevsiz odun közünde pişirilir; lavaş, sumaklı soğan ve közlenmiş sebzeyle sunulur.",
+      "registration": {
+        "no": 1538,
+        "date": "2024-02-08",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -344,6 +411,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Üzüm pekmezi, un, şeker, tarçın ve yenibaharın koyulaşana dek pişirilip soğutulmasıyla yapılan, üzerine ceviz konan muhallebi kıvamında kış tatlısı.",
+      "registration": {
+        "no": 1543,
+        "date": "2024-02-19",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -358,6 +430,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kavrulmuş iri badem içlerinin dönen kazanda kırkı aşkın kez sıcak şeker şurubuyla kaplanmasıyla yapılan parlak, çıtır badem şekeri; çoğunlukla mavi rengiyle bilinir ve hediyelik alınır.",
+      "registration": {
+        "no": 124,
+        "date": "2009-12-23",
+        "group": "Çikolata, şekerleme ve türevi ürünler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -374,6 +451,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Un, tereyağı, şeker ve süte çörek otu, mahlep, rezene ve tarçın gibi baharatlar katılarak yapılan halka biçimli çörek; bayram, Noel, Paskalya, nişan, düğün ve vaftiz gibi özel günlerde pişirilir.",
+      "registration": {
+        "no": 776,
+        "date": "2021-05-28",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -397,6 +479,9 @@
         "47-kibe"
       ],
       "why": "Eski Mardin'de ana cadde üzerindeki tarihî konakta hizmet veren lokanta; 2025-2026 tarihli rehberlerde kaburga dolması, haşlanmış içli köfte ve kibe gibi yöresel yemekleriyle öneriliyor.",
+      "ids": {
+        "osm": "node/4898005721"
+      },
       "sources": [
         "yemek.com",
         "oggusto",
@@ -418,6 +503,9 @@
         "47-harire"
       ],
       "why": "Eski Mardin'deki lokanta alluciye, harire ve önceden sipariş edilen (en az dört kişilik) kaburga dolmasıyla 2025-2026 tarihli rehberlerde anılıyor.",
+      "ids": {
+        "osm": "node/4450738389"
+      },
       "sources": [
         "yemek.com",
         "oggusto",
@@ -437,6 +525,9 @@
         "47-mardin-kebabi"
       ],
       "why": "Yeni şehirdeki dükkân, sade, acılı, fıstıklı, cevizli ve sarımsaklı çeşitleriyle Mardin kebabı için 2025-2026 tarihli rehberlerde öneriliyor.",
+      "ids": {
+        "osm": "node/8648589017"
+      },
       "sources": [
         "oggusto",
         "enuygun",
@@ -499,6 +590,9 @@
         "47-kaburga-dolmasi"
       ],
       "why": "Midyat'ın Estel bölgesindeki lokanta sembusek, Mardin kebabı, içli köfte ve kaburga dolması için 2026 tarihli rehberlerde öneriliyor.",
+      "ids": {
+        "osm": "node/4398917894"
+      },
       "sources": [
         "yemek.com",
         "oggusto",

@@ -1,8 +1,17 @@
 {
   "schemaVersion": 2,
   "province": 54,
-  "updatedOn": "2026-12-21",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
+  "whenToGo": "Hava mayıs başından ekim sonuna kadar gezmek için ılımandır.",
+  "bestMonths": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
   "places": [
     {
       "id": "54-justinianus-koprusu",
@@ -30,6 +39,10 @@
       "lat": 40.77903,
       "lon": 30.40043,
       "why": "Kent merkezinde, Orhan Gazi dönemine bağlanan cami ile yanındaki tarihî Uzunçarşı arastası. Cami 1967 ve 1999 depremlerinde hasar gördü, birkaç kez onarıldı; son kapsamlı onarımın ardından 2020'de yeniden ibadete açıldı.",
+      "ids": {
+        "osm": "way/155248585",
+        "wikidata": "Q21523718"
+      },
       "sources": [
         "Sakarya Büyükşehir Belediyesi",
         "Küre Ansiklopedi",
@@ -47,10 +60,12 @@
       "lat": 40.77389,
       "lon": 30.40167,
       "why": "Mustafa Kemal'in 1922'de annesiyle buluştuğu evde kurulan arkeoloji ve etnografya müzesi. Tarih öncesinden Roma ve Bizans dönemine uzanan buluntularla Osmanlı dönemi silahları, bakır kaplar ve mühürler sergilenir.",
+      "fee": "ucretsiz",
       "sources": [
         "Sakarya Büyükşehir Belediyesi",
         "Wikipedia (en)",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -78,6 +93,10 @@
       "lat": 40.89064,
       "lon": 30.43625,
       "why": "Harmantepe'de, Sakarya Nehri'nin batı yakasındaki küçük bir tepede, Bizans'ın doğu sınırını korumak için 12. yüzyıl dolaylarında yapılan kale. Yerel taşla örülmüş surları ve kuleleri vardır. Restorasyon çalışması sürüyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/471559737",
+        "wikidata": "Q20474472"
+      },
       "sources": [
         "Sakarya Büyükşehir Belediyesi",
         "Küre Ansiklopedi",
@@ -127,6 +146,10 @@
       "lat": 40.69221,
       "lon": 30.26926,
       "why": "Kanuni dönemi sadrazamı Rüstem Paşa adına 16. yüzyılın ortasında kurulan külliyenin camisi; külliye bütünüyle günümüze ulaşmadı. Hasar gören cami 1730'larda yeniden yapıldı. Yakınında külliye hamamının kalıntısı bulunur.",
+      "ids": {
+        "osm": "way/1084007747",
+        "wikidata": "Q132134228"
+      },
       "sources": [
         "Sakarya Büyükşehir Belediyesi",
         "Anadolu Ajansı",
@@ -144,12 +167,16 @@
       "lat": 40.39664,
       "lon": 30.4933,
       "why": "Osmanlı döneminden kalma ahşap evleri ve konaklarıyla korunmuş ilçe merkezi; evler taş döşeli dar sokaklar boyunca sıralanır. Tarihî çarşıda el yapımı ahşap kaşık ve taraklar satılır; kaşıkçılık yörenin bilinen el sanatıdır.",
+      "badges": [
+        "turizm-koyu"
+      ],
       "sources": [
         "Sakarya Büyükşehir Belediyesi",
         "Wikipedia (en)",
         "Daily Sabah",
         "Küre Ansiklopedi",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "UN Tourism (Best Tourism Villages)"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -300,6 +327,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Dana kıymasıyla yapılan küçük ızgara köftelerin, kemik suyu ile pul biberli yağdan hazırlanan sosa batırılıp ızgarada kızartılan bayat kara fırın ekmeği üzerinde verildiği yemek. Yanında közlenmiş domates ve biber, çoğu zaman piyaz yenir. 2013'te tescillendi.",
+      "registration": {
+        "no": 167,
+        "date": "2013-01-08",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -318,6 +350,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Aşurelik buğdayın tavuk suyunda pişirilip didiklenmiş tavukla dövülerek koyulaştırıldığı keşkek; üzerine sütün kaymağından elde edilen kızdırılmış süt yağı (dartı) ve biberli tereyağı dökülür. Düğün ve bayramlarda pişirilir. 2013'te tescillendi. Gitmeden bakılmalı.",
+      "registration": {
+        "no": 168,
+        "date": "2013-01-08",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -332,6 +369,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Adapazarı beyaz kestane kabağından kesilen dilimlerin şekerle yaklaşık bir gün bekletilip karanfille kısa süre pişirildiği tatlı; tahin, kaymak ya da cevizle verilir. 2021'de tescillendi.",
+      "registration": {
+        "no": 747,
+        "date": "2021-05-03",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -349,6 +391,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Tam yağlı inek sütünün mayalanıp pıhtısının pişirildiği, sıcak peynir altı suyunda yumuşatılıp yoğrularak biçimlendirildiği yarı sert peynir; kuru tuzlanıp olgunlaştırılır, içi beyazdır. Abhaz (Abaza) topluluğunun peynir geleneğine dayanır. 2021'de tescillendi.",
+      "registration": {
+        "no": 746,
+        "date": "2021-05-03",
+        "group": "Peynirler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -364,6 +411,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Geyve ve çevresindeki bahçelerde yetişen sarı, sulu ayva; sonbaharda elle toplanır, tazesi yenir ve önemli bir bölümü yurt dışına satılır. 2020'de tescillendi.",
+      "registration": {
+        "no": 500,
+        "date": "2020-06-17",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "TRT Haber",
@@ -374,10 +426,15 @@
     {
       "id": "54-kocaali-camdagi-kestane-bali",
       "name": "Kocaali Çamdağı Kestane Balı",
-      "category": "diger",
+      "category": "bal",
       "registered": true,
       "registrationType": "menşe",
       "description": "Kocaali ile Hendek arasındaki, yaklaşık 900 m yükseklikteki Çam Dağı'nda kestane çiçeklerinden üretilen bal. Kovanlar haziranda hazırlanır, bal temmuzda süzülmeye başlar. 2022'de tescillendi.",
+      "registration": {
+        "no": 1218,
+        "date": "2022-09-12",
+        "group": "Bal"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Anadolu Ajansı",
@@ -392,6 +449,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kaynarca köylerinde el değirmeninde ince öğütülen darının süt ve şekerle sütlaç gibi pişirildiği tatlı; bayramlarda, düğünlerde ve kına gecelerinde yapılır. 2023'te tescillendi. Gitmeden bakılmalı.",
+      "registration": {
+        "no": 1472,
+        "date": "2023-09-25",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Anadolu Ajansı"
@@ -401,10 +463,15 @@
     {
       "id": "54-karapurcek-cennet-hurmasi-pekmezi",
       "name": "Karapürçek Cennet Hurması Pekmezi",
-      "category": "diger",
+      "category": "kiler",
       "registered": true,
       "registrationType": "mahreç",
       "description": "Karapürçek bahçelerinde dalında olgunlaşan cennet hurmasının (Trabzon hurması) büyük kazanlarda kaynatılarak koyulaştırıldığı pekmez; daha çok kış aylarında geleneksel yöntemle yapılır. 2023'te tescillendi. Gitmeden bakılmalı.",
+      "registration": {
+        "no": 1354,
+        "date": "2023-05-08",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Anadolu Ajansı"

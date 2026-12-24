@@ -1,8 +1,19 @@
 {
   "schemaVersion": 2,
   "province": 3,
-  "updatedOn": "2026-12-14",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
+  "whenToGo": "Hava mayıs başından eylül sonuna kadar gezmek için ılımandır. Mayısta sık sık yağmur yağar; kış soğuk geçer.",
+  "bestMonths": [
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "badges": [
+    "gastronomi-sehri"
+  ],
   "places": [
     {
       "id": "3-afyonkarahisar-kalesi",
@@ -12,6 +23,10 @@
       "lat": 38.75673,
       "lon": 30.53167,
       "why": "Şehrin ortasında yaklaşık 226 metre yükselen volkanik kayanın tepesindeki kale Hitit çağından beri kullanılır; Selçuklularla Karahisar adını aldı. Basamaklarla çıkılan zirvede sarnıç ve sur kalıntıları vardır; gitmeden açık olup olmadığına bakılmalı.",
+      "ids": {
+        "osm": "way/1081351248",
+        "wikidata": "Q1014726"
+      },
       "sources": [
         "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Afyonkarahisar tanıtımı (2026)",
         "Wikipedia (en)",
@@ -29,6 +44,10 @@
       "lat": 38.75504,
       "lon": 30.52957,
       "why": "Nusretüddin Hasan Bey'in 1272-1277 arasında yaptırdığı Selçuklu camisinin düz ahşap tavanı, başlıkları birbirinden farklı 40 ahşap direğe oturur. 2023'te Anadolu'nun ahşap direkli camileri arasında UNESCO Dünya Mirası Listesi'ne girdi.",
+      "ids": {
+        "osm": "way/310906499",
+        "wikidata": "Q54860576"
+      },
       "sources": [
         "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Afyonkarahisar tanıtımı (2026)",
         "TRT Haber",
@@ -78,13 +97,20 @@
       "lat": 38.78653,
       "lon": 30.47317,
       "why": "Eski arkeoloji müzesinin yerini alan beş katlı yeni bina 2023'te açıldı. Taş Devri'nden Bizans'a uzanan eserler arasında Çavdarlı'da bulunan Roma dönemi heykel grubu ve Dinar'dan Apameia lahdi öne çıkar; ikinci katta Mevlevilik bölümü vardır.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "way/1370713107",
+        "wikidata": "Q6034872"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "NTV",
         "Daily Sabah",
         "goturkiye.com",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -193,6 +219,9 @@
       "lat": 38.07095,
       "lon": 30.17692,
       "why": "Dinar'ın içinde kayaların dibinden çıkan kaynak Büyük Menderes'in ana kaynağı sayılır; Karakuyu Gölü'nün yer altına süzülen suyunun burada yeniden çıktığı anlatılır. Gölet ve şelaleli park Marsyas söylencesiyle anılır.",
+      "ids": {
+        "osm": "node/4692937690"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "CNN Türk",
@@ -205,10 +234,15 @@
     {
       "id": "3-afyon-kaymagi",
       "name": "Afyon Kaymağı",
-      "category": "diger",
+      "category": "peynir",
       "registered": true,
       "registrationType": "menşe",
       "description": "Ağırlıklı olarak manda sütünün ısıtılıp uzun süre soğumaya bırakılmasıyla yüzeyde toplanan kalın, parlak beyaz ve yağlı kaymak. Kahvaltıda balla yenir; ekmek kadayıfı ve kaymaklı lokumun temel malzemesidir.",
+      "registration": {
+        "no": 115,
+        "date": "2009-07-10",
+        "group": "Peynirler ve tereyağı dışında kalan süt ürünleri"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -221,10 +255,18 @@
     {
       "id": "3-afyon-sucugu",
       "name": "Afyon Sucuğu",
-      "category": "diger",
+      "category": "et-balik",
       "registered": true,
       "registrationType": "mahreç",
       "description": "En az yüzde 15'i manda eti olan dana ve manda etine kırmızı biber, kimyon, karabiber, sarımsak ve yenibahar katılıp bağırsağa doldurulan, kangal ya da düz biçimli kurutulmuş sucuk. 2025'te AB'de de coğrafi işaret olarak tescillendi.",
+      "registration": {
+        "no": 74,
+        "date": "2005-08-02",
+        "group": "İşlenmiş ve işlenmemiş et ürünleri"
+      },
+      "badges": [
+        "ab-tescil"
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -241,6 +283,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Şeker, mısır nişastası ve suyun saatlerce pişirilip mermer üzerinde dinlendirilmesiyle yapılan lokum; Afyon'a özgü türleri hamura katılan Afyon kaymağıyla bilinir. Sade, sarma ve fıstık, ceviz ya da haşhaş dolgulu çeşitleri vardır.",
+      "registration": {
+        "no": 655,
+        "date": "2021-01-25",
+        "group": "Çikolata, şekerleme ve türevi ürünler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -257,6 +304,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Şerbete yatırılarak yumuşatılan ekmek kadayıfının üzerine kalın bir dilim Afyon kaymağı konarak sunulan tatlı; Çay vişnesiyle yapılan vişneli çeşidi de yaygındır.",
+      "registration": {
+        "no": 473,
+        "date": "2019-12-11",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Turkish Airlines Blog",
@@ -272,6 +324,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "İnce açılan hamura harç yayılıp rulo biçiminde bükülerek tepside pişirilen börek. Kaynaklar kıymalı, mercimekli ve haşhaşlı çeşitlerini anlatıyor; sabah çayının yanında yenir.",
+      "registration": {
+        "no": 741,
+        "date": "2021-04-29",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -288,6 +345,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Ekşi mayalı hamura haşlanmış patates katılarak yapılan, 1,5-2 kilogramlık iri somunlar hâlinde odun ateşli taş fırında uzun süre pişirilen köy ekmeği.",
+      "registration": {
+        "no": 371,
+        "date": "2018-07-30",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -298,10 +360,15 @@
     {
       "id": "3-afyonkarahisar-manda-yogurdu",
       "name": "Afyonkarahisar Manda Yoğurdu",
-      "category": "diger",
+      "category": "peynir",
       "registered": true,
       "registrationType": "menşe",
       "description": "Kaymağı alınmış Anadolu mandası sütünün mayalanmasıyla yapılan porselen beyazı, koyu ve hafif ekşi yoğurt; yalnızca il sınırları içinde üretilebilir.",
+      "registration": {
+        "no": 808,
+        "date": "2021-07-27",
+        "group": "Peynirler ve tereyağı dışında kalan süt ürünleri"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -315,6 +382,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Buğday, kemikli et ve nohudun toprak çömlekte, ateşi sönmeye bırakılan taş fırında bir gece boyunca pişirilip sabah dövülerek kıvamlandığı keşkek; Şuhut'ta kahvaltıda yenir, erken tükenebilir.",
+      "registration": {
+        "no": 399,
+        "date": "2018-12-11",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Turkish Airlines Blog",
@@ -329,6 +401,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Çok ince açılan hamura sarı haşhaş ezmesi ve yağ sürülüp katlanarak sacda pişirilen katmer; sıcak yenir ve kahvaltı sofralarında sık bulunur.",
+      "registration": {
+        "no": 1267,
+        "date": "2022-12-01",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -344,6 +421,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kemiksiz dana incik soğan ve baharatla kapaklı kapta saatlerce pişirilir; suyuna batırılmış tırnak pidesinin üzerinde, közlenmiş domates ve biberle sunulur. Düğün ve nişan sofralarının yemeğidir.",
+      "registration": {
+        "no": 1736,
+        "date": "2025-05-07",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -358,6 +440,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Çay ilçesinde, yörenin karasal iklimi ve farklı bir anaç kullanımıyla yetiştirilen vişne; temmuz ve ağustosta hasat edilir, taze ya da işlenmiş satılır ve vişneli ekmek kadayıfında kullanılır.",
+      "registration": {
+        "no": 91,
+        "date": "2007-09-10",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -412,6 +499,9 @@
         "3-afyon-kaymakli-ekmek-kadayifi"
       ],
       "why": "Yeni Saraçlar Çarşısı'ndaki lokanta tandır ve uzun pişen kuzu yemekleriyle anılıyor, kaymaklı ekmek kadayıfı da sunuyor; 2025 ve 2026 rehberlerinde yer aldı.",
+      "ids": {
+        "osm": "node/13715906001"
+      },
       "sources": [
         "yemek.com",
         "Oggusto",

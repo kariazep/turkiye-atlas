@@ -1,0 +1,23 @@
+{
+  "sources": ["UN Tourism (Best Tourism Villages)", "Kula-Salihli Jeoparkı", "UNESCO", "UNESCO Yaratıcı Şehirler Ağı"],
+  "readOn": "2026-12-24",
+  "note": "Turizm köyü: seçilen köylerden atlasta kendi kaydı olanlar. Jeopark: jeoparkın kendi jeosit listesinde adı geçen kayıtlar ve ili. Gastronomi şehri: ağın gastronomi alanındaki iller.",
+  "rows": [
+    {"id": "7-kekova-simena", "set": {"badges": ["turizm-koyu"]}, "sources": ["UN Tourism (Best Tourism Villages)"]},
+    {"id": "35-birgi-cakiraga-konagi", "set": {"badges": ["turizm-koyu"]}, "sources": ["UN Tourism (Best Tourism Villages)"]},
+    {"id": "35-sirince", "set": {"badges": ["turizm-koyu"]}, "sources": ["UN Tourism (Best Tourism Villages)"]},
+    {"id": "48-akyaka-azmak", "set": {"badges": ["turizm-koyu"]}, "sources": ["UN Tourism (Best Tourism Villages)"]},
+    {"id": "50-mustafapasa-sinasos", "set": {"badges": ["turizm-koyu"]}, "sources": ["UN Tourism (Best Tourism Villages)"]},
+    {"id": "54-tarakli-tarihi-evleri-ve-carsisi", "set": {"badges": ["turizm-koyu"]}, "sources": ["UN Tourism (Best Tourism Villages)"]},
+    {"id": "45-kula-salihli-jeoparki", "set": {"badges": ["jeopark"]}, "sources": ["UNESCO", "Kula-Salihli Jeoparkı"]},
+    {"id": "45-kula-peribacalari", "set": {"badges": ["jeopark"]}, "sources": ["Kula-Salihli Jeoparkı"]},
+    {"id": "45-kula-tarihi-evleri", "set": {"badges": ["jeopark"]}, "sources": ["Kula-Salihli Jeoparkı"]},
+    {"id": "45-sardes-antik-kenti", "set": {"badges": ["jeopark"]}, "sources": ["Kula-Salihli Jeoparkı"]},
+    {"id": "45-sardes-artemis-tapinagi", "set": {"badges": ["jeopark"]}, "sources": ["Kula-Salihli Jeoparkı"]},
+    {"id": "45-bin-tepe-tumulusleri", "set": {"badges": ["jeopark"]}, "sources": ["Kula-Salihli Jeoparkı"]},
+    {"province": 3, "set": {"badges": ["gastronomi-sehri"]}, "sources": ["UNESCO Yaratıcı Şehirler Ağı"]},
+    {"province": 27, "set": {"badges": ["gastronomi-sehri"]}, "sources": ["UNESCO Yaratıcı Şehirler Ağı"]},
+    {"province": 31, "set": {"badges": ["gastronomi-sehri"]}, "sources": ["UNESCO Yaratıcı Şehirler Ağı"]},
+    {"province": 45, "set": {"badges": ["jeopark"]}, "sources": ["UNESCO"]}
+  ]
+}

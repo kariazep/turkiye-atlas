@@ -1,8 +1,15 @@
 {
   "schemaVersion": 2,
   "province": 69,
-  "updatedOn": "2026-12-14",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
+  "whenToGo": "Hava haziran başından eylül sonuna kadar gezmek için ılımandır. Kış soğuk geçer.",
+  "bestMonths": [
+    6,
+    7,
+    8,
+    9
+  ],
   "places": [
     {
       "id": "69-bayburt-kalesi",
@@ -12,6 +19,10 @@
       "lat": 40.26345,
       "lon": 40.22979,
       "why": "Şehrin kuzeyinde Çoruh'a bakan sarp kayalıktaki kale, Karadeniz'i İran'a bağlayan eski ticaret yolunu denetler. Çift sıra surları 2 km'yi aşar; 1828'de Rus ordusunca büyük ölçüde yıkıldı, 1980'lerden beri parça parça onarılıyor.",
+      "ids": {
+        "osm": "node/1296256638",
+        "wikidata": "Q6042116"
+      },
       "sources": [
         "Bayburt İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
@@ -31,6 +42,10 @@
       "lat": 40.38571,
       "lon": 40.56627,
       "why": "Şehre yaklaşık 45 km uzaklıktaki Bayraktar (eski adı Baksı) köyünde, Çoruh Vadisi'ne bakan tepede 2010'da açılan müze çağdaş sanatı, halk resmini ve yöresel el sanatlarını bir araya getirir; 2014'te Avrupa Konseyi Müze Ödülü'nü aldı.",
+      "ids": {
+        "osm": "way/643162671",
+        "wikidata": "Q4849566"
+      },
       "sources": [
         "Bayburt İl Kültür ve Turizm Müdürlüğü",
         "memurlar.net",
@@ -82,6 +97,10 @@
       "lat": 40.26101,
       "lon": 40.22521,
       "why": "Şehir merkezindeki 13. yüzyıl Selçuklu camisi dikine nefli plandadır. 1970'te özgün planına göre yeniden yapıldı; turkuaz ve siyah çini mozaikli minaresi, mihrap önü kubbesi ve iki taş çerçeveli kapısı eski hâlini korur.",
+      "ids": {
+        "osm": "way/142870654",
+        "wikidata": "Q61072521"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "goturkiye.com",
@@ -174,6 +193,10 @@
       "lat": 40.02978,
       "lon": 40.4526,
       "why": "1916'da Osmanlı ordusunun Rus ilerleyişine karşı aylarca direndiği Kop Dağı'nı koruyan park 2016'da kuruldu; alanının yarıdan fazlası Bayburt'ta. Bayburt-Erzurum yolundaki 1963 yapımı Kop Şehitliği anıtı da buradadır.",
+      "ids": {
+        "osm": "way/813899004",
+        "wikidata": "Q56280876"
+      },
       "sources": [
         "Wikipedia (en)",
         "Bayburt İl Kültür ve Turizm Müdürlüğü",
@@ -191,6 +214,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Taze lor, yumurta, kaymak, haşlanmış bulgur ve taze soğan karışımının pazı ya da evelik yaprağına sarılıp fırında pişirilmesiyle yapılan, üstüne eritilmiş tereyağı dökülerek sıcak sunulan kış yemeği.",
+      "registration": {
+        "no": 292,
+        "date": "2017-12-25",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Bayburt İl Kültür ve Turizm Müdürlüğü",
@@ -206,6 +234,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kavrulup ince öğütülmüş buğday unu olan kavutun tereyağında kavrulması, ardından kavurma eti, su ve tuzla kısa süre kaynatılmasıyla yapılan sıcak çorba.",
+      "registration": {
+        "no": 499,
+        "date": "2020-06-08",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Bayburt İl Kültür ve Turizm Müdürlüğü",
@@ -220,6 +253,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kuşburnu suyuna haşlanmış buğday, un bulamacı, kuru kayısı, incir, erik, kuru üzüm ve şeker katılarak koyulaştırılan, soğuk ve üstüne fındık ya da ceviz serpilerek yenen tatlı; bayram ve düğünlerde bolca yapılır.",
+      "registration": {
+        "no": 338,
+        "date": "2018-03-29",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Bayburt İl Kültür ve Turizm Müdürlüğü",
@@ -236,6 +274,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Mayalı, sütlü ve tereyağlı hamurun açılıp yalnızca tereyağında kavrulmuş unla doldurulduğu, rulo yapılıp kıvrılarak bastırıldıktan sonra yumurta sarısı sürülüp fırında kızartılan çörek.",
+      "registration": {
+        "no": 498,
+        "date": "2020-06-08",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Bayburt İl Kültür ve Turizm Müdürlüğü",
@@ -252,6 +295,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "İnce açılan yufka katları arasına kavrulmuş fındık serpilip tereyağıyla fırınlanan, çıkınca üzerine sütlü şerbet dökülen tatlı börek.",
+      "registration": {
+        "no": 647,
+        "date": "2021-01-11",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Bayburt İl Kültür ve Turizm Müdürlüğü",
@@ -268,6 +316,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Haşlanmış kış lahanası yaprağına unla karıştırılmış bulgur pilavı sarılıp tencerenin dibine dizilen kurutulmuş kemikli et ve salçalı soğan sosunun üstünde ağır ateşte pişirilir; kızgın tereyağıyla sunulur.",
+      "registration": {
+        "no": 844,
+        "date": "2021-08-09",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Bayburt İl Kültür ve Turizm Müdürlüğü",
@@ -283,6 +336,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Haşlanan kurutulmuş ya da kavurma etine bulgur ve doğranmış lahana turşusu katılıp ayrıca kavrulan soğan, salça ve yağla pişirilen sıcak kış yemeği; yanında yoğurtla da yenir.",
+      "registration": {
+        "no": 648,
+        "date": "2021-01-11",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Bayburt İl Kültür ve Turizm Müdürlüğü",
@@ -298,6 +356,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Yörede kara pancar diye anılan kurutulmuş evelik otunun haşlanıp doğranarak soğan, salça, yeşil mercimek, bulgur ve isteğe göre kemikli etle pişirildiği sıcak yemek.",
+      "registration": {
+        "no": 678,
+        "date": "2021-02-18",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Bayburt İl Kültür ve Turizm Müdürlüğü",
@@ -309,10 +372,15 @@
     {
       "id": "69-aydintepe-seker-fasulyesi",
       "name": "Aydıntepe Şeker Fasulyesi",
-      "category": "diger",
+      "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
       "description": "Aydıntepe köylerinde yetiştirilip hasattan sonra kurutularak satılan, yörede gundul da denen yuvarlak kuru fasulye. Kabuğunu atmadan çabuk piştiği söylenir.",
+      "registration": {
+        "no": 780,
+        "date": "2021-06-09",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Bayburt İl Kültür ve Turizm Müdürlüğü",
@@ -323,10 +391,15 @@
     {
       "id": "69-bayburt-tarhunu",
       "name": "Bayburt Tarhunu",
-      "category": "diger",
+      "category": "kiler",
       "registered": true,
       "registrationType": "menşe",
       "description": "Bayburt'ta, Çoruh vadilerinin yüksek rakımlı topraklarında yetiştirilen çok yıllık aromatik ot (Artemisia dracunculus). Coğrafi işaret başvurusunu Bayburt Üniversitesi yaptı, 2025'te tescillendi.",
+      "registration": {
+        "no": 1722,
+        "date": "2025-04-15",
+        "group": "Yiyecekler için çeşni / lezzet vericiler, soslar ve tuz"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -336,10 +409,15 @@
     {
       "id": "69-bayburt-bali",
       "name": "Bayburt Balı",
-      "category": "diger",
+      "category": "bal",
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kaçkar, Soğanlı ve Kop dağlarına yakın, 1.500-2.500 metre yükseklikteki kırsal alanlarda üretilen katkısız bal; ilden götürülen hediyelikler arasında sayılır.",
+      "registration": {
+        "no": 507,
+        "date": "2020-07-20",
+        "group": "Bal"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Bayburt İl Kültür ve Turizm Müdürlüğü",

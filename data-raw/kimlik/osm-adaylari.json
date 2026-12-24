@@ -170,7 +170,8 @@
       "lon": 38.653138,
       "nameMatches": true,
       "shared": false,
-      "wikidata": "Q131901839"
+      "wikidata": "Q126823917",
+      "elle": true
     },
     {
       "key": "yer:3-afyonkarahisar-kalesi",
@@ -715,7 +716,8 @@
       "lon": 29.9852365,
       "nameMatches": true,
       "shared": false,
-      "wikidata": "Q56640493"
+      "wikidata": "Q652024",
+      "elle": true
     },
     {
       "key": "yer:7-noel-baba-kilisesi",
@@ -748,7 +750,8 @@
       "lon": 31.3935472,
       "nameMatches": true,
       "shared": false,
-      "wikidata": "Q116671649"
+      "wikidata": "Q152405",
+      "elle": true
     },
     {
       "key": "mekan:7-7-mehmet",
@@ -1155,7 +1158,8 @@
       "lon": 30.1792957,
       "nameMatches": true,
       "shared": false,
-      "wikidata": "Q243245"
+      "wikidata": "Q6085562",
+      "elle": true
     },
     {
       "key": "yer:11-kucukelmali-tabiat-parki",
@@ -2594,7 +2598,8 @@
       "lon": 38.66991,
       "nameMatches": true,
       "shared": false,
-      "wikidata": "Q6875680"
+      "wikidata": "Q6875680",
+      "kapali": true
     },
     {
       "key": "yer:23-buzluk-magarasi",
@@ -2625,7 +2630,8 @@
       "lat": 38.9936534,
       "lon": 39.8888695,
       "nameMatches": true,
-      "shared": false
+      "shared": false,
+      "kapali": true
     },
     {
       "key": "yer:23-harput-kalesi",
@@ -2826,7 +2832,8 @@
       "lat": 39.5671903,
       "lon": 39.7373292,
       "nameMatches": true,
-      "shared": false
+      "shared": false,
+      "kapali": true
     },
     {
       "key": "yer:24-karanlik-kanyon-tas-yol",
@@ -3067,7 +3074,8 @@
       "lon": 30.7134581,
       "nameMatches": true,
       "shared": false,
-      "wikidata": "Q1566744"
+      "wikidata": "Q110661070",
+      "elle": true
     },
     {
       "key": "yer:26-odunpazari-evleri",
@@ -4409,7 +4417,8 @@
       "lon": 26.3740317,
       "nameMatches": true,
       "shared": false,
-      "wikidata": "Q134773838"
+      "wikidata": "Q134773838",
+      "kapali": true
     },
     {
       "key": "yer:35-asklepion",
@@ -5206,7 +5215,8 @@
       "lat": 41.159024,
       "lon": 30.191271,
       "nameMatches": true,
-      "shared": false
+      "shared": false,
+      "kapali": true
     },
     {
       "key": "yer:41-kocaeli-muzesi",
@@ -5590,7 +5600,8 @@
       "lon": 38.3668458,
       "nameMatches": true,
       "shared": false,
-      "wikidata": "Q127643177"
+      "wikidata": "Q98091595",
+      "elle": true
     },
     {
       "key": "yer:44-fotograf-makinesi-muzesi",
@@ -6217,7 +6228,8 @@
       "lon": 34.8455909,
       "nameMatches": true,
       "shared": false,
-      "wikidata": "Q15210336"
+      "wikidata": "Q115453100",
+      "elle": true
     },
     {
       "key": "yer:50-guvercinlik-vadisi",
@@ -6249,7 +6261,8 @@
       "lon": 34.7524882,
       "nameMatches": true,
       "shared": false,
-      "wikidata": "Q1013468"
+      "wikidata": "Q118948370",
+      "elle": true
     },
     {
       "key": "yer:50-ortahisar-kalesi",
@@ -6271,7 +6284,8 @@
       "lon": 34.8407311,
       "nameMatches": true,
       "shared": false,
-      "wikidata": "Q307912"
+      "wikidata": "Q139437311",
+      "elle": true
     },
     {
       "key": "yer:50-pasabaglari",
@@ -6776,7 +6790,8 @@
       "lat": 41.0098149,
       "lon": 30.7822949,
       "nameMatches": true,
-      "shared": false
+      "shared": false,
+      "kapali": true
     },
     {
       "key": "yer:54-orhan-camii-ve-uzuncarsi",
@@ -6985,7 +7000,8 @@
       "lon": 41.7159192,
       "nameMatches": true,
       "shared": false,
-      "wikidata": "Q1393228"
+      "wikidata": "Q131391202",
+      "elle": true
     },
     {
       "key": "yer:57-alaeddin-camii",
@@ -7275,7 +7291,8 @@
       "lat": 39.3050021,
       "lon": 35.9465981,
       "nameMatches": true,
-      "shared": false
+      "shared": false,
+      "kapali": true
     },
     {
       "key": "yer:58-todurge-golu",
@@ -7317,7 +7334,8 @@
       "lat": 40.8601663,
       "lon": 27.4576557,
       "nameMatches": true,
-      "shared": false
+      "shared": false,
+      "kapali": true
     },
     {
       "key": "yer:59-namik-kemal-evi",
@@ -7380,7 +7398,8 @@
       "lat": 40.7983756,
       "lon": 27.3651297,
       "nameMatches": true,
-      "shared": false
+      "shared": false,
+      "kapali": true
     },
     {
       "key": "mekan:59-meshur-kofteci-abdi-ozcan",
@@ -7625,7 +7644,8 @@
       "lat": 40.6438024,
       "lon": 40.1514328,
       "nameMatches": true,
-      "shared": false
+      "shared": false,
+      "kapali": true
     },
     {
       "key": "yer:61-sumela-manastiri",
@@ -7884,7 +7904,8 @@
       "lon": 38.7849487,
       "nameMatches": true,
       "shared": false,
-      "wikidata": "Q127788002"
+      "wikidata": "Q106192196",
+      "elle": true
     },
     {
       "key": "mekan:63-cevahir-han",
@@ -8384,7 +8405,8 @@
       "lon": 40.2297903,
       "nameMatches": true,
       "shared": false,
-      "wikidata": "Q483063"
+      "wikidata": "Q6042116",
+      "elle": true
     },
     {
       "key": "yer:69-bayburt-ulu-camii",
@@ -8597,7 +8619,8 @@
       "lon": 41.4088911,
       "nameMatches": true,
       "shared": false,
-      "wikidata": "Q756957"
+      "wikidata": "Q131901864",
+      "elle": true
     },
     {
       "key": "yer:72-hasankeyf-muzesi",

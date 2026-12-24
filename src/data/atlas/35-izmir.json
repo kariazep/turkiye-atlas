@@ -1,8 +1,15 @@
 {
   "schemaVersion": 2,
   "province": 35,
-  "updatedOn": "2026-12-14",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
+  "whenToGo": "Nisan, mayıs, eylül ve ekim gezmek için ılımandır. Haziran, temmuz ve ağustos sıcak geçer.",
+  "bestMonths": [
+    4,
+    5,
+    9,
+    10
+  ],
   "places": [
     {
       "id": "35-efes-antik-kenti",
@@ -12,13 +19,20 @@
       "lat": 37.94096,
       "lon": 27.34252,
       "why": "Selçuk yakınındaki antik kentte yaklaşık 125 yılında yapılan ve cephesi 1970'lerde yeniden dikilen Celsus Kütüphanesi, 24-25 bin kişilik büyük tiyatro ve mozaikli Yamaç Evler gezilir. 2015'te UNESCO Dünya Mirası Listesi'ne girdi.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "way/244582409",
+        "wikidata": "Q47611"
+      },
       "sources": [
         "Wikipedia (en)",
         "Türkiye Müzeleri (turkishmuseums.com)",
         "İzmir İl Kültür ve Turizm Müdürlüğü",
         "goturkiye.com",
         "OpenStreetMap",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -30,6 +44,10 @@
       "lat": 37.91154,
       "lon": 27.33401,
       "why": "Bülbüldağı yamacında, Selçuk'a yaklaşık 7 km uzaklıktaki taş yapı Hz. Meryem'in son yıllarını geçirdiği ev olarak anılır ve 1881'de bulundu. Hristiyan ve Müslüman ziyaretçilerin uğradığı küçük bir şapeldir; üç papa ziyaret etti, her 15 Ağustos'ta ayin yapılır.",
+      "ids": {
+        "osm": "way/1412797204",
+        "wikidata": "Q135779"
+      },
       "sources": [
         "Wikipedia (en)",
         "İzmir İl Kültür ve Turizm Müdürlüğü",
@@ -43,14 +61,18 @@
       "id": "35-sirince",
       "name": "Şirince",
       "district": "Selçuk",
-      "kind": "diger",
+      "kind": "koy",
       "lat": 37.94139,
       "lon": 27.43306,
       "why": "Selçuk'a yaklaşık 8-10 km uzaklıktaki dağ köyü; taş evleri, taş döşeli dar sokakları ve şarapevleriyle bilinir. 19. yüzyılda büyük bir Rum kasabasıydı, mübadeleden sonra yeni sakinler yerleşti. Eski adı Çirkince'ydi, 1926'da Şirince yapıldı.",
+      "badges": [
+        "turizm-koyu"
+      ],
       "sources": [
         "Wikipedia (en)",
         "Cumhuriyet",
-        "Wikidata"
+        "Wikidata",
+        "UN Tourism (Best Tourism Villages)"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -62,12 +84,15 @@
       "lat": 37.95258,
       "lon": 27.36763,
       "why": "Ayasuluk Tepesi'nde, Havari Yuhanna'nın gömüldüğüne inanılan yerin üzerine Justinianus döneminde yapılıp 565'te tamamlanan büyük bazilikanın kalıntıları; tepedeki 15 kuleli kaleyle birlikte gezilir ve Efes'in Dünya Mirası alanına dahildir.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Wikipedia (en)",
         "Turkish Archaeological News",
         "İzmir İl Kültür ve Turizm Müdürlüğü",
         "goturkiye.com",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -79,12 +104,15 @@
       "lat": 39.13213,
       "lon": 27.18432,
       "why": "Pergamon Krallığı'nın tepedeki başkentinde yaklaşık 10.000 kişilik, antik dünyanın en dik tiyatrosu, Traianus Tapınağı ve 200.000 kitaplık olduğu aktarılan kütüphanenin kalıntıları gezilir. Zeus Sunağı'nın kabartmaları Berlin'de; alan 2014'te UNESCO listesine girdi.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Wikipedia (en)",
         "Türkiye Müzeleri (turkishmuseums.com)",
         "İzmir İl Kültür ve Turizm Müdürlüğü",
         "Lonely Planet",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -96,12 +124,18 @@
       "lat": 39.11888,
       "lon": 27.16561,
       "why": "Akropolün yaklaşık 3 km güneyindeki şifa merkezi MÖ 4. yüzyılda sağlık tanrısı Asklepios adına kuruldu; kalıntıların çoğu 2. yüzyıldan. Kutsal yol, kutsal su kaynağı, yaklaşık 3.500 kişilik tiyatro ve tedavi binası görülür; hekim Galenos burada yetişti.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "way/183251384"
+      },
       "sources": [
         "Türkiye Müzeleri (turkishmuseums.com)",
         "Wikipedia (en)",
         "Lonely Planet",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -109,7 +143,7 @@
       "id": "35-kemeralti-carsisi",
       "name": "Kemeraltı Çarşısı ve Kızlarağası Hanı",
       "district": "Konak",
-      "kind": "diger",
+      "kind": "carsi",
       "lat": 38.41869,
       "lon": 27.1329,
       "why": "Konak Meydanı'ndan Agora'ya uzanan tarihî çarşı, 17. yüzyılda körfezin sığ kesimlerinin doldurulmasıyla büyüdü. İçinde 1744 tarihli Kızlarağası Hanı ve 1592 tarihli Hisar Camii bulunur; bölgede 2.000'e yakın tescilli tarihî yapı olduğu belirtiliyor.",
@@ -126,10 +160,14 @@
       "id": "35-izmir-saat-kulesi",
       "name": "İzmir Saat Kulesi",
       "district": "Konak",
-      "kind": "diger",
+      "kind": "kule",
       "lat": 38.41888,
       "lon": 27.1287,
       "why": "Konak Meydanı'ndaki 25 metrelik kule, II. Abdülhamid'in tahta çıkışının 25. yılı için Levanten Fransız mimar Raymond Charles Péré'nin tasarımıyla yapıldı ve 1901'de açıldı. Kentin simgesi sayılır; meydan güvercinleriyle de bilinir.",
+      "ids": {
+        "osm": "way/863380997",
+        "wikidata": "Q3696052"
+      },
       "sources": [
         "Wikipedia (en)",
         "Lonely Planet",
@@ -147,6 +185,10 @@
       "lat": 38.41378,
       "lon": 27.14496,
       "why": "Eski adı Pagos olan 186 metrelik tepedeki kale, Büyük İskender sonrasında kentin buraya taşınmasıyla anılır; ilk surlar Lysimakhos'a bağlanır. Bugünkü duvarlar çoğunlukla Orta Çağ'dan kalır; tepeden kent ve körfez geniş açıyla görülür.",
+      "ids": {
+        "osm": "node/1936293144",
+        "wikidata": "Q4810717"
+      },
       "sources": [
         "Wikipedia (en)",
         "İzmir İl Kültür ve Turizm Müdürlüğü",
@@ -163,12 +205,15 @@
       "lat": 38.41898,
       "lon": 27.13841,
       "why": "Antik Smyrna'nın MÖ 4. yüzyılda kurulan pazar yeri, 178'deki depremden sonra İmparator Marcus Aurelius'un buyruğuyla yeniden yapıldı. 1933'ten beri kazılan alan Kemeraltı'nın hemen yukarısında açık hava müzesi olarak gezilir.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Wikipedia (en)",
         "Lonely Planet",
         "İzmir İl Kültür ve Turizm Müdürlüğü",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -176,7 +221,7 @@
       "id": "35-alacati",
       "name": "Alaçatı",
       "district": "Çeşme",
-      "kind": "diger",
+      "kind": "koy",
       "lat": 38.28617,
       "lon": 26.37403,
       "why": "Çeşme'ye bağlı yerleşim taş evleri, renkli pencereli sokakları ve tepedeki yel değirmenleriyle bilinir; eski merkezi 2005'ten beri sit alanıdır. Sığ ve rüzgârlı koyu rüzgâr sörfü için elverişlidir; her nisan ot festivali yapılır.",
@@ -197,12 +242,19 @@
       "lat": 38.32355,
       "lon": 26.30356,
       "why": "Limanın kıyısındaki kale, Venedik saldırılarına karşı II. Bayezid döneminde 1508'de yapıldı ya da onarıldı. Bugün içinde Çeşme Müzesi bulunur ve yaz festivallerine sahne olur; UNESCO Geçici Listesi'ndedir.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "relation/15606421",
+        "wikidata": "Q28221175"
+      },
       "sources": [
         "Wikipedia (en)",
         "Lonely Planet",
         "İzmir İl Kültür ve Turizm Müdürlüğü",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -214,12 +266,23 @@
       "lat": 38.25598,
       "lon": 28.06536,
       "why": "Aydınoğulları'nın ilk başkenti Birgi'deki 18. yüzyıl sonu konağı Birgili tüccar Şerif Ali Ağa'ya yaptırıldı; duvarlarındaki İstanbul ve İzmir panoramalarıyla bilinir, müze olarak gezilir. Köyde 1312 tarihli Ulu Camii var; Birgi UNESCO Geçici Listesi'nde.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "way/1289268763",
+        "wikidata": "Q6037478"
+      },
+      "badges": [
+        "turizm-koyu"
+      ],
       "sources": [
         "Türkiye Müzeleri (turkishmuseums.com)",
         "Yeni Asır",
         "İzmir İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "UN Tourism (Best Tourism Villages)"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -231,12 +294,19 @@
       "lat": 38.17974,
       "lon": 26.78307,
       "why": "Sığacık'ın güneyindeki İon kentinde mimar Hermogenes'in tasarladığı Dionysos Tapınağı, tiyatro ve antik liman kalıntıları gezilir; şair Anakreon'la anılır. Hemen kuzeydeki Sığacık'ta yerleşim Osmanlı kalesinin surları içinde sürer.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "node/1936720450",
+        "wikidata": "Q17586"
+      },
       "sources": [
         "Wikipedia (en)",
         "Lonely Planet",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -248,6 +318,10 @@
       "lat": 38.45096,
       "lon": 26.92944,
       "why": "Gediz Nehri'nin denize döküldüğü delta 1998'den beri Ramsar sulak alanıdır; 250'yi aşkın kuş türü barındırır ve dünya flamingolarının yaklaşık onda birine yaşam alanı sağlar. Çiğli'deki Kuş Cenneti bölümünde kuş gözlemi yapılabilir.",
+      "ids": {
+        "osm": "node/8440711811",
+        "wikidata": "Q6043373"
+      },
       "sources": [
         "Wikipedia (en)",
         "Lonely Planet",
@@ -282,6 +356,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Un, su ve tuzla yoğrulan hamurun yağlanıp çok ince açılması ve rulo hâlinde sarılmasıyla katlanan, fırında üstü kızarana dek pişen hamur işi; kahvaltıda haşlanmış yumurta ve çayla yenir. 1492'den sonra gelen Sefarad Yahudilerinin getirdiği aktarılır.",
+      "registration": {
+        "no": 268,
+        "date": "2017-12-08",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -297,10 +376,16 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Uçları bükülmeden birleştirilen halka hamurun sıcak üzüm pekmezi şerbetine batırılıp bol kavrulmuş susama bulanması ve yüksek ısıda fırınlanmasıyla yapılan simit; dışı çıtır, içi yumuşaktır.",
+      "registration": {
+        "no": 905,
+        "date": "2021-09-28",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "İzmir İl Kültür ve Turizm Müdürlüğü",
-        "YouTube: Oğuz Yenihayat"
+        "YouTube: Oğuz Yenihayat",
+        "Türk Patent Coğrafi İşaretler Portalı"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -311,6 +396,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kumru kuşunu andıran biçimli, nohut mayalı ve bol susamlı ekmeğin arasına geleneksel olarak tulum peyniri, domates ve sivri biber; sıcak türünde ızgara sucuk ve salam konarak yapılan sandviç.",
+      "registration": {
+        "no": 262,
+        "date": "2017-12-07",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Yeni Asır",
@@ -327,6 +417,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Mayalı hamurun halka biçiminde ayçiçek yağında kızartılıp kısa süre limonlu şerbete batırılmasıyla yapılan tatlı; bir gün içinde çıtırlığını yitirdiği için taze yenir.",
+      "registration": {
+        "no": 210,
+        "date": "2017-03-21",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -341,6 +436,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "İrmik, şeker ve yoğurt ya da sütle hazırlanan hamurun tepside pişirilip şerbetlendiği tatlı; her dilimin üstüne badem ya da yer fıstığı konur, isteğe göre kaymakla sunulur.",
+      "registration": {
+        "no": 205,
+        "date": "2016-12-23",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "İzmir İl Kültür ve Turizm Müdürlüğü",
@@ -356,6 +456,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Dana ya da düve kıymasının irmik, tuz, kimyon, karabiber ve kekikle yoğrulup silindir biçiminde kesildiği, soğukta dinlendirildikten sonra mangalda pişirilen köfte; kalaylı bakır tabakta, tereyağlı ve tatlı biberli ekmekle sunulur.",
+      "registration": {
+        "no": 720,
+        "date": "2021-04-12",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "İzmir İl Kültür ve Turizm Müdürlüğü",
@@ -371,11 +476,17 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "İki kez çekilip yalnızca tuzla dinlendirilen dana kıymasının kalın şişlere sarılıp odun ya da kömür ateşinde pişirildiği köfte; tereyağında çevrilip domates sosu, maydanoz ve tercihen koyun yoğurduyla sunulur.",
+      "registration": {
+        "no": 671,
+        "date": "2021-02-12",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Yeni Asır",
         "Aydınlık",
-        "YouTube: Hatay Sandık İçi"
+        "YouTube: Hatay Sandık İçi",
+        "Türk Patent Coğrafi İşaretler Portalı"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -386,6 +497,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Zeytinyağında uzun süre yumuşatılan soğana sivri biber ve domates eklenip yumurtanın sarısı akışkan kalacak biçimde tavada pişirildiği menemen; tescil belgesine göre soğanlı yapılır ve sulu sunulur.",
+      "registration": {
+        "no": 1546,
+        "date": "2024-02-26",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Diken",
@@ -396,10 +512,15 @@
     {
       "id": "35-urla-sakiz-enginari",
       "name": "Urla Sakız Enginarı",
-      "category": "diger",
+      "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
       "description": "Urla, Çeşme, Karaburun ve Balçova'yı kapsayan yarımadada yetişen, kasımdan nisana erken hasat edilen yeşil enginar; silindir biçimli başı ve morumsu değil beyazımsı dibiyle öbür çeşitlerden ayrılır, taze tüketilir.",
+      "registration": {
+        "no": 245,
+        "date": "2017-11-24",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "İzmir İl Kültür ve Turizm Müdürlüğü",
@@ -414,6 +535,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Ödemiş'in Bozdağ köylerinde doğal yetişen akkoza, tekkoza ve karaaşı kestanelerinden yapılan şekerleme; tanelerinin iri, parlak ve kırılmamış olması aranır.",
+      "registration": {
+        "no": 28,
+        "date": "2000-11-22",
+        "group": "Çikolata, şekerleme ve türevi ürünler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "İzmir İl Kültür ve Turizm Müdürlüğü"
@@ -435,6 +561,9 @@
         "35-izmir-boyozu"
       ],
       "why": "Alsancak'taki fırın, Kasım 2026'da duyurulan kent lezzet noktaları listesinde nohut mayalı kumrusuyla anıldı; 2026'da iki yemek kanalı burada kumru, gevrek ve boyoz denedi.",
+      "ids": {
+        "osm": "node/11991308192"
+      },
       "sources": [
         "NTV",
         "YouTube: Oğuz Yenihayat",

@@ -1,8 +1,16 @@
 {
   "schemaVersion": 2,
   "province": 55,
-  "updatedOn": "2026-12-14",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
+  "whenToGo": "Hava haziran başından ekim sonuna kadar gezmek için ılımandır. Ekimde sık sık yağmur yağar.",
+  "bestMonths": [
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
   "places": [
     {
       "id": "55-amisos-tepesi",
@@ -12,6 +20,9 @@
       "lat": 41.31919,
       "lon": 36.32355,
       "why": "Kentin kuzeybatısındaki tepede Helenistik döneme tarihlenen iki tümülüs ve boyalı mezar odaları gezilir; 1995'te yol yapımında çıkan altın takılar Samsun Müzesi'nde. Batıpark'tan 320 metrelik teleferikle çıkılır, bazı mezar odaları göçük riski yüzünden kapalı.",
+      "ids": {
+        "osm": "node/4261615588"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Wikipedia (en)",
@@ -43,7 +54,7 @@
       "id": "55-onur-aniti",
       "name": "Onur Anıtı",
       "district": "İlkadım",
-      "kind": "diger",
+      "kind": "anit",
       "lat": 41.28906,
       "lon": 36.33647,
       "why": "Avusturyalı heykeltıraş Heinrich Krippel'in yaptığı, Atatürk'ü at üstünde gösteren bronz heykel 1932'de törenle açıldı. Mermer kaidesiyle yaklaşık 9 metre yüksekliğindeki anıt, Atatürk Parkı'nda durur ve kentin en bilinen simgesidir.",
@@ -63,11 +74,17 @@
       "lat": 41.29017,
       "lon": 36.33239,
       "why": "1902'de otel olarak yapılan binada Mustafa Kemal ve arkadaşları 19 Mayıs 1919'da karaya çıktıktan sonra altı gün kaldı. Atatürk sonraki ziyaretlerinde de burada konakladı; yapı bugün müze olarak gezilir.",
+      "fee": "ucretsiz",
+      "ids": {
+        "osm": "way/497867612",
+        "wikidata": "Q6099676"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı",
         "Kültür Envanteri",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -79,11 +96,17 @@
       "lat": 41.30685,
       "lon": 36.33428,
       "why": "Mart 2023'te Fuar Caddesi'ndeki yeni binasında açılan müzede en çok ilgi gören bölüm, Amisos'ta bir mezar odasında bulunan Helenistik altın takılar. Tunç Çağı'ndan ameliyat izli kafatasları ve ayrı bir etnografya bölümü de var.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "way/1340524257"
+      },
       "sources": [
         "Türkiye Müzeleri (turkishmuseums.com)",
         "Hürriyet Daily News",
         "goturkiye.com",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -113,6 +136,10 @@
       "lat": 41.19812,
       "lon": 36.74322,
       "why": "Hasbahçe'deki mezarlık içindeki ahşap cami, ağaç örneklerine göre 1206 dolayında yapıldı. Karaağaç, dişbudak ve kestane kalaslar çivisiz, birbirine geçme tekniğiyle kurulmuş; Selçuklu döneminden ayakta kalan seyrek ahşap yapılardandır.",
+      "ids": {
+        "osm": "way/280420044",
+        "wikidata": "Q19611362"
+      },
       "sources": [
         "NTV",
         "Wikipedia (en)",
@@ -129,6 +156,9 @@
       "lat": 41.27079,
       "lon": 35.40571,
       "why": "Kızılırmak üzerindeki Altınkaya Baraj Gölü'nü bölen kanyonun duvarları yaklaşık 340 metre yükselir. Türkmen Köyü ve Vezirsuyu Tabiat Parkı'ndan kalkan teknelerle gezilir; 2024 yazında yaklaşık 100 bin ziyaretçi geldi.",
+      "ids": {
+        "osm": "node/7775637586"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "İstiklal",
@@ -145,6 +175,10 @@
       "lat": 40.90649,
       "lon": 36.01462,
       "why": "İlçe merkezine yakın, yaklaşık 900 metre yükseltideki göl, yüzen sazlık adacıklarıyla ve göçmen kuşların konakladığı bir alan olmasıyla bilinir. Son yıllarda kuraklık yüzünden suyu çok azaldı; gitmeden su durumuna bakılmalı.",
+      "ids": {
+        "osm": "relation/4015031",
+        "wikidata": "Q6587092"
+      },
       "sources": [
         "NTV",
         "Ondokuz Mayıs Üniversitesi",
@@ -176,6 +210,9 @@
       "lat": 41.20472,
       "lon": 36.46171,
       "why": "1940'larda başlayan kazılarda mağara ve kaya sığınaklarında Paleolitik'ten Erken Tunç Çağı'na uzanan yaşam izleri bulundu. Mağaralara ahşap yürüyüş yollarıyla çıkılır; buluntuların kopyaları 2014'te açılan müze evde sergilenir.",
+      "ids": {
+        "osm": "node/1937990960"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "İstiklal",
@@ -193,6 +230,10 @@
       "lat": 41.30063,
       "lon": 36.92262,
       "why": "Terme'de denize çok yakın, yaklaşık 19 km²lik sığ kıyı gölü sazlık ve bataklıklarla çevrilidir. Akgöl ile birlikte yaban hayatı geliştirme sahası olan alan kuş göç yolu üzerindedir; gün batımı manzarasıyla da bilinir.",
+      "ids": {
+        "osm": "way/1168275944",
+        "wikidata": "Q20470550"
+      },
       "sources": [
         "Wikipedia (en)",
         "Bengütürk",
@@ -211,6 +252,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Uzun ve ince açılan mayalı hamura kavrulmuş kıyma ile çiğ soğan konup kapatılır, odun ateşli taş fırında çıtırlaşana dek pişirilir, fırından çıkınca tereyağı sürülür. Peynirli, pastırmalı ve sucuklu türleri de yapılır.",
+      "registration": {
+        "no": 119,
+        "date": "2009-11-18",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -228,6 +274,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Zırhla kıyılmış dana eti, kuyruk yağı ve soğandan yapılan iç, oval açılan hamurun ortasına konur; kenarları elle kıvrılan pide taş tabanlı fırında kısa sürede pişirilir, üstüne yöre tereyağı sürülür. Tescil sahibi Çarşamba Ticaret Borsası.",
+      "registration": {
+        "no": 333,
+        "date": "2018-03-21",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -243,6 +294,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Bafra ve Çarşamba pidelerinden farklı olarak açık yapılan uzun pide; tek porsiyonu 70-80 cm boyundadır. Kıyma, kuşbaşı, pastırma, sucuk ya da peynirle hazırlanıp meşe ateşli taş fırında pişirilir, üstüne yumurta kırılabilir.",
+      "registration": {
+        "no": 129,
+        "date": "2010-03-02",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -257,6 +313,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Yoğurt ve yağla yoğrulan hamur ince açılıp iri kırılmış ceviz, sarı kuru üzüm ve şekerle kaplanır; rulo yapılıp dilimlenerek fırınlanır. Bayramlarda, düğünlerde ve hacı dönüşlerinde ikram edilen şerbetsiz bir hamur tatlısıdır.",
+      "registration": {
+        "no": 227,
+        "date": "2017-11-06",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -273,6 +334,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Şeker, nişasta ve limon tuzuyla uzun süre kaynatılıp tepside dinlendirilen lokum dilimlerinin arası taze manda kaymağıyla doldurulur, pudra şekerine bulanır. Kaymak Kızılırmak Deltası'ndaki manda yoğurdu üreticilerinden alınır; sıcakta erir.",
+      "registration": {
+        "no": 482,
+        "date": "2020-01-28",
+        "group": "Çikolata, şekerleme ve türevi ürünler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Bafra Belediyesi",
@@ -288,6 +354,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kışın besili kazlar haşlanır ya da ateşte çevrilerek pişirilir; kaz yağında pişen bulgur pilavının üstüne didiklenmiş et, çevresine kaz yağına batırılmış yufka dizilir. Kavak, Havza, Ladik ve Vezirköprü'de kasımdan nisana yenir.",
+      "registration": {
+        "no": 174,
+        "date": "2013-07-09",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -304,6 +375,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Az mayalı, yarı sert hamurdan yapılan halkalar kaynar dut pekmezine batırılıp bolca susama bulanır ve odun fırınında birkaç dakikada pişirilir. Yörede susamlı iskender diye de anılır; bir iki gün taze kalır.",
+      "registration": {
+        "no": 176,
+        "date": "2013-09-09",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "NTV",
@@ -318,6 +394,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kıymalı iç konan hamur kendine özgü bir biçimde katlanır; üzerine dövülmüş ceviz ya da koyu sarımsaklı yoğurt dökülerek sunulur. Tescil başvurusunu Yakakent Belediyesi yaptı; ilçedeki kadın kooperatifi de üretiyor.",
+      "registration": {
+        "no": 251,
+        "date": "2017-12-01",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Orta Karadeniz Kalkınma Ajansı",
@@ -332,6 +413,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Önceden ıslatılıp haşlanan dövme buğday, didiklenmiş tavuk eti, et suyu ve tereyağıyla kısık ateşte pişirilir; uzun tahta tokmakla dövülerek (güdelleme) lapa kıvamına getirilir. Düğün, asker uğurlama ve mevlitlerde yapılır.",
+      "registration": {
+        "no": 1495,
+        "date": "2023-11-14",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -341,10 +427,15 @@
     {
       "id": "55-salipazari-kestane-bali",
       "name": "Salıpazarı Kestane Balı",
-      "category": "diger",
+      "category": "bal",
       "registered": true,
       "registrationType": "menşe",
       "description": "Salıpazarı'nın kestane ormanlarında üretilen, poleninin yüzde 90'dan fazlası kestaneden gelen koyu kahverengi, akışkan bal; boğazı hafif yakan acımsı tadıyla bilinir. 2026 hasadı temmuzda ilçedeki bal festivaliyle başladı.",
+      "registration": {
+        "no": 1468,
+        "date": "2023-09-11",
+        "group": "Bal"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -436,6 +527,9 @@
         "55-cakalli-menemeni"
       ],
       "why": "Çakallı yöresindeki menemencilerin en eskilerinden ve en bilinenlerinden sayılan yol üstü lokanta; menemeni bakır tavada sade ya da sucuklu, kavurmalı, pastırmalı olarak sunuyor, kuymak ve pişi de var.",
+      "ids": {
+        "osm": "way/504037781"
+      },
       "sources": [
         "Haber Gazetesi",
         "yemek.com",

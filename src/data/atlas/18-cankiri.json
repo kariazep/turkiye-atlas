@@ -1,8 +1,15 @@
 {
   "schemaVersion": 2,
   "province": 18,
-  "updatedOn": "2026-12-20",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
+  "whenToGo": "Mayıs, haziran, eylül ve ekim gezmek için ılımandır. Mayısta sık sık yağmur yağar; temmuz ve ağustos sıcak, kış soğuk geçer.",
+  "bestMonths": [
+    5,
+    6,
+    9,
+    10
+  ],
   "places": [
     {
       "id": "18-cankiri-kalesi",
@@ -12,6 +19,10 @@
       "lat": 40.60819,
       "lon": 33.61657,
       "why": "Şehrin kuzeyindeki tepede, ilk yerleşimin kurulduğu yerdeki kale; bugün yalnızca sur parçaları ayakta. Kayaya oyulmuş Roma dönemi mezar kalıntıları ve şehrin fethiyle anılan Emir Karatekin'e atfedilen türbe de tepede.",
+      "ids": {
+        "osm": "node/881887842",
+        "wikidata": "Q131901863"
+      },
       "sources": [
         "Çankırı İl Kültür ve Turizm Müdürlüğü",
         "TDV İslâm Ansiklopedisi",
@@ -29,6 +40,10 @@
       "lat": 40.60103,
       "lon": 33.60319,
       "why": "Anadolu Selçuklu döneminde Atabey Cemaleddin Ferruh'un 1235-1243 arasında yaptırdığı yapı topluluğundan kalan kesme taş darülhadis; banisinin türbesi de içinde. Yanındaki şifahane yok olmuştur. Bir dönem mevlevihane olarak da kullanıldı.",
+      "ids": {
+        "osm": "way/1264105551",
+        "wikidata": "Q131741450"
+      },
       "sources": [
         "Çankırı İl Kültür ve Turizm Müdürlüğü",
         "TDV İslâm Ansiklopedisi",
@@ -46,6 +61,10 @@
       "lat": 40.60254,
       "lon": 33.61737,
       "why": "Şehir merkezindeki, 1558'de Kanuni Sultan Süleyman adına tamamlanan Osmanlı camisi. Kare planlı harimi büyük bir merkezî kubbe ve dört yarım kubbe örter; taş minberi ve mukarnaslı mihrabı vardır. 1992 ve 2015'te onarıldı.",
+      "ids": {
+        "osm": "way/274007424",
+        "wikidata": "Q6064629"
+      },
       "sources": [
         "Çankırı İl Kültür ve Turizm Müdürlüğü",
         "TDV İslâm Ansiklopedisi",
@@ -63,12 +82,18 @@
       "lat": 40.59979,
       "lon": 33.61662,
       "why": "II. Abdülhamid döneminden kalan, uzun yıllar hükûmet konağı ve adliye olarak kullanılan binada 2017'den beri hizmet veriyor. Doğa tarihi salonunda Çorakyerler kazısından çıkan yaklaşık 8,5 milyon yıllık gergedan, zürafa ve kılıç dişli kedi fosilleri sergileniyor.",
+      "fee": "ucretsiz",
+      "ids": {
+        "osm": "way/303662236",
+        "wikidata": "Q98690921"
+      },
       "sources": [
         "Çankırı İl Kültür ve Turizm Müdürlüğü",
         "Bengütürk (Anadolu Ajansı)",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-20"
     },
@@ -80,6 +105,9 @@
       "lat": 40.54258,
       "lon": 33.76006,
       "why": "Şehrin yaklaşık 20 km doğusunda, Balıbağı köyündeki kaya tuzu ocağının yerin yaklaşık 150 m altındaki eski galerileri. Binlerce yıldır tuz çıkarılan ocakta tuzdan heykeller ve Orhun Yazıtları'nın tuzdan kopyaları görülür; Belediye işletiyor.",
+      "ids": {
+        "osm": "node/3617183149"
+      },
       "sources": [
         "Çankırı İl Kültür ve Turizm Müdürlüğü",
         "Küre Ansiklopedi",
@@ -113,6 +141,9 @@
       "lat": 40.89655,
       "lon": 33.6524,
       "why": "Ilgaz'ın güneydoğusunda İnköy sınırlarında, Çankırı-Kastamonu yolunun kenarındaki tepeye tüf kayaya oyulmuş mezar, şapel ve odalar; birkaç kata yükselir. Helenistik döneme uzanır, Roma ve Bizans döneminde kullanıldı. Yamaca tırmanış yorucudur.",
+      "ids": {
+        "osm": "node/1967571868"
+      },
       "sources": [
         "Çankırı İl Kültür ve Turizm Müdürlüğü",
         "Küre Ansiklopedi",
@@ -145,6 +176,9 @@
       "lat": 40.96216,
       "lon": 33.02486,
       "why": "Karacahüyük köyündeki yaklaşık 200 yaşında, 25 m boyunda karaçam; gövdesi yerden 1,5 m yükseklikte dokuz ayrı dala bölünür. 1994'te tabiat anıtı ilan edildi.",
+      "ids": {
+        "osm": "node/2708821678"
+      },
       "sources": [
         "Çankırı İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
@@ -193,6 +227,9 @@
       "lat": 40.67656,
       "lon": 33.50686,
       "why": "Çankırı'ya yaklaşık 22 km, Korgun'a 10 km uzaklıktaki gölet çevresi mesire alanı olarak düzenlenmiş: yürüyüş yolları, piknik masaları ve gölde kayık ile pedallı tekne var. Tesislerin mevsimde açık olup olmadığı gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/230470607"
+      },
       "sources": [
         "Çankırı İl Kültür ve Turizm Müdürlüğü",
         "Küre Ansiklopedi",
@@ -209,6 +246,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Ayrı çırpılan yumurta akı ve sarısının az unla katlanıp fırında kabartılmasıyla yapılan hafif kek, dilimlenip ılık şerbetle sunulur. Bayramlarda, düğünlerde ve yemek sonrasında yapılır.",
+      "registration": {
+        "no": 280,
+        "date": "2017-12-18",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Çankırı İl Kültür ve Turizm Müdürlüğü",
@@ -224,6 +266,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kuşbaşı kuzu eti kavrulduktan sonra arpacık soğan, salça ve kabuğu soyulmamış bütün sarımsak dişleriyle az suda ağır ağır pişirilir.",
+      "registration": {
+        "no": 444,
+        "date": "2019-07-25",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Çankırı İl Kültür ve Turizm Müdürlüğü",
@@ -239,6 +286,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Sacda pişirilmiş yoka denen ince ekmeğe küpecik peyniri (ya da peynir ve kıyma) konup muska biçiminde katlanır, bolca tereyağıyla kızartılır. Yörede kahvaltıda sık yenir.",
+      "registration": {
+        "no": 488,
+        "date": "2020-03-03",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Çankırı İl Kültür ve Turizm Müdürlüğü",
@@ -253,6 +305,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Yumurtalı hamurdan kesilen küçük kareler yeşil mercimekle pişirilir; üstüne sarımsaklı yoğurt ve tereyağında kavrulmuş kıyma, pul biber ve kuru nane dökülür.",
+      "registration": {
+        "no": 778,
+        "date": "2021-06-01",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Çankırı İl Kültür ve Turizm Müdürlüğü"
@@ -266,6 +323,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Tuzlu suda unun karıştırılarak muhallebi kıvamında pişirilmesiyle yapılan hamur, ceviz ve toz şeker ya da pekmez serili tepsiye kaşıkla dökülür; üstü tereyağıyla tatlandırılır. Daha çok kışın, soğuk olarak yenir.",
+      "registration": {
+        "no": 983,
+        "date": "2021-12-23",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Çankırı İl Kültür ve Turizm Müdürlüğü",
@@ -280,6 +342,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "İnek sütünden yapılan lor, ufalanıp Çankırı kaya tuzuyla tuzlanır, içi sırlı küçük toprak küplere basılır. Küpler ağzı aşağı süzüldükten sonra kuma gömülüp en az dört ay olgunlaştırılır.",
+      "registration": {
+        "no": 907,
+        "date": "2021-10-01",
+        "group": "Peynirler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -290,10 +357,15 @@
     {
       "id": "18-cankiri-kaya-tuzu",
       "name": "Çankırı Kaya Tuzu",
-      "category": "diger",
+      "category": "kiler",
       "registered": true,
       "registrationType": "menşe",
       "description": "Balıbağı köyündeki ocaktan yerin yaklaşık 150 m altından çıkarılan kaya tuzu. Yöre yemeklerinde ve küpecik peyniri gibi ürünlerin tuzlanmasında kullanılır.",
+      "registration": {
+        "no": 1377,
+        "date": "2023-06-06",
+        "group": "Yiyecekler için çeşni / lezzet vericiler, soslar ve tuz"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Çankırı İl Kültür ve Turizm Müdürlüğü",
@@ -308,6 +380,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Çankırı'ya 18 km uzaklıktaki Eldivan ilçesinin bağlarında yetişen kiraz. İlçede her yaz üç gün süren Kiraz Bayramı'nda kiraz yarışmaları ve yağlı güreş yapılır.",
+      "registration": {
+        "no": 1550,
+        "date": "2024-03-04",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Çankırı İl Kültür ve Turizm Müdürlüğü",
@@ -322,6 +399,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Yumurtalı hamurdan açılan ince yufkalar kısa süre haşlanıp tereyağıyla yağlanarak kat kat dizilir, arasına baharatlı kıyma konur ve fırında kızartılır.",
+      "registration": {
+        "no": 1396,
+        "date": "2023-07-03",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Çankırı İl Kültür ve Turizm Müdürlüğü"
@@ -335,6 +417,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kısa boylarda kesilip haşlanan pırasa kabukları pirinç, kıyma, soğan ve salçalı iç ile doldurulur, tereyağlı salçalı suda pişirilir; sıcak ve limonla yenir.",
+      "registration": {
+        "no": 1557,
+        "date": "2024-03-07",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Çankırı İl Kültür ve Turizm Müdürlüğü"
@@ -348,6 +435,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Mayalı hamurdan elde açılan, odun ateşinde külle sıvanmış sacda pişirilen yaklaşık 20-25 cm çapında yumuşak ekmek; yörede sac ekmeği de denir. Yalnızca Şabanözü ilçesinde yapılan ürün bu adı taşır.",
+      "registration": {
+        "no": 981,
+        "date": "2021-12-22",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"

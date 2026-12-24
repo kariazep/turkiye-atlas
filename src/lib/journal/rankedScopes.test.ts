@@ -16,7 +16,14 @@ const ofKind = (kind: AtlasPlace['kind']) =>
 const CASTLES = ofKind('kale').slice(0, 8);
 const [A, B, C, D] = CASTLES;
 const [LAKE] = ofKind('gol');
-const OTHERS = ofKind('diger').slice(0, 2);
+// Atlasta “diğer” türünde yer yoktur: iki yerin türü örnek atlasta “diğer” yapılır.
+const OTHERS = ofKind('gol').slice(1, 3);
+const WITH_OTHERS: AtlasSource = Object.fromEntries(
+  Object.entries(atlasByPlate).map(([plate, file]) => [
+    plate,
+    { ...file, places: file.places.map((place) => (OTHERS.includes(`yer:${place.id}`) ? { ...place, kind: 'diger' as const } : place)) },
+  ]),
+);
 const DISHES = Object.values(atlasByPlate).flatMap(({ foods }) => foods.filter(({ category }) => category === 'yemek').map(({ id }) => `lezzet:${id}`));
 const VENUES = Object.values(atlasByPlate).flatMap(({ venues }) => venues.map(({ id }) => `mekan:${id}`)).slice(0, 2);
 const SCOPE = 'yer:kale';
@@ -93,7 +100,7 @@ describe('adaylar', () => {
         lmja3k9z4: { name: 'Tamam', color: 'navy', items: [A, B, C] },
       },
     });
-    const { kinds, lists } = rankingChoices(journal, atlasByPlate);
+    const { kinds, lists } = rankingChoices(journal, WITH_OTHERS);
     expect(kinds).toEqual([{ kind: { kind: 'yer', sub: 'kale' }, count: 2 }, { kind: { kind: 'lezzet', sub: 'yemek' }, count: 3 }]);
     expect(lists.map(({ list: { name }, count, obstacle }) => [name, count, obstacle])).toEqual([['Karışık', 2, 'mixed'], ['Tek', 1, 'few'], ['Boş', 0, 'few'], ['Tamam', 2, null]]);
   });
@@ -198,7 +205,7 @@ describe('görünen sıra ve dosya', () => {
       lists: listed([A, B]),
       rankings: { 'lezzet:yemek': [DISHES[1], DISHES[0]], [SCOPE]: [B, D, A], 'yer:gol': [LAKE], 'yer:diger': OTHERS, [LIST_SCOPE]: [A, B] },
     });
-    expect(kindRankings(journal, atlasByPlate)).toEqual([
+    expect(kindRankings(journal, WITH_OTHERS)).toEqual([
       { kind: { kind: 'yer', sub: 'kale' }, count: 3, ranked: 2 },
       { kind: { kind: 'lezzet', sub: 'yemek' }, count: 2, ranked: 2 },
     ]);

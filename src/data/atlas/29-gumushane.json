@@ -1,8 +1,16 @@
 {
   "schemaVersion": 2,
   "province": 29,
-  "updatedOn": "2026-12-14",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
+  "whenToGo": "Hava mayıs başından eylül sonuna kadar gezmek için ılımandır. Mayısta sık sık yağmur yağar; kış soğuk geçer.",
+  "bestMonths": [
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
   "places": [
     {
       "id": "29-karaca-magarasi",
@@ -12,6 +20,10 @@
       "lat": 40.54429,
       "lon": 39.40289,
       "why": "Cebeli köyündeki mağara 1990'larda turizme açıldı; yaklaşık 105 metrelik yatay salonlarında sarkıt, dikit ve beyazdan koyu maviye travertenler görülür. Kasımdan nisana kapalıdır; Nisan 2026'da yoldaki kaya düşmesi çalışması için geçici kapatıldı. Açık mı, gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/4874702122",
+        "wikidata": "Q4810702"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı",
         "memurlar.net",
@@ -79,6 +91,9 @@
       "lat": 40.40107,
       "lon": 39.07321,
       "why": "Gülaçar köyünden sonra yol bitince yaklaşık 3 km yürünerek ulaşılan parkta 2.700 ile 3.000 metre arasında yirmiden fazla buzul gölü vardır; en yüksek nokta 3.331 metrelik Abdalmusa Tepesi'dir. Ziyaret için en uygun dönem yazdır.",
+      "ids": {
+        "osm": "way/297181662"
+      },
       "sources": [
         "TRT Haber",
         "A Haber",
@@ -111,6 +126,9 @@
       "lat": 40.02865,
       "lon": 39.59928,
       "why": "Sadak köyündeki antik kent, uzun süre Roma'nın XV. Apollinaris Lejyonu'nun ana üssü oldu. Lejyon kalesinin sur izleri ve su kemerinin ayakta kalan kemerleri görülür; kazılar 2018'den beri sürüyor, 2025'te bir lejyoner zırhı bulundu.",
+      "ids": {
+        "osm": "way/1548578880"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "NTV",
@@ -162,6 +180,9 @@
       "lat": 40.36921,
       "lon": 39.5467,
       "why": "Gümüşhane-Kelkit yolundan ayrılan 6,5 km'lik yolla ulaşılan kale, yaklaşık 130 metrelik sarp bir kayanın üstünde, 1.760 metre yükseklikte durur. 14. yüzyılda Trabzon İmparatorluğu döneminde yapıldığı yazılır; 2007'de onarıldı. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/961132485"
+      },
       "sources": [
         "GZT",
         "Ensonhaber",
@@ -212,6 +233,9 @@
       "lat": 40.46988,
       "lon": 39.45267,
       "why": "Kente ve Süleymaniye Mahallesi'ne yukarıdan bakan sarp kayalıktaki kale yaklaşık 1.530 metre yüksekliktedir ve Bizans dönemine yakıştırılır. 2018'de başlayan onarımda iç surlar ve burçlar ortaya çıkarılıp aslına uygun biçimde onarıldı. Çıkılabilir mi, gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/891063499"
+      },
       "sources": [
         "TRT Haber",
         "OpenStreetMap",
@@ -244,6 +268,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Dut şırasının bal, süt, un ve şekerle pişirilip bezlere yayılması, üstüne ceviz ya da fındık serpilip kurutulmasıyla yapılan pestil. Sade, cevizli, fındıklı ve fındık ezmeli sarma gibi çeşitleri vardır.",
+      "registration": {
+        "no": 63,
+        "date": "2004-12-27",
+        "group": "Çikolata, şekerleme ve türevi ürünler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -259,6 +288,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "İpe dizilmiş cevizlerin dut şırası, bal, süt ve undan pişirilen koyu bulamaca en az üç kez batırılıp her seferinde kurutulmasıyla yapılan, cevizli sucuğa benzeyen şekerleme; aylarca bozulmadan saklanır.",
+      "registration": {
+        "no": 62,
+        "date": "2004-12-27",
+        "group": "Çikolata, şekerleme ve türevi ürünler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -274,6 +308,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Sacda pişen yufkanın sıcakken kıvrılıp dilimlenmesi ve fırında kurutulmasıyla hazırlanır; sıcak suyla yumuşatılıp üstüne sarımsaklı yoğurt ve cevizli kızgın tereyağı dökülerek yenir. Ramazan sofralarında sık yapılır.",
+      "registration": {
+        "no": 222,
+        "date": "2017-10-27",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "CNN Türk",
@@ -290,6 +329,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kürtün'ün Araköy'ünde yalnızca un, su, tuz ve kuşaktan kuşağa aktarılan ekşi mayayla yoğrulup odun ateşli taş fırında saatlerce pişirilen, ortalama 4 kg'lık iri somun. Kiloyla satılır, bir haftayı aşkın taze kalır.",
+      "registration": {
+        "no": 449,
+        "date": "2019-09-04",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "NTV",
@@ -304,6 +348,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Ekşi mayalı, sütlü ve yumurtalı hamurun baklava yufkası inceliğinde açılıp tereyağıyla sarılması ve gül biçiminde kıvrılıp odun ateşli taş fırında pişirilmesiyle yapılan içsiz, tereyağı kokulu kete.",
+      "registration": {
+        "no": 961,
+        "date": "2021-12-02",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -318,6 +367,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kaymağı alınıp kendiliğinden ekşiyen inek sütünün pıhtısı yeniden sütle ısıtılıp yoğrularak yapılır; gözeneksiz, ısıtınca eriyen yarı sert bir peynirdir. Taze ya da toprak altında en az üç ay olgunlaştırılarak yenir.",
+      "registration": {
+        "no": 694,
+        "date": "2021-03-17",
+        "group": "Peynirler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -327,10 +381,15 @@
     {
       "id": "29-siran-kok-pekmezi",
       "name": "Şiran Kök Pekmezi",
-      "category": "diger",
+      "category": "kiler",
       "registered": true,
       "registrationType": "mahreç",
       "description": "Şeker pancarı köklerinin doğranıp suda kaynatılması, süzülen suyun koyulaşana dek pişirilmesiyle elde edilen, siyaha yakın renkli ve karamel kokulu pekmez; Şiran, Kelkit ve Köse'de yapılır.",
+      "registration": {
+        "no": 1559,
+        "date": "2024-03-11",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -340,10 +399,15 @@
     {
       "id": "29-kelkit-seker-fasulyesi",
       "name": "Kelkit Şeker Fasulyesi",
-      "category": "diger",
+      "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
       "description": "Kelkit ve çevresinde yetiştirilen ince kabuklu kuru fasulye; kabuğu ince olduğu için çabuk pişer. Üretici birliğinin başvurusuyla tescillendi; 2025'te ekili alan yaklaşık 10 bin dekara çıktı.",
+      "registration": {
+        "no": 479,
+        "date": "2020-01-02",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Hürriyet"

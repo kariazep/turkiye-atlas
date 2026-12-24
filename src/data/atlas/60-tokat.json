@@ -1,8 +1,17 @@
 {
   "schemaVersion": 2,
   "province": 60,
-  "updatedOn": "2026-12-14",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
+  "whenToGo": "Hava mayıs başından ekim sonuna kadar gezmek için ılımandır. Mayısta sık sık yağmur yağar.",
+  "bestMonths": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
   "places": [
     {
       "id": "60-gok-medrese",
@@ -30,12 +39,18 @@
       "lat": 40.3160836,
       "lon": 36.5465929,
       "why": "15. yüzyıl başına tarihlenen, iki yanı uzun arastalı Osmanlı bedesteni 2012'den beri il müzesidir. Maşat Höyük'ten çıkan Hitit tabletleri, Roma bronzları, Selçuklu sikkeleri ve Tokat yazmacılığı ile bakırcılığına ayrılmış bölümler sergilenir.",
+      "fee": "ucretsiz",
+      "ids": {
+        "osm": "way/186285288",
+        "wikidata": "Q123663044"
+      },
       "sources": [
         "Wikipedia (en)",
         "bizevdeyokuz",
         "goturkiye.com",
         "OpenStreetMap",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -46,12 +61,15 @@
       "kind": "muze",
       "lat": 40.311948,
       "lon": 36.55211,
-      "why": "Ahşap çatkılı, iki katlı konak 18. yüzyıl Osmanlı sivil mimarisinin barok süslemeli örneklerindendir; Paşa Odası'nın oymalı tavanı öne çıkar. Bakanlık 1985'te satın aldı, 1989'dan beri müze evdir ve giriş ücretsizdir.",
+      "status": "gecici-kapali",
+      "why": "Ahşap çatkılı, iki katlı konak 18. yüzyıl Osmanlı sivil mimarisinin barok süslemeli örneklerindendir; Paşa Odası'nın oymalı tavanı öne çıkar. Bakanlık 1985'te satın aldı, 1989'dan beri müze evdir. Eylül 2026'dan beri bakım ve onarım için geçici olarak kapalı. Gitmeden bakılmalı.",
       "sources": [
         "Kültür ve Turizm Bakanlığı (müzeler sitesi)",
         "bizevdeyokuz",
         "goturkiye.com",
-        "Wikidata"
+        "Wikidata",
+        "Kültür Varlıkları ve Müzeler Genel Müdürlüğü (kapalı müzeler listesi)",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -63,6 +81,10 @@
       "lat": 40.317825,
       "lon": 36.5486932,
       "why": "Şehrin ortasındaki Hisartepe'ye kurulu kalenin en eski izleri 5-6. yüzyıla gider; 1074'te Danişmendlilere geçti. Zindanında Eflak prensi III. Vlad'ın tutulduğu anlatılır; tepeden eski şehir ve Yeşilırmak vadisi görülür.",
+      "ids": {
+        "osm": "way/231221316",
+        "wikidata": "Q6099157"
+      },
       "sources": [
         "bizevdeyokuz",
         "Wikipedia (en)",
@@ -96,6 +118,10 @@
       "lat": 40.3107535,
       "lon": 36.554282,
       "why": "Kuruluşu 1638'e dayanan, bugünkü yapısı 18-19. yüzyıldan kalan dergâhın on altı ahşap sütunlu semahanesi korunmuştur. 2005'teki onarımdan sonra vakıf müzesi olarak açıldı.",
+      "ids": {
+        "osm": "node/6990384536",
+        "wikidata": "Q132682126"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "bizevdeyokuz",
@@ -114,6 +140,10 @@
       "lat": 40.3177349,
       "lon": 36.5516395,
       "why": "1626-1632 arasında yapıldığı düşünülen iki katlı, açık avlulu Osmanlı hanı; avlusunda kubbeli bir mescit vardır. 1997-2007 onarımından sonra el sanatı atölyeleri, hediyelik dükkânlar ve kafeyle kullanılıyor.",
+      "ids": {
+        "osm": "relation/12014740",
+        "wikidata": "Q54935354"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "bizevdeyokuz",
@@ -148,6 +178,9 @@
       "lat": 40.3574158,
       "lon": 36.6386842,
       "why": "Gümenek yakınında, Yeşilırmak kıyısındaki Komana Pontika, Anadolu tanrıçası Ma'nın tapınağıyla Pontus'un önemli dinî merkeziydi. ODTÜ ekibinin kazılarında Roma katmanları ve olasılıkla cami olan bir Selçuklu yapısı ortaya çıktı.",
+      "ids": {
+        "osm": "way/275298480"
+      },
       "sources": [
         "Hürriyet Daily News",
         "Wikipedia (en)",
@@ -164,6 +197,10 @@
       "lat": 40.2273137,
       "lon": 36.3015033,
       "why": "Pazar'ın güneydoğusundaki Ballıca köyünde, yaklaşık 3,4 milyon yıllık olduğu söylenen mağara sarkıt, dikit, sütun ve havuzlarıyla bilinir; 1995'te ziyarete açıldı. Salonlarda cüce yarasa kolonileri yaşar; UNESCO geçici listesindedir.",
+      "ids": {
+        "osm": "node/2331729324",
+        "wikidata": "Q4852313"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Wikipedia (en)",
@@ -199,6 +236,10 @@
       "lat": 40.5919818,
       "lon": 36.9593553,
       "why": "Kökü Pontus Krallığı'na giden, Roma, Bizans ve Danişmendli dönemlerinde güçlendirilen kale üç sıra surla çevrilidir ve Türkiye'nin ikinci büyük kalesi olarak anılır. İçinde hamam, mescit, medrese ve kilise kalıntıları var; kazılar sürüyor.",
+      "ids": {
+        "osm": "node/11655731311",
+        "wikidata": "Q118958180"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "bizevdeyokuz",
@@ -215,6 +256,10 @@
       "lat": 40.3040122,
       "lon": 35.8908129,
       "why": "Höyük üzerine kurulu Roma dönemi kalesi, Sezar'ın MÖ 47'de Zela'da kazandığı zaferle ve \"Veni, vidi, vici\" sözüyle anılır. Girişte 2022'de açılan Veni Vidi Vici Şehir Müzesi var; Nisan 2026'da sağanak surun bir bölümünü yıktı. Gitmeden gezilebilir mi bakılmalı.",
+      "ids": {
+        "osm": "way/169447920",
+        "wikidata": "Q21527391"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "NTV",
@@ -250,6 +295,10 @@
       "lat": 40.4076443,
       "lon": 36.9021222,
       "why": "Yeşilırmak üzerinde 1966'da tamamlanan 78 metrelik toprak dolgu barajın gölü Tokat'ın yaklaşık 28 km doğusundadır. Gölde alabalık ve somon üretiliyor; kıyıdaki tesislerde balık yenir, tekne gezisi yapılır.",
+      "ids": {
+        "osm": "relation/9346572",
+        "wikidata": "Q1089548"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Wikipedia (en)",
@@ -267,6 +316,10 @@
       "lat": 40.4483515,
       "lon": 37.2727428,
       "why": "Reşadiye'ye yaklaşık 17 km uzaklıktaki heyelan set gölü ormanlarla çevrilidir; 2011'den beri tabiat parkıdır. Göl çevresinde yürüyüş, piknik, sportif olta balıkçılığı ve seyir terası vardır.",
+      "ids": {
+        "osm": "way/81825401",
+        "wikidata": "Q6000752"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "İstiklal",
@@ -283,6 +336,10 @@
       "lat": 40.7058316,
       "lon": 36.451485,
       "why": "Erbaa'nın Akça köyündeki caminin dışı sadedir; içinde çivisiz birleştirilmiş ahşap bölümler, altıgen desenli boyalı tavan ve üç yanda ahşap revaklar bulunur. Adını 1688'de bağışta bulunan Osmanlı veziri Silahtar Ömer Paşa'dan alır.",
+      "ids": {
+        "osm": "way/1374082284",
+        "wikidata": "Q6083081"
+      },
       "sources": [
         "DHA",
         "bizevdeyokuz",
@@ -300,6 +357,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kuzu eti, patlıcan, patates, domates, biber ve sarımsak şişlere dizilip özel ocakta dik asılarak pişirilir; şişin tepesindeki kuyruk yağı eriyip hepsine damlar. Altına serilen ince pide suyunu çeker. Siparişle ve belli aylarda yapılır; hangi aylar olduğu gitmeden sorulmalı.",
+      "registration": {
+        "no": 188,
+        "date": "2015-07-31",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "bizevdeyokuz",
@@ -313,10 +375,15 @@
     {
       "id": "60-tokat-bez-sucuk",
       "name": "Tokat Bez Sucuk",
-      "category": "diger",
+      "category": "et-balik",
       "registered": true,
       "registrationType": "mahreç",
       "description": "Dana eti, koyun kuyruk yağı, sarımsak ve baharatla yoğrulan karışım beyaz pamuklu bezlere doldurulur. Nemi ve ısısı ayarlı odalarda 10-12 gün kurutulurken birkaç kez merdaneyle bastırılır; bu yüzden yassı olur.",
+      "registration": {
+        "no": 990,
+        "date": "2022-01-03",
+        "group": "İşlenmiş ve işlenmemiş et ürünleri"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -330,6 +397,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Nohut mayasıyla kabartılan hafif bir çörek; sade, cevizli, kuru üzümlü ve kakaolu çeşitleri vardır, üstüne yumurta sürülüp taş fırında pişirilir. Ramazan sofralarının yerleşik ürünüdür.",
+      "registration": {
+        "no": 895,
+        "date": "2021-09-17",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -345,6 +417,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Bol tereyağıyla yapılan, pideye benzeyen bir fırın ekmeği; taş tabanlı fırınlarda pişer ve sabahın erken saatlerinde fırınlarda satılır.",
+      "registration": {
+        "no": 897,
+        "date": "2021-09-17",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "CNN Türk (AA)",
@@ -356,10 +433,15 @@
     {
       "id": "60-tokat-narince-asma-yapragi",
       "name": "Tokat Narince Salamura Asma Yaprağı",
-      "category": "diger",
+      "category": "kiler",
       "registered": true,
       "registrationType": "menşe",
       "description": "Narince üzüm asmasının ince, esnek ve damarları yumuşak yaprakları salamuraya yatırılır; yıl boyu sarma ve dolmada kullanılır. Erbaa Narince bağ yaprağı da ayrıca tescillidir.",
+      "registration": {
+        "no": 420,
+        "date": "2019-02-28",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "yemek.com",
@@ -402,6 +484,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Pekmez toprağıyla durultulup kaynatılan üzüm şırasının yumurta akıyla uzun süre çırpılmasıyla yapılan, açık renkli ve katı kıvamlı pekmez.",
+      "registration": {
+        "no": 118,
+        "date": "2009-11-17",
+        "group": "Çikolata, şekerleme ve türevi ürünler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -416,6 +503,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "İpe dizilen cevizlerin Narince üzüm şırası ve buğday nişastasıyla yapılan bulamaca birkaç kez batırılıp 15-20 gün kurutulmasıyla yapılan tatlı.",
+      "registration": {
+        "no": 224,
+        "date": "2017-11-01",
+        "group": "Çikolata, şekerleme ve türevi ürünler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -431,6 +523,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "İnce, açık renkli ve parlak kabuklu, kolay kırılan ceviz; içi kabuktan bütün çıkar ve açık renklidir. Tescilli üretim alanı Niksar ilçesidir.",
+      "registration": {
+        "no": 177,
+        "date": "2013-12-17",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -445,6 +542,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Hamur yağ ya da ceviz veya haşhaş iç sürülerek katlanır, 10-12 kat elde edilir; üstüne yumurta sarısı ve susam konup taş tabanlı fırında pişirilir ve sıcak yenir.",
+      "registration": {
+        "no": 1375,
+        "date": "2023-06-06",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -458,6 +560,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Hamur tereyağıyla karıştırılmış Niksar cevizi ya da haşhaşla defalarca katlanıp yuvarlak açılır, yumurta sarısı ve susamla meşe ya da çam odunlu taş fırında pişirilir; sade çeşidi de vardır.",
+      "registration": {
+        "no": 181,
+        "date": "2014-01-28",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",

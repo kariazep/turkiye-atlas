@@ -1,8 +1,15 @@
 {
   "schemaVersion": 2,
   "province": 80,
-  "updatedOn": "2026-12-14",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
+  "whenToGo": "Nisan, mayıs, ekim ve kasım gezmek için ılımandır. Haziran, temmuz, ağustos ve eylül sıcak geçer.",
+  "bestMonths": [
+    4,
+    5,
+    10,
+    11
+  ],
   "places": [
     {
       "id": "80-karatepe-aslantas-acik-hava-muzesi",
@@ -12,13 +19,20 @@
       "lat": 37.29585,
       "lon": 36.25375,
       "why": "MÖ 8. yüzyılda Azatiwada'nın yaptırdığı Geç Hitit sınır kalesinin kapılarında aslan ve sfenks kabartmaları ile Luvice-Fenikece uzun yazıtlar yerinde durur. Yazıtlar 2025'te UNESCO Dünya Belleği listesine girdi; alanı Halet Çambel müzeye dönüştürdü.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "node/723160995",
+        "wikidata": "Q1729026"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı (turkishmuseums.com)",
         "İletişim Başkanlığı",
         "goturkiye.com",
         "Wikipedia (en)",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -46,13 +60,15 @@
       "lat": 37.17743,
       "lon": 36.18744,
       "why": "Artemis Perasia kültüyle bilinen antik kentte kale tepesinin eteğinde sütunlu cadde, tiyatro, hamam ve kilise kalıntıları gezilir. Kazılar 2009'dan beri sürüyor; 2023'te MÖ 6. yüzyıla tarihlenen bir tapınak bulundu. Giriş ücretsizdir.",
+      "fee": "ucretsiz",
       "sources": [
         "Kültür ve Turizm Bakanlığı (turkishmuseums.com)",
         "Hürriyet Daily News",
         "Daily Sabah",
         "goturkiye.com",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -64,6 +80,10 @@
       "lat": 37.37306,
       "lon": 36.1028,
       "why": "Eski bir kilise yapısı, 15. yüzyıl sonunda Dulkadiroğulları döneminde camiye çevrildi; 1924'ten sonra boş kalan yapı onarılıp 2020'de yeniden ibadete açıldı. Depremde zarar gören minaresi ve duvarı onarıldıktan sonra Ocak 2026'da tekrar açıldı.",
+      "ids": {
+        "osm": "way/302554973",
+        "wikidata": "Q55603498"
+      },
       "sources": [
         "Milliyet",
         "Takvim",
@@ -97,10 +117,18 @@
     {
       "id": "80-osmaniye-yer-fistigi",
       "name": "Osmaniye Yer Fıstığı",
-      "category": "diger",
+      "category": "kuruyemis",
       "registered": true,
       "registrationType": "menşe",
       "description": "Derin kırışıklı, krem ile açık kahve arası kabuklu yer fıstığı; iç zarı pembeden koyu kırmızıya değişir, kavrulunca kabuğu kolay kırılır. 2003'te tescil edildi, 2024'te AB'de korumalı menşe adı oldu. İl, 2025'te yaklaşık 52 bin ton ürün bekliyordu.",
+      "registration": {
+        "no": 54,
+        "date": "2003-06-18",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
+      "badges": [
+        "ab-tescil"
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "AB Türkiye Delegasyonu",
@@ -112,10 +140,15 @@
     {
       "id": "80-kadirli-turpu",
       "name": "Kadirli Turpu",
-      "category": "diger",
+      "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
       "description": "Parlak kırmızı kabuklu, beyaz etli, yuvarlak ve ortalama 150-200 gramlık turp; hafif acımsı ve gevrektir. Kadirli, Sumbas ve Merkez'de yetişir, kasım-mart arasında hasat edilip Savrun Çayı kıyısındaki havuzlarda yıkanır.",
+      "registration": {
+        "no": 531,
+        "date": "2020-09-04",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -127,10 +160,15 @@
     {
       "id": "80-osmaniye-zeytinyagi",
       "name": "Osmaniye Zeytinyağı",
-      "category": "diger",
+      "category": "kiler",
       "registered": true,
       "registrationType": "mahreç",
       "description": "Gemlik ve Ayvalık çeşidi zeytinlerin hasattan sonraki 48 saat içinde sıkılmasıyla elde edilen natürel sızma yağ; meyvemsi, belirgin acı ve yakıcı tatlıdır, rengi zeytinin olgunluğuna göre yeşilden sarıya değişir. 2023'te tescil edildi.",
+      "registration": {
+        "no": 1317,
+        "date": "2023-01-11",
+        "group": "Tereyağı dâhil katı ve sıvı yağlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -146,6 +184,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kuşbaşı kuzu etinin kuyruk yağı, kuru soğan, domates, biber ve sarımsakla, sıvı yağ ve salça katılmadan kapalı tepside saatlerce fırında pişirildiği yemek. Tescile göre yalnızca Zorkun Yaylası'nda yapılır; ekmek ve ayranla sunulur.",
+      "registration": {
+        "no": 1477,
+        "date": "2023-09-29",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -161,6 +204,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Un, yoğurt, süt, şeker, tereyağı ve tarçın, mahlep, sakız, karanfil gibi baharatlarla yoğrulan mayalı hamurdan yapılan, üstü susamlı, 8-10 cm çaplı yuvarlak çörek. Adını Ramazan Bayramı sofralarından alır; bez torbada aylarca saklanır.",
+      "registration": {
+        "no": 1467,
+        "date": "2023-09-08",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "goturkiye.com",
@@ -176,6 +224,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Yörede yaş kömbe de denir. Süzme yoğurtlu, baharatlı hamur tepsiye kenarları yükseltilerek yayılır; ortasına yoğurt, un, şeker ya da pekmez ve tereyağıyla hazırlanan muhallebimsi iç dökülür, sacda ya da fırında pişirilip dilimlenir.",
+      "registration": {
+        "no": 1221,
+        "date": "2022-09-13",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Posta",
@@ -191,6 +244,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Dana kıyma, yağ, sarımsak ve baharatla yoğrulan karışım bağırsağa doldurulmadan yuvarlak biçimlenir, kömür ateşindeki sacda pişirilip spatulayla doğranır; yarım ekmeğe domates ve sumaklı soğanla konur. Haziran 2026'da tescil edildi.",
+      "registration": {
+        "no": 1865,
+        "date": "2026-06-09",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Hürriyet Bigpara",

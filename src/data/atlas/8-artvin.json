@@ -1,8 +1,16 @@
 {
   "schemaVersion": 2,
   "province": 8,
-  "updatedOn": "2026-12-14",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
+  "whenToGo": "Hava mayıs başından eylül sonuna kadar gezmek için ılımandır. Mayıs ve haziranda sık sık yağmur yağar.",
+  "bestMonths": [
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
   "places": [
     {
       "id": "8-borcka-karagol",
@@ -64,6 +72,10 @@
       "lat": 41.25923,
       "lon": 42.32686,
       "why": "Şavşat merkezine birkaç kilometre kala, Söğütlü Mahallesi'nde yüksek bir kayanın üstüne kurulu Gürcü Bagratlı dönemi kalesi. Yaklaşık 15 metrelik silindir biçimli kulesi, sarnıcı ve bir şapelin kalıntıları görülebilir.",
+      "ids": {
+        "osm": "node/3761638348",
+        "wikidata": "Q65285189"
+      },
       "sources": [
         "CNN Türk",
         "Turkish Airlines Blog",
@@ -97,6 +109,9 @@
       "lat": 41.13319,
       "lon": 42.0511,
       "why": "Artvin-Ardanuç yolunun Ardanuç'a yakın kesimindeki dar ve dik duvarlı kanyon 2003'ten beri birinci derece doğal sit alanı. Kayalık, yer yer tek kişilik patikalarla gezilir; giriş ücretsizdir, en çok ilkbahar ve yazın ziyaret edilir. Gezilen bölümün yeri gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/1184671823"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "CNN Türk",
@@ -251,6 +266,10 @@
       "lat": 41.14042,
       "lon": 41.6557,
       "why": "1994'te millî park ilan edilen dar, V biçimli genç vadi; fay yamaçlarından dökülen şelaleleri ve bir kısmı endemik yüzlerce bitki türüyle bilinir. Şehre yaklaşık 12 km uzaklıktaki cam seyir terası Hatila Deresi'ne yaklaşık 220 metre yüksekten bakar.",
+      "ids": {
+        "osm": "way/126545992",
+        "wikidata": "Q6079009"
+      },
       "sources": [
         "CNN Türk",
         "Turkish Airlines Blog",
@@ -265,10 +284,13 @@
       "id": "8-atatepe",
       "name": "Atatepe Atatürk Anıtı",
       "district": "Merkez",
-      "kind": "diger",
+      "kind": "anit",
       "lat": 41.17081,
       "lon": 41.82869,
       "why": "Şehre bakan tepedeki Atatürk heykelini Gürcü heykeltıraş Jumber Jikia çelik ve bakırdan yaptı; 2012'de tamamlandı. Dünyanın en büyük Atatürk heykeli olarak tanıtılır ve yılda 35.000'i aşkın ziyaretçi çeker.",
+      "ids": {
+        "osm": "node/5141353421"
+      },
       "sources": [
         "Wikipedia (en)",
         "goturkiye.com",
@@ -320,6 +342,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Yazın ipe dizilip güneşte kurutulan taze fasulyeden yapılan kış yemeği. Islatılıp haşlanan fasulye salça, soğan ve isteğe göre bulgurla pişirilir; üstüne naneli, pul biberli kızgın tereyağı dökülür.",
+      "registration": {
+        "no": 303,
+        "date": "2017-12-26",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -334,6 +361,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Yüksek yaylalarda otlayan ineklerin sütünden yapılan tereyağıyla katlanan yuvarlak hamurların odun ateşli kuzinede pişirilmesiyle yapılır. Dışı çıtır, içi katmanlıdır; bir tanesi 150-200 gram gelir.",
+      "registration": {
+        "no": 745,
+        "date": "2021-05-03",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -348,6 +380,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Mısır unu, hamsi ve pırasa, soğan, pazı, maydanoz gibi sebzelerin birlikte yoğrulup taş fırında pişirilmesiyle yapılan ekmek.",
+      "registration": {
+        "no": 904,
+        "date": "2021-09-24",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -360,10 +397,15 @@
     {
       "id": "8-hatila-bali",
       "name": "Hatila Balı",
-      "category": "diger",
+      "category": "bal",
       "registered": true,
       "registrationType": "menşe",
       "description": "Hatila Vadisi Millî Parkı'ndaki Taşlıca köyü çevresinde üretilen, açık kehribar-sarı renkli, akışkan bal. Boğazda hafif bir yanma bırakır, zamanla kremamsı kristalleşebilir.",
+      "registration": {
+        "no": 893,
+        "date": "2021-09-17",
+        "group": "Bal"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -374,10 +416,15 @@
     {
       "id": "8-arhavi-kestane-bali",
       "name": "Arhavi Kestane Balı",
-      "category": "diger",
+      "category": "bal",
       "registered": true,
       "registrationType": "menşe",
       "description": "Arhavi'de çoğunlukla Kafkas arısıyla üretilen, polenlerinin en az yüzde 70'i kestaneden gelen kahverengi bal. Hafif acı ve buruk tadı, boğazda bıraktığı yanma hissiyle tanınır.",
+      "registration": {
+        "no": 1252,
+        "date": "2022-11-10",
+        "group": "Bal"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -392,6 +439,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Borçka'da yetişen, şeker oranı düşük yerel elma. Ağaçları bir yıl ürün verip bir yıl dinlenir; meyvesi bozulmaya ve soğuğa dayanıklıdır, yaklaşık dokuz ay saklanabilir.",
+      "registration": {
+        "no": 1284,
+        "date": "2022-12-09",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "TRT Haber",
@@ -406,6 +458,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kuru fasulye ve bulgurun nişasta, tuz ve kara üzüm ya da armut pekmeziyle koyulaşana dek pişirildiği, aşureyi andıran tatlı. Şeker katılmaz; sıcak ya da soğuk yenir.",
+      "registration": {
+        "no": 1732,
+        "date": "2025-05-05",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"

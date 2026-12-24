@@ -1,8 +1,13 @@
 {
   "schemaVersion": 2,
   "province": 56,
-  "updatedOn": "2026-12-14",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
+  "whenToGo": "Mayıs ve ekim gezmek için ılımandır. Haziran, temmuz, ağustos ve eylül sıcak geçer.",
+  "bestMonths": [
+    5,
+    10
+  ],
   "places": [
     {
       "id": "56-botan-vadisi-milli-parki",
@@ -12,6 +17,10 @@
       "lat": 37.89353,
       "lon": 41.97244,
       "why": "Botan Çayı'nın kentin hemen güneyinde açtığı derin vadi 2019'da Türkiye'nin 45. millî parkı oldu. Merkez, Tillo ve Eruh'a yayılan yaklaşık 29 km'lik parkurda yürüyüş, rafting ve yamaç paraşütü yapılabiliyor.",
+      "ids": {
+        "osm": "relation/11201845",
+        "wikidata": "Q85969042"
+      },
       "sources": [
         "NTV",
         "Wikipedia (en)",
@@ -47,6 +56,9 @@
       "lat": 37.94913,
       "lon": 42.00971,
       "why": "Marifetname yazarı Erzurumlu İbrahim Hakkı'nın hocası İsmail Fakirullah için yaptırdığı türbede ikisi birlikte yatar. Her yıl 21 Mart ve 23 Eylül sabahı güneş ışığı bir pencere ve kuleden yansıyıp sandukaya düşer; düzenek 2011'de yeniden işler hâle getirildi.",
+      "ids": {
+        "osm": "way/1379093736"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı",
         "Küre Ansiklopedi",
@@ -67,6 +79,9 @@
       "lat": 37.94595,
       "lon": 42.04198,
       "why": "Tillo'nun doğusundaki tepede onarılıp ziyarete açılan kalenin cam zeminli seyir terasından ilçe ve çevresindeki vadiler görülür. Bir gezi rehberi her gün 09.00-17.00 arası ücretsiz açık olduğunu yazıyor.",
+      "ids": {
+        "osm": "node/4829465690"
+      },
       "sources": [
         "Milliyet",
         "enuygun",
@@ -83,6 +98,10 @@
       "lat": 37.92507,
       "lon": 41.94533,
       "why": "Kayıtlara göre 1129'da Selçuklu hükümdarı Muğisüddin Mahmud döneminde yapılan cami, turkuaz sırlı tuğla ve çinilerle bezeli minaresiyle tanınır. Zemini çevreden birkaç metre aşağıdadır; 2024'te önü açılsın diye çevresindeki binalar yıkıldı.",
+      "ids": {
+        "osm": "way/700302482",
+        "wikidata": "Q98091621"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "İslam ve İhsan",
@@ -98,7 +117,7 @@
       "id": "56-siirt-saat-kulesi",
       "name": "Siirt Saat Kulesi",
       "district": "Merkez",
-      "kind": "diger",
+      "kind": "kule",
       "lat": 37.92928,
       "lon": 41.94031,
       "why": "Hükümet Caddesi'ndeki kare planlı kesme taş kule, 1905'te yapılan ilk saat kulesinin yerine 1975'te tamamlandı ve kent meydanının simgesi oldu.",
@@ -118,6 +137,10 @@
       "lat": 38.13142,
       "lon": 41.71592,
       "why": "Diyarbakır-Bitlis yolundaki Ziyaret beldesinde, cas denen yöresel alçıyla 1901'de yapılan kubbeli türbe 1967'de çöktü, yerine yenisi yapıldı ve 2001'de onarıldı. Her yıl 16-17 Mayıs'ta anma yapılır; ziyaretçi en çok ilkbaharda gelir.",
+      "ids": {
+        "osm": "way/317673777",
+        "wikidata": "Q131391202"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı",
         "Milliyet",
@@ -154,6 +177,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Sütten kesilmiş, yaylada otlamış kuzunun eti yaklaşık 3 m derinliğindeki kuyu tandırda asılarak, kemikli kısımları alttaki bakır kazanda pişirilir. Gece pişirilip şafakta satılır; Bitlis büryanından ayrı tescillidir.",
+      "registration": {
+        "no": 68,
+        "date": "2005-06-14",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Hürriyet",
@@ -170,6 +198,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Tavuklu, bademli ve kuş üzümlü pilav yoğurtlu bir hamurla kaplanıp kubbe biçimli kapta fırınlanır; ters çevrilip hamur kesilerek sunulur. Misafir sofrasının yemeği olarak bilinir.",
+      "registration": {
+        "no": 58,
+        "date": "2004-07-15",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Bianet",
@@ -186,6 +219,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "İnce bulgur hamurunun içine kuzu kıyması, haşlanmış pirinç ve fesleğenli iç konup köfte suda haşlanır, üzerine pul biberli tereyağı dökülür. Geleneksel olarak pırtike çorbasından sonra yenir.",
+      "registration": {
+        "no": 1574,
+        "date": "2024-04-17",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "CNN Türk",
@@ -201,6 +239,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Ispanak, pirinç, soğan ve salçayla pişirilen çorba, suda bekletilen sumak tanelerinin ekşi suyuyla tatlandırılır. Daha çok kışın yapılır ve kitelle birlikte sofraya gelir.",
+      "registration": {
+        "no": 1817,
+        "date": "2026-02-06",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "CNN Türk",
@@ -215,6 +258,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kepekli undan yoğrulan sert hamur halka yapılıp yumurta ve susamla kaplanır, odun ateşli toprak tandırda yaklaşık 8 saat kurutularak pişirilir. Altı aya kadar bozulmaz; hafifçe suya batırılıp yumuşatılarak yenir.",
+      "registration": {
+        "no": 1398,
+        "date": "2023-07-03",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -229,6 +277,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Un, süt ve şekerle sürekli karıştırılarak koyulaştırılan hamur soğuyunca dilimlenir, üzerine üzüm pekmezi ve ceviz konur. Geleneksel olarak 14 Şubat ile 14 Mart arasında yedi kez yapılır; lohusalara da verilir.",
+      "registration": {
+        "no": 1675,
+        "date": "2024-12-23",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Türkgün"
@@ -242,6 +295,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Tillo bağlarının bineytati ve sinceri üzümlerinden çıkan şıra beyaz toprakla durultulup unla kaynatılır, tepsilere yayılıp güneşte kurutulur. Şeker katılmayan yumuşak bir üzüm pestilidir.",
+      "registration": {
+        "no": 1347,
+        "date": "2023-04-17",
+        "group": "Çikolata, şekerleme ve türevi ürünler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Habertürk"
@@ -251,10 +309,15 @@
     {
       "id": "56-siirt-fistigi",
       "name": "Siirt Fıstığı",
-      "category": "diger",
+      "category": "kuruyemis",
       "registered": true,
       "registrationType": "mahreç",
       "description": "Antep fıstığı türünün Siirt çeşidinden elde edilen, kırmızımsı turuncu kabuklu iri fıstık; yüz tanesi 125-155 g gelir ve çoğunlukla kavrulup çerez olarak yenir. Tescilin coğrafi sınırı komşu beş ili de kapsar.",
+      "registration": {
+        "no": 1770,
+        "date": "2025-09-04",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -270,6 +333,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Adını Şirvan'ın Zivzik (Dişlinar) köyünden alan yerel nar, Botan Çayı boyunca 900-1.400 m'deki yamaçlarda yetişir. İnce kabuklu, iri ve sulu taneli, ekşiliği düşüktür; hasat ekim başından kasım ortasına sürer.",
+      "registration": {
+        "no": 1861,
+        "date": "2026-05-20",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -281,10 +349,15 @@
     {
       "id": "56-pervari-bali",
       "name": "Pervari Balı",
-      "category": "diger",
+      "category": "bal",
       "registered": true,
       "registrationType": "menşe",
       "description": "Pervari'nin dağ eteklerindeki ve yaylalarındaki yonca, adaçayı, kekik gibi bitkilerden toplanan nektarla yapılan koyu kıvamlı bal; karakovan, petekli ve süzme olarak satılır. 2025'te AB tescili için başvuru hazırlandı.",
+      "registration": {
+        "no": 59,
+        "date": "2004-08-19",
+        "group": "Bal"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "haberler.com",

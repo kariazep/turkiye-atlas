@@ -1,8 +1,15 @@
 {
   "schemaVersion": 2,
   "province": 12,
-  "updatedOn": "2026-12-14",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
+  "whenToGo": "Mayıs, haziran, eylül ve ekim gezmek için ılımandır. Mayısta sık sık yağmur yağar; temmuz ve ağustos sıcak, kış soğuk geçer.",
+  "bestMonths": [
+    5,
+    6,
+    9,
+    10
+  ],
   "places": [
     {
       "id": "12-yuzen-adalar",
@@ -12,6 +19,9 @@
       "lat": 38.97235,
       "lon": 40.9452,
       "why": "Hazarşah köyüne bağlı Aksakal mezrasındaki krater gölünde, bitki kökleriyle tutunan topraktan oluşmuş üç küçük ada rüzgârla ya da itilince yer değiştirir. 2003'ten beri tabiat anıtı olarak korunur.",
+      "ids": {
+        "osm": "way/507464104"
+      },
       "sources": [
         "Wikipedia (en)",
         "Küre Ansiklopedi",
@@ -114,6 +124,10 @@
       "lat": 39.3164,
       "lon": 40.34928,
       "why": "Kiğı'nın eski camisi; kapı kitabesine göre 1402'de Akkoyunlu beyi Pir Ali Bey yaptırmış. Kesme taş minaresi özgün hâlini korur; 2017-2018'de onarılıp yeniden ibadete açıldı.",
+      "ids": {
+        "osm": "way/1376652619",
+        "wikidata": "Q127634797"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Bingöl İl Kültür ve Turizm Müdürlüğü",
@@ -145,10 +159,14 @@
       "id": "12-33-sehit-aniti",
       "name": "33 Şehit Anıtı",
       "district": "Merkez",
-      "kind": "diger",
+      "kind": "anit",
       "lat": 38.92898,
       "lon": 40.36151,
       "why": "Bingöl-Elazığ yolunun 13. kilometresinde, 24 Mayıs 1993'te otobüsten indirilerek öldürülen 33 askerin anıldığı alan; 33 metrelik bayrak direği ve 33 temsilî mezar taşı bulunur.",
+      "ids": {
+        "osm": "node/5930888087",
+        "wikidata": "Q25473210"
+      },
       "sources": [
         "Wikipedia (en)",
         "CNN Türk",
@@ -180,10 +198,18 @@
     {
       "id": "12-bingol-bali",
       "name": "Bingöl Balı",
-      "category": "diger",
+      "category": "bal",
       "registered": true,
       "registrationType": "menşe",
       "description": "İl genelindeki yayla bitkilerinden toplanan, açık ile koyu kehribar arası renkte çok çiçekli bal; petek, kesme petek ve süzme olarak satılır. 2022'de menşe adıyla, ardından AB'de korumalı menşe adıyla tescillendi.",
+      "registration": {
+        "no": 1237,
+        "date": "2022-10-07",
+        "group": "Bal"
+      },
+      "badges": [
+        "ab-tescil"
+      ],
       "sources": [
         "Türk Patent tescil belgesi",
         "AB Türkiye Delegasyonu",
@@ -199,6 +225,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Meşe yaprağıyla beslenen bir-iki yaşındaki oğlakların kemikli etinin yalnızca kaya tuzu, su ve kendi yağıyla pişirildiği kavurma. Adını üretildiği Çobantaşı köyü Soğukçeşme mevkiinden alır.",
+      "registration": {
+        "no": 306,
+        "date": "2017-12-25",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent tescil belgesi",
         "DergiPark (Irmak, 2019)",
@@ -210,10 +241,15 @@
     {
       "id": "12-sivan-dut-pekmezi",
       "name": "Sivan Dut Pekmezi",
-      "category": "diger",
+      "category": "kiler",
       "registered": true,
       "registrationType": "mahreç",
       "description": "Genç ilçesinin Servi ve çevre köylerinde yetişen beyaz dutun suyunun kazanlarda kaynatılıp tepsilerde güneşte koyulaştırılmasıyla, katkısız yapılan pekmez.",
+      "registration": {
+        "no": 660,
+        "date": "2021-01-27",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent tescil belgesi",
         "Karar (AA)",
@@ -224,10 +260,15 @@
     {
       "id": "12-yedisu-horoz-kuru-fasulyesi",
       "name": "Yedisu Horoz Kuru Fasulyesi",
-      "category": "diger",
+      "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
       "description": "Yedisu'nun yüksek ovasında Peri Suyu ile sulanarak yerel tohumdan yetiştirilen iri, ince ve parlak beyaz kabuklu kuru fasulye. Kısa sürede pişer ve dağılmaz.",
+      "registration": {
+        "no": 670,
+        "date": "2021-02-12",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent tescil belgesi",
         "NTV (AA)"
@@ -237,10 +278,15 @@
     {
       "id": "12-guldar-domatesi",
       "name": "Guldar Domatesi",
-      "category": "diger",
+      "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
       "description": "Merkez ilçenin Akdurmuş ve çevre köylerinde yerel tohumdan yetiştirilen iri, dilimli, kırmızı domates. Kalın kabuğu sayesinde uzun dayanır; kesildiğinde kırağı gibi parlak bir görünüm verir.",
+      "registration": {
+        "no": 1422,
+        "date": "2023-07-26",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent tescil belgesi",
         "Mynet Finans (AA)"
@@ -254,6 +300,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Cevizli iç, tel kadayıfa sarılıp sarmal biçim verilerek tereyağı ve Sivan dut pekmezi sürülmüş tepsilerde pişirilir, sonra şerbetlenir. 2026'da mahreç işaretiyle tescillendi.",
+      "registration": {
+        "no": 1886,
+        "date": "2026-08-10",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent tescil belgesi",
         "Gerçek Gündem (gzt.com)",

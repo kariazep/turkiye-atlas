@@ -1,8 +1,14 @@
 {
   "schemaVersion": 2,
   "province": 4,
-  "updatedOn": "2026-12-14",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
+  "whenToGo": "Haziran, temmuz ve eylül gezmek için ılımandır. Ağustos sıcak, kış soğuk geçer.",
+  "bestMonths": [
+    6,
+    7,
+    9
+  ],
   "places": [
     {
       "id": "4-agri-dagi",
@@ -30,6 +36,12 @@
       "lat": 39.52038,
       "lon": 44.1291,
       "why": "Doğubayazıt'a bakan bir tepede yapımı 1685'te başlayıp 1784'te biten saray; Osmanlı, Selçuklu ve İran etkilerini taş işçiliğinde birleştirir, cami, hamam, harem ve türbe bölümleri vardır. 2000'den beri UNESCO geçici listesinde; 2024'te 258 binden çok ziyaretçi aldı.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "relation/1382693",
+        "wikidata": "Q1501534"
+      },
       "sources": [
         "Müzeler (turkishmuseums.com)",
         "Kültür ve Turizm Bakanlığı",
@@ -37,7 +49,8 @@
         "DHA",
         "Ağrı İl Kültür ve Turizm Müdürlüğü (2026 faaliyet planı)",
         "OpenStreetMap",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -66,6 +79,10 @@
       "lat": 39.52121,
       "lon": 44.13232,
       "why": "Kalenin güney eteğinde, saraya çıkan yamaçtaki tek kubbeli taş cami 16. yüzyıla tarihlenir ve Yavuz Sultan Selim dönemine bağlanır. Kahverengi, sarı, kırmızı ve beyaz kesme taşla örülen yapı 2012'de onarıldı; ibadete kapalıdır, saray gezisiyle birlikte görülür.",
+      "ids": {
+        "osm": "way/304043708",
+        "wikidata": "Q127787917"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Kültür ve Turizm Bakanlığı",
@@ -83,6 +100,10 @@
       "lat": 39.52131,
       "lon": 44.13286,
       "why": "İshak Paşa Sarayı'nın hemen yanındaki sarp kayalıkta yükselen kalenin kökeni, içindeki kabartmalı kaya mezarına dayanılarak Urartulara bağlanır; Osmanlılar Çaldıran seferi sırasında aldı. Eteğinde eski Doğubayazıt kentinin kalıntıları uzanır.",
+      "ids": {
+        "osm": "node/1502162942",
+        "wikidata": "Q112845176"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı",
         "goturkiye.com",
@@ -118,6 +139,10 @@
       "lat": 39.78101,
       "lon": 43.5672,
       "why": "Taşlıçay ile Doğubayazıt arasında, yaklaşık 2.240 metre yükseklikte bir lav akıntısının önünü kesmesiyle oluşan göl, Türkiye'nin en yüksek göllerindendir. Doğal üreyen kırmızı benekli alabalığı ve adacığıyla bilinir; kışın donan yüzeyinde buz balıkçılığı ve kızak yapılır.",
+      "ids": {
+        "osm": "relation/2861302",
+        "wikidata": "Q3675845"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı",
         "NTV",
@@ -136,6 +161,10 @@
       "lat": 39.35484,
       "lon": 43.86699,
       "why": "Doğubayazıt'ın güneyinde, Van sınırındaki 3.533 metrelik kalkan volkanın yaklaşık 1,1 km genişliğinde bir krateri ve hâlâ gaz ve buhar çıkaran bacaları vardır. 1855'teki gaz ve kül patlaması Türkiye'deki en genç kayıtlı patlama sayılır; eteklerine lav akıntıları yayılır.",
+      "ids": {
+        "osm": "node/883963518",
+        "wikidata": "Q1125445"
+      },
       "sources": [
         "MTA Türkiye Volkanları",
         "DHA",
@@ -153,6 +182,9 @@
       "lat": 39.49305,
       "lon": 43.65008,
       "why": "Diyadin'in yaklaşık 5 km güneyinde, Murat Nehri vadisine dağılmış Davut, Köprü ve Yılanlı gibi kaynaklardan oluşan sıcak su alanı; sıcaklık kaynağa göre 40 ile 78 derece arasında verilir. Açık ve kapalı havuzlar ve konaklama yerleri vardır; yakında doğal bir kaya köprü bulunur.",
+      "ids": {
+        "osm": "way/1058316079"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "SERKA",
@@ -221,6 +253,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Genç danaların yağsız but eti taş üzerinde tahta tokmakla yaklaşık iki saat dövülüp hamur kıvamına getirilir, soğan ve tuzla yoğrulup iri köfteler hâlinde haşlanır; aynı suda pişen pilavla, üzerine eritilmiş tereyağı dökülerek sunulur.",
+      "registration": {
+        "no": 310,
+        "date": "2017-12-25",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "NTV",
@@ -237,6 +274,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Bir yaşına kadar dana but etinden 5 milimetreyi geçmeyen yapraklar kesilir, yoğurt ya da süt, kuru soğan, karabiber ve tuzla üç gün bekletilir; kuyruk yağıyla şişe dizilip dikey ocakta pişirilir.",
+      "registration": {
+        "no": 1271,
+        "date": "2022-12-07",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -252,6 +294,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Islatılmış bulgur ya da kırma buğday tereyağıyla, ne çok sulu ne çok katı bir kıvama gelene dek karıştırılarak pişirilir; sıcak sunulur, üstüne eritilmiş tereyağı gezdirilir. İsteğe göre yörede gulik otu denen bir yaprak katılır.",
+      "registration": {
+        "no": 1260,
+        "date": "2022-11-22",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -267,6 +314,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Çoğu Akkaraman ve Morkaraman koyun sütü, azı inek sütü olan çiğ sütten yapılır; tuzlanan peynir keçi derisi tulumlara ya da dar ağızlı kaplara basılıp sıfırın biraz altında en az dört ay olgunlaştırılır.",
+      "registration": {
+        "no": 1565,
+        "date": "2024-03-29",
+        "group": "Peynirler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -277,10 +329,15 @@
     {
       "id": "4-agri-geven-bali",
       "name": "Ağrı Geven Balı",
-      "category": "diger",
+      "category": "bal",
       "registered": true,
       "registrationType": "menşe",
       "description": "Ağrı'nın ortalama 2.000 metre yükseklikteki yaylalarında, ağırlıklı olarak geven çiçeklerinden toplanan, açık sarıdan turuncuya değişen renkte bal; yılda bir kez, ağustos ortasıyla eylül başı arasında hasat edilir.",
+      "registration": {
+        "no": 1050,
+        "date": "2022-03-17",
+        "group": "Bal"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -295,6 +352,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Yörede Aşure-i Nuh diye anılır: fasulye, nohut, buğday ve pirinç süt ve nişastayla pişirilir; kuru meyve, ceviz, tarçın, karanfil, kakule ve Ağrı geven balı eklenir. Soğuk olarak, üstüne nar ve fıstık serpilerek sunulur.",
+      "registration": {
+        "no": 1699,
+        "date": "2025-02-13",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "DHA",

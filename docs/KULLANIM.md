@@ -78,10 +78,11 @@ Türkiye Atlası 81 ilin gezilecek yerlerini, lezzetlerini ve mekânlarını tel
 - **Haritada yeri yok (2)**: koordinatı bilinmeyen kayıtların sayısıdır; dokununca listeleri açılır.
 
 ## Kayıt sayfasında ne var
-Bir parça yalnızca bilgisi varsa görünür. “Nerede yenir”, “Ne yenir”, “YAKINDAKİ KAYITLAR”, kaynaklar, “Yeniden doğrulanacak”, listelerin, kapandı notu ve “Hata bildir” bütün illerde var. Ötekiler, il sayfasının başındaki yazılar ve “Ne alınır” sekmesi şimdilik yalnızca içeriği tamamlanan illerde görünür; öteki iller tamamlandıkça eklenir.
+Bir parça yalnızca bilgisi varsa görünür. “Nerede yenir”, “Ne yenir”, “YAKINDAKİ KAYITLAR”, kaynaklar, “Yeniden doğrulanacak”, listelerin, kapandı notu ve “Hata bildir” bütün illerde var. Tescil künyesi, ücret ve Müzekart bilgisi, rozetler, “Geçici olarak kapalı” etiketi ve il sayfasındaki “Ne zaman gidilir” de her ilde çıkabilir. Ötekiler, il sayfasının başındaki tanıtım yazıları ve “Ne alınır” sekmesi şimdilik yalnızca içeriği tamamlanan illerde görünür; öteki iller tamamlandıkça eklenir.
+- **Rozetler**: uluslararası bir listeye girmiş kaydı ve ili gösterir; kayıtta adın altında “Avrupa Birliği'nde tescilli”, “Jeopark alanında” ya da “Turizm köyü seçilmiş”, il sayfasının başında “Gastronomi şehri” ya da “İlde jeopark var” yazar.
 - **Kanca**: adın altında, neden gidildiğini ya da neden tadıldığını söyleyen eğik yazılı tek cümle.
 - **Künye şeridi** (yerde): en iyi aylar, gezme süresi, ücretli mi, Müzekart geçer mi, çocukla uygun mu, erişim kolay mı. Ücretin tutarı ve açılış saati yazmaz.
-- **Lezzet bölümleri**: ana malzemeler, köken ve adın öyküsü, ne zaman yenir, nasıl yenir, çeşitlemeler. Coğrafi işaretli lezzette “Tescil künyesi” tescil numarasını, tarihini ve sahibini gösterir.
+- **Lezzet bölümleri**: ana malzemeler, köken ve adın öyküsü, ne zaman yenir, nasıl yenir, çeşitlemeler. Coğrafi işaretli lezzette “Tescil künyesi” tescil numarasını, tarihini ve yazıldıysa sahibini gösterir.
 - **Lezzete nasıl ulaşılır**: “Nerede yenir” lokantaları, “Nereden alınır” satış yerlerini, “Nasıl bulunur” ise bir adres yoksa izlenecek yolu yazar. Mekânda bunun karşılığı “Ne yenir”, satış yerinde “Ne alınır”dır.
 - **Listelerin**: kaydın girdiği listeler durur. “Listeye ekle” ya da “Listelerini düzenle” kaydı listelere ekleyip çıkardığın sayfayı açar; yeni listeyi de oradan açabilirsin.
 - **Yakındaki kayıtlar** (yerde ve mekânda): o kayda kuş uçuşu 25 km içindeki en yakın beş yer ve mekân, il sınırına bakmadan. Uzaklık senden değil, açtığın kayıttan ölçülür. Altındaki “Merkez ilçesinde 23 kayıt daha” gibi bağlantı, Ara'yı o ilçenin yer ve mekânlarıyla açar.
@@ -192,7 +193,7 @@ Büyütece dokun ve yaz. Türkçe harfleri yazmasan da bulunur (“kofte” yaz�
   - Her zaman: il, tür ve durum (Hepsi, Gittim, Gitmedim, İstiyorum). “Gitmedim” istek listendekileri de gösterir.
   - “Liste”: yalnızca seçtiğin listedeki kayıtları gösterir. Seçtiğin ilde ve türde kaydı olan bir listen varsa çıkar; “Tekrar giderim” burada yoktur.
   - İl seçince ilçe; “Gezilecek” seçince yer türü, “Lezzetler” seçince lezzet türü eklenir. İlçe seçilince lezzetler listeden çıkar. “TESCİL” (coğrafi işaretli, menşe adı, mahreç işareti, tescilsiz) tür “Hepsi” ya da “Lezzetler” iken çıkar ve yalnızca lezzetleri listeler. Bu listelerde yalnızca seçtiğin ilde ve türde kaydı olan seçenekler durur.
-  - “MEVSİM VE PRATİK BİLGİ” yalnızca seçtiğin ilde ve türde uyan kayıt varsa görünür. Şimdilik burada “Bu ay” ve “Ücretsiz” çıkar; onlar da il seçmediğinde ya da içeriği tamamlanan bir ili seçtiğinde. Bilgisi yazılmamış kayıt bu süzgeçlerle listelenmez.
+  - “MEVSİM VE PRATİK BİLGİ” yalnızca seçtiğin ilde ve türde uyan kayıt varsa görünür. “Ücretsiz” ve “Müzekart geçer” her ilde çıkabilir; “Bu ay” şimdilik yalnızca il seçmediğinde ya da içeriği tamamlanan bir ili seçtiğinde çıkar. Bilgisi yazılmamış kayıt bu süzgeçlerle listelenmez.
 - **Sırala**: “İlgiye göre” yukarıdaki sıradır; “Ada göre” ve “İle göre” tek liste yapar. İl seçince “İle göre” kalkar. “Yakından uzağa” yalnızca konum alındıysa, “Önerilen önce” yalnızca içeriği tamamlanan bir ili seçince çıkar.
 - **Son aramalar**: bir sonucu açınca ya da klavyenin arama tuşuna basınca o arama saklanır; en çok 8 tane durur. Dokununca yeniden aranır, “Temizle” hepsini siler. Yazıp bıraktığın arama saklanmaz.
 - **Bu ay**: yazmadan önce, bu ay gidilecek yerlerden ve mevsimi gelen lezzetlerden en çok üçünü gösterir. Daha çoksa “Tümünü gör” hepsini açar. Uyan kayıt yoksa görünmez; şimdilik yalnızca içeriği tamamlanan illerin kayıtları çıkar.

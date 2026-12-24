@@ -1,8 +1,15 @@
 {
   "schemaVersion": 2,
   "province": 13,
-  "updatedOn": "2026-12-14",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
+  "whenToGo": "Hava haziran başından eylül sonuna kadar gezmek için ılımandır. Kış soğuk geçer.",
+  "bestMonths": [
+    6,
+    7,
+    8,
+    9
+  ],
   "places": [
     {
       "id": "13-nemrut-kalderasi",
@@ -30,6 +37,7 @@
       "lat": 38.74217,
       "lon": 42.45827,
       "why": "Yaklaşık 210 dekarlık alanda 12-15. yüzyıllardan kalma 8.000'i aşkın mezar ve oyma bezemeli, kûfî yazılı şahideler yer alır. 2000'den beri UNESCO Geçici Listesi'ndedir; 1 Haziran-1 Ekim arasında akşam 18.00-21.00'de ışıklandırılmış yollarla da gezilebiliyor.",
+      "fee": "ucretsiz",
       "sources": [
         "Bitlis İl Kültür ve Turizm Müdürlüğü",
         "UNESCO Dünya Mirası Merkezi",
@@ -37,7 +45,8 @@
         "Wikipedia (en)",
         "goturkiye.com",
         "OpenStreetMap",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -49,6 +58,9 @@
       "lat": 38.73673,
       "lon": 42.45772,
       "why": "Ahlat Müzesi'nin karşısındaki, kentin en büyük kümbeti: yaklaşık 20 metre yüksekliğindedir, altta mezar odası, üstte mescit bölümü vardır. Kitabesi olmadığından 13. yüzyıla tarihlenir; halk arasında usta-çırak söylencesiyle anılır.",
+      "ids": {
+        "osm": "way/1562271207"
+      },
       "sources": [
         "Bitlis İl Kültür ve Turizm Müdürlüğü",
         "Kültür ve Turizm Bakanlığı",
@@ -83,6 +95,10 @@
       "lat": 38.7471,
       "lon": 42.45886,
       "why": "Meydan Mezarlığı'nın kuzey ucundaki kümbetin silindir gövdesinin yarısı sütunlu, kemerli açık bir revakla çevrilidir; yanında küçük bir mescit vardır. Kitabesi 1481'de ölen Bayındır Bey'i anar; Ahlat kümbetlerinin en dikkat çekeni sayılır.",
+      "ids": {
+        "osm": "way/1358000923",
+        "wikidata": "Q131844302"
+      },
       "sources": [
         "Bitlis İl Kültür ve Turizm Müdürlüğü",
         "Kültür ve Turizm Bakanlığı",
@@ -132,13 +148,20 @@
       "kind": "muze",
       "lat": 38.73899,
       "lon": 42.4545,
+      "status": "gecici-kapali",
       "why": "1971'de açılan müze 2014'te yeni binasına taşındı; Kalkolitik'ten Osmanlı'ya buluntular, Akkoyunlu koç biçimli mezar taşları ve Malazgirt Savaşı'na ayrılmış bir salon sergiler. 21 Temmuz 2025'ten beri çevre düzenlemesi için geçici olarak kapalı.",
+      "ids": {
+        "osm": "way/719294260",
+        "wikidata": "Q131681329"
+      },
       "sources": [
         "Bitlis İl Kültür ve Turizm Müdürlüğü",
         "Türkiye Müzeleri (Bakanlık)",
         "Küre Ansiklopedi",
         "Bengütürk",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Kültür Varlıkları ve Müzeler Genel Müdürlüğü (kapalı müzeler listesi)",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -167,6 +190,10 @@
       "lat": 38.87009,
       "lon": 42.28032,
       "why": "Ahlat'ın kuzeybatısında, yaklaşık 1.876 metre yükseklikte 40 km²'lik tatlı su gölü; aynalı sazan ve inci kefali yetiştirilir. 2020'de kesin korunacak hassas alan ilan edildi; kışın yüzeyi donar.",
+      "ids": {
+        "osm": "relation/3546627",
+        "wikidata": "Q2478029"
+      },
       "sources": [
         "NTV",
         "Küre Ansiklopedi",
@@ -199,6 +226,10 @@
       "lat": 38.79928,
       "lon": 42.73099,
       "why": "Adilcevaz Kalesi'nin hemen altında, göle yakın cami Ahlat'ın kırmızı ve krem kesme taşıyla örülüdür; çatısı on iki küçük kubbeyle örtülüdür. 16. yüzyılda Zal Paşa'nın yeniden yaptırdığı kabul edilir.",
+      "ids": {
+        "osm": "way/402399484",
+        "wikidata": "Q132133832"
+      },
       "sources": [
         "Bitlis İl Kültür ve Turizm Müdürlüğü",
         "Küre Ansiklopedi",
@@ -217,6 +248,10 @@
       "lat": 38.40169,
       "lon": 42.10751,
       "why": "Kent merkezinde iki çayın arasındaki sarp kayanın üzerindeki kale, söylenceye göre Büyük İskender'in komutanı Bedlis'e atfedilir. 2004'ten beri süren kazılarda Osmanlı dönemine ait cami, hamam, sarnıç ve okul kalıntıları çıktı; tepesinden kent görülür.",
+      "ids": {
+        "osm": "way/344737956",
+        "wikidata": "Q6052467"
+      },
       "sources": [
         "Bitlis İl Kültür ve Turizm Müdürlüğü",
         "Küre Ansiklopedi",
@@ -234,6 +269,10 @@
       "lat": 38.40096,
       "lon": 42.10912,
       "why": "Yapım tarihi bilinmeyen caminin kitabesi 1150'deki bir onarımı kaydeder; Anadolu'nun erken Türk dönemi camilerinden sayılır. Kıble yönünde konik külahlı bir kubbe örtüsü vardır; ayrı duran kule biçimli minaresi 1492 tarihlidir.",
+      "ids": {
+        "osm": "way/364610435",
+        "wikidata": "Q61072524"
+      },
       "sources": [
         "Bitlis İl Kültür ve Turizm Müdürlüğü",
         "Kültür ve Turizm Bakanlığı",
@@ -270,6 +309,10 @@
       "lat": 38.40651,
       "lon": 42.10656,
       "why": "Kitabesine göre 1589'da V. Şerefhan'ın yeniden yaptırdığı, iki katlı, açık avlulu ve dört eyvanlı medrese; bahçesinde Şerefhanlara ait türbeler bulunur. Vakıflar Genel Müdürlüğü'nce onarıldı; Bitlis Kalesi'nin karşısındadır.",
+      "ids": {
+        "osm": "way/364610428",
+        "wikidata": "Q131741220"
+      },
       "sources": [
         "Bitlis İl Kültür ve Turizm Müdürlüğü",
         "Küre Ansiklopedi",
@@ -288,6 +331,9 @@
       "lat": 38.49065,
       "lon": 42.19312,
       "why": "Bitlis-Tatvan yolunda Rahva düzlüğündeki 16. yüzyıl kervansarayı Van Beylerbeyi Hüsrev Paşa'ya atfedilir; yaklaşık 90x70 metrelik yapıda cami, hamam ve dükkânlar vardır. Bitlis Eren Üniversitesi'ne verildi; onarımı 2026'da sürüyordu, gitmeden açık mı bakılmalı.",
+      "ids": {
+        "osm": "way/364633978"
+      },
       "sources": [
         "Bitlis İl Kültür ve Turizm Müdürlüğü",
         "Küre Ansiklopedi",
@@ -322,6 +368,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Tuzlanan erkek oğlak (hevur) eti, yaklaşık 2,5 metre derinliğindeki odun ateşli kuyuya asılır; dipteki su kabının buharıyla pişer. Gün ağarırken hazır olur, pide üstünde yenir ve öğleden sonra tükenir.",
+      "registration": {
+        "no": 658,
+        "date": "2021-01-26",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Bitlis İl Kültür ve Turizm Müdürlüğü",
@@ -339,6 +390,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Büryan yapılırken kuyuda toplanan yağ ile büryanın kemikli kol ve but etinin kaynatılmasıyla hazırlanan, salça ve pul biberle tatlandırılan çorba; sabah erken saatte büryandan önce içilir.",
+      "registration": {
+        "no": 1758,
+        "date": "2025-08-14",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Bitlis İl Kültür ve Turizm Müdürlüğü",
@@ -353,6 +409,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "İki kez çekilmiş yağsız kıyma ve ince bulgurdan yoğrulan kabuğun içine böbrek yağı, soğan ve ekşi nar tanesiyle hazırlanan iç konur; ceviz büyüklüğündeki köfteler tuzlu suda haşlanır.",
+      "registration": {
+        "no": 1653,
+        "date": "2024-10-23",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Bitlis İl Kültür ve Turizm Müdürlüğü",
@@ -368,6 +429,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kuzu ciğeri, soğan ve acı biberin ince bulgur, irmik ve yumurtayla yoğrulup küçük yassı köfteler hâlinde haşlanmasıyla yapılır; tereyağında kızdırılmış pul biberle sıcak sunulur. Yörede taplama köfte demektir.",
+      "registration": {
+        "no": 1652,
+        "date": "2024-10-23",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -384,6 +450,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Ekşi lahana turşusu çortinin suyunda haşlanan, ince bulgur, un ve irmikten yapılmış küçük yassı köfteler; sarımsaklı suyu ve tereyağlı pul biberle sıcak yenir. Çorti kışlık olduğundan daha çok kışın pişirilir.",
+      "registration": {
+        "no": 1743,
+        "date": "2025-05-23",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Bitlis İl Kültür ve Turizm Müdürlüğü",
@@ -398,6 +469,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Tuzlanıp bir gün bekletilen ince kış kabağı şeritlerine kıyma, ince bulgur ve fesleğenli iç sarılır; dolmalar dik dizilip haşlanır. Sarımsaklı yoğurt (katık) ve kızdırılmış biberli tereyağıyla sunulur.",
+      "registration": {
+        "no": 1614,
+        "date": "2024-07-11",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Bitlis İl Kültür ve Turizm Müdürlüğü",
@@ -409,10 +485,15 @@
     {
       "id": "13-bitlis-bali",
       "name": "Bitlis Balı",
-      "category": "diger",
+      "category": "bal",
       "registered": true,
       "registrationType": "mahreç",
       "description": "Yaylalarda çok çeşitli çiçeklerden toplanan, altın-kehribar renkli çiçek balı; Kafkas arısı ve melezleriyle üretilir, petek, karakovan ya da süzme olarak satılır. İlde Mutki'nin karakovan balı da ayrıca anılır.",
+      "registration": {
+        "no": 1686,
+        "date": "2025-01-08",
+        "group": "Bal"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "CNN Türk",

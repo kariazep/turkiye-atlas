@@ -1,8 +1,15 @@
 {
   "schemaVersion": 2,
   "province": 24,
-  "updatedOn": "2026-12-14",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
+  "whenToGo": "Mayıs, haziran, eylül ve ekim gezmek için ılımandır. Mayısta sık sık yağmur yağar; temmuz ve ağustos sıcak, kış soğuk geçer.",
+  "bestMonths": [
+    5,
+    6,
+    9,
+    10
+  ],
   "places": [
     {
       "id": "24-girlevik-selalesi",
@@ -80,6 +87,9 @@
       "lat": 39.60437,
       "lon": 39.0381,
       "why": "Yaklaşık 8.000 m²'lik kale 1080-1228 arasında Mengücek Beyliği'nin merkeziydi; kazılarda Bey Camii, evler ve Tanasur Deresi'ne inen 350 m'lik su tüneli çıktı. Geceleri ışıklandırılır. Eteğindeki sekizgen türbenin Melik Gazi'ye ait olduğu kabul edilir.",
+      "ids": {
+        "osm": "node/2968016744"
+      },
       "sources": [
         "Sözcü (AA)",
         "Küre Ansiklopedi",
@@ -163,6 +173,9 @@
       "lat": 39.73343,
       "lon": 39.61336,
       "why": "Şehrin doğusundaki yaklaşık 100 dekarlık mesire alanında ekşi, kükürtlü, sıcak ve maden suları yan yana çıkar; çeşmelerden ücretsiz su alınır. Yanındaki sazlık ulusal öneme sahip sulak alandır, 149 kuş türü kaydedildi.",
+      "ids": {
+        "osm": "way/223155030"
+      },
       "sources": [
         "Wikipedia (en)",
         "Haber7",
@@ -180,11 +193,14 @@
       "lat": 39.75053,
       "lon": 39.4942,
       "why": "Mayıs 2023'te açılan yaklaşık 2.000 m²'lik müzede Paleolitikten Osmanlı'ya uzanan eserler sergilenir; öne çıkanlar Altıntepe'nin Urartu metal eserleri, apadana maketi ve Doğu Roma dönemi kilise mozaiğidir. Pazartesi kapalıdır.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "Daily Sabah",
         "NTV",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -192,7 +208,7 @@
       "id": "24-otlukbeli-sehitler-aniti",
       "name": "Otlukbeli Savaşı Şehitler Anıtı",
       "district": "Otlukbeli",
-      "kind": "diger",
+      "kind": "anit",
       "lat": 40.0187,
       "lon": 39.9798,
       "why": "Fatih Sultan Mehmet ile Uzun Hasan'ın orduları arasındaki 11 Ağustos 1473 savaşının 535. yılında Küçükotlukbeli yakınında açılan anıt, iki taraftan ölen askerleri anar ve iki hükümdarın kabartmalarını taşır.",
@@ -212,6 +228,14 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Akkaraman koyunu sütünden yapılan, beyazdan kremaya renkli, yarı sert ve ekşimsi peynir; Kemah tuzuyla tuzlanıp keçi ya da koyun derisi tulumlara basılır, en az dört ay soğukta olgunlaşır. 2025'te AB'de de korumalı menşe adı oldu.",
+      "registration": {
+        "no": 30,
+        "date": "2001-08-29",
+        "group": "Peynirler"
+      },
+      "badges": [
+        "ab-tescil"
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Daily Sabah",
@@ -228,6 +252,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Üzümlü ilçesinde iki yüz yıllık bağlarda yetişen siyah, çekirdekli sofralık üzüm; kendine has kokusu ve hafif mayhoş tadı vardır, öteki üzümlerden daha az şekerlidir. Hasadı eylül başında başlar.",
+      "registration": {
+        "no": 37,
+        "date": "2002-06-25",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Dünya",
@@ -242,6 +271,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "İri Cimin üzümleri ikiye bölünüp çekirdeği çıkarılarak kurutulur, her parça bir ceviz içini sarar; sonra ince pamuk ipe dizilip güneşte yeniden kurutulur. Kışın kuru yemiş gibi yenir, üzüm basmacası da denir.",
+      "registration": {
+        "no": 1208,
+        "date": "2022-09-05",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "yemek.com"
@@ -255,6 +289,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Yoğurt, süt, yumurta ve yağla yoğrulan sert hamur ince açılıp bıçakla elde kesilir; ceviz içiyle kat kat tepsiye dizilip tereyağıyla fırınlanır, sonra şerbetlenir. Özellikle ramazanda iftardan sonra yenir.",
+      "registration": {
+        "no": 760,
+        "date": "2021-05-21",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Posta",
@@ -269,6 +308,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Pirinç, süt, şeker ve yumurta sarısıyla koyulaştırılan sütlaç fırında kısa süre pişirilir, üzerine kesme kadayıf konarak soğuk ya da ılık sunulur. Ocak 2026'da tescil edildi.",
+      "registration": {
+        "no": 1813,
+        "date": "2026-01-21",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Ensonhaber"
@@ -282,6 +326,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kurutulmuş Kemaliye dutu ile ceviz içinin taş, demir ya da tunç havanlarda binlerce kez dövülüp macun kıvamına getirilmesiyle yapılan, şeker katılmayan tatlı. Yörede padişah tatlısı da denir; lökhane denen atölyelerde yapılır.",
+      "registration": {
+        "no": 1452,
+        "date": "2023-08-21",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Hürriyet",
@@ -296,6 +345,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Kemaliye'de bahçe kenarlarında tek tek yetiştirilen beyaz dut; tazesi beyaz, kurusu sarımtırak kahverengidir. Haziran başından itibaren yaklaşık üç ay toplanır, taze ya da güneşte kurutulmuş yenir; lökün ana malzemesidir.",
+      "registration": {
+        "no": 813,
+        "date": "2021-07-27",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -310,6 +364,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Ekşisu'daki kaynaktan 10-15 °C'de çıkan, litresinde yaklaşık 525-533 mg magnezyum bulunan doğal maden suyu; kaynağın yanındaki tesiste süzülüp gazlandırılarak şişelenir. Ramazanda talebi artar.",
+      "registration": {
+        "no": 1808,
+        "date": "2025-12-24",
+        "group": "Alkolsüz içecekler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "TGRT Haber (AA)",
@@ -320,10 +379,15 @@
     {
       "id": "24-refahiye-bali",
       "name": "Refahiye Balı",
-      "category": "diger",
+      "category": "bal",
       "registered": true,
       "registrationType": "menşe",
       "description": "Refahiye'nin 1.500-2.500 metredeki yaylalarında Kafkas arısı ve melezlerinin ürettiği, mevsime göre su beyazından koyu kehribara değişen bal; yüksek prolin içeriğiyle ayrılır. Hasat ağustos sonu ile eylül ortası arasındadır.",
+      "registration": {
+        "no": 457,
+        "date": "2019-09-18",
+        "group": "Bal"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -334,10 +398,15 @@
     {
       "id": "24-erzincan-geven-bali",
       "name": "Erzincan Geven Balı",
-      "category": "diger",
+      "category": "bal",
       "registered": true,
       "registrationType": "menşe",
       "description": "Polenlerinin en az yarısı bozkırdaki geven bitkisinden gelen, açık sarıdan kehribara renkli, hafif kokulu ve boğazı yakmayan yumuşak tatlı bal; geç kristalleşir. Mart 2026'da tescil edildi.",
+      "registration": {
+        "no": 1831,
+        "date": "2026-03-18",
+        "group": "Bal"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"

@@ -1,8 +1,15 @@
 {
   "schemaVersion": 2,
   "province": 22,
-  "updatedOn": "2026-12-21",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
+  "whenToGo": "Mayıs, haziran, eylül ve ekim gezmek için ılımandır. Temmuz ve ağustos sıcak geçer.",
+  "bestMonths": [
+    5,
+    6,
+    9,
+    10
+  ],
   "places": [
     {
       "id": "22-selimiye-camii-ve-kulliyesi",
@@ -12,6 +19,10 @@
       "lat": 41.6780926,
       "lon": 26.5592026,
       "why": "Mimar Sinan'ın II. Selim için yaptığı, 1570'lerin ortasında bitirilen dört minareli cami; külliyesiyle birlikte 2011'de UNESCO Dünya Mirası Listesi'ne girdi. Kasım 2021'de başlayan restorasyonun ardından Şubat 2026'da yeniden ibadete ve ziyarete açıldı.",
+      "ids": {
+        "osm": "relation/3376582",
+        "wikidata": "Q184534"
+      },
       "sources": [
         "UNESCO Dünya Mirası Merkezi",
         "Wikipedia (en)",
@@ -31,6 +42,10 @@
       "lat": 41.6766422,
       "lon": 26.5558544,
       "why": "Emir Süleyman'ın başlattığı, kardeşi Çelebi Mehmed döneminde 1414'te tamamlanan cami; Edirne'nin erken Osmanlı yapılarındandır. İç duvarlarını kaplayan iri hat yazılarıyla bilinir. Selimiye'ye birkaç yüz metre uzaklıktadır.",
+      "ids": {
+        "osm": "way/211425197",
+        "wikidata": "Q3307794"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı",
         "Wikipedia (en)",
@@ -48,6 +63,10 @@
       "lat": 41.6779899,
       "lon": 26.5535614,
       "why": "II. Murad'ın yaptırdığı, 1447'de bitirilen cami; adını üç şerefeli minaresinden alır. Revaklı bir avlusu vardır. Eski Cami ile Selimiye arasında, yürüyerek gezilecek tarihî çekirdektedir.",
+      "ids": {
+        "osm": "way/211425199",
+        "wikidata": "Q3308631"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı",
         "Wikipedia (en)",
@@ -65,6 +84,10 @@
       "lat": 41.6823921,
       "lon": 26.5647979,
       "why": "II. Murad'ın kent merkezinin kuzeydoğusundaki tepede yaptırdığı 15. yüzyıl camisi; başlangıçta bir Mevlevi yapı topluluğunun parçasıydı. İç duvarlarındaki 15. yüzyıl çinileriyle bilinir.",
+      "ids": {
+        "osm": "way/281702066",
+        "wikidata": "Q19897831"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı",
         "Wikipedia (en)",
@@ -99,12 +122,18 @@
       "lat": 41.6911916,
       "lon": 26.5551866,
       "why": "Tunca'daki Sarayiçi adasında, II. Murad'ın başlatıp Fatih'in bitirdiği sarayın kalıntıları; 1877-78 savaşında büyük ölçüde yıkıldı. Ayakta kalan Adalet Kasrı'nın yanında Kırkpınar güreşleri yapılır. Sarayda ihya çalışması sürüyor. Gitmeden bakılmalı.",
+      "fee": "ucretsiz",
+      "ids": {
+        "osm": "way/1077611352",
+        "wikidata": "Q6092391"
+      },
       "sources": [
         "Wikipedia (en)",
         "Gazete Vatan",
         "TRT Haber",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -133,6 +162,10 @@
       "lat": 41.6756255,
       "lon": 26.5555307,
       "why": "Sadrazam Rüstem Paşa için Mimar Sinan'ın 1561'de tamamladığı avlulu han; Ali Paşa Çarşısı'nın birkaç yüz metre doğusundadır. Onarıldıktan sonra konaklama yeri olarak kullanılıyor.",
+      "ids": {
+        "osm": "relation/3378747",
+        "wikidata": "Q1647825"
+      },
       "sources": [
         "TRT Haber",
         "Wikipedia (en)",
@@ -149,12 +182,15 @@
       "lat": 41.6779763,
       "lon": 26.5601215,
       "why": "Selimiye Külliyesi'nin medreselerinden birinde bulunan Türk ve İslam eserleri müzesi; külliyedeki ilk müze 1925'te açıldı. Gitmeden bakılmalı.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Wikipedia (en)",
         "TDV İslâm Ansiklopedisi",
         "Hürriyet",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -162,7 +198,7 @@
       "id": "22-buyuk-sinagog",
       "name": "Edirne Büyük Sinagogu",
       "district": "Merkez",
-      "kind": "diger",
+      "kind": "kilise",
       "lat": 41.6715837,
       "lon": 26.5516278,
       "why": "Kaleiçi'nde, 20. yüzyılın başında yapılan sinagog; topluluğun göçüyle 1980'lerde kullanılmaz oldu. Vakıflar'ın restorasyonundan sonra 26 Mart 2015'te yeniden açıldı. Ziyaret koşulları gitmeden bakılmalı.",
@@ -198,6 +234,10 @@
       "lat": 41.6526224,
       "lon": 26.5200197,
       "why": "Meriç'in güney yakasındaki mahalle; eski Karaağaç garı bugün Trakya Üniversitesi Güzel Sanatlar Fakültesi binasıdır. Aynı yerleşkede Lozan Anıtı ve Millî Mücadele ve Lozan Müzesi bulunur; yerleşke ziyaretçilere açıktır.",
+      "ids": {
+        "osm": "node/1801477253",
+        "wikidata": "Q20988531"
+      },
       "sources": [
         "Wikipedia (en)",
         "Habertürk",
@@ -215,6 +255,10 @@
       "lat": 41.6634103,
       "lon": 26.5521333,
       "why": "Meriç üzerinden Karaağaç'a geçen taş köprü; Abdülmecid döneminde 1840'larda tamamlandı ve Mecidiye Köprüsü diye de anılır. Gün batımını izlemek için önerilen köprülerdendir. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/170145203",
+        "wikidata": "Q6015752"
+      },
       "sources": [
         "CNN Türk",
         "Wikipedia (en)",
@@ -232,6 +276,10 @@
       "lat": 41.2760318,
       "lon": 26.6772633,
       "why": "Ergene üzerindeki, II. Murad döneminde 1440'larda tamamlanan taş köprü; 170'i aşkın kemeri var ve 2015'ten beri UNESCO Dünya Mirası Geçici Listesi'nde. 2021'de başlayan restorasyon 2025 başında sürüyordu; trafik durumu gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/27705333",
+        "wikidata": "Q6053470"
+      },
       "sources": [
         "UNESCO Dünya Mirası Merkezi",
         "DHA",
@@ -266,6 +314,10 @@
       "lat": 40.7605575,
       "lon": 26.238945,
       "why": "Meriç deltasında, Enez ile İpsala arasında kalan göl ve sulak alan; 1991'den beri koruma altında, 2005'te millî park ilan edildi. Göç yolu üzerinde olduğundan kuş gözlemi için gidilir; kışın flamingo ve kuğular gelir.",
+      "ids": {
+        "osm": "way/126625397",
+        "wikidata": "Q6031479"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Wikipedia (en)",
@@ -329,6 +381,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Zarı ve damarları alınan dana ciğeri çok ince dilimlenip una bulanır, kızgın ayçiçek yağında kısa sürede kızartılır; dışı çıtır, içi yumuşak olur. Yanında kızartılmış kuru Karaağaç biberi verilir. 2010'da tescillendi.",
+      "registration": {
+        "no": 128,
+        "date": "2010-02-25",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -344,6 +401,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Doğranmış kuzu ciğeri pirinç, soğan, kuş üzümü, dolmalık fıstık ve baharatla karıştırılır, kuzunun karın zarına sarılıp fırında kızarana dek pişirilir; sıcak yenir. Yapan usta azdır. 2022'de tescillendi.",
+      "registration": {
+        "no": 1186,
+        "date": "2022-08-03",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "TRT Haber"
@@ -357,6 +419,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "İlde toplanan inek, koyun ya da keçi sütünden, yalnızca maya ve tuzla yapılan beyaz peynir; salamura ve kuru tuzlamadan sonra en az 90 gün soğukta olgunlaşır. Dikdörtgen kalıplı, kremamsı dokuludur; kahvaltıların temelidir.",
+      "registration": {
+        "no": 93,
+        "date": "2007-10-23",
+        "group": "Peynirler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Habertürk"
@@ -370,6 +437,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kabuğu soyulup ince öğütülen badem şekerle yoğrulur, dinlendirildikten sonra silindir biçiminde kesilir; katkı maddesi kullanılmaz. Saray mutfağına dayandığı anlatılır; bedesten ve arasta dükkânlarında satılır. 2021'de tescillendi.",
+      "registration": {
+        "no": 656,
+        "date": "2021-01-25",
+        "group": "Çikolata, şekerleme ve türevi ürünler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -385,6 +457,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Şeker şurubuna çırpılmış yumurta akı ve baharatlar katılarak yapılan beyaz helva; Osmanlı'da şifa için yenildiği anlatılır. Sade ya da süte karıştırılarak tüketilir. 2021'de tescillendi.",
+      "registration": {
+        "no": 643,
+        "date": "2021-01-06",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "CNN Türk",
@@ -399,6 +476,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Yalnızca yöre sığırının kol, döş ve kaburga etinden, bayat ekmek, soğan ve baharatla iki kez çekilip elle şekillendirilen köfte; ızgarada sürekli çevrilerek pişirilir, koyun eti katılmaz. Eylül 2025'te tescillendi.",
+      "registration": {
+        "no": 1777,
+        "date": "2025-09-22",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Son Dakika"
@@ -408,10 +490,18 @@
     {
       "id": "22-ipsala-pirinci",
       "name": "İpsala Pirinci",
-      "category": "diger",
+      "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
       "description": "Meriç kıyısındaki İpsala Ovası'nın tuzlu, alüvyonlu topraklarında yetişen, uzun, camsı ve mat taneli beyaz pirinç; pişince tanesi dağılmaz. 2016'da menşe adıyla tescillendi, 2025'te AB'de de koruma aldı.",
+      "registration": {
+        "no": 196,
+        "date": "2016-05-02",
+        "group": "Diğer ürünler"
+      },
+      "badges": [
+        "ab-tescil"
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Gazete Vatan",

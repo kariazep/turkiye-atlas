@@ -1,8 +1,17 @@
 {
   "schemaVersion": 2,
   "province": 77,
-  "updatedOn": "2026-12-21",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
+  "whenToGo": "Hava mayıs başından ekim sonuna kadar gezmek için ılımandır.",
+  "bestMonths": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
   "places": [
     {
       "id": "77-yuruyen-kosk",
@@ -12,6 +21,9 @@
       "lat": 40.6646307,
       "lon": 29.2975257,
       "why": "Millet Çiftliği'nde Atatürk için yaptırılan ahşap köşk. Yanındaki çınarın dalı çatıya değince ağaç kesilmedi; köşk raylar üzerinde yaklaşık 4,80 metre doğuya kaydırıldı. Bugün müze olarak gezilir.",
+      "ids": {
+        "osm": "way/665876362"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Sözcü",
@@ -56,10 +68,14 @@
       "id": "77-yalova-deprem-aniti",
       "name": "Yalova Deprem Anıtı",
       "district": "Merkez",
-      "kind": "diger",
+      "kind": "anit",
       "lat": 40.6578571,
       "lon": 29.2535304,
       "why": "17 Ağustos 1999 depreminde Yalova'da yaşamını yitirenler için kıyıdaki parkta yapılan anıt; adları mermer bloklara yazılıdır. Her yıl 17 Ağustos'ta, depremin saati olan 03.02'de burada anma yapılır.",
+      "ids": {
+        "osm": "way/407461050",
+        "wikidata": "Q20988558"
+      },
       "sources": [
         "Wikipedia (en)",
         "Cumhuriyet",
@@ -76,6 +92,10 @@
       "lat": 40.6025257,
       "lon": 29.1740145,
       "why": "Termal'de kaplıcaların yanında, 1929'da Atatürk için yapılan ahşap köşk. Eşyalarının bir bölümü Dolmabahçe Sarayı'ndan getirildi. Bugün Millî Saraylar'a bağlı müze olarak gezilir.",
+      "ids": {
+        "osm": "way/124975767",
+        "wikidata": "Q8047515"
+      },
       "sources": [
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "Wikipedia (en)",
@@ -125,6 +145,9 @@
       "lat": 40.564054,
       "lon": 29.0046783,
       "why": "Teşvikiye'den yaklaşık 17 kilometrelik yolla çıkılan ormanlık yayla; şelaleleri, Dipsiz Göl'ü, maden suyu kaynağı ve yürüyüş yolu vardır.",
+      "ids": {
+        "osm": "node/1700665820"
+      },
       "sources": [
         "Çınarcık Belediyesi",
         "Küre Ansiklopedi",
@@ -140,6 +163,9 @@
       "lat": 40.7185575,
       "lon": 29.5177635,
       "why": "Altınova'da Hersek köyünün yanında, İzmit Körfezi kıyısındaki küçük lagün; 200'ü aşkın kuş türünün görüldüğü bir kuş gözlem alanıdır. Flamingolar sonbaharda gelir, kışı burada geçirir.",
+      "ids": {
+        "osm": "way/4521550"
+      },
       "sources": [
         "DHA",
         "Anadolu Ajansı",
@@ -188,6 +214,10 @@
       "lat": 40.6684585,
       "lon": 29.316321,
       "why": "Çiftlikköy'de, Bizans döneminden kalan, haç biçimli planlı yapının kalıntısı; ilk yapıldığında kilise olmayabileceği, sonradan kiliseye çevrildiği düşünülür. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/9070530417",
+        "wikidata": "Q131738845"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "goturkiye.com",
@@ -201,10 +231,15 @@
     {
       "id": "77-yalova-kestane-bali",
       "name": "Yalova Kestane Balı",
-      "category": "diger",
+      "category": "bal",
       "registered": true,
       "registrationType": "mahreç",
       "description": "İl genelinde kestane ormanlarının içine ya da en çok 600 metre yakınına konan kovanlardan haziranın ikinci yarısında süzülen bal; poleninin en az yüzde 74'ü kestaneden gelir. İçindeki ıhlamur poleni tadını yumuşatır; kahvaltıda da yenir.",
+      "registration": {
+        "no": 1525,
+        "date": "2024-01-23",
+        "group": "Bal"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Sabah",
@@ -219,6 +254,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Hayward çeşidi kivi: kahverengi-yeşil, kısa tüylü kabuğunun içi parlak yeşildir; tadı mayhoş ve suludur. Ekim sonu ile kasım başı arasında hasat edilir; Altınova'nın köylerinde de yetişir.",
+      "registration": {
+        "no": 851,
+        "date": "2021-08-17",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Cumhuriyet"
@@ -232,6 +272,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Viking ve Nero çeşitlerinden kara aronya; olgunlaştıkça pembeden mor-siyaha döner, buruk ve mayhoş bir tadı vardır. Ağustos sonu ile eylül ortası arasında hasat edilir; suyu, reçeli ve kurusu yapılır.",
+      "registration": {
+        "no": 786,
+        "date": "2021-06-24",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "DHA"

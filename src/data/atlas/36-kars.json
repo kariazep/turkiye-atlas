@@ -1,8 +1,15 @@
 {
   "schemaVersion": 2,
   "province": 36,
-  "updatedOn": "2026-12-14",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
+  "whenToGo": "Hava haziran başından eylül sonuna kadar gezmek için ılımandır. Haziranda sık sık yağmur yağar; kış soğuk geçer.",
+  "bestMonths": [
+    6,
+    7,
+    8,
+    9
+  ],
   "places": [
     {
       "id": "36-ani-oren-yeri",
@@ -12,12 +19,19 @@
       "lat": 40.50623,
       "lon": 43.57281,
       "why": "Arpaçay kıyısındaki surlu kent 961-1045 arasında Bagratlı başkentiydi, 1064'te Alparslan'a geçti. Ani Katedrali, freskli Tigran Honents Kilisesi ve Anadolu'nun ilk Türk camisi sayılan Ebul Menuçehr Camii burada; 2016'da UNESCO Dünya Mirası Listesi'ne girdi.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "way/157441696",
+        "wikidata": "Q546010"
+      },
       "sources": [
         "Wikipedia (en)",
         "Kültür ve Turizm Bakanlığı",
         "yolcu360",
         "OpenStreetMap",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -29,6 +43,10 @@
       "lat": 40.61341,
       "lon": 43.09002,
       "why": "Şehrin üstündeki kayalık tepede yükselen bazalt kale 1153'te Saltuklular döneminde yeniden yapıldı, 1579'da III. Murat'ın emriyle Lala Mustafa Paşa tarafından onarıldı. Surlardan Kars Çayı vadisi ve eski şehir görülür.",
+      "ids": {
+        "osm": "way/189989602",
+        "wikidata": "Q5050393"
+      },
       "sources": [
         "Wikipedia (en)",
         "Lonely Planet",
@@ -81,6 +99,10 @@
       "lat": 40.601,
       "lon": 43.09931,
       "why": "Rus yönetimi döneminde 19. yüzyılın sonlarında Aleksandr Nevski Ortodoks katedrali olarak yapılan bazalt yapı; soğan kubbeleri kaldırılıp iki minare eklenerek camiye çevrildi. Şehirdeki Rus dönemi yapılarının örneklerindendir.",
+      "ids": {
+        "osm": "way/547018532",
+        "wikidata": "Q56244780"
+      },
       "sources": [
         "Lonely Planet",
         "SALT Araştırma",
@@ -115,12 +137,18 @@
       "lat": 40.59089,
       "lon": 43.09574,
       "why": "1803'te yapılan Kanlı Tabya 2017'de müzeye dönüştürüldü. Kafkas Cephesi ve Sarıkamış Harekâtı belgeler, silikon mankenli sahra hastanesi canlandırmaları, ses ve ışık düzenekleriyle anlatılır; bahçede Kazım Karabekir'e verilen beyaz vagon durur.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "way/1058901042"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Gazete Vatan",
         "Lonely Planet",
         "yolcu360",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -132,6 +160,9 @@
       "lat": 40.60158,
       "lon": 43.09049,
       "why": "1734 tarihli Süvari (Dere) Tabyası'nda 2022'de açılan tematik müze, gravyer ve Kars kaşarının sütten tekerleğe yapılışını, yayla yaşamını ve peynire tat veren endemik bitkileri anlatır. 2025'in ilk 11 ayında 82 bini aşkın ziyaretçi geldi.",
+      "ids": {
+        "osm": "node/9860883418"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Gazete Vatan",
@@ -179,7 +210,7 @@
       "id": "36-sarikamis-sehitlikleri",
       "name": "Sarıkamış Şehitlikleri",
       "district": "Sarıkamış",
-      "kind": "diger",
+      "kind": "anit",
       "lat": 40.289,
       "lon": 42.6132,
       "why": "1914-1915 kışında Allahuekber Dağları'nda donarak ölen on binlerce Osmanlı askeri adına kurulan şehitlikler, 2004'te ilan edilen Sarıkamış-Allahuekber Dağları Millî Parkı'ndadır. Her ocak ayında Kızılçubuk'tan şehitliğe 4,5 km'lik anma yürüyüşü yapılır.",
@@ -196,7 +227,7 @@
       "id": "36-katerina-kosku",
       "name": "Katerina Av Köşkü",
       "district": "Sarıkamış",
-      "kind": "diger",
+      "kind": "tarihi-alan",
       "lat": 40.32664,
       "lon": 42.57431,
       "why": "Çar II. Nikola için 1896'da Sarıkamış'ın sarıçam ormanında yapılan av köşkü, çivi kullanılmadan geçmeli ahşapla örülmüş duvarlarıyla Baltık mimarisinin örneklerindendir. 1994'e dek askerî amaçla kullanıldı; restorasyon bekliyor, şimdilik dışarıdan görülür.",
@@ -217,6 +248,10 @@
       "lat": 40.74164,
       "lon": 43.45111,
       "why": "1.627 m yükseltideki göl 2009'da Ramsar alanı ilan edildi; 200'ü aşkın kuş türü kaydedildi ve Kars'ın ilk kuş halkalama istasyonu burada kuruldu. 2019'da tamamen kuruyan göl sondajla yeniden su tuttu; su düzeyi yıldan yıla değişiyor.",
+      "ids": {
+        "osm": "relation/1715028",
+        "wikidata": "Q17515431"
+      },
       "sources": [
         "Wikipedia (en)",
         "NTV",
@@ -235,6 +270,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Mayıs-ağustos arasında merada otlayan ineklerin yağı alınmamış sütünden yapılan kaşar; taze iken beyazımsıdır, olgunlaştıkça gri kabuk ve krem sarısı bir iç kazanır. Eski kaşar en az 90 gün bekletilir. Tescil alanı Ardahan'ı da kapsar.",
+      "registration": {
+        "no": 190,
+        "date": "2015-10-12",
+        "group": "Peynirler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -250,6 +290,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "1.800-2.000 m yaylalarda otlayan ineklerin sütünden yapılan, 55-85 kg'lık iri tekerlekler hâlinde aylarca olgunlaştırılan seyrek delikli peynir. Üretimi 19. yüzyılın sonunda Boğatepe'de İsviçreli ustalarla başladı, Malakanlar ve Karapapaklar sürdürdü.",
+      "registration": {
+        "no": 1640,
+        "date": "2024-09-17",
+        "group": "Peynirler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -265,6 +310,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Açık merada otlatılan yerli kazlar aralık-ocak aylarında kesilip tuzlanır ve kurutulur. Tandırda ya da fırında pişirilir, çoğunlukla kaz suyuyla yapılan bulgur pilavının üstünde sunulur.",
+      "registration": {
+        "no": 1479,
+        "date": "2023-10-03",
+        "group": "İşlenmiş ve işlenmemiş et ürünleri"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -281,6 +331,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Fırında kurutulup kızarmış ev eriştesi ile haşlanmış yeşil mercimek, tencerenin dibine dizilen kızarmış patateslerin üstünde Kars tereyağıyla demlenir; servis için tencere ters çevrilir. Haziran 2026'da tescillendi.",
+      "registration": {
+        "no": 1871,
+        "date": "2026-06-19",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Karar",
@@ -296,6 +351,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Mayalı hamurun ince katları arasına tereyağı ve lor ya da beyaz peynir sarılarak taş fırında ya da ocakta pişirilen, içi yumuşak katlı çörek; bayramlarda ve özel günlerde yapılır.",
+      "registration": {
+        "no": 1366,
+        "date": "2023-05-25",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -307,10 +367,15 @@
     {
       "id": "36-kars-bali",
       "name": "Kars Balı",
-      "category": "diger",
+      "category": "bal",
       "registered": true,
       "registrationType": "menşe",
       "description": "Kafkas arısının il genelindeki yaylalardan, özellikle üçgül ve korunga çiçeklerinden topladığı, açık sarıdan altın sarısına uzanan renkte, keskin olmayan aromalı bal; yılda bir kez, temmuz sonu ile ağustos ortası arasında ısıtılmadan süzülür.",
+      "registration": {
+        "no": 374,
+        "date": "2018-08-10",
+        "group": "Bal"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "CNN Türk",
@@ -325,6 +390,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Aras vadisinde yetişen, 10-12 cm boyunda silindir biçimli, güneş gören ortası kırmızı, iki ucu beyaz, oldukça tatlı bir güzlük elma; ekim başında elle toplanır, soğuk depoda hazirana dek saklanabilir.",
+      "registration": {
+        "no": 307,
+        "date": "2017-12-25",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "CNN Türk"
@@ -443,6 +513,9 @@
         "36-evelik-asi"
       ],
       "why": "Kars ev yemeklerini sunan lokanta; kaz eti, piti, hangel ve yeşil mercimekli erişte pilavı için öneriliyor. 2026 tarihli iki rehberde kaz ve piti için anılıyor; bazı akşamlar âşık atışması yapıldığı yazılıyor.",
+      "ids": {
+        "osm": "node/6274157795"
+      },
       "sources": [
         "muthisyerler",
         "yolcu360",

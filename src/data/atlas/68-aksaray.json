@@ -1,8 +1,15 @@
 {
   "schemaVersion": 2,
   "province": 68,
-  "updatedOn": "2026-12-21",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
+  "whenToGo": "Mayıs, haziran, eylül ve ekim gezmek için ılımandır. Temmuz ve ağustos sıcak geçer.",
+  "bestMonths": [
+    5,
+    6,
+    9,
+    10
+  ],
   "places": [
     {
       "id": "68-aksaray-ulu-camii",
@@ -12,6 +19,10 @@
       "lat": 38.37331,
       "lon": 34.02934,
       "why": "Şehir merkezinde, ilk yapımı 12. yüzyıl Selçuklu dönemine bağlanan cami; bugünkü yapı kitabeye göre 1408-1409'da Karamanoğlu Mehmed Bey döneminde Mimar Firuz'a yeniletildi. Selçuklu döneminden kalan abanoz minberiyle bilinir.",
+      "ids": {
+        "osm": "way/191984372",
+        "wikidata": "Q6038539"
+      },
       "sources": [
         "Aksaray İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
@@ -47,6 +58,10 @@
       "lat": 38.37284,
       "lon": 34.02506,
       "why": "Eski kale bölgesinin yanında, 14. yüzyılda Karamanoğulları döneminde yapılan, kesme taş ve tuğladan dört eyvanlı, revaklı avlulu medrese; mukarnaslı taç kapısıyla bilinir. 1969'dan sonra uzun yıllar müze olarak kullanıldı. Bugünkü kullanımı gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/764275751",
+        "wikidata": "Q6070199"
+      },
       "sources": [
         "Aksaray İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
@@ -81,12 +96,18 @@
       "lat": 38.36056,
       "lon": 33.99384,
       "why": "Şehrin batısında, 2014'te yeni binasına taşınan il müzesi; koleksiyonu ilk kez 1969'da Zinciriye Medresesi'nde sergilenmişti. Aksaray yöresinde bulunan Bizans dönemi mumyalarının iklim denetimli ayrı bir bölümde sergilenmesiyle tanınır.",
+      "fee": "ucretsiz",
+      "ids": {
+        "osm": "way/359634500",
+        "wikidata": "Q6015876"
+      },
       "sources": [
         "Wikipedia (en)",
         "İstiklal",
         "YouTube: Alp Yollarda",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -114,6 +135,10 @@
       "lat": 38.41204,
       "lon": 33.83518,
       "why": "Yeşilova kasabasında, yaklaşık 700x600 m'lik büyük bir höyük; en parlak dönemi MÖ 2. binyılın başındaki Asur Ticaret Kolonileri çağı. Sarıkaya Sarayı gibi saray yapıları ortaya çıktı; kazılar 1962'den beri sürüyor. Bilinen adı kesin değil, Puruşhanda olabileceği düşünülüyor.",
+      "ids": {
+        "osm": "way/181040055",
+        "wikidata": "Q8438175"
+      },
       "sources": [
         "Aksaray İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
@@ -163,12 +188,15 @@
       "lat": 38.2575,
       "lon": 34.29528,
       "why": "Melendiz Çayı'nın Ihlara ile Selime arasında açtığı derin kanyon; ortasında Belisırma köyü var. Vadi boyunca dere kenarında yürüyüş yolu ve çoğu Bizans dönemine tarihlenen freskli kaya kiliseleri (Ağaçaltı, Yılanlı, Kokar, Sümbüllü) bulunur. Girişte yüzlerce basamakla inilir.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Aksaray İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
         "Habertürk",
         "YouTube: Alp Yollarda",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -197,6 +225,10 @@
       "lat": 38.27582,
       "lon": 34.3711,
       "why": "Güzelyurt'ta (eski adı Gelveri), Aziz Gregorius Theologos adına 385'te yapıldığı aktarılan kilise; 1835'te üç nefli bazilikaya dönüştürüldü, 1924 nüfus mübadelesinden sonra camiye çevrildi. Bugün namaz kılınıyor; hemen yanından Manastır Vadisi başlar.",
+      "ids": {
+        "osm": "way/300928992",
+        "wikidata": "Q132134362"
+      },
       "sources": [
         "Milliyet",
         "Küre Ansiklopedi",
@@ -214,6 +246,10 @@
       "lat": 38.25983,
       "lon": 34.42849,
       "why": "Sivrihisar köyü yakınında, yöreye özgü kırmızı volkanik taştan kesme bloklarla yapılmış, büyük olasılıkla 6. yüzyıldan kalan haç planlı kubbeli kilise. 1924'e dek kullanıldı, sonra yıkıntıya döndü; 2011'de onarımı başladı. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/168637563",
+        "wikidata": "Q12810554"
+      },
       "sources": [
         "Wikipedia (en)",
         "OpenStreetMap",
@@ -229,11 +265,17 @@
       "lat": 38.3493,
       "lon": 34.23025,
       "why": "Kızılkaya köyünde, Melendiz Çayı kıyısında, MÖ 9. binyıla uzanan çanak çömleksiz Neolitik köy yerleşimi. 1989'dan beri kazılıyor; aynı yere defalarca yeniden yapılmış kerpiç evler ve kafatası ameliyatı izleri taşıyan bir iskeletle bilinir. Ziyaret koşulları gitmeden bakılmalı.",
+      "fee": "ucretsiz",
+      "ids": {
+        "osm": "way/168569016",
+        "wikidata": "Q794830"
+      },
       "sources": [
         "Aksaray İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -245,11 +287,14 @@
       "lat": 38.44503,
       "lon": 34.23232,
       "why": "Saratlı kasabasında, katları kayaya oyulmuş yeraltı şehri; yaklaşık 40 oda, ahırlar, kuyu, havalandırma bacaları ve içeriden kapanan sürgü taşı kapıları var. Bir kısmı temizlenip ışıklandırılarak ziyarete açıldı; aynı kasabada Aziz Mercurius Yeraltı Şehri de bulunur.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Aksaray İl Kültür ve Turizm Müdürlüğü",
         "Türkiye Müzeleri",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -261,6 +306,9 @@
       "lat": 38.80999,
       "lon": 34.21162,
       "why": "Ortaköy'e bağlı Sarıkaraman beldesinin Reşadiye köyünde, yörede Ziyaret Tepesi denen tepede Yunus Emre'ye atfedilen türbe; yamaçta bir itikafhane var. Yunus Emre'ye mezar atfedilen birçok yerden biridir. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/9320909491"
+      },
       "sources": [
         "Aksaray İl Kültür ve Turizm Müdürlüğü",
         "OpenStreetMap",
@@ -277,6 +325,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kuzu eti baharatlarla bir gün dinlendirilir, yazın toprağa kazılmış köz dolu çukurda, kışın taş fırında beş saati aşkın pişirilir ve pilavla verilir. Tescil tarifinde et kuzunun derisinden dikilen tuluma doldurulur; çobanların çukurda pişirmesine dayanır.",
+      "registration": {
+        "no": 417,
+        "date": "2019-02-15",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Haber7",
@@ -292,6 +345,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Süt, yoğurt, yumurta ve zeytinyağıyla yoğrulan hamurdan çok ince açılan yufkalar arasına ceviz serilip fırınlanır, sıcakken soğuk şerbet dökülür. İnce ve çıtır olmasıyla bilinir; ramazanda, bayram ve düğünlerde yapılır.",
+      "registration": {
+        "no": 464,
+        "date": "2019-10-17",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Wow Cappadocia",
@@ -307,6 +365,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Uzun ve dar açılan hamur lor, eritme peynir ve küflü göğ peynirinin karışımıyla doldurulup meşe odunlu taş fırında pişirilir; üstüne tereyağı sürülüp dilimlenir ve soğuk şerbet dökülür. Çoğunlukla kahvaltıda yenir.",
+      "registration": {
+        "no": 765,
+        "date": "2021-05-25",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Wow Cappadocia",
@@ -317,10 +380,15 @@
     {
       "id": "68-esmekaya-yogurdu",
       "name": "Eşmekaya Yoğurdu",
-      "category": "diger",
+      "category": "peynir",
       "registered": true,
       "registrationType": "menşe",
       "description": "Eskil'in Eşmekaya beldesi çevresinde, Tuz Gölü havzasında otlayan koyunların sütünden yapılan yoğurt; süt odun ateşinde kaynatılıp bir önceki günün mayasıyla mayalanır. Yağı ve proteini yüksek, kaşıkta akmayacak kadar koyu.",
+      "registration": {
+        "no": 768,
+        "date": "2021-05-25",
+        "group": "Peynirler ve tereyağı dışında kalan süt ürünleri"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Wow Cappadocia",
@@ -336,6 +404,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Güzelyurt'un (eski adı Gelveri) yuvarlak ekmeği; buğday unu, su ve tuzla, çoğunlukla ekşi mayayla yoğrulur, yaklaşık 320-330 gramlık parçalar halinde odun ateşli taş tabanlı fırında ya da tandırda pişirilir. İçi yumuşak kalır. Gitmeden bakılmalı.",
+      "registration": {
+        "no": 1040,
+        "date": "2022-03-07",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Wow Cappadocia"
@@ -349,6 +422,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Çöven otunun kaynatılıp süzülen suyunun şeker şurubuyla çırpılmasıyla yapılan beyaz, parlak ve yarı akışkan helva; yarı akışkan kıvamı nedeniyle yörede bulama da denir. Özellikle ramazanda yenir. Gitmeden bakılmalı.",
+      "registration": {
+        "no": 891,
+        "date": "2021-09-16",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Wow Cappadocia"

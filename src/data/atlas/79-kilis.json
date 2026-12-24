@@ -1,8 +1,14 @@
 {
   "schemaVersion": 2,
   "province": 79,
-  "updatedOn": "2026-12-14",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
+  "whenToGo": "Nisan, mayıs ve ekim gezmek için ılımandır. Haziran, temmuz, ağustos ve eylül sıcak geçer.",
+  "bestMonths": [
+    4,
+    5,
+    10
+  ],
   "places": [
     {
       "id": "79-ravanda-kalesi",
@@ -12,6 +18,10 @@
       "lat": 36.87304,
       "lon": 37.05387,
       "why": "Belenözü köyü yakınında tepeye kurulu kale Haçlı seferleri dönemi kayıtlarında geçer; Halep emirleri, Eyyubiler ve Memlükler arasında el değiştirip 1516'dan sonra Osmanlı'ya geçti. 2008'de onarılıp gezilir hâle geldi; 2023 deprem hasarı aynı yıl giderildi.",
+      "ids": {
+        "osm": "way/174910605",
+        "wikidata": "Q131901862"
+      },
       "sources": [
         "E-Yaşam Rehberi",
         "enuygun.com",
@@ -47,13 +57,16 @@
       "kind": "muze",
       "lat": 36.71694,
       "lon": 37.11139,
-      "why": "Akcurun Caddesi'ndeki müzenin arkeoloji bölümünde Paleolitik'ten Bizans'a, çoğu Oylum Höyük'ten gelen eserler; etnografya bölümünde Kilis evinin misafir odası, yatak odası ve bakır kaplı mutfağı canlandırılır. Pazartesi kapalıdır.",
+      "status": "gecici-kapali",
+      "why": "Akcurun Caddesi'ndeki müzenin arkeoloji bölümünde Paleolitik'ten Bizans'a, çoğu Oylum Höyük'ten gelen eserler, etnografya bölümünde Kilis evinin odaları ve bakır kaplı mutfağı görülür. Temmuz 2026'dan beri bakım ve onarım için geçici olarak kapalı. Gitmeden bakılmalı.",
       "sources": [
         "Wikipedia (en)",
         "enuygun.com",
         "Wikivoyage",
         "Sabah",
-        "Wikidata"
+        "Wikidata",
+        "Kültür Varlıkları ve Müzeler Genel Müdürlüğü (kapalı müzeler listesi)",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -65,6 +78,10 @@
       "lat": 36.71558,
       "lon": 37.1144,
       "why": "Kitabesine göre 1525-26'da yapılan semahane-mescit, şehrin ayakta kalan en eski Osmanlı yapılarındandır; dört kalın ayağa oturan kubbesinde Memlük etkisi görülür. 2023 depreminden sonra onarılıp yeniden cami olarak açıldı.",
+      "ids": {
+        "osm": "way/264249754",
+        "wikidata": "Q132134419"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "NTV",
@@ -82,6 +99,10 @@
       "lat": 36.71353,
       "lon": 37.11515,
       "why": "Memlük döneminden kalan ve kayıtlara göre 1388'de bugünkü biçimini alan cami, şehrin en eski iki yapısından biridir. 2023 depremlerinde ağır hasar gördü; minaresi taşları numaralanarak yeniden örüldü ve Haziran 2026'da yeniden ibadete açıldı.",
+      "ids": {
+        "osm": "relation/14632440",
+        "wikidata": "Q97924889"
+      },
       "sources": [
         "Wikipedia (en)",
         "enuygun.com",
@@ -117,6 +138,10 @@
       "lat": 36.71257,
       "lon": 37.08918,
       "why": "Şehir merkezinin batısındaki kare planlı, sivri kubbeli türbe 14. yüzyıl ortasına tarihlenir; içinde ahşap bir sanduka bulunur. Evliya Çelebi burada yatan kişiyi 639'da ölen bir sahabeyle ilişkilendirir.",
+      "ids": {
+        "osm": "way/1096314687",
+        "wikidata": "Q131390871"
+      },
       "sources": [
         "enuygun.com",
         "goturkiye.com",
@@ -133,6 +158,10 @@
       "lat": 36.71759,
       "lon": 37.11854,
       "why": "Yaklaşık üç asırlık camiyi Hacı Ali bin Mehmet Ağa yaptırdı; üç kapılı avlusu ve siyah-sarı taş desenli minaresiyle bilinir. Depremden sonra statik güçlendirmeyle onarıldı ve Temmuz 2025'te yeniden ibadete açıldı.",
+      "ids": {
+        "osm": "way/1096939112",
+        "wikidata": "Q132134119"
+      },
       "sources": [
         "enuygun.com",
         "Ensonhaber (İHA)",
@@ -149,6 +178,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kuzu eti ve kuyruk yağı biber, az kuru soğan ve baharatla kıyılır; tepsiye dizilen patlıcan (kışın patates) dilimlerinin üstüne yayılıp domates ve biberle süslenir, taş fırında yaklaşık yarım saat pişirilip tırnaklı pideyle sunulur.",
+      "registration": {
+        "no": 1017,
+        "date": "2022-02-02",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -166,6 +200,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Çok ince açılan mayasız hamura Kilis kaymağı ve Antep fıstığı konup tereyağında pişirilir; üzerine şerbet, pudra şekeri, fıstık ve tarçın eklenir. Kilis'te kahvaltılık değil tatlı olarak yenir.",
+      "registration": {
+        "no": 193,
+        "date": "2015-11-27",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "TRT Haber",
@@ -183,6 +222,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Yağda kavrulan tel kadayıf şeker, tereyağı ve bolca Antep fıstığıyla ocakta koyulaşana dek karıştırılır; tepsiye yayılıp üzerine Kilis kaymağı, pudra şekeri ve tarçın konur. Ramazan'da iftar sonrası çok aranır.",
+      "registration": {
+        "no": 393,
+        "date": "2018-11-14",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "NTV",
@@ -196,10 +240,15 @@
     {
       "id": "79-kilis-zeytinyagi",
       "name": "Kilis Zeytinyağı",
-      "category": "diger",
+      "category": "kiler",
       "registered": true,
       "registrationType": "mahreç",
       "description": "Yalnızca Kilis'te yetişen küçük, yuvarlak ve ince kabuklu Kilis yağlık zeytininden soğuk sıkımla elde edilen natürel sızma yağ; ağaçlar bir yıl bol, bir yıl az ürün verir.",
+      "registration": {
+        "no": 1021,
+        "date": "2022-02-04",
+        "group": "Tereyağı dâhil katı ve sıvı yağlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -210,10 +259,15 @@
     {
       "id": "79-kilis-kahvaltilik-toz-zahter",
       "name": "Kilis Kahvaltılık Toz Zahter",
-      "category": "diger",
+      "category": "kiler",
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kavrulmuş kudama (kırık nohut), karpuz ve kavun çekirdeği, menengiç, zahter, kimyon, sumak, susam ve baharatın öğütülmesiyle yapılan karışım; ekmek önce zeytinyağına, sonra zahtere batırılarak yenir.",
+      "registration": {
+        "no": 1744,
+        "date": "2025-06-03",
+        "group": "Yiyecekler için çeşni / lezzet vericiler, soslar ve tuz"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -228,6 +282,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Sulanmadan yetiştirilen, iri ve uzun oval taneli, mavi-siyah kabuklu üzüm; ağustos ortasından eylül sonuna elle hasat edilir, çoğunlukla kurutulur, sofralık olarak da yenir.",
+      "registration": {
+        "no": 1632,
+        "date": "2024-08-21",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -242,6 +301,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "İnce bulgur ve yağsız kıymayla yoğrulan kabuğun içine ceviz, hayvansal yağ, nane ve baharat konup üçgen ya da yuvarlak biçim verilir; ızgarada ya da tavada kendi yağıyla pişirilir, yağı donmasın diye sıcak yenir.",
+      "registration": {
+        "no": 1277,
+        "date": "2022-12-08",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -257,6 +321,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Fırında pişen küçük kuzu köfteleri, kuyruk yağında kavrulan bütün arpacık soğanlarla salçalı, et sulu ve nar ekşili sosta kaynatılır; fırınlanmış tırnaklı pide üzerine sosuyla dökülüp maydanozla sunulur.",
+      "registration": {
+        "no": 1257,
+        "date": "2022-11-15",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -271,6 +340,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Oyulup kızartılan küçük tüylü acurlar kuzu kıyma, soğan, maydanoz ve nohut ya da kudamayla doldurulur, salçalı sosta kısık ateşte pişirilir; sarımsaklı yoğurtla sunulur. Yörede dolmaların şahı diye anılır.",
+      "registration": {
+        "no": 1229,
+        "date": "2022-09-26",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "haberler.com",
@@ -286,6 +360,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Yumurta ve pekmezle yoğrulan ince hamur yaprakları arasına kıymalı pirinç harcı konup kare ya da üçgen kesilir, Kilis zeytinyağında kızartılır. Ölümün yirminci ve kırkıncı günlerinde hayrat olarak dağıtılır.",
+      "registration": {
+        "no": 1146,
+        "date": "2022-06-08",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",

@@ -1,8 +1,15 @@
 {
   "schemaVersion": 2,
   "province": 15,
-  "updatedOn": "2026-12-14",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
+  "whenToGo": "Mayıs, haziran, eylül ve ekim gezmek için ılımandır. Temmuz ve ağustos sıcak geçer.",
+  "bestMonths": [
+    5,
+    6,
+    9,
+    10
+  ],
   "places": [
     {
       "id": "15-salda-golu",
@@ -12,6 +19,10 @@
       "lat": 37.54756,
       "lon": 29.68252,
       "why": "Burdur'a yaklaşık 50 km uzaklıktaki, 190 metreyi aşan derinliğiyle ülkenin en derin göllerinden biri; beyaz kumsalı hidromanyezitten oluşur. NASA 2021'de kıyı kayaçlarını Mars'taki Jezero kraterine benzetti. Beyaz Adalar kesiminde göle girmek yasak.",
+      "ids": {
+        "osm": "way/852912181",
+        "wikidata": "Q3234128"
+      },
       "sources": [
         "Wikipedia (en)",
         "NTV",
@@ -29,13 +40,20 @@
       "lat": 37.67529,
       "lon": 30.51847,
       "why": "Ağlasun'un 7 km yukarısında, 1.400-1.700 metre arasındaki teraslara kurulu Pisidya kenti. Antoninler Çeşmesi, tiyatro ve agoralarıyla bilinir; 7. yüzyıldaki depremden sonra terk edildi. 1990'dan beri kazılıyor, UNESCO geçici listesinde.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "way/172796805",
+        "wikidata": "Q279191"
+      },
       "sources": [
         "Wikipedia (en)",
         "Daily Sabah",
         "goturkiye.com",
         "OpenStreetMap",
         "Wikidata",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -47,6 +65,10 @@
       "lat": 37.65974,
       "lon": 30.37578,
       "why": "Burdur'un yaklaşık 13 km güneydoğusunda, 1960'larda ülkede turizme açılan ilk mağara. Gezilen bölüm 500 metreyi aşar; sarkıt ve dikitlerin arasında yeraltı suyuyla beslenen dokuz göl vardır. Kuyular yüzünden bazı göller bir dönem kurudu.",
+      "ids": {
+        "osm": "node/294002736",
+        "wikidata": "Q6063544"
+      },
       "sources": [
         "Wikipedia (en)",
         "CNN Türk",
@@ -63,13 +85,20 @@
       "lat": 37.15961,
       "lon": 29.49158,
       "why": "Gölhisar yakınındaki antik kentin çoğu yapısı MS 23 depreminden sonra yeniden kuruldu. Gladyatör oyunlarının yapıldığı stadyum ve odeonun orkestrasındaki opus sectile Medusa mozaiği öne çıkar; mozaik kışın koruma için örtülür, baharda açılır.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "node/2248515658",
+        "wikidata": "Q1643467"
+      },
       "sources": [
         "Wikipedia (en)",
         "NTV",
         "goturkiye.com",
         "OpenStreetMap",
         "Wikidata",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -81,6 +110,10 @@
       "lat": 37.72179,
       "lon": 30.15969,
       "why": "Şehrin batısındaki tektonik kökenli, tuzlu ve alkali göl; nesli tehlikedeki dikkuyruk ördeğinin önemli kışlama alanı olduğu için Ramsar alanıdır. Su seviyesi 1971'den 2025'e yaklaşık 20 metre düştü, yüzeyinin üçte biri kadarı kayboldu.",
+      "ids": {
+        "osm": "relation/395698",
+        "wikidata": "Q1010475"
+      },
       "sources": [
         "Wikipedia (en)",
         "haberler.com",
@@ -97,6 +130,8 @@
       "lat": 37.71956,
       "lon": 30.286,
       "why": "Sagalassos'tan çıkan Hadrian ve Marcus Aurelius'un dev heykel parçaları, Kibyra ve Kremna buluntuları ile yaklaşık MÖ 6500'e tarihlenen Hacılar Höyüğü çanak çömlekleri burada. 2006'da yeni binasına taşındı, 2008'de Avrupa Müze Forumu'ndan ödül aldı.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Küre Ansiklopedi",
         "İstiklal",
@@ -104,7 +139,8 @@
         "goturkiye.com",
         "OpenStreetMap",
         "Wikidata",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -116,13 +152,20 @@
       "lat": 37.71411,
       "lon": 30.28123,
       "why": "19. yüzyıldan kalma Kavaklı Rum Kilisesi onarılarak müzeye dönüştürüldü. Kemer'in Elmacık köyünde 2006-2009 kazılarında çıkan, milyonlarca yıllık mastodon, gergedan ve at fosilleri ile metreyi aşan mastodon dişleri sergilenir. Gitmeden açık mı bakılmalı.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "node/5731766721",
+        "wikidata": "Q109518867"
+      },
       "sources": [
         "Hürriyet Daily News",
         "Timetürk",
         "goturkiye.com",
         "OpenStreetMap",
         "Wikidata",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -134,6 +177,10 @@
       "lat": 37.71738,
       "lon": 30.28648,
       "why": "Hamitoğulları'ndan Feleküddin Dündar Bey'in 1300'de yaptırdığı cami, eski çarşının (Yukarı Pazar) merkezindedir. 1914 depreminde yıkılıp yeniden yapıldı; düz damı ve ahşap ağırlıklı iç mekânıyla Osmanlı öncesi bir plan taşır. Saat kulesi hemen yanındadır.",
+      "ids": {
+        "osm": "way/302373548",
+        "wikidata": "Q61072532"
+      },
       "sources": [
         "Wikipedia (en)",
         "Küre Ansiklopedi",
@@ -185,6 +232,10 @@
       "lat": 37.37847,
       "lon": 30.54043,
       "why": "Antalya-Burdur yolu üzerindeki Susuz köyünde, 1240'larda II. Gıyaseddin Keyhüsrev döneminde yapıldığı düşünülen Selçuklu kervansarayı. Taç kapısındaki karşılıklı ejderha, melek ve aslan kabartmaları ile ortasındaki kubbeli kapalı salonu ilgi çeker.",
+      "ids": {
+        "osm": "way/177523130",
+        "wikidata": "Q54935453"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Atlas Obscura",
@@ -222,12 +273,18 @@
       "lat": 37.49859,
       "lon": 30.68946,
       "why": "Bucak'a yaklaşık 10 km uzaklıktaki Çamlık köyünün üstünde, Aksu vadisine bakan sarp bir tepedeki Roma kolonisi. Forum, bazilika, kütüphane ve anıtsal çeşme kalıntıları görülür; 276'da haydut Lydius'un kuşatmasıyla anılır.",
+      "fee": "ucretsiz",
+      "ids": {
+        "osm": "way/96178322",
+        "wikidata": "Q917259"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Wikipedia (en)",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -239,6 +296,9 @@
       "lat": 37.70563,
       "lon": 29.87914,
       "why": "Burdur Gölü kıyısındaki Akçaköy ve Karakent'te, Lisinia doğa projesinin yaklaşık 1.500 dekarlık lavanta tarlaları. Çiçeklenme genellikle haziran sonu ile temmuz başında; köylülerin ürettiği lavanta yağı, sabun ve bal satılır.",
+      "ids": {
+        "osm": "node/5730660523"
+      },
       "sources": [
         "DHA",
         "yolcu360",
@@ -256,13 +316,19 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Yalnızca kıyma ve tuzla yoğrulan, baharat ve soğan katılmayan köfte; ince şişlere dizilip mangalda dışı kızarık içi sulu pişirilir. İnce yumuşak pideyle, közlenmiş biberle sunulur; ardından kaymaklı kadayıf yenir.",
+      "registration": {
+        "no": 155,
+        "date": "2012-03-20",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Türkiye Gazetesi",
         "Wikipedia (en)",
         "yemek.com",
         "goturkiye.com",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Türk Patent Coğrafi İşaretler Portalı"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -273,12 +339,18 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Dövülmüş ceviz ve irmiğin şekerli şerbetle karıştırılıp pişirilmeden tepsiye bastırıldığı, pudra şekerine bulanıp baklava biçiminde kesilen tatlı; kesildikten sonra en az bir gün dinlendirilir.",
+      "registration": {
+        "no": 117,
+        "date": "2009-10-13",
+        "group": "Çikolata, şekerleme ve türevi ürünler"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Türkiye Gazetesi",
         "yemek.com",
         "Wikivoyage",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Türk Patent Coğrafi İşaretler Portalı"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -289,6 +361,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kavrulmuş sarı haşhaş tohumu, odun ateşinde koyulaştırılmış üzüm pekmezi, iri ceviz ve az miktarda unla yapılan helva; soğutulup ezilerek kalıplanır, küp ya da dilim hâlinde kesilir.",
+      "registration": {
+        "no": 1450,
+        "date": "2023-08-15",
+        "group": "Çikolata, şekerleme ve türevi ürünler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -304,6 +381,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Rendelenen beyaz kabağın su katılmadan kendi suyunda uzun süre pişirilip pudra şekeriyle koyulaştırıldığı, sonunda limon suyu ve tahin eklenen helva; soğuyunca dilimlenir.",
+      "registration": {
+        "no": 1279,
+        "date": "2022-12-08",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -318,6 +400,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "İnce yaprak gibi dilimlenen dana but eti, kızgın sacda küçükbaş iç yağı ve tuzla yaklaşık 7 saniye çevrilir. Domates, soğan ve biberle sıcak servis edilir; ilçede yarım yüzyılı aşkın geçmişi var.",
+      "registration": {
+        "no": 1309,
+        "date": "2023-01-09",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -334,6 +421,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Toroslarda mayıs-haziranda toplanan yabani orkide yumrularının haşlanıp aylarca güneşte kurutulduktan sonra taş değirmende öğütülmesiyle elde edilen toz; sütle kaynatılıp kış içeceği yapılır, dondurmaya da katılır.",
+      "registration": {
+        "no": 845,
+        "date": "2021-08-10",
+        "group": "Diğer ürünler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -348,6 +440,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Bucak'ın Kocaaliler çevresinde 300-700 metre yükseltide, çoğunlukla tarla sınırlarında yetişen yerel incir çeşidi; temmuz sonundan eylül ortasına kadar toplanır, taze ve kuru tüketilir.",
+      "registration": {
+        "no": 370,
+        "date": "2018-07-30",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -357,10 +454,15 @@
     {
       "id": "15-karamanli-kisnisi",
       "name": "Karamanlı Kişnişi",
-      "category": "diger",
+      "category": "kiler",
       "registered": true,
       "registrationType": "menşe",
       "description": "Karamanlı ilçesinin nemli ve mineralce zengin topraklarında yetiştirilen kişnişin kurutulmuş olgun tohumu; uçucu yağ ve linalol oranının yüksekliğiyle bilinir, kuru baharat olarak satılır.",
+      "registration": {
+        "no": 548,
+        "date": "2020-09-28",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -395,6 +497,9 @@
         "15-burdur-sis"
       ],
       "why": "Yeni sanayi sitesindeki şişçilerden; Burdur şişi pide ve kaymaklı tel kadayıfla birlikte veriyor. Şiş öğleden sonra bitebiliyor, kartla ödeme alınmadığı yazılıyor.",
+      "ids": {
+        "osm": "node/5007126823"
+      },
       "sources": [
         "yemek.com",
         "bizevdeyokuz",

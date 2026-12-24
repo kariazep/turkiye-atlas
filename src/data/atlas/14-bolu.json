@@ -1,8 +1,16 @@
 {
   "schemaVersion": 2,
   "province": 14,
-  "updatedOn": "2026-12-14",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
+  "whenToGo": "Hava mayıs başından eylül sonuna kadar gezmek için ılımandır. Mayısta sık sık yağmur yağar.",
+  "bestMonths": [
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
   "places": [
     {
       "id": "14-abant-golu",
@@ -12,6 +20,10 @@
       "lat": 40.60524,
       "lon": 31.28062,
       "why": "Yaklaşık 1.328 metre yükseltide, heyelanın kapattığı bir vadide oluşmuş 127 hektarlık göl. Çevresi 1988'de tabiat parkı, Haziran 2022'de Türkiye'nin 48. millî parkı oldu; göle özgü Abant alası ve Abant fındık faresi burada yaşar.",
+      "ids": {
+        "osm": "way/19786571",
+        "wikidata": "Q305501"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Wikipedia (en)",
@@ -47,6 +59,9 @@
       "lat": 40.65628,
       "lon": 31.62975,
       "why": "Şehrin yaklaşık 13 km güneyinde, 1.217 metrede 1958'de yapılmış küçük bir göl ve onu saran köknar, kayın ve kavak ormanı. Gölün çevresinde yürüyüş ve bisiklet yolları vardır; 2011'de tabiat parkı oldu, yılda yarım milyona yakın ziyaretçi alır.",
+      "ids": {
+        "osm": "node/5648560035"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "NTV",
@@ -96,6 +111,9 @@
       "lat": 40.40026,
       "lon": 30.78613,
       "why": "Sakarya Zaferi'nin anısına 1922'de kasabaya bakan tepeye yapılan üç katlı kule. Tepesinden, 2017'den beri sakin şehir (Cittaslow) ağında olan Göynük'ün koruma altındaki ahşap konaklarla dolu vadisi görülür.",
+      "ids": {
+        "osm": "node/5856791093"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Habertürk",
@@ -146,12 +164,15 @@
       "lat": 40.7333,
       "lon": 31.60708,
       "why": "1981'de açılan müze 1999 depreminde zarar gördü, onarılıp 2006'da yeniden açıldı. Arkeoloji salonunda Neolitik'ten Bizans'a buluntular ve Seben Çeltikdere kazısından Asklepios ile Hygieia heykelleri, üst katta etnografya bölümü ve canlandırılmış bir Bolu evi var.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Türkiye Müzeleri (turkishmuseums.com)",
         "Wikipedia (en)",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -179,6 +200,9 @@
       "lat": 40.67501,
       "lon": 31.51837,
       "why": "Bolu-Mudurnu yolunda, Mudurnu Çayı vadisinde, fay hattına bağlı sıcak kaynakların bıraktığı kireç tortularıyla oluşmuş yaklaşık 7,5 hektarlık beyaz basamaklar. 1997'den beri birinci derece doğal sit; alanda işletme var, gitmeden giriş koşuluna bakılmalı.",
+      "ids": {
+        "osm": "node/6617659820"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "goturkiye.com",
@@ -195,6 +219,10 @@
       "lat": 40.78067,
       "lon": 32.02368,
       "why": "Kasaba merkezine bitişik, yaklaşık 264 hektarlık sığ göl 2014'ten beri ulusal öneme sahip sulak alan. 217 kuş türü kaydedildi; turna, şah kartal ve ak kuyruklu kartal burada ürer, kıyıda kuş gözlem evi ve yüzer iskele var.",
+      "ids": {
+        "osm": "relation/1794689",
+        "wikidata": "Q20476974"
+      },
       "sources": [
         "Tarım ve Orman Bakanlığı 9. Bölge Müdürlüğü",
         "Küre Ansiklopedi",
@@ -212,6 +240,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Mayasız ince yufkaların arasına Bolu'da yetişen kara kabak, soğan, tereyağı, şeker ve karabiberle hazırlanan tatlımsı iç konup sacda pişirilen gözleme; üzerine kızdırılmış tereyağı ve şeker ya da kaymak konur.",
+      "registration": {
+        "no": 588,
+        "date": "2020-11-10",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -226,6 +259,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Mısır ve buğday unu kaynar tuzlu suda koyulaşana dek pişirilir; tabakta iki kat hâlinde yayılıp her katın üstüne tereyağında kavrulmuş kaz ya da tavuk ciğeri, rendelenmiş keş veya ceviz dökülür. Bayram ve özel günlerin yemeğidir.",
+      "registration": {
+        "no": 1168,
+        "date": "2022-07-19",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -240,6 +278,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Mart-nisan aylarında toplanıp kurutulan kaldırık (hodan) yaprakları mısır unu, soğan ve sütle hazırlanan harçla sarılır, suda yaklaşık 40 dakika pişirilir ve sarımsaklı yoğurtla sunulur.",
+      "registration": {
+        "no": 1167,
+        "date": "2022-07-19",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -254,6 +297,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kaymak ya da süt, tereyağı ve unla pişirilen hamura Mengen usulünde mısır unu ve dil peyniri katılır; tavada bastırılıp iki yüzü kızartılır, bal ya da pekmezle sıcak yenir.",
+      "registration": {
+        "no": 1169,
+        "date": "2022-07-19",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -267,6 +315,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kalaylı bakır kazanda kaynatılan şeker şurubuna çöven köpüğü katılıp uzun süre karıştırılır, sona doğru ceviz eklenir; kalıplarda bir gün soğutulup küçük parçalar hâlinde kesilen beyaz, ağızda dağılan helva.",
+      "registration": {
+        "no": 587,
+        "date": "2020-11-06",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -280,6 +333,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Eylülde toplanan kızılcığın püresi buğday unu ve tuzla yoğrulur, gölgede kurutulup elekten geçirilir. Pembe-kırmızı tarhanadan kışın bol sarımsaklı ekşi çorba yapılır; yörede doktor çorbası diye de anılır.",
+      "registration": {
+        "no": 252,
+        "date": "2017-12-01",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -295,6 +353,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Göynük'te yetişen Çalıbasan buğdayı haftalarca filizlendirilir, çekilip suyu süzülür ve unla bakır kazanda saatlerce karıştırılarak koyulaştırılır. Şeker katılmaz, tatlılığı filizden gelir; düğün ve Hıdırellez'de yapılır.",
+      "registration": {
+        "no": 622,
+        "date": "2020-12-09",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -310,6 +373,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Haşlanmış Bolu patatesi ve ekşi mayayla yoğrulan hamura elle oval biçim verilip taş zeminli fırında yaklaşık bir saat pişirilir. 1,25-2 kg'lık somunları oda sıcaklığında iki haftaya yakın dayanır.",
+      "registration": {
+        "no": 544,
+        "date": "2020-09-22",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -321,10 +389,15 @@
     {
       "id": "14-bolu-manda-kaymagi",
       "name": "Bolu Manda Kaymağı",
-      "category": "diger",
+      "category": "peynir",
       "registered": true,
       "registrationType": "mahreç",
       "description": "Bolu'da beslenen mandaların sütü kaynatılıp saatlerce dinlendirilir, araya taze süt eklenip yeniden ısıtılır; soğuyunca üstte toplanan kalın yağlı tabaka kesilerek alınır. Yaklaşık 10 litre sütten 1 kg kaymak çıkar.",
+      "registration": {
+        "no": 556,
+        "date": "2020-10-05",
+        "group": "Peynirler ve tereyağı dışında kalan süt ürünleri"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",

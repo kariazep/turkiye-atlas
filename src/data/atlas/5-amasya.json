@@ -1,8 +1,16 @@
 {
   "schemaVersion": 2,
   "province": 5,
-  "updatedOn": "2026-12-14",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
+  "whenToGo": "Nisan, mayıs, haziran, eylül ve ekim gezmek için ılımandır. Nisan ve mayısta sık sık yağmur yağar; temmuz ve ağustos sıcak geçer.",
+  "bestMonths": [
+    4,
+    5,
+    6,
+    9,
+    10
+  ],
   "places": [
     {
       "id": "5-harsena-kalesi",
@@ -12,6 +20,10 @@
       "lat": 40.65521,
       "lon": 35.82745,
       "why": "Şehrin kuzeyindeki Harşena Dağı'nın tepesinde, Yeşilırmak'tan yaklaşık 300 metre yüksekte duran kale Pontus dönemine dayandırılır; Türk döneminde onarılıp kullanıldı. Kayaya oyulmuş merdivenli tüneli ve su sarnıçlarıyla bilinir, şehre tepeden bakar.",
+      "ids": {
+        "osm": "node/3055260675",
+        "wikidata": "Q21524009"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "CNN Türk",
@@ -46,13 +58,20 @@
       "kind": "muze",
       "lat": 40.65229,
       "lon": 35.82979,
+      "status": "gecici-kapali",
       "why": "Yeşilırmak kıyısındaki yalıboyu evlerinin en bilineni; 19. yüzyıl ortasında yapılan, harem ve selamlık bölümlü konak 1984'ten beri etnografya müzesi. Bakanlığın müze sayfasına göre Kasım 2024'ten beri onarım ve teşhir çalışması için kapalı. Gitmeden açılıp açılmadığına bakılmalı.",
+      "ids": {
+        "osm": "node/5363404321",
+        "wikidata": "Q109521001"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı (Türkiye Müzeleri)",
         "Küre Ansiklopedi",
         "CNN Türk",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Kültür Varlıkları ve Müzeler Genel Müdürlüğü (kapalı müzeler listesi)",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -117,12 +136,18 @@
       "lat": 40.64949,
       "lon": 35.82475,
       "why": "1980'den beri bugünkü binasında olan müzede Kalkolitik çağdan Osmanlı'ya uzanan eserler sergilenir; Fırtına Tanrısı Teşup heykelciği öne çıkar. Bahçedeki Sultan Mesud Türbesi'nde İlhanlı dönemine ait mumyalar görülür.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "way/499528118"
+      },
       "sources": [
         "Amasya İl Kültür ve Turizm Müdürlüğü",
         "Küre Ansiklopedi",
         "CNN Türk",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -201,6 +226,10 @@
       "lat": 40.87252,
       "lon": 35.46406,
       "why": "Merzifon'un merkezindeki cami 1666'da sadrazam Merzifonlu Kara Mustafa Paşa tarafından yaptırıldı. Avlusundaki ahşap şadırvanın tavanında İstanbul, Amasya ve Viyana kuşatmasını gösteren 19. yüzyıl resimleri, yanında caminin yaşıtı sayılan iki çınar vardır.",
+      "ids": {
+        "osm": "way/188280147",
+        "wikidata": "Q14089145"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "NTV",
@@ -218,6 +247,9 @@
       "lat": 40.78931,
       "lon": 35.56195,
       "why": "Suluova ile Merzifon arasındaki baraj gölü ve çevresi 1989'dan beri koruma altında ve önemli kuş alanları arasında sayılır. Kışın kuzeyden gelen ötücü kuğular ve başka göçmen kuşlar gözlenir; kıyısında piknik alanı bulunur.",
+      "ids": {
+        "osm": "relation/4015036"
+      },
       "sources": [
         "Amasya İl Kültür ve Turizm Müdürlüğü",
         "CNN Türk",
@@ -250,6 +282,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Orta boy, güneş gören yanı koyu kırmızı, öbür yanı yeşil lekeli, gevrek ve sulu elma; eylül ortasından ekim sonuna dek toplanır. Kabuğundaki mumsu tabaka sayesinde serin depoda mayısa kadar saklanabilir.",
+      "registration": {
+        "no": 424,
+        "date": "2019-03-14",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -260,10 +297,15 @@
     {
       "id": "5-amasya-cicek-bamyasi",
       "name": "Amasya Çiçek Bamyası",
-      "category": "diger",
+      "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
       "description": "Her sabah çiçeğiyle birlikte toplanan küçük, açık yeşil bamya; ipe dizilip gölgede kurutulunca altın sarısına döner. Kurusu yıl boyu çorba ve etli yemeklerde kullanılır.",
+      "registration": {
+        "no": 352,
+        "date": "2018-05-29",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -279,6 +321,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "0900 Ziraat çeşidinden, iri, yuvarlak ve geniş kalp biçimli kiraz; kabuğu kırmızı, eti ve suyu pembedir. Haziran ile ağustos arasında toplanır.",
+      "registration": {
+        "no": 1166,
+        "date": "2022-07-18",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -288,10 +335,15 @@
     {
       "id": "5-suluova-sogani",
       "name": "Suluova Soğanı",
-      "category": "diger",
+      "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "mahreç",
       "description": "Yalnızca Suluova'da yetiştirilen, kahverengi kabuklu ve beyaz etli kuru soğan; kuru madde oranı yüksektir, 6-7 ay saklanabilir. Haziran ile eylül arasında sökülüp güneşte kurutulur.",
+      "registration": {
+        "no": 1207,
+        "date": "2022-09-05",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -305,6 +357,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Dana eti, nohut ve aşurelik buğday toprak kapta odun ateşinde yaklaşık 12 saat pişirilir, sonra tahta kaşıkla dövülerek koyulaştırılır; üzerine tereyağında kavrulmuş salça gezdirilir.",
+      "registration": {
+        "no": 186,
+        "date": "2014-12-30",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Orta Karadeniz Kalkınma Ajansı kataloğu",
@@ -319,6 +376,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Süzme yoğurt, un ve yumurta sarısının dövme buğday ve haşlanmış nohutla pişirildiği yoğurtlu çorba; üzerine tereyağında yakılmış kuru nane dökülür.",
+      "registration": {
+        "no": 960,
+        "date": "2021-12-01",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -335,6 +397,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kuru bakla ve dövme buğday soğan ve yeşilliklerle karıştırılıp asma yaprağına köşeli bohça biçiminde sarılır, kemikli kaburga üzerinde pişirilip yoğurtla sunulur. Bayram ve düğün sofralarının yemeğidir.",
+      "registration": {
+        "no": 853,
+        "date": "2021-08-17",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -352,6 +419,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Sütlü tuzlu suda bekletilip kızartılan uzun patlıcan dilimleri, haşlanmış kuzu eti, domates ve biberle tepside fırınlanır; pişerken karıştırılmaz.",
+      "registration": {
+        "no": 1061,
+        "date": "2022-04-05",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -366,6 +438,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Hamur ceviz, dövülmüş haşhaş ve yağdan yapılan içle sarılıp gül biçiminde kıvrılır, yaklaşık 40 cm açılıp sacda pişirilir. Düğün, bayram ve cenaze sofralarında yapılan katlı bir hamur işidir.",
+      "registration": {
+        "no": 1150,
+        "date": "2022-06-16",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -381,6 +458,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Nohut mayasıyla kabartılan, tereyağlı ve cevizli hamurdan yapılan avuç içi büyüklüğünde çörek; üzeri yumurta sarılı bir karışımla sürülerek fırınlanır.",
+      "registration": {
+        "no": 874,
+        "date": "2021-08-24",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -395,6 +477,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kızartılan köy ekmeğinin üzüm pekmezli şerbete batırılıp cevizle sunulduğu, daha çok köylerde yapılan tatlı; tescil başvurusunu valilik ve Ziyaret Belediyesi yürüttü.",
+      "registration": {
+        "no": 1497,
+        "date": "2023-11-20",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "CNN Türk"
@@ -408,6 +495,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Şerbetinde şeker yerine bal kullanılan cevizli baklava; şehzadeler döneminin saray mutfağına dayandığı anlatılır, unutulmaya yüz tutmuşken tescille yeniden yapılmaya başlandı.",
+      "registration": {
+        "no": 1301,
+        "date": "2022-12-23",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Milliyet"

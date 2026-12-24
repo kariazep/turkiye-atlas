@@ -1,8 +1,15 @@
 {
   "schemaVersion": 2,
   "province": 75,
-  "updatedOn": "2026-12-14",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
+  "whenToGo": "Hava haziran başından eylül sonuna kadar gezmek için ılımandır. Haziranda sık sık yağmur yağar; kış soğuk geçer.",
+  "bestMonths": [
+    6,
+    7,
+    8,
+    9
+  ],
   "places": [
     {
       "id": "75-cildir-golu",
@@ -32,6 +39,10 @@
       "lat": 41.15406,
       "lon": 43.13201,
       "why": "Çıldır'ın hemen doğusunda, Karaçay Kanyonu'nun ortasındaki sarp kayalığın tepesine kurulmuş kale; içinde 14. yüzyıla tarihlenen tek nefli bir kilise kalıntısı bulunur. Araçtan sonra kısa bir patikayla çıkılır; 2026'da onarım ve çevre düzenlemesi sürüyor.",
+      "ids": {
+        "osm": "way/120306806",
+        "wikidata": "Q12870139"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Habertürk",
@@ -50,6 +61,10 @@
       "lat": 41.11808,
       "lon": 42.70371,
       "why": "Şehrin ortasında, Kura Nehri kıyısındaki kale 16. yüzyıl ortasında Kanuni Sultan Süleyman'ın emriyle bugünkü biçimini aldı. Yaklaşık 745 m'lik surları kare ve çokgen kulelerle desteklenir; duvarlarda Gürcüce yazıtlı taşlar görülür.",
+      "ids": {
+        "osm": "node/1352202740",
+        "wikidata": "Q6034823"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "NTV",
@@ -69,6 +84,10 @@
       "lat": 41.06359,
       "lon": 42.37566,
       "why": "Ardahan'ın yaklaşık 30 km batısında, Bağdaşen köyünün üstündeki sırtta duran 17x25 metrelik küçük dikdörtgen kale; Urartu dönemine tarihlenir. Köyden yürüyerek çıkılır, kalıntılar serbestçe gezilir.",
+      "ids": {
+        "osm": "way/311144894",
+        "wikidata": "Q119166160"
+      },
       "sources": [
         "SERKA (Serhat Kalkınma Ajansı)",
         "castles.nl",
@@ -87,6 +106,9 @@
       "lat": 41.36584,
       "lon": 42.80977,
       "why": "Haziran ve temmuzda açık havalı akşamlarda bir tepenin gölgesi Karadağ yamacına Atatürk'ün profili gibi düşer. 1954'te bir çobanın fark ettiği görüntü için 1995'ten beri her temmuz Damal'da şenlik düzenlenir.",
+      "ids": {
+        "osm": "node/4893542259"
+      },
       "sources": [
         "NTV",
         "SERKA (Serhat Kalkınma Ajansı)",
@@ -103,6 +125,10 @@
       "lat": 41.44159,
       "lon": 42.6307,
       "why": "Posof'un yaklaşık 6 km batısında, Kol köyü üstündeki yüksek tepede kurulu Orta Çağ kalesi; Gürcü kaynaklarında 10. yüzyıl başında anılır ve 914'te 28 günlük bir kuşatmaya dayandığı yazılır. Bugün büyük bölümü yıkıktır.",
+      "ids": {
+        "osm": "way/1096773631",
+        "wikidata": "Q7265250"
+      },
       "sources": [
         "Wikipedia (en)",
         "SERKA (Serhat Kalkınma Ajansı)",
@@ -119,6 +145,9 @@
       "lat": 41.15197,
       "lon": 42.71364,
       "why": "Şehrin yaklaşık 5 km kuzeyinde, Yıldızlı Dağ'daki savunma yapısı 1877-1878 Osmanlı-Rus Savaşı'nda önemli rol oynadı. Birbirine bağlı tonozlu hücrelerden oluşan U planlı tabyadan şehir, kale ve Kura ovası görülür.",
+      "ids": {
+        "osm": "way/121261431"
+      },
       "sources": [
         "TRT Haber",
         "Küre Ansiklopedi",
@@ -152,6 +181,9 @@
       "lat": 41.20017,
       "lon": 42.83997,
       "why": "Ardahan-Hanak yolu üzerinde, Hanak'a yaklaşık 5 km uzaklıktaki alçak tepede yüksek surlu kale; kabaca üçgen planlıdır. Duvar tekniği Ardahan Kalesi'ne benzediği için 16. yüzyıl Osmanlı yapısı olabileceği düşünülür; serbestçe gezilir.",
+      "ids": {
+        "osm": "way/121514433"
+      },
       "sources": [
         "castles.nl",
         "SERKA (Serhat Kalkınma Ajansı)",
@@ -170,6 +202,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Yazı yaylada otlayan, sonbaharda tahılla beslenen kazlar kış başında kesilir, tuzlanıp dondurucu soğukta günlerce kurutulur. Haşlanıp tandırda ya da fırında kendi yağıyla pişirilir, yağlı bulgur pilavıyla yenir.",
+      "registration": {
+        "no": 1008,
+        "date": "2022-01-24",
+        "group": "İşlenmiş ve işlenmemiş et ürünleri"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -185,6 +222,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Hanak'ta yalnızca haziran-eylül arası sağılan sütten yapılır; teleme sıcak peynir suyunda yoğrulup halka halka çekilerek ince tellere ayrılır, kaya tuzuyla hazırlanan salamurada bekletilir.",
+      "registration": {
+        "no": 1563,
+        "date": "2024-03-25",
+        "group": "Peynirler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -195,10 +237,15 @@
     {
       "id": "75-ardahan-cicek-bali",
       "name": "Ardahan Çiçek Balı",
-      "category": "diger",
+      "category": "bal",
       "registered": true,
       "registrationType": "menşe",
       "description": "Kafkas arılarının Ardahan yaylalarındaki çok çeşitli bitkinin çiçeğinden topladığı, açık ve parlak renkli bal.",
+      "registration": {
+        "no": 213,
+        "date": "2017-06-01",
+        "group": "Bal"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "SERKA (Serhat Kalkınma Ajansı)",
@@ -215,6 +262,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Yalnızca Posof'ta yetişen, kabuğu gibi eti de kırmızı olan yerel elma; mevsiminde satılır.",
+      "registration": {
+        "no": 429,
+        "date": "2019-04-22",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Hürriyet",
@@ -227,10 +279,15 @@
     {
       "id": "75-posof-fasulyesi",
       "name": "Posof Fasulyesi",
-      "category": "diger",
+      "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
       "description": "Posof'un ilin geri kalanından ılıman ikliminde yetişen iri, beyaz, parlak fasulye; çabuk pişer ve pişerken kabuğunu atmaz. Yörede kuru ve taze fasulye yemeklerinde kullanılır.",
+      "registration": {
+        "no": 609,
+        "date": "2020-11-23",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Slow Food Lezzet Arşivi",
@@ -241,10 +298,14 @@
     {
       "id": "75-ardahan-kavilca-bugdayi",
       "name": "Ardahan Kavılca Buğdayı",
-      "category": "diger",
+      "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "mahreç",
       "description": "Yörede yüzyıllardır ekilen, unutulmaya yüz tutmuşken üretimi yeniden desteklenen eski bir buğday; taneleri sert ve ovaldir, yerel ekmek ve pilavlarda kullanılır.",
+      "registration": {
+        "no": 1537,
+        "date": "2024-02-07"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "NTV",

@@ -1,8 +1,17 @@
 {
   "schemaVersion": 2,
   "province": 19,
-  "updatedOn": "2026-12-14",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
+  "whenToGo": "Hava mayıs başından ekim sonuna kadar gezmek için ılımandır. Mayısta sık sık yağmur yağar; kış soğuk geçer.",
+  "bestMonths": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
   "places": [
     {
       "id": "19-hattusa",
@@ -12,6 +21,8 @@
       "lat": 40.01972,
       "lon": 34.61528,
       "why": "MÖ yaklaşık 1650-1200 arasında Hitit başkenti olan kent 1986'da UNESCO Dünya Mirası Listesi'ne girdi. Aslanlı, Kral ve Sfenksli kapılar, Sfenksli Kapı'nın altındaki yaklaşık 70 m'lik tünel ve 2005'te yeniden örülen kerpiç sur bölümü gezilir.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Wikipedia (en)",
         "Türkiye Müzeleri (turkishmuseums.com)",
@@ -20,7 +31,8 @@
         "goturkiye.com",
         "Wikidata",
         "OpenStreetMap",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -32,12 +44,19 @@
       "lat": 40.02543,
       "lon": 34.63271,
       "why": "Hattuşa'ya yaklaşık 2 km uzaklıktaki kaya oyma Hitit tapınağı. Büyük galeride tanrı ve tanrıçaların karşılıklı alayı, küçük galeride Kral IV. Tuthalya ile kılıç tanrının kabartmaları vardır; kabartmaların çoğu MÖ 13. yüzyıla tarihlenir.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "node/610607807",
+        "wikidata": "Q529923"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı",
         "Wikipedia (en)",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -49,12 +68,19 @@
       "lat": 40.23454,
       "lon": 34.69505,
       "why": "Kalkolitikten Frig dönemine uzanan katmanları olan höyükte kabartmalı kuleleriyle Sfenksli Kapı ve Erken Tunç Çağı'ndan 13 kral mezarı bulundu. Kazılar 1935'te Türk arkeologlarca başladı; alanın yanında bir müze vardır.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "way/171691586",
+        "wikidata": "Q558861"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı",
         "Çorum İl Kültür ve Turizm Müdürlüğü",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -66,6 +92,10 @@
       "lat": 40.25401,
       "lon": 35.23737,
       "why": "Ortaköy'ün yaklaşık 3 km güneybatısındaki Hitit kenti bir dönem başkent işlevi gördü. 1990'dan beri süren kazılarda yaklaşık 4.000 çivi yazılı tablet ve parça çıktı; 2024 araştırmalarında işlevi henüz çözülmemiş anıtsal bir yapı bulundu.",
+      "ids": {
+        "osm": "way/242232762",
+        "wikidata": "Q3620"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Hürriyet Daily News",
@@ -83,12 +113,19 @@
       "lat": 40.54108,
       "lon": 34.9512,
       "why": "1968'de kurulan müzede Kalkolitikten Osmanlı'ya uzanan buluntular sırayla sergilenir. Alacahöyük kral mezarlarının güneş kursları, Boğazköy tabletleri, MÖ 16. yüzyıldan kabartmalı Hüseyindede vazosu ve Hitit kraliyet mühür baskıları öne çıkar.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "way/100647354",
+        "wikidata": "Q637119"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Türkiye Müzeleri (turkishmuseums.com)",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -96,7 +133,7 @@
       "id": "19-corum-saat-kulesi",
       "name": "Çorum Saat Kulesi",
       "district": "Merkez",
-      "kind": "diger",
+      "kind": "kule",
       "lat": 40.54989,
       "lon": 34.95372,
       "why": "1894'te Yedi Sekiz Hasan Paşa'nın yaptırdığı, sarı kesme taştan yaklaşık 27,5 m yüksekliğindeki kule şehrin simgesidir; 81 basamaklı merdiveni üst balkona çıkar. Belediye 2019'da kadranları özgün görünümüne döndürdü.",
@@ -116,6 +153,10 @@
       "lat": 40.55125,
       "lon": 34.95261,
       "why": "Selçuklu döneminde kurulan cami depremlerden sonra birkaç kez yeniden yapıldı; bugünkü tek kubbeli hâli 1810'da tamamlandı. 1306 tarihli abanoz minberi depremlerden sağlam çıktı. 2022-2024 onarımından sonra Mart 2024'te yeniden açıldı.",
+      "ids": {
+        "osm": "way/100653142",
+        "wikidata": "Q61072563"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Çorum İl Kültür ve Turizm Müdürlüğü",
@@ -133,6 +174,10 @@
       "lat": 40.54954,
       "lon": 34.95288,
       "why": "Ahşap karkaslı, taş döşeli avlulu 19. yüzyıl hanı 1914 yangınından sonra yeniden yapıldı. Belediyenin 2022'de bitirdiği onarımdan sonra üst katta Çorum Şehir Müzesi, alt katta yöresel yemek lokantası ve kahvehane bulunuyor.",
+      "ids": {
+        "osm": "way/1367377749",
+        "wikidata": "Q118957855"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Çorum İl Kültür ve Turizm Müdürlüğü",
@@ -150,6 +195,10 @@
       "lat": 40.73584,
       "lon": 34.47383,
       "why": "Üç yanı sarp bir kayanın üstündeki kalenin güney yamacında, sütunlu girişleri ve hayvan figürleriyle dört kaya mezarı sıralanır. Mezarlar Paflagonya ya da Roma dönemine tarihlenir ve ilçenin birçok yerinden görülür.",
+      "ids": {
+        "osm": "way/283437503",
+        "wikidata": "Q131901887"
+      },
       "sources": [
         "Çorum İl Kültür ve Turizm Müdürlüğü",
         "Küre Ansiklopedi",
@@ -167,6 +216,10 @@
       "lat": 40.97025,
       "lon": 34.8006,
       "why": "II. Bayezid döneminde 1484-1489 arasında Kızılırmak üzerine yapılan yaklaşık 250 m uzunluğundaki taş köprünün 19 sivri kemeri var; bir bölümü alüvyon altında kaldığı için 15'i görülür. 2014-2017 onarımında gece ışıklandırması eklendi.",
+      "ids": {
+        "osm": "node/11154438778",
+        "wikidata": "Q55616233"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Wikipedia (en)",
@@ -199,6 +252,9 @@
       "lat": 40.69125,
       "lon": 34.8119,
       "why": "Çorum-Laçin yolunda, şehre yaklaşık 20 km uzaklıktaki 387 hektarlık çam ormanı 1984'te tabiat parkı olarak korumaya alındı. Yürüyüş yolları, piknik ve oyun alanları bulunur.",
+      "ids": {
+        "osm": "way/158755522"
+      },
       "sources": [
         "Kültür ve Turizm Bakanlığı",
         "Küre Ansiklopedi",
@@ -242,10 +298,15 @@
     {
       "id": "19-corum-leblebisi",
       "name": "Çorum Leblebisi",
-      "category": "diger",
+      "category": "kuruyemis",
       "registered": true,
       "registrationType": "mahreç",
       "description": "Damla biçimli nohudun arada günlerce dinlendirilerek üç kez kavrulması, kabuğunun bakır sacda ayrılması ve son bir kavurmayla hazırlanan çerez. Süreç yaklaşık bir buçuk ay sürer; tuzlu, biberli ya da karanfilli de yapılır.",
+      "registration": {
+        "no": 42,
+        "date": "2002-12-10",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Çorum İl Kültür ve Turizm Müdürlüğü",
@@ -261,6 +322,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Tereyağında kavrulan pirinç bez torbaya konup soğanla pişen etin üstüne yerleştirilir; kapağı hamurla kapatılan kazanda kısık ateşte saatlerce pişirilir. Düğün yemeği olarak bilinir, yöresel akçeltik pirinci kullanılır.",
+      "registration": {
+        "no": 130,
+        "date": "2010-04-19",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Çorum İl Kültür ve Turizm Müdürlüğü",
@@ -278,6 +344,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Kargı yaylalarında hayvan şirdeni mayası ve kaya tuzuyla yapılıp 6-7 ay olgunlaştırılan tulum peyniri; geleneksel tarifte inek, koyun ve manda sütü birlikte kullanılır.",
+      "registration": {
+        "no": 933,
+        "date": "2021-10-26",
+        "group": "Peynirler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "yemek.com",
@@ -293,6 +364,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Oğuzlar ilçesinde 510-1.260 m yükseltide yetişen ceviz; ince kabuğundan açık sarı içi elle bütün olarak çıkar. Eylül sonunda hasat edilir; ilçe Türkiye ceviz üretiminin yaklaşık yüzde 8'ini karşılar.",
+      "registration": {
+        "no": 493,
+        "date": "2020-03-13",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -308,6 +384,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Dana kıymalı küçük mantılar haşlanmadan, yağlanmış tepside fırında pişirilir; üzerine salçalı tereyağlı sos ve sarımsaklı yoğurt eklenir. Ramazan öncesinde evlerde bol miktarda hazırlanır.",
+      "registration": {
+        "no": 980,
+        "date": "2021-12-22",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Çorum İl Kültür ve Turizm Müdürlüğü",
@@ -323,6 +404,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "İnce açılan yufkalara bol ceviz konup gül biçiminde sarılarak ya da oklavaya dolanıp burularak yapılır; bir gün kurutulup beyaz kalacak biçimde pişirilir. Düğün ve bayramlarda yapılır, kuru olarak da uzun süre saklanır.",
+      "registration": {
+        "no": 1791,
+        "date": "2025-11-19",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Çorum İl Kültür ve Turizm Müdürlüğü",
@@ -338,6 +424,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Tereyağı ve unla elde yoğrulan kurabiye türü tatlı. Nişanlarda damat evinin gönderdiği baklava tepsisine karşılık kız evi şekerlemeyi süsleyerek gönderir.",
+      "registration": {
+        "no": 1809,
+        "date": "2025-12-24",
+        "group": "Çikolata, şekerleme ve türevi ürünler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Gazete Vatan",
@@ -352,6 +443,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Çorum yaylalarında yetişen kuzunun eti yöreye özgü tandırlarda odun ateşiyle 3-4 saat ağır ağır pişirilir. Kasım 2026'da ilin en yeni tescilli lezzeti oldu.",
+      "registration": {
+        "no": 1926,
+        "date": "2026-11-25",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Haberkenti",
@@ -362,10 +458,15 @@
     {
       "id": "19-alaca-yanic-boregi",
       "name": "Alaca Yanıç Böreği",
-      "category": "diger",
+      "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
       "description": "Un, su ve tuzla yoğrulan mayasız hamur 20-40 cm açılır, yarısına peynir, kıyma, ıspanak ya da domates-soğan konup yarım ay biçiminde kapatılır ve sacda iki yüzü çevrilerek pişirilir.",
+      "registration": {
+        "no": 1503,
+        "date": "2023-11-22",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Çorum İl Kültür ve Turizm Müdürlüğü"
@@ -379,6 +480,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Geceden ıslatılan yarma buğday tereyağında soğanla kavrulan koyun etiyle, ağzı hamurla kapatılan kapta kısık ateşte pişirilir. Yörede ramazanda sabaha karşı hazırlanır, turşu ve salatayla yenir.",
+      "registration": {
+        "no": 902,
+        "date": "2021-09-23",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Çorum İl Kültür ve Turizm Müdürlüğü",

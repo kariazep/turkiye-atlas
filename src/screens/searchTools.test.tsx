@@ -6,6 +6,7 @@ import { FakeNode, browserBack, enterAddress, mount, page } from './dom.testHelp
 import { chipClass } from '../components/Chip';
 import { selectedFilters } from '../components/filterText';
 import { atlasByPlate } from '../data/atlas/index.ts';
+import type { AtlasPlace } from '../data/atlas/types';
 import { provinces } from '../data/provinces';
 import { distanceKm, formatDistance } from '../lib/distance';
 import { readyState } from '../lib/journal/controller';
@@ -41,6 +42,26 @@ import {
   widthProblems,
 } from './a11yRules.testHelper';
 import { SearchScreen } from './SearchScreen';
+
+// Malatya burada mevsim ve pratik bilgisi hiç yazılmamış ildir; ilk yeri ve ilk lezzeti de atlasta artık bulunmayan
+// “Diğer” türündedir. Böylece illere içerik eklenmesi testleri kırmaz.
+vi.mock('../data/atlas/index.ts', async (importOriginal) => {
+  const original = await importOriginal<typeof import('../data/atlas/index.ts')>();
+  const file = original.atlasByPlate[44];
+  const places = file.places.map((record, index) => {
+    const bare = { ...record, ...(index === 0 && { kind: 'diger' as const }) };
+    for (const field of ['bestMonths', 'fee', 'museumCard', 'kids', 'access'] as const) {
+      delete bare[field];
+    }
+    return bare;
+  });
+  const foods = file.foods.map((record, index) => {
+    const bare = { ...record, ...(index === 0 && { category: 'diger' as const }) };
+    delete bare.months;
+    return bare;
+  });
+  return { ...original, atlasByPlate: Object.freeze({ ...original.atlasByPlate, 44: { ...file, places, foods } }) };
+});
 
 const ELAZIG = 23;
 const MALATYA = 44;
@@ -307,6 +328,27 @@ describe('Süzgeçler sayfası', () => {
     await choose('İl', 'Malatya');
     expect(chips('Mevsim ve pratik bilgi')).toBeNull();
     expect(sheet()?.textContent).not.toContain('kayıtta yazılı');
+  });
+
+  it.each([
+    ['Ücretsiz', ({ fee }: AtlasPlace) => fee === 'ucretsiz'],
+    ['Müzekart geçer', ({ museumCard }: AtlasPlace) => museumCard === true],
+  ])('“%s” içeriği tamamlanmamış illerde de vardır; yalnızca bilgisi öyle yazılan yerleri listeler', async (name, matches) => {
+    const places = Object.values(atlasByPlate).flatMap((file) =>
+      file.places.filter(matches).map((place) => ({ place, province: provinces[file.province - 1].name })),
+    );
+    open();
+    await openSheet();
+    expect(chips('Mevsim ve pratik bilgi')).toContain(name);
+    await tap(name);
+    expect(showButton().textContent).toBe(`${places.length} sonucu göster`);
+    const other = places.find(({ province }) => province !== 'Elazığ')?.province ?? '';
+    await choose('İl', other);
+    expect(pressed('Mevsim ve pratik bilgi')).toEqual([name]);
+    await tapNode(showButton());
+    await settle();
+    const names = places.filter(({ province }) => province === other).map(({ place }) => place.name);
+    expect(recordRows().map((row) => row.name).sort()).toEqual(names.sort());
   });
 
   it('seçili türde kayıt bulmayacak ilçe, tescil ve “Bu ay” çizilmez; not türün kayıtlarını sayar', async () => {

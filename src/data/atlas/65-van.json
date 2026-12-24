@@ -1,8 +1,15 @@
 {
   "schemaVersion": 2,
   "province": 65,
-  "updatedOn": "2026-12-14",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
+  "whenToGo": "Hava haziran başından eylül sonuna kadar gezmek için ılımandır. Kış soğuk geçer.",
+  "bestMonths": [
+    6,
+    7,
+    8,
+    9
+  ],
   "places": [
     {
       "id": "65-van-kalesi",
@@ -12,13 +19,20 @@
       "lat": 38.50293,
       "lon": 43.34054,
       "why": "Urartu başkenti Tuşpa'nın, Van Gölü kıyısında yaklaşık 100 metre yükselen kalker kayalık üzerine kurulan kalesi MÖ 9. yüzyıla uzanır. Çivi yazılı kitabeleri, kaya mezarları ve tepeden göl manzarası vardır; 2016'dan beri UNESCO geçici listesindedir.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "way/135564251",
+        "wikidata": "Q3187042"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Wikipedia (en)",
         "Habertürk",
         "goturkiye.com",
         "OpenStreetMap",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -30,12 +44,15 @@
       "lat": 38.34167,
       "lon": 43.03528,
       "why": "Vaspurakan Kralı I. Gagik'in 915-921'de yaptırdığı kilise, dış cephelerindeki Kitab-ı Mukaddes sahnelerini anlatan taş kabartmalarıyla bilinir. Gevaş'tan yaklaşık 20 dakikalık tekne yolculuğuyla gidilir; 2007'den beri anıt müzedir, 2010'dan bu yana eylülde ayin yapılır.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Küre Ansiklopedi",
         "Hürriyet Daily News",
         "goturkiye.com",
         "Wikidata",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -47,6 +64,10 @@
       "lat": 39.05665,
       "lon": 43.75678,
       "why": "Bendimahi Çayı'nın Muradiye yakınında oluşturduğu şelale, adını Bağdat seferinde buradan geçtiği anlatılan IV. Murat'tan alır. Akıntının üzerindeki asma köprüden izlenir; kışın donan suyuyla ayrı bir görünüme bürünür.",
+      "ids": {
+        "osm": "node/2148113269",
+        "wikidata": "Q31190849"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "NTV",
@@ -63,13 +84,18 @@
       "kind": "kale",
       "lat": 38.31715,
       "lon": 43.80177,
-      "why": "Hoşap Çayı kıyısındaki sarp kayalıkta yükselen kale, bugünkü biçimini 17. yüzyıl ortasında Mahmudi Beyi Sarı Süleyman Bey'in yaptırmasıyla aldı; iç kale girişindeki kitabe onu anar. Dış surların çoğu yıkıldı, gözetleme kulesi ve iç kale ayakta.",
+      "why": "Hoşap Çayı kıyısındaki sarp kayalıkta yükselen kale, bugünkü biçimini 17. yüzyıl ortasında Mahmudi Beyi Sarı Süleyman Bey'in yaptırmasıyla aldı; dış surların çoğu yıkıldı, gözetleme kulesi ve iç kale ayakta. Bakanlığın listesinde kapalı görünüyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/1449289710",
+        "wikidata": "Q1420248"
+      },
       "sources": [
         "Wikipedia (en)",
         "Rudaw",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Kültür Varlıkları ve Müzeler Genel Müdürlüğü (kapalı müzeler listesi)"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -81,12 +107,18 @@
       "lat": 38.35269,
       "lon": 43.45982,
       "why": "Urartu Kralı II. Sarduri'nin MÖ 8. yüzyılda kurdurduğu kale iki tepeye yayılır; aşağı ve yukarı kale, iki tapınak, saray bölümleri ve çivi yazılı inşa kitabesi görülür. Kazılar 1961'de başladı, 2014'ten beri yeniden sürüyor.",
+      "fee": "ucretsiz",
+      "ids": {
+        "osm": "way/184072597",
+        "wikidata": "Q272699"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Milliyet",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -97,7 +129,12 @@
       "kind": "muze",
       "lat": 38.50394,
       "lon": 43.34365,
+      "status": "gecici-kapali",
       "why": "Van Kalesi'nin yakınındaki yeni binasında 2019'dan beri hizmet veren müze, dünyanın en zengin Urartu koleksiyonlarından birini, Urartu takılarını ve Hakkâri stellerini sergiler. Ocak 2026'da yenileme için geçici kapandı; gitmeden açık mı bakılmalı.",
+      "ids": {
+        "osm": "way/895580700",
+        "wikidata": "Q4103428"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "İşçi Haber",
@@ -105,7 +142,9 @@
         "goturkiye.com",
         "OpenStreetMap",
         "Wikidata",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Kültür Varlıkları ve Müzeler Genel Müdürlüğü (kapalı müzeler listesi)",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -117,6 +156,10 @@
       "lat": 38.65628,
       "lon": 42.97326,
       "why": "Türkiye'nin en büyük gölü (yaklaşık 3.713 km²), Nemrut Yanardağı'nın lavlarının akışı kesmesiyle oluşmuş sodalı bir set gölüdür. Tuzlu ve bazik suyunda yalnızca endemik inci kefali yaşar; kıyı ilçelerinden gün batımı izlenir.",
+      "ids": {
+        "osm": "relation/36995",
+        "wikidata": "Q126307"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Hürriyet",
@@ -134,6 +177,10 @@
       "lat": 38.66693,
       "lon": 43.5826,
       "why": "Van'ın doğusundaki bu set gölü kesin korunacak hassas alan ilan edilmiş bir sulak alandır. Türkiye'de görülen kuş türlerinin yaklaşık yarısı burada kaydedildi; flamingolar ilkbahardan ekim-kasıma kadar kıyılarında toplanır.",
+      "ids": {
+        "osm": "relation/1808092",
+        "wikidata": "Q1366366"
+      },
       "sources": [
         "Milliyet",
         "DHA",
@@ -146,10 +193,13 @@
       "id": "65-van-kedi-villasi",
       "name": "Van Kedi Villası",
       "district": "Tuşba",
-      "kind": "diger",
+      "kind": "park",
       "lat": 38.57549,
       "lon": 43.281,
       "why": "Van Yüzüncü Yıl Üniversitesi'nin Van Kedisi Araştırma ve Uygulama Merkezi'nde, farklı renkte gözleri ve suyu sevmesiyle bilinen Van kedileri üretilip korunur. Ziyaretçiler kedileri yakından görebilir; yaz aylarında kalabalık artar.",
+      "ids": {
+        "osm": "node/5358434923"
+      },
       "sources": [
         "Gazete Vatan",
         "NTV",
@@ -162,10 +212,13 @@
       "id": "65-edremit-seyir-terasi",
       "name": "Edremit Kız Kalesi Seyir Terası",
       "district": "Edremit",
-      "kind": "diger",
+      "kind": "seyir",
       "lat": 38.41969,
       "lon": 43.26637,
       "why": "Edremit Kalesi'nin bulunduğu tepede belediyenin yaptırdığı ve 2019 başında açılan seyir terası, Van Gölü kıyısını ve gün batımını yukarıdan izlemek için kullanılır.",
+      "ids": {
+        "osm": "node/7040619085"
+      },
       "sources": [
         "TRT Haber",
         "goturkiye.com",
@@ -201,6 +254,10 @@
       "lat": 38.70839,
       "lon": 43.21121,
       "why": "Van Gölü'nün doğu kıyısında, gölden yaklaşık 250 m yüksekteki tepede Urartu Kralı II. Rusa'nın MÖ 7. yüzyılda yaptırdığı kale; Haldi tapınağı ve kabartmalı duvarlarıyla bilinir. 1989'dan beri kesintisiz kazı yapılıyor.",
+      "ids": {
+        "osm": "way/185622364",
+        "wikidata": "Q54571"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "NTV",
@@ -218,6 +275,9 @@
       "lat": 38.31065,
       "lon": 43.11723,
       "why": "Melik İzzeddin'in kızı Halime Hatun için 1335'te yaptırılan iki katlı kümbet, binden fazla mezar taşının bulunduğu Gevaş Selçuklu Mezarlığı'nın doğu ucundadır. Mezarlıkta 2022'den beri kazı ve koruma çalışması sürüyor.",
+      "ids": {
+        "osm": "way/1120968850"
+      },
       "sources": [
         "gzt",
         "Habertürk",
@@ -231,7 +291,7 @@
       "id": "65-kahvaltici-sokagi",
       "name": "Kahvaltıcılar Sokağı",
       "district": "İpekyolu",
-      "kind": "diger",
+      "kind": "carsi",
       "lat": 38.50136,
       "lon": 43.39503,
       "why": "Şehir merkezindeki bu yaya sokağı sabahın erken saatlerinden itibaren Van kahvaltısı sunan salonlarla doludur; aralarında kuşaklardır aynı ailenin işlettiği eski kahvaltı evleri bulunur.",
@@ -251,6 +311,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Çoğunlukla koyun sütünden yapılan, sirmo, heliz, mendo, siyabo ve kekik gibi yayla otları katılan peynir. Kuru tuzlanıp küplere basılarak toprak altında aylarca olgunlaştırılan türü ile taze yenen salamura türü vardır.",
+      "registration": {
+        "no": 405,
+        "date": "2018-12-31",
+        "group": "Peynirler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -262,10 +327,15 @@
     {
       "id": "65-van-kahvaltisi",
       "name": "Van Kahvaltısı",
-      "category": "diger",
+      "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
       "description": "Otlu peynir, murtuğa, kavut, kavurmalı yumurta, cacık, kaymak ve karakovan balını bir araya getiren kahvaltı sofrası. Tescil başvurusunu Van Yüzüncü Yıl Üniversitesi yaptı.",
+      "registration": {
+        "no": 504,
+        "date": "2020-07-16",
+        "group": "Diğer ürünler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "NTV",
@@ -281,6 +351,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Et, nohut, yeşil mercimek ve aşurelik buğdayın, adını veren keledoş otu ve kurutla birlikte pişirildiği, üzerine tereyağı gezdirilerek sunulan yemek; kalabalık aile sofraları ve özel günler için yapılır.",
+      "registration": {
+        "no": 229,
+        "date": "2017-11-08",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -296,6 +371,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Tereyağında kavrulan una çırpılmış yumurta katılarak yapılan, Van kahvaltısında sıcak yenen tabak; sade ya da bal ve reçelle tüketilir.",
+      "registration": {
+        "no": 243,
+        "date": "2017-11-23",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -311,6 +391,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Sütte bekletilip kurutulan buğdayın el değirmeninde öğütülmesiyle elde edilen unun yağda kavrulup bal, şeker ya da pekmezle tatlandırıldığı koyu kahvaltılık.",
+      "registration": {
+        "no": 390,
+        "date": "2018-10-25",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Hürriyet",
@@ -322,10 +407,15 @@
     {
       "id": "65-van-golu-inci-kefali",
       "name": "Van Gölü İnci Kefali",
-      "category": "diger",
+      "category": "et-balik",
       "registered": true,
       "registrationType": "mahreç",
       "description": "Van Gölü havzasına özgü, gölün sodalı suyuna uyum sağlamış tek balık. Üremek için ilkbaharda göle dökülen derelere göç eder; 15 Nisan-15 Temmuz arası avı yasaktır. Taze, kurutularak ya da kızartılarak yenir.",
+      "registration": {
+        "no": 1719,
+        "date": "2025-04-10",
+        "group": "İşlenmiş ve işlenmemiş et ürünleri"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -340,6 +430,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kemikli kuzu ya da dana eti, kuyruk yağı, biber, sarımsak ve domatesin derin tavada kat kat dizilip su eklenmeden fırında ağır ateşte pişirildiği yemek; esnaf tavası diye de anılır.",
+      "registration": {
+        "no": 1711,
+        "date": "2025-03-05",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -354,6 +449,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Un, yoğurt ve yumurtayla bağlanan çorbaya dövme buğday, sakız kabağı ve mevsimine göre evelik otu ya da ıspanak katılır; tereyağıyla pişirilip taze kişnişle sunulur.",
+      "registration": {
+        "no": 1107,
+        "date": "2022-05-11",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -368,6 +468,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kuşbaşı kuzu eti ve yeşil mercimeğin soğan ve salçayla pişirildikten sonra suda eritilen kurutla kaynatıldığı, özellikle kışın sıcak yenen yemek.",
+      "registration": {
+        "no": 958,
+        "date": "2021-11-26",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -383,6 +488,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Erciş'te yetişen morumsu siyah, ince kabuklu üzüm; eylülde hasat edilir. Sofralık, salamura yaprak ve şıra için kullanılır, pestili ve pekmezi de yapılır. Tescil başvurusunu Van Ticaret Borsası yaptı.",
+      "registration": {
+        "no": 601,
+        "date": "2020-11-20",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -393,10 +503,15 @@
     {
       "id": "65-catak-cevizi",
       "name": "Çatak Cevizi",
-      "category": "diger",
+      "category": "kuruyemis",
       "registered": true,
       "registrationType": "menşe",
       "description": "Çatak'ta 1.500 metreyi aşan dağlık alanda yetişen ceviz; içi kabuğundan kolay ayrılır, çoğunlukla beyaz ya da açık sarıdır ve yağ oranı yüksektir. Hasadı eylül ortasından ekim sonuna kadar sürer.",
+      "registration": {
+        "no": 823,
+        "date": "2021-08-06",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -417,6 +532,9 @@
         "65-van-keledosu"
       ],
       "why": "Eski Van'daki Hüsrev Paşa Parkı içindeki lokanta, malzemesini ilçelerdeki yerel üreticilerden alır; 2026 Kültür Yolu Festivali'nin lezzet noktalarından biri oldu. Van kahvaltısı ve tescilli keledoş için öneriliyor.",
+      "ids": {
+        "osm": "way/1279419338"
+      },
       "sources": [
         "gzt",
         "yemek.com",

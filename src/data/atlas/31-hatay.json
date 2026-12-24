@@ -1,8 +1,19 @@
 {
   "schemaVersion": 2,
   "province": 31,
-  "updatedOn": "2026-12-14",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
+  "whenToGo": "Nisan, mayıs, haziran, ekim ve kasım gezmek için ılımandır. Temmuz, ağustos ve eylül sıcak geçer.",
+  "bestMonths": [
+    4,
+    5,
+    6,
+    10,
+    11
+  ],
+  "badges": [
+    "gastronomi-sehri"
+  ],
   "places": [
     {
       "id": "31-st-pierre-kilisesi",
@@ -11,12 +22,17 @@
       "kind": "kilise",
       "lat": 36.20938,
       "lon": 36.17824,
-      "why": "Habib-i Neccar Dağı'nın yamacındaki doğal mağaradan oyulmuş kilise; geleneğe göre Havari Petrus burada vaaz verdi. Tabanda 4-5. yüzyıl mozaik izleri kalır. 2023 depremlerinde zarar görmedi, Aralık 2025'te ayin yapıldı; müze olarak her gün açık.",
+      "why": "Habib-i Neccar Dağı'nın yamacındaki doğal mağaradan oyulmuş kilise; geleneğe göre Havari Petrus burada vaaz verdi. Tabanda 4-5. yüzyıl mozaik izleri kalır. Aralık 2025'te ayin yapıldı; Bakanlığın ücret tablosunda kapalı görünüyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/364696567",
+        "wikidata": "Q516472"
+      },
       "sources": [
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "NTV",
         "Greek City Times",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -28,12 +44,15 @@
       "lat": 36.21107,
       "lon": 36.1742,
       "why": "Bir otel inşaatında 2010'da ortaya çıkan, 1.050 m²'lik tek parça 6. yüzyıl taban mozaiği yerinde sergilenir; mozaikteki dalgalanmalar 526 ve 528 depremlerinden kalmadır. Haziran 2024'te yeniden açıldı.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Hürriyet Daily News",
         "Türkiye Today",
         "Türkiye Gazetesi",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -45,6 +64,10 @@
       "lat": 36.20155,
       "lon": 36.16553,
       "why": "Kurtuluş Caddesi'ndeki, Anadolu'nun ilk camisi sayılan yapı 2023 depreminde ağır yıkıldı. Vakıflar ile Konya Büyükşehir Belediyesi'nin çalışmasıyla kurtarılan taşlar kullanılarak yeniden yapıldı; 27 Aralık 2025'te ibadete açıldı.",
+      "ids": {
+        "osm": "way/102165117",
+        "wikidata": "Q6064113"
+      },
       "sources": [
         "Timeturk",
         "GZT",
@@ -57,7 +80,7 @@
       "id": "31-hatay-devleti-meclis-binasi",
       "name": "Hatay Devleti Meclis Binası",
       "district": "Antakya",
-      "kind": "diger",
+      "kind": "tarihi-alan",
       "lat": 36.20297,
       "lon": 36.16069,
       "why": "1927 yapımı bina, 1939'da Türkiye'ye katılıma dek Hatay Devleti'nin meclisiydi. 2023 depreminde yıkıldı, kazıklı zemin üzerinde aslına göre yeniden yapıldı; Mayıs 2026'dan beri Devlet Tiyatroları sahnesi olarak kullanılıyor. İçinin gündüz gezilip gezilmediğine bakılmalı.",
@@ -77,12 +100,15 @@
       "lat": 36.12242,
       "lon": 35.92854,
       "why": "Seleukeia Pieria limanını dağ sellerinin getirdiği moloztan korumak için MS 69-81 arasında kayaya oyulan yaklaşık 1.380 m'lik tünel içinden yürünerek gezilir. Deniz çıkışına yakın Beşikli Mağara'da Roma dönemi kaya mezarları vardır.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Gazete Vatan",
         "NTV",
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -90,7 +116,7 @@
       "id": "31-vakifli-koyu",
       "name": "Vakıflı Köyü",
       "district": "Samandağ",
-      "kind": "diger",
+      "kind": "koy",
       "lat": 36.11472,
       "lon": 35.97528,
       "why": "Musa Dağı'nın eteğindeki köy, Türkiye'de kalan tek Ermeni köyü olarak bilinir; yaklaşık 100 kişi yaşar ve organik turunçgil üretir. 2023 depreminde taş evlerin çoğu ve kilise hasar gördü; köyün konuk evi Kasım 2026'da onarılıp açıldı. Kiliseye gitmeden bakılmalı.",
@@ -126,6 +152,14 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Tel kadayıf katlarının arasına tuzsuz taze Antakya peyniri konup tepside fırınlanır, sıcakken şerbetlenir; isteğe göre fıstıkla sunulur. 2008'den beri tescilli, 2023'ten beri AB'de de korunuyor.",
+      "registration": {
+        "no": 101,
+        "date": "2008-09-05",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
+      "badges": [
+        "ab-tescil"
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -141,6 +175,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Haşlanmış nohut tahin, sarımsak, limon ve tuzla pürüzsüz ezilir; üzerine zeytinyağı, kimyon ve pul biber, isteğe göre tereyağında kavrulmuş çam fıstığı konur. Soğuk ya da ılık yenir.",
+      "registration": {
+        "no": 1582,
+        "date": "2024-05-06",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -155,6 +194,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Dana döş eti maydanoz, sarımsak, kırmızı biber ve baharatla yoğrulur, yağlı kâğıt üzerine ince yuvarlaklar hâlinde yayılıp taş fırında kısa sürede pişirilir.",
+      "registration": {
+        "no": 523,
+        "date": "2020-08-24",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -170,6 +214,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Bulgur ve kıymalı hamurun içine cevizli kıyma harcı konur; uzun sivri köfteler ya da tepside katlar hâlinde fırında pişirilir, kızartılmaz.",
+      "registration": {
+        "no": 1082,
+        "date": "2022-04-18",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -185,6 +234,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Tarçın, yenibahar, karanfil, mahlep ve damla sakızıyla kokulandırılan hamurdan tahta kalıplarla basılan kurabiye; sade, hurmalı ve cevizli çeşitleri vardır.",
+      "registration": {
+        "no": 1173,
+        "date": "2022-07-23",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -200,6 +254,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Yalnızca bir yüzü ıslatılmış susama bandırılan, yaklaşık 20 cm çapında ince halka simit; odun ateşli taş fırında birkaç dakikada pişer, sıcakken tuzlu kimyona batırılarak yenir.",
+      "registration": {
+        "no": 1646,
+        "date": "2024-10-03",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -214,6 +273,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "İri doğranmış kuzu eti domates, biber, soğan ve sarımsakla toprak güvece dizilir, kuyruk yağı gezdirilip taş fırında pişirilir. Adını Belen geçidinden alır.",
+      "registration": {
+        "no": 1645,
+        "date": "2024-10-03",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -225,10 +289,15 @@
     {
       "id": "31-samandag-biberi",
       "name": "Samandağ Biberi",
-      "category": "diger",
+      "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
       "description": "Samandağ'da yetişen 17-20 cm boyunda uzun, sivri ve çok acı biber; yeşilken de olgunlaşıp kızardığında da hasat edilir. Hasadı yazın sıcak günlerde yapılır.",
+      "registration": {
+        "no": 887,
+        "date": "2021-09-13",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -243,6 +312,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Erzin, Dörtyol ve Payas'ta yetiştirilen Satsuma türü Owari çeşidi mandalina; orta iri, basık meyveleri ekim ortasında olgunlaşmaya başlar, kasımda toplanır.",
+      "registration": {
+        "no": 468,
+        "date": "2019-10-31",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Türk Patent tescil belgesi",
@@ -257,6 +331,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Çökeleğin tuz, biber salçası, zahter, kimyon ve acı biberle yoğrulup el ya da kalıpla koni biçiminde şekillendirilmesi, sonra gölgede birkaç gün kurutulmasıyla yapılır.",
+      "registration": {
+        "no": 330,
+        "date": "2018-02-26",
+        "group": "Peynirler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -271,6 +350,14 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Zeytinyağıyla açılan mayalı hamurun üstüne salça, pul biber ve nar ekşisiyle karılmış kıyma yayılıp taş fırında pişirilir; ramazanda iftar sofralarında yaygındır. Kasım 2025'te AB tescili de aldı.",
+      "registration": {
+        "no": 1053,
+        "date": "2022-03-23",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
+      "badges": [
+        "ab-tescil"
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Türk Patent haberi",
@@ -286,6 +373,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Közlenip ezilen kırmızı biber; ceviz, tahin, ekmek içi, zeytinyağı, nar ekşisi ve baharatla koyu bir kıvama getirilir. Üstüne ceviz ve zeytinyağı konarak serin sunulur.",
+      "registration": {
+        "no": 1584,
+        "date": "2024-05-06",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -310,6 +402,9 @@
         "31-hatay-humusu"
       ],
       "why": "Depremde dükkânı yıkılan lokantacılar için Eylül 2024'te eski Antakya mimarisine göre kurulan 18 lokantalı çarşı; künefe, humus, kaytaz böreği ve kömbe bir arada bulunur. 2025-2026'da da lezzet rehberlerinin ilk durağı.",
+      "ids": {
+        "osm": "node/13817189495"
+      },
       "sources": [
         "Hürriyet Daily News",
         "yemek.com",
@@ -331,6 +426,9 @@
         "31-antakya-kunefesi"
       ],
       "why": "Depremden önce Uzun Çarşı'da çınar altında odun ateşinde künefe yapan dükkân, depremden sonra Gastronomi Çarşısı'na taşınarak yeniden açıldı; 2025 ve 2026 lezzet rehberlerinde künefe için öneriliyor.",
+      "ids": {
+        "osm": "node/12567656151"
+      },
       "sources": [
         "yemek.com",
         "YouTube: Oğuz Yenihayat",

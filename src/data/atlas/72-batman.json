@@ -1,8 +1,14 @@
 {
   "schemaVersion": 2,
   "province": 72,
-  "updatedOn": "2026-12-14",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
+  "whenToGo": "Nisan, mayıs ve ekim gezmek için ılımandır. Haziran, temmuz, ağustos ve eylül sıcak geçer.",
+  "bestMonths": [
+    4,
+    5,
+    10
+  ],
   "places": [
     {
       "id": "72-hasankeyf-kalesi",
@@ -12,12 +18,19 @@
       "lat": 37.71062,
       "lon": 41.40889,
       "why": "Dicle'ye bakan yüksek kaya kütlesinin üstündeki kalede Ulu Cami ve Büyük Saray kalıntıları bulunur. 2012'den beri kapalı olan kale 2021'de yeniden açıldı; 2025 sonunda yamaçtaki 10 kaya oyma mağara onarılıp gezilir hâle getirildi.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "node/2455148438",
+        "wikidata": "Q131901864"
+      },
       "sources": [
         "NTV",
         "DHA",
         "Türkiye Gazetesi",
         "etstur Let's Go",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -29,12 +42,15 @@
       "lat": 37.72702,
       "lon": 41.42921,
       "why": "Yeni Hasankeyf'teki müzede Paleolitik Çağ'dan Osmanlı'ya uzanan 4.000'i aşkın eser 14 salonda sergilenir. Çevresindeki parka baraj nedeniyle eski kentten taşınan türbe, minare ve kapılar yerleştirildi.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Küre Ansiklopedi",
         "CNN Türk",
         "etstur Let's Go",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -46,6 +62,10 @@
       "lat": 37.72499,
       "lon": 41.42267,
       "why": "Uzun Hasan'ın 1473 Otlukbeli Savaşı'nda ölen oğlu Zeynel Bey için yapılan, dışı yuvarlak, içi sekizgen, sırlı tuğla ve çinili kümbet. Orta Asya geleneğindeki planıyla Anadolu'da eşsiz sayılır; 1.100 tonluk yapı 2017'de yeni yerine taşındı.",
+      "ids": {
+        "osm": "way/620821090",
+        "wikidata": "Q31192398"
+      },
       "sources": [
         "NTV",
         "CNN Türk",
@@ -64,6 +84,10 @@
       "lat": 37.72643,
       "lon": 41.42649,
       "why": "Eyyubi meliki Süleyman'ın 1409'da yaptırdığı caminin taş bezemeli minaresi önce, 1.700 tonluk gövdesi Aralık 2019'da yaklaşık 3 km taşınarak Kültür Parkı'na yerleştirildi; eski kentten taşınan son eser oldu.",
+      "ids": {
+        "osm": "way/756844219",
+        "wikidata": "Q127642986"
+      },
       "sources": [
         "CNN Türk",
         "Küre Ansiklopedi",
@@ -97,12 +121,14 @@
       "lat": 37.89887,
       "lon": 41.14107,
       "why": "2010'da kültür merkezi binasında açılan arkeoloji müzesinde bölgedeki höyük kazılarından çıkan eserler sergilenir. En çok ilgi gören parçası Başur Höyük'ten çıkan 49 parçalı oyun taşları setidir.",
+      "fee": "ucretsiz",
       "sources": [
         "Küre Ansiklopedi",
         "etstur Let's Go",
         "goturkiye.com",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -114,12 +140,17 @@
       "lat": 37.88113,
       "lon": 41.2813,
       "why": "Kıra Dağı eteğindeki Ayrancı köyünde Süryanilerin 5. yüzyılda kurduğu iki katlı manastır, üç etaplık onarımın ardından Haziran 2025'te törenle ziyarete açıldı.",
+      "fee": "ucretsiz",
+      "ids": {
+        "osm": "way/397273297"
+      },
       "sources": [
         "TRT Haber",
         "etstur Let's Go",
         "goturkiye.com",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -149,6 +180,10 @@
       "lat": 38.19356,
       "lon": 41.49047,
       "why": "Yapım tarihi bilinmeyen cami 1705'te Garzan aşiretinden İbrahim Bey'in onarımıyla bugünkü hâlini aldı. Geometrik motifli, kitabe kuşaklı minaresi ve iki ayrı merdiveni ilgi çeker.",
+      "ids": {
+        "osm": "way/688092756",
+        "wikidata": "Q132134132"
+      },
       "sources": [
         "Haber7",
         "etstur Let's Go",
@@ -166,6 +201,9 @@
       "lat": 37.60468,
       "lon": 41.56731,
       "why": "Gercüş'ün Vergili (Becirman) köyündeki türbe, Hz. Muhammed'in soyundan geldiği kabul edilen Seyyid Bilal'e atfedilir; ilçenin başlıca inanç turizmi noktasıdır ve eylülde anma düzenlenir.",
+      "ids": {
+        "osm": "way/93869280"
+      },
       "sources": [
         "etstur Let's Go",
         "Küre Ansiklopedi",
@@ -182,6 +220,9 @@
       "lat": 37.5769,
       "lon": 41.34575,
       "why": "Gercüş'e yaklaşık 8 km uzaklıktaki sulama göletinin kıyısı mesire alanı olarak düzenlendi; piknik, yürüyüş ve balık tutmak için gidilir, ilkbaharda çevresi yeşillenir.",
+      "ids": {
+        "osm": "way/172270097"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Yeni Bakış Haber",
@@ -200,6 +241,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Un, yumurta, yoğurt ve yağla yoğrulan hamur küçük yuvarlaklar hâlinde açılır, soğan ve maydanozla kavrulmuş baharatlı kıyma konup yarım ay biçiminde kapatılır ve tavada iki yüzü kızartılır.",
+      "registration": {
+        "no": 302,
+        "date": "2017-12-27",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Posta",
@@ -215,6 +261,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Köftelik ve ince bulgurun suyla yoğrulup küçük toplar hâlinde haşlanmasıyla yapılır; üzerine yoğurt ve sarımsaklı, pul biberli eritilmiş tereyağı dökülür. Tescilli tarifte et ve salça yoktur; bayram ve düğün sofralarında yer alır.",
+      "registration": {
+        "no": 1508,
+        "date": "2023-12-15",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Karar"
@@ -224,10 +275,15 @@
     {
       "id": "72-hasankeyf-mehina-sarimsagi",
       "name": "Hasankeyf Mehina Sarımsağı",
-      "category": "diger",
+      "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
       "description": "Hasankeyf'in killi topraklarında ekim-kasımda ekilip haziranda sökülen, beyaz kabuklu, kokusu ve tadı keskin yerel sarımsak; kuru başları 7-9 ay saklanabilir.",
+      "registration": {
+        "no": 1573,
+        "date": "2024-04-17",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -238,10 +294,15 @@
     {
       "id": "72-kozluk-domatesi",
       "name": "Kozluk Domatesi",
-      "category": "diger",
+      "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kozluk'ta yerel tohumdan yetiştirilen, iri ve dilimli, kırmızı ya da pembe domates. Ekşimsi tatlı ve yoğun aromalıdır; tek meyve 2 kg'a yaklaşabilir. Hasat ağustos sonundan aralığa kadar sürer.",
+      "registration": {
+        "no": 1507,
+        "date": "2023-12-07",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -255,6 +316,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Gercüş bağlarında yetişen, ince kabuklu, yeşilimsi sarı taneli şekerli üzüm. Sofralık yenir; daha çok pekmeze, cevizli sucuğa ve pestile işlenir.",
+      "registration": {
+        "no": 1499,
+        "date": "2023-11-22",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "NTV",
@@ -269,6 +335,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Sason Çayı çevresinin süzek topraklarında yetiştirilen, canlı renkli, hafif mayhoş aromalı çilek. 2000'lerde tütüne seçenek olarak başlayan üretim bugün yüzlerce aileyi geçindiriyor.",
+      "registration": {
+        "no": 667,
+        "date": "2021-02-10",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -279,10 +350,15 @@
     {
       "id": "72-sason-bali",
       "name": "Sason Balı",
-      "category": "diger",
+      "category": "bal",
       "registered": true,
       "registrationType": "menşe",
       "description": "Sason'un bitki çeşitliliği yüksek dağlık arazisinde üretilen bal; kalite göstergesi sayılan prolin değerinin yüksekliğiyle öne çıkar. 2025'te menşe adı olarak tescillendi.",
+      "registration": {
+        "no": 1765,
+        "date": "2025-09-01",
+        "group": "Bal"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Türkiye Today",

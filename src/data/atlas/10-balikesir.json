@@ -1,8 +1,14 @@
 {
   "schemaVersion": 2,
   "province": 10,
-  "updatedOn": "2026-12-21",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
+  "whenToGo": "Mayıs, eylül ve ekim gezmek için ılımandır. Haziran, temmuz ve ağustos sıcak geçer.",
+  "bestMonths": [
+    5,
+    9,
+    10
+  ],
   "places": [
     {
       "id": "10-zagnos-pasa-camii",
@@ -12,6 +18,10 @@
       "lat": 39.64877,
       "lon": 27.87998,
       "why": "Fatih'in veziri Zağanos Paşa'nın 1460'ların başında kurdurduğu külliyenin camisi. 1897 depreminde hasar gören caminin yerine bugünkü yapıyı 20. yüzyılın başında Mutasarrıf Ömer Ali Bey yaptırdı. Avluda şadırvan ve güneş saati, güneyinde paşanın türbesi, yakınında çifte hamam var.",
+      "ids": {
+        "osm": "way/211424804",
+        "wikidata": "Q6043606"
+      },
       "sources": [
         "TDV İslâm Ansiklopedisi",
         "Wikipedia (en)",
@@ -28,11 +38,17 @@
       "lat": 39.64585,
       "lon": 27.87957,
       "why": "Karesi sancağı defterdarı Giridizade Mehmet Paşa için 1840'ta yapılan konağın yerindeki iki katlı bina; Millî Mücadele'de kolordu karargâhı oldu. 1996'da açılan müzenin alt katı Kuvâ-yi Milliye'ye, üst katı Kyzikos, Daskyleion ve Antandros gibi yerlerden buluntulara ayrılmıştır.",
+      "fee": "ucretsiz",
+      "ids": {
+        "osm": "way/232389727",
+        "wikidata": "Q28221080"
+      },
       "sources": [
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "Wikipedia (en)",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -44,11 +60,14 @@
       "lat": 39.3198,
       "lon": 26.69489,
       "why": "İlk evresi 15. yüzyıla giden, bugünkü üç nefli bazilika biçimini 1844'te alan Rum Ortodoks kilisesi. Yapı Kültür ve Turizm Bakanlığı'nın 2012 onarımından sonra 2013'te anıt müze olarak açıldı; mermer ikonostaz, alçı kabartmalı ambon ve tavan resimleri görülür.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "Küre Ansiklopedi",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -76,6 +95,10 @@
       "lat": 39.28917,
       "lon": 26.64322,
       "why": "Ayvalık merkezine yaklaşık 8 km uzaklıkta, Sarımsaklı'nın üstündeki volkanik tepe. Kayadaki, halkın şeytanın ayak izi dediği çukur demir kafesle korunur. Ayvalık Adaları Tabiat Parkı içindeki tepeden adalar ve körfez üstünde gün batımı izlenir; tepeye araçla çıkılır.",
+      "ids": {
+        "osm": "node/419853167",
+        "wikidata": "Q6076838"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Daily Sabah",
@@ -108,6 +131,10 @@
       "lat": 39.57154,
       "lon": 26.78615,
       "why": "Altınoluk yakınında, Edremit Körfezi'ne bakan yamaçtaki antik kent. Ege Üniversitesi'nin 2001'den beri kazdığı kesimde duvar resimli ve mozaikli bir Roma villası ortaya çıkarıldı; çevresinde hamam ve nekropol kalıntıları var. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/1149159289",
+        "wikidata": "Q571082"
+      },
       "sources": [
         "TRT Haber",
         "Milliyet",
@@ -124,6 +151,10 @@
       "lat": 39.49861,
       "lon": 26.93605,
       "why": "Burhaniye'nin Ören kıyısındaki antik kent Adramytteion. Süren kazılarda Roma dönemine ait, hayvan betimli mozaikleri olan bir konut ortaya çıkarıldı. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/522119273",
+        "wikidata": "Q3605584"
+      },
       "sources": [
         "Milliyet",
         "Hürriyet Daily News",
@@ -220,10 +251,16 @@
       "lat": 40.34716,
       "lon": 27.95336,
       "why": "Müzede eserlerin çoğu Daskyleion ve Kyzikos kazılarından gelir; mühür baskıları, mezar stelleri ve sikkeler sergilenir. Gitmeden bakılmalı.",
+      "fee": "ucretsiz",
+      "ids": {
+        "osm": "way/1111718273",
+        "wikidata": "Q30329756"
+      },
       "sources": [
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     }
@@ -236,6 +273,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Tuzsuz taze peynirin irmik ya da az un ve şekerle, sürekli karıştırılarak pişirildiği yumuşak, hafif taneli tatlı; sade ya da dondurmayla yenir, paketlenip de satılır. 2015'te tescillendi.",
+      "registration": {
+        "no": 187,
+        "date": "2015-07-31",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -252,6 +294,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kaymağı alınmamış tam yağlı inek sütü yoğurdunun ölçülü su ve az tuzla çırpıldığı bol köpüklü ayran. Köpük, ayranı sürekli döndüren soğutmalı makinelerle ya da yüksekten dökülerek korunur. 2017'de tescillendi.",
+      "registration": {
+        "no": 238,
+        "date": "2017-11-20",
+        "group": "Alkolsüz içecekler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -266,6 +313,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Susurluk'ta yapılan ekşi mayalı tava ekmeğine az tuzlu kelle peyniri, isteğe göre dana sucuğu ve salça konarak basılan tost; dışı margarinle yağlanır, yanında Susurluk ayranı içilir. 2017'de tescillendi.",
+      "registration": {
+        "no": 239,
+        "date": "2017-11-20",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -292,10 +344,15 @@
     {
       "id": "10-ayvalik-zeytinyagi",
       "name": "Ayvalık Zeytinyağı",
-      "category": "diger",
+      "category": "kiler",
       "registered": true,
       "registrationType": "menşe",
       "description": "Ayvalık ilçesinin Ege'ye bakan yamaçlarındaki zeytinliklerden, yöreye adını veren Ayvalık çeşidi zeytinden elde edilen yeşil, meyvemsi ve düşük asitli zeytinyağı. Hasat ekimde başlar.",
+      "registration": {
+        "no": 88,
+        "date": "2007-06-11",
+        "group": "Tereyağı dâhil katı ve sıvı yağlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -310,6 +367,14 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Edremit çeşidi yeşil zeytinin çizilip salamuraya konduğu, kimyasal işlem görmeden doğal yolla mayalanan sofralık zeytin; acılığı en az altı ayda yavaşça gider, hafif bir acılık kalır. 2015'te tescillendi; Avrupa Birliği'nde de korunan adlar arasındadır.",
+      "registration": {
+        "no": 189,
+        "date": "2015-07-31",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
+      "badges": [
+        "ab-tescil"
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Avrupa Birliği Türkiye Delegasyonu"
@@ -323,6 +388,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Manyas çevresinin inek ve koyun sütünden yapılan peynir; adını torbada süzülen telemenin kelleye benzeyen biçiminden alır. Kalıpta preslenen peynir salamuraya konup aylarca olgunlaştırılır. 2020'de tescillendi.",
+      "registration": {
+        "no": 628,
+        "date": "2020-12-16",
+        "group": "Peynirler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -337,6 +407,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Yağsız manda sütü, un ve yumurtayla açılıp sacda pişirilen ince yufkaların arasına manda kaymağı konup üzerine soğuk şerbet dökülen tatlı; kare dilimlenir. 2022'de tescillendi. Gitmeden bakılmalı.",
+      "registration": {
+        "no": 1264,
+        "date": "2022-11-24",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -351,6 +426,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Taze lorun az unla çırpılıp ceviz büyüklüğünde toplar hâlinde fırında pişirildikten sonra şerbetlendiği tatlı; kaymakla da yenir. Ayvalık Belediyesi'nin başvurusuyla 2022'de tescillendi.",
+      "registration": {
+        "no": 1305,
+        "date": "2022-12-26",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -362,10 +442,15 @@
     {
       "id": "10-kapidag-mor-sogani",
       "name": "Kapıdağ Mor Soğanı",
-      "category": "diger",
+      "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
       "description": "Erdek'e bağlı Kapıdağ Yarımadası'nın vadi tabanlarında yörenin kendi tohumundan yetiştirilen, koyu mor kabuklu, sulu ve tatlı soğan; balıkla yendiği için balık soğanı da denir. Hasat haziran sonunda başlar. 2018'de tescillendi.",
+      "registration": {
+        "no": 362,
+        "date": "2018-07-02",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -402,6 +487,9 @@
         "10-susurluk-ayrani"
       ],
       "why": "Susurluk tostuyla anılan tostçu; ekmeğe salça sürülüp kelle peyniri ve isteğe göre sucukla basılan tost, domates salatası ve acı biberle gelir.",
+      "ids": {
+        "osm": "node/9921997771"
+      },
       "sources": [
         "yemek.com",
         "Politikam",

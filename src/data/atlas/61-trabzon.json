@@ -1,8 +1,16 @@
 {
   "schemaVersion": 2,
   "province": 61,
-  "updatedOn": "2026-12-14",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
+  "whenToGo": "Hava haziran başından ekim sonuna kadar gezmek için ılımandır.",
+  "bestMonths": [
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
   "places": [
     {
       "id": "61-sumela-manastiri",
@@ -12,6 +20,12 @@
       "lat": 40.69011,
       "lon": 39.65839,
       "why": "Altındere Vadisi'nde, Karadağ'ın sarp kayalığına vadi tabanından yaklaşık 300 m yukarıda kurulmuş manastır; geleneğe göre 4. yüzyılın sonunda kuruldu. Kaya kilisesi ve fresk kaplı şapelleri gezilir; kaya güvenliği işlerinin ilk aşamasından sonra Haziran 2026'da yeniden açıldı.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "way/856740625",
+        "wikidata": "Q1419157"
+      },
       "sources": [
         "Trabzon İl Kültür ve Turizm Müdürlüğü",
         "goturkiye.com",
@@ -19,7 +33,8 @@
         "Wikidata",
         "OpenStreetMap",
         "YouTube: Alp Yollarda",
-        "YouTube: Atakan & Cemile"
+        "YouTube: Atakan & Cemile",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -31,6 +46,10 @@
       "lat": 40.61912,
       "lon": 40.29456,
       "why": "Yaklaşık 1.090 m yükseklikte, yamaçtan kopan toprağın dereyi tıkamasıyla oluşmuş set gölü; çevresi ladin ormanlarıyla çevrilidir. Özel çevre koruma bölgesi içindedir; Trabzon'a yaklaşık 99, Çaykara'ya 19 km uzaklıktadır.",
+      "ids": {
+        "osm": "relation/5471859",
+        "wikidata": "Q1095336"
+      },
       "sources": [
         "Trabzon İl Kültür ve Turizm Müdürlüğü",
         "Küre Ansiklopedi",
@@ -48,6 +67,10 @@
       "lat": 41.00309,
       "lon": 39.69611,
       "why": "Trabzon İmparatorluğu döneminde 1238-1263 arasında yapılan kilise; kubbedeki Pantokrator ve İncil sahneli freskleri, yer mozaiği ve 1427 tarihli çan kulesiyle bilinir. 1964-2013 arası müzeydi, 2013'te yeniden cami oldu; freskler namaz vakitlerinde perdeyle örtülür.",
+      "ids": {
+        "osm": "way/220046416",
+        "wikidata": "Q1568666"
+      },
       "sources": [
         "Trabzon İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
@@ -66,6 +89,10 @@
       "lat": 40.97978,
       "lon": 39.69748,
       "why": "Soğuksu sırtındaki çam koruluğunda, 19. yüzyılda yazlık olarak yapılan Avrupa üsluplu beyaz köşk. Atatürk 1924, 1930 ve 1937'de burada kaldı; 1937'deki ziyaretinde mülklerini millete bağışlama kararını burada verdi. 1942'den beri müzedir.",
+      "ids": {
+        "osm": "way/278850858",
+        "wikidata": "Q6025611"
+      },
       "sources": [
         "Trabzon İl Kültür ve Turizm Müdürlüğü",
         "goturkiye.com",
@@ -83,6 +110,9 @@
       "lat": 40.99861,
       "lon": 39.73029,
       "why": "Şehrin ve limanın üzerindeki tepede çay bahçeleri ve seyir terası bulunur; Trabzonluların manzara eşliğinde çay içtiği yerdir. Tepede Ahi Evren Dede Camii ve Türbesi, yamaçlarında Kızlar ve Kaymaklı manastırları vardır.",
+      "ids": {
+        "osm": "node/10922143023"
+      },
       "sources": [
         "Trabzon İl Kültür ve Turizm Müdürlüğü",
         "goturkiye.com",
@@ -132,6 +162,10 @@
       "lat": 41.00339,
       "lon": 39.71607,
       "why": "Yavuz Sultan Selim'in annesi Gülbahar Hatun adına 1514'te bir külliyenin parçası olarak yapılan cami, Zağnos Köprüsü'nün yakınındadır. Külliyeden yalnızca cami ve Gülbahar Hatun'un türbesi günümüze ulaştı. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/376957664",
+        "wikidata": "Q6066259"
+      },
       "sources": [
         "Trabzon İl Kültür ve Turizm Müdürlüğü",
         "Wikidata",
@@ -147,6 +181,10 @@
       "lat": 41.00104,
       "lon": 39.72214,
       "why": "Kentin koruyucu azizi Eugenios'a adanmış üç nefli kiliseden dönüştürülen cami; 1291 tarihli bir yazıt taşır, bugünkü biçimi büyük olasılıkla 14. yüzyıldan kalmadır. Fetihten sonra minare ve kuzey kapısı eklendi. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/391989871",
+        "wikidata": "Q8052263"
+      },
       "sources": [
         "Trabzon İl Kültür ve Turizm Müdürlüğü",
         "Wikidata",
@@ -163,6 +201,10 @@
       "lat": 40.99854,
       "lon": 39.72896,
       "why": "Boztepe yamacında, III. Aleksios döneminde (1349-1390) kurulduğu kabul edilen manastır; kaya kilisesi, kutsal su kaynağı ve şapeli vardır, bugünkü biçimini 19. yüzyılda aldı. Eylül 2021'de biten onarımdan sonra gezilebiliyor ve sanat etkinliklerine ev sahipliği yapıyor.",
+      "ids": {
+        "osm": "node/2534963775",
+        "wikidata": "Q6454774"
+      },
       "sources": [
         "Trabzon İl Kültür ve Turizm Müdürlüğü",
         "İstiklal",
@@ -180,13 +222,20 @@
       "lat": 41.00501,
       "lon": 39.72655,
       "why": "Zeytinlik Caddesi'nde, 20. yüzyıl başında banker Kostaki Teofilaktos için yapılan konak müzedir. Uzun onarımdan sonra 30 Mayıs 2025'te yeniden açıldı; Düzköy'deki Koskarlı Mağarası'ndan çıkan yaklaşık 10.000 yıllık taş aletler ve Akçakale buluntuları sergilenir.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "way/391984327",
+        "wikidata": "Q4118534"
+      },
       "sources": [
         "Trabzon İl Kültür ve Turizm Müdürlüğü",
         "Türkiye Gazetesi",
         "Hürriyet Daily News",
         "Wikidata",
         "OpenStreetMap",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -198,6 +247,10 @@
       "lat": 40.86502,
       "lon": 39.37933,
       "why": "Yaklaşık 1.050 m yükseklikteki mağaranın keşfedilen uzunluğu yaklaşık 8 km, gezilebilen bölümü yaklaşık 1 km. İçinde yeraltı suyu, küçük bir şelale ve göl, sarkıt ve dikitler vardır; yıl boyu açıktır, 2025'te yaklaşık 178.500 kişi gezdi.",
+      "ids": {
+        "osm": "node/3950868533",
+        "wikidata": "Q97209322"
+      },
       "sources": [
         "Trabzon İl Kültür ve Turizm Müdürlüğü",
         "Küre Ansiklopedi",
@@ -248,6 +301,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Dana etine yüzde 8-10 iç yağı, ekmek, sarımsak ve tuz katılarak yoğrulan; soğan, yumurta ve kimyon girmeyen köfte. Odun kömürünün alevsiz közünde pişirilir, yanında genellikle piyaz verilir.",
+      "registration": {
+        "no": 132,
+        "date": "2010-05-10",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "yemek.com",
@@ -263,6 +321,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Elle açılan yuvarlak hamurun Sürmene'de yapılan tuzlu, eriyip uzayan köy peyniri ve tuzsuz tereyağıyla yüksek ısılı fırında pişirildiği pide; kenarlarına da tereyağı sürülür, yumurta isteğe bağlıdır.",
+      "registration": {
+        "no": 553,
+        "date": "2020-09-29",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "yemek.com",
@@ -278,6 +341,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Maçka'nın Hamsiköy yöresindeki meralarda otlayan ineklerin yağlı sütüyle, nişasta katılmadan pirinç ve şekerle pişirilen sütlaç; litre süte yaklaşık 60 g pirinç girer. Fırında üstü kızartılabilir, genellikle fındıkla sunulur.",
+      "registration": {
+        "no": 255,
+        "date": "2017-12-01",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -294,6 +362,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Dinlendirilmiş buğday unundan ekşi mayayla yapılan 2-7 kg'lık iri somunlar; kızılağaç, meşe ya da gürgen odunuyla ısıtılan taş tabanlı fırında pişer ve günlerce bayatlamadan kalır.",
+      "registration": {
+        "no": 372,
+        "date": "2018-08-03",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -305,10 +378,15 @@
     {
       "id": "61-tonya-tereyagi",
       "name": "Tonya Tereyağı",
-      "category": "diger",
+      "category": "peynir",
       "registered": true,
       "registrationType": "menşe",
       "description": "Çoğu Jersey ırkı, doğal çayırlarda otlayan ineklerin sütünden önce yoğurt yapılıp ahşap yayıkta suyla çalkalanmasıyla elde edilir. Yüksek beta karoten içeriğinden sarımsı renklidir; ekşi ya da peynirimsi tat vermez.",
+      "registration": {
+        "no": 380,
+        "date": "2018-08-18",
+        "group": "Tereyağı dâhil katı ve sıvı yağlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -322,6 +400,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Tercihen koyun sütünden yapılan peynir, ladin tahtasından külek denen kaba çökelekle kat kat basılır; kap toprağa ya da fındık kabuğuna gömülerek 3-6 ay olgunlaştırılır.",
+      "registration": {
+        "no": 764,
+        "date": "2021-05-25",
+        "group": "Peynirler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -335,6 +418,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Tereyağı, mısır unu ve yöre peyniriyle tavada pişirilen sıcak yemek; Karadeniz kahvaltısının temel parçalarındandır.",
+      "registration": {
+        "no": 1644,
+        "date": "2024-10-02",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Trabzon İl Kültür ve Turizm Müdürlüğü",

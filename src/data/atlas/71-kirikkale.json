@@ -1,8 +1,15 @@
 {
   "schemaVersion": 2,
   "province": 71,
-  "updatedOn": "2026-12-20",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
+  "whenToGo": "Mayıs, haziran, eylül ve ekim gezmek için ılımandır. Temmuz ve ağustos sıcak, kış soğuk geçer.",
+  "bestMonths": [
+    5,
+    6,
+    9,
+    10
+  ],
   "places": [
     {
       "id": "71-cesnigir-koprusu",
@@ -12,6 +19,10 @@
       "lat": 39.5809,
       "lon": 33.42929,
       "why": "Karakeçili ile Keskin'e bağlı Köprüköy arasında Kızılırmak'ı geçen, 13. yüzyıla tarihlenen kesme taş köprü; yaklaşık 110 m uzunluğunda ve 12 kemerlidir. Kapulukaya Barajı yüzünden 1989'da araçlara kapandı, bugün yaya köprüsü; çevresindeki kanyonda yürüyüş yolları var.",
+      "ids": {
+        "osm": "way/234577395",
+        "wikidata": "Q19613355"
+      },
       "sources": [
         "Wikipedia (en)",
         "Küre Ansiklopedi",
@@ -31,6 +42,9 @@
       "lat": 39.58341,
       "lon": 33.42836,
       "why": "Çeşnigir Köprüsü'nün hemen yanındaki tepede, 2009'dan beri Japon Anadolu Arkeoloji Enstitüsü ekibinin kazdığı yerleşim; Hitit kraliyet mühür baskıları ve Hititçe-Hurrice çivi yazılı tablet çıktı. Kazı mayıs-haziranda yapılır; alanın ziyarete açık olup olmadığı gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/234575107"
+      },
       "sources": [
         "Hürriyet Daily News",
         "Türkiye Today",
@@ -65,6 +79,10 @@
       "lat": 39.92058,
       "lon": 33.71729,
       "why": "Kırıkkale'ye yaklaşık 21 km uzaklıktaki Balışeyh ilçe merkezinde, tavanındaki ahşap işçilikle bilinen eski cami; birkaç yüz metre ötede valilikçe onarılan Ballı Baba Türbesi var. Yapım tarihi kaynaklarda farklı verilir: kimi 1121, kimi 14. yüzyıl der.",
+      "ids": {
+        "osm": "way/362024135",
+        "wikidata": "Q127634808"
+      },
       "sources": [
         "Milliyet",
         "Discover Cappadocia",
@@ -116,6 +134,9 @@
       "lat": 39.58609,
       "lon": 33.49978,
       "why": "Keskin'e bağlı Haydardede köyü yakınında, Böğrek Dağları eteğinde cami, türbe, hazire, çeşme ve kuyudan oluşan topluluk; Geç Roma-Erken Bizans dönemi bir manastırın üstüne kurulduğu yazılır. Halk Haydar Sultan'ı Ahmet Yesevi'nin oğlu sayar; avludaki kuyu ziyaret edilir.",
+      "ids": {
+        "osm": "way/1285604061"
+      },
       "sources": [
         "Timeturk",
         "Discover Cappadocia",
@@ -133,6 +154,10 @@
       "lat": 40.15555,
       "lon": 33.71607,
       "why": "Sulakyurt'ta 15. yüzyıldan kalan, dikdörtgen planlı, kırma çatılı, içi ahşap direkli cami; ayrı duran tuğla minaresi ve bitişiğindeki piramit çatılı türbesinde dokuz sanduka var. Bayramiye tarikatından Şeyh Şami'ye bağlanır, Evliya Çelebi de buradan söz eder. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/1239484161",
+        "wikidata": "Q121345065"
+      },
       "sources": [
         "Yeni Ankara",
         "OpenStreetMap",
@@ -144,7 +169,7 @@
       "id": "71-tas-mektep-keskin",
       "name": "Taş Mektep (Hacı Taşan Kültür Merkezi)",
       "district": "Keskin",
-      "kind": "diger",
+      "kind": "tarihi-alan",
       "lat": 39.67187,
       "lon": 33.61333,
       "why": "Keskin ilçe merkezinde kırmızı Ankara taşından yapılmış eski okul binası; bugün Hacı Taşan Kültür Merkezi adıyla Keskin'in bozlak ve abdallık geleneğiyle anılır. Yapım yılı okunan kaynaklarda yok; içerinin gezilip gezilemediği gitmeden bakılmalı.",
@@ -164,6 +189,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kuzu pirzolasının domates, sivri biber ve sarımsakla tepsiye dizilip tereyağı ve pul biberle, tercihen odun fırınında üstü kapalı pişirildiği Keskin yemeği; son dakikalarda kapak açılıp üstü kızartılır.",
+      "registration": {
+        "no": 311,
+        "date": "2017-12-25",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -181,6 +211,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Bahşılı'ya bağlı Karaahmetli köyünde düğün ve hacı yemeklerinde leğen ve tokmakla imeceyle hazırlanan, yöre bulguruyla yapılan köfte. Eskiden keklik, tavşan gibi av etiyle yapılırdı; bugün çoğunlukla tavuk eti kullanılıyor. Yapılışı gitmeden sorulmalı.",
+      "registration": {
+        "no": 1781,
+        "date": "2025-09-30",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Yeni Ankara",
@@ -191,10 +226,15 @@
     {
       "id": "71-kirikkale-kiliclar-sogani",
       "name": "Kırıkkale Kılıçlar Soğanı",
-      "category": "diger",
+      "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
       "description": "Yahşihan'a bağlı Kılıçlar köyünde yaklaşık yüz yıldır köylülerin sakladığı yerel tohumdan yetiştirilen, basık, kahverengi-kırmızı kabuklu, hafif acımsı soğan; yaz sonunda tarladan sökülür, şubata kadar saklanabilir.",
+      "registration": {
+        "no": 365,
+        "date": "2018-07-06",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -206,10 +246,15 @@
     {
       "id": "71-delice-dogal-kaynak-tuzu",
       "name": "Delice Doğal Kaynak Tuzu",
-      "category": "diger",
+      "category": "kiler",
       "registered": true,
       "registrationType": "menşe",
       "description": "Delice'de dağlık alandan çıkan kaynak suyunun sera tipi havuzlarda güneşle buharlaştırılmasıyla, kimyasal işlem görmeden elde edilen tuz; magnezyumca zengin olduğu belirtilir. Avrupa Birliği coğrafi işaret sürecinde de ilerliyor.",
+      "registration": {
+        "no": 1024,
+        "date": "2022-02-09",
+        "group": "Yiyecekler için çeşni / lezzet vericiler, soslar ve tuz"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Haberler.com (AA)",
@@ -225,6 +270,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Merkez, Keskin, Balışeyh, Sulakyurt ve Delice'de yetişen yeşil-sarı, ince kabuklu, çekirdekli, yuvarlak taneli üzüm; ağustos sonundan ekime dek salkım bozulmadan elle toplanır, taze yenir, şırası ve pekmezi yapılır. 2026'da tescillendi.",
+      "registration": {
+        "no": 1901,
+        "date": "2026-09-21",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",

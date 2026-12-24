@@ -1,8 +1,15 @@
 {
   "schemaVersion": 2,
   "province": 1,
-  "updatedOn": "2026-12-14",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
+  "whenToGo": "Nisan, mayıs, ekim ve kasım gezmek için ılımandır. Haziran, temmuz, ağustos ve eylül sıcak geçer.",
+  "bestMonths": [
+    4,
+    5,
+    10,
+    11
+  ],
   "places": [
     {
       "id": "1-taskopru",
@@ -29,6 +36,10 @@
       "lat": 36.99175,
       "lon": 35.33405,
       "why": "Seyhan kıyısında, Merkez Park'ın yanında 1988-1998 arasında yapılan altı minareli cami; 28.500 kişilik kapasitesi ve 32 metre çaplı ana kubbesiyle Türkiye'nin en büyük camileri arasında anılır, kentin simgelerindendir.",
+      "ids": {
+        "osm": "relation/1653339",
+        "wikidata": "Q1381468"
+      },
       "sources": [
         "Wikipedia (en)",
         "Gazete Vatan",
@@ -42,10 +53,13 @@
       "id": "1-buyuk-saat-kulesi",
       "name": "Büyük Saat Kulesi",
       "district": "Seyhan",
-      "kind": "diger",
+      "kind": "kule",
       "lat": 36.98387,
       "lon": 35.33018,
       "why": "1882'de tamamlanan 32 metrelik kesme taş saat kulesi, yapıldığı dönemde Osmanlı kentlerindeki saat kulelerinin en yükseğiydi. Tarihî çarşının ve ciğercilerin bulunduğu eski kent merkezinin ortasında durur.",
+      "ids": {
+        "osm": "way/1193995628"
+      },
       "sources": [
         "Wikipedia (en)",
         "Habertürk",
@@ -63,6 +77,10 @@
       "lat": 36.98485,
       "lon": 35.33089,
       "why": "Ramazanoğulları beyi Halil Bey'in 1513'te başlattığı, oğlu Piri Mehmet Paşa'nın 1541'de bitirdiği cami; medrese ve türbesiyle bir külliyedir. Memluk, Selçuklu ve Osmanlı izleri taşır, mihrap duvarı İznik çinileriyle kaplıdır.",
+      "ids": {
+        "osm": "way/989830261",
+        "wikidata": "Q4022219"
+      },
       "sources": [
         "Wikipedia (en)",
         "Habertürk",
@@ -80,12 +98,15 @@
       "lat": 36.99505,
       "lon": 35.31315,
       "why": "1907 yapımı Milli Mensucat dokuma fabrikası müzeye çevrildi: arkeoloji bölümü 2017'de, mozaik salonu 2018'de, tarım, sanayi ve kent kültürü salonları sonra açıldı. Yaklaşık 61.000 metrekareyle ülkenin en büyük müze yapıları arasında sayılır.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "İstiklal",
         "Habertürk",
         "goturkiye.com",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -131,6 +152,9 @@
       "lat": 37.25433,
       "lon": 35.00661,
       "why": "Çakıt Çayı'nın Karaisalı'da açtığı kanyon boyunca 7 km'yi aşan bir yürüyüş yolu uzanır; sarp duvarlarında 100'den fazla tırmanış rotası vardır. 2022'de kesin korunacak hassas alan ilan edildi; Varda Köprüsü'ne yakındır.",
+      "ids": {
+        "osm": "way/1214072175"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Habertürk",
@@ -147,6 +171,10 @@
       "lat": 37.01489,
       "lon": 35.7478,
       "why": "Ceyhan Nehri'nin doğu kıyısında kayalık bir tepeye kurulu 12-13. yüzyıl Kilikya Ermeni kalesi; üç avlusu, at nalı biçimli kuleleri ve kabartmalı giriş kapısıyla bölgenin en iyi korunmuş kalelerinden sayılır. Halk onu Şahmeran'la anar.",
+      "ids": {
+        "osm": "node/1301162534",
+        "wikidata": "Q1432697"
+      },
       "sources": [
         "Wikipedia (en)",
         "Kültür Envanteri",
@@ -164,13 +192,15 @@
       "lat": 37.2564,
       "lon": 35.89855,
       "why": "Ova ortasında yükselen kayalığın eteğindeki Kilikya kenti; üç kemerli zafer takı, onarılıp yeniden açılan sütunlu caddesi, tiyatro, stadyum, su kemerleri ve tepedeki kaleyle gezilir. UNESCO Dünya Mirası Geçici Listesi'ndedir.",
+      "fee": "ucretsiz",
       "sources": [
         "Habertürk",
         "haberler.com",
         "goturkiye.com",
         "Wikidata",
         "OpenStreetMap",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -199,6 +229,10 @@
       "lat": 36.95674,
       "lon": 35.6259,
       "why": "Ceyhan Nehri üzerindeki dokuz kemerli taş köprü, antik Mopsuestia kentinin höyüğü, 1542 tarihli Havraniye Kervansarayı ve 4. yüzyıla tarihlenen kilise mozaikleri bir aradadır; mozaiklerin bir bölümü bulunduğu yerde korunur.",
+      "ids": {
+        "osm": "way/57849335",
+        "wikidata": "Q6041512"
+      },
       "sources": [
         "Habertürk",
         "Wikipedia (en)",
@@ -217,6 +251,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Bir yaşından küçük erkek kuzu eti kuyruk yağıyla birlikte zırhla elde kıyılır, yalnızca tuz ve kırmızıbiberle yoğrulup geniş demir şişlerde alevsiz meşe kömüründe pişirilir; lavaş, közlenmiş domates-biber ve sumaklı soğanla sunulur.",
+      "registration": {
+        "no": 65,
+        "date": "2005-02-08",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Wikipedia (en)",
@@ -233,6 +272,14 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Mor havuç, şalgam, bulgur, tuz ve suyla mayalandırılarak yapılan ekşi, koyu kırmızı içecek; kebap ve ciğerin yanında içilir, kışın tüketimi artar. 2026'da AB'de de korumalı coğrafi işaret olarak tescillendi.",
+      "registration": {
+        "no": 489,
+        "date": "2020-03-06",
+        "group": "Alkolsüz içecekler"
+      },
+      "badges": [
+        "ab-tescil"
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "NTV",
@@ -264,6 +311,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Kuzunun dört mide bölmesinden biri olan şırdanın pirinç, iç yağı ve baharatla doldurulup dikilerek haşlanmasıyla yapılır; kimyon ve pul biberle, çoğunlukla gece yenir.",
+      "registration": {
+        "no": 575,
+        "date": "2020-10-26",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -279,6 +331,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Esmer bulgur (setik), irmik ve yağsız kıymayla yoğrulan hamurun içine kuzu kıyması, kuru soğan ve maydanozlu iç konur; yassı top biçimindeki köfteler tuzlu suda haşlanır, suyun yüzüne çıkınca pişmiş sayılır.",
+      "registration": {
+        "no": 551,
+        "date": "2020-09-28",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -293,6 +350,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Mısır nişastasıyla pişirilip bir gün dinlendirilen pelte küp küp kesilir, ince rendelenmiş buz, pudra şekeri ve gül suyu katılmış kırmızı şerbetle kâseye katlanır. Yaz sıcağının serinletici tatlısıdır.",
+      "registration": {
+        "no": 537,
+        "date": "2020-09-17",
+        "group": "Dondurmalar ve yenilebilir buzlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -307,6 +369,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Meyan kökü liflerinin suda bekletilip süzülmesi ve soğuk suyla açılmasıyla yapılan katkısız, köpüklü içecek; her gün taze hazırlanır, sokakta yöresel giysili satıcılar güğümden satar.",
+      "registration": {
+        "no": 574,
+        "date": "2020-10-26",
+        "group": "Alkolsüz içecekler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -320,6 +387,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Sacda tek yüzü pişirilen gözenekli, avuç içi büyüklüğündeki yuvarlak hamurlar iri dövülmüş cevizle doldurulup ikiye katlanır, kızgın yağda kızartılır ve şerbete batırılır.",
+      "registration": {
+        "no": 642,
+        "date": "2021-01-06",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "yemek.com",
@@ -334,6 +406,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "İnce açılan yumurtalı hamur katları arasına ince dövülmüş ceviz serpilip rulo yapılır, verev kesilen parçalar yavaşça kızartılıp şerbete batırılır. Düğün ve bayram sofralarının tatlısıdır.",
+      "registration": {
+        "no": 646,
+        "date": "2021-01-11",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "yemek.com"
@@ -347,6 +424,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Yüzük ya da yüksükle kesilip elde biçimlendirilen küçük hamur parçalarıyla yapılan çorba; düğün, bayram ve cenazelerde büyük kazanlarda, kadınların birlikte hazırlamasıyla pişirilir. Yüzük çorbası adıyla da tescillidir.",
+      "registration": {
+        "no": 1919,
+        "date": "2026-11-10",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Yeniçağ",
@@ -361,6 +443,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Taze yoğrulan hamurla hızla hazırlanan, dağ köylerinin ve Yörük mutfağının temel yiyeceği; Adana kahvaltısında ayranla yenir, Misis yöresiyle anılır. Kasım 2026'da tescillendi.",
+      "registration": {
+        "no": 1920,
+        "date": "2026-11-10",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Yeniçağ",
@@ -377,6 +464,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Kireçtaşı tepelerle çevrili Kozan'da turunç anacına aşılanarak yetişen, koyu turuncu etli, çok sulu ve az çekirdekli yerel portakal; hasadı aralıktan marta sürer.",
+      "registration": {
+        "no": 534,
+        "date": "2020-09-16",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -391,6 +483,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Pozantı'da 700-1.400 metre yükseltide yetişen parlak kırmızı, konik ve sıkı etli çilek; hasadı mayıs-haziranda başlar, ekime kadar sürebilir.",
+      "registration": {
+        "no": 1322,
+        "date": "2023-01-24",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -412,6 +509,9 @@
         "1-adana-salgami"
       ],
       "why": "Sabah ciğeri için öne çıkan kent merkezindeki ciğerci; ciğer her sabah taze hazırlanır, yanında şalgam verilir, Adana kebabı ve kuzu şiş de pişirilir. 2025 ve 2026 tarihli iki rehberde adresiyle yer alıyor.",
+      "ids": {
+        "osm": "node/7083752987"
+      },
       "sources": [
         "yemek.com",
         "Oggusto",

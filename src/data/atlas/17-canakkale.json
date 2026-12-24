@@ -1,8 +1,15 @@
 {
   "schemaVersion": 2,
   "province": 17,
-  "updatedOn": "2026-12-21",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
+  "whenToGo": "Mayıs, haziran, eylül ve ekim gezmek için ılımandır. Temmuz ve ağustos sıcak geçer.",
+  "bestMonths": [
+    5,
+    6,
+    9,
+    10
+  ],
   "places": [
     {
       "id": "17-troya-oren-yeri",
@@ -12,11 +19,14 @@
       "lat": 39.9573615,
       "lon": 26.2380111,
       "why": "Tevfikiye köyü yanındaki höyükte üst üste yaklaşık 4.000 yıllık yerleşim katmanları; Tunç Çağı surları ve sonraki Grek ve Roma dönemi yapıları gezilir. Homeros'un İlyada'sındaki kentle özdeşleştirilir. 1998'den beri UNESCO Dünya Mirası Listesi'nde.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "UNESCO Dünya Mirası Merkezi",
         "NTV",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -28,11 +38,18 @@
       "lat": 39.955276,
       "lon": 26.2492656,
       "why": "Tevfikiye'de, Troya ören yerinin yanında yapılan arkeoloji müzesi; 10 Ekim 2018'de ziyarete açıldı. Troya ve çevresindeki kazılardan çıkan, önceden Çanakkale Arkeoloji Müzesi'nde bulunan eserler burada sergilenir.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "way/1033194996",
+        "wikidata": "Q5994097"
+      },
       "sources": [
         "Wikipedia (en)",
         "NTV",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -56,10 +73,13 @@
       "id": "17-truva-ati",
       "name": "Truva Atı (film maketi)",
       "district": "Merkez",
-      "kind": "diger",
+      "kind": "anit",
       "lat": 40.1520989,
       "lon": 26.4054842,
       "why": "Kordonda duran büyük at heykeli; 2004 yapımı Troy filminde kullanılan dekordur, sonradan kente getirilip kıyıya yerleştirildi. Antik bir eser değildir; Troya ören yerinde ayrıca bir at maketi bulunur.",
+      "ids": {
+        "osm": "node/3153627490"
+      },
       "sources": [
         "T24",
         "Wikidata",
@@ -75,6 +95,10 @@
       "lat": 40.1463739,
       "lon": 26.399107,
       "why": "Fatih Sultan Mehmed'in 1460'ların başında Boğaz'ın Anadolu yakasında yaptırdığı kale; çevresi Deniz Kuvvetleri'ne bağlı Deniz Müzesi'dir. Nusret mayın gemisinin benzeri ve Çanakkale savaşlarına ait eserler sergilenir. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/235113134",
+        "wikidata": "Q6043340"
+      },
       "sources": [
         "DHA",
         "Hürriyet Daily News",
@@ -87,10 +111,13 @@
       "id": "17-canakkale-sehitler-abidesi",
       "name": "Çanakkale Şehitler Abidesi",
       "district": "Eceabat",
-      "kind": "diger",
+      "kind": "anit",
       "lat": 40.0498151,
       "lon": 26.2183727,
       "why": "Gelibolu Yarımadası'nın güney ucunda, Morto Koyu'na bakan Hisarlık sırtında yükselen anıt; 1944'teki proje yarışmasıyla seçildi, temeli 1954'te atıldı, 21 Ağustos 1960'ta açıldı. Arkasında sembolik bir şehitlik bulunur.",
+      "ids": {
+        "osm": "way/174849788"
+      },
       "sources": [
         "Çanakkale Savaşları Gelibolu Tarihi Alan Başkanlığı",
         "Wikipedia (en)",
@@ -123,6 +150,10 @@
       "lat": 40.1477785,
       "lon": 26.3796166,
       "why": "Boğaz'ın Avrupa yakasında, Fatih döneminde 1460'larda yapılan kale; karşı kıyıdaki Çimenlik ile Boğaz'ı denetlemek için kurulmuştur. Kale müzesi Ekim 2024'te onarım için ziyarete kapatıldı. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "relation/7330312",
+        "wikidata": "Q6058053"
+      },
       "sources": [
         "Hürriyet Daily News",
         "Daily Sabah",
@@ -140,6 +171,9 @@
       "lat": 40.1449846,
       "lon": 26.3796745,
       "why": "Kilitbahir Kalesi'nin hemen güneyinde, Boğaz'ın en dar yerine bakan tabya; Çanakkale deniz savaşları sırasında kıyı toplarının bulunduğu yerdir. Müze olarak düzenlenmiştir; savaş eşyaları ve bilgi panoları sergilenir. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/333582249"
+      },
       "sources": [
         "Çanakkale Savaşları Gelibolu Tarihi Alan Başkanlığı",
         "Wikidata",
@@ -155,6 +189,9 @@
       "lat": 40.0419803,
       "lon": 26.1879811,
       "why": "Yarımadanın güney ucunda, Boğaz'ın girişinde Kumkale'nin karşısında 17. yüzyılda yapılan kale; Çanakkale savaşlarında bombalandı. Restorasyonun ardından 18 Mart 2023'te müze olarak ziyarete açıldı; kalenin geçmişini anlatan sergiler içerir.",
+      "ids": {
+        "osm": "way/217554476"
+      },
       "sources": [
         "CNN Türk",
         "NTV",
@@ -172,6 +209,9 @@
       "lat": 40.2072571,
       "lon": 26.281625,
       "why": "Kabatepe Limanı yanında, Çanakkale savaşlarını salon salon görsel ve canlandırmalarla anlatan merkez; ayrıca savaş eşyaları sergilenir. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/2605564781"
+      },
       "sources": [
         "Çanakkale Savaşları Gelibolu Tarihi Alan Başkanlığı",
         "Wikidata",
@@ -188,6 +228,10 @@
       "lat": 40.5157783,
       "lon": 26.7555885,
       "why": "Bolayır köyünde, Orhan Gazi'nin oğlu Süleyman Paşa'nın (ölümü 1357) türbesi ve yanında şair Namık Kemal'in mezarı. Vakıflar Genel Müdürlüğü'nün onarımının ardından 2025'te yeniden ziyarete açıldı.",
+      "ids": {
+        "osm": "way/331386189",
+        "wikidata": "Q131390760"
+      },
       "sources": [
         "Vakıflar Genel Müdürlüğü",
         "Wikipedia (en)",
@@ -204,6 +248,10 @@
       "lat": 40.3389053,
       "lon": 26.6381318,
       "why": "Lapseki ile Gelibolu arasında Boğaz'ı geçen asma köprü; 18 Mart 2022'de açıldı. Orta açıklığı 2.023 metredir ve açıldığında dünyanın en uzun orta açıklıklı asma köprüsüydü.",
+      "ids": {
+        "osm": "way/1011312818",
+        "wikidata": "Q8077503"
+      },
       "sources": [
         "Wikipedia (en)",
         "NTV",
@@ -220,10 +268,16 @@
       "lat": 39.4894026,
       "lon": 26.3357927,
       "why": "Behramkale köyünün üstündeki dik tepede kurulu antik kent; akropoldeki Athena Tapınağı MÖ 6. yüzyıla tarihlenir ve Dor düzenindedir. Aşağıda eski liman yer alır. 2017'den beri UNESCO Dünya Mirası Geçici Listesi'nde.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "way/249314418"
+      },
       "sources": [
         "UNESCO Dünya Mirası Merkezi",
         "Wikipedia (en)",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -235,11 +289,18 @@
       "lat": 39.5361989,
       "lon": 26.1177429,
       "why": "Gülpınar'da, \"farelerin efendisi\" Apollon Smintheus'a adanmış kutsal alan; tapınak Hellenistik dönemde, MÖ 2. yüzyılda yapıldı. Girişte küçük bir sergi alanı bulunur.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "way/478361435",
+        "wikidata": "Q65072495"
+      },
       "sources": [
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "NTV",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -251,6 +312,10 @@
       "lat": 39.4793596,
       "lon": 26.0643072,
       "why": "Babakale köyünde, III. Ahmed döneminde 1720'lerde yapılan kıyı kalesi; köyün limanı ve feneri hemen yanındadır. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "relation/10311636",
+        "wikidata": "Q20473200"
+      },
       "sources": [
         "Wikipedia (en)",
         "Habertürk",
@@ -263,7 +328,7 @@
       "id": "17-adatepe-koyu-zeus-altari",
       "name": "Adatepe Köyü ve Zeus Altarı",
       "district": "Ayvacık",
-      "kind": "diger",
+      "kind": "koy",
       "lat": 39.57,
       "lon": 26.620833333,
       "why": "Küçükkuyu yakınında, avlulu iki katlı taş evleri ve arnavutkaldırımı sokaklarıyla 1989'da sit alanı ilan edilen köy. Köyün aşağısında Zeus Altarı denen manzaralı tepe bulunur.",
@@ -284,11 +349,13 @@
       "lat": 39.7518325,
       "lon": 26.1582772,
       "why": "Dalyan köyü yakınında, Hellenistik dönemde kurulan liman kenti; geniş bir alana yayılan kalıntıları vardır. Tiyatro, Herodes Atticus hamamı, stadyum ve antik liman kalıntıları gezilir; kazı sürüyor.",
+      "fee": "ucretsiz",
       "sources": [
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "DHA",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -300,6 +367,9 @@
       "lat": 39.8361663,
       "lon": 26.0723685,
       "why": "Adanın kuzeydoğusunda, limanın yanındaki kale; Osmanlılar adayı aldıktan sonra Fatih döneminde yeniden yapıldı, 1657 ve 1815'te büyük onarımlar gördü. Güneyindeki uzun hendekle kasabadan ayrılır ve ziyarete açıktır.",
+      "ids": {
+        "osm": "way/1536604394"
+      },
       "sources": [
         "Küre Ansiklopedi",
         "Wikipedia (en)",
@@ -313,7 +383,7 @@
       "id": "17-polente-feneri",
       "name": "Polente Feneri",
       "district": "Bozcaada",
-      "kind": "diger",
+      "kind": "kule",
       "lat": 39.836493,
       "lon": 25.96375,
       "why": "Adanın en batısındaki Polente Burnu'nda deniz feneri; çevresi adada gün batımı izlenen başlıca yerdir.",
@@ -345,7 +415,7 @@
       "id": "17-kalekoy",
       "name": "Kaleköy ve Kastro",
       "district": "Gökçeada",
-      "kind": "diger",
+      "kind": "koy",
       "lat": 40.2335474,
       "lon": 25.8985823,
       "why": "Adanın kuzey kıyısında, aşağıdaki liman ile yukarıdaki eski kale semtinden oluşan köy; tepedeki kale kalıntısının çevresi gün batımı izlenen yerdir.",
@@ -361,7 +431,7 @@
       "id": "17-zeytinlikoy",
       "name": "Zeytinliköy",
       "district": "Gökçeada",
-      "kind": "diger",
+      "kind": "koy",
       "lat": 40.18987222,
       "lon": 25.87103889,
       "why": "Taş evleri ve yaşlı zeytinlikleri arasında kurulu Rum köyü; adanın eski kiliselerinden Agios Georgios buradadır. Gökçeada 2011'den beri sakin şehir (Cittaslow) unvanı taşır.",
@@ -381,6 +451,9 @@
       "lat": 40.4230347,
       "lon": 27.0696031,
       "why": "Kemer köyü kıyısında, yaklaşık 2.700 yıllık geçmişi olan antik liman kenti; tiyatro, odeion ve Roma hamamları ortaya çıkarıldı. Kazı sürüyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/216496637"
+      },
       "sources": [
         "CNN Türk",
         "Gazete Vatan",
@@ -398,6 +471,14 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Koyun, keçi ve inek sütünün karışımından, yalnız doğal mayayla yapılıp deniz tuzlu salamurada en az sekiz ay olgunlaştırılan tam yağlı beyaz peynir. 2007'de menşe adıyla tescillendi; 2023'te AB'de de korunan menşe adı oldu.",
+      "registration": {
+        "no": 86,
+        "date": "2007-04-10",
+        "group": "Peynirler"
+      },
+      "badges": [
+        "ab-tescil"
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Avrupa Birliği Türkiye Delegasyonu",
@@ -413,6 +494,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Tuzsuz ve mayasız taze peynir, biraz un ve şekerle karıştırılarak pişirilen, lif lif dağılan tatlı; irmik ve yumurta kullanılmaz. Çanakkale'nin bilinen tatlısıdır. Gelibolu adıyla 2024'te tescillendi.",
+      "registration": {
+        "no": 1566,
+        "date": "2024-04-15",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Sabah",
@@ -429,6 +515,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Tahin, şeker ve çöven kökü suyuyla yapılan helva; Bayramiç'te 19. yüzyıldan beri yapıldığı bilinir ve yöre susamıyla anılır. 2021'de tescillendi.",
+      "registration": {
+        "no": 843,
+        "date": "2021-08-09",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "CNN Türk",
@@ -443,6 +534,14 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Kaz Dağları eteğindeki Bayramiç'te yetişen, beyaz etli, tüysüz kabuklu nektarin; temmuz sonundan ağustos sonuna dek toplanır. Türkiye'de menşe adıyla tescillidir, AB'de de korunan menşe adıdır.",
+      "registration": {
+        "no": 157,
+        "date": "2012-01-01",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
+      "badges": [
+        "ab-tescil"
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "yemek.com",
@@ -457,6 +556,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Bozcaada bağlarında yetişen, iri, açık sarımsı yeşil taneli sofralık üzüm; ağustosta toplanır. Yalnız dişi çiçek açtığı için bağlara Kuntra ve Vasilaki gibi tozlayıcı çeşitler dikilir. 2020'de tescillendi.",
+      "registration": {
+        "no": 497,
+        "date": "2020-06-02",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -467,10 +571,15 @@
     {
       "id": "17-canakkale-domatesi",
       "name": "Çanakkale Domatesi",
-      "category": "diger",
+      "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
       "description": "Batak Ovası'nda açıkta yetiştirilen, iri, basık yuvarlak, koyu kırmızı sofralık domates; hafif ekşimsi tadı ve kokusuyla bilinir. Merkez ve Ezine köylerinde yetişir; 2023'te tescillendi.",
+      "registration": {
+        "no": 1410,
+        "date": "2023-07-13",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "DHA",

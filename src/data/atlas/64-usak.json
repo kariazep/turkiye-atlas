@@ -1,8 +1,15 @@
 {
   "schemaVersion": 2,
   "province": 64,
-  "updatedOn": "2026-12-14",
+  "updatedOn": "2026-12-24",
   "contentLevel": 1,
+  "whenToGo": "Mayıs, haziran, eylül ve ekim gezmek için ılımandır. Temmuz ve ağustos sıcak geçer.",
+  "bestMonths": [
+    5,
+    6,
+    9,
+    10
+  ],
   "places": [
     {
       "id": "64-usak-arkeoloji-muzesi",
@@ -12,12 +19,18 @@
       "lat": 38.66514,
       "lon": 29.40732,
       "why": "2018'de gar yakınındaki üç katlı yeni binasına taşınan müzenin bir katı, 1960'larda Güre yakınındaki Lidya tümülüslerinden kaçırılıp 1993'te geri getirilen Karun Hazinesi'ne ayrılır; en bilinen parçası kanatlı denizatı broşudur.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "way/1038716853"
+      },
       "sources": [
         "Uşak İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
         "Daily Sabah",
         "Uşak Belediyesi",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -29,11 +42,13 @@
       "lat": 38.68381,
       "lon": 29.40265,
       "why": "19. yüzyıldan kalma iki katlı evde Atatürk 2 Eylül 1922'de konuk edildi; ev, esir düşen Yunan başkomutanı Trikopis'le de anılır. 1978'de müze oldu: alt katta yöresel giysi, silah ve takılar, üst katta Atatürk'e ayrılan bölüm var.",
+      "fee": "ucretsiz",
       "sources": [
         "Uşak İl Kültür ve Turizm Müdürlüğü",
         "Uşak Belediyesi",
         "goturkiye.com",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -60,6 +75,10 @@
       "lat": 38.67955,
       "lon": 29.40497,
       "why": "Germiyanoğulları döneminden kalan, beş kubbeli son cemaat yeri ve büyük kubbeli harimiyle şehrin en eski camilerinden. Avludaki çeşmenin kitabesi 1419 tarihlidir; yapı 19. yüzyılda Osmanlı üslubunda yenilendi. Gitmeden onarım için kapalı olup olmadığına bakılmalı.",
+      "ids": {
+        "osm": "way/116016802",
+        "wikidata": "Q6048068"
+      },
       "sources": [
         "Uşak İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
@@ -77,6 +96,10 @@
       "lat": 38.67948,
       "lon": 29.40645,
       "why": "Ulu Cami'nin birkaç adım ötesindeki cami adını kırmızı tuğladan, yivli ve burmalı minaresinden alır. Kapı kitabesi 1769'daki bir onarımı gösterir; ilk yapılış tarihi bilinmiyor.",
+      "ids": {
+        "osm": "way/492793630",
+        "wikidata": "Q6051659"
+      },
       "sources": [
         "Uşak İl Kültür ve Turizm Müdürlüğü",
         "Uşak Belediyesi",
@@ -126,12 +149,14 @@
       "lat": 38.35736,
       "lon": 29.20908,
       "why": "Sülümenli köyü yakınında, derin vadilerle çevrili bir tepede Helenistik dönemde kurulan kent. Tiyatro, tapınaklar, stadyum, su kemeri ve kaya mezarları görülür; 2018'den beri Uşak Müzesi ve Uşak Üniversitesi kazı yapıyor.",
+      "fee": "ucretsiz",
       "sources": [
         "Uşak İl Kültür ve Turizm Müdürlüğü",
         "Daily Sabah",
         "Wikipedia (en)",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -160,6 +185,10 @@
       "lat": 38.40673,
       "lon": 29.44761,
       "why": "Karayakuplu köyü yakınındaki kent, 2. yüzyıldan 6. yüzyıla kadar kadınların da din görevlisi olabildiği Montanist hareketin merkeziydi. Uzun süre aranan yeri arkeologlarca belirlendi; Bizans döneminden kayaya oyulmuş bir manastır da vardır.",
+      "ids": {
+        "osm": "node/2533821387",
+        "wikidata": "Q1293474"
+      },
       "sources": [
         "Wikipedia (en)",
         "Uşak İl Kültür ve Turizm Müdürlüğü",
@@ -177,6 +206,9 @@
       "lat": 38.49445,
       "lon": 29.65821,
       "why": "Sivaslı'nın yaklaşık 2 km güneybatısında, Selçikler köyündeki Roma kenti Bizans döneminde piskoposluk merkezi oldu. Alanda biri büyük, biri küçük iki kilisenin kalıntıları vardır.",
+      "ids": {
+        "osm": "way/1549620551"
+      },
       "sources": [
         "Uşak İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
@@ -193,6 +225,10 @@
       "lat": 38.53791,
       "lon": 29.53108,
       "why": "Hacı Bektaş-ı Veli'nin velâyetnamesinde adı geçen dervişlerden Hacım Sultan'ın türbesi 1321'de Germiyanoğlu Yakub Bey'e yaptırılmıştır; Uşak'taki bilinen en eski Bektaşi zaviyesinden günümüze kalan tek yapıdır.",
+      "ids": {
+        "osm": "node/12112277973",
+        "wikidata": "Q131391391"
+      },
       "sources": [
         "Uşak İl Kültür ve Turizm Müdürlüğü",
         "Dumlupınar Üniversitesi Sosyal Bilimler Dergisi",
@@ -242,6 +278,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Tam buğday unu, yoğurt, bol kapya ve Sivaslı biberi, soğan, domates ve naneyle yoğrulan hamur pişirilmeden yaklaşık üç hafta mayalandırılır, gölgede kurutulup elenir. Çorbası kışın ve iftar sofralarında içilir.",
+      "registration": {
+        "no": 209,
+        "date": "2017-03-21",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "yemek.com",
@@ -258,6 +299,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Şeker şurubu çöven suyuyla köpürtülüp bakır kazanda tahinle elle yoğrularak yapılan beyaz, gevrek ve hafif tahin helvası. Küçük atölyelerde her gün taze üretilir; sade ya da fındık, fıstık ve kakaolu çeşitleri vardır.",
+      "registration": {
+        "no": 1088,
+        "date": "2022-04-20",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Uşak İl Kültür ve Turizm Müdürlüğü",
@@ -272,6 +318,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Tahin, şeker, un ve cevizle pişirilip pancarla kırmızıya boyanan sert, ince lifli helva. Düğünlerde geline gönderilen bohçaya konduğu için bu adı alır; hafif olduğundan yazın da sevilir.",
+      "registration": {
+        "no": 1083,
+        "date": "2022-04-18",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Uşak İl Kültür ve Turizm Müdürlüğü",
@@ -286,6 +337,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "El açması 65-70 kat ince yufkanın bazı katları arasına ince çekilmiş ceviz serpilir, üzerine sade yağ dökülüp fırınlanır ve bir gün önceden hazırlanan şerbetle tatlandırılır. Dilimleri yaklaşık 5 cm yüksekliğindedir.",
+      "registration": {
+        "no": 1165,
+        "date": "2022-07-08",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -296,10 +352,15 @@
     {
       "id": "64-usak-hashas-ezmesi",
       "name": "Uşak Haşhaş Ezmesi",
-      "category": "diger",
+      "category": "kiler",
       "registered": true,
       "registrationType": "mahreç",
       "description": "Bakır tavalarda kavrulup taş değirmende öğütülen katkısız haşhaş ezmesi. Sarı haşhaştan yapılanı açık renklidir, börek ve çöreklere katılır; mavi (kara) haşhaştan yapılanı koyu ve yağlıdır, kahvaltıda bal ya da pekmezle yenir.",
+      "registration": {
+        "no": 1188,
+        "date": "2022-08-04",
+        "group": "Diğer ürünler"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -314,6 +375,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "Şerit şerit doğranan ciğer, una bulanmadan, ortası çukur ince bir sacda yağla çevrilerek pişirilir; yarım ekmek arasında kızartılmış biber, domates ve soğanla sunulur. Doğum ve nişan gibi kutlamalarda ve ramazanda çok yenir.",
+      "registration": {
+        "no": 1283,
+        "date": "2022-12-09",
+        "group": "Yemekler ve çorbalar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Uşak İl Kültür ve Turizm Müdürlüğü",
@@ -328,6 +394,11 @@
       "registered": true,
       "registrationType": "menşe",
       "description": "Karahallı'da 900-1.000 metre yükseltide, atadan kalma tohumla ve çoğunlukla sulanmadan yetiştirilen yerel kavun; yörede düğlek, Çıtır Cemile, Çoban Almaz gibi adlarla da anılır. Turuncu etli ve kokuludur, hasadı ağustos ortasından eylül sonuna sürer.",
+      "registration": {
+        "no": 1359,
+        "date": "2023-05-22",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -342,6 +413,11 @@
       "registered": true,
       "registrationType": "mahreç",
       "description": "13 kat ince yufkanın arasına kara ve sarı haşhaşla pudra şekeri serpilerek tepside pişirilen koyu renkli hamur işi. Düğün hazırlığının başladığını bildirmek için gelin evinden damat evine gönderilir; bayramlarda ve çayla da yenir.",
+      "registration": {
+        "no": 1774,
+        "date": "2025-09-09",
+        "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
+      },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Uşak İl Kültür ve Turizm Müdürlüğü",
