@@ -611,6 +611,17 @@
       "shared": false
     },
     {
+      "key": "yer:6-resim-ve-heykel-muzesi",
+      "osm": "way/318274938",
+      "fetchedOn": "2026-12-20",
+      "name": "Ankara Resim ve Heykel Müzesi",
+      "lat": 39.9333126,
+      "lon": 32.855749,
+      "nameMatches": true,
+      "shared": false,
+      "wikidata": "Q4818221"
+    },
+    {
       "key": "yer:6-roma-hamami",
       "osm": "way/363095481",
       "fetchedOn": "2026-12-20",
@@ -628,6 +639,16 @@
       "name": "Soğuksu Millî Parkı",
       "lat": 40.4589469,
       "lon": 32.6108055,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:6-bogazici-lokantasi",
+      "osm": "node/12057076369",
+      "fetchedOn": "2026-12-20",
+      "name": "Bogazici Lokantasi",
+      "lat": 39.9379112,
+      "lon": 32.8591545,
       "nameMatches": true,
       "shared": false
     },
@@ -6620,6 +6641,17 @@
       "wikidata": "Q1328958"
     },
     {
+      "key": "yer:50-el-nazar-kilisesi",
+      "osm": "node/249554168",
+      "fetchedOn": "2026-12-20",
+      "name": "El Nazar Kilisesi",
+      "lat": 38.6386687,
+      "lon": 34.8390318,
+      "nameMatches": true,
+      "shared": false,
+      "wikidata": "Q109519139"
+    },
+    {
       "key": "yer:50-goreme-acik-hava-muzesi",
       "osm": "way/26045752",
       "fetchedOn": "2026-12-20",
@@ -6663,6 +6695,17 @@
       "shared": false,
       "wikidata": "Q118948370",
       "elle": true
+    },
+    {
+      "key": "yer:50-mazi-yeralti-sehri",
+      "osm": "node/1143445897",
+      "fetchedOn": "2026-12-20",
+      "name": "Mazı Yeraltı Şehri",
+      "lat": 38.4699909,
+      "lon": 34.8389111,
+      "nameMatches": true,
+      "shared": false,
+      "wikidata": "Q16889342"
     },
     {
       "key": "yer:50-ortahisar-kalesi",
@@ -7671,6 +7714,17 @@
       "nameMatches": true,
       "shared": false,
       "wikidata": "Q8082521"
+    },
+    {
+      "key": "yer:58-sivas-arkeoloji-muzesi",
+      "osm": "way/443114316",
+      "fetchedOn": "2026-12-20",
+      "name": "Sivas Arkeoloji Müzesi",
+      "lat": 39.755389,
+      "lon": 37.0110479,
+      "nameMatches": true,
+      "shared": false,
+      "wikidata": "Q66371383"
     },
     {
       "key": "yer:58-sivas-ulu-camii",

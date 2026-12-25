@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { atlasByPlate } from '../../data/atlas';
+import { LOCATED_ROWS } from '../../data/atlas/atlasCount.testHelper';
 import { clusterItems, type Mark } from './cluster';
 import { FRAME_WIDTH, MIN_MARK_DISTANCE } from './constants';
 import { provinceBaseBox, toMapItems, type LocatableRecord } from './items';
@@ -123,13 +124,21 @@ describe('kümeleme', () => {
 const REAL = {
   elazig: { all: [24, 6, 3, 2, 1, 1], places: [14, 6, 3, 2, 1, 1], venues: [10], height: 250 },
   istanbul: { all: [60, 3, 1] },
-  konya: { records: 21, marks: 8, height: 314 },
 };
 
+// Seyrek dağılan ilin örneği: Konya sınırlarında 21 sabit nokta. Atlasa kayıt eklenmesi beklentiyi değiştirmez.
+const KONYA = 42;
+const KONYA_POINTS: readonly (readonly [lat: number, lon: number])[] = [
+  [37.8707, 32.50499], [37.87503, 32.4929], [37.87289, 32.49001], [37.87336, 32.49274], [37.87001, 32.49399],
+  [37.86795, 32.49428], [37.92565, 32.41379], [37.66472, 32.21053], [37.66677, 32.82523], [37.7518, 32.86488],
+  [38.17427, 33.18345], [37.68343, 31.71862], [37.74317, 31.4387], [37.82553, 31.67461], [37.71068, 31.4963],
+  [38.35558, 31.4183], [37.41029, 34.1729], [37.68611, 33.64028], [37.24802, 31.93036], [37.02866, 32.6936],
+  [37.8718, 32.5046],
+];
+const KONYA_SAMPLE: readonly LocatableRecord[] = KONYA_POINTS.map(([lat, lon], index) => ({ id: `ornek-${index}`, name: `Örnek ${index}`, lat, lon }));
+
 describe('gerçek kayıtlar il görünümünde', () => {
-  const sizes = (plate: number, pick: 'places' | 'venues' | 'all') => {
-    const { places, venues } = atlasByPlate[plate];
-    const records: readonly LocatableRecord[] = pick === 'places' ? places : pick === 'venues' ? venues : [...places, ...venues];
+  const sizesOf = (plate: number, records: readonly LocatableRecord[]) => {
     const { items } = toMapItems(records, ({ id }) => id);
     const box = provinceBaseBox(plate, items);
     const view = fitBox(box, frameFor(box));
@@ -137,6 +146,11 @@ describe('gerçek kayıtlar il görünümünde', () => {
     expectApart(marks, String(plate));
     return marks.map(({ members }) => members.length).sort((a, b) => b - a);
   };
+  const sizes = (plate: number, pick: 'places' | 'venues' | 'all') => {
+    const { places, venues } = atlasByPlate[plate];
+    return sizesOf(plate, pick === 'places' ? places : pick === 'venues' ? venues : [...places, ...venues]);
+  };
+  const total = (counts: readonly number[]) => counts.reduce((sum, size) => sum + size, 0);
 
   it('Elazığ: 37 kayıt 6 işaret; Gezilecek 6 işaret; Mekânlar tek küme', () => {
     expect(sizes(23, 'all')).toEqual(REAL.elazig.all);
@@ -144,22 +158,26 @@ describe('gerçek kayıtlar il görünümünde', () => {
     expect(sizes(23, 'venues')).toEqual(REAL.elazig.venues);
   });
 
-  it('İstanbul: 64 kayıt 3 işaret; Konya: 21 kayıt 8 işaret', () => {
+  it('İstanbul: 64 kayıt 3 işaret; Konya örneği: 21 nokta 8 işaret', () => {
     expect(sizes(34, 'all')).toEqual(REAL.istanbul.all);
-    const konya = sizes(42, 'all');
-    expect(konya).toHaveLength(REAL.konya.marks);
-    expect(konya.reduce((sum, size) => sum + size, 0)).toBe(REAL.konya.records);
+    const sample = sizesOf(KONYA, KONYA_SAMPLE);
+    expect(sample).toHaveLength(8);
+    expect(total(sample)).toBe(21);
+    // Atlastaki Konya: konumlu her kayıt tek bir işarettedir, işaretler birden çoktur.
+    const konya = sizes(KONYA, 'all');
+    expect(konya.length).toBeGreaterThan(1);
+    expect(total(konya)).toBe(LOCATED_ROWS.filter(({ plate }) => plate === KONYA).length);
   });
 
-  it('çerçeve yüksekliği: Elazığ 250, Konya 314', () => {
-    const height = (plate: number) => {
-      const { places, venues } = atlasByPlate[plate];
-      const { items } = toMapItems([...places, ...venues], ({ id }) => id);
+  it('çerçeve yüksekliği: Elazığ 250, Konya örneği 314', () => {
+    const height = (plate: number, records: readonly LocatableRecord[]) => {
+      const { items } = toMapItems(records, ({ id }) => id);
       const { width, height: value } = frameFor(provinceBaseBox(plate, items));
       expect(width).toBe(FRAME_WIDTH);
       return value;
     };
-    expect(height(23)).toBe(REAL.elazig.height);
-    expect(height(42)).toBe(REAL.konya.height);
+    const { places, venues } = atlasByPlate[23];
+    expect(height(23, [...places, ...venues])).toBe(REAL.elazig.height);
+    expect(height(KONYA, KONYA_SAMPLE)).toBe(314);
   });
 });

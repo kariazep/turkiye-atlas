@@ -1,8 +1,10 @@
 {
   "schemaVersion": 2,
   "province": 58,
-  "updatedOn": "2026-12-24",
-  "contentLevel": 1,
+  "updatedOn": "2026-12-25",
+  "contentLevel": 2,
+  "tagline": "Selçuklu medreseleri, Divriği'nin taş kapıları, gölleri ve köftesiyle bilinir.",
+  "intro": "Sivas'ın merkezinde Selçuklu ve İlhanlı yapıları birbirine yakındır; Ulu Cami, Buruciye ve Çifte Minareli'de onarım sürer. Sivas Kongresi'nin toplandığı bina müzedir. Divriği'de UNESCO listesindeki cami ve darüşşifa, Gürün'de Gökpınar, Zara ile Hafik'te iki göl, Kangal'da balıklı kaplıca bulunur. Şarkışla'nın Sivrialan köyünde Âşık Veysel'in evi gezilir. Sofrada etle tuzdan yapılan köfte, taş fırın kellesi, katmer ve üzümlü Divriği pilavı vardır.",
   "whenToGo": "Hava mayıs başından eylül sonuna kadar gezmek için ılımandır. Mayısta sık sık yağmur yağar; kış soğuk geçer.",
   "bestMonths": [
     5,
@@ -19,6 +21,8 @@
       "kind": "cami",
       "lat": 39.3713086,
       "lon": 38.1218918,
+      "hook": "Mayıstan eylüle batı kapısında namaz kılan insana benzetilen bir gölge belirir.",
+      "priority": "mutlaka",
       "why": "Mengücekli Ahmet Şah'ın camisi ile eşi Turan Melek'in darüşşifası 1228-1229'da bitişik yapıldı; taş oymalı kapılarıyla 1985'te UNESCO Dünya Mirası Listesi'ne girdi. Uzun süren restorasyonun ardından Mayıs 2024'te yeniden ibadete ve ziyarete açıldı.",
       "ids": {
         "osm": "way/104787977",
@@ -39,6 +43,8 @@
       "kind": "kale",
       "lat": 39.3753367,
       "lon": 38.1231958,
+      "hook": "Ulu Cami'nin yakınındaki kayalıkta, iç ve dış surlarından parçalar görülür.",
+      "priority": "vakit-varsa",
       "why": "İlçenin doğusunda, Çaltı Çayı'na bakan kayalık tepedeki Orta Çağ kalesi; iç ve dış surlarından bir bölümü ayakta. Yapım tarihi kaynaklarda farklı verilir. Restorasyon ve kazılar yıllarca sürdü. Gitmeden bakılmalı.",
       "ids": {
         "osm": "node/1211851331",
@@ -59,6 +65,8 @@
       "kind": "seyir",
       "lat": 39.3708651,
       "lon": 38.1264761,
+      "hook": "Cam zeminin üstünden Çaltı Çayı'na 243 metre yukarıdan bakılır.",
+      "priority": "vakit-varsa",
       "why": "Divriği'de Çaltı Çayı vadisinin yaklaşık 240 metre üstünde, zemini camdan bir seyir terası; ilçe merkezini, kaleyi ve Ulu Cami'yi yukarıdan görmek için yapıldı. Gitmeden bakılmalı.",
       "sources": [
         "Yeni Birlik Gazetesi",
@@ -74,6 +82,8 @@
       "kind": "muze",
       "lat": 39.7443204,
       "lon": 37.0168037,
+      "hook": "İçinde Sivas halı ve kilimleri ile restorasyon kazılarında bulunan parçalar sergilenir.",
+      "priority": "vakit-varsa",
       "why": "Selçuklu veziri Sahip Ata Fahreddin Ali'nin 1271'de yaptırdığı, kapısının iki yanında birer minaresi olan medrese; adını firuze çinilerinden alır. Vakıflar'ın restorasyonundan sonra 2021'den beri vakıf müzesi olarak ziyaretçi kabul ediyor.",
       "ids": {
         "osm": "node/13028478143"
@@ -95,6 +105,8 @@
       "kind": "tarihi-alan",
       "lat": 39.7483327,
       "lon": 37.0140971,
+      "hook": "Ayakta kalan doğu cephesinde geometrik ve bitkisel süslemeler vardır.",
+      "priority": "vakit-varsa",
       "why": "İlhanlı veziri Şemseddin Cüveynî'nin 1270'lerin başında yaptırdığı medreseden bugün neredeyse yalnızca iki çinili minareli ön cephe kalıyor. Mayıs 2026'da cephede 2028'e uzanan kapsamlı bir restorasyon başladı. Gitmeden bakılmalı.",
       "ids": {
         "osm": "relation/19685648",
@@ -116,6 +128,8 @@
       "kind": "tarihi-alan",
       "lat": 39.7483663,
       "lon": 37.0149114,
+      "hook": "Hem hastane hem tıp okulu olan yapıda, onu yaptıran sultanın türbesi de vardır.",
+      "priority": "vakit-varsa",
       "why": "Selçuklu Sultanı I. İzzeddin Keykavus'un 1217'de yaptırdığı, hem hastane hem tıp okulu olarak kullanılan yapı; sultanın türbesi de içinde. Çifte Minareli Medrese'nin karşısında. Gitmeden bakılmalı.",
       "ids": {
         "osm": "relation/5956847",
@@ -136,6 +150,8 @@
       "kind": "tarihi-alan",
       "lat": 39.749098,
       "lon": 37.0153461,
+      "hook": "Dört eyvanlı, açık avlulu yapının anıtsal giriş kapısı iyi korunmuştur.",
+      "priority": "vakit-varsa",
       "why": "Burucirdli Muzaffer'in 1271'de yaptırdığı Selçuklu medresesi; banisinin türbe odası yapının içinde. Yapıda Ocak 2026'da başlayan, Nisan 2027'de bitmesi beklenen bir restorasyon sürüyor. Gitmeden bakılmalı.",
       "ids": {
         "osm": "relation/7111070",
@@ -157,6 +173,8 @@
       "kind": "cami",
       "lat": 39.7471644,
       "lon": 37.0176173,
+      "hook": "Minaresi temelden uca 116 santimetre eğiktir.",
+      "priority": "vakit-varsa",
       "why": "Kitabesine göre 1196-1197'de yapılan Selçuklu dönemi camisi; sonradan eklenen tuğla minaresi belirgin biçimde eğiktir. Vakıflar'ın Temmuz 2025'te başlayan, 2027 sonuna uzanan restorasyonu sürüyor. Gitmeden bakılmalı.",
       "ids": {
         "osm": "way/404561290",
@@ -167,7 +185,8 @@
         "Habertürk",
         "YouTube: Alp Yollarda",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "NTV"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -178,6 +197,8 @@
       "kind": "muze",
       "lat": 39.7496672,
       "lon": 37.0137795,
+      "hook": "4 Eylül 1919'da toplanan kongrenin salonu ve telgraf odası yerinde görülür.",
+      "priority": "mutlaka",
       "why": "Vali Mehmet Memduh Bey'in 1892'de okul olarak yaptırdığı binada 4 Eylül 1919'da Sivas Kongresi toplandı. 1990'da müze olarak açıldı; kongre salonu, Atatürk'ün çalışma ve dinlenme odaları ile telgraf odası korunuyor.",
       "fee": "ucretli",
       "museumCard": true,
@@ -202,6 +223,8 @@
       "kind": "kopru",
       "lat": 39.72611851,
       "lon": 37.04132795,
+      "hook": "Bir sanat tarihçisine göre ters V biçimi, akıntıyı dalgakıran gibi böler.",
+      "priority": "vakit-varsa",
       "why": "Şehir merkezinin birkaç km güneydoğusunda, Kızılırmak üzerinde 18 kemerli taş köprü; Selçuklu dönemine tarihlenir. Adını, akıntıya karşı açı yapan gövdesinden alır.",
       "sources": [
         "Wikipedia (en)",
@@ -217,13 +240,16 @@
       "kind": "kayak",
       "lat": 40.133333,
       "lon": 36.933333,
+      "hook": "İki telesiyej ve bir teleski, değişik uzunlukta pistlere çıkarır.",
+      "priority": "meraklisina",
       "why": "Şehre yaklaşık 58 km uzakta, Yıldız Dağı'nın yamaçlarında telesiyejleri ve farklı zorlukta pistleri olan kayak merkezi. Sezon Ocak 2026'da da açıldı.",
       "sources": [
         "Küre Ansiklopedi",
         "Yolcu360",
         "Gazete Vatan",
         "goturkiye.com",
-        "Wikidata"
+        "Wikidata",
+        "Haberler.com"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -234,6 +260,8 @@
       "kind": "kaplica",
       "lat": 39.3138737,
       "lon": 37.4688508,
+      "hook": "Sıcak suyunda küçük balıklar yaşar; yurt dışından da ziyaretçi gelir.",
+      "priority": "vakit-varsa",
       "why": "Kangal'a yaklaşık 13 km uzakta, 35 °C dolayındaki sıcak suda küçük balıkların yaşadığı kaplıca; aralarında sedef hastalarının da bulunduğu yurt içi ve yurt dışı ziyaretçileri gelir. Alan tabiat parkı ilan edildi; 2027 yazına uzanan yenileme sürüyor. Gitmeden bakılmalı.",
       "ids": {
         "osm": "way/986390195"
@@ -254,6 +282,8 @@
       "kind": "gol",
       "lat": 38.6559787,
       "lon": 37.3045767,
+      "hook": "Turkuaz gölün kaynaklarından Mayıs 2026'da saniyede yaklaşık 4.700 litre su çıkıyordu.",
+      "priority": "vakit-varsa",
       "why": "Gürün'e yaklaşık 10 km uzakta, dipten çıkan kaynaklarla beslenen, yaklaşık 20 metre derinliğe kadar dibi görülebilen berrak göl. Suyu yıl boyu soğuk kalır; dalış için de gelinir.",
       "ids": {
         "osm": "way/170593275",
@@ -274,6 +304,8 @@
       "kind": "gol",
       "lat": 39.8805979,
       "lon": 37.5992739,
+      "hook": "Çok sayıda kuşun yanında 8 balık türü de burada yaşar.",
+      "priority": "meraklisina",
       "why": "Zara'ya yaklaşık 17 km, Sivas-Erzincan karayolunun yanında, alçıtaşlı arazide oluşmuş göl; ilin en büyük gölü sayılır. Batağanlar, turnalar ve yırtıcılar gibi pek çok kuş türünün beslendiği önemli bir kuş alanıdır.",
       "ids": {
         "osm": "way/23292480",
@@ -284,7 +316,8 @@
         "Posta",
         "Habertürk",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Halk TV"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -295,6 +328,8 @@
       "kind": "gol",
       "lat": 39.8721657,
       "lon": 37.3782585,
+      "hook": "Suyu yıldan yıla değişir; 2026'da dolup taştı.",
+      "priority": "meraklisina",
       "why": "Hafik ilçe merkezinin birkaç km kuzeybatısında, alçıtaşı çözünmesiyle oluşmuş, sazlıklarla çevrili karstik tatlı su gölü; kuruduğu yıllardan sonra 2026'da yeniden doldu. Koruma altındadır ve kuşlar için önemli bir sulak alandır.",
       "ids": {
         "osm": "relation/2951540",
@@ -317,6 +352,8 @@
       "kind": "muze",
       "lat": 39.461029653,
       "lon": 36.165266509,
+      "hook": "Müzeye çevrilen evin bir odasında ozanın balmumu heykeli durur.",
+      "priority": "meraklisina",
       "why": "Şarkışla'nın Sivrialan köyünde, halk ozanı Âşık Veysel'in (ö. 1973) yaşadığı ev; bugün müze olarak kullanılıyor ve eşyaları sergileniyor. Mezarı da aynı köyde.",
       "fee": "ucretsiz",
       "sources": [
@@ -335,6 +372,8 @@
       "kind": "doga",
       "lat": 39.3050021,
       "lon": 35.9465981,
+      "hook": "Sular 22 metre yüksekten, 7 ayrı noktadan dökülür.",
+      "priority": "vakit-varsa",
       "why": "Gemerek'e bağlı Sızır beldesinin yakınında, Göksu'nun beslediği şelale; 2026 baharında yağışlarla gür aktı ve ziyaretçi çekti.",
       "sources": [
         "Küre Ansiklopedi",
@@ -350,13 +389,42 @@
       "kind": "tarihi-alan",
       "lat": 39.30833,
       "lon": 36.90972,
-      "why": "Altınyayla'da Başören köyü yakınında, MÖ 16. yüzyılda kurulan Hitit kenti Sarissa'nın kalıntıları; 1992'den beri kazılıyor, büyük bir tapınak ve kent kapıları ortaya çıktı. Alanda ziyaretçi düzenlemesi belirsiz. Gitmeden bakılmalı.",
+      "hook": "Suppitassu Gölü denen yaklaşık 3.500 yıllık su haznesi alanda görülür.",
+      "priority": "meraklisina",
+      "why": "Altınyayla'da Başören köyü yakınında, MÖ 16. yüzyılda kurulan Hitit kenti Sarissa'nın kalıntıları; 1993-2005 arasında kazıldı, büyük bir tapınak ve kent kapıları ortaya çıktı. 2027'de yeniden kazılması planlanıyor. Alanda ziyaretçi düzenlemesi belirsiz. Gitmeden bakılmalı.",
       "sources": [
         "Wikipedia (en)",
         "NTV",
-        "Wikidata"
+        "Wikidata",
+        "Hürriyet Daily News"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "58-sivas-arkeoloji-muzesi",
+      "name": "Sivas Arkeoloji Müzesi",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 39.755389,
+      "lon": 37.0110479,
+      "hook": "Sarissa'da bulunan çift boğalı içki kabı burada sergilenir.",
+      "priority": "vakit-varsa",
+      "why": "1922'de Sivas Lisesi'nin bir odasında kurulan müze, 2009'da bugünkü binasına taşındı. Salonlar zaman sırasını izler: Tunç Çağı mühürleri, Urartu bronz kemeri, Roma mozaikleri, Selçuklu çinileri, Osmanlı sikkeleri ve fermanları görülür. Lahitler de sergilenir.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "way/443114316",
+        "wikidata": "Q66371383"
+      },
+      "sources": [
+        "Küre Ansiklopedi",
+        "Hürriyet Daily News",
+        "Aile ve Sosyal Hizmetler Bakanlığı",
+        "OpenStreetMap",
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+      ],
+      "verifiedOn": "2026-12-25"
     }
   ],
   "foods": [
@@ -366,16 +434,25 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Dana kıymasına yalnızca tuz katılır; mangalda ya da tavada pişer.",
+      "priority": "mutlaka",
       "description": "Yağlı dana kıyması yalnızca tuzla yoğrulur; soğan, baharat ya da ekmek içi girmez. Harç soğukta dinlendirilip ince, yassı parçalar hâlinde közde pişirilir; pide, közlenmiş biber ve domatesle verilir.",
+      "ingredients": [
+        "Dana kıyma",
+        "Tuz"
+      ],
+      "howEaten": "Tırnak pideyle verilir; yanında közlenmiş sivri biberle domates bulunur.",
       "registration": {
         "no": 140,
         "date": "2011-01-31",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Merkezin yanı sıra Şarkışla, Gürün ve Zara'daki köfteci ve lokantalarda da yenir.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "yemek.com",
-        "Posta"
+        "Posta",
+        "enuygun"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -385,16 +462,31 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Pide fırınlarında sabah erken yapılır, kahvaltı sofrasına gelir.",
+      "priority": "vakit-varsa",
       "description": "Un, su, maya ve tuzla yoğrulan hamur, araya katı yağ konarak defalarca açılıp katlanır; üstü çizilip yumurta sarısı sürülür, taş fırında pişirilir. Dışı gevrek, içi kat kat ayrılan tuzlu bir çörektir; fırınlarda sabah kahvaltısı için yapılır.",
+      "ingredients": [
+        "Un",
+        "Su",
+        "Katı yağ",
+        "Yaş maya",
+        "Yumurta sarısı",
+        "Tuz"
+      ],
+      "whenEaten": "Günün her saatinde yenebilir, özellikle kahvaltı için tercih edilir.",
+      "howEaten": "Genellikle çayla, sıcak yenir.",
+      "variants": "Sadesinin yanında peynirlisi ve patateslisi de satılır.",
       "registration": {
         "no": 402,
         "date": "2018-12-26",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Pide fırınlarından alınır; 2019'da hemen her fırında satılıyordu.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "TRT Haber"
+        "TRT Haber",
+        "enuygun"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -404,12 +496,27 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Yaklaşık 800 yıllık geçmişi olduğu anlatılan bir düğün ve bayram yemeğidir.",
+      "priority": "mutlaka",
       "description": "Önceden haşlanıp didiklenen et, nohut ve Besni üzümüyle pişirilen, tereyağlı ve baharatlı pirinç pilavı. Divriği'de düğün ve bayram sofralarında yapılır; üzüm hoşafıyla verilir.",
+      "ingredients": [
+        "Pirinç",
+        "Kemiğinden ayrılmış haşlama et",
+        "Nohut",
+        "Kuru soğan",
+        "Besni üzümü",
+        "Tereyağı, baharat"
+      ],
+      "origin": "Selçuklu ve Mengücekli dönemlerinden beri özel günlerde yapıldığı anlatılır. Alatlı Pilav ve Muhaşerli Pilav adlarıyla da bilinir.",
+      "whenEaten": "Düğünlerde, bayram sabahlarında ve özel günlerde yapılır.",
+      "howEaten": "Kazan geniş bir tepsiye ters çevrilir; yanında üzüm hoşafı ve turşu verilir.",
+      "variants": "Kuzu, keçi, tavuk, hindi, geyik, bıldırcın ya da keklik etiyle yapılabilir.",
       "registration": {
         "no": 564,
         "date": "2020-10-09",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Lokantalarda çoğunlukla porsiyonla verilir; 2024'te Divriği'de bir lokanta bu pilavı sunuyordu.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -424,16 +531,29 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Taş fırında yaklaşık 16 saat pişer, sabahın erken saatlerinde sunulur.",
+      "priority": "vakit-varsa",
       "description": "Temizlenen kuzu ya da koyun kellesi ağzı kapatılmış tepside taş fırında saatlerce pişirilir. Özellikle soğuk havalarda sabah erken saatlerde, sıcak pide ya da lavaşla yenir. Coğrafi işaret tescilini 2026'da aldı.",
+      "ingredients": [
+        "Koyun ya da kuzu kellesi"
+      ],
+      "origin": "Tescil belgesi yaklaşık 200 yıllık bir üretim geçmişinden söz eder.",
+      "whenEaten": "Genellikle sabah kahvaltısında, ramazanda iftar ve sahurda da yenir.",
+      "howEaten": "İkiye bölünmüş ya da kemiğinden ayrılmış olarak, sıcak pide veya lavaş üstünde verilir; baharatı isteğe göre eklenir.",
+      "variants": "Kuzu ve koyun kellesi satılır.",
       "registration": {
         "no": 1818,
         "date": "2026-02-06",
+        "holder": "Sivas Ticaret Borsası",
+        "area": "Sivas ili",
         "group": "İşlenmiş ve işlenmemiş et ürünleri"
       },
+      "howToFind": "Sivas'ta servis genellikle sabah 05.00'ten sonra başlar; 11.00'e varmadan tükenebilir.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Haber Kenti",
-        "DHA"
+        "DHA",
+        "NTV"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -443,10 +563,24 @@
       "category": "yemek",
       "registered": false,
       "registrationType": null,
+      "hook": "Kırda kendiliğinden yetişen bir otla, bulgur ve et katılarak pişer.",
+      "priority": "vakit-varsa",
       "description": "Yörede kendiliğinden yetişen madımak otu ince kıyılıp soğanla, çoğunlukla bulgur katılarak pişirilir; geleneksel yapılışında pastırma ya da kavurma da eklenir.",
+      "ingredients": [
+        "Madımak otu",
+        "Bulgur",
+        "Et",
+        "Salça"
+      ],
+      "howEaten": "Üzerine tereyağı gezdirilerek servis edilir.",
+      "variants": "Madımak otundan çorba, haşlama ve kavurma da yapılır.",
+      "howToFind": "Otu nisandan itibaren çıkar, kent merkezindeki pazarlarda satılır.",
       "sources": [
         "yemek.com",
-        "İstiklal"
+        "İstiklal",
+        "Türkiye Gazetesi",
+        "Turna",
+        "enuygun"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -456,10 +590,26 @@
       "category": "yemek",
       "registered": false,
       "registrationType": null,
+      "hook": "İçi kıymalı ya da patatesli, üstü sarımsaklı yoğurtlu bir hamur işidir.",
+      "priority": "vakit-varsa",
       "description": "Açılan hamur parçalara kesilip içleri doldurulur, haşlanır; üzerine sarımsaklı yoğurt ve tereyağlı sos dökülür.",
+      "ingredients": [
+        "Un",
+        "Kıyma",
+        "Soğan",
+        "Tuz, karabiber",
+        "Sarımsaklı yoğurt",
+        "Tereyağı, kırmızı biber"
+      ],
+      "whenEaten": "Daha çok kışın yenir; konuk ağırlanırken ve aile bir araya geldiğinde de yapılır.",
+      "howEaten": "Haşlanır; üstüne sarımsaklı yoğurt, ardından kırmızı biberli kızgın tereyağı dökülür.",
+      "variants": "İçine patates, soğan ve baharat konanı da vardır; bazı tariflerde hamura yumurta girer.",
+      "howToFind": "Kalabalık aile sofralarında yapılır. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "yemek.com",
-        "İstiklal"
+        "İstiklal",
+        "Posta",
+        "enuygun"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -469,11 +619,28 @@
       "category": "corba",
       "registered": false,
       "registrationType": null,
+      "hook": "Bahar sütünden yapılıp kışa saklanan pişmiş yoğurtla kaynatılır.",
+      "priority": "vakit-varsa",
       "description": "Yoğurttan yapılan, yörede peskütan denen ürünle yarma buğday kullanılarak pişirilen yoğurtlu çorba.",
+      "ingredients": [
+        "Peskütan",
+        "Yarma",
+        "Yeşil mercimek",
+        "Kemikli et",
+        "Tereyağı, soğan",
+        "Kuru nane, tuz"
+      ],
+      "origin": "Adını içine katılan peskütandan alır; bu ürün yoğurdun pişirilmesiyle elde edilir.",
+      "whenEaten": "Sivas'ta özellikle kış aylarında içilir.",
+      "howEaten": "Üzerine soğanlı ve naneli tereyağı dökülür.",
+      "howToFind": "Evlerde ve bazı lokantalarda hazırlanır.",
       "sources": [
         "yemek.com",
         "İstiklal",
-        "goturkiye.com"
+        "goturkiye.com",
+        "enuygun",
+        "Turna",
+        "Sabah"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -483,16 +650,30 @@
       "category": "kiler",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Haşlanan pancar sapı, sarımsaklı ve pul biberli tuzlu suda bekletilir.",
+      "priority": "vakit-varsa",
       "description": "Pancar bitkisinin saplarından kurulan, Sivas'a özgü turşu; köfte gibi et yemeklerinin yanında yenir. Gitmeden bakılmalı.",
+      "ingredients": [
+        "Pancar sapı",
+        "Sarımsak",
+        "Pul biber",
+        "Tuz",
+        "Su"
+      ],
+      "whenEaten": "Genellikle kış aylarında yenir.",
+      "howEaten": "Tek başına ya da çeşitli yemeklerin yanında yenir.",
       "registration": {
         "no": 492,
         "date": "2020-03-12",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "2017'de Ulaş'ın Ekincioğlu köyünde bir üretici kargoyla da satıyordu; sürüp sürmediği önceden sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "NTV",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Karar",
+        "enuygun"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -502,17 +683,31 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Tecer Dağı çevresinde otlayan sığırların sırt etinden yapılır: et bir gün önceden yöreye özgü sosla dinlendirilir, ince yapraklar hâlinde şişe dizilip yavaşça dönerek pişirilir. Gitmeden bakılmalı.",
+      "hook": "Dana eti sabaha kadar sütlü, soğanlı ve baharatlı terbiyede bekler.",
+      "priority": "vakit-varsa",
+      "description": "Tecer Dağı çevresinde otlayan sığırların etinden, genellikle butundan yapılır; koyun kuyruk yağı da kullanılır. Et bir gün önceden yöreye özgü sosla dinlendirilir, ince yapraklar hâlinde şişe dizilip yavaşça dönerek pişirilir. Gitmeden bakılmalı.",
+      "ingredients": [
+        "Dana eti",
+        "Koyun kuyruk yağı",
+        "İnek sütü",
+        "Soğan",
+        "Karabiber, yenibahar, kimyon",
+        "Zeytinyağı, tuz"
+      ],
+      "howEaten": "İnce dilimlenir; pirinç ya da bulgur pilavı, pide, lavaş ve garnitürle verilebilir.",
       "registration": {
         "no": 503,
         "date": "2020-07-14",
+        "holder": "Ulaş Kaymakamlığı",
+        "area": "Sivas ili Ulaş ilçesi",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Ekonomist"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "58-gemerek-gilaburusu",
@@ -520,12 +715,23 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Başta acı olan meyvesi, bir ay tuzlu suda bekleyince acılığını yitirir.",
+      "priority": "meraklisina",
       "description": "Gemerek'te yaklaşık 1.200 metrede yetişen gilaburunun nohut iriliğindeki kırmızı meyvesi; ekim-aralıkta elle toplanır. Taze meyve acı olduğundan bir ay kadar tuzlu suda bekletilir, sonra sıkılıp suyla seyreltilerek içilir. Gitmeden bakılmalı.",
+      "howEaten": "Sıkılan suyu suyla seyreltilir, isteğe göre tatlandırılır; yapıldığı gün içilmesi önerilir.",
+      "months": [
+        10,
+        11,
+        12
+      ],
       "registration": {
         "no": 241,
         "date": "2017-11-23",
+        "holder": "T.C. Gemerek Kaymakamlığı",
+        "area": "Sivas ili Gemerek ilçesi",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Ekim ile aralık arasında toplanır. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -538,12 +744,21 @@
       "category": "kiler",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "1.200-1.400 metrede yetişen beyaz duttan yapılır.",
+      "priority": "meraklisina",
       "description": "Gürün'ün beyaz dutundan katkısız yapılır: dut sıkılır, suyu bakır kazanda köpüğü alınarak kaynatılır, tepsilerde birkaç gün güneşte koyulaştırılıp süzülür. Koyu kahverengidir. Gitmeden bakılmalı.",
+      "ingredients": [
+        "Beyaz dut"
+      ],
+      "variants": "Pekmez iki yolla üretilir: dut ya haşlanır ya da haşlanmadan kullanılır.",
       "registration": {
         "no": 906,
         "date": "2021-09-30",
+        "holder": "Gürün Kaymakamlığı",
+        "area": "Sivas ili Gürün ilçesi",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Dutu haziran başından ağustos sonuna kadar toplanır. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -551,5 +766,70 @@
       "verifiedOn": "2026-12-21"
     }
   ],
-  "venues": []
+  "venues": [],
+  "buys": [
+    {
+      "id": "58-sivas-kemik-taragi",
+      "name": "Sivas Kemik Tarağı",
+      "kind": "el-sanati",
+      "hook": "Boynuzdan yapılır; saç, sakal ve bıyık için ayrı biçimleri vardır.",
+      "description": "Genellikle tosun, öküz, manda ya da koç boynuzu kurutulur, meşe kömürü ateşinde yumuşatılıp preslenir; dişleri açılıp parlatılır. Haziran 2026'da Sivas Olgunlaşma Enstitüsü'nde de boynuzdan tarak ve takı yapılıyordu.",
+      "registration": {
+        "no": 1358,
+        "date": "2023-05-17",
+        "holder": "Sivas İl Kültür ve Turizm Müdürlüğü",
+        "area": "Sivas ili",
+        "group": "Halılar, kilimler ve dokumalar dışında kalan el sanatı ürünleri"
+      },
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Posta"
+      ],
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "58-sarkisla-kilimi",
+      "name": "Şarkışla Kilimi",
+      "kind": "el-sanati",
+      "hook": "Al, mavi, yeşil, kara ve turuncu yün iplikle, kirkitle elde dokunur.",
+      "description": "Bütün ipleri ince yündür. Ahşap ya da metal tezgâhta dokunur; düz dokuma ve cicim teknikleri kullanılır. Eli belinde, koçboynuzu ve kurtağzı motiflerinden bazılarıdır. 2021'de ilçedeki kurslarda öğretiliyor, sipariş üzerine dokunuyordu.",
+      "registration": {
+        "no": 470,
+        "date": "2019-11-12",
+        "holder": "Şarkışla Kaymakamlığı",
+        "area": "Sivas ili Şarkışla ilçesi",
+        "group": "Halılar ve kilimler"
+      },
+      "whereToBuy": [
+        {
+          "name": "Şarkışla Halk Eğitimi Merkezi",
+          "kind": "uretici",
+          "district": "Şarkışla",
+          "note": "2021'de siparişle dokunuyordu; önceden sorulmalı."
+        }
+      ],
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "İstiklal"
+      ],
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "58-sivas-bicagi",
+      "name": "Sivas Bıçağı",
+      "kind": "el-sanati",
+      "hook": "Sapında ahşap, boynuz ya da metal alaşımı kullanılır.",
+      "description": "Kentte bıçak yapımı Osmanlı dönemine uzanır; üretim daha çok atölyelerde el işçiliğiyle yürür. Mesleği yaklaşık 150 yıldır sürdüren bir aile, Eylül 2026'da artık daha çok alıp sattığını söylüyordu.",
+      "registration": {
+        "no": 401,
+        "date": "2018-12-26"
+      },
+      "sources": [
+        "Küre Ansiklopedi",
+        "Gazete Vatan",
+        "Sivas İl Kültür ve Turizm Müdürlüğü"
+      ],
+      "verifiedOn": "2026-12-25"
+    }
+  ]
 }

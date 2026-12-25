@@ -1,8 +1,10 @@
 {
   "schemaVersion": 2,
   "province": 26,
-  "updatedOn": "2026-12-24",
-  "contentLevel": 1,
+  "updatedOn": "2026-12-25",
+  "contentLevel": 2,
+  "tagline": "Odunpazarı'nın cumbalı evleri, Frig anıtları, çiböreği ve lületaşıyla bilinir.",
+  "intro": "Eskişehir'de geziye başlamak için iyi bir yer, cumbalı evleriyle Odunpazarı'dır; çağdaş sanat müzesi de bu dokunun içindedir. Tepebaşı'nda Sazova Parkı ve ilk yerli otomobil Devrim'in müzesi vardır. Han'da Friglerin kaya cephesi Yazılıkaya, Sivrihisar'da Pessinus görülür. Sofrada Kırım Tatarlarından gelen çibörek ile balaban kebap, tatlıda met helvası öne çıkar. Lületaşından pipo ve takı yapılır.",
   "whenToGo": "Mayıs, haziran, temmuz, eylül ve ekim gezmek için ılımandır. Ağustos sıcak, kış soğuk geçer.",
   "bestMonths": [
     5,
@@ -16,9 +18,11 @@
       "id": "26-odunpazari-evleri",
       "name": "Odunpazarı Evleri",
       "district": "Odunpazarı",
-      "kind": "tarihi-alan",
+      "kind": "koy",
       "lat": 39.76511,
       "lon": 30.52422,
+      "hook": "Sokaklarının arasındaki Atlıhan'da lületaşından pipo, tespih ve takı satılır.",
+      "priority": "mutlaka",
       "why": "Şehrin güneyindeki tepelerde cumbalı, çıkmalı Osmanlı evlerinin dar sokaklarla dizildiği tarihi ve kentsel sit alanı. Belediyenin projesiyle 30 sokakta yaklaşık 300 ev onarıldı ya da aslına uygun yeniden yapıldı; bölge 2012'den beri UNESCO geçici listesinde.",
       "ids": {
         "osm": "node/5298913021"
@@ -27,7 +31,8 @@
         "Eskişehir İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
         "Euronews",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Net26"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -38,7 +43,9 @@
       "kind": "cami",
       "lat": 39.76306,
       "lon": 30.52577,
-      "why": "Vezir Çoban Mustafa Paşa'nın yaptırdığı, 1517-1525 arasında tamamlanan külliye; adını kurşun kaplı kubbesinden alır. Mimarının Acem Ali olduğu düşünülür. Medresesinde Lületaşı Müzesi, kervansarayında sıcak cam atölyesi bulunur.",
+      "hook": "Cami, medrese ve kervansaray bir arada görülür.",
+      "priority": "vakit-varsa",
+      "why": "Vezir Çoban Mustafa Paşa'nın 1517-1525 arasında yaptırdığı külliye; adını kurşun kaplı kubbesinden alır. Mimarının Acem Ali olduğu düşünülür. Medresesinde Lületaşı Müzesi, kervansarayında cam atölyesi vardır; Kasım 2026'da ikisinin de kapalı olduğu haber oldu, gitmeden bakılmalı.",
       "ids": {
         "osm": "way/308879113",
         "wikidata": "Q135684406"
@@ -47,9 +54,10 @@
         "Eskişehir İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
         "Euronews",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Net26"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "26-odunpazari-modern-muze",
@@ -58,12 +66,15 @@
       "kind": "muze",
       "lat": 39.76485,
       "lon": 30.52251,
+      "hook": "Türkiye'de okuyan öğrenciler çarşamba günleri kimlikleriyle ücretsiz girer.",
+      "priority": "vakit-varsa",
       "why": "Koleksiyoner Erol Tabanca'nın kurduğu, Kengo Kuma'nın ahşap taşıyıcı sistemle tasarladığı çağdaş sanat müzesi; 8 Eylül 2019'da açıldı. Koleksiyondan seçkiler ve dönemsel sergiler gösterilir; pazartesi kapalı.",
       "sources": [
         "Eskişehir İl Kültür ve Turizm Müdürlüğü",
         "Bianet",
         "Euronews",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Anadolu Gazetesi"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -74,6 +85,8 @@
       "kind": "muze",
       "lat": 39.76578,
       "lon": 30.51321,
+      "hook": "Pessinus'u ve Yazılıkaya'yı gezenler, oralardan çıkan eserleri burada görür.",
+      "priority": "vakit-varsa",
       "why": "Binası ETİ şirketince yaptırılıp Bakanlığa bırakılan, 28 Mayıs 2011'de açılan arkeoloji müzesi. 20 binden fazla envanterli eserin yaklaşık 2.000'i sergide; Pessinus, Yazılıkaya, Şarhöyük ve Demircihöyük buluntuları dönem sırasıyla dizilir.",
       "fee": "ucretli",
       "museumCard": true,
@@ -95,12 +108,17 @@
       "kind": "park",
       "lat": 39.76521,
       "lon": 30.47151,
+      "hook": "Park her gün açıktır; şato, akvaryum ve hayvanat bahçesi genellikle pazartesi kapanır.",
+      "priority": "mutlaka",
       "why": "Büyükşehir belediyesinin 2008'de açtığı, yaklaşık 400 dönümlük park. Masal Şatosu, yapay göldeki korsan gemisi, 2010'da yapılan Japon Bahçesi, hayvanat bahçesi ve tarihi yapıların küçük ölçekli kopyalarını gösteren Esminyatürk aynı alanda.",
+      "duration": "yarim-gun",
+      "kids": "uygun",
       "sources": [
         "Eskişehir İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
         "Euronews",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "BH Geziyor"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -111,12 +129,15 @@
       "kind": "muze",
       "lat": 39.77452,
       "lon": 30.50235,
+      "hook": "Haftanın altı günü ücretsiz gezilir; bahçesinde Karakurt lokomotifi de sergilenir.",
+      "priority": "vakit-varsa",
       "why": "Türkiye'de tasarlanıp yapılan ilk otomobil Devrim'in hikâyesini anlatan müze. 1961'de yaklaşık 130 günde Eskişehir'deki demiryolu fabrikasında dört örnek yapıldı, biri 29 Ekim 1961'de Ankara'da gösterildi; ayakta kalan araç burada. Pazartesi kapalı.",
       "sources": [
         "Eskişehir İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
         "Euronews",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "eskisehir.net"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -127,6 +148,8 @@
       "kind": "tarihi-alan",
       "lat": 39.20012,
       "lon": 30.71346,
+      "hook": "Dağlık Frigya'daki dinî merkezlerin en büyüğü sayılır.",
+      "priority": "mutlaka",
       "why": "Yazılıkaya köyü yanındaki tüf düzlükte, Frig ana tanrıçası Matar'a adanmış açık hava kült alanı. 17 m yüksekliğindeki oyma cephede Midas adını anan Frig yazıtı var; anıtların MÖ 8.-6. yüzyıllardan olduğu düşünülüyor. Giriş ücretsiz.",
       "fee": "ucretsiz",
       "ids": {
@@ -138,7 +161,8 @@
         "Türkiye Müzeleri",
         "OpenStreetMap",
         "Wikidata",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "HaberPort"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -149,11 +173,14 @@
       "kind": "tarihi-alan",
       "lat": 39.1597,
       "lon": 30.85989,
+      "hook": "Girişi ücretsizdir; yola çıkmadan saatleri Han Belediyesi'ne sormak iyi olur.",
+      "priority": "meraklisina",
       "why": "Han ilçe merkezinin altında kayaya oyulmuş, koridorlarla bağlı çok katlı galeriler, tahıl depoları ve rozet motifli mezar odalarından oluşan yeraltı yerleşimi; Roma ve Bizans dönemine bağlanır, çalışmalar 1992'de başladı. Ziyaret düzeni gitmeden bakılmalı.",
       "sources": [
         "Eskişehir İl Kültür ve Turizm Müdürlüğü",
         "Küre Ansiklopedi",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Anadolu Gazetesi"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -164,12 +191,15 @@
       "kind": "turbe",
       "lat": 39.44213,
       "lon": 30.69485,
+      "hook": "Bir tepenin yamacında türbe, dergâh, medrese ve imaret bir arada durur.",
+      "priority": "vakit-varsa",
       "why": "Seyitgazi'de tepe yamacına kurulu külliye; türbe ve 1207-1208 tarihli cami Selçuklu döneminde Ümmühan Hatun'un girişimiyle yapıldı, medrese, aşevi ve tekke Osmanlı'da eklendi. Ana türbede 5,5 m uzunluğunda sanduka var; Bektaşilerin önemli merkeziydi.",
       "sources": [
         "Eskişehir İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Net26"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -180,7 +210,9 @@
       "kind": "cami",
       "lat": 39.45092,
       "lon": 31.5374,
-      "why": "Düz ahşap tavanını 67 ahşap direğin taşıdığı 13. yüzyıl Selçuklu camisi; direklerin bir kısmı oyma ve boyalı, bazılarında Bizans başlıkları kullanılmış. 2023'te Anadolu'nun ahşap direkli Orta Çağ camileriyle birlikte UNESCO Dünya Mirası Listesi'ne girdi.",
+      "hook": "30 Mart 2026'da kapatıldı; Kasım 2026'da da restorasyon nedeniyle ziyarete kapalıydı.",
+      "priority": "vakit-varsa",
+      "why": "Düz ahşap tavanını 67 ahşap direğin taşıdığı 13. yüzyıl Selçuklu camisi; direklerin bir kısmı oyma ve boyalı, bazılarında Bizans başlıkları var. 2023'te benzer camilerle birlikte UNESCO Dünya Mirası Listesi'ne girdi. 30 Mart 2026'dan beri onarım için kapalı; gitmeden bakılmalı.",
       "ids": {
         "osm": "way/633321040",
         "wikidata": "Q31188753"
@@ -188,9 +220,11 @@
       "sources": [
         "Eskişehir İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "eskisehir.net",
+        "Para Dergisi"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "26-pessinus",
@@ -199,6 +233,8 @@
       "kind": "tarihi-alan",
       "lat": 39.33149,
       "lon": 31.58297,
+      "hook": "Her gün gezilebilen bir Frig kutsal alanıdır.",
+      "priority": "meraklisina",
       "why": "Sivrihisar'ın yaklaşık 13 km güneyinde, bugünkü Ballıhisar köyünün yerindeki antik kent; Frig ana tanrıçası Kybele'nin başlıca kült merkeziydi. Kazılar 1967'de başladı; taş buluntular 1988'de kurulan açık hava müzesinde, giriş ücretsiz.",
       "fee": "ucretsiz",
       "ids": {
@@ -208,7 +244,8 @@
         "Eskişehir İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
         "OpenStreetMap",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Anadolu Gazetesi"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -219,11 +256,14 @@
       "kind": "doga",
       "lat": 39.19305,
       "lon": 31.61286,
+      "hook": "Göletleri ve sulak çayırları Sakarya Nehri'nin taşkınlarıyla oluşur.",
+      "priority": "meraklisina",
       "why": "Sivrihisar'ın güneyinde Sakarya Nehri boyunca yaklaşık 1.470 hektarlık sazlık ve küçük göllerden oluşan sulak alan; 203 kuş türü kaydedildi, göç eden kuşların mola yeri. 2005'ten beri yaban hayatı geliştirme sahası. Ulaşım gitmeden bakılmalı.",
       "sources": [
         "Eskişehir İl Kültür ve Turizm Müdürlüğü",
         "Küre Ansiklopedi",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "eskisehir.net"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -234,11 +274,14 @@
       "kind": "turbe",
       "lat": 39.71122,
       "lon": 31.48637,
+      "hook": "Türbe ile içinde müze bulunan kültür evi aynı gezide görülür.",
+      "priority": "meraklisina",
       "why": "Yunusemre mahallesinde, Yunus Emre'ye ait kabul edilen mezarın üstünde 1949'da yapılan sekiz sütunlu açık türbe; eski türbe işgal yıllarında yıkılmıştı. Yanındaki kültür evinde 1974'ten beri müze var; giriş ücretsiz.",
       "sources": [
         "Eskişehir İl Kültür ve Turizm Müdürlüğü",
         "NTV",
-        "Wikidata"
+        "Wikidata",
+        "haberler.com (İHA)"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -249,11 +292,14 @@
       "kind": "muze",
       "lat": 39.81472,
       "lon": 30.14389,
+      "hook": "Savaşta karargâh olan evde dönemin belgeleri ve eşyaları görülür.",
+      "priority": "meraklisina",
       "why": "İsmet Paşa'nın Ocak ve Mart 1921'deki İnönü muharebelerinde karargâh olarak kullandığı iki katlı, cumbalı ev; 2001'de müze olarak açıldı. Savaş fotoğrafları, komutan yazışmaları, silah ve üniformalar sergilenir; giriş ücretsiz.",
       "sources": [
         "Eskişehir İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
-        "Wikidata"
+        "Wikidata",
+        "Haberes"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -264,6 +310,8 @@
       "kind": "doga",
       "lat": 39.35147,
       "lon": 31.05708,
+      "hook": "Göletinde bir dönem gezi tekneleri yüzerdi; çevresi mesire alanıdır.",
+      "priority": "vakit-varsa",
       "why": "Çifteler'in yaklaşık 3 km dışında, Sakarya Nehri'ni besleyen yeraltı kaynaklarının çıktığı yer; suyu yıl boyu 19-20 °C, balık üretme istasyonu ve mesire alanı var. Gölet 2024 yazında kurudu, DSİ'nin onarımıyla yeniden doldu; gitmeden bakılmalı.",
       "ids": {
         "osm": "way/380921315"
@@ -283,7 +331,19 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Kıyması hamura pişirilmeden konur; börek çatalsız, elle yenir.",
+      "priority": "mutlaka",
       "description": "İnce açılmış hamura soğanlı, karabiberli kıyma konup yarım ay biçiminde kapatılan ve kızgın ayçiçek yağında yarım dakikadan kısa kızartılan börek; beşli porsiyonla sıcak yenir. Kırım Tatar mutfağından gelir; 2012'de tescillendi.",
+      "ingredients": [
+        "Un",
+        "Yağsız kıyma",
+        "Haşlanmış soğan",
+        "Karabiber, tuz",
+        "Su",
+        "Ayçiçek yağı"
+      ],
+      "howEaten": "Sıcak sunulur; geleneksel olarak çatal ve bıçak kullanılmadan elle yenir.",
+      "variants": "Kıymalısının yanında peynirlisi de yapılır.",
       "registration": {
         "no": 163,
         "date": "2012-11-26",
@@ -292,7 +352,9 @@
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "Euronews"
+        "Euronews",
+        "Müthiş Yerler",
+        "yemek.com"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -302,10 +364,25 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Et suyuna batırılmış küp pide üstüne salçalı sos ve yoğurt, onun üstüne ızgara köfte dizilip kızgın tereyağı gezdirilen yemek. Adı Tatarcada 'iri, bol' anlamındaki 'balaban'dan gelir; 1930'larda Kırım göçmeni bir köfteciyle yayıldı. Aralık 2026'da tescillendi.",
+      "hook": "Pidesini yumuşatan su, ilikli kemiklerin yaklaşık 5 saat kaynamasıyla elde edilir.",
+      "priority": "vakit-varsa",
+      "description": "Et suyuna batırılmış küp pide üstüne salçalı sos ve yoğurt, onun üstüne ızgara şiş et ya da köfte dizilip kızgın tereyağı gezdirilen yemek. Adı Tatarcada 'iri, bol' anlamındaki 'balaban'dan gelir; 1960'lardan başlayarak Taşbaşı Çarşısı'nda yaygınlaştı. Aralık 2026'da tescillendi.",
+      "ingredients": [
+        "Dana şiş eti ya da köfte",
+        "Tırnak pide",
+        "Yoğurt",
+        "Domates ya da biber salçası",
+        "Tereyağı",
+        "İlikli kemik suyu"
+      ],
+      "origin": "Eskişehir'deki Kırım Tatarlarının yemek geleneğine bağlanır; 1960'lardan başlayarak Taşbaşı Çarşısı'ndaki dükkânlarda yaygınlaştı.",
+      "howEaten": "Yanında közlenmiş domates ve biberle sunulur.",
+      "variants": "Yalnız şiş et, yalnız köfte ya da ikisi karışık olarak hazırlanır.",
       "registration": {
         "no": 1928,
         "date": "2026-12-07",
+        "holder": "Eskişehir Ticaret Borsası",
+        "area": "Eskişehir ili.",
         "group": "Yemekler ve çorbalar"
       },
       "sources": [
@@ -313,7 +390,7 @@
         "Küre Ansiklopedi",
         "Euronews"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "26-eskisehir-met-helvasi",
@@ -321,7 +398,19 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Uzun kış gecelerinin tatlısı sayılır; oda sıcaklığında yaklaşık 3 ay dayanır.",
+      "priority": "mutlaka",
       "description": "Saatlerce yağda kavrulan un ile kaynatılıp beyazlatılan şekerin birkaç kişi tarafından çekilip katlanarak tel tel hâle getirildiği, pişmaniyeye benzeyen helva; parmak boyunda kesilir. Adını sopa ve aşık kemiğiyle oynanan met oyunundan alır. 2017'de tescillendi.",
+      "ingredients": [
+        "Un",
+        "Ayçiçek yağı",
+        "Toz şeker",
+        "Su",
+        "Sitrik asit"
+      ],
+      "origin": "Anlatılana göre met oyununda yenilen taraf helva çeker, bu da zamanla gelenek olur.",
+      "whenEaten": "Özellikle uzun kış gecelerinde yenir.",
+      "variants": "Kakaolusu da yapılır.",
       "registration": {
         "no": 250,
         "date": "2017-11-30",
@@ -330,7 +419,8 @@
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "Eskişehir İl Kültür ve Turizm Müdürlüğü"
+        "Eskişehir İl Kültür ve Turizm Müdürlüğü",
+        "İstikbal Gazetesi"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -340,16 +430,32 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Meşe odunuyla yanan taş fırından çıkar; kentin hamam kültüründe de yeri vardır.",
+      "priority": "vakit-varsa",
       "description": "İki şerit hamurun burulup halka yapıldığı, fırına girmeden önce sıcak, sulandırılmış incir pekmezine batırılıp susamlanan simit; odun ateşli taş fırında pişer. İncir pekmezi ve burgulu biçimi onu öteki simitlerden ayırır. 2022'de tescillendi.",
+      "ingredients": [
+        "Buğday unu",
+        "Su",
+        "Maya",
+        "Tuz",
+        "İncir pekmezi",
+        "Susam"
+      ],
+      "origin": "Tescil belgesi onu Eskişehir'in mutfak ve hamam kültürünün parçası sayar. Odunpazarı simidi adıyla da bilinir.",
       "registration": {
         "no": 1058,
         "date": "2022-04-04",
+        "holder": "Eskişehir Ticaret Odası",
+        "area": "Eskişehir ili.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Odunpazarı'ndaki yüz yıllık simit fırınlarında pişer; kente gelenler paketletip götürür.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "Eskişehir İl Kültür ve Turizm Müdürlüğü"
+        "Eskişehir İl Kültür ve Turizm Müdürlüğü",
+        "eskisehirhaber.com",
+        "Türkiye Turizm Ansiklopedisi"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -359,16 +465,33 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Misafire, bayrama ve düğüne hazırlanır; üstüne sos dökülmez.",
+      "priority": "vakit-varsa",
       "description": "Kıyma, bulgurla dövme karışımı ve salçayla yoğrulan iç harcın ince damarlı kepen lahanası yapraklarına üçgen biçiminde sarıldığı dolma; pişirme suyuna bir şey katılmaz, yoğurtsuz sunulur. Bayram ve düğün sofralarının yemeği; 2022'de tescillendi.",
+      "ingredients": [
+        "Dana kıyma",
+        "İnce dene",
+        "Domates salçası",
+        "Kırmızı pul biber",
+        "Tuz",
+        "Kelem (lahana) yaprağı"
+      ],
+      "whenEaten": "Misafir geldiğinde, bayram ve düğün gibi özel günlerde sofraya konur.",
+      "howEaten": "Piştikten sonra 15 dakika dinlendirilir; yoğurt ya da salçalı sos eklenmeden sunulur.",
+      "variants": "Yaprağın tazesi, kurutulmuşu ya da dondurulmuşu kullanılır; kurutulmuşu daha uzun pişer.",
       "registration": {
         "no": 1189,
         "date": "2022-08-04",
+        "holder": "Sivrihisar Belediyesi",
+        "area": "Eskişehir ili Sivrihisar ilçesi.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "2015 tarihli bir gezi yazısına göre Eskişehir'de sulu yemek yapan lokantalarla esnaf lokantalarında bulunur.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "goturkiye.com"
+        "goturkiye.com",
+        "etstur Let's Go"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -378,17 +501,38 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Şerbetsiz de yenir; hamuru açılmadan önce serin yerde 8 saat dinlenir.",
+      "priority": "vakit-varsa",
       "description": "Yoğurt, yumurta ve zeytinyağıyla yoğrulan hamurun yirmi kat ince yaprak hâlinde küçük karelere kesilip ortasına ceviz konarak üçgen (muska) biçiminde katlandığı baklava; tereyağıyla fırınlanır, soğuyunca şerbetlenir. 2018'de tescillendi.",
+      "ingredients": [
+        "Yoğurtlu, yumurtalı hamur",
+        "Zeytinyağı",
+        "Ceviz",
+        "Tereyağı",
+        "Şerbet"
+      ],
+      "howEaten": "Şerbetli ya da şerbetsiz yenir.",
       "registration": {
         "no": 381,
         "date": "2018-09-05",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "whereToBuy": [
+        {
+          "name": "Yalınkat Kadın Girişimi Kooperatifi",
+          "kind": "uretici",
+          "district": "Sivrihisar",
+          "note": "Yerinde satar, kargoyla da gönderir (Eylül 2025 haberi)."
+        }
+      ],
+      "howToFind": "2015 tarihli bir gezi yazısına göre Sivrihisar'daki ve Eskişehir'deki tatlı dükkânlarında da bulunur.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "CNN Türk (AA)",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Anadolu Gazetesi",
+        "etstur Let's Go"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -398,19 +542,36 @@
       "category": "et-balik",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Adını dana etinin el aletleriyle dövülerek kıymaya çevrilmesinden alan sucuk; sarımsak, kimyon ve çemenle iki aşamada dinlendirilip doğal bağırsağa doldurulur, sakızımsı dokusuyla bilinir. 2020'de tescillendi.",
+      "hook": "Kıştan önceki “etlik zamanı”nda hazırlanır, 5-10 günde olgunlaşır.",
+      "priority": "vakit-varsa",
+      "description": "Adını dana etinin el aletleriyle dövülerek kıymaya çevrilmesinden alan sucuk. Tescil belgesindeki tarifte et kıyma makinesinden geçirilir; sarımsak, kimyon ve çemenle iki aşamada dinlendirilip doğal bağırsağa doldurulur, sakızımsı dokusuyla bilinir. 2020'de tescillendi.",
+      "ingredients": [
+        "Dana eti, dana iç yağı",
+        "Sarımsak",
+        "Acı ve tatlı kırmızı biber",
+        "Kimyon, çemen otu",
+        "Yenibahar, karabiber, tuz",
+        "Sodyum nitrit"
+      ],
+      "origin": "Yörede “etlik zamanı” denen, kurban bayramı sonrasındaki ve kış öncesindeki günlerde hazırlanır; tarifi kuşaktan kuşağa aktarılır.",
+      "howEaten": "Ocak 2024'te Sivrihisar'daki festivalde ızgarada pişirildi, sac tavada sucuklu yumurtası yapıldı.",
       "registration": {
         "no": 578,
         "date": "2020-10-26",
+        "holder": "Sivrihisar Belediyesi",
+        "area": "Eskişehir ili Sivrihisar ilçesi.",
         "group": "İşlenmiş ve işlenmemiş et ürünleri"
       },
+      "howToFind": "Bir yerel gazete 2025'te Eskişehir Çarşısı'ndan alınıp eve götürülmesini önerir.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "CNN Türk (AA)",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Haber7",
+        "Anadolu Gazetesi"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "26-sivrihisar-hosmerim-tatlisi",
@@ -418,18 +579,66 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Yalnızca kaymak ve unun kısık ateşte kavrulup tepsiye yayıldığı, kızarmadan dilimlenip fırında altı üstü pembeleşene dek pişirilen tatlı; şerbet, pekmez ya da balla ılık yenir. Süt katılmaması aynı adlı tatlılardan ayırır. 2020'de tescillendi.",
+      "hook": "Yemeğin hemen ardından taze kavrulur; bayram sabahlarının da ikramıdır.",
+      "priority": "vakit-varsa",
+      "description": "Krema (kaymak), un ve bir tutam tuzun tavada kavrulup iki yüzü kabuk tutana dek pişirildiği tatlı; sıcak sunulur, üstüne üzüm pekmezi dökülür. Süt katılmaması aynı adlı tatlılardan ayırır. 2020'de tescillendi.",
+      "ingredients": [
+        "Tam yağlı krema",
+        "Un",
+        "Tuz",
+        "Üzüm pekmezi"
+      ],
+      "whenEaten": "Yemeğin hemen ardından yenir; bayram sabahlarında aile büyüklerinin evinde de ikram edilir.",
+      "howEaten": "Sıcakken dörde kesilir, üzerine üzüm pekmezi dökülerek sunulur.",
+      "variants": "İsteğe göre şerbetsiz, şerbetli veya süt reçeliyle yenir.",
       "registration": {
         "no": 547,
         "date": "2020-09-28",
+        "holder": "Sivrihisar Belediyesi",
+        "area": "Eskişehir ili Sivrihisar ilçesi.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "CNN Türk (AA)",
         "goturkiye.com"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "26-sivrihisar-arabasi",
+      "name": "Sivrihisar Arabaşı",
+      "category": "corba",
+      "registered": true,
+      "registrationType": "mahreç",
+      "hook": "Kış gecelerinde, yatmadan hemen önce ısınmak için içilir.",
+      "priority": "vakit-varsa",
+      "description": "Un, su ve tuzla pişirilen hamurun tepsiye yayılıp baklava biçiminde kesildiği, ortasına tavuk, horoz ya da hindi suyuyla yapılan etsiz çorbanın konduğu yemek. Suyu berrak ve altın sarısıdır; kurutulmuş acı biber ve limon suyu katılır. 2022'de tescillendi.",
+      "ingredients": [
+        "Buğday unu",
+        "Tavuk, horoz ya da hindi",
+        "Su",
+        "Tuz",
+        "Limon suyu",
+        "Kurutulmuş acı biber"
+      ],
+      "origin": "Tescil belgesine göre “arabaşı” sözü, uyku saatine az kalan vakti anlatır.",
+      "whenEaten": "Daha çok kış aylarında, yatmadan hemen önce yenir.",
+      "howEaten": "Hamur dilimleri tepsinin kenarına dizilir, ortadaki kâsede çorba sıcak sunulur.",
+      "registration": {
+        "no": 1033,
+        "date": "2022-02-21",
+        "holder": "Sivrihisar Belediyesi",
+        "area": "Eskişehir ili Sivrihisar ilçesi.",
+        "group": "Yemekler ve çorbalar"
+      },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Eskişehir Haber"
+      ],
+      "verifiedOn": "2026-12-25"
     }
   ],
   "venues": [
@@ -437,30 +646,37 @@
       "id": "26-abdusselam-balaban-kebap",
       "name": "Abdüsselam Balaban Kebap Salonu",
       "district": "Odunpazarı",
-      "address": "Şehir merkezi, Odunpazarı",
+      "address": "Belediye Sokak No:13, Odunpazarı",
       "lat": 39.77184,
       "lon": 30.51959,
+      "role": "yeme-icme",
+      "hook": "Bir yerel gazete, kemik suyuyla hazırlanan kebabı için burayı önerir.",
       "foods": [
         "26-eskisehir-balaban-kebap"
       ],
-      "why": "Kırım göçmeni Abdüsselam Soyarık'ın 1938'de kardeşiyle açtığı dükkândan gelen, aileden yürüyen balaban kebapçısı; yemeğin adını müşterilerin 'balaban olsun' isteğine bağlayan anlatı bu tezgâha dayanır. 2025 ve 2026 tarihli yemek rehberlerinde anılıyor.",
+      "why": "Kırım göçmeni kurucusunun 1938'de kardeşiyle açtığı dükkândan gelen, aileden yürüyen balaban kebapçısı; yemeğin adını müşterilerin 'balaban olsun' isteğine bağlayan anlatı bu tezgâha dayanır. 2025 ve 2026 tarihli yemek rehberlerinde anılıyor.",
       "ids": {
         "osm": "node/13283330001"
       },
       "sources": [
         "Oggusto",
         "YouTube: İlker Ayrık",
-        "Küre Ansiklopedi"
+        "Küre Ansiklopedi",
+        "Milli İrade",
+        "Anadolu Gazetesi",
+        "Biz Evde Yokuz"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "26-papagan-cigborek",
       "name": "Papağan Çiğbörek",
       "district": "Odunpazarı",
-      "address": "Şehir merkezi, Odunpazarı (iki şube)",
+      "address": "Köprübaşı Caddesi, Yalbı Sokak No:5; Değirmen Sokak No:12, Odunpazarı",
       "lat": 39.77498,
       "lon": 30.51891,
+      "role": "yeme-icme",
+      "hook": "Kentin en bilinen çibörek adreslerinden biri olarak anılır.",
       "foods": [
         "26-eskisehir-cigboregi"
       ],
@@ -471,48 +687,122 @@
       "sources": [
         "Oggusto",
         "YouTube: İlker Ayrık",
-        "Yemek.com"
+        "Yemek.com",
+        "Anadolu Gazetesi",
+        "Milli İrade"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "26-taninmis-helvaci",
       "name": "Tanınmış Helvacı",
       "district": "Odunpazarı",
-      "address": "Şehir merkezi, Odunpazarı",
+      "address": "Değirmen Sokak No:34/B, Odunpazarı",
       "lat": 39.77362,
       "lon": 30.52067,
+      "role": "satis",
+      "founded": 1875,
+      "hook": "Met helvasının yanında haşhaş ezmesi ve yaz helvaları da satılır.",
       "foods": [
         "26-eskisehir-met-helvasi"
       ],
-      "why": "Kökü 1875'e uzanan helvacı; met helvasının yanında kürek helvası ve lokum satar. 2024-2026 arasındaki yemek bölümlerinde met helvası için gidilen adres. Noktanın ana dükkân mı şube mi olduğu gitmeden bakılmalı.",
+      "why": "Kökü 1875'e uzanan helvacı; met helvasının yanında kürek helvası ve lokum satar. 2024-2026 arasındaki yemek programlarında met helvası için gidilen adres.",
       "ids": {
         "osm": "node/11958099070"
       },
       "sources": [
         "Oggusto",
         "YouTube: İlker Ayrık",
-        "YouTube: Ayaküstü Lezzetler"
+        "YouTube: Ayaküstü Lezzetler",
+        "Esgazete",
+        "İstikbal Gazetesi",
+        "Milli İrade",
+        "Müthiş Yerler",
+        "Biz Evde Yokuz"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "26-kirim-tatar-kultur-ciborek-evi",
       "name": "Kırım Tatar Kültür Çibörek Evi",
       "district": "Odunpazarı",
-      "address": "Paşa Mahallesi, Şeyh Şemsettin Sokak, Odunpazarı",
+      "address": "Paşa Mahallesi, Şeyh Şemsettin Sokak No:11, Odunpazarı",
       "lat": null,
       "lon": null,
+      "role": "yeme-icme",
+      "hook": "Böreğin yanında Özbek mantısı ve samsa tatlısı da bulunur.",
       "foods": [
         "26-eskisehir-cigboregi"
       ],
-      "why": "Odunpazarı evlerinin arasında Kırım Tatar yemekleri sunan lokanta; kıymalı ve peynirli çiböreğin yanında mantı ve sorpa çorbası çıkar, börek turşu biberle gelir. 2025-2026 tarihli rehber ve yemek bölümlerinde anılıyor. Adresi gitmeden bakılmalı.",
+      "why": "Odunpazarı evlerinin arasında Kırım Tatar yemekleri sunan lokanta; kıymalı ve peynirli çiböreğin yanında Özbek mantısı çıkar, börek turşu biberle gelir. Gitmeden bakılmalı.",
       "sources": [
         "Oggusto",
         "Yemek.com",
-        "YouTube: İlker Ayrık"
+        "YouTube: İlker Ayrık",
+        "Harbi Yiyorum"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-25"
+    }
+  ],
+  "buys": [
+    {
+      "id": "26-sorkun-comlegi",
+      "name": "Sorkun Çömleği",
+      "kind": "el-sanati",
+      "hook": "İçi siyah, dışı kızılımsı bu kap hem ocakta hem fırında kullanılır.",
+      "description": "Mihalıççık'ın Sorkun köyünde el işçiliğiyle yapılan pişirme kabı; tescil belgesi geçmişini 700-800 yıl öncesine dayandırır. Eskişehir'de Hamamyolu Caddesi'ndeki bir çömlekçi bu kaba ilginin yoğun olduğunu söyler. Köyü gezenler hediyelik alabilir. 2021'de tescillendi.",
+      "registration": {
+        "no": 774,
+        "date": "2021-05-27",
+        "holder": "Eskişehir Ticaret Odası",
+        "area": "Eskişehir ili Mihalıççık ilçesi Sorkun köyü.",
+        "group": "Halılar, kilimler ve dokumalar dışında kalan el sanatı ürünleri"
+      },
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Yeniçağ",
+        "İstikbal Gazetesi"
+      ],
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "26-sivrihisar-cebesi",
+      "name": "Sivrihisar Cebesi",
+      "kind": "el-sanati",
+      "hook": "İnce altın ya da gümüş teller tezgâhta halı gibi dokunarak bileziğe dönüşür.",
+      "description": "Üst yüzü balıksırtı, alt yüzü paralel çizgili görünen ince ve geniş bilezik. Belgeye göre 1600'lerden beri elle yapılır. 2026'da Eskişehir'de çalışan bir kuyumcu, bir tanesinin 3-4 günde bittiğini anlatıyor. 2020'de tescillendi.",
+      "registration": {
+        "no": 554,
+        "date": "2020-10-05",
+        "area": "Eskişehir ili Sivrihisar ilçesi.",
+        "group": "Halılar, kilimler ve dokumalar dışında kalan el sanatı ürünleri"
+      },
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Bursa Hakimiyet"
+      ],
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "26-luletasi-isleri",
+      "name": "Lületaşı İşleri",
+      "kind": "el-sanati",
+      "hook": "Kentin simgesi sayılan beyaz taş pipoya, tespihe ve takıya dönüşür.",
+      "description": "Eskişehir'in kuzeyindeki sekiz-on köyden, bu arada Tepebaşı'na bağlı Beyazaltın'dan çıkarılan lületaşı, Odunpazarı'ndaki ustaların atölyelerinde işlenir. Pipo, tespih, biblo, kolye ve küpe olarak satılır.",
+      "whereToBuy": [
+        {
+          "name": "Atlıhan El Sanatları Çarşısı",
+          "kind": "carsi-pazar",
+          "district": "Odunpazarı",
+          "note": "En çok ilgi gören ürünlerin başında lületaşı işleri gelir."
+        }
+      ],
+      "sources": [
+        "QHA Kırım Haber Ajansı",
+        "Net26",
+        "Posta"
+      ],
+      "verifiedOn": "2026-12-25"
     }
   ]
 }

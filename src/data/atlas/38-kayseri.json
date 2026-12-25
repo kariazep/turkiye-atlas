@@ -1,8 +1,10 @@
 {
   "schemaVersion": 2,
   "province": 38,
-  "updatedOn": "2026-12-24",
-  "contentLevel": 1,
+  "updatedOn": "2026-12-25",
+  "contentLevel": 2,
+  "tagline": "Erciyes'i, Selçuklu yapıları, Kültepe tabletleri, mantısı ve pastırmasıyla bilinir.",
+  "intro": "Kayseri'nin merkezinde kale, Hunat Hatun Külliyesi, Gevher Nesibe Darüşşifası ve Döner Kümbet gezilir. Tekir Yaylası'nda Erciyes'in kayak pistleri, kentin kuzeydoğusunda Asurlu tüccarların kenti Kültepe vardır. Yeşilhisar'da Soğanlı'nın kaya kiliseleri; Yeşilhisar, Develi ve Yahyalı arasında Sultan Sazlığı; Aladağlar'da Kapuzbaşı Şelaleleri görülür. Sofrada mantı, yağlama, pöç kebabı ve Develi cıvıklısı öne çıkar; pastırması Avrupa Birliği'nde de tescillidir.",
   "whenToGo": "Mayıs, haziran, eylül ve ekim gezmek için ılımandır. Mayısta sık sık yağmur yağar; temmuz ve ağustos sıcak, kış soğuk geçer.",
   "bestMonths": [
     5,
@@ -18,6 +20,8 @@
       "kind": "kale",
       "lat": 38.72114,
       "lon": 35.48901,
+      "hook": "İç kaledeki müze, kentin geçmişini on bir sergileme alanında anlatır.",
+      "priority": "mutlaka",
       "why": "Şehir merkezinde, iç ve dış kale olarak iki bölümden oluşan kale. İç kalede bugün Kayseri Arkeoloji Müzesi var: Kültepe'nin kil tabletleri ve Herakles lahdi burada sergileniyor.",
       "ids": {
         "osm": "relation/15045959",
@@ -40,6 +44,8 @@
       "kind": "cami",
       "lat": 38.72087,
       "lon": 35.49102,
+      "hook": "Medresesinin odalarında hat, tezhip, ebru ve ney atölyeleri vardır.",
+      "priority": "vakit-varsa",
       "why": "Kalenin doğusunda, Selçuklu Sultanı I. Alâeddin Keykubad'ın eşi Mahperi Hunat Hatun'un 13. yüzyılda yaptırdığı külliye. Cami, medrese, Hunat Hatun'un türbesi ve hamamdan oluşur.",
       "ids": {
         "osm": "node/10980675711",
@@ -49,7 +55,8 @@
         "Kayseri İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "yolcu360"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -60,6 +67,8 @@
       "kind": "cami",
       "lat": 38.71998,
       "lon": 35.48572,
+      "hook": "Kıblesindeki kazıda, Melik Mehmed Gazi'nin kurduğu düşünülen medresenin izleri çıktı.",
+      "priority": "vakit-varsa",
       "why": "Danişmendli hükümdarı Melik Mehmed Gazi'nin 1130'lu-1140'lı yıllarda yaptırdığı, Cami-i Kebir diye de anılan cami. 1205-1206'da Selçuklular döneminde onarıldı; minaresi yapıya sonradan eklendi.",
       "sources": [
         "Kayseri İl Kültür ve Turizm Müdürlüğü",
@@ -67,7 +76,8 @@
         "Küre Ansiklopedi",
         "OpenStreetMap",
         "Wikidata",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Haber7"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -78,6 +88,8 @@
       "kind": "turbe",
       "lat": 38.71411,
       "lon": 35.49575,
+      "hook": "13. yüzyılın taş oymacılığını tek bir yapının kapısı çevresinde gösterir.",
+      "priority": "vakit-varsa",
       "why": "Talas yolu üzerinde, kitabesine göre Şah Cihan Hatun adlı bir hanım için 13. yüzyılda yapılan kümbet. On iki kenarlı gövdesi konik külahla örtülü; kapı çevresinde hayvan ve insan başı kabartmaları ile hayat ağacı motifi var.",
       "ids": {
         "osm": "way/411678772"
@@ -98,13 +110,16 @@
       "kind": "muze",
       "lat": 38.72411,
       "lon": 35.48407,
+      "hook": "Müzede Selçuklu döneminin sağlık anlayışı ve tedavi uygulamaları tanıtılır.",
+      "priority": "mutlaka",
       "why": "13. yüzyıl başında Sultan I. Gıyaseddin Keyhüsrev'in, kız kardeşi Gevher Nesibe'nin adına yaptırdığı şifahane ve tıp medresesinden oluşan çifte yapı. Bugün Büyükşehir Belediyesi'nin Selçuklu Uygarlığı Müzesi olarak geziliyor.",
       "sources": [
         "Kayseri İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
         "Timeturk",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Haber7"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -115,6 +130,8 @@
       "kind": "cami",
       "lat": 38.7222,
       "lon": 35.48508,
+      "hook": "Kubbeleri kurşunla kaplıdır; çevresinde bir park vardır.",
+      "priority": "vakit-varsa",
       "why": "Gevher Nesibe ile Ulu Cami arasında, planı Mimar Sinan'a bağlanan Osmanlı camisi. 16. yüzyılın son çeyreğinde yapıldı; kesin yıl kaynaklarda 1573 ile 1585 arasında değişiyor.",
       "ids": {
         "osm": "way/253029266",
@@ -125,7 +142,8 @@
         "Daily Sabah",
         "OpenStreetMap",
         "Wikidata",
-        "goturkiye.com"
+        "goturkiye.com",
+        "yolcu360"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -136,6 +154,8 @@
       "kind": "tarihi-alan",
       "lat": 38.85061,
       "lon": 35.63457,
+      "hook": "Çıkan tabletlerin arasında eğitim için yazılmış tekrar alıştırmaları da vardır.",
+      "priority": "mutlaka",
       "why": "Şehrin yaklaşık 20 km kuzeydoğusunda, MÖ 2. binyılın başında Asurlu tüccarların ticaret merkezi olan Kaniş-Karum. 1948'den beri kazılıyor; çıkan yaklaşık 23.500 kil tablet ve zarf Anadolu'nun en eski yazılı belgeleri arasında. 2014'ten beri UNESCO Geçici Listesi'nde.",
       "fee": "ucretsiz",
       "ids": {
@@ -149,7 +169,8 @@
         "goturkiye.com",
         "OpenStreetMap",
         "Wikidata",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Euronews"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -160,6 +181,8 @@
       "kind": "kayak",
       "lat": 38.541944,
       "lon": 35.525,
+      "hook": "41 pistinin toplam uzunluğu 112 kilometredir.",
+      "priority": "mutlaka",
       "why": "Erciyes Dağı'nın doğu yamacında, şehirden Hisarcık üzerinden yaklaşık 25 km'de, Tekir Yaylası'ndaki kayak merkezi. 2026-2027 kayak sezonu 9 Aralık 2026'da açıldı.",
       "sources": [
         "Kültür ve Turizm Bakanlığı",
@@ -177,7 +200,9 @@
       "kind": "tarihi-alan",
       "lat": 38.81537,
       "lon": 35.71425,
-      "why": "Koramaz Vadisi'ndeki Ağırnas'ta, Mimar Sinan'ın doğduğu ev olarak tanıtılan ve onarılıp ziyarete açılan yapı; kayaya oyulmuş galeri ve depolarıyla eski yerleşimin dokusunu gösterir. Koramaz Vadisi 2020'den beri UNESCO Dünya Mirası Geçici Listesi'nde.",
+      "hook": "Taş evin altında kayaya oyulmuş çok sayıda mekân uzanır.",
+      "priority": "vakit-varsa",
+      "why": "Koramaz Vadisi'ndeki Ağırnas'ta, Mimar Sinan'ın doğduğu ev diye tanıtılan, onarılıp ziyarete açılan yapı; kaya oyma galeri ve depolarıyla eski yerleşimin dokusunu gösterir. Koramaz Vadisi 2020'den beri UNESCO Dünya Mirası Geçici Listesi'nde. Kapalı olabilir. Gitmeden bakılmalı.",
       "ids": {
         "osm": "way/537125574"
       },
@@ -187,9 +212,11 @@
         "goturkiye.com",
         "OpenStreetMap",
         "Wikidata",
-        "UNESCO Dünya Mirası Merkezi"
+        "UNESCO Dünya Mirası Merkezi",
+        "NTV",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "38-gesi-guvercinlikleri",
@@ -198,7 +225,9 @@
       "kind": "tarihi-alan",
       "lat": 38.78173,
       "lon": 35.65752,
-      "why": "Gesi ve Koramaz Vadisi çevresinde kayaya oyulmuş ya da taştan yapılmış güvercinlikler; bağlarda gübre için güvercin besleme geleneğinin izleri. Bir bölümü yıkık, bir bölümü koruma altında. Gitmeden bakılmalı.",
+      "hook": "Çevredeki yaklaşık 500 güvercinliğin 147'si için koruma kararı çıkarıldı.",
+      "priority": "meraklisina",
+      "why": "Gesi ve Koramaz Vadisi çevresinde kayaya oyulmuş ya da taştan yapılmış güvercinlikler; bağlarda gübre için güvercin besleme geleneğinin izleri. Bir bölümü yıkık; Ocak 2026'da çoğu yıkılma tehlikesindeydi. Gitmeden bakılmalı.",
       "ids": {
         "osm": "node/5204878709"
       },
@@ -206,9 +235,10 @@
         "Milliyet",
         "Kayseri İl Kültür ve Turizm Müdürlüğü",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DHA"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "38-yaman-dede-camii",
@@ -217,6 +247,8 @@
       "kind": "cami",
       "lat": 38.68784,
       "lon": 35.56477,
+      "hook": "Bir Rum kilisesinin camiye dönüşmüş hâlini, taş konakların arasında gösterir.",
+      "priority": "vakit-varsa",
       "why": "Talas'ın tarihî mahallelerinde, 1886'da Rum kilisesi olarak yapılan, 1924'te camiye çevrilen yapı; 2006'da onarıldı. Çevresindeki taş konaklar Talas'ın eski dokusunu gösterir. Gitmeden bakılmalı.",
       "ids": {
         "osm": "way/255046567",
@@ -237,6 +269,8 @@
       "kind": "tarihi-alan",
       "lat": 38.97302,
       "lon": 35.89523,
+      "hook": "Avludaki köşk mescidin kemerlerinde, gövdesi pul desenli karşılıklı ejderler vardır.",
+      "priority": "vakit-varsa",
       "why": "Kayseri-Sivas yolunda, şehre yaklaşık 47 km uzaklıkta, I. Alâeddin Keykubad'ın 1230'larda yaptırdığı Selçuklu kervansarayı. Avlusunun ortasında dört ayak üstünde yükselen küçük bir köşk mescit var.",
       "sources": [
         "Kayseri İl Kültür ve Turizm Müdürlüğü",
@@ -255,6 +289,8 @@
       "kind": "tarihi-alan",
       "lat": 38.64412,
       "lon": 35.93525,
+      "hook": "Selçuklu dönemi figürlü taş oymacılığını bir köyde, yerinde gösterir.",
+      "priority": "meraklisina",
       "why": "Bünyan'ın Karadayı köyünde, Selçuklu emiri Celâleddin Karatay'ın yaptırdığı, 1240 dolaylarında tamamlanan kervansaray. Taçkapılarındaki hayvan ve insan figürlü kabartmalarla bilinir.",
       "sources": [
         "TDV İslâm Ansiklopedisi",
@@ -272,6 +308,8 @@
       "kind": "tarihi-alan",
       "lat": 38.6238,
       "lon": 35.18139,
+      "hook": "17. yüzyıl yolcusunun konakladığı, yıkandığı ve alışveriş ettiği yapılar bir aradadır.",
+      "priority": "vakit-varsa",
       "why": "İncesu'da, Sadrazam Merzifonlu Kara Mustafa Paşa'nın 1670'te yaptırdığı külliye; kervansaray, cami, medrese, hamam ve çarşıdan oluşur.",
       "sources": [
         "İncesu Belediyesi",
@@ -288,6 +326,8 @@
       "kind": "cami",
       "lat": 38.36098,
       "lon": 35.49158,
+      "hook": "Dinî gün ve gecelerde cemaati, 1111 taneli, 13 metrelik bir tespihi çeker.",
+      "priority": "meraklisina",
       "why": "Develi merkezinde, Sivasi Hatun'un 1281'de yaptırdığı Selçuklu dönemi camisi; halk arasında Sivasi Hatun Camii diye de anılır ve bugün de ibadete açık.",
       "ids": {
         "osm": "way/370184337",
@@ -308,6 +348,8 @@
       "kind": "doga",
       "lat": 38.2433,
       "lon": 35.19846,
+      "hook": "Suyun durumuna göre sazlıkta sandal turu yapılır; önceden sorulmalı.",
+      "priority": "meraklisina",
       "why": "Yeşilhisar, Develi ve Yahyalı arasında, 2006'da millî park ilan edilen, 1994'ten beri Ramsar alanı olan sazlık; 301 kuş türü ve flamingolarla bilinir. Su düzeyi yıldan yıla çok değişiyor: 2025'te kuruduğu, 2026 baharında yeniden dolduğu bildirildi. Gitmeden bakılmalı.",
       "sources": [
         "Wikipedia (en)",
@@ -325,6 +367,8 @@
       "kind": "kilise",
       "lat": 38.339167,
       "lon": 34.980833,
+      "hook": "Kadınların yaptığı bez bebekler burada gezginlere satılır.",
+      "priority": "vakit-varsa",
       "why": "Yeşilhisar'a bağlı Soğanlı'da, 4. yüzyıldan başlayan yerleşimin kayaya oyulmuş kiliseleri; Kubbeli Kilise ve Azize Barbara Kilisesi fresklerle süslü. 1985'ten beri UNESCO'nun Göreme ve Kapadokya mirası alanının bir parçası. Köyün bez bebekleri tescillidir.",
       "fee": "ucretsiz",
       "sources": [
@@ -333,7 +377,8 @@
         "Türk Patent Coğrafi İşaretler Portalı",
         "goturkiye.com",
         "Wikidata",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Milliyet"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -344,6 +389,8 @@
       "kind": "doga",
       "lat": 37.77201,
       "lon": 35.39373,
+      "hook": "Her saniye 27 bin 500 litre kadar su iner; baharda bütün pınarları coşar.",
+      "priority": "meraklisina",
       "why": "Yahyalı'da, Aladağlar'ın kar ve buzul sularıyla beslenen yedi şelale; yaklaşık 70 m yükseklikten dökülür ve kuraklıkta da yıl boyu akar. Aladağlar Millî Parkı sınırları içindedir.",
       "sources": [
         "Habertürk",
@@ -353,6 +400,30 @@
         "Wikidata"
       ],
       "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "38-gupgupoglu-konagi",
+      "name": "Güpgüpoğlu Konağı Etnografya Müzesi",
+      "district": "Melikgazi",
+      "kind": "muze",
+      "lat": 38.71844,
+      "lon": 35.49097,
+      "hook": "Selamlığı, kalenin dış surlarına bitişik yapılmıştır.",
+      "priority": "vakit-varsa",
+      "why": "15. yüzyılda yapılan, 18. yüzyıla kadar eklerle büyüyen konak. Haremlik bölümü eski bir Kayseri evi gibi döşenmiş, ev yaşamı mankenlerle canlandırılmıştır. Selamlıkta yöreden Türk-İslam dönemi eserleri sergilenir. Pazartesi kapalıdır.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "wikidata": "Q132089307"
+      },
+      "sources": [
+        "Kültür ve Turizm Bakanlığı (turkishmuseums.com)",
+        "yolcu360",
+        "Ensonhaber",
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+      ],
+      "verifiedOn": "2026-12-25"
     }
   ],
   "foods": [
@@ -362,16 +433,33 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Küçüklüğü, “bir şimşir kaşıkta kırk tane” sözüyle anlatılır.",
+      "priority": "mutlaka",
       "description": "Tescilli (mahreç) mantı: hamur küçük karelere kesilir, soğanlı dana kıymasıyla bohça biçiminde kapatılır; bir kaşığa kırk tane sığacak kadar küçük yapılır. Haşlanıp sarımsaklı yoğurt ve tereyağında kızdırılmış salçayla yenir.",
+      "ingredients": [
+        "Buğday unu, yumurta",
+        "Dana kıyma",
+        "Kuru soğan, reyhan",
+        "Tereyağı, salça",
+        "Kırmızıbiber, karabiber, tuz",
+        "Sarımsaklı ya da sade yoğurt"
+      ],
+      "origin": "Tescil belgesi geçmişinin eskiye dayandığını yazar. Yörede “bir şimşir kaşıkta kırk tane mantı” sözüyle tanımlanır.",
+      "howEaten": "Sıcak yenir; sosu dökülüp karıştırılır. Yoğurt ve sumak isteğe bağlıdır.",
+      "variants": "Fırında kurutulup paketlenmişi de olur. Tepsi mantısı ayrı bir çeşittir; bir lokanta bunu kızartarak sunar.",
       "registration": {
         "no": 113,
         "date": "2009-06-10",
+        "holder": "Kayseri Ticaret Odası",
+        "area": "Kayseri ili",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Tarihi bilinmeyen bir yemek yazısı, Millet Caddesi'nde bir, Talas'ta iki lokantayı anar; önceden sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "yemek.com"
+        "yemek.com",
+        "yolcu360"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -381,19 +469,44 @@
       "category": "et-balik",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Kontrfile, antrikot ve kuşgömü çeşitleri vardır; paçanga böreğine de girer.",
+      "priority": "mutlaka",
       "description": "Tescilli (mahreç) et ürünü: dana etinin büyük parçaları tuzlanır, preslenir ve açık havada kurutulur; sonra çemenotu tohumu, sarımsak ve baharatla yapılan çemene bulanır. 2026 Martı'nda AB coğrafi işareti de aldı.",
+      "ingredients": [
+        "Dana eti",
+        "Tuz",
+        "Çemenotu tohumu",
+        "Sarımsak",
+        "Baharat"
+      ],
+      "whenEaten": "Bir pastırmacı, ramazanda daha çok iftarda, sahurda ise çok seyrek tüketildiğini söyler.",
+      "howEaten": "Paçanga böreğine girer; bir lokantanın menüsünde kâğıtta pastırma vardır.",
+      "variants": "Kontrfile, antrikot ve kuşgömü pastırma anılır; kuşgömü en pahalısıdır.",
       "registration": {
         "no": 36,
         "date": "2002-06-25",
         "group": "İşlenmiş ve işlenmemiş et ürünleri"
       },
+      "whereToBuy": [
+        {
+          "name": "Kayseri Kapalı Çarşısı",
+          "kind": "carsi-pazar",
+          "district": "Melikgazi",
+          "note": "Çarşıda pastırma ve sucuk satan esnaf vardır."
+        }
+      ],
       "badges": [
         "ab-tescil"
       ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "NTV"
+        "NTV",
+        "Milliyet",
+        "bizevdeyokuz",
+        "yolcu360",
+        "yemek.com",
+        "Haberkenti"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -403,15 +516,39 @@
       "category": "et-balik",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Afyon sucuğundan daha küçük ve daha baharatlı olduğu söylenir.",
+      "priority": "vakit-varsa",
       "description": "Tescilli (mahreç) sucuk: az yağlı sığır eti ve iç yağı bol sarımsak, kırmızı biber, karabiber ve yenibaharla yoğrulur, doğal bağırsağa doldurulup parmak boğumlarıyla asılır ve birkaç gün kurutulur. Gitmeden bakılmalı.",
+      "ingredients": [
+        "Az yağlı sığır eti",
+        "Sığır iç yağı",
+        "Sarımsak",
+        "Acı ve tatlı kırmızı biber",
+        "Karabiber, yenibahar",
+        "Nitritli tuz"
+      ],
+      "origin": "Bir ansiklopedi maddesi, soğutmanın olmadığı dönemlerde kurutma yöntemleriyle geliştiğini ve Evliya Çelebi'nin 17. yüzyıldaki Seyahatname'sinde anıldığını aktarır.",
+      "whenEaten": "Sabah kahvaltısında yenir.",
+      "howEaten": "Sahanda yumurtayla pişirilir.",
       "registration": {
         "no": 35,
         "date": "2002-06-25",
         "group": "İşlenmiş ve işlenmemiş et ürünleri"
       },
+      "whereToBuy": [
+        {
+          "name": "Kayseri Kapalı Çarşısı",
+          "kind": "carsi-pazar",
+          "district": "Melikgazi",
+          "note": "Çarşıda pastırma ve sucuk satan esnaf vardır."
+        }
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "Küre Ansiklopedi"
+        "Küre Ansiklopedi",
+        "bizevdeyokuz",
+        "yolcu360",
+        "Haberkenti"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -421,16 +558,30 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Kat kat dizilen şebitler, dörde kesilerek sofraya gelir.",
+      "priority": "mutlaka",
       "description": "Tescilli (mahreç) yemek: yoğurtlu mayalı hamurdan pişirilen ince şebitler kıymalı, domatesli, biberli harçla kat kat dizilir; dilimlenip sarımsaklı yoğurtla yenir.",
+      "ingredients": [
+        "Un, maya, tuz",
+        "Yoğurt",
+        "Kıyma",
+        "Soğan, yeşil biber",
+        "Domates, salça",
+        "Tereyağı, sıvı yağ, baharat"
+      ],
+      "origin": "Bir ansiklopedi maddesi, göçebe Türk topluluklarının pratik ve doyurucu yemeklerinden geliştiğini yazar.",
+      "howEaten": "Dört parçaya kesilir, sarımsaklı yoğurtla ve sıcak yenir.",
       "registration": {
         "no": 800,
         "date": "2021-07-12",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Tarihi bilinmeyen bir yemek yazısı, Millet Caddesi'ndeki bir lokantayı yağlamayla anar; önceden sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "yemek.com"
+        "yemek.com",
+        "yolcu360"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -440,16 +591,33 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Yörede bu tatlı yapılmaz, “basılır”; pekmezli şerbeti soğuyunca dökülür.",
+      "priority": "vakit-varsa",
       "description": "Tescilli (mahreç) tatlı: pekmez, tahin, ceviz ve unla yoğrulan hamur tepsiye bastırılıp fırınlanır, üzerine pekmezli şerbet dökülür. Bayram, düğün ve misafir sofralarında yapılır.",
+      "ingredients": [
+        "Buğday unu",
+        "Tahin",
+        "Ceviz içi",
+        "Üzüm pekmezi",
+        "Beyaz şeker",
+        "Tereyağı, zeytinyağı"
+      ],
+      "origin": "Tescil belgesine göre geçmişi eskiye dayanır. Eskiden her evde fırın bulunmadığından mahalle fırınlarında hazırlanırdı. Yörede “yapmak” yerine “nevzine basmak” denir.",
+      "whenEaten": "Bayramda, düğünde, kız istemede ve ramazan iftarında sunulur; misafir tatlısıdır.",
+      "howEaten": "Küçük kareler hâlinde kesilir, üzerine ceviz içi serpilir, soğuk yenir.",
       "registration": {
         "no": 951,
         "date": "2021-11-22",
+        "holder": "Kayseri Ticaret Odası",
+        "area": "Kayseri ili",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Kayseri'deki bazı lokantaların menüsünde yemek sonrası tatlısı olarak bulunur.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "yemek.com"
+        "yemek.com",
+        "yolcu360"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -459,16 +627,33 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Bir ustaya göre et makineye girmez, bıçakla doğranır; beş dakikada pişer.",
+      "priority": "vakit-varsa",
       "description": "Tescilli (mahreç) pide: koyun eti iki bıçakla ince kıyılıp soğan, biber ve maydanozla karıştırılır, açılmış hamura yayılıp taş fırında kısa sürede pişirilir. Adı, kıyma sırasında yumuşayan yağdan gelir.",
+      "ingredients": [
+        "Koyun eti",
+        "Soğan",
+        "Biber",
+        "Maydanoz",
+        "Hamur"
+      ],
+      "origin": "Beş yüz yıllık bir geçmişi olduğu, Yavuz Sultan Selim döneminde adına ferman yazıldığı rivayet edilir.",
+      "howEaten": "Sıcak yenir. 2018 tarihli bir yazı, bir pidecide sarımsaklı manda yoğurduyla yendiğini aktarır.",
+      "variants": "Develi'de bir usta harcına dana eti ve domates de katar.",
       "registration": {
         "no": 110,
         "date": "2009-03-26",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "2017 tarihli bir gezi yazısı kentte Gültepe'deki bir pideciyi önerir; 2021'de Develi'de yapan bir usta da vardı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "yemek.com"
+        "yemek.com",
+        "NTV",
+        "yolcu360",
+        "Posta",
+        "bizevdeyokuz"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -478,12 +663,28 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Sekiz kişilik tepsisine yarım kilo sarımsak girer.",
+      "priority": "vakit-varsa",
       "description": "Tescilli (mahreç) kebap: kuzu kuşbaşı ve pirzola, kuyruk yağı, domates, biber ve sarımsakla bakır tepsiye dizilir, taş fırının serin kısmında saatlerce pişirilir. Ramazanda iftar sofralarında sık yapılır.",
+      "ingredients": [
+        "Kuzu kuşbaşı",
+        "Kuzu pirzola",
+        "Kuyruk yağı",
+        "Domates, yeşil biber",
+        "Sarımsak",
+        "Kekik, tuz"
+      ],
+      "origin": "Tescil belgesi, geçmişinin eskiye dayandığını yazar.",
+      "whenEaten": "Ramazanda iftar sofralarında sık yapılır.",
+      "howEaten": "Sıcak pideyle sunulur.",
       "registration": {
         "no": 1064,
         "date": "2022-04-06",
+        "holder": "Kayseri Ticaret Odası",
+        "area": "Kayseri ili",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -497,16 +698,33 @@
       "category": "corba",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Köftesi, eti ve bakliyatıyla çorbadan çok ana yemek yerine geçer.",
+      "priority": "vakit-varsa",
       "description": "Tescilli (mahreç) çorba: irmik ve bulgurdan nohut büyüklüğünde köfteler kuzu eti, nohut ve yeşil mercimekle pişirilir; nane ve limonla sunulur. Adının kâsesinin ağırlığından geldiği anlatılır.",
+      "ingredients": [
+        "Köftelik bulgur, irmik, un",
+        "Kuzu kuşbaşı",
+        "Nohut",
+        "Yeşil mercimek",
+        "Soğan, salça",
+        "Nane, limon suyu"
+      ],
+      "origin": "Geçmişinin eskiye dayandığı yazılır. Belge adını, bol malzemesi yüzünden kâsesinin kurşun gibi ağır gelmesine bağlar.",
+      "whenEaten": "Her mevsim yenir; daha çok kışın yeğlenir.",
+      "howEaten": "Üzerine kuru nane ve limon suyu gezdirilerek sunulur.",
       "registration": {
         "no": 950,
         "date": "2021-11-22",
+        "holder": "Kayseri Ticaret Odası",
+        "area": "Kayseri ili",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Bir gezi rehberi, Kayseri'de yöresel çorbalar sunan bir lokantada anar.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "yemek.com"
+        "yemek.com",
+        "yolcu360"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -516,16 +734,33 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Tescil belgesine göre en az 16 saat pişirilir.",
+      "priority": "vakit-varsa",
       "description": "Mart 2026'da tescil edilen (mahreç) yemek: sığırın kuyruk sokumundaki boğumlar (pöç) toprak çanağa dizilir, kubbeli taş fırında meşe közünde saatlerce, kendi suyunda pişirilir.",
+      "ingredients": [
+        "Dana ya da inek pöçü",
+        "Kuzu kuyruk yağı",
+        "Defne yaprağı",
+        "Tane karabiber",
+        "Tuz",
+        "Su"
+      ],
+      "origin": "Tescil belgesi, Kayseri mutfağında uzun yıllardır yer aldığını yazar.",
+      "whenEaten": "Her mevsim yenir; daha çok kışın tercih edilir.",
+      "howEaten": "Sıcak pide, iç pilav, közlenmiş domates ve biberle, sıcak yenir.",
       "registration": {
         "no": 1835,
         "date": "2026-03-31",
+        "holder": "Kayseri Ticaret Odası",
+        "area": "Kayseri ili",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "2017 ve 2018 tarihli iki yazı Vatan Caddesi'ndeki bir lokantayı önerir; biri, öğleden sonra üç gibi bitebildiğini yazar.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "yemek.com",
-        "Posta"
+        "Posta",
+        "bizevdeyokuz"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -535,18 +770,32 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "menşe",
-      "description": "Tescilli (menşe adı) meyve: eylül-ekimde toplanan kırmızı taneler suyla bidonlarda yaklaşık bir ay bekletilir, sonra sıkılıp suyu içilir. Tadı acı ve ekşidir. Akkışla gilaburusu ayrıca tescillidir.",
+      "hook": "Benzerlerinden daha sulu ve iri tanelidir.",
+      "priority": "vakit-varsa",
+      "description": "Tescilli (menşe adı) meyve: eylül-ekimde toplanan kırmızı taneler suyla bidonlarda, belgeye göre en az 1,5-2 ay bekletilir, sonra sıkılıp suyu içilir. Tadı acı ve ekşidir. Akkışla gilaburusu ayrıca tescillidir.",
+      "origin": "Anadolu'da kendiliğinden yetişen yabani bir meyvedir; Latince adı Viburnum opulus'tur.",
+      "whenEaten": "Suda bekletildikten sonra kış aylarında suyu içilir, sofralık olarak da yenir.",
+      "howEaten": "Suyu sıkılıp içilir, isteyen şeker katar; ağır yemeklerin yanında da içilir.",
+      "months": [
+        9,
+        10
+      ],
       "registration": {
         "no": 389,
         "date": "2018-10-22",
+        "holder": "Bünyan Belediyesi",
+        "area": "Kayseri ili Bünyan ilçesi",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Kayseri'de 2026 hasadında bir satıcı 5 kiloluk bidonlarla sattı. Hazır suyu her yerde kolay bulunmaz.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "DHA",
-        "Sabah"
+        "Sabah",
+        "yolcu360",
+        "bizevdeyokuz"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "38-erkilet-kedi-bacagi",
@@ -554,12 +803,25 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Ekimdeki bağ bozumunun ardından, beyaz üzümle ve iri cevizle yapılır.",
+      "priority": "meraklisina",
       "description": "Tescilli (mahreç) şekerleme: ipe dizilmiş cevizler unla koyulaştırılmış beyaz üzüm şırasına üç kez batırılıp güneşte kurutulur. Adını kedi bacağını andıran biçiminden alır. Gitmeden bakılmalı.",
+      "ingredients": [
+        "İri ceviz",
+        "Beyaz üzüm şırası",
+        "Un",
+        "Yumurta akı",
+        "Yoğurt"
+      ],
+      "origin": "Tescil belgesine göre yörede uzun yıllardır bağ bozumundan sonra yapılır. Yöre halkı bu adı, biçimi kedi bacağına benzediği için vermiştir.",
       "registration": {
         "no": 561,
         "date": "2020-10-08",
+        "holder": "Kocasinan Belediyesi",
+        "area": "Kayseri ili Kocasinan ilçesi Erkilet Mahallesi",
         "group": "Çikolata, şekerleme ve türevi ürünler"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -572,15 +834,33 @@
       "category": "kuruyemis",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Kayseri'de üretilen çerezlik çekirdeğin yaklaşık dörtte biri bu ilçeden çıkar.",
+      "priority": "vakit-varsa",
       "description": "Tescilli (menşe adı) çerezlik kabak çekirdeği: Tomarza ve köylerinde volkanik tüflü kıraç topraklarda yetiştirilir, hasattan sonra güneşte kurutulur. Gitmeden bakılmalı.",
+      "origin": "Yetiştiği toprak süngerimsi tüf yapısındadır; suyu çok iyi tutar.",
+      "months": [
+        10
+      ],
       "registration": {
         "no": 185,
         "date": "2014-09-23",
+        "holder": "Tomarza İlçesi Kabak (Kabak Çekirdeği) Üreticiler Birliği",
+        "area": "Tomarza ilçesi ve köyleri",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "whereToBuy": [
+        {
+          "name": "Tomarza Kadın Girişimi Kooperatifi",
+          "kind": "uretici",
+          "district": "Tomarza",
+          "note": "2024'te çekirdeği paketleyip satıyordu; satış için önceden sorulmalı."
+        }
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "Küre Ansiklopedi"
+        "Küre Ansiklopedi",
+        "Mynet (İHA)",
+        "haberler.com (İHA)"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -590,18 +870,128 @@
       "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Turşudan reçele elli çeşit üründe kullanılır.",
+      "priority": "vakit-varsa",
       "description": "Tescilli (menşe adı) patlıcan: Kocasinan'da Yamula Barajı çevresinde yetişir; açık mor, beyaz çizgili, az çekirdekli ve acılıksızdır. Temmuz sonundan ekime dek toplanır. Gitmeden bakılmalı.",
+      "origin": "Kocasinan ilçesinin Yemliha, Ebiç ve Mahzemin mahallelerinde yetiştirilir.",
+      "howEaten": "Kızartması, dolması ve közlemesi yapılır.",
+      "variants": "Kurusu, reçeli ve turşusu da hazırlanır.",
+      "months": [
+        7,
+        8,
+        9,
+        10
+      ],
       "registration": {
         "no": 138,
         "date": "2010-02-25",
+        "holder": "Kocasinan Belediyesi",
+        "area": "Kayseri'ye bağlı Yemliha ve bu yöredeki Yamula Barajı çevresi",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
+      "howToFind": "25 Temmuz'dan ekimin ilk haftasına kadar toplanır. Satıldığı bir yer kaynaklarda bulunamadı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "DHA"
+      ],
+      "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "38-pinarbasi-uzunyayla-cerkes-peyniri",
+      "name": "Pınarbaşı Uzunyayla Çerkes Peyniri",
+      "category": "peynir",
+      "registered": true,
+      "registrationType": "menşe",
+      "hook": "Güneş görmeyen raflarda kurur; dinlendirildiği yerin penceresi açık tutulur.",
+      "priority": "meraklisina",
+      "description": "Tescilli (menşe adı) peynir: tam yağlı inek ya da koyun sütü, ekşitilmiş peynir altı suyuyla kesilir. Hamur sepetlerde baskıya alınır, dışı kaya tuzuyla tuzlanır ve en az 15 gün dinlendirilir. İki süt birbirine karıştırılmaz.",
+      "ingredients": [
+        "İnek ya da koyun sütü",
+        "Fermente peynir altı suyu",
+        "İri kaya tuzu"
+      ],
+      "origin": "1850'den sonra Kafkasya'dan göç eden Çerkeslerin yaptığı geleneksel bir peynirdir. Üretimi nisan-mayısta başlar, kasıma kadar sürer.",
+      "whenEaten": "En az 15 günlük dinlendirmeden sonra taze olarak yenebilir.",
+      "registration": {
+        "no": 724,
+        "date": "2021-04-14",
+        "holder": "Pınarbaşı Belediyesi",
+        "area": "Uzunyayla platosu: Kayseri'nin Pınarbaşı, Sivas'ın Kangal ve Şarkışla ilçeleri",
+        "group": "Peynirler"
+      },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-25"
+    }
+  ],
+  "venues": [],
+  "buys": [
+    {
+      "id": "38-bunyan-el-halisi",
+      "name": "Bünyan El Halısı",
+      "kind": "el-sanati",
+      "hook": "İlçede kadınlar, unutulmaya yüz tutan bu dokumayı yeniden canlandırıyor.",
+      "description": "Bünyan'da elde dokunan, ilme ipi yün, çözgüsü pamuk halı. Çiçekli, geometrik ve göbekli olmak üzere üç grup motifi vardır. 2026 tarihli bir habere göre ilçedeki kadınlar dokudukları halıları satarak ev bütçesine katkı sağlar.",
+      "registration": {
+        "no": 5,
+        "date": "1997-11-14",
+        "group": "Halılar ve kilimler"
+      },
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Daily Sabah"
+      ],
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "38-yahyali-el-halisi",
+      "name": "Yahyalı El Halısı",
+      "kind": "el-sanati",
+      "hook": "Çözgüsünden ilmesine bütünüyle yündür, doğal boyayla renklenir.",
+      "description": "Yahyalı'da çift Türk düğümüyle dokunan halı; yaklaşık 250 yıllık bir geçmişi vardır. Eli belinde, hayat ağacı, muska ve pıtrak gibi motifler taşır. Kırmızı, lacivert, kahverengi ve sarı öne çıkan renkleridir.",
+      "registration": {
+        "no": 18,
+        "date": "1997-11-14",
+        "holder": "Yahyalı Belediyesi",
+        "area": "Kayseri ili Yahyalı ilçesi",
+        "group": "Halılar ve kilimler"
       },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "38-soganli-bez-bebekleri",
+      "name": "Soğanlı Bez Bebekleri",
+      "kind": "el-sanati",
+      "hook": "Yeşilhisar'ın kaya kiliseleriyle bilinen vadisinde kadınlar elde yapar.",
+      "description": "Soğanlı'da kadınların geleneksel yöntemlerle elde yaptığı bebekler. Kooperatifte birlikte çalışan kadınlar, bunları vadiye gelen gezginlere satar.",
+      "registration": {
+        "no": 64,
+        "date": "2005-01-05",
+        "group": "Halılar, kilimler ve dokumalar dışında kalan el sanatı ürünleri"
+      },
+      "whereToBuy": [
+        {
+          "name": "Soğanlı Kooperatifi",
+          "kind": "uretici",
+          "district": "Yeşilhisar",
+          "note": "Bebekleri kadınlar burada birlikte yapar; satış için önceden sorulmalı."
+        }
+      ],
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Milliyet",
+        "Gazete Vatan"
+      ],
+      "verifiedOn": "2026-12-25"
     }
-  ],
-  "venues": []
+  ]
 }
