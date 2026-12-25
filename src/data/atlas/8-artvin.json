@@ -1,8 +1,10 @@
 {
   "schemaVersion": 2,
   "province": 8,
-  "updatedOn": "2026-12-24",
-  "contentLevel": 1,
+  "updatedOn": "2026-12-25",
+  "contentLevel": 2,
+  "tagline": "Karagölleri, Gürcü kiliseleri, Kafkas arısının balı ve yatık döneriyle bilinir.",
+  "intro": "Artvin, Çoruh vadisinin dik yamaçları ile Karadeniz kıyısı arasında uzanır. Borçka ve Şavşat'ta orman içi göller, Macahel'de Türkiye'nin ilk biyosfer rezervi, Hatila'da cam seyir terası vardır. Yusufeli, Ardanuç ve Şavşat'ta Gürcü krallıklarından kalma kiliseler ve kaleler görülür; İşhan ve Barhal'a girilebiliyor mu, gitmeden bakılmalı. Eski Yusufeli baraj gölünün altında kaldı. Sofrada yatık döner, puçuko ve kete, kıyıda hamsili ekmek yer alır; Hatila ve Arhavi balları tescillidir.",
   "whenToGo": "Hava mayıs başından eylül sonuna kadar gezmek için ılımandır. Mayıs ve haziranda sık sık yağmur yağar.",
   "bestMonths": [
     5,
@@ -19,6 +21,8 @@
       "kind": "gol",
       "lat": 41.38557,
       "lon": 41.85394,
+      "hook": "Çevresi yeşilken dağlarında hâlâ kar görülebiliyor.",
+      "priority": "mutlaka",
       "why": "1800'lerde bir heyelan Klaskur Deresi'nin önünü kapatınca oluşan orman içi göl. Çevresindeki tabiat parkında ahşap iskele, yürüyüş yolları, kamp ve piknik alanları var; gölde kanoyla da dolaşılabiliyor.",
       "sources": [
         "CNN Türk",
@@ -26,7 +30,8 @@
         "goturkiye.com",
         "Wikidata",
         "OpenStreetMap",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "DHA"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -37,13 +42,16 @@
       "kind": "doga",
       "lat": 41.47833,
       "lon": 41.89833,
+      "hook": "Altı köyü, Artvin'de üretilen balın yaklaşık onda birini verir.",
+      "priority": "mutlaka",
       "why": "Gürcistan sınırındaki Camili havzası 2005'te UNESCO'nun İnsan ve Biyosfer Programı'na alınarak Türkiye'nin ilk biyosfer rezervi oldu. Altı köyü kapsayan alan yağmur ormanı niteliğindeki ormanları, saf Kafkas arısı ve Maral Şelalesi ile bilinir.",
       "sources": [
         "Wikipedia (en)",
         "Turkish Airlines Blog",
         "CNN Türk",
         "goturkiye.com",
-        "Wikidata"
+        "Wikidata",
+        "Gazete Vatan"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -54,13 +62,16 @@
       "kind": "gol",
       "lat": 41.30823,
       "lon": 42.48386,
+      "hook": "Ormanın ortasındaki suyun kıyısında kısa bir yürüyüş yapılabilir.",
+      "priority": "mutlaka",
       "why": "1994'te kurulan Karagöl-Sahara Millî Parkı'nın göl bölümü; ortalama 1.800 metre yükseklikteki ormanların arasında, kıyısında küçük bir konaklama tesisi bulunan bir dağ gölü. Parkın öbür bölümü Sahara Yaylası'dır.",
       "sources": [
         "Wikipedia (en)",
         "CNN Türk",
         "goturkiye.com",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Artvinli.com"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -71,6 +82,8 @@
       "kind": "kale",
       "lat": 41.25923,
       "lon": 42.32686,
+      "hook": "Yazıtı yoktur; planı ve mimarisi Bagratlı kalelerine benzetilir.",
+      "priority": "vakit-varsa",
       "why": "Şavşat merkezine birkaç kilometre kala, Söğütlü Mahallesi'nde yüksek bir kayanın üstüne kurulu Gürcü Bagratlı dönemi kalesi. Yaklaşık 15 metrelik silindir biçimli kulesi, sarnıcı ve bir şapelin kalıntıları görülebilir.",
       "ids": {
         "osm": "node/3761638348",
@@ -80,7 +93,8 @@
         "CNN Türk",
         "Turkish Airlines Blog",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Artvinli.com"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -91,13 +105,16 @@
       "kind": "kilise",
       "lat": 41.30437,
       "lon": 42.38936,
-      "why": "Cevizli (eski adı Tibet) köyündeki katedral, Bagratlı yöneticisi Aşot Kukhi'nin 899-914 yılları arasında yaptırdığı kabul edilen yapıdır. 1885'te yıldırım düştü, kubbesi 1953'te çöktü; yıkık duvarlarda İsa ve koç başı kabartmaları seçilir.",
+      "hook": "Üst örtüsü yok olsa da bitki kabartmaları ve fresk parçaları görülür.",
+      "priority": "meraklisina",
+      "why": "Cevizli (eski adı Tibet) köyündeki katedrali Bagratlı yöneticisi Aşot Kukhi'nin 899-914 yılları arasında yaptırdığı kabul edilir. 1885'te yıldırım düştü, kubbesi 1953'te çöktü; yıkık duvarlarda İsa ve koç başı kabartmaları seçilir.",
       "sources": [
         "Kültür ve Turizm Bakanlığı",
         "CNN Türk",
         "Arkeonews",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Artvinli.com"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -108,6 +125,8 @@
       "kind": "doga",
       "lat": 41.13319,
       "lon": 42.0511,
+      "hook": "İzinli bölümünde kısaca yürünür; kuvvetli yağıştan önce ve sonra dar tabana inilmemeli.",
+      "priority": "vakit-varsa",
       "why": "Artvin-Ardanuç yolunun Ardanuç'a yakın kesimindeki dar ve dik duvarlı kanyon 2003'ten beri birinci derece doğal sit alanı. Kayalık, yer yer tek kişilik patikalarla gezilir; giriş ücretsizdir, en çok ilkbahar ve yazın ziyaret edilir. Gezilen bölümün yeri gitmeden bakılmalı.",
       "ids": {
         "osm": "way/1184671823"
@@ -117,7 +136,8 @@
         "CNN Türk",
         "goturkiye.com",
         "OpenStreetMap",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Artvinli.com"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -128,13 +148,16 @@
       "kind": "kale",
       "lat": 41.12674,
       "lon": 42.05494,
+      "hook": "2025'te kilisesinin altında, bir Bagratlı kralının olduğu öne sürülen mezar bulundu.",
+      "priority": "vakit-varsa",
       "why": "Adakale'de sarp bir kaya kütlesinin üstündeki iç kale, bir dönem Gürcü krallığının başkentiydi. Osmanlılar 1551'de aldı, Kanuni döneminde onarıldı. 2021'de başlayan kazılarda sarnıç, çeşme ve kilise kalıntıları ortaya çıktı.",
       "sources": [
         "Küre Ansiklopedi",
         "CNN Türk",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Milliyet"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -145,13 +168,16 @@
       "kind": "kilise",
       "lat": 41.07444,
       "lon": 42.16611,
+      "hook": "Kasnağındaki üçgen nişler ve pencerelerinin çevresi taş işçiliğiyle dikkat çeker.",
+      "priority": "meraklisina",
       "why": "Ardanuç'a yaklaşık 17 km uzaklıktaki Bulanık köyünde, 10.-11. yüzyıllara tarihlenen serbest haç planlı Gürcü kilisesi. Gürcüce ve Ermenice yazıtları ile bitki motifli taş kabartmaları vardır; 16. yüzyıl sonunda terk edildiği düşünülür.",
       "sources": [
         "goturkiye.com",
         "CNN Türk",
         "Arkeonews",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Artvinli.com"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -162,13 +188,16 @@
       "kind": "kilise",
       "lat": 41.1649,
       "lon": 41.95264,
+      "hook": "Kral figürü, melek kabartmaları ve fresk izleri bir arada görülür.",
+      "priority": "meraklisina",
       "why": "Hamamlı köyündeki kilise, yazıtına göre 10. yüzyıl ortasında Kral I. Sumbat döneminde yapıldı, sonradan cami olarak kullanıldı. Gövdesi büyük ölçüde sağlam; kapının üstündeki süslü güneş saati bugüne biçimini koruyarak ulaştı.",
       "sources": [
         "Kültür ve Turizm Bakanlığı",
         "CNN Türk",
         "Arkeonews",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Artvinli.com"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -179,16 +208,20 @@
       "kind": "kilise",
       "lat": 40.81408,
       "lon": 41.47144,
-      "why": "Yusufeli'nin yaklaşık 4 km güneybatısında, Tekkale köyündeki Gürcü manastırı. Bazilikanın çevresinde yemekhane, seminer odası, çan kulesi ve şapel kalıntıları var; kilise plan olarak Barhal'a benzer. Ek yapılar büyük ölçüde yıkık. Yolu açık mı, gitmeden bakılmalı.",
+      "hook": "Cephelerinde geometrik ve bitkisel kabartmalar, apsisinde fresk izleri vardır.",
+      "priority": "meraklisina",
+      "why": "Yusufeli'nin Tekkale köyündeki Gürcü manastırı. Köy baraj gölünde kaldı; Mayıs 2026'da su çekilince ortaya çıkmıştı. Bazilikanın çevresinde yemekhane, seminer odası, çan kulesi ve şapel kalıntıları var; planı Barhal'a benzer. Yolun durumu bilinmiyor. Gitmeden bakılmalı.",
       "sources": [
         "CNN Türk",
         "Wikipedia (en)",
         "Arkeonews",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Artvinli.com",
+        "DHA"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "8-barhal-kilisesi",
@@ -197,16 +230,19 @@
       "kind": "kilise",
       "lat": 40.97031,
       "lon": 41.38347,
-      "why": "Altıparmak köyündeki üç nefli Gürcü bazilikası, Kral David Magistros dönemine tarihlenir ve 17. yüzyıldan beri cami olarak kullanılıyor. Orta nefin çatısı özgün; dış cephesinde taş oymalar ve çok sayıda pencere dikkat çeker.",
+      "hook": "Taş oymaları arasında bitki motifleri var; planı Dörtkilise'ninkine benzer.",
+      "priority": "meraklisina",
+      "why": "Altıparmak köyündeki üç nefli Gürcü bazilikası, Kral David Magistros dönemine tarihlenir ve 17. yüzyıldan beri cami olarak kullanılıyor. Orta nefin çatısı özgün; dış cephesinde taş oymalar ve çok sayıda pencere dikkat çeker. İçine girilebiliyor mu, gitmeden bakılmalı.",
       "sources": [
         "Kültür ve Turizm Bakanlığı",
         "CNN Türk",
         "Turkish Airlines Blog",
         "Arkeonews",
         "goturkiye.com",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Artvinli.com"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "8-ishan-kilisesi",
@@ -215,7 +251,9 @@
       "kind": "kilise",
       "lat": 40.78557,
       "lon": 41.74734,
-      "why": "Dağyolu (İşhan) köyünde Çoruh vadisine bakan, konik çatılı büyük Gürcü kilisesi; yazıtına göre 1008'de tamamlandı, Osmanlı döneminde camiye çevrildi. 2013-2016'da onarıldı; zemindeki mozaikler yüzünden içi 2024'te hâlâ ziyarete kapalıydı. İçi açık mı, gitmeden bakılmalı.",
+      "hook": "Konik çatılı yapının zemininde mozaikler vardır; Nisan 2026'da kapalıydı.",
+      "priority": "vakit-varsa",
+      "why": "Dağyolu (İşhan) köyünde Çoruh vadisine bakan, konik çatılı büyük Gürcü kilisesi; yazıtına göre 1008'de tamamlandı, Osmanlı döneminde camiye çevrildi. 2013-2016'da onarıldı; zemininde mozaikler var. Nisan 2026 tarihli bir yerel habere göre hâlâ kapalıydı. Gitmeden bakılmalı.",
       "sources": [
         "Kültür ve Turizm Bakanlığı",
         "Habertürk",
@@ -223,9 +261,10 @@
         "Arkeonews",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "08 Haber"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "8-yusufeli-baraji",
@@ -234,12 +273,15 @@
       "kind": "baraj",
       "lat": 40.81611,
       "lon": 41.64472,
+      "hook": "Mayıs 2026'da su 100 metre kadar çekilince bir köyün camisi ve okulu ortaya çıktı.",
+      "priority": "vakit-varsa",
       "why": "Çoruh Nehri üzerindeki baraj, temelden yaklaşık 270 metre yüksekliğiyle Türkiye'nin en yüksek barajı. 2022 sonunda çalışmaya başladı, göl 2023'te dolmaya başladı; eski Yusufeli ilçe merkezi sular altında kaldı ve yeni yerleşime taşındı.",
       "sources": [
         "Wikipedia (en)",
         "Wikidata",
         "OpenStreetMap",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "DHA"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -250,11 +292,14 @@
       "kind": "doga",
       "lat": 41.1525,
       "lon": 41.77222,
-      "why": "Artvin merkezine yakın orman içi yayla; ormaniçi dinlenme yeri ve küçük bungalovlarıyla bilinir, Atabarı kayak merkezine de yakındır. Her yaz başında yapılan şenlikte boğa güreşleri, halk oyunları ve canlı müzik olur.",
+      "hook": "Temmuz 2026'daki 45. festivalde 157 boğa sekiz sınıfta güreşti.",
+      "priority": "vakit-varsa",
+      "why": "Artvin merkezine yakın orman içi yayla; ormaniçi dinlenme yeri ve küçük bungalovlarıyla bilinir, Atabarı kayak merkezine de yakındır. Her yaz yapılan şenlikte boğa güreşleri, halk oyunları ve canlı müzik olur.",
       "sources": [
         "CNN Türk",
         "Wikidata",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "DHA"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -265,6 +310,8 @@
       "kind": "doga",
       "lat": 41.14042,
       "lon": 41.6557,
+      "hook": "Cam terasına park içinden ayrı bir yol gider; buzda ve sert rüzgârda kapatılabilir.",
+      "priority": "mutlaka",
       "why": "1994'te millî park ilan edilen dar, V biçimli genç vadi; fay yamaçlarından dökülen şelaleleri ve bir kısmı endemik yüzlerce bitki türüyle bilinir. Şehre yaklaşık 12 km uzaklıktaki cam seyir terası Hatila Deresi'ne yaklaşık 220 metre yüksekten bakar.",
       "ids": {
         "osm": "way/126545992",
@@ -276,7 +323,8 @@
         "Küre Ansiklopedi",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Artvinli.com"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -287,6 +335,8 @@
       "kind": "anit",
       "lat": 41.17081,
       "lon": 41.82869,
+      "hook": "22 metrelik heykelin bulunduğu alandan kent ve vadi geniş bir açıyla görünür.",
+      "priority": "vakit-varsa",
       "why": "Şehre bakan tepedeki Atatürk heykelini Gürcü heykeltıraş Jumber Jikia çelik ve bakırdan yaptı; 2012'de tamamlandı. Dünyanın en büyük Atatürk heykeli olarak tanıtılır ve yılda 35.000'i aşkın ziyaretçi çeker.",
       "ids": {
         "osm": "node/5141353421"
@@ -296,7 +346,8 @@
         "goturkiye.com",
         "OpenStreetMap",
         "Wikidata",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Artvinli.com"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -307,6 +358,8 @@
       "kind": "kopru",
       "lat": 41.27653,
       "lon": 41.37598,
+      "hook": "Şelaleye giden yol buradan geçer; yürüyüşten önce durulabilir.",
+      "priority": "vakit-varsa",
       "why": "Arhavi'nin Kamilet Vadisi'nde yan yana duran, moloz ve kesme taştan iki kemerli Osmanlı köprüsü 18. yüzyıldan kalır. Karayolları 2003'te onardı; Mençuna Şelalesi'ne giden yol bu köprülerin üzerinden geçer.",
       "sources": [
         "TRT Haber",
@@ -324,6 +377,8 @@
       "kind": "doga",
       "lat": 41.25466,
       "lon": 41.35199,
+      "hook": "Yolu, yan yana duran iki taş Osmanlı köprüsünün üzerinden geçer.",
+      "priority": "vakit-varsa",
       "why": "Kamilet Vadisi'nde yaklaşık 92 metreden vadi tabanına dökülen şelale, Artvin'in en çok gezilen şelalelerinden. Aracın bırakıldığı yerden ağaçlıklı, yaklaşık 500 metrelik bir yolla seyir noktasına yürünür.",
       "sources": [
         "TRT Haber",
@@ -341,18 +396,37 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Adını ipe dizilip kurutulan fasulyeden alır; isteyen sirke ya da limon döker.",
+      "priority": "vakit-varsa",
       "description": "Yazın ipe dizilip güneşte kurutulan taze fasulyeden yapılan kış yemeği. Islatılıp haşlanan fasulye salça, soğan ve isteğe göre bulgurla pişirilir; üstüne naneli, pul biberli kızgın tereyağı dökülür.",
+      "ingredients": [
+        "Kurutulmuş taze fasulye",
+        "Bulgur ya da aşurelik buğday",
+        "Kuru soğan",
+        "Sıvı yağ, tereyağı",
+        "Domates ya da biber salçası",
+        "Tuz, nane, pul biber"
+      ],
+      "origin": "Yörede ipe dizilerek kurutulan fasulyeye bu ad verilir; yemeğin adı da oradan gelir. Tescil belgesi, yemeğin Artvin'de uzun yıllardır bilindiğini yazar.",
+      "whenEaten": "Özellikle kış aylarında yapılır.",
+      "howEaten": "Sade ya da üzerine sirke veya limon dökülerek yenir.",
+      "variants": "Bulgur yerine aşurelik buğday da konabilir; nane ve pul biber isteğe bağlıdır.",
       "registration": {
         "no": 303,
         "date": "2017-12-26",
+        "holder": "Artvin Ticaret ve Sanayi Odası",
+        "area": "Artvin ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Mayıs 2026'da Artvin'deki Türk Mutfağı Haftası'nda tanıtıldı. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "NTV"
+        "NTV",
+        "Türk Patent tescil belgesi",
+        "DHA"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "8-savsat-ketesi",
@@ -360,16 +434,31 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Hamur 80-100 santim açılır; köpürtülmüş tereyağı sürülür, şeritlere kesilip katlanır.",
+      "priority": "mutlaka",
       "description": "Yüksek yaylalarda otlayan ineklerin sütünden yapılan tereyağıyla katlanan yuvarlak hamurların odun ateşli kuzinede pişirilmesiyle yapılır. Dışı çıtır, içi katmanlıdır; bir tanesi 150-200 gram gelir.",
+      "ingredients": [
+        "Buğday unu",
+        "Şavşat tereyağı",
+        "Kuru maya",
+        "Su",
+        "Tuz"
+      ],
+      "origin": "Tescil belgesi geçmişinin eskiye dayandığını yazar. Tereyağı Şavşat'ta üretilir; inekler 1.300 metre ve üstündeki yaylalarda otlar.",
+      "howEaten": "İsteğe göre üzerine tereyağı sürülerek sunulur.",
       "registration": {
         "no": 745,
         "date": "2021-05-03",
+        "holder": "Şavşat Belediyesi",
+        "area": "Artvin ilinin Şavşat ilçesi.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Tescil belgesine göre pişmişi kuru buzlu köpük ambalajda satılır. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "NTV"
+        "NTV",
+        "Türk Patent tescil belgesi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -379,20 +468,37 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Mısır unu, hamsi ve pırasa, soğan, pazı, maydanoz gibi sebzelerin birlikte yoğrulup taş fırında pişirilmesiyle yapılan ekmek.",
+      "hook": "Adı ekmek olsa da katık değildir, tek başına yenir.",
+      "priority": "mutlaka",
+      "description": "Mısır unu, salamura hamsi ve pırasa, soğan, pazı, maydanoz gibi sebzelerin birlikte yoğrulup fırında pişirilmesiyle yapılan ekmek.",
+      "ingredients": [
+        "Mısır unu",
+        "Salamura hamsi",
+        "Soğan, domates, kırmızıbiber",
+        "Pırasa, pazı, maydanoz",
+        "Zeytinyağı, tereyağı",
+        "Biber salçası, tuz"
+      ],
+      "origin": "Mısır unu geleneksel olarak Hopa'dan, balık da Hopa kıyılarından gelir. Hamsi, hamura girmeden önce kaya tuzuyla en az bir hafta salamurada bekler.",
+      "howEaten": "Genellikle sıcak yenir; yanına salatalık, turp ya da soğan konur.",
       "registration": {
         "no": 904,
         "date": "2021-09-24",
+        "holder": "Hopa Ticaret ve Sanayi Odası",
+        "area": "Artvin ilinin Hopa ilçesi.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Mayıs 2026'da Artvin'deki Türk Mutfağı Haftası'nda tanıtıldı. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "NTV",
         "bizevdeyokuz",
-        "Turkish Airlines Blog"
+        "Turkish Airlines Blog",
+        "Türk Patent tescil belgesi",
+        "DHA"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "8-hatila-bali",
@@ -400,18 +506,30 @@
       "category": "bal",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Arılıkların bir bölümü doğal kaya oyuklarına ahşap destekle kurulur.",
+      "priority": "vakit-varsa",
       "description": "Hatila Vadisi Millî Parkı'ndaki Taşlıca köyü çevresinde üretilen, açık kehribar-sarı renkli, akışkan bal. Boğazda hafif bir yanma bırakır, zamanla kremamsı kristalleşebilir.",
+      "origin": "Tescil belgesi yöredeki arıcılığa yaklaşık üç yüz yıllık bir geçmiş verir. Kafkas ve Kafkas melezi arılar kullanılır; mayıs sonu ile eylül sonu arasında kovanlar vadinin her yerine konabilir.",
+      "whenEaten": "Hasat temmuzun üçüncü ya da dördüncü haftasında başlar, ağustosun ilk haftasını geçmez.",
+      "months": [
+        7,
+        8
+      ],
       "registration": {
         "no": 893,
         "date": "2021-09-17",
+        "holder": "Sınırlı Sorumlu Taşlıca Köyü Tarımsal Kalkınma Kooperatifi",
+        "area": "Artvin Merkez ilçesinde Hatila köyü ve millî parkı.",
         "group": "Bal"
       },
+      "howToFind": "Yeni balı temmuz sonu ile ağustos başında çıkar. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "NTV"
+        "NTV",
+        "Türk Patent tescil belgesi"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "8-arhavi-kestane-bali",
@@ -419,18 +537,31 @@
       "category": "bal",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Kestanenin yanında ıhlamur ve narenciye polenleri de taşıyabilir.",
+      "priority": "vakit-varsa",
       "description": "Arhavi'de çoğunlukla Kafkas arısıyla üretilen, polenlerinin en az yüzde 70'i kestaneden gelen kahverengi bal. Hafif acı ve buruk tadı, boğazda bıraktığı yanma hissiyle tanınır.",
+      "origin": "Tescil belgesi Arhavi'de arıcılığın yüzyıllar öncesine uzandığını yazar. Modern kovan da kara kovan da kullanılır; kovanlar yaklaşık 1.000 metreye kadar kurulur.",
+      "whenEaten": "Hasat genellikle ağustos ve eylüldedir; hava elverişsizse temmuzda da yapılabilir.",
+      "variants": "Süzme ya da petekli olarak satışa sunulur.",
+      "months": [
+        8,
+        9
+      ],
       "registration": {
         "no": 1252,
         "date": "2022-11-10",
+        "holder": "Arhavi Ziraat Odası",
+        "area": "Artvin ilinin Arhavi ilçesi.",
         "group": "Bal"
       },
+      "howToFind": "Yeni balı genellikle ağustos ve eylülde çıkar. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "NTV"
+        "NTV",
+        "Türk Patent tescil belgesi"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "8-borcka-demir-elmasi",
@@ -438,18 +569,32 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Kuru mısır yapraklarına sarılıp mısırla birlikte serenderde saklanır.",
+      "priority": "vakit-varsa",
       "description": "Borçka'da yetişen, şeker oranı düşük yerel elma. Ağaçları bir yıl ürün verip bir yıl dinlenir; meyvesi bozulmaya ve soğuğa dayanıklıdır, yaklaşık dokuz ay saklanabilir.",
+      "origin": "1927 tarihli bir yayın, Borçka'ya bağlı köylerin meyvelerini anlatırken bu adı da anar. Belediye fidan yetiştirir.",
+      "whenEaten": "Ekim ve kasımda toplanır.",
+      "howEaten": "Tadı mayhoştur; fırınlanarak yenir, sirkesi de yapılır.",
+      "months": [
+        10,
+        11
+      ],
       "registration": {
         "no": 1284,
         "date": "2022-12-09",
+        "holder": "Borçka Belediyesi",
+        "area": "Artvin ilinin Borçka ilçesi.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Yeni ürünü ekim ve kasımda çıkar. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "TRT Haber",
-        "NTV"
+        "NTV",
+        "Türk Patent tescil belgesi",
+        "Yeni Birlik Gazetesi"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "8-arhavi-termonisi",
@@ -457,17 +602,34 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Laz aşuresi de denir; pekmezi yerli kokulu üzümden ya da armuttan yapılır.",
+      "priority": "vakit-varsa",
       "description": "Kuru fasulye ve bulgurun nişasta, tuz ve kara üzüm ya da armut pekmeziyle koyulaşana dek pişirildiği, aşureyi andıran tatlı. Şeker katılmaz; sıcak ya da soğuk yenir.",
+      "ingredients": [
+        "Barbunya ya da kuru fasulye",
+        "Pilavlık bulgur",
+        "Üzüm ya da armut pekmezi",
+        "Mısır nişastası ya da unu",
+        "Su",
+        "Tuz"
+      ],
+      "origin": "Arhavi aşuresi adıyla da bilinir. Pekmezinde kullanılan yerli, kokulu üzüm isabella çeşididir.",
+      "howEaten": "Sıcak ya da soğuk sunulur; üzerine orta irilikte çekilmiş fındık serpilebilir.",
+      "variants": "Barbunya ile kuru fasulye birlikte de kullanılabilir.",
       "registration": {
         "no": 1732,
         "date": "2025-05-05",
+        "holder": "Arhavi Ticaret ve Sanayi Odası; Arhavi Belediye Başkanlığı",
+        "area": "Artvin ilinin Arhavi ilçesi.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "Küre Ansiklopedi"
+        "Küre Ansiklopedi",
+        "Türk Patent tescil belgesi"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "8-artvin-cag-kebabi",
@@ -475,12 +637,21 @@
       "category": "yemek",
       "registered": false,
       "registrationType": null,
+      "hook": "Artvinli dönerciler, Çoruh havzasında aç kalan bir çobanın buluşu olduğunu anlatır.",
+      "priority": "vakit-varsa",
       "description": "Kuzu etinin yatay şişte odun ateşinde yavaşça pişirildiği döner; Artvin'de en çok Ardanuç'ta bilinir. Artvinli ustalar meşe odunu ve yaylada otlamış hayvanların etini kullandıklarını söyler.",
+      "ingredients": [
+        "Kuzu eti"
+      ],
+      "origin": "Anlatıya göre bir çoban eti yalnızca soğan, tuz ve biberle ağaç şişte pişirmiştir. Artvin Ticaret ve Sanayi Odası Aralık 2024'te “Artvin Yatık Döneri” adıyla tescile başvurdu.",
+      "howToFind": "2017 tarihli bir gezi yazısı Ardanuç'ta bir dönerciyi önerir; Yusufeli'de dönerci kardeşler 2024'te kavanozda da satıyordu.",
       "sources": [
         "bizevdeyokuz",
         "Karar",
         "NTV",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Gazete Vatan (İHA)"
       ],
       "verifiedOn": "2026-12-14"
     }

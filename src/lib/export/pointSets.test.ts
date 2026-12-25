@@ -31,8 +31,8 @@ const OWN_PLACES: Readonly<Record<string, OwnPlace>> = {
   [OWN_VENUE]: { name: 'Teyzemin fırını', province: 61, lat: 40.1, lon: 39.2 },
   [OWN_UNLOCATED]: { name: 'Yeri belirsiz', province: 23 },
 };
-// Atlasın konumu yazılmamış bir mekânı.
-const UNLOCATED = Object.values(atlasByPlate).flatMap(({ venues }) => venues.filter(({ lat }) => lat === null).map(({ id }) => `mekan:${id}`))[0];
+// Atlasın konumu yazılmamış, durumu açık bir mekânı.
+const UNLOCATED = Object.values(atlasByPlate).flatMap(({ venues }) => venues.filter(({ lat, status }) => lat === null && status === undefined).map(({ id }) => `mekan:${id}`))[0];
 const [TRIP, TRIP_2] = ['gmja3k2x1', 'gmja3k2x2'];
 const [LIST, LIST_2] = ['lmja3k9z0', 'lmja3k9z1'];
 
@@ -279,6 +279,13 @@ describe('rastgele defterlerde', () => {
       ...venues.map((record) => [`mekan:${record.id}`, record.lat !== null] as const),
     ]),
   );
+  // Atlasta kapandı yazılı yer ve mekânlar: rotada, defterde kapandı denenle aynı kovadadır.
+  const atlasClosed = new Set<string>(
+    Object.values(atlasByPlate).flatMap(({ places, venues }) => [
+      ...places.filter(({ status }) => status === 'kapandi').map(({ id }) => `yer:${id}`),
+      ...venues.filter(({ status }) => status === 'kapandi').map(({ id }) => `mekan:${id}`),
+    ]),
+  );
   const POOL = [
     ...[23, 61, 2].flatMap((plate) => (['yer', 'lezzet', 'mekan'] as const).flatMap((type) => recordKeys(plate, type).slice(0, 4))),
     ...Object.keys(OWN_PLACES),
@@ -380,7 +387,7 @@ describe('rastgele defterlerde', () => {
     if (located === undefined) {
       return 'dropped';
     }
-    if (route && journal.closed?.includes(key)) {
+    if (route && (journal.closed?.includes(key) || atlasClosed.has(key))) {
       return 'closed';
     }
     if (key.startsWith('lezzet:')) {

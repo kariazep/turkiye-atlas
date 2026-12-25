@@ -2,6 +2,11 @@
   "schemaVersion": 1,
   "sources": [
     {
+      "name": "08 Haber",
+      "class": 3,
+      "url": "https://08haber.com/"
+    },
+    {
       "name": "24 Saat Gazetesi",
       "class": 3,
       "url": "https://www.24saatgazetesi.com/"
@@ -151,6 +156,11 @@
       "url": "https://dergipark.org.tr/tr/download/article-file/2683757"
     },
     {
+      "name": "Artvinli.com",
+      "class": 3,
+      "url": "https://artvinli.com/"
+    },
+    {
       "name": "Atatürk Kültür Merkezi (Serkan Kılıç makalesi)",
       "class": 2,
       "url": "https://akmb.gov.tr/"
@@ -206,9 +216,29 @@
       "url": "https://bartin.ktb.gov.tr/Eklenti/148675,bakka-kent-rehberi-260708pdf.pdf"
     },
     {
+      "name": "Batı Karadeniz Kalkınma Ajansı",
+      "class": 1,
+      "url": "https://bakkakutuphane.org/"
+    },
+    {
+      "name": "Bayburt Belediyesi",
+      "class": 1,
+      "url": "https://www.bayburt.bel.tr/"
+    },
+    {
+      "name": "Bayburt Haber",
+      "class": 3,
+      "url": "https://www.bayburthaber.com/"
+    },
+    {
       "name": "Bayburt İl Kültür ve Turizm Müdürlüğü",
       "class": 1,
       "url": "https://bayburt.ktb.gov.tr/"
+    },
+    {
+      "name": "Bayburt Postası",
+      "class": 3,
+      "url": "https://www.bayburtpostasi.com.tr/"
     },
     {
       "name": "beingturkish.com",
@@ -254,6 +284,11 @@
       "name": "Bingöl İl Kültür ve Turizm Müdürlüğü",
       "class": 1,
       "url": "https://bingol.ktb.gov.tr/"
+    },
+    {
+      "name": "Bir Hayalin Peşinde",
+      "class": 3,
+      "url": "https://www.birhayalinpesinde.com/"
     },
     {
       "name": "Bitlis İl Kültür ve Turizm Müdürlüğü",
@@ -386,6 +421,11 @@
       "url": "https://dergipark.org.tr/tr/pub/jtri"
     },
     {
+      "name": "DergiPark (Ünlü, 2025)",
+      "class": 2,
+      "url": "https://dergipark.org.tr/tr/"
+    },
+    {
       "name": "Dersim Gazetesi",
       "class": 3,
       "url": "https://dersimgazetesi.net/"
@@ -429,6 +469,11 @@
       "name": "Doğa Koruma ve Millî Parklar 5. Bölge Müdürlüğü",
       "class": 1,
       "url": "https://bolge5.tarimorman.gov.tr/"
+    },
+    {
+      "name": "Doğa ve Gezi",
+      "class": 3,
+      "url": "https://dogavegezi.com/"
     },
     {
       "name": "DÖSİMM Müze ve Ören Yeri Ücretleri",
@@ -546,6 +591,11 @@
       "url": "https://erzurum.ktb.gov.tr/"
     },
     {
+      "name": "Eskişehir Haber",
+      "class": 3,
+      "url": "https://www.eskisehirhaber26.com/"
+    },
+    {
       "name": "Eskişehir İl Kültür ve Turizm Müdürlüğü",
       "class": 1,
       "url": "https://eskisehir.ktb.gov.tr/"
@@ -569,6 +619,11 @@
       "name": "Folklor/Edebiyat Dergisi",
       "class": 2,
       "url": "https://folkloredebiyat.org/"
+    },
+    {
+      "name": "Forbes Türkiye",
+      "class": 3,
+      "url": "https://www.forbes.com.tr/"
     },
     {
       "name": "Fırat Kalkınma Ajansı",
@@ -644,6 +699,11 @@
       "name": "Gaziantep İl Kültür ve Turizm Müdürlüğü",
       "class": 1,
       "url": "https://gaziantep.ktb.gov.tr/"
+    },
+    {
+      "name": "Gerçek Gündem",
+      "class": 3,
+      "url": "https://www.gercekgundem.com/"
     },
     {
       "name": "Gerçek Gündem (gzt.com)",
@@ -1305,6 +1365,11 @@
       "url": "https://muratpasa-bld.gov.tr/"
     },
     {
+      "name": "Museum of Wander",
+      "class": 3,
+      "url": "https://museumofwander.com/"
+    },
+    {
       "name": "muthisyerler",
       "class": 3,
       "url": "https://www.muthisyerler.com/"
@@ -1605,6 +1670,11 @@
       "url": "https://www.sigortahaber.com/"
     },
     {
+      "name": "sinanhamamsarilar.com",
+      "class": 3,
+      "url": "https://www.sinanhamamsarilar.com/"
+    },
+    {
       "name": "Sinop İl Kültür ve Turizm Müdürlüğü",
       "class": 1,
       "url": "https://sinop.ktb.gov.tr/"
@@ -1628,6 +1698,11 @@
       "name": "Slow Food Vakfı (Lezzet Arşivi)",
       "class": 2,
       "url": "https://www.fondazioneslowfood.com/en/what-we-do/the-ark-of-taste/"
+    },
+    {
+      "name": "Small and Boutique Hotels",
+      "class": 3,
+      "url": "https://www.boutiquesmallhotels.com/"
     },
     {
       "name": "Son Dakika",
@@ -1729,6 +1804,11 @@
       "url": "https://www.tatilbudur.com/"
     },
     {
+      "name": "Tatilox",
+      "class": 3,
+      "url": "https://www.tatilox.com/"
+    },
+    {
       "name": "TDV İslâm Ansiklopedisi",
       "class": 2,
       "url": "https://islamansiklopedisi.org.tr/"
@@ -1772,6 +1852,11 @@
       "name": "tourturka.com",
       "class": 3,
       "url": "https://tourturka.com/"
+    },
+    {
+      "name": "Trabzon Büyükşehir Belediyesi",
+      "class": 1,
+      "url": "https://kurumsal.trabzon.bel.tr/"
     },
     {
       "name": "Trabzon İl Kültür ve Turizm Müdürlüğü",
@@ -2251,6 +2336,11 @@
       "name": "Çok Okuyan Çok Gezen",
       "class": 3,
       "url": "https://cokokuyancokgezen.com/"
+    },
+    {
+      "name": "Çorum Belediyesi",
+      "class": 1,
+      "url": "https://www.corum.bel.tr/"
     },
     {
       "name": "Çorum İl Kültür ve Turizm Müdürlüğü",

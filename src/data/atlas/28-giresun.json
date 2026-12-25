@@ -1,8 +1,10 @@
 {
   "schemaVersion": 2,
   "province": 28,
-  "updatedOn": "2026-12-24",
-  "contentLevel": 1,
+  "updatedOn": "2026-12-25",
+  "contentLevel": 2,
+  "tagline": "Karadeniz'deki adası, yaylaları, mavi gölü ve tombul fındığıyla bilinir.",
+  "intro": "Giresun'un merkezinde bir kale ile kiliseden çevrilme bir müze, kıyının açığında ise Giresun Adası vardır. Dereli'de Kuzalan Şelalesi, Mavi Göl ve Kümbet Yaylası yer alır. Şebinkarahisar'da bir kale ile dört katlı Meryem Ana Manastırı bulunur. Sofrada Görele'nin pidesi ve dondurması, Çavuşlu'nun ekmeği, fındık ezmeli kadayıf ve ısırgan yer alır; tombul fındık Avrupa Birliği'nde de tescillidir.",
   "whenToGo": "Hava haziran başından ekim sonuna kadar gezmek için ılımandır. Eylül ve ekimde sık sık yağmur yağar.",
   "bestMonths": [
     6,
@@ -19,6 +21,8 @@
       "kind": "tarihi-alan",
       "lat": 40.92889,
       "lon": 38.43611,
+      "hook": "Halkın dilek taşı diye bildiği Hamza Taşı buradadır; 71 bitki türü yetişir.",
+      "priority": "mutlaka",
       "why": "Kıyıdan bir buçuk kilometre kadar açıktaki yaklaşık 4 hektarlık ada, Amazon ve Argonot söylenceleriyle anılır; surlar, kilise ve şapel kalıntıları, yüzlerce mezar bulundu. Limandan tekneyle gidilir, her mayısta Aksu şenliğinin bir durağıdır.",
       "fee": "ucretsiz",
       "sources": [
@@ -37,10 +41,13 @@
       "kind": "kale",
       "lat": 40.92146,
       "lon": 38.39183,
+      "hook": "Kent merkezinin üstünde, geçmişi MÖ 2. yüzyıla uzanan bir arkeolojik sit alanıdır.",
+      "priority": "vakit-varsa",
       "why": "Şehrin en yüksek tepesindeki kale Pontus döneminden kalma sayılır; Roma, Bizans ve Osmanlı'da da kullanıldı. Surların yanında kaya mezarları ve Topal Osman Ağa'nın anıt mezarı vardır; tepeden Karadeniz ve Giresun Adası görülür. Gitmeden bakılmalı.",
       "sources": [
         "Küre Ansiklopedi",
-        "Wikidata"
+        "Wikidata",
+        "Haber7"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -51,6 +58,8 @@
       "kind": "muze",
       "lat": 40.91944,
       "lon": 38.39389,
+      "hook": "19. yüzyıldan kalan bir Rum kilisesinin içinde gezilir.",
+      "priority": "vakit-varsa",
       "why": "Rum cemaatinin 19. yüzyıl ortasında yaptırdığı Gogora Kilisesi, mübadeleden sonra bir süre cezaevi oldu; 1982-1988 onarımının ardından müze olarak açıldı. Tunç Çağı'ndan Osmanlı'ya arkeolojik eserler ve yöresel giysi, takı, silahlar sergilenir.",
       "fee": "ucretsiz",
       "sources": [
@@ -69,7 +78,9 @@
       "kind": "kale",
       "lat": 41.00756,
       "lon": 38.82102,
-      "why": "İki koy arasında denize uzanan burundaki kale, eski kaynaklarda Saint Jean diye geçer; Trabzon Komnenosları onardı. İçinde sarnıçlar ve 1875'te camiye çevrilen bir şapel bulunur, 120 basamaklı merdivenle çıkılır.",
+      "hook": "Surların içinde sarnıçlar ve camiye çevrilmiş bir şapel vardır.",
+      "priority": "vakit-varsa",
+      "why": "İki koy arasında denize uzanan burundaki kale, eski kaynaklarda Saint Jean diye geçer; Trabzon Komnenosları onardı. Şapeli 1875'te camiye çevrildi; kaleye 120 basamaklı merdivenle çıkılır.",
       "ids": {
         "osm": "way/213202971",
         "wikidata": "Q6035004"
@@ -89,6 +100,8 @@
       "kind": "kale",
       "lat": 40.28475,
       "lon": 38.42913,
+      "hook": "Sarp kayalığın üstünden Kelkit havzasına bakar.",
+      "priority": "vakit-varsa",
       "why": "Kelkit havzasına bakan sarp kayalığın üstündeki eski adıyla Koloneia kalesi, Bizans, Mengücek, Selçuklu ve Osmanlı dönemlerinden izler taşır. Selçuklu kapısı, kayaya oyulmuş sarnıçlar ve Kırk Badal su tüneli öne çıkar; bir bölümü yıkıktır.",
       "ids": {
         "osm": "way/172680535"
@@ -108,6 +121,8 @@
       "kind": "kilise",
       "lat": 40.27591,
       "lon": 38.50719,
+      "hook": "Sarp kayanın içinde 32 oda, dört kat boyunca merdivenlerle birbirine bağlanır.",
+      "priority": "mutlaka",
       "why": "Şebinkarahisar'ın 11 km kadar doğusunda, sarp bir kaya yüzüne dört kat hâlinde oyulan manastırda merdivenlerle bağlanan 32 oda vardır. 2013-2014'te onarılıp ziyarete açıldı; Sümela'ya benzerliğiyle anılır.",
       "fee": "ucretsiz",
       "ids": {
@@ -131,7 +146,9 @@
       "kind": "muze",
       "lat": 40.28875,
       "lon": 38.42294,
-      "why": "Atatürk'ün 1924'teki gezisinde bir gece kaldığı iki katlı ahşap ev, 1982'de müze olarak açıldı. Kullandığı oda eşyalarıyla korunur; yöresel etnografik eşyalar ve yaklaşık 500 kitaplık bir Atatürk kitaplığı da vardır.",
+      "hook": "Atatürk'ün 1924'te kaldığı odada yataklar, çalışma masası ve piyano korunur.",
+      "priority": "meraklisina",
+      "why": "Atatürk'ün 1924'teki gezisinde bir gece kaldığı iki katlı ahşap ev, 1982'de müze olarak açıldı. Kullandığı oda eşyalarıyla korunur; yöresel etnografik eşyalar ve yaklaşık 500 kitaplık bir Atatürk kitaplığı da vardır. Haftanın belirli günlerinde açılır; gitmeden sorulmalı.",
       "sources": [
         "Küre Ansiklopedi",
         "Wikipedia (en)",
@@ -139,7 +156,7 @@
         "OpenStreetMap",
         "Wikidata"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "28-mavi-gol",
@@ -148,7 +165,9 @@
       "kind": "gol",
       "lat": 40.63542,
       "lon": 38.3824,
-      "why": "Kuzalan Tabiat Parkı içinde, Göksu Deresi üzerindeki küçük göller; kireçtaşı ve sodalı su suya turkuaz renk verir. 2015 dolaylarında tanınıp kısa sürede ilin en çok ziyaret edilen doğa noktalarından biri oldu. Suyu bulanmış olabilir; gitmeden bakılmalı.",
+      "hook": "Suyu hazirandan itibaren turkuaza döner; bulanık olduğu dönemler de olur.",
+      "priority": "mutlaka",
+      "why": "Kuzalan Tabiat Parkı içinde, Göksu Deresi üzerindeki küçük göller; kireçtaşı ve sodalı su turkuaz renk verir. 2015 dolaylarında tanındı, çok gezilen bir yer oldu. Haziran 2025'te dere ıslahı suyu bulandırdı; ağustosta bir haber suyu turkuaz diye anlattı. Gitmeden bakılmalı.",
       "ids": {
         "osm": "node/6635095985"
       },
@@ -157,9 +176,11 @@
         "memurlar.net",
         "Hürriyet",
         "goturkiye.com",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Bengütürk",
+        "Dünya"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "28-kuzalan-selalesi",
@@ -168,6 +189,8 @@
       "kind": "doga",
       "lat": 40.63232,
       "lon": 38.39428,
+      "hook": "Çevresindeki parkta, eskiden mısır öğüten iki ahşap su değirmeni vardır.",
+      "priority": "vakit-varsa",
       "why": "Dereli-Şebinkarahisar yolu üzerinde, Aksu Deresi'nin traverten basamaklardan yaklaşık 20 metre döküldüğü şelale; çevresindeki tabiat parkında yürüyüş yolları ve iki eski ahşap su değirmeni bulunur.",
       "sources": [
         "Küre Ansiklopedi",
@@ -183,12 +206,15 @@
       "kind": "doga",
       "lat": 40.56028,
       "lon": 38.43611,
+      "hook": "Yazın binlerce turist ağırlar, kışın çam ormanları karla kaplanır.",
+      "priority": "vakit-varsa",
       "why": "Dereli'de yaklaşık 1.650-1.800 metredeki ladin ve çam ormanlarıyla çevrili yayla; taş temelli iki katlı evleri, bungalovları ve kamp alanları vardır. Her yıl temmuzun ikinci haftasında yayla şenliği yapılır.",
       "sources": [
         "Küre Ansiklopedi",
         "NTV",
         "Habertürk",
-        "Wikidata"
+        "Wikidata",
+        "Son Dakika"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -199,6 +225,8 @@
       "kind": "kale",
       "lat": 40.93943,
       "lon": 38.69226,
+      "hook": "Yağlıdere'ye bakan sarp tepeye patikayla çıkılır.",
+      "priority": "meraklisina",
       "why": "Espiye'nin 2-3 km batısında, Yağlıdere'ye bakan yaklaşık 250 metrelik sarp tepedeki küçük kale; iki yarım yuvarlak kuleyle korunan bir girişi ve sarnıç ya da mezar olduğu düşünülen tonozlu bir yapısı vardır. Gitmeden bakılmalı.",
       "ids": {
         "osm": "way/307110349"
@@ -217,11 +245,14 @@
       "kind": "doga",
       "lat": 40.88435,
       "lon": 39.10126,
+      "hook": "Çiçekli çayırlarında temmuzda eski bir yayla şenliği yapılır.",
+      "priority": "meraklisina",
       "why": "Trabzon sınırına yakın, 2.182 metrelik Sis Dağı'nın yamaçlarında çiçekli çayırlar ve dağınık yayla evleri bulunur. Temmuzda Giresun ve Trabzon'dan gelenlerin yöresel giysilerle katıldığı eski bir yayla şenliği yapılır.",
       "sources": [
         "Wikipedia (en)",
         "Milliyet",
-        "Wikidata"
+        "Wikidata",
+        "Türkgün"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -232,6 +263,8 @@
       "kind": "kilise",
       "lat": 40.53043,
       "lon": 38.6011,
+      "hook": "Dış duvarları ayakta kalan yapının yakınında taş kemerli bir köprü vardır.",
+      "priority": "meraklisina",
       "why": "Tarihî Şah Yolu üzerindeki yüksek Çakrak köyünde 19. yüzyılda yeniden yapılan kilise ile yakınındaki taş kemer köprü birlikte gezilir. Kilisenin onarımı 2020'lerde başladı, kazıda fresklerle bezeli sütunlar ortaya çıktı. İçi açık mı, gitmeden bakılmalı.",
       "sources": [
         "Küre Ansiklopedi",
@@ -246,22 +279,27 @@
     {
       "id": "28-giresun-tombul-findigi",
       "name": "Giresun Tombul Fındığı",
-      "category": "meyve",
+      "category": "kuruyemis",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Zarı kolay soyulur, yağı boldur; Avrupa Birliği'nde de korunan bir üründür.",
+      "priority": "mutlaka",
       "description": "Çotanak denen salkımlarda yetişen, parlak kahverengi kabuklu, yuvarlak ve iri iç fındık; zarı kolay soyulur, yağ oranı yüksektir. 2001'de tescillendi, 2022'de AB'de de korumaya alındı.",
       "registration": {
         "no": 31,
         "date": "2001-10-10",
+        "area": "Giresun ili ile Trabzon'un Beşikdüzü ve Vakfıkebir ilçelerine kadar uzanan sahil şeridi.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "2026 temmuzunda Karadeniz Sahil Yolu kenarındaki tezgâhlarda taze ve kurutulmuş fındık satılıyordu; haber çeşidini yazmaz.",
       "badges": [
         "ab-tescil"
       ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "Gazete Vatan"
+        "Gazete Vatan",
+        "NTV"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -271,12 +309,22 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "İki malzemesi vardır: kavrulmuş yöre fındığı ve pudra şekeri.",
+      "priority": "vakit-varsa",
       "description": "Kavrulup zarı alınan tescilli Giresun fındıklarının pudra şekeriyle iki kez çekilmesiyle yapılan ezme; içinde küçük fındık parçaları kalır, başka tatlandırıcı ya da katkı kullanılmaz.",
+      "ingredients": [
+        "Giresun fındığı",
+        "Pudra şekeri"
+      ],
+      "origin": "Tescil belgesi, eskiden kavrulmuş fındığın makinede çekilip ya da havanda dövülüp toz şekerle karıştırıldığını yazar.",
       "registration": {
         "no": 526,
         "date": "2020-08-25",
+        "holder": "S.S. Fındık Tarım Satış Kooperatifleri Birliği",
+        "area": "Giresun ili.",
         "group": "Çikolata, şekerleme ve türevi ürünler"
       },
+      "howToFind": "Bir köşe yazısında Fiskobirlik'in adıyla birlikte anılır. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Türkiye Gazetesi"
@@ -289,19 +337,35 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Tereyağıyla fırınlanan tel kadayıfın sütlü şerbetle ıslatılıp fındık ezmesiyle harmanlanmasıyla yapılan tatlı; üzerine çoğunlukla fındık unu ya da kırık fındık serpilir.",
+      "hook": "Şerbetine süt girer; kıvamı helvayı andırır.",
+      "priority": "mutlaka",
+      "description": "Arasına kıyılmış fındık konup tereyağıyla fırınlanan tel kadayıfın sütlü şerbetle ıslatılıp fındık unuyla yoğrulması ve tepsiye bastırılmasıyla yapılan tatlı.",
+      "ingredients": [
+        "Kuru tel kadayıf",
+        "Giresun tombul fındığı",
+        "Fındık unu",
+        "Tereyağı",
+        "Tam yağlı inek sütü",
+        "Toz beyaz şeker"
+      ],
+      "origin": "Tescil belgesi tatlının geçmişini 1991 yılına dayandırır.",
+      "whenEaten": "2026 tarihli bir habere göre yörenin kadayıf tatlıları ramazanda yöre halkından, yazın turistlerden ilgi görür.",
+      "howEaten": "Yaklaşık 8 x 9 santimetrelik parçalar hâlinde sunulur; kıvamı helvanınkine benzer.",
       "registration": {
         "no": 1345,
         "date": "2023-03-23",
+        "holder": "Giresun Ticaret ve Sanayi Odası",
+        "area": "Giresun ili; Merkez, Bulancak, Piraziz, Keşap, Espiye ve Görele ilçeleri.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Günlük üretilip tüketilir; tescil sınırındaki Merkez, Bulancak, Piraziz, Keşap, Espiye ve Görele'de aranır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Habertürk",
         "yemek.com",
         "YouTube: Ayaküstü Lezzetler"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "28-cavuslu-ekmegi",
@@ -309,15 +373,29 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Mayası önceki günün hamurundan ayrılır, taş fırında yaklaşık 70 dakika pişer.",
+      "priority": "vakit-varsa",
       "description": "Görele'nin Çavuşlu beldesinde ekşi mayayla yapılan, pişince üstüne bulamaç sürülen parlak ve kalın kabuklu ekmek; içi süngerimsidir, oda sıcaklığında bir haftadan fazla dayanır.",
+      "ingredients": [
+        "Ekmeklik buğday unu",
+        "Ekşi maya",
+        "Su",
+        "Tuz"
+      ],
+      "origin": "2017 tarihli bir haber ekmeğin 150 yıldır üretildiğini yazar.",
+      "variants": "850, 1.750 ve 2.450 gramlık üç boyda satılır.",
       "registration": {
         "no": 623,
         "date": "2020-12-09",
+        "holder": "Görele Belediyesi",
+        "area": "Giresun ili, Görele ilçesi, Çavuşlu beldesi.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Beldenin taş fırınlarında çıkar; 2017'de Artvin, Rize ve Trabzon otobüsleri fırınların önünde mola veriyordu.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "NTV"
+        "NTV",
+        "TRT Haber"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -327,15 +405,28 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Kapağı çamurla sıvanan taş fırında saatlerce pişer, soğuk yenir.",
+      "priority": "vakit-varsa",
       "description": "Karkas ağırlığı 10-15 kg olan erkek kara oğlakların yöreye özgü biçimde fırında pişirilmesiyle yapılan kebap; temmuz başından ekim sonuna kadar hazırlanır.",
+      "ingredients": [
+        "Kara oğlak eti",
+        "Kaya tuzu"
+      ],
+      "origin": "Tescil belgesi, kebabın eskiden gurbete gidenlerin yol yiyeceği olduğunu yazar.",
+      "whenEaten": "Temmuz başından ekim sonuna kadar hazırlanır; tescil belgesi eskiden daha çok kış yemeği olarak yendiğini yazar.",
+      "howEaten": "Soğuk yenir; piştikten sonra soğutulup parçalanır ve kiloyla satılır.",
       "registration": {
         "no": 582,
         "date": "2020-10-27",
+        "holder": "Giresun Tarım ve Orman İl Müdürlüğü",
+        "area": "Giresun ili, Alucra ilçesi.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "2024 tarihli bir haberde Elmacık köyündeki bir usta cumartesileri satış yaptığını söyler; gitmeden sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "Ekonomist"
+        "Ekonomist",
+        "Mynet"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -345,15 +436,31 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Hayır yapmak isteyen parasını öder, dondurmacı “sebil” diye çağırır, gelen ücretsiz yer.",
+      "priority": "vakit-varsa",
       "description": "Süt, şeker, salep ve meyan kökünden yapılan yumuşak, kaymak kıvamlı dondurma; eskiden kış karı kuyularda saklanıp yazın buzuyla yapılırdı. Yaklaşık 200 yıllık geçmişiyle anılır.",
+      "ingredients": [
+        "İnek sütü",
+        "Beyaz şeker",
+        "Salep",
+        "Su",
+        "Meyan kökü özütü"
+      ],
+      "origin": "Eskiden yalnızca düğün ve bayram gibi özel günlerde yapılırdı, zamanla günlük satışa geçti. Üçüncü kuşak bir usta mesleğin dedesinden babasına, ondan da kendisine geçtiğini anlatır.",
+      "whenEaten": "Yazın olduğu gibi kışın da yenir; 2022 tarihli bir haber talebin temmuzdan sonra arttığını yazar.",
       "registration": {
         "no": 436,
         "date": "2019-06-21",
+        "holder": "Görele Belediyesi",
+        "area": "Giresun ili, Görele ilçesi.",
         "group": "Dondurmalar ve yenilebilir buzlar"
       },
+      "howToFind": "Görele'de yaz kış aranabilir.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "NTV"
+        "NTV",
+        "Ensonhaber",
+        "Aydınlık"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -363,12 +470,23 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Eti beyaz, tadı mayhoştur; hasadı kasımın ikinci haftasını bekler.",
+      "priority": "vakit-varsa",
       "description": "Aynı meyvede sarı, yeşil ve kırmızının bir arada görüldüğü yerel elma; geç donlara ve yaygın elma hastalıklarına dayanıklıdır, ilaçsız yetiştirilir. Giresun'un fındıktan sonraki ikinci tescilli ürünüdür.",
+      "origin": "Tescil belgesi, uzun yıllardır dağınık hâlde yetiştirildiğini, son yıllarda bodur ve yarı bodur anaçlarla kapama bahçelerde de üretildiğini yazar.",
+      "whenEaten": "Kasımın ikinci haftasında hasat edilir.",
+      "howEaten": "Kurutmaya da elverişlidir.",
+      "months": [
+        11
+      ],
       "registration": {
         "no": 204,
         "date": "2016-12-21",
+        "holder": "Piraziz Ziraat Odası",
+        "area": "Giresun ili, Piraziz ilçesi; Domuz Deresi ile Abdal Deresi arası, 10-350 metre yükselti.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Hürriyet"
@@ -381,12 +499,22 @@
       "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Güneşte kurutulan bu küçük taneli fasulye 15 dakikada pişer.",
+      "priority": "vakit-varsa",
       "description": "Çamoluk'ta 960-1.600 metre yükseltide yetişen, yumurta biçimli küçük tanelerden oluşan kuru fasulye; yaklaşık 15 dakikada pişer. Ağustos sonundan eylül sonuna kadar elle toplanıp güneşte kurutulur.",
+      "origin": "Tescil belgesi, fasulyeye Osmanlı dönemi kayıtlarında da rastlandığını ve yörede “Mindaval guru fasulyası” diye bilindiğini yazar.",
+      "months": [
+        8,
+        9
+      ],
       "registration": {
         "no": 348,
         "date": "2018-05-02",
+        "holder": "Çamoluk Belediye Başkanlığı",
+        "area": "Giresun ili, Çamoluk ilçesi; merkez mahalleleri ve belgede sayılan köyler.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Turkish Agri News"
@@ -399,15 +527,24 @@
       "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Yörede çorbası, yemeği ve çayı yapılır; liflerinden de yararlanılır.",
+      "priority": "vakit-varsa",
       "description": "Giresun'da toplanan ısırgan otu; yöre mutfağında başka yabani otlar ve fındık unuyla pişirilip mısır ekmeğiyle yenen yeşil çorbaların başlıca otlarındandır.",
+      "howEaten": "Çorbası mısır ekmeğiyle yenir.",
+      "variants": "Bir ziyaretçi 2025'teki Yeşil Lezzetler Festivali'nde ısırganlı pide yediğini söyler.",
       "registration": {
         "no": 1052,
         "date": "2022-03-17",
+        "holder": "Giresun İl Tarım ve Orman Müdürlüğü",
+        "area": "Giresun ili.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Kentteki Yeşil Lezzetler Festivali'nde aranır; 2025'te stantlarda tazesi vardı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "Türkiye Gazetesi"
+        "Türkiye Gazetesi",
+        "Ekonomim",
+        "Haber7"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -417,7 +554,10 @@
       "category": "yemek",
       "registered": false,
       "registrationType": null,
+      "hook": "Kapalı ince hamurun içi kıymayla, peynirle ya da kavurmayla dolar.",
+      "priority": "vakit-varsa",
       "description": "İnce hamurla kapalı yapılan, bol tereyağıyla sunulan pide; kıymalı, peynirli, kavurmalı ya da karışık çeşitleri odun fırınında pişirilir.",
+      "howToFind": "Görele'nin pide salonlarında aranır.",
       "sources": [
         "yemek.com",
         "YouTube: Ayaküstü Lezzetler"
@@ -430,7 +570,16 @@
       "category": "yemek",
       "registered": false,
       "registrationType": null,
+      "hook": "Tereyağı ve yumurtayla yetinen sade bir pidedir; peyniri isteyen ekletir.",
+      "priority": "vakit-varsa",
       "description": "İçine bol tereyağı konan, üzerine yumurta kırılarak peynirli ya da peynirsiz pişirilen pide; il merkezindeki pidecilerin bilinen çeşitlerindendir.",
+      "ingredients": [
+        "Pide hamuru",
+        "Tereyağı",
+        "Yumurta",
+        "Peynir (isteğe bağlı)"
+      ],
+      "howToFind": "İl merkezindeki pide salonlarında çıkar.",
       "sources": [
         "Türkiye Gazetesi",
         "yemek.com",
@@ -440,5 +589,34 @@
       "verifiedOn": "2026-12-14"
     }
   ],
-  "venues": []
+  "venues": [],
+  "buys": [
+    {
+      "id": "28-tamzara-dokumasi",
+      "name": "Tamzara Dokuması",
+      "kind": "el-sanati",
+      "hook": "Çözgüsü pamuktur, el tezgâhında dokunur; bugün şal ve kravat da olur.",
+      "description": "Şebinkarahisar'da el emeğiyle dokunan, çözgüsü pamuk, kareli ve çizgili desenli kumaş. Eskiden sofra bezi, peştamal ve başörtüsü yapılırdı; bugün gömlek, şal, kravat ve masa örtüsüne dönüşür.",
+      "registration": {
+        "no": 460,
+        "date": "2019-09-30",
+        "holder": "Şebinkarahisar Belediyesi",
+        "area": "Giresun ili, Şebinkarahisar ilçesi.",
+        "group": "Dokumalar"
+      },
+      "whereToBuy": [
+        {
+          "name": "Kadınlar Dokuyor Kadın Girişimi Kooperatifi",
+          "kind": "uretici",
+          "district": "Şebinkarahisar",
+          "note": "2023 tarihli habere göre atölyesinde satılır; önceden sorulmalı."
+        }
+      ],
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "İstiklal"
+      ],
+      "verifiedOn": "2026-12-25"
+    }
+  ]
 }

@@ -1,8 +1,10 @@
 {
   "schemaVersion": 2,
   "province": 5,
-  "updatedOn": "2026-12-24",
-  "contentLevel": 1,
+  "updatedOn": "2026-12-25",
+  "contentLevel": 2,
+  "tagline": "Kral mezarlarının altındaki ırmak evleri, misket elması ve çiçek bamyasıyla bilinir.",
+  "intro": "Kent, Yeşilırmak'ın iki yakasında, Harşena Dağı'nın eteğinde kuruludur. Kayaya oyulmuş Pontus kral mezarları, kıyıdaki ahşap evler ve Osmanlı şehzadelerinden kalan yapılar birbirine yakındır. Taşova'da orman içindeki Borabay Gölü, Suluova'da göçmen kuşların uğradığı Yedikır, Merzifon'da resimli şadırvanıyla Kara Mustafa Paşa Camii gezilir. Sofrada baklalı dolma, toyga çorbası, keşkek ve nohut mayalı çörek yer alır; misket elması ile çiçek bamyası tescillidir.",
   "whenToGo": "Nisan, mayıs, haziran, eylül ve ekim gezmek için ılımandır. Nisan ve mayısta sık sık yağmur yağar; temmuz ve ağustos sıcak geçer.",
   "bestMonths": [
     4,
@@ -19,6 +21,8 @@
       "kind": "kale",
       "lat": 40.65521,
       "lon": 35.82745,
+      "hook": "Sekiz savunma kademesi vardır; çevresindeki kazılar Kasım 2026'da sürüyordu.",
+      "priority": "vakit-varsa",
       "why": "Şehrin kuzeyindeki Harşena Dağı'nın tepesinde, Yeşilırmak'tan yaklaşık 300 metre yüksekte duran kale Pontus dönemine dayandırılır; Türk döneminde onarılıp kullanıldı. Kayaya oyulmuş merdivenli tüneli ve su sarnıçlarıyla bilinir, şehre tepeden bakar.",
       "ids": {
         "osm": "node/3055260675",
@@ -29,7 +33,8 @@
         "CNN Türk",
         "OpenStreetMap",
         "Wikidata",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Cumhuriyet"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -40,6 +45,8 @@
       "kind": "tarihi-alan",
       "lat": 40.6536,
       "lon": 35.83042,
+      "hook": "Beş mezardan üçünün cephesi sütunluydu; odalara dar geçit ve teraslardan ulaşılırdı.",
+      "priority": "mutlaka",
       "why": "Harşena Dağı'nın eteğindeki kayalara oyulmuş anıt mezarlar, Amasya'yı başkent yapan Pontus krallarına aittir; beş kral mezarı Kızlar Sarayı denen terasta toplanır. Alan, Harşena Dağı ile birlikte 2015'te UNESCO Dünya Mirası Geçici Listesi'ne alındı.",
       "sources": [
         "Küre Ansiklopedi",
@@ -47,7 +54,9 @@
         "CNN Türk",
         "Kültür Envanteri",
         "Wikidata",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Eskişehir Haber",
+        "Amasya İl Kültür ve Turizm Müdürlüğü"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -58,8 +67,12 @@
       "kind": "muze",
       "lat": 40.65229,
       "lon": 35.82979,
+      "hook": "Adı, uzun yıllar içinde yaşayan Hezeran Hanım'dan gelir; planı dört eyvanlıdır.",
+      "priority": "vakit-varsa",
       "status": "gecici-kapali",
       "why": "Yeşilırmak kıyısındaki yalıboyu evlerinin en bilineni; 19. yüzyıl ortasında yapılan, harem ve selamlık bölümlü konak 1984'ten beri etnografya müzesi. Bakanlığın müze sayfasına göre Kasım 2024'ten beri onarım ve teşhir çalışması için kapalı. Gitmeden açılıp açılmadığına bakılmalı.",
+      "fee": "ucretli",
+      "museumCard": true,
       "ids": {
         "osm": "node/5363404321",
         "wikidata": "Q109521001"
@@ -82,6 +95,8 @@
       "kind": "cami",
       "lat": 40.65029,
       "lon": 35.82704,
+      "hook": "Cami gezildikten sonra ırmak kıyısındaki gölgeli avluda oturulur.",
+      "priority": "mutlaka",
       "why": "Şehzade Ahmet'in babası II. Bayezid adına yaptırdığı, 1486'da tamamlanan külliyede cami, medrese, imaret ve şadırvan bir aradadır; medrese uzun süredir il halk kütüphanesi olarak kullanılır. Yeşilırmak kıyısındaki geniş avlu yaşlı ağaçlarla gölgelidir.",
       "sources": [
         "Amasya İl Kültür ve Turizm Müdürlüğü",
@@ -100,6 +115,8 @@
       "kind": "tarihi-alan",
       "lat": 40.63274,
       "lon": 35.81401,
+      "hook": "Suyu eğimle akıtmak için kayada tüneller açılmış, su terazisi ilkesi kullanılmıştır.",
+      "priority": "vakit-varsa",
       "why": "Şehrin güneyinde kayaya oyulmuş antik kanal Hellenistik ya da Roma döneminde kente su taşımak için açıldı; halk onu Ferhat ile Şirin söylencesine bağlar. Yol boyunca yaklaşık 2 km'si görülür; yanında belediyenin 2013'te açtığı Aşıklar Müzesi bulunur.",
       "sources": [
         "CNN Türk",
@@ -118,6 +135,8 @@
       "kind": "muze",
       "lat": 40.65236,
       "lon": 35.83032,
+      "hook": "Eski sur duvarlarının üzerinde, kral mezarlarının eteğinde durur.",
+      "priority": "vakit-varsa",
       "why": "Alçak Köprü'nün başında, Yeşilırmak kıyısındaki eski bir Amasya evinin aslına uygun yeniden yapımı. Amasya'da sancakbeyliği yapmış Osmanlı şehzadelerinin 12 balmumu heykeli sergilenir; üst kattaki yedisi sonradan tahta çıkanlardır.",
       "sources": [
         "Küre Ansiklopedi",
@@ -135,7 +154,9 @@
       "kind": "muze",
       "lat": 40.64949,
       "lon": 35.82475,
-      "why": "1980'den beri bugünkü binasında olan müzede Kalkolitik çağdan Osmanlı'ya uzanan eserler sergilenir; Fırtına Tanrısı Teşup heykelciği öne çıkar. Bahçedeki Sultan Mesud Türbesi'nde İlhanlı dönemine ait mumyalar görülür.",
+      "hook": "Sergilenen mumyalar 14. yüzyılda yaşamış yöneticilerle yakınlarınındır.",
+      "priority": "mutlaka",
+      "why": "1980'den beri bugünkü binasında olan müzede Kalkolitik çağdan Osmanlı'ya uzanan eserler yer alır; Fırtına Tanrısı Teşup heykelciği öne çıkar. Müzenin özel bir bölümünde İlhanlı dönemine ait mumyalar sergilenir.",
       "fee": "ucretli",
       "museumCard": true,
       "ids": {
@@ -149,7 +170,7 @@
         "Wikidata",
         "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "5-sabuncuoglu-tip-muzesi",
@@ -158,6 +179,8 @@
       "kind": "muze",
       "lat": 40.65384,
       "lon": 35.83567,
+      "hook": "Ön cephesi ile yaprak bezemeli, mukarnaslı sütun başlıkları için de görülür.",
+      "priority": "vakit-varsa",
       "why": "Çoğu kaynağın 14. yüzyıl başında İlhanlı döneminde yapıldığını yazdığı darüşşifa, ruh ve beden hastalarının müzik ve su sesiyle de tedavi edildiği bir hastaneydi. 2011'den beri Sabuncuoğlu'nun cerrahi kitabından canlandırmalarla tıp tarihi müzesi.",
       "sources": [
         "Küre Ansiklopedi",
@@ -175,6 +198,8 @@
       "kind": "muze",
       "lat": 40.65899,
       "lon": 35.83604,
+      "hook": "Milli Mücadele Salonu'ndaki sahnede on iki balmumu heykel bir aradadır.",
+      "priority": "vakit-varsa",
       "why": "Mustafa Kemal'in Haziran 1919'da kaldığı ve Amasya Genelgesi'nin hazırlandığı kışla heyelan sonrası yıkıldı; 2007'de Yeşilırmak kıyısında aslına uygun yeniden yapıldı. İçeride 12 Haziran 1919 karşılaması balmumu heykellerle canlandırılır; giriş ücretsizdir.",
       "sources": [
         "Küre Ansiklopedi",
@@ -192,6 +217,8 @@
       "kind": "tarihi-alan",
       "lat": 40.67248,
       "lon": 35.84923,
+      "hook": "Düz bir kayaya oyulan 13 metrelik mezar, bir Mitra rahibine ait sayılır.",
+      "priority": "meraklisina",
       "why": "Şehrin kuzeyinde, Ziyaret yolu üzerinde yol seviyesinde duran Pontus dönemi kaya mezarı; cilalanmış cephesi güneşte parladığı için bu adı aldı. Bizans döneminde kiliseye çevrildi, tavanında on iki havari resmi bulunur. Önü çitle kapatılmış olabilir; gitmeden bakılmalı.",
       "sources": [
         "CNN Türk",
@@ -207,6 +234,8 @@
       "kind": "gol",
       "lat": 40.80378,
       "lon": 36.15421,
+      "hook": "Kayın, sarıçam, sedir ve kestane ağaçları arasında kamp yapılır, bungalovda kalınır.",
+      "priority": "vakit-varsa",
       "why": "Taşova'da yaklaşık 1.050 metre yükseltide, bir heyelanın dereyi kapatmasıyla oluşmuş orman içi göl; tabiat parkı olarak korunur. Çevresinde yürüyüş yolu vardır, sonbaharda ağaçların renk değiştirmesiyle fotoğrafçıların uğrak yeri olur.",
       "sources": [
         "Küre Ansiklopedi",
@@ -214,7 +243,8 @@
         "NTV",
         "CNN Türk",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Amasya İl Kültür ve Turizm Müdürlüğü"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -225,6 +255,8 @@
       "kind": "cami",
       "lat": 40.87252,
       "lon": 35.46406,
+      "hook": "Şadırvan resimlerinde Ayasofya ve Yeşilırmak'taki su değirmenleri de seçilir.",
+      "priority": "vakit-varsa",
       "why": "Merzifon'un merkezindeki cami 1666'da sadrazam Merzifonlu Kara Mustafa Paşa tarafından yaptırıldı. Avlusundaki ahşap şadırvanın tavanında İstanbul, Amasya ve Viyana kuşatmasını gösteren 19. yüzyıl resimleri, yanında caminin yaşıtı sayılan iki çınar vardır.",
       "ids": {
         "osm": "way/188280147",
@@ -246,6 +278,8 @@
       "kind": "doga",
       "lat": 40.78931,
       "lon": 35.56195,
+      "hook": "Kurak dönemde adasına yürünebiliyordu; Haziran 2026'da göl yüzde 97 doluydu.",
+      "priority": "meraklisina",
       "why": "Suluova ile Merzifon arasındaki baraj gölü ve çevresi 1989'dan beri koruma altında ve önemli kuş alanları arasında sayılır. Kışın kuzeyden gelen ötücü kuğular ve başka göçmen kuşlar gözlenir; kıyısında piknik alanı bulunur.",
       "ids": {
         "osm": "relation/4015036"
@@ -254,7 +288,8 @@
         "Amasya İl Kültür ve Turizm Müdürlüğü",
         "CNN Türk",
         "NTV",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Yeni Birlik"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -265,6 +300,8 @@
       "kind": "kaplica",
       "lat": 40.78204,
       "lon": 35.02292,
+      "hook": "Otelin odalarına da sıcak kaynak suyu verilir; yüzmek isteyenler için havuz vardır.",
+      "priority": "meraklisina",
       "why": "Amasya'ya yaklaşık 90 km uzaklıktaki ilçeye adını veren kaplıcanın suyu yaklaşık 42 derecedir; Evliya Çelebi'nin Seyahatname'sinde anılır. Halk hamamı ve termal otel bir aradadır; ilçe merkezinde güreşçi Hamit Kaplan'ın müzesi de var.",
       "sources": [
         "Amasya İl Kültür ve Turizm Müdürlüğü",
@@ -281,16 +318,31 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Ortasından kesilince içinde yıldız biçimi görünür.",
+      "priority": "mutlaka",
       "description": "Orta boy, güneş gören yanı koyu kırmızı, öbür yanı yeşil lekeli, gevrek ve sulu elma; eylül ortasından ekim sonuna dek toplanır. Kabuğundaki mumsu tabaka sayesinde serin depoda mayısa kadar saklanabilir.",
+      "origin": "Merkez'deki Yavru köyünde bulunan Roma dönemi mozaiğinde elma ağacı figürleri vardır; tescil belgesi mozaiğin yaklaşık 2.000 yıllık olduğunun tahmin edildiğini yazar.",
+      "howEaten": "Dilimlenip kurutularak da değerlendirilir.",
+      "variants": "Bir üretici elmadan çay, pekmez ve sirke de yapıldığını söyler.",
+      "months": [
+        9,
+        10
+      ],
       "registration": {
         "no": 424,
         "date": "2019-03-14",
+        "holder": "Amasya Gıda, Tarım ve Hayvancılık İl Müdürlüğü",
+        "area": "Merkez, Suluova, Merzifon, Gümüşhacıköy, Hamamözü, Taşova ve Göynücek ilçeleri.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Pazar ve manavlarda satılır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "NTV"
+        "NTV",
+        "Posta",
+        "Türk Patent tescil belgesi",
+        "Halk TV"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -300,17 +352,33 @@
       "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Meyvesi daha tam gelişmeden, çiçeği üstündeyken toplanır.",
+      "priority": "mutlaka",
       "description": "Her sabah çiçeğiyle birlikte toplanan küçük, açık yeşil bamya; ipe dizilip gölgede kurutulunca altın sarısına döner. Kurusu yıl boyu çorba ve etli yemeklerde kullanılır.",
+      "origin": "Adı, çiçek açtıktan sonra daha tam gelişmeden toplanmasından gelir. Yöre halkı gövdesinin renginden ötürü “kızıl bacak” da der. 1901'de Amasya bamyasının Osmanlı sarayına gönderildiğini gösteren kayıtlar vardır.",
+      "whenEaten": "Haziran başından 4-4,5 ay boyunca toplanır; temmuz ve ağustos en yoğun dönemdir.",
+      "howEaten": "Kurusu çorbada ve etli yemeklerde kullanılır.",
+      "months": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
       "registration": {
         "no": 352,
         "date": "2018-05-29",
+        "holder": "Amasya Gıda, Tarım ve Hayvancılık İl Müdürlüğü",
+        "area": "Amasya (Merkez, Taşova, Göynücek), Tokat (Erbaa) ve Çorum (Mecitözü, Osmancık, Kargı).",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Tazesi pazarda az çıkar; ürünün çoğu kurutulmuş dizi hâlinde satılır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "Orta Karadeniz Kalkınma Ajansı kataloğu",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Türk Patent tescil belgesi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -320,15 +388,29 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Bahçeler 200 ile 1.200 metre arasında olduğundan hasat yaklaşık üç ay sürer.",
+      "priority": "vakit-varsa",
       "description": "0900 Ziraat çeşidinden, iri, yuvarlak ve geniş kalp biçimli kiraz; kabuğu kırmızı, eti ve suyu pembedir. Haziran ile ağustos arasında toplanır.",
+      "origin": "Yöredeki kiraz bahçeciliği ve kiraz festivalleri 1950'li yıllara dayanır. Karadeniz'e yakınlık, Yeşilırmak ve göller bahçelerde ılıman bir küçük iklim oluşturur.",
+      "whenEaten": "Haziranla ağustos arasında toplanır; soğuk depoda ortalama 15 gün saklanır.",
+      "months": [
+        6,
+        7,
+        8
+      ],
       "registration": {
         "no": 1166,
         "date": "2022-07-18",
+        "holder": "Yeşilırmak Havzası Kalkınma Birliği",
+        "area": "Amasya ili.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Haziranla ağustos arasında aranır; 2026 haziranındaki kent festivalinde kiraz yarışması da yapıldı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "Küre Ansiklopedi"
+        "Küre Ansiklopedi",
+        "Türk Patent tescil belgesi",
+        "Haberler.com (AA)"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -338,15 +420,29 @@
       "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Fide ya da arpacık kullanılmaz, tohum doğrudan tarlaya ekilir.",
+      "priority": "vakit-varsa",
       "description": "Yalnızca Suluova'da yetiştirilen, kahverengi kabuklu ve beyaz etli kuru soğan; kuru madde oranı yüksektir, 6-7 ay saklanabilir. Haziran ile eylül arasında sökülüp güneşte kurutulur.",
+      "origin": "Yerel Amasya tohumlarıyla da başka çeşitlerle de yetiştirilir; belge, uzun süre saklanabilmesini yörenin iklimine bağlar. Suluova'nın kuruluş günü olan 1 Eylül'deki etkinliklerde her yıl soğan yarışması yapılır.",
+      "whenEaten": "Haziran başından eylül sonuna kadar sökülür.",
+      "months": [
+        6,
+        7,
+        8,
+        9
+      ],
       "registration": {
         "no": 1207,
         "date": "2022-09-05",
+        "holder": "Suluova Ticaret ve Sanayi Odası",
+        "area": "Suluova ilçesi.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Haziranla eylül arasındaki hasat döneminde aranır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "Küre Ansiklopedi"
+        "Küre Ansiklopedi",
+        "Türk Patent tescil belgesi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -356,18 +452,34 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Dana eti, nohut ve aşurelik buğday toprak kapta odun ateşinde yaklaşık 12 saat pişirilir, sonra tahta kaşıkla dövülerek koyulaştırılır; üzerine tereyağında kavrulmuş salça gezdirilir.",
+      "hook": "Bayram sabahlarının ve düğünlerin yemeğidir; üstüne salçalı tereyağı dökülür.",
+      "priority": "vakit-varsa",
+      "description": "Dana ya da kuzu eti, nohut ve aşurelik buğday toprak kapta odun ateşinde yaklaşık 12 saat pişirilir, sonra tahta kaşıkla dövülerek koyulaştırılır; üzerine tereyağında kavrulmuş salça gezdirilir.",
+      "ingredients": [
+        "Aşurelik buğday",
+        "Nohut",
+        "Kemikli dana ya da kuzu eti",
+        "Tereyağı",
+        "Salça",
+        "Tuz"
+      ],
+      "whenEaten": "Bayram sabahlarında ve düğünlerde, özel konuklara sunulur.",
+      "howEaten": "Sıcak tabağa alınır, üstüne salçalı tereyağı dökülür.",
       "registration": {
         "no": 186,
         "date": "2014-12-30",
+        "holder": "Merzifon Belediyesi",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "2024 tarihli bir gezi yazısı üç yer sayar ama bulundukları ilçeyi yazmaz; gitmeden sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Orta Karadeniz Kalkınma Ajansı kataloğu",
-        "tourturka.com"
+        "tourturka.com",
+        "Türk Patent tescil belgesi",
+        "enuygun"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "5-amasya-toyga-corbasi",
@@ -375,18 +487,36 @@
       "category": "corba",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Düğün sofralarında ve özel davetlerde sunulan yoğurtlu bir çorbadır.",
+      "priority": "vakit-varsa",
       "description": "Süzme yoğurt, un ve yumurta sarısının dövme buğday ve haşlanmış nohutla pişirildiği yoğurtlu çorba; üzerine tereyağında yakılmış kuru nane dökülür.",
+      "ingredients": [
+        "Dövme buğday yarması",
+        "Süzme yoğurt",
+        "Haşlanmış nohut",
+        "Un, yumurta sarısı",
+        "Tereyağı, kuru nane",
+        "Tuz"
+      ],
+      "origin": "Tescil belgesi “toyga” sözünü kabuğu soyulmuş ak buğday diye açıklar ve kökenini Orta Asya'ya dayandırır.",
+      "whenEaten": "Daha çok düğün sofralarında ve özel davetlerde sunulur.",
+      "variants": "Yoğurdu inek, keçi ya da manda sütünden olabilir.",
       "registration": {
         "no": 960,
         "date": "2021-12-01",
+        "holder": "Amasya Esnaf ve Sanatkârlar Odaları Birliği",
+        "area": "Amasya ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "2024 tarihli bir gezi yazısına göre Amasya'da bazı lokantalarda sunulur; gitmeden sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "Amasya İl Kültür ve Turizm Müdürlüğü",
         "CNN Türk",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Türk Patent tescil belgesi",
+        "enuygun"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -396,19 +526,39 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Dolmalardan birine nişan konur; kime çıkarsa dileğinin olacağı anlatılır.",
+      "priority": "mutlaka",
       "description": "Kuru bakla ve dövme buğday soğan ve yeşilliklerle karıştırılıp asma yaprağına köşeli bohça biçiminde sarılır, kemikli kaburga üzerinde pişirilip yoğurtla sunulur. Bayram ve düğün sofralarının yemeğidir.",
+      "ingredients": [
+        "Kuru iç bakla",
+        "Buğday yarması",
+        "Asma yaprağı",
+        "Kemikli kuzu kaburga",
+        "Soğan, dereotu, maydanoz",
+        "Salça, sıvı yağ, yoğurt, tuz"
+      ],
+      "origin": "Yeni evlenen çiftin evine bereket getireceğine inanılır. Dolmalardan birine zeytin, kiraz ya da çeyrek altın saklanır. Yemek 2016'daki İzzet Baysal Mutfak Günleri yarışmasında birinci oldu.",
+      "whenEaten": "En çok düğünlerde yapılır; bayram ve kabul günü sofralarında da yer alır.",
+      "howEaten": "Tencere bakır tepsiye ters çevrilir, et üstte kalır; yoğurt ve kuru soğanla sunulur.",
+      "variants": "Bir haberde yaprakların beş köşeli bohça biçiminde sarıldığı anlatılır.",
       "registration": {
         "no": 853,
         "date": "2021-08-17",
+        "holder": "Amasya Esnaf ve Sanatkârlar Odası",
+        "area": "Amasya ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "2024 tarihli bir gezi yazısına göre Amasya'da bazı lokantalarda sunulur; gitmeden sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "Türkgün",
         "Yeni Birlik Gazetesi",
         "CNN Türk",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Türk Patent tescil belgesi",
+        "Dünya",
+        "enuygun"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -418,16 +568,34 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Üstüne domates ve biber dizilen tepsi, etin kendi suyuyla fırına girer.",
+      "priority": "vakit-varsa",
       "description": "Sütlü tuzlu suda bekletilip kızartılan uzun patlıcan dilimleri, haşlanmış kuzu eti, domates ve biberle tepside fırınlanır; pişerken karıştırılmaz.",
+      "ingredients": [
+        "Kuzu eti",
+        "Patlıcan",
+        "Süt ya da su",
+        "Domates, yeşil biber",
+        "Ayçiçek yağı",
+        "Karabiber, tuz"
+      ],
+      "whenEaten": "Genellikle özel günlerde ve davetlerde sunulur.",
+      "howEaten": "Sıcak servis edilmesi önerilir.",
+      "variants": "Kemiksiz kol ya da bel etiyle de yapılır.",
       "registration": {
         "no": 1061,
         "date": "2022-04-05",
+        "holder": "Yeşilırmak Havzası Kalkınma Birliği",
+        "area": "Amasya ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "CNN Türk"
+        "CNN Türk",
+        "Türk Patent tescil belgesi",
+        "Turna"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -437,17 +605,33 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Kat kat açılan hamur yağlanmış sacda yedi dakika pişer.",
+      "priority": "vakit-varsa",
       "description": "Hamur ceviz, dövülmüş haşhaş ve yağdan yapılan içle sarılıp gül biçiminde kıvrılır, yaklaşık 40 cm açılıp sacda pişirilir. Düğün, bayram ve cenaze sofralarında yapılan katlı bir hamur işidir.",
+      "ingredients": [
+        "Buğday unu",
+        "Ceviz içi",
+        "Haşhaş tohumu",
+        "Ayçiçek yağı",
+        "Kuru maya",
+        "Tuz"
+      ],
+      "whenEaten": "Düğün, sünnet, bayram ve cenaze gibi günlerde sunulur.",
+      "variants": "Mayasız da yapılır; o zaman hamura maya yerine ayçiçek yağı girer.",
       "registration": {
         "no": 1150,
         "date": "2022-06-16",
+        "holder": "Yeşilırmak Havzası Kalkınma Birliği",
+        "area": "Amasya ili.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "CNN Türk",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Türk Patent tescil belgesi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -457,16 +641,32 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Nohut mayasıyla kabartılan, tereyağlı ve cevizli hamurdan yapılan avuç içi büyüklüğünde çörek; üzeri yumurta sarılı bir karışımla sürülerek fırınlanır.",
+      "hook": "Hazır maya yerine bekletilmiş nohut suyuyla kabartılır, iki aşamada pişirilir.",
+      "priority": "vakit-varsa",
+      "description": "Nohut mayasıyla kabartılan, tereyağlı ve cevizli hamurdan yapılan avuç içi büyüklüğünde çörek; üzerine yumurta sarılı bir karışım sürülüp fırınlanır.",
+      "ingredients": [
+        "Buğday unu",
+        "Ceviz içi",
+        "Tereyağı",
+        "Nohut suyu",
+        "Yumurta sarısı",
+        "Şeker, sıvı yağ, tuz"
+      ],
+      "variants": "Burmalı çeşidi haşhaş, ceviz ve zeytinyağıyla yapılır; ayrı tescillidir.",
       "registration": {
         "no": 874,
         "date": "2021-08-24",
+        "holder": "Yeşilırmak Havzası Kalkınma Birliği",
+        "area": "Amasya ili.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "2024 tarihli bir gezi yazısı kentteki çörekçilerden almayı önerir; oda sıcaklığında bir gün dayanır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "CNN Türk"
+        "CNN Türk",
+        "Türk Patent tescil belgesi",
+        "enuygun"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -476,17 +676,40 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Kızartılan köy ekmeğinin üzüm pekmezli şerbete batırılıp cevizle sunulduğu, daha çok köylerde yapılan tatlı; tescil başvurusunu valilik ve Ziyaret Belediyesi yürüttü.",
+      "hook": "Bayat ekmeği değerlendiren bir köy tatlısıdır; yapıldığı gün tüketilir.",
+      "priority": "vakit-varsa",
+      "description": "Bayat ekmeğin üzüm pekmezli şerbete batırılıp cevizle sunulduğu, daha çok köylerde yapılan tatlı; tescil başvurusunu valilik ve Ziyaret Belediyesi yürüttü.",
+      "ingredients": [
+        "Bayat tam buğday ekmeği",
+        "Üzüm pekmezi",
+        "Ceviz içi",
+        "Şeker"
+      ],
+      "origin": "Kentte dilden dile dolaşan öyküye göre genç bir kadın, askere giden eşi onu unutmasın diye bu tatlıyı yapmıştır; adı bu öyküyle açıklanır.",
+      "whenEaten": "Hem özel günlerde hem gündelik sofrada yenir; yapıldığı gün tüketilir.",
+      "howEaten": "Üstüne ceviz serpilir; tepside ya da porsiyonla sunulur.",
+      "variants": "Bir haberdeki yapılışta ekmek fırında kızartılır, sonra pekmezli şerbetle ıslatılır.",
       "registration": {
         "no": 1497,
         "date": "2023-11-20",
+        "holder": "Ziyaret Belediyesi",
+        "area": "Amasya ili.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "whereToBuy": [
+        {
+          "name": "Amasya Toprak Kadın Girişimi Üretim ve İşletme Kooperatifi",
+          "kind": "uretici",
+          "note": "2026 tarihli habere göre tatlıyı yapar; satış için önceden sorulmalı."
+        }
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "CNN Türk"
+        "CNN Türk",
+        "Posta",
+        "Türk Patent tescil belgesi"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "5-amasya-cevizli-balli-baklavasi",
@@ -494,18 +717,55 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Altın sarısı rengini safrandan, gevrekliğini elma sirkesinden alır.",
+      "priority": "vakit-varsa",
       "description": "Şerbetinde şeker yerine bal kullanılan cevizli baklava; şehzadeler döneminin saray mutfağına dayandığı anlatılır, unutulmaya yüz tutmuşken tescille yeniden yapılmaya başlandı.",
+      "ingredients": [
+        "Buğday unu",
+        "Ceviz içi",
+        "Bal",
+        "Tereyağı",
+        "Yumurta, süt, sirke, safran",
+        "Ayçiçek yağı, limon, tuz"
+      ],
+      "whenEaten": "Düğün, sünnet ve bayram gibi özel günlerde sunulur.",
+      "howEaten": "Tamamen soğuduktan sonra, baklava dilimi ya da kare kesilerek sunulur.",
       "registration": {
         "no": 1301,
         "date": "2022-12-23",
+        "holder": "Yeşilırmak Havzası Kalkınma Birliği",
+        "area": "Amasya ili.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Düğün, sünnet ve bayramlarda sunulur. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "Milliyet"
+        "Milliyet",
+        "Türk Patent tescil belgesi"
       ],
       "verifiedOn": "2026-12-14"
     }
   ],
-  "venues": []
+  "venues": [],
+  "buys": [
+    {
+      "id": "5-amasya-semaveri",
+      "name": "Amasya Semaveri",
+      "kind": "el-sanati",
+      "hook": "Gövdesi desenlidir; kimi modele buhar deliği açılır, üstüne düdük takılabilir.",
+      "description": "Çay demlemek için bakır ya da teneke levhadan elle yapılan semaver; başlıca bölümleri ayak, gövde ve demkeştir, parçaları geçirilip lehimlenerek birleştirilir. Yaklaşık 50 santimetrelik büyük ve 35 santimetrelik küçük boyu vardır.",
+      "registration": {
+        "no": 1298,
+        "date": "2022-12-21",
+        "holder": "Amasya Ticaret ve Sanayi Odası",
+        "area": "Amasya ili.",
+        "group": "Halılar, kilimler ve dokumalar dışında kalan el sanatı ürünleri"
+      },
+      "sources": [
+        "Türk Patent tescil belgesi",
+        "Türk Patent Coğrafi İşaretler Portalı"
+      ],
+      "verifiedOn": "2026-12-25"
+    }
+  ]
 }

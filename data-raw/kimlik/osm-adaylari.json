@@ -2115,6 +2115,16 @@
       "wikidata": "Q558861"
     },
     {
+      "key": "yer:19-bogazkoy-muzesi",
+      "osm": "way/1147521625",
+      "fetchedOn": "2026-12-14",
+      "name": "Boğazköy Arkeoloji Müzesi",
+      "lat": 40.0252791,
+      "lon": 34.6082506,
+      "nameMatches": false,
+      "shared": false
+    },
+    {
       "key": "yer:19-catak-tabiat-parki",
       "osm": "way/158755522",
       "fetchedOn": "2026-12-14",
@@ -5022,6 +5032,26 @@
       "name": "Yakup Ağa Külliyesi",
       "lat": 41.3768376,
       "lon": 33.7720925,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:37-cem-sultan-bedesteni",
+      "osm": "way/232322234",
+      "fetchedOn": "2026-12-14",
+      "name": "Cem Sultan Bedesteni",
+      "lat": 41.3780124,
+      "lon": 33.7737598,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:37-munire-sultan-sofrasi",
+      "osm": "way/282767089",
+      "fetchedOn": "2026-12-14",
+      "name": "Münire Sultan Sofrası",
+      "lat": 41.3771031,
+      "lon": 33.7756098,
       "nameMatches": true,
       "shared": false
     },
@@ -9246,6 +9276,16 @@
       "name": "Ulukaya Şelalesi",
       "lat": 41.671177,
       "lon": 32.7633189,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:74-mustafa-amcanin-yeri-canli-balik",
+      "osm": "node/5014382856",
+      "fetchedOn": "2026-12-14",
+      "name": "Mustafa Amca'nın Yeri",
+      "lat": 41.7491174,
+      "lon": 32.3853754,
       "nameMatches": true,
       "shared": false
     },

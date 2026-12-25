@@ -169,10 +169,10 @@ describe('günler', () => {
     expect(offsets.size).toBe(3);
   });
 
-  // Günün kaydı aday sayısına bağlıdır; satırın yazımı atlas değiştikçe kaymayan tek adaylı örnekle denenir.
+  // Günün kaydı aday sayısına ve durumuna bağlıdır; satırın yazımı atlas değiştikçe kaymayan, açık tek adaylı örnekle denenir.
   it('24.12.2026, tek aday Gümüşhane Kömesi: tarih, ad, türü ve ili, adres', async () => {
     const file = atlasByPlate[29];
-    const foods = file.foods.filter(({ id }) => id === '29-gumushane-komesi');
+    const foods = file.foods.filter(({ id }) => id === '29-gumushane-komesi').map((food) => ({ ...food, status: undefined }));
     const summary = await summaryIn({ 29: { ...file, places: [], foods } });
     expect(summary(EMPTY_JOURNAL).days[0]).toEqual({
       date: TODAY,

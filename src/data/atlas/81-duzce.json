@@ -1,8 +1,10 @@
 {
   "schemaVersion": 2,
   "province": 81,
-  "updatedOn": "2026-12-24",
-  "contentLevel": 1,
+  "updatedOn": "2026-12-25",
+  "contentLevel": 2,
+  "tagline": "Antik tiyatrosu, şelalesi, mağaraları, Akçakoca kıyısı, kestanesi ve fındığıyla bilinir.",
+  "intro": "Düzce'de Konuralp'in antik tiyatrosu ve Roma köprüsü birbirine yakındır. Akçakoca kıyısında bir Ceneviz kalesi, köylerinde çivisiz ahşap camiler vardır; Yığılca'da Sarıkaya Mağarası, Gölyaka'da kuşlarıyla Efteni Gölü gezilir. Sofrada mısır unlu köfte, acıka, mancarlı pide ve melengücceği tatlısı yer alır. Konuralp pirinci, sarı fındık, kestane, kestane balı ve kestane kabağı tescillidir; el yapımı Düzce bıçağı da öyle.",
   "whenToGo": "Hava mayıs başından ekim sonuna kadar gezmek için ılımandır.",
   "bestMonths": [
     5,
@@ -20,7 +22,9 @@
       "kind": "tarihi-alan",
       "lat": 40.90591,
       "lon": 31.14809,
-      "why": "Konuralp'teki antik kentin halkın Kırk Basamaklar dediği yaklaşık 10.000 kişilik tiyatrosu, Batı Karadeniz'in tek antik tiyatrosu olarak anılır. Kazısı büyük ölçüde bitti, onarımı hazırlanıyor; gitmeden ziyarete açık olup olmadığına bakılmalı.",
+      "hook": "Medusa'nın ve Büyük İskender'in mermer başları kentin kazısında bulundu.",
+      "priority": "mutlaka",
+      "why": "Konuralp'teki antik kentin yaklaşık 10.000 kişilik tiyatrosuna halk Kırk Basamaklar der. Kazısı büyük ölçüde bitti; Temmuz 2026'da her gün ücretsiz geziliyordu. Onarım 2026 sonu ve 2027 için planlandı, gitmeden bakılmalı.",
       "sources": [
         "Düzce İl Kültür ve Turizm Müdürlüğü",
         "Hürriyet Daily News",
@@ -30,7 +34,7 @@
         "OpenStreetMap",
         "Wikidata"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "81-konuralp-roma-koprusu",
@@ -39,6 +43,8 @@
       "kind": "kopru",
       "lat": 40.90651,
       "lon": 31.14208,
+      "hook": "Antik tiyatronun kuş uçuşu 500 metre kadar batısındadır; ikisi aynı gezide görülür.",
+      "priority": "meraklisina",
       "why": "Tabak Deresi üzerindeki yaklaşık 39 metrelik üç kemerli Roma köprüsü, harç kullanılmadan beyaz mermer bloklarla örülmüştür. Akçakoca limanından antik kente gelen yükün bu köprüden geçtiği düşünülür.",
       "sources": [
         "Düzce İl Kültür ve Turizm Müdürlüğü",
@@ -56,6 +62,8 @@
       "kind": "doga",
       "lat": 40.6895,
       "lon": 31.26026,
+      "hook": "Vadide şelaleden başka bir doğal köprü ve piknik alanları da vardır.",
+      "priority": "vakit-varsa",
       "why": "Beyköy yakınlarında, şehir merkezine yaklaşık 24 km uzaklıktaki şelale 1988'de tabiat anıtı ilan edildi. Üç basamaklı düşüşü, Cadı Kazanı denen dev kazan oyuğu, köprüleri ve seyir terasları olan yürüyüş yolu vardır.",
       "sources": [
         "Küre Ansiklopedi",
@@ -73,6 +81,8 @@
       "kind": "kale",
       "lat": 41.08613,
       "lon": 31.09249,
+      "hook": "Avlusunda dilek kuyusu denen, 5,30 metre derinliğinde bir su sarnıcı vardır.",
+      "priority": "mutlaka",
       "why": "Akçakoca'nın yaklaşık 2,5 km batısında, iki koy arasındaki yarın üzerindeki kale, Cenevizlilerin Karadeniz ticaret yolunu gözetmek için kullandığı yapılardandır. 2013'te UNESCO Geçici Listesi'ne girdi; dibindeki plaj Mavi Bayraklıdır.",
       "ids": {
         "osm": "node/1581236397"
@@ -84,7 +94,8 @@
         "Ekonomim",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "enuygun blog"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -95,6 +106,8 @@
       "kind": "cami",
       "lat": 41.08888,
       "lon": 31.12442,
+      "hook": "Sekizgen köşelere oturan çatısı, Türk otağ çadırından esinlenir.",
+      "priority": "vakit-varsa",
       "why": "Deniz kıyısına yapılan cami, kubbe biçimi ve yaklaşık 58 metrelik minaresiyle ilçenin simgelerinden sayılır. Temeli 1989'da atıldı, 2004'te ibadete açıldı.",
       "ids": {
         "osm": "way/311552641",
@@ -117,13 +130,16 @@
       "kind": "cami",
       "lat": 41.08617,
       "lon": 31.22876,
+      "hook": "Bir köylünün anlattığına göre kapısı hep açıktır; cumaları namaz kılınır.",
+      "priority": "meraklisina",
       "why": "Geleneğe göre 1323'te Orhan Gazi'nin buyruğuyla yapılan minaresiz ahşap cami, çivi kullanılmadan birbirine geçirilen kütüklerle çantı tekniğinde, temel yerine iri taşlar üzerine kurulmuştur. Vakıflar 2007'de onardı.",
       "sources": [
         "Küre Ansiklopedi",
         "Daily Sabah",
         "Düzce İl Kültür ve Turizm Müdürlüğü",
         "goturkiye.com",
-        "Wikidata"
+        "Wikidata",
+        "Nefes"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -134,6 +150,8 @@
       "kind": "cami",
       "lat": 41.02549,
       "lon": 31.02383,
+      "hook": "Artvin'den gelen Hemşinliler yapmıştır; minaresi de ahşaptır.",
+      "priority": "meraklisina",
       "why": "Akçakoca'nın Hemşin köyündeki 19. yüzyıl camisinin alt katı taş, üst katı çivisiz geçme ahşaptır; bölgedeki çantı tekniğiyle yapılmış eski köy camilerinin örneklerindendir.",
       "sources": [
         "Hürriyet",
@@ -141,7 +159,8 @@
         "Düzce İl Kültür ve Turizm Müdürlüğü",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Habertürk"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -152,6 +171,8 @@
       "kind": "magara",
       "lat": 41.05257,
       "lon": 31.17663,
+      "hook": "Bir gezi rehberine göre haftanın her günü, akşam saatlerinde de gezilir.",
+      "priority": "vakit-varsa",
       "why": "Akçakoca'ya 7-8 km uzaklıktaki Fakıllı köyünde, yaklaşık 1 km uzunluğundaki mağaranın 350 metresi gezilebilir; sarkıt ve dikitlerle dolu galerileri vardır. 1984'te turizme açıldı, birinci derece doğal sittir.",
       "ids": {
         "osm": "node/3763010164"
@@ -162,7 +183,8 @@
         "Düzce İl Kültür ve Turizm Müdürlüğü",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "enuygun blog"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -173,6 +195,8 @@
       "kind": "magara",
       "lat": 40.93429,
       "lon": 31.39892,
+      "hook": "İçinden küçük bir dere geçer; damlataşı havuzları vardır.",
+      "priority": "meraklisina",
       "why": "Yığılca'ya yaklaşık 5 km uzaklıktaki 717 metrelik mağara, Batı Karadeniz'in ziyarete açık en büyük mağarası olarak tanıtılır. 2021'de kesin korunacak hassas alan ilan edildi; içindeki yollar, merdivenler ve aydınlatmayla rehberli gezilir.",
       "ids": {
         "osm": "node/14027613083"
@@ -184,7 +208,8 @@
         "Hürriyet",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Habertürk"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -195,7 +220,9 @@
       "kind": "baraj",
       "lat": 40.92416,
       "lon": 31.31172,
-      "why": "Baraj gölü kano, kürek ve su bisikleti gibi su sporları, olta balıkçılığı ve piknik için kullanılır; adını taşıyan su sporları şenliği düzenlenir. Suyu Konuralp pirinci tarlalarını da sular.",
+      "hook": "İstanbul'a içme suyu da verir; Ekim 2025 haberine göre düzeyi yüzde 20'ye inmişti.",
+      "priority": "vakit-varsa",
+      "why": "Baraj gölü, su yeterliyken kano, kürek ve su bisikleti gibi su sporları, olta balıkçılığı ve piknik için kullanılır; adını taşıyan su sporları şenliği düzenlenir. Suyu Konuralp pirinci tarlalarını da sular. Gitmeden bakılmalı.",
       "ids": {
         "osm": "relation/2928266"
       },
@@ -205,9 +232,10 @@
         "Türkiye Gazetesi",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "İstiklal"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "81-efteni-golu",
@@ -216,6 +244,8 @@
       "kind": "gol",
       "lat": 40.76022,
       "lon": 31.04715,
+      "hook": "Yazın yüzeyini beyaz ve sarı nilüferler örter; leylek ve kuğu da görülür.",
+      "priority": "vakit-varsa",
       "why": "1992'den beri koruma altındaki sazlık göl, 150 kadar kuş türüne ev sahipliği yapar; sisli sabahları ve kuş gözlemiyle bilinir. Toptepe'deki seyir terasından göle bakılır.",
       "ids": {
         "osm": "relation/2646441"
@@ -224,7 +254,8 @@
         "Düzce İl Kültür ve Turizm Müdürlüğü",
         "Habertürk",
         "goturkiye.com",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Gazete Vatan"
       ],
       "verifiedOn": "2026-12-14"
     }
@@ -236,12 +267,15 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Ekmeksiz köfte arayanlar için mısır unlu bir seçenektir.",
+      "priority": "mutlaka",
       "description": "Yayla sığırı ya da kuzusunun yağlı döş kıymasına ekmek yerine Düzce mısır unu ve kuru soğan katılarak yoğrulan, el arasında yassılaştırılıp meşe kömüründe pişirilen köfte; közlenmiş domates ve biberle sunulur.",
       "registration": {
         "no": 308,
         "date": "2017-12-28",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -257,15 +291,30 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Baharatları arasında azıbra da denen cıbrısa vardır.",
+      "priority": "vakit-varsa",
       "description": "Kırmızı biber salçasının ayçiçek yağıyla suyu çekilene dek kaynatılıp tereyağı, ceviz, Düzce'de yetişmiş kavrulmuş fındık, sarımsak, kişniş ve baharatlarla karıştırılmasıyla yapılan meze.",
+      "ingredients": [
+        "Biber salçası",
+        "Ceviz, kavrulmuş fındık",
+        "Ayçiçek yağı, tereyağı",
+        "Sarımsak, kişniş, tuz",
+        "Kimyon, kekik, fesleğen",
+        "Toz ve pul biber, cıbrısa"
+      ],
+      "origin": "Tescil belgesi bunu uzun yıllardır bilinen ve yöreyle özdeşleşen bir meze olarak anlatır.",
       "registration": {
         "no": 309,
         "date": "2017-12-28",
+        "holder": "Düzce İl Gıda Tarım ve Hayvancılık Müdürlüğü",
+        "area": "Düzce ili.",
         "group": "Yiyecekler için çeşni / lezzet vericiler, soslar ve tuz"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "lezzetler.com"
+        "lezzetler.com",
+        "Türk Patent tescil belgesi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -275,18 +324,46 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Adındaki “güccek” sözünün küçük anlamına geldiği söylenir; küçük parçalar hâlindedir.",
+      "priority": "mutlaka",
       "description": "İnce açılan hamura manda kaymağından yapılan dartı ve dövülmüş fındık ya da ceviz serilip rulo yapılır; dilimler yassılaştırılıp kızartılır ve soğuk şerbete batırılır. Üzerine kaymak ya da dağ çileği reçeli konabilir.",
+      "ingredients": [
+        "Baklavalık hamur",
+        "Dartı (manda kaymağından)",
+        "Fındık ya da ceviz",
+        "Şerbet"
+      ],
+      "origin": "Manav Türklerinin tatlısı olarak anlatılır; pazardaki bir satıcı yedi yüzyıllık geçmişi olduğunu söyler. Dartı, Melen Ovası'ndaki mandaların sütünün kaymağından yapılır.",
+      "whenEaten": "Ramazanda da tercih edilir.",
+      "howEaten": "Şerbetli ya da şerbetsiz sunulur; börek gibi de yenebilir.",
+      "variants": "Fındıklısı ve cevizlisi yapılır.",
       "registration": {
         "no": 279,
         "date": "2017-12-18",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "whereToBuy": [
+        {
+          "name": "Akçakoca Tarihi Yukarı Mahalle Pazarı",
+          "kind": "carsi-pazar",
+          "district": "Akçakoca",
+          "note": "Kadın esnaf yapıp satar; paketleyip kargoyla da gönderir."
+        },
+        {
+          "name": "Akçakoca Yöresel Çarşısı",
+          "kind": "carsi-pazar",
+          "district": "Akçakoca",
+          "note": "Yerel ürünler arasında bu tatlı da satılır."
+        }
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Düzce İl Tarım ve Orman Müdürlüğü",
         "Haber7",
         "tatilbudur",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Bengütürk",
+        "Habertürk"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -296,17 +373,37 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Yazın içine kendiliğinden yetişen kızılca girer.",
+      "priority": "vakit-varsa",
       "description": "Kızılca, pazı, ıspanak gibi ince doğranmış yeşilliklerin soğan, baharat ve yağla karıştırılıp mayalı hamura kapatılmasıyla yapılan, odun fırınında pişirilen pide; yörede gözlemeye benzetilir.",
+      "ingredients": [
+        "Mayalı hamur",
+        "Pazı, ıspanak, kızılca",
+        "Soğan",
+        "Yağ",
+        "Baharat, tuz"
+      ],
+      "origin": "Yapan kadınlardan biri, 150-200 yıl önce kıtlık zamanında bulunduğunu anlatır; aslında gözleme olduğunu, yörede pide dendiğini söyler.",
       "registration": {
         "no": 321,
         "date": "2017-12-29",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "whereToBuy": [
+        {
+          "name": "Akçakoca Yöresel Çarşısı",
+          "kind": "carsi-pazar",
+          "district": "Akçakoca",
+          "note": "Yerel ürünler arasında mancarlı pide de satılır."
+        }
+      ],
+      "howToFind": "Hafta sonları ve bayramlarda açılan yöresel pazarda satılır; Yukarı Mahalle'de de bir dükkânda yapılır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Gazete Vatan",
         "tatilbudur",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Habertürk"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -316,17 +413,25 @@
       "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Bir üretici, tadının ve kokusunun öteki pirinçlerden ayrıldığını söyler.",
+      "priority": "mutlaka",
       "description": "Düzce merkezdeki Taşköprü, Kaymakçı, Kadıoğlu ve Çilimli'deki Esenli, Dikmeli köylerinde yetiştirilen, yörede kasaba pirinci denen yerel çeşit; Osmanlı saray mutfağına gönderildiği anlatılır. Üretim mevsimi yaklaşık 120 gün sürer.",
+      "origin": "Tarihi 1800'lü yıllara dayandırılır. 2024'te 90 üreticiye ata tohumu desteği verildi; 2026 haberine göre ekim alanı 1.316 dekardan 2.450 dekara çıktı.",
+      "whenEaten": "Ekimi mayısta başlar; 2024'te hasada eylül ayında girildi.",
+      "howEaten": "Et ve nohutla pişen yufkalı pilavın pirincidir.",
       "registration": {
         "no": 438,
         "date": "2019-06-25",
         "group": "Diğer ürünler"
       },
+      "howToFind": "Bir üretici, tadını bilenlerin pirinci her yıl kendilerinden aldığını söyler; satış için önceden sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "Cumhuriyet",
-        "Habertürk"
+        "Habertürk",
+        "NTV",
+        "Türk Patent tescil belgesi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -336,35 +441,65 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "İçine giren pirinç de ayrıca tescillidir; kandil günlerinde konuklara çıkar.",
+      "priority": "vakit-varsa",
       "description": "Konuralp pirincinin kemik suyunda kuşbaşı et ve nohutla pişirildiği pilav; üzeri ince yufka ya da lavaşla örtülüp buharda yumuşatılır. Düğün ve bayram sofralarının yemeğidir.",
+      "ingredients": [
+        "Konuralp pirinci",
+        "Dana kuşbaşı",
+        "Haşlanmış nohut",
+        "Kemik suyu",
+        "Yufka ya da ince lavaş",
+        "Sıvı yağ, karabiber, tuz"
+      ],
+      "origin": "Tescil belgesi kökenini Osmanlı dönemine dayandırır.",
+      "whenEaten": "Düğün ve kandil gibi özel günlerde konuklara ikram edilir.",
+      "howEaten": "Sıcak servis edilir; üzerine ılık suda ıslatılmış yufka ya da lavaş serilir.",
+      "variants": "Yufka yerine ince lavaşla da yapılır.",
       "registration": {
         "no": 750,
         "date": "2021-05-07",
+        "holder": "Düzce İl Tarım ve Orman Müdürlüğü",
+        "area": "Düzce ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "NTV",
         "tatilbudur",
-        "Yeni Birlik Gazetesi"
+        "Yeni Birlik Gazetesi",
+        "Türk Patent tescil belgesi"
       ],
       "verifiedOn": "2026-12-14"
     },
     {
       "id": "81-akcakoca-sari-findigi",
       "name": "Akçakoca Sarı Fındığı",
-      "category": "meyve",
+      "category": "kuruyemis",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Yağı yüksektir ama acılaşma oranı düşüktür.",
+      "priority": "vakit-varsa",
       "description": "Yalnızca Akçakoca'da, Melen Çayı ile Karataş Deresi arasındaki toprakta yetişen yerel fındık; yağ oranı yüksektir ve oleik asit bakımından zengindir. Tescil başvurusunu Akçakoca Ticaret ve Sanayi Odası yaptı.",
+      "origin": "Çeşidin öteki adı mincanedir. Tescil belgesi yağ oranını yüzde 48,08 ile 63,46 arasında verir.",
+      "whenEaten": "Ağustosta hasat edilir.",
+      "months": [
+        8
+      ],
       "registration": {
         "no": 419,
         "date": "2019-02-27",
+        "holder": "Akçakoca Ticaret ve Sanayi Odası",
+        "area": "Düzce ilinin Akçakoca ilçesi.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Bir gezi yazısına göre Düzce fındığı yöresel pazarlardan alınabilir; sarı çeşit ayrıca sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "Küre Ansiklopedi"
+        "Küre Ansiklopedi",
+        "Türk Patent tescil belgesi",
+        "CNN Türk"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -374,15 +509,36 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Yörede “Düzce kuzusu” diye bilinir; çiğ de yenir, kebabı da yapılır.",
+      "priority": "vakit-varsa",
       "description": "Orman içlerinde ve aşılı bahçelerde yetişen, iri olmayan, açık kahverengi ince kabuklu ve krem renkli içli kestane; zarı kolay ayrılır. Eylül sonundan kasım ortasına toplanır, çiğ, közde ya da işlenerek yenir.",
+      "origin": "Kestane, 1899 Kastamonu ve 1915 Bolu salnamelerinde geçer. Bugünkü Çakırhacıibrahim ile Paşaormanı'na 1980'lere kadar resmen Kestane Köyü denirdi.",
+      "whenEaten": "Eylül sonundan kasım ortasına kadar toplanır.",
+      "howEaten": "Kebap olarak pişirilir, işlenir ya da çiğ yenir.",
+      "months": [
+        9,
+        10,
+        11
+      ],
       "registration": {
         "no": 1268,
         "date": "2022-12-01",
+        "holder": "Düzce İl Tarım ve Orman Müdürlüğü",
+        "area": "Düzce ili.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "whereToBuy": [
+        {
+          "name": "Hamidiye Mahallesi Kapalı Pazaryeri",
+          "kind": "carsi-pazar",
+          "note": "Kestane pazarı 2026 sezonunda çarşamba ve pazar kuruldu."
+        }
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "Küre Ansiklopedi"
+        "Küre Ansiklopedi",
+        "Yeni Birlik Gazetesi",
+        "Türk Patent tescil belgesi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -392,12 +548,23 @@
       "category": "bal",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Kestane ormanlarından gelir; tadı az tatlı ve hafif acımsıdır.",
+      "priority": "vakit-varsa",
       "description": "Düzce'nin kestane ormanlarında, özellikle Yığılca'da üretilen koyu renkli, az tatlı ve hafif acımsı bal; ilin hediyelik ürünlerinden sayılır.",
+      "whenEaten": "Yığılca'da 2025 ürünü ballar kasım sonunda satıştaydı.",
       "registration": {
         "no": 882,
         "date": "2021-09-06",
         "group": "Bal"
       },
+      "whereToBuy": [
+        {
+          "name": "Akçakoca Yöresel Çarşısı",
+          "kind": "carsi-pazar",
+          "district": "Akçakoca",
+          "note": "Yerel ürünler arasında kestane balı da satılır."
+        }
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Habertürk",
@@ -412,18 +579,28 @@
       "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
-      "description": "En çok Gölyaka'da yetiştirilen kabak; nisanda ekilir, yaklaşık beş ayda sonbaharda hasat edilir. Tanesi çoğunlukla 8-12 kilo gelir, büyük şehir pazarlarına gönderilir.",
+      "hook": "Çoğunlukla sulanmadan yetişir; turuncu etinin kalınlığı 8,5 santime varır.",
+      "priority": "vakit-varsa",
+      "description": "En çok Gölyaka'da yetiştirilen kabak; nisanda ekilir, yaklaşık beş ayda sonbaharda hasat edilir. Tescil belgesine göre tanesi 5-25 kilo gelir, büyük şehir pazarlarına gönderilir.",
+      "origin": "Arıcan 97 çeşididir; kabuğu sert ve koyu beyazımsı gridir. Tescil, Düzce merkez, Gölyaka ve Çilimli'deki üretimi kapsar.",
+      "whenEaten": "Bitki kuruyunca, soğuklar başlamadan hasat edilir.",
+      "howEaten": "Bir aşçı tatlısını şöyle anlatır: şekere yatırılır, tarçınla 4-5 saat kısık ateşte pişirilir.",
       "registration": {
         "no": 580,
         "date": "2020-10-27",
+        "holder": "Düzce İl Tarım ve Orman Müdürlüğü",
+        "area": "Düzce merkez, Gölyaka ve Çilimli ilçeleri.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Pazarda dilimlenmiş ya da soyulup paketlenmiş olarak satılır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "İstiklal",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Türk Patent tescil belgesi",
+        "Bengütürk"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "81-duzce-findikli-tahin-helvasi",
@@ -431,17 +608,31 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Fındık, ürünün en az yüzde 8'ini oluşturur; şekeri pancardandır.",
+      "priority": "vakit-varsa",
       "description": "Kaynatılıp köpürtülen şeker kütlesinin susam tahiniyle yoğrulmasıyla yapılan, tel tel dokulu, içinde iri fındık parçaları görülen helva; Akçakoca'dan alınan hediyeliklerdendir.",
+      "ingredients": [
+        "Susam tahini",
+        "Pancar şekeri",
+        "Su",
+        "Düzce fındığı",
+        "Çöven kökü özütü",
+        "Emülgatör (E 491 ya da E 471)"
+      ],
       "registration": {
         "no": 1027,
         "date": "2022-02-10",
+        "holder": "Düzce İl Tarım ve Orman Müdürlüğü",
+        "area": "Düzce ili.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Bir gezi yazısı, Akçakoca'nın fındık helvasını hediyelikler arasında sayar. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Habertürk",
         "goturkiye.com",
-        "wowcappadocia"
+        "wowcappadocia",
+        "Türk Patent tescil belgesi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -451,7 +642,15 @@
       "category": "yemek",
       "registered": false,
       "registrationType": null,
+      "hook": "Düzce'nin Çerkes mutfağından gelir; ceviz ve ekmekle hazırlanır.",
+      "priority": "vakit-varsa",
       "description": "Tavuk, ekmek ve cevizle hazırlanan Çerkes yemeği; Düzce'de evlerde en sık yapılan ve lokantalarda yaygın bulunan yemeklerdendir.",
+      "ingredients": [
+        "Tavuk",
+        "Ekmek",
+        "Ceviz"
+      ],
+      "howToFind": "2024 tarihli bir gezi yazısına göre Düzce'de birçok lokantada bulunur.",
       "sources": [
         "CNN Türk",
         "goturkiye.com"
@@ -464,7 +663,10 @@
       "category": "yemek",
       "registered": false,
       "registrationType": null,
+      "hook": "Bir yemek rehberi, ortaya bir tabak karışık söylemeyi önerir.",
+      "priority": "vakit-varsa",
       "description": "Bosna kökenli, çoğunlukla kıymalı, ayrıca peynirli, patatesli ya da ıspanaklı yapılan börek; Düzce'de kahvaltıda ya da ara öğünde çayla yenir ve börekçilerde bulunur.",
+      "howToFind": "Şehir merkezinde bir börekçiyle bir kahvaltı yerinin sundukları arasında geçer.",
       "sources": [
         "tatilbudur",
         "CNN Türk",
@@ -481,15 +683,37 @@
       "address": "Kültür Mahallesi, Namık Kemal Sokak No:42/A",
       "lat": null,
       "lon": null,
+      "role": "yeme-icme",
+      "hook": "Aynı aile üç kuşaktır börek yapar; sabahları yanında çayla yenir.",
       "foods": [
         "81-bosnak-boregi"
       ],
-      "why": "1972'den beri börek yapan şehir merkezindeki börekçi su böreğiyle tanınır; karışık Boşnak böreği ve otlu kol böreği de yapar. 2026 kahvaltı rehberinde ve 2025-2026 yemek videolarında öneriliyor.",
+      "why": "1972'den beri börek yapan şehir merkezindeki börekçi su böreğiyle tanınır; karışık Boşnak böreği ve otlu kol böreği de yapar. Gitmeden bakılmalı.",
       "sources": [
         "yemek.com",
         "YouTube: Ayaküstü Lezzetler"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
+    }
+  ],
+  "buys": [
+    {
+      "id": "81-duzce-bicagi",
+      "name": "Düzce Bıçağı",
+      "kind": "el-sanati",
+      "hook": "Sapında ve kınında minyatür, tezhip ya da ebru da kullanılabilir.",
+      "description": "Elde, ustanın ya da alıcının tercihine göre yapılan bıçak. Çeliği kullanılacağı işe göre paslanmaz, karbon, takım ya da Şam çeliğinden seçilir; yüzeyi kazıma, kakma ya da kabartmayla süslenebilir. Düzceli bir usta tek bir bıçağı bir haftayla bir ay arasında bitirir.",
+      "registration": {
+        "no": 1590,
+        "date": "2024-05-16",
+        "group": "Halılar, kilimler ve dokumalar dışında kalan el sanatı ürünleri"
+      },
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "TRT Haber",
+        "Türkiye Today"
+      ],
+      "verifiedOn": "2026-12-25"
     }
   ]
 }

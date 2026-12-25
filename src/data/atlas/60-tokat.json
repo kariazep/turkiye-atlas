@@ -1,8 +1,10 @@
 {
   "schemaVersion": 2,
   "province": 60,
-  "updatedOn": "2026-12-24",
-  "contentLevel": 1,
+  "updatedOn": "2026-12-25",
+  "contentLevel": 2,
+  "tagline": "Mağarası, hanları, Tokat kebabı, asma yaprağı ve ahşap kalıpla basılan yazmasıyla bilinir.",
+  "intro": "Tokat, Danişmendli, Selçuklu ve Osmanlı yapılarını bir arada taşır. Merkezde Gök Medrese, Taşhan ve bedestendeki müze gezilir. Pazar ilçesinde Ballıca Mağarası ile bir Selçuklu kervansarayı, Niksar ve Zile'de birer kale, Sulusaray'da Roma kenti Sebastopolis vardır. Sofrada Tokat kebabı, baklalı dolma ve bat; fırında yağlı ile nohut mayalı çörek öne çıkar. Zile pekmezi, kömesi ve Niksar cevizi tescillidir.",
   "whenToGo": "Hava mayıs başından ekim sonuna kadar gezmek için ılımandır. Mayısta sık sık yağmur yağar.",
   "bestMonths": [
     5,
@@ -20,16 +22,19 @@
       "kind": "tarihi-alan",
       "lat": 40.318602,
       "lon": 36.551514,
-      "why": "Selçuklu veziri Pervane Muinüddin Süleyman'ın 13. yüzyılda yaptırdığı medrese, cephesindeki turkuaz çinilerle anılır; 2012'ye dek Tokat Müzesi'ydi. 2020'de başlayan onarım 2025'te bitti, yapı Gaziosmanpaşa Üniversitesi'ne devredildi. Ziyarete açık mı, gitmeden bakılmalı.",
+      "hook": "Selçuklu yapısı bugün üniversitenin bilim ve kültür merkezidir.",
+      "priority": "mutlaka",
+      "why": "Selçuklu veziri Pervane Muinüddin Süleyman'ın 13. yüzyılda yaptırdığı medrese, cephesindeki turkuaz çinilerle anılır. 2020'de başlayan onarım 2025'te bitti, yapı Gaziosmanpaşa Üniversitesi'ne devredildi. 2026'da sosyal tesisleriyle ziyaretçiye açıldı; saatleri gitmeden sorulmalı.",
       "sources": [
         "Wikipedia (en)",
         "Türkiye Today",
         "Yeniçağ",
         "Bengütürk",
         "goturkiye.com",
-        "Wikidata"
+        "Wikidata",
+        "Yeni Birlik"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "60-tokat-muzesi",
@@ -38,6 +43,8 @@
       "kind": "muze",
       "lat": 40.3160836,
       "lon": 36.5465929,
+      "hook": "Geç Kalkolitik buluntulardan Roma takılarına uzanan eserler eski bir bedestende durur.",
+      "priority": "vakit-varsa",
       "why": "15. yüzyıl başına tarihlenen, iki yanı uzun arastalı Osmanlı bedesteni 2012'den beri il müzesidir. Maşat Höyük'ten çıkan Hitit tabletleri, Roma bronzları, Selçuklu sikkeleri ve Tokat yazmacılığı ile bakırcılığına ayrılmış bölümler sergilenir.",
       "fee": "ucretsiz",
       "ids": {
@@ -61,8 +68,11 @@
       "kind": "muze",
       "lat": 40.311948,
       "lon": 36.55211,
+      "hook": "Hamamı, mutfağı ve mankenli yatak odası konak yaşamını canlandırır.",
+      "priority": "vakit-varsa",
       "status": "gecici-kapali",
       "why": "Ahşap çatkılı, iki katlı konak 18. yüzyıl Osmanlı sivil mimarisinin barok süslemeli örneklerindendir; Paşa Odası'nın oymalı tavanı öne çıkar. Bakanlık 1985'te satın aldı, 1989'dan beri müze evdir. Eylül 2026'dan beri bakım ve onarım için geçici olarak kapalı. Gitmeden bakılmalı.",
+      "fee": "ucretsiz",
       "sources": [
         "Kültür ve Turizm Bakanlığı (müzeler sitesi)",
         "bizevdeyokuz",
@@ -80,7 +90,9 @@
       "kind": "kale",
       "lat": 40.317825,
       "lon": 36.5486932,
-      "why": "Şehrin ortasındaki Hisartepe'ye kurulu kalenin en eski izleri 5-6. yüzyıla gider; 1074'te Danişmendlilere geçti. Zindanında Eflak prensi III. Vlad'ın tutulduğu anlatılır; tepeden eski şehir ve Yeşilırmak vadisi görülür.",
+      "hook": "Kazıda erzak küpleri, askerî barınaklar ve iki zindan bulundu.",
+      "priority": "vakit-varsa",
+      "why": "Şehrin ortasındaki Hisartepe'ye kurulu kalenin en eski izleri 5-6. yüzyıla gider; 1074'te Danişmendlilere geçti. Zindanında Eflak prensi III. Vlad'ın tutulduğu anlatılır. Onarım Eylül 2026'da sürüyordu; Nisan 2024'te ziyarete kapalıydı. Gitmeden bakılmalı.",
       "ids": {
         "osm": "way/231221316",
         "wikidata": "Q6099157"
@@ -89,9 +101,11 @@
         "bizevdeyokuz",
         "Wikipedia (en)",
         "goturkiye.com",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "DHA",
+        "Türkiye Gazetesi"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "60-hidirlik-koprusu",
@@ -100,6 +114,8 @@
       "kind": "kopru",
       "lat": 40.330528,
       "lon": 36.555939,
+      "hook": "Yedi metre enindeki Selçuklu köprüsünün üzerinden ırmak yürüyerek geçilir.",
+      "priority": "vakit-varsa",
       "why": "Yeşilırmak üzerindeki beş gözlü, yaklaşık 151 metrelik kesme taş köprü 1250'de Selçuklular döneminde yapıldı. 2021'de üzerindeki asfalt sökülüp onarıldı; bugün yalnızca yayalara açıktır.",
       "sources": [
         "Hürriyet Daily News",
@@ -117,6 +133,8 @@
       "kind": "muze",
       "lat": 40.3107535,
       "lon": 36.554282,
+      "hook": "19. yüzyıl Tokat evlerinin üslubunda onarılmış bir dergâhtır.",
+      "priority": "vakit-varsa",
       "why": "Kuruluşu 1638'e dayanan, bugünkü yapısı 18-19. yüzyıldan kalan dergâhın on altı ahşap sütunlu semahanesi korunmuştur. 2005'teki onarımdan sonra vakıf müzesi olarak açıldı.",
       "ids": {
         "osm": "node/6990384536",
@@ -136,9 +154,11 @@
       "id": "60-tashan",
       "name": "Taşhan (Voyvoda Hanı)",
       "district": "Merkez",
-      "kind": "tarihi-alan",
+      "kind": "carsi",
       "lat": 40.3177349,
       "lon": 36.5516395,
+      "hook": "Dükkânlarında yazma satılır; bakırcı atölyesi ve ut yapan bir usta da buradadır.",
+      "priority": "mutlaka",
       "why": "1626-1632 arasında yapıldığı düşünülen iki katlı, açık avlulu Osmanlı hanı; avlusunda kubbeli bir mescit vardır. 1997-2007 onarımından sonra el sanatı atölyeleri, hediyelik dükkânlar ve kafeyle kullanılıyor.",
       "ids": {
         "osm": "relation/12014740",
@@ -160,15 +180,19 @@
       "kind": "tarihi-alan",
       "lat": 40.315694444,
       "lon": 36.546166666,
-      "why": "Danişmendli emiri Nizameddin Yağıbasan'ın 1151-1152'de yaptırdığı, Anadolu'nun ilk medreselerinden sayılan yapı; avlusu ortası açık bir kubbeyle örtülüdür. Belediye 2022'de içini müze olarak düzenledi. Müze açık mı, gitmeden bakılmalı.",
+      "hook": "İçinde Türk İslam ve Bilim Tarihi Müzesi vardır.",
+      "priority": "vakit-varsa",
+      "why": "Danişmendli emiri Nizameddin Yağıbasan'ın 1151-1152'de yaptırdığı, Anadolu'nun ilk medreselerinden sayılan yapı; avlusu ortası açık bir kubbeyle örtülüdür. Belediye 2022'de içini müze olarak düzenledi.",
       "sources": [
         "Küre Ansiklopedi",
         "Ensonhaber",
         "goturkiye.com",
         "Wikidata",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "haber7",
+        "Dünya"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "60-komana-antik-kenti",
@@ -177,6 +201,8 @@
       "kind": "tarihi-alan",
       "lat": 40.3574158,
       "lon": 36.6386842,
+      "hook": "2025 kazısında cadde olabilecek bir döşeme ve büyük bir saklama küpü bulundu.",
+      "priority": "meraklisina",
       "why": "Gümenek yakınında, Yeşilırmak kıyısındaki Komana Pontika, Anadolu tanrıçası Ma'nın tapınağıyla Pontus'un önemli dinî merkeziydi. ODTÜ ekibinin kazılarında Roma katmanları ve olasılıkla cami olan bir Selçuklu yapısı ortaya çıktı.",
       "ids": {
         "osm": "way/275298480"
@@ -185,7 +211,8 @@
         "Hürriyet Daily News",
         "Wikipedia (en)",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Türkgün"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -196,6 +223,8 @@
       "kind": "magara",
       "lat": 40.2273137,
       "lon": 36.3015033,
+      "hook": "2025 yazında 107 bin kişi gezdi; bir rehbere göre 75 metre derine inilir.",
+      "priority": "mutlaka",
       "why": "Pazar'ın güneydoğusundaki Ballıca köyünde, yaklaşık 3,4 milyon yıllık olduğu söylenen mağara sarkıt, dikit, sütun ve havuzlarıyla bilinir; 1995'te ziyarete açıldı. Salonlarda cüce yarasa kolonileri yaşar; UNESCO geçici listesindedir.",
       "ids": {
         "osm": "node/2331729324",
@@ -207,7 +236,8 @@
         "Kültür ve Turizm Bakanlığı",
         "bizevdeyokuz",
         "OpenStreetMap",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Sözcü"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -218,7 +248,9 @@
       "kind": "tarihi-alan",
       "lat": 40.2815753,
       "lon": 36.2908356,
-      "why": "Kitabesine göre 1238'de Mahperi Hatun adına yapılan Selçuklu kervansarayı, revaklı yazlık avlu ile kapalı kışlık bölümden oluşur; Sivas-Tokat-Amasya yolundaydı. Vakıflarca onarılan yapı bugün lokanta olarak kullanılıyor.",
+      "hook": "Revaklı yazlık avlusuyla kapalı kışlık bölümü bir arada görülür.",
+      "priority": "vakit-varsa",
+      "why": "Kitabesine göre 1238'de Mahperi Hatun adına yapılan Selçuklu kervansarayı, revaklı yazlık avlu ile kapalı kışlık bölümden oluşur; Sivas-Tokat-Amasya yolundaydı. Mayıs 2026 tarihli bir habere göre lokanta olarak kullanılıyor. Gitmeden bakılmalı.",
       "sources": [
         "Küre Ansiklopedi",
         "NTV (İHA)",
@@ -235,6 +267,8 @@
       "kind": "kale",
       "lat": 40.5919818,
       "lon": 36.9593553,
+      "hook": "İçinde saray, hapishane ve türbe kalıntılarının da bulunduğu düşünülür.",
+      "priority": "vakit-varsa",
       "why": "Kökü Pontus Krallığı'na giden, Roma, Bizans ve Danişmendli dönemlerinde güçlendirilen kale üç sıra surla çevrilidir ve Türkiye'nin ikinci büyük kalesi olarak anılır. İçinde hamam, mescit, medrese ve kilise kalıntıları var; kazılar sürüyor.",
       "ids": {
         "osm": "node/11655731311",
@@ -244,7 +278,8 @@
         "Küre Ansiklopedi",
         "bizevdeyokuz",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Gazete Vatan (AA)"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -255,7 +290,9 @@
       "kind": "kale",
       "lat": 40.3040122,
       "lon": 35.8908129,
-      "why": "Höyük üzerine kurulu Roma dönemi kalesi, Sezar'ın MÖ 47'de Zela'da kazandığı zaferle ve \"Veni, vidi, vici\" sözüyle anılır. Girişte 2022'de açılan Veni Vidi Vici Şehir Müzesi var; Nisan 2026'da sağanak surun bir bölümünü yıktı. Gitmeden gezilebilir mi bakılmalı.",
+      "hook": "Girişteki müzede Sezar heykeli durur.",
+      "priority": "vakit-varsa",
+      "why": "Höyük üzerine kurulu Roma dönemi kalesi, Sezar'ın MÖ 47'de Zela'da kazandığı zaferle ve \"Veni, vidi, vici\" sözüyle anılır. Girişte 2022'de açılan Veni Vidi Vici Şehir Müzesi var; Nisan 2026'da sağanak surun bir bölümünü yıktı. Gitmeden bakılmalı.",
       "ids": {
         "osm": "way/169447920",
         "wikidata": "Q21527391"
@@ -277,13 +314,16 @@
       "kind": "tarihi-alan",
       "lat": 39.997451,
       "lon": 36.0833394,
+      "hook": "Yaklaşık 3.500 nüfuslu Sulusaray, kalıntılarla yan yana yaşar.",
+      "priority": "meraklisina",
       "why": "Sulusaray'ın altında uzanan Roma kenti kendi parasını basan zengin bir ticaret merkeziydi. Kazılarda soyunma, ılık ve sıcak bölümleriyle bir Roma hamamı, opus sectile döşemeli Bizans kilisesi ve Roma yolu ortaya çıktı.",
       "sources": [
         "Daily Sabah",
         "Ondokuz Mayıs Üniversitesi",
         "goturkiye.com",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Türkiye Today"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -294,6 +334,8 @@
       "kind": "baraj",
       "lat": 40.4076443,
       "lon": 36.9021222,
+      "hook": "Mayıs 2026'da göl yüzde 92 doluydu; kıyısında balık yenir, tekneye binilir.",
+      "priority": "vakit-varsa",
       "why": "Yeşilırmak üzerinde 1966'da tamamlanan 78 metrelik toprak dolgu barajın gölü Tokat'ın yaklaşık 28 km doğusundadır. Gölde alabalık ve somon üretiliyor; kıyıdaki tesislerde balık yenir, tekne gezisi yapılır.",
       "ids": {
         "osm": "relation/9346572",
@@ -304,7 +346,8 @@
         "Wikipedia (en)",
         "bizevdeyokuz",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "GZT"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -315,6 +358,8 @@
       "kind": "gol",
       "lat": 40.4483515,
       "lon": 37.2727428,
+      "hook": "2026 baharında su yükselince kıyıdaki ağaçların bir bölümü suda kaldı.",
+      "priority": "meraklisina",
       "why": "Reşadiye'ye yaklaşık 17 km uzaklıktaki heyelan set gölü ormanlarla çevrilidir; 2011'den beri tabiat parkıdır. Göl çevresinde yürüyüş, piknik, sportif olta balıkçılığı ve seyir terası vardır.",
       "ids": {
         "osm": "way/81825401",
@@ -324,7 +369,8 @@
         "Küre Ansiklopedi",
         "İstiklal",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Yeni Birlik"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -335,6 +381,8 @@
       "kind": "cami",
       "lat": 40.7058316,
       "lon": 36.451485,
+      "hook": "1939 ve 1942 depremlerini atlattı; ikincisinde yalnızca minaresi yıkıldı.",
+      "priority": "meraklisina",
       "why": "Erbaa'nın Akça köyündeki caminin dışı sadedir; içinde çivisiz birleştirilmiş ahşap bölümler, altıgen desenli boyalı tavan ve üç yanda ahşap revaklar bulunur. Adını 1688'de bağışta bulunan Osmanlı veziri Silahtar Ömer Paşa'dan alır.",
       "ids": {
         "osm": "way/1374082284",
@@ -344,7 +392,8 @@
         "DHA",
         "bizevdeyokuz",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "İşçi Haber"
       ],
       "verifiedOn": "2026-12-14"
     }
@@ -356,12 +405,29 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Şişler közün üstüne yatırılmaz, ocağın ortasındaki mile dik takılır.",
+      "priority": "mutlaka",
       "description": "Kuzu eti, patlıcan, patates, domates, biber ve sarımsak şişlere dizilip özel ocakta dik asılarak pişirilir; şişin tepesindeki kuyruk yağı eriyip hepsine damlar. Altına serilen ince pide suyunu çeker. Siparişle ve belli aylarda yapılır; hangi aylar olduğu gitmeden sorulmalı.",
+      "ingredients": [
+        "Kuzu eti",
+        "Kuyruk yağı",
+        "Patlıcan",
+        "Patates",
+        "Domates, biber, sarımsak",
+        "İnce pide"
+      ],
+      "origin": "Tescil belgesine göre ticari bir ürün olmadan önce bağ evlerinde, özel günlerde pişirilirdi. Belge, etin Karayaka koyununun 6-9 aylık erkek kuzularından olmasını ister.",
+      "whenEaten": "Mevsimlik bir yemektir; 2025 tarihli bir haber kentte yılda altı ay yapıldığını yazar.",
+      "howEaten": "İnce pide serili tepside sunulur, üstüne erimiş kuyruk yağı gezdirilir; yanında çoğunlukla ayran içilir.",
+      "variants": "Ocak yerine odun fırınında, tepside pişirilen biçimi de vardır; bir kebapçı pirzolalısını yapar.",
       "registration": {
         "no": 188,
         "date": "2015-07-31",
+        "holder": "Tokat Ticaret ve Sanayi Odası",
+        "area": "Türkiye; kaynaklandığı alan Tokat.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Kebapçılarda yapılır; gitmeden mevsimi sorulmalı, kişi sayısı ve saat konuşulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "bizevdeyokuz",
@@ -378,17 +444,34 @@
       "category": "et-balik",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Dana eti, koyun kuyruk yağı, sarımsak ve baharatla yoğrulan karışım beyaz pamuklu bezlere doldurulur. Nemi ve ısısı ayarlı odalarda 10-12 gün kurutulurken birkaç kez merdaneyle bastırılır; bu yüzden yassı olur.",
+      "hook": "Bağırsağa değil beze doldurulan yassı bir sucuktur.",
+      "priority": "vakit-varsa",
+      "description": "Dana eti, koyun kuyruk yağı, sarımsak ve baharatla yoğrulan karışım beyaz pamuklu bezlere doldurulur. Nemi ve ısısı ayarlı odalarda 10-12 gün askıda mayalanır, sonra olgunlaştırılır; bu iki aşamada 2-3 kez merdaneyle bastırıldığı için yassı olur.",
+      "ingredients": [
+        "Dana eti",
+        "Koyun kuyruk yağı",
+        "Sarımsak",
+        "Kırmızıbiber, karabiber",
+        "Kimyon, yenibahar",
+        "Tuz"
+      ],
+      "origin": "Tescil belgesi geçmişini 1900'lerin başına götürür. Kılıfı, boyasız pamuk ipliğinden dokunmuş beyaz mermerşahi bezdendir.",
+      "howEaten": "Helle çorbasına da girer.",
+      "variants": "İsteğe göre tarçın ve karanfil de katılır.",
       "registration": {
         "no": 990,
         "date": "2022-01-03",
+        "holder": "Tokat Ticaret ve Sanayi Odası",
+        "area": "Tokat ili.",
         "group": "İşlenmiş ve işlenmemiş et ürünleri"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "Küre Ansiklopedi"
+        "Küre Ansiklopedi",
+        "yemek.com"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "60-tokat-coregi",
@@ -396,12 +479,25 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Kırık nohutla yapılan mayasının kıvama geldiği tadından anlaşılır.",
+      "priority": "vakit-varsa",
       "description": "Nohut mayasıyla kabartılan hafif bir çörek; sade, cevizli, kuru üzümlü ve kakaolu çeşitleri vardır, üstüne yumurta sürülüp taş fırında pişirilir. Ramazan sofralarının yerleşik ürünüdür.",
+      "ingredients": [
+        "Un",
+        "Nohut mayası",
+        "Tuz",
+        "Yumurta",
+        "Ceviz, kuru üzüm ya da kakao"
+      ],
+      "origin": "Ramazanda damat adayının yeni nişanlısına gönderdiği çöreğe “gelin çöreği” denir.",
+      "whenEaten": "Ramazanda iftar ve sahur sofralarında sık yenir.",
+      "variants": "Tuzsuz ve şekersiz türleri, bir de peksimeti yapılır.",
       "registration": {
         "no": 895,
         "date": "2021-09-17",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Tokat merkezde ve ilçelerde satılır; yaklaşık bir hafta dayanır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -416,17 +512,33 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Sabah fırınların önünde kuyruk olur; içine peynir ya da pastırma da konabilir.",
+      "priority": "mutlaka",
       "description": "Bol tereyağıyla yapılan, pideye benzeyen bir fırın ekmeği; taş tabanlı fırınlarda pişer ve sabahın erken saatlerinde fırınlarda satılır.",
+      "ingredients": [
+        "Buğday unu",
+        "Su",
+        "Tuz",
+        "Tereyağı ya da bitkisel yağ",
+        "Yumurta"
+      ],
+      "whenEaten": "Kahvaltıda yenir.",
+      "variants": "İçine peynir, çökelek, sucuk, pastırma ya da patates konabilir.",
       "registration": {
         "no": 897,
         "date": "2021-09-17",
+        "holder": "Tokat Esnaf ve Sanatkârlar Odaları Birliği",
+        "area": "Tokat ili.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Sabah saatlerinde fırınlarda sıcak satılır; erken gidilmeli.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "CNN Türk (AA)",
         "bizevdeyokuz",
-        "YouTube: Milliyiyici"
+        "YouTube: Milliyiyici",
+        "Yeni Asır",
+        "turna.com"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -436,16 +548,38 @@
       "category": "kiler",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Salamuradan çıkan yaprak kat kat tuzlanır, 45-60 gün mayalanır.",
+      "priority": "mutlaka",
       "description": "Narince üzüm asmasının ince, esnek ve damarları yumuşak yaprakları salamuraya yatırılır; yıl boyu sarma ve dolmada kullanılır. Erbaa Narince bağ yaprağı da ayrıca tescillidir.",
+      "ingredients": [
+        "Narince asma yaprağı",
+        "Kalın tuz",
+        "Su",
+        "Sitrik asit (isteğe bağlı)"
+      ],
+      "origin": "Narince, Tokat'ta yetiştirilen bir beyaz üzümdür; tescil belgesi, ildeki bağ alanının yaklaşık yüzde 87'sinin bu çeşit olduğunu yazar.",
+      "whenEaten": "Yaprak mayıs ortasından ağustos başına kadar toplanır.",
       "registration": {
         "no": 420,
         "date": "2019-02-28",
+        "holder": "Tokat Ziraat Odası",
+        "area": "Tokat'ın merkez ilçesi ile Niksar, Turhal, Pazar ve Zile ilçeleri, köyleriyle.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "whereToBuy": [
+        {
+          "name": "Tokat Çarşısı",
+          "kind": "carsi-pazar",
+          "district": "Merkez",
+          "note": "2018 tarihli bir gezi yazısı yaprağı bu alışveriş caddesinden almayı önerir."
+        }
+      ],
+      "howToFind": "Temmuz 2026 tarihli habere göre Yeşilırmak Kadın Kooperatifi bu yaprakla sardığı sarmaları başka illere gönderir.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "yemek.com",
-        "bizevdeyokuz"
+        "bizevdeyokuz",
+        "Yeni Birlik"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -455,11 +589,29 @@
       "category": "yemek",
       "registered": false,
       "registrationType": null,
+      "hook": "Kemiklerin üzerinde pişen küçük sarmaların içinde kuru bakla bulunur.",
+      "priority": "vakit-varsa",
       "description": "İnce bulgur ya da kıyma, kuru bakla, soğan ve salçayla hazırlanan iç Tokat yaprağına küçük küçük sarılır; dolmalar tencerede kemiklerin üzerine dizilip pişirilir.",
+      "ingredients": [
+        "Salamura asma yaprağı",
+        "İnce bulgur",
+        "Kuru bakla",
+        "Soğan, salça",
+        "Kemikli et",
+        "Reyhan, karabiber, tuz"
+      ],
+      "origin": "Tokat Bakla Dolması adıyla Ocak 2025'te coğrafi işaret başvurusu yapıldı.",
+      "whenEaten": "Bir yemek yazısına göre altın günlerinde sık yapılır.",
+      "howEaten": "Tencereden servis tabağına ters çevrilerek alınır.",
+      "variants": "Kıymalı ve pirinçli yapılışları da vardır.",
+      "howToFind": "Lokantada her zaman bulunmaz; 2018 tarihli bir gezi yazısı 1-2 gün önceden sipariş vermeyi önerir.",
       "sources": [
         "bizevdeyokuz",
         "Sabah",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "GZT",
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "yemek.com"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -469,30 +621,58 @@
       "category": "yemek",
       "registered": false,
       "registrationType": null,
+      "hook": "Limon ve nar ekşisiyle ekşitilir, üstüne ceviz serpilir; pişmiş ama soğuk bir yemektir.",
+      "priority": "vakit-varsa",
       "description": "Haşlanmış yeşil mercimek ve ince bulgurun yeşil soğan, dereotu, domates, salça ve cevizle karıştırıldığı soğuk, sulu bir yemek; Tokat yaprağına sarılarak ya da yaprak batırılarak yenir.",
+      "ingredients": [
+        "Yeşil mercimek",
+        "İnce bulgur",
+        "Ceviz",
+        "Domates, salça",
+        "Soğan, taze otlar",
+        "Limon, nar ekşisi"
+      ],
+      "howEaten": "Soğuk sunulur; asma yaprağıyla ya da ekmek bandırılarak yenir.",
+      "variants": "Zile batı adıyla da anılır.",
+      "howToFind": "Tokat'taki lokantaların çoğunda sipariş üzerine yapılır; bu bilgi 2018 tarihli bir gezi yazısındandır.",
       "sources": [
         "bizevdeyokuz",
         "Sabah",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "tatilbudur blog"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "60-zile-pekmezi",
       "name": "Zile Pekmezi",
-      "category": "tatli",
+      "category": "kiler",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "1890 tarihli bir Osmanlı yıllığında da adı geçer.",
+      "priority": "vakit-varsa",
       "description": "Pekmez toprağıyla durultulup kaynatılan üzüm şırasının yumurta akıyla uzun süre çırpılmasıyla yapılan, açık renkli ve katı kıvamlı pekmez.",
+      "ingredients": [
+        "Üzüm şırası",
+        "Pekmez toprağı",
+        "Yumurta akı"
+      ],
+      "origin": "Osmanlı döneminden beri bilinir; geleneksel üretim merkezi sayılan Zile'de evlerde de ticari ölçekte de yapılır.",
+      "whenEaten": "Çoğunlukla kahvaltıda yenir.",
+      "howEaten": "Ekmeğe sürülür.",
+      "variants": "Ceviz eklenmişi de vardır.",
       "registration": {
         "no": 118,
         "date": "2009-11-17",
         "group": "Çikolata, şekerleme ve türevi ürünler"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "bizevdeyokuz"
+        "bizevdeyokuz",
+        "Orta Karadeniz Kalkınma Ajansı kataloğu",
+        "tatilbudur blog"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -502,36 +682,64 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Kuruyan diziler 3-5 gün terletilir, sonra buğday nişastasına bulanır.",
+      "priority": "vakit-varsa",
       "description": "İpe dizilen cevizlerin Narince üzüm şırası ve buğday nişastasıyla yapılan bulamaca birkaç kez batırılıp 15-20 gün kurutulmasıyla yapılan tatlı.",
+      "ingredients": [
+        "Ceviz içi",
+        "Narince üzümü şırası",
+        "Buğday nişastası",
+        "Buğday unu (isteğe bağlı)",
+        "Pekmez toprağı"
+      ],
+      "origin": "Tescil belgesine göre üretimin bütün aşamaları Zile ilçesinde yapılır. Nişastaya bulama işine “nennileme” denir.",
+      "variants": "Cevizli sucuk adıyla da anılır.",
       "registration": {
         "no": 224,
         "date": "2017-11-01",
+        "holder": "Zile Ticaret ve Sanayi Odası",
+        "area": "Tokat ili Zile ilçesi.",
         "group": "Çikolata, şekerleme ve türevi ürünler"
       },
+      "howToFind": "Tokat'tan götürülecek hediyeler arasında önerilir. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "bizevdeyokuz",
-        "goturkiye.com"
+        "goturkiye.com",
+        "turna.com"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "60-niksar-cevizi",
       "name": "Niksar Cevizi",
-      "category": "meyve",
+      "category": "kuruyemis",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Kabuklu tanesi 10, içi 5 gramdan ağırdır; yağ oranı yaklaşık yüzde 65'tir.",
+      "priority": "vakit-varsa",
       "description": "İnce, açık renkli ve parlak kabuklu, kolay kırılan ceviz; içi kabuktan bütün çıkar ve açık renklidir. Tescilli üretim alanı Niksar ilçesidir.",
+      "origin": "Niksar'daki doğal ceviz ağaçları arasından seçilenler aşılı fidanla çoğaltılmıştır.",
+      "whenEaten": "Eylül ve ekimde hasat edilir.",
+      "howEaten": "Belgeye göre çok iri taneleri taze yenir, iri-orta boyluları kurutulur.",
+      "months": [
+        9,
+        10
+      ],
       "registration": {
         "no": 177,
         "date": "2013-12-17",
+        "holder": "Niksar Ticaret ve Sanayi Odası",
+        "area": "Tokat ili Niksar ilçesi.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Yeni ürün eylül-ekim hasadından sonra çıkar. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Yeni Birlik"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -541,17 +749,32 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Tercihen taş tabanlı fırında 10-15 dakikada pişer; bezesi ortalama 450 gramdır.",
+      "priority": "vakit-varsa",
       "description": "Hamur yağ ya da ceviz veya haşhaş iç sürülerek katlanır, 10-12 kat elde edilir; üstüne yumurta sarısı ve susam konup taş tabanlı fırında pişirilir ve sıcak yenir.",
+      "ingredients": [
+        "Buğday unu, su, maya, tuz",
+        "Ceviz içi ya da haşhaş",
+        "Tereyağı ya da margarin",
+        "Yumurta sarısı",
+        "Susam"
+      ],
+      "whenEaten": "Günlük öğünlerde yenir; düğün, bayram ve festivallerde de ikram edilir.",
+      "howEaten": "Tescil belgesi sıcak yenmesini önerir.",
+      "variants": "Sade, cevizli ve haşhaşlı olmak üzere üç çeşidi vardır.",
       "registration": {
         "no": 1375,
         "date": "2023-06-06",
+        "holder": "Erbaa Belediyesi",
+        "area": "Tokat ili Erbaa ilçesi.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "60-turhal-yogurtmaci",
@@ -559,18 +782,78 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Hamur tereyağıyla karıştırılmış Niksar cevizi ya da haşhaşla defalarca katlanıp yuvarlak açılır, yumurta sarısı ve susamla meşe ya da çam odunlu taş fırında pişirilir; sade çeşidi de vardır.",
+      "hook": "İç sürülen hamur en az on kat olana dek katlanır, üstüne baklava deseni çizilir.",
+      "priority": "vakit-varsa",
+      "description": "Hamur tereyağıyla karıştırılmış Niksar cevizi ya da haşhaşla defalarca katlanıp yuvarlak açılır, yumurta sarısı ve susamla meşe odunlu taş fırında pişirilir; sade çeşidi de vardır.",
+      "ingredients": [
+        "Un, su, tuz, maya",
+        "Ceviz içi ya da haşhaş",
+        "Tereyağı ya da bitkisel yağ",
+        "Yumurta sarısı",
+        "Susam"
+      ],
+      "origin": "Adı yoğurma ve katlama sözcüklerinden gelir. Ticari ürün olmadan önce bayramlarda ve özel günlerde konuk için yapılırdı.",
+      "whenEaten": "Daha çok arife günlerinde, bayramlarda ve özel günlerde yenir.",
       "registration": {
         "no": 181,
         "date": "2014-01-28",
+        "holder": "Turhal Ticaret ve Sanayi Odası",
+        "area": "Türkiye; kaynaklandığı alan Turhal.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Turhal'daki fırınlarda yapılır; 2022 tarihli bir haberde bir fırın başka illere de gönderdiğini söyler.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "bizevdeyokuz"
+        "bizevdeyokuz",
+        "İstiklal"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "60-bacakli-corba",
+      "name": "Bacaklı Çorba",
+      "category": "corba",
+      "registered": false,
+      "registrationType": null,
+      "hook": "Kışın içilen, mercimekli ve erişteli etsiz bir çorbadır.",
+      "priority": "vakit-varsa",
+      "description": "Yeşil mercimek haşlanır, kavrulmuş soğan ve salçayla birleşir; erişte, mercimek yarı pişince eklenir. Üstüne kızdırılmış naneli tereyağı dökülür. Etsizdir; mercimekli hamur çorbası da denir.",
+      "ingredients": [
+        "Yeşil mercimek",
+        "Erişte",
+        "Soğan",
+        "Salça",
+        "Tereyağı, sıvı yağ",
+        "Nane, tuz"
+      ],
+      "whenEaten": "Kış aylarında içilir.",
+      "howEaten": "Sıcak sunulur; yanına limon dilimi konabilir.",
+      "howToFind": "Kışın evlerde pişer, yöresel yemek yapan lokantalarda da bulunur.",
+      "sources": [
+        "yemek.com",
+        "tatilbudur blog"
+      ],
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "60-tokat-cokelegi",
+      "name": "Tokat Çökeleği",
+      "category": "peynir",
+      "registered": false,
+      "registrationType": null,
+      "hook": "Pidenin de sacda pişen katmerin de içine girer.",
+      "priority": "vakit-varsa",
+      "description": "Tokat'ta yaygın bir peynir. Maydanozla karıştırılıp çökelekli pidenin içine konur; odun kömüründe, sacda pişen çökelekli katmerin de içidir.",
+      "whenEaten": "Çökelekli katmer çay saatlerinde yenir.",
+      "howEaten": "Çökelekli pide sıcak sunulur.",
+      "howToFind": "Çökelekli pide sabahın erken saatlerinde bulunur.",
+      "sources": [
+        "bizevdeyokuz",
+        "yemek.com",
+        "tatilbudur blog"
+      ],
+      "verifiedOn": "2026-12-25"
     }
   ],
   "venues": [
@@ -581,17 +864,73 @@
       "address": "Pazar ilçe merkezi, Mahperi Hatun Kervansarayı içi",
       "lat": 40.2815753,
       "lon": 36.2908356,
+      "role": "yeme-icme",
+      "hook": "Lokanta, taş duvarlı bir Selçuklu hanının içindedir.",
       "foods": [
         "60-tokat-kebabi"
       ],
-      "why": "1238 tarihli Selçuklu kervansarayının içinde yöresel yemek sunan lokanta; 2025 ve 2026 haberlerinde açık olduğu yazıyor, bir gezi rehberi Tokat kebabı için öneriyor. Adı ve kebap yapıp yapmadığı gitmeden bakılmalı.",
+      "why": "1238 tarihli Selçuklu kervansarayının içindeki lokanta. Mayıs 2026 tarihli bir haber yapının restoran olarak kullanıldığını yazıyor; Tokat kebabını burada öneren gezi yazısı ise 2018 tarihli. Lokantanın adı kaynaklarda geçmiyor. Gitmeden bakılmalı.",
       "sources": [
         "NTV (İHA)",
         "Türkgün",
         "bizevdeyokuz",
         "OpenStreetMap"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
+    }
+  ],
+  "buys": [
+    {
+      "id": "60-tokat-yazmasi",
+      "name": "Tokat Yazması",
+      "kind": "el-sanati",
+      "hook": "Kalıbı yalnızca ıhlamurdan oyulur; çok renkli desende her renge ayrı kalıp gerekir.",
+      "description": "Pamuklu beze ahşap kalıpla basılarak ya da kalemle çizilerek yapılan desenli kumaş. Tokat elmalısı, kirazlısı ve üzümlüsü bilinen desenlerindendir. Başörtüsü, bohça, yastık ve yorgan yüzü yapılır; Yazmacılar Hanı'nda bugün de basılır.",
+      "registration": {
+        "no": 484,
+        "date": "2020-02-26",
+        "holder": "Tokat Belediyesi",
+        "area": "Tokat ili.",
+        "group": "Halılar, kilimler ve dokumalar dışında kalan el sanatı ürünleri"
+      },
+      "whereToBuy": [
+        {
+          "name": "Taşhan",
+          "kind": "carsi-pazar",
+          "district": "Merkez",
+          "note": "Handaki dükkânlarda yazma satılır."
+        },
+        {
+          "name": "Yazmacılar Hanı",
+          "kind": "carsi-pazar",
+          "district": "Merkez",
+          "note": "Kumaş burada basılır, yıkanır ve hanın avlusunda kurutulur."
+        }
+      ],
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Haberkenti",
+        "Türkiye Today",
+        "bizevdeyokuz"
+      ],
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "60-tokat-bilezigi",
+      "name": "Tokat Bileziği",
+      "kind": "el-sanati",
+      "hook": "Altın teller elde burgu, zincir ve üçgen biçiminde örülür; yapımı üç günü bulabilir.",
+      "description": "Tokat Mengil Kolluğu da denir. 22 ayar altın telin üç, beş, yedi ya da dokuz sıra örülmesiyle yapılır; kilidine “kaş” adı verilir. Ağırlığı 35 ile 150 gram arasındadır, düğünlerde armağan edilir. Kentteki kuyumcu ustaları daha çok sipariş üzerine yapar.",
+      "registration": {
+        "no": 819,
+        "date": "2021-08-06",
+        "group": "Halılar, kilimler ve dokumalar dışında kalan el sanatı ürünleri"
+      },
+      "sources": [
+        "Haberkenti",
+        "Türk Patent Coğrafi İşaretler Portalı"
+      ],
+      "verifiedOn": "2026-12-25"
     }
   ]
 }
