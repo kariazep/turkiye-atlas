@@ -187,7 +187,7 @@
       "lon": 27.42724,
       "hook": "Nisan 2026'daki törende cami ve çevresindeki 44 noktadan halka 10 ton mesir saçıldı.",
       "priority": "vakit-varsa",
-      "why": "Kanuni'nin annesi Hafsa Sultan adına 1522'de tamamlanan külliyenin camisi. Her yıl Nevruz'da Mesir Macunu Festivali'nde çatısından halka mesir saçılır; festival 2012'de UNESCO'nun somut olmayan miras listesine girdi.",
+      "why": "Kanuni'nin annesi Hafsa Sultan adına 1522'de tamamlanan külliyenin camisi. Her bahar Mesir Macunu Festivali'nde çatısından halka mesir saçılır; festival 2012'de UNESCO'nun somut olmayan miras listesine girdi.",
       "ids": {
         "osm": "relation/5910974",
         "wikidata": "Q7636705"
@@ -260,7 +260,7 @@
       "lon": 28.43085,
       "hook": "Volkan parkında ahşap köprülü 2,7 km'lik yol var; koni çevresinden 170 m yüksek.",
       "priority": "mutlaka",
-      "why": "80 dolayında cüruf konisi ve lav akıntılarıyla 2013'ten beri Türkiye'nin tek UNESCO Global Jeoparkı. Kalbi sayılan Divlit, yaklaşık 10.000 yaşındaki konisi, lav tünelleri ve hendekleriyle ülkenin en genç volkanik alanlarındandır.",
+      "why": "80 dolayında cüruf konisi ve lav akıntılarıyla Türkiye'nin ilk UNESCO Global Jeoparkı; UNESCO'ya göre 2015'te ilan edildi. Kalbi sayılan Divlit, konisi, lav tünelleri ve hendekleriyle ülkenin en genç volkanik alanlarındandır; son püskürme evresi 30.000-2.600 yıl öncesine konur.",
       "badges": [
         "jeopark"
       ],
@@ -272,7 +272,7 @@
         "UNESCO",
         "Kula-Salihli Jeoparkı"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "45-kula-peribacalari",
@@ -349,7 +349,7 @@
       "lon": 28.51731,
       "hook": "Üç anıtsal ayağı ayaktadır; yapımında antik sütun parçaları da kullanıldı.",
       "priority": "meraklisina",
-      "why": "Alaşehir'in ortasında, 600 yılı dolaylarına tarihlenen kubbeli St. Jean bazilikasından kalan duvar ayakları antik Philadelphia'nın başlıca kalıntısıdır. Kent, Vahiy kitabındaki yedi kiliseden biri olarak anılır. Gitmeden ziyarete açık olup olmadığına bakılmalı.",
+      "why": "Alaşehir'in ortasında, 600 yılı dolaylarına tarihlenen kubbeli St. Jean bazilikasından kalan duvar ayakları antik Philadelphia'nın başlıca kalıntısıdır. Kent, Vahiy kitabındaki yedi kiliseden biri olarak anılır.",
       "fee": "ucretsiz",
       "sources": [
         "Wikipedia (en)",
@@ -359,7 +359,7 @@
         "DÖSİMM Müze ve Ören Yeri Ücretleri",
         "Küre Ansiklopedi"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "45-akhisar-muzesi",
@@ -371,6 +371,8 @@
       "hook": "Gökçeler tümülüsünden çıkan altın koyun ve gümüş kaplar burada sergilenir.",
       "priority": "vakit-varsa",
       "why": "Uzun yıllar okul olan 1932 yapımı bina, 2012'de müze olarak açıldı. Arkeoloji bölümünde Yortan kapları ve Thyateira sikkeleri, etnografya bölümünde giysiler ve halıcılık görülür; arasta bölümü tütüncülüğü ve keçeciliği canlandırır.",
+      "fee": "ucretli",
+      "museumCard": true,
       "ids": {
         "osm": "way/1411083878",
         "wikidata": "Q28136615"
@@ -379,7 +381,8 @@
         "turkishmuseums.com",
         "Yeni Bakış Haber",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-25"
     }
@@ -603,7 +606,7 @@
       "registrationType": "mahreç",
       "hook": "Göçmen bir ailenin 1910'da Bulgaristan'dan getirdiği anlatılan tarif, meşe ateşinde pişer.",
       "priority": "vakit-varsa",
-      "description": "Salihli'de 20. yüzyıl başından beri yapıldığı anlatılan, elle şekillendirilip meşe odunu ateşinde pişirilen köfte; ilçede onu aşkın işletmede satılır, domates, soğan ve maydanozla sunulur.",
+      "description": "Salihli'de 20. yüzyıl başından beri yapıldığı anlatılan, elle şekillendirilip meşe odunu ateşinde pişirilen köfte; domates, soğan ve maydanozla sunulur.",
       "ingredients": [
         "Kuzu ya da koyun kıyması",
         "Un",
@@ -632,7 +635,7 @@
       "registrationType": "mahreç",
       "hook": "Kemik suyunu çeken pidenin üstüne sirkeli sarımsak ve kızgın tereyağı gezdirilir.",
       "priority": "vakit-varsa",
-      "description": "Dana kelle eti ve kaval kemiklerinin odun ateşinde 8-10 saat kaynatılmasıyla yapılan çorba; suyla yumuşatılan küp pidelerin üstüne et, sarımsaklı üzüm sirkesi ve kızgın tereyağı eklenir. Çoğunlukla sabah içilir; çakal pideli paça adıyla da tescillidir.",
+      "description": "Büyükbaş kelle eti ve kaval kemiklerinin tercihen odun ateşinde 8-10 saat haşlanmasıyla yapılan çorba; kemik suyuyla yumuşatılan pidenin üstüne et, sarımsaklı üzüm sirkesi ve kızgın tereyağı eklenir. Çoğunlukla sabah içilir; çakal pideli paça adıyla da tescillidir.",
       "ingredients": [
         "Büyükbaş kelle eti",
         "Kemik suyu",
@@ -657,7 +660,7 @@
         "Türk Patent Coğrafi İşaretler Portalı",
         "CNN Türk"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "45-alasehir-tahinli-pidesi",
@@ -732,7 +735,7 @@
       "foods": [
         "45-manisa-kebabi"
       ],
-      "why": "1927'de açıldığı belirtilen, Onaylı ailesinin kuşaktan kuşağa sürdürdüğü kebapçı; Manisa kebabının en eski adreslerinden sayılır. Kebap meşe kömüründe pişirilip tereyağı, sumak ve yoğurtla sunulur.",
+      "why": "1927'de açıldığı belirtilen, aynı ailenin kuşaktan kuşağa sürdürdüğü kebapçı; Manisa kebabının en eski adreslerinden sayılır. Gitmeden bakılmalı.",
       "sources": [
         "yemek.com",
         "Daily Sabah",

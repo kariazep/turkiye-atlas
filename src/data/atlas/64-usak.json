@@ -86,7 +86,7 @@
       "lon": 29.40497,
       "hook": "Yapımı Germiyan beyi II. Yakub'un 1387-1428 arasındaki dönemine tarihlenir.",
       "priority": "vakit-varsa",
-      "why": "Germiyanoğulları döneminden kalan, beş kubbeli son cemaat yeri ve büyük kubbeli harimiyle şehrin en eski camilerinden. Avludaki çeşmenin kitabesi 1419 tarihlidir; yapı 19. yüzyılda Osmanlı üslubunda yenilendi. Gitmeden onarım için kapalı olup olmadığına bakılmalı.",
+      "why": "Germiyanoğulları döneminden kalan, beş kubbeli son cemaat yeri ve büyük kubbeli harimiyle şehrin en eski camilerinden. Avludaki çeşmenin kitabesi 1419 tarihlidir; yapı 19. yüzyılda Osmanlı üslubunda yenilendi. Onarım için kapalı olabilir. Gitmeden bakılmalı.",
       "ids": {
         "osm": "way/116016802",
         "wikidata": "Q6048068"
@@ -255,7 +255,7 @@
       "lon": 29.53108,
       "hook": "Sandukanın altından Çile Tepesi'ne uzanan gizli bir tünel olduğu anlatılır.",
       "priority": "meraklisina",
-      "why": "Hacı Bektaş-ı Veli'nin velâyetnamesinde adı geçen dervişlerden Hacım Sultan'ın türbesi 1321'de Germiyanoğlu Yakub Bey'e yaptırılmıştır; Uşak'taki bilinen en eski Bektaşi zaviyesinden günümüze kalan tek yapıdır.",
+      "why": "Hacı Bektaş-ı Veli'nin velâyetnamesinde adı geçen dervişlerden Hacım Sultan'ın türbesi, Germiyanoğlu I. Yakub Bey'in 1321'de yaptırdığı zaviyeden günümüze kalan tek yapıdır; zaviye Uşak'ta tarihi bilinen en eski Bektaşi zaviyesidir.",
       "ids": {
         "osm": "node/12112277973",
         "wikidata": "Q131391391"
@@ -266,7 +266,7 @@
         "OpenStreetMap",
         "Wikidata"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "64-akmonia",
@@ -428,7 +428,7 @@
       "registrationType": "mahreç",
       "hook": "Yufkasından şerbetine bütün aşamaları il sınırları içinde yapılır.",
       "priority": "vakit-varsa",
-      "description": "El açması 65-70 kat ince yufkanın bazı katları arasına ince çekilmiş ceviz serpilir, üzerine sade yağ dökülüp fırınlanır ve bir gün önceden hazırlanan şerbetle tatlandırılır. Dilimleri yaklaşık 5 cm yüksekliğindedir.",
+      "description": "El açması 65-70 kat ince yufkanın bazı katları arasına ince çekilmiş ceviz serpilir, üzerine sadeyağ dökülüp fırınlanır ve bir gün önceden hazırlanan şerbetle tatlandırılır. Dilimleri yaklaşık 5 cm yüksekliğindedir.",
       "ingredients": [
         "Buğday unu",
         "Yumurta",
@@ -525,7 +525,7 @@
       "registrationType": "menşe",
       "hook": "Her yıl 2 Eylül'de, ilçenin kurtuluş gününde kavunlar yarıştırılır.",
       "priority": "vakit-varsa",
-      "description": "Karahallı'da 900-1.000 metre yükseltide, atadan kalma tohumla ve çoğunlukla sulanmadan yetiştirilen yerel kavun; yörede düğlek, Çıtır Cemile, Çoban Almaz gibi adlarla da anılır. Turuncu etli ve kokuludur, hasadı ağustos ortasından eylül sonuna sürer.",
+      "description": "Karahallı'da 905-1.036 metre yükseltide, atadan kalma tohumla ve çoğunlukla sulanmadan yetiştirilen yerel kavun; yörede düğlek adıyla da anılır. Turuncu etli ve kokuludur; hasadı ağustosun ikinci haftasından eylülün üçüncü haftasına kadar sürer.",
       "origin": "Yörede kavuna düğlek ya da düylek denir. Kabuğunda belirgin tırtıklı izler olan türleri “Çirişli” diye anılır.",
       "whenEaten": "Hasadı ağustosun ikinci haftasında başlar, eylülün üçüncü haftasına kadar sürer.",
       "variants": "Çıtır Cemile, Susam, Ak Çelenk, Göğnek ve Kırlangıç çeşitlerindendir.",
@@ -547,7 +547,7 @@
         "Yeni Asır",
         "Sözcü"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "64-ulubey-zini-hamursuzu",
@@ -557,7 +557,7 @@
       "registrationType": "mahreç",
       "hook": "Adının tersine, tescil belgesindeki hamur tarifinde yaş maya vardır.",
       "priority": "vakit-varsa",
-      "description": "13 kat ince yufkanın arasına kara ve sarı haşhaşla pudra şekeri serpilerek tepside pişirilen koyu renkli hamur işi. Düğün hazırlığının başladığını bildirmek için gelin evinden damat evine gönderilir; bayramlarda ve çayla da yenir.",
+      "description": "13 kat ince yufkanın arasına kara ve sarı haşhaşla toz şeker serpilerek tepside pişirilen koyu renkli hamur işi. Düğün hazırlığının başladığını bildirmek için gelin evinden damat evine gönderilir; bayramlarda ve çayla da yenir.",
       "ingredients": [
         "Un",
         "Siyah haşhaş",
@@ -582,7 +582,7 @@
         "Uşak İl Kültür ve Turizm Müdürlüğü",
         "Bengütürk"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "64-usak-katmeri",

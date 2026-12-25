@@ -22,7 +22,7 @@
       "lon": 27.42927,
       "hook": "Gece ziyareti de başlatıldı; 2025'te ilin en çok gezilen müzesi oldu.",
       "priority": "mutlaka",
-      "why": "Rodos Şövalyeleri'nin 15. yüzyılın başında Mozole'nin taşlarını da kullanarak kurduğu kalede 1960'lardan beri Sualtı Arkeoloji Müzesi var; Tunç Çağı'ndan kalma Uluburun batığının buluntuları burada. 2024'te ilin en çok gezilen müzesiydi.",
+      "why": "Rodos Şövalyeleri'nin 15. yüzyılın başında Mozole'nin taşlarını da kullanarak kurduğu kalede 1960'lardan beri Sualtı Arkeoloji Müzesi var; Tunç Çağı'ndan kalma Uluburun batığının buluntuları burada.",
       "fee": "ucretli",
       "museumCard": true,
       "ids": {
@@ -96,7 +96,7 @@
       "lon": 29.0901,
       "hook": "Mübadeleyle boşalan köy, 2025'te ilin en çok gezilen ikinci ören yeriydi.",
       "priority": "vakit-varsa",
-      "why": "Antik Karmylassos'un yerindeki, sonra Levissi adıyla bilinen köy 1923 nüfus mübadelesinden sonra boşaldı, 1957 depremi de yerleşimi bitirdi. Yamaca dizili yaklaşık 400 taş ev, iki büyük kilise ve şapeller ören yeri olarak gezilir.",
+      "why": "Antik Karmylassos'un yerindeki, sonra Levissi adıyla bilinen köy 1923 nüfus mübadelesinden sonra boşaldı, 1957 depremi de yerleşimi bitirdi. Yamaca dizili yaklaşık 400 taş ev, iki büyük kilise ve şapeller ören yeri olarak gezilir; iki kilisenin avlusu kapalı görünüyor.",
       "fee": "ucretli",
       "museumCard": true,
       "ids": {
@@ -109,9 +109,10 @@
         "OpenStreetMap",
         "Wikidata",
         "DÖSİMM Müze ve Ören Yeri Ücretleri",
-        "Hürriyet Daily News"
+        "Hürriyet Daily News",
+        "Kültür Varlıkları ve Müzeler Genel Müdürlüğü (kapalı müzeler listesi)"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "48-saklikent-kanyonu",
@@ -166,7 +167,7 @@
       "lon": 28.60254,
       "hook": "Göl kıyısında yaklaşık 39 derecelik mineralli su ve çamur banyosu bulunur.",
       "priority": "vakit-varsa",
-      "why": "Köyceğiz Gölü'nün güneybatı kıyısında, yaklaşık 39 derecelik mineralli suyu ve çamur banyolarıyla bilinen kaplıca Kaunos döneminden beri kullanılır. Şubat 2026 taşkınında açık havuzlar su altında kaldı; gitmeden açık havuzların kullanılıp kullanılmadığına bakılmalı.",
+      "why": "Köyceğiz Gölü'nün güneybatı kıyısındaki kaplıca Kaunos döneminden beri kullanılır. Şubat 2026 taşkınında açık havuzlar su altında kaldı, kapalı havuz hizmet vermeyi sürdürdü; açık havuzların yeniden kullanılıp kullanılmadığı doğrulanamadı. Gitmeden bakılmalı.",
       "ids": {
         "osm": "way/1209377988"
       },
@@ -238,16 +239,17 @@
       "lon": 28.20611,
       "hook": "Kumu küre biçimli kireç tanelerindendir; plaja havluyla girilmez.",
       "priority": "vakit-varsa",
-      "why": "Gökova Körfezi'ndeki adanın plajı, küre biçimli kireç tanelerinden oluşan ve Ege'de çok az eşi bulunan bir kumla kaplıdır; kumu korumak için havluyla girilmez, çıkarken duş alınır. Adada antik Kedreai kalıntıları da var; 2024'te ilin en çok gezilen ören yeriydi.",
+      "why": "Gökova Körfezi'ndeki adanın plajı, küre biçimli kireç tanelerinden oluşan ve Ege'de çok az eşi bulunan bir kumla kaplıdır; kumu korumak için havluyla girilmez, çıkarken duş alınır. Adada antik Kedreai kalıntıları da var. Her yıl 15 Kasım-15 Nisan arasında kapalıdır.",
       "fee": "ucretli",
       "museumCard": false,
       "sources": [
         "Wikipedia (en)",
         "NTV",
         "Wikidata",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Kültür Varlıkları ve Müzeler Genel Müdürlüğü (kapalı müzeler listesi)"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "48-marmaris-kalesi",
@@ -258,7 +260,7 @@
       "lon": 28.27426,
       "hook": "Knidos'tan gelen oturan rahip heykeli limana bakan bu kalede sergilenir.",
       "priority": "vakit-varsa",
-      "why": "Limana bakan kalenin içindeki müzede Tunç Çağı'ndan Cumhuriyet'e uzanan buluntular dört salonda, bulundukları yöreye göre sergilenir; Knidos'tan gelen oturan rahip heykeli öne çıkar. 2024'te 155 binden çok ziyaretçi ağırladı.",
+      "why": "Kalenin içindeki müzede Tunç Çağı'ndan Cumhuriyet'e uzanan buluntular dört salonda, bulundukları yöreye göre sergilenir. 2024'te 155 binden çok ziyaretçi ağırladı.",
       "fee": "ucretli",
       "museumCard": true,
       "ids": {
@@ -329,7 +331,7 @@
       "lon": 27.67524,
       "hook": "2026'da biten onarımla tapınağın incelenen bloklarının çoğu yerine kondu.",
       "priority": "vakit-varsa",
-      "why": "Selimiye'deki kentin MS 2. yüzyıla, büyük olasılıkla Hadrianus dönemine tarihlenen Zeus Lepsynos Tapınağı'nda 2015'te başlayan onarım 2026'da bitti; incelenen yaklaşık 900 bloğun çoğu yerine kondu. Kentte agora, tiyatro ve hamam da var.",
+      "why": "Selimiye'deki kentin Zeus Lepsynos Tapınağı MS 2. yüzyıla, büyük olasılıkla Hadrianus dönemine tarihlenir; 2015'te başlayan onarımda yaklaşık 900 blok incelendi. Kentte agora, tiyatro ve hamam da var.",
       "fee": "ucretli",
       "museumCard": true,
       "sources": [
@@ -372,6 +374,8 @@
       "hook": "Sahne kostümlerinin yanında yaptığı suluboya resimler de sergilenir.",
       "priority": "vakit-varsa",
       "why": "Sanatçının Kumbahçe'de yaşadığı ev, 2000'de müze olarak açıldı. Alt katta gündelik eşyalar, üst katta sahneyle ilgili parçalar durur; fotoğraflar, ödüller, el yazıları ve mücevherler de görülür. Pazartesi günleri kapalıdır.",
+      "fee": "ucretli",
+      "museumCard": true,
       "ids": {
         "osm": "node/4942649709",
         "wikidata": "Q19737976"
@@ -380,7 +384,8 @@
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "Küre Ansiklopedi",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-25"
     },
@@ -394,6 +399,8 @@
       "hook": "Bodrum'daki Mozole'nin öncüsü sayılır; mezar odasının duvarları renkli resimlidir.",
       "priority": "vakit-varsa",
       "why": "Karya satrapı Hekatomnos için MÖ 4. yüzyılın ilk çeyreğinde başlandığı sanılan, yarım kalmış anıt mezar. Ana kayaya oturtulan odaya 8,09 metrelik bir koridorla varılır; içinde dört yüzü kabartmalı mermer lahit vardır. UNESCO geçici listesindedir.",
+      "fee": "ucretli",
+      "museumCard": true,
       "ids": {
         "osm": "way/609348477",
         "wikidata": "Q21526234"
@@ -402,7 +409,8 @@
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "Hürriyet Daily News",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-25"
     },
@@ -416,6 +424,8 @@
       "hook": "Menteşe Beyliği'nin yönetim merkezi olduğu düşünülen surlu bir kenttir.",
       "priority": "vakit-varsa",
       "why": "Kayalık üstündeki iç kale ile surlu aşağı kentten oluşur. Kale duvarı, bir burç ve girişteki sarnıç onarıldı; Nisan 2025'te gezilebildiği duyuruldu. Bakanlık sayfasında ise iç kalenin giriş bölümü hâlâ geçici kapalı görünür. Gitmeden bakılmalı.",
+      "fee": "ucretli",
+      "museumCard": true,
       "ids": {
         "osm": "way/179745298",
         "wikidata": "Q28196026"
@@ -425,7 +435,8 @@
         "Haberler.com",
         "Hürriyet Daily News",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-25"
     },
@@ -439,6 +450,8 @@
       "hook": "Patikalarla kiliselere yürünür, adanın çevresinde denize girilir.",
       "priority": "meraklisina",
       "why": "5. ile 13. yüzyıl arasında yerleşilen adada, komşu Karacaören Adası'nda ve çevrede 11 bazilika tipi kilise, şapeller, evler, mezarlar ve sarnıçlar bulundu; kilise duvarlarında freskler vardır. Gemiler Koyu'ndan ya da Fethiye'den tekneyle gidilir.",
+      "fee": "ucretli",
+      "museumCard": true,
       "ids": {
         "osm": "way/185324443",
         "wikidata": "Q4811584"
@@ -447,7 +460,8 @@
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "Aydınlık",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-25"
     },
@@ -461,6 +475,8 @@
       "hook": "Üç dilli yazıtı Likçenin çözülmesine yardım etti; anıtsal çeşmesinin çoğu sudadır.",
       "priority": "meraklisina",
       "why": "Likya Birliği'nin ortak kutsal alanında Leto, Artemis ve Apollon'a adanan üç tapınağın yeri yan yanadır. Xanthos ile birlikte 1988'de UNESCO Dünya Mirası oldu. Tiyatroda 2026'da başlayan onarımın dört beş yıl sürmesi bekleniyor.",
+      "fee": "ucretli",
+      "museumCard": true,
       "ids": {
         "osm": "way/1083787493",
         "wikidata": "Q703480"
@@ -470,7 +486,8 @@
         "Hürriyet Daily News",
         "Türkiye Today",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-25"
     },
@@ -484,6 +501,8 @@
       "hook": "Yaklaşık 8.500 kişilik tiyatrosunun onarımı 2026'da bitti.",
       "priority": "vakit-varsa",
       "why": "Yakaköy'deki kent, Xanthos Vadisi'ne bakan altı büyük Likya kentinden biriydi ve Likya meclisinde üç oy hakkı vardı. UNESCO geçici listesindedir.",
+      "fee": "ucretli",
+      "museumCard": true,
       "ids": {
         "osm": "way/170597758",
         "wikidata": "Q1325973"
@@ -493,7 +512,8 @@
         "Sözcü",
         "Hürriyet Daily News",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-25"
     },
@@ -507,6 +527,8 @@
       "hook": "Yüze yakın basamakla çıkılır; yukarıdan Fethiye ve deniz görünür.",
       "priority": "vakit-varsa",
       "why": "MÖ 4. yüzyılda sarp yamaca oyulan mezarın önü, iki sütunlu küçük bir İyon tapınağına benzer. Yazıtında Hermapias oğlu Amintas'ın adı okunur. İçeride üç ölü sekisi vardır; cephedeki süslerin bir bölümü zamanla yıkılmıştır.",
+      "fee": "ucretli",
+      "museumCard": true,
       "ids": {
         "osm": "way/834951468",
         "wikidata": "Q7818606"
@@ -515,7 +537,8 @@
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "Küre Ansiklopedi",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-25"
     }
@@ -625,7 +648,7 @@
       "registrationType": "menşe",
       "hook": "Yazın dallar silkelenerek toplanır; çiği de kavrulmuşu da yenir.",
       "priority": "vakit-varsa",
-      "description": "Yalnızca Datça'da yetişen, iri ve sert kabuklu, ucu sivri yerli badem; içi tatlı ve yağlıdır. Yazın yeşil kabuğundan ayrılıp yaklaşık iki hafta güneşte kurutulur; 2026 hasadında yöredeki öbür badem türlerinden belirgin biçimde pahalı satıldı.",
+      "description": "Yalnızca Datça'da yetişen, iri ve sert kabuklu, ucu sivri yerli badem; içi tatlı ve yağlıdır. Yazın yeşil kabuğundan ayrılıp yaklaşık iki hafta güneşte kurutulur.",
       "whenEaten": "Tazesi ilkbaharda, kurusu yıl boyunca bulunur.",
       "howEaten": "Yaş badem olarak, kabuklu kurutulmuş ya da çiğ ve kavrulmuş iç olarak tüketilir.",
       "variants": "Datça'da ak ve sıra bademleri de yetişir; iri taneli nurlu daha değerli sayılır.",
@@ -659,7 +682,7 @@
       "registrationType": "mahreç",
       "hook": "Harcına tuzdan başka katkı girmez; 20-25 dakika yoğrulur.",
       "priority": "vakit-varsa",
-      "description": "Sığır kaburga eti böbrek yağıyla iki kez çekilip yalnızca tuzla uzun süre yoğrulur, ızgarada pişirilir; kimyon ve karabiber isteğe göre sonradan serpilir. Soğan, maydanoz, közlenmiş domates ve biberle sunulur.",
+      "description": "İnek kaburga eti gömlek yağıyla iki kez çekilip yalnızca tuzla uzun süre yoğrulur, ızgarada pişirilir; kimyon ve karabiber isteğe göre sonradan serpilir. Soğan, maydanoz, közlenmiş domates ve biberle sunulur.",
       "ingredients": [
         "İnek kaburga eti",
         "Gömlek yağı",
@@ -681,7 +704,7 @@
         "yemek.com",
         "enuygun"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "48-mugla-saraylisi",
@@ -832,13 +855,13 @@
       "foods": [
         "48-bodrum-cokertme-kebabi"
       ],
-      "why": "Bodrum merkezde 25 yılı aşkın süredir açık olan ızgara ve kebap lokantası; 2026 Michelin Türkiye rehberinde Bib Gourmand listesinde yer aldı, 2025 tarihli bir Bodrum rehberi çökertme kebabı için öneriyor.",
+      "why": "Bodrum merkezde 25 yılı aşkın süredir açık olan ızgara ve kebap lokantası; 2026 Michelin Türkiye rehberinde Bib Gourmand listesinde yer aldı, 2025 tarihli bir Bodrum rehberi çökertme kebabı için öneriyor. Gitmeden bakılmalı.",
       "sources": [
         "MICHELIN Rehberi Türkiye",
         "Mandarin Oriental Unfold",
         "OpenStreetMap"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     }
   ],
   "buys": [

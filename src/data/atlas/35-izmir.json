@@ -22,7 +22,7 @@
       "lon": 27.34252,
       "hook": "Yazın akşamları da açılır; 2026 sezonunda gece 500 binden çok kişi gezdi.",
       "priority": "mutlaka",
-      "why": "Selçuk yakınındaki antik kentte yaklaşık 125 yılında yapılan ve cephesi 1970'lerde yeniden dikilen Celsus Kütüphanesi, 24-25 bin kişilik büyük tiyatro ve mozaikli Yamaç Evler gezilir. 2015'te UNESCO Dünya Mirası Listesi'ne girdi.",
+      "why": "Selçuk yakınındaki antik kentte 125 yılı dolaylarında yapılan Celsus Kütüphanesi, 24-25 bin kişilik büyük tiyatro ve mozaikli Yamaç Evler gezilir. 2015'te UNESCO Dünya Mirası oldu. Kütüphaneden başlayıp Mermer Cadde'den inen yol, Nisan 2025'ten beri onarım için kapalı görünüyor.",
       "fee": "ucretli",
       "museumCard": true,
       "ids": {
@@ -37,9 +37,10 @@
         "OpenStreetMap",
         "YouTube: Alp Yollarda",
         "DÖSİMM Müze ve Ören Yeri Ücretleri",
-        "NTV"
+        "NTV",
+        "Kültür Varlıkları ve Müzeler Genel Müdürlüğü (kapalı müzeler listesi)"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "35-meryem-ana-evi",
@@ -310,7 +311,7 @@
       "lon": 28.06536,
       "hook": "Anlatılana göre evin hanımları özlemesin diye duvarlara İstanbul ve İzmir resmedildi.",
       "priority": "vakit-varsa",
-      "why": "Aydınoğulları'nın ilk başkenti Birgi'deki 18. yüzyıl sonu konağı Birgili tüccar Şerif Ali Ağa'ya yaptırıldı; duvarlarındaki İstanbul ve İzmir panoramalarıyla bilinir, müze olarak gezilir. Köyde 1312 tarihli Ulu Camii var; Birgi UNESCO Geçici Listesi'nde.",
+      "why": "Aydınoğulları'nın ilk başkenti Birgi'deki konağı 18. yüzyıl sonunda Birgili tüccar Şerif Ali Ağa yaptırdı; duvarlarındaki İstanbul ve İzmir panoramalarıyla bilinir, müze olarak gezilir. Köyde 1312 tarihli Ulu Camii var; Birgi UNESCO Geçici Listesi'nde.",
       "fee": "ucretli",
       "museumCard": true,
       "ids": {
@@ -411,6 +412,8 @@
       "hook": "Üst kattaki seramikler tarih öncesinden Bizans'a sırayla dizilidir.",
       "priority": "vakit-varsa",
       "why": "Bahribaba Parkı'ndaki bugünkü binasında 1984'te açıldı. Taş Eserler Salonu'nda Helenistik ve Roma dönemi heykelleri, büstleri; hazine odasında sikke, altın ve cam eserler, bahçesinde lahitler ve steller sergilenir.",
+      "fee": "ucretli",
+      "museumCard": true,
       "ids": {
         "osm": "node/4815186885",
         "wikidata": "Q6102069"
@@ -419,7 +422,8 @@
         "Türkiye Müzeleri (turkishmuseums.com)",
         "Yeni Asır",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-25"
     },
@@ -433,13 +437,16 @@
       "hook": "Eski tütün fabrikasında Homeros heykeli ve antik kentlerden buluntular sergilenir.",
       "priority": "vakit-varsa",
       "why": "Onarılan Alsancak Tütün Fabrikası'nda İzmir Arkeoloji ve Etnografya Müzesi yer alır. Efes, Bergama, Smyrna ve Teos gibi kazı yerlerinden 6 bin kadar eser temalı salonlarda, etnografya eserleri ikinci katta sergilenir. Sergi ve konser de düzenlenir.",
+      "fee": "ucretli",
+      "museumCard": true,
       "ids": {
         "wikidata": "Q117472126"
       },
       "sources": [
         "Bengütürk (Anadolu Ajansı)",
         "Yeni Asır",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-25"
     },
@@ -454,6 +461,8 @@
       "priority": "vakit-varsa",
       "why": "İlçe merkezindeki müzenin binası 1936'da açıldı. Arkeoloji salonunda lahitler, yazıtlar, Myrina'dan pişmiş toprak figürler, cam eserler; etnografya salonunda Bergama halıları, kilimler ve giysiler görülür. Mimari parçalar ve büyük kabartmalar açık havadadır.",
       "duration": "2sa",
+      "fee": "ucretli",
+      "museumCard": true,
       "ids": {
         "osm": "relation/18734984",
         "wikidata": "Q6052546"
@@ -462,7 +471,8 @@
         "Gezire",
         "Yeni Asır",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-25"
     },
@@ -476,6 +486,8 @@
       "hook": "Efes kazılarında bulunan iki Artemis heykeli burada sergilenir.",
       "priority": "vakit-varsa",
       "why": "Selçuk'taki müzede Büyük Artemis ile Güzel Artemis heykelleri, Yamaç Evler buluntuları, Eros başı ve fildişi friz sergilenir. Eserler çeşme buluntuları, Artemis Tapınağı ve imparator kültü gibi salonlara ayrılır.",
+      "fee": "ucretli",
+      "museumCard": true,
       "ids": {
         "osm": "node/785102629",
         "wikidata": "Q1346784"
@@ -485,7 +497,8 @@
         "İzmir İl Kültür ve Turizm Müdürlüğü",
         "Yeni Asır",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-25"
     },
@@ -499,6 +512,8 @@
       "hook": "Yöredeki dört antik kentin buluntuları tek salonda toplanır.",
       "priority": "meraklisina",
       "why": "1987'de açılan, 2015'te yenilenen müzenin tek salonunda Hypaipa, Neikaia, Palaiapolis ve Koloe antik kentlerinden eserler, Lidya'dan Osmanlı'ya sikkeler ve etnografya eşyası sergilenir. Resmî sayfasına göre pazartesi kapalıdır.",
+      "fee": "ucretli",
+      "museumCard": true,
       "ids": {
         "osm": "node/1256873528",
         "wikidata": "Q28220992"
@@ -508,7 +523,8 @@
         "bizevdeyokuz",
         "Yeni Asır",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-25"
     }
@@ -522,7 +538,7 @@
       "registrationType": "mahreç",
       "hook": "Mayasız hamuru katlanıp silindir yapılır; içi kat kat, dışı çıtır çıkar.",
       "priority": "mutlaka",
-      "description": "Un, su ve tuzla yoğrulan hamurun yağlanıp çok ince açılması ve rulo hâlinde sarılmasıyla katlanan, fırında üstü kızarana dek pişen hamur işi; kahvaltıda haşlanmış yumurta ve çayla yenir. 1492'den sonra gelen Sefarad Yahudilerinin getirdiği aktarılır.",
+      "description": "Un, su ve tuzla yoğrulan hamurun yağlanıp çok ince açılması ve rulo hâlinde sarılmasıyla yapılan, fırında üstü kızarana dek pişen hamur işi.",
       "ingredients": [
         "Un",
         "Su",
@@ -724,7 +740,7 @@
       "registrationType": "mahreç",
       "hook": "Şişten çıkarılıp dinlenir, servis için tereyağında pişer; porsiyonu dört ile altı şiştir.",
       "priority": "vakit-varsa",
-      "description": "İki kez çekilip yalnızca tuzla dinlendirilen dana kıymasının kalın şişlere sarılıp odun ya da kömür ateşinde pişirildiği köfte; tereyağında çevrilip domates sosu, maydanoz ve tercihen koyun yoğurduyla sunulur.",
+      "description": "İki kez çekilip tuzla dinlendirilen dana kıymasının kalın şişlere sarılıp odun ya da kömür ateşinde pişirildiği köfte; tereyağında çevrilip domates sosu, maydanoz ve tercihen koyun yoğurduyla sunulur.",
       "ingredients": [
         "Dana kıyması",
         "Tuz",
@@ -753,7 +769,7 @@
         "yemek.com",
         "İzmir'de Son Dakika"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "35-menemen-menemeni",
@@ -964,13 +980,13 @@
       "foods": [
         "35-tire-sis-kofte"
       ],
-      "why": "İnce uzun Tire şiş köftesi için önerilen kebapçı; babası 1932'de dükkân açan ikinci kuşak usta Şükrü Öztepe 2025'te hâlâ aynı işin başındaydı. Akşam geç saatlere kadar açık kalmadığı belirtiliyor.",
+      "why": "İnce uzun Tire şiş köftesi için önerilen kebapçı; ilk dükkânını 1932'de açan ailenin işini 2025'te ikinci kuşak sürdürüyordu. Akşam geç saatlere kadar açık kalmadığı belirtiliyor. Gitmeden bakılmalı.",
       "sources": [
         "yemek.com",
         "Aydınlık",
         "Bengütürk"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "35-alsancak-dostlar-firini",

@@ -21,7 +21,7 @@
       "lon": 29.12237,
       "hook": "2026'nın ilk yedi ayında 1 milyon 114 bin kişi bu alanı gezdi.",
       "priority": "mutlaka",
-      "why": "Sıcak kaynak sularındaki kirecin çökelmesiyle oluşan bembeyaz basamaklı havuzlar yaklaşık 2,7 km boyunca yamaçtan iner. Hierapolis ile birlikte 1988'den beri UNESCO Dünya Mirası Listesi'ndedir; bazı bölümler yenilenmesi için dönüşümlü kapatılır.",
+      "why": "Sıcak kaynak sularındaki kirecin çökelmesiyle oluşan bembeyaz basamaklı havuzlar yaklaşık 2,7 km boyunca yamaçtan iner. Hierapolis ile birlikte 1988'den beri UNESCO Dünya Mirası Listesi'ndedir; bazı bölümler yenilenmek üzere dönüşümlü kapatılır.",
       "fee": "ucretli",
       "museumCard": true,
       "ids": {
@@ -159,14 +159,15 @@
       "lon": 29.08506,
       "hook": "Kentin eski ev yaşamı ile Atatürk'ün 1931'deki konukluğu aynı çatı altında anlatılır.",
       "priority": "vakit-varsa",
-      "why": "Atatürk'ün 4 Şubat 1931'de bir gece kaldığı 19. yüzyıl sonu iki katlı ev, 1984'te müze oldu. Alt katta yöresel eşya ve silahlar, üst katta Denizli ev yaşamını canlandıran odalar ile Atatürk'e ayrılmış iki oda vardır. Pazartesi kapalıdır.",
+      "why": "Atatürk'ün 4 Şubat 1931'de bir gece kaldığı 19. yüzyıl sonu iki katlı ev, 1984'te müze oldu. Alt katta yöresel eşya ve silahlar, üst katta Denizli ev yaşamını canlandıran odalar ile Atatürk'e ayrılan iki oda vardır. Bakanlık ücret listesinde kapalı görünüyor. Gitmeden bakılmalı.",
       "sources": [
         "Wikipedia (en)",
         "turkishmuseums.com (Kültür ve Turizm Bakanlığı)",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "20-kaklik-magarasi",
@@ -177,7 +178,7 @@
       "lon": 29.38574,
       "hook": "2026'nın ilk dokuz ayında 650 bin kişi gezdi; 2025'in tamamında sayı 350 bindi.",
       "priority": "vakit-varsa",
-      "why": "Tavanı çökerek açığa çıkmış, içinde termal suyun basamaklı traverten havuzları ördüğü mağara; bu yüzden yer altındaki Pamukkale diye anılır. 2002'de turizme açıldı, 2024'te 134 bin kişi ziyaret etti. Mağaranın dışında kükürtlü bir kaynak çıkar.",
+      "why": "Tavanı çökerek açığa çıkmış, içinde termal suyun basamaklı traverten havuzları ördüğü mağara; bu yüzden yer altındaki Pamukkale diye anılır. 2002'de turizme açıldı. Mağaranın dışında kükürtlü bir kaynak çıkar.",
       "ids": {
         "osm": "way/236460665",
         "wikidata": "Q69048047"
@@ -190,7 +191,7 @@
         "Wikidata",
         "Yeni Asır"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "20-honaz-dagi-milli-parki",
@@ -287,7 +288,7 @@
       "lon": 29.9003,
       "hook": "Nilüfer mevsiminde tekneyle gezilir; zengin kuş varlığıyla gözlemcileri de çeker.",
       "priority": "meraklisina",
-      "why": "Büyük Menderes'in başladığı, sulama için de kullanılan göl; mayıstan temmuz sonuna kadar yüzeyi nilüferlerle kaplanır. Bu mevsimde kooperatif tekneleriyle bir saatlik turlar yapılır; pelikan, balıkçıl ve kaz gibi pek çok kuş türü barınır.",
+      "why": "Büyük Menderes'in başladığı, sulama için de kullanılan göl; yüzeyi çoğu yıl mayıstan temmuz sonuna kadar nilüferlerle kaplanır, açma zamanı yıla göre kayar. Bu mevsimde kooperatif tekneleriyle bir saatlik turlar yapılır; pelikan, balıkçıl ve kaz gibi pek çok kuş türü barınır.",
       "sources": [
         "Küre Ansiklopedi",
         "Gazete Vatan",
@@ -295,7 +296,7 @@
         "OpenStreetMap",
         "haberler.com (İHA)"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "20-keloglan-magarasi",
@@ -306,7 +307,7 @@
       "lon": 29.49983,
       "hook": "İnce makarna sarkıtlar, ışıklandırılmış bir yürüyüş yolundan görülür.",
       "priority": "meraklisina",
-      "why": "Dodurgalar'da, 1.110 metre yükseklikteki yaklaşık 145 metrelik mağara 2003'te turizme açıldı. Aydınlatılmış yolları boyunca sarkıt, dikit, sütun ve ince makarna sarkıtlar görülür; sıcak ve nemli havası nedeniyle astımlı ziyaretçiler de gelir.",
+      "why": "Dodurgalar'da, 1.110 metre yükseklikteki yaklaşık 145 metrelik mağara 2003'te turizme açıldı. Aydınlatılmış yolları boyunca sarkıt, dikit, sütun ve ince makarna sarkıtlar görülür; içi sıcak ve nemlidir.",
       "sources": [
         "Küre Ansiklopedi",
         "Sözcü",
@@ -326,6 +327,8 @@
       "hook": "Taş Devri'nden bugüne kentin öyküsünü dokuz salonda anlatır.",
       "priority": "vakit-varsa",
       "why": "1940'larda meslek lisesinin atölyeleri olarak yapılan, sonra kullanılmaz duruma gelen taş ve betonarme bloklar onarılıp 2024'te müze olarak açıldı. Kurtuluş Savaşı'na ve ressam İbrahim Çallı'ya ayrılmış salonları vardır. Pazartesi kapalıdır.",
+      "fee": "ucretli",
+      "museumCard": true,
       "ids": {
         "osm": "way/519357353",
         "wikidata": "Q132682113"
@@ -334,7 +337,8 @@
         "turkishmuseums.com (Kültür ve Turizm Bakanlığı)",
         "Habertürk",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-25"
     }
@@ -379,7 +383,7 @@
       "registrationType": "mahreç",
       "hook": "Nişan, düğün ve bayram için imeceyle hazırlanır, elle yenmesi önerilir.",
       "priority": "mutlaka",
-      "description": "Buğday, kepekli un ve arpa unu karışımı urga unuyla açılan 40 kat yufkadan yapılan cevizli baklava. Meşe odunuyla yakılan kara fırında pişirilir, şerbeti bakır kazanda kaynatılır ve servisten önce bir gün dinlendirilir.",
+      "description": "Buğday unu, kepekli un ve arpa unu karışımı olan urga unuyla açılan 40 kat yufkadan yapılan cevizli baklava. Meşe odunuyla yakılan kara fırında pişirilir, şerbeti bakır kazanda kaynatılır ve servisten önce bir gün dinlendirilir.",
       "ingredients": [
         "Buğday, kepekli ve arpa unu",
         "Su, tuz",

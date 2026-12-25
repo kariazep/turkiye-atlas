@@ -162,7 +162,7 @@
       "lon": 29.98847,
       "hook": "Ünlü seyyahın dedesinin türbesi de hemen yanındadır.",
       "priority": "vakit-varsa",
-      "why": "Seyyah Evliya Çelebi'nin doğduğu evin yerinde yeniden yapılan konak, dedesi Kara Ahmet Bey'in türbesinin hemen yanındadır. Yakınında bir el sanatları merkezi bulunur; şehrin Eskişehir girişinde de seyyah için 2002'de dikilen bir anıt vardır.",
+      "why": "Konak, seyyah Evliya Çelebi'nin doğduğu evin yerinde yeniden yapıldı; yanındaki türbe dedesi Kara Ahmet Bey'indir. Yakınında bir el sanatları merkezi bulunur; şehrin Eskişehir girişinde de seyyah için 2002'de dikilen bir anıt vardır.",
       "ids": {
         "osm": "node/3776547694"
       },
@@ -183,7 +183,7 @@
       "lon": 29.97672,
       "hook": "Mevlana'nın soyundan sayılan Ergun Çelebi'nin kabri, eski semahaneye bitişiktir.",
       "priority": "vakit-varsa",
-      "why": "14. yüzyılda Mevlevi semahanesi olarak yapılıp sonradan camiye çevrilen yapıda Mevlana'nın torunu Ergun Çelebi'nin kabri bulunur. Ulu Camii'ye yakındır; önündeki kavşakta dönen bir semazen heykeli durur.",
+      "why": "14. yüzyılda Mevlevi semahanesi olarak yapılıp sonradan camiye çevrilen yapının bitişiğinde, Mevlana'nın torunlarından olduğu belirtilen Ergun Çelebi'nin kabri bulunur. Ulu Camii'ye yakındır; önündeki kavşakta dönen bir semazen heykeli durur.",
       "ids": {
         "osm": "way/374250683",
         "wikidata": "Q127642897"
@@ -193,9 +193,10 @@
         "Aydınlık",
         "Lonely Planet",
         "OpenStreetMap",
-        "haberler.com"
+        "haberler.com",
+        "TDV İslâm Ansiklopedisi"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "43-dumlupinar-sehitligi",
@@ -301,7 +302,7 @@
       "lon": 29.50011,
       "hook": "Osman Gazi'nin babaannesi olduğu kabul edilen kadın her yıl törenle anılır.",
       "priority": "meraklisina",
-      "why": "Ertuğrul Gazi'nin annesi, Osman Gazi'nin babaannesi Hayme Ana'nın Domaniç'e bağlı Çarşamba köyündeki türbesi II. Abdülhamid döneminde yaptırıldı. Her yıl düzenlenen anma törenlerinde mehter, kılıç kalkan ve atlı gösteriler yapılır.",
+      "why": "Ertuğrul Gazi'nin annesi, Osman Gazi'nin babaannesi kabul edilen Hayme Ana'nın Domaniç'e bağlı Çarşamba köyündeki türbesi II. Abdülhamid döneminde yaptırıldı. Her yıl düzenlenen anma törenlerinde mehter, kılıç kalkan ve atlı gösteriler yapılır.",
       "ids": {
         "osm": "way/122267644",
         "wikidata": "Q131390463"
@@ -640,7 +641,7 @@
       "registrationType": "mahreç",
       "hook": "Şeker şurubu, çöven suyuyla çırpıla çırpıla beyaz bir köpüğe döner.",
       "priority": "vakit-varsa",
-      "description": "Bakır kazanda koyulaştırılan şeker şurubunun çöven otu suyuyla bir saate yakın çırpılıp köpürtülmesiyle yapılan beyaz, hafif helva. Çoğunlukla tahinle yenir; en çok sonbahar ve kışın tüketilir.",
+      "description": "Bakır kazanda koyulaştırılan şeker şurubunun çöven otu suyuyla bir saate yakın çırpılıp köpürtülmesiyle yapılan beyaz, hafif helva. İsteyen tahinle yer; en çok sonbahar ve kışın tüketilir.",
       "ingredients": [
         "Şeker",
         "Su",
@@ -669,7 +670,7 @@
         "Küre Ansiklopedi",
         "Kütahya Ekspres"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "43-kutahya-bitli-helva",
@@ -679,7 +680,7 @@
       "registrationType": "mahreç",
       "hook": "Yarısı susamdır; ince açılmış olması gerekir.",
       "priority": "vakit-varsa",
-      "description": "Susamlı bir helva. Tavşanlı'da Ramazan'ın ortasında damatların kayınvalidelerine süslü sepetlerle bu helvayı götürmesi yüzyıllardır süren bir gelenektir.",
+      "description": "Susamlı bir helva. Tavşanlı'da ramazanın ortasında damatların kayınvalidelerine süslü sepetlerle bu helvayı götürmesi yüzyıllardır süren bir gelenektir.",
       "ingredients": [
         "Susam",
         "Şeker",
@@ -752,7 +753,7 @@
       "registrationType": "menşe",
       "hook": "Aralıkta da toplanır; serasını yerin altından çıkan sıcak su ısıtır.",
       "priority": "meraklisina",
-      "description": "Eynal kaplıcaları çevresinde yerden çıkan sıcak suyla ısıtılan seralarda toprakta yetiştirilen, ince kabuklu, koyu kırmızı ve parlak domates. Jeotermal ısı sayesinde yıl boyu üretilir.",
+      "description": "Eynal kaplıcaları çevresinde jeotermal suyla ısıtılan seralarda yetiştirilen, ince kabuklu, koyu kırmızı ve parlak domates. Tescil belgesine göre yılda iki dönem ürün alınır.",
       "origin": "Bir kooperatif başkanı Şubat 2026'da, kooperatifte 350 dönüm kapalı sera olduğunu ve domatesi Uşak, Bursa, İzmir gibi illere gönderdiklerini söyledi.",
       "whenEaten": "İlk hasat nisandan haziran ortasına, ikincisi ekimden aralık ortasına sürer.",
       "months": [
@@ -784,7 +785,7 @@
         "Wikipedia (en)",
         "Habertürk"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "43-hashasli-gozleme",
