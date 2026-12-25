@@ -83,7 +83,7 @@
         "OpenStreetMap",
         "Wikidata"
       ],
-      "verifiedOn": "2026-12-25"
+      "verifiedOn": "2026-12-14"
     },
     {
       "id": "31-hatay-devleti-meclis-binasi",
@@ -233,7 +233,7 @@
         "Türk Patent tescil belgesi",
         "Hatay Mahalli Haber"
       ],
-      "verifiedOn": "2026-12-25"
+      "verifiedOn": "2026-12-14"
     },
     {
       "id": "31-antakya-kagit-kebabi",
@@ -619,7 +619,7 @@
         "Çifte kavrulmuş kahve"
       ],
       "whenEaten": "Sohbetlere eşlik eder; konukseverliğin bir parçası sayılır.",
-      "howEaten": "Sade, koyu ve kaynatılarak içilir.",
+      "howEaten": "Kaynatılır; sade ve koyu içilir.",
       "registration": {
         "no": 1913,
         "date": "2026-11-05",
@@ -743,7 +743,8 @@
         "no": 248,
         "date": "2017-11-30",
         "holder": "Hatay Büyükşehir Belediyesi",
-        "area": "Hatay ili sınırları."
+        "area": "Hatay ili sınırları.",
+        "group": "Dokumalar"
       },
       "whereToBuy": [
         {
@@ -754,6 +755,7 @@
         }
       ],
       "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
         "Türk Patent tescil belgesi",
         "Daily Sabah",
         "NTV"
@@ -770,9 +772,11 @@
         "no": 605,
         "date": "2020-11-23",
         "holder": "Antakya Ticaret ve Sanayi Odası",
-        "area": "Hatay ili Samandağ ilçesi."
+        "area": "Hatay ili Samandağ ilçesi.",
+        "group": "Halılar, kilimler ve dokumalar dışında kalan el sanatı ürünleri"
       },
       "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
         "Hatay Ticaret ve Sanayi Odası",
         "Söz Gazetesi"
       ],
