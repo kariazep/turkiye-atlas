@@ -20,6 +20,13 @@ import { PassportScreen } from './PassportScreen';
 import { ProvincePassportScreen } from './ProvincePassportScreen';
 import { ProvinceScreen } from './ProvinceScreen';
 
+// Tunceli burada değişmeyen örnek ildir (5 yer, 1 lezzet): atlasa içerik eklenmesi testleri kırmaz.
+vi.mock('../data/atlas/index.ts', async (importOriginal) => {
+  const original = await importOriginal<typeof import('../data/atlas/index.ts')>();
+  const { TUNCELI_SAMPLE } = await import('../data/atlas/sampleProvinces.testHelper');
+  return { ...original, atlasByPlate: Object.freeze({ ...original.atlasByPlate, 62: TUNCELI_SAMPLE }) };
+});
+
 const LOAD_FAILED = readyState(EMPTY_JOURNAL, 'load-failed');
 const FAILED_TEXT = strings.journal.notices['load-failed'];
 
@@ -138,12 +145,11 @@ describe('Pasaport', () => {
     }
   });
 
-  it('gereken, ildeki kayıt sayısını aşmaz: 10 yer ve 5 lezzet eşiğinde Osmaniye 5 yer, Yalova 3 lezzet', () => {
-    const journal = journalWith({ ...visitsOf(80, 'yer', ['2026-01-02']), ...visitsOf(77, 'yer', ['2026-01-02']) });
+  it('gereken, ildeki kayıt sayısını aşmaz: 10 yer ve 5 lezzet eşiğinde örnek ilde 5 yer, 1 lezzet', () => {
+    const journal = journalWith(visitsOf(62, 'yer', ['2026-01-02']));
     const root = passport(setStampThreshold(journal, { places: 10, foods: 5 }));
     expect(texts(root, 'p')).toContain('Damga için 10 yer ve 5 lezzet.');
-    expect(cell(root, 80).lines[1]).toBe('Yer 1/5');
-    expect(cell(root, 77).lines[2]).toBe('Lezzet 0/3');
+    expect(cell(root, 62).lines.slice(1, 3)).toEqual(['Yer 1/5', 'Lezzet 0/1']);
   });
 
   it('boş defterde 0/81 ve 81 soluk çerçeve çizer', () => {
