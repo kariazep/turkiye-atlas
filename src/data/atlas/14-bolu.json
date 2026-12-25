@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 14,
-  "updatedOn": "2026-12-24",
+  "updatedOn": "2026-12-25",
   "contentLevel": 1,
   "whenToGo": "Hava mayıs başından eylül sonuna kadar gezmek için ılımandır. Mayısta sık sık yağmur yağar.",
   "bestMonths": [
@@ -75,7 +75,7 @@
       "id": "14-mudurnu-tarihi-carsi",
       "name": "Mudurnu Tarihî Çarşısı ve Konakları",
       "district": "Mudurnu",
-      "kind": "tarihi-alan",
+      "kind": "koy",
       "lat": 40.46483,
       "lon": 31.21258,
       "why": "Ahilik geleneğiyle anılan esnaf kasabası 2015'te UNESCO Dünya Mirası Geçici Listesi'ne girdi. 1382 tarihli Yıldırım Bayezid Camii, 1890 tarihli saat kulesi, eski çarşı ve otel ya da kafeye dönüşmüş ahşap konaklar yürüyerek gezilir.",
@@ -107,7 +107,7 @@
       "id": "14-goynuk-zafer-kulesi",
       "name": "Göynük Zafer Kulesi",
       "district": "Göynük",
-      "kind": "tarihi-alan",
+      "kind": "kule",
       "lat": 40.40026,
       "lon": 30.78613,
       "why": "Sakarya Zaferi'nin anısına 1922'de kasabaya bakan tepeye yapılan üç katlı kule. Tepesinden, 2017'den beri sakin şehir (Cittaslow) ağında olan Göynük'ün koruma altındaki ahşap konaklarla dolu vadisi görülür.",

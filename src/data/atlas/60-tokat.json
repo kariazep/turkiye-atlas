@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 60,
-  "updatedOn": "2026-12-24",
+  "updatedOn": "2026-12-25",
   "contentLevel": 1,
   "whenToGo": "Hava mayıs başından ekim sonuna kadar gezmek için ılımandır. Mayısta sık sık yağmur yağar.",
   "bestMonths": [
@@ -136,7 +136,7 @@
       "id": "60-tashan",
       "name": "Taşhan (Voyvoda Hanı)",
       "district": "Merkez",
-      "kind": "tarihi-alan",
+      "kind": "carsi",
       "lat": 40.3177349,
       "lon": 36.5516395,
       "why": "1626-1632 arasında yapıldığı düşünülen iki katlı, açık avlulu Osmanlı hanı; avlusunda kubbeli bir mescit vardır. 1997-2007 onarımından sonra el sanatı atölyeleri, hediyelik dükkânlar ve kafeyle kullanılıyor.",
@@ -480,7 +480,7 @@
     {
       "id": "60-zile-pekmezi",
       "name": "Zile Pekmezi",
-      "category": "tatli",
+      "category": "kiler",
       "registered": true,
       "registrationType": "mahreç",
       "description": "Pekmez toprağıyla durultulup kaynatılan üzüm şırasının yumurta akıyla uzun süre çırpılmasıyla yapılan, açık renkli ve katı kıvamlı pekmez.",
@@ -519,7 +519,7 @@
     {
       "id": "60-niksar-cevizi",
       "name": "Niksar Cevizi",
-      "category": "meyve",
+      "category": "kuruyemis",
       "registered": true,
       "registrationType": "menşe",
       "description": "İnce, açık renkli ve parlak kabuklu, kolay kırılan ceviz; içi kabuktan bütün çıkar ve açık renklidir. Tescilli üretim alanı Niksar ilçesidir.",

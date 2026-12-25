@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 78,
-  "updatedOn": "2026-12-24",
+  "updatedOn": "2026-12-25",
   "contentLevel": 1,
   "whenToGo": "Nisan, mayıs, haziran, eylül ve ekim gezmek için ılımandır. Temmuz ve ağustos sıcak geçer.",
   "bestMonths": [
@@ -16,7 +16,7 @@
       "id": "78-safranbolu-eski-carsi",
       "name": "Safranbolu Eski Çarşı (Çukur)",
       "district": "Safranbolu",
-      "kind": "tarihi-alan",
+      "kind": "koy",
       "lat": 41.24556,
       "lon": 32.69264,
       "why": "1994'ten beri UNESCO Dünya Mirası Listesi'ndeki kentin eski çarşı bölgesi; yarı ahşap konaklar, Yemeniciler Arastası ve demirci, bakırcı dükkânları bir arada gezilir. Kentte 1.400'ü aşkın tescilli sivil konut bulunuyor.",
@@ -134,7 +134,7 @@
       "id": "78-yoruk-koyu",
       "name": "Yörük Köyü",
       "district": "Safranbolu",
-      "kind": "tarihi-alan",
+      "kind": "koy",
       "lat": 41.22278,
       "lon": 32.79861,
       "why": "Safranbolu'ya yaklaşık 11 km uzaklıktaki köy, konak tipi evleriyle 1997'de koruma altına alındı; çamaşırhanesi, camileri ve konaklarıyla 93 tescilli yapısı var. 2024'te BM Turizm Örgütü'nün köy geliştirme programına alındı.",
@@ -326,7 +326,7 @@
     {
       "id": "78-safranbolu-maniye-domatesi",
       "name": "Safranbolu Maniye Domatesi",
-      "category": "meyve",
+      "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
       "description": "Atadan kalma tohumla yetiştirilen, iri, dilimli görünüşlü, ince kabuklu ve kokusu güçlü yerel domates; hasat temmuz sonunda başlar.",
