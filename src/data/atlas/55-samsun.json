@@ -1,8 +1,10 @@
 {
   "schemaVersion": 2,
   "province": 55,
-  "updatedOn": "2026-12-24",
-  "contentLevel": 1,
+  "updatedOn": "2026-12-25",
+  "contentLevel": 2,
+  "tagline": "Atatürk'ün karaya çıktığı kıyı, kuşlarıyla bir delta ve ilçe ilçe değişen pideler.",
+  "intro": "Samsun, Karadeniz kıyısındadır; Kızılırmak burada geniş bir deltayla denize ulaşır. Merkezde 19 Mayıs 1919'un izleri, Onur Anıtı ve Amisos'un altın takıları görülür. Bafra'da kuş cenneti, Vezirköprü'de tekneyle gezilen Şahinkaya Kanyonu, Çarşamba'da 1206 dolayında yapılan ahşap cami vardır; cami 2026'da onarıma alındı. Pide Bafra'da kapalı, Terme'de açık yapılır; yol üstünde Çakallı menemeni, kışın da kaz tiridi yenir.",
   "whenToGo": "Hava haziran başından ekim sonuna kadar gezmek için ılımandır. Ekimde sık sık yağmur yağar.",
   "bestMonths": [
     6,
@@ -19,6 +21,8 @@
       "kind": "tarihi-alan",
       "lat": 41.31919,
       "lon": 36.32355,
+      "hook": "Tepeden kent ve deniz izlenir; teleferiğin çalışıp çalışmadığına gitmeden bakılmalı.",
+      "priority": "vakit-varsa",
       "why": "Kentin kuzeybatısındaki tepede Helenistik döneme tarihlenen iki tümülüs ve boyalı mezar odaları gezilir; 1995'te yol yapımında çıkan altın takılar Samsun Müzesi'nde. Batıpark'tan 320 metrelik teleferikle çıkılır, bazı mezar odaları göçük riski yüzünden kapalı.",
       "ids": {
         "osm": "node/4261615588"
@@ -28,7 +32,9 @@
         "Wikipedia (en)",
         "Hürriyet Daily News",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Habertürk",
+        "Haber Gazetesi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -39,6 +45,8 @@
       "kind": "muze",
       "lat": 41.2929,
       "lon": 36.33894,
+      "hook": "Vapurun kopyası 2026'da Kurtuluş Yolu'nun yanına karadan taşındı.",
+      "priority": "vakit-varsa",
       "why": "Mustafa Kemal'i 1919'da Samsun'a getiren vapurun eski çizimlerden yeniden yapılan 47 metrelik kopyası 2006'dan beri müze. Temmuz 2026'da Doğupark'tan karadan taşınıp Tütün İskelesi yanına kondu; gitmeden içinin gezilip gezilemediğine bakılmalı.",
       "sources": [
         "DHA",
@@ -46,7 +54,8 @@
         "Türkiye Today",
         "Gzt",
         "goturkiye.com",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Habertürk"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -57,6 +66,8 @@
       "kind": "anit",
       "lat": 41.28906,
       "lon": 36.33647,
+      "hook": "Kentin simgesi sayılan atlı heykel, park içinde açık havada görülür.",
+      "priority": "mutlaka",
       "why": "Avusturyalı heykeltıraş Heinrich Krippel'in yaptığı, Atatürk'ü at üstünde gösteren bronz heykel 1932'de törenle açıldı. Mermer kaidesiyle yaklaşık 9 metre yüksekliğindeki anıt, Atatürk Parkı'nda durur ve kentin en bilinen simgesidir.",
       "sources": [
         "Wikipedia (en)",
@@ -73,6 +84,8 @@
       "kind": "muze",
       "lat": 41.29017,
       "lon": 36.33239,
+      "hook": "Atatürk'ün kişisel eşyaları, kaldığı binanın içinde sergilenir.",
+      "priority": "vakit-varsa",
       "why": "1902'de otel olarak yapılan binada Mustafa Kemal ve arkadaşları 19 Mayıs 1919'da karaya çıktıktan sonra altı gün kaldı. Atatürk sonraki ziyaretlerinde de burada konakladı; yapı bugün müze olarak gezilir.",
       "fee": "ucretsiz",
       "ids": {
@@ -84,7 +97,8 @@
         "Kültür Envanteri",
         "Wikidata",
         "OpenStreetMap",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Haber Gazetesi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -95,6 +109,8 @@
       "kind": "muze",
       "lat": 41.30685,
       "lon": 36.33428,
+      "hook": "Yöredeki kazılardan çıkan Hitit ve Roma dönemi eserleri de görülür.",
+      "priority": "vakit-varsa",
       "why": "Mart 2023'te Fuar Caddesi'ndeki yeni binasında açılan müzede en çok ilgi gören bölüm, Amisos'ta bir mezar odasında bulunan Helenistik altın takılar. Tunç Çağı'ndan ameliyat izli kafatasları ve ayrı bir etnografya bölümü de var.",
       "fee": "ucretli",
       "museumCard": true,
@@ -106,7 +122,8 @@
         "Hürriyet Daily News",
         "goturkiye.com",
         "OpenStreetMap",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Haber Gazetesi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -117,6 +134,8 @@
       "kind": "doga",
       "lat": 41.65,
       "lon": 36.05,
+      "hook": "Üstü açık otobüs, akülü araç ya da bisikletle gezilir; ilkbaharda su papatyaları açar.",
+      "priority": "mutlaka",
       "why": "Yaklaşık 560 km²lik delta, Karadeniz kıyısında doğal yapısını koruyan en büyük sulak alanlardandır; Türkiye'de görülen kuş türlerinin büyük kısmı burada kaydedildi. 1998'den beri Ramsar alanı, 2016'dan beri UNESCO geçici listesinde; yılkı atları da yaşar.",
       "sources": [
         "Wikipedia (en)",
@@ -124,7 +143,8 @@
         "goturkiye.com",
         "Wikidata",
         "OpenStreetMap",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Habertürk"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -135,6 +155,8 @@
       "kind": "cami",
       "lat": 41.19812,
       "lon": 36.74322,
+      "hook": "Şubat 2026'da onarıma alındı; bitiş hedefi Ağustos 2027, gitmeden sorulmalı.",
+      "priority": "vakit-varsa",
       "why": "Hasbahçe'deki mezarlık içindeki ahşap cami, ağaç örneklerine göre 1206 dolayında yapıldı. Karaağaç, dişbudak ve kestane kalaslar çivisiz, birbirine geçme tekniğiyle kurulmuş; Selçuklu döneminden ayakta kalan seyrek ahşap yapılardandır.",
       "ids": {
         "osm": "way/280420044",
@@ -155,7 +177,10 @@
       "kind": "doga",
       "lat": 41.27079,
       "lon": 35.40571,
+      "hook": "Tekneler kanyonun en dar yerlerinden, yüksek yamaçların altından geçer.",
+      "priority": "mutlaka",
       "why": "Kızılırmak üzerindeki Altınkaya Baraj Gölü'nü bölen kanyonun duvarları yaklaşık 340 metre yükselir. Türkmen Köyü ve Vezirsuyu Tabiat Parkı'ndan kalkan teknelerle gezilir; 2024 yazında yaklaşık 100 bin ziyaretçi geldi.",
+      "duration": "1sa",
       "ids": {
         "osm": "node/7775637586"
       },
@@ -163,7 +188,8 @@
         "Küre Ansiklopedi",
         "İstiklal",
         "goturkiye.com",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Haber Gazetesi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -174,6 +200,8 @@
       "kind": "gol",
       "lat": 40.90649,
       "lon": 36.01462,
+      "hook": "Yayla suları ve bir doğal kaynakla beslenir; kışın donduğu olur.",
+      "priority": "meraklisina",
       "why": "İlçe merkezine yakın, yaklaşık 900 metre yükseltideki göl, yüzen sazlık adacıklarıyla ve göçmen kuşların konakladığı bir alan olmasıyla bilinir. Son yıllarda kuraklık yüzünden suyu çok azaldı; gitmeden su durumuna bakılmalı.",
       "ids": {
         "osm": "relation/4015031",
@@ -183,7 +211,8 @@
         "NTV",
         "Ondokuz Mayıs Üniversitesi",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Bengütürk"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -194,6 +223,8 @@
       "kind": "muze",
       "lat": 40.97062,
       "lon": 35.65882,
+      "hook": "Samsun'dan sonraki karargâhın odaları ve dönemin belgeleri yerinde görülür.",
+      "priority": "vakit-varsa",
       "why": "Mustafa Kemal'in 25 Mayıs 1919'dan haziran ortasına dek karargâh olarak kullandığı eski Mesudiye Oteli müzeye dönüştürüldü. Çalışma, oturma ve yatak odaları ile Millî Mücadele dönemine ait fotoğraf ve belgeler sergilenir.",
       "sources": [
         "Kültür ve Turizm Bakanlığı",
@@ -209,6 +240,8 @@
       "kind": "magara",
       "lat": 41.20472,
       "lon": 36.46171,
+      "hook": "Müzesindeki insan ve hayvan figürleri Eski Taş Çağı yaşamını canlandırır.",
+      "priority": "meraklisina",
       "why": "1940'larda başlayan kazılarda mağara ve kaya sığınaklarında Paleolitik'ten Erken Tunç Çağı'na uzanan yaşam izleri bulundu. Mağaralara ahşap yürüyüş yollarıyla çıkılır; buluntuların kopyaları 2014'te açılan müze evde sergilenir.",
       "ids": {
         "osm": "node/1937990960"
@@ -218,7 +251,8 @@
         "İstiklal",
         "goturkiye.com",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Bengütürk"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -229,6 +263,8 @@
       "kind": "gol",
       "lat": 41.30063,
       "lon": 36.92262,
+      "hook": "Çevresindeki Gölyazı'da 203 kuş türü sayılır; gölde ağaçlı bir ada vardır.",
+      "priority": "meraklisina",
       "why": "Terme'de denize çok yakın, yaklaşık 19 km²lik sığ kıyı gölü sazlık ve bataklıklarla çevrilidir. Akgöl ile birlikte yaban hayatı geliştirme sahası olan alan kuş göç yolu üzerindedir; gün batımı manzarasıyla da bilinir.",
       "ids": {
         "osm": "way/1168275944",
@@ -239,7 +275,8 @@
         "Bengütürk",
         "goturkiye.com",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Haber Gazetesi"
       ],
       "verifiedOn": "2026-12-14"
     }
@@ -251,7 +288,20 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Pazar sabahı kahvaltılarının kapalı, çıtır pidesidir.",
+      "priority": "mutlaka",
       "description": "Uzun ve ince açılan mayalı hamura kavrulmuş kıyma ile çiğ soğan konup kapatılır, odun ateşli taş fırında çıtırlaşana dek pişirilir, fırından çıkınca tereyağı sürülür. Peynirli, pastırmalı ve sucuklu türleri de yapılır.",
+      "ingredients": [
+        "Mayalı hamur",
+        "Kıyma",
+        "Soğan",
+        "Tuz, karabiber",
+        "Tereyağı"
+      ],
+      "origin": "Eskiden hamuru ve içi evde hazırlanır, fırına pişmeye götürülürdü. Kalkınma ajansının kataloğuna göre 1962'de Samsun'un Mecidiye semtinde açılan bir dükkânla ilçe dışına çıktı, 1966'da İstanbul Çemberlitaş'ta açılan salonla ülke çapında tanındı.",
+      "whenEaten": "Pazar sabahı kahvaltılarında yenir.",
+      "howEaten": "Sıcakken dilimlenip sunulur; yanında turşu ve salata verilip verilmemesi yere göre değişir.",
+      "variants": "Peynirli, kuşbaşılı, sucuklu, pastırmalı, kavurmalı ve ıspanaklı türleri de yapılır.",
       "registration": {
         "no": 119,
         "date": "2009-11-18",
@@ -263,7 +313,8 @@
         "Bafra Belediyesi",
         "CNN Türk",
         "Orta Karadeniz Kalkınma Ajansı",
-        "goturkiye.com"
+        "goturkiye.com",
+        "yemek.com"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -273,17 +324,29 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Baklava dilimi kesilir, tahta tabakta sunulur.",
+      "priority": "vakit-varsa",
       "description": "Zırhla kıyılmış dana eti, kuyruk yağı ve soğandan yapılan iç, oval açılan hamurun ortasına konur; kenarları elle kıvrılan pide taş tabanlı fırında kısa sürede pişirilir, üstüne yöre tereyağı sürülür. Tescil sahibi Çarşamba Ticaret Borsası.",
+      "ingredients": [
+        "Un",
+        "Maya",
+        "Kıyma",
+        "Soğan",
+        "Yöre tereyağı"
+      ],
+      "howEaten": "Üstüne tereyağı sürülür, dilimlenip tahta tabakta sunulur.",
       "registration": {
         "no": 333,
         "date": "2018-03-21",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Bir pide rehberi Çarşamba'da, Orta Mahalle'deki bir pide salonunu önerir; gitmeden sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "Orta Karadeniz Kalkınma Ajansı",
-        "Gazete Vatan"
+        "Gazete Vatan",
+        "yemek.com"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -293,16 +356,32 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Üstüne kırılan yumurtanın sarısı dağılmadan sofraya gelir.",
+      "priority": "vakit-varsa",
       "description": "Bafra ve Çarşamba pidelerinden farklı olarak açık yapılan uzun pide; tek porsiyonu 70-80 cm boyundadır. Kıyma, kuşbaşı, pastırma, sucuk ya da peynirle hazırlanıp meşe ateşli taş fırında pişirilir, üstüne yumurta kırılabilir.",
+      "ingredients": [
+        "Sulu hamur",
+        "Yumurta",
+        "Kuşbaşı et",
+        "Peynir",
+        "Pastırma, sucuk",
+        "Çökelek, ıspanak"
+      ],
+      "origin": "Bir pideci, 1972'den beri bu pideyi yaptıklarını ve ilk çıktığında pidenin “yağlı” adıyla anıldığını anlatır.",
+      "howEaten": "Genellikle dilimlenmeden, bütün olarak sunulur.",
+      "variants": "Kıymalı, kuşbaşılı, peynirli, pastırmalı, sucuklu, kavurmalı, ıspanaklı ve karışık türleri vardır.",
       "registration": {
         "no": 129,
         "date": "2010-03-02",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Terme'deki pide salonlarında yapılır; 2020 tarihli bir haber, soğutulup kargoyla da gönderildiğini yazar.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "Orta Karadeniz Kalkınma Ajansı"
+        "Orta Karadeniz Kalkınma Ajansı",
+        "CNN Türk",
+        "yemek.com"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -312,7 +391,21 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Tarlada tok tutsun diye doğduğu anlatılan, uzun süre dayanan bir tatlıdır.",
+      "priority": "vakit-varsa",
       "description": "Yoğurt ve yağla yoğrulan hamur ince açılıp iri kırılmış ceviz, sarı kuru üzüm ve şekerle kaplanır; rulo yapılıp dilimlenerek fırınlanır. Bayramlarda, düğünlerde ve hacı dönüşlerinde ikram edilen şerbetsiz bir hamur tatlısıdır.",
+      "ingredients": [
+        "Un",
+        "Yoğurt, yağ",
+        "Sirke",
+        "Ceviz",
+        "Kuru üzüm",
+        "Toz şeker"
+      ],
+      "origin": "Bafralı tütün üreticilerinin tarlada yiyecek dayanıklı bir azık aramasından doğduğu anlatılır. Yerel bir gazeteye göre uzun süre taze kaldığı için geçmişte gemicilerle balıkçılar da yerdi.",
+      "whenEaten": "Bir yemek yazarı kahvaltı sofrasında anar.",
+      "howEaten": "Buzdolabında saklandıysa yemeden önce oda sıcaklığında bekletilmesi önerilir.",
+      "variants": "Fındıklı, tam buğday unlu ve karabuğdaylı glütensiz türleri de satılır.",
       "registration": {
         "no": 227,
         "date": "2017-11-06",
@@ -323,7 +416,9 @@
         "Küre Ansiklopedi",
         "Bafra Belediyesi",
         "Orta Karadeniz Kalkınma Ajansı",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Haber Gazetesi",
+        "Türkiye Gazetesi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -333,17 +428,32 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "İnceltilen lokum, taze manda kaymağının çevresine sarılır.",
+      "priority": "vakit-varsa",
       "description": "Şeker, nişasta ve limon tuzuyla uzun süre kaynatılıp tepside dinlendirilen lokum dilimlerinin arası taze manda kaymağıyla doldurulur, pudra şekerine bulanır. Kaymak Kızılırmak Deltası'ndaki manda yoğurdu üreticilerinden alınır; sıcakta erir.",
+      "ingredients": [
+        "Şeker",
+        "Mısır nişastası",
+        "Su",
+        "Limon tuzu",
+        "Manda kaymağı"
+      ],
+      "origin": "Tescil belgesi ürünün ününü Kızılırmak Deltası mandalarının yağı ve kuru maddesi yüksek kaymağına, bir de Bafralı lokum ustalarının birikimine bağlar.",
+      "whenEaten": "Bir üreticiye göre belli bir mevsimi yoktur; serin hava taşımaya daha uygundur.",
       "registration": {
         "no": 482,
         "date": "2020-01-28",
+        "holder": "Bafra Ticaret ve Sanayi Odası",
+        "area": "Samsun ili, Bafra ilçesi.",
         "group": "Çikolata, şekerleme ve türevi ürünler"
       },
+      "howToFind": "Bafra'da lokum dükkânları paketli satar; bir üretici siparişi köpük kutuda buzla gönderir.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Bafra Belediyesi",
         "Habertürk",
-        "Gazete Vatan"
+        "Gazete Vatan",
+        "tatilbudur blog"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -353,18 +463,42 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Büyük tepside ortaya gelir, geleneksel olarak elle yenir.",
+      "priority": "vakit-varsa",
       "description": "Kışın besili kazlar haşlanır ya da ateşte çevrilerek pişirilir; kaz yağında pişen bulgur pilavının üstüne didiklenmiş et, çevresine kaz yağına batırılmış yufka dizilir. Kavak, Havza, Ladik ve Vezirköprü'de kasımdan nisana yenir.",
+      "ingredients": [
+        "Kaz eti",
+        "Bulgur",
+        "Kaz yağı",
+        "Kaz suyu",
+        "Yufka"
+      ],
+      "origin": "Tirit, en yalın hâliyle et suyuna kızarmış ya da bayat ekmek konarak yapılan yemeğin adıdır; Samsun'da kaz etiyle yapılanı tanınır.",
+      "whenEaten": "Kasım başından nisan başına kadar yenir; istek aralık ve ocakta artar.",
+      "howEaten": "Elle yenir; yanında kırmızı pancar ve şeker pancarı dalı turşusu ikram edilir.",
+      "variants": "Bir yemek yazarı kuru yufka, tavuk, tereyağı ve cevizle yapılan bir Samsun tiridi tarifi de verir.",
       "registration": {
         "no": 174,
         "date": "2013-07-09",
         "group": "Yemekler ve çorbalar"
       },
+      "whereToBuy": [
+        {
+          "name": "Kavak Tirit Evi",
+          "kind": "satis-yeri",
+          "district": "Kavak",
+          "note": "Belediye işletmesidir; mevsiminde önceden yer ayırtmak gerekir."
+        }
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "Orta Karadeniz Kalkınma Ajansı",
         "DHA",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Gazete Vatan",
+        "tatilbudur blog",
+        "Türkiye Gazetesi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -374,16 +508,30 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Bir haber, başka kentlere giderken 400-500 tane alıp götürenler olduğunu yazar.",
+      "priority": "vakit-varsa",
       "description": "Az mayalı, yarı sert hamurdan yapılan halkalar kaynar dut pekmezine batırılıp bolca susama bulanır ve odun fırınında birkaç dakikada pişirilir. Yörede susamlı iskender diye de anılır; bir iki gün taze kalır.",
+      "ingredients": [
+        "Özel çekilmiş un",
+        "Su",
+        "Maya",
+        "Dut pekmezi",
+        "Susam"
+      ],
+      "whenEaten": "Kahvaltıda yenir.",
+      "howEaten": "Peynir ve çayla birlikte yenir.",
       "registration": {
         "no": 176,
         "date": "2013-09-09",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Saathane Meydanı ile Subaşı çevresindeki eski fırınlarda, en taze sabah 6-9 arasında bulunur.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "NTV",
-        "Orta Karadeniz Kalkınma Ajansı"
+        "Orta Karadeniz Kalkınma Ajansı",
+        "Gazete Vatan",
+        "Haber Gazetesi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -393,12 +541,29 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "İlçedeki kadın kooperatifi günde en az 30 kilo üretir.",
+      "priority": "vakit-varsa",
       "description": "Kıymalı iç konan hamur kendine özgü bir biçimde katlanır; üzerine dövülmüş ceviz ya da koyu sarımsaklı yoğurt dökülerek sunulur. Tescil başvurusunu Yakakent Belediyesi yaptı; ilçedeki kadın kooperatifi de üretiyor.",
+      "ingredients": [
+        "Hamur",
+        "Kıyma",
+        "Ceviz",
+        "Sarımsaklı yoğurt"
+      ],
+      "variants": "İki türü vardır: cevizli olan ve koyu sarımsaklı yoğurtla sunulan.",
       "registration": {
         "no": 251,
         "date": "2017-12-01",
         "group": "Yemekler ve çorbalar"
       },
+      "whereToBuy": [
+        {
+          "name": "Yakakent Kadın Kooperatifi",
+          "kind": "uretici",
+          "district": "Yakakent",
+          "note": "Başka illere ve yurt dışına da yollar."
+        }
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Orta Karadeniz Kalkınma Ajansı",
@@ -412,15 +577,31 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Düğünlerde damatların onu uzun süre, aynı ritimle dövmesi gelenektir.",
+      "priority": "vakit-varsa",
       "description": "Önceden ıslatılıp haşlanan dövme buğday, didiklenmiş tavuk eti, et suyu ve tereyağıyla kısık ateşte pişirilir; uzun tahta tokmakla dövülerek (güdelleme) lapa kıvamına getirilir. Düğün, asker uğurlama ve mevlitlerde yapılır.",
+      "ingredients": [
+        "Döğmelik buğday",
+        "Tavuk eti",
+        "Tavuk suyu",
+        "Tereyağı",
+        "Tuz"
+      ],
+      "origin": "Tescil belgesine göre ilçede yetişen buğdayla ve imeceyle yapılır.",
+      "howEaten": "Tabağa alınıp üstüne kızgın tereyağı dökülerek sunulur.",
       "registration": {
         "no": 1495,
         "date": "2023-11-14",
+        "holder": "Çarşamba Belediyesi",
+        "area": "Samsun ili, Çarşamba ilçesi.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Düğünlerde yapılır; bir yerel gazete ile bir gezi rehberi, Samsun'da keşkeği bir börekçide anar.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "Küre Ansiklopedi"
+        "Küre Ansiklopedi",
+        "Haber Gazetesi",
+        "Pegasus şehir rehberi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -430,12 +611,22 @@
       "category": "bal",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Ihlamur poleni de taşır; tadı hem tatlı, hem buruk, hem acımsıdır.",
+      "priority": "vakit-varsa",
       "description": "Salıpazarı'nın kestane ormanlarında üretilen, poleninin yüzde 90'dan fazlası kestaneden gelen koyu kahverengi, akışkan bal; boğazı hafif yakan acımsı tadıyla bilinir. 2026 hasadı temmuzda ilçedeki bal festivaliyle başladı.",
+      "origin": "Tescil belgesi balın geçmişini 18. yüzyıla götürür ve üreticilerin 1-30 Haziran arasında ilçe sınırlarında olmasını ister.",
+      "months": [
+        7,
+        8
+      ],
       "registration": {
         "no": 1468,
         "date": "2023-09-11",
+        "holder": "Samsun Büyükşehir Belediyesi",
+        "area": "Samsun ili, Salıpazarı ilçesi.",
         "group": "Bal"
       },
+      "howToFind": "Yılda bir kez, 15 Temmuz-15 Ağustos arasında hasat edilir. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -449,7 +640,20 @@
       "category": "yemek",
       "registered": false,
       "registrationType": null,
+      "hook": "Kahvaltıdan geç saatlere kadar, yeni çıkmış ekmekle yenir.",
+      "priority": "mutlaka",
       "description": "Kavak'ın Çakallı mevkisinde, Samsun-Ankara yolu üstünde ünlenen menemen soğansız yapılır: rendelenmiş domates bol tereyağıyla bakır tavada yüksek ateşte pişirilir, yalnızca yumurta sarısı ve kaşar eklenir, tavasında sunulur.",
+      "ingredients": [
+        "Domates",
+        "Tereyağı",
+        "Yumurta sarısı",
+        "Kaşar peyniri",
+        "Pul biber, tuz"
+      ],
+      "origin": "Samsun-Ankara yolundaki Çakallı'da, 1949'da bir kamyon şoförünün isteği üzerine ilk kez yapıldığı anlatılır. Zamanla çevrede menemende ustalaşan lokantalar açılmıştır.",
+      "whenEaten": "Her öğünde yenir.",
+      "howEaten": "Sahanıyla sofraya gelir; sıcak pide ya da ekmekle yenir.",
+      "variants": "Sucuklu, kavurmalı, pastırmalı ve karışık türleri vardır.",
       "sources": [
         "Küre Ansiklopedi",
         "Haber Gazetesi",
@@ -458,6 +662,31 @@
         "YouTube: Atakan & Cemile"
       ],
       "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "55-fasulyeli-misir-corbasi",
+      "name": "Fasulyeli Mısır Çorbası",
+      "category": "corba",
+      "registered": false,
+      "registrationType": null,
+      "hook": "Ana yemek kadar tok tutan bir bakliyat çorbasıdır.",
+      "priority": "vakit-varsa",
+      "description": "Mısır ve fasulyeyle pişen yöre çorbası. Bir tarifte taze fasulye, soğan, sarımsak ve biber salçası eklenir; bir başkasında kırık pirinç de vardır.",
+      "ingredients": [
+        "Mısır",
+        "Fasulye",
+        "Taze fasulye",
+        "Soğan, sarımsak",
+        "Biber salçası",
+        "Kırık pirinç (bir tarifte)"
+      ],
+      "howToFind": "2024 tarihli bir gezi yazısı, Samsun'da bir et lokantası ile bir çorbacıda anar.",
+      "sources": [
+        "Türkiye Gazetesi",
+        "tatilbudur blog",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-25"
     }
   ],
   "venues": [
@@ -468,18 +697,20 @@
       "address": "Çakallı Mahallesi, Çakallı Han",
       "lat": 41.14131,
       "lon": 36.11624,
+      "role": "yeme-icme",
+      "hook": "Kazlar tandır tipi fırında 6-8 saat pişer, kendi yağıyla yapılan pilava konur.",
       "foods": [
         "55-samsun-kaz-tiridi",
         "55-cakalli-menemeni"
       ],
-      "why": "Selçuklu döneminden kalan Çakallı Han'ı büyükşehir belediyesi 2012'de onarıp lokantaya çevirdi. Kasım-nisan arasındaki kaz tiridi sezonunda öne çıkıyor; Çakallı menemeni de pide ile sunuluyor.",
+      "why": "Selçuklu döneminden kalan Çakallı Han'ı büyükşehir belediyesi 2012'de onarıp lokantaya çevirdi. Kasım-nisan arasındaki kaz tiridi mevsiminde öne çıkıyor; Çakallı menemeni de pide ile sunuluyor. Gitmeden bakılmalı.",
       "sources": [
         "DHA",
         "yemek.com",
         "Wikidata",
         "OpenStreetMap"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "55-galip-usta-pide-salonu",
@@ -488,10 +719,12 @@
       "address": "Orta Mahallesi, 153. Sokak No:2",
       "lat": null,
       "lon": null,
+      "role": "yeme-icme",
+      "hook": "Çarşamba usulü pide için bir pide rehberinde önerilir.",
       "foods": [
         "55-carsamba-pidesi"
       ],
-      "why": "Çarşamba'nın bilinen en eski pide salonlarından biri olarak anılıyor ve Çarşamba pidesi için öneriliyor; Kasım 2026 tarihli bir pide rehberinde ve Ekim 2026'da yayımlanan bir Samsun gezi videosunda yer aldı.",
+      "why": "Çarşamba'nın Orta Mahallesi'nde yöre usulü pide yapan salon. Gitmeden bakılmalı.",
       "sources": [
         "yemek.com",
         "YouTube: Atakan & Cemile",
@@ -506,6 +739,8 @@
       "address": "Denizevleri Mahallesi, Alaçam Caddesi No:42",
       "lat": null,
       "lon": null,
+      "role": "yeme-icme",
+      "hook": "Atakum'da, Çakallı'ya gitmeden sucuklu ya da kavurmalı menemen yenir.",
       "foods": [
         "55-cakalli-menemeni"
       ],
@@ -523,10 +758,12 @@
       "address": "Samsun-Ankara Karayolu 26. km, Mahmutlu sapağı",
       "lat": 41.18121,
       "lon": 36.1124,
+      "role": "yeme-icme",
+      "hook": "Samsun-Ankara yolunun 26. kilometresinde, Çakallı'daki yol üstü menemencisidir.",
       "foods": [
         "55-cakalli-menemeni"
       ],
-      "why": "Çakallı yöresindeki menemencilerin en eskilerinden ve en bilinenlerinden sayılan yol üstü lokanta; menemeni bakır tavada sade ya da sucuklu, kavurmalı, pastırmalı olarak sunuyor, kuymak ve pişi de var.",
+      "why": "Çakallı yöresindeki menemencilerin en eskilerinden ve en bilinenlerinden sayılan yol üstü lokanta; menemeni bakır tavada sade ya da sucuklu, kavurmalı, pastırmalı olarak sunuyor, kuymak ve pişi de var. Gitmeden bakılmalı.",
       "ids": {
         "osm": "way/504037781"
       },
@@ -535,7 +772,105 @@
         "yemek.com",
         "OpenStreetMap"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "55-nezahat-sahin-nokul",
+      "name": "Nezahat Şahin Bafra Nokul ve Lokumevi",
+      "district": "Bafra",
+      "address": "Hacınabi Mahallesi",
+      "lat": null,
+      "lon": null,
+      "role": "satis",
+      "hook": "Nokul yerinde yenir ya da internetten sipariş edilir.",
+      "foods": [
+        "55-bafra-nokulu"
+      ],
+      "why": "Bafra'nın Hacınabi Mahallesi'ndeki bu dükkân nokul için öneriliyor; adı yerel bir gazetenin Ocak 2026 tarihli nokul rehberinde ve iki yemek-gezi sitesinde geçiyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Haber Gazetesi",
+        "enuygun",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "55-niyazi-kesim-bafra",
+      "name": "Niyazi Kesim",
+      "district": "Bafra",
+      "address": "Çilhane Mahallesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "hook": "Bir yemek yazarı, 2026'daki iki Samsun yazısında da pide için burayı önerdi.",
+      "foods": [
+        "55-bafra-pidesi"
+      ],
+      "why": "Bafra'nın Çilhane Mahallesi'ndeki lokanta Bafra pidesi için öneriliyor. Samsun merkezde de şubeleri var; bu adres ilçedeki yerindir. Gitmeden bakılmalı.",
+      "sources": [
+        "Türkiye Gazetesi",
+        "enuygun",
+        "yemek.com",
+        "Haber Gazetesi"
+      ],
+      "verifiedOn": "2026-12-25"
+    }
+  ],
+  "buys": [
+    {
+      "id": "55-vezirkopru-semaveri",
+      "name": "Vezirköprü Semaveri",
+      "kind": "el-sanati",
+      "hook": "Yassı gövdelidir; 2024'te bir usta, bu işi yapan iki kişi kaldığını söyledi.",
+      "description": "Galvanizli sac, bakır ya da pirinçten elde yapılan, yassı biçimli semaver. Parçaları delinip lehimlenir, sonunda silinip parlatılır. Kömür ya da çalı çırpıyla yakılır, çay demlemekte kullanılır.",
+      "registration": {
+        "no": 299,
+        "date": "2017-12-27",
+        "group": "Halılar, kilimler ve dokumalar dışında kalan el sanatı ürünleri"
+      },
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "CNN Türk",
+        "Orta Karadeniz Kalkınma Ajansı"
+      ],
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "55-vezirkopru-susuz-bezi",
+      "name": "Vezirköprü Susuz Bezi",
+      "kind": "el-sanati",
+      "hook": "Asırlık ahşap tezgâhlarda dokunur; bir çemberi ustaların bir haftasını alır.",
+      "description": "Pamuktan elde dokunan, nemi iyi çeken ve hava geçiren bez. Zemini çoğunlukla beyazdır; demir kırat, mühür, zincir ve koyun gözü gibi motifler taşır. 2026'da ilçedeki halk eğitimi merkezinin atölyesinde 12 kursiyer dokuyordu; satış için sorulmalı.",
+      "registration": {
+        "no": 476,
+        "date": "2019-12-23",
+        "holder": "Vezirköprü Belediyesi",
+        "group": "Dokumalar"
+      },
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Habertürk"
+      ],
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "55-bafra-zembili",
+      "name": "Bafra Zembili",
+      "kind": "el-sanati",
+      "hook": "Mısır yaprağı, delta otundan bükülen ipin çevresine sarılarak örülür.",
+      "description": "Kızılırmak Deltası'nda yetişen kındıra otu ile mısır koçanının yapraklarından örülen sepet. Taşımada, sunumda, süs ve hediyelik olarak kullanılır. Bir zembilde ortalama 2.450-2.500 ilmek bulunur.",
+      "registration": {
+        "no": 195,
+        "date": "2016-03-23",
+        "group": "Halılar, kilimler ve dokumalar dışında kalan el sanatı ürünleri"
+      },
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Orta Karadeniz Kalkınma Ajansı"
+      ],
+      "verifiedOn": "2026-12-25"
     }
   ]
 }
