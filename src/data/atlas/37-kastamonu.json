@@ -2,7 +2,9 @@
   "schemaVersion": 2,
   "province": 37,
   "updatedOn": "2026-12-25",
-  "contentLevel": 1,
+  "contentLevel": 2,
+  "tagline": "Derin kanyonları, çivisiz ahşap camisi, sarımsağı, pastırması ve etli ekmeğiyle bilinir.",
+  "intro": "Kastamonu, Ilgaz Dağı ile Karadeniz kıyısı arasında uzanır. Merkezde kale, Nasrullah Camii ve konak müzesi görülür; Kasaba köyündeki ahşap direkli cami UNESCO Dünya Mirası Listesi'ndedir. Pınarbaşı ve Azdavay'da Küre Dağları'nın kanyonlarına seyir teraslarından bakılır, Cide'de Gideros Koyu vardır. Sofrada etli ekmek, banduma ve simit tiridi, çarşıda pastırma, Taşköprü sarımsağı ve çekme helva yer alır.",
   "whenToGo": "Hava mayıs başından eylül sonuna kadar gezmek için ılımandır. Mayısta sık sık yağmur yağar; kış soğuk geçer.",
   "bestMonths": [
     5,
@@ -19,6 +21,8 @@
       "kind": "kale",
       "lat": 41.3748,
       "lon": 33.76965,
+      "hook": "Surların içinde sarnıçlar, zindanlar ve kaçış tünelleri vardır.",
+      "priority": "vakit-varsa",
       "why": "Şehrin batısında yaklaşık 860 metrede, kayalık bir tepe üstündeki kale Bizans döneminde Komnenoslar zamanında yapıldı; şehrin adının bu aileden geldiği kabul edilir. İç kalede 15 burç ve tabya var. 1943 depreminde zarar gördü, 2005 onarımından sonra ziyarete açıldı.",
       "ids": {
         "osm": "way/175508293",
@@ -29,7 +33,8 @@
         "Wikipedia (en)",
         "goturkiye.com",
         "OpenStreetMap",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Biz Evde Yokuz"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -40,6 +45,8 @@
       "kind": "cami",
       "lat": 41.37728,
       "lon": 33.77523,
+      "hook": "Mehmet Akif Ersoy, Milli Mücadele yıllarında burada vaaz verdi.",
+      "priority": "mutlaka",
       "why": "Kadı Nasrullah'ın 1506'da yaptırdığı cami, 1746'daki eklerle dokuz kubbeli bir harime ulaştı. Avludaki iki kubbeli şadırvan 1753 tarihlidir; kadının yaptırdığı kemerli köprü de birkaç adım ötededir. Şehir merkezinin en çok gezilen yapısıdır.",
       "ids": {
         "osm": "way/179538825",
@@ -50,7 +57,8 @@
         "Wikipedia (en)",
         "goturkiye.com",
         "OpenStreetMap",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Biz Evde Yokuz"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -61,6 +69,8 @@
       "kind": "tarihi-alan",
       "lat": 41.37684,
       "lon": 33.77209,
+      "hook": "Helva atölyesinde üretim izlenir, helva sıcakken tadılır.",
+      "priority": "vakit-varsa",
       "why": "Kanuni'nin yakınlarından Babüssaade ağası Yakup Ağa'nın 1547'de onarıp vakfettiği caminin çevresinde medrese, sıbyan mektebi ve imaretten oluşan külliye. Avlusundaki dükkânlardan birinde 2026'da hâlâ çekme helva yapıldığı haberlere yansıdı.",
       "ids": {
         "osm": "way/225132718"
@@ -81,6 +91,8 @@
       "kind": "kule",
       "lat": 41.37461,
       "lon": 33.77877,
+      "hook": "Saatinin, zamansız çaldığı için İstanbul'dan buraya sürüldüğü anlatılır.",
+      "priority": "vakit-varsa",
       "why": "Vali Abdurrahman Paşa'nın 1885'te yaptırdığı yaklaşık 13 metrelik kule, hükümet konağının arkasındaki Sarayüstü Tepesi'ndedir; Cumhuriyet Meydanı'ndan merdivenle çıkılır. Saati Fransa'dan getirildi, kule 2002'de onarıldı.",
       "ids": {
         "osm": "way/217398148",
@@ -91,7 +103,8 @@
         "Daily Sabah",
         "goturkiye.com",
         "OpenStreetMap",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Biz Evde Yokuz"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -102,6 +115,8 @@
       "kind": "muze",
       "lat": 41.37507,
       "lon": 33.7755,
+      "hook": "Haremlik ve selamlık bölümleri ayrı kurulmuş bir konağı içeriden gösterir.",
+      "priority": "vakit-varsa",
       "why": "Mirliva Sadık Paşa'nın 1879-1881 yıllarında yaptırdığı konak 1997'den beri müzedir: ara katta yöre zanaatları, üst katta 19. yüzyıl Kastamonu evinin düzeni gösterilir. Dört yıl süren yenilemenin ardından Mayıs 2026'da yeniden açıldı.",
       "sources": [
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
@@ -118,6 +133,8 @@
       "kind": "cami",
       "lat": 41.48044,
       "lon": 33.68828,
+      "hook": "Ahşabı bindirme tekniğiyle birleştirilmiştir; köyü ormanın içindedir.",
+      "priority": "mutlaka",
       "why": "Şehre yaklaşık 18 km uzaklıktaki Kasaba köyünde, Candaroğlu Mahmut Bey'in 1366'da yaptırdığı cami. Çivi kullanılmadan kurulan ahşap direkleri ve kalem işi bezemeli tavanıyla 2023'te Anadolu'nun ahşap direkli camileriyle birlikte UNESCO Dünya Mirası Listesi'ne girdi.",
       "ids": {
         "osm": "way/638668252",
@@ -129,7 +146,9 @@
         "Turkish Archaeological News",
         "goturkiye.com",
         "OpenStreetMap",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "yolcu360",
+        "Daily Sabah"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -140,13 +159,16 @@
       "kind": "doga",
       "lat": 41.72045,
       "lon": 33.0732,
+      "hook": "Burgu terastan ve cam zeminli uçurum salıncağından bakılır.",
+      "priority": "mutlaka",
       "why": "Küre Dağları Milli Parkı'ndaki yaklaşık 12 km'lik kanyonun yamaçları 800 ile 1.200 metre arasında yükselir. İçinden geçiş zordur, geri dönüşü olmayan uzun bir parkurdur; Muratbaşı köyü yakınındaki sarmal seyir terası kanyonu yukarıdan görmenin kolay yoludur.",
       "sources": [
         "NTV",
         "Doğa Koruma ve Milli Parklar 10. Bölge Müdürlüğü",
         "Wikidata",
         "OpenStreetMap",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "haberler.com"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -157,13 +179,16 @@
       "kind": "magara",
       "lat": 41.75028,
       "lon": 33.00272,
+      "hook": "Dünyanın sayılı fosil mağaraları arasında gösterilir.",
+      "priority": "meraklisina",
       "why": "Küre Dağları Milli Parkı içinde, yaklaşık 858 metre uzunluk ve 250 metre derinlikteki mağarada oluşumu süren sarkıt ve dikitlerin yanında geç Roma ve Bizans dönemine ait şapel ve mezar kalıntıları var. Köyden ormanda 1,5-2 saat yürünür; rehber önerilir.",
       "sources": [
         "NTV",
         "Kültür ve Turizm Bakanlığı",
         "Doğa Koruma ve Milli Parklar 10. Bölge Müdürlüğü",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "yolcu360"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -174,12 +199,15 @@
       "kind": "doga",
       "lat": 41.66775,
       "lon": 33.14144,
+      "hook": "Ekimde ormanın renkleri belirginleşir.",
+      "priority": "vakit-varsa",
       "why": "Kastamonu ile Bartın arasında uzanan yaklaşık 37.750 hektarlık park; Valla ve Horma kanyonları, Ilıca Şelalesi ve Ilgarini Mağarası bu alandadır. Yaklaşık 930 bitki türünün 157'si endemiktir. Kastamonu'daki bölümü Pınarbaşı ve Azdavay çevresinde yoğunlaşır.",
       "sources": [
         "Doğa Koruma ve Milli Parklar 10. Bölge Müdürlüğü",
         "goturkiye.com",
         "Wikidata",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Biz Evde Yokuz"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -190,13 +218,16 @@
       "kind": "seyir",
       "lat": 41.65594,
       "lon": 33.23554,
+      "hook": "Cam zemine varmak için yolun son bir kilometresi yürünür.",
+      "priority": "vakit-varsa",
       "why": "Azdavay'a yaklaşık 7 km uzaklıkta, Karakuşlu köyü yakınında kanyonun üzerine uzanan cam zeminli teras, kanyon tabanından yaklaşık 450 metre yüksektedir. Belediyenin işlettiği terasa yılda 60 bine yakın kişi geliyor; sonbahar renkleriyle öne çıkar.",
       "sources": [
         "Anadolu Ajansı (haberler.com)",
         "Show Caves of the World",
         "Küre Ansiklopedi",
         "OpenStreetMap",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Biz Evde Yokuz"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -207,6 +238,8 @@
       "kind": "doga",
       "lat": 41.85942,
       "lon": 32.85803,
+      "hook": "Sakin suyunda yüzülür; çevresinde kestane, şimşir ve çam ormanı vardır.",
+      "priority": "vakit-varsa",
       "why": "Cide'ye yaklaşık 11 km uzaklıktaki koyun denize açılan ağzı yaklaşık 130 metre, iç çapı 500 metreyi aşar; bu biçim onu korunaklı bir doğal liman yapar. Antik çağda Kytoros adıyla anılan koy doğal ve arkeolojik sittir; kıyısında pansiyon ve balık lokantaları var.",
       "sources": [
         "Küre Ansiklopedi",
@@ -223,11 +256,14 @@
       "kind": "muze",
       "lat": 41.97907,
       "lon": 33.76118,
+      "hook": "Kurtuluş Savaşı'nda üç yıl silah ve cephane taşınan yolun öyküsünü anlatır.",
+      "priority": "meraklisina",
       "why": "Atatürk'ün 27 Ağustos 1925'te kıyafet ve şapka üzerine konuşma yaptığı dört katlı geç Osmanlı taş binası, bugün Kurtuluş Savaşı'nda İnebolu limanından Ankara'ya uzanan İstiklal Yolu'nu anlatan müzedir; onarımdan sonra 2022'de yeniden açıldı.",
       "sources": [
         "Küre Ansiklopedi",
         "İşçi Haber",
-        "Wikidata"
+        "Wikidata",
+        "haberler.com"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -238,6 +274,8 @@
       "kind": "tarihi-alan",
       "lat": 41.51821,
       "lon": 34.21406,
+      "hook": "Kazıda üç nefli bazilika ve Eros başı bulundu; ziyarete açma hazırlığı sürüyor.",
+      "priority": "meraklisina",
       "why": "Roma döneminde Paflagonya'nın başkenti olan kentte Taşköprü'deki Zımbıllı Tepe'de 2006'dan beri kazı sürüyor. 2026'da bazilikada 4. yüzyıla tarihlenen 100 metrekareyi aşkın bir mozaik ortaya çıktı. Ziyaretçi yolu 2027 için planlanıyor; gitmeden açık olup olmadığına bakılmalı.",
       "sources": [
         "Hürriyet Daily News",
@@ -255,12 +293,15 @@
       "kind": "kayak",
       "lat": 41.06332,
       "lon": 33.68785,
+      "hook": "Kışın kayak yapılır, kızakla da kayılır.",
+      "priority": "vakit-varsa",
       "why": "1976'da kurulan milli park Kastamonu ile Çankırı sınırındadır; konaklama tesisleri Kastamonu tarafında kalır. İl Özel İdaresi'nin işlettiği Yurduntepe Kayak Merkezi 2020'den beri açık, ana pisti yaklaşık 5,6 km; telesiyej ve kızak alanı da var.",
       "sources": [
         "Wikipedia (en)",
         "Bengütürk (Anadolu Ajansı)",
         "Küre Ansiklopedi",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "TRT Haber"
       ],
       "verifiedOn": "2026-12-14"
     }
@@ -272,17 +313,44 @@
       "category": "et-balik",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Keskin bıçakla, bir milimetreden ince dilimlenir.",
+      "priority": "vakit-varsa",
       "description": "Kemiksiz dana sırt eti kaya tuzuyla tuzlanıp suyu bastırılarak alınır, yaklaşık bir ay Ilgaz'dan esen serin havada kurutulur, sonra Taşköprü sarımsağı katılan çemenle kaplanır. Çoğunlukla eylül ile nisan arasında yapılır.",
+      "ingredients": [
+        "Kemiksiz büyükbaş sırt eti",
+        "Kaya tuzu",
+        "Buy otu tohumu unu",
+        "Taşköprü sarımsağı",
+        "Kırmızıbiber",
+        "Kimyon"
+      ],
+      "origin": "Pastırmanın geçmişi Orta Asya'daki Hun ve Oğuz Türklerine bağlanır; Anadolu'ya Selçuklu döneminde geldiği tahmin edilir.",
+      "whenEaten": "Soğuk hava depoları sayesinde yıl boyunca yenir.",
+      "howEaten": "İnce dilim olarak yenir; pastırmalı ekmeğe ve yumurtaya da konur.",
+      "variants": "Az yağlı sırt, bonfileden kuşgömü ve daha yağlı antrikot çeşitleri vardır.",
       "registration": {
         "no": 711,
         "date": "2021-03-29",
+        "holder": "Kastamonu Esnaf ve Sanatkârlar Odaları Birliği",
+        "area": "Kastamonu ili.",
         "group": "İşlenmiş ve işlenmemiş et ürünleri"
       },
+      "whereToBuy": [
+        {
+          "name": "Tabakoğlu Pastırma",
+          "kind": "uretici",
+          "district": "Merkez",
+          "note": "Dördüncü kuşağın işlettiği dükkânda üretilip satılır; adresi sorulmalı."
+        }
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "TRT Haber",
-        "YouTube: Milliyiyici"
+        "YouTube: Milliyiyici",
+        "Kastamonu Gazetesi",
+        "Müthiş Yerler",
+        "Biz Evde Yokuz"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -292,12 +360,23 @@
       "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Öteki sarımsaklardan daha acıdır; sıradan depoda 8-10 ay dayanır.",
+      "priority": "mutlaka",
       "description": "Taşköprü'de yetişen, dış kabuğu beyaz, diş zarı pembe, içi krem-sarı sarımsak; bir başta 10 ile 17 diş bulunur. AB'de de korumalı menşe adıdır; ilçede yaklaşık 4.000 aile geçimini bu üründen sağlar.",
+      "origin": "Taşköprü'de şubat sonunda ve martta dikilen, geç olgunlaşan bir sarımsaktır. İlçedeki uluslararası kültür ve sarımsak festivalinin 36'ncısı Ağustos 2026'da yapıldı.",
+      "whenEaten": "Temmuzda sökülür; depolananı nisan sonuna, mayıs başına kadar dayanır.",
+      "howEaten": "Kastamonu pastırmasının çemenine ve simit tiridinin yoğurduna girer.",
+      "months": [
+        7
+      ],
       "registration": {
         "no": 135,
         "date": "2010-06-15",
+        "holder": "Taşköprü Belediyesi",
+        "area": "Kastamonu'nun Taşköprü ilçesi.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Temmuz hasadından sonra yöredeki pazarlara çıkar; depolananı sezon boyunca satılır.",
       "badges": [
         "ab-tescil"
       ],
@@ -305,7 +384,8 @@
         "Türk Patent Coğrafi İşaretler Portalı",
         "Ekonomist",
         "goturkiye.com",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Yeni Birlik Gazetesi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -315,18 +395,44 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Yumuşaktır; ağızda kolay erir, yapışmaz.",
+      "priority": "vakit-varsa",
       "description": "Unun yağla saatlerce kavrulmasıyla hazırlanan kavut ile kaynatılıp soğutularak beyazlatılan şekerin birlikte yoğrulup çekilmesiyle yapılan lifli helva; küp, silindir ya da dilim biçiminde kesilir.",
+      "ingredients": [
+        "Buğday unu",
+        "Şeker",
+        "Tereyağı ya da margarin",
+        "Su",
+        "Limon tuzu"
+      ],
+      "origin": "Tescil belgesine göre 1800'lerden beri doğum ve evlilik gibi kutlamalar için yapılır, Osmanlı sarayına da gönderilmiştir. Saray helvası adıyla da bilinir.",
+      "whenEaten": "Ramazan Bayramı öncesinde aranır; doğum ve düğün kutlamalarında da yer alır.",
+      "howEaten": "Küçük parçalar hâlinde yenir; Yakup Ağa Külliyesi'ndeki atölyede sıcakken de tadılır.",
+      "variants": "Sade, fıstıklı, fındıklı ve çikolatalı olarak yapılır.",
       "registration": {
         "no": 388,
         "date": "2018-10-17",
+        "holder": "Kastamonu Ticaret ve Sanayi Odası",
+        "area": "Kastamonu ili.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "whereToBuy": [
+        {
+          "name": "Yakup Ağa Külliyesi'ndeki çekme helva atölyesi",
+          "kind": "uretici",
+          "district": "Merkez",
+          "note": "Üretim izlenir, helva sıcakken tadılır; şehir dışına da gönderilir."
+        }
+      ],
+      "howToFind": "Nasrullah Meydanı çevresindeki şekercilerde de aranır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "yemek.com",
         "goturkiye.com",
         "Gazete Vatan",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Biz Evde Yokuz",
+        "Müthiş Yerler"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -336,18 +442,31 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Baharat girmez; satırla bölünüp soğan ve maydanozla sunulur.",
+      "priority": "vakit-varsa",
       "description": "Kuzu, tuğla örülü yaklaşık 180 cm derinlikteki kuyuda, çam çırasıyla kızdırılan duvarların sıcağında ve alttaki su kabının buharında yaklaşık üç saat pişirilir. Yeniden ısıtılmaz; taze olarak, çoğunlukla öğle saatlerinde satılır.",
+      "ingredients": [
+        "Süt kuzusu",
+        "Kuru soğan",
+        "Maydanoz"
+      ],
+      "origin": "Pişirme tekniğini, 93 Harbi'nden (1877-78) sonra Kırım'ın Bahçesaray yöresinden gelip Taşköprü'ye yerleşen göçmenlerin getirdiği yazılır.",
+      "whenEaten": "Bayram, düğün ve özel günlerde de yapılır.",
+      "howEaten": "Taze yenir; yanında doğranmış kuru soğan ve maydanoz verilir.",
+      "variants": "Yörede Taşköprü kebabı ya da büryan adıyla da anılır.",
       "registration": {
         "no": 197,
         "date": "2016-07-28",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Taşköprü'de genellikle öğle saatlerinde, yalnızca taze olarak satışa çıkar.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "yemek.com",
         "goturkiye.com",
-        "YouTube: Milliyiyici"
+        "YouTube: Milliyiyici",
+        "tatilbudur blog"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -357,18 +476,32 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Köy fırıncılarının simit hamuruna kıyma koymasıyla doğduğu yazılır.",
+      "priority": "mutlaka",
       "description": "Ekşi mayalı, çok ince açılan hamurun içine soğan ve baharatla yoğrulmuş çiğ dana kıyması konup yarım ay biçiminde kapatılır; meşe odunlu taş fırında birkaç dakikada pişirilip üzerine tereyağı sürülür.",
+      "ingredients": [
+        "Un, ekşi maya, tuz",
+        "Yarım yağlı kıyma",
+        "Kuru soğan",
+        "Karabiber, kimyon, pul biber",
+        "Tereyağı ya da sıvı yağ"
+      ],
+      "origin": "1950'lerde köy fırınlarında, fırıncıların kendi yemekleri olarak ortaya çıktığı yazılır. 1965'te yalnızca bu ekmeği yapan bir fırın açıldı.",
+      "howEaten": "Piştiği yerde sıcakken yenir; yanına üryani hoşafı, erik ekşisi ya da ayran konur.",
+      "variants": "Mantarlı, patatesli, yoğurtlu, cevizli ve ıspanaklısı da yapılır; sacda pişirilen tarifi vardır.",
       "registration": {
         "no": 378,
         "date": "2018-08-15",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Daday merkezindeki pide fırınlarında aranır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "yemek.com",
         "goturkiye.com",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Müthiş Yerler"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -378,17 +511,32 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Yufka rulo yapılıp kesilir, sonra hindi suyuna batırılır.",
+      "priority": "vakit-varsa",
       "description": "Yörede yetişen siyah hindinin haşlanıp didiklenen eti, sacda pişirilip kesilen yufka ve dövülmüş cevizle kat kat dizilir, hindi suyuyla ıslatılıp fırınlanır, üzerine eritilmiş tereyağı gezdirilir.",
+      "ingredients": [
+        "Siyah ırk hindi eti ve suyu",
+        "Kuru yufka",
+        "Ceviz",
+        "Tereyağı"
+      ],
+      "origin": "2019 tarihli tescil belgesi, Devrekani'de siyah ırk hindi yetiştiriciliğinin yarım yüzyıllık bir gelenek olduğunu yazar. Yemek, ilçede yetişen 8-12 aylık hindilerden yapılır.",
+      "whenEaten": "Ramazanda sahurda yenir; Kastamonu mutfağında kış aylarının ve kalabalık sofraların yemeğidir.",
+      "howEaten": "Ocaktan alınınca üzerine eritilmiş tereyağı dökülüp sunulur.",
+      "variants": "Kastamonu bandumasının yufkası kaz suyuyla da ıslatılır.",
       "registration": {
         "no": 440,
         "date": "2019-06-26",
+        "holder": "Devrekani Belediye Başkanlığı",
+        "area": "Kastamonu'nun Devrekani ilçesi.",
         "group": "Yemekler ve çorbalar"
       },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "yemek.com",
         "Timeturk",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "enuygun"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -398,17 +546,34 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Bayat simitleri değerlendirmek için ortaya çıktığı söylenir.",
+      "priority": "vakit-varsa",
       "description": "Elle parçalanan Kastamonu simidi incik kemiği suyuyla ıslatılır, üzerine sarımsaklı yoğurt ve kendi yağında kavrulmuş kıyma konur; isteğe göre tereyağı gezdirilir.",
+      "ingredients": [
+        "Kastamonu simidi",
+        "Kemik suyu",
+        "Taşköprü sarımsağı",
+        "Manda ya da inek yoğurdu",
+        "Kıyma",
+        "Tereyağı, tuz"
+      ],
+      "origin": "Bir habere göre Osmanlı döneminde, savaşın getirdiği kıtlıkta evde kalan kadınlar bayat simit ve ekmekten yapardı.",
+      "whenEaten": "Sabah, öğle ya da akşam yenebilir; daha çok soğuk mevsimde aranır.",
+      "howEaten": "Bakır sahanda ya da porselen tabakta sunulur; simit bıçakla kesilmez, elle koparılır.",
+      "variants": "Taze simitle de bayat simitle de yapılır.",
       "registration": {
         "no": 474,
         "date": "2019-12-16",
+        "holder": "Kastamonu Belediyesi",
+        "area": "Kastamonu ili.",
         "group": "Yemekler ve çorbalar"
       },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "yemek.com",
         "goturkiye.com",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Posta"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -418,17 +583,32 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Yörede kel simit ya da kazan simidi diye çağrılır.",
+      "priority": "vakit-varsa",
       "description": "Ekmekten sert bir hamurdan halka yapılıp pekmezli suda haşlandıktan sonra fırınlanan susamsız simit; pekmez sayesinde birkaç gün bayatlamaz. Tiridin de ana malzemesidir.",
+      "ingredients": [
+        "Tip 2 buğday unu",
+        "Su",
+        "Yaş maya",
+        "Tuz",
+        "Elma ya da üzüm pekmezi"
+      ],
+      "origin": "Yörede kuşaktan kuşağa aktarılarak bugüne gelen bir fırın ürünüdür. Sade simit ve susamsız simit adları da kullanılır.",
+      "howEaten": "Elle parçalanıp simit tiridine de girer; tiritte bayatı da kullanılır.",
       "registration": {
         "no": 435,
         "date": "2019-06-21",
+        "holder": "Kastamonu Belediyesi",
+        "area": "Kastamonu.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Fırınlardan taze alınır; merkezdeki bir tirit lokantası simidini her gün fırından aldığını söyler.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "CNN Türk",
         "Timeturk",
-        "YouTube: Milliyiyici"
+        "YouTube: Milliyiyici",
+        "Posta"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -438,15 +618,30 @@
       "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Devrez vadisinde yetişen pirincin padişah sofrasına ayrıldığı anlatılır.",
+      "priority": "vakit-varsa",
       "description": "Tosya'da Devrez Çayı vadisindeki köylerde yetişen yerel Sarıkılçık çeltiğinden elde edilen orta taneli, kısa ve tombul pirinç; amiloz oranı düşüktür. Yaklaşık 900 hektarda ekilir.",
+      "origin": "Yaygın görüşe göre çeltik Anadolu'ya 15. yüzyılda Mısır üzerinden girdi ve ilk kez Tosya'da ekildi. Türkiye'nin ilk çeltik fabrikası 1926'da burada kuruldu.",
+      "whenEaten": "15 Eylül ile 15 Ekim arasında hasat edilir.",
+      "howEaten": "Pilavı yapılır; ilçedeki kültür ve pirinç festivalinde Ağustos 2026'da pilav yarışması düzenlendi.",
+      "variants": "Tescilli olan Sarıkılçık çeşididir; Tosya'da Yaşar, Maratelli ve Osmancık da ekilir.",
+      "months": [
+        9,
+        10
+      ],
       "registration": {
         "no": 230,
         "date": "2017-11-08",
+        "holder": "Tosya Belediye Başkanlığı",
+        "area": "Tosya'da Devrez Çayı boyunca uzanan yaklaşık 45 km'lik vadi.",
         "group": "Diğer ürünler"
       },
+      "howToFind": "Hasattan sonra kurutulup fabrikalarda işlenir ve ülke geneline dağıtılır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "Yeni Birlik Gazetesi"
+        "Yeni Birlik Gazetesi",
+        "Gazete Vatan",
+        "Posta"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -456,12 +651,28 @@
       "category": "corba",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Adını da rengini de doğadan toplanan kızamığın ekşisinden alır.",
+      "priority": "vakit-varsa",
       "description": "Tavuk, soğan, un ve tereyağıyla pişirilip doğadan toplanan kızamık (Berberis vulgaris) meyvesinden yapılan ekşiyle koyu renk ve tat verilen kış çorbası; yörede ağa çorbası diye de anılır.",
+      "ingredients": [
+        "Tavuk",
+        "Soğan",
+        "Kızamık ekşisi",
+        "Un",
+        "Tereyağı",
+        "Tuz, karabiber, pul biber"
+      ],
+      "origin": "Ekşinin yapımı zahmetli olduğu için çorbanın eskiden ağır konuklara ve ağalara ikram edildiği anlatılır.",
+      "whenEaten": "Geleneksel olarak kış aylarında içilir.",
+      "howEaten": "Haşlanan tavuk tereyağında kısaca kızartılır, pişen çorbaya eklenip sunulur.",
       "registration": {
         "no": 319,
         "date": "2017-12-29",
+        "holder": "Pınarbaşı Kaymakamlığı",
+        "area": "Kastamonu'nun Pınarbaşı ilçesi ve köyleri.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Evlerin yanında Kastamonu'daki ve Pınarbaşı'ndaki lokantalarda da yapılır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "NTV"
@@ -474,21 +685,190 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Siyez hasadından sonra köy meydanında birlikte pişirilir.",
+      "priority": "vakit-varsa",
       "description": "Siyez bulguru tereyağında kavrulmuş soğan ve salçayla az suyla pişirilir; ısırgan, ebegümeci, dereotu, nane ve asma yaprağı gibi yeşillikler katılır, sunarken üzerine ekşi ayran eklenir.",
+      "ingredients": [
+        "Kastamonu siyez bulguru",
+        "Soğan, yeşil biber",
+        "Domates ve biber salçası",
+        "Isırgan, ebegümeci, nane",
+        "Ekşi ayran ya da yoğurt",
+        "Tereyağı, tuz"
+      ],
+      "origin": "Ana malzemesi olan Kastamonu siyez bulguru da tescillidir.",
+      "whenEaten": "Düğünlerde, bayramlarda ve başka özel günlerde sofraya gelir.",
+      "howEaten": "Sıcak sunulur; üzerine bakır tavada köpürtülen tereyağı gezdirilir.",
       "registration": {
         "no": 892,
         "date": "2021-09-17",
+        "holder": "İhsangazi Belediyesi",
+        "area": "Kastamonu ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Kastamonu merkezinde, yöresel yemek sunan iki lokantada bulunduğu yazılır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Kastamonu Gazetesi",
         "yemek.com",
         "goturkiye.com",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "yolcu360",
+        "Nefis Yemek Tarifleri"
       ],
       "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "37-kastamonu-egsisi",
+      "name": "Kastamonu Eğşisi",
+      "category": "icecek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "hook": "Bir ölçüsü beş ölçü suyla açılıp içilir.",
+      "priority": "vakit-varsa",
+      "description": "Çatlatılan elmanın kendi suyunda kaynatılıp sıkılması, süzülen suyun koyu kırmızı-bordo olana dek pişirilmesiyle yapılan yoğun kıvamlı elma ekşisi. Katkı maddesi girmez.",
+      "ingredients": [
+        "Elma"
+      ],
+      "whenEaten": "Yazın soğuk içilir; ağır et yemeklerinin ve yağlı hamur işlerinin yanında da sunulur.",
+      "howEaten": "Suyla açılıp içilir ya da koyu hâliyle ekmeğe sürülür.",
+      "variants": "Yabani erikten yapılanı da vardır.",
+      "registration": {
+        "no": 1270,
+        "date": "2022-12-07",
+        "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-25"
     }
   ],
-  "venues": []
+  "venues": [
+    {
+      "id": "37-munire-sultan-sofrasi",
+      "name": "Münire Sultan Sofrası",
+      "district": "Merkez",
+      "address": "Hepkebirler Mahallesi, Mehmet Feyzi Efendi Caddesi, Münire Medresesi girişi",
+      "lat": 41.3771031,
+      "lon": 33.7756098,
+      "role": "yeme-icme",
+      "hook": "Eski medresenin girişinde yöre yemekleri bir arada bulunur.",
+      "foods": [
+        "37-devrekani-hindi-bandumasi"
+      ],
+      "why": "Üç ayrı yazı banduma için burayı önerir. Bu yazılardan biri tiridi, bir başkası ekşili pilav ile Ecevit çorbasını da sayar. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/282767089"
+      },
+      "sources": [
+        "Müthiş Yerler",
+        "Nefis Yemek Tarifleri",
+        "Küçük Oteller"
+      ],
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "37-eflanili-konagi",
+      "name": "Eflanili Konağı",
+      "district": "Merkez",
+      "address": "Hepkebirler Mahallesi, İnönü Caddesi No: 4",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "hook": "Bandumayı hindi etiyle hazırlar.",
+      "foods": [
+        "37-devrekani-hindi-bandumasi"
+      ],
+      "why": "Merkezdeki bu lokanta, üç ayrı gezi ve yemek yazısında banduma için anılıyor. 2019 tarihli bir gezi yazısı tirit ile etli ekmeğini de sayar. Gitmeden bakılmalı.",
+      "sources": [
+        "Müthiş Yerler",
+        "Biz Evde Yokuz",
+        "Nefis Yemek Tarifleri"
+      ],
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "37-cem-sultan-bedesteni",
+      "name": "Cem Sultan Bedesteni",
+      "district": "Merkez",
+      "address": "Hepkebirler Mahallesi, Nalburlar Sokak No: 4",
+      "lat": 41.3780124,
+      "lon": 33.7737598,
+      "role": "yeme-icme",
+      "hook": "Tarihî bedestenin içinde oturulup tirit yenir.",
+      "foods": [
+        "37-kastamonu-tiridi"
+      ],
+      "why": "Bugün restoran olarak işletilen bedesten, simit tiridi için iki ayrı rehberde öneriliyor. 2026 tarihli bir rehber banduma ile ekşili pilavı da sayar. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/232322234",
+        "wikidata": "Q139437231"
+      },
+      "sources": [
+        "yolcu360",
+        "Nefis Yemek Tarifleri"
+      ],
+      "verifiedOn": "2026-12-25"
+    }
+  ],
+  "buys": [
+    {
+      "id": "37-kastamonu-tas-baski-dokumasi",
+      "name": "Kastamonu Taş Baskı Dokuması",
+      "kind": "el-sanati",
+      "hook": "Desen, ahşap kalıplarla kumaşa aktarılır.",
+      "description": "Kök boyanın ahşap kalıplarla kumaşa basıldığı, sonra kumaşın kurutulup yıkandığı ve kenarlarının süslendiği baskı işi. Masa örtüsü, giysi, çanta ve çeyizlik olarak yapılır.",
+      "registration": {
+        "no": 465,
+        "date": "2019-10-18",
+        "holder": "Kastamonu Ticaret ve Sanayi Odası",
+        "area": "Kastamonu ili.",
+        "group": "Dokumalar"
+      },
+      "whereToBuy": [
+        {
+          "name": "Yakup Ağa Külliyesi karşısındaki taş baskı atölyesi",
+          "kind": "uretici",
+          "district": "Merkez",
+          "note": "Eski sıbyan mektebindedir; üretim ve satış aynı yerdedir."
+        },
+        {
+          "name": "Sanat İşleyen Eller ve Yöresel Lezzetler Kadın Kooperatifi",
+          "kind": "uretici",
+          "district": "Merkez",
+          "note": "Atabeygazi Konağı'nda; hâlâ orada olup olmadığı önceden sorulmalı."
+        }
+      ],
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Gazete Vatan",
+        "Kastamonu Gazetesi"
+      ],
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "37-kastamonu-carsaf-bagi",
+      "name": "Kastamonu Çarşaf Bağı",
+      "kind": "el-sanati",
+      "hook": "Kenar iplikleri elle düğümlenir; düğümler sıkıştırılarak motif çıkar.",
+      "description": "Yerli dokuma çarşafın kenar ipliklerini elle düğümleyerek yapılan bezeme; elli kadar motifi bilinir. Eskiden beri çeyiz sandığına konur, bugün havlu, masa örtüsü ve perdeye de uygulanır.",
+      "registration": {
+        "no": 1295,
+        "date": "2022-12-19",
+        "holder": "Kastamonu İl Milli Eğitim Müdürlüğü",
+        "area": "Kastamonu ili.",
+        "group": "Halılar, kilimler ve dokumalar dışında kalan el sanatı ürünleri"
+      },
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "NTV"
+      ],
+      "verifiedOn": "2026-12-25"
+    }
+  ]
 }
