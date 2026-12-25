@@ -1,8 +1,10 @@
 {
   "schemaVersion": 2,
   "province": 31,
-  "updatedOn": "2026-12-24",
-  "contentLevel": 1,
+  "updatedOn": "2026-12-25",
+  "contentLevel": 2,
+  "tagline": "Künefesi, mozaikleri ve kayaya oyulmuş tüneliyle bilinir; depremden sonra onarılıyor.",
+  "intro": "Hatay, 6 Şubat 2023 depremlerinde ağır yıkım gördü; vakıf eserlerinin onarımı sürer. Habib-i Neccar Camii yeniden ibadete, Necmi Asfuroğlu Arkeoloji Müzesi ziyarete açıldı. Samandağ'da Roma döneminden kalma Titus Tüneli ile Vakıflı Köyü gezilir. Sofrada künefe, oruk, humus, kağıt kebabı ve kömbe vardır; esnafın bir bölümü geçici çarşılarda ve Antakya Gastronomi Çarşısı'nda çalışır.",
   "whenToGo": "Nisan, mayıs, haziran, ekim ve kasım gezmek için ılımandır. Temmuz, ağustos ve eylül sıcak geçer.",
   "bestMonths": [
     4,
@@ -22,6 +24,8 @@
       "kind": "kilise",
       "lat": 36.20938,
       "lon": 36.17824,
+      "hook": "1963'te Vatikan'ın hac yeri ilan ettiği mağara; yıllık ayin günü 29 Haziran'dır.",
+      "priority": "mutlaka",
       "why": "Habib-i Neccar Dağı'nın yamacındaki doğal mağaradan oyulmuş kilise; geleneğe göre Havari Petrus burada vaaz verdi. Tabanda 4-5. yüzyıl mozaik izleri kalır. Aralık 2025'te ayin yapıldı; Bakanlığın ücret tablosunda kapalı görünüyor. Gitmeden bakılmalı.",
       "ids": {
         "osm": "node/364696567",
@@ -32,7 +36,8 @@
         "NTV",
         "Greek City Times",
         "OpenStreetMap",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Daily News Hungary"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -43,6 +48,8 @@
       "kind": "muze",
       "lat": 36.21107,
       "lon": 36.1742,
+      "hook": "Mozaiğin yanında Helenistik dönemden İslam dönemine uzanan 340 eser bulunur.",
+      "priority": "vakit-varsa",
       "why": "Bir otel inşaatında 2010'da ortaya çıkan, 1.050 m²'lik tek parça 6. yüzyıl taban mozaiği yerinde sergilenir; mozaikteki dalgalanmalar 526 ve 528 depremlerinden kalmadır. Haziran 2024'te yeniden açıldı.",
       "fee": "ucretli",
       "museumCard": true,
@@ -63,6 +70,8 @@
       "kind": "cami",
       "lat": 36.20155,
       "lon": 36.16553,
+      "hook": "Anadolu'nun ilk camisi sayılır; kurtarılan taşları kullanılarak yeniden yapıldı.",
+      "priority": "vakit-varsa",
       "why": "Kurtuluş Caddesi'ndeki, Anadolu'nun ilk camisi sayılan yapı 2023 depreminde ağır yıkıldı. Vakıflar ile Konya Büyükşehir Belediyesi'nin çalışmasıyla kurtarılan taşlar kullanılarak yeniden yapıldı; 27 Aralık 2025'te ibadete açıldı.",
       "ids": {
         "osm": "way/102165117",
@@ -83,6 +92,8 @@
       "kind": "tarihi-alan",
       "lat": 36.20297,
       "lon": 36.16069,
+      "hook": "Depremde yıkılıp yeniden yapılan eski meclis binasının sahnesi Mayıs 2026'da açıldı.",
+      "priority": "vakit-varsa",
       "why": "1927 yapımı bina, 1939'da Türkiye'ye katılıma dek Hatay Devleti'nin meclisiydi. 2023 depreminde yıkıldı, kazıklı zemin üzerinde aslına göre yeniden yapıldı; Mayıs 2026'dan beri Devlet Tiyatroları sahnesi olarak kullanılıyor. İçinin gündüz gezilip gezilmediğine bakılmalı.",
       "sources": [
         "DHA",
@@ -99,6 +110,8 @@
       "kind": "tarihi-alan",
       "lat": 36.12242,
       "lon": 35.92854,
+      "hook": "Tünelin deniz ağzından 100 metre kadar ötede, merdivenle inilen mağarada 12 mezar var.",
+      "priority": "vakit-varsa",
       "why": "Seleukeia Pieria limanını dağ sellerinin getirdiği moloztan korumak için MS 69-81 arasında kayaya oyulan yaklaşık 1.380 m'lik tünel içinden yürünerek gezilir. Deniz çıkışına yakın Beşikli Mağara'da Roma dönemi kaya mezarları vardır.",
       "fee": "ucretli",
       "museumCard": true,
@@ -119,6 +132,8 @@
       "kind": "koy",
       "lat": 36.11472,
       "lon": 35.97528,
+      "hook": "Ağustos 2024'te kilisede üzüm kutsandı, yedi köyü anan yedi kazan harisa pişti.",
+      "priority": "meraklisina",
       "why": "Musa Dağı'nın eteğindeki köy, Türkiye'de kalan tek Ermeni köyü olarak bilinir; yaklaşık 100 kişi yaşar ve organik turunçgil üretir. 2023 depreminde taş evlerin çoğu ve kilise hasar gördü; köyün konuk evi Kasım 2026'da onarılıp açıldı. Kiliseye gitmeden bakılmalı.",
       "sources": [
         "Wikipedia (en)",
@@ -134,6 +149,8 @@
       "kind": "turbe",
       "lat": 36.08162,
       "lon": 35.9463,
+      "hook": "Hıdırellez'in, Hızır ile İlyas'ın buluştuğu gün olduğuna inanılır; burada dilek tutulur.",
+      "priority": "vakit-varsa",
       "why": "Samandağ kıyısındaki türbe, her yıl 5-6 Mayıs gecesi Hıdırellez'de binlerce kişiyi toplar; ziyaretçiler türbenin çevresinde dolaşıp dileklerini kâğıda yazarak suya bırakır.",
       "sources": [
         "DHA",
@@ -151,12 +168,24 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Tel kadayıfın arasına tuzsuz taze peynir girer; közde pişireni de vardır.",
+      "priority": "mutlaka",
       "description": "Tel kadayıf katlarının arasına tuzsuz taze Antakya peyniri konup tepside fırınlanır, sıcakken şerbetlenir; isteğe göre fıstıkla sunulur. 2008'den beri tescilli, 2023'ten beri AB'de de korunuyor.",
+      "ingredients": [
+        "Tel kadayıf",
+        "Tuzsuz taze Antakya peyniri",
+        "Tereyağı",
+        "Şerbet",
+        "Fıstık (isteğe bağlı)"
+      ],
+      "howEaten": "Sıcak yenir; yanına dondurma ya da kaymak koyan künefeciler vardır.",
+      "variants": "Künefecilerde peynirli, kaymaklı ve fıstıklı çeşitleri bulunur.",
       "registration": {
         "no": 101,
         "date": "2008-09-05",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Depremden sonra kimi künefeci Uzun Çarşı'nın geçici çarşısına, kimi Odabaşı ve Haraparası'na geçti; çarşı taşınmış olabilir, sorulmalı.",
       "badges": [
         "ab-tescil"
       ],
@@ -164,7 +193,8 @@
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "CNN Türk",
-        "yemek.com"
+        "yemek.com",
+        "Habertürk"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -174,16 +204,34 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Kahvaltıda da düğün sofrasında da yer alan, nohut ve tahinle yapılan bir meze.",
+      "priority": "vakit-varsa",
       "description": "Haşlanmış nohut tahin, sarımsak, limon ve tuzla pürüzsüz ezilir; üzerine zeytinyağı, kimyon ve pul biber, isteğe göre tereyağında kavrulmuş çam fıstığı konur. Soğuk ya da ılık yenir.",
+      "ingredients": [
+        "Haşlanmış nohut",
+        "Tahin",
+        "Zeytinyağı",
+        "Limon suyu",
+        "Sarımsak (isteğe bağlı)",
+        "Kimyon, pul biber, tuz"
+      ],
+      "whenEaten": "Kahvaltıda ve günün öteki öğünlerinde yenir; düğün, bayram ve davetlerde konuklara da sunulur.",
+      "howEaten": "Soğuk ya da ılık sunulur; üstüne isteğe göre maydanoz, domates, biber ve turşu konur.",
+      "variants": "Sade olanının yanında, eritilmiş tereyağında kızartılan çam fıstığıyla sunulanı da vardır.",
       "registration": {
         "no": 1582,
         "date": "2024-05-06",
+        "holder": "Hatay Valiliği",
+        "area": "Hatay ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Eylül 2024'te bir humusçu Antakya'daki Gastronomi Çarşısı'nda yeniden açıldı; bugün açık olup olmadığı sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Türk Patent tescil belgesi",
+        "Hatay Mahalli Haber"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -193,7 +241,18 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Et harcı tepsiye değil, yağlı kâğıda ince ince yayılır.",
+      "priority": "mutlaka",
       "description": "Dana döş eti maydanoz, sarımsak, kırmızı biber ve baharatla yoğrulur, yağlı kâğıt üzerine ince yuvarlaklar hâlinde yayılıp taş fırında kısa sürede pişirilir.",
+      "ingredients": [
+        "Dana döş eti",
+        "Maydanoz",
+        "Sarımsak",
+        "Kırmızı biber",
+        "Baharat"
+      ],
+      "howEaten": "Salça sosuyla, lavaş ya da pide eşliğinde sunulur.",
+      "variants": "Acılı ve acısız hazırlanır.",
       "registration": {
         "no": 523,
         "date": "2020-08-24",
@@ -203,7 +262,9 @@
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "CNN Türk",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Habertürk",
+        "Daily Sabah"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -213,17 +274,42 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Siirt'te kitel denen içli köfte, burada cevizli harçla doldurulup fırınlanır.",
+      "priority": "mutlaka",
       "description": "Bulgur ve kıymalı hamurun içine cevizli kıyma harcı konur; uzun sivri köfteler ya da tepside katlar hâlinde fırında pişirilir, kızartılmaz.",
+      "ingredients": [
+        "Köftelik bulgur",
+        "Az yağlı kıyma",
+        "Ceviz içi",
+        "Soğan, maydanoz",
+        "Zeytinyağı, un",
+        "Biber salçası, baharat, tuz"
+      ],
+      "origin": "İçli köftenin Antakya'daki adıdır; aynı yemeğe Siirt'te kitel, Mardin'de kitel raha denir.",
+      "howEaten": "Sıcak da soğuk da yenebilir; tepside pişeni dilimlenerek sunulur.",
+      "variants": "Uçları sivri, silindir biçimlisi ile iki hamur katının arasına harç konan tepsi işi vardır.",
       "registration": {
         "no": 1082,
         "date": "2022-04-18",
+        "holder": "İskenderun Ticaret ve Sanayi Odası",
+        "area": "Hatay ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "whereToBuy": [
+        {
+          "name": "HayatHatay 6 Şubat Kadın Kooperatifi",
+          "kind": "uretici",
+          "note": "hayathatay.com.tr'de satar; Aralık 2026'da stokta görünmüyordu."
+        }
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "goturkiye.com",
-        "YouTube: Ayaküstü Lezzetler"
+        "YouTube: Ayaküstü Lezzetler",
+        "Türk Patent tescil belgesi",
+        "İstiklal",
+        "HayatHatay"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -233,17 +319,35 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Hamuru tahta kalıpla basılır; mahlep, karanfil ve damla sakızı kokar.",
+      "priority": "vakit-varsa",
       "description": "Tarçın, yenibahar, karanfil, mahlep ve damla sakızıyla kokulandırılan hamurdan tahta kalıplarla basılan kurabiye; sade, hurmalı ve cevizli çeşitleri vardır.",
+      "ingredients": [
+        "Un",
+        "Tereyağı ya da margarin",
+        "Şeker",
+        "Süt, su, sıvı yağ",
+        "Kömbe baharatı, kabartma tozu",
+        "Susam; hurma ya da ceviz"
+      ],
+      "origin": "Başlangıçta yalnızca bayramlar ve özel günler için yapılırdı; istek artınca günlük üretime geçildi.",
+      "whenEaten": "Bayramlarda ve özel günlerde yapılır; günlük olarak da üretilir.",
+      "howEaten": "Çoğu kez çayın yanında yenir.",
+      "variants": "Sade, hurmalı ve cevizli çeşitleri tescil belgesindedir; fıstıklısı da yapılır.",
       "registration": {
         "no": 1173,
         "date": "2022-07-23",
+        "holder": "Hatay Esnaf ve Sanatkârları Odaları Birliği",
+        "area": "Hatay ili.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "Hürriyet Daily News",
-        "YouTube: Ayaküstü Lezzetler"
+        "YouTube: Ayaküstü Lezzetler",
+        "Türk Patent tescil belgesi",
+        "Cumhuriyet"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -253,16 +357,39 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Tuz ve kimyonla yenir; kahvaltıda da akşam çayının yanında da sofraya gelir.",
+      "priority": "vakit-varsa",
       "description": "Yalnızca bir yüzü ıslatılmış susama bandırılan, yaklaşık 20 cm çapında ince halka simit; odun ateşli taş fırında birkaç dakikada pişer, sıcakken tuzlu kimyona batırılarak yenir.",
+      "ingredients": [
+        "Ekmeklik un",
+        "Taze maya",
+        "Su",
+        "Karbonat",
+        "Susam"
+      ],
+      "whenEaten": "Kahvaltıda, gün içindeki öğünlerde ve akşam çayının yanında yenir.",
+      "howEaten": "Taş fırından çıkınca sıcak sunulur; isteyen tuz ve kimyon karışımına batırır.",
       "registration": {
         "no": 1646,
         "date": "2024-10-03",
+        "holder": "Hatay Valiliği",
+        "area": "Hatay ili.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "whereToBuy": [
+        {
+          "name": "Uzun Çarşı'nın geçici çarşısı (Palladium AVM yanı)",
+          "kind": "carsi-pazar",
+          "district": "Antakya",
+          "note": "Ağustos 2025'te bir simitçi buradaydı; çarşı taşınmış olabilir."
+        }
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "YouTube: Ayaküstü Lezzetler"
+        "YouTube: Ayaküstü Lezzetler",
+        "Türk Patent tescil belgesi",
+        "Son Dakika Hatay"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -272,17 +399,33 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Toprak kapta, odun ateşinde 35-40 dakika pişer; sıcak pideyle sunulur.",
+      "priority": "vakit-varsa",
       "description": "İri doğranmış kuzu eti domates, biber, soğan ve sarımsakla toprak güvece dizilir, kuyruk yağı gezdirilip taş fırında pişirilir. Adını Belen geçidinden alır.",
+      "ingredients": [
+        "Kuzu eti",
+        "Kuyruk yağı",
+        "Domates",
+        "Kapya ve acı köy biberi",
+        "Soğan, sarımsak",
+        "Köy salçası, baharat, tuz"
+      ],
+      "origin": "Bir etçi, yemeğin Belen'de yüz yılı aşkın süredir yendiğini söyler. Kanuni Sultan Süleyman'ın kervansarayında ikram edildiği de anlatılır.",
+      "howEaten": "Sıcak pideyle sunulur.",
+      "variants": "Tereyağı ve kekik eklenip 200 derecelik fırında pişirileni de vardır.",
       "registration": {
         "no": 1645,
         "date": "2024-10-03",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "Cumhuriyet",
-        "YouTube: Ayaküstü Lezzetler"
+        "YouTube: Ayaküstü Lezzetler",
+        "CNN Türk",
+        "Habertürk"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -292,16 +435,40 @@
       "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Tescil belgesine göre başka yerde yetişince biçimi ve acılığı aynı kalmaz.",
+      "priority": "vakit-varsa",
       "description": "Samandağ'da yetişen 17-20 cm boyunda uzun, sivri ve çok acı biber; yeşilken de olgunlaşıp kızardığında da hasat edilir. Hasadı yazın sıcak günlerde yapılır.",
+      "origin": "Samandağ'da uzun yıllardır yetiştirilen yerel bir biberdir. Belge, acılığını ve biçimini yörenin iklimine, kumlu toprağına ve güneşine bağlar.",
+      "variants": "Reçeli de yapılır; Samandağ Kadın Kooperatifi'ninki Aşk Reçeli adıyla tescillidir.",
+      "months": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
       "registration": {
         "no": 887,
         "date": "2021-09-13",
+        "holder": "Antakya Ticaret ve Sanayi Odası",
+        "area": "Hatay ili Samandağ ilçesi.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "whereToBuy": [
+        {
+          "name": "Samandağ Kadın Kooperatifi",
+          "kind": "uretici",
+          "district": "Samandağ",
+          "note": "Biberin reçelini yapar; satış için önceden sorulmalı."
+        }
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "NTV"
+        "NTV",
+        "Türk Patent tescil belgesi",
+        "Para Dergisi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -311,16 +478,23 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Olgunlaşması ekim ortasında başlar, hasadı kasıma kalır.",
+      "priority": "vakit-varsa",
       "description": "Erzin, Dörtyol ve Payas'ta yetiştirilen Satsuma türü Owari çeşidi mandalina; orta iri, basık meyveleri ekim ortasında olgunlaşmaya başlar, kasımda toplanır.",
+      "months": [
+        11
+      ],
       "registration": {
         "no": 468,
         "date": "2019-10-31",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Türk Patent tescil belgesi",
-        "İstiklal"
+        "İstiklal",
+        "Antakya Gazetesi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -330,16 +504,40 @@
       "category": "peynir",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Dağlardan toplanan yabani kekikle yoğrulur, tazeyken kahvaltıda yenir.",
+      "priority": "vakit-varsa",
       "description": "Çökeleğin tuz, biber salçası, zahter, kimyon ve acı biberle yoğrulup el ya da kalıpla koni biçiminde şekillendirilmesi, sonra gölgede birkaç gün kurutulmasıyla yapılır.",
+      "ingredients": [
+        "Çökelek",
+        "Yabani kekik (zahter)",
+        "Biber salçası",
+        "Tuz",
+        "Baharat, sarımsak (istenirse)"
+      ],
+      "origin": "Çökeleği, ekşimiş inek sütünden ya da yayık altı ayranından elde edilir.",
+      "whenEaten": "Genellikle kahvaltıda, tazeyken yenir.",
+      "howEaten": "Meze olarak, salatada ve sandviçte de kullanılır; tek başına da yenir.",
+      "variants": "Baharatsız sade sürk ve zeytinyağlı sürk de satışa sunulur.",
       "registration": {
         "no": 330,
         "date": "2018-02-26",
+        "holder": "Antakya Ticaret ve Sanayi Odası",
+        "area": "Hatay ili.",
         "group": "Peynirler"
       },
+      "whereToBuy": [
+        {
+          "name": "Antakya Şubat Kadınları Kooperatifi",
+          "kind": "uretici",
+          "note": "hayathatay.com.tr'de satar; Aralık 2026'da stokta görünmüyordu."
+        }
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "YouTube: Hatay Sandık İçi"
+        "YouTube: Hatay Sandık İçi",
+        "Türk Patent tescil belgesi",
+        "HayatHatay"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -349,7 +547,17 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Zeytinyağıyla açılan hamurun üstündeki kıyma nar ekşisiyle karılır.",
+      "priority": "vakit-varsa",
       "description": "Zeytinyağıyla açılan mayalı hamurun üstüne salça, pul biber ve nar ekşisiyle karılmış kıyma yayılıp taş fırında pişirilir; ramazanda iftar sofralarında yaygındır. Kasım 2025'te AB tescili de aldı.",
+      "ingredients": [
+        "Mayalı hamur",
+        "Zeytinyağı",
+        "Kıyma",
+        "Salça, pul biber",
+        "Nar ekşisi"
+      ],
+      "whenEaten": "Ramazanda iftar sofralarında yaygındır.",
       "registration": {
         "no": 1053,
         "date": "2022-03-23",
@@ -372,18 +580,100 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Közlenmiş kırmızı biberi ceviz, tahin ve nar ekşisiyle birleştiren koyu bir ezme.",
+      "priority": "vakit-varsa",
       "description": "Közlenip ezilen kırmızı biber; ceviz, tahin, ekmek içi, zeytinyağı, nar ekşisi ve baharatla koyu bir kıvama getirilir. Üstüne ceviz ve zeytinyağı konarak serin sunulur.",
+      "ingredients": [
+        "Kırmızı biber",
+        "Ceviz",
+        "Tahin",
+        "Ekmek içi",
+        "Zeytinyağı, nar ekşisi",
+        "Kimyon, pul biber, tuz"
+      ],
+      "howEaten": "Üstüne zeytinyağı gezdirilir; nar ekşisi damağa göre artırılabilir.",
       "registration": {
         "no": 1584,
         "date": "2024-05-06",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "YouTube: Hatay Sandık İçi"
+        "YouTube: Hatay Sandık İçi",
+        "Antakya Bakkalı"
       ],
       "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "31-antakya-kahvesi",
+      "name": "Antakya Kahvesi",
+      "category": "icecek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "hook": "Küçük fincanda değil, ince belli çay bardağında gelen koyu bir kahve.",
+      "priority": "vakit-varsa",
+      "description": "Çifte kavrulmuş, koyu renkli ve yoğun kokulu kahve. Halk arasında süvari adıyla da bilinir; Türk kahvesinden bardakta sunulmasıyla ayrılır. Kasım 2026'da tescillendi.",
+      "ingredients": [
+        "Çifte kavrulmuş kahve"
+      ],
+      "whenEaten": "Sohbetlere eşlik eder; konukseverliğin bir parçası sayılır.",
+      "howEaten": "Sade, koyu ve kaynatılarak içilir.",
+      "registration": {
+        "no": 1913,
+        "date": "2026-11-05",
+        "group": "Alkolsüz içecekler"
+      },
+      "whereToBuy": [
+        {
+          "name": "Antakya Tatları Kadın Kooperatifi",
+          "kind": "uretici",
+          "note": "hayathatay.com.tr'de satar; Aralık 2026'da stokta görünmüyordu."
+        }
+      ],
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Söz Gazetesi",
+        "Antakya Gazetesi",
+        "HayatHatay",
+        "DHA"
+      ],
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "31-hatay-tuzlu-yogurt-corbasi",
+      "name": "Hatay Tuzlu Yoğurt Çorbası",
+      "category": "corba",
+      "registered": true,
+      "registrationType": "mahreç",
+      "hook": "Kendisi de tescilli olan Antakya tuzlu yoğurduyla yapılır, naneyle biter.",
+      "priority": "vakit-varsa",
+      "description": "Pirinç suda kaynatılır, tuzlu yoğurt doğrudan bu kaynayan suya katılıp eritilir, sonra tereyağı eklenir. Pişmesi 30-40 dakika sürer; üstüne yağda ısıtılmış kuru nane dökülür.",
+      "ingredients": [
+        "Pirinç",
+        "Antakya tuzlu yoğurdu",
+        "Su",
+        "Tereyağı",
+        "Sıvı yağ",
+        "Kuru nane"
+      ],
+      "howEaten": "Kâselere alınır; kuru nane yağda ısıtılıp üstüne gezdirilir.",
+      "registration": {
+        "no": 1677,
+        "date": "2024-12-23",
+        "holder": "Hatay Valiliği",
+        "area": "Hatay ili.",
+        "group": "Yemekler ve çorbalar"
+      },
+      "howToFind": "Tuzlu yoğurdu HayatHatay sitesinde yer alır. Satıldığı bir yer kaynaklarda bulunamadı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Türk Patent tescil belgesi",
+        "Küre Ansiklopedi",
+        "HayatHatay"
+      ],
+      "verifiedOn": "2026-12-25"
     }
   ],
   "venues": [
@@ -394,14 +684,15 @@
       "address": "Odabaşı Mahallesi, Akasya Sokak",
       "lat": 36.22996,
       "lon": 36.16659,
+      "role": "yeme-icme",
+      "hook": "Antakya yemeklerini tek yerde tatmak için gidilir.",
       "foods": [
         "31-antakya-kunefesi",
         "31-hatay-kaytaz-boregi",
         "31-hatay-kombesi",
-        "31-antakya-kagit-kebabi",
-        "31-hatay-humusu"
+        "31-antakya-kagit-kebabi"
       ],
-      "why": "Depremde dükkânı yıkılan lokantacılar için Eylül 2024'te eski Antakya mimarisine göre kurulan 18 lokantalı çarşı; künefe, humus, kaytaz böreği ve kömbe bir arada bulunur. 2025-2026'da da lezzet rehberlerinin ilk durağı.",
+      "why": "Depremde dükkânı yıkılan lokantacılar için Eylül 2024'te eski Antakya mimarisine göre kurulan 18 lokantalı çarşı; künefe, kaytaz böreği, kömbe ve kağıt kebabı bir arada bulunur. Gitmeden bakılmalı.",
       "ids": {
         "osm": "node/13817189495"
       },
@@ -411,7 +702,8 @@
         "DHA",
         "YouTube: Oğuz Yenihayat",
         "YouTube: Ayaküstü Lezzetler",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Daily Sabah"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -422,6 +714,8 @@
       "address": "Odabaşı Mahallesi, Akasya Sokak, Gastronomi Çarşısı No:11",
       "lat": 36.22958,
       "lon": 36.1675,
+      "role": "yeme-icme",
+      "hook": "Künefe közde pişer; dükkân depremden sonra yeni çarşıda yeniden açıldı.",
       "foods": [
         "31-antakya-kunefesi"
       ],
@@ -436,6 +730,53 @@
         "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-14"
+    }
+  ],
+  "buys": [
+    {
+      "id": "31-hatay-ipegi",
+      "name": "Hatay İpeği",
+      "kind": "el-sanati",
+      "hook": "İpliği mancılık denen düzenekte elle çekilir; dört türünden üçü el tezgâhında dokunur.",
+      "description": "Şal, gömleklik ve elbiselik olarak dokunan ipek. Beyaz kozadan beyaz, lekeli kozadan esmer iplik çıkar; dokunan kumaş kül suyu ve defne sabunuyla kaynatılıp durulanır.",
+      "registration": {
+        "no": 248,
+        "date": "2017-11-30",
+        "holder": "Hatay Büyükşehir Belediyesi",
+        "area": "Hatay ili sınırları."
+      },
+      "whereToBuy": [
+        {
+          "name": "Hatay Kültür ve Sanat Çarşısı",
+          "kind": "carsi-pazar",
+          "district": "Defne",
+          "note": "82 atölyeli çarşıda ipek dokuma da var (Şubat 2025); satış sorulmalı."
+        }
+      ],
+      "sources": [
+        "Türk Patent tescil belgesi",
+        "Daily Sabah",
+        "NTV"
+      ],
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "31-samandag-neyi",
+      "name": "Samandağ Ney-i",
+      "kind": "el-sanati",
+      "hook": "Kamışı, Asi deltasını kapsayan 7 kilometrelik kıyı şeridinde yetişir.",
+      "description": "Samandağ kıyısının kamışından yapılan dokuz boğumlu üflemeli çalgı; altı deliği önde, biri arkadadır. Kamış, Çevlik plajı ile Meydan köyü arasında, kıyıdan 500 metre içeriye uzanan alanda yetişir.",
+      "registration": {
+        "no": 605,
+        "date": "2020-11-23",
+        "holder": "Antakya Ticaret ve Sanayi Odası",
+        "area": "Hatay ili Samandağ ilçesi."
+      },
+      "sources": [
+        "Hatay Ticaret ve Sanayi Odası",
+        "Söz Gazetesi"
+      ],
+      "verifiedOn": "2026-12-25"
     }
   ]
 }
