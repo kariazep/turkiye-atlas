@@ -1,8 +1,10 @@
 {
   "schemaVersion": 2,
   "province": 45,
-  "updatedOn": "2026-12-24",
-  "contentLevel": 1,
+  "updatedOn": "2026-12-25",
+  "contentLevel": 2,
+  "tagline": "Lidya'nın başkenti, genç yanardağları, şehzade camileri ve mesir macunuyla bilinir.",
+  "intro": "Manisa, Spil Dağı'nın eteğinden Kula'nın yanardağlarına uzanır. Kentte Osmanlı şehzadelik döneminin camileri, Spil'in yamacında Ağlayan Kaya ve Taş Suret görülür. Salihli'deki Sardes ile Bin Tepe tümülüsleri UNESCO Dünya Mirası Listesi'ndedir; Kula'da lav akıntıları, peribacaları ve eski evler vardır. Akhisar'daki Thyateira ile Alaşehir'deki Philadelphia, Vahiy kitabındaki yedi kilise kentindendir. Sofrada Manisa kebabı, odun köfte, Akhisar köftesi, taban simidi ve Kırkağaç kavunu öne çıkar.",
   "whenToGo": "Nisan, mayıs ve ekim gezmek için ılımandır. Haziran, temmuz, ağustos ve eylül sıcak geçer.",
   "bestMonths": [
     4,
@@ -20,6 +22,8 @@
       "kind": "tarihi-alan",
       "lat": 38.48831,
       "lon": 28.04029,
+      "hook": "Kazı sürüyor: 2026'da sütunlu caddede 2,2 metrelik bir erkek heykeli bulundu.",
+      "priority": "mutlaka",
       "why": "Sart köyündeki Lidya başkenti, ilk sikkelerin basıldığı yer olarak anılır. Hamam-gymnasium yapısı, yaklaşık 120 m uzunluğundaki sinagog ve Bizans dükkânları gezilebilir; kent 2025'te Bin Tepe ile birlikte UNESCO Dünya Mirası Listesi'ne girdi.",
       "fee": "ucretli",
       "museumCard": true,
@@ -35,7 +39,8 @@
         "OpenStreetMap",
         "YouTube: Alp Yollarda",
         "DÖSİMM Müze ve Ören Yeri Ücretleri",
-        "Kula-Salihli Jeoparkı"
+        "Kula-Salihli Jeoparkı",
+        "NTV"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -46,6 +51,8 @@
       "kind": "tarihi-alan",
       "lat": 38.47986,
       "lon": 28.03128,
+      "hook": "İki sütunu antikçağdan bugüne hiç devrilmeden geldi.",
+      "priority": "vakit-varsa",
       "why": "Yapımına MÖ 3. yüzyılda başlanan, Roma döneminde sürdürülüp hiç tamamlanmayan dev tapınağın antikçağdan beri ayakta duran iki sütunu görülür. Doğu ucuna 5. yüzyılda küçük bir kilise eklendi.",
       "fee": "ucretli",
       "museumCard": true,
@@ -69,6 +76,8 @@
       "kind": "tarihi-alan",
       "lat": 38.57694,
       "lon": 27.99333,
+      "hook": "Yüzü aşkın mezar tepesi arasında dünyanın en büyüğü olarak anılan höyük de vardır.",
+      "priority": "meraklisina",
       "why": "Sardes'in kuzeyindeki Lidya kraliyet mezarlığında yüzü aşkın tümülüs uzanır; dünyanın en büyük tümülüsü olarak anılan höyük de bu alandadır. Sardes ile birlikte 2025'te UNESCO Dünya Mirası Listesi'ne alındı.",
       "badges": [
         "jeopark"
@@ -90,6 +99,8 @@
       "kind": "doga",
       "lat": 38.56263,
       "lon": 27.46407,
+      "hook": "Şubatta kardelen, mayısta lale, mayıs sonuyla haziran başında şakayık açar.",
+      "priority": "mutlaka",
       "why": "Manisa'ya yaklaşık 24 km uzaklıktaki 1.513 m'lik dağ milli park olarak korunur. Atalanı'nda kamp alanı, bungalovlar ve yılkı atları vardır; yamaçlarında yetişen Manisa lalesi ünlüdür, kışın karlı manzarası için de gidilir.",
       "ids": {
         "osm": "way/126623874",
@@ -101,7 +112,8 @@
         "Wikipedia (en)",
         "Wikidata",
         "OpenStreetMap",
-        "goturkiye.com"
+        "goturkiye.com",
+        "İstiklal"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -112,12 +124,15 @@
       "kind": "doga",
       "lat": 38.60538,
       "lon": 27.42391,
+      "hook": "Üstünden süzülen damlalar, insan yüzünü andıran kayayı ağlıyormuş gibi gösterir.",
+      "priority": "vakit-varsa",
       "why": "Spil Dağı'nın şehre bakan eteğindeki doğal kaya oluşumu; Yunan söylencesinde Apollon ile Artemis'in 14 çocuğunu öldürdüğü Niobe'nin yasından taşa dönüşmüş hâli olarak anılır.",
       "sources": [
         "Wikipedia (en)",
         "Kültür ve Turizm Bakanlığı",
         "Yeni Asır",
-        "Wikidata"
+        "Wikidata",
+        "Küre Ansiklopedi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -128,6 +143,8 @@
       "kind": "tarihi-alan",
       "lat": 38.59757,
       "lon": 27.5003,
+      "hook": "Hitit çağına bağlanan oturan figür, Kybele heykeli diye de anlatılır.",
+      "priority": "meraklisina",
       "why": "Akpınar'da, Spil'in granit yamacında yaklaşık 100 m yükseklikteki nişe oyulmuş, 6 metreyi aşan oturan figür. Yanındaki Luvi hiyeroglifleri onu Hitit dönemine bağlar; Pausanias figürü Kybele heykeli olarak anmıştı.",
       "sources": [
         "Wikipedia (en)",
@@ -144,6 +161,8 @@
       "kind": "cami",
       "lat": 38.60985,
       "lon": 27.429,
+      "hook": "İki kanatlı kapısı fildişi ve sedef kakmalıdır, minberi mermerdendir.",
+      "priority": "vakit-varsa",
       "why": "III. Murat'ın Manisa'daki şehzadeliğinde başlatılan, tasarımı Mimar Sinan'a atfedilen cami 1580'lerde tamamlandı. Mihrap duvarı İznik çinileriyle kaplıdır; külliyede medrese, imaret ve kütüphane de bulunur.",
       "ids": {
         "osm": "way/327748816",
@@ -154,7 +173,8 @@
         "Kültür Envanteri",
         "Wikipedia (en)",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Ensonhaber (AA)"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -165,7 +185,9 @@
       "kind": "cami",
       "lat": 38.61082,
       "lon": 27.42724,
-      "why": "Kanuni'nin annesi Hafsa Sultan adına 1522'de tamamlanan külliyenin camisi. Her yıl Nevruz'da Mesir Macunu Festivali'nde çatısından halka mesir saçılır; festival 2012'de UNESCO'nun somut olmayan miras listesine girdi.",
+      "hook": "Nisan 2026'daki törende cami ve çevresindeki 44 noktadan halka 10 ton mesir saçıldı.",
+      "priority": "vakit-varsa",
+      "why": "Kanuni'nin annesi Hafsa Sultan adına 1522'de tamamlanan külliyenin camisi. Her bahar Mesir Macunu Festivali'nde çatısından halka mesir saçılır; festival 2012'de UNESCO'nun somut olmayan miras listesine girdi.",
       "ids": {
         "osm": "relation/5910974",
         "wikidata": "Q7636705"
@@ -176,7 +198,8 @@
         "AB Türkiye Delegasyonu",
         "Wikidata",
         "OpenStreetMap",
-        "YouTube: Milliyiyici"
+        "YouTube: Milliyiyici",
+        "Yeni Asır"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -187,6 +210,8 @@
       "kind": "cami",
       "lat": 38.60813,
       "lon": 27.4301,
+      "hook": "Oymalı ahşap minberinin ustasının Bursa Ulu Camii'ninkini de yaptığı anlatılır.",
+      "priority": "vakit-varsa",
       "why": "Saruhanoğlu İshak Çelebi'nin 14. yüzyılda Spil'in kuzey yamacında, şehre bakan noktada yaptırdığı külliye; cami, medrese ve türbeden oluşur. Bazı sütun başlıkları ve duvar taşları eski yapılardan alınmıştır, minare kaidesi sırlı çinilerle süslüdür.",
       "ids": {
         "osm": "relation/15541637",
@@ -196,7 +221,8 @@
         "Archnet",
         "Kültür ve Turizm Bakanlığı",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "İstiklal"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -207,6 +233,8 @@
       "kind": "muze",
       "lat": 38.61485,
       "lon": 27.40106,
+      "hook": "Bir yanardağın yakınında taşlaşmış insan ayak izi burada sergilenir.",
+      "priority": "vakit-varsa",
       "why": "Muradiye Külliyesi'ndeki eski yerinden taşınan müze Mayıs 2025'te Yunusemre'deki yeni binasında açıldı. 1.700'ü aşkın eser arasında Çakallar Yanardağı yakınında bulunan taşlaşmış insan ayak izi, Lidya kartal kabartmaları ve 2,6 m'lik Hestia heykeli var.",
       "fee": "ucretli",
       "museumCard": true,
@@ -230,7 +258,9 @@
       "kind": "doga",
       "lat": 38.6204,
       "lon": 28.43085,
-      "why": "80 dolayında cüruf konisi ve lav akıntılarıyla 2013'ten beri Türkiye'nin tek UNESCO Global Jeoparkı. Kalbi sayılan Divlit, yaklaşık 10.000 yaşındaki konisi, lav tünelleri ve hendekleriyle ülkenin en genç volkanik alanlarındandır.",
+      "hook": "Volkan parkında ahşap köprülü 2,7 km'lik yol var; koni çevresinden 170 m yüksek.",
+      "priority": "mutlaka",
+      "why": "80 dolayında cüruf konisi ve lav akıntılarıyla Türkiye'nin ilk UNESCO Global Jeoparkı; UNESCO'ya göre 2015'te ilan edildi. Kalbi sayılan Divlit, konisi, lav tünelleri ve hendekleriyle ülkenin en genç volkanik alanlarındandır; son püskürme evresi 30.000-2.600 yıl öncesine konur.",
       "badges": [
         "jeopark"
       ],
@@ -242,7 +272,7 @@
         "UNESCO",
         "Kula-Salihli Jeoparkı"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "45-kula-peribacalari",
@@ -251,6 +281,8 @@
       "kind": "doga",
       "lat": 38.60749,
       "lon": 28.80938,
+      "hook": "Sert şapkalı kaya sütunlarına seyir terasından bakılır.",
+      "priority": "vakit-varsa",
       "why": "Kula'ya yaklaşık 16 km uzaklıktaki Burgaz mevkiinde, eski bir göl tabanındaki tortuların rüzgâr ve suyla aşınmasından doğan, sert şapkalı kaya sütunları. 2012'de tabiat anıtı ilan edildi; jeoparkın parçasıdır ve seyir terası vardır.",
       "badges": [
         "jeopark"
@@ -269,9 +301,11 @@
       "id": "45-kula-tarihi-evleri",
       "name": "Kula Tarihi Evleri",
       "district": "Kula",
-      "kind": "tarihi-alan",
+      "kind": "koy",
       "lat": 38.54583,
       "lon": 28.64944,
+      "hook": "Bazı evlerin yapım tarihi, bezemeli alınlığında okunur.",
+      "priority": "vakit-varsa",
       "why": "Kentsel sit alanındaki geleneksel evler çoğunlukla iki katlıdır: altı taş, üstü ahşap çatkılı, avlulu ve çıkmalı. Bazılarının bezemeli alınlığında yapım tarihi yazılıdır.",
       "badges": [
         "jeopark"
@@ -292,6 +326,8 @@
       "kind": "tarihi-alan",
       "lat": 38.92002,
       "lon": 27.83611,
+      "hook": "Sütun kaide ve başlıkları MS 2. yüzyıldandır; bugünkü ilçe bu kentin üstüne kuruludur.",
+      "priority": "meraklisina",
       "why": "Akhisar'ın merkezindeki ören yerinde Bizans bazilikası ve sütunlu cadde kalıntıları görülür. Kent, Vahiy kitabında adı geçen yedi kiliseden biridir; Roma döneminde boyacılık ve mor kumaş ticaretiyle tanınırdı.",
       "fee": "ucretli",
       "museumCard": true,
@@ -299,7 +335,8 @@
         "Wikipedia (en)",
         "Kültür ve Turizm Bakanlığı",
         "Wikidata",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Küre Ansiklopedi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -310,16 +347,44 @@
       "kind": "kilise",
       "lat": 38.34931,
       "lon": 28.51731,
-      "why": "Alaşehir'in ortasında, 600 yılı dolaylarına tarihlenen kubbeli St. Jean bazilikasından kalan duvar ayakları antik Philadelphia'nın başlıca kalıntısıdır. Kent, Vahiy kitabındaki yedi kiliseden biri olarak anılır. Gitmeden ziyarete açık olup olmadığına bakılmalı.",
+      "hook": "Üç anıtsal ayağı ayaktadır; yapımında antik sütun parçaları da kullanıldı.",
+      "priority": "meraklisina",
+      "why": "Alaşehir'in ortasında, 600 yılı dolaylarına tarihlenen kubbeli St. Jean bazilikasından kalan duvar ayakları antik Philadelphia'nın başlıca kalıntısıdır. Kent, Vahiy kitabındaki yedi kiliseden biri olarak anılır.",
       "fee": "ucretsiz",
       "sources": [
         "Wikipedia (en)",
         "Kültür ve Turizm Bakanlığı",
         "goturkiye.com",
         "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "45-akhisar-muzesi",
+      "name": "Akhisar Müzesi",
+      "district": "Akhisar",
+      "kind": "muze",
+      "lat": 38.9202925,
+      "lon": 27.8372582,
+      "hook": "Gökçeler tümülüsünden çıkan altın koyun ve gümüş kaplar burada sergilenir.",
+      "priority": "vakit-varsa",
+      "why": "Uzun yıllar okul olan 1932 yapımı bina, 2012'de müze olarak açıldı. Arkeoloji bölümünde Yortan kapları ve Thyateira sikkeleri, etnografya bölümünde giysiler ve halıcılık görülür; arasta bölümü tütüncülüğü ve keçeciliği canlandırır.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "way/1411083878",
+        "wikidata": "Q28136615"
+      },
+      "sources": [
+        "turkishmuseums.com",
+        "Yeni Bakış Haber",
+        "OpenStreetMap",
+        "Wikidata",
         "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     }
   ],
   "foods": [
@@ -329,12 +394,33 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "41 çeşit bitki ve baharat, şekerle pişirilip çubuk ya da kavanoz macununa dönüşür.",
+      "priority": "mutlaka",
       "description": "Şeker ve sitrik asitle pişirilen hamura 41 çeşit baharat ve bitkinin elle işlenmesiyle yapılan macun; çubuk biçiminde ya da kavanozda akışkan olarak satılır. Hafsa Sultan söylencesiyle anılır; AB'de de coğrafi işaretle korunur.",
+      "ingredients": [
+        "Şeker",
+        "Su",
+        "Sitrik asit",
+        "41 çeşit bitki ve baharat"
+      ],
+      "origin": "Anlatılır ki Hafsa Sultan Manisa'da hastalanınca Merkez Efendi bitki ve baharatlardan bir macun hazırlar. Sultan iyileşir, macunun hastalara da verilmesini ister; istek artınca macun kâğıda sarılıp Sultan Camii'nden halka saçılır.",
+      "whenEaten": "Bahardaki şenlikte Sultan Camii'nden halka saçılır; 2026'daki tören nisan sonundaydı.",
+      "variants": "Katısı ambalajlı çubuk olarak, glikoz şurubu da giren sıvısı cam kavanozda satılır.",
       "registration": {
         "no": 334,
         "date": "2018-03-21",
+        "holder": "Manisa'yı Mesir'i Tanıtma ve Turizm Derneği",
+        "area": "Manisa ili.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "whereToBuy": [
+        {
+          "name": "Manisa'yı Mesir'i Tanıtma ve Turizm Derneği",
+          "kind": "uretici",
+          "note": "2020 haberine göre üreticidir; satış için önceden sorulmalı."
+        }
+      ],
+      "howToFind": "2024 tarihli bir rehbere göre Manisa çarşısındaki birçok dükkânda satılır.",
       "badges": [
         "ab-tescil"
       ],
@@ -342,7 +428,10 @@
         "Türk Patent Coğrafi İşaretler Portalı",
         "AB Türkiye Delegasyonu",
         "goturkiye.com",
-        "YouTube: Milliyiyici"
+        "YouTube: Milliyiyici",
+        "Milliyet",
+        "Yeni Asır",
+        "oggusto"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -352,7 +441,22 @@
       "category": "yemek",
       "registered": false,
       "registrationType": null,
+      "hook": "Ekmeksiz, yumurtasız ince şiş köfte; altındaki pide etin suyunu ve tereyağını çeker.",
+      "priority": "mutlaka",
       "description": "Dana ve kuzu kıymasının şişe sarılıp meşe kömüründe pişirilmesi, aynı ateşte ısıtılan pide dilimlerinin üstüne konup kızgın tereyağı ve sumakla sunulmasıyla yapılır; yanında közlenmiş domates, biber, soğan salatası ve isteğe göre yoğurt gelir.",
+      "ingredients": [
+        "Dana kıyma",
+        "Kuzu kıyma",
+        "Pide",
+        "Tereyağı",
+        "Sumak",
+        "Tuz"
+      ],
+      "origin": "2021 tarihli bir haber geçmişini yaklaşık 100 yıl önceye götürür. Kebapçı Ali'nin ustası tarifi dedesinden ve babasından devraldığını, dedesinin kalfa ve çıraklarının da kendi dükkânlarında sürdürdüğünü anlatır.",
+      "whenEaten": "Öğlen 11.00-14.00 arası önerilir; 2021 tarihli bir habere göre ramazanda iftar sofralarında da aranır.",
+      "howEaten": "Pide dilimlerinin üstünde soğan salatası, közlenmiş domates ve biberle, ayran eşliğinde yenir.",
+      "variants": "Sade ya da yoğurtlu yenir; soslu sunan kebapçı da vardır.",
+      "howToFind": "Bir yemek rehberinin Manisa merkezde andığı sekiz kebapçının altısı Şehzadeler'de, Anafartalar Mahallesi'ndedir.",
       "sources": [
         "yemek.com",
         "NTV",
@@ -367,17 +471,32 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Nohut mayasıyla kabarır, meşe odunlu taş fırında pişer; geç bayatlar.",
+      "priority": "vakit-varsa",
       "description": "Nohut mayasıyla mayalanan hamurdan yapılan yassı, ortası çizgili simit; kısa süre kaynar suya batırılıp pekmezli susama bulanır ve taş fırında pişirilir. Ramazan'da sahur için çok aranır.",
+      "ingredients": [
+        "Ekmeklik buğday unu",
+        "Su",
+        "Tuzlu nohut mayası",
+        "Sultaniye üzümü pekmezi",
+        "Susam"
+      ],
+      "origin": "Adı yassı biçiminden gelir. Tescil belgesine göre mayanın nohudu da pekmezin Sultaniye üzümü de Manisa'da yetişmelidir; ustalık babadan oğula, ustadan çırağa geçer.",
+      "whenEaten": "Ramazanda sahurda yenir; uzun süre tok tuttuğu söylenir.",
       "registration": {
         "no": 349,
         "date": "2018-05-07",
+        "holder": "MSD Koza Eğitim Öğretim Gıda Turizm … Sanayi ve Ticaret Ltd. Şti.",
+        "area": "Manisa ili.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "CNN Türk",
-        "Gazete Vatan"
+        "Gazete Vatan",
+        "NTV (İHA)"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -387,17 +506,33 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Harcına yalnızca soğan ve tuz girer; tanesi 15-17 gramdır, porsiyonda altı tane olur.",
+      "priority": "vakit-varsa",
       "description": "Yalnızca dana etinin soğan ve tuzla çekilip saatlerce dinlendirilmesiyle yapılan, üstünde parmak izleri bırakılan küçük uzunca köfte; alevsiz kömür ateşinde pişirilip tereyağlı pide üzerinde közlenmiş biber ve domatesle sunulur.",
+      "ingredients": [
+        "Dana eti",
+        "Kuru soğan",
+        "Tuz",
+        "Pide",
+        "Tereyağı"
+      ],
+      "howEaten": "Tereyağı ve suyla ıslatılmış pidenin üstünde; roka, maydanoz, soğan, pişmiş biber ve domatesle yenir.",
       "registration": {
         "no": 322,
         "date": "2018-01-09",
+        "holder": "Akhisar Ticaret ve Sanayi Odası",
+        "area": "Manisa'nın Akhisar ilçesi.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "İlçedeki köftecilerde yenir; son iki yılın kaynaklarıyla doğrulanan bir dükkân adı bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "YouTube: Oğuz Yenihayat",
-        "YouTube: Milliyiyici"
+        "YouTube: Milliyiyici",
+        "CNN Türk",
+        "oggusto",
+        "Yeni Asır"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -407,12 +542,25 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Çekirdeği çıkarılıp içine biber, havuç ya da badem konan sofralık yeşil zeytin.",
+      "priority": "vakit-varsa",
       "description": "İri, silindir biçimli, sapından ucuna belirgin bir sırtı olan zeytin; yeşil olgunlukta elle toplanır. Çoğunlukla yeşil sofralık olarak kırma, çizik ya da biber, havuç, badem gibi içlerle doldurulmuş hâlde tüketilir.",
+      "origin": "Akhisar'da yetişen Domat çeşidinin meyvesidir. Geç kararır: kasımın ikinci yarısında bile yeşil kalmış taneler bulunabilir.",
+      "whenEaten": "Yeşil sofralık için ekimin ilk yarısında yeşil olgunluğa ulaşır.",
+      "howEaten": "Acısı alınıp salamurada işlendikten sonra yeşil sofralık olarak yenir.",
+      "variants": "Kokteyl, çekirdeksiz, dilimli, dolgulu, kırma ve çizik pembe zeytin olarak işlenir.",
+      "months": [
+        10,
+        11
+      ],
       "registration": {
         "no": 166,
         "date": "2012-12-13",
+        "holder": "Akhisar Ticaret ve Sanayi Odası",
+        "area": "Manisa'nın Akhisar, Gölmarmara, Salihli, Turgutlu, Saruhanlı ve Kırkağaç ilçeleri.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Cam, plastik ya da teneke kapta, salamurasıyla satışa sunulur. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -426,12 +574,17 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Yazın toplanır, askıda bekletilirse ocak ayına kadar taze kalır.",
+      "priority": "vakit-varsa",
       "description": "Sarı zemin üzerinde koyu yeşil çizgili, beyazımsı ve sıkı etli, genellikle 2-5 kg'lık kavun. Serin yerde aylarca bozulmadan durduğu için kış kavunu olarak da bilinir; 2025'te AB'de de coğrafi işaret tescili aldı.",
+      "origin": "Yerli bir çeşittir; tohumu kuşaktan kuşağa aktarılır. Yeni Asır'ın Eylül 2026 haberine göre ilçede 470 dolayında üretici 7.500 dekarda yetiştirir.",
+      "whenEaten": "Ürünün yaklaşık yüzde 70'i hasattan sonra taze satılır, kalanı askıda saklanıp ocak ayına kadar tüketilir.",
       "registration": {
         "no": 107,
         "date": "2009-01-12",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Yazın pazar ve yol kenarı tezgâhlarında satılır.",
       "badges": [
         "ab-tescil"
       ],
@@ -439,7 +592,9 @@
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "NTV",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Karar",
+        "Yeni Asır"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -449,12 +604,22 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Salihli'de 20. yüzyıl başından beri yapıldığı anlatılan, elle şekillendirilip meşe odunu ateşinde pişirilen köfte; ilçede onu aşkın işletmede satılır, domates, soğan ve maydanozla sunulur.",
+      "hook": "Göçmen bir ailenin 1910'da Bulgaristan'dan getirdiği anlatılan tarif, meşe ateşinde pişer.",
+      "priority": "vakit-varsa",
+      "description": "Salihli'de 20. yüzyıl başından beri yapıldığı anlatılan, elle şekillendirilip meşe odunu ateşinde pişirilen köfte; domates, soğan ve maydanozla sunulur.",
+      "ingredients": [
+        "Kuzu ya da koyun kıyması",
+        "Un",
+        "Tuz"
+      ],
+      "origin": "2019 tarihli bir habere göre göçmen bir aile köfteyi Bulgaristan'ın Pazarcık kentinde öğrenir, 1910'da Türkiye'ye göçünce Salihli'de yapmaya başlar; iş dördüncü kuşağa ulaşmıştır.",
+      "howEaten": "Dilimlenmiş domates, kıyılmış soğan ve maydanozla; közlenmiş biber, pilav ya da piyazla da sunulur.",
       "registration": {
         "no": 97,
         "date": "2008-08-20",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Salihli'deki odun köftecilerinde yenir; 2019'da ilçede 15'i aşkın işyeri bu köfteyi yapıyordu.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Milliyet",
@@ -468,17 +633,34 @@
       "category": "corba",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Dana kelle eti ve kaval kemiklerinin odun ateşinde 8-10 saat kaynatılmasıyla yapılan çorba; suyla yumuşatılan küp pidelerin üstüne et, sarımsaklı üzüm sirkesi ve kızgın tereyağı eklenir. Çoğunlukla sabah içilir; çakal pideli paça adıyla da tescillidir.",
+      "hook": "Kemik suyunu çeken pidenin üstüne sirkeli sarımsak ve kızgın tereyağı gezdirilir.",
+      "priority": "vakit-varsa",
+      "description": "Büyükbaş kelle eti ve kaval kemiklerinin tercihen odun ateşinde 8-10 saat haşlanmasıyla yapılan çorba; kemik suyuyla yumuşatılan pidenin üstüne et, sarımsaklı üzüm sirkesi ve kızgın tereyağı eklenir. Çoğunlukla sabah içilir; çakal pideli paça adıyla da tescillidir.",
+      "ingredients": [
+        "Büyükbaş kelle eti",
+        "Kemik suyu",
+        "Pide",
+        "Tereyağı",
+        "Üzüm sirkesi, sarımsak",
+        "İsteğe göre toz, pul biber"
+      ],
+      "origin": "Tescil belgesi yemeğin geçmişini Osmanlı dönemine, yaklaşık üç yüzyıl önceye götürür. 2019 tarihli bir haber, yöre pidesinin “çakal” diye anıldığını yazar.",
+      "whenEaten": "Genellikle sabahları içilir.",
+      "howEaten": "Pide parçaları tabakta sıcak kemik suyuyla yumuşatılır; et ve tereyağı eklenip sıcak yenir.",
+      "variants": "2019 tarihli haberde kuzu kelle ve paça etiyle, isteğe göre limonla anlatılır.",
       "registration": {
         "no": 1579,
         "date": "2024-04-20",
+        "holder": "Kırkağaç Kaymakamlığı",
+        "area": "Manisa'nın Kırkağaç ilçesi.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "2019 tarihli bir haber Kırkağaç'ta bu çorbayı yapan bir lokantacıyı anlatır, lokantanın adını yazmaz.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "CNN Türk"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "45-alasehir-tahinli-pidesi",
@@ -486,12 +668,26 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Bir pideye 150 gram tahin girer; meşe odunuyla ısıtılmış taş fırında pişer.",
+      "priority": "vakit-varsa",
       "description": "Tahin sürülüp sarılan ve kıvrılan hamurun yuvarlak açılıp üstüne yeniden tahin sürülmesiyle yapılan, meşe odunlu taş fırında birkaç dakikada pişen pide; isteğe göre tereyağı ve ceviz eklenir, pudra şekeri serpilip sıcak yenir.",
+      "ingredients": [
+        "Pidelik un",
+        "Tahin",
+        "Yaş maya",
+        "Tuz",
+        "Pudra şekeri",
+        "Tereyağı, ceviz (isteğe göre)"
+      ],
+      "howEaten": "Sıcak yenir; bekletilen pide soğukta saklanır, yeniden ısıtılarak tüketilir.",
       "registration": {
         "no": 1423,
         "date": "2023-07-26",
+        "holder": "Alaşehir Ticaret ve Sanayi Odası",
+        "area": "Manisa'nın Alaşehir ilçesi.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -505,17 +701,23 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Uzun sapı, iriliği ve dayanıklılığıyla tanınır; çoğu yurt dışına gider.",
+      "priority": "vakit-varsa",
       "description": "Allahdeyen köyünde belirlenen 0900 Ziraat klonuna dayanan, parlak koyu kırmızı, iri ve uzun saplı kiraz; geç olgunlaşır, çatlamaya ve taşımaya dayanıklıdır. Ürünün çoğu Avrupa'ya ihraç edilir.",
+      "origin": "Salihli'nin yüksek kesimlerinde yetiştirilir.",
+      "whenEaten": "Geç olgunlaşır; 2026'da hasat haziran ortasına doğru sürüyordu.",
       "registration": {
         "no": 100,
         "date": "2008-09-03",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı. 2026'da bir üretici, iç pazarda kısa saplı başka çeşitlerin de bu adla satıldığını söyledi.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "Gazete Vatan",
-        "goturkiye.com"
+        "goturkiye.com",
+        "haberler.com (İHA)"
       ],
       "verifiedOn": "2026-12-14"
     }
@@ -528,16 +730,57 @@
       "address": "Anafartalar Mahallesi, Dr. Sadık Ahmet Caddesi No:44 (Yeni Han girişi)",
       "lat": null,
       "lon": null,
+      "role": "yeme-icme",
+      "hook": "Kebap meşe kömüründe pişer; tereyağı, sumak ve yoğurtla sunulur.",
       "foods": [
         "45-manisa-kebabi"
       ],
-      "why": "1927'de açıldığı belirtilen, Onaylı ailesinin kuşaktan kuşağa sürdürdüğü kebapçı; Manisa kebabının en eski adreslerinden sayılır. Kebap meşe kömüründe pişirilip tereyağı, sumak ve yoğurtla sunulur.",
+      "why": "1927'de açıldığı belirtilen, aynı ailenin kuşaktan kuşağa sürdürdüğü kebapçı; Manisa kebabının en eski adreslerinden sayılır. Gitmeden bakılmalı.",
       "sources": [
         "yemek.com",
         "Daily Sabah",
         "NTV"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
+    }
+  ],
+  "buys": [
+    {
+      "id": "45-gokeyup-comlegi",
+      "name": "Gökeyüp Çömleği",
+      "kind": "el-sanati",
+      "hook": "Fırınsız pişer: çalı ve odunla örtülen kap yığını açık havada yakılır.",
+      "description": "İki yerel toprağın, kil ile mika görünümlü mengelenin karışımından elde biçimlenen güveç ve çömlek. Güneşte kurutulur, yığılıp açık ateşte pişirilir.",
+      "registration": {
+        "no": 1694,
+        "date": "2025-01-28",
+        "holder": "Salihli Ticaret ve Sanayi Odası",
+        "area": "Manisa'nın Salihli ilçesi.",
+        "group": "Halılar, kilimler ve dokumalar dışında kalan el sanatı ürünleri"
+      },
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Milliyet"
+      ],
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "45-gordes-el-halisi",
+      "name": "Gördes El Halısı",
+      "kind": "el-sanati",
+      "hook": "Çoğu seccade boyundadır; mihrabın içinde lamba, su testisi ya da yaprak motifi olur.",
+      "description": "Yün iplikle, çift düğümle dokunan halı; geçmişi 16. yüzyıla uzanır. Lacivert, mavi, kırmızı, yeşil ve krem tonları kullanılır. Mihraplı desenin yanında, bitkisel ve geometrik motifli köşe-göbek deseni de vardır.",
+      "registration": {
+        "no": 20,
+        "date": "1997-11-14",
+        "group": "Halılar ve kilimler"
+      },
+      "sources": [
+        "Küre Ansiklopedi",
+        "YÖK Açık Bilim",
+        "Türk Patent Coğrafi İşaretler Portalı"
+      ],
+      "verifiedOn": "2026-12-25"
     }
   ]
 }

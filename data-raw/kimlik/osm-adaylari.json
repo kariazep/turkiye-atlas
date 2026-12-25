@@ -2224,6 +2224,16 @@
       "wikidata": "Q28221064"
     },
     {
+      "key": "yer:20-denizli-kent-muzesi",
+      "osm": "way/519357353",
+      "fetchedOn": "2026-12-14",
+      "name": "Denizli Kent Müzesi",
+      "lat": 37.7818712,
+      "lon": 29.0853133,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
       "key": "yer:20-guney-selalesi",
       "osm": "node/9628704717",
       "fetchedOn": "2026-12-14",
@@ -4613,6 +4623,17 @@
       "wikidata": "Q18986"
     },
     {
+      "key": "yer:35-bergama-muzesi",
+      "osm": "relation/18734984",
+      "fetchedOn": "2026-12-14",
+      "name": "İzmir Bergama Müzesi",
+      "lat": 39.1164798,
+      "lon": 27.175693,
+      "nameMatches": true,
+      "shared": false,
+      "wikidata": "Q6052546"
+    },
+    {
       "key": "yer:35-birgi-cakiraga-konagi",
       "osm": "way/1289268763",
       "fetchedOn": "2026-12-14",
@@ -4646,6 +4667,17 @@
       "wikidata": "Q47611"
     },
     {
+      "key": "yer:35-efes-muzesi",
+      "osm": "node/785102629",
+      "fetchedOn": "2026-12-14",
+      "name": "Selçuk Efes Müzesi",
+      "lat": 37.9489945,
+      "lon": 27.3678537,
+      "nameMatches": true,
+      "shared": false,
+      "wikidata": "Q1346784"
+    },
+    {
       "key": "yer:35-foca-beskapilar",
       "osm": "relation/15582854",
       "fetchedOn": "2026-12-14",
@@ -4677,6 +4709,17 @@
       "nameMatches": false,
       "shared": false,
       "wikidata": "Q2827071"
+    },
+    {
+      "key": "yer:35-izmir-arkeoloji-muzesi",
+      "osm": "node/4815186885",
+      "fetchedOn": "2026-12-14",
+      "name": "Izmir Archaeology Museum",
+      "lat": 38.4139347,
+      "lon": 27.1280671,
+      "nameMatches": false,
+      "shared": false,
+      "wikidata": "Q6102069"
     },
     {
       "key": "yer:35-izmir-saat-kulesi",
@@ -4722,6 +4765,17 @@
       "wikidata": "Q135779"
     },
     {
+      "key": "yer:35-odemis-muzesi",
+      "osm": "node/1256873528",
+      "fetchedOn": "2026-12-14",
+      "name": "Ödemiş Müzesi",
+      "lat": 38.2278813,
+      "lon": 27.9888054,
+      "nameMatches": true,
+      "shared": false,
+      "wikidata": "Q28220992"
+    },
+    {
       "key": "yer:35-st-jean-bazilikasi",
       "osm": "way/277610262",
       "fetchedOn": "2026-12-14",
@@ -4742,6 +4796,26 @@
       "nameMatches": true,
       "shared": false,
       "wikidata": "Q17586"
+    },
+    {
+      "key": "mekan:35-alsancak-dostlar-firini",
+      "osm": "node/5287460075",
+      "fetchedOn": "2026-12-14",
+      "name": "dostlar firini",
+      "lat": 38.4392413,
+      "lon": 27.1438565,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:35-hisaronu-sambalicisi",
+      "osm": "node/10022375717",
+      "fetchedOn": "2026-12-14",
+      "name": "Hisarönü Şambalicisi Şube",
+      "lat": 38.4218163,
+      "lon": 27.1330709,
+      "nameMatches": true,
+      "shared": false
     },
     {
       "key": "mekan:35-zeynel-ergin-gevrek-firini",
@@ -5762,6 +5836,16 @@
       "wikidata": "Q20470665"
     },
     {
+      "key": "mekan:43-germiyan-konagi",
+      "osm": "way/1433724428",
+      "fetchedOn": "2026-12-14",
+      "name": "Germiyan Konağı",
+      "lat": 39.422124,
+      "lon": 29.9792698,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
       "key": "yer:44-arslantepe-hoyugu",
       "osm": "way/183451728",
       "fetchedOn": "2026-12-14",
@@ -5864,6 +5948,16 @@
       "lat": 38.3480458,
       "lon": 38.2918112,
       "nameMatches": false,
+      "shared": false
+    },
+    {
+      "key": "yer:45-akhisar-muzesi",
+      "osm": "way/1411083878",
+      "fetchedOn": "2026-12-14",
+      "name": "Akhisar Müzesi",
+      "lat": 38.9202925,
+      "lon": 27.8372582,
+      "nameMatches": true,
       "shared": false
     },
     {
@@ -6163,6 +6257,27 @@
       "shared": false
     },
     {
+      "key": "yer:48-amintas-kaya-mezari",
+      "osm": "way/834951468",
+      "fetchedOn": "2026-12-14",
+      "name": "Amintas Kaya Mezarı",
+      "lat": 36.6186558,
+      "lon": 29.1179422,
+      "nameMatches": true,
+      "shared": false,
+      "wikidata": "Q7818606"
+    },
+    {
+      "key": "yer:48-becin-kalesi",
+      "osm": "way/179745298",
+      "fetchedOn": "2026-12-14",
+      "name": "Beçin Kalesi",
+      "lat": 37.2747802,
+      "lon": 27.7892548,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
       "key": "yer:48-bodrum-kalesi",
       "osm": "way/29094795",
       "fetchedOn": "2026-12-14",
@@ -6172,6 +6287,16 @@
       "nameMatches": true,
       "shared": false,
       "wikidata": "Q1113602"
+    },
+    {
+      "key": "yer:48-gemiler-adasi",
+      "osm": "way/185324443",
+      "fetchedOn": "2026-12-14",
+      "name": "Gemiler",
+      "lat": 36.5538069,
+      "lon": 29.0699614,
+      "nameMatches": true,
+      "shared": false
     },
     {
       "key": "yer:48-halikarnas-mozolesi",
@@ -6216,6 +6341,17 @@
       "nameMatches": true,
       "shared": false,
       "wikidata": "Q690575"
+    },
+    {
+      "key": "yer:48-letoon",
+      "osm": "way/1083787493",
+      "fetchedOn": "2026-12-14",
+      "name": "Letoon",
+      "lat": 36.3315893,
+      "lon": 29.2892329,
+      "nameMatches": true,
+      "shared": false,
+      "wikidata": "Q703480"
     },
     {
       "key": "yer:48-marmaris-kalesi",
@@ -6269,6 +6405,38 @@
       "lon": 28.602544,
       "nameMatches": true,
       "shared": false
+    },
+    {
+      "key": "yer:48-tlos",
+      "osm": "way/170597758",
+      "fetchedOn": "2026-12-14",
+      "name": "Tlos",
+      "lat": 36.5539479,
+      "lon": 29.4187533,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "yer:48-uzunyuva-anit-mezari",
+      "osm": "way/609348477",
+      "fetchedOn": "2026-12-14",
+      "name": "Hekatomnos Anıt Mezarı ve Kutsal Alanı",
+      "lat": 37.3150299,
+      "lon": 27.7828021,
+      "nameMatches": false,
+      "shared": false,
+      "wikidata": "Q21526234"
+    },
+    {
+      "key": "yer:48-zeki-muren-sanat-muzesi",
+      "osm": "node/4942649709",
+      "fetchedOn": "2026-12-14",
+      "name": "Zeki Müren Sanat Müzesi",
+      "lat": 37.0302623,
+      "lon": 27.4397318,
+      "nameMatches": true,
+      "shared": false,
+      "wikidata": "Q19737976"
     },
     {
       "key": "mekan:48-otantik-ocakbasi",
