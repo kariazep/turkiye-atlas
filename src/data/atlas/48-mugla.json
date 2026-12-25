@@ -2,7 +2,9 @@
   "schemaVersion": 2,
   "province": 48,
   "updatedOn": "2026-12-25",
-  "contentLevel": 1,
+  "contentLevel": 2,
+  "tagline": "Karya ve Likya kentleri, koyları, kaya mezarları ve çam balıyla bilinir.",
+  "intro": "Muğla, Ege ile Akdeniz'in buluştuğu uzun bir kıyıya yayılır. Bodrum'da şövalye kalesindeki sualtı müzesi, Datça'nın ucunda Knidos, Fethiye'de Ölüdeniz ile boşalmış Kayaköy görülür. Milas'ta Euromos ve Beçin, Seydikemer'de Tlos, Letoon ve Saklıkent Kanyonu vardır. İl merkezinde eski Muğla evleri korunur. Sofrada çökertme kebabı, Muğla köftesi ve göce tarhanası bulunur; çam balı, Milas zeytinyağı ve Datça bademi de tescillidir.",
   "whenToGo": "Nisan, mayıs, ekim ve kasım gezmek için ılımandır. Haziran, temmuz, ağustos ve eylül sıcak geçer.",
   "bestMonths": [
     4,
@@ -18,6 +20,8 @@
       "kind": "muze",
       "lat": 37.03181,
       "lon": 27.42927,
+      "hook": "Gece ziyareti de başlatıldı; 2025'te ilin en çok gezilen müzesi oldu.",
+      "priority": "mutlaka",
       "why": "Rodos Şövalyeleri'nin 15. yüzyılın başında Mozole'nin taşlarını da kullanarak kurduğu kalede 1960'lardan beri Sualtı Arkeoloji Müzesi var; Tunç Çağı'ndan kalma Uluburun batığının buluntuları burada. 2024'te ilin en çok gezilen müzesiydi.",
       "fee": "ucretli",
       "museumCard": true,
@@ -32,7 +36,8 @@
         "goturkiye.com",
         "OpenStreetMap",
         "Wikidata",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Hürriyet Daily News"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -43,6 +48,8 @@
       "kind": "tarihi-alan",
       "lat": 37.0378,
       "lon": 27.42414,
+      "hook": "Mezar odasına inen basamaklar ve 36 sütundan kalan kırık parçalar görülür.",
+      "priority": "vakit-varsa",
       "why": "Karya yöneticisi Mausolos için MÖ 4. yüzyılın ortasında yapılan, yaklaşık 45 metrelik anıt mezar Antik Dünyanın Yedi Harikası'ndan biriydi. Depremle yıkıldı, taşları kaleye taşındı; bugün yerinde temel ve sütun parçaları görülür.",
       "fee": "ucretli",
       "museumCard": true,
@@ -56,7 +63,8 @@
         "goturkiye.com",
         "OpenStreetMap",
         "Wikidata",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "CNN (KRDO)"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -67,6 +75,8 @@
       "kind": "doga",
       "lat": 36.55331,
       "lon": 29.10735,
+      "hook": "Kumsalın doğusundaki 1.965 metrelik dağdan yamaç paraşütü yapılır.",
+      "priority": "mutlaka",
       "why": "Fethiye'ye yaklaşık 14 km uzaklıktaki dalgasız lagün ve Belcekız kumsalı özel çevre koruma alanı içindedir. Hemen doğusunda yükselen 1.965 metrelik Babadağ, Türkiye'nin başlıca yamaç paraşütü merkezlerindendir.",
       "sources": [
         "Küre Ansiklopedi",
@@ -84,6 +94,8 @@
       "kind": "tarihi-alan",
       "lat": 36.57432,
       "lon": 29.0901,
+      "hook": "Mübadeleyle boşalan köy, 2025'te ilin en çok gezilen ikinci ören yeriydi.",
+      "priority": "vakit-varsa",
       "why": "Antik Karmylassos'un yerindeki, sonra Levissi adıyla bilinen köy 1923 nüfus mübadelesinden sonra boşaldı, 1957 depremi de yerleşimi bitirdi. Yamaca dizili yaklaşık 400 taş ev, iki büyük kilise ve şapeller ören yeri olarak gezilir.",
       "fee": "ucretli",
       "museumCard": true,
@@ -96,7 +108,8 @@
         "NTV",
         "OpenStreetMap",
         "Wikidata",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Hürriyet Daily News"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -107,12 +120,15 @@
       "kind": "doga",
       "lat": 36.46878,
       "lon": 29.40342,
+      "hook": "Yaz sıcağında buz gibi akan suyun içinden yürünür.",
+      "priority": "vakit-varsa",
       "why": "Karaçay'ın kireçtaşını oyarak açtığı yaklaşık 18 km'lik kanyonun duvarları yer yer 300 metreyi bulur. Yazın bile soğuk akan suyun içinden girişteki yaklaşık 4 km yürünebilir; ötesi donanım ister. 1996'dan beri millî parktır.",
       "sources": [
         "Küre Ansiklopedi",
         "Wikipedia (en)",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Yeni Asır"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -123,6 +139,8 @@
       "kind": "tarihi-alan",
       "lat": 36.82448,
       "lon": 28.62321,
+      "hook": "Bir zamanlar limandı; bugün kıyıdan uzakta, deltanın gerisindedir.",
+      "priority": "vakit-varsa",
       "why": "Dalyan'ın karşı kıyısında, Çandır'daki eski Karya liman kenti bugün deltanın gerisinde kalmıştır. Balıklar Dağı'nın kayalarına oyulmuş tapınak cepheli kral mezarları kentin simgesidir; çevrede 167 kaya mezarı sayılır.",
       "fee": "ucretli",
       "museumCard": true,
@@ -146,6 +164,8 @@
       "kind": "kaplica",
       "lat": 36.87364,
       "lon": 28.60254,
+      "hook": "Göl kıyısında yaklaşık 39 derecelik mineralli su ve çamur banyosu bulunur.",
+      "priority": "vakit-varsa",
       "why": "Köyceğiz Gölü'nün güneybatı kıyısında, yaklaşık 39 derecelik mineralli suyu ve çamur banyolarıyla bilinen kaplıca Kaunos döneminden beri kullanılır. Şubat 2026 taşkınında açık havuzlar su altında kaldı; gitmeden açık havuzların kullanılıp kullanılmadığına bakılmalı.",
       "ids": {
         "osm": "way/1209377988"
@@ -155,7 +175,8 @@
         "Yeni Akit (AA)",
         "NTV",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Haber7"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -166,6 +187,8 @@
       "kind": "doga",
       "lat": 37.05012,
       "lon": 28.32759,
+      "hook": "Ahşap balkonlu evleri, 1970'lerde benimsenen geleneksel tasarım anlayışını sürdürür.",
+      "priority": "vakit-varsa",
       "why": "Gökova Körfezi'nin doğu ucundaki Akyaka 2011'den beri sakin şehirdir. Sazlar arasından körfeze akan yaklaşık 1.200 metrelik Kadın Azmağı'nın berrak suyunda bitkiler ve balıklar görülür; körfezin rüzgârı uçurtma sörfüne elverişlidir.",
       "badges": [
         "turizm-koyu"
@@ -186,6 +209,8 @@
       "kind": "tarihi-alan",
       "lat": 36.68717,
       "lon": 27.37293,
+      "hook": "2025'te ilin en çok gezilen ören yeriydi; 2026'da yeni gezi yolları açıldı.",
+      "priority": "mutlaka",
       "why": "Datça Yarımadası'nın ucunda, Ege ile Akdeniz'in buluştuğu Tekir Burnu'ndaki Karya kenti doğal limanları, teraslara yayılan tapınakları ve tiyatrolarıyla gezilir. Praksiteles'in kayıp Afrodit heykelinin mermer kaidesi kentte durur.",
       "fee": "ucretli",
       "museumCard": true,
@@ -199,7 +224,8 @@
         "NTV",
         "OpenStreetMap",
         "Wikidata",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Hürriyet Daily News"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -210,6 +236,8 @@
       "kind": "doga",
       "lat": 36.99306,
       "lon": 28.20611,
+      "hook": "Kumu küre biçimli kireç tanelerindendir; plaja havluyla girilmez.",
+      "priority": "vakit-varsa",
       "why": "Gökova Körfezi'ndeki adanın plajı, küre biçimli kireç tanelerinden oluşan ve Ege'de çok az eşi bulunan bir kumla kaplıdır; kumu korumak için havluyla girilmez, çıkarken duş alınır. Adada antik Kedreai kalıntıları da var; 2024'te ilin en çok gezilen ören yeriydi.",
       "fee": "ucretli",
       "museumCard": false,
@@ -228,6 +256,8 @@
       "kind": "muze",
       "lat": 36.85056,
       "lon": 28.27426,
+      "hook": "Knidos'tan gelen oturan rahip heykeli limana bakan bu kalede sergilenir.",
+      "priority": "vakit-varsa",
       "why": "Limana bakan kalenin içindeki müzede Tunç Çağı'ndan Cumhuriyet'e uzanan buluntular dört salonda, bulundukları yöreye göre sergilenir; Knidos'tan gelen oturan rahip heykeli öne çıkar. 2024'te 155 binden çok ziyaretçi ağırladı.",
       "fee": "ucretli",
       "museumCard": true,
@@ -240,7 +270,8 @@
         "NTV",
         "OpenStreetMap",
         "Wikidata",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Hürriyet Daily News"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -251,6 +282,8 @@
       "kind": "tarihi-alan",
       "lat": 37.31258,
       "lon": 28.0656,
+      "hook": "Antik meclis binası ile Osmanlı taş sokakları aynı yürüyüşte görülür.",
+      "priority": "vakit-varsa",
       "why": "Eskihisar'daki kentte Helenistik dönemden Osmanlı'ya uzanan katmanlar iç içedir: Anadolu'nun en büyük Helenistik gymnasionu, meclis binası, tiyatro ve Osmanlı dönemi taş sokaklar birlikte gezilir. UNESCO geçici listesindedir, kazılar sürüyor.",
       "fee": "ucretli",
       "museumCard": true,
@@ -275,6 +308,8 @@
       "kind": "tarihi-alan",
       "lat": 37.50194,
       "lon": 27.52472,
+      "hook": "Göl kıyısındaki kentin çevresinde tarih öncesinden kaya resimleri de vardır.",
+      "priority": "meraklisina",
       "why": "Bafa Gölü'nün Muğla kıyısında, Beşparmak (Latmos) Dağları'nın eteğindeki Helenistik kentte Athena Tapınağı, agora ve tiyatro kalıntıları vardır. Çevredeki kayalarda Batı Anadolu'da benzeri bilinmeyen tarih öncesi kaya resimleri bulunur.",
       "fee": "ucretsiz",
       "sources": [
@@ -292,6 +327,8 @@
       "kind": "tarihi-alan",
       "lat": 37.3741,
       "lon": 27.67524,
+      "hook": "2026'da biten onarımla tapınağın incelenen bloklarının çoğu yerine kondu.",
+      "priority": "vakit-varsa",
       "why": "Selimiye'deki kentin MS 2. yüzyıla, büyük olasılıkla Hadrianus dönemine tarihlenen Zeus Lepsynos Tapınağı'nda 2015'te başlayan onarım 2026'da bitti; incelenen yaklaşık 900 bloğun çoğu yerine kondu. Kentte agora, tiyatro ve hamam da var.",
       "fee": "ucretli",
       "museumCard": true,
@@ -301,7 +338,8 @@
         "NTV",
         "OpenStreetMap",
         "Wikidata",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Ekonomim"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -312,6 +350,8 @@
       "kind": "koy",
       "lat": 37.21948,
       "lon": 28.37098,
+      "hook": "Kiremitten örülmüş bacalar ve iki kanatlı ahşap kapılar yan yana görülür.",
+      "priority": "vakit-varsa",
       "why": "Şehir merkezinde Arasta'dan yukarı uzanan Saburhane'de 18. ve 19. yüzyıldan kalma avlulu, iki kanatlı büyük ahşap kapılı ve kiremitten örülmüş kendine özgü bacaları olan evler kentsel sit olarak korunur.",
       "sources": [
         "Hürriyet",
@@ -321,6 +361,163 @@
         "Wikidata"
       ],
       "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "48-zeki-muren-sanat-muzesi",
+      "name": "Zeki Müren Sanat Müzesi",
+      "district": "Bodrum",
+      "kind": "muze",
+      "lat": 37.03026,
+      "lon": 27.43973,
+      "hook": "Sahne kostümlerinin yanında yaptığı suluboya resimler de sergilenir.",
+      "priority": "vakit-varsa",
+      "why": "Sanatçının Kumbahçe'de yaşadığı ev, 2000'de müze olarak açıldı. Alt katta gündelik eşyalar, üst katta sahneyle ilgili parçalar durur; fotoğraflar, ödüller, el yazıları ve mücevherler de görülür. Pazartesi günleri kapalıdır.",
+      "ids": {
+        "osm": "node/4942649709",
+        "wikidata": "Q19737976"
+      },
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "Küre Ansiklopedi",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "48-uzunyuva-anit-mezari",
+      "name": "Uzunyuva Anıt Mezarı ve Müze Kompleksi",
+      "district": "Milas",
+      "kind": "tarihi-alan",
+      "lat": 37.31503,
+      "lon": 27.7828,
+      "hook": "Bodrum'daki Mozole'nin öncüsü sayılır; mezar odasının duvarları renkli resimlidir.",
+      "priority": "vakit-varsa",
+      "why": "Karya satrapı Hekatomnos için MÖ 4. yüzyılın ilk çeyreğinde başlandığı sanılan, yarım kalmış anıt mezar. Ana kayaya oturtulan odaya 8,09 metrelik bir koridorla varılır; içinde dört yüzü kabartmalı mermer lahit vardır. UNESCO geçici listesindedir.",
+      "ids": {
+        "osm": "way/609348477",
+        "wikidata": "Q21526234"
+      },
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "Hürriyet Daily News",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "48-becin-kalesi",
+      "name": "Beçin Kalesi",
+      "district": "Milas",
+      "kind": "kale",
+      "lat": 37.27478,
+      "lon": 27.78925,
+      "hook": "Menteşe Beyliği'nin yönetim merkezi olduğu düşünülen surlu bir kenttir.",
+      "priority": "vakit-varsa",
+      "why": "Kayalık üstündeki iç kale ile surlu aşağı kentten oluşur. Kale duvarı, bir burç ve girişteki sarnıç onarıldı; Nisan 2025'te gezilebildiği duyuruldu. Bakanlık sayfasında ise iç kalenin giriş bölümü hâlâ geçici kapalı görünür. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/179745298",
+        "wikidata": "Q28196026"
+      },
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "Haberler.com",
+        "Hürriyet Daily News",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "48-gemiler-adasi",
+      "name": "Gemiler Adası",
+      "district": "Fethiye",
+      "kind": "tarihi-alan",
+      "lat": 36.55381,
+      "lon": 29.06996,
+      "hook": "Patikalarla kiliselere yürünür, adanın çevresinde denize girilir.",
+      "priority": "meraklisina",
+      "why": "5. ile 13. yüzyıl arasında yerleşilen adada, komşu Karacaören Adası'nda ve çevrede 11 bazilika tipi kilise, şapeller, evler, mezarlar ve sarnıçlar bulundu; kilise duvarlarında freskler vardır. Gemiler Koyu'ndan ya da Fethiye'den tekneyle gidilir.",
+      "ids": {
+        "osm": "way/185324443",
+        "wikidata": "Q4811584"
+      },
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "Aydınlık",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "48-letoon",
+      "name": "Letoon Ören Yeri",
+      "district": "Seydikemer",
+      "kind": "tarihi-alan",
+      "lat": 36.33159,
+      "lon": 29.28923,
+      "hook": "Üç dilli yazıtı Likçenin çözülmesine yardım etti; anıtsal çeşmesinin çoğu sudadır.",
+      "priority": "meraklisina",
+      "why": "Likya Birliği'nin ortak kutsal alanında Leto, Artemis ve Apollon'a adanan üç tapınağın yeri yan yanadır. Xanthos ile birlikte 1988'de UNESCO Dünya Mirası oldu. Tiyatroda 2026'da başlayan onarımın dört beş yıl sürmesi bekleniyor.",
+      "ids": {
+        "osm": "way/1083787493",
+        "wikidata": "Q703480"
+      },
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "Hürriyet Daily News",
+        "Türkiye Today",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "48-tlos",
+      "name": "Tlos Ören Yeri",
+      "district": "Seydikemer",
+      "kind": "tarihi-alan",
+      "lat": 36.55395,
+      "lon": 29.41875,
+      "hook": "Yaklaşık 8.500 kişilik tiyatrosunun onarımı 2026'da bitti.",
+      "priority": "vakit-varsa",
+      "why": "Yakaköy'deki kent, Xanthos Vadisi'ne bakan altı büyük Likya kentinden biriydi ve Likya meclisinde üç oy hakkı vardı. UNESCO geçici listesindedir.",
+      "ids": {
+        "osm": "way/170597758",
+        "wikidata": "Q1325973"
+      },
+      "sources": [
+        "NTV",
+        "Sözcü",
+        "Hürriyet Daily News",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "48-amintas-kaya-mezari",
+      "name": "Amintas Kaya Mezarı",
+      "district": "Fethiye",
+      "kind": "tarihi-alan",
+      "lat": 36.61866,
+      "lon": 29.11794,
+      "hook": "Yüze yakın basamakla çıkılır; yukarıdan Fethiye ve deniz görünür.",
+      "priority": "vakit-varsa",
+      "why": "MÖ 4. yüzyılda sarp yamaca oyulan mezarın önü, iki sütunlu küçük bir İyon tapınağına benzer. Yazıtında Hermapias oğlu Amintas'ın adı okunur. İçeride üç ölü sekisi vardır; cephedeki süslerin bir bölümü zamanla yıkılmıştır.",
+      "ids": {
+        "osm": "way/834951468",
+        "wikidata": "Q7818606"
+      },
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "Küre Ansiklopedi",
+        "OpenStreetMap",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-25"
     }
   ],
   "foods": [
@@ -330,16 +527,30 @@
       "category": "bal",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Orta tatlılıktadır, acılığı yoktur; odunsu ve balsamsı kokar.",
+      "priority": "mutlaka",
       "description": "Kızılçamda yaşayan çam pamuklu koşnilinin tatlı salgısından arıların yaptığı koyu renkli, geç donan bal. Dünyadaki çam balının büyük bölümü Türkiye'de, onun da çoğu Muğla'da üretilir; hasat ağustos ortasından kasım sonuna sürer.",
+      "origin": "Kızılçamda yaşayan ve “basra böceği” de denen koşnil, ağacın özsuyundaki şekerin bir bölümünü dışarı atar; arılar bu salgıyı toplayıp bala çevirir.",
+      "variants": "Marmaris Çam Balı ayrı bir tescildir; Marmaris bu balın tescil sınırında yer almaz.",
+      "months": [
+        8,
+        9,
+        10,
+        11
+      ],
       "registration": {
         "no": 379,
         "date": "2018-08-15",
+        "holder": "Muğla İli Arı Yetiştiricileri Birliği",
+        "area": "Bodrum, Dalaman, Datça, Fethiye, Kavaklıdere, Köyceğiz, Menteşe, Milas, Ortaca, Seydikemer, Ula ve Yatağan ilçeleri.",
         "group": "Bal"
       },
+      "howToFind": "Marmaris'teki Bal Evi'nde balcılık tanıtılır; Marmaris bu balın tescil sınırının dışındadır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "yemek.com"
+        "yemek.com",
+        "Euronews"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -349,19 +560,26 @@
       "category": "kiler",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Turunç, portakal, mandalina ve limon kokar; genizde çok hafif bir yanma bırakır.",
+      "priority": "vakit-varsa",
       "description": "Milas'ın kireçli ve alüvyonlu topraklarında yetişen, ağırlıkla memecik zeytininden soğuk sıkımla elde edilen natürel sızma yağ; az acı, boğazda hafif yakıcı ve turunçgil kokuludur. 2020'de AB'de de korumalı menşe adı oldu.",
+      "origin": "Tescil belgesi, Milas'ta zeytinyağı ticaretinin Karya uygarlığı döneminden beri öne çıktığını yazar.",
       "registration": {
         "no": 201,
         "date": "2016-12-06",
+        "holder": "Milas Ticaret ve Sanayi Odası",
+        "area": "Muğla'nın Milas ilçesi.",
         "group": "Tereyağı dâhil katı ve sıvı yağlar"
       },
+      "howToFind": "Cam şişe ya da tenekede satılır; 2025'te Milas'ta 100'ü aşkın marka vardı. Satıldığı bir yer kaynaklarda bulunamadı.",
       "badges": [
         "ab-tescil"
       ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "NTV"
+        "NTV",
+        "Ekonomim"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -371,16 +589,31 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Hoş kokulu, sulu ve gevrektir; soğuk depoda bile ancak üç hafta kadar dayanır.",
+      "priority": "vakit-varsa",
       "description": "Bodrum Yarımadası köylerinde yetişen küçük-orta boy, basık mandalina; ince kabuğu kolay soyulur, kabuğundaki uçucu yağlar yüzünden belirgin kokar. Hasat aralık ortasında başlar, meyve şubat sonuna dek dalda kalabilir.",
+      "whenEaten": "Kasımda renklenmeye başlar, aralığın sonuna doğru olgunlaşır.",
+      "howEaten": "Kasalarla meyve olarak satılır; yeşilinden meyve suyu, dondurma ve dondurularak kurutulmuş meyve elde edilebilir.",
+      "variants": "Yeşilken toplanan mandalina da işlenir.",
+      "months": [
+        1,
+        2,
+        12
+      ],
       "registration": {
         "no": 162,
         "date": "2012-11-20",
+        "holder": "Bodrum İlçesi Turunçgil Üretici Birliği İktisadi İşletmesi",
+        "area": "Muğla'nın Bodrum ilçesi: Ortakent-Yahşi, Bitez, Gümüşlük, Turgutreis, Gündoğan, Konacık ve Göltürkbükü beldeleri ile bunlara bağlı köyler.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Hasat 15 Aralık'ta başlar, şubat sonuna kadar sürer. Bitez'de Aralık 2025'te mandalina festivali yapıldı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "yemek.com"
+        "yemek.com",
+        "Habertürk",
+        "Gazete Vatan"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -390,17 +623,31 @@
       "category": "kuruyemis",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Yazın dallar silkelenerek toplanır; çiği de kavrulmuşu da yenir.",
+      "priority": "vakit-varsa",
       "description": "Yalnızca Datça'da yetişen, iri ve sert kabuklu, ucu sivri yerli badem; içi tatlı ve yağlıdır. Yazın yeşil kabuğundan ayrılıp yaklaşık iki hafta güneşte kurutulur; 2026 hasadında yöredeki öbür badem türlerinden belirgin biçimde pahalı satıldı.",
+      "whenEaten": "Tazesi ilkbaharda, kurusu yıl boyunca bulunur.",
+      "howEaten": "Yaş badem olarak, kabuklu kurutulmuş ya da çiğ ve kavrulmuş iç olarak tüketilir.",
+      "variants": "Datça'da ak ve sıra bademleri de yetişir; iri taneli nurlu daha değerli sayılır.",
+      "months": [
+        6,
+        7,
+        8
+      ],
       "registration": {
         "no": 1504,
         "date": "2023-11-24",
+        "holder": "Muğla Ticaret ve Sanayi Odası",
+        "area": "Muğla'nın Datça ilçesi.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Bir Datça rehberi, alışverişte sahildeki hediyelikçilerden önce köydeki üreticilere uğramayı önerir.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "NTV",
-        "YouTube: Oğuz Yenihayat"
+        "YouTube: Oğuz Yenihayat",
+        "yemek.com"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -410,16 +657,29 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Harcına tuzdan başka katkı girmez; 20-25 dakika yoğrulur.",
+      "priority": "vakit-varsa",
       "description": "Sığır kaburga eti böbrek yağıyla iki kez çekilip yalnızca tuzla uzun süre yoğrulur, ızgarada pişirilir; kimyon ve karabiber isteğe göre sonradan serpilir. Soğan, maydanoz, közlenmiş domates ve biberle sunulur.",
+      "ingredients": [
+        "İnek kaburga eti",
+        "Gömlek yağı",
+        "Tuz"
+      ],
+      "howEaten": "Üstü közlenmiş domatesle örtülür; soğan, maydanoz, biber ve kızarmış yağlı ekmekle sunulur.",
+      "variants": "Yanına yazın taze biber közlemesi, kışın kurutulmuş biber konur.",
       "registration": {
         "no": 347,
         "date": "2018-04-17",
+        "holder": "Muğla Ticaret ve Sanayi Odası",
+        "area": "Muğla ili ve ilçeleri.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "2024 tarihli bir rehber, ildeki birkaç köfteci ve lokantada yendiğini yazar; daha yeni kaynak bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "yemek.com"
+        "yemek.com",
+        "enuygun"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -429,12 +689,28 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Nişan için kız evine götürülen tepsinin ortasına altın konur.",
+      "priority": "vakit-varsa",
       "description": "Yufkaya ceviz serpilip rulo yapılır, rulolar tepside sarmal biçimde dizilir, bol yağla fırınlanıp şerbetlenir. Yörüklerin kız isteme ve nişan geleneğinde yeri olan eski bir tatlıdır.",
+      "ingredients": [
+        "Yufka",
+        "Ceviz içi",
+        "Sadeyağ",
+        "Nişasta",
+        "Şeker",
+        "Limon tuzu"
+      ],
+      "origin": "Adının, tepsinin ortasına konan “sarı lira”dan geldiği; sözün zamanla “sareyli”ye, sonra “saraylı”ya döndüğü anlatılır.",
+      "whenEaten": "Bayramlarda, kız isteme ve nişan törenlerinde.",
+      "howEaten": "Ilık şerbeti dökülür, birkaç saat dinlendirildikten sonra yenir.",
       "registration": {
         "no": 346,
         "date": "2018-04-17",
+        "holder": "Muğla Ticaret ve Sanayi Odası",
+        "area": "Muğla ili ve ilçeleri.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Muğla'daki bir pastane 2020'de kiloyla sattığını, başka illere de kargoyla gönderdiğini söylemişti.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "CNN Türk",
@@ -448,12 +724,25 @@
       "category": "corba",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Haşlama suyu tarhana otuyla kokulandırılır; hamur bir gün mayalanır.",
+      "priority": "vakit-varsa",
       "description": "Tarhana otuyla kokulandırılan suda haşlanan iri kırma buğday (göce) süzme yoğurtla yoğrulup mayalanır, ortası delik halkalar hâlinde gölgede kurutulur. Kuru börülce, kırmızı biber ve kemikli etle çorbası yapılır.",
+      "ingredients": [
+        "Kırık sert buğday (göce)",
+        "Kese yoğurdu",
+        "Tuz",
+        "Tarhana otu"
+      ],
+      "origin": "Gölgede kurutulan ortası delik parçalara “külür” ya da “topan” denir. Tescil belgesi bütün üretim aşamalarının Muğla'da yapılmasını ister.",
+      "howEaten": "Kuru börülce, kuru kırmızıbiber ve kemikli dana ya da koyun kaburgasıyla çorbası pişirilir.",
       "registration": {
         "no": 458,
         "date": "2019-09-18",
+        "holder": "Muğla Ticaret ve Sanayi Odası",
+        "area": "Muğla ili ve ilçeleri.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -466,12 +755,27 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Harcına ısırgan, gelincik yaprağı ve dağ pırasası gibi otlar girer.",
+      "priority": "vakit-varsa",
       "description": "İnce açılmış yufkaların arasına bahçe ve yabani otlarla Milas çökeleği ve memecik zeytinyağı karışımı serilerek kat kat dizilir; üstüne yumurta sürülüp fırında pişirilir, süzme yoğurtla da yenir.",
+      "ingredients": [
+        "Bahçe otları ve yabani otlar",
+        "Milas çökeleği",
+        "Memecik zeytinyağı",
+        "Yumurta",
+        "Un",
+        "Tuz"
+      ],
+      "origin": "Tescil belgesi böreğin ayırt edici tadını, doğal otlarla beslenen ineklerin sütünden yapılan yöre çökeleğine ve Milas'ın toprağına, suyuna, iklimine bağlar.",
+      "howEaten": "Kare, üçgen ya da baklava biçiminde kesilir; sade ya da süzme yoğurtla yenir.",
       "registration": {
         "no": 395,
         "date": "2018-11-23",
+        "holder": "Milas Ticaret ve Sanayi Odası",
+        "area": "Muğla'nın Milas ilçesi.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Tescil belgesi piştiği lokanta, pastane ve fırınlarda sunulduğunu yazar; adı belli bir satış yeri çıkmadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -484,16 +788,33 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Tescilli tarifinde ayrı sos yoktur; etin tavadaki suyu kullanılır.",
+      "priority": "mutlaka",
       "description": "Kibrit inceliğinde kızartılan patatesin üstüne sarımsaklı süzme yoğurt, en üste de dövülüp tavada tereyağıyla pişirilen ince dana eti ve kendi sosu konur. Bodrum Ticaret Odası'nın başvurusuyla 2025'te tescillendi.",
+      "ingredients": [
+        "Dana eti",
+        "Patates",
+        "Süzme yoğurt",
+        "Sarımsak",
+        "Tereyağı",
+        "Zeytinyağı"
+      ],
+      "origin": "Bir turizmci, yemeğin Milas'ın Çökertme köyünden çıktığını ve 19. yüzyıla uzandığını söyler; tescil belgesi Bodrum'da 1960'lardan beri yapıldığını yazar.",
+      "howEaten": "Patates yumuşamasın diye yoğurt her yerini örtmez; yanına domates, biber ve roka konur.",
+      "variants": "Domates soslusuna da rastlanır.",
       "registration": {
         "no": 1759,
         "date": "2025-08-14",
+        "holder": "Bodrum Ticaret Odası",
+        "area": "Muğla'nın Bodrum ilçesi.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Kasım 2025 tarihli bir habere göre kentteki lokantaların menülerinde sık yer alır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "yemek.com"
+        "yemek.com",
+        "NTV"
       ],
       "verifiedOn": "2026-12-14"
     }
@@ -506,6 +827,8 @@
       "address": "Atatürk Caddesi No:46",
       "lat": 37.03407,
       "lon": 27.43543,
+      "role": "yeme-icme",
+      "hook": "Et açık ateşte pişer, ekmek odun fırınından gelir; arka sokağa bakan terası vardır.",
       "foods": [
         "48-bodrum-cokertme-kebabi"
       ],
@@ -516,6 +839,42 @@
         "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-14"
+    }
+  ],
+  "buys": [
+    {
+      "id": "48-milas-el-halisi",
+      "name": "Milas El Halısı",
+      "kind": "el-sanati",
+      "hook": "Bilinen 26 rengi badem dalı, nane ve ceviz gibi bitkilerden elde edilir.",
+      "description": "Yün iplik, “ıstar” denen tezgâhta çift düğümle bağlanarak dokunur; kırmızı ve sarı ağır basar. Tütün yaprağı ve hayat ağacı bilinen motiflerindendir. Milas'ta ve çevre köylerde dokunur.",
+      "registration": {
+        "no": 15,
+        "date": "1997-06-02",
+        "group": "Halılar ve kilimler"
+      },
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "48-uzumlu-dastari",
+      "name": "Üzümlü Dastarı",
+      "kind": "el-sanati",
+      "hook": "Yeşilüzümlü'deki bir atölyede ahşap tezgâhta elle dokunur.",
+      "description": "Fethiye'nin Yeşilüzümlü Mahallesi'ne özgü, tescilli el dokuması. Mahalledeki dastar atölyesi, 2026'da Likya'dan Karya'ya uzanan bir gezi rotasının durağıydı.",
+      "registration": {
+        "no": 599,
+        "date": "2020-11-20",
+        "group": "Dokumalar"
+      },
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Gazete Vatan"
+      ],
+      "verifiedOn": "2026-12-25"
     }
   ]
 }
