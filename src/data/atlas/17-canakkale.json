@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 17,
-  "updatedOn": "2026-12-24",
+  "updatedOn": "2026-12-25",
   "contentLevel": 1,
   "whenToGo": "Mayıs, haziran, eylül ve ekim gezmek için ılımandır. Temmuz ve ağustos sıcak geçer.",
   "bestMonths": [
@@ -57,7 +57,7 @@
       "id": "17-aynali-carsi",
       "name": "Aynalı Çarşı",
       "district": "Merkez",
-      "kind": "tarihi-alan",
+      "kind": "carsi",
       "lat": 40.146194444,
       "lon": 26.403944444,
       "why": "Kent merkezinde, II. Abdülhamid döneminde Yahudi bir tüccar ailesinden Halyo'nun 19. yüzyılın sonunda yaptırdığı kemerli kapılı çarşı; Çanakkale türküsünde adı geçer. Bugün hediyelik ve yöresel ürün satan dükkânlarla işler.",
@@ -590,7 +590,7 @@
     {
       "id": "17-gelibolu-tuzlu-sardalyasi",
       "name": "Gelibolu Tuzlu Sardalyası",
-      "category": "yemek",
+      "category": "et-balik",
       "registered": false,
       "registrationType": null,
       "description": "Birkaç gün salamurada bekletildikten sonra fıçılarda tuzla katlanıp üç dört ay olgunlaştırılan sardalya; temizlenip yağla kavanoz ya da konserveye konur. Gelibolu'nun bilinen deniz ürünüdür.",

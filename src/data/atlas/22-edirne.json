@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 22,
-  "updatedOn": "2026-12-24",
+  "updatedOn": "2026-12-25",
   "contentLevel": 1,
   "whenToGo": "Mayıs, haziran, eylül ve ekim gezmek için ılımandır. Temmuz ve ağustos sıcak geçer.",
   "bestMonths": [
@@ -141,7 +141,7 @@
       "id": "22-ali-pasa-carsisi",
       "name": "Ali Paşa Çarşısı",
       "district": "Merkez",
-      "kind": "tarihi-alan",
+      "kind": "carsi",
       "lat": 41.6755716,
       "lon": 26.5527538,
       "why": "Sadrazam Semiz Ali Paşa için Mimar Sinan'ın yaptığı, 1569 dolaylarında bitirilen arasta; iki yanı dükkânlı, tonozlu uzun bir sokaktır. Bugün de el sanatları ve hediyelik satılan, işleyen bir çarşıdır.",
