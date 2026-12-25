@@ -3,6 +3,7 @@
   "note": "Türü sonradan düzeltilen kayıtların kapalı listedeki türü; atlasın kendi sınıflamasıdır.",
   "rows": [
     {"id": "1-buyuk-saat-kulesi", "set": {"kind": "kule"}},
+    {"id": "1-merkez-park", "set": {"kind": "park"}},
     {"id": "2-kahta-bademi", "set": {"category": "kuruyemis"}},
     {"id": "3-afyon-kaymagi", "set": {"category": "peynir"}},
     {"id": "3-afyon-sucugu", "set": {"category": "et-balik"}},
@@ -14,6 +15,7 @@
     {"id": "6-ankara-erkec-pastirmasi", "set": {"category": "et-balik"}},
     {"id": "6-cubuk-tursusu", "set": {"category": "kiler"}},
     {"id": "7-hibes", "set": {"category": "yemek"}},
+    {"id": "7-kaleici", "set": {"kind": "koy"}},
     {"id": "8-arhavi-kestane-bali", "set": {"category": "bal"}},
     {"id": "8-atatepe", "set": {"kind": "anit"}},
     {"id": "8-hatila-bali", "set": {"category": "bal"}},
@@ -119,6 +121,7 @@
     {"id": "43-simav-eynal-domatesi", "set": {"category": "sebze-bakliyat"}},
     {"id": "43-tavsanli-leblebisi", "set": {"category": "kuruyemis"}},
     {"id": "44-malatya-kayisi-cekirdegi", "set": {"category": "kuruyemis"}},
+    {"id": "46-ali-kayasi-cam-teras", "set": {"kind": "seyir"}},
     {"id": "46-caglayancerit-cevizi", "set": {"category": "kuruyemis"}},
     {"id": "46-maras-biberi", "set": {"category": "kiler"}},
     {"id": "46-maras-sumak-eksisi-akiti", "set": {"category": "kiler"}},

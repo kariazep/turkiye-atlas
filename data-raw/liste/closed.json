@@ -1,12 +1,13 @@
 {
   "sources": ["Kültür Varlıkları ve Müzeler Genel Müdürlüğü (kapalı müzeler listesi)", "DÖSİMM Müze ve Ören Yeri Ücretleri"],
-  "readOn": "2026-12-24",
+  "readOn": "2026-12-25",
   "note": "Bütünüyle ve geçici olarak ziyarete kapalı yerler ve bunu söyleyen notları. Bir bölümü kapalı ya da her kış kapanan yer bu listede yoktur.",
   "rows": [
     {"id": "5-hazeranlar-konagi", "set": {"status": "gecici-kapali"}},
     {"id": "13-ahlat-muzesi", "set": {"status": "gecici-kapali"}},
     {"id": "40-mucur-yeralti-sehri", "set": {"status": "gecici-kapali"}},
     {"id": "42-ince-minareli-medrese", "set": {"status": "gecici-kapali", "why": "Vezir Sahip Ata'nın 1260'larda mimar Kölük bin Abdullah'a yaptırdığı medrese; taç kapısı iri yazı şeritleri ve bitkilerle bezeli. Adını veren çift şerefeli minare 1901'de yıldırımla yıkıldı. Bugün Taş ve Ahşap Eserler Müzesi; onarım için geçici olarak kapalı. Gitmeden bakılmalı."}, "sources": ["DÖSİMM Müze ve Ören Yeri Ücretleri", "Merhaba Haber"]},
+    {"id": "46-germanicia-mozaik-alani", "set": {"status": "gecici-kapali", "why": "Germanicia antik kentinin 4. ve 5. yüzyıla ait taban mozaikleri, kazıldıkları evlerin yerinde korunur. Alan 2018'de ziyarete açıldı; Bakanlığın kapalı müzeler listesinde Şubat 2023'ten beri onarım için kapalı görünüyor. Gitmeden bakılmalı."}},
     {"id": "50-urgup-muzesi", "set": {"status": "gecici-kapali", "why": "Ürgüp merkezinde; 1965'ten sonra toplanan eserler için yapılan bugünkü bina Temmuz 1971'de açıldı. Mamut dişi gibi fosiller, Neolitik'ten Bizans'a buluntular, sikkeler ve etnografya eşyası sergilenir. Aralık 2023'ten beri güçlendirme için geçici olarak kapalı. Gitmeden bakılmalı."}},
     {"id": "51-nigde-muzesi", "set": {"status": "gecici-kapali", "why": "Şehir merkezinde, ilin kazı buluntularının toplandığı müze: Köşk Höyük'ün Neolitik buluntuları, Porsuk kazısından çıkanlar ve Tyana'dan heykel ile mimari parçalar burada sergilenir. Aralık 2023'ten beri güçlendirme için geçici olarak kapalı. Gitmeden bakılmalı."}},
     {"id": "60-latifoglu-konagi", "set": {"status": "gecici-kapali", "why": "Ahşap çatkılı, iki katlı konak 18. yüzyıl Osmanlı sivil mimarisinin barok süslemeli örneklerindendir; Paşa Odası'nın oymalı tavanı öne çıkar. Bakanlık 1985'te satın aldı, 1989'dan beri müze evdir. Eylül 2026'dan beri bakım ve onarım için geçici olarak kapalı. Gitmeden bakılmalı."}},

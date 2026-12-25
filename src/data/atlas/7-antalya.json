@@ -1,8 +1,10 @@
 {
   "schemaVersion": 2,
   "province": 7,
-  "updatedOn": "2026-12-24",
-  "contentLevel": 1,
+  "updatedOn": "2026-12-25",
+  "contentLevel": 2,
+  "tagline": "Antik kentleri, denize dökülen şelalesi, tahinli piyazı ve portakalıyla bilinir.",
+  "intro": "Antalya, Akdeniz kıyısı boyunca Pamfilya ve Likya kentlerini bir araya getirir. Aspendos'un tiyatrosu, Myra'nın kaya mezarları ve UNESCO listesindeki Xanthos bunlardandır; Alanya'da Selçuklu kalesi, kent merkezinde surlarla çevrili Kaleiçi gezilir. Düden Çayı Lara'da denize dökülür, Köprülü Kanyon'da rafting yapılır. Sofrada şiş köfteyle tahinli piyaz, serpme börek ve kabak tatlısı yer alır; Alanya gülüklü çorbasıyla, Finike portakalıyla anılır.",
   "whenToGo": "Nisan, mayıs, ekim ve kasım gezmek için ılımandır. Haziran, temmuz, ağustos ve eylül sıcak geçer.",
   "bestMonths": [
     4,
@@ -15,9 +17,11 @@
       "id": "7-kaleici",
       "name": "Kaleiçi",
       "district": "Muratpaşa",
-      "kind": "tarihi-alan",
+      "kind": "koy",
       "lat": 36.88102,
       "lon": 30.70367,
+      "hook": "Çift surun içindeki eski evler arasından yat limanına inilir.",
+      "priority": "mutlaka",
       "why": "Çift sur halkasıyla çevrili tarihî kent merkezinde kırmızı kiremitli eski evler arasında dolaşılır; eski liman bugün yat limanıdır. İmparator Hadrianus'un 130'daki ziyareti için yapılan üç kemerli Hadrian Kapısı ve Selçuklu dönemi Yivli Minare buradadır.",
       "sources": [
         "Wikipedia (en)",
@@ -35,6 +39,8 @@
       "kind": "doga",
       "lat": 36.85095,
       "lon": 30.7835,
+      "hook": "Çay, park kıyısından yaklaşık 40 metre aşağıya, doğrudan denize dökülür.",
+      "priority": "vakit-varsa",
       "why": "Düden Çayı, Lara kıyısındaki Düden Parkı'nda yaklaşık 40 metre yükseklikten doğrudan denize dökülür; park gece gündüz açık ve ücretsizdir. Aynı çayın Yukarı Düden Şelalesi kentin kuzeyinde, Kepez'deki ücretli parkta gezilir.",
       "ids": {
         "osm": "node/27597250",
@@ -56,16 +62,19 @@
       "kind": "tarihi-alan",
       "lat": 36.96035,
       "lon": 30.85369,
-      "why": "Kent merkezine yaklaşık 17 km uzaklıktaki Pamfilya kenti 1 km²'yi aşan bir alana yayılır. Helenistik kuleli kent kapısı, sütunlu caddeler, hamamlar, agora, tiyatro ve stadyum aynı gezide görülür.",
+      "hook": "Kuleli kapıdan girip sütunlu caddeden stadyuma kadar bir Pamfilya kenti dolaşılır.",
+      "priority": "vakit-varsa",
+      "why": "Kent merkezine yaklaşık 17 km uzaklıktaki Pamfilya kenti 1 km²'yi aşan bir alana yayılır. Helenistik kuleli kent kapısı, sütunlu caddeler, hamamlar, agora ve stadyum aynı gezide görülür. Tiyatro Temmuz 2024'ten beri onarım nedeniyle ziyarete kapalıdır.",
       "fee": "ucretli",
       "museumCard": true,
       "sources": [
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "Pegasus gezi rehberi",
         "Wikidata",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Kültür Varlıkları ve Müzeler Genel Müdürlüğü (kapalı müzeler listesi)"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "7-aspendos",
@@ -74,6 +83,8 @@
       "kind": "tarihi-alan",
       "lat": 36.93897,
       "lon": 31.17219,
+      "hook": "2. yüzyıl tiyatrosunda yazın opera ve bale izlenebilir.",
+      "priority": "mutlaka",
       "why": "Belkıs'taki antik kentin 2. yüzyılda mimar Zenon'un yaptığı yaklaşık 15.000 kişilik Roma tiyatrosu, en iyi korunmuş antik tiyatrolardan sayılır ve yazın opera ve bale gösterilerine sahne olur. Kente kuzeydeki dağlardan su taşıyan kemerler de ayaktadır.",
       "fee": "ucretli",
       "museumCard": true,
@@ -95,6 +106,8 @@
       "kind": "tarihi-alan",
       "lat": 36.98247,
       "lon": 30.46419,
+      "hook": "Büyük İskender'in alamadığı dağ kentine otoparktan yokuş yukarı yürünür.",
+      "priority": "vakit-varsa",
       "why": "Güllük Dağı (Termessos) Milli Parkı içindeki dağ kenti, MÖ 333'te Büyük İskender'in kuşatmasına teslim olmadı. Kıyıya bakan tiyatrosu, Alketas'ın mezarı ve yüzlerce kaya mezarı ile lahit gezilir; otoparktan kente yokuş bir patikayla çıkılır.",
       "fee": "ucretli",
       "museumCard": true,
@@ -114,6 +127,8 @@
       "kind": "tarihi-alan",
       "lat": 36.76916,
       "lon": 31.39355,
+      "hook": "Tapınak sütunları yarımadanın ucunda, denizin hemen kıyısında durur.",
+      "priority": "vakit-varsa",
       "why": "Denize uzanan yarımadadaki antik kent bugünkü tatil kasabasıyla iç içedir; burnun ucundaki Apollon Tapınağı'nın sütunları, sütunlu cadde ve agora gezilir. 2. yüzyıl tiyatrosu Kasım 2024'ten beri onarım nedeniyle ziyarete kapalıdır.",
       "fee": "ucretli",
       "museumCard": true,
@@ -137,6 +152,8 @@
       "kind": "doga",
       "lat": 36.81354,
       "lon": 31.45444,
+      "hook": "Alçak ama geniş akan suyun yanındaki çay bahçelerinde serinlenir.",
+      "priority": "vakit-varsa",
       "why": "Manavgat Çayı ilçe merkezinin yaklaşık 3 km kuzeyinde alçak ama geniş bir basamaktan güçlü akışla dökülür; çevresinde gölgelik çay bahçeleri ve piknik yerleri vardır. 1968-1983 arasında 5 liralık banknotların arka yüzünde yer aldı.",
       "ids": {
         "osm": "node/964660111",
@@ -156,6 +173,8 @@
       "kind": "doga",
       "lat": 37.18769,
       "lon": 31.18045,
+      "hook": "Yüksek duvarların arasından akan çayda rafting yapılır, yakında servi ormanı vardır.",
+      "priority": "vakit-varsa",
       "why": "Köprüçay'ın Bolasan ile Beşkonak arasında açtığı, duvarları 100 metreyi aşan yaklaşık 14 km'lik kanyon 1973'te milli park oldu. Tarihî Oluk Köprü, 400 hektarlık doğal servi ormanı ve rafting parkurları buradadır; Selge antik kenti yakındadır.",
       "ids": {
         "osm": "node/311043250",
@@ -176,6 +195,8 @@
       "kind": "kale",
       "lat": 36.53311,
       "lon": 31.99056,
+      "hook": "Yarımadayı saran 6,5 kilometrelik surun içinde saray kalıntısı ve sarnıç gezilir.",
+      "priority": "mutlaka",
       "why": "Denize uzanan kayalık yarımadayı saran, surları yaklaşık 6,5 km'yi bulan kale bugünkü hâlini büyük ölçüde I. Alaeddin Keykubad döneminde, 13. yüzyılda aldı. İç kalede saray kalıntıları, sarnıçlar ve şapel gezilir; 2009'da UNESCO Geçici Listesi'ne girdi.",
       "fee": "ucretli",
       "museumCard": true,
@@ -200,6 +221,8 @@
       "kind": "magara",
       "lat": 36.54187,
       "lon": 31.98879,
+      "hook": "Taş ocağı açılırken bulundu; içi yıl boyu ılık ve çok nemlidir.",
+      "priority": "vakit-varsa",
       "why": "1948'de liman yapımı için taş ocağı açılırken bulunan mağara, Türkiye'de turizme açılan ilk mağara olarak anılır. İçi yıl boyu yaklaşık 22 °C ve yüzde 95 nemlidir; damlataşlarının yanında astım şikâyeti olanların ziyaret ettiği bir yer olarak da bilinir.",
       "ids": {
         "osm": "node/719113468",
@@ -220,6 +243,8 @@
       "kind": "tarihi-alan",
       "lat": 36.52293,
       "lon": 30.55244,
+      "hook": "Çam ormanındaki kalıntılar üç doğal limanın kıyısına kurulmuştur.",
+      "priority": "vakit-varsa",
       "why": "MÖ 7. yüzyılda Rodoslu kolonicilerin kurduğu kent üç doğal limanın arasında, Olimpos Beydağları Milli Parkı'nın çam ormanı içindedir. Limanları birbirine bağlayan ana cadde, Hadrian Kapısı ve iyi korunmuş su kemeri gezilir.",
       "fee": "ucretli",
       "museumCard": true,
@@ -239,6 +264,8 @@
       "kind": "tarihi-alan",
       "lat": 36.39656,
       "lon": 30.47354,
+      "hook": "Kalıntıların arasındaki dere vadisi yürüyerek denize kadar izlenir.",
+      "priority": "vakit-varsa",
       "why": "Denize inen bir dere vadisi boyunca uzanan Likya kenti, Likya Birliği'nde üç oy hakkı olan altı kentten biriydi. Ağaçlar arasındaki kalıntılarda Roma hamamları, 2. yüzyıl tapınak kapısı ve gemi kabartmalı Kaptan Eudemos lahdi görülür.",
       "fee": "ucretli",
       "museumCard": true,
@@ -259,15 +286,18 @@
       "kind": "doga",
       "lat": 36.43157,
       "lon": 30.4558,
-      "why": "Çıralı yakınındaki yamaçta yerden sızan, çoğunluğu metan olan gaz en az 2.500 yıldır kendiliğinden yanar; alevler mitolojideki Khimaira ile özdeşleştirilir. Yaklaşık 1 km'lik kolay bir patikayla Hephaistos kült alanına çıkılır, çoğu ziyaretçi akşam gelir.",
+      "hook": "Yamaçta yerden çıkan alevlere kısa bir patikayla yürünür.",
+      "priority": "vakit-varsa",
+      "why": "Çıralı yakınındaki yamaçta yerden sızan, çoğunluğu metan olan gaz en az 2.500 yıldır kendiliğinden yanar; alevler mitolojideki Khimaira ile özdeşleştirilir. Yaklaşık 1 km'lik kolay bir patikayla çıkılır. Ekim 2026'da bazı noktalardaki alevlerin söndüğü bildirildi.",
       "sources": [
         "Wikipedia (en)",
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "Pegasus gezi rehberi",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Sözcü"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "7-myra",
@@ -276,6 +306,8 @@
       "kind": "tarihi-alan",
       "lat": 36.25875,
       "lon": 29.98524,
+      "hook": "Kaya mezarları, ahşap Likya evlerine benzetilerek yamaca oyulmuştur.",
+      "priority": "mutlaka",
       "why": "Demre'deki Likya kentinin Roma tiyatrosunun iki yanındaki kayalıklara, ahşap Likya evlerini taklit eden kabartmalı kaya mezarları oyulmuştur. Kentin limanı olan Andriake, bölgenin deniz ticaretini yürütüyordu.",
       "fee": "ucretli",
       "museumCard": true,
@@ -300,6 +332,8 @@
       "kind": "kilise",
       "lat": 36.24475,
       "lon": 29.98547,
+      "hook": "Myra'nın ünlü piskoposu adına yapıldı; 12. yüzyıldan duvar resimleri korunur.",
+      "priority": "vakit-varsa",
       "why": "Myra piskoposu Aziz Nikolaos adına yapılan Bizans kilisesi Orta Çağ'da bir hac durağıydı. Azizin yaşamını anlatan 12. yüzyıl duvar resimleri korunur; kemikleri 1087'de Barili tüccarlarca İtalya'ya götürüldü. Bugün anıt müze olarak gezilir.",
       "fee": "ucretli",
       "museumCard": true,
@@ -323,6 +357,8 @@
       "kind": "tarihi-alan",
       "lat": 36.19083,
       "lon": 29.86139,
+      "hook": "Depremlerle suya gömülen yapı kalıntıları tekneden görülür; köye karadan yol yoktur.",
+      "priority": "vakit-varsa",
       "why": "Kekova Adası'nın kuzey kıyısında depremlerle suya gömülen yapı kalıntıları 4-5 metre derinliğe dek görülür; tekneyle gezilir, üzerinde yüzmek yasaktır. Yalnızca denizden ulaşılan Kaleköy'de (Simena) kale ve kayaya oyulmuş küçük tiyatro vardır.",
       "fee": "ucretli",
       "museumCard": true,
@@ -347,14 +383,17 @@
       "kind": "doga",
       "lat": 36.22877,
       "lon": 29.44915,
-      "why": "Kaş ile Kalkan arasındaki karayolunun altında, Kaputaş Kanyonu'nun denize açıldığı ağızdaki ince çakıllı plaj turkuaz suyuyla bilinir. Plaja yoldan uzun bir merdivenle inilir; su akmadığında köprünün altından kanyonun içine girilebilir.",
+      "hook": "Kanyonun denize açıldığı ağza karayolundan 187 basamakla inilir.",
+      "priority": "vakit-varsa",
+      "why": "Kaş ile Kalkan arasındaki karayolunun altında, Kaputaş Kanyonu'nun denize açıldığı ağızdaki ince çakıllı plaj turkuaz suyuyla bilinir. Plaja yoldan uzun bir merdivenle inilir.",
       "sources": [
         "Küre Ansiklopedi",
         "Wikipedia (en)",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Ekonomist"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "7-patara",
@@ -363,6 +402,8 @@
       "kind": "tarihi-alan",
       "lat": 36.26057,
       "lon": 29.31336,
+      "hook": "Likya Birliği'nin meclis binası ile kilometrelerce uzanan kumsal yan yanadır.",
+      "priority": "vakit-varsa",
       "why": "Gelemiş'teki Likya kentinde Likya Birliği'nin meclis binası onarılarak ayağa kaldırıldı; Nero'nun 64-65 yıllarında yaptırdığı deniz feneri de buradadır. Kalıntıların yanındaki yaklaşık 18 km'lik kumsal, deniz kaplumbağalarının yuva yeridir.",
       "fee": "ucretli",
       "museumCard": true,
@@ -383,6 +424,8 @@
       "kind": "tarihi-alan",
       "lat": 36.51352,
       "lon": 30.05992,
+      "hook": "Tiyatro, stadyum ve hamam, yaklaşık 1.000 metredeki yamaçta teras teras dizilir.",
+      "priority": "meraklisina",
       "why": "Finike-Elmalı yolunda, Arif köyü yakınında yaklaşık 1.000 metrede yamaca basamak basamak kurulmuş kent; hamam ve gymnasium, tiyatro, odeion, stadyum ve agora teraslar boyunca dizilir. Kazılar 1971'de başladı.",
       "fee": "ucretsiz",
       "sources": [
@@ -393,6 +436,161 @@
         "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "7-karain-magarasi",
+      "name": "Karain Mağarası",
+      "district": "Döşemealtı",
+      "kind": "magara",
+      "lat": 37.077831,
+      "lon": 30.5706249,
+      "hook": "Neandertal kalıntılarının çıktığı bu gözlerde yüz binlerce yıl yaşandı.",
+      "priority": "meraklisina",
+      "why": "Antalya'nın yaklaşık 30 km kuzeybatısında, Yağca'da ovadan 100 metre yüksekteki yedi gözlü doğal mağara. 1946'dan beri kazılıyor; Paleolitik'ten Roma dönemine uzanan katmanlar, Helenistik yazıt ve nişler görülüyor. Neandertal insanına ait fosiller burada bulundu.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "node/1811857904",
+        "wikidata": "Q1062421"
+      },
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "Milliyet",
+        "OpenStreetMap",
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+      ],
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "7-limyra",
+      "name": "Limyra Ören Yeri",
+      "district": "Finike",
+      "kind": "tarihi-alan",
+      "lat": 36.341513,
+      "lon": 30.1699445,
+      "hook": "Kalıntıların arasından kaynak suları akar; kentte dört yüzü aşkın kaya mezarı vardır.",
+      "priority": "meraklisina",
+      "why": "Toçak Dağı'nın eteğinde, MÖ 4. yüzyılda Kral Perikle döneminin Likya başkenti. Tiyatro, Ptolemaion, Gaius Caesar'ın anıtı ve Perikle'nin anıt mezarı görülür. Yeri uzun süre aranan Zeus Tapınağı'nın doğu cephesinin bulunduğu 2025 sonunda duyuruldu.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "relation/11891477",
+        "wikidata": "Q780117"
+      },
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "Finike Belediyesi",
+        "Arkeonews",
+        "OpenStreetMap",
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+      ],
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "7-xanthos",
+      "name": "Xanthos Ören Yeri",
+      "district": "Kaş",
+      "kind": "tarihi-alan",
+      "lat": 36.357103,
+      "lon": 29.319945,
+      "hook": "Likya'nın eski başkentinde mezarlar kayaya oyulur, dikmelerin üstüne konurdu.",
+      "priority": "vakit-varsa",
+      "why": "Eşen Çayı'nın doğusundaki Likya kenti, Letoon ile birlikte 1988'den beri UNESCO Dünya Mirası Listesi'nde. Tiyatro, akropol, dikme mezarlar, agora ve Bizans kiliseleri vardır; Kasım 2025'te kazılar ve bazilika mozaiklerinin onarımı sürüyordu.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "way/183321152",
+        "wikidata": "Q464936"
+      },
+      "sources": [
+        "UNESCO Dünya Mirası Merkezi",
+        "Haberler.com (AA)",
+        "OpenStreetMap",
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+      ],
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "7-syedra",
+      "name": "Syedra Ören Yeri",
+      "district": "Alanya",
+      "kind": "tarihi-alan",
+      "lat": 36.4457163,
+      "lon": 32.1477232,
+      "hook": "Dağ yamacında sütunlu cadde, zeytinyağı işlikleri ve vaftiz mağarası gezilir.",
+      "priority": "vakit-varsa",
+      "why": "Alanya'nın yaklaşık 20 km güneydoğusunda, kıyıya bakan dağlık alandaki kent en parlak dönemini 2-4. yüzyıllarda yaşadı. Tiyatrosu, hamamı, stadyumu ve sarnıçları vardır; kazılar sürüyor. Temmuz 2026'da yeni karşılama merkezinin açıldığı duyuruldu.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "way/114278851",
+        "wikidata": "Q1431866"
+      },
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "Hürriyet Daily News",
+        "İletişim Başkanlığı",
+        "OpenStreetMap",
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+      ],
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "7-alanya-muzesi",
+      "name": "Alanya Müzesi",
+      "district": "Alanya",
+      "kind": "muze",
+      "lat": 36.5439367,
+      "lon": 31.9889435,
+      "hook": "52 santimlik bronz Herakles heykeli kendi salonunda sergilenir.",
+      "priority": "vakit-varsa",
+      "why": "1967'de açılan ve 2012'de yenilenen müze, kaleye çıkan yolun başındadır. Gemicilik ve Alanya Kalesi salonları, sikkeler, cam ve takılar gezilir; bahçede zeytin işliği köşesi, girişte çocuk etkinlik odası vardır. Kaleden ayrı biletle girilir.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "kids": "uygun",
+      "access": "uygun",
+      "ids": {
+        "osm": "way/72231171",
+        "wikidata": "Q6051732"
+      },
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "Küre Ansiklopedi",
+        "Ulusal Kanal",
+        "OpenStreetMap",
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+      ],
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "7-side-muzesi",
+      "name": "Side Müzesi",
+      "district": "Manavgat",
+      "kind": "muze",
+      "lat": 36.769035,
+      "lon": 31.3909975,
+      "hook": "Heykel ve lahitler, 2. yüzyıldan kalma bir Roma hamamının salonlarında durur.",
+      "priority": "vakit-varsa",
+      "why": "Agora Hamamı 1959-1961'de onarıldı ve 1962'de müze olarak açıldı. Side kazılarından çıkan heykel, lahit, yazıt, cam ve sikkeler sergilenir. Yenilenen müze Kasım 2024'te yeniden açıldı; ören yerinden ayrı biletle gezilir.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "way/484336466",
+        "wikidata": "Q6032977"
+      },
+      "sources": [
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
+        "Gazete Vatan (AA)",
+        "OpenStreetMap",
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+      ],
+      "verifiedOn": "2026-12-25"
     }
   ],
   "foods": [
@@ -402,7 +600,21 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Tahinli, sarımsaklı sosuyla kuru fasulyeyi ana yemeğe çevirir.",
+      "priority": "mutlaka",
       "description": "Küçük kuru fasulyenin tahin, sarımsak, limon ve üzüm sirkesiyle çırpılan tarator sosuyla karıştırılıp domates, yumurta, maydanoz ve zeytinyağıyla sunulduğu piyaz; Antalya'da ılık olarak, ana yemek gibi ve çoğunlukla köfteyle yenir.",
+      "ingredients": [
+        "Küçük kuru fasulye",
+        "Tahin",
+        "Sarımsak, kaya tuzu",
+        "Limon suyu, üzüm sirkesi",
+        "Domates, maydanoz",
+        "Zeytinyağı"
+      ],
+      "origin": "Geleneği yaklaşık bir asır öncesine dayandırılır. Eskiden Çandır fasulyesiyle yapılırdı; üretimi sınırlı olduğu için bugün daha çok sıra tipi fasulye seçilir.",
+      "whenEaten": "İki gezi yazısı, piyaz ve şiş köfte sunan lokantaları öğle yemeği yeri olarak anar.",
+      "howEaten": "Ana yemek sayılır; fasulye ılıkken sosla karıştırılır, çoğunlukla köfteyle birlikte yenir.",
+      "variants": "Haşlanmış yumurta ve soğan isteğe göre eklenir.",
       "registration": {
         "no": 315,
         "date": "2017-12-29",
@@ -413,7 +625,8 @@
         "Küre Ansiklopedi",
         "yemek.com",
         "National Geographic",
-        "YouTube: Ayaküstü Lezzetler"
+        "YouTube: Ayaküstü Lezzetler",
+        "In Your Pocket"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -423,12 +636,24 @@
       "category": "yemek",
       "registered": false,
       "registrationType": null,
+      "hook": "Çoğu kez yalnızca tuzla çeşnilenip közde pişer; yanında tahinli piyaz gelir.",
+      "priority": "vakit-varsa",
       "description": "Dana ve kuzu kıymasının şişe dizilip közde pişirildiği köfte; Antalya'da tahinli piyaz ve kabak tatlısıyla birlikte sunulması gelenektir. Coğrafi işaret tescili yoktur.",
+      "ingredients": [
+        "Dana ya da kuzu kıyması",
+        "Tuz"
+      ],
+      "whenEaten": "İki gezi yazısı, şiş köfte ve piyaz sunan lokantaları öğle yemeği yeri olarak anar.",
+      "howEaten": "Tahinli piyazla yenir; kabak tatlısı ve pide de sofraya gelir.",
+      "variants": "Dana ile kuzu kıyması karıştırılabilir; oğlak etiyle ve meşe odunu ateşinde yapıldığı da yazılır.",
       "sources": [
         "Haberler.com (AA)",
         "National Geographic",
         "Gazete Oksijen",
-        "yemek.com"
+        "yemek.com",
+        "In Your Pocket",
+        "tripuck",
+        "etstur Let's Go"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -438,17 +663,32 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Kendi suyunda pişen kabağın üstü fırında kızarır, tahin ve cevizle gelir.",
+      "priority": "mutlaka",
       "description": "Döşemealtı'nın Camili köyünden gelen bal kabağı şekerle bekletilip kendi suyunda kısık ateşte pişirilir, sonra fırında üstü kızartılır. Üzerine Manavgat susamından yapılmış çifte kavrulmuş tahin ve ceviz konup oda sıcaklığında sunulur.",
+      "ingredients": [
+        "Bal kabağı",
+        "Toz şeker",
+        "Çifte kavrulmuş tahin",
+        "Ceviz içi",
+        "Limon"
+      ],
+      "whenEaten": "Sonbaharda kabak hasadıyla öne çıkar, kışın da yenir.",
+      "howEaten": "Oda sıcaklığında, üstüne tahin gezdirilip ceviz serpilerek sunulur.",
       "registration": {
         "no": 719,
         "date": "2021-04-12",
+        "holder": "Antalya Ticaret ve Sanayi Odası",
+        "area": "Antalya ili",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "National Geographic",
-        "yemek.com"
+        "yemek.com",
+        "In Your Pocket",
+        "tripuck"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -458,17 +698,33 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Zar gibi ince açılan hamur, kıymalı ya da peynirli içle fırına verilir.",
+      "priority": "vakit-varsa",
       "description": "Merdane kullanılmadan mermer üzerinde havada çevrilerek kâğıt inceliğinde açılan hamurun kıymalı ya da lorlu içe sarılıp kısa sürede fırınlanmasıyla yapılan börek; peynirlisine pudra şekeri serpilebilir, çoğunlukla kahvaltıda yenir.",
+      "ingredients": [
+        "Un",
+        "Su",
+        "Tuz",
+        "Kıyma ya da peynir"
+      ],
+      "origin": "Eski adı fıtır börektir. Bu ad, ramazanda fitre dağıtma geleneğiyle ve böreğin sadaka niyetiyle ikram edilmesiyle ilişkilendirilir.",
+      "whenEaten": "Kahvaltıda ya da ara öğünde yenir; düğün, mevlit ve cenazelerde de sunulur.",
+      "howEaten": "Dilimlenerek sunulur; bir börekçi yanında ayran ve yeşil biber turşusu verir.",
+      "variants": "Kıymalı ve peynirli iki çeşidi vardır; isteğe göre başka içlerle de yapılır.",
       "registration": {
         "no": 736,
         "date": "2021-04-26",
+        "holder": "Antalya Ticaret ve Sanayi Odası",
+        "area": "Antalya ili",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "yemek.com",
-        "National Geographic"
+        "National Geographic",
+        "TGRT Haber",
+        "In Your Pocket"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -478,19 +734,37 @@
       "category": "corba",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Haşlanan dana kelle ve incik etinin yumurta, un ve safranla hazırlanan terbiyeli et suyuyla birleştirildiği çorba; kâsenin dibine yörenin susamsız koşma simidi konur, sarımsak ve sirkeyle yenir.",
+      "hook": "Safranlı, yumurtalı terbiyesi krema kıvamındadır; altında simit bulunur.",
+      "priority": "vakit-varsa",
+      "description": "Haşlanan kelle etinin, kaval kemiği suyu ile yumurta, un ve safranlı terbiyeyle birleştirildiği çorba; kâsenin dibine yörenin susamsız koşma simidi konur, sarımsak ve sirkeyle yenir.",
+      "ingredients": [
+        "Kelle eti",
+        "Kaval kemiği",
+        "Un, yumurta",
+        "Safran",
+        "Limon tuzu, kaya tuzu",
+        "Susamsız koşma simidi"
+      ],
+      "origin": "Tescil belgesi çorbanın geçmişini 1950'li yıllara dayandırır.",
+      "whenEaten": "Daha çok sabahları içilir.",
+      "howEaten": "Tabağa önce koşma simidi, sonra kelle eti konur; terbiye ve kaynar kemik suyu üstüne dökülür.",
       "registration": {
         "no": 1200,
         "date": "2022-08-24",
+        "holder": "Muratpaşa Belediyesi",
+        "area": "Antalya ili",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Muratpaşa Belediyesi 2022'de iki paçacıya coğrafi işaret belgesi verdi. Bir yazı, birinde 08.00'den sonra çorbanın bitebildiğini söyler.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "Sözcü",
-        "YouTube: Ayaküstü Lezzetler"
+        "YouTube: Ayaküstü Lezzetler",
+        "tripuck",
+        "Muratpaşa Belediyesi"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "7-hibes",
@@ -498,11 +772,26 @@
       "category": "yemek",
       "registered": false,
       "registrationType": null,
+      "hook": "Tahine acı, sarımsak ve kimyon katılan bu ezme ekmekle yenir.",
+      "priority": "vakit-varsa",
       "description": "Tahinin sarımsak, limon suyu, kimyon ve pul biberle çırpılarak koyu bir ezmeye dönüştürüldüğü acılı Antalya mezesi; haşlanmış patates ya da fasulyeyle de sunulur. Coğrafi işaret tescili yoktur.",
+      "ingredients": [
+        "Tahin",
+        "Sarımsak",
+        "Limon suyu, su",
+        "Kimyon",
+        "Pul biber",
+        "Zeytinyağı"
+      ],
+      "whenEaten": "Yemeğin başında, meze olarak yenir.",
+      "howEaten": "Pul biber zeytinyağında kızdırılıp üstüne gezdirilir; ekmekle yenir.",
+      "howToFind": "Evlerde sık yapılır; Antalya'da birçok yerel restoranın meze listesinde bulunur.",
       "sources": [
         "National Geographic",
         "yemek.com",
-        "YouTube: Ayaküstü Lezzetler"
+        "YouTube: Ayaküstü Lezzetler",
+        "etstur Let's Go",
+        "tripuck"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -512,16 +801,27 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Çekirdeksiz ve bol suludur; kış ortasında en uygun zamanındadır.",
+      "priority": "vakit-varsa",
       "description": "Finike'de Akçay ve Alakır çaylarının taşıdığı alüvyonlu topraklarda yetişen çekirdeksiz Washington Navel portakalı; yeşilken kasımda turuncuya döner, aralık ile şubat arasında hasat edilir ve suyu bol olur.",
+      "whenEaten": "En uygun dönemi aralık, ocak ve şubattır.",
+      "months": [
+        1,
+        2,
+        11,
+        12
+      ],
       "registration": {
         "no": 106,
         "date": "2008-12-26",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Çoğu iç piyasaya verilir. Ziraat odası, bazı pazarlarda başka yörelerin portakalının da bu adla satıldığını söylüyor; üretim yeri sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Dünya"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -531,18 +831,71 @@
       "category": "corba",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Haşlanmış tavuk, pirinçli küçük köfteler, nohut ve pirincin salçalı ve naneli et suyunda pişirildiği Alanya çorbası; özel günlerde, kalabalık sofralarda ve ramazanda yapılır.",
+      "hook": "Adını içindeki küçük köftelerden alır; düğün sofralarının çorbasıdır.",
+      "priority": "vakit-varsa",
+      "description": "Haşlanmış tavuk ya da işkembe, pirinçli küçük köfteler, nohut ve pirincin salçalı ve naneli et suyunda pişirildiği Alanya çorbası; özel günlerde, kalabalık sofralarda ve ramazanda yapılır.",
+      "ingredients": [
+        "Yağsız keçi kıyması",
+        "İşkembe ya da tavuk eti",
+        "Nohut",
+        "Pirinç",
+        "Domates, salça, tereyağı",
+        "Kuru nane, limon suyu"
+      ],
+      "origin": "Adındaki gülük ya da hülük, içine konan küçük köftelere verilen addır. Alanya'da Düğün Çorbası diye de bilinir.",
+      "whenEaten": "Düğün, mevlit ve cenazelerde, konuk sofralarında sunulur; gündelik olarak da yenir.",
+      "howEaten": "Yanında pide ve lahana turşusuyla sunulur.",
+      "variants": "İşkembeli ve tavuklu iki yapılışı vardır.",
       "registration": {
         "no": 459,
         "date": "2019-09-26",
+        "holder": "Alanya Belediyesi",
+        "area": "Antalya ili Alanya ilçesi",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Bir gezi yazısına göre Alanya'da ev yemeği yapan lokantalarda, daha çok kış aylarında bulunur.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "yemek.com",
-        "Gazete Vatan (AA)"
+        "Gazete Vatan (AA)",
+        "etstur Let's Go",
+        "Cumhuriyet"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "7-alanya-fistikli-limonata",
+      "name": "Alanya Fıstıklı Limonata",
+      "category": "icecek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "hook": "Bardağa kavrulmuş yer fıstığı katılır; ekşisini fıstık dengeler.",
+      "priority": "vakit-varsa",
+      "description": "Şekerle ovulan limon kabuğuna limon ve portakal suyuyla su katılıp süzülerek yapılan soğuk içecek. Servis sırasında üstüne kavrulmuş, kabuğu soyulmuş tuzsuz yer fıstığı konur; renk ya da aroma verici katılmaz.",
+      "ingredients": [
+        "Limon",
+        "Portakal",
+        "Toz şeker",
+        "Su",
+        "Tuzsuz kavrulmuş yer fıstığı"
+      ],
+      "origin": "Önceleri nişan ve düğün gibi günlerde konuklara sunulmak için yapılırdı; zamanla her gün üretilen ve satılan bir içecek oldu.",
+      "whenEaten": "En çok yazın içilir; düğün, nişan, sünnet ve bayramlarda konuklara sunulur.",
+      "howEaten": "Soğuk içilir; isteyen nane yaprağı da ekler.",
+      "registration": {
+        "no": 1572,
+        "date": "2024-04-17",
+        "holder": "Alanya Belediyesi",
+        "area": "Antalya ili Alanya ilçesi",
+        "group": "Alkolsüz içecekler"
+      },
+      "howToFind": "Yıl boyunca özel günlerde sunulur, ticari olarak da üretilir. Satıldığı bir yer kaynaklarda bulunamadı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "TRT Haber (AA)",
+        "Hürriyet Daily News"
+      ],
+      "verifiedOn": "2026-12-25"
     }
   ],
   "venues": [
@@ -553,12 +906,13 @@
       "address": "Güneş Mahallesi, Yeni Toptancı Hal, Altınova Caddesi No:840",
       "lat": null,
       "lon": null,
+      "role": "yeme-icme",
+      "hook": "Toptancı halinde şiş köfte ile tahinli piyaz bir arada yenir.",
       "foods": [
         "7-antalya-sis-kofte",
-        "7-antalya-piyazi",
-        "7-antalya-kabak-tatlisi"
+        "7-antalya-piyazi"
       ],
-      "why": "Yeni Toptancı Hal içindeki şişçi; şiş köfte, kuzu şiş, tahinli piyaz ve kabak tatlısıyla öneriliyor. Ağustos 2026'da bir yemek yazarının Türkiye'deki birinci köfte tercihi olarak haberlere konu oldu, Ekim 2026'da bir lezzet turu videosunda yer aldı.",
+      "why": "Yeni Toptancı Hal'deki şişçi, şiş köfte ve Antalya usulü tahinli piyazla öneriliyor; kuzu şişi de anılıyor. Ağustos 2026 tarihli bir haberde de adı geçiyor. Gitmeden bakılmalı.",
       "sources": [
         "yemek.com",
         "Politikam",
@@ -566,7 +920,7 @@
         "YouTube: Atakan & Cemile",
         "YouTube: Ayaküstü Lezzetler"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "7-7-mehmet",
@@ -575,10 +929,12 @@
       "address": "Meltem Mahallesi, Atatürk Kültür Parkı, Dumlupınar Bulvarı No:201",
       "lat": 36.88098,
       "lon": 30.6634,
+      "role": "yeme-icme",
+      "hook": "Kıyıya bakan tepede odun fırınından çıkan kabak tatlısı yenir.",
       "foods": [
         "7-antalya-kabak-tatlisi"
       ],
-      "why": "Atatürk Kültür Parkı'nda kıyıya bakan tepedeki köklü restoran; Akdeniz ve Türk mutfağı, zeytinyağlılar, mezeler ve odun fırınında pişen kabak tatlısı için öneriliyor. 2025 tarihli bir gezi yazısında ve Ekim 2026 tarihli bir lezzet videosunda yer aldı.",
+      "why": "Atatürk Kültür Parkı'nda kıyıya yakın tepedeki köklü restoran; Akdeniz ve Türk mutfağı, zeytinyağlılar, mezeler ve odun fırınında pişen kabak tatlısı için öneriliyor. Eylül 2025 tarihli bir gezi yazısında yer aldı. Gitmeden bakılmalı.",
       "ids": {
         "osm": "node/3569129293"
       },
@@ -587,9 +943,97 @@
         "yemek.com",
         "YouTube: Atakan & Cemile",
         "YouTube: Ayaküstü Lezzetler",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "In Your Pocket"
       ],
       "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "7-ozgul-kebap-sisci-ibo",
+      "name": "Özgül Kebap Şişçi İbo",
+      "district": "Muratpaşa",
+      "address": "Elmalı Mahallesi, 17. Sokak 2/C",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "hook": "Kent merkezinde öğle vakti şiş köfte ile tahinli piyaz yenir.",
+      "foods": [
+        "7-antalya-sis-kofte",
+        "7-antalya-piyazi"
+      ],
+      "why": "Muratpaşa'nın Elmalı Mahallesi'ndeki kebapçı, şiş köftesi ve tek başına öğle yemeği olabilecek tahinli piyazıyla anılıyor. Eylül 2025 ve Kasım 2026 tarihli iki ayrı gezi yazısı, bu iki yemek için burayı öneriyor.",
+      "sources": [
+        "National Geographic",
+        "In Your Pocket"
+      ],
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "7-topcu-kebap",
+      "name": "Topçu Kebap",
+      "district": "Muratpaşa",
+      "address": "Elmalı Mahallesi, Kazım Özalp Caddesi No:21",
+      "lat": 36.887971,
+      "lon": 30.705322,
+      "role": "yeme-icme",
+      "hook": "Kent merkezinde, öğle arasında şiş köfte ve piyaz yenir.",
+      "foods": [
+        "7-antalya-sis-kofte",
+        "7-antalya-piyazi"
+      ],
+      "why": "Kazım Özalp Caddesi'ndeki lokanta, şiş köfte ve piyaz için 2019'dan 2026'ya uzanan yazılarda öneriliyor; 2019 tarihli yazı kuzu şişini, yaprak dönerini ve tatlılarını da sayıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "wikidata": "Q135582448"
+      },
+      "sources": [
+        "In Your Pocket",
+        "yemek.com",
+        "Sözcü",
+        "Wikidata"
+      ],
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "7-borekci-tevfik",
+      "name": "Börekçi Tevfik",
+      "district": "Muratpaşa",
+      "address": "Sinan Mahallesi, Peker Caddesi, 1255. Sokak, Ay İşhanı",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "hook": "Serpme börek, dökme fırında pişirilip sunulur.",
+      "foods": [
+        "7-antalya-serpme-boregi"
+      ],
+      "why": "Ay İşhanı'ndaki börekçide kıymalı-maydanozlu ve lor peynirli serpme börek yenir; sadesine pudra şekeri serpilir. Ustası, dedesinin 1930'larda Kalekapısı'nda başlattığı mesleği sürdürdüğünü söylüyor. Gitmeden bakılmalı.",
+      "sources": [
+        "TGRT Haber",
+        "yemek.com",
+        "Sözcü",
+        "Nomado Travel"
+      ],
+      "verifiedOn": "2026-12-25"
+    }
+  ],
+  "buys": [
+    {
+      "id": "7-dosemealti-el-halisi",
+      "name": "Döşemealtı El Halısı",
+      "kind": "el-sanati",
+      "hook": "Teke Yörükleri sarma tezgâhta, koyun yününden dokur.",
+      "description": "Döşemealtı'na yerleşen Teke Yörüklerinin Türk (Gördes) düğümüyle dokuduğu yün halı. Kenarı kilim gibi örülür, desenleri geometriktir. Tescil belgesinde boyutlar 71x120 ile 143x196 cm arasında verilir.",
+      "registration": {
+        "no": 796,
+        "date": "2021-07-08",
+        "holder": "Döşemealtı Belediyesi",
+        "area": "Antalya ili Döşemealtı ilçesi",
+        "group": "Halılar ve kilimler"
+      },
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Habertürk"
+      ],
+      "verifiedOn": "2026-12-25"
     }
   ]
 }

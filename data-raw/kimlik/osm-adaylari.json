@@ -643,6 +643,17 @@
       "wikidata": "Q81593"
     },
     {
+      "key": "yer:7-alanya-muzesi",
+      "osm": "way/72231171",
+      "fetchedOn": "2026-12-14",
+      "name": "Alanya Arkeoloji Müzesi",
+      "lat": 36.5439367,
+      "lon": 31.9889435,
+      "nameMatches": false,
+      "shared": false,
+      "wikidata": "Q6051732"
+    },
+    {
       "key": "yer:7-asagi-duden-selalesi",
       "osm": "node/27597250",
       "fetchedOn": "2026-12-14",
@@ -686,6 +697,17 @@
       "shared": false
     },
     {
+      "key": "yer:7-karain-magarasi",
+      "osm": "node/1811857904",
+      "fetchedOn": "2026-12-14",
+      "name": "Karain Mağarası",
+      "lat": 37.077831,
+      "lon": 30.5706249,
+      "nameMatches": true,
+      "shared": false,
+      "wikidata": "Q1062421"
+    },
+    {
       "key": "yer:7-koprulu-kanyon",
       "osm": "node/311043250",
       "fetchedOn": "2026-12-14",
@@ -695,6 +717,17 @@
       "nameMatches": true,
       "shared": false,
       "wikidata": "Q2090725"
+    },
+    {
+      "key": "yer:7-limyra",
+      "osm": "relation/11891477",
+      "fetchedOn": "2026-12-14",
+      "name": "Limyra",
+      "lat": 36.341513,
+      "lon": 30.1699445,
+      "nameMatches": true,
+      "shared": false,
+      "wikidata": "Q780117"
     },
     {
       "key": "yer:7-manavgat-selalesi",
@@ -752,6 +785,39 @@
       "shared": false,
       "wikidata": "Q152405",
       "elle": true
+    },
+    {
+      "key": "yer:7-side-muzesi",
+      "osm": "way/484336466",
+      "fetchedOn": "2026-12-14",
+      "name": "Side Müzesi",
+      "lat": 36.769035,
+      "lon": 31.3909975,
+      "nameMatches": true,
+      "shared": false,
+      "wikidata": "Q6032977"
+    },
+    {
+      "key": "yer:7-syedra",
+      "osm": "way/114278851",
+      "fetchedOn": "2026-12-14",
+      "name": "Syedra Antik Kenti",
+      "lat": 36.4457163,
+      "lon": 32.1477232,
+      "nameMatches": false,
+      "shared": false,
+      "wikidata": "Q1431866"
+    },
+    {
+      "key": "yer:7-xanthos",
+      "osm": "way/183321152",
+      "fetchedOn": "2026-12-14",
+      "name": "Xanthos",
+      "lat": 36.357103,
+      "lon": 29.319945,
+      "nameMatches": true,
+      "shared": false,
+      "wikidata": "Q464936"
     },
     {
       "key": "mekan:7-7-mehmet",
@@ -3818,6 +3884,17 @@
       "wikidata": "Q6034096"
     },
     {
+      "key": "yer:33-gozne-kalesi",
+      "osm": "node/3708195436",
+      "fetchedOn": "2026-12-14",
+      "name": "Gözne Kalesi",
+      "lat": 36.9919262,
+      "lon": 34.5750721,
+      "nameMatches": true,
+      "shared": false,
+      "wikidata": "Q18639253"
+    },
+    {
       "key": "yer:33-kanlidivane",
       "osm": "way/183122708",
       "fetchedOn": "2026-12-14",
@@ -3851,6 +3928,17 @@
       "wikidata": "Q1524213"
     },
     {
+      "key": "yer:33-mersin-muzesi",
+      "osm": "way/830804707",
+      "fetchedOn": "2026-12-14",
+      "name": "Mersin Arkeoloji Müzesi",
+      "lat": 36.7814697,
+      "lon": 34.6012681,
+      "nameMatches": true,
+      "shared": false,
+      "wikidata": "Q60785782"
+    },
+    {
       "key": "yer:33-narlikuyu-mozaik-muzesi",
       "osm": "way/1005778353",
       "fetchedOn": "2026-12-14",
@@ -3860,6 +3948,17 @@
       "nameMatches": true,
       "shared": false,
       "wikidata": "Q25476390"
+    },
+    {
+      "key": "yer:33-silifke-muzesi",
+      "osm": "node/1926010966",
+      "fetchedOn": "2026-12-14",
+      "name": "Silifke Müzesi",
+      "lat": 36.373513,
+      "lon": 33.9423927,
+      "nameMatches": true,
+      "shared": false,
+      "wikidata": "Q637053"
     },
     {
       "key": "yer:33-soli-pompeiopolis",
@@ -3891,6 +3990,17 @@
       "lon": 34.8934728,
       "nameMatches": true,
       "shared": false
+    },
+    {
+      "key": "yer:33-tarsus-muzesi",
+      "osm": "relation/5311706",
+      "fetchedOn": "2026-12-14",
+      "name": "Tarsus Müzesi",
+      "lat": 36.9171734,
+      "lon": 34.8921656,
+      "nameMatches": true,
+      "shared": false,
+      "wikidata": "Q16334462"
     },
     {
       "key": "mekan:33-memos-tantuni",

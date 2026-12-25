@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { atlasByPlate } from '../../data/atlas';
+import { MALATYA_SAMPLE } from '../../data/atlas/sampleProvinces.testHelper';
 import { REGIONS, provinces } from '../../data/provinces';
 import { compareTr } from '../turkish';
 import { journalEntries } from './derived';
@@ -22,9 +23,8 @@ const ARTVIN = 8;
 const ELAZIG = 23;
 const GAZIANTEP = 27;
 const KONYA = 42;
+const MALATYA = 44;
 const TRABZON = 61;
-const YALOVA = 77;
-const OSMANIYE = 80;
 
 function allStamps(journal: Journal): ProvinceStamp[] {
   return stampSummary(journal, atlasByPlate).regions.flatMap((region) => region.provinces);
@@ -117,8 +117,8 @@ describe('damga eşiği', () => {
 
   it('ilde o kadar kayıt yoksa hepsi yeter', () => {
     const strict = setStampThreshold(EMPTY_JOURNAL, { places: 10, foods: 5 });
-    expect(provinceStamp(strict, OSMANIYE, atlasByPlate).places.need).toBe(5);
-    expect(provinceStamp(strict, YALOVA, atlasByPlate).foods.need).toBe(3);
+    // Örnek ilde 4 yer ve 3 lezzet vardır; atlastaki illerin sayısı içerik eklendikçe eşiği aşabilir.
+    expect(provinceStamp(strict, MALATYA, { ...atlasByPlate, [MALATYA]: MALATYA_SAMPLE })).toMatchObject({ places: { need: 4 }, foods: { need: 3 } });
     expect(provinceStamp(strict, ELAZIG, atlasByPlate)).toMatchObject({ places: { need: 10 }, foods: { need: 5 } });
   });
 

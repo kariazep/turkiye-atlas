@@ -1,8 +1,10 @@
 {
   "schemaVersion": 2,
   "province": 1,
-  "updatedOn": "2026-12-24",
-  "contentLevel": 1,
+  "updatedOn": "2026-12-25",
+  "contentLevel": 2,
+  "tagline": "Zırhla kıyılan kebabı, sabah ciğeri, Taşköprü'sü ve Varda Köprüsü'yle bilinir.",
+  "intro": "Adana, Seyhan Nehri kıyısında bir kenttir. Kent merkezinde Sabancı Merkez Camii, Büyük Saat Kulesi ve Roma döneminden kalan Taşköprü vardır. Karaisalı'da demiryolu Varda Köprüsü'yle vadiyi aşar, Kapıkaya Kanyonu'nda tırmanılır; ovada Yılankale, Kozan'da Anavarza Antik Kenti gezilir. Sofrada zırhla kıyılan kebap, sabah yenen ciğer, gece yenen şırdan ve şalgam vardır; yazın bici bici yenir, kışın Kozan portakalı toplanır.",
   "whenToGo": "Nisan, mayıs, ekim ve kasım gezmek için ılımandır. Haziran, temmuz, ağustos ve eylül sıcak geçer.",
   "bestMonths": [
     4,
@@ -18,13 +20,16 @@
       "kind": "kopru",
       "lat": 36.98628,
       "lon": 35.33512,
+      "hook": "Gün batımında ve akşam ışıkları yandığında yürümek için önerilir.",
+      "priority": "mutlaka",
       "why": "Seyhan Nehri üzerindeki Roma köprüsü büyük olasılıkla 2. yüzyılda yapıldı, Justinianus döneminde yenilendi. Bugün yaklaşık 310 metre uzunluğunda; 2007'de araç trafiğine kapatıldı, yalnızca yayalar geçiyor.",
       "sources": [
         "Wikipedia (en)",
         "Habertürk",
         "goturkiye.com",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "yolcu360 blog"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -35,6 +40,8 @@
       "kind": "cami",
       "lat": 36.99175,
       "lon": 35.33405,
+      "hook": "Merkez Park'tan yürüyerek varılır; akşam ışıklandırması öne çıkar.",
+      "priority": "vakit-varsa",
       "why": "Seyhan kıyısında, Merkez Park'ın yanında 1988-1998 arasında yapılan altı minareli cami; 28.500 kişilik kapasitesi ve 32 metre çaplı ana kubbesiyle Türkiye'nin en büyük camileri arasında anılır, kentin simgelerindendir.",
       "ids": {
         "osm": "relation/1653339",
@@ -45,7 +52,8 @@
         "Gazete Vatan",
         "goturkiye.com",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "yolcu360 blog"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -56,6 +64,8 @@
       "kind": "kule",
       "lat": 36.98387,
       "lon": 35.33018,
+      "hook": "Cephesi akşamüstü ışığında daha belirgin görünür.",
+      "priority": "vakit-varsa",
       "why": "1882'de tamamlanan 32 metrelik kesme taş saat kulesi, yapıldığı dönemde Osmanlı kentlerindeki saat kulelerinin en yükseğiydi. Tarihî çarşının ve ciğercilerin bulunduğu eski kent merkezinin ortasında durur.",
       "ids": {
         "osm": "way/1193995628"
@@ -65,7 +75,8 @@
         "Habertürk",
         "goturkiye.com",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "yolcu360 blog"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -76,6 +87,8 @@
       "kind": "cami",
       "lat": 36.98485,
       "lon": 35.33089,
+      "hook": "Taş ve çini süslemeleri görülür; avlusu öğleden sonra gölgelenir.",
+      "priority": "vakit-varsa",
       "why": "Ramazanoğulları beyi Halil Bey'in 1513'te başlattığı, oğlu Piri Mehmet Paşa'nın 1541'de bitirdiği cami; medrese ve türbesiyle bir külliyedir. Memluk, Selçuklu ve Osmanlı izleri taşır, mihrap duvarı İznik çinileriyle kaplıdır.",
       "ids": {
         "osm": "way/989830261",
@@ -86,7 +99,8 @@
         "Habertürk",
         "goturkiye.com",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "yolcu360 blog"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -97,7 +111,10 @@
       "kind": "muze",
       "lat": 36.99505,
       "lon": 35.31315,
+      "hook": "Eski bir dokuma fabrikasında yalnızca bölgeden gelen eserler sergilenir.",
+      "priority": "vakit-varsa",
       "why": "1907 yapımı Milli Mensucat dokuma fabrikası müzeye çevrildi: arkeoloji bölümü 2017'de, mozaik salonu 2018'de, tarım, sanayi ve kent kültürü salonları sonra açıldı. Yaklaşık 61.000 metrekareyle ülkenin en büyük müze yapıları arasında sayılır.",
+      "duration": "2sa",
       "fee": "ucretli",
       "museumCard": true,
       "sources": [
@@ -106,7 +123,8 @@
         "goturkiye.com",
         "Wikidata",
         "OpenStreetMap",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "yolcu360 blog"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -114,15 +132,18 @@
       "id": "1-merkez-park",
       "name": "Merkez Park ve Seyhan Kıyısı",
       "district": "Seyhan",
-      "kind": "doga",
+      "kind": "park",
       "lat": 36.99556,
       "lon": 35.335,
-      "why": "Seyhan Nehri'nin iki yakasına yayılan yaklaşık 33 hektarlık kent parkı 2004-2008 arasında yapıldı. Göletleri, yaklaşık 3 km yürüyüş ve bisiklet yolu, açık hava tiyatrosu ve kürek iskelesiyle nehir kıyısında gezmek için en rahat yerdir.",
+      "hook": "Kent merkezinde sabah yürüyüşü için önerilen yeşil kıyıdır.",
+      "priority": "vakit-varsa",
+      "why": "Seyhan Nehri'nin iki yakasına yayılan yaklaşık 33 hektarlık kent parkı 2004-2008 arasında yapıldı. Göletleri, yaklaşık 3 km yürüyüş ve bisiklet yolu, açık hava tiyatrosu ve kürek iskelesiyle nehir kıyısında gezmeye elverişlidir.",
       "sources": [
         "Wikipedia (en)",
         "Gazete Vatan",
         "goturkiye.com",
-        "Wikidata"
+        "Wikidata",
+        "yolcu360 blog"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -133,6 +154,8 @@
       "kind": "kopru",
       "lat": 37.2434,
       "lon": 34.97678,
+      "hook": "Adana ile Kayseri arasında işleyen Erciyes Ekspresi bu köprüden geçer.",
+      "priority": "mutlaka",
       "why": "Hacıkırı köyü yakınında derin bir vadiyi aşan taş demiryolu köprüsü, Bağdat demiryolu için 1905-1912 arasında Alman şirketlerince yapıldı. Yaklaşık 98 metre yüksekliğinde, 172 metre uzunluğundadır; trenler hâlâ geçer, Skyfall filminde göründü.",
       "sources": [
         "Wikipedia (en)",
@@ -140,7 +163,8 @@
         "goturkiye.com",
         "Wikidata",
         "OpenStreetMap",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Bengütürk"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -151,6 +175,8 @@
       "kind": "doga",
       "lat": 37.25433,
       "lon": 35.00661,
+      "hook": "Kışın da tırmanılır; sarp duvarların arasında çay boyunca yürünür.",
+      "priority": "meraklisina",
       "why": "Çakıt Çayı'nın Karaisalı'da açtığı kanyon boyunca 7 km'yi aşan bir yürüyüş yolu uzanır; sarp duvarlarında 100'den fazla tırmanış rotası vardır. 2022'de kesin korunacak hassas alan ilan edildi; Varda Köprüsü'ne yakındır.",
       "ids": {
         "osm": "way/1214072175"
@@ -170,6 +196,8 @@
       "kind": "kale",
       "lat": 37.01489,
       "lon": 35.7478,
+      "hook": "Kısa ama taşlı bir patikayla çıkılır; gün batımını izlemek için önerilir.",
+      "priority": "vakit-varsa",
       "why": "Ceyhan Nehri'nin doğu kıyısında kayalık bir tepeye kurulu 12-13. yüzyıl Kilikya Ermeni kalesi; üç avlusu, at nalı biçimli kuleleri ve kabartmalı giriş kapısıyla bölgenin en iyi korunmuş kalelerinden sayılır. Halk onu Şahmeran'la anar.",
       "ids": {
         "osm": "node/1301162534",
@@ -180,7 +208,8 @@
         "Kültür Envanteri",
         "Habertürk",
         "goturkiye.com",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "yolcu360 blog"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -191,6 +220,8 @@
       "kind": "tarihi-alan",
       "lat": 37.2564,
       "lon": 35.89855,
+      "hook": "Sütunlu caddesi çift şeritlidir; 200 metrelik kayalıktaki kaleden ova görünür.",
+      "priority": "mutlaka",
       "why": "Ova ortasında yükselen kayalığın eteğindeki Kilikya kenti; üç kemerli zafer takı, onarılıp yeniden açılan sütunlu caddesi, tiyatro, stadyum, su kemerleri ve tepedeki kaleyle gezilir. UNESCO Dünya Mirası Geçici Listesi'ndedir.",
       "fee": "ucretsiz",
       "sources": [
@@ -200,7 +231,8 @@
         "Wikidata",
         "OpenStreetMap",
         "YouTube: Alp Yollarda",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "NTV"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -211,7 +243,9 @@
       "kind": "kale",
       "lat": 37.44141,
       "lon": 35.80878,
-      "why": "Kozan'ın üzerindeki yaklaşık 400 metrelik tepeye kurulu kale, 1198'de başkent ilan edilen Sis'in yönetim merkeziydi. Yaklaşık 44 burcu ve 6 km'yi bulan surları vardır; bir bölümü onarıldı. Gitmeden açık mı bakılmalı.",
+      "hook": "Eski başkent Sis buradan yönetilirdi; surları 6 kilometreyi bulur.",
+      "priority": "meraklisina",
+      "why": "Kozan'ın üzerindeki yaklaşık 400 metrelik tepeye kurulu kale, 1198'de başkent ilan edilen Sis'in yönetim merkeziydi. Yaklaşık 44 burcu ve 6 km'yi bulan surları vardır; bir bölümü onarıldı. Gitmeden bakılmalı.",
       "sources": [
         "Küre Ansiklopedi",
         "Gazete Vatan",
@@ -228,7 +262,9 @@
       "kind": "tarihi-alan",
       "lat": 36.95674,
       "lon": 35.6259,
-      "why": "Ceyhan Nehri üzerindeki dokuz kemerli taş köprü, antik Mopsuestia kentinin höyüğü, 1542 tarihli Havraniye Kervansarayı ve 4. yüzyıla tarihlenen kilise mozaikleri bir aradadır; mozaiklerin bir bölümü bulunduğu yerde korunur.",
+      "hook": "Kilise mozaiklerinin bir bölümü bulunduğu yerde korunur.",
+      "priority": "vakit-varsa",
+      "why": "Ceyhan Nehri üzerindeki dokuz kemerli taş köprü, antik Mopsuestia kentinin höyüğü, 1542 tarihli Havraniye Kervansarayı ve 4. yüzyıla tarihlenen kilise mozaikleri bir aradadır.",
       "ids": {
         "osm": "way/57849335",
         "wikidata": "Q6041512"
@@ -250,10 +286,24 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Bir yaşından küçük erkek kuzu eti kuyruk yağıyla birlikte zırhla elde kıyılır, yalnızca tuz ve kırmızıbiberle yoğrulup geniş demir şişlerde alevsiz meşe kömüründe pişirilir; lavaş, közlenmiş domates-biber ve sumaklı soğanla sunulur.",
+      "hook": "Pişerken etin üstünde oluşan yağ pideyle alınır; pide, şişin üstünde sıcak tutulur.",
+      "priority": "mutlaka",
+      "description": "En az bir yaşındaki erkek koyunun eti kuyruk yağıyla birlikte zırhla elde kıyılır, yalnızca tuz ve kırmızıbiberle yoğrulup geniş demir şişlerde alevsiz kömürde pişirilir; pide, közlenmiş domates-biber ve sumaklı soğanla sunulur.",
+      "ingredients": [
+        "Erkek koyun eti",
+        "Kuyruk yağı",
+        "Kuru kırmızıbiber",
+        "Tuz",
+        "Taze biber (bir türünde)"
+      ],
+      "whenEaten": "Lokantalarda gün boyu pişirilir.",
+      "howEaten": "Yağlanmış pide üstünde, domates ve yeşil biberle sunulur; yanında sumaklı soğan ve ezme gelir.",
+      "variants": "Harca doğranmış taze kırmızıbiber katılan türü vardır; bir buçuk porsiyonda 180 gram et bulunur.",
       "registration": {
         "no": 65,
         "date": "2005-02-08",
+        "holder": "Adana Ticaret Odası",
+        "area": "Adana ili; belgedeki özelliklere uyulursa başka yerde de yapılabilir.",
         "group": "Yemekler ve çorbalar"
       },
       "sources": [
@@ -263,7 +313,7 @@
         "Daily Sabah",
         "goturkiye.com"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "1-adana-salgami",
@@ -271,12 +321,36 @@
       "category": "icecek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Geleneksel yöntemle kışın yaklaşık 20, yazın 10 günde mayalanır.",
+      "priority": "mutlaka",
       "description": "Mor havuç, şalgam, bulgur, tuz ve suyla mayalandırılarak yapılan ekşi, koyu kırmızı içecek; kebap ve ciğerin yanında içilir, kışın tüketimi artar. 2026'da AB'de de korumalı coğrafi işaret olarak tescillendi.",
+      "ingredients": [
+        "Mor (siyah) havuç",
+        "Şalgam",
+        "Bulgur unu",
+        "Kaya tuzu",
+        "Su",
+        "Acı biber (isteğe bağlı)"
+      ],
+      "origin": "Tescil belgesi, içeceğin Adana'da yüzyıllardır üretildiğini yazar.",
+      "whenEaten": "Kebap ve ciğer sofrasında içilir; kışın tüketimi artar.",
+      "howEaten": "Acılı ya da acısız istenir; bardağa havuç parçası da konabilir.",
+      "variants": "Mayalanırken kuru acı biber ya da sarımsak katılan türleri vardır.",
       "registration": {
         "no": 489,
         "date": "2020-03-06",
+        "holder": "Adana Ticaret Odası",
+        "area": "Adana ili.",
         "group": "Alkolsüz içecekler"
       },
+      "whereToBuy": [
+        {
+          "name": "Ali Göde Şalgam",
+          "kind": "satis-yeri",
+          "district": "Seyhan",
+          "note": "Kuruköprü, Kurtuluş Caddesi; 2025 tarihli bir rehberde önerilir."
+        }
+      ],
       "badges": [
         "ab-tescil"
       ],
@@ -285,7 +359,8 @@
         "NTV",
         "TRT Haber",
         "Türk Patent ve Marka Kurumu",
-        "goturkiye.com"
+        "goturkiye.com",
+        "yolcu360 blog"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -295,12 +370,31 @@
       "category": "yemek",
       "registered": false,
       "registrationType": null,
+      "hook": "Sabahın erken saatinde sofraların çevresinde toplanılan bir kahvaltıdır.",
+      "priority": "vakit-varsa",
       "description": "Kuzu ciğerinin küçük parçalar hâlinde şişe dizilip kömür ateşinde pişirilmesiyle yapılır; Adana'da sabah kahvaltısında, yeşillik, sumaklı soğan ve şalgamla yenir. Kazancılar Çarşısı'ndaki ciğerciler sokağı bu kahvaltıyla bilinir.",
+      "ingredients": [
+        "Kuzu ciğeri",
+        "Kuyruk yağı"
+      ],
+      "origin": "Kazancılar Çarşısı'nda sabahları ciğer yeme geleneğinin yüz yılı aştığı yazılır.",
+      "whenEaten": "Kahvaltıda yenir; birçok ciğerci 05.30 ile 06.00 arasında açılır.",
+      "howEaten": "Soğan, maydanoz, ezme, közlenmiş sebze ve lavaşla sunulur; yanında şalgam içilir.",
+      "variants": "Lavaşa sarılı dürüm olarak da yenir.",
+      "whereToBuy": [
+        {
+          "name": "Kazancılar Çarşısı",
+          "kind": "carsi-pazar",
+          "district": "Seyhan",
+          "note": "Ciğerciler Sokağı'nda sabah erkenden sofra kurulur."
+        }
+      ],
       "sources": [
         "Daily Sabah",
         "yemek.com",
         "Hürriyet",
-        "goturkiye.com"
+        "goturkiye.com",
+        "DHA"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -310,17 +404,31 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Gece yarısından sonra kaldırım kenarındaki taburelerde elle yenir.",
+      "priority": "mutlaka",
       "description": "Kuzunun dört mide bölmesinden biri olan şırdanın pirinç, iç yağı ve baharatla doldurulup dikilerek haşlanmasıyla yapılır; kimyon ve pul biberle, çoğunlukla gece yenir.",
+      "ingredients": [
+        "Kuzu şırdanı",
+        "Pirinç",
+        "İç yağı",
+        "Baharat",
+        "Kimyon ve pul biber"
+      ],
+      "whenEaten": "Geceleri yenir; bir satıcı en yoğun saatleri 21.00 ile 03.00 arası diye verir.",
+      "howEaten": "Kimyonu ve pul biberi bol tutulur; çatal bıçak kullanılmadan, elle yenir.",
       "registration": {
         "no": 575,
         "date": "2020-10-26",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Akşam kurulan tezgâhlar Büyük Saat çevresinden Turgut Özal Bulvarı'na uzanır, sabaha kadar açıktır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "Daily Sabah",
-        "goturkiye.com"
+        "goturkiye.com",
+        "yolcu360 blog",
+        "Gazete Vatan"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -330,18 +438,43 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Esmer bulgur (setik), irmik ve yağsız kıymayla yoğrulan hamurun içine kuzu kıyması, kuru soğan ve maydanozlu iç konur; yassı top biçimindeki köfteler tuzlu suda haşlanır, suyun yüzüne çıkınca pişmiş sayılır.",
+      "hook": "Genellikle kızartılmaz, suda haşlanır; dışı incedir ama dağılmaz.",
+      "priority": "vakit-varsa",
+      "description": "Esmer bulgur (setik), irmik ve yağsız kıymayla yoğrulan hamurun içine koyun kıyması, kuru soğan ve maydanozlu iç konur; yassı top biçimindeki köfteler tuzlu suda haşlanır, suyun yüzüne çıkınca pişmiş sayılır.",
+      "ingredients": [
+        "Esmer ince bulgur",
+        "İrmik, beyaz un",
+        "Yağsız dana eti",
+        "Erkek koyun kıyması",
+        "Mor soğan",
+        "Salça, maydanoz, baharat, tuz"
+      ],
+      "whenEaten": "Kimi kebapçıda kebaptan önce yenir; salata ve ayranla öğün olarak sunan yer de vardır.",
+      "howEaten": "Sıcak sunulur; yanında limon, yufka ekmek, ayran ve acı biber turşusu olabilir.",
+      "variants": "Kızartılan ve mangalda pişirilen türleri de satılır.",
       "registration": {
         "no": 551,
         "date": "2020-09-28",
+        "holder": "Adana Ticaret Odası",
+        "area": "Adana ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "whereToBuy": [
+        {
+          "name": "NATİF İçli Köfte",
+          "kind": "satis-yeri",
+          "district": "Seyhan",
+          "note": "Cemalpaşa Mahallesi; haşlanmışını, kızarmışını ve donuk paketini satar."
+        }
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "goturkiye.com"
+        "goturkiye.com",
+        "yolcu360 blog",
+        "yemek.com"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "1-adana-bici-bici",
@@ -349,16 +482,40 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Mısır nişastasıyla pişirilip bir gün dinlendirilen pelte küp küp kesilir, ince rendelenmiş buz, pudra şekeri ve gül suyu katılmış kırmızı şerbetle kâseye katlanır. Yaz sıcağının serinletici tatlısıdır.",
+      "hook": "Rendelenmiş buzla yapılan bu kâse, yaz akşamlarında serinletir.",
+      "priority": "vakit-varsa",
+      "description": "Mısır nişastasıyla pişirilip bir gün dinlendirilen pelte küp küp kesilir, ince rendelenmiş buz, pudra şekeri ve gül suyu katılmış kırmızı şerbetle kâseye konur. Yaz sıcağının serinletici tatlısıdır.",
+      "ingredients": [
+        "Nişasta",
+        "Buz",
+        "Kırmızı şerbet",
+        "Gül suyu",
+        "Pudra şekeri"
+      ],
+      "whenEaten": "Yaz günlerinde ve akşamlarında yenir; kebaptan sonra da tercih edilir.",
+      "howEaten": "Kâsede, soğuk yenir.",
+      "variants": "Üzerine meyve dilimleri konan türü de vardır.",
       "registration": {
         "no": 537,
         "date": "2020-09-17",
         "group": "Dondurmalar ve yenilebilir buzlar"
       },
+      "whereToBuy": [
+        {
+          "name": "Gönül Kardeşler",
+          "kind": "satis-yeri",
+          "district": "Seyhan",
+          "note": "Tepebağ, Çakmak Caddesi; 2023 tarihli bir rehberde adresiyle yer alır."
+        }
+      ],
+      "howToFind": "Yazın Seyhan Nehri ve Baraj Gölü çevresindeki tezgâhlarda satılır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "goturkiye.com"
+        "goturkiye.com",
+        "yolcu360 blog",
+        "Posta",
+        "Oggusto"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -368,12 +525,25 @@
       "category": "icecek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Satıcısı gelişini iki pirinç tası birbirine vurarak duyurur.",
+      "priority": "vakit-varsa",
       "description": "Meyan kökü liflerinin suda bekletilip süzülmesi ve soğuk suyla açılmasıyla yapılan katkısız, köpüklü içecek; her gün taze hazırlanır, sokakta yöresel giysili satıcılar güğümden satar.",
+      "ingredients": [
+        "Meyan kökü lifi",
+        "Su",
+        "Buz"
+      ],
+      "origin": "Tescil belgesi, bölgede 150 yılı aşkın süredir meyan yetiştiğini ve içeceğin bu yüzden geleneksel olarak yapıldığını yazar.",
+      "whenEaten": "Günlük hazırlanır, aynı gün içilir.",
+      "howEaten": "Soğuk ve köpüklü içilir; güğümden bardağa dökülürken köpürür.",
       "registration": {
         "no": 574,
         "date": "2020-10-26",
+        "holder": "Adana Ticaret Odası",
+        "area": "Adana ili.",
         "group": "Alkolsüz içecekler"
       },
+      "howToFind": "Geleneksel giysili satıcılar, sırtlarındaki güğümden bardakla sunar. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -386,18 +556,49 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Gözenekli yüzü içte kalan hamur, kızarınca bir dakika şerbette bekler.",
+      "priority": "vakit-varsa",
       "description": "Sacda tek yüzü pişirilen gözenekli, avuç içi büyüklüğündeki yuvarlak hamurlar iri dövülmüş cevizle doldurulup ikiye katlanır, kızgın yağda kızartılır ve şerbete batırılır.",
+      "ingredients": [
+        "Buğday unu",
+        "Ceviz içi",
+        "Toz şeker",
+        "Limon suyu",
+        "Kabartma tozu ya da maya",
+        "Ayçiçek yağı"
+      ],
+      "whenEaten": "Kebabın üstüne yenmesi önerilir; taze kızartılmış olarak yenir.",
+      "howEaten": "Sıcak ve taze yenmesi önerilir; üzerine dövülmüş ceviz serpilir.",
+      "variants": "Üzerine ceviz yerine Antep fıstığı serpilebilir.",
       "registration": {
         "no": 642,
         "date": "2021-01-06",
+        "holder": "Adana Ticaret Odası",
+        "area": "Adana ili.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "whereToBuy": [
+        {
+          "name": "Ağaçaltı Tatlıcısı",
+          "kind": "satis-yeri",
+          "district": "Seyhan",
+          "note": "Kuruköprü, Özler Caddesi; 2025 tarihli bir rehberde önerilir."
+        },
+        {
+          "name": "Gönül Kardeşler",
+          "kind": "satis-yeri",
+          "district": "Seyhan",
+          "note": "Tepebağ, Çakmak Caddesi; 2023 tarihli bir rehberde adresiyle yer alır."
+        }
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "yemek.com",
-        "goturkiye.com"
+        "goturkiye.com",
+        "yolcu360 blog",
+        "Oggusto"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "1-adana-karakus-tatlisi",
@@ -405,15 +606,47 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Tatlıcı tezgâhında üst üste dizilir, müşteri kâğıtla kendisi alır.",
+      "priority": "vakit-varsa",
       "description": "İnce açılan yumurtalı hamur katları arasına ince dövülmüş ceviz serpilip rulo yapılır, verev kesilen parçalar yavaşça kızartılıp şerbete batırılır. Düğün ve bayram sofralarının tatlısıdır.",
+      "ingredients": [
+        "Buğday unu",
+        "Yumurta",
+        "Ceviz içi",
+        "Toz şeker",
+        "Ayçiçek yağı",
+        "Tuz, limon suyu, nişasta"
+      ],
+      "origin": "Adının, kuşa benzetilen biçiminden geldiği anlatılır.",
+      "whenEaten": "Düğün, bayram ve şenliklerde yenir; günlük sofrada da yeri vardır.",
+      "howEaten": "Tezgâhta kâğıtla alınır ya da tabakta, üzerine dövülmüş ceviz serpilerek sunulur.",
+      "variants": "Üzerine ceviz yerine Antep fıstığı da serpilir.",
       "registration": {
         "no": 646,
         "date": "2021-01-11",
+        "holder": "Adana Ticaret Odası",
+        "area": "Adana ili.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "whereToBuy": [
+        {
+          "name": "Tatlıcı Köse",
+          "kind": "satis-yeri",
+          "district": "Seyhan",
+          "note": "Gazipaşa Bulvarı; 2025 tarihli bir rehberde önerilir."
+        },
+        {
+          "name": "Gönül Kardeşler",
+          "kind": "satis-yeri",
+          "district": "Seyhan",
+          "note": "Tepebağ, Çakmak Caddesi; 2023 tarihli bir rehberde adresiyle yer alır."
+        }
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "yemek.com"
+        "yemek.com",
+        "yolcu360 blog",
+        "Oggusto"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -423,18 +656,43 @@
       "category": "corba",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Yüzük ya da yüksükle kesilip elde biçimlendirilen küçük hamur parçalarıyla yapılan çorba; düğün, bayram ve cenazelerde büyük kazanlarda, kadınların birlikte hazırlamasıyla pişirilir. Yüzük çorbası adıyla da tescillidir.",
+      "hook": "Kıymalı minik mantılar nohutla birlikte salçalı, limonlu suda pişer.",
+      "priority": "vakit-varsa",
+      "description": "Kare kesilen hamura kıyma konup mantı gibi kapatılır, nohutla birlikte salçalı et suyunda pişirilir; düğün gibi özel günlerde konuklara ikram edilir. Yüzük çorbası adıyla da tescillidir.",
+      "ingredients": [
+        "Buğday unu, yumurta, tuz",
+        "Erkek koyun kıyması",
+        "Haşlanmış nohut",
+        "Et suyu",
+        "Biber ve domates salçası",
+        "Soğan, limon suyu, baharat"
+      ],
+      "whenEaten": "Düğün gibi özel günlerde ikram edilir; daha çok kışın yenir.",
+      "howEaten": "Sıcak sunulur; üzerine bol kuru nane serpilir.",
+      "variants": "Mantı çorbası da denir; nar ekşisi ve sarımsak isteğe göre katılır.",
       "registration": {
         "no": 1919,
         "date": "2026-11-10",
+        "holder": "Adana Ticaret Odası",
+        "area": "Adana ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "whereToBuy": [
+        {
+          "name": "Sini Ev Yemekleri",
+          "kind": "satis-yeri",
+          "district": "Seyhan",
+          "note": "Ziyapaşa Bulvarı; 2025 tarihli bir rehberde önerilir, önceden sorulmalı."
+        }
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Yeniçağ",
-        "Habertürk"
+        "Habertürk",
+        "enuygun",
+        "yolcu360 blog"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "1-adana-sikma",
@@ -442,18 +700,51 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Taze yoğrulan hamurla hızla hazırlanan, dağ köylerinin ve Yörük mutfağının temel yiyeceği; Adana kahvaltısında ayranla yenir, Misis yöresiyle anılır. Kasım 2026'da tescillendi.",
+      "hook": "Pişen ince yufka tereyağlanır, soğanlı peynirle rulo yapılır.",
+      "priority": "vakit-varsa",
+      "description": "Taze hamurdan açılan yufkaya soğanlı peynir sarılarak yapılır; dağ köylerinin ve Yörük mutfağının temel yiyeceğidir. Adana kahvaltısında ayranla yenir, Misis yöresiyle anılır. Kasım 2026'da tescillendi.",
+      "ingredients": [
+        "Buğday unu",
+        "Beyaz peynir",
+        "Kuru soğan",
+        "Tereyağı, zeytinyağı",
+        "Karabiber, pul biber, tuz",
+        "Maydanoz, nane (tercihen)"
+      ],
+      "whenEaten": "Kahvaltıda ve öğle arasında yenir.",
+      "howEaten": "Ayran ya da çayla yenir; yanına acı biber turşusu, domates ve salatalık konabilir.",
+      "variants": "İçine patates, ıspanak, kıyma ya da lor konan türleri de yapılır.",
       "registration": {
         "no": 1920,
         "date": "2026-11-10",
+        "holder": "Adana Ticaret Odası",
+        "area": "Adana ili.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "whereToBuy": [
+        {
+          "name": "Tarihi Misis Ayran ve Sıkma",
+          "kind": "satis-yeri",
+          "district": "Yüreğir",
+          "note": "Yakapınar, E-90 yolu üzeri; 2025 tarihli bir rehberde önerilir."
+        },
+        {
+          "name": "Sıkma Evi",
+          "kind": "satis-yeri",
+          "district": "Yüreğir",
+          "note": "Sinanpaşa Mahallesi, İlim Yolu Bulvarı."
+        }
+      ],
+      "howToFind": "Adana-Mersin karayolu üzerinde sıkmacılar bulunduğu 2022'de yazılmıştır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Yeniçağ",
         "Habertürk",
         "DHA",
-        "goturkiye.com"
+        "goturkiye.com",
+        "yolcu360 blog",
+        "turna.com",
+        "yemek.com"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -463,12 +754,21 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Kışın toplanan, çok sulu ve az çekirdekli bir portakaldır.",
+      "priority": "vakit-varsa",
       "description": "Kireçtaşı tepelerle çevrili Kozan'da turunç anacına aşılanarak yetişen, koyu turuncu etli, çok sulu ve az çekirdekli yerel portakal; hasadı aralıktan marta sürer.",
+      "months": [
+        1,
+        2,
+        3,
+        12
+      ],
       "registration": {
         "no": 534,
         "date": "2020-09-16",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Hasadı aralıktan marta sürer. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -482,15 +782,27 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Bir üreticinin sözüyle yayladaki hasat, Çukurova'da mevsim bitince başlar.",
+      "priority": "vakit-varsa",
       "description": "Pozantı'da 700-1.400 metre yükseltide yetişen parlak kırmızı, konik ve sıkı etli çilek; hasadı mayıs-haziranda başlar, ekime kadar sürebilir.",
+      "origin": "Karakışlakçı Mahallesi'nde 2013'te 5 hanede başlayan üretim, 2024'te 53 haneye ve 900 dekara ulaşmıştır.",
+      "months": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
       "registration": {
         "no": 1322,
         "date": "2023-01-24",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Yayla hasadı haziranda başlar. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "Küre Ansiklopedi"
+        "Küre Ansiklopedi",
+        "Bengütürk (Anadolu Ajansı)"
       ],
       "verifiedOn": "2026-12-14"
     }
@@ -503,12 +815,13 @@
       "address": "Reşatbey Mahallesi, Ordu Caddesi No:36/A",
       "lat": 36.99599,
       "lon": 35.33114,
+      "role": "yeme-icme",
+      "hook": "Kuzu ciğer şişi nar ekşili soğan ve şalgamla gelir; kahvaltıda önerilir.",
       "foods": [
         "1-adana-ciger-kebabi",
-        "1-adana-kebabi",
         "1-adana-salgami"
       ],
-      "why": "Sabah ciğeri için öne çıkan kent merkezindeki ciğerci; ciğer her sabah taze hazırlanır, yanında şalgam verilir, Adana kebabı ve kuzu şiş de pişirilir. 2025 ve 2026 tarihli iki rehberde adresiyle yer alıyor.",
+      "why": "Sabah ciğeri için öne çıkan kent merkezindeki ciğerci; ciğer her sabah taze hazırlanır, yanında şalgam verilir, Adana kebabı ve kuzu şiş de pişirilir. Yemek rehberlerinde adresiyle yer alıyor. Gitmeden bakılmalı.",
       "ids": {
         "osm": "node/7083752987"
       },
@@ -516,26 +829,92 @@
         "yemek.com",
         "Oggusto",
         "OpenStreetMap",
-        "YouTube: Ayaküstü Lezzetler"
+        "YouTube: Ayaküstü Lezzetler",
+        "beingturkish.com"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "1-kebapci-mesut",
       "name": "Kebapçı Mesut",
       "district": "Seyhan",
-      "address": "Kocavezir Mahallesi, Karacaoğlan Caddesi, 32023. Sokak No:41",
+      "address": "Kocavezir Mahallesi, Karacaoğlan Caddesi",
       "lat": null,
       "lon": null,
+      "role": "yeme-icme",
+      "hook": "Eti zırhla kıyılan klasik kebap için gidilir.",
       "foods": [
         "1-adana-kebabi"
       ],
-      "why": "Kuruköprü'deki, 1921'den beri açık olduğu yazılan kebapçı; eti zırhla kıyarak klasik Adana kebabı yapar, beyti ve külbastı da pişirir. 2025 ve 2026 tarihli rehberlerde yer alıyor.",
+      "why": "Kocavezir Mahallesi'ndeki, 1921'den beri açık olduğu yazılan kebapçı; eti zırhla kıyarak klasik Adana kebabı yapar, beyti ve külbastı da pişirir. Aralık 2025 tarihli bir rehberde yer alıyor. Gitmeden bakılmalı.",
       "sources": [
         "yemek.com",
-        "Oggusto"
+        "Oggusto",
+        "yolcu360 blog",
+        "enuygun"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "1-sirdanci-bedo",
+      "name": "Şırdancı Bedo",
+      "district": "Seyhan",
+      "address": "Kocavezir Mahallesi, Karacaoğlan Caddesi No:8",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "hook": "Gece 04.00'e kadar açık olduğu yazılır; çorba da bulunur.",
+      "foods": [
+        "1-adana-sirdan"
+      ],
+      "why": "Karacaoğlan Caddesi üzerindeki şırdancı, dört ayrı rehberde şırdanı için anılıyor; mumbar dolması da yapar. Gitmeden bakılmalı.",
+      "sources": [
+        "yolcu360 blog",
+        "Oggusto",
+        "enuygun",
+        "Gurmex"
+      ],
+      "verifiedOn": "2026-12-25"
+    }
+  ],
+  "buys": [
+    {
+      "id": "1-adana-burma-bilezigi",
+      "name": "Adana Burma Bileziği",
+      "kind": "el-sanati",
+      "hook": "İki altın tel mengenede elle burulur; içinde ABB damgası aranır.",
+      "description": "Çoğunlukla 22 ayar altından, 10 ile 100 gram arasında yapılan bilezik. Bükümü desensizdir; geleneksel türünün iki ucunda yılan başı, yenilerinde kare kilit bulunur. Temmuz 2026'da tescillendi.",
+      "registration": {
+        "no": 1883,
+        "date": "2026-07-27",
+        "holder": "Adana Kuyumcular Esnaf ve Sanatkârlar Odası",
+        "area": "Adana ili.",
+        "group": "Halılar, kilimler ve dokumalar dışında kalan el sanatı ürünleri"
+      },
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "GZT"
+      ],
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "1-tapan-bicagi",
+      "name": "Tapan Bıçağı",
+      "kind": "el-sanati",
+      "hook": "Sapı keçi ya da koç boynuzundandır; çeliği ocakta elle dövülür.",
+      "description": "Kozan ve Feke ilçelerinde elektrikli alet kullanılmadan yapılan bıçak. Yarım çengel biçimlisi budamada, düz namlulusu et ve balık kesmede kullanılır; çakı biçimlisi süs içindir.",
+      "registration": {
+        "no": 490,
+        "date": "2020-03-10",
+        "holder": "Kozan Ticaret Odası",
+        "area": "Adana ilinin Kozan ve Feke ilçeleri.",
+        "group": "Halılar, kilimler ve dokumalar dışında kalan el sanatı ürünleri"
+      },
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "tourturka.com"
+      ],
+      "verifiedOn": "2026-12-25"
     }
   ]
 }
