@@ -2,7 +2,9 @@
   "schemaVersion": 2,
   "province": 6,
   "updatedOn": "2026-12-25",
-  "contentLevel": 1,
+  "contentLevel": 2,
+  "tagline": "Anıtkabir'i, Hitit ve Frig eserleri, eski Beypazarı evleri ve ince simidiyle bilinir.",
+  "intro": "Ankara'nın eski çekirdeği Ulus'ta, kalenin çevresindedir: Anadolu Medeniyetleri Müzesi, Roma Hamamı, Hacı Bayram ile Arslanhane camileri ve ilk Meclis birbirine yakındır. Çankaya'da Anıtkabir yükselir. İlçelere çıkınca Polatlı'da Frig başkenti Gordion, Beypazarı'nda eski evler ve İnözü Vadisi, Kızılcahamam'da çam ormanı, Nallıhan'da kuş cenneti görülür. Sofrada pilavlı Ankara tava, yaprak döner ve pekmezli simit; ilçelerde kuru, dolma ve turşu vardır.",
   "whenToGo": "Mayıs, haziran, eylül ve ekim gezmek için ılımandır. Mayısta sık sık yağmur yağar; temmuz ve ağustos sıcak, kış soğuk geçer.",
   "bestMonths": [
     5,
@@ -18,6 +20,8 @@
       "kind": "anit",
       "lat": 39.92501,
       "lon": 32.8369,
+      "hook": "Mozole alanı ile müze bölümü aynı gezide görülür.",
+      "priority": "mutlaka",
       "why": "Atatürk'ün anıt mezarı; Emin Onat ile Orhan Arda'nın yarışmayı kazanan projesiyle 1944-1953'te Anıttepe'de yapıldı. Atatürk'ün naaşı 10 Kasım 1953'te buraya taşındı. Mezarın altındaki Atatürk ve Kurtuluş Savaşı Müzesi 2002'de açıldı; ziyaret her gün.",
       "ids": {
         "osm": "node/34668145",
@@ -38,7 +42,9 @@
       "kind": "muze",
       "lat": 39.93795,
       "lon": 32.86176,
-      "why": "Kalenin güney eteğinde, 15. yüzyıldan kalma Mahmut Paşa Bedesteni ile Kurşunlu Han'da kurulu arkeoloji müzesi. Paleolitikten Hitit, Frig ve Urartu'ya uzanan buluntuları sergiler; 1997'de Avrupa'da Yılın Müzesi seçildi.",
+      "hook": "2025'in ilk yarısında 128 bin kişi gezdi.",
+      "priority": "mutlaka",
+      "why": "Kalenin güney eteğinde, 15. yüzyıldan kalma Mahmut Paşa Bedesteni ile Kurşunlu Han'da kurulu arkeoloji müzesi. Paleolitikten Hitit, Frig ve Urartu'ya uzanan buluntuları sergiler; 1997'de Avrupa'da Yılın Müzesi seçildi. Ankara ve Klasik salonları 2 Mart 2027'ye dek kapalı.",
       "fee": "ucretli",
       "museumCard": true,
       "ids": {
@@ -49,9 +55,10 @@
         "Wikipedia (en)",
         "Yeni Ankara",
         "goturkiye.com",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Kültür Varlıkları ve Müzeler Genel Müdürlüğü (kapalı müzeler listesi)"
       ],
-      "verifiedOn": "2026-12-20"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "6-ankara-kalesi",
@@ -60,6 +67,8 @@
       "kind": "kale",
       "lat": 39.94149,
       "lon": 32.86543,
+      "hook": "Yukarı çıkınca şehir manzarası ile eski Ankara dokusu birlikte görülür.",
+      "priority": "vakit-varsa",
       "why": "Ulus'un üstündeki tepede iç ve dış sur hattından oluşan kale; bugünkü surlar büyük ölçüde 7. yüzyıl sonrasına ait, devşirme taşlarla örülmüş. İç kalede Alaeddin Camii ve Akkale bulunur; şehre bakan surlar gün batımında gezilir.",
       "ids": {
         "osm": "node/3058034430",
@@ -79,7 +88,9 @@
       "kind": "tarihi-alan",
       "lat": 39.94421,
       "lon": 32.85831,
-      "why": "MÖ 25-20 arasında İmparator Augustus adına yapılan tapınak; duvarlarında Augustus'un yaptıklarını anlatan yazıtın Latince ve Grekçe tam kopyası korunur. Bizans'ta kiliseye çevrildi, Hacı Bayram Camii'ne bitişik. Duvarlar korunmak için çevrili; gitmeden bakılmalı.",
+      "hook": "Hacı Bayram Camii ziyaretine kısa bir Roma durağı ekler.",
+      "priority": "vakit-varsa",
+      "why": "MÖ 25-20 arasında İmparator Augustus adına yapılan tapınak; duvarlarında Augustus'un yaptıklarını anlatan yazıtın Latince ve Grekçe tam kopyası korunur. Bizans'ta kiliseye çevrildi, Hacı Bayram Camii'ne bitişik. Nisan 2025'te ziyaretçi girişine kapalıydı; gitmeden bakılmalı.",
       "ids": {
         "osm": "way/469691342",
         "wikidata": "Q1640233"
@@ -89,7 +100,7 @@
         "Küre Ansiklopedi",
         "Yeni Ankara"
       ],
-      "verifiedOn": "2026-12-20"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "6-roma-hamami",
@@ -98,6 +109,8 @@
       "kind": "tarihi-alan",
       "lat": 39.94644,
       "lon": 32.85327,
+      "hook": "Roma çağında yıkanmanın soğuktan sıcağa uzanan düzeni yerinde izlenir.",
+      "priority": "vakit-varsa",
       "why": "Çankırı Caddesi'nde, İmparator Caracalla döneminde (MS 212-217) yapılan hamamın kalıntıları; soğuk, ılık ve sıcak bölümleriyle güreş avlusu seçilebilir. Avluda Roma ve Bizans mezar taşları ile yazıtlı bloklardan yaklaşık 1.000 taş eser sergilenir.",
       "fee": "ucretli",
       "museumCard": true,
@@ -119,6 +132,8 @@
       "kind": "cami",
       "lat": 39.94439,
       "lon": 32.85797,
+      "hook": "Türbedeki bir görevli, günde 1.000 ile 1.500 arasında ziyaretçi geldiğini söyler.",
+      "priority": "vakit-varsa",
       "why": "Sufi şair Hacı Bayram Veli'nin adını taşıyan, 1427-1428'de yapılan cami; sekizgen planlı kurşun kubbeli türbesi mihrap duvarının hemen güneyinde. İç duvarlar Kütahya çinileriyle kaplı; Augustus Tapınağı ile aynı meydanı paylaşır.",
       "ids": {
         "osm": "way/155197582",
@@ -127,7 +142,8 @@
       "sources": [
         "Wikipedia (en)",
         "Küre Ansiklopedi",
-        "Yeni Ankara"
+        "Yeni Ankara",
+        "24 Saat Gazetesi"
       ],
       "verifiedOn": "2026-12-20"
     },
@@ -138,6 +154,8 @@
       "kind": "cami",
       "lat": 39.9367,
       "lon": 32.86524,
+      "hook": "Ahşap direkler, devşirme taşlar ve çinili mihrap tek yapıda bir araya gelir.",
+      "priority": "vakit-varsa",
       "why": "Kalenin güney ucunda, minberindeki yazıta göre 1289-1290'da yapılan ahşap direkli cami; duvarlarında Roma ve Bizans devşirme taşları var, mihrabı çini mozaik ve alçı süslemeli. 2023'te Anadolu'nun ahşap direkli camileriyle birlikte UNESCO listesine girdi.",
       "sources": [
         "UNESCO Dünya Mirası Merkezi",
@@ -152,6 +170,8 @@
       "kind": "muze",
       "lat": 39.9419,
       "lon": 32.85368,
+      "hook": "Meclis salonu ilk oturma düzeniyle, petrol lambaları ve sobalarıyla görülür.",
+      "priority": "vakit-varsa",
       "why": "İttihat ve Terakki kulübü olarak 1915'te yapımına başlanan andezit bina; Büyük Millet Meclisi 23 Nisan 1920'de burada açıldı ve 15 Ekim 1924'e dek burada toplandı. 1961'den beri müze; pazartesi kapalı.",
       "ids": {
         "osm": "way/419393108",
@@ -159,7 +179,8 @@
       },
       "sources": [
         "Wikipedia (en)",
-        "Türkiye Müzeleri"
+        "Türkiye Müzeleri",
+        "Küre Ansiklopedi"
       ],
       "verifiedOn": "2026-12-20"
     },
@@ -170,7 +191,9 @@
       "kind": "muze",
       "lat": 39.93267,
       "lon": 32.8553,
-      "why": "Arif Hikmet Koyunoğlu'nun tasarladığı, 1930'da açılan müze; Atatürk'ün naaşı 1938-1953 arasında giriş holünde geçici olarak kaldı. Halı, kilim, giyim, ahşap işleri, hat ve tarikat eşyası gibi koleksiyonlar dokuz salonda sergilenir.",
+      "hook": "Anıtkabir bitene dek Atatürk'ün naaşının kaldığı giriş holü buradadır.",
+      "priority": "vakit-varsa",
+      "why": "Arif Hikmet Koyunoğlu'nun tasarladığı, 1930'da açılan müze; Atatürk'ün naaşı 1938-1953 arasında giriş holünde geçici olarak kaldı. Halı, kilim, giyim, ahşap işleri, hat ve tarikat eşyası gibi koleksiyonlar dokuz salonda sergilenir. Kapalı olabilir. Gitmeden bakılmalı.",
       "fee": "ucretli",
       "museumCard": true,
       "ids": {
@@ -180,9 +203,10 @@
       "sources": [
         "Wikipedia (en)",
         "Türkiye Müzeleri",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Yeni Ankara"
       ],
-      "verifiedOn": "2026-12-20"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "6-hamamonu",
@@ -191,7 +215,10 @@
       "kind": "koy",
       "lat": 39.9334,
       "lon": 32.86505,
+      "hook": "Yaklaşık bir saatte gezilir; küçük kafelerinde mola verilir.",
+      "priority": "vakit-varsa",
       "why": "15. yüzyıl Karacabey Hamamı'nın çevresinde, 19. yüzyıl Ankara evleri onarılmış semt; taş sokaklar, cumbalı evler, el sanatları dükkânları ve Mehmet Akif Ersoy'un müze evi bir arada. Taceddin Sultan ve Hacı Musa camileri de bu çevrede.",
+      "duration": "1sa",
       "ids": {
         "osm": "node/14366356080"
       },
@@ -209,6 +236,8 @@
       "kind": "cami",
       "lat": 39.91673,
       "lon": 32.86069,
+      "hook": "Klasik Osmanlı cami biçiminin 20. yüzyılda büyük ölçekte nasıl kurulduğunu gösterir.",
+      "priority": "vakit-varsa",
       "why": "Kızılay yakınındaki Kocatepe'de 1967-1987 arasında yapılan, klasik Osmanlı camilerini örnek alan büyük cami; 88 m yüksekliğinde dört minaresi ve 48,5 m yüksekliğe çıkan ana kubbesi vardır. İlk modern proje temel aşamasında bırakılmıştı.",
       "ids": {
         "osm": "relation/6276462",
@@ -227,6 +256,8 @@
       "kind": "gol",
       "lat": 39.76976,
       "lon": 32.78975,
+      "hook": "Kıyısında yürünür, kuş gözlenir; Mayıs 2026'da atık su tespitiyle gündeme geldi.",
+      "priority": "vakit-varsa",
       "why": "Şehir merkezinin yaklaşık 25 km güneyinde, Gölbaşı Özel Çevre Koruma Bölgesi içindeki göl; kıyısında yürüyüş yolları, ahşap iskeleler ve seyir terasları var. 200'ü aşkın kuş türü kaydedildi; fazla suyu Eymir Gölü'ne akar.",
       "ids": {
         "osm": "relation/2280277",
@@ -234,7 +265,8 @@
       },
       "sources": [
         "Wikipedia (en)",
-        "Yeni Ankara"
+        "Yeni Ankara",
+        "NTV"
       ],
       "verifiedOn": "2026-12-20"
     },
@@ -245,6 +277,8 @@
       "kind": "koy",
       "lat": 40.16871,
       "lon": 31.91871,
+      "hook": "Dar sokaklarda eski evlerin arasında Yaşayan Müze ve Türk Hamam Müzesi gezilir.",
+      "priority": "vakit-varsa",
       "why": "Çoğu 19. yüzyıl sonu ile 20. yüzyıl başından kalan, taş zeminli ve kerpiç dolgulu üç katlı evlerin oluşturduğu ilçe merkezi; 1849 yangınından sonra yeniden kurulan çarşıyla birlikte 2020'den beri UNESCO geçici listesinde. Kent Tarihi Müzesi de burada.",
       "sources": [
         "UNESCO Dünya Mirası Merkezi",
@@ -259,6 +293,8 @@
       "kind": "doga",
       "lat": 40.17851,
       "lon": 31.91958,
+      "hook": "Beypazarı gezisine mağaralar ve bağlar arasında bir yürüyüş ekler.",
+      "priority": "vakit-varsa",
       "why": "Beypazarı merkezinin hemen kuzeyindeki vadi; kayalara oyulmuş mağaralar, bağlar ve yürüyüş yollarıyla bilinir. Kuş gözlemi için de uğranır. Gitmeden bakılmalı.",
       "ids": {
         "osm": "node/6712164385"
@@ -276,13 +312,16 @@
       "kind": "tarihi-alan",
       "lat": 39.65413,
       "lon": 31.99795,
+      "hook": "Gezi güzergâhında iki dilli 11 bilgi panosu bulunur.",
+      "priority": "mutlaka",
       "why": "Frigya'nın başkenti, Sakarya ile Porsuk'un birleştiği yerde, Yassıhüyük'te. Yaklaşık 53 m yüksekliğindeki Midas Tümülüsü'nün MÖ 740 dolayına tarihlenen ahşap mezar odası ayakta kalan en eski ahşap yapı sayılır. 2023'ten beri UNESCO listesinde; köyde Gordion Müzesi var.",
       "fee": "ucretli",
       "museumCard": true,
       "sources": [
         "UNESCO Dünya Mirası Merkezi",
         "Wikipedia (en)",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Penn Müzesi Gordion bülteni"
       ],
       "verifiedOn": "2026-12-20"
     },
@@ -293,13 +332,17 @@
       "kind": "doga",
       "lat": 40.45895,
       "lon": 32.61081,
+      "hook": "Orman yürüyüşü ve piknik için gidilir; Nisan 2026'da yürüyüş yolları yenileniyordu.",
+      "priority": "meraklisina",
       "why": "Kızılcahamam'ın 7 km yakınında, 1959'da ilan edilen 1.187 hektarlık orman parkı; çam ağırlıklı ormanlarda nesli tehlikedeki kara akbaba ürer. Piknik alanları, yürüyüş yolları, kamp yeri ve 2015'te açılan ziyaretçi merkezi vardır; giriş ücretli.",
       "ids": {
         "osm": "way/126608133"
       },
       "sources": [
         "Wikipedia (en)",
-        "Küre Ansiklopedi"
+        "Küre Ansiklopedi",
+        "Yeni Ankara",
+        "Yeni Birlik Gazetesi"
       ],
       "verifiedOn": "2026-12-20"
     },
@@ -310,6 +353,8 @@
       "kind": "kale",
       "lat": 40.09547,
       "lon": 33.40547,
+      "hook": "Kimin yaptığı tartışmalıdır; 2024'te süren kazı geçmişin izlerini çıkarıyordu.",
+      "priority": "meraklisina",
       "why": "İlçeye adını veren, merkezin girişindeki kale; bir görüşe göre Galatlar MÖ 3. yüzyılda yaptı, başka kaynak Roma-Bizans dönemine tarihliyor. Osmanlı'ya dek garnizon olarak kullanıldı. Alanda kazı sürdüğü bildirildi; gitmeden bakılmalı.",
       "ids": {
         "osm": "way/170012181",
@@ -317,7 +362,8 @@
       },
       "sources": [
         "Aydınlık",
-        "Küre Ansiklopedi"
+        "Küre Ansiklopedi",
+        "Posta"
       ],
       "verifiedOn": "2026-12-20"
     },
@@ -328,10 +374,13 @@
       "kind": "kaplica",
       "lat": 39.42862,
       "lon": 32.49847,
+      "hook": "İlçedeki onlarca tesise Eylül 2025'te bir termal kompleks daha eklendi.",
+      "priority": "meraklisina",
       "why": "Ankara'nın güneyindeki Haymana'da 41-44 °C sıcaklıkta çıkan kaplıca suları; ilçede onlarca termal tesis var, en çok romatizma ve eklem ağrıları için gelinir. Tesisler kış sonrası bakıma girip bahar sezonuna hazırlanır. Gitmeden bakılmalı.",
       "sources": [
         "Anadolu Ajansı",
-        "Yeni Ankara"
+        "Yeni Ankara",
+        "DHA"
       ],
       "verifiedOn": "2026-12-20"
     },
@@ -342,15 +391,42 @@
       "kind": "doga",
       "lat": 40.10692,
       "lon": 31.59917,
+      "hook": "Kuşların yaşadığı sulak alan tekne turlarıyla da gezilebilir.",
+      "priority": "meraklisina",
       "why": "Aladağ Çayı'nın Sarıyar Baraj Gölü'ne döküldüğü Davutoğlan'daki sulak alan; 2005'te yaban hayatı geliştirme sahası ilan edildi, yaklaşık 200 kuş türü kaydedildi. Kara leylek burada yoğun ürer; çevrede sarı, kahve ve kızıl katmanlı tepeler görülür.",
       "ids": {
         "osm": "node/5849527885"
       },
       "sources": [
         "Küre Ansiklopedi",
-        "Memurlar.net"
+        "Memurlar.net",
+        "Yeni Ankara"
       ],
       "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "6-resim-ve-heykel-muzesi",
+      "name": "Ankara Resim ve Heykel Müzesi",
+      "district": "Altındağ",
+      "kind": "muze",
+      "lat": 39.9333126,
+      "lon": 32.855749,
+      "hook": "Osman Hamdi Bey'den Bedri Rahmi Eyüboğlu'na uzanan ressamların eserleri görülür.",
+      "priority": "vakit-varsa",
+      "why": "Arif Hikmet Koyunoğlu'nun 1927-1930 arasında Türk Ocakları Genel Merkezi olarak yaptığı bina, 1980'de müze oldu. Osmanlı ve Cumhuriyet dönemi ressamlarının eserlerini sergiler; Şeker Ahmet Paşa, Halil Paşa ve İbrahim Çallı da koleksiyondadır.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "way/318274938",
+        "wikidata": "Q4818221"
+      },
+      "sources": [
+        "Küre Ansiklopedi",
+        "Yeni Ankara",
+        "OpenStreetMap",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+      ],
+      "verifiedOn": "2026-12-25"
     }
   ],
   "foods": [
@@ -360,18 +436,32 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Kuzunun kol ve kaburga etinin baharatsız, yalnızca tuzla kalaylı bakır tavada taş fırında 6 saat kadar pişirildiği yemek; et, kendi suyuyla pişen pirinç pilavının üstünde sunulur. 2017'de Ankara Ticaret Odası adına tescillendi.",
+      "hook": "Ulus'ta bir lokantacı, kente ilk kez gelenlere özellikle bu yemeği önerir.",
+      "priority": "mutlaka",
+      "description": "Koyun ya da kuzunun ön kol ve kaburga etinin baharatsız, yalnızca tuzla kalaylı bakır tavada taş fırında 6 saat kadar pişirildiği yemek; et, kendi suyuyla pişen pirinç pilavının üstünde sunulur. 2017'de Ankara Ticaret Odası adına tescillendi.",
+      "ingredients": [
+        "Kol ve kaburga eti",
+        "Pirinç",
+        "Tereyağı",
+        "Et suyu",
+        "Tuz"
+      ],
+      "origin": "Tescil belgesi, koyun yetiştiriciliğiyle ünlenen Haymana, Polatlı, Kalecik, Beypazarı ve Çubuk ilçelerini anar.",
+      "howEaten": "Tescil belgesine göre bir porsiyonda 200 g et, 300 g pilav vardır.",
       "registration": {
         "no": 234,
         "date": "2017-12-05",
+        "holder": "Ankara Ticaret Odası",
+        "area": "Ankara",
         "group": "Yemekler ve çorbalar"
       },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "Yeni Ankara (AA)"
+        "Yeni Ankara (AA)",
+        "NTV"
       ],
-      "verifiedOn": "2026-12-20"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "6-ankara-doneri",
@@ -379,16 +469,26 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Ankaralı bir dönerci, eti bir yaşını geçmemiş erkek kuzudan seçtiğini söyler.",
+      "priority": "vakit-varsa",
       "description": "Kuzunun yalnızca sırt kasından 1 mm inceliğinde yaprak gibi kesilen etin soğan suyu ve domatesle terbiye edilip kuyruk yağıyla dizildiği döner; meşe odun kömürü ateşinde pişer, kıyma katılmaz. 2017'de tescillendi.",
+      "ingredients": [
+        "Kuzu sırt kası eti",
+        "Kuyruk yağı",
+        "Soğan suyu veya domates püresi"
+      ],
       "registration": {
         "no": 233,
         "date": "2017-12-05",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Yayım günü yazmayan bir rehber Atpazarı ve Hacı Bayram'da birer dönerci anar; etin kuzu olup olmadığı sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "goturkiye.com"
+        "goturkiye.com",
+        "NTV",
+        "yemek.com"
       ],
       "verifiedOn": "2026-12-20"
     },
@@ -398,16 +498,32 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Susamı bol, dokusu gevrektir; yoğun pekmez tadıyla öteki simitlerden ayrılır.",
+      "priority": "mutlaka",
       "description": "Yağsız hamurun halka yapılıp Ankara üzümünden pekmezli şerbete batırıldığı, bolca kavrulmuş susama bulanıp odun ateşli taş fırında piştiği koyu renkli, ince ve çıtır simit. 2017'de tescillendi.",
+      "ingredients": [
+        "Buğday unu",
+        "Su",
+        "Maya",
+        "Tuz",
+        "Üzüm pekmezi",
+        "Kavrulmuş susam"
+      ],
+      "origin": "Tescil belgesine göre eski simitçiler pekmezi, kendi bağlarından topladıkları üzümle kendileri yaparmış.",
+      "howEaten": "Genellikle sıcak yenir; yanına çay, ayran ya da peynir yakışır.",
       "registration": {
         "no": 235,
         "date": "2017-12-05",
+        "holder": "Ankara Ticaret Odası",
+        "area": "Ankara",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Yeni Ankara",
+        "NTV"
       ],
       "verifiedOn": "2026-12-20"
     },
@@ -417,18 +533,33 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Un, süt, tereyağı, maya ve tarçınla yapılan hamurun taş fırında pişirilip ardından kurutulduğu sert, uzun dayanan peksimet; genellikle çayla yenir. 2013'te Beypazarı Ticaret Odası adına tescillendi.",
+      "hook": "İnce çay bardağına sığar; tescil belgesi kuru yerde bir yıllık tüketim süresi önerir.",
+      "priority": "vakit-varsa",
+      "description": "Un, süt, tereyağı ya da margarin, maya ve tarçınla yapılan hamurun taş fırında pişirilip ardından kurutulduğu sert, uzun dayanan peksimet; genellikle çayla yenir. 2013'te Beypazarı Ticaret Odası adına tescillendi.",
+      "ingredients": [
+        "Ekmeklik buğday unu",
+        "Süt",
+        "Tereyağı ya da margarin",
+        "Ekmek mayası",
+        "Tuz",
+        "Tarçın, mahlep ya da yenibahar"
+      ],
+      "howEaten": "Çaya batırılarak yenir.",
+      "variants": "Bir üretici sade, çörek otlu ve çikolatalı çeşitlerin yanında büyük boy kuruyu da sayar.",
       "registration": {
         "no": 173,
         "date": "2013-05-14",
+        "holder": "Beypazarı Ticaret Odası",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Beypazarı'nın mahalle fırınlarında, kadınların eliyle yapılır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "Yeni Ankara"
+        "Yeni Ankara",
+        "CNN Türk"
       ],
-      "verifiedOn": "2026-12-20"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "6-beypazari-dolmasi",
@@ -436,15 +567,38 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Hem gündelik sofrada hem düğün davetinde yer bulan ince sarılmış bir yemektir.",
+      "priority": "vakit-varsa",
       "description": "Beypazarı'nda yetişen ince, damarsız ak büzgülü asma yaprağına pirinç, kuzu kıyması ve otlarla serçe parmağı inceliğinde sarılan dolma; tencerede boşluksuz dizilip suyuyla sunulur. 2022'de Beypazarı Belediyesi adına tescillendi.",
+      "ingredients": [
+        "Asma yaprağı",
+        "Pirinç",
+        "Kuzu kıyması",
+        "Soğan, maydanoz, dereotu",
+        "Salça, limon suyu, sıvı yağ",
+        "Pul biber, karabiber, tuz"
+      ],
+      "whenEaten": "Gündelik sofrada yenir, düğün gibi davetlerde de ikram edilir.",
+      "howEaten": "Pişirildiği suyla birlikte sunulur.",
       "registration": {
         "no": 1115,
         "date": "2022-05-20",
+        "holder": "Beypazarı Belediyesi",
+        "area": "Ankara ili Beypazarı ilçesi",
         "group": "Yemekler ve çorbalar"
       },
+      "whereToBuy": [
+        {
+          "name": "Kınalı Eller Kadın Kooperatifi",
+          "kind": "uretici",
+          "district": "Beypazarı",
+          "note": "2026 haberine göre dolmayı Ankara'da satar; önceden sorulmalı."
+        }
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "Küre Ansiklopedi"
+        "Küre Ansiklopedi",
+        "Dünya"
       ],
       "verifiedOn": "2026-12-20"
     },
@@ -454,19 +608,31 @@
       "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Yol kıyısındaki tarlada dalından koparılıp alınabilir.",
+      "priority": "vakit-varsa",
       "description": "Ayaş'ta yerel tohumlardan yetiştirilen ince kabuklu, sulu, pembe-kırmızı domates; yüzeyi hafif tümsekli, kesince içinde beyaz bir leke görülür, tadı ekşimsidir. 2022'de menşe adıyla tescillendi, 2023'te AB'de de korumaya alındı.",
+      "origin": "Ayaş'ta 1960'lı yıllardan beri yetiştirilir.",
+      "months": [
+        8,
+        9,
+        10
+      ],
       "registration": {
         "no": 1236,
         "date": "2022-10-05",
+        "holder": "Ayaş Ziraat Odası",
+        "area": "Ankara ili Ayaş ilçesi",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Yaz sonuna doğru pazar tezgâhlarına çıkar; yol kıyısındaki tarlalardan da pazarlık edilerek alınır.",
       "badges": [
         "ab-tescil"
       ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "TRT Haber (AA)",
-        "Türk Patent ve Marka Kurumu"
+        "Türk Patent ve Marka Kurumu",
+        "Yeni Ankara"
       ],
       "verifiedOn": "2026-12-20"
     },
@@ -476,17 +642,21 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Adını taşıyan uluslararası bir festivalle tanıtılan bağ ürünüdür.",
+      "priority": "vakit-varsa",
       "description": "Kızılırmak vadisindeki Kalecik bağlarında yetişen koyu taneli kırmızı şaraplık üzüm; filoksera yüzünden neredeyse kaybolmuşken 1970'lerde Ankara Üniversitesi'nde klon seçimiyle yeniden çoğaltıldı. 2007'de tescillendi.",
       "registration": {
         "no": 89,
         "date": "2007-07-06",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Yaz sonuna doğru hasat edilir. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Wikipedia (en)",
         "Yeni Ankara",
-        "Küre Ansiklopedi"
+        "Küre Ansiklopedi",
+        "Posta"
       ],
       "verifiedOn": "2026-12-20"
     },
@@ -496,16 +666,32 @@
       "category": "kiler",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "İlçedeki eylül festivalinin stantlarında çeşitleri bir arada bulunur.",
+      "priority": "vakit-varsa",
       "description": "Çubuk ovasında olgunlaşmadan toplanan kelek, salatalık, biber ve domatesin az sirkeli tuzlu suda sarımsak, dereotu ve defne yaprağıyla 20-35 gün mayalandırıldığı turşu; her eylülde Çubuk'ta turşu festivali yapılır. 2008'de tescillendi.",
+      "ingredients": [
+        "Salatalık ve kelek",
+        "Domates ve biber",
+        "Sarımsak",
+        "Dereotu, defne yaprağı",
+        "Sirke",
+        "Tuz"
+      ],
+      "origin": "Tescil belgesi, yöreye özgü bir yapılış usulünden ve 50 yıllık bir gelenekten söz eder.",
+      "variants": "Acur, lahana, havuç, patlıcan ve fasulyeden de kurulur.",
       "registration": {
         "no": 99,
         "date": "2008-08-26",
+        "holder": "Çubuk Belediyesi",
+        "area": "Çubuk ilçesi ve köyleri",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Çubuk'un eylüldeki kültür ve turşu festivalinde sunulur.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Gazete Vatan"
       ],
       "verifiedOn": "2026-12-20"
     },
@@ -515,17 +701,99 @@
       "category": "et-balik",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Evliya Çelebi'nin gezi kitabında sözü geçen keçi pastırmasıdır.",
+      "priority": "meraklisina",
       "description": "Dört yaşını geçmiş, iğdiş edilmiş erkek Ankara keçisinin etinden eylül-ekimde yapılan pastırma; tuzlanıp gölgede kurutulan et çemen, kırmızı biber ve sarımsakla kaplanır. Yağı lifler arasına dağıldığı için yumuşaktır. 2019'da tescillendi.",
+      "ingredients": [
+        "Ankara keçisi eti",
+        "Tuz",
+        "Çemen otu tohumu",
+        "Kırmızı toz biber",
+        "Acı pul biber",
+        "Sarımsak"
+      ],
+      "origin": "Tescil belgesi, Evliya Çelebi'nin Seyahatnamesi'nde Ankara'nın keçi pastırmasının geçtiğini yazar.",
+      "howEaten": "İnce dilimlenip sunulur.",
       "registration": {
         "no": 408,
         "date": "2019-01-08",
+        "holder": "Ankara Ticaret Odası",
+        "area": "Ankara ili sınırları",
         "group": "İşlenmiş ve işlenmemiş et ürünleri"
       },
+      "howToFind": "Eylül ve ekimde kesilen keçilerden yapılır. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
       ],
       "verifiedOn": "2026-12-20"
+    },
+    {
+      "id": "6-akyurt-toyga-corbasi",
+      "name": "Akyurt Toyga Çorbası",
+      "category": "corba",
+      "registered": true,
+      "registrationType": "mahreç",
+      "hook": "Düğünlerde piştiği için yörede düğün çorbası adıyla da anılır.",
+      "priority": "vakit-varsa",
+      "description": "Suda bekletilmiş yarmanın yoğurt, yumurta ve unla karıştırılarak pişirildiği Akyurt çorbası. Yarma ile yoğurt bir gece birlikte de bekletilebilir; kâseye alınınca üstüne naneli, pul biberli tereyağı gezdirilir. 2022'de tescillendi.",
+      "ingredients": [
+        "Yarma",
+        "Süzme yoğurt",
+        "Yumurta",
+        "Buğday unu",
+        "Tereyağı, sıvı yağ",
+        "Nane, pul biber, tuz"
+      ],
+      "origin": "Bir gazete yazısı adının kökenini Divânu Lügati't-Türk'e kadar götürür; tescil belgesi çorbanın geçmişinin eskiye dayandığını yazar.",
+      "whenEaten": "Düğün, mevlit, cenaze ve hacı uğurlaması yemeklerinde pişer.",
+      "howEaten": "Üstüne tereyağı, nane ve pul biberle hazırlanan sos dökülerek sunulur.",
+      "registration": {
+        "no": 1094,
+        "date": "2022-04-26",
+        "holder": "Akyurt Belediyesi",
+        "area": "Ankara ili Akyurt ilçesi",
+        "group": "Yemekler ve çorbalar"
+      },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Yeni Ankara"
+      ],
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "6-akyurt-tutmac-corbasi",
+      "name": "Akyurt Tutmaç Çorbası",
+      "category": "corba",
+      "registered": true,
+      "registrationType": "mahreç",
+      "hook": "Yaz aylarında soğuk içilir; içinde hem haşlanmış hem kızarmış hamur vardır.",
+      "priority": "vakit-varsa",
+      "description": "Kare kesilmiş hamurun bir bölümünün yeşil mercimekle haşlandığı, bir bölümünün tereyağında kızartıldığı Akyurt çorbası. Soğuyunca sarımsaklı yoğurtla karıştırılır, üstüne naneli tereyağı gezdirilir. 2022'de tescillendi.",
+      "ingredients": [
+        "Yeşil mercimek",
+        "Un, yumurta, su, tuz",
+        "Süzme yoğurt",
+        "Tereyağı",
+        "Sarımsak",
+        "Nane, pul biber"
+      ],
+      "whenEaten": "En çok yaz aylarında yenir.",
+      "howEaten": "Soğuk sunulur; üstüne naneli, pul biberli tereyağı gezdirilir.",
+      "registration": {
+        "no": 1038,
+        "date": "2022-03-02",
+        "holder": "Akyurt Belediyesi",
+        "area": "Ankara ili Akyurt ilçesi",
+        "group": "Yemekler ve çorbalar"
+      },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-25"
     }
   ],
   "venues": [
@@ -533,19 +801,28 @@
       "id": "6-bogazici-lokantasi",
       "name": "Boğaziçi Lokantası",
       "district": "Altındağ",
-      "address": "Anafartalar Mahallesi, Denizciler Caddesi, Ulus, Altındağ",
-      "lat": null,
-      "lon": null,
+      "address": "Anafartalar Mahallesi, Denizciler Caddesi No:1/A, Altındağ",
+      "lat": 39.9379112,
+      "lon": 32.8591545,
+      "role": "yeme-icme",
+      "hook": "Üçüncü kuşağın işlettiği lokanta, kente ilk kez gelene Ankara tava önerir.",
       "foods": [
         "6-ankara-tava"
       ],
-      "why": "1950'lerden beri Ulus'ta çalışan esnaf lokantası; Michelin Rehberi 2027 seçkisinde Bib Gourmand aldı, kuzu incik ve günlük tencere yemekleriyle anılıyor. 2026 tarihli bir yemek bölümünde Ankara tava için gidilen adres. Ankara tavanın her gün çıkıp çıkmadığı gitmeden bakılmalı.",
+      "why": "1950'lerden beri Ulus'ta çalışan esnaf lokantası; Michelin Rehberi 2027 seçkisinde Bib Gourmand aldı, kuzu incik ve günlük tencere yemekleriyle anılıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/12057076369",
+        "wikidata": "Q21479838"
+      },
       "sources": [
         "Michelin Rehberi",
         "Memurlar.net",
-        "YouTube: Oğuz Yenihayat"
+        "YouTube: Oğuz Yenihayat",
+        "NTV",
+        "Pegasus şehir rehberi",
+        "Yetkin Report"
       ],
-      "verifiedOn": "2026-12-20"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "6-dogus-simit-firini",
@@ -554,16 +831,72 @@
       "address": "Kale Mahallesi, Atpazarı Sokak çevresi, Altındağ",
       "lat": null,
       "lon": null,
+      "role": "satis",
+      "hook": "Simidi, 120 yıllık olduğu söylenen bir tarifle yapar.",
       "foods": [
         "6-ankara-simidi"
       ],
-      "why": "Ankara Kalesi'nin yamacında, simidi pekmezli şerbete batırıp meşe odunu ateşinde pişiren eski fırın; hamuru pişirmeden önce 45 dakika dinlendirdiğini söylüyor. Odun fırınında hâlâ pişirip satıp satmadığı gitmeden bakılmalı.",
+      "why": "Ankara Kalesi'nin yamacında, simidi pekmezli şerbete batırıp meşe odunu ateşinde pişiren eski fırın; hamuru pişirmeden önce 45 dakika dinlendirdiğini söylüyor.",
       "sources": [
         "NTV",
         "Yeni Ankara",
         "YouTube: Oğuz Yenihayat"
       ],
-      "verifiedOn": "2026-12-20"
+      "verifiedOn": "2026-12-25"
+    }
+  ],
+  "buys": [
+    {
+      "id": "6-ankara-sof-kumasi",
+      "name": "Ankara Sof Kumaşı",
+      "kind": "el-sanati",
+      "hook": "Ankara keçisinin tiftiğinden dokunur; Kızılcahamam'da ahşap tezgâhlı bir atölyesi vardır.",
+      "description": "Ankara tiftiğinden iki ayaklı, iki çerçeveli kamçılı tezgâhta dokunan kumaş. 2025 tarihli bir yazıya göre Kızılcahamam'daki atölye ev kadınlarına üretim olanağı verdi, beş yılda 80'i aşkın dokumacı yetiştirdi. 2023'te tescillendi.",
+      "registration": {
+        "no": 1511,
+        "date": "2023-12-22",
+        "holder": "Ankara Valiliği",
+        "area": "Ankara, Çankırı ve Bolu illeri",
+        "group": "Dokumalar"
+      },
+      "whereToBuy": [
+        {
+          "name": "Kızılcahamam Halk Eğitimi Merkezi dükkânı",
+          "kind": "satis-yeri",
+          "district": "Kızılcahamam",
+          "note": "Atölyenin yanındadır; kumaş ve kumaştan giysi satar (2025)."
+        }
+      ],
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "AB Türkiye Delegasyonu"
+      ],
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "6-nallihan-igne-oyasi",
+      "name": "Nallıhan İğne Oyası",
+      "kind": "el-sanati",
+      "hook": "Bir oyacıya göre menekşe motifi hamileliği, papatya evdeki mutluluğu anlatırdı.",
+      "description": "Nallıhan'da ipek ya da sentetik iplikle yapılan iğne oyası; daha çok takı ve süs olarak kullanılır. Çiçek, yaprak, meyve, kelebek ve sepet gibi motifleri vardır. 2018'de tescillendi.",
+      "registration": {
+        "no": 325,
+        "date": "2018-02-15",
+        "holder": "Nallıhan Kalkınma Vakfı",
+        "area": "Ankara iline bağlı Nallıhan ilçesi"
+      },
+      "whereToBuy": [
+        {
+          "name": "Nal-Etik Kadın Kooperatifi",
+          "kind": "uretici",
+          "note": "Satışlar kooperatif eliyle yapılır; yerinde alım için önceden sorulmalı."
+        }
+      ],
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "DHA"
+      ],
+      "verifiedOn": "2026-12-25"
     }
   ]
 }
