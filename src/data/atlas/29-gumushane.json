@@ -1,8 +1,10 @@
 {
   "schemaVersion": 2,
   "province": 29,
-  "updatedOn": "2026-12-24",
-  "contentLevel": 1,
+  "updatedOn": "2026-12-25",
+  "contentLevel": 2,
+  "tagline": "Karaca Mağarası, terk edilmiş Santa evleri, dut pestili ve kömesiyle bilinir.",
+  "intro": "Gümüşhane, eski maden yerleşimleri ve taş kiliseleriyle gezilir. Merkezde Süleymaniye Mahallesi, Santa Harabeleri, Krom Vadisi ve İmera Manastırı; Torul'da Karaca Mağarası, Limni Gölü ve cam seyir terası vardır. Kelkit'te Roma lejyonunun üssü Satala, Şiran'da Tomara Şelalesi ile kayaya oyulmuş Çakırkaya Manastırı görülür. Dut pestili, köme, siron, kete, deleme peyniri, Araköy ekmeği, kök pekmezi ve Kelkit şeker fasulyesi tescillidir.",
   "whenToGo": "Hava mayıs başından eylül sonuna kadar gezmek için ılımandır. Mayısta sık sık yağmur yağar; kış soğuk geçer.",
   "bestMonths": [
     5,
@@ -19,6 +21,8 @@
       "kind": "magara",
       "lat": 40.54429,
       "lon": 39.40289,
+      "hook": "28 Kasım 2026'da yeniden açıldı; yoğun kar yağarsa bahara dek kapanır.",
+      "priority": "mutlaka",
       "why": "Cebeli köyündeki mağara 1990'larda turizme açıldı; yaklaşık 105 metrelik yatay salonlarında sarkıt, dikit ve beyazdan koyu maviye travertenler görülür. Kasımdan nisana kapalıdır; Nisan 2026'da yoldaki kaya düşmesi çalışması için geçici kapatıldı. Açık mı, gitmeden bakılmalı.",
       "ids": {
         "osm": "node/4874702122",
@@ -31,7 +35,8 @@
         "NTV",
         "goturkiye.com",
         "OpenStreetMap",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Karar"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -42,6 +47,8 @@
       "kind": "doga",
       "lat": 40.0785,
       "lon": 39.04421,
+      "hook": "Toprağın kırka yakın yerinden çıkan su birleşip aşağı dökülür.",
+      "priority": "vakit-varsa",
       "why": "Seydibaba köyünde toprağın altından kırka yakın gözeden çıkan sular birleşip yaklaşık 15 metreden dökülür; yörede bu yüzden kırk gözeler denir. Tabiat parkı içinde cam seyir terası, yürüyüş yolu ve piknik alanları vardır.",
       "sources": [
         "Küre Ansiklopedi",
@@ -58,12 +65,15 @@
       "kind": "tarihi-alan",
       "lat": 40.67306,
       "lon": 39.79889,
+      "hook": "Temmuz 2026 tarihli bir ziyaretçi anlatımına göre 30-40 ev hâlâ ayaktadır.",
+      "priority": "mutlaka",
       "why": "Dumanlı köyü sınırlarındaki terk edilmiş yerleşim, her birinde kilise bulunan yedi mahalleden oluşur; taş evler, kiliseler ve çeşmeler yüksek ve sisli bir yaylaya dağılmıştır. 1999'da sit alanı, 2020'de kesin korunacak hassas alan ilan edildi.",
       "sources": [
         "NTV",
         "CNN Türk",
         "goturkiye.com",
-        "Wikidata"
+        "Wikidata",
+        "GZT"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -74,12 +84,15 @@
       "kind": "gol",
       "lat": 40.61093,
       "lon": 39.41318,
+      "hook": "Torul'daki cam seyir terasına yakındır; kıyısını çam ormanı sarar.",
+      "priority": "vakit-varsa",
       "why": "Zigana Dağı'nın eteğinde, Zigana köyü sınırlarında 2.000 metreyi aşan yükseklikteki göl, çam ormanıyla çevrili 81 hektarlık bir tabiat parkının ortasındadır. Bungalov, lokanta ve gözlem kulesi vardır; kışın gölün yüzü donar.",
       "sources": [
         "NTV",
         "TRT Haber",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Halk TV"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -90,6 +103,8 @@
       "kind": "doga",
       "lat": 40.40107,
       "lon": 39.07321,
+      "hook": "Araç yolu bitince buzul göllerine yürüyerek çıkılır.",
+      "priority": "meraklisina",
       "why": "Gülaçar köyünden sonra yol bitince yaklaşık 3 km yürünerek ulaşılan parkta 2.700 ile 3.000 metre arasında yirmiden fazla buzul gölü vardır; en yüksek nokta 3.331 metrelik Abdalmusa Tepesi'dir. Ziyaret için en uygun dönem yazdır.",
       "ids": {
         "osm": "way/297181662"
@@ -108,6 +123,8 @@
       "kind": "kilise",
       "lat": 40.11632,
       "lon": 39.08265,
+      "hook": "Kubbeli kilisesi de şapeli de kayanın içindedir.",
+      "priority": "meraklisina",
       "why": "Tomara Şelalesi yolundaki Çakırkaya köyünde yaklaşık 65 metrelik bir kaya kütlesine oyulmuş manastır 13-15. yüzyıllara tarihlenir ve yörede Gümüşhane'nin Sümela'sı diye anılır. Kubbeli kilise ve bir şapel ayaktadır; yapı hasarlı ve bakımsızdır. Gitmeden bakılmalı.",
       "sources": [
         "Küre Ansiklopedi",
@@ -125,6 +142,8 @@
       "kind": "tarihi-alan",
       "lat": 40.02865,
       "lon": 39.59928,
+      "hook": "Bir Roma lejyonunun kalesinden ve su kemerinden kalanlar görülür.",
+      "priority": "mutlaka",
       "why": "Sadak köyündeki antik kent, uzun süre Roma'nın XV. Apollinaris Lejyonu'nun ana üssü oldu. Lejyon kalesinin sur izleri ve su kemerinin ayakta kalan kemerleri görülür; kazılar 2018'den beri sürüyor, 2025'te bir lejyoner zırhı bulundu.",
       "ids": {
         "osm": "way/1548578880"
@@ -146,6 +165,8 @@
       "kind": "kilise",
       "lat": 40.53535,
       "lon": 39.58683,
+      "hook": "Olucak köyünde, 2022'de kısmi onarımı başlayan kubbeli bir taş kilisedir.",
+      "priority": "vakit-varsa",
       "why": "Merkeze 38 km uzaklıktaki Olucak (eski adıyla İmera) köyünde 1350'de yapıldığı kabul edilen üç nefli, kubbeli taş kilise Aziz Yahya'ya adanmıştır. 2022'de başlayan kısmi onarımdan sonra ziyaret edilebiliyor.",
       "sources": [
         "Küre Ansiklopedi",
@@ -163,6 +184,8 @@
       "kind": "tarihi-alan",
       "lat": 40.56448,
       "lon": 39.5953,
+      "hook": "Kiliseler ve şapeller, biri ötekini görecek biçimde yamaçlara dağılır.",
+      "priority": "meraklisina",
       "why": "Merkeze yaklaşık 40 km uzaklıkta, Yağlıdere köyü sınırlarında Kolat Dağları'nın yamacındaki eski maden yerleşimi. Vadide birbirini gören 40'ı aşkın kilise, manastır ve şapelin yanında kale, köprü ve değirmen kalıntıları vardır; 2009'da sit alanı oldu.",
       "sources": [
         "Milliyet",
@@ -179,6 +202,8 @@
       "kind": "kale",
       "lat": 40.36921,
       "lon": 39.5467,
+      "hook": "Yaklaşık 130 metrelik sarp bir kayanın tepesine kuruludur.",
+      "priority": "vakit-varsa",
       "why": "Gümüşhane-Kelkit yolundan ayrılan 6,5 km'lik yolla ulaşılan kale, yaklaşık 130 metrelik sarp bir kayanın üstünde, 1.760 metre yükseklikte durur. 14. yüzyılda Trabzon İmparatorluğu döneminde yapıldığı yazılır; 2007'de onarıldı. Gitmeden bakılmalı.",
       "ids": {
         "osm": "way/961132485"
@@ -199,13 +224,16 @@
       "kind": "tarihi-alan",
       "lat": 40.45201,
       "lon": 39.45452,
+      "hook": "Kent merkezine 3 kilometredir; cami ile kilise yan yana yükselir.",
+      "priority": "vakit-varsa",
       "why": "Kentin kuzeybatısındaki eski yerleşim, Kanuni döneminde kurulan cami ve mahallenin çevresinde gelişti; halk 1925'te Harşit Çayı kıyısına taşınınca büyük ölçüde boşaldı. Sultan Süleyman Han Camii, hamam kalıntıları ve tek ayakta kalan Sulu Han buradadır. Gitmeden bakılmalı.",
       "sources": [
         "Hürriyet",
         "memurlar.net",
         "goturkiye.com",
         "Wikidata",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Yeni Birlik Gazetesi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -216,12 +244,15 @@
       "kind": "kale",
       "lat": 40.55587,
       "lon": 39.29794,
+      "hook": "2026 sezonunda ağustos sonuna dek yaklaşık 68 bin kişi gezdi.",
+      "priority": "vakit-varsa",
       "why": "Torul'un üstündeki kale sırtında yaklaşık 2018'de açılan 90 metrekarelik cam teras, yerden 240 metre yüksekliğiyle ilçeye ve vadiye tepeden bakar. 2023'te yaklaşık 120 bin kişi ziyaret etti; yanında yeme içme yeri vardır.",
       "sources": [
         "TRT Haber",
         "memurlar.net",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Bengütürk"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -232,6 +263,8 @@
       "kind": "kale",
       "lat": 40.46988,
       "lon": 39.45267,
+      "hook": "Kent ile eski yerleşim aynı kayalıktan birlikte görülür.",
+      "priority": "vakit-varsa",
       "why": "Kente ve Süleymaniye Mahallesi'ne yukarıdan bakan sarp kayalıktaki kale yaklaşık 1.530 metre yüksekliktedir ve Bizans dönemine yakıştırılır. 2018'de başlayan onarımda iç surlar ve burçlar ortaya çıkarılıp aslına uygun biçimde onarıldı. Çıkılabilir mi, gitmeden bakılmalı.",
       "ids": {
         "osm": "way/891063499"
@@ -251,6 +284,8 @@
       "kind": "kayak",
       "lat": 40.64089,
       "lon": 39.40325,
+      "hook": "Kayak için iki pisti ve bir teleskisi vardır.",
+      "priority": "vakit-varsa",
       "why": "1991'de kış sporları merkezi ilan edilen Zigana'da 800 ve 600 metrelik iki pist, teleski ve konaklama tesisleri bulunur; kayak sezonu kar durumuna göre aralıktan mart sonuna sürer. Gümüşhane merkezine yaklaşık 40 km uzaklıktadır. Gitmeden bakılmalı.",
       "sources": [
         "TRT Haber",
@@ -267,17 +302,33 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Ramazanda iftar tatlısı da olur, sahurluk da.",
+      "priority": "mutlaka",
       "description": "Dut şırasının bal, süt, un ve şekerle pişirilip bezlere yayılması, üstüne ceviz ya da fındık serpilip kurutulmasıyla yapılan pestil. Sade, cevizli, fındıklı ve fındık ezmeli sarma gibi çeşitleri vardır.",
+      "ingredients": [
+        "Dut şırası",
+        "Bal",
+        "Süt",
+        "Un",
+        "Şeker",
+        "Ceviz ya da fındık"
+      ],
+      "origin": "2018 tarihli bir haber, yıllar önce evlerde çerezlik olarak yapıldığını, zamanla ticari ürüne dönüştüğünü yazar.",
+      "whenEaten": "2025 tarihli bir haber, ramazanda iftardan sonra tatlı olarak ve sahurda yendiğini yazar.",
       "registration": {
         "no": 63,
         "date": "2004-12-27",
+        "holder": "Gümüşhane İl Özel İdaresi",
         "group": "Çikolata, şekerleme ve türevi ürünler"
       },
+      "howToFind": "Bir üretici 2018'de, bayileriyle ülkenin her yanına ulaştığını söyledi. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "memurlar.net",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Gazete Vatan",
+        "İstiklal"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -287,17 +338,31 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Cevizin çevresini balla pişmiş koyu dut bulamacı sarar.",
+      "priority": "mutlaka",
       "description": "İpe dizilmiş cevizlerin dut şırası, bal, süt ve undan pişirilen koyu bulamaca en az üç kez batırılıp her seferinde kurutulmasıyla yapılan, cevizli sucuğa benzeyen şekerleme; aylarca bozulmadan saklanır.",
+      "ingredients": [
+        "Ceviz",
+        "Dut şırası",
+        "Bal",
+        "Süt",
+        "Un"
+      ],
+      "origin": "2018 tarihli bir haber, yıllar önce evlerde çerezlik olarak yapıldığını, zamanla ticari ürüne dönüştüğünü yazar.",
+      "whenEaten": "2025 tarihli bir haber, ramazanda iftardan sonra tatlı olarak ve sahurda yendiğini yazar.",
       "registration": {
         "no": 62,
         "date": "2004-12-27",
         "group": "Çikolata, şekerleme ve türevi ürünler"
       },
+      "howToFind": "Bir üretici 2018'de, bayileriyle ülkenin her yanına ulaştığını söyledi. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "memurlar.net",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Gazete Vatan",
+        "İstiklal"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -307,18 +372,33 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Bir üretici, kuruttuğu yufkaları Hollanda'ya ihraç eder.",
+      "priority": "vakit-varsa",
       "description": "Sacda pişen yufkanın sıcakken kıvrılıp dilimlenmesi ve fırında kurutulmasıyla hazırlanır; sıcak suyla yumuşatılıp üstüne sarımsaklı yoğurt ve cevizli kızgın tereyağı dökülerek yenir. Ramazan sofralarında sık yapılır.",
+      "ingredients": [
+        "Un",
+        "Su, tuz",
+        "Yoğurt",
+        "Sarımsak",
+        "Tereyağı",
+        "Ceviz"
+      ],
+      "variants": "2019 tarihli bir haber, Torul'da bir girişimcinin yoğurtlu sironun üstüne et sererek yaptığı kebabı anlatır.",
       "registration": {
         "no": 222,
         "date": "2017-10-27",
+        "holder": "Gümüşhane İl Özel İdaresi",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Gümüşhaneli bir çift, organize sanayi bölgesindeki tesisinde kuru siron üretir; Türkiye'de bazı şehirlere de satar.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "CNN Türk",
         "Wikipedia (en)",
         "goturkiye.com",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Gazete Vatan",
+        "NTV"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -328,16 +408,31 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Tek somunu 3,5-5 kilo gelir; mayası önceki hamurdan ayrılır.",
+      "priority": "vakit-varsa",
       "description": "Kürtün'ün Araköy'ünde yalnızca un, su, tuz ve kuşaktan kuşağa aktarılan ekşi mayayla yoğrulup odun ateşli taş fırında saatlerce pişirilen, ortalama 4 kg'lık iri somun. Kiloyla satılır, bir haftayı aşkın taze kalır.",
+      "ingredients": [
+        "Un",
+        "Su",
+        "Tuz",
+        "Ekşi maya"
+      ],
+      "origin": "Tescil belgesi yüzlerce yıldır üretildiğini yazar. Bir habere göre ekşi mayası bir asırdan uzun zamandır nesilden nesile geçer.",
+      "howEaten": "Bir habere göre çayla, kahvaltıda, yoğurtla ve çorbayla yenir.",
+      "variants": "Dilimlenip kurutulan peksimeti de satılır.",
       "registration": {
         "no": 449,
         "date": "2019-09-04",
+        "holder": "Gümüşhane Ticaret ve Sanayi Odası",
+        "area": "Gümüşhane ili Kürtün ilçesi.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Araköy'ün Ekmekçiler Mahallesi'nde üretilir; köylere ve yaylalara götürülerek, il dışına da kargoyla satılır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "NTV",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Hürriyet"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -347,12 +442,27 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Köy düğününe çağrılan komşuya gönderilir, bayramda konuğa sunulur.",
+      "priority": "vakit-varsa",
       "description": "Ekşi mayalı, sütlü ve yumurtalı hamurun baklava yufkası inceliğinde açılıp tereyağıyla sarılması ve gül biçiminde kıvrılıp odun ateşli taş fırında pişirilmesiyle yapılan içsiz, tereyağı kokulu kete.",
+      "ingredients": [
+        "Buğday unu",
+        "Su, tuz",
+        "Ekşi maya",
+        "Yumurta",
+        "Tereyağı",
+        "İnek ya da koyun sütü"
+      ],
+      "origin": "Tescil belgesi, Evliya Çelebi Seyahatnamesi'nde Kelkit'in Çimen köyünün ketesiyle anıldığını yazar.",
+      "whenEaten": "Bayramlarda konuklara sunulur; köy düğünlerine davet için komşulara gönderilir.",
       "registration": {
         "no": 961,
         "date": "2021-12-02",
+        "holder": "Kelkit Ticaret ve Sanayi Odası",
+        "area": "Gümüşhane ili Kelkit ilçesi.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Tescil belgesi, Kelkit'te 40 yılı aşkın süredir üretim yapan işletmeler olduğunu yazar.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -366,12 +476,24 @@
       "category": "peynir",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Maya katılmadan yapılır; hafif mayhoş ve belirgin süt kokuludur.",
+      "priority": "vakit-varsa",
       "description": "Kaymağı alınıp kendiliğinden ekşiyen inek sütünün pıhtısı yeniden sütle ısıtılıp yoğrularak yapılır; gözeneksiz, ısıtınca eriyen yarı sert bir peynirdir. Taze ya da toprak altında en az üç ay olgunlaştırılarak yenir.",
+      "ingredients": [
+        "Yağsız inek sütü çökeleği",
+        "En az %3,5 yağlı süt",
+        "Su",
+        "Tuz"
+      ],
+      "variants": "Başka bölgelerde benzer peynirler “deleme” ve “teleme” adlarıyla anılır.",
       "registration": {
         "no": 694,
         "date": "2021-03-17",
+        "holder": "Gümüşhane Ticaret ve Sanayi Odası",
+        "area": "Gümüşhane ili.",
         "group": "Peynirler"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -384,12 +506,23 @@
       "category": "kiler",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Tescil belgesinde yalnızca iki malzeme sayılır: şeker pancarı kökü ve su.",
+      "priority": "vakit-varsa",
       "description": "Şeker pancarı köklerinin doğranıp suda kaynatılması, süzülen suyun koyulaşana dek pişirilmesiyle elde edilen, siyaha yakın renkli ve karamel kokulu pekmez; Şiran, Kelkit ve Köse'de yapılır.",
+      "ingredients": [
+        "Şeker pancarı kökü",
+        "Su"
+      ],
+      "origin": "Tescil belgesi geçmişini 1900'lü yılların başlarına dayandırır. Pancar 1.300 ile 1.650 metre arasında yetişir.",
+      "variants": "Endüstriyel üretimde şıra presle ayrılır, suyu vakum altında 50-60 °C'de uçurulur.",
       "registration": {
         "no": 1559,
         "date": "2024-03-11",
+        "holder": "Kelkit Ticaret ve Sanayi Odası",
+        "area": "Gümüşhane ili Şiran, Kelkit ve Köse ilçeleri.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -402,18 +535,106 @@
       "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Beyaz tanelerinin üzerinde pembe lekeler bulunur.",
+      "priority": "vakit-varsa",
       "description": "Kelkit ve çevresinde yetiştirilen ince kabuklu kuru fasulye; kabuğu ince olduğu için çabuk pişer. Üretici birliğinin başvurusuyla tescillendi; 2025'te ekili alan yaklaşık 10 bin dekara çıktı.",
+      "origin": "Kelkit, Şiran ve Köse'de yetişir; suyunu Kelkit Çayı'ndan ve çayın kollarından alır. Tohumu 15 Nisan ile 15 Mayıs arasında ekilir.",
+      "months": [
+        9
+      ],
       "registration": {
         "no": 479,
         "date": "2020-01-02",
+        "holder": "Kelkit İlçesi Kuru Fasulye Üreticileri Birliği",
+        "area": "Gümüşhane ili Kelkit, Şiran ve Köse ilçeleri ile bağlı belde ve köyler.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
+      },
+      "whereToBuy": [
+        {
+          "name": "Kelkit İlçesi Kuru Fasulye Üreticileri Birliği",
+          "kind": "uretici",
+          "district": "Kelkit",
+          "note": "Ayıklama ve paketleme tesisi vardır; satış için önceden sorulmalı."
+        }
+      ],
+      "howToFind": "Tescil belgesine göre 20-30 Eylül'de sökülür; 2025'te hasat eylül ortasında başladı. Birlik ürünü paketleyip göndereceğini açıkladı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Hürriyet",
+        "Gazete Vatan"
+      ],
+      "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "29-gumushane-kusburnu-nektari",
+      "name": "Gümüşhane Kuşburnu Nektarı",
+      "category": "icecek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "hook": "Bardaktakinin en az yüzde 40'ı meyve püresidir.",
+      "priority": "vakit-varsa",
+      "description": "Rosa canina türü kuşburnunun püresine su ve şeker katılarak hazırlanan alkolsüz içecek; ekşiliği sitrik asit ya da limon suyu konsantresiyle ayarlanır. 2023'te tescillendi.",
+      "ingredients": [
+        "Kuşburnu",
+        "Su",
+        "Şeker",
+        "Sitrik asit ya da limon suyu"
+      ],
+      "origin": "Tescil belgesi, üretimin 1974'te ilk fabrikanın kurulmasıyla artmaya başladığını yazar.",
+      "registration": {
+        "no": 1476,
+        "date": "2023-09-28",
+        "holder": "Gümüşhane Ticaret ve Sanayi Odası",
+        "area": "Gümüşhane ili.",
+        "group": "Alkolsüz içecekler"
+      },
+      "howToFind": "2023 tarihli bir habere göre Tekke köyündeki fabrikada üretilir. Satıldığı bir yer kaynaklarda bulunamadı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "TRT Haber"
+      ],
+      "verifiedOn": "2026-12-25"
+    }
+  ],
+  "venues": [],
+  "buys": [
+    {
+      "id": "29-gumushane-dolek-guveci",
+      "name": "Gümüşhane Dölek Güveci",
+      "kind": "el-sanati",
+      "hook": "Çamuru ayakla çiğnenir; ısıtılan kap süt serpilerek parlatılır.",
+      "description": "Dölek köyünde elle biçimlenen toprak pişirme kabı. Köyün altı ayrı yerinden alınan kil karıştırılır, kaplar tandırda bir iki saat pişer. 2026 tarihli bir haberde, ustalardan öğrenen bir mimar işi sürdürecek pek kimse kalmadığını söyler.",
+      "registration": {
+        "no": 718,
+        "date": "2021-04-12",
+        "holder": "Gümüşhane Merkez Dölek Köyü Yardımlaşma ve Kültür Derneği",
+        "area": "Gümüşhane ili Dölek köyü.",
+        "group": "Halılar, kilimler ve dokumalar dışında kalan el sanatı ürünleri"
       },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "Hürriyet"
+        "NTV"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "29-kelkit-zilli-kilimi",
+      "name": "Kelkit Zilli Kilimi",
+      "kind": "el-sanati",
+      "hook": "Kök boyayla renklenen yünde en sık kırmızı görülür.",
+      "description": "Koyun yününden, kirmanda eğrilen iplikle el tezgâhında dokunan kilim; küçük boyuna “ziliçe” denir. 2024 tarihli bir haber, kilimlerin kooperatif aracılığıyla satıldığını yazar.",
+      "registration": {
+        "no": 437,
+        "date": "2019-06-21",
+        "holder": "Kelkit Kaymakamlığı",
+        "area": "Gümüşhane ili Kelkit ilçesi.",
+        "group": "Halılar ve kilimler"
+      },
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Bengütürk"
+      ],
+      "verifiedOn": "2026-12-25"
     }
-  ],
-  "venues": []
+  ]
 }

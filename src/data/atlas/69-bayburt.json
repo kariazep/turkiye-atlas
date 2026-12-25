@@ -1,8 +1,10 @@
 {
   "schemaVersion": 2,
   "province": 69,
-  "updatedOn": "2026-12-24",
-  "contentLevel": 1,
+  "updatedOn": "2026-12-25",
+  "contentLevel": 2,
+  "tagline": "Çoruh'a bakan kalesi, Baksı Müzesi, lor dolması ve el dokuması ehramıyla bilinir.",
+  "intro": "Bayburt, Çoruh kıyısında, eski İpek Yolu üzerindedir. Merkezde kale ile Ulu Cami; köylerde Baksı Müzesi, Dede Korkut'a mal edilen kümbet ve Korgan Köprüsü gezilir. Demirözü'nün Beşpınar köyünde Kenan Yavuz Etnografya Müzesi vardır. Aydıntepe'deki yeraltı şehri göçükler yüzünden kapalıdır. Sofrada lor dolması, süt böreği ve kuşburnulu tatlı çorba yer alır; ekşi lahana, şeker fasulyesi, tarhun, bal ve ehram dokuması da tescillidir.",
   "whenToGo": "Hava haziran başından eylül sonuna kadar gezmek için ılımandır. Kış soğuk geçer.",
   "bestMonths": [
     6,
@@ -18,6 +20,8 @@
       "kind": "kale",
       "lat": 40.26345,
       "lon": 40.22979,
+      "hook": "Surlardan Çoruh'un kıvrımları izlenir; 2026 kazısında Tunç Çağı izleri bulundu.",
+      "priority": "mutlaka",
       "why": "Şehrin kuzeyinde Çoruh'a bakan sarp kayalıktaki kale, Karadeniz'i İran'a bağlayan eski ticaret yolunu denetler. Çift sıra surları 2 km'yi aşar; 1828'de Rus ordusunca büyük ölçüde yıkıldı, 1980'lerden beri parça parça onarılıyor.",
       "ids": {
         "osm": "node/1296256638",
@@ -30,7 +34,9 @@
         "goturkiye.com",
         "OpenStreetMap",
         "Wikidata",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "yolcu360",
+        "GZT (AA)"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -41,6 +47,8 @@
       "kind": "muze",
       "lat": 40.38571,
       "lon": 40.56627,
+      "hook": "Depo müzesi, el sanatları atölyeleri ve amfi tiyatrosuyla bir köy tepesindedir.",
+      "priority": "mutlaka",
       "why": "Şehre yaklaşık 45 km uzaklıktaki Bayraktar (eski adı Baksı) köyünde, Çoruh Vadisi'ne bakan tepede 2010'da açılan müze çağdaş sanatı, halk resmini ve yöresel el sanatlarını bir araya getirir; 2014'te Avrupa Konseyi Müze Ödülü'nü aldı.",
       "ids": {
         "osm": "way/643162671",
@@ -52,7 +60,8 @@
         "goturkiye.com",
         "OpenStreetMap",
         "Wikidata",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Haber7 (AA)"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -63,13 +72,16 @@
       "kind": "tarihi-alan",
       "lat": 40.38857,
       "lon": 40.15069,
+      "hook": "Göçükler yüzünden uzun süredir kapalı; açılıp açılmadığı gitmeden sorulmalı.",
+      "priority": "meraklisina",
       "why": "İlçe merkezinin altında tüf kayaya oyulmuş, beşik tonozlu dar galerilerle birbirine bağlanan odalardan oluşan yeraltı yerleşimi. Kimin yaptığı kesin değil; kazılar sürüyor. İçerisi yıl boyu serin kalır.",
       "sources": [
         "Bayburt İl Kültür ve Turizm Müdürlüğü",
         "memurlar.net",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Bayburt Haber"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -80,12 +92,15 @@
       "kind": "turbe",
       "lat": 40.19752,
       "lon": 40.56976,
+      "hook": "Otuzuncu şölenin 2026 programında ilk durak burasıydı.",
+      "priority": "vakit-varsa",
       "why": "Masat (Yıldırım) köyündeki yuvarlak planlı taş kümbet halk arasında Dede Korkut'a mal edilir, Korkut Ata ya da Ali Baba Kümbeti diye de anılır. 1994'te onarıldı; her yıl temmuzun üçüncü haftasında burada uluslararası bir şölen yapılır.",
       "sources": [
         "Bayburt İl Kültür ve Turizm Müdürlüğü",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Bayburt Haber"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -96,6 +111,8 @@
       "kind": "cami",
       "lat": 40.26101,
       "lon": 40.22521,
+      "hook": "Bahçesinde, 1916-1918 işgalinde öldürülen belediye başkanının mezarı vardır.",
+      "priority": "vakit-varsa",
       "why": "Şehir merkezindeki 13. yüzyıl Selçuklu camisi dikine nefli plandadır. 1970'te özgün planına göre yeniden yapıldı; turkuaz ve siyah çini mozaikli minaresi, mihrap önü kubbesi ve iki taş çerçeveli kapısı eski hâlini korur.",
       "ids": {
         "osm": "way/142870654",
@@ -106,7 +123,8 @@
         "goturkiye.com",
         "OpenStreetMap",
         "Wikidata",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Bayburt Haber"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -117,12 +135,15 @@
       "kind": "kopru",
       "lat": 40.33633,
       "lon": 40.00078,
+      "hook": "Bayburt'tan Gümüşhane'ye giderken eski ticaret yolunun izi burada görülür.",
+      "priority": "vakit-varsa",
       "why": "Bayburt-Gümüşhane arasındaki eski İpek Yolu güzergâhında, Akşar yakınındaki kesme taş köprü iki sivri kemerlidir; Selçuklu köprü üslubunun bölgedeki örneklerindendir. Şehre yaklaşık 25 km uzaklıktadır.",
       "sources": [
         "Bayburt İl Kültür ve Turizm Müdürlüğü",
         "memurlar.net",
         "Wikidata",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "yolcu360"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -133,12 +154,15 @@
       "kind": "magara",
       "lat": 40.14297,
       "lon": 40.59528,
+      "hook": "2025 sonunda turizme tam açılmamıştı; yolu ve girişi önceden sorulmalı.",
+      "priority": "meraklisina",
       "why": "Şehre yaklaşık 35 km uzaklıktaki mağarada sarkıt ve dikitler, küçük havuzlar, mağara incileri, org borusunu andıran duvar desenleri ve renkli traverten basamaklar görülür. Yolu açık mı, gitmeden bakılmalı.",
       "sources": [
         "Bayburt İl Kültür ve Turizm Müdürlüğü",
         "memurlar.net",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "yolcu360"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -149,10 +173,13 @@
       "kind": "magara",
       "lat": 40.14917,
       "lon": 40.50389,
+      "hook": "Kışın sarkan buzların yazın bile çözülmediği anlatılır.",
+      "priority": "meraklisina",
       "why": "Şehre yaklaşık 33 km uzaklıktaki Helva köyünde, içinde buzdan sarkıt ve dikitlerin değişik biçimler aldığı küçük bir buz mağarası. Yolu açık mı, gitmeden bakılmalı.",
       "sources": [
         "Bayburt İl Kültür ve Turizm Müdürlüğü",
-        "Wikidata"
+        "Wikidata",
+        "yolcu360"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -163,11 +190,14 @@
       "kind": "muze",
       "lat": 40.0308,
       "lon": 39.85544,
+      "hook": "2022'de Europa Nostra büyük ödülünü alan müzede 26 ayrı mekân gezilir.",
+      "priority": "vakit-varsa",
       "why": "Demirözü'ne bağlı Beşpınar köyündeki açık ve kapalı alanlı müzede geleneksel köy evleri, değirmenler, bir konak, köy kahvesi ve yöresel mutfak atölyesi bulunur. 2021'de Avrupa Müze Forumu'nun Silletto ödülünü aldı.",
       "sources": [
         "Bayburt İl Kültür ve Turizm Müdürlüğü",
         "goturkiye.com",
-        "Wikidata"
+        "Wikidata",
+        "Türkiye Today"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -178,10 +208,13 @@
       "kind": "turbe",
       "lat": 40.26102,
       "lon": 40.21985,
+      "hook": "Bulundukları tepe, Bayburt'u yukarıdan gören bir seyir yeridir.",
+      "priority": "vakit-varsa",
       "why": "Şehre bakan Şehit Osman Tepesi'ndeki, kesme taştan konik çatılı iki türbe 13. yüzyıl Saltuklu dönemine bağlanır. Büyüğünün Mengüç Gazi'nin kardeşi Osman'a, küçüğünün kız kardeşlerine ait olduğu kabul edilir. Gitmeden bakılmalı.",
       "sources": [
         "Bayburt İl Kültür ve Turizm Müdürlüğü",
-        "Wikidata"
+        "Wikidata",
+        "yolcu360"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -192,6 +225,8 @@
       "kind": "tarihi-alan",
       "lat": 40.02978,
       "lon": 40.4526,
+      "hook": "Geçitteki şehitler anıtı yaklaşık 2.400 metrededir; kışın soğuğu ve rüzgârı serttir.",
+      "priority": "meraklisina",
       "why": "1916'da Osmanlı ordusunun Rus ilerleyişine karşı aylarca direndiği Kop Dağı'nı koruyan park 2016'da kuruldu; alanının yarıdan fazlası Bayburt'ta. Bayburt-Erzurum yolundaki 1963 yapımı Kop Şehitliği anıtı da buradadır.",
       "ids": {
         "osm": "way/813899004",
@@ -201,7 +236,8 @@
         "Wikipedia (en)",
         "Bayburt İl Kültür ve Turizm Müdürlüğü",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "yolcu360"
       ],
       "verifiedOn": "2026-12-14"
     }
@@ -213,17 +249,36 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Yabani evelik yaprağı yemeğe hafif ekşi bir tat verir.",
+      "priority": "mutlaka",
       "description": "Taze lor, yumurta, kaymak, haşlanmış bulgur ve taze soğan karışımının pazı ya da evelik yaprağına sarılıp fırında pişirilmesiyle yapılan, üstüne eritilmiş tereyağı dökülerek sıcak sunulan kış yemeği.",
+      "ingredients": [
+        "Evelik yaprağı",
+        "Lor peyniri",
+        "Pilavlık bulgur",
+        "Kuru soğan",
+        "Kaymak",
+        "Tereyağı, tuz"
+      ],
+      "origin": "Tescil belgesi, yörede evelik denen yabani pazının kurutulup yıl boyu kullanılabildiğini; lor, kaymak ve tereyağının da geniş meralar sayesinde ilde üretildiğini yazar.",
+      "whenEaten": "Özel günlerin, kalabalık sofraların ve kutlamaların sevilen yemeğidir.",
+      "howEaten": "Üzerine eritilmiş tereyağı dökülür, ana yemek olarak sunulur.",
+      "variants": "İçine yeşil soğan da katılan tarifi vardır.",
       "registration": {
         "no": 292,
         "date": "2017-12-25",
+        "holder": "Bayburtlu Kadınlar Yardımlaşma ve Dayanışma Derneği",
+        "area": "Bayburt ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "2025 tarihli bir araştırma merkezdeki lokantalarda yapıldığını yazar; istek üzerine yapılabildiği için önceden sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Bayburt İl Kültür ve Turizm Müdürlüğü",
         "Küre Ansiklopedi",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Daily Sabah",
+        "DergiPark (Ünlü, 2025)"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -233,16 +288,29 @@
       "category": "corba",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Unu sacda kavrulan buğdaydandır; çorbaya küçük kavurma parçaları girer.",
+      "priority": "vakit-varsa",
       "description": "Kavrulup ince öğütülmüş buğday unu olan kavutun tereyağında kavrulması, ardından kavurma eti, su ve tuzla kısa süre kaynatılmasıyla yapılan sıcak çorba.",
+      "ingredients": [
+        "Kavut (kavrulmuş buğday unu)",
+        "Kavurma eti",
+        "Tereyağı",
+        "Tuz"
+      ],
+      "origin": "Tescil belgesi, çorbanın kuşaklar boyunca yapıldığını ve bütün malzemelerinin yöreden sağlandığını yazar.",
       "registration": {
         "no": 499,
         "date": "2020-06-08",
+        "holder": "Bayburt Ticaret ve Sanayi Odası",
+        "area": "Bayburt ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Merkezdeki bir lokanta, 2025 tarihli araştırmada bunu haftada bir gün çıkardığını söyler; günü sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Bayburt İl Kültür ve Turizm Müdürlüğü",
-        "wowcappadocia.com"
+        "wowcappadocia.com",
+        "DergiPark (Ünlü, 2025)"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -252,18 +320,36 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Kuşburnuyla pişen bir aşuredir; meyvesi yörede bolca yetişir.",
+      "priority": "mutlaka",
       "description": "Kuşburnu suyuna haşlanmış buğday, un bulamacı, kuru kayısı, incir, erik, kuru üzüm ve şeker katılarak koyulaştırılan, soğuk ve üstüne fındık ya da ceviz serpilerek yenen tatlı; bayram ve düğünlerde bolca yapılır.",
+      "ingredients": [
+        "Kuru kuşburnu",
+        "Aşurelik buğday",
+        "Kuru kayısı, incir, erik",
+        "Sarı, siyah ve kuş üzümü",
+        "Un, toz şeker, karanfil",
+        "Fındık ya da ceviz"
+      ],
+      "origin": "Tescil belgesi geçmişinin yüzyıllar öncesine dayandığını yazar. Kokoç çorbası adıyla da anılır.",
+      "whenEaten": "Genellikle bayramlarda ve düğünlerde ikram edilir.",
+      "howEaten": "Soğutulur, dövülmüş fındık ya da cevizle sunulur.",
+      "variants": "Kuşburnu marmeladıyla yapılan tarifi de vardır.",
       "registration": {
         "no": 338,
         "date": "2018-03-29",
+        "holder": "Bayburt Belediyesi",
+        "area": "Bayburt ili.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "2025 tarihli bir araştırma merkezdeki lokantalarda yapıldığını yazar; her gün çıkmayabilir, önceden sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Bayburt İl Kültür ve Turizm Müdürlüğü",
         "Küre Ansiklopedi",
         "Sabah",
-        "goturkiye.com"
+        "goturkiye.com",
+        "DergiPark (Ünlü, 2025)"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -273,18 +359,35 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Yapımı zahmetlidir; 2020'de tescil aldı.",
+      "priority": "vakit-varsa",
       "description": "Mayalı, sütlü ve tereyağlı hamurun açılıp yalnızca tereyağında kavrulmuş unla doldurulduğu, rulo yapılıp kıvrılarak bastırıldıktan sonra yumurta sarısı sürülüp fırında kızartılan çörek.",
+      "ingredients": [
+        "Buğday unu",
+        "Süt",
+        "Tereyağı",
+        "Maya",
+        "Yumurta sarısı",
+        "Tuz"
+      ],
+      "origin": "Tescil belgesi, bilgisi kuşaktan kuşağa aktarılan yerel bir hamur işi olduğunu yazar. Bir üretici 2021'de, eskiden köylerde yapıldığını anlatmıştır.",
+      "whenEaten": "Bir üretici, en çok sabah kahvaltısında tercih edildiğini söyler.",
+      "variants": "Fırında olduğu gibi tandırda da pişirilir.",
       "registration": {
         "no": 498,
         "date": "2020-06-08",
+        "holder": "Bayburt Ticaret ve Sanayi Odası",
+        "area": "Bayburt ili.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "2021'de merkezde kete yapıp kargoyla da gönderen bir tandır ekmeği işletmesi vardı; bugün sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Bayburt İl Kültür ve Turizm Müdürlüğü",
         "Küre Ansiklopedi",
         "Sabah",
-        "goturkiye.com"
+        "goturkiye.com",
+        "CNN Türk"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -294,12 +397,28 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "On beş ince yufka üst üste dizilir; tatlısını sütle yapılan şerbet verir.",
+      "priority": "mutlaka",
       "description": "İnce açılan yufka katları arasına kavrulmuş fındık serpilip tereyağıyla fırınlanan, çıkınca üzerine sütlü şerbet dökülen tatlı börek.",
+      "ingredients": [
+        "Un, buğday nişastası",
+        "Süt",
+        "Kavrulmuş fındık",
+        "Toz şeker",
+        "Tereyağı, sıvı yağ",
+        "Yumurta"
+      ],
+      "origin": "Tescil belgesi, uzun yıllardır yapıldığını; sütünün ve tereyağının il içinde yetiştirilen büyükbaş hayvanlardan geldiğini yazar.",
+      "whenEaten": "Ramazan sofralarında öne çıkar; bayramlarda, düğünlerde ve davetlerde de sunulur.",
+      "howEaten": "Büyük üçgenler hâlinde kesilir; soğuyunca üstüne ılık sütlü şerbet dökülür.",
       "registration": {
         "no": 647,
         "date": "2021-01-11",
+        "holder": "Bayburt Belediyesi",
+        "area": "Bayburt ili.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Bayburt İl Kültür ve Turizm Müdürlüğü",
@@ -315,12 +434,25 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "İçi etsizdir, ama tencerenin dibine dizilen kurutulmuş etin üstünde pişer.",
+      "priority": "vakit-varsa",
       "description": "Haşlanmış kış lahanası yaprağına unla karıştırılmış bulgur pilavı sarılıp tencerenin dibine dizilen kurutulmuş kemikli et ve salçalı soğan sosunun üstünde ağır ateşte pişirilir; kızgın tereyağıyla sunulur.",
+      "ingredients": [
+        "Kışlık lahana",
+        "Bulgur",
+        "Kurutulmuş kemikli et",
+        "Soğan, salça",
+        "Tereyağı, un",
+        "Kırmızıbiber, tuz"
+      ],
+      "origin": "Yaprağı, il içinde eylülle kasım arasında hasat edilen kış lahanasındandır. Bu lahanaya “kelem” denir.",
+      "howEaten": "Kızdırılmış tereyağı dökülüp sıcak sunulur.",
       "registration": {
         "no": 844,
         "date": "2021-08-09",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Bayburt İl Kültür ve Turizm Müdürlüğü",
@@ -335,17 +467,35 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Bir iki ay bekletilen lahana turşusuyla pişen mayhoş bir tencere yemeğidir.",
+      "priority": "vakit-varsa",
       "description": "Haşlanan kurutulmuş ya da kavurma etine bulgur ve doğranmış lahana turşusu katılıp ayrıca kavrulan soğan, salça ve yağla pişirilen sıcak kış yemeği; yanında yoğurtla da yenir.",
+      "ingredients": [
+        "Lahana turşusu",
+        "Kurutulmuş kaburga eti",
+        "Bulgur",
+        "Soğan, salça",
+        "Tereyağı",
+        "Kuyruk yağı"
+      ],
+      "origin": "Turşusu, il içinde yetişip eylülle kasım arasında hasat edilen kış lahanasından kurulur. “Galaş” adıyla da anılır.",
+      "whenEaten": "Kış sofrasının temel yemeklerinden sayılır.",
+      "howEaten": "Sıcak sunulur.",
       "registration": {
         "no": 648,
         "date": "2021-01-11",
+        "holder": "Bayburt Belediyesi",
+        "area": "Bayburt ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "2010 tarihli bir yazı kentteki bir ev yemekleri lokantasında yapıldığını anlatır; bugün lokantalara sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Bayburt İl Kültür ve Turizm Müdürlüğü",
         "Küre Ansiklopedi",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Bayburt Haber",
+        "Bayburt Postası"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -355,17 +505,31 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Adında pancar geçer, ama içine giren kurutulmuş evelik otudur.",
+      "priority": "vakit-varsa",
       "description": "Yörede kara pancar diye anılan kurutulmuş evelik otunun haşlanıp doğranarak soğan, salça, yeşil mercimek, bulgur ve isteğe göre kemikli etle pişirildiği sıcak yemek.",
+      "ingredients": [
+        "Kurutulmuş evelik",
+        "Kurutulmuş kemikli et",
+        "Yeşil mercimek",
+        "Pilavlık bulgur",
+        "Soğan, salça",
+        "Sıvı yağ, pul biber, tuz"
+      ],
+      "origin": "Yemeğe giren evelik, yörede efelek, labada ve develek adlarıyla da bilinir.",
+      "howEaten": "Sıcak sunulur.",
       "registration": {
         "no": 678,
         "date": "2021-02-18",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "2010 tarihli bir yazı kentteki bir mantı evinde yapıldığını anlatır; bugün lokantalara sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Bayburt İl Kültür ve Turizm Müdürlüğü",
         "Küre Ansiklopedi",
-        "Sabah"
+        "Sabah",
+        "Bayburt Postası"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -375,16 +539,29 @@
       "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Çabuk pişer: tescil belgesi süreyi on beş dakika olarak verir.",
+      "priority": "vakit-varsa",
       "description": "Aydıntepe köylerinde yetiştirilip hasattan sonra kurutularak satılan, yörede gundul da denen yuvarlak kuru fasulye. Kabuğunu atmadan çabuk piştiği söylenir.",
+      "origin": "Yöreye özgü yerel bir çeşittir; çiftçiler tohumluğu kendi ürününden ayırıp ertesi yıl eker. Tarlalar 1.450-1.650 metrededir; tescil belgesine göre kimyasal girdi kullanılmaz.",
+      "whenEaten": "Ağustosun ikinci yarısından eylül sonuna kadar elle hasat edilir, harmanda kurutulur.",
+      "howEaten": "Bir üretici, tanelerin akşamdan suya konunca şişip fındık büyüklüğüne geldiğini söyler.",
+      "months": [
+        8,
+        9
+      ],
       "registration": {
         "no": 780,
         "date": "2021-06-09",
+        "holder": "Bayburt Üniversitesi",
+        "area": "Bayburt ili Aydıntepe ilçesinin dört mahallesi ve 23 köyü.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Yeni ürün güzün aranır; 2024'te Aydıntepe'de bir üretici müşterilerin önce numunelik aldığını söylemişti.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Bayburt İl Kültür ve Turizm Müdürlüğü",
-        "Posta"
+        "Posta",
+        "Cumhuriyet"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -394,15 +571,30 @@
       "category": "kiler",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Kar altında eksi 35 dereceye dayanır, yılda üç kez biçilir.",
+      "priority": "vakit-varsa",
       "description": "Bayburt'ta, Çoruh vadilerinin yüksek rakımlı topraklarında yetiştirilen çok yıllık aromatik ot (Artemisia dracunculus). Coğrafi işaret başvurusunu Bayburt Üniversitesi yaptı, 2025'te tescillendi.",
+      "origin": "Bayburt'ta 1900'lerin başında tespit edildiği yazılır. Tescil belgesine göre kökü bölünerek çoğaltılır.",
+      "whenEaten": "1-20 Haziran, 1-15 Ağustos ve 15-25 Eylül'de orakla hasat edilir.",
+      "howEaten": "Tazesi salataya; kurusu çorbaya, mantıya ve böreğe katılır.",
+      "variants": "Demlenip çay olarak da içilir.",
+      "months": [
+        6,
+        8,
+        9
+      ],
       "registration": {
         "no": 1722,
         "date": "2025-04-15",
+        "holder": "Bayburt Üniversitesi",
+        "area": "Bayburt ili.",
         "group": "Yiyecekler için çeşni / lezzet vericiler, soslar ve tuz"
       },
+      "howToFind": "Kurusu bez torbada ya da plastik ambalajda satılır; Yedigöze köyünde bir üretici 2025'te aracılarla yurt dışına sattığını söylemişti.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "Küre Ansiklopedi"
+        "Küre Ansiklopedi",
+        "Bengütürk (Anadolu Ajansı)"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -412,16 +604,30 @@
       "category": "bal",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Boğazda hafif bir yanma bırakır; oda sıcaklığında yaklaşık iki ayda kristalleşir.",
+      "priority": "vakit-varsa",
       "description": "Kaçkar, Soğanlı ve Kop dağlarına yakın, 1.500-2.500 metre yükseklikteki kırsal alanlarda üretilen katkısız bal; ilden götürülen hediyelikler arasında sayılır.",
+      "origin": "Yonca, korunga, geven ve kekik, arıların bal topladığı bitkiler arasındadır. Kovanlar kışın daha sıcak bölgelere götürülür, yazın Bayburt'a getirilir.",
+      "whenEaten": "Belgeye göre hasat temmuz ortasında başlar, ağustosta biter; bir haber eylüle kadar sürdüğünü yazar.",
+      "variants": "Petekli bal ve süzme çiçek balı olarak çıkar.",
+      "months": [
+        7,
+        8,
+        9
+      ],
       "registration": {
         "no": 507,
         "date": "2020-07-20",
+        "holder": "Bayburt Üniversitesi",
+        "area": "Bayburt ili.",
         "group": "Bal"
       },
+      "howToFind": "Yeni bal temmuz ortasından sonra çıkar; tescil belgesine göre cam kavanozda ya da 1-2 kiloluk tenekede satılır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Bayburt İl Kültür ve Turizm Müdürlüğü",
-        "CNN Türk"
+        "CNN Türk",
+        "Gazete Vatan"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -431,14 +637,50 @@
       "category": "tatli",
       "registered": false,
       "registrationType": null,
+      "hook": "Şekeri karın üstünde soğutulur, sonra türküler eşliğinde çekilir.",
+      "priority": "vakit-varsa",
       "description": "Kıvamına gelen şeker ağdasının yoğrulup halka yapıldıktan sonra birkaç kişi tarafından tereyağında kavrulmuş un üzerinde defalarca çekilerek ince tellere ayrıldığı helva.",
+      "ingredients": [
+        "Un",
+        "Yağ",
+        "Şeker",
+        "Limon suyu"
+      ],
+      "origin": "Yüzyıllardır sürdüğü anlatılan bir kış geleneğidir. Merkeze bağlı Söğütlü ve Başçımağıl köylerinde topluca yapıldığı haber olmuştur.",
+      "whenEaten": "Karlı kış günlerinde yapılır; bir köylü komşularla buluşunca ve çocuklar gurbetten dönünce de yaptıklarını söyler.",
+      "howEaten": "Yapıldıktan sonra dakikalar içinde yenir.",
+      "howToFind": "2024 haberlerinde Söğütlü ve Başçımağıl köylerinde karlı günlerde yapılıyordu. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Bayburt İl Kültür ve Turizm Müdürlüğü",
         "goturkiye.com",
-        "Sabah"
+        "Sabah",
+        "TRT Haber",
+        "Bengütürk (Anadolu Ajansı)"
       ],
       "verifiedOn": "2026-12-14"
     }
   ],
-  "venues": []
+  "venues": [],
+  "buys": [
+    {
+      "id": "69-bayburt-ehrami",
+      "name": "Bayburt Ehramı",
+      "kind": "el-sanati",
+      "hook": "Beyaz, kuşgözü ve sandal motifli olanlarını yalnızca gelinler giyer.",
+      "description": "Koyun yününden, ahşap mekikli tezgâhta elle dokunan kadın dış giysisi; iki kanattan oluşur, başa ve vücuda sarılır. Beyaz, boz ve mor çeşitleri vardır. Tescil belgesi kumaşın şal, kravat, çanta ve perde gibi ürünlerde de kullanıldığını yazar.",
+      "registration": {
+        "no": 478,
+        "date": "2019-12-25",
+        "holder": "Bayburt Üniversitesi Rektörlüğü",
+        "area": "Bayburt ili.",
+        "group": "Dokumalar"
+      },
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Bayburt Belediyesi",
+        "Ekonomist"
+      ],
+      "verifiedOn": "2026-12-25"
+    }
+  ]
 }

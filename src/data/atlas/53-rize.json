@@ -1,8 +1,10 @@
 {
   "schemaVersion": 2,
   "province": 53,
-  "updatedOn": "2026-12-24",
-  "contentLevel": 1,
+  "updatedOn": "2026-12-25",
+  "contentLevel": 2,
+  "tagline": "Çayı, yaylaları, taş köprüleri, muhlaması ve kuru fasulyesiyle bilinir.",
+  "intro": "Rize çayın ve Kaçkar Dağları'nın ilidir. Çamlıhemşin'den girilen Fırtına Vadisi'nde taş köprüler, Zil Kalesi, Palovit Şelalesi ve Ayder ile Elevit yaylaları vardır. Merkezde kale ve iki müze, Pazar'da denizdeki Kız Kalesi, İkizdere'de balıyla tanınan Anzer Yaylası gezilir. Sofrada muhlama, Çayeli'nin kuru fasulyesi, kavurma, susamsız simit ve kara üzümden pepeçura yer alır.",
   "whenToGo": "Hava haziran başından ekim sonuna kadar gezmek için ılımandır. Bu aylarda sık sık yağmur yağar.",
   "bestMonths": [
     6,
@@ -19,13 +21,16 @@
       "kind": "doga",
       "lat": 40.95252,
       "lon": 41.10205,
+      "hook": "2024'te araç girişteki otoparka bırakılıyor, merkeze trambüsle çıkılıyordu.",
+      "priority": "mutlaka",
       "why": "Kaçkar Dağları'nın eteğinde, yaklaşık 1.350 metredeki yayla Çamlıhemşin'e yaklaşık 19 km uzaklıktadır. 50 °C'ye varan kaynak suyuyla beslenen kaplıcası, yakındaki Gelintülü Şelalesi ve Huser, Kavrun gibi üst yaylalara çıkan yürüyüş yollarıyla bilinir.",
       "sources": [
         "Kültür ve Turizm Bakanlığı",
         "Pegasus blog",
         "Wikidata",
         "OpenStreetMap",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "DHA"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -36,6 +41,8 @@
       "kind": "kale",
       "lat": 40.95933,
       "lon": 40.96317,
+      "hook": "Dört katlı kulesi, muhafız odaları ve küçük şapeliyle yıl boyunca gezilir.",
+      "priority": "mutlaka",
       "why": "Fırtına Vadisi'nde, deresinden yaklaşık 380 metre yüksekteki bir kaya çıkıntısına kurulu ortaçağ kalesi denizden yaklaşık 1.130 metrededir. 14-15. yüzyıla tarihlenen yapının dış, orta ve iç surları ile kulesi ayaktadır; bölgenin en çok gezilen yerlerindendir.",
       "ids": {
         "osm": "way/297314092",
@@ -47,7 +54,8 @@
         "goturkiye.com",
         "OpenStreetMap",
         "Wikidata",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Küre Ansiklopedi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -58,6 +66,8 @@
       "kind": "doga",
       "lat": 40.94144,
       "lon": 40.99319,
+      "hook": "Sık ormanlı dik yamaçların arasından iner, dibinde küçük bir havuz oluşturur.",
+      "priority": "vakit-varsa",
       "why": "Kaçkar Dağları Millî Parkı içindeki Palovit Vadisi'nde yaklaşık 15 metreden tek parça dökülen, suyu bol şelale. Ormanlık bir yolla arabayla ulaşılır ve Zil Kalesi ile aynı gezi rotası üzerindedir.",
       "sources": [
         "Küre Ansiklopedi",
@@ -75,6 +85,8 @@
       "kind": "kopru",
       "lat": 40.99749,
       "lon": 40.97502,
+      "hook": "1696 ya da 1699 tarihini veren kitabesi 1946 selinde kayboldu.",
+      "priority": "vakit-varsa",
       "why": "Fırtına Deresi ve kollarındaki yirmiyi aşkın Osmanlı dönemi taş köprünün en tanınanı; dik vadide taşkınlara karşı yüksek tutulmuş kemeriyle dikkat çeker. 1946 selinde kaybolan kitabesine göre 1696 ya da 1699'da yapıldı.",
       "sources": [
         "Wikipedia (en)",
@@ -91,6 +103,8 @@
       "kind": "doga",
       "lat": 40.83232,
       "lon": 41.04725,
+      "hook": "Zirve tırmanışı, yayla yolları ve yaban hayatı için gidilir.",
+      "priority": "mutlaka",
       "why": "Rize'nin simgesi sayılan sıradağların çekirdeği 1994'te millî park ilan edildi. 3.937 metrelik Kaçkar Dağı'na tırmanış Kavrun yaylasından başlar; yaklaşık 3.000 metrede açan orman gülleri, yaban keçisi ve ayı gibi hayvanlar görülebilir.",
       "ids": {
         "osm": "way/126546972",
@@ -100,7 +114,8 @@
         "Kültür ve Turizm Bakanlığı",
         "CNN Türk",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Aydınlık"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -111,7 +126,15 @@
       "kind": "doga",
       "lat": 40.85525,
       "lon": 41.0127,
+      "hook": "Yaz şenliklerinde tulumla horon oynanır, kemençe dinlenir.",
+      "priority": "meraklisina",
       "why": "Fırtına Vadisi'nin üst kesiminde, Çat Vadisi'nden geçilerek ulaşılan yaklaşık 1.800 metredeki yayla; taş temelli ahşap evleri, yaz şenlikleri ve zengin bitki örtüsüyle Ayder'e göre daha sakindir. Haziran-eylül arası kullanılır, kışın kar yolu kapatır.",
+      "bestMonths": [
+        6,
+        7,
+        8,
+        9
+      ],
       "ids": {
         "osm": "node/6417328885"
       },
@@ -131,6 +154,8 @@
       "kind": "kale",
       "lat": 41.02756,
       "lon": 40.51017,
+      "hook": "Çevresi halka açık çay bahçesidir; 2025 tarihli bir maddeye göre onarımı sürüyordu.",
+      "priority": "vakit-varsa",
       "why": "Şehir merkezinin güneybatısındaki tepede iç kale ve aşağı kale olmak üzere iki bölümden oluşur; iç kalenin 6. yüzyılda I. Justinianus döneminde, aşağı kalenin 13. yüzyılda yapıldığı düşünülür. Tepeden şehre geniş bir bakış vardır.",
       "ids": {
         "osm": "way/247789320",
@@ -142,7 +167,8 @@
         "goturkiye.com",
         "OpenStreetMap",
         "Wikidata",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Küre Ansiklopedi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -153,6 +179,8 @@
       "kind": "muze",
       "lat": 41.02443,
       "lon": 40.51587,
+      "hook": "İkinci katı, eskiden oturulduğu gibi döşeli durur.",
+      "priority": "vakit-varsa",
       "why": "Sarı Ev diye bilinen, bodrumlu iki katlı 19. yüzyıl yapısı yöre sivil mimarisinin örneğidir; 1998'de müze oldu. Bodrumda etnografik eşyalar, üst katta eski bir ev düzeni, koleksiyonda arkeolojik eserler ve sikkeler vardır. Pazartesi kapalıdır.",
       "fee": "ucretsiz",
       "sources": [
@@ -170,6 +198,8 @@
       "kind": "muze",
       "lat": 41.02339,
       "lon": 40.53415,
+      "hook": "Bodrumu depo, üst katları yaşama alanı olan konakta Atatürk 1924'te konuk edildi.",
+      "priority": "vakit-varsa",
       "why": "Atatürk'ün 17 Eylül 1924'te Latife Hanım ile konakladığı, 1920-1921'de yapılmış üç katlı taş ev; sahibi Mataracı ailesinin bağışıyla 1985'te müze oldu. Yatak odası, toplantı salonu ve eski Rize fotoğrafları görülebilir.",
       "fee": "ucretsiz",
       "ids": {
@@ -180,7 +210,8 @@
         "Küre Ansiklopedi",
         "Wikidata",
         "OpenStreetMap",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Müze Kart (turkishmuseums.com)"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -191,6 +222,8 @@
       "kind": "magara",
       "lat": 40.98993,
       "lon": 40.37491,
+      "hook": "Doğal değil, elle oyulmuş bir taş ocağıdır; içi aydınlatılmıştır.",
+      "priority": "meraklisina",
       "why": "Pileki denen ısıya dayanıklı pişirme taşlarının elle oyularak çıkarıldığı yapay mağara; yaklaşık 1.500 metrelik bölümü temizlenip aydınlatılarak gezilebilir hâle getirildi. Bu taşla mısır ekmeği ve hamsikoli pişirilir; İyidere Pileki Taşı 2024'te tescillendi. Gitmeden bakılmalı.",
       "sources": [
         "Küre Ansiklopedi",
@@ -208,6 +241,8 @@
       "kind": "cami",
       "lat": 40.94772,
       "lon": 40.61096,
+      "hook": "Zirvedeki ilk ahşap mescit 1960'ta yandı; yerine önce küçük bir taş cami yapıldı.",
+      "priority": "vakit-varsa",
       "why": "Kıble Dağı'nın yaklaşık 1.130 metredeki zirvesinde, Üsküdar'daki Şemsi Ahmed Paşa (Kuşkonmaz) Camii örnek alınarak yeniden yapılan cami 2015'te açıldı. Yörede dua tepesi sayılan yerde seyir terası ve yürüyüş yolları var; yılın yarısından fazlası sislidir. Gitmeden bakılmalı.",
       "sources": [
         "Küre Ansiklopedi",
@@ -224,6 +259,8 @@
       "kind": "doga",
       "lat": 40.59139,
       "lon": 40.51694,
+      "hook": "1995'ten beri doğal sit alanıdır; yaylada kamp kurulabilir.",
+      "priority": "meraklisina",
       "why": "İkizdere'ye yaklaşık 35 km uzaklıktaki yaylada 400'ü aşkın çiçekli bitki türü kaydedildi; bunların bir bölümü yalnızca bu yörede yetişir. Tescilli Anzer balı bu çiçeklerden üretilir; yaz aylarında köylüler yaylaya çıkar.",
       "sources": [
         "Küre Ansiklopedi",
@@ -240,6 +277,8 @@
       "kind": "kale",
       "lat": 41.18275,
       "lon": 40.87438,
+      "hook": "Karayla bağı kesilmiş kayalıkta yalnızca gözetleme kulesi ayaktadır.",
+      "priority": "vakit-varsa",
       "why": "Pazar ilçe merkezinin yaklaşık 1 km batısında, kıyıya çok yakın küçük kayalık bir adacıktaki kare planlı kule. 13-14. yüzyıla, Trabzon İmparatorluğu dönemine tarihlenir, Cenevizlilere de atfedilir; onarılarak ziyarete açıldı. Geçiş durumu gitmeden bakılmalı.",
       "sources": [
         "Wikipedia (en)",
@@ -257,6 +296,8 @@
       "kind": "doga",
       "lat": 41.04496,
       "lon": 40.80819,
+      "hook": "15 dakika kadar yürüyüşle suyun kayada oyduğu, yer yer 2-3 metre derin havuzlara varılır.",
+      "priority": "vakit-varsa",
       "why": "Çayeli'ne yaklaşık 12 km uzaklıktaki şelale yaklaşık 70 metreden dökülür ve Doğu Karadeniz'de denize en yakın yüksek şelalelerden sayılır. Kayalarda oluşmuş derin doğal havuzlarında yazın yüzülür; havuzlara kısa ama zorlu bir inişle varılır.",
       "ids": {
         "osm": "node/5012478721"
@@ -277,17 +318,26 @@
       "category": "icecek",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Demi koyu kırmızı ve parlaktır; dilde buruk bir tat bırakır.",
+      "priority": "mutlaka",
       "description": "Rize ili sınırlarında yetiştirilip işlenen Camellia sinensis yapraklarından yapılan siyah çay; dalın ucundaki tomurcuk ile ilk iki yaprak elle, makasla ya da makineyle toplanır. Rize'de çay tarımı 1924'te başladı.",
+      "origin": "Tescil belgesine göre Rize'nin iklimi, toprağı ve yer şekilleri çayın tadını, kokusunu ve rengini etkiler. Toplanan yaprağın işlenmek üzere tesise hızla ulaşması gerektiği için yetiştirme ve işleme aynı bölgede yapılır.",
+      "howEaten": "Rize simidi ve kaşarın yanında içilir.",
       "registration": {
         "no": 707,
         "date": "2021-03-26",
+        "holder": "Rize Ticaret Borsası",
+        "area": "Rize ili.",
         "group": "Diğer ürünler"
       },
+      "howToFind": "Merkezdeki Rize Kalesi'nin çevresinde halka açık çay bahçesi vardır; oradan şehir izlenir.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "NTV",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Habertürk",
+        "Türk Patent tescil belgesi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -297,16 +347,38 @@
       "category": "bal",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Polen analizinde unutmabeni aranır; kestane ya da orman gülü poleni bulunmamalıdır.",
+      "priority": "vakit-varsa",
       "description": "İkizdere'deki Anzer (Ballıköy) yaylasının endemik çiçeklerinden üretilen, açık altın sarısı, tatlıdan çok keskin ve yoğun çiçek kokulu bal; temmuz sonu ile eylül başı arasında süzülür.",
+      "origin": "İkizdere'de 1.750-3.150 metre arasındaki U biçimli bir vadide üretilir. Arıcılar alana 20 Mayıs ile 30 Haziran arasında yerleşir; sağım zamanı temmuzun ikinci haftasında yapılan çalışmayla belirlenir.",
+      "howEaten": "Süzme bal olarak satılır.",
+      "months": [
+        7,
+        8,
+        9
+      ],
       "registration": {
         "no": 676,
         "date": "2021-02-16",
+        "holder": "Rize İl Tarım ve Orman Müdürlüğü",
+        "area": "İkizdere'de Anzer Yaylası'nın Ballıköy ve Çiçekli köylerindeki, krokiyle belirlenmiş bölgesi.",
         "group": "Bal"
       },
+      "whereToBuy": [
+        {
+          "name": "Anzer Ballıköy Tarımsal Kalkınma Kooperatifi",
+          "kind": "uretici",
+          "district": "İkizdere",
+          "note": "Nisan 2026'da satışı sürüyordu; yerinde satış önceden sorulmalı."
+        }
+      ],
+      "howToFind": "Kooperatif, market ve sıradan balcıdan alınmamasını öğütler; kavanozda amblemli etiket ve güvenlik bandı aranmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Posta",
+        "Türk Patent tescil belgesi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -316,17 +388,35 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Peynir üste dizilip karıştırılmadan bastırılır, 10-15 saniye daha pişer.",
+      "priority": "mutlaka",
       "description": "Bakır tavada tereyağında kavrulan mısır ununa su, ardından yöresel kolot peyniri katılıp kısık ateşte uzayan bir kıvama getirilen sıcak yemek; tavadan alınır alınmaz yenir. Tescil sahibi Rize Ticaret ve Sanayi Odası.",
+      "ingredients": [
+        "Mısır unu",
+        "Tereyağı",
+        "Az yağlı kolot peyniri",
+        "Su",
+        "Tuz"
+      ],
+      "origin": "Yapımında kullanılan kolot peynirine yörede koleti de denir.",
+      "whenEaten": "Kahvaltıda yenir; yörenin düğün yemekleri arasında da sayılır.",
+      "howEaten": "Sıcak yenir.",
       "registration": {
         "no": 704,
         "date": "2021-03-26",
+        "holder": "Rize Ticaret ve Sanayi Odası",
+        "area": "Rize ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Rize'de yöresel yemek yapan birkaç lokanta sunar; gitmeden sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "CNN Türk",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Habertürk",
+        "Türk Patent tescil belgesi",
+        "enuygun blog"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -336,12 +426,24 @@
       "category": "peynir",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Çam ağacından kaplarda olgunlaşırken odunsu bir koku kazanır.",
+      "priority": "vakit-varsa",
       "description": "Çayeli'nin yüksek köylerinde otlayan Jersey ve melez ineklerin yağı alınmış sütünden yapılır; pıhtı sıcak peynir suyunda yoğrulup tuzlanır, en az üç ay olgunlaştırılır. Isınınca uzar; muhlamanın asıl peyniridir.",
+      "ingredients": [
+        "Yağı alınmış inek sütü",
+        "Peynir mayası",
+        "Tuz"
+      ],
+      "origin": "Adının, peynirin olgunlaştırıldığı çam ağacından kaplardan geldiği söylenir. Kökü Doğu Karadeniz'in yaylacılık geleneğine dayanır; yaklaşık 200 yıllık bir geçmişten söz edilir.",
+      "whenEaten": "Kahvaltıda yenir.",
+      "howEaten": "Dilimlenir ya da ızgara edilir; muhlamada eritilir, börek ve gözleme içine konur.",
+      "variants": "Bazı yörelerde süte biraz koyun sütü karıştırılır.",
       "registration": {
         "no": 1199,
         "date": "2022-08-24",
         "group": "Peynirler"
       },
+      "howToFind": "Daha çok muhlamada kullanılır. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -354,17 +456,33 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Susamsızdır; bir ustaya göre altı ay bozulmaz, yalnızca sertleşir.",
+      "priority": "vakit-varsa",
       "description": "Yaklaşık 60 gramlık hamur halkaları kısa süre haşlanıp kaynar kara üzüm pekmezine batırılır, sonra odun fırınında pişirilir. Kahvaltıda çay ve peynirle yenir; tescili Rize Belediyesi aldı.",
+      "ingredients": [
+        "Buğday unu",
+        "Kokulu kara üzüm pekmezi",
+        "Yaş maya",
+        "Tuz",
+        "Su"
+      ],
+      "origin": "1930'lardan önce de yapıldığı bilinir. Belediye meclisinin simidin ağırlığını ve fiyatını düzenleyen kararı 5 Ağustos 1939'da yerel bir gazetede yayımlandı.",
+      "whenEaten": "Kahvaltıda ve çayın yanında yenir.",
+      "howEaten": "Kaşar peyniriyle yenir.",
       "registration": {
         "no": 410,
         "date": "2019-01-24",
+        "holder": "Rize Belediyesi",
+        "area": "Rize ili.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Fırınlarda 25 ya da 50 simitlik dizilerle satılır; ipin rengi fırından fırına değişir.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "NTV",
         "goturkiye.com",
-        "YouTube: Oğuz Yenihayat"
+        "YouTube: Oğuz Yenihayat",
+        "Türk Patent tescil belgesi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -374,16 +492,35 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Üzümü ya da suyu dondurulup saklanır, böylece hasat dışında da pişer.",
+      "priority": "vakit-varsa",
       "description": "Yaz sonunda olgunlaşan kokulu kara üzümün (İsabella) suyu nişasta, buğday unu, ince mısır unu ve şekerle koyulaştırılıp kâselere dökülür; soğuyunca yenen bir tatlıdır.",
+      "ingredients": [
+        "Kokulu kara üzüm",
+        "Mısır nişastası",
+        "Buğday unu",
+        "İnce mısır unu",
+        "Şeker",
+        "Su"
+      ],
+      "origin": "Osmanlı döneminden beri yapıldığı anlatılır. Yapıldığı kokulu kara üzüme yörede mürdüme de denir.",
+      "whenEaten": "Üzümün olgunlaştığı yaz sonunda yapılır; bayram sofralarında da bulunur.",
+      "howEaten": "Kâsede soğutulup yenir.",
+      "variants": "Ceviz ya da fındıkla da sunulur.",
       "registration": {
         "no": 703,
         "date": "2021-03-26",
+        "holder": "Rize Ticaret ve Sanayi Odası",
+        "area": "Rize ili.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Rize'de yöresel yemek yapan birkaç lokanta ve kafede bulunur; gitmeden sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Daily Sabah",
-        "YouTube: Oğuz Yenihayat"
+        "YouTube: Oğuz Yenihayat",
+        "Türk Patent tescil belgesi",
+        "enuygun blog"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -393,10 +530,24 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Fırın kapatılınca yemek hemen çıkarılmaz; kapağı açılmadan 45 dakika içeride dinlenir.",
+      "priority": "mutlaka",
       "description": "Islatılmış iri beyaz fasulye, kuşbaşı dana eti ve bol sade tereyağıyla bakır, çelik ya da toprak kapta pişirilip fırında bitirilir; pilav, yoğurt, çiğ soğan ve turşuyla sunulur.",
+      "ingredients": [
+        "Kuru fasulye (şeker çeşidi)",
+        "Dana ya da tosun eti",
+        "Tereyağı",
+        "Kuru soğan",
+        "Domates salçası",
+        "Tuz"
+      ],
+      "origin": "Tescil belgesine göre 1980'lerden beri ülkenin birçok yerinde bilinir; alışılmış kuru fasulyeden yapılışı ve tadıyla ayrılır.",
+      "howEaten": "Porselen tabakta sunulur; yanına pilav, yoğurt, kuru soğan ve turşu gelebilir.",
       "registration": {
         "no": 312,
         "date": "2018-01-02",
+        "holder": "Çayeli Ticaret ve Sanayi Odası",
+        "area": "Çayeli ilçesi.",
         "group": "Yemekler ve çorbalar"
       },
       "sources": [
@@ -404,7 +555,8 @@
         "Küre Ansiklopedi",
         "goturkiye.com",
         "YouTube: Oğuz Yenihayat",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Türk Patent tescil belgesi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -414,17 +566,33 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Ustası sayılmak için en az 10 yıl çalışmak gerektiği söylenir.",
+      "priority": "vakit-varsa",
       "description": "Kaburga eti bakır kapta tereyağıyla kavrulup fırında pişirilir; Rize'de kahvaltıda yenir. Kökü, eti kış için yağ içinde saklayan yayla geleneğine dayanır.",
+      "ingredients": [
+        "Büyükbaş eti",
+        "İç yağı",
+        "Tuz"
+      ],
+      "origin": "Tescil belgesi geçmişini 1900'lü yıllara dayandırır. Kavurma ustaları usta-çırak ilişkisiyle yetişir.",
+      "whenEaten": "Kahvaltıda yenir.",
+      "howEaten": "Soğuk ya da ısıtılarak yenir; ambalajı açılınca 1-2 gün içinde tüketilir.",
       "registration": {
         "no": 462,
         "date": "2019-10-15",
+        "holder": "Rize Ticaret Borsası",
+        "area": "Rize ili.",
         "group": "İşlenmiş ve işlenmemiş et ürünleri"
       },
+      "howToFind": "Rize'de birkaç lokantada bulunur; vakumlu dilimler hâlinde de paketlenir. Gitmeden sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Sabah",
         "YouTube: Oğuz Yenihayat",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Habertürk",
+        "Türk Patent tescil belgesi",
+        "enuygun blog"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -434,11 +602,26 @@
       "category": "tatli",
       "registered": false,
       "registrationType": null,
+      "hook": "Adına bakıp aldanmamalı; muhallebisine karabiber giren şerbetli bir tatlıdır.",
+      "priority": "vakit-varsa",
       "description": "İnce açılmış yufka katları arasına karabiberle tatlandırılmış sütlü muhallebi ve fındık ya da ceviz konup fırınlanan, üstüne şerbet dökülüp soğuk yenen tatlı. Rize adına tescilli değildir.",
+      "ingredients": [
+        "Un, nişasta",
+        "Süt, yumurta",
+        "Şeker",
+        "Fındık ya da ceviz içi",
+        "Tereyağı, ayçiçek yağı",
+        "Karabiber, tuz"
+      ],
+      "origin": "Doğu Karadeniz kıyısında, Artvin, Rize ve Trabzon'un Laz nüfusu yoğun kesimlerinde yapılır. Yerel adı Paponi'dir.",
+      "howEaten": "Kare dilimlenir, şerbeti dökülür ve soğuk sunulur.",
+      "variants": "Artvin'in tescilli Hopa Laz Böreği şerbetsizdir; muhallebisine yoğurt da girer.",
+      "howToFind": "Bir gezi yazısında Rize'deki bir lokantanın tatlısı olarak anılır; gitmeden sorulmalı.",
       "sources": [
         "Küre Ansiklopedi",
         "YouTube: Alp Yollarda",
-        "YouTube: Oğuz Yenihayat"
+        "YouTube: Oğuz Yenihayat",
+        "Tatilox"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -448,12 +631,24 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Tencereye etli kemik de konabilir; piştikten sonra 45 dakika dinlendirilir.",
+      "priority": "vakit-varsa",
       "description": "Haşlanıp damarı alınan kara lahana yapraklarına pirinç, soğan, salça ve kuşbaşı ya da kıyma etle hazırlanan iç sarılır; tencerede tereyağıyla kısık ateşte pişirilir, isteğe göre yoğurtla sunulur.",
+      "ingredients": [
+        "Kara lahana yaprağı",
+        "Dana ya da kuzu eti",
+        "Pirinç",
+        "Soğan, maydanoz",
+        "Domates ve biber salçası",
+        "Yağ, tuz, karabiber"
+      ],
+      "howEaten": "Dinlendirildikten sonra sıcak sunulur; yanına yoğurt konabilir.",
       "registration": {
         "no": 1599,
         "date": "2024-06-11",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -466,15 +661,30 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Tanesi yaklaşık 130 gramdır; bir pastacı 60 gün bayatlamadığını söyler.",
+      "priority": "vakit-varsa",
       "description": "Tereyağlı hamurdan yaklaşık 15 cm boyunda, üstü çentikli çubuklar biçiminde fırınlanan kurabiye; düğünlerde ikram edilir ve damadın bohçasına konur.",
+      "ingredients": [
+        "Buğday unu",
+        "Tereyağı",
+        "Toz şeker",
+        "Yumurta",
+        "Limon, su",
+        "Kabartma tozu"
+      ],
+      "origin": "Geçmişinin 1800'lere dayandığı söylenir. Gelinin baba evini ziyaretinden sonra damat evine de gönderilir.",
+      "whenEaten": "Düğünlerde konuklara sunulur.",
+      "variants": "Bir pastane sade, yeşil çaylı, cevizli, fındıklı ve üzümlü çeşitlerini yapar.",
       "registration": {
         "no": 773,
         "date": "2021-05-26",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "2022 tarihli bir habere göre Rize'de bir pastane yapar, internetten de satar; gitmeden sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "Küre Ansiklopedi"
+        "Küre Ansiklopedi",
+        "İşçi Haber"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -484,15 +694,27 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "İlçedeki bir usta, kenarı ince ve iyi pişmiş olanını yeğler.",
+      "priority": "vakit-varsa",
       "description": "Kaçkar yaylalarından gelen peynir ve tereyağıyla hazırlanıp odun fırınında pişirilen pide; kenarı ince ya da kalın istenebilir, üstüne isteğe göre Rize kavurması eklenir.",
+      "ingredients": [
+        "Buğday unu",
+        "Peynir",
+        "Tereyağı",
+        "Maya",
+        "Tuz, su"
+      ],
+      "variants": "Kenarı müşterinin isteğine göre ince ya da kalın yapılır; içine Rize kavurması koydurtan da olur.",
       "registration": {
         "no": 324,
         "date": "2018-01-30",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Aralık 2025 tarihli bir habere göre Derepazarı'nda bir usta oğullarıyla yapar; gitmeden sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "Posta"
+        "Posta",
+        "Gazete Vatan (İHA)"
       ],
       "verifiedOn": "2026-12-14"
     }
@@ -502,15 +724,15 @@
       "id": "53-lale-lokantasi",
       "name": "Lale Lokantası (Lale 1973)",
       "district": "Çayeli",
-      "address": "Çayeli ilçe merkezi; kapı adresi doğrulanmadı",
+      "address": "Hopa Caddesi No:93",
       "lat": 41.08774,
       "lon": 40.72456,
+      "role": "yeme-icme",
+      "hook": "Bir yazı, öğle saatinde esnafla öğrencinin aynı masaya oturduğunu anlatır.",
       "foods": [
-        "53-cayeli-kuru-fasulye",
-        "53-rize-kavurmasi",
-        "53-laz-boregi"
+        "53-cayeli-kuru-fasulye"
       ],
-      "why": "1973'te küçük bir köfte salonu olarak açılan, bugün yaklaşık 300 kişilik Çayeli lokantası; kuru fasulyesiyle tanınır, yanında kavurma, laz böreği ve sütlaç da öneriliyor. 2025 ve 2026 tarihli yazı ve videolarda hizmet veriyor. Adresi gitmeden bakılmalı.",
+      "why": "Çayeli'nde 1973'te köfte salonu olarak işe başlayan lokanta. Eylül 2025 tarihli bir yazı kuru fasulyeyi lokantanın imzası sayar; gezi yazılarında sütlacı da önerilir. Gitmeden bakılmalı.",
       "ids": {
         "osm": "node/5773732329"
       },
@@ -518,9 +740,52 @@
         "GZT",
         "YouTube: Alp Yollarda",
         "YouTube: Oğuz Yenihayat",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Bir Hayalin Peşinde",
+        "Tatilox",
+        "enuygun blog",
+        "Oggusto"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
+    }
+  ],
+  "buys": [
+    {
+      "id": "53-rize-bezi",
+      "name": "Rize Bezi (Feretiko)",
+      "kind": "el-sanati",
+      "hook": "Teri emer, giyeni serin tutar; geleneksel kullanımı iç giyimdir.",
+      "description": "Rize'de elde dokunan ince, yumuşak ve mat renkli bez; ağartılarak beyazlatılabilir. Pamuk ya da ipekle karışık iplikten masa örtüsü, havlu ve çarşaf da dokunur.",
+      "registration": {
+        "no": 98,
+        "date": "2008-08-20",
+        "holder": "Rize Valiliği",
+        "group": "Dokumalar"
+      },
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "53-hemsin-corabi",
+      "name": "Hemşin Çorabı",
+      "kind": "el-sanati",
+      "hook": "Beş şişle, burundan başlanarak örülür; motiflerin kuşgözü, koçboynuzu gibi adları vardır.",
+      "description": "Hemşin'de çoğunlukla koyun yünü ve keçi kılı ipliğiyle elde örülen motifli çorap. İplikler soğan kabuğu, ceviz kabuğu, kırmızı lahana ve çayla boyanabilir; açık renkli zemine kırmızı, mavi, yeşil gibi koyu ya da karşıt renklerle desen işlenir.",
+      "registration": {
+        "no": 841,
+        "date": "2021-08-09",
+        "holder": "Hemşin Belediyesi",
+        "area": "Rize ilinin Hemşin ilçesi.",
+        "group": "Halılar, kilimler ve dokumalar dışında kalan el sanatı ürünleri"
+      },
+      "sources": [
+        "Türk Patent tescil belgesi",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-25"
     }
   ]
 }

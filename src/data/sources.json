@@ -2,6 +2,11 @@
   "schemaVersion": 1,
   "sources": [
     {
+      "name": "08 Haber",
+      "class": 3,
+      "url": "https://08haber.com/"
+    },
+    {
       "name": "24 Saat Gazetesi",
       "class": 3,
       "url": "https://www.24saatgazetesi.com/"
@@ -151,6 +156,11 @@
       "url": "https://dergipark.org.tr/tr/download/article-file/2683757"
     },
     {
+      "name": "Artvinli.com",
+      "class": 3,
+      "url": "https://artvinli.com/"
+    },
+    {
       "name": "Atatürk Kültür Merkezi (Serkan Kılıç makalesi)",
       "class": 2,
       "url": "https://akmb.gov.tr/"
@@ -211,9 +221,24 @@
       "url": "https://bakkakutuphane.org/"
     },
     {
+      "name": "Bayburt Belediyesi",
+      "class": 1,
+      "url": "https://www.bayburt.bel.tr/"
+    },
+    {
+      "name": "Bayburt Haber",
+      "class": 3,
+      "url": "https://www.bayburthaber.com/"
+    },
+    {
       "name": "Bayburt İl Kültür ve Turizm Müdürlüğü",
       "class": 1,
       "url": "https://bayburt.ktb.gov.tr/"
+    },
+    {
+      "name": "Bayburt Postası",
+      "class": 3,
+      "url": "https://www.bayburtpostasi.com.tr/"
     },
     {
       "name": "beingturkish.com",
@@ -259,6 +284,11 @@
       "name": "Bingöl İl Kültür ve Turizm Müdürlüğü",
       "class": 1,
       "url": "https://bingol.ktb.gov.tr/"
+    },
+    {
+      "name": "Bir Hayalin Peşinde",
+      "class": 3,
+      "url": "https://www.birhayalinpesinde.com/"
     },
     {
       "name": "Bitlis İl Kültür ve Turizm Müdürlüğü",
@@ -389,6 +419,11 @@
       "name": "DergiPark (Çelik ve Gürbüz, 2025)",
       "class": 2,
       "url": "https://dergipark.org.tr/tr/pub/jtri"
+    },
+    {
+      "name": "DergiPark (Ünlü, 2025)",
+      "class": 2,
+      "url": "https://dergipark.org.tr/tr/"
     },
     {
       "name": "Dersim Gazetesi",
@@ -1767,6 +1802,11 @@
       "name": "tatilbudur.com",
       "class": 3,
       "url": "https://www.tatilbudur.com/"
+    },
+    {
+      "name": "Tatilox",
+      "class": 3,
+      "url": "https://www.tatilox.com/"
     },
     {
       "name": "TDV İslâm Ansiklopedisi",
