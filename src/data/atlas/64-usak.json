@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 64,
-  "updatedOn": "2026-12-24",
+  "updatedOn": "2026-12-25",
   "contentLevel": 1,
   "whenToGo": "Mayıs, haziran, eylül ve ekim gezmek için ılımandır. Temmuz ve ağustos sıcak geçer.",
   "bestMonths": [
@@ -112,7 +112,7 @@
       "id": "64-usak-bedesteni",
       "name": "Uşak Bedesteni",
       "district": "Merkez",
-      "kind": "tarihi-alan",
+      "kind": "carsi",
       "lat": 38.67903,
       "lon": 29.40458,
       "why": "1901'de bir İtalyan mimara yaptırılan iki katlı taş bedesten, 1980'lerdeki onarımdan sonra sarraflar çarşısı olarak kullanılıyor. Yakındaki Paşa Hanı ve Hacı Gedik Hanı ile eski Uşak çarşısının çekirdeğini oluşturur.",

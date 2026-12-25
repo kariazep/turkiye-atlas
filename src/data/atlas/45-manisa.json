@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 45,
-  "updatedOn": "2026-12-24",
+  "updatedOn": "2026-12-25",
   "contentLevel": 1,
   "whenToGo": "Nisan, mayıs ve ekim gezmek için ılımandır. Haziran, temmuz, ağustos ve eylül sıcak geçer.",
   "bestMonths": [
@@ -269,7 +269,7 @@
       "id": "45-kula-tarihi-evleri",
       "name": "Kula Tarihi Evleri",
       "district": "Kula",
-      "kind": "tarihi-alan",
+      "kind": "koy",
       "lat": 38.54583,
       "lon": 28.64944,
       "why": "Kentsel sit alanındaki geleneksel evler çoğunlukla iki katlıdır: altı taş, üstü ahşap çatkılı, avlulu ve çıkmalı. Bazılarının bezemeli alınlığında yapım tarihi yazılıdır.",

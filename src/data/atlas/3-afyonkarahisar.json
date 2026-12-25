@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 3,
-  "updatedOn": "2026-12-24",
+  "updatedOn": "2026-12-25",
   "contentLevel": 1,
   "whenToGo": "Hava mayıs başından eylül sonuna kadar gezmek için ılımandır. Mayısta sık sık yağmur yağar; kış soğuk geçer.",
   "bestMonths": [
@@ -118,7 +118,7 @@
       "id": "3-kocatepe-ataturk-aniti",
       "name": "Kocatepe ve Atatürk Anıtı",
       "district": "Merkez",
-      "kind": "tarihi-alan",
+      "kind": "anit",
       "lat": 38.65595,
       "lon": 30.46841,
       "why": "Atatürk'ün 26 Ağustos 1922 sabahı Büyük Taarruz'u yönettiği yaklaşık 1.874 metrelik tepe, şehrin güneyindeki Kocatepe beldesinin yukarısındadır. Zirvede bronz bir Atatürk anıtı durur; Zafer Haftası anmalarının en çok ziyaret edilen yerlerindendir.",
@@ -215,7 +215,7 @@
       "id": "3-sucikan-parki",
       "name": "Suçıkan Parkı",
       "district": "Dinar",
-      "kind": "doga",
+      "kind": "park",
       "lat": 38.07095,
       "lon": 30.17692,
       "why": "Dinar'ın içinde kayaların dibinden çıkan kaynak Büyük Menderes'in ana kaynağı sayılır; Karakuyu Gölü'nün yer altına süzülen suyunun burada yeniden çıktığı anlatılır. Gölet ve şelaleli park Marsyas söylencesiyle anılır.",
