@@ -80,7 +80,7 @@
       "lon": 38.82102,
       "hook": "Surların içinde sarnıçlar ve camiye çevrilmiş bir şapel vardır.",
       "priority": "vakit-varsa",
-      "why": "İki koy arasında denize uzanan burundaki kale, eski kaynaklarda Saint Jean diye geçer; Trabzon Komnenosları onardı. İçinde sarnıçlar ve 1875'te camiye çevrilen bir şapel bulunur, 120 basamaklı merdivenle çıkılır.",
+      "why": "İki koy arasında denize uzanan burundaki kale, eski kaynaklarda Saint Jean diye geçer; Trabzon Komnenosları onardı. Şapeli 1875'te camiye çevrildi; kaleye 120 basamaklı merdivenle çıkılır.",
       "ids": {
         "osm": "way/213202971",
         "wikidata": "Q6035004"
@@ -148,7 +148,7 @@
       "lon": 38.42294,
       "hook": "Atatürk'ün 1924'te kaldığı odada yataklar, çalışma masası ve piyano korunur.",
       "priority": "meraklisina",
-      "why": "Atatürk'ün 1924'teki gezisinde bir gece kaldığı iki katlı ahşap ev, 1982'de müze olarak açıldı. Kullandığı oda eşyalarıyla korunur; yöresel etnografik eşyalar ve yaklaşık 500 kitaplık bir Atatürk kitaplığı da vardır.",
+      "why": "Atatürk'ün 1924'teki gezisinde bir gece kaldığı iki katlı ahşap ev, 1982'de müze olarak açıldı. Kullandığı oda eşyalarıyla korunur; yöresel etnografik eşyalar ve yaklaşık 500 kitaplık bir Atatürk kitaplığı da vardır. Haftanın belirli günlerinde açılır; gitmeden sorulmalı.",
       "sources": [
         "Küre Ansiklopedi",
         "Wikipedia (en)",
@@ -156,7 +156,7 @@
         "OpenStreetMap",
         "Wikidata"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "28-mavi-gol",
@@ -167,7 +167,7 @@
       "lon": 38.3824,
       "hook": "Suyu hazirandan itibaren turkuaza döner; bulanık olduğu dönemler de olur.",
       "priority": "mutlaka",
-      "why": "Kuzalan Tabiat Parkı içinde, Göksu Deresi üzerindeki küçük göller; kireçtaşı ve sodalı su suya turkuaz renk verir. 2015 dolaylarında tanınıp kısa sürede ilin en çok ziyaret edilen doğa noktalarından biri oldu. Suyu bulanmış olabilir; gitmeden bakılmalı.",
+      "why": "Kuzalan Tabiat Parkı içinde, Göksu Deresi üzerindeki küçük göller; kireçtaşı ve sodalı su turkuaz renk verir. 2015 dolaylarında tanındı, çok gezilen bir yer oldu. Haziran 2025'te dere ıslahı suyu bulandırdı; ağustosta bir haber suyu turkuaz diye anlattı. Gitmeden bakılmalı.",
       "ids": {
         "osm": "node/6635095985"
       },
@@ -177,9 +177,10 @@
         "Hürriyet",
         "goturkiye.com",
         "OpenStreetMap",
-        "Bengütürk"
+        "Bengütürk",
+        "Dünya"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "28-kuzalan-selalesi",
@@ -338,7 +339,7 @@
       "registrationType": "mahreç",
       "hook": "Şerbetine süt girer; kıvamı helvayı andırır.",
       "priority": "mutlaka",
-      "description": "Tereyağıyla fırınlanan tel kadayıfın sütlü şerbetle ıslatılıp fındık ezmesiyle harmanlanmasıyla yapılan tatlı; üzerine çoğunlukla fındık unu ya da kırık fındık serpilir.",
+      "description": "Arasına kıyılmış fındık konup tereyağıyla fırınlanan tel kadayıfın sütlü şerbetle ıslatılıp fındık unuyla yoğrulması ve tepsiye bastırılmasıyla yapılan tatlı.",
       "ingredients": [
         "Kuru tel kadayıf",
         "Giresun tombul fındığı",
@@ -364,7 +365,7 @@
         "yemek.com",
         "YouTube: Ayaküstü Lezzetler"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "28-cavuslu-ekmegi",

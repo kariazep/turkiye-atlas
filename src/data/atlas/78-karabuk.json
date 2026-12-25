@@ -201,15 +201,16 @@
       "lon": 32.68247,
       "hook": "11 metrelik cam platform 75 ton yük taşır; 2025'te 172 bini aşkın kişi gezdi.",
       "priority": "mutlaka",
-      "why": "Eski Çarşı'dan Tokatlı köyüne uzanan yaklaşık 9 km'lik kanyon yürüyüş yoludur. 2012'de kurulan cam zeminli seyir terası kanyonun 80 metre üstüne çıkıntı yapar; gitmeden terasın açık olup olmadığına bakılmalı.",
+      "why": "Eski Çarşı'dan Tokatlı köyüne uzanan yaklaşık 9 km'lik kanyon yürüyüş yoludur. 2012'de kurulan cam zeminli seyir terası kanyonun 80 metre üstüne çıkıntı yapar.",
       "sources": [
         "Küre Ansiklopedi",
         "CNN Türk",
         "Türkiye Gazetesi",
         "goturkiye.com",
-        "Ekonomist"
+        "Ekonomist",
+        "Yeni Birlik"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "78-bulak-mencilis-magarasi",
@@ -363,7 +364,7 @@
       "registrationType": "mahreç",
       "hook": "Tam pişmeden fırından alınıp dilimlenir; sonra bir saat kadar kuruyup kızarır.",
       "priority": "vakit-varsa",
-      "description": "Un, safran ve badem, fındık, yer fıstığı gibi kuruyemişlerle yapılan çıtır, kurutulmuş atıştırmalık; eski yolluk peksimetlerinden esinlenir ve aylarca bozulmadan saklanır.",
+      "description": "Un, safran ve ceviz, fındık ya da bademle yapılan çıtır, kurutulmuş atıştırmalık; eski yolluk peksimetlerinden esinlenir ve aylarca bozulmadan saklanır.",
       "ingredients": [
         "Buğday unu, kepek",
         "Toz şeker",
@@ -389,7 +390,7 @@
         "Türk Patent tescil belgesi",
         "Gerçek Gündem"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "78-eflani-hindi-bandirmasi",
@@ -471,7 +472,7 @@
       "registrationType": "menşe",
       "hook": "Tadı ve kokusu azalmasın diye buzdolabında değil, oda sıcaklığında saklanır.",
       "priority": "vakit-varsa",
-      "description": "Atadan kalma tohumla yetiştirilen, iri, dilimli görünüşlü, ince kabuklu ve kokusu güçlü yerel domates; hasat temmuz sonunda başlar.",
+      "description": "Atadan kalma tohumla yetiştirilen, iri, dilimli görünüşlü, ince kabuklu ve kokusu güçlü yerel domates; hasat temmuzda başlar.",
       "origin": "Karabük genelinde yetiştirilen, geçmişi eskiye dayanan yerel bir domatestir. Tohumu martta ekilir, nisanın ikinci yarısından başlayarak dikilir.",
       "whenEaten": "Temmuz başından ekim başına kadar toplanır.",
       "howEaten": "Taze, sofralık olarak yenir; ince kabuklu ve sulu olduğu için uzun süre saklanmaz.",
@@ -497,7 +498,7 @@
         "Türk Patent tescil belgesi",
         "Cumhuriyet"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "78-safranbolu-cavus-uzumu",
@@ -546,7 +547,7 @@
       "registrationType": null,
       "hook": "Yoğurdu üstüne değil içine konur; damakta hafif ekşi bir tat bırakır.",
       "priority": "vakit-varsa",
-      "description": "Kare kesilen yumurtalı hamurun lor ya da çökelek ve kuru naneyle doldurulup üçgen katlanması, haşlanması ve üzerine tereyağı gezdirilmesiyle yapılan etsiz mantı.",
+      "description": "Kare kesilen yumurtalı hamurun süzme yoğurt ya da keş ve kuru naneyle doldurulup üçgen katlanması, haşlanması ve üzerine tereyağı gezdirilmesiyle yapılan etsiz mantı.",
       "ingredients": [
         "Un, su",
         "Yumurta",
@@ -568,7 +569,7 @@
         "tatilbudur blog",
         "biletbayi"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "78-safranbolu-bukmesi",
@@ -695,7 +696,7 @@
         "78-safranbolu-kuyu-kebabi",
         "78-safranbolu-bukmesi"
       ],
-      "why": "Arasta Sokağı'ndaki konak lokantası; rehberler kuyu kebabı için öneriyor, şehzade pilavı ve bükme pide de menüde anılıyor.",
+      "why": "Arasta Sokağı'ndaki konak lokantası; rehberler kuyu kebabı için öneriyor, şehzade pilavı ve bükme pide de menüde anılıyor. Gitmeden bakılmalı.",
       "ids": {
         "osm": "node/9697997817"
       },
@@ -704,7 +705,7 @@
         "çok gezen adam",
         "biletbayi"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "78-safranbolu-sofrasi",
@@ -720,7 +721,7 @@
         "78-safranbolu-bukmesi",
         "78-safranli-zerde"
       ],
-      "why": "Eski Çarşı'daki yöresel lokanta; peruhi, bükme pide, soslu yaprak sarması ve safranlı zerde için öneriliyor.",
+      "why": "Eski Çarşı'daki yöresel lokanta; peruhi, bükme pide, soslu yaprak sarması ve safranlı zerde için öneriliyor. Gitmeden bakılmalı.",
       "ids": {
         "osm": "node/9735559774"
       },
@@ -729,7 +730,7 @@
         "biletbayi",
         "Nefis Yemek Tarifleri"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "78-atis-butik-restaurant",
@@ -744,13 +745,13 @@
         "78-safranbolu-peruhisi",
         "78-safranbolu-bukmesi"
       ],
-      "why": "Eski Çarşı'da Han Arkası Sokağı'ndaki yöresel lokanta; peruhi, Rum mantısı, bükme pide ve safranlı pilav için anılıyor, kahvaltısı da biliniyor.",
+      "why": "Eski Çarşı'da Han Arkası Sokağı'ndaki yöresel lokanta; peruhi, Rum mantısı, bükme pide ve safranlı pilav için anılıyor, kahvaltısı da biliniyor. Gitmeden bakılmalı.",
       "sources": [
         "lezzet.com.tr",
         "biletbayi",
         "Nefis Yemek Tarifleri"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "78-imren-lokumlari",
@@ -764,13 +765,13 @@
       "foods": [
         "78-safranbolu-lokumu"
       ],
-      "why": "Eski Çarşı'daki, adında 1942 tarihini taşıyan lokumcu; safranlı lokumun yanı sıra helva, akide ve nane şekeri satıyor.",
+      "why": "Eski Çarşı'daki, adında 1942 tarihini taşıyan lokumcu; safranlı lokumun yanı sıra helva, akide ve nane şekeri satıyor. Gitmeden bakılmalı.",
       "sources": [
         "çok gezen adam",
         "biletbayi",
         "Çok Okuyan Çok Gezen"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     }
   ],
   "buys": [

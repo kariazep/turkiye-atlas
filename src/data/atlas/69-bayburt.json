@@ -22,7 +22,7 @@
       "lon": 40.22979,
       "hook": "Surlardan Çoruh'un kıvrımları izlenir; 2026 kazısında Tunç Çağı izleri bulundu.",
       "priority": "mutlaka",
-      "why": "Şehrin kuzeyinde Çoruh'a bakan sarp kayalıktaki kale, Karadeniz'i İran'a bağlayan eski ticaret yolunu denetler. Çift sıra surları 2 km'yi aşar; 1828'de Rus ordusunca büyük ölçüde yıkıldı, 1980'lerden beri parça parça onarılıyor.",
+      "why": "Şehrin kuzeyinde Çoruh'a bakan sarp kayalıktaki kale, eski Karadeniz-İran ticaret yolunu denetlerdi. Çift sıra surları 2 km'yi aşar; 1828'de Ruslarca büyük ölçüde yıkıldı, 1980'lerden beri onarılıyor. 2026'da kazı sürüyordu; giriş kapısı yanında taş düşebilir. Gitmeden bakılmalı.",
       "ids": {
         "osm": "node/1296256638",
         "wikidata": "Q6042116"
@@ -36,9 +36,10 @@
         "Wikidata",
         "YouTube: Alp Yollarda",
         "yolcu360",
-        "GZT (AA)"
+        "GZT (AA)",
+        "Bayburt Postası"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "69-baksi-muzesi",
@@ -74,16 +75,17 @@
       "lon": 40.15069,
       "hook": "Göçükler yüzünden uzun süredir kapalı; açılıp açılmadığı gitmeden sorulmalı.",
       "priority": "meraklisina",
-      "why": "İlçe merkezinin altında tüf kayaya oyulmuş, beşik tonozlu dar galerilerle birbirine bağlanan odalardan oluşan yeraltı yerleşimi. Kimin yaptığı kesin değil; kazılar sürüyor. İçerisi yıl boyu serin kalır.",
+      "why": "İlçe merkezinin altında tüf kayaya oyulmuş, beşik tonozlu dar galerilerle birbirine bağlanan odalardan oluşan yeraltı yerleşimi. Kimin yaptığı kesin değil. Göçükler yüzünden ziyarete kapalı; Ekim 2026'da da bütünüyle kapalıydı. Gitmeden bakılmalı.",
       "sources": [
         "Bayburt İl Kültür ve Turizm Müdürlüğü",
         "memurlar.net",
         "goturkiye.com",
         "OpenStreetMap",
         "Wikidata",
-        "Bayburt Haber"
+        "Bayburt Haber",
+        "Anadolu Ajansı"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "69-dede-korkut-kumbeti",
@@ -94,7 +96,7 @@
       "lon": 40.56976,
       "hook": "Otuzuncu şölenin 2026 programında ilk durak burasıydı.",
       "priority": "vakit-varsa",
-      "why": "Masat (Yıldırım) köyündeki yuvarlak planlı taş kümbet halk arasında Dede Korkut'a mal edilir, Korkut Ata ya da Ali Baba Kümbeti diye de anılır. 1994'te onarıldı; her yıl temmuzun üçüncü haftasında burada uluslararası bir şölen yapılır.",
+      "why": "Masat (Yıldırım) köyündeki yuvarlak planlı taş kümbet halk arasında Dede Korkut'a mal edilir, Korkut Ata ya da Ali Baba Kümbeti diye de anılır. 1994'te onarıldı; temmuzda düzenlenen uluslararası Dede Korkut Şöleni'nin 2026 programı burayı ziyaretle başlıyordu.",
       "sources": [
         "Bayburt İl Kültür ve Turizm Müdürlüğü",
         "goturkiye.com",
@@ -102,7 +104,7 @@
         "Wikidata",
         "Bayburt Haber"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "69-bayburt-ulu-camii",
@@ -251,7 +253,7 @@
       "registrationType": "mahreç",
       "hook": "Yabani evelik yaprağı yemeğe hafif ekşi bir tat verir.",
       "priority": "mutlaka",
-      "description": "Taze lor, yumurta, kaymak, haşlanmış bulgur ve taze soğan karışımının pazı ya da evelik yaprağına sarılıp fırında pişirilmesiyle yapılan, üstüne eritilmiş tereyağı dökülerek sıcak sunulan kış yemeği.",
+      "description": "Lor, kaymak, haşlanmış bulgur ve kuru soğan karışımının yörede evelik denen yabani pazının yaprağına sarılıp fırında pişirilmesiyle yapılan, üstüne eritilmiş tereyağı dökülerek sıcak sunulan yemek.",
       "ingredients": [
         "Evelik yaprağı",
         "Lor peyniri",
@@ -280,7 +282,7 @@
         "Daily Sabah",
         "DergiPark (Ünlü, 2025)"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "69-bayburt-kavut-corbasi",
@@ -290,7 +292,7 @@
       "registrationType": "mahreç",
       "hook": "Unu sacda kavrulan buğdaydandır; çorbaya küçük kavurma parçaları girer.",
       "priority": "vakit-varsa",
-      "description": "Kavrulup ince öğütülmüş buğday unu olan kavutun tereyağında kavrulması, ardından kavurma eti, su ve tuzla kısa süre kaynatılmasıyla yapılan sıcak çorba.",
+      "description": "Kavrulup ince öğütülmüş buğday unu olan kavutun soğuk suyla karıştırılması, tereyağı ve kavurma etiyle yaklaşık 15 dakika, tuz eklenince 5 dakika daha kaynatılmasıyla yapılan sıcak çorba.",
       "ingredients": [
         "Kavut (kavrulmuş buğday unu)",
         "Kavurma eti",
@@ -312,7 +314,7 @@
         "wowcappadocia.com",
         "DergiPark (Ünlü, 2025)"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "69-bayburt-tatli-corba",
@@ -399,7 +401,7 @@
       "registrationType": "mahreç",
       "hook": "On beş ince yufka üst üste dizilir; tatlısını sütle yapılan şerbet verir.",
       "priority": "mutlaka",
-      "description": "İnce açılan yufka katları arasına kavrulmuş fındık serpilip tereyağıyla fırınlanan, çıkınca üzerine sütlü şerbet dökülen tatlı börek.",
+      "description": "İnce açılan yufka katları arasına kavrulmuş fındık serpilip tereyağıyla fırınlanan, üzerine sütlü şerbet dökülen tatlı börek.",
       "ingredients": [
         "Un, buğday nişastası",
         "Süt",
@@ -541,7 +543,7 @@
       "registrationType": "menşe",
       "hook": "Çabuk pişer: tescil belgesi süreyi on beş dakika olarak verir.",
       "priority": "vakit-varsa",
-      "description": "Aydıntepe köylerinde yetiştirilip hasattan sonra kurutularak satılan, yörede gundul da denen yuvarlak kuru fasulye. Kabuğunu atmadan çabuk piştiği söylenir.",
+      "description": "Aydıntepe köylerinde yetiştirilip hasattan sonra kurutularak satılan, tanesi yumurta ya da hafif böbrek biçimli kuru fasulye. Bir üretici “gundul” adını da kullanır. Kabuğunu atmadan çabuk piştiği söylenir.",
       "origin": "Yöreye özgü yerel bir çeşittir; çiftçiler tohumluğu kendi ürününden ayırıp ertesi yıl eker. Tarlalar 1.450-1.650 metrededir; tescil belgesine göre kimyasal girdi kullanılmaz.",
       "whenEaten": "Ağustosun ikinci yarısından eylül sonuna kadar elle hasat edilir, harmanda kurutulur.",
       "howEaten": "Bir üretici, tanelerin akşamdan suya konunca şişip fındık büyüklüğüne geldiğini söyler.",
@@ -563,7 +565,7 @@
         "Posta",
         "Cumhuriyet"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "69-bayburt-tarhunu",

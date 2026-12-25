@@ -46,7 +46,7 @@
       "lon": 35.143,
       "hook": "“Aldırma Gönül” şiirinin yazıldığı yapıda yaklaşık 3.500 metrekarelik sergi gezilir.",
       "priority": "mutlaka",
-      "why": "İç kalenin tersane olarak kullanılan bölümü 1887'de cezaevine çevrildi; Sabahattin Ali'nin de yattığı, Anadolu'nun Alkatrazı diye anılan yapı 1997'de boşaltıldı. Uzun bir onarımın ardından Haziran 2025'te müze olarak yeniden açıldı.",
+      "why": "İç kalenin tersane olarak kullanılan bölümü 1887'de cezaevine çevrildi; Sabahattin Ali'nin de yattığı, Anadolu'nun Alkatrazı diye anılan yapı 1997'de boşaltıldı. Haziran 2025'te müze olarak yeniden açıldı; iki burcu Aralık 2026'dan beri onarım için kapalı görünüyor.",
       "fee": "ucretli",
       "museumCard": true,
       "ids": {
@@ -61,9 +61,10 @@
         "OpenStreetMap",
         "YouTube: Oğuz Yenihayat",
         "DÖSİMM Müze ve Ören Yeri Ücretleri",
-        "Hürriyet"
+        "Hürriyet",
+        "Kültür Varlıkları ve Müzeler Genel Müdürlüğü (kapalı müzeler listesi)"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "57-sinop-arkeoloji-muzesi",
@@ -231,7 +232,7 @@
       "lon": 34.92032,
       "hook": "Kumsalı uzundur, ama 2025'te burada denize girmek yasaklandı.",
       "priority": "vakit-varsa",
-      "why": "Şehrin yaklaşık 17 km batısında deniz, kumul, göl ve ormanın bir arada bulunduğu koruma alanı. Kayın, gürgen ve meşeyle çevrili göl su kuşlarının uğrak yeridir; önündeki uzun kumsalda yüzülür.",
+      "why": "Şehrin yaklaşık 17 km batısında deniz, kumul, göl ve ormanın bir arada bulunduğu koruma alanı. Kayın, gürgen ve meşeyle çevrili göl su kuşlarının uğrak yeridir; önünde uzun bir kumsal vardır. Valilik Haziran 2025'te koruma alanında denize girmeyi yasakladı; gitmeden bakılmalı.",
       "ids": {
         "osm": "way/230224870",
         "wikidata": "Q49310011"
@@ -241,9 +242,11 @@
         "Sinop İl Kültür ve Turizm Müdürlüğü",
         "Habertürk",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Diken",
+        "Gazete Vatan"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "57-erfelek-tatlica-selaleleri",
@@ -302,7 +305,7 @@
       "lon": 34.64083,
       "hook": "Altıgen prizma sütunları yaklaşık 10 hektarlık bir doğal sit alanına yayılır.",
       "priority": "meraklisina",
-      "why": "Boyabat'ın batısında, birkaç milyon yıl önce lavın soğumasıyla oluşmuş, 40 metreye varan çok köşeli bazalt sütunlar üç vadi boyunca dizilir. 2011'de tabiat anıtı ilan edilen alanda yürüyüş yolu ve seyir terasları var.",
+      "why": "Boyabat'ın batısında, birkaç milyon yıl önce lavın soğumasıyla oluşmuş, 40 metreye varan çok köşeli bazalt sütunlar üç vadi boyunca dizilir. 2011'de tabiat anıtı ilan edilen alan için yürüyüş yolu ve seyir terası planlanmıştı; yapılıp yapılmadığına gitmeden bakılmalı.",
       "sources": [
         "Küre Ansiklopedi",
         "NTV",
@@ -310,7 +313,7 @@
         "Wikidata",
         "Timeturk"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "57-inalti-magarasi",
@@ -321,7 +324,7 @@
       "lon": 34.56909,
       "hook": "Zemininde patlamış mısıra ya da karnabahara benzeyen taş oluşumları görülür.",
       "priority": "meraklisina",
-      "why": "Ayancık'ın İnaltı köyünde, yaklaşık 1.070 m yükseltideki mağara 2020'de tabiat parkı ilan edildi. Tavanı ve genişliği 20 metreyi aşan galerilerinin yaklaşık 358 m'lik bölümü geziye açık; yoldan sonra merdivenle çıkılır. Gitmeden açık olup olmadığına bakılmalı.",
+      "why": "Ayancık'ın İnaltı köyünde, yaklaşık 1.070 m yükseltideki mağara 2020'de tabiat parkı ilan edildi. Tavanı ve genişliği 20 metreyi aşan galerilerinin yaklaşık 300 m'lik bölümü geziye açık; yoldan sonra merdivenle çıkılır. Gitmeden açık olup olmadığına bakılmalı.",
       "ids": {
         "osm": "node/3181319385",
         "wikidata": "Q49319270"
@@ -334,7 +337,7 @@
         "OpenStreetMap",
         "Posta"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "57-akgol-tabiat-parki",
@@ -365,7 +368,7 @@
       "lon": 35.05617,
       "hook": "Kütüphane olarak açılması kararlaştırılan üç tarihî yapıdan biridir.",
       "priority": "meraklisina",
-      "why": "Vezir Pervane Muineddin Süleyman'ın 1266'da Sinop'u iç Anadolu'ya bağlayan yol üzerinde yaptırdığı Selçuklu kervansarayı; açık avlu ve üç nefli kapalı bölümden oluşur. 2026'da kütüphaneye dönüştürme çalışması başladı; gitmeden açık olup olmadığına bakılmalı.",
+      "why": "Vezir Pervane Muineddin Süleyman'ın 1266'da Sinop'u iç Anadolu'ya bağlayan yol üzerinde yaptırdığı Selçuklu kervansarayı; açık avlu ve üç nefli kapalı bölümden oluşur. 2026'da kütüphane olarak açılmasına karar verildi; gitmeden açık olup olmadığına bakılmalı.",
       "sources": [
         "Küre Ansiklopedi",
         "Sinop İl Kültür ve Turizm Müdürlüğü",
@@ -373,7 +376,7 @@
         "Wikidata",
         "OpenStreetMap"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     }
   ],
   "foods": [
@@ -601,7 +604,7 @@
       "registrationType": "mahreç",
       "hook": "Kavrulmuş fındık, yağı çıkana kadar taş dibekte dövülür.",
       "priority": "vakit-varsa",
-      "description": "İnce çekilmiş fındık, şeker ve bir miktar unla yoğrulan hamur top yapılıp alt ve üstüne ceviz bastırılarak hazırlanan şekerleme; çikolatayla kaplanmış çeşidi de var. Tescili 2026'da alındı.",
+      "description": "Şeker şerbetine taş dibekte dövülmüş kavrulmuş fındık katılıp yoğrulan hamur elle yuvarlanır, altına ve üstüne yarım ceviz konur; çikolatayla kaplanmış çeşidi de var. Tescili 2026'da alındı.",
       "ingredients": [
         "Kavrulmuş fındık",
         "Toz şeker",
@@ -627,7 +630,7 @@
         "Sinop İl Kültür ve Turizm Müdürlüğü",
         "sinanhamamsarilar.com"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "57-sinop-icli-tava",

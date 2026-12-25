@@ -350,6 +350,8 @@
       "hook": "Berlin'den geri alınan sfenks, Hitit salonunun girişinde durur.",
       "priority": "vakit-varsa",
       "why": "Boğazkale ilçe merkezindeki müze 1966'da açıldı, 2011'de yeniden düzenlendi. Hattuşa kazılarından çıkan eserler sergilenir; serginin geneli dönem sırasını izler. Kentin ve Büyük Tapınak'ın bir maketi vardır. Ören yerinden ayrı gezilir.",
+      "fee": "ucretli",
+      "museumCard": true,
       "ids": {
         "osm": "way/1147521625",
         "wikidata": "Q31188759"
@@ -360,7 +362,8 @@
         "etstur Let's Go",
         "Doğa ve Gezi",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-25"
     }
@@ -600,7 +603,7 @@
       "registrationType": "mahreç",
       "hook": "Kalıp kullanılmaz; üzüm salkımı, başak ve lale biçimleri elle verilir.",
       "priority": "vakit-varsa",
-      "description": "Tereyağı ve unla elde yoğrulan kurabiye türü tatlı. Nişanlarda damat evinin gönderdiği baklava tepsisine karşılık kız evi şekerlemeyi süsleyerek gönderir.",
+      "description": "Tereyağı, un ve şekerle elde yoğrulan kurabiye türü tatlı. Nişanlarda damat evinin gönderdiği baklava tepsisine karşılık kız evi şekerlemeyi süsleyerek gönderir.",
       "ingredients": [
         "Buğday unu",
         "Sadeyağ",
@@ -624,7 +627,7 @@
         "Türkgün",
         "Çorum Belediyesi"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "19-corum-tandir-kebabi",
@@ -634,7 +637,7 @@
       "registrationType": "mahreç",
       "hook": "Vitrindeki şişten yeşil biber kaldırıldıysa o günün kebabı bitmiştir.",
       "priority": "vakit-varsa",
-      "description": "Çorum yaylalarında yetişen kuzunun eti yöreye özgü tandırlarda odun ateşiyle 3-4 saat ağır ağır pişirilir. Kasım 2026'da ilin en yeni tescilli lezzeti oldu.",
+      "description": "Çorum yaylalarında yetişen kuzunun eti yöreye özgü tandırlarda odun ateşiyle 3-4 saat ağır ağır pişirilir. Kasım 2026'da tescillendi.",
       "ingredients": [
         "Kuzu eti",
         "Kuyruk yağı",
@@ -701,7 +704,7 @@
       "registrationType": "mahreç",
       "hook": "Piştiği, iftara yakın kaleden çalınan davulla duyurulur.",
       "priority": "vakit-varsa",
-      "description": "Geceden ıslatılan yarma buğday tereyağında soğanla kavrulan koyun etiyle, ağzı hamurla kapatılan kapta kısık ateşte pişirilir. Yörede ramazanda sabaha karşı hazırlanır, turşu ve salatayla yenir.",
+      "description": "Buğday yarması, kemikli et, soğan, domates ve tereyağı toprak çömleğe konur; çömlek sabah mahalledeki odun ateşli taş fırına verilir, yaklaşık sekiz saat pişer. Yörede ramazanda yapılır, iftarda sıcak yenir.",
       "ingredients": [
         "Buğday yarması",
         "Kemikli et",
@@ -727,7 +730,7 @@
         "NTV (İHA)",
         "Çorum Belediyesi"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "19-catal-asi",

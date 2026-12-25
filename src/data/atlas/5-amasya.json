@@ -71,6 +71,8 @@
       "priority": "vakit-varsa",
       "status": "gecici-kapali",
       "why": "Yeşilırmak kıyısındaki yalıboyu evlerinin en bilineni; 19. yüzyıl ortasında yapılan, harem ve selamlık bölümlü konak 1984'ten beri etnografya müzesi. Bakanlığın müze sayfasına göre Kasım 2024'ten beri onarım ve teşhir çalışması için kapalı. Gitmeden açılıp açılmadığına bakılmalı.",
+      "fee": "ucretli",
+      "museumCard": true,
       "ids": {
         "osm": "node/5363404321",
         "wikidata": "Q109521001"
@@ -154,7 +156,7 @@
       "lon": 35.82475,
       "hook": "Sergilenen mumyalar 14. yüzyılda yaşamış yöneticilerle yakınlarınındır.",
       "priority": "mutlaka",
-      "why": "1980'den beri bugünkü binasında olan müzede Kalkolitik çağdan Osmanlı'ya uzanan eserler sergilenir; Fırtına Tanrısı Teşup heykelciği öne çıkar. Bahçedeki Sultan Mesud Türbesi'nde İlhanlı dönemine ait mumyalar görülür.",
+      "why": "1980'den beri bugünkü binasında olan müzede Kalkolitik çağdan Osmanlı'ya uzanan eserler yer alır; Fırtına Tanrısı Teşup heykelciği öne çıkar. Müzenin özel bir bölümünde İlhanlı dönemine ait mumyalar sergilenir.",
       "fee": "ucretli",
       "museumCard": true,
       "ids": {
@@ -168,7 +170,7 @@
         "Wikidata",
         "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "5-sabuncuoglu-tip-muzesi",
@@ -452,7 +454,7 @@
       "registrationType": "mahreç",
       "hook": "Bayram sabahlarının ve düğünlerin yemeğidir; üstüne salçalı tereyağı dökülür.",
       "priority": "vakit-varsa",
-      "description": "Dana eti, nohut ve aşurelik buğday toprak kapta odun ateşinde yaklaşık 12 saat pişirilir, sonra tahta kaşıkla dövülerek koyulaştırılır; üzerine tereyağında kavrulmuş salça gezdirilir.",
+      "description": "Dana ya da kuzu eti, nohut ve aşurelik buğday toprak kapta odun ateşinde yaklaşık 12 saat pişirilir, sonra tahta kaşıkla dövülerek koyulaştırılır; üzerine tereyağında kavrulmuş salça gezdirilir.",
       "ingredients": [
         "Aşurelik buğday",
         "Nohut",
@@ -477,7 +479,7 @@
         "Türk Patent tescil belgesi",
         "enuygun"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "5-amasya-toyga-corbasi",
@@ -641,7 +643,7 @@
       "registrationType": "mahreç",
       "hook": "Hazır maya yerine bekletilmiş nohut suyuyla kabartılır, iki aşamada pişirilir.",
       "priority": "vakit-varsa",
-      "description": "Nohut mayasıyla kabartılan, tereyağlı ve cevizli hamurdan yapılan avuç içi büyüklüğünde çörek; üzeri yumurta sarılı bir karışımla sürülerek fırınlanır.",
+      "description": "Nohut mayasıyla kabartılan, tereyağlı ve cevizli hamurdan yapılan avuç içi büyüklüğünde çörek; üzerine yumurta sarılı bir karışım sürülüp fırınlanır.",
       "ingredients": [
         "Buğday unu",
         "Ceviz içi",
@@ -676,7 +678,7 @@
       "registrationType": "mahreç",
       "hook": "Bayat ekmeği değerlendiren bir köy tatlısıdır; yapıldığı gün tüketilir.",
       "priority": "vakit-varsa",
-      "description": "Kızartılan köy ekmeğinin üzüm pekmezli şerbete batırılıp cevizle sunulduğu, daha çok köylerde yapılan tatlı; tescil başvurusunu valilik ve Ziyaret Belediyesi yürüttü.",
+      "description": "Bayat ekmeğin üzüm pekmezli şerbete batırılıp cevizle sunulduğu, daha çok köylerde yapılan tatlı; tescil başvurusunu valilik ve Ziyaret Belediyesi yürüttü.",
       "ingredients": [
         "Bayat tam buğday ekmeği",
         "Üzüm pekmezi",
@@ -707,7 +709,7 @@
         "Posta",
         "Türk Patent tescil belgesi"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "5-amasya-cevizli-balli-baklavasi",

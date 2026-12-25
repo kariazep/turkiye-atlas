@@ -23,16 +23,17 @@
       "lon": 41.10205,
       "hook": "2024'te araç girişteki otoparka bırakılıyor, merkeze trambüsle çıkılıyordu.",
       "priority": "mutlaka",
-      "why": "Kaçkar Dağları'nın eteğinde, yaklaşık 1.350 metredeki yayla Çamlıhemşin'e yaklaşık 19 km uzaklıktadır. 50 °C'ye varan kaynak suyuyla beslenen kaplıcası, yakındaki Gelintülü Şelalesi ve Huser, Kavrun gibi üst yaylalara çıkan yürüyüş yollarıyla bilinir.",
+      "why": "Kaçkar Dağları'nın eteğinde, yaklaşık 1.350 metredeki yayla; kaplıcası, yakındaki Gelintülü Şelalesi ve üst yaylalara çıkan yürüyüş yollarıyla bilinir. Eylül 2025'teki selde yolu hasar gördü, kontrollü geçişle açıldı; sonraki durumu doğrulanamadı. Gitmeden bakılmalı.",
       "sources": [
         "Kültür ve Turizm Bakanlığı",
         "Pegasus blog",
         "Wikidata",
         "OpenStreetMap",
         "YouTube: Alp Yollarda",
-        "DHA"
+        "DHA",
+        "haberler.com (DHA)"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "53-zil-kalesi",
@@ -43,7 +44,7 @@
       "lon": 40.96317,
       "hook": "Dört katlı kulesi, muhafız odaları ve küçük şapeliyle yıl boyunca gezilir.",
       "priority": "mutlaka",
-      "why": "Fırtına Vadisi'nde, deresinden yaklaşık 380 metre yüksekteki bir kaya çıkıntısına kurulu ortaçağ kalesi denizden yaklaşık 1.130 metrededir. 14-15. yüzyıla tarihlenen yapının dış, orta ve iç surları ile kulesi ayaktadır; bölgenin en çok gezilen yerlerindendir.",
+      "why": "Fırtına Vadisi'nde, dereye tepeden bakan bir kaya çıkıntısına kurulu bir ortaçağ kalesidir. 14-15. yüzyıla tarihlenen yapının dış, orta ve iç surları ile kulesi ayaktadır; bölgenin en çok gezilen yerlerindendir.",
       "ids": {
         "osm": "way/297314092",
         "wikidata": "Q8071903"
@@ -57,7 +58,7 @@
         "YouTube: Alp Yollarda",
         "Küre Ansiklopedi"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "53-palovit-selalesi",
@@ -105,7 +106,7 @@
       "lon": 41.04725,
       "hook": "Zirve tırmanışı, yayla yolları ve yaban hayatı için gidilir.",
       "priority": "mutlaka",
-      "why": "Rize'nin simgesi sayılan sıradağların çekirdeği 1994'te millî park ilan edildi. 3.937 metrelik Kaçkar Dağı'na tırmanış Kavrun yaylasından başlar; yaklaşık 3.000 metrede açan orman gülleri, yaban keçisi ve ayı gibi hayvanlar görülebilir.",
+      "why": "Rize'nin simgesi sayılan sıradağların çekirdeği 1994'te millî park ilan edildi. 3.937 metrelik Kaçkar Dağı'na tırmanış Kavrun yaylasından başlar. Yaklaşık 3.000 metrede orman gülleri açar; yaban keçisi ve ayı gibi hayvanlar görülebilir.",
       "ids": {
         "osm": "way/126546972",
         "wikidata": "Q21541477"
@@ -298,7 +299,7 @@
       "lon": 40.80819,
       "hook": "15 dakika kadar yürüyüşle suyun kayada oyduğu, yer yer 2-3 metre derin havuzlara varılır.",
       "priority": "vakit-varsa",
-      "why": "Çayeli'ne yaklaşık 12 km uzaklıktaki şelale yaklaşık 70 metreden dökülür ve Doğu Karadeniz'de denize en yakın yüksek şelalelerden sayılır. Kayalarda oluşmuş derin doğal havuzlarında yazın yüzülür; havuzlara kısa ama zorlu bir inişle varılır.",
+      "why": "Çayeli'ne yaklaşık 12 km uzaklıktaki şelale yaklaşık 70 metreden dökülür ve Doğu Karadeniz'de denize en yakın yüksek şelalelerden sayılır. Kayalardaki doğal havuzlarında yazın yüzülür; su yer yer 2-3 metre derin, iniş kısa ama zorludur, dikkat ister.",
       "ids": {
         "osm": "node/5012478721"
       },
@@ -458,7 +459,7 @@
       "registrationType": "mahreç",
       "hook": "Susamsızdır; bir ustaya göre altı ay bozulmaz, yalnızca sertleşir.",
       "priority": "vakit-varsa",
-      "description": "Yaklaşık 60 gramlık hamur halkaları kısa süre haşlanıp kaynar kara üzüm pekmezine batırılır, sonra odun fırınında pişirilir. Kahvaltıda çay ve peynirle yenir; tescili Rize Belediyesi aldı.",
+      "description": "65 gramlık hamur halkaları kısa süre haşlanıp suyla açılmış soğuk kara üzüm pekmezine batırılır, sonra odun fırınında pişirilir. Kahvaltıda çay ve peynirle yenir; tescili Rize Belediyesi aldı.",
       "ingredients": [
         "Buğday unu",
         "Kokulu kara üzüm pekmezi",
@@ -484,7 +485,7 @@
         "YouTube: Oğuz Yenihayat",
         "Türk Patent tescil belgesi"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "53-rize-pepecurasi",
@@ -568,7 +569,7 @@
       "registrationType": "mahreç",
       "hook": "Ustası sayılmak için en az 10 yıl çalışmak gerektiği söylenir.",
       "priority": "vakit-varsa",
-      "description": "Kaburga eti bakır kapta tereyağıyla kavrulup fırında pişirilir; Rize'de kahvaltıda yenir. Kökü, eti kış için yağ içinde saklayan yayla geleneğine dayanır.",
+      "description": "Kemiksiz büyükbaş eti, eritilmiş iç yağında odun ateşinde 2-2,5 saat pişirilip süzülür; Rize'de kahvaltıda yenir. Kökü, eti kış için yağ içinde saklayan yayla geleneğine dayanır.",
       "ingredients": [
         "Büyükbaş eti",
         "İç yağı",
@@ -594,7 +595,7 @@
         "Türk Patent tescil belgesi",
         "enuygun blog"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "53-laz-boregi",
@@ -696,7 +697,7 @@
       "registrationType": "mahreç",
       "hook": "İlçedeki bir usta, kenarı ince ve iyi pişmiş olanını yeğler.",
       "priority": "vakit-varsa",
-      "description": "Kaçkar yaylalarından gelen peynir ve tereyağıyla hazırlanıp odun fırınında pişirilen pide; kenarı ince ya da kalın istenebilir, üstüne isteğe göre Rize kavurması eklenir.",
+      "description": "Kaçkar yaylalarından gelen peynir ve tereyağıyla hazırlanıp odun fırınında pişirilen pide.",
       "ingredients": [
         "Buğday unu",
         "Peynir",

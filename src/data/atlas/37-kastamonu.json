@@ -117,14 +117,17 @@
       "lon": 33.7755,
       "hook": "Haremlik ve selamlık bölümleri ayrı kurulmuş bir konağı içeriden gösterir.",
       "priority": "vakit-varsa",
-      "why": "Mirliva Sadık Paşa'nın 1879-1881 yıllarında yaptırdığı konak 1997'den beri müzedir: ara katta yöre zanaatları, üst katta 19. yüzyıl Kastamonu evinin düzeni gösterilir. Dört yıl süren yenilemenin ardından Mayıs 2026'da yeniden açıldı.",
+      "why": "Mirliva Sadık Paşa'nın 1879-1881 yıllarında yaptırdığı konak 1997'den beri müzedir: ara katta yöre zanaatları, üst katta 19. yüzyıl Kastamonu evinin düzeni gösterilir. Mayıs 2026'da yeniden açıldı; Bakanlığın ücret listesinde ise kapalı görünüyor. Gitmeden bakılmalı.",
+      "fee": "ucretsiz",
       "sources": [
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "Yeni Birlik Gazetesi",
         "goturkiye.com",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Yeni Birlik"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "37-mahmut-bey-camii",
@@ -161,7 +164,7 @@
       "lon": 33.0732,
       "hook": "Burgu terastan ve cam zeminli uçurum salıncağından bakılır.",
       "priority": "mutlaka",
-      "why": "Küre Dağları Milli Parkı'ndaki yaklaşık 12 km'lik kanyonun yamaçları 800 ile 1.200 metre arasında yükselir. İçinden geçiş zordur, geri dönüşü olmayan uzun bir parkurdur; Muratbaşı köyü yakınındaki sarmal seyir terası kanyonu yukarıdan görmenin kolay yoludur.",
+      "why": "Küre Dağları Milli Parkı'ndaki yaklaşık 12 km'lik kanyonun yamaçları 800 ile 1.200 metre arasında yükselir. İçinden geçiş zordur, geri dönüşü olmayan uzun bir parkurdur; Muratbaşı köyü yakınındaki seyir terası kanyonu yukarıdan gösterir. Kışın ziyarete kapatılabilir.",
       "sources": [
         "NTV",
         "Doğa Koruma ve Milli Parklar 10. Bölge Müdürlüğü",
@@ -170,7 +173,7 @@
         "YouTube: Alp Yollarda",
         "haberler.com"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "37-ilgarini-magarasi",
@@ -220,16 +223,17 @@
       "lon": 33.23554,
       "hook": "Cam zemine varmak için yolun son bir kilometresi yürünür.",
       "priority": "vakit-varsa",
-      "why": "Azdavay'a yaklaşık 7 km uzaklıkta, Karakuşlu köyü yakınında kanyonun üzerine uzanan cam zeminli teras, kanyon tabanından yaklaşık 450 metre yüksektedir. Belediyenin işlettiği terasa yılda 60 bine yakın kişi geliyor; sonbahar renkleriyle öne çıkar.",
+      "why": "Azdavay'a yaklaşık 7 km uzaklıkta, Karakuşlu köyü yakınında kanyonun üzerine uzanan cam zeminli teras, kanyon tabanından yaklaşık 450 metre yüksektedir. Belediyenin işlettiği terasa 2025'in ilk sekiz ayında 80 binden çok kişi geldi; sonbahar renkleriyle öne çıkar.",
       "sources": [
         "Anadolu Ajansı (haberler.com)",
         "Show Caves of the World",
         "Küre Ansiklopedi",
         "OpenStreetMap",
         "YouTube: Alp Yollarda",
-        "Biz Evde Yokuz"
+        "Biz Evde Yokuz",
+        "Ekonomist"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "37-gideros-koyu",
@@ -276,7 +280,7 @@
       "lon": 34.21406,
       "hook": "Kazıda üç nefli bazilika ve Eros başı bulundu; ziyarete açma hazırlığı sürüyor.",
       "priority": "meraklisina",
-      "why": "Roma döneminde Paflagonya'nın başkenti olan kentte Taşköprü'deki Zımbıllı Tepe'de 2006'dan beri kazı sürüyor. 2026'da bazilikada 4. yüzyıla tarihlenen 100 metrekareyi aşkın bir mozaik ortaya çıktı. Ziyaretçi yolu 2027 için planlanıyor; gitmeden açık olup olmadığına bakılmalı.",
+      "why": "Kent, Roma döneminde Paflagonya'nın başkentiydi. Taşköprü'deki Zımbıllı Tepe'de 2006'dan beri kazı sürüyor. 2026'da bazilikada 4. yüzyıla tarihlenen 100 metrekareyi aşkın bir mozaik ortaya çıktı. Kasım 2026'da ziyarete açık değildi; ziyaretçi yolu 2027 için planlanıyor.",
       "sources": [
         "Hürriyet Daily News",
         "Euronews",
@@ -284,7 +288,7 @@
         "OpenStreetMap",
         "Wikidata"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "37-ilgaz-dagi-milli-parki",
@@ -620,7 +624,7 @@
       "registrationType": "menşe",
       "hook": "Devrez vadisinde yetişen pirincin padişah sofrasına ayrıldığı anlatılır.",
       "priority": "vakit-varsa",
-      "description": "Tosya'da Devrez Çayı vadisindeki köylerde yetişen yerel Sarıkılçık çeltiğinden elde edilen orta taneli, kısa ve tombul pirinç; amiloz oranı düşüktür. Yaklaşık 900 hektarda ekilir.",
+      "description": "Tosya'da Devrez Çayı vadisindeki köylerde yetişen yerel Sarıkılçık çeltiğinden elde edilen orta taneli, kısa ve tombul pirinç; amiloz oranı düşüktür. 2026'da yaklaşık 7.500 dekarda ekildi.",
       "origin": "Yaygın görüşe göre çeltik Anadolu'ya 15. yüzyılda Mısır üzerinden girdi ve ilk kez Tosya'da ekildi. Türkiye'nin ilk çeltik fabrikası 1926'da burada kuruldu.",
       "whenEaten": "15 Eylül ile 15 Ekim arasında hasat edilir.",
       "howEaten": "Pilavı yapılır; ilçedeki kültür ve pirinç festivalinde Ağustos 2026'da pilav yarışması düzenlendi.",
@@ -643,7 +647,7 @@
         "Gazete Vatan",
         "Posta"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "37-pinarbasi-kara-corba",

@@ -22,7 +22,7 @@
       "lon": 31.83297,
       "hook": "Ekim 2026'da su ve çamur bastığı için geçici olarak kapatıldı; gitmeden sorulmalı.",
       "priority": "mutlaka",
-      "why": "Şehrin güneydoğusunda, Erçek Deresi kıyısındaki 3.350 metrelik mağaranın 875 metresi ışıklandırılmış yürüyüş yolu ve köprülerle gezilir. Sarkıt ve dikitlerin yanında yeraltı deresi ve mercan fosilleri görülür; 2001'den beri ziyarete açık.",
+      "why": "Şehrin güneydoğusunda, Erçek Deresi kıyısındaki 3.350 metrelik mağaranın 875 metresi ışıklandırılmış yürüyüş yolu ve köprülerle gezilir. Sarkıt ve dikitlerin yanında yeraltı deresi ve mercan fosilleri görülür. Ekim 2026'da su basınca geçici olarak kapatıldı; gitmeden bakılmalı.",
       "ids": {
         "osm": "node/4763076034",
         "wikidata": "Q5626477"
@@ -32,9 +32,11 @@
         "Gazete Vatan",
         "Wikipedia (en)",
         "goturkiye.com",
-        "Haber Kenti"
+        "Haber Kenti",
+        "Haberkenti",
+        "Nefes"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "67-zonguldak-maden-muzesi",
@@ -106,7 +108,7 @@
       "lon": 31.41424,
       "hook": "Üç oyuktan Ayazma kapalı görünüyor; gitmeden sorulmalı.",
       "priority": "vakit-varsa",
-      "why": "Antik çağda Akheron Vadisi denen yerdeki yan yana üç oyuk; söylenceye göre Herakles üç başlı Kerberos'u yeraltından buradan çıkardı. Birinde sütunlu, mozaik tabanlı bir erken Hristiyan ibadet yeri vardır; 2001'den beri ışıklandırılmış yolla gezilir.",
+      "why": "Antik çağda Akheron Vadisi denen yerdeki yan yana üç oyuk; söylenceye göre Herakles üç başlı Kerberos'u yeraltından buradan çıkardı. Birinde sütunlu, mozaik tabanlı bir erken Hristiyan ibadet yeri vardır. Üç oyuktan Ayazma Mağarası Temmuz 2025'ten beri kapalı görünüyor.",
       "fee": "ucretli",
       "museumCard": true,
       "sources": [
@@ -116,9 +118,10 @@
         "enuygun",
         "goturkiye.com",
         "DÖSİMM Müze ve Ören Yeri Ücretleri",
-        "Kültür ve Turizm Bakanlığı (turkishmuseums.com)"
+        "Kültür ve Turizm Bakanlığı (turkishmuseums.com)",
+        "Kültür Varlıkları ve Müzeler Genel Müdürlüğü (kapalı müzeler listesi)"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "67-eregli-muzesi",
@@ -236,7 +239,7 @@
       "lon": 31.617,
       "hook": "2016'da tabiat anıtı sınırına alındı; yaşı için birbirinden çok farklı iki tahmin var.",
       "priority": "meraklisina",
-      "why": "Gümeli beldesinin ormanındaki yaklaşık 25 metre boylu, 7,7 metre gövde çevreli porsuk 2018'de anıt ağaç olarak tescillendi. 4.000 yaşını aşkın olarak tanıtılır, ama bir dendrokronoloji çalışması çok daha genç olduğunu öne sürer. Yakında Bölüklü Yaylası vardır.",
+      "why": "Gümeli beldesinin ormanındaki yaklaşık 25 metre boylu, 7,7 metre gövde çevreli porsuk 2018'de anıt ağaç olarak tescillendi. 4.000 yaşını aşkın olarak tanıtılır, ama bir dendrokronoloji çalışması çok daha genç olduğunu öne sürer. Yakınında Bölüklü Yaylası vardır.",
       "sources": [
         "Wikipedia (en)",
         "Cumhuriyet",
@@ -255,7 +258,7 @@
       "lon": 31.96028,
       "hook": "Üretimin yerinde izlendiği bir çarşıdır; tel kakma ve kabartma işçiliği görülür.",
       "priority": "vakit-varsa",
-      "why": "Devrek'in yüz yılı aşkın bastonculuk geleneğini süren atölye ve dükkânlar burada toplanır; yapımı izlenebilir. Bastonlar çoğunlukla bir yıl kurutulan kızılcık dalından yapılır, sapları yılan ve kuş gibi figürlerle oyulur. Devrek Bastonu 2005'ten beri tescillidir.",
+      "why": "Devrek'in yüz yılı aşkın bastonculuk geleneğini sürdüren atölye ve dükkânlar burada toplanır; yapımı izlenebilir. Bastonlar çoğunlukla bir yıl kurutulan kızılcık dalından yapılır, sapları yılan ve kuş gibi figürlerle oyulur. Devrek Bastonu 2005'ten beri tescillidir.",
       "sources": [
         "Küre Ansiklopedi",
         "Gazete Vatan",
@@ -667,7 +670,7 @@
       "registrationType": null,
       "hook": "Unutulmaya yüz tutan yemekler arasında sayılır; menüde görülürse denenebilir.",
       "priority": "vakit-varsa",
-      "description": "Yazın toplanan taze fasulyeler kabuklarıyla kurutulup kışa saklanır, sonra mısır taneleriyle birlikte pişirilir. Zonguldak mutfağında yıl boyu yenen bir yemektir.",
+      "description": "Yazın toplanan taze fasulyeler kabuklarıyla kurutulup kışa saklanır, sonra mısır taneleriyle birlikte pişirilir.",
       "ingredients": [
         "Kurutulmuş kabuklu fasulye",
         "Mısır"
@@ -683,7 +686,7 @@
         "goturkiye.com",
         "DergiPark (akademik makale)"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     }
   ],
   "venues": [],
