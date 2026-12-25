@@ -1,8 +1,10 @@
 {
   "schemaVersion": 2,
   "province": 67,
-  "updatedOn": "2026-12-24",
-  "contentLevel": 1,
+  "updatedOn": "2026-12-25",
+  "contentLevel": 2,
+  "tagline": "Kömür ocakları, mağaraları, Karadeniz kıyısındaki antik kenti ve bastonuyla bilinir.",
+  "intro": "Zonguldak'ın öyküsü taşkömürüyle iç içedir: merkezdeki maden müzesinde ocak galerileri gezilir, Uzun Mehmet Anıtı kömürün bulunuşunu anlatır. Filyos'ta antik Tios'un tiyatrosu ve denize bakan kalesi görülür. Ereğli'de Alemdar gemisinin kopyası, konak müzesi ve Herakles söylencesiyle anılan mağaralar vardır. Devrek'in baston ustaları kızılcık dalını işler. Sofrada malay, Ereğli pidesi ve Devrek'in beyaz baklavası yer alır; Osmanlı çileği, manda yoğurdu ve kestane balı tescillidir.",
   "whenToGo": "Hava haziran başından eylül sonuna kadar gezmek için ılımandır.",
   "bestMonths": [
     6,
@@ -18,6 +20,8 @@
       "kind": "magara",
       "lat": 41.44063,
       "lon": 31.83297,
+      "hook": "Ekim 2026'da su ve çamur bastığı için geçici olarak kapatıldı; gitmeden sorulmalı.",
+      "priority": "mutlaka",
       "why": "Şehrin güneydoğusunda, Erçek Deresi kıyısındaki 3.350 metrelik mağaranın 875 metresi ışıklandırılmış yürüyüş yolu ve köprülerle gezilir. Sarkıt ve dikitlerin yanında yeraltı deresi ve mercan fosilleri görülür; 2001'den beri ziyarete açık.",
       "ids": {
         "osm": "node/4763076034",
@@ -27,7 +31,8 @@
         "Zonguldak İl Kültür ve Turizm Müdürlüğü",
         "Gazete Vatan",
         "Wikipedia (en)",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Haber Kenti"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -38,6 +43,8 @@
       "kind": "muze",
       "lat": 41.44737,
       "lon": 31.81471,
+      "hook": "Asansör simülatörüyle başlayan gezi, gerçek bir ocağın galerilerinde rehberle sürer.",
+      "priority": "mutlaka",
       "why": "Baştarla'da, 2016 sonunda açılan müzede 1840'tan bu yana havzada kullanılan aletler, ocak maketleri ve madenci yaşamına dair belgeler sergilenir. Rehberli Kömür Deneyim Ocağı için gitmeden kayıt koşuluna bakılmalı.",
       "fee": "ucretli",
       "museumCard": true,
@@ -61,6 +68,8 @@
       "kind": "anit",
       "lat": 41.45639,
       "lon": 31.79861,
+      "hook": "Denizi gören bir tepededir; seyir teraslarından kıyı görünür.",
+      "priority": "vakit-varsa",
       "why": "Şehrin batısında, denizi gören tepede TTK'nın 1973'te diktiği anıt; 1829'da taşkömürünü bulduğu kabul edilen Ereğlili Uzun Mehmet'i bir asker ve bir madenciyle birlikte gösterir. 1983'te eklenen seyir teraslarından kıyı izlenir.",
       "sources": [
         "Küre Ansiklopedi",
@@ -77,6 +86,8 @@
       "kind": "doga",
       "lat": 41.45639,
       "lon": 31.79861,
+      "hook": "Koyda yüzmenin yanında kano ve ayakta kürek de yapılır.",
+      "priority": "vakit-varsa",
       "why": "Merkeze yaklaşık 3 km uzaklıktaki korunaklı koyda, belediyenin işlettiği yaklaşık 180 metrelik kum plajı; cankurtaran, duş ve kabinleri vardır, mavi bayraklı olarak tanıtılır. Yaz hafta sonlarında binlerce kişiyi ağırlar.",
       "sources": [
         "Küre Ansiklopedi",
@@ -93,6 +104,8 @@
       "kind": "magara",
       "lat": 41.29211,
       "lon": 31.41424,
+      "hook": "Üç oyuktan Ayazma kapalı görünüyor; gitmeden sorulmalı.",
+      "priority": "vakit-varsa",
       "why": "Antik çağda Akheron Vadisi denen yerdeki yan yana üç oyuk; söylenceye göre Herakles üç başlı Kerberos'u yeraltından buradan çıkardı. Birinde sütunlu, mozaik tabanlı bir erken Hristiyan ibadet yeri vardır; 2001'den beri ışıklandırılmış yolla gezilir.",
       "fee": "ucretli",
       "museumCard": true,
@@ -102,7 +115,8 @@
         "CNN Türk",
         "enuygun",
         "goturkiye.com",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Kültür ve Turizm Bakanlığı (turkishmuseums.com)"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -113,6 +127,8 @@
       "kind": "muze",
       "lat": 41.28211,
       "lon": 31.41665,
+      "hook": "Cephesinde devşirme Roma taşları, bahçesinde bir pandomim sanatçısının mezar anıtı vardır.",
+      "priority": "vakit-varsa",
       "why": "Yalı Caddesi'ndeki 19. yüzyıl sonu Halil Paşa Konağı 1998'den beri müzedir: Filyos buluntuları, Helenistik, Roma ve Bizans mezar taşları, sikkeler, yöreye özgü elpek bezi ve eski bir Ereğli evi gibi döşenmiş üst kat gezilir. Pazartesi kapalıdır.",
       "fee": "ucretsiz",
       "ids": {
@@ -136,6 +152,8 @@
       "kind": "muze",
       "lat": 41.27735,
       "lon": 31.42057,
+      "hook": "Panolar Kurtuluş Savaşı'nın deniz zaferlerini anlatır; denizcilik malzemeleri de görülür.",
+      "priority": "vakit-varsa",
       "why": "Kurtuluş Savaşı'nda Ereğli'ye geçip millî kuvvetlere katılan, Şubat 1921'de Fransız gambotunca ele geçirilince mürettebatınca geri alınan Alemdar gemisinin birebir kopyası; 8 Ağustos 2008'den beri limanda ücretli müze olarak gezilir.",
       "sources": [
         "Küre Ansiklopedi",
@@ -153,6 +171,8 @@
       "kind": "cami",
       "lat": 41.28154,
       "lon": 31.41953,
+      "hook": "Ereğli'nin Bizans ve Osmanlı geçmişi burada tek yapıda buluşur.",
+      "priority": "vakit-varsa",
       "why": "Bizans döneminde Ayasofya adıyla kilise olarak yapılan, Orhan Gazi döneminde camiye çevrilen yapı Orta Cami diye de anılır ve yedi yüzyılı aşkın süredir ibadete açıktır. Yerel araştırmacılar kilisenin 5. yüzyıla gittiğini söyler; tarih kaynaklara göre değişir.",
       "sources": [
         "İstiklal",
@@ -168,6 +188,8 @@
       "kind": "tarihi-alan",
       "lat": 41.57089,
       "lon": 32.03174,
+      "hook": "Kazılarda 96 lahit ve 23 oda mezarı olan bir Roma mezarlığı bulundu.",
+      "priority": "mutlaka",
       "why": "MÖ 7. yüzyılda Miletoslu göçmenlerin kurduğu kentte 2006'dan beri kazı sürüyor. Karadeniz kıyısında bugüne kalan tek antik tiyatro, Roma hamamı, su kemeri ve kısmen denize gömülü iki liman mendireği görülür; alan yaklaşık 60 hektardır.",
       "fee": "ucretsiz",
       "ids": {
@@ -179,7 +201,8 @@
         "Zonguldak İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
         "enuygun",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Daily Sabah"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -190,6 +213,8 @@
       "kind": "kale",
       "lat": 41.57342,
       "lon": 32.03089,
+      "hook": "Belde merkezinden 15-20 dakika yürünür; deniz ile ırmak ağzı birlikte görülür.",
+      "priority": "vakit-varsa",
       "why": "Antik Tios'un akropolü olan, denize ve Filyos Çayı'nın ağzına bakan tepedeki kale; Helenistik ve Roma surları, 1261'den sonra kenti tutan Cenevizliler döneminde yeniden kullanıldı. 2003'te onarıldı, girişi ücretsizdir.",
       "ids": {
         "osm": "way/225603956"
@@ -209,6 +234,8 @@
       "kind": "doga",
       "lat": 41.117,
       "lon": 31.617,
+      "hook": "2016'da tabiat anıtı sınırına alındı; yaşı için birbirinden çok farklı iki tahmin var.",
+      "priority": "meraklisina",
       "why": "Gümeli beldesinin ormanındaki yaklaşık 25 metre boylu, 7,7 metre gövde çevreli porsuk 2018'de anıt ağaç olarak tescillendi. 4.000 yaşını aşkın olarak tanıtılır, ama bir dendrokronoloji çalışması çok daha genç olduğunu öne sürer. Yakında Bölüklü Yaylası vardır.",
       "sources": [
         "Wikipedia (en)",
@@ -226,6 +253,8 @@
       "kind": "carsi",
       "lat": 41.22528,
       "lon": 31.96028,
+      "hook": "Üretimin yerinde izlendiği bir çarşıdır; tel kakma ve kabartma işçiliği görülür.",
+      "priority": "vakit-varsa",
       "why": "Devrek'in yüz yılı aşkın bastonculuk geleneğini süren atölye ve dükkânlar burada toplanır; yapımı izlenebilir. Bastonlar çoğunlukla bir yıl kurutulan kızılcık dalından yapılır, sapları yılan ve kuş gibi figürlerle oyulur. Devrek Bastonu 2005'ten beri tescillidir.",
       "sources": [
         "Küre Ansiklopedi",
@@ -243,6 +272,8 @@
       "kind": "muze",
       "lat": 41.30492,
       "lon": 32.14016,
+      "hook": "Roma camlarıyla Cumhuriyet dönemi ev eşyası aynı fabrika yerleşkesinde sergilenir.",
+      "priority": "meraklisina",
       "why": "Gökçebey'deki seramik fabrikasının yerleşkesinde, Bakanlık denetimindeki özel müzede Helenistik, Roma ve Bizans dönemlerinden cam, pişmiş toprak ve sikkeler ile Osmanlı ve Cumhuriyet dönemi ev eşyaları sergilenir. Yanında küçük bir hayvanat bahçesi var; giriş ücretsiz.",
       "sources": [
         "Küre Ansiklopedi",
@@ -259,15 +290,29 @@
       "category": "peynir",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Mayalanan süt battaniyeye sarılıp dört saat kadar bekletilir; iklim odası da kullanılır.",
+      "priority": "vakit-varsa",
       "description": "Çaycuma meralarında otlayan Anadolu mandalarının sütü dörtte biri azalana dek kaynatılır, ılıtılıp mayalanır ve satıştan önce bir gün soğutulur. Yağı ve kuru maddesi yüksek, koyu bir yoğurttur.",
+      "ingredients": [
+        "Anadolu mandası sütü",
+        "Yoğurt mayası"
+      ],
+      "origin": "Adını Çaycuma ilçesinden alır; sütü yoğurda çevirme bilgisi kuşaktan kuşağa aktarılmıştır.",
       "registration": {
         "no": 496,
         "date": "2020-05-08",
+        "holder": "Çaycuma Ticaret ve Sanayi Odası",
+        "area": "Çaycuma ilçesi.",
         "group": "Peynirler ve tereyağı dışında kalan süt ürünleri"
       },
+      "howToFind": "Tescilli adı ancak denetimden geçen üretici kullanabilir. Satıldığı bir yer kaynaklarda bulunamadı.",
+      "badges": [
+        "nuhun-ambari"
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "Hürriyet"
+        "Hürriyet",
+        "Haber Gazetesi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -277,18 +322,44 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Şerbet öncesi ağırlığının en az yüzde 30'u cevizdir.",
+      "priority": "mutlaka",
       "description": "Elde açılan elli kadar ince yufkanın arasına bol Devrek cevizi serilir, tereyağı dökülüp kızartılmadan pişirildiği için üstü açık renkli kalır; şerbeti sonra dökülür. Devrek'te yaklaşık iki yüzyıllık bir gelenektir.",
+      "ingredients": [
+        "Buğday unu, nişasta",
+        "Ceviz içi",
+        "Yumurta",
+        "Sadeyağ, sıvı yağ",
+        "Sirke, tuz",
+        "Şeker, limon"
+      ],
+      "origin": "Beyaz denmesi kızartılmadan pişirilmesindendir. Eskiden meşe odunu yakılan taş kara fırınlarda pişirilirdi; evlerde yapımı anneden kıza geçer.",
+      "whenEaten": "Dinî bayramlarda, kız istemede, nişanda, düğünde ve sünnette ikram edilir.",
+      "howEaten": "Sıcak şerbet döküldükten sonra iki üç saat bekletilip sunulur.",
+      "variants": "Hamuruna süt, kaymak ya da yoğurt katanlar da vardır.",
       "registration": {
         "no": 515,
         "date": "2020-07-30",
+        "holder": "Devrek-Gökçebey Kültür ve Yardımlaşma Derneği",
+        "area": "Zonguldak ili Devrek ilçesi.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "whereToBuy": [
+        {
+          "name": "Devrek Güneşi (kadın kooperatifi)",
+          "kind": "satis-yeri",
+          "district": "Devrek",
+          "note": "2019 haberine göre baklavayı dükkânında ve internette satar; önceden sorulmalı."
+        }
+      ],
+      "howToFind": "Devrek'teki pastane ve fırınlarda satılır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "İstiklal",
         "yemek.com",
         "tatilbudur",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Memurlar.net"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -298,16 +369,35 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Hamurunu açan oklava, yörenin bastonları gibi kızılcık ağacındandır.",
+      "priority": "vakit-varsa",
       "description": "Yerel buğday unuyla yoğrulan hamur ince açılıp ince kabuklu Devrek cevizinden yapılan içle sarılır, bakır tepside helezon biçiminde dizilir; yumurta sarısı ve çörek otu sürülüp fırınlanır. Bayram, nişan ve düğün sofralarının çöreğidir.",
+      "ingredients": [
+        "Buğday unu",
+        "Ceviz içi",
+        "Süt, yoğurt",
+        "Yumurta",
+        "Zeytinyağı",
+        "Çörek otu, susam, tuz"
+      ],
+      "origin": "Devrek merkezinde ve köylerin neredeyse hepsinde yapılır. İçine giren yerel cevize “koz” denir.",
+      "whenEaten": "Geçmişte dinî bayramlarda, nişan ve düğünlerde yenir, konuğa ikram edilirdi.",
+      "howEaten": "Dilimlenerek sunulur.",
+      "variants": "Mayasız ve ekşi mayalı çeşitleri vardır.",
       "registration": {
         "no": 516,
         "date": "2020-07-30",
+        "holder": "Devrek-Gökçebey Kültür ve Yardımlaşma Derneği",
+        "area": "Zonguldak ili Devrek ilçesi.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Yerel pazarlarda satılır; 2026'da Devrek'te bir lokantanın sunduğu yöresel yemekler arasındaydı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "yemek.com",
-        "tatilbudur"
+        "tatilbudur",
+        "Batı Karadeniz Kalkınma Ajansı",
+        "Haber Kenti"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -317,16 +407,34 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Sofralık meyvenin toplandıktan sonra 15-20 saat içinde yenmesi istenir.",
+      "priority": "mutlaka",
       "description": "Ereğli'nin güneye bakan yamaçlarında ilaçsız yetiştirilen küçük, yuvarlak, beyaz etli yerel çilek; güneş gören yüzü açık pembe, gerisi krem rengidir. Güçlü kokusuyla bilinir, mayıstan itibaren yaklaşık bir ay elle toplanır; reçel ve şurubu da yapılır.",
+      "origin": "Belgeye göre 1798'den beri Arnavutköy'de yetiştirilen çileği Ereğli'ye Dilaver Paşa'nın çabası getirdi. 1960'lardan sonra üretim azaldı, 1994'te yerel yönetim canlandırdı.",
+      "whenEaten": "Hasat mayısta başlar, havaya göre 30-35 gün sürer.",
+      "howEaten": "Taze yenir ya da kurutulur; reçeli, marmeladı ve meyve suyu da yapılır.",
+      "variants": "Tozlaşma için bahçeye yüzde 10 kadar kara ya da tüylü denen yerel çilek dikilir.",
+      "months": [
+        5,
+        6
+      ],
       "registration": {
         "no": 794,
         "date": "2021-07-05",
+        "holder": "Kdz. Ereğli Osmanlı Çileğini Yaygınlaştırma ve Üreticileri Koruma Derneği",
+        "area": "Zonguldak ili Karadeniz Ereğli ilçesi.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Haziran 2026 haberine göre pazara inmeden dalında satılır; her yıl adına bir kültür festivali yapılır.",
+      "badges": [
+        "nuhun-ambari"
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Gazete Vatan",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Batı Karadeniz Kalkınma Ajansı",
+        "Haber Gazetesi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -336,15 +444,30 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Meyveleri birlikte olgunlaşmaz; aynı ağaca toplamak için iki üç kez dönülür.",
+      "priority": "vakit-varsa",
       "description": "Devrek'te yabani ya da aşılı olarak yetişen kızılcık; sarıdan kırmızıya dönen ekşi ve kokusuz küçük meyvesi temmuz ortasından ekime dek toplanır. Şurup, marmelat, reçel ve ekşi yapımında kullanılır.",
+      "origin": "Kiren, kızılcığın yöredeki adıdır. Yabanisi kendiliğinden yetişir; ağacı 300-450 yıl yaşayabilir.",
+      "whenEaten": "Temmuz ortasından ekim başına kadar toplanır.",
+      "howEaten": "Şerbeti, reçeli ve marmeladı yapılır; ekşisi uğmaç çorbasına gezdirilir.",
+      "months": [
+        7,
+        8,
+        9
+      ],
       "registration": {
         "no": 1299,
         "date": "2022-12-21",
+        "holder": "Devrek Ticaret ve Sanayi Odası",
+        "area": "Zonguldak ili Devrek ilçesi.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Suyu, 2026'da Devrek'te bir lokantanın sunduğu yöresel ürünler arasındaydı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "Zonguldak Bülent Ecevit Üniversitesi"
+        "Zonguldak Bülent Ecevit Üniversitesi",
+        "Batı Karadeniz Kalkınma Ajansı",
+        "Haber Kenti"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -354,18 +477,37 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Hamur yapışmasın diye kaşık her parçada suya batırılır.",
+      "priority": "mutlaka",
       "description": "Kaynar tuzlu suya mısır unu ve biraz buğday unu katılıp karıştırılarak koyu bir hamur yapılır, kaşıkla parçalanıp tabağa dizilir; üstüne kaymak kavurması, tereyağında keş ya da ceviz konur. Bir zamanlar madenci sofralarının doyurucu yemeğiydi.",
+      "ingredients": [
+        "Mısır unu",
+        "Buğday unu",
+        "Keş",
+        "Ceviz içi",
+        "Süt kaymağı",
+        "Tereyağı, sıvı yağ, tuz"
+      ],
+      "origin": "Tescil belgesi yemeği madenci sofralarıyla ilişkilendirir. “Gölemez” adıyla da anılır; ilde en çok yapılan yemekler arasında sayılır.",
+      "whenEaten": "Dört mevsim yenir, genellikle akşam yemeğinde.",
+      "howEaten": "Yanında yoğurtla yenir.",
+      "variants": "Kaymaklı, keşli ve cevizli yapılır; toz şekerli tatlısı ve kaz ciğerlisi de vardır.",
       "registration": {
         "no": 1443,
         "date": "2023-08-07",
+        "holder": "Zonguldak Ticaret ve Sanayi Odası",
+        "area": "Zonguldak ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "2026'da Devrek'te bir lokanta cevizli ve tereyağlısını sunuyordu; haftada bir yöresel yemek günü yapıyordu.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Haber7",
         "yemek.com",
         "tatilbudur",
-        "goturkiye.com"
+        "goturkiye.com",
+        "DergiPark (akademik makale)",
+        "Haber Kenti"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -375,15 +517,34 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Kısa mevsimli bahar otu, dondurularak ya da salamura edilerek de saklanır.",
+      "priority": "vakit-varsa",
       "description": "İlkbaharda toplanan yabani zılbıt otunun yaprak ve çiçekleri haşlanıp sıkılır, soğan ve sarımsakla kavrulup isteğe göre kıyma eklenir; sonunda yumurta kırılarak pişirilir ve pul biberle sıcak sunulur.",
+      "ingredients": [
+        "Zılbıt otu",
+        "Kuru soğan",
+        "Dana kıyma",
+        "Yumurta",
+        "Sarımsak",
+        "Baharat, tuz, sıvı yağ"
+      ],
+      "origin": "Zılbıt; hodan, ıspıt ve sığırdili adlarıyla da bilinen bir ottur. Belge, yemeğin il mutfağında eski bir yeri olduğunu yazar.",
+      "whenEaten": "Otu nisan ve mayısta yetişir.",
+      "howEaten": "Sıcak servis edilir, üstüne pul biber serpilir.",
+      "variants": "Kıyma yerine pastırmayla da yapılır; bir başka tarifte kaşarla fırınlanır.",
       "registration": {
         "no": 1444,
         "date": "2023-08-07",
+        "holder": "Zonguldak Ticaret ve Sanayi Odası",
+        "area": "Zonguldak ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Otunun konservesi de yapılır. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "NTV"
+        "NTV",
+        "Batı Karadeniz Kalkınma Ajansı",
+        "DergiPark (akademik makale)"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -393,12 +554,16 @@
       "category": "bal",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "İlin kestane ormanlarından gelir; koyu renkli ve keskin aromalıdır.",
+      "priority": "vakit-varsa",
       "description": "İlin kestane ormanlarında yaz aylarında hasat edilen koyu renkli, keskin aromalı bal; Ağustos 2026'da coğrafi işaret aldı. Arıcılar birliği kestane balı diye paketlenecek balda yüksek kestane poleni oranı arıyor.",
+      "origin": "Tescil sürecine Zonguldak İli Arı Yetiştiricileri Birliği öncülük etti. Bal, ilin yüksek kesimlerindeki ormanlarda üretilir.",
       "registration": {
         "no": 1889,
         "date": "2026-08-21",
         "group": "Bal"
       },
+      "howToFind": "Birlik başkanı etiketli ya da barkodlu bal alınmasını öneriyor. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Halk TV",
@@ -412,12 +577,28 @@
       "category": "ekmek",
       "registered": false,
       "registrationType": null,
+      "hook": "Bir araştırmada konuşulan üç kişi asıl hamurun mayasız olduğunu söyler.",
+      "priority": "vakit-varsa",
       "description": "Ereğli'ye özgü kapalı pide: hamurun içine bol soğanlı kıyma konup üstü kapatılarak fırınlanır. Evlerde yapıldığı gibi merkez ve ilçelerdeki fırın ve pastanelerde de satılır, genellikle ayranla yenir.",
+      "ingredients": [
+        "Un, su, şeker",
+        "Dana kıyma",
+        "Kuru soğan",
+        "Tereyağı",
+        "Karabiber, tuz",
+        "Az yaş maya"
+      ],
+      "origin": "Kesin bir tarihi yoktur; ustalarla görüşen bir araştırma geçmişini 1940'lara götürür. Adını ilk yapıldığı Karadeniz Ereğli'den alır.",
+      "whenEaten": "Belli bir mevsimi yoktur; düğün, cenaze, bayram ve mevlitlerde de hazırlandığı anlatılır.",
+      "howEaten": "Dilimlenip tereyağıyla sunulur, elle yenir; yanında salata, meze ve ayran olur.",
+      "variants": "Peynirli, soğansız ve yumurtalı çeşitleri vardır.",
+      "howToFind": "Ereğli başta olmak üzere ilçelerdeki lokantalarda, fırın ve pastanelerde bulunur.",
       "sources": [
         "yemek.com",
-        "tatilbudur"
+        "tatilbudur",
+        "DergiPark (akademik makale)"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "67-devrek-simidi",
@@ -425,12 +606,27 @@
       "category": "ekmek",
       "registered": false,
       "registrationType": null,
+      "hook": "Beş altı dakikada pişer; kargoyla Almanya'ya ve Belçika'ya da gider.",
+      "priority": "vakit-varsa",
       "description": "Yağsız hamurdan yapılıp dut pekmezine batırılan, susama bulanıp odun ateşinde birkaç dakikada pişen kalınca simit. Devrek'te 1912'den beri çalışan tarihî bir fırın hâlâ meşe odunuyla pişiriyor; yurt dışına da gönderiliyor.",
+      "ingredients": [
+        "Un",
+        "Maya",
+        "Tuz",
+        "Dut pekmezi",
+        "Susam"
+      ],
+      "origin": "Bir yazı geçmişini 1800'lerin başına götürür.",
+      "whenEaten": "2026 haberine göre Kurban Bayramı'nda ve gurbetçi sezonunda çok aranır.",
+      "variants": "Bir tarifte ortasına sucuk, biber ve yumurta konur, kaşarla fırınlanır.",
+      "howToFind": "Devrek'te 1912'ye uzanan bir fırında meşe ateşinde çıkar; kargoyla da gönderilir.",
       "sources": [
         "Gazete Vatan",
         "Yeni Birlik Gazetesi",
         "Habertürk",
-        "Haberler.com"
+        "Haberler.com",
+        "Haber Kenti",
+        "Batı Karadeniz Kalkınma Ajansı"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -440,11 +636,26 @@
       "category": "corba",
       "registered": false,
       "registrationType": null,
+      "hook": "Bir tarifte sütlü çorbanın üstüne kızılcık ekşisi gezdirilir.",
+      "priority": "vakit-varsa",
       "description": "Un az suyla ovularak küçük topaklar yapılır, süt ve suyla pişirilip isteğe göre naneyle tatlandırılır. Ana yemek kadar doyurucudur, çoğunlukla akşamları içilir; başka yörelerde ovmaç ya da oğmaç diye bilinir.",
+      "ingredients": [
+        "Un",
+        "Süt",
+        "Su",
+        "Nane"
+      ],
+      "origin": "Alaplı'da yapılan çorbalar arasında sayılır.",
+      "whenEaten": "Genellikle akşam yemeğinde, özellikle soğuk günlerde içilir; özel günlerde de sofraya gelir.",
+      "howEaten": "Akşam sofrasında yemeğe bu çorbayla başlanır.",
+      "variants": "İnce bulgurlu tarifinde üstüne kuru nane, tereyağı ve kiren ekşisi eklenir.",
+      "howToFind": "2024 tarihli bir gezi yazısına göre yöresel yemek yapan lokantalarda bulunur.",
       "sources": [
         "yemek.com",
         "tatilbudur",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Batı Karadeniz Kalkınma Ajansı",
+        "DergiPark (akademik makale)"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -454,15 +665,73 @@
       "category": "yemek",
       "registered": false,
       "registrationType": null,
+      "hook": "Unutulmaya yüz tutan yemekler arasında sayılır; menüde görülürse denenebilir.",
+      "priority": "vakit-varsa",
       "description": "Yazın toplanan taze fasulyeler kabuklarıyla kurutulup kışa saklanır, sonra mısır taneleriyle birlikte pişirilir. Zonguldak mutfağında yıl boyu yenen bir yemektir.",
+      "ingredients": [
+        "Kurutulmuş kabuklu fasulye",
+        "Mısır"
+      ],
+      "origin": "2025 tarihli bir araştırma, yemeğini ve pilavını artık yapılmayan ya da unutulmaya yüz tutmuş yemekler arasında sayar.",
+      "whenEaten": "Bir gezi yazısı öğle yemeği için önerir.",
+      "variants": "Mısırsız yapanlar da vardır; pilavı da bilinir.",
+      "howToFind": "2024 tarihli bir gezi yazısına göre yöresel yemek yapan lokantalarda bulunur.",
       "sources": [
         "yemek.com",
         "tatilbudur",
         "enuygun",
-        "goturkiye.com"
+        "goturkiye.com",
+        "DergiPark (akademik makale)"
       ],
       "verifiedOn": "2026-12-14"
     }
   ],
-  "venues": []
+  "venues": [],
+  "buys": [
+    {
+      "id": "67-devrek-bastonu",
+      "name": "Devrek Bastonu",
+      "kind": "el-sanati",
+      "hook": "Bir ustanın atölyesinde en çok yılan işlemeli olanı yapılır.",
+      "description": "Kızılcık dalı kışın kesilir, en az bir yıl kurutulur, tornadan geçer. Sapı genellikle ayrı bir sert ağaçtan, çoğu kez hayvan figürlü olarak elle oyulur. Birleştirilen bastonun yüzeyi kabartma ve tel kakmayla süslenip verniklenir.",
+      "registration": {
+        "no": 71,
+        "date": "2005-08-02",
+        "group": "Halılar, kilimler ve dokumalar dışında kalan el sanatı ürünleri"
+      },
+      "whereToBuy": [
+        {
+          "name": "Devrek Bastoncular Çarşısı",
+          "kind": "carsi-pazar",
+          "district": "Devrek",
+          "note": "Çarşıda yapımı da izlenebilir; fiyat malzeme, işçilik ve motife göre değişir."
+        }
+      ],
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Gazete Vatan"
+      ],
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "67-elpek-bezi",
+      "name": "Elpek Bezi",
+      "kind": "el-sanati",
+      "hook": "Ereğli'de keten dokumacılığının uzun geçmişini bugüne taşır.",
+      "description": "Çözgüsü pamuk, atkısı keten olan bu dokuma, kayın ağacından kamçılı tezgâhlarda bezayağı tekniğiyle yapılır; eni 35-50 cm'dir. Masa örtüsü, şal ve perde olarak kullanılır.",
+      "registration": {
+        "no": 1773,
+        "date": "2025-09-08",
+        "holder": "Karadeniz Ereğli Ticaret ve Sanayi Odası",
+        "area": "Zonguldak ili Ereğli ilçesi.",
+        "group": "Dokumalar"
+      },
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "TRT Haber (AA)"
+      ],
+      "verifiedOn": "2026-12-25"
+    }
+  ]
 }
