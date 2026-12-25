@@ -709,10 +709,14 @@ describe('60’ar çizim', () => {
   });
 
   it('eklenen ilk satır yeni bir grubun ilk satırı olsa da odağı alır', async () => {
-    const results = sortResults(expected('köfte'), 'relevance', null);
-    const byName = results.filter(({ match }) => match?.tier === 1).length;
-    expect(byName).toBeLessThan(ROW_STEP);
-    open({ query: 'köfte' });
+    // Adında geçenleri ilk çizime sığan, bütün sonuçları sığmayan ilk sözcük; atlas büyüyünce sıradakine geçilir.
+    const resultsOf = (query: string) => sortResults(expected(query), 'relevance', null);
+    const byName = (query: string) => resultsOf(query).filter(({ match }) => match?.tier === 1).length;
+    const query = ['köfte', 'kebap', 'peynir', 'tereyağı', 'cevizli'].find((word) => byName(word) < ROW_STEP && resultsOf(word).length > ROW_STEP) ?? '';
+    const results = resultsOf(query);
+    expect(byName(query)).toBeLessThan(ROW_STEP);
+    expect(results.length).toBeGreaterThan(ROW_STEP);
+    open({ query });
     await tap(showMore(results.length, ROW_STEP));
     expect(page.activeElement.attributes.get('href')).toContain(results[ROW_STEP].hit.record.id);
   });

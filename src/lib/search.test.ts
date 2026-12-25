@@ -181,7 +181,9 @@ describe('kayıt araması', () => {
     const harputUnmarkedPlaces = names(searchByName('harput', filters({ kind: 'yer', status: 'unmarked', province: 23 }), journal));
     expect(harputUnmarkedPlaces).toContain('Harput Ulu Camii');
     expect(harputUnmarkedPlaces).not.toContain('Harput Kalesi');
-    expect(searchByName('kofte', filters({ kind: 'yer' }), EMPTY_JOURNAL)).toEqual([]);
+    expect(searchByName('kofte', filters({ kind: 'yer' }), EMPTY_JOURNAL, ELAZIG_ONLY)).toEqual([]);
+    // Bütün atlasta da yalnızca yer gelir: adında bu sözcük geçen bir yer eklenebilir, lezzetler süzülür.
+    expect(searchByName('kofte', filters({ kind: 'yer' }), EMPTY_JOURNAL).filter(({ type }) => type !== 'yer')).toEqual([]);
     expect(names(searchByName('kofte', filters({ status: 'marked' }), journal))).toEqual(['Harput Köftesi']);
   });
 
