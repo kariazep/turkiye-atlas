@@ -1,8 +1,10 @@
 {
   "schemaVersion": 2,
   "province": 15,
-  "updatedOn": "2026-12-24",
-  "contentLevel": 1,
+  "updatedOn": "2026-12-25",
+  "contentLevel": 2,
+  "tagline": "Salda Gölü, Sagalassos ve Kibyra antik kentleri, Burdur şişi ve ceviz ezmesiyle bilinir.",
+  "intro": "Burdur'da göller, antik kentler ve Selçuklu hanları aynı gezide görülür. Yeşilova'da Salda'nın beyaz kıyısı, Ağlasun'da Sagalassos, Gölhisar'da Kibyra, Bucak'ta Kremna ile İncir ve Susuz hanları vardır. Kentteki müzede Kremna'dan gelen heykeller sergilenir; Ulu Cami ile iki eski konak da gezilir. Haziran sonunda Akçaköy'de lavanta açar. Sofrada Burdur şişi, Gölhisar kavurması ve gazel böreği, tatlıda ceviz ezmesi ve haşhaş helvası, kışın Bucak salebi yer alır.",
   "whenToGo": "Mayıs, haziran, eylül ve ekim gezmek için ılımandır. Temmuz ve ağustos sıcak geçer.",
   "bestMonths": [
     5,
@@ -18,6 +20,8 @@
       "kind": "gol",
       "lat": 37.54756,
       "lon": 29.68252,
+      "hook": "Halk Plajı'nda belirli şeritten suya girilir; araç otoparkta kalır, ringle geçilir.",
+      "priority": "mutlaka",
       "why": "Burdur'a yaklaşık 50 km uzaklıktaki, 190 metreyi aşan derinliğiyle ülkenin en derin göllerinden biri; beyaz kumsalı hidromanyezitten oluşur. NASA 2021'de kıyı kayaçlarını Mars'taki Jezero kraterine benzetti. Beyaz Adalar kesiminde göle girmek yasak.",
       "ids": {
         "osm": "way/852912181",
@@ -28,7 +32,8 @@
         "NTV",
         "goturkiye.com",
         "OpenStreetMap",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "yolcu360"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -39,6 +44,8 @@
       "kind": "tarihi-alan",
       "lat": 37.67529,
       "lon": 30.51847,
+      "hook": "Antik çeşmesinden bugün de eski kaynağının suyu akar.",
+      "priority": "mutlaka",
       "why": "Ağlasun'un 7 km yukarısında, 1.400-1.700 metre arasındaki teraslara kurulu Pisidya kenti. Antoninler Çeşmesi, tiyatro ve agoralarıyla bilinir; 7. yüzyıldaki depremden sonra terk edildi. 1990'dan beri kazılıyor, UNESCO geçici listesinde.",
       "fee": "ucretli",
       "museumCard": true,
@@ -53,7 +60,8 @@
         "OpenStreetMap",
         "Wikidata",
         "YouTube: Alp Yollarda",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "DHA"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -64,6 +72,8 @@
       "kind": "magara",
       "lat": 37.65974,
       "lon": 30.37578,
+      "hook": "İçerisi yaz kış 14 derece dolayındadır.",
+      "priority": "vakit-varsa",
       "why": "Burdur'un yaklaşık 13 km güneydoğusunda, 1960'larda ülkede turizme açılan ilk mağara. Gezilen bölüm 500 metreyi aşar; sarkıt ve dikitlerin arasında yeraltı suyuyla beslenen dokuz göl vardır. Kuyular yüzünden bazı göller bir dönem kurudu.",
       "ids": {
         "osm": "node/294002736",
@@ -73,7 +83,9 @@
         "Wikipedia (en)",
         "CNN Türk",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "yolcu360",
+        "TRT Haber"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -84,6 +96,8 @@
       "kind": "tarihi-alan",
       "lat": 37.15961,
       "lon": 29.49158,
+      "hook": "Yuvarlak çeşmesi, 168'i özgün 192 parçayla yeniden kuruldu; suyu akıyor.",
+      "priority": "mutlaka",
       "why": "Gölhisar yakınındaki antik kentin çoğu yapısı MS 23 depreminden sonra yeniden kuruldu. Gladyatör oyunlarının yapıldığı stadyum ve odeonun orkestrasındaki opus sectile Medusa mozaiği öne çıkar; mozaik kışın koruma için örtülür, baharda açılır.",
       "fee": "ucretli",
       "museumCard": true,
@@ -98,7 +112,8 @@
         "OpenStreetMap",
         "Wikidata",
         "YouTube: Alp Yollarda",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "DHA"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -109,6 +124,8 @@
       "kind": "gol",
       "lat": 37.72179,
       "lon": 30.15969,
+      "hook": "Kışın donmaz; kıyısındaki yürüyüş yolundan su kuşları ve gün batımı izlenir.",
+      "priority": "vakit-varsa",
       "why": "Şehrin batısındaki tektonik kökenli, tuzlu ve alkali göl; nesli tehlikedeki dikkuyruk ördeğinin önemli kışlama alanı olduğu için Ramsar alanıdır. Su seviyesi 1971'den 2025'e yaklaşık 20 metre düştü, yüzeyinin üçte biri kadarı kayboldu.",
       "ids": {
         "osm": "relation/395698",
@@ -118,7 +135,8 @@
         "Wikipedia (en)",
         "haberler.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "yolcu360"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -129,6 +147,8 @@
       "kind": "muze",
       "lat": 37.71956,
       "lon": 30.286,
+      "hook": "Dans Eden Kızlar frizi ve Kremna'dan gelen dokuz mermer heykel alt kattadır.",
+      "priority": "vakit-varsa",
       "why": "Sagalassos'tan çıkan Hadrian ve Marcus Aurelius'un dev heykel parçaları, Kibyra ve Kremna buluntuları ile yaklaşık MÖ 6500'e tarihlenen Hacılar Höyüğü çanak çömlekleri burada. 2006'da yeni binasına taşındı, 2008'de Avrupa Müze Forumu'ndan ödül aldı.",
       "fee": "ucretli",
       "museumCard": true,
@@ -151,6 +171,8 @@
       "kind": "muze",
       "lat": 37.71411,
       "lon": 30.28123,
+      "hook": "Fosiller, Göller Yöresi'nde dört dönem süren bilimsel bir kazıdan gelir.",
+      "priority": "vakit-varsa",
       "why": "19. yüzyıldan kalma Kavaklı Rum Kilisesi onarılarak müzeye dönüştürüldü. Kemer'in Elmacık köyünde 2006-2009 kazılarında çıkan, milyonlarca yıllık mastodon, gergedan ve at fosilleri ile metreyi aşan mastodon dişleri sergilenir. Gitmeden açık mı bakılmalı.",
       "fee": "ucretli",
       "museumCard": true,
@@ -165,7 +187,8 @@
         "OpenStreetMap",
         "Wikidata",
         "YouTube: Alp Yollarda",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Türkiye Müzeleri (turkishmuseums.com)"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -176,6 +199,8 @@
       "kind": "cami",
       "lat": 37.71738,
       "lon": 30.28648,
+      "hook": "Yüksek bir tepededir; geniş avlusundan şehir yukarıdan izlenir.",
+      "priority": "vakit-varsa",
       "why": "Hamitoğulları'ndan Feleküddin Dündar Bey'in 1300'de yaptırdığı cami, eski çarşının (Yukarı Pazar) merkezindedir. 1914 depreminde yıkılıp yeniden yapıldı; düz damı ve ahşap ağırlıklı iç mekânıyla Osmanlı öncesi bir plan taşır. Saat kulesi hemen yanındadır.",
       "ids": {
         "osm": "way/302373548",
@@ -199,12 +224,15 @@
       "kind": "tarihi-alan",
       "lat": 37.71699,
       "lon": 30.28879,
+      "hook": "İçinde halı dokunur, çalgı yapılır.",
+      "priority": "vakit-varsa",
       "why": "Alt katı kesme taş, üst katı ahşap ve kerpiç iki katlı Osmanlı konağı; 17-18. yüzyıla tarihlenir. Baş odasındaki kalem işi tavan ve duvar bezemeleri, alçı pencereleri görülmeye değer; bugün etnografya müzesi olarak kullanılıyor.",
       "sources": [
         "Atatürk Kültür Merkezi (Serkan Kılıç makalesi)",
         "yolcu360",
         "goturkiye.com",
-        "Wikidata"
+        "Wikidata",
+        "Burdur Mehmet Akif Ersoy Üniversitesi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -215,6 +243,8 @@
       "kind": "tarihi-alan",
       "lat": 37.71491,
       "lon": 30.28752,
+      "hook": "Alt katında ahır ve depolar, üst katında günlük yaşam odaları vardır.",
+      "priority": "vakit-varsa",
       "why": "17. yüzyıldan kalma iki katlı konak, büyük ve süslü baş odası yüzünden Koca Oda diye de anılır. Ahşap tavan işçiliği ve kalem işleri korunarak onarıldı; içinde sergi ve tematik odalar bulunur.",
       "sources": [
         "Küre Ansiklopedi",
@@ -231,6 +261,8 @@
       "kind": "tarihi-alan",
       "lat": 37.37847,
       "lon": 30.54043,
+      "hook": "Salonunu on altı kare ayak taşır; taç kapısında yedi sıra mukarnas vardır.",
+      "priority": "vakit-varsa",
       "why": "Antalya-Burdur yolu üzerindeki Susuz köyünde, 1240'larda II. Gıyaseddin Keyhüsrev döneminde yapıldığı düşünülen Selçuklu kervansarayı. Taç kapısındaki karşılıklı ejderha, melek ve aslan kabartmaları ile ortasındaki kubbeli kapalı salonu ilgi çeker.",
       "ids": {
         "osm": "way/177523130",
@@ -254,6 +286,8 @@
       "kind": "tarihi-alan",
       "lat": 37.47875,
       "lon": 30.53331,
+      "hook": "Kapısının iki yanında, sırtında ışınlı güneş taşıyan birer aslan kabartması vardır.",
+      "priority": "vakit-varsa",
       "why": "Kitabesine göre 1238-1239'da II. Gıyaseddin Keyhüsrev adına yapılan Selçuklu kervansarayı; Susuz Han'a yaklaşık 11 km. Açık avlusu yıllarca selin getirdiği toprağın altında kaldı, 1992-2000 kazılarıyla ortaya çıkarıldı.",
       "sources": [
         "Ancient History Sites",
@@ -261,7 +295,8 @@
         "goturkiye.com",
         "OpenStreetMap",
         "Wikidata",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Art of Wayfaring"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -272,6 +307,8 @@
       "kind": "tarihi-alan",
       "lat": 37.49859,
       "lon": 30.68946,
+      "hook": "Kenarından Karacaören Barajı görünür; 230 metrelik sütunlu caddesinde dükkânlar bulundu.",
+      "priority": "meraklisina",
       "why": "Bucak'a yaklaşık 10 km uzaklıktaki Çamlık köyünün üstünde, Aksu vadisine bakan sarp bir tepedeki Roma kolonisi. Forum, bazilika, kütüphane ve anıtsal çeşme kalıntıları görülür; 276'da haydut Lydius'un kuşatmasıyla anılır.",
       "fee": "ucretsiz",
       "ids": {
@@ -284,7 +321,9 @@
         "goturkiye.com",
         "OpenStreetMap",
         "Wikidata",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "yolcu360",
+        "Ekonomi Gazetesi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -295,7 +334,13 @@
       "kind": "doga",
       "lat": 37.70563,
       "lon": 29.87914,
+      "hook": "Burdur Gölü'nü korumak için 2010-2011'de başlayan susuz tarımın tarlalarıdır.",
+      "priority": "vakit-varsa",
       "why": "Burdur Gölü kıyısındaki Akçaköy ve Karakent'te, Lisinia doğa projesinin yaklaşık 1.500 dekarlık lavanta tarlaları. Çiçeklenme genellikle haziran sonu ile temmuz başında; köylülerin ürettiği lavanta yağı, sabun ve bal satılır.",
+      "bestMonths": [
+        6,
+        7
+      ],
       "ids": {
         "osm": "node/5730660523"
       },
@@ -315,12 +360,22 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Şişçi ustalarının başka yemek pişirmediği anlatılır.",
+      "priority": "mutlaka",
       "description": "Yalnızca kıyma ve tuzla yoğrulan, baharat ve soğan katılmayan köfte; ince şişlere dizilip mangalda dışı kızarık içi sulu pişirilir. İnce yumuşak pideyle, közlenmiş biberle sunulur; ardından kaymaklı kadayıf yenir.",
+      "ingredients": [
+        "Yağlı kaburga kıyması",
+        "Tuz"
+      ],
+      "origin": "Geçmişinin 19. yüzyılın başına uzandığı yazılır. İlk dönemde kekikle beslenen dağ keçisinin etiyle yapıldığı, sonra dana etine geçildiği anlatılır.",
+      "howEaten": "Yanına isteğe göre limon, acı biber turşusu ve közlenmiş domates konur; piyaz çoğu kez ayrı istenir.",
+      "variants": "But etinden yapılırsa harca kuyruk yağı eklenir.",
       "registration": {
         "no": 155,
         "date": "2012-03-20",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Merkezde, Yeni Sanayi Sitesi'ndeki şişçilerde yenir; bir gezi yazısı, şişin bir şişçide 16.00'dan sonra bitebildiğini yazar.",
       "sources": [
         "Küre Ansiklopedi",
         "Türkiye Gazetesi",
@@ -328,7 +383,8 @@
         "yemek.com",
         "goturkiye.com",
         "YouTube: Alp Yollarda",
-        "Türk Patent Coğrafi İşaretler Portalı"
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "bizevdeyokuz"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -338,19 +394,37 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Yağ eklenmez; Burdurlular il dışına giderken hediye götürür.",
+      "priority": "mutlaka",
       "description": "Dövülmüş ceviz ve irmiğin şekerli şerbetle karıştırılıp pişirilmeden tepsiye bastırıldığı, pudra şekerine bulanıp baklava biçiminde kesilen tatlı; kesildikten sonra en az bir gün dinlendirilir.",
+      "ingredients": [
+        "Dövülmüş ceviz",
+        "İrmik",
+        "Toz şeker",
+        "Su",
+        "Pudra şekeri"
+      ],
+      "howEaten": "Baklava dilimi parçalar hâlinde sunulur; kuru yerde, hava almayan kapta saklanır.",
       "registration": {
         "no": 117,
         "date": "2009-10-13",
         "group": "Çikolata, şekerleme ve türevi ürünler"
       },
+      "whereToBuy": [
+        {
+          "name": "Süreyya Ceviz Ezmesi",
+          "kind": "satis-yeri",
+          "note": "2017 haberine göre Burdur'da ve internetten satar; gitmeden bakılmalı."
+        }
+      ],
       "sources": [
         "Küre Ansiklopedi",
         "Türkiye Gazetesi",
         "yemek.com",
         "Wikivoyage",
         "goturkiye.com",
-        "Türk Patent Coğrafi İşaretler Portalı"
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Daily Sabah"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -360,19 +434,32 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Yalnızca sarı haşhaşla yapılır; ağızda keskin bir pekmez tadı bırakır.",
+      "priority": "vakit-varsa",
       "description": "Kavrulmuş sarı haşhaş tohumu, odun ateşinde koyulaştırılmış üzüm pekmezi, iri ceviz ve az miktarda unla yapılan helva; soğutulup ezilerek kalıplanır, küp ya da dilim hâlinde kesilir.",
+      "ingredients": [
+        "Üzüm pekmezi",
+        "Çiğ ceviz içi",
+        "Sarı haşhaş tohumu",
+        "Buğday unu"
+      ],
+      "origin": "Eskiden haşhaş taş dibekte ya da taş üstünde ezilip üzüm pekmeziyle karıştırılırdı; bugünkü tarif pişirme denemeleriyle zamanla oluştu.",
+      "variants": "Küp, silindir ya da baklava dilimi kesilir; susama ya da kavrulmuş kenevir tohumuna bulanabilir.",
       "registration": {
         "no": 1450,
         "date": "2023-08-15",
+        "holder": "Burdur Ticaret Borsası",
+        "area": "Burdur ili.",
         "group": "Çikolata, şekerleme ve türevi ürünler"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "Türkiye Gazetesi",
         "goturkiye.com"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "15-burdur-kabak-helvasi",
@@ -380,16 +467,30 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Kabak önce tırnakla sınanır; kabuğuna tırnak batmıyorsa helvaya girmez.",
+      "priority": "vakit-varsa",
       "description": "Rendelenen beyaz kabağın su katılmadan kendi suyunda uzun süre pişirilip pudra şekeriyle koyulaştırıldığı, sonunda limon suyu ve tahin eklenen helva; soğuyunca dilimlenir.",
+      "ingredients": [
+        "Sakız kabağı",
+        "Toz beyaz şeker",
+        "Limon suyu ya da limon tuzu",
+        "Badem içi"
+      ],
+      "origin": "Yörede “uzun, tatlı köy kabağı” denen yazlık sakız kabağından yapılır; tescil belgesi geçmişinin eskiye dayandığını yazar.",
+      "variants": "Bademi çiğ bırakılır ya da hafifçe kavrulur; sarı kabakla yapılan tarifi de vardır.",
       "registration": {
         "no": 1279,
         "date": "2022-12-08",
+        "holder": "Burdur Belediyesi",
+        "area": "Burdur ili.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "goturkiye.com"
+        "goturkiye.com",
+        "yemek.com"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -399,12 +500,24 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Etle iç yağı eşit ölçüde girer; ocak ardıç odunuyla yakılır, meşeyle güçlendirilir.",
+      "priority": "vakit-varsa",
       "description": "İnce yaprak gibi dilimlenen dana but eti, kızgın sacda küçükbaş iç yağı ve tuzla yaklaşık 7 saniye çevrilir. Domates, soğan ve biberle sıcak servis edilir; ilçede yarım yüzyılı aşkın geçmişi var.",
+      "ingredients": [
+        "Dana but",
+        "Küçükbaş iç yağı",
+        "Tuz"
+      ],
+      "howEaten": "Metal tabakta domates, soğan, yeşil biber ve somun ekmekle sunulur.",
+      "variants": "Odun ateşi yerine tüplü ocakta da pişirilebilir.",
       "registration": {
         "no": 1309,
         "date": "2023-01-09",
+        "holder": "Gölhisar Belediyesi",
+        "area": "Burdur ili Gölhisar ilçesi.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Gölhisar'da yenir; Ekim 2025 tarihli bir haber kırk yıllık bir ustayı anlatır ama işletmenin adını vermez.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -420,16 +533,32 @@
       "category": "icecek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Kurumuş yumru çok serttir; önce kırıcıdan, sonra taş değirmenden geçer.",
+      "priority": "vakit-varsa",
       "description": "Toroslarda mayıs-haziranda toplanan yabani orkide yumrularının haşlanıp aylarca güneşte kurutulduktan sonra taş değirmende öğütülmesiyle elde edilen toz; sütle kaynatılıp kış içeceği yapılır, dondurmaya da katılır.",
+      "ingredients": [
+        "Salep yumrusu tozu",
+        "Yağlı inek sütü",
+        "Toz şeker",
+        "Tarçın (isteğe bağlı)"
+      ],
+      "origin": "Tescil belgesi ürünün geçmişinin eskiye dayandığını yazar. Bucak'ta salep satan bir tüccar, eskiden onu daha çok dondurmacıların tanıdığını anlatır.",
+      "whenEaten": "Kışın içilir.",
+      "howEaten": "Sütte 15-20 dakika kaynatılıp koyulaştırılır; sade ya da üstüne tarçın serpilerek içilir.",
       "registration": {
         "no": 845,
         "date": "2021-08-10",
+        "holder": "Bucak Ticaret ve Sanayi Odası, Bucak Belediyesi ve Bucak Kaymakamlığı",
+        "area": "Burdur ili Bucak ilçesi.",
         "group": "Diğer ürünler"
       },
+      "howToFind": "Bucak'ta bir tüccar 2021'de, internetten gelen 100 gramın üstündeki siparişleri ülkenin her yerine yolladığını söyledi.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "CNN Türk"
+        "CNN Türk",
+        "memurlar.net",
+        "Mynet"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -439,12 +568,24 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Çekirdeği dişe çok az takılır; ağacı aşı istemez, çelikle çoğalır.",
+      "priority": "vakit-varsa",
       "description": "Bucak'ın Kocaaliler çevresinde 300-700 metre yükseltide, çoğunlukla tarla sınırlarında yetişen yerel incir çeşidi; temmuz sonundan eylül ortasına kadar toplanır, taze ve kuru tüketilir.",
+      "origin": "Eskiden tarla sınırına dikilen ağaç, ince kabuğu ve aromasıyla pazarda tanınınca bahçelerde de yetiştirildi. Tescil belgesi 2010 verisiyle 570 üretici sayar.",
+      "whenEaten": "Taze meyve 25 Temmuz-15 Eylül arasında olgunlaşır; ağustos ve eylülde kurutulur.",
+      "months": [
+        7,
+        8,
+        9
+      ],
       "registration": {
         "no": 370,
         "date": "2018-07-30",
+        "holder": "Bucak Belediye Başkanlığı ile Tarım ve Orman Bakanlığı Bucak İlçe Müdürlüğü",
+        "area": "Bucak ilçesinin doğusu: merkezi Kocaaliler olmak üzere Çamlık ve çevredeki köyler.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -457,12 +598,23 @@
       "category": "kiler",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Tohum başları sarıdan kahverengiye dönünce biçerdöverle toplanır.",
+      "priority": "meraklisina",
       "description": "Karamanlı ilçesinin nemli ve mineralce zengin topraklarında yetiştirilen kişnişin kurutulmuş olgun tohumu; uçucu yağ ve linalol oranının yüksekliğiyle bilinir, kuru baharat olarak satılır.",
+      "origin": "İlkbaharda, sürülmüş toprağa geleneksel yöntemle, elle saçılarak ekilir.",
+      "whenEaten": "Hasadı temmuz ortasından ağustos sonuna kadar sürer.",
+      "months": [
+        7,
+        8
+      ],
       "registration": {
         "no": 548,
         "date": "2020-09-28",
+        "holder": "Karamanlı Belediyesi",
+        "area": "Burdur ili Karamanlı ilçesi.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -475,7 +627,18 @@
       "category": "yemek",
       "registered": false,
       "registrationType": null,
+      "hook": "Hamuruna nişasta da girer; fırında ya da odun ateşinde pişer.",
+      "priority": "vakit-varsa",
       "description": "İnce açılmış yufka katları arasına soğan, patates ve maydanozlu iç konup tepside pişirilen börek; bazı ilçelerde içine kıyma da katılır. Sıcak yenir, fırın ve börekçilerde bulunur.",
+      "ingredients": [
+        "Un, nişasta",
+        "Soğan",
+        "Patates",
+        "Maydanoz",
+        "Kıyma (bazı tariflerde)"
+      ],
+      "variants": "Adı kazel böreği diye de geçer.",
+      "howToFind": "Mayıs 2024 tarihli bir gezi yazısına göre fırın ve pastanelerde bulunur.",
       "sources": [
         "yemek.com",
         "tatilbudur",
@@ -493,6 +656,8 @@
       "address": "Aydınlıkevler Mahallesi, Yeni Sanayi Sitesi 6. Sokak No:27",
       "lat": 37.7457,
       "lon": 30.31222,
+      "role": "yeme-icme",
+      "hook": "Arka bahçesinde de oturulur; pazar günleri kapalıdır.",
       "foods": [
         "15-burdur-sis"
       ],
@@ -505,7 +670,47 @@
         "bizevdeyokuz",
         "OpenStreetMap"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
+    }
+  ],
+  "buys": [
+    {
+      "id": "15-ibecik-bezi",
+      "name": "İbecik Bezi",
+      "kind": "el-sanati",
+      "hook": "Desen ipliği mekikle değil elle geçirilir; motiflerine “yanış” denir.",
+      "description": "Gölhisar'ın İbecik köyünde, cevizden yapılmış iki çerçeveli pedallı tezgâhlarda, çoğunlukla pamuk ipliğiyle dokunan bez. Motifler kumaşın kısa kenarında şerit yapar. Başörtüsü, şal, elbise, masa örtüsü ve perde yapımında kullanılır.",
+      "registration": {
+        "no": 1441,
+        "date": "2023-08-07",
+        "holder": "Gölhisar Belediyesi",
+        "area": "Burdur ili Gölhisar ilçesi İbecik köyü.",
+        "group": "Dokumalar"
+      },
+      "sources": [
+        "Küre Ansiklopedi",
+        "Türk Patent Coğrafi İşaretler Portalı"
+      ],
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "15-kozagac-ikitelli-curasi",
+      "name": "Kozağaç İkitelli Curası",
+      "kind": "el-sanati",
+      "hook": "Kozağaç ve çevresinde yaşayan Yörüklerin çaldığı sazdır.",
+      "description": "Çavdır'ın Kozağaç köyünde kızılardıç ve dut ağacından yapılan, mızrapla çalınan 11 perdeli küçük halk sazı. Dört teli vardır; adı, boş tellerden iki ses duyulmasından gelir. Teknesi armudi, oval, yağmur damlası ya da balta biçimindedir; gomalakla cilalanır.",
+      "registration": {
+        "no": 1392,
+        "date": "2023-06-21",
+        "holder": "Kozağaç Sosyal Yardımlaşma ve Dayanışma Derneği",
+        "area": "Burdur ili Çavdır ilçesi Kozağaç köyü.",
+        "group": "Halılar, kilimler ve dokumalar dışında kalan el sanatı ürünleri"
+      },
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "YÖK Açık Bilim (Teke Yöresi Müzik Kültüründe İki Telli Kozağaç Curası)"
+      ],
+      "verifiedOn": "2026-12-25"
     }
   ]
 }
