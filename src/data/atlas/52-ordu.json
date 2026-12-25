@@ -2,7 +2,9 @@
   "schemaVersion": 2,
   "province": 52,
   "updatedOn": "2026-12-25",
-  "contentLevel": 1,
+  "contentLevel": 2,
+  "tagline": "Fındığı, pidesi ve tostuyla, tepelerdeki kaleleri ve yüksek yaylalarıyla bilinir.",
+  "intro": "Ordu, Karadeniz kıyısından güneyde 2.000 metreye yaklaşan yaylalara uzanır. Kent merkezinin üstündeki Boztepe'ye teleferik kurulmuştur; kıyıda Yason Burnu, tepelerde Kurul ve Ünye kaleleri yer alır. İçeride Ulugöl ve Gaga Gölü, menderesleriyle Perşembe Yaylası ve kayak merkeziyle Çambaşı vardır. Sofrada taş fırın pidesi, dikdörtgen ekmekli tost, karalahana çorbası ile galdirik ve sakarca gibi yabani otlar öne çıkar; Çakıldak fındığı ve Akkuş fasulyesi tescillidir.",
   "whenToGo": "Hava haziran başından ekim sonuna kadar gezmek için ılımandır. Ekimde sık sık yağmur yağar.",
   "bestMonths": [
     6,
@@ -19,6 +21,8 @@
       "kind": "seyir",
       "lat": 40.9915,
       "lon": 37.85923,
+      "hook": "Teleferikle çıkanlar tepede dağ kızağına da biner.",
+      "priority": "mutlaka",
       "why": "Kentin hemen üstündeki yaklaşık 500 metrelik tepeye 2012'de açılan 2,35 km'lik teleferikle ya da karayoluyla çıkılır. Şehri ve kıyıyı tepeden gösteren seyir alanı, yöresel ürün tezgâhları ve yamaç paraşütü kalkış noktasıyla bilinir.",
       "ids": {
         "osm": "node/5332999824"
@@ -28,7 +32,8 @@
         "memurlar.net",
         "goturkiye.com",
         "OpenStreetMap",
-        "YouTube: Oğuz Yenihayat"
+        "YouTube: Oğuz Yenihayat",
+        "Para Dergisi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -39,6 +44,8 @@
       "kind": "muze",
       "lat": 40.98289,
       "lon": 37.87517,
+      "hook": "Taşı Ünye'den, ahşabı Romanya'dan gelir; sofa tavanı yağlı boya desenlidir.",
+      "priority": "vakit-varsa",
       "why": "Tüccar Paşaoğlu Hüseyin Efendi'nin 1896'da yaptırdığı üç katlı taş ve ahşap konak 1987'den beri etnografya müzesidir. Üst katta 19. yüzyıl ev odaları canlandırılır, alt katta yöresel giysi, takı ve silahlar sergilenir.",
       "fee": "ucretsiz",
       "sources": [
@@ -58,6 +65,8 @@
       "kind": "kilise",
       "lat": 40.99196,
       "lon": 37.87519,
+      "hook": "Kıyıdaki yapı bir dönem cezaeviydi, sonra kültür merkezi oldu.",
+      "priority": "vakit-varsa",
       "why": "Ortodoks Rumların 1853'te deniz kıyısında yaptığı kilise 1937-1977 arasında cezaevi olarak kullanıldı. Bakanlığın onarımından sonra 2000'de kültür merkezi olarak açıldı; sergi ve konser gibi etkinliklere ev sahipliği yapıyor.",
       "ids": {
         "osm": "way/421947936",
@@ -79,6 +88,8 @@
       "kind": "kale",
       "lat": 40.90229,
       "lon": 37.91588,
+      "hook": "Ekim 2026'da kazı sürüyordu; tepe yürüyüş yollarıyla gezilir.",
+      "priority": "vakit-varsa",
       "why": "Kente yaklaşık 13 km uzaklıktaki tepe kalesi VI. Mithridates dönemine tarihlenir. 2010'da başlayan kazılarda yaklaşık 2.100 yıllık, oturur biçimde mermer bir Kibele heykeli ve binlerce eser bulundu; çevresinde yürüyüş yolları ve seyir terasları var. Gitmeden açık mı bakılmalı.",
       "ids": {
         "osm": "way/242182072"
@@ -88,7 +99,8 @@
         "Milliyet",
         "Habertürk",
         "goturkiye.com",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Gazete Vatan"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -99,6 +111,8 @@
       "kind": "tarihi-alan",
       "lat": 41.13523,
       "lon": 37.68256,
+      "hook": "Kışın da ziyaretçi çeker; balık tutulur, kamp yapılır, düğün fotoğrafı çekilir.",
+      "priority": "mutlaka",
       "why": "Adını Argonotların önderi Yason'dan alan burun, eski çağda denizcileri koruduğuna inanılan bir tapınağın yeri sayılır. Deniz fenerinin yanındaki 1868-1869 tarihli Rum kilisesi onarılıp ziyarete açıldı; alan arkeolojik ve doğal sit.",
       "ids": {
         "osm": "node/5329589607"
@@ -110,7 +124,8 @@
         "CNN Türk",
         "goturkiye.com",
         "OpenStreetMap",
-        "YouTube: Oğuz Yenihayat"
+        "YouTube: Oğuz Yenihayat",
+        "Karar"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -121,6 +136,8 @@
       "kind": "kayak",
       "lat": 40.62693,
       "lon": 37.96297,
+      "hook": "650 dönümlük merkezde kayak, snowboard ve kızak yapılır.",
+      "priority": "vakit-varsa",
       "why": "Ordu merkezine yaklaşık 54 km uzaklıkta, 1.850-2.000 metre yükseltideki yayla; 2017'de açılan kayak merkezi denize en yakın kayak merkezlerinden biri olarak tanıtılır. Yazın yayla gezisi ve yaz kızağı, kışın kayak ve kızak için gidilir.",
       "ids": {
         "osm": "node/12670836511"
@@ -143,6 +160,8 @@
       "kind": "kale",
       "lat": 41.09713,
       "lon": 37.24013,
+      "hook": "2025'te yeniden açıldığında 14 günde 35 bin kişi gezdi.",
+      "priority": "vakit-varsa",
       "why": "Ünye-Niksar yolu üzerinde yaklaşık 300 metrelik kayalık tepedeki kalenin Pontus Kralı II. Mithridates dönemine uzandığı kabul edilir. Girişteki kaya mezarı ve 2025'teki onarımdan sonra raylı vagonla gezilen 234 metrelik eğimli tünel görülür.",
       "ids": {
         "osm": "node/5765684754"
@@ -152,7 +171,8 @@
         "Gazete Vatan",
         "goturkiye.com",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "NTV"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -163,12 +183,15 @@
       "kind": "muze",
       "lat": 41.13072,
       "lon": 37.28335,
+      "hook": "Eski bir Osmanlı evinde ilçenin gündelik yaşamı anlatılır.",
+      "priority": "vakit-varsa",
       "why": "Ünye'nin tarihî konakları arasındaki yaklaşık 250 yıllık bir Osmanlı evinde, ilçede yaşamış toplulukların gündelik yaşamı, gelenekleri ve el sanatları anlatılır. Belediyenin işlettiği müze Avrupa Müze Akademisi üyesidir. Gitmeden açık mı bakılmalı.",
       "sources": [
         "Lonely Planet",
         "Karar",
         "goturkiye.com",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "haberler.com"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -179,6 +202,8 @@
       "kind": "kale",
       "lat": 41.03669,
       "lon": 37.59157,
+      "hook": "Çift cumbalı ahşap ev, kesme taştan bir kalenin kalıntıları üstünde yükselir.",
+      "priority": "vakit-varsa",
       "why": "Bolaman'da denize uzanan kayalık burundaki kale kalıntısının içinde 18. yüzyılda yapılmış iki katlı ahşap bir konak ve bitişiğinde şapel bulunur. Konak 2025'te kent müzesine dönüştürülmek üzere yeniden onarıma alındı. Onarım bitti mi, gitmeden bakılmalı.",
       "ids": {
         "osm": "way/813552549",
@@ -200,6 +225,8 @@
       "kind": "gol",
       "lat": 40.97282,
       "lon": 37.50355,
+      "hook": "Kıyısındaki kadın kooperatifi yedi ilçeden gelen ürünleri satar.",
+      "priority": "vakit-varsa",
       "why": "Fatsa-Aybastı yolu üzerinde, ilçeye yaklaşık 10 km uzaklıkta heyelanla oluşmuş, ortasında küçük bir adacık bulunan doğal sit gölü. 2024'teki düzenlemeden sonra çevresinde yürüyüş ve piknik yapılıyor; 2025'in ilk dokuz ayında yaklaşık 200 bin kişi geldi.",
       "ids": {
         "osm": "way/83034147",
@@ -212,7 +239,8 @@
         "Haber7",
         "goturkiye.com",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Sabah"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -223,6 +251,8 @@
       "kind": "doga",
       "lat": 40.62659,
       "lon": 37.29823,
+      "hook": "Gölet çevresinde orman gülleri arasında piknik yapılır, bungalovda kalınır.",
+      "priority": "mutlaka",
       "why": "Aybastı'ya yaklaşık 17 km uzaklıkta, 1.500 metre dolayındaki yayla, çayırlar arasında kıvrılarak akan derenin menderesleriyle bilinir. Her temmuz burada yapılan yağlı güreş ve kültür festivali 2025'te 917. kez düzenlendi.",
       "ids": {
         "osm": "node/1819903937"
@@ -232,7 +262,8 @@
         "CNN Türk",
         "TGRT Haber",
         "goturkiye.com",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "haberler.com (AA)"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -243,6 +274,8 @@
       "kind": "gol",
       "lat": 40.63026,
       "lon": 37.54579,
+      "hook": "Suyun çevresindeki orman sonbaharda renk değiştirir.",
+      "priority": "vakit-varsa",
       "why": "Gölköy'e yaklaşık 15-17 km uzaklıkta, 1.200 metre yükseltide ormanla çevrili göl; Türkiye'nin 36. tabiat parkıdır. Sonbaharda yaprak renkleriyle kalabalıklaşır; 2023'ün ilk on ayında 300 bini aşkın kişi ziyaret etti.",
       "ids": {
         "osm": "way/224616801"
@@ -262,11 +295,14 @@
       "kind": "doga",
       "lat": 40.81144,
       "lon": 37.66169,
+      "hook": "Nisan 2025 tarihli bir haber, eriyen karlarla suyunun canlandığını yazdı.",
+      "priority": "meraklisina",
       "why": "Ulubey'e yaklaşık 20 km, Ordu'ya 38 km uzaklıktaki Ohtamış köyünde yaklaşık 30 metreden neredeyse dik düşen şelale; Karadeniz'in en büyük şelalelerinden biri olarak tanıtılır.",
       "sources": [
         "Wikipedia (en)",
         "CNN Türk",
-        "Wikidata"
+        "Wikidata",
+        "Türkgün"
       ],
       "verifiedOn": "2026-12-14"
     }
@@ -278,7 +314,10 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Harç geniş ve ince bir hamura yayılır; her lokmada ikisi birlikte yenir.",
+      "priority": "mutlaka",
       "description": "Mayalı ince hamurun uzun oval açılıp kıyma, peynir ya da kuşbaşı etle yarı açık pişirildiği taş fırın pidesi. Pişmeye yakın ortasına yumurta kırılır, fırından çıkınca tereyağı sürülür; yörede yağlı diye de anılır.",
+      "variants": "Açık ya da kapalı yapılır; kaşarlı ve kavurmalı olanları da vardır.",
       "registration": {
         "no": 1324,
         "date": "2023-01-26",
@@ -287,7 +326,8 @@
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "İstiklal"
+        "İstiklal",
+        "yemek.com"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -297,17 +337,30 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Sucuğu 1-2 milimetre inceliğinde sürülür, makinede yaklaşık 5 dakikada kızarır.",
+      "priority": "mutlaka",
       "description": "Fındık kabuğu ateşinde pişirilip dinlendirilen dikdörtgen tost ekmeği ince sürülmüş ezme sucuk ya da kaşarla doldurulur, iki yüzü tereyağıyla makinede kızartılır. Kentte 1958'den beri yapıldığı anlatılır.",
+      "ingredients": [
+        "Dikdörtgen tost ekmeği",
+        "Antrikottan ezme sucuk",
+        "Yarım yağlı kaşar (karışıkta)",
+        "Tereyağı"
+      ],
+      "howEaten": "Sıcak servis edilir.",
+      "variants": "Sadesinde yalnızca ezme sucuk, karışığında kaşarla sucuk birlikte bulunur.",
       "registration": {
         "no": 761,
         "date": "2021-05-24",
+        "holder": "Ordu Büyükşehir Belediyesi",
+        "area": "Ordu ili.",
         "group": "Yemekler ve çorbalar"
       },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "Habertürk",
-        "YouTube: Oğuz Yenihayat"
+        "YouTube: Oğuz Yenihayat",
+        "Türk Patent tescil belgesi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -317,16 +370,33 @@
       "category": "corba",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Aynı tencerede barbunya, tane mısır ve mısır unu buluşur.",
+      "priority": "vakit-varsa",
       "description": "Karalahana (yörede pancar) yaprakları soğan, barbunya fasulyesi ve haşlanmış mısır tanesiyle pişirilir, mısır unuyla koyulaştırılıp acı biberle tatlandırılır; yanında mısır ekmeğiyle sıcak yenir.",
+      "ingredients": [
+        "Karalahana",
+        "Barbunya",
+        "Haşlanmış tane mısır",
+        "Mısır unu, kuru soğan",
+        "Tereyağı ya da sıvı yağ",
+        "Domates/biber salçası, tuz"
+      ],
+      "howEaten": "Sıcak servis edilir; yanında istenirse mısır ekmeği verilir.",
+      "variants": "Havuç, patates, sarımsak, bulgur, mısır yarması ve pirinçten bir ya da ikisi de katılabilir.",
       "registration": {
         "no": 1451,
         "date": "2023-08-16",
+        "holder": "Ordu Büyükşehir Belediyesi",
+        "area": "Ordu ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "TRT Haber",
-        "Sabah"
+        "Sabah",
+        "Türk Patent tescil belgesi",
+        "Habertürk"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -336,16 +406,35 @@
       "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Yaklaşık 25 dakikada pişer; tanesinin yüzde 22'si proteindir.",
+      "priority": "vakit-varsa",
       "description": "Akkuş ve çevresinde 750-1.400 metre yükseltide kimyasal gübre ve ilaç kullanılmadan yetiştirilen beyaz, böbrek biçimli kuru fasulye; çabuk pişmesiyle bilinir. Hasat eylül ortasında yapılır, baklalar harmanda kurutulur.",
+      "whenEaten": "Eylül ortasında hasat edilir; baklalar harman yerinde bir hafta kurutulur.",
+      "months": [
+        9
+      ],
       "registration": {
         "no": 156,
         "date": "2012-03-23",
+        "holder": "Akkuş Ziraat Odası",
+        "area": "Akkuş ilçesi ve köyleri; 750-1.400 metre rakımlı araziler.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "whereToBuy": [
+        {
+          "name": "Ordu Büyükşehir Belediyesi satış büfeleri",
+          "kind": "satis-yeri",
+          "note": "2020'de duyurulan ürünler arasında var; gitmeden sorulmalı."
+        }
+      ],
+      "howToFind": "Ekim 2026'da Akkuş'un Yolbaşı Mahallesi'nde hasat şenliği düzenlendi.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "memurlar.net"
+        "memurlar.net",
+        "Türk Patent tescil belgesi",
+        "Ekonomim",
+        "Yeniçağ"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -355,16 +444,35 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Çöven kökünün kaynatılmasıyla başlayan yapımı üç gün sürer.",
+      "priority": "vakit-varsa",
       "description": "Şeker şurubunun çöven kökü suyuyla köpürtülüp beyazlatılması, sonra bolca ceviz katılıp kesilmesiyle yapılan sert helva. Odun ateşinde günler süren bir yapımı vardır; eskiden şeker yerine pekmez kullanılırdı.",
+      "ingredients": [
+        "Şeker",
+        "Ceviz",
+        "Çöven kökü",
+        "Limon tuzu"
+      ],
+      "whenEaten": "En çok kışın aranır; yazın yöreye gelen gezginler de alır.",
       "registration": {
         "no": 283,
         "date": "2017-12-18",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "whereToBuy": [
+        {
+          "name": "Perşembe Kadın Kooperatifi",
+          "kind": "satis-yeri",
+          "district": "Perşembe",
+          "note": "Belediyenin satış büfelerinde helva çeşitleri satar; cevizlisi sorulmalı."
+        }
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "İstiklal"
+        "İstiklal",
+        "Türkiye Gazetesi",
+        "Sabah"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -374,16 +482,36 @@
       "category": "kuruyemis",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Gürgentepe'de geç yapraklanan ağacı ilkbahar donlarından daha az zarar görür.",
+      "priority": "vakit-varsa",
       "description": "Ordu'da, özellikle Gürgentepe'de yetiştirilen yerel fındık çeşidi. Ordu adıyla 2026'da menşe adı tescili aldı; Gürgentepe Çakıldak Fındığı adıyla ayrıca mahreç işareti tescili de bulunur.",
+      "origin": "Gürgentepe'de bahçelerde tek çeşit olarak bu fındık yetiştirilir. İlçenin toprakları volkanik yapıdadır; meyveyi sıkı tutan yeşil örtü, eğimli yerde yere düşeni de toplanabilir kılar.",
+      "whenEaten": "Ordu'da fındık hasadı ağustosta, Gürgentepe'de eylülde başlar; ürün harmanda birkaç gün kurutulur.",
+      "months": [
+        8,
+        9
+      ],
       "registration": {
         "no": 1840,
         "date": "2026-04-07",
+        "holder": "Ordu Büyükşehir Belediyesi",
+        "area": "Ordu ili.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "whereToBuy": [
+        {
+          "name": "Ordu Büyükşehir Belediyesi satış büfeleri",
+          "kind": "satis-yeri",
+          "note": "2020'de duyurulan ürünler arasında fındık var; çeşidi sorulmalı."
+        }
+      ],
+      "howToFind": "Kabuklu ya da iç fındık olarak, ambalajlı satılır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "24 Saat Gazetesi",
-        "Akademik Ziraat Dergisi (İslam ve Çayan, 2019)"
+        "Akademik Ziraat Dergisi (İslam ve Çayan, 2019)",
+        "Türk Patent tescil belgesi",
+        "Ekonomim"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -393,15 +521,31 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "İçine 2-3 milimetrelik fındık parçaları konur, şerbeti ılık dökülür.",
+      "priority": "vakit-varsa",
       "description": "Yoğurt ve yumurtayla yoğrulup ince açılan hamura kırık fındık serpilir, hamur oklavaya sarılıp büzülür; tereyağıyla fırınlanıp soğuyunca üzerine ılık şerbet dökülür.",
+      "ingredients": [
+        "Buğday unu, nişasta",
+        "Yumurta, yoğurt",
+        "Kıyılmış fındık",
+        "Tereyağı, ayçiçek yağı",
+        "Şeker, su, limon suyu",
+        "Sirke, karbonat, tuz"
+      ],
+      "whenEaten": "Daha çok ramazanda iftar sofralarında, bayramlarda, düğünlerde ve davetlerde yenir.",
+      "howEaten": "Şerbetini bütünüyle çekince dörder adetlik porsiyonlarla servis edilir.",
       "registration": {
         "no": 1325,
         "date": "2023-01-26",
+        "holder": "Ordu Büyükşehir Belediyesi",
+        "area": "Ordu ili.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "İstiklal"
+        "İstiklal",
+        "Türk Patent tescil belgesi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -411,12 +555,22 @@
       "category": "icecek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Eskiden çoğu dökülüp giden üzüm böyle değerlendirilir.",
+      "priority": "vakit-varsa",
       "description": "Karadeniz kırsalında gübre ve ilaç kullanılmadan yetişen, 1800'lerde Kuzey Amerika'dan getirildiği anlatılan İzabella üzümünden sıkılan meyve suyu. Üzüm eylül-ekim aylarında toplanır; Ünye Belediyesi üretiyor.",
       "registration": {
         "no": 1763,
         "date": "2025-08-27",
         "group": "Alkolsüz içecekler"
       },
+      "whereToBuy": [
+        {
+          "name": "Ünye Belediyesi Yöresel Ürünler Üretim Merkezi",
+          "kind": "uretici",
+          "district": "Ünye",
+          "note": "Üzüm suyunu belediye üretir; satış için önceden sorulmalı."
+        }
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Yeniçağ"
@@ -429,15 +583,35 @@
       "category": "kiler",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Serin ve güneş görmeyen bir yerde en az bir ay bekletilir.",
+      "priority": "vakit-varsa",
       "description": "Yörede karayemiş ya da Laz kirazı da denen taflan meyvesinin yalnızca su ve tuzla kurulan turşusu; meyvenin buruk ve ekşimsi tadı turşuya geçer.",
+      "ingredients": [
+        "Taflan meyvesi",
+        "İri salamura tuzu",
+        "Su"
+      ],
+      "howEaten": "Tuzu istenen tada gelene kadar suda bekletilir, sonra çekirdekleri çıkarılıp yenir.",
       "registration": {
         "no": 1102,
         "date": "2022-05-10",
+        "holder": "Ordu Büyükşehir Belediyesi",
+        "area": "Ordu ili.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "whereToBuy": [
+        {
+          "name": "Perşembe Kadın Kooperatifi",
+          "kind": "satis-yeri",
+          "district": "Perşembe",
+          "note": "Taflanı belediyenin satış büfelerinde sunar; turşusu olup olmadığı sorulmalı."
+        }
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "CNN Türk"
+        "CNN Türk",
+        "Türk Patent tescil belgesi",
+        "Sabah"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -447,16 +621,32 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Kendiliğinden yetişen otun yaprağı, çiçeği ve yumrusu kullanılır.",
+      "priority": "vakit-varsa",
       "description": "Şubat-mayıs arasında kırlardan toplanan sakarca otu haşlanıp doğranır, soğanla tereyağında kavrulur; üzerine yumurta kırılıp kısa süre pişirilir ve pul biberle sıcak sunulur.",
+      "ingredients": [
+        "Sakarca",
+        "Kuru soğan",
+        "Yumurta",
+        "Ayçiçek yağı, tereyağı",
+        "Tuz, karabiber, pul biber",
+        "Salça (isteğe bağlı)"
+      ],
+      "origin": "Sakarca otuna yörede çökülce ya da sütlücen de denir; yemek bu adlarla kavurma diye de anılır.",
+      "howEaten": "Sıcak servis edilir; üzerine pul biber ve karabiber serpilir.",
       "registration": {
         "no": 1172,
         "date": "2022-07-22",
+        "holder": "Ordu Büyükşehir Belediyesi",
+        "area": "Ordu ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Tescil belgesine göre Ordu'daki festival ve şenliklerde sunulur.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "NTV",
-        "Sabah"
+        "Sabah",
+        "Türk Patent tescil belgesi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -466,16 +656,34 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Kendiliğinden yetişen otun gövdesiyle yapılır; tadında mantarı andıran bir aroma vardır.",
+      "priority": "vakit-varsa",
       "description": "Yörede galdirik ya da kaldirik denen yabani otun haşlanıp suyu sıkıldıktan sonra kuru soğan, sarımsak ve salçayla kavrulmasıyla yapılan ot yemeği.",
+      "ingredients": [
+        "Galdirik gövdesi",
+        "Kuru soğan",
+        "Ayçiçek yağı",
+        "Tereyağı (isteğe bağlı)",
+        "Tuz",
+        "Karabiber, pul biber"
+      ],
+      "origin": "Galdirik, Trachystemon orientalis adlı bitkidir; kaldirik, ıspıt, hodan ve balık otu adlarıyla da bilinir.",
+      "whenEaten": "Ot mayıs ile eylül arasında toplanıp taze kullanılır; öteki dönemler için tuzlanır ya da dondurulur.",
+      "howEaten": "Sıcak servis edilir; üzerine pul biber ve karabiber serpilir.",
+      "variants": "Kuru soğan yerine yeşil soğan ya da pırasa da kullanılabilir.",
       "registration": {
         "no": 1193,
         "date": "2022-08-17",
+        "holder": "Ordu Büyükşehir Belediyesi",
+        "area": "Ordu ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Tescil belgesine göre Ordu'da düzenlenen festival ve şenliklerde sunulur.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Sabah",
-        "İstiklal"
+        "İstiklal",
+        "Türk Patent tescil belgesi"
       ],
       "verifiedOn": "2026-12-14"
     }
@@ -488,10 +696,12 @@
       "address": "Düz Mahallesi, Yıldız Sokak No:21/B",
       "lat": 40.98562,
       "lon": 37.8787,
+      "role": "yeme-icme",
+      "hook": "Kıymalının yanında köy peynirli ve kavurmalı pidesi de çıkar.",
       "foods": [
         "52-ordu-pidesi"
       ],
-      "why": "1967'de açılan, bugün dördüncü kuşağın işlettiği pideci; taş fırında kıymalı pidesiyle 2026 Kültür Yolu Festivali yazılarında ve Ordu pide rehberlerinde öne çıkıyor.",
+      "why": "1967'de açılan pideciyi bugün dördüncü kuşak işletiyor. Taş fırında pişen kıymalı pidesi 2026 Kültür Yolu Festivali üzerine bir köşe yazısında anılıyor; işletme bir Ordu pide listesinde de yer alıyor. Gitmeden bakılmalı.",
       "ids": {
         "osm": "node/7185063762"
       },
@@ -510,10 +720,12 @@
       "address": "Altınordu; açık adres doğrulanmadı",
       "lat": null,
       "lon": null,
+      "role": "yeme-icme",
+      "hook": "Bir köşe yazısı burayı kentin tost geleneğini sürdüren yerler arasında sayar.",
       "foods": [
         "52-ordu-tostu"
       ],
-      "why": "2026 Kültür Yolu Festivali'nde şeflerin Ordu tostu için önerdiği tostçu; tostunu özel ekmek ve kendi yaptığı sucukla hazırlıyor, Ordu simidi de satıyor. Adresi gitmeden bakılmalı.",
+      "why": "2026 Kültür Yolu Festivali için bir gazetede çıkan lezzet listesinde Ordu tostuyla anılan tostçu; tostunu özel ekmek ve kendine özgü sucukla hazırlıyor. Açık adresi doğrulanmadı. Gitmeden bakılmalı.",
       "sources": [
         "Habertürk",
         "İstiklal"

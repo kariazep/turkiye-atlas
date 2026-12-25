@@ -2,7 +2,9 @@
   "schemaVersion": 2,
   "province": 61,
   "updatedOn": "2026-12-25",
-  "contentLevel": 1,
+  "contentLevel": 2,
+  "tagline": "Kayaya kurulu manastırı, yaylaları, köftesi, kuymağı ve sütlacıyla bilinir.",
+  "intro": "Trabzon'un merkezinde surların çevirdiği eski hisarlar, freskli Ayasofya, Kostaki Konağı'ndaki müze ve şehre yukarıdan bakan Boztepe bulunur. Maçka'nın sarp kayalığında Sümela Manastırı, Çaykara'da Uzungöl ile Sultan Murat Yaylası, Düzköy'de Çal Mağarası vardır. Sofrada Akçaabat köftesi, Sürmene pidesi, kuymak, hamsi ve Hamsiköy sütlacı yer alır; Vakfıkebir'in iri somunları ve Tonya'nın tereyağı tescillidir.",
   "whenToGo": "Hava haziran başından ekim sonuna kadar gezmek için ılımandır.",
   "bestMonths": [
     6,
@@ -19,6 +21,8 @@
       "kind": "kilise",
       "lat": 40.69011,
       "lon": 39.65839,
+      "hook": "2025'te 514 binden çok kişi gezdi; Haziran 2026'da kaya yüzeyleri temizlendi.",
+      "priority": "mutlaka",
       "why": "Altındere Vadisi'nde, Karadağ'ın sarp kayalığına vadi tabanından yaklaşık 300 m yukarıda kurulmuş manastır; geleneğe göre 4. yüzyılın sonunda kuruldu. Kaya kilisesi ve fresk kaplı şapelleri gezilir; kaya güvenliği işlerinin ilk aşamasından sonra Haziran 2026'da yeniden açıldı.",
       "fee": "ucretli",
       "museumCard": true,
@@ -34,7 +38,8 @@
         "OpenStreetMap",
         "YouTube: Alp Yollarda",
         "YouTube: Atakan & Cemile",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "GZT"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -45,6 +50,8 @@
       "kind": "gol",
       "lat": 40.61912,
       "lon": 40.29456,
+      "hook": "Gölüyle ve ahşap evleriyle yörenin en çok bilinen doğa duraklarından biridir.",
+      "priority": "mutlaka",
       "why": "Yaklaşık 1.090 m yükseklikte, yamaçtan kopan toprağın dereyi tıkamasıyla oluşmuş set gölü; çevresi ladin ormanlarıyla çevrilidir. Özel çevre koruma bölgesi içindedir; Trabzon'a yaklaşık 99, Çaykara'ya 19 km uzaklıktadır.",
       "ids": {
         "osm": "relation/5471859",
@@ -55,7 +62,8 @@
         "Küre Ansiklopedi",
         "Wikidata",
         "OpenStreetMap",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Habertürk"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -66,6 +74,8 @@
       "kind": "cami",
       "lat": 41.00309,
       "lon": 39.69611,
+      "hook": "Aynı yapıda hem namaz kılınır hem de 13. yüzyıldan kalma freskler izlenir.",
+      "priority": "mutlaka",
       "why": "Trabzon İmparatorluğu döneminde 1238-1263 arasında yapılan kilise; kubbedeki Pantokrator ve İncil sahneli freskleri, yer mozaiği ve 1427 tarihli çan kulesiyle bilinir. 1964-2013 arası müzeydi, 2013'te yeniden cami oldu; freskler namaz vakitlerinde perdeyle örtülür.",
       "ids": {
         "osm": "way/220046416",
@@ -88,6 +98,8 @@
       "kind": "muze",
       "lat": 40.97978,
       "lon": 39.69748,
+      "hook": "Atatürk'ün üç gezisinde kaldığı yapı, düzenli bir bahçenin içindedir.",
+      "priority": "vakit-varsa",
       "why": "Soğuksu sırtındaki çam koruluğunda, 19. yüzyılda yazlık olarak yapılan Avrupa üsluplu beyaz köşk. Atatürk 1924, 1930 ve 1937'de burada kaldı; 1937'deki ziyaretinde mülklerini millete bağışlama kararını burada verdi. 1942'den beri müzedir.",
       "ids": {
         "osm": "way/278850858",
@@ -98,7 +110,8 @@
         "goturkiye.com",
         "Wikidata",
         "OpenStreetMap",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Habertürk"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -109,6 +122,8 @@
       "kind": "seyir",
       "lat": 40.99861,
       "lon": 39.73029,
+      "hook": "Şehre ve denize yüksekten bakılan seyir noktasıdır.",
+      "priority": "vakit-varsa",
       "why": "Şehrin ve limanın üzerindeki tepede çay bahçeleri ve seyir terası bulunur; Trabzonluların manzara eşliğinde çay içtiği yerdir. Tepede Ahi Evren Dede Camii ve Türbesi, yamaçlarında Kızlar ve Kaymaklı manastırları vardır.",
       "ids": {
         "osm": "node/10922143023"
@@ -118,7 +133,8 @@
         "goturkiye.com",
         "Wikidata",
         "OpenStreetMap",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Habertürk"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -129,6 +145,8 @@
       "kind": "kale",
       "lat": 41.00371,
       "lon": 39.71978,
+      "hook": "Aşağı Hisar surlarında Nisan 2026'da onarım sürüyordu.",
+      "priority": "vakit-varsa",
       "why": "Kentin adının bağlandığı masa biçimli sırtı çevreleyen surlar Yukarı, Orta ve Aşağı Hisar olarak üç bölümdür; en eski kısımlarının Roma dönemine gittiği kabul edilir. Surların bir bölümü yıkık; kale kazılarından çıkan buluntular Trabzon Müzesi'nde sergilenir.",
       "sources": [
         "Trabzon İl Kültür ve Turizm Müdürlüğü",
@@ -146,6 +164,8 @@
       "kind": "tarihi-alan",
       "lat": 41.00449,
       "lon": 39.71762,
+      "hook": "Köprünün yanındaki dört köşeli burç bir dönem zindandı.",
+      "priority": "vakit-varsa",
       "why": "Orta Hisar'ın batısındaki vadi boyunca surlar izlenir. Üst üste iki kemerli Zağnos Köprüsü surların Zindan ve İmaret kapılarını birbirine bağlar; yanındaki dört köşeli, kesme taş Zağnos Burcu bir dönem zindan olarak kullanıldı. Gitmeden bakılmalı.",
       "sources": [
         "Trabzon İl Kültür ve Turizm Müdürlüğü",
@@ -161,6 +181,8 @@
       "kind": "cami",
       "lat": 41.00339,
       "lon": 39.71607,
+      "hook": "Yavuz Sultan Selim'in annesinin türbesi de yanındadır.",
+      "priority": "vakit-varsa",
       "why": "Yavuz Sultan Selim'in annesi Gülbahar Hatun adına 1514'te bir külliyenin parçası olarak yapılan cami, Zağnos Köprüsü'nün yakınındadır. Külliyeden yalnızca cami ve Gülbahar Hatun'un türbesi günümüze ulaştı. Gitmeden bakılmalı.",
       "ids": {
         "osm": "way/376957664",
@@ -180,6 +202,8 @@
       "kind": "cami",
       "lat": 41.00104,
       "lon": 39.72214,
+      "hook": "Kilise günlerinden kalan 1291 tarihli bir yazıt taşır.",
+      "priority": "meraklisina",
       "why": "Kentin koruyucu azizi Eugenios'a adanmış üç nefli kiliseden dönüştürülen cami; 1291 tarihli bir yazıt taşır, bugünkü biçimi büyük olasılıkla 14. yüzyıldan kalmadır. Fetihten sonra minare ve kuzey kapısı eklendi. Gitmeden bakılmalı.",
       "ids": {
         "osm": "way/391989871",
@@ -200,6 +224,8 @@
       "kind": "kilise",
       "lat": 40.99854,
       "lon": 39.72896,
+      "hook": "Kaya kilisesi ve kutsal su kaynağı bir arada görülür; sanat etkinlikleri de yapılır.",
+      "priority": "vakit-varsa",
       "why": "Boztepe yamacında, III. Aleksios döneminde (1349-1390) kurulduğu kabul edilen manastır; kaya kilisesi, kutsal su kaynağı ve şapeli vardır, bugünkü biçimini 19. yüzyılda aldı. Eylül 2021'de biten onarımdan sonra gezilebiliyor ve sanat etkinliklerine ev sahipliği yapıyor.",
       "ids": {
         "osm": "node/2534963775",
@@ -221,6 +247,8 @@
       "kind": "muze",
       "lat": 41.00501,
       "lon": 39.72655,
+      "hook": "Konakta yaklaşık 10.000 yıllık taş aletler sergilenir.",
+      "priority": "vakit-varsa",
       "why": "Zeytinlik Caddesi'nde, 20. yüzyıl başında banker Kostaki Teofilaktos için yapılan konak müzedir. Uzun onarımdan sonra 30 Mayıs 2025'te yeniden açıldı; Düzköy'deki Koskarlı Mağarası'ndan çıkan yaklaşık 10.000 yıllık taş aletler ve Akçakale buluntuları sergilenir.",
       "fee": "ucretli",
       "museumCard": true,
@@ -246,6 +274,8 @@
       "kind": "magara",
       "lat": 40.86502,
       "lon": 39.37933,
+      "hook": "İçinden yeraltı suyu geçer; küçük bir şelale ve göl görülür.",
+      "priority": "vakit-varsa",
       "why": "Yaklaşık 1.050 m yükseklikteki mağaranın keşfedilen uzunluğu yaklaşık 8 km, gezilebilen bölümü yaklaşık 1 km. İçinde yeraltı suyu, küçük bir şelale ve göl, sarkıt ve dikitler vardır; yıl boyu açıktır, 2025'te yaklaşık 178.500 kişi gezdi.",
       "ids": {
         "osm": "node/3950868533",
@@ -268,6 +298,8 @@
       "kind": "doga",
       "lat": 40.95602,
       "lon": 39.43394,
+      "hook": "Balıklı Göl ve sonbahar renkleri şehre yakın bir yaylada görülür.",
+      "priority": "vakit-varsa",
       "why": "Şehre yakın, yaklaşık 1.600 m yükseklikteki yayla; yanındaki Balıklı Göl ve sonbahar renkleriyle ilgi görür, yamaç paraşütü kalkış alanı olarak da anılır. Yayla şenliklerinin yapıldığı Dereçimeni yenilendi; Bakanlık yayla için bir turizm planı onayladı.",
       "sources": [
         "Trabzon İl Kültür ve Turizm Müdürlüğü",
@@ -283,6 +315,8 @@
       "kind": "doga",
       "lat": 40.6438,
       "lon": 40.15143,
+      "hook": "Yaylada Birinci Dünya Savaşı siperleri ve bir şehitlik vardır.",
+      "priority": "meraklisina",
       "why": "Çaykara'ya yaklaşık 25 km, yaklaşık 2.000 m yükseklikteki yayla adını geleneğe göre IV. Murat'ın 1635 İran seferinde burada konaklamasından alır. Birinci Dünya Savaşı'ndan kalma siperler ve bir şehitlik bulunur; yaz boyunca yaylacılar çıkar.",
       "sources": [
         "Trabzon İl Kültür ve Turizm Müdürlüğü",
@@ -300,17 +334,31 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Sarımsaklı köftenin yanında kimi köftecide tatlı olarak sütlaç da verilir.",
+      "priority": "mutlaka",
       "description": "Dana etine yüzde 8-10 iç yağı, ekmek, sarımsak ve tuz katılarak yoğrulan; soğan, yumurta ve kimyon girmeyen köfte. Odun kömürünün alevsiz közünde pişirilir, yanında genellikle piyaz verilir.",
+      "ingredients": [
+        "Sığır eti",
+        "İç yağı",
+        "Ekmek",
+        "Sarımsak",
+        "Tuz"
+      ],
+      "origin": "Bir ansiklopedi maddesine göre 1930'larda Akçaabat'taki lokantacılar yapmaya başladı. Ünü 1940'larda, Orta Cadde'deki kasapların dükkân önünde ızgarada pişirdiği köftelerle arttı.",
+      "howEaten": "Piyaz ve ayranla yenir; kimi köftecide közlenmiş domates, biber ve ekmek de verilir.",
       "registration": {
         "no": 132,
         "date": "2010-05-10",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Akçaabat'ta çarşı içinde ve deniz kenarında köfteciler vardır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "yemek.com",
         "Trabzon İl Kültür ve Turizm Müdürlüğü",
-        "YouTube: Ayaküstü Lezzetler"
+        "YouTube: Ayaküstü Lezzetler",
+        "Habertürk",
+        "Küre Ansiklopedi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -320,17 +368,35 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "İçindeki köy peyniri iki kez salamura edilir; pide taş fırında odunla pişer.",
+      "priority": "vakit-varsa",
       "description": "Elle açılan yuvarlak hamurun Sürmene'de yapılan tuzlu, eriyip uzayan köy peyniri ve tuzsuz tereyağıyla yüksek ısılı fırında pişirildiği pide; kenarlarına da tereyağı sürülür, yumurta isteğe bağlıdır.",
+      "ingredients": [
+        "Un",
+        "Su",
+        "Yaş maya",
+        "Tuz",
+        "Kolot ve civil peyniri",
+        "Tereyağı"
+      ],
+      "origin": "Tescil belgesine göre 1940'lı yıllardan beri Sürmene'de yapılır. Köy peyniri, kolot ile civilin karışımıdır.",
+      "whenEaten": "Öğlen ya da akşam ana öğün olarak yenir; yanında genellikle ayran ya da çay içilir.",
+      "howEaten": "Çatal bıçak kullanılmaz; kenarları elle koparılarak yenir.",
+      "variants": "Kıymalı, kuşbaşılı ve yumurtalı yapılanları da vardır.",
       "registration": {
         "no": 553,
         "date": "2020-09-29",
+        "holder": "Sürmene Esnaf ve Sanatkarlar Odası",
+        "area": "Trabzon ili Sürmene ilçesi.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Sürmene'deki pidecilerde aranır; peynir ve tereyağının yöreden olup olmadığını ustaya sormak önerilir.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "yemek.com",
         "Trabzon İl Kültür ve Turizm Müdürlüğü",
-        "YouTube: Ayaküstü Lezzetler"
+        "YouTube: Ayaküstü Lezzetler",
+        "Küre Ansiklopedi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -340,18 +406,31 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Kıvamını nişasta katkısından değil, uzun süre pişen pirinçten alır.",
+      "priority": "mutlaka",
       "description": "Maçka'nın Hamsiköy yöresindeki meralarda otlayan ineklerin yağlı sütüyle, nişasta katılmadan pirinç ve şekerle pişirilen sütlaç; litre süte yaklaşık 60 g pirinç girer. Fırında üstü kızartılabilir, genellikle fındıkla sunulur.",
+      "ingredients": [
+        "Süt",
+        "Pirinç",
+        "Şeker",
+        "Tuz"
+      ],
+      "origin": "Yörede anlatıldığına göre yüz yıl kadar önce midesi rahatsız birine hazırlanan karışım “sütlü ilaç” diye anılmış, ad zamanla sütlaca dönüşmüş. Sözcüğün Osmanlı mutfağındaki “sütlü aş”a dayandığı da yazılır.",
+      "howEaten": "Ilık ya da oda sıcaklığında yenmesi önerilir; fındık isteğe bağlıdır, tarçın genellikle konmaz.",
+      "variants": "İlk yapılanlar fırına girmeden, beyaz sunulurdu; turizm artınca üstü kızartılmışı yaygınlaştı.",
       "registration": {
         "no": 255,
         "date": "2017-12-01",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Hamsiköy'deki ve Maçka merkezindeki sütlaççılarda bulunur; genellikle 10.00-11.00 gibi fırından çıkmaya başlar.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "yemek.com",
         "CNN Türk",
-        "YouTube: Atakan & Cemile"
+        "YouTube: Atakan & Cemile",
+        "Politikam"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -361,17 +440,33 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Uzun yola dayanan iri somunları 7 kilograma kadar çıkar.",
+      "priority": "vakit-varsa",
       "description": "Dinlendirilmiş buğday unundan ekşi mayayla yapılan 2-7 kg'lık iri somunlar; kızılağaç, meşe ya da gürgen odunuyla ısıtılan taş tabanlı fırında pişer ve günlerce bayatlamadan kalır.",
+      "ingredients": [
+        "Buğday unu",
+        "Ekşi maya",
+        "Tuz",
+        "Su"
+      ],
+      "origin": "Tescil belgesi, yayla yolundaki hayvancı ailelerin 2-3 gün bayatlamayan ekmeğe duyduğu ihtiyacın taş fırın ekmeğini doğurduğunu yazar.",
+      "whenEaten": "Yörede kahvaltıdan akşam yemeğine kadar yenir.",
+      "howEaten": "Kuymak ve mıhlama gibi yemeklerin yanında yenir.",
+      "variants": "Somunlar genellikle 2, 4 ya da 7 kilogramlık yapılır.",
       "registration": {
         "no": 372,
         "date": "2018-08-03",
+        "holder": "Vakfıkebir Belediyesi",
+        "area": "Trabzon ili Vakfıkebir ilçesi.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Uzun yola dayandığı için Trabzon'dan alınıp götürülecek ürünler arasında sayılır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "Trabzon İl Kültür ve Turizm Müdürlüğü",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Habertürk"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -381,15 +476,26 @@
       "category": "peynir",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "İnekler yılda ortalama 210 gün ilçenin meralarında otlatılır.",
+      "priority": "vakit-varsa",
       "description": "Çoğu Jersey ırkı, doğal çayırlarda otlayan ineklerin sütünden önce yoğurt yapılıp ahşap yayıkta suyla çalkalanmasıyla elde edilir. Yüksek beta karoten içeriğinden sarımsı renklidir; ekşi ya da peynirimsi tat vermez.",
+      "ingredients": [
+        "İnek sütü"
+      ],
+      "origin": "Tescil belgesi ününü Osmanlı dönemine dayandırır; 1887 tarihli Trabzon salnamesi tereyağının İstanbul'a ve başka yerlere gönderildiğini yazar. 1969'da kurulan süt fabrikasıyla endüstriyel üretim başladı.",
+      "variants": "Geleneksel yöntemde yayıkta çalkalama yaklaşık 30, endüstriyel üretimde 45-60 dakika sürer.",
       "registration": {
         "no": 380,
         "date": "2018-08-18",
+        "holder": "Tonya Belediyesi",
+        "area": "Trabzon ili Tonya ilçesi.",
         "group": "Tereyağı dâhil katı ve sıvı yağlar"
       },
+      "howToFind": "Ürünün üstünde markayla birlikte coğrafi işaret adı aranır. Tonya'da tereyağı festivali de düzenlenir; 23.sü Ağustos 2026 için duyurulmuştu.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "Küre Ansiklopedi"
+        "Küre Ansiklopedi",
+        "DHA"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -399,15 +505,28 @@
       "category": "peynir",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Ekmekle ve kara kilitle birlikte ilçenin üç tescilli ürününden biridir.",
+      "priority": "meraklisina",
       "description": "Tercihen koyun sütünden yapılan peynir, ladin tahtasından külek denen kaba çökelekle kat kat basılır; kap toprağa ya da fındık kabuğuna gömülerek 3-6 ay olgunlaştırılır.",
+      "ingredients": [
+        "İnek ya da koyun sütü",
+        "Şirden ya da peynir mayası",
+        "Çökelek",
+        "Tuz"
+      ],
+      "variants": "Tescil belgesinde tam yağlı, yarım yağlı ve az yağlı türleri sayılır.",
       "registration": {
         "no": 764,
         "date": "2021-05-25",
+        "holder": "Vakfıkebir Belediyesi",
+        "area": "Trabzon ili.",
         "group": "Peynirler"
       },
+      "howToFind": "Tescil adı ve amblemi ürünün ya da ambalajının üstünde olmalıdır. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "Küre Ansiklopedi"
+        "Küre Ansiklopedi",
+        "DHA"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -417,16 +536,33 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Mısır unu su değirmeninde öğütülür; peynir eriyip yağı yüzeye çıkana dek pişer.",
+      "priority": "vakit-varsa",
       "description": "Tereyağı, mısır unu ve yöre peyniriyle tavada pişirilen sıcak yemek; Karadeniz kahvaltısının temel parçalarındandır.",
+      "ingredients": [
+        "Telli peynir",
+        "Tereyağı",
+        "Mısır unu",
+        "Su",
+        "Tuz"
+      ],
+      "whenEaten": "Tescil belgesine göre özellikle kahvaltılarda tercih edilir.",
+      "howEaten": "Sıcak servis edilir.",
+      "variants": "200 gramlık paketlerde dondurulan endüstriyel üretimi de vardır; yenmeden önce ısıtılır.",
       "registration": {
         "no": 1644,
         "date": "2024-10-02",
+        "holder": "Trabzon Ticaret ve Sanayi Odası",
+        "area": "Trabzon ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Bir rehbere göre Ortahisar'da bir çay bahçesinin kahvaltısında, bir yemek sitesine göre Maçka ve Uzungöl'de birkaç lokantada bulunur.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Trabzon İl Kültür ve Turizm Müdürlüğü",
-        "goturkiye.com"
+        "goturkiye.com",
+        "yemek.com",
+        "Oggusto"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -436,10 +572,14 @@
       "category": "yemek",
       "registered": false,
       "registrationType": null,
+      "hook": "Hamsi pirinçle birlikte pişer; ocakta da fırında da yapılabilir.",
+      "priority": "vakit-varsa",
       "description": "Pirincin taze hamsi ve otlarla birlikte fırında pişirildiği yöre yemeği. Hamsi Trabzon mutfağında çorbadan köfteye, pideden tatlıya pek çok yemeğin temelidir.",
+      "howToFind": "Belediyenin tarif kitabı hamsi için Trabzon Balık Pazarı'nı gösterir. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Trabzon İl Kültür ve Turizm Müdürlüğü",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Trabzon Büyükşehir Belediyesi"
       ],
       "verifiedOn": "2026-12-14"
     }
@@ -452,15 +592,130 @@
       "address": "Kavaklı Mahallesi, 1735 Sokak No:4",
       "lat": null,
       "lon": null,
+      "role": "yeme-icme",
+      "hook": "Deniz kenarında, ailece uzun bir öğle yemeğine uygundur.",
       "foods": [
         "61-akcaabat-koftesi"
       ],
-      "why": "Akçaabat'ta deniz kıyısındaki köfteci; köfte piyaz ve ayranla verilir, salonu ailelere uygundur. Kasım 2026 tarihli bir rehberde Akçaabat'ın önerilen köftecileri arasında sayılıyor, Haziran 2026'da bir yemek kanalının Trabzon bölümünde de yer aldı. Şubesi gitmeden bakılmalı.",
+      "why": "Akçaabat'ın Kavaklı Mahallesi'ndeki köfteci, bir yemek sitesinin Akçaabat köftesi listesinde yer alır. Gitmeden bakılmalı.",
       "sources": [
         "yemek.com",
         "YouTube: Ayaküstü Lezzetler"
       ],
       "verifiedOn": "2026-12-14"
+    },
+    {
+      "id": "61-komaroglu-kofte-salonu",
+      "name": "Komaroğlu Köfte Salonu",
+      "district": "Akçaabat",
+      "address": "Dürbinar Mahallesi, Orta Cadde No:9",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "hook": "Köfteci üçüncü kuşağın elindedir.",
+      "foods": [
+        "61-akcaabat-koftesi"
+      ],
+      "why": "Akçaabat köftesi için üç ayrı yeme içme rehberinde yer alan köfteci. Gitmeden bakılmalı.",
+      "sources": [
+        "Mynet",
+        "Oggusto",
+        "yemek.com",
+        "bizevdeyokuz"
+      ],
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "61-nihat-usta-akcaabat",
+      "name": "Nihat Usta (Akçaabat)",
+      "district": "Akçaabat",
+      "address": "Dürbinar Mahallesi, Adnan Menderes Caddesi No:114",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "hook": "Bir gazete haberinde ilçenin simge mekânlarından biri diye anılır.",
+      "foods": [
+        "61-akcaabat-koftesi"
+      ],
+      "why": "Akçaabat köftesiyle tanınan köfte salonu; 2024 başındaki bir restoran rehberinde ve Şubat 2026 tarihli bir gazete haberinde yer aldı. Gitmeden bakılmalı.",
+      "sources": [
+        "Haber Gazetesi",
+        "Oggusto"
+      ],
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "61-ugur-usta-hamsikoy-sutlaci",
+      "name": "Uğur Usta Hamsiköy Sütlacı",
+      "district": "Ortahisar",
+      "address": "Fatih Mahallesi, Hacı Ziya Habiboğlu Caddesi No:37",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "hook": "Hamsiköy'e çıkmadan, sütlacı şehirde yemek isteyene uygundur.",
+      "foods": [
+        "61-hamsikoy-sutlaci"
+      ],
+      "why": "Ortahisar'daki sütlaççı, bir yemek sitesinin Hamsiköy sütlacı listesinde “Ayasofya” ekiyle, Haziran 2026 tarihli bir festival haberinde ise şubesi belirtilmeden yer alır. Gitmeden bakılmalı.",
+      "sources": [
+        "Mynet",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-25"
+    }
+  ],
+  "buys": [
+    {
+      "id": "61-vakfikebir-kara-kilidi",
+      "name": "Vakfıkebir Kara Kilidi",
+      "kind": "el-sanati",
+      "hook": "Yalnızca kendi büyük demir anahtarıyla açıldığı söylenir.",
+      "description": "Vakfıkebir'de yaklaşık 120 yıldır el işçiliğiyle yapılan, kendine özgü bir mekanizması olan kilit. Merek, serendi, samanlık ve evlerin kapısına takılır. Ekim 2026'da tescillendi.",
+      "registration": {
+        "no": 1909,
+        "date": "2026-10-19",
+        "group": "Halılar, kilimler ve dokumalar dışında kalan el sanatı ürünleri"
+      },
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "DHA"
+      ],
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "61-trabzon-telkariye-ve-hasiri",
+      "name": "Trabzon Telkariye ve Hasırı",
+      "kind": "el-sanati",
+      "hook": "Telden örülen bir parça yaklaşık bir haftada tamamlanır.",
+      "description": "Altın ya da gümüş telden el işçiliğiyle yapılan takılar; hasırda tel örülür. Bilezik, kolye, küpe ve yüzük çeşitleri vardır. Altın olanlarda 8, 14 ve 22 ayar kullanılır. Haziran 2025 tarihli habere göre üretim sürüyor; kuyumcularda satılır.",
+      "registration": {
+        "no": 94,
+        "date": "2008-01-04",
+        "group": "Halılar, kilimler ve dokumalar dışında kalan el sanatı ürünleri"
+      },
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Daily Sabah"
+      ],
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "61-surmene-bicagi",
+      "name": "Sürmene Bıçağı",
+      "kind": "el-sanati",
+      "hook": "Çeliği kızgınken balık yağında soğutulur.",
+      "description": "Sürmene'de yapılan bıçak. İlçedeki bir ustaya göre “pervaz” denen parça bu bıçağın vazgeçilmezidir; usta taklitlerine karşı da uyarır. Aynı usta, Mayıs 2025'te ilçede 100 dükkân bulunduğunu söyledi.",
+      "registration": {
+        "no": 329,
+        "date": "2018-02-22",
+        "group": "Halılar, kilimler ve dokumalar dışında kalan el sanatı ürünleri"
+      },
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "NTV"
+      ],
+      "verifiedOn": "2026-12-25"
     }
   ]
 }
