@@ -126,6 +126,9 @@ const REAL = {
   istanbul: { all: [60, 3, 1] },
 };
 
+// Çok kaydı birbirine yakın olan il: beklentisi atlastan hesaplanır.
+const ISTANBUL = 34;
+
 // Seyrek dağılan ilin örneği: Konya sınırlarında 21 sabit nokta. Atlasa kayıt eklenmesi beklentiyi değiştirmez.
 const KONYA = 42;
 const KONYA_POINTS: readonly (readonly [lat: number, lon: number])[] = [
@@ -138,11 +141,15 @@ const KONYA_POINTS: readonly (readonly [lat: number, lon: number])[] = [
 const KONYA_SAMPLE: readonly LocatableRecord[] = KONYA_POINTS.map(([lat, lon], index) => ({ id: `ornek-${index}`, name: `Örnek ${index}`, lat, lon }));
 
 describe('gerçek kayıtlar il görünümünde', () => {
-  const sizesOf = (plate: number, records: readonly LocatableRecord[]) => {
+  // Kayıtların il görünümündeki pikselleri.
+  const pixelsOf = (plate: number, records: readonly LocatableRecord[]): Point[] => {
     const { items } = toMapItems(records, ({ id }) => id);
     const box = provinceBaseBox(plate, items);
     const view = fitBox(box, frameFor(box));
-    const marks = clusterItems(items, (item) => toPixel(view, item));
+    return items.map((item) => ({ key: item.key, name: item.name, ...toPixel(view, item) }));
+  };
+  const sizesOf = (plate: number, records: readonly LocatableRecord[]) => {
+    const marks = clusterPoints(pixelsOf(plate, records));
     expectApart(marks, String(plate));
     return marks.map(({ members }) => members.length).sort((a, b) => b - a);
   };
@@ -158,8 +165,19 @@ describe('gerçek kayıtlar il görünümünde', () => {
     expect(sizes(23, 'venues')).toEqual(REAL.elazig.venues);
   });
 
-  it('İstanbul: 64 kayıt 3 işaret; Konya örneği: 21 nokta 8 işaret', () => {
-    expect(sizes(34, 'all')).toEqual(REAL.istanbul.all);
+  it('İstanbul: işaretler kuralın düz yazılışıyla aynıdır, en büyüğü kayıtların yarısından çoğunu toplar', () => {
+    const { places, venues } = atlasByPlate[ISTANBUL];
+    const points = pixelsOf(ISTANBUL, [...places, ...venues]);
+    const located = LOCATED_ROWS.filter(({ plate }) => plate === ISTANBUL);
+    expect(points.map(({ key }) => key).sort()).toEqual(located.map(({ key }) => key.slice(key.indexOf(':') + 1)).sort());
+    expect(memberKeys(clusterPoints(points))).toEqual(slowClusters(points));
+    const counts = sizes(ISTANBUL, 'all');
+    expect(counts.length).toBeGreaterThan(1);
+    expect(total(counts)).toBe(located.length);
+    expect(counts[0]).toBeGreaterThan(located.length / 2);
+  });
+
+  it('Konya örneği: 21 nokta 8 işaret', () => {
     const sample = sizesOf(KONYA, KONYA_SAMPLE);
     expect(sample).toHaveLength(8);
     expect(total(sample)).toBe(21);

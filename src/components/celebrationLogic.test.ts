@@ -1,5 +1,6 @@
 // Kutlama kararı: hangi işaret ilin damgasını tamamlar, kutlamada hangi sayılar yazar.
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { atlasByPlate } from '../data/atlas/index.ts';
 import { EMPTY_JOURNAL, type Journal, type Visit } from '../lib/journal/model';
 import { SAMPLE_JOURNAL, deepFreeze, journalWith, recordKeys, visitsOf } from '../lib/journal/sampleJournal.testHelper';
 import * as stamps from '../lib/journal/stamps';
@@ -110,7 +111,10 @@ describe('kutlama metni', () => {
     expect(text(visited(GAZIANTEP, 4, 3), place(GAZIANTEP, 4))).toBe('5 yer ve 3 lezzete ulaştın. Bu, birinci damgan.');
   });
 
-  it('ilde eşik kadar kayıt yoksa ildeki sayı yazar: Yalova’da 5 lezzet eşiğinde 3', () => {
+  it('ilde eşik kadar kayıt yoksa ildeki sayı yazar: üç lezzetli Yalova’da 5 lezzet eşiğinde 3', () => {
+    // İlin ilk üç lezzeti alınır: Yalova'ya lezzet eklenmesi beklentiyi değiştirmez.
+    const foods = atlasByPlate[YALOVA].foods.slice(0, 3);
+    vi.spyOn(atlasByPlate[YALOVA], 'foods', 'get').mockReturnValue(foods);
     const before = visited(YALOVA, 5, 2, { stamp: { places: 5, foods: 5 } });
     expect(recordKeys(YALOVA, 'lezzet')).toHaveLength(3);
     expect(text(before, food(YALOVA, 2))).toBe('5 yer ve 3 lezzete ulaştın. Bu, birinci damgan.');
