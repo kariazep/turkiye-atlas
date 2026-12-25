@@ -92,16 +92,19 @@
       "lon": 36.9456,
       "hook": "Taban döşemelerinde mitoloji sahneleri ve gündelik yaşam figürleri işlenmiştir.",
       "priority": "vakit-varsa",
-      "why": "Roma döneminde Germanicus adıyla anılan antik kentin 4. ve 5. yüzyıla ait taban mozaikleri, kazıldıkları evlerin yerinde sergilenir. Alan 2018'de ziyarete açıldı; 2014'ten beri her yıl kazı sürüyor.",
+      "status": "gecici-kapali",
+      "why": "Germanicia antik kentinin 4. ve 5. yüzyıla ait taban mozaikleri, kazıldıkları evlerin yerinde korunur. Alan 2018'de ziyarete açıldı; Bakanlığın kapalı müzeler listesinde Şubat 2023'ten beri onarım için kapalı görünüyor. Gitmeden bakılmalı.",
       "sources": [
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "NTV",
         "Kültür ve Turizm Bakanlığı (Kahramanmaraş broşürü, 2025)",
         "goturkiye.com",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Kültür Varlıkları ve Müzeler Genel Müdürlüğü (kapalı müzeler listesi)",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "46-ali-kayasi-cam-teras",
@@ -153,7 +156,7 @@
       "lon": 36.58385,
       "hook": "Sedir ve ardıç ormanının içindeki yürüyüş yollarında geyiklere rastlanabilir.",
       "priority": "vakit-varsa",
-      "why": "Şehir merkezine yaklaşık 50 km uzaklıktaki çam, göknar, meşe ve sedir ormanlarıyla kaplı yayla yürüyüş, kamp ve piknik için gidilir. Bungalov evler, kır lokantası ve çadır-karavan alanı vardır; kışın kar etkinlikleri yapılır.",
+      "why": "Şehir merkezine yaklaşık 50 km uzaklıktaki, çam, göknar, meşe ve sedir ormanlarıyla kaplı yaylaya yürüyüş, kamp ve piknik için gidilir. Bungalov evler, kır lokantası ve çadır-karavan alanı vardır; kışın kar etkinlikleri yapılır.",
       "ids": {
         "osm": "node/4418360891"
       },
@@ -165,7 +168,7 @@
         "OpenStreetMap",
         "Yolcu360 (2026)"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "46-yedikuyular-kayak-merkezi",
@@ -390,7 +393,7 @@
       "registrationType": "mahreç",
       "hook": "Yivli gürgen merdane hamurun üstünde küçük dörtgenler bırakır.",
       "priority": "vakit-varsa",
-      "description": "Çörek otlu hamurun yivli merdaneyle çok ince açılıp meşe odunu yanan taş fırında pişirildiği, en fazla 15 cm çaplı gevrek çörek. Ramazan Bayramı'nın vazgeçilmez ikramıdır, pastanelerde de satılır.",
+      "description": "Çörek otlu hamurun yivli merdaneyle çok ince açılıp meşe odunu yanan taş fırında pişirildiği, en fazla 15 cm çaplı gevrek çörek. Ramazan Bayramı'nda ikram edilir, pastanelerde de satılır.",
       "ingredients": [
         "Un",
         "Margarin",
@@ -429,7 +432,7 @@
         "NTV",
         "Hibya Haber Ajansı (AA haberi)"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "46-maras-eli-bogrunde",
@@ -585,7 +588,7 @@
       "registrationType": "mahreç",
       "hook": "Belgede zehirli diye anılan bir ot, mayalanıp pişirilerek yemeğe dönüşür.",
       "priority": "vakit-varsa",
-      "description": "Andırın'da yabani pancar denen bitkinin ince kıyılıp yoğurt, su ve yarma ya da nohut unuyla en az 10 saat mayalandırıldıktan sonra odun ateşinde saatlerce pişirilmesiyle yapılır. Soğuk, sarımsakla yenir.",
+      "description": "Andırın'da yabani pancar denen, tescil belgesinin zehirli diye tanımladığı bitki ince kıyılır; yoğurt, su ve unla, isteğe göre yarma ve nohutla en az 10 saat mayalandırılıp odun ateşinde 2,5-3 saat pişirilir. Mayalanıp piştikten sonra soğuk ve sarımsakla yenir.",
       "ingredients": [
         "Yabani pancar",
         "Yoğurt",
@@ -611,7 +614,7 @@
         "Kültür ve Turizm Bakanlığı (Kahramanmaraş broşürü, 2025)",
         "Milliyet"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "46-maras-samsasi",
@@ -750,13 +753,13 @@
       "foods": [
         "46-maras-eli-bogrunde"
       ],
-      "why": "Yüz yılı aşkın, üçüncü kuşağın işlettiği et lokantası; eli böğründe, patlıcan kebabı ve yoğurtlu kebap için öneriliyor. Eylül 2026 Kültür Yolu Festivali'nin 52 lezzet noktası arasında anıldı.",
+      "why": "Yüz yılı aşkın, üçüncü kuşağın işlettiği et lokantası; eli böğründe, patlıcan kebabı ve yoğurtlu kebap için öneriliyor. Eylül 2026 Kültür Yolu Festivali'nin 52 lezzet noktası arasında anıldı. Gitmeden bakılmalı.",
       "sources": [
         "Hibya Haber Ajansı (AA haberi)",
         "Turizm Günlüğü",
         "Yolcu360 (2026)"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "46-yasar-pastanesi",

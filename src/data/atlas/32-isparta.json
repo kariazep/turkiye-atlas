@@ -114,7 +114,7 @@
       "lon": 30.75169,
       "hook": "Kayarken Eğirdir ve Kovada gölleri görünür; yeni başlayanlar için eğitim pisti vardır.",
       "priority": "vakit-varsa",
-      "why": "Şehir merkezine yaklaşık 26 km uzaklıktaki merkezde pistler 1.650 ile 2.150 metre arasında uzanır; sezon genellikle aralıktan nisana sürer. Teleferik ve telesiyejlerin yanında yazın yürüyüş ve yamaç paraşütü yapılır.",
+      "why": "Şehir merkezine yaklaşık 26 km uzaklıktaki merkezde pistler 1.650 ile 2.150 metre arasında uzanır; sezon genellikle aralıktan nisana sürer. Teleferik ve telesiyej vardır; yazın yürüyüş ve yamaç paraşütü yapılır.",
       "ids": {
         "osm": "way/1475538765"
       },
@@ -125,7 +125,7 @@
         "Tatil Budur",
         "OpenStreetMap"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "32-yazili-kanyon",
@@ -207,7 +207,7 @@
       "lon": 30.49436,
       "hook": "Seyir teraslarından göle bakılır; hafta içi daha sakindir.",
       "priority": "vakit-varsa",
-      "why": "Şehre yaklaşık 12 km uzaklıktaki volkanik çukurda yer alan krater gölü ve çevresindeki ormanlık alan, hafta sonu pikniği ve yürüyüş için Ispartalıların en yakın kaçış noktasıdır.",
+      "why": "Şehre yaklaşık 12 km uzaklıktaki volkanik çukurda yer alan krater gölü ve çevresindeki ormanlık alan, hafta sonu pikniği ve yürüyüş için gidilen bir yerdir.",
       "sources": [
         "Kültür ve Turizm Bakanlığı",
         "Tatil Budur",
@@ -216,7 +216,7 @@
         "OpenStreetMap",
         "Yolcu360"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "32-kuyucak-lavanta-tarlalari",
@@ -323,7 +323,7 @@
       "registrationType": "mahreç",
       "hook": "Eti, Kapı Dağı'nda kekik yiyen koyun ya da kuzudan gelir; pidesi suyuna banılır.",
       "priority": "vakit-varsa",
-      "description": "Kemikli kuzu eti bütün soğanla Üyüllü kaynak suyunda odun ateşinde saatlerce haşlanır; bir gün dinlendirilmiş pide dilimleri sıcak suyla ıslatılıp üzerine et ve karabiber konarak banak tabağında sunulur.",
+      "description": "Kemikli koyun ya da kuzu eti bütün soğanla Üyüllü kaynak suyunda odun ateşinde saatlerce haşlanır; 12 saat dinlendirilmiş pide dilimleri sıcak et suyuyla ıslatılıp üzerine et ve karabiber konarak banak tabağında sunulur.",
       "ingredients": [
         "Kemikli koyun ya da kuzu eti",
         "Ekşi mayalı pide",
@@ -348,7 +348,7 @@
         "goturkiye.com",
         "enuygun"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "32-uluborlu-kuyrugu-sulu-boregi",
@@ -758,7 +758,7 @@
       "id": "32-kebapci-kadir",
       "name": "Kebapçı Kadir",
       "district": "Merkez",
-      "address": "Kutlubey Mahallesi, 121. Cadde, Kebapçılar Arastası, Hükümet Meydanı No:8",
+      "address": "Kutlubey Mahallesi, 121. Cadde, Kebapçılar Arastası, Hükûmet Meydanı No:8",
       "lat": 37.7635,
       "lon": 30.556,
       "role": "yeme-icme",
@@ -766,7 +766,7 @@
       "foods": [
         "32-isparta-firin-kebabi"
       ],
-      "why": "Hükûmet Meydanı yanındaki Kebapçılar Arastası'nda; rehberlerde Isparta usulü fırın kebabı ve kuzu şiş için öneriliyor. 2026 tarihli bir yemek rehberinde de yer alıyor.",
+      "why": "Hükûmet Meydanı yanındaki Kebapçılar Arastası'nda; rehberlerde Isparta usulü fırın kebabı ve kuzu şiş için öneriliyor. Gitmeden bakılmalı.",
       "ids": {
         "osm": "node/12844181845"
       },
@@ -776,7 +776,7 @@
         "Wikidata",
         "OpenStreetMap"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     }
   ],
   "buys": [

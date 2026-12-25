@@ -137,7 +137,7 @@
       "lon": 35.335,
       "hook": "Kent merkezinde sabah yürüyüşü için önerilen yeşil kıyıdır.",
       "priority": "vakit-varsa",
-      "why": "Seyhan Nehri'nin iki yakasına yayılan yaklaşık 33 hektarlık kent parkı 2004-2008 arasında yapıldı. Göletleri, yaklaşık 3 km yürüyüş ve bisiklet yolu, açık hava tiyatrosu ve kürek iskelesiyle nehir kıyısında gezmek için en rahat yerdir.",
+      "why": "Seyhan Nehri'nin iki yakasına yayılan yaklaşık 33 hektarlık kent parkı 2004-2008 arasında yapıldı. Göletleri, yaklaşık 3 km yürüyüş ve bisiklet yolu, açık hava tiyatrosu ve kürek iskelesiyle nehir kıyısında gezmeye elverişlidir.",
       "sources": [
         "Wikipedia (en)",
         "Gazete Vatan",
@@ -145,7 +145,7 @@
         "Wikidata",
         "yolcu360 blog"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "1-varda-koprusu",
@@ -245,7 +245,7 @@
       "lon": 35.80878,
       "hook": "Eski başkent Sis buradan yönetilirdi; surları 6 kilometreyi bulur.",
       "priority": "meraklisina",
-      "why": "Kozan'ın üzerindeki yaklaşık 400 metrelik tepeye kurulu kale, 1198'de başkent ilan edilen Sis'in yönetim merkeziydi. Yaklaşık 44 burcu ve 6 km'yi bulan surları vardır; bir bölümü onarıldı. Gitmeden açık mı bakılmalı.",
+      "why": "Kozan'ın üzerindeki yaklaşık 400 metrelik tepeye kurulu kale, 1198'de başkent ilan edilen Sis'in yönetim merkeziydi. Yaklaşık 44 burcu ve 6 km'yi bulan surları vardır; bir bölümü onarıldı. Gitmeden bakılmalı.",
       "sources": [
         "Küre Ansiklopedi",
         "Gazete Vatan",
@@ -253,7 +253,7 @@
         "Wikidata",
         "OpenStreetMap"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "1-misis-koprusu-ve-antik-kenti",
@@ -264,7 +264,7 @@
       "lon": 35.6259,
       "hook": "Kilise mozaiklerinin bir bölümü bulunduğu yerde korunur.",
       "priority": "vakit-varsa",
-      "why": "Ceyhan Nehri üzerindeki dokuz kemerli taş köprü, antik Mopsuestia kentinin höyüğü, 1542 tarihli Havraniye Kervansarayı ve 4. yüzyıla tarihlenen kilise mozaikleri bir aradadır; mozaiklerin bir bölümü bulunduğu yerde korunur.",
+      "why": "Ceyhan Nehri üzerindeki dokuz kemerli taş köprü, antik Mopsuestia kentinin höyüğü, 1542 tarihli Havraniye Kervansarayı ve 4. yüzyıla tarihlenen kilise mozaikleri bir aradadır.",
       "ids": {
         "osm": "way/57849335",
         "wikidata": "Q6041512"
@@ -276,7 +276,7 @@
         "Wikidata",
         "OpenStreetMap"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     }
   ],
   "foods": [
@@ -288,7 +288,7 @@
       "registrationType": "mahreç",
       "hook": "Pişerken etin üstünde oluşan yağ pideyle alınır; pide, şişin üstünde sıcak tutulur.",
       "priority": "mutlaka",
-      "description": "Bir yaşından küçük erkek kuzu eti kuyruk yağıyla birlikte zırhla elde kıyılır, yalnızca tuz ve kırmızıbiberle yoğrulup geniş demir şişlerde alevsiz meşe kömüründe pişirilir; lavaş, közlenmiş domates-biber ve sumaklı soğanla sunulur.",
+      "description": "En az bir yaşındaki erkek koyunun eti kuyruk yağıyla birlikte zırhla elde kıyılır, yalnızca tuz ve kırmızıbiberle yoğrulup geniş demir şişlerde alevsiz kömürde pişirilir; pide, közlenmiş domates-biber ve sumaklı soğanla sunulur.",
       "ingredients": [
         "Erkek koyun eti",
         "Kuyruk yağı",
@@ -313,7 +313,7 @@
         "Daily Sabah",
         "goturkiye.com"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "1-adana-salgami",
@@ -440,7 +440,7 @@
       "registrationType": "mahreç",
       "hook": "Genellikle kızartılmaz, suda haşlanır; dışı incedir ama dağılmaz.",
       "priority": "vakit-varsa",
-      "description": "Esmer bulgur (setik), irmik ve yağsız kıymayla yoğrulan hamurun içine kuzu kıyması, kuru soğan ve maydanozlu iç konur; yassı top biçimindeki köfteler tuzlu suda haşlanır, suyun yüzüne çıkınca pişmiş sayılır.",
+      "description": "Esmer bulgur (setik), irmik ve yağsız kıymayla yoğrulan hamurun içine koyun kıyması, kuru soğan ve maydanozlu iç konur; yassı top biçimindeki köfteler tuzlu suda haşlanır, suyun yüzüne çıkınca pişmiş sayılır.",
       "ingredients": [
         "Esmer ince bulgur",
         "İrmik, beyaz un",
@@ -474,7 +474,7 @@
         "yolcu360 blog",
         "yemek.com"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "1-adana-bici-bici",
@@ -484,7 +484,7 @@
       "registrationType": "mahreç",
       "hook": "Rendelenmiş buzla yapılan bu kâse, yaz akşamlarında serinletir.",
       "priority": "vakit-varsa",
-      "description": "Mısır nişastasıyla pişirilip bir gün dinlendirilen pelte küp küp kesilir, ince rendelenmiş buz, pudra şekeri ve gül suyu katılmış kırmızı şerbetle kâseye katlanır. Yaz sıcağının serinletici tatlısıdır.",
+      "description": "Mısır nişastasıyla pişirilip bir gün dinlendirilen pelte küp küp kesilir, ince rendelenmiş buz, pudra şekeri ve gül suyu katılmış kırmızı şerbetle kâseye konur. Yaz sıcağının serinletici tatlısıdır.",
       "ingredients": [
         "Nişasta",
         "Buz",
@@ -517,7 +517,7 @@
         "Posta",
         "Oggusto"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "1-adana-aslama",
@@ -658,7 +658,7 @@
       "registrationType": "mahreç",
       "hook": "Kıymalı minik mantılar nohutla birlikte salçalı, limonlu suda pişer.",
       "priority": "vakit-varsa",
-      "description": "Yüzük ya da yüksükle kesilip elde biçimlendirilen küçük hamur parçalarıyla yapılan çorba; düğün, bayram ve cenazelerde büyük kazanlarda, kadınların birlikte hazırlamasıyla pişirilir. Yüzük çorbası adıyla da tescillidir.",
+      "description": "Kare kesilen hamura kıyma konup mantı gibi kapatılır, nohutla birlikte salçalı et suyunda pişirilir; düğün gibi özel günlerde konuklara ikram edilir. Yüzük çorbası adıyla da tescillidir.",
       "ingredients": [
         "Buğday unu, yumurta, tuz",
         "Erkek koyun kıyması",
@@ -692,7 +692,7 @@
         "enuygun",
         "yolcu360 blog"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "1-adana-sikma",
@@ -702,7 +702,7 @@
       "registrationType": "mahreç",
       "hook": "Pişen ince yufka tereyağlanır, soğanlı peynirle rulo yapılır.",
       "priority": "vakit-varsa",
-      "description": "Taze yoğrulan hamurla hızla hazırlanan, dağ köylerinin ve Yörük mutfağının temel yiyeceği; Adana kahvaltısında ayranla yenir, Misis yöresiyle anılır. Kasım 2026'da tescillendi.",
+      "description": "Taze hamurdan açılan yufkaya soğanlı peynir sarılarak yapılır; dağ köylerinin ve Yörük mutfağının temel yiyeceğidir. Adana kahvaltısında ayranla yenir, Misis yöresiyle anılır. Kasım 2026'da tescillendi.",
       "ingredients": [
         "Buğday unu",
         "Beyaz peynir",
@@ -746,7 +746,7 @@
         "turna.com",
         "yemek.com"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "1-kozan-portakali",
@@ -821,7 +821,7 @@
         "1-adana-ciger-kebabi",
         "1-adana-salgami"
       ],
-      "why": "Sabah ciğeri için öne çıkan kent merkezindeki ciğerci; ciğer her sabah taze hazırlanır, yanında şalgam verilir, Adana kebabı ve kuzu şiş de pişirilir. 2025 ve 2026 tarihli iki rehberde adresiyle yer alıyor.",
+      "why": "Sabah ciğeri için öne çıkan kent merkezindeki ciğerci; ciğer her sabah taze hazırlanır, yanında şalgam verilir, Adana kebabı ve kuzu şiş de pişirilir. Yemek rehberlerinde adresiyle yer alıyor. Gitmeden bakılmalı.",
       "ids": {
         "osm": "node/7083752987"
       },
@@ -832,13 +832,13 @@
         "YouTube: Ayaküstü Lezzetler",
         "beingturkish.com"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "1-kebapci-mesut",
       "name": "Kebapçı Mesut",
       "district": "Seyhan",
-      "address": "Kocavezir Mahallesi, Karacaoğlan Caddesi, 32023. Sokak No:41",
+      "address": "Kocavezir Mahallesi, Karacaoğlan Caddesi",
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
@@ -853,7 +853,7 @@
         "yolcu360 blog",
         "enuygun"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "1-sirdanci-bedo",

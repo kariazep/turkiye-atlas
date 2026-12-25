@@ -64,16 +64,17 @@
       "lon": 30.85369,
       "hook": "Kuleli kapıdan girip sütunlu caddeden stadyuma kadar bir Pamfilya kenti dolaşılır.",
       "priority": "vakit-varsa",
-      "why": "Kent merkezine yaklaşık 17 km uzaklıktaki Pamfilya kenti 1 km²'yi aşan bir alana yayılır. Helenistik kuleli kent kapısı, sütunlu caddeler, hamamlar, agora, tiyatro ve stadyum aynı gezide görülür.",
+      "why": "Kent merkezine yaklaşık 17 km uzaklıktaki Pamfilya kenti 1 km²'yi aşan bir alana yayılır. Helenistik kuleli kent kapısı, sütunlu caddeler, hamamlar, agora ve stadyum aynı gezide görülür. Tiyatro Temmuz 2024'ten beri onarım nedeniyle ziyarete kapalıdır.",
       "fee": "ucretli",
       "museumCard": true,
       "sources": [
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "Pegasus gezi rehberi",
         "Wikidata",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Kültür Varlıkları ve Müzeler Genel Müdürlüğü (kapalı müzeler listesi)"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "7-aspendos",
@@ -287,7 +288,7 @@
       "lon": 30.4558,
       "hook": "Yamaçta yerden çıkan alevlere kısa bir patikayla yürünür.",
       "priority": "vakit-varsa",
-      "why": "Çıralı yakınındaki yamaçta yerden sızan, çoğunluğu metan olan gaz en az 2.500 yıldır kendiliğinden yanar; alevler mitolojideki Khimaira ile özdeşleştirilir. Yaklaşık 1 km'lik kolay bir patikayla Hephaistos kült alanına çıkılır, çoğu ziyaretçi akşam gelir.",
+      "why": "Çıralı yakınındaki yamaçta yerden sızan, çoğunluğu metan olan gaz en az 2.500 yıldır kendiliğinden yanar; alevler mitolojideki Khimaira ile özdeşleştirilir. Yaklaşık 1 km'lik kolay bir patikayla çıkılır. Ekim 2026'da bazı noktalardaki alevlerin söndüğü bildirildi.",
       "sources": [
         "Wikipedia (en)",
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
@@ -296,7 +297,7 @@
         "Wikidata",
         "Sözcü"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "7-myra",
@@ -384,7 +385,7 @@
       "lon": 29.44915,
       "hook": "Kanyonun denize açıldığı ağza karayolundan 187 basamakla inilir.",
       "priority": "vakit-varsa",
-      "why": "Kaş ile Kalkan arasındaki karayolunun altında, Kaputaş Kanyonu'nun denize açıldığı ağızdaki ince çakıllı plaj turkuaz suyuyla bilinir. Plaja yoldan uzun bir merdivenle inilir; su akmadığında köprünün altından kanyonun içine girilebilir.",
+      "why": "Kaş ile Kalkan arasındaki karayolunun altında, Kaputaş Kanyonu'nun denize açıldığı ağızdaki ince çakıllı plaj turkuaz suyuyla bilinir. Plaja yoldan uzun bir merdivenle inilir.",
       "sources": [
         "Küre Ansiklopedi",
         "Wikipedia (en)",
@@ -392,7 +393,7 @@
         "Wikidata",
         "Ekonomist"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "7-patara",
@@ -446,6 +447,8 @@
       "hook": "Neandertal kalıntılarının çıktığı bu gözlerde yüz binlerce yıl yaşandı.",
       "priority": "meraklisina",
       "why": "Antalya'nın yaklaşık 30 km kuzeybatısında, Yağca'da ovadan 100 metre yüksekteki yedi gözlü doğal mağara. 1946'dan beri kazılıyor; Paleolitik'ten Roma dönemine uzanan katmanlar, Helenistik yazıt ve nişler görülüyor. Neandertal insanına ait fosiller burada bulundu.",
+      "fee": "ucretli",
+      "museumCard": true,
       "ids": {
         "osm": "node/1811857904",
         "wikidata": "Q1062421"
@@ -454,7 +457,8 @@
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "Milliyet",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-25"
     },
@@ -468,6 +472,8 @@
       "hook": "Kalıntıların arasından kaynak suları akar; kentte dört yüzü aşkın kaya mezarı vardır.",
       "priority": "meraklisina",
       "why": "Toçak Dağı'nın eteğinde, MÖ 4. yüzyılda Kral Perikle döneminin Likya başkenti. Tiyatro, Ptolemaion, Gaius Caesar'ın anıtı ve Perikle'nin anıt mezarı görülür. Yeri uzun süre aranan Zeus Tapınağı'nın doğu cephesinin bulunduğu 2025 sonunda duyuruldu.",
+      "fee": "ucretli",
+      "museumCard": true,
       "ids": {
         "osm": "relation/11891477",
         "wikidata": "Q780117"
@@ -477,7 +483,8 @@
         "Finike Belediyesi",
         "Arkeonews",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-25"
     },
@@ -491,6 +498,8 @@
       "hook": "Likya'nın eski başkentinde mezarlar kayaya oyulur, dikmelerin üstüne konurdu.",
       "priority": "vakit-varsa",
       "why": "Eşen Çayı'nın doğusundaki Likya kenti, Letoon ile birlikte 1988'den beri UNESCO Dünya Mirası Listesi'nde. Tiyatro, akropol, dikme mezarlar, agora ve Bizans kiliseleri vardır; Kasım 2025'te kazılar ve bazilika mozaiklerinin onarımı sürüyordu.",
+      "fee": "ucretli",
+      "museumCard": true,
       "ids": {
         "osm": "way/183321152",
         "wikidata": "Q464936"
@@ -499,7 +508,8 @@
         "UNESCO Dünya Mirası Merkezi",
         "Haberler.com (AA)",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-25"
     },
@@ -513,6 +523,8 @@
       "hook": "Dağ yamacında sütunlu cadde, zeytinyağı işlikleri ve vaftiz mağarası gezilir.",
       "priority": "vakit-varsa",
       "why": "Alanya'nın yaklaşık 20 km güneydoğusunda, kıyıya bakan dağlık alandaki kent en parlak dönemini 2-4. yüzyıllarda yaşadı. Tiyatrosu, hamamı, stadyumu ve sarnıçları vardır; kazılar sürüyor. Temmuz 2026'da yeni karşılama merkezinin açıldığı duyuruldu.",
+      "fee": "ucretli",
+      "museumCard": true,
       "ids": {
         "osm": "way/114278851",
         "wikidata": "Q1431866"
@@ -522,7 +534,8 @@
         "Hürriyet Daily News",
         "İletişim Başkanlığı",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-25"
     },
@@ -536,6 +549,8 @@
       "hook": "52 santimlik bronz Herakles heykeli kendi salonunda sergilenir.",
       "priority": "vakit-varsa",
       "why": "1967'de açılan ve 2012'de yenilenen müze, kaleye çıkan yolun başındadır. Gemicilik ve Alanya Kalesi salonları, sikkeler, cam ve takılar gezilir; bahçede zeytin işliği köşesi, girişte çocuk etkinlik odası vardır. Kaleden ayrı biletle girilir.",
+      "fee": "ucretli",
+      "museumCard": true,
       "kids": "uygun",
       "access": "uygun",
       "ids": {
@@ -547,7 +562,8 @@
         "Küre Ansiklopedi",
         "Ulusal Kanal",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-25"
     },
@@ -561,6 +577,8 @@
       "hook": "Heykel ve lahitler, 2. yüzyıldan kalma bir Roma hamamının salonlarında durur.",
       "priority": "vakit-varsa",
       "why": "Agora Hamamı 1959-1961'de onarıldı ve 1962'de müze olarak açıldı. Side kazılarından çıkan heykel, lahit, yazıt, cam ve sikkeler sergilenir. Yenilenen müze Kasım 2024'te yeniden açıldı; ören yerinden ayrı biletle gezilir.",
+      "fee": "ucretli",
+      "museumCard": true,
       "ids": {
         "osm": "way/484336466",
         "wikidata": "Q6032977"
@@ -569,7 +587,8 @@
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "Gazete Vatan (AA)",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-25"
     }
@@ -717,7 +736,7 @@
       "registrationType": "mahreç",
       "hook": "Safranlı, yumurtalı terbiyesi krema kıvamındadır; altında simit bulunur.",
       "priority": "vakit-varsa",
-      "description": "Haşlanan dana kelle ve incik etinin yumurta, un ve safranla hazırlanan terbiyeli et suyuyla birleştirildiği çorba; kâsenin dibine yörenin susamsız koşma simidi konur, sarımsak ve sirkeyle yenir.",
+      "description": "Haşlanan kelle etinin, kaval kemiği suyu ile yumurta, un ve safranlı terbiyeyle birleştirildiği çorba; kâsenin dibine yörenin susamsız koşma simidi konur, sarımsak ve sirkeyle yenir.",
       "ingredients": [
         "Kelle eti",
         "Kaval kemiği",
@@ -745,7 +764,7 @@
         "tripuck",
         "Muratpaşa Belediyesi"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "7-hibes",
@@ -814,7 +833,7 @@
       "registrationType": "mahreç",
       "hook": "Adını içindeki küçük köftelerden alır; düğün sofralarının çorbasıdır.",
       "priority": "vakit-varsa",
-      "description": "Haşlanmış tavuk, pirinçli küçük köfteler, nohut ve pirincin salçalı ve naneli et suyunda pişirildiği Alanya çorbası; özel günlerde, kalabalık sofralarda ve ramazanda yapılır.",
+      "description": "Haşlanmış tavuk ya da işkembe, pirinçli küçük köfteler, nohut ve pirincin salçalı ve naneli et suyunda pişirildiği Alanya çorbası; özel günlerde, kalabalık sofralarda ve ramazanda yapılır.",
       "ingredients": [
         "Yağsız keçi kıyması",
         "İşkembe ya da tavuk eti",
@@ -842,7 +861,7 @@
         "etstur Let's Go",
         "Cumhuriyet"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "7-alanya-fistikli-limonata",
