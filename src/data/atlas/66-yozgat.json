@@ -1,8 +1,10 @@
 {
   "schemaVersion": 2,
   "province": 66,
-  "updatedOn": "2026-12-24",
-  "contentLevel": 1,
+  "updatedOn": "2026-12-25",
+  "contentLevel": 2,
+  "tagline": "Arabaşısı, karaçamlı millî parkı ve Sarıkaya'daki Roma hamamıyla bilinir.",
+  "intro": "Yozgat'ta gezinin başlangıcı şehir merkezidir: Çapanoğulları döneminden kalan camiler, saat kulesi ve hemen güneydeki Çamlık birbirine yakındır. Sorgun'da Kerkenes'in Demir Çağı surları, Sarıkaya'da sıcak su üzerine kurulu Roma hamamı, uzak ilçelerde Selçuklu ve Dulkadirli yapıları görülür. Sofrada hamurla yutulan arabaşı, toprak kapta pişen desti kebabı ve tandır kebabı vardır; parmak çöreği, Sorgun yağlısı ve çanak peyniri de tescillidir.",
   "whenToGo": "Hava haziran başından eylül sonuna kadar gezmek için ılımandır. Kış soğuk geçer.",
   "bestMonths": [
     6,
@@ -18,6 +20,8 @@
       "kind": "doga",
       "lat": 39.804722,
       "lon": 34.811389,
+      "hook": "Kent merkezine yakındır; doğa yürüyüşü ve günübirlik dinlenme için gelinir.",
+      "priority": "mutlaka",
       "why": "Şehir merkezinin hemen güneyinde, 1958'de ilan edilen ve Türkiye'nin ilk millî parkı olarak bilinen çamlık. Yaşı birkaç yüz yılı bulan Anadolu karaçamlarının arasında yürüyüş yolları, seyir terasları ve piknik alanları var.",
       "sources": [
         "Wikipedia (en)",
@@ -36,6 +40,8 @@
       "kind": "cami",
       "lat": 39.821806,
       "lon": 34.805639,
+      "hook": "İki kardeşin ayrı zamanlarda yaptırdığı iki bölümden oluşur.",
+      "priority": "mutlaka",
       "why": "Şehir merkezinde, Bozok'u yöneten Çapanoğlu Mustafa Bey'in 1779'da yaptırdığı kubbeli cami; kardeşi Süleyman Bey 1790'larda kuzeyine ikinci bir bölüm ekletti. Renkli mermer, akantus yaprakları ve kıvrımlı motiflerle Osmanlı barok süslemesinin Anadolu'daki örneklerinden.",
       "sources": [
         "TDV İslâm Ansiklopedisi",
@@ -54,6 +60,8 @@
       "kind": "cami",
       "lat": 39.8227501,
       "lon": 34.8017921,
+      "hook": "Barok ve rokoko süslemeler mihraba, iç duvarlara ve kornişlere yayılır.",
+      "priority": "vakit-varsa",
       "why": "Şehir merkezinde, kitabesine göre 1800'de Çapanoğullarının başçavuşu Halil Ağa'nın yaptırdığı cami. İç duvarlarındaki barok ve rokoko etkili kalem işleri ile köprü, çeşme ve ev betimleyen manzara resimleriyle bilinir.",
       "sources": [
         "İstiklal",
@@ -71,6 +79,8 @@
       "kind": "kule",
       "lat": 39.822139,
       "lon": 34.808194,
+      "hook": "Kesme taştan yedi katlı kule, kent meydanında durur.",
+      "priority": "vakit-varsa",
       "why": "Şehir merkezindeki meydanda, Osmanlı'nın son döneminden kalan kesme taş saat kulesi; Çapanoğlu Camii'ne birkaç dakika yürüme uzaklığında. Yapım yılı çoğu kaynakta 1908, birinde 1897 olarak geçer.",
       "sources": [
         "Wikipedia (en)",
@@ -89,15 +99,19 @@
       "kind": "muze",
       "lat": 39.823333,
       "lon": 34.805,
+      "hook": "Kerkenes kazısının buluntularını da saklar; Aralık 2023'ten beri kapalıdır.",
+      "priority": "vakit-varsa",
       "status": "gecici-kapali",
       "why": "Şehir merkezinde, 1871 tarihli Nizamoğlu Konağı'nda 1985'te açılan müze. Heykel, sikke ve mühür gibi arkeoloji buluntuları ile yöreye ait giysi, halı, el yazması ve ev eşyası birlikte sergilenir. Aralık 2023'ten beri bakım ve onarım için geçici olarak kapalı. Gitmeden bakılmalı.",
+      "fee": "ucretsiz",
       "sources": [
         "Wikipedia (en)",
         "Küre Ansiklopedi",
         "goturkiye.com",
         "Wikidata",
         "Kültür Varlıkları ve Müzeler Genel Müdürlüğü (kapalı müzeler listesi)",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "haberler.com"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -108,11 +122,14 @@
       "kind": "tarihi-alan",
       "lat": 39.8583931,
       "lon": 34.5071472,
+      "hook": "Güneybatı yamacında kayaya oyulmuş, tek odalı iki Roma dönemi mezarı belgelendi.",
+      "priority": "meraklisina",
       "why": "Şehrin yaklaşık 40 km batısında, Büyüknefes köyü çevresinde, MÖ 3. yüzyılda yerleşen Galat Trokmi boyunun başlıca kenti sayılan Tavium'un yeri. 1997'den beri yüzey araştırması yapıldı, kapsamlı kazı yok; görülecek kalıntı az. Gitmeden bakılmalı.",
       "sources": [
         "Wikipedia (en)",
         "Küre Ansiklopedi",
-        "Wikidata"
+        "Wikidata",
+        "Zenodo (Tavium kaya mezarları, 2026)"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -123,12 +140,15 @@
       "kind": "tarihi-alan",
       "lat": 39.75,
       "lon": 35.065556,
+      "hook": "Kazıda bir yapı grubundan çok sayıda fildişi, kemik ve boynuz eşya çıktı.",
+      "priority": "meraklisina",
       "why": "Sorgun'a yaklaşık 13 km, Şahmuratlı köyü üstündeki Kerkenes Dağı'nda, 7 km'lik taş surla çevrili yaklaşık 2,5 km²'lik Demir Çağı kenti; MÖ 6. yüzyıl ortasında yakılıp terk edildi. Antik Pteria olduğu önerilir, kesin değil. Kazılar sürüyor; ziyaret gitmeden bakılmalı.",
       "sources": [
         "Wikipedia (en)",
         "Küre Ansiklopedi",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "haberler.com"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -139,6 +159,8 @@
       "kind": "tarihi-alan",
       "lat": 39.8132254,
       "lon": 35.3578341,
+      "hook": "Bazalt aslan heykeli kaçak kazılarda zarar gördü.",
+      "priority": "meraklisina",
       "why": "Sorgun'un yaklaşık 15 km doğusunda, Karakız beldesinde Hitit dönemine tarihlenen taş ocağı ve heykel atölyesi; yarım kalmış heykel blokları ve bir bazalt aslan heykeli var. Kalıntılar dağınık, defineciler zarar verdi. Gitmeden bakılmalı.",
       "sources": [
         "Hittite Monuments",
@@ -155,6 +177,8 @@
       "kind": "tarihi-alan",
       "lat": 39.4948656,
       "lon": 35.3763111,
+      "hook": "Sıcak suyu yaklaşık 2.000 yıldır akar; 2025'te 50.000 dolayında ziyaretçi geldi.",
+      "priority": "mutlaka",
       "why": "Sarıkaya'nın ortasında, MS 2. yüzyılda sıcak su kaynağı üzerine yapılan Roma hamamı; yaklaşık 23x13 m'lik büyük havuzu ve mermer cephe kalıntısı var. 2018'de UNESCO Dünya Mirası Geçici Listesi'ne girdi; çevre düzenlemesinden sonra ziyarete açıldı.",
       "fee": "ucretsiz",
       "sources": [
@@ -176,6 +200,8 @@
       "kind": "kale",
       "lat": 39.7425208,
       "lon": 35.8377135,
+      "hook": "Kalenin büyük bölümü ayaktadır; Mahmut Çelebi'nin türbesinde kubbe yıkıktır.",
+      "priority": "meraklisina",
       "why": "Muşalikalesi köyünün kuzeyindeki yüksek tepede Selçuklu dönemine bağlanan kale; batı yamacında 15. yüzyıldan kalan, süslemesiz Ali Çelebi ve Mahmut Çelebi türbeleri var. Türbelerin örtüsü çökmüş. Gitmeden bakılmalı.",
       "sources": [
         "Küre Ansiklopedi",
@@ -192,6 +218,8 @@
       "kind": "tarihi-alan",
       "lat": 39.915554,
       "lon": 35.648639,
+      "hook": "Eskiden işlek olan bir ticaret yolunun üzerindedir.",
+      "priority": "meraklisina",
       "why": "Çekerek Irmağı kıyısında, Anadolu Selçuklu döneminden kalan moloz taş ve kireç harçlı kervansaray; beşik tonozlu büyük salonu seçilebiliyor. Büyük kısmı ayakta ama onarım görmedi, taşları aşınmış. Gitmeden bakılmalı.",
       "sources": [
         "Küre Ansiklopedi",
@@ -207,6 +235,8 @@
       "kind": "turbe",
       "lat": 39.2409264,
       "lon": 35.5110241,
+      "hook": "Düzgün kesme taşlarının rengi sarı ile kızıl arasında değişir.",
+      "priority": "meraklisina",
       "why": "Çandır'da, eski mezar taşlarının arasındaki sekizgen türbe; içindeki kitabeye göre 1499-1500'de Dulkadiroğlu Şahruh Bey'in eşi Şah Sultan Hatun adına yapıldı. Açık ve koyu tonlu kesme taşları ve mermer kapı çerçevesiyle büyük ölçüde özgün durumda.",
       "sources": [
         "Küre Ansiklopedi",
@@ -222,6 +252,8 @@
       "kind": "cami",
       "lat": 39.511809834,
       "lon": 34.923709228,
+      "hook": "Planı, ahşap direkli camilerdeki Selçuklu geleneğini yansıtır.",
+      "priority": "meraklisina",
       "why": "Paşaköy'de, 1773'te Çerkez Mehmet Bey'in yaptırdığı ahşap direkli, ahşap tavanlı cami; tavan süslemeleri ve oymalarıyla bilinir. 2022 onarımında boya altından özgün duvar resimleri çıktı; yeniden ibadete açık.",
       "sources": [
         "Cumhuriyet",
@@ -238,6 +270,8 @@
       "kind": "kopru",
       "lat": 39.71516,
       "lon": 34.256723,
+      "hook": "Kemerlerinin en genişi 11,20 metre kadar açılır, 5,50 metre yükselir.",
+      "priority": "vakit-varsa",
       "why": "Sekili köyünde Delice Irmağı üzerinde, yaklaşık 60 m uzunluğunda, dört sivri kemerli kesme taş köprü; kitabesi yok, mimarisine göre 13. yüzyıl Selçuklu dönemine bağlanır. 2019'da onarıldı, yalnızca yayalara açık.",
       "sources": [
         "Gazete Vatan",
@@ -254,17 +288,33 @@
       "category": "corba",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Ekmek yerine soğuk hamurla içilir; Sorgun'un bir köyünde şenliği yapılır.",
+      "priority": "mutlaka",
       "description": "Tavuk, hindi ya da kaz etiyle hazırlanan salçalı, biberli sıcak çorba; yanında un ve suyla pişirilip tepsilerde soğutulan, dilimlenmiş katı hamur gelir. Hamur kaşıkla çorbaya batırılıp çiğnenmeden yutulur. Kış gecelerinde, misafirlikte yenir.",
+      "ingredients": [
+        "Tavuk, kaz ya da hindi eti",
+        "Un",
+        "Su",
+        "Tereyağı",
+        "Domates salçası",
+        "Pul biber, karabiber, tuz"
+      ],
+      "origin": "Adının “ara aşı” sözünden türediği anlatılır.",
+      "whenEaten": "Kışın, uzun gecelerde sohbet eşliğinde yenir.",
+      "howEaten": "Ekmek yerine hamurla yenir: hamur kaşığa konur, çorbayla birlikte çiğnenmeden yutulur.",
       "registration": {
         "no": 178,
         "date": "2013-12-27",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Burunören köyündeki şenlikte ikram edilir; 2026'da altıncısı yapıldı. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "CNN Türk",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Yeni Birlik Gazetesi",
+        "Haber Kenti"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -274,20 +324,37 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Kuzu eti soğan, domates, biber, sarımsak ve baharatla toprak bir destiye doldurulur; ağzı kapatılıp ateşte saatlerce ağır ağır pişirilir. Sofraya desti içinde gelir. Nevşehir'in testi kebabından ayrı tescilli bir üründür.",
+      "hook": "Toprak kap, ağız kısmına vurulan tek çekiç darbesiyle kırılır.",
+      "priority": "mutlaka",
+      "description": "Kuzu eti; domates, biber, sarımsak ve baharatla toprak bir destiye doldurulur; ağzı kapatılıp ateşte saatlerce ağır ağır pişirilir. Sofraya desti içinde gelir. Nevşehir'in testi kebabından ayrı tescilli bir üründür.",
+      "ingredients": [
+        "Kuzu eti",
+        "Domates",
+        "Sarımsak",
+        "Sivri biber",
+        "Tereyağı",
+        "Karabiber, tuz"
+      ],
+      "origin": "Adını pişirildiği toprak kaptan alır; Selçuklu ve Osmanlı mutfağında çömlek kebabı diye bilinir. Bozok sancak beyinin bu yemeği özel misafirleri için hazırlattığı da rivayet edilir.",
+      "whenEaten": "Özel günlerde ve davetlerde hazırlanır; ramazanda iftar sofralarına da gelir.",
+      "howEaten": "Çoğu kez pilav, bulgur ya da lavaşla sunulur.",
       "registration": {
         "no": 1471,
         "date": "2023-09-19",
+        "holder": "Yozgat Belediyesi",
+        "area": "Yozgat ili",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "2020'de belediyenin sosyal tesislerinde pişirilip evlere gönderiliyordu; bugün sunulup sunulmadığı önceden sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "TRT Haber",
         "CNN Türk",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Yozgatpedia (Bozok Üniversitesi)"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "66-yozgat-tandir-kebabi",
@@ -295,12 +362,22 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Yanındaki lavaş, tandır ocağında biriken yağla yağlanır.",
+      "priority": "vakit-varsa",
       "description": "Bir yaşından küçük toklu kuzunun büyük parçaları yalnızca tuzlanıp bir gün dinlendirilir; ateş tuğlasından kuyu biçimli tandırda, ortadaki demire şişlerle asılarak meşe odunu közünde pişirilir. İnce dilimlenip lavaş ve soğanla verilir.",
+      "ingredients": [
+        "Toklu kuzu eti",
+        "Kaya tuzu"
+      ],
+      "origin": "Selçuklu dönemindeki “biryan” kebabı geleneğine bağlanır.",
+      "whenEaten": "Hem sıradan günlerde hem özel günlerde yenir.",
+      "howEaten": "İnce dilimlenir; közlenmiş biber, soğan ve lavaşla sunulur.",
       "registration": {
         "no": 265,
         "date": "2017-12-07",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Yörede yaygın olarak hazırlanır. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -315,17 +392,35 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Ekşi maya da katılan mayalı hamur parmak kalınlığında şeritler halinde yan yana dizilir, uçları birleştirilir; üstüne yumurta sürülüp fırında kızarana dek pişirilir. Kahvaltıda, bayram sabahları ve misafire ikram edilir.",
+      "hook": "Dışı çıtır, içi yumuşaktır; kebabın ve et yemeklerinin yanına da konur.",
+      "priority": "vakit-varsa",
+      "description": "Ekşi maya da katılan mayalı hamur parmak kalınlığında şeritler halinde yan yana dizilir, uçları birleştirilir; üstüne yumurta sürülüp fırında kızarana dek pişirilir. Kahvaltıda ve bayram sabahları yenir, misafire ikram edilir.",
+      "ingredients": [
+        "Un",
+        "Su",
+        "Tuz",
+        "Maya",
+        "Ekşi maya"
+      ],
+      "origin": "Adını parmağa benzeyen biçiminden alır.",
+      "whenEaten": "Kahvaltıda ve misafir ikramında yenir.",
+      "howEaten": "Kebap ve et yemeklerinin yanında da tüketilir.",
+      "variants": "Tuzlusu ve hafif tatlısı vardır; üstüne isteğe göre çörek otu ve susam serpilir.",
       "registration": {
         "no": 179,
         "date": "2013-12-27",
+        "holder": "Yozgat Belediyesi",
+        "area": "Yozgat ili",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "2025'te Sorgun'da bir fırında yapılıyordu; önceden sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "CNN Türk",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Yeni Birlik Gazetesi",
+        "Yozgatpedia (Bozok Üniversitesi)"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -335,17 +430,26 @@
       "category": "peynir",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Kumda dört ile altı ay bekledikten sonra yemeye hazır olur.",
+      "priority": "vakit-varsa",
       "description": "İnek, koyun ve keçi sütünden mayalanan peynirin pıhtısı süzülüp bastırılır, tuzlanarak pişmiş topraktan çanaklara sıkıca doldurulur. Çanaklar serin bir yerde kuma gömülerek olgunlaştırılır; tuzlu ve aroması yoğun bir peynir çıkar.",
+      "ingredients": [
+        "İnek, koyun ya da keçi sütü",
+        "Peynir mayası",
+        "Tuz"
+      ],
       "registration": {
         "no": 281,
         "date": "2017-12-18",
         "group": "Peynirler"
       },
+      "howToFind": "Recepli köyü, üretildiği bilinen yerlerdendir. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "Wow Cappadocia",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Yozgatpedia (Bozok Üniversitesi)"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -355,16 +459,30 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "En az yedi kattan oluşur; bayram ve düğün kahvaltılarını süsler.",
+      "priority": "vakit-varsa",
       "description": "Sorgun fırınlarının katmerli ekmeği: mayalı hamur bezelere ayrılır, bol katı yağla açılıp katlanarak kat kat yapılır, üstüne yumurta sarısı sürülüp odun ateşli fırında pişirilir. Kahvaltıda ve gün içinde çayla yenir; günlük tüketilir.",
+      "ingredients": [
+        "Un",
+        "Su",
+        "Maya, ekşi maya",
+        "Tuz",
+        "Tereyağı ya da katı yağ",
+        "Yumurta"
+      ],
+      "whenEaten": "Bayram, düğün ve özel gün kahvaltılarında yenir; günün her saatinde çayla da tüketilir.",
+      "variants": "Sadesi ve peynirlisi vardır; daire ya da elips biçiminde yapılır.",
       "registration": {
         "no": 672,
         "date": "2021-02-12",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Sorgun'daki fırınlarda satılır; pişirildiği gün alınması önerilir.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Wow Cappadocia",
-        "Posta"
+        "Posta",
+        "Yozgatpedia (Bozok Üniversitesi)"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -374,12 +492,24 @@
       "category": "icecek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Bir litre süte beş gram tozu, seksen gram da toz şeker konur.",
+      "priority": "vakit-varsa",
       "description": "Akdağmadeni'de tarlada yetiştirilen Dactylorhiza romana orkidesinin yumrularından elde edilen toz; yumrular haşlanıp gölgede kurutulur ve taş değirmende öğütülür. Sütle ve şekerle koyulaşana dek pişirilip tarçınla sıcak içilir. Gitmeden bakılmalı.",
+      "ingredients": [
+        "Salep tozu",
+        "Süt",
+        "Toz şeker"
+      ],
+      "origin": "Tescil belgesi geçmişini Osmanlı dönemine dayandırır.",
+      "howEaten": "Şekerle harmanlanan toz, kaynamış sütte yaklaşık 30 dakika karıştırılarak içecek hâline getirilir.",
       "registration": {
         "no": 889,
         "date": "2021-09-16",
+        "holder": "Akdağmadeni Belediyesi",
+        "area": "Yozgat ili Akdağmadeni ilçesi",
         "group": "Diğer ürünler"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -393,12 +523,21 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Dilimlenirken ortası bütün bırakılır; adı da bu sunumdan gelir.",
+      "priority": "vakit-varsa",
       "description": "Aydıncık'ta yetişen, ince sarı ve dilimli kabuklu, turuncu etli, kokulu kavun; yörede yer muzu da denir, tadı muza benzetilir. Hasadı temmuz sonunda başlar ve ağustos boyunca sürer.",
+      "origin": "Adını, dilimlenip ortası bütün bırakılarak sunulmasından alır.",
+      "howEaten": "Ortası bütün kalacak biçimde dilimlenerek sunulur.",
+      "months": [
+        7,
+        8
+      ],
       "registration": {
         "no": 524,
         "date": "2020-08-25",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "2024'te Aydıncık'ta bir çiftçi siparişle başka illere de gönderiyordu; önceden sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -407,5 +546,27 @@
       "verifiedOn": "2026-12-21"
     }
   ],
-  "venues": []
+  "venues": [],
+  "buys": [
+    {
+      "id": "66-aydincik-ametist-taki",
+      "name": "Aydıncık Ametist ve Kalsedon Takıları",
+      "kind": "el-sanati",
+      "hook": "İlçenin dağlarından çıkan taşları Aydıncıklı kadınlar işler.",
+      "description": "Aydıncık'ın dağlık kesiminden çıkan ametist, kalsedon ve benzeri yarı değerli taşlar, ilçedeki kadınların kurduğu atölyede kolye, yüzük, küpe, bileklik ve süs eşyasına dönüşür. 2017'de kurulan kooperatifleri 2023'te bu ürünleri satıyordu.",
+      "whereToBuy": [
+        {
+          "name": "Aydıncık Kadın Girişimi Kooperatifi",
+          "kind": "uretici",
+          "district": "Aydıncık",
+          "note": "2023'te ürünlerin satışını yapıyordu; satış için önceden sorulmalı."
+        }
+      ],
+      "sources": [
+        "Türkiye Gazetesi",
+        "Gazete Vatan"
+      ],
+      "verifiedOn": "2026-12-25"
+    }
+  ]
 }

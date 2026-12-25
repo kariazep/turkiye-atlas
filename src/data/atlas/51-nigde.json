@@ -1,8 +1,10 @@
 {
   "schemaVersion": 2,
   "province": 51,
-  "updatedOn": "2026-12-24",
-  "contentLevel": 1,
+  "updatedOn": "2026-12-25",
+  "contentLevel": 2,
+  "tagline": "Kaya manastırı, Selçuklu camisi, Aladağlar'ı ve taş fırında pişen tavasıyla bilinir.",
+  "intro": "Niğde'nin merkezinde kale tepesi, 1223 tarihli Alaeddin Camii ve 2026'da yeniden açılan Sungurbey Camii birbirine yakındır. Gümüşler'de kayaya oyulmuş bir manastır, Kemerhisar'da Tyana'nın Roma su kemerleri görülür. Çamardı'dan Aladağlar'a, Ulukışla'dan Bolkar'ın göllerine çıkılır. Sofrada Niğde tavası, Bor söğürmesi ve ramazanda tahinli öne çıkar; Darboğaz'ın kirazı da tescillidir. Arkeoloji müzesi güçlendirme için kapalıdır.",
   "whenToGo": "Hava mayıs başından eylül sonuna kadar gezmek için ılımandır.",
   "bestMonths": [
     5,
@@ -19,6 +21,8 @@
       "kind": "kale",
       "lat": 37.96834,
       "lon": 34.67944,
+      "hook": "Eski şehrin ortasındaki tepede, park içinde bir saat kulesiyle durur.",
+      "priority": "vakit-varsa",
       "why": "Eski şehrin ortasındaki tepede, kökeni kesin bilinmeyen ve sonraki dönemlerde onarılan kale. İç kalenin köşesinde 20. yüzyıl başında yapılan saat kulesi durur; kale tepesi bugün belediyenin düzenlediği bir park.",
       "ids": {
         "osm": "node/1757257426",
@@ -40,6 +44,8 @@
       "kind": "cami",
       "lat": 37.96638,
       "lon": 34.67876,
+      "hook": "Yaz sabahları kapısında beliren gölge, taçlı bir kadın başını andırır.",
+      "priority": "mutlaka",
       "why": "Kale tepesinde, 1223'te Niğde sancak beyi Zeynettin Beşare'nin yaptırdığı Selçuklu camisi. Doğu taçkapısında yaz aylarında sabah belli bir saatte güneşin düşürdüğü gölge, halkın 'taçlı kadın başı' dediği bir yüz biçimi oluşturur.",
       "sources": [
         "Niğde İl Kültür ve Turizm Müdürlüğü",
@@ -47,7 +53,8 @@
         "Wikipedia (en)",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Habertürk (İHA)"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -58,6 +65,8 @@
       "kind": "cami",
       "lat": 37.96568,
       "lon": 34.67737,
+      "hook": "2023'te başlayan onarımın ardından 2026'da yeniden ibadete açıldı.",
+      "priority": "vakit-varsa",
       "why": "Kalenin güneybatısında, İlhanlı döneminde Niğde valisi Sungur Bey'in 1335 dolaylarında yaptırdığı cami; inşa kitabesi yok. Doğu ve kuzeyde iki ana girişi var; kuzey kapısının özgün ahşap oymalı kanatları yapının en dikkat çeken parçasıdır.",
       "ids": {
         "osm": "way/235332098",
@@ -68,7 +77,8 @@
         "T.C. Kültür ve Turizm Bakanlığı",
         "Wikipedia (en)",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Yeni Birlik Gazetesi"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -79,6 +89,8 @@
       "kind": "turbe",
       "lat": 37.97237,
       "lon": 34.67587,
+      "hook": "İçi kapalı olsa da dış yüzündeki aslan ve insan yüzlü kabartmalar görülür.",
+      "priority": "vakit-varsa",
       "why": "Anadolu Selçuklu hükümdarı IV. Rükneddin Kılıç Arslan'ın kızı Hüdavend Hatun'un 1312'de yaptırdığı, kendi mezarının bulunduğu türbe. Dış cephesindeki aslan ve insan yüzlü figür kabartmalarıyla bilinir. İçi ziyarete kapalı; gitmeden bakılmalı.",
       "sources": [
         "Niğde İl Kültür ve Turizm Müdürlüğü",
@@ -97,8 +109,12 @@
       "kind": "muze",
       "lat": 37.96832,
       "lon": 34.67237,
+      "hook": "Köşk Höyük, Porsuk ve Tyana buluntularının müzesi; Aralık 2023'ten beri kapalı.",
+      "priority": "vakit-varsa",
       "status": "gecici-kapali",
       "why": "Şehir merkezinde, ilin kazı buluntularının toplandığı müze: Köşk Höyük'ün Neolitik buluntuları, Porsuk kazısından çıkanlar ve Tyana'dan heykel ile mimari parçalar burada sergilenir. Aralık 2023'ten beri güçlendirme için geçici olarak kapalı. Gitmeden bakılmalı.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Wikipedia (en)",
         "Niğde İl Kültür ve Turizm Müdürlüğü",
@@ -106,7 +122,8 @@
         "OpenStreetMap",
         "Wikidata",
         "Kültür Varlıkları ve Müzeler Genel Müdürlüğü (kapalı müzeler listesi)",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "soL Haber"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -117,6 +134,8 @@
       "kind": "kilise",
       "lat": 37.99834,
       "lon": 34.77202,
+      "hook": "“Gülümseyen Meryem Ana” freskiyle tanınır.",
+      "priority": "mutlaka",
       "why": "Gümüşler beldesinde kayaya oyulmuş Bizans manastırı. Kilisesindeki duvar resimleri renklerini iyi korumuştur; Meryem ile çocuk İsa, İsa'nın doğuşu ve tapınağa sunuluşu sahneleri seçilir.",
       "fee": "ucretli",
       "museumCard": true,
@@ -126,7 +145,8 @@
         "Wikipedia (en)",
         "goturkiye.com",
         "Wikidata",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "NTV"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -137,7 +157,9 @@
       "kind": "kilise",
       "lat": 38.01876,
       "lon": 34.74091,
-      "why": "Aktaş beldesinin yaklaşık 8 km kuzeydoğusunda, İstanbul'dan Kilikya'ya giden yol üzerindeki Geç Antik Çağ yerleşimi Andabalis'in kalıntıları. Ana yapı, Konstantin'in annesi Helena'ya adanan kilise; 1996'da başlayan onarımın ardından ziyarete açıldı.",
+      "hook": "Konstantin'in annesine adanan kilise, 1996'da başlayan onarımın ardından açıldı.",
+      "priority": "vakit-varsa",
+      "why": "Niğde'nin yaklaşık 8 km kuzeydoğusundaki Aktaş beldesinde, İstanbul'dan Kilikya'ya giden yol üzerindeki Geç Antik Çağ yerleşimi Andabalis'in kalıntıları. Ana yapı, Konstantin'in annesi Helena'ya adanan kilise; 1996'da başlayan onarımın ardından ziyarete açıldı.",
       "fee": "ucretli",
       "museumCard": true,
       "sources": [
@@ -147,9 +169,10 @@
         "goturkiye.com",
         "OpenStreetMap",
         "Wikidata",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Aile ve Sosyal Hizmetler Bakanlığı"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "51-narligol",
@@ -158,6 +181,8 @@
       "kind": "gol",
       "lat": 38.34036,
       "lon": 34.457,
+      "hook": "Sönmüş bir volkanın kraterini doldurur; çevresinde sıcak su kaynakları vardır.",
+      "priority": "vakit-varsa",
       "why": "Narköy yakınında, Niğde-Aksaray sınırında sönmüş bir volkanın krateri içinde oluşmuş maar gölü. Çevresinde sıcak su kaynakları var; kıyıdaki kuyulardan çıkan termal su yakındaki otellerde kullanılıyor.",
       "sources": [
         "Wikipedia (en)",
@@ -174,16 +199,20 @@
       "kind": "tarihi-alan",
       "lat": 37.8266,
       "lon": 34.58036,
-      "why": "Kemerhisar'da, Hititlerin Tuwanuwa, Romalıların Tyana dediği kentin kalıntıları arasında ayakta kalan Roma su kemerleri; suyu Bahçeli'deki Roma Havuzu'ndan kente taşırdı. Gömülü bölümleri 2024'te açılmaya başlandı; düzenleme sürüyor olabilir, gitmeden bakılmalı.",
+      "hook": "Roma'dan kalan kemerlerin yaklaşık 1,5 kilometrelik bölümü ayaktadır.",
+      "priority": "mutlaka",
+      "why": "Kemerhisar'da, Hititlerin Tuwanuwa, Romalıların Tyana dediği kentin kalıntıları arasında ayakta kalan Roma su kemerleri; suyu Bahçeli'deki Roma Havuzu'ndan kente taşırdı. Gömülü bölümleri 2024'te açılmaya başlandı. Temmuz 2026'da antik kentte kazı sürüyordu. Gitmeden bakılmalı.",
       "sources": [
         "Niğde İl Kültür ve Turizm Müdürlüğü",
         "İstiklal",
         "Küre Ansiklopedi",
         "Wikipedia (en)",
         "goturkiye.com",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Gazete Vatan",
+        "Türkiye Today"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "51-kosk-hoyuk",
@@ -192,6 +221,8 @@
       "kind": "tarihi-alan",
       "lat": 37.84781,
       "lon": 34.61191,
+      "hook": "Sıvanıp boyanmış kafataslarının bulunduğu Neolitik yerleşimdir.",
+      "priority": "meraklisina",
       "why": "Bahçeli yakınında, Tyana'nın kuzeyindeki Neolitik ve Erken Kalkolitik yerleşim. Sıvanıp boyanmış kafatasları ve ev tabanlarına gömülmüş çocuklar bulundu; buluntular Niğde Müzesi'nde. Ankara Üniversitesi 1981'den beri kazıyor. Gezilebilirliği gitmeden bakılmalı.",
       "ids": {
         "osm": "way/208067093",
@@ -212,6 +243,8 @@
       "kind": "tarihi-alan",
       "lat": 38.17209,
       "lon": 34.49379,
+      "hook": "Neolitik ve Kalkolitik katmanlı alanda obsidyen aletler ve bezemeli çömlekler bulundu.",
+      "priority": "meraklisina",
       "why": "Çiftlik ilçe merkezi yakınında, Neolitik ve Kalkolitik katmanları olan höyük; obsidyen aletler ve bezemeli çanak çömlek bulundu. 2000'den bu yana İstanbul Üniversitesi'nden Erhan Bıçakçı başkanlığında kazılıyor. Alanın gezilebilirliği gitmeden bakılmalı.",
       "ids": {
         "osm": "way/982231396",
@@ -232,13 +265,16 @@
       "kind": "tarihi-alan",
       "lat": 37.54725,
       "lon": 34.48187,
+      "hook": "Arastasında, çoğu ocaklı dükkânlar tonozlu bir sokağın iki yanına dizilir.",
+      "priority": "vakit-varsa",
       "why": "Ulukışla çarşısında, Ankara-Adana yolu üzerinde, Öküz Mehmet Paşa'nın 17. yüzyıl başında yaptırdığı yolcu konaklama külliyesi. Doğu-batı uzanan kapalı arasta ile onun kuzeyindeki, çevresi odalarla sarılı kare avlulu kervansaraydan oluşur.",
       "sources": [
         "Niğde İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "TDV İslâm Ansiklopedisi"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -249,6 +285,8 @@
       "kind": "gol",
       "lat": 37.403,
       "lon": 34.55801,
+      "hook": "Yaklaşık 2.650 metre yükseklikte, dağ yürüyüşüyle görülen iki göldür.",
+      "priority": "meraklisina",
       "why": "Bolkar Dağları'nda, Darboğaz üzerinden Meydan Yaylası'nın ilerisinden ulaşılan, 2.600 metreyi aşan yükseklikteki iki göl; Çiniligöl'e Karagöl'den patikayla yürünür. Kışın donar. Yolun son bölümünün durumu gitmeden bakılmalı.",
       "ids": {
         "osm": "way/28978253",
@@ -269,6 +307,8 @@
       "kind": "doga",
       "lat": 37.86,
       "lon": 35.09278,
+      "hook": "Buradan başlayan bir yürüyüş rotası buzul gölleri Yedigöller'e çıkar.",
+      "priority": "mutlaka",
       "why": "Aladağlar Millî Parkı'nın Niğde yüzü. Yürüyüş ve tırmanış rotaları Çamardı'nın Demirkazık köyünden başlar; bir rota yüksekteki buzul gölleri Yedigöller'e çıkar. Bu kayıt köyün noktasını gösterir.",
       "sources": [
         "Wikipedia (en)",
@@ -286,6 +326,8 @@
       "kind": "tarihi-alan",
       "lat": 37.81227,
       "lon": 34.91628,
+      "hook": "Tunç Çağı'nda kalay cevheri çıkarıldığı düşünülen galeriler buradadır.",
+      "priority": "meraklisina",
       "why": "Celaller köyü yakınında, Tunç Çağı'nda kalay cevheri çıkarıldığı düşünülen maden galerileri ve yakınındaki surlu Göltepe yerleşimi. Kazıları Aslıhan Yener yürüttü. Alanın ziyarete açık olup olmadığı gitmeden bakılmalı.",
       "ids": {
         "osm": "node/12384993365",
@@ -306,6 +348,8 @@
       "kind": "kale",
       "lat": 38.0623,
       "lon": 34.09743,
+      "hook": "Bizans suru, üzerine kurulduğu eski volkanik doruğun biçimini izler.",
+      "priority": "meraklisina",
       "why": "Aynı adlı beldenin yanındaki eski volkanik doruğa kurulu Bizans kalesi; zirvenin biçimini izleyen sur duvarı ayakta, içinde başka yapı kalmamış. Köyden uzun bir toprak yol kaleye yaklaşır. Gitmeden bakılmalı.",
       "ids": {
         "osm": "way/504155018",
@@ -327,17 +371,45 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Et, domates ve biber çiğ dizildiği tepside, odun ateşli taş fırında pişer.",
+      "priority": "mutlaka",
       "description": "Koyun ya da kuzu eti, kuyruk yağı, domates, sivri biber ve sarımsağın tepsiye çiğ olarak kat kat dizilip odun ateşli taş fırında pişirildiği yemek; sıcak pideyle sunulur. 2023'te Niğde Ticaret ve Sanayi Odası adına tescillendi.",
+      "ingredients": [
+        "Kuşbaşı koyun ya da kuzu eti",
+        "Kuyruk yağı",
+        "Domates",
+        "Yeşil sivri biber",
+        "Sarımsak",
+        "Tuz, kırmızı toz biber"
+      ],
+      "whenEaten": "Genellikle akşam yemeğinde yenir, öğle yemeğine de uyar.",
+      "howEaten": "Fırından çıktığı tepside, sıcak pideyle sunulur; istenirse tabakta verilir.",
+      "variants": "Tepside pişenin yanında sacda ve toprak güveçte yapılanı da vardır.",
       "registration": {
         "no": 1421,
         "date": "2023-07-25",
+        "holder": "Niğde Ticaret ve Sanayi Odası",
+        "area": "Niğde ili",
         "group": "Yemekler ve çorbalar"
       },
+      "whereToBuy": [
+        {
+          "name": "Tabal Gastronomi Evi",
+          "kind": "satis-yeri",
+          "district": "Merkez",
+          "note": "Belediyenin işlettiği lokanta; menüsünde Niğde tavası bulunur."
+        }
+      ],
+      "howToFind": "Ev yemeği yapan lokantalarda bulunur; malzemesi kasapta hazırlatılıp fırında da pişirtilir.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Güncel Turizm Araştırmaları Dergisi (2024)",
         "Küre Ansiklopedi",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Sabah",
+        "turna.com",
+        "tatilbudur blog",
+        "yemek.com"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -347,17 +419,45 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Kemikli et, kuyruk yağı ve sivri biberle odun ateşli taş fırında pişer.",
+      "priority": "vakit-varsa",
       "description": "Bor'a özgü, kemikli kuzu ya da koyun eti, kuyruk yağı ve sivri biberle taş fırında pişirilen et yemeği; birkaç kişilik paylaşılan porsiyonlarla sunulur. 2017'de tescillendi.",
+      "ingredients": [
+        "Kemikli koyun ya da kuzu eti",
+        "Kuyruk yağı",
+        "Yeşil sivri biber",
+        "Tuz"
+      ],
+      "origin": "Adını Bor ilçesinden alır; yapılışı ustadan çırağa geçerek bugüne gelmiştir.",
+      "whenEaten": "Her mevsim yapılır; daha çok ramazanda ve akşam yemeklerinde yenir.",
+      "howEaten": "Piştiği tepside, sıcak pide ve kuru soğanla sunulur.",
+      "variants": "Domates ve karabiber katan da vardır.",
       "registration": {
         "no": 317,
         "date": "2017-12-29",
+        "holder": "Bor Ticaret ve Sanayi Odası",
+        "area": "Niğde ili Bor ilçesi",
         "group": "Yemekler ve çorbalar"
       },
+      "whereToBuy": [
+        {
+          "name": "Tabal Gastronomi Evi",
+          "kind": "satis-yeri",
+          "district": "Merkez",
+          "note": "Belediyenin işlettiği lokanta; menüsünde Bor söğürmesi bulunur."
+        }
+      ],
+      "howToFind": "Her restoranda bulunmaz; gitmeden 1-2 saat önce haber vermek gerekebilir.",
+      "badges": [
+        "nuhun-ambari"
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Güncel Turizm Araştırmaları Dergisi (2024)",
         "Slow Food Vakfı (Ark of Taste)",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Sabah",
+        "Yeni Akit (AA)"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -367,12 +467,25 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Haşlanıp soğutulan kelle eti, soğan ve maydanozla ekmek arasına girer.",
+      "priority": "vakit-varsa",
       "description": "Haşlanan kuzu kellesinden ayrılan yanak, dil ve beynin doğranıp soğan, maydanoz ve baharatla soğuk sunulduğu yemek; ekmek arası ya da porsiyon olarak yenir. 2024'te tescillendi. Gitmeden bakılmalı.",
+      "ingredients": [
+        "Kuzu ya da koyun kellesi",
+        "Domates",
+        "Kuru soğan",
+        "Maydanoz",
+        "Kimyon, pul biber, tuz"
+      ],
+      "howEaten": "Somun ekmek arasında ya da porsiyon olarak, soğuk yenir.",
       "registration": {
         "no": 1596,
         "date": "2024-06-05",
+        "holder": "Niğde Ticaret ve Sanayi Odası",
+        "area": "Niğde ili",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Güncel Turizm Araştırmaları Dergisi (2024)"
@@ -385,16 +498,33 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Ramazanda iftar yaklaşırken almak isteyenler fırınlarda uzun sıralar oluşturur.",
+      "priority": "vakit-varsa",
       "description": "Mayalı hamura susam tahini sürülüp sarılarak fırınlanan çörek; şekerli ve sade iki türü var, sıcak ya da soğuk yenir. Ramazanda iftar ve sahur sofralarında yaygındır; 2020'de tescillendi.",
+      "ingredients": [
+        "Buğday unu",
+        "Tahin",
+        "Su",
+        "Maya",
+        "Tuz",
+        "Pancar şekeri (şekerlide)"
+      ],
+      "whenEaten": "Daha çok ramazanda, iftarda ve sahurda yenir.",
+      "howEaten": "Çay ve hoşafla yenir.",
+      "variants": "Sade olanı oval, şekerlisi yuvarlak biçimlendirilir.",
       "registration": {
         "no": 583,
         "date": "2020-10-27",
+        "holder": "Niğde Ticaret ve Sanayi Odası",
+        "area": "Niğde ili",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Kentin fırınlarında satılır; daha çok ramazanda bulunur.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Habertürk (DHA, 2026)",
-        "Güncel Turizm Araştırmaları Dergisi (2024)"
+        "Güncel Turizm Araştırmaları Dergisi (2024)",
+        "Milliyet"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -404,15 +534,31 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "İnce hamur cevizle oklavaya sarılıp büzülür, fırından sonra soğuk şerbet alır.",
+      "priority": "vakit-varsa",
       "description": "Ceviz içli, çok ince açılan hamurun oklavaya sarılıp büzülerek tepsiye dizildiği, tereyağıyla fırınlanıp soğuk şerbet dökülen tatlı; bayram, düğün ve ramazan sofralarında yapılır. 2025'te tescillendi. Gitmeden bakılmalı.",
+      "ingredients": [
+        "Buğday unu, nişasta",
+        "Ceviz içi",
+        "Süt, su, yumurta",
+        "Tereyağı, ayçiçeği yağı",
+        "Şeker, limon",
+        "Tuz, sirke"
+      ],
+      "whenEaten": "Günlük öğünlerde de yenir; özellikle ramazan, bayram, düğün ve misafir sofraları için yapılır.",
+      "howEaten": "Ilık ya da oda sıcaklığında sunulur; üzerine ceviz içi serpilebilir.",
       "registration": {
         "no": 1715,
         "date": "2025-03-17",
+        "holder": "Niğde Ticaret ve Sanayi Odası",
+        "area": "Niğde ili",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Burma tatlısı için kentteki pastane ve tatlıcılara bakılır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "Küre Ansiklopedi"
+        "Küre Ansiklopedi",
+        "etstur Let's Go"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -422,12 +568,22 @@
       "category": "bal",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Tadı yumuşaktır, boğazı yakmaz; rengi açık sarıdan açık ambere değişir.",
+      "priority": "vakit-varsa",
       "description": "Niğde kırsalında üretilen, genellikle ağustos ve eylülde hasat edilen, süzme ve petek olarak satılan bal. Niğde Arı Yetiştiricileri Birliği'nin başvurusuyla 12 Aralık 2025'te menşe adıyla tescillendi. Gitmeden bakılmalı.",
+      "origin": "İlin florasında doğal yetişen geven ile öteki çiçekli bitkilerin nektarından gelir. Geven poleni yoğun olan bal açık sarıdır; polen azaldıkça renk açık ambere yaklaşır.",
+      "months": [
+        8,
+        9
+      ],
       "registration": {
         "no": 1800,
         "date": "2025-12-12",
+        "holder": "Niğde İli Arı Yetiştiricileri Birliği",
+        "area": "Niğde ili",
         "group": "Bal"
       },
+      "howToFind": "Süzme ve petekli olarak sunulur. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Haberler.com (2025)"
@@ -440,18 +596,86 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "İri ve kalp biçimlidir; yüksek Toros yaylalarında hasadı ağustosa dek uzayabilir.",
+      "priority": "vakit-varsa",
       "description": "Ulukışla'nın Darboğaz yöresinde yüksek bahçelerde yetişen, haziran sonundan ağustosa dek toplanan kiraz; iri, sert ve çatlamaya dayanıklı meyvesiyle bilinir. 2020'de menşe adıyla tescillendi. Gitmeden bakılmalı.",
+      "howEaten": "Taze yenir, reçeli de yapılır.",
+      "months": [
+        6,
+        7,
+        8
+      ],
       "registration": {
         "no": 550,
         "date": "2020-09-28",
+        "holder": "Ulukışla Kiraz Üreticileri Birliği",
+        "area": "Ulukışla ilçesinin Darboğaz, Emirler, Kılan, Gümüş, Porsuk, Hasangazi, Tekneçukur, Bayağıl, Madenköy ve Yeniyıldız köyleri",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Ürünün çoğu taze tüketim için ihraç edilir. Satıldığı bir yer kaynaklarda bulunamadı.",
+      "badges": [
+        "nuhun-ambari"
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "Güncel Turizm Araştırmaları Dergisi (2024)"
+        "Güncel Turizm Araştırmaları Dergisi (2024)",
+        "Slow Food Vakfı (Ark of Taste)"
       ],
       "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "51-mangir-corbasi",
+      "name": "Mangır Çorbası",
+      "category": "corba",
+      "registered": false,
+      "registrationType": null,
+      "hook": "Üzerine tereyağında kızdırılmış nane dökülür; ana yemek yerine de geçer.",
+      "priority": "vakit-varsa",
+      "description": "Küçük kare erişteler, nohut ve yeşil mercimekle birlikte kemik suyunda pişirilir.",
+      "ingredients": [
+        "Küçük kare erişte",
+        "Nohut",
+        "Yeşil mercimek",
+        "Kemik suyu",
+        "Tereyağı",
+        "Nane"
+      ],
+      "whenEaten": "Başlangıçta ya da ana yemek olarak içilir.",
+      "variants": "Tabal Gastronomi Evi'nde üzüm pekmezi ve kuru kayısıyla pişirilir.",
+      "whereToBuy": [
+        {
+          "name": "Tabal Gastronomi Evi",
+          "kind": "satis-yeri",
+          "district": "Merkez",
+          "note": "Belediyenin işlettiği lokanta; çorbaları arasında mangır da vardır."
+        }
+      ],
+      "sources": [
+        "etstur Let's Go",
+        "Sabah",
+        "goturkiye.com"
+      ],
+      "verifiedOn": "2026-12-25"
     }
   ],
-  "venues": []
+  "venues": [],
+  "buys": [
+    {
+      "id": "51-obruk-arisama-halisi",
+      "name": "Obruk (Arısama) Halısı",
+      "kind": "el-sanati",
+      "hook": "Seccade, minder ve yastık boyları da dokunur; motiflerinden biri hayat ağacıdır.",
+      "description": "Bor'un Obruk köyünün halısı; çözgüsü, atkısı ve ilmesi koyun yünündendir, Türk düğümüyle dokunur. Yıldız, koçboynuzu, akarsu ve çavuşlu motifleri de görülür.",
+      "registration": {
+        "no": 274,
+        "date": "2017-12-13"
+      },
+      "sources": [
+        "DergiPark (akademik makale)",
+        "Hürriyet Daily News",
+        "Türk Patent Coğrafi İşaretler Portalı"
+      ],
+      "verifiedOn": "2026-12-25"
+    }
+  ]
 }

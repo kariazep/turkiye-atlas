@@ -2,7 +2,9 @@
   "schemaVersion": 2,
   "province": 40,
   "updatedOn": "2026-12-25",
-  "contentLevel": 1,
+  "contentLevel": 2,
+  "tagline": "Ahilik geleneği, Selçuklu medresesi, çullaması ve Kaman ceviziyle bilinir.",
+  "intro": "Kırşehir, Kılıçözü suyunun vadisinde, yaklaşık 990 metre yükseklikte kurulmuştur. Merkezde Cacabey Medresesi, Ahi Evran Camii ve Ahilik Müzesi görülür; güneyde Kızılırmak'ı 13 gözlü bir taş köprü geçer. Kaman'da höyük kazısının buluntularını sergileyen müze ile Japon bahçesi yan yanadır. Mucur'daki Seyfe Gölü'nün suyu yıldan yıla değişir. Çullama, çirleme, höşmerim, Kaman cevizi ve Cemele biberi tescillidir.",
   "whenToGo": "Mayıs, haziran, temmuz, eylül ve ekim gezmek için ılımandır. Ağustos sıcak, kış soğuk geçer.",
   "bestMonths": [
     5,
@@ -19,6 +21,8 @@
       "kind": "cami",
       "lat": 39.14516,
       "lon": 34.16135,
+      "hook": "Halk, minaresindeki mavi çinilerden ötürü buraya Cıncıklı Cami der.",
+      "priority": "mutlaka",
       "why": "Kırşehir emiri Caca oğlu Nureddin'in 1270'lerin başında yaptırdığı Selçuklu medresesi; bugün cami. Kubbeli avlusu ve çinili tuğla minaresiyle bilinir. Gökbilim okulu olduğu yaygın bir görüştür, bazı araştırmacılar kanıtlanmış saymaz. 2019-2023 onarımından sonra ziyarete açık.",
       "sources": [
         "TDV İslâm Ansiklopedisi",
@@ -40,6 +44,8 @@
       "kind": "turbe",
       "lat": 39.14823,
       "lon": 34.15923,
+      "hook": "Esnaf ve zanaatkâr geleneğinin önderi, caminin içindeki türbede anılır.",
+      "priority": "mutlaka",
       "why": "Ahilik geleneğinin önderi sayılan Ahi Evran'ın türbesinin bulunduğu cami ve zaviye yapısı. Bugünkü yapı 15. yüzyılda türbe üzerine kurulup genişletildi. Türbedeki büyük ahşap sanduka sembolik mezarı gösterir. 2014'te UNESCO Dünya Mirası Geçici Listesi'ne alındı.",
       "sources": [
         "Küre Ansiklopedi",
@@ -48,7 +54,8 @@
         "TDV İslâm Ansiklopedisi",
         "UNESCO Dünya Mirası Merkezi",
         "goturkiye.com",
-        "Wikidata"
+        "Wikidata",
+        "24 Saat Gazetesi"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -59,11 +66,17 @@
       "kind": "muze",
       "lat": 39.14825,
       "lon": 34.15882,
+      "hook": "Sergilenen eserlerin çoğu bağışla gelmiştir.",
+      "priority": "vakit-varsa",
       "why": "Ahi Evran Külliyesi içinde, 2023'te açılan, yaklaşık 3.600 m² kapalı alanlı müze. Ahilik teşkilatını ve Anadolu zanaatlarını; meslek aletleri, el sanatları, giysi ve el yazmalarıyla, dijital anlatımlarla tanıtır.",
+      "fee": "ucretli",
+      "museumCard": true,
       "sources": [
         "Küre Ansiklopedi",
         "Haberkenti",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Yeni Birlik Gazetesi",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -74,6 +87,8 @@
       "kind": "turbe",
       "lat": 39.15129,
       "lon": 34.16945,
+      "hook": "Kubbesi göçebe çadırını andırır, bezemeleri arasında deniz kabuğu biçimleri vardır.",
+      "priority": "vakit-varsa",
       "why": "Eski bir mezarlık içinde, 1332'de ölen şair Âşık Paşa için yapılan, tümüyle mermer, kare planlı kubbeli türbe. Bezemeli güney cephesi ve taçkapısıyla dikkat çeker; öteki cepheleri yalındır. Onarım planlanıyor; gitmeden bakılmalı.",
       "ids": {
         "osm": "node/2061583971"
@@ -83,7 +98,8 @@
         "Wikipedia (en)",
         "TDV İslâm Ansiklopedisi",
         "Bengütürk",
-        "Wikidata"
+        "Wikidata",
+        "Daily Sabah"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -94,12 +110,15 @@
       "kind": "turbe",
       "lat": 39.14357,
       "lon": 34.16265,
+      "hook": "Kesme taştan yapısı eski Türk çadırlarını andırır.",
+      "priority": "vakit-varsa",
       "why": "Şehir merkezinin güneydoğusunda, Lale Camii'nin yanında duran 13. yüzyıl kümbeti. Bugün ortadan kalkmış Melik Gazi Medresesi'nin yanında yapılmıştır.",
       "sources": [
         "Kültür ve Turizm Bakanlığı",
         "TDV İslâm Ansiklopedisi",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "TRT Haber"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -110,6 +129,8 @@
       "kind": "cami",
       "lat": 39.14407,
       "lon": 34.16285,
+      "hook": "Yapısında moloz taş ile kesme taş bir aradadır.",
+      "priority": "vakit-varsa",
       "why": "Melik Gazi Kümbeti'nin yanındaki, yapım tarihi bilinmeyen cami. Planının kervansaraya benzemesiyle bilinir; İlhanlılar döneminde darphane olarak kullanıldığı aktarılır.",
       "ids": {
         "osm": "way/448810227",
@@ -118,7 +139,8 @@
       "sources": [
         "Kültür ve Turizm Bakanlığı",
         "TDV İslâm Ansiklopedisi",
-        "Wikidata"
+        "Wikidata",
+        "TRT Haber"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -129,6 +151,8 @@
       "kind": "tarihi-alan",
       "lat": 38.96274,
       "lon": 34.1968,
+      "hook": "Yanındaki taş köprü yaklaşık 400 metre uzunluğundadır.",
+      "priority": "vakit-varsa",
       "why": "Şehrin yaklaşık 20 km güneyinde, Kızılırmak kıyısında 13. yüzyıl Selçuklu hanı. Hemen yanında ırmağı 13 gözle geçen tarihî taş Kesikköprü durur; köprü bugün trafiğe kapalıdır, trafik yakındaki yeni köprüden geçer.",
       "sources": [
         "TDV İslâm Ansiklopedisi",
@@ -148,6 +172,8 @@
       "kind": "kilise",
       "lat": 39.41318,
       "lon": 34.17073,
+      "hook": "Bizans dönemindeki adı bilinmez; kubbe kemerleri 1938 depreminde çökmüştür.",
+      "priority": "meraklisina",
       "why": "Taburoğlu köyü yakınında, ıssız bir düzlükte duran Doğu Roma kilisesi kalıntısı; 10-11. yüzyıla tarihlenir. Taş temel üzerine neredeyse tümüyle tuğladan örülmüş, çift nefli ve iki apsisli plandadır. Yapı kısmen ayakta.",
       "sources": [
         "Wikipedia (en)",
@@ -166,6 +192,8 @@
       "kind": "tarihi-alan",
       "lat": 39.14354,
       "lon": 34.0134,
+      "hook": "Kuzey yüzdeki yazılar ötekilerden biraz daha uzundur ve daha iyi korunmuştur.",
+      "priority": "meraklisina",
       "why": "Şehrin batısında, Sevdiğin köyü yakınında çıplak bir merada tek başına duran kireçtaşı kaya. Dört yüzünde Hitit İmparatorluk dönemine tarihlenen hiyeroglif yazıtlar var; define avcıları kayaya zarar verdi. Yolu ve erişimi gitmeden bakılmalı.",
       "sources": [
         "Hittite Monuments",
@@ -181,6 +209,8 @@
       "kind": "tarihi-alan",
       "lat": 39.11722,
       "lon": 33.98745,
+      "hook": "Kaplıcanın yanında Kalender Baba adını taşıyan bir türbe bulunur.",
+      "priority": "meraklisina",
       "why": "Şehrin yaklaşık 16 km batısında, Karakurt ılıcasının çevresinde 13-14. yüzyıla tarihlenen hankah, eski ılıca, cami ve türbeden oluşan külliye; yaptıranı bilinmiyor. Cami yarı yıkık, türbenin kubbesi çökmüş; onarım planlanıyor, gitmeden bakılmalı.",
       "sources": [
         "TDV İslâm Ansiklopedisi",
@@ -197,13 +227,16 @@
       "kind": "tarihi-alan",
       "lat": 39.36285,
       "lon": 33.78671,
+      "hook": "Kazılarda 2 binden çok müzelik eser çıktı; katmanlar yaklaşık 5 bin yıla yayılır.",
+      "priority": "meraklisina",
       "why": "Kaman'ın yaklaşık 6 km doğusundaki höyük; 1986'dan beri Japon Ortadoğu Kültür Merkezi'nin ekibince kazılıyor. Erken Tunç Çağı'ndan Hitit, Demir Çağı ve Osmanlı dönemine uzanan katmanlar içerir. Buluntular yakındaki müzede sergilenir.",
       "sources": [
         "Wikipedia (en)",
         "Küre Ansiklopedi",
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Türkiye Gazetesi"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -214,6 +247,8 @@
       "kind": "muze",
       "lat": 39.34589,
       "lon": 33.79134,
+      "hook": "2010'da bir tasarım yarışmasında en iyi yeşil müze ödülünü aldı.",
+      "priority": "mutlaka",
       "why": "Kalehöyük kazı alanına yaklaşık 2 km uzaklıkta, Japon hükümetinin kültürel hibesiyle yapılıp 2010'da açılan müze. Höyük biçimli, çimen çatılı binada Kalehöyük, Büklükale ve Yassıhöyük kazılarının Kalkolitik Çağ'dan Osmanlı'ya buluntuları sergilenir.",
       "fee": "ucretli",
       "museumCard": true,
@@ -236,12 +271,15 @@
       "kind": "park",
       "lat": 39.34534,
       "lon": 33.79074,
+      "hook": "Japonya dışındaki en büyük Japon bahçelerinden biri olarak tanıtılır.",
+      "priority": "vakit-varsa",
       "why": "Kalehöyük Arkeoloji Müzesi'nin hemen yanında, geleneksel Japon bahçe düzeninde yapılmış geniş bahçe. Müze ve Japon araştırma enstitüsüyle birlikte gezilir.",
       "sources": [
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "Küre Ansiklopedi",
         "Japonya Büyükelçiliği",
-        "Wikidata"
+        "Wikidata",
+        "Daily Sabah"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -252,8 +290,11 @@
       "kind": "tarihi-alan",
       "lat": 39.0621,
       "lon": 34.37579,
+      "hook": "Güçlendirme için 24 Nisan 2024'ten beri kapalıdır; yerleşim iki katlıdır.",
+      "priority": "vakit-varsa",
       "status": "gecici-kapali",
       "why": "Mucur ilçe merkezinin altında, volkanik tüfe oyulmuş, 3-4. yüzyıla tarihlenen yeraltı yerleşimi. 2024'te nem ve çökme riski nedeniyle geçici kapatıldı; gitmeden bakılmalı.",
+      "fee": "ucretsiz",
       "sources": [
         "Küre Ansiklopedi",
         "NTV",
@@ -272,6 +313,8 @@
       "kind": "gol",
       "lat": 39.2152,
       "lon": 34.39,
+      "hook": "Flamingonun da aralarında olduğu 182 kuş türü kaydedilmiştir; suyu değişkendir.",
+      "priority": "meraklisina",
       "why": "Mucur'da, Seyfe köyü yakınındaki kapalı havza gölü; Ramsar alanı ve kuş göç yolu üzerinde. 2025 sonunda kuraklıkla tamamen kuruduğu bildirildi, Şubat 2026'da yağışlarla yeniden su tutmaya başladı. Su ve kuş durumu yıldan yıla değişir. Gitmeden bakılmalı.",
       "sources": [
         "Wikipedia (en)",
@@ -291,20 +334,37 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Haşlanıp didiklenen tavuk eti ve tereyağında kavrulmuş pirinç pilavı yağlanmış tepsideki yufkanın içine yerleştirilir, üstü yufkayla kapatılıp fırında pişirilir, sıcak servis edilir. Yörede özel günlerde ve misafire yapılır.",
+      "hook": "Didiklenmiş tavuğun üstüne pul biberli kızgın tereyağı dökülür.",
+      "priority": "mutlaka",
+      "description": "Ayçiçek yağında kavrulan un, tavuk suyuyla pelte kıvamına gelene dek pişirilip tabağa dökülür; üstüne haşlanıp didiklenmiş tavuk, sonra pul biberli kızgın tereyağı konur.",
+      "ingredients": [
+        "Tavuk eti",
+        "Un",
+        "Tavuk suyu",
+        "Tereyağı, ayçiçek yağı",
+        "Domates salçası",
+        "Tuz, kırmızı pul biber"
+      ],
+      "whenEaten": "Misafir ağırlarken ve düğünlerde yapılır.",
+      "howEaten": "Un ve tavuk suyundan yapılan pelte tabağa dökülür, tavuk eti üstüne konur.",
+      "variants": "Bir tarifte pilav ile tavuk yufkaya kapatılıp fırında pişirilir.",
       "registration": {
         "no": 256,
         "date": "2017-12-01",
+        "holder": "Ahiler Kalkınma Ajansı",
+        "area": "Kırşehir",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Tarihsiz bir gezi yazısı, merkezde tarihî bir konaktaki restoranı önerir; önceden sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "yemek.com",
         "Yeni Bakış",
         "CNN Türk",
-        "goturkiye.com"
+        "goturkiye.com",
+        "yolcu360"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "40-hosmerim-tatlisi",
@@ -312,18 +372,33 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Yumurta, süt ve undan yapılan hamur tereyağıyla kızartmadan karıştırılarak pişirilir; topaklanınca yağ ve şeker eklenip taneleninceye dek çevrilir. Pudra şekeri ve isteğe göre ceviz ya da fıstıkla verilir. Hamurun pişirilmesi ustalık ister.",
+      "hook": "Lohusalara sunma geleneğiyle anılan, tane tane bir un tatlısıdır.",
+      "priority": "vakit-varsa",
+      "description": "Yumurta, süt ve undan yapılan hamur tereyağıyla kızartmadan karıştırılarak pişirilir; topaklanınca yağ ve şeker eklenip taneleninceye dek çevrilir. Toz şeker ve isteğe göre ceviz ya da fıstıkla verilir. Hamurun pişirilmesi ustalık ister.",
+      "ingredients": [
+        "Süt",
+        "Un",
+        "Yumurta",
+        "Şeker, tuz",
+        "Tuzsuz tereyağı, ayçiçek yağı",
+        "Ceviz ya da fıstık"
+      ],
+      "whenEaten": "Geleneğe göre yeni doğum yapmış annelere sunulur; bugün de sık yapılır.",
+      "howEaten": "Tabağa alınınca üstüne toz şeker serpilir; istenirse ceviz ya da fıstık konur.",
       "registration": {
         "no": 257,
         "date": "2017-12-01",
+        "holder": "Ahiler Kalkınma Ajansı",
+        "area": "Kırşehir",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "goturkiye.com"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "40-kirsehir-ahi-helvasi",
@@ -331,12 +406,27 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Ahilerin kuşak bağlama törenlerinde yeri olduğu anlatılır.",
+      "priority": "vakit-varsa",
       "description": "Tereyağıyla un uzun süre ağır ateşte kavrulur, bal ve süt karışımı eklenir, en son ceviz katılıp elle biçim verilir ve sıcak servis edilir. Beyaz şeker kullanılmaz; Ahilik geleneğiyle anılır, Ahilik Haftası'nda dağıtılır. Gitmeden bakılmalı.",
+      "ingredients": [
+        "Tereyağı",
+        "Buğday unu",
+        "Bal",
+        "Süt",
+        "Ceviz içi"
+      ],
+      "origin": "Tescil belgesi geçmişini 13. yüzyıla dayandırır.",
+      "whenEaten": "Her yıl Ahilik Haftası'nda binlerce kişiye dağıtılır.",
+      "howEaten": "Genellikle elle biçim verilir ve sıcak sunulur.",
       "registration": {
         "no": 1513,
         "date": "2023-12-25",
+        "holder": "Kırşehir Esnaf ve Sanatkârlar Odaları Birliği",
+        "area": "Kırşehir ili",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Ahilik Haftası'nda dağıtılır. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -349,16 +439,31 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Bir kilo dana etine 750 gram kuru kayısı girer, tadını üzüm pekmezi tamamlar.",
+      "priority": "vakit-varsa",
       "description": "Haşlanmış dana eti ve nohut, ıslatılmış gün kurusu kayısıyla tereyağlı soğanın üzerinde pişirilir, üzüm pekmezi eklenir. Tatlı ile tuzluyu bir arada sunar; en az 4 saat dinlendirildikten sonra servis edilir.",
+      "ingredients": [
+        "Kuşbaşı dana eti",
+        "Gün kurusu kayısı",
+        "Nohut",
+        "Üzüm pekmezi",
+        "Soğan, tereyağı, salça",
+        "Tuz, pul biber, karabiber"
+      ],
+      "origin": "Tescil belgesi yemeğin geçmişini Osmanlı dönemine kadar götürür.",
       "registration": {
         "no": 948,
         "date": "2021-11-15",
+        "holder": "Kırşehir Ticaret ve Sanayi Odası",
+        "area": "Kırşehir ili",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Artık az pişen bir ev yemeğidir; geleneği sürdüren ailelerin sofrasında bulunur. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "yemek.com"
+        "yemek.com",
+        "yolcu360"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -368,12 +473,27 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Kuzu eti ile ayva, üzüm pekmezinin tatlılığında buluşur.",
+      "priority": "vakit-varsa",
       "description": "Kuşbaşı kuzu eti soğanla karıştırılıp tencerede ekmek ayvası dilimleriyle kat kat dizilir; üzüm pekmezi, salça, zeytinyağı ve su eklenip tereyağıyla ayva yumuşayana dek pişirilir. Gitmeden bakılmalı.",
+      "ingredients": [
+        "Kuzu eti",
+        "Ekmek ayvası",
+        "Kuru soğan, tuz",
+        "Üzüm pekmezi",
+        "Domates salçası",
+        "Tereyağı, zeytinyağı"
+      ],
+      "whenEaten": "Davetlerde ve özel günlerde sofraya gelir.",
+      "howEaten": "Sıcak servis edilir.",
       "registration": {
         "no": 1011,
         "date": "2022-01-24",
+        "holder": "Kırşehir Ticaret ve Sanayi Odası",
+        "area": "Kırşehir ili",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -386,12 +506,26 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Su kabağına kemikli kuzu kaburga ile üzüm suyu eşlik eder.",
+      "priority": "vakit-varsa",
       "description": "Halka doğranıp çekirdeği alınan su kabağı (süla kabağı), kemikli kuzu eti, soğan, domates ve biberle katlar halinde tencereye dizilir; üzerine tatlı üzüm suyu dökülüp ağır ateşte pişirilir. Üzüm suyu onu öteki kabak yemeklerinden ayırır. Gitmeden bakılmalı.",
+      "ingredients": [
+        "Süla (su) kabağı",
+        "Kemikli kuzu kaburga eti",
+        "Üzüm suyu",
+        "Kuru soğan",
+        "Domates, yeşilbiber",
+        "Tuz, limon tuzu"
+      ],
+      "howEaten": "Bir saat kısık ateşte piştikten sonra sıcak servis edilir.",
       "registration": {
         "no": 1134,
         "date": "2022-06-06",
+        "holder": "Kırşehir Ticaret ve Sanayi Odası",
+        "area": "Kırşehir ili",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -404,16 +538,32 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Bir kilo dana kıymaya 850 gram ince bulgur giren bir köftedir.",
+      "priority": "vakit-varsa",
       "description": "İnce bulgur soğanla yoğrulup orta yağlı dana kıyma, salça ve baharatla karıştırılır; elde yassı, yuvarlak köfteler yapılıp sacda ya da tavada pişirilir. Yalnızca kırmızı et kullanılır, sarımsak konmaz.",
+      "ingredients": [
+        "Orta yağlı dana kıyma",
+        "İnce bulgur",
+        "Kuru soğan",
+        "Domates salçası",
+        "Zeytinyağı",
+        "Karabiber, tuz"
+      ],
+      "howEaten": "Sıcak servis edilir.",
+      "variants": "İsteğe göre harcına maydanoz ve pul biber katılır.",
       "registration": {
         "no": 1306,
         "date": "2022-12-30",
+        "holder": "Kaman Belediyesi",
+        "area": "Kırşehir ili Kaman ilçesi",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Kaman'da yalnızca bu köfteyi yapan bir yer olduğu aktarılır; ilçede sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "CNN Türk"
+        "CNN Türk",
+        "yolcu360"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -423,17 +573,36 @@
       "category": "kuruyemis",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Tescil belgesine göre hasat dönemi 15 Eylül ile 10 Ekim arasıdır.",
+      "priority": "mutlaka",
       "description": "Kaman ilçesinde yetişen, açık kahverengi ince kabuklu, kolay kırılan ceviz; içi açık sarı renklidir ve meyvenin yaklaşık yarısını oluşturur. Eylül sonu ile ekim başında hasat edilir; çiğ yenir, yemek ve tatlılarda kullanılır.",
+      "months": [
+        9,
+        10
+      ],
       "registration": {
         "no": 624,
         "date": "2020-12-09",
+        "holder": "Kaman İlçe Tarım ve Orman Müdürlüğü",
+        "area": "Kırşehir ili Kaman ilçesi",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "whereToBuy": [
+        {
+          "name": "Kaman ilçe pazarı",
+          "kind": "carsi-pazar",
+          "district": "Kaman",
+          "note": "2024 tarihli bir haberde bir üretici cevizini burada satıyordu."
+        }
+      ],
+      "howToFind": "İlçede ceviz satan esnaf da vardır; Kaman'da her yıl ceviz festivali yapılır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "Slow Food Lezzet Arşivi",
-        "CNN Türk"
+        "CNN Türk",
+        "Sözcü",
+        "DHA"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -443,12 +612,28 @@
       "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "İlk ürün temmuz sonunda alınır, hasat kasıma kadar sürebilir.",
+      "priority": "vakit-varsa",
       "description": "Çayağzı köyü çevresinde sulanan tarlalarda yetişen, ince kabuklu, hafif acı, koyu yeşil dolmalık biber. Taze de yenir ama çoğu kurutulur; kuru biber dolması olarak kışın ve düğün sofralarında yapılır.",
+      "origin": "Adını Çayağzı köyünün eski adından alır. Tescil belgesi, sebzeciliğin 1600'lü yıllarda başlayan yerleşimle geliştiğini yazar.",
+      "months": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
       "registration": {
         "no": 956,
         "date": "2021-11-24",
+        "holder": "S.S. Cemele Biberi Üretim ve Pazarlama Kooperatifi",
+        "area": "Kırşehir ili Merkez ilçesi Çayağzı Köyü",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Tescil sahibi bir üretim ve pazarlama kooperatifidir; satış yeri ve zamanı önceden kooperatife sorulmalı.",
+      "badges": [
+        "nuhun-ambari"
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -458,5 +643,19 @@
       "verifiedOn": "2026-12-21"
     }
   ],
-  "venues": []
+  "venues": [],
+  "buys": [
+    {
+      "id": "40-oniks-tasi-isleri",
+      "name": "Oniks Taşı İşleri",
+      "kind": "el-sanati",
+      "hook": "1980'lerde 70 kadar atölyenin işlediği taştan vazo ve süs eşyası yapılır.",
+      "description": "Oniks taşından elde yapılan vazo ve süs eşyaları, ilden alınabilecek hediyelikler arasında sayılır. 2019'da ilde üretim yapan tek atölye kalmıştı. Gitmeden bakılmalı.",
+      "sources": [
+        "TRT Haber",
+        "CNN Türk"
+      ],
+      "verifiedOn": "2026-12-25"
+    }
+  ]
 }
