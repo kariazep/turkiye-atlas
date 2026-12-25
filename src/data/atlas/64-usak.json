@@ -2,7 +2,9 @@
   "schemaVersion": 2,
   "province": 64,
   "updatedOn": "2026-12-25",
-  "contentLevel": 1,
+  "contentLevel": 2,
+  "tagline": "Karun Hazinesi, derin kanyonu, el dokuması halıları ve tescilli tarhanasıyla bilinir.",
+  "intro": "Şehir merkezinde Karun Hazinesi'nin sergilendiği müze, Atatürk ve Etnografya Müzesi ve burmalı minaresiyle tanınan cami gezilir. Ulubey'de cam teraslı kanyon ve Blaundos, Karahallı'da Clandras Köprüsü ile Pepuza vardır; Banaz'da Akmonia ve kaplıcalar, Sivaslı'da Sebaste ile Hacım Sultan Türbesi görülür. Sofrada tarhana, döndürme böreği, haşhaşlı katmer ve helva yer alır. Uşak halısı ile Eşme Yörük kilimi de tescillidir.",
   "whenToGo": "Mayıs, haziran, eylül ve ekim gezmek için ılımandır. Temmuz ve ağustos sıcak geçer.",
   "bestMonths": [
     5,
@@ -18,6 +20,8 @@
       "kind": "muze",
       "lat": 38.66514,
       "lon": 29.40732,
+      "hook": "1968'de bir traktör parasına satılan altın broş, yıllar sonra Uşak'a geri döndü.",
+      "priority": "mutlaka",
       "why": "2018'de gar yakınındaki üç katlı yeni binasına taşınan müzenin bir katı, 1960'larda Güre yakınındaki Lidya tümülüslerinden kaçırılıp 1993'te geri getirilen Karun Hazinesi'ne ayrılır; en bilinen parçası kanatlı denizatı broşudur.",
       "fee": "ucretli",
       "museumCard": true,
@@ -30,7 +34,8 @@
         "Daily Sabah",
         "Uşak Belediyesi",
         "OpenStreetMap",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Yeni Asır"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -41,6 +46,8 @@
       "kind": "muze",
       "lat": 38.68381,
       "lon": 29.40265,
+      "hook": "Trikopis'in teslim ettiği kılıcın kopyası sergilenir; aslı İstanbul'daki askerî müzededir.",
+      "priority": "vakit-varsa",
       "why": "19. yüzyıldan kalma iki katlı evde Atatürk 2 Eylül 1922'de konuk edildi; ev, esir düşen Yunan başkomutanı Trikopis'le de anılır. 1978'de müze oldu: alt katta yöresel giysi, silah ve takılar, üst katta Atatürk'e ayrılan bölüm var.",
       "fee": "ucretsiz",
       "sources": [
@@ -48,7 +55,8 @@
         "Uşak Belediyesi",
         "goturkiye.com",
         "Wikidata",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "24 Saat Gazetesi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -59,6 +67,8 @@
       "kind": "muze",
       "lat": 38.67861,
       "lon": 29.40774,
+      "hook": "992 metrekarelik kapalı alanda şehrin geçmişi görsel sunumlarla izlenir.",
+      "priority": "vakit-varsa",
       "why": "Şehir merkezindeki müze, maket ve görsellerle Uşak'ın tarihini, Kurtuluş Savaşı'nı, halk geleneklerini ve tarhanasını anlatır; şehrin Türkiye'de ilk olan girişimlerine de ayrı yer verir.",
       "sources": [
         "Uşak İl Kültür ve Turizm Müdürlüğü",
@@ -74,6 +84,8 @@
       "kind": "cami",
       "lat": 38.67955,
       "lon": 29.40497,
+      "hook": "Yapımı Germiyan beyi II. Yakub'un 1387-1428 arasındaki dönemine tarihlenir.",
+      "priority": "vakit-varsa",
       "why": "Germiyanoğulları döneminden kalan, beş kubbeli son cemaat yeri ve büyük kubbeli harimiyle şehrin en eski camilerinden. Avludaki çeşmenin kitabesi 1419 tarihlidir; yapı 19. yüzyılda Osmanlı üslubunda yenilendi. Gitmeden onarım için kapalı olup olmadığına bakılmalı.",
       "ids": {
         "osm": "way/116016802",
@@ -95,6 +107,8 @@
       "kind": "cami",
       "lat": 38.67948,
       "lon": 29.40645,
+      "hook": "Minaresinin tuğla gövdesi sarmal biçimde dönerek yükselir.",
+      "priority": "vakit-varsa",
       "why": "Ulu Cami'nin birkaç adım ötesindeki cami adını kırmızı tuğladan, yivli ve burmalı minaresinden alır. Kapı kitabesi 1769'daki bir onarımı gösterir; ilk yapılış tarihi bilinmiyor.",
       "ids": {
         "osm": "way/492793630",
@@ -115,6 +129,8 @@
       "kind": "carsi",
       "lat": 38.67903,
       "lon": 29.40458,
+      "hook": "İki katlı taş yapı, onarımından sonra sarrafların çarşısı oldu.",
+      "priority": "vakit-varsa",
       "why": "1901'de bir İtalyan mimara yaptırılan iki katlı taş bedesten, 1980'lerdeki onarımdan sonra sarraflar çarşısı olarak kullanılıyor. Yakındaki Paşa Hanı ve Hacı Gedik Hanı ile eski Uşak çarşısının çekirdeğini oluşturur.",
       "sources": [
         "Uşak İl Kültür ve Turizm Müdürlüğü",
@@ -130,14 +146,18 @@
       "kind": "doga",
       "lat": 38.41966,
       "lon": 29.30446,
+      "hook": "Teras kanyon tabanının 125 metre üstündedir; yakınında zipline ve dev salıncak vardır.",
+      "priority": "mutlaka",
       "why": "Ulubey Çayı ve kollarının açtığı, duvarları yer yer 135-170 metreyi bulan kanyon 2013'te tabiat parkı oldu. 2015'te açılan cam zeminli seyir terası ilçe merkezinin hemen yanındadır; çevrede yürüyüş, kamp ve arazi aracı turları yapılır.",
+      "kids": "uygun",
       "sources": [
         "Wikipedia (en)",
         "Daily Sabah",
         "Uşak İl Kültür ve Turizm Müdürlüğü",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Hürriyet Daily News"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -148,6 +168,8 @@
       "kind": "tarihi-alan",
       "lat": 38.35736,
       "lon": 29.20908,
+      "hook": "Derin vadiler arasındaki kentin tek girişi vardır; tapınak alanındaki kazı 2026'da sürdü.",
+      "priority": "mutlaka",
       "why": "Sülümenli köyü yakınında, derin vadilerle çevrili bir tepede Helenistik dönemde kurulan kent. Tiyatro, tapınaklar, stadyum, su kemeri ve kaya mezarları görülür; 2018'den beri Uşak Müzesi ve Uşak Üniversitesi kazı yapıyor.",
       "fee": "ucretsiz",
       "sources": [
@@ -156,7 +178,8 @@
         "Wikipedia (en)",
         "OpenStreetMap",
         "Wikidata",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "GZT"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -167,6 +190,8 @@
       "kind": "kopru",
       "lat": 38.40786,
       "lon": 29.48483,
+      "hook": "Kalemle işlenmiş taşları zıvanayla birbirine geçer; eni 1,75 metredir.",
+      "priority": "vakit-varsa",
       "why": "Alfaklar köyü yakınında Banaz Çayı'nı tek kemerle aşan taş köprü yaklaşık 24 metre uzunluğunda ve sudan 17 metre yüksektir. Frig ya da Lidya dönemine, kimi görüşlere göre Bizans'a tarihlenir; Kral Yolu üzerinde olduğu kabul edilir.",
       "sources": [
         "Uşak İl Kültür ve Turizm Müdürlüğü",
@@ -184,6 +209,8 @@
       "kind": "tarihi-alan",
       "lat": 38.40673,
       "lon": 29.44761,
+      "hook": "Jeofizik ölçümler, toprağın altında tiyatro ve sivil yapılar olduğunu gösterdi.",
+      "priority": "meraklisina",
       "why": "Karayakuplu köyü yakınındaki kent, 2. yüzyıldan 6. yüzyıla kadar kadınların da din görevlisi olabildiği Montanist hareketin merkeziydi. Uzun süre aranan yeri arkeologlarca belirlendi; Bizans döneminden kayaya oyulmuş bir manastır da vardır.",
       "ids": {
         "osm": "node/2533821387",
@@ -205,6 +232,8 @@
       "kind": "tarihi-alan",
       "lat": 38.49445,
       "lon": 29.65821,
+      "hook": "Bizans kiliselerinin kalıntılarını bir köyde görmek isteyenler içindir.",
+      "priority": "meraklisina",
       "why": "Sivaslı'nın yaklaşık 2 km güneybatısında, Selçikler köyündeki Roma kenti Bizans döneminde piskoposluk merkezi oldu. Alanda biri büyük, biri küçük iki kilisenin kalıntıları vardır.",
       "ids": {
         "osm": "way/1549620551"
@@ -224,6 +253,8 @@
       "kind": "turbe",
       "lat": 38.53791,
       "lon": 29.53108,
+      "hook": "Sandukanın altından Çile Tepesi'ne uzanan gizli bir tünel olduğu anlatılır.",
+      "priority": "meraklisina",
       "why": "Hacı Bektaş-ı Veli'nin velâyetnamesinde adı geçen dervişlerden Hacım Sultan'ın türbesi 1321'de Germiyanoğlu Yakub Bey'e yaptırılmıştır; Uşak'taki bilinen en eski Bektaşi zaviyesinden günümüze kalan tek yapıdır.",
       "ids": {
         "osm": "node/12112277973",
@@ -244,13 +275,16 @@
       "kind": "tarihi-alan",
       "lat": 38.65343,
       "lon": 29.76761,
+      "hook": "2026'da tanıtılan bir yazıt, mezarı açana 2.500 denarius ceza öngörür.",
+      "priority": "meraklisina",
       "why": "Ahat köyündeki kent, Kral Yolu üzerinde Frig'den Bizans'a uzanan bir yerleşimdi. Surların bir bölümü, harap tiyatro ve mezar odaları görülür; 2000'de bulunan büyük taban mozaiğinin çalınan parçaları sonradan ele geçirildi.",
       "sources": [
         "Uşak İl Kültür ve Turizm Müdürlüğü",
         "Wikipedia (en)",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Sözcü"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -261,6 +295,8 @@
       "kind": "kaplica",
       "lat": 38.77766,
       "lon": 29.82363,
+      "hook": "Saniyede 40 litre akan sıcak suyun romatizmaya iyi geldiği söylenir.",
+      "priority": "vakit-varsa",
       "why": "Uşak-Afyon yolu üzerinde, Banaz'a yaklaşık 7 km uzaklıkta çam ormanı içindeki kaplıca bölgesi 2005'te termal turizm merkezi ilan edildi. Suyu yaklaşık 60 derecedir; belediyenin günübirlik tesisi bulunur.",
       "sources": [
         "Uşak İl Kültür ve Turizm Müdürlüğü",
@@ -277,18 +313,42 @@
       "category": "corba",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Uşaklı kadınlar imeceyle üretir; iş eylül sonundan aralık sonuna kadar sürer.",
+      "priority": "mutlaka",
       "description": "Tam buğday unu, yoğurt, bol kapya ve Sivaslı biberi, soğan, domates ve naneyle yoğrulan hamur pişirilmeden yaklaşık üç hafta mayalandırılır, gölgede kurutulup elenir. Çorbası kışın ve iftar sofralarında içilir.",
+      "ingredients": [
+        "Tam buğday unu",
+        "Kapya ve Sivaslı biberi",
+        "Yoğurt",
+        "Soğan",
+        "Domates",
+        "Tuz, nane, ekşi hamur"
+      ],
+      "origin": "İçindeki Sivaslı biberi, ilin Sivaslı ilçesinde yetişir. Ekim 2026 tarihli bir habere göre ilde yedi sanayi tipi firma ve kadınların kurduğu dört kalkınma kooperatifi tarhana üretir.",
+      "variants": "Acılı ve acısız olarak iki çeşit paketlenir.",
       "registration": {
         "no": 209,
         "date": "2017-03-21",
+        "holder": "Uşak İl Özel İdaresi",
+        "area": "Uşak ili",
         "group": "Yemekler ve çorbalar"
       },
+      "whereToBuy": [
+        {
+          "name": "Düzlüce Köyü Kadın Tarımsal Kalkınma Kooperatifi",
+          "kind": "uretici",
+          "district": "Banaz",
+          "note": "Ürettiği tarhanayı satar; sipariş ve yerinde satış için önceden sorulmalı."
+        }
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "yemek.com",
         "Uşak İl Kültür ve Turizm Müdürlüğü",
         "goturkiye.com",
-        "Daily Sabah"
+        "Daily Sabah",
+        "24 Saat Gazetesi",
+        "Halk TV"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -298,16 +358,31 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Günlük üretim yapan küçük imalathanelerde henüz sıcakken tadılabilir.",
+      "priority": "vakit-varsa",
       "description": "Şeker şurubu çöven suyuyla köpürtülüp bakır kazanda tahinle elle yoğrularak yapılan beyaz, gevrek ve hafif tahin helvası. Küçük atölyelerde her gün taze üretilir; sade ya da fındık, fıstık ve kakaolu çeşitleri vardır.",
+      "ingredients": [
+        "Şeker",
+        "Tahin",
+        "Çöven suyu",
+        "Limon tuzu",
+        "İsteğe göre fındık, fıstık",
+        "İsteğe göre kakao"
+      ],
+      "whenEaten": "En çok kahvaltıda yenir.",
       "registration": {
         "no": 1088,
         "date": "2022-04-20",
+        "holder": "Uşak Ticaret ve Sanayi Odası",
+        "area": "Uşak ili",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "2024 tarihli bir gezi rehberi Uşak'ta üç helvacı sayar; gitmeden sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Uşak İl Kültür ve Turizm Müdürlüğü",
-        "Daily Sabah"
+        "Daily Sabah",
+        "enuygun"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -317,16 +392,31 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "İçine giren tahin yerli susamdan yapılır.",
+      "priority": "vakit-varsa",
       "description": "Tahin, şeker, un ve cevizle pişirilip pancarla kırmızıya boyanan sert, ince lifli helva. Düğünlerde geline gönderilen bohçaya konduğu için bu adı alır; hafif olduğundan yazın da sevilir.",
+      "ingredients": [
+        "Şeker",
+        "Tahin",
+        "Buğday unu",
+        "Ceviz içi",
+        "Limon tuzu",
+        "Kırmızı renklendirici, vanilin"
+      ],
+      "origin": "Adı bir anlatıma göre düğünden önce gelin evinde pişirilmesinden, bir başkasına göre geline götürülen bohçaya konmasından gelir.",
+      "whenEaten": "Düğün, bayram ve özel günlerde yapılır; hafif olduğu için yazın tercih edilir.",
       "registration": {
         "no": 1083,
         "date": "2022-04-18",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "2024 tarihli bir gezi rehberi bu tatlı için Uşak'ta dört yer sayar; gitmeden sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Uşak İl Kültür ve Turizm Müdürlüğü",
-        "Bengütürk"
+        "Bengütürk",
+        "Küre Ansiklopedi",
+        "enuygun"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -336,12 +426,24 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Yufkasından şerbetine bütün aşamaları il sınırları içinde yapılır.",
+      "priority": "vakit-varsa",
       "description": "El açması 65-70 kat ince yufkanın bazı katları arasına ince çekilmiş ceviz serpilir, üzerine sade yağ dökülüp fırınlanır ve bir gün önceden hazırlanan şerbetle tatlandırılır. Dilimleri yaklaşık 5 cm yüksekliğindedir.",
+      "ingredients": [
+        "Buğday unu",
+        "Yumurta",
+        "Ceviz içi",
+        "Sadeyağ",
+        "Şeker",
+        "Ayçiçek yağı, tuz, limon tuzu"
+      ],
+      "howEaten": "Şerbeti döküldükten sonra 2-3 saat dinlendirilip servis edilir.",
       "registration": {
         "no": 1165,
         "date": "2022-07-08",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -355,12 +457,23 @@
       "category": "kiler",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Haşhaş tohumundan başka hiçbir şey katılmadan yapılır.",
+      "priority": "vakit-varsa",
       "description": "Bakır tavalarda kavrulup taş değirmende öğütülen katkısız haşhaş ezmesi. Sarı haşhaştan yapılanı açık renklidir, börek ve çöreklere katılır; mavi (kara) haşhaştan yapılanı koyu ve yağlıdır, kahvaltıda bal ya da pekmezle yenir.",
+      "ingredients": [
+        "Haşhaş tohumu"
+      ],
+      "whenEaten": "Mavi haşhaştan yapılanı kahvaltıda yenir.",
+      "howEaten": "Mavisi bal ya da pekmezle karıştırılır; sarısı börek ve pasta gibi hamur işlerine tat verir.",
+      "variants": "Yağ oranı sarı haşhaşınkinde yüzde 35-40 dolayında, mavi haşhaşınkinde yüzde 40'ın üstündedir.",
       "registration": {
         "no": 1188,
         "date": "2022-08-04",
+        "holder": "Uşak Ticaret ve Sanayi Odası",
+        "area": "Uşak ili",
         "group": "Diğer ürünler"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -374,16 +487,33 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Üstüne isteğe göre kimyon, toz biber ya da acı pul biber serpilir.",
+      "priority": "vakit-varsa",
       "description": "Şerit şerit doğranan ciğer, una bulanmadan, ortası çukur ince bir sacda yağla çevrilerek pişirilir; yarım ekmek arasında kızartılmış biber, domates ve soğanla sunulur. Doğum ve nişan gibi kutlamalarda ve ramazanda çok yenir.",
+      "ingredients": [
+        "Ciğer",
+        "Yağ",
+        "Kuru soğan",
+        "Domates, sivri biber",
+        "Kırmızı toz biber, tuz",
+        "Yarım ekmek"
+      ],
+      "whenEaten": "En çok ramazanda yenir; doğum ve nişan gibi özel günlerde de sunulur.",
+      "howEaten": "Sıcak servis edilir; yarım ekmek arasında yenir.",
+      "variants": "Tescil belgesindeki tarif dana ciğeri ve bitkisel yağladır; il müdürlüğü kuzu ciğeri ve kuyruk yağı yazar.",
       "registration": {
         "no": 1283,
         "date": "2022-12-09",
+        "holder": "Karahallı Belediyesi",
+        "area": "Uşak ili Karahallı ilçesi",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Karahallı'da özel günlerde ikram edilir. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Uşak İl Kültür ve Turizm Müdürlüğü",
-        "Bengütürk"
+        "Bengütürk",
+        "Küre Ansiklopedi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -393,16 +523,29 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Her yıl 2 Eylül'de, ilçenin kurtuluş gününde kavunlar yarıştırılır.",
+      "priority": "vakit-varsa",
       "description": "Karahallı'da 900-1.000 metre yükseltide, atadan kalma tohumla ve çoğunlukla sulanmadan yetiştirilen yerel kavun; yörede düğlek, Çıtır Cemile, Çoban Almaz gibi adlarla da anılır. Turuncu etli ve kokuludur, hasadı ağustos ortasından eylül sonuna sürer.",
+      "origin": "Yörede kavuna düğlek ya da düylek denir. Kabuğunda belirgin tırtıklı izler olan türleri “Çirişli” diye anılır.",
+      "whenEaten": "Hasadı ağustosun ikinci haftasında başlar, eylülün üçüncü haftasına kadar sürer.",
+      "variants": "Çıtır Cemile, Susam, Ak Çelenk, Göğnek ve Kırlangıç çeşitlerindendir.",
+      "months": [
+        8,
+        9
+      ],
       "registration": {
         "no": 1359,
         "date": "2023-05-22",
+        "holder": "Karahallı Belediyesi",
+        "area": "Uşak ili Karahallı ilçesinin 905-1036 m rakımlı alanları",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Açık pazarlarda sepetle satılır; 2024'te semt pazarlarında ve yakın illerin pazarlarında bulunuyordu.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "Yeni Asır"
+        "Yeni Asır",
+        "Sözcü"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -412,12 +555,28 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Adının tersine, tescil belgesindeki hamur tarifinde yaş maya vardır.",
+      "priority": "vakit-varsa",
       "description": "13 kat ince yufkanın arasına kara ve sarı haşhaşla pudra şekeri serpilerek tepside pişirilen koyu renkli hamur işi. Düğün hazırlığının başladığını bildirmek için gelin evinden damat evine gönderilir; bayramlarda ve çayla da yenir.",
+      "ingredients": [
+        "Un",
+        "Siyah haşhaş",
+        "Sarı haşhaş ya da tahin",
+        "Toz şeker",
+        "Sıvı yağ ya da margarin",
+        "Yoğurt, yaş maya, sirke, tuz"
+      ],
+      "whenEaten": "Düğün ve bayram gibi özel günlerde, kahvaltıda ve çay saatlerinde yenir.",
+      "howEaten": "Baklava dilimi biçiminde kesilip pişirilir; buzdolabından çıkınca 20 dakika bekletilip yenir.",
+      "variants": "İçinde sarı haşhaş yerine tahin de kullanılabilir.",
       "registration": {
         "no": 1774,
         "date": "2025-09-09",
+        "holder": "Uşak Ticaret ve Sanayi Odası",
+        "area": "Uşak ili",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Düğünden önce kız evinde hazırlanır. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Uşak İl Kültür ve Turizm Müdürlüğü",
@@ -431,11 +590,23 @@
       "category": "ekmek",
       "registered": false,
       "registrationType": null,
+      "hook": "Öteki katmerlerden hamurunun bol olmasıyla ayrılır.",
+      "priority": "vakit-varsa",
       "description": "Bol hamurlu yufkaya haşhaş ezmesi ve yağ, isteğe göre tahin ya da susam sürülüp sacda çıtır çıtır pişirilen katmer; sıcakken çayla yenir.",
+      "ingredients": [
+        "Hamur",
+        "Haşhaş",
+        "Yağ",
+        "Tahin ya da susam"
+      ],
+      "whenEaten": "Kahvaltıda sık yenir, konuklara da ikram edilir.",
+      "variants": "Haşhaşlı, tahinli ya da susamlı yapılır.",
+      "howToFind": "2024 tarihli bir gezi rehberi Uşak'ta katmer yapan iki yer sayar; gitmeden sorulmalı.",
       "sources": [
         "Uşak İl Kültür ve Turizm Müdürlüğü",
         "yemek.com",
-        "Daily Sabah"
+        "Daily Sabah",
+        "enuygun"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -445,12 +616,23 @@
       "category": "yemek",
       "registered": false,
       "registrationType": null,
+      "hook": "2013 tarihli bir yazıya göre Ulubey'de pazar günleri evlerde pişer.",
+      "priority": "mutlaka",
       "description": "Büyük bir sinide kat kat açılan hamurun arasına ıspanak ya da kabak konur; alt yüzü pişince üstüne ikinci bir tepsi kapatılıp ters çevrilerek öbür yüzü pişirilir. Adı bu çevirmeden gelir.",
+      "ingredients": [
+        "Hamur",
+        "Ispanak ya da kabak",
+        "Peynir"
+      ],
+      "whenEaten": "Kahvaltıda ya da çay saatinde yenir.",
+      "howToFind": "2024 tarihli bir gezi rehberi döndürme böreği için dört börekçi adı sayar; yerleri gitmeden sorulmalı.",
       "sources": [
         "Uşak İl Kültür ve Turizm Müdürlüğü",
         "yemek.com",
         "goturkiye.com",
-        "Bengütürk"
+        "Bengütürk",
+        "Hürriyet",
+        "enuygun"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -460,7 +642,16 @@
       "category": "tatli",
       "registered": false,
       "registrationType": null,
+      "hook": "Cevizli hamur rulosu iki ucundan büzülür, fırında kızardıktan sonra şerbetlenir.",
+      "priority": "vakit-varsa",
       "description": "Baklava hamuru cevizle sarılıp uçlarından burularak fırınlanır, sonra şerbete yatırılır. Öbür şerbetli tatlılardan hafif sayılır; bayramlarda, düğünlerde ve konuklara ikram edilir.",
+      "ingredients": [
+        "Baklavalık un hamuru",
+        "Ceviz",
+        "Şerbet"
+      ],
+      "whenEaten": "Bayram ve düğün gibi özel günlerde konuklara ikram edilir.",
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "yemek.com",
         "Uşak İl Kültür ve Turizm Müdürlüğü",
@@ -469,5 +660,56 @@
       "verifiedOn": "2026-12-14"
     }
   ],
-  "venues": []
+  "venues": [],
+  "buys": [
+    {
+      "id": "64-usak-halisi",
+      "name": "Uşak Halısı",
+      "kind": "el-sanati",
+      "hook": "Ortasındaki büyük madalyonun sonsuzluğu simgelediği anlatılır.",
+      "description": "Çift düğümle, genellikle yünden dokunan halı. Madalyonlu ve yıldızlı iki ana tipi vardır; kırmızı, lacivert ve parlak sarı öne çıkar. 2025 tarihli bir habere göre Uşak'ta iki dokuma evinde 14 ayrı türü dokunuyor.",
+      "registration": {
+        "no": 152,
+        "date": "2012-02-07",
+        "holder": "Uşak Ticaret ve Sanayi Odası",
+        "area": "Uşak",
+        "group": "Halılar ve kilimler"
+      },
+      "whereToBuy": [
+        {
+          "name": "Dokuyan Eller Halı ve Kilim Evi",
+          "kind": "uretici",
+          "note": "İl Özel İdaresi bünyesinde dokunur; satış için önceden sorulmalı."
+        },
+        {
+          "name": "Uşak Belediyesi Dokurevi",
+          "kind": "uretici",
+          "note": "Belediyenin dokuma yeri; satış için önceden sorulmalı."
+        }
+      ],
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Bengütürk (Anadolu Ajansı)"
+      ],
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "64-esme-yoruk-kilimi",
+      "name": "Eşme Yörük Kilimi",
+      "kind": "el-sanati",
+      "hook": "Renklerin de anlamı vardır: yeşilin muradı, mavinin ümidi anlattığı söylenir.",
+      "description": "Atkısı ve çözgüsü yün olan, kadınların evlerde “ıstar” denen dikey tezgâhta dokuduğu kilim. Altınbaş, Toplu, Ablaş, Takmak ve Namazlağ (seccade) gibi gruplara ayrılır. Eski örnekleri Eşme Belediyesi binasının üst katındaki Eşme Kilim Evi'nde sergilenir.",
+      "registration": {
+        "no": 23,
+        "date": "1997-11-14",
+        "group": "Halılar ve kilimler"
+      },
+      "sources": [
+        "Küre Ansiklopedi",
+        "Uşak İl Kültür ve Turizm Müdürlüğü",
+        "Türk Patent Coğrafi İşaretler Portalı"
+      ],
+      "verifiedOn": "2026-12-25"
+    }
+  ]
 }

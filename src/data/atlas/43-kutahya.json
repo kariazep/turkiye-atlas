@@ -2,7 +2,9 @@
   "schemaVersion": 2,
   "province": 43,
   "updatedOn": "2026-12-25",
-  "contentLevel": 1,
+  "contentLevel": 2,
+  "tagline": "Çinisi, Aizanoi'deki Zeus Tapınağı, Dumlupınar'ı, kaplıcaları ve leblebisiyle bilinir.",
+  "intro": "Kütahya'da eski şehir, Ulu Cami ile ahşap konaklı Germiyan Sokağı çevresinde gezilir. Çavdarhisar'daki Aizanoi, Zeus Tapınağı ve bitişik tiyatro ile stadyumuyla görülür. Dumlupınar ve Zafertepe, Büyük Taarruz'un anıtlarını taşır; Yoncalı ve Eynal'da sıcak sular vardır. Çini, tescilli el sanatıdır. Sofrada cimcik, tosunum, haşhaşlı gözleme ve kızılcık tarhanası; çarşıda Tavşanlı leblebisi ile paşa, köpük ve bitli helva öne çıkar.",
   "whenToGo": "Hava mayıs başından eylül sonuna kadar gezmek için ılımandır. Mayısta sık sık yağmur yağar; kış soğuk geçer.",
   "bestMonths": [
     5,
@@ -19,6 +21,8 @@
       "kind": "tarihi-alan",
       "lat": 39.20388,
       "lon": 29.61127,
+      "hook": "Zeus Tapınağı'nın altında, birçok taşı hâlâ yerinde duran tonozlu bir galeri vardır.",
+      "priority": "mutlaka",
       "why": "Çavdarhisar'daki Frig ve Roma kentinin simgesi Anadolu'nun en iyi korunmuş Zeus tapınaklarından biri sayılan tapınaktır. Birbirine bitişik tiyatro ve stadyum, Diocletianus'un fiyat fermanının duvarına yazıldığı yuvarlak pazar binası ve Penkalas üzerindeki Roma köprüleri gezilir.",
       "fee": "ucretli",
       "museumCard": true,
@@ -33,7 +37,8 @@
         "Lonely Planet",
         "Aydınlık",
         "OpenStreetMap",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Hürriyet Daily News"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -44,6 +49,8 @@
       "kind": "kale",
       "lat": 39.4191,
       "lon": 29.97106,
+      "hook": "Gün batımını şehre tepeden bakarak izlemek için çıkılır.",
+      "priority": "vakit-varsa",
       "why": "Şehre tepeden bakan kalenin temeli Bizans dönemine uzanır; Selçuklu, Germiyan ve Osmanlı dönemlerinde onarıldı. Yukarı, iç ve aşağı kale bölümlerinden oluşur, Evliya Çelebi 72 burç saydığını yazar. İçinde Germiyan dönemi Kale-i Bala Mescidi var; gün batımı manzarası önerilir.",
       "ids": {
         "osm": "way/192214684"
@@ -64,6 +71,8 @@
       "kind": "cami",
       "lat": 39.41715,
       "lon": 29.97573,
+      "hook": "İçindeki sütunların antik bir kentten getirildiği anlatılır.",
+      "priority": "vakit-varsa",
       "why": "1381'de başlanıp 1410'da tamamlanan cami, şehrin en geniş iç mekânlı camisidir. Mimar Sinan'ın onardığı, 1893'te yeniden elden geçirilen yapının iç sütunlarının Aizanoi'den getirildiği belirtilir. Hemen yanında Vacidiye Medresesi ve Yakup Çelebi İmareti bulunur.",
       "ids": {
         "osm": "way/192214685",
@@ -85,6 +94,8 @@
       "kind": "tarihi-alan",
       "lat": 39.42218,
       "lon": 29.97953,
+      "hook": "Onarılan konaklar müze, kafe ve yöresel ürün dükkânı olarak gezilir.",
+      "priority": "mutlaka",
       "why": "Merkeze birkaç dakika yürüme uzaklığındaki arnavut kaldırımlı sokakta 19. yüzyıldan kalma, ahşap çıkmalı iki ve üç katlı konaklar sıralanır. Onarılan konakların bir kısmı Kent Tarihi Müzesi, Sıtkı Olçar Çini Müzesi, kafe ve yöresel ürün dükkânı olarak kullanılıyor.",
       "sources": [
         "Kütahya İl Kültür ve Turizm Müdürlüğü",
@@ -102,6 +113,8 @@
       "kind": "muze",
       "lat": 39.4437,
       "lon": 30.0038,
+      "hook": "Aizanoi'nin sikkeleri ile Selçuklu'dan bugüne uzanan seramikler aynı çatı altındadır.",
+      "priority": "vakit-varsa",
       "why": "Eylül 2026'da açılan yaklaşık 16.000 m²'lik yeni müzede 62 bini aşan eserin 3.300 kadarı sergilenir. MS 160 dolaylarına tarihlenen, Aizanoi'de bulunan Amazon lahdi ve Seyitömer kazısı buluntuları öne çıkar; 1999'da kurulan çini müzesinin koleksiyonu da buraya taşındı.",
       "fee": "ucretli",
       "museumCard": true,
@@ -124,6 +137,8 @@
       "kind": "muze",
       "lat": 39.41657,
       "lon": 29.9737,
+      "hook": "Sürgündeki bir Macar önderinin eşyaları, kaldığı bahçeli Türk evinde görülür.",
+      "priority": "vakit-varsa",
       "why": "Macar bağımsızlık önderi Lajos Kossuth'un 1850-1851'de sürgünde kaldığı bahçeli, iki katlı 18. yüzyıl Türk evi 1982'den beri müzedir. Kossuth'un eşyaları ve klasik bir ev döşemesi sergilenir; Macar anayasa taslağını bu evde hazırladığı anlatılır.",
       "fee": "ucretsiz",
       "ids": {
@@ -145,6 +160,8 @@
       "kind": "muze",
       "lat": 39.41616,
       "lon": 29.98847,
+      "hook": "Ünlü seyyahın dedesinin türbesi de hemen yanındadır.",
+      "priority": "vakit-varsa",
       "why": "Seyyah Evliya Çelebi'nin doğduğu evin yerinde yeniden yapılan konak, dedesi Kara Ahmet Bey'in türbesinin hemen yanındadır. Yakınında bir el sanatları merkezi bulunur; şehrin Eskişehir girişinde de seyyah için 2002'de dikilen bir anıt vardır.",
       "ids": {
         "osm": "node/3776547694"
@@ -164,6 +181,8 @@
       "kind": "cami",
       "lat": 39.41711,
       "lon": 29.97672,
+      "hook": "Mevlana'nın soyundan sayılan Ergun Çelebi'nin kabri, eski semahaneye bitişiktir.",
+      "priority": "vakit-varsa",
       "why": "14. yüzyılda Mevlevi semahanesi olarak yapılıp sonradan camiye çevrilen yapıda Mevlana'nın torunu Ergun Çelebi'nin kabri bulunur. Ulu Camii'ye yakındır; önündeki kavşakta dönen bir semazen heykeli durur.",
       "ids": {
         "osm": "way/374250683",
@@ -173,7 +192,8 @@
         "Kütahya İl Kültür ve Turizm Müdürlüğü",
         "Aydınlık",
         "Lonely Planet",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "haberler.com"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -184,12 +204,15 @@
       "kind": "anit",
       "lat": 38.84319,
       "lon": 29.95859,
+      "hook": "İlçede bir diorama müzesi ile bir Kurtuluş Savaşı müzesi de gezilir.",
+      "priority": "mutlaka",
       "why": "Kurtuluş Savaşı'nın bütün cephelerinde ölen askerler anısına yapılan şehitlik, Büyük Taarruz'un 70. yılında, 30 Ağustos 1992'de açıldı. Üç Komutan, Baba-Oğul ve Mehmetçik anıtları ile yaklaşık 500 sembolik mezar bulunur.",
       "sources": [
         "Kütahya İl Kültür ve Turizm Müdürlüğü",
         "Aydınlık",
         "goturkiye.com",
-        "Wikidata"
+        "Wikidata",
+        "Aile ve Sosyal Hizmetler Bakanlığı"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -200,6 +223,8 @@
       "kind": "muze",
       "lat": 38.85353,
       "lon": 29.97912,
+      "hook": "Mustafa Kemal'in savaşta kullandığı evin aslına uygun yapılmış yenisi gezilir.",
+      "priority": "vakit-varsa",
       "why": "Mustafa Kemal'in Kurtuluş Savaşı'nda karargâh olarak kullandığı ev aslına uygun biçimde yeniden yapılıp 30 Ağustos 2003'te ziyarete açıldı. Kütahya-Uşak yolu üzerindeki Dumlupınar'da, şehitliğe yaklaşık 2 km uzaklıktadır.",
       "ids": {
         "osm": "way/1395662128"
@@ -219,12 +244,15 @@
       "kind": "anit",
       "lat": 38.91291,
       "lon": 30.0627,
+      "hook": "30 Ağustos törenlerinde anıta çelenk sunulur.",
+      "priority": "meraklisina",
       "why": "Büyük Taarruz'un yönetildiği 1.181 metrelik tepedeki Zafer Anıtı 1968'de açıldı; 30 Ağustos törenleri her yıl burada yapılır. Çevrede Şehit Sancaktar Mehmetçik Anıtı, Kırık Kağnı ve Üç Komutan Anıtı ile Yüzbaşı Şekip Efendi Şehitliği bulunur.",
       "sources": [
         "Kütahya İl Kültür ve Turizm Müdürlüğü",
         "Kütahya Aile ve Sosyal Hizmetler İl Müdürlüğü",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Haberkenti"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -235,6 +263,8 @@
       "kind": "kaplica",
       "lat": 39.48872,
       "lon": 29.84005,
+      "hook": "Bir Selçuklu sultanının kızının şifa bulduğu anlatılan sıcak suya girilir.",
+      "priority": "vakit-varsa",
       "why": "Şehir merkezinin yaklaşık 16 km batısındaki 40 derece kadar sıcak su romatizma ve eklem rahatsızlıkları için kullanılır. Söylenceye göre I. Alaaddin Keykubat kızı burada iyileşince 1233'te hamam ve cami yaptırdı. Bugün oteller, havuzlar ve bir fizik tedavi hastanesi var.",
       "sources": [
         "Kütahya İl Kültür ve Turizm Müdürlüğü",
@@ -251,6 +281,8 @@
       "kind": "kaplica",
       "lat": 39.12656,
       "lon": 28.99494,
+      "hook": "Evliya Çelebi, 17. yüzyılda burada yedi ayrı şifalı hamam anlatır.",
+      "priority": "meraklisina",
       "why": "Simav merkezine yaklaşık 4 km uzaklıktaki kaynakların suyu 70-80 derecedir ve Evliya Çelebi'nin Seyahatname'sinde övülür. 2009'da Çitgöl ve Naşa ile birlikte termal turizm merkezi ilan edildi; aynı sıcak su çevredeki seraları da ısıtır.",
       "sources": [
         "Kütahya İl Kültür ve Turizm Müdürlüğü",
@@ -267,6 +299,8 @@
       "kind": "turbe",
       "lat": 39.74995,
       "lon": 29.50011,
+      "hook": "Osman Gazi'nin babaannesi olduğu kabul edilen kadın her yıl törenle anılır.",
+      "priority": "meraklisina",
       "why": "Ertuğrul Gazi'nin annesi, Osman Gazi'nin babaannesi Hayme Ana'nın Domaniç'e bağlı Çarşamba köyündeki türbesi II. Abdülhamid döneminde yaptırıldı. Her yıl düzenlenen anma törenlerinde mehter, kılıç kalkan ve atlı gösteriler yapılır.",
       "ids": {
         "osm": "way/122267644",
@@ -287,6 +321,8 @@
       "kind": "doga",
       "lat": 39.16841,
       "lon": 29.08378,
+      "hook": "Bisikletle ya da yürüyerek dolaşılır; lavanta bahçeleri ve taş konak evleri vardır.",
+      "priority": "meraklisina",
       "why": "Simav'ın Söğüt köyü yakınında, yaklaşık 1.450 metre yükseklikte karaçam ormanıyla çevrili bir krater gölü. Gölün çevresinde 3 km'lik yürüyüş ve bisiklet yolu, lavanta bahçesi ve taş konak evleri bulunur; bayramlarda kalabalıklaşır.",
       "ids": {
         "osm": "way/442699736"
@@ -294,7 +330,8 @@
       "sources": [
         "Aydınlık",
         "haberler.com",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Yeni Birlik Gazetesi"
       ],
       "verifiedOn": "2026-12-14"
     }
@@ -306,17 +343,37 @@
       "category": "kuruyemis",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Çarşısında bakır tepsilerde sergilenen çeşitleri yerinde tadılabilir.",
+      "priority": "mutlaka",
       "description": "Nohudun üç ayrı günde tavlanıp bir ay dinlendirildikten sonra kavak ağacından bir aletle kabuğundan ayrılmasıyla yapılan leblebi. Sade, çifte kavrulmuş, şekerli, tuzlu, ballı gibi 40'ı aşkın çeşidi üretilir.",
+      "ingredients": [
+        "Nohut"
+      ],
+      "origin": "Nohut genellikle Ege ile Orta Anadolu'dan gelir.",
+      "howEaten": "Perakende satışta, zaman zaman tuzlu ya da acılı olarak daha sıcakken sunulur.",
+      "variants": "Karanfilli, sakızlı, acılı ve tuzlu çeşitleri vardır.",
       "registration": {
         "no": 60,
         "date": "2004-09-06",
+        "holder": "Tavşanlı Ticaret ve Sanayi Odası",
+        "area": "Kütahya ili Tavşanlı ilçesi.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "whereToBuy": [
+        {
+          "name": "Tavşanlı Leblebiciler Çarşısı",
+          "kind": "carsi-pazar",
+          "district": "Tavşanlı",
+          "note": "Ulucami Mahallesi'nde, Leblebiciler Caddesi ile Uzun Çarşı Caddesi boyunca."
+        }
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "goturkiye.com",
-        "Kütahya İl Kültür ve Turizm Müdürlüğü"
+        "Kütahya İl Kültür ve Turizm Müdürlüğü",
+        "Memleketim Dijital",
+        "Ekonomist"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -326,7 +383,18 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Bir kaşığa kırk tanesi sığacak kadar küçük bükülür.",
+      "priority": "mutlaka",
       "description": "Un, yumurta, tuz ve suyla yoğrulan hamurun küçük parçalar hâlinde koparılıp kıstırılmasıyla yapılan içsiz mantı. Haşlanıp sarımsaklı yoğurt ve tereyağıyla sunulur.",
+      "ingredients": [
+        "Un",
+        "Yumurta",
+        "Su, tuz",
+        "Sarımsaklı yoğurt",
+        "Tereyağı"
+      ],
+      "origin": "Bir mantı türü sayılır; adını hamurunun elle biçimlendirilmesinden alır.",
+      "howEaten": "Sarımsaklı yoğurtla ve biberli tereyağı sosuyla yenir.",
       "registration": {
         "no": 625,
         "date": "2020-12-11",
@@ -337,7 +405,9 @@
         "Sabah",
         "tatilbudur",
         "turna.com",
-        "yemek.com"
+        "yemek.com",
+        "Müthiş Yerler",
+        "Kitap Haber"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -347,17 +417,27 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Helezon gibi sarılıp tepsiye dizilir; fırından dışı çıtır, içi yumuşak çıkar.",
+      "priority": "vakit-varsa",
       "description": "Haşlanmış patatesle doldurulup rulo yapıldıktan sonra kendi üstüne dolanarak pişirilen börek; adını bu sarılış biçiminden alır. Çoğunlukla kahvaltıda çayla yenir, misafire de ikram edilir.",
+      "ingredients": [
+        "Yufka",
+        "Patates, kıyma ya da ıspanak"
+      ],
+      "variants": "Patateslinin yanında kıymalı ve ıspanaklı olanı da yapılır.",
       "registration": {
         "no": 1666,
         "date": "2024-11-25",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "2026 tarihli bir gezi rehberi bu böreği Mis Gözleme'nin yemekleri arasında sayar; gitmeden sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Sabah",
         "tatilbudur",
-        "turna.com"
+        "turna.com",
+        "Memleketim Dijital",
+        "Müthiş Yerler"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -367,17 +447,31 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Yeşil mercimek ile haşhaş, çıtır bir börekte bir araya gelir.",
+      "priority": "vakit-varsa",
       "description": "Yufka yerine katlanıp dinlendirilen hamurla yapılan, yeşil mercimek, soğan ve baharat harçlı, üstüne haşhaş serpilerek fırınlanan kabarık börek. Bazı yerlerde bükme diye de anılır.",
+      "ingredients": [
+        "Hamur",
+        "Yeşil mercimek",
+        "Soğan",
+        "Haşhaş ezmesi",
+        "Karabiber"
+      ],
+      "variants": "Yeşil mercimeğe kıyma katılan yapılışı da vardır.",
       "registration": {
         "no": 1665,
         "date": "2024-11-25",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "2026 tarihli bir gezi yazısı, il merkezindeki fırınlarda ve çarşıda bulunduğunu yazar.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "tatilbudur",
         "turna.com",
-        "yemek.com"
+        "yemek.com",
+        "Müthiş Yerler",
+        "Memleketim Dijital",
+        "obilet blog"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -387,17 +481,39 @@
       "category": "corba",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Yarıdan çoğu kızılcık püresidir; yöre onu ekşi tarhana diye de tanır.",
+      "priority": "mutlaka",
       "description": "Kızılcıkla yapılan, kırmızı rengiyle tanınan tarhana. Soğan ve sarımsak yağda kavrulduktan sonra su ve tarhana eklenerek pişirilir; özellikle kışın içilir.",
+      "ingredients": [
+        "Kızılcık püresi",
+        "Buğday unu",
+        "Tuz"
+      ],
+      "origin": "Kızılcıklar yumuşatılıp ezilir, süzgeçten geçirilir. 2022 tarihli bir yazı, Bolu'da da kızılcık tarhanası yapıldığını belirtir.",
+      "variants": "Kıymayla, et ya da tavuk suyuyla pişirilen, sonunda sarımsak ve tereyağı eklenen yapılışları vardır.",
       "registration": {
         "no": 659,
         "date": "2021-01-26",
+        "holder": "Kütahya Ticaret Borsası",
+        "area": "Kütahya ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "whereToBuy": [
+        {
+          "name": "Şaphane Hamarat Hanımlar Kadın Girişimi Kooperatifi",
+          "kind": "uretici",
+          "district": "Şaphane",
+          "note": "Temmuz 2026 haberinde ürünleri arasındadır; satış için önceden sorulmalı."
+        }
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "yemek.com",
         "turna.com",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Kitap Haber",
+        "Memleketim Dijital",
+        "Yeni Asır"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -407,16 +523,41 @@
       "category": "corba",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Yapımı kapya biberin hasadına bağlıdır; hamuruna tam yağlı yoğurt girer.",
+      "priority": "vakit-varsa",
       "description": "Soğan, otlar, biber, yoğurt ve sütle hazırlanan, köy mutfağından kente geçmiş bir kış çorbası. Gediz'de adına tarhana festivali düzenlenir.",
+      "ingredients": [
+        "Buğday unu",
+        "Tam yağlı yoğurt",
+        "Kırmızı kapya biber",
+        "Soğan, nane",
+        "Tuz",
+        "Ekşi maya"
+      ],
+      "origin": "Tescil belgesi, Gediz'de köklü bir geçmişi olduğunu yazar. Adını taşıyan festivalin 22'ncisi 2026'da yapıldı.",
+      "whenEaten": "Çorbası kışın içilir; tarhanası genellikle eylül ile kasım arasında, biber hasadına göre yapılır.",
+      "variants": "İsteyen kırmızı acı biber de katar.",
       "registration": {
         "no": 1108,
         "date": "2022-05-13",
+        "holder": "Gediz Ticaret ve Sanayi Odası",
+        "area": "Kütahya ili Gediz ilçesi.",
         "group": "Yemekler ve çorbalar"
       },
+      "whereToBuy": [
+        {
+          "name": "Gediz Elif Ana Kadın Girişimi Üretim ve İşletme Kooperatifi",
+          "kind": "uretici",
+          "district": "Gediz",
+          "note": "Temmuz 2023 haberi Tarım Kredi marketlerinde satılacağını yazdı; önce sorulmalı."
+        }
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Sabah",
-        "Kütahya İl Kültür ve Turizm Müdürlüğü"
+        "Kütahya İl Kültür ve Turizm Müdürlüğü",
+        "Yeni Birlik Gazetesi",
+        "haberler.com"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -426,15 +567,26 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "İçine yalnızca et, salça ve tuz girer; bir habere göre farkı da budur.",
+      "priority": "vakit-varsa",
       "description": "Yaylada beslenen erkeç etinin yalnızca salça ve tuzla toprak güvece konup çam odunuyla ısıtılan taş fırında yaklaşık altı saat kendi suyunda pişirilmesiyle yapılır; güvecin dibine kemikli kaburga yerleştirilir.",
+      "ingredients": [
+        "Erkeç eti",
+        "Salça",
+        "Tuz"
+      ],
+      "origin": "Kasım 2024 tarihli bir habere göre eti, Murat Dağı ile Şaphane Dağı gibi yaylalarda beslenen oğlak ve erkeçlerden gelir.",
       "registration": {
         "no": 946,
         "date": "2021-11-10",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "2022 ve 2024 tarihli yazılar Gediz'de güveç sunan iki lokantayı anar; gitmeden sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "NTV"
+        "NTV",
+        "Kahramanmaraş Gazetesi",
+        "Kitap Haber"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -444,15 +596,39 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Küçük küpler hâlinde kesilir; serttir ama dişe yapışmaz.",
+      "priority": "vakit-varsa",
       "description": "Bakır kazanda kaynatılan şeker şurubuna tahin ve beyaz susam katılarak yoğrulan, tepside dinlendirilip küp kesilen ve susama bulanan helva. Adının Vali Fuat Paşa için yapılmasından geldiği anlatılır; bayramlarda ikram edilir.",
+      "ingredients": [
+        "Şeker",
+        "Susam",
+        "Tahin",
+        "Su",
+        "Limon tuzu"
+      ],
+      "origin": "1898'de bir helva ustasının Kütahya Valisi Fuat Paşa için yaptığı, paşa beğenince de bu adı aldığı rivayet edilir.",
+      "whenEaten": "Özellikle ramazanda yenir, bayramlarda ikram edilir.",
+      "howEaten": "Bayramda evlerde genellikle şeker ya da lokum yerine sunulur.",
       "registration": {
         "no": 641,
         "date": "2021-01-05",
+        "holder": "Kütahya Ticaret Borsası",
+        "area": "Kütahya ili.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "whereToBuy": [
+        {
+          "name": "Helvacı Hakkı",
+          "kind": "satis-yeri",
+          "note": "Mart 2025 haberine göre internetten de satar; dükkân adresi sorulmalı."
+        }
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "Küre Ansiklopedi"
+        "Küre Ansiklopedi",
+        "İstiklal",
+        "Kütahya Ekspres",
+        "Kitap Haber"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -462,15 +638,36 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Şeker şurubu, çöven suyuyla çırpıla çırpıla beyaz bir köpüğe döner.",
+      "priority": "vakit-varsa",
       "description": "Bakır kazanda koyulaştırılan şeker şurubunun çöven otu suyuyla bir saate yakın çırpılıp köpürtülmesiyle yapılan beyaz, hafif helva. Çoğunlukla tahinle yenir; en çok sonbahar ve kışın tüketilir.",
+      "ingredients": [
+        "Şeker",
+        "Su",
+        "Çöven suyu",
+        "Limon tuzu"
+      ],
+      "origin": "Kütahya'da yapımı 1800'lü yıllara, Osmanlı dönemine uzanır.",
+      "whenEaten": "Yılın her mevsiminde yenir; tüketimi özellikle sonbahar ve kışın artar.",
+      "howEaten": "İsteyen tahinle birlikte yer.",
       "registration": {
         "no": 597,
         "date": "2020-11-20",
+        "holder": "Kütahya Ticaret Borsası",
+        "area": "Kütahya ili.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "whereToBuy": [
+        {
+          "name": "Helvacı Hakkı",
+          "kind": "satis-yeri",
+          "note": "Mart 2025 haberine göre internetten de satar; dükkân adresi sorulmalı."
+        }
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "Küre Ansiklopedi"
+        "Küre Ansiklopedi",
+        "Kütahya Ekspres"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -480,15 +677,40 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Yarısı susamdır; ince açılmış olması gerekir.",
+      "priority": "vakit-varsa",
       "description": "Susamlı bir helva. Tavşanlı'da Ramazan'ın ortasında damatların kayınvalidelerine süslü sepetlerle bu helvayı götürmesi yüzyıllardır süren bir gelenektir.",
+      "ingredients": [
+        "Susam",
+        "Şeker",
+        "Su",
+        "Çöven suyu",
+        "Limon tuzu"
+      ],
+      "origin": "Üstündeki susam tanelerinin bite benzetilmesiyle bu adı aldığı yazılır; susamlı helva ve çıtır helva diye de anılır.",
+      "whenEaten": "En çok ramazanda, iftarın ardından yenir; artık ramazan dışında da yapılır.",
+      "howEaten": "Çay ya da kahve yanında ikram edilir.",
+      "variants": "Cevizli yapılanı da vardır.",
       "registration": {
         "no": 662,
         "date": "2021-02-03",
+        "holder": "Kütahya Ticaret Borsası",
+        "area": "Kütahya ili.",
         "group": "Çikolata, şekerleme ve türevi ürünler"
       },
+      "whereToBuy": [
+        {
+          "name": "Helvacı Hakkı",
+          "kind": "satis-yeri",
+          "note": "Mart 2025 haberine göre internetten de satar; dükkân adresi sorulmalı."
+        }
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "Türkiye Gazetesi"
+        "Türkiye Gazetesi",
+        "Kütahya Ekspres",
+        "Yeni Ankara",
+        "Milliyet"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -498,15 +720,27 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Genellikle sırıkla toplanır; kirpisiyle yer altı depolarında bir ay kadar bekletilir.",
+      "priority": "meraklisina",
       "description": "Simav Dağı'nın kuzey eteklerinde, ilçe merkezinden Yeniköy'e uzanan 25-30 km'lik kuşakta kendiliğinden yetişen ve 1960'lardan beri aşılanan ağaçların kestanesi. Yılda 1.500 ton kadar üretilir.",
+      "origin": "Anadolu kestanesinin Sarı Aşılama çeşididir. Simav Dağı'nın kuzey yamaçlarında, 900 metre yükseklikteki orman şeridinde yetişir.",
+      "whenEaten": "Ekim ayının ikinci yarısında hasat edilir.",
+      "howEaten": "Taze ve çerez olarak tüketilir.",
+      "months": [
+        10
+      ],
       "registration": {
         "no": 1152,
         "date": "2022-06-21",
+        "holder": "Simav Ziraat Odası",
+        "area": "Simav merkezi ile köylerinin Simav Dağı'nın kuzey yamaçlarında kalan orman şeridi.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Ekimin ikinci yarısında toplanır. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "Wikipedia (en)"
+        "Wikipedia (en)",
+        "Ekonomi Gazetesi"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -516,16 +750,39 @@
       "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Aralıkta da toplanır; serasını yerin altından çıkan sıcak su ısıtır.",
+      "priority": "meraklisina",
       "description": "Eynal kaplıcaları çevresinde yerden çıkan sıcak suyla ısıtılan seralarda toprakta yetiştirilen, ince kabuklu, koyu kırmızı ve parlak domates. Jeotermal ısı sayesinde yıl boyu üretilir.",
+      "origin": "Bir kooperatif başkanı Şubat 2026'da, kooperatifte 350 dönüm kapalı sera olduğunu ve domatesi Uşak, Bursa, İzmir gibi illere gönderdiklerini söyledi.",
+      "whenEaten": "İlk hasat nisandan haziran ortasına, ikincisi ekimden aralık ortasına sürer.",
+      "months": [
+        4,
+        5,
+        6,
+        10,
+        11,
+        12
+      ],
       "registration": {
         "no": 1212,
         "date": "2022-09-08",
+        "holder": "Kütahya Ticaret Borsası",
+        "area": "Kütahya ili Simav ilçesi.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "whereToBuy": [
+        {
+          "name": "Simav 4 Eylül Eynal Tarımsal Kalkınma Kooperatifi",
+          "kind": "uretici",
+          "district": "Simav",
+          "note": "Başka illere de gönderir; yerinde satış için önceden sorulmalı."
+        }
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "NTV",
-        "Wikipedia (en)"
+        "Wikipedia (en)",
+        "Habertürk"
       ],
       "verifiedOn": "2026-12-14"
     },
@@ -535,15 +792,117 @@
       "category": "ekmek",
       "registered": false,
       "registrationType": null,
+      "hook": "Taş değirmende ezilen haşhaşın macunu hamurun arasına sürülür.",
+      "priority": "vakit-varsa",
       "description": "İnce açılan hamurun haşhaşla doldurulup sacda pişirilmesiyle yapılan, hafif acımsı tadı olan gözleme. Kütahya'da gözleme denince ilk akla gelen çeşittir; çay ve peynirle yenir.",
+      "ingredients": [
+        "Mayalı yufka",
+        "Haşhaş ezmesi",
+        "Tereyağı"
+      ],
+      "howEaten": "Sacda pişirilir, sıcak sunulur.",
+      "variants": "Haşhaşlı şibit adıyla da anılır.",
       "sources": [
         "Sabah",
         "tatilbudur",
         "turna.com",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Memleketim Dijital"
       ],
       "verifiedOn": "2026-12-14"
     }
   ],
-  "venues": []
+  "venues": [
+    {
+      "id": "43-germiyan-konagi",
+      "name": "Germiyan Konağı",
+      "district": "Merkez",
+      "address": "Pirler Mahallesi, Germiyan Sokak No: 85",
+      "lat": 39.422124,
+      "lon": 29.9792698,
+      "role": "yeme-icme",
+      "hook": "Cimcik, tarihî sokaktaki eski bir konakta yenir.",
+      "foods": [
+        "43-kutahya-cimcik"
+      ],
+      "why": "Tarihî konaklarıyla bilinen sokakta yöresel yemek sunar; 2026 tarihli bir gezi rehberi ve 2022 tarihli iki yazı burayı cimcik için anar. Sini mantısı ve sıkıcık çorbası da önerilir. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/1433724428"
+      },
+      "sources": [
+        "Müthiş Yerler",
+        "turna.com",
+        "Kitap Haber",
+        "obilet blog",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "43-mis-gozleme",
+      "name": "Mis Gözleme",
+      "district": "Merkez",
+      "address": "Alipaşa Mahallesi, Asım Gündüz Caddesi, Genç Ali Sokak No: 9/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "hook": "2018 tarihli bir yazıya göre haşhaşlısı en çok sipariş edilenlerdendir.",
+      "foods": [
+        "43-hashasli-gozleme"
+      ],
+      "why": "Alipaşa Mahallesi'ndeki gözlemeci, haşhaşlı gözlemesiyle anılır; 2026 tarihli bir rehber ıspanaklı şibiti ve dolamber böreğini de sayar. Gitmeden bakılmalı.",
+      "sources": [
+        "Nefis Yemek Tarifleri",
+        "Müthiş Yerler",
+        "obilet blog"
+      ],
+      "verifiedOn": "2026-12-25"
+    }
+  ],
+  "buys": [
+    {
+      "id": "43-kutahya-cinisi",
+      "name": "Kütahya Çinisi",
+      "kind": "el-sanati",
+      "hook": "Lale, karanfil ve sümbül motifleri sırla kaplanıp yeniden fırınlanır.",
+      "description": "Kil, kaolin ve kuvars gibi maddelerden hazırlanan hamur biçimlendirilip pişirilir, sırlanıp ikinci kez fırınlanır. Lale, gül, karanfil, zambak ve sümbül sık işlenen motiflerdendir. Tescil belgesi, Kütahya'da çini yapımının hiç kesilmediğini yazar.",
+      "registration": {
+        "no": 77,
+        "date": "2006-01-30",
+        "holder": "Kütahya Çiniciler, Fotoğrafçılar ve El Sanatları Esnaf Odası",
+        "area": "Kütahya ili.",
+        "group": "Halılar, kilimler ve dokumalar dışında kalan el sanatı ürünleri"
+      },
+      "whereToBuy": [
+        {
+          "name": "Kervansaray Çiniciler Çarşısı",
+          "kind": "carsi-pazar",
+          "district": "Merkez",
+          "note": "Haziran 2026 haberine göre çini üretilip sergilenir; satış sorulmalı."
+        }
+      ],
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "haberler.com"
+      ],
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "43-simav-el-halisi",
+      "name": "Simav El Halısı",
+      "kind": "el-sanati",
+      "hook": "Yün ilmekleri yaprak, çiçek ve rozet motifleri çizer.",
+      "description": "Çözgüsü ve atkısı pamuk, ilmekleri yün olan el dokuması halı. Krem, kahverengi, taba, yeşil, sarı ve turuncu tonlar kullanılır; motifler genellikle yaprak, çiçek ve rozettir.",
+      "registration": {
+        "no": 4,
+        "date": "1997-11-14",
+        "group": "Halılar ve kilimler"
+      },
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-25"
+    }
+  ]
 }
