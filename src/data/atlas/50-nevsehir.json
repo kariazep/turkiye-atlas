@@ -2,7 +2,9 @@
   "schemaVersion": 2,
   "province": 50,
   "updatedOn": "2026-12-25",
-  "contentLevel": 1,
+  "contentLevel": 2,
+  "tagline": "Peribacaları, kaya kiliseleri, yeraltı şehirleri ve testi kebabıyla bilinir.",
+  "intro": "Nevşehir, Kapadokya'nın tüf kayaları arasında gezilir. Göreme'de kayaya oyulmuş kiliseler, Paşabağları'nda çok başlı peribacaları, Kaymaklı ve Derinkuyu'da yeraltı şehirleri görülür. Uçhisar ve Ortahisar'da kale denen büyük kayalar yükselir; Hacıbektaş'ta Hacı Bektaş-ı Velî'nin dergâhı müzedir. Avanos'ta Kızılırmak'ın toprağından çömlek yapılır. Sofrada testi kebabı ve nohut mayalı simit, kilerde kabak çekirdeği ve üzüm turşusu yer alır.",
   "whenToGo": "Hava mayıs başından eylül sonuna kadar gezmek için ılımandır. Mayısta sık sık yağmur yağar; kış soğuk geçer.",
   "bestMonths": [
     5,
@@ -19,7 +21,9 @@
       "kind": "muze",
       "lat": 38.63908,
       "lon": 34.84559,
-      "why": "Göreme'nin 2 km doğusunda, 4-13. yüzyıllarda manastır yaşamının yoğun olduğu kaya yerleşimi. Elmalı, Yılanlı, Çarıklı ve Karanlık kiliseler gibi kayaya oyulmuş kilise ve yemekhanelerde İncil sahneleri boyalı. 1967'de ziyarete açıldı; 1985'ten beri UNESCO mirası alanında.",
+      "hook": "2025'te 1 milyon 186 bin kişi gezdi; 2026'da gece ziyareti de başladı.",
+      "priority": "mutlaka",
+      "why": "Göreme'nin 2 km doğusunda, 4-13. yüzyıllarda manastır yaşamının yoğun olduğu kaya yerleşimi. Elmalı, Yılanlı, Çarıklı ve Karanlık kiliselerde İncil sahneleri boyalı. 1985'ten beri UNESCO mirası alanında. Ekim 2026'da girişinin yakınında bir peribacası çöktü. Gitmeden bakılmalı.",
       "fee": "ucretli",
       "museumCard": true,
       "ids": {
@@ -31,9 +35,12 @@
         "UNESCO Dünya Mirası Merkezi",
         "goturkiye.com",
         "OpenStreetMap",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Habertürk",
+        "GZT",
+        "Hürriyet Daily News"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "50-uchisar-kalesi",
@@ -42,6 +49,8 @@
       "kind": "kale",
       "lat": 38.63044,
       "lon": 34.80532,
+      "hook": "Kapadokya'yı kuşbakışı gösterir; gece için aydınlatması da yapıldı.",
+      "priority": "mutlaka",
       "why": "Uçhisar beldesinin tepesinde yükselen, içi oda ve geçitlerle oyulmuş doğal tüf kaya; örülmüş bir kale değil. Zirvesi ziyarete açık; çevredeki vadileri her yönden gören bir seyir noktası.",
       "ids": {
         "osm": "node/707408836",
@@ -53,7 +62,9 @@
         "goturkiye.com",
         "YouTube: Atakan & Cemile",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "CNN Türk",
+        "Hürriyet Daily News"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -64,13 +75,16 @@
       "kind": "doga",
       "lat": 38.62963,
       "lon": 34.81408,
+      "hook": "Kapadokya'da gece aydınlatması yapılan vadilerden biridir.",
+      "priority": "vakit-varsa",
       "why": "Uçhisar ile Göreme arasında, yürüyerek yaklaşık iki saatte geçilen vadi. Yamaçlara oyulmuş güvercinliklerden toplanan gübre 1970'lere dek bağ ve bahçelerde kullanıldı. Gitmeden bakılmalı.",
       "ids": {
         "osm": "way/1082486619"
       },
       "sources": [
         "Wikipedia (en)",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Hürriyet Daily News"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -81,6 +95,8 @@
       "kind": "tarihi-alan",
       "lat": 38.45993,
       "lon": 34.75249,
+      "hook": "2025'te Derinkuyu'dakinden daha çok ziyaretçi ağırladı: 688 bin kişi.",
+      "priority": "vakit-varsa",
       "why": "Kaymaklı beldesinde tüfe oyulmuş, sekiz katlı yeraltı şehri; ışıklandırılmış dört katı geziliyor. Dar koridorlarla bağlı odalar, ahır, kilise, şarap ve erzak bölümleri, havalandırma bacaları ve kapıyı içeriden kapatan sürgü taşları var. 1964'te ziyarete açıldı.",
       "fee": "ucretli",
       "museumCard": true,
@@ -94,7 +110,8 @@
         "goturkiye.com",
         "OpenStreetMap",
         "Wikidata",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Habertürk"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -105,6 +122,8 @@
       "kind": "tarihi-alan",
       "lat": 38.61987,
       "lon": 34.71437,
+      "hook": "Belediyenin sanal gerçeklik müzesinde yerleşim, randevuyla 360 derecelik başlıkla gezilir.",
+      "priority": "vakit-varsa",
       "why": "Nevşehir Kalesi'nin bulunduğu tepenin yamacına oyulmuş eski yerleşim; 2010'larda kentsel dönüşüm yıkımları sırasında ortaya çıktı, Temmuz 2020'de ziyarete açıldı. Kaya kilisesi, tüneller, su kanalları, kaya mezarları ve sığınma odaları geziliyor.",
       "sources": [
         "Haber7 (Anadolu Ajansı)",
@@ -112,7 +131,8 @@
         "Wikipedia (en)",
         "YouTube: İlker Ayrık",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Hürriyet Daily News"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -123,6 +143,8 @@
       "kind": "cami",
       "lat": 38.62209,
       "lon": 34.71426,
+      "hook": "Bir sadrazamın doğduğu köyü şehre çeviren yapılar bir arada görülür.",
+      "priority": "vakit-varsa",
       "why": "Sadrazam Damat İbrahim Paşa'nın doğduğu Muşkara köyünde yaptırdığı, 1726-1727'de tamamlanan külliye: cami, medrese, sıbyan mektebi, imaret, kervansaray, hamam ve çeşmeler. Köy bu yapılarla Nevşehir, yani 'yeni şehir' adını aldı.",
       "ids": {
         "osm": "relation/9594233"
@@ -143,7 +165,9 @@
       "kind": "kale",
       "lat": 38.61981,
       "lon": 34.86443,
-      "why": "Ortahisar beldesinin ortasında yükselen, içi katlar halinde oda, tünel ve merdivenlerle oyulmuş büyük tüf kaya; sığınak ve depo olarak kullanıldı. Göçme tehlikesiyle yıllarca kapalı kaldı, onarımdan sonra 2013'te yeniden açıldı. Gitmeden bakılmalı.",
+      "hook": "Akşamları ışıklandırılır; Temmuz 2026'da kaya koptuğu için dibinde dikkat ister.",
+      "priority": "vakit-varsa",
+      "why": "Ortahisar beldesinin ortasında yükselen, içi kat kat oda, tünel ve merdivenlerle oyulmuş büyük tüf kaya; sığınak ve depo oldu. Göçme tehlikesiyle yıllarca kapalıydı, 2013'te yeniden açıldı. Temmuz 2026'da kaleden kaya koptu; içinin açık olduğu doğrulanamadı. Gitmeden bakılmalı.",
       "ids": {
         "osm": "node/306877927",
         "wikidata": "Q95640040"
@@ -153,9 +177,10 @@
         "Hürriyet Daily News",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "GZT"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "50-uc-guzeller",
@@ -164,6 +189,8 @@
       "kind": "doga",
       "lat": 38.63547,
       "lon": 34.89036,
+      "hook": "Ürgüp merkezinden birkaç dakikada varılan bir fotoğraf durağıdır.",
+      "priority": "vakit-varsa",
       "why": "Ürgüp merkezine birkaç dakika uzaklıkta, biri küçük ikisi büyük üç bitişik peribacası; halk arasında anne, baba ve çocuk diye anılır. Kapadokya'nın en tanınan görüntülerinden; çevresi bir seyir ve fotoğraf alanı olarak düzenlendi.",
       "ids": {
         "osm": "node/417913277"
@@ -183,6 +210,8 @@
       "kind": "koy",
       "lat": 38.58365,
       "lon": 34.89722,
+      "hook": "Mübadeleden önceki Rum ailelerin taş konakları arasında yürünür.",
+      "priority": "vakit-varsa",
       "why": "Ürgüp'e 5 km uzaklıktaki, eski adı Sinasos olan kasaba; Rum halkı 1924 mübadelesiyle Yunanistan'a gitti. İstanbul'da ticaretle zenginleşen ailelerin taş konakları ve girişi asma kabartmalı 19. yüzyıl Konstantinos ve Eleni Kilisesi görülebilir.",
       "badges": [
         "turizm-koyu"
@@ -203,8 +232,11 @@
       "kind": "muze",
       "lat": 38.63211,
       "lon": 34.91283,
+      "hook": "Mamut dişi gibi fosilleri vardır; güçlendirme bitene dek gezilemez.",
+      "priority": "vakit-varsa",
       "status": "gecici-kapali",
       "why": "Ürgüp merkezinde; 1965'ten sonra toplanan eserler için yapılan bugünkü bina Temmuz 1971'de açıldı. Mamut dişi gibi fosiller, Neolitik'ten Bizans'a buluntular, sikkeler ve etnografya eşyası sergilenir. Aralık 2023'ten beri güçlendirme için geçici olarak kapalı. Gitmeden bakılmalı.",
+      "fee": "ucretsiz",
       "ids": {
         "osm": "way/133728196",
         "wikidata": "Q109530966"
@@ -226,7 +258,9 @@
       "kind": "tarihi-alan",
       "lat": 38.66559,
       "lon": 34.86591,
-      "why": "Çavuşin yakınında üç vadiye yayılan kaya yerleşimi; 9-13. yüzyıllarda önemli bir Hristiyan merkeziydi. Kilise, manastır, değirmen, tünel ve bir cami var; Balıklı, Üzümlü ve Geyikli kiliseler öne çıkar. Kaya düşmesi tehlikesiyle 1952'de boşaltıldı.",
+      "hook": "2025'te Paşabağları ile birlikte 1,27 milyon kişi gezdi; 2026'da geceye de açıldı.",
+      "priority": "vakit-varsa",
+      "why": "Çavuşin yakınında üç vadiye yayılan kaya yerleşimi; 9-13. yüzyıllarda önemli bir Hristiyan merkeziydi. Kilise, manastır, değirmen, tünel ve bir cami var; öne çıkan üç kiliseden Balıklı ve Üzümlü onarım için kapalı. Kaya düşmesi tehlikesiyle 1952'de boşaltıldı. Gitmeden bakılmalı.",
       "fee": "ucretli",
       "museumCard": true,
       "sources": [
@@ -235,9 +269,12 @@
         "Gazete Vatan",
         "OpenStreetMap",
         "Wikidata",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Hürriyet Daily News",
+        "GZT",
+        "Kültür Varlıkları ve Müzeler Genel Müdürlüğü (kapalı müzeler listesi)"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "50-pasabaglari",
@@ -246,6 +283,8 @@
       "kind": "doga",
       "lat": 38.67701,
       "lon": 34.85491,
+      "hook": "Vadi 238 armatürle aydınlatıldı ve gece ziyaretine açıldı.",
+      "priority": "mutlaka",
       "why": "Göreme ile Avanos arasında, Çavuşin'e bağlı, iki ve üç başlı peribacalarının en yoğun olduğu vadi; Rahipler Vadisi diye de bilinir. Üç başlı bir peribacasına Aziz Simeon adına bir şapel ve inziva odası oyulmuş.",
       "fee": "ucretli",
       "museumCard": true,
@@ -254,7 +293,8 @@
         "Gazete Vatan",
         "YouTube: Atakan & Cemile",
         "OpenStreetMap",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "GZT"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -265,7 +305,11 @@
       "kind": "tarihi-alan",
       "lat": 38.80687,
       "lon": 34.84073,
-      "why": "Avanos'un yaklaşık 14 km kuzeyinde, Özkonak'ta İdiş Dağı yamacındaki yeraltı şehri; 1972'de ortaya çıktı. Katlar arasında haberleşme ve havalandırma delikleri, girişleri kapatan sürgü taşları ve bir şaraphane var; gezilen bölüm dört kat.",
+      "hook": "Katlar arasındaki delikler hem havalandırmaya hem haberleşmeye yarıyordu.",
+      "priority": "meraklisina",
+      "why": "Avanos'un yaklaşık 14 km kuzeyinde, Özkonak'ta İdiş Dağı yamacındaki yeraltı şehri; 1972'de ortaya çıktı. Katlar arasında haberleşme ve havalandırma delikleri, girişleri kapatan sürgü taşları ve bir şaraphane var; gezilen bölüm dört kat. Kapalı olabilir. Gitmeden bakılmalı.",
+      "fee": "ucretli",
+      "museumCard": true,
       "ids": {
         "osm": "node/1628116735",
         "wikidata": "Q139437311"
@@ -274,9 +318,10 @@
         "Wikipedia (en)",
         "Küre Ansiklopedi",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "50-sarihan-kervansarayi",
@@ -285,6 +330,8 @@
       "kind": "tarihi-alan",
       "lat": 38.71181,
       "lon": 34.90939,
+      "hook": "Adını sarımsı taşından alır; içinde Mevlevi sema törenleri yapılır.",
+      "priority": "vakit-varsa",
       "why": "Avanos'a 6-7 km uzaklıkta, Ürgüp yolu üzerindeki 13. yüzyıl Selçuklu kervansarayı; avlulu yazlık bölüm ve kapalı kışlık salondan oluşan sultan hanı planında. Yapım yılı kaynaklara göre 1238 ya da 1249.",
       "ids": {
         "osm": "relation/7655709",
@@ -294,7 +341,8 @@
         "T.C. Kültür ve Turizm Bakanlığı",
         "Turkish Archaeological News",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Küre Ansiklopedi"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -305,6 +353,8 @@
       "kind": "tarihi-alan",
       "lat": 38.37358,
       "lon": 34.73512,
+      "hook": "Ahırı, mutfağı ve kilisesi yerin altındadır; 2025'te 547 bin kişi gezdi.",
+      "priority": "mutlaka",
       "why": "Derinkuyu'nun altında yaklaşık 85 m derine inen yeraltı şehri. Ahır, mahzen, mutfak, kilise ve beşik tonozlu bir salon içeriyor; 55 m'lik bir baca hem havalandırma hem kuyu işi görüyor. Kazıldığı dönem kaynaklara göre değişiyor; yalnızca bir bölümü geziliyor.",
       "fee": "ucretli",
       "museumCard": true,
@@ -318,7 +368,8 @@
         "goturkiye.com",
         "OpenStreetMap",
         "Wikidata",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Habertürk"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -329,6 +380,8 @@
       "kind": "kilise",
       "lat": 38.74071,
       "lon": 34.63474,
+      "hook": "Tek peribacasında üst üste iki kilise: altta motifler, üstte İncil sahneleri vardır.",
+      "priority": "vakit-varsa",
       "why": "Gülşehir'in kenarında bir peribacasına iki kat olarak oyulmuş kilise. Alttaki eski kilisede kırmızı aşı boyasıyla geometrik ve hayvan motifleri, üst katta İsa'nın vaftizi ve Son Akşam Yemeği gibi sahneleri gösteren duvar resimleri var.",
       "fee": "ucretli",
       "museumCard": true,
@@ -352,6 +405,8 @@
       "kind": "tarihi-alan",
       "lat": 38.73798,
       "lon": 34.66241,
+      "hook": "Kayaya oyulmuş geniş odaları az bilinir ve ücretsiz gezilir.",
+      "priority": "meraklisina",
       "why": "Gülşehir'e bağlı, tüf kayalara oyulmuş kilise, şapel ve geniş odalardan oluşan ören yeri; 10-11. yüzyıllara tarihlendiği düşünülüyor, Roma dönemi kaya mezarları da var. Az bilinen, yürüyüş rotası üzerinde bir alan. Gitmeden bakılmalı.",
       "fee": "ucretsiz",
       "ids": {
@@ -373,6 +428,8 @@
       "kind": "turbe",
       "lat": 38.94278,
       "lon": 34.56222,
+      "hook": "Ziyaretçiler Pir Evi'ni ve müzeyi gezer, Aslanlı Çeşme'den su içip dua eder.",
+      "priority": "vakit-varsa",
       "why": "Hacı Bektaş-ı Velî'nin 13. yüzyıldaki dergâhı ve türbesi; Osmanlı döneminde eklerle büyüdü. 1925'te tekkeler kapanınca kapandı, onarımdan sonra 16 Ağustos 1964'te müze oldu. Avlular, Balım Sultan Türbesi ve aşevi geziliyor.",
       "fee": "ucretsiz",
       "sources": [
@@ -381,7 +438,8 @@
         "goturkiye.com",
         "Wikidata",
         "OpenStreetMap",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Haber Kenti"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -392,6 +450,8 @@
       "kind": "tarihi-alan",
       "lat": 38.63704,
       "lon": 34.48223,
+      "hook": "2022'nin ilk on ayında yalnızca 4.846 turist gezdi; girişi ücretsizdir.",
+      "priority": "meraklisina",
       "why": "Acıgöl'e bağlı Tatlarin'de köylülerin 'Kale' dediği tepenin altındaki yeraltı şehri; 1975'te bulundu, 1991'de bir bölümü açıldı. Asıl giriş çöktüğü için yaklaşık 15 m'lik bir tünelden girilir; iki katı gezilebiliyor.",
       "fee": "ucretsiz",
       "ids": {
@@ -402,9 +462,61 @@
         "Küre Ansiklopedi",
         "OpenStreetMap",
         "Wikidata",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "NTV"
       ],
       "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "50-mazi-yeralti-sehri",
+      "name": "Mazı Yeraltı Şehri",
+      "district": "Ürgüp",
+      "kind": "tarihi-alan",
+      "lat": 38.46999,
+      "lon": 34.83891,
+      "hook": "Şırahanelerine üzüm, tavandaki bacalardan dökülürdü.",
+      "priority": "meraklisina",
+      "why": "Mazı köyündeki yeraltı şehrinin dört katlı olduğu düşünülür; iki katı gezilir. Dört girişi, zemin katta ahırları ve bir kilisesi vardır. Çökmeler yüzünden 2003'te can güvenliği için kapatıldı, Temmuz 2015'te yeniden açıldı.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "node/1143445897",
+        "wikidata": "Q16889342"
+      },
+      "sources": [
+        "T.C. Kültür ve Turizm Bakanlığı (Türkiye Müzeleri)",
+        "Küre Ansiklopedi",
+        "OpenStreetMap",
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+      ],
+      "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "50-el-nazar-kilisesi",
+      "name": "El Nazar Kilisesi",
+      "district": "Merkez",
+      "kind": "kilise",
+      "lat": 38.63867,
+      "lon": 34.83903,
+      "hook": "Göreme Açık Hava Müzesi'nin batısındaki vadide, ayrı biletle gezilir.",
+      "priority": "meraklisina",
+      "why": "Zemi Vadisi'nde T planlı, kubbeli bir Bizans kilisesi. Kubbede İsa'nın göğe yükselişi, duvarlarda doğumu ve çarmıha gerilişi gibi sahneler vardır; resimlerin bir bölümü bozulmuştur. Hava koşulları nedeniyle her yıl 1 Aralık - 15 Nisan arasında kapalıdır.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "node/249554168",
+        "wikidata": "Q109519139"
+      },
+      "sources": [
+        "T.C. Kültür ve Turizm Bakanlığı (Türkiye Müzeleri)",
+        "Küre Ansiklopedi",
+        "OpenStreetMap",
+        "Wikidata",
+        "Kültür Varlıkları ve Müzeler Genel Müdürlüğü (kapalı müzeler listesi)",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+      ],
+      "verifiedOn": "2026-12-25"
     }
   ],
   "foods": [
@@ -414,17 +526,36 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Testisi de Avanos çömleğidir; et, çömlek kırılınca tabağa iner.",
+      "priority": "mutlaka",
       "description": "Et, sebze ve baharat Kızılırmak'ın eski yatağından alınan topraklarla yapılmış testilere konur; ağzı hamurla kapatılıp kara fırında yaklaşık iki buçuk saat pişirilir. Sofrada testinin ağzı kırılıp yemek tabağa dökülür. 2021'de tescillendi.",
+      "ingredients": [
+        "Dana ya da kuzu eti",
+        "Arpacık soğanı",
+        "Çarliston biber",
+        "Sarımsak",
+        "Domates",
+        "Tuz, karabiber, ayçiçek yağı"
+      ],
+      "origin": "Testileri Avanos'ta yapılır ve tescilli Avanos Çömleği'nin özelliklerini taşır. Tescil belgesi, yemeğin geçmişinin eskiye dayandığını belirtir.",
+      "howEaten": "Sofraya sıcak gelir ve testi kırılarak tabağa alınır; kırılmadan da aktarılabilir.",
+      "variants": "Dana butuyla ya da kuzunun budu veya ön koluyla yapılır.",
       "registration": {
         "no": 836,
         "date": "2021-08-09",
+        "holder": "Nevşehir Ticaret ve Sanayi Odası",
+        "area": "Nevşehir ili",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Kapadokya'da bazı lokantaların menüsündedir; önceden haber isteyen de vardır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "NTV",
         "Küre Ansiklopedi",
-        "YouTube: Atakan & Cemile"
+        "YouTube: Atakan & Cemile",
+        "Hürriyet Daily News",
+        "Yemek.com",
+        "Biz Evde Yokuz"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -434,7 +565,17 @@
       "category": "yemek",
       "registered": false,
       "registrationType": null,
+      "hook": "Kapya biberi ve tereyağıyla pişen et, fırından dumanı tüterek sofraya gelir.",
+      "priority": "vakit-varsa",
       "description": "Kuşbaşı et, biber ve domatesle fırında, sofraya geldiği kapta pişirilen etli yemek; şehirde 'tavacı' adını taşıyan lokantalarda bulunur. Etin türü ve pişirme düzeni anlatıma göre değişiyor. Gitmeden bakılmalı.",
+      "ingredients": [
+        "Kuşbaşı et",
+        "Kapya biber",
+        "Domates",
+        "Tereyağı"
+      ],
+      "howEaten": "Piştiği kapta sofraya konur; bir tarif yanına şehriyeli pilav ve naneli cacık önerir.",
+      "howToFind": "Nevşehir'de tavacı lokantalarında aranır; Göreme'de de bir lokantanın menüsünde geçer.",
       "sources": [
         "Yemek.com",
         "Hürriyet Daily News",
@@ -449,12 +590,24 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Halka değil, kenarları yuvarlatılmış dikdörtgene yakın biçimli simit; un, su ve fırıncıların her gün hazırladığı nohut mayasıyla, tuz ve şeker katılmadan yapılır, yaklaşık on gün bayatlamaz. 2020'de tescillendi.",
+      "hook": "Odun ateşinde pişer; yüzüne yumurtalı ya da üzüm pekmezli bir karışım sürülür.",
+      "priority": "mutlaka",
+      "description": "Halka değil, kenarları yuvarlatılmış dikdörtgene yakın biçimli simit; un, su ve fırıncıların her gün hazırladığı nohut mayasıyla, tuz ve şeker katılmadan yapılır, yedi ila on gün bayatlamaz. 2020'de tescillendi.",
+      "ingredients": [
+        "Buğday unu",
+        "Su",
+        "Nohut mayası",
+        "Yüzüne yumurta ya da pekmez"
+      ],
+      "variants": "Yüzüne sürülen karışım yumurtayla ya da üzüm pekmeziyle hazırlanır.",
       "registration": {
         "no": 621,
         "date": "2020-12-07",
+        "holder": "Nevşehir Esnaf ve Sanatkârlar Odaları Birliği",
+        "area": "Nevşehir ili",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Nohut mayasını Nevşehirli ustalar hazırlar. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Habertürk",
@@ -462,7 +615,7 @@
         "Küre Ansiklopedi",
         "YouTube: Atakan & Cemile"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "50-nevsehir-tahinli-simidi",
@@ -470,12 +623,27 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Tanesi 200 gram gelir; hamuru tahin ve şekerle tatlanır.",
+      "priority": "vakit-varsa",
       "description": "Nohut mayalı hamura tahin ve şeker katılarak yapılan, yaklaşık 15 cm çaplı, hafif oval yuvarlak simit; yüzüne un, su ve yumurta ya da pekmez karışımı sürülüp iki yüzü de fırında pişirilir. 2024'te tescillendi. Gitmeden bakılmalı.",
+      "ingredients": [
+        "Buğday unu",
+        "Nohut mayası",
+        "Su",
+        "Şeker",
+        "Tahin",
+        "Yüzüne yumurta ya da pekmez"
+      ],
+      "origin": "Tescil belgesine göre Nevşehir'de uzun bir geçmişi vardır; mayası ilde yetişen nohutla yapılır.",
+      "variants": "Yüzüne sürülen karışım yumurtayla ya da üzüm pekmeziyle hazırlanır.",
       "registration": {
         "no": 1608,
         "date": "2024-07-03",
+        "holder": "Nevşehir Fırıncılar ve Unlu Mamuller Perakende Satıcıları Esnaf Odası",
+        "area": "Nevşehir ili",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Tescilini Nevşehir'in fırıncılar odası aldı. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -488,17 +656,33 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Kaymaklı'da kadınların mahalle fırınlarında birlikte pişirdiği, hamuruna patates unu ya da patates püresi katılan, yaklaşık 400 gramlık çörek; patates sayesinde 15-20 gün bayatlamadan kalıyor. 2022'de tescillendi.",
+      "hook": "Hamuruna patates girer, üzerine sulandırılmış yoğurt sürülür.",
+      "priority": "vakit-varsa",
+      "description": "Kaymaklı'da kadınların mahalle fırınlarında birlikte pişirdiği, hamuruna haşlanıp ezilmiş patates katılan, yaklaşık 400 gramlık çörek; patates sayesinde 15-20 gün bayatlamadan kalıyor. 2022'de tescillendi.",
+      "ingredients": [
+        "Haşlanmış patates",
+        "Buğday unu",
+        "Yaş maya",
+        "Tuz",
+        "Su",
+        "Üzerine sulandırılmış yoğurt"
+      ],
+      "origin": "Kaymaklı beldesine özgü sayılır; bir ansiklopedi maddesi kökenini beldenin eski mutfağına bağlar.",
+      "howEaten": "Taze yenebilir; uygun koşullarda 15-20 gün, soğukta 30 gün dayanır.",
       "registration": {
         "no": 992,
         "date": "2022-01-10",
+        "holder": "Kaymaklı Belediyesi",
+        "area": "Nevşehir ili Merkez ilçesi Kaymaklı beldesi",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Kaymaklı'da kadınlar mahalle fırınlarında pişirir. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "İstiklal"
+        "İstiklal",
+        "Küre Ansiklopedi"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "50-kaymakli-kuru-kaymagi",
@@ -506,16 +690,27 @@
       "category": "peynir",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Katkısızdır; ince dilimlenip bal ya da koyu şeker şerbetiyle yenir.",
+      "priority": "vakit-varsa",
       "description": "İnek sütü bakır kazanda kaynatılıp közdeki bakır tepsiye yüksekten dökülerek köpürtülür, 6-7 saat közde bekletilir; kaymak rulo yapılıp yarım ay biçiminde, serin ve gölgede 24 saat kurutulur. Gözenekli, hafif ve tereyağı kıvamında; 2022'de tescillendi.",
+      "ingredients": [
+        "İnek sütü"
+      ],
+      "origin": "Kaymaklı beldesinin adını bu üründen aldığı anlatılır. Tescil belgesi, ürünün geçmişinin eskiye dayandığını yazar.",
+      "howEaten": "İnce dilimlenir, bal ya da koyu şeker şerbetiyle servis edilir.",
       "registration": {
         "no": 1090,
         "date": "2022-04-21",
+        "holder": "Kaymaklı Belediyesi",
+        "area": "Nevşehir ili Merkez ilçesi Kaymaklı beldesi",
         "group": "Peynirler ve tereyağı dışında kalan süt ürünleri"
       },
+      "howToFind": "Tescil belgesi, Kaymaklı'da 2006'dan beri her yıl Kaymak Festivali yapıldığını yazar. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "Wow Cappadocia"
+        "Wow Cappadocia",
+        "Halk TV"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -525,15 +720,24 @@
       "category": "kuruyemis",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Uçhisar'da su yerine sütle, taş fırında kavrulanı da vardır.",
+      "priority": "vakit-varsa",
       "description": "Nevşehir tarlalarında yetişen, kokusu ve ince kabuğuyla bilinen çerezlik kabak çekirdeği; hasattan sonra bölgedeki tesislerde boyuna göre ayrılır. Türkiye'deki kabak çekirdeği üretiminin yaklaşık yarısı Nevşehir'den çıkıyor; 2019'da tescillendi.",
+      "origin": "Bölge çiftçilerinin çok uzun yıllardır çerezlik kabak yetiştirdiği belirtilir. Ekim nisan sonu ya da mayıs başında yapılır.",
+      "whenEaten": "Tescil belgesi, kışın çerez olarak tüketme alışkanlığından söz eder.",
+      "variants": "Çiğ ya da kavrulmuş satılır; kavrulanı tuzlu, tuzsuz ya da sütlü olur.",
       "registration": {
         "no": 415,
         "date": "2019-02-11",
+        "holder": "Nevşehir Ticaret Borsası",
+        "area": "Nevşehir ili Merkez ilçeleri, köy ve kasabaları",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Uçhisar'da bir usta taş fırında kavurur; turistler hediyelik olarak da alır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "Gazete Vatan"
+        "Gazete Vatan",
+        "DHA"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -543,12 +747,23 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Kapalı ve serin yerde salkımları askıya alınarak saklanır.",
+      "priority": "vakit-varsa",
       "description": "Volkanların bıraktığı geçirgen tüf topraklarda genellikle sulanmadan yetiştirilen, uzun silindir taneli, yeşil-sarı kabuklu sofralık üzüm; ilin üzüm turşusu da bu üzümle kurulur. 2024'te tescillendi. Gitmeden bakılmalı.",
+      "origin": "İlin volkanik arazilerinde, Parmak adlı asma çeşidinden yetiştirilir.",
+      "howEaten": "Taze, sofralık olarak yenir.",
+      "months": [
+        9,
+        10
+      ],
       "registration": {
         "no": 1680,
         "date": "2024-12-25",
+        "holder": "Nevşehir Ticaret ve Sanayi Odası",
+        "area": "Nevşehir ili",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Hasadı eylül ve ekimde yapılır. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -562,18 +777,39 @@
       "category": "kiler",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Saplarından ayrılıp yıkanan parmak üzümü kavanoza konur, turşu suyuyla kapatılıp yaklaşık üç ay bekletilir; kışın hem taneleri yenir hem suyu içilir. Eskiden bol üzüm yıllarında büyük toprak küplerde yapılırdı; 2026'da tescillendi.",
+      "hook": "Eskiden kışın hoşaf ve komposto yerine tüketildiği anlatılır.",
+      "priority": "vakit-varsa",
+      "description": "Saplarından ayrılıp yıkanan parmak üzümü kavanoza konur, üzerine şeker, su ve turşu ilacı eklenip yaklaşık üç ay bekletilir; kışın hem taneleri yenir hem suyu içilir. Eskiden bol üzüm yıllarında büyük toprak küplerde yapılırdı; 2026'da tescillendi.",
+      "ingredients": [
+        "Parmak üzümü",
+        "Beyaz şeker",
+        "Su",
+        "Turşu ilacı"
+      ],
+      "origin": "Üzüm bol olunca değerlendirmek için küplerde kurulduğu anlatılır. Çat'taki kooperatifte turşu yapan bir kadın, Nevşehir'in batısında bilindiğini, doğusunda bilinmediğini söylüyor.",
+      "whenEaten": "Üç ay bekletilir; özellikle kış sofraları için saklanır.",
+      "howEaten": "Taneleri yenir, suyu da içilir.",
       "registration": {
         "no": 1894,
         "date": "2026-08-31",
+        "holder": "S.S. Ferfene Çat Kadın Girişimi Üretim ve İşletme Kooperatifi",
+        "area": "Nevşehir ili",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "whereToBuy": [
+        {
+          "name": "Ferfene Çat Kadın Girişimi Üretim ve İşletme Kooperatifi",
+          "kind": "uretici",
+          "note": "Çat beldesinde; Eylül 2026'da internet satışına hazırlanıyordu; önceden sorulmalı."
+        }
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Gazete Vatan (Anadolu Ajansı)",
-        "Küre Ansiklopedi"
+        "Küre Ansiklopedi",
+        "Ekonomist"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-25"
     },
     {
       "id": "50-urgup-tik-tik-mantisi",
@@ -581,7 +817,10 @@
       "category": "yemek",
       "registered": false,
       "registrationType": null,
+      "hook": "Bir kadın kooperatifi, hamurunu lokantasının üstündeki düz damda kurutur.",
+      "priority": "vakit-varsa",
       "description": "Ürgüp'te bir kadın kooperatifinin yaşattığı, hamuru küçük parçalara kesilip damda güneşte kurutulan mantı; kesimin çıkardığı 'tık tık' sesi lokantaya adını verdi. Yöresel peynir ve domates sosuyla sunulduğu yazılıyor. Gitmeden bakılmalı.",
+      "origin": "Hamuru kesilirken 'tık tık' diye ses çıkarır; bir gezi yazısı bu sesin kuşaklardır Kapadokya mutfağının parçası olduğunu yazar.",
       "sources": [
         "Tellerrand Stories",
         "MICHELIN Rehberi",
@@ -599,6 +838,8 @@
       "address": "Yeni Cami Mahallesi, İstiklal Caddesi, Ürgüp",
       "lat": null,
       "lon": null,
+      "role": "yeme-icme",
+      "hook": "Kadın kooperatifinin mutfağından Ürgüp köftesi ve peravu da çıkar.",
       "foods": [
         "50-urgup-tik-tik-mantisi"
       ],
@@ -610,7 +851,27 @@
         "YouTube: Ayaküstü Lezzetler",
         "YouTube: Atakan & Cemile"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-25"
+    }
+  ],
+  "buys": [
+    {
+      "id": "50-avanos-comlegi",
+      "name": "Avanos Çömleği",
+      "kind": "el-sanati",
+      "hook": "Kırmızı rengi, çamurundaki hematit mineralinden gelir.",
+      "description": "Çevre tepelerin ve Kızılırmak'ın eski yataklarının kiliyle yapılır; yörede çıkrık denen tornada biçimlenir, sonra fırınlanır. Tescil yalnızca çömleği değil, kilden üretilen bütün eşyayı kapsar. Avanos'ta çok sayıda seramik atölyesi vardır.",
+      "registration": {
+        "no": 293,
+        "date": "2017-12-25",
+        "holder": "Avanos Belediye Başkanlığı",
+        "group": "Halılar, kilimler ve dokumalar dışında kalan el sanatı ürünleri"
+      },
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Pegasus şehir rehberi"
+      ],
+      "verifiedOn": "2026-12-25"
     }
   ]
 }
