@@ -1,8 +1,10 @@
 {
   "schemaVersion": 2,
   "province": 11,
-  "updatedOn": "2026-12-24",
-  "contentLevel": 1,
+  "updatedOn": "2026-12-26",
+  "contentLevel": 2,
+  "tagline": "Şeyh Edebali ile Ertuğrul Gazi türbeleri, Pazaryeri helvası ve bozasıyla bilinir.",
+  "intro": "Bilecik'te geziye başlamak için iyi bir yer, eski kentin kayalık tepesindeki Şeyh Edebali Türbesi ile yakınındaki Orhan Gazi Camii'dir. Söğüt'te Ertuğrul Gazi Türbesi ve müze, Osmaneli'de eski konaklar, kilise ve Rüstem Paşa Camii görülür. Doğa için Küçükelmalı Tabiat Parkı var; Harmankaya Kanyonu'nun giriş koşullarına gitmeden bakılmalı. Sofrada bıldırcın kebabı ile mercimekli mantı, tatlıda Pazaryeri helvası ve ayva lokumu öne çıkar. Osmaneli'de Lefke bezi, Kınık köyünde çömlek yapılır.",
   "whenToGo": "Hava mayıs başından eylül sonuna kadar gezmek için ılımandır.",
   "bestMonths": [
     5,
@@ -19,6 +21,8 @@
       "kind": "turbe",
       "lat": 40.1437098,
       "lon": 29.9883393,
+      "hook": "Kayalık tepede türbe, zaviye ve padişahları anlatan tarih şeridi birlikte gezilir.",
+      "priority": "mutlaka",
       "why": "Eski Bilecik'in kayalık tepesinde, Osman Gazi'nin kayınpederi olarak bilinen Şeyh Edebali'nin türbesi ve zaviyesi; avlunun bir ucunda ayrı bir yapı olarak Mal Hatun Türbesi durur. Yerleşkede Osmanlı padişahlarını sırayla anlatan bir tarih şeridi var.",
       "ids": {
         "osm": "way/398375447",
@@ -29,7 +33,9 @@
         "Anadolu Ajansı",
         "YouTube: Alp Yollarda",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Bengütürk",
+        "Bilecik İl Kültür ve Turizm Müdürlüğü"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -40,13 +46,16 @@
       "kind": "cami",
       "lat": 40.1431436,
       "lon": 29.987659,
+      "hook": "Asıl minaresi camiye bitişik değildir, ötedeki bir kayanın üstünde durur.",
+      "priority": "vakit-varsa",
       "why": "Şeyh Edebali Türbesi'nin yakınında, Orhan Gazi döneminde yapılan tek kubbeli taş cami. Asıl minaresi camiden yaklaşık 30 metre kuzeyde bir kayanın üstünde durur; ön cephedeki iki minare 19. yüzyıl sonunda eklendi. Bugün ibadete açık.",
       "sources": [
         "TDV İslâm Ansiklopedisi",
         "İhlas Haber Ajansı",
         "YouTube: Alp Yollarda",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Aile ve Sosyal Hizmetler Bakanlığı"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -57,6 +66,8 @@
       "kind": "muze",
       "lat": 40.143611111,
       "lon": 29.981944444,
+      "hook": "Girişi ücretsizdir; Yörük yaşamı ile arkeolojik eserler aynı binada görülür.",
+      "priority": "vakit-varsa",
       "why": "1794'te jandarma binası olarak yapılan, Kurtuluş Savaşı'nda yanıp yeniden kurulan ve 1995'e dek adliye ve cezaevi olan iki katlı binada, 2007'de açılan müze. Üst katta Yörük yaşamını anlatan etnografya, alt katta ve bahçede Neolitikten Osmanlı'ya arkeolojik eserler var.",
       "fee": "ucretsiz",
       "sources": [
@@ -74,6 +85,8 @@
       "kind": "tarihi-alan",
       "lat": 40.2428601,
       "lon": 30.0232642,
+      "hook": "Kervansaray, hacıların ve tüccarların geçtiği eski yolun üstündedir.",
+      "priority": "vakit-varsa",
       "why": "Vezirhan beldesinde, Sadrazam Köprülü Mehmed Paşa'nın 1660'larda yaptırdığı külliyeden cami ile kervansaray ayakta; ikisi de onarılarak bugüne ulaştı.",
       "sources": [
         "TDV İslâm Ansiklopedisi",
@@ -90,6 +103,8 @@
       "kind": "turbe",
       "lat": 40.0254807,
       "lon": 30.1792957,
+      "hook": "Türbede 2017'den beri saygı nöbeti tutulur.",
+      "priority": "mutlaka",
       "why": "Osman Gazi'nin babası Ertuğrul Gazi'ye ait kabul edilen türbe; bugünkü görünümünü II. Abdülhamid döneminde aldı. Bahçesinde Halime Hatun ile Dündar Bey'e ait kabul edilen kabirler var. Her eylül burada Ertuğrul Gazi'yi Anma ve Yörük Şenlikleri yapılır.",
       "ids": {
         "osm": "way/396740824",
@@ -112,6 +127,8 @@
       "kind": "muze",
       "lat": 40.0151426,
       "lon": 30.1816553,
+      "hook": "Girişi ücretsizdir; Yörük dokumaları ile eski sikkeler aynı çatı altındadır.",
+      "priority": "vakit-varsa",
       "why": "Söğüt merkezinde, 20. yüzyıl başından kalma üç katlı binada 2001'den beri hizmet veren müze. Yörük giysileri, halı ve kilimler, silahlar ve gündelik eşyalarla Roma, Bizans ve Osmanlı dönemlerinden arkeolojik buluntular ve sikkeler sergilenir.",
       "fee": "ucretsiz",
       "ids": {
@@ -135,6 +152,8 @@
       "kind": "kilise",
       "lat": 40.355278,
       "lon": 30.0125,
+      "hook": "Otel, müze ve restoran olarak kullanılan onarılmış konaklarla birlikte gezilir.",
+      "priority": "vakit-varsa",
       "why": "Osmaneli'nin tarihî konaklarla dolu eski mahallesinde, 19. yüzyılın sonunda yapılan Rum Ortodoks kilisesi. Restore edilen yapı, çevresindeki konaklarla birlikte ilçenin eski dokusunun parçasıdır. Gitmeden bakılmalı.",
       "sources": [
         "Anadolu Ajansı",
@@ -151,6 +170,8 @@
       "kind": "cami",
       "lat": 40.358862,
       "lon": 30.012021,
+      "hook": "Osmaneli'nin eski konakları arasında yapılan yürüyüşe eklenebilir.",
+      "priority": "vakit-varsa",
       "why": "Kanuni'nin sadrazamı Rüstem Paşa'nın 16. yüzyılda yaptırdığı, ilçenin Ulu Cami diye de bilinen camisi. Yerel Lefke taşından duvarlı, kare planlı yapı kubbe yerine ahşap tavanla örtülü; kıble duvarında Kâbe tasvirli bir çini pano var. Gitmeden bakılmalı.",
       "ids": {
         "osm": "way/303730818",
@@ -172,6 +193,8 @@
       "kind": "cami",
       "lat": 39.9059934,
       "lon": 30.0371728,
+      "hook": "Dışı sadedir; içeride mermer minberin bazı bölümleri çiniyle kaplıdır.",
+      "priority": "vakit-varsa",
       "why": "Bozüyük merkezinde, Kasım Paşa'nın 16. yüzyılın ilk yarısında yaptırdığı külliyenin camisi. Kare planlı, tek kubbeli cami, külliyenin özgün biçimini koruyarak bugüne ulaşan yapısıdır.",
       "sources": [
         "TDV İslâm Ansiklopedisi",
@@ -189,6 +212,8 @@
       "kind": "anit",
       "lat": 39.9325931,
       "lon": 30.1690419,
+      "hook": "İkinci İnönü Savaşı'nın kazanıldığını bildiren telgrafın çekildiği tepedir.",
+      "priority": "meraklisina",
       "why": "İkinci İnönü Savaşı'nın kazanıldığı 1921'de İsmet Paşa'nın zafer telgrafını çektiği tepedeki şehitlik ve zafer anıtı. İnönü savaşlarında ölen askerlerin anısına yapıldı; her yıl savaşın yıl dönümünde burada anma yapılır.",
       "ids": {
         "osm": "node/1869792472"
@@ -197,7 +222,8 @@
         "Küre Ansiklopedi",
         "Milliyet",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Karar"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -208,6 +234,8 @@
       "kind": "tarihi-alan",
       "lat": 40.2838244,
       "lon": 30.3167426,
+      "hook": "Osmanlı döneminde Bağdat-İstanbul yolunun konaklama ve ticaret yeriydi.",
+      "priority": "meraklisina",
       "why": "Gölpazarı merkezinde, Mihal Bey'in yaptırdığı, kapısındaki kitabeye göre 1415-1418'de inşa edilen menzil hanı. Taş ve tuğla sıralı duvarlı, beşik tonozlu dört bölümden oluşur. Mihal Bey'in yaptırdığı cami ve hamam da yakınında. Gitmeden bakılmalı.",
       "sources": [
         "Anadolu Ajansı",
@@ -224,16 +252,19 @@
       "kind": "doga",
       "lat": 40.14861111,
       "lon": 30.44083333,
-      "why": "İnhisar'ın Harmanköy'ü ile Yenipazar'ın Karahasanlar köyü arasında, 2012'de tabiat parkı ilan edilen kanyon. Yüksek kayalıklar arasında 20 metreyi aşan şelaleler ve meşe, ardıç gibi bitkiler bulunur; doğa sporlarına uygundur.",
+      "hook": "Yüksek kayalıklar arasında dökülen şelaleleri vardır.",
+      "priority": "meraklisina",
+      "why": "İnhisar'ın Harmanköy'ü ile Yenipazar'ın Karahasanlar köyü arasında, 2012'de tabiat parkı ilan edilen kanyon. Yüksek kayalıklar ve 20 metreyi aşan şelaleler var. Ocak 2025 tarihli habere göre kesin korunacak hassas alan ilan edildi; giriş koşullarına gitmeden bakılmalı.",
       "sources": [
         "Tarım ve Orman Bakanlığı",
         "Wikipedia (en)",
         "TRT Haber",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Hürriyet Daily News"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-26"
     },
     {
       "id": "11-kucukelmali-tabiat-parki",
@@ -242,7 +273,10 @@
       "kind": "doga",
       "lat": 40.013078,
       "lon": 29.7869767,
+      "hook": "Gölet çevresinde yürüyüş, piknik ve çocuklar için oyun alanı vardır.",
+      "priority": "vakit-varsa",
       "why": "Pazaryeri'nde, Küçükelmalı Göleti çevresindeki tabiat parkı. Göl manzaralı alanda yürüyüş yolları, piknik ve karavan alanları ile çocuk oyun alanları var.",
+      "kids": "uygun",
       "ids": {
         "osm": "way/727049334"
       },
@@ -263,17 +297,29 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Yalnız tahin, şeker ve suyla yapılır; irmik ve un girmez.",
+      "priority": "mutlaka",
       "description": "Pazaryeri'nde 1936'dan beri yapılan tahin helvası: taş değirmende ezilmiş susamdan tahin, bakır kazanda düşük ısıda ağda kıvamına getirilen şekerli suya katılır, tavada saatlerce soğutulur. İrmik, un ve katkı maddesi girmez.",
+      "ingredients": [
+        "Tahin",
+        "Beyaz şeker",
+        "Su"
+      ],
+      "howEaten": "Yazın dondurmayla, kışın bozayla birlikte yenir.",
       "registration": {
         "no": 290,
         "date": "2017-12-27",
+        "holder": "Bilecik Ticaret ve Sanayi Odası",
+        "area": "Bilecik ili",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Bilecik'teki helvacılarda bulunur; Pazaryeri'nde 1936'dan beri boza ve helva yapan bir dükkân da var.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "İhlas Haber Ajansı",
-        "goturkiye.com"
+        "goturkiye.com",
+        "tatilbudur.com"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -283,18 +329,34 @@
       "category": "icecek",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Pazaryeri'nde tahılın kazanlarda kaynatılıp mayalandırılmasıyla yapılan alkolsüz boza; soğuk aylarda tarçın ve Pazaryeri helvasıyla içilir. 2026'da tescillendi. Gitmeden bakılmalı.",
+      "hook": "Üstüne tarçın ve leblebi konan, soğuk günlerin içeceğidir.",
+      "priority": "vakit-varsa",
+      "description": "Pazaryeri'nde mısır unu ile suyun kazanlarda kaynatılıp kendiliğinden mayalanmasıyla yapılan, şekerle tatlandırılan alkolsüz boza; soğuk aylarda tarçın ve Pazaryeri helvasıyla içilir. 2026'da tescillendi. Gitmeden bakılmalı.",
+      "ingredients": [
+        "Mısır unu",
+        "Su",
+        "Toz şeker",
+        "Tarçın ve leblebi (servis)"
+      ],
+      "origin": "İlçede bir aile 1936'dan beri boza yapar; üretimin aynı yerde, dördüncü kuşakla sürdüğü anlatılır.",
+      "whenEaten": "Daha çok soğuk kış günlerinde içilir.",
+      "howEaten": "Üstüne isteğe göre tarçın ve leblebi konur; helvayla da sunulur.",
       "registration": {
         "no": 1891,
         "date": "2026-08-24",
+        "holder": "Bilecik Ticaret ve Sanayi Odası",
+        "area": "Bilecik ili Pazaryeri ilçesi",
         "group": "Alkolsüz içecekler"
       },
+      "howToFind": "Pazaryeri'nde 1936'dan beri boza yapan bir dükkân var.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "İhlas Haber Ajansı",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Küre Ansiklopedi",
+        "Gazete Vatan"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-26"
     },
     {
       "id": "11-bozuyuk-mercimekli-mantisi",
@@ -302,15 +364,33 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "İç harcında Bilecik'te yetişen Kayı-91 çeşidi yeşil mercimek vardır.",
+      "priority": "vakit-varsa",
       "description": "Bozüyük ile Söğüt arasındaki köylerde doğan, Bilecik'te yetişen yeşil mercimekle doldurulup kayık biçiminde kapatılan mantı. Önce fırında kızartılır, sonra üstüne tuzlu sıcak su ya da et suyu dökülerek yumuşatılır; yoğurt ve tereyağıyla yenir. Gitmeden bakılmalı.",
+      "ingredients": [
+        "Buğday unu",
+        "Yumurta",
+        "Yeşil mercimek",
+        "Kuru soğan",
+        "Yoğurt, salça, sarımsak",
+        "Tereyağı, karabiber, tuz"
+      ],
+      "origin": "Bozüyük ile Söğüt arasındaki köylerden çıkar; bugün en çok Bozüyük'te olmak üzere bütün ilde yapılır.",
+      "howEaten": "Sarımsaklı yoğurt ve tereyağıyla sunulur; sossuz da yenebilir.",
+      "variants": "Sosu tereyağlı yoğurt ya da tereyağlı sarımsaklı yoğurt olabilir; sonuncusuna salça da katılabilir.",
       "registration": {
         "no": 511,
         "date": "2020-07-27",
+        "holder": "Bilecik Ticaret ve Sanayi Odası",
+        "area": "Bilecik ili",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Bilecik'te yöresel yemek yapan restoranlarda ve mantıcılarda denenebilir.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "goturkiye.com"
+        "goturkiye.com",
+        "turna.com",
+        "tatilbudur.com"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -320,18 +400,40 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Osmaneli'de yetişen taze ayvanın püresiyle yapılan lokum; püre şeker ve nişastayla saatlerce pişirilir, soğutulup küp kesilir ve hindistancevizine bulanır. Mat koyu kahverengi, hafif taneli ve yoğun ayva tadındadır; katkı ve boya girmez.",
+      "hook": "Püresi, kasım ve aralıkta toplanan yerel ayvadan yapılır.",
+      "priority": "vakit-varsa",
+      "description": "Osmaneli'de yetişen taze ayvanın püresiyle yapılan lokum; püre şeker ve nişastayla saatlerce pişirilir, soğutulup küp kesilir ve hindistancevizine bulanır. Mat koyu kahverengi, hafif taneli ve yoğun ayva tadındadır; boya girmez.",
+      "ingredients": [
+        "Ayva püresi",
+        "Beyaz şeker",
+        "Mısır nişastası",
+        "Su",
+        "Sitrik asit",
+        "Hindistancevizi"
+      ],
+      "origin": "Osmaneli'de ayva yetiştiriciliği eskiye dayanır; lokumu belediye ile bir kadın kooperatifi birlikte üretir.",
       "registration": {
         "no": 681,
         "date": "2021-02-23",
+        "holder": "Bilecik Ticaret ve Sanayi Odası",
+        "area": "Bilecik ili Osmaneli ilçesi",
         "group": "Çikolata, şekerleme ve türevi ürünler"
       },
+      "whereToBuy": [
+        {
+          "name": "Osmaneli Kadın Girişimi Üretim ve İşletme Kooperatifi",
+          "kind": "uretici",
+          "district": "Osmaneli",
+          "note": "Üretici; yerinde satış için önceden sorulmalı."
+        }
+      ],
+      "howToFind": "Şubat 2026 tarihli bir habere göre yurt içinde birçok zincir markette satılır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "İhlas Haber Ajansı"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-26"
     },
     {
       "id": "11-cukuroren-biberi",
@@ -339,19 +441,32 @@
       "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
-      "description": "Merkez ilçeye bağlı Çukurören köyünde, her yıl bir önceki hasattan ayrılan ata tohumuyla yetiştirilen kırmızı biber. Eylül-ekimde toplanan biberler ipe dizilip balkon ve duvarlarda gölgede kurutulur; bütün ya da taş değirmende pul biber olarak satılır.",
+      "hook": "Yetiştiği köye fotoğraf tutkunları da gelir.",
+      "priority": "vakit-varsa",
+      "description": "Merkez ilçeye bağlı Çukurören köyünde, her yıl bir önceki hasattan ayrılan ata tohumuyla yetiştirilen kırmızı biber. Ağustos başından ekim sonuna dek toplanan biberler ipe dizilip balkon ve duvarlarda gölgede kurutulur; bütün ya da taş değirmende pul biber olarak satılır.",
+      "origin": "Tohumunu köye göçmenlerin getirdiği anlatılır; bir haber bunu yaklaşık 160 yıl öncesine, bir başkası mübadele dönemine bağlar.",
+      "months": [
+        8,
+        9,
+        10
+      ],
       "registration": {
         "no": 520,
         "date": "2020-08-17",
+        "holder": "Bilecik Ticaret ve Sanayi Odası",
+        "area": "Bilecik ili Çukurören köyü",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Kurutulan biberin satıldığı iller arasında Eskişehir, İzmir, Ankara ve İstanbul da var.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "İhlas Haber Ajansı",
-        "goturkiye.com"
+        "goturkiye.com",
+        "Haberkenti",
+        "Gazete Vatan"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-26"
     },
     {
       "id": "11-bilecik-bildircin-kebabi",
@@ -359,12 +474,27 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Kekikli, salçalı sosa bulanan bıldırcın sebzelerle birlikte pişer.",
+      "priority": "vakit-varsa",
       "description": "Haşlanıp biber ve domates salçalı, kekikli sosa bulanan bütün bıldırcınların patlıcan, patates, biber ve soğanla güveçte ya da fırın kabında pişirildiği yemek. 2025'te tescillendi; ilin bilinen yemekleri arasında anılır. Gitmeden bakılmalı.",
+      "ingredients": [
+        "Bıldırcın",
+        "Patlıcan, patates",
+        "Sivri biber, kapya biber",
+        "Soğan, domates, sarımsak",
+        "Biber ve domates salçası",
+        "Tereyağı, baharat, tuz"
+      ],
+      "origin": "Bilecik'in istasyon mevkiinde, eskiden Fidanlık denen yerde devlet 1980'e kadar bıldırcın yetiştirdi.",
+      "howEaten": "Fırından çıkınca bakır bir tabağa alınır, sıcak sunulur.",
       "registration": {
         "no": 1690,
         "date": "2025-01-21",
+        "holder": "Bilecik Ticaret ve Sanayi Odası",
+        "area": "Bilecik ili",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -372,7 +502,74 @@
         "YouTube: Alp Yollarda"
       ],
       "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "11-bilecik-eksili-kesme-corba",
+      "name": "Bilecik Ekşili Kesme Çorba",
+      "category": "corba",
+      "registered": true,
+      "registrationType": "mahreç",
+      "hook": "Ekşisi, erik ile kızılcık kurusundan gelir.",
+      "priority": "vakit-varsa",
+      "description": "Soğan, sarımsak ve salçanın yağda kavrulup et suyu, haşlanmış yeşil mercimek ve kesme makarnayla pişirildiği çorba. Kaynatılan ekşi erik ve kızılcık kurusu sonradan katılır. 2025'te tescillendi.",
+      "ingredients": [
+        "Yeşil mercimek",
+        "Kesme makarna ya da erişte",
+        "Ekşi erik, kızılcık",
+        "Et suyu",
+        "Soğan, sarımsak, salça",
+        "Tereyağı, baharat, tuz"
+      ],
+      "whenEaten": "Daha çok kışın günlük öğünlerde içilir; düğün, bayram ve misafir ağırlamada da ikram edilir.",
+      "howEaten": "Sıcak sunulur; üstüne isteğe göre sarımsaklı, salçalı ve naneli sos gezdirilir.",
+      "registration": {
+        "no": 1796,
+        "date": "2025-12-05",
+        "holder": "Bilecik Ticaret ve Sanayi Odası",
+        "area": "Bilecik ili",
+        "group": "Yemekler ve çorbalar"
+      },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "tatilbudur.com",
+        "turna.com"
+      ],
+      "verifiedOn": "2026-12-26"
     }
   ],
-  "venues": []
+  "venues": [],
+  "buys": [
+    {
+      "id": "11-lefke-bezi",
+      "name": "Lefke Bezi",
+      "kind": "el-sanati",
+      "hook": "Çoğunlukla krem zeminlidir; ondan peştamal, atkı ve masa örtüsü yapılır.",
+      "description": "Osmaneli'de yüzde yüz pamuk ipliğiyle, çoğu kez kamçılı tezgâhta dokunan bez. Geometrik desenler, bitki ve hayvan figürleri taşır; kanaviçe ve iğne oyasıyla süslenir. Peştamal, kese ve başörtüsü yapılır, ev süslemesinde de kullanılır.",
+      "registration": {
+        "no": 1659,
+        "date": "2024-11-07",
+        "holder": "Osmaneli Belediyesi",
+        "area": "Bilecik ili Osmaneli ilçesi",
+        "group": "Dokumalar"
+      },
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Yeni Birlik"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "11-kinik-comlegi",
+      "name": "Kınık Köyü Çömleği",
+      "kind": "el-sanati",
+      "hook": "Köyde ustalar gelenlere çömlekçiliği anlatır.",
+      "description": "Pazaryeri'ne bağlı Kınık köyünde kuşaktan kuşağa aktarılan çömlek ve toprak kap işi; haberlerde yaklaşık 100 ya da 150 yıllık olduğu yazılır. Köylüler çömlekleri evlerinde yapar. Ağustos 2026'da üçüncüsü yapılan festivalde satış stantları kuruldu.",
+      "sources": [
+        "haberler.com (İHA)",
+        "Gazete Vatan (AA)"
+      ],
+      "verifiedOn": "2026-12-26"
+    }
+  ]
 }

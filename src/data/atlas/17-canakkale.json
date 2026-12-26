@@ -1,8 +1,10 @@
 {
   "schemaVersion": 2,
   "province": 17,
-  "updatedOn": "2026-12-25",
-  "contentLevel": 1,
+  "updatedOn": "2026-12-26",
+  "contentLevel": 2,
+  "tagline": "Troya'sı, Boğaz'daki savaş anıtları ve iki adasıyla bilinir.",
+  "intro": "Çanakkale'de Boğaz'ın bir yanında Troya, öbür yanında Gelibolu Yarımadası'nın anıtları ve kaleleri vardır. Tevfikiye'deki ören yeri ile Troya Müzesi birbirine yakındır; Şehitler Abidesi ve Conkbayırı Eceabat'tadır. Güneyde, dik bir tepede Assos'un Athena Tapınağı durur. Bozcaada'da kale ve bağlar, Gökçeada'da Rum köyü Zeytinliköy gezilir. Sofrada Ezine peyniri, tatlıda Gelibolu'nun peynir helvası öne çıkar.",
   "whenToGo": "Mayıs, haziran, eylül ve ekim gezmek için ılımandır. Temmuz ve ağustos sıcak geçer.",
   "bestMonths": [
     5,
@@ -18,6 +20,8 @@
       "kind": "tarihi-alan",
       "lat": 39.9573615,
       "lon": 26.2380111,
+      "hook": "İlyada'daki kentle özdeşleştirilen höyükte Tunç Çağı surları görülür.",
+      "priority": "mutlaka",
       "why": "Tevfikiye köyü yanındaki höyükte üst üste yaklaşık 4.000 yıllık yerleşim katmanları; Tunç Çağı surları ve sonraki Grek ve Roma dönemi yapıları gezilir. Homeros'un İlyada'sındaki kentle özdeşleştirilir. 1998'den beri UNESCO Dünya Mirası Listesi'nde.",
       "fee": "ucretli",
       "museumCard": true,
@@ -26,7 +30,8 @@
         "NTV",
         "OpenStreetMap",
         "Wikidata",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Ensonhaber"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -37,6 +42,8 @@
       "kind": "muze",
       "lat": 39.955276,
       "lon": 26.2492656,
+      "hook": "Kalıcı sergisinde, deneysel arkeolojiyle yeniden yapılmış at figürlü bir tekne de vardır.",
+      "priority": "mutlaka",
       "why": "Tevfikiye'de, Troya ören yerinin yanında yapılan arkeoloji müzesi; 10 Ekim 2018'de ziyarete açıldı. Troya ve çevresindeki kazılardan çıkan, önceden Çanakkale Arkeoloji Müzesi'nde bulunan eserler burada sergilenir.",
       "fee": "ucretli",
       "museumCard": true,
@@ -49,7 +56,8 @@
         "NTV",
         "OpenStreetMap",
         "Wikidata",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "GZT"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -60,12 +68,15 @@
       "kind": "carsi",
       "lat": 40.146194444,
       "lon": 26.403944444,
+      "hook": "Türküde adı geçen çarşıda hediyelik ve yöresel ürün satılır.",
+      "priority": "vakit-varsa",
       "why": "Kent merkezinde, II. Abdülhamid döneminde Yahudi bir tüccar ailesinden Halyo'nun 19. yüzyılın sonunda yaptırdığı kemerli kapılı çarşı; Çanakkale türküsünde adı geçer. Bugün hediyelik ve yöresel ürün satan dükkânlarla işler.",
       "sources": [
         "Küre Ansiklopedi",
         "Gazete Vatan",
         "Wikidata",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "tatilbudur blog"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -76,6 +87,8 @@
       "kind": "anit",
       "lat": 40.1520989,
       "lon": 26.4054842,
+      "hook": "Filmde kullanılan dekorun kendisine kordonda yürürken yakından bakılır.",
+      "priority": "vakit-varsa",
       "why": "Kordonda duran büyük at heykeli; 2004 yapımı Troy filminde kullanılan dekordur, sonradan kente getirilip kıyıya yerleştirildi. Antik bir eser değildir; Troya ören yerinde ayrıca bir at maketi bulunur.",
       "ids": {
         "osm": "node/3153627490"
@@ -94,6 +107,8 @@
       "kind": "muze",
       "lat": 40.1463739,
       "lon": 26.399107,
+      "hook": "Dış avlusunda, 18 Mart 1915'te kaleye isabet eden dev bir İngiliz mermisi durur.",
+      "priority": "vakit-varsa",
       "why": "Fatih Sultan Mehmed'in 1460'ların başında Boğaz'ın Anadolu yakasında yaptırdığı kale; çevresi Deniz Kuvvetleri'ne bağlı Deniz Müzesi'dir. Nusret mayın gemisinin benzeri ve Çanakkale savaşlarına ait eserler sergilenir. Gitmeden bakılmalı.",
       "ids": {
         "osm": "way/235113134",
@@ -114,6 +129,8 @@
       "kind": "anit",
       "lat": 40.0498151,
       "lon": 26.2183727,
+      "hook": "Morto Koyu'na bakan sırtta, arkasındaki sembolik şehitlikle birlikte gezilir.",
+      "priority": "mutlaka",
       "why": "Gelibolu Yarımadası'nın güney ucunda, Morto Koyu'na bakan Hisarlık sırtında yükselen anıt; 1944'teki proje yarışmasıyla seçildi, temeli 1954'te atıldı, 21 Ağustos 1960'ta açıldı. Arkasında sembolik bir şehitlik bulunur.",
       "ids": {
         "osm": "way/174849788"
@@ -133,12 +150,15 @@
       "kind": "tarihi-alan",
       "lat": 40.2523956,
       "lon": 26.308363,
+      "hook": "Çanakkale Boğazı'nı ve çevredeki doğayı panoramik olarak görür.",
+      "priority": "mutlaka",
       "why": "Gelibolu Yarımadası'nın Sarıbayır sırtındaki tepe; Ağustos 1915'teki çarpışmaların geçtiği yerlerden biridir. Bugün Atatürk heykeli, Mehmetçik kitabeleri ve Yeni Zelanda anıtı aynı alanda gezilir.",
       "sources": [
         "Çanakkale Savaşları Gelibolu Tarihi Alan Başkanlığı",
         "Wikipedia (en)",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "tatilbudur blog"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -149,6 +169,8 @@
       "kind": "kale",
       "lat": 40.1477785,
       "lon": 26.3796166,
+      "hook": "Fatih döneminden kalan yapının planı üç yapraklı bir yoncayı andırır.",
+      "priority": "vakit-varsa",
       "why": "Boğaz'ın Avrupa yakasında, Fatih döneminde 1460'larda yapılan kale; karşı kıyıdaki Çimenlik ile Boğaz'ı denetlemek için kurulmuştur. Kale müzesi Ekim 2024'te onarım için ziyarete kapatıldı. Gitmeden bakılmalı.",
       "ids": {
         "osm": "relation/7330312",
@@ -159,7 +181,8 @@
         "Daily Sabah",
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Küre Ansiklopedi"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -170,6 +193,8 @@
       "kind": "muze",
       "lat": 40.1449846,
       "lon": 26.3796745,
+      "hook": "18 Mart 1915'teki deniz savaşında isabet alıp hasar gören bir tabyadır.",
+      "priority": "vakit-varsa",
       "why": "Kilitbahir Kalesi'nin hemen güneyinde, Boğaz'ın en dar yerine bakan tabya; Çanakkale deniz savaşları sırasında kıyı toplarının bulunduğu yerdir. Müze olarak düzenlenmiştir; savaş eşyaları ve bilgi panoları sergilenir. Gitmeden bakılmalı.",
       "ids": {
         "osm": "way/333582249"
@@ -177,7 +202,8 @@
       "sources": [
         "Çanakkale Savaşları Gelibolu Tarihi Alan Başkanlığı",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "tatilbudur blog"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -188,6 +214,8 @@
       "kind": "kale",
       "lat": 40.0419803,
       "lon": 26.1879811,
+      "hook": "Onarım ve kazılarda asker künyeleri, bir cep saati ve bir el bombası bulundu.",
+      "priority": "vakit-varsa",
       "why": "Yarımadanın güney ucunda, Boğaz'ın girişinde Kumkale'nin karşısında 17. yüzyılda yapılan kale; Çanakkale savaşlarında bombalandı. Restorasyonun ardından 18 Mart 2023'te müze olarak ziyarete açıldı; kalenin geçmişini anlatan sergiler içerir.",
       "ids": {
         "osm": "way/217554476"
@@ -208,6 +236,8 @@
       "kind": "muze",
       "lat": 40.2072571,
       "lon": 26.281625,
+      "hook": "Savaş alanlarını gezmeden önce savaşın seyrini görmek isteyenlere uygundur.",
+      "priority": "vakit-varsa",
       "why": "Kabatepe Limanı yanında, Çanakkale savaşlarını salon salon görsel ve canlandırmalarla anlatan merkez; ayrıca savaş eşyaları sergilenir. Gitmeden bakılmalı.",
       "ids": {
         "osm": "node/2605564781"
@@ -227,6 +257,8 @@
       "kind": "turbe",
       "lat": 40.5157783,
       "lon": 26.7555885,
+      "hook": "Orhan Gazi'nin oğlu ile bir şairin mezarları aynı yerde ziyaret edilir.",
+      "priority": "meraklisina",
       "why": "Bolayır köyünde, Orhan Gazi'nin oğlu Süleyman Paşa'nın (ölümü 1357) türbesi ve yanında şair Namık Kemal'in mezarı. Vakıflar Genel Müdürlüğü'nün onarımının ardından 2025'te yeniden ziyarete açıldı.",
       "ids": {
         "osm": "way/331386189",
@@ -247,6 +279,8 @@
       "kind": "kopru",
       "lat": 40.3389053,
       "lon": 26.6381318,
+      "hook": "Boğaz'ın bir yakasından ötekine asma köprüden, ücretli geçilir.",
+      "priority": "vakit-varsa",
       "why": "Lapseki ile Gelibolu arasında Boğaz'ı geçen asma köprü; 18 Mart 2022'de açıldı. Orta açıklığı 2.023 metredir ve açıldığında dünyanın en uzun orta açıklıklı asma köprüsüydü.",
       "ids": {
         "osm": "way/1011312818",
@@ -256,7 +290,8 @@
         "Wikipedia (en)",
         "NTV",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "CNN Türk"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -267,6 +302,8 @@
       "kind": "tarihi-alan",
       "lat": 39.4894026,
       "lon": 26.3357927,
+      "hook": "Tiyatrosu Ege Denizi'ne ve arkadaki Midilli dağlarına bakar.",
+      "priority": "mutlaka",
       "why": "Behramkale köyünün üstündeki dik tepede kurulu antik kent; akropoldeki Athena Tapınağı MÖ 6. yüzyıla tarihlenir ve Dor düzenindedir. Aşağıda eski liman yer alır. 2017'den beri UNESCO Dünya Mirası Geçici Listesi'nde.",
       "fee": "ucretli",
       "museumCard": true,
@@ -277,7 +314,8 @@
         "UNESCO Dünya Mirası Merkezi",
         "Wikipedia (en)",
         "OpenStreetMap",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Anadolu Ajansı"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -288,6 +326,8 @@
       "kind": "tarihi-alan",
       "lat": 39.5361989,
       "lon": 26.1177429,
+      "hook": "Kazılarda Roma hamamının soğuk su havuzları ve soyunma odası ortaya çıkarıldı.",
+      "priority": "meraklisina",
       "why": "Gülpınar'da, \"farelerin efendisi\" Apollon Smintheus'a adanmış kutsal alan; tapınak Hellenistik dönemde, MÖ 2. yüzyılda yapıldı. Girişte küçük bir sergi alanı bulunur.",
       "fee": "ucretli",
       "museumCard": true,
@@ -300,7 +340,8 @@
         "NTV",
         "OpenStreetMap",
         "Wikidata",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Hürriyet Daily News"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -311,6 +352,8 @@
       "kind": "kale",
       "lat": 39.4793596,
       "lon": 26.0643072,
+      "hook": "18. yüzyıl kalesi, köyün limanı ve feneriyle bir arada görülür.",
+      "priority": "meraklisina",
       "why": "Babakale köyünde, III. Ahmed döneminde 1720'lerde yapılan kıyı kalesi; köyün limanı ve feneri hemen yanındadır. Gitmeden bakılmalı.",
       "ids": {
         "osm": "relation/10311636",
@@ -331,6 +374,8 @@
       "kind": "koy",
       "lat": 39.57,
       "lon": 26.620833333,
+      "hook": "Taş evlerin arasında Taş Mektep ile eski cami de görülür.",
+      "priority": "vakit-varsa",
       "why": "Küçükkuyu yakınında, avlulu iki katlı taş evleri ve arnavutkaldırımı sokaklarıyla 1989'da sit alanı ilan edilen köy. Köyün aşağısında Zeus Altarı denen manzaralı tepe bulunur.",
       "sources": [
         "Sözcü",
@@ -348,6 +393,8 @@
       "kind": "tarihi-alan",
       "lat": 39.7518325,
       "lon": 26.1582772,
+      "hook": "Tiyatro, hamam, stadyum ve liman kalıntıları geniş bir alanda gezilir.",
+      "priority": "meraklisina",
       "why": "Dalyan köyü yakınında, Hellenistik dönemde kurulan liman kenti; geniş bir alana yayılan kalıntıları vardır. Tiyatro, Herodes Atticus hamamı, stadyum ve antik liman kalıntıları gezilir; kazı sürüyor.",
       "fee": "ucretsiz",
       "sources": [
@@ -355,7 +402,8 @@
         "DHA",
         "OpenStreetMap",
         "Wikidata",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Hürriyet Daily News"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -366,6 +414,8 @@
       "kind": "kale",
       "lat": 39.8361663,
       "lon": 26.0723685,
+      "hook": "Feribottan inince ilk o karşılar; bahçesinde amforalar durur.",
+      "priority": "vakit-varsa",
       "why": "Adanın kuzeydoğusunda, limanın yanındaki kale; Osmanlılar adayı aldıktan sonra Fatih döneminde yeniden yapıldı, 1657 ve 1815'te büyük onarımlar gördü. Güneyindeki uzun hendekle kasabadan ayrılır ve ziyarete açıktır.",
       "ids": {
         "osm": "way/1536604394"
@@ -386,6 +436,8 @@
       "kind": "kule",
       "lat": 39.836493,
       "lon": 25.96375,
+      "hook": "Yanında 17 rüzgâr türbini döner; akşamüstü gün batımı için gidilir.",
+      "priority": "vakit-varsa",
       "why": "Adanın en batısındaki Polente Burnu'nda deniz feneri; çevresi adada gün batımı izlenen başlıca yerdir.",
       "sources": [
         "Oggusto",
@@ -401,6 +453,8 @@
       "kind": "kilise",
       "lat": 39.8137555,
       "lon": 26.0146232,
+      "hook": "Manastırda asırlık çınarların altında her yıl 26 Temmuz'da şenlik yapılır.",
+      "priority": "vakit-varsa",
       "why": "Adanın güney kıyısında kumsallı koy ve hemen üstünde Rum Ortodoks Aya Paraskevi (Ayazma) Manastırı; koy, adanın en çok bilinen yüzme yerlerindendir.",
       "sources": [
         "Oggusto",
@@ -418,6 +472,8 @@
       "kind": "koy",
       "lat": 40.2335474,
       "lon": 25.8985823,
+      "hook": "Akşamları limanda dondurma yenir, gün batımı kaleden izlenir.",
+      "priority": "vakit-varsa",
       "why": "Adanın kuzey kıyısında, aşağıdaki liman ile yukarıdaki eski kale semtinden oluşan köy; tepedeki kale kalıntısının çevresi gün batımı izlenen yerdir.",
       "sources": [
         "GZT",
@@ -434,6 +490,8 @@
       "kind": "koy",
       "lat": 40.18987222,
       "lon": 25.87103889,
+      "hook": "Rum köyünün taş evleri arasında dibek kahvesi içilir.",
+      "priority": "vakit-varsa",
       "why": "Taş evleri ve yaşlı zeytinlikleri arasında kurulu Rum köyü; adanın eski kiliselerinden Agios Georgios buradadır. Gökçeada 2011'den beri sakin şehir (Cittaslow) unvanı taşır.",
       "sources": [
         "GZT",
@@ -450,6 +508,8 @@
       "kind": "tarihi-alan",
       "lat": 40.4230347,
       "lon": 27.0696031,
+      "hook": "Tiyatro, odeion ve Roma hamamı kalıntıları kıyıdaki bir liman kentinde görülür.",
+      "priority": "meraklisina",
       "why": "Kemer köyü kıyısında, yaklaşık 2.700 yıllık geçmişi olan antik liman kenti; tiyatro, odeion ve Roma hamamları ortaya çıkarıldı. Kazı sürüyor. Gitmeden bakılmalı.",
       "ids": {
         "osm": "way/216496637"
@@ -458,7 +518,8 @@
         "CNN Türk",
         "Gazete Vatan",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Ondokuz Mayıs Üniversitesi"
       ],
       "verifiedOn": "2026-12-21"
     }
@@ -470,12 +531,27 @@
       "category": "peynir",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Avrupa Birliği'nde coğrafi işaret alan ilk Türk peyniridir.",
+      "priority": "mutlaka",
       "description": "Koyun, keçi ve inek sütünün karışımından, yalnız doğal mayayla yapılıp deniz tuzlu salamurada en az sekiz ay olgunlaştırılan tam yağlı beyaz peynir. 2007'de menşe adıyla tescillendi; 2023'te AB'de de korunan menşe adı oldu.",
+      "ingredients": [
+        "Koyun sütü",
+        "Keçi sütü",
+        "İnek sütü",
+        "Doğal şirden mayası",
+        "Deniz tuzu"
+      ],
+      "origin": "Sütün geldiği bölge, bitki örtüsü ve iklimiyle Kaz Dağı'nın etkisindedir; koyun, keçi ve inekler dağın eteklerinde otlar.",
+      "whenEaten": "Kahvaltıda yenir.",
+      "howEaten": "Birçok yöresel yemeğin malzemesi olarak da kullanılır.",
       "registration": {
         "no": 86,
         "date": "2007-04-10",
+        "holder": "Ezine Peynirini ve Mandıracılarını Koruma, Geliştirme ve Tanıtma Derneği",
+        "area": "Ezine, Bayramiç ve Ayvacık ilçeleri ile Çan ve Merkez ilçelerinin belgede adı geçen köyleri.",
         "group": "Peynirler"
       },
+      "howToFind": "Ezine'deki peynir dükkânlarında bulunur; salamuralı teneke ya da vakumlu paket hâlinde satılabilir.",
       "badges": [
         "ab-tescil"
       ],
@@ -483,7 +559,10 @@
         "Türk Patent Coğrafi İşaretler Portalı",
         "Avrupa Birliği Türkiye Delegasyonu",
         "NTV",
-        "YouTube: Ayaküstü Lezzetler"
+        "YouTube: Ayaküstü Lezzetler",
+        "Dünya",
+        "Küre Ansiklopedi",
+        "enuygun"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -493,18 +572,33 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Tuzsuz taze peynirden yapılan, lif lif dağılan bir tatlıdır.",
+      "priority": "vakit-varsa",
       "description": "Tuzsuz ve mayasız taze peynir, biraz un ve şekerle karıştırılarak pişirilen, lif lif dağılan tatlı; irmik ve yumurta kullanılmaz. Çanakkale'nin bilinen tatlısıdır. Gelibolu adıyla 2024'te tescillendi.",
+      "ingredients": [
+        "Tuzsuz taze peynir",
+        "Toz şeker",
+        "Buğday unu"
+      ],
+      "origin": "Tescil belgesi, Gelibolu'da 1300'lü yıllardan beri yapıldığını yazar.",
+      "whenEaten": "Günlük öğünlerde, misafir ağırlarken, festival ve bayram gibi özel günlerde yenir.",
+      "howEaten": "Sıcak yenmesi önerilir, soğuk da olur; istenirse ceviz, Antep fıstığı, kaymak ya da dondurmayla sunulur.",
+      "variants": "Gelibolu çarşısındaki bir tatlıcıda normal ya da kızarmış olarak sunulur.",
       "registration": {
         "no": 1566,
         "date": "2024-04-15",
+        "holder": "Gelibolu Ziraat Odası",
+        "area": "Çanakkale ili Gelibolu ilçesi.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Gelibolu'nun eski çarşısında bir tatlıcıda, Çanakkale merkezde de peynir helvacılarında bulunur.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Sabah",
         "Daily Sabah",
         "goturkiye.com",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "enuygun"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -514,16 +608,30 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Tarifini helva ustaları kuşaktan kuşağa aktarır.",
+      "priority": "vakit-varsa",
       "description": "Tahin, şeker ve çöven kökü suyuyla yapılan helva; Bayramiç'te 19. yüzyıldan beri yapıldığı bilinir ve yöre susamıyla anılır. 2021'de tescillendi.",
+      "ingredients": [
+        "Tahin",
+        "Beyaz şeker",
+        "Su",
+        "Çöven özütü",
+        "Sitrik asit"
+      ],
+      "origin": "Tescil belgesi geçmişini 1870'li yıllara dayandırır.",
       "registration": {
         "no": 843,
         "date": "2021-08-09",
+        "holder": "Bayramiç Ziraat Odası",
+        "area": "Çanakkale ili Bayramiç ilçesi.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "2021'de Bayramiç'te üretim yapan bir aile işletmesi vardı. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "CNN Türk",
-        "NTV"
+        "NTV",
+        "DHA"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -533,12 +641,23 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Yörede eskiden “beyaz tüysüz” diye anılan, beyaz etli bir nektarindir.",
+      "priority": "vakit-varsa",
       "description": "Kaz Dağları eteğindeki Bayramiç'te yetişen, beyaz etli, tüysüz kabuklu nektarin; temmuz sonundan ağustos sonuna dek toplanır. Türkiye'de menşe adıyla tescillidir, AB'de de korunan menşe adıdır.",
+      "origin": "Sert çekirdekli meyve türlerinin kendiliğinden melezlenmesiyle oluştuğu düşünülür.",
+      "howEaten": "Yıkanıp ince kabuğuyla birlikte yenir.",
+      "months": [
+        7,
+        8
+      ],
       "registration": {
         "no": 157,
         "date": "2012-01-01",
+        "holder": "Bayramiç Ziraat Odası Başkanlığı",
+        "area": "Çanakkale'nin Bayramiç ilçesi ve köyleri.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Mevsiminde Bayramiç'te ve Çanakkale'de manavlarla üretici pazarlarında bulunur.",
       "badges": [
         "ab-tescil"
       ],
@@ -555,12 +674,21 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Açık sarımsı yeşil, iri taneleri ağustosta taze yenir.",
+      "priority": "vakit-varsa",
       "description": "Bozcaada bağlarında yetişen, iri, açık sarımsı yeşil taneli sofralık üzüm; ağustosta toplanır. Yalnız dişi çiçek açtığı için bağlara Kuntra ve Vasilaki gibi tozlayıcı çeşitler dikilir. 2020'de tescillendi.",
+      "howEaten": "Çoğunlukla taze yenir.",
+      "months": [
+        8
+      ],
       "registration": {
         "no": 497,
         "date": "2020-06-02",
+        "holder": "S.S. Bozcaada Tarımsal Kalkınma Kooperatifi",
+        "area": "Çanakkale ili Bozcaada ilçesi.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Ağustosta hasat edilir; açıkta kiloyla ya da kasayla satılır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -574,16 +702,33 @@
       "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Tescil yalnızca on dört köyün açık tarlalarında yetişeni kapsar.",
+      "priority": "vakit-varsa",
       "description": "Batak Ovası'nda açıkta yetiştirilen, iri, basık yuvarlak, koyu kırmızı sofralık domates; hafif ekşimsi tadı ve kokusuyla bilinir. Merkez ve Ezine köylerinde yetişir; 2023'te tescillendi.",
+      "origin": "Yetiştiği Kumkale Ovası'nın eski adı Batak Ovası'dır.",
+      "variants": "Elegro F1, Yekta F1 ve Stdv8033 F1 çeşitleri yetiştirilir.",
+      "months": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
       "registration": {
         "no": 1410,
         "date": "2023-07-13",
+        "holder": "Çanakkale Ticaret Borsası",
+        "area": "Batak Ovası'nda Merkez ilçesinin 8, Ezine ilçesinin 6 köyü.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Tarladan hallere, oradan zincir marketlere gider; Kumkaleli bir üretici, erken ürünün genelde İstanbul'a gittiğini söyler.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "DHA",
-        "NTV"
+        "NTV",
+        "GZT",
+        "Yeniçağ",
+        "TRT Haber"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -593,7 +738,17 @@
       "category": "et-balik",
       "registered": false,
       "registrationType": null,
+      "hook": "Aylarca tuzda olgunlaşan balık, kılçıklı ya da kılçıksız hazırlanır.",
+      "priority": "vakit-varsa",
       "description": "Birkaç gün salamurada bekletildikten sonra fıçılarda tuzla katlanıp üç dört ay olgunlaştırılan sardalya; temizlenip yağla kavanoz ya da konserveye konur. Gelibolu'nun bilinen deniz ürünüdür.",
+      "ingredients": [
+        "Sardalya",
+        "Tuz",
+        "Yağ"
+      ],
+      "origin": "2019 tarihli bir habere göre tarifi, 1800'lü yıllarda yaşayan Rumlardan kalmadır.",
+      "variants": "Kılçıklı ya da kılçığı alınmış olarak hazırlanır.",
+      "howToFind": "Gelibolu'daki bir konserve fabrikası, 2019'da bu balığı konserve olarak satıyordu.",
       "sources": [
         "CNN Türk",
         "Milliyet",
@@ -601,7 +756,59 @@
         "YouTube: Oğuz Yenihayat"
       ],
       "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "17-isikeli-nohut-kahvesi",
+      "name": "Işıkeli Nohut Kahvesi",
+      "category": "icecek",
+      "registered": true,
+      "registrationType": "mahreç",
+      "hook": "Kahve yerine, odun ateşinde kavrulan sarı nohuttan yapılır.",
+      "priority": "meraklisina",
+      "description": "Biga'nın Işıkeli köyünde sarı nohuttan yapılan içecek. Nohut odun ateşinde 2-4 saat kavrulup öğütülür; cezvede az karbonatla, kısık ateşte köpürtülerek pişirilir. 2023'te tescillendi.",
+      "ingredients": [
+        "Kavrulmuş sarı nohut",
+        "Su",
+        "Karbonat",
+        "Şeker (isteğe bağlı)"
+      ],
+      "origin": "Birinci Dünya Savaşı yıllarında kahve gelmeyince köyde nohudun kavrulup kahve yerine içildiği anlatılır.",
+      "howEaten": "Geleneksel olarak şekersiz hazırlanıp kuru üzümle sunulur; bugün yanında çoğunlukla lokum ya da çikolata verilir.",
+      "variants": "Geleneksel olarak şekersizdir; az şekerli, orta şekerli ya da şekerli de hazırlanabilir.",
+      "registration": {
+        "no": 1442,
+        "date": "2023-08-07",
+        "holder": "Biga Ziraat Odası, Biga Ticaret ve Sanayi Odası, Biga Belediyesi",
+        "area": "Çanakkale ili Biga ilçesi Işıkeli köyü.",
+        "group": "Alkolsüz içecekler"
+      },
+      "howToFind": "Işıkeli'de, ailesi üç kuşaktır kahvehane işleten bir üretici hazırlıyordu (2023); gitmeden sorulmalı.",
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Politikam",
+        "NTV"
+      ],
+      "verifiedOn": "2026-12-26"
     }
   ],
-  "venues": []
+  "venues": [],
+  "buys": [
+    {
+      "id": "17-canakkale-el-halisi",
+      "name": "Çanakkale El Halısı",
+      "kind": "el-sanati",
+      "hook": "Turna göbeği, yıldız tabak ve çınar yaprağı gibi motiflerle dokunur.",
+      "description": "Çanakkale ilinde yün iplikle, Gördes düğümü de denen Türk düğümüyle dokunan halı; genellikle kök boya kullanılır. Kökeni bölgeye göç eden Yörüklere bağlanır. Ayvacık ve Yenice halılarında sarı daha yoğundur. 1997'de tescillendi.",
+      "registration": {
+        "no": 19,
+        "date": "1997-11-14",
+        "group": "Halılar ve kilimler"
+      },
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi"
+      ],
+      "verifiedOn": "2026-12-26"
+    }
+  ]
 }

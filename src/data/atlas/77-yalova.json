@@ -1,8 +1,10 @@
 {
   "schemaVersion": 2,
   "province": 77,
-  "updatedOn": "2026-12-24",
-  "contentLevel": 1,
+  "updatedOn": "2026-12-26",
+  "contentLevel": 2,
+  "tagline": "Raylarla kaydırılan köşkü, Termal'in hamamları, yaylaları ve kivisiyle bilinir.",
+  "intro": "Yalova'da merkezdeki Yürüyen Köşk, bir çınar kesilmesin diye kaydırılmış bir evdir; kent müzesi ile kâğıt müzesi de merkezdedir. Termal'de kaplıcaların yanında Atatürk için yapılan ahşap köşk ve Kurşunlu Hamam durur. Çınarcık'ta Erikli Çifte Şelale ile Delmece Yaylası, Altınova'da flamingoların kışladığı Hersek Lagünü ve Bizans'tan kalan Çobankale vardır. Tescilli ürünlerinden kivi güzün, aronya yaz sonunda toplanır; kestane balının petekleri haziranda alınır.",
   "whenToGo": "Hava mayıs başından ekim sonuna kadar gezmek için ılımandır.",
   "bestMonths": [
     5,
@@ -20,7 +22,9 @@
       "kind": "muze",
       "lat": 40.6646307,
       "lon": 29.2975257,
-      "why": "Millet Çiftliği'nde Atatürk için yaptırılan ahşap köşk. Yanındaki çınarın dalı çatıya değince ağaç kesilmedi; köşk raylar üzerinde yaklaşık 4,80 metre doğuya kaydırıldı. Bugün müze olarak gezilir.",
+      "hook": "Bir ağacı kesmemek için bütün bir evin taşındığı yerdir.",
+      "priority": "mutlaka",
+      "why": "Millet Çiftliği'nde Atatürk için yaptırılan ahşap köşk. Yanındaki çınarın dalı çatıya değince ağaç kesilmedi; köşk raylar üzerinde yaklaşık 4,80 metre doğuya kaydırıldı. Müzedir; iskelesi 2021 fırtınasında ciddi hasar gördü, onarım Mayıs 2025'te başlamamıştı. Gitmeden bakılmalı.",
       "ids": {
         "osm": "way/665876362"
       },
@@ -29,9 +33,10 @@
         "Sözcü",
         "Aile ve Sosyal Hizmetler Bakanlığı",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "BirGün"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-26"
     },
     {
       "id": "77-yalova-kent-muzesi",
@@ -40,6 +45,8 @@
       "kind": "muze",
       "lat": 40.658772,
       "lon": 29.2700793,
+      "hook": "Kentin geçmişini merkezden ayrılmadan tanımak isteyenlere uygundur.",
+      "priority": "vakit-varsa",
       "why": "Kent merkezinde, Cumhuriyet Meydanı'ndaki binada kentin tarihini, yönetimini ve yerel kültürünü anlatan belediye müzesi; geçici sergiler de açılır. Gitmeden bakılmalı.",
       "sources": [
         "Küre Ansiklopedi",
@@ -56,11 +63,14 @@
       "kind": "muze",
       "lat": 40.6514206,
       "lon": 29.2624073,
+      "hook": "Kâğıdın elde nasıl yapıldığını atölyede görmek isteyenlere uygundur.",
+      "priority": "meraklisina",
       "why": "Raif Dinçkök Kültür Merkezi'nde 2013'te açılan, matbaacı İbrahim Müteferrika'nın adını taşıyan müze; kâğıdın tarihini anlatır, atölyesinde elde kâğıt yapımı gösterilir. Gitmeden bakılmalı.",
       "sources": [
         "Küre Ansiklopedi",
         "Hürriyet Daily News",
-        "Wikidata"
+        "Wikidata",
+        "Türkiye Today"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -71,6 +81,8 @@
       "kind": "anit",
       "lat": 40.6578571,
       "lon": 29.2535304,
+      "hook": "Yitirilenlerin mermere yazılı adları kıyıdaki parkta okunur.",
+      "priority": "vakit-varsa",
       "why": "17 Ağustos 1999 depreminde Yalova'da yaşamını yitirenler için kıyıdaki parkta yapılan anıt; adları mermer bloklara yazılıdır. Her yıl 17 Ağustos'ta, depremin saati olan 03.02'de burada anma yapılır.",
       "ids": {
         "osm": "way/407461050",
@@ -80,7 +92,8 @@
         "Wikipedia (en)",
         "Cumhuriyet",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "DHA"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -91,7 +104,9 @@
       "kind": "muze",
       "lat": 40.6025257,
       "lon": 29.1740145,
-      "why": "Termal'de kaplıcaların yanında, 1929'da Atatürk için yapılan ahşap köşk. Eşyalarının bir bölümü Dolmabahçe Sarayı'ndan getirildi. Bugün Millî Saraylar'a bağlı müze olarak gezilir.",
+      "hook": "Bahçesinde sekoya, ıhlamur ve palmiye vardır; salonunda bir bilardo masası durur.",
+      "priority": "mutlaka",
+      "why": "Termal'de kaplıcaların yanında, 1929'da Atatürk için yapılan ahşap köşk. Eşyalarının bir bölümü Dolmabahçe Sarayı'ndan getirildi. Bugün Millî Saraylar'a bağlı müze olarak gezilir. Gitmeden bakılmalı.",
       "ids": {
         "osm": "way/124975767",
         "wikidata": "Q8047515"
@@ -102,9 +117,10 @@
         "Küre Ansiklopedi",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Alomaliye"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-26"
     },
     {
       "id": "77-kursunlu-hamam",
@@ -113,6 +129,8 @@
       "kind": "kaplica",
       "lat": 40.603655812,
       "lon": 29.173137052,
+      "hook": "Geç Roma'dan Cumhuriyet'e uzanan dönemlerin izleri aynı yapıda görülür.",
+      "priority": "mutlaka",
       "why": "Termal'deki kaplıca alanında, kökeni Roma ve Bizans dönemlerine uzanan hamam; adını kurşunla örtülü çatısından alır. 1900'de II. Abdülhamid döneminde onarıldı.",
       "sources": [
         "Hürriyet Daily News",
@@ -129,11 +147,14 @@
       "kind": "doga",
       "lat": 40.58496,
       "lon": 29.02152,
+      "hook": "Yanındaki patikalarda yürünür, seyir teraslarından manzara izlenir.",
+      "priority": "vakit-varsa",
       "why": "Teşvikiye beldesinden Erikli Yaylası'na giden yolun üstünde, iki kademeden dökülen şelale; son bölüme orman yolundan yürünür. Erikli Yaylası yürüyüş ve piknik için gidilen bir yayladır. Gitmeden bakılmalı.",
       "sources": [
         "Küre Ansiklopedi",
         "Cumhuriyet",
-        "Wikidata"
+        "Wikidata",
+        "yolcu360 blog"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -144,6 +165,8 @@
       "kind": "doga",
       "lat": 40.564054,
       "lon": 29.0046783,
+      "hook": "Kamp alanları ve yürüyüş rotaları vardır; bölgede market bulunmaz.",
+      "priority": "meraklisina",
       "why": "Teşvikiye'den yaklaşık 17 kilometrelik yolla çıkılan ormanlık yayla; şelaleleri, Dipsiz Göl'ü, maden suyu kaynağı ve yürüyüş yolu vardır.",
       "ids": {
         "osm": "node/1700665820"
@@ -151,7 +174,8 @@
       "sources": [
         "Çınarcık Belediyesi",
         "Küre Ansiklopedi",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "yolcu360 blog"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -162,7 +186,9 @@
       "kind": "doga",
       "lat": 40.7185575,
       "lon": 29.5177635,
-      "why": "Altınova'da Hersek köyünün yanında, İzmit Körfezi kıyısındaki küçük lagün; 200'ü aşkın kuş türünün görüldüğü bir kuş gözlem alanıdır. Flamingolar sonbaharda gelir, kışı burada geçirir.",
+      "hook": "Güzün ve kışın flamingo görmek isteyen kuş gözlemcilerine uygundur.",
+      "priority": "meraklisina",
+      "why": "Altınova'da Hersek köyünün yanında, İzmit Körfezi kıyısındaki küçük lagün; 200'ü aşkın kuş türünün görüldüğü bir kuş gözlem alanıdır. Flamingolar sonbaharda gelir, kışı burada geçirir. 2025 tarihli bir habere göre kuş sayısı yarı yarıya azaldı.",
       "ids": {
         "osm": "way/4521550"
       },
@@ -170,7 +196,8 @@
         "DHA",
         "Anadolu Ajansı",
         "Cumhuriyet",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Gazete Vatan"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -181,6 +208,8 @@
       "kind": "cami",
       "lat": 40.7232135,
       "lon": 29.5045844,
+      "hook": "Kuş gözlemine gelenler aynı köyde bir Osmanlı vezirinin kabrini de görebilir.",
+      "priority": "vakit-varsa",
       "why": "Hersek köyünde, vezir Hersekzade Ahmed Paşa'nın 16. yüzyıl başında kurduğu külliyeden ayakta kalan cami; paşanın açık kabri yanındadır. Büyük bir depremde yıkılan cami 1773'te onarıldı.",
       "sources": [
         "TDV İslâm Ansiklopedisi",
@@ -198,11 +227,14 @@
       "kind": "kale",
       "lat": 40.6523235,
       "lon": 29.4951592,
+      "hook": "Kazılarda 9-14. yüzyıllara tarihlenen eserler ve ana giriş kapısı ortaya çıktı.",
+      "priority": "meraklisina",
       "why": "Altınova'da Karadere köyü sınırında, Bizans döneminde yapılan kale; kalede kazılar 2017'de başladı. Gitmeden bakılmalı.",
       "sources": [
         "Anadolu Ajansı",
         "İHA",
-        "Wikidata"
+        "Wikidata",
+        "Yeni Birlik Gazetesi"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -213,6 +245,8 @@
       "kind": "kilise",
       "lat": 40.6684585,
       "lon": 29.316321,
+      "hook": "Bir ansiklopedi maddesine göre hamam olarak yapıldı; bugün en çok dış duvarları durur.",
+      "priority": "meraklisina",
       "why": "Çiftlikköy'de, Bizans döneminden kalan, haç biçimli planlı yapının kalıntısı; ilk yapıldığında kilise olmayabileceği, sonradan kiliseye çevrildiği düşünülür. Gitmeden bakılmalı.",
       "ids": {
         "osm": "node/9070530417",
@@ -234,18 +268,34 @@
       "category": "bal",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "İl genelinde kestane ormanlarının içine ya da en çok 600 metre yakınına konan kovanlardan haziranın ikinci yarısında süzülen bal; poleninin en az yüzde 74'ü kestaneden gelir. İçindeki ıhlamur poleni tadını yumuşatır; kahvaltıda da yenir.",
+      "hook": "İçinde az miktarda ıhlamur poleni bulunduğu için kahvaltılık olarak tercih edilir.",
+      "priority": "vakit-varsa",
+      "description": "İl genelinde kestane ormanlarının içine ya da en çok 600 metre yakınına konan kovanlardan elde edilen bal. Petekler haziranın ikinci yarısında alınır; polenin en az yüzde 74'ü kestaneden gelir.",
+      "whenEaten": "Kahvaltıda yenir.",
+      "months": [
+        6
+      ],
       "registration": {
         "no": 1525,
         "date": "2024-01-23",
+        "holder": "Yalova İli Arı Yetiştiricileri Birliği",
+        "area": "Yalova ili",
         "group": "Bal"
       },
+      "whereToBuy": [
+        {
+          "name": "Yalova Arıcılar Birliği",
+          "kind": "satis-yeri",
+          "note": "2022'de tahlilden geçmiş bal satıyordu; gitmeden sorulmalı."
+        }
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Sabah",
-        "Küre Ansiklopedi"
+        "Küre Ansiklopedi",
+        "TRT Haber"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-26"
     },
     {
       "id": "77-yalova-kivisi",
@@ -253,15 +303,34 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Soğuk hava deposunda 9 aya kadar, soğutmasız koşullarda 3 ay saklanabilir.",
+      "priority": "vakit-varsa",
       "description": "Hayward çeşidi kivi: kahverengi-yeşil, kısa tüylü kabuğunun içi parlak yeşildir; tadı mayhoş ve suludur. Ekim sonu ile kasım başı arasında hasat edilir; Altınova'nın köylerinde de yetişir.",
+      "months": [
+        10,
+        11
+      ],
       "registration": {
         "no": 851,
         "date": "2021-08-17",
+        "holder": "Yalova İl Tarım ve Orman Müdürlüğü",
+        "area": "Yalova ili",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "whereToBuy": [
+        {
+          "name": "Altınbelde Altınova ve Beldeleri Kadın Girişim Kooperatifi",
+          "kind": "uretici",
+          "district": "Altınova",
+          "note": "Kivi pestili üretir (2020 haberi); satış için önceden sorulmalı."
+        }
+      ],
+      "howToFind": "Taze meyvenin hasadı ekim sonunda başlar; Kasım 2025 tarihli habere göre Altınova'da bir bahçede hasat şenliği yapıldı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "Cumhuriyet"
+        "Cumhuriyet",
+        "Sözcü",
+        "Anadolu Ajansı (haberler.com)"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -271,18 +340,62 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Suyu sıkılan meyvenin posası da kurutulup un, çay ve sirke yapımında kullanılır.",
+      "priority": "vakit-varsa",
       "description": "Viking ve Nero çeşitlerinden kara aronya; olgunlaştıkça pembeden mor-siyaha döner, buruk ve mayhoş bir tadı vardır. Ağustos sonu ile eylül ortası arasında hasat edilir; suyu, reçeli ve kurusu yapılır.",
+      "origin": "Ana vatanı Kuzey Amerika'dır. Yalova'da, Atatürk Bahçe Kültürleri Araştırma Enstitüsü'nde uyum çalışmalarına 2012'de başlandı.",
+      "howEaten": "Taze yenir; içecek, marmelat, sirke ve sos yapımında da kullanılır.",
+      "variants": "Yoğurdu, baklavası ve kurabiyesi de yapılır.",
+      "months": [
+        8,
+        9
+      ],
       "registration": {
         "no": 786,
         "date": "2021-06-24",
+        "holder": "Yalova İl Tarım ve Orman Müdürlüğü",
+        "area": "Yalova ili",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Festivali ilk kez Eylül 2024'te yapıldı. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "DHA"
+        "DHA",
+        "Milliyet",
+        "Sözcü",
+        "TRT Haber"
       ],
       "verifiedOn": "2026-12-21"
     }
   ],
-  "venues": []
+  "venues": [],
+  "buys": [
+    {
+      "id": "77-cinarcik-isi",
+      "name": "Çınarcık İşi",
+      "kind": "el-sanati",
+      "hook": "Kumaşın iplikleri çekilerek işlenir; çanta ve giysilere de uygulanır.",
+      "description": "Çınarcık'ta ham ipek, pamuklu ve keten kumaşın ipi çekilip doğal ipliklerle işlenmesiyle yapılan el sanatı. 2021 tarihli bir haber geçmişini 100 yıla dayandırır; tekniği anneler kızlarına aktarır. Eskiden yalnızca yatak takımlarına uygulanırdı. 2017'de tescillendi.",
+      "registration": {
+        "no": 277,
+        "date": "2017-12-18",
+        "holder": "Çınarcık Belediyesi Başkanlığı",
+        "area": "Yalova ili Çınarcık ilçesi",
+        "group": "Dokumalar"
+      },
+      "whereToBuy": [
+        {
+          "name": "Çınarcık Hanımelleri Kooperatifi",
+          "kind": "uretici",
+          "district": "Çınarcık",
+          "note": "2021'de ilçedeki mağazalarda ve internette satıyordu; önceden sorulmalı."
+        }
+      ],
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Anadolu Ajansı (haberler.com)"
+      ],
+      "verifiedOn": "2026-12-26"
+    }
+  ]
 }
