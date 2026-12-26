@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 4,
-  "updatedOn": "2026-12-24",
+  "updatedOn": "2026-12-26",
   "contentLevel": 2,
   "tagline": "Türkiye'nin en yüksek dağı, İshak Paşa Sarayı ve taşta dövülen abdigör köftesiyle bilinir.",
   "intro": "Ağrı, dağlarla çevrili ovaların ve arıların yazı geçirdiği yüksek yaylaların ilidir. Gezilecek yerlerin çoğu Doğubayazıt'tadır: Ağrı Dağı, İshak Paşa Sarayı, Ahmed-i Hani Türbesi, eski cami ile kale ve gemi biçimli Durupınar tepesi. Diyadin'de sıcak su kaynakları ve kayaya oyulmuş Meya yerleşimi, Taşlıçay'da 2.241 metredeki Balık Gölü vardır. Sofrada abdigör köftesi, yaprak döner ve çirişli haşıl öne çıkar; geven balı ile tulum peyniri de tescillidir.",
@@ -627,7 +627,73 @@
       "verifiedOn": "2026-12-24"
     }
   ],
-  "venues": [],
+  "venues": [
+    {
+      "id": "4-ergulun-mutfagi",
+      "name": "Ergül'ün Mutfağı",
+      "district": "Doğubayazıt",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Abdigör köftesi için önerilen bir lokanta.",
+      "foods": [
+        "4-dogubayazit-abdigor-koftesi"
+      ],
+      "why": "Doğubayazıt'ta yöresel yemek yapan bir lokanta. Turna'nın Ağrı rehberi ve Pegasus şehir rehberi abdigör köftesi için öneriyor. Gitmeden bakılmalı.",
+      "sources": [
+        "turna.com",
+        "Pegasus şehir rehberi"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "4-dagkapi-cigercisi",
+      "name": "Dağkapı Ciğercisi",
+      "district": "Doğubayazıt",
+      "address": "Yayalara ayrılmış ana cadde",
+      "lat": 39.5467,
+      "lon": 44.08212,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "tek-yayin",
+      "hook": "Doğubayazıt'ın yaya caddesinde, renkli dokumalarla döşeli bir ciğerci.",
+      "foods": [],
+      "why": "Doğubayazıt'ta, yayalara ayrılmış ana caddede; ciğerci olduğu adından anlaşılıyor. Yalnızca Lonely Planet'in tarihsiz lokanta listesinde geçiyor, kaynak menü yazmıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/12150180320"
+      },
+      "sources": [
+        "Lonely Planet",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "4-murat-camping",
+      "name": "Murat Camping",
+      "district": "Doğubayazıt",
+      "address": "İshak Paşa Sarayı'nın altındaki yamaç",
+      "lat": 39.5165,
+      "lon": 44.12491,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "tek-yayin",
+      "hook": "İshak Paşa Sarayı'nın altındaki yamaçta meze ve kebap.",
+      "foods": [],
+      "why": "Sarayın altındaki yamaçta, kamp yerinin lokantası; meze ve kebap veriyor, içki de var. Yalnızca Fodor's'un tarihsiz Doğubayazıt listesinde geçiyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/9537095529"
+      },
+      "sources": [
+        "Fodor's",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-26"
+    }
+  ],
   "buys": [
     {
       "id": "4-agri-hali-ve-kilimi",

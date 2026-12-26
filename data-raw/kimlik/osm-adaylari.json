@@ -314,6 +314,26 @@
       "wikidata": "Q1125445"
     },
     {
+      "key": "mekan:4-dagkapi-cigercisi",
+      "osm": "node/12150180320",
+      "fetchedOn": "2026-12-14",
+      "name": "Diyarbakir Dagkapi Cigercisi",
+      "lat": 39.5467046,
+      "lon": 44.0821224,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:4-murat-camping",
+      "osm": "node/9537095529",
+      "fetchedOn": "2026-12-14",
+      "name": "Murat Camping & Restaurant",
+      "lat": 39.5165031,
+      "lon": 44.1249104,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
       "key": "yer:5-amasya-muzesi",
       "osm": "way/499528118",
       "fetchedOn": "2026-12-14",
@@ -1376,6 +1396,16 @@
       "shared": false
     },
     {
+      "key": "mekan:12-kunefeci-sidki-usta",
+      "osm": "node/10141306375",
+      "fetchedOn": "2026-12-14",
+      "name": "Künefeci Sıdkı Usta",
+      "lat": 38.8968932,
+      "lon": 40.5156995,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
       "key": "yer:13-ahlat-muzesi",
       "osm": "way/719294260",
       "fetchedOn": "2026-12-14",
@@ -1504,6 +1534,36 @@
       "nameMatches": true,
       "shared": false,
       "wikidata": "Q132133832"
+    },
+    {
+      "key": "mekan:13-buryan-azmi-usta",
+      "osm": "node/4461677600",
+      "fetchedOn": "2026-12-14",
+      "name": "Büryan Azmi Ustanın Yeri",
+      "lat": 38.4002563,
+      "lon": 42.1074222,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:13-meltem-buryan-salonu",
+      "osm": "node/7908818365",
+      "fetchedOn": "2026-12-14",
+      "name": "Canımsın Meltem Büryan Salonu",
+      "lat": 38.4926401,
+      "lon": 42.2884281,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:13-taht-i-van",
+      "osm": "node/5426542721",
+      "fetchedOn": "2026-12-14",
+      "name": "Taht i van",
+      "lat": 38.5124215,
+      "lon": 42.2901054,
+      "nameMatches": true,
+      "shared": false
     },
     {
       "key": "yer:14-abant-golu",
@@ -3045,6 +3105,26 @@
       "shared": false
     },
     {
+      "key": "mekan:24-evin-doner",
+      "osm": "node/14196396483",
+      "fetchedOn": "2026-12-14",
+      "name": "Evin Döner",
+      "lat": 39.7446716,
+      "lon": 39.4905732,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:24-kebapistan",
+      "osm": "node/14270053097",
+      "fetchedOn": "2026-12-14",
+      "name": "Kebapistan",
+      "lat": 39.7471202,
+      "lon": 39.4898301,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
       "key": "yer:25-cifte-minareli-medrese",
       "osm": "relation/11788485",
       "fetchedOn": "2026-12-14",
@@ -3201,6 +3281,16 @@
       "name": "Gel Gör Cağ Kebap",
       "lat": 39.911143,
       "lon": 41.2734655,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:25-guzelyurt-lokantasi",
+      "osm": "node/3766042816",
+      "fetchedOn": "2026-12-14",
+      "name": "Güzelyurt",
+      "lat": 39.9058025,
+      "lon": 41.2724542,
       "nameMatches": true,
       "shared": false
     },
@@ -4995,6 +5085,16 @@
       "shared": false
     },
     {
+      "key": "mekan:36-gastrokars",
+      "osm": "node/13930601601",
+      "fetchedOn": "2026-12-14",
+      "name": "Gastrokars",
+      "lat": 40.6081848,
+      "lon": 43.0927099,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
       "key": "mekan:36-han-i-hanedan",
       "osm": "node/11010939272",
       "fetchedOn": "2026-12-14",
@@ -5011,6 +5111,16 @@
       "name": "Hanımeli Kars Mutfağı",
       "lat": 40.6021851,
       "lon": 43.0934921,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:36-pushkin",
+      "osm": "node/12839782910",
+      "fetchedOn": "2026-12-14",
+      "name": "Pushkin",
+      "lat": 40.609413,
+      "lon": 43.0916239,
       "nameMatches": true,
       "shared": false
     },
@@ -6064,6 +6174,16 @@
       "shared": false
     },
     {
+      "key": "mekan:44-dondurmaci-abdullah-usta",
+      "osm": "node/5465079021",
+      "fetchedOn": "2026-12-14",
+      "name": "Abdullah Usta Dondurma",
+      "lat": 38.3457294,
+      "lon": 38.3246934,
+      "nameMatches": false,
+      "shared": false
+    },
+    {
       "key": "yer:45-akhisar-muzesi",
       "osm": "way/1411083878",
       "fetchedOn": "2026-12-14",
@@ -6669,6 +6789,16 @@
       "nameMatches": true,
       "shared": false,
       "wikidata": "Q98091603"
+    },
+    {
+      "key": "mekan:49-park-lokantasi",
+      "osm": "node/1799416679",
+      "fetchedOn": "2026-12-14",
+      "name": "Park Lokantası",
+      "lat": 38.7327468,
+      "lon": 41.4897704,
+      "nameMatches": true,
+      "shared": false
     },
     {
       "key": "yer:50-aciksaray",
@@ -8295,6 +8425,46 @@
       "wikidata": "Q109530766"
     },
     {
+      "key": "mekan:62-celal-dogan-restaurant",
+      "osm": "node/4471732457",
+      "fetchedOn": "2026-12-14",
+      "name": "Celal Doğan Restaurant",
+      "lat": 39.1048121,
+      "lon": 39.5456395,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:62-dikilitas-restaurant",
+      "osm": "node/11202415766",
+      "fetchedOn": "2026-12-14",
+      "name": "Dikilitaş Restaurant",
+      "lat": 39.1103287,
+      "lon": 39.5380584,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:62-kara-haydarin-yeri",
+      "osm": "way/671523353",
+      "fetchedOn": "2026-12-14",
+      "name": "Kara Haydarın Yeri",
+      "lat": 39.1815861,
+      "lon": 39.6873669,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:62-zembul-kadin-kooperatifi",
+      "osm": "node/11265023194",
+      "fetchedOn": "2026-12-14",
+      "name": "Zembul Kadin Kooperatifi",
+      "lat": 39.1066607,
+      "lon": 39.5463816,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
       "key": "yer:63-arkeoloji-muzesi",
       "osm": "relation/7745955",
       "fetchedOn": "2026-12-14",
@@ -8739,12 +8909,32 @@
       "wikidata": "Q4103428"
     },
     {
+      "key": "mekan:65-merkez-et-lokantasi",
+      "osm": "node/4455275789",
+      "fetchedOn": "2026-12-14",
+      "name": "Merkez Et Lokantası",
+      "lat": 38.508096,
+      "lon": 43.3752869,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
       "key": "mekan:65-sehr-i-van-sofrasi",
       "osm": "way/1279419338",
       "fetchedOn": "2026-12-14",
       "name": "Şehr-i Van",
       "lat": 38.4960923,
       "lon": 43.3360347,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:65-urartu-han",
+      "osm": "node/13343968801",
+      "fetchedOn": "2026-12-14",
+      "name": "Urartu Han",
+      "lat": 38.4987845,
+      "lon": 43.3869929,
       "nameMatches": true,
       "shared": false
     },

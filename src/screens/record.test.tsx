@@ -13,6 +13,7 @@ import { IDLE_STATE } from '../lib/location/controller';
 import { LocationProvider } from '../lib/location/react';
 import { buildGeoUri, buildMapsDirectionsUrl, buildMapsSearchUrl } from '../lib/maps';
 import { strings } from '../strings';
+import { headingProblems, kindIconProblems, nameProblems, parseMarkup, textProblems, touchProblems } from './a11yRules.testHelper';
 import { ProvinceScreen } from './ProvinceScreen';
 import { RecordScreen } from './RecordScreen';
 import { FoodLayers } from './record/FoodLayers';
@@ -194,6 +195,45 @@ describe('ölçüt 1: yeni alanı olmayan kayıt bugünkü gibi', () => {
     const text = textOf(renderFood({ registered: true, registrationType: 'menşe' }));
     expect(text).toContain('Yemek · Coğrafi işaretli (menşe adı)');
     expect(text).not.toContain('TESCİL KÜNYESİ');
+  });
+});
+
+describe('mekânın türü ve eksik parçaları', () => {
+  it('türü yazılmış mekânın ek bilgisi tür adıyla başlar; simge rolüyle bildirilir', () => {
+    const markup = renderVenue({ kind: 'kebap', founded: 1950 });
+    expect(textOf(markup)).toMatch(/Kebapçı · Merkez · 1950/);
+    expect(markup).toContain('aria-label="Yeme içme"');
+    expect(markup).not.toContain('aria-label="Kebapçı"');
+  });
+
+  it('lezzete bağlı değilse "Ne yenir" ve "Ne alınır" çizilmez, öteki parçalar yerindedir', () => {
+    for (const patch of [{ kind: 'kebap' }, { kind: 'urun', role: 'satis' }] as const) {
+      const markup = renderVenue({ ...patch, foods: [] });
+      const text = textOf(markup);
+      expect(text).not.toContain(strings.record.whatToEat);
+      expect(text).not.toContain(strings.record.whatToBuy);
+      expect(markup).not.toMatch(/<ul[^>]*><\/ul>/);
+      expectInOrder(markup, ['Örnek Mekân', 'Merkez', 'ADRES', 'Mekânın notu.', 'Gittim', 'KAYNAKLAR']);
+    }
+  });
+
+  it('adresi bilinmiyorsa "ADRES" çizilmez', () => {
+    const markup = renderVenue({ address: '' });
+    expect(textOf(markup)).not.toContain(strings.record.addressLabel);
+    expectInOrder(markup, ['Örnek Mekân', 'Merkez', 'Mekânın notu.', 'Ne yenir', 'Örnek Lezzet']);
+  });
+
+  it('erişilebilirlik kurallarından geçer', () => {
+    for (const markup of [
+      renderVenue({ kind: 'kebap', foods: [], address: '' }),
+      renderVenue({ kind: 'urun', role: 'satis' }),
+      renderFood({}, [{ ...baseVenue, kind: 'pide' }]),
+    ]) {
+      const root = parseMarkup(markup);
+      for (const problems of [headingProblems, nameProblems, kindIconProblems, touchProblems, textProblems]) {
+        expect(problems(root), problems.name).toEqual([]);
+      }
+    }
   });
 });
 

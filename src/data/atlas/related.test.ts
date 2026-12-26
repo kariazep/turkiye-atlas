@@ -21,7 +21,7 @@ const REAL = {
     ['Sarahatun Camii', '420 m'],
     ['Şefik Gül Kültür Evi', '430 m'],
   ],
-  inDistrict: { places: 14, venues: 10 },
+  inDistrict: { places: 14, venues: 13 },
 };
 
 const BASE = { sources: ['test'], verifiedOn: '2026-12-13' };

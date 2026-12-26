@@ -47,12 +47,21 @@ describe('il ilerlemesi', () => {
     expect(provinceProgress(EMPTY_JOURNAL, elazig)).toEqual({ visitedPlaces: 0, tastedFoods: 0, visitedVenues: 0, wishes: 0 });
   });
 
-  it('çubuk: işaretli / bütün kayıtlar', () => {
+  it('çubuk: gezilen yer ve tadılan lezzet / ilin yer ve lezzetleri; mekân katılmaz', () => {
     const progress = provinceProgress(sample, elazig);
+    const totals = { places: 27, foods: 19 };
     expect(markedCount(progress)).toBe(4);
-    expect(progressPercent(progress, { places: 27, foods: 19, venues: 10 })).toBe(7);
-    expect(progressPercent(progress, { places: 0, foods: 0, venues: 0 })).toBe(0);
-    expect(progressPercent({ visitedPlaces: 27, tastedFoods: 19, visitedVenues: 10, wishes: 0 }, { places: 27, foods: 19, venues: 10 })).toBe(100);
+    // 3 / 46
+    expect(progressPercent(progress, totals)).toBe(7);
+    expect(progressPercent({ ...progress, visitedVenues: 10 }, totals)).toBe(7);
+    expect(progressPercent(progress, { places: 0, foods: 0 })).toBe(0);
+  });
+
+  it('çubuk: yalnızca mekân işaretliyse 0; yer ve lezzetlerin hepsi işaretliyse mekânsız 100', () => {
+    const totals = { places: 27, foods: 19 };
+    expect(progressPercent({ visitedPlaces: 0, tastedFoods: 0, visitedVenues: 10, wishes: 0 }, totals)).toBe(0);
+    expect(progressPercent({ visitedPlaces: 27, tastedFoods: 19, visitedVenues: 0, wishes: 0 }, totals)).toBe(100);
+    expect(progressPercent({ visitedPlaces: 27, tastedFoods: 19, visitedVenues: 10, wishes: 0 }, totals)).toBe(100);
   });
 });
 

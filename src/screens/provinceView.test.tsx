@@ -6,7 +6,7 @@ import { browserBack, mount, page, type FakeNode } from './dom.testHelper';
 import { App } from '../App';
 import { atlasByPlate } from '../data/atlas/index.ts';
 import { getAtlas, sortByName } from '../data/atlas/lookup';
-import type { AtlasFile } from '../data/atlas/types';
+import { VENUE_KINDS, type AtlasFile } from '../data/atlas/types';
 import { provinces, type Province } from '../data/provinces';
 import { sortByDistance } from '../lib/distance';
 import { createJournalController, readyState, type JournalController } from '../lib/journal/controller';
@@ -177,8 +177,9 @@ describe('seçim satırı', () => {
     expect(picker('İlçe')).toBeUndefined();
     expect(optionsOf('Sırala')).toEqual(['Ada göre', 'Türe göre', 'Önerilen önce']);
     await browserBack(VENUES);
-    expect(picker('İlçe')).toBeUndefined();
-    expect(optionsOf('Sırala')).toEqual(['Ada göre', 'Türe göre']);
+    const venuesIn = (name: string) => atlas.venues.filter(({ district }) => district === name).length;
+    expect(optionsOf('İlçe')).toEqual(['Tüm ilçeler', `Keban (${venuesIn('Keban')})`, `Merkez (${venuesIn('Merkez')})`]);
+    expect(optionsOf('Sırala')).toEqual(['Ada göre', 'İlçeye göre', 'Türe göre']);
     await browserBack('#/il/62/gezilecek');
     expect(optionsOf('İlçe')).toEqual(expect.arrayContaining(['Merkez / Ovacık (1)', 'Merkez / Pülümür (1)']));
     await choose('Sırala', 'İlçeye göre');
@@ -262,8 +263,13 @@ describe('başlıklı liste', () => {
     expect(groupTitles().map(([visible]) => visible)).toEqual(['MUTLAKA · 0/5', 'VAKİT VARSA · 0/14', 'MERAKLISINA · 0/8']);
     await browserBack(VENUES);
     await choose('Sırala', 'Türe göre');
-    expect(groupTitles().map(([visible]) => visible)).toEqual(['SATIŞ · 0/1', 'YEME İÇME · 0/9']);
-    expect(lists().map(({ label }) => label)).toEqual(['Mekânlar, Satış', 'Mekânlar, Yeme içme']);
+    // Mekânların hepsinin türü yazılıdır: tür sırasında, kaydı olmayan türün başlığı yok.
+    expect(groupTitles().map(([visible]) => visible.split(' · ')[0])).toEqual(
+      ['KEBAPÇI', 'LOKANTA', 'KÖFTECİ', 'BALIK LOKANTASI', 'TATLICI', 'FIRIN', 'YÖRESEL ÜRÜN'],
+    );
+    const kinds = VENUE_KINDS.map((kind) => ({ kind, items: atlas.venues.filter((venue) => venue.kind === kind) })).filter(({ items }) => items.length > 0);
+    expect(groupTitles().map(([visible]) => visible.split(' · ')[1])).toEqual(kinds.map(({ items }) => `0/${items.length}`));
+    expect(lists()).toEqual(kinds.map(({ kind, items }) => ({ label: `Mekânlar, ${strings.venueKinds[kind]}`, names: placeNames(items) })));
     expect(strings.province.groupLabel(strings.province.otherPriority, 0, 2)).toBe('ÖTEKİLER · 0/2');
   });
 

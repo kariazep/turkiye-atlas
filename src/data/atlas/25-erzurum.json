@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 25,
-  "updatedOn": "2026-12-24",
+  "updatedOn": "2026-12-26",
   "contentLevel": 2,
   "tagline": "Medrese ve kümbetleri, kayak pistleri, Oltu taşı ve yatık şişteki cağ kebabıyla bilinir.",
   "intro": "Erzurum'un eski merkezi Yakutiye'de kale, Ulu Cami, medreseler ve kümbetler birbirine yakındır; Taşhan'da Oltu taşı satılır. Şehrin yanı başındaki Palandöken kışın kayak merkezidir. Kuzeyde Tortum Gölü'nün suyu şelaleden dökülür, vadilerde 10. yüzyıldan kalma Gürcü kiliseleri durur; Narman'da kızıl peribacaları yükselir. Sofrada cağ kebabı, su böreği, civil peyniri ve kadayıf dolması yer alır; çay, ağızda eritilen kıtlama şekeriyle içilir.",
@@ -711,6 +711,8 @@
       "address": "Kazım Karabekir Paşa Mahallesi, Orhan Şerifsoy Caddesi (Gürcükapı)",
       "lat": 39.91114,
       "lon": 41.27347,
+      "kind": "kebap",
+      "basis": "yazili",
       "hook": "Kebabın ardından aynı masada kadayıf dolması da yenir.",
       "foods": [
         "25-oltu-cag-kebabi",
@@ -735,6 +737,8 @@
       "address": "İbrahim Paşa Mahallesi, Yüzbaşı Reşit Bey Sokak",
       "lat": 39.90555,
       "lon": 41.27567,
+      "kind": "lokanta",
+      "basis": "yazili",
       "hook": "On bir taş evle bir han birleştirilmiştir; içinde tandırbaşı ve sekili bölümler vardır.",
       "foods": [
         "25-erzurum-kadayif-dolmasi"
@@ -762,6 +766,8 @@
       "lat": null,
       "lon": null,
       "role": "satis",
+      "kind": "pide",
+      "basis": "yazili",
       "hook": "Böreği tepsisiyle alınır; değişik iç harçlı olanları da vardır.",
       "foods": [
         "25-erzurum-su-boregi"
@@ -772,6 +778,363 @@
         "yemek.com"
       ],
       "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "25-aksu-cag-kebap",
+      "name": "Aksu Cağ Kebap",
+      "district": "Yakutiye",
+      "address": "Demirciler Arkası Sokak No:5",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Demirciler Arkası Sokak'ta cağ kebabı.",
+      "foods": [
+        "25-oltu-cag-kebabi"
+      ],
+      "why": "Yakutiye'de adını cağ kebabından alan bir kebapçı. Bakanlığın Lezzet Noktaları listesinde yer alıyor; listede menü yazmıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "25-cinar-cag-kebap",
+      "name": "Çınar Cağ Kebap",
+      "district": "Yakutiye",
+      "address": "Ömer Nasuhi Bilmen Mahallesi, İstasyon Caddesi No:3",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "İstasyon Caddesi'nde cağ kebabı.",
+      "foods": [
+        "25-oltu-cag-kebabi"
+      ],
+      "why": "Yakutiye'de, İstasyon Caddesi üzerinde bir cağ kebapçısı. Bakanlığın Lezzet Noktaları listesinde yer alıyor; listede menü yazmıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "25-koc-cag-kebap",
+      "name": "Koç Cağ Kebap",
+      "district": "Palandöken",
+      "address": "Yunusemre Mahallesi, Yonca Sokak No:33/5",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "founded": 1982,
+      "hook": "Tortum usulü cağ kebabı, ardından kadayıf dolması.",
+      "foods": [
+        "25-oltu-cag-kebabi",
+        "25-erzurum-kadayif-dolmasi"
+      ],
+      "why": "1982'de kurulan yerel cağ kebabı markasının Yenişehir şubesi. Bakanlığın Lezzet Noktaları listesinde yer alıyor; yemek.com cağ kebabı ve kadayıf dolmasıyla anıyor. Palandöken'de Yavuz Sultan Selim Bulvarı'nda bir şubesi daha var.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com",
+        "Pegasus şehir rehberi"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "25-yagmur-cag-kebap",
+      "name": "Yağmur Cağ Kebap",
+      "district": "Palandöken",
+      "address": "Hüseyin Avni Ulaş Mahallesi, Çat Yolu üstü No:4 (Yıldızkent)",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Yıldızkent'te cağ kebabı, ardından kadayıf dolması.",
+      "foods": [
+        "25-oltu-cag-kebabi",
+        "25-erzurum-kadayif-dolmasi"
+      ],
+      "why": "Palandöken'in Yıldızkent semtinde bir cağ kebapçısı. Bakanlığın Lezzet Noktaları listesinde yer alıyor; yemek.com “Yağmur Oltu Cağ Kebap Salonu” adıyla cağ kebabı ve kadayıf dolmasını anıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "25-senyurt-cag-kebap",
+      "name": "Şenyurt Cağ Kebap",
+      "district": "Yakutiye",
+      "address": "Kazım Karabekir Paşa Mahallesi, Müftü Yunus Kaya Sokak No:15/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "kanal",
+      "hook": "Müftü Yunus Kaya Sokak'ta cağ kebabı.",
+      "foods": [
+        "25-oltu-cag-kebabi"
+      ],
+      "why": "Yakutiye'nin Kazım Karabekir Paşa Mahallesi'nde bir cağ kebapçısı. Ayaküstü Lezzetler'in Ocak 2024 videosunda ve yemek.com'un Aralık 2026 tarihli cağ kebabı listesinde geçiyor.",
+      "sources": [
+        "YouTube: Ayaküstü Lezzetler",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "25-kadayifci-harun-usta",
+      "name": "Kadayıfçı Harun Usta",
+      "district": "Yakutiye",
+      "address": "Kazım Karabekir Paşa Mahallesi, Gürcükapı Caddesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Kadayıf dolmasının yanında pekmezli baklava da var.",
+      "foods": [
+        "25-erzurum-kadayif-dolmasi"
+      ],
+      "why": "Gürcükapı'da bir kadayıfçı. Bakanlığın Lezzet Noktaları listesinde yer alıyor; yemek.com kadayıf dolması ve pekmezli baklavasıyla anıyor. Taşhan'ın karşısında ikinci bir şubesi var.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "25-kadayifci-muammer-usta",
+      "name": "Kadayıfçı Muammer Usta Cağ Kebap",
+      "district": "Yakutiye",
+      "address": "Kazım Karabekir Paşa Mahallesi, Terminal Caddesi, Akgün Sitesi No:39",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "1984'ten beri kadayıf dolması yapan bir ustanın dükkânı.",
+      "foods": [
+        "25-erzurum-kadayif-dolmasi",
+        "25-oltu-cag-kebabi"
+      ],
+      "why": "Terminal Caddesi'nde, kadayıf dolmasıyla bilinen ve adında cağ kebabı da geçen bir dükkân. Bakanlığın Lezzet Noktaları listesinde yer alıyor; Hürriyet 2004'te, yemek.com 2026'da kadayıf dolmasıyla anıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com",
+        "Hürriyet"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "25-donerci-hacibaba",
+      "name": "Dönerci Hacıbaba",
+      "district": "Yakutiye",
+      "address": "Muratpaşa Mahallesi, İsmetpaşa Caddesi No:19",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "doner",
+      "basis": "secki",
+      "founded": 1964,
+      "hook": "Morkaraman koyununun etinden, İspir reyhanıyla terbiye edilen döner.",
+      "foods": [
+        "25-erzurum-kadayif-dolmasi"
+      ],
+      "why": "İsmetpaşa Caddesi'nde 1964'ten beri çalışan dönerci. Bakanlığın Lezzet Noktaları listesinde yer alıyor, Gurman Atlas'ta da var; yemek.com döneri ve kadayıf dolmasıyla anıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Gurman Atlas",
+        "yemek.com",
+        "Hürriyet"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "25-tarihi-pacaci-sulfettin-usta",
+      "name": "Tarihi Paçacı Sülfettin Usta",
+      "district": "Yakutiye",
+      "address": "Rabia Ana Mahallesi, Kars Kapı Caddesi No:8",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "corba",
+      "basis": "secki",
+      "hook": "Ayak paçadan yapılan çorba.",
+      "foods": [
+        "25-erzurum-paca-corbasi"
+      ],
+      "why": "Yakutiye'de bir paça çorbacısı. Bakanlığın Lezzet Noktaları listesinde yer alıyor; Bilkent Üniversitesi arşivindeki 2025 tarihli bir çalışma ve Ayaküstü Lezzetler'in Ocak 2024 videosu paça çorbasıyla anıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Bilkent Üniversitesi Kurumsal Arşivi",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "25-farkisahane",
+      "name": "Farkışahane Şarküteri Kahvaltı Salonu",
+      "district": "Yakutiye",
+      "address": "Muratpaşa Mahallesi, Haşıl Efendi Caddesi No:16",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "secki",
+      "hook": "Kahvaltı sofrasında dut çullaması da bulunur.",
+      "foods": [
+        "25-erzurum-dut-cullamasi"
+      ],
+      "why": "Haşıl Efendi Caddesi'nde şarküteri ve kahvaltı salonu. Bakanlığın Lezzet Noktaları listesinde yer alıyor; yemek.com peynirleri, sıcak hamur işleri ve dut çullamasıyla anıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "25-anadolu-su-boregi",
+      "name": "Anadolu Su Böreği",
+      "district": "Yakutiye",
+      "address": "Rabia Ana Mahallesi, Leylak Sokak, Recep Akdağ Bulvarı No:18/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "secki",
+      "hook": "Civil peynirli, kıymalı ve mantarlı su böreği; yanında mantı.",
+      "foods": [
+        "25-erzurum-su-boregi"
+      ],
+      "why": "Yakutiye'de bir su böreği ve mantı salonu. Bakanlığın Lezzet Noktaları listesinde yer alıyor; yemek.com civil peynirli su böreğiyle anıyor. 14. Sanayi Sitesi'nde ikinci bir şubesi var.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "25-yavilioglu-konagi",
+      "name": "Yavilioğlu Konağı",
+      "district": "Yakutiye",
+      "address": "Rabia Ana Mahallesi, Şerif Efendi Caddesi No:156",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "kanal",
+      "hook": "Kahvaltıda dutlu yumurta ve kavurmalı seçenekler.",
+      "foods": [],
+      "why": "Yakutiye'de konakta kahvaltı veren bir yer. Atakan & Cemile'nin Mayıs 2026 videosunda kahvaltısıyla geçiyor; yemek.com dutlu yumurta, menemen ve omletini anıyor.",
+      "sources": [
+        "YouTube: Atakan & Cemile",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "25-guzelyurt-lokantasi",
+      "name": "Güzelyurt Lokantası",
+      "district": "Yakutiye",
+      "address": "Muratpaşa Mahallesi, Cumhuriyet Caddesi No:42",
+      "lat": 39.9058,
+      "lon": 41.27245,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "founded": 1928,
+      "hook": "1928'den beri Cumhuriyet Caddesi'nde; zeytinyağlı mezeleriyle bilinir.",
+      "foods": [],
+      "why": "Cumhuriyet Caddesi'nde eski bir şehir lokantası. Bakanlığın Lezzet Noktaları listesinde yer alıyor; Hürriyet 2004'te zeytinyağlı mezeleriyle, Pegasus şehir rehberi geleneksel yemek için anıyor.",
+      "ids": {
+        "osm": "node/3766042816"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Hürriyet",
+        "Pegasus şehir rehberi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "25-hemsin-pastanesi",
+      "name": "Hemşin Pastanesi",
+      "district": "Yakutiye",
+      "address": "Muratpaşa Mahallesi, Bahçeler Sokak No:11",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Yazın vişneli dondurması ve köpüklü ayranıyla anılır.",
+      "foods": [],
+      "why": "Yakutiye'de, en az 2004'ten beri aynı sokakta görünen bir pastane. Bakanlığın Lezzet Noktaları listesinde yer alıyor; Hürriyet 2004'te vişneli dondurması ve köpüklü ayranıyla anıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Hürriyet"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "25-haci-rustunun-kahvesi",
+      "name": "Hacı Rüştü'nün Kahvesi",
+      "district": "Pasinler",
+      "address": "Camikebir Mahallesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "icecek",
+      "basis": "secki",
+      "hook": "Pasinler'in Camikebir Mahallesi'nde bir kahvehane.",
+      "foods": [],
+      "why": "Pasinler'in Camikebir Mahallesi'nde bir kahvehane; listedeki tek Pasinler adresi. Bakanlığın Lezzet Noktaları listesinde yer alıyor; listede menü yazmıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "25-meshur-corbaci-yesilkent",
+      "name": "Meşhur Çorbacı Yeşilkent",
+      "district": "Yakutiye",
+      "address": "Muratpaşa Mahallesi, Erzincan Kapı Caddesi No:80/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "corba",
+      "basis": "secki",
+      "hook": "Erzincan Kapı Caddesi'nde bir çorbacı.",
+      "foods": [],
+      "why": "Yakutiye'nin Muratpaşa Mahallesi'nde çorbacı. Bakanlığın Lezzet Noktaları listesinde yer alıyor; listede çorba çeşitleri yazmıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "25-aspava-pide-ve-kebap",
+      "name": "Aspava Pide ve Kebap Salonu",
+      "district": "Yakutiye",
+      "address": "Muratpaşa Mahallesi, Yeni Kapı Caddesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "secki",
+      "hook": "Yeni Kapı Caddesi'nde pide ve kebap.",
+      "foods": [],
+      "why": "Yakutiye'de bir pide ve kebap salonu. Bakanlığın Lezzet Noktaları listesinde yer alıyor; listede menü yazmıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-26"
     }
   ],
   "buys": [

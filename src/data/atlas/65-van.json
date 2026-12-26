@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 65,
-  "updatedOn": "2026-12-24",
+  "updatedOn": "2026-12-26",
   "contentLevel": 2,
   "tagline": "Tuşpa'nın kalesi, Akdamar'ın taş kabartmaları, otlu peyniri ve kahvaltısıyla bilinir.",
   "intro": "Van, Türkiye'nin en büyük gölünün kıyısında, Urartu başkenti Tuşpa'nın kurulduğu yerdedir. Van Kalesi, Çavuştepe ve Ayanis Urartu çağını; Gevaş'taki kümbet ve mezarlık ile Hoşap Kalesi sonraki yüzyılları anlatır. Akdamar'a tekneyle geçilir, Muradiye'de şelale, Erçek'te flamingolar izlenir. Sabah otlu peynir, murtuğa ve kavutla başlar; keledoş, sengeser ve inci kefali öteki bilinen yemeklerdir. Savatlı gümüş işlemesi ile keçi kılından reşik tescilli el sanatlarındandır.",
@@ -735,6 +735,8 @@
       "lat": 38.49609,
       "lon": 43.33603,
       "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "yazili",
       "hook": "Van Kalesi'ni gezenler ve kalabalık gruplar için uygun bir duraktır.",
       "foods": [
         "65-van-kahvaltisi"
@@ -758,6 +760,8 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "yazili",
       "hook": "Kaymağı almak için aşçılar sabah dört buçukta işbaşı yapar.",
       "foods": [
         "65-van-kahvaltisi"
@@ -768,6 +772,372 @@
         "Pegasus şehir rehberi"
       ],
       "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "65-adem-sef-van-sofrasi",
+      "name": "Adem Şef Van Sofrası",
+      "district": "İpekyolu",
+      "address": "Alipaşa Mahallesi, İpekyolu Bulvarı, Toraman Sokak No:37/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "secki",
+      "hook": "Kahvaltı masasında kavut, murtuğa ve tandır ekmeği bir arada.",
+      "foods": [
+        "65-van-kahvaltisi",
+        "65-murtuga",
+        "65-van-kavut"
+      ],
+      "why": "İpekyolu Bulvarı'nın yan sokağında kahvaltı ve yöre yemekleri veren salon. Bakanlığın Lezzet Noktaları listesinde yer alıyor. yemek.com da burayı kavutu, murtuğası ve tandır ekmeğiyle anıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "65-matbah-i-van",
+      "name": "Matbah-ı Van",
+      "district": "İpekyolu",
+      "address": "Bahçıvan Mahallesi, Türkoğlu 1. Sokak No:18",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "secki",
+      "founded": 2020,
+      "hook": "Toprak tandırda pişen ekmek, yayık tereyağı ve petek balıyla kahvaltı.",
+      "foods": [
+        "65-van-kahvaltisi",
+        "65-van-otlu-peyniri"
+      ],
+      "why": "Tarihi Peynirciler Çarşısı'ndaki kahvaltı evi. Bakanlığın Lezzet Noktaları listesinde yer alıyor. CNN Travel tandır ekmeğini ve yayık tereyağını, yemek.com otlu peynirini anıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com",
+        "CNN Travel",
+        "TravelTriangle"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "65-sutcu-kenan",
+      "name": "Sütçü Kenan Kahvaltı Salonu",
+      "district": "İpekyolu",
+      "address": "Şerefiye Mahallesi, Cumhuriyet Caddesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "secki",
+      "founded": 1946,
+      "hook": "1946'dan beri yalnızca kahvaltı veren bir salon.",
+      "foods": [
+        "65-van-kahvaltisi"
+      ],
+      "why": "Van'ın kahvaltıcılar çarşısındaki eski salonlardan. Bakanlığın Lezzet Noktaları listesinde yer alıyor. CNN Travel ve Pegasus şehir rehberi de burayı Van kahvaltısıyla anıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "CNN Travel",
+        "Pegasus şehir rehberi"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "65-urartu-han",
+      "name": "Urartu Han",
+      "district": "İpekyolu",
+      "address": "Bahçıvan Mahallesi, Meçhul Asker Sokak No:11",
+      "lat": 38.49878,
+      "lon": 43.38699,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "secki",
+      "hook": "Kahvaltıya zıvırçe, otlu peynirli lavaş ve kurutulmuş elma reçeli de gelir.",
+      "foods": [
+        "65-van-kahvaltisi",
+        "65-murtuga",
+        "65-van-otlu-peyniri"
+      ],
+      "why": "SGK binasının arkasında kahvaltı ve yöre yemekleri sunan han. Bakanlığın Lezzet Noktaları listesinde yer alıyor. yemek.com murtuğasını, kavurmalı yumurtasını ve otlu peynirli lavaşını anıyor.",
+      "ids": {
+        "osm": "node/13343968801"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com",
+        "TravelTriangle",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "65-kushane",
+      "name": "Kuşhane",
+      "district": "İpekyolu",
+      "address": "Hafiziye Mahallesi, Gölbaşı Sokak",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Van usulü keledoşun yanında helise de pişen bir yöre mutfağı.",
+      "foods": [
+        "65-van-keledosu"
+      ],
+      "why": "Hafiziye Mahallesi'nde yöre yemekleri pişiren lokanta. Bakanlığın Lezzet Noktaları listesinde yer alıyor. TravelTriangle'ın Van yazısı burayı Van usulü keledoş ve heliseyle anıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "TravelTriangle"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "65-dogu-kebap",
+      "name": "Doğu Kebap",
+      "district": "İpekyolu",
+      "address": "Bahçıvan Mahallesi, Cumhuriyet 4. Sokak No:22",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Van yaylalarında otlayan hayvanların etiyle yapılan kebap.",
+      "foods": [],
+      "why": "Bahçıvan Mahallesi'nde, gzt'nin Temmuz 2026 haberine göre 51 yıllık kebapçı. Bakanlığın Lezzet Noktaları listesinde yer alıyor. Haber kebabının etini Van yaylalarındaki hayvanlarla anlatıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "gzt"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "65-balci-behcet",
+      "name": "Balcı Behçet",
+      "district": "İpekyolu",
+      "address": "Şerefiye Mahallesi, Ordu Caddesi No:33",
+      "lat": null,
+      "lon": null,
+      "role": "satis",
+      "kind": "urun",
+      "basis": "secki",
+      "founded": 1964,
+      "hook": "Karakovan, sepet ve süzme bal; çevre illerin ve köylerin arıcılarından.",
+      "foods": [],
+      "why": "1964'ten beri Van kahvaltısının balını satan dükkân. Bakanlığın Lezzet Noktaları listesinde yer alıyor. gzt'nin Temmuz 2026 haberi balların Hakkâri, Bitlis, Şirvan ve yakın köylerden geldiğini yazıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "gzt"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "65-birkoc-lokantasi",
+      "name": "Birkoç Lokantası",
+      "district": "İpekyolu",
+      "address": "Cevdet Paşa Mahallesi, Cumhuriyet Caddesi No:62",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Cumhuriyet Caddesi'nde sac kavurmasıyla anılan lokanta.",
+      "foods": [],
+      "why": "Cevdet Paşa Mahallesi'nde lokanta. Bakanlığın Lezzet Noktaları listesinde yer alıyor. Pegasus şehir rehberi de adını sac kavurma için veriyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Pegasus şehir rehberi"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "65-merkez-et-lokantasi",
+      "name": "Merkez Et Lokantası",
+      "district": "İpekyolu",
+      "address": "Alipaşa Mahallesi, İskele Caddesi",
+      "lat": 38.5081,
+      "lon": 43.37529,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Sac kavurma ve kebap için anılan et lokantası.",
+      "foods": [],
+      "why": "İskele Caddesi'nde, Emniyet Kavşağı'nın yakınında et lokantası. Bakanlığın Lezzet Noktaları listesinde yer alıyor. Pegasus şehir rehberi sac kavurmasını, TravelTriangle kebabını anıyor.",
+      "ids": {
+        "osm": "node/4455275789"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Pegasus şehir rehberi",
+        "TravelTriangle",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "65-tariria",
+      "name": "Tariria",
+      "district": "Edremit",
+      "address": "Eski Cami Mahallesi, Sahil Caddesi No:371",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Van mutfağının ürünlerini yaşatmayı amaçlayan kültür, sanat ve gastronomi merkezi.",
+      "foods": [],
+      "why": "Edremit'te, Sahil Caddesi'nde. Bakanlığın Lezzet Noktaları listesinde yer alıyor; liste yemek yazmıyor. Forbes Türkiye'nin Ekim 2026 yazısı burayı kültür, sanat ve gastronomi merkezi olarak anıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Marketing Türkiye",
+        "Forbes Türkiye"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "65-grand-deniz-tesisleri",
+      "name": "Grand Deniz Tesisleri",
+      "district": "Gevaş",
+      "address": "Hişet Mahallesi, Gül Sokak No:3",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Bakanlık listesinin Van'daki tek Gevaş adresi.",
+      "foods": [],
+      "why": "Gevaş'ta, Hişet Mahallesi'nde yeme içme tesisi. Bakanlığın Lezzet Noktaları listesinde yer alıyor. Liste yalnızca adını ve adresini veriyor, yemek yazmıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "65-kismet-kahvalti-salonu",
+      "name": "Kısmet Kahvaltı Salonu",
+      "district": "Edremit",
+      "address": "Yeni Cami Mahallesi, Sahil Caddesi No:211",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "secki",
+      "hook": "Edremit'in Sahil Caddesi'nde kahvaltı salonu.",
+      "foods": [],
+      "why": "Kent merkezinin dışında, Edremit'te kahvaltı veren salon. Bakanlığın Lezzet Noktaları listesinde yer alıyor. Liste yalnızca adını ve adresini veriyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "65-eylul-corba-paca-salonu",
+      "name": "Eylül Çorba Paça Salonu",
+      "district": "İpekyolu",
+      "address": "Bahçıvan Mahallesi, Maraş Caddesi No:2",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "corba",
+      "basis": "secki",
+      "hook": "Maraş Caddesi'nde çorba ve paça salonu.",
+      "foods": [],
+      "why": "Bahçıvan Mahallesi'nde, Bilici İş Merkezi'ndeki çorbacı. Bakanlığın Lezzet Noktaları listesinde yer alıyor. Liste yalnızca adını ve adresini veriyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "65-kucuk-yildiz-firini",
+      "name": "Küçük Yıldız Fırını",
+      "district": "İpekyolu",
+      "address": "Bahçıvan Mahallesi, Tarihi Peynirciler Çarşısı'nın arkası",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "firin",
+      "basis": "secki",
+      "hook": "Tarihi Peynirciler Çarşısı'nın arkasında bir fırın.",
+      "foods": [],
+      "why": "Bahçıvan Mahallesi'nde, peynircilerin yakınında fırın. Bakanlığın Lezzet Noktaları listesinde yer alıyor. Liste yalnızca adını ve yerini veriyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "65-kofteci-suleyman",
+      "name": "Köfteci Süleyman",
+      "district": "İpekyolu",
+      "address": "Vali Mithat Bey Mahallesi, Altaylı Caddesi No:26",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "secki",
+      "hook": "Vali Mithat Bey Mahallesi'nde bir köfteci.",
+      "foods": [],
+      "why": "Altaylı Caddesi'nde köfte dükkânı. Bakanlığın Lezzet Noktaları listesinde yer alıyor. Liste yalnızca adını ve adresini veriyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "65-kardesler-cay-evi",
+      "name": "Kardeşler Çay Evi",
+      "district": "İpekyolu",
+      "address": "Şerefiye Mahallesi, Cumhuriyet Caddesi No:35-37",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "icecek",
+      "basis": "secki",
+      "hook": "Cumhuriyet Caddesi'nde çay molası için bir çay evi.",
+      "foods": [],
+      "why": "Şerefiye Mahallesi'nde çay evi. Bakanlığın Lezzet Noktaları listesinde yer alıyor. Liste yalnızca adını ve adresini veriyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "65-dostlar-kebab-evi",
+      "name": "Dostlar Kebab Evi - Hacı Halil'in Yeri",
+      "district": "İpekyolu",
+      "address": "Eski Ziraat Bankası Sokak No:13",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Eski Ziraat Bankası Sokağı'nda bir kebapçı.",
+      "foods": [],
+      "why": "İpekyolu ilçesinde kebapçı. Bakanlığın Lezzet Noktaları listesinde yer alıyor. Liste yalnızca adını ve adresini veriyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "65-grandera-kunefe",
+      "name": "Grandera Künefe ve Baklava Sarayı",
+      "district": "İpekyolu",
+      "address": "Hatuniye Mahallesi, Yeni Hatuniye Caddesi No:51AA",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Hatuniye'de tatlıcı; adında künefe ve baklava var.",
+      "foods": [],
+      "why": "Hatuniye Mahallesi'nde tatlıcı. Bakanlığın Lezzet Noktaları listesinde yer alıyor. Liste yalnızca adını ve adresini veriyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-26"
     }
   ],
   "buys": [

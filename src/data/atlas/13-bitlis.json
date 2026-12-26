@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 13,
-  "updatedOn": "2026-12-24",
+  "updatedOn": "2026-12-26",
   "contentLevel": 2,
   "tagline": "Nemrut'un krater gölü, Ahlat'ın Selçuklu mezar taşları ve kuyuda pişen büryanıyla bilinir.",
   "intro": "Bitlis, Van Gölü'nün batısında, dağların arasında uzanır; kent merkezi “Vadideki Güzel Şehir” diye anılır. Kale, Ulu Cami ve Şerefiye Külliyesi merkezdedir. Ahlat'ta Selçuklu Meydan Mezarlığı ile kümbetler, Tatvan'da Nemrut'un krater gölleri, Adilcevaz'da Süphan Dağı vardır. Sofranın başında kuyuda buharla pişen büryan ile onun etinden yapılan avşor çorbası gelir. Bitlis balı ile Ahlat ve Adilcevaz bastonları tescillidir.",
@@ -726,7 +726,206 @@
       "verifiedOn": "2026-12-14"
     }
   ],
-  "venues": [],
+  "venues": [
+    {
+      "id": "13-buryan-azmi-usta",
+      "name": "Büryan Azmi Ustanın Yeri",
+      "district": "Merkez",
+      "address": "Gazibey Mahallesi, Balıkçılar Sokak No:21/B",
+      "lat": 38.40026,
+      "lon": 42.10742,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "kanal",
+      "hook": "Büryanın yağsız ve kemiksizi de istenebiliyor; yanında avşor çorbası.",
+      "foods": [
+        "13-bitlis-buryan-kebabi",
+        "13-bitlis-avsor-corbasi"
+      ],
+      "why": "Bitlis'in eski büryancılarından. Alp Yollarda'nın 2026 videosunda büryanıyla geçiyor; obilet, Gezimanya ve Nefis Yemek Tarifleri yazıları da büryanını, ikisi avşor çorbasını anıyor.",
+      "ids": {
+        "osm": "node/4461677600"
+      },
+      "sources": [
+        "YouTube: Alp Yollarda",
+        "obilet blog",
+        "Gezimanya",
+        "Nefis Yemek Tarifleri",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "13-meltem-buryan-salonu",
+      "name": "Meltem Büryan Salonu",
+      "district": "Tatvan",
+      "address": "Cumhuriyet Caddesi No:197",
+      "lat": 38.49264,
+      "lon": 42.28843,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Tatvan'da büryan, avşor çorbası ve açık ayran.",
+      "foods": [
+        "13-bitlis-buryan-kebabi",
+        "13-bitlis-avsor-corbasi"
+      ],
+      "why": "Cumhuriyet Caddesi'ndeki büryan salonu. obilet ve Nefis Yemek Tarifleri büryanıyla, obilet avşor çorbasıyla da anıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/7908818365"
+      },
+      "sources": [
+        "obilet blog",
+        "Nefis Yemek Tarifleri",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "13-buryanci-vahit-usta",
+      "name": "Büryancı Vahit Usta",
+      "district": "Merkez",
+      "address": "Kazım Dirik Caddesi No:101",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Büryan pidenin üstünde geliyor; geç saate kalmadan, öğlen gidilmeli.",
+      "foods": [
+        "13-bitlis-buryan-kebabi",
+        "13-bitlis-avsor-corbasi"
+      ],
+      "why": "Bitlis merkezinde büryancı. obilet pide üstündeki büryanını, Gezimanya avşor çorbasını anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "obilet blog",
+        "Gezimanya"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "13-muhittin-usta-nin-yeri",
+      "name": "Muhittin Usta'nın Yeri",
+      "district": "Merkez",
+      "address": "Balıkçılar Sokak No:21",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Balıkçılar Sokağı'nda büryan ve öteki et yemekleri.",
+      "foods": [
+        "13-bitlis-buryan-kebabi"
+      ],
+      "why": "Bitlis merkezinde, Azmi Usta'yla aynı sokakta büryancı. Gezimanya ve Nefis Yemek Tarifleri büryanıyla anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Gezimanya",
+        "Nefis Yemek Tarifleri"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "13-mavi-beyaz-restaurant",
+      "name": "Mavi Beyaz Restaurant",
+      "district": "Tatvan",
+      "address": "Sahil Mahallesi, Hayri Sandıkçı Sokak No:15",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Van Gölü'ne bakan terasta sac kavurma, iskender ve balık.",
+      "foods": [],
+      "why": "Tatvan'da, Center AVM binasındaki teraslı et ve balık lokantası. obilet sac tavasını, Nefis Yemek Tarifleri sac kavurmasını ve iskenderini anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "obilet blog",
+        "Nefis Yemek Tarifleri",
+        "Gezimanya"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "13-tatvan-kahvalti-ve-menemen-salonu",
+      "name": "Tatvan Kahvaltı ve Menemen Salonu",
+      "district": "Tatvan",
+      "address": "Sahil, Yeni Çarşı Caddesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "yazili",
+      "hook": "Kavurmalı menemen ve cevizli, kaymaklı petek balı.",
+      "foods": [],
+      "why": "Tatvan sahilinde kahvaltı salonu. obilet kavurmalı menemenini ve petek balını, Gezimanya kahvaltısını anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "obilet blog",
+        "Gezimanya"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "13-sutcu-kiz-kahvalti-cafe",
+      "name": "Sütçü Kız Kahvaltı & Cafe",
+      "district": "Tatvan",
+      "address": "Cumhuriyet Caddesi, Baran İş Merkezi, teras kat",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "yazili",
+      "hook": "Teras katta kahvaltı ve gözleme.",
+      "foods": [],
+      "why": "Tatvan'da Halk Bankası'nın yanındaki iş merkezinin terasında kahvaltı salonu. obilet kahvaltısını ve gözlemesini, Nefis Yemek Tarifleri kahvaltısını anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "obilet blog",
+        "Nefis Yemek Tarifleri"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "13-pasahan",
+      "name": "Paşahan Kahvaltı & Restaurant",
+      "district": "Merkez",
+      "address": "Hüsrevpaşa Mahallesi, Ahmet Eren Bulvarı",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "yazili",
+      "hook": "Tarihi Hüsrevpaşa Hanı'nda kahvaltı, menemen ve omlet.",
+      "foods": [],
+      "why": "Bitlis merkezinde kahvaltısıyla bilinen lokanta. obilet kahvaltısını ve menemenini anıyor; Nefis Yemek Tarifleri yerini Hüsrevpaşa Hanı olarak yazıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "obilet blog",
+        "Nefis Yemek Tarifleri"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "13-taht-i-van",
+      "name": "Taht-ı Van Kahve Evi",
+      "district": "Tatvan",
+      "address": "Ahlat Yolu Caddesi",
+      "lat": 38.51242,
+      "lon": 42.29011,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "yazili",
+      "hook": "Van Gölü kıyısında kahve molası ve Van usulü kahvaltı.",
+      "foods": [],
+      "why": "Tatvan'da, Ahlat yolunda göl kıyısındaki kahve evi. obilet kahvesini, Nefis Yemek Tarifleri Van kahvaltısını, Gezimanya kebabını anıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/5426542721"
+      },
+      "sources": [
+        "obilet blog",
+        "Nefis Yemek Tarifleri",
+        "Gezimanya",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-26"
+    }
+  ],
   "buys": [
     {
       "id": "13-ahlat-bastonu",

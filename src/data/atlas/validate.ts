@@ -23,7 +23,10 @@ import {
   RECORD_BADGES,
   REGISTRATION_TYPES,
   STATUSES,
+  VENUE_BASES,
+  VENUE_KINDS,
   VENUE_ROLES,
+  VENUE_SELECTION_SOURCES,
   type AtlasBuy,
   type AtlasFile,
   type AtlasFood,
@@ -35,6 +38,7 @@ import {
   type RecordIds,
   type RecordLink,
   type Registration,
+  type VenueBasis,
 } from './types.ts';
 
 // Seçenek verilmezse ilgili kural çalışmaz.
@@ -61,6 +65,15 @@ const MAX_BUY_SOURCES = 3;
 const MAX_BUY_SOURCE_NAME_LENGTH = 60;
 const MAX_BUY_SOURCE_NOTE_LENGTH = 90;
 const MIN_FOUNDED = 1000;
+
+// Genel "en az iki kaynak" kuralının dışındaki yollar: ilk üçü tek kaynakla girer, "yazili"nin kendi sayımı checkBasis'tedir.
+const OWN_SOURCE_RULE_BASES: readonly unknown[] = ['secki', 'kanal', 'tek-yayin', 'yazili'] satisfies VenueBasis[];
+const VIDEO_SOURCE_PREFIX = 'YouTube: ';
+// Yazılı kaynak sayılmayan açık veri kaynakları.
+const OPEN_DATA_SOURCES: readonly string[] = ['OpenStreetMap', 'Wikidata', 'Vikipedi'];
+const MIN_WRITTEN_SOURCES = 2;
+// Tek yayına dayanan mekânın notu bu cümleyle biter.
+const CHECK_FIRST_NOTE = 'Gitmeden bakılmalı.';
 
 // Aynı dosyada bundan yakın iki kayıt uyarı verir (metre).
 const NEAR_METRES = 50;
@@ -156,6 +169,8 @@ const RECORD_FIELDS: { [S in SectionName]: Fields<SectionRecords[S]> } = {
     why: true,
     founded: true,
     role: true,
+    kind: true,
+    basis: true,
   },
   buys: { ...COMMON_FIELDS, kind: true, description: true, registration: true, whereToBuy: true },
 };
@@ -376,6 +391,31 @@ function checkStyle(rec: Rec, fields: readonly string[], warn: Report) {
   }
 }
 
+// Mekânın yolunun istediği kaynak ve not. Videonun ve yayının tarihini doğrulayıcı göremez.
+function checkBasis({ basis, sources, why }: Rec, err: Report) {
+  const names: unknown[] = Array.isArray(sources) ? sources : [];
+  if (basis === 'secki' && !names.some((name) => (VENUE_SELECTION_SOURCES as readonly unknown[]).includes(name))) {
+    err('sources', `basis "secki" iken en az bir seçki kaynağı olmalı: ${VENUE_SELECTION_SOURCES.join(', ')}`);
+  }
+  if (basis === 'kanal' && !names.some((name) => typeof name === 'string' && name.startsWith(VIDEO_SOURCE_PREFIX))) {
+    err('sources', `basis "kanal" iken en az bir kaynak "${VIDEO_SOURCE_PREFIX}" ile başlamalı`);
+  }
+  if (basis === 'yazili') {
+    const written = names.filter(
+      (name) => typeof name === 'string' && !OPEN_DATA_SOURCES.includes(name) && !name.startsWith(VIDEO_SOURCE_PREFIX),
+    );
+    if (written.length < MIN_WRITTEN_SOURCES) {
+      err(
+        'sources',
+        `basis "yazili" iken en az iki yazılı kaynak olmalı (${OPEN_DATA_SOURCES.join(', ')} ve "${VIDEO_SOURCE_PREFIX}" ile başlayanlar sayılmaz)`,
+      );
+    }
+  }
+  if (basis === 'tek-yayin' && !(typeof why === 'string' && why.endsWith(CHECK_FIRST_NOTE))) {
+    err('why', `basis "tek-yayin" iken "${CHECK_FIRST_NOTE}" ile bitmeli`);
+  }
+}
+
 export function validateAtlas(
   data: unknown,
   knownPlates: readonly number[],
@@ -531,7 +571,8 @@ export function validateAtlas(
           err(`sources[${i}]`, `"${source}" yineleniyor`);
         }
       });
-      if (sources.length === 1) {
+      const hasOwnRule = section === 'venues' && OWN_SOURCE_RULE_BASES.includes(rec.basis);
+      if (sources.length === 1 && !hasOwnRule) {
         if (strict) {
           err('sources', 'en az iki kaynak olmalı (düzey 2)');
         } else {
@@ -702,7 +743,7 @@ export function validateAtlas(
     if (!Array.isArray(venueFoods)) {
       c.err('foods', 'lezzet kimliklerinin dizisi olmalı');
     } else if (venueFoods.length === 0) {
-      c.err('foods', 'en az bir lezzet kimliği olmalı');
+      if (c.rec.kind === undefined) c.err('kind', 'lezzet bağı yoksa tür (`kind`) yazılmalı');
     } else {
       venueFoods.forEach((foodId: unknown, i) => {
         if (typeof foodId !== 'string' || !foodIds.has(foodId)) {
@@ -719,6 +760,12 @@ export function validateAtlas(
       }
     }
     c.optOneOf('role', VENUE_ROLES);
+    c.optOneOf('kind', VENUE_KINDS);
+    if (c.rec.kind === 'urun' && c.rec.role !== 'satis') {
+      c.err('role', 'kind "urun" iken "satis" olmalı');
+    }
+    c.optOneOf('basis', VENUE_BASES);
+    checkBasis(c.rec, c.err);
     c.shelfLife('mekan');
   });
 

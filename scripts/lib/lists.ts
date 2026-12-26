@@ -132,6 +132,8 @@ export const RECORD_ORDER = {
     lat: true,
     lon: true,
     role: true,
+    kind: true,
+    basis: true,
     founded: true,
     hook: true,
     priority: true,
@@ -185,6 +187,9 @@ const RECORD_WRITABLE = [
   'description',
   'ids',
 ];
+// Mekânın türü listeyle yazılmaz: rolüne ve lezzet bağına göre kayıtla birlikte seçilir.
+const isWritable = (section: keyof typeof RECORD_ORDER, field: string): boolean =>
+  RECORD_ORDER[section].includes(field) && !(section === 'venues' && field === 'kind');
 
 const LIST_KEYS = ['source', 'sources', 'readOn', 'note', 'rows'];
 const ROW_KEYS = ['id', 'province', 'set', 'remove', 'sources', 'addSource'];
@@ -252,7 +257,7 @@ function recordTargets(file: AtlasState): Target[] {
       label: String(record.id),
       file,
       order,
-      writable: RECORD_WRITABLE.filter((field) => order.includes(field)),
+      writable: RECORD_WRITABLE.filter((field) => isWritable(section, field)),
       badgeOrder: RECORD_BADGES,
       get: () => records[index],
       replace: (rec: Rec) => {

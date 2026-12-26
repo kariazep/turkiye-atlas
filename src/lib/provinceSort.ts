@@ -57,6 +57,8 @@ interface GroupInfo {
   rank: number;
 }
 
+const VENUE_KIND_ORDER = Object.keys(strings.venueKinds);
+
 function kindGroup({ type, record }: AtlasRecordRef): GroupInfo {
   switch (type) {
     case 'yer':
@@ -68,8 +70,12 @@ function kindGroup({ type, record }: AtlasRecordRef): GroupInfo {
         rank: record.category === 'diger' ? 1 : 0,
       };
     case 'mekan': {
+      // Türü yazılmış mekânlar tür sırasında; yazılmamışlar arkalarında, rolüne göre.
+      if (record.kind !== undefined) {
+        return { key: record.kind, name: strings.venueKinds[record.kind], rank: VENUE_KIND_ORDER.indexOf(record.kind) };
+      }
       const role = record.role ?? 'yeme-icme';
-      return { key: role, name: strings.venueRoles[role], rank: 0 };
+      return { key: role, name: strings.venueRoles[role], rank: VENUE_KIND_ORDER.length };
     }
   }
 }

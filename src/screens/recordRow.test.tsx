@@ -216,6 +216,21 @@ describe('il sayfası', () => {
     expect(section(malatya, 'mekanlar').map(iconLabel)).toEqual(venues.map(() => 'Yeme içme'));
   });
 
+  it('türü yazılmış mekânın satırı tür adıyla başlar, simgesi rolüyle bildirilir; ötekinin satırı değişmez', () => {
+    const plain = { ...venue, foods: [], role: undefined, kind: undefined };
+    const venues: AtlasFile['venues'] = [
+      { ...plain, id: '23-a', name: 'A', kind: 'kebap' },
+      { ...plain, id: '23-b', name: 'B' },
+      { ...plain, id: '23-c', name: 'C', kind: 'urun', role: 'satis' },
+    ];
+    const rows = items(render(<SectionList plate={23} atlas={{ ...atlas, venues }} section="mekanlar" />), strings.sections.mekanlar);
+    const byName = new Map(rows.map((item) => [nameOf(item), [iconLabel(item), metaOf(item).split(' · ').slice(-2).join(' · ')]]));
+    expect(byName.get('A')).toEqual(['Yeme içme', `Kebapçı · ${venue.district}`]);
+    expect(byName.get('B')?.[1]).toMatch(new RegExp(`${venue.district}$`));
+    expect(byName.get('B')?.[1]).not.toContain('Yeme içme');
+    expect(byName.get('C')).toEqual(['Satış', `Yöresel ürün · ${venue.district}`]);
+  });
+
   it('durum ve "Asırlık" etiketleri satırda görünür', () => {
     const patched: AtlasFile = {
       ...atlas,

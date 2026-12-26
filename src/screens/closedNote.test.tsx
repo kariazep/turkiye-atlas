@@ -119,16 +119,23 @@ describe('kayıt sayfası', () => {
 describe('“Nerede yenir”', () => {
   it('kapandı dediğin mekân lezzetin sayfasında yoktur; hepsi kapandıysa nedeni yazar; işaret kalkınca döner', async () => {
     const [first, second] = venuesOf(KOFTE);
-    const [only] = venuesOf(PATILA);
+    const all = venuesOf(PATILA);
+    const shownRows = () => all.map(({ name }) => rowOf(name) !== undefined);
+    const last = all[all.length - 1];
     const { controller } = await openApp(`#/il/23/lezzet/${KOFTE}`, { journal: { ...journal, closed: [`mekan:${first.id}`] } });
     expect([rowOf(first.name), rowOf(second.name)]).toEqual([undefined, expect.stringContaining(second.name)]);
     await enterAddress(`#/il/23/lezzet/${PATILA}`);
-    expect(rowOf(only.name)).toBeDefined();
-    await act(async () => controller.setClosed(`mekan:${only.id}`, true));
-    expect(rowOf(only.name)).toBeUndefined();
+    expect(all.length).toBeGreaterThan(1);
+    expect(shownRows()).toEqual(all.map(() => true));
+    // Açık mekân kaldıkça neden yazmaz; sonuncusu da kapanınca yazar.
+    for (const [index, venue] of all.entries()) {
+      expect(shown()).not.toContain(allVenuesClosed);
+      await act(async () => controller.setClosed(`mekan:${venue.id}`, true));
+      expect(shownRows()).toEqual(all.map((_, other) => other > index));
+    }
     expect(shown()).toContain(allVenuesClosed);
-    await act(async () => controller.setClosed(`mekan:${only.id}`, false));
-    expect(rowOf(only.name)).toBeDefined();
+    await act(async () => controller.setClosed(`mekan:${last.id}`, false));
+    expect(shownRows()).toEqual(all.map((venue) => venue === last));
     expect(shown()).not.toContain(allVenuesClosed);
   });
 });

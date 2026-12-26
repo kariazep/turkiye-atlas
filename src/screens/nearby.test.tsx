@@ -7,7 +7,7 @@ import { chipClass } from '../components/Chip';
 import { atlasByPlate } from '../data/atlas/index.ts';
 import { foodsForVenue, getAtlas, sortByName, venuesForFood } from '../data/atlas/lookup';
 import { filterNearby, nearbyRecords, nearestRecord, type NearbyFilters } from '../data/atlas/nearby';
-import type { AtlasFile } from '../data/atlas/types';
+import type { AtlasFile, Venue } from '../data/atlas/types';
 import { provinces, type Province } from '../data/provinces';
 import { formatDistance, sortByDistance } from '../lib/distance';
 import { createJournalController, readyState, type JournalController } from '../lib/journal/controller';
@@ -588,7 +588,9 @@ describe('ölçüt 4: il sayfasında sıralama', () => {
 });
 
 describe('kayıt ayrıntısında mesafe', () => {
-  it('yer ve mekânda konum varken "Kuş uçuşu …", yokken hiç', () => {
+  it('yer ve mekânda konum varken "Kuş uçuşu …", yokken ve kaydın koordinatı yoksa hiç', () => {
+    // Koordinatı olan ve olmayan kayıt sayısı.
+    const checked = { located: 0, unlocated: 0 };
     for (const [type, records] of [
       ['yer', atlas.places],
       ['mekan', atlas.venues],
@@ -596,17 +598,27 @@ describe('kayıt ayrıntısında mesafe', () => {
       for (const record of records) {
         const withFix = render(<RecordScreen province={elazig} type={type} id={record.id} />, located());
         const expected = sortByDistance([record], CENTER)[0].distanceKm;
-        expect(expected).not.toBeNull();
-        expect(withFix, record.id).toContain(`>${esc(strings.record.distance(formatDistance(expected ?? 0)))}</p>`);
+        expect(expected === null, record.id).toBe(record.lat === null);
+        if (expected === null) {
+          expect(withFix, record.id).not.toContain('Kuş uçuşu');
+          checked.unlocated += 1;
+        } else {
+          expect(withFix, record.id).toContain(`>${esc(strings.record.distance(formatDistance(expected)))}</p>`);
+          checked.located += 1;
+        }
         const without = render(<RecordScreen province={elazig} type={type} id={record.id} />, IDLE_STATE);
         expect(without, record.id).not.toContain('Kuş uçuşu');
       }
     }
+    expect(Math.min(checked.located, checked.unlocated)).toBeGreaterThan(0);
     expect(strings.record.distance('2,3 km')).toBe('Kuş uçuşu 2,3 km');
   });
 
   it('lezzet ayrıntısında mesafe satırı yok; "Nerede yenir" konumla yakından uzağa ve mesafeli', () => {
     let checked = 0;
+    // "700 m · Lokanta · Merkez"; koordinatı olmayan mekânda mesafe yazmaz.
+    const metaOf = ({ kind, district }: Venue, distanceKm: number | null = null) =>
+      esc([distanceKm === null ? null : formatDistance(distanceKm), kind && strings.venueKinds[kind], district].filter(Boolean).join(' · '));
     for (const food of atlas.foods) {
       const venues = venuesForFood(atlas, food.id).filter((venue) => venue.role !== 'satis');
       const withFix = render(<RecordScreen province={elazig} type="lezzet" id={food.id} />, located());
@@ -617,11 +629,11 @@ describe('kayıt ayrıntısında mesafe', () => {
       const sorted = sortByDistance(venues, CENTER);
       const rows = list(withFix, strings.record.whereToEat);
       expect(rows.hrefs).toEqual(sorted.map(({ item }) => formatRoute({ name: 'record', plate: 23, type: 'mekan', id: item.id })));
-      expect(rows.metas).toEqual(sorted.map(({ item, distanceKm }) => esc(`${formatDistance(distanceKm ?? 0)} · ${item.district}`)));
+      expect(rows.metas).toEqual(sorted.map(({ item, distanceKm }) => metaOf(item, distanceKm)));
 
       const without = list(render(<RecordScreen province={elazig} type="lezzet" id={food.id} />, IDLE_STATE), strings.record.whereToEat);
       expect(without.hrefs).toEqual(venues.map((v) => formatRoute({ name: 'record', plate: 23, type: 'mekan', id: v.id })));
-      expect(without.metas).toEqual(venues.map((v) => esc(v.district ?? '')));
+      expect(without.metas).toEqual(venues.map((v) => metaOf(v)));
       checked += 1;
     }
     expect(checked).toBeGreaterThan(0);

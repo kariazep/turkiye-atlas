@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 12,
-  "updatedOn": "2026-12-24",
+  "updatedOn": "2026-12-26",
   "contentLevel": 2,
   "tagline": "Yüzen adaları, kayaya oyulmuş odaları, oğlak kavurması ve yayla balıyla bilinir.",
   "intro": "Bingöl, Murat Nehri ile Peri Suyu'nun geçtiği, meşe ormanları geniş yer tutan dağlık bir ildir. Gezginin aklına önce Solhan'daki Yüzen Adalar gelir; Zağ Mağaraları'na da Solhan'a giden Muş yolundan sapılır. Genç'te iki kale kalıntısı, Kiğı'da 1402 tarihli bir cami ile tepedeki kale görülür; Hesarek'te bir kayak merkezi vardır. Sofrada oğlak kavurması, ayranla pişen mastuva ve dut pekmezli burma kadayıf öne çıkar. İlin adı, parçalanıp bin göle dönüşen bir göl söylencesiyle açıklanır.",
@@ -624,7 +624,187 @@
       "verifiedOn": "2026-12-24"
     }
   ],
-  "venues": [],
+  "venues": [
+    {
+      "id": "12-sogukcesme-kavurma",
+      "name": "Soğukçeşme Kavurma 1965",
+      "district": "Merkez",
+      "address": "Karayolları karşısı",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "tek-yayin",
+      "hook": "Kavurmadan başka büyük tepside domatesli, biberli et tavası da gelir.",
+      "foods": [
+        "12-bingol-cobantasi-kavurmasi"
+      ],
+      "why": "Bingöl kavurmasıyla anılan et lokantası; obilet ve Pegasus rehberlerinde geçiyor. Kentte Soğukçeşme adını taşıyan başka kavurmacılar da var, tabeladaki 1965'e bakılmalı. Gitmeden bakılmalı.",
+      "sources": [
+        "obilet blog",
+        "Pegasus şehir rehberi"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "12-kunefeci-sidki-usta",
+      "name": "Künefeci Sıdkı Usta",
+      "district": "Merkez",
+      "address": "Yenişehir Mahallesi, İnönü Caddesi No:13",
+      "lat": 38.89689,
+      "lon": 40.5157,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "yazili",
+      "hook": "Burma kadayıfın yanında hoşverdi, künefe ve sütlü baklava da var.",
+      "foods": [
+        "12-bingol-burma-kadayifi"
+      ],
+      "why": "İnönü Caddesi'ndeki tatlıcı. obilet burma kadayıf, künefe ve hoşverdisini anlatıyor; iki gezi yazısı da şerbetli tatlıları ve hoşverdisiyle anıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/10141306375"
+      },
+      "sources": [
+        "obilet blog",
+        "Hürriyet Seyahat",
+        "bizevdeyokuz",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "12-sahin-kunefe",
+      "name": "Şahin Künefe",
+      "district": "Merkez",
+      "address": "Bağdat Caddesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "yazili",
+      "hook": "Burma kadayıf, hoşverdi ve şılkı aynı tezgâhta.",
+      "foods": [
+        "12-bingol-burma-kadayifi"
+      ],
+      "why": "Bağdat Caddesi'ndeki tatlıcı; burma kadayıf, hoşverdi ve künefeyle iki gezi yazısında geçiyor. Yazılar 2018 ve 2020'den. Gitmeden bakılmalı.",
+      "sources": [
+        "obilet blog",
+        "Hürriyet Seyahat"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "12-berti-et-lokantasi",
+      "name": "Berti Et Lokantası",
+      "district": "Merkez",
+      "address": "Kaleönü Mahallesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Et yemeklerinin yanında kuru fasulye, pilav ve ayran bulunur.",
+      "foods": [],
+      "why": "Kaleönü'nde kuru fasulyesi, pilavı ve et yemekleriyle anılan lokanta; obilet ve Pegasus rehberlerinde geçiyor. Gitmeden bakılmalı.",
+      "sources": [
+        "obilet blog",
+        "Pegasus şehir rehberi"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "12-kuruca-lokantasi",
+      "name": "Kuruca Lokantası",
+      "district": "Merkez",
+      "address": "Elazığ–Bingöl karayolu",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "tek-yayin",
+      "hook": "Bal kaymak, elde açılmış lavaşla kahvaltıda yenir.",
+      "foods": [
+        "12-kuruca-bal-kaymak"
+      ],
+      "why": "Elazığ–Bingöl yolu üzerindeki kahvaltı durağı. Adı obilet'in 2020 tarihli Bingöl yazısında geçiyor; Kuruca köyünde bal kaymak satan başka yerler de var. Gitmeden bakılmalı.",
+      "sources": [
+        "obilet blog"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "12-mevlut-usta-corbaci",
+      "name": "Meşhur Çorbacı Mevlüt Usta",
+      "district": "Merkez",
+      "address": "Uydukent, Şehit Mustafa Gündoğdu Caddesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "corba",
+      "basis": "tek-yayin",
+      "hook": "Yörenin tutmaç çorbası burada içilir.",
+      "foods": [],
+      "why": "Uydukent'teki çorbacı; obilet'in 2020 tarihli Bingöl yazısında tutmaç çorbasıyla geçiyor. Gitmeden bakılmalı.",
+      "sources": [
+        "obilet blog"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "12-fehmi-usta-adana-sofrasi",
+      "name": "Fehmi Usta Adana Sofrası",
+      "district": "Merkez",
+      "address": "Yenişehir Mahallesi, Melikşah Sokak",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "tek-yayin",
+      "hook": "Kebap ve çıtır pide aynı sofraya gelir.",
+      "foods": [],
+      "why": "Yenişehir'deki kebap ve pide salonu; obilet'in 2020 tarihli Bingöl yazısında et ve pideyle geçiyor. Gitmeden bakılmalı.",
+      "sources": [
+        "obilet blog"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "12-sehri-ozikizler-kunefe-katmer",
+      "name": "Şehri Özikizler Künefe Katmer",
+      "district": "Merkez",
+      "address": "Şehit Mustafa Gündoğdu Caddesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "tek-yayin",
+      "hook": "Hoşverdi, Bingöl usulü kadayıf ve fıstıklı baklava çayla yenir.",
+      "foods": [],
+      "why": "Şerbetli tatlılar yapan dükkân; obilet'in 2020 tarihli Bingöl yazısında hoşverdi, Bingöl usulü kadayıf ve fıstıklı baklavayla geçiyor. Gitmeden bakılmalı.",
+      "sources": [
+        "obilet blog"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "12-besyol-ekmek",
+      "name": "Beşyol Ekmek Serpme Kahvaltı Salonu",
+      "district": "Merkez",
+      "address": "Uydukent Mahallesi, Üniversite Caddesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "tek-yayin",
+      "hook": "Fırından yeni çıkan hamur işleriyle serpme kahvaltı yapılır.",
+      "foods": [],
+      "why": "Uydukent'te fırınla kahvaltı salonunu birleştiren yer; obilet'in 2020 tarihli Bingöl yazısında hamur işleri ve serpme kahvaltıyla geçiyor. Gitmeden bakılmalı.",
+      "sources": [
+        "obilet blog"
+      ],
+      "verifiedOn": "2026-12-26"
+    }
+  ],
   "buys": [
     {
       "id": "12-bingol-kilimi",

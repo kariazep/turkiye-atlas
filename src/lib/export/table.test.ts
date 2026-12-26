@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { RECORD_COUNT } from '../../data/atlas/atlasCount.testHelper';
 import { atlasByPlate } from '../../data/atlas/index.ts';
 import { atlasFor } from '../../data/atlas/merged';
+import type { AtlasVenue } from '../../data/atlas/types';
 import { provinces } from '../../data/provinces';
 import { dateOfDay, dayNumber } from '../journal/dates';
 import { NO_TRIP, RATINGS, parseEntryKey, type Journal, type JournalRecord, type OwnPlace, type RecordList, type Trip, type Visit } from '../journal/model';
@@ -24,6 +25,9 @@ import { readWorkbook, readZip } from './xlsx.testHelper';
 const ALL: TableOptions = { notes: true, companions: true };
 const NONE: TableOptions = { notes: false, companions: false };
 const EVERY_OPTION: TableOptions[] = [ALL, { notes: true, companions: false }, { notes: false, companions: true }, NONE];
+
+// Türü yazılmamış mekânda alt tür boştur.
+const venueKindName = ({ kind }: AtlasVenue): string => (kind === undefined ? '' : strings.venueKinds[kind]);
 
 const HEADER = [
   'Tür',
@@ -140,9 +144,18 @@ describe('sütunlar', () => {
     expect(rowsOf(journal).map((row) => [row['Tür'], row['Alt tür'], row.Ad, row['İl'], row['İlçe'], row.Durum])).toEqual([
       ['Yer', strings.placeKinds[ELAZIG.places[0].kind], ELAZIG.places[0].name, 'Elazığ', ELAZIG.places[0].district, 'Gittim'],
       ['Lezzet', strings.foodCategories[ELAZIG.foods[0].category], ELAZIG.foods[0].name, 'Elazığ', '', 'Yedim'],
-      ['Mekân', '', ELAZIG.venues[0].name, 'Elazığ', ELAZIG.venues[0].district, 'Gittim'],
+      ['Mekân', venueKindName(ELAZIG.venues[0]), ELAZIG.venues[0].name, 'Elazığ', ELAZIG.venues[0].district, 'Gittim'],
       ['Ne alınır', '', ELAZIG.buys?.[0].name, 'Elazığ', '', 'Aldım'],
     ]);
+  });
+
+  it('mekânın alt türü türünün adıdır; türü yazılmamışsa boştur', () => {
+    const kindCells = ([{ kind: 'kebap' }, { kind: undefined }] as const).map((patch) => {
+      const venues = ELAZIG.venues.map((record) => ({ ...record, ...patch }));
+      const { columns, rows } = journalTable(journalWith({ [VENUE]: [DAY] }), { ...atlasByPlate, 23: { ...ELAZIG, venues } }, ALL);
+      return rows.map((row) => row[columns.indexOf('kind')]);
+    });
+    expect(kindCells).toEqual([['Kebapçı'], ['']]);
   });
 
   it('tekrar sorusunun yanıtı kaydın her ziyaretinde yazar; yanıt yoksa boştur', () => {
@@ -480,7 +493,7 @@ const ATLAS_CELLS = new Map(
     return [
       ...places.map((record): [string, string[]] => [`yer:${record.id}`, [strings.placeKinds[record.kind], record.name, name, record.district]]),
       ...foods.map((record): [string, string[]] => [`lezzet:${record.id}`, [strings.foodCategories[record.category], record.name, name, '']]),
-      ...venues.map((record): [string, string[]] => [`mekan:${record.id}`, ['', record.name, name, record.district]]),
+      ...venues.map((record): [string, string[]] => [`mekan:${record.id}`, [venueKindName(record), record.name, name, record.district]]),
       ...buys.map((record): [string, string[]] => [`alinir:${record.id}`, ['', record.name, name, '']]),
     ];
   }),

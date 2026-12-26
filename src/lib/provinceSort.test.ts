@@ -4,7 +4,8 @@ import { atlasByPlate } from '../data/atlas/index.ts';
 import { getAtlas, sortByName } from '../data/atlas/lookup';
 import { atlasFor } from '../data/atlas/merged';
 import { MALATYA_SAMPLE, TUNCELI_SAMPLE } from '../data/atlas/sampleProvinces.testHelper';
-import type { AtlasFile, AtlasFood, AtlasPlace, AtlasVenue } from '../data/atlas/types';
+import { VENUE_KINDS, type AtlasFile, type AtlasFood, type AtlasPlace, type AtlasVenue } from '../data/atlas/types';
+import { strings } from '../strings';
 import {
   PROVINCE_SORTS,
   activeSort,
@@ -56,10 +57,12 @@ describe('sunulan sıralamalar', () => {
     const venues = sectionRecords(ELAZIG, 'mekanlar');
     expect(sortChoices(places, false)).toEqual(['byName', 'byDistrict', 'byKind', 'byPriority']);
     expect(sortChoices(foods, false)).toEqual(['byName', 'byKind', 'byPriority']);
-    expect(sortChoices(venues, false)).toEqual(['byName', 'byKind']);
+    expect(sortChoices(venues, false)).toEqual(['byName', 'byDistrict', 'byKind']);
     expect(sortChoices(places, true)).toEqual(['byDistance', 'byName', 'byDistrict', 'byKind', 'byPriority']);
     expect(sortChoices(foods, true)).toEqual(['byName', 'byKind', 'byPriority']);
-    expect(sortChoices(venues, true)).toEqual(['byDistance', 'byName', 'byKind']);
+    expect(sortChoices(venues, true)).toEqual(['byDistance', 'byName', 'byDistrict', 'byKind']);
+    // Kayıtların hepsi tek ilçedeyse "İlçeye göre" sunulmaz.
+    expect(sortChoices(inDistrict(venues, 'Merkez'), false)).toEqual(['byName', 'byKind']);
   });
 
   it('önceliği yazılmamış ilde "Önerilen önce" yoktur', () => {
@@ -98,7 +101,9 @@ describe('ilçeler', () => {
 
   it('lezzetlerde ve tek ilçeli bölümde yoktur', () => {
     expect(districtChoices(sectionRecords(ELAZIG, 'lezzetler'))).toEqual([]);
-    expect(districtChoices(sectionRecords(ELAZIG, 'mekanlar'))).toEqual([]);
+    const venues = sectionRecords(ELAZIG, 'mekanlar');
+    expect(districtChoices(venues)).toHaveLength(2);
+    expect(districtChoices(inDistrict(venues, 'Merkez'))).toEqual([]);
   });
 
   it('iki ilçe sayan ilçe değeri kayıtta yazıldığı gibi ayrı seçenek ve ayrı gruptur', () => {
@@ -161,13 +166,35 @@ describe('dizme', () => {
   });
 
   it('türe göre: rolü yazılmamış mekân "Yeme içme" grubundadır', () => {
-    const [venue] = ELAZIG.venues;
+    const venue: AtlasVenue = { ...ELAZIG.venues[0] };
+    delete venue.kind;
     const bare: AtlasVenue = { ...venue, id: 'x', name: 'X' };
     delete bare.role;
     const venues: AtlasVenue[] = [bare, { ...venue, id: 'y', name: 'Y', role: 'yeme-icme' }, { ...venue, id: 'z', name: 'Z', role: 'satis' }];
     const groups = arrangeRecords(sectionRecords({ ...ELAZIG, venues }, 'mekanlar'), 'byKind', null);
     expect(groups.map(({ name }) => name)).toEqual(['Satış', 'Yeme içme']);
     expect(namesOf(groups)).toEqual([['Z'], ['X', 'Y']]);
+  });
+
+  it('türe göre: türü yazılmış mekânlar tür adıyla, tür sırasında; yazılmamışlar arkada rol grubunda', () => {
+    const venue: AtlasVenue = { ...ELAZIG.venues[0], foods: [] };
+    delete venue.role;
+    delete venue.kind;
+    // 20 mekân: her türden bir, ilk beş türden birer daha, türü yazılmamış iki.
+    const kinds = [...VENUE_KINDS.toReversed(), ...VENUE_KINDS.slice(0, 5)];
+    const venues = [
+      { ...venue, id: 'eski-satis', name: 'Eski satış', role: 'satis' },
+      { ...venue, id: 'eski', name: 'Eski' },
+      ...kinds.map((kind, index) => ({ ...venue, id: `m${index}`, name: `${kind} ${index}`, kind, ...(kind === 'urun' && { role: 'satis' }) })),
+    ] as AtlasVenue[];
+    expect(venues).toHaveLength(20);
+    const records = sectionRecords({ ...ELAZIG, venues }, 'mekanlar');
+    expect(sortChoices(records, false)).toContain('byKind');
+    expect(sizes(arrangeRecords(records, 'byKind', null))).toEqual([
+      ...Object.values(strings.venueKinds).map((name, index) => [name, index < 5 ? 2 : 1]),
+      ['Satış', 1],
+      ['Yeme içme', 1],
+    ]);
   });
 
   it('önerilen önce: öncelik sırası; kaydı olmayan grup yok, önceliği yazılmamışlar sonda', () => {

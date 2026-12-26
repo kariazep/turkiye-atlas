@@ -512,14 +512,16 @@ describe('istek sayısı öteki ekranlarda', () => {
     const wishedNames = [VENUE.name, PLACE_2.name].map(esc);
     expect([...found('wished')].sort()).toEqual([...wishedNames].sort());
     expect(found('unmarked')).toEqual(expect.arrayContaining(wishedNames));
+    expect(found('all')).toHaveLength(atlas.places.length + atlas.foods.length + atlas.venues.length);
     expect(found('unmarked')).toHaveLength(found('all').length - 2);
     expect(found('unmarked')).not.toContain(esc(PLACE.name));
   });
 });
 
+// Satır sınırı yüksektir: ilin bütün sonuçları çizilir, sayıları karşılaştırılabilir.
 function searchNode(status: StatusFilter, province: 'all' | number = 'all'): ReactNode {
   return (
-    <SearchProvider store={createSearchStore({ query: '', filters: { ...DEFAULT_ATLAS_FILTERS, province, status } })}>
+    <SearchProvider store={createSearchStore({ query: '', filters: { ...DEFAULT_ATLAS_FILTERS, province, status }, rowLimit: 500 })}>
       <SearchScreen />
     </SearchProvider>
   );

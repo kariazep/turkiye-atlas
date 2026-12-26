@@ -93,6 +93,11 @@ describe('kayda yazma', () => {
     expect(files[0].text).toBe(toText(expected));
   });
 
+  it('mekânın türü ve yolu, rolün arkasında ve kuruluş yılının önündedir', () => {
+    const { venues } = RECORD_ORDER;
+    expect(venues.slice(venues.indexOf('role'), venues.indexOf('founded') + 1)).toEqual(['role', 'kind', 'basis', 'founded']);
+  });
+
   it('dört bölümün kaydı kimliğiyle, il plakasıyla bulunur; değişmeyen il dosyası dönmez', () => {
     const { errors, files } = apply(
       list([
@@ -421,6 +426,9 @@ describe('hedef ve değer hataları', () => {
     ['38-ornek-kale', 'category', 'yemek'],
     ['38-ornek-kale', 'registration', REGISTRATION],
     ['38-ornek-lokanta', 'kind', 'kale'],
+    // Mekânın türü ve yolu il dosyasına elle yazılır.
+    ['38-ornek-lokanta', 'kind', 'kebap'],
+    ['38-ornek-lokanta', 'basis', 'secki'],
     // Şemada olan ama listeyle yazılmayan alanlar.
     ['38-ornek-kale', 'name', 'Yeni Ad'],
     ['38-ornek-kale', 'lat', 38],

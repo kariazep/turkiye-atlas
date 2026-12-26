@@ -105,7 +105,7 @@ function AtlasRecord({ province, type, id, position }: RecordScreenProps & { pos
       <div className="flex flex-col gap-5 px-margin">
         {record.hook ? <p className="font-serif text-hook text-ink italic">{record.hook}</p> : null}
         {found.type === 'yer' ? <PlaceFacts place={found.record} /> : null}
-        {found.type === 'mekan' ? (
+        {found.type === 'mekan' && found.record.address ? (
           <div>
             <p className="font-sans text-label font-semibold tracking-label text-ink-muted">
               {strings.record.addressLabel}
@@ -145,9 +145,12 @@ function AtlasRecord({ province, type, id, position }: RecordScreenProps & { pos
   );
 }
 
-// Mekândan lezzete: "Ne yenir" etiketleri; satış yerinde "Ne alınır".
+// Mekândan lezzete: "Ne yenir" etiketleri; satış yerinde "Ne alınır". Lezzete bağlanmayan mekânda bölüm yoktur.
 function VenueFoods({ plate, atlas, venue }: { plate: number; atlas: ProvinceRecords; venue: Venue }) {
   const foods = foodsForVenue(atlas, venue);
+  if (foods.length === 0) {
+    return null;
+  }
   const title = venue.role === 'satis' ? strings.record.whatToBuy : strings.record.whatToEat;
   return (
     <MatchSection title={title}>

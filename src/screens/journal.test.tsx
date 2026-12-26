@@ -251,12 +251,27 @@ describe('Defterim ekranı', () => {
 describe('ilerleme', () => {
   it('il sayfası gerçek sayıları ve çubuğu gösterir', () => {
     const markup = render(<ProvinceScreen province={elazig} section="gezilecek" />);
-    const { places, foods, venues, total } = ELAZIG_COUNT;
+    const { places, foods, venues } = ELAZIG_COUNT;
     expect(markup).toContain(esc(`Gezilen 1/${places} · Tadılan 1/${foods} · Mekân 1/${venues}`));
-    // Üç kaydın payı, en yakın tam yüzde: 3 / 56 = %5.
-    const percent = Math.round(300 / total);
+    // Bir yer ve bir lezzetin payı, en yakın tam yüzde; mekân katılmaz.
+    const percent = Math.round(200 / (places + foods));
     expect(markup).toContain(`aria-valuenow="${percent}"`);
     expect(markup).toContain(`width:${percent}%`);
+  });
+
+  it('il sayfasının çubuğu: yalnızca mekân işaretliyse 0, yer ve lezzetlerin hepsi işaretliyse 100; mekân sayısı yazar', () => {
+    const { places, foods, venues } = atlas;
+    const page = (keys: string[]) =>
+      render(
+        <ProvinceScreen province={elazig} section="gezilecek" />,
+        readyState({ ...EMPTY_JOURNAL, entries: Object.fromEntries(keys.map((key) => [key, { visits: [{ date: '2026-08-14' }] }])) }),
+      );
+    const onlyVenues = page(venues.map(({ id }) => `mekan:${id}`));
+    expect(onlyVenues).toContain('aria-valuenow="0"');
+    expect(onlyVenues).toContain(`Mekân ${venues.length}/${venues.length}`);
+    const withoutVenues = page([...places.map(({ id }) => `yer:${id}`), ...foods.map(({ id }) => `lezzet:${id}`)]);
+    expect(withoutVenues).toContain('aria-valuenow="100"');
+    expect(withoutVenues).toContain(`Mekân 0/${venues.length}`);
   });
 
   it('iller listesi: işaret varsa "6/56" biçimi, yoksa kayıt sayısı', () => {
