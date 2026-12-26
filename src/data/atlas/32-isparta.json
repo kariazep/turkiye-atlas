@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 32,
-  "updatedOn": "2026-12-25",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Gülü, lavantası, halısı ve elmasıyla; Eğirdir Gölü ve Davraz kayak merkeziyle bilinir.",
   "intro": "Isparta'da göl kıyısı, kayak pistleri ve antik kentler aynı gezide görülür. Eğirdir'de kale, eski bir medrese ve suyu son yıllarda çekilen göl; Yalvaç'ta Pisidia Antiokheia, Sütçüler'de Adada ve Yazılı Kanyon görülür. Kışın Davraz'da kayılır, yazın Kuyucak'ta lavanta açar. Gül mayıstan temmuza toplanır; suyu, lokumu ve şerbeti yapılır. Sofrada kabune pilavı, Uluborlu banağı, fırın kebabı ve Yalvaç güllacı vardır.",
@@ -762,6 +762,8 @@
       "lat": 37.7635,
       "lon": 30.556,
       "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
       "hook": "Kebapçılar Arastası'nda fırın kebabının yanı sıra kuzu şiş ve mezeler de sunar.",
       "foods": [
         "32-isparta-firin-kebabi"
@@ -777,6 +779,284 @@
         "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "32-ferah-kebap-salonu",
+      "name": "Ferah Kebap Salonu",
+      "district": "Merkez",
+      "address": "Kutlubey Mahallesi, 120. Cadde No:13",
+      "lat": 37.7644279,
+      "lon": 30.5576481,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "founded": 1944,
+      "hook": "Fırın kebabının yanında kabune, sonunda tahin helvası yenir.",
+      "foods": [
+        "32-isparta-firin-kebabi",
+        "32-isparta-kabune-pilavi"
+      ],
+      "why": "Atatürk Parkı içinde, 1944'ten beri çalışan kebapçı. Turna fırın kebabı için, biletbayi ayrıca kabune ve tahin helvası için anıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/4705430795"
+      },
+      "sources": [
+        "Turna",
+        "biletbayi",
+        "enuygun",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "32-hacibenlioglu-kebap",
+      "name": "Hacıbenlioğlu Kebap Helva ve Pide Salonu",
+      "district": "Merkez",
+      "address": "Kutlubey Mahallesi, Hasan Fehmi Caddesi No:4",
+      "lat": 37.7633716,
+      "lon": 30.5558317,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Kebabın yanında kabune, ardından tahin helvası yenir.",
+      "foods": [
+        "32-isparta-firin-kebabi",
+        "32-isparta-kabune-pilavi"
+      ],
+      "why": "Kent merkezindeki eski kebapçılardan. Turna fırın kebabı, biletbayi kebap, kabune pilavı ve tahin helvasıyla anıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/12844181839"
+      },
+      "sources": [
+        "Turna",
+        "biletbayi",
+        "enuygun",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "32-acibadem-firin-kebap",
+      "name": "Acıbadem Fırın Kebap",
+      "district": "Merkez",
+      "address": "153. Cadde No:2/1",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Hem fırın hem kebapçı; etli ekmek ve bamya çorbası da çıkar.",
+      "foods": [
+        "32-isparta-firin-kebabi"
+      ],
+      "why": "Fırın olarak da çalışan kebapçı. biletbayi ve enuygun fırın kebabıyla anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "biletbayi",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "32-gundogan-pastanesi",
+      "name": "Gündoğan Pastanesi",
+      "district": "Yalvaç",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "yazili",
+      "hook": "Kesmikli Yalvaç güllacının tadılabileceği ilçe pastanesi.",
+      "foods": [
+        "32-yalvac-gullaci"
+      ],
+      "why": "Yalvaç'ta bir pastane. Turna ve enuygun Yalvaç güllacı için adını veriyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Turna",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "32-melodi-restaurant",
+      "name": "Melodi Restaurant",
+      "district": "Eğirdir",
+      "address": "Yeşilada",
+      "lat": 37.8821505,
+      "lon": 30.8693886,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "yazili",
+      "hook": "Yeşilada'nın ucunda, suyun kıyısında ızgara balık yenir.",
+      "foods": [],
+      "why": "Eğirdir'de göle uzanan yarımadada, su kıyısında bir balık lokantası. İki gezi rehberi yerini veriyor, biri ızgara balığını anıyor; enuygun sazan dolması için adını yazıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/3754019247"
+      },
+      "sources": [
+        "Turkey Travel Planner",
+        "Turkey Photo Guide",
+        "enuygun",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "32-gozde-balik-evi",
+      "name": "Gözde Balık Evi",
+      "district": "Merkez",
+      "address": "Kutlubey Mahallesi, Atatürk Caddesi No:2",
+      "lat": 37.7668098,
+      "lon": 30.5547935,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "yazili",
+      "hook": "Balık ızgara, buğulama ya da ekmek arası; tatlısı fırında helva.",
+      "foods": [],
+      "why": "Kent merkezinde hem balıkçı hem lokanta. biletbayi hamsi, levrek ve fırında helvayla, enuygun sazan dolmasıyla anıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/14486031765"
+      },
+      "sources": [
+        "biletbayi",
+        "enuygun",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "32-yasar-ustanin-yeri",
+      "name": "Yaşar Usta'nın Yeri",
+      "district": "Merkez",
+      "address": "Sanayi Mahallesi, Yeni Sanayi Sitesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Sanayide kuzu dürüm ve et sarma; tatlısı kaymaklı kadayıf.",
+      "foods": [],
+      "why": "Yeni Sanayi Sitesi'nde et ağırlıklı bir lokanta. yemek.com et ve yöre yemekleriyle, biletbayi kuzu dürüm ve et sarmayla, enuygun kabune pilavıyla anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com",
+        "biletbayi",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "32-bizim-sehir-lokantasi",
+      "name": "Bizim Şehir Lokantası",
+      "district": "Merkez",
+      "address": "Pirimehmet Mahallesi, 1008. Sokak No:15",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Günlük tencere yemeği, sulu yemek ve zeytinyağlı bulunur.",
+      "foods": [],
+      "why": "Kent merkezinde bir esnaf lokantası. yemek.com günlük tencere yemekleri ve zeytinyağlılarla, enuygun banakla anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "32-uysal-aile-lokantasi",
+      "name": "Uysal Aile Lokantası",
+      "district": "Merkez",
+      "address": "Zafer Caddesi, 1757. Sokak",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Sac kavurma, musakka ve ciğer; üstüne kaymaklı kadayıf.",
+      "foods": [],
+      "why": "Kent merkezinde pide, ızgara ve ev yemeği yapan esnaf lokantası. biletbayi sac kavurma ve musakkayla, enuygun kabune pilavıyla anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "biletbayi",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "32-corbana",
+      "name": "Çorbana",
+      "district": "Merkez",
+      "address": "Kutlubey Mahallesi, 1009. Sokak",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "corba",
+      "basis": "yazili",
+      "hook": "Kelle paça çorbasının ardından dondurmalı irmik tatlısı.",
+      "foods": [],
+      "why": "Kent merkezinde kebap ve ızgara da yapan çorbacı. biletbayi kelle paça çorbasıyla, enuygun banakla anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "biletbayi",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "32-yoruk-turkmen-evi",
+      "name": "Yörük Türkmen Evi",
+      "district": "Merkez",
+      "address": "Turan Mahallesi, 122. Cadde No:158",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "yazili",
+      "hook": "Bahçede pişi ve gözlemeyle yöre kahvaltısı.",
+      "foods": [],
+      "why": "Kent merkezinde bahçeli bir kahvaltı yeri. biletbayi pişi, gözleme ve yöresel kahvaltısıyla, enuygun kiraz reçeliyle anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "biletbayi",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "32-tasoglu-baklavalari",
+      "name": "Taşoğlu Baklavaları",
+      "district": "Merkez",
+      "address": "Bahçelievler Mahallesi, Medine Caddesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "yazili",
+      "hook": "Baklavanın yanında beyran, lahmacun ve kebap da bulunur.",
+      "foods": [],
+      "why": "Kentte Antep usulü baklava, kebap ve lahmacun yapan bir işletme. biletbayi baklava ve beyranıyla, enuygun samsa tatlısıyla anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "biletbayi",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "32-burc-firin",
+      "name": "Burç Fırın",
+      "district": "Merkez",
+      "address": "Modern Evler Mahallesi, Şehit Astsubay Yaşar Topçu Caddesi No:127",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "firin",
+      "basis": "yazili",
+      "hook": "Kulak böreğiyle ve serpme kahvaltısıyla anılan fırın.",
+      "foods": [],
+      "why": "Yerel bir pastane geleneğinden gelen, oturup yenebilen fırın. biletbayi serpme kahvaltı ve pastalarıyla, enuygun kulak böreğiyle anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "biletbayi",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
     }
   ],
   "buys": [

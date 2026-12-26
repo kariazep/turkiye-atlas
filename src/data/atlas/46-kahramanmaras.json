@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 46,
-  "updatedOn": "2026-12-25",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Dövme dondurması, tarhanası, kırmızı biberi ve Germanicia mozaikleriyle bilinir.",
   "intro": "Kahramanmaraş'ın 2023 depremlerinde hasar gören Ulu Camii ve kalesi onarılıp 2026'da yeniden açıldı. Arkeoloji müzesinde fil fosilleri ve Germanicia mozaikleri görülür; mozaiklerin yerinde korunduğu alan ise kapalı görünüyor. Kuzeyde Menzelet Baraj Gölü ve cam terası, Ahır Dağı'nda kayak merkezi vardır. Çarşıda yemeni ustaları ve ahşap oyma atölyeleri çalışır. Sofrada tarhana, kelle paça ve eli böğründe öne çıkar; ekşisi sumaktan, acısı Maraş biberinden gelir.",
@@ -417,7 +417,7 @@
         {
           "name": "Alfi Çörek Dünyası",
           "kind": "uretici",
-          "note": "Eylül 2026 haberine göre 25 çeşit yapar; satış için önceden sorulmalı."
+          "note": "Eylül 2026 haberine göre 25 çeşit yapar."
         }
       ],
       "howToFind": "Kentteki fırın ve pastanelerde bulunur.",
@@ -462,7 +462,7 @@
         "area": "Kahramanmaraş ili.",
         "group": "Yemekler ve çorbalar"
       },
-      "howToFind": "Eylül 2026 tarihli bir haber Hacı Milcan Et Lokantası'nda sunulduğunu yazar; gitmeden sorulmalı.",
+      "howToFind": "Eylül 2026 tarihli bir haber Hacı Milcan Et Lokantası'nda sunulduğunu yazar.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Kahramanmaraş Büyükşehir Belediyesi (coğrafi işaretli ürünler bülteni, 2026)",
@@ -744,31 +744,38 @@
     {
       "id": "46-haci-milcan-et-lokantasi",
       "name": "Hacı Milcan Et Lokantası",
-      "district": "Şehir merkezi (ilçe doğrulanmadı)",
-      "address": "",
+      "district": "Dulkadiroğlu",
+      "address": "Bahçelievler Mahallesi, Hoca Ahmet Yesevi Bulvarı No:7/A",
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "founded": 1926,
       "hook": "Menüsünde 72 çeşit vardır; kuzu etinde ağır baharat kullanılmaz.",
       "foods": [
         "46-maras-eli-bogrunde"
       ],
-      "why": "Yüz yılı aşkın, üçüncü kuşağın işlettiği et lokantası; eli böğründe, patlıcan kebabı ve yoğurtlu kebap için öneriliyor. Eylül 2026 Kültür Yolu Festivali'nin 52 lezzet noktası arasında anıldı. Gitmeden bakılmalı.",
+      "why": "Yüz yıllık, üçüncü kuşağın işlettiği et lokantası; eli böğründe, patlıcan kebabı ve yoğurtlu kebap için öneriliyor. Eylül 2026 Kültür Yolu Festivali'nin 52 lezzet noktası arasında anıldı.",
       "sources": [
         "Hibya Haber Ajansı (AA haberi)",
         "Turizm Günlüğü",
-        "Yolcu360 (2026)"
+        "Yolcu360 (2026)",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi"
       ],
-      "verifiedOn": "2026-12-25"
+      "verifiedOn": "2026-12-27"
     },
     {
       "id": "46-yasar-pastanesi",
       "name": "Yaşar Pastanesi",
-      "district": "Şehir merkezi (ilçe doğrulanmadı)",
+      "district": "Dulkadiroğlu",
       "address": "",
       "lat": null,
       "lon": null,
       "role": "satis",
+      "kind": "tatli",
+      "basis": "secki",
       "hook": "Deprem sonrasında bir süre konteynerde satış yapan pastane, dövme dondurmasıyla anılır.",
       "foods": [
         "46-maras-dondurmasi"
@@ -777,9 +784,378 @@
       "sources": [
         "Maraş Kimlik",
         "Yolcu360 (2026)",
-        "Pegasus şehir rehberi (ne alınır)"
+        "Pegasus şehir rehberi (ne alınır)",
+        "İncili Gastronomi Rehberi"
       ],
-      "verifiedOn": "2026-12-25"
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "46-vatan-paca",
+      "name": "Meşhur Vatan Paça Döner",
+      "district": "Onikişubat",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "corba",
+      "basis": "secki",
+      "founded": 1945,
+      "hook": "1945'ten beri paça kaynatır; yanında döner de pişer.",
+      "foods": [
+        "46-maras-kelle-pacasi"
+      ],
+      "why": "Maraş usulü kelle paça ve döner sunan lokanta. İstiklal'in Eylül 2026 yazısı burayı paçasıyla anlatıyor. İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "İstiklal"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "46-fidan-paca",
+      "name": "Fidan Paça Hacı Usta",
+      "district": "Onikişubat",
+      "address": "Yamaçtepe Mahallesi, Turgut Özal Bulvarı",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "corba",
+      "basis": "secki",
+      "hook": "Turgut Özal Bulvarı'nda kelle paça içilen bir paçacı.",
+      "foods": [
+        "46-maras-kelle-pacasi"
+      ],
+      "why": "Yamaçtepe'deki paça salonu; Milliyiyici'nin 2019 videosunda da Maraş paçasıyla geçiyor. Bakanlığın Lezzet Noktaları listesinde ve İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "YouTube: Milliyiyici"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "46-tarihi-osman-usta-pacaci",
+      "name": "Tarihi Osman Usta (Paçacı)",
+      "district": "Dulkadiroğlu",
+      "address": "Gazi Paşa Mahallesi, Işık Caddesi No:25/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "corba",
+      "basis": "secki",
+      "hook": "Çocuk Bahçesi'nin karşısında bir paçacı.",
+      "foods": [
+        "46-maras-kelle-pacasi"
+      ],
+      "why": "Gazi Paşa Mahallesi'nde, Işık Caddesi'ndeki paça salonu. Bakanlığın Lezzet Noktaları listesinde ve İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "46-kardesler-paca",
+      "name": "Kardeşler Paça",
+      "district": "Dulkadiroğlu",
+      "address": "Kurtuluş Mahallesi, 42015. Sokak No:3/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "corba",
+      "basis": "secki",
+      "hook": "Ulu Cami'nin altında, paça içilebilecek bir yer.",
+      "foods": [
+        "46-maras-kelle-pacasi"
+      ],
+      "why": "Kurtuluş Mahallesi'ndeki paçacı, Tarihi Kardeşler Lokantası adıyla da biliniyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "46-fahri-usta-paca-corba",
+      "name": "Fahri Usta Paça Çorba",
+      "district": "Onikişubat",
+      "address": "Şehit Abdullah Çavuş Mahallesi, 66012. Sokak, Önder Sitesi No:4/E",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "corba",
+      "basis": "secki",
+      "hook": "Şehit Abdullah Çavuş Mahallesi'nde paça ve çorba salonu.",
+      "foods": [
+        "46-maras-kelle-pacasi"
+      ],
+      "why": "Önder Sitesi'nde bir paça ve çorba salonu. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "46-alfi-corek-dunyasi",
+      "name": "Alfi Çörek Dünyası",
+      "district": "Dulkadiroğlu",
+      "address": "Trabzon Bulvarı, Sürmeli Pasajı No:32/B",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "firin",
+      "basis": "secki",
+      "hook": "Maraş çöreğinin 25 çeşidi bir arada bulunur.",
+      "foods": [
+        "46-maras-coregi"
+      ],
+      "why": "Trabzon Bulvarı'ndaki çörekçi; Eylül 2026 tarihli ajans haberi çörek üretiminin 1998'de başladığını yazıyor. Bakanlığın Lezzet Noktaları listesinde ve İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "Hibya Haber Ajansı (AA haberi)"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "46-tatsam-corek",
+      "name": "Tatsam Çörek",
+      "district": "Dulkadiroğlu",
+      "address": "Kurtuluş Mahallesi, Bezirgan Çarşısı No:76",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "firin",
+      "basis": "secki",
+      "hook": "Bezirgan Çarşısı'nda çörek satan bir dükkân.",
+      "foods": [
+        "46-maras-coregi"
+      ],
+      "why": "Kurtuluş Mahallesi'ndeki çörekçi; İncili Gastronomi Rehberi'nin 2027 seçkisinde “Tatsam Çörekleri Yılmaz Usta 1969” adıyla yer alıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "46-tatlipark-dondurma",
+      "name": "Tatlıpark Dondurma",
+      "district": "Onikişubat",
+      "address": "İstiklal Mahallesi, Prof. Dr. Necmettin Erbakan Bulvarı No:2",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Necmettin Erbakan Bulvarı üzerinde bir dondurmacı.",
+      "foods": [
+        "46-maras-dondurmasi"
+      ],
+      "why": "İstiklal Mahallesi'nde, Necmettin Erbakan Bulvarı'ndaki dondurmacı; listede “Tatlıpark Dondurma Binevler” adıyla geçiyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "46-sairler-tepesi",
+      "name": "Şairler Tepesi",
+      "district": "Onikişubat",
+      "address": "Çamlık",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Belediyenin işlettiği, kente yukarıdan bakan sofrada eli böğründe yenir.",
+      "foods": [
+        "46-maras-eli-bogrunde"
+      ],
+      "why": "Büyükşehir Belediyesi'nin yöresel mutfak sunan lokantası; Şubat 2026 tarihli bir haber burada pişen eli böğründeyi anlatıyor. Bakanlığın Lezzet Noktaları listesinde ve İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "Habertürk",
+        "Kahramanmaraş Büyükşehir Belediyesi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "46-katiphan-maraj",
+      "name": "Katiphan Mar'aj",
+      "district": "Dulkadiroğlu",
+      "address": "Kuruluş Mahallesi, 42015. Sokak No:73",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Ekşili aya sulusu, sömelek köfte ve kuzu mumbar sunulur.",
+      "foods": [],
+      "why": "Kuruluş Mahallesi'ndeki yöresel sofra; Eylül 2026 tarihli ajans haberi çullama tatlısını da anıyor. Bakanlığın Lezzet Noktaları listesinde ve İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "Hibya Haber Ajansı (AA haberi)"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "46-kucuk-ev",
+      "name": "Küçük Ev",
+      "district": "Onikişubat",
+      "address": "Boğaziçi Mahallesi, Bahçeci Hoca Bulvarı No:37/C",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Tekerek şubesi, Bahçeci Hoca Bulvarı üzerinde bir et lokantası.",
+      "foods": [],
+      "why": "Pegasus şehir rehberinin geleneksel Kahramanmaraş mutfağı için andığı et lokantası; listedeki adres Tekerek şubesinin. Bakanlığın Lezzet Noktaları listesinde ve İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "Pegasus şehir rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "46-alaybeyoglu-1972",
+      "name": "Alaybeyoğlu 1972",
+      "district": "Onikişubat",
+      "address": "Cumhuriyet Mahallesi, Prof. Dr. Necmettin Erbakan Bulvarı No:80",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Yöresel yemeklerin yanında başka mutfaklardan tabaklar da var.",
+      "foods": [],
+      "why": "Necmettin Erbakan Bulvarı'ndaki lokanta; rehber mutfağını yöresel ve uluslararası diye tanımlıyor. Bakanlığın Lezzet Noktaları listesinde ve İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "46-turac-ocakbasi",
+      "name": "Turaç Ocakbaşı",
+      "district": "Onikişubat",
+      "address": "Dumlupınar Mahallesi, Sait Zarifoğlu Bulvarı No:101",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Sait Zarifoğlu Bulvarı'nda ocakbaşında et yenir.",
+      "foods": [],
+      "why": "Dumlupınar'daki ocakbaşı; rehberde Turaç Et Lokantası adıyla geçiyor. Bakanlığın Lezzet Noktaları listesinde ve İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "46-menekse-paca",
+      "name": "Menekşe Paça",
+      "district": "Onikişubat",
+      "address": "Serintepe Mahallesi, Mağralı Ökkeş Caddesi No:50",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "corba",
+      "basis": "secki",
+      "hook": "Kelle paça ve ayak paça; çıtır tarhana kelle, fıstık, badem ve cevizle gelir.",
+      "foods": [
+        "46-maras-kelle-pacasi"
+      ],
+      "why": "Serintepe'deki paça salonu. Gurman Atlas kelle ve ayak paçasıyla, Pegasus şehir rehberi kelle paçasıyla anıyor; Milliyiyici'nin 2023 videosunda da geçiyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Gurman Atlas",
+        "Pegasus şehir rehberi",
+        "YouTube: Milliyiyici"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "46-ugrak-pastanesi",
+      "name": "Uğrak Pastanesi",
+      "district": "Onikişubat",
+      "address": "Şehit Evliya Mahallesi, Uzunoluk Caddesi No:60",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Uzunoluk Caddesi'nde tatlı ve dondurma.",
+      "foods": [
+        "46-maras-dondurmasi"
+      ],
+      "why": "Şehit Evliya Mahallesi'ndeki pastane; İncili Gastronomi Rehberi'nin 2027 ekinde tatlı ve dondurmasıyla yer alıyor. Bakanlığın Lezzet Noktaları listesinde de var.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "46-gumushan-restoran",
+      "name": "Gümüşhan Restoran",
+      "district": "Onikişubat",
+      "address": "Yamaçtepe Mahallesi, Doktor Mustafa Bey Caddesi No:1",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Baro binasının altında geleneksel Anadolu yemekleri.",
+      "foods": [],
+      "why": "Yamaçtepe'deki lokanta; Pegasus şehir rehberi geleneksel Anadolu mutfağı için adını veriyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Pegasus şehir rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "46-sarachane-guler-firini",
+      "name": "Saraçhane Güler Fırını",
+      "district": "Dulkadiroğlu",
+      "address": "Kurtuluş Mahallesi, Kuyumcular Çarşısı No:13",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "firin",
+      "basis": "secki",
+      "hook": "Kuyumcular Çarşısı'nın içinde bir fırın.",
+      "foods": [],
+      "why": "Kurtuluş Mahallesi'nde, Kuyumcular Çarşısı'ndaki fırın. Bakanlığın Lezzet Noktaları listesinde yer alıyor; liste ne pişirdiğini yazmıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "46-kebapci-bahattin-usta",
+      "name": "Kebapçı Bahattin Usta",
+      "district": "Onikişubat",
+      "address": "Mağralı Mahallesi, Mağralı Ökkeş Caddesi No:15/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Mağralı'da, eski adı Neşe Kebap Evi olan kebapçı.",
+      "foods": [],
+      "why": "Mağralı Ökkeş Caddesi'ndeki kebapçı. Bakanlığın Lezzet Noktaları listesinde, eski adı Neşe Kebap Evi diye belirtilerek yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-27"
     }
   ],
   "buys": [

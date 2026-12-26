@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 1,
-  "updatedOn": "2026-12-25",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Zırhla kıyılan kebabı, sabah ciğeri, Taşköprü'sü ve Varda Köprüsü'yle bilinir.",
   "intro": "Adana, Seyhan Nehri kıyısında bir kenttir. Kent merkezinde Sabancı Merkez Camii, Büyük Saat Kulesi ve Roma döneminden kalan Taşköprü vardır. Karaisalı'da demiryolu Varda Köprüsü'yle vadiyi aşar, Kapıkaya Kanyonu'nda tırmanılır; ovada Yılankale, Kozan'da Anavarza Antik Kenti gezilir. Sofrada zırhla kıyılan kebap, sabah yenen ciğer, gece yenen şırdan ve şalgam vardır; yazın bici bici yenir, kışın Kozan portakalı toplanır.",
@@ -816,12 +816,14 @@
       "lat": 36.99599,
       "lon": 35.33114,
       "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
       "hook": "Kuzu ciğer şişi nar ekşili soğan ve şalgamla gelir; kahvaltıda önerilir.",
       "foods": [
         "1-adana-ciger-kebabi",
         "1-adana-salgami"
       ],
-      "why": "Sabah ciğeri için öne çıkan kent merkezindeki ciğerci; ciğer her sabah taze hazırlanır, yanında şalgam verilir, Adana kebabı ve kuzu şiş de pişirilir. Yemek rehberlerinde adresiyle yer alıyor. Gitmeden bakılmalı.",
+      "why": "Sabah ciğeri için öne çıkan kent merkezindeki ciğerci; ciğer her sabah taze hazırlanır, yanında şalgam verilir, Adana kebabı ve kuzu şiş de pişirilir. Yemek rehberlerinde adresiyle yer alıyor.",
       "ids": {
         "osm": "node/7083752987"
       },
@@ -830,30 +832,34 @@
         "Oggusto",
         "OpenStreetMap",
         "YouTube: Ayaküstü Lezzetler",
-        "beingturkish.com"
+        "beingturkish.com",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
       ],
-      "verifiedOn": "2026-12-25"
+      "verifiedOn": "2026-12-27"
     },
     {
       "id": "1-kebapci-mesut",
       "name": "Kebapçı Mesut",
       "district": "Seyhan",
-      "address": "Kocavezir Mahallesi, Karacaoğlan Caddesi",
+      "address": "Kocavezir Mahallesi, Karacaoğlan Caddesi No:49",
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
       "hook": "Eti zırhla kıyılan klasik kebap için gidilir.",
       "foods": [
         "1-adana-kebabi"
       ],
-      "why": "Kocavezir Mahallesi'ndeki, 1921'den beri açık olduğu yazılan kebapçı; eti zırhla kıyarak klasik Adana kebabı yapar, beyti ve külbastı da pişirir. Aralık 2025 tarihli bir rehberde yer alıyor. Gitmeden bakılmalı.",
+      "why": "Kocavezir Mahallesi'ndeki, 1921'den beri açık olduğu yazılan kebapçı; eti zırhla kıyarak klasik Adana kebabı yapar, beyti ve külbastı da pişirir. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
       "sources": [
         "yemek.com",
         "Oggusto",
         "yolcu360 blog",
-        "enuygun"
+        "enuygun",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
       ],
-      "verifiedOn": "2026-12-25"
+      "verifiedOn": "2026-12-27"
     },
     {
       "id": "1-sirdanci-bedo",
@@ -863,18 +869,859 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "corba",
+      "basis": "secki",
       "hook": "Gece 04.00'e kadar açık olduğu yazılır; çorba da bulunur.",
       "foods": [
         "1-adana-sirdan"
       ],
-      "why": "Karacaoğlan Caddesi üzerindeki şırdancı, dört ayrı rehberde şırdanı için anılıyor; mumbar dolması da yapar. Gitmeden bakılmalı.",
+      "why": "Karacaoğlan Caddesi üzerindeki şırdancı, dört ayrı rehberde şırdanı için anılıyor; mumbar dolması da yapar.",
       "sources": [
         "yolcu360 blog",
         "Oggusto",
         "enuygun",
-        "Gurmex"
+        "Gurmex",
+        "İncili Gastronomi Rehberi"
       ],
-      "verifiedOn": "2026-12-25"
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "1-onbasilar-kebap",
+      "name": "Onbaşılar Kebap",
+      "district": "Çukurova",
+      "address": "Karslılar Mahallesi, 82046. Sokak No:24/A (Park Zirve)",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "founded": 1904,
+      "hook": "Baraj gölüne bakan salonda Adana kebabının yanında pirzola ve lahmacun da var.",
+      "foods": [
+        "1-adana-kebabi"
+      ],
+      "why": "Karslılar Mahallesi'ndeki göl manzaralı kebapçı; öyküsünü 1904'te başlatıyor. Adana kebabı, kuşbaşı şiş ve lahmacunla anılıyor. Lezzet Noktaları listesinde, MICHELIN, Gault&Millau ve İncili rehberlerinin 2027 seçkilerinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "MICHELIN Rehberi",
+        "Gault&Millau Türkiye",
+        "Oggusto",
+        "yolcu360 blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "1-istah-kebap",
+      "name": "Tarihi İştah Kebap Salonu",
+      "district": "Seyhan",
+      "address": "Alidede Mahallesi, 29001. Sokak No:15/A",
+      "lat": 36.9849607,
+      "lon": 35.3265881,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Adana kebabına evde yapılan şalgam eşlik ediyor.",
+      "foods": [
+        "1-adana-kebabi",
+        "1-adana-salgami"
+      ],
+      "why": "Yağ Camii yakınındaki çarşı kebapçısı; Adana kebabı ve kendi yaptığı şalgamla anılıyor. Lezzet Noktaları listesinde, MICHELIN ve İncili rehberlerinin 2027 seçkilerinde yer alıyor; Atakan & Cemile'nin Temmuz 2026 videosunda da geçiyor.",
+      "ids": {
+        "osm": "node/10310258409"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "MICHELIN Rehberi",
+        "YouTube: Atakan & Cemile",
+        "YouTube: Ayaküstü Lezzetler",
+        "yemek.com",
+        "Oggusto",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "1-onur-kebap-sevket-usta",
+      "name": "Onur Kebap Şevket Usta",
+      "district": "Seyhan",
+      "address": "Cemalpaşa Mahallesi, Cevat Yurdakul Caddesi, Kardeşler Apartmanı",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "founded": 1990,
+      "hook": "Adana kebabından Ali Nazik'e, sac tavadan kaymaklı tel kadayıfa uzanan bir sofra.",
+      "foods": [
+        "1-adana-kebabi"
+      ],
+      "why": "Cemalpaşa'da, 1990'dan beri çalıştığı yazılan kebapçı; Adana kebabı, külbastı, lahmacun ve et tavayla anılıyor. Bakanlığın Lezzet Noktaları listesinde ve İncili rehberinin 2027 seçkisinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "Oggusto"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "1-cik-cik-ali",
+      "name": "Kebapçı Cik Cik Ali",
+      "district": "Seyhan",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Satırla kıyılan et, mantar salatası ve sumaklı soğanla geliyor.",
+      "foods": [
+        "1-adana-kebabi"
+      ],
+      "why": "Seyhan'ın merkezindeki kebapçı; Adana kebabı ve satır kıymasıyla anılıyor, bir rehber lahmacununu öneriyor. İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor. Kaynaklar farklı adresler veriyor; gitmeden sorulmalı.",
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "Pegasus blog",
+        "yemek.com",
+        "yolcu360 blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "1-birbicer-kebap",
+      "name": "Birbiçer Kebap",
+      "district": "Seyhan",
+      "address": "Hanedan Mahallesi, Bakımyurdu Caddesi No:43/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Sabah ciğerinin de yendiği salonda Adana kebabı da pişiyor.",
+      "foods": [
+        "1-adana-ciger-kebabi",
+        "1-adana-kebabi"
+      ],
+      "why": "Bakımyurdu Caddesi'ndeki salon ciğer kebabı, Adana kebabı ve mezeleriyle anılıyor; ciğeri kahvaltıda da yeniyor. Bakanlığın Lezzet Noktaları listesinde “Birbiçer Ciğer” adıyla, İncili rehberinin 2027 seçkisinde “Birbiçer Kebap” adıyla yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "yemek.com",
+        "yolcu360 blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "1-eyvan-kebap",
+      "name": "Eyvan Kebap",
+      "district": "Çukurova",
+      "address": "Turgut Özal Bulvarı No:146",
+      "lat": 37.0421511,
+      "lon": 35.3140315,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Kebaptan önce muhammaralı mezeler, sonrasında künefe var.",
+      "foods": [
+        "1-adana-kebabi"
+      ],
+      "why": "Turgut Özal Bulvarı'ndaki kebapçı; Adana kebabı, mezeleri ve künefesiyle anılıyor, bir rehber muhammarasını ayrıca öneriyor. İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "ids": {
+        "osm": "node/11422509468"
+      },
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "enuygun",
+        "yemek.com",
+        "yolcu360 blog",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "1-cigerci-memet-usta",
+      "name": "Ciğerci Memet Usta",
+      "district": "Seyhan",
+      "address": "Sarıyakup Mahallesi, 23002. Sokak No:5",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Büyüksaat'in yanı başında ciğer ve soslu sakatat tabağı.",
+      "foods": [
+        "1-adana-ciger-kebabi"
+      ],
+      "why": "Tarihi Büyüksaat'in yanındaki ciğerci; ciğeri ve soslu sakatat tabağıyla anılıyor. Lezzet Noktaları listesinde (“Ciğerci Mehmet Usta” yazımıyla), MICHELIN ve İncili rehberlerinin 2027 seçkilerinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "MICHELIN Rehberi",
+        "Oggusto"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "1-cigerci-ulas",
+      "name": "Ciğerci Ulaş",
+      "district": "Çukurova",
+      "address": "Güzelyalı Mahallesi, Turgut Özal Bulvarı, Akçeli 1 Apartmanı No:74",
+      "lat": 37.0460945,
+      "lon": 35.3065884,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Ciğeri kahvaltıda da öneriliyor; yanında mezeler gelir.",
+      "foods": [
+        "1-adana-ciger-kebabi"
+      ],
+      "why": "Turgut Özal Bulvarı'ndaki ciğerci; ciğeri ve kebaplarıyla anılıyor, kahvaltıda ciğer için de öneriliyor. Bakanlığın Lezzet Noktaları listesinde ve İncili rehberinin 2027 seçkisinde yer alıyor.",
+      "ids": {
+        "osm": "node/6342899916"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "yemek.com",
+        "Pegasus blog",
+        "enuygun",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "1-cigerci-kel-mahmut",
+      "name": "Ciğerci Kel Mahmut",
+      "district": "Yüreğir",
+      "address": "Cumhuriyet Mahallesi, 763. Sokak No:37",
+      "lat": 36.9847506,
+      "lon": 35.3386395,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Sabahın erken saatinde açılan ocakta kahvaltılık ciğer.",
+      "foods": [
+        "1-adana-ciger-kebabi"
+      ],
+      "why": "Cumhuriyet Mahallesi'nde sabah ciğeriyle anılan dükkân; Seyhan'daki Ciğerci Mahmut'tan ayrı bir işletme. İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor, Atakan & Cemile'nin Temmuz 2026 videosunda geçiyor.",
+      "ids": {
+        "osm": "node/10310262009"
+      },
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "YouTube: Atakan & Cemile",
+        "YouTube: Ayaküstü Lezzetler",
+        "yemek.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "1-baba-onbasilar-ciger",
+      "name": "Baba Onbaşılar Ciğer",
+      "district": "Çukurova",
+      "address": "Toros Mahallesi, 78195. Sokak (Adana Lezzetleri Çarşısı)",
+      "lat": 37.047573,
+      "lon": 35.29071,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Ciğer, yanında sofraya dizilen ikramlarla geliyor.",
+      "foods": [
+        "1-adana-ciger-kebabi"
+      ],
+      "why": "Turgut Özal Bulvarı üzerindeki Adana Lezzetleri Çarşısı'nda, ciğeri ve yanındaki ikramlarla anılan dükkân. Bakanlığın Lezzet Noktaları listesinde ve İncili rehberinin 2027 seçkisinde yer alıyor.",
+      "ids": {
+        "osm": "node/11556490940"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "yemek.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "1-kaburgaci-yasar-usta",
+      "name": "Kaburgacı Yaşar Usta",
+      "district": "Yüreğir",
+      "address": "Yavuzlar Mahallesi, 4070. Sokak No:27",
+      "lat": 36.9950554,
+      "lon": 35.3455663,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Kömürde kaburga ve kaburga etinden çekilen kıyma için gidiliyor.",
+      "foods": [],
+      "why": "Yavuzlar Mahallesi'ndeki kebapçı kömürde kaburga, kaburga kıyması ve salatalarla anılıyor. Bakanlığın Lezzet Noktaları listesinde ve İncili rehberinin 2027 seçkisinde yer alıyor.",
+      "ids": {
+        "osm": "node/4984774421"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "Pegasus blog",
+        "yemek.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "1-apranti-kebap",
+      "name": "Apranti Kebap Salonu",
+      "district": "Yüreğir",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "İçli köfte burada ızgarada pişiyor.",
+      "foods": [
+        "1-adana-icli-kofte"
+      ],
+      "why": "Yüreğir'de ızgara içli köftesiyle anılan kebap salonu. İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor, İlker Ayrık'ın Eylül 2026 videosunda geçiyor.",
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "YouTube: İlker Ayrık",
+        "YouTube: Ayaküstü Lezzetler",
+        "YouTube: Milliyiyici"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "1-kifidis-buyuksaat-kebapcisi",
+      "name": "Kifidis Büyüksaat Kebapçısı",
+      "district": "Seyhan",
+      "address": "Gürselpaşa Mahallesi, 75545. Sokak No:12/1H (Öğretmenler Bulvarı)",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Adını Büyüksaat'ten alsa da listedeki adresi Öğretmenler Bulvarı'nda.",
+      "foods": [],
+      "why": "Gürselpaşa Mahallesi'ndeki kebapçı. Lezzet Noktaları listesinde, MICHELIN ve İncili rehberlerinin 2027 seçkilerinde yer alıyor; kaynaklar kebabının türünü ayrıca yazmıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "MICHELIN Rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "1-oz-adana-patlican-kebap",
+      "name": "Öz Adana Patlıcan Kebap Salonu",
+      "district": "Yüreğir",
+      "address": "Özgür Mahallesi, 2351. Sokak No:15",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Tabelasında patlıcan kebabını taşıyan bir salon.",
+      "foods": [],
+      "why": "Yüreğir'in Özgür Mahallesi'nde, adını patlıcan kebabından alan kebap salonu. Bakanlığın Lezzet Noktaları listesinde ve İncili rehberinin 2027 seçkisinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "1-eski-dostlar-kebap",
+      "name": "Eski Dostlar Kebap",
+      "district": "Seyhan",
+      "address": "Kurtuluş Mahallesi, Ramazanoğlu Caddesi, Cem Apartmanı No:20/G",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Kebaptan önce baharatlı kıymayla doldurulmuş içli köfte geliyor.",
+      "foods": [
+        "1-adana-icli-kofte"
+      ],
+      "why": "Kurtuluş Mahallesi'ndeki kebapçı; kebaptan önce servis edilen içli köftesiyle anılıyor. İncili Gastronomi Rehberi'nin 2027 seçkisinde “Eski Dostlar” adıyla yer alıyor.",
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "1-sirdanci-kemal",
+      "name": "Şırdancı Kemal",
+      "district": "Seyhan",
+      "address": "Kocavezir Mahallesi, Karacaoğlan Caddesi No:20",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "corba",
+      "basis": "secki",
+      "hook": "Gece sakatatçısında şırdan ve mumbarın yanında haşlama içli köfte de var.",
+      "foods": [
+        "1-adana-sirdan",
+        "1-adana-icli-kofte"
+      ],
+      "why": "Karacaoğlan Caddesi'nde şırdan, mumbar ve haşlama içli köfte veren gece mekânı. Bakanlığın Lezzet Noktaları listesinde ve İncili rehberinin 2027 ekinde yer alıyor, İlker Ayrık'ın Eylül 2026 videosunda geçiyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "YouTube: İlker Ayrık",
+        "YouTube: Ayaküstü Lezzetler",
+        "yemek.com",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "1-sirdanci-emin",
+      "name": "Şırdancı Emin",
+      "district": "Seyhan",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "corba",
+      "basis": "secki",
+      "hook": "Şırdanın yanında mumbar dolması da yapılıyor.",
+      "foods": [
+        "1-adana-sirdan"
+      ],
+      "why": "Seyhan'daki şırdancı, şırdan ve mumbar dolması için anılıyor. İncili Gastronomi Rehberi'nin 2027 “lezzet noktaları” ekinde yer alıyor.",
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "1-tatlici-gonul-kardesler",
+      "name": "Tatlıcı Gönül Kardeşler",
+      "district": "Seyhan",
+      "address": "Tepebağ Mahallesi, Kuruköprü Sokak No:25",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Taş kadayıf, karakuş ve bici bici aynı tezgâhta; sarı burma da çıkıyor.",
+      "foods": [
+        "1-adana-bici-bici",
+        "1-adana-tas-kadayifi",
+        "1-adana-karakus-tatlisi"
+      ],
+      "why": "Tepebağ'daki tatlıcı; taş kadayıfı, karakuş ve bici biciyle anılıyor, Çakmak Caddesi'nde ve baraj gölü kıyısında şubeleri de yazılıyor. Bakanlığın Lezzet Noktaları listesinde ve İncili rehberinin 2027 ekinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "Oggusto",
+        "enuygun",
+        "yolcu360 blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "1-agacalti-tatlicisi",
+      "name": "Ağaçaltı Tatlıcısı",
+      "district": "Yüreğir",
+      "address": "Akdeniz Mahallesi, Karataş Bulvarı No:303/B",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Halka tatlısı ve sarı burmasıyla bilinen eski bir tatlıcı.",
+      "foods": [],
+      "why": "Karataş Bulvarı'ndaki tatlıcı halka tatlısı ve sarı burmasıyla anılıyor. Bakanlığın Lezzet Noktaları listesinde ve İncili rehberinin 2027 ekinde yer alıyor. Aynı adla Kuruköprü adresi veren bir rehber de var.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "yemek.com",
+        "Oggusto",
+        "yolcu360 blog",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "1-tatlici-kose",
+      "name": "Tatlıcı Köse",
+      "district": "Çukurova",
+      "address": "Yurt Mahallesi, Kasım Ener Caddesi No:31",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "founded": 1960,
+      "hook": "Seyyar tezgâhtan büyüyen tatlıcıda halka tatlı, taş kadayıf ve dondurma var.",
+      "foods": [
+        "1-adana-karakus-tatlisi",
+        "1-adana-tas-kadayifi"
+      ],
+      "why": "1960'ta seyyar arabayla başlayan Adanalı tatlıcı; çok şubeli, çevre illerde de dükkânları var. Karakuş, halka tatlı ve taş kadayıfla anılıyor. Lezzet Noktaları listesinde Çukurova'daki şubesiyle, İncili rehberinin 2027 ekinde Seyhan ilçesiyle yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "yolcu360 blog",
+        "Sabah"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "1-ali-gode-salgam",
+      "name": "Ali Göde Şalgam",
+      "district": "Seyhan",
+      "address": "Kuruköprü Mahallesi, Kurtuluş Caddesi No:3",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "icecek",
+      "basis": "secki",
+      "hook": "Kebapçı değil, doğrudan şalgam suyu için uğranan bir dükkân.",
+      "foods": [
+        "1-adana-salgami"
+      ],
+      "why": "Kuruköprü'de, Kurtuluş Caddesi'ndeki şalgamcı. Bakanlığın Lezzet Noktaları listesinde ve İncili rehberinin 2027 “lezzet noktaları” ekinde yer alıyor; bir gezi rehberi de şalgam suyu için burayı öneriyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "yolcu360 blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "1-sakalli-emmi",
+      "name": "Sakallı Emmi Restoran",
+      "district": "Yüreğir",
+      "address": "Cumhuriyet Mahallesi, 674. Sokak No:3",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Mangalda pişen içli köfte süzme yoğurtla geliyor; bahçesi de var.",
+      "foods": [
+        "1-adana-icli-kofte"
+      ],
+      "why": "Cumhuriyet Mahallesi'nde açık bahçesi ve kapalı salonu olan lokanta; mangalda içli köftesiyle anılıyor. İki yazılı kaynak aynı yemek için öneriyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "1-borekci-riza",
+      "name": "Börekçi Rıza",
+      "district": "Seyhan",
+      "address": "Reşatbey Mahallesi, Saydam Caddesi No:15",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "secki",
+      "hook": "Oturacak yeri az, salaş bir dükkânda kıymalı ve kaşarlı börek.",
+      "foods": [],
+      "why": "Saydam Caddesi'ndeki küçük börekçi; kıymalı ve kaşarlı böreğiyle anılıyor. Bakanlığın Lezzet Noktaları listesinde ve İncili rehberinin 2027 ekinde yer alıyor. Kaynaklar aynı cadde için farklı kapı numaraları veriyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "yemek.com",
+        "yolcu360 blog",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "1-bankalar-lokantasi",
+      "name": "Bankalar Lokantası",
+      "district": "Seyhan",
+      "address": "Tepebağ Mahallesi, 27047. Sokak No:5/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Tencere yemekleri, incik tandır ve fırın sütlaç çıkaran esnaf lokantası.",
+      "foods": [],
+      "why": "Tepebağ'da, Kemeraltı Camii'nin karşısındaki esnaf lokantası; tencere yemekleri, bamya, patlıcanlı köfte ve incik tandırla anılıyor. MICHELIN ve İncili rehberlerinin 2027 seçkilerinde yer alıyor.",
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "MICHELIN Rehberi",
+        "Oggusto"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "1-ege-balik",
+      "name": "Ege Balık",
+      "district": "Seyhan",
+      "address": "Yenibaraj Mahallesi, 68012. Sokak, Damla Sitesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "secki",
+      "hook": "Kebap kentinde yalnızca deniz ürünü ve balık mezesi veren sofra.",
+      "foods": [],
+      "why": "Yenibaraj Mahallesi'nde, göl kıyısına yakın balık lokantası; taze balığı ve deniz ürünlü mezeleriyle anılıyor. Bakanlığın Lezzet Noktaları listesinde ve İncili rehberinin 2027 seçkisinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "Milliyet",
+        "Oggusto"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "1-karacizmeli-lahmacun",
+      "name": "Karaçizmeli Lahmacun Etli Pide",
+      "district": "Seyhan",
+      "address": "Cemalpaşa Mahallesi, 63004. Sokak",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "secki",
+      "hook": "Adana lahmacunu ve etli pide için uğranan bir salon.",
+      "foods": [],
+      "why": "Cemalpaşa Mahallesi'ndeki lahmacun ve etli pide salonu; bir gezi rehberi Adana lahmacunu için anıyor. Bakanlığın Lezzet Noktaları listesinde ve İncili rehberinin 2027 ekinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "1-kazim-bufe",
+      "name": "Kazım Büfe",
+      "district": "Seyhan",
+      "address": "Cemalpaşa Mahallesi, Toros Caddesi, Bahadır Apartmanı No:34/B",
+      "lat": 37.0016329,
+      "lon": 35.3270555,
+      "role": "yeme-icme",
+      "kind": "icecek",
+      "basis": "secki",
+      "hook": "Muzlu süt ve yanında tost için uğranan bir büfe.",
+      "foods": [],
+      "why": "Toros Caddesi'ndeki büfe, muzlu süt ve tostuyla anılıyor. Bakanlığın Lezzet Noktaları listesinde ve İncili rehberinin 2027 “lezzet noktaları” ekinde yer alıyor.",
+      "ids": {
+        "osm": "node/6472784785"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "Oggusto",
+        "yemek.com",
+        "yolcu360 blog",
+        "YouTube: Ayaküstü Lezzetler",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "1-dogan-kaymakli-kadayif",
+      "name": "Doğan Kaymaklı Kadayıf",
+      "district": "Çukurova",
+      "address": "Güzelyalı Mahallesi, Turgut Özal Bulvarı No:76",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Kaymaklı kadayıfın yanında soğuk baklava ve havuç dilimi de var.",
+      "foods": [],
+      "why": "Turgut Özal Bulvarı'ndaki tatlıcı; kaymaklı kadayıf, soğuk baklava ve havuç dilimiyle anılıyor. Bakanlığın Lezzet Noktaları listesinde ve İncili rehberinin 2027 “lezzet noktaları” ekinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "Oggusto"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "1-zeynep-usta-kunefe",
+      "name": "Künefeci Zeynep Usta",
+      "district": "Seyhan",
+      "address": "Sümer Mahallesi, 69049. Sokak No:3",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Sümer Mahallesi'nde künefe üzerine kurulu bir tatlıcı.",
+      "foods": [],
+      "why": "Seyhan'ın Sümer Mahallesi'ndeki künefeci. Bakanlığın Lezzet Noktaları listesinde “Zeynep Usta Künefe” adıyla, İncili rehberinin 2027 “lezzet noktaları” ekinde “Künefeci Zeynep Usta” adıyla yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "1-yeni-ugur-helvacisi",
+      "name": "Tarihi Yeni Uğur Helvacısı",
+      "district": "Seyhan",
+      "address": "Sarıyakup Mahallesi, 23012. Sokak No:13/A (Bakırcılar Çarşısı)",
+      "lat": 36.9832483,
+      "lon": 35.3302504,
+      "role": "satis",
+      "kind": "urun",
+      "basis": "secki",
+      "hook": "Bakırcılar Çarşısı içinde helva ve cezerye satılıyor.",
+      "foods": [],
+      "why": "Bakırcılar Çarşısı'ndaki dükkân helva ve cezeryeyle anılıyor. Bakanlığın Lezzet Noktaları listesinde ve İncili rehberinin 2027 “lezzet noktaları” ekinde yer alıyor.",
+      "ids": {
+        "osm": "node/5960677186"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "YouTube: Ayaküstü Lezzetler",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "1-haci-ahmet-sahin-helvacisi",
+      "name": "Hacı Ahmet Şahin Helvacısı",
+      "district": "Seyhan",
+      "address": "Sarıyakup Mahallesi, 23040. Sokak No:45",
+      "lat": null,
+      "lon": null,
+      "role": "satis",
+      "kind": "urun",
+      "basis": "secki",
+      "hook": "Helvanın yanında tahin, pekmez, lokum ve cezerye de alınıyor.",
+      "foods": [],
+      "why": "Sarıyakup'taki helvacı; helva, cezerye, lokum, tahin ve pekmezle anılıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor, Ayaküstü Lezzetler'in Ekim 2023 videosunda da geçiyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "1-boga-lokantasi",
+      "name": "Boğa Lokantası",
+      "district": "Seyhan",
+      "address": "Döşeme Mahallesi, Kurtuluş Caddesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Döşeme'de, Kurtuluş Caddesi üzerinde bir lokanta.",
+      "foods": [],
+      "why": "Döşeme Mahallesi'ndeki lokanta. Bakanlığın Lezzet Noktaları listesinde yer alıyor, Ayaküstü Lezzetler'in 2026 videosunda da geçiyor; kaynaklar öne çıkan bir yemek yazmıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "1-sadirvan-doner",
+      "name": "Şadırvan Döner",
+      "district": "Seyhan",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "doner",
+      "basis": "secki",
+      "hook": "Kebap yerine döner yemek isteyenlerin durağı.",
+      "foods": [],
+      "why": "Seyhan'daki dönerci. İncili Gastronomi Rehberi'nin 2027 “lezzet noktaları” ekinde yer alıyor, Ayaküstü Lezzetler'in 2026 videosunda döneriyle geçiyor.",
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "1-ceyhan-balkaymak-dondurma",
+      "name": "Ceyhan Balkaymak Dondurma",
+      "district": "Ceyhan",
+      "address": "Mithatpaşa Mahallesi, İnönü Bulvarı No:50/A",
+      "lat": 37.0227784,
+      "lon": 35.8195242,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "İnönü Bulvarı üzerinde dondurma molası.",
+      "foods": [],
+      "why": "Ceyhan'ın Mithatpaşa Mahallesi'ndeki dondurmacı. Bakanlığın Lezzet Noktaları listesinde yer alıyor; listenin Ceyhan'daki tek adresi.",
+      "ids": {
+        "osm": "node/13092803455"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "1-serintepe-balikci",
+      "name": "Serintepe Balıkçı",
+      "district": "Karataş",
+      "address": "Karşıyaka Mahallesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "secki",
+      "hook": "Akdeniz kıyısındaki ilçede balık için bir adres.",
+      "foods": [],
+      "why": "Karataş'ın Karşıyaka Mahallesi'ndeki balıkçı. Bakanlığın Lezzet Noktaları listesinde yer alıyor; kart adres olarak yalnızca mahalleyi yazıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "1-yellengec-sea-food",
+      "name": "Yellengeç Sea Food",
+      "district": "Karataş",
+      "address": "Kemaliye Mahallesi, 130. Sokak No:1",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "secki",
+      "hook": "Kıyı ilçesinde deniz ürünü sofrası.",
+      "foods": [],
+      "why": "Karataş'ın Kemaliye Mahallesi'ndeki deniz ürünleri lokantası. Bakanlığın Lezzet Noktaları listesinde yer alıyor; kart öne çıkan bir yemek yazmıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "1-kale-meze-restoran",
+      "name": "Kale Meze Restoran",
+      "district": "Seyhan",
+      "address": "Kurtuluş Mahallesi, Ramazanoğlu Caddesi, Kutlu Apartmanı No:31/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "meyhane",
+      "basis": "secki",
+      "hook": "Ramazanoğlu Caddesi üzerinde meze sofrası kuran bir meyhane.",
+      "foods": [],
+      "why": "Kurtuluş Mahallesi'ndeki meyhane. Bakanlığın Lezzet Noktaları listesinde ve İncili rehberinin 2027 seçkisinde “Kale Restoran” adıyla yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
     }
   ],
   "buys": [
