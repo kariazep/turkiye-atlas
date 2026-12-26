@@ -120,10 +120,9 @@ describe('kümeleme', () => {
   });
 });
 
-// Atlas kayıtlarına bağlı beklentiler; içerik değişince yalnızca burası güncellenir.
+// Elazığ'ın atlas kayıtlarına bağlı beklentiler; ilin kayıtları değişince burası ve test adlarındaki sayılar güncellenir.
 const REAL = {
   elazig: { all: [24, 6, 3, 2, 1, 1], places: [14, 6, 3, 2, 1, 1], venues: [10], height: 250 },
-  istanbul: { all: [60, 3, 1] },
 };
 
 // Çok kaydı birbirine yakın olan il: beklentisi atlastan hesaplanır.
