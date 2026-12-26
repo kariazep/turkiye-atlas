@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 47,
-  "updatedOn": "2026-12-24",
+  "updatedOn": "2026-12-26",
   "contentLevel": 2,
   "tagline": "Taş konakları, medreseleri, Süryani manastırları ve meyveli et yemekleriyle bilinir.",
   "intro": "Mardin'in eski kenti Mezopotamya Ovası'na bakar; Artuklu medreseleri, camileri ve Süryani kiliseleri aynı sokaklarda yan yana durur. Kent dışında Deyrulzafaran ile Mor Gabriel manastırları ve kayaya oyulmuş mezarlarıyla Dara gezilir; Midyat taş evleri ve telkârisiyle tanınır. Sofrada kaburga dolması, ikbebet ve sembusek yer alır; erik ve çağla etle pişirilir. Tatlı olarak harire yenir, hediyelik olarak mavi badem şekeri alınır.",
@@ -777,12 +777,14 @@
       "lat": 37.31281,
       "lon": 40.73376,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
       "hook": "2001'de açılan lokantada cumartesi akşamları fiks menü sunulur.",
       "foods": [
         "47-ikbebet",
         "47-kisk-corbasi"
       ],
-      "why": "Eski Mardin'de ana cadde üzerindeki tarihî konakta hizmet veren lokanta; haşlanmış içli köftesi (kitel raha) ve kişk çorbası için öneriliyor. Kaburga dolması ve kibe için de anılıyor. Gitmeden bakılmalı.",
+      "why": "Eski Mardin'de ana cadde üzerindeki tarihî konakta hizmet veren lokanta; haşlanmış içli köftesi (kitel raha) ve kişk çorbası için öneriliyor. Kaburga dolması ve kibe için de anılıyor.",
       "ids": {
         "osm": "node/4898005721"
       },
@@ -790,9 +792,10 @@
         "yemek.com",
         "oggusto",
         "enuygun",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
       ],
-      "verifiedOn": "2026-12-24"
+      "verifiedOn": "2026-12-26"
     },
     {
       "id": "47-bagdadi-restaurant",
@@ -802,12 +805,14 @@
       "lat": 37.31367,
       "lon": 40.73631,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
       "hook": "Kaburga dolmasıyla kuzu tandır önceden sipariş ister; yazın terasında oturulur.",
       "foods": [
         "47-alluciye",
         "47-kaburga-dolmasi"
       ],
-      "why": "Eski Mardin'deki lokanta alluciyesi ve önceden sipariş edilen (en az dört kişilik) kaburga dolmasıyla öneriliyor. Menüsünde harire de yazılıyor. Gitmeden bakılmalı.",
+      "why": "Eski Mardin'deki lokanta alluciyesi ve önceden sipariş edilen (en az dört kişilik) kaburga dolmasıyla öneriliyor. Menüsünde harire de yazılıyor.",
       "ids": {
         "osm": "node/4450738389"
       },
@@ -815,9 +820,10 @@
         "yemek.com",
         "oggusto",
         "enuygun",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
       ],
-      "verifiedOn": "2026-12-24"
+      "verifiedOn": "2026-12-26"
     },
     {
       "id": "47-kebapci-yusuf-usta",
@@ -827,11 +833,13 @@
       "lat": 37.32211,
       "lon": 40.73101,
       "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
       "hook": "Kıyma elde çekilir, kebap közde pişer; rezervasyon gerekmez.",
       "foods": [
         "47-mardin-kebabi"
       ],
-      "why": "Yalım Mahallesi'ndeki dükkân; sade, acılı, fıstıklı, cevizli ve sarımsaklı çeşitleriyle Mardin kebabı için öneriliyor. Gitmeden bakılmalı.",
+      "why": "Yalım Mahallesi'ndeki dükkân; sade, acılı, fıstıklı, cevizli ve sarımsaklı çeşitleriyle Mardin kebabı için öneriliyor.",
       "ids": {
         "osm": "node/8648589017"
       },
@@ -841,9 +849,10 @@
         "OpenStreetMap",
         "YouTube: Ayaküstü Lezzetler",
         "YouTube: Milliyiyici",
-        "yemek.com"
+        "yemek.com",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
       ],
-      "verifiedOn": "2026-12-24"
+      "verifiedOn": "2026-12-26"
     },
     {
       "id": "47-doboo-restaurant",
@@ -853,18 +862,21 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
       "hook": "İkbebet ve sembusek de yöresel yemekleri arasında sayılır.",
       "foods": [
         "47-ikbebet",
         "47-sembusek"
       ],
-      "why": "Saatlerce pişen kuzu yemeği dobo için öneriliyor; ikbebet ve sembusek için de anılıyor. 2024 tarihli bir rehber kaburga dolmasını da sayar. Gitmeden bakılmalı.",
+      "why": "Saatlerce pişen kuzu yemeği dobo için öneriliyor; ikbebet ve sembusek için de anılıyor. 2024 tarihli bir rehber kaburga dolmasını da sayar.",
       "sources": [
         "oggusto",
         "enuygun",
-        "YouTube: Ayaküstü Lezzetler"
+        "YouTube: Ayaküstü Lezzetler",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
       ],
-      "verifiedOn": "2026-12-24"
+      "verifiedOn": "2026-12-26"
     },
     {
       "id": "47-al-hayaal",
@@ -874,6 +886,8 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
       "hook": "Haşlanmış ve kızarmış içli köfte aynı yerde tadılabilir.",
       "foods": [
         "47-kaburga-dolmasi",
@@ -896,6 +910,8 @@
       "lat": 37.42406,
       "lon": 41.34113,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
       "hook": "İçli köfte, kaburga dolması ve sembusek tek bir Midyat tabağında gelir.",
       "foods": [
         "47-sembusek",
@@ -920,6 +936,8 @@
       "lat": 37.31335,
       "lon": 40.73991,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
       "hook": "Zinciriye Medresesi'nin karşısında, terası Mezopotamya Ovası'na bakar.",
       "foods": [
         "47-sembusek"
@@ -944,16 +962,19 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
       "hook": "Üç katlı konağın iki terasından ova ve Mardin Kalesi görünür.",
       "foods": [
         "47-kaburga-dolmasi"
       ],
-      "why": "Onarılmış taş konaktaki lokanta kaburga dolması için öneriliyor; içkili değildir, sabah kahvaltı da verir. Gitmeden bakılmalı.",
+      "why": "Onarılmış taş konaktaki lokanta kaburga dolması için öneriliyor; içkili değildir, sabah kahvaltı da verir.",
       "sources": [
         "oggusto",
-        "yemek.com"
+        "yemek.com",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
       ],
-      "verifiedOn": "2026-12-24"
+      "verifiedOn": "2026-12-26"
     },
     {
       "id": "47-han-mutfak-sanatlari",
@@ -963,6 +984,8 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
       "hook": "Salonu 200, terası 150 kişiliktir; kalabalık gruplar da sığar.",
       "foods": [
         "47-ikbebet"
@@ -973,6 +996,266 @@
         "enuygun"
       ],
       "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "47-leyli-muse-mutfak",
+      "name": "Leyli Muse Mutfak",
+      "district": "Artuklu",
+      "address": "Şar Mahallesi, Bademci Sokak No:17",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Antika eşyalı taş mekânda haşlanmış ve kızarmış içli köfte yenir.",
+      "foods": [
+        "47-ikbebet",
+        "47-irok",
+        "47-kaburga-dolmasi"
+      ],
+      "why": "Eski Mardin'de, Mardin Müzesi'nin yanındaki yöresel lokanta. yemek.com ikbebet ve kaburga dolmasıyla, oggusto ırok ve bademli haşu pilavıyla anıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com",
+        "oggusto"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "47-lolee-restaurant-patisserie",
+      "name": "Lolee Restaurant & Patisserie",
+      "district": "Artuklu",
+      "address": "Şar Mahallesi, 1. Cadde No:260",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Alluciye, incasiyye ve firkiye gibi meyveli et yemekleri burada aranır.",
+      "foods": [
+        "47-alluciye",
+        "47-incasiyye",
+        "47-firkiye",
+        "47-kaburga-dolmasi"
+      ],
+      "why": "Eski Mardin'de Şahkulubey Konağı'nda, lokanta ile pastaneyi birleştiren mekân. Yeni Birlik Gazetesi onu üç meyveli et yemeğiyle, yemek.com kaburga dolmasıyla da anıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Yeni Birlik Gazetesi",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "47-harire-kahvesi",
+      "name": "Harire Kahvesi",
+      "district": "Artuklu",
+      "address": "Şar Mahallesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "icecek",
+      "basis": "secki",
+      "hook": "Üzüm şırası ve unla yapılan harire tatlısı ile reyhan şerbeti bir arada.",
+      "foods": [
+        "47-harire",
+        "47-reyhan-serbeti"
+      ],
+      "why": "Eski Mardin'de tarihi bir yapıda çalışan kahvehane. Yeni Birlik Gazetesi onu harire tatlısı ve reyhan şerbetiyle anıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Yeni Birlik Gazetesi"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "47-kebapci-rido",
+      "name": "Kebapçı Rıdo",
+      "district": "Artuklu",
+      "address": "Teker Mahallesi, 1. Cadde No:219",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Kuzu ve dana karışımı kebap; yanında lavaş ve açık ayran gelir.",
+      "foods": [
+        "47-mardin-kebabi"
+      ],
+      "why": "Eski Mardin'de ana cadde üzerindeki aile kebapçısı; dördüncü kuşak işletiyor. oggusto Mardin kebabı, Yeni Birlik Gazetesi kendi adını taşıyan kebabı için anıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "oggusto",
+        "Yeni Birlik Gazetesi",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "47-cihan-et-lokantasi",
+      "name": "Cihan Et Lokantası",
+      "district": "Midyat",
+      "address": "Gölcük Mahallesi, Cizre Caddesi No:14/AA",
+      "lat": 37.41387,
+      "lon": 41.373692,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Kaburga dolması, perde pilavı ve günün yemeklerinden aşçı tabağı.",
+      "foods": [
+        "47-kaburga-dolmasi"
+      ],
+      "why": "Midyat'ta günün yemeklerini ve kebap çıkaran esnaf lokantası. yemek.com kaburga dolması ve perde pilavıyla, oggusto aşçı tabağıyla anıyor; bazı yemekler gün içinde bitebiliyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "node/3259489355"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com",
+        "oggusto",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "47-antik-sur-restaurant",
+      "name": "Antik Sur Restaurant",
+      "district": "Artuklu",
+      "address": "1. Cadde",
+      "lat": 37.3137586,
+      "lon": 40.7406396,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Onarılmış bir kervansarayda kaburga dolması ve sac yemekleri.",
+      "foods": [
+        "47-kaburga-dolmasi"
+      ],
+      "why": "Eski Mardin'de, onarılmış bir kervansarayda çalışan yöresel lokanta. oggusto ve enuygun kaburga dolması için, Lonely Planet patlıcan kebabı ve sacıyla anıyor.",
+      "ids": {
+        "osm": "node/12035585455"
+      },
+      "sources": [
+        "oggusto",
+        "enuygun",
+        "Lonely Planet",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "47-tarihi-sultan-sofrasi",
+      "name": "Tarihi Sultan Sofrası",
+      "district": "Artuklu",
+      "address": "Medrese Mahallesi, Lassi Sokak",
+      "lat": 37.3133726,
+      "lon": 40.7398533,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "kanal",
+      "hook": "Bakırcılar Çarşısı çevresinde kaburga dolması ve Halep tava.",
+      "foods": [
+        "47-kaburga-dolmasi"
+      ],
+      "why": "Eski Mardin'de çarşı içinde, konak lokantalarına göre daha sade bir yöresel lokanta. yemek.com kaburga dolması ve Halep tavayla anıyor; Milliyiyici'nin Kasım 2021 videosunda geçiyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/12730549502"
+      },
+      "sources": [
+        "YouTube: Milliyiyici",
+        "yemek.com",
+        "enuygun",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "47-davut-selim",
+      "name": "Davut Selim",
+      "district": "Artuklu",
+      "address": "Cumhuriyet Meydanı",
+      "lat": null,
+      "lon": null,
+      "role": "satis",
+      "kind": "urun",
+      "basis": "kanal",
+      "founded": 1914,
+      "hook": "Mavi badem şekeri, leblebi ve tahin helvası satılır.",
+      "foods": [
+        "47-imlebbes"
+      ],
+      "why": "Leblebi ve helva yapımıyla başlayan aile işletmesinin dükkânı. oggusto mavi badem şekeri için öneriyor; Ayaküstü Lezzetler'in Nisan 2022 videosunda geçiyor. Yenişehir ve Kızıltepe'de de şubesi var.",
+      "sources": [
+        "YouTube: Ayaküstü Lezzetler",
+        "oggusto",
+        "Ekonomist"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "47-kana-shop",
+      "name": "Kana Shop",
+      "district": "Artuklu",
+      "address": "Şar Mahallesi, 1. Cadde No:272",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "firin",
+      "basis": "yazili",
+      "hook": "Hurmalı ve bademli Süryani çöreği, yanında Süryani kahvesi.",
+      "foods": [],
+      "why": "Eski Mardin'de ana cadde üzerinde küçük bir çörekçi ve kahveci. Yeni Birlik Gazetesi ve oggusto Süryani çöreğiyle anıyor; oggusto paket ürün ve kargo da olduğunu yazıyor.",
+      "sources": [
+        "Yeni Birlik Gazetesi",
+        "oggusto"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "47-midyat-cagdas-et-lokantasi",
+      "name": "Midyat Çağdaş Et Lokantası",
+      "district": "Midyat",
+      "address": "Gölcük Mahallesi, Cizre Yolu Üzeri No:14",
+      "lat": 37.4142654,
+      "lon": 41.3735296,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Kuzu kaburga ızgara ve fırın kaburga yenir.",
+      "foods": [],
+      "why": "Midyat'ta Cizre yolu üzerindeki et lokantası. yemek.com ızgara ve fırın kaburgayla anıyor; Ayaküstü Lezzetler'in Nisan 2022 videosunda geçiyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "node/3259489462"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com",
+        "YouTube: Ayaküstü Lezzetler",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "47-yorem-restoran",
+      "name": "Yörem Restoran",
+      "district": "Kızıltepe",
+      "address": "Cumhuriyet Mahallesi, Hastane Caddesi No:69",
+      "lat": 37.1875568,
+      "lon": 40.5958676,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Hastane Caddesi üzerinde yemek yenecek bir ilçe lokantası.",
+      "foods": [],
+      "why": "Kızıltepe'de Hastane Caddesi üzerindeki lokanta. Bakanlığın Lezzet Noktaları listesinde yer alıyor; hangi yemekle öne çıktığı listede yazmıyor.",
+      "ids": {
+        "osm": "node/4477228490"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-26"
     }
   ],
   "buys": [

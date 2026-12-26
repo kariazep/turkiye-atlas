@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 2,
-  "updatedOn": "2026-12-24",
+  "updatedOn": "2026-12-26",
   "contentLevel": 2,
   "tagline": "Nemrut'un dev heykelleri, Kommagene kalıntıları ve etsiz çiğ köftesiyle bilinir.",
   "intro": "Adıyaman'ın gezisi Kommagene Krallığı'nın izini sürer. Nemrut'un zirvesindeki dev heykeller, Karakuş'un sütunları, Arsameia'nın kabartması ve Roma'dan kalan Cendere Köprüsü Kahta ilçesindedir; Perre'nin kaya mezarları il merkezine yakındır. Nemrut Ören Yeri aralık-mart aylarında kapalıdır. 2023 depremlerinden sonra Yeni Kale onarılıp yeniden açıldı. Sofrada etsiz çiğ köfte, kavurmalı hıtap ve Besni tava, tatlıda pekmezli tene helvası vardır; Besni üzümü, Kahta bademi ve Tut dutu tescillidir.",
@@ -625,16 +625,38 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
       "hook": "Ekşili köfte, otlu katma ve bumbar gibi yöre yemeklerini aynı sofrada toplar.",
       "foods": [
         "2-adiyaman-etsiz-cig-kofte"
       ],
-      "why": "Michelin Rehberi Türkiye 2027 seçkisine önerilen restoranlar arasında giren tek Adıyaman lokantası. Yöresel mutfak sunuyor; ayranlı meyir çorbası, ekşili köfte, içli köfte, bumbar ve çiğ köfte öne çıkıyor. Gitmeden bakılmalı.",
+      "why": "Michelin Rehberi Türkiye 2027 seçkisine giren tek Adıyaman lokantası. Yöresel mutfak sunuyor; ayranlı meyir çorbası, ekşili köfte, içli köfte, bumbar ve çiğ köfte öne çıkıyor.",
       "sources": [
         "Medyascope",
-        "yemek.com"
+        "yemek.com",
+        "MICHELIN Rehberi"
       ],
-      "verifiedOn": "2026-12-24"
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "2-nesetin-yeri",
+      "name": "Neşet'in Yeri",
+      "district": "Kahta",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "yazili",
+      "hook": "Atatürk Baraj Gölü kıyısında, asma çardağı altında alabalık.",
+      "foods": [],
+      "why": "Kahta'nın yaklaşık 5 km doğusunda, göl kıyısında alabalık ve kebap lokantası. Fodor's Nemrut dönüşü için, Turkey from the Inside göl üstünde gün batımı için anıyor. Kaynaklar tarihsiz; depremden sonra açık olduğunu gösteren yok. Gitmeden bakılmalı.",
+      "sources": [
+        "Fodor's",
+        "Turkey from the Inside"
+      ],
+      "verifiedOn": "2026-12-26"
     }
   ],
   "buys": [

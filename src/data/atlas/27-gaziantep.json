@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 27,
-  "updatedOn": "2026-12-24",
+  "updatedOn": "2026-12-26",
   "contentLevel": 2,
   "tagline": "Fıstıklı baklavası, beyranı, bakır ustaları ve Zeugma mozaikleriyle bilinir.",
   "intro": "Gaziantep, sofrasıyla ve mozaikleriyle gezilen bir gastronomi şehridir. Kalenin çevresinde Bakırcılar Çarşısı, Zincirli Bedesten ve eski hamam bulunur; Zeugma'dan kurtarılan mozaikler kendi müzesinde sergilenir. Fırat kıyısında Rumkale ve Zeugma, İslahiye'de Yesemek heykel atölyesi vardır. Sabah beyran ya da katmer yenir; sofrada küşleme, alinazik, lahmacun, baklava ve şöbiyet yer alır. 2023 depreminde zarar gören yapıların bir bölümü yeniden açılmıştır.",
@@ -768,6 +768,8 @@
       "lat": 37.0635,
       "lon": 37.38521,
       "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
       "hook": "Kebabın ardından aynı masada havuç dilimi baklava yenebilir.",
       "foods": [
         "27-gaziantep-alenazigi",
@@ -786,9 +788,10 @@
         "YouTube: Alp Yollarda",
         "YouTube: Ayaküstü Lezzetler",
         "oggusto",
-        "yolcu360 blog"
+        "yolcu360 blog",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
       ],
-      "verifiedOn": "2026-12-24"
+      "verifiedOn": "2026-12-26"
     },
     {
       "id": "27-elmacipazari-gulluoglu",
@@ -798,11 +801,13 @@
       "lat": 37.06126,
       "lon": 37.38674,
       "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
       "hook": "Kaymaklı baklavası da anılır; aynı adı taşıyan başka dükkânlarla karıştırılmamalı.",
       "foods": [
         "27-antep-baklavasi"
       ],
-      "why": "Almacı (Elmacı) Pazarı'ndaki dar dükkânı işleten aile 1871'den beri baklava yaptığını ve ülkenin en eski baklavacısı olduğunu söylüyor. Klasik fıstıklı baklava ve kuru baklava için öneriliyor. Gitmeden bakılmalı.",
+      "why": "Almacı (Elmacı) Pazarı'ndaki dar dükkânı işleten aile 1871'den beri baklava yaptığını ve ülkenin en eski baklavacısı olduğunu söylüyor. Klasik fıstıklı baklava ve kuru baklava için öneriliyor.",
       "sources": [
         "yemek.com",
         "NPR",
@@ -812,9 +817,10 @@
         "YouTube: Ayaküstü Lezzetler",
         "bizevdeyokuz",
         "oggusto",
-        "Gaziantep Büyükşehir Belediyesi Coğrafi İşaret Portalı"
+        "Gaziantep Büyükşehir Belediyesi Coğrafi İşaret Portalı",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
       ],
-      "verifiedOn": "2026-12-24"
+      "verifiedOn": "2026-12-26"
     },
     {
       "id": "27-metanet-lokantasi",
@@ -824,6 +830,8 @@
       "lat": 37.06092,
       "lon": 37.38825,
       "role": "yeme-icme",
+      "kind": "corba",
+      "basis": "secki",
       "hook": "Rehberlere göre 04.30-05.00 gibi açılır; kartla ödeme alınmayabilir.",
       "foods": [
         "27-antep-beyrani"
@@ -840,9 +848,10 @@
         "YouTube: Atakan & Cemile",
         "oggusto",
         "yolcu360 blog",
-        "Posta"
+        "Posta",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
       ],
-      "verifiedOn": "2026-12-24"
+      "verifiedOn": "2026-12-26"
     },
     {
       "id": "27-katmerci-zekeriya-usta",
@@ -852,6 +861,8 @@
       "lat": 37.06235,
       "lon": 37.38273,
       "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
       "hook": "Klasiğin yanında simit ve burma katmer de yapılır.",
       "foods": [
         "27-antep-katmeri"
@@ -867,9 +878,10 @@
         "YouTube: Atakan & Cemile",
         "oggusto",
         "yolcu360 blog",
-        "Posta"
+        "Posta",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
       ],
-      "verifiedOn": "2026-12-24"
+      "verifiedOn": "2026-12-26"
     },
     {
       "id": "27-tahmis-kahvesi",
@@ -879,6 +891,8 @@
       "lat": 37.06122,
       "lon": 37.38772,
       "role": "yeme-icme",
+      "kind": "icecek",
+      "basis": "secki",
       "hook": "Menengicin yanında dibek kahvesi de içilir.",
       "foods": [
         "27-antep-menengic-kahvesi"
@@ -896,9 +910,10 @@
         "YouTube: Oğuz Yenihayat",
         "oggusto",
         "yolcu360 blog",
-        "Posta"
+        "Posta",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-26"
     },
     {
       "id": "27-kebapci-halil-usta",
@@ -908,6 +923,8 @@
       "lat": 37.0774667,
       "lon": 37.3854867,
       "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
       "hook": "Zeugma Mozaik Müzesi'nin arkasındadır; müze gezisiyle birleştirilebilir.",
       "foods": [
         "27-gaziantep-kusleme-kebabi",
@@ -922,9 +939,10 @@
         "yolcu360 blog",
         "bizevdeyokuz",
         "Posta",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "İncili Gastronomi Rehberi"
       ],
-      "verifiedOn": "2026-12-24"
+      "verifiedOn": "2026-12-26"
     },
     {
       "id": "27-kusleme-kebaphan",
@@ -934,6 +952,8 @@
       "lat": 37.1320421,
       "lon": 37.3043162,
       "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
       "hook": "Merkezin 7,5 km dışında, İpek Yolu üzerinde; arabayla geçenlere uygundur.",
       "foods": [
         "27-gaziantep-kusleme-kebabi"
@@ -945,9 +965,10 @@
       "sources": [
         "oggusto",
         "yolcu360 blog",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
       ],
-      "verifiedOn": "2026-12-24"
+      "verifiedOn": "2026-12-26"
     },
     {
       "id": "27-durumcu-recep-usta",
@@ -957,6 +978,8 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
       "hook": "Dürümün içine nohutla birlikte patates kızartması, soğan ve yeşillik girer.",
       "foods": [
         "27-gaziantep-nohut-durumu"
@@ -977,6 +1000,8 @@
       "lat": 37.0698958,
       "lon": 37.3665711,
       "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
       "hook": "Bir rehber, baklavayı tazeyken yemek için saat 15.00'i geçirmemeyi önerir.",
       "foods": [
         "27-antep-baklavasi",
@@ -992,9 +1017,10 @@
         "yolcu360 blog",
         "bizevdeyokuz",
         "Posta",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
       ],
-      "verifiedOn": "2026-12-24"
+      "verifiedOn": "2026-12-26"
     },
     {
       "id": "27-zeki-inal",
@@ -1004,11 +1030,13 @@
       "lat": 37.0622962,
       "lon": 37.3730107,
       "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
       "hook": "Pazar günü kapalıdır, tatlılar öğleye doğru bitebilir.",
       "foods": [
         "27-gaziantep-sobiyeti"
       ],
-      "why": "Şöbiyetiyle iki rehberde anılan tatlıcı; bir rehber akşam 17.00'de kapandığını yazıyor. Gitmeden bakılmalı.",
+      "why": "Şöbiyetiyle iki rehberde anılan tatlıcı; bir rehber akşam 17.00'de kapandığını yazıyor.",
       "ids": {
         "osm": "node/10695844101"
       },
@@ -1017,9 +1045,708 @@
         "yemek.com",
         "bizevdeyokuz",
         "Posta",
+        "OpenStreetMap",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "27-sakip-usta",
+      "name": "Sakıp Usta Paça Beyran Kebap",
+      "district": "Şahinbey",
+      "address": "Alleben Mahallesi, Kemal Köker Caddesi No:55",
+      "lat": 37.0629241,
+      "lon": 37.36702,
+      "role": "yeme-icme",
+      "kind": "corba",
+      "basis": "secki",
+      "hook": "Alleben'de beyran, paça ve kebap aynı salonda yenir.",
+      "foods": [
+        "27-antep-beyrani"
+      ],
+      "why": "Kemal Köker Caddesi'ndeki beyran ve kebap salonu; kaynaklar beyran, paça ve içli köftesini anıyor. Bakanlığın Lezzet Noktaları listesinde ve İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "ids": {
+        "osm": "node/5896333785"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "oggusto",
+        "yemek.com",
+        "Gaziantep Büyükşehir Belediyesi Coğrafi İşaret Portalı",
         "OpenStreetMap"
       ],
-      "verifiedOn": "2026-12-24"
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "27-kelebek-paca-beyran",
+      "name": "Kelebek Paça Beyran ve Kebap Salonu",
+      "district": "Şahinbey",
+      "address": "Alleben Mahallesi, Kemal Köker Caddesi No:67/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "corba",
+      "basis": "secki",
+      "founded": 1999,
+      "hook": "Beyran ve paçanın yanında karışık kebap da çıkar.",
+      "foods": [
+        "27-antep-beyrani"
+      ],
+      "why": "Kemal Köker Caddesi'ndeki beyran, paça ve kebap salonu. Bakanlığın Lezzet Noktaları listesinde ve İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "oggusto",
+        "Gaziantep Büyükşehir Belediyesi Coğrafi İşaret Portalı"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "27-dukat-beyran",
+      "name": "Dukat Beyran",
+      "district": "Şehitkamil",
+      "address": "Fevzipaşa Mahallesi, Korutürk Caddesi No:36",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "corba",
+      "basis": "secki",
+      "hook": "Korutürk Caddesi'nde beyran ve kebap yenen bir salon.",
+      "foods": [
+        "27-antep-beyrani"
+      ],
+      "why": "Şehitkamil'deki beyran ve kebap salonu; Lezzet Noktaları listesinde Dukat Kebap adıyla geçiyor. Bakanlığın Lezzet Noktaları listesinde ve İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "Gaziantep Büyükşehir Belediyesi Coğrafi İşaret Portalı"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "27-metanet-katmer",
+      "name": "Metanet Katmer",
+      "district": "Şahinbey",
+      "address": "Suyabatmaz Mahallesi, Kozluca Caddesi No:10/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Klasik katmerin yanında simit katmer de yapılır.",
+      "foods": [
+        "27-antep-katmeri"
+      ],
+      "why": "Kozluca Caddesi'ndeki katmerci; Seferpaşa'da, Derekenarı Caddesi'nde ikinci dükkânı var. Bakanlığın Lezzet Noktaları listesinde yer alıyor. Oğuz Yenihayat'ın 2026, İlker Ayrık'ın Mayıs 2025 videosunda geçiyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "oggusto",
+        "YouTube: Oğuz Yenihayat",
+        "YouTube: İlker Ayrık"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "27-katmerci-emre",
+      "name": "Katmerci Emre",
+      "district": "Şehitkamil",
+      "address": "İncilipınar Mahallesi, Kamil Ocak Caddesi, Millet Parkı içi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Millet Parkı içinde katmer yenir.",
+      "foods": [
+        "27-antep-katmeri"
+      ],
+      "why": "Kamil Ocak Caddesi'nde, parkın içindeki katmerci. Bakanlığın Lezzet Noktaları listesinde ve İncili Gastronomi Rehberi'nin 2027 lezzet noktaları arasında yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "27-katmerci-abdo-usta",
+      "name": "Katmerci Abdo Usta",
+      "district": "Şahinbey",
+      "address": "Dayı Ahmet Ağa Sokak No:42/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Katmer ve simit katmer yapan bir dükkân.",
+      "foods": [
+        "27-antep-katmeri"
+      ],
+      "why": "Dayı Ahmet Ağa Sokak'taki katmerci. Bakanlığın Lezzet Noktaları listesinde yer alıyor. yemek.com katmeri ve simit katmeriyle anıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "27-orkide-pastanesi",
+      "name": "Orkide Pastanesi",
+      "district": "Şehitkamil",
+      "address": "Değirmiçem Mahallesi, Gazi Muhtar Paşa Bulvarı No:17",
+      "lat": 37.0677944,
+      "lon": 37.3687054,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Dondurmalı katmer ve sabah kahvaltısı için gidilen pastane.",
+      "foods": [
+        "27-antep-katmeri"
+      ],
+      "why": "Gazi Muhtar Paşa Bulvarı'ndaki pastane ve lokanta; kentte başka şubeleri de var. Lezzet Noktaları listesinde, İncili Gastronomi Rehberi ile Gault&Millau'nun 2027 seçkilerinde yer alıyor.",
+      "ids": {
+        "osm": "node/4889958235"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "Gault&Millau Türkiye",
+        "oggusto",
+        "YouTube: Oğuz Yenihayat",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "27-celebiogullari",
+      "name": "Çelebioğulları",
+      "district": "Şahinbey",
+      "address": "Gaziler Caddesi No:1/C",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "yazili",
+      "founded": 1984,
+      "hook": "Açık ve yaprak şöbiyetiyle anılan bir tatlıcı.",
+      "foods": [
+        "27-gaziantep-sobiyeti",
+        "27-antep-fistik-ezmesi"
+      ],
+      "why": "Elmacı Pazarı yakınındaki tatlıcı; Şehitkamil'de Gazi Muhtar Paşa Bulvarı'nda da şubesi var. Oggusto ve yemek.com şöbiyet, fıstık sarması ve bülbül yuvasıyla anıyor; belediyenin sitesi Antep fıstık ezmesini de listeliyor.",
+      "sources": [
+        "oggusto",
+        "yemek.com",
+        "Gaziantep Büyükşehir Belediyesi Coğrafi İşaret Portalı"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "27-omer-gullu",
+      "name": "Ömer Güllü",
+      "district": "Şahinbey",
+      "address": "Karagöz Caddesi No:5",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Karagöz Caddesi'nde fıstıklı baklava, kuru baklava ve şöbiyet.",
+      "foods": [
+        "27-antep-baklavasi",
+        "27-gaziantep-sobiyeti"
+      ],
+      "why": "Karagöz Caddesi'ndeki baklavacı. Bakanlığın Lezzet Noktaları listesinde yer alıyor. yemek.com, Güllüoğlu - Ömer Güllü adıyla baklava ve şöbiyetini anıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "27-ayintap-baklava",
+      "name": "Ayıntap Baklava",
+      "district": "Şehitkamil",
+      "address": "Değirmiçem Mahallesi, Gazi Muhtar Paşa Bulvarı No:28",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Değirmiçem'de baklava almak için bir dükkân.",
+      "foods": [
+        "27-antep-baklavasi"
+      ],
+      "why": "Gazi Muhtar Paşa Bulvarı'ndaki baklavacı. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "27-citir-lahmacun",
+      "name": "Çıtır Lahmacun Salonu",
+      "district": "Şahinbey",
+      "address": "Bey Mahallesi, Sacır Sokak No:11/2",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "secki",
+      "hook": "Bey Mahallesi'nde lahmacun üzerine çalışan bir salon.",
+      "foods": [
+        "27-antep-lahmacunu"
+      ],
+      "why": "Sacır Sokak'taki lahmacun salonu. Bakanlığın Lezzet Noktaları listesinde yer alıyor. yolcu360 da lahmacun için anıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yolcu360 blog"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "27-ucler-kebap-lahmacun",
+      "name": "Üçler Kebap Lahmacun",
+      "district": "Şehitkamil",
+      "address": "Sarıgüllük Mahallesi, Zübeyde Hanım Bulvarı No:16/C",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "secki",
+      "hook": "Antep usulü lahmacun ve kebap çeşitleri.",
+      "foods": [
+        "27-antep-lahmacunu"
+      ],
+      "why": "Zübeyde Hanım Bulvarı'ndaki kebap ve lahmacun lokantası. Bakanlığın Lezzet Noktaları listesinde yer alıyor. Oggusto ve yolcu360 lahmacununu anıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "oggusto",
+        "yolcu360 blog"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "27-kasap-oktay",
+      "name": "Kasap Oktay",
+      "district": "Şahinbey",
+      "address": "Düğmeci Mahallesi, Karahoca Sokak No:28/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "kanal",
+      "hook": "Düğmeci Mahallesi'nde lahmacun yapan bir kasap dükkânı.",
+      "foods": [
+        "27-antep-lahmacunu"
+      ],
+      "why": "Karahoca Sokak'taki kasap ve lahmacuncu. Oğuz Yenihayat'ın 2026 videosunda geçiyor; Büyükşehir Belediyesi'nin coğrafi işaret sitesi tescilli lahmacunu yapan yerler arasında sayıyor.",
+      "sources": [
+        "YouTube: Oğuz Yenihayat",
+        "Gaziantep Büyükşehir Belediyesi Coğrafi İşaret Portalı"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "27-yesemek-gaziantep-mutfagi",
+      "name": "Yesemek Gaziantep Mutfağı",
+      "district": "Şahinbey",
+      "address": "Türktepe Mahallesi, Hamdi Kutlar Caddesi No:51/1-B",
+      "lat": 37.0631502,
+      "lon": 37.3855585,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Yuvalama, ekşili köfte ve kuru dolma gibi tencere yemekleri.",
+      "foods": [
+        "27-gaziantep-alenazigi",
+        "27-antep-beyrani"
+      ],
+      "why": "Uzun Çarşı yakınındaki yöresel lokanta. Lezzet Noktaları listesinde; MICHELIN, Gault&Millau ve İncili rehberlerinin 2027 seçkilerinde yer alıyor. İlker Ayrık'ın Mayıs 2025 videosunda da geçiyor.",
+      "ids": {
+        "osm": "node/11254595954"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "MICHELIN Rehberi",
+        "Gault&Millau Türkiye",
+        "İncili Gastronomi Rehberi",
+        "oggusto",
+        "yemek.com",
+        "Gaziantep Büyükşehir Belediyesi Coğrafi İşaret Portalı",
+        "YouTube: İlker Ayrık",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "27-omac",
+      "name": "Omaç Gaziantep Mutfağı",
+      "district": "Şahinbey",
+      "address": "Karagöz Mahallesi, Bozağa Sokak No:14/1",
+      "lat": 37.0643502,
+      "lon": 37.3829657,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Alinazik, doğrama ve simit aşı gibi ev yemekleri pişer.",
+      "foods": [
+        "27-gaziantep-alenazigi"
+      ],
+      "why": "Karagöz Mahallesi'ndeki yöresel lokanta. Bakanlığın Lezzet Noktaları listesinde ve İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor. Belediyenin coğrafi işaret sitesi alinazik ve doğramasını listeliyor.",
+      "ids": {
+        "osm": "node/13484766675"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "Gaziantep Büyükşehir Belediyesi Coğrafi İşaret Portalı",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "27-anadolu-han-gane",
+      "name": "Anadolu Han Gane",
+      "district": "Şahinbey",
+      "address": "Karagöz Mahallesi, Alaüddevle Sokak No:3",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "meyhane",
+      "basis": "secki",
+      "hook": "Eski bir handa kebap, içli köfte ve yuvalama sofrası.",
+      "foods": [
+        "27-gaziantep-alenazigi",
+        "27-gaziantep-kusleme-kebabi",
+        "27-gaziantep-simit-kebabi"
+      ],
+      "why": "Anadolu Hanı'ndaki meyhane lokanta. Lezzet Noktaları listesinde, İncili Gastronomi Rehberi ile Gault&Millau'nun 2027 seçkilerinde yer alıyor. Belediyenin sitesi alinazik, küşleme ve simit kebabını listeliyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "Gault&Millau Türkiye",
+        "Gaziantep Büyükşehir Belediyesi Coğrafi İşaret Portalı"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "27-kasap-halil-usta",
+      "name": "Kasap Halil Usta Fırınlı Et Lokantası",
+      "district": "Şehitkamil",
+      "address": "Fatih Mahallesi, 22024 Nolu Sokak No:11",
+      "lat": 37.0809866,
+      "lon": 37.3479888,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "kanal",
+      "hook": "Soğan kebabı ve kış lahmacunuyla anılan bir et lokantası.",
+      "foods": [
+        "27-gaziantep-alenazigi",
+        "27-antep-beyrani",
+        "27-gaziantep-kusleme-kebabi",
+        "27-gaziantep-simit-kebabi"
+      ],
+      "why": "Fatih Mahallesi'ndeki et lokantası; Ayaküstü Lezzetler'in 2026 videosunda soğan kebabı ve kış lahmacunuyla geçiyor. Belediyenin coğrafi işaret sitesi alinazik, beyran, küşleme ve simit kebabını da listeliyor.",
+      "ids": {
+        "osm": "node/10614444195"
+      },
+      "sources": [
+        "YouTube: Ayaküstü Lezzetler",
+        "Gaziantep Büyükşehir Belediyesi Coğrafi İşaret Portalı",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "27-culcuoglu-et-lokantasi",
+      "name": "Çulcuoğlu Et Lokantası",
+      "district": "Şahinbey",
+      "address": "Suyabatmaz Mahallesi, Kalender Sokak No:6",
+      "lat": 37.058687,
+      "lon": 37.387386,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Patlıcan kebabı, küşleme ve içli köfte yenir.",
+      "foods": [
+        "27-gaziantep-kusleme-kebabi"
+      ],
+      "why": "Kalender Sokak'taki et lokantası. Bakanlığın Lezzet Noktaları listesinde ve İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor. Oggusto küşleme, yolcu360 patlıcan kebabı, yemek.com içli köfte için anıyor.",
+      "ids": {
+        "osm": "node/4461677796"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "oggusto",
+        "yolcu360 blog",
+        "yemek.com",
+        "bizevdeyokuz",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "27-sehr-i-kusleme",
+      "name": "Şehr-i Küşleme",
+      "district": "Şehitkamil",
+      "address": "Osmangazi Mahallesi, Abdülkadir Aksu Bulvarı No:96",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Küşleme ve simit kebabının yanında lahmacun çıkar.",
+      "foods": [
+        "27-gaziantep-kusleme-kebabi",
+        "27-gaziantep-simit-kebabi"
+      ],
+      "why": "Osmangazi Mahallesi'ndeki kebapçı. yemek.com karışık kebap, simit kebabı ve lahmacunuyla, bizevdeyokuz küşleme ve simit kebabıyla anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com",
+        "bizevdeyokuz",
+        "Gaziantep Büyükşehir Belediyesi Coğrafi İşaret Portalı"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "27-kahveci-fayat-usta",
+      "name": "Kahveci Fayat Usta",
+      "district": "Şahinbey",
+      "address": "Şekeroğlu Mahallesi, Uzun Çarşı Caddesi No:15/12 (Yeni Han)",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "icecek",
+      "basis": "yazili",
+      "hook": "Tarihî Yeni Han'da közde kahve ve zahter çayı içilir.",
+      "foods": [
+        "27-antep-menengic-kahvesi"
+      ],
+      "why": "Uzun Çarşı'daki Yeni Han'da bir kahveci. bizevdeyokuz menengiç kahvesiyle, Oggusto közde Türk kahvesi ve zahter çayıyla anıyor.",
+      "sources": [
+        "bizevdeyokuz",
+        "oggusto"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "27-udma-peynir-muzesi-restoran",
+      "name": "Udma Peynir Müzesi & Restoran",
+      "district": "Şahinbey",
+      "address": "Kozluca Mahallesi, Şehitler Caddesi, Çiftçi Sokak (Eski Hamam)",
+      "lat": 37.0614233,
+      "lon": 37.3887008,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "secki",
+      "hook": "Restore edilmiş hamamda peynir müzesi, kahvaltı ve market.",
+      "foods": [
+        "27-antep-peyniri"
+      ],
+      "why": "Kozluca'daki Eski Hamam'da müze, lokanta ve market bir arada; Antep peynirinin yapılışı anlatılıyor. Lezzet Noktaları listesinde ve İncili Gastronomi Rehberi'nin 2027 lezzet noktaları arasında yer alıyor.",
+      "ids": {
+        "osm": "way/1143707470"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "Sabah",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "27-kasap-selcuk",
+      "name": "Kasap Selçuk",
+      "district": "Şehitkamil",
+      "address": "Kamil Ocak Millet Bahçesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Millet Bahçesi içinde bir kasap ve et lokantası.",
+      "foods": [],
+      "why": "Kamil Ocak Millet Bahçesi'ndeki et lokantası; videolarda Kasap Selçuk Usta ve Kalite Et adlarıyla anılıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor. Atakan & Cemile'nin Haziran 2026 videosunda ve üç kanalda daha geçiyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "YouTube: Atakan & Cemile",
+        "YouTube: Oğuz Yenihayat",
+        "YouTube: Ayaküstü Lezzetler",
+        "YouTube: Milliyiyici"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "27-tadim-lokantasi",
+      "name": "Tadım Lokantası",
+      "district": "Şehitkamil",
+      "address": "Sanayi Mahallesi, Göllüce Caddesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Ayvalı lahmacun, ekşili köfte ve etli firik pilavı.",
+      "foods": [],
+      "why": "Sanayi Mahallesi'ndeki esnaf lokantası. Lezzet Noktaları listesinde ve Gurman Atlas'ta yer alıyor; Ayaküstü Lezzetler'in 2025, Oğuz Yenihayat'ın 2026 videosunda ev yemekleriyle geçiyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Gurman Atlas",
+        "bizevdeyokuz",
+        "YouTube: Oğuz Yenihayat",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "27-cigerci-ali-haydar",
+      "name": "Ciğerci Ali Haydar",
+      "district": "Şehitkamil",
+      "address": "Yaprak Mahallesi, Kepkep Sokak No:1",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Sabah ciğeriyle anılır; ciğer şiş yenir.",
+      "foods": [],
+      "why": "Yaprak Mahallesi'ndeki ciğerci; bazı gezi yazıları Şahinbey'de, kale altında bir adres veriyor. Lezzet Noktaları listesinde ve İncili Gastronomi Rehberi'nin 2027 lezzet noktaları arasında yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "yolcu360 blog",
+        "bizevdeyokuz"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "27-lokus-ciger",
+      "name": "Löküs Ciğer",
+      "district": "Şahinbey",
+      "address": "Karagöz Mahallesi, Derekenarı Caddesi No:27",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Derekenarı Caddesi'nde ciğer kebabı yenen bir salon.",
+      "foods": [],
+      "why": "Karagöz Mahallesi'ndeki ciğer kebapçısı. Lezzet Noktaları listesinde ve İncili Gastronomi Rehberi'nin 2027 lezzet noktaları arasında yer alıyor; Ayaküstü Lezzetler'in 2026 videosunda geçiyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "27-mutfak-sanatlari-merkezi",
+      "name": "Mutfak Sanatları Merkezi (MSM)",
+      "district": "Şehitkamil",
+      "address": "Sarıgüllük Mahallesi, Zübeyde Hanım Bulvarı No:39",
+      "lat": 37.0642325,
+      "lon": 37.3512899,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "founded": 2017,
+      "hook": "Yuvalama, şiveydiz ve firik pilavı gibi tencere yemekleri.",
+      "foods": [],
+      "why": "Yöresel mutfak lokantası; oggusto haftalık set menüsünü, yemek.com içli köftesini anıyor. Lezzet Noktaları listesinde, İncili Gastronomi Rehberi ile Gault&Millau'nun 2027 seçkilerinde yer alıyor.",
+      "ids": {
+        "osm": "node/5451600724"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "Gault&Millau Türkiye",
+        "oggusto",
+        "yolcu360 blog",
+        "yemek.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "27-firik-by-acioglu",
+      "name": "Firik by Acıoğlu",
+      "district": "Şahinbey",
+      "address": "Bey Mahallesi, Operatör Doktor Orhan Özbay Caddesi No:22",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Antep yemeklerinin yeni yorumları taş bir konakta sunulur.",
+      "foods": [],
+      "why": "Bey Mahallesi'nde, eski bir taş konaktaki lokanta; Antep mutfağını tadım menüsüyle yorumluyor. MICHELIN Rehberi'nin 2027 seçkisinde ve Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "MICHELIN Rehberi",
+        "oggusto"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "27-kunefehan",
+      "name": "Künefehan",
+      "district": "Şehitkamil",
+      "address": "Pancarlı Mahallesi, 19019 Nolu Sokak No:3",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Peynirli künefe, billuriye ve dondurmalı hasır.",
+      "foods": [],
+      "why": "Pancarlı Mahallesi'ndeki künefeci. Bakanlığın Lezzet Noktaları listesinde yer alıyor. yemek.com künefe, billuriye ve hasır tatlısıyla anıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "27-aksam-simit",
+      "name": "Akşam Simit",
+      "district": "Şehitkamil",
+      "address": "İncilipınar Mahallesi, Nail Bilen Caddesi No:6",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "firin",
+      "basis": "secki",
+      "hook": "İncilipınar'da bir simit fırını.",
+      "foods": [],
+      "why": "Nail Bilen Caddesi'ndeki simit fırını; kentte başka şubeleri de var. Bakanlığın Lezzet Noktaları listesinde ve İncili Gastronomi Rehberi'nin 2027 lezzet noktaları arasında yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "Gaziantep Büyükşehir Belediyesi Coğrafi İşaret Portalı"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "27-elmaci-pazari-kasapbasi",
+      "name": "Elmacı Pazarı Kasapbaşı",
+      "district": "Şahinbey",
+      "address": "Karatarla Mahallesi, Nasıroğlu Çarşısı No:6-8/A",
+      "lat": null,
+      "lon": null,
+      "role": "satis",
+      "kind": "urun",
+      "basis": "secki",
+      "hook": "Nasıroğlu Çarşısı'nda kuruyemiş ve susamlı kıtır helva satar.",
+      "foods": [],
+      "why": "Nasıroğlu Çarşısı'ndaki kuruyemiş ve helva dükkânı. İncili Gastronomi Rehberi'nin 2027 lezzet noktaları arasında yer alıyor; belediyenin sitesi susamlı kıtır helvasını listeliyor.",
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "Gaziantep Büyükşehir Belediyesi Coğrafi İşaret Portalı"
+      ],
+      "verifiedOn": "2026-12-26"
     }
   ],
   "buys": [
