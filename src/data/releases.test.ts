@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { DEFAULT_STAMP_THRESHOLD } from '../lib/journal/model';
 import { MAX_RECENT_SEARCHES } from '../lib/prefs/prefs';
 import { QUIZ_LENGTH } from '../lib/quiz';
+import { toLowerTr } from '../lib/turkish';
 import { strings } from '../strings';
 import { parseReleases, releases } from './releases';
 
@@ -82,8 +83,24 @@ describe('releases.json', () => {
     }
   });
 
-  it('en üstte 1.26.0 vardır: yeni ve güncellenen kayıtlar var', () => {
+  it('en üstte 1.27.0 vardır: yeni ve güncellenen kayıtlar var', () => {
     const { notes, ...counts } = releases[0];
+    expect(counts).toEqual({ version: '1.27.0', dataDate: '2026-12-26', added: 103, updated: 21 });
+    expect(notes).toHaveLength(3);
+  });
+
+  it('1.27.0 notları bölgenin yeni mekânlarını, tür adlarını ve sıralamayı ekrandaki adlarıyla, yüzdenin kuralını anar', () => {
+    const { notes } = releaseOf('1.27.0');
+    expect(notes[0]).toMatch(/^Doğu Anadolu'nun 14 ilinde 103 yeni mekân/);
+    const { kebap, lokanta, tatli, kahvalti } = strings.venueKinds;
+    expect([kebap, lokanta, tatli, kahvalti].filter((name) => !notes[1].includes(toLowerTr(name)))).toEqual([]);
+    expect(notes[1]).toMatch(/^Doğu Anadolu'da mekânlar türüyle görünür/);
+    expect(notes[1]).toContain(`"${strings.sortOptions.byKind}"`);
+    expect(notes[2]).toMatch(/yalnızca yer ve lezzetlerden hesaplanır; gidilen mekân sayısı ayrıca yazar\.$/);
+  });
+
+  it('1.26.0 yeni kayıt ekledi, var olanları güncelledi', () => {
+    const { notes, ...counts } = releaseOf('1.26.0');
     expect(counts).toEqual({ version: '1.26.0', dataDate: '2026-12-26', added: 30, updated: 322 });
     expect(notes).toHaveLength(3);
   });
@@ -191,12 +208,12 @@ describe('releases.json', () => {
   });
 
   it('1.18.0 – 1.11.1 atlas verisini değiştirmedi: kayıt sayıları sıfırdır', () => {
-    expect(releases.slice(8, 17).map((release) => release.version)).toEqual(['1.18.0', '1.17.0', '1.16.1', '1.16.0', '1.15.0', '1.14.0', '1.13.0', '1.12.0', '1.11.1']);
-    for (const release of releases.slice(8, 17)) {
+    expect(releases.slice(9, 18).map((release) => release.version)).toEqual(['1.18.0', '1.17.0', '1.16.1', '1.16.0', '1.15.0', '1.14.0', '1.13.0', '1.12.0', '1.11.1']);
+    for (const release of releases.slice(9, 18)) {
       expect(release).toMatchObject({ dataDate: '2026-12-22', added: 0, updated: 0 });
     }
     // 1.18.0'ın ve 1.17.0'ın ikişer yeniliği vardır; düzeltme sürümünün tek notu vardır.
-    expect(releases.slice(8, 17).map(({ notes }) => notes.length)).toEqual([2, 2, 1, 3, 3, 3, 3, 3, 3]);
+    expect(releases.slice(9, 18).map(({ notes }) => notes.length)).toEqual([2, 2, 1, 3, 3, 3, 3, 3, 3]);
   });
 
   it("1.18.0 notları widget'ı ve sürüm bağlantısını anar; ana ekranı görenin illeri de gördüğünü ve sayfanın tarayıcıda açıldığını söyler", () => {

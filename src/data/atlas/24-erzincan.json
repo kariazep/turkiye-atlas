@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 24,
-  "updatedOn": "2026-12-24",
+  "updatedOn": "2026-12-26",
   "contentLevel": 2,
   "tagline": "Tulum peyniri, Girlevik'in suları, Karanlık Kanyon ve iki tokmaklı kapılarıyla bilinir.",
   "intro": "Erzincan'ın görülecek yerlerinin çoğu ilçelerdedir. Ekşisu, Altıntepe ve Girlevik şehirden 11 ile 35 kilometre uzaktadır. Ergan'da kışın kayak yapılır. Kemaliye ayrı bir yolculuk ister: merkezden iki ile iki buçuk saat sürer, taş ve ahşap evleri ile kayaya oyulan Taş Yol orada görülür. Kemah'ta Mengüceklerin merkezi olan kale, Tercan'da Mama Hatun'un külliyesi vardır. Sofrada tulum peyniri, kesme kadayıf ve dutla ceviz dövülerek yapılan lök öne çıkar.",
@@ -672,7 +672,73 @@
       "verifiedOn": "2026-12-24"
     }
   ],
-  "venues": [],
+  "venues": [
+    {
+      "id": "24-lokhane",
+      "name": "Lökhane",
+      "district": "Kemaliye",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "tek-yayin",
+      "hook": "Dut kurusu ve cevizin dövülmesiyle yapılan lök burada tadılır.",
+      "foods": [
+        "24-kemaliye-lok-tatlisi"
+      ],
+      "why": "Kemaliye'de kuru dutla cevizden lök yapıp satan özel işletme. Hürriyet'in 2022 gezi yazısında adıyla geçiyor, 2021 tarihli ajans haberi de ilçedeki lökhaneyi anlatıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Hürriyet",
+        "Haber7 (AA)"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "24-evin-doner",
+      "name": "Evin Döner",
+      "district": "Merkez",
+      "address": "",
+      "lat": 39.74467,
+      "lon": 39.49057,
+      "role": "yeme-icme",
+      "kind": "doner",
+      "basis": "tek-yayin",
+      "hook": "Merkezde Erzincan döneri yenecek yerlerden.",
+      "foods": [],
+      "why": "Erzincan merkezindeki dönerci. Pegasus şehir rehberi Erzincan döneri için gösterdiği yerler arasında sayıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/14196396483"
+      },
+      "sources": [
+        "Pegasus şehir rehberi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "24-kebapistan",
+      "name": "Kebapistan",
+      "district": "Merkez",
+      "address": "",
+      "lat": 39.74712,
+      "lon": 39.48983,
+      "role": "yeme-icme",
+      "kind": "doner",
+      "basis": "tek-yayin",
+      "hook": "Adı kebap dese de rehberde döneriyle geçer.",
+      "foods": [],
+      "why": "Erzincan merkezindeki dönerci. Pegasus şehir rehberi (Kebabistan yazımıyla) Erzincan döneri için gösterdiği yerler arasında sayıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/14270053097"
+      },
+      "sources": [
+        "Pegasus şehir rehberi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-26"
+    }
+  ],
   "buys": [
     {
       "id": "24-erzincan-bakir-islemeciligi",

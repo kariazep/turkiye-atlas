@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 36,
-  "updatedOn": "2026-12-24",
+  "updatedOn": "2026-12-26",
   "contentLevel": 2,
   "tagline": "Ani'nin surları, sarıçamlar arasında kayak, gravyer ve kurutulmuş kaz etiyle bilinir.",
   "intro": "Kars, ortalama yüksekliği 1.971 metre olan ve kışı ekimden nisana uzanan bir platodadır. Kent merkezinde bazalt kale, eteğinde Kümbet Camii ile Taşköprü ve Rus döneminden kalma yapılar görülür. Arpaçay kıyısındaki Ani, surları ve kiliseleriyle UNESCO Dünya Mirası Listesi'ndedir. Sarıkamış'ta sarıçam ormanında kayılır, şehitlikler ziyaret edilir. Sofrada piti ve hangel vardır; kaz eti, kete, kaşar, gravyer ve bal tescillidir.",
@@ -751,6 +751,8 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
       "hook": "Kazın yanına ev yapımı turşu ve reyhan şerbeti konur.",
       "foods": [
         "36-kars-kaz-eti",
@@ -778,6 +780,8 @@
       "lat": 40.60219,
       "lon": 43.09349,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
       "hook": "Pitiden umaç helvasına kadar yöre yemekleri aynı sofrada bulunur.",
       "foods": [
         "36-kars-kaz-eti",
@@ -808,6 +812,8 @@
       "lat": 40.60523,
       "lon": 43.09713,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
       "hook": "Kaz hem tandırda pişmiş hem de pilavlı olarak sunulur.",
       "foods": [
         "36-kars-kaz-eti"
@@ -822,6 +828,200 @@
         "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "36-gastrokars",
+      "name": "Gastrokars",
+      "district": "Merkez",
+      "address": "Halit Paşa Caddesi",
+      "lat": 40.60818,
+      "lon": 43.09271,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Evelik aşı için önerilen bir şehir merkezi lokantası.",
+      "foods": [
+        "36-evelik-asi"
+      ],
+      "why": "Kars merkezinde yöresel yemek veren bir lokanta. Yolcu360 Mayıs 2026'da evelik aşı için öneriyor; Milliyet'in Ekim 2022 tarihli Kars yazısında da adı geçiyor.",
+      "ids": {
+        "osm": "node/13930601601"
+      },
+      "sources": [
+        "yolcu360",
+        "Milliyet",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "36-pushkin",
+      "name": "Pushkin Restaurant",
+      "district": "Merkez",
+      "address": "",
+      "lat": 40.60941,
+      "lon": 43.09162,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "kanal",
+      "hook": "Tarihi bir binada hangel; akşamları canlı müzik ve dans gösterisi.",
+      "foods": [
+        "36-hangel"
+      ],
+      "why": "Kars merkezinde, tarihi binada bir lokanta. Ayaküstü Lezzetler'in Aralık 2022 videosunda ve muthisyerler'in Mayıs 2026 yazısında hangeliyle geçiyor; 2024 tarihli bir gezi yazısı akşamki dans gösterisini anlatıyor.",
+      "ids": {
+        "osm": "node/12839782910"
+      },
+      "sources": [
+        "YouTube: Ayaküstü Lezzetler",
+        "muthisyerler",
+        "Nomadic Niko",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "36-gunes-lokantasi",
+      "name": "Güneş Lokantası",
+      "district": "Merkez",
+      "address": "Yusufpaşa Mahallesi, Kurtuluş Boy Caddesi No:57",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Piti, mercimek çorbası, kuru fasulyeli pilav ve dolma.",
+      "foods": [
+        "36-piti"
+      ],
+      "why": "Merkezde bir esnaf lokantası. obilet blog pitisi ve sulu yemekleriyle, Yeni Bakış Haber Şubat 2024'te hızlı servisi ve yöresel yemekleriyle anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "obilet blog",
+        "Yeni Bakış Haber"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "36-kristal-doner",
+      "name": "Kristal Döner ve Yemek Salonu",
+      "district": "Merkez",
+      "address": "Halitpaşa Caddesi No:127",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Lavaşla iki aşamada yenen piti; yanında döner ve ev yemekleri.",
+      "foods": [
+        "36-piti"
+      ],
+      "why": "Halitpaşa Caddesi'nde bir yemek salonu. İstanbul Food 2010'da, Turkey from the Inside ise “Cafe Kristal” adıyla pitisini anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "İstanbul Food",
+        "Turkey from the Inside"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "36-ocakbasi-restoran",
+      "name": "Ocakbaşı Restoran",
+      "district": "Merkez",
+      "address": "Atatürk Caddesi No:276",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Hamura sarılı, peynirli ve susamlı ejder kebabı; Kars kazı da var.",
+      "foods": [
+        "36-kars-kaz-eti"
+      ],
+      "why": "Atatürk Caddesi'nde bir kebap lokantası. Hürriyet 2004'te ızgara, döner ve pidesiyle, Fodor's ali nazik, ejder kebabı ve kazıyla aynı adreste anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Hürriyet",
+        "Fodor's"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "36-tadim-doner",
+      "name": "Tadım Döner",
+      "district": "Merkez",
+      "address": "Yusufpaşa Mahallesi, Kazım Karabekir Caddesi No:18",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "doner",
+      "basis": "kanal",
+      "hook": "Kuyruk yağıyla pişen, tabakta gelen döner.",
+      "foods": [],
+      "why": "Kars merkezinde bir dönerci. Ayaküstü Lezzetler'in Aralık 2022 videosunda, obilet blogda ve Yeni Bakış Haber'in Şubat 2024 yazısında döneriyle geçiyor. Gitmeden bakılmalı.",
+      "sources": [
+        "YouTube: Ayaküstü Lezzetler",
+        "obilet blog",
+        "Yeni Bakış Haber"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "36-donerci-can-baba",
+      "name": "Dönerci Can Baba",
+      "district": "Sarıkamış",
+      "address": "Belediye Caddesi No:245",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "doner",
+      "basis": "kanal",
+      "hook": "Döner; yanında kebap, pide ve çorba da var.",
+      "foods": [],
+      "why": "Sarıkamış'ta bir dönerci. Milliyiyici'nin Mart 2020 videosunda “Can Baba Döner” adıyla geçiyor; Hürriyet 2004'te kebap, pide ve çorbasıyla anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "YouTube: Milliyiyici",
+        "Hürriyet"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "36-koculu-peynircilik",
+      "name": "Koçulu Peynircilik",
+      "district": "Merkez",
+      "address": "Boğatepe Köyü",
+      "lat": null,
+      "lon": null,
+      "role": "satis",
+      "kind": "urun",
+      "basis": "kanal",
+      "hook": "Gravyerin yanında eski kaşar, malakan ve saçak peyniri.",
+      "foods": [
+        "36-kars-gravyer-peyniri",
+        "36-kars-kasari"
+      ],
+      "why": "Boğatepe Köyü'nde peynir yapan bir mandıra. Ayaküstü Lezzetler'in Aralık 2022 videosunda satış yeri olarak, Gazete Oksijen'in Kasım 2021 yazısında peynir rotasının durağı olarak geçiyor. Gitmeden bakılmalı.",
+      "sources": [
+        "YouTube: Ayaküstü Lezzetler",
+        "Gazete Oksijen"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "36-kilicoglu-pastanesi",
+      "name": "Kılıçoğlu Pastanesi",
+      "district": "Merkez",
+      "address": "Ortakapı Mahallesi, Atatürk Caddesi No:51",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "yazili",
+      "hook": "Tarihi bir binada kahvaltı ve tatlı.",
+      "foods": [],
+      "why": "Atatürk Caddesi'nde, tarihi binada bir pastane. obilet blog kahvaltısı ve tatlılarıyla, Seymen Bozaslan 2018'de binası ve kahvaltısıyla anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "obilet blog",
+        "Seymen Bozaslan"
+      ],
+      "verifiedOn": "2026-12-26"
     }
   ],
   "buys": [

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 75,
-  "updatedOn": "2026-12-24",
+  "updatedOn": "2026-12-26",
   "contentLevel": 2,
   "tagline": "Kışın buz tutan gölü, sarp kayalıktaki kalesi, kaz eti ve Damal bebeğiyle bilinir.",
   "intro": "Ardahan, Gürcistan sınırında, kışı soğuk geçen yüksek bir yayla ilidir. Kentin ortasında, Kura kıyısında Kanuni döneminde bugünkü biçimini alan kale durur. Çıldır Gölü kışın donar, üstünde atlı kızakla gezilir; Şeytan Kalesi bir kanyonun ortasındaki kayalıkta yükselir. Damal'da yaz başında bir tepenin gölgesi Atatürk'ün profilini andırır. Sofrada kaz eti, hıngel ve ayran aşı vardır; Göle kaşarı, Hanak'ın tel peyniri, çiçek balı ve Posof'un içi de kırmızı elması yörenin öteki lezzetleridir.",
@@ -551,6 +551,8 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "yazili",
       "hook": "Duvarları burada yemek yemiş film yıldızlarının fotoğraflarıyla doludur.",
       "foods": [
         "75-cildir-golu-baligi"

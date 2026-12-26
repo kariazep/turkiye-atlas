@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 23,
-  "updatedOn": "2026-12-24",
+  "updatedOn": "2026-12-26",
   "contentLevel": 2,
   "tagline": "Harput'un taş yapıları, Hazar Gölü ve üzümden gelen lezzetleriyle bilinir.",
   "intro": "Elazığ gezisinin çekirdeği Harput'tur: kale, Ulu Cami ve Sarahatun Camii eski yerleşimde birbirine yakın durur. Şehir merkezinde Kapalı Çarşı orcik, peynir ve baharat tezgâhlarıyla alışverişi toplar. Güneyde Hazar Gölü ve Hazarbaba, doğuda Palu Kalesi ayrı birer günlük geziye uygundur. Sofrada Harput köftesi, içli köfte, sırın ve Palu tava öne çıkar; Öküzgözü ile Boğazkere üzümleri ve cevizli orcik ilin bağ kültürünü anlatır.",
@@ -1307,6 +1307,8 @@
       "lat": 38.70152,
       "lon": 39.25032,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
       "hook": "Harput'ta şehir manzarasına karşı yöre köftesi ve çorbası yenir.",
       "foods": [
         "23-harput-koftesi",
@@ -1335,6 +1337,8 @@
       "lat": 38.67499,
       "lon": 39.22396,
       "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "yazili",
       "hook": "Salçalı köfte, tost gibi bastırılmış ekmek arasında gelir.",
       "foods": [
         "23-ekmek-arasi-salcali-kofte"
@@ -1362,6 +1366,8 @@
       "lat": 38.67026,
       "lon": 39.20668,
       "role": "yeme-icme",
+      "kind": "firin",
+      "basis": "yazili",
       "hook": "Peyniri şekerle buluşturan yöre pidesini tatmak için gidilir.",
       "foods": [
         "23-elazig-tatli-peynirli-ekmegi"
@@ -1385,6 +1391,8 @@
       "lat": 38.66983,
       "lon": 39.21761,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
       "hook": "Günün menüsüyle yöre yemeklerini tek sofrada tattırır.",
       "foods": [
         "23-harput-koftesi"
@@ -1406,6 +1414,8 @@
       "lat": 38.66819,
       "lon": 39.18189,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
       "hook": "İçli köftenin yanında kara kavurma ve mumbar da bulunur.",
       "foods": [
         "23-icli-kofte"
@@ -1431,6 +1441,8 @@
       "lat": 38.67499,
       "lon": 39.22246,
       "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "yazili",
       "hook": "Dolangeri hem sade hem kaymaklı sunan bir çarşı tatlıcısıdır.",
       "foods": [
         "23-dolanger"
@@ -1454,6 +1466,8 @@
       "lat": 38.70445,
       "lon": 39.25274,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
       "hook": "Et yemekleri Harput'ta eski bir hamam yapısının içinde yenir.",
       "foods": [
         "23-dolanger"
@@ -1481,6 +1495,8 @@
       "lat": 38.69895,
       "lon": 39.25454,
       "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
       "hook": "Güne patila, tulum ve kavurmalı bir serpme kahvaltıyla başlatır.",
       "foods": [
         "23-patila"
@@ -1507,6 +1523,8 @@
       "lat": 38.66983,
       "lon": 39.1859,
       "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "yazili",
       "hook": "Yörenin vişnesini dondurma olarak tatmak için uğranır.",
       "foods": [
         "23-elazig-visne-dondurmasi"
@@ -1528,6 +1546,8 @@
       "lat": 38.6739,
       "lon": 39.22268,
       "role": "satis",
+      "kind": "urun",
+      "basis": "yazili",
       "hook": "Orcik, leblebi ve kahveyi bir arada bulduran alışveriş durağıdır.",
       "foods": [
         "23-elazig-orcigi",
@@ -1547,6 +1567,94 @@
         "bizevdeyokuz"
       ],
       "verifiedOn": "2026-12-22"
+    },
+    {
+      "id": "23-kadayifci-murat-usta",
+      "name": "Kadayıfçı Murat Usta",
+      "district": "Merkez",
+      "address": "Sürsürü Mahallesi, 160. Sokak",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "yazili",
+      "hook": "Kadayıf ve baklavanın yanında künefe ve soğuk baklava da var.",
+      "foods": [
+        "23-dolanger"
+      ],
+      "why": "Kadayıf, künefe ve baklavasıyla anılan tatlıcı. Üç gezi ve yemek rehberinde geçiyor; Pegasus “Tatlıcı Murat Usta” adıyla dolanger yenecek yerler arasında sayıyor. Kentte başka şubeleri de var. Gitmeden bakılmalı.",
+      "sources": [
+        "bizevdeyokuz",
+        "Harbi Yiyorum",
+        "Pegasus şehir rehberi"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "23-kapali-carsi-firini",
+      "name": "Kapalı Çarşı Fırını",
+      "district": "Merkez",
+      "address": "Tarihi Kapalı Çarşı",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "firin",
+      "basis": "yazili",
+      "founded": 1928,
+      "hook": "Yağlı ekmek ve tatlı peynirli ekmek aynı ocaktan çıkar.",
+      "foods": [
+        "23-yagli-ekmek",
+        "23-elazig-tatli-peynirli-ekmegi",
+        "23-patila"
+      ],
+      "why": "Kapalı Çarşı'nın içindeki eski fırın. Yağlı ve peynirli ekmeğiyle iki ayrı yazıda geçiyor; yerel haber Ramazan dışında patila da yapıldığını yazıyor. Yazılar 2021'den. Gitmeden bakılmalı.",
+      "sources": [
+        "Elazığ Online",
+        "Harbi Yiyorum"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "23-gurbuzler-kuruyemis",
+      "name": "Gürbüzler Kuruyemiş",
+      "district": "Merkez",
+      "address": "Tarihi Kapalı Çarşı çevresi (bir kaynak içinde, öteki hemen dışında diyor)",
+      "lat": null,
+      "lon": null,
+      "role": "satis",
+      "kind": "urun",
+      "basis": "yazili",
+      "hook": "Orcik, Ağın leblebisi, pestil ve kuru dut bir arada alınır.",
+      "foods": [
+        "23-elazig-orcigi",
+        "23-agin-leblebisi"
+      ],
+      "why": "Kapalı Çarşı'nın yanındaki kuruyemişçi; ev yapımı orcik, Ağın leblebisi, pekmez ve pestil satıyor. Bir gezi rehberi ve Timeturk'ün Elazığ mutfağı yazısı burayı gösteriyor. Gitmeden bakılmalı.",
+      "sources": [
+        "bizevdeyokuz",
+        "Timeturk"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "23-circir-alabalik-tesisleri",
+      "name": "Çırçır Şelalesi Alabalık Tesisleri",
+      "district": "Keban",
+      "address": "Çırçır Şelalesi yanı, Keban Barajı'nın altı",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "yazili",
+      "hook": "Alabalık katmerden Adana usulüne kadar değişik biçimlerde pişirilir.",
+      "foods": [],
+      "why": "Keban'da, şelalenin yanında soğuk suda yetiştirilen alabalığın yendiği tesis. Bir gezi rehberi ve Yolcu360'ın Ocak 2026 yazısı burayı alabalığıyla anlatıyor.",
+      "sources": [
+        "bizevdeyokuz",
+        "yolcu360 blog",
+        "Ensonhaber (İHA)"
+      ],
+      "verifiedOn": "2026-12-26"
     }
   ],
   "buys": [

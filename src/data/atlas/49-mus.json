@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 49,
-  "updatedOn": "2026-12-24",
+  "updatedOn": "2026-12-26",
   "contentLevel": 2,
   "tagline": "Malazgirt'in savaş alanı, baharda lale açan ovası ve lahana turşulu yemekleriyle bilinir.",
   "intro": "Muş Ovası'nda lale, karlı dağların eteğinde her bahar üç hafta kadar açar. Malazgirt'te 1071 savaşının anıldığı park ile Bizans döneminden bir kale, kent merkezinde eski camiler, Yıldızlı Han ve müze gezilir. Murat Nehri'ni Selçuklu dönemine tarihlenen bir köprü aşar; ilin göllerinde kuşlar görülür. Sofrada lahana öne çıkar: kışlık çorti turşusu ete ve yarmaya katılır, yaprağı da sarılır. Köfte, çorti aşı, çorti turşusu ve eski kaşar tescillidir.",
@@ -611,7 +611,51 @@
       "verifiedOn": "2026-12-24"
     }
   ],
-  "venues": [],
+  "venues": [
+    {
+      "id": "49-park-lokantasi",
+      "name": "Muş Park Lokantası",
+      "district": "Merkez",
+      "address": "",
+      "lat": 38.73275,
+      "lon": 41.48977,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Muş köftesi için şehir rehberinin verdiği adres.",
+      "foods": [
+        "49-mus-koftesi"
+      ],
+      "why": "Muş merkezinde lokanta. Pegasus şehir rehberi Muş köftesiyle anıyor; Yolcu360'ın Kasım 2025'te güncellenen Muş yazısı da önerdiği lokantalar arasında sayıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/1799416679"
+      },
+      "sources": [
+        "Pegasus şehir rehberi",
+        "yolcu360 blog",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "49-hanimeli-kafe",
+      "name": "Hanımeli Kafe",
+      "district": "Bulanık",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "tek-yayin",
+      "hook": "Kaz etli yemekler her gün pişiyor; yöre yemekleri kadınların elinden.",
+      "foods": [],
+      "why": "Bulanık'ın merkezinde, yedi kadının çalıştığı iki katlı kafe; Kaymakamlık vakfının desteğiyle açıldı. Gazete Vatan'ın Ocak 2025 haberinde yöre yemekleri ve kaz etiyle anılıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Gazete Vatan (AA)"
+      ],
+      "verifiedOn": "2026-12-26"
+    }
+  ],
   "buys": [
     {
       "id": "49-mus-hali-ve-kilimi",

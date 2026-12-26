@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 44,
-  "updatedOn": "2026-12-24",
+  "updatedOn": "2026-12-26",
   "contentLevel": 2,
   "tagline": "Kayısısı, Arslantepe'nin kerpiç sarayı ve kâğıda sarılıp pişen kuzusuyla bilinir.",
   "intro": "Malatya'nın en önemli tarım ürünü kayısıdır. Kurusu, 2023 depremlerinde yıkılan ve büyük bölümü yeniden yapılan Şire Pazarı'nda satılır. Merkeze 7 kilometre kadar uzaktaki Arslantepe'de kerpiç saray gezilir; çıkan eserlerin bir bölümü, Ağustos 2026'da yeniden açılan Malatya Müzesi'ndedir. Darende'de Somuncu Baba Külliyesi ile Tohma Kanyonu yan yana, Akçadağ'da Levent Vadisi vardır. Burada köfte denince akla bulgur gelir: analı kızlı ve haşlanan içli köfte. Kiraz yaprağı sarması yoğurtlu yapılır.",
@@ -778,6 +778,8 @@
       "lat": 38.34805,
       "lon": 38.29181,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
       "hook": "Kebabın ardından kaymaklı kayısı tatlısı da servis edilir.",
       "foods": [
         "44-malatya-kagit-kebabi",
@@ -798,23 +800,386 @@
     {
       "id": "44-tarihi-haci-baba-lokantasi",
       "name": "Tarihi Hacı Baba Lokantası",
-      "district": "Battalgazi",
-      "address": "Depremden önce Halfettin Mahallesi, Halfettin Sokak; güncel adres doğrulanmadı",
+      "district": "Yeşilyurt",
+      "address": "Yakınca Mahallesi, Şehit Mürsel Karataş Caddesi No:25 (Ankara asfaltı 7. km)",
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
       "hook": "Depremden önce kağıt kebabıyla anılan et lokantalarındandır.",
       "foods": [
         "44-malatya-kagit-kebabi"
       ],
-      "why": "2023 depreminde dükkânları zarar gördü; adı 2026 Kültür Yolu Festivali'nin lezzet noktaları arasında geçiyor. Bugünkü adresi doğrulanamadı; gitmeden sorulmalı.",
+      "why": "Kağıt kebabıyla anılan eski et lokantası. 2023 depreminden önce Halfettin Mahallesi'ndeydi; Bakanlığın 2026 Lezzet Noktaları listesinde Yeşilyurt'taki adresiyle yer alıyor.",
       "sources": [
         "bizevdeyokuz",
         "Pegasus şehir rehberi",
         "Hürriyet",
-        "Hürriyet Daily News"
+        "Hürriyet Daily News",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
       ],
-      "verifiedOn": "2026-12-24"
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "44-fenomen-ev-yemekleri",
+      "name": "Fenomen Ev Yemekleri",
+      "district": "Yeşilyurt",
+      "address": "Tecde Mahallesi, Güngör Caddesi No:67/D",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Kiraz yaprağı sarmasının yanında bumbar ve ev baklavası da çıkar.",
+      "foods": [
+        "44-yesilyurt-kiraz-yapragi-sarmasi"
+      ],
+      "why": "Tecde'de kadınların çalıştığı ev yemekleri lokantası. Bakanlığın Lezzet Noktaları listesinde yer alıyor; Ağustos 2026 haberleri burayı kiraz yaprağı sarması, bumbar ve yaprak sarmayla anıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "GZT (AA)",
+        "Dünya",
+        "İncili Gastronomi Rehberi"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "44-sami-kasap-yoresel",
+      "name": "Sami Kasap Yöresel",
+      "district": "Yeşilyurt",
+      "address": "Karakavak Mahallesi, Altın Kayısı Bulvarı, Bey Konakları altı No:8/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "İçli köfte, analı kızlı ve kiraz yaprağı sarması aynı mutfaktan çıkar.",
+      "foods": [
+        "44-malatya-icli-koftesi",
+        "44-malatya-anali-kizli-kofte",
+        "44-yesilyurt-kiraz-yapragi-sarmasi"
+      ],
+      "why": "Karakavak'ta yöresel ev yemekleri yapan lokanta. Bakanlığın Lezzet Noktaları listesinde yer alıyor; yemekleri tek tek sayan gezi yazısı 2019'dan, o yüzden istenen yemek önceden sorulmalı.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "bizevdeyokuz"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "44-karin-bumbar",
+      "name": "Karın & Bumbar",
+      "district": "Battalgazi",
+      "address": "2019'daki adres: Zafer Mahallesi, Mehmet Buyruk Caddesi No:21; güncel adres doğrulanmadı",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Bumbar dolmasının yanında analı kızlı ve içli köfte de yapılır.",
+      "foods": [
+        "44-malatya-icli-koftesi",
+        "44-malatya-anali-kizli-kofte",
+        "44-yesilyurt-kiraz-yapragi-sarmasi"
+      ],
+      "why": "Bumbar dolmasıyla anılan yöresel yemek lokantası. İncili Gastronomi Rehberi'nin 2027 lezzet noktalarından; yemekleri sayan yazı 2019'dan ve oradaki adresin deprem sonrası durumu doğrulanmadı. Gitmeden bakılmalı.",
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "bizevdeyokuz"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "44-koyunoglu-kurabiye",
+      "name": "Koyunoğlu Kurabiye",
+      "district": "Battalgazi",
+      "address": "2019'daki adres: Hamidiye Mahallesi, Mimar Sinan Caddesi No:13; güncel adres doğrulanmadı",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Malatya kurabiyesi almak için gösterilen dükkân.",
+      "foods": [
+        "44-malatya-kurabiyesi"
+      ],
+      "why": "Malatya kurabiyesi satan dükkân. İncili Gastronomi Rehberi'nin 2027 lezzet noktalarından; adresi veren yazı 2019'dan ve dükkânın deprem sonrası yeri doğrulanmadı. Gitmeden bakılmalı.",
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "bizevdeyokuz"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "44-yildirim-kayisi-kuruyemis",
+      "name": "Yıldırım Kayısı & Kuruyemiş",
+      "district": "Yeşilyurt",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "satis",
+      "kind": "urun",
+      "basis": "secki",
+      "hook": "Kuru kayısı ve kuruyemiş almak için bir satış yeri.",
+      "foods": [
+        "44-malatya-kayisisi"
+      ],
+      "why": "Yeşilyurt'ta kayısı ve kuruyemiş satan dükkân. İncili Gastronomi Rehberi'nin 2027 lezzet noktaları arasında yer alıyor; sokak adresi kaynakta yazmıyor.",
+      "sources": [
+        "İncili Gastronomi Rehberi"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "44-kirazli-konak",
+      "name": "Kirazlı Konak",
+      "district": "Yeşilyurt",
+      "address": "Gündüzbey Mahallesi, Ağcapınar Caddesi No:13",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "secki",
+      "hook": "Gündüzbey'de pişili, börekli serpme kahvaltı yapılır.",
+      "foods": [],
+      "why": "Gündüzbey'deki restoran; kahvaltısında peynir, zeytin, reçel, pişi ve börek var. Bakanlığın Lezzet Noktaları listesinde ve yemek.com'un Kasım 2026 kahvaltı yazısında yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "44-ali-dayi-balik",
+      "name": "Ali Dayı Balık",
+      "district": "Yeşilyurt",
+      "address": "İnönü Caddesi, Sümer Park içi (Malatya Park karşısı)",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "secki",
+      "hook": "Sümer Park'ın içinde alabalık ve balık yenir.",
+      "foods": [],
+      "why": "Sümer Park içindeki balık lokantası. Bakanlığın Lezzet Noktaları listesinde ve İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "44-koc-et",
+      "name": "Koç Et",
+      "district": "Yeşilyurt",
+      "address": "Aşağıbağlar Mahallesi, İsmetpaşa Caddesi No:145/B",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Izgara ve fırın etinin yanında şarküteri ve meze de bulunur.",
+      "foods": [],
+      "why": "Aşağıbağlar'da ızgara, fırın, şarküteri ve mezeyi bir arada sunan et lokantası. Bakanlığın Lezzet Noktaları listesinde ve İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "44-oz-gungor-kebap",
+      "name": "Öz Güngör Kebap Salonu",
+      "district": "Yeşilyurt",
+      "address": "Çilesiz Mahallesi, Mıhlıdut Caddesi, Mizan Sokak No:3/F",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Zırhla kıyılan etten yapılan kebabıyla bilinir.",
+      "foods": [],
+      "why": "Eskiden Battalgazi'deki çarşıda olan kebapçının bugünkü adresi Çilesiz'de. Bakanlığın Lezzet Noktaları listesinde ve İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor; zırh kıyması kebabıyla anılıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "bizevdeyokuz"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "44-kaburga-sofrasi-tavaci-sukru",
+      "name": "Malatya Kaburga Sofrası Tavacı Şükrü",
+      "district": "Yeşilyurt",
+      "address": "Yakınca Mahallesi, Ankara Yolu Caddesi No:1/1 (akaryakıt istasyonu içi)",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Ankara yolu üzerinde kaburga ve tava için bir sofra.",
+      "foods": [],
+      "why": "Yakınca'da, yol üstündeki bir akaryakıt istasyonunun içinde yer alan yöresel et lokantası. Bakanlığın Lezzet Noktaları listesinde ve İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "44-cinar-et-kavurma-kahvalti",
+      "name": "Çınar Et & Kavurma Kahvaltı",
+      "district": "Kale",
+      "address": "Bağlıca Mahallesi, İzollu Caddesi No:1/1",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Kale ilçesinde et, kavurma ve kahvaltı aynı yerde bulunur.",
+      "foods": [],
+      "why": "Kale'nin Bağlıca Mahallesi'nde et, kavurma ve kahvaltı sunan lokanta. Bakanlığın Lezzet Noktaları listesinde ve İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "44-mdk-tatli",
+      "name": "MDK Tatlı",
+      "district": "Yeşilyurt",
+      "address": "Bostanbaşı Mahallesi, Barguzu Caddesi No:100/4",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Kadayıf ve künefe için Bostanbaşı'nda bir tatlıcı.",
+      "foods": [],
+      "why": "Bostanbaşı'nda kadayıf, künefe ve tatlı satan dükkân. Bakanlığın Lezzet Noktaları listesinde ve İncili Gastronomi Rehberi'nin 2027 lezzet noktaları arasında yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "44-tatlici-celal-usta",
+      "name": "Tatlıcı Celal Usta",
+      "district": "Battalgazi",
+      "address": "Selçuklu Mahallesi, Köprüağzı Caddesi No:17",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Battalgazi tarafında tatlı molası verilecek bir dükkân.",
+      "foods": [],
+      "why": "Selçuklu Mahallesi'nde bir tatlıcı. Bakanlığın Lezzet Noktaları listesinde ve İncili Gastronomi Rehberi'nin 2027 lezzet noktaları arasında yer alıyor; hangi tatlıyla öne çıktığı kaynaklarda yazmıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "44-dondurmaci-abdullah-usta",
+      "name": "Dondurmacı Abdullah Usta",
+      "district": "Battalgazi",
+      "address": "Kernek Mahallesi, Kanalboyu Caddesi, Bilgiç Apartmanı altı No:7",
+      "lat": 38.34573,
+      "lon": 38.32469,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Kanalboyu'nda yürürken uğranacak bir dondurmacı.",
+      "foods": [],
+      "why": "Kernek'te, Kanalboyu Caddesi üzerindeki dondurmacı. Bakanlığın Lezzet Noktaları listesinde ve İncili Gastronomi Rehberi'nin 2027 lezzet noktaları arasında yer alıyor.",
+      "ids": {
+        "osm": "node/5465079021"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "44-cigkofteci-mehmet-usta",
+      "name": "Çiğköfteci Mehmet Usta",
+      "district": "Yeşilyurt",
+      "address": "Karakavak Mahallesi, Abdurrahman Gazi Caddesi No:24/E",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "secki",
+      "hook": "Karakavak Mahallesi'nde çiğ köfte yenecek bir adres.",
+      "foods": [],
+      "why": "Karakavak'taki çiğ köfteci. Bakanlığın Lezzet Noktaları listesinde ve İncili Gastronomi Rehberi'nin 2027 lezzet noktaları arasında yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "44-cigkofteci-muslum-usta",
+      "name": "Çiğköfteci Müslüm Usta",
+      "district": "Yeşilyurt",
+      "address": "Özalper Mahallesi, Tevfik Temelli Caddesi No:4/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "secki",
+      "hook": "Özalper Mahallesi'nde çiğ köfte yenecek bir adres.",
+      "foods": [],
+      "why": "Özalper Mahallesi'ndeki çiğ köfteci. Bakanlığın Lezzet Noktaları listesinde ve İncili Gastronomi Rehberi'nin 2027 lezzet noktaları arasında yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "44-surgu-ali-dayi-alabalik",
+      "name": "Sürgü Ali Dayı Alabalık Restoran",
+      "district": "Doğanşehir",
+      "address": "Sürgü Mahallesi, Malatya Caddesi No:1",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "secki",
+      "hook": "Sürgü'de yol üstünde alabalık yenir.",
+      "foods": [],
+      "why": "Doğanşehir'in Sürgü Mahallesi'ndeki alabalık lokantası. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "44-arzu-ata-ekmek",
+      "name": "Arzu Ata Ekmek",
+      "district": "Yeşilyurt",
+      "address": "Aşağıbağlar Mahallesi, İsmetpaşa Caddesi No:168",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "firin",
+      "basis": "secki",
+      "hook": "Aşağıbağlar'da ekmek almak için bir fırın.",
+      "foods": [],
+      "why": "Aşağıbağlar Mahallesi'ndeki ekmek fırını. Bakanlığın Lezzet Noktaları listesinde yer alıyor; hangi ekmekle öne çıktığı listede yazmıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-26"
     }
   ],
   "buys": [

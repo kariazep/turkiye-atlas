@@ -42,7 +42,9 @@ vi.mock('../data/atlas/index.ts', async (importOriginal) => {
 });
 
 const MARDIN_VENUES = venueCount(47);
-// Elazığ, Mardin ve örnek illerin kayıtlarına bağlı beklentiler; Mardin'inkiler atlastan sayılır.
+// Mekânlarının hepsinin konumu olan ilk il.
+const LOCATED_PLATE = provinces.map(({ plate }) => plate).find((plate) => venueCount(plate).located > 0 && venueCount(plate).unlocated === 0) as number;
+// Elazığ, Mardin ve örnek illerin kayıtlarına bağlı beklentiler; mekân sayıları atlastan sayılır.
 const DATA = {
   elazig: '27 KAYIT · 6 İŞARET',
   elazigZoomed: '14 KAYIT · 5 İŞARET',
@@ -50,7 +52,7 @@ const DATA = {
   pin: { id: '23-golan-kaplicalari', name: 'Golan Kaplıcaları', label: 'Golan Kaplıcaları, Kaplıca, gitmedim', row: 'Kaplıca · Karakoçan' },
   palu: /^3 KAYIT · \d İŞARET$/,
   paluOption: 'Palu (3)',
-  elazigVenues: /^10 KAYIT · \d İŞARET$/,
+  locatedVenues: new RegExp(`^${venueCount(LOCATED_PLATE).total} KAYIT · \\d İŞARET$`),
   mardinVenues: new RegExp(`^${MARDIN_VENUES.located} KAYIT · \\d İŞARET$`),
   mardinTotal: MARDIN_VENUES.total,
   mardinUnlocated: MARDIN_VENUES.unlocated,
@@ -310,8 +312,8 @@ describe('haritadaki kayıtlar', () => {
     // Başka ilin haritasında açık kalmaz.
     await browserBack('#/il/44/mekanlar');
     expect(button(strings.mapView.unlocated(1)).attributes.get('aria-expanded')).toBe('false');
-    await browserBack(VENUES);
-    expect(countLine()).toMatch(DATA.elazigVenues);
+    await browserBack(`#/il/${LOCATED_PLATE}/mekanlar`);
+    expect(countLine()).toMatch(DATA.locatedVenues);
     expect(buttons().filter((name) => name.startsWith('Haritada yeri yok'))).toEqual([]);
   });
 

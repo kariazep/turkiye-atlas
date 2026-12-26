@@ -256,6 +256,10 @@ describe('docs/KULLANIM.md', () => {
     expect(section('Arama')).toMatch(/“Liste”: yalnızca seçtiğin listedeki kayıtları gösterir/);
   });
 
+  it('il sayfasının yüzdesi yer ve lezzetten hesaplanır, mekân ayrıca sayılır', () => {
+    expect(section('Ekranlar')).toMatch(/çubuk ilin yüzdesidir: yalnızca gezdiğin yerlerden ve tattığın lezzetlerden hesaplanır, gittiğin mekânlar yalnızca satırda sayılır\./);
+  });
+
   it('ziyaretin geziye nasıl girdiği, nasıl çıkarıldığı, çakışan geziler ve silinen geziden kalanlar açıkça yazar', () => {
     const { mark, trips } = strings;
     const rules = section('Geziler ve listeler');

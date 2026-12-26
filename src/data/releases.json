@@ -1,5 +1,16 @@
 [
   {
+    "version": "1.27.0",
+    "dataDate": "2026-12-26",
+    "added": 103,
+    "updated": 21,
+    "notes": [
+      "Doğu Anadolu'nun 14 ilinde 103 yeni mekân var; bölgedeki mekân sayısı 21'den 124'e çıktı.",
+      "Doğu Anadolu'da mekânlar türüyle görünür: kebapçı, lokanta, tatlıcı, kahvaltı salonu. \"Türe göre\" sıralaması türlere göre öbekler.",
+      "İl yüzdesi yalnızca yer ve lezzetlerden hesaplanır; gidilen mekân sayısı ayrıca yazar."
+    ]
+  },
+  {
     "version": "1.26.0",
     "dataDate": "2026-12-26",
     "added": 30,

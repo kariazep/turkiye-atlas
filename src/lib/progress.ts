@@ -8,10 +8,10 @@ export interface ProvinceProgress {
   wishes: number;
 }
 
+// Yüzdenin paydası: ilin yer ve lezzet sayısı.
 export interface ProgressTotals {
   places: number;
   foods: number;
-  venues: number;
 }
 
 // İlde işaretli kayıt sayısı.
@@ -19,12 +19,13 @@ export function markedCount(progress: ProvinceProgress): number {
   return progress.visitedPlaces + progress.tastedFoods + progress.visitedVenues;
 }
 
-// İşaretli kayıtlar / ilin bütün kayıtları, yüzde olarak 0..100 arası tam sayı.
+// Gezilen yerler ve tadılan lezzetler / ilin yer ve lezzetleri, yüzde olarak 0..100 arası tam sayı.
+// Mekân ne payda ne paydadadır: bir ili bitirmek lokanta gezmeye bağlı değildir.
 export function progressPercent(progress: ProvinceProgress, totals: ProgressTotals): number {
-  const total = totals.places + totals.foods + totals.venues;
+  const total = totals.places + totals.foods;
   if (total <= 0) {
     return 0;
   }
-  const ratio = markedCount(progress) / total;
+  const ratio = (progress.visitedPlaces + progress.tastedFoods) / total;
   return Math.min(100, Math.max(0, Math.round(ratio * 100)));
 }

@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { MarkSheetProvider } from '../components/MarkSheet';
+import { atlasByPlate } from '../data/atlas/index.ts';
 import { provinces } from '../data/provinces';
 import { suggestChain } from '../lib/corridor';
 import { ownInfoOf, type ImportPoint } from '../lib/import/points';
@@ -293,8 +294,9 @@ describe('yalnızca atlası sayan yerler', () => {
     expect(headings(mine)).toEqual(headings(SAMPLE_JOURNAL));
     const districts = headings(mine, ELAZIG, 'mekanlar', 'byDistrict');
     expect(districts.at(-1)).toBe('İLÇESİ YAZILMAMIŞİlçesi yazılmamış');
-    // Atlasın Elazığ'daki 10 mekânı; fırın sayılmaz.
-    expect(districts[0]).toContain('/10');
+    // Paydaların toplamı atlasın Elazığ'daki mekân sayısıdır; fırın sayılmaz.
+    const totals = districts.slice(0, -1).map((heading) => Number(/\/(\d+)/.exec(heading)?.[1]));
+    expect(totals.reduce((sum, count) => sum + count, 0)).toBe(atlasByPlate[ELAZIG].venues.length);
     expect(rowOf(draw(province(ELAZIG, 'mekanlar'), { sort: 'byDistrict' }), BAKERY)).toBeDefined();
   });
 

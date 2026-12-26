@@ -66,9 +66,12 @@ const MAX_BUY_SOURCE_NAME_LENGTH = 60;
 const MAX_BUY_SOURCE_NOTE_LENGTH = 90;
 const MIN_FOUNDED = 1000;
 
-// Mekânın tek kaynakla girebildiği yollar.
-const SINGLE_SOURCE_BASES: readonly unknown[] = ['secki', 'kanal', 'tek-yayin'] satisfies VenueBasis[];
+// Genel "en az iki kaynak" kuralının dışındaki yollar: ilk üçü tek kaynakla girer, "yazili"nin kendi sayımı checkBasis'tedir.
+const OWN_SOURCE_RULE_BASES: readonly unknown[] = ['secki', 'kanal', 'tek-yayin', 'yazili'] satisfies VenueBasis[];
 const VIDEO_SOURCE_PREFIX = 'YouTube: ';
+// Yazılı kaynak sayılmayan açık veri kaynakları.
+const OPEN_DATA_SOURCES: readonly string[] = ['OpenStreetMap', 'Wikidata', 'Vikipedi'];
+const MIN_WRITTEN_SOURCES = 2;
 // Tek yayına dayanan mekânın notu bu cümleyle biter.
 const CHECK_FIRST_NOTE = 'Gitmeden bakılmalı.';
 
@@ -397,6 +400,17 @@ function checkBasis({ basis, sources, why }: Rec, err: Report) {
   if (basis === 'kanal' && !names.some((name) => typeof name === 'string' && name.startsWith(VIDEO_SOURCE_PREFIX))) {
     err('sources', `basis "kanal" iken en az bir kaynak "${VIDEO_SOURCE_PREFIX}" ile başlamalı`);
   }
+  if (basis === 'yazili') {
+    const written = names.filter(
+      (name) => typeof name === 'string' && !OPEN_DATA_SOURCES.includes(name) && !name.startsWith(VIDEO_SOURCE_PREFIX),
+    );
+    if (written.length < MIN_WRITTEN_SOURCES) {
+      err(
+        'sources',
+        `basis "yazili" iken en az iki yazılı kaynak olmalı (${OPEN_DATA_SOURCES.join(', ')} ve "${VIDEO_SOURCE_PREFIX}" ile başlayanlar sayılmaz)`,
+      );
+    }
+  }
   if (basis === 'tek-yayin' && !(typeof why === 'string' && why.endsWith(CHECK_FIRST_NOTE))) {
     err('why', `basis "tek-yayin" iken "${CHECK_FIRST_NOTE}" ile bitmeli`);
   }
@@ -557,8 +571,8 @@ export function validateAtlas(
           err(`sources[${i}]`, `"${source}" yineleniyor`);
         }
       });
-      const singleAllowed = section === 'venues' && SINGLE_SOURCE_BASES.includes(rec.basis);
-      if (sources.length === 1 && !singleAllowed) {
+      const hasOwnRule = section === 'venues' && OWN_SOURCE_RULE_BASES.includes(rec.basis);
+      if (sources.length === 1 && !hasOwnRule) {
         if (strict) {
           err('sources', 'en az iki kaynak olmalı (düzey 2)');
         } else {

@@ -276,7 +276,7 @@ export interface AtlasVenue extends SourcedRecord {
   role?: VenueRole;
   // 'urun' yalnızca role 'satis' iken.
   kind?: VenueKind;
-  // Alan yoksa 'yazili' gibi denetlenir.
+  // Alan yoksa öteki kayıtlar gibi iki kaynak istenir; kaynağın türüne bakılmaz.
   basis?: VenueBasis;
 }
 

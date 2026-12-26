@@ -57,10 +57,12 @@ describe('sunulan sıralamalar', () => {
     const venues = sectionRecords(ELAZIG, 'mekanlar');
     expect(sortChoices(places, false)).toEqual(['byName', 'byDistrict', 'byKind', 'byPriority']);
     expect(sortChoices(foods, false)).toEqual(['byName', 'byKind', 'byPriority']);
-    expect(sortChoices(venues, false)).toEqual(['byName', 'byKind']);
+    expect(sortChoices(venues, false)).toEqual(['byName', 'byDistrict', 'byKind']);
     expect(sortChoices(places, true)).toEqual(['byDistance', 'byName', 'byDistrict', 'byKind', 'byPriority']);
     expect(sortChoices(foods, true)).toEqual(['byName', 'byKind', 'byPriority']);
-    expect(sortChoices(venues, true)).toEqual(['byDistance', 'byName', 'byKind']);
+    expect(sortChoices(venues, true)).toEqual(['byDistance', 'byName', 'byDistrict', 'byKind']);
+    // Kayıtların hepsi tek ilçedeyse "İlçeye göre" sunulmaz.
+    expect(sortChoices(inDistrict(venues, 'Merkez'), false)).toEqual(['byName', 'byKind']);
   });
 
   it('önceliği yazılmamış ilde "Önerilen önce" yoktur', () => {
@@ -99,7 +101,9 @@ describe('ilçeler', () => {
 
   it('lezzetlerde ve tek ilçeli bölümde yoktur', () => {
     expect(districtChoices(sectionRecords(ELAZIG, 'lezzetler'))).toEqual([]);
-    expect(districtChoices(sectionRecords(ELAZIG, 'mekanlar'))).toEqual([]);
+    const venues = sectionRecords(ELAZIG, 'mekanlar');
+    expect(districtChoices(venues)).toHaveLength(2);
+    expect(districtChoices(inDistrict(venues, 'Merkez'))).toEqual([]);
   });
 
   it('iki ilçe sayan ilçe değeri kayıtta yazıldığı gibi ayrı seçenek ve ayrı gruptur', () => {

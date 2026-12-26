@@ -27,8 +27,8 @@ const ELAZIG = 23;
 // Gerçek veriye bağlı beklentiler (içerik değişince burası güncellenir).
 const REAL = {
   castle: '#/il/23/yer/23-harput-kalesi',
-  link: 'Merkez ilçesinde 23 kayıt daha',
-  results: '24 SONUÇ',
+  link: 'Merkez ilçesinde 26 kayıt daha',
+  results: '27 SONUÇ',
   neighbors: ['Meryem Ana Kilisesi', 'Kahve Fincanı Müzesi', 'Harput Ulu Camii', 'Sarahatun Camii', 'Şefik Gül Kültür Evi'],
   venue: 'Ensar Lokantası',
   otherDistrict: { place: 'Palu Kalesi ve Eski Palu', name: 'Palu', link: 'Palu ilçesinde 2 kayıt daha', results: '3 SONUÇ' },

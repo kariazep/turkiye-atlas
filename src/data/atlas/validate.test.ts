@@ -847,11 +847,13 @@ describe('mekân: tür ve yol', () => {
     expect(strictVenue({ basis: 'tek-yayin', sources: ['Kaynak A'], why: CHECK_FIRST })).toEqual(PASSES);
   });
 
-  it('düzey 2: yol yazılmamışsa ya da "yazili" ise tek kaynak hatadır', () => {
-    for (const patch of [{}, { basis: 'yazili' }, { kind: 'kebap' }]) {
+  it('düzey 2: yol yazılmamışsa tek kaynak hatadır', () => {
+    for (const patch of [{}, { kind: 'kebap' }]) {
       expect(strictVenue({ ...patch, sources: [SELECTION] }).errors, JSON.stringify(patch)).toEqual([SINGLE]);
     }
-    expect(strictVenue({ basis: 'yazili' })).toEqual(PASSES);
+    // Yol yazılmamışsa açık veri ve video kaynağı da sayılır.
+    expect(strictVenue({ sources: ['Kaynak A', 'OpenStreetMap'] })).toEqual(PASSES);
+    expect(strictVenue({ sources: ['Kaynak A', VIDEO] })).toEqual(PASSES);
     // Bozuk yol kuralı gevşetmez.
     expect(strictVenue({ basis: 'yok-boyle', sources: [SELECTION] }).errors).toContain(SINGLE);
     expect(strictVenue({ basis: 'secki', sources: [] }).errors).toContain(`${WHERE.venue}.sources: en az bir kaynak olmalı`);
@@ -888,9 +890,21 @@ describe('mekân: tür ve yol', () => {
     expect(strictVenue({ basis: 'kanal', sources: ['YouTube'] }).errors).toEqual([message]);
   });
 
+  it('yazılı yolda iki yazılı kaynak gerekir; açık veri ve video sayılmaz', () => {
+    const message = `${WHERE.venue}.sources: basis "yazili" iken en az iki yazılı kaynak olmalı (OpenStreetMap, Wikidata, Vikipedi ve "YouTube: " ile başlayanlar sayılmaz)`;
+    for (const extra of [[], ['OpenStreetMap'], ['Wikidata'], ['Vikipedi'], ['YouTube: X'], ['OpenStreetMap', 'Vikipedi', 'YouTube: X']]) {
+      const sources = ['Kaynak A', ...extra];
+      expect(strictVenue({ basis: 'yazili', sources }).errors, sources.join()).toEqual([message]);
+      // Düzey 1'de de hatadır; ayrıca tek kaynak uyarısı çıkmaz.
+      expect(runWith('venue', { basis: 'yazili', sources }), sources.join()).toMatchObject({ errors: [message], warnings: [] });
+    }
+    expect(strictVenue({ basis: 'yazili' })).toEqual(PASSES);
+    expect(strictVenue({ basis: 'yazili', sources: ['Kaynak A', 'Kaynak B', 'OpenStreetMap'] })).toEqual(PASSES);
+  });
+
   it('tek yayın yolunda not "Gitmeden bakılmalı." ile biter', () => {
     const message = `${WHERE.venue}.why: basis "tek-yayin" iken "Gitmeden bakılmalı." ile bitmeli`;
-    for (const why of ['Test için yazılmış örnek not.', 'Gitmeden bakılmalı. Örnek not.', 'Gitmeden bakılmalı']) {
+    for (const why of ['Test için yazılmış örnek not.', 'Gitmeden bakılmalı. Örnek not.', 'Gitmeden bakılmalı', `${CHECK_FIRST} `]) {
       expect(strictVenue({ basis: 'tek-yayin', sources: ['Kaynak A'], why }).errors, why).toEqual([message]);
     }
     // Öteki yollarda not serbesttir.

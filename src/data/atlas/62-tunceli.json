@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 62,
-  "updatedOn": "2026-12-24",
+  "updatedOn": "2026-12-26",
   "contentLevel": 2,
   "tagline": "Munzur'un kaynakları, buzul gölleri, tek dişli sarımsağı ve çekirdeksiz dutuyla bilinir.",
   "intro": "Tunceli, sarp dağların arasında Munzur ve Pülümür çaylarının vadilerine yayılır. Munzur Vadisi Milli Parkı kanyonları ve şelaleleriyle, Ovacık'taki gözeler kaynak sularıyla gezilir. Pertek'te baraj gölünün ortasında bir kale, sular altında kalmasın diye taşınmış iki Osmanlı camisi vardır; Çemişgezek ve Mazgirt'te 1200'lerden 1800'lere uzanan yapılar görülür. Sofrada patila, gulik ve kofik dolma yer alır; tek dişli sarımsak, Munzur balı ve Ulukale dutu tescillidir.",
@@ -662,5 +662,122 @@
       "verifiedOn": "2026-12-24"
     }
   ],
-  "venues": []
+  "venues": [
+    {
+      "id": "62-zembul-kadin-kooperatifi",
+      "name": "Zembul Kadın Kooperatifi",
+      "district": "Merkez",
+      "address": "Moğultay Mahallesi, Cemal Gürsel Caddesi No:20",
+      "lat": 39.10666,
+      "lon": 39.54638,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "founded": 2020,
+      "hook": "Yöresel tencere yemekleri pişer; glütensiz seçenek de bulunur.",
+      "foods": [
+        "62-patila"
+      ],
+      "why": "Yedi kadının 2020'de kurduğu kooperatifin lokantası. 2025 tarihli rehber ve haberlerde yöresel yemekleri ve glütensiz mutfağıyla geçiyor; patilayı anan haber 2022'den, gitmeden sorulmalı.",
+      "ids": {
+        "osm": "node/11265023194"
+      },
+      "sources": [
+        "Küçük Dünya",
+        "yolcu360 blog",
+        "Ensonhaber (İHA)",
+        "Diyarbakır Yenigün",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "62-celal-dogan-restaurant",
+      "name": "Celal Doğan Restaurant",
+      "district": "Merkez",
+      "address": "Moğultay Mahallesi, Munzur Sokak No:8",
+      "lat": 39.10481,
+      "lon": 39.54564,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Munzur kıyısında kebap yenir; canlı müzik olur.",
+      "foods": [],
+      "why": "Munzur Çayı kenarındaki kebap lokantası; içki servisi ve canlı müzik var. Üç gezi rehberinde adı geçiyor.",
+      "ids": {
+        "osm": "node/4471732457"
+      },
+      "sources": [
+        "Küçük Dünya",
+        "bizevdeyokuz",
+        "yolcu360 blog",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "62-dikilitas-restaurant",
+      "name": "Dikilitaş Restaurant",
+      "district": "Merkez",
+      "address": "Alibaba Mahallesi, Ali Haydar Veziroğlu Caddesi No:17",
+      "lat": 39.11033,
+      "lon": 39.53806,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Munzur'un kıyısında, canlı müzikli bir sofra.",
+      "foods": [],
+      "why": "Kent merkezinde, Munzur kenarındaki içkili restoran. 2025 tarihli iki gezi rehberinde geçiyor; kaynaklar yemeklerini tek tek saymıyor.",
+      "ids": {
+        "osm": "node/11202415766"
+      },
+      "sources": [
+        "Küçük Dünya",
+        "yolcu360 blog",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "62-kara-haydarin-yeri",
+      "name": "Kara Haydar'ın Yeri",
+      "district": "Merkez",
+      "address": "Gökçek köyü, Pülümür Vadisi (Ağlayan Kaya yakını)",
+      "lat": 39.18159,
+      "lon": 39.68737,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Pülümür Çayı'nın kıyısında sac kavurma ve balık yenir.",
+      "foods": [],
+      "why": "Pülümür Vadisi yolunda, Ağlayan Kaya yakınındaki lokanta. İki gezi rehberi de kavurması için öneriyor, biri balığını da anıyor.",
+      "ids": {
+        "osm": "way/671523353"
+      },
+      "sources": [
+        "bizevdeyokuz",
+        "Küçük Dünya",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "62-cemisgezek-kale-lokantasi",
+      "name": "Çemişgezek Kale Lokantası",
+      "district": "Çemişgezek",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "tek-yayin",
+      "hook": "Çemişgezek'te kaleyi gezenlerin uğrayabileceği lokanta.",
+      "foods": [],
+      "why": "Çemişgezek'te, kale gezisinin yanında önerilen lokanta. Adı yalnızca Yolcu360'ın Kasım 2025 tarihli yazısında geçiyor, yemekleri sayılmıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yolcu360 blog"
+      ],
+      "verifiedOn": "2026-12-26"
+    }
+  ]
 }

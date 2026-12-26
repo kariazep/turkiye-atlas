@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 76,
-  "updatedOn": "2026-12-24",
+  "updatedOn": "2026-12-26",
   "contentLevel": 2,
   "tagline": "Tuz mağaraları, renkli toprak tepeleri, iri kayısısı ve maşrapada bozbaşıyla bilinir.",
   "intro": "Iğdır, dağlarla çevrili, yaklaşık 850 metre yükseklikte bir ovadadır; Ermenistan, Nahçıvan ve İran'a komşudur. Ova, Doğu Anadolu'nun sert karasal ikliminden daha az etkilenir; kayısı ve üzüm yetişir. Tuzluca'da yer altındaki tuz galerileri ve renkli tepeler, Karakoyunlu'da koç başlı mezar taşları, Harmandöven'de Orta Çağ'dan kalma kervansaray gezilir. Sofrada maşrapada pişen bozbaş, taşta dövülen etle yapılan köfte, ekşi omaç çorbası ve patlıcan reçeli vardır.",
@@ -545,7 +545,28 @@
       "verifiedOn": "2026-12-24"
     }
   ],
-  "venues": [],
+  "venues": [
+    {
+      "id": "76-goknarin-lokanta",
+      "name": "Göknarin Lokanta",
+      "district": "Merkez",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "tek-yayin",
+      "hook": "Bozbaş için önerilen bir esnaf lokantası.",
+      "foods": [
+        "76-igdir-bozbas"
+      ],
+      "why": "Iğdır merkezinde bir esnaf lokantası. Yolcu360'ın Şubat 2026 tarihli Iğdır yemekleri yazısında bozbaşıyla öneriliyor; başka kaynak bulunamadı. Gitmeden bakılmalı.",
+      "sources": [
+        "yolcu360.com"
+      ],
+      "verifiedOn": "2026-12-26"
+    }
+  ],
   "buys": [
     {
       "id": "76-el-dokumasi-hali-ve-kilim",

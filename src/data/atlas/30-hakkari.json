@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 30,
-  "updatedOn": "2026-12-24",
+  "updatedOn": "2026-12-26",
   "contentLevel": 2,
   "tagline": "Cilo ve Sat buzulları, yoğurtlu doğabası, sumaklı kırisi ve ilikli kilimiyle bilinir.",
   "intro": "Hakkâri, Türkiye'nin ikinci yüksek doruğunu ve buzul göllerini barındıran Cilo ve Sat dağlarına yaslanır. Merkezde iki katlı Meydan Medresesi, Şemdinli'nin Bağlar köyünde Kayme Sarayı ile türbeler, Çukurca'da kale biçimli taş evler vardır. Sofrada yoğurtlu doğaba, sumaklı kıris ve kabaklı doleme bulunur; Çukurca tahini, Yüksekova'nın çirek peyniri, Şemdinli balı ve Hakkâri kilimi de tescillidir. Dağa çıkacakların resmî duyuruları izlemesi ve yalnızca izin verilen güzergâhları kullanması istenir.",
@@ -707,7 +707,105 @@
       "verifiedOn": "2026-12-24"
     }
   ],
-  "venues": [],
+  "venues": [
+    {
+      "id": "30-hakkari-sofrasi",
+      "name": "Hakkari Sofrası",
+      "district": "Merkez",
+      "address": "Çarşı içi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "tek-yayin",
+      "hook": "Kepaye, doğaba ve kıris gibi uğraştıran yemekler çarşının içinde pişiyor.",
+      "foods": [
+        "30-hakkari-kepaye",
+        "30-hakkari-dogaba",
+        "30-hakkari-kiris"
+      ],
+      "why": "Hakkâri çarşısında yöresel ev yemekleri veren lokanta. Yolcu360'ın Şubat 2026 yazıları burayı kepaye, doğaba ve kırisle anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yolcu360 blog"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "30-hakkari-evi-cafe",
+      "name": "Hakkari Evi Cafe",
+      "district": "Merkez",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "tek-yayin",
+      "hook": "Eski Hakkâri evi düzeninde kıris, gulol ve yöresel kahvaltı.",
+      "foods": [
+        "30-hakkari-kiris",
+        "30-hakkari-gulol"
+      ],
+      "why": "Şehir merkezinde, geleneksel ev mimarisiyle kurulmuş kafe. Yolcu360'ın Şubat 2026 yazıları burayı kıris, gulol ve yöresel kahvaltıyla anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yolcu360 blog"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "30-cem-lokantasi",
+      "name": "Çem Lokantası",
+      "district": "Merkez",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "tek-yayin",
+      "hook": "Zap Suyu'nun alabalığını yöre usulüyle pişiren bir lokanta.",
+      "foods": [],
+      "why": "Hakkâri merkezinde balık lokantası. Yolcu360'ın Şubat 2026 tarihli gezi yazısı burayı taze alabalığıyla anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yolcu360 blog"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "30-demeter-organik-tarim-evi",
+      "name": "Demeter Organik Tarım Evi",
+      "district": "Yüksekova",
+      "address": "İlçe merkezi",
+      "lat": null,
+      "lon": null,
+      "role": "satis",
+      "kind": "urun",
+      "basis": "tek-yayin",
+      "hook": "Otlu peynir, karakovan balı ve yayla süt ürünleri; kahvaltı da veriliyor.",
+      "foods": [],
+      "why": "Yüksekova'nın merkezinde yöre ürünleri satan, kahvaltı ve tatlı da sunan yer. Yolcu360'ın Şubat 2026 yazıları burayı otlu peynir ve karakovan balıyla anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yolcu360 blog"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "30-lilyana-kadin-kooperatifi",
+      "name": "Lilyana Kadın Kooperatifi",
+      "district": "Merkez",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "tek-yayin",
+      "hook": "Yörenin kendine özgü otlarıyla pişen yemekler, kadınların mutfağından.",
+      "foods": [],
+      "why": "Hakkâri merkezinde kadın kooperatifinin açtığı mutfak; ürünleri Belediye Halk Pazarı'nda da satılıyor. Bengütürk'ün Temmuz 2025 haberinde yöresel yemekleriyle anlatılıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Bengütürk"
+      ],
+      "verifiedOn": "2026-12-26"
+    }
+  ],
   "buys": [
     {
       "id": "30-hakkari-kilimi",

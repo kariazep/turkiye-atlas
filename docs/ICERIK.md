@@ -154,7 +154,7 @@ Kaynaklar taranıp lezzetin satıldığı ya da yendiği yer bulunamadıysa `how
 | `founded` | Kuruluş yılı | Tam sayı; en az 1000, en çok dosyanın `updatedOn` yılı | hayır | `1950` (biçim) |
 | `role` | Yemek yenen yer mi, satış yeri mi | Kapalı liste (2.7); alan yoksa `yeme-icme` | hayır | `"satis"` (biçim) |
 | `kind` | Mekânın türü | Kapalı liste (2.7); `urun` yalnızca `role` değeri `satis` iken | `foods` boşsa evet | `"kebap"` (biçim) |
-| `basis` | Atlasa hangi yoldan girdiği | Kapalı liste (2.7); kuralı 3.2'de; alan yoksa `yazili` gibi denetlenir | hayır | `"secki"` (biçim) |
+| `basis` | Atlasa hangi yoldan girdiği | Kapalı liste (2.7); kuralı 3.2'de; alan yoksa öteki kayıtlar gibi iki kaynak istenir | hayır | `"secki"` (biçim) |
 
 Kuruluşunun üzerinden 100 yıl geçen mekân ekranda “Asırlık” etiketi alır. Etiket `founded` alanından hesaplanır, dosyaya yazılmaz.
 
@@ -417,6 +417,7 @@ Her kaydın bir raf ömrü vardır. Süre `verifiedOn` tarihinden başlar.
 - `kind` değeri `urun` ama `role` değeri `satis` değil.
 - `basis` değeri `secki` ama kaynakların arasında seçki kaynağı (2.7) yok.
 - `basis` değeri `kanal` ama `YouTube: ` ile başlayan kaynak yok.
+- `basis` değeri `yazili` ama yazılı kaynak ikiden az. `OpenStreetMap`, `Wikidata`, `Vikipedi` ve `YouTube: ` ile başlayan kaynaklar sayılmaz.
 - `basis` değeri `tek-yayin` ama `why` “Gitmeden bakılmalı.” ile bitmiyor.
 - İsteğe bağlı alanda `null`, boş metin ya da boş dizi.
 - Uzunluk sınırını aşan metin.
@@ -430,7 +431,7 @@ Her kaydın bir raf ömrü vardır. Süre `verifiedOn` tarihinden başlar.
 - İlinin sınırı dışına düşen koordinat. Haritadaki sınırlar kaba olduğu için sınıra yaklaşık 10 km'ye kadar yakın nokta kabul edilir.
 
 **Yalnızca düzey 2'de hata**
-- Tek kaynaklı kayıt. `basis` değeri `secki`, `kanal` ya da `tek-yayin` olan mekân bunun dışındadır.
+- Tek kaynaklı kayıt. `basis` yazan mekân bunun dışındadır; ona yukarıdaki yol kuralları uygulanır.
 - Tescilli lezzette tescil künyesi (`registration.no` ve `registration.date`) yok. Künye yazıldıysa bu iki alan her düzeyde zorunludur.
 - Nasıl ulaşılacağı yazmayan lezzet: bağlı mekân, `whereToBuy` ve `howToFind` alanlarının hiçbiri yok.
 - `diger` türünde kayıt.
