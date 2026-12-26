@@ -1227,6 +1227,26 @@
       "shared": false
     },
     {
+      "key": "mekan:10-guler-tatlihanesi",
+      "osm": "node/4951229322",
+      "fetchedOn": "2026-12-21",
+      "name": "Güler Tatlıhanesi",
+      "lat": 39.3184089,
+      "lon": 26.6924344,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:10-kanaat-lokantasi",
+      "osm": "node/11381987269",
+      "fetchedOn": "2026-12-21",
+      "name": "Kanaat lokantası",
+      "lat": 39.6489357,
+      "lon": 27.8804002,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
       "key": "yer:11-bozuyuk-kasim-pasa-camii-ve-kulliyesi",
       "osm": "way/889020416",
       "fetchedOn": "2026-12-21",
@@ -1808,6 +1828,16 @@
       "nameMatches": true,
       "shared": false,
       "wikidata": "Q20988496"
+    },
+    {
+      "key": "yer:16-turk-islam-eserleri-muzesi",
+      "osm": "way/407484818",
+      "fetchedOn": "2026-12-21",
+      "name": "Türk İslam Eserleri Müzesi",
+      "lat": 40.1815711,
+      "lon": 29.0733117,
+      "nameMatches": true,
+      "shared": false
     },
     {
       "key": "yer:16-ulu-cami",
@@ -2521,6 +2551,17 @@
       "wikidata": "Q5338336"
     },
     {
+      "key": "yer:22-edirne-muzesi",
+      "osm": "node/2181137651",
+      "fetchedOn": "2026-12-21",
+      "name": "Edirne Müzesi",
+      "lat": 41.678894,
+      "lon": 26.5607674,
+      "nameMatches": true,
+      "shared": false,
+      "wikidata": "Q28220963"
+    },
+    {
       "key": "yer:22-edirne-sarayi-ve-sarayici",
       "osm": "way/1077611352",
       "fetchedOn": "2026-12-21",
@@ -2575,6 +2616,16 @@
       "wikidata": "Q132134034"
     },
     {
+      "key": "yer:22-hidirlik-tabya-balkan-tarihi-muzesi",
+      "osm": "way/655487472",
+      "fetchedOn": "2026-12-21",
+      "name": "Edirne Balkan Tarihi Müzesi",
+      "lat": 41.6866098,
+      "lon": 26.5185086,
+      "nameMatches": false,
+      "shared": false
+    },
+    {
       "key": "yer:22-ii-bayezid-kulliyesi-saglik-muzesi",
       "osm": "node/11716355894",
       "fetchedOn": "2026-12-21",
@@ -2617,6 +2668,17 @@
       "nameMatches": true,
       "shared": false,
       "wikidata": "Q19897831"
+    },
+    {
+      "key": "yer:22-necmi-ige-evi",
+      "osm": "way/1434310306",
+      "fetchedOn": "2026-12-21",
+      "name": "Necmi İğe Evi Etnografya Müzesi",
+      "lat": 41.6808496,
+      "lon": 26.5619563,
+      "nameMatches": true,
+      "shared": false,
+      "wikidata": "Q131859942"
     },
     {
       "key": "yer:22-rustem-pasa-kervansarayi",
