@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 21,
-  "updatedOn": "2026-12-24",
+  "updatedOn": "2026-12-26",
   "contentLevel": 2,
   "tagline": "Bazalt surları, sabah ciğeri, burma kadayıfı ve Hevsel Bahçeleri'yle bilinir.",
   "intro": "Diyarbakır'ın eski kenti, Dicle'ye bakan bazalt surların içindedir; surlar ve Hevsel Bahçeleri UNESCO Dünya Mirası Listesi'ndedir. Sur ilçesinde Ulu Cami, İçkale'deki müzeler, hanlar ve kiliseler bulunur. Çınar'daki Zerzevan Kalesi, Silvan'daki Malabadi Köprüsü ve Ergani'deki Çayönü merkezin dışındadır. Sofrada ciğer kebabı, kaburga dolması, meftune ve duvaklı pilav öne çıkar; tatlıda burma kadayıf vardır. Kentin hasır bileziği ve kişnişli kolyesi de tescillidir.",
@@ -502,7 +502,6 @@
         "area": "Diyarbakır ili.",
         "group": "Yemekler ve çorbalar"
       },
-      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Turkish Airlines blog",
@@ -803,18 +802,21 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "secki",
       "hook": "Kavurması acı biberli de yapılır, yanında sıcak pide gelir.",
       "foods": [
         "21-kavurmali-yumurta"
       ],
-      "why": "Ulu Camii'nin karşısındaki sokakta sabah 05.30'da açılan kahvaltıcı; kavurmalı yumurta, yöresel peynirler ve koyun yoğurdu için öneriliyor, masalar sokağa taşar. Gitmeden bakılmalı.",
+      "why": "Ulu Camii'nin karşısındaki sokakta sabah 05.30'da açılan kahvaltıcı; kavurmalı yumurta, yöresel peynirler ve koyun yoğurdu için öneriliyor, masalar sokağa taşar.",
       "sources": [
         "yemek.com",
         "YouTube: Atakan & Cemile",
         "YouTube: Ayaküstü Lezzetler",
-        "YouTube: Milliyiyici"
+        "YouTube: Milliyiyici",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
       ],
-      "verifiedOn": "2026-12-24"
+      "verifiedOn": "2026-12-26"
     },
     {
       "id": "21-saray-kapi-kahvalti",
@@ -824,12 +826,14 @@
       "lat": 37.91524,
       "lon": 40.23913,
       "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "secki",
       "hook": "Taş duvarlı avluda serpme kahvaltının yanında tek kişilik tabak da verilir.",
       "foods": [
         "21-kavurmali-yumurta",
         "21-diyarbakir-orgu-peyniri"
       ],
-      "why": "Surlardaki Saray Kapı'nın yakınında, eski bir taş evdeki kafe 2014'ten beri serpme kahvaltı veriyor; kavurmalı yumurta, örgü peyniri ve reyhan şerbeti sofranın parçası. Gitmeden bakılmalı.",
+      "why": "Surlardaki Saray Kapı'nın yakınında, eski bir taş evdeki kafe 2014'ten beri serpme kahvaltı veriyor; kavurmalı yumurta, örgü peyniri ve reyhan şerbeti sofranın parçası.",
       "ids": {
         "osm": "node/4891953121"
       },
@@ -837,9 +841,10 @@
         "The National",
         "yemek.com",
         "bizevdeyokuz",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
       ],
-      "verifiedOn": "2026-12-24"
+      "verifiedOn": "2026-12-26"
     },
     {
       "id": "21-umut-cigercisi",
@@ -849,6 +854,8 @@
       "lat": 37.91865,
       "lon": 40.22966,
       "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
       "hook": "Ciğerin yanında yeşillik ve sıcak ekmek gelir; çay ya da ayran içilir.",
       "foods": [
         "21-diyarbakir-ciger-kebabi"
@@ -874,20 +881,381 @@
       "lat": 37.9073474,
       "lon": 40.1742794,
       "role": "satis",
+      "kind": "tatli",
+      "basis": "secki",
       "hook": "Kadayıfı kuşaktan kuşağa aynı aile yapıyor.",
       "foods": [
         "21-diyarbakir-burma-kadayifi"
       ],
-      "why": "Burma kadayıf için iki ayrı haberde anılan aile işletmesi; bir habere göre tek yerde üretip 10 şubesinde satar. Haritadaki nokta Bağlar'dadır; açık adresi kaynaklarda yazmaz, gitmeden sorulmalı.",
+      "why": "Burma kadayıf için iki ayrı haberde anılan aile işletmesi; bir habere göre tek yerde üretip 10 şubesinde satar. Bakanlığın 2026 Lezzet Noktaları listesinde Kayapınar şubesiyle yer alıyor (Fırat Mahallesi, Mahabad Bulvarı). Haritadaki nokta Bağlar'dadır.",
       "ids": {
         "osm": "node/6075698394"
       },
       "sources": [
         "Dünya",
         "Ekonomist",
+        "OpenStreetMap",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "21-kaburgaci-selim-amca",
+      "name": "Kaburgacı Selim Amca",
+      "district": "Yenişehir",
+      "address": "Yenişehir Mahallesi, Ali Emiri Caddesi No:22/B",
+      "lat": 37.9156078,
+      "lon": 40.2313765,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Kaburga üzerine çalışan lokanta; mumbar dolması da var.",
+      "foods": [
+        "21-diyarbakir-kaburga-dolmasi"
+      ],
+      "why": "Yenişehir'de, Ali Emiri Caddesi üzerinde bir kaburga lokantası. Bakanlığın Lezzet Noktaları listesinde yer alıyor; enuygun kaburga dolması ve mumbar dolması için anıyor.",
+      "ids": {
+        "osm": "node/3623126123"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "enuygun",
         "OpenStreetMap"
       ],
-      "verifiedOn": "2026-12-24"
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "21-hanci-et",
+      "name": "Hancı Et",
+      "district": "Kayapınar",
+      "address": "75. Yol, Dünya Kavşağı, 625. Sokak No:125",
+      "lat": 37.9531832,
+      "lon": 40.1670898,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Kaburga dolmasının yanında kaburga, gerdan ve incik tava.",
+      "foods": [
+        "21-diyarbakir-kaburga-dolmasi"
+      ],
+      "why": "Kayapınar'da Dünya Kavşağı yakınındaki et lokantası. Bakanlığın Lezzet Noktaları listesinde yer alıyor; yemek.com kaburga dolması ile kaburga, gerdan ve incik tavasını, enuygun da kaburga dolmasını anıyor.",
+      "ids": {
+        "osm": "node/7157292685"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com",
+        "enuygun",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "21-haci-halid",
+      "name": "Meşhur Kebapçı Hacı Halid",
+      "district": "Sur",
+      "address": "Gazi Caddesi, Çiftehan Sokak No:9",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Kuzu gerdan, kavurma ve patlıcanlı kebap yapan esnaf lokantası.",
+      "foods": [],
+      "why": "Sur'da, Gazi Caddesi'ne açılan sokakta bir esnaf lokantası. Bakanlığın Lezzet Noktaları listesinde yer alıyor; bizevdeyokuz kuzu gerdan, kavurma ve patlıcanlı kebapla, yemek.com cuma günleri çıkan kuzu kaburga ve güveçle anıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com",
+        "enuygun",
+        "bizevdeyokuz",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "21-cigerci-xale-meheme",
+      "name": "Ciğerci Xale Meheme",
+      "district": "Sur",
+      "address": "Cami Nebi Mahallesi, Kıbrıs Caddesi, Yoğurtçu Sokak",
+      "lat": 37.9150257,
+      "lon": 40.2356294,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Sur içinde, Yoğurtçu Sokak'ta ciğer kebabı.",
+      "foods": [
+        "21-diyarbakir-ciger-kebabi"
+      ],
+      "why": "Sur'un Cami Nebi Mahallesi'nde bir ciğerci. Bakanlığın Lezzet Noktaları listesinde yer alıyor; Atakan & Cemile'nin Temmuz 2026 videosunda ciğeriyle geçiyor, enuygun da ciğer kebabı için anıyor.",
+      "ids": {
+        "osm": "node/11111471816"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "YouTube: Atakan & Cemile",
+        "enuygun",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "21-cigerci-muharrem-usta",
+      "name": "Ciğerci Muharrem Usta",
+      "district": "Kayapınar",
+      "address": "Fırat Mahallesi, Fırat Bulvarı",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Kuzu ciğerinin yanında lahmacun ve kemikli et.",
+      "foods": [
+        "21-diyarbakir-ciger-kebabi"
+      ],
+      "why": "Kayapınar'da, Fırat Bulvarı üzerinde bir ciğerci. Bakanlığın Lezzet Noktaları listesinde yer alıyor; Dünya gazetesi Ekim 2026'da ailenin Dağkapı'da 1982'den beri çalıştığını yazıyor, ciğer, lahmacun ve kemikli etini anıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Dünya"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "21-tekkapi-cigercisi",
+      "name": "Tekkapı Ciğercisi",
+      "district": "Kayapınar",
+      "address": "194. Sokak No:16 (Dicle Halk Evi karşısı)",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Sur dışında ciğer kebabı yenecek bir adres.",
+      "foods": [
+        "21-diyarbakir-ciger-kebabi"
+      ],
+      "why": "Kayapınar'da, Dicle Halk Evi'nin karşısında bir ciğerci. Bakanlığın Lezzet Noktaları listesinde yer alıyor; enuygun ciğer kebabı ve cartlak kebabı için anıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "21-hevsel-kadin-kooperatifi",
+      "name": "Hevsel Yöresel Lezzetler Kadın Kooperatifi",
+      "district": "Sur",
+      "address": "Hasırlı Mahallesi, Yenikapı Sokak (Sur Kaymakamlığı karşısı)",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "founded": 2024,
+      "hook": "Kadınların pişirdiği içli köfte, meftune, mumbar ve gözleme.",
+      "foods": [
+        "21-diyarbakir-icli-koftesi"
+      ],
+      "why": "Sur Kaymakamlığı'nın karşısında, 2024'te yedi kadının kurduğu kooperatifin yemek yeri. Bakanlığın Lezzet Noktaları listesinde yer alıyor; Dünya gazetesi Ekim 2026'da içli köfte, meftune, mumbar, mantı ve reyhan şerbetiyle anıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Dünya"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "21-zerzevan-konagi",
+      "name": "Zerzevan Konağı",
+      "district": "Sur",
+      "address": "Süleyman Nazif Mahallesi, Bayrampaşa Sokak No:11",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "secki",
+      "hook": "Kahvaltı sofrasında örgü peyniri, otlu peynir ve kavurmalı yumurta.",
+      "foods": [
+        "21-diyarbakir-orgu-peyniri",
+        "21-kavurmali-yumurta"
+      ],
+      "why": "Sur'da bir konakta kahvaltı veren yer. Bakanlığın Lezzet Noktaları listesinde yer alıyor; yemek.com örgü peyniri, tulum, kavurmalı yumurta ve gözlemeyle anıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "21-nasir-usta",
+      "name": "Nasır Usta",
+      "district": "Kayapınar",
+      "address": "Peyas Mahallesi, 250. Sokak No:1",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Adana kebabı ve önden gelen mezeler.",
+      "foods": [],
+      "why": "Kayapınar'ın Diclekent semtinde kebapçı; ilde iki şubesi var. Bakanlığın Lezzet Noktaları listesinde yer alıyor; bizevdeyokuz Adana kebabı ve mezeleriyle, enuygun ayvalı kavurmayla anıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "bizevdeyokuz",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "21-pacaci-fazil-usta",
+      "name": "Paçacı Fazıl Usta",
+      "district": "Kayapınar",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "corba",
+      "basis": "secki",
+      "hook": "Paça çorbasının yanında kibe mumbar ve kaburga dolması.",
+      "foods": [
+        "21-diyarbakir-kibe-mumbar",
+        "21-diyarbakir-kaburga-dolmasi"
+      ],
+      "why": "Kayapınar'da bir paçacı. Gurman Atlas'ta paça çorbasıyla yer alıyor, eski şubesinin taşındığı da yazıyor; bizevdeyokuz kibe mumbar ve kaburga dolmasıyla, enuygun mumbar dolmasıyla anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Gurman Atlas",
+        "bizevdeyokuz",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "21-kadayifci-sitki-usta",
+      "name": "Meşhur Kadayıfçı Sıtkı Usta",
+      "district": "Sur",
+      "address": "Dabanoğlu Mahallesi, Gazi Caddesi No:43/C",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "founded": 1968,
+      "hook": "1968'den beri kadayıf; yanında soğuk baklava ve fıstıklı künefe.",
+      "foods": [
+        "21-diyarbakir-burma-kadayifi"
+      ],
+      "why": "Gazi Caddesi'nde bir kadayıfçı; il içinde başka şubeleri de var. Bakanlığın Lezzet Noktaları listesinde yer alıyor; Yeni Akit tescilli burma kadayıf haberinde, Gazete Vatan Şubat 2026'da Ramazan hazırlığıyla, bizevdeyokuz sarma kadayıfıyla anıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Yeni Akit",
+        "Gazete Vatan (İHA)",
+        "bizevdeyokuz",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "21-firin-ci",
+      "name": "Fırın-ci",
+      "district": "Sur",
+      "address": "İnönü Mahallesi, Gazi Caddesi, Telgrafhane Sokak No:34",
+      "lat": 37.9134824,
+      "lon": 40.2367602,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Eski bir hamamın içinde ayvalı kavurma ve kebap çeşitleri.",
+      "foods": [],
+      "why": "Sur'da, onarılan Vahap Ağa Hamamı'nda çalışan lokanta. bizevdeyokuz ayvalı kavurma ve kebaplarıyla, enuygun ayvalı kavurma ve yöresel yemekleriyle anıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/6533866085"
+      },
+      "sources": [
+        "bizevdeyokuz",
+        "enuygun",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "21-han-kapisi-kahvalti",
+      "name": "Han Kapısı Kahvaltı Sarayı",
+      "district": "Sur",
+      "address": "Dabanoğlu Mahallesi, Gazi Caddesi, Hasan Paşa Hanı girişi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "kanal",
+      "hook": "Hasan Paşa Hanı'nın girişinde kavurmalı yumurtalı kahvaltı.",
+      "foods": [
+        "21-kavurmali-yumurta"
+      ],
+      "why": "Sur'da, Hasan Paşa Hanı'nın girişindeki kahvaltı salonu. Atakan & Cemile'nin Temmuz 2026 videosunda kahvaltı ve şerbetiyle geçiyor; yemek.com kavurmalı yumurta, peynir ve menemenle anıyor.",
+      "sources": [
+        "YouTube: Atakan & Cemile",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "21-dogan-sofra-salonu",
+      "name": "Doğan Sofra Salonu",
+      "district": "Bağlar",
+      "address": "Bağcılar Mahallesi, Yeni Hal Caddesi No:3/C",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Pilav üstü tandır, kaburga tava ve mumbar.",
+      "foods": [],
+      "why": "Bağlar'ın Bağcılar Mahallesi'nde bir sofra salonu. Bakanlığın Lezzet Noktaları listesinde yer alıyor; yemek.com kaburga ve gerdan tavayla, Pegasus şehir rehberi pilav üstü tandırla, enuygun mumbar dolmasıyla anıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com",
+        "Pegasus şehir rehberi",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "21-diyarbakir-lahmacun-merkezi",
+      "name": "Diyarbakır Lahmacun Merkezi",
+      "district": "Sur",
+      "address": "Cami Kebir Mahallesi, Ayakkabıcılar Çarşısı (Ulu Cami yakını)",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "secki",
+      "hook": "Yalnızca lahmacun ve pide; hamuru ince açılır.",
+      "foods": [],
+      "why": "Sur'da, Ulu Cami yakınındaki Ayakkabıcılar Çarşısı'nda lahmacuncu. Bakanlığın Lezzet Noktaları listesinde yer alıyor; bizevdeyokuz ince hamurlu lahmacunu ve pidesiyle anıyor, Ayaküstü Lezzetler'in 2022 ve 2024 videolarında da geçiyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "bizevdeyokuz",
+        "YouTube: Ayaküstü Lezzetler",
+        "YouTube: Milliyiyici"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "21-hindici-omer-usta",
+      "name": "Hindici Ömer Usta",
+      "district": "Yenişehir",
+      "address": "Şehitlik Mahallesi, Eski Mardin Yolu",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Hindi eti üzerine çalışan bir lokanta.",
+      "foods": [],
+      "why": "Yenişehir'in Şehitlik Mahallesi'nde, Eski Mardin Yolu üzerinde hindi etiyle anılan bir yer. Bakanlığın Lezzet Noktaları listesinde yer alıyor, Milliyiyici'nin Diyarbakır videolarında da geçiyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "YouTube: Milliyiyici"
+      ],
+      "verifiedOn": "2026-12-26"
     }
   ],
   "buys": [

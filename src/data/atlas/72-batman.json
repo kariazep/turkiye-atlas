@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 72,
-  "updatedOn": "2026-12-24",
+  "updatedOn": "2026-12-26",
   "contentLevel": 2,
   "tagline": "Büyük bölümü su altında kalan eski Hasankeyf'i, taşınan anıtları ve Sason balıyla bilinir.",
   "intro": "Batman gezisinin merkezinde Hasankeyf vardır. Ilısu Barajı 2019'da su tutunca eski kentin büyük bölümü sular altında kaldı; Zeynel Bey Türbesi ile Er-Rızk Camii gibi yapılar yeni yerleşime taşındı. Bugün kale, müze ve tekne turu bir arada gezilir. Beşiri'de onarılmış bir Süryani manastırı, Kozluk'ta iki eski cami, merkezde Başur Höyük'ün oyun taşlarını sergileyen müze vardır. Sofrada şam böreği ve piçik, ilçelerden gelen bal, çilek, üzüm, domates ve sarımsak yer alır.",
@@ -593,5 +593,100 @@
       "verifiedOn": "2026-12-24"
     }
   ],
-  "venues": []
+  "venues": [
+    {
+      "id": "72-comce-lokantasi",
+      "name": "Çömçe Lokantası",
+      "district": "Merkez",
+      "address": "",
+      "lat": 37.8888595,
+      "lon": 41.1291861,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "founded": 1986,
+      "hook": "Sac tavası ve güveçle anılır; kebap ve pirzola da vardır.",
+      "foods": [],
+      "why": "Batman merkezde et lokantası. Pegasus şehir rehberi sac tavası ve güveciyle, Culture Trip ise ezogelin, Adana kebap, lahmacun ve künefesiyle anıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/2573037399"
+      },
+      "sources": [
+        "Pegasus şehir rehberi",
+        "Culture Trip",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "72-diyar-et-lokantasi",
+      "name": "Diyar Et Lokantası",
+      "district": "Merkez",
+      "address": "",
+      "lat": 37.8902567,
+      "lon": 41.1287999,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "tek-yayin",
+      "hook": "İçli köfte, ayran çorbası ve kaburga dolması bir arada.",
+      "foods": [
+        "72-batman-icli-koftesi",
+        "72-ayran-corbasi"
+      ],
+      "why": "Batman merkezde lokanta. Pegasus şehir rehberi ayran çorbası, kaburga dolması ve içli köfte için anıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/2774612511"
+      },
+      "sources": [
+        "Pegasus şehir rehberi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "72-xalo-hayran-ciger-salonu",
+      "name": "Xalo Hayran Ciğer Salonu",
+      "district": "Merkez",
+      "address": "",
+      "lat": 37.8808527,
+      "lon": 41.1216262,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "tek-yayin",
+      "hook": "Batman merkezde ciğer üzerine çalışan bir salon.",
+      "foods": [],
+      "why": "Batman merkezde ciğerci; Pegasus şehir rehberi kentte ciğer için burayı anıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/3235719650"
+      },
+      "sources": [
+        "Pegasus şehir rehberi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "72-yavuzlar-pastanesi",
+      "name": "Yavuzlar Pastanesi",
+      "district": "Merkez",
+      "address": "Turgut Özal Bulvarı No:289",
+      "lat": 37.8988804,
+      "lon": 41.1303991,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "tek-yayin",
+      "founded": 1968,
+      "hook": "Simit ve poğaçanın yanında baklava ve keşkül de bulunur.",
+      "foods": [],
+      "why": "Batman merkezde, Turgut Özal Bulvarı'nda pastane; geçmişi 1968'e uzanıyor, bu adreste 2006'dan beri. Culture Trip ekmekleri ve tatlılarıyla anıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/2454118938"
+      },
+      "sources": [
+        "Culture Trip",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-26"
+    }
+  ]
 }

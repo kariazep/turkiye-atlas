@@ -2559,6 +2559,46 @@
       "wikidata": "Q28806346"
     },
     {
+      "key": "mekan:21-cigerci-xale-meheme",
+      "osm": "node/11111471816",
+      "fetchedOn": "2026-12-14",
+      "name": "Ciğerci Xale Meheme",
+      "lat": 37.9150257,
+      "lon": 40.2356294,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:21-firin-ci",
+      "osm": "node/6533866085",
+      "fetchedOn": "2026-12-14",
+      "name": "Fırın-ci",
+      "lat": 37.9134824,
+      "lon": 40.2367602,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:21-hanci-et",
+      "osm": "node/7157292685",
+      "fetchedOn": "2026-12-14",
+      "name": "Hancı Et Restaurant",
+      "lat": 37.9531832,
+      "lon": 40.1670898,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:21-kaburgaci-selim-amca",
+      "osm": "node/3623126123",
+      "fetchedOn": "2026-12-14",
+      "name": "Kaburgacı Selim Amca",
+      "lat": 37.9156078,
+      "lon": 40.2313765,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
       "key": "mekan:21-kadayifci-haci-levent",
       "osm": "node/6075698394",
       "fetchedOn": "2026-12-14",
@@ -3556,12 +3596,32 @@
       "shared": false
     },
     {
+      "key": "mekan:27-culcuoglu-et-lokantasi",
+      "osm": "node/4461677796",
+      "fetchedOn": "2026-12-14",
+      "name": "Çulcuoğlu Et Lokantası",
+      "lat": 37.058687,
+      "lon": 37.387386,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
       "key": "mekan:27-imam-cagdas",
       "osm": "node/3485983758",
       "fetchedOn": "2026-12-14",
       "name": "İmam Çağdaş",
       "lat": 37.0634988,
       "lon": 37.3852138,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:27-kasap-halil-usta",
+      "osm": "node/10614444195",
+      "fetchedOn": "2026-12-14",
+      "name": "Kasap Halil Usta Fırınlı Et Lokantası",
+      "lat": 37.0809866,
+      "lon": 37.3479888,
       "nameMatches": true,
       "shared": false
     },
@@ -3616,12 +3676,72 @@
       "shared": false
     },
     {
+      "key": "mekan:27-mutfak-sanatlari-merkezi",
+      "osm": "node/5451600724",
+      "fetchedOn": "2026-12-14",
+      "name": "Mutfak Sanatları Merkezi",
+      "lat": 37.0642325,
+      "lon": 37.3512899,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:27-omac",
+      "osm": "node/13484766675",
+      "fetchedOn": "2026-12-14",
+      "name": "Omaç Gaziantep Mutfağı",
+      "lat": 37.0643502,
+      "lon": 37.3829657,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:27-orkide-pastanesi",
+      "osm": "node/4889958235",
+      "fetchedOn": "2026-12-14",
+      "name": "Orkide Pastanesi",
+      "lat": 37.0677944,
+      "lon": 37.3687054,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:27-sakip-usta",
+      "osm": "node/5896333785",
+      "fetchedOn": "2026-12-14",
+      "name": "sakip usta",
+      "lat": 37.0629241,
+      "lon": 37.36702,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
       "key": "mekan:27-tahmis-kahvesi",
       "osm": "way/237176907",
       "fetchedOn": "2026-12-14",
       "name": "Tahmis Kahvesi",
       "lat": 37.0612185,
       "lon": 37.3877181,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:27-udma-peynir-muzesi-restoran",
+      "osm": "way/1143707470",
+      "fetchedOn": "2026-12-14",
+      "name": "Udma Peynir Müzesi & Restoran",
+      "lat": 37.0614233,
+      "lon": 37.3887008,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:27-yesemek-gaziantep-mutfagi",
+      "osm": "node/11254595954",
+      "fetchedOn": "2026-12-14",
+      "name": "YESEMEK Gaziantep Mutfağı",
+      "lat": 37.0631502,
+      "lon": 37.3855585,
       "nameMatches": true,
       "shared": false
     },
@@ -6440,6 +6560,16 @@
       "wikidata": "Q56260254"
     },
     {
+      "key": "mekan:47-antik-sur-restaurant",
+      "osm": "node/12035585455",
+      "fetchedOn": "2026-12-14",
+      "name": "Antik Sur Restaurant",
+      "lat": 37.3137586,
+      "lon": 40.7406396,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
       "key": "mekan:47-bagdadi-restaurant",
       "osm": "node/4450738389",
       "fetchedOn": "2026-12-14",
@@ -6460,12 +6590,32 @@
       "shared": false
     },
     {
+      "key": "mekan:47-cihan-et-lokantasi",
+      "osm": "node/3259489355",
+      "fetchedOn": "2026-12-14",
+      "name": "Cihan Lokantası",
+      "lat": 37.41387,
+      "lon": 41.373692,
+      "nameMatches": false,
+      "shared": false
+    },
+    {
       "key": "mekan:47-kebapci-yusuf-usta",
       "osm": "node/8648589017",
       "fetchedOn": "2026-12-14",
       "name": "Kebapçı Yusuf Usta",
       "lat": 37.3221079,
       "lon": 40.7310133,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:47-midyat-cagdas-et-lokantasi",
+      "osm": "node/3259489462",
+      "fetchedOn": "2026-12-14",
+      "name": "Çağdaş Et Lokantası",
+      "lat": 37.4142654,
+      "lon": 41.3735296,
       "nameMatches": true,
       "shared": false
     },
@@ -6487,6 +6637,26 @@
       "lat": 37.3133484,
       "lon": 40.7399129,
       "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:47-tarihi-sultan-sofrasi",
+      "osm": "node/12730549502",
+      "fetchedOn": "2026-12-14",
+      "name": "Tarihi Sultan Sofrası",
+      "lat": 37.3133726,
+      "lon": 40.7398533,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:47-yorem-restoran",
+      "osm": "node/4477228490",
+      "fetchedOn": "2026-12-14",
+      "name": "Yörem Restaurant",
+      "lat": 37.1875568,
+      "lon": 40.5958676,
+      "nameMatches": false,
       "shared": false
     },
     {
@@ -7639,6 +7809,26 @@
       "elle": true
     },
     {
+      "key": "mekan:56-ali-buryan-salonu",
+      "osm": "node/4461685089",
+      "fetchedOn": "2026-12-14",
+      "name": "Siirt Ali Büryan Salonu",
+      "lat": 37.926777,
+      "lon": 41.943457,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:56-ornek-buryan-salonu",
+      "osm": "node/9009293541",
+      "fetchedOn": "2026-12-14",
+      "name": "Örnek Büryan Salonu",
+      "lat": 37.9265336,
+      "lon": 41.9444301,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
       "key": "yer:57-alaeddin-camii",
       "osm": "way/229858778",
       "fetchedOn": "2026-12-14",
@@ -8654,6 +8844,16 @@
       "shared": false
     },
     {
+      "key": "mekan:63-harran-gastronomi-merkezi",
+      "osm": "node/11254874597",
+      "fetchedOn": "2026-12-14",
+      "name": "Harran Gastronomi Merkezi",
+      "lat": 36.8613123,
+      "lon": 39.031749,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
       "key": "yer:64-akmonia",
       "osm": "way/1587640007",
       "fetchedOn": "2026-12-14",
@@ -9460,6 +9660,46 @@
       "nameMatches": true,
       "shared": false,
       "wikidata": "Q31192398"
+    },
+    {
+      "key": "mekan:72-comce-lokantasi",
+      "osm": "node/2573037399",
+      "fetchedOn": "2026-12-14",
+      "name": "Çömçe Lokantası",
+      "lat": 37.8888595,
+      "lon": 41.1291861,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:72-diyar-et-lokantasi",
+      "osm": "node/2774612511",
+      "fetchedOn": "2026-12-14",
+      "name": "Diyar Et Lokantası",
+      "lat": 37.8902567,
+      "lon": 41.1287999,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:72-xalo-hayran-ciger-salonu",
+      "osm": "node/3235719650",
+      "fetchedOn": "2026-12-14",
+      "name": "Xalo Hayran Ciğer Salonu",
+      "lat": 37.8808527,
+      "lon": 41.1216262,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:72-yavuzlar-pastanesi",
+      "osm": "node/2454118938",
+      "fetchedOn": "2026-12-14",
+      "name": "Yavuzlar Pastanesi",
+      "lat": 37.8988804,
+      "lon": 41.1303991,
+      "nameMatches": true,
+      "shared": false
     },
     {
       "key": "yer:73-abdaliye-medresesi-mem-u-zin",

@@ -16,7 +16,7 @@ Bu dosya `npm run coverage` ile atlas dosyalarından üretilir; elle düzenlenme
 | Plaka | İl | Düzey | Yer | Lezzet | Mekân | Ne alınır | Mekânlı lezzet % | Yenir / alınır / bulunur / boş | Pratik bilgili yer % | Kancalı kayıt % | Künyeli tescilli lezzet % | Kimlikli kayıt % | “Diğer” |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1 | Adana | 2 | 12 | 13 | 3 | 2 | 30 | 4 / 6 / 3 / 0 | 16 | 100 | 100 | 23 | 0 |
-| 2 | Adıyaman | 2 | 8 | 12 | 1 | 1 | 8 | 1 / 1 / 10 / 0 | 62 | 100 | 100 | 27 | 0 |
+| 2 | Adıyaman | 2 | 8 | 12 | 2 | 1 | 8 | 1 / 1 / 10 / 0 | 62 | 100 | 100 | 26 | 0 |
 | 3 | Afyonkarahisar | 2 | 12 | 14 | 10 | 2 | 42 | 5 / 2 / 7 / 0 | 8 | 100 | 100 | 18 | 0 |
 | 4 | Ağrı | 2 | 12 | 11 | 3 | 1 | 9 | 1 / 0 / 10 / 0 | 8 | 100 | 100 | 29 | 0 |
 | 5 | Amasya | 2 | 14 | 12 | 0 | 1 | 0 | 0 / 1 / 11 / 0 | 14 | 100 | 100 | 18 | 0 |
@@ -35,13 +35,13 @@ Bu dosya `npm run coverage` ile atlas dosyalarından üretilir; elle düzenlenme
 | 18 | Çankırı | 2 | 12 | 11 | 1 | 1 | 18 | 2 / 0 / 9 / 0 | 8 | 100 | 100 | 32 | 0 |
 | 19 | Çorum | 2 | 15 | 11 | 3 | 1 | 45 | 5 / 1 / 5 / 0 | 33 | 100 | 100 | 33 | 0 |
 | 20 | Denizli | 2 | 15 | 9 | 0 | 3 | 0 | 0 / 2 / 7 / 0 | 33 | 100 | 100 | 29 | 0 |
-| 21 | Diyarbakır | 2 | 16 | 12 | 4 | 2 | 33 | 3 / 2 / 7 / 0 | 25 | 100 | 100 | 32 | 0 |
+| 21 | Diyarbakır | 2 | 16 | 12 | 20 | 2 | 58 | 7 / 1 / 4 / 0 | 25 | 100 | 100 | 30 | 0 |
 | 22 | Edirne | 2 | 22 | 7 | 0 | 2 | 0 | 0 / 1 / 6 / 0 | 27 | 100 | 100 | 41 | 0 |
 | 23 | Elazığ | 2 | 27 | 21 | 14 | 3 | 52 | 8 / 6 / 7 / 0 | 29 | 100 | 100 | 32 | 0 |
 | 24 | Erzincan | 2 | 12 | 12 | 3 | 2 | 8 | 1 / 2 / 9 / 0 | 16 | 100 | 100 | 13 | 0 |
 | 25 | Erzurum | 2 | 15 | 10 | 20 | 1 | 50 | 5 / 0 / 5 / 0 | 20 | 100 | 100 | 26 | 0 |
 | 26 | Eskişehir | 2 | 15 | 9 | 4 | 3 | 33 | 2 / 2 / 5 / 0 | 26 | 100 | 100 | 32 | 0 |
-| 27 | Gaziantep | 2 | 12 | 13 | 10 | 2 | 76 | 10 / 2 / 1 / 0 | 33 | 100 | 100 | 40 | 0 |
+| 27 | Gaziantep | 2 | 12 | 13 | 40 | 2 | 92 | 12 / 0 / 1 / 0 | 33 | 100 | 100 | 34 | 0 |
 | 28 | Giresun | 2 | 13 | 11 | 0 | 1 | 0 | 0 / 0 / 11 / 0 | 23 | 100 | 100 | 20 | 0 |
 | 29 | Gümüşhane | 2 | 14 | 9 | 0 | 2 | 0 | 0 / 1 / 8 / 0 | 0 | 100 | 100 | 20 | 0 |
 | 30 | Hakkâri | 2 | 9 | 15 | 5 | 1 | 26 | 4 / 1 / 10 / 0 | 0 | 100 | 100 | 3 | 0 |
@@ -61,7 +61,7 @@ Bu dosya `npm run coverage` ile atlas dosyalarından üretilir; elle düzenlenme
 | 44 | Malatya | 2 | 12 | 14 | 20 | 1 | 42 | 5 / 2 / 7 / 0 | 16 | 100 | 100 | 12 | 0 |
 | 45 | Manisa | 2 | 16 | 10 | 1 | 2 | 10 | 1 / 1 / 8 / 0 | 37 | 100 | 100 | 20 | 0 |
 | 46 | Kahramanmaraş | 2 | 10 | 14 | 2 | 3 | 14 | 1 / 3 / 10 / 0 | 20 | 100 | 100 | 17 | 0 |
-| 47 | Mardin | 2 | 11 | 14 | 9 | 3 | 50 | 7 / 1 / 6 / 0 | 18 | 100 | 100 | 21 | 0 |
+| 47 | Mardin | 2 | 11 | 14 | 20 | 3 | 85 | 11 / 1 / 2 / 0 | 18 | 100 | 100 | 27 | 0 |
 | 48 | Muğla | 2 | 22 | 9 | 1 | 2 | 11 | 1 / 0 / 8 / 0 | 77 | 100 | 100 | 44 | 0 |
 | 49 | Muş | 2 | 14 | 10 | 2 | 1 | 10 | 1 / 0 / 9 / 0 | 7 | 100 | 100 | 33 | 0 |
 | 50 | Nevşehir | 2 | 21 | 10 | 1 | 1 | 10 | 1 / 1 / 8 / 0 | 61 | 100 | 100 | 48 | 0 |
@@ -70,14 +70,14 @@ Bu dosya `npm run coverage` ile atlas dosyalarından üretilir; elle düzenlenme
 | 53 | Rize | 2 | 14 | 12 | 1 | 2 | 8 | 1 / 1 / 10 / 0 | 21 | 100 | 100 | 24 | 0 |
 | 54 | Sakarya | 2 | 18 | 8 | 0 | 1 | 0 | 0 / 1 / 7 / 0 | 5 | 100 | 100 | 11 | 0 |
 | 55 | Samsun | 2 | 12 | 12 | 6 | 3 | 41 | 4 / 2 / 6 / 0 | 25 | 100 | 100 | 27 | 0 |
-| 56 | Siirt | 2 | 8 | 11 | 0 | 3 | 0 | 0 / 2 / 9 / 0 | 0 | 100 | 100 | 22 | 0 |
+| 56 | Siirt | 2 | 8 | 11 | 3 | 3 | 9 | 1 / 2 / 8 / 0 | 0 | 100 | 100 | 28 | 0 |
 | 57 | Sinop | 2 | 16 | 10 | 4 | 3 | 20 | 2 / 0 / 8 / 0 | 12 | 100 | 100 | 36 | 0 |
 | 58 | Sivas | 2 | 19 | 11 | 0 | 3 | 0 | 0 / 0 / 11 / 0 | 15 | 100 | 100 | 39 | 0 |
 | 59 | Tekirdağ | 2 | 12 | 10 | 1 | 1 | 20 | 2 / 0 / 8 / 0 | 8 | 100 | 100 | 25 | 0 |
 | 60 | Tokat | 2 | 17 | 14 | 1 | 2 | 7 | 1 / 1 / 12 / 0 | 11 | 100 | 100 | 32 | 0 |
 | 61 | Trabzon | 2 | 14 | 8 | 4 | 3 | 25 | 2 / 0 / 6 / 0 | 14 | 100 | 100 | 34 | 0 |
 | 62 | Tunceli | 2 | 15 | 11 | 5 | 0 | 9 | 1 / 2 / 8 / 0 | 13 | 100 | 100 | 38 | 0 |
-| 63 | Şanlıurfa | 2 | 13 | 14 | 9 | 2 | 57 | 8 / 1 / 5 / 0 | 23 | 100 | 100 | 28 | 0 |
+| 63 | Şanlıurfa | 2 | 13 | 14 | 20 | 2 | 57 | 8 / 1 / 5 / 0 | 23 | 100 | 100 | 24 | 0 |
 | 64 | Uşak | 2 | 14 | 11 | 0 | 2 | 0 | 0 / 1 / 10 / 0 | 28 | 100 | 100 | 22 | 0 |
 | 65 | Van | 2 | 14 | 11 | 20 | 2 | 45 | 5 / 0 / 6 / 0 | 21 | 100 | 100 | 29 | 0 |
 | 66 | Yozgat | 2 | 14 | 8 | 0 | 1 | 0 | 0 / 0 / 8 / 0 | 14 | 100 | 100 | 0 | 0 |
@@ -86,22 +86,22 @@ Bu dosya `npm run coverage` ile atlas dosyalarından üretilir; elle düzenlenme
 | 69 | Bayburt | 2 | 11 | 12 | 0 | 1 | 0 | 0 / 0 / 12 / 0 | 0 | 100 | 100 | 16 | 0 |
 | 70 | Karaman | 2 | 12 | 10 | 0 | 1 | 0 | 0 / 0 / 10 / 0 | 0 | 100 | 100 | 34 | 0 |
 | 71 | Kırıkkale | 2 | 9 | 6 | 0 | 0 | 0 | 0 / 0 / 6 / 0 | 0 | 100 | 100 | 33 | 0 |
-| 72 | Batman | 2 | 11 | 10 | 0 | 0 | 0 | 0 / 0 / 10 / 0 | 45 | 100 | 100 | 33 | 0 |
+| 72 | Batman | 2 | 11 | 10 | 4 | 0 | 20 | 2 / 0 / 8 / 0 | 45 | 100 | 100 | 44 | 0 |
 | 73 | Şırnak | 2 | 9 | 11 | 0 | 2 | 0 | 0 / 1 / 10 / 0 | 0 | 100 | 100 | 18 | 0 |
 | 74 | Bartın | 2 | 11 | 12 | 1 | 3 | 8 | 1 / 0 / 11 / 0 | 18 | 100 | 100 | 22 | 0 |
 | 75 | Ardahan | 2 | 9 | 10 | 1 | 1 | 10 | 1 / 1 / 8 / 0 | 22 | 100 | 100 | 33 | 0 |
 | 76 | Iğdır | 2 | 10 | 9 | 1 | 2 | 11 | 1 / 2 / 6 / 0 | 10 | 100 | 100 | 0 | 0 |
 | 77 | Yalova | 2 | 12 | 3 | 0 | 1 | 0 | 0 / 2 / 1 / 0 | 0 | 100 | 100 | 37 | 0 |
 | 78 | Karabük | 2 | 12 | 12 | 4 | 1 | 41 | 4 / 2 / 6 / 0 | 16 | 100 | 100 | 27 | 0 |
-| 79 | Kilis | 2 | 8 | 13 | 2 | 2 | 15 | 2 / 1 / 10 / 0 | 0 | 100 | 100 | 20 | 0 |
+| 79 | Kilis | 2 | 8 | 13 | 3 | 2 | 23 | 3 / 1 / 9 / 0 | 0 | 100 | 100 | 19 | 0 |
 | 80 | Osmaniye | 2 | 5 | 8 | 0 | 2 | 0 | 0 / 2 / 6 / 0 | 40 | 100 | 100 | 13 | 0 |
 | 81 | Düzce | 2 | 11 | 13 | 1 | 1 | 7 | 1 / 4 / 8 / 0 | 0 | 100 | 100 | 23 | 0 |
-|  | Toplam |  | 1206 | 876 | 249 | 136 | 19 | 155 / 118 / 603 / 0 | 23 | 100 | 100 | 28 | 0 |
+|  | Toplam |  | 1206 | 876 | 326 | 136 | 21 | 169 / 115 / 592 / 0 | 23 | 100 | 100 | 28 | 0 |
 
 ## Asgari hedefler
 
 Ayraç içindeki sayı, birinci hedefte ildeki mekân, ötekilerde eksik kalan kayıt sayısıdır.
 
-- **Her ilde en az 3 mekân.** Tutmayan 54 il: Adıyaman (1), Amasya (0), Ankara (2), Artvin (0), Aydın (1), Bilecik (0), Bolu (1), Burdur (1), Bursa (1), Çanakkale (0), Çankırı (1), Denizli (0), Edirne (0), Giresun (0), Gümüşhane (0), Hatay (2), Isparta (1), Mersin (2), İstanbul (2), Kayseri (0), Kırklareli (0), Kırşehir (0), Kocaeli (0), Konya (2), Kütahya (2), Manisa (1), Kahramanmaraş (2), Muğla (1), Muş (2), Nevşehir (1), Niğde (0), Ordu (2), Rize (1), Sakarya (0), Siirt (0), Sivas (0), Tekirdağ (1), Tokat (1), Uşak (0), Yozgat (0), Zonguldak (0), Aksaray (1), Bayburt (0), Karaman (0), Kırıkkale (0), Batman (0), Şırnak (0), Bartın (1), Ardahan (1), Iğdır (1), Yalova (0), Kilis (2), Osmaniye (0), Düzce (1).
+- **Her ilde en az 3 mekân.** Tutmayan 51 il: Adıyaman (2), Amasya (0), Ankara (2), Artvin (0), Aydın (1), Bilecik (0), Bolu (1), Burdur (1), Bursa (1), Çanakkale (0), Çankırı (1), Denizli (0), Edirne (0), Giresun (0), Gümüşhane (0), Hatay (2), Isparta (1), Mersin (2), İstanbul (2), Kayseri (0), Kırklareli (0), Kırşehir (0), Kocaeli (0), Konya (2), Kütahya (2), Manisa (1), Kahramanmaraş (2), Muğla (1), Muş (2), Nevşehir (1), Niğde (0), Ordu (2), Rize (1), Sakarya (0), Sivas (0), Tekirdağ (1), Tokat (1), Uşak (0), Yozgat (0), Zonguldak (0), Aksaray (1), Bayburt (0), Karaman (0), Kırıkkale (0), Şırnak (0), Bartın (1), Ardahan (1), Iğdır (1), Yalova (0), Osmaniye (0), Düzce (1).
 - **Ulaşma yolu boş lezzet yok.** Bütün iller tutuyor.
 - **“Diğer” türünde kayıt yok.** Bütün iller tutuyor.

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 56,
-  "updatedOn": "2026-12-24",
+  "updatedOn": "2026-12-26",
   "contentLevel": 2,
   "tagline": "Kuyu tandırda pişen büryanı, fıstığı, Botan Vadisi ve Tillo'daki ışık olayıyla bilinir.",
   "intro": "Siirt'in hemen güneyinde Botan Çayı derin bir vadi açar; vadi millî parktır ve Rasıl Hacar tepesinden izlenir. Merkezde Selçuklu döneminden Ulu Cami, Tillo'da ekinoks sabahları gün ışığının sandukaya düştüğü İsmail Fakirullah Türbesi, Baykan'da Veysel Karani Türbesi vardır. Büryan daha çok kahvaltıda yenir; sofrada perde pilavı, kitel ve pırtike çorbası yer alır. Siirt fıstığı, Zivzik narı ve Pervari balı tescillidir; tiftik battaniye ile şal şepik tezgâhta dokunur.",
@@ -564,7 +564,78 @@
       "verifiedOn": "2026-12-24"
     }
   ],
-  "venues": [],
+  "venues": [
+    {
+      "id": "56-ali-buryan-salonu",
+      "name": "Ali Büryan Salonu",
+      "district": "Merkez",
+      "address": "",
+      "lat": 37.926777,
+      "lon": 41.943457,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Oğlak eti odun ateşli kuyuda, kancaya asılı pişirilir.",
+      "foods": [
+        "56-siirt-buryan-kebabi"
+      ],
+      "why": "Siirt merkezde büryan salonu; et pide, soğan ve domatesle gelir. Gurman Atlas seçkisinde yer alıyor, Yolcu360 da büryan için anıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/4461685089"
+      },
+      "sources": [
+        "Gurman Atlas",
+        "Yolcu360",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "56-bahattin-buryan-sarayi",
+      "name": "Bahattin Büryan Sarayı",
+      "district": "Merkez",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Kentin büryan geleneğini inceleyen akademik makaleye konu olmuş salon.",
+      "foods": [
+        "56-siirt-buryan-kebabi"
+      ],
+      "why": "Siirt kentinde büryan salonu; et pideyle, yanında domates, soğan ve biberli salatayla gelir. Folklor/Edebiyat dergisinin 2021 makalesi burayı örnek alıyor, Sabah'ın Aralık 2025 yazısı kısa adıyla anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Folklor/Edebiyat Dergisi",
+        "Sabah"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "56-ornek-buryan-salonu",
+      "name": "Örnek Büryan Salonu",
+      "district": "Merkez",
+      "address": "",
+      "lat": 37.9265336,
+      "lon": 41.9444301,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "tek-yayin",
+      "hook": "Siirt merkezde büryan üzerine çalışan bir salon.",
+      "foods": [
+        "56-siirt-buryan-kebabi"
+      ],
+      "why": "Siirt merkezde büryan salonu; Sabah'ın Aralık 2025 tarihli bir köşe yazısı büryan lokantaları arasında adını anıyor, ayrıntı vermiyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/9009293541"
+      },
+      "sources": [
+        "Sabah",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-26"
+    }
+  ],
   "buys": [
     {
       "id": "56-siirt-battaniyesi",

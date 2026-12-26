@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 79,
-  "updatedOn": "2026-12-24",
+  "updatedOn": "2026-12-26",
   "contentLevel": 2,
   "tagline": "Tavası, kaymaklı katmeri, zeytinyağı ve Memlük izleri taşıyan yapılarıyla bilinir.",
   "intro": "Kilis, Suriye sınırında, 1995'te Gaziantep'ten ayrılarak il olmuş küçük bir şehirdir. Merkezde Memlük ve Osmanlı döneminden camiler, türbeler ve bir mevlevihane; çevrede Oylum Höyük ile Ravanda Kalesi gezilir. 2023 depremleri 22 tarihî yapıya zarar verdi, onarılanlar yeniden açılıyor. Sofrada taş fırında pişen tava, kaymaklı katmer ve cennet çamuru öne çıkar; zeytinyağı ve horoz karası üzümü tescillidir.",
@@ -641,6 +641,8 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "yazili",
       "hook": "Aile dört kuşaktır tatlıcılık yapıyor.",
       "foods": [
         "79-kilis-katmeri"
@@ -664,6 +666,8 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
       "hook": "Ustası, yemeği 2025 sonbaharında İstanbul'daki bir lokantada da pişirip tanıttı.",
       "foods": [
         "79-kilis-tava"
@@ -676,6 +680,27 @@
         "İstiklal"
       ],
       "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "79-aygun-kebap",
+      "name": "Aygün Kebap",
+      "district": "Merkez",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "tek-yayin",
+      "hook": "Kilis'in içli köftesi oruk ve Kilis tava.",
+      "foods": [
+        "79-kilis-tava",
+        "79-oruk"
+      ],
+      "why": "Kentin eski kebapçılarından; oruk ve Kilis tava için öneriliyor. Yolcu360'ın Kilis yemekleri yazısında geçiyor; tek yayın, adres yazmıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yolcu360.com"
+      ],
+      "verifiedOn": "2026-12-26"
     }
   ],
   "buys": [

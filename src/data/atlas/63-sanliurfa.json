@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 63,
-  "updatedOn": "2026-12-24",
+  "updatedOn": "2026-12-26",
   "contentLevel": 2,
   "tagline": "Göbeklitepe'nin dikilitaşları, Balıklıgöl'ün balıkları, isotu ve kebaplarıyla bilinir.",
   "intro": "Şanlıurfa'da Göbeklitepe'nin T biçimli dikilitaşları yaklaşık MÖ 9500'e tarihlenir. Şehirde Hz. İbrahim'in ateşe atıldığı yer olduğu anlatılan Balıklıgöl'ün çevresinden Gümrük Hanı ve eski çarşılara geçilir. Güneyde Harran'ın Ulu Camii kalıntısı ve kümbet evleri, doğuda Soğmatar, batıda Fırat kıyısındaki Halfeti ve sular altında kalan Savaşan vardır. Kahvaltıda ciğer kebabı, kış sabahlarında tirit yenir; isot, sadeyağ ve Birecik patlıcanı tescillidir.",
@@ -781,6 +781,8 @@
       "lat": 37.15562,
       "lon": 38.78817,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
       "hook": "Yöre mutfağının birçok yemeği aynı sofrada denenebilir.",
       "foods": [
         "63-sanliurfa-cig-koftesi"
@@ -796,9 +798,10 @@
         "Politikam",
         "yemek.com",
         "hohhoyyt",
-        "wasuberalles"
+        "wasuberalles",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-26"
     },
     {
       "id": "63-gul-tirit",
@@ -808,6 +811,8 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "corba",
+      "basis": "secki",
       "hook": "Mercimek çorbası dışında tek işi tirittir.",
       "foods": [
         "63-urfa-tiriti"
@@ -819,9 +824,10 @@
         "YouTube: Milliyiyici",
         "biletbayi",
         "Oggusto",
-        "Urfa Haber Merkezi"
+        "Urfa Haber Merkezi",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
       ],
-      "verifiedOn": "2026-12-24"
+      "verifiedOn": "2026-12-26"
     },
     {
       "id": "63-cigerci-aziz-usta",
@@ -831,6 +837,8 @@
       "lat": 37.1478032,
       "lon": 38.7920107,
       "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
       "hook": "Sabahın beşinde açılır; ciğeri kahvaltıda yemek isteyene uyar.",
       "foods": [
         "63-urfa-ciger-kebabi"
@@ -845,9 +853,10 @@
         "Urfa Haber Merkezi",
         "Urfanatik",
         "biletbayi",
-        "yemek.com"
+        "yemek.com",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
       ],
-      "verifiedOn": "2026-12-24"
+      "verifiedOn": "2026-12-26"
     },
     {
       "id": "63-culcuoglu",
@@ -857,6 +866,8 @@
       "lat": 37.1674509,
       "lon": 38.7986126,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
       "hook": "Lahmacunun ardından tatlısı da aynı yerde yenir.",
       "foods": [
         "63-urfa-lahmacunu"
@@ -870,9 +881,10 @@
         "OpenStreetMap",
         "biletbayi",
         "hohhoyyt",
-        "wasuberalles"
+        "wasuberalles",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
       ],
-      "verifiedOn": "2026-12-24"
+      "verifiedOn": "2026-12-26"
     },
     {
       "id": "63-gulbaba-lokantasi",
@@ -882,6 +894,8 @@
       "lat": 37.0252634,
       "lon": 37.9754637,
       "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
       "hook": "Kebabı, patlıcanının yetiştiği ilçede tattırır.",
       "foods": [
         "63-urfa-patlicanli-kebabi"
@@ -895,9 +909,10 @@
         "OpenStreetMap",
         "Urfa Haber Merkezi",
         "biletbayi",
-        "hohhoyyt"
+        "hohhoyyt",
+        "Gurman Atlas"
       ],
-      "verifiedOn": "2026-12-24"
+      "verifiedOn": "2026-12-26"
     },
     {
       "id": "63-dedecan-ocakbasi",
@@ -907,13 +922,15 @@
       "lat": 37.1796721,
       "lon": 38.8039363,
       "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
       "hook": "Üç Urfa lezzetini aynı ocakbaşında denemek isteyene uyar.",
       "foods": [
         "63-urfa-icli-koftesi",
         "63-urfa-ciger-kebabi",
         "63-urfa-patlicanli-kebabi"
       ],
-      "why": "Patlıcan kebabı, ciğer kebabı ve içli köftesiyle anılan ocakbaşı. Gitmeden bakılmalı.",
+      "why": "Patlıcan kebabı, ciğer kebabı ve içli köftesiyle anılan ocakbaşı.",
       "ids": {
         "osm": "node/4453489491"
       },
@@ -921,9 +938,10 @@
         "Küçük Oteller",
         "OpenStreetMap",
         "Urfa Haber Merkezi",
-        "biletbayi"
+        "biletbayi",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
       ],
-      "verifiedOn": "2026-12-24"
+      "verifiedOn": "2026-12-26"
     },
     {
       "id": "63-gulhan-restoran",
@@ -933,6 +951,8 @@
       "lat": 37.1589374,
       "lon": 38.7913822,
       "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
       "hook": "Kebabın üstüne yörenin cevizli tatlısı burada yenebilir.",
       "foods": [
         "63-urfa-sillik-tatlisi"
@@ -952,20 +972,23 @@
       "id": "63-paflar-ciger",
       "name": "Paflar Ciğer",
       "district": "Eyyübiye",
-      "address": "Ciğerciler Sokağı, Gümrük Hanı civarı",
+      "address": "Pınarbaşı Mahallesi, 1232. Sokak No:13 (Ciğerciler Sokağı, Gümrük Hanı civarı)",
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
       "hook": "Ciğerciler Sokağı'ndaki dükkânlardan biridir.",
       "foods": [
         "63-urfa-ciger-kebabi"
       ],
-      "why": "Gümrük Hanı yakınındaki ciğerci, ciğer şişiyle anılır; yakın tarihli bir gezi yazısı patlıcan kebabını ve tavuk şişini de beğenir. Gitmeden bakılmalı.",
+      "why": "Gümrük Hanı yakınındaki ciğerci, ciğer şişiyle anılır; yakın tarihli bir gezi yazısı patlıcan kebabını ve tavuk şişini de beğenir.",
       "sources": [
         "Habertürk",
-        "Küçük Oteller"
+        "Küçük Oteller",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
       ],
-      "verifiedOn": "2026-12-24"
+      "verifiedOn": "2026-12-26"
     },
     {
       "id": "63-sanli-miroglu-kadayif",
@@ -975,6 +998,8 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "yazili",
       "hook": "1997'de açılan bu küçük tatlıcının işi kadayıftır.",
       "foods": [
         "63-urfa-peynirli-kadayif"
@@ -985,6 +1010,242 @@
         "biletbayi"
       ],
       "verifiedOn": "2026-12-24"
+    },
+    {
+      "id": "63-durak-kebap-salonu",
+      "name": "Durak Kebap Salonu (Köse'nin Yeri)",
+      "district": "Eyyübiye",
+      "address": "Pınarbaşı Mahallesi, Keçeciler Sokak No:2",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Eski çarşıda patlıcanlı, domatesli ve sade kebap.",
+      "foods": [
+        "63-urfa-patlicanli-kebabi"
+      ],
+      "why": "Haşimiye'de, eski çarşının içinde iki katlı, sade bir kebapçı. Bakanlığın Lezzet Noktaları listesinde ve Gurman Atlas'ta yer alıyor; Atakan & Cemile'nin Temmuz 2026 videosunda patlıcan kebabıyla geçiyor. Bir gezi yazısı servisin 16.00'da bittiğini yazıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Gurman Atlas",
+        "YouTube: Atakan & Cemile",
+        "hohhoyyt",
+        "Küçük Oteller"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "63-tiritci-nabi",
+      "name": "Tiritçi Nabi",
+      "district": "Eyyübiye",
+      "address": "Pınarbaşı Mahallesi, Keçeciler Sokak No:14",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "corba",
+      "basis": "secki",
+      "hook": "Eski çarşı tarafında, işi tirit olan bir dükkân.",
+      "foods": [
+        "63-urfa-tiriti"
+      ],
+      "why": "Pınarbaşı Mahallesi'ndeki Keçeciler Sokak'ta bir tiritçi. Bakanlığın Lezzet Noktaları listesinde yer alıyor; Ayaküstü Lezzetler'in Ekim 2021 videosunda da tiritle geçiyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "63-gumrukhan-kahve",
+      "name": "Gümrükhan Kahve",
+      "district": "Eyyübiye",
+      "address": "Pınarbaşı Mahallesi, Haşimiye Meydanı, 1214. Sokak, Gümrük Hanı",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "icecek",
+      "basis": "secki",
+      "hook": "Tarihi Gümrük Hanı'nın içinde kahve molası.",
+      "foods": [],
+      "why": "Pınarbaşı'nda, Haşimiye Meydanı yakınındaki tarihi Gümrük Hanı'nın içindeki kahve. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "63-tarihi-ipar-kadayif",
+      "name": "Tarihi İpar Kadayıf",
+      "district": "Eyyübiye",
+      "address": "Pınarbaşı Mahallesi, 1211. Sokak No:2/G, Gümrük Hanı",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Gümrük Hanı'nda bir kadayıfçı.",
+      "foods": [],
+      "why": "Tarihi Gümrük Hanı adresindeki kadayıfçı. Bakanlığın Lezzet Noktaları listesinde yer alıyor; kadayıf çeşitleri listede yazmıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "63-sevgi-ciger-salonu",
+      "name": "Sevgi Ciğer Salonu",
+      "district": "Haliliye",
+      "address": "Şehitlik Mahallesi, İpekyol Bulvarı",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Ciğeri kuzudan değil süt danasından hazırlar.",
+      "foods": [
+        "63-urfa-ciger-kebabi"
+      ],
+      "why": "Haliliye'de bir ciğerci. Gurman Atlas'ta yer alıyor ve orada süt danası ciğeri kullanmasıyla anlatılıyor; bir gezi yazısı kentte yaşayanların önerdiği ciğerci olarak anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Gurman Atlas",
+        "hohhoyyt",
+        "biletbayi"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "63-gobeklitepe-gastronomi-merkezi",
+      "name": "Göbeklitepe Gastronomi Merkezi",
+      "district": "Haliliye",
+      "address": "Karşıyaka Mahallesi, GAP Bulvarı",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Belediyenin yöresel sofrası: isotlu lahmacun ve ağzı yumuk.",
+      "foods": [
+        "63-urfa-lahmacunu"
+      ],
+      "why": "Haliliye Belediyesi'ne bağlı yöresel yemek lokantası. Bakanlığın Lezzet Noktaları listesinde yer alıyor; Kasım 2026 tarihli bir gezi yazısı lahmacunu, Urfa kebabı ve ağzı yumukla anıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "wasuberalles",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "63-sultanoglu-restoran",
+      "name": "Sultanoğlu Restoran",
+      "district": "Haliliye",
+      "address": "Sırrın Karşıyaka Mahallesi, 594. Sokak No:3",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "secki",
+      "hook": "Acılı, acısız ve fındık lahmacun; yanında çiğ köfte.",
+      "foods": [
+        "63-urfa-lahmacunu",
+        "63-sanliurfa-cig-koftesi"
+      ],
+      "why": "Haliliye'de lahmacun, pide ve kebap yapan bir lokanta. Bakanlığın Lezzet Noktaları listesinde yer alıyor; yemek.com iki ayrı yazıda lahmacunu ve çiğ köftesiyle anıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "63-cigerci-lutfu",
+      "name": "Ciğerci Lütfü",
+      "district": "Karaköprü",
+      "address": "Çankaya Mahallesi, 202. Cadde, Diyarbakır Yolu (Balıkayağı Köprülü Kavşağı)",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Ciğer şiş közlenmiş biber ve soğanla gelir; oyun parkı var.",
+      "foods": [
+        "63-urfa-ciger-kebabi"
+      ],
+      "why": "Karaköprü'de, Diyarbakır yolu üzerinde açık ve kapalı alanı olan bir ciğerci. Bakanlığın Lezzet Noktaları listesinde yer alıyor; yemek.com ciğer şişiyle anıyor. Bazı kaynaklarda adı Ciğerci Lütfi diye geçiyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com",
+        "Küçük Oteller"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "63-kebapci-cevdet-usta",
+      "name": "Kebapçı Cevdet Usta",
+      "district": "Birecik",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Birecik patlıcanıyla patlıcan kebabı; haşhaş kebabı da yapılır.",
+      "foods": [
+        "63-urfa-patlicanli-kebabi"
+      ],
+      "why": "Birecik'te etin zırhla çekildiği salaş bir kebapçı. Bağımsız gezi yazıları anıyor: Kasım 2026 tarihli olan patlıcan kebabı ve Urfa kebabıyla, öteki iki yazı haşhaş kebabıyla. Bazılarında adı Cevdet Usta'nın Yeri diye geçiyor.",
+      "sources": [
+        "wasuberalles",
+        "hohhoyyt",
+        "enuygun",
+        "Urfanatik"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "63-harran-gastronomi-merkezi",
+      "name": "Harran Gastronomi Merkezi",
+      "district": "Harran",
+      "address": "Cumhuriyet Mahallesi",
+      "lat": 36.8613123,
+      "lon": 39.031749,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Harranlı kadınların pişirdiği yöresel yemekler.",
+      "foods": [
+        "63-sanliurfa-cig-koftesi",
+        "63-urfa-sillik-tatlisi"
+      ],
+      "why": "Harran'ı gezenlerin yemek yiyebileceği, halk eğitim merkezinin işlettiği bir yer; İşçi Haber 2022'de burada eğitim alan kadınların yöre yemekleri sunduğunu yazıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "node/11254874597"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İşçi Haber",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "63-ustuneller-baklavacisi",
+      "name": "Üstüneller Baklavacısı",
+      "district": "Eyyübiye",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Cevizli baklava ve havuç dilimi; tatlılarda Urfa sade yağı kullanılır.",
+      "foods": [],
+      "why": "Eyyübiye'nin dar sokaklarındaki tatlıcının merkez şubesi. Gurman Atlas'ta cevizli baklavası ve havuç dilimiyle yer alıyor; açık adresi bulunamadı. Gitmeden bakılmalı.",
+      "sources": [
+        "Gurman Atlas"
+      ],
+      "verifiedOn": "2026-12-26"
     }
   ],
   "buys": [
