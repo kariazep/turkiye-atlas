@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 7,
-  "updatedOn": "2026-12-25",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Antik kentleri, denize dökülen şelalesi, tahinli piyazı ve portakalıyla bilinir.",
   "intro": "Antalya, Akdeniz kıyısı boyunca Pamfilya ve Likya kentlerini bir araya getirir. Aspendos'un tiyatrosu, Myra'nın kaya mezarları ve UNESCO listesindeki Xanthos bunlardandır; Alanya'da Selçuklu kalesi, kent merkezinde surlarla çevrili Kaleiçi gezilir. Düden Çayı Lara'da denize dökülür, Köprülü Kanyon'da rafting yapılır. Sofrada şiş köfteyle tahinli piyaz, serpme börek ve kabak tatlısı yer alır; Alanya gülüklü çorbasıyla, Finike portakalıyla anılır.",
@@ -889,7 +889,7 @@
         "area": "Antalya ili Alanya ilçesi",
         "group": "Alkolsüz içecekler"
       },
-      "howToFind": "Yıl boyunca özel günlerde sunulur, ticari olarak da üretilir. Satıldığı bir yer kaynaklarda bulunamadı.",
+      "howToFind": "Yıl boyunca özel günlerde sunulur, ticari olarak da üretilir.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "TRT Haber (AA)",
@@ -907,20 +907,23 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "secki",
       "hook": "Toptancı halinde şiş köfte ile tahinli piyaz bir arada yenir.",
       "foods": [
         "7-antalya-sis-kofte",
         "7-antalya-piyazi"
       ],
-      "why": "Yeni Toptancı Hal'deki şişçi, şiş köfte ve Antalya usulü tahinli piyazla öneriliyor; kuzu şişi de anılıyor. Ağustos 2026 tarihli bir haberde de adı geçiyor. Gitmeden bakılmalı.",
+      "why": "Yeni Toptancı Hal'deki şişçi, şiş köfte ve Antalya usulü tahinli piyazla öneriliyor; kuzu şişi de anılıyor. Ağustos 2026 tarihli bir haberde de adı geçiyor.",
       "sources": [
         "yemek.com",
         "Politikam",
         "Gazete Oksijen",
         "YouTube: Atakan & Cemile",
-        "YouTube: Ayaküstü Lezzetler"
+        "YouTube: Ayaküstü Lezzetler",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
       ],
-      "verifiedOn": "2026-12-25"
+      "verifiedOn": "2026-12-27"
     },
     {
       "id": "7-7-mehmet",
@@ -930,11 +933,13 @@
       "lat": 36.88098,
       "lon": 30.6634,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
       "hook": "Kıyıya bakan tepede odun fırınından çıkan kabak tatlısı yenir.",
       "foods": [
         "7-antalya-kabak-tatlisi"
       ],
-      "why": "Atatürk Kültür Parkı'nda kıyıya yakın tepedeki köklü restoran; Akdeniz ve Türk mutfağı, zeytinyağlılar, mezeler ve odun fırınında pişen kabak tatlısı için öneriliyor. Eylül 2025 tarihli bir gezi yazısında yer aldı. Gitmeden bakılmalı.",
+      "why": "Atatürk Kültür Parkı'nda kıyıya yakın tepedeki köklü restoran; Akdeniz ve Türk mutfağı, zeytinyağlılar, mezeler ve odun fırınında pişen kabak tatlısı için öneriliyor. Eylül 2025 tarihli bir gezi yazısında yer aldı.",
       "ids": {
         "osm": "node/3569129293"
       },
@@ -944,9 +949,10 @@
         "YouTube: Atakan & Cemile",
         "YouTube: Ayaküstü Lezzetler",
         "OpenStreetMap",
-        "In Your Pocket"
+        "In Your Pocket",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-27"
     },
     {
       "id": "7-ozgul-kebap-sisci-ibo",
@@ -956,6 +962,8 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "secki",
       "hook": "Kent merkezinde öğle vakti şiş köfte ile tahinli piyaz yenir.",
       "foods": [
         "7-antalya-sis-kofte",
@@ -964,9 +972,10 @@
       "why": "Muratpaşa'nın Elmalı Mahallesi'ndeki kebapçı, şiş köftesi ve tek başına öğle yemeği olabilecek tahinli piyazıyla anılıyor. Eylül 2025 ve Kasım 2026 tarihli iki ayrı gezi yazısı, bu iki yemek için burayı öneriyor.",
       "sources": [
         "National Geographic",
-        "In Your Pocket"
+        "In Your Pocket",
+        "İncili Gastronomi Rehberi"
       ],
-      "verifiedOn": "2026-12-25"
+      "verifiedOn": "2026-12-27"
     },
     {
       "id": "7-topcu-kebap",
@@ -976,12 +985,15 @@
       "lat": 36.887971,
       "lon": 30.705322,
       "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "secki",
+      "founded": 1885,
       "hook": "Kent merkezinde, öğle arasında şiş köfte ve piyaz yenir.",
       "foods": [
         "7-antalya-sis-kofte",
         "7-antalya-piyazi"
       ],
-      "why": "Kazım Özalp Caddesi'ndeki lokanta, şiş köfte ve piyaz için 2019'dan 2026'ya uzanan yazılarda öneriliyor; 2019 tarihli yazı kuzu şişini, yaprak dönerini ve tatlılarını da sayıyor. Gitmeden bakılmalı.",
+      "why": "Kazım Özalp Caddesi'ndeki lokanta, şiş köfte ve piyaz için 2019'dan 2026'ya uzanan yazılarda öneriliyor; 2019 tarihli yazı kuzu şişini, yaprak dönerini ve tatlılarını da sayıyor.",
       "ids": {
         "wikidata": "Q135582448"
       },
@@ -989,9 +1001,11 @@
         "In Your Pocket",
         "yemek.com",
         "Sözcü",
-        "Wikidata"
+        "Wikidata",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi"
       ],
-      "verifiedOn": "2026-12-25"
+      "verifiedOn": "2026-12-27"
     },
     {
       "id": "7-borekci-tevfik",
@@ -1001,18 +1015,813 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "secki",
       "hook": "Serpme börek, dökme fırında pişirilip sunulur.",
       "foods": [
         "7-antalya-serpme-boregi"
       ],
-      "why": "Ay İşhanı'ndaki börekçide kıymalı-maydanozlu ve lor peynirli serpme börek yenir; sadesine pudra şekeri serpilir. Ustası, dedesinin 1930'larda Kalekapısı'nda başlattığı mesleği sürdürdüğünü söylüyor. Gitmeden bakılmalı.",
+      "why": "Ay İşhanı'ndaki börekçide kıymalı-maydanozlu ve lor peynirli serpme börek yenir; sadesine pudra şekeri serpilir. Ustası, dedesinin 1930'larda Kalekapısı'nda başlattığı mesleği sürdürdüğünü söylüyor.",
       "sources": [
         "TGRT Haber",
         "yemek.com",
         "Sözcü",
-        "Nomado Travel"
+        "Nomado Travel",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
       ],
-      "verifiedOn": "2026-12-25"
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "7-piyazci-ahmet",
+      "name": "Piyazcı Ahmet",
+      "district": "Muratpaşa",
+      "address": "Altındağ Mahallesi, 166. Sokak No:29/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "secki",
+      "founded": 1996,
+      "hook": "Tahinli piyazın yanında ızgara köfte ya da şiş köfte, sonunda kabak tatlısı yenir.",
+      "foods": [
+        "7-antalya-piyazi",
+        "7-antalya-sis-kofte",
+        "7-antalya-kabak-tatlisi"
+      ],
+      "why": "Altındağ Mahallesi'nde piyaz ve köfte lokantası. Gurman Atlas tahinli piyazını, iki tür köftesini ve kabak tatlısını anlatıyor; yemek.com da aynı yemekleri sayıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "Gurman Atlas",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "7-piyazci-sami",
+      "name": "Piyazcı Sami",
+      "district": "Muratpaşa",
+      "address": "Elmalı Mahallesi",
+      "lat": 36.8875916,
+      "lon": 30.7019617,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Çandır fasulyesi ve tahinli sosla hazırlanan piyaz yenir.",
+      "foods": [
+        "7-antalya-piyazi"
+      ],
+      "why": "Elmalı Mahallesi'nde bir piyazcı; Sözcü'nün 2019 tarihli yazısına göre işin başında ailenin üçüncü kuşağı var. İncili Gastronomi Rehberi'nin 2027 lezzet noktaları ekinde yer alıyor.",
+      "ids": {
+        "osm": "node/7963474785"
+      },
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "Sözcü",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "7-sisci-ibo",
+      "name": "Şişçi İbo",
+      "district": "Konyaaltı",
+      "address": "Arapsuyu Mahallesi, 600. Sokak No:47",
+      "lat": 36.8799839,
+      "lon": 30.6543047,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "secki",
+      "founded": 1974,
+      "hook": "Şiş köfte ve piyazın yanında manda yoğurdu, ardından fırın sütlaç bulunur.",
+      "foods": [
+        "7-antalya-sis-kofte",
+        "7-antalya-piyazi"
+      ],
+      "why": "Arapsuyu'ndaki şişçi, yemek.com'da şiş köfte ve Antalya usulü piyazla anılıyor; yazı 1974'ten beri hizmet verdiğini belirtiyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "node/6387471950"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "7-pacaci-semsi",
+      "name": "Paçacı Şemsi",
+      "district": "Muratpaşa",
+      "address": "Tahılpazarı Mahallesi, Şehit Binbaşı Cengiz Toytunç Caddesi",
+      "lat": 36.888736,
+      "lon": 30.7074323,
+      "role": "yeme-icme",
+      "kind": "corba",
+      "basis": "secki",
+      "founded": 1976,
+      "hook": "Coğrafi işaretli paça çorbası tescildeki tarife göre pişirilir.",
+      "foods": [
+        "7-antalya-paca-corbasi"
+      ],
+      "why": "Tahılpazarı'ndaki paçacı; Muratpaşa Belediyesi 1976'dan beri çalıştığını ve Antalya paça çorbasını tescilli tarifle yaptığını yazıyor. Lezzet Noktaları listesinde yer alıyor, Ayaküstü Lezzetler'in 2026 videolarında geçiyor.",
+      "ids": {
+        "osm": "node/5315431322"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "Muratpaşa Belediyesi",
+        "YouTube: Ayaküstü Lezzetler",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "7-pacaci-saban",
+      "name": "Paçacı Şaban",
+      "district": "Muratpaşa",
+      "address": "Tahılpazarı Mahallesi, 457. Sokak No:14/B",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "corba",
+      "basis": "secki",
+      "hook": "Paça çorbası ayak, beyin, kelle ya da karışık olarak istenebilir.",
+      "foods": [
+        "7-antalya-paca-corbasi"
+      ],
+      "why": "Kalekapısı çevresinde 1950'lerden beri çalışan çorbacı; Muratpaşa Belediyesi çorbayı coğrafi işaretli tarifle yaptığını ve Konyaaltı'nda şubesi olduğunu yazıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "Muratpaşa Belediyesi",
+        "Sözcü"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "7-hasan-antalya",
+      "name": "Hasan Antalya",
+      "district": "Muratpaşa",
+      "address": "Elmalı Mahallesi, 20. Sokak, Zincirli Han içi No:10",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "founded": 1946,
+      "hook": "Kelle ve tandırın yanında şiş köfte ile tahinli piyaz da bulunur.",
+      "foods": [
+        "7-antalya-piyazi",
+        "7-antalya-sis-kofte"
+      ],
+      "why": "Zincirli Han'ın içindeki lokanta; Sözcü'nün 2019 tarihli yazısı 1946'da kurulduğunu, kelle, tandır, şiş köfte ve tahinli piyaz yapıldığını belirtiyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Sözcü"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "7-sen-baba-kebap",
+      "name": "Şen Baba Kebap Salonu",
+      "district": "Muratpaşa",
+      "address": "Kızılsaray Mahallesi, Milli Egemenlik Caddesi No:13",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Kelle paça ve tahinli piyazın ardından kaymaklı un helvası gelir.",
+      "foods": [
+        "7-antalya-paca-corbasi",
+        "7-antalya-piyazi"
+      ],
+      "why": "Kent merkezindeki kebap salonu; Sabah'ın 2015 tarihli yazısı kelle paçasını, tahinli piyazını ve un helvasını anlatıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "Sabah"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "7-parlak-restoran",
+      "name": "Parlak Restoran",
+      "district": "Muratpaşa",
+      "address": "Elmalı Mahallesi, 1. Sokak, Zincirli Han içi",
+      "lat": 36.8875279,
+      "lon": 30.7053468,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Kömürde pişen tavuk bulgur pilavıyla yenir; tencere yemekleri de vardır.",
+      "foods": [],
+      "why": "Zincirli Han'daki lokanta, közde tavuğuyla anılıyor; Sözcü'ye göre cuma günleri paça çorbası da çıkıyor. MICHELIN Rehberi'nin 2027 seçkisinde ve Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "node/10219528240"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "MICHELIN Rehberi",
+        "Gault&Millau Türkiye",
+        "Sözcü",
+        "YouTube: Ayaküstü Lezzetler",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "7-meshur-18in-bagacalari",
+      "name": "Meşhur 18'in Bağaçaları",
+      "district": "Muratpaşa",
+      "address": "Elmalı Mahallesi, Şarampol Caddesi, Kışlahan Çarşısı No:56",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "firin",
+      "basis": "secki",
+      "founded": 1940,
+      "hook": "Tahin, tarçın, tereyağı ve damla sakızlı bağaça alınır.",
+      "foods": [],
+      "why": "Kentin eski merkezinde, Kışlahan Çarşısı'nda bağaça satan fırın. National Geographic'in Eylül 2025 yazısı 1940 tarihini veriyor ve acıbadem kurabiyesini de anıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "National Geographic",
+        "yemek.com",
+        "Sözcü",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "7-zaruri",
+      "name": "Zaruri",
+      "district": "Muratpaşa",
+      "address": "Çağlayan Mahallesi, 2055. Sokak 29/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "meyhane",
+      "basis": "secki",
+      "hook": "Çağlayan'da, sokak arasında bir meyhane sofrası.",
+      "foods": [],
+      "why": "Çağlayan Mahallesi'nde bir meyhane. İncili Gastronomi Rehberi, MICHELIN Rehberi ve Gault&Millau'nun 2027 seçkileri ile Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "MICHELIN Rehberi",
+        "Gault&Millau Türkiye"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "7-arzum-doner",
+      "name": "Arzum Döner",
+      "district": "Muratpaşa",
+      "address": "Yeşilbahçe Mahallesi, Metin Kasapoğlu Caddesi No:34",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "doner",
+      "basis": "secki",
+      "hook": "Yeşilbahçe'de döner için uğranacak yer.",
+      "foods": [],
+      "why": "Metin Kasapoğlu Caddesi üzerinde bir dönerci. Bakanlığın Lezzet Noktaları listesinde, Gault&Millau'nun 2027 seçkisinde ve İncili Gastronomi Rehberi'nin 2027 lezzet noktaları ekinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "Gault&Millau Türkiye"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "7-sirali-kebap",
+      "name": "Sıralı Kebap",
+      "district": "Muratpaşa",
+      "address": "Çağlayan Mahallesi, Eski Lara Caddesi No:319",
+      "lat": 36.8496575,
+      "lon": 30.7753304,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Mayasız hamurlu lahmacun, közde Birecik patlıcanı ve ağır pişmiş sütlaç.",
+      "foods": [],
+      "why": "Urfa ve Lübnan mutfaklarından beslenen kebapçı; Gurman Atlas zırh kıymalı içli köftesini, lahmacununu ve sütlacını anlatıyor. MICHELIN, Gault&Millau ve İncili'nin 2027 seçkilerinde yer alıyor.",
+      "ids": {
+        "osm": "node/5122624922"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Gurman Atlas",
+        "İncili Gastronomi Rehberi",
+        "MICHELIN Rehberi",
+        "Gault&Millau Türkiye",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "7-halis-erzurum-cag",
+      "name": "Halis Erzurum Cağ Kebap",
+      "district": "Konyaaltı",
+      "address": "Uncalı Mahallesi, Çamlık Caddesi, Tek Sitesi No:103/B",
+      "lat": 36.8846149,
+      "lon": 30.6301159,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Uncalı'da Erzurum usulü cağ kebabı yenir.",
+      "foods": [],
+      "why": "Uncalı'da, adından da anlaşıldığı gibi Erzurum'un cağ kebabını yapan lokanta. MICHELIN Rehberi'nin 2027 seçkisinde, İncili'nin 2027 lezzet noktaları ekinde ve Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "node/8296843531"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "MICHELIN Rehberi",
+        "İncili Gastronomi Rehberi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "7-vahap-usta",
+      "name": "Vahap Usta Et",
+      "district": "Konyaaltı",
+      "address": "Gürsu Mahallesi, Atatürk Bulvarı No:160",
+      "lat": 36.8630552,
+      "lon": 30.6300735,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Gürsu'da, bulvar üzerinde bir et lokantası.",
+      "foods": [],
+      "why": "Konyaaltı'nda Atatürk Bulvarı üzerindeki et lokantası. MICHELIN Rehberi'nin 2027 seçkisinde ve Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "node/6172504586"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "MICHELIN Rehberi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "7-kasap-seref-izgara",
+      "name": "Kasap Şeref Izgara",
+      "district": "Konyaaltı",
+      "address": "Toroslar Caddesi",
+      "lat": 36.8833547,
+      "lon": 30.6316878,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Toroslar Caddesi'nde ızgara et için bir seçenek.",
+      "foods": [],
+      "why": "Konyaaltı'nda Toroslar Caddesi'nde bir ızgaracı. MICHELIN Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "ids": {
+        "osm": "node/8296843540"
+      },
+      "sources": [
+        "MICHELIN Rehberi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "7-iskele-balik-pisiricisi",
+      "name": "İskele Balık Pişiricisi",
+      "district": "Muratpaşa",
+      "address": "Şirinyalı Mahallesi, Lara Caddesi No:199",
+      "lat": 36.8568654,
+      "lon": 30.7407801,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "secki",
+      "hook": "Lara Caddesi'nde balık ve deniz ürünleri yenir.",
+      "foods": [],
+      "why": "Şirinyalı'da, Lara Caddesi üzerinde bir balık lokantası. MICHELIN Rehberi ile İncili Gastronomi Rehberi'nin 2027 seçkilerinde ve Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "node/6501554285"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "MICHELIN Rehberi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "7-kadirsinas-ocakbasi",
+      "name": "Kadirşinas Ocakbaşı",
+      "district": "Muratpaşa",
+      "address": "Şirinyalı Mahallesi, 1502. Sokak, Bektaş Apartmanı No:18/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Adana kebabının yanında pastırmalı sıcak humus ve dil tava da vardır.",
+      "foods": [],
+      "why": "Şirinyalı'da bir ocakbaşı; National Geographic'in Eylül 2025 yazısı Adana kebabını, dil tavasını, pastırmalı humusunu ve çiğ köftesini anıyor. İncili'nin 2027 seçkisinde ve Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "National Geographic"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "7-sakarya-pide-firini",
+      "name": "Sakarya Pide Fırını",
+      "district": "Muratpaşa",
+      "address": "Yüksekalan Mahallesi, Fethi Okyar Caddesi No:16",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "secki",
+      "hook": "Fethi Okyar Caddesi'ndeki fırında pide yenir.",
+      "foods": [],
+      "why": "Yüksekalan'da bir pide fırını. Ayaküstü Lezzetler'in Ekim 2022 videosunda pideyle geçiyor; İncili'nin 2027 lezzet noktaları ekinde ve Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "7-goz-balik",
+      "name": "Göz Balık",
+      "district": "Muratpaşa",
+      "address": "Şirinyalı Mahallesi, Lara Caddesi No:113/A",
+      "lat": 36.858004,
+      "lon": 30.7350483,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "secki",
+      "hook": "Şirinyalı'da deniz ürünleri üzerine çalışan bir balıkçı.",
+      "foods": [],
+      "why": "Lara Caddesi'nde bir balık restoranı. MICHELIN, Gault&Millau ve İncili'nin 2027 seçkileri ile Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "node/13183710501"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "MICHELIN Rehberi",
+        "Gault&Millau Türkiye",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "7-antalya-balik-evi",
+      "name": "Antalya Balık Evi",
+      "district": "Muratpaşa",
+      "address": "Çağlayan Mahallesi, Eski Lara Yolu, 2057. Sokak No:2",
+      "lat": 36.8490427,
+      "lon": 30.7732035,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "secki",
+      "hook": "Eski Lara Yolu'nda balık ve deniz ürünleri yenir.",
+      "foods": [],
+      "why": "Çağlayan Mahallesi'nde, Eski Lara Yolu üzerinde bir balık restoranı. İncili Gastronomi Rehberi ve Gault&Millau'nun 2027 seçkilerinde, ayrıca Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "way/442230301"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "Gault&Millau Türkiye",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "7-kaleici-meyhanesi",
+      "name": "Kaleiçi Meyhanesi",
+      "district": "Muratpaşa",
+      "address": "Balıkpazarı Sokak No:14",
+      "lat": 36.8843584,
+      "lon": 30.7054476,
+      "role": "yeme-icme",
+      "kind": "meyhane",
+      "basis": "secki",
+      "hook": "Eski kentin içinde, Balıkpazarı Sokak'ta meyhane sofrası.",
+      "foods": [],
+      "why": "Kaleiçi'nde, Balıkpazarı Sokak'ta bir meyhane. İncili Gastronomi Rehberi'nin 2027 seçkisinde ve Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "node/3634966716"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "7-zamora-pastanesi",
+      "name": "Zamora Pastanesi",
+      "district": "Muratpaşa",
+      "address": "Fener Mahallesi, Tekelioğlu Caddesi, 1963. Sokak No:56/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Fener semtindeki pastanede dondurma yenir.",
+      "foods": [],
+      "why": "Fener'de, Tekelioğlu Caddesi çevresinde bir pastane. Ayaküstü Lezzetler'in Ekim 2022 videosunda dondurmayla geçiyor; İncili'nin 2027 lezzet noktaları ekinde ve Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "7-esma-hanimin-yeri",
+      "name": "Yöresel Alanya Ev Mutfağı Esma Hanım'ın Yeri",
+      "district": "Alanya",
+      "address": "Saray Mahallesi, Galatasaray Caddesi No:56",
+      "lat": 36.5509468,
+      "lon": 31.9869178,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Gülüklü çorba, göleviz ve bamya gibi ev yemekleri; ardından bademli kahve.",
+      "foods": [
+        "7-alanya-guluklu-corba",
+        "7-alanya-fistikli-limonata"
+      ],
+      "why": "Saray Mahallesi'nde Alanya ev yemekleri yapan lokanta; Hürriyet yazarı gülüklü çorbasını, etli gölevizini, kuzu inciğini ve bademli kahvesini anıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "node/4864195524"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Hürriyet",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "7-carsi-lokantasi-alanya",
+      "name": "Çarşı Lokantası",
+      "district": "Alanya",
+      "address": "Şekerhane Mahallesi, Eczacılar Sokak No:7",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Şekerhane'de, Eczacılar Sokak'ta bir lokanta.",
+      "foods": [],
+      "why": "Şekerhane Mahallesi'nde, Eczacılar Sokak'ta bir lokanta. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "7-arap-mehmet",
+      "name": "Arap Mehmet",
+      "district": "Alanya",
+      "address": "Şekerhane Mahallesi, Şevkibey Sokak No:15/B",
+      "lat": 36.5421348,
+      "lon": 31.9998566,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Şekerhane'de, Şevkibey Sokak'ta bir kebap salonu.",
+      "foods": [],
+      "why": "Alanya'nın Şekerhane Mahallesi'nde bir kebap salonu. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "node/5626387823"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "7-yukseller-kebap",
+      "name": "Yükseller Kebap",
+      "district": "Alanya",
+      "address": "Şekerhane Mahallesi, Güccüoğlu Sokak No:17",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Alanya merkezinde kebap için bir seçenek.",
+      "foods": [],
+      "why": "Şekerhane Mahallesi'nde, Güccüoğlu Sokak'ta bir kebapçı. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "7-akdeniz-pastanesi-alanya",
+      "name": "Akdeniz Pastanesi",
+      "district": "Alanya",
+      "address": "Cumhuriyet Mahallesi, Hastane Caddesi No:5/2",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Hastane Caddesi üzerinde tatlı molası.",
+      "foods": [],
+      "why": "Alanya'nın Cumhuriyet Mahallesi'nde bir pastane. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "7-flash-alanya",
+      "name": "Flash",
+      "district": "Alanya",
+      "address": "Şekerhane Mahallesi, Hacet Caddesi No:32/A",
+      "lat": 36.5463441,
+      "lon": 32.0051717,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Çorba, kebap, kiremitte güveç, pide ve künefe aynı mutfaktan çıkar.",
+      "foods": [],
+      "why": "Hacet Caddesi'ndeki lokanta; Fodor's çorbalarını, kebaplarını, kiremitte pişen yemeklerini, pidesini, lahmacununu ve künefesini sayıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "node/5624625323"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Fodor's",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "7-gilig-dondurma",
+      "name": "Giliğ Dondurma",
+      "district": "Korkuteli",
+      "address": "Kiremitli Mahallesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Keçi sütünden yanık dondurma; yanık kakaolu ve orman meyveli çeşitleri de var.",
+      "foods": [],
+      "why": "Korkuteli'ndeki dondurmacı, yemek.com'da keçi sütüyle yapılan yanık dondurmasıyla anılıyor; yazı Antalya'da Lara, Konyaaltı ve Kepez şubelerini de sayıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "7-mantar-evi",
+      "name": "Mantar Evi Restaurant",
+      "district": "Korkuteli",
+      "address": "Datköy, Antalya-Korkuteli Yolu",
+      "lat": 37.0329085,
+      "lon": 30.2564782,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Mantar döneri ve mantar kavurması gibi mantar yemekleri yapılır.",
+      "foods": [],
+      "why": "Korkuteli'nin Datköy yerleşiminde, Antalya yolu üzerindeki lokanta; Star'ın 2019 tarihli haberi mantar döneri, mantar kavurması ve mantar tatlısını anıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "node/9285895658"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Star",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "7-dudu-mutfak",
+      "name": "Dudu Mutfak",
+      "district": "Kaş",
+      "address": "Andifli Mahallesi, Süleyman Sandıkçı Sokak No:1/3",
+      "lat": 36.1986981,
+      "lon": 29.6423444,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "kanal",
+      "hook": "Sabah pişi ve ev reçeli, gün içinde zeytinyağlı, börek ve köfte bulunur.",
+      "foods": [],
+      "why": "Kaş merkezinde eski bir evde ev yemekleri ve meze sunan yer; GZT'nin Haziran 2026 yazısı akşam için yer ayırtmayı öneriyor. Ayaküstü Lezzetler'in Haziran 2023 Kaş videosunda geçiyor.",
+      "ids": {
+        "osm": "node/8847739417"
+      },
+      "sources": [
+        "YouTube: Ayaküstü Lezzetler",
+        "GZT",
+        "bizevdeyokuz",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "7-zaika-ocakbasi",
+      "name": "Zaika Ocakbaşı",
+      "district": "Kaş",
+      "address": "Andifli Mahallesi, Demokrasi Caddesi No:26/1",
+      "lat": 36.1904874,
+      "lon": 29.5983684,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "kanal",
+      "hook": "Teke yöresinin etleri ocakta pişer; masa önceden ayırtılır.",
+      "foods": [],
+      "why": "Çukurbağ Yarımadası'ndaki ocakbaşı; bizevdeyokuz 2022'de buraya taşındığını yazıyor, yemek.com kebap ve alinaziğini anıyor. Ayaküstü Lezzetler'in Haziran 2023 videosunda geçiyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/14376675201"
+      },
+      "sources": [
+        "YouTube: Ayaküstü Lezzetler",
+        "bizevdeyokuz",
+        "yemek.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "7-bi-lokma",
+      "name": "Bi Lokma",
+      "district": "Kaş",
+      "address": "Andifli Mahallesi, Hükümet Caddesi No:2",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Kahvaltının yanında mantı, börek ve zeytinyağlı gibi ev yemekleri bulunur.",
+      "foods": [],
+      "why": "Kaş merkezinde kahvaltı ve ev yemekleri sunan yer; yemek.com ıspanaklı mantısını, mantarlı böreğini ve zeytinyağlılarını sayıyor, bizevdeyokuz akşamları Türk mutfağından günlük değişen yemekler çıktığını yazıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "bizevdeyokuz",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "7-mahperi",
+      "name": "Mahperi",
+      "district": "Alanya",
+      "address": "Çarşı Mahallesi, Rıhtım Caddesi No:20",
+      "lat": 36.5410728,
+      "lon": 31.9997083,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "secki",
+      "hook": "Rıhtım Caddesi üzerinde deniz ürünleri yenir.",
+      "foods": [],
+      "why": "Alanya'nın Çarşı Mahallesi'ndeki lokanta; Pegasus şehir rehberi deniz ürünleri yenecek yerler arasında sayıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "node/1973491909"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Pegasus şehir rehberi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "7-kanatci-ali-asker",
+      "name": "Kanatçı Ali Asker",
+      "district": "Muratpaşa",
+      "address": "Şirinyalı Mahallesi, Lara Caddesi No:64",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Lara Caddesi'nde bir kanatçı.",
+      "foods": [],
+      "why": "Şirinyalı'daki kanatçı, Bakanlığın Lezzet Noktaları listesinde ve İncili Gastronomi Rehberi'nin 2027 “lezzet noktaları” ekinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
     }
   ],
   "buys": [

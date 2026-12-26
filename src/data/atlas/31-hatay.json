@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 31,
-  "updatedOn": "2026-12-25",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Künefesi, mozaikleri ve kayaya oyulmuş tüneliyle bilinir; depremden sonra onarılıyor.",
   "intro": "Hatay, 6 Şubat 2023 depremlerinde ağır yıkım gördü; vakıf eserlerinin onarımı sürer. Habib-i Neccar Camii yeniden ibadete, Necmi Asfuroğlu Arkeoloji Müzesi ziyarete açıldı. Samandağ'da Roma döneminden kalma Titus Tüneli ile Vakıflı Köyü gezilir. Sofrada künefe, oruk, humus, kağıt kebabı ve kömbe vardır; esnafın bir bölümü geçici çarşılarda ve Antakya Gastronomi Çarşısı'nda çalışır.",
@@ -225,7 +225,7 @@
         "area": "Hatay ili.",
         "group": "Yemekler ve çorbalar"
       },
-      "howToFind": "Eylül 2024'te bir humusçu Antakya'daki Gastronomi Çarşısı'nda yeniden açıldı; bugün açık olup olmadığı sorulmalı.",
+      "howToFind": "Eylül 2024'te bir humusçu Antakya'daki Gastronomi Çarşısı'nda yeniden açıldı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -685,6 +685,8 @@
       "lat": 36.22996,
       "lon": 36.16659,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "kanal",
       "hook": "Antakya yemeklerini tek yerde tatmak için gidilir.",
       "foods": [
         "31-antakya-kunefesi",
@@ -692,7 +694,7 @@
         "31-hatay-kombesi",
         "31-antakya-kagit-kebabi"
       ],
-      "why": "Depremde dükkânı yıkılan lokantacılar için Eylül 2024'te eski Antakya mimarisine göre kurulan 18 lokantalı çarşı; künefe, kaytaz böreği, kömbe ve kağıt kebabı bir arada bulunur. Gitmeden bakılmalı.",
+      "why": "Depremde dükkânı yıkılan lokantacılar için Eylül 2024'te eski Antakya mimarisine göre kurulan 18 lokantalı çarşı; künefe, kaytaz böreği, kömbe ve kağıt kebabı bir arada bulunur.",
       "ids": {
         "osm": "node/13817189495"
       },
@@ -705,7 +707,7 @@
         "OpenStreetMap",
         "Daily Sabah"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-27"
     },
     {
       "id": "31-cinaralti-kunefe-yusuf-usta",
@@ -715,11 +717,13 @@
       "lat": 36.22958,
       "lon": 36.1675,
       "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
       "hook": "Künefe közde pişer; dükkân depremden sonra yeni çarşıda yeniden açıldı.",
       "foods": [
         "31-antakya-kunefesi"
       ],
-      "why": "Depremden önce Uzun Çarşı'da çınar altında odun ateşinde künefe yapan dükkân, depremden sonra Gastronomi Çarşısı'na taşınarak yeniden açıldı; bir yemek rehberinde künefe için öneriliyor. Gitmeden bakılmalı.",
+      "why": "Depremden önce Uzun Çarşı'da çınar altında odun ateşinde künefe yapan dükkân, depremden sonra Gastronomi Çarşısı'na taşınarak yeniden açıldı; bir yemek rehberinde künefe için öneriliyor.",
       "ids": {
         "osm": "node/12567656151"
       },
@@ -727,9 +731,577 @@
         "yemek.com",
         "YouTube: Oğuz Yenihayat",
         "YouTube: Ayaküstü Lezzetler",
+        "OpenStreetMap",
+        "İncili Gastronomi Rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "31-humuscu-nedim-usta",
+      "name": "Humusçu Nedim Usta",
+      "district": "Antakya",
+      "address": "Antakya Gastronomi Çarşısı",
+      "lat": 36.2297937,
+      "lon": 36.1668262,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Gastronomi Çarşısı içinde humus yenen bir dükkân.",
+      "foods": [
+        "31-hatay-humusu"
+      ],
+      "why": "Antakya Gastronomi Çarşısı'ndaki humusçu; 2024'te bu çarşıya geçtiği haber oldu. İncili Gastronomi Rehberi'nin 2027 lezzet noktaları ekinde yer alıyor. Oğuz Yenihayat'ın Kasım 2025 videosunda da humusuyla geçiyor.",
+      "ids": {
+        "osm": "node/12567656156"
+      },
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "YouTube: Oğuz Yenihayat",
+        "YouTube: Ayaküstü Lezzetler",
+        "Hatay Mahalli Haber",
         "OpenStreetMap"
       ],
-      "verifiedOn": "2026-12-25"
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "31-tarihi-bizim-kunefeci",
+      "name": "Tarihi Bizim Künefeci - Ragıp Usta",
+      "district": "Antakya",
+      "address": "Odabaşı Mahallesi, Akasya 3. Sokak No:5/4, Gastronomi Çarşısı",
+      "lat": 36.2299353,
+      "lon": 36.1669263,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "founded": 1949,
+      "hook": "1949'dan beri künefe yapan dükkân bugün Gastronomi Çarşısı'nda.",
+      "foods": [
+        "31-antakya-kunefesi"
+      ],
+      "why": "Odabaşı'ndaki Antakya Gastronomi Çarşısı'nda künefeci. yemek.com 1949'dan beri çalıştığını ve depremden sonra bu çarşıda hizmet verdiğini yazıyor. İncili Gastronomi Rehberi'nin 2027 lezzet noktaları ekinde yer alıyor.",
+      "ids": {
+        "osm": "node/12567656159"
+      },
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "yemek.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "31-koprubasi-petek-pastanesi-1947",
+      "name": "Köprübaşı Petek Pastanesi 1947",
+      "district": "Antakya",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Kömbesiyle listeye giren Antakya pastanesi.",
+      "foods": [
+        "31-hatay-kombesi"
+      ],
+      "why": "Antakya'da pastane; rehber adını kömbeyle birlikte veriyor. İncili Gastronomi Rehberi'nin 2027 lezzet noktaları ekinde yer alıyor.",
+      "sources": [
+        "İncili Gastronomi Rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "31-unesco-hatay-gastronomi-evi",
+      "name": "UNESCO Hatay Gastronomi Evi",
+      "district": "Antakya",
+      "address": "Hatay EXPO alanı, Kisecik mevkii",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Hurmalı kömbe ve Antakya kısırı gibi yöre yemekleri sunuluyor.",
+      "foods": [
+        "31-hatay-kombesi"
+      ],
+      "why": "Uzun Çarşı'daki yapısı depremde yıkılınca Kisecik'teki Hatay EXPO alanına taşındı; yöre yemekleri yapıp sunuyor. İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "Dünya",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "31-poc-kasabi-kebap-salonu",
+      "name": "Pöç Kasabı ve Kebap Salonu",
+      "district": "Antakya",
+      "address": "",
+      "lat": 36.2297036,
+      "lon": 36.1671235,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Zırhla çekilen et, tepside ya da kâğıtta odun ateşinde pişiyor.",
+      "foods": [
+        "31-antakya-kagit-kebabi"
+      ],
+      "why": "Antakya'da hem kasap hem kebap salonu; Gurman Atlas tepsi kebabını ve salçasız kâğıt kebabını anlatıyor. İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "ids": {
+        "osm": "node/12567656161"
+      },
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "Gurman Atlas",
+        "Pegasus şehir rehberi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "31-altikapi-antakya",
+      "name": "Altıkapı Antakya",
+      "district": "Antakya",
+      "address": "Antakya Gastronomi Çarşısı",
+      "lat": 36.229481,
+      "lon": 36.1677706,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Gastronomi Çarşısı içinde yöresel yemek lokantası.",
+      "foods": [],
+      "why": "Antakya Gastronomi Çarşısı'nda Hatay mutfağından yemekler yapan lokanta; Sabah'ın Şubat 2026 yazısında da bu çarşıda anılıyor. İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "ids": {
+        "osm": "node/12179491278"
+      },
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "Sabah",
+        "YouTube: Ayaküstü Lezzetler",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "31-ali-murdun",
+      "name": "Ali Mürdün Restaurant",
+      "district": "Antakya",
+      "address": "",
+      "lat": 36.2299671,
+      "lon": 36.1311292,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Antakya'nın ev yemeklerini pişiren lokanta.",
+      "foods": [],
+      "why": "Antakya'nın geleneksel ev yemekleriyle tanınıyor; Mart 2023'te yemeği başka bir mutfakta pişiriyordu. İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor. Dünya'nın Ocak 2026 yazısına göre bir grup için yemek yapmaktan vazgeçti. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/11373073935"
+      },
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "Hürriyet",
+        "Dünya",
+        "YouTube: Ayaküstü Lezzetler",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "31-guzelburc-tugay-kasabi",
+      "name": "Güzelburç Tugay Kasabı",
+      "district": "Antakya",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Adını mahallesinden alan bir kasap ve kebapçı.",
+      "foods": [],
+      "why": "Antakya'nın Güzelburç Mahallesi'nin adını taşıyan kasap ve kebapçı. İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor. Ayaküstü Lezzetler'in 2021 videosunda da geçmişti.",
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "31-salah-ocakbasi",
+      "name": "Salah Ocakbaşı",
+      "district": "Antakya",
+      "address": "",
+      "lat": 36.2297514,
+      "lon": 36.1669695,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Et ve kebap yenen bir Antakya ocakbaşısı.",
+      "foods": [],
+      "why": "Antakya'da ocakbaşı; et ve kebap yapıyor. İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "ids": {
+        "osm": "node/12567656154"
+      },
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "31-ceylan-ocakbasi",
+      "name": "Ceylan Ocakbaşı",
+      "district": "Antakya",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Et ve kebap üzerine çalışan bir ocakbaşı.",
+      "foods": [],
+      "why": "Antakya'da et ve kebap yapan ocakbaşı. İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "sources": [
+        "İncili Gastronomi Rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "31-haci-fuat-okur-sofrasi",
+      "name": "Hacı Fuat Okur Sofrası",
+      "district": "Antakya",
+      "address": "",
+      "lat": 36.229995,
+      "lon": 36.1667569,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Hatay mutfağından yöresel sofra yemekleri.",
+      "foods": [],
+      "why": "Antakya'da yöresel yemek yapan lokanta; kısaca Hacı Fuat diye anılıyor. İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "ids": {
+        "osm": "node/12567656160"
+      },
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "31-bogazici-restaurant",
+      "name": "Boğaziçi Restaurant Antakya",
+      "district": "Antakya",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Türk mutfağından yemekler sunan Antakya lokantası.",
+      "foods": [],
+      "why": "Antakya'da Türk mutfağı lokantası. İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "sources": [
+        "İncili Gastronomi Rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "31-orfoz-balikcilik",
+      "name": "Orfoz Balıkçılık",
+      "district": "Antakya",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "secki",
+      "hook": "Antakya'da balık ve deniz ürünleri yenen bir yer.",
+      "foods": [],
+      "why": "Antakya'da balık ve deniz ürünleri sunan işletme. İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "sources": [
+        "İncili Gastronomi Rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "31-antakya-1939-balik",
+      "name": "Antakya 1939 Balık Restaurant",
+      "district": "Defne",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "secki",
+      "hook": "Defne'de balık ve deniz ürünleri sofrası.",
+      "foods": [],
+      "why": "Defne ilçesinde balık lokantası. İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "sources": [
+        "İncili Gastronomi Rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "31-fairouz-antakya",
+      "name": "Fairouz Antakya",
+      "district": "Defne",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "meyhane",
+      "basis": "secki",
+      "hook": "Defne'de bir Antakya meyhanesi.",
+      "foods": [],
+      "why": "Defne ilçesinde meyhane. İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "sources": [
+        "İncili Gastronomi Rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "31-kule-restaurant",
+      "name": "Kule Restaurant",
+      "district": "Defne",
+      "address": "",
+      "lat": 36.1404357,
+      "lon": 36.1420575,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Defne'de Türk mutfağı yapan bir lokanta.",
+      "foods": [],
+      "why": "Defne ilçesinde Türk mutfağı lokantası. İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "ids": {
+        "osm": "node/11368832487"
+      },
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "31-mirioglu-kasap-firin",
+      "name": "Mirioğlu Kasap Fırın Restaurant",
+      "district": "Defne",
+      "address": "",
+      "lat": 36.1385623,
+      "lon": 36.121496,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Kasabı, fırını ve sofrası aynı çatı altında.",
+      "foods": [],
+      "why": "Defne ilçesinde kasap, fırın ve lokantayı bir arada işleten et ve kebap yeri. İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "ids": {
+        "osm": "node/13130954615"
+      },
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "31-bucaklar-firini",
+      "name": "Bucaklar Fırını",
+      "district": "Antakya",
+      "address": "Antakya Gastronomi Çarşısı",
+      "lat": 36.2296296,
+      "lon": 36.1673577,
+      "role": "yeme-icme",
+      "kind": "firin",
+      "basis": "secki",
+      "hook": "Çarşının fırını; Uzun Çarşı'dan da bilinen bir ad.",
+      "foods": [],
+      "why": "Antakya Gastronomi Çarşısı'nda fırın. İncili Gastronomi Rehberi'nin 2027 lezzet noktaları ekinde yer alıyor. Ayaküstü Lezzetler'in Ocak 2025 videosunda da Uzunçarşı Bucaklar Fırını adıyla geçiyor.",
+      "ids": {
+        "osm": "node/12567656153"
+      },
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "YouTube: Ayaküstü Lezzetler",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "31-misirli-doner",
+      "name": "Mısırlı Döner",
+      "district": "Defne",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "doner",
+      "basis": "secki",
+      "hook": "Defne'de döner yenen bir durak.",
+      "foods": [],
+      "why": "Defne ilçesinde dönerci. İncili Gastronomi Rehberi'nin 2027 lezzet noktaları ekinde yer alıyor.",
+      "sources": [
+        "İncili Gastronomi Rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "31-edem-et-doner",
+      "name": "Edem Et Döner",
+      "district": "Antakya",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "doner",
+      "basis": "secki",
+      "hook": "Et döneriyle listeye giren dönerci.",
+      "foods": [],
+      "why": "Antakya'da et döner yapan dükkân. İncili Gastronomi Rehberi'nin 2027 lezzet noktaları ekinde yer alıyor.",
+      "sources": [
+        "İncili Gastronomi Rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "31-emmoglu-baklava",
+      "name": "Emmoğlu Baklava",
+      "district": "Antakya",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Künefe kentinde baklavasıyla anılan bir tatlıcı.",
+      "foods": [],
+      "why": "Antakya'da baklavacı. İncili Gastronomi Rehberi'nin 2027 lezzet noktaları ekinde yer alıyor.",
+      "sources": [
+        "İncili Gastronomi Rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "31-tarihi-affan-kahvesi",
+      "name": "Tarihi Affan Kahvesi",
+      "district": "Defne",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "icecek",
+      "basis": "secki",
+      "hook": "Kahvenin yanında haytalı da yenen bir kahvehane.",
+      "foods": [],
+      "why": "Haytalı tatlısı ve kahvesiyle bilinen kahvehane; rehber bugün Defne ilçesinde gösteriyor. İncili Gastronomi Rehberi'nin 2027 lezzet noktaları ekinde yer alıyor.",
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "yemek.com",
+        "Yolcu360",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "31-guven-doner",
+      "name": "Güven Döner",
+      "district": "Antakya",
+      "address": "",
+      "lat": 36.2298807,
+      "lon": 36.1670604,
+      "role": "yeme-icme",
+      "kind": "doner",
+      "basis": "kanal",
+      "hook": "Antakya usulü döner yapan bir dönerci.",
+      "foods": [],
+      "why": "Antakya döneri yapan dükkân. Ayaküstü Lezzetler'in Ocak 2025 ve Oğuz Yenihayat'ın Kasım 2025 videolarında geçiyor.",
+      "ids": {
+        "osm": "node/12567656157"
+      },
+      "sources": [
+        "YouTube: Ayaküstü Lezzetler",
+        "YouTube: Oğuz Yenihayat",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "31-alkislar-kasabi",
+      "name": "Alkışlar Kasabı",
+      "district": "Reyhanlı",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "kanal",
+      "hook": "Reyhanlı'da kasabın tepsi kebabı.",
+      "foods": [],
+      "why": "Reyhanlı'da tepsi kebabı yapan kasap. Oğuz Yenihayat'ın Ağustos 2025 videosunda geçiyor.",
+      "sources": [
+        "YouTube: Oğuz Yenihayat"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "31-liman-kebap",
+      "name": "Liman Kebap",
+      "district": "İskenderun",
+      "address": "",
+      "lat": 36.5904802,
+      "lon": 36.1831039,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "kanal",
+      "hook": "İskenderun'da kebap ve sakatat bir arada.",
+      "foods": [],
+      "why": "İskenderun'da kebap ve sakatat yapan lokanta. Oğuz Yenihayat'ın Haziran 2025 videosunda geçiyor.",
+      "ids": {
+        "osm": "node/10294883966"
+      },
+      "sources": [
+        "YouTube: Oğuz Yenihayat",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "31-kebapci-sezai-usta",
+      "name": "Kebapçı Sezai Usta",
+      "district": "İskenderun",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "kanal",
+      "hook": "İskenderun'da Harbiye usulü kebap.",
+      "foods": [],
+      "why": "İskenderun'da Harbiye usulü kebap yapan kebapçı. Oğuz Yenihayat'ın Haziran 2025 videosunda geçiyor.",
+      "sources": [
+        "YouTube: Oğuz Yenihayat"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "31-petek-pastanesi-iskenderun",
+      "name": "Petek Pastanesi",
+      "district": "İskenderun",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "yazili",
+      "hook": "Baklavanın yanında kıymalı, biberli kaytaz böreği de çıkıyor.",
+      "foods": [
+        "31-hatay-kaytaz-boregi"
+      ],
+      "why": "İskenderun'da 1940'ların başından beri süren aile pastanesi. DHA'nın Nisan 2023 haberine göre altı şubesinden ikisi depremden sonra da çalışıyordu; yemek.com kahvaltısı ve kaytaz böreğiyle anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com",
+        "DHA"
+      ],
+      "verifiedOn": "2026-12-27"
     }
   ],
   "buys": [

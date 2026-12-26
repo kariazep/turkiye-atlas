@@ -88,12 +88,102 @@
       "wikidata": "Q1432697"
     },
     {
+      "key": "mekan:1-baba-onbasilar-ciger",
+      "osm": "node/11556490940",
+      "fetchedOn": "2026-12-14",
+      "name": "Baba Onbaşılar Ciğer",
+      "lat": 37.047573,
+      "lon": 35.29071,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:1-ceyhan-balkaymak-dondurma",
+      "osm": "node/13092803455",
+      "fetchedOn": "2026-12-14",
+      "name": "Ceyhan Balkaymak Dondurma",
+      "lat": 37.0227784,
+      "lon": 35.8195242,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:1-cigerci-kel-mahmut",
+      "osm": "node/10310262009",
+      "fetchedOn": "2026-12-14",
+      "name": "Ciğerci Kel Mahmut",
+      "lat": 36.9847506,
+      "lon": 35.3386395,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
       "key": "mekan:1-cigerci-mahmut",
       "osm": "node/7083752987",
       "fetchedOn": "2026-12-14",
       "name": "Ciğerci Mahmut",
       "lat": 36.9959943,
       "lon": 35.331135,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:1-cigerci-ulas",
+      "osm": "node/6342899916",
+      "fetchedOn": "2026-12-14",
+      "name": "ciğerci ulaş",
+      "lat": 37.0460945,
+      "lon": 35.3065884,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:1-eyvan-kebap",
+      "osm": "node/11422509468",
+      "fetchedOn": "2026-12-14",
+      "name": "Eyvan Kebap",
+      "lat": 37.0421511,
+      "lon": 35.3140315,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:1-istah-kebap",
+      "osm": "node/10310258409",
+      "fetchedOn": "2026-12-14",
+      "name": "İştah Kebap",
+      "lat": 36.9849607,
+      "lon": 35.3265881,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:1-kaburgaci-yasar-usta",
+      "osm": "node/4984774421",
+      "fetchedOn": "2026-12-14",
+      "name": "kaburgaci yasar usta",
+      "lat": 36.9950554,
+      "lon": 35.3455663,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:1-kazim-bufe",
+      "osm": "node/6472784785",
+      "fetchedOn": "2026-12-14",
+      "name": "Kazım Büfe",
+      "lat": 37.0016329,
+      "lon": 35.3270555,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:1-yeni-ugur-helvacisi",
+      "osm": "node/5960677186",
+      "fetchedOn": "2026-12-14",
+      "name": "Yeni Uğur",
+      "lat": 36.9832483,
+      "lon": 35.3302504,
       "nameMatches": true,
       "shared": false
     },
@@ -867,6 +957,196 @@
       "name": "7 Mehmet",
       "lat": 36.8809758,
       "lon": 30.6633962,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:7-antalya-balik-evi",
+      "osm": "way/442230301",
+      "fetchedOn": "2026-12-14",
+      "name": "Antalya Balikevi",
+      "lat": 36.8490427,
+      "lon": 30.7732035,
+      "nameMatches": false,
+      "shared": false
+    },
+    {
+      "key": "mekan:7-arap-mehmet",
+      "osm": "node/5626387823",
+      "fetchedOn": "2026-12-14",
+      "name": "Arap Mehmet Kenap Salonu",
+      "lat": 36.5421348,
+      "lon": 31.9998566,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:7-dudu-mutfak",
+      "osm": "node/8847739417",
+      "fetchedOn": "2026-12-14",
+      "name": "Dudu Mutfak",
+      "lat": 36.1986981,
+      "lon": 29.6423444,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:7-esma-hanimin-yeri",
+      "osm": "node/4864195524",
+      "fetchedOn": "2026-12-14",
+      "name": "Yöresel Alanya Ev Muftağı",
+      "lat": 36.5509468,
+      "lon": 31.9869178,
+      "nameMatches": false,
+      "shared": false
+    },
+    {
+      "key": "mekan:7-flash-alanya",
+      "osm": "node/5624625323",
+      "fetchedOn": "2026-12-14",
+      "name": "Flash Restaurant",
+      "lat": 36.5463441,
+      "lon": 32.0051717,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:7-goz-balik",
+      "osm": "node/13183710501",
+      "fetchedOn": "2026-12-14",
+      "name": "Göz",
+      "lat": 36.858004,
+      "lon": 30.7350483,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:7-halis-erzurum-cag",
+      "osm": "node/8296843531",
+      "fetchedOn": "2026-12-14",
+      "name": "Halis Erzurum Cağ Kebabı",
+      "lat": 36.8846149,
+      "lon": 30.6301159,
+      "nameMatches": false,
+      "shared": false
+    },
+    {
+      "key": "mekan:7-iskele-balik-pisiricisi",
+      "osm": "node/6501554285",
+      "fetchedOn": "2026-12-14",
+      "name": "İskele Balık Pişiricisi Antalya Balık Restaurantı Lezzetli Deniz Ürünleri",
+      "lat": 36.8568654,
+      "lon": 30.7407801,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:7-kaleici-meyhanesi",
+      "osm": "node/3634966716",
+      "fetchedOn": "2026-12-14",
+      "name": "Kaleiçi Meyhanesi",
+      "lat": 36.8843584,
+      "lon": 30.7054476,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:7-kasap-seref-izgara",
+      "osm": "node/8296843540",
+      "fetchedOn": "2026-12-14",
+      "name": "Kasap Şeref Izgara",
+      "lat": 36.8833547,
+      "lon": 30.6316878,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:7-mahperi",
+      "osm": "node/1973491909",
+      "fetchedOn": "2026-12-14",
+      "name": "Mahperi",
+      "lat": 36.5410728,
+      "lon": 31.9997083,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:7-mantar-evi",
+      "osm": "node/9285895658",
+      "fetchedOn": "2026-12-14",
+      "name": "Mantar Evi",
+      "lat": 37.0329085,
+      "lon": 30.2564782,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:7-pacaci-semsi",
+      "osm": "node/5315431322",
+      "fetchedOn": "2026-12-14",
+      "name": "Paçaci Şemsi",
+      "lat": 36.888736,
+      "lon": 30.7074323,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:7-parlak-restoran",
+      "osm": "node/10219528240",
+      "fetchedOn": "2026-12-14",
+      "name": "Parlak Restaurant",
+      "lat": 36.8875279,
+      "lon": 30.7053468,
+      "nameMatches": false,
+      "shared": false
+    },
+    {
+      "key": "mekan:7-piyazci-sami",
+      "osm": "node/7963474785",
+      "fetchedOn": "2026-12-14",
+      "name": "Piyazci sami",
+      "lat": 36.8875916,
+      "lon": 30.7019617,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:7-sirali-kebap",
+      "osm": "node/5122624922",
+      "fetchedOn": "2026-12-14",
+      "name": "sirali kebab",
+      "lat": 36.8496575,
+      "lon": 30.7753304,
+      "nameMatches": false,
+      "shared": false
+    },
+    {
+      "key": "mekan:7-sisci-ibo",
+      "osm": "node/6387471950",
+      "fetchedOn": "2026-12-14",
+      "name": "ŞIŞÇI IBO",
+      "lat": 36.8799839,
+      "lon": 30.6543047,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:7-vahap-usta",
+      "osm": "node/6172504586",
+      "fetchedOn": "2026-12-14",
+      "name": "Vahap Usta Et Restaurant",
+      "lat": 36.8630552,
+      "lon": 30.6300735,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:7-zaika-ocakbasi",
+      "osm": "node/14376675201",
+      "fetchedOn": "2026-12-14",
+      "name": "Zaika Ocakbaşı",
+      "lat": 36.1904874,
+      "lon": 29.5983684,
       "nameMatches": true,
       "shared": false
     },
@@ -1760,12 +2040,32 @@
       "wikidata": "Q61072532"
     },
     {
+      "key": "mekan:15-sagalassos-yoruk-cadiri",
+      "osm": "node/9922854202",
+      "fetchedOn": "2026-12-14",
+      "name": "Sagalassos Yörük Çadırı",
+      "lat": 37.6612249,
+      "lon": 30.525502,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
       "key": "mekan:15-sisci-hasan",
       "osm": "node/5007126823",
       "fetchedOn": "2026-12-14",
       "name": "sisci hasan",
       "lat": 37.7457033,
       "lon": 30.3122215,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:15-sisci-salih",
+      "osm": "node/12960866801",
+      "fetchedOn": "2026-12-14",
+      "name": "Şişçi Salih",
+      "lat": 37.7456354,
+      "lon": 30.3128256,
       "nameMatches": true,
       "shared": false
     },
@@ -3995,6 +4295,26 @@
       "wikidata": "Q18926963"
     },
     {
+      "key": "mekan:31-ali-murdun",
+      "osm": "node/11373073935",
+      "fetchedOn": "2026-12-14",
+      "name": "Ali Mürdün",
+      "lat": 36.2299671,
+      "lon": 36.1311292,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:31-altikapi-antakya",
+      "osm": "node/12179491278",
+      "fetchedOn": "2026-12-14",
+      "name": "Altıkapı Antakya",
+      "lat": 36.229481,
+      "lon": 36.1677706,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
       "key": "mekan:31-antakya-gastronomi-carsisi",
       "osm": "node/13817189495",
       "fetchedOn": "2026-12-14",
@@ -4005,12 +4325,112 @@
       "shared": false
     },
     {
+      "key": "mekan:31-bucaklar-firini",
+      "osm": "node/12567656153",
+      "fetchedOn": "2026-12-14",
+      "name": "Bucaklar Fırın",
+      "lat": 36.2296296,
+      "lon": 36.1673577,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
       "key": "mekan:31-cinaralti-kunefe-yusuf-usta",
       "osm": "node/12567656151",
       "fetchedOn": "2026-12-14",
       "name": "Çınaraltı Künefe",
       "lat": 36.2295849,
       "lon": 36.167504,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:31-guven-doner",
+      "osm": "node/12567656157",
+      "fetchedOn": "2026-12-14",
+      "name": "Güven Döner",
+      "lat": 36.2298807,
+      "lon": 36.1670604,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:31-haci-fuat-okur-sofrasi",
+      "osm": "node/12567656160",
+      "fetchedOn": "2026-12-14",
+      "name": "Hacı Fuat",
+      "lat": 36.229995,
+      "lon": 36.1667569,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:31-humuscu-nedim-usta",
+      "osm": "node/12567656156",
+      "fetchedOn": "2026-12-14",
+      "name": "Humusçu Nedim Usta",
+      "lat": 36.2297937,
+      "lon": 36.1668262,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:31-kule-restaurant",
+      "osm": "node/11368832487",
+      "fetchedOn": "2026-12-14",
+      "name": "Kule Restaurant",
+      "lat": 36.1404357,
+      "lon": 36.1420575,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:31-liman-kebap",
+      "osm": "node/10294883966",
+      "fetchedOn": "2026-12-14",
+      "name": "Liman Kebap",
+      "lat": 36.5904802,
+      "lon": 36.1831039,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:31-mirioglu-kasap-firin",
+      "osm": "node/13130954615",
+      "fetchedOn": "2026-12-14",
+      "name": "Mirioğlu Kasap Fırın Restaurant Yeşilpınar",
+      "lat": 36.1385623,
+      "lon": 36.121496,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:31-poc-kasabi-kebap-salonu",
+      "osm": "node/12567656161",
+      "fetchedOn": "2026-12-14",
+      "name": "Pöç Kasabı",
+      "lat": 36.2297036,
+      "lon": 36.1671235,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:31-salah-ocakbasi",
+      "osm": "node/12567656154",
+      "fetchedOn": "2026-12-14",
+      "name": "Salah Ocakbaşı",
+      "lat": 36.2297514,
+      "lon": 36.1669695,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:31-tarihi-bizim-kunefeci",
+      "osm": "node/12567656159",
+      "fetchedOn": "2026-12-14",
+      "name": "Tarihi Bizim Künefeci",
+      "lat": 36.2299353,
+      "lon": 36.1669263,
       "nameMatches": true,
       "shared": false
     },
@@ -4132,12 +4552,52 @@
       "wikidata": "Q61076964"
     },
     {
+      "key": "mekan:32-ferah-kebap-salonu",
+      "osm": "node/4705430795",
+      "fetchedOn": "2026-12-14",
+      "name": "Ferah Kebap Salonu",
+      "lat": 37.7644279,
+      "lon": 30.5576481,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:32-gozde-balik-evi",
+      "osm": "node/14486031765",
+      "fetchedOn": "2026-12-14",
+      "name": "Gözde Balık Evi",
+      "lat": 37.7668098,
+      "lon": 30.5547935,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:32-hacibenlioglu-kebap",
+      "osm": "node/12844181839",
+      "fetchedOn": "2026-12-14",
+      "name": "Hacıbenlioğlu Kebap Salonu",
+      "lat": 37.7633716,
+      "lon": 30.5558317,
+      "nameMatches": false,
+      "shared": false
+    },
+    {
       "key": "mekan:32-kebapci-kadir",
       "osm": "node/12844181845",
       "fetchedOn": "2026-12-14",
       "name": "Kebapçı Kadir",
       "lat": 37.763501,
       "lon": 30.5559979,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:32-melodi-restaurant",
+      "osm": "node/3754019247",
+      "fetchedOn": "2026-12-14",
+      "name": "Melodi Restaurant",
+      "lat": 37.8821505,
+      "lon": 30.8693886,
       "nameMatches": true,
       "shared": false
     },
@@ -4316,6 +4776,26 @@
       "wikidata": "Q16334462"
     },
     {
+      "key": "mekan:33-cigerci-apo-bahattin",
+      "osm": "node/13472898102",
+      "fetchedOn": "2026-12-14",
+      "name": "Ciğerci Bahattin",
+      "lat": 36.7845401,
+      "lon": 34.600406,
+      "nameMatches": false,
+      "shared": false
+    },
+    {
+      "key": "mekan:33-kervan-humus",
+      "osm": "node/4402346391",
+      "fetchedOn": "2026-12-14",
+      "name": "Kervan Humus",
+      "lat": 36.915685,
+      "lon": 34.8957017,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
       "key": "mekan:33-memos-tantuni",
       "osm": "node/9669709185",
       "fetchedOn": "2026-12-14",
@@ -4326,12 +4806,32 @@
       "shared": false
     },
     {
+      "key": "mekan:33-mersin-gastronomi-konagi",
+      "osm": "node/11309132571",
+      "fetchedOn": "2026-12-14",
+      "name": "Gülnar Oteli Mersin Gastronomi Konağı",
+      "lat": 36.7989563,
+      "lon": 34.629856,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
       "key": "mekan:33-sofioglu",
       "osm": "node/9893972254",
       "fetchedOn": "2026-12-14",
       "name": "Sofioğlu",
       "lat": 36.915168,
       "lon": 34.8955207,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:33-yuru-kunefe-borek",
+      "osm": "node/11980651471",
+      "fetchedOn": "2026-12-14",
+      "name": "Yürü Künefe",
+      "lat": 36.7877102,
+      "lon": 34.6127476,
       "nameMatches": true,
       "shared": false
     },

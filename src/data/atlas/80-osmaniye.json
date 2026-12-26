@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 80,
-  "updatedOn": "2026-12-25",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Hitit yazıtları, Kastabala, yer fıstığı, kömbe ve Zorkun Yaylası'yla bilinir.",
   "intro": "Osmaniye, Çukurova'nın doğusundadır. Karatepe-Aslantaş'ta Geç Hitit kalesinin aslanlı, yazıtlı kapıları yerinde durur; sütunlu caddesi ve tiyatrosu olan Kastabala ziyaretçi çeker. Kadirli'deki Ala Cami, deprem onarımının ardından Ocak 2026'da yeniden açıldı. Yazın Amanos Dağları'ndaki Zorkun Yaylası'na çıkılır. Sofrada Zorkun tava, Kadirli sucuk ekmek ve kömbe çeşitleri, tarlada yer fıstığı ile Kadirli turpu öne çıkar; bunların çoğu tescillidir.",
@@ -424,7 +424,169 @@
       "verifiedOn": "2026-12-14"
     }
   ],
-  "venues": [],
+  "venues": [
+    {
+      "id": "80-bozo-dayi-kebap",
+      "name": "Bozo Dayı Kebap",
+      "district": "Merkez",
+      "address": "Adnan Menderes Mahallesi, Muhsin Yazıcıoğlu Caddesi, 19524. Sokak No:5",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Zorkun tavanın yanında zırh kıyması kebap ve karakılçık unlu lahmacun.",
+      "foods": [
+        "80-osmaniye-zorkun-tava"
+      ],
+      "why": "Kebaplarına Kastabala, Karatepe gibi yörenin adlarını veren kebapçı. MICHELIN Rehberi'nin 2027 seçkisinde yer alıyor; İstiklal yazarı Zorkun tavayı da menüsünde sayıyor.",
+      "sources": [
+        "MICHELIN Rehberi",
+        "İstiklal",
+        "Hasret Gazetesi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "80-salman-usta",
+      "name": "Kuru Fasulyeci Salman Usta",
+      "district": "Merkez",
+      "address": "İstiklal Mahallesi, 5008. Sokak",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "kanal",
+      "hook": "Köz ateşinde ağır ağır pişen kuru fasulye.",
+      "foods": [],
+      "why": "Rahime Hatun Meydanı yakınında kuru fasulye lokantası. Milliyiyici'nin Aralık 2021 videosunda geçiyor; Hasret Gazetesi Aralık 2025'te fasulyenin közde uzun sürede piştiğini yazdı.",
+      "sources": [
+        "YouTube: Milliyiyici",
+        "Hasret Gazetesi",
+        "obilet blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "80-sefa-salgam",
+      "name": "Sefa Şalgam",
+      "district": "Merkez",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "icecek",
+      "basis": "kanal",
+      "hook": "Şalgam suyu, yanında Osmaniye simidiyle.",
+      "foods": [],
+      "why": "Kent merkezinde şalgamcı; obilet onu Sefa Kardeşler Şalgam adıyla yazıyor. Milliyiyici'nin 2019 videosunda geçiyor; Hasret Gazetesi Temmuz 2025'te simidiyle anıyor.",
+      "sources": [
+        "YouTube: Milliyiyici",
+        "Hasret Gazetesi",
+        "obilet blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "80-kavurmaci-ahmet-usta",
+      "name": "Kavurmacı Ahmet Usta",
+      "district": "Merkez",
+      "address": "Hacı Osmanlı Mahallesi, 5009. Sokak",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Ekmek arasında sumaklı soğanla ciğer kavurma.",
+      "foods": [],
+      "why": "Büyük Cami yanında kavurmacı; ciğer şiş, Adana kebap ve tavuk şiş de yapıyor. Hasret Gazetesi 2025 ve 2026'da, obilet de şehir yazısında anıyor.",
+      "sources": [
+        "Hasret Gazetesi",
+        "obilet blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "80-biber-kebap",
+      "name": "Biber Kebap",
+      "district": "Merkez",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Mezelerle gelen Adana kebap.",
+      "foods": [],
+      "why": "Adana kebabıyla anılan kebapçı. Hasret Gazetesi 2025'te iki yazısında, obilet ve Nefis Yemek Tarifleri de şehir yazılarında anıyor.",
+      "sources": [
+        "Hasret Gazetesi",
+        "obilet blog",
+        "Nefis Yemek Tarifleri"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "80-serhat-et-balik",
+      "name": "Serhat Et ve Balık Lokantası",
+      "district": "Merkez",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "yazili",
+      "hook": "Kiremitte kaşarlı alabalık; yanında et ve kebap da var.",
+      "foods": [],
+      "why": "Balık ve et lokantası. Hasret Gazetesi Temmuz 2025'te kiremitte kaşarlı alabalığıyla, obilet balık kebabı ve ballı yoğurduyla anıyor.",
+      "sources": [
+        "Hasret Gazetesi",
+        "obilet blog",
+        "Nefis Yemek Tarifleri"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "80-cigerci-enver-usta",
+      "name": "Ciğerci Enver Usta",
+      "district": "Merkez",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Şişte ciğer, yanında mezeler.",
+      "foods": [],
+      "why": "Ciğer şişçisi. Hasret Gazetesi Temmuz 2025'te ciğer şişiyle, obilet ve Nefis Yemek Tarifleri ciğer ve mezeleriyle anıyor.",
+      "sources": [
+        "Hasret Gazetesi",
+        "obilet blog",
+        "Nefis Yemek Tarifleri"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "80-cigerci-ahmet-emmi",
+      "name": "Ciğerci Ahmet Emmi",
+      "district": "Merkez",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Lavaş arasında ciğer, söğüş salata ve yayık ayranı.",
+      "foods": [],
+      "why": "Lavaşta ciğer yapan ciğerci. Hasret Gazetesi Temmuz 2025'te ciğeriyle, obilet lavaşta ciğer ve yayık ayranıyla anıyor.",
+      "sources": [
+        "Hasret Gazetesi",
+        "obilet blog",
+        "Nefis Yemek Tarifleri"
+      ],
+      "verifiedOn": "2026-12-27"
+    }
+  ],
   "buys": [
     {
       "id": "80-karatepe-kilimi",

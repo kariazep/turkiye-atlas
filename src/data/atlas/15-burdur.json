@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 15,
-  "updatedOn": "2026-12-25",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Salda Gölü, Sagalassos ve Kibyra antik kentleri, Burdur şişi ve ceviz ezmesiyle bilinir.",
   "intro": "Burdur'da göller, antik kentler ve Selçuklu hanları aynı gezide görülür. Yeşilova'da Salda'nın beyaz kıyısı, Ağlasun'da Sagalassos, Gölhisar'da Kibyra, Bucak'ta Kremna ile İncir ve Susuz hanları vardır. Kentteki müzede Kremna'dan gelen heykeller sergilenir; Ulu Cami ile iki eski konak da gezilir. Haziran sonunda Akçaköy'de lavanta açar. Sofrada Burdur şişi, Gölhisar kavurması ve gazel böreği, tatlıda ceviz ezmesi ve haşhaş helvası, kışın Bucak salebi yer alır.",
@@ -657,6 +657,8 @@
       "lat": 37.7457,
       "lon": 30.31222,
       "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "yazili",
       "hook": "Arka bahçesinde de oturulur; pazar günleri kapalıdır.",
       "foods": [
         "15-burdur-sis"
@@ -671,6 +673,154 @@
         "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "15-sagalassos-yoruk-cadiri",
+      "name": "Sagalassos Yörük Çadırı",
+      "district": "Ağlasun",
+      "address": "Sagalassos antik kenti yolu",
+      "lat": 37.6612249,
+      "lon": 30.525502,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Ören yeri yolunda gözleme, köfte ve tahinli katmer yenen bir mola yeri.",
+      "foods": [],
+      "why": "Ağlasun'dan Sagalassos'a çıkan yolda, kalıntıların yaklaşık 2 kilometre altında. Turkey Travel Planner köfte, gözleme, çoban salatası ve tahinli katmeriyle, ikinci bir gezi rehberi çorbası ve gözlemesiyle anıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/9922854202"
+      },
+      "sources": [
+        "Turkey Travel Planner",
+        "Turkey from the Inside",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "15-sisci-aytekin",
+      "name": "Şişçi Aytekin",
+      "district": "Merkez",
+      "address": "Pazar Mahallesi, Yeni Hamam Caddesi No:4",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "tek-yayin",
+      "hook": "Az baharatlı şiş köfte pideyle gelir; peynirli ve kıymalı pide de yapılır.",
+      "foods": [
+        "15-burdur-sis"
+      ],
+      "why": "Kent merkezinde bir ailenin işlettiği küçük şişçi. yemek.com Burdur şiş için öneriyor, ardından kabak tatlısını anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "15-safak-pide",
+      "name": "Şafak Pide",
+      "district": "Merkez",
+      "address": "Burç Mahallesi, Kışla Caddesi No:12",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "tek-yayin",
+      "hook": "Burdur şişin yanında fırından peynirli pide çıkar.",
+      "foods": [
+        "15-burdur-sis"
+      ],
+      "why": "Kent merkezinde, içeride ve dışarıda masası olan pideci. yemek.com Burdur şiş ve peynirli pideyle anıyor; çorba ve kadayıf da var. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "15-sisci-musa",
+      "name": "Şişçi Musa",
+      "district": "Merkez",
+      "address": "Aydınlıkevler Mahallesi, Yeni Sanayi Sitesi 6. Sokak No:37",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "tek-yayin",
+      "hook": "Şişten önce kıymalı tarhana çorbası içilebilir.",
+      "foods": [
+        "15-burdur-sis"
+      ],
+      "why": "Yeni Sanayi Sitesi'nde bahçeli bir şişçi. yemek.com Burdur şiş ve kıymalı tarhana çorbasıyla, uzun yolda mola yeri olarak öneriyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "15-sisci-salih",
+      "name": "Şişçi Salih",
+      "district": "Merkez",
+      "address": "Aydınlıkevler Mahallesi, Yeni Sanayi Sitesi",
+      "lat": 37.7456354,
+      "lon": 30.3128256,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "tek-yayin",
+      "hook": "Dana kaburgadan şiş köfte pide ve piyazla yenir, kadayıfla biter.",
+      "foods": [
+        "15-burdur-sis"
+      ],
+      "why": "Yeni Sanayi Sitesi'nde, kalabalık gruplara da uygun bir şişçi. yemek.com Burdur şiş ile tahinli, cevizli ve kaymaklı kadayıfını anıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/12960866801"
+      },
+      "sources": [
+        "yemek.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "15-sisci-ahmet",
+      "name": "Şişçi Ahmet",
+      "district": "Merkez",
+      "address": "Aydınlıkevler Mahallesi, Küçük Sanayiciler Sitesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "tek-yayin",
+      "founded": 1997,
+      "hook": "Şişin yanına piyaz, üstüne sade, kaymaklı ya da tahinli kadayıf.",
+      "foods": [
+        "15-burdur-sis"
+      ],
+      "why": "Küçük Sanayiciler Sitesi'nde 1997'den beri çalışan şişçi. yemek.com Burdur şiş için öneriyor; paket servisi de var. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "15-gulkoy-pide-izgara",
+      "name": "Gülköy Pide Izgara",
+      "district": "Bucak",
+      "address": "Yeni Mahalle, Aşağı Caddesi No:18/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "tek-yayin",
+      "hook": "Bucak'ın içinde Burdur şiş ve pide yenen küçük bir dükkân.",
+      "foods": [
+        "15-burdur-sis"
+      ],
+      "why": "Bucak'ta küçük bir pide ve ızgara dükkânı. yemek.com, Bucak'tan geçerken Burdur şiş yemek isteyenlere öneriyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
     }
   ],
   "buys": [

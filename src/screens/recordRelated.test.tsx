@@ -32,7 +32,8 @@ const REAL = {
   neighbors: ['Meryem Ana Kilisesi', 'Kahve Fincanı Müzesi', 'Harput Ulu Camii', 'Sarahatun Camii', 'Şefik Gül Kültür Evi'],
   venue: 'Ensar Lokantası',
   otherDistrict: { place: 'Palu Kalesi ve Eski Palu', name: 'Palu', link: 'Palu ilçesinde 2 kayıt daha', results: '3 SONUÇ' },
-  withoutDistrict: ['Van Gölü', 'Munzur Vadisi Milli Parkı', 'Pülümür Vadisi', 'Hacı Milcan Et Lokantası'],
+  // İlçesi doğrulanmamış (parantezli) kayıt atlasta kalmadı; o biçimi related.test.ts sınar.
+  withoutDistrict: ['Van Gölü', 'Munzur Vadisi Milli Parkı', 'Pülümür Vadisi'],
 };
 const LOCATED: LocationState = {
   ...IDLE_STATE,

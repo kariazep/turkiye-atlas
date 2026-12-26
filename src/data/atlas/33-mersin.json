@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 33,
-  "updatedOn": "2026-12-25",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Tantunisi, kerebici, kıyıdaki kaleleri ve antik kentleriyle bilinir.",
   "intro": "Mersin'in kıyısı boyunca kaleler ve antik kentler sıralanır: Kızkalesi açığındaki ada kalesi, Soli Pompeiopolis'in sütunları, Anamur'da Mamure Kalesi ile Anemurium. Silifke çevresinde Cennet ve Cehennem obrukları, Uzuncaburç ve kuşlarıyla Göksu Deltası gezilir. Tarsus'ta Aziz Pavlus'un evine ait olduğuna inanılan avludaki kuyu ile yedi uyurlar anlatısına bağlanan mağara vardır. Sofrada tantuni, sıcak yenen humus, Tarsus kebabı, kerebiç, cezerye ve Silifke yoğurdu yer alır.",
@@ -536,7 +536,7 @@
           "name": "Kerebiççi Hayri Usta",
           "kind": "satis-yeri",
           "district": "Akdeniz",
-          "note": "2023 ve 2024 tarihli rehberlerde anılıyor; gitmeden bakılmalı."
+          "note": "2023 ve 2024 tarihli rehberlerde anılıyor."
         },
         {
           "name": "Göksel Tatlıcılık",
@@ -588,7 +588,7 @@
           "name": "Dondurmacı Halil",
           "kind": "satis-yeri",
           "district": "Yenişehir",
-          "note": "2023 tarihli rehber Yenişehir'deki yeni yerini yazıyor; gitmeden bakılmalı."
+          "note": "2023 tarihli rehber Yenişehir'deki yeni yerini yazıyor."
         },
         {
           "name": "Cezeryeci Kadir",
@@ -646,7 +646,7 @@
           "name": "Kervan Humus",
           "kind": "satis-yeri",
           "district": "Tarsus",
-          "note": "Dayanağı 2017 ve 2024 tarihli rehberler; gitmeden bakılmalı."
+          "note": "Dayanağı 2017 ve 2024 tarihli rehberler."
         },
         {
           "name": "Akın Humus",
@@ -899,11 +899,13 @@
       "lat": 36.78913,
       "lon": 34.61642,
       "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
       "hook": "Geçmişinin 1964'e uzandığı yazılır; yoğurtlu tantuni de yapar.",
       "foods": [
         "33-mersin-tantunisi"
       ],
-      "why": "Silifke Caddesi'ndeki tantuncuyu bir tantuni rehberi ile bir Mersin yeme içme rehberi öneriyor. Nisan 2026'da bir yemek programında, Mayıs 2026'da bir gazete haberinde yer aldı. Gitmeden bakılmalı.",
+      "why": "Silifke Caddesi'ndeki tantuncuyu bir tantuni rehberi ile bir Mersin yeme içme rehberi öneriyor. Nisan 2026'da bir yemek programında, Mayıs 2026'da bir gazete haberinde yer aldı.",
       "ids": {
         "osm": "node/9669709185"
       },
@@ -912,9 +914,10 @@
         "bizevdeyokuz",
         "YouTube: İlker Ayrık",
         "OpenStreetMap",
-        "Dünya"
+        "Dünya",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-27"
     },
     {
       "id": "33-sofioglu",
@@ -924,11 +927,13 @@
       "lat": 36.91517,
       "lon": 34.89552,
       "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "kanal",
       "hook": "Bir gezi rehberi, Tarsus bölümünde fındık lahmacun için burayı önerir.",
       "foods": [
         "33-tarsus-findik-lahmacunu"
       ],
-      "why": "Bir Mersin yeme içme rehberinin Tarsus bölümünde fındık lahmacun için önerilen lokanta; 2024'te ve Temmuz 2026'da iki ayrı yemek kanalının Tarsus turlarında da durak oldu. Gitmeden bakılmalı.",
+      "why": "Bir Mersin yeme içme rehberinin Tarsus bölümünde fındık lahmacun için önerilen lokanta; 2024'te ve Temmuz 2026'da iki ayrı yemek kanalının Tarsus turlarında da durak oldu.",
       "ids": {
         "osm": "node/9893972254"
       },
@@ -938,7 +943,401 @@
         "YouTube: Atakan & Cemile",
         "OpenStreetMap"
       ],
-      "verifiedOn": "2026-12-25"
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "33-borsa-tantuni",
+      "name": "Borsa Tantuni",
+      "district": "Yenişehir",
+      "address": "Palmiye Mahallesi, 1202. Sokak No:4",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Tantuni açık ekmekte de geliyor; etli, biftekli ve yoğurtlu çeşitleri var.",
+      "foods": [
+        "33-mersin-tantunisi"
+      ],
+      "why": "Yenişehir'in Palmiye Mahallesi'nde tantunici. Bir yemek rehberi açık ekmek tantunisini anlatıyor, bir gezi yazısı da tantuni için adını veriyor. MICHELIN Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "sources": [
+        "MICHELIN Rehberi",
+        "yemek.com",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "33-mersinli-hasan-usta",
+      "name": "Mersinli Hasan Usta",
+      "district": "Yenişehir",
+      "address": "Hürriyet Mahallesi, 1743. Sokak, Çekmez Apartmanı 292/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Tantuninin yanında biber, ezme ve lahana turşusu geliyor; künefe de var.",
+      "foods": [
+        "33-mersin-tantunisi"
+      ],
+      "why": "Yenişehir'in Hürriyet Mahallesi'nde tantunici. Bir tantuni rehberi ile bir gezi yazısı adını veriyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "33-denizhan-2-tantuni",
+      "name": "Denizhan 2 Tantuni",
+      "district": "Mezitli",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "kanal",
+      "hook": "Tantunisi 2026'da iki ayrı yemek kanalının videosuna girdi.",
+      "foods": [
+        "33-mersin-tantunisi"
+      ],
+      "why": "Mezitli'deki tantunici Oğuz Yenihayat'ın Mayıs 2026, Atakan & Cemile'nin Temmuz 2026 videosunda geçiyor. Bir gezi sitesinin Mersin yeme içme yazısında da tantunisiyle anılıyor.",
+      "sources": [
+        "YouTube: Oğuz Yenihayat",
+        "YouTube: Atakan & Cemile",
+        "bizevdeyokuz"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "33-kerebicci-hayri-usta",
+      "name": "Kerebiççi Hayri Usta",
+      "district": "Akdeniz",
+      "address": "Mesudiye Mahallesi, 5117. Sokak",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Kerebicin yanında hurmalı mamul kurabiyesi de yapıyor.",
+      "foods": [
+        "33-mersin-kerebici"
+      ],
+      "why": "Akdeniz'in Mesudiye Mahallesi'nde kerebiççi. Bir yemek rehberi ile iki gezi yazısı kerebiç için adını veriyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com",
+        "bizevdeyokuz",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "33-kerebicci-oguz",
+      "name": "Kerebiççi Oğuz",
+      "district": "Yenişehir",
+      "address": "Barbaros Mahallesi, Nevit Kodallı Caddesi No:35/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Adını da işini de kerebiçten alan bir tatlıcı.",
+      "foods": [
+        "33-mersin-kerebici"
+      ],
+      "why": "Yenişehir'in Barbaros Mahallesi'nde kerebiççi. İlker Ayrık'ın Nisan 2026 videosunda kerebiciyle geçiyor, bir gezi yazısı da adını veriyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "YouTube: İlker Ayrık",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "33-dondurmaci-halil",
+      "name": "Dondurmacı Halil",
+      "district": "Yenişehir",
+      "address": "3. Çevreyolu",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Dondurmanın yanında cevizli, fındıklı ve fıstıklı cezerye satılıyor.",
+      "foods": [
+        "33-mersin-cezeryesi"
+      ],
+      "why": "Yenişehir'de 3. Çevreyolu üzerindeki tatlıcı ve dondurmacı; kentte başka şubesi de var. Rehberler cezeryesini ve dondurmasını anıyor, Ayaküstü Lezzetler'in Mayıs 2024 videosunda geçiyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com",
+        "bizevdeyokuz",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "33-ziya-efendi-cezerye",
+      "name": "Ziya Efendi Cezerye Kuruyemiş",
+      "district": "Akdeniz",
+      "address": "Camişerif Mahallesi, Silifke Caddesi",
+      "lat": null,
+      "lon": null,
+      "role": "satis",
+      "kind": "urun",
+      "basis": "secki",
+      "hook": "Cezerye ve kuruyemiş satılan bir dükkân.",
+      "foods": [
+        "33-mersin-cezeryesi"
+      ],
+      "why": "Akdeniz'in Camişerif Mahallesi'nde, Silifke Caddesi'ndeki cezerye ve kuruyemiş dükkânı. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "33-kervan-humus",
+      "name": "Kervan Humus",
+      "district": "Tarsus",
+      "address": "Caminur Mahallesi, 801. Sokak, Abacı İş Hanı",
+      "lat": 36.915685,
+      "lon": 34.8957017,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "founded": 1950,
+      "hook": "Sıcak humus nohut, köfte, tavuk ya da peynirle geliyor; yanında fındık lahmacun var.",
+      "foods": [
+        "33-tarsus-humusu",
+        "33-tarsus-findik-lahmacunu"
+      ],
+      "why": "Tarsus çarşısında, humusu ana yemek olarak sunan lokanta. Bir gezi rehberi 1950'den beri çalıştığını, menüde humustan başka yalnızca fındık lahmacun olduğunu yazıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "node/4402346391"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Fodor's",
+        "bizevdeyokuz",
+        "enuygun",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "33-akin-humus",
+      "name": "Akın Humus",
+      "district": "Tarsus",
+      "address": "Caminur Mahallesi, 0801. Sokak No:27",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Humusu Gülnar ve Mut'un beyaz nohuduyla yapılıyor, ılık geliyor.",
+      "foods": [
+        "33-tarsus-humusu"
+      ],
+      "why": "Tarsus'un Caminur Mahallesi'nde humusçu. Bir gazete yazarı Tarsus'ta humus için burayı seçtiğini yazıyor, bir yemek rehberi de adını ve adresini veriyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Hürriyet",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "33-kus-gozu-restoran",
+      "name": "Kuş Gözü Restoran",
+      "district": "Tarsus",
+      "address": "Şehitkerim Mahallesi, Adana Bulvarı No:22/B",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "secki",
+      "hook": "Adını Tarsus fındık lahmacununun en küçük boyundan alır.",
+      "foods": [
+        "33-tarsus-findik-lahmacunu"
+      ],
+      "why": "Tarsus'ta Adana Bulvarı üzerinde, adında kuş gözü denen küçük lahmacunu taşıyan lokanta. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "33-bardakalti",
+      "name": "Bardakaltı",
+      "district": "Yenişehir",
+      "address": "Eğriçam Mahallesi, 2201. Sokak, Safa Sitesi A Blok altı 8/D",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "secki",
+      "hook": "Yörede küçük fındık lahmacununa da bu ad verilir.",
+      "foods": [],
+      "why": "Yenişehir'in Eğriçam Mahallesi'nde yerel lokanta. Oğuz Yenihayat'ın Mayıs 2026 videosunda geçiyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "YouTube: Oğuz Yenihayat"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "33-tarsuslu-murat-usta",
+      "name": "Tarsuslu Murat Usta",
+      "district": "Akdeniz",
+      "address": "Kiremithane Mahallesi, 4406. Sokak, Eraslan Apartmanı 16/B",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "corba",
+      "basis": "secki",
+      "hook": "Tarmer çorbasıyla anılan bir çorbacı.",
+      "foods": [],
+      "why": "Akdeniz'in Kiremithane Mahallesi'nde çorbacı; bir yemek rehberi tarmer çorbasını öneriyor. İlker Ayrık'ın Nisan 2026 ve Oğuz Yenihayat'ın Mayıs 2026 videolarında geçiyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com",
+        "YouTube: İlker Ayrık",
+        "YouTube: Oğuz Yenihayat",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "33-yuru-kunefe-borek",
+      "name": "Yürü Künefe-Börek",
+      "district": "Yenişehir",
+      "address": "Cumhuriyet Mahallesi, Silifke Caddesi No:184/D-E",
+      "lat": 36.7877102,
+      "lon": 34.6127476,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Künefenin yanında şireli börek de yapıyor.",
+      "foods": [],
+      "why": "Silifke Caddesi'ndeki künefe ve börek dükkânı; bir yemek rehberi şireli böreğini öneriyor. Oğuz Yenihayat'ın Mayıs 2026 videosunda geçiyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "node/11980651471"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com",
+        "YouTube: Oğuz Yenihayat",
+        "YouTube: Ayaküstü Lezzetler",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "33-mersin-gastronomi-konagi",
+      "name": "Mersin Gastronomi Konağı",
+      "district": "Akdeniz",
+      "address": "Camişerif Mahallesi, 5226. Sokak No:39/A",
+      "lat": 36.7989563,
+      "lon": 34.629856,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Geleneksel Türk mutfağından yemekler sunan lokanta.",
+      "foods": [],
+      "why": "Akdeniz'in Camişerif Mahallesi'ndeki lokantanın mutfağı rehberde geleneksel diye geçiyor. MICHELIN Rehberi'nin 2027 seçkisinde ve Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "node/11309132571"
+      },
+      "sources": [
+        "MICHELIN Rehberi",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "33-kiremithane",
+      "name": "Kiremithane",
+      "district": "Akdeniz",
+      "address": "Kültür Mahallesi, 4308. Sokak No:5/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "İsli yarma, ful borani, mütebbel ve levrekli içli köfte bir arada.",
+      "foods": [],
+      "why": "Akdeniz'in Kültür Mahallesi'nde lokanta; bir yemek rehberi borani, mütebbel ve içli köftesini anlatıyor. MICHELIN Rehberi'nin 2027 seçkisinde ve Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "MICHELIN Rehberi",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "33-inci-restaurant",
+      "name": "İnci Restaurant",
+      "district": "Silifke",
+      "address": "Narlıkuyu",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "secki",
+      "hook": "Narlıkuyu koyunda ızgara levrek ve kalamar.",
+      "foods": [],
+      "why": "Silifke'ye bağlı Narlıkuyu'da balık lokantası; bir gezi rehberi ızgara levreğini ve kalamarını anıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Turkey Travel Planner"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "33-lale-sikma-borek",
+      "name": "Lale Sıkma Börek",
+      "district": "Toroslar",
+      "address": "Hüseyin Okan Merzeci Mahallesi, 97001. Sokak",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "secki",
+      "hook": "Tezgâhında sıkma ve börek var.",
+      "foods": [],
+      "why": "Toroslar'da sıkma ve börek yapan dükkân; bir gezi yazısı sıkma için adını veriyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "33-cigerci-apo-bahattin",
+      "name": "Ciğerci Apo (Bahattin)",
+      "district": "Yenişehir",
+      "address": "Gazi Mustafa Kemal Bulvarı No:395",
+      "lat": 36.7845401,
+      "lon": 34.600406,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Bulvar üzerinde Mersin usulü ciğer yenen bir ciğerci.",
+      "foods": [],
+      "why": "Yenişehir'de Gazi Mustafa Kemal Bulvarı üzerinde ciğerci; bir gezi yazısı Mersin ciğeri için Ciğerci Apo adını veriyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "node/13472898102"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "enuygun",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
     }
   ],
   "buys": [
