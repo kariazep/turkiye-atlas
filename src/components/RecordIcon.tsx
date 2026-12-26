@@ -5,8 +5,8 @@ import { KindIcon, type IconTone } from './KindIcon';
 // Rol yazılmamışsa mekân yeme içme yeridir.
 const DEFAULT_ROLE = 'yeme-icme';
 
-// Kaydın türünün adı: "Mağara", "Çorba", "Satış".
-export function recordKindName({ type, record }: AtlasRecordRef): string {
+// Simgenin çizdiği türün adı; mekânın simgesi rolünü gösterir: "Mağara", "Çorba", "Satış".
+function iconName({ type, record }: AtlasRecordRef): string {
   switch (type) {
     case 'yer':
       return strings.placeKinds[record.kind];
@@ -17,10 +17,15 @@ export function recordKindName({ type, record }: AtlasRecordRef): string {
   }
 }
 
+// Kaydın türünün ekranda yazan adı: "Mağara", "Çorba", "Kebapçı"; türü yazılmamış mekânda rolü: "Satış".
+export function recordKindName(found: AtlasRecordRef): string {
+  return found.type === 'mekan' && found.record.kind !== undefined ? strings.venueKinds[found.record.kind] : iconName(found);
+}
+
 // Kaydın tür simgesi. kindInText: tür adı yanındaki yazıda geçiyor, simge ekran okuyucudan gizlenir.
-// Mekânın rolü hiçbir yazıda geçmez; onun simgesi her zaman adıyla bildirilir.
+// Mekânın yazısında rolü değil türü geçer; onun simgesi her zaman rolünün adıyla bildirilir.
 export function RecordIcon({ found, kindInText = false, tone }: { found: AtlasRecordRef; kindInText?: boolean; tone?: IconTone }) {
-  const label = kindInText && found.type !== 'mekan' ? undefined : recordKindName(found);
+  const label = kindInText && found.type !== 'mekan' ? undefined : iconName(found);
   switch (found.type) {
     case 'yer':
       return <KindIcon family="place" kind={found.record.kind} label={label} tone={tone} />;

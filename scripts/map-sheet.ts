@@ -104,7 +104,8 @@ function groundSvg({ transform, areas, outlines, centers, names }: MapScene, { s
   ];
 }
 
-const iconPath = (record: Item) => ('kind' in record ? PLACE_ICON_PATHS[record.kind] : VENUE_ICON_PATHS[record.role ?? 'yeme-icme']);
+// Yer ile mekânı foods ayırır: her mekânda vardır, yerde yoktur; kind ikisinde de olabilir.
+export const iconPath = (record: Item) => ('foods' in record ? VENUE_ICON_PATHS[record.role ?? 'yeme-icme'] : PLACE_ICON_PATHS[record.kind]);
 
 // stops: Rotam'da üyelerin durak numaraları, küçükten büyüğe.
 function markSvg({ x, y, members }: PlacedMark<Entry>, state: number, colors: Palette, stops?: readonly number[]): string[] {

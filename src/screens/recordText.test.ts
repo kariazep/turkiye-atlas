@@ -1,7 +1,7 @@
 // Liste satırının etiketleri ve lezzetin ek satırı (Faz 12 tasarımı, 9.3).
 import { describe, expect, it } from 'vitest';
 import type { AtlasFile, AtlasFood, AtlasPlace, AtlasVenue } from '../data/atlas/types';
-import { foodListMeta, foodVenuesLine, listTags } from './recordText';
+import { foodListMeta, foodVenuesLine, listTags, venueDetailMeta, venueListMeta } from './recordText';
 
 const TODAY = '2026-12-22';
 const BASE = { sources: ['Kaynak A', 'Kaynak B'], verifiedOn: '2026-12-01' };
@@ -90,6 +90,22 @@ describe('liste etiketleri: mekân', () => {
       { text: 'Asırlık' },
       { text: 'Kapandı', tone: 'accent' },
     ]);
+  });
+});
+
+describe('mekânın ek bilgisi', () => {
+  it('türü yazılmışsa tür adıyla başlar: listede ilçe ve lezzetler, ayrıntıda ilçe ve kuruluş yılı', () => {
+    const kebab: AtlasVenue = { ...venue, kind: 'kebap' };
+    expect(venueListMeta(kebab, [food])).toBe('Kebapçı · Merkez · Örnek Lezzet');
+    expect(venueListMeta({ ...kebab, foods: [] }, [])).toBe('Kebapçı · Merkez');
+    expect(venueDetailMeta(kebab)).toBe('Kebapçı · Merkez');
+    expect(venueDetailMeta({ ...kebab, founded: 1950 })).toMatch(/^Kebapçı · Merkez · 1950/);
+  });
+
+  it('türü yazılmamış mekânda satır değişmez', () => {
+    expect(venueListMeta(venue, [food])).toBe('Merkez · Örnek Lezzet');
+    expect(venueListMeta(venue, [])).toBe('Merkez');
+    expect(venueDetailMeta({ ...venue, role: 'satis' })).toBe('Merkez');
   });
 });
 

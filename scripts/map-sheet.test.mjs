@@ -7,7 +7,8 @@ import { fileURLToPath } from 'node:url';
 import { afterAll, describe, expect, it } from 'vitest';
 import { rowsAlong, rowsWithin } from '../src/data/atlas/atlasCount.testHelper.ts';
 import { paletteOf } from './lib/themeCss.testHelper.mjs';
-import { main } from './map-sheet.ts';
+import { PLACE_ICON_PATHS, VENUE_ICON_PATHS } from '../src/components/kindIconPaths.ts';
+import { iconPath, main } from './map-sheet.ts';
 
 const script = fileURLToPath(new URL('./map-sheet.ts', import.meta.url));
 const folder = mkdtempSync(join(tmpdir(), 'harita-foyu-'));
@@ -154,6 +155,13 @@ describe('harita föyü', { timeout: SLOW }, () => {
     // Çizgi adların altındadır: adı kesmez.
     expect(svg.indexOf('<polyline ')).toBeLessThan(svg.indexOf('>Elazığ<'));
     expect(svg).not.toMatch(/undefined|NaN/);
+  });
+
+  it('işaretin simgesi yerde türe, mekânda role göredir; mekânın türü yazılınca da değişmez', () => {
+    expect(iconPath({ kind: 'kale' })).toBe(PLACE_ICON_PATHS.kale);
+    expect(iconPath({ foods: ['23-lezzet'] })).toBe(VENUE_ICON_PATHS['yeme-icme']);
+    expect(iconPath({ foods: [], kind: 'kebap' })).toBe(VENUE_ICON_PATHS['yeme-icme']);
+    expect(iconPath({ foods: [], kind: 'urun', role: 'satis' })).toBe(VENUE_ICON_PATHS.satis);
   });
 
   it('bilinmeyen il ya da bölümde kullanımını söyler', async () => {

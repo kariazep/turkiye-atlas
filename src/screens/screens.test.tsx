@@ -195,7 +195,9 @@ describe('ölçüt 5: lezzet ve mekân eşleşmesi', () => {
   it('her mekânın ayrıntısı, lezzetlerinin tamamını ve yalnızca onları listeler', () => {
     for (const venue of atlas.venues) {
       const markup = renderRecord('mekan', venue.id);
-      expect(markup).toContain(`>${venue.role === 'satis' ? strings.record.whatToBuy : strings.record.whatToEat}</h2>`);
+      // Lezzete bağlanmayan mekânda bölüm yoktur.
+      const title = `>${venue.role === 'satis' ? strings.record.whatToBuy : strings.record.whatToEat}</h2>`;
+      expect(markup.includes(title), venue.id).toBe(venue.foods.length > 0);
       const listed = hrefsWithPrefix(markup, '#/il/23/lezzet/');
       expect(listed, venue.id).toEqual(venue.foods.map((id) => recordHref('lezzet', id)));
       for (const id of venue.foods) {

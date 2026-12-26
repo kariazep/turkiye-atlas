@@ -1,10 +1,12 @@
 // Tür simgeleri: her türün kendi çizimi var mı, bileşen ekran okuyucuya ne söylüyor.
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { BUY_KINDS, FOOD_CATEGORIES, PLACE_KINDS, VENUE_ROLES } from '../data/atlas/types';
+import { BUY_KINDS, FOOD_CATEGORIES, PLACE_KINDS, VENUE_KINDS, VENUE_ROLES } from '../data/atlas/types';
+import type { AtlasRecordRef } from '../data/atlas/lookup';
 import { strings } from '../strings';
 import { KindIcon } from './KindIcon';
 import { BUY_ICON_PATHS, FOOD_ICON_PATHS, PLACE_ICON_PATHS, VENUE_ICON_PATHS } from './kindIconPaths';
+import { RecordIcon, recordKindName } from './RecordIcon';
 
 const families = [
   { name: 'yer', kinds: PLACE_KINDS, paths: PLACE_ICON_PATHS },
@@ -100,6 +102,29 @@ describe('KindIcon', () => {
     ] as const;
     for (const [icon, d] of cases) expect(renderToStaticMarkup(icon)).toContain(` d="${d}"`);
   });
+});
+
+it('ekranda yazan tür adı mekânda türden, yoksa rolden gelir; simgenin adı hep roldür', () => {
+  const venue = { id: 'x', name: 'X', lat: null, lon: null, foods: [] };
+  const cases = [
+    [{ ...venue, kind: 'kebap' }, 'Kebapçı', 'Yeme içme'],
+    [{ ...venue, kind: 'urun', role: 'satis' }, 'Yöresel ürün', 'Satış'],
+    [venue, 'Yeme içme', 'Yeme içme'],
+    [{ ...venue, role: 'satis' }, 'Satış', 'Satış'],
+  ] as const;
+  for (const [record, name, iconName] of cases) {
+    const found: AtlasRecordRef = { type: 'mekan', record: { ...record, foods: [] } };
+    expect(recordKindName(found)).toBe(name);
+    expect(renderToStaticMarkup(<RecordIcon found={found} kindInText />)).toContain(`aria-label="${iconName}"`);
+  }
+});
+
+it('mekân türlerinin adları, types.ts ile aynı sıradadır', () => {
+  expect(Object.keys(strings.venueKinds)).toEqual([...VENUE_KINDS]);
+  expect(Object.values(strings.venueKinds)).toEqual([
+    'Kebapçı', 'Lokanta', 'Köfteci', 'Dönerci', 'Pide ve börek', 'Çorbacı', 'Balık lokantası', 'Tatlıcı', 'Fırın',
+    'Kahvaltı salonu', 'Meyhane', 'Kahve ve çay', 'Yöresel ürün',
+  ]);
 });
 
 it('mekân rollerinin adı vardır', () => {

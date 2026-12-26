@@ -106,6 +106,39 @@ export const VENUE_ROLES = ['yeme-icme', 'satis'] as const;
 
 export type VenueRole = (typeof VENUE_ROLES)[number];
 
+// Mekânın türü; lezzete bağlanmayan mekânda zorunludur.
+export const VENUE_KINDS = [
+  'kebap',
+  'lokanta',
+  'kofte',
+  'doner',
+  'pide',
+  'corba',
+  'balik',
+  'tatli',
+  'firin',
+  'kahvalti',
+  'meyhane',
+  'icecek',
+  'urun',
+] as const;
+
+export type VenueKind = (typeof VENUE_KINDS)[number];
+
+// Mekânın atlasa hangi yoldan girdiği (docs/ICERIK.md, 3.2).
+export const VENUE_BASES = ['secki', 'kanal', 'yazili', 'tek-yayin'] as const;
+
+export type VenueBasis = (typeof VENUE_BASES)[number];
+
+// 'secki' yolunun kaynakları, kaynak kütüğündeki adlarıyla.
+export const VENUE_SELECTION_SOURCES = [
+  'Türkiye Kültür Yolu Festivali Lezzet Noktaları',
+  'Gurman Atlas',
+  'MICHELIN Rehberi',
+  'Gault&Millau Türkiye',
+  'İncili Gastronomi Rehberi',
+] as const;
+
 // Satış kaynağının türü.
 export const BUY_SOURCE_KINDS = ['tescil-ettiren', 'uretici', 'satis-yeri', 'carsi-pazar'] as const;
 
@@ -235,12 +268,16 @@ export interface AtlasVenue extends SourcedRecord {
   // İkisi birlikte sayı ya da ikisi birlikte null.
   lat: number | null;
   lon: number | null;
-  // Bu dosyadaki lezzet kimlikleri.
+  // Bu dosyadaki lezzet kimlikleri; boşsa kind zorunludur.
   foods: string[];
   why: string;
   // Kuruluş yılı.
   founded?: number;
   role?: VenueRole;
+  // 'urun' yalnızca role 'satis' iken.
+  kind?: VenueKind;
+  // Alan yoksa 'yazili' gibi denetlenir.
+  basis?: VenueBasis;
 }
 
 // Ne alınır kaydı: yiyecek dışındaki ürünler.

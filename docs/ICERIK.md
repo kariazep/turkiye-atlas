@@ -13,7 +13,7 @@ Bu belge atlas kayıtlarının nasıl yazıldığını anlatır: hangi alan ne d
 
 ## 1. Temel kurallar
 - **Boş alan bilinmiyor demektir.** Bilmediğin alanı dosyaya hiç yazma: tahmin yok, `null` yok, boş metin yok, boş dizi yok. Tek istisna, aranıp bulunamayan satış yerinin `howToFind` alanına yazılmasıdır (2.4).
-- `null` yalnızca iki yerde kullanılır: tescilsiz lezzetin `registrationType` alanı ve koordinatı bilinmeyen mekânın `lat` ile `lon` alanları. Boş metin yalnızca mekânın `address` alanında olabilir.
+- `null` yalnızca iki yerde kullanılır: tescilsiz lezzetin `registrationType` alanı ve koordinatı bilinmeyen mekânın `lat` ile `lon` alanları. Boş metin yalnızca mekânın `address` alanında, boş dizi yalnızca mekânın `foods` alanında olabilir.
 - Puan ve yorum saklanmaz.
 - Lezzet adı olarak marka adı yazılmaz.
 - Askerî alanlar atlasa girmez.
@@ -149,10 +149,12 @@ Kaynaklar taranıp lezzetin satıldığı ya da yendiği yer bulunamadıysa `how
 | `district` | İlçe | Metin, en çok 280 | evet | `"Merkez"` |
 | `address` | Adres | Metin, en çok 280; bilinmiyorsa `""` | evet | `"Hürriyet Caddesi No:43"` |
 | `lat`, `lon` | Enlem ve boylam | İkisi birlikte sayı ya da ikisi birlikte `null` | evet | `38.67499`, `39.22246` |
-| `foods` | Burada bulunan lezzetler | Aynı dosyadaki lezzetlerin kimlikleri, en az bir tane | evet | `["23-dolanger"]` |
+| `foods` | Burada bulunan lezzetler | Aynı dosyadaki lezzetlerin kimlikleri; boş olabilir (`[]`), o zaman `kind` zorunlu | evet | `["23-dolanger"]` |
 | `why` | Neden önerildiği | Metin, en çok 280 | evet | `"Çarşıdaki bu tatlıcı, kaymaklı ve sade dolangeri için öneriliyor."` |
 | `founded` | Kuruluş yılı | Tam sayı; en az 1000, en çok dosyanın `updatedOn` yılı | hayır | `1950` (biçim) |
 | `role` | Yemek yenen yer mi, satış yeri mi | Kapalı liste (2.7); alan yoksa `yeme-icme` | hayır | `"satis"` (biçim) |
+| `kind` | Mekânın türü | Kapalı liste (2.7); `urun` yalnızca `role` değeri `satis` iken | `foods` boşsa evet | `"kebap"` (biçim) |
+| `basis` | Atlasa hangi yoldan girdiği | Kapalı liste (2.7); kuralı 3.2'de; alan yoksa `yazili` gibi denetlenir | hayır | `"secki"` (biçim) |
 
 Kuruluşunun üzerinden 100 yıl geçen mekân ekranda “Asırlık” etiketi alır. Etiket `founded` alanından hesaplanır, dosyaya yazılmaz.
 
@@ -193,6 +195,35 @@ Bu alanlara yalnızca aşağıdaki değerler yazılır. Yeni bir değere gerek d
 | `park` | Park ve bahçe |
 | `seyir` | Seyir noktası |
 | `diger` | Diğer |
+
+**Mekân türü (`kind`)**
+
+| Değer | Ekrandaki adı |
+|---|---|
+| `kebap` | Kebapçı |
+| `lokanta` | Lokanta |
+| `kofte` | Köfteci |
+| `doner` | Dönerci |
+| `pide` | Pide ve börek |
+| `corba` | Çorbacı |
+| `balik` | Balık lokantası |
+| `tatli` | Tatlıcı |
+| `firin` | Fırın |
+| `kahvalti` | Kahvaltı salonu |
+| `meyhane` | Meyhane |
+| `icecek` | Kahve ve çay |
+| `urun` | Yöresel ürün |
+
+**Mekânın yolu (`basis`).** Ekranda görünmez; ölçütleri 3.2'dedir.
+
+| Değer | Anlamı |
+|---|---|
+| `secki` | Seçki: resmî listede ya da rehberde yer alıyor |
+| `kanal` | Kanal: kanal listesindeki bir kanalın videosunda geçiyor |
+| `yazili` | Yazılı: birbirinden bağımsız iki yazılı kaynağı var |
+| `tek-yayin` | Tek yayın: kurumlu tek bir yayına dayanıyor |
+
+`secki` yolunun kaynakları kütükteki şu adlarla yazılır: `Türkiye Kültür Yolu Festivali Lezzet Noktaları`, `Gurman Atlas`, `MICHELIN Rehberi`, `Gault&Millau Türkiye`, `İncili Gastronomi Rehberi`. `kanal` yolunda kanalın adı `YouTube: ` ile başlar.
 
 **Lezzet türü (`category`)**
 
@@ -311,8 +342,8 @@ Bu alanlara yalnızca aşağıdaki değerler yazılır. Yeni bir değere gerek d
 | 3 · Basın, rehber, blog, video | Gazete, gezi rehberi, blog, video | Bir yerin önerildiği bilgisi, mekân adayı, adres ipucu | Metin, puan, yorum, görsel |
 
 ### 3.2 Kurallar
-- Her kayıt birbirinden bağımsız en az iki kaynağa dayanır. Yer kaydında bunların en az biri sınıf 1 ya da 2'dir.
-- Mekân için birbirinden bağımsız en az iki yazılı kaynak gerekir; en az biri son iki yıl içinde yayımlanmış olmalıdır. Eski bir yazının “güncellendi” tarihi yayım tarihi sayılmaz. Yayım günü yazmayan sayfa yeni sayılmaz, ama ikinci kaynak olabilir. Aynı metni taşıyan iki sayfa tek kaynaktır; lezzeti o mekânda adıyla anmayan sayfa ve işletmenin kendi sitesi sayılmaz. Kapandığını yazan güncel bir kaynak mekânı eler. Kaynaklarından yalnızca biri yeniyse mekânın notu “Gitmeden bakılmalı.” ile biter.
+- Her kayıt birbirinden bağımsız en az iki kaynağa dayanır; mekânın kuralı bir sonraki maddededir. Yer kaydında bunların en az biri sınıf 1 ya da 2'dir.
+- Mekân dört yoldan biriyle girer; yol kaydın `basis` alanına yazılır. **Seçki** (`secki`): Bakanlığın Lezzet Noktaları listesinde, Gurman Atlas'ta, MICHELIN, Gault&Millau ya da İncili rehberinin son baskısında yer alan mekân tek kaynakla girer. **Kanal** (`kanal`): kanal listesindeki bir kanalın son iki takvim yılındaki videosunda adıyla geçen mekân tek kaynakla girer; daha eski video bir yazılı kaynakla birlikte yeter. **Yazılı** (`yazili`): birbirinden bağımsız iki yazılı kaynak gerekir. **Tek yayın** (`tek-yayin`): yalnızca ilk üç yoldan beşten az mekânı çıkan ilde, kurumlu tek bir yayın (gazete, ajans, il müdürlüğü ya da belediye, ulusal yemek ya da gezi sitesi, köklü gezi rehberi) yeter. Aynı metni taşıyan iki sayfa tek kaynaktır; işletmenin kendi sitesi, puan ve yorum siteleri kaynak değildir. Son iki yılda yayımlanmış kaynağı olmayan mekânın ve tek yayına dayanan her mekânın notu “Gitmeden bakılmalı.” ile biter; eski bir yazının “güncellendi” tarihi yayım tarihi sayılmaz. Kapandığını yazan güncel bir kaynak mekânı eler. Zincir şubesi, otel restoranı, dünya mutfağı ve alışveriş merkezi yemek katı girmez. Mekân bir lezzete ancak kaynak o lezzeti orada anıyorsa ya da mekânın adı lezzetin adını taşıyorsa bağlanır; bağlanmayan mekân türüyle (`kind`) girer. İl başına en çok 20 mekân yazılır; Adana, Ankara, Antalya, Bursa, Gaziantep, Hatay, İzmir ve Muğla'da 40, İstanbul'da 80. Seçki listelerinden kademe, puan, yıldız ya da sıra alınmaz.
 - Koordinat yalnızca OpenStreetMap, Wikidata ya da Vikipedi'den alınır. Google Haritalar'dan koordinat alınmaz.
 - `fee` ve `museumCard` yalnızca sınıf 1 kaynaktan yazılır (ör. DÖSİMM tablosu, 2.3). Böyle bir kaynak bulamazsan alanı yazma.
 
@@ -382,6 +413,11 @@ Her kaydın bir raf ömrü vardır. Süre `verifiedOn` tarihinden başlar.
 - Zorunlu alan eksik ya da kimlik biçimi bozuk; aynı kimlik iki kez geçiyor.
 - Kapalı listede olmayan değer.
 - Bozuk tarih.
+- Lezzete bağlanmayan (`foods` boş) mekânda `kind` yok.
+- `kind` değeri `urun` ama `role` değeri `satis` değil.
+- `basis` değeri `secki` ama kaynakların arasında seçki kaynağı (2.7) yok.
+- `basis` değeri `kanal` ama `YouTube: ` ile başlayan kaynak yok.
+- `basis` değeri `tek-yayin` ama `why` “Gitmeden bakılmalı.” ile bitmiyor.
 - İsteğe bağlı alanda `null`, boş metin ya da boş dizi.
 - Uzunluk sınırını aşan metin.
 - `museumCard` var ama `fee` değeri `ucretli` değil.
@@ -394,13 +430,13 @@ Her kaydın bir raf ömrü vardır. Süre `verifiedOn` tarihinden başlar.
 - İlinin sınırı dışına düşen koordinat. Haritadaki sınırlar kaba olduğu için sınıra yaklaşık 10 km'ye kadar yakın nokta kabul edilir.
 
 **Yalnızca düzey 2'de hata**
-- Tek kaynaklı kayıt.
+- Tek kaynaklı kayıt. `basis` değeri `secki`, `kanal` ya da `tek-yayin` olan mekân bunun dışındadır.
 - Tescilli lezzette tescil künyesi (`registration.no` ve `registration.date`) yok. Künye yazıldıysa bu iki alan her düzeyde zorunludur.
 - Nasıl ulaşılacağı yazmayan lezzet: bağlı mekân, `whereToBuy` ve `howToFind` alanlarının hiçbiri yok.
 - `diger` türünde kayıt.
 
 **Uyarı**
-- Tek kaynaklı kayıt (düzey 1'de).
+- Tek kaynaklı kayıt (düzey 1'de; aynı mekânlar bunun dışındadır).
 - `diger` türünde kayıt (düzey 1'de).
 - `hook` yok (düzey 2'de).
 - `hook` kaydın adını içeriyor.
@@ -410,4 +446,4 @@ Her kaydın bir raf ömrü vardır. Süre `verifiedOn` tarihinden başlar.
 - Aynı dosyada birbirine 50 metreden yakın iki kayıt.
 - Bölüm 4'teki abartı sözcüklerinden biri.
 
-Kaynakların bağımsızlığını, mekân kaynaklarının tarihini ve metnin özgünlüğünü doğrulayıcı göremez; bunlara incelemede bakılır.
+Kaynakların bağımsızlığını, mekân kaynaklarının tarihini, il başına mekân sınırını ve metnin özgünlüğünü doğrulayıcı denetlemez; bunlara incelemede bakılır.

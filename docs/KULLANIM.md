@@ -21,11 +21,12 @@ Türkiye Atlası 81 ilin gezilecek yerlerini, lezzetlerini ve mekânlarını tel
   - **Liste ve Harita**: Gezilecek ve Mekânlar'da listenin üstündeki düğmedir; bölümün kayıtlarını ilin haritasında gösterir. Seçimin öteki illerde de geçerlidir. Bölümün haritada yeri olan kaydı yoksa düğme çıkmaz. Nasıl okunduğu “Harita görünümü” bölümünde.
   - **İlçe**: Gezilecek ve Mekânlar'da listeyi tek ilçeye indirir, haritayı o ilçeye yaklaştırır. Seçeneklerde ilçenin kayıt sayısı yazar: “Palu (3)”. Bölümde tek ilçe varsa çıkmaz; lezzetlerin ilçesi yoktur.
   - **Sırala**: “Ada göre”, “Türe göre”, Gezilecek ve Mekânlar'da “İlçeye göre”, konum alındıysa “Yakından uzağa”. “Önerilen önce” önce “Mutlaka” kayıtlarını dizer, şimdilik yalnızca içeriği tamamlanan illerde görünür. Listeye uymayan seçenek çıkmaz; haritada sıra olmadığı için bu seçim orada görünmez.
-  - İlçeye, türe ya da öneriye göre sıralayınca liste başlıklara bölünür. “PALU · 1/3”, bölümün o ilçedeki üç kaydından birini işaretlediğini söyler.
+  - İlçeye, türe ya da öneriye göre sıralayınca liste başlıklara bölünür. Mekânlar'da “Türe göre” kebapçıları, lokantaları, tatlıcıları ayrı başlıkta toplar; türü yazılmamış mekânlar sonda “Satış” ve “Yeme içme” başlıklarındadır. “PALU · 1/3”, bölümün o ilçedeki üç kaydından birini işaretlediğini söyler.
   - Gezilecek ve Mekânlar'ın sonundaki “Kendi yerini ekle”, atlasta olmayan bir yer için form açar; ayrıntısı “Kendi yerin” bölümünde.
 - **Liste satırı**: solda kaydın türünü gösteren simge durur; kale, göl, tatlı ya da lokanta bir bakışta ayrılır.
   - İl sayfasında ve Yakınımda'da adın altında etiketler yazar: “Mutlaka”, “Coğrafi işaretli” (lezzette), “Asırlık” (yüz yılını dolduran mekânda), “Kapandı” ya da “Geçici olarak kapalı”. Senin işaretlediğinde “Kapandı · senin notun” yazar. “Mutlaka” şimdilik yalnızca içeriği tamamlanan illerde görünür.
   - İl sayfasında lezzetin altında “Nerede yenir: …” satırı mekânları yazar; yeme içme yeri yoksa satır “Nereden alınır: …” olur, ikisi de yoksa çıkmaz.
+  - İl sayfasında mekânın altında türü (“Kebapçı”, “Tatlıcı” gibi), ilçesi ve bağlı lezzetleri yazar. Türü yazılmamış mekânda satır ilçeyle başlar.
   - Kendi yerinin satırı “Senin eklediğin” diye başlar.
   - Ara ve Defterim satırlarında yalnızca kapanma etiketi yazar; “GÜNÜN KAYDI” ve “YAKINDAKİ KAYITLAR” satırlarında hiç etiket yoktur. Ara'da, adında geçmeyen sonucun altında nerede bulunduğu yazar.
 - **Kayıt ayrıntısı**: neden gidilir ya da ne olduğu, yer ve mekânda yakındaki kayıtlar, kaynaklar, son doğrulama tarihi. Parçaları aşağıda, “Kayıt sayfasında ne var” bölümünde.
@@ -83,7 +84,7 @@ Bir parça yalnızca bilgisi varsa görünür. “Nerede yenir”, “Ne yenir�
 - **Kanca**: adın altında, neden gidildiğini ya da neden tadıldığını söyleyen eğik yazılı tek cümle.
 - **Künye şeridi** (yerde): en iyi aylar, gezme süresi, ücretli mi, Müzekart geçer mi, çocukla uygun mu, erişim kolay mı. Ücretin tutarı ve açılış saati yazmaz.
 - **Lezzet bölümleri**: ana malzemeler, köken ve adın öyküsü, ne zaman yenir, nasıl yenir, çeşitlemeler. Coğrafi işaretli lezzette “Tescil künyesi” tescil numarasını, tarihini ve yazıldıysa sahibini gösterir.
-- **Lezzete nasıl ulaşılır**: “Nerede yenir” lokantaları, “Nereden alınır” satış yerlerini, “Nasıl bulunur” ise bir adres yoksa izlenecek yolu yazar. Mekânda bunun karşılığı “Ne yenir”, satış yerinde “Ne alınır”dır.
+- **Lezzete nasıl ulaşılır**: “Nerede yenir” lokantaları, “Nereden alınır” satış yerlerini, “Nasıl bulunur” ise bir adres yoksa izlenecek yolu yazar. Mekânda bunun karşılığı “Ne yenir”, satış yerinde “Ne alınır”dır; atlastaki bir lezzete bağlanmayan mekânda bu bölüm çıkmaz.
 - **Listelerin**: kaydın girdiği listeler durur. “Listeye ekle” ya da “Listelerini düzenle” kaydı listelere ekleyip çıkardığın sayfayı açar; yeni listeyi de oradan açabilirsin.
 - **Yakındaki kayıtlar** (yerde ve mekânda): o kayda kuş uçuşu 25 km içindeki en yakın beş yer ve mekân, il sınırına bakmadan. Uzaklık senden değil, açtığın kayıttan ölçülür. Altındaki “Merkez ilçesinde 23 kayıt daha” gibi bağlantı, Ara'yı o ilçenin yer ve mekânlarıyla açar.
 - **Kaynaklar**: altı çizili kaynak adına ya da kaydın bağlantısına dokununca sayfası tarayıcıda açılır.

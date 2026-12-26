@@ -13,6 +13,7 @@ import type {
   RecordBadge,
   RegistrationType,
   Status,
+  VenueKind,
   VenueRole,
 } from './data/atlas/types';
 import type { MarkState } from './components/Mark';
@@ -1863,11 +1864,27 @@ export const strings = {
     'el-sanati': 'El sanatı',
     hediyelik: 'Hediyelik',
   } satisfies Record<BuyKind, string>,
-  // Mekân rollerinin adı; yalnızca simgenin ekran okuyucu adı olarak kullanılır.
+  // Mekân rollerinin adı: simgenin ekran okuyucu adı; türü yazılmamış mekânda tür adının yerine geçer.
   venueRoles: {
     'yeme-icme': 'Yeme içme',
     satis: 'Satış',
   } satisfies Record<VenueRole, string>,
+  // Mekân türleri; aynı biçimde eksiksiz olmalı. "Türe göre" sıralamasında başlıklar bu sıradadır.
+  venueKinds: {
+    kebap: 'Kebapçı',
+    lokanta: 'Lokanta',
+    kofte: 'Köfteci',
+    doner: 'Dönerci',
+    pide: 'Pide ve börek',
+    corba: 'Çorbacı',
+    balik: 'Balık lokantası',
+    tatli: 'Tatlıcı',
+    firin: 'Fırın',
+    kahvalti: 'Kahvaltı salonu',
+    meyhane: 'Meyhane',
+    icecek: 'Kahve ve çay',
+    urun: 'Yöresel ürün',
+  } satisfies Record<VenueKind, string>,
   // Coğrafi işaret tescil türlerinin okunuşu.
   registrationTypes: {
     menşe: 'menşe adı',

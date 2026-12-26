@@ -86,7 +86,8 @@ function kindName(found: IndexedRecord): string {
     case 'lezzet':
       return strings.foodCategories[found.record.category];
     case 'mekan':
-      return '';
+      // Rolün adı yazılmaz: türü bilinmeyen mekânda hücre boştur.
+      return found.record.kind === undefined ? '' : strings.venueKinds[found.record.kind];
   }
 }
 

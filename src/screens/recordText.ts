@@ -34,18 +34,18 @@ export function foodDetailMeta(food: AtlasFood): string {
   return join(parts);
 }
 
-// Mekân listesi: "Merkez · Harput köftesi, İçli köfte".
+// Mekânın türü; yazılmamışsa satırda yer almaz.
+const venueKindText = ({ kind }: Venue) => kind && strings.venueKinds[kind];
+
+// Mekân listesi: "Köfteci · Merkez · Harput köftesi, İçli köfte".
 export function venueListMeta(venue: Venue, foods: readonly AtlasFood[]): string {
-  const parts = [venue.district];
-  if (foods.length > 0) {
-    parts.push(foods.map((food) => food.name).join(strings.listSeparator));
-  }
-  return join(parts);
+  const foodNames = foods.length > 0 ? foods.map((food) => food.name).join(strings.listSeparator) : undefined;
+  return join([venueKindText(venue), venue.district, foodNames]);
 }
 
-// Mekân ayrıntısı: "Merkez · 1926'dan beri"; kuruluş yılı bilinmiyorsa yalnızca ilçe.
+// Mekân ayrıntısı: "Tatlıcı · Merkez · 1926'dan beri"; bilinmeyen parça yazılmaz.
 export function venueDetailMeta(venue: Venue): string {
-  return join([venue.district, venue.founded === undefined ? undefined : strings.record.since(venue.founded)]);
+  return join([venueKindText(venue), venue.district, venue.founded === undefined ? undefined : strings.record.since(venue.founded)]);
 }
 
 // Liste satırının etiketleri; sırası öncelik, tescil ya da "Asırlık", durum. "Vakit varsa" ve "Meraklısına" yalnızca

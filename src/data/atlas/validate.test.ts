@@ -17,7 +17,10 @@ import {
   RECORD_BADGES,
   REGISTRATION_TYPES,
   STATUSES,
+  VENUE_BASES,
+  VENUE_KINDS,
   VENUE_ROLES,
+  VENUE_SELECTION_SOURCES,
 } from './types';
 import { validateAtlas } from './validate';
 
@@ -198,9 +201,9 @@ describe('atlas doğrulayıcı: hatalar', () => {
     expectError((f) => (f.places[0].verifiedOn = '2026-02-30'), 'places[0] (23-ornek-kale).verifiedOn');
   });
 
-  it('mekânın lezzet kimliği yoksa ya da liste boşsa', () => {
+  it('mekânın lezzet kimliği yoksa ya da liste boşken türü yazılmamışsa', () => {
     expectError((f) => (f.venues[0].foods = ['23-yok']), 'venues[0] (23-ornek-lokanta).foods[0]: "23-yok"');
-    expectError((f) => (f.venues[0].foods = []), 'venues[0] (23-ornek-lokanta).foods: en az bir');
+    expectError((f) => (f.venues[0].foods = []), 'venues[0] (23-ornek-lokanta).kind: lezzet bağı yoksa tür (`kind`) yazılmalı');
   });
 
   it('registered false iken registrationType doluysa', () => {
@@ -343,7 +346,7 @@ describe('şema sürüm 2: geçerli alanlar', () => {
         whereToBuy,
         howToFind: 'Pazarda.',
       });
-      Object.assign(f.venues[0], common, { founded: 1950, role: 'yeme-icme' });
+      Object.assign(f.venues[0], common, { founded: 1950, role: 'yeme-icme', kind: 'lokanta', basis: 'yazili' });
     });
     expect(result.errors).toEqual([]);
     expect(result.warnings).toEqual([]);
@@ -361,13 +364,15 @@ describe('şema sürüm 2: kapalı listeler', () => {
     ['place', 'kids', KIDS],
     ['place', 'access', ACCESS],
     ['venue', 'role', VENUE_ROLES],
+    // Satış rolü bütün türlerle geçerlidir; "urun" onu ister.
+    ['venue', 'kind', VENUE_KINDS, { role: 'satis' }],
     ...(['place', 'food', 'venue', 'buy'] as const).flatMap((target): [Target, string, readonly string[]][] => [
       [target, 'priority', PRIORITIES],
       [target, 'status', STATUSES],
     ]),
   ];
-  it.each(single)('%s.%s', (target, field, allowed) => {
-    for (const value of allowed) expectValid(target, { [field]: value });
+  it.each(single)('%s.%s', (target, field, allowed, extra = {}) => {
+    for (const value of allowed) expectValid(target, { ...extra, [field]: value });
     for (const value of ['yok-boyle', 5]) expectFieldError(target, { [field]: value }, `${field}: şunlardan biri`);
   });
 
@@ -419,7 +424,7 @@ describe('şema sürüm 2: boş değerler', () => {
       'whereToBuy',
       'howToFind',
     ],
-    venue: [...common, 'founded', 'role'],
+    venue: [...common, 'founded', 'role', 'kind', 'basis'],
     buy: [...common, 'registration', 'whereToBuy'],
   };
   const cases = Object.entries(optional).flatMap(([target, fields]) => fields.map((field) => [target as Target, field] as const));
@@ -784,5 +789,111 @@ describe('gerçek atlas dosyaları', () => {
       expect(path.startsWith(`./${file.province}-`), path).toBe(true);
     }
     expect(Object.keys(atlasByPlate)).toHaveLength(Object.keys(atlasFilesByPath).length);
+  });
+});
+
+describe('mekân: tür ve yol', () => {
+  const SELECTION = VENUE_SELECTION_SOURCES[0];
+  const VIDEO = 'YouTube: Örnek Kanal';
+  const CHECK_FIRST = 'Test için yazılmış örnek not. Gitmeden bakılmalı.';
+  // Düzey 2'de mekân; öteki kayıtların düzey 2 eksikleri sonuca girmesin diye yalnızca mekânın iletileri döner.
+  const strictVenue = (patch: Record<string, unknown>) => {
+    const { errors, warnings } = run((f) => {
+      f.contentLevel = 2;
+      Object.assign(f.venues[0], { hook: 'Kısa bir neden.' }, patch);
+    });
+    const ofVenue = (message: string) => message.startsWith(WHERE.venue);
+    return { errors: errors.filter(ofVenue), warnings: warnings.filter(ofVenue) };
+  };
+  const PASSES = { errors: [], warnings: [] };
+  const SINGLE = `${WHERE.venue}.sources: en az iki kaynak olmalı (düzey 2)`;
+
+  it('kapalı listeler: 13 tür, dört yol, beş seçki kaynağı', () => {
+    expect(VENUE_KINDS).toHaveLength(13);
+    expect(VENUE_BASES).toEqual(['secki', 'kanal', 'yazili', 'tek-yayin']);
+    expect(VENUE_SELECTION_SOURCES).toEqual([
+      'Türkiye Kültür Yolu Festivali Lezzet Noktaları',
+      'Gurman Atlas',
+      'MICHELIN Rehberi',
+      'Gault&Millau Türkiye',
+      'İncili Gastronomi Rehberi',
+    ]);
+    for (const basis of ['yok-boyle', 5]) expectFieldError('venue', { basis }, 'basis: şunlardan biri');
+  });
+
+  it('lezzete bağlanmayan mekân türüyle geçer; türü yazılmamışsa ya da listede yoksa düşer', () => {
+    expect(strictVenue({ foods: [], kind: 'kebap' })).toEqual(PASSES);
+    expect(strictVenue({ foods: [] }).errors).toEqual([`${WHERE.venue}.kind: lezzet bağı yoksa tür (\`kind\`) yazılmalı`]);
+    // Yanlış ya da null türde tek hata yeter.
+    expect(strictVenue({ foods: [], kind: 'saray' }).errors).toHaveLength(1);
+    expect(strictVenue({ foods: [], kind: null }).errors).toHaveLength(1);
+    // Dolu listenin kuralı tür yazılınca da değişmez.
+    expect(strictVenue({ foods: ['23-yok'], kind: 'kebap' }).errors).toEqual([`${WHERE.venue}.foods[0]: "23-yok" lezzet listesinde yok`]);
+    expect(strictVenue({ foods: '23-ornek-yemek', kind: 'kebap' }).errors).toEqual([`${WHERE.venue}.foods: lezzet kimliklerinin dizisi olmalı`]);
+  });
+
+  it('"urun" türü yalnızca satış rolüyle yazılır', () => {
+    const message = `${WHERE.venue}.role: kind "urun" iken "satis" olmalı`;
+    expect(strictVenue({ kind: 'urun', role: 'satis' })).toEqual(PASSES);
+    expect(strictVenue({ kind: 'urun' }).errors).toEqual([message]);
+    expect(strictVenue({ kind: 'urun', role: 'yeme-icme' }).errors).toEqual([message]);
+  });
+
+  it('düzey 2: seçki, kanal ve tek yayın tek kaynakla geçer', () => {
+    for (const source of VENUE_SELECTION_SOURCES) {
+      expect(strictVenue({ basis: 'secki', sources: [source] }), source).toEqual(PASSES);
+    }
+    expect(strictVenue({ basis: 'kanal', sources: [VIDEO] })).toEqual(PASSES);
+    expect(strictVenue({ basis: 'tek-yayin', sources: ['Kaynak A'], why: CHECK_FIRST })).toEqual(PASSES);
+  });
+
+  it('düzey 2: yol yazılmamışsa ya da "yazili" ise tek kaynak hatadır', () => {
+    for (const patch of [{}, { basis: 'yazili' }, { kind: 'kebap' }]) {
+      expect(strictVenue({ ...patch, sources: [SELECTION] }).errors, JSON.stringify(patch)).toEqual([SINGLE]);
+    }
+    expect(strictVenue({ basis: 'yazili' })).toEqual(PASSES);
+    // Bozuk yol kuralı gevşetmez.
+    expect(strictVenue({ basis: 'yok-boyle', sources: [SELECTION] }).errors).toContain(SINGLE);
+    expect(strictVenue({ basis: 'secki', sources: [] }).errors).toContain(`${WHERE.venue}.sources: en az bir kaynak olmalı`);
+  });
+
+  it('düzey 1: tek kaynak uyarısı da yalnızca bu yollarda düşer', () => {
+    expect(runWith('venue', { basis: 'secki', sources: [SELECTION] }).warnings).toEqual([]);
+    expect(runWith('venue', { sources: [SELECTION] }).warnings).toEqual([`${WHERE.venue}.sources: yalnızca bir kaynak var`]);
+  });
+
+  it('öteki bölümlerde kural değişmez: basis tanınmaz, tek kaynak hatadır', () => {
+    for (const target of ['place', 'food', 'buy'] as const) {
+      const { errors } = run((f) => {
+        const buys = [buy()];
+        Object.assign(f, { contentLevel: 2, buys });
+        Object.assign({ place: f.places[0], food: f.foods[0], buy: buys[0] }[target], { basis: 'secki', sources: [SELECTION] });
+      });
+      expect(errors).toContain(`${WHERE[target]}.basis: tanınmayan alan`);
+      expect(errors).toContain(`${WHERE[target]}.sources: en az iki kaynak olmalı (düzey 2)`);
+    }
+  });
+
+  it('seçki yolunda kaynaklardan en az biri seçki kaynağıdır', () => {
+    const message = `${WHERE.venue}.sources: basis "secki" iken en az bir seçki kaynağı olmalı: ${VENUE_SELECTION_SOURCES.join(', ')}`;
+    expect(strictVenue({ basis: 'secki', sources: ['Kaynak A', SELECTION] })).toEqual(PASSES);
+    expect(strictVenue({ basis: 'secki' }).errors).toEqual([message]);
+    expect(strictVenue({ basis: 'secki', sources: [VIDEO] }).errors).toEqual([message]);
+  });
+
+  it('kanal yolunda kaynaklardan en az biri "YouTube: " ile başlar', () => {
+    const message = `${WHERE.venue}.sources: basis "kanal" iken en az bir kaynak "YouTube: " ile başlamalı`;
+    expect(strictVenue({ basis: 'kanal', sources: ['Kaynak A', VIDEO] })).toEqual(PASSES);
+    expect(strictVenue({ basis: 'kanal' }).errors).toEqual([message]);
+    expect(strictVenue({ basis: 'kanal', sources: ['YouTube'] }).errors).toEqual([message]);
+  });
+
+  it('tek yayın yolunda not "Gitmeden bakılmalı." ile biter', () => {
+    const message = `${WHERE.venue}.why: basis "tek-yayin" iken "Gitmeden bakılmalı." ile bitmeli`;
+    for (const why of ['Test için yazılmış örnek not.', 'Gitmeden bakılmalı. Örnek not.', 'Gitmeden bakılmalı']) {
+      expect(strictVenue({ basis: 'tek-yayin', sources: ['Kaynak A'], why }).errors, why).toEqual([message]);
+    }
+    // Öteki yollarda not serbesttir.
+    expect(strictVenue({ basis: 'secki', sources: [SELECTION], why: CHECK_FIRST })).toEqual(PASSES);
   });
 });
