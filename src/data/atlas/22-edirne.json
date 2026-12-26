@@ -1,8 +1,10 @@
 {
   "schemaVersion": 2,
   "province": 22,
-  "updatedOn": "2026-12-24",
-  "contentLevel": 1,
+  "updatedOn": "2026-12-26",
+  "contentLevel": 2,
+  "tagline": "Selimiye'si, Kırkpınar güreşleri, nehir köprüleri ve tava ciğeriyle bilinir.",
+  "intro": "Edirne'de gezi Selimiye'nin çevresinde başlar; Eski Cami, Üç Şerefeli Cami ve müzeler yürüme uzaklığındadır. Tunca kıyısında II. Bayezid Külliyesi'nin sağlık müzesi, Meriç'in öte yakasında Karaağaç vardır. Kırkpınar güreşleri Sarayiçi'nde yapılır. Güneyde Uzunköprü'nün taş köprüsü, Gala Gölü ve Saros kıyısı uzanır. Sofrada tava ciğeri, ciğer sarma ve beyaz peynir, tatlıda badem ezmesi öne çıkar.",
   "whenToGo": "Mayıs, haziran, eylül ve ekim gezmek için ılımandır. Temmuz ve ağustos sıcak geçer.",
   "bestMonths": [
     5,
@@ -18,6 +20,8 @@
       "kind": "cami",
       "lat": 41.6780926,
       "lon": 26.5592026,
+      "hook": "2026'da yeniden açılınca ülkenin dört yanından on binlerce kişi görmeye geldi.",
+      "priority": "mutlaka",
       "why": "Mimar Sinan'ın II. Selim için yaptığı, 1570'lerin ortasında bitirilen dört minareli cami; külliyesiyle birlikte 2011'de UNESCO Dünya Mirası Listesi'ne girdi. Kasım 2021'de başlayan restorasyonun ardından Şubat 2026'da yeniden ibadete ve ziyarete açıldı.",
       "ids": {
         "osm": "relation/3376582",
@@ -41,6 +45,8 @@
       "kind": "cami",
       "lat": 41.6766422,
       "lon": 26.5558544,
+      "hook": "Cuma hutbesi kılıçla okunur; mihrap duvarında Kâbe'den geldiği anlatılan bir taş vardır.",
+      "priority": "mutlaka",
       "why": "Emir Süleyman'ın başlattığı, kardeşi Çelebi Mehmed döneminde 1414'te tamamlanan cami; Edirne'nin erken Osmanlı yapılarındandır. İç duvarlarını kaplayan iri hat yazılarıyla bilinir. Selimiye'ye birkaç yüz metre uzaklıktadır.",
       "ids": {
         "osm": "way/211425197",
@@ -51,7 +57,9 @@
         "Wikipedia (en)",
         "Habertürk",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "enuygun",
+        "Yeni Birlik Gazetesi"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -62,6 +70,8 @@
       "kind": "cami",
       "lat": 41.6779899,
       "lon": 26.5535614,
+      "hook": "Avlu revaklarında erken dönem kalem işleri ve hat yazıları görülür.",
+      "priority": "mutlaka",
       "why": "II. Murad'ın yaptırdığı, 1447'de bitirilen cami; adını üç şerefeli minaresinden alır. Revaklı bir avlusu vardır. Eski Cami ile Selimiye arasında, yürüyerek gezilecek tarihî çekirdektedir.",
       "ids": {
         "osm": "way/211425199",
@@ -72,7 +82,8 @@
         "Wikipedia (en)",
         "Habertürk",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "enuygun"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -83,7 +94,9 @@
       "kind": "cami",
       "lat": 41.6823921,
       "lon": 26.5647979,
-      "why": "II. Murad'ın kent merkezinin kuzeydoğusundaki tepede yaptırdığı 15. yüzyıl camisi; başlangıçta bir Mevlevi yapı topluluğunun parçasıydı. İç duvarlarındaki 15. yüzyıl çinileriyle bilinir.",
+      "hook": "Mihrabı çiniyle kaplıdır; ahşap minberi kafes işlemelidir.",
+      "priority": "vakit-varsa",
+      "why": "II. Murad'ın kent merkezinin kuzeydoğusundaki tepede yaptırdığı 15. yüzyıl camisi; başlangıçta bir Mevlevi yapı topluluğunun parçasıydı. İç duvarlarındaki 15. yüzyıl çinileriyle bilinir. 2022'de başlayan restorasyon Haziran 2024'te sürüyordu. Gitmeden bakılmalı.",
       "ids": {
         "osm": "way/281702066",
         "wikidata": "Q19897831"
@@ -92,9 +105,11 @@
         "Kültür ve Turizm Bakanlığı",
         "Wikipedia (en)",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "TDV İslâm Ansiklopedisi",
+        "Daily Sabah"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-26"
     },
     {
       "id": "22-ii-bayezid-kulliyesi-saglik-muzesi",
@@ -103,14 +118,18 @@
       "kind": "muze",
       "lat": 41.6863046,
       "lon": 26.5437758,
+      "hook": "Su, müzik ve renkle tedavi bölümleri ile ameliyat aletleri bir arada görülür.",
+      "priority": "mutlaka",
       "why": "II. Bayezid'in Tunca kıyısında 1484-1488'de yaptırdığı darüşşifalı külliye; darüşşifa bugün Trakya Üniversitesi'nin Sağlık Müzesi'dir ve hastaların su sesi ile müzikle tedavisini anlatır. 2016'dan beri UNESCO Dünya Mirası Geçici Listesi'nde.",
+      "duration": "1sa",
       "sources": [
         "UNESCO Dünya Mirası Merkezi",
         "Kültür ve Turizm Bakanlığı",
         "Wikipedia (en)",
         "Habertürk",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "enuygun"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -121,7 +140,9 @@
       "kind": "tarihi-alan",
       "lat": 41.6911916,
       "lon": 26.5551866,
-      "why": "Tunca'daki Sarayiçi adasında, II. Murad'ın başlatıp Fatih'in bitirdiği sarayın kalıntıları; 1877-78 savaşında büyük ölçüde yıkıldı. Ayakta kalan Adalet Kasrı'nın yanında Kırkpınar güreşleri yapılır. Sarayda ihya çalışması sürüyor. Gitmeden bakılmalı.",
+      "hook": "Kırkpınar güreşlerinin yapıldığı alanda, eski Osmanlı sarayından Adalet Kasrı ayaktadır.",
+      "priority": "vakit-varsa",
+      "why": "Tunca'daki Sarayiçi'nde, II. Murad'ın başlatıp Fatih'in bitirdiği sarayın çoğu 1877-78 savaşında yıkıldı. Ayakta kalan Adalet Kasrı'nın yanında Kırkpınar güreşleri yapılır. Saray yeniden yapılıyor; Aralık 2026'da hedef, 2027 sonunda ziyarete açılmasıydı. Gitmeden bakılmalı.",
       "fee": "ucretsiz",
       "ids": {
         "osm": "way/1077611352",
@@ -133,24 +154,29 @@
         "TRT Haber",
         "OpenStreetMap",
         "Wikidata",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Aydınlık",
+        "DHA"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-26"
     },
     {
       "id": "22-ali-pasa-carsisi",
       "name": "Ali Paşa Çarşısı",
       "district": "Merkez",
-      "kind": "tarihi-alan",
+      "kind": "carsi",
       "lat": 41.6755716,
       "lon": 26.5527538,
+      "hook": "Yöresel tatlar ve el sanatları için kentin alışveriş duraklarından biridir.",
+      "priority": "vakit-varsa",
       "why": "Sadrazam Semiz Ali Paşa için Mimar Sinan'ın yaptığı, 1569 dolaylarında bitirilen arasta; iki yanı dükkânlı, tonozlu uzun bir sokaktır. Bugün de el sanatları ve hediyelik satılan, işleyen bir çarşıdır.",
       "sources": [
         "TDV İslâm Ansiklopedisi",
         "TRT Haber",
         "Habertürk",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "CNN Türk"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -161,6 +187,8 @@
       "kind": "tarihi-alan",
       "lat": 41.6756255,
       "lon": 26.5555307,
+      "hook": "Bir bölümü otel olan tarihî handa kahve molası verilebilir.",
+      "priority": "vakit-varsa",
       "why": "Sadrazam Rüstem Paşa için Mimar Sinan'ın 1561'de tamamladığı avlulu han; Ali Paşa Çarşısı'nın birkaç yüz metre doğusundadır. Onarıldıktan sonra konaklama yeri olarak kullanılıyor.",
       "ids": {
         "osm": "relation/3378747",
@@ -170,7 +198,8 @@
         "TRT Haber",
         "Wikipedia (en)",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "enuygun"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -181,6 +210,8 @@
       "kind": "muze",
       "lat": 41.6779763,
       "lon": 26.5601215,
+      "hook": "Selimiye'nin bahçesinde olduğu için cami gezisine kolayca eklenir.",
+      "priority": "vakit-varsa",
       "why": "Selimiye Külliyesi'nin medreselerinden birinde bulunan Türk ve İslam eserleri müzesi; külliyedeki ilk müze 1925'te açıldı. Gitmeden bakılmalı.",
       "fee": "ucretli",
       "museumCard": true,
@@ -190,7 +221,8 @@
         "Hürriyet",
         "OpenStreetMap",
         "Wikidata",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Yeni Birlik Gazetesi"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -201,13 +233,16 @@
       "kind": "kilise",
       "lat": 41.6715837,
       "lon": 26.5516278,
+      "hook": "Sarı renkli binanın içinde vitraylar görülür; pazartesi günleri kapalıdır.",
+      "priority": "vakit-varsa",
       "why": "Kaleiçi'nde, 20. yüzyılın başında yapılan sinagog; topluluğun göçüyle 1980'lerde kullanılmaz oldu. Vakıflar'ın restorasyonundan sonra 26 Mart 2015'te yeniden açıldı. Ziyaret koşulları gitmeden bakılmalı.",
       "sources": [
         "Kültür ve Turizm Bakanlığı",
         "Wikipedia (en)",
         "Daily Sabah",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "enuygun"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -218,13 +253,17 @@
       "kind": "kilise",
       "lat": 41.68042778,
       "lon": 26.57023333,
-      "why": "1880'de yapılan Bulgar Ortodoks kilisesi. Kubbe onarımının ardından Mayıs 2019'da yeniden ayine açıldı. Ziyaret saatleri gitmeden bakılmalı.",
+      "hook": "19. yüzyıldan kalan yapının içinde renkli vitraylar vardır.",
+      "priority": "vakit-varsa",
+      "why": "1880'de yapılan Bulgar Ortodoks kilisesi. Kubbe onarımının ardından Mayıs 2019'da yeniden ayine açıldı. Mayıs 2026 tarihli bir habere göre ziyarete açıktı, ayinler ise durmuştu. Gitmeden bakılmalı.",
       "sources": [
         "Kültür ve Turizm Bakanlığı",
         "Daily Sabah",
-        "Wikidata"
+        "Wikidata",
+        "enuygun",
+        "Novinite"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-26"
     },
     {
       "id": "22-karaagac-lozan-aniti",
@@ -233,6 +272,8 @@
       "kind": "tarihi-alan",
       "lat": 41.6526224,
       "lon": 26.5200197,
+      "hook": "Anıtın üç sütunu Anadolu'yu, Trakya'yı ve Karaağaç'ı simgeler.",
+      "priority": "vakit-varsa",
       "why": "Meriç'in güney yakasındaki mahalle; eski Karaağaç garı bugün Trakya Üniversitesi Güzel Sanatlar Fakültesi binasıdır. Aynı yerleşkede Lozan Anıtı ve Millî Mücadele ve Lozan Müzesi bulunur; yerleşke ziyaretçilere açıktır.",
       "ids": {
         "osm": "node/1801477253",
@@ -243,7 +284,8 @@
         "Habertürk",
         "Haberler.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "enuygun"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -254,7 +296,9 @@
       "kind": "kopru",
       "lat": 41.6634103,
       "lon": 26.5521333,
-      "why": "Meriç üzerinden Karaağaç'a geçen taş köprü; Abdülmecid döneminde 1840'larda tamamlandı ve Mecidiye Köprüsü diye de anılır. Gün batımını izlemek için önerilen köprülerdendir. Gitmeden bakılmalı.",
+      "hook": "Taş ayaklarında on iki hayvanlı takvim ve sekiz köşeli yıldızlar aranabilir.",
+      "priority": "vakit-varsa",
+      "why": "Meriç üzerinden Karaağaç'a geçen taş köprü; Abdülmecid döneminde 1840'larda tamamlandı ve Mecidiye Köprüsü diye de anılır. Gün batımını izlemek için önerilen köprülerdendir. Nehir yükselince kapatılabilir; Şubat 2026'da iki gün kapalı kaldı.",
       "ids": {
         "osm": "way/170145203",
         "wikidata": "Q6015752"
@@ -264,9 +308,11 @@
         "Wikipedia (en)",
         "Habertürk",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "enuygun",
+        "DHA"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-26"
     },
     {
       "id": "22-uzunkopru",
@@ -275,6 +321,8 @@
       "kind": "kopru",
       "lat": 41.2760318,
       "lon": 26.6772633,
+      "hook": "1.266 metrelik uzunluğuyla dünyanın en uzun taş köprüsü sayılır.",
+      "priority": "vakit-varsa",
       "why": "Ergene üzerindeki, II. Murad döneminde 1440'larda tamamlanan taş köprü; 170'i aşkın kemeri var ve 2015'ten beri UNESCO Dünya Mirası Geçici Listesi'nde. 2021'de başlayan restorasyon 2025 başında sürüyordu; trafik durumu gitmeden bakılmalı.",
       "ids": {
         "osm": "way/27705333",
@@ -296,13 +344,16 @@
       "kind": "kale",
       "lat": 40.72415,
       "lon": 26.0806525,
+      "hook": "Saros'a bakan tepedeki surlardan manzara Meriç'e uzanır.",
+      "priority": "meraklisina",
       "why": "Antik Ainos'un yerindeki kale tepesi; içindeki, 12. yüzyıla tarihlenen ve Fatih döneminde camiye çevrilen Ayasofya, 1965 depreminden sonra yıkık kaldı. Restorasyonun ardından Aralık 2021'de yeniden ibadete açıldı.",
       "sources": [
         "Wikipedia (en)",
         "CNN Türk",
         "Kültür ve Turizm Bakanlığı",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "enuygun"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -313,6 +364,8 @@
       "kind": "doga",
       "lat": 40.7605575,
       "lon": 26.238945,
+      "hook": "Yürüyüş ve kamp yapılabilir; 200'den fazla su kuşu türü barınır.",
+      "priority": "meraklisina",
       "why": "Meriç deltasında, Enez ile İpsala arasında kalan göl ve sulak alan; 1991'den beri koruma altında, 2005'te millî park ilan edildi. Göç yolu üzerinde olduğundan kuş gözlemi için gidilir; kışın flamingo ve kuğular gelir.",
       "ids": {
         "osm": "way/126625397",
@@ -322,7 +375,8 @@
         "Küre Ansiklopedi",
         "Wikipedia (en)",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "enuygun"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -333,6 +387,8 @@
       "kind": "doga",
       "lat": 40.640277777,
       "lon": 26.455555555,
+      "hook": "Körfezde doğa yürüyüşü, bisiklet, kano ve kuş gözlemi de yapılır.",
+      "priority": "vakit-varsa",
       "why": "Saros Körfezi'nin Keşan kıyısındaki Erikli köyü ve plajı; Yayla, Mecidiye, Danişment ve Gökçetepe plajları da aynı kıyıdadır. Körfez berrak suyu ve dalış noktalarıyla anılır; yaz ve bayramlarda kalabalıklaşır. Gitmeden bakılmalı.",
       "sources": [
         "TRT Haber",
@@ -348,6 +404,8 @@
       "kind": "cami",
       "lat": 41.5497643,
       "lon": 26.8236268,
+      "hook": "Arastadan kalan dua kubbesi bugün de ayakta durur.",
+      "priority": "meraklisina",
       "why": "Sokullu Mehmed Paşa'nın oğlu Kasım Paşa adına yaptırılan, 1576-1577'de tamamlanan ve Mimar Sinan'a bağlanan külliye; bugün camisi, hamamın bir bölümü ve arastanın dua kubbesi ayakta.",
       "sources": [
         "Kültür ve Turizm Bakanlığı",
@@ -364,6 +422,8 @@
       "kind": "tarihi-alan",
       "lat": 41.9275,
       "lon": 26.7,
+      "hook": "Trakyalılara bağlanan taş mezarlar köy yollarının kenarından görülebilir.",
+      "priority": "meraklisina",
       "why": "Lalapaşa'da köy yollarının kenarında görülebilen, yaklaşık 3.000 yıllık ve Trakyalılara bağlanan taş mezarlar; en bilinenlerinden biri Doğanköy'dedir. Bir kısmı definecilerce tahrip edildi; yol ve yer bilgisi gitmeden bakılmalı.",
       "sources": [
         "Küre Ansiklopedi",
@@ -371,6 +431,87 @@
         "Wikidata"
       ],
       "verifiedOn": "2026-12-21"
+    },
+    {
+      "id": "22-edirne-muzesi",
+      "name": "Edirne Müzesi",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 41.678894,
+      "lon": 26.5607674,
+      "hook": "Enez'deki kazılardan gelen buluntular da burada sergilenir.",
+      "priority": "vakit-varsa",
+      "why": "Selimiye'nin doğusunda, 1971'de tamamlanan binadaki arkeoloji ve etnografya müzesi. Fosiller, lahitler, sikkeler, dolmen ve menhirler ile Edirne saraylarından gelen eşyalar bir aradadır; arkeolojik eserlerin bir bölümü bahçededir.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "node/2181137651",
+        "wikidata": "Q28220963"
+      },
+      "sources": [
+        "TDV İslâm Ansiklopedisi",
+        "Daily Sabah",
+        "Yeni Birlik Gazetesi",
+        "OpenStreetMap",
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "22-necmi-ige-evi",
+      "name": "Necmi İğe Evi Etnografya Müzesi",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 41.6808496,
+      "lon": 26.5619563,
+      "hook": "Bir Rumeli düğünü, kız isteme ve kına gelenekleriyle canlandırılır.",
+      "priority": "vakit-varsa",
+      "why": "18. yüzyıldan kalan konakta kurulu etnografya müzesi; yöredeki geleneksel Türk evlerinin en eskisi olarak tanıtılır. Rumeli düğünü etnografik eserler, bilgi panoları ve dijital videolarla anlatılır. Pazartesi günleri kapalıdır.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "way/1434310306",
+        "wikidata": "Q131859942"
+      },
+      "sources": [
+        "Kültür ve Turizm Bakanlığı",
+        "Yeni Birlik Gazetesi",
+        "Hürriyet",
+        "enuygun",
+        "OpenStreetMap",
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "22-hidirlik-tabya-balkan-tarihi-muzesi",
+      "name": "Hıdırlık Tabya Balkan Tarihi Müzesi",
+      "district": "Merkez",
+      "kind": "muze",
+      "lat": 41.6866098,
+      "lon": 26.5185086,
+      "hook": "Seyir terasından kentin panoramik görüntüsü izlenir.",
+      "priority": "vakit-varsa",
+      "why": "Balkan Savaşı'nda Edirne'yi savunan Şükrü Paşa'nın karargâhı olan tabyada kurulu müze; 2021 sonunda açıldı. Savaş günleri silikon heykeller, ses ve videoyla anlatılır; koğuş, topçu odaları ve hendekler görülür.",
+      "fee": "ucretli",
+      "museumCard": true,
+      "ids": {
+        "osm": "way/655487472",
+        "wikidata": "Q52786190"
+      },
+      "sources": [
+        "Kültür ve Turizm Bakanlığı",
+        "TRT Haber",
+        "Yeni Birlik Gazetesi",
+        "İstiklal",
+        "enuygun",
+        "OpenStreetMap",
+        "Wikidata",
+        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+      ],
+      "verifiedOn": "2026-12-26"
     }
   ],
   "foods": [
@@ -380,12 +521,23 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "İnce dilimlerin yanına kurutulup kızartılmış kırmızı biber gelir.",
+      "priority": "mutlaka",
       "description": "Zarı ve damarları alınan dana ciğeri çok ince dilimlenip una bulanır, kızgın ayçiçek yağında kısa sürede kızartılır; dışı çıtır, içi yumuşak olur. Yanında kızartılmış kuru Karaağaç biberi verilir. 2010'da tescillendi.",
+      "ingredients": [
+        "Dana karaciğeri",
+        "Un",
+        "Ayçiçek yağı"
+      ],
+      "whenEaten": "Kahvaltıda da yenebilir; sabah erken açılan bir ciğerci vardır.",
+      "howEaten": "İsteğe göre soğan, ayran ya da cacıkla yenir.",
+      "variants": "Merkezdeki bir ciğercide tava ciğerinin yanında yumuşak ciğer seçeneği de bulunur.",
       "registration": {
         "no": 128,
         "date": "2010-02-25",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Edirne merkezindeki ciğercilerde yenir; kimisi akşamüstü kapandığı için akşama bırakmamak iyi olur.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -400,15 +552,33 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Yapımı zahmetlidir; içinde İpsala pirinci, nane, maydanoz ve dereotu vardır.",
+      "priority": "vakit-varsa",
       "description": "Doğranmış kuzu ciğeri pirinç, soğan, kuş üzümü, dolmalık fıstık ve baharatla karıştırılır, kuzunun karın zarına sarılıp fırında kızarana dek pişirilir; sıcak yenir. Yapan usta azdır. 2022'de tescillendi.",
+      "ingredients": [
+        "Kuzu ciğeri ve gömleği",
+        "İpsala pirinci",
+        "Soğan, nane, dereotu, maydanoz",
+        "Kuş üzümü, dolmalık fıstık",
+        "Zeytinyağı, yumurta",
+        "Baharat, tuz"
+      ],
+      "origin": "Rumeli'den göçle Edirne'ye geldiği anlatılır.",
+      "whenEaten": "Kurban Bayramı sofralarında yer alır; eskiden özellikle Hıdırellez'de yapılırdı.",
+      "howEaten": "Sıcak servis edilir.",
       "registration": {
         "no": 1186,
         "date": "2022-08-03",
+        "holder": "Edirne Ticaret ve Sanayi Odası",
+        "area": "Edirne ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "2018 tarihli bir habere göre kentteki eski ustaların çalıştığı lokantalarda hemen her gün bulunur.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "TRT Haber"
+        "TRT Haber",
+        "enuygun",
+        "TGRT Haber"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -418,15 +588,29 @@
       "category": "peynir",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Kentten alınan yiyecek hediyeliklerinin başında gelir.",
+      "priority": "vakit-varsa",
       "description": "İlde toplanan inek, koyun ya da keçi sütünden, yalnızca maya ve tuzla yapılan beyaz peynir; salamura ve kuru tuzlamadan sonra en az 90 gün soğukta olgunlaşır. Dikdörtgen kalıplı, kremamsı dokuludur; kahvaltıların temelidir.",
+      "ingredients": [
+        "İnek, koyun ve keçi sütü",
+        "Maya",
+        "Tuz"
+      ],
+      "origin": "Tescil belgesi peyniri, Tunca, Meriç, Arda ve Ergene deltalarının bitki örtüsü ve suyuyla beslenen hayvanların sütüne bağlar.",
+      "whenEaten": "Kahvaltıda yenir.",
+      "variants": "İnek, koyun ve keçi sütü tek başına ya da karıştırılarak kullanılır.",
       "registration": {
         "no": 93,
         "date": "2007-10-23",
+        "holder": "Edirne Ticaret ve Sanayi Odası",
+        "area": "Edirne ili.",
         "group": "Peynirler"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "Habertürk"
+        "Habertürk",
+        "CNN Türk"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -436,12 +620,32 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Çay ve kahvenin yanında ikram edilir, kentten hediyelik olarak götürülür.",
+      "priority": "vakit-varsa",
       "description": "Kabuğu soyulup ince öğütülen badem şekerle yoğrulur, dinlendirildikten sonra silindir biçiminde kesilir; katkı maddesi kullanılmaz. Saray mutfağına dayandığı anlatılır; bedesten ve arasta dükkânlarında satılır. 2021'de tescillendi.",
+      "ingredients": [
+        "Badem",
+        "Şeker"
+      ],
+      "origin": "Osmanlı saray mutfağına bağlanır; geçmişinin 15. yüzyıla uzandığı anlatılır.",
+      "howEaten": "Taze tüketilmesi önerilir.",
       "registration": {
         "no": 656,
         "date": "2021-01-25",
         "group": "Çikolata, şekerleme ve türevi ürünler"
       },
+      "whereToBuy": [
+        {
+          "name": "Bedesten Çarşısı",
+          "kind": "carsi-pazar",
+          "district": "Merkez"
+        },
+        {
+          "name": "Arasta Çarşısı",
+          "kind": "carsi-pazar",
+          "district": "Merkez"
+        }
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -456,16 +660,31 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Tescil belgesi 39 çeşit baharat ve bileşen sayar; safran da bunlardan biridir.",
+      "priority": "vakit-varsa",
       "description": "Şeker şurubuna çırpılmış yumurta akı ve baharatlar katılarak yapılan beyaz helva; Osmanlı'da şifa için yenildiği anlatılır. Sade ya da süte karıştırılarak tüketilir. 2021'de tescillendi.",
+      "ingredients": [
+        "Şeker",
+        "Yumurta akı",
+        "Potasyum bitartarat",
+        "Tarçın, karanfil, zencefil",
+        "Safran, damla sakızı",
+        "Öteki baharat ve bitkiler"
+      ],
+      "origin": "Belgeye göre helva, II. Murad'a Edirne'ye geldiği gün sunulur ve ad koyması istenir. Osmanlı Edirne'sinde halka ücretsiz dağıtıldığı da yazılıdır.",
       "registration": {
         "no": 643,
         "date": "2021-01-06",
+        "holder": "Edirne Ticaret Borsası",
+        "area": "Edirne ili.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Edirne merkezinde badem ezmesiyle bilinen bir şekerci bu helvayı da satar; gitmeden sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "CNN Türk",
-        "Habertürk"
+        "Habertürk",
+        "Oggusto"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -475,12 +694,27 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Başlangıçta yalnızca pazar günlerine özgü bir lezzetti.",
+      "priority": "vakit-varsa",
       "description": "Yalnızca yöre sığırının kol, döş ve kaburga etinden, bayat ekmek, soğan ve baharatla iki kez çekilip elle şekillendirilen köfte; ızgarada sürekli çevrilerek pişirilir, koyun eti katılmaz. Eylül 2025'te tescillendi.",
+      "ingredients": [
+        "Dana kıyma",
+        "Bayat ekmek içi",
+        "Beyaz soğan",
+        "Kimyon, karabiber",
+        "Karbonat",
+        "Tuz"
+      ],
+      "origin": "Tescil belgesi geçmişini 1900'lerin başına dayandırır.",
+      "howEaten": "Sıcak servis edilir.",
       "registration": {
         "no": 1777,
         "date": "2025-09-22",
+        "holder": "Uzunköprü Ticaret ve Sanayi Odası",
+        "area": "Edirne ili Uzunköprü ilçesi.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Uzunköprü'deki köftecilerde aranır; 2017 tarihli bir habere göre biri 81 yıldır aynı dükkândaydı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Son Dakika"
@@ -493,22 +727,68 @@
       "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Yörede dededen toruna geçen bir çeltikçilik kültürünün ürünüdür.",
+      "priority": "vakit-varsa",
       "description": "Meriç kıyısındaki İpsala Ovası'nın tuzlu, alüvyonlu topraklarında yetişen, uzun, camsı ve mat taneli beyaz pirinç; pişince tanesi dağılmaz. 2016'da menşe adıyla tescillendi, 2025'te AB'de de koruma aldı.",
+      "howEaten": "Pilavı yapılır.",
+      "months": [
+        9
+      ],
       "registration": {
         "no": 196,
         "date": "2016-05-02",
+        "holder": "Keşan Ticaret ve Sanayi Odası",
+        "area": "İpsala ilçesinde, Enez sınırından Sarıcaali köyüne ve Gala Gölü'nden Koyuntepe köyünün altına kadar uzanan ova.",
         "group": "Diğer ürünler"
       },
+      "howToFind": "Ocak 2026'da Edirne Valisi, market raflarında kendi adıyla yer alacağını söyledi; ambalajında İpsala ve Edirne adı aranabilir.",
       "badges": [
         "ab-tescil"
       ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Gazete Vatan",
-        "Türk Patent ve Marka Kurumu"
+        "Türk Patent ve Marka Kurumu",
+        "Politikam"
       ],
       "verifiedOn": "2026-12-21"
     }
   ],
-  "venues": []
+  "venues": [],
+  "buys": [
+    {
+      "id": "22-edirne-mis-meyve-sabunu",
+      "name": "Edirne Mis Meyve Sabunu",
+      "kind": "el-sanati",
+      "hook": "Elle meyve biçimi verilen bu sabunun Osmanlı sarayına hediye sunulduğu anlatılır.",
+      "description": "Rendelenen sabun sıcak suyla hamur yapılır, esansla kokulandırılır, elle meyve biçimine sokulup boyanır ve cilalanır; gerçek meyveye benzer. Tescil belgesi geçmişini 1600'lü yıllara götürür. 2019'da tescillendi.",
+      "registration": {
+        "no": 452,
+        "date": "2019-09-09",
+        "holder": "Edirne Ticaret ve Sanayi Odası",
+        "area": "Edirne ili.",
+        "group": "Diğer ürünler"
+      },
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "enuygun",
+        "Habertürk"
+      ],
+      "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "22-aynali-supurge",
+      "name": "Aynalı süpürge",
+      "kind": "el-sanati",
+      "hook": "Genç kızların çeyizine konur, titizliğin ve becerinin işareti sayılırdı.",
+      "description": "Evde kullanılan çalı süpürgesinden ayrı olarak süs eşyası niyetine yapılır; minyatür boyları da vardır. Kasım 2026 haberinde bir usta, kentte 4-5 süpürge işletmesinin kaldığını söyler. Aynalı süpürgenin yapımı Devecihan Kültür Merkezi'nde sürüyordu.",
+      "sources": [
+        "DHA",
+        "Gazete Vatan",
+        "Habertürk",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-26"
+    }
+  ]
 }

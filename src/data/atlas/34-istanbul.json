@@ -1,8 +1,10 @@
 {
   "schemaVersion": 2,
   "province": 34,
-  "updatedOn": "2026-12-24",
-  "contentLevel": 1,
+  "updatedOn": "2026-12-26",
+  "contentLevel": 2,
+  "tagline": "Bizans ve Osmanlı anıtları, Boğaz kıyısı, simidi ve balık ekmeğiyle bilinir.",
+  "intro": "Bizans'tan Ayasofya, Yerebatan Sarnıcı ve kara surları, Osmanlı'dan Topkapı Sarayı, Süleymaniye ve Kapalıçarşı Fatih'tedir. Beyoğlu'nda Galata Kulesi'nin balkonu kente bakar. Boğaz kıyısında Dolmabahçe Sarayı, Rumeli ve Anadolu hisarları, Üsküdar açığında Kız Kulesi vardır. Sofrada simit, balık ekmek ve kışın boza öne çıkar. Silivri'den yoğurt, Çatalca'dan pirinç, Şile'den kestane balı ve dokuma bez gelir.",
   "whenToGo": "Hava mayıs başından ekim sonuna kadar gezmek için ılımandır.",
   "bestMonths": [
     5,
@@ -20,7 +22,9 @@
       "kind": "cami",
       "lat": 41.0085112,
       "lon": 28.9799976,
-      "why": "Justinianus döneminde 532-537'de Anthemios ile İsidoros'un tasarladığı kilise. 1453'te camiye çevrildi, 1934 kararıyla müze oldu, 2020'den beri yeniden camidir. Sultanahmet'teki Dünya Mirası alanının (1985) parçasıdır.",
+      "hook": "Galeri katında Bizans döneminden kalan mozaikler vardır.",
+      "priority": "mutlaka",
+      "why": "Justinianus döneminde 532-537'de Anthemios ile İsidoros'un tasarladığı kilise. 1453'te camiye çevrildi, 1934 kararıyla müze oldu, 2020'den beri yeniden camidir. Sultanahmet'teki Dünya Mirası alanının (1985) parçasıdır. Temmuz 2026'da onarım sürerken ibadete ve ziyarete açıktı.",
       "ids": {
         "osm": "way/109862851",
         "wikidata": "Q12506"
@@ -30,9 +34,12 @@
         "Wikipedia (en)",
         "Daily Sabah",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Türkiye Gazetesi",
+        "Gazete Oksijen",
+        "Milliyet"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-26"
     },
     {
       "id": "34-topkapi-sarayi",
@@ -41,6 +48,8 @@
       "kind": "muze",
       "lat": 41.01281,
       "lon": 28.9840154,
+      "hook": "Harem'in onarılan Cariyeler Taşlığı da gezilir; saray salı günleri kapalıdır.",
+      "priority": "mutlaka",
       "why": "Sarayburnu'nda Fatih Sultan Mehmed döneminde kurulan, 19. yüzyılın ortasında Dolmabahçe'ye taşınılana dek padişahların konutu olan saray; 1924'te müzeye dönüştü. Dört avlusunda Harem, mutfaklar, Hazine ve Kutsal Emanetler bölümleri vardır. Dünya Mirası alanındadır.",
       "ids": {
         "osm": "way/335415778",
@@ -53,7 +62,8 @@
         "goturkiye.com",
         "Türkgün",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Alomaliye"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -64,7 +74,9 @@
       "kind": "muze",
       "lat": 41.0116941,
       "lon": 28.9812131,
-      "why": "Gülhane'den çıkan yokuşun başındaki müze üç bölümden oluşur: klasik ana bina, Eski Şark Eserleri Müzesi ve Çinili Köşk. Ana bina 2021'de, Eski Şark Eserleri Müzesi daha sonra yenilenerek açıldı; Çinili Köşk'teki çini ve seramik salonları da yenilendi. Gitmeden bakılmalı.",
+      "hook": "Dört yıl kapalı kalan Eski Şark Eserleri Müzesi 2026'da yeniden açıldı.",
+      "priority": "mutlaka",
+      "why": "Gülhane'den çıkan yokuşun başındaki müze üç bölümden oluşur: klasik ana bina, Eski Şark Eserleri Müzesi ve Çinili Köşk. Ana bina 2021'de, Eski Şark Eserleri Müzesi 2026'da yenilenerek açıldı. Kuzey kanat, ek bina ve alt kattaki bir salon kapalıdır. Gitmeden bakılmalı.",
       "fee": "ucretli",
       "museumCard": true,
       "ids": {
@@ -77,9 +89,12 @@
         "Wikipedia (en)",
         "OpenStreetMap",
         "Wikidata",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "GZT",
+        "Euronews",
+        "Kültür Varlıkları ve Müzeler Genel Müdürlüğü (kapalı müzeler listesi)"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-26"
     },
     {
       "id": "34-sultanahmet-camii",
@@ -88,6 +103,8 @@
       "kind": "cami",
       "lat": 41.0054066,
       "lon": 28.9766495,
+      "hook": "Yıllar süren onarımı bitti; sabahın erken saatinde de kuyruk olabilir.",
+      "priority": "mutlaka",
       "why": "I. Ahmed'in Sedefkâr Mehmed Ağa'ya yaptırdığı, 1609'da başlanıp 1617'de tamamlanan altı minareli cami. İç mekânda 21.000'i aşkın çini kullanıldı. Külliyesinin türbesinde I. Ahmed yatar. Hipodrom'un kenarında, Dünya Mirası alanındadır.",
       "ids": {
         "osm": "relation/18055570",
@@ -98,7 +115,8 @@
         "Wikipedia (en)",
         "UNESCO Dünya Mirası Merkezi",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "NTV"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -109,6 +127,8 @@
       "kind": "tarihi-alan",
       "lat": 41.0065205,
       "lon": 28.9760528,
+      "hook": "Mısır'dan ve Delfi'den getirilen iki anıt aynı meydanda görülür.",
+      "priority": "mutlaka",
       "why": "Bizans döneminde araba yarışlarının yapıldığı hipodromun yerindeki meydan. Burada 4. yüzyılın sonunda I. Theodosius döneminde dikilen Mısır dikilitaşı, Delfi'den getirilen Yılanlı Sütun, Örme Dikilitaş ve II. Wilhelm'in armağanı Alman Çeşmesi durur. Dünya Mirası alanındadır.",
       "ids": {
         "osm": "way/25512790",
@@ -130,6 +150,8 @@
       "kind": "tarihi-alan",
       "lat": 41.0084795,
       "lon": 28.9783826,
+      "hook": "Yer altına inilir, tavanı taşıyan sütunların arasında gezilir.",
+      "priority": "vakit-varsa",
       "why": "Bizans imparatoru I. Justinianus döneminde yapılan yeraltı sarnıcı. Tavanını 336 sütun taşır; iki sütunun kaidesinde Medusa başı vardır.",
       "ids": {
         "osm": "node/11006008339",
@@ -151,6 +173,8 @@
       "kind": "muze",
       "lat": 41.0062801,
       "lon": 28.974915,
+      "hook": "Halı, el yazması ve seramikleri 16. yüzyıldan kalma bir sarayın içinde görülür.",
+      "priority": "vakit-varsa",
       "why": "Hipodrom'un batı kenarında 16. yüzyılda yapılan İbrahim Paşa Sarayı'ndaki müze. 1914'te Süleymaniye Külliyesi'nin imaretinde kuruldu, 1983'te bu binaya taşındı. Halı, el yazması, ahşap, maden, cam ve seramik eserleri ile Şam Evrakı koleksiyonu buradadır. Gitmeden bakılmalı.",
       "fee": "ucretli",
       "museumCard": true,
@@ -174,6 +198,8 @@
       "kind": "cami",
       "lat": 41.0027434,
       "lon": 28.9722007,
+      "hook": "Camiye çevrilmiş 6. yüzyıl Bizans kilisesi ile avludaki medrese birlikte görülür.",
+      "priority": "meraklisina",
       "why": "6. yüzyılın ilk yarısında Justinianus döneminde Azizler Sergios ve Bakkhos adına yapılan Bizans kilisesi. 16. yüzyılın başında Kapıağası Hüseyin Ağa camiye çevirdi; avlusunda medrese vardır. Dünya Mirası alanının parçasıdır.",
       "ids": {
         "osm": "way/303179753",
@@ -195,6 +221,8 @@
       "kind": "cami",
       "lat": 41.0048439,
       "lon": 28.9720415,
+      "hook": "Mimar Sinan'ın İznik çinileriyle bezeli bir yapısını görmek isteyenler içindir.",
+      "priority": "meraklisina",
       "why": "Kadırga'da Mimar Sinan'ın Sokollu Mehmed Paşa ve eşi İsmihan Sultan için yaptığı, 1570'lerin başında tamamlanan cami. Medresesi caminin avlusunu çevreler; iç mekânı İznik çinileriyle bezelidir. Dünya Mirası alanındadır.",
       "sources": [
         "TDV İslâm Ansiklopedisi",
@@ -209,15 +237,18 @@
       "id": "34-kapalicarsi",
       "name": "Kapalıçarşı",
       "district": "Fatih",
-      "kind": "tarihi-alan",
+      "kind": "carsi",
       "lat": 41.0109671,
       "lon": 28.9682528,
+      "hook": "Rehberli çatı turunda Nuruosmaniye ve Beyazıt camilerinin manzarası izlenir.",
+      "priority": "mutlaka",
       "why": "Beyazıt'ta 15. yüzyılda İç (Cevahir) Bedesten ile Sandal Bedesteni'nin çevresinde gelişen kapalı çarşı. İki bedesteni saran üstü örtülü 61 sokak ve aralarındaki hanlar çarşının bugünkü dokusunu oluşturur.",
       "sources": [
         "Wikipedia (en)",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "CNN Türk"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -225,9 +256,11 @@
       "id": "34-misir-carsisi",
       "name": "Mısır Çarşısı",
       "district": "Fatih",
-      "kind": "tarihi-alan",
+      "kind": "carsi",
       "lat": 41.0164632,
       "lon": 28.9710981,
+      "hook": "Haftanın yedi günü çalışır; Antep ve Siirt fıstığı ile yöresel ürünler satılır.",
+      "priority": "mutlaka",
       "why": "Eminönü'nde Yeni Cami Külliyesi'nin arastası olarak Hatice Turhan Sultan döneminde yapılan kapalı çarşı. Valide Çarşısı ve Yeni Çarşı adlarıyla da anıldı; 18. yüzyılın ortasından sonra Mısır Çarşısı adıyla tanındı.",
       "ids": {
         "osm": "way/24234971",
@@ -238,7 +271,8 @@
         "Wikipedia (en)",
         "goturkiye.com",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "CNN Türk"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -249,13 +283,16 @@
       "kind": "cami",
       "lat": 41.0169497,
       "lon": 28.9720803,
+      "hook": "2016'da başlayan onarımı tamamlanınca Ocak 2023'te yeniden ibadete açıldı.",
+      "priority": "vakit-varsa",
       "why": "Safiye Sultan'ın 1590'ların sonunda başlattığı, III. Mehmed'in ölümüyle yarım kalan cami. 1660 yangınından sonra Hatice Turhan Sultan yapımı yeniden başlattı; cami 1665'te ibadete açıldı. Külliyede hünkâr kasrı ve türbe de bulunur.",
       "sources": [
         "TDV İslâm Ansiklopedisi",
         "Wikipedia (en)",
         "UNESCO Dünya Mirası Merkezi",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Türkiye Gazetesi"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -266,6 +303,8 @@
       "kind": "cami",
       "lat": 41.0176797,
       "lon": 28.9687178,
+      "hook": "Namaz saatleri dışında gezilir; çinilerinde lale, karanfil ve sümbül öne çıkar.",
+      "priority": "vakit-varsa",
       "why": "Mimar Sinan'ın sadrazam Rüstem Paşa için Haliç kıyısındaki çarşı bölgesinde, dükkânların üstüne oturan bir kat olarak yaptığı cami; iç duvarları ve son cemaat yeri İznik çinileriyle kaplıdır.",
       "ids": {
         "osm": "way/175518494",
@@ -276,7 +315,8 @@
         "Vakıflar Genel Müdürlüğü",
         "Wikipedia (en)",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "İstiklal"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -287,6 +327,8 @@
       "kind": "cami",
       "lat": 41.0162403,
       "lon": 28.9638245,
+      "hook": "Kubbesine yerleştirilen küplerin sesi yumuşattığı, yankıyı önlediği anlatılır.",
+      "priority": "mutlaka",
       "why": "Kanuni Sultan Süleyman'ın Mimar Sinan'a yaptırdığı külliye; temeli 1550'de atılan dört minareli cami 1557'de ibadete açıldı. Külliye medreseler, darüşşifa, imaret ve hamamla birlikte kuruldu. Kanuni, Hürrem Sultan ve Mimar Sinan'ın türbeleri buradadır. Dünya Mirası alanıdır.",
       "ids": {
         "osm": "relation/1564032",
@@ -296,7 +338,8 @@
         "TDV İslâm Ansiklopedisi",
         "UNESCO Dünya Mirası Merkezi",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Hürriyet Daily News"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -307,15 +350,18 @@
       "kind": "cami",
       "lat": 41.0138822,
       "lon": 28.9570828,
-      "why": "Kanuni'nin 1543'te ölen oğlu Şehzade Mehmed'in anısına Mimar Sinan'ın yaptığı ilk büyük sultan külliyesi; cami 1548'de ibadete açıldı. Bahçesindeki türbeler arasında Şehzade Mehmed'in ve Rüstem Paşa'nın türbeleri vardır. Dünya Mirası alanındadır.",
+      "hook": "Mimar Sinan'ın, Süleymaniye'den önce ibadete açılan camisini görmek için gidilir.",
+      "priority": "vakit-varsa",
+      "why": "Kanuni'nin 1543'te ölen oğlu Şehzade Mehmed'in anısına Mimar Sinan'ın yaptığı ilk büyük sultan külliyesi; cami 1548'de ibadete açıldı. Bahçesinde Şehzade Mehmed'in ve Rüstem Paşa'nın türbeleri vardır; Rüstem Paşa'nınki ziyarete kapalı görünür. Dünya Mirası alanındadır.",
       "sources": [
         "TDV İslâm Ansiklopedisi",
         "Wikipedia (en)",
         "UNESCO Dünya Mirası Merkezi",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Kültür Varlıkları ve Müzeler Genel Müdürlüğü (kapalı müzeler listesi)"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-26"
     },
     {
       "id": "34-bozdogan-kemeri",
@@ -324,12 +370,15 @@
       "kind": "tarihi-alan",
       "lat": 41.0161583,
       "lon": 28.9551665,
+      "hook": "Yaklaşık 921 metrelik bölümü ayaktadır; en yüksek noktası 29 metredir.",
+      "priority": "vakit-varsa",
       "why": "Roma imparatoru Valens'in adıyla anılan, Bizans döneminde kente su taşıyan su kemeri. Kemerlerinin altından Atatürk Bulvarı geçer. Dünya Mirası alanının yapılarındandır.",
       "sources": [
         "UNESCO Dünya Mirası Merkezi",
         "Wikipedia (en)",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "GZT"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -340,13 +389,16 @@
       "kind": "cami",
       "lat": 41.0197018,
       "lon": 28.957177,
+      "hook": "Bizans ve Osmanlı yapıları camide ve çevresinde bir arada görülür.",
+      "priority": "meraklisina",
       "why": "12. yüzyılda II. Ioannes Komnenos döneminde kurulan Pantokrator Manastırı'nın bitişik üç kilisesinden oluşan yapı. Fetihten sonra medrese ve cami oldu, adını müderris Molla Zeyrek'ten aldı. Uzun süren restorasyonu 2019'da tamamlandı. Dünya Mirası alanındadır. Gitmeden bakılmalı.",
       "sources": [
         "TDV İslâm Ansiklopedisi",
         "UNESCO Dünya Mirası Merkezi",
         "DHA",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Türkiye Gazetesi"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -357,6 +409,8 @@
       "kind": "cami",
       "lat": 41.0197482,
       "lon": 28.9497619,
+      "hook": "Fatih Sultan Mehmed'in türbesi ile Sahn-ı Seman medreselerini görmek için gidilir.",
+      "priority": "vakit-varsa",
       "why": "Havariler Kilisesi'nin yerinde Atik Sinan'ın 1463-1470'te yaptığı ilk cami 1766 depreminde yıkıldı; bugünkü cami III. Mustafa döneminde 1767-1771'de yeniden yapıldı. Hazirede Fatih Sultan Mehmed'in türbesi, iki yanında Sahn-ı Seman medreseleri bulunur.",
       "ids": {
         "osm": "relation/1661399",
@@ -377,12 +431,15 @@
       "kind": "kilise",
       "lat": 41.0291208,
       "lon": 28.9518948,
+      "hook": "Ocak 2026'da buradaki ayinin ardından Haliç kıyısında haç çıkarma töreni yapıldı.",
+      "priority": "vakit-varsa",
       "why": "Fener'de, Fener Rum Ortodoks Patrikhanesi'nin 1600'lerin başından beri merkezi olan Aya Yorgi Kilisesi ve çevresindeki patrikhane yapıları. Kilise yüzyıllar içinde birçok kez onarılıp yenilendi.",
       "sources": [
         "TDV İslâm Ansiklopedisi",
         "Wikipedia (en)",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Bianet"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -393,12 +450,15 @@
       "kind": "kilise",
       "lat": 41.0317775,
       "lon": 28.949686,
+      "hook": "Viyana'da dökülen demir parçaları Tuna ve Karadeniz üzerinden getirildi.",
+      "priority": "meraklisina",
       "why": "Balat'ta Haliç kıyısındaki Bulgar Ortodoks kilisesi. Yanan ahşap kilisenin yerine 1890'larda demir parçaların yerinde birleştirilmesiyle kuruldu. Uzun bir restorasyonun ardından 2018'de yeniden açıldı.",
       "sources": [
         "Bianet",
         "Halk TV",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Yeni Birlik Gazetesi"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -409,6 +469,8 @@
       "kind": "cami",
       "lat": 41.0312131,
       "lon": 28.9390393,
+      "hook": "Cuma günleri yalnızca ibadete açıktır; mozaik ve freskler için başka gün gidilir.",
+      "priority": "vakit-varsa",
       "why": "Edirnekapı'da, Khora Manastırı'nın Bizans kilisesi; 14. yüzyılın başında Theodoros Metokhites'in yaptırdığı mozaik ve fresklerle bilinir. II. Bayezid döneminde cami, 20. yüzyılda müze oldu; 6 Mayıs 2024'te yeniden cami olarak açıldı. Dünya Mirası alanındadır. Gitmeden bakılmalı.",
       "ids": {
         "osm": "relation/7614527",
@@ -420,7 +482,9 @@
         "UNESCO Dünya Mirası Merkezi",
         "CNN Türk",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Haber7",
+        "Advantour"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -431,13 +495,16 @@
       "kind": "kale",
       "lat": 41.0142069,
       "lon": 28.9312722,
+      "hook": "Belgradkapı'da ziyaretçi merkezi vardır; surların onarımı aşama aşama sürer.",
+      "priority": "vakit-varsa",
       "why": "5. yüzyılın başında II. Theodosius döneminde yarımadayı kara yönünden kapatmak için yapılan surlar; 447 depreminden sonra dış sur ve hendekle güçlendirildi. Altın Kapı, Edirnekapı ve Topkapı gibi kapıları vardır. Dünya Mirası alanının dört bölümünden biridir.",
       "sources": [
         "UNESCO Dünya Mirası Merkezi",
         "Wikipedia (en)",
         "İstanbul İl Kültür ve Turizm Müdürlüğü",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "İstanbul Büyükşehir Belediyesi"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -448,14 +515,17 @@
       "kind": "kale",
       "lat": 40.9930397,
       "lon": 28.9232092,
-      "why": "Fetihten sonra Fatih Sultan Mehmed'in kara surlarına üç kule ekleyerek Bizans'ın Altın Kapı'sını da içine alacak biçimde kurdurduğu yedi kuleli hisar. Bir dönem hazine, sonra zindan olarak kullanıldı; II. Osman burada öldürüldü. Restorasyon sürüyor. Gitmeden bakılmalı.",
+      "hook": "Açık bir restorasyon şantiyesi olarak gezilir.",
+      "priority": "vakit-varsa",
+      "why": "Fetihten sonra Fatih Sultan Mehmed'in kara surlarına üç kule ekleyerek Bizans'ın Altın Kapı'sını da içine alacak biçimde kurdurduğu yedi kuleli hisar. Hazine, sonra zindan oldu; II. Osman burada öldürüldü. Ağustos 2026'da onarım sürerken açıktı. Gitmeden bakılmalı.",
       "sources": [
         "Sabah",
         "Wikipedia (en)",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "TRT Haber"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-26"
     },
     {
       "id": "34-galata-kulesi",
@@ -464,6 +534,8 @@
       "kind": "kule",
       "lat": 41.02563,
       "lon": 28.97421,
+      "hook": "Kente yüksekten bakmak için çıkılır; 2025'te 951 bin 338 kişi gezdi.",
+      "priority": "mutlaka",
       "why": "Cenevizlilerin 1348'de yaptığı taş kule; Osmanlı döneminde bir süre zindan, 18. yüzyıldan başlayarak yangın gözetleme yeri oldu. Külahı 19. yüzyılda yıkıldı, bugünkü külah 1960'lardaki onarımla yapıldı. Müze olarak gezilir; üst kattaki seyir balkonu kenti çepeçevre görür.",
       "fee": "ucretli",
       "museumCard": true,
@@ -477,7 +549,8 @@
         "CNN Türk",
         "OpenStreetMap",
         "Wikidata",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "TGRT Haber"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -488,6 +561,8 @@
       "kind": "muze",
       "lat": 41.02801,
       "lon": 28.97511,
+      "hook": "Farklı dönemlerin Mevlevî eşyaları ve müzik aletleri burada görülür.",
+      "priority": "vakit-varsa",
       "why": "1491'de kurulan, Galip Dede Tekkesi diye de anılan Mevlevî tekkesi; şair Şeyh Galib türbesinde yatar. Yapı 1975'te Divan Edebiyatı Müzesi olarak açıldı, 2011'den beri Galata Mevlevihanesi Müzesi adıyla gezilir. Bazı bölümleri onarımda. Gitmeden bakılmalı.",
       "fee": "ucretli",
       "museumCard": true,
@@ -500,7 +575,8 @@
         "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)",
         "OpenStreetMap",
         "Wikidata",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Timeturk"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -511,6 +587,8 @@
       "kind": "tarihi-alan",
       "lat": 41.0378235,
       "lon": 28.985615,
+      "hook": "Caddenin girişinde gelenleri kırmızı nostaljik tramvay karşılar.",
+      "priority": "mutlaka",
       "why": "Taksim Meydanı'ndan Tünel'e uzanan, eski adı Grande Rue de Péra olan yaya caddesi; Çiçek Pasajı gibi pasajlar caddeye açılır, iki uç arasındaki nostaljik tramvay hattı 1990'da yeniden açıldı. Meydandaki Cumhuriyet Anıtı'nı Pietro Canonica yaptı; anıt 1928'de açıldı.",
       "ids": {
         "osm": "relation/4473230",
@@ -523,7 +601,8 @@
         "goturkiye.com",
         "İstanbul Büyükşehir Belediyesi",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Timeturk"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -534,6 +613,8 @@
       "kind": "muze",
       "lat": 41.03181,
       "lon": 28.97519,
+      "hook": "Süreli sergilere de yer verilir; 2026'da ressam Halil Paşa'ya bir sergi ayrıldı.",
+      "priority": "vakit-varsa",
       "why": "Tepebaşı'nda, 1893'te Achille Manoussos'un tasarladığı eski Bristol Oteli binasında 2005'te açılan özel müze. Kalıcı koleksiyonları Oryantalist resimler, Anadolu ağırlık ve ölçü aletleri ile Kütahya çini ve seramikleridir; Osman Hamdi Bey'in Kaplumbağa Terbiyecisi de buradadır.",
       "ids": {
         "osm": "way/112676117",
@@ -543,7 +624,8 @@
         "Wikipedia (en)",
         "Küre Ansiklopedi",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Euronews"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -554,6 +636,8 @@
       "kind": "muze",
       "lat": 41.02591,
       "lon": 28.98281,
+      "hook": "Sergilerin yanında müzenin kendi sinemasında film gösterimleri de yapılır.",
+      "priority": "vakit-varsa",
       "why": "Karaköy ile Tophane arasındaki kıyıda, Renzo Piano'nun tasarladığı ve 2023'te açılan binadaki modern ve çağdaş sanat müzesi. Koleksiyonunda Türkiye'den ve dünyadan sanatçıların resim, heykel, fotoğraf ve video eserleri bulunur.",
       "ids": {
         "osm": "node/5640069827",
@@ -563,7 +647,8 @@
         "Wikipedia (en)",
         "Habertürk",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Diken"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -574,12 +659,15 @@
       "kind": "cami",
       "lat": 41.02642,
       "lon": 28.98095,
+      "hook": "Mimar Sinan'ın camiyi denizi doldurarak kurduğu anlatılır.",
+      "priority": "vakit-varsa",
       "why": "Kaptan-ı derya Kılıç Ali Paşa'nın Tophane'de Mimar Sinan'a yaptırdığı külliye; cami kitabesine göre 988 (1580-81) yılında bitti, hamam 1583'te tamamlandı. Cami, medrese, hamam, sekizgen planlı türbe ve hazire ayaktadır.",
       "sources": [
         "TDV İslâm Ansiklopedisi",
         "Archnet",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Haber7"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -590,6 +678,8 @@
       "kind": "muze",
       "lat": 41.04227,
       "lon": 28.94926,
+      "hook": "Eski bir tersanede otomobilden uçağa taşıtların tarihi izlenir.",
+      "priority": "vakit-varsa",
       "why": "Haliç kıyısında Hasköy'de, 18. yüzyıldan kalan ve Osmanlı donanmasına hizmet eden Lengerhane ile 1861'de Şirket-i Hayriye'nin kurduğu tersanede yer alan özel müze. 1994'te açılan müzede ulaşım, sanayi ve iletişim tarihine ait otomobil, lokomotif, tekne ve uçaklar sergilenir.",
       "sources": [
         "Wikipedia (en)",
@@ -607,6 +697,8 @@
       "kind": "muze",
       "lat": 41.03878,
       "lon": 28.99952,
+      "hook": "Atatürk'ün öldüğü saray 10 Kasım'da, kapalı güne denk gelse bile ziyarete açık tutulur.",
+      "priority": "mutlaka",
       "why": "Abdülmecid döneminde Boğaz kıyısında 1843'te yapımına başlanan, 1850'lerde tamamlanan saray; Selamlık (Mabeyn), Muayede Salonu ve Harem bölümlerinden oluşur. Atatürk 10 Kasım 1938'de bu sarayda öldü. Sarayın önünde Dolmabahçe Saat Kulesi ve Dolmabahçe Camii bulunur.",
       "ids": {
         "osm": "way/175516451"
@@ -616,7 +708,9 @@
         "TRT Haber",
         "NTV",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Alomaliye",
+        "Millî Saraylar Başkanlığı"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -627,6 +721,8 @@
       "kind": "muze",
       "lat": 41.0410687,
       "lon": 29.0056763,
+      "hook": "Bir kadırga ile saltanat kayıkları aynı tarihî tekneler koleksiyonunda görülür.",
+      "priority": "vakit-varsa",
       "why": "Beşiktaş iskelesi yakınında, Deniz Kuvvetleri'ne bağlı askerî müze; 1897'de kuruldu, 2013'te bugünkü sergi binasında yeniden açıldı. Sergilenenler arasında saltanat kayıkları, Osmanlı döneminden kalan özgün bir kadırga, gemi maketleri ve tablolar vardır.",
       "ids": {
         "osm": "way/498861869",
@@ -638,7 +734,8 @@
         "Milli Gazete",
         "CNN Türk",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Türkiye Müzeleri (Kültür ve Turizm Bakanlığı)"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -649,6 +746,8 @@
       "kind": "muze",
       "lat": 41.05071,
       "lon": 29.0117,
+      "hook": "II. Abdülhamid'in yaşadığı saray, uzun bir onarımın ardından yeniden gezilir.",
+      "priority": "vakit-varsa",
       "why": "Yıldız sırtlarındaki köşkler topluluğu; ilk köşkü III. Selim döneminde yapıldı, saray II. Abdülhamid döneminde genişledi ve onun yaşadığı yer oldu. Uzun bir onarımdan sonra 2024'te açıldı; Büyük Mabeyn Köşkü, Çit Kasrı ve Has Bahçe açılan bölümlerdendi. Gitmeden bakılmalı.",
       "ids": {
         "osm": "node/4477143891",
@@ -669,6 +768,8 @@
       "kind": "muze",
       "lat": 41.05073,
       "lon": 29.0012,
+      "hook": "Bahçesi yazın daha geç kapanabilir; 2026'da cuma, cumartesi ve pazar 19.30'a dek açıktı.",
+      "priority": "vakit-varsa",
       "why": "Beşiktaş'ta Ihlamur vadisinde, Abdülmecid döneminde yapılan iki köşklü kasır: törenler için Merasim Köşkü ve maiyet için Maiyet Köşkü. Bahçesiyle birlikte Millî Saraylar'a bağlı müze olarak gezilir.",
       "ids": {
         "osm": "way/312484207",
@@ -679,7 +780,8 @@
         "TRT Haber",
         "NTV",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "GZT"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -690,6 +792,8 @@
       "kind": "cami",
       "lat": 41.04731,
       "lon": 29.02679,
+      "hook": "İçindeki dört halife adlarını Sultan Abdülmecid'in kendisi yazdı.",
+      "priority": "vakit-varsa",
       "why": "Resmî adı Büyük Mecidiye Camii olan, Abdülmecid'in Ortaköy iskelesinin yanında yaptırdığı ve mimarı Nikoğos Balyan olan cami 1850'lerin ortasında tamamlandı. Barok süslemeli taş cephesi ve iki ince minaresi vardır; minareler 1894 depreminden sonra yivsiz olarak yeniden yapıldı.",
       "ids": {
         "osm": "way/498861735",
@@ -710,7 +814,9 @@
       "kind": "kale",
       "lat": 41.08492,
       "lon": 29.05609,
-      "why": "II. Mehmed'in İstanbul'un fethinden önce, 1452'de Boğaz'ın dar bir yerinde birkaç ayda yaptırdığı, Boğazkesen adıyla da anılan hisar; üç büyük kulesi vardır. Restorasyon sürüyor. Gitmeden bakılmalı.",
+      "hook": "Fetihten önce birkaç ayda yükseldi; onarım nedeniyle Eylül 2026'da ziyarete kapalıydı.",
+      "priority": "vakit-varsa",
+      "why": "II. Mehmed'in İstanbul'un fethinden önce, 1452'de Boğaz'ın dar bir yerinde birkaç ayda yaptırdığı, Boğazkesen adıyla da anılan hisar; üç büyük kulesi vardır. Eylül 2026 haberleri onarım yüzünden yıllardır kapalı olduğunu yazar. Gitmeden bakılmalı.",
       "fee": "ucretli",
       "museumCard": true,
       "ids": {
@@ -723,17 +829,21 @@
         "Memurlar.net",
         "OpenStreetMap",
         "Wikidata",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Aksiyon",
+        "Ensonhaber"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-26"
     },
     {
       "id": "34-emirgan-korusu",
       "name": "Emirgan Korusu",
       "district": "Sarıyer",
-      "kind": "doga",
+      "kind": "park",
       "lat": 41.10833,
       "lon": 29.0525,
+      "hook": "Laleler için nisanda gidilir; 2026'nın en yoğun günleri 10-20 Nisan olarak verildi.",
+      "priority": "vakit-varsa",
       "why": "Emirgan'da Boğaz'a bakan yamaçta, yüksek duvarlarla çevrili geniş tarihî koru. Her nisan İstanbul Lale Festivali'nin başlıca alanı olur ve lale tarhlarıyla dolar.",
       "sources": [
         "Wikipedia (en)",
@@ -749,6 +859,8 @@
       "kind": "muze",
       "lat": 41.10602,
       "lon": 29.05563,
+      "hook": "Osman Hamdi Bey'den Fikret Mualla'ya uzanan resim seçkisi yenilendi.",
+      "priority": "vakit-varsa",
       "why": "Emirgan'da, adını bahçe kapısındaki bronz at heykelinden alan Atlı Köşk'teki özel müze. Kalıcı sergileri Osmanlı kitap sanatları ve hat, dekoratif eserler ile Sakıp Sabancı'nın 1970'lerde başlattığı, Osmanlı'nın son döneminden erken Cumhuriyet'e uzanan resim koleksiyonudur.",
       "ids": {
         "osm": "node/554083364",
@@ -769,6 +881,8 @@
       "kind": "muze",
       "lat": 41.16301,
       "lon": 29.04816,
+      "hook": "Koleksiyon 21 bini aşkın eserden oluşur.",
+      "priority": "meraklisina",
       "why": "Büyükdere'de, Vehbi Koç Vakfı'nın 1980'de açtığı özel müze; Azaryan Yalısı ile yanındaki Sevgi Gönül binasında yer alır. Koleksiyonu Neolitik dönemden Roma ve Bizans'a uzanan Anadolu arkeolojisi ile Osmanlı dönemi giysi, işleme ve gündelik yaşam eşyalarını kapsar.",
       "ids": {
         "osm": "way/1112132469",
@@ -789,6 +903,8 @@
       "kind": "tarihi-alan",
       "lat": 41.19115,
       "lon": 28.98796,
+      "hook": "Kente su biriktiren 18. ve 19. yüzyıl yapıları bir ormanın içinde durur.",
+      "priority": "meraklisina",
       "why": "Sarıyer ve Eyüpsultan'a yayılan Belgrad Ormanı'nda kente su biriktiren Osmanlı bentleri; Bahçeköy yakınında Topuzlu (1750), Valide (1796) ve Yeni (II. Mahmud, 1839) bentleri ormanın içindedir. Orman adını 1521'den sonra buraya yerleştirilen Belgradlıların köyünden alır.",
       "sources": [
         "Wikipedia (en)",
@@ -805,6 +921,8 @@
       "kind": "cami",
       "lat": 41.04801,
       "lon": 28.93374,
+      "hook": "Türbenin içindeki ve dışındaki çinilerin çoğu 16. yüzyıl İznik işidir.",
+      "priority": "vakit-varsa",
       "why": "II. Mehmed'in fetihten sonra, 1450'lerin sonunda Ebû Eyyûb el-Ensârî'ye ait kabul edilen kabrin yanında kurdurduğu külliyenin camisi. Harap olan ilk cami 1798'de yıkıldı, yerine III. Selim döneminde yapılan bugünkü cami 1800'de tamamlandı. Türbe caminin yanındadır.",
       "ids": {
         "osm": "way/261821356",
@@ -814,7 +932,8 @@
         "TDV İslâm Ansiklopedisi",
         "Wikipedia (en)",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Daily Sabah"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -825,11 +944,14 @@
       "kind": "seyir",
       "lat": 41.05417,
       "lon": 28.93583,
+      "hook": "Haliç manzarasına teleferikle de çıkılır; sert rüzgârda seferler durabilir.",
+      "priority": "vakit-varsa",
       "why": "Eyüp mezarlıkları arasından çıkılan, Haliç'i ve Tarihî Yarımada'yı yukarıdan gören tepe; Fransız yazar Pierre Loti'nin adını taşır. Eyüp'ten yokuşu yürüyerek ya da teleferikle çıkılır.",
       "sources": [
         "goturkiye.com",
         "Haber7",
-        "Wikidata"
+        "Wikidata",
+        "Politikam"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -840,7 +962,9 @@
       "kind": "muze",
       "lat": 40.97266,
       "lon": 28.7825,
-      "why": "Florya kıyısında denize çakılmış demir ayaklar üzerine kurulu, Seyfi Arkan'ın tasarladığı köşk 1930'ların ortasında yapıldı; kıyıya iskeleyle bağlanır. Atatürk son yıllarında burayı yaz aylarında çalışma yeri olarak kullandı. Köşk 1993'te müze olarak açıldı. Gitmeden bakılmalı.",
+      "hook": "Kıyıya 80 metrelik bir köprüyle bağlanan yapı yaklaşık 43 günde bitirildi.",
+      "priority": "meraklisina",
+      "why": "Florya kıyısında denize çakılmış demir ayaklar üzerine kurulu, Seyfi Arkan'ın tasarladığı köşk 1930'ların ortasında yapıldı. Atatürk son yıllarında burayı yazları çalışma yeri olarak kullandı. 1993'te müze oldu; Aralık 2025'te onarımı sürüyordu. Gitmeden bakılmalı.",
       "ids": {
         "osm": "way/1115171156",
         "wikidata": "Q5461957"
@@ -850,9 +974,10 @@
         "Küre Ansiklopedi",
         "Hürriyet Daily News",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Cumhuriyet"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-26"
     },
     {
       "id": "34-istanbul-havacilik-muzesi",
@@ -861,6 +986,8 @@
       "kind": "muze",
       "lat": 40.9642,
       "lon": 28.82551,
+      "hook": "C-160D uçağında Kıbrıs Barış Harekâtı üzerine bir belgesel izlenir.",
+      "priority": "meraklisina",
       "why": "Yeşilköy'deki askerî havacılık müzesi; emekli savaş uçakları ve helikopterler geniş bir açık alanda, havacılık tarihine ait eşyalar kapalı salonlarda sergilenir. Yenilenen bölümleriyle Şubat 2026'da yeniden açıldı.",
       "ids": {
         "osm": "way/1508373585",
@@ -881,6 +1008,8 @@
       "kind": "cami",
       "lat": 41.01583,
       "lon": 28.92025,
+      "hook": "Türbesi ve çilehanesi özellikle ramazanda ve kandillerde kalabalık olur.",
+      "priority": "vakit-varsa",
       "why": "Surların dışında, Mevlanakapı'nın karşısında, Sünbülî şeyhi Merkez Efendi'nin 1514'te kurduğu tekkenin külliyesi. Bugün cami olan tevhidhane, Merkez Efendi'nin türbesi, Bizans dönemi bir ayazmanın içine yapıldığı düşünülen çilehane ve avludaki dilek kuyusu ziyaret edilir.",
       "sources": [
         "TDV İslâm Ansiklopedisi",
@@ -897,13 +1026,16 @@
       "kind": "kopru",
       "lat": 41.02181,
       "lon": 28.57056,
-      "why": "Büyükçekmece'de Kanuni döneminde yapımına başlanıp 1560'ların sonunda tamamlanan, Mimar Sinan'ın taş köprüsü. Üç küçük adacıkla dört bölüme ayrılan köprüde 28 kemer vardır.",
+      "hook": "Mimar Sinan'ın bir eserindeki bilinen tek imzası buradadır; yazı sonradan yenilendi.",
+      "priority": "vakit-varsa",
+      "why": "Büyükçekmece'de Kanuni döneminde yapımına başlanıp 1560'ların sonunda tamamlanan, Mimar Sinan'ın taş köprüsü. Üç küçük adacıkla dört bölüme ayrılan köprüde 28 kemer vardır. 2022'de kemer taşlarında çatlak saptandı, onarım hazırlığı duyuruldu. Gitmeden bakılmalı.",
       "sources": [
         "TDV İslâm Ansiklopedisi",
         "Wikipedia (en)",
-        "Wikidata"
+        "Wikidata",
+        "DHA"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-26"
     },
     {
       "id": "34-silivri-piri-mehmed-pasa-camii",
@@ -912,6 +1044,8 @@
       "kind": "cami",
       "lat": 41.07349,
       "lon": 28.24556,
+      "hook": "Kubbesinin ortasında Ayetelkürsi yazılıdır; pencerelerin çevresi kalem işlidir.",
+      "priority": "vakit-varsa",
       "why": "Sadrazam Piri Mehmed Paşa'nın Silivri'de kurdurduğu külliyenin camisi; giriş kitabesine göre 937 (1530-31) yılında bitti. Kare harimi tek kubbe örter, iki yanında tabhane odaları, önünde beş kubbeli son cemaat yeri vardır. Paşa'nın mezarı caminin haziresindedir.",
       "sources": [
         "TDV İslâm Ansiklopedisi",
@@ -928,11 +1062,14 @@
       "kind": "muze",
       "lat": 41.14379,
       "lon": 28.45723,
+      "hook": "2023'te, 150'den fazla ailenin buraya eşyalarını bağışladığı açıklandı.",
+      "priority": "meraklisina",
       "why": "Çatalca'da mübadeleden önce Rumların yaşadığı Kaleiçi'nde, Lozan Mübadilleri Vakfı ile Çatalca Belediyesi'nin kurduğu müze. 1923 nüfus mübadelesiyle yer değiştiren ailelerin giysi, eşya, belge ve fotoğraflarını ve ilk kuşak mübadillerle görüşmeleri sergiler. Gitmeden bakılmalı.",
       "sources": [
         "Bianet",
         "Aile ve Sosyal Hizmetler Bakanlığı",
-        "Wikidata"
+        "Wikidata",
+        "Bengütürk"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -943,6 +1080,8 @@
       "kind": "kule",
       "lat": 41.0211108,
       "lon": 29.0040638,
+      "hook": "Girişte Müzekart geçer; adaya götüren tekne için ayrıca ücret ödenir.",
+      "priority": "mutlaka",
       "why": "Üsküdar açığında küçük bir adacıktaki kule; Osmanlı döneminde gözetleme yeri, fener ve karantina yeri oldu; bugünkü görünümü II. Mahmud dönemi onarımına dayanır. 2021-2023 onarımından sonra yeniden açıldı. Adı, yılan sokmasıyla ölen bir hükümdar kızı söylencesine bağlanır.",
       "fee": "ucretli",
       "museumCard": true,
@@ -952,7 +1091,8 @@
         "TGRT Haber",
         "OpenStreetMap",
         "Wikidata",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Timeturk"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -963,6 +1103,8 @@
       "kind": "muze",
       "lat": 41.0427184,
       "lon": 29.0400359,
+      "hook": "Set bahçelerinde yaşlı çınarlarla erguvanlar görülür.",
+      "priority": "vakit-varsa",
       "why": "Sultan Abdülaziz'in yaptırdığı, mimarı Sarkis Balyan olan, 1865'te tamamlanan Boğaz kıyısındaki yazlık saray; harem ve mabeyin bölümleri vardır. Yabancı devlet konuklarını ağırladı; II. Abdülhamid son yıllarını burada geçirdi ve 1918'de burada öldü. Bugün müze olarak geziliyor.",
       "ids": {
         "osm": "way/61736367",
@@ -984,11 +1126,14 @@
       "kind": "cami",
       "lat": 41.0268155,
       "lon": 29.0159675,
+      "hook": "Kıyıdaki arsası dar olduğu için alışılmış revaklı avlusu yapılmamıştır.",
+      "priority": "vakit-varsa",
       "why": "Üsküdar iskelesinin yanında, Mihrimah Sultan adına Mimar Sinan'ın 1540'ların ikinci yarısında yaptığı cami; iskeleye yakınlığından İskele Camii diye de anılır. Merkezî kubbesi üç yönden yarım kubbelerle desteklenir; önünde çift son cemaat yeri, iki minaresi vardır.",
       "sources": [
         "TDV İslâm Ansiklopedisi",
         "Üsküdar Belediyesi",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Daily Sabah"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -999,6 +1144,8 @@
       "kind": "cami",
       "lat": 41.0259418,
       "lon": 29.0113617,
+      "hook": "Deniz kıyısındadır; medresesi 1953'te kütüphaneye dönüştürüldü.",
+      "priority": "vakit-varsa",
       "why": "Üsküdar kıyısında, Şemsi Ahmed Paşa'nın Mimar Sinan'a 16. yüzyılın son çeyreğinde yaptırdığı cami, türbe ve medreseden oluşan küçük külliye. Tek kubbeli caminin bitişiğindeki türbede Şemsi Ahmed Paşa yatar.",
       "ids": {
         "osm": "way/237833983",
@@ -1016,15 +1163,18 @@
       "id": "34-kuzguncuk",
       "name": "Kuzguncuk",
       "district": "Üsküdar",
-      "kind": "tarihi-alan",
+      "kind": "koy",
       "lat": 41.036666666,
       "lon": 29.029722222,
+      "hook": "Sokaklarında boyalı ahşap evler dizilidir; mahallenin bir de bostanı vardır.",
+      "priority": "vakit-varsa",
       "why": "Boğaz'ın Anadolu yakasında Yahudi, Rum, Ermeni ve Müslüman cemaatlerin birlikte yaşadığı eski bir semt. Surp Krikor Lusavoriç Ermeni Kilisesi ile Kuzguncuk Camii yan yana durur; yakınlarında Bet Yaakov Sinagogu ve Rum Ortodoks Ayios Yorgios Kilisesi vardır.",
       "sources": [
         "Üsküdar Belediyesi",
         "Daily Sabah",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Nomado Travel"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -1035,6 +1185,8 @@
       "kind": "muze",
       "lat": 40.9817446,
       "lon": 29.0249322,
+      "hook": "Sanatçının bestelerini yaptığı piyano burada sergilenir.",
+      "priority": "vakit-varsa",
       "why": "Barış Manço'nun Moda'da yaşadığı köşk; sonradan ev müzesine dönüştürüldü. Sanatçının eşyaları, giysileri ve sahne yaşamından parçalar sergilenir; ölüm yıl dönümlerinde anma etkinlikleri burada yapılır.",
       "ids": {
         "osm": "way/235271667"
@@ -1054,11 +1206,14 @@
       "kind": "tarihi-alan",
       "lat": 40.987963,
       "lon": 29.028985,
+      "hook": "Opera ve bale için gidilir; Devlet Opera ve Balesi'nin sahnelerinden biridir.",
+      "priority": "vakit-varsa",
       "why": "Süreyya Paşa'nın (İlmen) yaptırdığı, 1927'de operet sahnesi olarak açılan ama onlarca yıl sinema olarak kullanılan Kadıköy'deki salon. Onarımdan sonra 2007'de opera binası olarak yeniden açıldı.",
       "sources": [
         "Kadıköy Belediyesi",
         "Wikipedia (en)",
-        "Wikidata"
+        "Wikidata",
+        "Hürriyet Daily News"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -1069,6 +1224,8 @@
       "kind": "kale",
       "lat": 41.0820916,
       "lon": 29.0670194,
+      "hook": "Ana kule kapalıyken de avlusu ve bahçesi gezilir.",
+      "priority": "vakit-varsa",
       "why": "Yıldırım Bayezid'in 1390'larda Boğaz'ın Anadolu kıyısında yaptırdığı hisar; Fatih Sultan Mehmed 1452'de dış sur ekleyerek güçlendirdi. 2021'de başlayan onarımdan sonra müze olarak açıldı. Ana kulede onarım sürüyor. Gitmeden bakılmalı.",
       "ids": {
         "osm": "relation/13234926",
@@ -1090,6 +1247,8 @@
       "kind": "muze",
       "lat": 41.0784073,
       "lon": 29.0648528,
+      "hook": "Padişahların Boğaz kıyısındaki dinlenme yeri, pazartesi dışında gezilir.",
+      "priority": "vakit-varsa",
       "why": "Boğaz kıyısında, I. Mahmud döneminden kalan ahşap köşkün yerine Abdülmecid'in emriyle 19. yüzyılın ortasında yapılan taş kasır; padişahların dinlenme yeriydi. Bugün müzedir; çevresindeki mesire alanı da gezilebiliyor.",
       "ids": {
         "osm": "way/230687140",
@@ -1100,7 +1259,8 @@
         "Milliyet",
         "GZT",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "Alomaliye"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -1111,6 +1271,8 @@
       "kind": "kale",
       "lat": 41.1785865,
       "lon": 29.0948099,
+      "hook": "Boğaz'ın Karadeniz ağzındadır; Anadolu Kavağı'na Üsküdar'dan vapurla da gelinir.",
+      "priority": "meraklisina",
       "why": "Anadolu Kavağı'nın üstündeki tepede, Bizans döneminde Boğaz'ın Karadeniz ağzını denetlemek için güçlendirilen kale; Cenevizliler ve Osmanlılar arasında el değiştirdi. Gitmeden bakılmalı.",
       "ids": {
         "osm": "way/688720068"
@@ -1127,15 +1289,18 @@
       "id": "34-polonezkoy",
       "name": "Polonezköy (Adampol)",
       "district": "Beykoz",
-      "kind": "tarihi-alan",
+      "kind": "koy",
       "lat": 41.113888888,
       "lon": 29.212222222,
+      "hook": "Nisan 2026 tarihli bir habere göre köyde Polonya kökenli yaklaşık 30-40 kişi yaşıyor.",
+      "priority": "meraklisina",
       "why": "Prens Adam Czartoryski adına, temsilcisi Michał Czajkowski'nin (Sadık Paşa) 1842'de Polonyalı göçmenler için kurduğu orman köyü; ilk adı Adampol'dür. Köyde Polonyalı göçmenlerin gömüldüğü Hristiyan mezarlığı bulunur.",
       "sources": [
         "Wikipedia (en)",
         "Polonya Ankara Büyükelçiliği",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Hürriyet"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -1146,6 +1311,8 @@
       "kind": "kilise",
       "lat": 40.848611111,
       "lon": 29.118888888,
+      "hook": "Yaklaşık 1 kilometrelik dik yokuşla çıkılır; pazar ayininde ziyaretçi alınmaz.",
+      "priority": "vakit-varsa",
       "why": "Büyükada'nın güneyindeki tepede, Rum Ortodoks Aya Yorgi Manastırı ve kilisesi. Her yıl 23 Nisan'da farklı inançlardan çok sayıda kişi dilek dilemek için yokuşu çıkıp kilisede mum yakar. Gitmeden bakılmalı.",
       "sources": [
         "Küre Ansiklopedi",
@@ -1162,6 +1329,8 @@
       "kind": "muze",
       "lat": 40.8810298,
       "lon": 29.0674547,
+      "hook": "Girişi ücretsizdir; en üst katta ziyaretçilerin görüşlerini yazdığı mektup odası var.",
+      "priority": "meraklisina",
       "why": "Öykücü Sait Faik Abasıyanık'ın Burgazada'daki evi; yazarın eşyalarının ve yaşamını anlatan odaların bulunduğu ev müzesi. Onarımdan sonra 2013'te yeniden açıldı. Gitmeden bakılmalı.",
       "sources": [
         "Küre Ansiklopedi",
@@ -1178,6 +1347,8 @@
       "kind": "kule",
       "lat": 41.17797222,
       "lon": 29.6165,
+      "hook": "Deniz feneri beyazdır, ince siyah kuşaklıdır; ışığının odak yüksekliği 60 metredir.",
+      "priority": "meraklisina",
       "why": "Şile burnunda, Abdülmecid'in isteğiyle Fransız mühendislerin 1859'da yaptığı fener ve karşısındaki Ocaklı Ada'da duran küçük kale. Şile, tescilli el dokuması Şile beziyle de bilinir. Gitmeden bakılmalı.",
       "sources": [
         "Wikipedia (en)",
@@ -1194,13 +1365,16 @@
       "kind": "kale",
       "lat": 40.950056076,
       "lon": 29.258625349,
+      "hook": "Açık hava müzesi pazartesi dışında ücret ödenmeden gezilir.",
+      "priority": "meraklisina",
       "why": "Aydos Dağı'ndaki Bizans kalesi; kazı ve onarım sürecinden sonra 2026'da kale alanında, Erken ve Orta Bizans dönemlerine ait sütun, kemer ve kabartma gibi mimari buluntuların sergilendiği Aydos Müzesi açıldı.",
       "sources": [
         "Anadolu Ajansı",
         "Cumhuriyet",
         "Yeniçağ",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Karar"
       ],
       "verifiedOn": "2026-12-21"
     }
@@ -1212,15 +1386,32 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Geçmişinin iki yüzyıla uzandığı anlatılan bir sokak yemeğidir.",
+      "priority": "mutlaka",
       "description": "Eminönü kıyısında ızgarada ya da tavada pişirilen, çoğunlukla uskumru, mevsimine göre lüfer, levrek, mezgit, palamut ya da hamsi filetosunun ekmek arasında, marul, soğan ve limonla sıcak verildiği yemek. 2026'da tescillendi.",
+      "ingredients": [
+        "Ekmek",
+        "Uskumru ya da mevsim balığı",
+        "Marul, kıvırcık",
+        "Soğan",
+        "Taze nane, maydanoz",
+        "Limon, tuz, baharat"
+      ],
+      "whenEaten": "Günlük öğünlerde pratik bir yemek olarak yenir.",
+      "howEaten": "Sıcak yenmesi önerilir. Kasım 2026'daki tanıtımda turşu suyu, şalgam suyu ve limonatayla ikram edildi.",
       "registration": {
         "no": 1860,
         "date": "2026-05-20",
+        "holder": "İstanbul Ticaret Borsası",
+        "area": "İstanbul ili Fatih ilçesi.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Eminönü sahilindeki üç işletme, Kasım 2026'da coğrafi işaret amblemini kullanma hakkı aldı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "NTV"
+        "NTV",
+        "DHA",
+        "Haber7"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -1230,16 +1421,31 @@
       "category": "ekmek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "17. yüzyılda kentte 80'den fazla simit fırını olduğu tarihî kaynaklarda geçer.",
+      "priority": "mutlaka",
       "description": "Buğday unu, su, tuz ve mayadan yoğrulan hamurun çift kat burularak halka yapıldığı, oda sıcaklığındaki pekmezli suya batırılıp bolca susama bulandıktan sonra fırında pişirilen simit; susamlı, gevrek kabuğuyla bilinir. 2025'te tescillendi.",
+      "ingredients": [
+        "Buğday unu",
+        "Su",
+        "Tuz",
+        "Yaş maya",
+        "Pekmez",
+        "Susam"
+      ],
+      "origin": "Evliya Çelebi'nin Seyahatname'sinde simitle ilgili bilgiler vardır.",
+      "variants": "Pekmezi keçiboynuzu, incir, üzüm ya da dut pekmezi olabilir.",
       "registration": {
         "no": 1782,
         "date": "2025-10-08",
+        "holder": "İstanbul Ticaret Borsası",
+        "area": "İstanbul ili.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Anadolu Ajansı",
-        "CNBC-e"
+        "CNBC-e",
+        "Türkiye Gazetesi"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -1249,12 +1455,20 @@
       "category": "sebze-bakliyat",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Mayısta ekilir, eylülde biçerdöverle toplanır; ortalama 2 yıl saklanabilir.",
+      "priority": "meraklisina",
       "description": "Çatalca'nın Ormanlı, Karacaköy ve Çiftlikköy çevresinde, Karadeniz'e birkaç kilometre uzaklıktaki ovada Istranca'dan gelen suyla yetişen Japonica türü pirinç; deniz havasının verdiği iyot kokusuyla anılır. 2024'te menşe adıyla tescillendi.",
+      "months": [
+        9
+      ],
       "registration": {
         "no": 1639,
         "date": "2024-09-17",
+        "holder": "İstanbul İl Tarım ve Orman Müdürlüğü",
+        "area": "Çatalca'nın Ormanlı, Karacaköy ve Çiftlikköy köylerini içine alan 10 km uzunluğundaki alan.",
         "group": "Diğer ürünler"
       },
+      "howToFind": "Tüketiciye en az 1 kilogramlık polietilen ya da bez torbalarda sunulur. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Ekonomim"
@@ -1267,15 +1481,29 @@
       "category": "et-balik",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "En yoğun ekim ile ocak arasında avlanır.",
+      "priority": "vakit-varsa",
       "description": "Kuzeyde Rumeli ve Anadolu fenerleri, güneyde Ahırkapı ve Kadıköy İnciburnu fenerleri arasındaki Boğaz sularında avlanan lüfer; akıntılı ve soğuk suların balığın yağlanmasına elverdiği anlatılır. Izgara, buğulama ve pilaki olarak pişirilir. 2024'te tescillendi.",
+      "origin": "Tescil belgesi geçmişini Osmanlı dönemine dayandırır.",
+      "howEaten": "Genellikle ızgara, buğulama, pilaki ya da tava yapılır.",
+      "months": [
+        1,
+        10,
+        11,
+        12
+      ],
       "registration": {
         "no": 1520,
         "date": "2024-01-10",
+        "holder": "İstanbul Ticaret Odası",
+        "area": "İstanbul Boğazı; kuzeyde Türkeli ile Anadolu, güneyde Ahırkapı ile Kadıköy İnciburnu fenerleri arası.",
         "group": "Diğer ürünler"
       },
+      "howToFind": "Bir siteye göre Kuruçeşme ve Kireçburnu'ndaki bazı balık lokantaları mevsiminde lüfer sunar. Avlanabilir boyu en az 18 cm'dir.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "Hürriyet"
+        "Hürriyet",
+        "Oggusto"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -1285,17 +1513,29 @@
       "category": "peynir",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Cam ya da toprak kapta mayalanır, yine aynı kapta satılır.",
+      "priority": "vakit-varsa",
       "description": "Silivri'de inek, koyun ya da manda sütünden yapılan, koyu kıvamlı ve üstünde sarımtırak, kalın, pürüzlü kaymak tabakası olan yoğurt; süt kaplara yüksekten dökülür ve kaymağı ayrıca pişirilir. Silivri'de her yaz yoğurt şenliği yapılır. 2022'de tescillendi. Gitmeden bakılmalı.",
+      "ingredients": [
+        "İnek, koyun ya da manda sütü",
+        "Starter kültür (maya)"
+      ],
+      "origin": "Geçmişi 1870'lere dayanır. Eskiden İstanbul'a deniz yoluyla taşınırdı; 1930'lardan başlayarak İzmir ve Ankara'ya da gönderildi.",
+      "variants": "Tek süt türünden ya da yarı yarıya inek-koyun veya inek-manda sütünden yapılır; geleneksel ve endüstriyel üretimi vardır.",
       "registration": {
         "no": 1180,
         "date": "2022-07-26",
+        "holder": "Silivri Belediyesi",
+        "area": "İstanbul ili Silivri ilçesi.",
         "group": "Peynirler ve tereyağı dışında kalan süt ürünleri"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "İhlas Haber Ajansı",
         "Haber Gazetesi",
-        "Journal of Tourism and Gastronomy Studies"
+        "Journal of Tourism and Gastronomy Studies",
+        "Yeniçağ"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -1305,16 +1545,35 @@
       "category": "bal",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Arılar nektarını haziran boyunca toplar; Nuh'un Ambarı listesinde yer alır.",
+      "priority": "meraklisina",
       "description": "Şile'nin ormanlık köylerinde, arıların kestane ormanlarındaki çiçeklerden topladığı nektarla üretilen bal. 2021'de menşe adıyla tescillendi.",
+      "origin": "Üretim 1960'larda Şile'nin Yeniköy köyünde başlar. İlk ballar ilkel kovanlardan alınırdı; 1970'lerden beri yeni tip kovanlar kullanılır.",
       "registration": {
         "no": 879,
         "date": "2021-09-03",
+        "holder": "Şile Belediyesi; S.S. Şile Arıcılık ve Arı Ürünleri Tarımsal Kalkınma Kooperatifi",
         "group": "Bal"
       },
+      "whereToBuy": [
+        {
+          "name": "Şile Yeryüzü Pazarı",
+          "kind": "carsi-pazar",
+          "district": "Şile",
+          "note": "Eski bir dergi yazısı balı tezgâhta sayar; 2023 haberine göre cuma ve pazar kurulur."
+        }
+      ],
+      "howToFind": "2021 tarihli bir habere göre üreticiler ballarını Şile'deki tarımsal kalkınma kooperatifine satar.",
+      "badges": [
+        "nuhun-ambari"
+      ],
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "İhlas Haber Ajansı",
-        "Slow Food Vakfı"
+        "Slow Food Vakfı",
+        "Daily Sabah",
+        "İndigo Dergisi",
+        "Haber7"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -1324,7 +1583,16 @@
       "category": "icecek",
       "registered": false,
       "registrationType": null,
+      "hook": "Eskiden kış akşamı satıcının sesi duyulur, o güğümüyle gelince evden sürahi çıkardı.",
+      "priority": "vakit-varsa",
       "description": "Darıdan kaynatılıp şekerle kendiliğinden mayalandırılan, koyu kıvamlı, ekşimsi kış içeceği; üstüne tarçın serpilir, leblebiyle içilir. İstanbul'da özellikle Fatih'teki Vefa semtiyle anılır.",
+      "ingredients": [
+        "Darı irmiği",
+        "Su",
+        "Şeker"
+      ],
+      "whenEaten": "Kışın, özellikle uzun kış akşamlarında içilir.",
+      "howEaten": "Üstüne tarçın ve sarı leblebi eklenir.",
       "sources": [
         "Küre Ansiklopedi",
         "Karabük Üniversitesi Sosyal Bilimler Enstitüsü Dergisi",
@@ -1339,7 +1607,19 @@
       "category": "tatli",
       "registered": false,
       "registrationType": null,
+      "hook": "Eski muhallebicide tavuğun suyu çorbaya, göğsü bu tatlıya ayrılırdı.",
+      "priority": "vakit-varsa",
       "description": "Haşlanıp didiklenen tavuk göğsünün süt, şeker ve pirinçle koyulaştırılan muhallebiye katıldığı sütlü tatlı; üstüne tarçın serpilir. Kökü Osmanlı saray mutfağına bağlanır; İstanbul muhallebicilerinin bilinen tatlılarındandır.",
+      "ingredients": [
+        "Tavuk göğsü",
+        "Süt",
+        "Şeker",
+        "Pirinç unu, buğday nişastası",
+        "Tereyağı ya da margarin",
+        "Vanilya"
+      ],
+      "variants": "Evlerde ve lokantalarda artık genellikle içine tavuk konmadan yapılır.",
+      "howToFind": "Muhallebicilerde aranır; bir yemek sitesi bunun için Fatih'in İskenderpaşa Mahallesi'ndeki bir muhallebiciyi önerir.",
       "sources": [
         "yemek.com",
         "Ekonomi Gazetesi",
@@ -1353,7 +1633,20 @@
       "category": "tatli",
       "registered": false,
       "registrationType": null,
+      "hook": "Asıl tarifi tavukludur; buzdolabında bir gün dinlendikten sonra dilimlenir.",
+      "priority": "vakit-varsa",
       "description": "Tavukgöğsü muhallebisinin dibi ateş üstünde bilerek yakılıp karamelleştirilerek yapılan sütlü tatlı; rulo yapılarak ya da dilimlenerek verilir. Osmanlı mutfağından gelir; İstanbul muhallebicilerinin sattığı sütlü tatlılardandır.",
+      "ingredients": [
+        "Baldo pirinç",
+        "Su",
+        "Süt",
+        "Toz şeker",
+        "Tavuk göğsü",
+        "Tereyağı, vanilin"
+      ],
+      "howEaten": "Rulo ya da kare dilim olarak verilir.",
+      "variants": "Tavuk konmadan da yapılır.",
+      "howToFind": "Muhallebicilerde aranır; bir yemek sitesi Fatih'in İskenderpaşa Mahallesi'nde ve Emirgan'da birer adres önerir.",
       "sources": [
         "yemek.com",
         "Wikipedia (en)",
@@ -1367,13 +1660,15 @@
       "id": "34-vefa-bozacisi",
       "name": "Vefa Bozacısı",
       "district": "Fatih",
-      "address": "Vefa Caddesi, Vefa, Fatih",
+      "address": "Molla Hüsrev Mahallesi, Vefa Caddesi No:66, Fatih",
       "lat": 41.0153241,
       "lon": 28.9584185,
+      "role": "yeme-icme",
+      "hook": "Boza asıl kışın içilir, ama dükkân kış dışında da açık kalır.",
       "foods": [
         "34-boza"
       ],
-      "why": "Hacı Sadık Bey'in 1870'lerde Vefa semtinde açtığı bozacı; bozayı kışın tarçın ve leblebiyle verir. Gitmeden bakılmalı.",
+      "why": "1870'lerde Vefa semtinde açılan bozacı; bozayı kışın tarçın ve leblebiyle verir. Gitmeden bakılmalı.",
       "ids": {
         "osm": "node/5110342187"
       },
@@ -1381,17 +1676,21 @@
         "Küre Ansiklopedi",
         "Le Petit Journal",
         "Karabük Üniversitesi Sosyal Bilimler Enstitüsü Dergisi",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Türkiye Today",
+        "yemek.com"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-26"
     },
     {
       "id": "34-merkezefendi-tarihi-firini",
       "name": "Merkezefendi Tarihi Fırını",
       "district": "Zeytinburnu",
-      "address": "Merkezefendi Mahallesi, Mevlevihane Sokağı, Zeytinburnu",
+      "address": "Merkezefendi Mahallesi, Mevlevihane Caddesi, Zeytinburnu",
       "lat": null,
       "lon": null,
+      "role": "satis",
+      "hook": "Müşteriler camın ardından hamurun nasıl yoğrulduğunu görebilir.",
       "foods": [
         "34-istanbul-simidi"
       ],
@@ -1401,7 +1700,29 @@
         "Anadolu Ajansı",
         "CNBC-e"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-26"
+    }
+  ],
+  "buys": [
+    {
+      "id": "34-sile-bezi",
+      "name": "Şile Bezi",
+      "kind": "el-sanati",
+      "hook": "Dokunduktan sonra Karadeniz'in suyunda yıkanır, sıcak kumda kurutulur.",
+      "description": "El tezgâhında ya da yarı otomatik tezgâhta, haşıllanmış ve kıvrak pamuk ipliğiyle dokunan kumaş. Üstüne motif işlenebilir. Daha çok iç ve dış giyimde, ev tekstilinde kullanılır.",
+      "registration": {
+        "no": 272,
+        "date": "2017-12-12",
+        "holder": "Şile Bezini Yaşatma Koruma ve Geliştirme Derneği",
+        "area": "İstanbul ili Şile ilçesi.",
+        "group": "Dokumalar"
+      },
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Hürriyet",
+        "Yeni Birlik Gazetesi"
+      ],
+      "verifiedOn": "2026-12-26"
     }
   ]
 }

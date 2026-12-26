@@ -1,8 +1,10 @@
 {
   "schemaVersion": 2,
   "province": 59,
-  "updatedOn": "2026-12-24",
-  "contentLevel": 1,
+  "updatedOn": "2026-12-26",
+  "contentLevel": 2,
+  "tagline": "Köftesi, peynirli tatlıları, Rákóczi'nin sürgün evi ve Ganos kıyılarıyla bilinir.",
+  "intro": "Tekirdağ'da geziye Süleymanpaşa'dan başlanır: Rákóczi'nin sürgün evi, Namık Kemal Evi ve Rüstem Paşa Camii bu ilçededir. Şarköy yönünde Uçmakdere yamaç paraşütüyle, Gaziköy eski Rum köyü dokusuyla öne çıkar. Marmaraereğlisi'nde Perinthos'un tiyatrosu kazılır. Sofrada Tekirdağ köftesinin ardından Hayrabolu tatlısı ya da peynir helvası yenir; kışın Velimeşe bozası içilir. Karacakılavuz dokuması yörenin tescilli el sanatıdır.",
   "whenToGo": "Hava mayıs başından eylül sonuna kadar gezmek için ılımandır.",
   "bestMonths": [
     5,
@@ -19,7 +21,9 @@
       "kind": "muze",
       "lat": 40.97412,
       "lon": 27.50995,
-      "why": "Macar bağımsızlık önderi II. Ferenc Rákóczi'nin sürgünde, 1720'den 1735'teki ölümüne dek yaşadığı Ertuğrul Mahallesi'ndeki ahşap evin yeniden yapılmış hâli. Macar devletine ait müzede Rákóczi ve dönemine ait portreler, belgeler ve eşyalar sergilenir.",
+      "hook": "Macar önderin Tekirdağ'daki sürgün yıllarını anlatan eşya ve belgeler sergilenir.",
+      "priority": "mutlaka",
+      "why": "Macar bağımsızlık önderi II. Ferenc Rákóczi'nin sürgünde, 1720'den 1735'teki ölümüne dek yaşadığı ahşap evin yeniden yapılmış hâli. Macar devletine ait müzede portreler, belgeler ve eşyalar sergilenir. Temmuz 2026'da onarıma hazırlanıyordu. Gitmeden bakılmalı.",
       "ids": {
         "osm": "way/614302702",
         "wikidata": "Q7385867"
@@ -28,9 +32,10 @@
         "Wikipedia (en)",
         "Süleymanpaşa Belediyesi",
         "goturkiye.com",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Yeni Birlik Gazetesi"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-26"
     },
     {
       "id": "59-namik-kemal-evi",
@@ -39,6 +44,8 @@
       "kind": "muze",
       "lat": 40.97902,
       "lon": 27.51672,
+      "hook": "Sergide kentlilerin kendi evlerinden getirdiği eski eşyalar da yer alır.",
+      "priority": "mutlaka",
       "why": "Vatan şairi Namık Kemal'e (1840-1888) adanmış, 19. yüzyıl Tekirdağ evi düzenindeki müze ev; onarımdan sonra 1990'ların başında açıldı. Eserleri, yayımladığı gazeteler, kişisel eşyası, aile fotoğrafları ve eski Tekirdağ evlerinden ev eşyaları görülür.",
       "ids": {
         "osm": "way/614303339"
@@ -59,6 +66,8 @@
       "kind": "muze",
       "lat": 40.9758,
       "lon": 27.51268,
+      "hook": "Trak kralı Kersebleptes'in yeniden oluşturulan yüzü ve mezar buluntuları görülür.",
+      "priority": "vakit-varsa",
       "why": "Mimar Kazım Tahsin'in tasarladığı, 1927'de bitirilen eski Vali Konağı'nda; 1967'de kurulan müzeye bina 1976'da ayrıldı. İl topraklarından Helenistik, Roma, Bizans ve Osmanlı dönemi buluntuları ile yöre halkının eski ev ve giyim eşyaları sergilenir.",
       "fee": "ucretsiz",
       "ids": {
@@ -70,7 +79,8 @@
         "Küre Ansiklopedi",
         "GZT",
         "OpenStreetMap",
-        "DÖSİMM Müze ve Ören Yeri Ücretleri"
+        "DÖSİMM Müze ve Ören Yeri Ücretleri",
+        "Hürriyet Daily News"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -81,6 +91,8 @@
       "kind": "cami",
       "lat": 40.97774,
       "lon": 27.51628,
+      "hook": "Mimar Sinan'ın eserleri arasında sayılan cami ile bedesten bugün de ayaktadır.",
+      "priority": "vakit-varsa",
       "why": "Sadrazam Rüstem Paşa adına 16. yüzyılın ortasında yapılan, Mimar Sinan'ın eserleri arasında sayılan külliye; caminin giriş kitabesinde 1553 yazar. Bugün en iyi korunan bölümü camidir; bedesten de ayaktadır.",
       "ids": {
         "osm": "way/1285347300",
@@ -102,6 +114,8 @@
       "kind": "cami",
       "lat": 40.93582,
       "lon": 27.28164,
+      "hook": "15. yüzyıl sonundan kalan bir yapı topluluğu bir arada görülür.",
+      "priority": "meraklisina",
       "why": "İnecik'te, türbe kitabesine göre 1498-99'da II. Bayezid döneminde yapılan külliye: tabhaneli cami, sekizgen taş türbe, küçük bir hamam ve Sazlıkdere üzerindeki taş köprü. Yıkık durumdaki cami 1986'dan sonra onarıldı. Gitmeden bakılmalı.",
       "sources": [
         "TDV İslâm Ansiklopedisi",
@@ -117,6 +131,8 @@
       "kind": "doga",
       "lat": 40.86017,
       "lon": 27.45766,
+      "hook": "Halka açık kumsalların ardında, dinlenme yerleri olan ormanlık sırtlar yükselir.",
+      "priority": "vakit-varsa",
       "why": "Kent merkezine yaklaşık 14 km uzaklıkta, eskiden Kumbos adlı bir Rum balıkçı köyü olan kıyı mahallesi. Kumsalları halka açıktır; yazın kalabalık, kışın sakindir. Arkasındaki ormanlık sırtlarda dinlenme yerleri vardır.",
       "sources": [
         "Küre Ansiklopedi",
@@ -133,6 +149,8 @@
       "kind": "tarihi-alan",
       "lat": 40.96559,
       "lon": 27.95646,
+      "hook": "Akropolde süren kazıda büyük bir antik tiyatro ortaya çıkarılıyor.",
+      "priority": "meraklisina",
       "why": "Samoslu kolonicilerin MÖ 600 dolaylarında kurduğu, sonra Herakleia adını alan antik kent. 2021'den beri kazılan akropolde büyük bir tiyatro ortaya çıkarılıyor; kentten mimari parçalar ilçedeki açık hava müzesinde görülür. Kazı alanına giriş için gitmeden bakılmalı.",
       "ids": {
         "osm": "way/180232827"
@@ -153,22 +171,28 @@
       "kind": "doga",
       "lat": 40.79838,
       "lon": 27.36513,
-      "why": "Ganos Dağları'nın Marmara'ya inen yamacında, eski bir Rum yerleşimi olan bağlık köy. Yaklaşık 600 m'deki Nişantepe'den kalkıp kıyıdaki Ayvasıl'a inen yamaç paraşütü uçuşlarıyla bilinir; çevresinde yürüyüş yolları ve kamp yerleri vardır.",
+      "hook": "2025'te yaklaşık 35 bin yamaç paraşütü uçuşuna sahne olan bir kıyı köyüdür.",
+      "priority": "mutlaka",
+      "why": "Ganos Dağları'nın Marmara'ya inen yamacında, eski bir Rum yerleşimi olan bağlık köy. Nişantepe'den (yaklaşık 600 m) kıyıya inen yamaç paraşütü uçuşlarıyla bilinir; yürüyüş yolları ve kamp yerleri vardır. Gaziköy yolu 2026 başında heyelanla bir süre kapandı; gitmeden bakılmalı.",
       "sources": [
         "Küre Ansiklopedi",
         "CNN Türk",
         "goturkiye.com",
-        "YouTube: İlker Ayrık"
+        "YouTube: İlker Ayrık",
+        "Türkiye Today",
+        "NTV"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-26"
     },
     {
       "id": "59-gazikoy",
       "name": "Gaziköy (Antik Ganos)",
       "district": "Şarköy",
-      "kind": "tarihi-alan",
+      "kind": "koy",
       "lat": 40.74678,
       "lon": 27.33213,
+      "hook": "Deniz kıyısında, eski bir Rum köyünün izleri görülür.",
+      "priority": "vakit-varsa",
       "why": "Antik Ganos'un yerindeki kıyı köyü; 1920'lere dek Rum nüfuslu köyde kilise kalıntıları, Osmanlı döneminden mermer çeşme ve denize uzanan balıkçı iskeleleri görülür. Uçmakdere'ye giden kıyı yolu 2026 başında heyelan yüzünden bir süre kapandı; yol durumu için gitmeden bakılmalı.",
       "sources": [
         "Wikipedia (en)",
@@ -185,6 +209,8 @@
       "kind": "kule",
       "lat": 40.70292,
       "lon": 27.30681,
+      "hook": "1861'de Fransa'dan getirilen malzemeyle yapıldı; bugün de Marmara'yı aydınlatır.",
+      "priority": "meraklisina",
       "why": "Hoşköy kıyısındaki tepede, Sultan Abdülmecid'in buyruğuyla 1861'de Fransız mühendislerin Fransa'dan getirilen malzemeyle yaptığı deniz feneri; bugün de Marmara'ya ışık tutar. Kulenin içinin ziyarete açık olup olmadığı gitmeden bakılmalı.",
       "sources": [
         "GZT",
@@ -200,6 +226,8 @@
       "kind": "cami",
       "lat": 40.89268,
       "lon": 26.90381,
+      "hook": "Bir akıncı beyi ailesinden kalan cami ve türbe çarşının içinde görülür.",
+      "priority": "meraklisina",
       "why": "Malkara çarşısında, akıncı beyi Turahan Bey'in oğlu Ömer Bey'in yaptırdığı sarımsı küfeki taşından cami; kapı kitabesi 1488 tarihli. Avludaki sekizgen türbede 1502'de ölen Ömer Bey yatar. 2005 onarımından sonra ibadete ve ziyarete açık.",
       "sources": [
         "TDV İslâm Ansiklopedisi",
@@ -216,6 +244,8 @@
       "kind": "cami",
       "lat": 41.44252,
       "lon": 27.92064,
+      "hook": "Özgün taç kapısı ve yanındaki aynı adlı eski hamam için uğranır.",
+      "priority": "meraklisina",
       "why": "Saray ilçe merkezinde, Kanuni döneminin sadrazamı Ayas Paşa adına 1530'larda yapılan cami; yanında aynı adı taşıyan eski bir hamam bulunur. Özgün hâlini en çok taç kapı korur.",
       "sources": [
         "TDV İslâm Ansiklopedisi",
@@ -233,12 +263,27 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Acı sos, közlenmiş biber ve domatesle gelir; yanına piyaz ve ayran istenir.",
+      "priority": "mutlaka",
       "description": "Trakya'da yetişen dana etinin bayat ekmek, iç yağı, soğan, kimyon, karabiber ve sarımsakla yoğrulup soğukta saatlerce dinlendirildiği parmak biçimli köfte; oluklu ızgarada kömür ateşinde pişer, porsiyonu 10 köftedir. 2020'de tescillendi.",
+      "ingredients": [
+        "Dana eti",
+        "Dana iç yağı",
+        "Bayat buğday ekmeği",
+        "Kırmızı soğan",
+        "Sarımsak",
+        "Kimyon, karabiber, tuz"
+      ],
+      "origin": "Tescil belgesi köfteyi yaklaşık 100 yıl önce Tekirdağ'da bir ustanın kendine özgü yöntemine bağlar.",
+      "howEaten": "Acı sos, közlenmiş biber ve domates, dilimlenmiş soğan ve maydanozla sunulur.",
       "registration": {
         "no": 517,
         "date": "2020-08-07",
+        "holder": "Tekirdağ Ticaret ve Sanayi Odası",
+        "area": "Tekirdağ ili.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Süleymanpaşa'daki ve Çorlu'daki köftecilerde yenir.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Son Dakika",
@@ -253,16 +298,30 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Lifli yapılı, parlak sarı bir helvadır; yarıdan çoğu tuzsuz peynir telemesidir.",
+      "priority": "vakit-varsa",
       "description": "Köy sütünden mayalanıp süzülen taze peynire sırayla un, şeker ve yumurta katılarak yapılan Tekirdağ tatlısı. Tescil çalışmasını Tekirdağ Ticaret ve Sanayi Odası yürüttü; 2020'de tescillendi.",
+      "ingredients": [
+        "Tuzsuz peynir telemesi",
+        "Beyaz şeker",
+        "Buğday unu",
+        "Ayçiçek yağı",
+        "Yumurta sarısı ya da karoten"
+      ],
+      "whenEaten": "Köftenin ardından tatlı olarak yenir.",
       "registration": {
         "no": 525,
         "date": "2020-09-09",
+        "holder": "Tekirdağ Ticaret ve Sanayi Odası",
+        "area": "Tekirdağ ili.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "2020 tarihli bir habere göre bir üretici kendi dükkânlarında satar; lokantalarda köfteden sonra da sunulur.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "NTV",
-        "goturkiye.com"
+        "goturkiye.com",
+        "yemek.com"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -272,17 +331,35 @@
       "category": "tatli",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Peynirli ve irmikli tatlının üstüne isteyene tahin, kaymak, ceviz ya da fındık konur.",
+      "priority": "mutlaka",
       "description": "Tuzsuz taze peynir, irmik, yumurta ve unla yoğrulan hamurdan küçük parçalar hâlinde fırında pişirilen tatlı; şerbetlenerek ya da kurutulup paketlenerek satılır. Hayrabolu'da 1972'de Kadı Göbeği adıyla doğdu, 2021'de tescillendi.",
+      "ingredients": [
+        "Tuzsuz taze peynir",
+        "İrmik",
+        "Yumurta",
+        "Un",
+        "Karbonat",
+        "Şeker, limon suyu (şerbet)"
+      ],
+      "origin": "1972'de Hayrabolu'da üretilmeye başlandı; ilk yıllardaki Kadı Göbeği adı zamanla yerini ilçenin adına bıraktı.",
+      "whenEaten": "Köftenin ardından tatlı olarak yenir.",
+      "howEaten": "Üstüne isteğe göre kırık ceviz, fındık içi, tahin ve kaymak konur.",
+      "variants": "Pişirilip kurutulmuş, paketli hâli ile şerbeti dökülmüş hâli ayrı satılır.",
       "registration": {
         "no": 839,
         "date": "2021-08-09",
+        "holder": "Hayrabolu Belediyesi",
+        "area": "Tekirdağ ili Hayrabolu ilçesi.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Süleymanpaşa'da ve Çorlu'da kimi köfteciler yemeğin ardından tatlı olarak sunar.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "NTV",
         "Cumhuriyet",
-        "YouTube: Ayaküstü Lezzetler"
+        "YouTube: Ayaküstü Lezzetler",
+        "yemek.com"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -292,15 +369,31 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Pabuca benzeyen iri, oval köfteler kızarmış domates ve biberle gelir.",
+      "priority": "vakit-varsa",
       "description": "Hayrabolu'ya bağlı Çerkezmüsellim'de, genç danaların kaburga, kol ve boyun etine bayat ekmek katılarak ayakkabı tabanı biçiminde yapılan iri köfte; kömür ateşinde pişer, porsiyonu dört köftedir. 2022'de tescillendi.",
+      "ingredients": [
+        "Dana kaburga, kol ve boyun eti",
+        "İç yağı",
+        "Bayat ekmek",
+        "Soğan, sarımsak",
+        "Kimyon, karabiber, tuz",
+        "Kırmızı biber"
+      ],
+      "origin": "Hayrabolu'da bir köfteci, babasının bu köfteyi 1982'de yapmaya başladığını söyler.",
+      "howEaten": "Kızarmış domates ve biberle sunulur.",
       "registration": {
         "no": 1294,
         "date": "2022-12-19",
+        "holder": "Hayrabolu Belediyesi",
+        "area": "Tekirdağ ili Hayrabolu ilçesi Çerkezmüsellim Mahallesi.",
         "group": "İşlenmiş ve işlenmemiş et ürünleri"
       },
+      "howToFind": "2019 tarihli bir habere göre Hayrabolu ilçesinde bir köfteci yapar; çiğ paketlisi yurt dışına da gönderilir.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
-        "NTV"
+        "NTV",
+        "haberler.com"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -310,12 +403,25 @@
       "category": "peynir",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Tescil belgesine göre Evliya Çelebi'nin Seyahatname'sinde de geçer.",
+      "priority": "vakit-varsa",
       "description": "Nisan-temmuz arasında sağılan keçi, koyun ve inek sütünün karışımından yapılan, haşlanıp en az 90 gün olgunlaştırılan sert kabuklu kaşar; tekerlekleri en az 11 kg gelir. Malkara Ticaret ve Sanayi Odası adına 2017'de tescillendi.",
+      "ingredients": [
+        "Keçi sütü",
+        "Koyun sütü",
+        "İnek sütü",
+        "Şirden mayası",
+        "Deniz tuzu"
+      ],
+      "origin": "Tescil belgesi, peynirin Evliya Çelebi'nin Seyahatname'sinde geçtiğini yazar.",
       "registration": {
         "no": 261,
         "date": "2017-12-06",
+        "holder": "Malkara Ticaret ve Sanayi Odası",
+        "area": "Tekirdağ ili Malkara ilçesi.",
         "group": "Peynirler"
       },
+      "howToFind": "Tescilli üretim alanı Malkara ilçesidir. Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -329,12 +435,27 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Özellikle Hıdırellez'de yapılır; üzeri yumurta ve yoğurtla hazırlanır.",
+      "priority": "vakit-varsa",
       "description": "Haşlanıp doğranan kuzu ciğer takımının pirinç, soğan, dolmalık fıstık, kuş üzümü ve naneyle karıştırılıp kuzu gömleğine sarıldığı, fırında pişirilen Çorlu yemeği; yörede ciğer bohçası da denir. 2024'te tescillendi. Gitmeden bakılmalı.",
+      "ingredients": [
+        "Kuzu gömleği ve ciğer takımı",
+        "Baldo pirinç, tereyağı",
+        "Kuş üzümü, dolmalık fıstık",
+        "Soğan, nane, maydanoz",
+        "Tuz, karabiber, kekik",
+        "Yumurta, yoğurt (üzeri için)"
+      ],
+      "whenEaten": "Günlük öğünlerde, özel günlerde ve özellikle Hıdırellez'de yapılır.",
+      "howEaten": "Sıcak servis edilir.",
       "registration": {
         "no": 1604,
         "date": "2024-07-02",
+        "holder": "Çorlu Ticaret ve Sanayi Odası; Çorlu Belediyesi",
+        "area": "Tekirdağ ili Çorlu ilçesi.",
         "group": "Yemekler ve çorbalar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -347,12 +468,26 @@
       "category": "meyve",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Askıda bekledikçe tatlanır; uygun yerde şubata dek dayanır.",
+      "priority": "vakit-varsa",
       "description": "Çorlu'nun Seymen Mahallesi'nde sulamasız da yetiştirilebilen, ince sarı kabuklu, şekerli ve lifsiz etli kavun; yaz sonunda hasat edilir, serin yerde saklanınca kış aylarına dek dayanır. 2023'te tescillendi.",
+      "origin": "Tescil belgesine göre bölgede 1937'den beri kavun yetiştirilir.",
+      "whenEaten": "Eylülde alınıp askıda saklanan kavun kış boyunca yenir.",
+      "howEaten": "Taze meyve olarak yenir.",
+      "variants": "Golden Dew çeşidinden yörede oluşan tipine Sarı Kanarya denir.",
+      "months": [
+        8,
+        9,
+        10
+      ],
       "registration": {
         "no": 1388,
         "date": "2023-06-19",
+        "holder": "Çorlu Ticaret ve Sanayi Odası; Çorlu Belediyesi",
+        "area": "Tekirdağ ili Çorlu ilçesi Seymen Mahallesi.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Eylül 2026'da bir üretici, kavunu kargoyla isteyenler olduğunu söyler; satış yeri gitmeden sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -366,12 +501,26 @@
       "category": "icecek",
       "registered": true,
       "registrationType": "mahreç",
+      "hook": "Tatlı ekşi, koyu kıvamlı bir kış içeceğidir.",
+      "priority": "vakit-varsa",
       "description": "Ergene'nin Velimeşe beldesinde kara darı ve mısırın kaynatılıp süzülmesi, şekerlenip bir gün kendiliğinden mayalanmasıyla yapılan alkolsüz boza; kışın leblebi ya da tarçınla içilir. 2021'de tescillendi. Gitmeden bakılmalı.",
+      "ingredients": [
+        "Darı",
+        "Mısır",
+        "Şeker",
+        "Buğday unu (gerektiğinde)"
+      ],
+      "origin": "Tescil belgesi, Edirne-İstanbul trenlerinde seyyar satılmaya başlayınca bozanın yolcuların ilgisini çektiğini anlatır.",
+      "whenEaten": "Genellikle soğuk kış günlerinde içilir.",
+      "howEaten": "Üstüne isteğe göre leblebi, fındık içi ya da tarçın eklenir.",
       "registration": {
         "no": 721,
         "date": "2021-04-13",
+        "holder": "Ergene Kaymakamlığı; Ergene Belediyesi",
+        "area": "Tekirdağ ili Ergene ve Çorlu ilçeleri.",
         "group": "Alkolsüz içecekler"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -384,12 +533,25 @@
       "category": "kiler",
       "registered": true,
       "registrationType": "mahreç",
-      "description": "Üzüm şırasının odun ateşinde uzun süre kaynatılıp çöğen suyu katılarak büyük sopalarla karıştırılmasıyla koyulaşan tatlı üzüm ürünü; Trakya'da kahvaltı sofralarında yenir. Süleymanpaşa Belediyesi'nin başvurusuyla 2024'te tescillendi.",
+      "hook": "Üzüm şırası ya da pekmezinden yapılan bir çeşit helvadır; geleneksel üzümü Yapıncak'tır.",
+      "priority": "vakit-varsa",
+      "description": "Üzüm şırası odun ateşinde uzun süre kaynatılır, çöven suyu katılıp büyük sopalarla karıştırılarak koyulaştırılır; Trakya'da kahvaltı sofralarında yenir. Süleymanpaşa Belediyesi'nin başvurusuyla 2024'te tescillendi.",
+      "ingredients": [
+        "Üzüm",
+        "Pekmez toprağı",
+        "Çöven otu kökü",
+        "Toz şeker (kimi üzümlerde)"
+      ],
+      "whenEaten": "Kahvaltı sofralarında yer alır.",
+      "variants": "Yapıncak dışındaki üzümlerle yapılırken toz şeker de katılır.",
       "registration": {
         "no": 1678,
         "date": "2024-12-24",
+        "holder": "Süleymanpaşa Belediyesi",
+        "area": "Tekirdağ ili.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
+      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "TRT Haber"
@@ -402,16 +564,29 @@
       "category": "kiler",
       "registered": true,
       "registrationType": "menşe",
+      "hook": "Düğün ve bayram sofralarının yaprak sarması için hazırlanır.",
+      "priority": "vakit-varsa",
       "description": "Süleymanpaşa ve Şarköy bağlarında mayıs-haziranda tek tek toplanan ince, az dilimli Yapıncak asma yaprağının tuzlu suda birkaç hafta bekletilmesiyle yapılan salamura; zeytinyağlı sarma için aranır. 2020'de tescillendi.",
+      "ingredients": [
+        "Taze Yapıncak asma yaprağı",
+        "Tuz",
+        "Limon tuzu (sitrik asit)"
+      ],
+      "whenEaten": "Düğün ve bayram yemeklerinde yaprak sarma olarak yenir.",
+      "howEaten": "Suda bekletilip haşlandıktan sonra zeytinyağlı sarma yapımında kullanılır.",
       "registration": {
         "no": 584,
         "date": "2020-10-28",
+        "holder": "Süleymanpaşa Ziraat Odası",
+        "area": "Tekirdağ ili Süleymanpaşa ve Şarköy ilçeleri.",
         "group": "İşlenmiş ve işlenmemiş meyve ve sebzeler ile mantarlar"
       },
+      "howToFind": "Haziran 2026 tarihli bir habere göre Tekirdağ'da ve başka kentlerde satılır; hasat mayıs sonunda başlar.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
-        "Türkiye Gazetesi"
+        "Türkiye Gazetesi",
+        "Hürriyet"
       ],
       "verifiedOn": "2026-12-21"
     }
@@ -424,6 +599,8 @@
       "address": "Ortacami Mahallesi, Kolordu Caddesi, Süleymanpaşa",
       "lat": 40.9783,
       "lon": 27.51323,
+      "role": "yeme-icme",
+      "hook": "Köfteler beşer beşer gelir, böylece sonuncusu da sıcak yenir.",
       "foods": [
         "59-tekirdag-koftesi",
         "59-hayrabolu-tatlisi"
@@ -438,7 +615,29 @@
         "YouTube: Ayaküstü Lezzetler",
         "YouTube: İlker Ayrık"
       ],
-      "verifiedOn": "2026-12-21"
+      "verifiedOn": "2026-12-26"
+    }
+  ],
+  "buys": [
+    {
+      "id": "59-karacakilavuz-dimi-dokumasi",
+      "name": "Karacakılavuz Dimi Dokuması",
+      "kind": "el-sanati",
+      "hook": "On iki yöresel ana motif, dört pedallı ağaç tezgâhlarda yün ve pamuk iple işlenir.",
+      "description": "Süleymanpaşa'nın Karacakılavuz Mahallesi'yle anılan, dimi ve cicim tekniklerini birleştiren canlı görünümlü dokuma. Heybe, çanta, seccade ve minder yüzü olur. 1884-1885'te Bulgaristan'dan gelip yerleşen Türklerin getirdiği anlatılır.",
+      "registration": {
+        "no": 467,
+        "date": "2019-10-30",
+        "holder": "Tekirdağ İl Kültür ve Turizm Müdürlüğü",
+        "area": "Tekirdağ ili Süleymanpaşa ilçesi.",
+        "group": "Dokumalar"
+      },
+      "sources": [
+        "Türk Patent Coğrafi İşaretler Portalı",
+        "Küre Ansiklopedi",
+        "Sözcü"
+      ],
+      "verifiedOn": "2026-12-26"
     }
   ]
 }

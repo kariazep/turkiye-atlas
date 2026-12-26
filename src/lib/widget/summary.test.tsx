@@ -14,6 +14,7 @@ import { SAMPLE_JOURNAL, SAMPLE_TRIP_JOURNAL, deepFreeze, fullJournal, journalWi
 import { THEMES } from '../prefs/prefs';
 import { formatRoute, parseRoute } from '../route';
 import { buildWidgetSummary, paintedPlates, summaryText } from './summary';
+import type { WidgetDay } from './types';
 
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -182,15 +183,42 @@ describe('günler', () => {
     });
   });
 
-  it('kapandı dediğin kaydın gününe Yakınımda’daki kayıt gelir; öteki günler değişmez', () => {
+  // Kapatılan kayıt pencerede birden çok güne düşebilir; hangi günlere düştüğü aday sayısına bağlıdır.
+  function expectOnlyItsDaysChange(before: readonly WidgetDay[], after: readonly WidgetDay[], closedRoute: string, atlas: AtlasFiles, closed: Journal['closed']) {
+    expect(after.map(({ date }) => date)).toEqual(before.map(({ date }) => date));
+    const isItsDay = (index: number) => before[index].route === closedRoute;
+    for (const { date, name, route } of after.filter((_, index) => isItsDay(index))) {
+      const daily = recordOfTheDay(date, atlas, closed);
+      expect(name, date).toBe(daily?.record.name);
+      expect(route.split('/').at(-1), date).toBe(daily?.record.id);
+      expect(route, date).not.toBe(closedRoute);
+    }
+    expect(after.filter((_, index) => !isItsDay(index))).toEqual(before.filter((_, index) => !isItsDay(index)));
+  }
+
+  it('kapandı dediğin kaydın düştüğü her güne Yakınımda’daki kayıt gelir; öteki günler değişmez', () => {
     const before = summaryOf(EMPTY_JOURNAL).days;
-    const closedAt = before.findIndex(({ route }) => route.includes('/yer/'));
-    const route = parseRoute(`#/${before[closedAt].route}`) as { id: string };
-    const journal = setClosed(EMPTY_JOURNAL, entryKey('yer', route.id), true);
-    const after = summaryOf(journal).days;
-    expect(after[closedAt].name).toBe(recordOfTheDay(before[closedAt].date, atlasByPlate, journal.closed)?.record.name);
-    expect(after[closedAt].route).not.toBe(before[closedAt].route);
-    expect(after.toSpliced(closedAt, 1)).toEqual(before.toSpliced(closedAt, 1));
+    const closedRoute = before[before.findIndex(({ route }) => route.includes('/yer/'))].route;
+    const { id } = parseRoute(`#/${closedRoute}`) as { id: string };
+    const journal = setClosed(EMPTY_JOURNAL, entryKey('yer', id), true);
+    expectOnlyItsDaysChange(before, summaryOf(journal).days, closedRoute, atlasByPlate, journal.closed);
+  });
+
+  it('60 güne yedi aday: kapandı dediğin yerin düştüğü günlerin hepsi değişir, ötekiler değişmez', async () => {
+    const file = atlasByPlate[29];
+    const places = file.places.slice(0, 3).map((place) => ({ ...place, status: undefined }));
+    const foods = file.foods.slice(0, 4).map((food) => ({ ...food, status: undefined }));
+    const atlas: AtlasFiles = { 29: { ...file, places, foods } };
+    expect(discoverCandidates(atlas)).toHaveLength(7);
+    const summary = await summaryIn(atlas);
+    const before = summary(EMPTY_JOURNAL).days;
+    // Kapandı notu yalnızca yer ve mekâna konur.
+    for (const { id } of places) {
+      const closedRoute = `il/29/yer/${id}`;
+      expect(before.filter(({ route }) => route === closedRoute).length, id).toBeGreaterThan(1);
+      const journal = setClosed(EMPTY_JOURNAL, entryKey('yer', id), true);
+      expectOnlyItsDaysChange(before, summary(journal).days, closedRoute, atlas, journal.closed);
+    }
   });
 
   it('kendi yerin günün kaydı olmaz: defter ne olursa olsun günler atlasınkidir', () => {
