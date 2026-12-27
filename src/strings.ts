@@ -1891,6 +1891,32 @@ export const strings = {
     mahreç: 'mahreç işareti',
     geleneksel: 'geleneksel ürün adı',
   } satisfies Record<RegistrationType, string>,
+  // Hata kurtarma ekranları (D0-07): ekran sınırı ve uygulamanın kök sınırı.
+  errorScreen: {
+    title: 'Bu ekran açılamadı',
+    body: 'Bir şeyler ters gitti. Yeniden deneyebilir ya da uygulamanın başka bir bölümüne geçebilirsin.',
+    retry: 'Yeniden dene',
+    goNearby: "Yakınımda'ya dön",
+    appTitle: 'Uygulama açılamadı',
+    appBody: 'Bir şeyler ters gitti. Uygulamayı yeniden başlatmayı dene; istersen önce yedeğini al.',
+    restart: 'Uygulamayı yeniden başlat',
+    backupReadFailed: 'Defter okunamadı; yedek alınamadı.',
+    backupCancelled: 'Yedek alma iptal edildi.',
+    backupSavedOnly: 'Yedek, defterin son kaydedilen hâlinden alınır.',
+    backupFromCopy: 'Asıl defter dosyası açılamadı; yedek son sağlam kopyadan alındı. Son değişikliklerin eksik olabilir.',
+    details: 'Hata ayrıntısı',
+    copy: 'Kopyala',
+    copied: 'Hata ayrıntısı kopyalandı.',
+    copyFailed: 'Kopyalanamadı. Ayrıntıyı açıp metni elle seçebilirsin.',
+    // Kopyalanan metnin satır başları.
+    report: {
+      version: 'Uygulama sürümü',
+      name: 'Hata adı',
+      message: 'Hata iletisi',
+      componentStack: 'Bileşen yığını',
+      background: 'Son arka plan hatası',
+    },
+  },
   app: {
     // Sürüm bilgisi verilmeden yapılan yerel derlemelerde görünen sürüm adı.
     localVersion: 'yerel',

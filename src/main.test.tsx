@@ -4,13 +4,16 @@ import { act, type ReactElement } from 'react';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { page } from './screens/dom.testHelper';
 import type { App } from './App';
+import type { RootErrorBoundary } from './components/ErrorBoundary';
 import { bindAppearance } from './lib/appearance';
+import { watchBackgroundErrors } from './lib/backgroundError';
 import { createJournalStorage, createMemoryAdapter } from './lib/journal/storage';
 import { PREFS_FILE } from './lib/prefs/controller';
 import { SETTINGS_ROUTE, formatRoute } from './lib/route';
 import { strings } from './strings';
 
 type AppElement = ReactElement<Parameters<typeof App>[0]>;
+type BoundaryElement = ReactElement<Parameters<typeof RootErrorBoundary>[0] & { children: AppElement }>;
 
 // Dosyada koyu tema seçilidir; tanıtım görülmüştür (açılınca ekranı örtmesin).
 const SAVED = JSON.stringify({ schemaVersion: 1, appearance: { theme: 'dark' }, introSeen: true });
@@ -61,10 +64,13 @@ vi.mock('./lib/journal/capacitorStorage', () => {
 
 // Gerçek işlev çalışır; yalnızca çağrıları izlenir.
 vi.mock('./lib/appearance', { spy: true });
+vi.mock('./lib/backgroundError', { spy: true });
 
 const themeColor = { content: '' };
 // bindAppearance'a verilen denetleyiciler (izlenen çağrılar testler arasında silindiği için açılışta alınır).
 let bound: unknown[] = [];
+// watchBackgroundErrors'a verilen hedefler.
+let watched: unknown[] = [];
 
 // Telefon koyu temadadır: yalnızca bu sorgu eşleşir.
 const matchMedia = (query: string) => ({
@@ -92,16 +98,33 @@ beforeAll(async () => {
     await vi.waitFor(() => expect(seen.draws).not.toHaveLength(0));
   });
   bound = vi.mocked(bindAppearance).mock.calls.map(([controller]) => controller);
+  watched = vi.mocked(watchBackgroundErrors).mock.calls.map(([target]) => target);
 });
 
 describe('main.tsx', () => {
   it('ekranlara ve görünüme aynı denetleyiciyi verir; ayar dosyası bir kez okunur', () => {
     expect(bound).toHaveLength(1);
     expect(seen.draws).toHaveLength(1);
-    const app = (seen.draws[0].tree as ReactElement<{ children: AppElement }>).props.children;
+    const app = (seen.draws[0].tree as ReactElement<{ children: BoundaryElement }>).props.children.props.children;
     expect(app.props.prefsController).toBeDefined();
     expect(app.props.prefsController).toBe(bound[0]);
     expect(seen.prefsReads).toBe(1);
+  });
+
+  it('uygulamayı kök hata sınırıyla sarar; sınır ve uygulama aynı denetleyiciyi alır', async () => {
+    // Sonradan yüklenir: taklit fabrikası depoyu içe aktarmadan uygulama modülleri yüklenemez.
+    const { App } = await import('./App');
+    const { RootErrorBoundary } = await import('./components/ErrorBoundary');
+    const boundary = (seen.draws[0].tree as ReactElement<{ children: BoundaryElement }>).props.children;
+    expect(boundary.type).toBe(RootErrorBoundary);
+    expect(boundary.props.children.type).toBe(App);
+    expect(boundary.props.prefsController).toBe(bound[0]);
+    expect(boundary.props.children.props.prefsController).toBe(bound[0]);
+  });
+
+  it('çizim dışı hataları pencereden dinler', () => {
+    expect(watched).toEqual([window]);
+    expect(watched[0]).toBe(window);
   });
 
   it('dosyada koyu tema varken ilk çizim koyu temayla yapılır', () => {

@@ -1,0 +1,86 @@
+// Kurtarma ekranının "Yedek al" eylemi: defteri okur, verir, deftere yazmaz.
+import { describe, expect, it, vi } from 'vitest';
+import { EMPTY_JOURNAL, addVisit, serializeJournal } from '../journal/model';
+import { CURRENT_FILE, NEW_FILE, PREVIOUS_FILE, createMemoryAdapter } from '../journal/storage';
+import { v3FixtureText } from '../journal/fixtures.testHelper';
+import type { BackupExporterDeps } from './exporter';
+import { rescueBackup } from './rescue';
+
+const TODAY = '2026-12-14';
+const TEXTS = { title: 'başlık', dialogTitle: 'seç' };
+const TEXT = serializeJournal(addVisit(EMPTY_JOURNAL, 'yer', '23-harput-kalesi', '2026-10-01'));
+
+function setup(files: Record<string, string>, download: BackupExporterDeps['download'] = () => {}) {
+  const adapter = createMemoryAdapter(files);
+  const writes = [vi.spyOn(adapter, 'writeText'), vi.spyOn(adapter, 'rename'), vi.spyOn(adapter, 'remove')];
+  const deps: BackupExporterDeps = {
+    native: false,
+    loadShare: async () => ({ share: async () => ({}) }),
+    loadCacheFiles: async () => ({ writeText: async (name) => `file:///cache/${name}` }),
+    download: vi.fn(download),
+  };
+  const record = vi.fn(async () => {});
+  const run = () => rescueBackup(adapter, TODAY, TEXTS, deps, record);
+  const untouched = () => {
+    writes.forEach((spy) => expect(spy).not.toHaveBeenCalled());
+    expect(Object.fromEntries(adapter.files)).toEqual(files);
+  };
+  return { adapter, deps, record, run, untouched };
+}
+
+describe('rescueBackup', () => {
+  it('defteri doğru dosya adı ve metinle verir, deftere yazmaz, son yedeği kaydeder', async () => {
+    const { deps, record, run, untouched } = setup({ [CURRENT_FILE]: TEXT });
+    expect(await run()).toEqual({ outcome: 'downloaded', fromCopy: false });
+    expect(deps.download).toHaveBeenCalledWith(`turkiye-atlasi-yedek-${TODAY}.json`, TEXT);
+    expect(record).toHaveBeenCalledTimes(1);
+    untouched();
+  });
+
+  it('eski biçimli dosyada hiçbir şey yazmaz', async () => {
+    const { run, untouched } = setup({ [CURRENT_FILE]: v3FixtureText('s3-cok-ziyaretli.json') });
+    expect(await run()).toEqual({ outcome: 'downloaded', fromCopy: false });
+    untouched();
+  });
+
+  it.each([
+    ['asıl dosya bozuk, yeni kopya sağlam', { [CURRENT_FILE]: 'bozuk', [NEW_FILE]: TEXT }],
+    ['asıl dosya bozuk, önceki kopya sağlam', { [CURRENT_FILE]: 'bozuk', [PREVIOUS_FILE]: TEXT }],
+    ['asıl dosya yok, yeni kopya sağlam', { [NEW_FILE]: TEXT }],
+  ] as [string, Record<string, string>][])('%s: yedek kopyadan verilir, diske yazılmaz', async (_name, files) => {
+    const { deps, record, run, untouched } = setup(files);
+    expect(await run()).toEqual({ outcome: 'downloaded', fromCopy: true });
+    expect(deps.download).toHaveBeenCalledWith(`turkiye-atlasi-yedek-${TODAY}.json`, TEXT);
+    expect(record).toHaveBeenCalledTimes(1);
+    untouched();
+  });
+
+  it('okunamayan dosyada ve sağlam kopyası olmayan bozuk dosyada hata sonucu döner; hiçbir şey verilmez', async () => {
+    const unreadable = setup({ [CURRENT_FILE]: TEXT });
+    vi.spyOn(unreadable.adapter, 'readText').mockRejectedValue(new Error('okunamadı'));
+    const corrupt = setup({ [CURRENT_FILE]: 'bozuk' });
+    const emptyCopy = setup({ [CURRENT_FILE]: 'bozuk', [PREVIOUS_FILE]: serializeJournal(EMPTY_JOURNAL) });
+    for (const { deps, record, run, untouched } of [unreadable, corrupt, emptyCopy]) {
+      expect(await run()).toEqual({ outcome: 'read-failed', fromCopy: false });
+      expect(deps.download).not.toHaveBeenCalled();
+      expect(record).not.toHaveBeenCalled();
+      untouched();
+    }
+  });
+
+  it('boş defterde dosya vermez', async () => {
+    const { deps, run, untouched } = setup({});
+    expect(await run()).toEqual({ outcome: 'empty', fromCopy: false });
+    untouched();
+    expect(deps.download).not.toHaveBeenCalled();
+  });
+
+  it('dosya verilemezse hata sonucu döner, son yedek kaydedilmez', async () => {
+    const { record, run, untouched } = setup({ [CURRENT_FILE]: TEXT }, () => {
+      throw new Error('indirilemedi');
+    });
+    expect(await run()).toEqual({ outcome: 'export-failed', fromCopy: false });
+    expect(record).not.toHaveBeenCalled();
+    untouched();
+  });
+});
