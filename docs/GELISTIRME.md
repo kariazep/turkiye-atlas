@@ -29,6 +29,7 @@ Node.js 24 ya da üstü gerekir.
 | `npm run preview` | Derlenmiş sürümü tarayıcıda gösterir |
 | `npm run android:sync` | Derler ve Android projesine aktarır |
 | `npm run check:offline` | Derlemeden sonra: `dist/` içinde izinsiz dış adres ya da ağ çağrısı olmadığını denetler |
+| `npm run check:apk -- <apk>` | Derlenmiş APK'nın izinlerini `android/izin-listesi.txt` ile karşılaştırır; Android SDK'daki `aapt2` gerekir (`ANDROID_HOME`) |
 | `npm run check:monthly -- --out <klasör> --state <dosya>` | Eskiyen kayıtları arar ve sonucu `<klasör>/sonuc.json` dosyasına yazar; ağ ister, depoyu değiştirmez ([Aylık kontrol](#aylık-kontrol)) |
 | `npm run apply:lists` | Resmî listelerden okunan alanları (`data-raw/liste/*.json`) atlasa yazar; `-- --check` yalnızca ayrılıkları gösterir |
 | `npm run match:osm` | Yer ve mekânların OpenStreetMap kimlik adaylarını (`data-raw/kimlik/osm-adaylari.json`) yeniden üretir |
@@ -38,12 +39,14 @@ Node.js 24 ya da üstü gerekir.
 Gözle bakmak için föy üreten betikler `out/` klasörüne ya da ekrana yazar, depoya bir şey eklemez: `node scripts/map-sheet.ts <plaka>` (il haritası), `node scripts/stamp-sheet.ts` (81 damga), `node scripts/icon-sheet.ts` (tür simgeleri). `node scripts/release-stats.ts <eski klasör> <yeni klasör>` bir sürümün yeni ve güncellenen kayıt sayısını verir.
 
 ## Denetim iş akışı
-Pull request açıldığında ya da güncellendiğinde ve `main` dışındaki bir dala gönderimde “Denetim” iş akışı çalışır (`.github/workflows/denetim.yml`). Bağımlılıkları `npm ci` ile kurar, sonra sırayla `npm run lint`, `npm test`, `npm run validate:atlas`, `npm run coverage -- --check`, `npm run build` ve `npm run check:offline` komutlarını çalıştırır. Gizli değişken kullanmaz ve hiçbir şey yayımlamaz. Gönderimin son kaydının iletisinde `[skip ci]` yazıyorsa bu iş akışı da başlamaz; bu yüzden ibareyi dal kayıtlarında değil, yalnızca `main` dalına birleştirme kaydında kullan. Birleştirme çakışması olan pull request'te `pull_request` çalışması başlamaz; dala gönderim çalışması yine başlar. Aynı denetimi elde yapmak için bu komutları depo klasöründe aynı sırayla çalıştır.
+Pull request açıldığında ya da güncellendiğinde ve `main` dışındaki bir dala gönderimde “Denetim” iş akışı çalışır (`.github/workflows/denetim.yml`). Bağımlılıkları `npm ci` ile kurar, sonra sırayla `npm run lint`, `npm test`, `npm run validate:atlas`, `npm run coverage -- --check`, `npm run build` ve `npm run check:offline` komutlarını çalıştırır. Aynı iş akışındaki ikinci iş (`android`) web derlemesini Android projesine aktarır, APK'yı imzasız derler ve izinlerini denetler (`npm run check:apk`). İki iş de gizli değişken kullanmaz ve hiçbir şey yayımlamaz. Gönderimin son kaydının iletisinde `[skip ci]` yazıyorsa bu iş akışı da başlamaz; bu yüzden ibareyi dal kayıtlarında değil, yalnızca `main` dalına birleştirme kaydında kullan. Birleştirme çakışması olan pull request'te `pull_request` çalışması başlamaz; dala gönderim çalışması yine başlar. İlk işin denetimini elde yapmak için o komutları depo klasöründe aynı sırayla çalıştır; APK izin denetimi ayrıca Android SDK ister.
+
+APK izin denetimi, derlenen APK'nın kullandığı her iznin `android/izin-listesi.txt` dosyasında yazmasını ister; `aapt2`'nin izin dökümünde görünmeyen etiketler kaçmasın diye birleşik manifest de okunur. Yeni bir izin gerekiyorsa bu dosyaya eklenir ve gerekçesi pull request'te yazılır; `INTERNET` eklenemez. Listedeki `ACCESS_NETWORK_STATE` konum eklentisinin kitaplığından gelir; yalnızca bağlantı durumunu okur, `INTERNET` olmadan veri gönderilemez.
 
 İş akışlarındaki eylemler etiketle değil tam commit SHA'sıyla sabitlidir ve yanındaki yorum sürümü gösterir; sürüm yükseltirken SHA (`gh api repos/actions/<eylem>/git/ref/tags/<sürüm>` ile bulunur) ve yorum birlikte değiştirilir.
 
 ## APK nasıl derlenir
-APK'yı GitHub Actions derler (`.github/workflows/apk.yml`, “APK derle”). `main` dalına gönderimde ve elle başlatıldığında sırayla lint, test, web derlemesi, çevrimdışı denetimi (`npm run check:offline`) ve Android derlemesi çalışır; çevrimdışı denetimi ihlal bulursa APK derlenmez ve sürüm yayımlanmaz. Yalnızca `docs/` ya da `.md` dosyaları değiştiyse ya da gönderimin son kaydının iletisinde `[skip ci]` yazıyorsa başlamaz.
+APK'yı GitHub Actions derler (`.github/workflows/apk.yml`, “APK derle”). `main` dalına gönderimde ve elle başlatıldığında sırayla lint, test, web derlemesi, çevrimdışı denetimi (`npm run check:offline`) ve Android derlemesi çalışır; imzalı derlemede ardından APK izin denetimi (`npm run check:apk`) gelir. Çevrimdışı denetimi ihlal bulursa APK derlenmez ve sürüm yayımlanmaz; izin denetimi ihlal bulursa sürüm yayımlanmaz. Yalnızca `docs/` ya da `.md` dosyaları değiştiyse ya da gönderimin son kaydının iletisinde `[skip ci]` yazıyorsa başlamaz.
 
 İmza için iki gizli değişken gerekir. İkisini de yalnızca depo sahibi, GitHub'da Settings → Secrets and variables → Actions bölümünde tanımlar:
 

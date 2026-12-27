@@ -203,6 +203,11 @@ jobs:
             echo "Bu parmak izi her sürümde aynı kalmalı; değişirse güncelleme eskisinin üzerine kurulmaz."
           } >> "$GITHUB_STEP_SUMMARY"
 
+      # Birleşik manifestteki izinler listeye (android/izin-listesi.txt) uymuyorsa sürüm yayımlanmaz.
+      - name: APK izin denetimi
+        if: steps.imza.outputs.tanimli == 'true'
+        run: npm run check:apk -- android/app/build/outputs/apk/release/app-release.apk
+
       - name: Sürümü yayımla
         if: steps.imza.outputs.tanimli == 'true'
         env:
