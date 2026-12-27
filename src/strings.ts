@@ -18,7 +18,7 @@ import type {
 } from './data/atlas/types';
 import type { MarkState } from './components/Mark';
 import type { NearbyFilters } from './data/atlas/nearby';
-import type { BackupError } from './lib/backup/backup';
+import { MAX_BACKUP_BYTES, type BackupError } from './lib/backup/backup';
 import type { TableColumn } from './lib/export/table';
 import type { JournalNotice, UndoLabel } from './lib/journal/controller';
 import type { GoalKind, JournalKeyType, ListColor } from './lib/journal/model';
@@ -1377,13 +1377,15 @@ export const strings = {
     backupShared: 'Yedek hazırlandı. Kaydettiğin yeri unutma.',
     backupDownloaded: 'Yedek dosyası indirildi.',
     backupFailed: 'Yedek hazırlanamadı. Yeniden dene.',
+    // Yedek verildikten sonra, dosya geri yükleme sınırını aşıyorsa başarı metninin ardına eklenir.
+    backupTooLarge: 'Bu yedek dosyası çok büyük; uygulamanın bu sürümünde geri yüklenemeyebilir.',
     // Dışa ve içe aktarma bölümü; bağlantısı ekranın başlığıdır (exports.title).
     exportLabel: 'DIŞA VE İÇE AKTAR',
     restore: 'Geri yükle',
     restoreWorking: 'Geri yükleniyor…',
     restoreHint: 'Daha önce aldığın yedek dosyasını (.json) seç. Seçince önce ne değişeceğini gösteririm; onaylamadan hiçbir şey değişmez.',
     restoreErrors: {
-      'too-large': "Dosya çok büyük; bir Türkiye Atlası yedeği 5 MB'ı geçmez.",
+      'too-large': `Dosya çok büyük; en çok ${MAX_BACKUP_BYTES / 1024 / 1024} MB'lık yedek geri yüklenebilir.`,
       'read-failed': 'Dosya okunamadı.',
       'not-json': 'Bu dosya bir Türkiye Atlası yedeği değil.',
       'not-backup': 'Bu dosya bir Türkiye Atlası yedeği değil.',
@@ -1391,7 +1393,6 @@ export const strings = {
       'invalid-key': 'Yedek bozuk: geçersiz kayıt.',
       'invalid-mark': 'Yedek bozuk: geçersiz kayıt.',
       'invalid-date': 'Yedek bozuk: geçersiz tarih.',
-      'future-date': 'Yedek bozuk: bugünden sonraki bir tarih var.',
       'invalid-note': 'Yedek bozuk: geçersiz not.',
       'invalid-field': 'Yedek bozuk: geçersiz ziyaret bilgisi.',
       'invalid-goals': 'Yedek bozuk: geçersiz hedef ya da damga eşiği.',
@@ -1414,6 +1415,9 @@ export const strings = {
         : 'Gezilerin ve listelerin de yedektekiyle değişir.',
     // Yalnızca önceki biçimlerde yazılmış yedekte.
     confirmOldFormat: 'Bu yedek eski biçimde; yeni biçime çevrilerek yüklenir.',
+    // Yalnızca yedekte bugünden sonraki tarih taşıyan kayıt varken; geri yüklemeyi engellemez.
+    confirmFutureDates: (records: number, latestDate: string) =>
+      `Yedekteki ${records} kayıtta bugünden sonraki bir tarih var; en ileri tarih ${latestDate}. Bu, geri yüklemeyi engellemez. Yükledikten sonra ziyaretin tarihini kaydı açıp düzeltebilirsin; isteği kaldırıp yeniden eklersen bugünün tarihini alır.`,
     confirmSafety: 'Şimdiki defterin ayrı bir kopya olarak uygulamada saklanır.',
     confirm: 'Geri yükle',
     cancel: CANCEL,
