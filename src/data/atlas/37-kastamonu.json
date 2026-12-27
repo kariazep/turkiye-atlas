@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 37,
-  "updatedOn": "2026-12-25",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Derin kanyonları, çivisiz ahşap camisi, sarımsağı, pastırması ve etli ekmeğiyle bilinir.",
   "intro": "Kastamonu, Ilgaz Dağı ile Karadeniz kıyısı arasında uzanır. Merkezde kale, Nasrullah Camii ve konak müzesi görülür; Kasaba köyündeki ahşap direkli cami UNESCO Dünya Mirası Listesi'ndedir. Pınarbaşı ve Azdavay'da Küre Dağları'nın kanyonlarına seyir teraslarından bakılır, Cide'de Gideros Koyu vardır. Sofrada etli ekmek, banduma ve simit tiridi, çarşıda pastırma, Taşköprü sarımsağı ve çekme helva yer alır.",
@@ -344,7 +344,7 @@
           "name": "Tabakoğlu Pastırma",
           "kind": "uretici",
           "district": "Merkez",
-          "note": "Dördüncü kuşağın işlettiği dükkânda üretilip satılır; adresi sorulmalı."
+          "note": "Dördüncü kuşağın işlettiği dükkânda üretilip satılır."
         }
       ],
       "sources": [
@@ -760,6 +760,8 @@
       "lat": 41.3771031,
       "lon": 33.7756098,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
       "hook": "Eski medresenin girişinde yöre yemekleri bir arada bulunur.",
       "foods": [
         "37-devrekani-hindi-bandumasi"
@@ -783,6 +785,8 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
       "hook": "Bandumayı hindi etiyle hazırlar.",
       "foods": [
         "37-devrekani-hindi-bandumasi"
@@ -803,6 +807,8 @@
       "lat": 41.3780124,
       "lon": 33.7737598,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
       "hook": "Tarihî bedestenin içinde oturulup tirit yenir.",
       "foods": [
         "37-kastamonu-tiridi"
@@ -817,6 +823,203 @@
         "Nefis Yemek Tarifleri"
       ],
       "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "37-tabakoglu-pastirma",
+      "name": "Tabakoğlu Pastırma",
+      "district": "Merkez",
+      "address": "Hepkebirler Mahallesi, Mahkeme Altı Çarşı D:16",
+      "lat": null,
+      "lon": null,
+      "role": "satis",
+      "kind": "urun",
+      "basis": "yazili",
+      "founded": 1880,
+      "hook": "Pastırma satırla kesilir; çekme helva ve siyez de satılır.",
+      "foods": [
+        "37-kastamonu-pastirmasi",
+        "37-kastamonu-cekme-helvasi"
+      ],
+      "why": "Çarşı içinde, 1880'den beri üretim yaptığı yazılan pastırmacı. Mayıs 2026 tarihli bir gezi yazısı satırla kesim geleneğini anlatıyor; dükkânda sucuk, sarımsak, siyez ve çekme helva da bulunuyor.",
+      "sources": [
+        "Müthiş Yerler",
+        "bizevdeyokuz",
+        "Habertürk",
+        "Kastamonu Gazetesi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "37-izbeli-ciftligi",
+      "name": "İzbeli Çiftliği",
+      "district": "Merkez",
+      "address": "Örencik Köyü, Topçuoğlu Mahallesi, Merkez Yol Sokak No:2",
+      "lat": 41.3304329,
+      "lon": 33.7870125,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "yazili",
+      "hook": "Tarihî konağı olan çiftlikte kendi ürünleriyle köy kahvaltısı.",
+      "foods": [],
+      "why": "Örencik Köyü'nde organik tarım yapılan çiftlik; eski konağı müze gibi geziliyor. Dört ayrı yazı kahvaltısını öneriyor, biri etli ekmeğini de yazıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/2351992436"
+      },
+      "sources": [
+        "bizevdeyokuz",
+        "Nefis Yemek Tarifleri",
+        "Habertürk",
+        "Küçük Oteller",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "37-kesiciler-kuyu-kebabi",
+      "name": "Kesiciler Kuyu Kebabı",
+      "district": "Taşköprü",
+      "address": "Tabakhane Mahallesi, Atatürk Caddesi No:29",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Kuyuda pişen kuzu; soğan salatası, kimyon ve ayranla gelir.",
+      "foods": [
+        "37-taskopru-kuyu-kebabi"
+      ],
+      "why": "Taşköprü'nün eski kuyu kebapçılarından. Hürriyet'teki 2014 tarihli yazı kuyu kebabını burada anlatıyor, 2010 tarihli bir gazete yazısı işin yedinci kuşakta olduğunu yazıyor; ilçe gazetesi de 2024 listesinde adresini veriyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Hürriyet",
+        "Habertürk",
+        "Taşköprü Postası"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "37-atesogullari-kuyu-kebapcisi",
+      "name": "Ateşoğulları Meşhur Meydan Kasabı ve Kuyu Kebapçısı",
+      "district": "Taşköprü",
+      "address": "Camikebir Mahallesi, Pulcular Sokak",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "2010'da altıncı kuşağın işlettiği yazılan kuyu kebapçısı.",
+      "foods": [
+        "37-taskopru-kuyu-kebabi"
+      ],
+      "why": "Taşköprü'de, adında kasabı da taşıyan kuyu kebapçısı. 2010 tarihli bir gazete yazısı altıncı kuşağın işlettiğini yazıyor, ilçe gazetesi de 2024'te kuyu kebabı yenecek yerler arasında sayıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Habertürk",
+        "Taşköprü Postası"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "37-yilmaz-kebapci-taskopru",
+      "name": "Meşhur Yılmaz Kebapçı",
+      "district": "Taşköprü",
+      "address": "Tabakhane Mahallesi, Mimar Sinan Sokak",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Taşköprü kuyu kebabı yenen kebapçılardan.",
+      "foods": [
+        "37-taskopru-kuyu-kebabi"
+      ],
+      "why": "Taşköprü'de kuyu kebabı yapan kebapçı. Hürriyet'te Mehmet Yaşin 2016'da ilçeler ve lezzetleri yazısında adını veriyor, ilçe gazetesi de 2024 listesinde adresiyle sayıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Hürriyet",
+        "Taşköprü Postası"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "37-kircalar-kuyu-kebabi",
+      "name": "Kırcalar Kuyu Kebabı",
+      "district": "Merkez",
+      "address": "Kastamonu–İnebolu yolu, Arız",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Kent dışında, İnebolu yolunda kuyu kebabı.",
+      "foods": [
+        "37-taskopru-kuyu-kebabi"
+      ],
+      "why": "Merkez ilçede, İnebolu yolu üstündeki sade kuyu kebapçısı. Bir gezi rehberi yağlı ya da yağsız istenebildiğini, yanında ayran ve salata geldiğini yazıyor; Hürriyet'teki bir gezi yazısı da kuyu kebabı için adını veriyor. Gitmeden bakılmalı.",
+      "sources": [
+        "obilet blog",
+        "Hürriyet"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "37-memisoglu-etli-ekmek",
+      "name": "Memişoğlu Etli Ekmek",
+      "district": "Daday",
+      "address": "Merkez Mahallesi, Belediye Caddesi No:3",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "yazili",
+      "hook": "Odun fırınında soğanlı, kıymalı etli ekmek.",
+      "foods": [
+        "37-daday-etli-ekmegi"
+      ],
+      "why": "Daday ilçe merkezinde etli ekmek yapan salon. Hürriyet'te Mehmet Yaşin 2018'de Memişoğlu adıyla, bir gezi blogu 2019'da Memiş Etli Ekmek adıyla öneriyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Hürriyet",
+        "bizevdeyokuz"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "37-naila-doner",
+      "name": "Naila Döner",
+      "district": "Merkez",
+      "address": "Hepkebirler Mahallesi, Mehmet Feyzi Efendi Sokak No:4 (Nasrullah Meydanı)",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "doner",
+      "basis": "yazili",
+      "hook": "Kimyonlu kuzu döner; döner tiridi ve fındıklı sütlaç da var.",
+      "foods": [],
+      "why": "Nasrullah Meydanı'ndaki dönerci. Bir gezi rehberi döneri yalnızca kuzu etiyle yaptığını, döner tiridi ve fırın sütlaç da çıkardığını yazıyor; Hürriyet'te Mehmet Yaşin de Kastamonu yazısında adını veriyor. Gitmeden bakılmalı.",
+      "sources": [
+        "obilet blog",
+        "Hürriyet"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "37-kaya-pide-kebap",
+      "name": "Kaya Pide & Kebap",
+      "district": "Merkez",
+      "address": "Hepkebirler Mahallesi, Bakırcılar Sokak No:13 (Tabakoğlu Pastırma'nın yanı)",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "yazili",
+      "hook": "Pastırmalı ekmek; pastırmayı dışarıdan götürüp yaptırabilirsin.",
+      "foods": [
+        "37-kastamonu-pastirmasi"
+      ],
+      "why": "Çarşı içindeki pideci; pastırmalı ve etli ekmeğiyle anılıyor. Hürriyet dükkânı pastırmacının yanında gösteriyor, bir gezi rehberi ise Kuzeykent'te, Devlet Hastanesi yanında bir adres veriyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Hürriyet",
+        "obilet blog",
+        "Nefis Yemek Tarifleri"
+      ],
+      "verifiedOn": "2026-12-27"
     }
   ],
   "buys": [

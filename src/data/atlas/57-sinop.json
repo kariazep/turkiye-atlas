@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 57,
-  "updatedOn": "2026-12-25",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Doğal limanı, müzeye dönüşen cezaevi, cevizli mantısı, nokulu ve lakerdasıyla bilinir.",
   "intro": "Sinop, surlarla çevrili bir yarımadanın üzerinde kuruludur; güneyindeki liman rüzgârdan korunur. Kale, 2025'te müze olarak açılan eski cezaevi, Pervane Medresesi ve arkeoloji müzesi merkezdedir. Batıda Hamsilos koyu ve Anadolu'nun en kuzey noktası sayılan İnceburun, güneyde Erfelek'in 28 şelalesi, Boyabat'ın kalesi ve bazalt sütunları gezilir. Sofrada cevizli mantı, nokul ve lakerda; el işinde ahşap kotra maketi ile Ayancık keteni öne çıkar.",
@@ -729,11 +729,13 @@
       "lat": 42.02207,
       "lon": 35.15617,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "kanal",
       "hook": "Karışık tabak istenirse cevizli ve yoğurtlu mantı bir arada denenir.",
       "foods": [
         "57-sinop-mantisi"
       ],
-      "why": "Sinop mantısını cevizli, yoğurtlu ya da karışık porsiyonlarla sunan mantı salonu; gezi yazılarında şehrin mantı adresleri arasında anılıyor. Gitmeden bakılmalı.",
+      "why": "Sinop mantısını cevizli, yoğurtlu ya da karışık porsiyonlarla sunan mantı salonu; gezi yazılarında şehrin mantı adresleri arasında anılıyor.",
       "ids": {
         "osm": "node/1887005305"
       },
@@ -756,12 +758,14 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "kanal",
       "hook": "Öğle molasında mantının yanına cevizli ya da üzümlü nokul da alınır.",
       "foods": [
         "57-sinop-mantisi",
         "57-sinop-nokulu"
       ],
-      "why": "İskele yakınındaki köklü mantıcı; Sinop mantısının yanında nokul, börek ve kahvaltılık da sunuyor. Tur gruplarının da uğradığı yer öğle saatlerinde kalabalık oluyor. Gitmeden bakılmalı.",
+      "why": "İskele yakınındaki köklü mantıcı; Sinop mantısının yanında nokul, börek ve kahvaltılık da sunuyor. Tur gruplarının da uğradığı yer öğle saatlerinde kalabalık oluyor.",
       "sources": [
         "yemek.com",
         "YouTube: Oğuz Yenihayat",
@@ -781,11 +785,13 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "kanal",
       "hook": "Mantının tereyağı ayrı gelir; o günün yöresel yemeği de sorulur.",
       "foods": [
         "57-sinop-mantisi"
       ],
-      "why": "İş merkezinin üst katındaki ev yemekleri lokantası; Sinop mantısının yanında mısır çorbası ve güne göre değişen yöresel yemekler sunuyor. Gitmeden bakılmalı.",
+      "why": "İş merkezinin üst katındaki ev yemekleri lokantası; Sinop mantısının yanında mısır çorbası ve güne göre değişen yöresel yemekler sunuyor.",
       "sources": [
         "yemek.com",
         "YouTube: Oğuz Yenihayat",
@@ -803,11 +809,13 @@
       "lat": null,
       "lon": null,
       "role": "satis",
+      "kind": "firin",
+      "basis": "kanal",
       "hook": "Sabah alınan taze nokul, çayla birlikte yenir.",
       "foods": [
         "57-sinop-nokulu"
       ],
-      "why": "Kıymalı ve cevizli-üzümlü nokul satan fırın; alınan paket liman kıyısındaki çay bahçesine götürülebilir. Gitmeden bakılmalı.",
+      "why": "Kıymalı ve cevizli-üzümlü nokul satan fırın; alınan paket liman kıyısındaki çay bahçesine götürülebilir.",
       "sources": [
         "yemek.com",
         "YouTube: Oğuz Yenihayat",
@@ -815,6 +823,304 @@
         "sinanhamamsarilar.com"
       ],
       "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "57-balikci-akin",
+      "name": "Balıkçı Akın",
+      "district": "Merkez",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "kanal",
+      "hook": "Balık çorbası, kırlangıç çorbası ve meze.",
+      "foods": [],
+      "why": "Sinop merkezdeki balık lokantası; bir yerel rehber balığını, mezesini ve kırlangıç çorbasını anıyor. Oğuz Yenihayat'ın Aralık 2025 Sinop videosunda balık çorbasıyla geçiyor.",
+      "sources": [
+        "YouTube: Oğuz Yenihayat",
+        "sinanhamamsarilar.com",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "57-tersane-simit",
+      "name": "Tersane Simit",
+      "district": "Merkez",
+      "address": "Tuzcular Caddesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "firin",
+      "basis": "kanal",
+      "hook": "Merkezde simit almak için uğranan bir adres.",
+      "foods": [],
+      "why": "Merkezde Tuzcular Caddesi'ndeki simitçi. Bir yerel rehber şehrin simitçileri arasında sayıyor; Oğuz Yenihayat'ın Aralık 2025 Sinop videosunda da tersane simitçisi olarak geçiyor.",
+      "sources": [
+        "YouTube: Oğuz Yenihayat",
+        "sinanhamamsarilar.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "57-mantici-melahat",
+      "name": "Mantıcı Melahat",
+      "district": "Merkez",
+      "address": "Yeni Mahalle, Anasu Sokak No:3",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Ev havasında, küçük bir salonda ince hamurlu Sinop mantısı.",
+      "foods": [
+        "57-sinop-mantisi"
+      ],
+      "why": "Yeni Mahalle'deki küçük mantıcı. Bir yemek sitesi ince hamurunu ve cevizli tarafını anlatıyor, hazır mantı da satıldığını yazıyor; yerel bir rehber de mantı adresleri arasında sayıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com",
+        "sinanhamamsarilar.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "57-annemin-mantisi",
+      "name": "Annemin Mantısı",
+      "district": "Merkez",
+      "address": "İncedayı Mahallesi, Okullar Caddesi, Çakıcı Apartmanı No:3/B",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Yarısı cevizli, yarısı yoğurtlu karışık tabak istenebilir.",
+      "foods": [
+        "57-sinop-mantisi"
+      ],
+      "why": "İncedayı Mahallesi'nde küçük ve sakin bir mantı salonu. Bir yemek sitesi karışık porsiyonunu ve ince hamurunu anlatıyor; yerel bir rehber de şehrin mantıcıları arasında anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com",
+        "sinanhamamsarilar.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "57-istankol-unlu-mamulleri",
+      "name": "İstankol Unlu Mamulleri",
+      "district": "Merkez",
+      "address": "Gelincik Mahallesi, Fatih Caddesi No:50/B",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "firin",
+      "basis": "yazili",
+      "hook": "Eve götürmek için kuru ve dondurulmuş Sinop mantısı da satar.",
+      "foods": [
+        "57-sinop-nokulu",
+        "57-sinop-mantisi"
+      ],
+      "why": "Gelincik'te sabah erken açılan fırın. İki ayrı kaynak nokulu için öneriyor; bir yemek sitesi paketli kuru ve dondurulmuş mantısını da yazıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com",
+        "sinanhamamsarilar.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "57-hamurasi-manti-nokul",
+      "name": "Hamuraşı Mantı Nokul",
+      "district": "Gerze",
+      "address": "Hamidiye Mahallesi, Okullar Caddesi, İnceler Pasajı",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Mantı ile nokul aynı sofrada; katlama ve gözleme de yapılır.",
+      "foods": [
+        "57-sinop-mantisi",
+        "57-sinop-nokulu"
+      ],
+      "why": "Gerze'de pasaj içindeki hamur işi lokantası. Bir yemek sitesi cevizli ve yoğurtlu mantısını, nokulunu, katlamasını sayıyor; yerel bir rehber de nokul için öneriyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com",
+        "sinanhamamsarilar.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "57-dolunay-pastanesi",
+      "name": "Dolunay Pastanesi",
+      "district": "Merkez",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "yazili",
+      "hook": "Çarşı içinde nokul alınacak pastanelerden.",
+      "foods": [
+        "57-sinop-nokulu"
+      ],
+      "why": "Sinop çarşısındaki pastane. Yerel bir rehber nokulu için öneriyor; bir şehir rehberi de kahve molası verilecek yerler arasında sayıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "sinanhamamsarilar.com",
+        "Pegasus şehir rehberi",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "57-sekerci-mehmet-gurbuz",
+      "name": "Şekerci Mehmet Gürbüz",
+      "district": "Merkez",
+      "address": "Meydankapı Mahallesi, İskele Caddesi No:2/D",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "yazili",
+      "founded": 1964,
+      "hook": "Fındık ve cevizli Boyabat ezmesi buradan alınır.",
+      "foods": [
+        "57-boyabat-ezmesi"
+      ],
+      "why": "1964'ten beri çalıştığı yazılan şekerci. Yerel bir rehber ve 2021 tarihli bir yemek yazısı Sinop merkezde Boyabat ezmesi için öneriyor; 2022 tarihli bir gazete haberi ezmeyi bu ada ve ailesine bağlıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "GZT",
+        "sinanhamamsarilar.com",
+        "İstiklal",
+        "Hürriyet",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "57-saray-restoran",
+      "name": "Saray Restoran",
+      "district": "Merkez",
+      "address": "Liman",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "yazili",
+      "hook": "Limanda lakerda ve günün balığı.",
+      "foods": [
+        "57-sinop-lakerdasi"
+      ],
+      "why": "Sinop limanındaki balık lokantası. Yerel bir rehber lakerdası ve günün balığı için öneriyor; bir şehir rehberi de geleneksel Sinop yemekleri için sayıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "sinanhamamsarilar.com",
+        "Pegasus şehir rehberi",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "57-ozturk-restaurant-erfelek",
+      "name": "Öztürk Restaurant",
+      "district": "Erfelek",
+      "address": "Merkez Mahallesi, Belediye Hal Yeri No:7",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Erfelek'te ıslama, sulu köfte ve kahvaltı molası.",
+      "foods": [
+        "57-sinop-islamasi",
+        "57-sinop-mantisi"
+      ],
+      "why": "Erfelek'te yol üstündeki lokanta; kahvaltısı, sulu köftesi ve ıslamasıyla anılıyor. Mantı her gün çıkmadığı için önceden aranması öneriliyor. Gitmeden bakılmalı.",
+      "sources": [
+        "sinanhamamsarilar.com",
+        "yemek.com",
+        "Pegasus şehir rehberi",
+        "Culture Trip"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "57-denizalti-kahvalti",
+      "name": "Denizaltı Kahvaltı Cafe Restorant",
+      "district": "Merkez",
+      "address": "Abalı Köyü, Akliman Günübirlik Piknik Alanı No:2 (Hamsilos)",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "yazili",
+      "hook": "Akliman'da bahçe masalarında serpme kahvaltı ve kuymak.",
+      "foods": [],
+      "why": "Hamsilos yolunda, Akliman piknik alanındaki kahvaltıcı. Bir yemek sitesi serpme kahvaltısını ve kuymağını anlatıyor, bir gezi sayfası da katlama için adını veriyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "57-mavi-ay-restaurant",
+      "name": "Mavi Ay Restaurant",
+      "district": "Merkez",
+      "address": "Liman yakını",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Marina yakınında kebap, köfte, hamsi ve mantı aynı mönüde.",
+      "foods": [],
+      "why": "Sinop marinasının yakınındaki gündelik lokanta. 2017 tarihli bir gezi yazısı menemenini, köftesini, hamsisini ve mantısını sayıyor; bir gezi sayfası da mısır çorbası için adını veriyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Culture Trip",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "57-okyanus-balik-evi",
+      "name": "Okyanus Balık Evi",
+      "district": "Merkez",
+      "address": "Meydankapı Mahallesi, Kurtuluş Caddesi No:15",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "yazili",
+      "hook": "Mezgit, somon ve iskorpit; yanında levrek çorbası, mısır ekmeği.",
+      "foods": [],
+      "why": "Meydankapı'daki balık lokantası. Hürriyet'te iki ayrı yazar 2017 ve 2020'de balığı için anıyor; 2021 tarihli bir yemek yazısı levrek çorbasını ve mısır ekmeğini de sayıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Hürriyet",
+        "GZT",
+        "Sözcü"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "57-sen-pastanesi",
+      "name": "Şen Pastanesi",
+      "district": "Merkez",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "kanal",
+      "founded": 1925,
+      "hook": "Çikolata kaplı, kremalı prenses tatlısı ve revani.",
+      "foods": [],
+      "why": "1925'ten beri çalıştığı yazılan pastane. Oğuz Yenihayat'ın Aralık 2025 Sinop videosunda prenses tatlısıyla geçiyor; Hürriyet'te Mehmet Yaşin de kaymaklı dondurmayla gelen revanisini anıyor.",
+      "sources": [
+        "YouTube: Oğuz Yenihayat",
+        "Hürriyet",
+        "Sözcü",
+        "DHA"
+      ],
+      "verifiedOn": "2026-12-27"
     }
   ],
   "buys": [

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 14,
-  "updatedOn": "2026-12-25",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Abant ve Yedigöller'le, aşçılarıyla, Mudurnu ve Göynük'ün ahşap konaklarıyla bilinir.",
   "intro": "Bolu'da göller ormanın içindedir: Abant, Yedigöller, Gölcük ve Sünnet Gölü yürüyüş ve piknik için gidilen yerlerdir. Mudurnu'da ahilik geleneği çarşıda sürer; Göynük'te ahşap konaklar, Akşemseddin'in türbesi ve merdivenle çıkılan Zafer Kulesi görülür. Kışın Kartalkaya'da kayak yapılır. Aşçılar diyarı diye anılan ilde kızılcık tarhanası, kabaklı gözleme, patatesli ekmek ve Mengen'in peyniri tescillidir.",
@@ -656,17 +656,260 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "kanal",
       "hook": "Hamuru elde açılır; yoğurtlu, tuzlu ve tatlı gözleme çeşitleri vardır.",
       "foods": [
         "14-abant-kebabi"
       ],
-      "why": "Şehir merkezinde tuzlu ve tatlı gözlemeleriyle bilinen lokanta; 2024 tarihli bir rehber Abant kebabı için de anıyor. Gitmeden bakılmalı.",
+      "why": "Şehir merkezinde tuzlu ve tatlı gözlemeleriyle bilinen lokanta; 2024 tarihli bir rehber Abant kebabı için de anıyor.",
       "sources": [
         "yemek.com",
         "enuygun.com",
         "YouTube: Atakan & Cemile"
       ],
       "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "14-mercan-i",
+      "name": "Mercan-i Restaurant",
+      "district": "Merkez",
+      "address": "Tabaklar Mahallesi, Özek Sokak No:3",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Abant kebabı, Mengen pilavı ve keşli cevizli erişte aynı sofrada.",
+      "foods": [
+        "14-abant-kebabi"
+      ],
+      "why": "Bolu merkezinde yöresel yemek lokantası; Hürriyet Seyahat 2017'de 1880'den kalma bir konakta olduğunu yazıyor. yemek.com Abant kebabı ve Mengen kavurmasıyla, Hürriyet Köroğlu kebabı ve keşli eriştesiyle anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com",
+        "Hürriyet Seyahat",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "14-bi-tur",
+      "name": "Bi-Tur Restaurant",
+      "district": "Merkez",
+      "address": "Kent meydanı",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Sebze soslu Bolu köftesi ve tencere yemekleri.",
+      "foods": [],
+      "why": "Bolu'nun meydanındaki köklü lokanta. Hürriyet Seyahat 2017'de sebze soslu Bolu köftesi ve tencere yemekleriyle, Habertürk 2010'da Bolu köftesi, Köroğlu kebabı ve oğmaç çorbasıyla anlatıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Hürriyet Seyahat",
+        "Habertürk"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "14-bolu-hanzade",
+      "name": "Bolu Hanzade",
+      "district": "Merkez",
+      "address": "Karaçayır Mahallesi, Şehit Selen Paşa Caddesi No:48/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Mevsimine göre değişen yöresel Bolu yemekleri.",
+      "foods": [],
+      "why": "Karaçayır Mahallesi'nde yöresel yemek lokantası. yemek.com mevsim malzemesiyle yapılan yöre yemekleriyle, enuygun orman kebabı ve ovmaç çorbasıyla anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "14-grand-kebap",
+      "name": "Grand Kebap",
+      "district": "Merkez",
+      "address": "Borazanlar Mahallesi, Mehmet Akif Ersoy Bulvarı No:12C",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Kebabın yanında fırın ve tava yemekleri.",
+      "foods": [],
+      "why": "Borazanlar Mahallesi'nde, Osmanlı konakları denen yerdeki kebapçı. yemek.com kebap, fırın ve tava yemekleriyle, enuygun Yedigöller kebabıyla anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "14-kral-pide",
+      "name": "Kral Pide",
+      "district": "Merkez",
+      "address": "Karaçayır Mahallesi, PTT Caddesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "yazili",
+      "hook": "Odun ateşinde pide, yanında günlük sulu yemek.",
+      "foods": [],
+      "why": "Karaçayır Mahallesi'ndeki pideci. yemek.com odun ateşinde pişen pidesi ve her gün yapılan sulu yemekleriyle, enuygun çantıklı pidesiyle anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "14-mudurun-yeri",
+      "name": "Müdürün Yeri",
+      "district": "Mengen",
+      "address": "Zonguldak-Bartın yolu kavşağı",
+      "lat": 40.9385489,
+      "lon": 32.0716622,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Salçalı bulgur çorbası ve Mengen usulü sulu dana kavurma.",
+      "foods": [],
+      "why": "Mengen'de, Zonguldak-Bartın yolu kavşağındaki eski esnaf lokantası. Habertürk 2010'da bulgur çorbası ve sulu kavurmasıyla, Gazete Vatan 2018'de çorbası ve salçasız nohuduyla anlatıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/892718082"
+      },
+      "sources": [
+        "Gazete Vatan",
+        "Habertürk",
+        "enuygun",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "14-pasazade-goynuk-sofrasi",
+      "name": "Paşazade Göynük Sofrası",
+      "district": "Göynük",
+      "address": "",
+      "lat": 40.399006,
+      "lon": 30.7841673,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Keşli Göynük mantısı ve tahinli pide.",
+      "foods": [],
+      "why": "Göynük'te yöresel yemek yapan lokanta. Hürriyet Seyahat 2017'de keşli Göynük mantısı ve tahinli pidesiyle anıyor; Hürriyet yazarı Mehmet Yaşin de 2015'te Göynük durağı olarak yazmış. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/13760915322"
+      },
+      "sources": [
+        "Hürriyet Seyahat",
+        "Hürriyet",
+        "obilet blog",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "14-abant-havuzbasi",
+      "name": "Abant Havuzbaşı Restaurant",
+      "district": "Merkez",
+      "address": "Dereceören Köyü, Abant Yolu 12. km",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "yazili",
+      "hook": "Abant yolunda kiremitte alabalık; sabahları serpme kahvaltı.",
+      "foods": [],
+      "why": "Abant yolunun 12. kilometresinde, çamların arasında lokanta. enuygun'un Haziran 2026 yazısı kiremitte alabalık ve kızılcık şerbetiyle, yemek.com serpme kahvaltısı ve gözlemesiyle anıyor.",
+      "sources": [
+        "enuygun",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "14-cemil-piknik",
+      "name": "Cemil Piknik Meşhur Abant Kahvaltı",
+      "district": "Merkez",
+      "address": "Dereceören Köyü, Abant Yolu 12. km",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "yazili",
+      "hook": "Bazlama ve pişiyle kır kahvaltısı, ovmaç çorbası, kızılcık şerbeti.",
+      "foods": [],
+      "why": "Abant yolunda, Dereceören'de kır bahçeli kahvaltıcı. yemek.com bazlama ve pişisiyle, enuygun'un Haziran 2026 yazısı ovmaç çorbası ve ev yapımı kızılcık şerbetiyle anıyor.",
+      "sources": [
+        "enuygun",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "14-abant-somine",
+      "name": "Abant Şömine Et Mangal Kahvaltı Evi",
+      "district": "Merkez",
+      "address": "Akçaalan Köyü, Abant Yolu",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "yazili",
+      "hook": "Soba üstünde demlenen çay, köy yumurtası ve ev reçeli.",
+      "foods": [],
+      "why": "Abant yolunda, Akçaalan Köyü'nde kahvaltı ve mangal yeri. yemek.com peyniri, köy yumurtası ve ev reçeliyle, enuygun'un Haziran 2026 yazısı şömine başında kebabıyla anıyor.",
+      "sources": [
+        "enuygun",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "14-yorem-manti",
+      "name": "Yörem Mantı",
+      "district": "Merkez",
+      "address": "Tabaklar Mahallesi, İzzet Baysal Caddesi, Albay Sokak No:12/C",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "El açması mantı ve çıtır mantı, yanında yaprak sarma.",
+      "foods": [],
+      "why": "Bolu merkezinde, İzzet Baysal Caddesi yakınındaki mantıcı. yemek.com farklı içlerle hazırlanan el açması mantılarıyla, obilet mantısı, çıtır mantısı ve sarmasıyla anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com",
+        "obilet blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "14-mengenli-ascizade",
+      "name": "Mengenli Aşçızade Restoran",
+      "district": "Mengen",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Güveçte kuzu tandır, orman kebabı ve fırın sütlaç.",
+      "foods": [],
+      "why": "Aşçılarıyla bilinen Mengen'de bir lokanta. Hürriyet Seyahat 2017'de güveçte kuzu tandırı ve fırın sütlacıyla, obilet 2019'da orman kebabı ve sac kavurmasıyla öneriyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Hürriyet Seyahat",
+        "obilet blog"
+      ],
+      "verifiedOn": "2026-12-27"
     }
   ],
   "buys": [

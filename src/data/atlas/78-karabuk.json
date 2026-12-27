@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 78,
-  "updatedOn": "2026-12-25",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Safranbolu konakları, safranı ve lokumu, kanyonu ve mozaikli antik kentiyle bilinir.",
   "intro": "Karabük gezisinin merkezi Safranbolu'dur: 1994'ten beri UNESCO Dünya Mirası Listesi'ndeki kentte konaklar, 17. yüzyıldan kalma han ve arastalar bir arada durur. Kentin kuzeyinde Tokatlı Kanyonu, su kemeri ve cam seyir terası, Bulak köyünde Mencilis Mağarası vardır. Eskipazar'daki Hadrianopolis hayvan figürlü mozaikleriyle tanınır. Sofrada peruhi, bükme ve kuyu kebabı yer alır; safran, lokum, Eflani hindi bandırması ve Yenice ıhlamur balı tescillidir.",
@@ -691,6 +691,8 @@
       "lat": 41.24516,
       "lon": 32.69241,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
       "hook": "Boyabat kuzusu, kuyuda bütün olarak iki buçuk saat pişirilir.",
       "foods": [
         "78-safranbolu-kuyu-kebabi",
@@ -715,6 +717,8 @@
       "lat": 41.24451,
       "lon": 32.69392,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
       "hook": "Yöresel hamur işlerinin yanında sac tava ve safran çayı da sunar.",
       "foods": [
         "78-safranbolu-peruhisi",
@@ -740,6 +744,8 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
       "hook": "Menüde etli keşkek ve yaprak sarma da vardır.",
       "foods": [
         "78-safranbolu-peruhisi",
@@ -761,6 +767,8 @@
       "lat": null,
       "lon": null,
       "role": "satis",
+      "kind": "urun",
+      "basis": "yazili",
       "hook": "Dükkânın içinde bir kafe de vardır.",
       "foods": [
         "78-safranbolu-lokumu"
@@ -772,6 +780,285 @@
         "Çok Okuyan Çok Gezen"
       ],
       "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "78-cevrikkopru-restaurant",
+      "name": "Çevrikköprü Restaurant",
+      "district": "Safranbolu",
+      "address": "Kastamonu yolu 6. km",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Yol üstünde, geniş bahçede kuyu kebabı.",
+      "foods": [
+        "78-safranbolu-kuyu-kebabi",
+        "78-safranbolu-bukmesi"
+      ],
+      "why": "Kastamonu ve Yörük Köyü yolunda, fıskiyeli bahçesi olan et lokantası; çarşıda küçük bir şubesi de yazılıyor. Üç kaynak kuyu kebabı için öneriyor; bükme pide de var, tur gruplarıyla dolabiliyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Turkey from the Inside",
+        "biletbayi",
+        "Hürriyet"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "78-kilcioglu-pide",
+      "name": "Kılcıoğlu Pide",
+      "district": "Safranbolu",
+      "address": "Atatürk Mahallesi, Artunç Caddesi No:38",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "yazili",
+      "founded": 1971,
+      "hook": "Bükme için gidilen pideci; tahinli pide de çıkar.",
+      "foods": [
+        "78-safranbolu-bukmesi"
+      ],
+      "why": "1971'den beri çalıştığı yazılan pideci. İki rehber de bükmesiyle anıyor; peynirli, kıymalı ve tahinli pideleri de var. Biri dükkânı Eski Çarşı'da, öteki Atatürk Mahallesi'nde gösteriyor. Gitmeden bakılmalı.",
+      "sources": [
+        "çok gezen adam",
+        "biletbayi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "78-nil-yorem-mutfak",
+      "name": "Nil Yörem Mutfak Cafe Restaurant",
+      "district": "Safranbolu",
+      "address": "Çeşme Mahallesi, Celal Bayar Caddesi No:26",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Safranlı pilavdan safranlı zerdeye yöresel bir sofra.",
+      "foods": [
+        "78-safranli-zerde",
+        "78-safranbolu-bukmesi",
+        "78-safranbolu-peruhisi"
+      ],
+      "why": "Safranbolu'daki yöresel lokanta. Üç ayrı rehber safranlı pilavını, bükmesini ve safranlı zerdesini sayıyor; ikisi peruhiyi de yazıyor. 2018 tarihli bir yazı adresini Han Arkası Sokak'ta gösteriyor. Gitmeden bakılmalı.",
+      "sources": [
+        "lezzet.com.tr",
+        "biletbayi",
+        "Nefis Yemek Tarifleri"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "78-yoruk-sofrasi",
+      "name": "Yörük Sofrası",
+      "district": "Safranbolu",
+      "address": "Yörük Köyü, Ulusoy Caddesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Yörük Köyü gezisinde gözleme ve ev baklavası.",
+      "foods": [],
+      "why": "Yörük Köyü'ndeki köy lokantası. Üç rehber de gözlemesini ve ev baklavasını yazıyor; serpme kahvaltı da veriliyor. Gitmeden bakılmalı.",
+      "sources": [
+        "lezzet.com.tr",
+        "çok gezen adam",
+        "biletbayi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "78-tarihi-safranbolu-simitcisi",
+      "name": "Tarihi Safranbolu Simitçisi",
+      "district": "Safranbolu",
+      "address": "Çeşme Mahallesi, Eczacı Hidayet Derman Sokak (Eski Çarşı)",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "firin",
+      "basis": "yazili",
+      "hook": "Su simidi denen susamsız simit; susamlısı, galeta ve kır pidesi de var.",
+      "foods": [],
+      "why": "Eski Çarşı'daki simit fırını; susamlı ve susamsız simidi, galetası ve kır pidesiyle anılıyor. Bir kaynak aynı adla Atatürk Mahallesi'nde de bir dükkân gösteriyor. Gitmeden bakılmalı.",
+      "sources": [
+        "biletbayi",
+        "Nefis Yemek Tarifleri",
+        "lezzet.com.tr"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "78-eyvan-yore-mutfagi",
+      "name": "Eyvan Yöre Mutfağı",
+      "district": "Safranbolu",
+      "address": "Çavuş Mahallesi, Altuğ Sokak No:1 (Eski Çarşı)",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "yazili",
+      "hook": "Serpme kahvaltıda kaygana ve su böreği.",
+      "foods": [],
+      "why": "Eski Çarşı'daki yöresel lokanta. İki kaynak da öncelikle kahvaltısını öneriyor; yaprak sarması, kaygana, çorba ve ızgara da sayılıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "lezzet.com.tr",
+        "biletbayi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "78-safran-lezzet-sofrasi",
+      "name": "Safran Lezzet Sofrası",
+      "district": "Safranbolu",
+      "address": "Atatürk Mahallesi, Kaya Erdem Caddesi No:36",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "corba",
+      "basis": "yazili",
+      "hook": "Köfteli çorbadan damar tuzlamaya geniş çorba tezgâhı.",
+      "foods": [
+        "78-safranbolu-peruhisi"
+      ],
+      "why": "Kaya Erdem Caddesi'ndeki çorbacı ve lokanta. Bir gezi blogu mercimek ve köfteli çorbasını, bir başkası peruhisini, cevizli yayımını ve ızgaralarını da yazıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Museum of Wander",
+        "biletbayi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "78-safrantat",
+      "name": "Safrantat",
+      "district": "Safranbolu",
+      "address": "Atatürk Mahallesi, Kaya Erdem Caddesi No:37 (Kıranköy)",
+      "lat": null,
+      "lon": null,
+      "role": "satis",
+      "kind": "urun",
+      "basis": "yazili",
+      "founded": 1967,
+      "hook": "Lokumun yapılışı üretim yerinde izlenebilir.",
+      "foods": [
+        "78-safranbolu-lokumu"
+      ],
+      "why": "Kıranköy'deki lokum üreticisi ve dükkânı. Bir rehber ziyaretçilerin üretimi izleyebildiğini, bir başkası lokumun yanında helva, reçel ve ev baklavası satıldığını yazıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Turkey from the Inside",
+        "biletbayi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "78-boncuk-arasta-kahvesi",
+      "name": "Boncuk Arasta Kahvesi",
+      "district": "Safranbolu",
+      "address": "Çeşme Mahallesi, Arasta Arkası Sokak No:3 (Yemeniciler Arastası)",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "icecek",
+      "basis": "yazili",
+      "hook": "Közde Türk kahvesi ve karadut şerbeti.",
+      "foods": [
+        "78-safranbolu-peruhisi"
+      ],
+      "why": "Yemeniciler Arastası'nın içindeki eski kahvehane; 1661'den beri işlediği yazılıyor. Rehberler közde kahvesini ve şerbetlerini anlatıyor; peruhi, mantı ve gözleme de çıkıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "biletbayi",
+        "Nefis Yemek Tarifleri",
+        "yemek.com",
+        "etstur Let's Go",
+        "Cumhuriyet",
+        "çok gezen adam"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "78-saracoglu-kahve-evi",
+      "name": "Saraçoğlu Kahve Evi",
+      "district": "Safranbolu",
+      "address": "Çeşme Mahallesi, İzzet Paşa Sokak (Eski Çarşı)",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "icecek",
+      "basis": "yazili",
+      "hook": "Közde kahvenin yanında safran çayı ve ev yapımı şerbet.",
+      "foods": [
+        "78-safran-cayi"
+      ],
+      "why": "Eski Çarşı'daki kahve evi. Üç rehber közde pişen kahvesini yazıyor; safran çayı, lokum ve ev yapımı şerbet de sunuluyor. Gitmeden bakılmalı.",
+      "sources": [
+        "lezzet.com.tr",
+        "biletbayi",
+        "Nefis Yemek Tarifleri"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "78-kofteci-hakki-usta",
+      "name": "Köfteci Hakkı Usta",
+      "district": "Safranbolu",
+      "address": "Sadri Artunç Caddesi, Gül Apartmanı No:59/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "yazili",
+      "hook": "Köfte ekmek ve ev yapımı ayran.",
+      "foods": [],
+      "why": "Sadri Artunç Caddesi'ndeki köfteci; ızgara köftesi, köfte ekmeği ve ayranıyla anılıyor. 2017 ve 2021 tarihli iki yazı dükkânı Bağlarbaşı'nda, Halkevi Sokak'ta gösteriyor. Gitmeden bakılmalı.",
+      "sources": [
+        "biletbayi",
+        "yemek.com",
+        "obilet blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "78-havuzlu-kosk",
+      "name": "Havuzlu Köşk Et Lokantası",
+      "district": "Safranbolu",
+      "address": "Bağlarbaşı Mahallesi, Dibekönü Caddesi No:32",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Kışın iç havuzun çevresinde, yazın bahçede et yemekleri.",
+      "foods": [],
+      "why": "Bağlar'da, üst katında havuz bulunan et lokantası. İki rehber ızgara ve kebaplarını yazıyor; yöresel yemek ve sütlü kahvaltı da veriliyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Turkey from the Inside",
+        "biletbayi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "78-kadiefendi-et-lokantasi",
+      "name": "Kadıefendi Et Lokantası",
+      "district": "Safranbolu",
+      "address": "Karabük–Kastamonu yolu 12. km",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Yol üstünde kuyu kebabı; sabahları ballı kaymaklı kahvaltı.",
+      "foods": [
+        "78-safranbolu-kuyu-kebabi"
+      ],
+      "why": "Kastamonu yolunda, Yörük Köyü dönüşündeki et lokantası. Hürriyet'teki bir Safranbolu yazısı kuyu kebabı için, bir gezi rehberi kahvaltısı için adını veriyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Hürriyet",
+        "obilet blog",
+        "biletbayi"
+      ],
+      "verifiedOn": "2026-12-27"
     }
   ],
   "buys": [

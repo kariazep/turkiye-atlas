@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 81,
-  "updatedOn": "2026-12-25",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Antik tiyatrosu, şelalesi, mağaraları, Akçakoca kıyısı, kestanesi ve fındığıyla bilinir.",
   "intro": "Düzce'de Konuralp'in antik tiyatrosu ve Roma köprüsü birbirine yakındır. Akçakoca kıyısında bir Ceneviz kalesi, köylerinde çivisiz ahşap camiler vardır; Yığılca'da Sarıkaya Mağarası, Gölyaka'da kuşlarıyla Efteni Gölü gezilir. Sofrada mısır unlu köfte, acıka, mancarlı pide ve melengücceği tatlısı yer alır. Konuralp pirinci, sarı fındık, kestane, kestane balı ve kestane kabağı tescillidir; el yapımı Düzce bıçağı da öyle.",
@@ -275,7 +275,6 @@
         "date": "2017-12-28",
         "group": "Yemekler ve çorbalar"
       },
-      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -684,16 +683,193 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "kanal",
       "hook": "Aynı aile üç kuşaktır börek yapar; sabahları yanında çayla yenir.",
       "foods": [
         "81-bosnak-boregi"
       ],
-      "why": "1972'den beri börek yapan şehir merkezindeki börekçi su böreğiyle tanınır; karışık Boşnak böreği ve otlu kol böreği de yapar. Gitmeden bakılmalı.",
+      "why": "1972'den beri börek yapan şehir merkezindeki börekçi su böreğiyle tanınır; karışık Boşnak böreği ve otlu kol böreği de yapar.",
       "sources": [
         "yemek.com",
         "YouTube: Ayaküstü Lezzetler"
       ],
       "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "81-lezzet-koftecisi",
+      "name": "Lezzet Köftecisi",
+      "district": "Merkez",
+      "address": "Şehir merkezi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "kanal",
+      "hook": "Kent merkezinde Düzce köftesi.",
+      "foods": [
+        "81-duzce-koftesi"
+      ],
+      "why": "Düzce merkezindeki köfteci; Arnavut Kardeşler Köftecisi adıyla da biliniyor. Ayaküstü Lezzetler'in Ağustos 2025 videosunda Düzce köftesiyle geçiyor, Hürriyet yazarı Ebru Erke de 2022'de aynı köfteyle anlatmış.",
+      "sources": [
+        "YouTube: Ayaküstü Lezzetler",
+        "Hürriyet"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "81-kornet-dondurma",
+      "name": "Kornet Dondurma 1971",
+      "district": "Merkez",
+      "address": "Kalıcı Konutlar yolu",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "kanal",
+      "hook": "Manda sütünden dondurma.",
+      "foods": [],
+      "why": "Düzceli dondurmacı; Ayaküstü Lezzetler'in Ağustos 2025 videosunda manda sütünden dondurmasıyla geçiyor. 2019 tarihli bir yerel haber, merkezdeki büfesi yıkılınca Kalıcı Konutlar yolundaki yeni yerinde süreceğini yazıyor.",
+      "sources": [
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "81-koydeyiz",
+      "name": "Köydeyiz Kır Bahçesi",
+      "district": "Gölyaka",
+      "address": "Köprübaşı Köyü",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Köy konağında güveçte tavuk, haluj ve mevsiminde kabak tatlısı.",
+      "foods": [],
+      "why": "Gölyaka'nın Köprübaşı Köyü'nde yöresel sofra. Hürriyet 2022'de Köydeyiz Restoran adıyla güveçte tavuk ve kabak tatlısını, yemek.com bahçedeki serpme kahvaltısını ve Çerkes halujunu anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Hürriyet",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "81-mutfak-sanatlari-merkezi",
+      "name": "Düzce Mutfak Sanatları Merkezi",
+      "district": "Merkez",
+      "address": "Kazukoğlu Mahallesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "yazili",
+      "hook": "Köy kahvaltısında kuymak, pişi, Boşnak böreği ve parmak böreği.",
+      "foods": [
+        "81-bosnak-boregi"
+      ],
+      "why": "Düzce Belediyesi'nin eğitim merkezi; kahvaltı servisi var. yemek.com köy kahvaltısı ve Boşnak böreğiyle, Hürriyet 2022'de yöresel ve coğrafi işaretli yemekleriyle anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com",
+        "Hürriyet"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "81-degirmen-kir-lokantasi",
+      "name": "Değirmen Kır Lokantası",
+      "district": "Merkez",
+      "address": "Duraklar Köyü",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "yazili",
+      "hook": "Eski değirmende kızarmış Çerkes peyniri, ev reçeli ve köy yumurtası.",
+      "foods": [],
+      "why": "Duraklar Köyü'nde, bahçeli kahvaltı yeri. Hürriyet Seyahat 2017'de eski değirmende yediği Çerkes peynirli kahvaltıyı anlatıyor; yemek.com odun fırınından çıkan ekmeğini anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Hürriyet Seyahat",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "81-hamsi-balik",
+      "name": "Hamsi Balık Lokantası",
+      "district": "Akçakoca",
+      "address": "Balıkçı limanı",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "yazili",
+      "hook": "Küçük balıkçı limanının üstünde, koya bakan balıkçı.",
+      "foods": [],
+      "why": "Akçakoca'da, balıkçı limanının üstündeki balık lokantası. Habertürk 2013'te koya bakan yeriyle, Gezimanya'nın Akçakoca rehberi yemek önerileri arasında anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Habertürk",
+        "Gezimanya"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "81-kamelya",
+      "name": "Kamelya Restoran",
+      "district": "Akçakoca",
+      "address": "Sahil, şehir merkezi ile balıkçı limanı arası",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "yazili",
+      "hook": "Mısır ekmeği, meze, etli yaprak dolması ve istavrit.",
+      "foods": [],
+      "why": "Akçakoca sahilinde, merkez ile balıkçı limanı arasında lokanta. Posta 2016'da mezesi, mısır ekmeği ve istavritiyle, Habertürk 2013'te sahildeki masalarıyla anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Posta",
+        "Habertürk"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "81-iskele",
+      "name": "İskele Lokantası",
+      "district": "Akçakoca",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "yazili",
+      "hook": "Denize karşı kahvaltıda peynirli muhlama.",
+      "foods": [],
+      "why": "Akçakoca'da deniz kıyısında lokanta. Posta 2016'da denize karşı kahvaltısı ve peynirli muhlamasıyla anlatıyor; Gezimanya'nın Akçakoca rehberi de İskele Restoran adıyla balığını ve mıhlamasını anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Posta",
+        "Gezimanya"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "81-rumeli-lokantasi",
+      "name": "Rumeli Lokantası",
+      "district": "Merkez",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "kanal",
+      "hook": "Ev yemekleri, döner ve köfteyle çalışan eski bir esnaf lokantası.",
+      "foods": [],
+      "why": "Düzce merkezindeki esnaf lokantası. Ayaküstü Lezzetler'in Ağustos 2025 ve Temmuz 2026 videolarında geçiyor; Hürriyet yazarı Ebru Erke 2022'de ev yemekleriyle, obilet döneri ve Boşnak köftesiyle anıyor.",
+      "sources": [
+        "YouTube: Ayaküstü Lezzetler",
+        "Hürriyet",
+        "obilet blog"
+      ],
+      "verifiedOn": "2026-12-27"
     }
   ],
   "buys": [

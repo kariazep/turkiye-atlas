@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 5,
-  "updatedOn": "2026-12-25",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Kral mezarlarının altındaki ırmak evleri, misket elması ve çiçek bamyasıyla bilinir.",
   "intro": "Kent, Yeşilırmak'ın iki yakasında, Harşena Dağı'nın eteğinde kuruludur. Kayaya oyulmuş Pontus kral mezarları, kıyıdaki ahşap evler ve Osmanlı şehzadelerinden kalan yapılar birbirine yakındır. Taşova'da orman içindeki Borabay Gölü, Suluova'da göçmen kuşların uğradığı Yedikır, Merzifon'da resimli şadırvanıyla Kara Mustafa Paşa Camii gezilir. Sofrada baklalı dolma, toyga çorbası, keşkek ve nohut mayalı çörek yer alır; misket elması ile çiçek bamyası tescillidir.",
@@ -746,7 +746,129 @@
       "verifiedOn": "2026-12-14"
     }
   ],
-  "venues": [],
+  "venues": [
+    {
+      "id": "5-amaseia-mutfagi",
+      "name": "Amaseia Mutfağı",
+      "district": "Merkez",
+      "address": "",
+      "lat": 40.6521386,
+      "lon": 35.8301371,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "kanal",
+      "hook": "Toyga ve çiçek bamya çorbası, baklalı dolma: Amasya mutfağı bir arada.",
+      "foods": [
+        "5-amasya-toyga-corbasi",
+        "5-amasya-baklali-dolmasi",
+        "5-amasya-cicek-bamyasi"
+      ],
+      "why": "Amasya merkezinde yöresel yemek yapan lokanta. Alp Yollarda'nın Mayıs 2026 videosunda çiçek bamya çorbası, toyga ve baklalı dolmasıyla geçiyor; Pegasus rehberi ve Küçük Oteller de yöre yemekleri için anıyor.",
+      "ids": {
+        "osm": "node/9862517327"
+      },
+      "sources": [
+        "YouTube: Alp Yollarda",
+        "Pegasus şehir rehberi",
+        "Küçük Oteller",
+        "enuygun",
+        "turna.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "5-bedesten-osmanli-mutfagi",
+      "name": "Bedesten Osmanlı Mutfağı",
+      "district": "Merzifon",
+      "address": "Tarihi Merzifon Bedesteni",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Merzifon Bedesteni'nde kızgın topuza asılarak pişen topuz kebabı.",
+      "foods": [],
+      "why": "Merzifon'un tarihi bedesteninde çalışan lokanta. Haber7 ve Sabah topuz kebabıyla haber yapıyor, Pegasus rehberi geleneksel Amasya mutfağı için anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Haber7 (AA)",
+        "Sabah",
+        "enuygun",
+        "Pegasus şehir rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "5-rumi-ustanin-yeri",
+      "name": "Rumi Usta'nın Yeri",
+      "district": "Merzifon",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Bol etli Merzifon keşkeği, üstünde tereyağlı domates sosu.",
+      "foods": [
+        "5-merzifon-keskegi"
+      ],
+      "why": "Merzifon'da Kör Rumi adıyla da bilinen keşkekçi lokanta. Küçük Oteller Merzifon keşkeğiyle, Orta Karadeniz Kalkınma Ajansı'nın lezzet rehberi keşkek, kuzu dolması ve irmik helvasıyla anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Küçük Oteller",
+        "Orta Karadeniz Kalkınma Ajansı"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "5-galip-amasya-corekcisi",
+      "name": "Galip Amasya Çörekçisi",
+      "district": "Merkez",
+      "address": "Pirinçci Mahallesi, Habibi Sokak",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "firin",
+      "basis": "yazili",
+      "hook": "Üç kuşaktır pişen cevizli ve haşhaşlı Amasya çöreği.",
+      "foods": [
+        "5-amasya-coregi"
+      ],
+      "why": "Amasya'nın Pirinçci Mahallesi'nde, işin 1925'te başladığı söylenen aile çörekçisi. Habertürk'teki İHA haberi 2021'de çöreğin tescili için ustasıyla konuşmuş; obilet ve Küçük Oteller de çöreğiyle anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Habertürk (İHA)",
+        "Habertürk",
+        "obilet blog",
+        "Küçük Oteller",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "5-anadolu-manti-evi",
+      "name": "Anadolu Mantı Evi",
+      "district": "Merkez",
+      "address": "",
+      "lat": 40.6518539,
+      "lon": 35.8275467,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Amasya, Türkmen ve cevizli Sinop mantısı; yanında baklalı dolma.",
+      "foods": [
+        "5-amasya-baklali-dolmasi"
+      ],
+      "why": "Amasya merkezindeki mantıcı. obilet 2019'da mantı çeşitlerini ve baklalı dolmasını sayıyor; enuygun da öneriyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/13853482301"
+      },
+      "sources": [
+        "obilet blog",
+        "enuygun",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    }
+  ],
   "buys": [
     {
       "id": "5-amasya-semaveri",

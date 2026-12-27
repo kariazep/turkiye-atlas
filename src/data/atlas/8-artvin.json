@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 8,
-  "updatedOn": "2026-12-25",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Karagölleri, Gürcü kiliseleri, Kafkas arısının balı ve yatık döneriyle bilinir.",
   "intro": "Artvin, Çoruh vadisinin dik yamaçları ile Karadeniz kıyısı arasında uzanır. Borçka ve Şavşat'ta orman içi göller, Macahel'de Türkiye'nin ilk biyosfer rezervi, Hatila'da cam seyir terası vardır. Yusufeli, Ardanuç ve Şavşat'ta Gürcü krallıklarından kalma kiliseler ve kaleler görülür; İşhan ve Barhal'a girilebiliyor mu, gitmeden bakılmalı. Eski Yusufeli baraj gölünün altında kaldı. Sofrada yatık döner, puçuko ve kete, kıyıda hamsili ekmek yer alır; Hatila ve Arhavi balları tescillidir.",
@@ -656,5 +656,240 @@
       "verifiedOn": "2026-12-14"
     }
   ],
-  "venues": []
+  "venues": [
+    {
+      "id": "8-mencuna-restaurant",
+      "name": "Mençuna Restaurant",
+      "district": "Arhavi",
+      "address": "Kamilet Vadisi, Mençuna Şelalesi yolu",
+      "lat": 41.2519126,
+      "lon": 41.3552644,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "tek-yayin",
+      "hook": "Şelale yolunda otlu mıhlama, kızarmış peynir ve hamsili ekmek yenir.",
+      "foods": [],
+      "why": "Arhavi'nin Kamilet Vadisi'nde, Mençuna Şelalesi yolundaki lokanta. Time Out İstanbul'un 2016 tarihli Karadeniz rehberinde otlu mıhlaması ve hamsili ekmeğiyle anılıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/3144563183"
+      },
+      "sources": [
+        "Time Out İstanbul",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "8-dede-kebap",
+      "name": "Dede Kebap",
+      "district": "Ardanuç",
+      "address": "Merkez Mahallesi, Hükümet Caddesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Öğleye doğru tükenen cağ kebabı; kuzu şiş ve döner de var.",
+      "foods": [
+        "8-artvin-cag-kebabi"
+      ],
+      "why": "Ardanuç'un cağ kebapçısı; Meşhur Dede Kebapçılık adıyla da geçiyor. Hürriyet Aralık 2023'te cağ kebabı için öneriyor, Küçük Oteller etin öğle saatlerinde bittiğini yazıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Hürriyet",
+        "obilet blog",
+        "Küçük Oteller",
+        "bizevdeyokuz"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "8-kristal-pide",
+      "name": "Kristal Pide",
+      "district": "Hopa",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "yazili",
+      "hook": "Kavurmalı, yumurtalı ve sebzeli karışık pide.",
+      "foods": [],
+      "why": "Hopa'daki pideci. Hürriyet Aralık 2023'teki Artvin yazısında pide için öneriyor; bizevdeyokuz kavurmalı ve yumurtalı özel pidesini anlatıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Hürriyet",
+        "bizevdeyokuz"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "8-saklica-lokantasi",
+      "name": "Saklıca Lokantası",
+      "district": "Merkez",
+      "address": "Çarşı Mahallesi, Cumhuriyet Caddesi No:51",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "tek-yayin",
+      "hook": "Pilav üstü kuru fasulye ve ev yemekleri.",
+      "foods": [],
+      "why": "Artvin çarşısındaki ev yemekleri lokantası. obilet 2020'de pilav üstü kuru fasulyesi ve şeker fasulyesiyle anıyor; tek kaynak bu yazı. Gitmeden bakılmalı.",
+      "sources": [
+        "obilet blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "8-sevgi-sofrasi",
+      "name": "Sevgi Sofrası",
+      "district": "Merkez",
+      "address": "Çarşı Mahallesi, Hürriyet Caddesi No:4",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "tek-yayin",
+      "hook": "Yöre yemekleri ve kahvaltı, ev sofrası düzeninde.",
+      "foods": [],
+      "why": "Artvin çarşısında yöre yemekleri yapan lokanta. obilet 2020'de ev havasını ve kahvaltısını anlatıyor; tek kaynak bu yazı. Gitmeden bakılmalı.",
+      "sources": [
+        "obilet blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "8-cardak-restaurant",
+      "name": "Çardak Restaurant",
+      "district": "Merkez",
+      "address": "Çarşı Mahallesi, İnönü Caddesi, Aksakaloğlu İşhanı, kat 2",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "tek-yayin",
+      "hook": "Kuzu şiş ve mısır ununa bulanmış hamsi tava.",
+      "foods": [],
+      "why": "Artvin çarşısında, bir işhanının ikinci katındaki et ve balık lokantası. obilet 2020'de kuzu şişi ve hamsi tavasıyla anıyor; tek kaynak bu yazı. Gitmeden bakılmalı.",
+      "sources": [
+        "obilet blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "8-dereboyu-alabalik",
+      "name": "Dereboyu Alabalık Restaurant",
+      "district": "Merkez",
+      "address": "Dere Mahallesi, Yurttaş Saraç Caddesi No:116",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "tek-yayin",
+      "hook": "Taze alabalık; et yemeği de bulunur.",
+      "foods": [],
+      "why": "Artvin'in Dere Mahallesi'ndeki alabalık lokantası. obilet 2020'de balığını öne çıkarıyor; tek kaynak bu yazı. Gitmeden bakılmalı.",
+      "sources": [
+        "obilet blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "8-artvin-kultur-evi",
+      "name": "Artvin Kültür Evi",
+      "district": "Merkez",
+      "address": "Orta Mahalle, Şen Sokak No:2",
+      "lat": 41.1794316,
+      "lon": 41.8270773,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "tek-yayin",
+      "hook": "Semaver çayı ve kuymakla yöre kahvaltısı.",
+      "foods": [],
+      "why": "Artvin'in Orta Mahallesi'nde yöre ürünleriyle kahvaltı veren yer. obilet 2020'de kuymağını ve semaver çayını anıyor; tek kaynak bu yazı. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/1101437235"
+      },
+      "sources": [
+        "obilet blog",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "8-fener-restaurant",
+      "name": "Fener Restaurant",
+      "district": "Arhavi",
+      "address": "Açık Hacılar Mahallesi, Fener Mevkii No:109/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "tek-yayin",
+      "hook": "Alabalık ve mısır ununa bulanmış hamsi tava.",
+      "foods": [],
+      "why": "Arhavi'nin Fener mevkisindeki balık lokantası. obilet 2020'de alabalığı ve hamsi tavasıyla anıyor; tek kaynak bu yazı. Gitmeden bakılmalı.",
+      "sources": [
+        "obilet blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "8-ciftekopru-restaurant",
+      "name": "Çifteköprü Restaurant",
+      "district": "Arhavi",
+      "address": "Çifteköprü mevkii",
+      "lat": 41.27632,
+      "lon": 41.3760727,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "tek-yayin",
+      "hook": "Çifte köprülerin yanında kuymak, sac kavurma ve Laz böreği.",
+      "foods": [],
+      "why": "Arhavi'de, Çifteköprü'nün kıyısındaki lokanta. obilet 2020'de kuymağı, sac kavurması ve Laz böreğiyle anıyor; tek kaynak bu yazı. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/6536626247"
+      },
+      "sources": [
+        "obilet blog",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "8-pona-alabalik",
+      "name": "Pona Alabalık Tesisleri",
+      "district": "Şavşat",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "tek-yayin",
+      "hook": "Tereyağında alabalık, ardından dondurmalı irmik tatlısı.",
+      "foods": [],
+      "why": "Şavşat'taki alabalık lokantası. Küçük Oteller tereyağında pişen alabalığını ve dondurmalı irmik tatlısını öneriyor; tek kaynak bu sayfa. Gitmeden bakılmalı.",
+      "sources": [
+        "Küçük Oteller"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "8-iki-kizkardes-pide",
+      "name": "İki Kızkardeş Öğretmen Pidecisi",
+      "district": "Şavşat",
+      "address": "Çarşı içi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "tek-yayin",
+      "hook": "Şavşat çarşısında pide.",
+      "foods": [],
+      "why": "Şavşat çarşısının içindeki pideci. Küçük Oteller Artvin sayfasında pidesini öneriyor; tek kaynak bu site. Gitmeden bakılmalı.",
+      "sources": [
+        "Küçük Oteller"
+      ],
+      "verifiedOn": "2026-12-27"
+    }
+  ]
 }

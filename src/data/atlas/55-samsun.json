@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 55,
-  "updatedOn": "2026-12-25",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Atatürk'ün karaya çıktığı kıyı, kuşlarıyla bir delta ve ilçe ilçe değişen pideler.",
   "intro": "Samsun, Karadeniz kıyısındadır; Kızılırmak burada geniş bir deltayla denize ulaşır. Merkezde 19 Mayıs 1919'un izleri, Onur Anıtı ve Amisos'un altın takıları görülür. Bafra'da kuş cenneti, Vezirköprü'de tekneyle gezilen Şahinkaya Kanyonu, Çarşamba'da 1206 dolayında yapılan ahşap cami vardır; cami 2026'da onarıma alındı. Pide Bafra'da kapalı, Terme'de açık yapılır; yol üstünde Çakallı menemeni, kışın da kaz tiridi yenir.",
@@ -698,17 +698,20 @@
       "lat": 41.14131,
       "lon": 36.11624,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
       "hook": "Kazlar tandır tipi fırında 6-8 saat pişer, kendi yağıyla yapılan pilava konur.",
       "foods": [
         "55-samsun-kaz-tiridi",
         "55-cakalli-menemeni"
       ],
-      "why": "Selçuklu döneminden kalan Çakallı Han'ı büyükşehir belediyesi 2012'de onarıp lokantaya çevirdi. Kasım-nisan arasındaki kaz tiridi mevsiminde öne çıkıyor; Çakallı menemeni de pide ile sunuluyor. Gitmeden bakılmalı.",
+      "why": "Selçuklu döneminden kalan Çakallı Han'ı büyükşehir belediyesi 2012'de onarıp lokantaya çevirdi. Kasım-nisan arasındaki kaz tiridi mevsiminde öne çıkıyor; Çakallı menemeni de pide ile sunuluyor.",
       "sources": [
         "DHA",
         "yemek.com",
         "Wikidata",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
       ],
       "verifiedOn": "2026-12-25"
     },
@@ -720,15 +723,19 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "secki",
       "hook": "Çarşamba usulü pide için bir pide rehberinde önerilir.",
       "foods": [
         "55-carsamba-pidesi"
       ],
-      "why": "Çarşamba'nın Orta Mahallesi'nde yöre usulü pide yapan salon. Gitmeden bakılmalı.",
+      "why": "Çarşamba'da yöre usulü pide yapan salon. Bir pide rehberi Orta Mahallesi'ni, Bakanlığın 2026 Lezzet Noktaları listesi otogar karşısında Yeni Samsun Caddesi No:134/A'yı adres gösteriyor.",
       "sources": [
         "yemek.com",
         "YouTube: Atakan & Cemile",
-        "YouTube: Ayaküstü Lezzetler"
+        "YouTube: Ayaküstü Lezzetler",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Gurman Atlas"
       ],
       "verifiedOn": "2026-12-25"
     },
@@ -740,11 +747,13 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "kanal",
       "hook": "Atakum'da, Çakallı'ya gitmeden sucuklu ya da kavurmalı menemen yenir.",
       "foods": [
         "55-cakalli-menemeni"
       ],
-      "why": "Kent içinde, Atakum'da Çakallı usulü menemen yapan lokanta; sade menemenin yanında kasap sucuklu ve dana kavurmalı türleri ile kuymak sunuyor. Gitmeden bakılmalı.",
+      "why": "Kent içinde, Atakum'da Çakallı usulü menemen yapan lokanta; sade menemenin yanında kasap sucuklu ve dana kavurmalı türleri ile kuymak sunuyor.",
       "sources": [
         "yemek.com",
         "YouTube: Atakan & Cemile"
@@ -759,18 +768,21 @@
       "lat": 41.18121,
       "lon": 36.1124,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
       "hook": "Samsun-Ankara yolunun 26. kilometresinde, Çakallı'daki yol üstü menemencisidir.",
       "foods": [
         "55-cakalli-menemeni"
       ],
-      "why": "Çakallı yöresindeki menemencilerin en eskilerinden ve en bilinenlerinden sayılan yol üstü lokanta; menemeni bakır tavada sade ya da sucuklu, kavurmalı, pastırmalı olarak sunuyor, kuymak ve pişi de var. Gitmeden bakılmalı.",
+      "why": "Çakallı yöresindeki menemencilerin en eskilerinden ve en bilinenlerinden sayılan yol üstü lokanta; menemeni bakır tavada sade ya da sucuklu, kavurmalı, pastırmalı olarak sunuyor, kuymak ve pişi de var.",
       "ids": {
         "osm": "way/504037781"
       },
       "sources": [
         "Haber Gazetesi",
         "yemek.com",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
       ],
       "verifiedOn": "2026-12-25"
     },
@@ -782,15 +794,18 @@
       "lat": null,
       "lon": null,
       "role": "satis",
+      "kind": "firin",
+      "basis": "kanal",
       "hook": "Nokul yerinde yenir ya da internetten sipariş edilir.",
       "foods": [
         "55-bafra-nokulu"
       ],
-      "why": "Bafra'nın Hacınabi Mahallesi'ndeki bu dükkân nokul için öneriliyor; adı yerel bir gazetenin Ocak 2026 tarihli nokul rehberinde ve iki yemek-gezi sitesinde geçiyor. Gitmeden bakılmalı.",
+      "why": "Bafra'nın Hacınabi Mahallesi'ndeki bu dükkân nokul için öneriliyor; adı yerel bir gazetenin Ocak 2026 tarihli nokul rehberinde ve iki yemek-gezi sitesinde geçiyor. Bakanlığın Lezzet Noktaları listesi aynı adı Atakum'daki adresiyle yazıyor.",
       "sources": [
         "Haber Gazetesi",
         "enuygun",
-        "yemek.com"
+        "yemek.com",
+        "YouTube: Atakan & Cemile"
       ],
       "verifiedOn": "2026-12-25"
     },
@@ -802,6 +817,8 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "yazili",
       "hook": "Bir yemek yazarı, 2026'daki iki Samsun yazısında da pide için burayı önerdi.",
       "foods": [
         "55-bafra-pidesi"
@@ -814,6 +831,316 @@
         "Haber Gazetesi"
       ],
       "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "55-bizler-pide-salonu",
+      "name": "Bizler Pide Salonu",
+      "district": "Terme",
+      "address": "Çağlayan Caddesi No:7",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "secki",
+      "hook": "İnce hamurlu Terme pidesinin yanında Terme pirinçli çorba da var.",
+      "foods": [
+        "55-terme-pidesi"
+      ],
+      "why": "Terme'de, Çağlayan Caddesi'nde pideci. Hürriyet Seyahat ve yemek.com onu Terme pidesiyle anıyor; yumurtalı karışık pidesi de anlatılıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com",
+        "Hürriyet Seyahat"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "55-istek-pide",
+      "name": "İstek Pide",
+      "district": "Çarşamba",
+      "address": "Beylerce Mahallesi, Yeni Samsun Caddesi No:293",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "secki",
+      "hook": "Çarşamba'da, Yeni Samsun Caddesi üzerinde pide salonu.",
+      "foods": [
+        "55-carsamba-pidesi"
+      ],
+      "why": "Çarşamba'nın Beylerce Mahallesi'nde pideci. Bakanlığın Lezzet Noktaları listesinde yer alıyor. İlçede “İstek” adını taşıyan başka pideciler de var; bu kayıt listedeki adresi gösterir.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "55-efor-pide-salonu",
+      "name": "Efor Pide Salonu",
+      "district": "Atakum",
+      "address": "Güzelyalı Mahallesi, Atatürk Bulvarı No:118/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "secki",
+      "hook": "Çarşamba pidesini ilçeye gitmeden Atakum'da yemek için bir durak.",
+      "foods": [
+        "55-carsamba-pidesi"
+      ],
+      "why": "Atakum'un Güzelyalı Mahallesi'nde pideci. Ayaküstü Lezzetler'in Mayıs 2026 videosunda Çarşamba pidesiyle geçiyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "55-istiklal-simit-firini",
+      "name": "İstiklal Simit Fırını",
+      "district": "İlkadım",
+      "address": "Ulugazi Mahallesi, İstiklal Caddesi No:14",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "firin",
+      "basis": "secki",
+      "hook": "Kazan simidinin yanında yumurta akı ve şekerle yapılan atom da satılır.",
+      "foods": [
+        "55-samsun-simidi"
+      ],
+      "why": "İlkadım'da simit fırını. yemek.com tabanı çıtır, üstü yumuşak kazan simidini ve Samsun'a özgü atom tatlısını anıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "55-ozen-simit",
+      "name": "Özen Simit",
+      "district": "İlkadım",
+      "address": "19 Mayıs Mahallesi, Cumhuriyet Caddesi No:36",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "firin",
+      "basis": "secki",
+      "hook": "Kent merkezinde, Cumhuriyet Caddesi'nde simitçi.",
+      "foods": [
+        "55-samsun-simidi"
+      ],
+      "why": "İlkadım'ın 19 Mayıs Mahallesi'nde simitçi. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "55-kavak-tirit-evi",
+      "name": "Kavak Tirit Evi",
+      "district": "Kavak",
+      "address": "Yaşar Doğu Mahallesi, 101. Cadde No:15",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Kaz eti, bulgur pilavı ve yağlı yufkayla büyük tepside gelir; önceden yer ayırtılır.",
+      "foods": [
+        "55-samsun-kaz-tiridi"
+      ],
+      "why": "Kavak'ta belediyenin işlettiği lokanta. Aralık 2025 tarihli habere göre kaz tiridi turşuyla sunuluyor ve rezervasyon gerekiyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Gazete Vatan",
+        "Pegasus şehir rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "55-vezirkopru-tirit-evi",
+      "name": "Tirit Evi",
+      "district": "Vezirköprü",
+      "address": "Esenyurt Mahallesi No:17",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Vezirköprü'nün Esenyurt Mahallesi'nde, adını tek bir yemekten alan lokanta.",
+      "foods": [
+        "55-samsun-kaz-tiridi"
+      ],
+      "why": "Vezirköprü'de adı yöre yemeği tiritten gelen lokanta. Bakanlığın Lezzet Noktaları listesinde yer alıyor. Kavak'taki belediye işletmesiyle karıştırılmamalı.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "55-tarihi-bafra-lokumcusu",
+      "name": "Tarihi Bafra Lokumcusu",
+      "district": "İlkadım",
+      "address": "19 Mayıs Mahallesi, Gazi Caddesi No:102/4",
+      "lat": null,
+      "lon": null,
+      "role": "satis",
+      "kind": "urun",
+      "basis": "secki",
+      "founded": 1887,
+      "hook": "1887 tarihli, dört kuşaktır süren bir lokumcunun kent merkezindeki dükkânı.",
+      "foods": [
+        "55-bafra-kaymakli-lokum"
+      ],
+      "why": "İlkadım'da, Gazi Caddesi'nde lokum dükkânı. Haber Gazetesi'nin Ocak 2026 yazısı işletmeyi 1887'ye dayandırıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Haber Gazetesi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "55-halil-usta-bafra-pidesi",
+      "name": "Halil Usta Bafra Pidesi",
+      "district": "Bafra",
+      "address": "Tabakhane Mahallesi, Çakır Mahmut Caddesi No:2",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "yazili",
+      "founded": 2006,
+      "hook": "Kıymalı, kuşbaşılı, sucuklu ve pastırmalı Bafra pidesi yapılır.",
+      "foods": [
+        "55-bafra-pidesi"
+      ],
+      "why": "Bafra'nın Tabakhane Mahallesi'nde pideci. yemek.com 2006'dan beri çalıştığını yazıyor; enuygun da Bafra pidesi için anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "55-sehir-lokantasi-carsamba",
+      "name": "Şehir Lokantası",
+      "district": "Çarşamba",
+      "address": "Orta Mahalle, Dr. Ata Giritli Caddesi No:3",
+      "lat": 41.1996647,
+      "lon": 36.7275249,
+      "role": "yeme-icme",
+      "kind": "doner",
+      "basis": "secki",
+      "hook": "Közde pişen döneri yoğurt, salça ve karabiberle terbiye edilir.",
+      "foods": [],
+      "why": "Çarşamba'nın Orta Mahallesi'nde esnaf lokantası. Gurman Atlas dönerini anlatıyor; Atakan & Cemile'nin Ekim 2026 videosunda közde dönerle geçiyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "node/10151460217"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Gurman Atlas",
+        "YouTube: Atakan & Cemile",
+        "YouTube: Ayaküstü Lezzetler",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "55-ikizler-tandir",
+      "name": "İkizler Tandır",
+      "district": "İlkadım",
+      "address": "Kale Mahallesi, Kazımpaşa Caddesi No:5",
+      "lat": 41.2913674,
+      "lon": 36.3339049,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Kuzu tandırın yanında kelle çorbası ve ev yemekleri bulunur.",
+      "foods": [],
+      "why": "İlkadım'ın Kale Mahallesi'nde tandırcı. yemek.com ve Pegasus tandırıyla anıyor; Ayaküstü Lezzetler'in Temmuz 2026 videosunda geçiyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "way/888222979"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com",
+        "Pegasus şehir rehberi",
+        "YouTube: Ayaküstü Lezzetler",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "55-lezzet-doner-1925",
+      "name": "Lezzet Döner 1925",
+      "district": "İlkadım",
+      "address": "Pazar Mahallesi, Şeyh Hamza Sokak No:3",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "doner",
+      "basis": "secki",
+      "founded": 1925,
+      "hook": "Odun ateşinde pişen döner yağlı pideyle verilir; 15.00'ten sonraya kalmaz.",
+      "foods": [],
+      "why": "İlkadım'da 1925'ten beri çalışan dönerci. Hürriyet Seyahat, Karayaka kuzusu kullandığını ve dönerin 15.00'ten sonraya kalmadığını yazıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Hürriyet Seyahat",
+        "yemek.com",
+        "Türkiye Gazetesi",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "55-pamuk-kardesler-batipark",
+      "name": "Pamuk Kardeşler Batıpark",
+      "district": "İlkadım",
+      "address": "Batıpark Dolgu Sahası, Baruthane No:69",
+      "lat": 41.3219217,
+      "lon": 36.3307263,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "secki",
+      "hook": "Kalkan, barbun ve mezgit gibi balıklar mezelerle sunulur.",
+      "foods": [],
+      "why": "İlkadım'da, Batıpark'ta balıkçı. Türkiye Gazetesi'nin Ağustos 2026 yazısı işletmeyi deniz ürünleri ve mezeleriyle anıyor. MICHELIN Rehberi'nin 2027 seçkisinde ve Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "way/1125143364"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "MICHELIN Rehberi",
+        "Türkiye Gazetesi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "55-samsun-pidecisi-nuri-usta",
+      "name": "Samsun Pidecisi Nuri Usta",
+      "district": "İlkadım",
+      "address": "Karadeniz Mahallesi, Aziziye Caddesi No:29",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "yazili",
+      "hook": "Kapalı kıymalı pide de açık karışık pide de çıkar; salonu küçüktür.",
+      "foods": [
+        "55-bafra-pidesi",
+        "55-terme-pidesi"
+      ],
+      "why": "İlkadım'da pideci. Haber Gazetesi'nin Eylül 2025 yazısı Bafra ve Terme pidesiyle, Pegasus ile yemek.com Samsun pidesiyle anıyor; öğlen sıra olabildiği yazılıyor.",
+      "sources": [
+        "Haber Gazetesi",
+        "yemek.com",
+        "Pegasus şehir rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
     }
   ],
   "buys": [

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 29,
-  "updatedOn": "2026-12-25",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Karaca Mağarası, terk edilmiş Santa evleri, dut pestili ve kömesiyle bilinir.",
   "intro": "Gümüşhane, eski maden yerleşimleri ve taş kiliseleriyle gezilir. Merkezde Süleymaniye Mahallesi, Santa Harabeleri, Krom Vadisi ve İmera Manastırı; Torul'da Karaca Mağarası, Limni Gölü ve cam seyir terası vardır. Kelkit'te Roma lejyonunun üssü Satala, Şiran'da Tomara Şelalesi ile kayaya oyulmuş Çakırkaya Manastırı görülür. Dut pestili, köme, siron, kete, deleme peyniri, Araköy ekmeği, kök pekmezi ve Kelkit şeker fasulyesi tescillidir.",
@@ -325,7 +325,7 @@
         "holder": "Gümüşhane İl Özel İdaresi",
         "group": "Çikolata, şekerleme ve türevi ürünler"
       },
-      "howToFind": "Bir üretici 2018'de, bayileriyle ülkenin her yanına ulaştığını söyledi. Satıldığı bir yer kaynaklarda bulunamadı.",
+      "howToFind": "Bir üretici 2018'de, bayileriyle ülkenin her yanına ulaştığını söyledi.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -359,7 +359,7 @@
         "date": "2004-12-27",
         "group": "Çikolata, şekerleme ve türevi ürünler"
       },
-      "howToFind": "Bir üretici 2018'de, bayileriyle ülkenin her yanına ulaştığını söyledi. Satıldığı bir yer kaynaklarda bulunamadı.",
+      "howToFind": "Bir üretici 2018'de, bayileriyle ülkenin her yanına ulaştığını söyledi.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -600,7 +600,49 @@
       "verifiedOn": "2026-12-25"
     }
   ],
-  "venues": [],
+  "venues": [
+    {
+      "id": "29-gumushaneden-com-magazasi",
+      "name": "Gümüşhaneden.com",
+      "district": "Merkez",
+      "address": "Karaer Mahallesi, Atatürk Caddesi No:17",
+      "lat": null,
+      "lon": null,
+      "role": "satis",
+      "kind": "urun",
+      "basis": "tek-yayin",
+      "hook": "Kent merkezinde pestil, köme ve başka yöresel ürünler satılır.",
+      "foods": [
+        "29-gumushane-dut-pestili",
+        "29-gumushane-komesi"
+      ],
+      "why": "Atatürk Caddesi'ndeki yöresel ürün mağazası. Yerel gazetenin Haziran 2026 tarihli haberi, internetten satış yapan markanın ilk dükkânının açıldığını yazıyor; tescilli pestil ve kömeyle anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Gümüşhane Olay"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "29-tugrulbey-otagi",
+      "name": "Tuğrulbey Otağı",
+      "district": "Torul",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "tek-yayin",
+      "hook": "Siron, et, yoğurt ve tereyağıyla kurulan Ardasa siron kebabı sunulur.",
+      "foods": [
+        "29-gumushane-sironu"
+      ],
+      "why": "Torul'un eski adını taşıyan Ardasa siron kebabının sunulduğu yer; 2019 tarihli bir haber yemeği siron, yoğurt ve Zigana'da otlayan hayvanların etiyle anlatıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "NTV"
+      ],
+      "verifiedOn": "2026-12-27"
+    }
+  ],
   "buys": [
     {
       "id": "29-gumushane-dolek-guveci",

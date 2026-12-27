@@ -539,6 +539,26 @@
       "shared": false
     },
     {
+      "key": "mekan:5-amaseia-mutfagi",
+      "osm": "node/9862517327",
+      "fetchedOn": "2026-12-14",
+      "name": "Amayseia Mutfaği",
+      "lat": 40.6521386,
+      "lon": 35.8301371,
+      "nameMatches": false,
+      "shared": false
+    },
+    {
+      "key": "mekan:5-anadolu-manti-evi",
+      "osm": "node/13853482301",
+      "fetchedOn": "2026-12-14",
+      "name": "Anadolu Manti Evi",
+      "lat": 40.6518539,
+      "lon": 35.8275467,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
       "key": "yer:6-anadolu-medeniyetleri-muzesi",
       "osm": "way/363095473",
       "fetchedOn": "2026-12-20",
@@ -1259,6 +1279,36 @@
       "wikidata": "Q111825"
     },
     {
+      "key": "mekan:8-artvin-kultur-evi",
+      "osm": "way/1101437235",
+      "fetchedOn": "2026-12-14",
+      "name": "Artvin Kültür Evi",
+      "lat": 41.1794316,
+      "lon": 41.8270773,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:8-ciftekopru-restaurant",
+      "osm": "node/6536626247",
+      "fetchedOn": "2026-12-14",
+      "name": "Çifteköprü Restaurant",
+      "lat": 41.27632,
+      "lon": 41.3760727,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:8-mencuna-restaurant",
+      "osm": "node/3144563183",
+      "fetchedOn": "2026-12-14",
+      "name": "Mençuna Restaurant",
+      "lat": 41.2519126,
+      "lon": 41.3552644,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
       "key": "yer:9-afrodisias",
       "osm": "way/115551890",
       "fetchedOn": "2026-12-14",
@@ -1927,6 +1977,26 @@
       "nameMatches": true,
       "shared": false,
       "wikidata": "Q20476974"
+    },
+    {
+      "key": "mekan:14-mudurun-yeri",
+      "osm": "way/892718082",
+      "fetchedOn": "2026-12-14",
+      "name": "Müdür'ün Yeri",
+      "lat": 40.9385489,
+      "lon": 32.0716622,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:14-pasazade-goynuk-sofrasi",
+      "osm": "node/13760915322",
+      "fetchedOn": "2026-12-14",
+      "name": "Paşazade Göynük Sofrası",
+      "lat": 40.399006,
+      "lon": 30.7841673,
+      "nameMatches": true,
+      "shared": false
     },
     {
       "key": "yer:15-akcakoy-lavanta",
@@ -2641,6 +2711,16 @@
       "nameMatches": true,
       "shared": false,
       "wikidata": "Q529923"
+    },
+    {
+      "key": "mekan:19-ozbeyler-park-iskender",
+      "osm": "node/10112400442",
+      "fetchedOn": "2026-12-14",
+      "name": "Özbeyler Park İskender",
+      "lat": 40.5440359,
+      "lon": 34.9270415,
+      "nameMatches": true,
+      "shared": false
     },
     {
       "key": "yer:20-akhan-kervansarayi",
@@ -4207,6 +4287,16 @@
       "nameMatches": true,
       "shared": false,
       "wikidata": "Q6035004"
+    },
+    {
+      "key": "mekan:28-cinaganin-yeri",
+      "osm": "node/10072477126",
+      "fetchedOn": "2026-12-14",
+      "name": "Cin Ağanın Yeri",
+      "lat": 40.9338545,
+      "lon": 38.5690727,
+      "nameMatches": false,
+      "shared": false
     },
     {
       "key": "yer:29-artabel-golleri",
@@ -6025,6 +6115,16 @@
       "name": "Cem Sultan Bedesteni",
       "lat": 41.3780124,
       "lon": 33.7737598,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:37-izbeli-ciftligi",
+      "osm": "node/2351992436",
+      "fetchedOn": "2026-12-14",
+      "name": "İzbeli Çiftliği",
+      "lat": 41.3304329,
+      "lon": 33.7870125,
       "nameMatches": true,
       "shared": false
     },
@@ -8279,12 +8379,62 @@
       "shared": false
     },
     {
+      "key": "mekan:52-atabeyoglu",
+      "osm": "node/5708145641",
+      "fetchedOn": "2026-12-14",
+      "name": "Atabeyoğlu",
+      "lat": 40.9787928,
+      "lon": 37.8970265,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:52-denizciler-dondurma",
+      "osm": "node/5888226744",
+      "fetchedOn": "2026-12-14",
+      "name": "Denizciler",
+      "lat": 40.9878257,
+      "lon": 37.8753499,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:52-derin-balik",
+      "osm": "node/8521458617",
+      "fetchedOn": "2026-12-14",
+      "name": "Derin Balık",
+      "lat": 40.9850639,
+      "lon": 37.8809739,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
       "key": "mekan:52-meshur-pide",
       "osm": "node/7185063762",
       "fetchedOn": "2026-12-14",
       "name": "Meşhur Pide",
       "lat": 40.9856248,
       "lon": 37.8787043,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:52-samata-cafe",
+      "osm": "node/8521318817",
+      "fetchedOn": "2026-12-14",
+      "name": "Şamata Cafe",
+      "lat": 40.9877238,
+      "lon": 37.8754833,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:52-vonali-celal",
+      "osm": "node/2249789793",
+      "fetchedOn": "2026-12-14",
+      "name": "Vonalı Celal",
+      "lat": 41.116086,
+      "lon": 37.7376428,
       "nameMatches": true,
       "shared": false
     },
@@ -8372,6 +8522,36 @@
       "nameMatches": true,
       "shared": false,
       "wikidata": "Q8071903"
+    },
+    {
+      "key": "mekan:53-dagmaran",
+      "osm": "node/9378925717",
+      "fetchedOn": "2026-12-14",
+      "name": "Dağmaran",
+      "lat": 41.0046972,
+      "lon": 40.5308318,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:53-evvel-zaman",
+      "osm": "node/6613081685",
+      "fetchedOn": "2026-12-14",
+      "name": "Evvel Zaman",
+      "lat": 41.0251108,
+      "lon": 40.5166124,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:53-husrev-lokantasi",
+      "osm": "node/5792758914",
+      "fetchedOn": "2026-12-14",
+      "name": "Hüsrev Lokantari",
+      "lat": 41.0995033,
+      "lon": 40.7359219,
+      "nameMatches": false,
+      "shared": false
     },
     {
       "key": "mekan:53-lale-lokantasi",
@@ -8585,12 +8765,42 @@
       "shared": false
     },
     {
+      "key": "mekan:55-ikizler-tandir",
+      "osm": "way/888222979",
+      "fetchedOn": "2026-12-14",
+      "name": "ikizler tandir",
+      "lat": 41.2913674,
+      "lon": 36.3339049,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
       "key": "mekan:55-meshur-menemenci-dayi",
       "osm": "way/504037781",
       "fetchedOn": "2026-12-14",
       "name": "Menemenci Dayı",
       "lat": 41.1812085,
       "lon": 36.1123989,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:55-pamuk-kardesler-batipark",
+      "osm": "way/1125143364",
+      "fetchedOn": "2026-12-14",
+      "name": "Pamuk Kardeşler",
+      "lat": 41.3219217,
+      "lon": 36.3307263,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:55-sehir-lokantasi-carsamba",
+      "osm": "node/10151460217",
+      "fetchedOn": "2026-12-14",
+      "name": "Şehir Lokantası",
+      "lat": 41.1996647,
+      "lon": 36.7275249,
       "nameMatches": true,
       "shared": false
     },
@@ -9248,6 +9458,16 @@
       "shared": true
     },
     {
+      "key": "mekan:60-saklibahce-restaurant",
+      "osm": "node/3996979054",
+      "fetchedOn": "2026-12-14",
+      "name": "Saklıbahçe Restorant",
+      "lat": 40.287989,
+      "lon": 36.5486751,
+      "nameMatches": false,
+      "shared": false
+    },
+    {
       "key": "yer:61-ataturk-kosku",
       "osm": "way/278850858",
       "fetchedOn": "2026-12-14",
@@ -9376,6 +9596,46 @@
       "nameMatches": true,
       "shared": false,
       "wikidata": "Q8052263"
+    },
+    {
+      "key": "mekan:61-cemil-usta-meydan",
+      "osm": "node/2460914686",
+      "fetchedOn": "2026-12-14",
+      "name": "Cemilusta",
+      "lat": 41.0056912,
+      "lon": 39.7314669,
+      "nameMatches": false,
+      "shared": false
+    },
+    {
+      "key": "mekan:61-rustunun-firini",
+      "osm": "node/11012422560",
+      "fetchedOn": "2026-12-14",
+      "name": "Rüştü'nün Fırını",
+      "lat": 41.008039,
+      "lon": 39.7213595,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:61-tarihi-kalkanoglu-pilavi",
+      "osm": "node/6584244515",
+      "fetchedOn": "2026-12-14",
+      "name": "Tarihi Kalkanoğlu Pilavı",
+      "lat": 41.0082037,
+      "lon": 39.7210876,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:61-terminal-pide",
+      "osm": "node/6410379666",
+      "fetchedOn": "2026-12-14",
+      "name": "Terminal Pide",
+      "lat": 40.9962505,
+      "lon": 39.7529733,
+      "nameMatches": true,
+      "shared": false
     },
     {
       "key": "yer:62-celebi-aga-camii",
@@ -10696,12 +10956,52 @@
       "shared": false
     },
     {
+      "key": "mekan:74-amasra-sofrasi",
+      "osm": "node/3745553877",
+      "fetchedOn": "2026-12-14",
+      "name": "Amasra Sofrasi",
+      "lat": 41.7482885,
+      "lon": 32.3869744,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:74-cesmi-cihan",
+      "osm": "node/5014700107",
+      "fetchedOn": "2026-12-14",
+      "name": "Çeşmi Cihan Restaurant",
+      "lat": 41.7487748,
+      "lon": 32.3878565,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:74-cinar-balik",
+      "osm": "way/1562314541",
+      "fetchedOn": "2026-12-14",
+      "name": "Çınar Balık Restaurant",
+      "lat": 41.7486567,
+      "lon": 32.3854202,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
       "key": "mekan:74-mustafa-amcanin-yeri-canli-balik",
       "osm": "node/5014382856",
       "fetchedOn": "2026-12-14",
       "name": "Mustafa Amca'nın Yeri",
       "lat": 41.7491174,
       "lon": 32.3853754,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:74-turkan-hanimin-yeri",
+      "osm": "node/4614212130",
+      "fetchedOn": "2026-12-14",
+      "name": "Türkan Hanımın Yeri",
+      "lat": 41.7469159,
+      "lon": 32.3833712,
       "nameMatches": true,
       "shared": false
     },

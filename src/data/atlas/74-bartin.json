@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 74,
-  "updatedOn": "2026-12-25",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Amasra'nın surları ve salatası, Güzelcehisar'ın lav sütunları ve tel işlemesiyle bilinir.",
   "intro": "Bartın, Batı Karadeniz bölgesindedir. Amasra'da surlar, taş bir köprü, kiliseden çevrilmiş cami ve müze yürüyerek gezilir. Güzelcehisar'da lav sütunları kıyıda yükselir, İnkumu ve Çakraz'da kumsal uzanır; Kurucaşile'de ahşap tekne yapılır, Ulus'ta Ulukaya Şelalesi akar. Sofrada pirinçli mantı, yumurtalı ısput, beyaz baklava ve ağda tatlısı vardır; tel sarma ve telkırma tescilli el sanatlarıdır.",
@@ -666,11 +666,13 @@
       "lat": 41.7491174,
       "lon": 32.3853754,
       "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "yazili",
       "hook": "Küçük Liman Caddesi'nde taze balığın yanında Amasra salatası sunar.",
       "foods": [
         "74-amasra-salatasi"
       ],
-      "why": "Kaynaklarda taze balığı ve salatasıyla önerilen lokanta. Gitmeden bakılmalı.",
+      "why": "Kaynaklarda taze balığı ve salatasıyla önerilen lokanta; Mart 2025 tarihli bir gazete yazısı da mevsim balığıyla anıyor.",
       "ids": {
         "osm": "node/5014382856"
       },
@@ -678,9 +680,148 @@
         "Aydınlık",
         "yemek.com",
         "enuygun",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Türkiye Gazetesi"
       ],
       "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "74-cesmi-cihan",
+      "name": "Çeşmi Cihan Restaurant",
+      "district": "Amasra",
+      "address": "Kaleiçi Mahallesi, Büyük Liman Caddesi No:21",
+      "lat": 41.7487748,
+      "lon": 32.3878565,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "yazili",
+      "hook": "Limana bakan balıkçıda tava mezgit, barbun ve Amasra salatası.",
+      "foods": [
+        "74-amasra-salatasi"
+      ],
+      "why": "Amasra'da, limana bakan balık lokantası. Hürriyet yazarı Mehmet Yaşin 2012'de sekiz katlı salatası ve tava balığını anlatmış; yemek.com balığı ve Amasra salatasıyla anıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/5014700107"
+      },
+      "sources": [
+        "yemek.com",
+        "Hürriyet",
+        "enuygun",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "74-gunbatimi-balik",
+      "name": "Günbatımı Balık Restoran - İbrahim Amca'nın Yeri",
+      "district": "Amasra",
+      "address": "Kum Mahallesi, Küçük Liman Caddesi No:5",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "yazili",
+      "hook": "Gün batımına karşı barbun, Amasra salatası ve ballı manda yoğurdu.",
+      "foods": [
+        "74-amasra-salatasi"
+      ],
+      "why": "Küçük Liman'daki balık lokantası. Hürriyet Seyahat 2023'te barbunu, çiçek gibi dizilen salatası ve ballı manda yoğurduyla, yemek.com mevsim balığı ve Amasra salatasıyla anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Hürriyet Seyahat",
+        "yemek.com",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "74-amasra-sofrasi",
+      "name": "Amasra Sofrası",
+      "district": "Amasra",
+      "address": "Kum Mahallesi, Hamam Sokak No:2/A",
+      "lat": 41.7482885,
+      "lon": 32.3869744,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Çorba, Amasra pidesi, kebap ve sebze yemekleri; yanında Amasra salatası.",
+      "foods": [
+        "74-amasra-salatasi"
+      ],
+      "why": "Kum Mahallesi'nde her öğün yemek çıkaran lokanta. yemek.com çorba, Amasra pidesi, kebap ve Amasra salatasıyla, enuygun yöresel yemekleriyle anıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/3745553877"
+      },
+      "sources": [
+        "yemek.com",
+        "enuygun",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "74-cinar-balik",
+      "name": "Çınar Balık Restaurant",
+      "district": "Amasra",
+      "address": "Kum Mahallesi, Küçük Liman Caddesi No:1/A",
+      "lat": 41.7486567,
+      "lon": 32.3854202,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "yazili",
+      "hook": "Küçük Liman'da meze, taze balık ve deniz ürünü.",
+      "foods": [],
+      "why": "Küçük Liman Caddesi'ndeki balık lokantası. yemek.com mezeleri, taze balığı ve öteki deniz ürünleriyle, enuygun deniz ürünleri ve kara lahana sarmasıyla anıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/1562314541"
+      },
+      "sources": [
+        "yemek.com",
+        "enuygun",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "74-turkan-hanimin-yeri",
+      "name": "Türkan Hanım'ın Yeri",
+      "district": "Amasra",
+      "address": "Kum Mahallesi, Selahattin Eyüce Caddesi",
+      "lat": 41.7469159,
+      "lon": 32.3833712,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "yazili",
+      "hook": "Serpme kahvaltı, menemen ve peynirli maydanozlu yöresel mantı.",
+      "foods": [],
+      "why": "Kum Mahallesi'nde kahvaltı ve ev yemeği yeri. bizevdeyokuz menemen, omlet ve peynirli maydanozlu mantısıyla, enuygun kara lahana sarması ve mısır çorbasıyla anıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/4614212130"
+      },
+      "sources": [
+        "bizevdeyokuz",
+        "enuygun",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "74-lotis-balik",
+      "name": "Lotis Balık Restaurant",
+      "district": "Amasra",
+      "address": "Kaleiçi Mahallesi, Büyük Liman Caddesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "yazili",
+      "hook": "Büyük Liman'da deniz ürünü; kimi akşam canlı müzik.",
+      "foods": [],
+      "why": "Büyük Liman Caddesi'ndeki balık lokantası. yemek.com deniz ürünleri ve canlı müzik geceleriyle, enuygun deniz ürünleriyle anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
     }
   ],
   "buys": [

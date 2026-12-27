@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 69,
-  "updatedOn": "2026-12-25",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Çoruh'a bakan kalesi, Baksı Müzesi, lor dolması ve el dokuması ehramıyla bilinir.",
   "intro": "Bayburt, Çoruh kıyısında, eski İpek Yolu üzerindedir. Merkezde kale ile Ulu Cami; köylerde Baksı Müzesi, Dede Korkut'a mal edilen kümbet ve Korgan Köprüsü gezilir. Demirözü'nün Beşpınar köyünde Kenan Yavuz Etnografya Müzesi vardır. Aydıntepe'deki yeraltı şehri göçükler yüzünden kapalıdır. Sofrada lor dolması, süt böreği ve kuşburnulu tatlı çorba yer alır; ekşi lahana, şeker fasulyesi, tarhun, bal ve ehram dokuması da tescillidir.",
@@ -662,7 +662,46 @@
       "verifiedOn": "2026-12-14"
     }
   ],
-  "venues": [],
+  "venues": [
+    {
+      "id": "69-zafer-lokantasi",
+      "name": "Zafer Lokantası",
+      "district": "Merkez",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "doner",
+      "basis": "yazili",
+      "founded": 1969,
+      "hook": "Bayburt döneri yoğurtlu yaprak mantının üstünde, mantılı döner olarak gelir.",
+      "foods": [],
+      "why": "Kentin işlek noktasında, 1969'dan beri çalışan aile lokantası. Bayburt Postası Ağustos 2024'te mantılı dönerini domates sosu, tereyağı ve ev yoğurduyla anlatıyor; DHA 2022'de ramazan sofrasıyla anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Bayburt Postası",
+        "haberler.com (DHA)"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "69-kop-dagi-alabalik-tesisi",
+      "name": "Kop Dağı Alabalık Tesisi",
+      "district": "Merkez",
+      "address": "Kop Dağı mevkii, Bayburt-Erzurum yolu",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "tek-yayin",
+      "hook": "Kop Dağı yolunda, kendi havuzları olan alabalık lokantası.",
+      "foods": [],
+      "why": "Bayburt-Erzurum yolunda, kente yaklaşık 45 km uzaktaki alabalık lokantası. Mayıs 2025 tarihli ajans haberi, havuzlarına giren yavru ayı nedeniyle anıyor; yemeklerini ayrıca anlatmıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Son Dakika"
+      ],
+      "verifiedOn": "2026-12-27"
+    }
+  ],
   "buys": [
     {
       "id": "69-bayburt-ehrami",

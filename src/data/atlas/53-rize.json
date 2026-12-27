@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 53,
-  "updatedOn": "2026-12-25",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Çayı, yaylaları, taş köprüleri, muhlaması ve kuru fasulyesiyle bilinir.",
   "intro": "Rize çayın ve Kaçkar Dağları'nın ilidir. Çamlıhemşin'den girilen Fırtına Vadisi'nde taş köprüler, Zil Kalesi, Palovit Şelalesi ve Ayder ile Elevit yaylaları vardır. Merkezde kale ve iki müze, Pazar'da denizdeki Kız Kalesi, İkizdere'de balıyla tanınan Anzer Yaylası gezilir. Sofrada muhlama, Çayeli'nin kuru fasulyesi, kavurma, susamsız simit ve kara üzümden pepeçura yer alır.",
@@ -649,7 +649,6 @@
         "date": "2024-06-11",
         "group": "Yemekler ve çorbalar"
       },
-      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -729,11 +728,13 @@
       "lat": 41.08774,
       "lon": 40.72456,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
       "hook": "Bir yazı, öğle saatinde esnafla öğrencinin aynı masaya oturduğunu anlatır.",
       "foods": [
         "53-cayeli-kuru-fasulye"
       ],
-      "why": "Çayeli'nde 1973'te köfte salonu olarak işe başlayan lokanta. Eylül 2025 tarihli bir yazı kuru fasulyeyi lokantanın imzası sayar; gezi yazılarında sütlacı da önerilir. Gitmeden bakılmalı.",
+      "why": "Çayeli'nde 1973'te köfte salonu olarak işe başlayan lokanta. Eylül 2025 tarihli bir yazı kuru fasulyeyi lokantanın imzası sayar; gezi yazılarında sütlacı da önerilir.",
       "ids": {
         "osm": "node/5773732329"
       },
@@ -745,9 +746,221 @@
         "Bir Hayalin Peşinde",
         "Tatilox",
         "enuygun blog",
-        "Oggusto"
+        "Oggusto",
+        "MICHELIN Rehberi",
+        "Gurman Atlas"
       ],
       "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "53-liman-lokantasi",
+      "name": "Liman Lokantası",
+      "district": "Merkez",
+      "address": "Çarşı Mahallesi, Deniz Caddesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Bakır kapta tereyağıyla pişen Rize kavurması kahvaltıda da yenir.",
+      "foods": [
+        "53-rize-kavurmasi",
+        "53-rize-kara-lahana-sarmasi"
+      ],
+      "why": "Rize çarşısında, Deniz Caddesi'ndeki esnaf lokantası; kavurması, etli karalahana sarması, döneri ve kuru fasulyesiyle anılıyor. Gurman Atlas'ta yer alıyor, Oğuz Yenihayat'ın Aralık 2026 videosunda geçiyor.",
+      "sources": [
+        "Gurman Atlas",
+        "YouTube: Oğuz Yenihayat",
+        "DergiPark (Safi, Atnur ve Küçükyıldız, 2020)",
+        "Gazete Oksijen",
+        "Hürriyet Seyahat",
+        "Hürriyet"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "53-husrev-lokantasi",
+      "name": "Hüsrev Lokantası",
+      "district": "Çayeli",
+      "address": "Büyüktaşhane Mahallesi",
+      "lat": 41.0995033,
+      "lon": 40.7359219,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "kanal",
+      "hook": "Çayeli usulü kuru fasulyenin yanında pilav, köfte ve sütlaç var.",
+      "foods": [
+        "53-cayeli-kuru-fasulye"
+      ],
+      "why": "Çayeli'nde kuru fasulyesiyle anılan lokanta; Ankara ve İstanbul'da da şubeleri olduğu yazılıyor. Ayaküstü Lezzetler'in Eylül 2021 videosunda, Hürriyet Seyahat'te ve bir akademik makalede geçiyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/5792758914"
+      },
+      "sources": [
+        "YouTube: Ayaküstü Lezzetler",
+        "DergiPark (Safi, Atnur ve Küçükyıldız, 2020)",
+        "Hürriyet Seyahat",
+        "Time Out İstanbul",
+        "enuygun",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "53-evvel-zaman",
+      "name": "Evvel Zaman",
+      "district": "Merkez",
+      "address": "",
+      "lat": 41.0251108,
+      "lon": 40.5166124,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "founded": 1996,
+      "hook": "Ahşap bir köşkte karalahana sarması, muhlama ve pepeçura sunulur.",
+      "foods": [
+        "53-rize-muhlamasi",
+        "53-rize-kara-lahana-sarmasi",
+        "53-rize-pepecurasi",
+        "53-laz-boregi"
+      ],
+      "why": "Rize kent merkezinde, eski bir ahşap köşkte yöresel yemek yapan lokanta. Bir akademik makale karalahana sarması, muhlama, hamsili pilav ve pepeçurasını, Hürriyet Seyahat laz böreğini de anıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/6613081685"
+      },
+      "sources": [
+        "DergiPark (Safi, Atnur ve Küçükyıldız, 2020)",
+        "Hürriyet Seyahat",
+        "enuygun",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "53-huzur-pide-kebap",
+      "name": "Huzur Pide ve Kebap",
+      "district": "Merkez",
+      "address": "Cumhuriyet Caddesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "yazili",
+      "founded": 1966,
+      "hook": "Pide ve kebapla başlamış; bugün tencere yemeği ve et döner de var.",
+      "foods": [],
+      "why": "Cumhuriyet Caddesi'nde, 1966'da açılan aile işletmesi. Türkiye Gazetesi yazarı pidesi için öneriyor; bir akademik makale lahana sarması, fasulye tavalısı ve sütlacını da anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "DergiPark (Safi, Atnur ve Küçükyıldız, 2020)",
+        "Türkiye Gazetesi",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "53-durak-lokantasi",
+      "name": "Durak Lokantası",
+      "district": "Merkez",
+      "address": "Cumhuriyet Caddesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "founded": 1986,
+      "hook": "Günde on beş yirmi çeşit tencere yemeği çıkar; döner de bulunur.",
+      "foods": [],
+      "why": "Cumhuriyet Caddesi'nde, 1986'da kurulan esnaf lokantası. Bir akademik makale sulu yemeklerini, çoban kavurmasını, kuru fasulyesini ve lahana sarmasını anıyor; enuygun rehberinde de adı geçiyor. Gitmeden bakılmalı.",
+      "sources": [
+        "DergiPark (Safi, Atnur ve Küçükyıldız, 2020)",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "53-kuzu-doner",
+      "name": "Kuzu Döner",
+      "district": "Merkez",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "doner",
+      "basis": "kanal",
+      "hook": "Rize çarşısında döner yemek için uğranan yer.",
+      "foods": [],
+      "why": "Rize çarşısındaki dönerci. Oğuz Yenihayat'ın Aralık 2026 tarihli Rize lezzet videosunda döneriyle geçiyor.",
+      "sources": [
+        "YouTube: Oğuz Yenihayat"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "53-beyaz-tas-simit-firini",
+      "name": "Beyaz Taş Simit Fırını",
+      "district": "Merkez",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "firin",
+      "basis": "kanal",
+      "hook": "Rize simidi almak için uğranan fırın.",
+      "foods": [
+        "53-rize-simidi"
+      ],
+      "why": "Rize merkezdeki simit fırını. Oğuz Yenihayat'ın Aralık 2026 tarihli Rize lezzet videosunda Rize simidiyle geçiyor.",
+      "sources": [
+        "YouTube: Oğuz Yenihayat"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "53-bereket-pastanesi",
+      "name": "Bereket Pastanesi",
+      "district": "Merkez",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "kanal",
+      "hook": "Kokulu üzümden yapılan pepeçura burada bulunur.",
+      "foods": [
+        "53-rize-pepecurasi"
+      ],
+      "why": "Çayeli çıkışlı pastanenin Rize merkezdeki şubesi. Oğuz Yenihayat'ın Aralık 2026 tarihli Rize lezzet videosunda pepeçurasıyla geçiyor.",
+      "sources": [
+        "YouTube: Oğuz Yenihayat"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "53-dagmaran",
+      "name": "Dağmaran",
+      "district": "Merkez",
+      "address": "",
+      "lat": 41.0046972,
+      "lon": 40.5308318,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "founded": 2004,
+      "hook": "Şehre tepeden bakan lokantada muhlama, pepeçura ve maran kavurma.",
+      "foods": [
+        "53-rize-muhlamasi",
+        "53-rize-pepecurasi"
+      ],
+      "why": "Rize'yi tepeden gören, 2004'te küçük bir kulübede başlamış lokanta. Akademik bir makale muhlamasını, pepeçurasını, maran böreğini ve maran kavurmasını anıyor; enuygun da öneriyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/9378925717"
+      },
+      "sources": [
+        "DergiPark (Safi, Atnur ve Küçükyıldız, 2020)",
+        "enuygun",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
     }
   ],
   "buys": [
