@@ -1,7 +1,7 @@
 // Durum satırını konuyu düzenleyebilen biri değiştirebilir. Okunup kabul edilen hiçbir durum konunun yazılmasını düşürmemelidir:
 // düşürseydi satır yenilenmez, sonraki her çalışma da aynı yerde kalırdı. Rastgele durumlarla sınanır; tohum sabittir.
 import { readFileSync } from 'node:fs';
-import { deflateRawSync } from 'node:zlib';
+import { brotliCompressSync, deflateRawSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
 import { getSourceRegistry } from '../../src/data/sources.ts';
 import { readAtlasDir } from '../lib/atlas-dir.ts';
@@ -10,7 +10,7 @@ import { collectAddresses } from './links.mjs';
 import { CLOSED_TAGS } from './osm.mjs';
 import { atlasRecords } from './records.ts';
 import { buildResult } from './result.mjs';
-import { findStateLine, readStateLine } from './state.mjs';
+import { emptyState, findStateLine, readStateLine } from './state.mjs';
 
 // Küçük bir atlas: iki ilin gerçek kayıtları ve adayları, kütüğün ilk on adresi.
 const records = atlasRecords(readAtlasDir('src/data/atlas')).filter(({ plate }) => plate === 23 || plate === 62);
@@ -40,7 +40,7 @@ function randomSource(seed) {
 const REASONS = ['missing', 'moved', 'renamed', ...CLOSED_TAGS.map((tag) => `closed:${tag}`)];
 const CODES = [404, 410, 'ENOTFOUND'];
 const MONTHS = ['2025-06', '2027-01', '2027-02', '2027-03', '2030-01'];
-const JUNK = [null, true, -1, 0, 1, 2, 200, 1.5, 1e21, '', '@biri', '2027-13', '2027-02', '2027-02-31', 'osm|moved|yer:23-x', 'links|gone|https://x.example/', 'https://x.example/', [], [[]], {}];
+const JUNK = [null, true, -1, 0, 1, 2, 200, 1.5, 1e21, '', '@biri', '2027-13', '2027-02', '2027-02-31', 'osm|moved|yer:23-x', 'links|gone|https://x.example/', 'https://x.example/', 'osm|missing|yer:', `osm|missing|yer:${'x'.repeat(20_000)}`, [], [[]], {}];
 
 // Biçimi doğru bir durumun satırları; içinde artık izlenmeyen hedefler de vardır. consistent değilse kaymanın metresi ve
 // bağlantı bulgusunun adres satırı eksik olabilir.
@@ -64,20 +64,38 @@ function randomRows({ chance, pick, some }, consistent) {
   return [pick([null, ...MONTHS]), pick([null, ...MONTHS]), [...findings.values()], [...gone.values()]];
 }
 
-// Rastgele bir yaprağı anlamsız bir değerle değiştirir.
+// Rastgele bir yaprağı anlamsız bir değerle değiştirir; bazen bunun yerine içinde durduğu dizinin boyunu bozar.
 function spoil(rows, { chance, pick }) {
   let parent = rows;
   for (;;) {
     const index = pick([...parent.keys()]);
     if (Array.isArray(parent[index]) && parent[index].length > 0 && chance(0.95)) parent = parent[index];
     else {
-      parent[index] = pick(JUNK);
+      if (chance(0.7)) parent[index] = pick(JUNK);
+      else parent.splice(index, 1, ...(chance(0.5) ? [parent[index], parent[index]] : []));
       return rows;
     }
   }
 }
 
-const pack = (rows) => `<!-- aylik-kontrol-durum:1 ${deflateRawSync(JSON.stringify(rows)).toString('base64')} -->`;
+const packV1 = (rows) => `<!-- aylik-kontrol-durum:1 ${deflateRawSync(JSON.stringify(rows)).toString('base64')} -->`;
+const packV2 = (columns) => `<!-- aylik-kontrol-durum:2 ${brotliCompressSync(JSON.stringify(columns)).toString('base64')} -->`;
+// 1. sürümün satırları 2. sürümün sütunlarında; yazıcının işlevlerini kullanmaz. Her satırın kendi başı vardır, yinelenen başlar
+// ayıklanmaz: okuyucu bunu istemez.
+function columnsOf([month, commented, findings, gone]) {
+  const starts = findings.map(([key]) => /^[^|]*\|[^|]*\|(?:[a-z]+:(?=\d))?/.exec(key)[0]);
+  return [
+    month,
+    commented,
+    findings.map(([, since, fixed, checked], index) => [starts[index], since, fixed, checked]),
+    findings.map((_, index) => index),
+    findings.map(([key], index) => key.slice(starts[index].length)),
+    findings.filter(([key, , , , meters]) => key.startsWith('osm|moved|') || meters !== 0).map((row) => row[4]),
+    gone.map(([, ...head]) => head),
+    gone.map((_, index) => index),
+    gone.map(([url]) => url),
+  ];
+}
 
 // Bir ayın denetimleri: her biri ya okunamadı ya da rastgele bulgular verdi.
 function randomChecks({ chance, pick }) {
@@ -95,14 +113,23 @@ function randomChecks({ chance, pick }) {
 }
 
 describe('rastgele durum satırları', () => {
-  it('okunan her durumdan, art arda üç ay, gövde, yorum ve özet yazılır; yazılan durum geri okunur', () => {
+  // Yüzlerce satır sıkıştırır; yük altında saniyeler sürebilir.
+  it('okunan her durumdan, art arda üç ay, gövde, yorum ve özet yazılır; yazılan durum geri okunur', { timeout: 30_000 }, () => {
     const random = randomSource(18);
-    const seen = { accepted: 0, broken: 0, openLinks: 0, moved: 0 };
+    const seen = { 1: { accepted: 0, broken: 0 }, 2: { accepted: 0, broken: 0 }, spoiled: 0, openLinks: 0, moved: 0 };
     for (let round = 0; round < 200; round += 1) {
       const rows = randomRows(random, random.chance(0.7));
-      const line = pack(random.chance(0.2) ? spoil(rows, random) : rows);
+      // Sağlam ya da tutarsız, aynı satırlar iki sürümde de aynı okunur.
+      expect(readStateLine(packV2(columnsOf(rows)))).toEqual(readStateLine(packV1(rows)));
+
+      const version = random.pick([1, 2]);
+      const content = version === 1 ? rows : columnsOf(rows);
+      const isSpoiled = random.chance(0.3);
+      const line = (version === 1 ? packV1 : packV2)(isSpoiled ? spoil(content, random) : content);
       const { state, reset } = readStateLine(line);
-      seen[reset ?? 'accepted'] += 1;
+      seen[version][reset ?? 'accepted'] += 1;
+      if (reset !== null) expect({ state, reset }).toEqual({ state: emptyState(), reset: 'broken' });
+      if (isSpoiled && version === 2 && reset !== null) seen.spoiled += 1;
       if (state.findings.some(({ key, fixed }) => key.startsWith('links|') && fixed === null)) seen.openLinks += 1;
       if (state.findings.some(({ key }) => key.startsWith('osm|moved|'))) seen.moved += 1;
 
@@ -119,8 +146,11 @@ describe('rastgele durum satırları', () => {
       }
     }
     // Üreteç iki yolu da, cümlesi duruma bağlı bulguları da gerçekten dener.
-    expect(seen.accepted).toBeGreaterThan(60);
-    expect(seen.broken).toBeGreaterThan(40);
+    for (const version of [1, 2]) {
+      expect(seen[version].accepted).toBeGreaterThan(40);
+      expect(seen[version].broken).toBeGreaterThan(30);
+    }
+    expect(seen.spoiled).toBeGreaterThan(20);
     expect(seen.openLinks).toBeGreaterThan(20);
     expect(seen.moved).toBeGreaterThan(20);
   });

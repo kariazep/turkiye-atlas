@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { getSourceRegistry } from '../../src/data/sources.ts';
 import { readAtlasDir } from '../lib/atlas-dir.ts';
-import { MAX_BODY_LENGTH, MAX_ROWS, issueBody, issueComment, issueTitle, plainText, runSummary, stateInput, tickedMarks } from './issue.mjs';
+import { MAX_BODY_LENGTH, MAX_ROWS, MAX_SHELF_ROWS, issueBody, issueComment, issueTitle, plainText, runSummary, stateInput, tickedMarks } from './issue.mjs';
 import { collectAddresses } from './links.mjs';
 import { atlasRecords } from './records.ts';
 import { buildResult } from './result.mjs';
@@ -173,17 +173,24 @@ describe('konunun gövdesi', () => {
 });
 
 describe('gövdenin sınırı', () => {
-  it(`bölüm başına en çok ${MAX_ROWS} satır; kalanı sayıyla`, () => {
+  const rowCount = (text, title) => section(text, title).filter((line) => line.startsWith('- [')).length;
+  // Her satırı üç kayıtlık raf ömrü bulguları.
+  const shelfRows = (count, extra = {}) =>
+    Array.from({ length: count }, (_, index) => shelfFinding({ key: `shelf|stale|mekan:${index + 1}-a`, plate: index + 1, recordCount: 3, ...extra }));
+
+  it(`haritada ve adreslerde en çok ${MAX_ROWS}, raf ömründe ${MAX_SHELF_ROWS} satır; kalanı sayıyla`, () => {
     // 34 bulgu, 33 kayıt: son iki bulgu aynı kaydındır.
     const osm = Array.from({ length: 33 }, (_, index) => osmFinding({ record: `yer:23-kayit-${index}` }));
     osm.push(osmFinding({ record: 'yer:23-kayit-32', reason: 'renamed' }));
     const links = Array.from({ length: 31 }, (_, index) => linkFinding({ url: `https://a${index}.example/` }));
-    const shelf = Array.from({ length: 32 }, (_, index) => shelfFinding({ key: `shelf|stale|mekan:${index + 1}-a`, plate: index + 1, recordCount: 3 }));
-    const body = issueBody(sampleResult({ findings: [...osm, ...links, ...shelf] }));
-    for (const [title, rest] of [[OSM, 've 3 kayıt daha'], [LINKS, 've 1 adres daha'], [SHELF, 've 6 kayıt daha']]) {
-      const lines = section(body, title);
-      expect(lines.filter((line) => line.startsWith('- ['))).toHaveLength(MAX_ROWS);
-      expect(lines).toContain(rest);
+    // İl sayısından çok satır gerçekte olmaz; sınır yine de tutar.
+    const result = sampleResult({ findings: [...osm, ...links, ...shelfRows(MAX_SHELF_ROWS + 2)] });
+    // Özet sayfasının sınırları konununkiyle aynıdır.
+    for (const text of [issueBody(result), runSummary(result, 'deneme')]) {
+      for (const [title, count, rest] of [[OSM, MAX_ROWS, 've 3 kayıt daha'], [LINKS, MAX_ROWS, 've 1 adres daha'], [SHELF, MAX_SHELF_ROWS, 've 6 kayıt daha']]) {
+        expect(rowCount(text, title)).toBe(count);
+        expect(section(text, title)).toContain(rest);
+      }
     }
   });
 
@@ -199,7 +206,9 @@ describe('gövdenin sınırı', () => {
   // Denetim kapalı işaretli adaya bakmaz, onlardan bulgu gelmez.
   const candidates = JSON.parse(readFileSync('data-raw/kimlik/osm-adaylari.json', 'utf8')).records.filter(({ kapali }) => kapali !== true);
   const sites = new Map(addresses.map(({ url }) => [url, { outcome: 'gone', code: 'ENOTFOUND' }]));
-  const build = (today, stateLine) =>
+  const ATLAS = { records, candidates, addresses, sites };
+  const demolished = ({ key }) => ({ record: key, reason: 'closed', tag: 'demolished' });
+  const build = (today, stateLine, { records, candidates, addresses, sites, osmFindings = candidates.map(demolished) } = ATLAS) =>
     buildResult({
       today,
       records,
@@ -210,7 +219,7 @@ describe('gövdenin sınırı', () => {
         reason: null,
         answered: true,
         counts: { records: candidates.length, elements: 869, missingElements: 0 },
-        findings: candidates.map(({ key }) => ({ record: key, reason: 'closed', tag: 'demolished' })),
+        findings: osmFindings,
       },
       links: { status: 'read', reason: null, answered: true, outcomes: sites },
       stateLine,
@@ -236,6 +245,94 @@ describe('gövdenin sınırı', () => {
     expect(readStateLine(findStateLine(body))).toEqual({ state: result.state.next, reset: null });
   });
 
+  // Uydurma adlar gerçek kimliklerin sözcüklerindendir ki gerçek adlar kadar sıkışsın.
+  // Ölçüler eklenen değil toplam sayıdır: atlasa gerçek mekân eklendikçe uydurma azalır, sınanan boy değişmez.
+  function grownAtlas({ venues, places, links }) {
+    const missing = (target, current) => Math.max(0, target - current);
+    const realVenues = records.filter(({ type }) => type === 'mekan');
+    const missingVenues = missing(venues, realVenues.length);
+    const words = [...new Set(records.flatMap(({ key }) => key.split('-').slice(1)))];
+    const slug = (index) => [0, 1, 2].map((part) => words[((index * 3 + part) * 7919) % words.length]).join('-');
+    const added = Array.from({ length: missingVenues }, (_, index) => {
+      const plate = (index % 81) + 1;
+      const { province } = records.find((record) => record.plate === plate);
+      return { key: `mekan:${plate}-${slug(index)}`, type: 'mekan', name: slug(index), plate, province, sources: [], verifiedOn: '2027-01-15', shelfMonths: 6 };
+    });
+    // Uydurma mekân yetmezse aday, adayı olmayan gerçek mekâna verilir.
+    const known = new Set(candidates.map(({ key }) => key));
+    const withoutCandidate = [...added, ...realVenues.filter(({ key }) => !known.has(key))];
+    const newAddresses = Array.from({ length: missing(links, addresses.length) }, (_, index) => ({ url: `https://www.${slug(index + missingVenues)}.com.tr/haber/${index * 7717}`, sources: [slug(index)], recordCount: 1 }));
+    const all = [...addresses, ...newAddresses];
+    return {
+      records: [...records, ...added].sort((a, b) => a.plate - b.plate),
+      candidates: [...candidates, ...withoutCandidate.slice(0, missing(places, candidates.length)).map(({ key, name }, index) => ({ key, name, osm: `node/${9_000_000_000 + index * 7919}` }))],
+      addresses: all,
+      sites: new Map(all.map(({ url }) => [url, { outcome: 'gone', code: 'ENOTFOUND' }])),
+    };
+  }
+
+  it('atlasta 1.989 mekân, 1.509 aday ve 517 adres olsa da hepsi birden bulguyken sığar; durum satırı bütündür', () => {
+    const atlas = grownAtlas({ venues: 1989, places: 1509, links: 517 });
+    const first = build('2030-01-03', null, atlas);
+    const result = build('2030-02-03', writeStateLine(first.state.next), atlas);
+    expect(result.state.next.findings).toHaveLength(atlas.candidates.length + atlas.addresses.length + atlas.records.length);
+    const body = issueBody(result);
+    expect(body.length).toBeLessThanOrEqual(MAX_BODY_LENGTH);
+    expect(readStateLine(findStateLine(body))).toEqual({ state: result.state.next, reset: null });
+  });
+
+  // Karışık değerler: seçim anahtarın özetindendir, her çalışmada aynıdır ama düzenli yinelenmez (yinelenen değer fazla sıkışır).
+  const digest = (key, field) => parseInt(shortKey(`${field}|${key}`).slice(0, 8), 16);
+  const pick = (list, key, field) => list[digest(key, field) % list.length];
+
+  it('atlasta 1.444 mekân, 1.309 aday ve 467 adres olup ay, neden ve işaretler karışıkken de sığar; durum satırı bütündür', () => {
+    const months = ['2029-05', '2029-06', '2029-07', '2029-08', '2029-09', '2029-10', '2029-11', '2029-12'];
+    const reasons = [{ reason: 'missing' }, { reason: 'renamed' }, { reason: 'moved' }, ...CLOSED_TAGS.map((tag) => ({ reason: 'closed', tag }))];
+    const grown = grownAtlas({ venues: 1444, places: 1309, links: 467 });
+    const atlas = {
+      ...grown,
+      osmFindings: grown.candidates.map(({ key }) => {
+        const kind = pick(reasons, key, 'reason');
+        return { record: key, ...kind, ...(kind.reason === 'moved' ? { meters: 201 + (digest(key, 'meters') % 5000) } : {}) };
+      }),
+      sites: new Map(grown.addresses.map(({ url }) => [url, { outcome: 'gone', code: pick([404, 410, 'ENOTFOUND'], url, 'code') }])),
+    };
+    // Adresler ancak ikinci ayda bulgu olur; aylar ve işaretler ondan sonra dağıtılır.
+    const first = build('2030-01-03', null, atlas);
+    const { next } = build('2030-02-03', writeStateLine(first.state.next), atlas).state;
+    const mixed = {
+      ...next,
+      findings: next.findings.map((entry) => ({ ...entry, since: pick(months, entry.key, 'since'), checked: digest(entry.key, 'checked') % 3 === 0 })),
+      gone: next.gone.map((entry) => ({ ...entry, firstOn: `${pick(months, entry.url, 'firstOn')}-03` })),
+    };
+    const result = build('2030-03-03', writeStateLine(mixed), atlas);
+
+    // Durum gerçekten karışık ve eksiksizdir.
+    const { findings } = result.state.next;
+    expect(findings).toHaveLength(atlas.candidates.length + atlas.addresses.length + atlas.records.length);
+    expect(new Set(findings.map(({ since }) => since)).size).toBe(months.length);
+    expect(new Set(findings.map(({ key }) => key.split('|', 2).join('|'))).size).toBe(reasons.length + 2);
+    expect(findings.filter(({ meters }) => meters !== null).length).toBeGreaterThan(50);
+    const checkedShare = findings.filter(({ checked }) => checked).length / findings.length;
+    expect(checkedShare).toBeGreaterThan(0.3);
+    expect(checkedShare).toBeLessThan(0.37);
+
+    const body = issueBody(result);
+    expect(body.length).toBeLessThanOrEqual(MAX_BODY_LENGTH);
+    expect(readStateLine(findStateLine(body))).toEqual({ state: result.state.next, reset: null });
+  });
+
+  it('süresi dolan kaydı olan bütün iller listelenir', () => {
+    const result = build('2030-01-03', null, { ...ATLAS, candidates: [], sites: new Map() });
+    const provinces = [...new Set(records.map(({ province }) => province))];
+    expect(provinces).toHaveLength(MAX_SHELF_ROWS);
+    for (const text of [issueBody(result), runSummary(result, 'deneme')]) {
+      const lines = section(text, SHELF);
+      expect(lines.flatMap((line) => /^- \[ \] \*\*(\S+): /.exec(line)?.[1] ?? [])).toEqual(provinces);
+      expect(lines.filter((line) => /^ve /.test(line))).toEqual([]);
+    }
+  });
+
   // Sıkışmayan uzun adresler: durum satırı kayıt sayısıyla ayarlanır.
   const heavyState = (count) => {
     const host = (index) => ['a', 'b', 'c', 'd'].map((letter) => shortKey(`${letter}${index}`)).join('');
@@ -245,12 +342,56 @@ describe('gövdenin sınırı', () => {
 
   it('sığmıyorsa bölümlerin satırları azalır, durum satırı kesilmez', () => {
     const findings = Array.from({ length: 40 }, (_, index) => osmFinding({ record: `yer:23-kayit-${index}`, name: 'Uzun Adlı Bir Kayıt '.repeat(10) }));
-    const result = sampleResult({ findings, state: heavyState(1400) });
+    const result = sampleResult({ findings, state: heavyState(1600) });
     const body = issueBody(result);
     expect(body.length).toBeLessThanOrEqual(MAX_BODY_LENGTH);
     const rows = section(body, OSM).filter((line) => line.startsWith('- [')).length;
     expect(rows).toBeLessThan(MAX_ROWS);
     expect(section(body, OSM)).toContain(`ve ${findings.length - rows} kayıt daha`);
+    expect(readStateLine(findStateLine(body))).toEqual({ state: result.state.next, reset: null });
+  });
+
+  // Üç bölümü de dolduran bulgular; satırların boyunu ad belirler.
+  const fullSections = (name) => [
+    ...Array.from({ length: 40 }, (_, index) => osmFinding({ record: `yer:23-kayit-${index}`, name })),
+    ...Array.from({ length: 40 }, (_, index) => linkFinding({ url: `https://a${index}.example/`, sources: [name] })),
+    ...shelfRows(MAX_SHELF_ROWS, { names: [name, name, name] }),
+  ];
+
+  it('önce raf ömrünün satırları azalır, sonra üç bölümünki birlikte', () => {
+    const findings = fullSections('Uzun Adlı Bir Kayıt '.repeat(3));
+    const counts = [0, 400, 700, 900, 1100, 1200, 1300, 1500].map((count) => {
+      const body = issueBody(sampleResult({ findings, state: heavyState(count) }));
+      expect(body.length).toBeLessThanOrEqual(MAX_BODY_LENGTH);
+      const [osm, links, shelf] = [OSM, LINKS, SHELF].map((title) => rowCount(body, title));
+      // Kalan sayı satırı her sınırda doğrudur.
+      expect(section(body, OSM)).toContain(`ve ${40 - osm} kayıt daha`);
+      expect(section(body, LINKS)).toContain(`ve ${40 - links} adres daha`);
+      if (shelf < MAX_SHELF_ROWS) expect(section(body, SHELF)).toContain(`ve ${3 * (MAX_SHELF_ROWS - shelf)} kayıt daha`);
+      return { osm, links, shelf };
+    });
+    expect(counts[0]).toEqual({ osm: MAX_ROWS, links: MAX_ROWS, shelf: MAX_SHELF_ROWS });
+    // Öteki iki bölüm ancak raf ömrü onlarla aynı satıra indikten sonra azalır.
+    for (const { osm, links, shelf } of counts) {
+      expect(links).toBe(osm);
+      if (osm === MAX_ROWS) expect(shelf).toBeGreaterThanOrEqual(MAX_ROWS);
+      else expect(shelf).toBe(osm);
+    }
+    // Ortak inişin ilk adımı da denenir: raf ömrü burada tek başına inmeyi sürdürseydi öteki bölümler kısalmadan sığardı.
+    expect(counts).toContainEqual({ osm: MAX_ROWS - 5, links: MAX_ROWS - 5, shelf: MAX_ROWS - 5 });
+    expect(counts.some(({ osm, shelf }) => osm === MAX_ROWS && shelf > MAX_ROWS && shelf < MAX_SHELF_ROWS)).toBe(true);
+    expect(counts.some(({ osm, shelf }) => osm < MAX_ROWS && shelf === osm)).toBe(true);
+  });
+
+  it('yalnızca satırsız gövde sığıyorsa bölümler sayılarıyla yazılır, durum satırı bütündür', () => {
+    const result = sampleResult({ findings: fullSections('Uzun Adlı Bir Kayıt '.repeat(10)), state: heavyState(1700) });
+    const body = issueBody(result);
+    expect(body.length).toBeLessThanOrEqual(MAX_BODY_LENGTH);
+    expect([OSM, LINKS, SHELF].map((title) => rowCount(body, title))).toEqual([0, 0, 0]);
+    expect(section(body, OSM)).toEqual(["871 kayıttan 40'ı", 've 40 kayıt daha']);
+    expect(section(body, LINKS).slice(0, 2)).toEqual(["286 adresten 40'ı", 've 40 adres daha']);
+    expect(section(body, SHELF)).toEqual(["2.096 kayıttan 243'ü", 've 243 kayıt daha']);
+    expect(body.endsWith(`\n\n${writeStateLine(result.state.next)}\n`)).toBe(true);
     expect(readStateLine(findStateLine(body))).toEqual({ state: result.state.next, reset: null });
   });
 
