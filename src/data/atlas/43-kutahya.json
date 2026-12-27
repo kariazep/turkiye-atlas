@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 43,
-  "updatedOn": "2026-12-25",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Çinisi, Aizanoi'deki Zeus Tapınağı, Dumlupınar'ı, kaplıcaları ve leblebisiyle bilinir.",
   "intro": "Kütahya'da eski şehir, Ulu Cami ile ahşap konaklı Germiyan Sokağı çevresinde gezilir. Çavdarhisar'daki Aizanoi, Zeus Tapınağı ve bitişik tiyatro ile stadyumuyla görülür. Dumlupınar ve Zafertepe, Büyük Taarruz'un anıtlarını taşır; Yoncalı ve Eynal'da sıcak sular vardır. Çini, tescilli el sanatıdır. Sofrada cimcik, tosunum, haşhaşlı gözleme ve kızılcık tarhanası; çarşıda Tavşanlı leblebisi ile paşa, köpük ve bitli helva öne çıkar.",
@@ -822,6 +822,8 @@
       "lat": 39.422124,
       "lon": 29.9792698,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
       "hook": "Cimcik, tarihî sokaktaki eski bir konakta yenir.",
       "foods": [
         "43-kutahya-cimcik"
@@ -847,6 +849,8 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "yazili",
       "hook": "2018 tarihli bir yazıya göre haşhaşlısı en çok sipariş edilenlerdendir.",
       "foods": [
         "43-hashasli-gozleme"
@@ -858,6 +862,167 @@
         "obilet blog"
       ],
       "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "43-helvaci-hakki",
+      "name": "Helvacı Hakkı",
+      "district": "Merkez",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "satis",
+      "kind": "urun",
+      "basis": "yazili",
+      "founded": 1898,
+      "hook": "Paşa, köpük ve bitli helva yapan, 1898'den beri süren aile işi.",
+      "foods": [
+        "43-pasa-helvasi",
+        "43-kutahya-kopuk-helvasi",
+        "43-kutahya-bitli-helva"
+      ],
+      "why": "Beşinci kuşağın sürdürdüğü helvacı; Mart 2025 haberi paşa, köpük ve bitli helvasını anlatıyor, Ocak 2022 yazısı paşa helvası için burayı gösteriyor. Dükkânının yeri kaynaklarda yazmıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Kütahya Ekspres",
+        "Kitap Haber"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "43-karavan-gozleme",
+      "name": "Karavan Gözleme",
+      "district": "Merkez",
+      "address": "Alipaşa Mahallesi, Atatürk Bulvarı No:12/A",
+      "lat": 39.4214245,
+      "lon": 29.9873004,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "yazili",
+      "hook": "Haşhaşlı gözlemesi en çok istenenler arasında sayılıyor.",
+      "foods": [
+        "43-hashasli-gozleme"
+      ],
+      "why": "Küçük Hamam'ın yanındaki gözlemeci. Kasım 2018 tarihli yazı haşhaşlı gözlemesini öne çıkarıyor, Lonely Planet gözleme ve böreğiyle anıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/3776078152"
+      },
+      "sources": [
+        "Nefis Yemek Tarifleri",
+        "Lonely Planet",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "43-refika-ablanin-yeri-beyza-cafe",
+      "name": "Refika Abla'nın Yeri (Beyza Cafe)",
+      "district": "Merkez",
+      "address": "Kütahya-Eskişehir karayolu 7. km, Azot Fabrikası karşısı",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "yazili",
+      "hook": "Yol üstünde köy kahvaltısı, tosunum ve ballı kaymaklı gözleme.",
+      "foods": [
+        "43-kutahya-tosunumu"
+      ],
+      "why": "Eskişehir yolundaki kahvaltıcı. 2018 tarihli yazı serpme köy kahvaltısı, bükme ve tosunumunu, 2021 tarihli yazı ballı kaymaklı gözlemesini anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Nefis Yemek Tarifleri",
+        "obilet blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "43-cumhuriyet-lokantasi",
+      "name": "Cumhuriyet Lokantası",
+      "district": "Merkez",
+      "address": "Fuatpaşa Mahallesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "founded": 1930,
+      "hook": "Her gün çeşit çeşit tencere yemeği, güveç ve tahinli kabak tatlısı.",
+      "foods": [],
+      "why": "Şehir merkezinde 1930'dan beri çalışan esnaf lokantası; 2021 ve 2026 tarihli yazılarda güveci, tas kebabı, fırın sütlacı ve kabak tatlısıyla anılıyor.",
+      "sources": [
+        "Memleketim Dijital",
+        "Müthiş Yerler",
+        "obilet blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "43-osmanli-kebap",
+      "name": "Osmanlı Kebap",
+      "district": "Merkez",
+      "address": "Alipaşa Mahallesi, Çamlıbahçe Sokak",
+      "lat": 39.4185372,
+      "lon": 29.9834321,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Eski ev havasında kuzu tandır, lahmacun ve özel kebap.",
+      "foods": [],
+      "why": "Şehir merkezindeki kebapçı; 2018 ve 2021 tarihli iki yazı kuzu tandırı, lahmacunu ve evin kendi kebabıyla anıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/3776073324"
+      },
+      "sources": [
+        "Müthiş Yerler",
+        "obilet blog",
+        "Nefis Yemek Tarifleri",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "43-mulayimogullari-kebap",
+      "name": "Mülayimoğulları Kebap",
+      "district": "Merkez",
+      "address": "İnköy Mahallesi, Karayolu Bulvarı No:19",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "founded": 1983,
+      "hook": "Kiremitte peynirli iskender ve paça çorbası.",
+      "foods": [],
+      "why": "1983'ten beri çalışan, İnköy'deki kebapçı; 2018 ve 2021 tarihli iki yazı kiremitte iskenderini ve paça çorbasını anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Müthiş Yerler",
+        "obilet blog",
+        "Nefis Yemek Tarifleri"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "43-doner-gazino",
+      "name": "Döner Gazino",
+      "district": "Merkez",
+      "address": "Kütahya Kalesi içi",
+      "lat": 39.4189128,
+      "lon": 29.9700992,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Kale içinde, kendi çevresinde dönen manzaralı salonda yemek.",
+      "foods": [],
+      "why": "Kütahya Kalesi'nin içindeki lokanta; İl Kültür ve Turizm Müdürlüğü yöresel yemek için öneriyor, Lonely Planet kebap çeşidini ve manzarasını, Kasım 2023 tarihli bir yazı şehir yemeklerini anıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/3776547689"
+      },
+      "sources": [
+        "Kütahya İl Kültür ve Turizm Müdürlüğü",
+        "Lonely Planet",
+        "enuygun",
+        "Kitap Haber",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
     }
   ],
   "buys": [

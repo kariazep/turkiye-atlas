@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 64,
-  "updatedOn": "2026-12-25",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Karun Hazinesi, derin kanyonu, el dokuması halıları ve tescilli tarhanasıyla bilinir.",
   "intro": "Şehir merkezinde Karun Hazinesi'nin sergilendiği müze, Atatürk ve Etnografya Müzesi ve burmalı minaresiyle tanınan cami gezilir. Ulubey'de cam teraslı kanyon ve Blaundos, Karahallı'da Clandras Köprüsü ile Pepuza vardır; Banaz'da Akmonia ve kaplıcalar, Sivaslı'da Sebaste ile Hacım Sultan Türbesi görülür. Sofrada tarhana, döndürme böreği, haşhaşlı katmer ve helva yer alır. Uşak halısı ile Eşme Yörük kilimi de tescillidir.",
@@ -660,7 +660,77 @@
       "verifiedOn": "2026-12-14"
     }
   ],
-  "venues": [],
+  "venues": [
+    {
+      "id": "64-ilyas-usta-lokantasi",
+      "name": "İlyas Usta Lokantası",
+      "district": "Merkez",
+      "address": "1. Vidinli Sokak",
+      "lat": 38.6785358,
+      "lon": 29.4064958,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "founded": 1924,
+      "hook": "1924'te kurulan lokantada çömlek kebabı, keşkek ve alacatene için gidilir.",
+      "foods": [],
+      "why": "Kent merkezindeki eski lokanta; 2026 tarihli bir akademik makale onu erken Cumhuriyet döneminden bugüne çalışan lokantalar arasında, kuruluşunu 1924 yazarak sayıyor. enuygun çömlek kebabı, keşkek ve ciğerli sarma için öneriyor.",
+      "ids": {
+        "osm": "node/12632078231"
+      },
+      "sources": [
+        "DergiPark (akademik makale)",
+        "enuygun",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "64-halime-abla-dondurme-evi",
+      "name": "Halime Abla Döndürme Evi",
+      "district": "Merkez",
+      "address": "",
+      "lat": 38.6646235,
+      "lon": 29.4054774,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "yazili",
+      "hook": "Tepsiyle pişen Ulubey döndürmesinin yanında başka börekler de yapılır.",
+      "foods": [
+        "64-dondurme-boregi"
+      ],
+      "why": "Kent merkezindeki börekçi; Hürriyet 2013'te Halime Abla'nın Ulubey döndürmesini, Haber7 2017'de kadınların çalıştığı börekevinin döndürme, demir tatlısı ve baklavasını anlatıyor, enuygun döndürme için öneriyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/13664066154"
+      },
+      "sources": [
+        "enuygun",
+        "Hürriyet",
+        "Haber7",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "64-usak-konagi",
+      "name": "Uşak Konağı",
+      "district": "Merkez",
+      "address": "Köme Mahallesi, Çavdar Sokak No:9",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Çömlek kebabı, et basması ve alacatene gibi yöresel yemekler için anılır.",
+      "foods": [],
+      "why": "Köme Mahallesi'ndeki yöresel yemek lokantası; İl Kültür ve Turizm Müdürlüğü'nün “nerede yenir” listesinde adresiyle yer alıyor, enuygun arap aşı, çömlek kebabı ve alacatene için öneriyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Uşak İl Kültür ve Turizm Müdürlüğü",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    }
+  ],
   "buys": [
     {
       "id": "64-usak-halisi",

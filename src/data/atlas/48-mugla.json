@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 48,
-  "updatedOn": "2026-12-25",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Karya ve Likya kentleri, koyları, kaya mezarları ve çam balıyla bilinir.",
   "intro": "Muğla, Ege ile Akdeniz'in buluştuğu uzun bir kıyıya yayılır. Bodrum'da şövalye kalesindeki sualtı müzesi, Datça'nın ucunda Knidos, Fethiye'de Ölüdeniz ile boşalmış Kayaköy görülür. Milas'ta Euromos ve Beçin, Seydikemer'de Tlos, Letoon ve Saklıkent Kanyonu vardır. İl merkezinde eski Muğla evleri korunur. Sofrada çökertme kebabı, Muğla köftesi ve göce tarhanası bulunur; çam balı, Milas zeytinyağı ve Datça bademi de tescillidir.",
@@ -697,7 +697,7 @@
         "area": "Muğla ili ve ilçeleri.",
         "group": "Yemekler ve çorbalar"
       },
-      "howToFind": "2024 tarihli bir rehber, ildeki birkaç köfteci ve lokantada yendiğini yazar; daha yeni kaynak bulunamadı.",
+      "howToFind": "2024 tarihli bir rehber, ildeki birkaç köfteci ve lokantada yendiğini yazar.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -851,17 +851,808 @@
       "lat": 37.03407,
       "lon": 27.43543,
       "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
       "hook": "Et açık ateşte pişer, ekmek odun fırınından gelir; arka sokağa bakan terası vardır.",
       "foods": [
         "48-bodrum-cokertme-kebabi"
       ],
-      "why": "Bodrum merkezde 25 yılı aşkın süredir açık olan ızgara ve kebap lokantası; 2026 Michelin Türkiye rehberinde Bib Gourmand listesinde yer aldı, 2025 tarihli bir Bodrum rehberi çökertme kebabı için öneriyor. Gitmeden bakılmalı.",
+      "why": "Bodrum merkezde 25 yılı aşkın süredir açık olan ızgara ve kebap lokantası; MICHELIN Rehberi'nin 2027 seçkisinde yer alıyor, 2025 tarihli bir Bodrum rehberi çökertme kebabı için öneriyor.",
       "sources": [
-        "MICHELIN Rehberi Türkiye",
+        "MICHELIN Rehberi",
         "Mandarin Oriental Unfold",
         "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "48-mugla-koftecisi-zaferin-yeri",
+      "name": "Meşhur Muğla Köftecisi Zafer'in Yeri",
+      "district": "Menteşe",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "kanal",
+      "hook": "Kent merkezinde Muğla köftesi yenen köfteci.",
+      "foods": [
+        "48-mugla-koftesi"
+      ],
+      "why": "Muğla merkezdeki köfteci, Atakan & Cemile'nin Haziran 2026 lezzet turu videosunda Muğla köftesiyle geçiyor. 2024 tarihli bir gezi yazısı da aynı köfte için adını veriyor.",
+      "sources": [
+        "YouTube: Atakan & Cemile",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "48-koc-pide-salonu",
+      "name": "Koç Pide Salonu",
+      "district": "Menteşe",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "kanal",
+      "hook": "Muğla merkezde pide yenen salon.",
+      "foods": [],
+      "why": "Muğla'nın merkez ilçesi Menteşe'deki pideci, Atakan & Cemile'nin Haziran 2026 tarihli Muğla lezzet turu videosunda pideyle geçiyor.",
+      "sources": [
+        "YouTube: Atakan & Cemile"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "48-tostcu-biralin-yeri",
+      "name": "Tostçu Biral'ın Yeri",
+      "district": "Menteşe",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "kanal",
+      "hook": "Muğla merkezde tost yenen tostçu.",
+      "foods": [],
+      "why": "Menteşe'deki tostçu, Atakan & Cemile'nin Haziran 2026 tarihli Muğla lezzet turu videosunda tostuyla geçiyor.",
+      "sources": [
+        "YouTube: Atakan & Cemile"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "48-birtad-lokantasi",
+      "name": "Birtad Lokantası",
+      "district": "Ula",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Ula kebabı, oğlak ciğeri ve kelle yenen küçük bir sakatat lokantası.",
+      "foods": [],
+      "why": "Ula'daki küçük lokanta Gurman Atlas'ta Ula kebabı, oğlak ciğeri ve kelleyle yer alıyor. Atakan & Cemile'nin Ağustos 2026 videosunda da Ula kebabı için geçiyor.",
+      "sources": [
+        "Gurman Atlas",
+        "YouTube: Atakan & Cemile"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "48-radyocu-kemalin-yeri",
+      "name": "Radyocu Kemal'in Yeri",
+      "district": "Ula",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "kanal",
+      "hook": "Muğla usulü ekşili tavuk için uğranan yer.",
+      "foods": [],
+      "why": "Ula'daki mekân, Ayaküstü Lezzetler'in Eylül 2024 videosunda ekşili tavukla geçiyor. 2024 tarihli bir gezi yazısı da ekşili tavuk için adını veriyor. Gitmeden bakılmalı.",
+      "sources": [
+        "YouTube: Ayaküstü Lezzetler",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "48-akcapinar-tostcusu",
+      "name": "Akçapınar Tostçusu",
+      "district": "Ula",
+      "address": "Akçapınar",
+      "lat": 37.0271603,
+      "lon": 28.3586862,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "kanal",
+      "hook": "Akyaka yakınında, Akçapınar'da tost molası verilen yer.",
+      "foods": [],
+      "why": "Gökova'nın Akçapınar köyündeki tostçu, Atakan & Cemile'nin Ağustos 2026 videosunda geçiyor. Bir Akyaka gezi yazısı da tost ve ayranıyla anıyor, ama beklentiyi yüksek tutmamayı öneriyor.",
+      "ids": {
+        "osm": "node/4986515823"
+      },
+      "sources": [
+        "YouTube: Atakan & Cemile",
+        "bizevdeyokuz",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "48-febiha-1921",
+      "name": "Febiha 1921",
+      "district": "Ula",
+      "address": "",
+      "lat": 37.0518964,
+      "lon": 28.326141,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Ekşili balık ve ahtapotlu pilav için adı verilen restoran.",
+      "foods": [],
+      "why": "Ula ilçesindeki restoran MICHELIN Rehberi'nin 2027 seçkisinde yer alıyor. 2024 tarihli bir gezi yazısı adını ekşili balık ve ahtapotlu pilav için veriyor.",
+      "ids": {
+        "osm": "node/14235553365"
+      },
+      "sources": [
+        "MICHELIN Rehberi",
+        "enuygun",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "48-ahtapotcu-mehmet-usta",
+      "name": "Ahtapotçu Mehmet Usta",
+      "district": "Marmaris",
+      "address": "Söğüt",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "secki",
+      "hook": "Denizin üstündeki iskelede ahtapot kızartması ve güveci yenir.",
+      "foods": [],
+      "why": "Söğüt'te denizin üstündeki iskelesinde servis yapan aile işletmesi, ahtapot kızartması ve güveciyle anlatılıyor. İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "bizevdeyokuz",
+        "Culture Trip"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "48-manzara-restaurant-sogut",
+      "name": "Manzara Restaurant",
+      "district": "Marmaris",
+      "address": "Söğüt",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "secki",
+      "hook": "Söğüt'te sabit menüsü olmayan, günün deniz ürünlerini pişiren sofra.",
+      "foods": [],
+      "why": "Söğüt'teki balık ve deniz ürünü restoranı Gurman Atlas'ta ve İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor. Sabit menüsü yok; fiyatı önceden sormak öneriliyor.",
+      "sources": [
+        "Gurman Atlas",
+        "İncili Gastronomi Rehberi",
+        "bizevdeyokuz"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "48-dede-restaurant",
+      "name": "Dede Restaurant",
+      "district": "Marmaris",
+      "address": "",
+      "lat": 36.8504584,
+      "lon": 28.2735855,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "secki",
+      "hook": "Marmaris'te balık ve deniz ürünü yenen restoran.",
+      "foods": [],
+      "why": "Marmaris'teki deniz ürünleri restoranı İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "ids": {
+        "osm": "node/7706868486"
+      },
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "48-hollandali-ahmet-kumlubuku",
+      "name": "Hollandalı Ahmet Kumlubükü",
+      "district": "Marmaris",
+      "address": "Kumlubükü",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "secki",
+      "hook": "Kumlubükü koyunda balık ve deniz ürünü yenir.",
+      "foods": [],
+      "why": "Marmaris'in Kumlubükü koyundaki deniz ürünleri restoranı İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "sources": [
+        "İncili Gastronomi Rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "48-edo-et-doner",
+      "name": "Edo Et Döner",
+      "district": "Marmaris",
+      "address": "Kemeraltı, Orgeneral Mustafa Muğlalı Caddesi No:60",
+      "lat": 36.8534973,
+      "lon": 28.2643824,
+      "role": "yeme-icme",
+      "kind": "doner",
+      "basis": "secki",
+      "hook": "Marmaris merkezde, yemekten sonra çay ikram eden küçük bir et dönercisi.",
+      "foods": [],
+      "why": "Marmaris merkezdeki dönerci, bir gezi yazısında uygun fiyatlı döneri ve ikram çayıyla anılıyor. İncili Gastronomi Rehberi'nin 2027 lezzet noktaları arasında yer alıyor.",
+      "ids": {
+        "osm": "node/11366539320"
+      },
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "bizevdeyokuz",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "48-rota-baris-usta",
+      "name": "Rota Barış Usta",
+      "district": "Marmaris",
+      "address": "Netsel Marina arkası",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "doner",
+      "basis": "secki",
+      "hook": "Netsel Marina'nın arkasında iskender ve kebap yenir.",
+      "foods": [],
+      "why": "Marmaris'te Netsel Marina'nın arkasındaki dönerci, iskender ve kebapla anılıyor. İncili Gastronomi Rehberi'nin 2027 lezzet noktaları arasında yer alıyor.",
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "bizevdeyokuz"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "48-losta-tatlicisi",
+      "name": "Losta Tatlıcısı",
+      "district": "Marmaris",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Marmaris ilçesinde tatlı için uğranan dükkân.",
+      "foods": [],
+      "why": "Marmaris ilçesindeki tatlıcı İncili Gastronomi Rehberi'nin 2027 lezzet noktaları arasında yer alıyor.",
+      "sources": [
+        "İncili Gastronomi Rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "48-cin-bal",
+      "name": "Cin Bal",
+      "district": "Fethiye",
+      "address": "Kayaköy",
+      "lat": 36.5773564,
+      "lon": 29.0956584,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "founded": 1975,
+      "hook": "Kayaköy'de etini mangalda kendin pişirirsin.",
+      "foods": [],
+      "why": "Kayaköy'de 1975'ten beri açık olan et lokantasında müşteri etini kendisi pişiriyor. MICHELIN ve İncili rehberlerinin 2027 seçkilerinde ve Oğuz Yenihayat'ın 2026 yazındaki Fethiye videosunda geçiyor.",
+      "ids": {
+        "osm": "node/3722535304"
+      },
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "MICHELIN Rehberi",
+        "YouTube: Oğuz Yenihayat",
+        "bizevdeyokuz",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "48-kofteci-imadettin",
+      "name": "Köfteci İmadettin",
+      "district": "Fethiye",
+      "address": "",
+      "lat": 36.6209671,
+      "lon": 29.1096746,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "secki",
+      "hook": "Fethiye'de köfte için uğranan köfteci.",
+      "foods": [],
+      "why": "Fethiye'deki köfteci İncili Gastronomi Rehberi'nin 2027 lezzet noktaları arasında yer alıyor.",
+      "ids": {
+        "osm": "node/1759986407"
+      },
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "48-kofteci-nevzat",
+      "name": "Köfteci Nevzat",
+      "district": "Fethiye",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "secki",
+      "hook": "Fethiye'nin rehbere giren iki köftecisinden biri.",
+      "foods": [],
+      "why": "Fethiye'deki köfteci İncili Gastronomi Rehberi'nin 2027 lezzet noktaları arasında yer alıyor.",
+      "sources": [
+        "İncili Gastronomi Rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "48-nefis-pide-1982",
+      "name": "Nefis Pide 1982",
+      "district": "Fethiye",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "secki",
+      "hook": "Fethiye'de pide yenen salon.",
+      "foods": [],
+      "why": "Fethiye'deki pideci İncili Gastronomi Rehberi'nin 2027 lezzet noktaları arasında yer alıyor.",
+      "sources": [
+        "İncili Gastronomi Rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "48-ercan-usta-adana-kebapcisi",
+      "name": "Ercan Usta Adana Kebapçısı",
+      "district": "Fethiye",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Fethiye'de Adana kebabı yenen kebapçı.",
+      "foods": [],
+      "why": "Fethiye'deki kebapçı İncili Gastronomi Rehberi'nin 2027 lezzet noktaları arasında yer alıyor.",
+      "sources": [
+        "İncili Gastronomi Rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "48-gozlemeci-neriman-abla",
+      "name": "Gözlemeci Neriman Abla",
+      "district": "Fethiye",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "secki",
+      "hook": "Fethiye'de gözleme için uğranan yer.",
+      "foods": [],
+      "why": "Fethiye'deki gözlemeci İncili Gastronomi Rehberi'nin 2027 lezzet noktaları arasında yer alıyor.",
+      "sources": [
+        "İncili Gastronomi Rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "48-hacibey-camialti-dondurmalari",
+      "name": "Hacıbey Camialtı Dondurmaları",
+      "district": "Fethiye",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Fethiye'de dondurma molası verilen dükkân.",
+      "foods": [],
+      "why": "Fethiye'deki dondurmacı, İncili Gastronomi Rehberi'nin 2027 lezzet noktaları arasında yer alıyor.",
+      "sources": [
+        "İncili Gastronomi Rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "48-baba-dondurma",
+      "name": "Baba Dondurma",
+      "district": "Fethiye",
+      "address": "Çarşı Caddesi No:34",
+      "lat": 36.6206349,
+      "lon": 29.1091052,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Lavantalı ve tahinli çeşitleri olan çarşı dondurmacısı.",
+      "foods": [],
+      "why": "Fethiye'de Çarşı Caddesi'ndeki dondurmacı, lavantalı ve tahinli dondurmasıyla anılıyor. İncili Gastronomi Rehberi'nin 2027 lezzet noktaları arasında yer alıyor.",
+      "ids": {
+        "osm": "node/9633066524"
+      },
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "yemek.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "48-ozcan-gocek-restaurant",
+      "name": "Özcan Göcek Restaurant",
+      "district": "Fethiye",
+      "address": "Göcek, liman kıyısı",
+      "lat": 36.7540243,
+      "lon": 28.9416285,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "secki",
+      "hook": "Göcek limanında dağ mantarlı ve deniz otlu mezeler dolaptan seçilir.",
+      "foods": [],
+      "why": "Göcek'in halk limanındaki gezinti yolunda balık ve meze sunuyor; dağ mantarı ve sarımsaklı kalamar anılan mezelerden. İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "ids": {
+        "osm": "node/11009646708"
+      },
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "Fodor's",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "48-mihricem-ocakbasi",
+      "name": "Mihricem Ocakbaşı",
+      "district": "Datça",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Datça'da ocakbaşında kebap yenir.",
+      "foods": [],
+      "why": "Datça'daki ocakbaşı MICHELIN Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "sources": [
+        "MICHELIN Rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "48-dalko-balik-evi",
+      "name": "DALKO (Dalko Fish House)",
+      "district": "Ortaca",
+      "address": "Dalyan",
+      "lat": 36.8338534,
+      "lon": 28.6424896,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "yazili",
+      "hook": "Dalyan'da balıkçı kooperatifinden mavi yengeç ve balık ekmek alınır.",
+      "foods": [],
+      "why": "Dalyan'daki su ürünleri kooperatifi, pişirilmiş mavi yengeç satıyor; küçük balık evinde balık ekmek ve havyar bulunuyor. Bulunan kaynakların en yenisi 2023 tarihli. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/11205081441"
+      },
+      "sources": [
+        "Politikam",
+        "bizevdeyokuz",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "48-bodrum-yadigari",
+      "name": "Bodrum Yadigarı",
+      "district": "Bodrum",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "satis",
+      "kind": "urun",
+      "basis": "secki",
+      "hook": "Bodrum mandalinasından reçel, lokum ve cips satar.",
+      "foods": [
+        "48-bodrum-mandarini"
+      ],
+      "why": "Bodrum mandalinasından reçel, lokum, cips ve un üreten marka; 2019 tarihli bir köşe yazısı bahçesinde satış mağazası olduğunu yazıyor. İncili Gastronomi Rehberi'nin 2027 lezzet noktaları arasında yer alıyor.",
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "Hürriyet"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "48-bitez-dondurmacisi",
+      "name": "Bitez Dondurmacısı",
+      "district": "Bodrum",
+      "address": "Neyzen Tevfik Caddesi No:76",
+      "lat": 37.0364514,
+      "lon": 27.4263704,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Mandalinalı, ballı bademli ve narlı dondurma yenir.",
+      "foods": [],
+      "why": "Bodrum kıyısındaki dondurmacı mandalinalı, ballı bademli ve narlı çeşitleriyle anılıyor; yarımadada ve İstanbul'da başka şubeleri de var. İncili Gastronomi Rehberi'nin 2027 lezzet noktaları arasında yer alıyor.",
+      "ids": {
+        "osm": "node/4939273086"
+      },
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "Fodor's",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "48-kismet-lokantasi",
+      "name": "Kısmet Lokantası",
+      "district": "Bodrum",
+      "address": "Konacık, Atatürk Bulvarı No:35/A",
+      "lat": 37.0466823,
+      "lon": 27.3807385,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Camlı tezgâhtan günün Ege otları ve sulu yemekleri seçilir.",
+      "foods": [],
+      "why": "Konacık'taki esnaf lokantasında ot yemekleri ve tencere yemekleri mevsime göre her gün değişiyor. MICHELIN, İncili ve Gault&Millau rehberlerinin 2027 seçkilerinde yer alıyor.",
+      "ids": {
+        "osm": "node/845828323"
+      },
+      "sources": [
+        "MICHELIN Rehberi",
+        "İncili Gastronomi Rehberi",
+        "Gault&Millau Türkiye",
+        "Milliyet",
+        "Pegasus şehir rehberi",
+        "bizevdeyokuz",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "48-bagarasi",
+      "name": "Bağarası",
+      "district": "Bodrum",
+      "address": "Bitez, Pınarlı Caddesi No:59",
+      "lat": 37.034102,
+      "lon": 27.3832378,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "founded": 2005,
+      "hook": "Mandalina bahçesinde çıtır mantı ve portakallı kabak yenir.",
+      "foods": [],
+      "why": "Bitez'de mandalina bahçeleri arasındaki lokanta Ege ve Girit mezeleri, erikli bamya ve çıtır mantıyla anılıyor. MICHELIN, İncili ve Gault&Millau rehberlerinin 2027 seçkilerinde yer alıyor.",
+      "ids": {
+        "osm": "node/6724772185"
+      },
+      "sources": [
+        "MICHELIN Rehberi",
+        "İncili Gastronomi Rehberi",
+        "Gault&Millau Türkiye",
+        "Milliyet",
+        "Gazete Oksijen",
+        "Fodor's",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "48-sinanbey-koftecisi",
+      "name": "Sinanbey Köftecisi",
+      "district": "Bodrum",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "secki",
+      "hook": "Bodrum'da köfte yenen, rehbere girmiş bir köfteci.",
+      "foods": [],
+      "why": "Bodrum'daki köfteci MICHELIN Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "sources": [
+        "MICHELIN Rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "48-cakir-ali-doner",
+      "name": "Çakır Ali Döner",
+      "district": "Bodrum",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "doner",
+      "basis": "secki",
+      "hook": "Bodrum'da döner için uğranan dükkân.",
+      "foods": [],
+      "why": "Bodrum'daki dönerci İncili Gastronomi Rehberi'nin 2027 lezzet noktaları arasında yer alıyor.",
+      "sources": [
+        "İncili Gastronomi Rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "48-yunuslar-karadeniz-firini",
+      "name": "Yunuslar Karadeniz Fırını",
+      "district": "Bodrum",
+      "address": "Çarşı, Türkkuyusu Caddesi No:61",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "firin",
+      "basis": "secki",
+      "hook": "Çarşıda sabahın erken saatinden geceye kadar hamur işi ve sütlü tatlı satar.",
+      "foods": [],
+      "why": "Bodrum'un yaya çarşısındaki fırın, hamur işleri ve sütlü tatlılarıyla anılıyor. İncili Gastronomi Rehberi'nin 2027 lezzet noktaları arasında yer alıyor.",
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "Fodor's",
+        "bizevdeyokuz"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "48-atgec-meyhanesi",
+      "name": "Atgeç Meyhanesi",
+      "district": "Bodrum",
+      "address": "Gürece",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "meyhane",
+      "basis": "secki",
+      "hook": "Gürece'de ev usulü mezeler ve kabak çiçeği dolması yenir.",
+      "foods": [],
+      "why": "Gürece'deki eski usul meyhane, çıtır kabak ve kabak çiçeği dolması gibi mezelerle Haziran 2025 tarihli bir gazete yazısında geçiyor. İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "Gazete Oksijen",
+        "Pegasus şehir rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "48-terzi-mustafanin-yeri",
+      "name": "Terzi Mustafa'nın Yeri",
+      "district": "Bodrum",
+      "address": "Gündoğan, Atatürk Caddesi No:10",
+      "lat": 37.1302707,
+      "lon": 27.3482437,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "secki",
+      "hook": "Gündoğan'da salaş bir balıkçı; köy kahvaltısı da var.",
+      "foods": [],
+      "why": "Gündoğan'daki salaş balıkçıda balığın yanında köy kahvaltısı da veriliyor. İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "ids": {
+        "osm": "node/1902189989"
+      },
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "bizevdeyokuz",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "48-korfez-restaurant",
+      "name": "Körfez Restaurant",
+      "district": "Bodrum",
+      "address": "Bodrum limanı",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "secki",
+      "hook": "Limana bakan masalarda Girit usulü deniz mezeleri yenir.",
+      "foods": [],
+      "why": "Bodrum limanına bakan köklü aile işletmesi Girit yemekleri ve deniz ürünü mezeleriyle anılıyor. İncili ve Gault&Millau rehberlerinin 2027 seçkilerinde yer alıyor.",
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "Gault&Millau Türkiye",
+        "Fodor's"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "48-kurul-bitez",
+      "name": "Kurul Bitez",
+      "district": "Bodrum",
+      "address": "Bitez, Atatürk Bulvarı",
+      "lat": 37.0415484,
+      "lon": 27.3776811,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Bitez'de meze ve kebap yenir.",
+      "foods": [],
+      "why": "Bitez'deki kebapçı meze ve kebabıyla Haziran 2025 tarihli bir gazete yazısında geçiyor. MICHELIN, İncili ve Gault&Millau rehberlerinin 2027 seçkilerinde yer alıyor.",
+      "ids": {
+        "osm": "node/8568450072"
+      },
+      "sources": [
+        "MICHELIN Rehberi",
+        "İncili Gastronomi Rehberi",
+        "Gault&Millau Türkiye",
+        "Gazete Oksijen",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "48-beynel-bitez",
+      "name": "Beynel Bitez",
+      "district": "Bodrum",
+      "address": "Bitez, Adliye Caddesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Bahçede pastırmalı humus, fırın kokoreç ve patlıcan kebabı.",
+      "foods": [],
+      "why": "Bitez'deki meze ve kebap lokantası; Haziran 2025 tarihli bir gazete yazısı 12 ay açık olduğunu yazıyor. MICHELIN, İncili ve Gault&Millau rehberlerinin 2027 seçkilerinde yer alıyor.",
+      "sources": [
+        "MICHELIN Rehberi",
+        "İncili Gastronomi Rehberi",
+        "Gault&Millau Türkiye",
+        "Gazete Oksijen"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "48-bodrum-mudavim",
+      "name": "Bodrum Müdavim",
+      "district": "Bodrum",
+      "address": "Barlar Sokağı",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "meyhane",
+      "basis": "yazili",
+      "hook": "İki katlı eski bir Bodrum evinde, kale manzaralı meyhane.",
+      "foods": [],
+      "why": "Bodrum merkezdeki meyhane Haziran 2025 tarihli bir gazete yazısında Bodrum'a özgü yemekleriyle, Pegasus şehir rehberinde meyhaneler arasında geçiyor.",
+      "sources": [
+        "Gazete Oksijen",
+        "Pegasus şehir rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
     }
   ],
   "buys": [
