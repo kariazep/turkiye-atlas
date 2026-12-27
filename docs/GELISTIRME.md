@@ -37,6 +37,9 @@ Node.js 24 ya da üstü gerekir.
 
 Gözle bakmak için föy üreten betikler `out/` klasörüne ya da ekrana yazar, depoya bir şey eklemez: `node scripts/map-sheet.ts <plaka>` (il haritası), `node scripts/stamp-sheet.ts` (81 damga), `node scripts/icon-sheet.ts` (tür simgeleri). `node scripts/release-stats.ts <eski klasör> <yeni klasör>` bir sürümün yeni ve güncellenen kayıt sayısını verir.
 
+## Denetim iş akışı
+Pull request açıldığında ya da güncellendiğinde ve `main` dışındaki bir dala gönderimde “Denetim” iş akışı çalışır (`.github/workflows/denetim.yml`). Bağımlılıkları `npm ci` ile kurar, sonra sırayla `npm run lint`, `npm test`, `npm run validate:atlas`, `npm run coverage -- --check`, `npm run build` ve `npm run check:offline` komutlarını çalıştırır. Gizli değişken kullanmaz ve hiçbir şey yayımlamaz. Gönderimin son kaydının iletisinde `[skip ci]` yazıyorsa bu iş akışı da başlamaz; bu yüzden ibareyi dal kayıtlarında değil, yalnızca `main` dalına birleştirme kaydında kullan. Birleştirme çakışması olan pull request'te `pull_request` çalışması başlamaz; dala gönderim çalışması yine başlar. Aynı denetimi elde yapmak için bu komutları depo klasöründe aynı sırayla çalıştır.
+
 ## APK nasıl derlenir
 APK'yı GitHub Actions derler (`.github/workflows/apk.yml`, “APK derle”). `main` dalına gönderimde ve elle başlatıldığında sırayla lint, test, web derlemesi ve Android derlemesi çalışır. Yalnızca `docs/` ya da `.md` dosyaları değiştiyse ya da gönderimin son kaydının iletisinde `[skip ci]` yazıyorsa başlamaz.
 
