@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 39,
-  "updatedOn": "2026-12-26",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "İğneada longozları, Vize'nin Bizans kalıntıları, köftesi ve hardaliyesiyle bilinir.",
   "intro": "Kırklareli'nin Karadeniz kıyısında İğneada'nın su basar ormanları, içeride yarasalı Dupnisa Mağarası vardır. Vize'de kale, antik tiyatro ve Küçük Ayasofya; Kıyıköy'de kayaya oyulmuş Aya Nikola Manastırı görülür. Lüleburgaz ile Babaeski'de Mimar Sinan'a bağlanan camiler durur. Sofrada baharatsız köfte, beyaz peynir ve üzümden yapılan hardaliye öne çıkar.",
@@ -524,7 +524,162 @@
       "verifiedOn": "2026-12-21"
     }
   ],
-  "venues": [],
+  "venues": [
+    {
+      "id": "39-birtat-koftecisi",
+      "name": "Birtat Köftecisi",
+      "district": "Merkez",
+      "address": "Mustafa Kemal Bulvarı",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "kanal",
+      "founded": 1974,
+      "hook": "Yalnızca dana etiyle yapılan Kırklareli köftesi.",
+      "foods": [
+        "39-kirklareli-koftesi"
+      ],
+      "why": "Kent merkezinde 1974'ten beri çalışan aile köftecisi; Yolcu360 Kırklareli köftesi için anıyor. Ayaküstü Lezzetler'in Eylül 2021 Trakya köfte rotasında da geçiyor. Gitmeden bakılmalı.",
+      "sources": [
+        "YouTube: Ayaküstü Lezzetler",
+        "yolcu360 blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "39-kucuk-mustafa-koftecisi",
+      "name": "Küçük Mustafa Köftecisi",
+      "district": "Merkez",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "yazili",
+      "hook": "Trakya köfte buluşmasında Kırklareli'yi temsil eden köfteci.",
+      "foods": [
+        "39-kirklareli-koftesi"
+      ],
+      "why": "Kent merkezindeki eski köftecilerden. Hürriyet Daily News 2018'de Trakya köfte buluşmasına çağrılan yedi köfteciden biri olarak sayıyor; Yolcu360 da kentlilerin uğradığı tarihî bir yer diye anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yolcu360 blog",
+        "Hürriyet Daily News"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "39-bey-et-kofte",
+      "name": "Bey Et Köfte",
+      "district": "Lüleburgaz",
+      "address": "Ahmetbey",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "kanal",
+      "hook": "Lüleburgaz'ın Ahmetbey beldesinde yöre köftesi.",
+      "foods": [
+        "39-ahmetbey-koftesi"
+      ],
+      "why": "Köftecileriyle bilinen Ahmetbey'de, beldenin köftesini yapan işletme. Ayaküstü Lezzetler'in Temmuz 2025 Trakya köfte rotasında geçiyor. Yazılı bir kaynak bulunamadı.",
+      "sources": [
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "39-bahar-kofte-salonu",
+      "name": "Bahar Köfte Salonu",
+      "district": "Lüleburgaz",
+      "address": "Ahmetbey, Ahmetbey Yolu",
+      "lat": 41.4393307,
+      "lon": 27.5852668,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "kanal",
+      "hook": "Ahmetbey yolunda, beldenin tescilli köftesini yapan köfteci.",
+      "foods": [
+        "39-ahmetbey-koftesi"
+      ],
+      "why": "Ahmetbey'deki köfteci. Ayaküstü Lezzetler'in Eylül 2021 köfte rotasında geçiyor; Yeni Bakış 2024'teki Kırklareli listesinde Ahmetbey yolundaki adresiyle (Meşhur Ahmet Bey Bahar Köftecisi adıyla) sayıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/11068632699"
+      },
+      "sources": [
+        "YouTube: Ayaküstü Lezzetler",
+        "Yeni Bakış",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "39-kosk-restaurant",
+      "name": "Köşk Restaurant",
+      "district": "Vize",
+      "address": "Kıyıköy, Cumhuriyet Mahallesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "yazili",
+      "hook": "Deniz manzarasına karşı ızgara balık, mevsiminde kalkan.",
+      "foods": [],
+      "why": "Kıyıköy'de Karadeniz'e bakan balık lokantası. Yolcu360 ızgara balığı ve manzarasıyla, bir Gazete Vatan yazısı mevsiminde kalkanıyla anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yolcu360 blog",
+        "Yeni Bakış",
+        "Gazete Vatan"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "39-igneada-rota-balik-restaurant",
+      "name": "İğneada Rota Balık Restaurant",
+      "district": "Demirköy",
+      "address": "İğneada",
+      "lat": 41.8833858,
+      "lon": 27.9926957,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "yazili",
+      "hook": "Günün avına göre değişen menü: kalamar tava, karides, mevsiminde kalkan.",
+      "foods": [],
+      "why": "İğneada'da kumsalın yanındaki balık lokantası. Yolcu360 deniz ürünleri ve mezeleriyle anlatıyor; bizevdeyokuz manzarası için öneriyor, yemek ve serviste beklentiyi yüksek tutmamayı yazıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/12404326731"
+      },
+      "sources": [
+        "yolcu360 blog",
+        "bizevdeyokuz",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "39-catkapi-et-balik-restaurant",
+      "name": "Çatkapı Et & Balık Restaurant",
+      "district": "Demirköy",
+      "address": "İğneada",
+      "lat": 41.8848732,
+      "lon": 27.9942944,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "yazili",
+      "hook": "Aynı mutfakta hem İğneada balığı hem Trakya usulü ızgara et.",
+      "foods": [],
+      "why": "İğneada'nın deniz kıyısındaki et ve balık lokantası. Yolcu360 bir masada et de balık da isteyenlere uygun buluyor; bizevdeyokuz açık havadaki masalarını ve geç saate kadar açık olmasını yazıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/12404326732"
+      },
+      "sources": [
+        "yolcu360 blog",
+        "bizevdeyokuz",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    }
+  ],
   "buys": [
     {
       "id": "39-poyrali-dokumasi",

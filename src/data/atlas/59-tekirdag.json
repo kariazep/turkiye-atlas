@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 59,
-  "updatedOn": "2026-12-26",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Köftesi, peynirli tatlıları, Rákóczi'nin sürgün evi ve Ganos kıyılarıyla bilinir.",
   "intro": "Tekirdağ'da geziye Süleymanpaşa'dan başlanır: Rákóczi'nin sürgün evi, Namık Kemal Evi ve Rüstem Paşa Camii bu ilçededir. Şarköy yönünde Uçmakdere yamaç paraşütüyle, Gaziköy eski Rum köyü dokusuyla öne çıkar. Marmaraereğlisi'nde Perinthos'un tiyatrosu kazılır. Sofrada Tekirdağ köftesinin ardından Hayrabolu tatlısı ya da peynir helvası yenir; kışın Velimeşe bozası içilir. Karacakılavuz dokuması yörenin tescilli el sanatıdır.",
@@ -353,7 +353,7 @@
         "area": "Tekirdağ ili Hayrabolu ilçesi.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
-      "howToFind": "Süleymanpaşa'da ve Çorlu'da kimi köfteciler yemeğin ardından tatlı olarak sunar.",
+      "howToFind": "Hayrabolu'da bir tatlıcıda, Süleymanpaşa'da ve Çorlu'da ise kimi köftecilerde yemeğin ardından yenir.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "NTV",
@@ -600,12 +600,14 @@
       "lat": 40.9783,
       "lon": 27.51323,
       "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "kanal",
       "hook": "Köfteler beşer beşer gelir, böylece sonuncusu da sıcak yenir.",
       "foods": [
         "59-tekirdag-koftesi",
         "59-hayrabolu-tatlisi"
       ],
-      "why": "Çarşıdaki küçük köfteci; köfteyi az sayıda getirip sıcak tutar, yanında piyaz ya da manda yoğurdu istenir, tatlı olarak Hayrabolu tatlısı verilir. Gitmeden bakılmalı.",
+      "why": "Çarşıdaki küçük köfteci; köfteyi az sayıda getirip sıcak tutar, yanında piyaz ya da manda yoğurdu istenir, tatlı olarak Hayrabolu tatlısı verilir.",
       "ids": {
         "osm": "way/1163746302"
       },
@@ -616,6 +618,247 @@
         "YouTube: İlker Ayrık"
       ],
       "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "59-etoba-restoran",
+      "name": "Etoba Restoran",
+      "district": "Süleymanpaşa",
+      "address": "Cumhuriyet Mahallesi, Büşra Sokak No:4",
+      "lat": 40.9821026,
+      "lon": 27.5674533,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "secki",
+      "hook": "Tekirdağ köftesi İspir fasulyeli piyazla gelir, masalar denize bakar.",
+      "foods": [
+        "59-tekirdag-koftesi"
+      ],
+      "why": "Süleymanpaşa'da deniz gören köfteci; Tekirdağ köftesinin yanında kasap köftesi ve karışık köfte tabağı da var. MICHELIN Rehberi'nin 2027 seçkisinde yer alıyor. yemek.com ile Oggusto'nun verdiği adresler farklı.",
+      "ids": {
+        "osm": "node/4168759590"
+      },
+      "sources": [
+        "MICHELIN Rehberi",
+        "yemek.com",
+        "Oggusto",
+        "Pegasus şehir rehberi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "59-kayalar-pey-tat",
+      "name": "Kayalar Pey-Tat",
+      "district": "Hayrabolu",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "kanal",
+      "hook": "Hayrabolu tatlısı adını taşıdığı ilçede, bir tatlıcıda yenir.",
+      "foods": [
+        "59-hayrabolu-tatlisi"
+      ],
+      "why": "Hayrabolu'da, ilçenin peynirli irmikli şerbetli tatlısı için gidilen tatlıcı. Ayaküstü Lezzetler'in Ekim 2025, İlker Ayrık'ın Temmuz 2026 Tekirdağ videosunda geçiyor. Açık adresi bulunamadı.",
+      "sources": [
+        "YouTube: Ayaküstü Lezzetler",
+        "YouTube: İlker Ayrık"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "59-mangal-doner",
+      "name": "Mangal Döner",
+      "district": "Süleymanpaşa",
+      "address": "Çiçek Sokak",
+      "lat": 40.9772553,
+      "lon": 27.5150628,
+      "role": "yeme-icme",
+      "kind": "doner",
+      "basis": "kanal",
+      "hook": "Süleymanpaşa'nın Çiçek Sokağı'nda döner yenir.",
+      "foods": [],
+      "why": "Süleymanpaşa'da dönerci. Ayaküstü Lezzetler'in Ekim 2025 Tekirdağ videosunda ve Temmuz 2026 derlemesinde döneriyle geçiyor.",
+      "ids": {
+        "osm": "node/12728464881"
+      },
+      "sources": [
+        "YouTube: Ayaküstü Lezzetler",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "59-balkan-corba-guvec",
+      "name": "Balkan Çorba & Güveç",
+      "district": "Süleymanpaşa",
+      "address": "Değirmenaltı",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "corba",
+      "basis": "kanal",
+      "hook": "Değirmenaltı'nda çorba ve güveç yenir.",
+      "foods": [],
+      "why": "Süleymanpaşa'nın Değirmenaltı semtinde çorbacı; güveç de yapıyor. Ayaküstü Lezzetler'in Ekim 2025, İlker Ayrık'ın Temmuz 2026 Tekirdağ videosunda geçiyor.",
+      "sources": [
+        "YouTube: Ayaküstü Lezzetler",
+        "YouTube: İlker Ayrık"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "59-malkara-sanayi-koftecisi",
+      "name": "Malkara Sanayi Köftecisi",
+      "district": "Malkara",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "kanal",
+      "hook": "Trakya köfte rotasının Malkara'daki durağında köfte yenir.",
+      "foods": [],
+      "why": "Malkara'da köfteci. Ayaküstü Lezzetler'in Temmuz 2025 Trakya köfte rotasında ve Temmuz 2026 derlemesinde geçiyor. Açık adresi bulunamadı.",
+      "sources": [
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "59-uzunkoprulu-kofteci",
+      "name": "Uzunköprülü Köfteci",
+      "district": "Çorlu",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "kanal",
+      "hook": "Edirne'nin Uzunköprü usulü köftesi Çorlu'da yenir.",
+      "foods": [],
+      "why": "Çorlu'da, komşu ilin Uzunköprü köftesini yapan köfteci. Ayaküstü Lezzetler'in Temmuz 2025 Trakya köfte rotası videosunda geçiyor. Açık adresi bulunamadı.",
+      "sources": [
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "59-mermer-koyevi",
+      "name": "Mermer Köyevi",
+      "district": "Süleymanpaşa",
+      "address": "Yeniköy Mahallesi, 6606. Sokak No:11",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "kanal",
+      "hook": "Kahvaltıya taş fırında köy ekmeği ve elde açılmış gözleme çıkar.",
+      "foods": [],
+      "why": "Yeniköy Mahallesi'nde bahçeli köy kahvaltısı yeri. yemek.com taş fırında pişen köy ekmeğini ve elde açılan gözlemeyi anıyor. İlker Ayrık'ın Temmuz 2026 videosunda da bu ad geçiyor, ama yer Şarköy'ün Mermer köyü diye veriliyor. Gitmeden bakılmalı.",
+      "sources": [
+        "YouTube: İlker Ayrık",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "59-kofteci-selim",
+      "name": "Köfteci Selim",
+      "district": "Süleymanpaşa",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "kanal",
+      "hook": "Tekirdağ sanayisinde köfte yenir; 2018'de bir Trakya köfte şenliğine çağrıldı.",
+      "foods": [
+        "59-tekirdag-koftesi"
+      ],
+      "why": "Tekirdağ sanayisinde köfteci. Ayaküstü Lezzetler'in Eylül 2021 köfte videosunda geçiyor; Hürriyet Daily News, 2018'de belediyenin köfte etkinliği için seçilen yedi köfteciden biri olarak anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "YouTube: Ayaküstü Lezzetler",
+        "Hürriyet Daily News"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "59-ozcanlar-kofte",
+      "name": "Özcanlar Köfte",
+      "district": "Süleymanpaşa",
+      "address": "Hüseyin Pehlivan Caddesi No:5",
+      "lat": 40.9779518,
+      "lon": 27.5117599,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "yazili",
+      "founded": 1953,
+      "hook": "Tekirdağ köftesinin ardından kaymaklı, fındıklı Hayrabolu tatlısı yenir.",
+      "foods": [
+        "59-tekirdag-koftesi",
+        "59-hayrabolu-tatlisi"
+      ],
+      "why": "1953'ten beri çalışan aile köftecisi; Hürriyet, Posta ve yemek.com Tekirdağ köftesiyle anıyor. Trakya'da birkaç şubesi var, biri Çorlu'da; bu adres Hüseyin Pehlivan Caddesi'ndeki yerin. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/9639713971"
+      },
+      "sources": [
+        "yemek.com",
+        "Hürriyet",
+        "Posta",
+        "Ekonomim",
+        "Pegasus şehir rehberi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "59-birtat-kofte",
+      "name": "Birtat Köfte",
+      "district": "Çorlu",
+      "address": "Reşadiye Mahallesi, Kumyol Caddesi",
+      "lat": 41.1588078,
+      "lon": 27.8040752,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "yazili",
+      "founded": 1965,
+      "hook": "Heykel Meydanı'nda Tekirdağ köftesi, ayran ve Hayrabolu tatlısı.",
+      "foods": [
+        "59-tekirdag-koftesi",
+        "59-hayrabolu-tatlisi"
+      ],
+      "why": "Çorlu merkezinde 1965'ten beri çalışan köfteci. yemek.com Tekirdağ köftesinin yanında kasap ve kaşarlı köftesini, Oggusto Hayrabolu tatlısını anıyor; iki kaynak aynı cadde için farklı kapı numarası veriyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/10270869057"
+      },
+      "sources": [
+        "yemek.com",
+        "Oggusto",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "59-arda-cunda-balik",
+      "name": "Arda Cunda Meze & Balık",
+      "district": "Süleymanpaşa",
+      "address": "Hürriyet Mahallesi, Yapıncak Sokak No:25",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "yazili",
+      "hook": "Deniz gören masalarda meze, balık ve deniz ürünü.",
+      "foods": [],
+      "why": "Süleymanpaşa'da mezeli balık lokantası. yemek.com buradaki şubesini “Arda Cunda 2” adıyla anıyor, Pegasus şehir rehberi Tekirdağ yemekleri başlığında sayıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com",
+        "Pegasus şehir rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
     }
   ],
   "buys": [

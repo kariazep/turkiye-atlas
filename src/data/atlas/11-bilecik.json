@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 11,
-  "updatedOn": "2026-12-26",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Şeyh Edebali ile Ertuğrul Gazi türbeleri, Pazaryeri helvası ve bozasıyla bilinir.",
   "intro": "Bilecik'te geziye başlamak için iyi bir yer, eski kentin kayalık tepesindeki Şeyh Edebali Türbesi ile yakınındaki Orhan Gazi Camii'dir. Söğüt'te Ertuğrul Gazi Türbesi ve müze, Osmaneli'de eski konaklar, kilise ve Rüstem Paşa Camii görülür. Doğa için Küçükelmalı Tabiat Parkı var; Harmankaya Kanyonu'nun giriş koşullarına gitmeden bakılmalı. Sofrada bıldırcın kebabı ile mercimekli mantı, tatlıda Pazaryeri helvası ve ayva lokumu öne çıkar. Osmaneli'de Lefke bezi, Kınık köyünde çömlek yapılır.",
@@ -494,12 +494,13 @@
         "area": "Bilecik ili",
         "group": "Yemekler ve çorbalar"
       },
-      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
+      "howToFind": "Kent dışındaki Başköy'de bir lokanta bu kebapla anılır; gitmeden sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
         "Yeni Birlik",
-        "YouTube: Alp Yollarda"
+        "YouTube: Alp Yollarda",
+        "Türkiye Gazetesi"
       ],
       "verifiedOn": "2026-12-21"
     },
@@ -538,7 +539,100 @@
       "verifiedOn": "2026-12-26"
     }
   ],
-  "venues": [],
+  "venues": [
+    {
+      "id": "11-soydan-boza",
+      "name": "Soydan Boza",
+      "district": "Pazaryeri",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "icecek",
+      "basis": "yazili",
+      "founded": 1936,
+      "hook": "Boza tarçınla, yanında Pazaryeri helvasıyla içilir.",
+      "foods": [
+        "11-pazaryeri-bozasi",
+        "11-bilecik-pazaryeri-helvasi"
+      ],
+      "why": "Pazaryeri'nde 1936'da kiralanan 90 metrekarelik dükkânda başlayan aile bozacısı; dördüncü kuşak boza ve helva yapıyor. İhlas Haber Ajansı Ekim 2025'te yazdı, kalkınma ajansının kataloğunda da adı var. Açık adresi bulunamadı.",
+      "sources": [
+        "Posta",
+        "BEBKA",
+        "Gazete Vatan",
+        "İstiklal"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "11-gulana-manti-ciborek",
+      "name": "Gülana Mantı Çibörek",
+      "district": "Bozüyük",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Mercimekli, kırmızıbiberli Bozüyük mantısı burada aranır.",
+      "foods": [
+        "11-bozuyuk-mercimekli-mantisi"
+      ],
+      "why": "Bozüyük'te mantı ve çibörek yapan yer. Türkiye Gazetesi'nin Mart 2025 Bilecik yazısı ve turna.com Bozüyük mantısı için burayı gösteriyor; kalkınma ajansının kataloğunda da adı var. Açık adresi bulunamadı.",
+      "sources": [
+        "Türkiye Gazetesi",
+        "BEBKA",
+        "turna.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "11-umit-kebap-salonu",
+      "name": "Ümit Kebap Salonu",
+      "district": "Merkez",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Nohutlu kebap; yufka, nohut ve etle hazırlanır.",
+      "foods": [],
+      "why": "Bilecik merkezinde kebapçı. Türkiye Gazetesi'nin Mart 2025 Bilecik yazısı nohutlu kebabını anıyor; kalkınma ajansının kataloğu “Ümit Kebap” adıyla merkezdeki lokantalar arasında sayıyor. Açık adresi bulunamadı.",
+      "sources": [
+        "Türkiye Gazetesi",
+        "BEBKA"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "11-cennet-vadisi",
+      "name": "Cennet Vadisi",
+      "district": "Merkez",
+      "address": "Başköy",
+      "lat": 40.0716246,
+      "lon": 30.0162642,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Bilecik usulü bıldırcın kebabı kent dışında, Başköy'de yenir.",
+      "foods": [
+        "11-bilecik-bildircin-kebabi"
+      ],
+      "why": "Bilecik merkez ilçesinin Başköy'ünde lokanta. Türkiye Gazetesi'nin Mart 2025 Bilecik yazısı ve turna.com bıldırcın kebabı için burayı gösteriyor; kalkınma ajansının tur programında öğle yemeği durağı.",
+      "ids": {
+        "osm": "node/5003183822"
+      },
+      "sources": [
+        "Türkiye Gazetesi",
+        "BEBKA",
+        "turna.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    }
+  ],
   "buys": [
     {
       "id": "11-lefke-bezi",

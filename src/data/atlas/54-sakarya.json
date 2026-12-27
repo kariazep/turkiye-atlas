@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 54,
-  "updatedOn": "2026-12-26",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Sapanca Gölü, Justinianus Köprüsü, Taraklı evleri ve ıslama köftesiyle bilinir.",
   "intro": "Sakarya'da göl, longoz ve eski yerleşim aynı geziye sığar. Serdivan'da 6. yüzyıldan kalma Justinianus Köprüsü, Taraklı'da ahşap evler görülür. Doğa için Sapanca ve Poyrazlar gölleri, Karasu'da Acarlar Longozu ile nehrin Karadeniz'e döküldüğü kıyı vardır. Adapazarı'nda sofranın başında ıslama köfte durur, üstüne kabak tatlısı yenir. Geyve ayvasıyla, Kaynarca darıdan yapılan üre tatlısıyla anılır.",
@@ -392,7 +392,7 @@
         "area": "Türkiye (kaynaklandığı alan: Adapazarı).",
         "group": "Yemekler ve çorbalar"
       },
-      "howToFind": "Adapazarı'ndaki ıslama köftecilerinde yenir.",
+      "howToFind": "Adapazarı ve Serdivan'daki ıslama köftecilerinde yenir; Sapanca'da da bulunur.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -648,7 +648,427 @@
       "verifiedOn": "2026-12-21"
     }
   ],
-  "venues": [],
+  "venues": [
+    {
+      "id": "54-meshur-kofteci-mustafa",
+      "name": "Meşhur Köfteci Mustafa",
+      "district": "Adapazarı",
+      "address": "Yeni Cami Mahallesi, Sakarya Caddesi No:12/A",
+      "lat": 40.7719275,
+      "lon": 30.4046678,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "secki",
+      "founded": 1912,
+      "hook": "Islama köfte, et suyuna batırılmış ekmekle gelir; yanında piyaz ve manda yoğurdu.",
+      "foods": [
+        "54-adapazari-islama-koftesi",
+        "54-adapazari-kabak-tatlisi"
+      ],
+      "why": "Yeni Cami Mahallesi'nde, dört kuşaktır süren küçük köfteci. yemek.com ve Oggusto ıslama köfteyle anıyor. Bakanlığın Lezzet Noktaları listesinde ve MICHELIN Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "ids": {
+        "osm": "node/4395766733"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "MICHELIN Rehberi",
+        "Bengütürk (Anadolu Ajansı)",
+        "yemek.com",
+        "Oggusto",
+        "bizevdeyokuz",
+        "YouTube: İlker Ayrık",
+        "YouTube: Atakan & Cemile",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "54-kofteci-ismail",
+      "name": "Köfteci İsmail 1928",
+      "district": "Serdivan",
+      "address": "Arabacıalanı, Çark Caddesi",
+      "lat": 40.7747393,
+      "lon": 30.3842715,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "secki",
+      "founded": 1928,
+      "hook": "Odun kömüründe üç çeşit köfte; ıslama ekmek, kabak tatlısı ve ekmek kadayıfı da var.",
+      "foods": [
+        "54-adapazari-islama-koftesi",
+        "54-adapazari-kabak-tatlisi"
+      ],
+      "why": "Çark Caddesi üzerinde, kentte birkaç şubesi olan köfteci. Gurman Atlas ıslama köfte ve kabak tatlısıyla, Oggusto üstüne köfte konan kuru fasulyeyle anıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "node/8937375516"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Gurman Atlas",
+        "Oggusto",
+        "bizevdeyokuz",
+        "YouTube: Ayaküstü Lezzetler",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "54-hakiki-rumeli-koftecisi",
+      "name": "Hakiki Rumeli Köftecisi",
+      "district": "Adapazarı",
+      "address": "Cumhuriyet Mahallesi, Ankara Caddesi No:3",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "secki",
+      "founded": 1957,
+      "hook": "Islama köftenin ardından, Hendek'in bir köyünden gelen kabakla yapılan tatlı.",
+      "foods": [
+        "54-adapazari-islama-koftesi",
+        "54-adapazari-kabak-tatlisi"
+      ],
+      "why": "Üçüncü kuşağın sürdürdüğü ıslama köfteci. Habertürk'ün Temmuz 2026 haberi ıslama köfte ve kabak tatlısıyla anıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Habertürk",
+        "Oggusto",
+        "bizevdeyokuz"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "54-meshur-islama-kofteci-hacibekir",
+      "name": "Meşhur Islama Köfteci Hacıbekir",
+      "district": "Adapazarı",
+      "address": "Orta Mahallesi, Karaağaç Caddesi No:14",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "secki",
+      "hook": "Orta Mahallesi'nde, adında ıslama köfteyi taşıyan köfteci.",
+      "foods": [
+        "54-adapazari-islama-koftesi"
+      ],
+      "why": "Orta Mahallesi'nde, Karaağaç Caddesi'ndeki ıslama köfteci. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "54-kabak-evi",
+      "name": "Kabak Evi",
+      "district": "Serdivan",
+      "address": "İstiklal Mahallesi, Bağlar Caddesi No:45/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "founded": 2011,
+      "hook": "Sakarya kabağı ve bölge pancarının şekeriyle yapılan kabak tatlısı.",
+      "foods": [
+        "54-adapazari-kabak-tatlisi"
+      ],
+      "why": "2011'de bir ev mutfağında başlayan, bugün üç şubeli tatlıcı; bu kayıt Serdivan şubesi. İlker Ayrık'ın Haziran 2025 videosunda kabak tatlısıyla geçiyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Habertürk",
+        "YouTube: İlker Ayrık"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "54-donerci-omer",
+      "name": "Dönerci Ömer",
+      "district": "Adapazarı",
+      "address": "Uzun Çarşı, Tenekeciler Çarşısı No:9",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "doner",
+      "basis": "secki",
+      "hook": "Çarşı içinde yoğurtlu döner; ıslama köfte ve irmik helvası da çıkar.",
+      "foods": [
+        "54-adapazari-islama-koftesi"
+      ],
+      "why": "Uzun Çarşı'nın Tenekeciler kolunda dönerci. Gurman Atlas yoğurtlu döner, ıslama köfte ve irmik helvasıyla anıyor; İlker Ayrık'ın Haziran 2025 videosunda geçiyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Gurman Atlas",
+        "YouTube: İlker Ayrık"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "54-eker-lokantasi",
+      "name": "Eker Lokantası",
+      "district": "Sapanca",
+      "address": "Rüstempaşa Mahallesi, Mimar Sinan Caddesi No:9",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "founded": 1976,
+      "hook": "Günlük pişen lokanta yemekleri ve ıslama köfte.",
+      "foods": [
+        "54-adapazari-islama-koftesi",
+        "54-adapazari-kabak-tatlisi"
+      ],
+      "why": "Sapanca'da 1976'dan beri çalışan lokanta. yemek.com günlük pişen yemekleri, ıslama köftesi ve kabak tatlısıyla anıyor; yeni yazısında adres İpekyolu Caddesi. Bakanlığın Lezzet Noktaları listesinde yer alıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "54-rustempasa-koftecisi",
+      "name": "Rüstempaşa Köftecisi",
+      "district": "Sapanca",
+      "address": "Rüstempaşa Mahallesi, Eski Pazar Sokak No:11/B",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "secki",
+      "hook": "Sapanca'nın Eski Pazar Sokağı'nda köfte yenir.",
+      "foods": [],
+      "why": "Rüstempaşa Mahallesi'nde, Eski Pazar Sokak'taki köfteci. Bakanlığın Lezzet Noktaları listesinde ve MICHELIN Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "MICHELIN Rehberi",
+        "Bengütürk (Anadolu Ajansı)"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "54-pekara-balkan-restorani",
+      "name": "Pekara Balkan Restoranı",
+      "district": "Serdivan",
+      "address": "İstiklal Mahallesi, Kasım Paşa Caddesi No:16",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Közde pişen Boşnak böreği ve Boşnak mantısı.",
+      "foods": [],
+      "why": "Serdivan'da Boşnak mutfağı yapan lokanta. Habertürk'ün Temmuz 2026 haberi en çok Boşnak mantısı ile Boşnak böreğinin istendiğini yazıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Habertürk"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "54-haci-babanin-yeri",
+      "name": "Hacı Baba'nın Yeri",
+      "district": "Adapazarı",
+      "address": "Çark Caddesi, Kanara Sokak No:1/B",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Çark Caddesi'ne açılan sokakta ev yemekleri.",
+      "foods": [],
+      "why": "Adapazarı merkezinde ev yemekleri yapan lokanta; Atakan & Cemile'nin Eylül 2026 videosunda geçiyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "YouTube: Atakan & Cemile"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "54-solen-bahce",
+      "name": "Şölen Bahçe",
+      "district": "Erenler",
+      "address": "Kayalar Memduhiye",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "secki",
+      "hook": "Köy yerinde kahvaltı.",
+      "foods": [],
+      "why": "Erenler'in Kayalar Memduhiye köyünde kahvaltı yeri; Atakan & Cemile'nin Eylül 2026 videosunda kahvaltısıyla geçiyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "YouTube: Atakan & Cemile"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "54-simitci-zafer",
+      "name": "Simitçi Zafer",
+      "district": "Sapanca",
+      "address": "İstiklal Caddesi",
+      "lat": 40.6918089,
+      "lon": 30.2657873,
+      "role": "yeme-icme",
+      "kind": "firin",
+      "basis": "kanal",
+      "hook": "İstiklal Caddesi üzerinde simit çıkaran fırın.",
+      "foods": [],
+      "why": "Sapanca'da simit fırını; İlker Ayrık'ın Haziran 2025 Sakarya videosunda simidiyle geçiyor.",
+      "ids": {
+        "osm": "node/10846020854"
+      },
+      "sources": [
+        "YouTube: İlker Ayrık",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "54-ali-koka-bozacisi",
+      "name": "Ali Koka Bozacısı",
+      "district": "Adapazarı",
+      "address": "Yeni Cami Mahallesi, Sakarya Caddesi, Atagün İş Merkezi No:1",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "icecek",
+      "basis": "secki",
+      "hook": "Yeni Cami'nin karşısında boza dükkânı.",
+      "foods": [],
+      "why": "Adapazarı merkezinde, Yeni Cami'nin karşısındaki iş merkezinde bozacı. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "54-helvaci-zihni",
+      "name": "Helvacı Zihni",
+      "district": "Pamukova",
+      "address": "Elperek Mahallesi, Konak 4. Geçit",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Pamukova'da helva dükkânı.",
+      "foods": [],
+      "why": "Pamukova'nın Elperek Mahallesi'nde helvacı. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "54-altiparmak-altindere-alabalik",
+      "name": "Altıparmak Altındere Alabalık",
+      "district": "Akyazı",
+      "address": "Osmanağa Mahallesi, Bıçkıdere Sokak No:63",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "secki",
+      "hook": "Osmanağa Mahallesi'nde alabalık yenen lokanta.",
+      "foods": [],
+      "why": "Akyazı'nın Osmanağa Mahallesi'nde alabalık lokantası. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "54-hanalti-borek",
+      "name": "Hanaltı Börek",
+      "district": "Hendek",
+      "address": "Başpınar Mahallesi, Akıcı Pasajı",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "secki",
+      "hook": "Hendek'te pasaj içinde börekçi.",
+      "foods": [],
+      "why": "Hendek'in Başpınar Mahallesi'nde, Akıcı Pasajı'ndaki börekçi. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "54-geyve-yoresel-urunler",
+      "name": "Geyve Yöresel Ürünler",
+      "district": "Geyve",
+      "address": "Eşme Sokak",
+      "lat": null,
+      "lon": null,
+      "role": "satis",
+      "kind": "urun",
+      "basis": "secki",
+      "hook": "Geyve'nin yöresel ürünlerini satan dükkân.",
+      "foods": [],
+      "why": "Geyve'de yöresel ürün dükkânı; kaynak hangi ürünlerin satıldığını saymıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "54-park-et-meshur-kuru-fasulyeci",
+      "name": "Park Et Meşhur Kuru Fasülyeci",
+      "district": "Taraklı",
+      "address": "Hacımurat Mahallesi, Mimar Sinan Caddesi No:6",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Taraklı'da kuru fasulye yenen lokanta.",
+      "foods": [],
+      "why": "Taraklı'nın Hacımurat Mahallesi'nde, adında kuru fasulye geçen lokanta. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "54-kadirin-yeri-balikci",
+      "name": "Kadir'in Yeri Balıkçı",
+      "district": "Karasu",
+      "address": "Yeni Mahalle, İpsiz Recep Caddesi No:45",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "secki",
+      "hook": "İpsiz Recep Caddesi üzerinde balık lokantası.",
+      "foods": [],
+      "why": "Karasu'da, Yeni Mahalle'de balık lokantası. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "54-pehlivan-et-lokantasi",
+      "name": "Pehlivan Et Lokantası",
+      "district": "Arifiye",
+      "address": "Hanlıköy, Eskişehir Caddesi No:38",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Hanlıköy'de, Eskişehir Caddesi üzerinde et lokantası.",
+      "foods": [],
+      "why": "Arifiye'nin Hanlıköy Mahallesi'nde et lokantası. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-27"
+    }
+  ],
   "buys": [
     {
       "id": "54-tarakli-simsir-kasik",

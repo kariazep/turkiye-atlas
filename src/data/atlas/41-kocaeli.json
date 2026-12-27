@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 41,
-  "updatedOn": "2026-12-26",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Pişmaniyesi, simidi, Kartepe'nin karı ve Kandıra'nın kayalık kıyılarıyla bilinir.",
   "intro": "Kocaeli'nin merkezi İzmit'te saat kulesi, Sultan Abdülaziz'in av köşkü ve eski SEKA fabrikasındaki kâğıt müzesi bulunur. Gebze'de Çoban Mustafa Paşa Külliyesi ile Ballıkayalar vadisi, Kartepe'de kayak alanı ve Ormanya görülür. Kandıra'da Kerpe ve Kefken Karadeniz'e bakar. Sofrada pişmaniye ve pekmezli İzmit simidi, ramazanda Karamürsel'in simit dolması vardır. Hereke halısı, Kandıra bezi ve Karamürsel sepeti yörenin el sanatlarıdır.",
@@ -602,7 +602,7 @@
         "area": "Kocaeli ili Karamürsel ilçesi.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
-      "howToFind": "Özellikle ramazanda Karamürsel'deki fırınlarda üretilir.",
+      "howToFind": "Özellikle ramazanda Karamürsel'deki fırınlarda üretilir; ilçede bir kahvaltı evi de hafta sonları sofraya koyar.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Anadolu Ajansı",
@@ -640,7 +640,290 @@
       "verifiedOn": "2026-12-21"
     }
   ],
-  "venues": [],
+  "venues": [
+    {
+      "id": "41-serpmekoy-trabzon-koy-kahvaltisi",
+      "name": "Serpmeköy Trabzon Köy Kahvaltısı",
+      "district": "İzmit",
+      "address": "Yenişehir Mahallesi, Demokrasi Caddesi No:68/A",
+      "lat": 40.7632418,
+      "lon": 29.9633913,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "yazili",
+      "hook": "Kuymak, pişi ve yöre peynirleriyle Karadeniz usulü serpme kahvaltı.",
+      "foods": [],
+      "why": "İzmit'in Yenişehir Mahallesi'nde Trabzon usulü köy kahvaltısı kuran yer. Bir yemek sitesi kuymağı ve yöresel peynirleriyle, bir gezi sitesi de serpme kahvaltısı ve pişisiyle anıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/8509109119"
+      },
+      "sources": [
+        "yemek.com",
+        "enuygun",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "41-bi-degisik-ev",
+      "name": "Bi Değişik Ev",
+      "district": "Karamürsel",
+      "address": "Pazarköy Mahallesi, Merkez Mevkii Küme Evler No:2",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "tek-yayin",
+      "hook": "Eski eşyalarla dolu evde simit dolması ve Çerkez peyniriyle kahvaltı.",
+      "foods": [
+        "41-karamursel-simit-dolmasi"
+      ],
+      "why": "Karamürsel'in Pazarköy Mahallesi'nde eski eşyalarla döşenmiş bir evde, hafta sonu ve resmî tatillerde rezervasyonla kahvaltı veriyor. Bir yemek sitesi tereyağlı, peynirli ekmek dolgularını ve simit dolmasını anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "41-mehmet-kebap-ciger",
+      "name": "MehmET Kebap Ciğer",
+      "district": "İzmit",
+      "address": "Yenişehir Mahallesi, Dönmez Sokak No:40",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "tek-yayin",
+      "hook": "Kebap ve ciğer yapan gösterişsiz kebapçı.",
+      "foods": [],
+      "why": "İzmit'in Yenişehir Mahallesi'nde öğle ya da akşam yemeği için gidilen kebapçı. Bir yemek sitesinin İzmit yazısında ciğeri ve kebabıyla anılıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "41-balikci-asiye",
+      "name": "Balıkçı Asiye",
+      "district": "İzmit",
+      "address": "Ömerağa Mahallesi, Latif Bey Sokak No:18",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "tek-yayin",
+      "hook": "Günün balığı ile klasik mezeler.",
+      "foods": [],
+      "why": "İzmit merkezde, Ömerağa Mahallesi'ndeki balık lokantası. Bir yemek sitesinin İzmit yazısı günlük balığı ve klasik mezeleriyle anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "41-sinanay-manti",
+      "name": "Şinanay Mantı",
+      "district": "İzmit",
+      "address": "Karabaş Mahallesi, Şehit Musa Sokak No:13/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "tek-yayin",
+      "hook": "Az çeşitli mönüsüyle bol soslu mantı.",
+      "foods": [],
+      "why": "İzmit'in Karabaş Mahallesi'nde mantı üzerine çalışan lokanta. Bir yemek sitesinin İzmit yazısında ev usulü mantısı ve hızlı servisiyle anılıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "41-cinaralti-kunefe",
+      "name": "Çınaraltı Künefe & Kahvaltı",
+      "district": "İzmit",
+      "address": "Yenişehir Mahallesi, Demokrasi Caddesi No:76",
+      "lat": 40.7634208,
+      "lon": 29.9617729,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "tek-yayin",
+      "hook": "Künefe yapan, sabahları serpme kahvaltı veren salon.",
+      "foods": [],
+      "why": "İzmit'in Yenişehir Mahallesi'nde, Demokrasi Caddesi'ndeki künefeci. Bir yemek sitesinin İzmit kahvaltı yazısı burayı künefesi ve serpme kahvaltısıyla anıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/9891115758"
+      },
+      "sources": [
+        "yemek.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "41-akasya-alabalik",
+      "name": "Akasya Alabalık",
+      "district": "Kartepe",
+      "address": "Maşukiye, Alabalık Sokak No:45/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "tek-yayin",
+      "hook": "Dere kenarında kiremitte köy peyniri ve sucuklu yumurtayla kahvaltı.",
+      "foods": [],
+      "why": "Maşukiye'nin Alabalık Vadisi'nde dere kenarındaki alabalık tesisi. Bir yemek sitesinin iki Maşukiye yazısında kahvaltısı ve kiremitte köy peyniriyle geçiyor; eski yazı kapı numarasını 27 veriyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "41-masukiye-degirmen-alabalik",
+      "name": "Maşukiye Değirmen Alabalık",
+      "district": "Kartepe",
+      "address": "Maşukiye, Alabalık Vadisi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "tek-yayin",
+      "hook": "Alabalık Vadisi'nde balık ve serpme köy kahvaltısı.",
+      "foods": [],
+      "why": "Maşukiye'nin Alabalık Vadisi'ndeki alabalık lokantası. Bir yemek sitesinin iki Maşukiye yazısı burayı serpme köy kahvaltısı ve mıhlamasıyla anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "41-pinar-alabalik",
+      "name": "Pınar Alabalık",
+      "district": "Kartepe",
+      "address": "Maşukiye, Alabalık Vadisi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "tek-yayin",
+      "founded": 1994,
+      "hook": "1994'ten beri vadide, balık havuzlarının yanında kahvaltı.",
+      "foods": [],
+      "why": "Maşukiye'nin Alabalık Vadisi'nde 1994'ten beri çalışan alabalık tesisi. Bir yemek sitesinin 2023 tarihli Maşukiye yazısında geçiyor, aynı sitenin 2026 listesinde yok. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "41-kirazliyayla-restoran",
+      "name": "Kirazlıyayla Restoran",
+      "district": "Kartepe",
+      "address": "Maşukiye-Kartepe zirve yolu",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "tek-yayin",
+      "hook": "Göl manzarasına karşı kiremitte alabalık.",
+      "foods": [],
+      "why": "Maşukiye'den Kartepe zirvesine çıkan yolda, Sapanca Gölü'nü gören lokanta. Yolcu360'ın Maşukiye yazısı kiremitte alabalığını ve yöresel kahvaltısını anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yolcu360 blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "41-kadirga-tesisleri",
+      "name": "Kadırga Tesisleri",
+      "district": "Kartepe",
+      "address": "Maşukiye-Kartepe zirve yolu",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "tek-yayin",
+      "hook": "Geniş bahçede kiremitte köfte ve alabalık.",
+      "foods": [],
+      "why": "Maşukiye ile Kartepe zirvesi arasında, geniş bahçeli yol üstü tesisi. Yolcu360'ın Maşukiye yazısında kiremitte köftesi ve alabalığıyla anılıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yolcu360 blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "41-kaygana-kartepe",
+      "name": "Kaygana Kartepe",
+      "district": "Kartepe",
+      "address": "Çepni Mahallesi, İfraziye Küme Evleri, Leyla Atakan Caddesi No:45",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "tek-yayin",
+      "hook": "Kaygana, pişi ve fındık ezmesiyle Karadeniz kahvaltısı.",
+      "foods": [],
+      "why": "Kartepe'nin Çepni Mahallesi'nde dağ manzaralı kahvaltıcı. Bir yemek sitesinin Kocaeli ve Maşukiye yazılarında kayganası, böreği, pişisi ve fındık ezmesiyle anılıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "41-sevgiden-gelen-lezzetler",
+      "name": "Sevgiden Gelen Lezzetler",
+      "district": "Gölcük",
+      "address": "Saraylı Mahallesi, Saraylı Caddesi No:53",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "tek-yayin",
+      "hook": "Eski köy evinde kabak mücveri, yumurta kapama ve köy böreği.",
+      "foods": [],
+      "why": "Gölcük'ün Saraylı Mahallesi'nde eski bir köy evinde ve bahçesinde kahvaltı veriyor. Bir yemek sitesinin Kocaeli yazısı mücverini, pişisini, köy böreğini ve kuşburnu marmelatını anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "41-kumru-kahvalti-evi",
+      "name": "Kumru Kahvaltı Evi",
+      "district": "Gölcük",
+      "address": "İhsaniye Merkez Mahallesi, Başoğlu Caddesi No:50",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "tek-yayin",
+      "hook": "Soba üstünde çay ve kızarmış ekmekle ev usulü kahvaltı.",
+      "foods": [],
+      "why": "Gölcük'ün İhsaniye semtinde küçük bahçeli kahvaltı evi. Bir yemek sitesinin Kocaeli yazısı sobada demlenen çayını, pişisini ve mıhlamasını anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "41-babadag-restorant",
+      "name": "Babadağ Restorant",
+      "district": "Kandıra",
+      "address": "Kerpe Köy Yolu No:7",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "tek-yayin",
+      "hook": "Kerpe yolunda ağaçlar arasında kahvaltı ve gözleme.",
+      "foods": [],
+      "why": "Kandıra'nın Kerpe köy yolunda, ağaçlık alanda çocuk oyun yeri de olan lokanta. Bir yemek sitesinin Kocaeli yazısında kahvaltısı ve gözlemesiyle anılıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    }
+  ],
   "buys": [
     {
       "id": "41-hereke-ipek-halisi",

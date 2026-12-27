@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 22,
-  "updatedOn": "2026-12-26",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Selimiye'si, Kırkpınar güreşleri, nehir köprüleri ve tava ciğeriyle bilinir.",
   "intro": "Edirne'de gezi Selimiye'nin çevresinde başlar; Eski Cami, Üç Şerefeli Cami ve müzeler yürüme uzaklığındadır. Tunca kıyısında II. Bayezid Külliyesi'nin sağlık müzesi, Meriç'in öte yakasında Karaağaç vardır. Kırkpınar güreşleri Sarayiçi'nde yapılır. Güneyde Uzunköprü'nün taş köprüsü, Gala Gölü ve Saros kıyısı uzanır. Sofrada tava ciğeri, ciğer sarma ve beyaz peynir, tatlıda badem ezmesi öne çıkar.",
@@ -679,7 +679,7 @@
         "area": "Edirne ili.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
-      "howToFind": "Edirne merkezinde badem ezmesiyle bilinen bir şekerci bu helvayı da satar; gitmeden sorulmalı.",
+      "howToFind": "Edirne merkezinde badem ezmesi de satan kimi şekercilerde bulunur; gitmeden sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "CNN Türk",
@@ -754,7 +754,369 @@
       "verifiedOn": "2026-12-21"
     }
   ],
-  "venues": [],
+  "venues": [
+    {
+      "id": "22-aydin-tava-ciger",
+      "name": "Aydın Tava Ciğer",
+      "district": "Merkez",
+      "address": "Sabuni Mahallesi, Tahmis Çarşısı Sokak No:8",
+      "lat": 41.675859,
+      "lon": 26.5544307,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "kanal",
+      "founded": 1998,
+      "hook": "Tahmis Çarşısı'nda ince kesim tava ciğeri; köfte, ızgara ve çorba da var.",
+      "foods": [
+        "22-edirne-tava-cigeri"
+      ],
+      "why": "Tahmis Çarşısı'nda 1998'den beri çalışan ciğerci; Oggusto aynı sokakta ikinci bir adresini de yazıyor. Yoğun saatlerde sıra beklenebiliyor. Atakan & Cemile'nin Mayıs 2026 videosunda geçiyor.",
+      "ids": {
+        "osm": "node/7947259045"
+      },
+      "sources": [
+        "YouTube: Atakan & Cemile",
+        "yemek.com",
+        "Oggusto",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "22-cicek-tava-ciger-salonu",
+      "name": "Çiçek Tava Ciğer Salonu",
+      "district": "Merkez",
+      "address": "Sabuni Mahallesi, Çilingirler Caddesi",
+      "lat": 41.675585,
+      "lon": 26.5547949,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "kanal",
+      "hook": "Esnaf lokantası havasında, öğle saatlerinde dolan bir tava ciğeri salonu.",
+      "foods": [
+        "22-edirne-tava-cigeri"
+      ],
+      "why": "Çilingirler Caddesi'ndeki ciğer salonu; yemek.com sıcak ve çıtır servis edilen tava ciğeriyle anlatıyor. Atakan & Cemile'nin Mayıs 2026 videosunda geçiyor.",
+      "ids": {
+        "osm": "node/14088329747"
+      },
+      "sources": [
+        "YouTube: Atakan & Cemile",
+        "YouTube: Ayaküstü Lezzetler",
+        "yemek.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "22-edirne-cigercisi-kemal-usta",
+      "name": "Edirne Ciğercisi Kemal Usta",
+      "district": "Merkez",
+      "address": "Mithat Paşa Mahallesi, Ortakapı Caddesi No:3",
+      "lat": 41.6755087,
+      "lon": 26.552393,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "kanal",
+      "hook": "Küçük bir ciğerci; mevsiminde kabak tatlısı da çıkıyor.",
+      "foods": [
+        "22-edirne-tava-cigeri"
+      ],
+      "why": "Ortakapı Caddesi'nde, Oggusto'nun kentlilerin sık uğradığı küçük bir yer diye anlattığı ciğerci; ciğerin yanında tatlıları da anılıyor. İlker Ayrık'ın Eylül 2025 videosunda geçiyor.",
+      "ids": {
+        "osm": "node/13850195914"
+      },
+      "sources": [
+        "YouTube: İlker Ayrık",
+        "Oggusto",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "22-cigerci-niyazi-usta",
+      "name": "Ciğerci Niyazi Usta",
+      "district": "Merkez",
+      "address": "Mithat Paşa Mahallesi, Ortakapı Caddesi No:9",
+      "lat": 41.6755328,
+      "lon": 26.5519277,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "founded": 1983,
+      "hook": "Kuru acı biberle gelen tava ciğeri, ardından dondurmalı irmik tatlısı.",
+      "foods": [
+        "22-edirne-tava-cigeri"
+      ],
+      "why": "Ortakapı Caddesi'nde 1983'te açılan ciğerci; Olin Kavşağı'nda ikinci şubesi var. Oggusto ciğerin yanında köfteyi ve dondurmalı irmik tatlısını da sayıyor. yemek.com ve Culture Trip de tava ciğeriyle anıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/9176373617"
+      },
+      "sources": [
+        "yemek.com",
+        "Oggusto",
+        "Culture Trip",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "22-kazim-ve-ilhan-usta",
+      "name": "Meşhur Edirne Ciğercisi Kazım ve İlhan Usta",
+      "district": "Merkez",
+      "address": "Dilaverbey Mahallesi, Osmaniye Caddesi No:69 (Balıkpazarı)",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Baba oğulun işlettiği dört katlı ciğerci; tatlı olarak Hayrabolu tatlısı var.",
+      "foods": [
+        "22-edirne-tava-cigeri"
+      ],
+      "why": "Osmaniye Caddesi'nde baba oğulun işlettiği ciğerci. yemek.com çıtır ciğeriyle, Oggusto mercimek çorbası, cacık ve Hayrabolu tatlısıyla anıyor. Nisan 2025 tarihli bir haber buradaki ustanın Anadolu Mutfak Kültürü ödülü aldığını yazıyor.",
+      "sources": [
+        "yemek.com",
+        "Oggusto",
+        "Bengütürk"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "22-tarihi-cigerci-bahri-bey",
+      "name": "Tarihi Ciğerci Bahri Bey",
+      "district": "Merkez",
+      "address": "Meydan Mahallesi, Kıyık Caddesi, Yediyolağzı Sokak, Havlucular Hanı No:5",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "founded": 2013,
+      "hook": "Sabah erken açılan han içi ciğercisi; işkembe çorbası ve manda yoğurdu da var.",
+      "foods": [
+        "22-edirne-tava-cigeri"
+      ],
+      "why": "Selimiye'ye yakın Havlucular Hanı'nda 2013'te açılan ciğerci. yemek.com tava ciğeri ve köftesini, Oggusto mercimek ve işkembe çorbasını, manda yoğurdunu da sayıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com",
+        "Oggusto"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "22-sayinbas-sekerleme",
+      "name": "Sayınbaş Şekerleme",
+      "district": "Merkez",
+      "address": "",
+      "lat": 41.6741272,
+      "lon": 26.5529304,
+      "role": "satis",
+      "kind": "urun",
+      "basis": "kanal",
+      "hook": "Kente özgü badem ezmesinin alındığı şekerlemeci.",
+      "foods": [
+        "22-edirne-badem-ezmesi"
+      ],
+      "why": "Edirne'de badem ezmesiyle anılan şekerlemeci. Üç kanalın Edirne bölümünde de adı var; en yenisi Atakan & Cemile'nin Mayıs 2026 videosu. Yazılı bir kaynak bulunamadı.",
+      "ids": {
+        "osm": "way/1432101031",
+        "wikidata": "Q135583003"
+      },
+      "sources": [
+        "YouTube: Atakan & Cemile",
+        "YouTube: İlker Ayrık",
+        "YouTube: Ayaküstü Lezzetler",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "22-kececizade",
+      "name": "Keçecizade",
+      "district": "Merkez",
+      "address": "Sabuni Mahallesi, Rüstempaşa Kervansarayı'nın dış dükkânları",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "yazili",
+      "founded": 1961,
+      "hook": "Badem ezmesi, deva-i misk helvası, kavala kurabiyesi ve lokum.",
+      "foods": [
+        "22-edirne-badem-ezmesi",
+        "22-deva-i-misk-helvasi"
+      ],
+      "why": "1961'de kurulan tatlıcı. Oggusto Rüstempaşa Kervansarayı'nın dış dükkânlarını, yemek.com'un 2017 yazısı Hükümet Caddesi'ni adres gösteriyor; Culture Trip lokumunu ve deva-i misk helvasını da sayıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Oggusto",
+        "yemek.com",
+        "Culture Trip"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "22-arslanzade",
+      "name": "Arslanzade",
+      "district": "Merkez",
+      "address": "Şükrüpaşa Mahallesi, Su Yolları Mevkii, Lalapaşa Yolu No:3/A",
+      "lat": null,
+      "lon": null,
+      "role": "satis",
+      "kind": "urun",
+      "basis": "yazili",
+      "hook": "Kallavi kurabiye, kavala kurabiyesi, badem ezmesi ve lokum satan şekerlemeci.",
+      "foods": [
+        "22-edirne-badem-ezmesi",
+        "22-deva-i-misk-helvasi"
+      ],
+      "why": "Kendi badem ezmesini ve lokumunu yapan şekerlemeci; yemek.com Lalapaşa yolundaki adresini verip kallavi kurabiyesini öne çıkarıyor. Lonely Planet deva-i misk helvasını da sayıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com",
+        "Lonely Planet"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "22-alipasa-kofte",
+      "name": "Alipaşa Köfte",
+      "district": "Merkez",
+      "address": "",
+      "lat": 41.6754474,
+      "lon": 26.5525519,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "kanal",
+      "hook": "Kent içinde, Ali Paşa Çarşısı'nın yanında bir köfteci.",
+      "foods": [],
+      "why": "Edirne merkezindeki köfteci. Atakan & Cemile'nin Mayıs 2026 Edirne videosunda ve Ayaküstü Lezzetler'in 2021 Trakya köfte rotasında geçiyor. Yazılı bir kaynak bulunamadı.",
+      "ids": {
+        "osm": "node/13850195915"
+      },
+      "sources": [
+        "YouTube: Atakan & Cemile",
+        "YouTube: Ayaküstü Lezzetler",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "22-kofteci-osman",
+      "name": "Köfteci Osman",
+      "district": "Merkez",
+      "address": "Sarıcapaşa Mahallesi, Kıyık Caddesi No:8",
+      "lat": 41.6768105,
+      "lon": 26.5580862,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "yazili",
+      "founded": 1988,
+      "hook": "Acı biber sosuyla gelen köfte, yanında piyaz; üstüne peynir helvası.",
+      "foods": [],
+      "why": "1988'de küçük bir dükkânda başlayan, kentte dört şubesi olan köfteci. Oggusto Kıyık Caddesi'ni adres gösteriyor; Culture Trip köfteyle birlikte hardaliyeyi ve peynir tatlısını da sayıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/13837032507"
+      },
+      "sources": [
+        "Oggusto",
+        "Culture Trip",
+        "Hürriyet Daily News",
+        "Hürriyet",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "22-balkan-pilic-lokantasi",
+      "name": "Balkan Piliç Lokantası",
+      "district": "Merkez",
+      "address": "",
+      "lat": 41.6766784,
+      "lon": 26.5527391,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "kanal",
+      "hook": "Ciğer sarma, kızarmış piliç ve her gün değişen sulu yemekler.",
+      "foods": [
+        "22-edirne-ciger-sarma"
+      ],
+      "why": "Edirne merkezinde lokanta. Lonely Planet kızarmış pilicini, pilavını ve günlük değişen sulu yemeklerini anlatıyor; ciğer sarmasıyla İlker Ayrık'ın Eylül 2025 Edirne videosunda geçiyor.",
+      "ids": {
+        "osm": "node/13850195918"
+      },
+      "sources": [
+        "YouTube: İlker Ayrık",
+        "Lonely Planet",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "22-tadim-kahvalti-salonu",
+      "name": "Tadım Kahvaltı Salonu",
+      "district": "Merkez",
+      "address": "Sabuni Mahallesi, Yüksek Kahve Sokak No:9",
+      "lat": 41.6765121,
+      "lon": 26.5536304,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "kanal",
+      "hook": "Menemen çeşitleri, sahanda yumurta ve ballı süt.",
+      "foods": [],
+      "why": "Sabuni Mahallesi'nde yalnızca kahvaltı veren sade salon; yemek.com sade, kaşarlı ve kavurmalı menemeniyle, Culture Trip yerel peynirleriyle anıyor. Atakan & Cemile'nin Mayıs 2026 videosunda geçiyor.",
+      "ids": {
+        "osm": "node/14084289378"
+      },
+      "sources": [
+        "YouTube: Atakan & Cemile",
+        "YouTube: İlker Ayrık",
+        "YouTube: Ayaküstü Lezzetler",
+        "yemek.com",
+        "Culture Trip",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "22-sirin-kokorec",
+      "name": "Şirin Kokoreç",
+      "district": "Keşan",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "corba",
+      "basis": "secki",
+      "hook": "Kekik ve pul biberle, isteyene kalın dilimlenen kokoreç.",
+      "foods": [],
+      "why": "Keşan'da eski usul kokoreç yapan işletme; Gurman Atlas seçkisinde yer alıyor. Sayfa cadde ve sokak yazmıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Gurman Atlas"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "22-uzunkopru-koftecisi-mustafa-alsat",
+      "name": "Uzunköprü Köftecisi Mustafa Alsat",
+      "district": "Uzunköprü",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "yazili",
+      "hook": "Dana kol, döş ve kaburga etinden, sürekli çevrilerek pişen Uzunköprü köftesi.",
+      "foods": [
+        "22-uzunkopru-koftesi"
+      ],
+      "why": "Uzunköprü'nün adını taşıyan köfteyi uzun yıllardır yapan köfteci. Anadolu Ajansı'nın 2017 haberi köftenin yapımını burada anlatıyor; Hürriyet Daily News Trakya köfte buluşmasına katılanlar arasında sayıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Son Dakika",
+        "Hürriyet Daily News"
+      ],
+      "verifiedOn": "2026-12-27"
+    }
+  ],
   "buys": [
     {
       "id": "22-edirne-mis-meyve-sabunu",
