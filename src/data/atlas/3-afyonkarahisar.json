@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 3,
-  "updatedOn": "2026-12-25",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Kaymağı, sucuğu, termal suları ve Frig kaya anıtlarıyla tanınan gastronomi şehri.",
   "intro": "Afyonkarahisar'ın merkezi, tepesinde kale bulunan volkanik bir kayanın çevresindedir. Eteğindeki Ulu Cami kırk ahşap direğiyle UNESCO listesindedir; Uzun Çarşı'da kaymaklı ekmek kadayıfı veren lokantalar bulunur. Kuzeydeki İhsaniye'de Ayazini ile Göynüş Vadisi'nin Frig mezarları, Gazlıgöl'ün kaplıcaları gezilir. Güneydeki Kocatepe, Büyük Taarruz'un yönetildiği tepedir. Kaymağın, sucuğun, bükmenin ve Şuhut keşkeğinin tescili vardır; keçe ve Bayat kilimi tescilli el sanatlarındandır.",
@@ -753,6 +753,8 @@
       "lat": 38.7561989,
       "lon": 30.538435,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
       "founded": 1922,
       "hook": "1922'de açılan çarşı lokantası, etli yemeklerin yanında kaymaklı tatlı da verir.",
       "foods": [
@@ -778,11 +780,13 @@
       "lat": 38.75501,
       "lon": 30.53758,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
       "hook": "Kuzu kebabını üç günde hazırladığı yazılan eski bir çarşı lokantasıdır.",
       "foods": [
         "3-afyon-kaymakli-ekmek-kadayifi"
       ],
-      "why": "Yeni Saraçlar Çarşısı'ndaki lokanta tandır ve uzun pişen kuzu yemekleriyle anılıyor, kaymaklı ekmek kadayıfı da sunuyor; Nisan 2026 tarihli bir rehberde yer aldı. Gitmeden bakılmalı.",
+      "why": "Yeni Saraçlar Çarşısı'ndaki lokanta tandır ve uzun pişen kuzu yemekleriyle anılıyor, kaymaklı ekmek kadayıfı da sunuyor; Nisan 2026 tarihli bir rehberde yer aldı.",
       "ids": {
         "osm": "node/13715906001"
       },
@@ -792,7 +796,8 @@
         "YouTube: Ayaküstü Lezzetler",
         "OpenStreetMap",
         "Daily Sabah",
-        "enuygun"
+        "enuygun",
+        "Gurman Atlas"
       ],
       "verifiedOn": "2026-12-25"
     },
@@ -804,6 +809,8 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
       "hook": "Sade ya da vişneli kaymaklı tatlı, çarşının içinde yenir.",
       "foods": [
         "3-afyon-kaymakli-ekmek-kadayifi"
@@ -823,11 +830,13 @@
       "lat": 38.7565689,
       "lon": 30.5387726,
       "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "kanal",
       "hook": "Çarşı girişinde, vişneli ekmek kadayıfıyla anılan bir tatlıcıdır.",
       "foods": [
         "3-afyon-kaymakli-ekmek-kadayifi"
       ],
-      "why": "Uzun Çarşı girişindeki tatlıcı; sade ve vişneli kaymaklı ekmek kadayıfı, tahinli kabak tatlısı, irmik helvası ve lokum için öneriliyor. Gitmeden bakılmalı.",
+      "why": "Uzun Çarşı girişindeki tatlıcı; sade ve vişneli kaymaklı ekmek kadayıfı, tahinli kabak tatlısı, irmik helvası ve lokum için öneriliyor.",
       "ids": {
         "wikidata": "Q135581747"
       },
@@ -847,6 +856,8 @@
       "lat": null,
       "lon": null,
       "role": "satis",
+      "kind": "urun",
+      "basis": "yazili",
       "hook": "Kaymak dolması yapan, kaymaklı lokumuyla anılan bir şekerlemecidir.",
       "foods": [
         "3-afyon-lokumu"
@@ -867,6 +878,8 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "yazili",
       "hook": "Kaymağı hem tabakta tek başına hem tatlının üstünde sunar.",
       "foods": [
         "3-afyon-kaymagi",
@@ -888,6 +901,8 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "doner",
+      "basis": "yazili",
       "hook": "Sucuğu lavaşta da iskender gibi tabakta da verir.",
       "foods": [
         "3-afyon-sucuk-doneri"
@@ -907,6 +922,8 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "yazili",
       "hook": "Mercimekli bükme, ağzıaçık ve katmer aynı yerde bulunur.",
       "foods": [
         "3-afyon-bukmesi"
@@ -926,6 +943,8 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "doner",
+      "basis": "yazili",
       "hook": "Yaprak dönerin yanında tandır çorbası da verilir.",
       "foods": [
         "3-afyon-tandir-corbasi"
@@ -945,6 +964,8 @@
       "lat": null,
       "lon": null,
       "role": "satis",
+      "kind": "urun",
+      "basis": "yazili",
       "hook": "Kaymaklı lokumun yanında yeni aromalı çeşitleri de satar.",
       "foods": [
         "3-afyon-lokumu"
@@ -955,6 +976,200 @@
         "enuygun"
       ],
       "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "3-nur-lokantasi",
+      "name": "Nur Lokantası",
+      "district": "Merkez",
+      "address": "Burmalı Mahallesi, 24. Sokak No:11/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "İşkembe ve Emirdağ yörük çorbasının ardından kaymaklı ekmek kadayıfı verilir.",
+      "foods": [
+        "3-afyon-kaymakli-ekmek-kadayifi"
+      ],
+      "why": "Burmalı'daki esnaf lokantası; çorbaları, ızgara köftesi ve sade ya da vişneli ekmek kadayıfıyla anılıyor. Gurman Atlas'ta yer alıyor, Ayaküstü Lezzetler'in Mart 2024 videosunda geçiyor.",
+      "sources": [
+        "Gurman Atlas",
+        "Forbes Türkiye",
+        "yemek.com",
+        "Hürriyet",
+        "Afyonkarahisar İl Kültür ve Turizm Müdürlüğü",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "3-musakka-restaurant",
+      "name": "Musakka Restaurant",
+      "district": "Merkez",
+      "address": "Burmalı Mahallesi, Basın Caddesi No:10",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Göce köftesi, keşkek ve yufkasız patlıcan böreği odun ateşinde ağır pişer.",
+      "foods": [
+        "3-afyon-kaymakli-ekmek-kadayifi"
+      ],
+      "why": "Merkezdeki yöresel yemek lokantası; bakır ve toprak kapta pişen göce köftesi, keşkek, Afyon kebabı, etli yaprak sarma ve ekmek kadayıfıyla anılıyor. Oggusto, yemek.com ve İl Kültür ve Turizm Müdürlüğü listelerinde yer alıyor.",
+      "sources": [
+        "Oggusto",
+        "Forbes Türkiye",
+        "yemek.com",
+        "Afyonkarahisar İl Kültür ve Turizm Müdürlüğü",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "3-kabakci-halil-usta",
+      "name": "Kabakçı Halil Usta",
+      "district": "Merkez",
+      "address": "Burmalı Mahallesi, Cumhuriyet Meydanı No:7/1",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "kanal",
+      "hook": "Kabak tatlısıyla tanınır; ekmek kadayıfını tahin, ceviz ve manda kaymağıyla verir.",
+      "foods": [
+        "3-afyon-kaymakli-ekmek-kadayifi"
+      ],
+      "why": "Cumhuriyet Meydanı'ndaki tatlıcı; Forbes Türkiye onu kabak tatlısından marka yaratan esnaf olarak, yemek.com sade ve vişneli ekmek kadayıfıyla anıyor. Milliyiyici'nin Kasım 2021 videosunda da geçiyor.",
+      "sources": [
+        "YouTube: Milliyiyici",
+        "Forbes Türkiye",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "3-kadaifcioglu-restaurant",
+      "name": "Kadaifçioğlu Restaurant",
+      "district": "Merkez",
+      "address": "Hürriyet Mahallesi, İzmir Karayolu 5. km (Erkmen)",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Yol üstünde bahçeli lokanta; yemeğin ardından ekmek kadayıfı gelir.",
+      "foods": [
+        "3-afyon-kaymakli-ekmek-kadayifi"
+      ],
+      "why": "Erkmen'de, İzmir yolu üzerindeki bahçeli lokanta; tatlıcılıkla lokanta mutfağını birleştiriyor, ekmek kadayıfıyla anılıyor. yemek.com ve enuygun rehberlerinde yer alıyor, Forbes Türkiye de şehrin işletmeleri arasında sayıyor.",
+      "sources": [
+        "yemek.com",
+        "Forbes Türkiye",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "3-kofteci-irfan",
+      "name": "Köfteci İrfan",
+      "district": "Merkez",
+      "address": "Hacı Mahmut Mahallesi, Basın Caddesi No:18",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "yazili",
+      "hook": "Kömür ateşinde pişen köfte, suyunu çekmiş ekmeğin arasında verilir.",
+      "foods": [],
+      "why": "Basın Caddesi'nde, dededen toruna süren küçük köfteci dükkânı; Oggusto'nun 2026 rehberinde soğanlı köfte ekmeği ve yayık ayranıyla anılıyor. CNN Türk'ün 2020 haberi öğle saatlerindeki kuyruğu anlatıyor.",
+      "sources": [
+        "Oggusto",
+        "CNN Türk"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "3-lale-pide-salonu",
+      "name": "Lale Pide Salonu",
+      "district": "Merkez",
+      "address": "Marulcu Mahallesi, Kurtuluş Caddesi No:9",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "yazili",
+      "hook": "Taş fırın pidesinin üstüne manda kaymaklı ekmek kadayıfı yenir.",
+      "foods": [
+        "3-afyon-kaymakli-ekmek-kadayifi"
+      ],
+      "why": "Marulcu Mahallesi'ndeki taş fırınlı pideci; yemek.com pidenin ardından yenen manda kaymaklı ekmek kadayıfıyla anıyor, İl Kültür ve Turizm Müdürlüğü'nün gastronomi sayfasında da adı var. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com",
+        "Afyonkarahisar İl Kültür ve Turizm Müdürlüğü"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "3-kaymakcizade",
+      "name": "Kaymakçızade",
+      "district": "Merkez",
+      "address": "Burmalı Mahallesi, Basın Caddesi No:3/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "yazili",
+      "hook": "Kaymaklı ve vişneli ekmek kadayıfının yanında kabak tatlısı ve lokum var.",
+      "foods": [
+        "3-afyon-kaymagi",
+        "3-afyon-kaymakli-ekmek-kadayifi"
+      ],
+      "why": "Basın Caddesi'ndeki tatlıcı; yemek.com kaymaklı ve vişneli ekmek kadayıfı, kabak tatlısı ve kaymaklı lokumla, enuygun Afyon kaymağı ve ekmek kadayıfı başlıklarında anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "3-afyonkarahisar-gastronomi-konagi",
+      "name": "Afyonkarahisar Gastronomi Konağı",
+      "district": "Merkez",
+      "address": "Burmalı Mahallesi, Ulu Güllük Caddesi No:71 (Benlioğlu Konağı)",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Tarihî Benlioğlu Konağı'nda masada ya da yer sofrasında yöresel yemek yenir.",
+      "foods": [],
+      "why": "Benlioğlu Konağı'ndaki lokanta; kahvaltısında bal-kaymak ve yöresel hamur işleri, yemeklerinde zürbiye ve ilibada sarmasıyla anılıyor. İl Kültür ve Turizm Müdürlüğü'nün gastronomi sayfasında da adı var. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com",
+        "Afyonkarahisar İl Kültür ve Turizm Müdürlüğü",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "3-nurzade-kofteci-mehmet-efendi",
+      "name": "NurZade Köfteci Mehmet Efendi",
+      "district": "Merkez",
+      "address": "Burmalı Mahallesi, 23. Sokak No:12",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "yazili",
+      "hook": "Sabah çorbayla açılır, günün ilerleyen saatlerinde köfte ve tatlı verir.",
+      "foods": [],
+      "why": "Burmalı'da küçük bir köfteci; yemek.com erken saatte çorbası, sonrasında köfte ve tatlılarıyla, enuygun çullama köfte başlığında anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
     }
   ],
   "buys": [

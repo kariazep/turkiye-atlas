@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 20,
-  "updatedOn": "2026-12-25",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Beyaz travertenleri, antik kentleri, Buldan dokuması ve tandır kebabıyla bilinir.",
   "intro": "Denizli'nin simgesi, sıcak suyun kireciyle oluşan Pamukkale travertenleri ile üstündeki Hierapolis'tir. Laodikeia'da kazı ve onarım sürer, Tripolis de gezilir. Kaklık ve Keloğlan mağaraları, Güney Şelalesi, Honaz Dağı ve nilüferli Işıklı Gölü doğayı sevenlere göredir. Buldan eski evleri ve dokumasıyla gezilir. Sofrada elle yenen kuzu tandır, Tavas baklavası ve yanık kokulu koyun yoğurdu vardır; Serinhisar'da yapılan Denizli leblebisi, Kale biberi ve Honaz kirazı da tescillidir.",
@@ -642,7 +642,322 @@
       "verifiedOn": "2026-12-14"
     }
   ],
-  "venues": [],
+  "venues": [
+    {
+      "id": "20-kebapci-mehmet-usta",
+      "name": "Kebapçı Mehmet Usta",
+      "district": "Merkezefendi",
+      "address": "Bayramyeri, Eski Sarayköy Caddesi çevresi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Tek yemeği tandır: baharatsız süt kuzusu, sakız ağacı odunuyla ısınan fırında pişer.",
+      "foods": [
+        "20-denizli-kebabi"
+      ],
+      "why": "Bayramyeri'nde, Eski Sarayköy Caddesi çevresindeki sade esnaf kebapçısı; yalnızca Denizli tandır kebabı yapıyor. Gurman Atlas'ta yer alıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Gurman Atlas"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "20-camlik-denizli-kebapcisi",
+      "name": "Çamlık Denizli Kebapçısı",
+      "district": "Pamukkale",
+      "address": "Kınıklı, Çamlık Bulvarı No:62a",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Kebapçıların toplandığı Bayramyeri'nin dışında, Kınıklı'da kuzu kebabı.",
+      "foods": [
+        "20-denizli-kebabi"
+      ],
+      "why": "Çamlık Bulvarı'ndaki kebapçı. Enuygun Denizli kebabı ve tas kapamayla anıyor; Denizli Haber sade bir yerel kebapçı diye anlatıyor, sütlacını da sayıyor. MICHELIN Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "sources": [
+        "MICHELIN Rehberi",
+        "Denizli Haber",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "20-garson-sukru",
+      "name": "Garson Şükrü",
+      "district": "Pamukkale",
+      "address": "Gökpınar Mahallesi, Atatürk Bulvarı No:33 (Antalya yolu)",
+      "lat": 37.7309921,
+      "lon": 29.1526326,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Antalya yolunda köfte, kavurma ve incir tatlısı yenen aile lokantası.",
+      "foods": [],
+      "why": "Küçük bir işletme olarak başlayıp büyüyen, Antalya yolu üzerindeki et lokantası. Pegasus kurban kavurma ve nuriş kebabıyla, Denizli Haber köfte ve incir tatlısıyla anıyor. MICHELIN Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "ids": {
+        "osm": "node/4312432581"
+      },
+      "sources": [
+        "MICHELIN Rehberi",
+        "Denizli Haber",
+        "Pegasus şehir rehberi",
+        "Travel + Leisure (Yahoo Life)",
+        "YouTube: Ayaküstü Lezzetler",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "20-kebapci-emo",
+      "name": "Kebapçı Emo",
+      "district": "Pamukkale",
+      "address": "Çamlık Bulvarı",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Adana, Urfa ve tavuk kebabı; yanında acılı ezme ve bulgur pilavı ikram edilir.",
+      "foods": [],
+      "why": "Çamlık Bulvarı üzerindeki kebapçı; Denizli Haber'in Aralık 2026 haberinde Adana, Urfa ve tavuk kebabıyla anlatılıyor. MICHELIN Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "sources": [
+        "MICHELIN Rehberi",
+        "Denizli Haber"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "20-haci-serif",
+      "name": "Hacı Şerif",
+      "district": "Merkezefendi",
+      "address": "Saraylar Mahallesi, Bayramyeri",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "kanal",
+      "founded": 1938,
+      "hook": "Dondurmalı irmik helvası, lokum ve sebzeden yapılan şekerlemeler.",
+      "foods": [],
+      "why": "1938'de Babadağ'da başlayan Denizlili helvacı ve şekerci; 2014'te 8 ilde şubesi vardı. Pegasus dondurmalı irmik helvasıyla, Yeni Asır tahin ve lokumuyla anıyor; Ayaküstü Lezzetler'in Mayıs 2023 videosunda geçiyor. Gitmeden bakılmalı.",
+      "sources": [
+        "YouTube: Ayaküstü Lezzetler",
+        "Pegasus şehir rehberi",
+        "Yeni Asır",
+        "CNN Türk",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "20-gazezoglu-pide",
+      "name": "Gazezoğlu Pide",
+      "district": "Merkezefendi",
+      "address": "",
+      "lat": 37.7863253,
+      "lon": 29.0851957,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "kanal",
+      "hook": "Kent merkezinde pide yenen yer.",
+      "foods": [],
+      "why": "Denizli'nin merkezindeki pideci. Pegasus rehberinde adı geçiyor; Ayaküstü Lezzetler'in Mayıs 2023 videosunda pidesiyle yer aldı. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/4694090492"
+      },
+      "sources": [
+        "YouTube: Ayaküstü Lezzetler",
+        "Pegasus şehir rehberi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "20-bagli-kokorec",
+      "name": "Bağlı Kokoreç",
+      "district": "Tavas",
+      "address": "",
+      "lat": 37.564482,
+      "lon": 29.064647,
+      "role": "yeme-icme",
+      "kind": "corba",
+      "basis": "kanal",
+      "hook": "Tavas'ta kokoreç molası.",
+      "foods": [],
+      "why": "Tavas'taki kokoreççi. Pegasus rehberi Denizli'deki et mekânları arasında sayıyor; Ayaküstü Lezzetler'in Mayıs 2023 videosunda kokoreciyle geçiyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/4294584316"
+      },
+      "sources": [
+        "YouTube: Ayaküstü Lezzetler",
+        "Pegasus şehir rehberi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "20-kebapci-dursun",
+      "name": "Kebapçı Dursun",
+      "district": "Merkezefendi",
+      "address": "Saraylar Mahallesi, 357. Sokak",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Sakız ağacı odunuyla pişen kuzu; çatal bıçak gelmez, pideyle elle yenir.",
+      "foods": [
+        "20-denizli-kebabi"
+      ],
+      "why": "Bayramyeri'ndeki kebapçılar sokağında, 357. Sokak'taki Denizli kebapçısı. CNN Türk'ün 2020, Yeni Asır ve Haber20 Denizli'nin 2023 haberlerinde bu kebapla anılıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Haber20 Denizli",
+        "Yeni Asır",
+        "CNN Türk (AA)",
+        "Turna"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "20-kebapci-enver",
+      "name": "Kebapçı Enver",
+      "district": "Merkezefendi",
+      "address": "Bayramyeri, Kaleiçi",
+      "lat": 37.7853028,
+      "lon": 29.0834139,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Bakır leğende pişen kuzu, yağını çeken ince ve kızarmış pidenin üstünde gelir.",
+      "foods": [
+        "20-denizli-kebabi"
+      ],
+      "why": "Bayramyeri, Kaleiçi'ndeki küçük kebapçı; çatal bıçak kullanılmıyor. Yeni Asır yazarı 2013'te, Sabah yazarı 2018'de Denizli kebabı için burayı anlatmış. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/4694789289"
+      },
+      "sources": [
+        "Yeni Asır",
+        "Sabah",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "20-meshur-denizli-kebapcisi",
+      "name": "Meşhur Denizli Kebapçısı",
+      "district": "Pamukkale",
+      "address": "Topraklık Mahallesi, Halk Caddesi No:22",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Topraklık'ta taze domates, soğan, acı biber ve ayranla Denizli kebabı.",
+      "foods": [
+        "20-denizli-kebabi"
+      ],
+      "why": "Topraklık Mahallesi'ndeki kebapçı. yemek.com Denizli kebabı yazısında, enuygun kebap ve tas kapama listesinde anıyor; Pegasus rehberi de adını sayıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com",
+        "Pegasus şehir rehberi",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "20-kebapci-baki",
+      "name": "Kebapçı Baki",
+      "district": "Merkezefendi",
+      "address": "Saraylar Mahallesi, Bayramyeri, Eski Sarayköy Caddesi No:15/B",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Sakız odunlu fırından çıkan kuzu, Kaleiçi pidesi ve acı biberle gelir.",
+      "foods": [
+        "20-denizli-kebabi"
+      ],
+      "why": "Bayramyeri'nde, Eski Sarayköy Caddesi üzerindeki aile kebapçısı. yemek.com Denizli kebabı yazısında anlatıyor, enuygun aynı kebabın listesinde sayıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "20-kebapci-halil-albas",
+      "name": "Kebapçı Halil Albaş",
+      "district": "Merkezefendi",
+      "address": "Saraylar Mahallesi, Bayramyeri, 357. Sokak No:3/E",
+      "lat": 37.7851321,
+      "lon": 29.082843,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Uzun menüsü olmayan esnaf kebapçısında kuzu tandır elle yenir.",
+      "foods": [
+        "20-denizli-kebabi"
+      ],
+      "why": "Bayramyeri'nde, 357. Sokak'taki küçük aile kebapçısı. yemek.com Denizli kebabı yazısında, Denizli Haber 2014'teki söyleşisinde kuzu tandırıyla anlatıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/4694090390"
+      },
+      "sources": [
+        "yemek.com",
+        "Denizli Haber",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "20-kocabaylar-kebap-salonu",
+      "name": "Kocabaylar Kebap Salonu",
+      "district": "Merkezefendi",
+      "address": "Bayramyeri, Kaleiçi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Kaleiçi'nde bir kebap salonu.",
+      "foods": [],
+      "why": "Bayramyeri, Kaleiçi'ndeki kebap salonu. Pegasus şehir rehberi kebabıyla anıyor, enuygun Denizli kebabı listesinde sayıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Pegasus şehir rehberi",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "20-varol-gurme",
+      "name": "Varol Gurme",
+      "district": "Merkezefendi",
+      "address": "Saraylar, Gazi Mustafa Kemal Bulvarı",
+      "lat": 37.7835269,
+      "lon": 29.085682,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "yazili",
+      "hook": "Serpme kahvaltının yanında ballı ve cevizli çeşitleriyle tahinli pide.",
+      "foods": [],
+      "why": "Kent merkezindeki geniş lokanta; yemek.com serpme kahvaltısı ve tahinli pidesiyle anlatıyor, enuygun çiğ dolma ve patlıcanlı kapama listesinde sayıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/10677661302"
+      },
+      "sources": [
+        "yemek.com",
+        "enuygun",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    }
+  ],
   "buys": [
     {
       "id": "20-buldan-bezi",

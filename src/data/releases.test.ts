@@ -83,8 +83,21 @@ describe('releases.json', () => {
     }
   });
 
-  it('en üstte 1.29.0 vardır: yeni ve güncellenen kayıtlar var', () => {
+  it('en üstte 1.30.0 vardır: yeni ve güncellenen kayıtlar var', () => {
     const { notes, ...counts } = releases[0];
+    expect(counts).toEqual({ version: '1.30.0', dataDate: '2026-12-27', added: 142, updated: 24 });
+    expect(notes).toHaveLength(3);
+  });
+
+  it('1.30.0 notları bölgenin yeni mekân sayısını, ilk mekânlarını alan illeri, eski mekânların türünü ve kalkan uyarıyı anar; uyarılı yeni mekânları sayar', () => {
+    const { notes } = releaseOf('1.30.0');
+    expect(notes[0]).toMatch(/^Ege'nin 8 ilinde 142 yeni mekân.*22'den 164'e çıktı\. Denizli ve Uşak ilk mekânlarını aldı\.$/);
+    expect(notes[1]).toMatch(/^Bölgenin eski 22 mekânı da türüyle görünür;.*4 mekândan "Gitmeden bakılmalı" uyarısı kalktı\.$/);
+    expect(notes[2]).toMatch(/^Yeni 142 mekânın 28'i "Gitmeden bakılmalı" uyarısı taşır; 11'i Denizli'de, 6'sı Kütahya'da\.$/);
+  });
+
+  it('1.29.0 yeni kayıt ekledi, var olanları güncelledi', () => {
+    const { notes, ...counts } = releaseOf('1.29.0');
     expect(counts).toEqual({ version: '1.29.0', dataDate: '2026-12-27', added: 163, updated: 23 });
     expect(notes).toHaveLength(3);
   });
@@ -234,12 +247,12 @@ describe('releases.json', () => {
   });
 
   it('1.18.0 – 1.11.1 atlas verisini değiştirmedi: kayıt sayıları sıfırdır', () => {
-    expect(releases.slice(11, 20).map((release) => release.version)).toEqual(['1.18.0', '1.17.0', '1.16.1', '1.16.0', '1.15.0', '1.14.0', '1.13.0', '1.12.0', '1.11.1']);
-    for (const release of releases.slice(11, 20)) {
+    expect(releases.slice(12, 21).map((release) => release.version)).toEqual(['1.18.0', '1.17.0', '1.16.1', '1.16.0', '1.15.0', '1.14.0', '1.13.0', '1.12.0', '1.11.1']);
+    for (const release of releases.slice(12, 21)) {
       expect(release).toMatchObject({ dataDate: '2026-12-22', added: 0, updated: 0 });
     }
     // 1.18.0'ın ve 1.17.0'ın ikişer yeniliği vardır; düzeltme sürümünün tek notu vardır.
-    expect(releases.slice(11, 20).map(({ notes }) => notes.length)).toEqual([2, 2, 1, 3, 3, 3, 3, 3, 3]);
+    expect(releases.slice(12, 21).map(({ notes }) => notes.length)).toEqual([2, 2, 1, 3, 3, 3, 3, 3, 3]);
   });
 
   it("1.18.0 notları widget'ı ve sürüm bağlantısını anar; ana ekranı görenin illeri de gördüğünü ve sayfanın tarayıcıda açıldığını söyler", () => {

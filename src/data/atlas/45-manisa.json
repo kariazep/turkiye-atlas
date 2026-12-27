@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 45,
-  "updatedOn": "2026-12-25",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Lidya'nın başkenti, genç yanardağları, şehzade camileri ve mesir macunuyla bilinir.",
   "intro": "Manisa, Spil Dağı'nın eteğinden Kula'nın yanardağlarına uzanır. Kentte Osmanlı şehzadelik döneminin camileri, Spil'in yamacında Ağlayan Kaya ve Taş Suret görülür. Salihli'deki Sardes ile Bin Tepe tümülüsleri UNESCO Dünya Mirası Listesi'ndedir; Kula'da lav akıntıları, peribacaları ve eski evler vardır. Akhisar'daki Thyateira ile Alaşehir'deki Philadelphia, Vahiy kitabındaki yedi kilise kentindendir. Sofrada Manisa kebabı, odun köfte, Akhisar köftesi, taban simidi ve Kırkağaç kavunu öne çıkar.",
@@ -524,7 +524,7 @@
         "area": "Manisa'nın Akhisar ilçesi.",
         "group": "Yemekler ve çorbalar"
       },
-      "howToFind": "İlçedeki köftecilerde yenir; son iki yılın kaynaklarıyla doğrulanan bir dükkân adı bulunamadı.",
+      "howToFind": "İlçedeki köftecilerde yenir.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -731,6 +731,8 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
       "hook": "Kebap meşe kömüründe pişer; tereyağı, sumak ve yoğurtla sunulur.",
       "foods": [
         "45-manisa-kebabi"
@@ -742,6 +744,385 @@
         "NTV"
       ],
       "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "45-gulcemal-manisa-kebapcisi",
+      "name": "Gülcemal Manisa Kebapçısı",
+      "district": "Şehzadeler",
+      "address": "1. Anafartalar Mahallesi, 1603. Sokak No:3",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "founded": 1957,
+      "hook": "Kömürde pişen kebap, pide üstünde tereyağı ve sumakla gelir.",
+      "foods": [
+        "45-manisa-kebabi"
+      ],
+      "why": "Anafartalar'da 1957'de açılan kebapçı. Haziran 2024 tarihli bir rehber, dana ve kuzu etinden yapılıp yalnızca tuzla tatlandırılan Manisa kebabını anlatıyor; yoğurt isteğe bağlı. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Oggusto"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "45-orhan-usta",
+      "name": "Orhan Usta",
+      "district": "Şehzadeler",
+      "address": "Arda Mahallesi, Kumludere Caddesi No:38/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Manisa kebabının yanında kavurma, köfte ve kokoreç de var.",
+      "foods": [
+        "45-manisa-kebabi"
+      ],
+      "why": "Arda Mahallesi'ndeki işletme, Haziran 2026 tarihli festival haberinde Manisa kebabı, kavurması, köftesi ve kokoreciyle anılıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "CNN Türk"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "45-taylan-restoran",
+      "name": "Taylan Restoran",
+      "district": "Yunusemre",
+      "address": "Uncubozköy Mahallesi, Mimar Sinan Bulvarı No:209 (Taylan Plaza)",
+      "lat": 38.6118542,
+      "lon": 27.371265,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Dördüncü kuşağın işlettiği lokantada Manisa kebabı öne çıkıyor.",
+      "foods": [
+        "45-manisa-kebabi"
+      ],
+      "why": "Uncubozköy'deki aile işletmesi. Haziran 2026 tarihli haberde dördüncü kuşak işletmecisi, festival günlerinde en çok seçilenler arasında Manisa kebabını sayıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "node/4585934898"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "CNN Türk",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "45-can-kofte",
+      "name": "Can Köfte",
+      "district": "Akhisar",
+      "address": "Paşa Mahallesi, 19. Sokak No:44 (çarşı)",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "secki",
+      "founded": 1981,
+      "hook": "Çarşıda, pide ve biber salçasıyla gelen Akhisar köftesi yenir.",
+      "foods": [
+        "45-akhisar-kofte"
+      ],
+      "why": "Akhisar çarşısında 1981'den beri çalışan köfteci. Gurman Atlas Akhisar köftesi, pidesi ve ev yapımı ayranıyla anıyor; 2019 ve 2024 tarihli yazılarda da adı geçiyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Gurman Atlas",
+        "Oggusto",
+        "Milliyet",
+        "YouTube: Ayaküstü Lezzetler",
+        "YouTube: Milliyiyici"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "45-imren-kofte",
+      "name": "İmren Köfte",
+      "district": "Akhisar",
+      "address": "Paşa Mahallesi, 10. Sokak No:55",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "secki",
+      "hook": "Köftesiyle bilinen Akhisar'ın Paşa Mahallesi'nde bir köfteci.",
+      "foods": [
+        "45-akhisar-kofte"
+      ],
+      "why": "Paşa Mahallesi'nde, 10. Sokak'ta köfteci. Bakanlığın Lezzet Noktaları listesinde yer alıyor. Liste yemeklerini ayrıca yazmıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "45-azaklar-odun-kofte",
+      "name": "Azaklar Odun Köfte",
+      "district": "Salihli",
+      "address": "Yeşilyurt Mahallesi, Dr. Sadık Ahmet Bulvarı No:1",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "secki",
+      "hook": "Salihli'nin odun köftesini adında taşıyan köfteci.",
+      "foods": [
+        "45-salihli-odun-kofte"
+      ],
+      "why": "Yeşilyurt Mahallesi'nde, Dr. Sadık Ahmet Bulvarı'nda odun köftecisi. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "45-mehmet-usta-odun-koftecisi",
+      "name": "Mehmet Usta Odun Köftecisi",
+      "district": "Salihli",
+      "address": "Eski Cami Mahallesi, Mithatpaşa Caddesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "secki",
+      "hook": "Mithatpaşa Caddesi'nde Salihli usulü odun köfte yenir.",
+      "foods": [
+        "45-salihli-odun-kofte"
+      ],
+      "why": "Salihli'de, Mithatpaşa Caddesi'ndeki odun köftecisi. Bakanlığın Lezzet Noktaları listesinde yer alıyor. Listede kapı numarası yazmıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "45-manisa-simit-dunyasi",
+      "name": "Manisa Simit Dünyası",
+      "district": "Yunusemre",
+      "address": "75. Yıl Mahallesi, 5349. Sokak No:5/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "firin",
+      "basis": "secki",
+      "hook": "75. Yıl Mahallesi'nde, adında Manisa simidi geçen simitçi.",
+      "foods": [],
+      "why": "Yunusemre'nin 75. Yıl Mahallesi'ndeki simitçi. Bakanlığın Lezzet Noktaları listesinde yer alıyor. Liste simidinin türünü yazmıyor; tescilli taban simidi olup olmadığı sorulmalı.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "45-pacaci-onder",
+      "name": "Paçacı Önder",
+      "district": "Akhisar",
+      "address": "Paşa Mahallesi, 19. Sokak No:42 (çarşı)",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "corba",
+      "basis": "secki",
+      "founded": 1920,
+      "hook": "Pide doğranmış kelle paça, isteyene beyinli gelir.",
+      "foods": [],
+      "why": "Akhisar çarşısında kökeni 1920'ye uzanan aile işletmesi. Gurman Atlas odun fırınında uzun pişen kemik suyunu, Temmuz 2021 tarihli bir yazı doğrama pideli kelle paçayı anlatıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Gurman Atlas",
+        "Gazete Oksijen"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "45-yildiz-katmer",
+      "name": "Yıldız Katmer",
+      "district": "Akhisar",
+      "address": "144. Sokak No:57 (çarşı)",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "secki",
+      "hook": "İnce açılan hamura peynir ve yumurta konan tuzlu katmer yenir.",
+      "foods": [],
+      "why": "Akhisar'ın tuzlu katmerini yapan kahvaltı yeri; Gurman Atlas içinde tulum peyniri, maydanoz ve yumurta sayıyor. 2024 tarihli bir rehber İzmir Bostanlı'da şubesi olduğunu yazıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Gurman Atlas",
+        "Oggusto",
+        "Milliyet"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "45-kara-kazan-pacacisi",
+      "name": "Kara Kazan Paçacısı (Paçacı Tayfun)",
+      "district": "Akhisar",
+      "address": "Paşa Mahallesi, 8. Sokak No:30",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "corba",
+      "basis": "secki",
+      "hook": "Akhisar'ın pideli paçası için gidilir.",
+      "foods": [],
+      "why": "Paşa Mahallesi'ndeki paçacı, Oğuz Yenihayat'ın Ağustos 2025 ve Haziran 2026 videolarında pideli paçasıyla geçiyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "YouTube: Oğuz Yenihayat"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "45-solen-kokorec",
+      "name": "Şölen Kokoreç",
+      "district": "Akhisar",
+      "address": "Paşa Mahallesi, 9. Sokak No:26/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "corba",
+      "basis": "secki",
+      "hook": "Akhisar'da kokoreç için sayılan adreslerden.",
+      "foods": [],
+      "why": "Paşa Mahallesi'ndeki kokoreççi; Eylül 2019 tarihli bir köşe yazısı Akhisar'da kokoreç için burayı sayıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Milliyet"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "45-su-muhallebicisi-osman-usta",
+      "name": "Tarihi Su Muhallebicisi Osman Usta",
+      "district": "Şehzadeler",
+      "address": "1. Anafartalar Mahallesi, 1603. Sokak No:12/G",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Su muhallebisi ve şambali satan tatlıcı.",
+      "foods": [],
+      "why": "Anafartalar'da, kebapçılarla aynı sokaktaki tatlıcı. Haziran 2026 tarihli festival haberinde su muhallebisi ve şambalisiyle anılıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "CNN Türk"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "45-ekmekcioglu-lokantasi",
+      "name": "Ekmekçioğlu Lokantası",
+      "district": "Kula",
+      "address": "Bey Mahallesi, 1. Sokak No:67",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Kula'nın Bey Mahallesi'nde bir lokanta.",
+      "foods": [],
+      "why": "Bey Mahallesi'ndeki lokanta. Bakanlığın Lezzet Noktaları listesinde yer alıyor. Liste yemeklerini yazmıyor; günün yemeği orada sorulmalı.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "45-kaburgaci-levent",
+      "name": "Kaburgacı Levent",
+      "district": "Kula",
+      "address": "Gökçeören Mahallesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Gökçeören'de adını kaburgadan alan et lokantası.",
+      "foods": [],
+      "why": "Kula'ya bağlı Gökçeören'deki kaburgacı. Bakanlığın Lezzet Noktaları listesinde yer alıyor. Listede cadde ve kapı numarası yazmıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "45-borsa-lokantasi",
+      "name": "Borsa Lokantası",
+      "district": "Turgutlu",
+      "address": "Altay Mahallesi, Tenekeciler Sokak No:12",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Turgutlu'da, Tenekeciler Sokak'ta bir lokanta.",
+      "foods": [],
+      "why": "Altay Mahallesi'ndeki lokanta. Bakanlığın Lezzet Noktaları listesinde yer alıyor. Liste yemeklerini yazmıyor; günün yemeği orada sorulmalı.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "45-kasaba-koftecisi",
+      "name": "Kasaba Köftecisi",
+      "district": "Turgutlu",
+      "address": "Altay Mahallesi, Cevdet Öktem Caddesi No:4",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "secki",
+      "hook": "Turgutlu'da, Cevdet Öktem Caddesi'nde bir köfteci.",
+      "foods": [],
+      "why": "Altay Mahallesi'ndeki köfteci. Bakanlığın Lezzet Noktaları listesinde yer alıyor. Liste köftesinin türünü yazmıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "45-kapamaci-saban",
+      "name": "Kapamacı Şaban",
+      "district": "Alaşehir",
+      "address": "Beşeylül Mahallesi, Fevzi Paşa Caddesi No:40",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Alaşehir'in kapamasını adında taşıyan lokanta.",
+      "foods": [],
+      "why": "Fevzi Paşa Caddesi'ndeki kapamacı. Bakanlığın Lezzet Noktaları listesinde yer alıyor. Liste yemeklerini yazmıyor; kapama adında geçiyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "45-kapamaci-ramazan-usta",
+      "name": "Kapamacı Ramazan Usta",
+      "district": "Alaşehir",
+      "address": "Barış Mahallesi, Osman Akça Tüccarlar Sitesi No:15",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Tüccarlar Sitesi'nde, adını kapamadan alan lokanta.",
+      "foods": [],
+      "why": "Barış Mahallesi'nde, Osman Akça Tüccarlar Sitesi'ndeki kapamacı. Bakanlığın Lezzet Noktaları listesinde yer alıyor. Liste yemeklerini yazmıyor; kapama adında geçiyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-27"
     }
   ],
   "buys": [

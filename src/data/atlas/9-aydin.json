@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 9,
-  "updatedOn": "2026-12-25",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Antik kentleri, pideleri, sarılop inciri ve Kuşadası kıyısıyla bilinir.",
   "intro": "Büyük Menderes havzasındaki Aydın, antik kentler ve kıyıyla gezilir. Afrodisias'ta heykel okulunun izleri, Didim'de yarım kalmış Apollon Tapınağı, Milet, Priene, Nysa ve Magnesia'da tiyatrolar, tapınaklar görülür. Kuşadası'nda Güvercinada Kalesi, Dilek Yarımadası'nda koylar ve delta vardır. Sofrada Nazilli, Bozdoğan, Yenipazar, Söke ve Karacasu'nun ayrı ayrı tescilli pideleri, Çine köftesi ve Dalama tandırı yer alır; incir, kestane, zeytinyağı ve Kuyucak portakalı ilin ürünleridir.",
@@ -821,11 +821,13 @@
       "lat": 37.9046,
       "lon": 28.32206,
       "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "secki",
       "hook": "Nazilli gülünün yanında tahinli kaymaklı pidesi de önerilir.",
       "foods": [
         "9-nazilli-pidesi"
       ],
-      "why": "Nazilli pidesi için birkaç rehberde adı geçen pideci; Nazilli gülü denen yuvarlak kıymalı pide ve tahinli pide için öneriliyor. Gitmeden bakılmalı.",
+      "why": "Nazilli pidesi için birkaç rehberde adı geçen pideci; Nazilli gülü denen yuvarlak kıymalı pide ve tahinli pide için öneriliyor.",
       "ids": {
         "osm": "node/5511452821"
       },
@@ -835,9 +837,403 @@
         "YouTube: Milliyiyici",
         "OpenStreetMap",
         "Nazilli Rehberi",
-        "enuygun"
+        "enuygun",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
       ],
       "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "9-mikado-pide",
+      "name": "Mikado Pide",
+      "district": "Bozdoğan",
+      "address": "Çarşı Mahallesi, Hükümet Caddesi No:7",
+      "lat": 37.6723382,
+      "lon": 28.3118105,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "secki",
+      "hook": "Yuvarlak kıymalı pidenin ardından manda kaymaklı tahinli pide yenir.",
+      "foods": [
+        "9-bozdogan-pidesi"
+      ],
+      "why": "Bozdoğan çarşısındaki pideci; kıymalı yuvarlak, peynirli ve manda kaymaklı tahinli pidesiyle 2008'den bugüne birçok yazıda anılıyor. Hem Gurman Atlas'ta hem Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "node/6955977724"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Gurman Atlas",
+        "Oggusto",
+        "yemek.com",
+        "Hürriyet",
+        "YouTube: Ayaküstü Lezzetler",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "9-sumer-pide",
+      "name": "Sümer Pide",
+      "district": "Yenipazar",
+      "address": "Çarşı Mahallesi, Yörük Ali Efe Caddesi No:24",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "secki",
+      "hook": "Yenipazar çarşısında ilçenin tescilli pidesi yenir.",
+      "foods": [
+        "9-yenipazar-pidesi"
+      ],
+      "why": "Yenipazar'ın Çarşı Mahallesi'nde, Yörük Ali Efe Caddesi üstünde bir pide salonu. Ayaküstü Lezzetler'in Aralık 2023 tarihli Aydın pide rehberinde Yenipazar pidesiyle geçiyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "9-agirtas-pide",
+      "name": "Ağırtaş Pide",
+      "district": "Yenipazar",
+      "address": "Çarşı Mahallesi, Atacan Sokak No:10/B",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "secki",
+      "hook": "Çarşı içindeki salonda Yenipazar pidesi yenir; perşembe günü sorup gitmek iyi olur.",
+      "foods": [
+        "9-yenipazar-pidesi"
+      ],
+      "why": "Yenipazar'ın Çarşı Mahallesi'ndeki pide salonu, 2021 tarihli bir gazete yazısında Yenipazar pidesiyle anlatılıyor. Aynı yazı, perşembeleri ilçedeki pidecilerin çoğunun kapalı olduğunu söylüyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Milliyet"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "9-sirin-pide",
+      "name": "Şirin Pide",
+      "district": "Karacasu",
+      "address": "Yaylalı Mahallesi, Mustafa Kemal Paşa Caddesi, çarşı içi, taksi durağı arkası",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "secki",
+      "hook": "Karacasu çarşısında, taksi durağının arkasında ilçenin pidesi yenir.",
+      "foods": [
+        "9-karacasu-pidesi"
+      ],
+      "why": "Karacasu çarşısında, Mustafa Kemal Paşa Caddesi'ndeki pide salonu. Karacasu pidesi için adı verilen yerlerden biri; yemek.com da Aydın durakları arasında adresini veriyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "enuygun",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "9-kasap-mehmet-zengin",
+      "name": "Kasap Mehmet Zengin (2. Şube)",
+      "district": "Çine",
+      "address": "Cumhuriyet Mahallesi, Adnan Menderes Bulvarı No:24",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "secki",
+      "hook": "Çine köftesi ve çöp şiş, yanında ayranla yenir.",
+      "foods": [
+        "9-cine-koftesi"
+      ],
+      "why": "Çine'de Adnan Menderes Bulvarı üstündeki köfteci. yemek.com işletmeyi Çine köftesi ve çöp şişin bilinen adreslerinden sayıyor; yazdığı yer Yeni Mahalle'deki dükkân, Bakanlığın Lezzet Noktaları listesindeki ise ikinci şube.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "9-kofteci-r-cine",
+      "name": "Köfteci R-Çine",
+      "district": "Çine",
+      "address": "Ünlüce Mahallesi, Aydın-Muğla karayolu üstü",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "yazili",
+      "hook": "Aydın-Muğla yolunda mola verip yoğurtlu Çine köftesi yenir.",
+      "foods": [
+        "9-cine-koftesi"
+      ],
+      "why": "Aydın-Muğla karayolu üstünde, açık havada da masası olan köfteci. yemek.com Çine köftesini, yoğurtlamasını, piyazını ve çöp şişini yazıyor; enuygun da Çine köftesi için anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "9-yenipazar-pide-kusadasi",
+      "name": "Yenipazar Pide",
+      "district": "Kuşadası",
+      "address": "Cumhuriyet Mahallesi, Candan Tarhan Bulvarı No:15/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "secki",
+      "hook": "Kuşadası'nda, adını pidesiyle bilinen Yenipazar'dan alan salonda pide yenir.",
+      "foods": [
+        "9-yenipazar-pidesi"
+      ],
+      "why": "Kuşadası'nda, Candan Tarhan Bulvarı üstünde Yenipazar'ın adını taşıyan pideci; Yenipazar pidesiyle bağı adından geliyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "9-keskekci-hulya",
+      "name": "Keşkekçi Hülya",
+      "district": "Efeler",
+      "address": "Kuyulu Mahallesi, 2532. Sokak No:3",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Meşe ateşinde, bakır kazanda pişip elle dövülen keşkek ev turşusuyla yenir.",
+      "foods": [],
+      "why": "Efeler'in Kuyulu Mahallesi'ndeki keşkekçi; Gurman Atlas yalnızca cuma, cumartesi ve pazar servis yaptığını yazıyor. Mayıs 2026 tarihli bir haberde keşkek, yuvarlama ve paşa böreğiyle geçiyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Gurman Atlas",
+        "Habertürk",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "9-tarihi-sarioglu-lokantasi",
+      "name": "Tarihi Sarıoğlu Lokantası",
+      "district": "Efeler",
+      "address": "Ovaeymir Mahallesi, Aydın-Muğla yolu No:9",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Aydın-Muğla yolu üstünde keşkek ve yuvarlama gibi Aydın yemekleri yenir.",
+      "foods": [],
+      "why": "Efeler'in Ovaeymir Mahallesi'nde, Aydın-Muğla yolu üstündeki lokanta; Mayıs 2026 tarihli haberde keşkek, yuvarlama, paşa böreği ve kabak tatlısı gibi Aydın yemekleriyle anılıyor, yöre inciri ve zeytini kullandığı yazıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Habertürk",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "9-helvacioglu-dondurma-dalama",
+      "name": "Dalama Dondurmacısı Helvacıoğlu",
+      "district": "Efeler",
+      "address": "Dalama, Atatürk Caddesi No:28",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Dalama'da geleneksel dondurmanın yanında incirli ve cevizli çeşitler yenir.",
+      "foods": [],
+      "why": "Efeler'in Dalama Mahallesi'ndeki dondurmacı. Mayıs 2026 tarihli bir haberde geleneksel Dalama dondurması ile yörenin inciri ve ceviziyle yapılan çeşitleri anılıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Habertürk"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "9-hayri-usta",
+      "name": "Hayri Usta",
+      "district": "Efeler",
+      "address": "Ata Mahallesi, Tepecik Bulvarı No:40/B",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Yoğurtlu yuvarlama, paşa böreği ve tahinli kabak tatlısı aynı sofrada bulunur.",
+      "foods": [],
+      "why": "Efeler'in Ata Mahallesi'nde Aydın yemekleri yapan lokanta. yemek.com yoğurt ve yağ sosuyla gelen yuvarlamasını, paşa böreğini, tahin ve cevizli kabak tatlısını anlatıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "9-haciogullari-kebap",
+      "name": "Hacıoğulları Kebap 1878",
+      "district": "Efeler",
+      "address": "Hükümet Bulvarı, 1625. Sokak",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "founded": 1878,
+      "hook": "Şişte küçük köfteler lavaş üstünde, eritilmiş tereyağıyla gelir: Hacı kebabı.",
+      "foods": [],
+      "why": "Efeler'de, Hükümet Bulvarı'ndaki kebapçı. Hürriyet 2008'de burada tek çeşit olarak Hacı kebabı çıktığını, dükkânın 1878'de açıldığını ve beşinci kuşakta olduğunu yazmıştı. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Hürriyet"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "9-nalbantin-yeri",
+      "name": "Nalbantın Yeri",
+      "district": "İncirliova",
+      "address": "İstiklal Mahallesi, 514. Sokak No:1/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "corba",
+      "basis": "secki",
+      "hook": "Aydın-Kuşadası arasında güne sıcak bir kâse çorbayla başlanır.",
+      "foods": [],
+      "why": "İncirliova girişindeki çorbacı; Milliyet'te 2021 tarihli bir gezi yazısı Kuşadası'ndan yola çıkıp sabah çorbasını burada içmeyi anlatıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Milliyet"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "9-yogurtcu-cavit",
+      "name": "Yoğurtçu Cavit",
+      "district": "Söke",
+      "address": "Çeltikçi Mahallesi, 1036. Sokak No:25",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "yazili",
+      "founded": 1941,
+      "hook": "Bal kaymak, taze süt, zeytin ve tahin helvasıyla kahvaltı edilir.",
+      "foods": [],
+      "why": "Söke'nin Çeltikçi Mahallesi'nde 1941'den beri süren aile işletmesi. Oggusto Mayıs 2026'da bal kaymağı, taze sütü ve el yapımı süt reçeliyle kahvaltı durağı olarak yazdı; yemek.com da bal kaymağını ve tahin helvasını anlatıyor.",
+      "sources": [
+        "Oggusto",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "9-sercin-restoran",
+      "name": "Serçin Restoran",
+      "district": "Söke",
+      "address": "Serçin Mahallesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "secki",
+      "hook": "Bafa Gölü'ne bakan sofrada tereyağlı soslu yılan balığı yenir.",
+      "foods": [],
+      "why": "Söke'nin Serçin Mahallesi'nde, Bafa Gölü'ne bakan balık lokantası. yemek.com burada pişirilen yılan balığını ve yanında gelen tereyağlı sosu anlatıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "9-mezgit-restaurant",
+      "name": "Mezgit Restaurant",
+      "district": "Kuşadası",
+      "address": "Türkmen Mahallesi, Atatürk Bulvarı No:192",
+      "lat": 37.8694989,
+      "lon": 27.2645702,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "secki",
+      "hook": "Kuşadası sahilinde günlük meze ve taze balıkla deniz karşısında oturulur.",
+      "foods": [],
+      "why": "Kuşadası'nda, Atatürk Bulvarı üstünde deniz gören balık restoranı. yemek.com günlük mezelerini, taze balığını ve deniz ürünlerini yazıyor. MICHELIN Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "ids": {
+        "osm": "node/4983400612"
+      },
+      "sources": [
+        "MICHELIN Rehberi",
+        "yemek.com",
+        "enuygun",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "9-senolun-yeri-akkoy",
+      "name": "Şenol'un Yeri",
+      "district": "Didim",
+      "address": "Akköy Mahallesi, Söke-Didim yolu",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "yazili",
+      "hook": "Akköy'de otlu peynirli gözleme ve ev reçelleriyle köy kahvaltısı edilir.",
+      "foods": [],
+      "why": "Didim'in Akköy Mahallesi'nde ağaçlar altında köy kahvaltısı veren aile işletmesi. yemek.com otlu peynirli gözlemesini ve satın da alınabilen ev reçellerini yazıyor; Türkei Life Eylül 2026'da Didim durakları arasında saydı.",
+      "sources": [
+        "Türkei Life",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "9-aricioglu-borek",
+      "name": "Arıcıoğlu Ev Böreği",
+      "district": "Çine",
+      "address": "Yeni Mahalle, Adnan Menderes Bulvarı",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "kanal",
+      "hook": "Yol üstünde otlu peynirli el açması börek.",
+      "foods": [],
+      "why": "Çine'de, bulvar üzerindeki börekçi. Gazete Oksijen Temmuz 2021'de yol üstü durakları arasında anlatmış; Ayaküstü Lezzetler'in Eylül 2024 videosunda da geçiyor. Gitmeden bakılmalı.",
+      "sources": [
+        "YouTube: Ayaküstü Lezzetler",
+        "Gazete Oksijen"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "9-latmos-kuyu-kokorec",
+      "name": "Latmos Kuyu Kokoreç",
+      "district": "Söke",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "corba",
+      "basis": "kanal",
+      "hook": "Kuyuda pişen kokoreç için yol üstü durağı.",
+      "foods": [],
+      "why": "Söke'deki kuyu kokoreççisi, Oğuz Yenihayat'ın Haziran 2026'daki İstanbul-Bodrum yol üstü videosunda geçiyor.",
+      "sources": [
+        "YouTube: Oğuz Yenihayat"
+      ],
+      "verifiedOn": "2026-12-27"
     }
   ],
   "buys": [
